@@ -6,6 +6,8 @@
 // ============================================================
 import { Fragment } from "react";
 import { TeamB2Icon as I } from "./teamB2Icons.jsx";
+// MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA
+import NachrichtText from "../maTeamB1/NachrichtText.jsx";
 
 export const NUR_LESEN_SENDEN = "Nur lesen: Aus dieser Ansicht wird nichts gesendet.";
 
@@ -29,7 +31,7 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
             <div className={"mx-bm" + (n.mein ? " me mx-me" : "")} data-mid={n.id}>
               {!n.mein && n.erste && <div className="mx-who" style={{ color: n.farbe }}>{n.wer}{n.rolle && <small>{" · " + n.rolle}</small>}</div>}
               <div className="mx-bb">
-                <span className="mx-txt">{n.text}</span>
+                <span className="mx-txt"><NachrichtText text={n.text} /></span>
                 {n.bezug && <span className="mx-b2-ort"><I id="ort" />{n.bezug}</span>}
                 <span className="mx-tm2">{n.zeit}</span>
               </div>

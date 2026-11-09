@@ -54,7 +54,7 @@ import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
-const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx")); const DispoFaden = lazy(() => import("../../chat/components/DispoChatFaeden.jsx").then((m) => ({ default: m.DispoFaden }))); const GruppeBearbeiten = lazy(() => import("../../chat/components/TeamGruppen.jsx").then((m) => ({ default: m.GruppeBearbeiten }))); import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif   /* DispoFaden : le fil MA → Abteilung, le même composant que l'ancien écran (lire + répondre) */
+const TeamGruppen = lazy(() => import("../../chat/components/TeamGruppen.jsx")); const DispoFaden = lazy(() => import("../../chat/components/DispoChatFaeden.jsx").then((m) => ({ default: m.DispoFaden }))); const GruppeBearbeiten = lazy(() => import("../../chat/components/TeamGruppen.jsx").then((m) => ({ default: m.GruppeBearbeiten }))); const DispoGruppeProfil = lazy(() => import("./DispoGruppeProfil.jsx"));   /* KOMM-12 : le groupe Dispo n'a pas de liste de membres — sa composition EST le rôle ; sa fenêtre est donc la sienne */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif   /* DispoFaden : le fil MA → Abteilung, le même composant que l'ancien écran (lire + répondre) */
 const DispoAnforderungen = lazy(() => import("../../anforderungen/components/DispoAnforderungen.jsx"));
 
 // E13 : le nom de l'Abteilung d'un Eingang (team_eingaenge_lesen rend son id) — les Abteilungen du chat (Posteingang).
@@ -427,7 +427,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const [gStand, setGStand] = useState(null);
   const gLaden = useCallback(() => gruppenServer.meine().then((r) => setGStand(r || null), () => setGStand(null)), []);
   useEffect(() => { gLaden(); }, [gLaden]);
-  const [gOffen, setGOffen] = useState(null); const [gVerw, setGVerw] = useState(false);   // « Gruppe umbenennen » (Verwalter seulement)
+  const [gOffen, setGOffen] = useState(null); const [gVerw, setGVerw] = useState(false); const [dgVerw, setDgVerw] = useState(false);   /* KOMM-12 : « Ganzes Team » (groupe Dispo) — nom, description, photo */   // « Gruppe umbenennen » (Verwalter seulement)
 
   // --- Les rubriques (08.11 KOMM-DESIGN-3) : la cloche Dispo, le Posteingang des Abteilungen, Aufgaben, Anforderungen, Anträge. ---
   const wer0 = useMemo(() => glockeWer || { art: "dispo", drole: ich.drole, kontoId: ich.kontoId || null }, [glockeWer, ich.drole, ich.kontoId]);
@@ -842,6 +842,14 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     </div></>;
 
   // --- le rail (renderRail) : Chats · Mitteilungen · Postfach | Aufgaben · Anträge · Anforderung ---
+  /* KOMM-12 (ordre de Wilfrid : photo et nom d'un groupe) — UN seul calcul pour le menu ⋮ du fil ET la Gruppeninfo :
+     · un groupe de Team : sa fenêtre existante (membres compris), au Verwalter du groupe ;
+     · « Ganzes Team » (groupe Dispo) : sa fenêtre à lui, si le serveur a dit darf_verwalten. Sans la
+       migration 20261109100000 le serveur ne rend pas 'gruppe', darfVerwalten est faux, et rien ne s'affiche. */
+  const gruppeVerwalten = nurLesen ? null
+    : gId && gOffen && gOffen.id === gId && gOffen.verwalter ? () => setGVerw(true)
+      : cur === FIX.team && gruppe.profil && gruppe.profil.darfVerwalten ? () => setDgVerw(true)
+        : null;
   const pille = (k) => (zahl[k] ? <span className={"c" + (["bell", "post"].includes(k) ? "" : " k")} data-r={k === "outbox" ? "1" : undefined}>{zahl[k]}</span> : null);
   const rb = (k, l, c = null, lb = l) => (
     <button key={k} className="rb" aria-label={tt(l)} title={tt(l)} aria-current={panel === k || (k === "chats" && ["archived", "new"].includes(panel)) || (k === "outbox" && ["outboxVerwalten", "outboxNeu"].includes(panel)) ? "true" : "false"} onClick={() => panelWahl(k)} data-anker={"team.rail." + k}>
@@ -869,12 +877,23 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
                 pin={pin} onAnheften={onAnheften} onZusagen={onZusagen} toast={toast}
                 dringendOk={cur !== FIX.alle || alleTyp} zitatOk={!nurLesen && (cur === FIX.team || !!kollege)} fuerMichOk={!!kollege} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} bestOk={!!gId && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null)} onReagieren={cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
                 onRechts={setRechts} onSchliessen={() => { setRechts(""); setCur(""); setAnsicht("list"); }} mobil={mobil}
-                onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} onAnforderung={onAnforderung} onVerwalten={gId && gOffen && gOffen.id === gId && gOffen.verwalter && !nurLesen ? () => setGVerw(true) : null} />
+                onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} onAnforderung={onAnforderung} onVerwalten={gruppeVerwalten} />
               : <div className="welcome"><Ic n="chats" /><b>{tt("Team")}</b><span>{tt("Wähle einen Chat aus.")}</span></div>}
-          </main>{gVerw && gId && gOffen && gOffen.id === gId && gOffen.verwalter && !nurLesen && createPortal(<Suspense fallback={null}><GruppeBearbeiten server={gruppenServer} tt={tt} toast={toast} gruppe={gOffen} onZu={() => { setGVerw(false); gOeffnen(gId); gLaden(); }} /></Suspense>, document.body)}
+          </main>{/* UN SEUL portail (banc n301 ④) pour les DEUX fenêtres de gestion d'un groupe : celle d'un groupe de Team
+              (membres compris) et, KOMM-12, celle de « Ganzes Team » — le groupe Dispo, qui n'a pas de liste de
+              membres puisque sa composition EST le rôle disposition. Même raison qu'au premier jour : le cadre KOMM
+              porte container-type, qui deviendrait le bloc conteneur de leur position:fixed. */}
+          {(gVerw || dgVerw) && !nurLesen && createPortal(<Suspense fallback={null}>
+            {gVerw && gId && gOffen && gOffen.id === gId && gOffen.verwalter
+              ? <GruppeBearbeiten server={gruppenServer} tt={tt} toast={toast} gruppe={gOffen} onZu={() => { setGVerw(false); gOeffnen(gId); gLaden(); }} />
+              : dgVerw && cur === FIX.team && gruppe.profil && gruppe.profil.darfVerwalten
+                ? <DispoGruppeProfil profil={gruppe.profil} toast={toast} onZu={() => setDgVerw(false)}
+                    onSpeichern={async (a) => { await dispoGruppeRepository.profilSetzen(meinIch, a); gruppeAnkuendigen(); await gruppeLaden(meinIch, dispoProfiles); }} />
+                : null}
+          </Suspense>, document.body)}
           <aside className="right" id="right" hidden={!(rechts && zeile)} aria-label={tt(rechts === "search" ? "Nachrichten durchsuchen" : rechts === "umfrage" ? "Umfrage erstellen" : "Info")}>
             {rechts && zeile && <RechtsPanel key={zeile.id + rechts} art={rechts} zeile={zeile} istGruppe={istGruppe} untertitel={untertitel} sys={sys} eintraege={ansichtE} uhr={uhr}
-              onVerwalten={gId && gOffen && gOffen.id === gId && gOffen.verwalter && !nurLesen ? () => setGVerw(true) : null}
+              onVerwalten={gruppeVerwalten}
               onArt={setRechts} onZu={() => setRechts("")} onSprung={springen} onUmfrageNeu={onUmfrageNeu} busy={busy} />}
           </aside>
           {menue && <Menue anker={menue.anker} onZu={() => setMenue(null)} label={menue.art === "links" ? "Menü" : "Chat-Menü"} punkte={menue.art === "links" ? linksPunkte() : zeilenPunkte(menue.z)} />}

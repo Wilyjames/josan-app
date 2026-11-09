@@ -22,7 +22,10 @@ export const rohePx = (css) => ohneKommentar(css).match(/(?<![\w.-])-?[1-9]\d*(?
 describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
   it("① plus un seul px brut dans les règles", () => { expect(rohePx(lies("team-b1.css"))).toEqual([]); });
   it("② styles en ligne : seulement l'objet ENTIER { \"--c\": <teinte> } ou tic(…), dans TOUS les .jsx du module", () => {
-    const erlaubt = [/^\{\{ "--c": (g\.farbe|r\.farbe|soft \? r\.farbe : AB\[r\.art\] \|\| AB\.gruppe) \}\}$/, /^\{\{ "--c": (g\.farbe|soft \? r\.farbe : AB\[r\.art\] \|\| AB\.gruppe), "--av-bg": (g\.bg|soft \? r\.bg : undefined) \}\}$/, /^tic\([^()]*(\([^()]*\)[^()]*)*\)$/];
+    // MA-13 09.11 (Wilfrid : « multicolore j'ai dit », puis « crée un dégradé ultra premium et translucide ») :
+    // une ligne porte SES DEUX teintes, c et c2 (fadenFarben(r, AB)) — le voile voyage de l'une à l'autre ;
+    // la racine d'un fil porte g.farbe, et sa seconde teinte se calcule en CSS.
+    const erlaubt = [/^\{\{ "--c": (g\.farbe|r\.farbe) \}\}$/, /^\{\{ "--c": c, "--c2": c2 \}\}$/, /^\{\{ "--c": (g\.farbe|soft \? r\.farbe : AB\[r\.art\] \|\| AB\.gruppe), "--av-bg": (g\.bg|soft \? r\.bg : undefined) \}\}$/, /^tic\([^()]*(\([^()]*\)[^()]*)*\)$/];
     const dateien = readdirSync(M).filter((f) => f.endsWith(".jsx"));
     expect(dateien.length).toBeGreaterThan(8);
     const fautifs = [];

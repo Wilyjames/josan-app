@@ -1469,33 +1469,45 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
-/* 09.11.2026 · PREMIUM DES FILS DE TEAM (Wilfrid : « le chat doit être premium comme les autres… bien plus premium, avec les
-   couleurs »). Chantier, Abteilung, Disposition, Alle Mitarbeiter, Sakra : en-tête nuit dégradé, fond chaud, bulles relevées,
-   MES bulles en nuit, saisie flottante en pilule, envoi au dégradé de Team. Jetons MA seulement. */
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{background:color-mix(in srgb,var(--mx-nacht) 88%,var(--c,var(--mx-gold)));color:var(--mx-auf-nacht);border-radius:0 0 var(--sp-5) var(--sp-5);padding:var(--sp-3) var(--sp-4);box-shadow:0 14px 28px -20px color-mix(in srgb,var(--mx-nacht) 90%,transparent);position:relative;z-index:1}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h b{color:var(--mx-auf-nacht);letter-spacing:.005em}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h small{color:color-mix(in srgb,var(--mx-auf-nacht) 72%,transparent)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-ib0{color:var(--mx-auf-nacht)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-cav{box-shadow:0 0 0 2px color-mix(in srgb,var(--mx-auf-nacht) 30%,transparent),0 8px 18px -8px var(--c,var(--mx-gold))}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{background:color-mix(in srgb,var(--mx-gold) 6%,var(--grund));padding-top:var(--sp-4);gap:var(--sp-1)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{border-radius:var(--sp-5);border-top-left-radius:var(--sp-1);border:1px solid color-mix(in srgb,var(--tinte) 7%,transparent);box-shadow:0 10px 22px -16px color-mix(in srgb,var(--tinte) 50%,transparent);padding:var(--sp-2) var(--sp-3) var(--sp-1)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:color-mix(in srgb,var(--mx-nacht) 88%,var(--mx-team-alle));border-color:transparent;border-top-left-radius:var(--sp-5);border-top-right-radius:var(--sp-1);box-shadow:0 12px 24px -16px var(--mx-nacht)}
+/* 09.11.2026 · L'INTÉRIEUR DES MESSAGES DE TEAM MA — le dessin du Team Dispo (KOMM-12), repris côté
+   Mitarbeiter sur ordre de Wilfrid (relayé par A) : « waouhhh c'est trop beau… c'est exactement ce design
+   que je veux également pour Team côté Mitarbeiter », précision « je parle de l'intérieur des messages et
+   couleur ». Remplace le bloc « PREMIUM DES FILS DE TEAM » du matin (A l'a autorisé).
+   MA bulle : nuit profonde (jeton --mx-grad-team-bulle, 158°), encre auf-nacht, liseré d'or, coin de queue
+   fermé. Bulle des autres : surface claire, liseré d'or léger, encre nuit, coin haut-gauche fermé. Les deux :
+   interligne 1,52, chasse +.002em ; heure en chiffres de même largeur, petite, chasse +.022em ; nom de
+   l'expéditeur en 600. Séparateur de jour : or 16 %, liseré or 38 %, encre nuit, chasse +.14em.
+   Fond du fil : le lavis multicolore presque transparent (--mx-grad-team-faden) et un voile d'or en haut,
+   rendu par une ombre intérieure floue — pas par un dégradé de plus. */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{padding-top:var(--sp-4);gap:var(--sp-1)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{border-radius:18px;border-top-left-radius:6px;padding:var(--sp-2) var(--sp-3) var(--sp-1);line-height:1.52;letter-spacing:.002em}
+/* La bulle REÇUE, aux valeurs EXACTES du §10 de KOMM-12 (ordre de A, 09.11 : « reprends exactement les
+   BULLES ») : fond de carte, liseré et rail de 4 px à la couleur de SON fil, ombre portée teintée.
+   Une seule déclaration du §10 n'est pas reprise telle quelle : le lavis en 118° (la teinte du fil à 5 %,
+   éteinte à 58 %). Un dégradé qui cite --c n'a aucun domicile légal ici : un jeton de la
+   coque résout son var(--c) sur .maapp (à vide) ; la feuille fabriquée n'écrit AUCUN dégradé depuis le
+   train (banc coque-ohne-verlauf ①) ; et team-b1.css est pleine (79 accolades sur 80). Il est rendu
+   par une ombre INTÉRIEURE DIAGONALE, même départ (coin haut-gauche), même extinction. */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--flaeche);color:var(--mx-nacht);border:1px solid color-mix(in srgb,var(--c,var(--mx-gold)) 22%,transparent);border-top-left-radius:6px;box-shadow:inset var(--sp-1) 0 0 var(--c,var(--mx-gold)),inset calc(var(--sp-7)*1.5) calc(var(--sp-7)*1.5) calc(var(--sp-7)*2) calc(-1*var(--sp-7)*1.7) color-mix(in srgb,var(--c,var(--mx-gold)) 20%,transparent),0 12px 26px -20px color-mix(in srgb,var(--c,var(--mx-nacht)) 55%,transparent)}
+/* le nom de l'expéditeur prend la couleur de son fil, comme dans la référence */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{color:var(--c,var(--mx-gold-tief));font-weight:700;letter-spacing:.01em}
+/* MA bulle : la nuit dégradée se referme sur un liseré d'or et se relève davantage */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background-color:var(--mx-nacht);color:var(--mx-auf-nacht);border:1px solid color-mix(in srgb,var(--mx-gold) 28%,transparent);border-top-left-radius:18px;border-top-right-radius:6px;box-shadow:inset calc(var(--sp-7)*2.2) calc(var(--sp-7)*1.8) calc(var(--sp-7)*2.6) calc(-1*var(--sp-7)*2.1) color-mix(in srgb,var(--mx-team-sakra) 34%,var(--mx-nacht3)),inset calc(var(--sp-7)*1) calc(var(--sp-7)*0.8) calc(var(--sp-7)*1.8) calc(-1*var(--sp-7)*1.4) var(--mx-nacht3),0 12px 26px -20px var(--mx-nacht)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--mx-auf-nacht)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:color-mix(in srgb,var(--mx-auf-nacht) 66%,transparent)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:color-mix(in srgb,var(--mx-auf-nacht) 74%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-mini{background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);border-color:transparent}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{font-weight:800;letter-spacing:.01em;margin-top:var(--sp-2)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tm2{display:flex;align-items:center;gap:var(--sp-2);justify-content:flex-end}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{margin-top:var(--sp-2)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tm2{display:flex;align-items:center;gap:var(--sp-2);justify-content:flex-end;font-variant-numeric:tabular-nums;letter-spacing:.022em}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-team-allegelesen{color:var(--mx-gold)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp{margin:0 var(--sp-3) var(--sp-3);padding:var(--sp-1);gap:var(--sp-1);border-radius:999px;background:var(--flaeche);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tinte) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--tinte) 9%,transparent)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp:focus-within{box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tinte) 60%,transparent),0 0 0 2px var(--mx-gold)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp input{background:transparent;box-shadow:none}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb{background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-team-aktion-b)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb:disabled{opacity:.45;box-shadow:none}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tag-trenner{align-self:center;margin:var(--sp-3) 0 var(--sp-1);padding:var(--sp-1) var(--sp-3);border-radius:999px;background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));color:var(--mx-gold-tief);font-size:var(--mx-fs-xs);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tag-trenner{align-self:center;margin:var(--sp-3) 0 var(--sp-1);padding:var(--sp-1) var(--sp-3);border-radius:999px;background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));color:var(--mx-nacht);box-shadow:0 0 0 1px color-mix(in srgb,var(--mx-gold) 38%,transparent);font-size:var(--mx-fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .maapp .mx-team-dispo>.mx-sysm[data-anker="ma-team-b1.dispo-frist"]{background:transparent;box-shadow:none;margin:0 var(--sp-4) var(--sp-1);padding:0;font-size:var(--mx-fs-xs);color:var(--tx-muted);text-align:center}
 .maapp .mx-team-dispo>.mx-comp .mx-team-thema{flex:none;max-width:42%}
-[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:color-mix(in srgb,var(--mx-team-alle) 30%,var(--flaeche))}
-[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--tinte)}
-[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:var(--tx-muted)}
+[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--flaeche);color:var(--tinte)}
+[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--mx-auf-nacht)}
 /* 09.11.2026 · PLAN PREMIUM (Wilfrid : « ça doit être bien plus premium, avec les couleurs »). La semaine en carte nuit
    dégradée (KW, « diese Woche » en or, flèches en verre), la semaine vide en carte chaude et bouton or, les jours libres en
    pastilles (point vert, week-end doré, aujourd'hui cerclé de nuit), les Einsätze relevés et teintés par leur état. */
@@ -1528,6 +1540,231 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp .mx-q-plan .mx-pl-foot button>svg{padding:7px;box-sizing:border-box;filter:none;color:var(--st-gefahr)}
 .maapp .mx-q-plan .mx-pl-foot button[aria-pressed="true"]{color:var(--st-ok)}
 .maapp .mx-q-plan .mx-pl-foot button[aria-pressed="true"]>.mx-emo{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-ok) 55%,transparent);filter:none}
+/* ============================================================================
+   MA-13 · 09.11.2026 · TEAM MA AU BUREAU : PLEIN ÉCRAN, AIR ET LARGEUR DE LECTURE
+   Wilfrid, capture du fil « Disposition · Allgemein » à ~1630 px : « ici c'est à rendre également
+   premium.. il faut également le vollbild modus... ça a l'air vraiment très très touffu ».
+   Trois chantiers, bureau d'abord, le téléphone inchangé (tout est sous min-width:1024px sauf le
+   rendu des messages, qui sert partout) :
+   ① VOLLBILD — <html data-ma-team-voll> (TeamVollbild.jsx) : barre latérale, en-tête de page,
+      bandeau d'anniversaire et bouton flottant de l'assistant s'effacent ; la coque Team passe
+      d'une grille de trois rangées (en-tête | liste | volet) à UNE, liste + fil plein cadre ;
+      la colonne de gauche s'élargit avec la fenêtre. La sortie (« ⤡ Zurück », Échap) et
+      « Anträge & Belege » restent dans la barre de la colonne : aucune impasse.
+   ② AIR DU FIL — une LARGEUR DE LECTURE : la colonne des messages est centrée à 92ch au plus, la
+      bulle à 68ch ; interligne 1,6, césure propre, heure en chiffres de même largeur. Quarante
+      lignes d'un bloc deviennent une vraie bulle, lisible, qui ne traverse pas un écran de 1920.
+   ③ AIR DE LA LISTE — rangées au pas du bureau, avatars plus grands, titre et sous-titre
+      hiérarchisés, filets fins entre les lignes, non-lu marqué d'un trait d'or, titres de
+      section en petites capitales espacées, survol qui relève la ligne.
+   Et le rendu « WhatsApp » des messages (NachrichtText.jsx) : lien court en pastille, « Route
+   öffnen » pour une carte, « Mehr anzeigen » pour un long message. Jetons MA seulement. */
+/* ---------- ① Vollbild ---------- */
+html[data-ma-team-voll] .maapp.maapp.maapp>:is(.mx-top,.mx-side,.bday-banner,.jd-knopf){display:none}
+/* la barre latérale est en position fixe : la coque lui réserve sa largeur en marge intérieure
+   (maTabbar/maquette-tabbar.css) — masquée seule, elle laissait une bande blanche de 232 px. */
+html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}
+@media (min-width:1024px){
+  html[data-ma-team-voll] .maapp:has(.mx-team-dk){--mx-team-liste-b:clamp(320px,26vw,480px);grid-template-rows:minmax(0,1fr)}
+  html[data-ma-team-voll] .maapp:has(.mx-team-dk)>.macontent{grid-row:1/2}
+  html[data-ma-team-voll] .maapp .macontent>.mx-team-dk{grid-row:1/2}
+  html[data-ma-team-voll] .maapp .mx-team-dk>:is(.mx-tl,.mx-tc){grid-row:1/2}
+  /* DEUX PANNEAUX POSÉS SUR LA PAGE (Wilfrid, 09.11 : la première version, colonnes à nu et collées aux
+     bords, était « trop trop moche ») : le plein écran n'est pas « la même chose sans le menu ». La page
+     garde son fond chaud, la liste et le fil deviennent deux cartes arrondies, séparées par une gouttière
+     qui respire avec la fenêtre, chacune avec son ombre portée. Le fil se referme sur son en-tête nuit :
+     la carte le rogne, donc le dégradé remplit le haut de la carte, d'un angle à l'autre. */
+  html[data-ma-team-voll] .maapp:has(.mx-team-dk){--mx-team-rand:clamp(var(--sp-2),1vw,var(--sp-5));--mx-team-rund:clamp(var(--sp-4),1.1vw,var(--sp-6));padding:var(--mx-team-rand);gap:var(--mx-team-rand);box-sizing:border-box;
+    background:var(--mx-mix-team-voll)}
+  html[data-ma-team-voll] .maapp:has(.mx-team-dk){grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr)}
+  html[data-ma-team-voll] .maapp .macontent>.mx-team-dk{gap:var(--mx-team-rand)}
+  html[data-ma-team-voll] .maapp .mx-team-dk>:is(.mx-tl,.mx-tc){border:0;border-radius:var(--mx-team-rund);overflow:hidden;background:var(--flaeche);box-shadow:0 30px 60px -40px color-mix(in srgb,var(--tinte) 70%,transparent),0 0 0 1px color-mix(in srgb,var(--tinte) 8%,transparent)}
+  html[data-ma-team-voll] .maapp .mx-team-dk>.mx-tl{overflow-y:auto;padding-top:0}
+  html[data-ma-team-voll] .maapp .mx-team-dk>.mx-tc{display:flex;flex-direction:column;min-height:0}
+  html[data-ma-team-voll] .maapp .mx-team-dk .mx-team-kopfblock{background:var(--flaeche);padding:var(--sp-2) 0 0}
+  html[data-ma-team-voll] .maapp .mx-team-dk .mx-tph{background:var(--flaeche)}
+  /* le fil : l'en-tête nuit remplit le haut de la carte, la saisie se pose au-dessus du bord bas */
+  html[data-ma-team-voll] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra){background:var(--flaeche)}
+  html[data-ma-team-voll] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{border-radius:0;box-shadow:none}
+  html[data-ma-team-voll] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{background-color:var(--flaeche);background-image:none;background-color:var(--mx-mix-team-faden)}
+  html[data-ma-team-voll] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--grund)}
+  html[data-ma-team-voll] .maapp .mx-team-dk .mx-team-fab{left:calc(var(--mx-team-rand) + var(--mx-team-liste-b) - var(--sp-4) - var(--sp-6) - var(--sp-5) - var(--sp-1)*.75);bottom:calc(var(--mx-team-rand) + var(--sp-3))}
+  html[data-ma-team-voll] .maapp .mx-team-dk .mx-tempty{padding-inline:var(--sp-4)}
+}
+/* la tête de la colonne (barre + pilules) reste en place quand la liste défile : avant, « Vollbild » et
+   « Chats | Für dich » partaient avec le premier mouvement de la liste (le fil du jour s'ouvre d'office et
+   la fait défiler) — une sortie qu'on ne voit plus est une impasse. */
+@media (min-width:1024px){.maapp .mx-team-dk .mx-team-kopfblock{position:sticky;top:0;z-index:5;background:var(--grund);padding-top:var(--sp-1);box-shadow:0 10px 12px -12px color-mix(in srgb,var(--tinte) 40%,transparent)}}
+/* la barre de la colonne de gauche : « Anträge & Belege » à gauche, « ⤢ Vollbild » à droite */
+.maapp .mx-team-leiste{display:flex;align-items:center;gap:var(--sp-2);padding:0}
+.maapp .mx-team-leiste:empty{display:none}
+.maapp .mx-team-leiste>.mx-tl-head{flex:1;min-width:0;padding-right:0}
+.maapp .mx-team-voll{display:none}
+@media (min-width:1024px){
+  .maapp .mx-team-voll{display:inline-flex;align-items:center;gap:var(--sp-1);flex:none;height:calc(var(--sp-5) + var(--sp-1));margin:var(--sp-1) var(--sp-3) var(--sp-2) auto;padding:0 var(--sp-3);border-radius:999px;font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--mx-gold-tief);background:color-mix(in srgb,var(--mx-gold) 13%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-gold) 30%,transparent)}
+  .maapp .mx-team-voll svg{width:var(--sp-4);height:var(--sp-4);fill:currentColor;stroke:none}
+  /* colonne étroite (1024 à ~1180, ou fenêtre réduite) : la pastille garde son icône, le mot s'efface */
+  @media (max-width:1180px){.maapp .mx-tl .mx-team-voll span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.maapp .mx-tl .mx-team-voll{padding:0;width:calc(var(--sp-5) + var(--sp-1));justify-content:center}}
+  .maapp .mx-team-voll:hover{background:color-mix(in srgb,var(--mx-gold) 22%,var(--flaeche))}
+  .maapp .mx-team-voll[aria-pressed="true"]{color:var(--mx-auf-nacht);background:var(--mx-nacht);box-shadow:0 8px 18px -10px var(--mx-nacht)}
+  /* dans l'en-tête nuit d'un fil : en verre, sur fond sombre */
+  .maapp .mx-ch-h>.mx-team-voll{margin:0 var(--sp-1) 0 auto;color:var(--mx-auf-nacht);background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 26%,transparent)}
+  .maapp .mx-ch-h>.mx-team-voll:hover{background:color-mix(in srgb,var(--mx-auf-nacht) 24%,transparent)}
+}
+/* ---------- ② l'air du fil : largeur de lecture, interligne, bulles vraies ---------- */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt{line-height:1.6;overflow-wrap:break-word;hyphens:none}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt :is(b,strong){font-weight:var(--mx-fw-stark)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-txt code{font-family:var(--jf-mono);font-size:.92em;padding:0 .3em;border-radius:5px;background:color-mix(in srgb,var(--tinte) 7%,transparent)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tm2{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{font-size:var(--mx-fs-xs);letter-spacing:.05em;text-transform:uppercase;opacity:.9}
+/* LA LARGEUR DE LECTURE, SANS BORNE DE LARGEUR (Wilfrid, 09.11 : « l'app Mitarbeiter doit être
+   responsive et s'adapter à toute taille d'écran ») : max() et min() se replient d'eux-mêmes. Sur un
+   téléphone de 360 px, 92ch est plus large que l'écran — la marge retombe sur --sp-3, le dessin ne
+   bouge pas. À 1920 ou 2560, la colonne se centre et la ligne reste lisible. Aucun palier, aucun saut. */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{padding-inline:max(var(--sp-3),calc((100% - 92ch) / 2));scroll-behavior:smooth}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs .mx-bm{max-width:min(68ch,92%)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs .mx-bm.me{align-self:flex-end;align-items:flex-end}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp{width:min(100% - 2 * var(--sp-3),calc(92ch + 2 * var(--sp-2)));margin-inline:auto}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>:is(.mx-sysm,.mx-ro,.mx-file){width:min(100% - 2 * var(--sp-3),92ch);margin-left:auto;margin-right:auto}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tempty{margin-inline:auto;max-width:52ch}
+/* l'air, lui, grandit avec la place : interpolé entre le téléphone et le bureau, toujours sans palier */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{padding-block:clamp(var(--sp-3),1.6vw,var(--sp-5)) clamp(var(--sp-4),2vw,var(--sp-6));gap:clamp(var(--sp-1),.7vw,var(--sp-2))}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{padding:clamp(var(--sp-2),.9vw,var(--sp-3)) clamp(var(--sp-3),1.2vw,var(--sp-4)) clamp(var(--sp-1),.6vw,var(--sp-2));min-width:0}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{padding-inline:clamp(var(--sp-3),1.3vw,var(--sp-5))}
+@media (min-width:1024px){
+  .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{font-size:var(--mx-fs-lg)}
+  .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp input{font-size:var(--mx-fs-lg)}
+  .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h b{font-size:var(--mx-fs-xl)}
+  .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tempty{margin-block:auto}
+}
+/* ---------- ③ l'air de la liste ---------- */
+@media (min-width:1024px){
+  .maapp .mx-team-dk .mx-tl-body>:is(.mx-trow,.mx-row)+:is(.mx-trow,.mx-row){box-shadow:inset 0 1px 0 color-mix(in srgb,var(--tinte) 7%,transparent)}
+  .maapp .mx-team-dk .mx-trow:hover{background:color-mix(in srgb,var(--mx-gold) 7%,transparent)}
+  .maapp .mx-team-dk .mx-trow.mx-team-unread::before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:3px;border-radius:0 3px 3px 0;background:var(--mx-gold)}
+  .maapp .mx-team-dk .mx-trow{padding-inline:clamp(var(--sp-3),1.1vw,var(--sp-5))}
+  .maapp .mx-team-dk .mx-trow .mx-cav{width:clamp(42px,3vw,50px);height:clamp(42px,3vw,50px)}
+  .maapp .mx-team-dk .mx-trow .mx-l1 b{font-size:var(--mx-fs-lg);letter-spacing:-.01em}
+  .maapp .mx-team-dk .mx-trow .mx-l2{color:var(--tx-muted);min-width:0}
+  .maapp .mx-team-dk .mx-trow .mx-l2>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .maapp .mx-team-dk .mx-sec-h h3{font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark);letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
+  .maapp .mx-team-dk .mx-team-suche{margin-top:var(--sp-1)}
+}
+/* ---------- ④ « ON DOIT ÊTRE INONDÉ DE COULEUR » (Wilfrid, 09.11, avec sa capture du Team Dispo :
+   « quand on ouvre la messagerie ça doit être multicolore… mets bcp de dégradé ») ----------
+   Chaque fil A DÉJÀ sa teinte — la table partagée des Abteilungen (src/lib/abteilungIkonen.js) et les
+   jetons --mx-team-* : Disposition vert, LN-Management bleu, Kraftstoff rouge, Lohnbuchhaltung violet,
+   Baustelle or, Sakra pourpre… Elle ne vivait que dans le disque de l'avatar. Elle descend maintenant
+   sur la RANGÉE ENTIÈRE (TeamChats pose --c sur le bouton) et sur la RACINE DU FIL (TeamFil, DispoFaden) :
+   filet de couleur à gauche, fond dégradé qui part de la teinte, avatar en dégradé, nom de l'expéditeur
+   et bulle à la teinte du fil. Rien n'est écrit en dur : tout se calcule depuis --c, donc une Abteilung
+   de plus apporte sa couleur sans une ligne de CSS. */
+.maapp .mx-team .mx-trow.mx-team-unread::before{width:var(--sp-1);top:0;bottom:0;border-radius:0}
+/* les disques d'avatar : un dégradé, plus un aplat — et une lueur de leur propre couleur */
+/* les pastilles de compte : dégradé, comme les boutons */
+.maapp .mx-team .mx-ub{background:var(--mx-team-zahl);box-shadow:0 6px 14px -8px var(--mx-team-zahl)}
+.maapp .mx-team .mx-ub.mx-team-dringend{background:var(--st-gefahr);box-shadow:0 6px 14px -8px var(--st-gefahr)}
+/* les pilules Chats | Für dich : la pilule active au dégradé de Team, le rail en verre teinté */
+.maapp .mx-team .mx-tseg{background:color-mix(in srgb,var(--mx-gold) 6%,var(--linie-weich))}
+.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -10px var(--mx-team-aktion-b)}
+.maapp .mx-team .mx-tseg button[aria-pressed="true"] i{background:color-mix(in srgb,var(--mx-auf-nacht) 24%,transparent);color:var(--mx-auf-nacht)}
+/* titres de section : un trait dégradé devant le mot */
+.maapp .mx-team .mx-sec-h h3::before{content:"";display:inline-block;width:var(--sp-4);height:calc(var(--sp-1)/2);margin-right:var(--sp-2);vertical-align:middle;border-radius:var(--sp-1);background:color-mix(in srgb,var(--mx-gold) 70%,transparent)}
+/* LE FIL — la teinte du fil (--c, posée sur la racine) traverse tout : l'autre bulle porte son filet et
+   son dégradé, le nom de l'expéditeur sa couleur, la saisie son halo quand on écrit. */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{color:color-mix(in srgb,var(--c,var(--mx-gold)) 70%,var(--tinte))}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp:focus-within{box-shadow:0 14px 30px -18px color-mix(in srgb,var(--c,var(--mx-gold)) 70%,transparent),0 0 0 2px var(--c,var(--mx-gold))}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb{background:var(--c,var(--mx-team-aktion-a));box-shadow:0 10px 20px -10px var(--c,var(--mx-team-aktion-b))}
+/* le séparateur de jour : une pastille dorée en dégradé, comme la capture de Wilfrid */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tag-trenner{background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));box-shadow:0 6px 16px -10px var(--mx-gold-tief)}
+/* le fond du fil : un lavis de la teinte du fil, pas un blanc nu */
+/* ---------- ⑦ LE DÉGRADÉ ULTRA PREMIUM, TRANSLUCIDE ET FROID (Wilfrid, 09.11 : « utilise le gradient
+   dégradé… bien translucide… pas de couleur rouge, c'est à côté du vert c'est très brutal… il doit y
+   avoir du bleu turquoise, vert usw… crée un dégradé ultra premium et translucide »).
+   Un dégradé d'UNE teinte vers le transparent reste plat. Ici chaque fil porte DEUX teintes voisines de
+   la roue froide (fadenFarbe.js : --c et --c2) et le voile VOYAGE de l'une à l'autre avant de s'éteindre
+   — du verre teinté, pas un aplat. Et il est PRESQUE TRANSPARENT (Wilfrid, 09.11, quatre fois de suite,
+   le dernier mot chiffré : « ici le dégradé doit être à 95% transparent ») : 5 % de teinte au repos, 7 % sous
+   le pointeur, pas plus ; on doit sentir la couleur sans jamais la voir peser. --c2 a une valeur de repli calculée ici, de sorte qu'un fil qui n'en
+   pose qu'une (un fil ouvert : --c seul) a quand même son voyage, vers le turquoise de la maison. */
+.maapp .mx-team,.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra){--c2:color-mix(in srgb,var(--c,var(--mx-gold)) 55%,var(--mx-team-aktion-a))}
+.maapp .mx-team :is(.mx-trow,.mx-rows .mx-row){position:relative;background:var(--mx-mix-team-zeile)}
+.maapp .mx-team .mx-trow.mx-team-unread{background:color-mix(in srgb,var(--c,var(--mx-gold)) 5%,transparent)}
+.maapp .mx-team :is(.mx-trow,.mx-rows .mx-row):hover{background:color-mix(in srgb,var(--c,var(--mx-gold)) 7%,transparent)}
+.maapp .mx-team :is(.mx-trow,.mx-rows .mx-row)::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--sp-1)*.75);background:var(--c,var(--mx-gold))}
+.maapp .mx-team .mx-cav,.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-cav{background:var(--c,var(--mx-gold))}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{background-color:var(--mx-mix-team-kopf)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{background-image:none;background-color:var(--mx-mix-team-faden)}
+@media (max-width:63.9375em){
+  .maapp .mx-team :is(.mx-trow,.mx-rows .mx-row){position:relative;background:var(--mx-mix-team-zeile)}
+.maapp .mx-team .mx-trow.mx-team-unread{background:color-mix(in srgb,var(--c,var(--mx-gold)) 5%,transparent)}
+  }
+/* le lavis de la page en plein écran : la même famille froide, encore plus voilée */
+html[data-ma-team-voll] .maapp:has(.mx-team-dk){background:var(--mx-mix-team-voll)}
+/* ---------- ⑥ LE TÉLÉPHONE AUSSI (Wilfrid, 09.11 : « fais de même pour le Team MA mobile », puis
+   « multicolore j'ai dit »). Au bureau la liste montrait les Abteilungen, donc ses couleurs ; au
+   téléphone le haut de la liste n'est que des Baustellen, et elles partageaient un seul or : une bande
+   monochrome. fadenFarbe.js donne maintenant à chaque fil sa teinte stable — ici on la rend VISIBLE à la
+   taille d'un pouce : voile un peu plus franc qu'au bureau (l'écran est petit, la couleur doit se lire
+   d'un coup d'œil), filet de couleur plus large, disque plus grand, filets entre les lignes, et un
+   enfoncement coloré sous le doigt. Tout reste un VOILE : la surface se voit dessous. */
+@media (max-width:63.9375em){
+    .maapp .mx-team :is(.mx-trow,.mx-rows .mx-row)::before{width:calc(var(--sp-1)*.75);top:0;bottom:0;border-radius:0}
+  .maapp .mx-team .mx-tl-body>.mx-trow+.mx-trow{box-shadow:inset 0 calc(var(--sp-1)/4) 0 color-mix(in srgb,var(--tinte) 7%,transparent)}
+  .maapp .mx-team .mx-trow .mx-cav{width:calc(var(--sp-7) + var(--sp-2));height:calc(var(--sp-7) + var(--sp-2))}
+  .maapp .mx-team .mx-trow .mx-l1 b{font-size:var(--mx-fs-lg)}
+  /* le fil au téléphone : le même voile de teinte, l'en-tête clair, la bulle à la largeur du pouce */
+  .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs .mx-bm{max-width:min(68ch,94%)}
+  .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{padding-block:var(--sp-2)}
+}
+/* ---------- ⑤ L'EN-TÊTE DU FIL, ET DES DÉGRADÉS TRANSPARENTS (Wilfrid, 09.11, deux mots de suite :
+   « l'entête de Disposition ne me plaît pas », puis « le dégradé doit être plus ou moins transparent »).
+   L'en-tête était une dalle presque noire barrant tout le volet : lourde, et la sortie « Zurück » y
+   disparaissait, sombre sur sombre. Sa propre capture montre l'inverse — un en-tête CLAIR, un disque de
+   couleur, le titre en encre, le sous-titre en gris.
+   Et la règle qui vaut pour TOUT ce lot : un dégradé ne peint plus une couleur pleine, il VOILE. Chaque
+   dégradé part de la teinte du fil mêlée à « transparent » et s'efface sur la surface — la couleur passe
+   par-dessus, elle ne remplace rien. D'où background-color (la surface) + background-image (le voile). */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h{background-color:var(--mx-mix-team-kopf);color:var(--tinte);border-radius:0;box-shadow:inset 0 calc(-1*var(--sp-1)/4) 0 color-mix(in srgb,var(--tinte) 9%,transparent);padding-block:clamp(var(--sp-2),.9vw,var(--sp-3))}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h b{color:var(--tinte)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h small{color:var(--tx-muted)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-ib0{color:color-mix(in srgb,var(--c,var(--mx-gold)) 55%,var(--tinte))}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-ch-h .mx-cav{box-shadow:0 12px 24px -12px var(--c,var(--mx-gold))}
+/* la sortie du plein écran redevient lisible : la pastille d'or du reste de l'écran, plus le verre sur nuit */
+.maapp .mx-ch-h>.mx-team-voll{color:var(--mx-gold-tief);background:color-mix(in srgb,var(--mx-gold) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-gold) 34%,transparent)}
+.maapp .mx-ch-h>.mx-team-voll:hover{background:color-mix(in srgb,var(--mx-gold) 26%,transparent)}
+/* même dans l'état « on est en plein écran » : une pastille claire, pas une dalle noire sur un en-tête clair */
+.maapp .mx-ch-h>.mx-team-voll[aria-pressed="true"]{color:var(--mx-gold-tief);background:color-mix(in srgb,var(--mx-gold) 30%,transparent);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) color-mix(in srgb,var(--mx-gold-tief) 55%,transparent)}
+/* les voiles du reste du fil : la surface dessous, la couleur par-dessus */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{background-color:var(--mx-mix-team-faden)}
+[data-theme="dark"] /* ---------- le rendu « WhatsApp » : lien court, carte en pastille, pli des longs messages ---------- */
+.maapp .mx-team-link{color:var(--mx-gold-tief);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;overflow-wrap:break-word}
+.maapp .mx-team-link[data-karte]{display:inline-flex;align-items:center;gap:5px;padding:1px 10px 1px 8px;border-radius:999px;text-decoration:none;color:var(--mx-nacht);background:color-mix(in srgb,var(--mx-gold) 36%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-gold-tief) 34%,transparent)}
+.maapp .mx-team-link[data-karte]::before{content:"➤";font-size:.78em;line-height:1}
+.maapp .mx-bm.me .mx-team-link{color:var(--mx-auf-nacht)}
+.maapp .mx-bm.me .mx-team-link[data-karte]{color:var(--mx-nacht)}
+.maapp .mx-team-mehr{display:block;margin-top:6px;padding:0;font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark);letter-spacing:.04em;text-transform:uppercase;color:var(--mx-gold-tief);background:none;text-align:left}
+.maapp .mx-bm.me .mx-team-mehr{color:color-mix(in srgb,var(--mx-auf-nacht) 86%,transparent)}
+[data-theme="dark"] .maapp .mx-team-link{color:var(--mx-gold)}
+[data-theme="dark"] .maapp .mx-bm.me .mx-team-link,[data-theme="dark"] .maapp .mx-bm.me .mx-team-mehr{color:var(--mx-gold-tief)}
+/* ---------- ⑧ « NEU IN TEAM » (Heute) — tâche (a) de A : le même rendu que dans un fil de Team, un
+   aperçu COURT, et plusieurs messages du même expéditeur sur UNE ligne.
+   Avant : le texte brut tombait en pavé dans la carte — un plan de semaine de la Dispo y prenait dix
+   lignes et poussait tout le reste de Heute vers le bas. Maintenant : première ligne en titre sur une
+   seule ligne (ellipse), deux lignes de corps au plus (line-clamp), puis « Im Team lesen › ». Le
+   groupage est dans neuInTeamVorschau.js ; ici, seulement le dessin. Bureau et téléphone : la carte a
+   la même forme, le téléphone donne juste un peu plus d'air sous le doigt. ---------- */
+.maapp [data-anker="heute.neu-in-team"] .mx-msg p{margin:0;line-height:1.45}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-titel{display:block;color:var(--tinte);font-weight:var(--mx-fw-stark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-rest{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;color:var(--tx-muted)}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-zahl{display:inline-block;margin-top:calc(var(--sp-1)/2);padding:0 var(--sp-2);border-radius:999px;background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));color:var(--mx-gold-tief);font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark);letter-spacing:.02em}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-lesen{position:relative;display:inline-flex;align-items:center;margin-top:calc(var(--sp-1)/2);padding:0;border:0;background:transparent;color:var(--mx-gold-tief);font-size:var(--mx-fs-sm);font-weight:var(--mx-fw-stark);letter-spacing:.01em;cursor:pointer}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-lesen:hover{text-decoration:underline}
+/* la cible du pouce fait --mx-ziel sans gonfler la ligne : une zone transparente hors du flux (même geste que .mx-zu-i) */
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-lesen::after{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;min-width:var(--mx-ziel);height:var(--mx-ziel)}
+.maapp [data-anker="heute.neu-in-team"] .mx-msg .mx-team-link{font-weight:var(--mx-fw-stark)}
+@media (max-width:63.9375em){.maapp [data-anker="heute.neu-in-team"]>.mx-msgs>.mx-msg{padding-block:var(--sp-3)}}
 `;
 
 // Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).

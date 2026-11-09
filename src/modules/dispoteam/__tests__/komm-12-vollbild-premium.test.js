@@ -53,6 +53,31 @@ describe("KOMM-12 · Vollbild de Team (Dispo)", () => {
   });
 });
 
+describe("KOMM-12 · plein écran au TÉLÉPHONE aussi", () => {
+  it("« enlève dans la version mobile l'entête … par défaut en vollmodus » : l'attribut se pose sur tout écran", () => {
+    const v = readFileSync("src/modules/dispoteam/komm/KommVollbild.jsx", "utf8");
+    expect(v).toContain("const an = voll;");
+    expect(v).not.toContain("const an = voll && bureau;");
+    // la barre « Zurück » reste un geste de bureau ; au téléphone la barre du bas sert de sortie
+    expect(v).toContain("if (!bureau) return null;");
+    // ce que l'attribut masque : l'en-tête (mainbar), la bande Kommunikation, la barre latérale
+    for (const sel of [".shell>.main>.mainbar", ".content>.zentrale", ".shell>.side"]) expect(CSS).toContain("html[data-komm-voll] " + sel);
+  });
+});
+
+describe("KOMM-12 · plus rien de figé dans la liste", () => {
+  it("« je ne veux plus que quelque chose reste figé. Tout doit défiler » : au téléphone toute la vue liste défile", () => {
+    // un SEUL défileur, la vue entière (.app) : rubriques, titre, recherche, filtres partent avec les chats
+    expect(BLOC).toMatch(/\.app\[data-view="list"\]\{overflow-y:auto/);
+    expect(BLOC).toMatch(/\.app\[data-view="list"\]>#left>#clist\{flex:none;min-height:auto;max-height:none;overflow:visible\}/);
+    expect(BLOC).toMatch(/\.app\[data-view="list"\]>#left\{height:auto;min-height:0;max-height:none;overflow:visible\}/);
+  });
+  it("au bureau, la colonne des chats défile d'un bloc (titre, recherche, filtres compris)", () => {
+    expect(BLOC).toMatch(/@media \(min-width:721px\) and \(min-height:521px\)\{\s*#komm-maquette\.teamapp:not\(\[data-fluid\]\) #left\{overflow-y:auto/);
+    expect(BLOC).toMatch(/#left>#clist\{flex:none;min-height:auto;overflow:visible\}/);
+  });
+});
+
 describe("KOMM-12 · la couleur voulue par Wilfrid", () => {
   // les LAVIS de surface du bloc : color-mix(<teinte d'identité> N%,transparent) dans une déclaration
   // de fond. Hors du compte : les pilules PLEINES (un état choisi garde son contraste — filtre, sorte
@@ -79,9 +104,17 @@ describe("KOMM-12 · la couleur voulue par Wilfrid", () => {
       expect(BLOC).toMatch(new RegExp(`${sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[^{]*\\{[^}]*gradient\\(`));
   });
 
-  it("« le dégradé doit être léger / plus transparent encore » : aucun lavis de fond au-dessus de 20 %", () => {
-    const trop = lavis.filter((l) => l.pct > 20).map((l) => `${l.pct}% ${l.teinte} — ${l.regle}`);
-    expect(trop).toEqual([]);
+  it("« le dégradé doit être léger » puis « l'or … à 97 % transparent », « tendre vers le blanc » : or ≤ 3 %, le reste ≤ 5 %", () => {
+    // seule la ligne OUVERTE de la liste garde un peu plus (on doit voir ce qui est choisi) : 14 % au plus
+    const ouverte = (l) => /#clist \.row\[aria-current="true"\]/.test(l.regle);
+    const or = lavis.filter((l) => /akzent|kp-c4/.test(l.teinte) && !ouverte(l) && l.pct > 3).map((l) => `${l.pct}% ${l.teinte} — ${l.regle}`);
+    const reste = lavis.filter((l) => !/akzent|kp-c4/.test(l.teinte) && !ouverte(l) && l.pct > 5).map((l) => `${l.pct}% ${l.teinte} — ${l.regle}`);
+    const sel = lavis.filter((l) => ouverte(l) && l.pct > 14).map((l) => `${l.pct}% ${l.teinte}`);
+    expect(or).toEqual([]);
+    expect(reste).toEqual([]);
+    expect(sel).toEqual([]);
+    // et le vieux fond crème/doré plein (KOMM-11) ne revient pas sous les lignes
+    expect(BLOC).toMatch(/#clist \.row\[aria-current="true"\]\{background-color:transparent!important\}/);
   });
 
   it("« multicolore, pk toujours l'orange ? » : la couleur du fil porte l'écran, l'or n'est plus systématique", () => {

@@ -15,6 +15,8 @@ import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 const g = abteilungIkone("disposition");
 import { GESENDET_AN_STELLE, themenSatz } from "../schale/mitteilung-themen.js";
 import I from "./Ikon.jsx";
+import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
+import TeamVollbildKnopf from "./TeamVollbild.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
@@ -23,7 +25,7 @@ const tagWort = (ts, jetzt) => { const d = new Date(ts); if (Number.isNaN(+d)) r
   return d.toDateString() === h.toDateString() ? "Heute" : d.toDateString() === g.toDateString() ? "Gestern" : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }); };
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 
-export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null }) {
+export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null, vb = null }) {
   const [txt, setTxt] = useState("");
   const [topic, setTopic] = useState(t0);
   const [ed, setEd] = useState(null);   // G1 : { id, text } du message en cours de modification
@@ -60,12 +62,13 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if (r && !r.ok && r.grund) toast(tt(r.grund), "warn");
   };
   return (
-    <div className="mx-chat mx-team-dispo" data-anker="ma-team-b1.dispo">
+    <div className="mx-chat mx-team-dispo" data-anker="ma-team-b1.dispo" style={{ "--c": g.farbe }}>
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
         {/* FIX-TEAM 09.11 (ordre de Wilfrid : une émoticône par Abteilung, plus d'initiales) : la Disposition de la table partagée */}
         <span className="mx-cav lg" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span>
         <span className="mx-tx"><b>{tt("Disposition")}</b><small>{tt(TOPICS[topic])}</small></span>
+        {vb && <TeamVollbildKnopf {...vb} tt={tt} stelle="fil" />}
       </div>
       <div className="mx-msgs">
         {faden.length ? faden.map((m, i) => (
@@ -82,7 +85,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
                   <button type="button" className="mx-mini" data-a="w-dispo-ok" onClick={speichern}>{tt("OK")}</button>
                   <button type="button" className="mx-mini" data-a="w-dispo-ed-zu" aria-label={tt("Abbrechen")} onClick={() => setEd(null)}>{"✕"}</button>
                 </span>
-              ) : <span className="mx-txt">{m.text}{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
+              ) : <span className="mx-txt"><NachrichtText text={m.text} tt={tt} />{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
               <span className="mx-tm2">{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
               {!nurLesen && darfAendern(m, jetzt) && !(ed && ed.id === m.id) && (
                 <span className="mx-acts" data-anker="ma-team-b1.dispo-aendern">

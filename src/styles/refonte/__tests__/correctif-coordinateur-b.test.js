@@ -62,10 +62,16 @@ describe("refonte · correctif coordinateur b", () => {
     expect(wert(regel(basis, ZK), "padding")).toBe("11px var(--sz-x)");
   });
 
-  it("5 · au telephone, les Bereiche sous la tete du module passent a la ligne", () => {
+  // 09.11.2026, Wilfrid (captures téléphone) : « les entêtes sous forme de lignes », « aucun dashboard en bas des
+  // entêtes », « la deuxième ligne doit juste être des menus ». Ce banc verrouillait l'ancien rendu (Bereiche en
+  // pilules qui passent à la ligne sous une tête de module) ; il verrouille désormais le nouveau, aussi strict.
+  it("5 · au telephone, la tete du module disparait et ses Bereiche sont UNE ligne de menu qui defile en elle-meme", () => {
+    expect(wert(regel(telefon, MK), "display")).toBe("none");
     const m = regel(telefon, MB);
-    expect(wert(m, "flex-wrap")).toBe("wrap");
-    expect(wert(m, "overflow")).toBe("visible");
+    expect(wert(m, "flex-wrap")).toBe("nowrap");
+    expect(wert(m, "overflow-x")).toBe("auto");
+    expect(wert(m, "overflow-y")).toBe("hidden");
+    expect(wert(m, "background")).toBe("transparent");   // pas une seconde bande nuit : un menu
     expect(telefon).not.toMatch(/\.mod-bereiche::-webkit-scrollbar/);
   });
 
@@ -84,13 +90,14 @@ describe("refonte · correctif coordinateur b", () => {
     for (const fond of ["#313A4A", "#2A364B", "#243049"]) expect(kontrast(mix, fond)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("5 bis · au telephone, un libelle de Bereich reste DANS son bouton (le bouton se borne a la ligne, le libelle passe a la ligne)", () => {
-    expect(wert(regel(telefon, `${MB} .mod-bereich`), "max-width")).toBe("100%");
-    expect(wert(regel(telefon, `${MB} .mod-bereich`), "flex")).toBe("0 1 auto");
-    expect(wert(regel(telefon, `${MB} .mod-bereich .ln-card-t`), "white-space")).toBe("normal");
-    // un libelle de Bereich est fait de MOTS : coupure de secours « break-word », jamais « anywhere »
+  it("5 bis · au telephone, un onglet de Bereich garde son libelle entier sur une ligne, l actif porte le trait d or", () => {
+    const o = regel(telefon, `${MB} .mod-bereich`);
+    expect(wert(o, "flex")).toBe("0 0 auto");
+    expect(wert(o, "white-space")).toBe("nowrap");
+    expect(wert(regel(telefon, `${MB} .mod-bereich .ln-card-t`), "white-space")).toBe("nowrap");
+    expect(wert(regel(telefon, `${MB} .mod-bereich.an`), "border-bottom")).toBe("2px solid var(--akzent)");
+    // un libelle de Bereich est fait de MOTS : jamais de coupure « anywhere »
     // (garde maison src/__tests__/v10.ein-wort-bricht-nicht-in-der-mitte.test.js)
-    expect(wert(regel(telefon, `${MB} .mod-bereich .ln-card-t`), "overflow-wrap")).toBe("break-word");
     expect(telefon).not.toMatch(/overflow-wrap\s*:\s*anywhere/);
   });
 

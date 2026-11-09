@@ -137,6 +137,8 @@ export const REFONTE_KOPF_CSS = `
 /* 06.11 (inventaire coque B5) : au téléphone, le titre ne se coupe plus au milieu d'un mot (« Abweich|ungen ») ; césure allemande (html lang=de) */
 /* TÉLÉPHONE : le fil passe à la ligne plutôt que de pousser l'étoile et le lien hors de l'écran. */
 @media (max-width:620px){.shell .main>.mainbar+.nav-faden{flex-wrap:wrap;row-gap:2px;max-width:100%}.shell .main>.mainbar+.nav-faden .nav-faden-liste{flex:1 1 auto;min-width:0;flex-wrap:wrap}}
+/* 09.11.2026, Wilfrid (capture LN téléphone) : le fil tient sur UNE ligne — le lien ne descend plus seul à la ligne ; les étapes se raccourcissent (…), étoile et lien restent à droite. */
+@media (max-width:620px){.shell .main>.mainbar+.nav-faden{flex-wrap:nowrap;align-items:center;gap:2px}.shell .main>.mainbar+.nav-faden>.nav-faden-zurueck{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shell .main>.mainbar+.nav-faden>.nav-faden-liste{flex:0 0 0}.shell .main>.mainbar+.nav-faden>.nav-faden-stern{margin-left:auto}.shell .main>.mainbar+.nav-faden>:is(.nav-faden-stern,.nav-faden-link){flex:0 0 auto}}
 @media (max-width:620px){.shell .main>.mainbar>.mainbar-t{overflow-wrap:normal;word-break:normal;hyphens:auto}}
 /* ---- fin REFONTE · KOPF ---- */
 `;
