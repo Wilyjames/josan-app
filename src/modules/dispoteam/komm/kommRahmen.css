@@ -1093,3 +1093,10 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 @container komm (min-width:721px) and (max-width:900px){
   #komm-maquette.teamapp .app>#right.right{grid-column:auto;grid-row:auto;width:min(var(--km-rechts-max),calc(100% - var(--sp-4) * 2))}
 }
+/* ⑤ Wilfrid, capture de prod (téléphone, 09.11 18:20) : en défilant la liste, la carte blanche s'arrêtait à la hauteur de l'écran et
+      les chats continuaient DESSOUS, hors de la carte. La grille de .app (vue liste, une colonne) plafonnait sa 2ᵉ rangée à la
+      hauteur de .app — même en auto / max-content. Au téléphone, en vue LISTE, seule #left est montrée (rail, fil et panneau sont
+      masqués) : .app y redevient un bloc, et la carte suit toute la liste. */
+@media (max-width:720px),(max-height:520px) and (max-width:1000px){
+  #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]{display:block}
+}
