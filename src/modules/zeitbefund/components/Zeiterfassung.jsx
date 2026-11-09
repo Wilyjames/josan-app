@@ -38,7 +38,7 @@ import SichtbarBlock from "../../../components/SichtbarBlock.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import MindestGrundFeld from "./MindestGrundFeld.jsx"; import { mindestGrundFehler, mindestGrundPflicht, mindestStammdatenLesen, MINDEST_SD_QK } from "../../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 2c : champ d'heure maison chez la Sakra
@@ -442,22 +442,22 @@ export default function Zeiterfassung({
   // ------------------------------------------------------------
   // Décision 40 : LE NACHTRAG. Même argument que le décompte, plus le motif
   // d'après la clôture ; la porte tient le profil, le mois et la trace.
-  const nachtragen = (z, { minuten, kategorie, text, grund, beleg = null }) => mitLauf(async () => {
+  const nachtragen = (z, { minuten, kategorie, text, grund, beleg = null, mindestGrund = "" }) => mitLauf(async () => {
     const d = z.doppel;
     await zeitbefundRepository.abrechnungNachtragen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten), kategorie, text, grund, beleg,
+      minuten: minutenZahl(minuten), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "",
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       satzCentProStunde: satzFuer(saetzeCent, z),
       akteur, rolle: drole, clientRequestId: neuerRuf() });
     sage(tt("Nachtrag eingetragen — der Monat bleibt geschlossen."));
   });
 
-  const abrechnen = (z, { minuten, kategorie, text, beleg = null }) => mitLauf(async () => {
+  const abrechnen = (z, { minuten, kategorie, text, beleg = null, mindestGrund = "" }) => mitLauf(async () => {
     const d = z.doppel;
     await zeitbefundRepository.abrechnungSetzen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten), kategorie, text, beleg,
+      minuten: minutenZahl(minuten), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "",   // ⑨ : der Grund unter dem 8-h-Minimum
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
@@ -1396,9 +1396,9 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   const [minuten, setMinuten] = useState("");
   const [kategorie, setKategorie] = useState("");
   const [text, setText] = useState("");
-  const [nachtragGrund, setNachtragGrund] = useState("");
+  const [nachtragGrund, setNachtragGrund] = useState(""); const [mindestGrund, setMindestGrund] = useState("");   // ⑨
   const [belegId, setBelegId] = useState("");
-  const dokQ = useQuery({ ...dokumenteListeAbfrage(), enabled: !!offen });
+  const dokQ = useQuery({ ...dokumenteListeAbfrage(), enabled: !!offen }); const sdQ = useQuery({ queryKey: MINDEST_SD_QK, queryFn: mindestStammdatenLesen, enabled: !!offen });   // ⑨ : Minijob (Vertrag) wie die Porte
   // (K4-GPT-PERF-D2 : vorher eigener Schlüssel und der ganze Katalog, unter tables die ganze Zeile state:dokumente)
   const baustelleKey = z.ort && z.ort.weekTag != null && z.ort.bi != null
     ? `${z.ort.weekTag}|${z.ort.bi}` : "";
@@ -1430,7 +1430,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   // Ce que la PORTE refuserait de ce formulaire, posé par la même règle
   // pure : l'écran ne se donne pas raison à sa place.
   const formFehler = abrechnungFehler({ kategorie, text, minuten, datum: z.tag })
-    || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "");
+    || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "") || mindestGrundFehler({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name, mindestGrund });   // ⑨
   // LE REGARD DÉJÀ POSÉ, CALCULÉ ICI ET PAS DANS L'ATTRIBUT. Une flèche
   // (`=>`) écrite dans un `disabled` coupe la balise en deux pour tout
   // lecteur de texte — le banc de rendu de Z2 lit `<button …>` jusqu'au
@@ -1457,10 +1457,10 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
     try {
       if (offen === "nachtrag") {
         if (!nachtrag || !nachtrag.onNachtrag) return;
-        await nachtrag.onNachtrag(z, { minuten, kategorie, text, grund: nachtragGrund, beleg });
+        await nachtrag.onNachtrag(z, { minuten, kategorie, text, grund: nachtragGrund, beleg, mindestGrund });
       } else {
         if (!onAbrechnen) return;
-        await onAbrechnen(z, { minuten, kategorie, text, beleg });
+        await onAbrechnen(z, { minuten, kategorie, text, beleg, mindestGrund });
       }
     } catch {
       // Le motif est dit par la porte elle-meme (`mitLauf` toaste) : ici, on
@@ -1468,7 +1468,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
       return;
     }
     setOffen(""); setMinuten(""); setKategorie(""); setText("");
-    setNachtragGrund(""); setBelegId("");
+    setNachtragGrund(""); setBelegId(""); setMindestGrund("");
   };
 
   return (
@@ -1524,7 +1524,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
       {abr ? (
         <div className="ze-abr-grund" data-anker="ze-abr-grund">
           <span className="wchip slate ze-chip">{tt(abr.label || "Sonstiges")}</span>
-          <span className="ze-abr-text">{abr.text}</span>
+          <span className="ze-abr-text">{abr.text}</span>{abr.mindestGrund ? <span className="ze-abr-q" data-anker="ze-abr-mindest-grund">{tt("8-h-Minimum")}: {abr.mindestGrund}</span> : null}
           <span className="ze-abr-q">
             {abr.akteur ? abr.akteur : tt("unbekannt")}
             {abr.ts ? ` · ${abr.ts.slice(0, 16).replace("T", " ")}` : ""}
@@ -1614,7 +1614,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
                 onCommit={setNachtragGrund} />
             </label>
           ) : null}
-          {/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
+          {mindestGrundPflicht({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name }) ? <MindestGrundFeld value={mindestGrund} onCommit={setMindestGrund} /> : null}{/* Décision 41 : la pièce, CHOISIE dans le dépôt existant — aucun
               champ de fichier ici, donc aucun second magasin. Facultative. */}
           <label className="ze-abr-feld ze-abr-feld-breit">
           <span className="ze-abr-l">{tt("Beleg")}</span>

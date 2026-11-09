@@ -43,7 +43,7 @@
 //  `seriellesRepository` / `sSeriell`, donc par la file qui réessaie. Une
 //  saisie hors ligne attend, elle ne se perd pas et ne ment pas.
 // ============================================================
-import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"; import { mindestGrundPruefen } from "../lohn/mindestGrund.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
@@ -807,12 +807,12 @@ const _roh = {
   //  regard des trois ne bloque pas la paie, il la rend visible.
   // ============================================================
   async abrechnungSetzen({ sid, tag, person, ort, minuten, kategorie, text,
-    beleg = null, vorschlagMinuten = null, satzCentProStunde = null,
+    beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "",   // ⑨ : der Grund unter dem 8-h-Minimum, die Funktion der Schicht (999 = Büro)
     akteur, rolle, clientRequestId = null } = {}) {
     const rFehler = abrechnungRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
-    if (aFehler) throw new Error(aFehler);
+    if (aFehler) throw new Error(aFehler); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund });   // ⑨ : ohne Grund unter 8 h — Refus, der Boden bleibt
     // Décision 41 : la pièce est une RÉFÉRENCE au dépôt, ou rien.
     const belegRef = belegNorm(beleg);
     const id = zeitbefundId({ sid, tag, person });
@@ -888,7 +888,7 @@ const _roh = {
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
       version, akteur: clean(akteur) || null, rolle: clean(rolle) || null,
-      clientRequestId: ruf,
+      clientRequestId: ruf, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}),
       ts: jetztIso(), gesehen: null, gesehenVon: null, zurueckgenommen: null };
     await zusatzSchreiben(id, (alt) => {
       const z = leeresZusatz(alt, { sid, tag, person, ort });
@@ -898,7 +898,7 @@ const _roh = {
     await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_abgerechnet",
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: vor == null ? null : String(vor), nachher: String(abr),
-      grund: clean(text),
+      grund: clean(text) + (clean(mindestGrund) ? ` · 8-h-Minimum : ${clean(mindestGrund)}` : ""),
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null, abrechnungId: eintrag.id },
       details: { kategorie: clean(kategorie),
@@ -906,7 +906,7 @@ const _roh = {
         abweichungMinuten: eintrag.abweichungMinuten,
         abweichungCent: eintrag.abweichungCent,
         vorschlagFehlt: abw ? abw.vorschlagFehlt : null,
-        beleg: belegRef ? (belegRef.name || belegRef.id) : null } });
+        beleg: belegRef ? (belegRef.name || belegRef.id) : null, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}) } });
     // LA CLOCHE VERS LES TROIS. Best-effort : une cloche qui tombe ne doit pas
     // annuler un décompte déjà écrit (Doctrine B). Le Verlauf, lui, est déjà
     // passé — la trace ne dépend pas du réseau.
@@ -1002,12 +1002,12 @@ const _roh = {
   //  en vigueur commande (append-only, garde n°158), et le premier reste lu.
   // ============================================================
   async abrechnungNachtragen({ sid, tag, person, ort, minuten, kategorie, text,
-    grund, beleg = null, vorschlagMinuten = null, satzCentProStunde = null,
+    grund, beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "",
     akteur, rolle, clientRequestId = null } = {}) {
     const rFehler = nachtragRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
-    if (aFehler) throw new Error(aFehler);
+    if (aFehler) throw new Error(aFehler); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund });   // ⑨
     if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND);
     const belegRef = belegNorm(beleg);
     const id = zeitbefundId({ sid, tag, person });
@@ -1059,7 +1059,7 @@ const _roh = {
       minuten: abr, vorschlagMinuten: vor, satzCentProStunde: satz,
       abweichungMinuten: abw ? abw.minuten : null,
       abweichungCent: abw ? abw.euroCent : null,
-      version, akteur: wer, rolle: clean(rolle) || null, clientRequestId: ruf,
+      version, akteur: wer, rolle: clean(rolle) || null, clientRequestId: ruf, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}),
       ts, gesehen: null, gesehenVon: null, zurueckgenommen: null,
       nachtrag: { grund: clean(grund), von: wer, ts, monat } };
     await zusatzSchreiben(id, (alt) => {
@@ -1070,7 +1070,7 @@ const _roh = {
     await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_nachtrag",
       akteur: wer, rolle: rolle || null,
       vorher: vor == null ? null : String(vor), nachher: String(abr),
-      grund: clean(grund),
+      grund: clean(grund) + (clean(mindestGrund) ? ` · 8-h-Minimum : ${clean(mindestGrund)}` : ""),
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null, abrechnungId: eintrag.id, monat },
       details: { nachtrag: true, monat, text: clean(text), kategorie: clean(kategorie),
@@ -1078,7 +1078,7 @@ const _roh = {
         abweichungMinuten: eintrag.abweichungMinuten,
         abweichungCent: eintrag.abweichungCent,
         vorschlagFehlt: abw ? abw.vorschlagFehlt : null,
-        beleg: belegRef ? (belegRef.name || belegRef.id) : null } });
+        beleg: belegRef ? (belegRef.name || belegRef.id) : null, ...(clean(mindestGrund) ? { mindestGrund: clean(mindestGrund) } : {}) } });
     // La cloche vers les trois regards — un Nachtrag change un mois que le
     // Steuerberater a peut-être déjà reçu : personne ne doit l'apprendre par
     // le fichier. Best-effort (Doctrine B) : la trace est déjà passée.

@@ -511,7 +511,7 @@ export function abrechnungVon(zb) {
     kategorie: clean(e.kategorie) || null,
     label: abrechnungKategorieLabel(e.kategorie) || null,
     text: clean(e.text) || null,
-    beleg: e.beleg || null,
+    beleg: e.beleg || null, ...(clean(e.mindestGrund) ? { mindestGrund: clean(e.mindestGrund) } : {}),   // 09.11.2026 · LN-OPTIMIERUNG ⑨
     akteur: clean(e.akteur) || null,
     rolle: clean(e.rolle) || null,
     ts: clean(e.ts) || null,
