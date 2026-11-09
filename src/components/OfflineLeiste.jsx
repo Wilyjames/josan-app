@@ -26,7 +26,7 @@ import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskade
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
-import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
+import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { quelleFehltGeteilt, quelleTexte, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
@@ -218,8 +218,8 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
       <span className="off-punkt" />
       <b>{tt("Quelle fehlt")}</b>
-      <span>{fehltGeteilt.lesefehler.map((k) => schluesselText(k).text).join(", ")} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
-    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className="off-leiste no-print" role="status" data-testid="sicht-hinweis" style={{ background: C.lineSoft }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{fehltGeteilt.eingeschraenkt.map((k) => schluesselText(k).text).join(", ")} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
+      <span>{quelleTexte(fehltGeteilt.lesefehler, (k) => schluesselText(k).text).join(", ")} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
+    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className="off-leiste no-print" role="status" data-testid="sicht-hinweis" style={{ background: C.lineSoft }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quelleTexte(fehltGeteilt.eingeschraenkt, (k) => schluesselText(k).text).join(", ")} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
   const teilHinweis = teilAb.length > 0 ? (
