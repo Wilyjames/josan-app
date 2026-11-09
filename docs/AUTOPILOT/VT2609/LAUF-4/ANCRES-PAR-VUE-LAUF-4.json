@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T06:11:48.423Z",
+ "erzeugtAm": "2026-11-09T06:56:48.039Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3471,
+  "ancresDansLeCode": 3473,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -26639,22 +26639,27 @@
    {
     "anker": "mitteilungen.faden",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 215
+    "zeile": 239
    },
    {
     "anker": "mitteilungen.schlange",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 229
+    "zeile": 253
    },
    {
     "anker": "mitteilungen.suche",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 243
+    "zeile": 270
+   },
+   {
+    "anker": "mitteilungen.suche-feld",
+    "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+    "zeile": 266
    },
    {
     "anker": "mitteilungen.zentrale",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 208
+    "zeile": 232
    },
    {
     "anker": "mlv",
@@ -27321,22 +27326,27 @@
    {
     "anker": "mitteilungen.faden",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 215
+    "zeile": 239
    },
    {
     "anker": "mitteilungen.schlange",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 229
+    "zeile": 253
    },
    {
     "anker": "mitteilungen.suche",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 243
+    "zeile": 270
+   },
+   {
+    "anker": "mitteilungen.suche-feld",
+    "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+    "zeile": 266
    },
    {
     "anker": "mitteilungen.zentrale",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 208
+    "zeile": 232
    },
    {
     "anker": "modul",
@@ -34388,6 +34398,11 @@
     "anker": "team.rail.set",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
     "zeile": 862
+   },
+   {
+    "anker": "team.rechts.gruppe.bearbeiten",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 83
    },
    {
     "anker": "team.rechts.suche",

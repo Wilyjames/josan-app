@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-09T06:11:53.527Z",
+ "erzeugtAm": "2026-11-09T06:56:51.568Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7873,
- "releve": 3979,
+ "releve": 3981,
  "noms": 6,
  "citations": 17,
  "dossier": [
@@ -5408,6 +5408,7 @@
       "team.rail.@src/modules/dispoteam/komm/KommTeam.jsx:847[ausdruck]",
       "team.rail.me@src/modules/dispoteam/komm/KommTeam.jsx:863",
       "team.rail.set@src/modules/dispoteam/komm/KommTeam.jsx:862",
+      "team.rechts.gruppe.bearbeiten@src/modules/dispoteam/komm/KommMenue.jsx:83",
       "team.rechts.suche@src/modules/dispoteam/komm/KommMenue.jsx:68",
       "team.rechts.suchen@src/modules/dispoteam/komm/KommMenue.jsx:80",
       "team.rechts.treffer@src/modules/dispoteam/komm/KommMenue.jsx:72",
