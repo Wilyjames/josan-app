@@ -1594,3 +1594,4 @@ Base 789859abbb ; coque e3280666c5. 8 fenêtres : B.ks2 5e47f00c73 (gardes), B1-
 - 00:28Z : PROD remise à 407c22c317 (ordre Wilfrid). B.finitions-ma session_013TyqLGuXwkyKkyxu9Zi81m (Sonnet) sur coord/b-finitions-ma, rendu ≤ 04:00Z.
 - 00:33Z : B.audit-serveur session_013TyqLGJ9TCBdebBQjaKZ3h (Opus, lecture seule) rendu ≤ 03:30Z ; consigne B.finitions-ma renvoyée.
 - 00:39Z : B.audit-serveur ARCHIVÉE (lot annulé par Wilfrid, rien poussé). B.finitions-ma = Material + Profil + Lesebestätigungen (Tank retiré, fait par 2c).
+- 01:12Z : finitions-ma = Profil seul (A pkg8). Revert Material e5e2 demandé. Tête b0f40d35c7 (ne pas prendre).
