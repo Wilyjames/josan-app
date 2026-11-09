@@ -206,7 +206,7 @@ async function maOeffnen(pa, ecran) {
   await pa.waitForTimeout(1500); await toastsZu(pa);
   if (ecran === "profil") {
     if (!(await klickAnker(pa, "ma-kopf-menu"))) return false;
-    const b = await knopf(pa, /^\s*M?\s*Profil\s*$/); if (!b) return false; await b.click(); await pa.waitForTimeout(1500);
+    const b = await knopf(pa, /^\s*[A-ZÄÖÜ]{0,3}\s*Profil\s*$/);   // la ligne du menu porte l'avatar : « M », « MA », « DH » + Profil if (!b) return false; await b.click(); await pa.waitForTimeout(1500);
   } else { await klickAnker(pa, `ma-tab-${ecran}`); await pa.waitForTimeout(1200); }
   return true;
 }
