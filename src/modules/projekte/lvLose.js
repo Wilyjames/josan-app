@@ -23,7 +23,7 @@
 //  totale du Los (et du projet entier), 25 % de la quantité totale de chaque
 //  position (LV + Nachtrag).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { isRegStorno, istGutschrift } from "../../lib/geld.js";
 
 export const LV_REST_SCHWELLE = 0.25;
@@ -202,7 +202,7 @@ export const LV_ALARM_EMPFAENGER = ["dispo:projektmanager", "dispo:chefin"];
 const STUFE_TEXT = { nachtrag: "≤ 25 % Rest — Nachtrag beantragen", erschoepft: "ausgeschöpft", ueber: "überschritten" };
 const ALARM = ["nachtrag", "erschoepft", "ueber"];
 const pctTxt = (rest, soll) => `${Math.round((soll > 0 ? rest / soll : 0) * 100)} %`;
-const eur = (x) => `${R2(x).toFixed(2).replace(".", ",")} €`;
+const eur = (x) => euro(R2(x));
 const deZ = (x) => String(R3(x)).replace(".", ",");
 
 export function lvAlarme(projekte = [], ctx = {}) {

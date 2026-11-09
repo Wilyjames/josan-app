@@ -195,7 +195,7 @@ describe("lv-lose L4 · 25 % de la somme totale du projet et les cloches", () =>
     const m = meldungen[0];
     expect(m).toMatchObject({ an: "dispo:projektmanager", typ: "lv_alarm", prioritaet: "wichtig", ziel: { view: "projekte" } });
     expect(m.titel).toBe("Muster · Los P-100: ≤ 25 % Rest — Nachtrag beantragen");
-    expect(m.text).toContain("Gesamtsumme Los: Rest 2400,00 € von 20400,00 € (12 %)");
+    expect(m.text).toContain("Gesamtsumme Los: Rest 2.400,00 € von 20.400,00 € (12 %)");
     expect(m.text).toContain("01.01.0010 [h] Einsatz Aufsicht: Rest 100 von 1000 h (10 %)");
     expect(lvAlarme([p(100, 100)], { reg: r(100, 100), zuordnung: z }).meldungen).toEqual([]);
     expect(lvAlarme([{ id: "x", titel: "ohne LV" }], {}).meldungen).toEqual([]);
