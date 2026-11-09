@@ -1,5 +1,5 @@
-# ÉTAT A — 09.11.2026 09:55Z (trains, prod, poses)
-PROD = coord/train-ecrans-2 @ 4e8d06069b, index-DIXa8ERk.js sur les 3 URL. Migrations 070000/070100/070200/100000 posées en prod ; manifeste réécrit, ausstehend = 030100 seul.
+# ÉTAT A — 09.11.2026 10:12Z (trains, prod, poses)
+PROD = coord/train-ecrans-2 @ 4e8d06069b (index-DIXa8ERk). Migrations 070000/070100/070200/100000 + 100100 (10:10Z) posées en prod.
 RÈGLE WILFRID (09:3x) : on DÉPLOIE DÈS QUE QUELQUE CHOSE EST PRÊT (pas d'attente « quand tout est fini »).
 TRAIN 3 (coord/train-ecrans-2, tr6) — banc en cours, prod dès vert :
 - CSS téléphone + tablette (onglets soulignés, bande d'un bloc, barre du haut tablette, raccord Kraftstoff/LN) ;
