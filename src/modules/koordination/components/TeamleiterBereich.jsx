@@ -11,7 +11,7 @@
 //    · ziele         — Tages-/Wochenziele (« erreicht ? ») + anlegen
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -1072,8 +1072,8 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
               <input className="inp sm w-kurz" aria-label={tt("Mitarbeiter")} placeholder={tt("Mitarbeiter …")}
                 value={fPerson} onChange={(e) => setFPerson(e.target.value)} /></div>
             <div className="taa-f wide"><span className="lbl">{tt("Suche")}</span>
-              <input className="inp sm w-text" aria-label={tt("Suche")} placeholder={tt("Titel oder Beschreibung …")}
-                value={fSuche} onChange={(e) => setFSuche(e.target.value)} /></div>
+              <FilterSuche label={tt("Suche")} platzhalter={tt("Titel oder Beschreibung …")}   /* SUCHE-MODULE : le filtre garde sa fonction, il prend le dessin de la barre */
+                wert={fSuche} setzen={setFSuche} /></div>
             <div className="taa-f taa-f-datum"><span className="lbl">{tt("Frist von")}</span>
               <DatumFeld className="inp w-datum" aria-label={tt("Frist von")} value={fFristVon}
                 onChange={(e) => setFFristVon(e.target.value)} /></div>
