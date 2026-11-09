@@ -47,11 +47,13 @@ describe("komm-rubriken · lecture", () => {
       .toEqual({ monat: "NOV", tag: "14", zeile: "Sa., 14. Nov. · 07:00 Uhr · Halle 1", zusagen: "3 Zusagen" });
     expect(terminAnzeige({ beginn: "kaputt" })).toBeNull();
   });
-  it("D10 : Schwarzes Brett et Eingänge épinglés ; Archiv Showroom sous « Archiviert »", () => {
+  // HOTFIX 09.11 (décision de Wilfrid, via A) : les côtés Dispo puis Mitarbeiter, jamais mélangés ; « Eingänge von Mitarbeitern »
+  //  (flux d'avis automatiques) n'est plus une ligne de chat — ce banc figeait l'ancien rendu, il dit le nouveau.
+  it("D10 : Ganzes Team du côté Dispo ; Alle et Schwarzes Brett épinglés du côté Mitarbeiter ; plus de ligne Eingänge ; Archiv Showroom sous « Archiviert »", () => {
     const z = chatZeilen({ brett: [{ titel: "Unterweisung", von: "MA-1", ts: iso(7, 30) }], eingaenge: [{ art: "urlaub", wer: "MA-17", ts: iso(6, 58) }], jetzt: JETZT, archiv: false });
-    expect(z.map((x) => x.id)).toEqual([FIX.alle, FIX.brett, FIX.team, FIX.eingang]);
-    expect(z[1].pv).toBe("Aushang: Unterweisung");
-    expect(z[3]).toMatchObject({ wer: "MA-17: ", pv: "Eingang: Urlaubsantrag · weiter in Anträge", u: 1, pin: true });
+    expect(z.map((x) => x.id)).toEqual([FIX.team, FIX.alle, FIX.brett]);
+    expect(z.map((x) => x.seite)).toEqual(["dispo", "ma", "ma"]);
+    expect(z[2].pv).toBe("Aushang: Unterweisung");
     expect(chatZeilen({ jetzt: JETZT, archiv: true }).map((x) => x.id)).toEqual([FIX.archiv]);
   });
 });

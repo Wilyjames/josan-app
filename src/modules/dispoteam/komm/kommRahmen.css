@@ -1118,3 +1118,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
    (#chead .who>.av, l.689, `background:` raccourci) remettait background-size à auto — la photo du groupe s'affichait à sa
    taille réelle, on n'en voyait qu'un coin. La miniature reprend le cadrage de Gruppeninfo. */
 #komm-maquette.teamapp #chead .who>.av.km-av-foto,#komm-maquette.teamapp .chead .who>.av.km-av-foto{background-color:var(--flaeche);background-size:cover;background-position:center;background-repeat:no-repeat}
+/* HOTFIX 09.11 (Wilfrid, via A) : la liste des chats en DEUX côtés titrés — « Disposition » puis « Mitarbeiter » ; jamais mélangés. */
+#komm-maquette.teamapp #clist .km-seite{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-3) var(--sp-2) var(--sp-1);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
+#komm-maquette.teamapp #clist .km-seite::after{content:"";flex:1;height:1px;background:var(--kp-hair)}
+#komm-maquette.teamapp #clist .km-seite:first-child{margin-top:var(--sp-1)}
