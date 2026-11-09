@@ -26,3 +26,19 @@ Aufgaben, comme la maquette. Le bouton le masque, et le choix est gardé par app
 planFolger (« Aus dem Wochenplan abgeleitet … ») n'est pas rendu dans Team.
 Captures : `premium/kopf-1440-hell-standard.png`, `premium/kopf-1440-dunkel-standard.png`. team-taps 1440/1024/390 VERT,
 mutant kopfbureau ROUGE ; vitest dispoteam 404 VERT après fusion du train.
+
+## Premium 2 (A 09.11 04:05Z, « nettement visible »)
+
+La couleur du fil ou du service porte maintenant l'écran :
+- l'en-tête du fil ouvert prend un dégradé de sa couleur, avec un trait bas coloré et un anneau coloré autour de l'avatar ;
+- la ligne active de la liste a un fond teinté de sa couleur, un liseré gauche de 4 px et un nom coloré ;
+- le rail des rubriques montre chaque rubrique en pastille de sa couleur (Chats or, Benachrichtigungen ambre, Postfach bleu, Aufgaben vert,
+  Anträge violet, Ausgang rouge, Anfragen sarcelle), et l'onglet actif en plein ;
+- les bulles des autres auteurs portent un liseré gauche et un fond dégradé de la couleur de l'auteur ;
+- les intertitres de jour et les puces du compositeur sont soignés : bordure, ombre, dégradé sur la puce active.
+
+Côté code : trois `--c` en ligne dans KommTeam.jsx (884 lignes, à longueur égale) ; tout le reste est en CSS dans kommRahmen.css.
+Avant | après (avant = Premium 1, après = Premium 2), à 1440 et 412, en clair et en sombre : `premium2/av-ap-*.png`.
+team-taps 1440/1024/412/390 VERT (contrastes ≥ 4,5 sur la ligne active et les intertitres), team-v39 14 tailles VERT,
+komm-mitteilungen-team VERT, vitest dispoteam + team-3css + team-gruppen VERT.
+Porte palette : non remesurée ; l'écart au-dessus du seuil est voulu et consigné, sur ordre de Wilfrid du 09.11 ~00:20Z.
