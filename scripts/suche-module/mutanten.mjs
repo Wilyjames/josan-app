@@ -31,6 +31,9 @@ const M = [
   { modul: "Kraftstoff · Kennzeichen du véhicule", datei: "src/modules/kraftstoff/sucheQuellen.js",
     alt: "felder: (a) => [a.name, ...baustellenVon(a), kennzeichen(a),", neu: "felder: (a) => [a.name, ...baustellenVon(a),",
     banc: "src/modules/kraftstoff/__tests__/suche-quellen-kraftstoff.test.js" },
+  { modul: "Controlling · Eigene Kosten effacées", datei: "src/modules/statistik/sucheQuellen.js",
+    alt: "filter((k) => k && s(k.id) && !k.deletedAt)", neu: "filter((k) => k && s(k.id))",
+    banc: "src/modules/statistik/__tests__/suche-quellen-controlling.test.js" },
 ];
 let gruen = 0;
 for (const m of M) {

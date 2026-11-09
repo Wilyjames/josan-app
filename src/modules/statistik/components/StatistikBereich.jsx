@@ -10,7 +10,7 @@
 //    · statkosten  — Kostenmodell : Kosten propres (flexible) + remontées
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
-import { useMemo, useState, useEffect, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState, useEffect, useRef } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
@@ -670,7 +670,7 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
   // Wortlaut 24.07 : toute Zuordnung porte le nom de son auteur et sa date.
   const wannWer = herkunftText(kp.decision);
   return (
-    <div className={"kf-item " + chip.farbe}>
+    <div className={"kf-item " + chip.farbe} data-such-key={"zuordnung:" + kp.id}>
       <div className="kf-item-h">
         {/* La case n'est offerte qu'à qui a le droit d'écrire : cocher une
             ligne qu'on ne peut pas décider serait une promesse en l'air. */}
@@ -1365,7 +1365,7 @@ export function RentabilitaetTab({ ctx, goto }) {
                 </tr></thead>
                 <tbody>
                   {res.zeilen.map((r) => (
-                    <tr data-anker="pm-rentabilitaet" key={r.baustelle} className={r.defizit ? "st-neg" : ""}>
+                    <tr data-anker="pm-rentabilitaet" data-such-key={"baustelle:" + r.baustelle} key={r.baustelle} className={r.defizit ? "st-neg" : ""}>
                       <td data-lbl={tt("Baustelle")}><b>{r.baustelle}</b></td>
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
                       <td className="r tnum" data-lbl={tt("Erlös")}>{eur(r.erloes)}</td>
@@ -1732,7 +1732,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
             {tt("Noch keine eigenen Kosten erfasst.")}</div>}
           <div className="kf-liste">
             {st.eigeneKosten.map((k) => (
-              <div key={k.id} className="kf-item blau">
+              <div key={k.id} className="kf-item blau" data-such-key={"eigene:" + k.id}>
                 <div className="kf-item-h"><b className="kf-item-t">💶 {kostenPositionLabel(k)}</b>
                   <span className="kf-chip blau">{k.satzModus === "satz"
                     ? `${eur(k.satz)} / ${k.einheit === "einsatz" ? tt("Einsatz") : tt("Einsatztag")}`
@@ -2061,6 +2061,10 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     periode, anker, sortBy, befund,
   });
   const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st };
+  // SUCHE-MODULE L4 : la MÊME liste de Zuordnung que l'écran (ZuordnungTab), et la recherche des quatre écrans du Controlling.
+  const suchZuordnung = useMemo(() => { const ein = allEinsaetze(data); const bs = [...new Set(ein.map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))].map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; }).filter((b) => b.baustelle && b.baustelle !== "—"); return kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, ein), decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen: bs }); }, [st.alleKosten, st.zuordnungen, st.einstellungen, data]);
+  const suchQuellen = useMemo(() => controllingSuchQuellen({ zeilen: rentab.res && rentab.res.zeilen, zuordnung: suchZuordnung, eigeneKosten: st.eigeneKosten, label: { kosten: kostenPositionLabel, kategorie: kostenKategorieLabel, status: (x) => tt(zuordnungStatusInfo(x).label) }, oeffnen: (zielView, k) => zuSchirm(zielView, k, { aktuelleView: view }) }), [rentab.res, suchZuordnung, st.eigeneKosten, view]);
+  const suchKopf = <SucheKopf modulId="controlling" quellen={suchQuellen} views={["statzuord", "rentab", "statkosten", "defizit"]} view={view} label={tt("Controlling durchsuchen")} platzhalter={tt("Baustelle, Kunde, Kostenposition oder Vorschlag suchen")} kurz={tt("Controlling durchsuchen")} />;
 
   // 05.09.2026, langue de design §7 — UN CONTENU DE FORME CONNUE CHARGE EN
   // SQUELETTE. L'ecran qui arrive est toujours le meme : un en-tete, une
@@ -2094,7 +2098,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
        de typographie scopées `.stk` (boutons, chiffres tabulaires). Deux
        moitiés d'un même écran ne peuvent pas parler deux langues de
        mise en page. Un seul cadre les tient — aucun comportement ne bouge. */
-    <div data-anker="statzuord" className="kf-lt stk">
+    <div data-anker="statzuord" className="kf-lt stk">{suchKopf}
       {/* 04.09.2026 — l'inventaire était rendu SANS profil : le sélecteur qui
           déplace des milliers d'euros restait ouvert à tout le monde, et sa
           ligne de Verlauf partait avec `akteur: undefined`. Il reçoit les deux.
@@ -2111,11 +2115,11 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   );
   // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
   // rouges d'abord, Ursachen/Entscheidungen/Simulation par Baustelle.
-  if (view === "rentab")    return (<>
+  if (view === "rentab")    return (<>{suchKopf}
     <WirtschaftCockpit ctx={ctx} />
     <RentabilitaetTab ctx={ctx} goto={goto} />
   </>);
-  if (view === "statkosten") return <KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} />;
+  if (view === "statkosten") return <>{suchKopf}<KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} /></>;
   // 30.09.2026 · §E1 (update 9 du concept, Wortlaut 219) — LA DEFIZITANALYSE
   // DEVIENT L'ÉCRAN WIRTSCHAFT. Le nouvel écran COIFFE l'ancien, il ne
   // l'efface pas : la clé de vue (`defizit`), les droits de `lib/roles.js` et
@@ -2123,11 +2127,11 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // poste que `DefizitTab` rend depuis le 07.08 reste consultable dessous.
   // « Anciens liens, noms, droits et exports préservés » : un écran neuf qui
   // fait disparaître le précédent oblige à rechercher ce qu'on lisait hier.
-  if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">
+  if (view === "defizit")   return (<div data-anker="statistik.wirtschaft">{suchKopf}
     <Wirtschaft ctx={ctx} /><ErloesSchirm data={data} rechnreg={rechnreg} fin={fin} drole={drole} toast={toast} schreibRechte={schreibRechte} />
     {/* 27.10.2026 · ORDRE DE WILFRID (« rien ne doit être redondant », choix « retirer l'ancien ») : `DefizitTab` n'est plus monté sous Wirtschaft — le détail par poste vit en ④, la liste des déficits au Wirtschafts-Cockpit, et la Baustelle de « Analysieren » est lue par Wirtschaft. */}
   </div>);
-  return <RentabilitaetTab ctx={ctx} goto={goto} />;
+  return <>{suchKopf}<RentabilitaetTab ctx={ctx} goto={goto} /></>;
 }
 
 // ============================================================
