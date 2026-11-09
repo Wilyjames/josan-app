@@ -474,7 +474,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
 
   // --- Ganzes Team (gruppe:dispo) ---
   const gruppe = useDispoGruppe();
-  const meinIch = useMemo(() => ({ email: ich.email, id: ich.kontoId, name: ich.name }), [ich.email, ich.kontoId, ich.name]);
+  const meinIch = useMemo(() => ({ email: ich.email, id: ich.kontoId, name: ich.name }), [ich.email, ich.kontoId, ich.name]);   const teamOffen = cur === FIX.team; useEffect(() => { if (!meinIch.email) return; gruppeLaden(meinIch, dispoProfiles).catch((e) => console.warn("[komm] Ganzes Team", e)); }, [meinIch, dispoProfiles, teamOffen]);   // Vollbild ⑤ (prod : « Ganzes Team » vide) : relu à l'ouverture et quand l'annuaire arrive — le 1er chargement (DispoTeamKopf) pouvait garder un annuaire vide
   const gruppeU = gruppe.bereit ? gruppeUngelesen(gruppe.nachrichten, meinIch) : 0;
 
   // --- L'épinglé et les Termine (RPC 20261108240000 / 240400, staging) : absent = rien d'affiché. ---
