@@ -26,8 +26,9 @@ const hash = (a, b) => createHash("sha256").update(APP.slice(a - 1, b).join("\n"
 describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien décider", () => {
   it("① le destinataire vient de la table de routage, le décideur de ENTSCHEID_RECHT", () => {
     expect(antragZiel("urlaub").kommtAn).toBe("Verwaltung");
-    expect(antragZiel("krank").kommtAn).toBe("Verwaltung");
-    expect(antragZiel("gespraech").kommtAn).toBe("Verwaltung");
+    // DÉCISION DE WILFRID 09.11.2026 (audit fonctions ③) : Krank → Verwaltung + Lohn ; Gespräch → Verwaltung + GF + EL.
+    expect(antragZiel("krank").kommtAn).toBe("Verwaltung & Lohnbuchhaltung");
+    expect(antragZiel("gespraech").kommtAn).toBe("Verwaltung, Geschäftsführung & Einsatzleitung");
     expect(antragZiel("sonstige").kommtAn).toBe(einreichenAbteilungLabel("sonstiges"));
     expect(antragZiel("vorschuss").kommtAn).toBe(einreichenAbteilungLabel("vorschuss"));
     expect(antragZiel("tausch").kommtAn).toBe("Disposition");
@@ -78,8 +79,9 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
     expect(ligne(22027)).toContain('"Optional"');
     expect(ligne(22062)).toContain('<span className="antrag-eur" aria-hidden="true">€</span>');
     // JETON A (B 15:56Z, décision B 3t74) : l'aide Krank dit le destinataire de la table de routage.
-    expect(ligne(22041)).toContain('{tt("Geht direkt an die Verwaltung. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}');
-    expect(antragZiel("krank").kommtAn).toBe("Verwaltung");
+    // DÉCISION DE WILFRID 09.11.2026 (③, jeton mnwf, une ligne remplacée) : elle le LIT dans la table (antragZiel), plus en dur.
+    expect(ligne(22041)).toContain('{tt("Geht direkt an")+" "+tt(antragZiel("krank").kommtAn)+". "+tt("Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}');
+    expect(antragZiel("krank").kommtAn).toBe("Verwaltung & Lohnbuchhaltung");
     expect(ligne(22062)).toContain("value={betrag} onChange={e=>setBetrag(e.target.value)}");
   });
 

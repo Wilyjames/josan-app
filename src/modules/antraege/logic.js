@@ -17,7 +17,7 @@ import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 import { ALLE_PROFILE } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
-import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
+import { einreichenAbteilungLabel, einreichenEmpfaengerRollen } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -372,9 +372,12 @@ export function antragEntscheider(typ) {
  *  also unverändert (Inhaber-Regel R3: nichts entziehen ohne Entscheid). */
 export const ANTRAG_SICHT_FEST = Object.freeze(["verwaltung"]);
 
-/** Wer die Glocke einer Demande bekommt: Entscheider + feste Sicht. */
+/** Wer die Glocke einer Demande bekommt: Entscheider + feste Sicht + die Empfänger
+ *  des Routings (Wilfrid 09.11.2026 : Krank → Verwaltung + Lohn ; Gespräch/Sonstiges →
+ *  Verwaltung + Geschäftsführung + Einsatzleitung). Empfangen heißt nicht entscheiden. */
 export function antragGlockenEmpfaenger(typ) {
-  return [...new Set([...ANTRAG_SICHT_FEST, ...antragEntscheider(typ)])].sort();
+  const art = { sonstige: "sonstiges", tausch: "schicht_tausch" }[String(typ || "")] || String(typ || "");
+  return [...new Set([...ANTRAG_SICHT_FEST, ...antragEntscheider(typ), ...einreichenEmpfaengerRollen(art)])].sort();
 }
 
 /** Die Schlüssel, die vor dem 30.10 schon im Magazin lagen, mit ihrem Leser. */

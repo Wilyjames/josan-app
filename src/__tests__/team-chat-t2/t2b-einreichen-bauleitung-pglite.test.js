@@ -34,7 +34,12 @@ describe("T2-b ① routage v16 : client = serveur", () => {
     for (const ziel of Object.values(EINREICHEN_ZIEL)) expect(ids.has(ziel)).toBe(true);
   });
   it("v16 mot pour mot : Urlaub/Krank/Gespräch/Sonstiges → Verwaltung, Vorschuss → Lohn, Material → Materialwirtschaft, Problem/Schicht-Tausch → Disposition, LN → LN-Management, Tankbeleg → Kraftstoff", () => {
-    expect(["urlaub", "krank", "gespraech", "sonstiges"].map(einreichenAbteilungLabel)).toEqual(Array(4).fill("Verwaltung"));
+    // Le FIL reste la Verwaltung pour les quatre (miroir serveur ci-dessus). DÉCISION DE WILFRID 09.11.2026
+    // (audit fonctions ③) : le libellé nomme TOUS les destinataires — Krank → Verwaltung + Lohn ;
+    // Gespräch et Sonstiges → Verwaltung + Geschäftsführung + Einsatzleitung.
+    expect(["urlaub", "krank", "gespraech", "sonstiges"].map(einreichenAbteilung)).toEqual(Array(4).fill("verwaltung"));
+    expect(["urlaub", "krank", "gespraech", "sonstiges"].map(einreichenAbteilungLabel)).toEqual(["Verwaltung", "Verwaltung & Lohnbuchhaltung",
+      "Verwaltung, Geschäftsführung & Einsatzleitung", "Verwaltung, Geschäftsführung & Einsatzleitung"]);
     expect(einreichenAbteilungLabel("vorschuss")).toBe("Lohnbuchhaltung");
     expect(einreichenAbteilungLabel("material")).toBe("Materialwirtschaft");
     expect(["problem", "schicht_tausch"].map(einreichenAbteilungLabel)).toEqual(["Disposition", "Disposition"]);

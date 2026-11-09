@@ -1,7 +1,7 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json (conversion brute)
 // Source : maquettes/team.html#ma, 8 vues, conteneur #wsheet.
 import DatumFeld from "../../components/DatumFeld.jsx";
-import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js";
+import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js";   // Wilfrid 09.11.2026 : le menu dit le routage (une seule table)
 
 export function C2Menu({ onAktion, nurLesen = false }) {
   return (
@@ -53,7 +53,7 @@ export function C2Menu({ onAktion, nurLesen = false }) {
               </span>
               <span>
                 <b>Krankmeldung</b>
-                <small>an Einsatzleitung</small>
+                <small>{"an " + einreichenAbteilungLabel("krank")}</small>
               </span>
             </button>
             <button className="mx-c2-ok" onClick={(e) => tippe(e, onAktion)} data-a="w-form" data-v="urlaub">
@@ -64,7 +64,7 @@ export function C2Menu({ onAktion, nurLesen = false }) {
               </span>
               <span>
                 <b>{"Urlaub & Abwesenheit"}</b>
-                <small>an Verwaltung</small>
+                <small>{"an " + einreichenAbteilungLabel("urlaub")}</small>
               </span>
             </button>
           </div>
@@ -78,7 +78,7 @@ export function C2Menu({ onAktion, nurLesen = false }) {
               </span>
               <span className="mx-tx">
                 <b>Schicht-Tausch</b>
-                <small className="mx-xs">Kollege sagt zu · an Einsatzleitung</small>
+                <small className="mx-xs">{"Kollege sagt zu · an " + einreichenAbteilungLabel("schicht_tausch")}</small>
               </span>
               <svg className="mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -123,7 +123,7 @@ export function C2Menu({ onAktion, nurLesen = false }) {
               </span>
               <span className="mx-tx">
                 <b>Vorschuss</b>
-                <small className="mx-xs">Abzug am 15. · an Lohnbuchhaltung</small>
+                <small className="mx-xs">{"Abzug am 15. · an " + einreichenAbteilungLabel("vorschuss")}</small>
               </span>
               <svg className="mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -137,7 +137,7 @@ export function C2Menu({ onAktion, nurLesen = false }) {
               </span>
               <span className="mx-tx">
                 <b>Mitarbeitergespräch</b>
-                <small className="mx-xs">Thema angeben · an Geschäftsführung</small>
+                <small className="mx-xs">{"Thema angeben · an " + einreichenAbteilungLabel("gespraech")}</small>
               </span>
               <svg className="mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -151,7 +151,7 @@ export function C2Menu({ onAktion, nurLesen = false }) {
               </span>
               <span className="mx-tx">
                 <b>Sonstiger Antrag</b>
-                <small className="mx-xs">Alles andere · an Geschäftsführung</small>
+                <small className="mx-xs">{"Alles andere · an " + einreichenAbteilungLabel("sonstiges")}</small>
               </span>
               <svg className="mx-chev" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -187,7 +187,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             </span>
             <span>
               <b className="mx-xs">Krankmeldung (AU)</b>
-              <small>an Einsatzleitung</small>
+              <small>{"an " + einreichenAbteilungLabel("krank")}</small>
             </span>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheetx" aria-label="Schließen">
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -284,7 +284,7 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             </span>
             <span>
               <b className="mx-xs">Sonstiger Antrag</b>
-              <small>an Geschäftsführung</small>
+              <small>{"an " + einreichenAbteilungLabel("sonstiges")}</small>
             </span>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheetx" aria-label="Schließen">
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -362,7 +362,7 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = fa
             </span>
             <span>
               <b className="mx-xs">Mitarbeitergespräch</b>
-              <small>an Geschäftsführung</small>
+              <small>{"an " + einreichenAbteilungLabel("gespraech")}</small>
             </span>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheetx" aria-label="Schließen">
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
@@ -421,7 +421,7 @@ export function C2Vorschuss({ onAktion, onSenden, fehler = "", fehlerFeld = [], 
             </span>
             <span>
               <b className="mx-xs">Vorschuss</b>
-              <small>an Lohnbuchhaltung</small>
+              <small>{"an " + einreichenAbteilungLabel("vorschuss")}</small>
             </span>
             <button className="mx-x" onClick={(e) => tippe(e, onAktion)} data-a="w-sheetx" aria-label="Schließen">
               <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
