@@ -1384,7 +1384,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
         // ce qui est ne, ce qui s est relie, ce qui a ete passe et pourquoi.
         if(!b.nichtGemessen)console.info("[planFolger]",JSON.stringify({grappen:b.grappen,ln:b.ln,checkliste:b.checkliste,uebersprungen:b.uebersprungen}));
         if(satz&&planFolgerSatzRef.current!==satz){planFolgerSatzRef.current=satz;
-          toast(tt(satz));}
+          toast(tt(satz),"plan");}   // 09.11 · KOMM-11 (A) : data-typ="plan" — tu dans Team (kommRahmen.css), bruit hors sujet
       }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;if(planFolgerWartet.current){planFolgerWartet.current=false;setPlanFolgerAnstoss(x=>x+1);}});
     },{verzoegerung:planFolgerSigRef.current===null?0:2000,timeout:5000});   // R3.5 · 28.10.2026 (perf) : au démarrage sans pause (les têtes du menu sont partagées, koepfe.js) ; ensuite 2 s, l'anti-rebond des écritures du plan
     return()=>halt();

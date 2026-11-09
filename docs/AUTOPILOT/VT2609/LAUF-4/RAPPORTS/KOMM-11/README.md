@@ -8,3 +8,13 @@ Gauche : la maquette `maquettes/kommunikation/p/team-app.html`. Droite : l'app e
 - `*-komm-*` : monde komm (`?dev=dispo&welt=komm`), les données mêmes de la maquette.
 - `1440-app-team-anfragen*.png`, `412-app-team-anfragen.png` : la rubrique « Anfragen » (ex-Mitteilungen, audit de parité d'A) — la file et l'onglet Nachrichten.
 - `1440-app-postfach-emoticones.png` : Postfach, un rond de couleur + pictogramme par service (abteilungIkonen.js).
+
+## Premium (ordre de Wilfrid ~00:20Z, relayé par A 02:12Z) — `premium/av-ap-<largeur>-<thème>-<vue>.png`, avant | après
+
+Chats, Anträge, Postfach à 412 et 1440, clair (`hell`) et sombre (`dunkel`), monde komm. Ce qui change (kommRahmen.css, bloc
+« BIEN PLUS PREMIUM ») : non-lus = liseré d'accent + fond doré léger + nom et aperçu à l'encre ; couleur du service (liseré du
+Postfach, intertitres des Anträge, ronds plus vifs la nuit) ; titres à l'encre serrés, sous-titres légers, chiffres tabulaires ;
+fonds de cartes subtils dans les rubriques. Contrastes ≥ 4,5:1 (team-taps VERT 1440/1024/412/390).
+
+Porte palette (mesure officielle, bandes 120/60, tol. 3) après : dk-mitteilungen 6,13 % (seuil 6) → ROUGE consigné
+« écart voulu, ordre de Wilfrid 09.11 ~00:20Z » (sans borne montée, sans masque) ; dk-profil 5,99 % ; téléphone ≤ 9,74 % (seuil 11).

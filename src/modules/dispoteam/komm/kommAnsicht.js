@@ -47,8 +47,9 @@ export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = fals
   return { summe, rot: summe > 0 && (!!dringend || (!railFest && n(zahl.outbox) > 0)) };
 }
 export const KOPF_KEY = "komm.team.kopf";
-/** Masqué par défaut ; « auf » seul le montre (localStorage indisponible : masqué). */
-export function kopfZuLesen(speicher) { try { return (speicher || window.localStorage).getItem(KOPF_KEY) !== "auf"; } catch { return true; } }
+/** Sans choix gardé : masqué au téléphone, MONTRÉ au bureau (`bureau`, ≥ 1024 — décision de A 09.11 02:31Z, recherche et puces comme la
+ *  maquette) ; « auf » / « zu » gardés par appareil l'emportent (localStorage indisponible : le défaut de l'écran). */
+export function kopfZuLesen(speicher, bureau = false) { try { const v = (speicher || window.localStorage).getItem(KOPF_KEY); return v === "auf" ? false : v === "zu" ? true : !bureau; } catch { return !bureau; } }
 export function kopfZuSchreiben(zu, speicher) { try { (speicher || window.localStorage).setItem(KOPF_KEY, zu ? "zu" : "auf"); } catch { /* stockage indisponible : le choix vit pour la séance */ } }
 export const EMO = Object.freeze(["😀", "😂", "😊", "😍", "🤔", "😅", "😮", "😢", "🙏", "👍", "👎", "👏", "💪", "🙌", "🔥", "❤️", "✅", "❌", "⚠️", "👀", "📌", "⏰", "🚧", "🚚", "🏗️", "🔧", "📋", "📎", "☕", "🎉", "🌧️", "☀️", "📞", "💡", "🕐", "👷"]);
 

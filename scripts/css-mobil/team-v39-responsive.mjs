@@ -58,7 +58,9 @@ function messen({ einspaltig, faden }) {
   }
   const mb = document.querySelector(".mobbar");
   if (vis(mb)) { const r = mb.getBoundingClientRect(); if (r.bottom > H + 1 || r.top < 0) R.push({ art: "leiste", was: `${Math.round(r.top)}..${Math.round(r.bottom)}/${H}` }); }
-  if (faden) for (const sel of ["#text", "#go"]) {
+  // 09.11 · KOMM-11 / APRÈS-A (ordre d'A, audit de parité) : champ vide, l'enregistreur de Sprachnachricht prend la place de #go —
+  // c'est lui le bouton du bout de la ligne de saisie ; même exigence (visible, libre).
+  if (faden) for (const sel of ["#text", "#go, [data-anker=\"team.audio\"] button"]) {
     const e = tab.querySelector(sel); if (!vis(e)) { R.push({ art: "saisie", wo: sel, was: "absent" }); continue; }
     e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect();
     const o = document.elementFromPoint(Math.min(W - 1, r.left + r.width / 2), Math.min(H - 1, r.top + r.height / 2));

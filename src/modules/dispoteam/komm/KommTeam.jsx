@@ -400,7 +400,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const markeSetzen = (id, an) => setMarke((alt) => { const n = new Set(alt); if (an) n.add(id); else n.delete(id); markeSchreiben(n); return n; });
   const [spaeter, setSpaeter] = useState(false);
   // KOMM-DESIGN-10 · le bloc du haut, masqué par défaut, mémorisé par appareil (kommAnsicht.js KOPF_KEY).
-  const [kopfZu, setKopfZu] = useState(() => kopfZuLesen());
+  const [kopfZu, setKopfZu] = useState(() => kopfZuLesen(undefined, typeof window !== "undefined" && window.innerWidth >= 1024));
   const [busy, setBusy] = useState(false);
   // Le bandeau des notifications : la règle de TeamPushHinweis (visible tant qu'elles sont désactivées
   // sur CET appareil ; « × » pour la séance, aucune clé écrite), même chemin d'activation (subscribeToPush).
