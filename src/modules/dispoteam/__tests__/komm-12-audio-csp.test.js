@@ -8,14 +8,15 @@
 //  aucun CSP : le défaut ne s'y voyait pas.
 //  REMÈDE : la bulle décode la data-URL sur place (lib/data-url.js, comme
 //  DateiVorschau) et joue une URL blob: — permise. Le CSP n'est PAS élargi.
-//  Rouge sur l'ancien code (src = datei.data, pas de abspielQuelle.js). INVENTÉ.
+//  La bulle de KOMM (komm/KommAudio.jsx) ; dispoteam/audio reste intact (garde ma-chat-sprache-ui ⑥).
+//  Rouge sur l'ancien code (bulle = audio/AudioBlase, src = datei.data, pas de abspielQuelle.js). INVENTÉ.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 
 const DATA = "data:audio/webm;codecs=opus;base64,GkXfo0AgQoaBAUL3gQFC8oEEQvOBCEKChHdlYm1Ch4EC";
-const QUELLE = "src/modules/dispoteam/audio/abspielQuelle.js";
-const BLASE = readFileSync("src/modules/dispoteam/audio/AudioBlase.jsx", "utf8");
+const QUELLE = "src/modules/dispoteam/komm/abspielQuelle.js";
+const BLASE = readFileSync("src/modules/dispoteam/komm/KommAudio.jsx", "utf8");
 
 function mediaSrc() {
   const m = readFileSync("public/_headers", "utf8").match(/media-src([^;\n]*)/);
@@ -38,10 +39,11 @@ describe("KOMM-12 · Sprachnachricht jouée par blob: (le CSP de prod refuse dat
     expect(BLASE).toMatch(/<audio[^>]*src=\{\s*datei\.url\s*\}/);
     expect(BLASE).toMatch(/abspielUrl\(f\.data\)/);
     expect(BLASE).toMatch(/urlFreigeben\(url\)/);   // l'URL est rendue au démontage
+    expect(BLASE).not.toMatch(/<AudioBlase\b/);       // plus l'ancienne bulle (data:)
   });
 
   it("③ abspielUrl : data:audio/… → blob:, octets décodés, type sans paramètre", async () => {
-    const { abspielUrl } = await import("../audio/abspielQuelle.js");
+    const { abspielUrl } = await import("../komm/abspielQuelle.js");
     const f = faux();
     const u = abspielUrl(DATA, f.U);
     expect(u.startsWith("blob:")).toBe(true);
@@ -55,7 +57,7 @@ describe("KOMM-12 · Sprachnachricht jouée par blob: (le CSP de prod refuse dat
   });
 
   it("④ illisible → \"\" (la bulle dit « nicht verfügbar ») ; sans createObjectURL → data-URL", async () => {
-    const { abspielUrl } = await import("../audio/abspielQuelle.js");
+    const { abspielUrl } = await import("../komm/abspielQuelle.js");
     const f = faux();
     expect(abspielUrl("pas une url", f.U)).toBe("");
     expect(abspielUrl("data:audio/webm;base64,%%%", f.U)).toBe("");
@@ -64,7 +66,7 @@ describe("KOMM-12 · Sprachnachricht jouée par blob: (le CSP de prod refuse dat
   });
 
   it("⑤ urlFreigeben rend seulement une URL blob:", async () => {
-    const { urlFreigeben } = await import("../audio/abspielQuelle.js");
+    const { urlFreigeben } = await import("../komm/abspielQuelle.js");
     const f = faux();
     urlFreigeben("blob:t/1", f.U); urlFreigeben(DATA, f.U); urlFreigeben("", f.U);
     expect(f.frei).toEqual(["blob:t/1"]);
