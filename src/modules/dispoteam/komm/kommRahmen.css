@@ -812,3 +812,24 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #clist .row.km-dienst.unread{background-color:transparent}
 #komm-maquette.teamapp #clist .row[aria-current="true"]{background-color:transparent!important}
 [data-theme=dark] #komm-maquette.teamapp #clist .row[aria-current="true"]{background-color:transparent!important}
+/* ---- 19 · KOMM-12 (Wilfrid 09.11, capture de prod 412 : « lorsqu'on défile les messages, il y a une fixation …
+   la zone que j'ai entourée est fixée — la fixation doit être enlevée », puis « je ne veux plus que quelque chose
+   reste figé. Tout doit défiler ») : au téléphone, seule la liste (.list{overflow-y:auto} de la palette) défilait ;
+   la barre des rubriques, le titre « Chats », la recherche et les filtres restaient figés en haut et la première
+   ligne passait dessous. Dans la vue LISTE, c'est désormais TOUTE la vue qui défile (.app) : rubriques, titre,
+   recherche, filtres partent avec les chats. Le fil d'une conversation garde sa saisie en bas (sinon on ne
+   pourrait plus écrire sans redescendre) ; la barre du bas de l'app n'est pas à Team. ---- */
+@media (max-width:720px),(max-height:520px) and (max-width:1000px){
+  #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;grid-template-rows:auto auto;align-content:start}
+  #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]>#left{height:auto;min-height:0;max-height:none;overflow:visible}
+  #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]>#left>:is(.lh,#km-kopf){flex:none;position:static}
+  #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]>#left>#clist{flex:none;min-height:auto;max-height:none;overflow:visible}
+}
+/* … et au BUREAU, même règle pour la colonne des chats : titre, recherche et filtres défilent avec la liste
+   (seule la colonne défile ; la barre des rubriques, l'en-tête et la saisie du fil restent, c'est l'écran à trois
+   colonnes). */
+@media (min-width:721px) and (min-height:521px){
+  #komm-maquette.teamapp:not([data-fluid]) #left{overflow-y:auto;overscroll-behavior:contain}
+  #komm-maquette.teamapp:not([data-fluid]) #left>:is(.lh,#km-kopf,.km-voll){flex:none}
+  #komm-maquette.teamapp:not([data-fluid]) #left>#clist{flex:none;min-height:auto;overflow:visible}
+}
