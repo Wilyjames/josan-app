@@ -469,7 +469,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                             compte muet. Cinq lignes, puis le reste COMPTE. */}
                         <div className="kf-item-g" data-anker={`vorschau.verwaltung.schichten.${d.id}`}>
                           {d.schichten.slice(0, VORSCHAU_SCHICHT_FENSTER).map((s) => (
-                            <span key={s.id} className="kf-chip grau">
+                            <span key={`${s.einsatzId}|${s.tag}`} className="kf-chip grau">{/* audit 09.11 (B) : une Schicht de la Vorschau n a pas d `id` (lib/vorschauAblauf.js planSchichten) — la cle est l Einsatz et son jour */}
                               {tag(s.tag)} · {s.baustelle} · {s.funktion}
                             </span>
                           ))}
