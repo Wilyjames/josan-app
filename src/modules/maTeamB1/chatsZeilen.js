@@ -14,6 +14,7 @@
 //  Pur : aucune horloge (`jetzt` est passé), aucune écriture.
 // ============================================================
 import { gruppenFarbe, gruppenBg, gruppenKurz } from "./gesendetGruppen.js";
+import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
 export const STELLEN_REIHE = Object.freeze(["ln", "disposition", "sakra", "kraftstoff", "qm", "brett", "einsatzleitung", "material", "verwaltung",
   "lohn", "fuhrpark", "unterkunft", "fahrgemeinschaft", "chefin"]);
@@ -72,6 +73,10 @@ const kollegen = (team) => {
   return n.length ? "Mit " + n.join(", ") : "Nur du auf dieser Baustelle.";
 };
 
+// FIX-TEAM 09.11 (ordre de Wilfrid : « chaque Abteilung a son émoticône ») : couleur + pictogramme blanc de LA table partagée
+// (src/lib/abteilungIkonen.js, lue aussi par la Dispo) — plus d'initiales ni de teinte pâle. `farbe` reste la donnée --c de la ligne.
+const ikonFelder = (id, label) => { const ik = abteilungIkone(id); const k = ik.label ? ik : abteilungIkone(label); return { farbe: k.farbe, ikone: k.pfad, motiv: k.motiv }; };
+
 export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = null, gruppen = [], abtFaeden = [], dispo = null, sakra = null, brett = null, glocke = [], jetzt = new Date() } = {}) {
   const uGlocke = unterweisungGlocke(glocke, gruppen);
   const team = [], stellen = [];
@@ -100,7 +105,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     const label = (a.abteilung && a.abteilung.label) || ABT_LABEL[a.abteilungId] || a.abteilungId;
     const farbeLabel = Object.values(ABT_LABEL).includes(label) ? label : "";
     stellen.push({ id: "abt:" + a.abteilungId, art: "abt", schluessel: a.abteilungId, konvId: a.konvId, titel: label, kurz: gruppenKurz(label),
-      farbe: gruppenFarbe(farbeLabel), bg: gruppenBg(farbeLabel), vorschau: mitVon(a.vomBuero ? "" : a.letzterVon, a.letzterText), ts: a.letzteTs,
+      ...ikonFelder(a.abteilungId, label), vorschau: mitVon(a.vomBuero ? "" : a.letzterVon, a.letzterText), ts: a.letzteTs,
       ungelesen: Number(a.ungelesen) || 0, archiviert: !!a.archiviert,
       // FIX-TEAM 09.11 (Wilfrid, prod) : un fil d'Abteilung sans message ni non-lu n'est pas une conversation — la liste le tait, la feuille « Neue Nachricht » le propose
       leer: !a.letzteTs && !(Number(a.ungelesen) > 0) });
@@ -108,7 +113,7 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
   if (dispo && Array.isArray(dispo.msgs)) {
     const ns = dispo.msgs.filter((m) => m && m.maId === dispo.maId).sort((x, y) => String(x.ts).localeCompare(String(y.ts)));
     const l = ns[ns.length - 1] || null;
-    stellen.push({ id: "dispo", art: "dispo", schluessel: "disposition", titel: "Disposition", kurz: "DI", farbe: gruppenFarbe("Disposition"), bg: gruppenBg("Disposition"),
+    stellen.push({ id: "dispo", art: "dispo", schluessel: "disposition", titel: "Disposition", kurz: "DI", ...ikonFelder("disposition", "Disposition"),
       vorschau: l ? String(l.text || "") : "", ts: l ? l.ts : null, ungelesen: ns.filter((m) => m.from === "dispo" && !m.rm).length, archiviert: false });
   }
   if (sakra && Array.isArray(sakra.nachrichten)) {

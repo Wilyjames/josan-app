@@ -22,6 +22,7 @@ import { prepFile, saveFile } from "../../lib/files.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import I from "./Ikon.jsx";
 import { IKONE } from "./teamIkonen.js";
+import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
@@ -78,11 +79,13 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
 
   const titel = art === "abteilung" ? (abteilung && abteilung.label) || "" : (schicht && schicht.baustelle) || "";
   const gesperrt = nurLesen || !!archiviert;
+  // FIX-TEAM 09.11 : l emoticone de l Abteilung (table partagee src/lib/abteilungIkonen.js) dans l en-tete du fil
+  const g = art === "abteilung" ? abteilungIkone((abteilung && abteilung.id) || "") : null;
   return (
     <div className="mx-chat mx-team-fil" data-anker="ma-team-b1.fil" data-konv={aktiv.konvId}>
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
-        <span className={art === "abteilung" ? "mx-cav mx-team-c-info" : "mx-cav mx-team-c-gold"}><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /></span>
+        {g ? <span className="mx-cav" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span> : <span className="mx-cav mx-team-c-gold"><I d={IKONE.bau} /></span>}
         <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt("Direkt an die Abteilung") : tt("Baustellen-Chat")}</small></span>
         {onVoll && <button type="button" className="mx-ib0" data-a="w-voll" aria-label={tt("Alle Funktionen")} title={tt("Alle Funktionen")} onClick={onVoll}><I d={MEHR} /></button>}
       </div>

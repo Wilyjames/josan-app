@@ -4,6 +4,8 @@
 import I from "./Ikon.jsx";
 import { IKONE } from "./teamIkonen.js";
 import { neuEmpfaenger } from "./neuEmpfaenger.js";
+
+const AB = { bau: "var(--mx-team-bau)", gruppe: "var(--tx-muted)" };
 import "../ma-einreichen/ma-c2-host.css";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
@@ -23,12 +25,12 @@ export default function NeuNachrichtBlatt({ zeilen = [], onWahl = () => {}, onCl
             <div key={s.titel}>
               <div className="mx-eg-h">{s.titel}</div>
               <div className="mx-card mx-rows">
-                {s.zeilen.map((z) => (
-                  <button type="button" key={z.id} className="mx-row" data-a="w-neu" data-v={z.id} onClick={() => onWahl(z)}>
-                    <span className="mx-ri">{z.art === "abt" || z.art === "dispo" ? z.kurz : <I d={IKONE[z.art] || IKONE.gruppe} />}</span>
-                    <span className="mx-tx"><b>{z.titel}</b></span>
+                {s.zeilen.map((r) => { const soft = r.art === "abt" || r.art === "dispo"; return (
+                  <button type="button" key={r.id} className="mx-row" data-a="w-neu" data-v={r.id} onClick={() => onWahl(r)}>
+                    <span className="mx-cav" data-ikone={soft ? r.motiv : undefined} style={{ "--c": soft ? r.farbe : AB[r.art] || AB.gruppe }}><I d={soft && r.ikone ? r.ikone : IKONE[r.art] || IKONE.gruppe} /></span>
+                    <span className="mx-tx"><b>{r.titel}</b></span>
                   </button>
-                ))}
+                ); })}
               </div>
             </div>
           ))}

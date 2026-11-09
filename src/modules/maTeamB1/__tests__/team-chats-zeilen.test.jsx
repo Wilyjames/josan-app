@@ -1,6 +1,7 @@
 // 08.11.2026 · LAUF 4 · B1 — Team MA · « Chats » branché (CH-03/D1, CH-04, MT-06, D8/G7) :
 // la liste vient des magasins de prod, dans la forme de leurs hooks (maBaustellen, useSchichtUnread,
 // team_alle_lesen, team_gruppen meine, meineAbteilungsFaeden, msgs), et se rend dans la vue convertie.
+import { ABTEILUNG_IKONEN } from "../../../lib/abteilungIkonen.js";
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chatsZeilen, chatsZahlen, zeitWort } from "../chatsZeilen.js";
@@ -31,7 +32,8 @@ describe("Team MA · Chats branché", () => {
     expect(by["bau:k-bs014"]).toMatchObject({ vorschau: "MA-17: Signalhorn für Posten 2 fehlt noch.", zeit: "06:58", ungelesen: 1 });
     expect(by.alle).toMatchObject({ ungelesen: 1, dringend: true, zeit: "06:24" });
     expect(by["gruppe:g1"]).toMatchObject({ art: "unterweisung", ungelesen: 2, zeit: "Gestern" });   // G7 : les confirmations dues
-    expect(by["abt:ln"]).toMatchObject({ kurz: "LN", vorschau: "Leistungsnachweis abgelehnt", farbe: "var(--mx-avatar-neu)" });
+    // FIX-TEAM 09.11 (ordre de Wilfrid) : la couleur et le pictogramme de LA table partagee, plus la teinte pale des initiales
+    expect(by["abt:ln"]).toMatchObject({ vorschau: "Leistungsnachweis abgelehnt", farbe: ABTEILUNG_IKONEN.ln.farbe, ikone: ABTEILUNG_IKONEN.ln.pfad, motiv: "Dokument" });
     expect(by.dispo).toMatchObject({ ungelesen: 1, vorschau: "Verfügbarkeit für KW 47 melden" });   // msgs d'un autre MA : ignoré
     expect(chatsZahlen(z)).toEqual({ chats: 5, archiviert: 1 });
   });
