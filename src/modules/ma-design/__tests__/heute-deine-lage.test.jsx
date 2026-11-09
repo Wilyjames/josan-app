@@ -45,4 +45,18 @@ describe("Heute · Deine Lage (parité b)", () => {
     expect(h).toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}");
     expect(h).toContain("{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}{lageKarte}");
   });
+  // DÉCISION A 09.11 02:55Z : ouverte par défaut, la carte (+256 px au téléphone) mettait la porte Heute 390 au rouge (13,37 %).
+  it("④ repliée par défaut : en-tête + résumé d'une ligne, ouverture au toucher mémorisée", () => {
+    const h = renderToStaticMarkup(<DeineLageKarte lage={LAGE} dimensionen={DIM} />);
+    expect(h.startsWith('<details class="mx-card mx-lage" data-anker="heute.lage"><summary class="mx-lage-kopf"><b>Deine Lage</b>')).toBe(true);   // pas d'attribut open
+    expect(h).toContain('<small data-anker="heute.lage.kurz">Heute: nichts offen · 7 Tage: 2 offen · 30 Tage: nicht gemessen</small>');
+    const src = readFileSync(new URL("../DeineLage.jsx", import.meta.url), "utf8");
+    expect(src).toContain("const [auf, setAuf] = useState(lageOffenGemerkt);");
+    expect(src).toContain('getItem(SPEICHER) === "auf"');
+    // mutant : ouverte par défaut → rouge
+    const mut = src.replace("useState(lageOffenGemerkt)", "useState(true)");
+    expect(mut).not.toContain("const [auf, setAuf] = useState(lageOffenGemerkt);");
+    const css = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
+    expect(css).toMatch(/\.maapp \.mx-lage-kopf>small\{[^}]*white-space:nowrap/);   // une seule ligne
+  });
 });
