@@ -287,7 +287,7 @@ function blaseDaten(m, { mein, ich, kollege, mitglieder, profile, nurLesen = fal
   const datei = m.dateiId ? { id: m.dateiId, name: m.dateiName || "Datei", ext: String((m.dateiName || "").split(".").pop() || "").toUpperCase().slice(0, 4) } : null;
   return {
     id: m.id, ts: m.ts, art: m.art, dringend: !!m.dringend, zurueckgezogen: !!m.zurueckgezogen, roh: m,
-    text: m.art === "audio" ? "🎤 " + tt("Sprachnachricht") : (m.titel && m.text && m.titel !== m.text ? m.titel + " — " + m.text : (m.titel || m.text || "")),
+    text: m.art === "audio" ? (m.audio ? "" : "🎤 " + tt("Sprachnachricht")) : (m.titel && m.text && m.titel !== m.text ? m.titel + " — " + m.text : (m.titel || m.text || "")),
     name: String(name).split(" ")[0] || name, rolle: drole ? DROLE_LABEL[drole] || drole : "", nc: nameFarbe(schl), ac: avatarFarbe(schl), ini: initialen(name),
     // KOMM-DESIGN-6 : l'échéance comme la palette (« Freitag », « Morgen »… — fristTag, comme aufgPanel)
     due: m.faellig ? fristTag(m.faellig) : m.sichtbarAb && m.art === "erinnerung" ? fristTag(m.sichtbarAb) : "",
