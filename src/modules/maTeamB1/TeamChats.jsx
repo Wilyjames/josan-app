@@ -29,6 +29,17 @@ const WAEHLE = (
   </div>
 );
 
+/** FIX-TEAM 09.11 (finesse bureau) : le volet droit de Für dich / Gesendet quand aucun fil n'est ouvert. */
+export function FuerDichRechts() {
+  return (
+    <div className="mx-tempty" data-anker="ma-team-b1.fuer-dich-rechts">
+      <I d={P.stern} />
+      <b>{"Für dich"}</b>
+      <small>{"Offene Punkte, Hinweise und deine gesendeten Anträge stehen links. Ein Hinweis öffnet direkt die richtige Stelle."}</small>
+    </div>
+  );
+}
+
 // FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau, sans chantier aujourd'hui, le volet droit est un
 // accueil qui reprend la carte verte (le jour, le prochain Einsatz) et mène au Chat de la Disposition ; sinon « Wähle einen Chat ».
 function Willkommen({ held, onOeffne }) {
