@@ -862,7 +862,15 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 /* ---- 21 · 09.11.2026 · KOMM-12 — NON-LUS (Wilfrid : « ce surlignement des messages non lus est trop moche ») :
    la barre de 3 px collée au bord d'une ligne ARRONDIE se tordait en croissant (les « lignes brisées »). Remplacée par
    un fin liseré de la couleur du fil (§7) et un point lumineux dans la marge gauche, centré sur l'avatar. ---- */
-#komm-maquette.teamapp #clist .row.unread{position:relative}
+/* Partout dans Team Dispo (Chats, Benachrichtigungen, Postfach ; la ligne ouverte aussi) — sauf la file Anfragen (.rq-row, ANFR-1). */
+#komm-maquette.teamapp #left .row:is(.unread,.km-dienst,[aria-current="true"]):not(.rq-row){position:relative;border-radius:14px}
+#komm-maquette.teamapp #left .row.km-dienst:not(.rq-row){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 10%,transparent)}
+#komm-maquette.teamapp #left .row.unread:not(.rq-row){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 16%,transparent),0 6px 18px -12px color-mix(in srgb,var(--c,var(--akzent)) 45%,transparent)}
+#komm-maquette.teamapp #left .row[aria-current="true"]:not(.rq-row){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c,var(--akzent)) 34%,transparent),0 10px 24px -16px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)!important}
+#komm-maquette.teamapp #left .row.unread:not(.rq-row)::before,
 #komm-maquette.teamapp #clist .row.unread::before{content:"";position:absolute;left:3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--c,var(--akzent)) 55%,#fff),var(--c,var(--akzent)) 70%);
   box-shadow:0 0 0 2px color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent),0 0 8px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent);pointer-events:none}
+/* Le fond crème des non-lus (Benachrichtigungen, Postfach) : le même voile multicolore presque transparent que la liste des chats. */
+#komm-maquette.teamapp #left .row.unread:not(.rq-row),#komm-maquette.teamapp #left .km-rubrik .row.unread:not(.rq-row){background-color:transparent;
+  background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--kp-c2)) 4%,transparent) 0%,color-mix(in srgb,var(--kp-c3) 3%,transparent) 60%,transparent)}
