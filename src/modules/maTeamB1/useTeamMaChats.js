@@ -56,6 +56,8 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
 }
 
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */
+import { heldOhneEinsatz, naechsteSchicht } from "./heldImmer.js";
+
 export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null }) {
   const alleSchichten = useMaSchichten(data, name);
   const baustellen = useMaBaustellen(data, name);
@@ -82,9 +84,9 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null }
         schicht: { ref, startIso: schichtStartIso(s.datum, s.uhrzeit), baustelle: s.baustelle } });
     } finally { setBusy(false); }
   }, [nurLesen, ref, busy, s, sa, me, toast]);
-  const held = !s && !offen.n ? null : {
-    konvId: bau ? bau.id : null, zeit: s ? s.uhrzeit || "" : "", titel: s ? String(s.baustelle || "") : "",
-    ort: s ? String(s.funktion || "") : "", offen: offen.n, ueberfaellig: offen.ue, da, busy };
+  // FIX-TEAM 09.11 (ordre de Wilfrid) : la carte verte TOUJOURS — sans Einsatz aujourd'hui, la variante « Heute kein Einsatz »
+  const held = s ? { konvId: bau ? bau.id : null, zeit: s.uhrzeit || "", titel: String(s.baustelle || ""), ort: String(s.funktion || ""), offen: offen.n, ueberfaellig: offen.ue, da, busy }
+    : { ...heldOhneEinsatz(naechsteSchicht(alleSchichten)), offen: offen.n, ueberfaellig: offen.ue, da: false, busy: false };
   // B1-r5 : monde palette → le héros de team.png (texte et compte de l'image) ; le geste « Ich bin da » reste le vrai (da, busy)
   const pal = usePaletteTeam();
   const heldOut = pal ? { ...pal.held, konvId: held ? held.konvId : pal.held.konvId, da, busy } : held;

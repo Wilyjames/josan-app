@@ -9,6 +9,8 @@
 import "./team-b1.css";
 import I from "./Ikon.jsx";
 import AntraegeKnopf from "./AntraegeKnopf.jsx";
+import { verzeichnisZeilen } from "./chatsZeilen.js";
+import { heldFuss } from "./heldImmer.js";
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
 
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
@@ -22,6 +24,20 @@ const WAEHLE = (
     <small>{"Baustellen, Abteilungen und Kanäle. Mit ＋ Anträge & Belege gehen Anträge, Belege und Nachweise direkt an die richtige Abteilung."}</small>
   </div>
 );
+
+// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau, sans chantier aujourd'hui, le volet droit est un
+// accueil qui reprend la carte verte (le jour, le prochain Einsatz) et mène au Chat de la Disposition ; sinon « Wähle einen Chat ».
+function Willkommen({ held, onOeffne }) {
+  if (!held || !held.keinEinsatz) return WAEHLE;
+  return (
+    <div className="mx-tempty" data-anker="ma-team-b1.willkommen">
+      <I d={P.chat} />
+      <b>{`${held.datum ? held.datum + " · " : ""}${held.titel}`}</b>
+      <small>{held.ort}</small>
+      <button type="button" className="mx-einr" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}>{"Chat Disposition"}</button>
+    </div>
+  );
+}
 
 function Zeile({ r, onOeffne }) {
   const soft = r.art === "abt" || r.art === "dispo";
@@ -44,8 +60,10 @@ function Zeile({ r, onOeffne }) {
 
 export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {}, held = null, pushAus = false, nurLesen = false, tab = "list",
   onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
-  breit = false, rechts = null }) {
+  breit = false, rechts = null, antraegeOffen = 0 }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
+  const verzeichnis = verzeichnisZeilen(zeilen);
+  const fuss = held ? heldFuss({ offen: held.offen, ueberfaellig: held.ueberfaellig, antraegeOffen }) : null;
   const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
   const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
   const liste = (
@@ -72,6 +90,32 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
           </button>
           {zeilen.filter((r) => r.archiviert).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
         </>) : (<>
+        {held && (
+          <div className="mx-hero mx-team-held">
+            <button type="button" className="mx-team-held-kopf" data-a="w-open" data-v={held.keinEinsatz ? "dispo" : held.konvId} onClick={() => onOeffne(held.keinEinsatz ? { art: "dispo" } : { art: "bau", konvId: held.konvId })}>
+              <span className="mx-k">{held.keinEinsatz ? held.datum : held.zeit ? `Heute · ${held.zeit}` : "Heute"}</span>
+              <h2>{held.titel}</h2>
+              <span className="mx-site">{held.ort}</span>
+            </button>
+            <div className="mx-acts">
+              {!nurLesen && !held.keinEinsatz && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy}
+                title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
+                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : "Ich bin da"}
+              </button>}
+              {held.keinEinsatz ? <button type="button" className="mx-btn glass" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}>{"Chat Disposition"}</button>
+                : <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>}
+            </div>
+            {/* FIX-TEAM 09.11 (ordre de Wilfrid, maquette) : le pied est TOUJOURS là — offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » */}
+            {fuss && (
+              <button type="button" className="mx-team-held-fuss" data-a="w-tab" data-v="todo" data-anker="ma-team-b1.held-fuss" onClick={() => onTab("todo")}>
+                {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}</span>
+                {fuss.ueberfaellig > 0 && <em className="mx-team-ueber">{`${fuss.ueberfaellig} überfällig`}</em>}
+                <span aria-hidden="true">{"›"}</span>
+              </button>
+            )}
+          </div>
+        )}
+        {/* FIX-TEAM 09.11 (APRÈS-A, A 00:17Z) : le bandeau Benachrichtigungen reste, discret, SOUS la carte verte */}
         {pushAus && (
           <div className="mx-team-push" role="status">
             <span className="mx-team-push-ic"><I d={P.glocke} /></span>
@@ -80,40 +124,30 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             <button type="button" className="mx-ib0" data-a="w-later" aria-label="Später" onClick={onSpaeter}><I d={P.x} /></button>
           </div>
         )}
-        {held && (
-          <div className="mx-hero mx-team-held">
-            <button type="button" className="mx-team-held-kopf" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}>
-              <span className="mx-k">{held.zeit ? `Heute · ${held.zeit}` : "Heute"}</span>
-              <h2>{held.titel}</h2>
-              <span className="mx-site">{held.ort}</span>
-            </button>
-            <div className="mx-acts">
-              {!nurLesen && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy}
-                title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
-                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : "Ich bin da"}
-              </button>}
-              <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>
-            </div>
-            {held.offen > 0 && (
-              <button type="button" className="mx-team-held-fuss" data-a="w-tab" data-v="todo" onClick={() => onTab("todo")}>
-                <i className="mx-ub">{held.offen}</i><span>{"offene Punkte"}</span>
-                {held.ueberfaellig > 0 && <em className="mx-team-ueber">{`${held.ueberfaellig} überfällig`}</em>}
-                <span aria-hidden="true">{"›"}</span>
-              </button>
-            )}
-          </div>
-        )}
         {z.archiviert > 0 && (
           <button type="button" className="mx-trow arch" data-a="w-tab" data-v="archive" onClick={() => onTab("archive")}>
             <I d={P.archiv} /><span className="mx-tx"><b>{"Archiviert"}</b></span><small>{z.archiviert}</small>
           </button>
         )}
         {zeilen.filter((r) => !r.archiviert && !r.leer).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
+        {/* FIX-TEAM 09.11 (ordre de Wilfrid) : ENSUITE l annuaire des services qu il peut contacter, meme sans message — une carte soignee, pas des fils vides */}
+        {verzeichnis.length > 0 && (<section data-anker="ma-team-b1.abteilungen">
+          <div className="mx-sec-h"><h3>{"Abteilungen"}</h3></div>
+          <div className="mx-card mx-rows">
+            {verzeichnis.map((r) => (
+              <button type="button" key={r.id} className="mx-row" data-a="w-open" data-v={r.id} data-verz="1" onClick={() => onOeffne(r)}>
+                <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone || IKONE.gruppe} /></span>
+                <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : "Direkt an die Abteilung"}</small></span>
+                {r.ungelesen > 0 && <i className="mx-ub">{r.ungelesen}</i>}
+              </button>
+            ))}
+          </div>
+        </section>)}
         </>)}
       </div>
       {!nurLesen && <button type="button" className="mx-team-fab" data-a="w-sheet" data-v="neu" onClick={onNeu} aria-label="Neue Nachricht" title="Neue Nachricht"><I d={P.neu} /></button>}
     </div>
   );
   if (!breit) return liste;
-  return <div className="mx-tdk mx-team-dk"><div className="mx-tl">{liste}</div><div className="mx-tc">{rechts || WAEHLE}</div></div>;
+  return <div className="mx-tdk mx-team-dk"><div className="mx-tl">{liste}</div><div className="mx-tc">{rechts || <Willkommen held={held} onOeffne={onOeffne} />}</div></div>;
 }

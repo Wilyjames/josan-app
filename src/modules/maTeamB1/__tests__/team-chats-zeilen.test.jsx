@@ -24,8 +24,10 @@ const EIN = {
 
 describe("Team MA · Chats branché", () => {
   const z = chatsZeilen(EIN);
-  it("l'équipe d'abord (plus récent en tête), puis les Stellen dans l'ordre de la maquette", () => {
-    expect(z.map((x) => x.titel)).toEqual(["BS-014 Nordring", "Alle Mitarbeiter", "Unterweisung Gleisbereich", "BS-021 Hafenblock", "BS-009 Alt", "LN-Management", "Disposition", "Einsatzleitung"]);
+  // FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:12Z), remplace l ordre de la maquette : d abord les fils Baustelle (plus recent en tete),
+  // puis toutes les autres conversations par dernier message (sans message en dernier) ; l annuaire Abteilungen est a part.
+  it("d'abord le chantier (Baustellen, plus récent en tête), puis les autres conversations par dernier message", () => {
+    expect(z.map((x) => x.titel)).toEqual(["BS-014 Nordring", "BS-021 Hafenblock", "BS-009 Alt", "Disposition", "Alle Mitarbeiter", "LN-Management", "Unterweisung Gleisbereich", "Einsatzleitung"]);
   });
   it("aperçu, heure et non-lus viennent des magasins", () => {
     const by = Object.fromEntries(z.map((x) => [x.id, x]));
@@ -51,7 +53,8 @@ describe("Team MA · Chats branché", () => {
     const h = renderToStaticMarkup(<TeamChats zeilen={z} zahlen={{ ...chatsZahlen(z), fuerDich: 14, mitteilungen: 20 }} held={held} />);
     // FIX-TEAM 09.11 (décision A/Wilfrid : « ne montrer que les fils qui ont des messages ») : Einsatzleitung, sans message ni non-lu, n'est plus une ligne
     expect((h.match(/class="mx-trow( mx-team-unread)?"/g) || []).length).toBe(6);   // l'archivée n'est pas dans la liste
-    expect(h).not.toContain('data-v="abt:einsatzleitung"');
+    expect(h).not.toMatch(/class="mx-trow[^"]*" data-a="w-open" data-v="abt:einsatzleitung"/);   // pas une ligne de conversation…
+    expect(h).toMatch(/data-v="abt:einsatzleitung" data-verz="1"/);   // …mais dans l annuaire « Abteilungen » (ordre de Wilfrid)
     expect(h).toContain("Heute · 07:00–16:00");
     expect(h).toContain("4 überfällig");
     expect(h).toMatch(/Chats<i>5<\/i>/);

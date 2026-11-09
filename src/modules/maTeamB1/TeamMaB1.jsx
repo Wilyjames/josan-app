@@ -7,7 +7,7 @@
 //  TeamGruppen D8/G7). B1-r3 : Für dich est sur la palette (TeamFuerDich, TS-02) — DÉCIDÉ : la forme maquette du fil ouvert reste à convertir,
 //  le comportement est celui de prod (le plus réversible).
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
@@ -35,6 +35,7 @@ import { useTeamFuerDich } from "./useTeamFuerDich.js";
 import { gesendetZahl } from "./gesendetGruppen.js";
 import { mitteilungsZeilen } from "./chatsZeilen.js";
 import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
+import { standardFaden } from "./heldImmer.js";
 import { useTeamPush } from "./teamPush.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
@@ -43,6 +44,7 @@ import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
 import { blattZiel } from "./antraegeBlatt.js";
 import { schichtZumOeffnen } from "./schichtOeffnen.js";
 import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx";
+import { offeneAntraege } from "../../lib/smart/beifahrerMitarbeiter.js";
 
 function Zurueck({ onZurueck, tt }) {
   return <button type="button" className="btn-ghost" data-anker="ma-team-b1.zurueck" onClick={onZurueck}>‹ {tt("Zurück")}</button>;
@@ -57,7 +59,7 @@ function useBreit() {
   return b;
 }
 
-function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s }) {
+function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s }) {
   // M4 : la quittance de lecture (n°303) — fausse en vue empruntée, comme MaChat de prod
   const quittiert = maAnsichtLesequittung(viewAs).quittiert;
   // M4 : le vrai compte des Mitteilungen = la pastille de la cloche du MA (même destinataire que l'en-tête)
@@ -77,7 +79,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast });
   const pz = usePaletteTeam();   // monde palette : les compteurs de team.png (Für dich 14, Mitteilungen 20) ; null en production
   const push = useTeamPush({ nurLesen });   // B1-r5 : bandeau « Benachrichtigungen aus » sur la vraie permission
-  const gesendet = useTeamMaGesendet(name);
+  const gesendet = useTeamMaGesendet(name, { antraege: hostAntraege, meId: me && me.id });   // FIX-TEAM 09.11 (A, n°6) : la MÊME source que la bande Josan (antraege de l'hôte)
   const fd = useTeamFuerDich({ me, nurLesen, toast, tt });
   const breit = useBreit();
   const qc = useQueryClient();
@@ -104,6 +106,14 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
       setAnsicht("fil");
     }
   }, [zeilen, tt, nurLesen]);
+
+  // FIX-TEAM 09.11 (point 6) : au bureau, le fil du chantier du jour s'ouvre d'office, une seule fois (retour = l'accueil)
+  const standardOffen = useRef(false);
+  useEffect(() => {
+    const z = standardFaden(held, breit, zeilen);
+    if (!z || standardOffen.current || ansicht !== "list" || aktiv) return;
+    standardOffen.current = true; oeffne(z);
+  }, [held, breit, zeilen, ansicht, aktiv, oeffne]);
 
   // B1-r3 : l'onglet Anträge de l'app s'appelle « antr » (App.jsx L20023) — « antraege » menait à un écran vide.
   // FIX-TEAM n°5 : le geste de l'en-tête ouvre la feuille palette ; « Meine Anträge » (Gesendet) garde l'onglet antr.
@@ -174,7 +184,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={held} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu}
-      onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} />
+      onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />
     {blattEl}{neuEl}
   </>);
 }

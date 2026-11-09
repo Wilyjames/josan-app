@@ -20,4 +20,12 @@ describe("Anträge & Belege · comme la maquette", () => {
   it("② tuiles teintées", () => { expect(kachel(CSS)).toBe(true); });
   it("② mutant : sans dégradé → ROUGE", () => { const r = regel(CSS, ".maapp .ma-c2-hote .mx-qt button"); expect(kachel(CSS.replace(r, r.replace(/;background:linear-gradient[^}]*/, "")))).toBe(false); });
   it("③ icône pleine 44", () => { expect(ikone(CSS)).toBe(true); });
+  // 09.11 (A, team-app.html#ma à 412) : chaque ligne a SA couleur ; titre 20 encre ; tuiles titre 16 encre
+  const zeile = (css) => /color:var\(--c\);background:linear-gradient\(155deg,color-mix\(in srgb,var\(--c\) 18%/.test(regel(css, ".maapp .ma-c2-hote .mx-rows .mx-row .mx-ri"));
+  it("④ la boîte d'icône de ligne prend la couleur de son type", () => { expect(zeile(CSS)).toBe(true); });
+  it("④ mutant : l'or uniforme (sans --c) → ROUGE", () => { const r = regel(CSS, ".maapp .ma-c2-hote .mx-rows .mx-row .mx-ri"); expect(zeile(CSS.replace(r, r.replace("color:var(--c);", "")))).toBe(false); });
+  it("⑤ titre de la feuille 20 encre, tuiles 16 encre", () => {
+    expect(regel(CSS, ".maapp .ma-c2-hote .mx-sh-h b")).toMatch(/font-size:calc\(var\(--sp-4\) \+ var\(--sp-1\)\);font-weight:700;color:var\(--tinte\)/);
+    expect(regel(CSS, ".maapp .ma-c2-hote .mx-qt button b")).toMatch(/font-size:var\(--sp-4\);font-weight:600;color:var\(--tinte\)/);
+  });
 });
