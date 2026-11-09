@@ -114,7 +114,7 @@ describe("Plan KV · pièces du personnel", () => {
     expect(await planbar("vd-aktiv")).toBe(false);
     expect(await planbar("vd-sorti")).toBe(false);
     const nachher = (await eins("select count(*)::int n from public.todos where titel = 'Voraussetzungs-Dokument erneuern'")).n;
-    expect(nachher - vorher).toBe(1);
+    expect(nachher - vorher, "tote Aufgabe in public.todos").toBe(0);   // 09.11 K4 G28 (Audit 26 F2, migration 20261109070100) : plus de tâche morte (aucun écran ne lit public.todos) ; les cloches restent (banc k4/g28), la tâche, le client la propose (dokAblauf)
     // l'homme sorti n'est pas rouvert même quand sa pièce redevient valable
     await kv({ urlaubKonto: {}, dokumentTypen: typen, dokumentTypenPapierkorb: korb,
       maDokumente: [...dokumente, abgelaufen[0], { ...abgelaufen[1], ablaufAm: "2031-01-01" }, abgelaufen[2]] });
