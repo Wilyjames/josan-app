@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T00:00:40.650Z",
+ "erzeugtAm": "2026-11-09T00:13:14.416Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3400,
+  "ancresDansLeCode": 3401,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -22115,6 +22115,11 @@
     "zeile": 94
    },
    {
+    "anker": "ma-team-b1.neu-blatt",
+    "datei": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx",
+    "zeile": 14
+   },
+   {
     "anker": "ma-team-b1.tausch",
     "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
     "zeile": 67
@@ -41643,7 +41648,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 121,
+    "ancresDeLaVue": 122,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -41731,7 +41736,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 121,
+    "ancresDeLaVue": 122,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
