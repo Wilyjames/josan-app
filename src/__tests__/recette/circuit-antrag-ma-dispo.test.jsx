@@ -78,11 +78,13 @@ describe("Circuit Antrag MA → Dispo → MA (par les vraies portes, un magasin)
     const karte = gesendetGruppen(await sGet(KEY, []), eigen).flatMap((g) => g.eintraege).find((k) => k.id === id);
     expect(karte.grund).toBe("Urlaubssperre im Dezember");
   });
-  it.fails("DÉFAUT : Sonstige refusé avec motif → le texte du MA reste", async () => {
+  it.fails("DÉFAUT : Sonstige refusé avec motif → le texte du MA reste (antragGrund)", async () => {
     const neu = { id: "REC-S", typ: "sonstige", name: MA.name, maId: MA.id, status: "eingereicht", erstellt: "2026-11-09T08:00:00.000Z", von: "2026-11-20", bis: "2026-11-20", grund: "Ich brauche einen Spind" };
     await abwesenheitTor.erfassen({ neu, schreibe });
     await abwesenheitTor.entscheiden({ id: "REC-S", status: "abgelehnt", grund: "Keine Spinde frei", schreibe });
-    expect((await sGet(KEY, [])).find((a) => a.id === "REC-S").grund).toBe("Ich brauche einen Spind");
+    // FIX-TEAM be358da06a : le texte d'origine est gardé dans antragGrund quand le motif écrase grund
+    const a = (await sGet(KEY, [])).find((x) => x.id === "REC-S");
+    expect(a.antragGrund || a.grund).toBe("Ich brauche einen Spind");
   });
 
   it("MUTANT : un dépôt sous une autre clé (chemin parallèle) → la Dispo ne voit rien → ROUGE", async () => {
