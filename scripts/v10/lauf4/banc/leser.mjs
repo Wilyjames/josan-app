@@ -53,7 +53,10 @@ import { nichtkonformitaetenRepository } from "../../../../src/lib/audit/nichtko
 import { dokumentLeser } from "../../../../src/lib/dokument/leser.js";
 import { getFehler } from "../../../../src/modules/diagnose/errorLog.js";
 import { buildGeld } from "../../../../src/lib/geld.js";
-import { rentabilitaetJeBaustelle } from "../../../../src/modules/statistik/logic.js";
+import { rentabilitaetJeBaustelle, kostenZuordnungListe } from "../../../../src/modules/statistik/logic.js";
+import { statistikDatenLaden } from "../../../../src/modules/statistik/hooks.js";
+import { unterkunftBelegungenAufloesen } from "../../../../src/modules/statistik/sammler.js";
+import { queryClient as statQueryClient } from "../../../../src/data/queryClient.js";
 import { MEM } from "../../../../src/lib/storage.js";
 import { stammdatenLesenNorm, maVon, baustelleName } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { lohnMonat, bueroMonatJeMitarbeiter } from "../../../../src/__tests__/vt2609/welt/messung.js";
@@ -61,7 +64,7 @@ import { DROLE_VON_PROFIL, maAusKonto } from "./akteure.mjs";
 import { einsatzFinden, wocheVon } from "./aufrufer.mjs";
 import { schirmRendern, ankerFinden, sichtbar, zeilenMit } from "./schirme.mjs";
 import { wertGleich, alsZahl } from "../vergleich.mjs";
-import { euro } from "../../../../src/lib/format.js";
+import { euro, clean as cleanFmt } from "../../../../src/lib/format.js";
 
 /** Le libellé d'écran d'un statut de Bestätigung (SchichtBestaetigung.jsx:30-36). */
 export const ZUSTAND_LABEL = Object.freeze({
@@ -73,7 +76,10 @@ const fold = (s) => String(s == null ? "" : s).normalize("NFC").toLowerCase()
 export const zustandGleich = (soll, ist) => {
   if (soll == null) return true;
   const s = fold(soll);
-  return [ist && ist.code, ist && ist.label, typeof ist === "string" ? ist : null].filter(Boolean).some((x) => fold(x) === s);
+  // 09.11.2026 (A tlca) : `woerter` = les mots que l'ÉCRAN écrit pour CE statut (pas des synonymes libres) ;
+  // chaque lecteur qui les pose cite la ligne de l'écran.
+  return [ist && ist.code, ist && ist.label, typeof ist === "string" ? ist : null, ...((ist && ist.woerter) || [])]
+    .filter(Boolean).some((x) => fold(x) === s);
 };
 
 /** Le monde que lisent les lecteurs de messung.js, lu sans le rebâtir. */
@@ -417,7 +423,7 @@ function zeileSuchen(liste, soll, projektion, was) {
   const morceaux = String(soll).split(/[\s·|,;]+/).map((x) => fold(x.trim())).filter((x) => x.length > 1);
   const treffer = lignes.find((z) => {
     const corpus = fold([z.wert, z.zustand && z.zustand.label, z.zustand && z.zustand.code,
-      ...Object.values(z.felder || {})].filter((x) => x != null).join(" "));
+      ...((z.zustand && z.zustand.woerter) || []), ...Object.values(z.felder || {})].filter((x) => x != null).join(" "));
     return morceaux.every((m) => corpus.includes(m));
   });
   if (treffer) return { gefunden: true, ...treffer };
@@ -473,6 +479,9 @@ Object.assign(LESER, {
   // l'état de trajet sous son nom, lu par la porte pure de la maison
   // (`eintragVon`, `anwesenVorher`, modules/durchfuehrung/logic.js:181 et 188).
   async heute(l, ctx) {
+    // 09.11.2026 (A tlca) : l'écran « Heute » tient aussi la carte Kraftstoff du MA ; l'ANCRE dit laquelle
+    // (même règle que lohnauto, plus bas). Lue par le lecteur du Kraftstoff, limité à ce MA (uebersicht(maId)).
+    if (/^mitarbeiter-kraftstoff/.test(String(l.anker || ""))) return LESER.fuel(l, ctx);
     const z = zielVon(l, ctx);
     const f = await einsatzFinden({ maId: z.maId, baustelle: z.baustelle, datum: z.datum, schicht: z.schicht || null });
     if (f.monde) return { gefunden: false, motif: f.monde };
@@ -535,8 +544,14 @@ Object.assign(LESER, {
       // deux lignes se concurrenceraient, et celle de la demande gagnerait en
       // portant le chiffre de l'autre. Mesuré : « Tankbeleg nr 1 » lisait 300
       // (la demande) parce que 250 (le ticket) traînait dans ses champs.
+      // 09.11.2026 (A tlca, audit fonctions : 41 FAIL « aucune ne porte offen / freigegeben ») : les deux mots
+      // de l'ÉCRAN, chacun pour son seul statut — la file « N offen » du Leitstand ne tient QUE les Anfragen
+      // eingereicht (LeitstandAnfragen.jsx:655-656, :761) ; « ✓ Freigegeben: X € » n'est écrit QUE quand le
+      // montant est libéré (KraftstoffNavigationsListe.jsx:93-94, posé par annehmen). Le code brut seul
+      // ne les portait pas.
       return { wert: a.betragFreigegeben ?? a.betragVorschlag ?? null,
-        zustand: { code: a.status, label: a.status },
+        zustand: { code: a.status, label: a.status,
+          woerter: [...(a.status === "eingereicht" ? ["offen"] : []), ...(a.betragFreigegeben != null ? ["freigegeben"] : [])] },
         felder: { ...gemein, art: "Anfrage" },
       };
     }, "Kraftstoff-Leitstand");
@@ -620,15 +635,29 @@ Object.assign(LESER, {
 
   // LES AFFECTATIONS DE COÛTS du Statistiker (modules/statistik/repository.js,
   // `uebersicht().zuordnungen` : kostenId → { status, baustelle, ts }).
+  // 09.11.2026 (A tlca, audit fonctions : 20 FAIL « 0 ligne / états vus : abgelehnt, aucune ne porte offen ») :
+  // ce lecteur ne lisait que les DÉCISIONS (statistik.zuordnungen) ; l'écran, lui, montre la FILE que
+  // kostenZuordnungListe tire de tous les coûts (StatistikBereich.jsx:411-416) — une Kfz-Kosten neuve y entre
+  // en « vorschlag », que l'écran appelle « offenen Vorschläge » (:466). Le banc fait le MÊME appel, sur la
+  // MÊME lecture (statistikDatenLaden = la queryFn de useStatistik), cache vidé.
   async statzuord(l, ctx) {
     const z = zielVon(l, ctx);
-    const u = await statistikRepository.uebersicht();
-    const liste = Object.entries(u.zuordnungen || {}).map(([kostenId, d]) => ({ kostenId, ...d }));
-    return zeileSuchen(liste.filter((x) => !z.baustelle || x.baustelle === baustelleName(z.baustelle)),
+    statQueryClient.clear();
+    const st = await statistikDatenLaden();
+    const W = await weltLesen();
+    const einsaetze = allEinsaetze(W.data);
+    const baustellen = [...new Set(einsaetze.map((e) => `${cleanFmt(e.baustelle)}|${cleanFmt(e.anr)}`))]
+      .map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; })
+      .filter((b) => b.baustelle && b.baustelle !== "—");
+    const liste = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, einsaetze),
+      decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen });
+    const ort = (x) => x.zielBaustelle || x.baustelle || null;
+    return zeileSuchen(liste.filter((x) => !z.baustelle || ort(x) === baustelleName(z.baustelle)),
       l.wert ?? l.zustand, (x) => ({
-        wert: x.baustelle || null,
-        zustand: { code: x.status, label: x.status },
-        felder: { kostenId: x.kostenId, status: x.status, baustelle: x.baustelle, kategorie: x.kategorie, datum: x.datum },
+        wert: ort(x),
+        zustand: { code: x.status, label: x.status, woerter: x.status === "vorschlag" ? ["offen"] : [] },
+        felder: { kostenId: x.id, status: x.status, baustelle: ort(x), kategorie: x.kategorie, datum: x.datum,
+          bezeichnung: x.bezeichnung || x.titel || null, fahrzeug: x.fahrzeug || x.kennzeichen || null },
       }), "registre des Zuordnungen");
   },
 
@@ -1486,6 +1515,12 @@ export function textPasst(soll, gelesen) {
 
 /** Le balisage d'un écran confronté à l'ancre et à la valeur attendues. */
 async function balisagePruefen(l, gelesen, z) {
+  // 09.11.2026 (A tlca, audit fonctions : 77 FAIL « ancre wochenplan.besetzung absente de SchichtBestaetigung ») :
+  // le rendu « plan » est la pièce du MITARBEITER (SchichtBestaetigung). L'écran « plan » d'un autre profil est
+  // le Wochenplan de la Disposition (WochenboardGrid, App.jsx — data-anker="wochenplan.besetzung"), non exporté,
+  // donc NON RENDU (en-tête de schirme.mjs) : le confronter à la pièce du MA était une erreur d'instrument.
+  if ((l.schirm === "plan" || l.schirm === "bestaetigung") && l.profil && l.profil !== "mitarbeiter")
+    return { gerendert: false, motif: `écran « ${l.schirm} » de « ${l.profil} » (le Wochenplan de la Disposition, non exporté) non rendu en balisage au banc` };
   const ziel = { e: gelesen.e || null, status: gelesen.status || null, maId: z.maId };
   const r = await schirmRendern(l.schirm, ziel);
   if (!r.gerendert) return { gerendert: false, motif: r.motif, fehler: !!r.fehler };
