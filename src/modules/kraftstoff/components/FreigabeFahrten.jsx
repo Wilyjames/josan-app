@@ -22,10 +22,10 @@ export default function FreigabeFahrten({ anfrage: a, wahl, onChange }) {
       <label className="lbl">{tt("Freigeben für (Tage und Fahrten):")}</label>
       {verlangt.map((f) => {
         const w = +wahl[f.schichtId] || 0;
-        const tag = fahrtenText([f], { immer: true }).split(" · ")[0];
+        const tag = fahrtenText([{ ...f, wege: 1 }], { immer: true }).split(" · ")[0];
         return (
-          <div key={f.schichtId} className="chk" style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-            <label style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 120 }}>
+          <div key={f.schichtId} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", minHeight: 44 }}>
+            <label className="chk" style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 110, margin: 0 }}>
               <input type="checkbox" checked={w > 0} onChange={() => setze(f.schichtId, w > 0 ? 0 : f.wege)} />
               {tag}
             </label>
@@ -34,11 +34,11 @@ export default function FreigabeFahrten({ anfrage: a, wahl, onChange }) {
                 aria-label={`${k} ${tt("Fahrten")}`} onClick={() => setze(f.schichtId, k)}
                 style={{ minWidth: 36, minHeight: 36, padding: "0 6px", fontWeight: 800 }}>{k}</button>
             ))}
-            <span className="hint">{tt("beantragt")}: {f.wege}</span>
+            <small style={{ color: "var(--tx-muted)" }}>{tt("beantragt")}: {f.wege}</small>
           </div>
         );
       })}
-      <div className="hint" data-testid="kf-lt-freigabe-summe">
+      <div data-testid="kf-lt-freigabe-summe" style={{ color: "var(--tx-muted)", fontWeight: 700, margin: "4px 0 8px" }}>
         {n} / {wegeSumme(verlangt)} {tt("Fahrten")}{vorschlag != null ? ` · ${tt("Vorschlag")} ${euro(vorschlag)}` : ""}
       </div>
     </div>
