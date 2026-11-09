@@ -81,7 +81,7 @@ export default function VollbildLeiste() {
   const [z, setZ] = useState(zaehlen);
   useEffect(() => {
     if (!bureau || typeof MutationObserver !== "function") return undefined;
-    const neu = () => setZ((alt) => { const n = zaehlen(); return n.glocke === alt.glocke && n.module === alt.module ? alt : n; });
+    const neu = () => setZ((alt) => { const n = zaehlen(); return n.glocke === alt.glocke ? alt : n; });
     neu();
     const mo = new MutationObserver(neu);
     for (const q of [".side", ".mainbar"]) { const e = document.querySelector(q); if (e) mo.observe(e, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-label"] }); }
@@ -95,7 +95,7 @@ export default function VollbildLeiste() {
         <Ic n={an ? "back" : "plus"} /><span>{an ? tt("Zurück") : tt("Vollbild")}</span>
       </button>
       {an && z.glocke > 0 && <span className="km-voll-pille" title={tt("Benachrichtigungen")} aria-label={tt("Benachrichtigungen") + ": " + z.glocke} data-anker="team.vollbild.glocke"><Ic n="bell" />{z.glocke}</span>}
-      {an && z.module > 0 && <span className="km-voll-pille k" title={tt("Ungelesen in anderen Modulen")} aria-label={tt("Ungelesen in anderen Modulen") + ": " + z.module} data-anker="team.vollbild.module">{z.module}</span>}
+      {/* 09.11 · Vollbild ③ (capture de prod de Wilfrid) : un seul compteur clair — la cloche ; la somme brute des autres modules (192/1180) est retirée. */}
     </div>
   );
 }
