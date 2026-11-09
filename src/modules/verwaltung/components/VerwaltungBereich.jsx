@@ -211,11 +211,11 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   // n°471 (Wortlaut 260) : le NOM ENTIER de qui signe le contrôle d'un
   // document, bâti par l'hôte avec `unterzeichnerName`. `akteur` reste ce
   // qu'il a toujours été, le profil qui agit pour le journal.
-  unterzeichner = "",
+  unterzeichner = "", suchPerson = null,
   // 01.10.2026 · S2 : les deux sources que cet écran n'a pas, et le geste
   // d'ouverture qui appartient à l'hôte. Voir la signature de
   // `VerwaltungBereich` pour le détail.
-  weeks = null, qualis = null, onVorschauAktion = null, suchPerson = null }) {
+  weeks = null, qualis = null, onVorschauAktion = null }) {
   // ------------------------------------------------------------
   //  01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU SE CALCULE ICI, COMME LES
   //  DEUX AUTRES RADARS DE CET ÉCRAN.

@@ -8,12 +8,12 @@
 //  La « Navigation » du module (useModulNavigation) reste ce qu'elle est :
 //  un filtre de liste ; ceci est la recherche du module.
 // ============================================================
-import { statusInfo } from "./logic.js";
+import { statusInfo } from "./logic.js"; import { euro as euroFmt } from "../../lib/format.js";
 
 const s = (v) => (v === null || v === undefined ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
 const tagDe = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s(iso)); return m ? `${m[3]}.${m[2]}.${m[1]}` : ""; };
-const euro = (n) => (n == null || n === "" || Number.isNaN(+n) ? "" : (+n).toFixed(2).replace(".", ",") + " €");
+const euro = (n) => (n == null || n === "" || Number.isNaN(+n) ? "" : euroFmt(n));
 
 /** @param oeffnen (seg, schluessel) => void */
 export function kraftstoffSuchQuellen({ anfragen, fahrzeuge, oeffnen } = {}) {

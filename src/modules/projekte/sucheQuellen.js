@@ -7,10 +7,10 @@
 //    Projekte  → la liste « Projekte & Nachträge », la carte ;
 //    Nachträge → le projet ouvert, la carte du Nachtrag.
 // ============================================================
-
+import { euro as euroFmt } from "../../lib/format.js";
 const s = (v) => (v === null || v === undefined ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
-const euro = (n) => (n == null || n === "" || Number.isNaN(+n) ? "" : (+n).toFixed(2).replace(".", ",") + " €");
+const euro = (n) => (n == null || n === "" || Number.isNaN(+n) ? "" : euroFmt(n));
 
 /**
  * @param projekte   projekte vivants

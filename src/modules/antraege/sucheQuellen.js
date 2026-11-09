@@ -7,10 +7,10 @@
 //  types que le profil voit) : rien de neuf n'est lu, rien n'est écrit.
 //  Cible : la carte, même « Bearbeitet » (le <details> s'ouvre).
 // ============================================================
-
+import { euro as euroFmt } from "../../lib/format.js";
 const s = (v) => (v === null || v === undefined ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
-const euro = (n) => (n == null || n === "" || Number.isNaN(+n) ? "" : (+n).toFixed(2).replace(".", ",") + " €");
+const euro = (n) => (n == null || n === "" || Number.isNaN(+n) ? "" : euroFmt(n));
 
 export const antragSchluessel = (a) => "antrag:" + s(a && a.id);
 
