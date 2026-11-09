@@ -96,7 +96,7 @@ import { istProjektion, projektionAufFrisch } from "../lib/projektionen.js";
 import { schreibFile } from "../lib/schreibfile.js"; import { antwortUmbasieren, serverWocheUebernehmen, umbasierteKonflikte, umbasierteKonflikteVerwerfen } from "../lib/planAntwortUebernehmen.js";
 import { letzteSchreibfolge } from "../lib/letzteSchreibfolge.js";
 import { distanceKm, naehe } from "../lib/geo.js";
-import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
+import { demoData } from "../lib/demoData.js"; import { fehlerInSicht } from "../lib/fehlerInSicht.js"; import MaC2Antrag from "../modules/ma-einreichen/MaC2Antrag.jsx"; import { MQ_EINR } from "../modules/ma-einreichen/mq.js"; import { C2_ANTRAG_TYPEN } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import { teamServer } from "../modules/chat/teamRechte.js"; import { EINGANG_ART } from "../modules/ma-einreichen/ma-c2-verdrahtung.js"; import MaC2SucheTor from "../modules/ma-suche/MaC2SucheTor.jsx"; import { teamAbteilungZiel } from "../modules/maTeamB1/teamZiel.js"; // EXT-11 (28.10) : le refus d une modale sort de sous la rangee collante
 // S35 : `darfDokumentRegel` / `dokumentRegelSetzen` — le droit et la porte du
 // régime documentaire, lus là où ils vivent (jamais recopiés dans l'écran).
 import { verwaltungRepository, darfDokumentRegel, dokumentRegelSetzen } from "../modules/verwaltung/repository.js"; import { ablaufBootErlaubt } from "../modules/verwaltung/ablaufBestand.js";
@@ -1481,7 +1481,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     seedeDemoNotifications(); // n°94 : LA CLOCHE — 12 notifs Dispo (routées) + notifs MA
     // 11.09.2026 (23 h 50), ordre de Wilfrid « la démo adaptée à toute l app » : le semis du reste (Lohnsätze, Fahrgemeinschaften,
     // Unterkunft, Durchführung, Personalakte, Projekte, Freigaben, Statistik) — après les vingt semis, jamais avant.
-    import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e))
+    MaHeuteTor.demoSaatKette(import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e))
     // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
       // 07.10.2026 : CE RETOUR ETAIT JETE. `seedeDemoOktober` nomme le semis
       // qui echoue dans `fehler` ; le `.catch` seul n attrapait rien, parce que
@@ -1491,7 +1491,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       .then(async(m)=>{const satz=m.semisOktoberSatz(await m.seedeDemoOktober(d));
         if(satz){console.warn("[demo] Oktober",satz);toast(satz,"err");}})
       .catch((e)=>{console.warn("[demo] Oktober",e);
-        toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");});
+        toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");}));   // 09.11 2c : la cloche attend cette chaîne (MaHeuteTor.demoSaatKette)
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
@@ -19570,7 +19570,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // Une seule autorité : `roles.js#maAnsichtSchreibrecht`. Ce drapeau
   // descend dans TOUS les enfants qui écrivent ; l'affichage, lui, ne
   // change nulle part.
-  const nurLesen=!maAnsichtSchreibrecht(viewAs).darfSchreiben;const maBand=(kompakt)=><JosanBand kompakt={kompakt} beifahrer={beifahrerMitarbeiterBand({data:{antraege},person:maPerson,welt:maWelt,vorschau:maVorschau,tab})} onGehZu={(a)=>{if(a&&a.view)setTab(a.view);if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>;   // r363.7 · MA-PLAN : dieselbe Bande, auf dem Plan-Reiter eingeklappt (kompakt) UNTER der Schichtkarte
+  const nurLesen=!maAnsichtSchreibrecht(viewAs).darfSchreiben;const maBand=(kompakt)=><JosanBand kompakt={kompakt} beifahrer={beifahrerMitarbeiterBand({data:{antraege},person:maPerson,welt:maWelt,vorschau:maVorschau,tab,ohneAntrag:true})} onGehZu={(a)=>{if(a&&a.view)setTab(a.view);if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>;   // r363.7 · MA-PLAN : dieselbe Bande, auf dem Plan-Reiter eingeklappt (kompakt) UNTER der Schichtkarte
   // Le mot qui dit pourquoi, quand un contrôle inerte est quand même
   // sollicité (clavier, lecteur d'écran, chemin détourné).
   const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
@@ -19605,7 +19605,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
   // R3.4 perf boot : `maDokId` est déclaré plus haut (la lecture des documents en dépend).
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   const[modal,setModal]=useState(null);
-  const[antrOeffne,setAntrOeffne]=useState(null); // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
+  const[antrOeffne,setAntrOeffne]=useState(null);const[teamZiel,setTeamZiel]=useState(null);const zuTeam=(a)=>{setTeamZiel(teamAbteilungZiel(a));setTab("chat");}; /* 09.11 APRÈS-A parité 2 : onTeam(arg) ouvre LE fil du service dans Team (teamZiel.js) */ // signal ziel.bereich → ouvre le Fall dans Anträge (Wortlaut : la notif ouvre la partie concernée)
   const[schichtZiel,setSchichtZiel]=useState(null);const zuSchichtImPlan=(z)=>{if(!z)return;setTab("plan");if(data.weeks[z.wi])setWi(z.wi);setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});};   /* Audit 03-K3 : nur Navigation (Reiter, Woche, Ziel) — der Stunden-Reiter bleibt lesend (n303 ⑳) */ // deep-link cloche → ouvre/agrandit le Schicht concerné (Wortlaut 18.07)
   // Deep-link QR matériel : ?mat=<id> scanné avec l'appareil photo → onglet Material.
   const[matDeepId,setMatDeepId]=useState(()=>{try{return new URLSearchParams(window.location.search).get("mat")||null;}catch{return null;}});
@@ -20002,14 +20002,14 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
       {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege}/>}
-      {tab==="plan"&&<MaPlan verf={verf} lnZeile={<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("tank");}}/>} onProfil={(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}} onChat={()=>setTab("chat")}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
+      {tab==="plan"&&<MaPlan lnZeile={<MaGrosseWarnung data={data} name={name} me={me} antraege={antraege} kompakt onLn={(f)=>zuSchichtImPlan(lnZiel(data.weeks,f,name))} onBeleg={()=>{setTab("tank");}}/>} verf={verf} onProfil={(sek)=>{setTab("profil");setTimeout(()=>{const el=document.querySelector(`[data-anker="${sek}"]`);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});},120);}} onChat={()=>setTab("chat")}   /* r363.7 · MA-PLAN : LN-Hinweis als EINE Zeile unter der Schichtkarte ; r363.8 : Josan nicht mehr hier (josanZeile leer), sondern am Seitenende */
         wocheFreigegeben={schichtFreigegeben({tag:week&&week.tag,monday:week&&week.monday,name,waState})} data={data} name={name} wi={wi} setWi={setWi} week={week} me={me}
         hinweise={hinweise} conf={conf} setConf={setConf} abs={abs} toast={toast} msgs={msgsSicht} setMsgs={setMsgsSicht}
         lnState={lnState} setLnState={setLnState} ist={ist} setIst={setIst} psaq={psaq} setPsaq={setPsaq}
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
       {tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}
-      {tab==="chat"&&(teamAlt()?<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>:antrOeffne&&antrOeffne.team?<MaAntraege onTeam={()=>setAntrOeffne(null)} zurueckZuTeam key="team-antr" antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne} nurLesen={nurLesen} zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;if(idx>=0)setWi(idx);if(z&&z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});setTab("plan");}}/>/* FIX-TEAM 09.11 (A, APRÈS-A) : LN, Tausch, Vorschuss DANS Team — le même MaAntraege (même chemin serveur), plus la page orpheline /ma/antr ; retour à Team */:<TeamMaB1 data={data} name={name} me={me} antraege={antraege} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setAntrOeffne({bereich:z.bereich,t:Date.now(),team:true});}}} viewAs={viewAs} nurLesen={nurLesen} tt={tt}/>)}
+      {tab==="chat"&&(teamAlt()?<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>:antrOeffne&&antrOeffne.team?<MaAntraege onTeam={()=>setAntrOeffne(null)} zurueckZuTeam key="team-antr" antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne} nurLesen={nurLesen} zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;if(idx>=0)setWi(idx);if(z&&z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});setTab("plan");}}/>/* FIX-TEAM 09.11 (A, APRÈS-A) : LN, Tausch, Vorschuss DANS Team — le même MaAntraege (même chemin serveur), plus la page orpheline /ma/antr ; retour à Team */:<TeamMaB1 data={data} name={name} me={me} antraege={antraege} startAbteilung={teamZiel} onStartGenutzt={()=>setTeamZiel(null)} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setAntrOeffne({bereich:z.bereich,t:Date.now(),team:true});}}} viewAs={viewAs} nurLesen={nurLesen} tt={tt}/>)}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
           être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce
@@ -20020,7 +20020,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
           besoin ; mais crée plutôt une documentation des Mitarbeiter chez les
           trois profils. » Elle existe : c'est la Mitarbeiter-Chronik de l'écran
           Dokumentation, où l'on choisit l'homme et la période. */}
-      {(tab==="antr"||tab==="tank")&&<MaAntraege onTeam={()=>setTab("chat")} key={tab} nur={tab==="tank"?"kraftstoff":null} antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={tab==="tank"?null:antrOeffne} nurLesen={nurLesen}
+      {(tab==="antr"||tab==="tank")&&<MaAntraege onTeam={zuTeam} key={tab} nur={tab==="tank"?"kraftstoff":null} antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={tab==="tank"?null:antrOeffne} nurLesen={nurLesen}
         /* n°243 : « ramene a l'etape manquante » — le Plan, sur la bonne
            semaine, la Schicht depliee. Meme trajet que la notification. */
         zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;
@@ -20040,7 +20040,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       {/* 07.10.2026 — la question qu'une analyse qualité lui pose (concept QM,
           table des rôles) : il l'explique ici, sans sanction. */}
       {tab==="antr"&&<MaNkErklaerungen me={me} toast={toast} nurLesen={nurLesen}/>}
-      {tab==="material"&&<MaterialMaEinstieg Alt={MaterialMaBereich} onTeam={()=>setTab("chat")} maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
+      {tab==="material"&&<MaterialMaEinstieg Alt={MaterialMaBereich} onTeam={zuTeam} maName={name} maId={me?.id} weeks={data.weeks} toast={toast}
         openId={matDeepId} openEinheit={matDeepUnit} onOpenConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}} updateWeek={updateWeek} nurLesen={nurLesen}/>}
       {tab==="profil"&&MQ_PROFIL&&<ProfilMaquette fotos={FOTO} name={name} onAbmelden={onHome} onProfilwahl={onProfilwahl} ui={ui} setUi={setUi} onTutorial={onTutorial?()=>onTutorial("profil"):null} me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen} unterschriften={<>{tab==="profil"&&<MeineUnterschriften dokumente={maDokumente} person={maUnterschreiber} psaq={psaq} weeks={data.weeks} onOeffnen={(id)=>{setMaDokId(id);setTab("heute");}}/>}</>}/>}{!MQ_PROFIL&&<>{tab==="profil"&&<MaProfil onTutorial={onTutorial?()=>onTutorial("profil"):null} me={me} data={data} lohn={lohn} setStammdaten={setStammdaten} toast={toast} qualis={qualis} setQualis={setQualis} verf={verf} setVerf={setVerf} antraege={antraege} viewAs={viewAs} nurLesen={nurLesen}
       ui={ui} setUi={setUi} setUiWieImHaus={setUiWieImHaus} onProfilwahl={onProfilwahl}/>}</>}

@@ -39,6 +39,33 @@ export function paletteSaatZuruecksetzen(aktiv) { fertig = !aktiv; ketteFertig =
 // Filet : prêt quoi qu'il arrive.
 if (!fertig) setTimeout(() => { ketteFertig = true; offen = 0; pruefen(); }, 20000);
 
+// ============================================================
+//  09.11 · MA-DESIGN-2c (A 00:11Z, recette APRÈS-A, monde démo ?dev=ma&mid=…) — « Neue Benachrichtigung · Schicht
+//  erfasst » s'ouvrait à l'ouverture de Heute chez un MA qui n'avait rien saisi. LA CAUSE : le semis démo (App.jsx,
+//  demoWeltRest → Durchführung de la semaine passée « durchgeführt » → cloche `schicht_erfasst`, puis Oktober) écrit
+//  ses avis APRÈS la première lecture de la cloche : elle les prenait pour des arrivées. Même règle que le monde
+//  palette : la cloche de l'en-tête ne se monte qu'une fois ce semis fini. Heute, lui, n'attend pas (rien ne bouge).
+//  DEV + ?dev=ma|demo=ma hors palette seulement ; ailleurs prête d'emblée. Filet : 20 s.
+// ============================================================
+export const demoSaatAktiv = () => {
+  if (!import.meta.env.DEV || typeof location === "undefined") return false;
+  try { const q = new URLSearchParams(location.search || ""); return (q.get("dev") === "ma" || q.get("demo") === "ma") && q.get("welt") !== "palette"; } catch { return false; }
+};
+let demoFertig = !demoSaatAktiv();
+const demoHoerer = new Set();
+const demoSetzen = () => { if (demoFertig) return; demoFertig = true; for (const f of demoHoerer) f(); };
+/** La chaîne du semis démo (App.jsx) : la cloche l'attend. Rend la promesse telle quelle. */
+export function demoSaatKette(p) { Promise.resolve(p).catch(() => {}).finally(demoSetzen); return p; }
+/** Pour les bancs. */
+export function demoSaatZuruecksetzen(aktiv) { demoFertig = !aktiv; }
+if (!demoFertig) setTimeout(demoSetzen, 20000);
+/** La cloche de l'en-tête : prête quand le semis palette ET le semis démo sont finis. */
+export function useGlockeSaatBereit() {
+  const palette = usePaletteSaatBereit();
+  const demo = useSyncExternalStore((f) => { demoHoerer.add(f); return () => demoHoerer.delete(f); }, () => demoFertig, () => demoFertig);
+  return palette && demo;
+}
+
 export function usePaletteSaatBereit() {
   return useSyncExternalStore((f) => { hoerer.add(f); return () => hoerer.delete(f); }, () => fertig, () => fertig);
 }

@@ -11,8 +11,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
+import MeinStatus from "../chat/components/ChatStatus.jsx";
+import { FuerDichRechts } from "./TeamChats.jsx";
 import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
-import { abteilungKonvId } from "../chat/logic.js";
+import { abteilungKonvId, partnerAus } from "../chat/logic.js";
 import TeamFil from "./TeamFil.jsx";
 import { unterSchirmZiel } from "./teamUnterSchirm.js";
 
@@ -59,15 +61,19 @@ function useBreit() {
   return b;
 }
 
-function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s }) {
+function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s, startAbteilung = null, onStartGenutzt = null }) {
   // M4 : la quittance de lecture (n°303) — fausse en vue empruntée, comme MaChat de prod
   const quittiert = maAnsichtLesequittung(viewAs).quittiert;
   // M4 : le vrai compte des Mitteilungen = la pastille de la cloche du MA (même destinataire que l'en-tête)
   const glocke = useNotifications(me && me.id ? { art: "ma", id: me.id } : { art: "ma", id: null });
   const mitteilungen = me && me.id ? zaehleUngelesen(glocke.list) : 0;
   const [dispoThema, setDispoThema] = useState("allgemein");
-  const [ansicht, setAnsicht] = useState("list");   // list | todo | sent | fil | alle | gruppen | sakra | brett
-  const [aktiv, setAktiv] = useState(null);
+  // 09.11 APRÈS-A (parité 2) : Tank / Material → onTeam(arg) → le fil de l'Abteilung s'ouvre au montage (même id que zurAbteilung)
+  const startKonv = startAbteilung && startAbteilung.id ? abteilungKonvId(startAbteilung.id, name) : null;
+  const [ansicht, setAnsicht] = useState(() => (startKonv ? "fil" : "list"));   // list | todo | sent | fil | alle | gruppen | sakra | brett
+  const [aktiv, setAktiv] = useState(() => (startKonv ? { art: "abteilung", konvId: startKonv, abteilung: { id: startAbteilung.id, label: startAbteilung.label }, vorlage: "" } : null));
+  // consommé une fois : revenir plus tard sur Team rouvre la liste, pas ce fil
+  useEffect(() => { if (startAbteilung && onStartGenutzt) onStartGenutzt(); }, [startAbteilung, onStartGenutzt]);
   const [voll, setVoll] = useState(false);   // B1-r3 : « Alle Funktionen » → ChatFil de prod
   const [unter, setUnter] = useState(null);   // (d) le sous-écran de B2 ouvert : { art, id }
   const [marke, setMarke] = useState(0);
@@ -102,10 +108,24 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
       let konvId;
       try { konvId = o && await chatRepository.schichtKonvId(o.schicht); } catch (e) { setFehler((e && e.message) || "schichtKonvId"); return; }
       if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
-      setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: o.titel }, archiviert: o.archiviert });
+      setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: o.titel, team: o.schicht.team || [] }, archiviert: o.archiviert });
       setAnsicht("fil");
     }
   }, [zeilen, tt, nurLesen]);
+
+  // FIX-TEAM 09.11 · AUDIT DE PARITÉ B1 (A 00:35Z) : « Privat schreiben » — le MÊME chemin serveur que l'ancien MaChat
+  // (MaChatSchichten.jsx oeffneDirekt : chatRepository.direktOeffnen, erreur dite, fil « direkt »). Jamais en Nur-Ansicht.
+  const oeffneDirekt = useCallback(async (schicht, partnerName) => {
+    if (nurLesen || !schicht) return;
+    setFehler("");
+    const partner = partnerAus(data, partnerName);
+    let konvId;
+    try {
+      konvId = await chatRepository.direktOeffnen({ schichtId: schicht.id, michName: name, partnerName, partnerProfilId: partner.id });
+    } catch (e) { console.warn("[team] direktOeffnen", e); setFehler((e && e.message) || "direktOeffnen"); return; }
+    if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
+    setVoll(false); setAktiv({ art: "direkt", konvId, schicht, partner, archiviert: !!(aktiv && aktiv.archiviert) }); setAnsicht("fil");
+  }, [data, name, nurLesen, tt, aktiv]);
 
   // FIX-TEAM 09.11 (point 6) : au bureau, le fil du chantier du jour s'ouvre d'office, une seule fois (retour = l'accueil)
   const standardOffen = useRef(false);
@@ -130,6 +150,17 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (v === "sent") return setAnsicht("sent");
     setAnsicht("list");
   }, [onMitteilungen]);
+  // FIX-TEAM 09.11 · AUDIT G4 : un Hinweis touché passe lu (markGelesen, SEULEMENT si quittiert — comme la cloche, NotificationBell l.146)
+  // puis ouvre sa cible : un sous-écran de Team, sinon l'onglet / le bereich par einreichen (même dispatch qu'App.jsx).
+  const hinweisOeffnen = useCallback((r) => {
+    if (!r) return;
+    if (quittiert && !nurLesen && r.ungelesen && r.nid != null && glocke.markGelesen) glocke.markGelesen(r.nid);
+    const z = r.ziel;
+    if (!z) return;
+    if (z.team) { oeffne(z.team); return; }
+    if (z.ansicht) { setAnsicht(z.ansicht); return; }
+    if (einreichen) einreichen(z);
+  }, [quittiert, nurLesen, glocke, oeffne, einreichen]);
   const mitteilungsListe = mitteilungsZeilen(pz ? pz.mitteilungen : glocke.list, pz ? new Date(pz.jetzt) : new Date());
 
   // B1-r3 (b) : le fil ouvert sur la palette (TeamFil : CH-07/08/10) ; « Alle Funktionen » → ChatFil de prod
@@ -151,9 +182,11 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   }, [nurLesen, einreichen, zurAbteilung]);
   const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} /> : null;
   const neuEl = neuBlatt && !nurLesen ? <NeuNachrichtBlatt zeilen={zeilen} onClose={() => setNeuBlatt(false)} onWahl={(z) => { setNeuBlatt(false); oeffne(z); }} /> : null;
-  const fil = ansicht === "fil" && aktiv && !voll ? <TeamFil key={aktiv.konvId} aktiv={aktiv} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
-    onZurueck={zurueck} onVoll={() => setVoll(true)} /> : ansicht === "fil" && aktiv ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
-    onZurueck={zurueck} onDirekt={() => {}} onEinreichen={(e) => {
+  // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : au bureau, Für dich / Gesendet gardent le fil ouvert dans le volet droit
+  const filOffen = !!aktiv && (ansicht === "fil" || (breit && (ansicht === "todo" || ansicht === "sent")));
+  const fil = filOffen && !voll ? <TeamFil key={aktiv.konvId} aktiv={aktiv} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
+    onZurueck={zurueck} onVoll={() => setVoll(true)} onDirekt={oeffneDirekt} /> : filOffen ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
+    onZurueck={zurueck} onDirekt={oeffneDirekt} onEinreichen={(e) => {
       // comme MaChat de prod : « an die Disposition » ouvre le fil Dispo sur son sujet
       if (e && e.faden === "disposition") { setDispoThema(e.topic || "allgemein"); setAktiv(null); setAnsicht("dispo"); return; }
       if (einreichen) einreichen(e);
@@ -174,10 +207,16 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const fdZahl = fd.daten ? fd.daten.n : offen.n;
   const kopf = { zahlen: { ...zahlen, fuerDich: pz ? pz.zahlen.fuerDich : fdZahl, mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
-  if (ansicht === "sent") return <><TeamGesendet gruppen={gesendet || []} offen={fd.daten ? fd.daten.n : null} {...kopf} onOeffne={meineAntraege} />{blattEl}</>;
+  // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : Für dich et Gesendet restent dans la colonne liste, le volet droit garde le fil
+  // ouvert (le chantier du jour d'office), sinon un mot sur ce qu'on trouve à gauche — plus de page pleine largeur.
+  const dk = (links) => (breit ? <div className="mx-tdk mx-team-dk" data-anker="ma-team-b1.dk"><div className="mx-tl">{links}</div>
+    <div className="mx-tc">{fil || unterEl || <FuerDichRechts />}</div></div> : links);
+  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten ? fd.daten.n : null} {...kopf} onOeffne={meineAntraege} />)}{blattEl}</>;
   if (ansicht === "todo") {
-    return <><TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
-      onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />{blattEl}</>;
+    return <>{dk(<TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
+      status={<MeinStatus tt={tt} nurLesen={nurLesen} />}
+      onHinweis={hinweisOeffnen}
+      onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
   }
   return (<>
     {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}

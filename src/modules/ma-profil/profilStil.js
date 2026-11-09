@@ -104,4 +104,42 @@ export const PROFIL_STIL = `
 /* FIX-TANK 08.11 (n°35) : « Datum wählen » (DatumFeld vide) droit comme les autres placeholders du Profil, plus en italique ; le natif reste */
 .maapp .mx-prof-page .datum-feld.leer .datum-anzeige{font-style:normal;color:var(--tx-muted)}
 
+/* B.finitions-ma 09.11.2026 (ordre de A via B) — ① les Lesebestätigungen du Team-Chat (ProfilTeamNachweise) au dessin de la palette :
+   un sur-titre à pastille dorée, puis des lignes .mx-mat comme les Unterweisungen ; le texte d'une consigne tient en 3 lignes au plus. */
+.maapp .mx-prof-page .mx-prof-tn{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-1);padding-top:var(--sp-3);border-top:calc(var(--sp-1) / 4) solid var(--linie-weich)}
+.maapp .mx-prof-page .mx-prof-tn-h{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.maapp .mx-prof-page .mx-prof-tn-h .mx-i{width:var(--sp-5);height:var(--sp-5);padding:calc(var(--sp-1) * 1.25);box-sizing:content-box;border-radius:50%;color:var(--mx-gold-tief);background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche))}
+.maapp .mx-prof-page .mx-prof-tn-h b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .mx-prof-page .mx-prof-tn-h small{font-size:var(--mx-fs-xs);color:var(--tx-muted)}
+.maapp .mx-prof-page .mx-prof-tn-z{align-items:flex-start;gap:var(--sp-3)}
+.maapp .mx-prof-page .mx-prof-tn-z .mx-tx>b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.maapp .mx-prof-page .mx-prof-tn-z .mx-mst{flex:none;white-space:nowrap}
+/* ② « Schriftart » : plus un select natif, une pilule de la palette, sœur de « Hell | Dunkel » et de « A− 100 % A+ » :
+   anneau --linie, fond --flaeche, coin 999em, chevron doré dessiné (le ▾ texte s'efface), anneau doré au survol et au clavier. */
+.maapp .mx-prof-page .mx-inp2.mx-prof-font{height:auto;padding:0;border-radius:999em;background:var(--flaeche);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) var(--linie);min-width:calc(var(--sp-7) * 3)}
+.maapp .mx-prof-page .mx-prof-font .jw-knopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);width:100%;min-height:var(--mx-ziel);padding:0 var(--sp-4) 0 calc(var(--sp-4) + var(--sp-1));border:0;border-radius:inherit;background:none;box-shadow:none;color:var(--tinte);font-size:var(--mx-fs-md);font-weight:600;cursor:pointer;transition:box-shadow .15s,background-color .15s}
+.maapp .mx-prof-page .mx-prof-font .jw-knopf:hover:not(:disabled){background:var(--mx-hover);box-shadow:inset 0 0 0 calc(var(--sp-1) / 4) color-mix(in srgb,var(--mx-gold) 55%,var(--linie))}
+.maapp .mx-prof-page .mx-prof-font .jw-knopf:focus-visible,.maapp .mx-prof-page .mx-prof-font .jw-knopf[aria-expanded="true"]{outline:none;box-shadow:inset 0 0 0 calc(var(--sp-1) / 2) var(--mx-gold)}
+.maapp .mx-prof-page .mx-prof-font .jw-pfeil{font-size:0;flex:none;width:var(--sp-2);height:var(--sp-2);margin-top:calc(var(--sp-1) * -1);border-right:calc(var(--sp-1) / 2) solid var(--mx-gold-tief);border-bottom:calc(var(--sp-1) / 2) solid var(--mx-gold-tief);border-radius:calc(var(--sp-1) / 4);transform:rotate(45deg);transition:transform .15s}
+.maapp .mx-prof-page .mx-prof-font .jw-knopf[aria-expanded="true"] .jw-pfeil{transform:translateY(calc(var(--sp-1) * 1.25)) rotate(-135deg)}
+/* ③ Téléphone (< 1024 px) : la page se resserre (4541 px en monde vide à 412) sans rien retirer : cartes et écarts un cran plus serrés,
+   et (règle imbriquée @media 360 px) les paires de champs côte à côte dès 360 px (Nachweis : Bezeichnung | Ablaufdatum, Datei | Speichern ; Passwort : Neu | Wiederholen ;
+   Notfallkontakt : Name | Telefon). Le bureau garde ses deux colonnes (spalten.js, HOEHEN_1440) telles quelles. */
+@media (max-width:1023px){
+  .maapp .mx-prof-page{gap:var(--sp-3)}
+  .maapp .mx-prof-page .mx-pfs{padding:var(--sp-3) var(--sp-4);gap:var(--sp-2)}
+  .maapp .mx-prof-page .mx-pfs-h p{margin-top:calc(var(--sp-1) / 2);line-height:1.35}
+  .maapp .mx-prof-page .mx-prof-foot{padding:var(--sp-2) var(--sp-4) var(--sp-3);gap:var(--sp-2)}
+  .maapp .mx-prof-page .mx-fld{gap:var(--sp-1)}
+  /* l'aide (« Diese drei Einstellungen… », « Mindestens 6 Zeichen… ») partage sa ligne avec son bouton au lieu d'en prendre une à elle */
+  .maapp .mx-prof-page .mx-prof-row:has(>.mx-hint2){flex-wrap:nowrap}
+  .maapp .mx-prof-page .mx-prof-row>.mx-hint2{flex:1 1 0;min-width:0;margin:0}
+  .maapp .mx-prof-page .mx-prof-row>:is(.mx-btn,.mx-lnk){flex:none}
+  @media (min-width:360px){
+  .maapp .mx-prof-page .mx-prof-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  .maapp .mx-prof-page .mx-prof-add>.mx-btn.full{height:100%;min-height:var(--mx-ziel)}
+  .maapp .mx-prof-page #pf-pw .mx-pfs-b,.maapp .mx-prof-page #pf-notf .mx-pfs-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  .maapp .mx-prof-page :is(#pf-pw,#pf-notf) .mx-pfs-b>:not(label.mx-fld){grid-column:1 / -1}
+  }
+}
 `;

@@ -58,6 +58,16 @@ const BASE_ARG = opt("--base", "");
 const TAILLES = opt("--tailles", "390x844,1440x900").split(",").map((t) => t.split("x").map(Number));
 const ALLE_PROFILE = ["ma", ...HARNISCH_PROFILE];   // 16 = Mitarbeiter + master + les 14 de DROLE_ORDER
 const PROFILE = opt("--profils", "") ? opt("--profils", "").split(",") : ALLE_PROFILE;
+// 09.11 : le monde joué. MA : palette (défaut), ou le monde démo d'un Mitarbeiter (« réel » dorian-hellmann, « vide » milan-alder).
+// Dispo : komm (défaut) ou démo (« demo » : sans welt). Valeurs fermées : jamais un hôte, jamais une chaîne libre dans l'URL.
+const MA_WELTEN = { palette: "welt=palette&mid=ma-13", reel: "mid=dorian-hellmann", vide: "mid=milan-alder" };
+const DISPO_WELTEN = { komm: "&welt=komm", demo: "" };
+const MA_W = opt("--ma-welt", "palette"), DISPO_W = opt("--dispo-welt", "komm");
+if (!(MA_W in MA_WELTEN) || !(DISPO_W in DISPO_WELTEN)) { console.error(`monde inconnu (--ma-welt ${Object.keys(MA_WELTEN).join("|")} · --dispo-welt ${Object.keys(DISPO_WELTEN).join("|")})`); process.exit(2); }
+const MA_Q = MA_WELTEN[MA_W], DISPO_Q = DISPO_WELTEN[DISPO_W];
+// 09.11 : le thème de l'appareil (josan:anzeige, ui-schrift.js) — « hell » ou « dunkel » ; absent = le standard de la maison.
+const THEME = opt("--theme", "");
+if (THEME && !["hell", "dunkel"].includes(THEME)) { console.error("--theme hell|dunkel"); process.exit(2); }
 const JOUR = "2026-11-12T10:00:00+01:00";            // le jour des mondes palette / komm
 const HOTES_OK = new Set(["127.0.0.1", "localhost"]);
 
@@ -110,6 +120,8 @@ async function neuerKontext([w, h]) {
     if (u.protocol === "data:" || u.protocol === "blob:" || HOTES_OK.has(u.hostname)) return route.continue();
     etat.reseau.push(`${u.protocol}//${u.hostname}${u.pathname.slice(0, 60)}`); return route.abort("blockedbyclient");   // jamais la query (elle peut porter une clé)
   });
+  // le thème posé AVANT chaque chargement (le kit vide le stockage entre les profils : l'init le repose)
+  if (THEME) await ctx.addInitScript((t) => { try { const k = "josan:anzeige"; const o = JSON.parse(localStorage.getItem(k) || "{}"); if (o.theme !== t) localStorage.setItem(k, JSON.stringify({ ...o, theme: t })); } catch { /* sans stockage */ } }, THEME);
   const pa = await ctx.newPage();
   pa.on("websocket", (ws) => { const u = new URL(ws.url()); if (!HOTES_OK.has(u.hostname)) etat.reseau.push(`ws ${u.hostname}`); });
   pa.on("console", (m) => { if (m.type() === "error") etat.console.push(m.text().replace(/\s+/g, " ").slice(0, 160)); });
@@ -147,7 +159,7 @@ async function messen({ pa, etat }, profil, ecran, taille, racine, gestes, nurRe
 }
 
 // ---------- MA ----------
-const MA_URL = (e) => `${BASE}/ma/${e}?dev=ma&welt=palette&mid=ma-13`;
+const MA_URL = (e) => `${BASE}/ma/${e}?dev=ma&${MA_Q}`;
 const MA_ECRANS = ["heute", "plan", "stunden", "chat", "tank", "material", "profil"];
 const MA_NOM = { heute: "MA Heute", plan: "MA Plan", stunden: "MA Stunden", chat: "MA Team", tank: "MA Tank", material: "MA Material", profil: "MA Profil" };
 async function knopf(pa, re, scope = "body") {
@@ -181,16 +193,29 @@ async function maGestes(pa, ecran) {
     for (const t of ["Woche", "Monat", "Tag"]) await versuche(g, `vue ${t}`, async () => { const b = await knopf(pa, new RegExp(`^\\s*${t}\\s*$`)); if (!b) return false; await b.click(); await pa.waitForTimeout(500); });
     await versuche(g, "Urlaub beantragen ouvre", async () => { const b = await knopf(pa, /Urlaub beantragen/); if (!b) return false; await b.click(); await pa.waitForTimeout(800); await escape(pa); });
   } else if (ecran === "chat") {
-    for (const t of ["Für dich", "Mitteilungen", "Chats"]) await versuche(g, `rubrique ${t}`, async () => { const b = await knopf(pa, new RegExp(`^\\s*${t}`)); if (!b) return false; await b.click(); await pa.waitForTimeout(600); });
-    await versuche(g, "fil BS-014 : ouvrir", async () => { const b = await knopf(pa, /BS-014 Nordring/); if (!b) return false; await b.click(); await pa.waitForTimeout(900); });
-    if (g[g.length - 1].ok) await versucheSenden(g, "envoyer fil BS-014", pa, "body", "MA BS-014");
+    // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout ») : la pilule Mitteilungen n'existe plus ; ses lignes sont dans Für dich.
+    for (const t of ["Für dich", "Chats"]) await versuche(g, `rubrique ${t}`, async () => { const b = await knopf(pa, new RegExp(`^\\s*${t}`)); if (!b) return false; await b.click(); await pa.waitForTimeout(600); });
+    if (MA_W === "palette") {
+      await versuche(g, "fil BS-014 : ouvrir", async () => { const b = await knopf(pa, /BS-014 Nordring/); if (!b) return false; await b.click(); await pa.waitForTimeout(900); });
+      if (g[g.length - 1].ok) await versucheSenden(g, "envoyer fil BS-014", pa, "body", "MA BS-014");
+    } else {
+      // monde démo (réel / vide) : BS-014 n'existe pas. « + » (Neue Nachricht) ouvre la feuille des destinataires
+      // (FIX-TEAM 09.11, NeuNachrichtBlatt) ; on y choisit la Disposition, présente partout.
+      await versuche(g, "« + » → Disposition", async () => {
+        const b = pa.locator('[data-a="w-sheet"][data-v="neu"]').filter({ visible: true }).first(); if (!(await b.count())) return false; await b.click(); await pa.waitForTimeout(700);
+        const d = pa.locator('[data-a="w-neu"]').filter({ visible: true, hasText: /Disposition/ }).first();
+        if (!(await d.count())) return { ok: false, detail: "feuille « Neue Nachricht » sans Disposition" };
+        await d.click(); await pa.waitForTimeout(900);
+      });
+      if (g[g.length - 1].ok) await versucheSenden(g, "envoyer fil Disposition", pa, "body", "MA Dispo");
+    }
   } else if (ecran === "tank") {
     await versuche(g, "Neue Anfrage ouvre", async () => { const b = await knopf(pa, /Neue Anfrage/); if (!b) return false; await b.click(); await pa.waitForTimeout(800); await escape(pa); });
   } else if (ecran === "material") {
     // « Nur teilweise » reste inerte tant que le Foto du lieu de dépôt n'est pas ouvert (MaterialMa.jsx, fotoGesehen) : d'abord le Foto.
     await versuche(g, "Foto des Ablageorts ouvert", async () => { const f = pa.locator('button[data-a="mtFoto"]').filter({ visible: true }).first(); if (!(await f.count())) return "aucun Foto à ouvrir (pas exigé)"; await f.click(); await pa.waitForTimeout(800); await escape(pa); });
     await versuche(g, "Nur teilweise ouvre", async () => {
-      const b = await knopf(pa, /Nur teilweise/); if (!b) return false;
+      const b = await knopf(pa, /Nur teilweise/); if (!b) return MA_W === "palette" ? false : "aucune Übergabe dans ce monde (pas exigé)";
       if (!(await b.isEnabled())) return { ok: false, detail: `bouton inerte : ${(await b.getAttribute("title")) || "sans title"}` };
       await b.click(); await pa.waitForTimeout(800); await escape(pa);
     });
@@ -206,7 +231,7 @@ async function maOeffnen(pa, ecran) {
   await pa.waitForTimeout(1500); await toastsZu(pa);
   if (ecran === "profil") {
     if (!(await klickAnker(pa, "ma-kopf-menu"))) return false;
-    const b = await knopf(pa, /^\s*M?\s*Profil\s*$/); if (!b) return false; await b.click(); await pa.waitForTimeout(1500);
+    const b = await knopf(pa, /^\s*[A-ZÄÖÜ]{0,3}\s*Profil\s*$/);   // la ligne du menu porte l'avatar : « M », « MA », « DH » + Profil if (!b) return false; await b.click(); await pa.waitForTimeout(1500);
   } else { await klickAnker(pa, `ma-tab-${ecran}`); await pa.waitForTimeout(1200); }
   return true;
 }
@@ -246,7 +271,7 @@ const KOMM_FAEDEN = [["team", "Ganzes Team"], ["alle", "Alle Mitarbeiter"], ["g:
 const stockageVider = (pa) => pa.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch { /* rien */ } }).catch(() => {});
 async function dispoProfil(pa, profil, pfad = "/") {
   if (pa.url().startsWith(BASE)) await stockageVider(pa);   // le profil choisi reste en mémoire : on repart de « Profil wählen »
-  await pa.goto(`${BASE}${pfad}?dev=dispo&welt=komm`, { waitUntil: "domcontentloaded", timeout: 120000 });
+  await pa.goto(`${BASE}${pfad}?dev=dispo${DISPO_Q}`, { waitUntil: "domcontentloaded", timeout: 120000 });
   await pa.waitForSelector(".pw-tile, .side-grp-items", { timeout: 120000 });
   const label = DROLE_LABEL[profil] || profil;
   const tile = pa.locator(".pw-tile").filter({ has: pa.locator(".pw-role", { hasText: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) }) }).first();
@@ -288,7 +313,7 @@ try {
           }
           // KOMM : le Mitarbeiter n'y a pas accès (pas de Dispo, pas de #komm-maquette)
           raz(etat);
-          await pa.goto(`${BASE}/?dev=ma&welt=palette&mid=ma-13`, { waitUntil: "domcontentloaded", timeout: 120000 });
+          await pa.goto(`${BASE}/?dev=ma&${MA_Q}`, { waitUntil: "domcontentloaded", timeout: 120000 });
           await pa.waitForSelector('[data-anker="ma-tabbar"]', { timeout: 90000 }); await pa.waitForTimeout(1200);
           const fuite = (await pa.$("#komm-maquette.teamapp")) || (await pa.$('[data-view="showroom"]'));
           await messen(k, profil, "KOMM Team", taille, null, [{ geste: "KOMM refusé", ok: !fuite, refus: true, detail: fuite ? "KOMM visible pour un Mitarbeiter" : "refus vérifié" }], true);
@@ -337,7 +362,7 @@ try {
 const ecrans = [...new Set(lignes.map((l) => l.ecran))];
 const tailles = [...new Set(lignes.map((l) => l.taille))];
 const court = (v) => (v === "VERT" ? "✅" : v === "REFUS✓" ? "⛔✓" : "🔴");
-let md = `# Recette écrans MA × KOMM — ${STAMP}\n\nBase : ${BASE} · jour figé ${JOUR} · ✅ vert · ⛔✓ refus vérifié · 🔴 rouge (raisons plus bas)\n`;
+let md = `# Recette écrans MA × KOMM — ${STAMP}\n\nBase : ${BASE} · mondes MA=${MA_W} / Dispo=${DISPO_W} · thème ${THEME || "standard"} · jour figé ${JOUR} · ✅ vert · ⛔✓ refus vérifié · 🔴 rouge (raisons plus bas)\n`;
 for (const t of tailles) {
   md += `\n## ${t}\n\n| profil | ${ecrans.join(" | ")} |\n|---|${ecrans.map(() => "---").join("|")}|\n`;
   for (const p of PROFILE) md += `| ${p} | ${ecrans.map((e) => { const l = lignes.find((x) => x.profil === p && x.ecran === e && x.taille === t); return l ? court(l.verdict) : "·"; }).join(" | ")} |\n`;

@@ -12,11 +12,14 @@ import { palettePastille } from "./paletteKopf.js";
 import { tt } from "../../i18n.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
 import MaHeute from "./MaHeute.jsx";
+import DeineLageKarte from "./DeineLage.jsx";
+import UnterwegsLeiste from "../../components/UnterwegsLeiste.jsx";
+import { mq2StilEinsetzen } from "../maDesign2/stil.js";
 import MaKopfTor from "./MaKopfTor.jsx";
 import { heuteBasis } from "./heuteBasis.js";
 import { heuteAlt } from "./heuteSchalter.js";
 import { useNeuInTeamDaten } from "./neuInTeamDaten.js";
-import { usePaletteSaatBereit } from "./paletteSaat.js";
+import { usePaletteSaatBereit, demoSaatKette } from "./paletteSaat.js";
 
 /** MaHeute avec « Neu in Team » (A 10:06Z : MaHeuteTor ne le passait pas, la carte de dk-heute.png ne montait jamais). */
 // Recette APRÈS-A (A 17:20Z, « two children with the same key », Heute au bureau) : des semis du monde palette (B3,
@@ -39,6 +42,7 @@ const zeige = (sel) => () => { try { const el = document.querySelector(sel); if 
 
 export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteAlt() }) {
   if (alt) return <>{lageEl}{sakraEl}</>;
+  mq2StilEinsetzen();
   const L = (lageEl && lageEl.props && lageEl.props.children && lageEl.props.children.props) || {};
   const S = (sakraEl && sakraEl.props) || {};
   const q = L.heuteQuellen || null;
@@ -72,10 +76,19 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       onPlan={L.onPlan || null} onDokument={S.onDokument || (q && q.onDokument) || null} onNichtErhalten={S.onNichtErhalten || null}
       onAushaenge={S.onGehZu ? () => S.onGehZu({ tab: "chat" }) : null}
       onAbweichung={oeffne('[data-anker="ma.abweichung.oeffnen"]')} onJosan={josanFeldOeffnen}
-      josanHinweis={josanHinweis} /></div>);
+      josanHinweis={josanHinweis}
+      // Audit de parité (A 09.11 00:35Z) : la bande Unterwegs est la SEULE à lancer la file hors ligne (montage, `online`,
+      // « Jetzt übertragen »). Sans elle, une signature prise sans réseau ne repartait plus. Habit palette, muette en ligne.
+      unterwegs={sakraEl ? <UnterwegsLeiste unterwegs={S.unterwegs || null} mappe={S.mappe || null} name={S.name || ""} maId={S.maId || null}
+        person={S.person || null} onDokument={S.onDokument || null} still klasse="mx-card mx-q-uw" /> : null}
+      // Parité Heute b — « Deine Lage » (horizons, dimensions) de l'ancien Heute. DÉCISION A 09.11 02:00Z (doublon FIX-TEAM / 2c) :
+      // la carte de FIX-TEAM (DeineLage.jsx, mêmes props que l'ancien LageMitarbeiter) ; MaLage.jsx de 2c n'est plus montée.
+      lageKarte={lage ? <DeineLageKarte lage={lage} dimensionen={L.dimensionen || []} onDimension={L.onDimension || null} /> : null} /></div>);
 }
 
 // L'en-tête passe par le même import (App.jsx L71) : <MaHeuteTor.Kopf …/>.
 MaHeuteTor.Kopf = MaKopfTor;
+// La chaîne du semis démo s'inscrit par le même import (App.jsx) : la cloche attend sa fin (paletteSaat.js).
+MaHeuteTor.demoSaatKette = demoSaatKette;
 // Les pastilles de la barre dans le monde « palette » (DEV seulement ; en prod, rend la fonction reçue).
 MaHeuteTor.palettePastille = palettePastille;

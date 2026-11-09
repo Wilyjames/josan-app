@@ -15,6 +15,7 @@
 // ============================================================
 import { gruppenFarbe, gruppenBg, gruppenKurz } from "./gesendetGruppen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
+import { trifft } from "../chat/teamHeld.js";
 
 export const STELLEN_REIHE = Object.freeze(["ln", "disposition", "sakra", "kraftstoff", "qm", "brett", "einsatzleitung", "material", "verwaltung",
   "lohn", "fuhrpark", "unterkunft", "fahrgemeinschaft", "chefin"]);
@@ -84,7 +85,8 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     if (!b || !b.id) continue;
     const l = letzte[b.id] || null;
     team.push({ id: "bau:" + b.id, art: "bau", konvId: b.id, titel: String(b.baustelle || b.block || "Baustelle"),
-      vorschau: l ? mitVon(l.von, l.text) : kollegen(b.teamOhneMich), ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert });
+      vorschau: l ? mitVon(l.von, l.text) : kollegen(b.teamOhneMich), ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert,
+      team: (b.teamOhneMich || []).map((t) => t && t.name).filter(Boolean) });   // FIX-TEAM 09.11 (B1) : les collègues du fil, pour « Privat schreiben »
   }
   if (alle && Array.isArray(alle.nachrichten)) {
     const ns = alle.nachrichten.filter(Boolean), l = ns[ns.length - 1] || null;
@@ -150,7 +152,44 @@ export function chatsZahlen(zeilen) {
 }
 
 /** B1-r6 (M27) : le segment « Mitteilungen » — les cloches du MA (même source que la pastille : useNotifications) en lignes de la palette. */
-export function mitteilungsZeilen(list = [], jetzt = new Date()) {
-  return (list || []).filter(Boolean).map((n, i) => ({ id: "mi-" + (n.id != null ? n.id : i), titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
-    zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am }));
+// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 7 « plus de couleur ») : un Hinweis prend la couleur et le pictogramme
+// de la Stelle dont il parle (même table que les Abteilungen) ; le titre décide d'abord, le texte ensuite ; rien de reconnu → la cloche.
+const HINWEIS_STELLE = [
+  [/schwarzes brett|aushang/i, "brett"], [/leistungsnachweis|\bLN\b/i, "ln"], [/lohn/i, "lohn"], [/tank|kraftstoff/i, "kraftstoff"],
+  [/material/i, "material"], [/fahrzeug|fuhrpark|kfz/i, "fuhrpark"], [/unterkunft|hotel/i, "unterkunft"], [/fahrgemeinschaft/i, "fahrgemeinschaft"],
+  [/unterweisung|sicherheit|qualit/i, "qualitaet"], [/schicht|einsatz|wochenplan|disposition/i, "disposition"], [/urlaub|krank|antrag|verwaltung/i, "verwaltung"],
+];
+export function hinweisStelle(n) {
+  for (const feld of [n && n.titel, n && n.text]) {
+    const t = String(feld || "");
+    const treffer = t && HINWEIS_STELLE.find(([re]) => re.test(t));
+    if (treffer) return treffer[1];
+  }
+  return null;
 }
+
+// FIX-TEAM 09.11 · AUDIT DE PARITÉ G4 (A 00:35Z) : un Hinweis se touche — il mène à sa cible et passe « lu ».
+// Cible (décision tranchée, sonde dorian : les avis portent souvent ziel.tab « antr », la page orpheline que Team remplace) :
+// d'abord l'écran de sa Stelle (LN → LN dans Team, Kraftstoff → Tank…) ; sinon le `ziel.tab` de la notification ; « antr » → Gesendet
+// de Team (la liste de ses Anträge) ; sinon rien (lu seulement).
+const STELLE_ZIEL = Object.freeze({ disposition: { tab: "plan" }, kraftstoff: { tab: "tank" }, material: { tab: "material" },
+  ln: { bereich: "ln" }, verwaltung: { ansicht: "sent" }, lohn: { tab: "profil" }, brett: { team: { art: "brett" } } });
+export function hinweisZiel(n) {
+  const st = hinweisStelle(n);
+  if (st && STELLE_ZIEL[st]) return STELLE_ZIEL[st];
+  const tab = n && n.ziel && typeof n.ziel.tab === "string" ? n.ziel.tab : "";
+  if (tab === "antr") return { ansicht: "sent" };
+  return tab ? { tab } : null;
+}
+
+export function mitteilungsZeilen(list = [], jetzt = new Date()) {
+  return (list || []).filter(Boolean).map((n, i) => {
+    const stelle = hinweisStelle(n);
+    return { id: "mi-" + (n.id != null ? n.id : i), nid: n.id != null ? n.id : null, titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
+      zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am, ziel: hinweisZiel(n), ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
+  });
+}
+
+/** FIX-TEAM 09.11 (audit G2) : une ligne de Team répond à la recherche de l'ancien MaChat (trifft : minuscules, sans accents) —
+ *  titre, aperçu et collègues de la Baustelle. Vide : tout passe. */
+export const sucheTrifft = (suche, r) => trifft(suche, r && r.titel, r && r.vorschau, ...((r && r.team) || []));

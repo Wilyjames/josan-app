@@ -632,7 +632,7 @@ export async function indexMitEntscheidung({ entscheidung, kv: kvLesen, tabellen
   return zusatz.length ? [...ausKv, ...zusatz] : ausKv;
 }
 
-async function listWeeksTables() { if (demoWeltOhneNetz()) return null;   // FIX-TANK 08.11 : monde palette (DEV) — l'index vit dans plan:index, jamais dans plan_wochen (ligne neutre : planung.js est cité par numéro de ligne)
+async function listWeeksTables() { if (demoWeltOhneNetz()) return null; if (demoOhneNetz(DEMO)) return null;   // FIX-TANK 08.11 : monde palette (DEV) — l'index vit dans plan:index, jamais dans plan_wochen (ligne neutre : planung.js est cité par numéro de ligne)
   const supabase = await sb();
   const { data, error } = await supabase.from("plan_wochen")
     .select("tag,monday").not("kopf", "is", null).is("deleted_at", null)
@@ -1818,3 +1818,5 @@ export function _h2RejeuBasisFuerBank() { _h2BasisSpeicher = {}; }
   const _h2Vormerken = planungRepository.vormerkenWeek;
   planungRepository.vormerkenWeek = function vormerkenWeek(tag, week) { try { _h2BasisMerken(tag, packWeek(week)); } catch { /* le dépôt passe quand même */ } return _h2Vormerken.call(this, tag, week); };
 }
+export { listWeeksTables as _listWeeksTablesBanc };   // 09.11 APRÈS-A : le banc fetch espion (demo-harnisch-netz) — export en bas : les lignes du haut sont citées par numéro
+import { demoOhneNetz } from "../../lib/demoWeltNetz.js";   // 09.11 APRÈS-A : DEMO / harnais muets aussi (listWeeksTables) — import en bas : les lignes du haut sont citées par numéro

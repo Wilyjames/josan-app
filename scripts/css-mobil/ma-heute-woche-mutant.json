@@ -1,0 +1,176 @@
+{
+ "mutant": true,
+ "faelle": {
+  "dorian-hellmann-412": {
+   "tage": [
+    {
+     "text": "Kaiserslautern Hbf+",
+     "title": "Kaiserslautern Hbf",
+     "raus": 32
+    },
+    {
+     "text": "Kaiserslautern Hbf",
+     "title": "Kaiserslautern Hbf",
+     "raus": 28
+    },
+    {
+     "text": "Kaiserslautern Hbf+",
+     "title": "Kaiserslautern Hbf",
+     "raus": 32
+    },
+    {
+     "text": "Bf Landau",
+     "title": "Bf Landau",
+     "raus": 3
+    },
+    {
+     "text": "Wörth Hafen",
+     "title": "Wörth Hafen",
+     "raus": 10
+    },
+    {
+     "text": "frei",
+     "title": "",
+     "raus": -16
+    },
+    {
+     "text": "frei",
+     "title": "",
+     "raus": -16
+    }
+   ],
+   "fehler": [
+    "« Kaiserslautern Hbf+ » déborde de 32px",
+    "« Kaiserslautern Hbf » déborde de 28px",
+    "« Kaiserslautern Hbf+ » déborde de 32px",
+    "« Bf Landau » déborde de 3px",
+    "« Wörth Hafen » déborde de 10px"
+   ]
+  },
+  "dorian-hellmann-1440": {
+   "tage": [
+    {
+     "text": "Kaiserslautern Hbf+",
+     "title": "Kaiserslautern Hbf",
+     "raus": 16
+    },
+    {
+     "text": "Kaiserslautern Hbf",
+     "title": "Kaiserslautern Hbf",
+     "raus": 12
+    },
+    {
+     "text": "Kaiserslautern Hbf+",
+     "title": "Kaiserslautern Hbf",
+     "raus": 16
+    },
+    {
+     "text": "Bf Landau",
+     "title": "Bf Landau",
+     "raus": -9
+    },
+    {
+     "text": "Wörth Hafen",
+     "title": "Wörth Hafen",
+     "raus": -4
+    },
+    {
+     "text": "frei",
+     "title": "",
+     "raus": -26
+    },
+    {
+     "text": "frei",
+     "title": "",
+     "raus": -26
+    }
+   ],
+   "fehler": [
+    "« Kaiserslautern Hbf+ » déborde de 16px",
+    "« Kaiserslautern Hbf » déborde de 12px",
+    "« Kaiserslautern Hbf+ » déborde de 16px"
+   ]
+  },
+  "ma-13-412": {
+   "tage": [
+    {
+     "text": "014",
+     "title": "BS-014 · Nordring · Gleis 3",
+     "raus": -15
+    },
+    {
+     "text": "014",
+     "title": "BS-014 · Nordring · Gleis 3",
+     "raus": -15
+    },
+    {
+     "text": "021",
+     "title": "BS-021 · Hafenblock · Weiche 12",
+     "raus": -16
+    },
+    {
+     "text": "frei",
+     "title": "",
+     "raus": -16
+    },
+    {
+     "text": "021",
+     "title": "BS-021 · Hafenblock · Weiche 12",
+     "raus": -16
+    },
+    {
+     "text": "040",
+     "title": "BS-040 · BÜ Lindenweg",
+     "raus": -14
+    },
+    {
+     "text": "frei",
+     "title": "",
+     "raus": -16
+    }
+   ],
+   "fehler": []
+  },
+  "ma-13-1440": {
+   "tage": [
+    {
+     "text": "014",
+     "title": "BS-014 · Nordring · Gleis 3",
+     "raus": -25
+    },
+    {
+     "text": "014",
+     "title": "BS-014 · Nordring · Gleis 3",
+     "raus": -25
+    },
+    {
+     "text": "021",
+     "title": "BS-021 · Hafenblock · Weiche 12",
+     "raus": -26
+    },
+    {
+     "text": "frei",
+     "title": "",
+     "raus": -26
+    },
+    {
+     "text": "021",
+     "title": "BS-021 · Hafenblock · Weiche 12",
+     "raus": -26
+    },
+    {
+     "text": "040",
+     "title": "BS-040 · BÜ Lindenweg",
+     "raus": -24
+    },
+    {
+     "text": "frei",
+     "title": "",
+     "raus": -26
+    }
+   ],
+   "fehler": []
+  }
+ },
+ "rot": 8
+}

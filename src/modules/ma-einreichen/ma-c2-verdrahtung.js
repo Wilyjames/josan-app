@@ -26,6 +26,12 @@ export function antragWerte(typ, form) {
   return { von: v("wf-von"), bis: v("wf-bis"), detail, betrag: roh, datei: (f && f.files && f.files[0]) || null };
 }
 
+// 09.11 APRÈS-A (parité, point 4) : chaque formulaire qui OFFRE une pièce jointe (#wf-file) l'envoie. Vorschuss l'offrait
+// (C2Vorschuss) et MaC2Antrag la jetait (krank/sonstige seulement). Le fichier suit le même chemin que Krank/Sonstige
+// (submit d'App.jsx : saveFile → payload.fileId, visible dans l'Antrag côté Dispo).
+export const C2_ANTRAG_MIT_DATEI = Object.freeze(["krank", "sonstige", "vorschuss"]);
+export const antragMitDatei = (typ) => C2_ANTRAG_MIT_DATEI.includes(typ);
+
 // TK-03 : l'entrée Tankbeleg ouvre l'onglet Tank (einreichen({tab}) d'App.jsx, déjà câblé).
 export const C2_TANKBELEG_FORMULAR = Object.freeze({ tab: "tank" });
 

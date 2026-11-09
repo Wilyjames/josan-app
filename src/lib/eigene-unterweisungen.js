@@ -49,7 +49,7 @@ export async function eigeneUnterweisungen(maId) {
   try { ablage = await sGet(UNTERWEISUNG_QUELLE, null); }
   catch { ablage = null; }
   const r = unterweisungenAusAblage(ablage, maId);
-  if (!r.ok || !supabase || demoWeltOhneNetz()) return r;   // FIX-TANK 08.11 : monde palette (DEV) — le magasin seul, jamais la table
+  if (demoOhneNetz(DEMO)) return r; if (!r.ok || !supabase || demoWeltOhneNetz()) return r;   // FIX-TANK 08.11 : monde palette (DEV) — le magasin seul, jamais la table
   // Complement : les lignes que la politique schulungen_eigene_select rend a
   // l'appelant. Un refus ici ne fait pas mentir le magasin, deja lu.
   try {
@@ -62,3 +62,4 @@ export async function eigeneUnterweisungen(maId) {
     return tabellenZeilenErgaenzen(r, data || []);
   } catch { return r; }
 }
+import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js";   // 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé
