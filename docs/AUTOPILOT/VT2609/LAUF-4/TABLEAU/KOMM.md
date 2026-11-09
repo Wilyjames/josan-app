@@ -972,3 +972,8 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   Banc scripts/maquette/komm-mitteilungen-team.mjs (1440/1024/390) VERT ; mutants eintrag / ohneteam ROUGES. Bancs mis à jour (raison citée) :
   komm-team-ersetzt, warteschlange (montage), bauD (KPI), zentralen-g1, c5 (socle : msgs retirée + doit rester absente), dispoteam-schirme.
   Défaut trouvé en route : DispoChatFaeden restait sous view==="msgs" (aurait disparu) — corrigé, le banc de montage l'exige.
+- KOMM-11 · tête 945c2df102 (+ train 389210703d) — Mitteilungen NULLE PART (précision d'A : « Team = juste le Chat ») : le portail est retiré ;
+  MitteilungenZentrale / DispoPosteingang / MsgsView ne sont plus montés (le bloc view==="msgs" d'App reste à l'identique, jamais rendu :
+  toute cible msgs → Team). Team › Postfach : une ligne MA → Abteilung ouvre son fil (DispoFaden) dans la colonne du milieu, lisible et
+  répondable (champ « Antwort an den Mitarbeiter »). Rail : « Benachrichtigungen ». warteschlange revient à l'original ; komm-team-ersetzt
+  suit. Banc komm-mitteilungen-team réécrit (①–⑦) VERT 1440/1024/390 ; mutants eintrag / ohneteam / mz ROUGES. vitest ciblé 195 fichiers verts.
