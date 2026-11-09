@@ -797,3 +797,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){
   #komm-maquette.teamapp #left{background-size:100% 100vh}
 }
+/* ---- 17 · KOMM-12 (ordre de Wilfrid) : la PHOTO de profil d'un groupe remplace le pictogramme, dans la
+   liste comme dans l'en-tête du fil. Le rond garde sa taille et son liseré ; l'image couvre sans se déformer. ---- */
+#komm-maquette.teamapp .av.km-av-foto{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
+#komm-maquette.teamapp .av.km-av-foto>*{display:none}

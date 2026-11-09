@@ -15,6 +15,9 @@ import { em, kennungen, istTestkonto, uhrzeit, verweisNorm, TITEL_MAX } from "./
 
 export const GRUPPE_ID = "gruppe:dispo";
 export const GRUPPE_NAME = "Dispo";
+/** KOMM-12 : le nom AFFICHÉ du groupe tant que personne ne l'a changé — « Dispo » est son nom INTERNE
+ *  (GRUPPE_ID = "gruppe:dispo") et, dans la liste, un groupe de Team s'appelle déjà « Dispo ». */
+export const GRUPPE_ANZEIGE = "Ganzes Team";
 /** Was im Gruppen-Faden geschrieben werden kann (Wilfrid : Text, Emojis, Reaktionen, Antworten, Audio). */
 // Décision coordination 06.11 : Nachricht, Sprachnachricht, Empfehlung, Verweis — jamais Aufgabe, Frage, Erinnerung
 // (non proposées au composer ; refusées par dispo_gruppe_senden, 20261106150100).
@@ -75,7 +78,22 @@ export function gruppeNormalisieren(roh, dispoProfiles = {}) {
       ...(typeof n.erledigt === "boolean" ? { erledigt: n.erledigt } : {}),
     };
   }).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
-  return { nachrichten, mitglieder, stumm: !!r.stumm };
+  return { nachrichten, mitglieder, stumm: !!r.stumm, profil: gruppeProfil(r.gruppe) };
+}
+
+/** KOMM-12 (ordre de Wilfrid : photo et nom d'un groupe) — le profil du groupe Dispo.
+ *  Le serveur ne le rend QUE si 20261109100000 est posée ; sans elle on garde le nom d'avant,
+ *  aucune photo, et personne ne peut l'ouvrir : l'écran marche exactement comme avant. */
+export function gruppeProfil(roh) {
+  const g = roh && typeof roh === "object" ? roh : null;
+  const txt = (x, max) => String(x == null ? "" : x).trim().slice(0, max);
+  return {
+    name: txt(g && g.name, 80) || GRUPPE_ANZEIGE,
+    beschreibung: txt(g && g.beschreibung, 500),
+    bild: g && typeof g.bild === "string" && g.bild.startsWith("data:image/") ? g.bild : null,
+    darfVerwalten: !!(g && g.darf_verwalten),
+    vomServer: !!g,
+  };
 }
 
 /** Die anderen Mitglieder (ohne den Autor). */
@@ -152,11 +170,24 @@ export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio
 // ------------------------------------------------------------
 const demoLesen = async () => { const d = await sGet(DEMO_KEY, null); const kw = kommWelt(); if (kw && !(d && typeof d === "object")) return kw.gruppe; return d && typeof d === "object" ? d : { nachrichten: [], vermerke: [], reaktionen: [], stumm: {} }; };
 const demo = {
+  /** KOMM-12 · en démo le profil vit dans le même magasin, et tout le monde peut l'ouvrir. */
+  async profilSetzen(_ich, { name = null, beschreibung = null, bild = null, bildSetzen = false } = {}) {
+    const d = await demoLesen();
+    const alt = d.gruppe && typeof d.gruppe === "object" ? d.gruppe : {};
+    const g = {
+      name: name == null ? alt.name || GRUPPE_ANZEIGE : String(name).trim().slice(0, 80) || alt.name || GRUPPE_ANZEIGE,
+      beschreibung: beschreibung == null ? alt.beschreibung || null : String(beschreibung).trim().slice(0, 500) || null,
+      bild: bildSetzen ? bild || null : alt.bild || null,
+      darf_verwalten: true,
+    };
+    await sSet(DEMO_KEY, { ...d, gruppe: g });
+    return g;
+  },
   async lesen(ich, dispoProfiles) {
     const d = await demoLesen();
     const mitglieder = mitgliederAus({ dispoProfiles }).map((m) => ({ id: m.id || m.email, email: m.email, name: m.name, drole: m.drole }));
     if (!ich || istTestkonto(ich.email)) return null;
-    return { ...d, mitglieder, stumm: !!(d.stumm || {})[schluesselVon(ich)] };
+    return { ...d, mitglieder, stumm: !!(d.stumm || {})[schluesselVon(ich)], gruppe: d.gruppe || { name: GRUPPE_ANZEIGE, beschreibung: null, bild: null, darf_verwalten: true } };
   },
   async senden(ich, id, inhalt) {
     const d = await demoLesen();
@@ -203,6 +234,8 @@ const server = {
   vermerken: (_ich, ids, gelesen) => rpc("dispo_gruppe_vermerken", { p_ids: ids, p_gelesen: !!gelesen }),
   reagieren: (_ich, id, emoji) => rpc("dispo_gruppe_reagieren", { p_id: id, p_emoji: emoji }),
   stumm: (_ich, an) => rpc("dispo_gruppe_stumm_setzen", { p_stumm: !!an }),
+  profilSetzen: (_ich, { name = null, beschreibung = null, bild = null, bildSetzen = false } = {}) =>
+    rpc("dispo_gruppe_profil_setzen", { p_name: name, p_beschreibung: beschreibung, p_bild: bild, p_bild_setzen: !!bildSetzen }),
 };
 const weg = () => (DEMO ? demo : server);
 /** Démo seulement (kommServer.gruppeErledigt dans le monde komm) : le serveur réel passe par dispo_gruppe_erledigt_setzen. */
@@ -213,6 +246,11 @@ export const dispoGruppeRepository = {
   async lesen(ich, dispoProfiles = {}) {
     try { const r = await weg().lesen(ich, dispoProfiles); return r ? gruppeNormalisieren(r, dispoProfiles) : null; }
     catch (e) { console.warn("[dispoteam] Gruppe lesen", e); return null; }
+  },
+  /** KOMM-12 · nom, description et photo du groupe Dispo. Rend le profil normalisé. */
+  async profilSetzen(ich, aenderung) {
+    if (!ich || istTestkonto(ich.email)) throw new Error("Testkonten nehmen nicht am Dispo-Team teil");
+    return gruppeProfil(await weg().profilSetzen(ich, aenderung));
   },
   async senden(ich, id, eingabe) {
     if (!ich || istTestkonto(ich.email)) throw new Error("Testkonten nehmen nicht am Dispo-Team teil");

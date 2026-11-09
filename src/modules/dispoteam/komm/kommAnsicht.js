@@ -177,7 +177,10 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   const gm = gruppe && gruppe.nachrichten ? gruppe.nachrichten : [];
   const lg = gm[gm.length - 1] || null;
   const vonMir = (m) => !!m && [ich.email, ich.kontoId].filter(Boolean).map((x) => String(x).toLowerCase()).some((x) => x === String(m.from || "").toLowerCase() || x === String(m.fromId || "").toLowerCase());
-  zeilen.push({ id: FIX.team, art: "grp", titel: "Ganzes Team", farbe: GRP.team, ikone: "group", pin: true, ts: lg ? lg.ts : "",
+  /* KOMM-12 (ordre de Wilfrid) : le nom et la photo du groupe viennent du serveur quand 20261109100000 est posée ;
+     sans elle gruppeProfil rend « Dispo » et aucune photo, et la ligne garde exactement l'aspect d'avant. */
+  const gp = (gruppe && gruppe.profil) || null;
+  zeilen.push({ id: FIX.team, art: "grp", titel: (gp && gp.vomServer && gp.name) || "Ganzes Team", bild: gp ? gp.bild : null, farbe: GRP.team, ikone: "group", pin: true, ts: lg ? lg.ts : "",
     tm: lg ? zeileZeit(lg.ts, jetzt) : "", wer: lg && !vonMir(lg) ? String(lg.fromName || "").split(" ")[0] + ": " : "",
     pv: lg ? vorschau(lg) : (gruppe && gruppe.bereit ? "" : "gerade nicht lesbar"), mein: vonMir(lg), u: gruppeU || 0, urg: false, leer: !gruppe || !gruppe.bereit });
   // Eingänge von Mitarbeitern (team_eingaenge_lesen, NO-06) : le dernier, épinglé ; non lus = sans Empfangsbestätigung.
