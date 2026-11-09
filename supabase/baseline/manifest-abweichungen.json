@@ -29,7 +29,9 @@
     "20261109110200": [
       "funktion:app_state_nachtrag_archiv()",
       "koerper:app_state_nachtrag_archiv()",
-      "trigger:app_state.trg_18b_app_state_nachtrag_archiv"
+      "trigger:app_state.trg_18b_app_state_nachtrag_archiv",
+      "trigger:dokumente_wache_probe.probe_trg_05_journal_nur_anhaengen",
+      "trigger:dokumente_wache_probe.probe_trg_18b_app_state_nachtrag_archiv"
     ]
   }
 }

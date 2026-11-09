@@ -93,8 +93,22 @@ describe("train 26 · sondes trg_17_lohndroits sur dokumente_wache_probe", () =>
     expect([...p.fehlt].sort()).toEqual(ZWEI);
     expect(p.zuviel).toEqual([]);
   });
-  it("①bis la prod d'AUJOURD'HUI (avec gf03, sans la migration du train 26) a déjà la parité entière", async () => {
+  // RÉÉCRIT NOMMÉ (audit-Business, décision de Wilfrid 09.11.2026, B) : G41 20261109110100 a posé en prod la garde
+  // trg_05_journal_nur_anhaengen SANS réaligner la sonde ; c'est G25 20261109110200 qui la réaligne (la fin du fichier).
+  // Tant que le manifeste de la prod porte 110100 sans 110200, la prod d'aujourd'hui a EXACTEMENT cet écart-là, et
+  // pas un autre ; ①ter montre que 110200 le referme. Les deux sondes du train 26 restent exigées comme avant.
+  const G41 = "20261109110100", G25 = "20261109110200";
+  const G41_SANS_G25 = PROD_VERSIONEN.has(G41) && !PROD_VERSIONEN.has(G25);
+  it("①bis la prod d'AUJOURD'HUI (avec gf03, sans la migration du train 26) : parité entière, hors trg_05 de G41 tant que G25 n'est pas posée", async () => {
     expect(await sonden(prodHeute)).toEqual(ZWEI.map((n) => "probe_" + n));
+    const p = await paritaet(prodHeute);
+    expect(p.fehlt).toEqual(G41_SANS_G25 ? ["trg_05_journal_nur_anhaengen"] : []);
+    expect(p.zuviel).toEqual([]);
+  });
+  it("①ter la prod d'aujourd'hui + G25 (110200) : la parité est entière", async () => {
+    const g25 = fs.readdirSync(DIR).find((f) => f.startsWith(G25 + "_"));
+    expect(g25, "G25 110200 existe").toBeTruthy();
+    if (!PROD_VERSIONEN.has(G25)) await prodHeute.exec(ohneSupabaseExtension(fs.readFileSync(path.join(DIR, g25), "utf8")));
     const p = await paritaet(prodHeute);
     expect(p.fehlt).toEqual([]);
     expect(p.zuviel).toEqual([]);
