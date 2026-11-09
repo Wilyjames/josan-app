@@ -151,7 +151,7 @@ export function sdOhneAbgleich(sdRoh) {
 // ============================================================
 export const LN_OPT_AB = "2026-12-01";
 export const LN_OPT_FELDER = Object.freeze(["azkVortragenAb", "minijobDeckelAb", "pauseSchichtmodellAb", "nachtDeckelAb",
-  "feiertagGanzeSchichtAb", "werkstudentOhneZulagenAb", "vmaAussendienstAb", "mindestGrundAb"]);   // 09.11.2026 abends : ⑨ mindestGrundAb (Grund unter 8 h)
+  "feiertagGanzeSchichtAb", "werkstudentOhneZulagenAb", "vmaAussendienstAb"]);
 /** Der Stichtag eines Vorschlags : eigenes Feld → « aus » (Abgleich aus) → 01.12.2026. */
 export function lnOptAb(sd, feld) {
   const eigen = lesbar(sd && feld ? sd[feld] : "");

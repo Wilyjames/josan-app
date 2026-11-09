@@ -2,7 +2,7 @@
 //  09.11.2026 · LN-OPTIMIERUNG ⑨ — UNTER DEM 8-H-MINIMUM BRAUCHT DAS DECOMPTE DES LOHN-MANAGERS EINEN GRUND.
 //  Wilfrid (QCM) : « sa saisie gagne, MAIS il faut un RAPPEL et un MOTIF OBLIGATOIRE pour que ça passe ».
 //  Die Kette : die Porte (zeitbefundRepository.abrechnungSetzen / abrechnungNachtragen) verweigert ohne Grund ;
-//  mit Grund : gespeichert, im Verlauf, und die Paie zahlt 6 h (kein Boden). Datiert ab 01.12.2026 (« mindestGrundAb »).
+//  mit Grund : gespeichert, im Verlauf, und die Paie zahlt 6 h (kein Boden). Datiert ab 09.11.2026 wie der Boden (« mindestGrundAb » verschiebt).
 //  Mutant : MINDEST_GRUND_PFLICHT = false.
 //  MONDE INVENTÉ : « Testperson Fiktiv », Baustelle « OT-PRÜFSTAND », Woche 14.12.2026.
 // ============================================================
@@ -51,18 +51,29 @@ beforeEach(() => {
 afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); });
 
 describe("P9 · Decompte unter 8 h : Rappel und Grund Pflicht (MINDEST_GRUND_PFLICHT)", () => {
-  it("die Regel : ab 01.12.2026, Baustelle, 0 < Minuten < 480 ; nicht 999, nicht Minijob, nicht davor ; ein Stammdaten-Feld verschiebt", () => {
+  it("die Regel : ab 09.11.2026 (wie der Boden), Baustelle, 0 < Minuten < 480 ; nicht 999, nicht Minijob, nicht davor ; ein Stammdaten-Feld verschiebt", () => {
     expect(mindestGrundPflicht({ tag: MONTAG, minuten: 360, funktion: "100 SI" })).toBe(true);
     expect(mindestGrundPflicht({ tag: MONTAG, minuten: 480 })).toBe(false);
     expect(mindestGrundPflicht({ tag: MONTAG, minuten: 0 })).toBe(false);
     expect(mindestGrundPflicht({ tag: "2026-11-05", minuten: 360 })).toBe(false);
-    expect(mindestGrundPflicht({ tag: "2026-11-26", minuten: 360 })).toBe(false);
-    expect(mindestGrundPflicht({ tag: "2026-11-26", minuten: 360, sd: { mindestGrundAb: "2026-11-09" } })).toBe(true);
+    expect(mindestGrundPflicht({ tag: "2026-11-09", minuten: 360 })).toBe(true);
+    expect(mindestGrundPflicht({ tag: "2026-11-26", minuten: 360 })).toBe(true);
+    expect(mindestGrundPflicht({ tag: "2026-11-08", minuten: 360 })).toBe(false);
+    expect(mindestGrundPflicht({ tag: "2026-11-26", minuten: 360, sd: { mindestGrundAb: "2026-12-01" } })).toBe(false);
+    expect(mindestGrundPflicht({ tag: "2026-11-26", minuten: 360, sd: { mindestGrundAb: "aus" } })).toBe(false);
     expect(mindestGrundPflicht({ tag: "2026-11-05", minuten: 360, sd: { mindestGrundAb: "2026-11-01" } })).toBe(false);
+    expect(mindestGrundPflicht({ tag: "2026-11-26", minuten: 360, sd: { lnAbgleichAb: "aus" } })).toBe(true);   // der Abgleich « aus » schwächt ihn nicht
     expect(mindestGrundPflicht({ tag: MONTAG, minuten: 360, funktion: "999 Büro" })).toBe(false);
     expect(mindestGrundPflicht({ tag: MONTAG, minuten: 360, sd, name: MJ.name })).toBe(false);
     expect(mindestGrundFehler({ tag: MONTAG, minuten: 360 })).toBe(MINDEST_OHNE_GRUND);
     expect(mindestGrundFehler({ tag: MONTAG, minuten: 360, mindestGrund: "Kunde hat früher beendet" })).toBe("");
+  });
+  it("der 26.11.2026 (nach dem Boden, vor Dezember) : ohne Grund verweigert, mit Grund geschrieben", async () => {
+    const nov = { sid: SID, tag: "2026-11-26", person: { name: NAME, maId: MA.id }, ort: { ...ORT, weekTag: "23.11-29.11.26" }, minuten: 360,
+      kategorie: "schicht_vor_ort_geaendert", text: "Vor Ort früher beendet", vorschlagMinuten: 480, satzCentProStunde: 1500, funktion: "100 SI", akteur: "Lohn (erfunden)", rolle: "lohn" };
+    await expect(zeitbefundRepository.abrechnungSetzen(nov)).rejects.toThrow(MINDEST_OHNE_GRUND);
+    const e = await zeitbefundRepository.abrechnungSetzen({ ...nov, mindestGrund: "Gleissperre früher aufgehoben" });
+    expect(e.mindestGrund).toBe("Gleissperre früher aufgehoben");
   });
   it("die Porte : ohne Grund verweigert, und NICHTS ist geschrieben", async () => {
     await expect(abrechnen()).rejects.toThrow(MINDEST_OHNE_GRUND);
@@ -88,15 +99,15 @@ describe("P9 · Decompte unter 8 h : Rappel und Grund Pflicht (MINDEST_GRUND_PFL
     expect(res.rows[0].mindest || 0).toBe(0);
     expect(res.rows[0].grund).toBe(90);
   });
-  it("kein Grund nötig : 8 h, 999 (Büro), Minijob (Stammdaten gelesen), November (vor dem Stichtag)", async () => {
+  it("kein Grund nötig : 8 h, 999 (Büro), Minijob (Stammdaten gelesen), vor dem 09.11.", async () => {
     await abrechnen({ minuten: 480 });
     await abrechnen({ minuten: 300, funktion: "999 Büro" });
     await sSet(STAMMDATEN_KEY, { mitarbeiter: [MA, MJ] });
     await zeitbefundRepository.abrechnungSetzen({ sid: SID, tag: MONTAG, person: { name: MJ.name, maId: MJ.id }, ort: ORT, minuten: 240,
       kategorie: "schicht_vor_ort_geaendert", text: "Minijob, kurzer Tag", vorschlagMinuten: 480, satzCentProStunde: 1500, funktion: "100 SI",
       akteur: "Lohn (erfunden)", rolle: "lohn" });
-    await zeitbefundRepository.abrechnungSetzen({ sid: SID, tag: "2026-11-26", person: { name: NAME, maId: MA.id }, ort: { ...ORT, weekTag: "23.11-29.11.26" }, minuten: 360,
-      kategorie: "schicht_vor_ort_geaendert", text: "November, kurzer Tag", vorschlagMinuten: 480, satzCentProStunde: 1500, funktion: "100 SI",
+    await zeitbefundRepository.abrechnungSetzen({ sid: SID, tag: "2026-11-05", person: { name: NAME, maId: MA.id }, ort: { ...ORT, weekTag: "02.11-08.11.26" }, minuten: 360,
+      kategorie: "schicht_vor_ort_geaendert", text: "Vor dem Boden, kurzer Tag", vorschlagMinuten: 480, satzCentProStunde: 1500, funktion: "100 SI",
       akteur: "Lohn (erfunden)", rolle: "lohn" });
     expect((await sGet("state:eventlog", [])).filter((x) => x.aktion === "zeitbefund_abgerechnet").length).toBe(4);
   });

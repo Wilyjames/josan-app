@@ -3,9 +3,10 @@
 //
 //  Wilfrid (QCM, 09.11.2026) : « sa saisie gagne, MAIS il faut un RAPPEL et un MOTIF OBLIGATOIRE pour que ça passe ».
 //  Ein Decompte (Abrechnung / Nachtrag) UNTER 8 h für einen Tag, der den 8-h-Boden öffnen würde (Baustelle — nicht
-//  Code 999 —, kein Minijob, mehr als 0 Minuten), braucht einen eigenen Grund — DATIERT wie die übrigen Regeln der
-//  Optimierung : ab dem 01.12.2026 (`lnOptAb(sd, "mindestGrundAb")`, ein Stammdaten-Feld verschiebt ihn ; der Boden
-//  selbst gilt seit MINDEST_V2_AB). Der November bleibt, wie er war. Ohne ihn :
+//  Code 999 —, kein Minijob, mehr als 0 Minuten), braucht einen eigenen Grund — ab dem 09.11.2026, wie der Boden
+//  selbst (MINDEST_V2_AB, in Prod) : der Rappel mit Pflicht-Grund ist das, was den Boden schützt (Entscheid A, 09.11.
+//  abends). Ein Stammdaten-Feld `sd.mindestGrundAb` (« YYYY-MM-DD » oder « aus ») verschiebt den Stichtag ; der
+//  LN-Abgleich « aus » schaltet ihn NICHT ab (der Boden gilt auch dort). Ohne ihn :
 //  Schirm UND Porte (zeitbefund/repository.js) verweigern — der Boden bleibt. Mit ihm : gespeichert in der
 //  Abrechnung (`mindestGrund`) und im Verlauf (grund + details). Die Rechnung selbst bleibt : das Decompte gewinnt
 //  (LOHN_MANAGER_IST_VOR_BODEN, logic.js).
@@ -15,10 +16,16 @@ import { clean } from "../../lib/format.js";
 import { sGet } from "../../lib/storage.js";
 import { MINDEST_TAG_MINUTEN } from "../../lib/lohn.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
-import { lnOptGilt } from "../../lib/lnOptimierung.js";
 import { MINDEST_V2_AB, MINDEST_NUR_BAUSTELLE, MINDEST_OHNE_MINIJOB, mindestZeileIstBuero, mindestIstMinijob } from "./logic.js";
 
 export const MINDEST_GRUND_PFLICHT = true;
+export const MINDEST_GRUND_AB = MINDEST_V2_AB;   // "2026-11-09"
+/** Der Stichtag : das eigene Feld (« aus » = nie), sonst MINDEST_GRUND_AB. */
+export function mindestGrundAb(sd) {
+  const s = clean((sd && sd.mindestGrundAb) || "");
+  if (s.toLowerCase() === "aus") return "9999-12-31";
+  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : MINDEST_GRUND_AB;
+}
 export const MINDEST_OHNE_GRUND = "Unter dem 8-h-Minimum — Grund angeben";
 export const MINDEST_GRUND_HINWEIS = "Diese Abrechnung liegt unter dem 8-h-Minimum: ohne sie würde der Tag auf 8 h aufgestockt. Sie gilt nur mit einem Grund.";
 
@@ -33,7 +40,7 @@ export function mindestGrundPflicht({ tag, minuten, funktion = "", sd = null, na
   const m = minutenVon(minuten); if (m == null || m <= 0 || m >= MINDEST_TAG_MINUTEN) return false;
   if (MINDEST_NUR_BAUSTELLE && mindestZeileIstBuero({ funktion: clean(funktion || "") })) return false;
   if (MINDEST_OHNE_MINIJOB && sd && name && mindestIstMinijob(sd, name)) return false;
-  return lnOptGilt(sd || {}, "mindestGrundAb", t);
+  return t >= mindestGrundAb(sd);
 }
 /** Der Refus (Text) oder "". */
 export function mindestGrundFehler(arg = {}) {
@@ -46,7 +53,7 @@ export async function mindestStammdatenLesen() {
 export const MINDEST_SD_QK = ["lohn", "mindest-grund-stammdaten"];
 /** Die Porte : prüft mit den gelesenen Stammdaten, wirft den Refus. */
 export async function mindestGrundPruefen({ tag, minuten, funktion = "", person = null, mindestGrund = "" } = {}) {
-  if (!mindestGrundPflicht({ tag, minuten, funktion, sd: { mindestGrundAb: MINDEST_V2_AB } })) return;   // schnell : kein Boden in Sicht (frühester möglicher Stichtag)
+  if (!mindestGrundPflicht({ tag, minuten, funktion })) return;   // schnell : kein Boden in Sicht (Stichtag 09.11.2026, früher geht nicht)
   const sd = await mindestStammdatenLesen();
   const f = mindestGrundFehler({ tag, minuten, funktion, sd, name: clean((person && person.name) || ""), mindestGrund });
   if (f) throw new Error(f);
