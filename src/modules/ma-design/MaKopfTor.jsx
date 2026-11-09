@@ -73,7 +73,14 @@ export function KopfGesten({ altEl = null, zu = () => {}, onLage = null, lage = 
     </div>);
 }
 
-export default function MaKopfTor({ altEl = null, name = "", daten = null, meId = "", tab = "heute", nurLesen = false, alt = kopfAlt() }) {
+// A 04:13Z : la ligne « Deine Lage » ne doit pas attendre Heute (app ouverte sur Plan…). La coque passe `lageQuelle` (MÊMES props que
+// Heute, calculées à l'ouverture du menu) ; Heute déjà rendu → sa source ; sinon la coque. Rien d'autre n'est calculé ici.
+export function lageFuerMenu(lageQuelle) {
+  const h = deineLageQuelle(); if (h) return h;
+  try { const q = typeof lageQuelle === "function" ? lageQuelle() : null; return q && q.lage ? q : null; } catch { return null; }
+}
+
+export default function MaKopfTor({ altEl = null, name = "", daten = null, meId = "", tab = "heute", nurLesen = false, lageQuelle = null, alt = kopfAlt() }) {
   // « 🌙 Nicht stören » : la même lecture que KopfZeile (maHeute), dite dans la ligne de date de la palette.
   const [ns, setNs] = useState(null);
   const [menu, setMenu] = useState(false);
@@ -131,7 +138,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
         title={menuWort} aria-label={menuWort} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>
     </header>
     {menu ? <Sheet titel={name || tt("Menü")} onZu={zu}>
-      <KopfGesten altEl={altEl} zu={zu} onLage={() => setLageBlatt(deineLageQuelle())} />
+      <KopfGesten altEl={altEl} zu={zu} lage={lageFuerMenu(lageQuelle)} onLage={() => setLageBlatt(lageFuerMenu(lageQuelle))} />
     </Sheet> : null}
     {lageBlatt ? <Sheet titel={tt("Deine Lage")} onZu={() => setLageBlatt(null)}>
       <DeineLageKarte {...lageBlatt} offen />

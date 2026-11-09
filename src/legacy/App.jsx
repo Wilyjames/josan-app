@@ -19787,7 +19787,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         téléphone : elle ne recouvre pas sa barre d'onglets. */}
     <SitzungsWache onAbmelden={()=>{onHome&&onHome();}} />
     {bd&&<div className="bday-banner">🎂 {tt("Alles Gute zum Geburtstag")}, {(me?.name||"").split(" ")[0]}! 🎉</div>}
-    <MaHeuteTor.Kopf /* 08.11 MA-DESIGN (jeton A) : en-tête palette, repli ma.kopf=alt */ name={name} daten={data} meId={me&&me.id} tab={tab} nurLesen={nurLesen} altEl={<header className="mahead">
+    <MaHeuteTor.Kopf /* 08.11 MA-DESIGN (jeton A) : en-tête palette, repli ma.kopf=alt */ name={name} daten={data} meId={me&&me.id} tab={tab} nurLesen={nurLesen} lageQuelle={()=>({lage:lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())}),dimensionen:DIMENSIONEN,onDimension:(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}})} /* 09.11 FIX-TEAM (A 04:13Z) : « Deine Lage » du menu sur tout onglet, mêmes props que Heute */ altEl={<header className="mahead">
       <div className="mahead-l"><LinienLogo farbe="weissgold" mini breite={48}/>
         {/* 08.10.2026 · Wortlaut 444 : « l application doit etre tres acceuillante..et vivante ». L écran salue l homme selon l heure, avec les mots déjà traduits de la salutation d entrée (WelcomeSplash) ; aucun mot nouveau. */}
         <div>{(()=>{const h=new Date().getHours();

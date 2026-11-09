@@ -8,7 +8,8 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import DeineLageKarte from "../DeineLage.jsx";
-import { KopfGesten } from "../MaKopfTor.jsx";
+import { KopfGesten, lageFuerMenu } from "../MaKopfTor.jsx";
+import { deineLageSetzen } from "../deineLageQuelle.js";
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 
 const LAGE = {
@@ -80,5 +81,25 @@ describe("Heute · Deine Lage (parité b)", () => {
     expect(kopf).toContain("<DeineLageKarte {...lageBlatt} offen />");
     expect(kopf.replace(/\{lage && typeof onLage[\s\S]*?: null\}/, "")).not.toContain('data-anker="ma-kopf-lage"');   // mutant : entrée absente → rouge
     expect(renderToStaticMarkup(<DeineLageKarte lage={LAGE} dimensionen={DIM} offen />)).toMatch(/^<details class="mx-card mx-lage" data-anker="heute.lage" open="">/);
+  });
+  // A 04:13Z (recette APRÈS-A) : app ouverte sur Plan → la ligne manquait tant que Heute n'avait pas été rendu. La coque passe
+  // `lageQuelle` (mêmes props que Heute) à l'en-tête.
+  it("⑥ la ligne du menu existe sur tout onglet, sans attendre Heute", () => {
+    deineLageSetzen(null);   // Heute jamais rendu
+    const Q = () => ({ lage: LAGE, dimensionen: DIM, onDimension: () => {} });
+    expect(lageFuerMenu(Q)).toMatchObject({ lage: LAGE, dimensionen: DIM });
+    expect(lageFuerMenu(null)).toBe(null);
+    expect(lageFuerMenu(() => ({ lage: null }))).toBe(null);
+    expect(lageFuerMenu(() => { throw new Error("x"); })).toBe(null);
+    deineLageSetzen({ lage: { horizonte: [] } });   // Heute rendu : sa source d'abord
+    expect(lageFuerMenu(Q).lage).toEqual({ horizonte: [] });
+    deineLageSetzen(null);
+    const kopf = readFileSync(new URL("../MaKopfTor.jsx", import.meta.url), "utf8");
+    const PIN = "lage={lageFuerMenu(lageQuelle)} onLage={() => setLageBlatt(lageFuerMenu(lageQuelle))}";
+    expect(kopf).toContain(PIN);
+    expect(kopf.replace(PIN, "onLage={() => setLageBlatt(deineLageQuelle())}")).not.toContain(PIN);   // mutant : source de Heute seule → rouge
+    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    const kopfTag = app.slice(app.indexOf("<MaHeuteTor.Kopf"), app.indexOf("altEl={<header className=\"mahead\">"));
+    expect(kopfTag).toContain("lageQuelle={()=>({lage:lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())}),dimensionen:DIMENSIONEN,");
   });
 });
