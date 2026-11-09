@@ -1,5 +1,6 @@
-ÉTAT B · 09.11 19:09Z
- · lv-lose (Wilfrid) : L1–L4 sur b/projekte-lv-lose-0911 (L1 poussé ; L2–L4 commités 37400b4ffb / 53a1dd3d4e) ; régression en cours → push + RENDU.
- · cs4n L2 : suite complète wt-ks en cours → RENDU @f184151ee7.
- · Lohn : porté par A (d1xc) — B rien.
- · Fenêtres B.* : toutes archivées ; un seul « Bus B 8 min » en attente (19:12Z).
+ÉTAT B · 09.11 20:04Z
+ · lv-lose : RENDU z2tz @76c5bcfe8b (poussée) — 535/537, 2 rouges préexistants sur train-ecrans-5 (gs0-d2 ④, m4-rejeu).
+ · cs4n L1+L2 : RENDU sofn @1bc20e3d92 (poussée) — 452 fichiers ciblés verts.
+ · Lohn : A (d1xc). rmh0 : A, train 10.
+ · Disque : plein vers 19:58Z, nettoyé (wt-m8/dec/t5/chat retirés, propres et sur origin) ; 8 Go libres.
+ · Fenêtres B.* : toutes archivées. En attente de A.
