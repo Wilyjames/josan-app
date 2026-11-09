@@ -1,0 +1,38 @@
+{
+ "mutant": true,
+ "faelle": {
+  "milan-alder-390": {
+   "ruf": "NEUE BENACHRICHTIGUNG Schicht erfasst ✕",
+   "heute": true,
+   "glocke": true,
+   "fehler": [
+    "bannière à l'ouverture : NEUE BENACHRICHTIGUNG Schicht erfasst ✕"
+   ]
+  },
+  "milan-alder-1440": {
+   "ruf": "NEUE BENACHRICHTIGUNG Schicht erfasst ✕",
+   "heute": true,
+   "glocke": true,
+   "fehler": [
+    "bannière à l'ouverture : NEUE BENACHRICHTIGUNG Schicht erfasst ✕"
+   ]
+  },
+  "dorian-hellmann-390": {
+   "ruf": "NEUE BENACHRICHTIGUNG Fahrgemeinschaft bestätigt — du fährst ✕",
+   "heute": true,
+   "glocke": true,
+   "fehler": [
+    "bannière à l'ouverture : NEUE BENACHRICHTIGUNG Fahrgemeinschaft bestätigt — du fährst ✕"
+   ]
+  },
+  "dorian-hellmann-1440": {
+   "ruf": "NEUE BENACHRICHTIGUNG Fahrgemeinschaft bestätigt — du fährst ✕",
+   "heute": true,
+   "glocke": true,
+   "fehler": [
+    "bannière à l'ouverture : NEUE BENACHRICHTIGUNG Fahrgemeinschaft bestätigt — du fährst ✕"
+   ]
+  }
+ },
+ "rot": 4
+}

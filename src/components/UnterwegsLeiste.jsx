@@ -101,7 +101,9 @@ function KopieSchicht({ s, dokumente, onDokument }) {
   );
 }
 
-export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name = "", maId = null, onDokument = null, person = null }) {
+// 09.11 MA-DESIGN-2c (A, audit de parité) : Heute palette la remonte, `still` — elle tourne (file, copie, `online`,
+// « Jetzt übertragen ») mais ne se montre que si elle a quelque chose à dire hors ligne ; `klasse` = l'habit palette.
+export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name = "", maId = null, onDokument = null, person = null, still = false, klasse = "sm-abs uw" }) {
   const sync = useSyncModul();
   const konto = kontoAktuell();
   const [stand, setStand] = useState(() => lies(konto));
@@ -223,13 +225,13 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
 
   // RIEN À DIRE, RIEN DE RENDU : sans lecture fournie par l'hôte et sans
   // aucun geste sur l'appareil, la bande se tait (la Mappe dit le reste).
-  const etwas = !!quelle || sichtbar === null || (sichtbar && sichtbar.length > 0) || bestaetigt.length > 0
+  const etwas = (still ? quelle === "geraet" || quelle === "keine" : !!quelle) || sichtbar === null || (sichtbar && sichtbar.length > 0) || bestaetigt.length > 0
     || (typeof stand.fremd === "number" && stand.fremd > 0) || stand.korb === null
     || (Array.isArray(stand.korb) && stand.korb.length > 0);
   if (!etwas) return null;
 
   return (
-    <section className="sm-abs uw" data-anker="ln-unterwegs" data-quelle={quelle || "unbekannt"}>
+    <section className={klasse} data-anker="ln-unterwegs" data-quelle={quelle || "unbekannt"}>
       <h3 className="sm-abs-h"><span>{tt("Unterwegs")}</span>
         {offen ? <span className="sm-chip" data-anker="ln-unterwegs-offen">{offen}</span> : null}
       </h3>
