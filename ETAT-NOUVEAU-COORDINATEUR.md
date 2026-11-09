@@ -369,3 +369,10 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - 20261109112000 (komm12_chat_archiv) : staging + PROD (phrase de Wilfrid 22:34Z). Fichier c8116a334f au train 13 avec b6eb3acbb3 ; réécrire le manifest au train 13.
 - Numéros réservés KOMM-12 : 112100 (lu par), 112200 (modifier), 112300 (épingler/Favoriten).
 - MA-13 archivée (but atteint). C sans usage. B : appel entre profils en attente du choix de Wilfrid (options de B).
+
+## Veille 09.11 23:46Z (A)
+- TRAIN 12 DÉPLOYÉ : coord/train-ecrans-5 @4896ad6154, index D1otDDtM (prod, www, staging). cs4n L2, lv-lose, paie QCM, KOMM-12 @335164d9eb + correctifs n124/S38/gs0-d2/m4/alle-profil/DatumFeld.
+- Rouge connu hors train : s1-waechter-uhr-ticken-t23-pglite (3), rouge aussi sur 4ae035038e — fenêtre minuit Berlin/UTC ; à rejouer après 00:00Z.
+- 20261109112000 amendée (tabellen_klassen) reposée en prod (phrase de Wilfrid), staging avant. Manifest réécrit au train 13.
+- Train 13 en banc : KOMM-12 @69ee82ce8c (archivage, Weiterleiten, Nachrichteninfo, dimensions, menus, rail gauche). bcc8324672 (CSS Postfach/#right) → train 14.
+- Disque : worktrees lohnwt/aud-biz/rollback/wt-mq retirés (branches poussées) ; a/lohn-optimierung-0911 poussée @9204dd2f50.
