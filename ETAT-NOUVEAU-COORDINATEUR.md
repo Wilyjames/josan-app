@@ -1,6 +1,14 @@
 # ÉTAT DU NOUVEAU COORDINATEUR (session_016ocQJaH35WqXWHrxctauHm) — tenu au fil de l'eau
 
-Dernière mise à jour : 06.11, ~19:10 (Berlin).
+Dernière mise à jour : 09.11, 16:50Z.
+
+## ÉTAT 09.11, 16:50Z (le plus récent ; les sections plus bas sont l'historique)
+- PROD = train 7 : coord/train-ecrans-5 @16faa680c9, index NoCbOHpm (3 URL). Migrations prod jusqu'à 20261109110700 ; ausstehend = 20261105030100 seule.
+- Train 8 en banc (tr8 @6a1430fe0c) : komm-12 7c5f4a1c0b (Postfach natif + tablettes), fuhrpark-suche 387cacc8aa, suche-module 0fa8db22ec (L1-L4), b/oracle-durchfuehrung c9d82306a6. Chaîne 0, portes 0/0, build 0.
+- Train 9 prévu : suche-module L5/L2b/L6/reprise (701289301f+), B cs4n L1+L2 (b/kraftstoff-mehrtage-0911, C relit), B rmh0 L1 (b/stunden-min8-0911 @afce176f80).
+- Sessions : KOMM-12 (attente train 8), FUHRPARK-SUCHE (attente), SUCHE-MODULE-3 session_016ocQJYvjRNuRNHt8soGG1B (Postfach/Datencenter/Disposition), MA-13 inactive.
+- Questions ouvertes à Wilfrid : minimum 8 h dès 09.11 ou 01.11 ? Ist 6 h saisi par le Lohn-Manager : afficher 6 h (choix A) ou 8 h ?
+- Réservés : 110600, 110900 (B). 110800 rendu.
 
 ## Prod
 - PROD = coord/hotfix-accueil 6683a75aa / index-DhkYWZeA.js (07.11 ~19:30Z) : team_gruppen déployé (203200, K3 conforme ; droit schreiben.chat_gruppen semé pour 4 rôles, confirmé par A). Tous les designs MA v22 et Team v39 sont en prod, sauf Team étapes 6 (Posteingang) et 7 (lancées chez B.dispo). Sondages, vocaux, statut et Anforderungen avec Frist attendent Wilfrid. Avant : train 26, team-3css. 030100 reste hors prod.
