@@ -6,9 +6,15 @@
 //  exactement comme ChatAnhang (mêmes droits de fichier, rien de neuf).
 //  « lädt » et « nicht verfügbar » (fichier absent, illisible, pas un
 //  data:audio/, ou forme d'onde invalide) ne plantent pas.
+//  09.11.2026 · KOMM-12 — « nicht verfügbar » EN PROD, PAS EN LOCAL : le CSP
+//  (public/_headers) dit `media-src 'self' blob:` — une <audio src="data:…">
+//  y est REFUSÉE (événement error → « fehlt »). Même remède que DateiVorschau
+//  (lib/data-url.js) : les octets sont décodés sur place et joués par une
+//  URL blob:, que le CSP permet. Aucune permission ouverte.
 // ============================================================
 import { useEffect, useState } from "react";
 import { getFile } from "../../../lib/files.js";
+import { abspielUrl, urlFreigeben } from "./abspielQuelle.js";
 import AudioIcon from "./AudioIcon.jsx";
 import { audioAriaText, dateiSpielbar, dauerText, wellenformGueltig } from "./vertrag.js";
 import { umschalten, springen, naechsteGeschwindigkeit, geschwindigkeitText, geschwindigkeitSetzen, blaseVerbinden } from "./wiedergabe.js";
@@ -71,11 +77,14 @@ export default function AudioBlase({ audio, tt = id, ladeDatei = getFile }) {
   const datei = !dateiId || !welleOk ? null : geladen.key === dateiId ? geladen.datei : undefined;
 
   useEffect(() => { audioStilEinhaengen(); }, []);
-  useEffect(() => { let aktiv = true;
+  useEffect(() => { let aktiv = true, url = "";
     if (!dateiId || !welleOk) return undefined;
-    Promise.resolve().then(() => ladeDatei(dateiId)).then((f) => { if (aktiv) setGeladen({ key: dateiId, datei: dateiSpielbar(f) ? f : null }); })
-      .catch(() => { if (aktiv) setGeladen({ key: dateiId, datei: null }); });
-    return () => { aktiv = false; };
+    Promise.resolve().then(() => ladeDatei(dateiId)).then((f) => {
+      if (!aktiv) return;
+      url = dateiSpielbar(f) ? abspielUrl(f.data) : "";
+      setGeladen({ key: dateiId, datei: url ? { ...f, url } : null });
+    }).catch(() => { if (aktiv) setGeladen({ key: dateiId, datei: null }); });
+    return () => { aktiv = false; urlFreigeben(url); };
   }, [dateiId, welleOk, ladeDatei]);
   useEffect(() => blaseVerbinden(el, { onSpielt: setSpielt, onPosition: setPositionMs, onFehler: () => setGeladen({ key: dateiId, datei: null }) }), [el, dateiId]);
   useEffect(() => { geschwindigkeitSetzen(el, tempo); }, [tempo, el]);
@@ -88,7 +97,7 @@ export default function AudioBlase({ audio, tt = id, ladeDatei = getFile }) {
         onUmschalten={() => el && umschalten(el)}
         onSpringen={(a) => { if (el) setPositionMs(Math.round(springen(el, a, dauerMs) * 1000)); }}
         onTempo={() => setTempo(naechsteGeschwindigkeit(tempo))} />
-      {datei && datei.data ? <audio ref={setEl} src={datei.data} preload="metadata" hidden /> : null}
+      {datei && datei.url ? <audio ref={setEl} src={datei.url} preload="metadata" hidden /> : null}
     </>
   );
 }

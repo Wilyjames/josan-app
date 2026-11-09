@@ -34,6 +34,14 @@ import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { q
 // ils enverraient la file de CE compte depuis des yeux étrangers. Désarmer
 // n'est pas cacher : le bandeau dit toujours ce qui attend (lib/roles.js,
 // `maAnsichtSchreibrecht`, même mot que l'écran emprunté).
+// 09.11.2026 · KOMM-12 (prod, téléphone) : 60 clefs chat:* tombées affichaient
+// « Chat, Chat, Chat … » ×60. Les libellés égaux se regroupent : « Chat (60) ».
+function quellenText(keys) {
+  const n = new Map();
+  for (const k of keys) { const t = schluesselText(k).text; n.set(t, (n.get(t) || 0) + 1); }
+  return [...n].map(([t, z]) => (z > 1 ? t + " (" + z + ")" : t)).join(", ");
+}
+
 export default function OfflineLeiste({ nurLesen = false } = {}) {
   const [online, setOnline] = useState(
     typeof navigator === "undefined" || navigator.onLine !== false);
@@ -218,8 +226,8 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
       <span className="off-punkt" />
       <b>{tt("Quelle fehlt")}</b>
-      <span>{fehltGeteilt.lesefehler.map((k) => schluesselText(k).text).join(", ")} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
-    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className="off-leiste no-print" role="status" data-testid="sicht-hinweis" style={{ background: C.lineSoft }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{fehltGeteilt.eingeschraenkt.map((k) => schluesselText(k).text).join(", ")} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
+      <span>{quellenText(fehltGeteilt.lesefehler)} — {tt("die Daten konnten nicht gelesen werden. Angezeigtes kann unvollständig sein.")}</span>
+    </div>) : null; const sichtHinweis = fehltGeteilt.eingeschraenkt.length > 0 ? (<div className="off-leiste no-print" role="status" data-testid="sicht-hinweis" style={{ background: C.lineSoft }}><span className="off-punkt" /><b>{tt("Eingeschränkte Sicht")}</b><span>{quellenText(fehltGeteilt.eingeschraenkt)} — {tt("ohne Leserecht wird nur die Dispo-Sicht dieses Schlüssels gezeigt. Das ist kein Lesefehler.")}</span></div>) : null;   // K4-NOTATION-BAU (ROT 6531963988 B2) : die Projektion IST das Recht
   // S86 : « rien à dire » inclut désormais la file d'un AUTRE compte — sinon
   // le bandeau se taisait précisément dans le cas qu'il vient d'apprendre.
   const teilHinweis = teilAb.length > 0 ? (
