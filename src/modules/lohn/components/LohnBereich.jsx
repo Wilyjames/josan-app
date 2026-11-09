@@ -2607,9 +2607,7 @@ function upRegelAbSetzen(sd, setStammdaten, journal, wert) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {},
-  // G1 (Wilfrid 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro).
-  rechnreg = null, setRechnreg = null,
+export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {}, rechnreg = null, setRechnreg = null,   // G1 (Wilfrid 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro)
   // 07.10.2026 · SMART v2, lot J : `onVorschau(quellen)` — voir MonatTab.
   onVorschau = null,
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
@@ -2792,8 +2790,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
       {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />}
-      {seg === "buero" && <RechnungsausgangImport drole={drole} rechnreg={rechnreg} setRechnreg={setRechnreg} data={data} toast={toast} />}
-      {seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
+      {seg === "buero" && <RechnungsausgangImport drole={drole} rechnreg={rechnreg} setRechnreg={setRechnreg} data={data} toast={toast} />}{seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
           la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et
