@@ -21,7 +21,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import RechnungsausgangImport from "./RechnungsausgangImport.jsx";   // G1 (Wilfrid 09.11.2026)
 import { clean, euroTausend as euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { dateLabel, monthKey, monthLabel, dayDate, DAYS_S, heuteIso, berlinDatum } from "../../../lib/dates.js";
 // 04.09.2026, scénario S34 — « die Waisenzeile, die ihren Namen behält ». La
@@ -2608,6 +2608,8 @@ function upRegelAbSetzen(sd, setStammdaten, journal, wert) {
 //  Écran — onglets internes
 // ============================================================
 export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {},
+  // G1 (Wilfrid 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro).
+  rechnreg = null, setRechnreg = null,
   // 07.10.2026 · SMART v2, lot J : `onVorschau(quellen)` — voir MonatTab.
   onVorschau = null,
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
@@ -2790,6 +2792,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
       {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} sonderfaelle={sonderfaelle} />}
+      {seg === "buero" && <RechnungsausgangImport drole={drole} rechnreg={rechnreg} setRechnreg={setRechnreg} data={data} toast={toast} />}
       {seg === "buero" && <BueroTab {...gemein} mutiereStammdaten={mutiereStammdaten} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître

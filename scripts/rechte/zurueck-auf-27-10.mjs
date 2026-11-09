@@ -170,6 +170,9 @@ export const ENTSCHEIDE = Object.freeze([
     grund: "R1 geht vor (FEHLER 69, #43 6538582210) : 20261031150000 hat diese Zeile nach dem Stichtag gesetzt — sie bleibt" })),
   ...G40_EL_OHNE_LOHN.map((permission) => ({ id: "G40", rolle: "einsatzleiter", permission, soll: false, schonSo: true,
     grund: "Retrait : G40 (Wilfrid 09.11.2026, 20261109110000) — die Einsatzleitung sieht keine Löhne ; der Rückweg vergibt sie nicht wieder" })),
+  // G1 (Wilfrid 09.11.2026, 20261109110500) : « Lohn/Büro importe le Rechnungsausgang chaque mois » — après le Stichtag ; elle reste.
+  { id: "G1", rolle: "lohn", permission: "rechnung.register.import", soll: true, schonSo: true,
+    grund: "G1 (Wilfrid 09.11.2026, 20261109110500) : Lohn importiert den Rechnungsausgang jeden Monat — die Zeile bleibt" },
 ]);
 
 // Die Zahlen, die GENAU stimmen müssen (Deploy 6527972049 : « 29 Zeilen plus die 14 aus dem Journal » ;

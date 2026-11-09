@@ -4,7 +4,8 @@
 //  Migrationen, 16 echte Konten (RLS wie Staging) :
 //   ① Schalter steht anders als die Phase : Exit 3, nichts geschrieben ;
 //   ② Phase aus : 16/16 grün ; je Rolle genau die eigene Zeile, glocke_meldungen
-//     so weit wie der KV (alle 16 Rollen lesen state:notifv2 → alle 16), alles
+//     so weit wie der KV (alle 16 Rollen lesen state:notifv2 → die Büro-Rollen alle 16 ;
+//     G39 : die Mitarbeiter-Sitzung nur ihre eine), alles
 //     zurückgezogen, state:notifv2 unverändert ; geschrieben nur VT2609 ;
 //   ③ Mutationen : eine Schreibung der KV-Kopie → ⑥ rot ; glocke_meldungen, die
 //     die Glocken nur in der Tabelle nicht liefert → ④ rot bei allen 16 ;
@@ -83,8 +84,9 @@ describe("Retest r356 · notifications:kv = aus (PGlite, 16 Rollen)", () => {
     expect(aus.schritte.filter((s) => !s.ok)).toEqual([]);
     expect(aus.exit).toBe(0);
     expect(Object.values(aus.rollen).every((r) => r.eigen === 1 && r.zurueck && !r.befunde.length)).toBe(true);
-    // die Glocke gehört allen : jede der 16 Rollen darf state:notifv2 lesen, also sieht jede alle 16
-    for (const r of ROLLEN) expect(aus.rollen[r], r).toMatchObject({ kv: true, meldungen: 16 });
+    // die KV-Kopie lesen alle 16 Rollen ; die Büro-Rollen sehen alle 16 Meldungen.
+    // G39 (Wilfrid 09.11.2026) : die Mitarbeiter-Sitzung sieht in glocke_meldungen genau IHRE Meldung.
+    for (const r of ROLLEN) expect(aus.rollen[r], r).toMatchObject({ kv: true, meldungen: r === "mitarbeiter" ? 1 : 16 });
     expect(aus.kv).toEqual({ vorher: 807, nachher: 807 });
     expect(await abdruck()).toEqual(vorher);   // app_state, app_config, keine fremde Meldung
     const z = await q("select count(*)::int n, count(zurueckgezogen_am)::int weg from public.notifications where quelle_id like 'VT2609-r356-notif:a1:%'");
