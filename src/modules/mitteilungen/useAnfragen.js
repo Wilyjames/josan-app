@@ -71,6 +71,8 @@ export function useQuellen({ arten, drole, michId, marke, data, msgs, antraege, 
 
 
 /** La file complète pour Team : { zeilen, arten, zahlen, auffrischen }. */
+/** Ce qui n'est PAS une Anfrage d'un Mitarbeiter dans Team : les Nachrichten (Postfach) et le besoin d'Unterkunft (le plan). */
+export const NICHT_IN_TEAM = new Set(["nachricht", "unterkunft"]);
 export function useAnfragen({ data = null, drole = null, ansichten = [], schreibRechte = null, msgs, topics = null, antraege, lnState = null, michId = null }) {
   const [marke, setMarke] = useState(0);
   const mitarbeiter = (data && data.stammdaten && data.stammdaten.mitarbeiter) || [];
@@ -80,8 +82,10 @@ export function useAnfragen({ data = null, drole = null, ansichten = [], schreib
     [drole, ansichten, schreibRechte, quellen, mitarbeiter, topics]);   // eslint-disable-line react-hooks/exhaustive-deps
   // 09.11 (Wilfrid : « Anfragen reste juste avec les Anfragen des Mitarbeiter ») : les Nachrichten (fil MA → Abteilung, ancien
   //  brett msgs) ne sont plus une Anfrage — elles vivent dans Team (Postfach, fil du Mitarbeiter). La file Team ne les montre plus.
-  const zeilen = useMemo(() => schlange.zeilen.filter((x) => x.art !== "nachricht"), [schlange.zeilen]);
-  const arten = useMemo(() => schlange.arten.filter((a) => a !== "nachricht"), [schlange.arten]);
+  // 09.11 (capture de Wilfrid, « Unterkunft prüfen » de Behzad Khairi : « les Anfragen, c'est ce qu'envoient les Mitarbeiter ») :
+  //  le besoin d'Unterkunft vient du PLAN, pas d'un Mitarbeiter — il se traite dans le module Unterkunft, pas dans Team.
+  const zeilen = useMemo(() => schlange.zeilen.filter((x) => !NICHT_IN_TEAM.has(x.art)), [schlange.zeilen]);
+  const arten = useMemo(() => schlange.arten.filter((a) => !NICHT_IN_TEAM.has(a)), [schlange.arten]);
   const zahlen = useMemo(() => warteschlangeZahlen(zeilen), [zeilen]);
   const auffrischen = () => { setMarke((m) => m + 1); queryClient.invalidateQueries({ queryKey: ["chat-abt-buero"] }); };
   return { zeilen, arten, zahlen, auffrischen, laedt: schlange.ungelesen.length > 0 && schlange.zeilen.length === 0 };
