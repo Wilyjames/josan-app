@@ -42,6 +42,9 @@ describe("KOMM-12 · lot ② · citations d'Alle et des groupes", () => {
     expect(k).toContain("...(zitat && zitat.id ? { zitat: zitat.id } : {})");
     expect(k).toContain("zitat && zitat.id ? zitat.id : null);");
     expect(k).toContain("blasen(zitateEinmischen(alleInfo.nachrichten, alleZit)");
+    // le menu de la bulle offre « Antworten » selon la MÊME fonction (zitatBauen exige un fromId qu'Alle et les groupes n'ont pas)
+    expect(k).toContain("onZitieren && m.roh && !m.zurueckgezogen && zitatVon(m.roh) && <button");
+    expect(k).toContain("zitatVon={zitatVon} onRuecknahme=");
     expect(k).toContain("zitateEinmischen(g.nachrichten, gZit && gZit.g === g.id ? gZit.karte : null)");
   });
 });
