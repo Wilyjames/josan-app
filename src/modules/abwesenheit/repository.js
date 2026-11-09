@@ -52,6 +52,8 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js"; import { logEreignis } from "../../lib/verlauf.js";
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
+/** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
+export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden ; bitte die Liste neu laden.";
 
 /** Urlaub/Krank vivent ici — la cle que `setAntraege` ecrit (App.jsx). */
 export const ABWESENHEIT_KEY = "state:antraege";
@@ -160,7 +162,7 @@ const kv = {
     const frisch = await frischeListe();
     const a = frisch.find((x) => x && x.id === id) || null;
     if (!a) return { ok: false, rueckfrage: false, verdikt: null, konflikt: null,
-      antrag: null, antraege: frisch, fehlt: true };
+      antrag: null, antraege: frisch, fehlt: true, meldung: ANTRAG_FEHLT_MELDUNG };   // AUDIT 09.11 ② : le refus se DIT (App.jsx le montre)
     const konflikt = abwesenheitUeberschneidung(frisch, alsAbwesenheit(a),
       { ignoriereId: a.id });
     // Re-poser le statut qu'une demande porte DEJA n'est pas une seconde
