@@ -140,7 +140,7 @@
    cloche du bandeau : absente au téléphone, présente au bureau ; onglets avec icônes au bureau ; colonne liste plus étroite ; « Archiviert » et titre du héros à l'échelle de l'image. */
 .maapp .mx-team .mx-team-tabik svg{width:var(--sp-4);height:var(--sp-4)}
 .maapp .mx-team .mx-team-held h2{font-size:calc(var(--mx-fs-4xl) - var(--sp-1)*.3125)}
-.maapp .mx-team .mx-trow.arch b{font-size:var(--mx-fs-xl);font-weight:normal}
+.maapp .mx-team .mx-trow.arch b{font-size:var(--mx-fs-lg);font-weight:normal}
 /* sombre réel : le héros reste vert dans les deux thèmes, donc la pilule et le disque restent blancs (texte vert foncé, ≥ 4,5:1) ;
    « Einschalten » : --st-info est CLAIR en sombre, le texte y est sombre (--auf-akzent). Banc : werkzeug/kontrast-dunkel.cjs. */
 [data-theme="dark"] .maapp .mx-team-push .mx-btn,[data-theme="dark"] .maapp .mx-team .mx-ub.mx-team-dringend{color:var(--auf-akzent)}

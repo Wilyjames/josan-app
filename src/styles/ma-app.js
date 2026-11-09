@@ -1277,6 +1277,14 @@ export const MA_APP_CSS = `
 /* Texte de ligne : paliers FS_SKALA les plus proches de 17 / 15 px de l'image. */
 .maapp .mx-trow .mx-l1 b{font-size:var(--mx-fs-xl);font-weight:var(--mx-fw-stark)}
 .maapp .mx-trow .mx-l2 span{font-size:var(--mx-fs-lg)}
+/* FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 7) : la densité de team-app.html#ma, mesurée à 412 — avatar 44,
+   titre 15 encre 600, heure 11,5 / 500, aperçu 13 plus clair ; filet aligné sur le texte (16 + 44 + 12). Lignes de Team seulement. */
+.maapp .mx-team .mx-trow>.mx-cav{width:var(--mx-ziel);height:var(--mx-ziel)}
+.maapp .mx-team .mx-trow>.mx-cav svg{width:21px;height:21px}
+.maapp .mx-team .mx-trow+.mx-trow::before{left:72px}
+.maapp .mx-team .mx-trow .mx-l1 b{font-size:var(--mx-fs-lg);font-weight:var(--fw-text);color:var(--tinte)}
+.maapp .mx-team .mx-trow .mx-l1 small{font-size:var(--mx-fs-11-5);font-weight:500}
+.maapp .mx-team .mx-trow .mx-l2 span{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
 /* Pastilles de non-lus : vert de statut. */
 .maapp .mx-ub{background:var(--st-ok)}
 /* Chats / Für dich / Mitteilungen : trois pilules séparées, compteur dans la pilule (pas un segmenté). */
