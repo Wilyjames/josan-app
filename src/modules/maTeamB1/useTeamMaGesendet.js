@@ -12,12 +12,27 @@ export async function teamMaGesendetLesen(name) {
   return gesendetGruppen(Array.isArray(r) ? r : [], (a) => gleicherName(a.name, name));
 }
 
-export function useTeamMaGesendet(name) {
+// FIX-TEAM 09.11 (A, n°6 : « Gesendet doit lire la MÊME source que la bande ») : en prod, « Ein Antrag von dir wartet… »
+// (beifahrerMitarbeiterBand, App.jsx) lit les antraege de l'HÔTE ; Gesendet lisait state:antraege et disait « 0 ».
+// Avec les antraege de l'hôte, Gesendet les prend, triés comme la bande les attribue (offeneAntraege : mitarbeiterId,
+// sinon le nom) ; sans eux (palette, banc), la lecture d'avant.
+export const istEigenerAntrag = (name, meId) => (a) => {
+  const aId = String((a && a.mitarbeiterId) || "").trim();
+  if (meId && aId) return aId === String(meId);
+  return gleicherName(a && a.name, name);
+};
+export function teamMaGesendetAusHost(antraege, name, meId = null) {
+  return Array.isArray(antraege) ? gesendetGruppen(antraege, istEigenerAntrag(name, meId)) : null;
+}
+
+export function useTeamMaGesendet(name, { antraege = null, meId = null } = {}) {
   const [gruppen, setGruppen] = useState(null);
+  const host = Array.isArray(antraege);
   useEffect(() => {
+    if (host) return undefined;
     let ab = false;
     teamMaGesendetLesen(name).then((g) => { if (!ab) setGruppen(g); });
     return () => { ab = true; };
-  }, [name]);
-  return gruppen;
+  }, [name, host]);
+  return host ? teamMaGesendetAusHost(antraege, name, meId) : gruppen;
 }

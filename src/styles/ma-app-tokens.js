@@ -82,8 +82,10 @@ export const MA_APP_TOKENS_CSS = `
   --mx-team-push:${C.teamPush};
   --mx-team-rot:${C.teamRot};
   --mx-team-zeit:${C.teamZeit};
-  /* Bureau : largeur de la colonne liste de Team (dk-team.png : 450 px d'image à l'échelle 1285/1374 = 421 px CSS, A 10:25Z). */
-  --mx-team-liste-b:421px;
+  /* Bureau : largeur de la colonne liste de Team (dk-team.png : 450 px d'image à l'échelle 1285/1374 = 421 px CSS, A 10:25Z).
+     FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : « liste plus large » — 421 reste le plancher, 34 % de la fenêtre
+     au-delà (490 à 1440), 500 au plus ; écart voulu à dk-team.png. */
+  --mx-team-liste-b:clamp(421px,34vw,500px);
   /* Taille d'icône moyenne (A 11:12Z, ma-v22-k5 : .brk-ic / .mtk-ic de B, 18 px sur l'image) ; la palette n'a pas de
      taille d'icône 18 → jeton de rôle ; clair = sombre (défini ici seulement). */
   --mx-ic-m:18px;

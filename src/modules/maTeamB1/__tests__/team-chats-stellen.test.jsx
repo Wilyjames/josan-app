@@ -1,6 +1,7 @@
 // 08.11.2026 · LAUF 4 · B1-r2 — les lignes Sakra-Kanal, Qualitätsstelle et Schwarzes Brett de la maquette,
 // nourries par les magasins de prod : Sakra-Kanal = kanalSichtFuerLeser (ln, membre Sakra seulement),
 // Qualitätsstelle = fil d'Abteilung « qm » (meineAbteilungsFaeden), Schwarzes Brett = useAnschlaege (liste + ungelesen).
+import { ABTEILUNG_IKONEN } from "../../../lib/abteilungIkonen.js";
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { chatsZeilen } from "../chatsZeilen.js";
@@ -18,8 +19,9 @@ const EIN = {
 describe("Team MA · Sakra-Kanal, Qualitätsstelle, Schwarzes Brett", () => {
   const z = chatsZeilen(EIN);
   const titel = z.map((r) => r.titel);
-  it("trois lignes, dans l'ordre de la maquette (Disposition, Sakra-Kanal, Qualitätsstelle, Schwarzes Brett)", () => {
-    expect(titel).toEqual(["Disposition", "Sakra-Kanal", "Qualitätsstelle", "Schwarzes Brett"]);
+  // FIX-TEAM 09.11 · ORDRE DE WILFRID : les conversations par dernier message (Sakra 08:20, Brett 07:30, QM 07:12), la Dispo sans message en dernier
+  it("par dernier message (ordre de Wilfrid) : Sakra-Kanal, Schwarzes Brett, Qualitätsstelle, Disposition", () => {
+    expect(titel).toEqual(["Sakra-Kanal", "Schwarzes Brett", "Qualitätsstelle", "Disposition"]);
   });
   it("Sakra-Kanal : dernier message « MA-20: … », heure, non lus du lecteur", () => {
     const s = z.find((r) => r.art === "sakra");
@@ -37,6 +39,8 @@ describe("Team MA · Sakra-Kanal, Qualitätsstelle, Schwarzes Brett", () => {
     const h = renderToStaticMarkup(<TeamChats zeilen={z} />);
     expect((h.match(/--c:var\(--mx-team-sakra\)/g) || []).length).toBe(1);   // Sakra-Kanal
     expect((h.match(/--c:var\(--mx-avatar-neu\)/g) || []).length).toBe(1);   // Brett : jeton d'avatar de la coque (A refuse --lila)
-    expect((h.match(/--c:var\(--mx-team-abt-qu-fg\)/g) || []).length).toBe(1);   // Qualitätsstelle : jeton d'Abteilung de la coque (B1-r6, A cpl2)
+    // FIX-TEAM 09.11 (ordre de Wilfrid) : Qualitätsstelle = son emoticone de la table partagee (bouclier, sa couleur), plus le jeton pale
+    expect((h.match(new RegExp("--c:" + ABTEILUNG_IKONEN.qualitaet.farbe, "g")) || []).length).toBe(2);   // sa conversation + sa ligne d annuaire (ordre de Wilfrid)
+    expect(h).toContain('data-ikone="Schild"');
   });
 });
