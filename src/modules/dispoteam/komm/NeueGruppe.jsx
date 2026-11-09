@@ -49,7 +49,7 @@ export default function NeueGruppe({ kandidatenLaden, onAnlegen, onZurueck, nurL
         {liste !== null && !dispo.length && !andere.length && <div className="empty-l">{tt("Keine Kontakte")}</div>}
       </div>
       {fehler && <div className="km-ng-fehler" role="alert">{fehler}</div>}
-      <button type="button" className="km-ng-los" onClick={erstellen} disabled={busy || nurLesen} data-anker="team.neue-gruppe.erstellen"><Ic n="check" />{tt("Erstellen")}</button>
+      <button type="button" className="km-ng-los" onClick={erstellen} disabled={busy || nurLesen} title={nurLesen ? tt("In der Ansicht nur lesen") : busy ? tt("Wird gespeichert …") : ""} data-anker="team.neue-gruppe.erstellen"><Ic n="check" />{tt("Erstellen")}</button>
     </section>
   </>;
 }
