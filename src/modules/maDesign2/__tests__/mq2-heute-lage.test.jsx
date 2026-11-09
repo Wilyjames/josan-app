@@ -30,7 +30,7 @@ describe("MA-DESIGN-2c · « Deine Lage » revient dans Heute", () => {
     const k = el.props.children.props.lageKarte;
     expect(k && k.type).toBe(MaLage); expect(k.props.lage).toBe(LAGE); expect(k.props.dimensionen).toBe(DIM);
     expect(MaHeuteTor({ lageEl: LAGE_EL(null), sakraEl: null, alt: false }).props.children.props.lageKarte).toBe(null);
-    expect(HEUTE).toContain("{zu}{alles}{woche}{neu}{lageKarte}"); expect(HEUTE).toContain("{leise}{josan}{lageKarte}</>)}");
+    expect(HEUTE).toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}"); expect(HEUTE).toContain("{leise}{josan}{lageKarte}</>)}");
   });
   it("② rendu", () => {
     const html = renderToStaticMarkup(createElement(MaLage, { lage: LAGE, dimensionen: DIM, onDimension: () => {} }));
@@ -43,6 +43,6 @@ describe("MA-DESIGN-2c · « Deine Lage » revient dans Heute", () => {
   it("③ sonde 0 ; mutant rouge", () => {
     const j = json("ma-heute-lage.json"); expect(j.mutant).toBe(false); expect(j.rot).toBe(0); expect(Object.keys(j.faelle).length).toBe(8);
     const mu = json("ma-heute-lage-mutant.json"); expect(mu.mutant).toBe(true); expect(mu.rot).toBe(8);
-    expect(HEUTE.replace("{woche}{neu}{lageKarte}", "{woche}{neu}")).not.toContain("{zu}{alles}{woche}{neu}{lageKarte}");
+    expect(HEUTE.replace("{woche}{neu}{lageKarte}", "{woche}{neu}")).not.toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}");
   });
 });

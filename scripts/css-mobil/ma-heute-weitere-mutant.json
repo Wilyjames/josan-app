@@ -1,0 +1,54 @@
+{
+ "mutant": true,
+ "faelle": {
+  "ma-13-412": {
+   "weitere": 1,
+   "alles": true,
+   "fehler": [
+    "« Weitere Schichten » : 1 au lieu de 0"
+   ]
+  },
+  "ma-13-1440": {
+   "weitere": 1,
+   "alles": true,
+   "fehler": [
+    "« Weitere Schichten » : 1 au lieu de 0"
+   ]
+  },
+  "ma-2-412": {
+   "weitere": 0,
+   "alles": false,
+   "fehler": []
+  },
+  "ma-2-1440": {
+   "weitere": 0,
+   "alles": false,
+   "fehler": []
+  },
+  "dorian-hellmann-412": {
+   "weitere": 3,
+   "alles": true,
+   "fehler": [
+    "« Weitere Schichten » : 3 au lieu de 2"
+   ]
+  },
+  "dorian-hellmann-1440": {
+   "weitere": 3,
+   "alles": true,
+   "fehler": [
+    "« Weitere Schichten » : 3 au lieu de 2"
+   ]
+  },
+  "milan-alder-412": {
+   "weitere": 0,
+   "alles": false,
+   "fehler": []
+  },
+  "milan-alder-1440": {
+   "weitere": 0,
+   "alles": false,
+   "fehler": []
+  }
+ },
+ "rot": 4
+}
