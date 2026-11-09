@@ -1,5 +1,5 @@
 # ÉTAT A — 09.11.2026 10:12Z (trains, prod, poses)
-PROD = coord/train-ecrans-2 @ 4e8d06069b (index-DIXa8ERk). Migrations 070000/070100/070200/100000 + 100100 (10:10Z) posées en prod.
+PROD = coord/train-ecrans-4 @ 7579d8a7bb (index-CWnXYfXn), 11:45Z. Migrations prod : …100000, 100100, 110000, 110100, 110300, 110400, 110500. 110200 (G25) après le client du train 5 (phrase de Wilfrid reçue).
 RÈGLE WILFRID (09:3x) : on DÉPLOIE DÈS QUE QUELQUE CHOSE EST PRÊT (pas d'attente « quand tout est fini »).
 TRAIN 3 (coord/train-ecrans-2, tr6) — banc en cours, prod dès vert :
 - CSS téléphone + tablette (onglets soulignés, bande d'un bloc, barre du haut tablette, raccord Kraftstoff/LN) ;
