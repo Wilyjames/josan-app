@@ -12,7 +12,8 @@ for (const schema of ["light", "dark"]) {
   const p = await ctx.newPage(); p.on("pageerror", (e) => fehler.push(schema + " pageerror " + e.message));
   await p.goto(`http://127.0.0.1:${PORT}/?dev=dispo`, { waitUntil: "load" }); await p.waitForTimeout(3500);
   await p.getByText("Administrator", { exact: true }).click(); await p.waitForTimeout(3500);
-  await p.evaluate((m) => { const bt = [...document.querySelector(".side").querySelectorAll("button")].find((e) => !e.className && e.innerText.replace(/\s*\d+\s*$/, "").trim() === m); bt && bt.click(); }, MENU);
+  // Une entrée qui commence par « / » est une ADRESSE (écran sans entrée de menu propre, ex. /qmcockpit) : même porte que la recherche.
+  await p.evaluate((m) => { if (m.startsWith("/")) { history.pushState(null, "", m + "?dev=dispo"); dispatchEvent(new PopStateEvent("popstate")); return; } const bt = [...document.querySelector(".side").querySelectorAll("button")].find((e) => !e.className && e.innerText.replace(/\s*\d+\s*$/, "").trim() === m); bt && bt.click(); }, MENU);
   await p.waitForTimeout(3000);
   if (schema === "dark") await p.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
   const sel = `[data-modulsuche="${MODUL}"]`; const feld = p.locator(`${sel} input`);
