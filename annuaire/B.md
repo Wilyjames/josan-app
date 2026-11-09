@@ -150,3 +150,5 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 00:39Z : B.audit-serveur ARCHIVÉE (lot annulé par Wilfrid, rien poussé). B.finitions-ma = Material + Profil + Lesebestätigungen (Tank retiré, fait par 2c).
 - 01:12Z : finitions-ma = Profil seul (A pkg8). Revert Material e5e2 demandé. Tête b0f40d35c7 (ne pas prendre).
 - 01:33Z : B.finitions-ma ARCHIVÉE (finale b49f9f7e63, Profil seul). Aucune fenêtre B active.
+- 05:55Z : B.audit-ecrans session_013TyqLF4GkM4vzVMMx1FJtX (Opus) sur audit/ecrans-0911, rendu ~08:00Z (ordre Wilfrid via A jzxd).
+- 06:40Z : audit écrans rendu (audit/ecrans-0911 @ 3430290fa0). Aucune fenêtre B active.
