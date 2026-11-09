@@ -1,12 +1,4 @@
-# ÉTAT A — 09.11.2026 10:12Z (trains, prod, poses)
-PROD = coord/train-ecrans-5 @ 5780c899cc (train 6, index-LWnzvnuY). Migrations prod : …100100, 110000-110500 (G25 110200 incluse). ausstehend = 030100 seul.
-RÈGLE WILFRID (09:3x) : on DÉPLOIE DÈS QUE QUELQUE CHOSE EST PRÊT (pas d'attente « quand tout est fini »).
-TRAIN 3 (coord/train-ecrans-2, tr6) — banc en cours, prod dès vert :
-- CSS téléphone + tablette (onglets soulignés, bande d'un bloc, barre du haut tablette, raccord Kraftstoff/LN) ;
-- connexion grand écran (zoom largeur ET hauteur) ;
-- KOMM-12 audio CSP (637227b7e4) + non-lus + barre d'auteur.
-TRAIN 4 (coord/train-ecrans-4, tr7) = train 3 + KOMM-12 149d93b4c6 (Team MA + Jetzt online) : build 0, banc large en cours → prod juste après le 3.
-EN ATTENTE :
-- B : correctif chat (file de 6) à part → train dès vert ; RENDU audit-decisions (G40 G41 G31 G25 G9 G17, G39 = 110400, G1, G4/G42) → migrations staging puis prod sur phrase de Wilfrid.
-- KOMM-12 : Team MA (tel + bureau) + feuille profil Material, par petits lots.
-FENÊTRES : B actif (sa session) · C au repos · KOMM-12 actif · MA-13 au repos (Team MA confié à KOMM-12).
+A · 16:27Z
+- PROD = train 7 (coord/train-ecrans-5 @16faa680c9, index NoCbOHpm) ; 110700 posée prod. Ausstehend : 030100 seul.
+- Train 8 en banc (tr8 @6a1430fe0c) : komm-12 7c5f4a1c0b, fuhrpark-suche 387cacc8aa, suche-module 0fa8db22ec, b/oracle-durchfuehrung c9d82306a6.
+- Attendus : B cs4n L2 RENDU (+ C L1), B rmh0 L1, SUCHE-MODULE-2 (Material, jeton App.jsx donné, 3 remplacements), KOMM-12 en attente.
