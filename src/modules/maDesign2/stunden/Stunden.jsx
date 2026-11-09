@@ -19,6 +19,7 @@ import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
+import { monatsBereich } from "./monate.js";
 import { sGet } from "../../../lib/storage.js";
 import { maByName, PAUSENREGEL } from "../../../lib/lohn.js";
 import { funktionKurz } from "../../../lib/funktionen.js";
@@ -158,9 +159,10 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const mkNow = monthKey(new Date(jetztMin * 60000));
   const rows = useMemo(() => [...teil.geleistet.map((e) => zeile(e, heute)), ...teil.geplant.map((e) => zeile({ ...e, geplant: true }, heute))]
     .sort((a, b) => a.e.date - b.e.date), [teil, heute]);
-  const monate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date)), ...teil.geplant.map((e) => monthKey(e.date))])].filter((m) => m <= mkNow).sort(), [teil, mkNow]);   // 2c n°44 : pas d'avenir dans Stunden (stunden.png)
+  const monate = useMemo(() => monatsBereich(mkNow, [...teil.geleistet, ...teil.geplant].map((e) => monthKey(e.date))), [teil, mkNow]);   // 2c (Wilfrid 09.11) : précédent ET suivant, toujours (stunden/monate.js)
   const [mon, setMon] = useState(mkNow);
-  const zu = useGeschlosseneMonate(monate);
+  const datenMonate = useMemo(() => [...new Set([mkNow, ...teil.imZeitraum.map((e) => monthKey(e.date))])], [teil, mkNow]);
+  const zu = useGeschlosseneMonate(datenMonate);   // une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
   const mi = monate.indexOf(mon);
 
   const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon);

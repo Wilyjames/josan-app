@@ -1,0 +1,78 @@
+{
+ "mutant": false,
+ "faelle": {
+  "palette-390-hell": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "November 2026",
+    "Dezember 2026"
+   ],
+   "fehler": []
+  },
+  "palette-390-dunkel": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "November 2026",
+    "Dezember 2026"
+   ],
+   "fehler": []
+  },
+  "palette-1440-hell": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "November 2026",
+    "Dezember 2026"
+   ],
+   "fehler": []
+  },
+  "palette-1440-dunkel": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "November 2026",
+    "Dezember 2026"
+   ],
+   "fehler": []
+  },
+  "leer-390-hell": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "November 2026",
+    "Dezember 2026"
+   ],
+   "fehler": []
+  },
+  "leer-390-dunkel": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "November 2026",
+    "Dezember 2026"
+   ],
+   "fehler": []
+  },
+  "leer-1440-hell": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "November 2026",
+    "Dezember 2026"
+   ],
+   "fehler": []
+  },
+  "leer-1440-dunkel": {
+   "folge": [
+    "November 2026",
+    "Oktober 2026",
+    "November 2026",
+    "Dezember 2026"
+   ],
+   "fehler": []
+  }
+ },
+ "rot": 0
+}
