@@ -1774,9 +1774,11 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     if (L.lmEntschieden === true || r.lmEntschieden === true) lmTag[tag] = true;
     // rmh0 (Wilfrid 09.11.2026) : à partir de MINDEST_V2_AB, seul un jour TRAVAILLÉ
     // ouvre le plancher — une ligne qui n'est ni Ausfall ni à 0 minute.
-    if (!mindestZeileIstAusfall(r) && (+(L.netMin != null ? L.netMin : L.net) || 0) > 0) gearbeitet[tag] = true;
+    if (!mindestZeileIstAusfall(r) && (+(L.netMin != null ? L.netMin : L.net) || 0) > 0
+        && (!MINDEST_NUR_BAUSTELLE || !mindestZeileIstBuero(r))) gearbeitet[tag] = true;   // j1r1 : seule une Schicht de CHANTIER ouvre le plancher
   }
   const tage = []; let minuten = 0, eur = 0, sonder = 0;
+  const minijob = MINDEST_OHNE_MINIJOB && mindestIstMinijob(sd, name);   // j1r1 : contrat geringfügig — pas de plancher tant que Wilfrid n'a pas tranché
   for (const tag of Object.keys(jeTag).sort()) {
     // Le plancher est DATÉ (MINDEST_PFLICHT_AB) : une journée d'avant l'ordre
     // garde la paie d'avant — un mois déjà payé ne se réécrit pas.
@@ -1784,6 +1786,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     const v2 = tag >= MINDEST_V2_AB;   // rmh0 : la décision du 09.11 remplace LN-KONFORMITÄT (mindestAusAb) à partir de ce jour
     if (!v2 && lnAbgleichGilt(sd, "mindestAusAb", tag)) continue;   // 05.11.2026 · LN-KONFORMITÄT : die Lohnnachweise kennen keinen 8-h-Boden (2-h-Schichten mit 2 h bezahlt) — ab sd.mindestAusAb (Standard 01.09.2026) aus
     if (v2 && !gearbeitet[tag]) continue;   // Ausfall seul, absence, Urlaub, Krank : rien
+    if (v2 && minijob) continue;
     if (v2 && LOHN_MANAGER_IST_VOR_BODEN && lmTag[tag]) continue;   // rmh0 L2 : le Lohn-Manager a tranché ce jour — sa valeur est finale, même sous 8 h
     if (lohnSonderfall(name, tag, sonderfaelle)) { sonder += 1; continue; }
     const a = mindestAufstockung(jeTag[tag]);
@@ -2014,3 +2017,27 @@ export function mindestZeileIstAusfall(r) {
 // saisies → 6 h payées. Basculer (le plancher par-dessus le décompte) =
 // passer cette constante à false, rien d'autre.
 export const LOHN_MANAGER_IST_VOR_BODEN = true;
+
+// j1r1 (A, 09.11.2026, mesuré sur les 117 Nachweise réels de Wilfrid, pseudonymisés) — DEUX GARDES.
+//  ① Les jours BÜRO (code de fonction 999) : 1 089 lignes de 2 h payées 2 h ; les relever à 8 h ferait
+//    ≈ 29 k€ sur sept.–oct. — ce n'est pas l'intention (« un MA qui a travaillé sur une Schicht »).
+//    Le plancher ne s'ouvre qu'avec au moins une Schicht de CHANTIER (code ≠ 999) ce jour-là ; une fois
+//    ouvert, il porte le jour entier (Büro 2 h + chantier 4 h → 8 h).
+//  ② MINIJOB (geringfügig) : le plancher pourrait faire dépasser 603 € ; les fichiers paient les GF à
+//    36/40 h exactement. Pas de plancher pour un contrat geringfügig tant que Wilfrid n'a pas tranché.
+export const MINDEST_NUR_BAUSTELLE = true;
+export const MINDEST_OHNE_MINIJOB = true;
+export const MINDEST_BUERO_CODE = "999";
+/** Une ligne de Büro (code de fonction 999), lue du plan, de la ligne ou du Nachweis. */
+export function mindestZeileIstBuero(r) {
+  if (r && (r.buero === true || (r.L && r.L.buero === true))) return true;   // la ligne du Nachweis le dit en drapeau
+  const fn = String((r && (r.code || r.funktion || (r.e && r.e.funktion) || (r.L && r.L.code))) || "").trim();
+  return fn.slice(0, 3) === MINDEST_BUERO_CODE && !/^\d{4}/.test(fn);
+}
+/** Le contrat de l'homme est-il geringfügig ? (Stammdaten ; sans fiche : non.) */
+export function mindestIstMinijob(sd, name) {
+  if (!sd || !name) return false;
+  let st; try { st = lohnStamm(sd, name); } catch { st = null; }
+  const v = String((st && st.ma && st.ma.vertrag) || "");
+  return /^geringfuegig/.test(v);
+}
