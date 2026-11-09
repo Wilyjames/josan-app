@@ -1661,7 +1661,7 @@ export function gfKennzahlen(q = {}) {
 export function abteilungIc(rolle) {
   return ({ chefin: "💼", teamleiter: "🎯", einsatzleiter: "🧭", statistiker: "📊",
     lohn: "💶", kraftstoff: "⛽", fuhrpark: "🚐", verwaltung: "🗂️",
-    material: "📦", lnb: "✅" })[rolle] || "•";
+    material: "📦", lnb: "✅", projektmanager: "📁" })[rolle] || "•";   // lv-lose L3 : miroir DROLE_IC
 }
 
 /** L'écran où vit chaque Abteilung — les clés du menu de `legacy/App.jsx`
@@ -1674,7 +1674,7 @@ export const ABTEILUNG_VIEW = {
   lohn: "lohnauto",
   lnb: "ln",
   material: "material",
-  statistiker: "rentab",
+  statistiker: "rentab", projektmanager: "projekte",   // lv-lose L3 : la tuile « LV & Nachträge » ouvre les Projekte
 };
 
 /** Une Kachel par Abteilung pour le dashboard GF : chiffre principal +
@@ -1799,7 +1799,7 @@ export function abteilungsKacheln(d = {}) {
   // La vue visée est celle où l'ALARME de la carte se traite, pas la première
   // du menu de l'Abteilung : une tuile qui dit « Belege fehlen » et ouvre un
   // sommaire ne rend pas le service qu'elle promet.
-  return K.map((k) => ({ ...k, view: ABTEILUNG_VIEW[k.rolle] || null }));
+  if (d.lvLose) K.push(lvKachel(d.lvLose)); return K.map((k) => ({ ...k, view: ABTEILUNG_VIEW[k.rolle] || null }));
 }
 
 // ---------- Dashboard par Mitarbeiter (Wortlaut : « … et même des Mitarbeiter ») ----------
@@ -2287,4 +2287,21 @@ export function zielAnAllePlan(ziele, felder, { clientRequestId = null, neueId, 
 // ============================================================
 export const NUR_VORSCHLAG_ROLLEN = Object.freeze(["qm"]);
 export const darfAufgabeZuweisen = (rolle) => !NUR_VORSCHLAG_ROLLEN.includes(String(rolle || ""));
+
+// lv-lose L3 (09.11.2026) — « LV & Nachträge » : n'existe que si un projet
+// a des Lose (lvCockpitStand rend null sinon). Alarme = un Los à ≤ 25 % de
+// reste (budget ou position) : il est temps de beantragen le Nachtrag.
+function lvKachel(lv) {
+  const k = lv.knappster;
+  return {
+    rolle: "projektmanager", ic: abteilungIc("projektmanager"), titel: "LV & Nachträge",
+    haupt: anzahlText(num(lv.alarmLose), "Los im Alarm", "Lose im Alarm"),
+    metriken: [
+      { label: "Positionen ≤ 25 % Rest", wert: num(lv.alarmPositionen), alarm: num(lv.alarmPositionen) > 0 },
+      { label: "überschritten", wert: num(lv.ueber), alarm: num(lv.ueber) > 0 },
+      ...(k ? [{ label: `knappstes Los ${k.los}`, wert: `${Math.round(k.restQuote * 100)} % Rest`, alarm: k.restQuote <= 0.25 }] : []),
+    ],
+    farbe: num(lv.ueber) > 0 ? "rot" : num(lv.alarmLose) > 0 ? "orange" : "gruen",
+  };
+}
 
