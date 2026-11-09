@@ -13413,7 +13413,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
       toast(frage,"warn");
       return setStatus(id,tor.verdikt.status,frage);}
     const ok=tor.ok;
-    if(!ok||tor.unveraendert)return;   // le refus a déjà été dit, et il a été dit franchement (27.10 : un second clic sur un état déjà posé ne rejoue aucune suite)
+    if(!ok||tor.unveraendert){if(tor.fehlt)toast(tt(tor.meldung||"Antrag nicht mehr vorhanden"),"err");return;}   // AUDIT 09.11 ② : « fehlt » se DIT (avant : sortie muette) ; le refus a déjà été dit, et il a été dit franchement (27.10 : un second clic sur un état déjà posé ne rejoue aucune suite)
     // ============================================================
     //  02.09.2026, agents — « L'écran promet "Tage zurückgebucht" AVANT de
     //  savoir, et l'échec d'écriture ne se dit pas » (A7).
