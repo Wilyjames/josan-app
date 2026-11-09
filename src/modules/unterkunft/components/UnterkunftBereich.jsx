@@ -9,7 +9,7 @@
 //  🏠 vit dans l'Einsatztabelle (App.jsx), le bloc « Meine Unterkunft »
 //  chez le Mitarbeiter (sans finances).
 // ============================================================
-import { useMemo, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { UK_BEREICHE, UK_REITER_LABEL } from "../ukBereiche.js";
+import { useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { unterkunftSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L3 */ import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { UK_BEREICHE, UK_REITER_LABEL } from "../ukBereiche.js";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
@@ -76,7 +76,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   //  LAQUELLE — sans le second, on retombe sur une liste à parcourir.
   // ============================================================
   const [fokusHaus, setFokusHaus] = useState(null);
-  const oeffneHaus = (id) => { setFokusHaus(id); setSeg("haeuser"); };
+  const oeffneHaus = (id) => { setFokusHaus(id); setSeg("haeuser"); };   // SUCHE-MODULE L3 : la recherche ouvre une maison par la MÊME porte (beimZiel, plus bas)
 
   // Les cinq clés du module — invalidées ensemble par le préfixe "unterkunft".
   const qU = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
@@ -123,7 +123,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   //  (Ce drapeau est distinct de la prop `geladen` de l'Übersicht, qui garde
   //   l'ÉMISSION des avis — n°316 — et compte cinq sources différentes.)
   // ============================================================
-  const lese = leseZustand([qU, qZ, qV, qZa, qR]); const alleGeladen = lese.zustand === "bereit"; const ukQuellen = [UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY, UNTERKUNFT_REGELN_KEY]; const lf = useLeseFehler(ukQuellen); const ukErneut = () => Promise.all([quelleNeuLaden(ukQuellen), lese.erneut()]); // W1-j (08-B1): `isSuccess` allein liess das Skelett OHNE ENDE stehen; Fehler → Text und „Erneut versuchen“, offline → letzter Stand
+  const suchQuellen = useMemo(() => unterkunftSuchQuellen({ unterkuenfte, zuordnungen, vertraege, oeffnen: (zielSeg, k, hausId) => zuSchirm("unterkunft", k, { extra: { seg: zielSeg, hausId }, aktuelleView: "unterkunft" }) }), [unterkuenfte, zuordnungen, vertraege]);   /* SUCHE-MODULE L3 */ const lese = leseZustand([qU, qZ, qV, qZa, qR]); const alleGeladen = lese.zustand === "bereit"; const ukQuellen = [UNTERKUNFT_KEY, UNTERKUNFT_ZUORDNUNG_KEY, UNTERKUNFT_VERTRAG_KEY, UNTERKUNFT_ZAHLUNG_KEY, UNTERKUNFT_REGELN_KEY]; const lf = useLeseFehler(ukQuellen); const ukErneut = () => Promise.all([quelleNeuLaden(ukQuellen), lese.erneut()]); // W1-j (08-B1): `isSuccess` allein liess das Skelett OHNE ENDE stehen; Fehler → Text und „Erneut versuchen“, offline → letzter Stand
 
   // §6 — qui est planifié où : l'Einsatzplanung nourrit le calcul du besoin.
   // {baustelle: [{name, start}]} à partir des semaines du plan, sans doublon.
@@ -288,7 +288,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
        posee ici pour l'Unterkunft repeindrait leurs ecrans. Aucune classe
        existante ne bouge, aucune sonde ne perd sa prise. */
     <div className="kf-lt stk uk-bereich rf-log rf-log-uk" data-uk-zentrale="ja" data-uk-gruppe={bereichVonSeg(UK_BEREICHE, seg, "entscheiden")}><ModulKopf anker="unterkunft" ueber={tt("Unterkunft")} titel="Unterkunft" satz={alleGeladen ? [`${unterkuenfte.length} ${tt(unterkuenfte.length === 1 ? "Unterkunft" : "Unterkünfte")}`, `${zuordnungen.length} ${tt("Zuordnungen")}`, `${vertraege.length} ${tt("Verträge")}`].join(" · ") : tt("Wird geladen …")} kennzahl={alleGeladen ? { wert: faelleMitVerbund.length, label: "Bedarf" } : null} aktionen={[alleGeladen && faelleMitVerbund.length > 0 && { text: `${tt("Bedarf entscheiden")} →`, onClick: () => setSeg("entscheidung"), anker: "unterkunft.kopf-entscheiden" }, { text: tt("Unterkünfte"), art: "ghost", onClick: () => { setFokusHaus(null); setSeg("haeuser"); }, anker: "unterkunft.kopf-haeuser" }]} /><ModulBereiche anker="unterkunft" bereiche={UK_BEREICHE} aktiv={bereichVonSeg(UK_BEREICHE, seg, "entscheiden")} onWahl={(x) => { if (x === "haeuser") setFokusHaus(null); setSeg(x); }} reiterLabel={UK_REITER_LABEL} />{alleGeladen && <NeueAnfragen weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} onOeffnen={() => setSeg("bedarf")} />}
-      <div className="seg2 wide no-print" data-reiter="uk" style={{ marginBottom: 12 }}>
+      <SucheKopf modulId="unterkunft" quellen={suchQuellen} views={["unterkunft"]} view="unterkunft" beimZiel={(z) => { const x = (z && z.extra) || {}; if (x.hausId) oeffneHaus(x.hausId); else if (x.seg) setSeg(x.seg); }} label={tt("Unterkunft durchsuchen")} platzhalter={tt("Unterkunft, Adresse, Baustelle, Eigentümer oder Vertrag suchen")} kurz={tt("Unterkunft durchsuchen")} /><div className="seg2 wide no-print" data-reiter="uk" style={{ marginBottom: 12 }}>
         {/* F2 (update 13, Wortlaut 219) : « Unterkunft-Entscheidung entre dans
             Unterkunft comme premier onglet ». Il est PREMIER ; l'écran
             d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché où

@@ -25,6 +25,12 @@ const M = [
   { modul: "LN · A-Nr des jours de la box", datei: "src/modules/ln/sucheQuellen.js",
     alt: "[s(o.anr), ...liste(o.tage).map((t) => s(t && t.anr))]", neu: "[s(o.anr)]",
     banc: "src/modules/ln/__tests__/suche-quellen-ln.test.js" },
+  { modul: "Unterkunft · rattaché à une maison vivante", datei: "src/modules/unterkunft/sucheQuellen.js",
+    alt: "filter((z) => z && s(z.id) && !z.deletedAt && haus.has(s(z.unterkunftId)))", neu: "filter((z) => z && s(z.id) && !z.deletedAt)",
+    banc: "src/modules/unterkunft/__tests__/suche-quellen-unterkunft.test.js" },
+  { modul: "Kraftstoff · Kennzeichen du véhicule", datei: "src/modules/kraftstoff/sucheQuellen.js",
+    alt: "felder: (a) => [a.name, ...baustellenVon(a), kennzeichen(a),", neu: "felder: (a) => [a.name, ...baustellenVon(a),",
+    banc: "src/modules/kraftstoff/__tests__/suche-quellen-kraftstoff.test.js" },
 ];
 let gruen = 0;
 for (const m of M) {
