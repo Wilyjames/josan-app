@@ -54,8 +54,10 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
   });
   it("⑤ le menu du haut : chaque rubrique dit son nom, toutes de la MÊME largeur (icônes à pas régulier) ; les rubriques en lignes plates", () => {
     const R = D.slice(D.indexOf("/* §39 · KOMM-12 ⑦"));
-    expect(R).toContain(P + " #rail{height:64px;gap:0;padding:0 12px;align-items:center}");
-    expect(R).toContain(P + " #rail .rb:not(.sm){position:relative;flex:0 1 120px;width:120px;min-width:0;");
+    expect(R).toContain(P + " #rail{height:76px;gap:0;padding:0 12px;align-items:center}");
+    expect(R).toContain(P + " #rail .rb:not(.sm){position:relative;flex:0 1 124px;width:124px;min-width:0;");
+    expect(R).toContain(P + " #rail .rb:not(.sm) .rpill{display:grid;place-items:center;width:64px;height:32px;border-radius:16px;background:none;box-shadow:none;color:var(--wa-tx);");   // icônes et noms en texte plein, plus de gris
+    expect(R).toContain("font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--wa-tx)}");
     expect(R).toContain(P + " #rail .rb:not(.sm) .lb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;");
     expect(R).toContain(P + ' #rail .rb:not(.sm)[aria-current="true"] .rpill{background:var(--km-an);color:var(--km-an-tx)}');
     expect(R).not.toMatch(/#rail \.rb:not\(\.sm\)\{[^}]*(min-width:7\dpx|flex:0 0 auto)/);   // plus de largeur au gré du nom
@@ -67,10 +69,19 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(A).toContain(P + " .dt-anf{margin:0 8px;border:0;border-radius:12px;background:transparent}");
     expect(A).toContain(P + " .dt-anf-kopf{min-height:72px;padding:0 12px;gap:12px;border-radius:12px}");
     expect(A).toContain(P + " .dt-anf-text b{font-size:16px;line-height:21px;font-weight:400;color:var(--wa-tx)}");
-    expect(A).toContain(P + " .dt-anforderungen .btn.pri{border-color:transparent;background:var(--wa-knopf);color:#fff}");
+    expect(A).toContain(P + " .dt-anforderungen .btn.pri{border-color:transparent;background:var(--km-prim);color:var(--km-prim-tx)}");
     expect(A).toContain(P + ' .dt-chip[aria-pressed="true"]{background:var(--km-an);border-color:var(--km-an-linie);color:var(--km-an-tx);font-weight:500}');
     expect(A).not.toMatch(/\.dt-anf\.u\{[^}]*border/);   // le retard ne borde plus la ligne
     expect(A).toContain("@media (pointer:coarse){" + P + " .dt-chip{height:auto;min-height:var(--tap)}");   // loi du pouce : 44 au toucher
     expect(A).not.toMatch(/!important/);
+  });
+  it("⑦ les restes bruns et or : bouton principal vert partout dans Team (texte lisible), fond d'écran choisi et coche en vert", () => {
+    const B = D.slice(D.indexOf("/* §41 · KOMM-12 ⑨"));
+    expect(B).toContain(P + "{--km-prim:#008069;--km-prim-tx:#fff}");
+    expect(B).toContain("[data-theme=dark] " + P + "{--km-prim:#00a884;--km-prim-tx:#111b21}");
+    expect(B).toContain(P + " .btn.pri:not(:disabled){border-color:transparent;background:var(--km-prim);background-image:none;box-shadow:none;color:var(--km-prim-tx)}");
+    expect(B).toContain(P + ' .wsw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px var(--km-prim)}');
+    expect(B).toContain(P + " .km-haken{color:var(--km-prim)}");
+    expect(B).not.toMatch(/!important/);
   });
 });

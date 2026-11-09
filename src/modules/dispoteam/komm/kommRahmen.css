@@ -1370,18 +1370,21 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
    est un onglet : son icône, son NOM dessous, son compteur accroché à l'icône ; la rubrique ouverte porte une pastille douce
    derrière l'icône (comme la barre d'onglets d'une messagerie). Et toutes les rubriques de la colonne de gauche prennent les
    lignes plates de la liste des chats (plus de cartes bordées).
-   Wilfrid, 10.11 : « les espaces entre les icônes ne sont pas stables » — chaque onglet a la MÊME largeur (120 px, le nom le plus
-   long y tient) : les icônes tombent à pas régulier, quel que soit le nom dessous. */
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail{height:64px;gap:0;padding:0 12px;align-items:center}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm){position:relative;flex:0 1 120px;width:120px;min-width:0;flex-direction:column;justify-content:center;gap:3px;height:56px;padding:0 2px;border-radius:14px;background:none;background-image:none;box-shadow:none}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm):hover{background:var(--km-hover)}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill{display:grid;place-items:center;width:52px;height:28px;border-radius:14px;background:none;box-shadow:none;color:var(--wa-meta)}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill svg{width:22px;height:22px}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .lb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;line-height:14px;font-weight:500;letter-spacing:0;color:var(--wa-meta)}
+   Wilfrid, 10.11 : « les espaces entre les icônes ne sont pas stables » — chaque onglet a la MÊME largeur (124 px, le nom le plus
+   long y tient) : les icônes tombent à pas régulier, quel que soit le nom dessous. Puis (capture de nuit) « je ne suis pas satisfait
+   de ça » : la barre était pâle et menue — elle prend la tenue d'une barre d'onglets de messagerie : icônes de 24 dans une pastille
+   de 64×32, noms en TEXTE PLEIN (plus de gris), onglet ouvert en pastille verte et nom gras, compteur net sur l'icône. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail{height:76px;gap:0;padding:0 12px;align-items:center}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm){position:relative;flex:0 1 124px;width:124px;min-width:0;flex-direction:column;justify-content:center;gap:4px;height:68px;padding:0 2px;border-radius:16px;background:none;background-image:none;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm):hover{background:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill{display:grid;place-items:center;width:64px;height:32px;border-radius:16px;background:none;box-shadow:none;color:var(--wa-tx);transition:background-color .18s ease}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm):hover .rpill{background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill svg{width:24px;height:24px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .lb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--wa-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"]{background:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"] .rpill{background:var(--km-an);color:var(--km-an-tx)}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"] .lb{display:block;font-size:11.5px;font-weight:600;color:var(--wa-tx)}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .c{position:absolute;top:1px;left:calc(50% + 7px);right:auto;min-width:18px;height:18px;padding:0 5px;border:2px solid var(--flaeche);border-radius:999px;font-size:11px;line-height:14px;font-weight:600}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"] .lb{display:block;font-size:12px;font-weight:700;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .c{position:absolute;top:2px;left:calc(50% + 6px);right:auto;min-width:20px;height:20px;padding:0 5px;border:2px solid var(--km-flach);border-radius:999px;font-size:11.5px;line-height:16px;font-weight:700}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rsep{height:28px;margin:0 6px;background:var(--km-linie)}
 /* — toutes les rubriques : les mêmes lignes plates — */
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row{min-height:72px;margin:0 8px;padding:0 12px;gap:13px;border:0;border-radius:12px;background-color:transparent;background-image:none;box-shadow:none}
@@ -1411,8 +1414,8 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen>:is(.dt-anf-leiste,.dt-chips,.btn,.dt-keine,.dt-anf-neu,.dt-anf-erledigt){margin-left:12px;margin-right:12px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn{min-height:40px;height:40px;padding:0 18px;border:1px solid var(--km-linie);border-radius:20px;background:transparent;background-image:none;box-shadow:none;font-size:14.5px;font-weight:500;color:var(--wa-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn:hover:not(:disabled){background:var(--km-hover)}
-#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn.pri{border-color:transparent;background:var(--wa-knopf);color:#fff}
-#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn.pri:hover:not(:disabled){background:color-mix(in srgb,var(--wa-knopf) 88%,#000)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn.pri{border-color:transparent;background:var(--km-prim);color:var(--km-prim-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn.pri:hover:not(:disabled){background:color-mix(in srgb,var(--km-prim) 88%,#000)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen>.btn{height:auto;min-height:40px;border:0;border-radius:12px;background:color-mix(in srgb,var(--st-gefahr) 8%,transparent);color:color-mix(in srgb,var(--st-gefahr) 82%,var(--wa-tx));font-size:14px}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen>.btn:hover:not(:disabled){background:color-mix(in srgb,var(--st-gefahr) 13%,transparent)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chips{gap:8px}
@@ -1443,3 +1446,21 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .dt-keine{padding:12px 0;font-size:14px;color:var(--wa-meta)}
 @media (pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chip{height:auto;min-height:var(--tap)}
   #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn{height:auto;min-height:var(--tap)}}
+
+/* §41 · KOMM-12 ⑨ — LES RESTES BRUNS ET OR (Wilfrid : « chaque écran doit être premium ») : dans Team, le bouton principal est
+   VERT partout (« Foto hochladen », « Senden », « Neue Anforderung »…) — un vert assez profond pour porter du texte blanc
+   (#008069, 4,9:1 ; la nuit : #00a884 sous un texte sombre, 6:1) ; le fond d'écran choisi et la coche du statut passent au vert ;
+   le bloc photo du Profil se pose sur le voile, sans bande grise. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp{--km-prim:#008069;--km-prim-tx:#fff}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp{--km-prim:#00a884;--km-prim-tx:#111b21}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .btn.pri:not(:disabled){border-color:transparent;background:var(--km-prim);background-image:none;box-shadow:none;color:var(--km-prim-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .btn.pri:hover:not(:disabled){background:color-mix(in srgb,var(--km-prim) 88%,#000)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .pf-foto{background:transparent}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .pf-fa .btn{min-height:40px;padding:0 18px;border-radius:20px;font-size:14.5px;font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .wsw button{border-radius:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .wsw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px var(--km-prim)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-haken{color:var(--km-prim)}
+@media (pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp .pf-fa .btn{min-height:var(--tap)}}
+/* la nuit, les compteurs du menu portent un chiffre sombre sur pastille claire (lisible : 6:1), le rouge compris */
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c{color:var(--km-prim-tx)}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c[data-r="1"]{background:#f15c6d;color:var(--km-prim-tx)}
