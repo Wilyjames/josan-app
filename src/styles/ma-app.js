@@ -1121,7 +1121,12 @@ export const MA_APP_CSS = `
    (.chat-fab, posé au-dessus de la barre) garde la réserve de maPremium, sinon le bouton couvrirait la dernière ligne. */
 .maapp:has(> .mx-tabbar) .macontent.macontent.macontent:not(:has(.chat-fab)){padding-bottom:var(--sp-6)}
 /* FIX-TEAM inv. 20 : le fil Disposition de Team (DispoFaden) remplit .macontent jusqu'à la barre d'onglets — saisie collée en bas. (0,7,0) > la ligne ci-dessus. */
-.maapp:has(> .mx-tabbar) .macontent.macontent.macontent.macontent:has(> .mx-team-dispo){display:flex;flex-direction:column;padding-bottom:0}
+/* FIX-TEAM 09.11 (prod, données réelles) : le fil Baustelle/Abteilung de Team (TeamFil, .mx-team-fil) aussi — sa saisie restait collée
+   sous trois messages, au milieu de l'écran ; et la bande Josan de fin de page (« Ein Antrag von dir wartet… », cachée dans le monde
+   palette, donc jamais vue par la porte) se posait SOUS la saisie d'un fil ouvert : elle se tait dans un fil, reste sur la liste. */
+.maapp:has(> .mx-tabbar) .macontent.macontent.macontent.macontent:has(> .mx-team-dispo, > .mx-team-fil){display:flex;flex-direction:column;padding-bottom:0}
+.maapp .macontent:has(> .mx-team-dispo, > .mx-team-fil) > .jd-band-ende{display:none}
+.maapp .macontent > .mx-team-fil{flex:1 1 0;min-height:0}
 /* T1 (A 12:28Z, css 9nzm) : les pilules de Team (.seg2.wide de MaChat) étaient écrasées de 320 à 430 — « Gesendet »
    mordait sur « Für dich » (22 px chacun à 320). La grille (grid-auto-flow:column de .maapp .seg2) passe à la ligne au lieu de rétrécir sous le mot ; un mot qui
    ne tient même pas seul sur sa ligne finit par « … ». */

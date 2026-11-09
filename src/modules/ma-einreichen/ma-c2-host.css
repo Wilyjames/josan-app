@@ -71,3 +71,9 @@
 .maapp .ma-c2-hote .mx-fld :is(input,textarea)[aria-invalid="true"]:focus{box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--st-gefahr)}
 .maapp .ma-c2-hote .mx-fld .mx-c2-dat:has(input[aria-invalid="true"]){box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--st-gefahr)}
 .maapp .ma-c2-hote .mx-fld .mx-c2-dat input[type=date][aria-invalid="true"]{box-shadow:none}
+/* FIX-TEAM 09.11 (Wilfrid, prod 390 : « l'en-tête est coupé en haut », « c'est ça ma maquette ? ») — team.html#ma (sh-h, sh-quick, qt) :
+   ① la feuille défile tout entière (contenu ≈ 1040 px pour ≈ 570 visibles) : l'en-tête « Anträge & Belege » + × reste COLLÉ en haut (sticky, comme .sh-h de la
+   maquette), il ne part plus sous le bord ; ② les tuiles « Häufig » sont les cartes teintées de la maquette (dégradé de leur couleur, icône pleine 44, texte à gauche). */
+.maapp .ma-c2-hote .mx-sh-b>.mx-sh-h{position:sticky;top:calc(var(--sp-1)*-1);z-index:1;background:inherit}
+.maapp .ma-c2-hote .mx-qt button{align-items:flex-start;justify-content:space-between;text-align:left;gap:var(--sp-3);padding:var(--sp-3) calc(var(--sp-3) + var(--sp-1)/2);border-radius:calc(var(--sp-4) + var(--sp-1));min-height:calc(var(--sp-7)*2 + var(--sp-4) + var(--sp-1)*1.5);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 15%,var(--flaeche)),color-mix(in srgb,var(--c) 5%,var(--flaeche)))}
+.maapp .ma-c2-hote .mx-qt .mx-tic{width:calc(var(--sp-7) - var(--sp-1));height:calc(var(--sp-7) - var(--sp-1));border-radius:calc(var(--sp-3) + var(--sp-1)/2);background:var(--c);color:var(--flaeche)}

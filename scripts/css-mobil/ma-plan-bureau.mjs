@@ -22,7 +22,7 @@ const ALT = ".maapp:has(.mx-side) .mx-page.mx-q-plan{grid-template-columns:minma
   + ".maapp a.mx-mini{color:rgb(0,0,238)!important}";
 const geo = bureauGeometrie(REF); const tmp = mkdtempSync(path.join(os.tmpdir(), "plan-bureau-")); const png = path.join(tmp, "app.png");
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: geo.w, height: geo.h }, deviceScaleFactor: geo.dpr, timezoneId: "Europe/Berlin" });
-await p.clock.setFixedTime(new Date(UHR.Plan.iso));
+await p.clock.setFixedTime(new Date(UHR.Plan.bureau.iso));
 await p.goto(`http://localhost:${PORT}/?dev=ma&welt=palette&mid=ma-13`); await p.waitForSelector(".maapp", { timeout: 60000 }); await p.waitForTimeout(2500);
 if (MUTANT) await p.addStyleTag({ content: ALT });
 await p.locator(".maapp nav button, .maapp nav a, .maapp [role=tab]").filter({ hasText: "Plan" }).first().click();
@@ -33,5 +33,5 @@ const spalten = await p.evaluate(() => [...document.querySelector(".maapp .mx-pa
 await p.screenshot({ path: png }); await b.close();
 const r = spawnSync("node", ["scripts/maquette/ecart-bandes.cjs", REF, png, path.join(tmp, "d.png"), "5", "120", "60", "--tolerance", "3"], { encoding: "utf8" });
 const m = /ECART_BANDES ([0-9.]+) %/.exec(r.stdout + r.stderr); const pct = m ? +m[1] : null;
-const out = { mutant: MUTANT, protokoll: { w: geo.w, dpr: geo.dpr, h: geo.h, uhr: UHR.Plan.iso }, pct, spalten, route, rot: pct == null || pct >= 5 ? 1 : 0 };
+const out = { mutant: MUTANT, protokoll: { w: geo.w, dpr: geo.dpr, h: geo.h, uhr: UHR.Plan.bureau.iso }, pct, spalten, route, rot: pct == null || pct >= 5 ? 1 : 0 };
 writeFileSync(AUS, JSON.stringify(out, null, 1) + "\n"); console.log(JSON.stringify(out)); process.exit(0);

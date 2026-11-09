@@ -47,7 +47,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
   breit = false, rechts = null }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
   const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
-  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich], ["bell", "Mitteilungen", z.mitteilungen]];
+  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
   const liste = (
     <div className="mx-tph mx-team">
       <AntraegeKnopf onAntraege={onAntraege} nurLesen={nurLesen} />
@@ -108,7 +108,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             <I d={P.archiv} /><span className="mx-tx"><b>{"Archiviert"}</b></span><small>{z.archiviert}</small>
           </button>
         )}
-        {zeilen.filter((r) => !r.archiviert).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
+        {zeilen.filter((r) => !r.archiviert && !r.leer).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
         </>)}
       </div>
       {!nurLesen && <button type="button" className="mx-team-fab" data-a="w-sheet" data-v="neu" onClick={onNeu} aria-label="Neue Nachricht" title="Neue Nachricht"><I d={P.neu} /></button>}
