@@ -33,7 +33,9 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     }
     expect(fautifs).toEqual([]);
     expect(lies("TeamFil.jsx")).toMatch(/type="file"[^>]*\bhidden\b/);
-    expect(lies("TeamFil.jsx")).toMatch(/mx-team-c-info/);
+    // FIX-TEAM 09.11 (ordre de Wilfrid : chaque Abteilung a son emoticone) : l en-tete du fil prend la couleur de la table partagee (donnee g.farbe), plus la classe pale mx-team-c-info
+    expect(lies("TeamFil.jsx")).toMatch(/abteilungIkone\(/);
+    expect(lies("TeamFil.jsx")).toMatch(/style=\{\{ "--c": g\.farbe \}\}/);
   });
   it("③ zone de touche 44 px sans changer le visuel", () => {
     const c = ohneKommentar(lies("team-b1.css"));

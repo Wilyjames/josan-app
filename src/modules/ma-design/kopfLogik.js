@@ -32,10 +32,10 @@ export function offeneUebergaben(bewegungen, meId = "", name = "") {
   return bewegungen.filter((b) => b && mir(b) && uebergabeNochUnterwegs(b, bewegungen)).length;
 }
 
-// Les images : hors Heute, la date SANS « · KW » (plan.png « Mo., 09.11.2026 ») ; Team, ni date ni cloche ni avatar,
-// seulement le titre et son geste à droite (team.png, dk-team.png).
+// Les images : hors Heute, la date SANS « · KW » (plan.png « Mo., 09.11.2026 »).
+// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 5) : Team porte la MÊME coque que Plan/Stunden — date, cloche, avatar —
+// plus son geste à droite ; fini l'en-tête « titre seul » de team.png (écart voulu, consigné ROUGE à la porte pixel).
 export const kopfOhneKw = (datum) => String(datum || "").replace(/\s*·\s*KW\s*\d+.*$/, "");
-export const kopfNurTitel = (tab) => tab === "chat" || tab === "team";
 
 // « Nicht stören » dans l'en-tête : lu SEULEMENT pour le MA lui-même. Sous viewAs (nurLesen) ou en repli (alt),
 // aucune lecture — le réglage serait celui de l'appareil qui regarde (C.rel-k4, M1). Rend la promesse, ou null.

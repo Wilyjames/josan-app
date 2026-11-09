@@ -14,7 +14,7 @@ const verdrahtet = (app) => {
   const l = app.split("\n");
   return /<MaAntraege onTeam=\{zuTeam\}/.test(l[20022]) && /<MaterialMaEinstieg Alt=\{MaterialMaBereich\} onTeam=\{zuTeam\}/.test(l[20042])
     && /const zuTeam=\(a\)=>\{setTeamZiel\(teamAbteilungZiel\(a\)\);setTab\("chat"\);\};/.test(l[19607])
-    && /:<TeamMaB1 startAbteilung=\{teamZiel\} onStartGenutzt=\{\(\)=>setTeamZiel\(null\)\}/.test(l[20011]);
+    && /<TeamMaB1 data=\{data\} name=\{name\} me=\{me\} antraege=\{antraege\} startAbteilung=\{teamZiel\} onStartGenutzt=\{\(\)=>setTeamZiel\(null\)\}/.test(l[20011]);
 };
 
 describe("onTeam(arg) → le fil du service dans Team", () => {

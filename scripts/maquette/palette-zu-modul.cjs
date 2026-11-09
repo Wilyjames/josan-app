@@ -301,6 +301,14 @@ ${smFix.join("\n")}
 /* Texte de ligne : paliers FS_SKALA les plus proches de 17 / 15 px de l'image. */
 .maapp .mx-trow .mx-l1 b{font-size:var(--fs-xl);font-weight:var(--fw-stark)}
 .maapp .mx-trow .mx-l2 span{font-size:var(--fs-lg)}
+/* FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 7) : la densité de team-app.html#ma, mesurée à 412 — avatar 44,
+   titre 15 encre 600, heure 11,5 / 500, aperçu 13 plus clair ; filet aligné sur le texte (16 + 44 + 12). Lignes de Team seulement. */
+.maapp .mx-team .mx-trow>.mx-cav{width:var(--mx-ziel);height:var(--mx-ziel)}
+.maapp .mx-team .mx-trow>.mx-cav svg{width:21px;height:21px}
+.maapp .mx-team .mx-trow+.mx-trow::before{left:72px}
+.maapp .mx-team .mx-trow .mx-l1 b{font-size:var(--mx-fs-lg);font-weight:var(--fw-text);color:var(--tinte)}
+.maapp .mx-team .mx-trow .mx-l1 small{font-size:var(--mx-fs-11-5);font-weight:500}
+.maapp .mx-team .mx-trow .mx-l2 span{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
 /* Pastilles de non-lus : vert de statut. */
 .maapp .mx-ub{background:var(--st-ok)}
 /* Chats / Für dich / Mitteilungen : trois pilules séparées, compteur dans la pilule (pas un segmenté). */
@@ -312,6 +320,20 @@ ${smFix.join("\n")}
 @media (min-width:1024px){
   .maapp .mx-tdk{grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr)}
   .maapp .mx-top[data-tab="chat"]{max-width:var(--mx-team-liste-b);box-sizing:border-box;border-right:1px solid var(--linie)}
+}
+/* FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau le volet droit monte jusqu\'en haut, à côté de l\'en-tête
+   (avant : une bande vide au-dessus du fil, l\'en-tête ne couvrant que la liste). La coque devient une grille liste | volet ;
+   contenu et .mx-team-dk la reprennent en sous-grille : la liste sous l\'en-tête, le volet sur les deux rangées.
+   contain:layout empêcherait la sous-grille : le bouton flottant (position fixe) garde son bloc conteneur par transform. */
+@media (min-width:1024px){
+  .maapp:has(.mx-team-dk){display:grid;grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .maapp:has(.mx-team-dk)>:not(.mx-top,.mx-side,.macontent){grid-column:1/-1}
+  .maapp:has(.mx-team-dk)>.mx-top{grid-column:1;grid-row:2;position:relative;z-index:6}
+  .maapp:has(.mx-team-dk)>.macontent{grid-column:1/-1;grid-row:2/4;height:auto;min-height:0;display:grid;grid-template-columns:subgrid;grid-template-rows:subgrid}
+  .maapp .macontent>.mx-team-dk{grid-column:1/-1;grid-row:1/3;height:auto;min-height:0;contain:none;transform:translateZ(0);grid-template-columns:subgrid;grid-template-rows:subgrid}
+  .maapp .mx-team-dk>.mx-tl{grid-column:1;grid-row:2}
+  .maapp .mx-team-dk>.mx-tc{grid-column:2;grid-row:1/3}
+  .maapp:has(.mx-team-dk) .macontent>.jd-band-ende{display:none}
 }
 /* Titre de tuile KPI (« STUNDENKONTO » coupé, 2b, A 05:42Z) : la règle téléphone de styles.js
    « .maapp .macontent :is(small,.kf-entry small,…) » pèse (0,3,1) ; ici (0,4,1), classe répétée, sans !important.
@@ -384,6 +406,9 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
    ne s'efface pas avec lui (k4 ki34, Team 390 5,23 → 6,50 %). */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-hero::before,.maapp .mx-team .mx-hero::before{content:none}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-einr,.maapp .mx-team .mx-einr{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);border-radius:var(--sp-7);box-shadow:0 6px 14px -6px color-mix(in srgb,var(--mx-team-aktion-b) 70%,transparent)}
+/* FIX-TEAM 09.11 (ordre de Wilfrid, point 5) : Team porte date, cloche ET avatar comme Plan ; au téléphone le geste
+   « Anträge & Belege » de l\'en-tête devient un rond ＋ de 44 (le mot reste son nom accessible) pour que la date tienne sur une ligne. */
+@media (max-width:599px){.maapp .mx-top .mx-einr{width:var(--mx-ziel);height:var(--mx-ziel);padding:0;justify-content:center}.maapp .mx-top .mx-einr .mx-einr-wort{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}

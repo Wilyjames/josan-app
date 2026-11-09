@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T00:18:12.503Z",
+ "erzeugtAm": "2026-11-09T00:58:27.181Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3403,
+  "ancresDansLeCode": 3410,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 50,
@@ -21850,9 +21850,199 @@
     "zeile": 106
    },
    {
+    "anker": "kfv-mein-zahlen",
+    "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+    "zeile": 101
+   },
+   {
+    "anker": "kfv-rest-beleg-fehlt",
+    "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "kraftstoff.beleg-fehlt",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 39
+   },
+   {
+    "anker": "kraftstoff.beleg-fehlt.zeile",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "kraftstoff.besonderheit-ziel",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 808
+   },
+   {
+    "anker": "kraftstoff.frise",
+    "datei": "src/modules/kraftstoff/components/AnfrageFrise.jsx",
+    "zeile": 14
+   },
+   {
+    "anker": "kraftstoff.held",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 21
+   },
+   {
+    "anker": "kraftstoff.held.belege",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 32
+   },
+   {
+    "anker": "kraftstoff.held.konto",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "kraftstoff.held.neu",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 26
+   },
+   {
+    "anker": "kraftstoff.held.pruefung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffHeld.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "kraftstoff.meine-anfragen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "kraftstoff.meine-woche",
+    "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+    "zeile": 86
+   },
+   {
+    "anker": "kraftstoff.motiv-",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 717
+   },
+   {
+    "anker": "kraftstoff.motiv-schicht",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 704
+   },
+   {
+    "anker": "kraftstoff.neue-anfrage",
+    "datei": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "kraftstoff.schicht",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 746
+   },
+   {
+    "anker": "kraftstoff.schicht-heute",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 727
+   },
+   {
+    "anker": "kraftstoff.schicht-heute-uebernehmen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 730
+   },
+   {
+    "anker": "kraftstoff.start-adresse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 829
+   },
+   {
+    "anker": "kraftstoff.treffpunkt-keine-adresse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 154
+   },
+   {
+    "anker": "kraftstoff.treffpunkt-link-fehler",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 145
+   },
+   {
+    "anker": "kraftstoff.treffpunkt-link-oeffnen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 148
+   },
+   {
+    "anker": "kraftstoff.treffpunkt-uebernehmen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kraftstoff.treffpunkt-wird-aufgeloest",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 142
+   },
+   {
+    "anker": "kraftstoff.verbrauch-quelle",
+    "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "kraftstoff.ziel-adresse",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 844
+   },
+   {
+    "anker": "kraftstoff.ziel-aus-eingabe",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 166
+   },
+   {
+    "anker": "kraftstoff.ziel-aus-treffpunkt",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 135
+   },
+   {
+    "anker": "kraftstoff.ziel-schicht-uebernehmen",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 169
+   },
+   {
     "anker": "lade.wache",
     "datei": "src/components/LadeWache.jsx",
     "zeile": 19
+   },
+   {
+    "anker": "ln-sakra.einheit",
+    "datei": "src/modules/ln/components/SakraLnBereich.jsx",
+    "zeile": 167
+   },
+   {
+    "anker": "ln-sakra.nicht-moeglich",
+    "datei": "src/modules/ln/components/SakraLnBereich.jsx",
+    "zeile": 252
+   },
+   {
+    "anker": "ln-sakra.nicht-moeglich.",
+    "datei": "src/modules/ln/components/SakraLnBereich.jsx",
+    "zeile": 255
+   },
+   {
+    "anker": "ln-sakra.periode",
+    "datei": "src/modules/ln/components/SakraLnBereich.jsx",
+    "zeile": 175
+   },
+   {
+    "anker": "ma-antr",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21508
+   },
+   {
+    "anker": "ma-antrag-kraftstoff",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21510
+   },
+   {
+    "anker": "ma-antrag-status",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21556
+   },
+   {
+    "anker": "ma-antrag-urlaub",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21517
    },
    {
     "anker": "ma-chat-oeffnen-fehler",
@@ -22075,6 +22265,11 @@
     "zeile": 47
    },
    {
+    "anker": "ma-team-b1.abteilungen",
+    "datei": "src/modules/maTeamB1/TeamChats.jsx",
+    "zeile": 134
+   },
+   {
     "anker": "ma-team-b1.antraege",
     "datei": "src/modules/maTeamB1/AntraegeKnopf.jsx",
     "zeile": 12
@@ -22082,7 +22277,7 @@
    {
     "anker": "ma-team-b1.archiv-zurueck",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 70
+    "zeile": 88
    },
    {
     "anker": "ma-team-b1.dispo",
@@ -22097,17 +22292,22 @@
    {
     "anker": "ma-team-b1.fil",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 82
+    "zeile": 85
    },
    {
     "anker": "ma-team-b1.fil-leer",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 106
+    "zeile": 109
    },
    {
     "anker": "ma-team-b1.fuer-dich",
     "datei": "src/modules/maTeamB1/TeamFuerDich.jsx",
     "zeile": 37
+   },
+   {
+    "anker": "ma-team-b1.held-fuss",
+    "datei": "src/modules/maTeamB1/TeamChats.jsx",
+    "zeile": 110
    },
    {
     "anker": "ma-team-b1.hinweise",
@@ -22117,17 +22317,17 @@
    {
     "anker": "ma-team-b1.mitteilung",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 64
+    "zeile": 82
    },
    {
     "anker": "ma-team-b1.nachricht.",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 94
+    "zeile": 97
    },
    {
     "anker": "ma-team-b1.neu-blatt",
     "datei": "src/modules/maTeamB1/NeuNachrichtBlatt.jsx",
-    "zeile": 14
+    "zeile": 16
    },
    {
     "anker": "ma-team-b1.tausch",
@@ -22142,7 +22342,12 @@
    {
     "anker": "ma-team-b1.unterweisung-bestaetigt",
     "datei": "src/modules/maTeamB1/TeamChats.jsx",
-    "zeile": 36
+    "zeile": 52
+   },
+   {
+    "anker": "ma-team-b1.willkommen",
+    "datei": "src/modules/maTeamB1/TeamChats.jsx",
+    "zeile": 33
    },
    {
     "anker": "ma-team-b1.zurueck",
@@ -22210,9 +22415,54 @@
     "zeile": 670
    },
    {
+    "anker": "mitarbeiter-checkin",
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "mitarbeiter-checkin-status",
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "zeile": 97
+   },
+   {
+    "anker": "mitarbeiter-gespraech",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21519
+   },
+   {
+    "anker": "mitarbeiter-kraftstoff-anfrage",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "zeile": 1080
+   },
+   {
+    "anker": "mitarbeiter-kraftstoff-beleg",
+    "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
+    "zeile": 471
+   },
+   {
     "anker": "mitarbeiter-schwarzes-brett",
     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
     "zeile": 112
+   },
+   {
+    "anker": "mitarbeiter-sonstige",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21525
+   },
+   {
+    "anker": "mitarbeiter-tausch",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 21526
+   },
+   {
+    "anker": "mitarbeiter-tausch-antwort",
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "zeile": 458
+   },
+   {
+    "anker": "mitarbeiter-vorschuss",
+    "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+    "zeile": 308
    },
    {
     "anker": "pdf-seiten",
@@ -22228,6 +22478,11 @@
     "anker": "pdf-seiten-laedt",
     "datei": "src/components/PdfSeiten.jsx",
     "zeile": 44
+   },
+   {
+    "anker": "profil.gruppen-nachweise",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 215
    },
    {
     "anker": "team.gesendet",
@@ -22365,9 +22620,24 @@
     "zeile": 44
    },
    {
+    "anker": "team.ma.kanaele",
+    "datei": "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+    "zeile": 77
+   },
+   {
     "anker": "team.ma.sakra",
     "datei": "src/modules/maTeamB2/TeamSakra.jsx",
     "zeile": 17
+   },
+   {
+    "anker": "team.ma.sakra-kanal",
+    "datei": "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "team.ma.sakra-kanal.fenster",
+    "datei": "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
+    "zeile": 90
    },
    {
     "anker": "team.ma.todo-karte",
@@ -24474,6 +24744,11 @@
     "zeile": 19
    },
    {
+    "anker": "ma-material-leer",
+    "datei": "src/modules/maB3/MaterialMa.jsx",
+    "zeile": 259
+   },
+   {
     "anker": "ma-material-scan",
     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
     "zeile": 203
@@ -24628,7 +24903,7 @@
    {
     "anker": "ma-plan-detail",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 269
+    "zeile": 295
    },
    {
     "anker": "ma-plan-erinnerungen",
@@ -24638,7 +24913,7 @@
    {
     "anker": "ma-plan-fahrgemeinschaft",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 439
+    "zeile": 492
    },
    {
     "anker": "ma-plan-fahrzeug",
@@ -24648,17 +24923,17 @@
    {
     "anker": "ma-plan-fg-absage",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 455
+    "zeile": 508
    },
    {
     "anker": "ma-plan-fg-komme",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 454
+    "zeile": 507
    },
    {
     "anker": "ma-plan-fg-problem",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 458
+    "zeile": 511
    },
    {
     "anker": "ma-plan-freie-tage",
@@ -24668,7 +24943,7 @@
    {
     "anker": "ma-plan-karte",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 338
+    "zeile": 391
    },
    {
     "anker": "ma-plan-karte-details",
@@ -24679,6 +24954,16 @@
     "anker": "ma-plan-keine-naechste",
     "datei": "src/legacy/App.jsx",
     "zeile": 20860
+   },
+   {
+    "anker": "ma-plan-leer",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 344
+   },
+   {
+    "anker": "ma-plan-leerwoche",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 196
    },
    {
     "anker": "ma-plan-ln-zeile",
@@ -24693,12 +24978,12 @@
    {
     "anker": "ma-plan-sakra-chat",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 544
+    "zeile": 597
    },
    {
     "anker": "ma-plan-schicht",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 502
+    "zeile": 555
    },
    {
     "anker": "ma-plan-treffpunkt",
@@ -24708,7 +24993,7 @@
    {
     "anker": "ma-plan-verfuegbarkeit",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 297
+    "zeile": 317
    },
    {
     "anker": "ma-plan.push",
@@ -33220,9 +33505,64 @@
   ],
   "showroom": [
    {
+    "anker": "chat.reaktion.chip",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "chat.reaktion.leiste",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "chat.reaktion.plus",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "datei-vorschau-ersatz",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 144
+   },
+   {
+    "anker": "datei-vorschau-laden",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 125
+   },
+   {
+    "anker": "datei-vorschau-neuer-tab",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 121
+   },
+   {
+    "anker": "datei-vorschau-teilen",
+    "datei": "src/components/DateiVorschau.jsx",
+    "zeile": 116
+   },
+   {
+    "anker": "einsatzleiter-msgs-envoyer",
+    "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+    "zeile": 458
+   },
+   {
     "anker": "josan-knopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
     "zeile": 351
+   },
+   {
+    "anker": "pdf-seiten",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "pdf-seiten-fehler",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "pdf-seiten-laedt",
+    "datei": "src/components/PdfSeiten.jsx",
+    "zeile": 44
    },
    {
     "anker": "team.akte",
@@ -33678,6 +34018,11 @@
     "anker": "team.post.aktionen.",
     "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
     "zeile": 89
+   },
+   {
+    "anker": "team.postfach.faden",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 867
    },
    {
     "anker": "team.push",
@@ -41658,7 +42003,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 124,
+    "ancresDeLaVue": 178,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -41746,7 +42091,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 124,
+    "ancresDeLaVue": 178,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -41769,24 +42114,24 @@
       "zeile": 36
      },
      {
-      "anker": "ma-chat-oeffnen-fehler",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 240
+      "anker": "kraftstoff.motiv-schicht",
+      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+      "zeile": 704
      },
      {
-      "anker": "ma-chat.anhaengen",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 812
+      "anker": "kraftstoff.schicht",
+      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+      "zeile": 746
      },
      {
-      "anker": "ma-chat.anhaengen.dokument",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 816
+      "anker": "kraftstoff.schicht-heute",
+      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+      "zeile": 727
      },
      {
-      "anker": "ma-chat.anhaengen.galerie",
-      "datei": "src/modules/chat/components/MaChatSchichten.jsx",
-      "zeile": 817
+      "anker": "kraftstoff.schicht-heute-uebernehmen",
+      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+      "zeile": 730
      }
     ]
    }
@@ -41838,12 +42183,12 @@
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
      "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle"
     ],
-    "ancresDeLaVue": 138,
+    "ancresDeLaVue": 140,
     "candidates": [
      {
       "anker": "ma-plan-schicht",
       "datei": "src/modules/maDesign2/plan/Plan.jsx",
-      "zeile": 502
+      "zeile": 555
      },
      {
       "anker": "ma-schicht-adresse",

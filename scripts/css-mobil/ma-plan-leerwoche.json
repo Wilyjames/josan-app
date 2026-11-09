@@ -1,0 +1,81 @@
+{
+ "mutant": false,
+ "faelle": {
+  "360-hell": {
+   "tage": 7,
+   "frei": 7,
+   "heute": 1,
+   "titel": "KW 46 · keine Einsätze",
+   "knopf": [
+    214,
+    46
+   ],
+   "vide": 60,
+   "boden": 720,
+   "rogne": false,
+   "ueberlauf": false,
+   "fehler": []
+  },
+  "360-dunkel": {
+   "tage": 7,
+   "frei": 7,
+   "heute": 1,
+   "titel": "KW 46 · keine Einsätze",
+   "knopf": [
+    214,
+    46
+   ],
+   "vide": 60,
+   "boden": 720,
+   "rogne": false,
+   "ueberlauf": false,
+   "fehler": []
+  },
+  "390-hell": {
+   "tage": 7,
+   "frei": 7,
+   "heute": 1,
+   "titel": "KW 46 · keine Einsätze",
+   "knopf": [
+    214,
+    46
+   ],
+   "vide": 124,
+   "boden": 784,
+   "rogne": false,
+   "ueberlauf": false,
+   "fehler": []
+  },
+  "390-dunkel": {
+   "tage": 7,
+   "frei": 7,
+   "heute": 1,
+   "titel": "KW 46 · keine Einsätze",
+   "knopf": [
+    214,
+    46
+   ],
+   "vide": 124,
+   "boden": 784,
+   "rogne": false,
+   "ueberlauf": false,
+   "fehler": []
+  },
+  "1285-hell": {
+   "tage": 7,
+   "frei": 7,
+   "heute": 1,
+   "titel": "KW 46 · keine Einsätze",
+   "knopf": [
+    373,
+    46
+   ],
+   "vide": 393,
+   "boden": 900,
+   "rogne": false,
+   "ueberlauf": false,
+   "fehler": []
+  }
+ },
+ "rot": 0
+}
