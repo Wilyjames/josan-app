@@ -65,6 +65,9 @@ const DISPO_WELTEN = { komm: "&welt=komm", demo: "" };
 const MA_W = opt("--ma-welt", "palette"), DISPO_W = opt("--dispo-welt", "komm");
 if (!(MA_W in MA_WELTEN) || !(DISPO_W in DISPO_WELTEN)) { console.error(`monde inconnu (--ma-welt ${Object.keys(MA_WELTEN).join("|")} · --dispo-welt ${Object.keys(DISPO_WELTEN).join("|")})`); process.exit(2); }
 const MA_Q = MA_WELTEN[MA_W], DISPO_Q = DISPO_WELTEN[DISPO_W];
+// 09.11 : le thème de l'appareil (josan:anzeige, ui-schrift.js) — « hell » ou « dunkel » ; absent = le standard de la maison.
+const THEME = opt("--theme", "");
+if (THEME && !["hell", "dunkel"].includes(THEME)) { console.error("--theme hell|dunkel"); process.exit(2); }
 const JOUR = "2026-11-12T10:00:00+01:00";            // le jour des mondes palette / komm
 const HOTES_OK = new Set(["127.0.0.1", "localhost"]);
 
@@ -117,6 +120,8 @@ async function neuerKontext([w, h]) {
     if (u.protocol === "data:" || u.protocol === "blob:" || HOTES_OK.has(u.hostname)) return route.continue();
     etat.reseau.push(`${u.protocol}//${u.hostname}${u.pathname.slice(0, 60)}`); return route.abort("blockedbyclient");   // jamais la query (elle peut porter une clé)
   });
+  // le thème posé AVANT chaque chargement (le kit vide le stockage entre les profils : l'init le repose)
+  if (THEME) await ctx.addInitScript((t) => { try { const k = "josan:anzeige"; const o = JSON.parse(localStorage.getItem(k) || "{}"); if (o.theme !== t) localStorage.setItem(k, JSON.stringify({ ...o, theme: t })); } catch { /* sans stockage */ } }, THEME);
   const pa = await ctx.newPage();
   pa.on("websocket", (ws) => { const u = new URL(ws.url()); if (!HOTES_OK.has(u.hostname)) etat.reseau.push(`ws ${u.hostname}`); });
   pa.on("console", (m) => { if (m.type() === "error") etat.console.push(m.text().replace(/\s+/g, " ").slice(0, 160)); });
@@ -357,7 +362,7 @@ try {
 const ecrans = [...new Set(lignes.map((l) => l.ecran))];
 const tailles = [...new Set(lignes.map((l) => l.taille))];
 const court = (v) => (v === "VERT" ? "✅" : v === "REFUS✓" ? "⛔✓" : "🔴");
-let md = `# Recette écrans MA × KOMM — ${STAMP}\n\nBase : ${BASE} · mondes MA=${MA_W} / Dispo=${DISPO_W} · jour figé ${JOUR} · ✅ vert · ⛔✓ refus vérifié · 🔴 rouge (raisons plus bas)\n`;
+let md = `# Recette écrans MA × KOMM — ${STAMP}\n\nBase : ${BASE} · mondes MA=${MA_W} / Dispo=${DISPO_W} · thème ${THEME || "standard"} · jour figé ${JOUR} · ✅ vert · ⛔✓ refus vérifié · 🔴 rouge (raisons plus bas)\n`;
 for (const t of tailles) {
   md += `\n## ${t}\n\n| profil | ${ecrans.join(" | ")} |\n|---|${ecrans.map(() => "---").join("|")}|\n`;
   for (const p of PROFILE) md += `| ${p} | ${ecrans.map((e) => { const l = lignes.find((x) => x.profil === p && x.ecran === e && x.taille === t); return l ? court(l.verdict) : "·"; }).join(" | ")} |\n`;

@@ -37,6 +37,24 @@ Codes de sortie :
 | 1 | au moins une case rouge |
 | 2 | erreur d'usage, ou une garde a arrêté le kit |
 
+## Recette finale (09.11, préparée pour A)
+
+MA (6 écrans + Profil) et Team Dispo, mondes réel et vide, 412 et 1440, clair et sombre, puis le circuit Antrag par le code :
+
+```bash
+T=412x915,1440x900; R=/tmp/recette-finale/$(git rev-parse --short HEAD)
+for th in hell dunkel; do
+  for w in reel vide; do node scripts/recette/ecrans-ma-komm.mjs --profils ma --ma-welt $w --theme $th --tailles $T --sortie $R/ma-$w-$th; done
+  node scripts/recette/ecrans-ma-komm.mjs --profils master,chefin,verwaltung,material,kraftstoff,lnb --dispo-welt komm --theme $th --tailles $T --sortie $R/dispo-komm-$th
+  node scripts/recette/ecrans-ma-komm.mjs --profils master,verwaltung --dispo-welt demo --theme $th --tailles $T --sortie $R/dispo-demo-$th
+done
+npx vitest run src/__tests__/recette/circuit-antrag-ma-dispo.test.jsx   # MA dépose → Dispo voit (bon service) → décide → MA voit (Gesendet)
+```
+
+- `--theme hell|dunkel` : le thème de l'appareil (`josan:anzeige`), reposé avant chaque chargement.
+- Le monde Dispo « vide » n'existe pas : `demo` est le second monde.
+- Le circuit par le code joue les vraies portes (`abwesenheitTor.erfassen` / `entscheiden`, `AntraegePanel`, `gesendetGruppen`) sur un seul magasin, car MA et Dispo, deux pages, ne partagent rien en local. Ses `it.fails` nomment les défauts connus ; un défaut corrigé fait passer son `it.fails` au rouge, et on le retire alors.
+
 ## Ce qui est joué
 
 **Les 16 profils** :
