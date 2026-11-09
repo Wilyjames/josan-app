@@ -11,9 +11,11 @@ import "./team-b1.css";
 import { ABTEILUNG_IKONEN, ABTEILUNG_IKONE_LEER } from "../../lib/abteilungIkonen.js";
 import I from "./Ikon.jsx";
 import AntraegeKnopf from "./AntraegeKnopf.jsx";
+import TeamVollbildKnopf from "./TeamVollbild.jsx";   // MA-13 : « ⤢ Vollbild » au bureau
 import { verzeichnisZeilen, sucheTrifft } from "./chatsZeilen.js";
 import { heldFuss } from "./heldImmer.js";
 import { P, IKONE, HAKEN } from "./teamIkonen.js";
+import { fadenFarben } from "./fadenFarbe.js";   // MA-13 (Wilfrid : « multicolore j'ai dit ») : deux teintes par fil, stables
 
 // teintes d'avatar : jetons --mx-team-* posés par la coque (A1) ; gruppe et brett restent sur les jetons MA
 const SUCHE = "M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5Zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Z";
@@ -56,9 +58,10 @@ function Willkommen({ held, onOeffne }) {
 
 function Zeile({ r, onOeffne }) {
   const soft = r.art === "abt" || r.art === "dispo";
+  const { c, c2 } = fadenFarben(r, AB);
   return (
-    <button type="button" className={r.ungelesen > 0 ? "mx-trow mx-team-unread" : "mx-trow"} data-a="w-open" data-v={r.id} onClick={() => onOeffne(r)}>
-      <span className="mx-cav" data-ikone={soft ? r.motiv : undefined} style={{ "--c": soft ? r.farbe : AB[r.art] || AB.gruppe }}>
+    <button type="button" className={r.ungelesen > 0 ? "mx-trow mx-team-unread" : "mx-trow"} data-a="w-open" data-v={r.id} onClick={() => onOeffne(r)} style={{ "--c": c, "--c2": c2 }}>
+      <span className="mx-cav" data-ikone={soft ? r.motiv : undefined} style={{ "--c": c, "--c2": c2 }}>
         <I d={soft && r.ikone ? r.ikone : IKONE[r.art] || IKONE.gruppe} />
       </span>
       <span className="mx-tx">
@@ -75,7 +78,7 @@ function Zeile({ r, onOeffne }) {
 
 export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {}, held = null, pushAus = false, nurLesen = false, tab = "list",
   onOeffne = () => {}, onTab = () => {}, onCheckin = () => {}, onNeu = () => {}, onAntraege = () => {}, onEinschalten = () => {}, onSpaeter = () => {},
-  breit = false, rechts = null, antraegeOffen = 0 }) {
+  breit = false, rechts = null, antraegeOffen = 0, vb = null }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
   // FIX-TEAM 09.11 · AUDIT DE PARITÉ G2 (A 00:35Z) : la recherche de l'ancien MaChat (TeamSuche + teamHeld.trifft) —
   // Baustelle, Kolleg:in ou Abteilung ; elle filtre les fils ET l'annuaire, l'état vide le dit.
@@ -86,13 +89,20 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
   const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
   const liste = (
     <div className="mx-tph mx-team">
-      <AntraegeKnopf onAntraege={onAntraege} nurLesen={nurLesen} />
+      {/* MA-13 : la barre de la colonne — « Anträge & Belege » (rendu ici en plein écran, l'en-tête de page étant masqué)
+          et le geste du plein écran, toujours à la même place dedans et dehors. Vide (téléphone) : elle disparaît. */}
+      <div className="mx-team-kopfblock">
+      <div className="mx-team-leiste">
+        <AntraegeKnopf onAntraege={onAntraege} nurLesen={nurLesen} inline={!!(vb && vb.an)} />
+        {vb && <TeamVollbildKnopf {...vb} stelle="liste" />}
+      </div>
       <div className="mx-tseg" role="group" aria-label="Team">
         {seg.map(([v, l, n]) => (
           <button type="button" key={v} data-a="w-tab" data-v={v} aria-pressed={tab === v ? "true" : "false"} onClick={() => onTab(v)}>
             <span className="mx-team-tabik"><I d={IK[v]} /></span>{l}{n > 0 && <i>{n}</i>}
           </button>
         ))}
+      </div>
       </div>
       <div className="mx-tl-body">
         {tab === "bell" ? (mitteilungen.length
@@ -160,7 +170,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
           <div className="mx-sec-h"><h3>{"Abteilungen"}</h3></div>
           <div className="mx-card mx-rows">
             {verzeichnis.map((r) => (
-              <button type="button" key={r.id} className="mx-row" data-a="w-open" data-v={r.id} data-verz="1" onClick={() => onOeffne(r)}>
+              <button type="button" key={r.id} className="mx-row" data-a="w-open" data-v={r.id} data-verz="1" onClick={() => onOeffne(r)} style={{ "--c": r.farbe }}>
                 <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone || IKONE.gruppe} /></span>
                 <span className="mx-tx"><b>{r.titel}</b><small>{r.art === "dispo" ? "Einsatzplan, Schichten, Verfügbarkeit" : "Direkt an die Abteilung"}</small></span>
                 {r.ungelesen > 0 && <i className="mx-ub">{r.ungelesen}</i>}

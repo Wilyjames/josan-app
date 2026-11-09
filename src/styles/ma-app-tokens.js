@@ -76,6 +76,20 @@ export const MA_APP_TOKENS_CSS = `
      a/b sur le même élément). Aucun autre dégradé dans la coque (banc coque-ohne-verlauf). */
   --mx-grad-team-held:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));
   --mx-grad-team-aktion:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));
+  /* MA-13 · 09.11.2026 — LES DÉGRADÉS MULTICOLORES DE TEAM MA (Wilfrid, mot pour mot : « quand on ouvre la
+     messagerie ça doit être multicolore… on doit être inondé de couleur… mets bcp de dégradé », puis
+     « le dégradé doit être plus ou moins transparent », « ça doit être presque transparent », puis
+     « c'est trop rigide tes gradients, je t'ai dit que ça doit être des gradients multicolores dégradés »).
+     Chacun est UNE fonction de dégradé à PLUSIEURS teintes qui se fondent — pas une couleur qui s'éteint.
+     Ils lisent --c et --c2, les deux teintes du fil (maTeamB1/fadenFarbe.js : roue froide, sarcelle,
+     turquoise, bleu, indigo, émeraude, violet ; ni rouge ni orange, « c'est à côté du vert très brutal »),
+     substituées sur l'élément qui les porte : un seul jeton habille donc tous les fils, chacun dans SA
+     couleur. Déclarés ici, UNE fois chacun, et lus par leurs seuls usages nommés (banc coque-ohne-verlauf) :
+     la coque src/styles/ma-app.js, elle, n'écrit toujours aucun dégradé. */
+  --mx-mix-team-faden:color-mix(in srgb,var(--mx-gold) 4%,var(--grund));
+  --mx-mix-team-kopf:color-mix(in srgb,var(--c,var(--mx-gold)) 5%,var(--flaeche));
+  --mx-mix-team-zeile:transparent;
+  --mx-mix-team-voll:var(--grund);
   --mx-team-pille-aktiv:#D7FED1;
   /* Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page et panneau blancs, pilule inactive grise, « Einschalten » bleu vif,
      pastille rouge vive, heure non lue. Lus par la coque sous .mx-team, en clair seulement. */

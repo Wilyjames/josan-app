@@ -100,10 +100,14 @@ describe("chaque classe écrite en clair existe dans la feuille de style", () =>
     expect(re.test(STYLE.replace(/\.mxb3-datei/g, ".mxb3-xxx")), "règle retirée → rouge").toBe(false);
   });
 
+  // MA-13 : le témoin porte sur .mx-team-huelle et non plus sur .mx-team-fab. La raison n'est pas un
+  // assouplissement : le plein écran de Team (html[data-ma-team-voll], feuille fabriquée ma-app.js) replace
+  // le FAB, donc .mx-team-fab vit maintenant dans DEUX feuilles et ne peut plus témoigner que l'on lit
+  // celle-ci. .mx-team-huelle n'est écrite que dans team-b1.css. Les trois mêmes serments, aussi stricts.
   it("TÉMOIN · le banc lit team-b1.css : sans cette feuille, une classe .mx-team-* est signalée ; retirer sa règle la fait rougir", () => {
-    const re = /\.mx-team-fab(?![a-z0-9-])/;
-    expect(re.test(STYLE), "la règle .mx-team-fab est dans la feuille lue").toBe(true);
+    const re = /\.mx-team-huelle(?![a-z0-9-])/;
+    expect(re.test(STYLE), "la règle .mx-team-huelle est dans la feuille lue").toBe(true);
     expect(re.test(STYLE.replace(TEAM_CSS, "")), "sans les feuilles Team, la classe est introuvable (banc rouge)").toBe(false);
-    expect(re.test(STYLE.replace(/\.mx-team-fab/g, ".mx-team-xxx")), "règle retirée → rouge").toBe(false);
+    expect(re.test(STYLE.replace(/\.mx-team-huelle/g, ".mx-team-xxx")), "règle retirée → rouge").toBe(false);
   });
 });

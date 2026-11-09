@@ -15,6 +15,8 @@ import MitgliedPastille from "./MitgliedPastille.jsx";
 import { teamServer } from "../teamRechte.js";
 import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../alleKanal.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
+// MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA (*gras*, liens courts, pli des longs)
+import NachrichtText from "../../maTeamB1/NachrichtText.jsx";
 
 // 09.11.2026 (Wilfrid : « le chat doit être premium comme les autres ») : `palette` = le MÊME fil que le chat de chantier
 // de Team (.mx-chat/.mx-ch-h/.mx-msgs/.mx-bm/.mx-comp, maTeamB1/TeamFil.jsx) ; mêmes ancres, mêmes gestes, mêmes gardes.
@@ -86,7 +88,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
             <div key={n.id} className={"mx-bm" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id}>
               {!n.mein && erste && <span className="mx-who">{n.wer}{n.seite === "dispo" ? " · " + tt("Dispo") : ""}</span>}
               <div className="mx-bb">
-                <span className="mx-txt">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : n.text}</span>
+                <span className="mx-txt">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <NachrichtText text={n.text} tt={tt} />}</span>
                 <span className="mx-tm2">{wann(n.am || n.ts)}
                   {n.mein && !n.zurueckgezogen && z.darfSchreiben &&
                     <button type="button" className="mx-mini" data-anker="alle-zurueckziehen" onClick={() => zurueckziehen(n.id)}>{tt("zurückziehen")}</button>}
@@ -112,7 +114,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
         {z.nachrichten.map((n) => (
           <div key={n.id} className={"bub" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id}>
             {!n.mein && <div className="bub-n"><MitgliedPastille name={n.wer} size={20} />{n.wer}</div>}
-            <div className="bub-t">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : n.text}</div>
+            <div className="bub-t">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <NachrichtText text={n.text} tt={tt} />}</div>
             <div className="bub-m">{n.wer}{n.seite === "dispo" ? " · " + tt("Dispo") : ""}
               {n.mein && !n.zurueckgezogen && z.darfSchreiben &&
                 <button className="linkbtn del" data-anker="alle-zurueckziehen" onClick={() => zurueckziehen(n.id)}>{tt("zurückziehen")}</button>}

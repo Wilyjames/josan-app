@@ -21,6 +21,8 @@ import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import I from "./Ikon.jsx";
+import NachrichtText from "./NachrichtText.jsx";   // MA-13 : *gras*, liens courts, longs messages repliés
+import TeamVollbildKnopf from "./TeamVollbild.jsx";
 import { IKONE } from "./teamIkonen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
@@ -30,7 +32,7 @@ const KLAMMER = "M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2
 const MEHR = "M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z";
 const zeit = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); };
 
-export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen = false, onZurueck = () => {}, onVoll = null, onDirekt = null, repo = chatRepository }) {
+export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen = false, onZurueck = () => {}, onVoll = null, onDirekt = null, repo = chatRepository, vb = null }) {
   const { schicht, art, archiviert, abteilung, partner } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // CH-08
@@ -86,11 +88,12 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
   const g = art === "abteilung" ? abteilungIkone((abteilung && abteilung.id) || "")
     : { farbe: art === "direkt" ? "var(--mx-team-alle)" : "var(--mx-team-bau)", pfad: art === "direkt" ? IKONE.gruppe : IKONE.bau, motiv: art === "direkt" ? "Privat" : "Baustelle" };
   return (
-    <div className="mx-chat mx-team-fil" data-anker="ma-team-b1.fil" data-konv={aktiv.konvId}>
+    <div className="mx-chat mx-team-fil" data-anker="ma-team-b1.fil" data-konv={aktiv.konvId} style={{ "--c": g.farbe }}>
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
         <span className="mx-cav" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span>
         <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt("Direkt an die Abteilung") : art === "direkt" ? [tt("Privat"), schicht && schicht.baustelle].filter(Boolean).join(" · ") : tt("Baustellen-Chat")}</small></span>
+        {vb && <TeamVollbildKnopf {...vb} tt={tt} stelle="fil" />}
         {onVoll && <button type="button" className="mx-ib0" data-a="w-voll" aria-label={tt("Alle Funktionen")} title={tt("Alle Funktionen")} onClick={onVoll}><I d={MEHR} /></button>}
       </div>
       {/* FIX-TEAM 09.11 · AUDIT B1 (A 00:35Z) : les pastilles d'équipe de l'ancien fil (MaChatSchichten « Privat schreiben ») —
@@ -112,7 +115,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
               <div className="mx-bb">
                 {m.dateiId ? <span className="mx-fatt"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={setVorschau} /></span>
                   : (m.dateiName && <span className="mx-fatt"><I d={KLAMMER} />{m.dateiName}</span>)}
-                <span className="mx-txt">{m.zurueckgezogen ? tt("Gelöscht") : m.text}</span>
+                <span className="mx-txt">{m.zurueckgezogen ? tt("Gelöscht") : <NachrichtText text={m.text} tt={tt} />}</span>
                 <span className="mx-tm2">{zeit(m.ts || m.zeit)}</span>
               </div>
               <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={zu} />
