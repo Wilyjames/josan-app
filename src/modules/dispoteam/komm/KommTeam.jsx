@@ -853,11 +853,11 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
           <nav className="rail" id="rail" aria-label={tt("Bereiche")}>
             {rb("chats", "Chats", chatsU ? <span className="c">{chatsU}</span> : null)}
             {rb("bell", "Benachrichtigungen")}
-            {rb("post", "Postfach")}{rb("anfr", "Anfragen")}
+            {rb("post", "Postfach")}
             <span className="rsep" />
             {rb("aufg", "Aufgaben")}
             {rb("antr", "Anträge")}
-            {rb("outbox", "Anforderungen", null, "Anforderung")}
+            {rb("outbox", "Anforderungen", null, "Anforderung")}{rb("anfr", "Anfragen")}   {/* KOMM-11 : après les rubriques de la maquette, qui gardent leur place */}
             <span className="sp" />
             <button className="rb sm" aria-label={tt("Einstellungen")} title={tt("Einstellungen")} aria-current={panel === "set" ? "true" : "false"} onClick={() => panelWahl("set")} data-anker="team.rail.set"><span className="rpill"><Ro n="gear" /></span></button>
             <button className="rb sm me" aria-label={tt("Profil")} title={tt("Profil")} aria-current={panel === "me" ? "true" : "false"} onClick={() => panelWahl("me")} data-anker="team.rail.me"><span className="av xs" style={{ "--ab": AVC[0] }}>DU</span></button>
