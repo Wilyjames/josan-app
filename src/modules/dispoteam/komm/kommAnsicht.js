@@ -212,7 +212,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   for (const b of Array.isArray(baustellen) ? baustellen : []) {
     const f = b && b.faden; if (!f || !f.id) continue;
     const l = b.letzte || null;
-    dms.push({ id: "bs:" + f.id, seite: "ma", konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : avatarFarbe(f.baustelle || f.id), ikone: "site",   // KOMM-12 (Wilfrid : « pourquoi les couleurs ne sont pas là ? ») : chaque chantier SA couleur
+    dms.push({ id: "bs:" + f.id, seite: "bs", konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : avatarFarbe(f.baustelle || f.id), ikone: "site",   // KOMM-12 (Wilfrid : « pourquoi les couleurs ne sont pas là ? ») : chaque chantier SA couleur
       ts: l ? l.ts : "", tm: l ? zeileZeit(l.ts, jetzt) : "", wer: l && l.wer ? l.wer + ": " : "", mein: false,
       pv: l ? (l.zurueckgezogen ? "Nachricht zurückgezogen" : String(l.text || (l.dateiName ? "📎 " + l.dateiName : ""))) : (f.zeitraumLabel || ""),
       u: Number(b.u) || 0, urg: false, pin: false, archiviert: !!f.archiviert });
@@ -233,7 +233,8 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     tm: ls ? zeileZeit(ls.ts, jetzt) : "", wer: ls && ls.fromName ? String(ls.fromName).split(" ")[0] + ": " : "", pv: ls ? String(ls.text || "") : "Nur lesen · alte Beiträge des Showrooms",
     mein: false, u: 0, urg: false, leer: !sr.length, archiviert: true });
   // les deux côtés, dans l'ordre : Dispo puis Mitarbeiter (sort stable : épinglés, puis le plus récent d'abord, gardés)
-  const getrennt = [...zeilen.filter((z) => z.seite !== "ma"), ...zeilen.filter((z) => z.seite === "ma")];
+  // HOTFIX 09.11 (Wilfrid, 21:53) : TROIS côtés — Disposition, Mitarbeiter, Baustellen (les chats de chantier ont le leur)
+  const getrennt = [...zeilen.filter((z) => z.seite !== "ma" && z.seite !== "bs"), ...zeilen.filter((z) => z.seite === "ma"), ...zeilen.filter((z) => z.seite === "bs")];
   const q = String(suche || "").trim().toLowerCase();
   // « Archiviert » (chatsPanel de la maquette) : `archiv` true = seulement les archivés, false = seulement les autres, null = tous.
   return getrennt.filter((z) => {
@@ -247,7 +248,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
 }
 
 /** HOTFIX 09.11 : le titre de chaque côté de la liste des chats. */
-export const SEITEN = Object.freeze({ dispo: "Disposition", ma: "Mitarbeiter" });
+export const SEITEN = Object.freeze({ dispo: "Disposition", ma: "Mitarbeiter", bs: "Baustellen" });
 
 /** Les bulles d'un fil, avec la pastille du jour (daypill) et `first` (premier d'une suite). */
 export function blasen(msgs, { istMein = () => false, jetzt = Date.now() } = {}) {

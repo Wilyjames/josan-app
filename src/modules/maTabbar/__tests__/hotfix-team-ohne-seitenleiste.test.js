@@ -12,16 +12,21 @@ const block = css.slice(css.indexOf("HOTFIX 09.11"));
 
 describe("HOTFIX 09.11 · Team au bureau sans le menu de gauche", () => {
   it("dans Team (≥ 1024 px) : le menu glisse hors de l'écran, la colonne ne garde que le liseré", () => {
-    expect(block).toContain("@media (min-width:1024px){\n  .maapp:has(.mx-team-dk) > .mx-side{transform:translateX(calc(-100% + var(--sp-1)));");
+    expect(block).toContain("@media (min-width:1024px){\n  .maapp:has(.mx-team-dk) > .mx-side{transform:translateX(calc(-100% + var(--sp-1)))}");
+    // 09.11 (Wilfrid : « ausblenden n'est pas normal » — capture du menu à moitié sorti) : AUCUNE animation, jamais d'état intermédiaire
+    expect(block).not.toMatch(/transition/);
     expect(block).toContain(".maapp:has(> .mx-side):has(.mx-team-dk){padding-left:var(--sp-1)}");
   });
   it("il revient au survol et au clavier seulement — jamais retenu par le clic (mutant :focus-within)", () => {
-    expect(block).toContain(".maapp:has(.mx-team-dk) > .mx-side:is(:hover,:has(:focus-visible)){transform:none;");
+    expect(block).toContain(".maapp:has(.mx-team-dk) > .mx-side:not([data-ruhig]):is(:hover,:has(:focus-visible)){transform:none;");
+    // après un clic dans le menu (« Team »), il reste retiré sous la souris jusqu'à ce qu'elle le quitte
+    const nav = readFileSync("src/modules/maTabbar/MaNav.jsx", "utf8");
+    expect(nav).toContain('onClick={() => { setRuhig(true); if (setTab) setTab(id); }}');
+    expect(nav).toContain('data-ruhig={ruhig ? "" : undefined} onMouseLeave={() => setRuhig(false)}');
     expect(block).not.toContain(":focus-within");
   });
-  it("hors de Team : la règle d'avant (232 px réservés) est intacte ; mouvement réduit respecté", () => {
+  it("hors de Team : la règle d'avant (232 px réservés) est intacte ; sans animation", () => {
     expect(css).toContain(".maapp:has(> .mx-side){padding-left:calc(232px + env(safe-area-inset-left, 0px))}");
-    expect(block).toContain("(prefers-reduced-motion:reduce){.maapp:has(.mx-team-dk) > .mx-side{transition:none}}");
     expect(block).not.toMatch(/!important/);
   });
 });

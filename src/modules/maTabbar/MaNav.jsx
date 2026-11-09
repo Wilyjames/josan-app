@@ -10,6 +10,7 @@
 //  le module ne sait rien des données, il ne fait que les placer.
 //  Classes : seulement celles de la palette (mx-*), sous .maapp (feuille de A1).
 // ============================================================
+import { useState } from "react";
 import { tt } from "../../i18n.js";
 import { MaTabIcon } from "./MaTabIcon.jsx";
 import { MA_NAV_TABS, pastilleKlasse, profilKuerzel, useMaNavBreit } from "./maNavLogik.js";
@@ -20,15 +21,18 @@ import LinienLogo from "../../components/LinienLogo.jsx";   // 08.11 2c (Wilfrid
 export default function MaNav({ tab, setTab, pastille = () => null, name = "", rolle = "", onProfil = null, breit: breitVorgabe = null }) {
   const breitMedia = useMaNavBreit();
   const breit = breitVorgabe == null ? breitMedia : !!breitVorgabe;
+  // 09.11 HOTFIX (Wilfrid) : dans Team, le menu se retire ; après un clic dans le menu, il RESTE retiré même sous la souris,
+  // jusqu'à ce que la souris le quitte (sinon il restait ouvert par-dessus la liste juste après « Team »).
+  const [ruhig, setRuhig] = useState(false);
   const knopf = (id, l, seitlich) => (
     <button key={id} type="button" aria-current={tab === id ? "page" : undefined}
-      data-anker={"ma-tab-" + id} onClick={() => setTab && setTab(id)}>
+      data-anker={"ma-tab-" + id} onClick={() => { setRuhig(true); if (setTab) setTab(id); }}>
       <MaTabIcon id={id} />{seitlich ? tt(l) : <span>{tt(l)}</span>}<PastilleKlasseKontext.Provider value={pastilleKlasse(id)}>{pastille(id, pastilleKlasse(id))}</PastilleKlasseKontext.Provider>
     </button>
   );
   if (breit) {
     return (
-      <aside className="mx-side" data-anker="ma-tabbar">
+      <aside className="mx-side" data-anker="ma-tabbar" data-ruhig={ruhig ? "" : undefined} onMouseLeave={() => setRuhig(false)}>
         <div className="mx-brand"><LinienLogo farbe="weissgold" breite={96} mitSchrift style={{ gap: 4 }} /></div>
         <nav>{MA_NAV_TABS.map(([id, l]) => knopf(id, l, true))}</nav>
         <button type="button" className="mx-me" data-anker="ma-tab-profil" aria-current={tab === "profil" ? "page" : undefined}

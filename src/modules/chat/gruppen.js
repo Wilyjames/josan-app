@@ -68,8 +68,9 @@ const server = {
     ? rpc("team_gruppe_zitat_senden", { p_gruppe: g, p_id: id, p_text: text, p_zitat: zitat, p_bestaetigung: !!bestaetigung })
     : rpc("team_gruppe_senden", { p_gruppe: g, p_id: id, p_text: text, p_bestaetigung: !!bestaetigung })),
   /** { id : citation } du groupe ; null si la RPC manque ou refuse (l'écran montre alors les messages sans citation). */
-  zitate: (g) => rpc("team_gruppe_zitate", { p_gruppe: g }).catch(() => null),
+  zitate: async (g) => { try { return await rpc("team_gruppe_zitate", { p_gruppe: g }); } catch { return null; } },
   zurueckziehen: (id) => rpc("team_gruppe_zurueckziehen", { p_id: id }),
+  verlassen: (g) => rpc("team_gruppe_verlassen", { p_gruppe: g }),   // KOMM-12 ③ (Wilfrid) : quitter un groupe — le serveur garde l'historique (ausgetreten_am)
   bestaetigen: (id) => rpc("team_gruppe_bestaetigen", { p_nachricht: id }),
   nachweise: () => rpc("team_gruppen_meine_nachweise", {}),
 };
@@ -146,6 +147,12 @@ const demo = {
     const id = "demo-g" + (st().gruppen.length + 1) + "-" + Date.now().toString(36);
     st().gruppen.push({ id, name, typ, bild: null, mitglieder: [{ id: ICH, verwalter: true }, ...[...new Set(mitglieder)].filter((m) => m !== ICH).map((m) => ({ id: m, verwalter: false }))] });
     return id;
+  },
+  async verlassen(id) {
+    const g = gruppe(id); if (!mitglied(g, ICH)) throw verweigert();
+    const rest = g.mitglieder.filter((x) => x.id !== ICH);
+    if (rest.length && !rest.some((x) => x.verwalter)) { const e = new Error("Eine Gruppe braucht mindestens einen Verwalter"); e.code = "22023"; throw e; }
+    g.mitglieder = rest;
   },
   async umbenennen(id, name) { const g = gruppe(id); if (!verwalter(g)) throw verweigert(); g.name = name; },
   async bildSetzen(id, bild) { const g = gruppe(id); if (!verwalter(g)) throw verweigert(); g.bild = bild; },

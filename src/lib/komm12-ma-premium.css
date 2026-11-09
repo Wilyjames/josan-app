@@ -124,3 +124,49 @@
 .maapp.maapp :is(.mx-team-dispo,.mx-team-alle,.mx-team-gruppe) .mx-antw-band>.mx-tx{flex:1;min-width:0;display:flex;flex-direction:column}
 .maapp.maapp :is(.mx-team-dispo,.mx-team-alle,.mx-team-gruppe) .mx-antw-band small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx-muted)}
 .maapp.maapp :is(.mx-team-dispo,.mx-team-alle,.mx-team-gruppe) .mx-bm[data-glanz] .mx-bb{box-shadow:0 0 0 3px color-mix(in srgb,var(--mx-gold) 60%,transparent);transition:box-shadow .2s}
+
+/* ============================================================
+   §11 · 09.11.2026 — L'INTÉRIEUR DES FILS COMME UNE MESSAGERIE (Wilfrid, via A : « exactement comme WhatsApp »), côté MA.
+   Mêmes règles que Team Dispo (kommRahmen.css §34) : envoyé vert clair à droite, reçu blanc à gauche, queue sur le premier
+   d'une suite, coins 8 px, ombre légère, texte sombre ; heure DANS la bulle en bas à droite ; réactions en pastille sous le
+   bord ; citation à barre colorée ; séparateurs et bandeau discrets ; fond doux à motif léger. Jetons --wa-* clair / sombre.
+   Préfixe .maapp ×5 : passe devant les couches de la palette et du Vollbild.
+   ============================================================ */
+.maapp{--wa-grund:#ece5dd;--wa-motiv:color-mix(in srgb,#8a7e6b 9%,transparent);--wa-ein:#fff;--wa-aus:#dcf8c6;--wa-tx:#111b21;--wa-meta:#667781;--wa-lu:#53bdeb;
+  --wa-schatten:0 1px .5px color-mix(in srgb,#0b141a 13%,transparent);--wa-zitat-g:color-mix(in srgb,#0b141a 5%,transparent);--wa-zitat-b:#06cf9c;--wa-pille:#fff;--wa-pille-rand:color-mix(in srgb,#0b141a 8%,transparent);
+  --wa-tag:#e1f3fb;--wa-tag-tx:#54656f;--wa-sys:#ffeecd;--wa-sys-tx:#54656f;--wa-leiste:#f0f2f5;--wa-feld:#fff;--wa-knopf:#00a884}
+[data-theme="dark"] .maapp{--wa-grund:#0b141a;--wa-motiv:color-mix(in srgb,#fff 3%,transparent);--wa-ein:#202c33;--wa-aus:#005c4b;--wa-tx:#e9edef;--wa-meta:color-mix(in srgb,#e9edef 60%,transparent);
+  --wa-schatten:0 1px .5px color-mix(in srgb,#000 30%,transparent);--wa-zitat-g:color-mix(in srgb,#000 22%,transparent);--wa-pille:#202c33;--wa-pille-rand:color-mix(in srgb,#fff 8%,transparent);
+  --wa-tag:#182229;--wa-tag-tx:#8696a0;--wa-sys:#182229;--wa-sys-tx:#ffd279;--wa-leiste:#202c33;--wa-feld:#2a3942;--wa-knopf:#00a884}
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-msgs,html[data-ma-team-voll] .maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-msgs{background-color:var(--wa-grund);background-image:radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px),radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px);background-size:26px 26px;background-position:0 0,13px 13px}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-bb,.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me) .mx-bb,html[data-ma-team-voll] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me) .mx-bb,[data-theme="dark"] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me) .mx-bb{position:relative;background:var(--wa-ein);background-image:none;color:var(--wa-tx);border:0;border-radius:7.5px;box-shadow:var(--wa-schatten);padding:6px 9px 8px;line-height:1.38}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me .mx-bb,[data-theme="dark"] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me .mx-bb,html[data-ma-team-voll] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me .mx-bb{background:var(--wa-aus);color:var(--wa-tx);border:0}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-bb::before{display:none}
+/* la queue : sur la bulle qui suit le nom (premier d'une suite reçue) et sur chaque envoi qui n'est pas précédé d'un envoi */
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me)>.mx-who+.mx-bb{border-top-left-radius:0}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me)>.mx-who+.mx-bb::after{content:"";position:absolute;top:0;left:-8px;width:8px;height:13px;background:var(--wa-ein);clip-path:polygon(100% 0,0 0,100% 100%)}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me:not(.mx-bm.me+.mx-bm.me)>.mx-bb{border-top-right-radius:0}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me:not(.mx-bm.me+.mx-bm.me)>.mx-bb::after{content:"";position:absolute;top:0;right:-8px;width:8px;height:13px;background:var(--wa-aus);clip-path:polygon(0 0,100% 0,0 100%)}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-who{color:var(--wa-zitat-b);font-weight:600}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-txt{color:var(--wa-tx)}
+/* l'heure DANS la bulle, en bas à droite */
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-bb .mx-tm2{float:right;position:relative;top:5px;margin:0 0 0 10px;font-size:11px;line-height:15px;color:var(--wa-meta);opacity:1;letter-spacing:0}
+/* la citation : barre colorée à gauche, dans la bulle */
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bb .mx-zitat{margin:0 0 4px;padding:5px 8px 6px 10px;border:0;border-radius:6px;background:var(--wa-zitat-g);box-shadow:inset 4px 0 0 var(--wa-zitat-b);color:var(--wa-tx)}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bb .mx-zitat>b{color:var(--wa-zitat-b);font-size:var(--mx-fs-sm)}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bb .mx-zitat>span{color:var(--wa-meta);opacity:1;font-size:var(--mx-fs-sm)}
+/* les réactions : une pastille posée sous le bord de la bulle, jamais une rangée de boutons */
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm>.rk-zeile:has(.rk-chip){align-self:flex-start;margin:-10px 0 0 10px;padding:1px 4px;gap:0;border-radius:999px;background:var(--wa-pille);border:1px solid var(--wa-pille-rand);box-shadow:var(--wa-schatten);position:relative;z-index:1;width:max-content}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me>.rk-zeile:has(.rk-chip){align-self:flex-end;margin:-10px 10px 0 0}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm>.rk-zeile .rk-chip{min-height:22px;padding:0 4px;border:0;background:none;font-size:12px;color:var(--wa-meta)}
+/* pièces jointes : carte de document sur fond de citation ; images à la largeur de la bulle */
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bb .mx-fatt{background:var(--wa-zitat-g);border:0;border-radius:6px;color:var(--wa-tx)}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bb img{border-radius:6px;max-width:100%;display:block}
+/* séparateurs de jour et bandeaux : discrets */
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-tag-trenner{background:var(--wa-tag);color:var(--wa-tag-tx);border:0;border-radius:7.5px;box-shadow:var(--wa-schatten);font-size:11.5px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;padding:5px 12px}
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-msgs>.mx-sysm{background:var(--wa-sys);color:var(--wa-sys-tx);border:0;border-radius:8px;box-shadow:var(--wa-schatten);font-size:12.5px}
+/* §11 suite · la saisie : champ en pilule, bouton rond vert (micro ou flèche) */
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp{background:var(--wa-leiste);border-top:0;gap:6px;align-items:center}
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>input{background:var(--wa-feld);border:0;border-radius:24px;box-shadow:var(--wa-schatten);color:var(--wa-tx)}
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-ib0{color:var(--wa-meta);background:none}
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-sendb,.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-sendb:disabled{width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:var(--wa-knopf);color:#fff;opacity:1;box-shadow:var(--wa-schatten)}

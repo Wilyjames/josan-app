@@ -26,7 +26,14 @@ export function maFaden(msgs, maId, themen) {
  *  semaine, relance du Wochenplan, décision d'Antrag), ou portent leur marque : avis d'absence (`abw:…`), relance LN (« 📄 »),
  *  drapeau `auto`/`system`, plan (`planTag`). Ce que le Mitarbeiter écrit est toujours humain. Rien n'est effacé : le fil les montre. */
 export function istAutomatisch(m) {
-  if (!m || m.from === "ma") return false;
+  if (!m) return false;
+  const tx = String(m.text || "").trim();
+  // HOTFIX 09.11 (capture de Wilfrid, 21:53) : « ✋ ABSAGE · Lohr Am Main · Freitag … » — le geste « Absagen » du Mitarbeiter
+  //  écrit ce texte tout seul (maDesign2/plan/planGesten.js, App.jsx) : un avis, pas une conversation. Le 🚨 NOTFALL reste visible.
+  if (m.from === "ma") return /^✋\s*ABSAGE\b/.test(tx);
+  // les décisions posées par le système (« ✅ Mitarbeitergespräch — genehmigt », « ❌ … — abgelehnt », « ↩ … — storniert »,
+  //  « ⏳ … », LN « ✅ … geprüft … — danke! ») : la forme d'un avis, même sous un ancien id ou avec un `von`
+  if (/^(✅|❌|⏳|↩️?)\s/.test(tx) && tx.includes(" — ")) return true;
   if (m.auto || m.system || m.automatisch || m.planTag) return true;
   if (String(m.id || "").startsWith("abw:")) return true;
   if (m.topic === "antrag") return true;
