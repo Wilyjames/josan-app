@@ -2,10 +2,11 @@
 import { uid, clean } from "../../lib/format.js";
 
 /** Le message que le MA envoie (forme de sendDispo, App.jsx). null si rien à envoyer. */
-export function dispoNachricht({ me, name, topic = "allgemein", text, jetzt = new Date() }) {
+export function dispoNachricht({ me, name, topic = "allgemein", text, jetzt = new Date(), zitat = null }) {
   const t = clean(text || "");
   if (!t || !me) return null;
-  return { id: uid(), maId: me.id, name, from: "ma", topic, text: t, ts: jetzt.toISOString(), rd: false, rm: true };
+  const n = { id: uid(), maId: me.id, name, from: "ma", topic, text: t, ts: jetzt.toISOString(), rd: false, rm: true };
+  return zitat && zitat.id ? { ...n, zitat: { id: zitat.id, name: zitat.name || "", text: zitat.text || "" } } : n;   // 09.11 KOMM-12 : la réponse à un message précis
 }
 /** B1-r4 · M-quittung (C.aud-droits mkfv) : la lecture Dispo se quittance-t-elle MAINTENANT ? Seulement si `quittiert`
  *  (maAnsichtLesequittung(viewAs) : faux en vue empruntée), un maId, et un message de la Dispo encore non lu (rm). */

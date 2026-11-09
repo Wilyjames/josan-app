@@ -4,12 +4,14 @@
 //   ① l'en-tête d'un fil est celui de Team (TeamFadenKopf : retour, avatar, nom, gestes) ; celui de DispoFaden se retire ;
 //   ② l'en-tête du fil Postfach porte les gestes de la personne : Anrufen, Nachricht (son fil dans Team), Aktionen ;
 //   ③ Nur-Ansicht : ni Nachricht ni Aktionen (absents, jamais grisés) ;
-//   ④ le pavé d'explication du Postfach se replie derrière « Wer liest mit? ».
+//   ④ le pavé d'explication du Postfach se replie derrière « Wer liest mit? » ;
+//   ⑥ capture de Wilfrid (Kraftstoff, 2 non lus qui restent) : on COMPTE avec l'id qui MARQUE lu — Postfach et Baustelle.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { TeamFadenKopf } from "../komm/kommTeile.jsx";
+import { chatBilanz } from "../../chat/logic.js";
 
 const KT = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
 const KR = readFileSync("src/modules/dispoteam/komm/KommRubriken.jsx", "utf8");
@@ -43,5 +45,26 @@ describe("KOMM-12 · Postfach et Baustelle dans Team", () => {
   });
   it("⑤ capture de prod de Wilfrid (téléphone) : en vue liste, .app est un bloc — la carte suit toute la liste, plus de chats sous la carte", () => {
     expect(CSS).toContain('@media (max-width:720px),(max-height:520px) and (max-width:1000px){\n  #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]{display:block}\n}');
+  });
+  it("⑥ ouvrir un fil fait tomber ses non-lus : le compte et la quittance portent le même id (dispoIch), en KV comme en tables", () => {
+    expect(KT).toContain("const lesId = (postIch && postIch.id) || ich.kontoId || null;");
+    expect(KT).toContain("useAbteilungPosteingang(ich.drole, lesId)");
+    expect(KT).toContain("bsFaeden.map((f) => f.id), [bsFaeden]), lesId)");
+    expect(KT).not.toContain("useAbteilungPosteingang(ich.drole, ich.kontoId");
+    // DispoFaden (Postfach ET Baustelle) marque lu avec me.id = lesId
+    expect(KT.split("me={{ id: (postIch && postIch.id) || ich.kontoId || null").length - 1).toBe(2);
+    // le mécanisme : la quittance sous l'id A ne solde rien compté sous l'id B (le mutant d'avant)
+    const messages = [{ id: "1", vonId: "ma-1", gelesenVon: ["dp-wilfrid"] }, { id: "2", vonId: "ma-1", gelesenVon: ["dp-wilfrid"] }];
+    expect(chatBilanz({ messages }, "dp-wilfrid").ungelesen).toBe(0);
+    expect(chatBilanz({ messages }, "uuid-konto").ungelesen).toBe(2);
+    // mode tables : le Postfach lit le miroir KV — la quittance s'y pose aussi
+    const R = readFileSync("src/modules/chat/repository.js", "utf8");
+    expect(R).toMatch(/if \(error\) throw new Error\("alsGelesen: " \+ error\.message\);\n[^\n]*\n {4}await kv\.alsGelesen\(konvId, michId\)\.catch/);
+  });
+  it("⑦ capture de Wilfrid (Josan Gmbh Buro) : la miniature de l'en-tête garde le cadrage de la photo (cover), malgré le dégradé raccourci", () => {
+    expect(CSS).toContain("#komm-maquette.teamapp #chead .who>.av{background:linear-gradient(");
+    const i = CSS.indexOf("#komm-maquette.teamapp #chead .who>.av.km-av-foto,");
+    expect(i).toBeGreaterThan(CSS.indexOf("#komm-maquette.teamapp #chead .who>.av{background:linear-gradient("));
+    expect(CSS.slice(i, CSS.indexOf("}", i))).toContain("background-size:cover;background-position:center");
   });
 });

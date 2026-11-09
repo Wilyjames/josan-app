@@ -453,11 +453,12 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // --- Les rubriques (08.11 KOMM-DESIGN-3) : la cloche Dispo, le Posteingang des Abteilungen, Aufgaben, Anforderungen, Anträge. ---
   const wer0 = useMemo(() => glockeWer || { art: "dispo", drole: ich.drole, kontoId: ich.kontoId || null }, [glockeWer, ich.drole, ich.kontoId]);
   const glocke = useNotifications(wer0);
-  const postFaeden = useAbteilungPosteingang(ich.drole, ich.kontoId || null);
+  const lesId = (postIch && postIch.id) || ich.kontoId || null;   // 09.11 KOMM-12 (Wilfrid : « les non-lus ne descendent pas ») : on COMPTE avec l'id qui MARQUE lu (DispoFaden me.id = dispoIch), comme l'ancien DispoPosteingang
+  const postFaeden = useAbteilungPosteingang(ich.drole, lesId);
   // 08.11 KOMM-DESIGN-4 · les fils de chantier de la semaine affichée (le même fil que DispoChatFaeden et l'app MA) :
   // dernier message lu dans le cache du fil (chatQK), non-lus du même compteur ; ouverture = l'écran de prod (Nachrichten, konvId).
   const bsFaeden = useMemo(() => wochenFaeden(week).filter((f) => f && !f.archiviert), [week]);
-  const bsUnread = useSchichtUnread(useMemo(() => bsFaeden.map((f) => f.id), [bsFaeden]), ich.kontoId || null);
+  const bsUnread = useSchichtUnread(useMemo(() => bsFaeden.map((f) => f.id), [bsFaeden]), lesId);
   const bsLetzte = useQueries({ queries: bsFaeden.map((f) => ({ queryKey: chatQK(f.id), queryFn: () => chatRepository.nachrichten(f.id) })) });
   const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(",");
   const bsKomm = kommWelt();   // monde « komm » (DEV seulement, kommWelt.js) : le fil des images à la place de ceux du plan de démo

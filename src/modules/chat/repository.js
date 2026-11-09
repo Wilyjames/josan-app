@@ -852,6 +852,8 @@ const tables = {
       .update({ letzte_lesung_am: new Date().toISOString() })
       .eq("konversation_id", kid).eq("profil_id", uid);
     if (error) throw new Error("alsGelesen: " + error.message);
+    // 09.11.2026 KOMM-12 : le Postfach de la Dispo compte sur le miroir KV (gelesenVon) — la quittance s'y pose aussi, jamais fatale.
+    await kv.alsGelesen(konvId, michId).catch(() => { /* la table reste la vérité */ });
     // « Le badge de non-lus ne redescend jamais après lecture » (02.09.2026,
     // agents) : la règle écrite l.34-37 vaut pour LES DEUX backends.
     invalidate(konvId);

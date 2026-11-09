@@ -109,3 +109,18 @@
 /* ---- 9 · « Alle Mitarbeiter » avec la photo choisie par le bureau (20261109110700) : la photo remplit le rond ---- */
 .maapp.maapp .mx-cav:has(>.mx-cav-bild){overflow:hidden;padding:0;background:var(--flaeche)}
 .maapp.maapp .mx-cav>.mx-cav-bild{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+
+/* ---- 10 · KOMM-12 (Wilfrid : « répondre à un message en particulier ») : le fil avec la Disposition ----
+   la citation en tête de bulle (sans barre de côté : un voile arrondi), « ↩ Antworten » au survol ou quand on touche
+   la bulle, le bandeau « Antwort an … » au-dessus de la saisie ; le message cité brille quand on touche la citation. */
+.maapp.maapp .mx-team-dispo .mx-zitat{display:flex;flex-direction:column;gap:2px;width:100%;margin:0 0 var(--sp-1);padding:var(--sp-1) var(--sp-2);border:0;border-radius:var(--sp-2);font:inherit;font-size:var(--mx-fs-sm);text-align:left;color:inherit;background:color-mix(in srgb,currentColor 8%,transparent);cursor:pointer}
+.maapp.maapp .mx-team-dispo .mx-zitat>b{font-weight:var(--mx-fw-stark)}
+.maapp.maapp .mx-team-dispo .mx-zitat>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;opacity:.8}
+.maapp.maapp .mx-team-dispo .mx-bb:has(>.mx-zitat){min-width:0;max-width:min(85%,560px)}
+.maapp.maapp .mx-team-dispo .mx-antw{display:none;margin-top:var(--sp-1)}
+.maapp.maapp .mx-team-dispo .mx-antw[data-zeigen]{display:inline-flex}
+@media (hover:hover){.maapp.maapp .mx-team-dispo .mx-bm:hover .mx-antw{display:inline-flex}}
+.maapp.maapp .mx-team-dispo .mx-antw-band{display:flex;align-items:center;gap:var(--sp-2);margin:0 var(--sp-3);padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-3) var(--sp-3) 0 0;background:color-mix(in srgb,var(--c,var(--mx-gold)) 10%,var(--flaeche))}
+.maapp.maapp .mx-team-dispo .mx-antw-band>.mx-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.maapp.maapp .mx-team-dispo .mx-antw-band small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx-muted)}
+.maapp.maapp .mx-team-dispo .mx-bm[data-glanz] .mx-bb{box-shadow:0 0 0 3px color-mix(in srgb,var(--mx-gold) 60%,transparent);transition:box-shadow .2s}
