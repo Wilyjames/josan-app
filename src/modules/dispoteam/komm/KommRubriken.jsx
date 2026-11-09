@@ -50,7 +50,7 @@ export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush
   const zeilen = useMemo(() => (glocke && Array.isArray(glocke.list) ? glocke.list : []).map((n) => mitteilungZeile(n, jetzt)), [glocke, jetzt]);
   const liste = mitteilungenFiltern(zeilen, f);
   return <>
-    <div className="lh"><h1>{tt("Mitteilungen")}</h1>
+    <div className="lh"><h1>{tt("Benachrichtigungen")}</h1>
       <button className="ib" aria-label={tt("Alle als gelesen markieren")} title={tt("Alle als gelesen markieren")} disabled={!glocke || !zeilen.some((z) => z.ungelesen)}
         onClick={() => glocke && glocke.markAlleGelesen()} data-anker="team.bell.alle"><Ic n="checks" /></button></div>
     <Chips liste={MITTEILUNG_FILTER} wert={f} setWert={setF} />
