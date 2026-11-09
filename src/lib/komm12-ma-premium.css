@@ -79,3 +79,29 @@
 [data-theme=dark] .maapp.maapp .mx-sheet.on .mx-row .mx-ri{color:color-mix(in srgb,var(--kc,var(--mx-gold)) 55%,#fff);
   background:linear-gradient(145deg,color-mix(in srgb,var(--kc,var(--mx-gold)) 26%,var(--flaeche)),color-mix(in srgb,var(--kc,var(--mx-gold)) 10%,var(--flaeche)))}
 [data-theme=dark] .maapp.maapp .mx-sheet.on .mx-x{box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 12%,transparent)}
+
+/* ---- 7 · « rien de figé, tout défile » (la règle de Wilfrid pour Team Dispo, ici côté Mitarbeiter) : sur l'écran Team,
+   l'en-tête (téléphone : Team · Anträge · cloche · avatar) et le bloc Chats / Für dich (bureau) partent avec la liste.
+   Restent fixes, exprès : la barre du bas (navigation) et le bouton « + » (l'action). ---- */
+.maapp.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-top{position:static}
+.maapp.maapp .mx-team-kopfblock,.maapp.maapp .mx-team-dk .mx-team-kopfblock{position:static;box-shadow:none;background:transparent}
+
+/* ---- 8 · le Baustelle du jour mis en exergue (Wilfrid) : sa ligne dans la liste Team porte « Heute », un voile à SA couleur
+   (≤ 14 %, comme une ligne choisie), un trait fin arrondi et un halo doux ; au Plan, les noms planifiés mènent au chat privé. ---- */
+.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow[data-heute]{position:relative;margin:6px 8px;width:calc(100% - 16px);box-sizing:border-box;border-radius:18px;
+  background-image:linear-gradient(105deg,color-mix(in srgb,var(--c,var(--mx-gold)) 12%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 4%,transparent) 62%,color-mix(in srgb,var(--mx-gold) 3%,transparent) 100%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--mx-gold)) 26%,transparent),0 10px 24px -18px color-mix(in srgb,var(--c,var(--mx-gold)) 80%,transparent)}
+.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow[data-heute]+.mx-trow::before{content:none}
+.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow[data-heute] .mx-cav{box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--mx-gold)) 18%,transparent)}
+.maapp.maapp .mx-team-heute{display:inline-flex;align-items:center;margin-left:8px;padding:2px 8px;border-radius:999px;vertical-align:2px;
+  font-style:normal;font-size:var(--mx-fs-xs,.7rem);font-weight:700;letter-spacing:.02em;color:color-mix(in srgb,var(--c,var(--mx-gold)) 85%,var(--mx-nacht,#1b2537));
+  background:color-mix(in srgb,var(--c,var(--mx-gold)) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--mx-gold)) 24%,transparent)}
+[data-theme=dark] .maapp.maapp .mx-team-heute{color:color-mix(in srgb,var(--c,var(--mx-gold)) 45%,#fff);background:color-mix(in srgb,var(--c,var(--mx-gold)) 24%,transparent)}
+.maapp.maapp button.mx-tm.k12-tm-chat{border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+  border-radius:12px;padding:6px 8px;margin:0 -8px;width:calc(100% + 16px);transition:background .18s ease}
+.maapp.maapp button.mx-tm.k12-tm-chat>span:nth-child(2){flex:1;min-width:0}
+.maapp.maapp button.mx-tm.k12-tm-chat>.mx-i{width:18px;height:18px;flex:none;opacity:.5;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.maapp.maapp button.mx-tm.k12-tm-chat:hover,.maapp.maapp button.mx-tm.k12-tm-chat:focus-visible{background:color-mix(in srgb,var(--tm-name-3,#2f6db3) 6%,transparent)}
+.maapp.maapp button.mx-tm.k12-tm-chat:hover>.mx-i{opacity:.85}
+.maapp.maapp button.mx-tm.k12-tm-chat b{text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 25%,transparent);text-underline-offset:3px}
+.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow[data-heute].mx-team-unread::after{left:9px}

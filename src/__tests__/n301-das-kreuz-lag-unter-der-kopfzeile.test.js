@@ -392,9 +392,17 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(teile).toContain('return ziel ? createPortal(<AbtAv ik={ik} cls="sm km-abt-kopf" />, ziel) : null;');
       expect(teile).toContain('querySelector(".sec-h .sec-n")');
     }
+    // KOMM-12 (09.11) : la fenêtre de recadrage d'une photo de groupe s'ouvre DEPUIS une feuille (profil de groupe Dispo, TeamGruppen MA)
+    // dont le cadre coupe (overflow) — elle va au corps, une seule fois, et elle le dit dans son en-tête.
+    {
+      const bz = readFileSync(join(RACINE, "modules", "gemeinsam", "BildZuschnitt.jsx"), "utf8");
+      expect((bz.match(/createPortal\(/g) || []).length).toBe(1);
+      expect(bz).toMatch(/document\.body,\s*\);/);
+      expect(bz).toContain("la fenêtre vit dans");
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);

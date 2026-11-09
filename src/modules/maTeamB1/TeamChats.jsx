@@ -56,16 +56,22 @@ function Willkommen({ held, onOeffne }) {
   );
 }
 
-function Zeile({ r, onOeffne }) {
+// KOMM-12 (Wilfrid) : « dans Team, le Baustelle du jour doit être mis en exergue » — la ligne du fil du chantier du héros
+// (même fil, ou — monde palette, ids de démo — même titre de chantier)
+const norm = (x) => String(x || "").trim().toLowerCase();
+const istHeute = (r, held) => !!(r && held && !held.keinEinsatz && r.art === "bau"
+  && ((r.konvId && r.konvId === held.konvId) || (norm(held.titel) && norm(r.titel) === norm(held.titel))));
+
+function Zeile({ r, onOeffne, heute = false }) {
   const soft = r.art === "abt" || r.art === "dispo";
   const { c, c2 } = fadenFarben(r, AB);
   return (
-    <button type="button" className={r.ungelesen > 0 ? "mx-trow mx-team-unread" : "mx-trow"} data-a="w-open" data-v={r.id} onClick={() => onOeffne(r)} style={{ "--c": c, "--c2": c2 }}>
+    <button type="button" className={r.ungelesen > 0 ? "mx-trow mx-team-unread" : "mx-trow"} data-a="w-open" data-v={r.id} data-heute={heute ? "" : undefined} onClick={() => onOeffne(r)} style={{ "--c": c, "--c2": c2 }}>
       <span className="mx-cav" data-ikone={soft ? r.motiv : undefined} style={{ "--c": c, "--c2": c2 }}>
         <I d={soft && r.ikone ? r.ikone : IKONE[r.art] || IKONE.gruppe} />
       </span>
       <span className="mx-tx">
-        <span className="mx-l1"><b>{r.titel}</b><small className={r.ungelesen > 0 ? "mx-team-neu" : undefined}>{r.zeit}</small></span>
+        <span className="mx-l1"><b>{r.titel}{heute && <em className="mx-team-heute" data-anker="ma-team-b1.heute">{"Heute"}</em>}</b><small className={r.ungelesen > 0 ? "mx-team-neu" : undefined}>{r.zeit}</small></span>
         <span className="mx-l2">
           {r.bestaetigt ? <span className="mx-okl" data-anker="ma-team-b1.unterweisung-bestaetigt"><I d={HAKEN} />{"Unterweisung bestätigt"}</span>
             : <span>{r.eigene && <I d={HAKEN} className={r.vonAllen ? "mx-i mx-team-haken mx-team-allegelesen" : "mx-i mx-team-haken"} data-anker={r.vonAllen ? "ma-team-b1.von-allen-gelesen" : "ma-team-b1.eigene"} />}{r.vorschau}</span>}
@@ -162,7 +168,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
           <input type="search" value={suche} placeholder={"Baustelle, Kolleg:in oder Abteilung suchen"} aria-label={"Suchen"} onChange={(e) => setSuche(e.target.value)} />
           {suche && <button type="button" className="mx-ib0" data-a="w-suche-leer" aria-label={"Suche leeren"} onClick={() => setSuche("")}><I d={P.x} /></button>}
         </label>
-        {zeilen.filter((r) => !r.archiviert && !r.leer && sucheTrifft(suche, r)).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} />)}
+        {zeilen.filter((r) => !r.archiviert && !r.leer && sucheTrifft(suche, r)).map((r) => <Zeile key={r.id} r={r} onOeffne={onOeffne} heute={istHeute(r, held)} />)}
         {suche && !zeilen.some((r) => !r.archiviert && !r.leer && sucheTrifft(suche, r)) && !verzeichnis.length && (
           <div className="mx-sysm" data-anker="ma-team-b1.suche-leer">{`Nichts gefunden für „${suche.trim()}“.`}</div>)}
         {/* FIX-TEAM 09.11 (ordre de Wilfrid) : ENSUITE l annuaire des services qu il peut contacter, meme sans message — une carte soignee, pas des fils vides */}

@@ -104,7 +104,7 @@ export default function BildZuschnitt({ datei, onFertig, onAbbrechen, tt = (s) =
         <div style={{ display: "flex", gap: 10, alignSelf: "stretch", justifyContent: "flex-end" }}>
           <button type="button" style={{ ...S.knopf, background: dunkel ? "rgba(255,255,255,.1)" : "rgba(27,37,55,.07)", color: tinte }}
             onClick={() => onAbbrechen && onAbbrechen()} data-anker="bild.zuschnitt.abbrechen">{tt("Abbrechen")}</button>
-          <button type="button" disabled={!img} style={{ ...S.knopf, color: "#fff",
+          <button type="button" disabled={!img} title={!img ? tt("Das Foto wird noch geladen …") : ""} style={{ ...S.knopf, color: "#fff",
             background: "linear-gradient(150deg, color-mix(in srgb, var(--akzent, #c9a44c) 86%, #fff), var(--akzent, #c9a44c))" }}
             onClick={fertig} data-anker="bild.zuschnitt.ok">{tt("Übernehmen")}</button>
         </div>
