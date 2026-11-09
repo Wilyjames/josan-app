@@ -1145,7 +1145,14 @@ export function schichtBereitsFreigegeben(anfragen = [], anfrage) {
   if (!sid) return null;
   const wer = (x) => clean(x && (x.maId || x.name || x.maName)).toLowerCase();
   const ich = wer(anfrage);
-  return (anfragen || []).find((x) => x && x.id !== anfrage.id && clean(x.schichtId) === sid
+  // cs4n (09.11.2026) : une Anfrage peut couvrir plusieurs jours (`fahrten`).
+  // Le doublon se juge sur CHAQUE jour : une Anfrage Mo–Mi déjà payée bloque
+  // une seconde Anfrage pour Di. Une Anfrage ancienne = son seul schichtId.
+  const meine = new Set(fahrtenDerAnfrage(anfrage).map((f) => f.schichtId));
+  meine.add(sid);
+  const ueberlappt = (x) => clean(x.schichtId) === sid
+    || fahrtenFreigegebenDer(x).some((f) => meine.has(f.schichtId));
+  return (anfragen || []).find((x) => x && x.id !== anfrage.id && ueberlappt(x)
     && wer(x) === ich && istGenehmigt(x.status)) || null;
 }
 // AUD-D11-409 (04.11.2026) — LE JOUR ET LE MOIS À L'ALLEMANDE. L'écran montrait
@@ -2107,4 +2114,109 @@ export function freigabeStand(a) {
   if (!a) return null;
   const betrag = a.betragFreigegeben == null ? "-" : String(rund2(a.betragFreigegeben));
   return betrag + "#" + (Array.isArray(a.revisionen) ? a.revisionen.length : 0);
+}
+
+// ============================================================
+//  cs4n (09.11.2026, Wilfrid) — UNE ANFRAGE, PLUSIEURS JOURS.
+//  Le MA choisit, parmi SES jours planifiés de la même Schicht, jusqu'à quel
+//  jour la demande vaut ; une seule Anfrage couvre N trajets. Le Manager peut
+//  n'en accorder qu'une partie (jours ou trajets) ; le montant suit.
+//    fahrten            : [{ schichtId, datumIso, tagLabel, wege }] (écrit par le MA)
+//    fahrtenFreigegeben : [{ schichtId, wege }]                     (Manager, protégé)
+//  Une Anfrage ANCIENNE (sans `fahrten`) = 1 jour, 1 trajet : rien ne se perd.
+// ============================================================
+const wegeVon = (f) => (Number.isInteger(+f.wege) && +f.wege > 0 ? +f.wege : 1);
+
+/** Les jours (trajets) demandés. Ancienne Anfrage → son seul jour, 1 trajet ;
+ *  Besonderheit sans Schicht → []. */
+export function fahrtenDerAnfrage(a) {
+  if (!a) return [];
+  if (Array.isArray(a.fahrten) && a.fahrten.length) {
+    return a.fahrten.filter((f) => f && clean(f.schichtId))
+      .map((f) => ({ ...f, schichtId: clean(f.schichtId), wege: wegeVon(f) }));
+  }
+  const sid = clean(a.schichtId);
+  if (!sid) return [];
+  const t = anfrageZeitpunkt(a);
+  return [{ schichtId: sid, datumIso: t ? String(t).slice(0, 10) : null,
+    tagLabel: (a.schichtInfo && a.schichtInfo.tagLabel) || null, wege: 1 }];
+}
+
+/** Les jours (trajets) accordés. Sans liste explicite : tout ce qui a été
+ *  demandé si l'Anfrage est genehmigt, rien sinon. */
+export function fahrtenFreigegebenDer(a) {
+  if (!a) return [];
+  const verlangt = fahrtenDerAnfrage(a);
+  if (Array.isArray(a.fahrtenFreigegeben)) {
+    const nachId = new Map(verlangt.map((f) => [f.schichtId, f]));
+    return a.fahrtenFreigegeben.filter((f) => f && nachId.has(clean(f.schichtId)))
+      .map((f) => ({ ...nachId.get(clean(f.schichtId)), wege: wegeVon(f) }));
+  }
+  return istGenehmigt(a.status) ? verlangt : [];
+}
+
+/** Nombre total de trajets d'une liste de fahrten. */
+export function wegeSumme(fahrten) {
+  return (fahrten || []).reduce((s, f) => s + wegeVon(f || {}), 0);
+}
+
+/** Montant d'une liste de trajets : betragJeFahrt × Σwege, arrondi au centime. */
+export function betragFuerFahrten(betragJeFahrt, fahrten) {
+  if (betragJeFahrt == null || !Number.isFinite(+betragJeFahrt)) return null;
+  return rund2(+betragJeFahrt * wegeSumme(fahrten));
+}
+
+const isoLokal = (d) => {
+  if (!d) return null;
+  if (typeof d === "string") return d.slice(0, 10);
+  const t = d instanceof Date ? d : new Date(d);
+  if (isNaN(t)) return null;
+  const p = (n) => String(n).padStart(2, "0");
+  return `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`;
+};
+// L'id d'une Schicht sans son jour : `${weekTag}_${bi}_${d}_${pi}` → `${weekTag}_${bi}_${pi}`.
+const ohneTag = (sid) => {
+  const t = String(sid || "").split("_");
+  return t.length < 4 ? null : [...t.slice(0, -2), t[t.length - 1]].join("_");
+};
+
+/** Les jours planifiés de la MÊME Schicht (même semaine, même bloc, même
+ *  poste) à partir du jour choisi, dans l'ordre — ce que le MA peut couvrir
+ *  avec une seule Anfrage. `schichten` = sortie de useMeineSchichten. */
+export function tageDerSchicht(schichten, gewaehlt) {
+  const sid = gewaehlt && clean(gewaehlt.schichtId);
+  const schluessel = ohneTag(sid);
+  if (!schluessel) return gewaehlt ? [gewaehlt] : [];
+  const ab = isoLokal(gewaehlt.datum) || "";
+  const gesehen = new Set();
+  return (schichten || [])
+    .filter((s) => s && ohneTag(s.schichtId) === schluessel && (isoLokal(s.datum) || "") >= ab)
+    .filter((s) => (gesehen.has(s.schichtId) ? false : gesehen.add(s.schichtId)))
+    .sort((x, y) => String(isoLokal(x.datum)).localeCompare(String(isoLokal(y.datum))));
+}
+
+/** Les fahrten d'une Anfrage « du jour choisi jusqu'à `bisSchichtId` ».
+ *  `wegeJe` : { schichtId → nombre de trajets } (1 par défaut). */
+export function fahrtenBis(schichten, gewaehlt, bisSchichtId, wegeJe = {}) {
+  const tage = tageDerSchicht(schichten, gewaehlt);
+  const ende = tage.findIndex((s) => s.schichtId === bisSchichtId);
+  const auswahl = ende >= 0 ? tage.slice(0, ende + 1) : tage.slice(0, 1);
+  return auswahl.map((s) => ({ schichtId: s.schichtId, datumIso: isoLokal(s.datum),
+    tagLabel: s.tag != null ? String(s.tag) : null, wege: wegeVon({ wege: wegeJe[s.schichtId] }) }));
+}
+
+/** Garde de la Freigabe partielle : chaque jour accordé doit avoir été
+ *  demandé, et pas plus de trajets que demandés. Rend un message ou null. */
+export function fahrtenFreigabeFehler(a, fahrtenFreigegeben) {
+  if (fahrtenFreigegeben == null) return null;
+  if (!Array.isArray(fahrtenFreigegeben)) return "Freigegebene Fahrten: ungültige Angabe.";
+  const nachId = new Map(fahrtenDerAnfrage(a).map((f) => [f.schichtId, f]));
+  for (const f of fahrtenFreigegeben) {
+    const v = f && nachId.get(clean(f.schichtId));
+    if (!v) return "Freigegebene Fahrt gehört nicht zu dieser Anfrage.";
+    const w = +f.wege;
+    if (!Number.isInteger(w) || w < 1) return "Freigegebene Fahrten: Anzahl muss mindestens 1 sein.";
+    if (w > v.wege) return "Mehr Fahrten freigegeben als beantragt.";
+  }
+  return null;
 }
