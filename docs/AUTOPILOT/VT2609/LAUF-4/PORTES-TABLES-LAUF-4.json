@@ -1,13 +1,13 @@
 {
- "erzeugtAm": "2026-11-09T10:29:40.730Z",
+ "erzeugtAm": "2026-11-09T12:00:42.739Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1312,
-   "triggers": 462
+   "fonctions": 1317,
+   "triggers": 464
   },
   "regles": [
    "une table DIRECTE vient d'un from(\"table\") suivi d'insert, update, upsert ou delete dans le corps de la porte ou dans ce qu'elle appelle",
@@ -771,7 +771,7 @@
   "abwesenheitTor.erfassen": {
    "modul": "abwesenheit",
    "datei": "src/modules/abwesenheit/repository.js",
-   "zeile": 119,
+   "zeile": 121,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -843,31 +843,31 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:antraege": {
-     "ecrit": "src/modules/abwesenheit/repository.js:82"
+     "ecrit": "src/modules/abwesenheit/repository.js:84"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -875,7 +875,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -883,7 +883,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -892,7 +892,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -901,7 +901,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -910,7 +910,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -919,7 +919,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -928,7 +928,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -937,7 +937,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -946,7 +946,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -955,7 +955,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -964,7 +964,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -973,7 +973,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -982,7 +982,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -991,7 +991,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1000,7 +1000,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1009,7 +1009,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1018,7 +1018,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1027,7 +1027,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1036,7 +1036,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1045,7 +1045,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1054,7 +1054,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1063,7 +1063,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1072,7 +1072,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:83",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:85",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1083,7 +1083,7 @@
   "abwesenheitTor.zurueckziehen": {
    "modul": "abwesenheit",
    "datei": "src/modules/abwesenheit/repository.js",
-   "zeile": 207,
+   "zeile": 209,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -1152,28 +1152,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -1181,7 +1181,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -1189,7 +1189,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1198,7 +1198,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1207,7 +1207,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1216,7 +1216,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1225,7 +1225,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1234,7 +1234,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1243,7 +1243,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1252,7 +1252,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1261,7 +1261,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1270,7 +1270,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1279,7 +1279,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1288,7 +1288,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1297,7 +1297,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1306,7 +1306,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1315,7 +1315,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1324,7 +1324,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1333,7 +1333,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1342,7 +1342,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1351,7 +1351,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1360,7 +1360,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1369,7 +1369,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -1378,7 +1378,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:238",
+      "src/lib/verlauf.js#logEreignis@src/modules/abwesenheit/repository.js:240",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122747,7 +122747,7 @@
   "projekteRepository.katalogSetzen": {
    "modul": "projekte",
    "datei": "src/modules/projekte/repository.js",
-   "zeile": 591,
+   "zeile": 604,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -122819,39 +122819,39 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:kundenkataloge": {
-     "ecrit": "src/modules/projekte/repository.js:597"
+     "ecrit": "src/modules/projekte/repository.js:610"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -122859,7 +122859,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122868,7 +122868,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122877,7 +122877,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122886,7 +122886,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122895,7 +122895,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122904,7 +122904,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122913,7 +122913,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122922,7 +122922,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122931,7 +122931,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122940,7 +122940,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122949,7 +122949,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122958,7 +122958,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122967,7 +122967,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122976,7 +122976,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122985,7 +122985,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -122994,7 +122994,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123003,7 +123003,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123012,7 +123012,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123021,7 +123021,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123030,7 +123030,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123039,7 +123039,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123048,7 +123048,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:599",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:612",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123132,34 +123132,34 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:nachtraege": {
-     "ecrit": "src/modules/projekte/repository.js:456"
+     "ecrit": "src/modules/projekte/repository.js:469"
     },
     "kv:state:projekte": {
      "ecrit": "src/modules/projekte/repository.js:444"
@@ -123167,7 +123167,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -123175,7 +123175,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123184,7 +123184,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123193,7 +123193,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123202,7 +123202,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123211,7 +123211,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123220,7 +123220,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123229,7 +123229,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123238,7 +123238,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123247,7 +123247,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123256,7 +123256,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123265,7 +123265,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123274,7 +123274,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123283,7 +123283,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123292,7 +123292,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123301,7 +123301,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123310,7 +123310,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123319,7 +123319,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123328,7 +123328,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123337,7 +123337,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123346,7 +123346,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123355,7 +123355,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123364,7 +123364,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:459",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:472",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123375,7 +123375,7 @@
   "projekteRepository.nachtragErfassen": {
    "modul": "projekte",
    "datei": "src/modules/projekte/repository.js",
-   "zeile": 609,
+   "zeile": 622,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -123447,39 +123447,39 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:nachtraege": {
-     "ecrit": "src/modules/projekte/repository.js:637"
+     "ecrit": "src/modules/projekte/repository.js:650"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -123487,7 +123487,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123496,7 +123496,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123505,7 +123505,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123514,7 +123514,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123523,7 +123523,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123532,7 +123532,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123541,7 +123541,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123550,7 +123550,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123559,7 +123559,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123568,7 +123568,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123577,7 +123577,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123586,7 +123586,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123595,7 +123595,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123604,7 +123604,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123613,7 +123613,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123622,7 +123622,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123631,7 +123631,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123640,7 +123640,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123649,7 +123649,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123658,7 +123658,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123667,7 +123667,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123676,7 +123676,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:640",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:653",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123687,7 +123687,7 @@
   "projekteRepository.nachtragStatus": {
    "modul": "projekte",
    "datei": "src/modules/projekte/repository.js",
-   "zeile": 657,
+   "zeile": 670,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -123768,34 +123768,34 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:nachtraege": {
-     "ecrit": "src/modules/projekte/repository.js:670"
+     "ecrit": "src/modules/projekte/repository.js:683"
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
@@ -123807,13 +123807,13 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:998",
      "par": [
-      "notificationsRepository.sendeAlle@src/modules/projekte/repository.js:706"
+      "notificationsRepository.sendeAlle@src/modules/projekte/repository.js:719"
      ]
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.sendeAlle@src/modules/projekte/repository.js:706",
+      "notificationsRepository.sendeAlle@src/modules/projekte/repository.js:719",
       "src/modules/notifications/warteschlange.js#merken@src/modules/notifications/repository.js:1556",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:48"
      ]
@@ -123821,7 +123821,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -123829,7 +123829,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123838,7 +123838,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123847,7 +123847,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123856,7 +123856,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123865,7 +123865,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123874,7 +123874,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123883,7 +123883,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123892,7 +123892,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123901,7 +123901,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123910,7 +123910,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123919,7 +123919,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123928,7 +123928,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123937,7 +123937,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123946,7 +123946,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123955,7 +123955,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123964,7 +123964,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123973,7 +123973,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -123982,7 +123982,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/modules/projekte/repository.js:706"
+      "notificationsRepository.sendeAlle@src/modules/projekte/repository.js:719"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -123990,7 +123990,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1551",
      "par": [
-      "notificationsRepository.sendeAlle@src/modules/projekte/repository.js:706"
+      "notificationsRepository.sendeAlle@src/modules/projekte/repository.js:719"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
@@ -123998,7 +123998,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124007,7 +124007,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124016,7 +124016,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124025,7 +124025,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124034,7 +124034,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:672",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:685",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124045,7 +124045,7 @@
   "projekteRepository.varianteAnnehmen": {
    "modul": "projekte",
    "datei": "src/modules/projekte/repository.js",
-   "zeile": 518,
+   "zeile": 531,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -124126,28 +124126,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -124166,7 +124166,7 @@
      ]
     },
     "kv:state:projekte": {
-     "ecrit": "src/modules/projekte/repository.js:538"
+     "ecrit": "src/modules/projekte/repository.js:551"
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
@@ -124179,7 +124179,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -124187,7 +124187,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124196,7 +124196,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124205,7 +124205,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124214,7 +124214,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124223,7 +124223,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124232,7 +124232,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124241,7 +124241,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124250,7 +124250,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124259,7 +124259,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124268,7 +124268,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124277,7 +124277,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124286,7 +124286,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124295,7 +124295,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124304,7 +124304,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124313,7 +124313,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124322,7 +124322,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124331,7 +124331,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124356,7 +124356,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124365,7 +124365,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124374,7 +124374,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124383,7 +124383,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124392,7 +124392,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:540",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:553",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124403,7 +124403,7 @@
   "projekteRepository.varianteSpeichern": {
    "modul": "projekte",
    "datei": "src/modules/projekte/repository.js",
-   "zeile": 484,
+   "zeile": 497,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -124475,39 +124475,39 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
     "kv:state:projekte": {
-     "ecrit": "src/modules/projekte/repository.js:503"
+     "ecrit": "src/modules/projekte/repository.js:516"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -124515,7 +124515,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124524,7 +124524,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124533,7 +124533,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124542,7 +124542,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124551,7 +124551,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124560,7 +124560,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124569,7 +124569,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124578,7 +124578,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124587,7 +124587,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124596,7 +124596,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124605,7 +124605,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124614,7 +124614,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124623,7 +124623,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124632,7 +124632,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124641,7 +124641,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124650,7 +124650,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124659,7 +124659,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124668,7 +124668,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124677,7 +124677,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124686,7 +124686,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124695,7 +124695,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124704,7 +124704,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:506",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:519",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124715,7 +124715,7 @@
   "projekteRepository.varianteVerwerfen": {
    "modul": "projekte",
    "datei": "src/modules/projekte/repository.js",
-   "zeile": 555,
+   "zeile": 568,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -124796,28 +124796,28 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
@@ -124825,23 +124825,23 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:437",
      "par": [
-      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:583",
+      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:596",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:876"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:856",
      "par": [
-      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:583"
+      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:596"
      ]
     },
     "kv:state:projekte": {
-     "ecrit": "src/modules/projekte/repository.js:576"
+     "ecrit": "src/modules/projekte/repository.js:589"
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:583",
+      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:596",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
      ]
@@ -124849,7 +124849,7 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1289"
      ]
@@ -124857,7 +124857,7 @@
     "tabelle:app_state": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124866,7 +124866,7 @@
     "tabelle:app_state_bereich_override": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124875,7 +124875,7 @@
     "tabelle:app_state_ma_dateiautor": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124884,7 +124884,7 @@
     "tabelle:app_state_signal": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124893,7 +124893,7 @@
     "tabelle:dokumente_blob_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124902,7 +124902,7 @@
     "tabelle:dokumente_kopf_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124911,7 +124911,7 @@
     "tabelle:dokumente_kopf_weg": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124920,7 +124920,7 @@
     "tabelle:dokumente_kopf_zeile": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124929,7 +124929,7 @@
     "tabelle:dokumente_zeilen_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124938,7 +124938,7 @@
     "tabelle:event_idempotenz": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124947,7 +124947,7 @@
     "tabelle:event_log": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124956,7 +124956,7 @@
     "tabelle:eventlog_archiv_marken": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124965,7 +124965,7 @@
     "tabelle:kraftstoff_anfrage_nummern": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124974,7 +124974,7 @@
     "tabelle:kv_dateien_stand": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124983,7 +124983,7 @@
     "tabelle:kv_zeilen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -124992,7 +124992,7 @@
     "tabelle:kv_zeilen_form": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -125001,7 +125001,7 @@
     "tabelle:kv_zeilen_fremd": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -125010,7 +125010,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:583"
+      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:596"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -125018,7 +125018,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:583"
+      "notificationsRepository.zurueckziehen@src/modules/projekte/repository.js:596"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
      "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
@@ -125026,7 +125026,7 @@
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -125035,7 +125035,7 @@
     "tabelle:plan_week_kopie_ersetzt": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -125044,7 +125044,7 @@
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -125053,7 +125053,7 @@
     "tabelle:role_permissions": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",
@@ -125062,7 +125062,7 @@
     "tabelle:schreib_quittungen": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:579",
+      "src/lib/verlauf.js#logEreignis@src/modules/projekte/repository.js:592",
       "src/lib/verlaufTabelle.js#tabelleAnhaengen@src/lib/verlauf.js:444"
      ],
      "fonctionServeur": "verlauf_anhaengen",

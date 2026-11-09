@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T10:29:43.792Z",
+ "erzeugtAm": "2026-11-09T12:00:45.539Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3494,
+  "ancresDansLeCode": 3495,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -4111,12 +4111,12 @@
    {
     "anker": "sitzung.bleiben",
     "datei": "src/components/SitzungsWache.jsx",
-    "zeile": 127
+    "zeile": 155
    },
    {
     "anker": "sitzung.warnung",
     "datei": "src/components/SitzungsWache.jsx",
-    "zeile": 120
+    "zeile": 148
    },
    {
     "anker": "start.ma",
@@ -6898,12 +6898,12 @@
    {
     "anker": "sitzung.bleiben",
     "datei": "src/components/SitzungsWache.jsx",
-    "zeile": 127
+    "zeile": 155
    },
    {
     "anker": "sitzung.warnung",
     "datei": "src/components/SitzungsWache.jsx",
-    "zeile": 120
+    "zeile": 148
    },
    {
     "anker": "start.ma",
@@ -21302,6 +21302,11 @@
     "anker": "lohn-pruefassistent",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
     "zeile": 118
+   },
+   {
+    "anker": "lohn-rechnungsausgang",
+    "datei": "src/modules/lohn/components/RechnungsausgangImport.jsx",
+    "zeile": 29
    },
    {
     "anker": "lohn-suche-globale",
@@ -40586,7 +40591,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 132,
+    "ancresDeLaVue": 133,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -40833,7 +40838,7 @@
      "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
      "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 132,
+    "ancresDeLaVue": 133,
     "candidates": [
      {
       "anker": "lohn.buero-personal.satz-ab",
@@ -42087,7 +42092,7 @@
      "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "2026-11-27|gf|vorschuss-entscheiden|M07#v3"
     ],
-    "ancresDeLaVue": 132,
+    "ancresDeLaVue": 133,
     "candidates": [
      {
       "anker": "lohn-abzuege.vorschuss.",
@@ -42147,7 +42152,7 @@
      "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
      "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 132,
+    "ancresDeLaVue": 133,
     "candidates": [
      {
       "anker": "lohn-buero-abschluss",
@@ -43300,7 +43305,7 @@
      "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
      "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 132,
+    "ancresDeLaVue": 133,
     "candidates": [
      {
       "anker": "bk-summe",

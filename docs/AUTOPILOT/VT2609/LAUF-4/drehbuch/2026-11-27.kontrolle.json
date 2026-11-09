@@ -100,7 +100,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même `neu.id`, la porte relit la liste et rend doppelt: true sans écrire ; la cloche dispo:verwaltung de l'appelant porte un id déterministe (krank-aus-durchfuehrung:<id>), donc elle remplace au lieu d'empiler",
-     "quelle": "src/modules/abwesenheit/repository.js:123"
+     "quelle": "src/modules/abwesenheit/repository.js:125"
     },
     {
      "porte": "abwesenheitTor.erfassen",
@@ -110,7 +110,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "antrag_aus_durchfuehrung",
-     "quelle": "src/modules/abwesenheit/repository.js:83"
+     "quelle": "src/modules/abwesenheit/repository.js:85"
     },
     {
      "porte": "abwesenheitTor.erfassen",
@@ -8766,7 +8766,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même prix rejoué remplace la même entrée du catalogue (rien ne s'additionne) mais relogue à chaque appel ; un prix vide supprime le code",
-     "quelle": "src/modules/projekte/repository.js:574"
+     "quelle": "src/modules/projekte/repository.js:587"
     },
     {
      "porte": "projekteRepository.katalogSetzen",
@@ -8776,7 +8776,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "katalog_preis",
-     "quelle": "src/modules/projekte/repository.js:577"
+     "quelle": "src/modules/projekte/repository.js:590"
     },
     {
      "porte": "projekteRepository.katalogSetzen",
@@ -8940,7 +8940,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:kundenkataloge",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:597"
+      "clefQuelle": "src/modules/projekte/repository.js:610"
      },
      {
       "was": "état final",
@@ -8977,7 +8977,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:kundenkataloge",
-      "clefQuelle": "src/modules/projekte/repository.js:597"
+      "clefQuelle": "src/modules/projekte/repository.js:610"
      },
      "endzustand": "le catalogue est relu dans la file après la collision et le second prix y est ajouté : les codes 250 et 275 sont présents pour le Kunde"
     }

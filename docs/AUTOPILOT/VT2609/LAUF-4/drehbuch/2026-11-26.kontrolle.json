@@ -28815,7 +28815,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même saisie rejouée tant que l'avenant est « erfasst » rend l'avenant existant ; dès qu'il a avancé (Prüfung et au-delà), une nouvelle saisie est un acte neuf",
-     "quelle": "src/modules/projekte/repository.js:572"
+     "quelle": "src/modules/projekte/repository.js:585"
     },
     {
      "porte": "projekteRepository.nachtragErfassen",
@@ -28825,7 +28825,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachtrag_erfasst",
-     "quelle": "src/modules/projekte/repository.js:618"
+     "quelle": "src/modules/projekte/repository.js:631"
     },
     {
      "porte": "projekteRepository.nachtragErfassen",
@@ -28998,7 +28998,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nachtraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:637"
+      "clefQuelle": "src/modules/projekte/repository.js:650"
      },
      {
       "was": "état final",
@@ -29035,7 +29035,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:nachtraege",
-      "clefQuelle": "src/modules/projekte/repository.js:637"
+      "clefQuelle": "src/modules/projekte/repository.js:650"
      },
      "endzustand": "la lecture et le calcul du numéro sont rejoués dans la file de state:nachtraege après la collision : deux avenants N-001 et N-002 du projet, rien de perdu, jamais le même numéro deux fois"
     }
@@ -29254,7 +29254,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachtrag_eingereicht",
-     "quelle": "src/modules/projekte/repository.js:650"
+     "quelle": "src/modules/projekte/repository.js:663"
     },
     {
      "porte": "projekteRepository.nachtragStatus",
@@ -29432,7 +29432,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:nachtraege",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:670"
+      "clefQuelle": "src/modules/projekte/repository.js:683"
      },
      {
       "was": "état final",
@@ -29471,7 +29471,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:nachtraege",
-      "clefQuelle": "src/modules/projekte/repository.js:670"
+      "clefQuelle": "src/modules/projekte/repository.js:683"
      },
      "endzustand": "l'avenant reste « eingereicht » (la première écriture) ; la table de transitions refuse « Eingereicht → Erfasst » sur l'état frais relu après la collision ; une seule paire de cloches"
     }

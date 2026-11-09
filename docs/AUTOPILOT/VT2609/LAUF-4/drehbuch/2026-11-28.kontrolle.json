@@ -22432,7 +22432,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "machbarkeit_variante_angenommen",
-     "quelle": "src/modules/projekte/repository.js:518"
+     "quelle": "src/modules/projekte/repository.js:531"
     },
     {
      "porte": "projekteRepository.varianteAnnehmen",
@@ -22515,7 +22515,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen ({drole})",
-    "quelle": "src/modules/projekte/repository.js:521"
+    "quelle": "src/modules/projekte/repository.js:534"
    },
    "lesen": [
     {
@@ -22537,7 +22537,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen ({drole})",
-     "quelle": "src/modules/projekte/repository.js:521",
+     "quelle": "src/modules/projekte/repository.js:534",
      "sieht": true,
      "garde": "eigen"
     }
@@ -22614,7 +22614,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:538"
+      "clefQuelle": "src/modules/projekte/repository.js:551"
      },
      {
       "was": "état final",
@@ -22653,7 +22653,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:538"
+      "clefQuelle": "src/modules/projekte/repository.js:551"
      },
      "endzustand": "la variante garde les conditions et le motif du premier onglet ; le second, rejoué sur l'état frais relu après la collision, la trouve déjà acceptée ; une seule cloche au Teamleiter"
     }
@@ -22819,7 +22819,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "machbarkeit_variante_gespeichert",
-     "quelle": "src/modules/projekte/repository.js:484"
+     "quelle": "src/modules/projekte/repository.js:497"
     },
     {
      "porte": "projekteRepository.varianteSpeichern",
@@ -23040,7 +23040,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:503"
+      "clefQuelle": "src/modules/projekte/repository.js:516"
      },
      {
       "was": "état final",
@@ -23077,7 +23077,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:503"
+      "clefQuelle": "src/modules/projekte/repository.js:516"
      },
      "endzustand": "la liste est relue dans la file de state:projekte après la collision et la seconde variante y est ajoutée : deux variantes « erfasst », rien de perdu"
     }
@@ -46816,7 +46816,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/projekte/repository.js:556"
+    "quelle": "src/modules/projekte/repository.js:569"
    },
    "lesen": [
     {
@@ -46838,7 +46838,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/projekte/repository.js:556"
+     "quelle": "src/modules/projekte/repository.js:569"
     }
    ],
    "deckt": [
@@ -46964,7 +46964,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la variante déjà « verworfen » est rendue telle quelle : le premier motif et la première main sont conservés, aucune seconde ligne au Verlauf",
-     "quelle": "src/modules/projekte/repository.js:545"
+     "quelle": "src/modules/projekte/repository.js:558"
     },
     {
      "porte": "projekteRepository.varianteVerwerfen",
@@ -46974,7 +46974,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "machbarkeit_variante_verworfen",
-     "quelle": "src/modules/projekte/repository.js:557"
+     "quelle": "src/modules/projekte/repository.js:570"
     },
     {
      "porte": "projekteRepository.varianteVerwerfen",
@@ -47166,7 +47166,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:projekte",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/projekte/repository.js:576"
+      "clefQuelle": "src/modules/projekte/repository.js:589"
      },
      {
       "was": "état final",
@@ -47203,7 +47203,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:projekte",
-      "clefQuelle": "src/modules/projekte/repository.js:576"
+      "clefQuelle": "src/modules/projekte/repository.js:589"
      },
      "endzustand": "la variante est écartée une seule fois, avec le motif et la main du premier onglet ; le second, rejoué sur l'état frais, la trouve déjà « verworfen » et la rend sans rien changer"
     }
