@@ -24,6 +24,8 @@ Options :
 - `--tailles 390x844` : les tailles, par défaut `390x844,1440x900` ;
 - `--port 5233` : le port du vite lancé par le kit ;
 - `--base http://127.0.0.1:5173` : un `npm run dev` déjà lancé.
+- `--ma-welt palette|reel|vide` : le monde du Mitarbeiter. `palette` (défaut) = `welt=palette&mid=ma-13` ; `reel` = monde démo de `dorian-hellmann` (9 Einsätze) ; `vide` = monde démo de `milan-alder` (aucun Einsatz). Valeurs fermées, aucune chaîne libre dans l'URL ;
+- `--dispo-welt komm|demo` : le monde Dispo. `komm` (défaut) = `welt=komm` ; `demo` = le monde démo sans `welt`. Il n'existe pas de monde Dispo vide.
 
 Durée : environ 2 à 3 minutes par profil et par taille, soit à peu près 80 minutes pour 16 profils × 2 tailles.
 
@@ -61,7 +63,7 @@ Codes de sortie :
 | console | aucune erreur console, aucune exception de page, aucune réponse HTTP ≥ 400 |
 | débordement | ni le document ni aucun élément visible ne dépasse la fenêtre, sauf dans un conteneur qui défile en x |
 | cibles | au téléphone (largeur < 600), chaque bouton, lien, champ ou onglet visible offre une zone de toucher **≥ 44 px dans les deux sens**. Les boîtes candidates sont l'élément et ses `::before` / `::after` en position absolue (`transform` compris). Une boîte passe si elle mesure ≥ 44 × 44 et si ses quatre sondes à ±21 px de son centre (`elementFromPoint`) touchent l'élément. Dans MA, cette mesure se fait sur l'écran tel qu'il s'ouvre, avant les gestes |
-| natif | aucun `<select>` ni `<input type=date/time/datetime-local/month/week>` visible, aucune boîte confirm / alert / prompt |
+| natif | aucun `<select>` ni `<input type=date/time/datetime-local/month/week>` visible (sauf l'input couvert des champs maison DatumFeld `.datum-feld` et ZeitFeld `.zeit-feld`), aucune boîte confirm / alert / prompt |
 | réseau | rien vers un autre hôte que 127.0.0.1 |
 
 Les contrôles d'écran (débordement, cibles, natif) portent sur `#komm-maquette` dans KOMM et sur la page entière dans MA. Sur une case de refus, seuls le réseau, la console et les boîtes natives comptent, puisque l'écran affiché n'est alors pas celui que l'on recette.
@@ -83,6 +85,8 @@ La sonde d'écran vit dans `scripts/recette/sonde.mjs`. Son banc, `node scripts/
 Règle des ancêtres qui défilent (KOMM-11) : une cible dont le centre, ou la zone de toucher ±22, sort d'un ancêtre qui défile ou rogne (`overflow` auto, scroll, hidden ou clip) est d'abord ramenée dedans, puis jugée. Si son centre ne peut pas y entrer, elle est **ignorée avec son motif** : section « Cibles ignorées » du tableau, ni verte ni rouge.
 
 Le banc contient deux mutants qui retirent cette règle. Le faux rouge doit alors revenir, sinon le banc est rouge.
+
+Règle des barres fixes (09.11) : quand une sonde ±21 tombe sur un élément fixe ou collant (barre d'onglets, en-tête) qui ne contient pas la cible, la cible ne passe sous la barre qu'à cette position de défilement. Elle est ramenée au centre et rejugée une fois. Si la page ne défile pas, ou si la barre la couvre encore, elle reste rouge. Banc : T5 (verte), T5b (rouge), mutant M2 (la règle retirée, le faux rouge revient).
 
 ## Limites connues (dites, pas cachées)
 

@@ -60,15 +60,19 @@ function useBreit() {
   return b;
 }
 
-function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s }) {
+function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s, startAbteilung = null, onStartGenutzt = null }) {
   // M4 : la quittance de lecture (n°303) — fausse en vue empruntée, comme MaChat de prod
   const quittiert = maAnsichtLesequittung(viewAs).quittiert;
   // M4 : le vrai compte des Mitteilungen = la pastille de la cloche du MA (même destinataire que l'en-tête)
   const glocke = useNotifications(me && me.id ? { art: "ma", id: me.id } : { art: "ma", id: null });
   const mitteilungen = me && me.id ? zaehleUngelesen(glocke.list) : 0;
   const [dispoThema, setDispoThema] = useState("allgemein");
-  const [ansicht, setAnsicht] = useState("list");   // list | todo | sent | fil | alle | gruppen | sakra | brett
-  const [aktiv, setAktiv] = useState(null);
+  // 09.11 APRÈS-A (parité 2) : Tank / Material → onTeam(arg) → le fil de l'Abteilung s'ouvre au montage (même id que zurAbteilung)
+  const startKonv = startAbteilung && startAbteilung.id ? abteilungKonvId(startAbteilung.id, name) : null;
+  const [ansicht, setAnsicht] = useState(() => (startKonv ? "fil" : "list"));   // list | todo | sent | fil | alle | gruppen | sakra | brett
+  const [aktiv, setAktiv] = useState(() => (startKonv ? { art: "abteilung", konvId: startKonv, abteilung: { id: startAbteilung.id, label: startAbteilung.label }, vorlage: "" } : null));
+  // consommé une fois : revenir plus tard sur Team rouvre la liste, pas ce fil
+  useEffect(() => { if (startAbteilung && onStartGenutzt) onStartGenutzt(); }, [startAbteilung, onStartGenutzt]);
   const [voll, setVoll] = useState(false);   // B1-r3 : « Alle Funktionen » → ChatFil de prod
   const [unter, setUnter] = useState(null);   // (d) le sous-écran de B2 ouvert : { art, id }
   const [marke, setMarke] = useState(0);

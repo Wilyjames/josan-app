@@ -5,7 +5,7 @@ import { anfrageZeitpunkt, belegFehlt, routenPunkte } from "../kraftstoff/logic.
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « tkDet » (onglet tank), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
-export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, onTeam, onBeleg }) {
+export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, onTeam, onBeleg, akte = null }) {
   const frise = anfrageFrise(a.status);
   const labels = { eingereicht: "eingereicht", angenommen: "angenommen", beleg_erhalten: "Beleg erhalten", abgeschlossen: "abgeschlossen", abgelehnt: "abgelehnt" };
   const punkte = routenPunkte(a.entwurf || a).filter((x) => x.adresse);
@@ -94,6 +94,7 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
             {"Tankbeleg fehlt — bitte Foto + Betrag einreichen. Der Beleg geht in Team zu dieser Anfrage."}
           </span>
         </div>}
+        {akte /* 09.11 APRÈS-A (parité 3) : le Beleg envoyé, rouvrable, et ses réouvertures (TankBelegAkte, branché par TankMa) */}
       </div>
       <div className="mx-sh-f">
         <button className="mx-btn line" data-a="chatOpen" onClick={onTeam}>

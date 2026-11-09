@@ -24,6 +24,16 @@ export function demoWeltOhneNetz(dev = !!(import.meta.env && import.meta.env.DEV
   } catch { return false; }
 }
 
+/** 09.11 (APRÈS-A, ordre de A) : le harnais DEV (?dev=… ou ?demo=…, tout monde) n'a pas de session réelle non plus. */
+export function harnischOhneNetz(dev = !!(import.meta.env && import.meta.env.DEV), suche = typeof location !== "undefined" ? location.search : null) {
+  if (!dev || suche == null) return false;
+  try { const q = new URLSearchParams(suche || ""); return !!(q.get("dev") || q.get("demo")); } catch { return false; }
+}
+
+/** Les appelants de tables (plan_wochen, schulungen) se taisent en DEMO (storage.js, passé par l'appelant : module-feuille),
+ *  dans le harnais DEV et dans le monde palette. Prod, staging et comptes réels : false, rien ne change. */
+export function demoOhneNetz(demo = false) { return !!demo || demoWeltOhneNetz() || harnischOhneNetz(); }
+
 let retenues = 0;
 /** Banc : combien de requêtes la garde a retenues. */
 export function demoWeltZaehler() { return retenues; }

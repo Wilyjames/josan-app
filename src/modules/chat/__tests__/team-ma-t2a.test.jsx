@@ -66,7 +66,11 @@ describe("T2-a · écran Team MA", () => {
     expect(z[20011]).toContain('einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);');
     expect(z[20011]).toContain('setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()})');
     // DÉCISION B3 (08.11.2026, jeton de A L20023/L21467/L21494) : MaAntraege reçoit onTeam (Tank → Team) ; le bench reste un bench de ligne exacte : ROUGE sur l'ancienne ligne, VERT sur la nouvelle.
-    expect(z[20022]).toContain('{(tab==="antr"||tab==="tank")&&<MaAntraege onTeam={()=>setTab("chat")} key={tab} nur={tab==="tank"?"kraftstoff":null}');
+    // APRÈS-A 09.11 (parité 2, jeton de A « modifie la ligne SUR PLACE ») : onTeam={zuTeam} — Tank → Team reste (zuTeam fait setTab("chat")) et ouvre en plus le fil du service.
+    expect(z[20022]).toContain('{(tab==="antr"||tab==="tank")&&<MaAntraege onTeam={zuTeam} key={tab} nur={tab==="tank"?"kraftstoff":null}');
+    expect(z[19607]).toContain('const zuTeam=(a)=>{setTeamZiel(teamAbteilungZiel(a));setTab("chat");};');
+    // mutant : un zuTeam qui n'irait plus à Team → ROUGE
+    expect('const zuTeam=(a)=>{setTeamZiel(teamAbteilungZiel(a));};').not.toContain('setTab("chat")');
     expect(z[20022]).toContain('oeffne={tab==="tank"?null:antrOeffne}');
     expect(z.some((l) => l.includes('{tab==="profil"&&<MaProfil'))).toBe(true);
     expect(z[20038]).toContain('{tab==="antr"&&<MaStellungnahme');
