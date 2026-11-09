@@ -52,4 +52,14 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(D).not.toMatch(/3%,transparent\) 100%\)!important/);
     expect(D).not.toMatch(/\.tm\{color:[^}]*!important/);
   });
+  it("⑤ le menu du haut : chaque rubrique dit son nom, toutes de la MÊME largeur (icônes à pas régulier) ; les rubriques en lignes plates", () => {
+    const R = D.slice(D.indexOf("/* §39 · KOMM-12 ⑦"));
+    expect(R).toContain(P + " #rail{height:64px;gap:0;padding:0 12px;align-items:center}");
+    expect(R).toContain(P + " #rail .rb:not(.sm){position:relative;flex:0 1 120px;width:120px;min-width:0;");
+    expect(R).toContain(P + " #rail .rb:not(.sm) .lb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;");
+    expect(R).toContain(P + ' #rail .rb:not(.sm)[aria-current="true"] .rpill{background:var(--km-an);color:var(--km-an-tx)}');
+    expect(R).not.toMatch(/#rail \.rb:not\(\.sm\)\{[^}]*(min-width:7\dpx|flex:0 0 auto)/);   // plus de largeur au gré du nom
+    expect(R).toContain(P + " #left .row{min-height:72px;margin:0 8px;padding:0 12px;gap:13px;border:0;border-radius:12px;background-color:transparent;background-image:none;box-shadow:none}");
+    expect(R).not.toMatch(/!important/);
+  });
 });
