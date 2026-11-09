@@ -1401,3 +1401,45 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .chip{height:32px;padding:0 12px;border:1px solid var(--km-linie);border-radius:999px;background:transparent;background-image:none;box-shadow:none;font-size:14px;font-weight:400;color:var(--wa-meta)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .chip[aria-pressed="true"]{background:var(--km-an);border-color:var(--km-an-linie);color:var(--km-an-tx);font-weight:500}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #left .row .badge:empty{min-width:10px;width:10px;height:10px;padding:0}
+
+/* §40 · KOMM-12 ⑧ — « ANFORDERUNGEN › verwalten » (Wilfrid, 10.11, capture : « arrange ceci… chaque écran doit être premium ») :
+   l'écran gardait les cartes beiges bordées de rouge, un bouton brun et un bandeau or. Il prend la langue de la liste des chats :
+   lignes plates de 72 px (titre 16, sous-titre 14, délai en pastille), le retard se dit par la pastille seule — plus de liseré ;
+   UN bouton vert « Neue Anforderung », des filtres en pastilles fines, le rappel groupé en bande douce ; la ligne ouverte se pose
+   sur un voile, ses boutons sont des pastilles ; le formulaire prend les champs sans cadre de la recherche. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen{gap:8px;padding:4px 0 16px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen>:is(.dt-anf-leiste,.dt-chips,.btn,.dt-keine,.dt-anf-neu,.dt-anf-erledigt){margin-left:12px;margin-right:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn{min-height:40px;height:40px;padding:0 18px;border:1px solid var(--km-linie);border-radius:20px;background:transparent;background-image:none;box-shadow:none;font-size:14.5px;font-weight:500;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn:hover:not(:disabled){background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn.pri{border-color:transparent;background:var(--wa-knopf);color:#fff}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn.pri:hover:not(:disabled){background:color-mix(in srgb,var(--wa-knopf) 88%,#000)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen>.btn{height:auto;min-height:40px;border:0;border-radius:12px;background:color-mix(in srgb,var(--st-gefahr) 8%,transparent);color:color-mix(in srgb,var(--st-gefahr) 82%,var(--wa-tx));font-size:14px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen>.btn:hover:not(:disabled){background:color-mix(in srgb,var(--st-gefahr) 13%,transparent)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chips{gap:8px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chip{min-height:32px;height:32px;padding:0 12px;border:1px solid var(--km-linie);background:transparent;font-size:14px;font-weight:400;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chip[aria-pressed="true"]{background:var(--km-an);border-color:var(--km-an-linie);color:var(--km-an-tx);font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-liste{gap:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf{margin:0 8px;border:0;border-radius:12px;background:transparent}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf:hover{background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf:has(>.dt-anf-detail){background:var(--km-gewaehlt)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-kopf{min-height:72px;padding:0 12px;gap:12px;border-radius:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text{gap:3px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text b{font-size:16px;line-height:21px;font-weight:400;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf.u .dt-anf-text b{font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-text small{font-size:14px;line-height:20px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-frist{padding:2px 10px;background:var(--km-feld);font-size:12px;font-weight:500;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-frist.u{background:color-mix(in srgb,var(--st-gefahr) 10%,transparent);color:color-mix(in srgb,var(--st-gefahr) 82%,var(--wa-tx))}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-detail{gap:10px;padding:0 12px 14px;font-size:14.2px;line-height:19px;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-empf{gap:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-empf li{align-items:center;min-height:36px;border-top:1px solid var(--km-linie)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-empf li small{font-size:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-aktionen .btn{min-height:36px;height:36px;padding:0 16px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-neu{gap:12px;padding:16px;border:0;border-radius:16px;background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-neu h3{font-size:17px;font-weight:600;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-feld>span,#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-feld>legend{font-size:13px;font-weight:500;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-feld :is(input[type=search],textarea),#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-feld .jw-knopf,#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-frist .datum-feld{min-height:44px;border-color:transparent;border-radius:10px;background:var(--wa-feld);font-size:15px;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-ma input:checked{background:var(--wa-knopf);border-color:var(--wa-knopf)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anf-erledigt summary{font-size:14px;font-weight:500;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .dt-keine{padding:12px 0;font-size:14px;color:var(--wa-meta)}
+@media (pointer:coarse){#komm-maquette#komm-maquette#komm-maquette.teamapp .dt-chip{height:auto;min-height:var(--tap)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .dt-anforderungen .btn{height:auto;min-height:var(--tap)}}

@@ -62,4 +62,15 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(R).toContain(P + " #left .row{min-height:72px;margin:0 8px;padding:0 12px;gap:13px;border:0;border-radius:12px;background-color:transparent;background-image:none;box-shadow:none}");
     expect(R).not.toMatch(/!important/);
   });
+  it("⑥ « Anforderungen › verwalten » : lignes plates, UN bouton vert, le retard par la pastille seule (plus de carte bordée)", () => {
+    const A = D.slice(D.indexOf("/* §40 · KOMM-12 ⑧"));
+    expect(A).toContain(P + " .dt-anf{margin:0 8px;border:0;border-radius:12px;background:transparent}");
+    expect(A).toContain(P + " .dt-anf-kopf{min-height:72px;padding:0 12px;gap:12px;border-radius:12px}");
+    expect(A).toContain(P + " .dt-anf-text b{font-size:16px;line-height:21px;font-weight:400;color:var(--wa-tx)}");
+    expect(A).toContain(P + " .dt-anforderungen .btn.pri{border-color:transparent;background:var(--wa-knopf);color:#fff}");
+    expect(A).toContain(P + ' .dt-chip[aria-pressed="true"]{background:var(--km-an);border-color:var(--km-an-linie);color:var(--km-an-tx);font-weight:500}');
+    expect(A).not.toMatch(/\.dt-anf\.u\{[^}]*border/);   // le retard ne borde plus la ligne
+    expect(A).toContain("@media (pointer:coarse){" + P + " .dt-chip{height:auto;min-height:var(--tap)}");   // loi du pouce : 44 au toucher
+    expect(A).not.toMatch(/!important/);
+  });
 });
