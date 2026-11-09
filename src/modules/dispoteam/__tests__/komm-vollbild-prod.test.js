@@ -28,4 +28,9 @@ describe("KOMM-11 · Vollbild — capture de prod", () => {
     expect(t).not.toContain("disabled={!erlaubt}");
     expect(t).not.toContain("disabled={!dringendOk}");
   });
+  it("⑤ « Ganzes Team » relu à l'ouverture et quand l'annuaire arrive (pas seulement au montage de DispoTeamKopf)", () => {
+    const t = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
+    expect(t).toContain("gruppeLaden(meinIch, dispoProfiles).catch(");
+    expect(t).toContain("}, [meinIch, dispoProfiles, teamOffen]);");
+  });
 });
