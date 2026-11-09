@@ -57,7 +57,7 @@ function useBreit() {
   return b;
 }
 
-function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s }) {
+function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s }) {
   // M4 : la quittance de lecture (n°303) — fausse en vue empruntée, comme MaChat de prod
   const quittiert = maAnsichtLesequittung(viewAs).quittiert;
   // M4 : le vrai compte des Mitteilungen = la pastille de la cloche du MA (même destinataire que l'en-tête)
@@ -77,7 +77,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast });
   const pz = usePaletteTeam();   // monde palette : les compteurs de team.png (Für dich 14, Mitteilungen 20) ; null en production
   const push = useTeamPush({ nurLesen });   // B1-r5 : bandeau « Benachrichtigungen aus » sur la vraie permission
-  const gesendet = useTeamMaGesendet(name);
+  const gesendet = useTeamMaGesendet(name, { antraege: hostAntraege, meId: me && me.id });   // FIX-TEAM 09.11 (A, n°6) : la MÊME source que la bande Josan (antraege de l'hôte)
   const fd = useTeamFuerDich({ me, nurLesen, toast, tt });
   const breit = useBreit();
   const qc = useQueryClient();
