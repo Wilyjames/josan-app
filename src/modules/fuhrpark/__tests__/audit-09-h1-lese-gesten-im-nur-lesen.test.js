@@ -43,7 +43,9 @@ describe("09-H1 · jede Lese-Geste ist kein Formular-Steuerelement", () => {
     expect(src).not.toMatch(/<button[^\n]*setHistorie\(/);
   });
   it("die Suche der Führerscheine ist ein LeseFeld", () => {
-    expect(src).toMatch(/<LeseFeld[^>]*placeholder=\{tt\("Mitarbeiter suchen …"\)\}/);
+    // 09.11.2026 (LAUF 4, FUHRPARK-SUCHE, lot 2) : la recherche est alignée sur <ListenFilter>, qui
+    // reçoit le MÊME échappement (`Eingabe={LeseFeld}`) ; le garde de la lecture seule tient toujours.
+    expect(src).toMatch(/<ListenFilter[^>]*platzhalter=\{tt\("Mitarbeiter suchen …"\)\}[^>]*Eingabe=\{LeseFeld\}/);
     expect(src).not.toMatch(/<input[^>]*placeholder=\{tt\("Mitarbeiter suchen …"\)\}/);
   });
   it("📮 Fahrzeugpostfach in der Zuordnung ist ein LeseKnopf", () => {
