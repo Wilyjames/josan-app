@@ -7,7 +7,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { standardFaden } from "../heldImmer.js";
-import TeamChats from "../TeamChats.jsx";
+import TeamChats, { FuerDichRechts } from "../TeamChats.jsx";
 import { MA_APP_TOKENS_CSS } from "../../../styles/ma-app-tokens.js";
 
 const CSS = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
@@ -48,6 +48,14 @@ describe("Team · bureau", () => {
     const B1 = readFileSync(new URL("../team-b1.css", import.meta.url), "utf8");
     expect(B1).toContain(".maapp .mx-team-push small{position:absolute;width:calc(var(--sp-1)/4);height:calc(var(--sp-1)/4);overflow:hidden;clip-path:inset(50%);white-space:nowrap}");
     expect(B1).not.toMatch(/\.mx-team-push small\{display:(block|none)/);
+  });
+  it("⑥ (A 01:32Z, finesse) Für dich / Gesendet au bureau : dans la colonne liste, le fil ouvert reste à droite, sinon le mot « Für dich »", () => {
+    const src = readFileSync(new URL("../TeamMaB1.jsx", import.meta.url), "utf8");
+    expect(src).toContain('const filOffen = !!aktiv && (ansicht === "fil" || (breit && (ansicht === "todo" || ansicht === "sent")));');
+    expect(src).toContain('<div className="mx-tc">{fil || unterEl || <FuerDichRechts />}</div>');
+    expect(src).toMatch(/return <>\{dk\(<TeamGesendet /);
+    expect(src).toMatch(/return <>\{dk\(<TeamFuerDich /);
+    expect(renderToStaticMarkup(<FuerDichRechts />)).toContain('data-anker="ma-team-b1.fuer-dich-rechts"');
   });
   it("④ liste plus large, plancher 421", () => {
     expect(MA_APP_TOKENS_CSS).toMatch(/--mx-team-liste-b:clamp\(421px,34vw,500px\);/);

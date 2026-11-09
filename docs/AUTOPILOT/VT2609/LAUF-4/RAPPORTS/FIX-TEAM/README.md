@@ -24,23 +24,35 @@ Captures : à gauche la maquette, à droite l'app (`*-maquette-app.png`) ; `app-
 | b909dc97bd | Densité de team-app.html#ma : ligne 72 (maquette 74), avatar 44, titre 15 encre 600, heure 11,5, aperçu 13 clair | team-dichte |
 | 0b99a6ae5c | Plus de couleur : chaque Hinweis de Für dich prend la couleur et le pictogramme de sa Stelle (table partagée) | team-hinweise-farbe |
 
+### Audit de parité (A 00:35Z) : gestes perdus, rétablis sur le même chemin serveur que l'ancien MaChat
+
+| Commit | Geste | Banc (mutants rouges) · sonde |
+|---|---|---|
+| f15d21b033 | B1 « Privat schreiben » : pastilles des collègues dans le fil Baustelle → chatRepository.direktOeffnen → fil « direkt » | team-privat-schreiben · werkzeug/privat-schreiben.cjs |
+| 9b77b7c2b1 | B2 écrire dans un groupe Allgemein/Projekt → gruppenServer.senden(id, entwurfId, t, false) + relecture | team-gruppe-schreiben · werkzeug/gruppe-schreiben.cjs |
+| e4feee41ef | B3 « Mein Status » (MeinStatus → statusRepository.setzen) en tête de Für dich — décision : le coin personnel du MA | team-mein-status |
+| 12a8672720 | G1 fil Dispo : modifier / supprimer son message 30 min (règle de l'ancien MaChat) ; en-tête Disposition en émoticône | team-dispo-aendern · werkzeug/dispo-aendern.cjs |
+| 39030aca48 | G4 Hinweise cliquables → cible (Stelle d'abord ; « antr » → Gesendet de Team, plus la page orpheline) + lus si quittiert | team-hinweis-tippen · werkzeug/hinweis-tippen.cjs |
+| 1a334989ab | G2 recherche (trifft de l'ancien écran : titre, aperçu, collègues ; fils et annuaire) | team-suche · werkzeug/team-suche.cjs |
+| 4aa5a62858 | Bureau sans Einsatz : fil Disposition d'office (accueil seulement sans aucun fil) ; bandeau Benachrichtigungen sur une ligne (A 01:04Z) | team-bureau ①⑤ |
+
 ## Captures finales (maquette à gauche | app à droite)
 
 - `final-412-reel-dorian-maquette-app.png`, `final-1440-reel-dorian-maquette-app.png` — monde réel (dorian, chantier aujourd'hui ; au bureau le fil du chantier est ouvert d'office).
 - `final-412-vide-milan-sans-planning-maquette-app.png`, `final-1440-vide-milan-sans-planning-maquette-app.png` — MA sans planning
   (la démo n'a pas de MA totalement vide ; milan et timon n'ont aucun Einsatz) : carte « Heute kein Einsatz », accueil du volet droit au bureau.
 
-## Porte pixel (scripts/portes.mjs --nur ma --sans-build, tête 0b99a6ae5c)
+## Porte pixel (scripts/portes.mjs --nur ma --sans-build, tête 4aa5a62858)
 
 | écran | 390 | bureau | sombre 390 |
 |---|---|---|---|
-| Team | 35,65 % · ROUGE | brut 9,99 % · masqué T-LOGO 9,79 % · ROUGE | stable 90,34 % |
+| Team | 38,08 % · ROUGE | brut 11,41 % · masqué T-LOGO 11,21 % · ROUGE | stable 90,48 % |
 | Heute, Plan, Stunden, Tank, Material | inchangés, VERT | inchangés, VERT | VERT |
 
 **Team ROUGE consigné « écart voulu, ordre de Wilfrid 09.11 00:1xZ » (décision de A 00:23Z)** : la porte compare à `palette/ecrans/team.png`
 (initiales, ordre de la maquette, pilule Mitteilungen, en-tête titre seul, lignes de 78). Les ordres de Wilfrid déplacent chaque rangée
-(chantier d'abord puis par dernier message, bande sous la carte, densité 72) ; au bureau le volet droit montre le fil du jour au lieu de
-« Wähle einen Chat » et la liste est plus large. Aucune borne montée, rien de masqué. Avant ces ordres : Team 390 4,79 %, bureau 2,97 % masqué.
+(chantier d'abord puis par dernier message, bande sous la carte, densité 72, champ de recherche) ; au bureau le volet droit montre le fil du jour
+au lieu de « Wähle einen Chat » et la liste est plus large. Aucune borne montée, rien de masqué. Avant ces ordres : Team 390 4,79 %, bureau 2,97 % masqué.
 **Sombre Team : pas d'image sombre de palette, la mesure n'est pas comparable — ignorée.**
 
 ## Coordination

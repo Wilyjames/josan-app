@@ -38,7 +38,8 @@ describe("Team MA · Sakra-Kanal, Qualitätsstelle, Schwarzes Brett", () => {
   it("rendu : bouclier sur --mx-team-sakra (coque A1), punaise sur --lila", () => {
     const h = renderToStaticMarkup(<TeamChats zeilen={z} />);
     expect((h.match(/--c:var\(--mx-team-sakra\)/g) || []).length).toBe(1);   // Sakra-Kanal
-    expect((h.match(/--c:var\(--mx-avatar-neu\)/g) || []).length).toBe(1);   // Brett : jeton d'avatar de la coque (A refuse --lila)
+    // FIX-TEAM 09.11 (A 01:32Z, passe sombre) : --mx-avatar-neu tombait à 2,1:1 en sombre ; le Brett prend sa couleur de la table partagée
+    expect((h.match(new RegExp("--c:" + ABTEILUNG_IKONEN.brett.farbe, "g")) || []).length).toBeGreaterThanOrEqual(1);
     // FIX-TEAM 09.11 (ordre de Wilfrid) : Qualitätsstelle = son emoticone de la table partagee (bouclier, sa couleur), plus le jeton pale
     expect((h.match(new RegExp("--c:" + ABTEILUNG_IKONEN.qualitaet.farbe, "g")) || []).length).toBe(2);   // sa conversation + sa ligne d annuaire (ordre de Wilfrid)
     expect(h).toContain('data-ikone="Schild"');

@@ -61,7 +61,9 @@ export const MA_APP_TOKENS_CSS = `
      vert des non-lus et des compteurs de pilules ; action « Anträge & Belege » ; pilule active. */
   --mx-team-held-a:#045244;
   --mx-team-held-b:#0B9675;
-  --mx-team-bau:#E68B00;
+  /* FIX-TEAM 09.11 (A 01:32Z, passe sombre) : #E68B00 donnait 2,61:1 à l'icône blanche (< 3:1, clair ET sombre) ;
+     l'or-brun de la maquette team-app.html#ma (#B7832F, mesuré) donne 3,33:1. */
+  --mx-team-bau:#B7832F;
   --mx-team-alle:#208FDE;
   --mx-team-unterweisung:#6B90A3;
   --mx-team-sakra:#7B5CD1;
