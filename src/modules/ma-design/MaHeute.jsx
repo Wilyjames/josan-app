@@ -386,7 +386,7 @@ export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onP
         {onPlan ? <button type="button" className="mx-r" onClick={onPlan}>{tt("Zum Plan")}</button> : null}</div>
       <div className="mx-week">
         {tage.map((t) => { const s = t.schichten[0] || null; return (
-          <button type="button" key={t.tag} className={"mx-day" + (t.heute ? " today" : "") + (s ? "" : " off")} data-anker="start.ma.tag" data-tag={t.tag}
+          <button type="button" key={t.tag} className={"mx-day" + (t.heute ? " today" : "") + (s ? "" : " off")} data-anker="start.ma.tag" data-tag={t.tag} title={s && s.baustelle ? String(s.baustelle) : undefined}
             aria-current={t.heute ? "date" : undefined} onClick={() => (s ? onTag && onTag(t, s) : onPlan && onPlan())}>
             {tt(t.kurz)}<b>{String(t.nr).padStart(2, "0")}</b><i>{s ? kurz(s.baustelle) + (t.schichten.length > 1 ? "+" : "") : tt("frei")}</i>
           </button>); })}
