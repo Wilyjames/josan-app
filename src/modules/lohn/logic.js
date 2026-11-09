@@ -248,7 +248,7 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
     brutto,
     netMin: base.net,
     ausfallBezahlt,   // D2 : une Schicht qui attend son constat n'arrive pas ici — les portes la retiennent avant (`konstatOffen`)
-    ist: base.ist,        // true = heures IST (pointage) utilisées
+    ist: base.ist, ...(istEinsatz(e, istRec).abrechnung ? { lmEntschieden: true } : {}),   // rmh0 L2 : le décompte du Lohn-Manager voyage avec la ligne        // true = heures IST (pointage) utilisées
     // n°275 (balayage de famille) : la PLAGE effectivement retenue voyage avec
     // le montant. Sans elle, les écrans reprenaient `e.uhrzeit` — le plan — à
     // côté d'un `netMin` réel : mesuré le 19.08, « 07:00-15:00 · 4:00 » sur la
@@ -1763,7 +1763,7 @@ export function lohnSonderfall(name, tagIso, karte = undefined) {
  *  `{ tage: [{tag, minuten, satz, eur}], minuten, eur, sonder }` — `eur`
  *  EXACT, l'arrondi tombe une fois sur la ligne du mois (n°230). */
 export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = null } = {}) {   // LN-KONFORMITÄT : `sd` — der Stichtag `mindestAusAb` der Stammdaten (ohne sd : der Standard)
-  const jeTag = {}; const gearbeitet = {};
+  const jeTag = {}; const gearbeitet = {}; const lmTag = {};
   for (const r of rows || []) {
     const L = r && r.L; if (!L) continue;
     // `date` arrive en Date (la paie) ou déjà en jour ISO (le Nachweis) — les
@@ -1771,6 +1771,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     const roh = r.date instanceof Date ? isoDay(r.date) : String(r.date || "").slice(0, 10);
     const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : ""; if (!tag) continue;
     (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +(L.netMin != null ? L.netMin : L.net) || 0, rate: +L.rate || 0 });   // R3.3 : `lohnVoll` rend `net` (les écrans du Lohn-Monat, du Verlauf et du PDF), `lohnEinsatz` `netMin`
+    if (L.lmEntschieden === true || r.lmEntschieden === true) lmTag[tag] = true;
     // rmh0 (Wilfrid 09.11.2026) : à partir de MINDEST_V2_AB, seul un jour TRAVAILLÉ
     // ouvre le plancher — une ligne qui n'est ni Ausfall ni à 0 minute.
     if (!mindestZeileIstAusfall(r) && (+(L.netMin != null ? L.netMin : L.net) || 0) > 0) gearbeitet[tag] = true;
@@ -1783,6 +1784,7 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     const v2 = tag >= MINDEST_V2_AB;   // rmh0 : la décision du 09.11 remplace LN-KONFORMITÄT (mindestAusAb) à partir de ce jour
     if (!v2 && lnAbgleichGilt(sd, "mindestAusAb", tag)) continue;   // 05.11.2026 · LN-KONFORMITÄT : die Lohnnachweise kennen keinen 8-h-Boden (2-h-Schichten mit 2 h bezahlt) — ab sd.mindestAusAb (Standard 01.09.2026) aus
     if (v2 && !gearbeitet[tag]) continue;   // Ausfall seul, absence, Urlaub, Krank : rien
+    if (v2 && LOHN_MANAGER_IST_VOR_BODEN && lmTag[tag]) continue;   // rmh0 L2 : le Lohn-Manager a tranché ce jour — sa valeur est finale, même sous 8 h
     if (lohnSonderfall(name, tag, sonderfaelle)) { sonder += 1; continue; }
     const a = mindestAufstockung(jeTag[tag]);
     if (!a) continue;
@@ -2005,3 +2007,10 @@ export function mindestZeileIstAusfall(r) {
   const st = String((r && (r.status || (r.e && r.e.status) || (r.L && r.L.status))) || "").toLowerCase();
   return st.startsWith("ausfall");
 }
+// rmh0 L2 (choix provisoire de A, dit à Wilfrid, 09.11.2026) — L'IST DU
+// LOHN-MANAGER L'EMPORTE SUR LE PLANCHER. Un jour dont une ligne porte un
+// décompte du Lohn-Manager (istEinsatz → abrechnung : la case state:ist de
+// l'Einsatz, « dernière saisie gagne ») ne reçoit PAS d'Aufstockung : 6 h
+// saisies → 6 h payées. Basculer (le plancher par-dessus le décompte) =
+// passer cette constante à false, rien d'autre.
+export const LOHN_MANAGER_IST_VOR_BODEN = true;

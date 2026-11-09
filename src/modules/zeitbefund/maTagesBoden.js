@@ -8,6 +8,7 @@
 //  est portée par la DERNIÈRE ligne de ce jour (une seule fois par jour).
 //  Modèle « argent 1006 » : ces minutes se paient (ligne Aufstockung8h) ;
 //  elles n'entrent pas dans l'Arbeitszeitkonto (pas de double paiement).
+//  rmh0 L2 : un jour décompté par le Lohn-Manager (sp.abrechnung) est final.
 // ============================================================
 import { mindestJeTag } from "../lohn/logic.js";
 import { isoDay } from "../../lib/dates.js";
@@ -15,7 +16,7 @@ import { isoDay } from "../../lib/dates.js";
 export function maTagesBoden(zeilen, { name = "", sd = null } = {}) {
   const liste = (zeilen || []).filter((r) => r && r.e && r.e.date);
   // Le taux ne sert qu'à l'argent : 1 ici, seules les MINUTES sont lues.
-  const m = mindestJeTag(liste.map((r) => ({ date: r.e.date, status: r.e.status, L: { netMin: +r.net || 0, rate: 1 } })), { name, sd });
+  const m = mindestJeTag(liste.map((r) => ({ date: r.e.date, status: r.e.status, L: { netMin: +r.net || 0, rate: 1, lmEntschieden: !!(r.e.sp && r.e.sp.abrechnung) } })), { name, sd });
   const jeTag = new Map(m.tage.map((t) => [t.tag, t.minuten]));
   const letzte = new Map();
   for (const r of liste) { const t = isoDay(r.e.date); if (jeTag.has(t)) letzte.set(t, r); }

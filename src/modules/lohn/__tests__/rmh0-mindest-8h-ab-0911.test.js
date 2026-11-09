@@ -60,3 +60,28 @@ describe("rmh0 · le Lohn-Monat paie la ligne 1006, minutes réelles intactes", 
     expect(res.rows[0].mindest || 0).toBe(0);
   });
 });
+
+// rmh0 L2 — décision nommée (choix provisoire de A, dit à Wilfrid) : l'Ist du
+// Lohn-Manager (décompte, istEinsatz → abrechnung) l'emporte sur le plancher,
+// même sous 8 h ; une seule constante (LOHN_MANAGER_IST_VOR_BODEN) bascule.
+import { LOHN_MANAGER_IST_VOR_BODEN } from "../logic.js";
+describe("rmh0 L2 · le décompte du Lohn-Manager est final", () => {
+  it("la constante est posée (true)", () => expect(LOHN_MANAGER_IST_VOR_BODEN).toBe(true));
+  it("6 h décomptées le 10.11 → 6 h payées, pas d'Aufstockung", () => {
+    const befund = { istFuer: () => ({ von: "08:00", bis: "14:00", abrechnung: { minuten: 360 } }) };
+    const res = berechneLohnMonat({ einsaetze: [schicht("08:00", "16:30", "2026-11-10")], sd, konfig: { nurBestaetigt: false }, monat: "2026-11", befund });
+    const A = res.rows[0];
+    expect(A.rows[0].L.netMin).toBe(360);
+    expect(A.rows[0].L.lmEntschieden).toBe(true);
+    expect(A.mindest || 0).toBe(0);
+  });
+  it("sans décompte (même jour, 6 h au plan) : le plancher paie 2 h", () => {
+    const res = berechneLohnMonat({ einsaetze: [schicht("08:00", "14:00", "2026-11-10")], sd, konfig: { nurBestaetigt: false }, monat: "2026-11" });
+    expect(res.rows[0].mindest).toBe(30);
+    expect(res.rows[0].rows[0].L.lmEntschieden).toBeUndefined();
+  });
+  it("le juge : une ligne lmEntschieden ferme le jour entier", () => {
+    expect(mindestJeTag([zeile("2026-11-10", 120, { L: { netMin: 120, rate: 15, lmEntschieden: true } })], { sd: {} }).eur).toBe(0);
+    expect(mindestJeTag([zeile("2026-11-10", 120), { date: "2026-11-10", lmEntschieden: true, L: { netMin: 60, rate: 15 } }], { sd: {} }).eur).toBe(0);
+  });
+});

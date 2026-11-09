@@ -38,3 +38,10 @@ describe("rmh0 · l'écran Stunden", () => {
     expect(readFileSync(new URL("../../zeitbefund/maTagesBoden.js", import.meta.url), "utf8")).toContain('import { mindestJeTag } from "../lohn/logic.js";');
   });
 });
+
+describe("rmh0 L2 · le MA voit la valeur du Lohn-Manager", () => {
+  it("un jour décompté (sp.abrechnung) : pas de +8-h-Minimum", () => {
+    expect(maTagesBoden([z(e("g", 10, 360, { sp: { echt: 360, istZeit: true, abrechnung: { label: "LN", minuten: 360 } } }))]).size).toBe(0);
+    expect(maTagesBoden([z(e("h", 10, 360))]).get("h")).toBe(120);
+  });
+});
