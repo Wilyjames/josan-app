@@ -147,8 +147,6 @@ export function anforderungBezug(cur) {
   const m = /^g:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.exec(c);
   return m ? { konv: "gruppe:" + m[1].toLowerCase() } : null;
 }
-const EINGANG_TEXT = Object.freeze({ urlaub: "Urlaubsantrag", krank: "Krankmeldung", abwesend: "Abwesenheit", vorschuss: "Vorschuss", schicht_tausch: "Schicht-Tausch", gespraech: "Gespräch", ln: "Leistungsnachweis", tankbeleg: "Tankbeleg" });
-const EINGANG_WEITER = Object.freeze({ urlaub: "Anträge", krank: "Anträge", abwesend: "Anträge", vorschuss: "Anträge", schicht_tausch: "Anträge", gespraech: "Anträge" });
 
 /**
  * La liste « Chats » : épinglés d'abord (Alle Mitarbeiter, Ganzes Team), puis les
@@ -162,17 +160,20 @@ export function dringendUngelesen(g) { return !!g && Number(g.dringend_ungelesen
 export function alleDringendUngelesen(nachrichten) { return (Array.isArray(nachrichten) ? nachrichten : []).some((n) => n && n.dringend === true && !n.gelesen && !n.mein && !n.zurueckgezogen); }
 
 export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, maFaeden = null, alleProfil = null, abteilungName = () => "" } = {}) {
+  // HOTFIX 09.11 (Wilfrid, via A) : DEUX CÔTÉS, jamais mélangés — `seite` "dispo" (Büro : Ganzes Team, collègues, groupes
+  //  Dispo, Archiv) puis "ma" (Alle Mitarbeiter, Brett, chantiers, fils des Mitarbeiter). Le tri par dernier message se fait
+  //  DANS chaque côté ; les épinglés restent en tête de LEUR côté.
   const zeilen = [];
   const al = alle && alle.nachrichten ? alle.nachrichten : [];
   const la = al[al.length - 1] || null;
-  zeilen.push({ id: FIX.alle, art: "grp", titel: (alleProfil && alleProfil.name) || "Alle Mitarbeiter", bild: (alleProfil && alleProfil.bild) || null, farbe: GRP.alle,   /* KOMM-12 : nom et photo du serveur (20261109110700) */
+  zeilen.push({ id: FIX.alle, seite: "ma", art: "grp", titel: (alleProfil && alleProfil.name) || "Alle Mitarbeiter", bild: (alleProfil && alleProfil.bild) || null, farbe: GRP.alle,   /* KOMM-12 : nom et photo du serveur (20261109110700) */
     ikone: "mega", pin: true, ts: la ? la.ts : "",
     tm: la ? zeileZeit(la.ts, jetzt) : "", wer: la && !la.mein ? (la.wer || "") + ": " : "", pv: la ? (la.zurueckgezogen ? "Nachricht zurückgezogen" : la.text || "") : (alle && alle.fehlt ? "gerade nicht lesbar" : ""),
     mein: !!(la && la.mein), u: alle ? alle.ungelesen || 0 : 0, urg: !!(alle && alle.dringendU), leer: !alle || !alle.mitglied });
   // Schwarzes Brett (state:anschlaege) : le dernier Aushang, épinglé (D10).
   if (Array.isArray(brett)) {
     const b = brett.reduce((x, a) => (!x || String(a && a.ts) > String(x.ts) ? a : x), null);
-    zeilen.push({ id: FIX.brett, art: "grp", titel: "Schwarzes Brett", farbe: GRP.brett, ikone: "pin", pin: true, ts: b ? b.ts : "", tm: b ? zeileZeit(b.ts, jetzt) : "",
+    zeilen.push({ id: FIX.brett, seite: "ma", art: "grp", titel: "Schwarzes Brett", farbe: GRP.brett, ikone: "pin", pin: true, ts: b ? b.ts : "", tm: b ? zeileZeit(b.ts, jetzt) : "",
       wer: b && b.von ? b.von + ": " : "", pv: b ? "Aushang: " + (b.titel || "") : "Keine Aushänge", mein: false, u: 0, urg: false });
   }
   const gm = gruppe && gruppe.nachrichten ? gruppe.nachrichten : [];
@@ -181,17 +182,13 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   /* KOMM-12 (ordre de Wilfrid) : le nom et la photo du groupe viennent du serveur quand 20261109100000 est posée ;
      sans elle gruppeProfil rend « Dispo » et aucune photo, et la ligne garde exactement l'aspect d'avant. */
   const gp = (gruppe && gruppe.profil) || null;
-  zeilen.push({ id: FIX.team, art: "grp", titel: (gp && gp.vomServer && gp.name) || "Ganzes Team", bild: gp ? gp.bild : null, farbe: GRP.team, ikone: "group", pin: true, ts: lg ? lg.ts : "",
+  zeilen.push({ id: FIX.team, seite: "dispo", art: "grp", titel: (gp && gp.vomServer && gp.name) || "Ganzes Team", bild: gp ? gp.bild : null, farbe: GRP.team, ikone: "group", pin: true, ts: lg ? lg.ts : "",
     tm: lg ? zeileZeit(lg.ts, jetzt) : "", wer: lg && !vonMir(lg) ? String(lg.fromName || "").split(" ")[0] + ": " : "",
     pv: lg ? vorschau(lg) : (gruppe && gruppe.bereit ? "" : "gerade nicht lesbar"), mein: vonMir(lg), u: gruppeU || 0, urg: false, leer: !gruppe || !gruppe.bereit });
-  // Eingänge von Mitarbeitern (team_eingaenge_lesen, NO-06) : le dernier, épinglé ; non lus = sans Empfangsbestätigung.
-  if (Array.isArray(eingaenge)) {
-    const e = eingaenge[0] || null;
-    zeilen.push({ id: FIX.eingang, art: "grp", titel: "Eingänge von Mitarbeitern", farbe: GRP.eingang, ikone: "inbox", pin: true, ts: e ? e.ts : "", tm: e ? zeileZeit(e.ts, jetzt) : "",
-      wer: e && e.wer ? e.wer + ": " : "", pv: e ? "Eingang: " + (EINGANG_TEXT[e.art] || "Eingang") + " · weiter in " + (EINGANG_WEITER[e.art] || "Postfach") + (abteilungName(e.abteilung) ? " · " + abteilungName(e.abteilung) : "") : "Keine Eingänge",   // E13 : l'Abteilung qui reçoit, comme l'image
-      mein: false, u: eingaenge.filter((x) => !x.bestaetigt_am && !x.mein).length, urg: false });
-  }
-  const dms = gespraeche.map((k) => ({ id: "dm:" + k.email, email: k.email, art: "dm", titel: k.anzeige || k.name || k.email, farbe: avatarFarbe(k.email), ini: initialen(k.anzeige || k.name),
+  // HOTFIX 09.11 : « Eingänge von Mitarbeitern » n'est PLUS une ligne de chat — c'est un flux d'avis AUTOMATIQUES
+  //  (« Eingang: Urlaubsantrag · weiter in Anträge ») ; chaque Eingang vit dans Anfragen / Postfach. Rien n'est effacé.
+  void eingaenge; void abteilungName;
+  const dms = gespraeche.map((k) => ({ id: "dm:" + k.email, seite: "dispo", email: k.email, art: "dm", titel: k.anzeige || k.name || k.email, farbe: avatarFarbe(k.email), ini: initialen(k.anzeige || k.name),
     ts: k.letzte ? k.letzte.ts : "", tm: k.letzte ? zeileZeit(k.letzte.ts, jetzt) : "", wer: "", mein: !!(k.letzte && k.letzte.mein), stand: k.stand || null,
     pv: k.letzte ? (k.letzte.art ? k.letzte.art + ": " : "") + (k.letzte.inhalt || "") : "", u: k.ungelesen || 0, urg: !!k.dringend, pin: false }));
   // Les groupes team_gruppen (chat/gruppen.js) : une ligne par groupe, comme les autres fils.
@@ -203,7 +200,8 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     if (!g || !g.id) continue;
     const grpFarbe = (!g.archiviert && grpFarben[grpRang++]) || GRP.gruppe;
     const l = g.letzte || null;
-    dms.push({ id: "g:" + g.id, art: "grp", titel: g.name || "Gruppe", farbe: grpFarbe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
+    // HOTFIX 09.11 : un groupe est du côté Dispo ; une Unterweisung s'adresse aux Mitarbeiter
+    dms.push({ id: "g:" + g.id, seite: g.typ === "unterweisung" ? "ma" : "dispo", art: "grp", titel: g.name || "Gruppe", farbe: grpFarbe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
       // KOMM-DESIGN-6 · API f (B.k7-s) : `ungelesen` (non-lus) quand le serveur le rend, sinon `offen` (confirmations dues) ;
       // l'auteur en préfixe sauf pour mes messages (`letzte.mein`).
       wer: l && l.wer && !l.mein ? l.wer + ": " : "", mein: !!(l && l.mein), pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "",
@@ -214,7 +212,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   for (const b of Array.isArray(baustellen) ? baustellen : []) {
     const f = b && b.faden; if (!f || !f.id) continue;
     const l = b.letzte || null;
-    dms.push({ id: "bs:" + f.id, konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : avatarFarbe(f.baustelle || f.id), ikone: "site",   // KOMM-12 (Wilfrid : « pourquoi les couleurs ne sont pas là ? ») : chaque chantier SA couleur
+    dms.push({ id: "bs:" + f.id, seite: "ma", konvId: f.id, art: "grp", titel: f.baustelle || "Baustelle", farbe: f.archiviert ? GRP.siteZu : avatarFarbe(f.baustelle || f.id), ikone: "site",   // KOMM-12 (Wilfrid : « pourquoi les couleurs ne sont pas là ? ») : chaque chantier SA couleur
       ts: l ? l.ts : "", tm: l ? zeileZeit(l.ts, jetzt) : "", wer: l && l.wer ? l.wer + ": " : "", mein: false,
       pv: l ? (l.zurueckgezogen ? "Nachricht zurückgezogen" : String(l.text || (l.dateiName ? "📎 " + l.dateiName : ""))) : (f.zeitraumLabel || ""),
       u: Number(b.u) || 0, urg: false, pin: false, archiviert: !!f.archiviert });
@@ -223,7 +221,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   for (const f of Array.isArray(maFaeden) ? maFaeden : []) {
     const ma = f && f.ma; if (!ma || !ma.id) continue;
     const l = f.letzte || null;
-    dms.push({ id: "ma:" + ma.id, maId: ma.id, art: "ma", titel: ma.name || ma.id, farbe: avatarFarbe(ma.id), ini: initialen(ma.name || ""),
+    dms.push({ id: "ma:" + ma.id, seite: "ma", maId: ma.id, art: "ma", titel: ma.name || ma.id, farbe: avatarFarbe(ma.id), ini: initialen(ma.name || ""),
       ts: l ? l.ts : "", tm: l ? zeileZeit(l.ts, jetzt) : "", wer: "", mein: !!(l && l.from === "dispo"), pv: l ? String(l.text || "") : "",
       u: Number(f.u) || 0, urg: false, pin: false });
   }
@@ -231,12 +229,14 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
   zeilen.push(...dms);
   const sr = Array.isArray(showroom) ? showroom : [];
   const ls = sr.reduce((x, p) => (!x || String(p && p.ts) > String(x.ts) ? p : x), null);
-  zeilen.push({ id: FIX.archiv, art: "grp", titel: "Archiv Showroom", farbe: GRP.archiv, ikone: "archive", pin: false, ts: "",
+  zeilen.push({ id: FIX.archiv, seite: "dispo", art: "grp", titel: "Archiv Showroom", farbe: GRP.archiv, ikone: "archive", pin: false, ts: "",
     tm: ls ? zeileZeit(ls.ts, jetzt) : "", wer: ls && ls.fromName ? String(ls.fromName).split(" ")[0] + ": " : "", pv: ls ? String(ls.text || "") : "Nur lesen · alte Beiträge des Showrooms",
     mein: false, u: 0, urg: false, leer: !sr.length, archiviert: true });
+  // les deux côtés, dans l'ordre : Dispo puis Mitarbeiter (sort stable : épinglés, puis le plus récent d'abord, gardés)
+  const getrennt = [...zeilen.filter((z) => z.seite !== "ma"), ...zeilen.filter((z) => z.seite === "ma")];
   const q = String(suche || "").trim().toLowerCase();
   // « Archiviert » (chatsPanel de la maquette) : `archiv` true = seulement les archivés, false = seulement les autres, null = tous.
-  return zeilen.filter((z) => {
+  return getrennt.filter((z) => {
     if (archiv !== null && !!z.archiviert !== archiv) return false;
     if (q && !(z.titel + " " + z.pv).toLowerCase().includes(q)) return false;
     if (filter === "ungelesen") return z.u > 0;
@@ -245,6 +245,9 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     return true;
   });
 }
+
+/** HOTFIX 09.11 : le titre de chaque côté de la liste des chats. */
+export const SEITEN = Object.freeze({ dispo: "Disposition", ma: "Mitarbeiter" });
 
 /** Les bulles d'un fil, avec la pastille du jour (daypill) et `first` (premier d'une suite). */
 export function blasen(msgs, { istMein = () => false, jetzt = Date.now() } = {}) {

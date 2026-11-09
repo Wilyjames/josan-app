@@ -72,11 +72,13 @@ describe("E13 / E14 · aperçu des Eingänge, texte riche de la palette", () => 
   it("ohneZeichen : l'aperçu sans les marques (plain de la palette)", () => {
     expect(ohneZeichen("auf *14 Uhr*.")).toBe("auf 14 Uhr.");
   });
-  it("Eingänge : l'aperçu nomme l'Abteilung qui reçoit", () => {
+  // HOTFIX 09.11 (décision de Wilfrid, via A : « les messages automatiques du système ne doivent pas apparaître ») :
+  //  les Eingänge sont un flux d'avis automatiques — plus de ligne dans Chats, ni aperçu, ni compteur (ils vivent dans Anfragen).
+  it("Eingänge : plus de ligne dans la liste des chats (avis automatiques)", () => {
     const e = [{ id: "e1", art: "urlaub", abteilung: "verwaltung", ts: "2026-11-12T05:58:00Z", wer: "MA-17" }];
-    const z = chatZeilen({ eingaenge: e, abteilungName: (id) => (id === "verwaltung" ? "Verwaltung" : "") }).find((r) => r.titel === "Eingänge von Mitarbeitern");
-    expect(z.pv).toBe("Eingang: Urlaubsantrag · weiter in Anträge · Verwaltung");
-    expect(chatZeilen({ eingaenge: e }).find((r) => r.titel === "Eingänge von Mitarbeitern").pv).toBe("Eingang: Urlaubsantrag · weiter in Anträge");
+    const z = chatZeilen({ eingaenge: e, abteilungName: (id) => (id === "verwaltung" ? "Verwaltung" : "") });
+    expect(z.find((r) => r.titel === "Eingänge von Mitarbeitern")).toBeUndefined();
+    expect(z.filter((r) => r.u > 0)).toEqual([]);
   });
 });
 

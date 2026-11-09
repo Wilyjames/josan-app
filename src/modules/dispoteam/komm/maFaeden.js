@@ -21,12 +21,25 @@ export function maFaden(msgs, maId, themen) {
     .slice().sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
 }
 
-/** Les lignes Team : un Mitarbeiter par fil qui a au moins un message visible. → [{ ma, letzte, u }] */
+/** HOTFIX 09.11 (Wilfrid, via A) : un message AUTOMATIQUE du système dans le fil d'un Mitarbeiter — sans auteur humain.
+ *  Les messages écrits par la Dispo portent `von` (MaFaden, MsgsView) ; ceux que le système pose n'en ont pas (plan de la
+ *  semaine, relance du Wochenplan, décision d'Antrag), ou portent leur marque : avis d'absence (`abw:…`), relance LN (« 📄 »),
+ *  drapeau `auto`/`system`, plan (`planTag`). Ce que le Mitarbeiter écrit est toujours humain. Rien n'est effacé : le fil les montre. */
+export function istAutomatisch(m) {
+  if (!m || m.from === "ma") return false;
+  if (m.auto || m.system || m.automatisch || m.planTag) return true;
+  if (String(m.id || "").startsWith("abw:")) return true;
+  if (m.topic === "antrag") return true;
+  if (m.topic === "ln" && /^📄/.test(String(m.text || "").trim())) return true;
+  return !String(m.von || "").trim();
+}
+
+/** Les lignes Team : un Mitarbeiter par fil qui a au moins un message visible ÉCRIT PAR UN HUMAIN (aperçu et compteur sans les automatiques). → [{ ma, letzte, u }] */
 export function maFaedenListe(mitarbeiter, msgs, themen) {
   const t = erlaubteThemen(themen);
   const je = new Map();
   for (const m of Array.isArray(msgs) ? msgs : []) {
-    if (!m || !m.maId || !t.includes(msgTopic(m))) continue;
+    if (!m || !m.maId || !t.includes(msgTopic(m)) || istAutomatisch(m)) continue;
     const e = je.get(m.maId) || { letzte: null, u: 0 };
     if (!e.letzte || String(m.ts || "") > String(e.letzte.ts || "")) e.letzte = m;
     if (m.from === "ma" && !m.rd) e.u += 1;
