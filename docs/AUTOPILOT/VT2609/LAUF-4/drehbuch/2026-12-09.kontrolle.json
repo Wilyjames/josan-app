@@ -855,7 +855,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    }
   },
   {
@@ -920,7 +920,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.deletePushSubscription#kontrolle"
@@ -990,7 +990,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.deletePushSubscription#kontrolle"
@@ -1121,7 +1121,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    }
   },
   {
@@ -1194,7 +1194,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushGeraetAbgleichen#kontrolle"
@@ -1272,7 +1272,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushGeraetAbgleichen#kontrolle"
@@ -1390,7 +1390,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    }
   },
   {
@@ -1457,7 +1457,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushProbeAnfordern#kontrolle"
@@ -1529,7 +1529,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushProbeAnfordern#kontrolle"
@@ -1659,7 +1659,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    }
   },
   {
@@ -1731,7 +1731,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.savePushSubscription#kontrolle"
@@ -1808,7 +1808,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.savePushSubscription#kontrolle"
@@ -3524,7 +3524,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -4099,7 +4099,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -4173,7 +4173,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -4416,7 +4416,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|master|rechte-entzug|meldungen|einsatzleiter#kontrolle"
@@ -5125,7 +5125,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.deletePushSubscription#kontrolle"
@@ -5195,7 +5195,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushGeraetAbgleichen#kontrolle"
@@ -5259,7 +5259,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushProbeAnfordern#kontrolle"
@@ -5328,7 +5328,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.savePushSubscription#kontrolle"
@@ -6519,7 +6519,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.deletePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › deaktivieren (src/modules/notifications/push.js:275) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.deletePushSubscription#kontrolle"
@@ -6594,7 +6594,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushGeraetAbgleichen : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:198) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushGeraetAbgleichen#kontrolle"
@@ -6663,7 +6663,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.pushProbeAnfordern : ansicht « ma », chemin « Profil › Benachrichtigungen › Test senden (src/modules/notifications/push.js:290) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.pushProbeAnfordern#kontrolle"
@@ -6732,7 +6732,7 @@
     "anker": [
      "ma-profil.benachrichtigungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:569 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
+    "quelle": "ancre relevée dans le code : src/modules/ma-profil/ProfilMaquette.jsx:572 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notificationsRepository.savePushSubscription : ansicht « ma », chemin « Profil › Benachrichtigungen › aktivieren (src/modules/notifications/push.js:253) »"
    },
    "nach": [
     "2026-12-09|mitarbeiter|passage|notificationsRepository.savePushSubscription#kontrolle"

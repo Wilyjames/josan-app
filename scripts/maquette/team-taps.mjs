@@ -20,6 +20,8 @@
 //          non lue la marque lue ; T2 « Auf diesem Gerät aktivieren » (bandeau Push) répond (toast ou bandeau changé) ; T3 Chat-Hintergrund :
 //          le 3e fond teinte le fil et reste après un rechargement. Mutants t1 (bouton Alle sans effet), t3 (fond non posé).
 //   KOPF (KOMM-DESIGN-10, demande de Wilfrid) : le bloc du haut (rail, bandeau Push, recherche, puces, « Archiviert ») est MASQUÉ au
+//          [09.11 · A (a), capture de Wilfrid du 08.11 tard : au BUREAU (≥ 1024) le rail reste ; le bouton masque le reste, sa pastille
+//          ne compte que « Archiviert » ; mutant railweg → rouge. Téléphone inchangé.]
 //          chargement ; le bouton (≥ 44 × 44, aria-expanded, aria-controls) le montre au clic, le masque au clic suivant ; Échap masque,
 //          Entrée / Espace basculent ; masqué, sa pastille = la somme EXACTE des compteurs cachés (rail + Archiviert) ; à 390×844 et
 //          1440×900 la liste gagne au moins la hauteur du rail + recherche + puces (− l'air du haut du bureau) ; le bouton est aussi
@@ -30,7 +32,7 @@
 //   N1 (C.rel-css) : bloc montré, à ≤ 375 de large, le dernier onglet du rail est atteignable en le faisant défiler. Mutant n1.
 //   N2 (C.rel-css irar) : chaque ligne .row tient dans la largeur de sa liste. Mutant n2 (la ligne à 100 % + sa marge).
 //   MJ-K2b paysage bas : page défilée jusqu'en bas AVANT d'ouvrir le fil ; fil ouvert = plus aucun défilement de page, puis vrai tap sur ➤.
-// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | rowmenu | vollbild | vollbildtitel | umbenennen | profil | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
+// Mutants (un par défaut, chacun DOIT rendre le banc rouge) : MUTANT=fondu | bande | jd | voile | akte | iso | push40 | fondu36 | pollmeta | termin | avfarbe | avkontrast | rfkomm | recette | rowmenu | vollbild | vollbildtitel | umbenennen | railweg | profil | k1 | k2 | k2b | k3 | k4 | k4b | css1 | css3 | css4 | css5 | t6 | t7 | t1 | t3 | kopf | n1 | n2 | av | e9 | e10 | e16 | u1 | titel | kontrast | u2 | u3 | wand | k10 | k10u1 | k10u3 | k10av | e8l | anf1 | anf2 | anf3 | tap44 | prem1 | prem2 | prem3 | prem4 | prem5 | n4 | qr44.
 //   t6 : un 🔍 sans action dans l'en-tête du fil et un chevron sans action dans la 1re ligne (l'état d'avant B6/B9).
 // Usage : node scripts/maquette/team-taps.mjs [sortie.json]   → code 0 = tout vert.
 import { chromium } from "playwright";
@@ -60,6 +62,7 @@ const MUT_CSS = {
   // t7 : la pastille Dringend reprend la couleur ordinaire (l'état d'avant B10 : urg écrit à false).
   t7: "#komm-maquette.teamapp .badge.urg{background:var(--badge)!important}",
   t3: "#komm-maquette.teamapp .msgs{background-color:var(--flaeche)!important}",
+  railweg: "#komm-maquette.teamapp .app[data-kopf=\"zu\"] #rail{display:none!important}",   // A (a) 09.11 : le rail disparaît au bureau quand le bloc est masqué → ROUGE
   kopf: "#komm-maquette.teamapp .app[data-kopf=\"zu\"] #rail{display:flex!important}#komm-maquette.teamapp .app[data-kopf=\"zu\"] .km-kopf{display:contents!important}",
   n1: "#komm-maquette.teamapp #rail{overflow:visible!important}",
   n2: "#komm-maquette.teamapp .row{width:100%!important}",
@@ -116,30 +119,34 @@ try {
       const zahlen = [...document.querySelectorAll("#komm-maquette #rail .rb .c, #komm-maquette #clist>.arch small")].map((e) => Number(e.textContent) || 0);
       return { rail: !!r("#komm-maquette #rail"), suche: !!r("#komm-maquette #lq"), chips: !!r("#komm-maquette .chips"), arch: !!r("#komm-maquette #clist>.arch"),
         knopf: k ? { w: kb.width, h: kb.height, exp: k.getAttribute("aria-expanded"), ctl: k.getAttribute("aria-controls") || "", zahl: (k.querySelector(".km-kopfzahl") || {}).textContent || "" } : null,
-        listeO: l ? l.top : 0, block: hh("#komm-maquette #rail") + hh("#komm-maquette .search") + hh("#komm-maquette .chips"), summe: zahlen.reduce((a, b) => a + b, 0) }; });
+        listeO: l ? l.top : 0, block: hh("#komm-maquette #rail") + hh("#komm-maquette .search") + hh("#komm-maquette .chips"), railH: hh("#komm-maquette #rail"), summe: zahlen.reduce((a, b) => a + b, 0),
+        archZahl: [...document.querySelectorAll("#komm-maquette #clist>.arch small")].map((e) => Number(e.textContent) || 0).reduce((a, b) => a + b, 0) }; });
     const kk = async (wie) => { const sel = '#komm-maquette [data-anker="team.kopf.umschalten.liste"]';
       if (wie === "klick") { const e = await pa.$(sel); const b = e && await e.boundingBox(); if (b) await pa.mouse.click(b.x + b.width / 2, b.y + b.height / 2); }
       else { await pa.focus(sel).catch(() => {}); await pa.keyboard.press(wie); }
       await pa.waitForTimeout(400); };
+    // 09.11 · A (a) — capture de Wilfrid du 08.11 tard (Vollbild sans rail jugé moche) : AU BUREAU (≥ 1024 de large) le rail reste visible,
+    // le bouton ne masque que bandeau, recherche, puces et « Archiviert » ; sa pastille ne compte que ce qu'il cache. Téléphone : inchangé.
+    const DESK = w >= 1024, marke = (k) => (DESK ? k.suche : k.rail);
     const k0 = await kz();
     if (!k0.knopf) rot.push({ g, was: "kopf", art: "fehlt" });
     else {
-      if (k0.rail || k0.suche || k0.chips || k0.arch) rot.push({ g, was: "kopf", art: "nicht-versteckt", sur: ["rail", "suche", "chips", "arch"].filter((x) => k0[x]).join("|") });
+      if ((DESK ? !k0.rail : k0.rail) || k0.suche || k0.chips || k0.arch) rot.push({ g, was: "kopf", art: DESK && !k0.rail ? "rail-absent-au-bureau" : "nicht-versteckt", sur: ["rail", "suche", "chips", "arch"].filter((x) => k0[x]).join("|") });
       if (k0.knopf.w < 44 || k0.knopf.h < 44) rot.push({ g, was: "kopf", art: "cible", px: [Math.round(k0.knopf.w), Math.round(k0.knopf.h)] });
       if (k0.knopf.exp !== "false" || !/\brail\b/.test(k0.knopf.ctl) || !/\bkm-kopf\b/.test(k0.knopf.ctl)) rot.push({ g, was: "kopf", art: "aria", sur: k0.knopf.exp + "/" + k0.knopf.ctl });
       await kk("klick");
       const k1 = await kz();
       if (!k1.rail || !k1.suche || !k1.chips || k1.knopf.exp !== "true") rot.push({ g, was: "kopf-klick", art: "bleibt-versteckt" });
-      // la somme des compteurs cachés = celle des pastilles montrées (rail + Archiviert)
-      if (String(k1.summe || "") !== k0.knopf.zahl) rot.push({ g, was: "kopf-zahl", art: "summe", sur: k0.knopf.zahl + "≠" + k1.summe });
+      // la somme des compteurs cachés = celle des pastilles montrées (rail + Archiviert ; au bureau, Archiviert seul : le rail ne se cache pas)
+      if (String((DESK ? k1.archZahl : k1.summe) || "") !== k0.knopf.zahl) rot.push({ g, was: "kopf-zahl", art: "summe", sur: k0.knopf.zahl + "≠" + (DESK ? k1.archZahl : k1.summe) });
       const air = w > 720 && h > 520 ? 16 : 0;
-      if (((w === 390 && h === 844) || (w === 1440 && h === 900)) && k1.listeO - k0.listeO < k1.block - air - 1) rot.push({ g, was: "kopf", art: "gewinn", px: [Math.round(k1.listeO - k0.listeO), Math.round(k1.block)] });
+      if (((w === 390 && h === 844) || (w === 1440 && h === 900)) && k1.listeO - k0.listeO < k1.block - (DESK ? k1.railH : 0) - air - 1) rot.push({ g, was: "kopf", art: "gewinn", px: [Math.round(k1.listeO - k0.listeO), Math.round(k1.block)] });
       await kk("klick");
       const k2 = await kz();
-      if (k2.rail || k2.suche || k2.knopf.exp !== "false") rot.push({ g, was: "kopf-klick2", art: "bleibt-sichtbar" });
-      await kk("Enter"); if (!(await kz()).rail) rot.push({ g, was: "kopf-enter", art: "bleibt-versteckt" });
-      await kk("Escape"); if ((await kz()).rail) rot.push({ g, was: "kopf-escape", art: "bleibt-sichtbar" });
-      await kk("Space"); if (!(await kz()).rail) rot.push({ g, was: "kopf-space", art: "bleibt-versteckt" });
+      if (marke(k2) || k2.suche || k2.knopf.exp !== "false" || (DESK && !k2.rail)) rot.push({ g, was: "kopf-klick2", art: DESK && !k2.rail ? "rail-absent-au-bureau" : "bleibt-sichtbar" });
+      await kk("Enter"); if (!marke(await kz())) rot.push({ g, was: "kopf-enter", art: "bleibt-versteckt" });
+      await kk("Escape"); { const k3 = await kz(); if (marke(k3)) rot.push({ g, was: "kopf-escape", art: "bleibt-sichtbar" }); if (DESK && !k3.rail) rot.push({ g, was: "kopf-escape", art: "rail-absent-au-bureau" }); }
+      await kk("Space"); if (!marke(await kz())) rot.push({ g, was: "kopf-space", art: "bleibt-versteckt" });
       if (await pa.evaluate(() => { try { return localStorage.getItem("komm.team.kopf"); } catch { return null; } }) !== "auf") rot.push({ g, was: "kopf", art: "pas-garde" });
     }
     // N2 : chaque ligne dans la largeur de sa liste
@@ -772,7 +779,9 @@ try {
       await pa.waitForTimeout(200);
       const vz = () => pa.evaluate(() => { const sicht = (q) => { const e = document.querySelector(q); return !!(e && e.getClientRects().length && e.getBoundingClientRect().width > 1); };
         const t = document.querySelector("#komm-maquette.teamapp"), k = document.querySelector("#komm-maquette .km-voll-knopf"), kb = k && k.getBoundingClientRect();
-        const pil = document.querySelector('#komm-maquette [data-anker="team.vollbild.glocke"]'), nb = document.querySelector(".mainbar .nbell[aria-label]");
+        // 09.11 · A (a) : au bureau (≥ 1024) la cloche du rail reste — c'est ELLE le compteur (la pastille Vollbild se tait, un seul compteur).
+        const pil0 = document.querySelector('#komm-maquette [data-anker="team.vollbild.glocke"]'), nb = document.querySelector(".mainbar .nbell[aria-label]");
+        const pil = pil0 && pil0.getClientRects().length ? pil0 : document.querySelector('#komm-maquette #rail [data-anker="team.rail.bell"] .c');
         return { attr: document.documentElement.hasAttribute("data-komm-voll"), side: sicht(".shell>.side"), bar: sicht(".shell>.main>.mainbar"),
           anteil: t ? t.getBoundingClientRect().width / innerWidth : 0, knopf: k ? [Math.round(kb.width), Math.round(kb.height), k.getAttribute("data-anker")] : null,
           glocke: pil ? Number(pil.textContent.replace(/\D/g, "")) : 0, kopf: nb ? Number((/\((\d+)\)/.exec(nb.getAttribute("aria-label")) || [])[1]) || 0 : 0 }; });

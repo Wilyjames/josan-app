@@ -977,3 +977,18 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   toute cible msgs → Team). Team › Postfach : une ligne MA → Abteilung ouvre son fil (DispoFaden) dans la colonne du milieu, lisible et
   répondable (champ « Antwort an den Mitarbeiter »). Rail : « Benachrichtigungen ». warteschlange revient à l'original ; komm-team-ersetzt
   suit. Banc komm-mitteilungen-team réécrit (①–⑦) VERT 1440/1024/390 ; mutants eintrag / ohneteam / mz ROUGES. vitest ciblé 195 fichiers verts.
+- KOMM-11 · tête ddc36b085a (+ train 06444d2cad) — AUDIT DE PARITÉ d'A (prime sur le « Mitteilungen nulle part » précédent) :
+  rien ne se perd. Rubrique « Anfragen » du rail de Team : App y rend par portail l'ancienne vue msgs entière (file des Anfragen avec
+  réponse sur place — Abwesenheiten, Anträge, Kraftstoff, Material, LN, Unterkunft, Stellungnahmen —, onglet Nachrichten : Baustellen-
+  Chat, Posteingang, MsgsView + Schwarzes Brett), sans le tableau « N warten » ; toute cible msgs → Team › Anfragen. MsgsView restait
+  sous view==="msgs" : corrigé (banc warteschlange). Anträge : clic → l'Antrag cliqué (ligne marquée, focalisée) ; rangés par service
+  décideur ; compteur = ce que je décide. Émoticônes par Abteilung (abteilungIkonen.js de fix-team d420ad643b). KommTeam : Sprachnachricht
+  (enregistrer/écouter), pièce jointe ouvrable, Lesebestätigung, citer, retirer avec motif, Als Aufgabe übernehmen. Vollbild : un seul
+  compteur, prénoms ou « N Mitglieder », sortes non permises absentes. Bancs + mutants : komm-mitteilungen-team (eintrag/ohneteam/
+  verloren), komm-antraege-team (liste), komm-abteilung-ikonen (initialen), komm-team-paritaet (mic/anhang/zitat), tous ROUGES ; team-taps
+  390/1440 VERT ; vitest ciblé 306 fichiers (2 corrigés : n301 portails justifiés, title sur bouton désactivé). App.jsx 22520, KommTeam 884.
+- KOMM-11 · tête 0fdae14b9d (+ coord/apres-komm ae343c7ed2 fusionnée) — (a) rail visible au bureau (team-taps kopf réécrit, mutant railweg) ;
+  GÊNES : Uhrzeit Aufgabe/Erinnerung, Erinnerung « Für mich », Verweis ouvrable (komm-team-paritaet ⑥⑦, mutant verweis) ; relevé
+  PROFILE-LAUF-4 sans l'entrée msgs (profile.test ② VERT) ; Sprachnachricht/Anhang : composants d'APRÈS-A montés, doublons retirés ;
+  Vollbild ⑤ : Ganzes Team relu à l'ouverture et à l'arrivée de l'annuaire. Captures côte à côte maquette | app (412, 1440, monde réel
+  et komm) : RAPPORTS/KOMM-11. team-taps 1440/1024/412/390 VERT.

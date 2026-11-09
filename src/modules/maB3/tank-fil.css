@@ -1,0 +1,10 @@
+/* 09.11 · APRÈS-A — le fil du Tankbeleg dans la feuille palette : zones de toucher ≥ 44 (règle du kit de recette).
+   Hors de la feuille Kraftstoff de 2c (ma-b3.css) : portée .mxb3-fil seulement. */
+.maapp .mxb3-fil .kf-txchat > .linkbtn{min-height:var(--mx-ziel);text-align:left}
+.maapp .mxb3-fil .kf-beleg-row{display:flex;gap:var(--sp-2);align-items:stretch}
+.maapp .mxb3-fil .kf-beleg-row .inp{flex:1;min-width:0;min-height:var(--mx-ziel)}
+.maapp .mxb3-fil .kf-beleg-row .btn-ghost{min-height:var(--mx-ziel);min-width:var(--mx-ziel)}
+/* parité 3 : le Beleg envoyé (TankBelegAkte) — fichiers rouvrables, historique des réouvertures */
+.maapp .mxb3-akte .mxb3-akte-dateien{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.maapp .mxb3-akte .mxb3-akte-dateien .mx-btn{min-height:var(--mx-ziel)}
+.maapp .mxb3-akte .mxb3-akte-rev{display:flex;flex-direction:column}

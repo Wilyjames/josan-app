@@ -200,7 +200,7 @@
    puces, ligne « Archiviert ») se masque d'un bouton toujours visible (ligne « Chats » et en-tête du fil) : masqué par défaut,
    mémorisé par appareil (KommTeam.jsx, data-kopf). Le bloc rendu glisse en place (court ; rien si prefers-reduced-motion). */
 #komm-maquette.teamapp .km-kopf{display:contents}
-#komm-maquette.teamapp .app[data-kopf="zu"] #rail,
+@media (max-width:1023px){#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}}   /* 09.11 · A (a), capture de Wilfrid : au bureau (≥ 1024) le rail reste */
 #komm-maquette.teamapp .app[data-kopf="zu"] .km-kopf,
 #komm-maquette.teamapp .app[data-kopf="zu"] #clist>.arch{display:none}
 #komm-maquette.teamapp .km-kopfknopf{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);width:auto;min-width:var(--tap);height:var(--tap);padding:0 var(--sp-2);border-radius:var(--tap);box-sizing:border-box}
@@ -459,3 +459,26 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 #komm-maquette.teamapp .km-postfach-voll{display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;background:var(--flaeche)}
 #komm-maquette.teamapp .km-postfach-voll>.lh{flex:none}
 #komm-maquette.teamapp .km-postfach-inhalt{flex:1 1 auto;min-height:0;overflow:auto;padding:var(--sp-3) var(--sp-4) var(--sp-5);overscroll-behavior:contain}
+/* 09.11 · FIX-TEAM (ordre de Wilfrid, relayé par A) : un service = son rond de couleur (--ab, table src/lib/abteilungIkonen.js) et son
+   pictogramme blanc ; dans l'en-tête du fil ouvert (Postfach), le rond prend la place du 💬 de DispoFaden. */
+#komm-maquette.teamapp .av.km-abt>.i{width:58%;height:58%}
+#komm-maquette.teamapp .km-postfach-voll .sec-n:has(>.km-abt-kopf){font-size:0;padding:0 var(--sp-1);display:inline-flex;align-items:center}
+#komm-maquette.teamapp .av.km-abt-kopf{--s:var(--sp-6)}
+/* 09.11 · KOMM-11 (APRÈS-A) : les Anträge rangés chez leur décideur — un intertitre par service (son rond, son nom, le nombre). */
+#komm-maquette.teamapp .km-antr-dienst{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-2) var(--sp-1);color:var(--tm-nacht);font-size:var(--fs-sm)}
+#komm-maquette.teamapp .km-antr-dienst>small{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.antrag-row[data-fokus]{outline:2px solid var(--akzent);outline-offset:2px;border-radius:var(--sp-2)}
+#komm-maquette.teamapp .km-ruecknahme{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-1) var(--sp-2)}
+#komm-maquette.teamapp .km-ruecknahme>input{min-height:var(--tap);padding:0 var(--sp-2);border:1px solid var(--line);border-radius:var(--sp-2);font:inherit;background:var(--flaeche);color:inherit}
+#komm-maquette.teamapp .km-zitat{display:flex;flex-direction:column;gap:2px;margin:0 0 var(--sp-1);padding:var(--sp-1) var(--sp-2);border-left:3px solid var(--akzent);border-radius:var(--sp-1);background:color-mix(in srgb,var(--akzent) 8%,transparent);font-size:var(--fs-sm)}
+#komm-maquette.teamapp .km-zitat>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+/* 09.11 · KOMM-11 : une rubrique sans compteur (« Anfragen ») reste une cible ≥ 44 px dans le rail (team-taps « recette », 390). */
+#komm-maquette.teamapp #rail .rb{min-width:var(--tap);justify-content:center}
+/* 09.11 · Vollbild ③ + A (a) : au bureau le rail (et sa cloche) reste — la pastille de la barre Vollbild ferait un second compteur. */
+@media (min-width:1024px){#komm-maquette.teamapp .km-voll-pille{display:none}}
+/* 09.11 · KOMM-11 (GÊNES d'A) : l'heure de l'Aufgabe / de l'Erinnerung, « Für mich », le Verweis qui s'ouvre. */
+#komm-maquette.teamapp .km-zeit input{min-height:var(--tap);border:0;background:transparent;font:inherit;color:inherit}
+#komm-maquette.teamapp .km-fuermich{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap)}
+#komm-maquette.teamapp button.refcard{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;width:100%}
+#komm-maquette.teamapp .km-verweis-link{display:inline-flex;align-items:center;gap:var(--sp-1);border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#komm-maquette.teamapp :is(button.refcard,.km-verweis-link):disabled{cursor:default;opacity:.7}

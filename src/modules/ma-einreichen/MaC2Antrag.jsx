@@ -10,7 +10,7 @@ import { prepFile } from "../../lib/files.js";
 import { fehlerInSicht } from "../../lib/fehlerInSicht.js";
 import { abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
 import { C2Krank, C2Gespraech, C2Sonst, C2Vorschuss } from "./MaC2Einreichen.jsx";
-import { ANTRAG_LABEL, antragWerte } from "./ma-c2-verdrahtung.js";
+import { ANTRAG_LABEL, antragWerte, antragMitDatei } from "./ma-c2-verdrahtung.js";
 import "./ma-c2-host.css";
 
 
@@ -45,7 +45,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     if (sendetRef.current) return;
     sendetRef.current = true; setBusy(true);
     let fileAtt;
-    if ((typ === "krank" || typ === "sonstige") && datei) {
+    if (antragMitDatei(typ) && datei) {
       try { fileAtt = await prepFile(datei, 1400); }
       catch (err) { sendetRef.current = false; setBusy(false); return setFehler(err.message); }
     }

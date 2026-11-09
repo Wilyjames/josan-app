@@ -245,7 +245,9 @@ describe("KONF2 · S37 ⑤ — ce que la vue empruntee confirme, et ce qu'elle n
     // partout ou `MaAntraege` se rend, vue empruntee comprise.
     expect(APP).toMatch(/<div className="antr-btns four antr-separated">/);
     // 07.11 T2-a v20 (recalage nommé) : le même montage sert l'onglet Tank (nur="kraftstoff").
-    expect(APP).toMatch(/\(tab==="antr"\|\|tab==="tank"\)&&<MaAntraege onTeam=\{\(\)=>setTab\("chat"\)\} key=\{tab\} nur=\{tab==="tank"\?"kraftstoff":null\} antraege=\{antraege\}[\s\S]{0,260}?nurLesen=\{nurLesen\}/);
+    // APRÈS-A 09.11 (parité 2, jeton de A) : onTeam={zuTeam}, qui mène toujours à Team (setTab("chat")) — la vue empruntée (nurLesen) reste passée.
+    expect(APP).toMatch(/const zuTeam=\(a\)=>\{setTeamZiel\(teamAbteilungZiel\(a\)\);setTab\("chat"\);\};/);
+    expect(APP).toMatch(/\(tab==="antr"\|\|tab==="tank"\)&&<MaAntraege onTeam=\{zuTeam\} key=\{tab\} nur=\{tab==="tank"\?"kraftstoff":null\} antraege=\{antraege\}[\s\S]{0,260}?nurLesen=\{nurLesen\}/);
   });
 
   it("…mais l'ECRITURE y est fermee : la moitie « depot » de S37 ne peut pas s'y mesurer", () => {
