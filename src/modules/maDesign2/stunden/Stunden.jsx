@@ -29,7 +29,7 @@ import { istGeprueft } from "../../zeitbefund/maRecht.js";
 import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../../zeitbefund/maStundenZeitraum.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { urlaubKontoAnzeige, urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, urlaubRestAnzeige } from "../../verwaltung/logic.js";
-import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung.js";
+import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung.js"; import { maTagesBoden } from "../../zeitbefund/maTagesBoden.js";
 import { stundenkontoSoll } from "../../lohn/vertragsWochen.js";
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
 import { useGeschlosseneMonate } from "../../ln/lnMonatSperre.js";
@@ -100,9 +100,9 @@ function StdRow({ r, onOpen }) {
   return (
     <button className={"mx-srow" + (r.geplant ? " dim" : "")} onClick={() => onOpen(r.id)} data-testid={r.geplant ? "ma-stunden-tag-geplant" : "ma-stunden-tag-zeile"}>
       <span className="mx-sdt"><small>{r.d}</small><b>{r.n}.{r.m}.</b></span>
-      <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" || r.src === "pruef" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}</small></span>
+      <span className="mx-tx"><b title={r.site}>{baustelleKurz(r.site)}</b><small>{r.fn ? r.fn + " · " : ""}{r.src === "ist" || r.src === "korr" || r.src === "pruef" ? r.ist : r.plan}{r.night ? " · Nacht" : ""}{r.boden ? ` · ${tt("8-h-Minimum")} +${fmtH(r.boden)}` : ""}</small></span>
       <span className={"mx-mst " + c}>{tt(l)}</span>
-      <b className="mx-hh">{fmtH(r.net)}</b>
+      <b className="mx-hh" data-testid={r.boden ? "ma-stunden-tag-boden" : undefined}>{fmtH(r.net + (r.boden || 0))}</b>
     </button>
   );
 }
@@ -165,9 +165,9 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const zu = useGeschlosseneMonate(datenMonate);   // une requête par mois : seulement ceux qui ont des heures (comme avant), pas toute la suite
   const mi = monate.indexOf(mon);
 
-  const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon);
+  const boden = maTagesBoden(rows.filter((r) => !r.geplant), { name, sd }); const done = rows.filter((r) => !r.geplant && monthKey(r.e.date) === mon).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));   // rmh0 : le MÊME juge que la paie
   const planned = rows.filter((r) => r.geplant && monthKey(r.e.date) === mon);
-  const mNet = done.reduce((s, r) => s + r.net, 0), mPlan = planned.reduce((s, r) => s + r.net, 0);
+  const mBoden = done.reduce((s, r) => s + r.boden, 0); const mNet = done.reduce((s, r) => s + r.net + r.boden, 0), mPlan = planned.reduce((s, r) => s + r.net, 0);
   const qNet = teil.imZeitraum.reduce((s, e) => s + e.sp.echt, 0);
   const miss = rows.filter((r) => r.src === "plan" && r.e.date.getTime() >= zr.von.getTime() && !zu[monthKey(r.e.date)]);
 
@@ -242,7 +242,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
           <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
-          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
+          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
         </section>
   );
   const kpis = (

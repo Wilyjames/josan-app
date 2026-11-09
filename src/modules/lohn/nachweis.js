@@ -637,7 +637,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // 22.10, ordre de Wilfrid (15 h 05) : le PLANCHER DE 8 H entre au total — lu de la
   // paie quand l'appelant l'apporte (`mindestAusLohn`), sinon la MÊME règle (`mindestJeTag`).
   const mindestGeliefert = mindestAusLohn == null ? null : (typeof mindestAusLohn === "object" ? +mindestAusLohn.betrag || 0 : +mindestAusLohn || 0);
-  const miNw = mindestGeliefert == null ? mindestJeTag(zeilen.filter((z) => z.art === "einsatz").map((z) => ({ date: z.datum, L: { netMin: z.netMin, rate: ma.id ? rateFor(sd, ma.id, z.als, z.datum) : grundsatz } })), { name, sd }) : null;
+  const miNw = mindestGeliefert == null ? mindestJeTag(zeilen.filter((z) => z.art === "einsatz").map((z) => ({ date: z.datum, ausfall: !!z.ausfall, L: { netMin: z.netMin, rate: ma.id ? rateFor(sd, ma.id, z.als, z.datum) : grundsatz } })), { name, sd }) : null;
   // Règle DATÉE : avant son Stichtag, aucune trace, pas même un champ à zéro.
   if (mindestGeliefert != null ? mindestGeliefert > 0 : (miNw.tage.length || miNw.sonder)) { lohnkosten.mindest = geldLinie(mindestGeliefert != null ? mindestGeliefert : miNw.eur); lohnkosten.mindestTage = mindestGeliefert != null ? ((typeof mindestAusLohn === "object" && +mindestAusLohn.tage) || 0) : miNw.tage.length; lohnkosten.mindestMin = mindestGeliefert != null ? ((typeof mindestAusLohn === "object" && +mindestAusLohn.minuten) || 0) : miNw.minuten; }   // R3.3 : les minutes du plancher, pour la ligne « Mindestvergütung » de l'écran et du PDF
   lohnkosten.gesamt = geldLinie(lohnkosten.stdUndZulagen + (lohnkosten.mindest || 0) + lohnkosten.vmaAusgezahlt);

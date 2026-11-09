@@ -1,0 +1,62 @@
+// rmh0 (Wilfrid, 09.11.2026) — « MINIMUM 8 H PAR JOUR TRAVAILLÉ ».
+// Décision nommée : à partir de MINDEST_V2_AB (09.11.2026, jour du
+// déploiement) le plancher du 22.10 revient, PAR-DESSUS LN-KONFORMITÄT
+// (mindestAusAb, qui l'éteignait depuis le 01.09) ; un jour TRAVAILLÉ seulement
+// (Ausfall seul, Urlaub, Krank : rien) ; modèle « argent 1006 », minutes
+// réelles intactes ; AVANT le 09.11 rien ne change (⑥ de ln-konformitaet
+// reste vrai, à l'octet).
+import { describe, it, expect } from "vitest";
+import { normSd, netMinutes, statusWirkung } from "../../../lib/lohn.js";
+import { berechneLohnMonat, mindestJeTag, MINDEST_V2_AB, mindestZeileIstAusfall } from "../logic.js";
+
+const R2 = (x) => Math.round(x * 100) / 100;
+const VZ = { id: "m8-v", name: "M8-Voll", vertrag: "vollzeit_168" };
+const sd = normSd({ mitarbeiter: [VZ], loehne: { [VZ.id]: { std: 15 } }, funktionsZusaetze: {} });
+const schicht = (von, bis, iso, status = "Erfolgreich") => {
+  const d = new Date(iso + "T00:00:00"); const wd = (d.getDay() + 6) % 7; const mon = new Date(d); mon.setDate(d.getDate() - wd);
+  return { id: `${VZ.id}-${iso}-${von}`, name: VZ.name, funktion: "100 SI", von, bis, net: netMinutes(von, bis, d), date: d,
+    monday: new Date(Date.UTC(mon.getFullYear(), mon.getMonth(), mon.getDate())).toISOString(), tag: wd, status, wirk: statusWirkung(status), baustelle: "BS-M8" };
+};
+const zeile = (iso, netMin, extra = {}) => ({ date: iso, L: { netMin, rate: 15 }, ...extra });
+
+describe("rmh0 · le juge du jour", () => {
+  it("la date d'effet est le 09.11.2026", () => expect(MINDEST_V2_AB).toBe("2026-11-09"));
+  it("à partir du 09.11 : 2 h travaillées → 6 h d'Aufstockung, malgré mindestAusAb (Standard 01.09)", () => {
+    const m = mindestJeTag([zeile("2026-11-10", 120)], { sd: {} });
+    expect(m.tage).toEqual([{ tag: "2026-11-10", minuten: 360, satz: 15, eur: 90 }]);
+  });
+  it("avant le 09.11 : rien ne change (LN-KONFORMITÄT)", () => {
+    expect(mindestJeTag([zeile("2026-11-08", 120)], { sd: {} }).eur).toBe(0);
+    expect(mindestJeTag([zeile("2026-10-27", 120)], { sd: {} }).eur).toBe(0);
+  });
+  it("Ausfall seul : aucun plancher ; Ausfall + travail : le jour compte, total jusqu'à 8 h", () => {
+    expect(mindestJeTag([zeile("2026-11-10", 240, { status: "Ausfallschicht bezahlt" })], { sd: {} }).eur).toBe(0);
+    expect(mindestJeTag([zeile("2026-11-10", 240, { ausfall: true })], { sd: {} }).eur).toBe(0);
+    expect(R2(mindestJeTag([zeile("2026-11-10", 240), zeile("2026-11-10", 120, { status: "Ausfallschicht bezahlt" })], { sd: {} }).eur)).toBe(30);
+  });
+  it("8 h ou plus : rien ; jour sans minute : rien", () => {
+    expect(mindestJeTag([zeile("2026-11-10", 480)], { sd: {} }).eur).toBe(0);
+    expect(mindestJeTag([zeile("2026-11-10", 0)], { sd: {} }).tage).toEqual([]);
+  });
+  it("mindestZeileIstAusfall lit le statut du plan, de la ligne, ou le drapeau", () => {
+    expect(mindestZeileIstAusfall({ status: "Ausfallschicht bezahlt" })).toBe(true);
+    expect(mindestZeileIstAusfall({ e: { status: "ausfallschicht" } })).toBe(true);
+    expect(mindestZeileIstAusfall({ ausfall: true })).toBe(true);
+    expect(mindestZeileIstAusfall({ status: "Erfolgreich" })).toBe(false);
+  });
+});
+
+describe("rmh0 · le Lohn-Monat paie la ligne 1006, minutes réelles intactes", () => {
+  it("novembre : une Schicht de 2 h le 10.11 → 90 € d'Aufstockung (Lohnart 1006), Grund sur 2 h", () => {
+    const res = berechneLohnMonat({ einsaetze: [schicht("08:00", "10:00", "2026-11-10")], sd, konfig: { nurBestaetigt: false }, monat: "2026-11" });
+    const A = res.rows[0];
+    expect(A.mindest).toBe(90);
+    expect(A.mindestLohnart).toBe(1006);
+    expect(A.mindestTage).toBe(1);
+    expect(A.grund).toBe(30);
+  });
+  it("une Schicht de 2 h le 05.11 (avant la date) : pas de ligne", () => {
+    const res = berechneLohnMonat({ einsaetze: [schicht("08:00", "10:00", "2026-11-05")], sd, konfig: { nurBestaetigt: false }, monat: "2026-11" });
+    expect(res.rows[0].mindest || 0).toBe(0);
+  });
+});

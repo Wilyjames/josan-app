@@ -1763,7 +1763,7 @@ export function lohnSonderfall(name, tagIso, karte = undefined) {
  *  `{ tage: [{tag, minuten, satz, eur}], minuten, eur, sonder }` — `eur`
  *  EXACT, l'arrondi tombe une fois sur la ligne du mois (n°230). */
 export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = null } = {}) {   // LN-KONFORMITÄT : `sd` — der Stichtag `mindestAusAb` der Stammdaten (ohne sd : der Standard)
-  const jeTag = {};
+  const jeTag = {}; const gearbeitet = {};
   for (const r of rows || []) {
     const L = r && r.L; if (!L) continue;
     // `date` arrive en Date (la paie) ou déjà en jour ISO (le Nachweis) — les
@@ -1771,13 +1771,18 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     const roh = r.date instanceof Date ? isoDay(r.date) : String(r.date || "").slice(0, 10);
     const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : ""; if (!tag) continue;
     (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +(L.netMin != null ? L.netMin : L.net) || 0, rate: +L.rate || 0 });   // R3.3 : `lohnVoll` rend `net` (les écrans du Lohn-Monat, du Verlauf et du PDF), `lohnEinsatz` `netMin`
+    // rmh0 (Wilfrid 09.11.2026) : à partir de MINDEST_V2_AB, seul un jour TRAVAILLÉ
+    // ouvre le plancher — une ligne qui n'est ni Ausfall ni à 0 minute.
+    if (!mindestZeileIstAusfall(r) && (+(L.netMin != null ? L.netMin : L.net) || 0) > 0) gearbeitet[tag] = true;
   }
   const tage = []; let minuten = 0, eur = 0, sonder = 0;
   for (const tag of Object.keys(jeTag).sort()) {
     // Le plancher est DATÉ (MINDEST_PFLICHT_AB) : une journée d'avant l'ordre
     // garde la paie d'avant — un mois déjà payé ne se réécrit pas.
     if (tag < MINDEST_PFLICHT_AB) continue;
-    if (lnAbgleichGilt(sd, "mindestAusAb", tag)) continue;   // 05.11.2026 · LN-KONFORMITÄT : die Lohnnachweise kennen keinen 8-h-Boden (2-h-Schichten mit 2 h bezahlt) — ab sd.mindestAusAb (Standard 01.09.2026) aus
+    const v2 = tag >= MINDEST_V2_AB;   // rmh0 : la décision du 09.11 remplace LN-KONFORMITÄT (mindestAusAb) à partir de ce jour
+    if (!v2 && lnAbgleichGilt(sd, "mindestAusAb", tag)) continue;   // 05.11.2026 · LN-KONFORMITÄT : die Lohnnachweise kennen keinen 8-h-Boden (2-h-Schichten mit 2 h bezahlt) — ab sd.mindestAusAb (Standard 01.09.2026) aus
+    if (v2 && !gearbeitet[tag]) continue;   // Ausfall seul, absence, Urlaub, Krank : rien
     if (lohnSonderfall(name, tag, sonderfaelle)) { sonder += 1; continue; }
     const a = mindestAufstockung(jeTag[tag]);
     if (!a) continue;
@@ -1977,4 +1982,26 @@ export function konstatOffenJeName({ einsaetze = [], konfig = null, ist = {}, be
     je[k] = (je[k] || 0) + 1;
   }
   return je;
+}
+
+// ============================================================
+//  rmh0 (Wilfrid, 09.11.2026) — « MINIMUM 8 H PAR JOUR TRAVAILLÉ ».
+//  Le plancher du 22.10 (mindestAufstockung, Lohnart 1006, minutes réelles
+//  intactes) avait été ÉTEINT par LN-KONFORMITÄT (mindestAusAb, 05.11 : « les
+//  Nachweise payent 2-h-Schichten mit 2 h »). Wilfrid le rallume à partir du
+//  jour du déploiement : MINDEST_V2_AB. Avant ce jour, RIEN ne change (la paie
+//  de septembre, octobre et du début de novembre reste à l'octet). Le 01.11
+//  est une question posée à Wilfrid : si oui, cette constante change, rien
+//  d'autre.
+//  Jour TRAVAILLÉ = au moins une ligne payée qui n'est pas un Ausfall
+//  (« Ausfallschicht bezahlt » se paie à sa propre règle et ne déclenche pas
+//  le plancher — c'est le contraire du choix du 22.10, tranché par A le 09.11).
+//  Urlaub, Krank et absences ne sont pas des lignes : rien.
+// ============================================================
+export const MINDEST_V2_AB = "2026-11-09";
+/** Une ligne de paie d'Ausfall (statut du plan ou de la ligne). */
+export function mindestZeileIstAusfall(r) {
+  if (r && (r.ausfall === true || (r.L && r.L.ausfall === true))) return true;   // la ligne du Nachweis le dit en drapeau
+  const st = String((r && (r.status || (r.e && r.e.status) || (r.L && r.L.status))) || "").toLowerCase();
+  return st.startsWith("ausfall");
 }
