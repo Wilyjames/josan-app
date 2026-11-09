@@ -512,10 +512,10 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
 //  chaque clef repart par `sGet` — même repli, mêmes gardes qu'avant.
 //  Rend `{ [rohKey]: valeur }`.
 // ============================================================
-export async function sGetViele(rohKeys,fb){
+export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
   const roh=[...new Set((Array.isArray(rohKeys)?rohKeys:[]).filter(k=>typeof k==="string"&&k))];
   const aus={};
-  const einzeln=async(liste)=>{await Promise.all(liste.map(async k=>{aus[k]=await sGet(k,fb);}));return aus;};
+  const einzeln=async(liste)=>{const q=[...liste];const lauf=async()=>{while(q.length){const k=q.shift();aus[k]=await sGet(k,fb);}};await Promise.all(Array.from({length:Math.min(EINZELN_PARALLEL,q.length)},lauf));return aus;};   // AUDIT-FONCTIONS 09.11 (Lesefehler chat:* ≈60, Administrator au téléphone) : un lot tombé repart en FILE de EINZELN_PARALLEL, plus en 60 lectures d'un coup
   if(!roh.length)return aus;werteKontoAngleichen();const gen=kontoGen;
   if(DEMO||!istTeamModus()||typeof window.storage.getViele!=="function")return einzeln(roh);
   spiegelAltlastenEntfernen();
