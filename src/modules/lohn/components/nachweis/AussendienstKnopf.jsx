@@ -6,7 +6,7 @@
 //  Ein Einsatz mit `aussendienst: true` ist schon markiert : der Knopf zeigt es, er schaltet es nicht ab.
 //  Eigene Datei : NachweisTab.jsx wird mit Zeilennummern zitiert. `setStammdaten` kommt über den Kontext
 //  `StammdatenSchreiben` (LohnBereich legt ihn um den Nachweis — die Zeile der Montage ist von einem Banc gepinnt).
-//  Im Unterordner : der Rendu-Audit (components/*.jsx) zählt die Schirme, die nichts malen ; ein Knopf ist keiner.
+//  Im Unterordner : der Rendu-Audit (die Dateien direkt unter components) zählt die Schirme, die nichts malen ; ein Knopf ist keiner.
 // ============================================================
 import { useContext } from "react";
 import { StammdatenSchreiben } from "./stammdatenSchreiben.js";
