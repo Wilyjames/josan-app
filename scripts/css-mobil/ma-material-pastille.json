@@ -1,0 +1,46 @@
+{
+ "mutant": false,
+ "faelle": {
+  "ma-13-412": {
+   "pastille": "4",
+   "nochBeiMir": 4,
+   "fehler": []
+  },
+  "ma-13-1440": {
+   "pastille": "4",
+   "nochBeiMir": 4,
+   "fehler": []
+  },
+  "ma-2-412": {
+   "pastille": null,
+   "nochBeiMir": 0,
+   "fehler": []
+  },
+  "ma-2-1440": {
+   "pastille": null,
+   "nochBeiMir": 0,
+   "fehler": []
+  },
+  "dorian-hellmann-412": {
+   "pastille": "1",
+   "nochBeiMir": 1,
+   "fehler": []
+  },
+  "dorian-hellmann-1440": {
+   "pastille": "1",
+   "nochBeiMir": 1,
+   "fehler": []
+  },
+  "milan-alder-412": {
+   "pastille": null,
+   "nochBeiMir": 0,
+   "fehler": []
+  },
+  "milan-alder-1440": {
+   "pastille": null,
+   "nochBeiMir": 0,
+   "fehler": []
+  }
+ },
+ "rot": 0
+}

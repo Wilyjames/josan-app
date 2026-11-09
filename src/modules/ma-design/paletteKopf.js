@@ -2,7 +2,7 @@
 //  08.11.2026 · MA-DESIGN (A 05:02Z) — LA CLOCHE ET LES PASTILLES DU MONDE « PALETTE ».
 //  DEV seulement et ?dev=ma&welt=palette seulement (paletteAktiv) : en production, `import.meta.env.DEV` vaut
 //  false, les deux fonctions rendent l'original et le reste est éliminé du bundle (banc seed-prod-banc).
-//   · palettePastille(echt) : les pastilles de la barre suivent les captures (Plan 5, Team 7, Tank 2, Material 4) ;
+//   · palettePastille(echt) : les pastilles de la barre suivent les captures (Plan 5, Team 7, Tank 2) ; Material = la vraie ;
 //   · nichtStoerenPaletteLeser(lesen, frei) : « 🌙 Nicht stören » allumé les jours sans Schicht (heute-frei.png), éteint sinon ;
 //   · glockePalette(who)    : la cloche garde 5 non lues — VRAIE lecture (markGelesen) des plus anciennes, rien d'inventé.
 // ============================================================
@@ -11,8 +11,10 @@ import { paletteAktiv } from "./seedPalette.js";
 
 export function palettePastille(echt) {
   if (!import.meta.env.DEV || !paletteAktiv()) return echt;
-  const zahl = { plan: 5, chat: 7, tank: 2, material: 4 };
-  return (id, klasse) => (zahl[id] ? createElement("i", { className: klasse || "tab-badge" }, zahl[id]) : null);
+  // 09.11 MA-DESIGN-2c (A 00:42Z, décision) : la pastille Material compte le matériel DU MA, comme l'écran (« Noch bei
+  // mir ») : la vraie (App.jsx, meinMaterial) — MA-13 en a 4 (material.png), MA-2 aucun → pas de pastille.
+  const zahl = { plan: 5, chat: 7, tank: 2 };
+  return (id, klasse) => (id === "material" ? echt(id, klasse) : zahl[id] ? createElement("i", { className: klasse || "tab-badge" }, zahl[id]) : null);
 }
 
 export async function glockePalette(who, behalten = 5) {
