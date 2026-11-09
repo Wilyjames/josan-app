@@ -1,0 +1,86 @@
+{
+ "mutant": false,
+ "faelle": {
+  "ma-13-412-hell": {
+   "karte": true,
+   "palette": true,
+   "zuErst": true,
+   "offen": true,
+   "horizonte": 3,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-13-412-dunkel": {
+   "karte": true,
+   "palette": true,
+   "zuErst": true,
+   "offen": true,
+   "horizonte": 3,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-13-1440-hell": {
+   "karte": true,
+   "palette": true,
+   "zuErst": true,
+   "offen": true,
+   "horizonte": 3,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-13-1440-dunkel": {
+   "karte": true,
+   "palette": true,
+   "zuErst": true,
+   "offen": true,
+   "horizonte": 3,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-2-412-hell": {
+   "karte": true,
+   "palette": true,
+   "zuErst": true,
+   "offen": true,
+   "horizonte": 3,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-2-412-dunkel": {
+   "karte": true,
+   "palette": true,
+   "zuErst": true,
+   "offen": true,
+   "horizonte": 3,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-2-1440-hell": {
+   "karte": true,
+   "palette": true,
+   "zuErst": true,
+   "offen": true,
+   "horizonte": 3,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  },
+  "ma-2-1440-dunkel": {
+   "karte": true,
+   "palette": true,
+   "zuErst": true,
+   "offen": true,
+   "horizonte": 3,
+   "drin": true,
+   "gekappt": false,
+   "fehler": []
+  }
+ },
+ "rot": 0
+}

@@ -13,6 +13,7 @@ import { tt } from "../../i18n.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
 import MaHeute from "./MaHeute.jsx";
 import UnterwegsLeiste from "../../components/UnterwegsLeiste.jsx";
+import MaLage from "./MaLage.jsx";
 import { mq2StilEinsetzen } from "../maDesign2/stil.js";
 import MaKopfTor from "./MaKopfTor.jsx";
 import { heuteBasis } from "./heuteBasis.js";
@@ -79,7 +80,9 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       // Audit de parité (A 09.11 00:35Z) : la bande Unterwegs est la SEULE à lancer la file hors ligne (montage, `online`,
       // « Jetzt übertragen »). Sans elle, une signature prise sans réseau ne repartait plus. Habit palette, muette en ligne.
       unterwegs={sakraEl ? <UnterwegsLeiste unterwegs={S.unterwegs || null} mappe={S.mappe || null} name={S.name || ""} maId={S.maId || null}
-        person={S.person || null} onDokument={S.onDokument || null} still klasse="mx-card mx-q-uw" /> : null} /></div>);
+        person={S.person || null} onDokument={S.onDokument || null} still klasse="mx-card mx-q-uw" /> : null}
+      // Audit de parité (A 00:35Z) : le panneau « Deine Lage » (horizons, dimensions) de l'ancien Heute, replié, palette.
+      lageKarte={lage ? <MaLage lage={lage} dimensionen={L.dimensionen || []} onDimension={L.onDimension || null} /> : null} /></div>);
 }
 
 // L'en-tête passe par le même import (App.jsx L71) : <MaHeuteTor.Kopf …/>.

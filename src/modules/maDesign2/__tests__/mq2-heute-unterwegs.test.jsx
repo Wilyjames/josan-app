@@ -26,7 +26,7 @@ const LAGE = createElement("div", null, createElement("i", { name: "MA-13" }));
 const bande = (el) => { const kind = el && el.props && el.props.children; return kind && kind.props ? kind.props.unterwegs : undefined; };
 const tor = (src) => src.includes('unterwegs={sakraEl ? <UnterwegsLeiste unterwegs={S.unterwegs || null} mappe={S.mappe || null} name={S.name || ""} maId={S.maId || null}')
   && src.includes('person={S.person || null} onDokument={S.onDokument || null} still klasse="mx-card mx-q-uw" /> : null}');
-const heute = (src) => src.includes("{held}{unterwegs}{aushaenge}{aufgaben}{leise}{josan}") && src.includes("{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{woche}{leise}{josan}");
+const heute = (src) => src.includes("{held}{unterwegs}{aushaenge}{aufgaben}{leise}{josan}") && src.includes("{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}");
 
 describe("MA-DESIGN-2c · Heute remonte la bande Unterwegs (file hors ligne)", () => {
   it("① la porte la passe, MaHeute la place, le repli ne bouge pas", () => {
