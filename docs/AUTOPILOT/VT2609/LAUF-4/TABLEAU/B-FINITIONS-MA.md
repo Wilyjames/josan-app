@@ -5,12 +5,12 @@ Point Tank retiré (fait par 2c, f2fbb51688) : rien touché.
 
 | point | état | bancs |
 |---|---|---|
-| a · Material vide : « Noch bei mir (0) » → état vide (icône, phrase, scan absent sous nurLesen) | livré | material-noch-bei-mir-leer (vitest, MUTANT_LEER=1 rouge) ; scripts/css-mobil/ma-material-leer.mjs (--mutant rouge) |
+| a · Material vide : « Noch bei mir (0) » → état vide | fait par 2c (3338bbd572, sur le train) : ma version doublon (e5e2bdb58d) RETIRÉE à la fusion, celle de 2c gardée telle quelle | ceux de 2c (mq2-material-leer, ma-material-leer.mjs) |
 | b · Profil : page resserrée au téléphone ; Schriftart en pilule palette | livré | scripts/css-mobil/ma-profil-finitions.mjs (--mutant rouge) |
 | c · Profil : Lesebestätigungen du Team-Chat revenues (ProfilTeamNachweise, jamais sous viewAs) | livré | profil-team-nachweise (vitest, MUTANT_TN=1 rouge) ; ma-profil-finitions.mjs ③ |
 
 Mesures 412 (document) : vide 4618 → 4321 px, réel 4991 → 4771 px, avec le bloc c ajouté (~180 px).
-design.klassen-existieren : + la feuille neuve ma-b3-material-leer.css dans l'union STYLE_MA (même geste que B1/B2/B3 ; la règle ne change pas).
+design.klassen-existieren : inchangé par rapport au train (l'ajout de e5e2bdb58d est retiré avec ma feuille Material).
 
 ## État
 - 09.11.2026 · RENDU, tête : voir le dernier commit de la branche.

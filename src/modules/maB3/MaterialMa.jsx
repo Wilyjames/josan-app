@@ -21,7 +21,6 @@ import MaterialBlattPr from "./MaterialBlattPr.jsx";
 import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx";
 import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx";
 import "./ma-b3.css";
-import "./ma-b3-material-leer.css";
 
 // « Do., 05.11. 09:10 » (maquette) : jour abrégé + date + heure de Berlin.
 const wochenZeit = (iso) => { const d = iso ? new Date(iso) : null; if (!d || isNaN(d.getTime())) return "";
@@ -255,23 +254,23 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               {"Noch bei mir (" + mein.length + ")"}
             </h3>
           </div>
-          {/* B.finitions-ma 09.11 : sans position, un état vide soigné (icône, phrase courte, le scan) au lieu d'une carte creuse ;
-              le scan est ABSENT sous nurLesen (règle viewAs), comme celui du héros. */}
-          {!mein.length ? <div className="mx-mt-leer" data-anker="material.noch-bei-mir-leer">
-            <span className="mx-mt-leer-ic" aria-hidden="true">
-              <svg className="mx-i" viewBox="0 0 24 24"><path d="M12 2.8 3.5 7.4v9.2l8.5 4.6 8.5-4.6V7.4z" /><path d="M3.5 7.4 12 12l8.5-4.6M12 12v9.2" /></svg>
-            </span>
-            <b>{"Gerade nichts bei dir"}</b>
-            <small>{"Was du mitnimmst, erscheint hier — bis das Lager die Rückgabe geprüft hat."}</small>
-            {!nurLesen && <button className="mx-btn line mx-mt-leer-scan" data-a="mtScan" onClick={() => setAlt({ id: null })}>
-              <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" /><circle cx="12" cy="13" r="3.5" /></svg>
-              {"QR-Code scannen"}
-            </button>}
-          </div> : <>
+          {/* 09.11 MA-DESIGN-2c (Wilfrid en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
+          {!mein.length ? (
+            <div className="mxb3-leer" data-anker="ma-material-leer">
+              <span className="mx-tic" aria-hidden="true">
+                <svg className="mx-i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="m3 8 9 5 9-5M12 13v8" /></svg>
+              </span>
+              <span className="mxb3-leer-t">
+                <b>{"Gerade ist kein Material bei dir."}</b>
+                <small>{"Nimmst du etwas mit, scanne den QR-Code — es steht dann hier, mit Baustelle und Datum."}</small>
+              </span>
+            </div>
+          ) : (
           <p className="mx-lead">
             {"Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst."}
           </p>
-          <div className="mx-mtl">
+          )}
+          {mein.length > 0 && <div className="mx-mtl">
             {mein.map((m) => { const a = artikelVon(m.artikelId); return (
                 <button key={m.artikelId + "|" + m.baustelle} className="mx-mtc" data-a="mtArt" data-v={(a ? matArtikelCode(a) : m.artikelId) + "|" + m.baustelle} onClick={() => setAlt({ id: m.artikelId })}>
                   <span className="mx-mtc-q">
@@ -316,10 +315,10 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   </span>
                 </button>
             ); })}
-          </div></>}
+          </div>}
         </section>
   );
-  const verl =verlauf.length > 0 && (
+  const verl = verlauf.length > 0 && (
         <section className="mx-card" id="mt-verl">
           <div className="mx-sec-h">
             <h3>

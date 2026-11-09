@@ -1,53 +1,53 @@
 // ============================================================
-//  09.11.2026 · B.finitions-ma (ordre de Wilfrid via A, q95c) — Material, « Noch bei mir » :
-//   monde vide (?dev=ma&mid=milan-alder) : l'état vide .mx-mt-leer (icône, phrase, scan) au lieu d'une carte creuse ;
-//     le scan ≥ 44 px ; contraste ≥ 4,5:1 du titre, de la phrase et du scan ; la carte ne déborde pas.
-//   monde réel (?dev=ma&mid=dorian-hellmann) : les positions, et AUCUN état vide.
-//  412 et 1440, clair et sombre. App réelle du serveur de dev LOCAL ; réseau coupé hors localhost.
+//  09.11.2026 · MA-DESIGN-2c (Wilfrid en prod, via A 23:58Z) — Material, monde vide : « Noch bei mir (0) » n'est plus
+//  une carte creuse. MA-2 (rien chez lui) : un état vide soigné (tuile or, phrase, geste), dans la carte, à ses marges
+//  (≥ 12), rien de coupé ; aucune liste vide. MA-13 (monde réel, du matériel chez lui) : la liste, sans état vide.
+//  390 et 1440, clair et sombre. App réelle du serveur de dev LOCAL — jamais staging ni prod.
 //  Usage : node scripts/css-mobil/ma-material-leer.mjs [url] [sortie.json] [--mutant]
-//   --mutant : l'état vide remplacé par la carte creuse d'avant → ROUGE attendu. Code de sortie : 0 vert, 1 rouge.
+//   --mutant : l'état vide retiré et ses marges collées au bord (l'ancienne carte creuse) → rouge.
 // ============================================================
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const pos = process.argv.slice(2).filter((a) => !a.startsWith("--")); const MUTANT = process.argv.includes("--mutant");
 const BASIS = pos[0] || "http://localhost:5173"; const AUS = pos[1] || "ma-material-leer.json";
+const ALT = ".maapp .mxb3-leer{margin:0!important;padding:0!important}.maapp .mxb3-leer .mx-tic{background:none!important}.maapp .mxb3-leer-t small{display:none!important}";
 const b = await chromium.launch(); const out = { mutant: MUTANT, faelle: {} }; let rot = 0;
-for (const [welt, mid] of [["reel", "dorian-hellmann"], ["vide", "milan-alder"]]) for (const w of [412, 1440]) for (const thema of ["hell", "dunkel"]) {
-  const p = await b.newPage({ viewport: { width: w, height: 900 }, timezoneId: "Europe/Berlin", colorScheme: thema === "dunkel" ? "dark" : "light" });
-  await p.route("**/*", (r) => (["localhost", "127.0.0.1"].includes(new URL(r.request().url()).hostname) ? r.continue() : r.abort()));
-  await p.clock.setFixedTime(new Date("2026-11-09T10:00:00+01:00"));
-  const fehler = [];
-  await p.goto(BASIS + "/?dev=ma&mid=" + mid); await p.waitForSelector(".maapp", { timeout: 120000 }); await p.waitForTimeout(2000);
+for (const mid of ["ma-2", "ma-13"]) for (const w of [390, 1440]) for (const thema of ["hell", "dunkel"]) {
+  const p = await b.newPage({ viewport: { width: w, height: 900 }, timezoneId: "Europe/Berlin" });
+  await p.clock.setFixedTime(new Date("2026-11-09T07:30:00+01:00"));
+  await p.goto(BASIS + "/ma/plan?dev=ma&welt=palette&mid=" + mid); await p.waitForSelector('[data-anker="ma-tabbar"]', { timeout: 120000 }); await p.waitForTimeout(3000);
   if (thema === "dunkel") await p.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
-  await p.locator(".maapp nav button, .maapp nav a, .maapp [role=tab]").filter({ hasText: "Material" }).first().click();
-  await p.waitForSelector(".maapp #mt-bei", { timeout: 20000 }).catch(() => fehler.push("carte Noch bei mir absente")); await p.waitForTimeout(1500);
-  if (MUTANT) await p.evaluate(() => { const l = document.querySelector("#mt-bei .mx-mt-leer"); if (l) l.outerHTML = '<p class="mx-lead">Diese Positionen wurden dir zugeordnet.</p><div class="mx-mtl"></div>'; });
-  const m = await p.evaluate(() => {
-    const lum = (c) => { const n = (c.match(/[\d.]+/g) || []).map(Number); let [r, g, bb] = n; if (/^color\(/.test(c)) { r *= 255; g *= 255; bb *= 255; }
-      const f = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(bb); };
-    const alpha = (c) => { if (c === "transparent") return 0; const n = c.match(/[\d.]+/g) || []; return /^rgba/.test(c) || (/^color\(/.test(c) && c.includes("/")) ? +n[n.length - 1] : 1; };
-    const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (alpha(c) > 0.9) return c; } return "rgb(255,255,255)"; };
-    const k = (el) => { if (!el) return null; const a = lum(getComputedStyle(el).color), z = lum(bgOf(el)); return +(((Math.max(a, z) + 0.05) / (Math.min(a, z) + 0.05)).toFixed(2)); };
-    const sec = document.querySelector("#mt-bei"); const l = sec && sec.querySelector(".mx-mt-leer"); const s = l && l.querySelector(".mx-mt-leer-scan");
-    const rs = sec && sec.getBoundingClientRect(); const rl = l && l.getBoundingClientRect();
-    return { leer: !!l, ic: !!(l && l.querySelector(".mx-mt-leer-ic svg")), karten: sec ? sec.querySelectorAll(".mx-mtc").length : 0,
-      scanH: s ? Math.round(s.getBoundingClientRect().height) : null, kB: k(l && l.querySelector("b")), kS: k(l && l.querySelector("small")), kScan: k(s),
-      deborde: !!(l && (rl.left < rs.left - 0.5 || rl.right > rs.right + 0.5 || rl.bottom > rs.bottom + 0.5)) };
+  await p.locator('[data-anker="ma-tab-material"]').first().click(); await p.waitForTimeout(1500);
+  if (MUTANT) await p.addStyleTag({ content: ALT }); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => {
+    const q = (e) => e.getBoundingClientRect();
+    const h = [...document.querySelectorAll("h3")].find((x) => /Noch bei mir \(/.test(x.textContent) && x.getClientRects().length);
+    if (!h) return { titel: null };
+    const sec = h.closest("section"); const s = q(sec); const leer = sec.querySelector('[data-anker="ma-material-leer"]');
+    const karten = sec.querySelectorAll(".mx-mtc").length; const liste = !!sec.querySelector(".mx-mtl");
+    let e = null;
+    if (leer) { const l = q(leer), t = q(leer.querySelector(".mx-tic")); const tx = leer.querySelector(".mxb3-leer-t");
+      const bg = getComputedStyle(leer.querySelector(".mx-tic")).backgroundColor; const sm = leer.querySelector("small");
+      e = { links: Math.round(l.left - s.left), rechts: Math.round(s.right - l.right), unten: Math.round(s.bottom - l.bottom),
+        innen: Math.round(t.left - l.left), kachel: Math.round(t.width), kachelGrund: bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent",
+        geste: !!sm && sm.getClientRects().length > 0, gekappt: tx.scrollWidth > tx.clientWidth + 1 || q(tx).right > l.right + 0.5 }; }
+    return { titel: h.textContent.trim(), karten, liste, leer: e };
   });
-  if (welt === "vide") {
-    if (!m.leer) fehler.push("état vide absent (carte creuse)"); else {
-      if (!m.ic) fehler.push("icône absente");
-      if (m.scanH === null) fehler.push("scan absent"); else if (m.scanH < 44) fehler.push(`scan ${m.scanH} < 44`);
-      for (const [n, v] of [["titre", m.kB], ["phrase", m.kS], ["scan", m.kScan]]) if (v !== null && v < 4.5) fehler.push(`contraste ${n} ${v}`);
-      if (m.deborde) fehler.push("état vide déborde de la carte");
-    }
-  } else {
-    if (m.leer) fehler.push("état vide affiché avec des positions");
-    if (!m.karten) fehler.push("aucune position dans le monde réel");
-  }
-  out.faelle[`${welt}-${w}-${thema}`] = { m, fehler }; rot += fehler.length; await p.close();
+  const fehler = [];
+  if (!r.titel) fehler.push("titre « Noch bei mir » absent");
+  else if (mid === "ma-2") {
+    if (!/\(0\)/.test(r.titel)) fehler.push(`MA-2 pas à zéro : ${r.titel}`);
+    if (r.liste) fehler.push("liste vide rendue (carte creuse)");
+    if (!r.leer) fehler.push("état vide absent");
+    else { const e = r.leer;
+      if (Math.min(e.links, e.rechts) < 12) fehler.push(`état vide collé au bord ${e.links}/${e.rechts}`);
+      if (e.unten < 12) fehler.push(`état vide collé en bas ${e.unten}`);
+      if (e.innen < 12) fehler.push(`tuile collée ${e.innen}`);
+      if (e.kachel < 36 || !e.kachelGrund) fehler.push(`tuile sans fond ou trop petite ${e.kachel}`);
+      if (!e.geste) fehler.push("geste (QR-Code) absent");
+      if (e.gekappt) fehler.push("texte coupé"); }
+  } else { if (r.leer) fehler.push("état vide affiché avec du matériel"); if (!r.karten) fehler.push("monde réel sans carte"); }
+  out.faelle[`${mid}-${w}-${thema}`] = { ...r, fehler }; rot += fehler.length; await p.close();
 }
 await b.close(); out.rot = rot;
-writeFileSync(AUS, JSON.stringify(out, null, 1) + "\n");
-console.log(JSON.stringify({ mutant: MUTANT, rot, fehler: Object.fromEntries(Object.entries(out.faelle).map(([k, v]) => [k, v.fehler])), vide: out.faelle["vide-412-dunkel"]?.m }));
-process.exit(rot ? 1 : 0);
+writeFileSync(AUS, JSON.stringify(out, null, 1) + "\n"); console.log(JSON.stringify({ mutant: MUTANT, rot, a: out.faelle["ma-2-390-hell"], b: out.faelle["ma-13-1440-dunkel"] })); process.exit(0);

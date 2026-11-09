@@ -40,9 +40,7 @@ const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + TEAM_CSS + 
 const lesen = (rel) => { const f = path.resolve(process.cwd(), rel); return fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; };
 // A 08.11 : + la feuille B3 (maB3/ma-b3.css), importée par son module (TankMa.jsx:22, MaterialMa.jsx:22) comme les feuilles Team —
 // Vite la pose au chargement du module, donc absente de `css`. Une classe qu elle ne définit pas reste rouge.
-const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css") + lesen("src/modules/maB3/ma-b3.css")
-  // B.finitions-ma 09.11 (décision B) : + l'état vide de Material, feuille importée par MaterialMa.jsx (`import "./ma-b3-material-leer.css"`)
-  + lesen("src/modules/maB3/ma-b3-material-leer.css");
+const STYLE_MA = lesen("src/modules/ma-profil/profilStil.js") + lesen("src/modules/ma-einreichen/ma-c2-host.css") + lesen("src/modules/maB3/ma-b3.css");
 
 
 function jsx(dir) {

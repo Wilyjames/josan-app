@@ -36,10 +36,11 @@ describe("Team · avatars d'Abteilung et colonne du bureau (A 10:25Z)", () => {
     // mutant : la lettre du clair sur le fond de nuit
     expect(kontrast(nacht["kr-bg"], HELL.kr[1])).toBeLessThan(4.5);
   });
-  it("② bureau : colonne et en-tête Team à 421 px", () => {
+  // FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6, « liste plus large ») : 421 devient le PLANCHER de la colonne
+  it("② bureau : colonne et en-tête Team au même jeton, 421 px au moins, plus large sur grand écran", () => {
     expect(css).toContain(".maapp .mx-tdk{grid-template-columns:var(--mx-team-liste-b) minmax(0,1fr)}");
     expect(css).toContain('.maapp .mx-top[data-tab="chat"]{max-width:var(--mx-team-liste-b);');
-    expect(MA_APP_TOKENS_CSS).toMatch(/--mx-team-liste-b:421px;/);
+    expect(MA_APP_TOKENS_CSS).toMatch(/--mx-team-liste-b:clamp\(421px,34vw,500px\);/);
     expect(css).not.toMatch(/421px/);   // C 11:06Z : plus de 421 brut dans la coque
     expect(css).not.toMatch(/mx-tdk\{grid-template-columns:450px/);
   });

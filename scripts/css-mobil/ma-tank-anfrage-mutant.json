@@ -1,0 +1,290 @@
+{
+ "mutant": true,
+ "faelle": {
+  "ma-2-390-hell": {
+   "iconLinks": false,
+   "iconMitte": 31,
+   "motive": [
+    [
+     18,
+     520,
+     149
+    ],
+    [
+     175,
+     520,
+     97
+    ],
+    [
+     18,
+     572,
+     151
+    ],
+    [
+     177,
+     572,
+     99
+    ]
+   ],
+   "hilfe": {
+    "links": 0,
+    "unten": 0,
+    "gekappt": false
+   },
+   "fehler": [
+    "icône pas à gauche du titre",
+    "icône décentrée 31",
+    "motifs inégaux 149,97,151,99",
+    "aide collée 0",
+    "aide coupée 0"
+   ]
+  },
+  "ma-2-390-dunkel": {
+   "iconLinks": false,
+   "iconMitte": 31,
+   "motive": [
+    [
+     18,
+     520,
+     149
+    ],
+    [
+     175,
+     520,
+     97
+    ],
+    [
+     18,
+     572,
+     151
+    ],
+    [
+     177,
+     572,
+     99
+    ]
+   ],
+   "hilfe": {
+    "links": 0,
+    "unten": 0,
+    "gekappt": false
+   },
+   "fehler": [
+    "icône pas à gauche du titre",
+    "icône décentrée 31",
+    "motifs inégaux 149,97,151,99",
+    "aide collée 0",
+    "aide coupée 0"
+   ]
+  },
+  "ma-2-1440-hell": {
+   "iconLinks": false,
+   "iconMitte": 28,
+   "motive": [
+    [
+     482,
+     422,
+     139
+    ],
+    [
+     629,
+     422,
+     90
+    ],
+    [
+     727,
+     422,
+     143
+    ],
+    [
+     482,
+     474,
+     93
+    ]
+   ],
+   "hilfe": {
+    "links": 0,
+    "unten": 0,
+    "gekappt": false
+   },
+   "fehler": [
+    "icône pas à gauche du titre",
+    "icône décentrée 28",
+    "motifs inégaux 139,90,143,93",
+    "motifs pas deux par rangée",
+    "aide collée 0",
+    "aide coupée 0"
+   ]
+  },
+  "ma-2-1440-dunkel": {
+   "iconLinks": false,
+   "iconMitte": 28,
+   "motive": [
+    [
+     482,
+     422,
+     139
+    ],
+    [
+     629,
+     422,
+     90
+    ],
+    [
+     727,
+     422,
+     143
+    ],
+    [
+     482,
+     474,
+     93
+    ]
+   ],
+   "hilfe": {
+    "links": 0,
+    "unten": 0,
+    "gekappt": false
+   },
+   "fehler": [
+    "icône pas à gauche du titre",
+    "icône décentrée 28",
+    "motifs inégaux 139,90,143,93",
+    "motifs pas deux par rangée",
+    "aide collée 0",
+    "aide coupée 0"
+   ]
+  },
+  "ma-13-390-hell": {
+   "iconLinks": false,
+   "iconMitte": 31,
+   "motive": [
+    [
+     18,
+     444,
+     149
+    ],
+    [
+     175,
+     444,
+     97
+    ],
+    [
+     18,
+     496,
+     151
+    ],
+    [
+     177,
+     496,
+     99
+    ]
+   ],
+   "hilfe": null,
+   "fehler": [
+    "icône pas à gauche du titre",
+    "icône décentrée 31",
+    "motifs inégaux 149,97,151,99"
+   ]
+  },
+  "ma-13-390-dunkel": {
+   "iconLinks": false,
+   "iconMitte": 31,
+   "motive": [
+    [
+     18,
+     444,
+     149
+    ],
+    [
+     175,
+     444,
+     97
+    ],
+    [
+     18,
+     496,
+     151
+    ],
+    [
+     177,
+     496,
+     99
+    ]
+   ],
+   "hilfe": null,
+   "fehler": [
+    "icône pas à gauche du titre",
+    "icône décentrée 31",
+    "motifs inégaux 149,97,151,99"
+   ]
+  },
+  "ma-13-1440-hell": {
+   "iconLinks": false,
+   "iconMitte": 28,
+   "motive": [
+    [
+     482,
+     368,
+     139
+    ],
+    [
+     629,
+     368,
+     90
+    ],
+    [
+     727,
+     368,
+     143
+    ],
+    [
+     482,
+     420,
+     93
+    ]
+   ],
+   "hilfe": null,
+   "fehler": [
+    "icône pas à gauche du titre",
+    "icône décentrée 28",
+    "motifs inégaux 139,90,143,93",
+    "motifs pas deux par rangée"
+   ]
+  },
+  "ma-13-1440-dunkel": {
+   "iconLinks": false,
+   "iconMitte": 28,
+   "motive": [
+    [
+     482,
+     368,
+     139
+    ],
+    [
+     629,
+     368,
+     90
+    ],
+    [
+     727,
+     368,
+     143
+    ],
+    [
+     482,
+     420,
+     93
+    ]
+   ],
+   "hilfe": null,
+   "fehler": [
+    "icône pas à gauche du titre",
+    "icône décentrée 28",
+    "motifs inégaux 139,90,143,93",
+    "motifs pas deux par rangée"
+   ]
+  }
+ },
+ "rot": 36
+}

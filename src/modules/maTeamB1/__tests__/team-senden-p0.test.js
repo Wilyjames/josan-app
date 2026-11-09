@@ -12,6 +12,7 @@ import { chatRepository } from "../../chat/repository.js";
 import { abteilungKonvId, sortNachrichten } from "../../chat/logic.js";
 import { chatsZeilen } from "../chatsZeilen.js";
 import { schichtZumOeffnen } from "../schichtOeffnen.js";
+import { neuEmpfaenger } from "../neuEmpfaenger.js";
 
 const MA = { id: "dorian-hellmann", name: "Dorian Hellmann" };
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
@@ -37,5 +38,14 @@ describe("Team MA · P0 envoyer un message", () => {
     expect(f).toMatchObject({ konvId, letzterText: "Tankkarte 2 geht nicht" });
     const post = await chatRepository.abteilungPosteingang({ drole: "kraftstoff" });
     expect(JSON.stringify(post)).toContain(konvId);
+  });
+  it("③ « + » : feuille Neue Nachricht → Einsatzleitung (aucun fil encore) → envoi → dans le fil et chez la Dispo Einsatzleitung", async () => {
+    const abtFaeden = await chatRepository.meineAbteilungsFaeden({ name: MA.name, michId: MA.id });
+    const zeilen = chatsZeilen({ abtFaeden, dispo: { maId: MA.id, msgs: [] } });
+    const ziel = neuEmpfaenger(zeilen).find((s) => s.titel === "Abteilungen").zeilen.find((r) => r.schluessel === "einsatzleitung");
+    expect(ziel && ziel.leer).toBe(true);   // la liste la tait, la feuille la propose
+    await sendeWieTeamFil(ziel.konvId, "Frage zur Schicht am Mittwoch", "Einsatzleitung");
+    expect((await chatRepository.nachrichten(ziel.konvId)).map((m) => m.text)).toEqual(["Frage zur Schicht am Mittwoch"]);
+    expect(JSON.stringify(await chatRepository.abteilungPosteingang({ drole: "einsatzleiter" }))).toContain(ziel.konvId);
   });
 });

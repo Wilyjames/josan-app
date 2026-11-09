@@ -119,6 +119,20 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp:has(.mx-side) .mx-q-plan .mx-sd-links.mx-q-links button svg{width:calc(var(--sp-3) + var(--sp-1) / 2);height:calc(var(--sp-3) + var(--sp-1) / 2)}
 /* « Route » est un lien (a.mx-mini) : l'encre du bouton, jamais le bleu du navigateur (dk-plan.png). */
 .maapp a.mx-mini{color:var(--tinte);text-decoration:none}
+/* 2c (Wilfrid en prod 09.11) : la semaine vide reste une semaine — résumé court en tête, puis les 7 jours « frei ». */
+.maapp .mx-q-leerwoche .mx-pl-days{margin-top:var(--sp-1)}
+.maapp .mx-q-leer{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap;padding:var(--sp-3) var(--sp-4)}
+.maapp .mx-q-leer .mx-tic{flex:none}
+.maapp .mx-q-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);flex:1 1 calc(var(--sp-7) * 3);min-width:0}
+.maapp .mx-q-leer-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .mx-q-leer-t small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.35}
+.maapp .mx-q-leer .mx-btn.mx-q-verf{min-height:var(--mx-ziel);flex:none;margin-inline-start:auto}
+.maapp:has(.mx-side) .mx-q-leer{flex-direction:column;align-items:flex-start;padding:var(--sp-5)}
+.maapp:has(.mx-side) .mx-q-leer-t{flex:none}
+.maapp:has(.mx-side) .mx-q-leer .mx-btn.mx-q-verf{margin-inline-start:0;align-self:stretch;justify-content:center}
+.maapp .mx-q-vtag{display:inline-flex;align-items:center;gap:var(--sp-1);margin-inline-start:var(--sp-2);padding:0 var(--sp-2);border-radius:var(--r-voll);font-size:var(--mx-fs-xs);font-weight:var(--fw-text);line-height:1.6}
+.maapp .mx-q-vtag.b{color:var(--st-info);background:var(--st-info-fl)}
+.maapp .mx-q-vtag.r{color:var(--st-gefahr);background:var(--st-gefahr-fl)}
 /* 2c (recette APRÈS-A) : le nom d'un bouton-icône aussi en TEXTE, masqué à l'œil (flèches de semaine du Plan) — la
    recette et les lecteurs le trouvent ; le dessin ne bouge pas. */
 .maapp .mx-q-sr{position:absolute;inline-size:0;block-size:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

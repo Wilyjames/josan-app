@@ -8,7 +8,7 @@
 //  Render kann, steht in planGesten.js (gleiche Schreibwege).
 //  Was die Palette zeigt und nirgends herkommt : leer + MQ2_MANQUE_PLAN.
 // ============================================================
-import { useMemo, useState } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useBreit } from "../breit.js";
 import { Blatt } from "../Blatt.jsx";
@@ -182,7 +182,33 @@ export function Plan({ k }) {
 
   if (!week) return <div data-anker="ma-plan"><div className="mx-page"><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div></div>;
   if (!eins.length && ![0, 1, 2, 3, 4, 5, 6].some((d) => isAbsent(abs, name, dayDate(week.monday, d)))) {
-    return <div data-anker="ma-plan"><div className="mx-page">{kopf}<Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></div></div>;
+    // 09.11 2c (Wilfrid en prod : « c'est trop moche » — une carte seule puis un grand vide) : la semaine reste une
+    // SEMAINE. En tête un résumé court (« KW 46 · keine Einsätze » + « Meine Verfügbarkeit »), puis les 7 jours au dessin
+    // des jours libres du Plan (mx-pd free), aujourd'hui marqué, l'absence ou la Verfügbarkeit du Profil quand l'app la
+    // connaît (k.verf, état « state:verf »). Au bureau, le résumé tient la colonne de droite. Rien d'inventé.
+    const verfMa = (k.verf && me && k.verf[me.id]) || {};
+    const kurz = <LeerKw.Provider value={kwNr}><Leer onProfil={k.nurLesen ? null : k.onProfil || null} /></LeerKw.Provider>;
+    return (
+      <div data-anker="ma-plan"><div className="mx-page mx-q-plan mx-q-leerwoche">
+        <div className="mx-col">
+          {kopf}
+          {!breit && kurz}
+          <div className="mx-pl-days" data-anker="ma-plan-leerwoche">
+            {DAYS.map((_, d) => {
+              const dd = dayDate(week.monday, d); const iso = dd ? isoDay(dd) : "";
+              const a = isAbsent(abs, name, dd); const v = VERF_TAG[verfMa[iso]];
+              return (
+                <div key={d} className="mx-pd free">
+                  <span className={"mx-pd-d" + (iso === heuteIso ? " td" : "")}><small>{tt(DAYS_S[d])}</small><b>{dd ? p2(dd.getDate()) : "–"}</b></span>
+                  <div className="mx-pd-c"><div className="mx-pd-free">{a ? tt(a) : tt("frei")}{!a && v && <span className={"mx-q-vtag " + v[1]}>{v[0]} {tt(v[2])}</span>}</div></div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        {breit && <div className="mx-col">{kurz}</div>}
+      </div></div>
+    );
   }
   // « N Schichten warten auf deine Antwort » : jede Karte, die eine Antwort braucht
   // (offen, unsicher, geändert) — « Ganze Woche bestätigen » nimmt fällige UND geänderte.
@@ -286,15 +312,42 @@ export function Plan({ k }) {
   );
 }
 
+/** « Meine Verfügbarkeit » (une seule source pour les deux formes de la semaine vide). */
+function VerfKnopf({ onProfil }) {
+  return <>{onProfil && <button className="mx-btn line mx-q-verf" data-anker="ma-plan-verfuegbarkeit" onClick={() => onProfil("ma-verfuegbarkeit")}>{KAL}{tt("Meine Verfügbarkeit")}</button>}</>;
+}
+
 /** Semaine vide : « Meine Verfügbarkeit » ouvre la Verfügbarkeit du Profil, par le chemin de Heute (« Verfügbarkeit
  *  pflegen » → onProfil("ma-verfuegbarkeit"), App.jsx) ; sans chemin (onProfil absent), le bouton n'est pas montré. */
 function Leer({ onProfil = null }) {
+  const kw = useContext(LeerKw);
+  if (kw != null) return <LeerKurz kw={kw} onProfil={onProfil} />;
   return (
     <div className="mx-card mx-pl-empty">
       <span className="mx-tic mx-q-gold">{KAL}</span>
       <b>{tt("Diese Woche hast du keine Einsätze.")}</b>
       <small>{tt("Sobald die Einsatzplanung dir den Plan schickt, steht die Woche hier. Bis dahin: trag im Profil ein, wann du kannst.")}</small>
-      {onProfil && <button className="mx-btn line mx-q-verf" data-anker="ma-plan-verfuegbarkeit" onClick={() => onProfil("ma-verfuegbarkeit")}>{KAL}{tt("Meine Verfügbarkeit")}</button>}
+      <VerfKnopf onProfil={onProfil} />
+    </div>
+  );
+}
+
+/** La KW de la semaine vide (posée par le Plan) : Leer prend alors sa forme courte, en tête des 7 jours. */
+const LeerKw = createContext(null);
+
+/** La Verfügbarkeit du Profil (ProfilMaquette VST) : « plus » et « nein » se disent ; « frei » (par défaut) ne s'écrit pas. */
+const VERF_TAG = { plus: ["✚", "b", "möchte gern arbeiten"], nein: ["✕", "r", "nicht verfügbar"] };
+
+/** Semaine vide, en tête : court, une ligne de titre, le mot de la planification, « Meine Verfügbarkeit ». */
+function LeerKurz({ kw, onProfil = null }) {
+  return (
+    <div className="mx-card mx-q-leer" data-anker="ma-plan-leer">
+      <span className="mx-tic mx-q-gold">{KAL}</span>
+      <span className="mx-q-leer-t">
+        <b>{kw ? `KW ${kw} · ` : ""}{tt("keine Einsätze")}</b>
+        <small>{tt("Sobald die Einsatzplanung dir den Plan schickt, steht die Woche hier.")}</small>
+      </span>
+      <VerfKnopf onProfil={onProfil} />
     </div>
   );
 }
