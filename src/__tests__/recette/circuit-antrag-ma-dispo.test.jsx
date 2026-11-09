@@ -72,13 +72,13 @@ describe("Circuit Antrag MA → Dispo → MA (par les vraies portes, un magasin)
   // (abwesenheit/repository.js:179) ; Gesendet ne lit que bearbeitungNotiz / kollegeGrund (chat/gesendetAnsicht.js:39) : le MA
   // ne voit pas POURQUOI. Et pour Sonstige, `grund` porte au dépôt le texte du MA (MaC2Antrag) : le motif l'écrase.
   // it.fails : ce banc passe tant que le défaut existe ; le jour où il est corrigé, il devient ROUGE et se retire.
-  it.fails("DÉFAUT : Urlaub refusé avec motif → le motif dans Gesendet", async () => {
+  it("CORRIGÉ (FIX-TEAM be358da06a) : Urlaub refusé avec motif → le motif dans Gesendet", async () => {
     const { id } = await einreichen({ typ: "urlaub", von: "2026-12-01", bis: "2026-12-02" }, 7);
     await abwesenheitTor.entscheiden({ id, status: "abgelehnt", grund: "Urlaubssperre im Dezember", schreibe });
     const karte = gesendetGruppen(await sGet(KEY, []), eigen).flatMap((g) => g.eintraege).find((k) => k.id === id);
     expect(karte.grund).toBe("Urlaubssperre im Dezember");
   });
-  it.fails("DÉFAUT : Sonstige refusé avec motif → le texte du MA reste (antragGrund)", async () => {
+  it("CORRIGÉ (FIX-TEAM be358da06a) : Sonstige refusé avec motif → le texte du MA reste (antragGrund)", async () => {
     const neu = { id: "REC-S", typ: "sonstige", name: MA.name, maId: MA.id, status: "eingereicht", erstellt: "2026-11-09T08:00:00.000Z", von: "2026-11-20", bis: "2026-11-20", grund: "Ich brauche einen Spind" };
     await abwesenheitTor.erfassen({ neu, schreibe });
     await abwesenheitTor.entscheiden({ id: "REC-S", status: "abgelehnt", grund: "Keine Spinde frei", schreibe });
