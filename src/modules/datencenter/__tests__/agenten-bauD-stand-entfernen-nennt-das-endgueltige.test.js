@@ -63,13 +63,13 @@ describe("A2-38 · « Stand entfernen » dit enfin que c'est définitif", () => 
 });
 
 describe("audit des champs (R7) · un seul champ de recherche, une seule largeur", () => {
-  it("⑥ le Datencenter utilise `.inp.search` au lieu de ses 260 px", () => {
-    expect(view).toContain('<input className="inp search" value={dz.suche}');
+  it("⑥ le Datencenter utilise la barre commune (<FilterSuche>, 09.11.2026 SUCHE-MODULE) au lieu de ses 260 px", () => {
+    expect(view).toContain('<FilterSuche label={tt("Suche")} wert={dz.suche}\n              setzen={dz.setSuche}');
     expect(view).not.toContain("maxWidth: 260");
   });
 
-  it("⑦ le DokumentWaehler — le MÊME champ — porte la MÊME classe", () => {
-    expect(waehler).toContain('<input className="inp search" value={q}');
+  it("⑦ le DokumentWaehler — le MÊME champ — porte la MÊME barre", () => {
+    expect(waehler).toContain('<FilterSuche label={tt("Suche")} wert={q}\n              setzen={setQ}');
     expect(waehler).not.toContain("maxWidth: 240");
   });
 });

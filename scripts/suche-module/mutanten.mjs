@@ -4,6 +4,18 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 const M = [
+  { modul: "Reprise · Wochen-Übersicht garde son filtre", datei: "src/legacy/App.jsx",
+    alt: "wert={q} setzen={setQ}/>", neu: "wert={q}/>",
+    banc: "src/modules/suche/__tests__/filter-suche.test.jsx" },
+  { modul: "Reprise · Datencenter à 620 px", datei: "src/styles.js",
+    alt: ".dz-leiste>.fsearch-bar{flex:1 1 100%", neu: ".dz-leiste>.inp.search{flex:1 1 100%",
+    banc: "src/modules/suche/__tests__/filter-suche.test.jsx" },
+  { modul: "Reprise · Postfach garde son filtre", datei: "src/modules/dateien/components/BaustellenPostfach.jsx",
+    alt: "wert={suche} setzen={setSuche}", neu: "wert={suche}",
+    banc: "src/modules/suche/__tests__/filter-suche.test.jsx" },
+  { modul: "Reprise · anneau sur la barre", datei: "src/styles.js",
+    alt: ".fsearch-bar:focus-within,.tbl", neu: ".fsearch-bar input:focus-visible,.tbl",
+    banc: "src/modules/suche/__tests__/filter-suche.test.jsx" },
   { modul: "Personal · garde santé", datei: "src/modules/verwaltung/sucheQuellen.js",
     alt: "if (!t || sensibel(t.kategorie)) return [];", neu: "if (!t) return [];",
     banc: "src/modules/verwaltung/__tests__/suche-quellen-personal.test.js" },

@@ -12,7 +12,7 @@
 // ============================================================
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
@@ -1197,9 +1197,9 @@ export default function BaustellenPostfach(props) {
       {!props.baustelleKey &&
         <div className="plan-toolbar feld-reihe no-print">
           <label className="lbl">
-            🔎 {tt("Suche")}
-            <input className="inp search" value={suche} onChange={(e) => setSuche(e.target.value)}
-              placeholder={tt("Baustelle, Kunde, A-Nr …")} />
+            {tt("Suche")}
+            <FilterSuche label={tt("Suche")} wert={suche} setzen={setSuche}
+              platzhalter={tt("Baustelle, Kunde, A-Nr …")} />
           </label>
           <label className="lbl grow">
             🗂 {tt("Baustelle")}
