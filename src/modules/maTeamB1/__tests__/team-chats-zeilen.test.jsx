@@ -47,7 +47,9 @@ describe("Team MA · Chats branché", () => {
   it("la vue convertie rend les lignes, le héros et les compteurs ; rien de la démo", () => {
     const held = { konvId: "k-bs014", zeit: "07:00–16:00", titel: "BS-014 Nordring", ort: "Sakra · Gleis 3", offen: 13, ueberfaellig: 4, da: false, busy: false };
     const h = renderToStaticMarkup(<TeamChats zeilen={z} zahlen={{ ...chatsZahlen(z), fuerDich: 14, mitteilungen: 20 }} held={held} />);
-    expect((h.match(/class="mx-trow( mx-team-unread)?"/g) || []).length).toBe(7);   // l'archivée n'est pas dans la liste
+    // FIX-TEAM 09.11 (décision A/Wilfrid : « ne montrer que les fils qui ont des messages ») : Einsatzleitung, sans message ni non-lu, n'est plus une ligne
+    expect((h.match(/class="mx-trow( mx-team-unread)?"/g) || []).length).toBe(6);   // l'archivée n'est pas dans la liste
+    expect(h).not.toContain('data-v="abt:einsatzleitung"');
     expect(h).toContain("Heute · 07:00–16:00");
     expect(h).toContain("4 überfällig");
     expect(h).toMatch(/Chats<i>5<\/i>/);
