@@ -36,7 +36,7 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
   const { ansicht, fehler, bestaetigen, verlassen: verlassenGeste, senden } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
   // FIX-TEAM 09.11 (audit B2) : la saisie du groupe — un brouillon, un id d'envoi gardé jusqu'au succès (pas de doublon au réessai)
-  const [txt, setTxt] = useState("");
+  const [txt, setTxt] = useState(""); const [zitat, setZitat] = useState(null);   // 09.11 KOMM-12 · lot ② : la réponse en cours
   const [sendet, setSendet] = useState(false);
   const entwurf = useRef(null);
   const [info, setInfo] = useState(false);
@@ -69,13 +69,13 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
     if (!entwurf.current) entwurf.current = neueGruppenNachrichtId();
     setSendet(true);
     try {
-      const r = await senden(entwurf.current, txt);
-      if (r.ok) { entwurf.current = null; setTxt(""); setGrund(null); } else if (r.grund) setGrund(r.grund);
+      const r = await senden(entwurf.current, txt, zitat && zitat.id ? zitat.id : null);
+      if (r.ok) { entwurf.current = null; setTxt(""); setZitat(null); setGrund(null); } else if (r.grund) setGrund(r.grund);
     } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
   };
   return (
     <TeamGruppe ansicht={ansicht} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund}
-      text={txt} onText={setTxt} onSenden={onSenden} sendet={sendet}
+      text={txt} onText={setTxt} onSenden={onSenden} sendet={sendet} zitat={zitat} onZitat={nurLesen ? null : setZitat}
       onZurueck={onZurueck} onInfo={() => setInfo(true)} onInfoZu={() => { setInfo(false); setVerlassen(null); }} onBestaetigen={onBestaetigen}
       verlassenHinweis={verlassen} onVerlassen={async () => {
         if (!ansicht) return;

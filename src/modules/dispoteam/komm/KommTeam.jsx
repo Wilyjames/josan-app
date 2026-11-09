@@ -28,6 +28,7 @@ import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
 import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, verweisKandidaten, dtAusstehendNehmen, OEFFNEN_EREIGNIS } from "../logic.js";
 import { hakenStand, reaktionenListe, zitatBauen } from "../modern.js";
+import { teamZitatVon, zitateEinmischen } from "../../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message d'Alle ou d'un groupe
 import { useSichtbar, useMinute } from "../hooks.js";
 import { dispoGruppeRepository, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
 import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden } from "../gruppeSpeicher.js";
@@ -64,7 +65,7 @@ const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypt
 const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));
 
 /** La conversation : en-tête (chead), épinglé, messages, saisie (comp) — le gabarit de renderChat. */
-function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, onRuecknahme = null, onAlsAufgabe = null, fuerMichOk = false }) {
+function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben, sperre, arten, onSenden, onReagieren, onAntwort, onErledigt, onZurueck, quellen, busy, pin = null, onAnheften = null, onZusagen = null, toast = null, dringendOk = true, onRechts = () => {}, onSchliessen = () => {}, mobil = false, onAbstimmen = null, onUmfrageEnde = null, umfrageNeu = false, kopfKnopf = null, onAnforderung = null, onVerwalten = null, onAudio = null, bestOk = false, zitatOk = false, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, fuerMichOk = false }) {
   const [kopfMenue, setKopfMenue] = useState(null);
   const [attMenue, setAttMenue] = useState(null);   // E8 : le ＋ de la saisie (attachMenu de la palette) — Dokument · Anforderung an Mitarbeiter   // B7 : l'ancre du ⋮ de l'en-tête (headMenu de la palette)
   const [typ, setTyp] = useState("msg");
@@ -180,7 +181,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         {eintraege.map((e, i) => e.tag
           ? <div key={"t" + i} className="daypill">{tt(e.tag)}</div>
           : [i === erstNeu && <div key={"u" + i} className="unreadbar" data-anker="team.ungelesen"><span>{nNeu + " " + tt(nNeu === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}</span></div>, <Blase key={e.m.id || i} e={e} nurLesen={!kannSchreiben} toast={toast} istGruppe={istGruppe} busy={busy} onReagieren={onReagieren} onAntwort={onAntwort} onErledigt={onErledigt} onAnheften={onAnheften} onZusagen={onZusagen} angeheftet={!!pin && pin.id === e.m.id} onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde}
-              reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} onZitieren={zitatOk && kannSchreiben ? (roh) => { setZitat(zitatBauen(roh)); if (taRef.current) taRef.current.focus(); } : null} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} quellen={quellen} />])}
+              reaktOffen={reakt === e.m.id} onReaktMenu={() => setReakt((x) => (x === e.m.id ? null : e.m.id))} onZitieren={zitatOk && kannSchreiben ? (roh) => { const z = zitatVon(roh); if (!z) return; setZitat(z); if (taRef.current) taRef.current.focus(); } : null} zitatVon={zitatVon} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} quellen={quellen} />])}
       </div>
       <button className="down" id="down" ref={downRef} aria-label={tt("Nach unten")} hidden={unten} onClick={() => { const b = msgsRef.current; if (b) b.scrollTop = b.scrollHeight; }}><Ic n="down" /></button>
       {sperre ? <form className="comp" id="form" ref={formRef} autoComplete="off" onSubmit={(e) => e.preventDefault()}><div className="cbar lockbar"><Ic n="lock" />{sperre}</div></form>
@@ -232,7 +233,7 @@ function Reich({ text }) {
 }
 
 /** Une bulle : le gabarit de msgHtml (sender, label, txt, subl, meta, qr, reacts). */
-function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null, nurLesen = true, toast = null, onZitieren = null, onRuecknahme = null, onAlsAufgabe = null, quellen = null }) {
+function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOffen, onReaktMenu, onAnheften = null, onZusagen = null, angeheftet = false, onAbstimmen = null, onUmfrageEnde = null, nurLesen = true, toast = null, onZitieren = null, zitatVon = zitatBauen, onRuecknahme = null, onAlsAufgabe = null, quellen = null }) {
   const { m, mein, first } = e;
   const ty = m.verweis && m.text ? "msg" : tyVonArt(m.art);
   const reacts = m.reacts || [];
@@ -248,7 +249,7 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
         <button type="button" className="chev" aria-label={tt("Nachrichtenmenü")} onClick={onReaktMenu}><Ic n="chev" /></button>
         {!mein && first && istGruppe && <div className="sender" style={{ "--nc": m.nc }}>{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</div>}
         {(ty !== "msg" || m.dringend) && <div className="label">{ty !== "msg" && <><Ic n={TY[ty].i} />{tt(TY[ty].l)}</>}{m.dringend && <span className="urg">{ty !== "msg" ? "· " : ""}{tt("Dringend")}</span>}</div>}
-        {m.roh && m.roh.zitat && <div className="km-zitat" data-anker="team.zitat"><b>{m.roh.zitat.name}</b><span>{m.roh.zitat.text}</span></div>}{m.datei && <KommAnhang dateiId={m.roh && m.roh.dateiId} name={m.datei.name} ext={m.datei.ext} toast={toast}><Ic n="dl" /></KommAnhang>}{m.roh && m.roh.art === "audio" && m.roh.audio && <KommAudioBlase audio={m.roh.audio} />}
+        {m.roh && m.roh.zitat && <div className="km-zitat" data-anker="team.zitat" data-weg={m.roh.zitat.weg ? "ja" : undefined}><b>{m.roh.zitat.name}</b><span>{m.roh.zitat.weg ? tt(m.roh.zitat.text) : m.roh.zitat.text}</span></div>}{m.datei && <KommAnhang dateiId={m.roh && m.roh.dateiId} name={m.datei.name} ext={m.datei.ext} toast={toast}><Ic n="dl" /></KommAnhang>}{m.roh && m.roh.art === "audio" && m.roh.audio && <KommAudioBlase audio={m.roh.audio} />}
         {m.event && <div className="event"><span className="cal"><b>{m.event.monat}</b><span>{m.event.tag}</span></span><span className="t"><b>{m.event.titel}</b><small>{m.event.zeile}</small><br /><small>{m.event.zusagen}</small></span></div>}
         {m.verweis && !m.text && <VerweisKnopf v={m.verweis} quellen={quellen} />}
         {ty === "task" && !mein
@@ -273,7 +274,7 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
       {onReagieren && <button type="button" className="react-btn" aria-label={tt("Reagieren")} onClick={onReaktMenu}><Ic n="smile" /></button>}
       {reaktOffen && (onReagieren || onZitieren || (onAnheften && !m.event)) && <BlasenMenue onZu={onReaktMenu}>
         {onReagieren && <div className="rx">{QUICK.map((x) => <button key={x} type="button" onClick={() => { onReagieren(m.roh, x); onReaktMenu(); }}>{x}</button>)}</div>}
-        {onAnheften && !m.event && <button type="button" className="mi" onClick={() => { onAnheften(m.roh, !angeheftet); onReaktMenu(); }} data-anker="team.anheften"><Ic n="pin" />{tt(angeheftet ? "Lösen" : "Anheften")}</button>}{onZitieren && m.roh && !m.zurueckgezogen && zitatBauen(m.roh) && <button type="button" className="mi" onClick={() => { onZitieren(m.roh); onReaktMenu(); }} data-anker="team.antworten"><Ic n="reply" />{tt("Antworten")}</button>}{onAlsAufgabe && !mein && m.roh && m.roh.art === "empfehlung" && !(m.roh.aufgabe && m.roh.aufgabe.id) && <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => { onAlsAufgabe(m.roh); onReaktMenu(); }} data-anker="team.als-aufgabe"><Ic n="plus" />{tt("Als Aufgabe übernehmen")}</button>}{onRuecknahme && mein && m.roh && !m.zurueckgezogen && <Ruecknahme busy={busy} onOk={(grund) => onRuecknahme(m.roh, grund).then((ok) => { if (ok) onReaktMenu(); })} />}<MarkierenEintrag roh={m.roh} nurLesen={nurLesen} onFertig={onReaktMenu} toast={toast} /></BlasenMenue>}
+        {onAnheften && !m.event && <button type="button" className="mi" onClick={() => { onAnheften(m.roh, !angeheftet); onReaktMenu(); }} data-anker="team.anheften"><Ic n="pin" />{tt(angeheftet ? "Lösen" : "Anheften")}</button>}{onZitieren && m.roh && !m.zurueckgezogen && zitatVon(m.roh) && <button type="button" className="mi" onClick={() => { onZitieren(m.roh); onReaktMenu(); }} data-anker="team.antworten"><Ic n="reply" />{tt("Antworten")}</button>}{onAlsAufgabe && !mein && m.roh && m.roh.art === "empfehlung" && !(m.roh.aufgabe && m.roh.aufgabe.id) && <button type="button" className="mi" disabled={busy} title={busy ? tt("Wird gespeichert …") : ""} onClick={() => { onAlsAufgabe(m.roh); onReaktMenu(); }} data-anker="team.als-aufgabe"><Ic n="plus" />{tt("Als Aufgabe übernehmen")}</button>}{onRuecknahme && mein && m.roh && !m.zurueckgezogen && <Ruecknahme busy={busy} onOk={(grund) => onRuecknahme(m.roh, grund).then((ok) => { if (ok) onReaktMenu(); })} />}<MarkierenEintrag roh={m.roh} nurLesen={nurLesen} onFertig={onReaktMenu} toast={toast} /></BlasenMenue>}
     </div>);
 }
 
@@ -517,7 +518,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
 
   // --- Alle Mitarbeiter (team_alle_*) : le même fil que l'app MA. ---
   const [alleAntwort, setAlleAntwort] = useState(undefined);
-  const alleLaden = useCallback(() => teamServer.alleLesen(null).then((r) => setAlleAntwort(r || null), () => setAlleAntwort(null)), []);
+  const [alleZit, setAlleZit] = useState(null);   // 09.11 KOMM-12 · lot ② : { id : citation } (team_alle_zitate) ; null = sans citations
+  const alleLaden = useCallback(() => { kommServer.alleZitate({ nurLesen }).then((z) => setAlleZit(z || null), () => setAlleZit(null)); return teamServer.alleLesen(null).then((r) => setAlleAntwort(r || null), () => setAlleAntwort(null)); }, [nurLesen]);
   useEffect(() => { alleLaden(); }, [alleLaden]);
   const alleZ = alleKanalZustand(alleAntwort, { nurLesen });
   // KOMM-DESIGN-7 · API b/c : réactions d'Alle et serveur typé. Sous nurLesen, rien n'est lu (kommServer) et rien ne s'affiche.
@@ -560,7 +562,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     kommServer.gruppeGelesen(gId, { nurLesen }).then((am) => { if (weg || !am) return; setGGelesen((x) => new Set(x).add(gId)); if (!bsKomm) gLaden(); }, () => {});
     return () => { weg = true; };
   }, [gId]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const gOeffnen = useCallback((id) => gruppenServer.lesen(id).then((r) => setGOffen(r || false), () => setGOffen(false)), []);
+  const [gZit, setGZit] = useState(null);   // 09.11 KOMM-12 · lot ② : { g, karte } — les citations du groupe ouvert
+  const gOeffnen = useCallback((id) => { if (!nurLesen) gruppenServer.zitate(id).then((karte) => setGZit({ g: id, karte: karte || null }), () => setGZit(null)); return gruppenServer.lesen(id).then((r) => setGOffen(r || false), () => setGOffen(false)); }, [nurLesen]);
   useEffect(() => { if (gId) gOeffnen(gId); }, [gId, gOeffnen]);
   const kf = useMemo(() => (kollege ? { email: kollege.email, id: kollege.id, kontoId: kollege.kontoId, name: kollege.name, drole: kollege.drole, kennung: kollege.kennung } : null),
     [kollege && kollege.email, kollege && kollege.id]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -599,7 +602,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (!gruppe.bereit) sperre = tt("Die Gruppe ist gerade nicht lesbar.");
   } else if (cur === FIX.alle) {
     istGruppe = true; arten = alleTyp ? ["nachricht", "erinnerung"] : ["nachricht"];
-    eintraege = blasen(alleInfo.nachrichten.map((n) => {
+    eintraege = blasen(zitateEinmischen(alleInfo.nachrichten, alleZit).map((n) => {
       const a = alleAnzeige(n, { nurLesen, zaehler: alleZ.zaehler, reaktionen: alleReakt, ordnung: QUICK });
       return { id: n.id, ts: n.ts, from: n.wer, fromName: n.wer, wer: n.wer, text: n.text, zurueckgezogen: n.zurueckgezogen, _mein: n.mein,
         _d: { id: n.id, ts: n.ts, text: n.text, name: n.wer, rolle: a.rolle, nc: nameFarbe(n.wer), ac: avatarFarbe(n.wer), ini: initialen(n.wer), reacts: a.reacts, zurueckgezogen: n.zurueckgezogen, roh: n, neu: !n.gelesen && !n.mein,
@@ -612,7 +615,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   } else if (gId) {
     istGruppe = true; arten = ["nachricht"];
     const g = gOffen && gOffen.id === gId ? gOffen : null;
-    eintraege = blasen(nachZeit([...(g ? g.nachrichten || [] : []).map((n) => ({ id: n.id, ts: n.am, from: n.wer, wer: n.wer, _mein: n.mein,
+    eintraege = blasen(nachZeit([...(g ? zitateEinmischen(g.nachrichten, gZit && gZit.g === g.id ? gZit.karte : null) : []).map((n) => ({ id: n.id, ts: n.am, from: n.wer, wer: n.wer, _mein: n.mein,
       _d: { id: n.id, ts: n.am, text: n.text || "", name: String(n.wer || "").split(" ")[0], rolle: "", nc: nameFarbe(n.wer), ac: avatarFarbe(n.wer), ini: initialen(n.wer),
         reacts: [], zurueckgezogen: n.zurueckgezogen, best: bestaetigungZustand(n), roh: n } })), ...umfrageE]), { istMein: (m) => m._mein, jetzt });
     untertitel = g ? mitgliederZeile((g.mitglieder || []).filter((x) => !x.ich).map((x) => x.name), tt) : "";
@@ -691,13 +694,13 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       if (!t) return false;
       if (!alleId.current) alleId.current = neueAlleId();
       const wie = alleTyp ? { art: art === "erinnerung" ? "erinnerung" : "nachricht", frist: art === "erinnerung" ? faelligAus(due, jetzt) : "", dringend: !!dringend } : {};
-      const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, alleInhalt(tx, wie), { nurLesen }) };
+      const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, { ...alleInhalt(tx, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, { nurLesen }) };
       return mit(async () => { const r = await alleSendenSchritt({ server, zustand: alleZ, text: t, id: alleId.current }); if (r.gesendet) { alleId.current = null; await alleLaden(); } }, "Die Nachricht konnte nicht gesendet werden.");
     }
     if (gId) {
       const t = gruppenText(text);
       if (!t) return false;
-      return mit(async () => { await gruppenServer.senden(gId, neueGruppenNachrichtId(), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null)); await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
+      return mit(async () => { await gruppenServer.senden(gId, neueGruppenNachrichtId(), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null), zitat && zitat.id ? zitat.id : null); await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
     }
     if (!kollege) return false;
     const eingabe = {
@@ -946,7 +949,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
               : zeile ? <Gespraech key={zeile.id} zeile={zeile} eintraege={ansichtE} untertitel={untertitel} sys={sys} istGruppe={istGruppe} kannSchreiben={kannSchreiben} sperre={sperre}
                 onAudio={onAudio} arten={arten} onSenden={onSenden} onAntwort={onAntwort} onErledigt={onErledigt} onZurueck={() => setAnsicht("list")} quellen={quellen} busy={busy}
                 pin={pin} onAnheften={onAnheften} onZusagen={onZusagen} toast={toast}
-                dringendOk={cur !== FIX.alle || alleTyp} zitatOk={!nurLesen && (cur === FIX.team || !!kollege)} fuerMichOk={!!kollege} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} bestOk={!!gId && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null)} onReagieren={cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
+                dringendOk={cur !== FIX.alle || alleTyp} zitatOk={!nurLesen && (cur === FIX.team || !!kollege || (cur === FIX.alle && alleZ.darfSchreiben) || !!gId)} zitatVon={cur === FIX.alle || gId ? teamZitatVon : zitatBauen} fuerMichOk={!!kollege} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} bestOk={!!gId && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null)} onReagieren={cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
                 onRechts={setRechts} onSchliessen={() => { setRechts(""); setCur(""); setAnsicht("list"); }} mobil={mobil}
                 onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} onAnforderung={onAnforderung} onVerwalten={gruppeVerwalten} />
               : <div className="welcome"><Ic n="chats" /><b>{tt("Team")}</b><span>{tt("Wähle einen Chat aus.")}</span></div>}

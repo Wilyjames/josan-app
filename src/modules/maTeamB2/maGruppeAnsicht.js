@@ -84,6 +84,7 @@ export function maGruppeAnsicht(g, { jetzt = null, verlassenDa = false } = {}) {
       zurueckgezogen: !!n.zurueckgezogen, unterweisung: !!n.bestaetigung,
       bestaetigt: !!n.bestaetigt, knopf: wartetAufMich(n),
       ...titelUndText(text), zeit: uhrzeit(n.am), tag: neuerTag ? tag : null,
+      ...(n.zitat ? { zitat: n.zitat } : {}), name: n.wer || "",   // 09.11 KOMM-12 · lot ② : la citation reçue ; le nom réel (citer « Du » n'a pas de sens)
     };
   });
   const zahl = Array.isArray(g.mitglieder) ? g.mitglieder.length : 0;

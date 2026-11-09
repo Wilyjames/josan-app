@@ -6,15 +6,19 @@
 //  G7 : en Unterweisung le MA lit et confirme ; la saisie est fermée et dit pourquoi.
 //  « Gruppe verlassen » : inactif avec son motif tant que la RPC n'est pas là, et en Unterweisung.
 // ============================================================
-import { Fragment } from "react";
+import { Fragment, useRef, useState } from "react";
+import { teamZitatVon } from "../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
+import { zuZitat } from "../chat/msgZitat.js";
 import { TeamB2Icon as I } from "./teamB2Icons.jsx";
 
 export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Disposition. Du liest und bestätigst.";
 
 export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = null, hinweis = null,
   onZurueck = undefined, onInfo = undefined, onInfoZu = undefined, onBestaetigen = () => {},
-  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false, text = "", onText = null, onSenden = null, sendet = false }) {
+  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false, text = "", onText = null, onSenden = null, sendet = false, zitat = null, onZitat = null }) {
+  const box = useRef(null); const eingabe = useRef(null); const [gewaehlt, setGewaehlt] = useState(null);
   if (!a) return null;
+  const kann = !!(onZitat && a.schreiben && onSenden && !nurLesen);
   return (
     <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe">
       <div className="mx-ch-h">
@@ -23,15 +27,17 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
         <span className="mx-tx"><b>{a.name}</b><small>{a.untertitel}</small></span>
         <button type="button" className="mx-ib0" aria-label="Info zur Gruppe" data-a="w-ginfo" onClick={onInfo}><I id="info" /></button>
       </div>
-      <div className="mx-msgs">
+      <div className="mx-msgs" ref={box}>
         {a.typ === "unterweisung" && <div className="mx-sysm"><I id="schloss" />{"Gruppe der Disposition. Alle Mitglieder sehen diese Nachrichten."}</div>}
         {a.nachrichten.map((n, i) => (
           <Fragment key={n.id}>
             {n.tag && <div className="mx-sysm">{n.tag}</div>}
             {i === 0 && a.beitritt && <div className="mx-sysm"><I id="info" />{a.beitritt}</div>}
-            <div className={"mx-bm" + (n.wer === "Du" ? " me mx-me" : "")} data-mid={n.id}>
+            {(() => { const zv = kann && !n.unterweisung ? teamZitatVon({ id: n.id, wer: n.name, text: n.text, zurueckgezogen: n.zurueckgezogen }) : null; return (
+            <div className={"mx-bm" + (n.wer === "Du" ? " me mx-me" : "")} data-mid={n.id} data-m={n.id}>
               {n.wer !== "Du" && <div className="mx-who">{n.wer}</div>}
-              <div className="mx-bb">
+              <div className="mx-bb" onClick={zv ? () => setGewaehlt((x) => (x === n.id ? null : n.id)) : undefined}>
+                {n.zitat && <button type="button" className="mx-zitat" data-weg={n.zitat.weg ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); zuZitat(box.current, n.zitat.id); }} data-anker="team.ma.gruppe.zitat"><b>{n.zitat.name}</b><span>{n.zitat.text}</span></button>}
                 {n.zurueckgezogen ? (
                   <span className="mx-txt"><i>{"Nachricht zurückgezogen"}</i></span>
                 ) : n.unterweisung ? (
@@ -49,8 +55,10 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
                   <span className="mx-txt">{n.text}</span>
                 )}
                 <span className="mx-tm2">{n.zeit}</span>
+                {zv && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} data-anker="team.ma.gruppe.antworten"
+                  onClick={(e) => { e.stopPropagation(); onZitat(zv); setGewaehlt(null); if (eingabe.current) eingabe.current.focus(); }}>{"↩ Antworten"}</button>}
               </div>
-            </div>
+            </div>); })()}
           </Fragment>
         ))}
         {hinweis && <div className="mx-b2-grund" role="status">{hinweis}</div>}
@@ -58,12 +66,14 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
       {a.schreiben ? (
         // FIX-TEAM 09.11 · AUDIT B2 : la saisie écrit vraiment (gruppenServer.senden, comme l'ancien TeamGruppen) ;
         // fermée seulement sans geste branché ou en Nur-Ansicht.
+        <>{zitat && onZitat && <div className="mx-antw-band" data-anker="team.ma.gruppe.zitat.band"><span className="mx-tx"><b>{"Antwort an "}{zitat.name}</b><small>{zitat.text}</small></span>
+          <button type="button" className="mx-mini" aria-label="Antwort abbrechen" onClick={() => onZitat(null)}>{"✕"}</button></div>}
         <div className="mx-comp" data-anker="team.ma.gruppe.schreiben">
-          <input type="text" aria-label="Nachricht" placeholder="Nachricht" value={text} disabled={!onSenden || nurLesen}
+          <input ref={eingabe} type="text" aria-label="Nachricht" placeholder="Nachricht" value={text} disabled={!onSenden || nurLesen}
             onChange={(e) => onText && onText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && onSenden) { e.preventDefault(); onSenden(); } }} />
           <button type="button" className="mx-sendb" aria-label="Senden" data-a="w-gsend" disabled={!onSenden || nurLesen || sendet || !String(text).trim()}
             onClick={() => onSenden && onSenden()}><I id="senden" /></button>
-        </div>
+        </div></>
       ) : (
         <div className="mx-ro" role="note" title={SCHREIBEN_GRUND}><I id="schloss" />{"Nur lesen · Unterweisung"}</div>
       )}

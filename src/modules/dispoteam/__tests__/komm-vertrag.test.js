@@ -99,6 +99,8 @@ async function aufrufe() {
     await mit(antwort, () => kommServer.gruppeGelesen("g1"));
     await mit(antwort, () => kommServer.alleSenden("a1", { text: "t" }));
     await mit(antwort, () => kommServer.alleSenden("a2", { text: "t", art: "erinnerung", frist: "2026-11-11", dringend: true }));
+    await mit(antwort, () => kommServer.alleSenden("a3", { text: "t", zitat: "a1" }));   // 09.11 KOMM-12 · lot ② (20261109111000)
+    await mit(antwort, () => kommServer.alleZitate());
     await mit(antwort, () => kommServer.alleErledigt("a1"));
     await mit(antwort, () => kommServer.alleReaktionenLesen());
     await mit(antwort, () => kommServer.alleReagieren("a1", "👍"));
@@ -112,7 +114,7 @@ async function aufrufe() {
   return { l, gruppenMethoden };
 }
 /** Les méthodes de kommServer exercées par aufrufe() (une méthode neuve sans appel relevé = rouge). */
-const GEPRUEFT = ["statusLesen", "gruppeGelesen", "alleSenden", "alleErledigt", "alleReaktionenLesen", "alleReagieren", "gruppeErledigt", "umfragenLesen", "umfrageAnlegen", "umfrageAbstimmen", "umfrageSchliessen"];
+const GEPRUEFT = ["statusLesen", "gruppeGelesen", "alleSenden", "alleZitate", "alleErledigt", "alleReaktionenLesen", "alleReagieren", "gruppeErledigt", "umfragenLesen", "umfrageAnlegen", "umfrageAbstimmen", "umfrageSchliessen"];
 /** Hors contrat B.k7-s : les RPC posées plus tôt (KOMM-DESIGN-3, épinglé et Termine), lues aussi par kommServer. */
 const AELTER = ["angeheftetLesen", "anheften", "termineLesen", "terminZusagen"];
 

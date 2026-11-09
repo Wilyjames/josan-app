@@ -17,6 +17,8 @@ import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, neue
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 // MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA (*gras*, liens courts, pli des longs)
 import NachrichtText from "../../maTeamB1/NachrichtText.jsx";
+import { teamZitatVon, zitateEinmischen } from "../teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
+import { zuZitat } from "../msgZitat.js";
 
 // 09.11.2026 (Wilfrid : « le chat doit être premium comme les autres ») : `palette` = le MÊME fil que le chat de chantier
 // de Team (.mx-chat/.mx-ch-h/.mx-msgs/.mx-bm/.mx-comp, maTeamB1/TeamFil.jsx) ; mêmes ancres, mêmes gestes, mêmes gardes.
@@ -32,7 +34,10 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   const [txt, setTxt] = useState("");
   const [laeuft, setLaeuft] = useState(false);
   const entwurfId = useRef(null);
+  const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null); const [karte, setKarte] = useState(null);   // la réponse en cours ; la bulle touchée ; { id : citation }
+  const box = useRef(null); const eingabe = useRef(null);
   const z = alleKanalZustand(antwort, { nurLesen });
+  const kannZitieren = palette && z.darfSchreiben && typeof server.alleZitatSenden === "function";
 
   // Lire, puis poser MON « gelesen » (jamais en Nur-Ansicht : lire pour un
   // autre ne marque rien en son nom). L'état se pose dans le rappel du
@@ -42,12 +47,14 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     const ungelesen = alleKanalZustand(r).nachrichten.filter((n) => !n.gelesen).map((n) => n.id);
     if (ungelesen.length && !nurLesen) server.alleGelesen(ungelesen);
   }, [server, nurLesen]);
-  const laden = useCallback(() => server.alleLesen(null).then(uebernehmen), [server, uebernehmen]);
+  const zitateLaden = useCallback(() => (palette && !nurLesen && typeof server.alleZitate === "function" ? server.alleZitate().then((k) => setKarte(k || null), () => setKarte(null)) : Promise.resolve()), [server, palette, nurLesen]);
+  const laden = useCallback(() => { zitateLaden(); return server.alleLesen(null).then(uebernehmen); }, [server, uebernehmen, zitateLaden]);
   useEffect(() => {
     let aus = false;
+    zitateLaden();
     server.alleLesen(null).then((r) => { if (!aus) uebernehmen(r); });
     return () => { aus = true; };
-  }, [server, uebernehmen]);
+  }, [server, uebernehmen, zitateLaden]);
 
   const senden = async () => {
     if (!z.darfSchreiben) { if (nurLesen && toast) toast(tt(MA_ANSICHT_SPERRWORT), "warn"); return; }
@@ -56,10 +63,12 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     if (!entwurfId.current) entwurfId.current = neueAlleId();
     setLaeuft(true);
     try {
-      const r = await alleSendenSchritt({ server, zustand: z, text: t, id: entwurfId.current });
+      const z0 = zitat && zitat.id ? zitat.id : null;
+      const weg = z0 ? { ...server, alleSenden: (id, tx) => server.alleZitatSenden(id, tx, z0) } : server;
+      const r = await alleSendenSchritt({ server: weg, zustand: z, text: t, id: entwurfId.current });
       if (!r.gesendet) return;
       entwurfId.current = null;
-      setTxt("");
+      setTxt(""); setZitat(null);
       await laden();
     } catch (e) {
       console.warn("[alle] senden", e);
@@ -81,30 +90,36 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
         <span className="mx-cav" data-ikone="Alle" style={{ "--c": "var(--mx-team-alle)" }}><Ik d={P_ALLE} /></span>
         <span className="mx-tx"><b>{tt("Alle Mitarbeiter")}</b><small>{alleKanalKopf(z.zaehler, tt)}</small></span>
       </div>
-      <div className="mx-msgs">
-        {z.nachrichten.length ? z.nachrichten.map((n, i) => {
-          const erste = i === 0 || z.nachrichten[i - 1].wer !== n.wer || !!z.nachrichten[i - 1].mein !== !!n.mein;
+      <div className="mx-msgs" ref={box}>
+        {z.nachrichten.length ? zitateEinmischen(z.nachrichten, karte).map((n, i, liste) => {
+          const erste = i === 0 || liste[i - 1].wer !== n.wer || !!liste[i - 1].mein !== !!n.mein;
+          const zv = kannZitieren ? teamZitatVon(n) : null;
           return (
-            <div key={n.id} className={"mx-bm" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id}>
+            <div key={n.id} className={"mx-bm" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id} data-m={n.id}>
               {!n.mein && erste && <span className="mx-who">{n.wer}{n.seite === "dispo" ? " · " + tt("Dispo") : ""}</span>}
-              <div className="mx-bb">
+              <div className="mx-bb" onClick={zv ? () => setGewaehlt((x) => (x === n.id ? null : n.id)) : undefined}>
+                {n.zitat && <button type="button" className="mx-zitat" data-weg={n.zitat.weg ? "ja" : undefined} onClick={(e) => { e.stopPropagation(); zuZitat(box.current, n.zitat.id); }} data-anker="alle-zitat"><b>{n.zitat.name}</b><span>{n.zitat.weg ? tt(n.zitat.text) : n.zitat.text}</span></button>}
                 <span className="mx-txt">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <NachrichtText text={n.text} tt={tt} />}</span>
                 <span className="mx-tm2">{wann(n.am || n.ts)}
                   {n.mein && !n.zurueckgezogen && z.darfSchreiben &&
                     <button type="button" className="mx-mini" data-anker="alle-zurueckziehen" onClick={() => zurueckziehen(n.id)}>{tt("zurückziehen")}</button>}
                 </span>
+                {zv && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === n.id ? "ja" : undefined} data-anker="alle-antworten"
+                  onClick={(e) => { e.stopPropagation(); setZitat(zv); setGewaehlt(null); if (eingabe.current) eingabe.current.focus(); }}>{"↩ "}{tt("Antworten")}</button>}
               </div>
             </div>);
         }) : <div className="mx-tempty" data-anker="alle-leer"><Ik d={P_ALLE} /><b>{tt("Noch keine Nachrichten")}</b>
           {z.darfSchreiben && <small>{tt("Schreib unten die erste Nachricht an alle Mitarbeiter.")}</small>}</div>}
       </div>
       {!z.darfSchreiben ? <div className="mx-ro">{tt(nurLesen ? MA_ANSICHT_SPERRWORT : "Nur lesen")}</div> : (
+        <>{zitat && <div className="mx-antw-band" data-anker="alle-zitat-band"><span className="mx-tx"><b>{tt("Antwort an")} {zitat.name}</b><small>{zitat.text}</small></span>
+          <button type="button" className="mx-mini" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>{"✕"}</button></div>}
         <div className="mx-comp">
-          <input data-anker="alle-text" value={txt} onChange={(e) => setTxt(e.target.value)}
+          <input ref={eingabe} data-anker="alle-text" value={txt} onChange={(e) => setTxt(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
             placeholder={tt("Nachricht an alle Mitarbeiter …")} aria-label={tt("Nachricht an alle Mitarbeiter …")} />
           <button type="button" className="mx-sendb" data-anker="alle-senden" aria-label={tt("Senden")} disabled={laeuft || !txt.trim()} onClick={senden}><Ik d={P_SENDEN} /></button>
-        </div>)}
+        </div></>)}
     </div>);
   return (
     <div className="alle-kanal" data-anker="alle-mitarbeiter">
