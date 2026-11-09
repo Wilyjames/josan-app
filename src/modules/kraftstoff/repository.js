@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { schichtBereitsFreigegeben, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -415,7 +415,7 @@ function ueberwachungAvise(a, betrag) {   // 26.10 : les trois avis CONSTRUITS i
 async function torPruefen(anfrage) {
   const ids = [
     anfrage && anfrage.schichtId,
-    ...(((anfrage && anfrage.baustellen) || []).map((b) => b && b.schichtId)),
+    ...(((anfrage && anfrage.baustellen) || []).map((b) => b && b.schichtId)), ...fahrtenDerAnfrage(anfrage).map((f) => f.schichtId), // cs4n : chaque jour de la période
   ].filter(Boolean);
   if (!ids.length) return;
   let conf = null, conf2 = null;
@@ -620,7 +620,7 @@ const kv = {
     //  SCHICHT ne doit pas etre clos ».
     // ------------------------------------------------------------
     const jetzt = new Date().toISOString();
-    await monatsTor(monatDerAnfrage({ ...anfrage, createdAt: jetzt }));
+    await monatsTor(monatDerAnfrage({ ...anfrage, createdAt: jetzt })); const fahrtFehler = fahrtenEinreichenFehler(anfrage); if (fahrtFehler) throw new Error(fahrtFehler); // cs4n
     // BUGS-947 S152-8 — LA MAISON POSE L IDENTITE, PAS LE CLIENT. `...anfrage`
     // venait APRES `id`, `status` et `createdAt` : tout ce que l ecran — ou un
     // appel direct — envoyait sous ces trois noms les ECRASAIT. Une demande
@@ -633,7 +633,7 @@ const kv = {
       id: uid(), status: "eingereicht",
       createdAt: jetzt,   // le MEME instant que le verrou vient de juger
       betragVorschlag: anfrage.betragVorschlag == null ? null : rund2(anfrage.betragVorschlag),
-      betragFreigegeben: null,
+      betragFreigegeben: null, fahrtenFreigegeben: undefined, // cs4n : l'accord est au Manager seul
     };
     await sSet(FUELREQ_KEY, { ...S, anfragen: [...S.anfragen, neu] }); quittiert(geschrieben, neu);
     // Correctif 24.07 : une demande deposee n'alertait PERSONNE — le

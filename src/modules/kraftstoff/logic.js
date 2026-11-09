@@ -2220,3 +2220,29 @@ export function fahrtenFreigabeFehler(a, fahrtenFreigegeben) {
   }
   return null;
 }
+
+/** Plafond de trajets par jour (cs4n, tranché par B le 09.11 : aller-retour
+ *  = 1 trajet ; au-delà de 4 par jour, c'est une Besonderheit à expliquer). */
+export const WEGE_JE_TAG_MAX = 4;
+
+/** Garde du DÉPÔT : `fahrten` facultatif ; s'il est là, chaque jour est un
+ *  jour de la MÊME Schicht que `schichtId`, celui-ci en fait partie, pas de
+ *  doublon, 1 à WEGE_JE_TAG_MAX trajets par jour. Rend un message ou null. */
+export function fahrtenEinreichenFehler(a) {
+  if (!a || a.fahrten == null) return null;
+  if (!Array.isArray(a.fahrten) || !a.fahrten.length) return "Fahrten: ungültige Angabe.";
+  const sid = clean(a.schichtId);
+  if (!sid || a.besonderheit) return "Mehrere Fahrten gibt es nur für eine geplante Schicht.";
+  const schluessel = ohneTag(sid);
+  const gesehen = new Set();
+  for (const f of a.fahrten) {
+    const id = f && clean(f.schichtId);
+    if (!id || ohneTag(id) !== schluessel) return "Fahrt gehört nicht zu dieser Schicht.";
+    if (gesehen.has(id)) return "Ein Tag ist doppelt angegeben.";
+    gesehen.add(id);
+    const w = f.wege == null ? 1 : +f.wege;
+    if (!Number.isInteger(w) || w < 1 || w > WEGE_JE_TAG_MAX)
+      return `Fahrten pro Tag: 1 bis ${WEGE_JE_TAG_MAX}.`;
+  }
+  return gesehen.has(sid) ? null : "Der gewählte Tag fehlt in den Fahrten.";
+}
