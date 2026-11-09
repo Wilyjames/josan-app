@@ -43,6 +43,7 @@ import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
 import { blattZiel } from "./antraegeBlatt.js";
 import { schichtZumOeffnen } from "./schichtOeffnen.js";
 import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx";
+import { offeneAntraege } from "../../lib/smart/beifahrerMitarbeiter.js";
 
 function Zurueck({ onZurueck, tt }) {
   return <button type="button" className="btn-ghost" data-anker="ma-team-b1.zurueck" onClick={onZurueck}>‹ {tt("Zurück")}</button>;
@@ -174,7 +175,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={held} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu}
-      onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} />
+      onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />
     {blattEl}{neuEl}
   </>);
 }
