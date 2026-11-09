@@ -119,7 +119,7 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
           {flach.length === 0
             ? <div className="msuche-leer">{tt("Keine Treffer für")} „{text.trim()}“</div>
             : (
-              <div id={listId} role="listbox" aria-label={label || lang} className="msuche-liste">
+              <div id={listId} role="listbox" aria-label={label || lang}>
                 {gruppen.map((g, gi) => {
                   const kopfId = `${basis}-g-${g.id}`;
                   return (
