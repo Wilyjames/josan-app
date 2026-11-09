@@ -154,7 +154,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
   const modeAn = ["task", "rem", "ver", "q"].includes(typ);
   return (
     <>
-      <header className="chead" id="chead">
+      <header className="chead" id="chead" style={{ "--c": zeile.farbe }}>
         <button className="ib back" type="button" aria-label={tt("Zurück")} onClick={onZurueck}><Ic n="back" /></button>
         <button type="button" className="who" onClick={() => onRechts("info")} data-anker="team.kopf.info"><Av z={zeile} cls="sm" /><span className="km-min0"><b>{tt(zeile.titel)}</b><small>{untertitel}</small></span></button>
         {pin && <button type="button" className="ib pintog" aria-label={tt("Angeheftete Nachricht")} title={tt("Angeheftete Nachricht")} onClick={pinUmschalten} data-anker="team.pin.umschalten"><Ic n="pin" /></button>}
@@ -243,7 +243,7 @@ function Blase({ e, istGruppe, busy, onReagieren, onAntwort, onErledigt, reaktOf
   return (
     <div className={"m " + (mein ? "me " : "") + (first ? "first " : "") + (reacts.length ? "has-r" : "")} data-m={m.id} {...langDruck(onReaktMenu)}>
       {!mein && istGruppe && <span className="gav">{first && <span className="av xs" style={{ "--ab": m.ac }}>{m.ini}</span>}</span>}
-      <div className={"bub " + (m.dringend ? "urgent" : "")}>
+      <div className={"bub " + (m.dringend ? "urgent" : "")} style={!mein && istGruppe ? { "--c": m.nc } : undefined}>
         <button type="button" className="chev" aria-label={tt("Nachrichtenmenü")} onClick={onReaktMenu}><Ic n="chev" /></button>
         {!mein && first && istGruppe && <div className="sender" style={{ "--nc": m.nc }}>{m.name}{m.rolle && <small>{tt(m.rolle)}</small>}</div>}
         {(ty !== "msg" || m.dringend) && <div className="label">{ty !== "msg" && <><Ic n={TY[ty].i} />{tt(TY[ty].l)}</>}{m.dringend && <span className="urg">{ty !== "msg" ? "· " : ""}{tt("Dringend")}</span>}</div>}
@@ -788,7 +788,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
 
   // --- la colonne gauche (renderLeft) ---
   const zeileKnopf = (z) => (
-    <button key={z.id} className={"row " + (z.u || marke.has(z.id) ? "unread" : "")} aria-current={z.id === cur && !mobil ? "true" : "false"} onClick={() => oeffnen(z.id)} data-anker={"team.zeile." + z.id}>
+    <button key={z.id} className={"row " + (z.u || marke.has(z.id) ? "unread" : "")} style={{ "--c": z.farbe }} aria-current={z.id === cur && !mobil ? "true" : "false"} onClick={() => oeffnen(z.id)} data-anker={"team.zeile." + z.id}>
       <Av z={z} />
       <span className="body">
         <span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
