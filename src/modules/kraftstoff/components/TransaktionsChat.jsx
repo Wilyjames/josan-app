@@ -13,7 +13,7 @@
 //  `von` — 'kraftstoff' ou 'ma'. Le reste est identique, exprès : les deux
 //  interlocuteurs doivent voir exactement le même fil, dans le même ordre.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 // n°310 (famille (ii), Wortlaut 162) : une seule autorite pour le mot
 // du verrou — roles.js l. 400-402.
@@ -54,6 +54,8 @@ function gelesenSchreiben(von, transaktionId, ts) {
 export default function TransaktionsChat({
   transaktionId, chats, chatSenden, von = "kraftstoff", name, toast,
   offenStandard = false, titel = null, nurLesen = false,
+  // 09.11 APRÈS-A : la feuille Tank du MA (maB3/TankBlattFil) montre le fil déjà ouvert ; l'ouvrir, c'est le lire.
+  aufgeklappt = false,
 }) {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -72,10 +74,14 @@ export default function TransaktionsChat({
   // `offenStandard` ne vaut plus « le gestionnaire a ecrit un jour », mais
   // « il reste quelque chose de neuf a lire » : un fil deja lu ne se rouvre
   // pas tout seul a chaque montage.
-  const [offen, setOffen] = useState(() => !!offenStandard && vomAnderen > 0);
+  const [offen, setOffen] = useState(() => aufgeklappt || (!!offenStandard && vomAnderen > 0));
 
   // Ouvrir le fil, c est le lire : la marque avance jusqu au dernier message.
   const letzter = faden.length ? String(faden[faden.length - 1].createdAt || "") : "";
+  useEffect(() => {
+    // le fil est ouvert et affiché : la marque de lecture (localStorage, système externe) suit le dernier message
+    if (aufgeklappt && offen && letzter) gelesenSchreiben(von, transaktionId, letzter);
+  }, [aufgeklappt, offen, letzter, von, transaktionId]);
   const umschalten = () => {
     if (!offen && letzter) {
       gelesenSchreiben(von, transaktionId, letzter);

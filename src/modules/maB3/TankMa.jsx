@@ -19,6 +19,7 @@ import TankBlattKonto from "./TankBlattKonto.jsx";
 import TankBlattDetail from "./TankBlattDetail.jsx";
 import TankBlattBeleg from "./TankBlattBeleg.jsx";
 import TankBlattNeu from "./TankBlattNeu.jsx";
+import TankBlattFil from "./TankBlattFil.jsx";
 import "./ma-b3.css";
 
 const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
@@ -50,6 +51,9 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
       : mw.laedt ? "Wird geladen …"
         : !mw.z ? "Diese Woche keine Fahrt mit Auto im Plan."
           : (pruef ? (pruef.nummer ? pruef.nummer + " " : "") + "wartet auf die Prüfung" + (pruef.betragVorschlag != null ? " (Vorschlag " + euro(pruef.betragVorschlag) + ")" : "") + ". " : "") + "Tippe auf eine Zahl für die Details.";
+  // 09.11 APRÈS-A (parité, point 1) : « Nachrichten zum Tankbeleg » ouvre LE fil de la transaction (TransaktionsChat, même chemin
+  // serveur que l'ancien écran Kraftstoff du MA) ; sans transaction encore, le fil Kraftstoff de Team.
+  const fadenOeffnen = (id) => { const a = anfragen.find((x) => x.id === id); if (a && a.transaktion) setBlatt({ art: "fil", id }); else { setBlatt(null); if (onTeam) onTeam("kraftstoff"); } };
   const beleg = (id) => { if (nurLesen) { setAnsicht("liste"); setTimeout(() => zurAnfrageScrollen(id), 60); } else setBlatt({ art: "beleg", id }); };
   // « liste » : la page reste, elle défile jusqu'à la liste palette (#tk-liste) — plus d'écran de remplacement.
   useEffect(() => {
@@ -343,8 +347,11 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           {blatt.art === "konto" && <TankBlattKonto saldo={u.saldo} bewegungen={kf.bewegungen || []} lohnabzuege={kf.lohnabzuege || []}
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }} />}
           {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)} fahrzeug={((fz && fz.fahrzeuge) || []).find((f) => f.id === (anfragen.find((x) => x.id === blatt.id) || {}).fahrzeugId) || null}
-            onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }}
+            onClose={() => setBlatt(null)} onTeam={() => fadenOeffnen(blatt.id)}
             onBeleg={(id) => { setBlatt(null); beleg(id); }} />}
+          {blatt.art === "fil" && anfragen.find((x) => x.id === blatt.id) && <TankBlattFil anfrage={anfragen.find((x) => x.id === blatt.id)}
+            chats={kf.chats || []} chatSenden={kf.chatSenden} name={(me && me.name) || name || ""} toast={toast} nurLesen={nurLesen}
+            onClose={() => setBlatt(null)} onZurueck={() => setBlatt({ art: "det", id: blatt.id })} />}
           {blatt.art === "beleg" && anfragen.find((x) => x.id === blatt.id) && <TankBlattBeleg anfrage={anfragen.find((x) => x.id === blatt.id)}
             onEinreichen={kf.belegEinreichen} onErgaenzen={kf.belegErgaenzen} toast={toast} onClose={() => setBlatt(null)} />}
         </Blatt>
