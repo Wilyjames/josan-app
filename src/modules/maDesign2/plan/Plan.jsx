@@ -52,7 +52,7 @@ const AUTO = <I><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V
 const PIN = <I><path d="M12 21.5s7-6 7-11.8a7 7 0 0 0-14 0c0 5.8 7 11.8 7 11.8z" /><circle cx="12" cy="9.7" r="2.5" /></I>;
 const INFO = <I><circle cx="12" cy="12" r="9.5" /><path d="M12 11v5.5M12 7.5h.01" /></I>;
 const KAL = <I><rect x="3" y="4" width="18" height="18" rx="2.5" /><path d="M8 2v4M16 2v4M3 10h18M8 14h2M14 14h2M8 18h2" /></I>;
-const GLOCKE = <I><path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" /><path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" /></I>;
+// 09.11 : l icône cloche du pied n est plus dessinée (la tuile Push porte l émoticône de la maquette, 🔔/🔕 via <Emo>).
 const TEL = <I d="M21.5 16.6v2.9a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.5-3 19.3 19.3 0 0 1-6-6A19.6 19.6 0 0 1 1.8 4 2 2 0 0 1 3.8 2h2.9a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L7.7 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.9 1.9z" />;
 const OK = <I d="M20 6 9 17l-5-5" />;
 // 2c (inventaire n°24) : le trombone au trait de la feuille LN (plus 📎) ; le document = DOK, plus bas
@@ -283,8 +283,9 @@ export function Plan({ k }) {
         </div>
         {" "}
         <div className="mx-pl-foot">
-          <button onClick={ics}>{KAL}<span><Emo z="⏰" /> {tt("Wecker laden (.ics)")}</span></button>
-          <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen} title={lesenGrund(nurLesen)}>{GLOCKE}<span><Emo z={notif === "aktiv" ? "🔔" : "🔕"} /> {tt("Push aufs Handy")}</span></button>
+          {/* 09.11 Wilfrid (« Wecker, Push usw. doit être corrigé ») : UNE image par tuile (l'émoticône de la maquette, plus l'icône en double), le mot entier dessous */}
+          <button onClick={ics} data-anker="ma-plan.wecker"><Emo z="⏰" /><span>{tt("Wecker laden (.ics)")}</span></button>
+          <button aria-pressed={notif === "aktiv"} onClick={askNotif} disabled={nurLesen} title={notif === "aktiv" ? tt("Testnachricht senden") : lesenGrund(nurLesen)} data-anker="ma-plan.push"><Emo z={notif === "aktiv" ? "🔔" : "🔕"} /><span>{notif === "aktiv" ? tt("Push ist aktiv") : notif === "verweigert" ? tt("Push blockiert") : tt("Push aufs Handy")}</span></button>
           <button onClick={() => setNotfall(true)}>{TEL}{tt("Notfall")}</button>
         </div>
         {k.josanZeile}{/* « LN fehlt » (k.lnZeile) : doublon de Heute (Noch offen · Dringend) — masqué ici (A, 08.11), le repli MaPlan le garde */}
