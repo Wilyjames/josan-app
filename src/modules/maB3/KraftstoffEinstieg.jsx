@@ -9,7 +9,7 @@ export default function KraftstoffEinstieg(props) {
   const alter = <Alt {...alt} />;
   if (!props.ohneZurueck) return alter;
   return (
-    <Rueckfall fallback={alter}>
+    <Rueckfall fallback={alter} wo="kraftstoff">
       <TankMa me={props.me} name={props.name} sd={props.sd} toast={props.toast} nurLesen={props.nurLesen} onTeam={onTeam} />
     </Rueckfall>
   );
