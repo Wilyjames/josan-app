@@ -22,7 +22,7 @@ import "./kommRahmen.css"; import { createPortal } from "react-dom";   // la fen
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { Ic, Ro, Av, Tick, AbtAv, TeamFadenKopf, Ruecknahme, VerweisKnopf } from "./kommTeile.jsx"; import { KommAudioAufnahme, KommAudioBlase } from "./KommAudio.jsx"; import KommAnhang from "./KommAnhang.jsx"; import { kommAudioSender } from "./kommAudio.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 APRÈS-A : Sprachnachricht + Anhang (montage seul)
-import { Menue, RechtsPanel } from "./KommMenue.jsx"; import NeueGruppe from "./NeueGruppe.jsx";   // KOMM-12 ③ : « Neue Gruppe » native
+import { Menue, RechtsPanel } from "./KommMenue.jsx"; import NeueGruppe from "./NeueGruppe.jsx"; import { chatArchiv, archivierbar } from "./chatArchiv.js";   // KOMM-12 ③ : archiver POUR MOI (20261109112000)   // KOMM-12 ③ : « Neue Gruppe » native
 import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben, mitgliederZeile, SEITEN } from "./kommAnsicht.js"; import { usePlatzhalter } from "./usePlatzhalter.js"; import { ueberlaufRef } from "../../gemeinsam/ueberlauf.js"; import VollbildLeiste from "./KommVollbild.jsx";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
@@ -541,10 +541,13 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const [maAkte, setMaAkte] = useState(null);   // 09.11 KOMM-12 : « Aktionen » du Mitarbeiter ouvert (PostfachAktionen)
   const maVerz = useMemo(() => verzMa.filter((m) => m && (m.id || m.name)).map((m) => (m.id ? m : { ...m, id: m.name })), [verzSchluessel]);   // eslint-disable-line react-hooks/exhaustive-deps -- monde komm : l'annuaire n'a que des noms
   const maFaeden = useMemo(() => (Array.isArray(msgs) ? maFaedenListe(maVerz, msgs, themen) : null), [msgs, maVerz, themen]);   // eslint-disable-line react-hooks/exhaustive-deps -- verzMa est résumé par verzSchluessel
-  const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf,
-    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, filter, suche: q, archiv: q ? null : false,
-    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf, filter, q]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const [meinArchiv, setMeinArchiv] = useState(null);
+  const archivLaden = useCallback(() => chatArchiv.lesen().then(setMeinArchiv), []);
+  useEffect(() => { archivLaden(); }, [archivLaden]);
+  const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, meinArchiv,
+    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf, meinArchiv]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, filter, suche: q, archiv: q ? null : false, meinArchiv,
+    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf, filter, q, meinArchiv]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zeilenArchiv = zeilenAlle.filter((z) => z.archiviert);
   const chatsU = zeilenAlle.filter((z) => z.u > 0 && !z.archiviert).length;
   const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg), railFest: !mobil && typeof window !== "undefined" && window.innerWidth >= 1024 });   // A (a) 09.11 : le rail reste au bureau
@@ -795,11 +798,17 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (offen.length) mit(async () => { for (const z of offen) await gelesenSetzen(z); }, "Nicht gespeichert");
     else if (toast) toast(tt("Keine ungelesenen Chats"), "info");
   };
+  // KOMM-12 ③ (Wilfrid : « supprimer ou archiver une conversation ») : POUR MOI SEUL, réversible, aucun message effacé.
+  const archivieren = (z, an) => mit(async () => { await chatArchiv.setzen(z.id, an); await archivLaden(); if (toast) toast(tt(an ? "Chat archiviert" : "Chat wieder in der Liste")); }, "Nicht gespeichert");
+  const archivPunkt = (z) => (nurLesen || !meinArchiv || !z || !archivierbar(z.id) || (z.archiviert && !z.persoenlich) ? null
+    : z.archiviert ? { k: "entarchivieren", i: "archive", l: "Archivierung aufheben", tun: () => archivieren(z, false) }
+    : { k: "archivieren", i: "archive", l: "Chat archivieren", tun: () => archivieren(z, true) });
   const zeilenPunkte = (z) => {
     const ungelesen = z.u > 0 || marke.has(z.id);
     return [{ k: "oeffnen", i: "chats", l: "Chat öffnen", tun: () => oeffnen(z.id) },
       ungelesen ? (gelesenKann(z) || marke.has(z.id) ? { k: "gelesen", i: "checks", l: "Als gelesen markieren", tun: () => zeileGelesen(z) } : null)
-        : { k: "ungelesen", i: "unread", l: "Als ungelesen markieren", tun: () => markeSetzen(z.id, true) }].filter(Boolean);
+        : { k: "ungelesen", i: "unread", l: "Als ungelesen markieren", tun: () => markeSetzen(z.id, true) },
+      archivPunkt(z)].filter(Boolean);
   };
   const linksPunkte = () => [
     ...(gStand && gStand.darf_anlegen === false ? [] : [{ k: "neu", i: "group", l: "Neue Gruppe", tun: () => setPanel(nurLesen ? "new" : "grp") }]),
@@ -967,7 +976,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
                 pin={pin} onAnheften={onAnheften} onZusagen={onZusagen} toast={toast}
                 dringendOk={cur !== FIX.alle || alleTyp} zitatOk={!nurLesen && (cur === FIX.team || !!kollege || (cur === FIX.alle && alleZ.darfSchreiben) || !!gId)} zitatVon={cur === FIX.alle || gId ? teamZitatVon : zitatBauen} fuerMichOk={!!kollege} onRuecknahme={onRuecknahme} onAlsAufgabe={onAlsAufgabe} bestOk={!!gId && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null)} onReagieren={cur === FIX.alle && (nurLesen || alleReakt === null) ? null : onReagieren}
                 onRechts={setRechts} onSchliessen={() => { setRechts(""); setCur(""); setAnsicht("list"); }} mobil={mobil}
-                onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} onAnforderung={onAnforderung} onVerwalten={gruppeVerwalten} kopfMehr={kopfMehr} onLoeschen={onLoeschen} />
+                onAbstimmen={onAbstimmen} onUmfrageEnde={onUmfrageEnde} umfrageNeu={!!onUmfrageNeu} kopfKnopf={kopfKnopf("faden")} onAnforderung={onAnforderung} onVerwalten={gruppeVerwalten} kopfMehr={[...kopfMehr, archivPunkt(zeile)].filter(Boolean)} onLoeschen={onLoeschen} />
               : <div className="welcome"><Ic n="chats" /><b>{tt("Team")}</b><span>{tt("Wähle einen Chat aus.")}</span></div>}
           </main>{/* UN SEUL portail (banc n301 ④) pour les DEUX fenêtres de gestion d'un groupe : celle d'un groupe de Team
               (membres compris) et, KOMM-12, celle de « Ganzes Team » — le groupe Dispo, qui n'a pas de liste de

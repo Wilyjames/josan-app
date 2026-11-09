@@ -1,0 +1,49 @@
+{
+  "chatArchiv.setzen": {
+    "objekt": "ranger une conversation de Team (Dispo) dans « Archiviert » POUR MOI SEUL, ou l'en sortir : une ligne team_chat_archiv { profil, zeile, archiviert_am } — aucun message touché, aucune ligne jamais retirée",
+    "akteur": "disposition",
+    "ansicht": "team",
+    "schirm": "Team › Chats › ⌄ (menu de la ligne) › Chat archivieren / Archiviert › ⌄ › Archivierung aufheben ; aussi ⋮ de l'en-tête du fil",
+    "anker": "team.zeile.menue.<id de la ligne>",
+    "funktion": [
+      "RPC|team_chat_archiv_setzen(p_zeile text, p_archiviert boolean) → { zeile, archiviert }",
+      "RPC|team_chat_archiv_lesen() → [ zeile, … ]"
+    ],
+    "migration": "supabase/migrations/20261109112000_komm12_chat_archiv.sql",
+    "eingabe": {
+      "zeile": "l'id de la ligne de la liste Team : alle | team | brett | dm:<email> | g:<uuid> | bs:<id> | ma:<id> (kommAnsicht.js) ; Archiv Showroom et Eingänge refusés",
+      "archiviert": "true = ranger, false = remettre dans la liste"
+    },
+    "recht": {
+      "art": "konto",
+      "bereich": "team",
+      "quelle": "supabase/migrations/20261109112000_komm12_chat_archiv.sql (team_chat_archiv_setzen)",
+      "begruendung": "auth.uid() obligatoire et compte Dispo actif hors compte de test (public.team_dispo_konto) — sinon 42501. La porte n'écrit que la ligne de l'appelant (profil = auth.uid()) : personne ne peut archiver pour un autre. Côté écran, nurLesen (vue d'un autre) masque le geste (archivPunkt)."
+    },
+    "doppel": {
+      "ergebnis": "ok",
+      "quelle": "team_chat_archiv_setzen : insert … on conflict (profil, zeile) do update",
+      "zaehlt": "deux appels en vol pour la même conversation écrivent la MÊME ligne (clé primaire profil+zeile) : rien ne se double."
+    },
+    "idempotenz": {
+      "verhalten": "rejouer le même geste ne change ni archiviert_am (coalesce) ni geaendert_am (posé seulement quand l'état change) ; banc src/__tests__/komm-12/chat-archiv-pglite.test.js ②",
+      "quelle": "supabase/migrations/20261109112000_komm12_chat_archiv.sql"
+    },
+    "cas": {
+      "zweite": { "akteur": "une autre personne de la Dispo", "zeile": "la même conversation" },
+      "ergebnis": "ok",
+      "endzustand": "chacun a sa ligne : ce que Tom archive, Eva le garde dans sa liste (banc ④)."
+    },
+    "garde": {
+      "zeile": "team_chat_zeile_gueltig (serveur) = archivierbar (client, chatArchiv.js) ; mal formé → 22023 avant tout écrit",
+      "tabelle": "RLS active, aucune politique, droits retirés à public/anon/authenticated : on ne passe que par les deux fonctions"
+    },
+    "audit": {
+      "aktion": "aucune ligne de Verlauf",
+      "begruendung": "rangement personnel d'une liste, sans effet pour quiconque d'autre ni sur les données métier — l'état et son heure (archiviert_am, geaendert_am) restent dans la table."
+    },
+    "glocke": [],
+    "rueckweg": "Archivierung aufheben (p_archiviert=false) remet archiviert_am à null ; la ligne reste. Aucun DELETE, aucun DROP dans la migration (banc ⑤).",
+    "client": "src/modules/dispoteam/komm/chatArchiv.js ; KommTeam.jsx:802 (archivieren / archivPunkt)"
+  }
+}
