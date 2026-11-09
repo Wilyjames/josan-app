@@ -9,7 +9,7 @@
 //   ③ suppression d'une tranche, recomptée ;
 //   ④ le chemin incrémental (josan.eventlog_stand_inkrementell = txid) : aucun
 //     recomptage, et rien ne traîne jusqu'à l'instruction suivante ;
-//   ⑤ structure : aucune table de transition sur app_state, 69 déclencheurs (nommés en ⑤) ;
+//   ⑤ structure : aucune table de transition sur app_state, 71 déclencheurs (nommés en ⑤) ;
 //     écrire une autre clé ne pose aucune marque ; la marque d'une tranche est
 //     consommée dans la même instruction.
 //   c8 un UPDATE qui renomme une clé en tranche est compté ; c9 un recomptage en panne
@@ -100,9 +100,11 @@ describe("C · même compteur, sans table de transition", () => {
     expect(b).toEqual(vorher);   // le rattrapage incrémental, non simulé ici, aurait tenu le compteur
   });
 
-  it("⑤ structure : 0 table de transition, 69 déclencheurs ; une autre clé ne pose aucune marque", async () => {
+  it("⑤ structure : 0 table de transition, 71 déclencheurs ; une autre clé ne pose aucune marque", async () => {
     const t = (await neu.query(`select count(*)::int n, count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr,
       count(*) filter (where tgtype & 1 = 0)::int instr from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
+    // B · 09.11.2026 (audit-decisions, décisions de Wilfrid) : 69 → 71, deux gardes nommées et vérifiées par leur nom :
+    // trg_05_journal_nur_anhaengen (G41, 20261109110100) et trg_18b_app_state_nachtrag_archiv (G25, 20261109110200).
     // A · 08.11.2026 (suite complète, train-ecrans-1) : 66 → 69, trois gardes déjà dans l'arbre, nommées et vérifiées par leur nom :
     // trg_15v_app_state_antraege_ma (20261108250600), trg_15t_kraftstoff_werkstatt_termin (20261108250700) — repris de B.sondes 88ee —
     // et trg_95k_kraftstoff_anfrage_nummer (20261108250900_kraftstoff_anfrage_nummer).
@@ -113,7 +115,10 @@ describe("C · même compteur, sans table de transition", () => {
     // trg_13_notifv2_ohne_stueck (droits-fuites 20261106120500), trg_16_d4_datei_autor et
     // trg_16_d4_datei_fremd (doku-d123 20261107115100), trg_14n_notation_ma_vorschlag (notation-brett
     // 20261107132500), trg_15y_conf_v1 (ps01 20261107180000), trg_15w_app_state_ln_ma_inhalt (ln-l123 20261107192500).
-    expect(t).toEqual({ n: 69, tr: 0, instr: 1 });
+    expect(t).toEqual({ n: 71, tr: 0, instr: 1 });
+    expect((await neu.query(`select tgname from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal
+      and tgname in ('trg_05_journal_nur_anhaengen', 'trg_18b_app_state_nachtrag_archiv') order by tgname`)).rows.map((r) => r.tgname))
+      .toEqual(["trg_05_journal_nur_anhaengen", "trg_18b_app_state_nachtrag_archiv"]);
     const noms = (await neu.query(`select tgname from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal
       and tgname in ('trg_15v_app_state_antraege_ma', 'trg_15t_kraftstoff_werkstatt_termin', 'trg_95k_kraftstoff_anfrage_nummer') order by tgname`)).rows.map((r) => r.tgname);
     expect(noms).toEqual(["trg_15t_kraftstoff_werkstatt_termin", "trg_15v_app_state_antraege_ma", "trg_95k_kraftstoff_anfrage_nummer"]);

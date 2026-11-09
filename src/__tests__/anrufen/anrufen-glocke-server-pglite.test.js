@@ -180,7 +180,12 @@ describe("anrufen (B) — glocke_senden nomme le Melder", () => {
 
   it("m6 — glocke_meldungen : le Melder pour le bureau, jamais pour une session MA", async () => {
     await als(MA1);
-    await senden([meldung("m6", { dateien: ["f3"] })]);
+    // G39 (Wilfrid 09.11.2026) : la session MA ne lit plus que SES cloches — le témoin va à « ma:* »,
+    // et la cloche du bureau (m6-buero) ne lui parvient plus.
+    await senden([meldung("m6", { dateien: ["f3"] }), meldung("m6-buero", { dateien: ["f3"] })]);
+    await db.query("select set_config('request.jwt.claims', '', false)");
+    await db.exec("reset role");
+    await db.query("update public.notifications set an = 'ma:*' where quelle_id = 'm6'");   // G39 : le témoin, adressé à toutes les MA
     const lesen = async () => (await q("select quelle_id, daten from public.glocke_meldungen(null) where quelle_id = 'm6'"));
     await als(DISPO);
     const dispo = await lesen();
@@ -190,11 +195,15 @@ describe("anrufen (B) — glocke_senden nomme le Melder", () => {
     const ma = await lesen();
     expect(ma.length).toBe(1);                         // la lecture elle-même ne change pas
     expect(ma[0].daten).toEqual({ dateien: ["f3"] });
+    expect(await q("select quelle_id from public.glocke_meldungen(null) where quelle_id = 'm6-buero'"), "G39 : la MA lit la cloche du bureau").toEqual([]);
   });
 
   it("m6 bis (S1, S2, S5) — inactif, sans rôle, sans profil : pas de Melder", async () => {
     await als(MA1);
     await senden([meldung("m6b", { dateien: ["f4"] })]);
+    await db.query("select set_config('request.jwt.claims', '', false)");
+    await db.exec("reset role");
+    await db.query("update public.notifications set an = 'ma:*' where quelle_id = 'm6b'");   // G39 : à « ma:* », que les trois sessions hors bureau lisent encore
     const lesen = async () => (await q("select quelle_id, daten from public.glocke_meldungen(null) where quelle_id = 'm6b'"));
     await als(DISPO);
     expect((await lesen())[0].daten).toEqual({ dateien: ["f4"], anrufen_ma: "MA-A01" });   // le témoin

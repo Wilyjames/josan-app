@@ -958,11 +958,11 @@ export default function DokumentAnsicht({
   // menaient, et AUCUN écran ne le posait. Le motif est obligatoire des deux
   // côtés : ici pour que la personne sache qu on le lui demandera, et dans la
   // porte parce qu une garde d écran seule se contourne.
-  const archivieren = () => mitLauf(async () => {
+  const archivieren = () => mitLauf(async () => {   // G17 (Wilfrid 09.11 : « nur die Fassung, mit Nachführen ») : le texte dit que la version précédente revient et que le planFolger poursuit
     const a = await frage({
       gefahr: true,
       titel: tt("Leistungsnachweis archivieren?"),
-      text: tt("Die Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar."),
+      text: tt("Diese Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar. Gibt es eine frühere Fassung, gilt sie wieder als aktuell; ändert sich der Plan, führt die App die Kette mit einem neuen Entwurf weiter."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("Archivieren"),
     });
@@ -1126,7 +1126,7 @@ export default function DokumentAnsicht({
             data-anker="dokument.drucken" data-testid="dka-drucken">🖨 {tt("Drucken")}</button>}
         {onArchivieren && darfArchivieren && d.zustand !== "archiviert" &&
           <button className="btn-ghost" disabled={laeuft} onClick={archivieren}
-            title={tt("Die Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar.")}
+            title={tt("Diese Fassung verlässt die Mappe und die laufende Liste. Sie wird nicht gelöscht und bleibt auffindbar. Gibt es eine frühere Fassung, gilt sie wieder als aktuell; ändert sich der Plan, führt die App die Kette mit einem neuen Entwurf weiter.")}
             data-anker="dokument.archivieren" data-testid="dka-archivieren">📦 {tt("Archivieren")}</button>}
         {onTeilen &&
           <button className="btn-ghost" disabled={laeuft || !!sperre} onClick={teilen}

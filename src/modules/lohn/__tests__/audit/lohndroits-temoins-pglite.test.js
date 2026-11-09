@@ -219,12 +219,13 @@ describe("témoins L-D8 / L-D9 · photo Büro et pièces archivées", () => {
       ent("doku-variante", { betraege: true, variante: "ohneBetraege" }), ent("doku-qm", { abteilungId: "qm" })] });
     for (const id of ["doku-alt-ma", "doku-alt-un", "doku-ohne", "doku-variante", "doku-qm"]) await setzen(db, "file:" + id, DATEI);
   }, 120000);
-  it("L-D8 · l'EL garde heures, Abwesenheit et total de la photo Büro, sans ausgleich ni brut par personne", async () => {
-    const v = JSON.parse(await liest(U.einsatzleiter, "state:bueroabschluss"))["2026-08"].schnappschuss.lohn;
-    expect(v.betrag).toBe(7777.77);
-    expect(v.jeMitarbeiter[0]).toMatchObject({ maId: "anna-a", stunden: 160, abwesenheitStunden: 8 });
-    expect(v.jeMitarbeiter[0].ausgleich).toBeUndefined();
-    expect(v.jeMitarbeiter[0].brutto).toBeUndefined();
+  //  G40 (Wilfrid 09.11.2026, 20261109110000) remplace l'ancien témoin « l'EL garde heures,
+  //  Abwesenheit et total » : « l'Einsatzleitung ne voit en aucun cas les salaires ». Le total
+  //  de la photo Büro (betrag 7777.77) est un montant de salaire : l'EL ne lit plus rien de la clé.
+  it("L-D8 · G40 : l'EL ne lit RIEN de la photo Büro (ni total, ni ausgleich, ni brut)", async () => {
+    const roh = await liest(U.einsatzleiter, "state:bueroabschluss");
+    expect(roh.match(/7777\.77|4444\.44|456\.78/g) || [], "aucun euro de salaire").toEqual([]);
+    expect(roh, "G40 : rien du tout").toBe("");
   }, 120000);
   it("L-D8 · Lohn lit l'ausgleich de chacun", async () => {
     expect(await liest(U.lohn, "state:bueroabschluss")).toContain("456.78");

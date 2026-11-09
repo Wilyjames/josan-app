@@ -73,7 +73,8 @@ describe("QCM LOS-R1 · Server", () => {
     const zeilen = await q("select rolle::text r, permission p from public.role_permissions where rolle::text in ('lohn','einsatzleiter','verwaltung')");
     const n = (r) => zeilen.filter((z) => z.r === r).length;
     expect(await hat("lohn", "sonder.antrag_urlaub"), "der Lohn entscheidet weiter").toBe(true);
-    expect(await hat("einsatzleiter", "lohn.select"), "C3 b (Inhaber, LOS-R1B 20261031138200) : Projektion statt Entzug — lohn.select bleibt, die Beträge je Person nicht (Bank qcm/los-r1b-c3-el-lohn-pglite)").toBe(true);
+    // G40 (Wilfrid 09.11, 20261109110000) : la seule exception nommée — l Einsatzleitung PERD lohn.select, sur décision explicite (« ne voit en aucun cas les salaires »).
+    expect(await hat("einsatzleiter", "lohn.select"), "G40 : lohn.select est retiré à l Einsatzleitung").toBe(false);
     expect(await hat("einsatzleiter", "lohn.betraege_lesen"), "C3 b : kein Euro je Person").toBe(false);
     for (const r of ["lohn", "einsatzleiter", "verwaltung"]) expect(n(r), r).toBeGreaterThan(10);
   }, 120000);

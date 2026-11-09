@@ -20,6 +20,7 @@
 //   ④ die Leser unter kvAus (backup.js notifVorherLesen, baustelleCascade.js,
 //     DiagnoseView ; 3c66147ae) lesen glocke_meldungen : wer state:notifv2 lesen
 //     darf, sieht alle Testmeldungen ; wer den KV nicht lesen darf, sieht keine ;
+//     G39 (Wilfrid 09.11.2026) : die Mitarbeiter-Sitzung sieht genau ihre eine ;
 //   ⑤ master zieht alle zurück (glocke_zurueckziehen) : bei jeder Rolle
 //     zurückgezogen, in glocke_meldungen keine mehr ;
 //   ⑥ Phase aus : state:notifv2 hat dieselbe Version wie vorher (die Kopie ist
@@ -103,7 +104,9 @@ export async function retest({ phase, rollen = ROLLEN, weltFuer, lauf = Date.now
     if (!(eigen.length === 1 && eigen[0].quelle_id === `VT2609-r356-notif:${lauf}:${r}` && !eigen[0].zurueckgezogen_am)) b.push("③ eigene Zeile fehlt oder fremde sichtbar");
     const kvSichtbar = !!(await w.kvVersion(KV_KEY));
     const gesehen = (await w.meldungen([TYP])).filter((z) => ids.includes(z.quelle_id)).length;
-    if (kvSichtbar ? gesehen !== ids.length : gesehen !== 0) b.push(`④ glocke_meldungen ${gesehen}/${ids.length}, KV ${kvSichtbar ? "lesbar" : "verweigert"}`);
+    // G39 (Wilfrid 09.11.2026) : la session Mitarbeiter ne lit que SES cloches — sa Testmeldung (konto:<uid>), une seule.
+    const soll = r === "mitarbeiter" ? 1 : (kvSichtbar ? ids.length : 0);
+    if (gesehen !== soll) b.push(`④ glocke_meldungen ${gesehen}/${ids.length} (soll ${soll}), KV ${kvSichtbar ? "lesbar" : "verweigert"}`);
     aus.rollen[r] = { eigen: eigen.length, kv: kvSichtbar, meldungen: gesehen, befunde: b };
     if (b.some((x) => x.startsWith("③"))) ok3 = false;
     if (b.some((x) => x.startsWith("④"))) ok4 = false;

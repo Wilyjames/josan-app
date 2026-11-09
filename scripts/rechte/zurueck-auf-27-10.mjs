@@ -152,6 +152,11 @@ const K05_4B_EINSATZPLANER = Object.freeze(["abschluss.summen_lesen", "anschlaeg
 //  zurück, was 20261029180500 genommen hatte, Ziel und HEUTE sind gleich.)
 const QCM_R1_ZEILEN = Object.freeze([["einsatzleiter", "ansicht.todosall"], ["einsatzleiter", "todos.alle_lesen"], ["einsatzleiter", "todos.zuweisen"], ["lohn", "ansicht.urlaubverw"], ["verwaltung", "sonder.antrag_urlaub"]]);
 
+// G40 (Wilfrid 09.11.2026, 20261109110000_g40_einsatzleitung_ohne_lohn) : « l'Einsatzleitung
+// ne voit en aucun cas les salaires » — remplace Q23 du 02.09. Décision du propriétaire APRÈS le
+// Stichtag, comme K05.4b : le Rückweg ne rend pas ces quatre droits à l'EL. Je Zeile ein Retrait.
+export const G40_EL_OHNE_LOHN = Object.freeze(["lohn.select", "lohn.saetze_lesen", "sonder.plan_lohnschaetzung", "ansicht.lohnauto"]);
+
 export const ENTSCHEIDE = Object.freeze([
   { id: "C1.d.1", rolle: "einsatzleiter", permission: "sonder.antrag_sonstige", soll: true,
     grund: "Einsatzleitung entscheidet « Sonstige » und « Gespräch » wieder (kannBearbeiten fragt sonder.antrag_sonstige seit 46c055692 ; vorher zustaendigFuer)" },
@@ -163,6 +168,11 @@ export const ENTSCHEIDE = Object.freeze([
     grund: "Retrait : K05.4b hat dem Einsatzplaner alle Zeilen genommen (20261031123700, « Ne pas le re-semer ») — der Rückweg vergibt sie nicht wieder" })),
   ...QCM_R1_ZEILEN.map(([rolle, permission]) => ({ id: "QCM.R1", rolle, permission, soll: true, schonSo: true,
     grund: "R1 geht vor (FEHLER 69, #43 6538582210) : 20261031150000 hat diese Zeile nach dem Stichtag gesetzt — sie bleibt" })),
+  ...G40_EL_OHNE_LOHN.map((permission) => ({ id: "G40", rolle: "einsatzleiter", permission, soll: false, schonSo: true,
+    grund: "Retrait : G40 (Wilfrid 09.11.2026, 20261109110000) — die Einsatzleitung sieht keine Löhne ; der Rückweg vergibt sie nicht wieder" })),
+  // G1 (Wilfrid 09.11.2026, 20261109110500) : « Lohn/Büro importe le Rechnungsausgang chaque mois » — après le Stichtag ; elle reste.
+  { id: "G1", rolle: "lohn", permission: "rechnung.register.import", soll: true, schonSo: true,
+    grund: "G1 (Wilfrid 09.11.2026, 20261109110500) : Lohn importiert den Rechnungsausgang jeden Monat — die Zeile bleibt" },
 ]);
 
 // Die Zahlen, die GENAU stimmen müssen (Deploy 6527972049 : « 29 Zeilen plus die 14 aus dem Journal » ;

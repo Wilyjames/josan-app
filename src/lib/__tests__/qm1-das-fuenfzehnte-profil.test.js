@@ -339,13 +339,16 @@ const SEIT_QM1 = Object.freeze([
 // 30.10.2026 · QCM LOS-R1 (Inhaber-Entscheide) : une vue EXISTANTE donnée à un profil de plus,
 // nommée ici avec sa décision — C5 b (l'Einsatzleitung attribue des tâches), B7 b (la paie voit les congés).
 const GEWAEHRT_QCM = Object.freeze({ einsatzleiter: ["todosall"], lohn: ["urlaubverw"] });
+// 09.11.2026 · G40 (Wilfrid) : une vue RETIRÉE sur décision explicite, nommée ici — l Einsatzleitung ne voit en aucun cas les salaires.
+const ENTZOGEN_G40 = Object.freeze({ einsatzleiter: ["lohnauto"] });
 
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
   for (const [profil, [vues, start]] of Object.entries(AUTRES)) {
     it(`${profil} garde ses ${vues} vues et son accueil « ${start} »`, () => {
       const avantQM2 = DISPO_ALLOW[profil].filter((v) => !SEIT_QM1.includes(v) && !(GEWAEHRT_QCM[profil] || []).includes(v));
+      for (const v of ENTZOGEN_G40[profil] || []) expect(DISPO_ALLOW[profil], `G40 : ${profil} ne voit plus « ${v} »`).not.toContain(v);
       expect(avantQM2, `${profil} a gagné ou perdu une vue hors de SEIT_QM1`)
-        .toHaveLength(vues);
+        .toHaveLength(vues - (ENTZOGEN_G40[profil] || []).length);
       // 07.10.2026 · clause 384 (réponse 1) : l'arrivée est la Lage pour tous ;
       // l'accueil de MÉTIER, lui, n'a pas bougé.
       expect(startAnsicht(profil)).toBe(LAGE_ANSICHT);

@@ -11,7 +11,13 @@
 //   ④ Projektion, kein Entzug : keine Zeile von role_permissions ändert sich,
 //     die EL behält verlauf.alle_lesen und bekommt kein lohn.betraege_lesen ;
 //     die Server-Maske hat die Form der Bildschirm-Maske (gehaltMaskieren).
-//  ROT OHNE DIE MIGRATION (QCM_R1N_C3_OHNE=1) : ① ④. ERFUNDENE DATEN.
+//  G40 (Wilfrid 09.11.2026, 20261109110000) REMPLACE ① et ③ : « l'Einsatzleitung
+//  ne voit en aucun cas les salaires ». L'EL perd lohn.select : la page du Verlauf
+//  de la paie ne lui montre plus RIEN (ni l'événement buero_kondition masqué, ni
+//  lohn_freigabe, qui portait encore un fixgehalt 1111 en clair). ① l'exige ;
+//  ③ vérifie à Lohn que les autres événements restent intacts ; ④ compare la
+//  maske du serveur à celle de l'écran directement (la page EL est vide).
+//  ROT OHNE DIE MIGRATION (QCM_R1N_C3_OHNE=1) : ④. ROT OHNE G40 : ①. ERFUNDENE DATEN.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import process from "node:process";
@@ -67,20 +73,10 @@ beforeAll(async () => {
 afterAll(async () => { if (db) await db.close(); });
 
 describe("QCM R1-NACHZUG · C3 b · der Verlauf ohne Fixgehalt für die EL", () => {
-  it("① die EL sieht das Ereignis buero_kondition, aber ohne Fixgehalt", async () => {
+  it("① G40 : la page du Verlauf de la paie ne montre RIEN à l'EL (ni montant masqué, ni autre événement)", async () => {
     const s = await seite("einsatzleiter");
-    expect(Object.keys(s).sort(), "das Ereignis bleibt sichtbar").toEqual(["r1n-ander", "r1n-entf", "r1n-kond"]);
-    const k = s["r1n-kond"];
-    expect(k).toMatchObject({ aktion: "buero_kondition", ref: "m-erika" });
-    expect(k.akteur, "der Autor (vom Server gesetzt) bleibt").toBeTruthy();
-    expect(k.details, "die Stunden bleiben").toMatchObject({ stundenTag: 8, stundenWoche: 40, stundenMonat: 160 });
-    expect(JSON.parse(k.vorher)).toEqual({ modus: "stunden", fixgehalt: null });
-    expect(JSON.parse(k.nachher)).toEqual({ modus: "fix", fixgehalt: "—" });
-    const e = s["r1n-entf"];
-    expect(e.grund).toBe("Austritt");
-    expect(JSON.parse(e.vorher)).toEqual({ modus: "fix", fixgehalt: "—" });
-    expect(e.nachher).toBeNull();
-    expect(JSON.stringify([k, e])).not.toMatch(/3210/);
+    expect(Object.keys(s), "G40 : l'EL ne voit aucun événement de paie").toEqual([]);
+    expect(await hat("einsatzleiter", "lohn.select"), "G40 : lohn.select retiré").toBe(false);
   }, 120000);
 
   it("② Lohn, GF und Administrator sehen den Betrag wie vorher", async () => {
@@ -91,8 +87,8 @@ describe("QCM R1-NACHZUG · C3 b · der Verlauf ohne Fixgehalt für die EL", () 
     }
   }, 120000);
 
-  it("③ andere Ereignisse bleiben unberührt", async () => {
-    const s = await seite("einsatzleiter");
+  it("③ andere Ereignisse bleiben unberührt (bei Lohn ; die EL sieht seit G40 keine)", async () => {
+    const s = await seite("lohn");
     expect(s["r1n-ander"].vorher).toBe(JSON.stringify({ fixgehalt: 1111 }));
     expect(s["r1n-ander"].nachher).toBe("freigegeben");
   }, 120000);
@@ -106,10 +102,10 @@ describe("QCM R1-NACHZUG · C3 b · der Verlauf ohne Fixgehalt für die EL", () 
     expect(fn.length, "die Maske des Servers existiert").toBe(1);
     const authExec = (await q("select has_function_privilege('authenticated', 'public.verlauf_ohne_fixgehalt(text)', 'execute') x"))[0].x;
     expect(authExec, "interne Hilfsfunktion").toBe(false);
-    const s = await seite("einsatzleiter");
     const bildschirm = gehaltMaskieren({ aktion: "buero_kondition", vorher: EV[0].vorher, nachher: EV[0].nachher }, "einsatzleiter");
-    expect(JSON.parse(s["r1n-kond"].nachher)).toEqual(JSON.parse(bildschirm.nachher));
-    expect(JSON.parse(s["r1n-kond"].vorher)).toEqual(JSON.parse(bildschirm.vorher));
+    const maske = async (x) => (await q("select public.verlauf_ohne_fixgehalt($1) r", [x]))[0].r;
+    expect(JSON.parse(await maske(EV[0].nachher))).toEqual(JSON.parse(bildschirm.nachher));
+    expect(JSON.parse(await maske(EV[0].vorher))).toEqual(JSON.parse(bildschirm.vorher));
     for (const [ein, aus] of [[null, null], ["kein json", "—"], ["5", "—"], ["[1]", "[1]"], ['{"modus":"x"}', '{"modus":"x"}']])
       expect((await q("select public.verlauf_ohne_fixgehalt($1) r", [ein]))[0].r, String(ein)).toBe(aus);
   }, 120000);

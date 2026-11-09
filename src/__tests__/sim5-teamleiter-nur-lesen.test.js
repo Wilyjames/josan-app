@@ -397,7 +397,7 @@ describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit
   it("aucun profil ne perd une VUE : DISPO_ALLOW n'est pas touche par ce lot", () => {
     expect(ALLE_PROFILE).toHaveLength(15);
     const TAILLES = {
-      master: 68, chefin: 67, teamleiter: 36, einsatzleiter: 37, unterkunft: 17,   // QCM C5 b (30.10.2026) : einsatzleiter 36 → 37 (todosall)
+      master: 68, chefin: 67, teamleiter: 36, einsatzleiter: 36, unterkunft: 17,   // QCM C5 b (30.10.2026) : einsatzleiter 36 → 37 (todosall) ; G40 (Wilfrid 09.11) : 37 → 36, lohnauto retiré (l EL ne voit en aucun cas les salaires)
      
       fahrgemeinschaft: 19, statistiker: 20, kraftstoff: 26, fuhrpark: 26,
       verwaltung: 27, lohn: 24,   // QCM B7 b (30.10.2026) : lohn 23 → 24 (urlaubverw)

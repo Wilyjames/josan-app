@@ -39,15 +39,19 @@ export const LUECKEN = {
 
 /** Clés que la dérivation écarte et qui RESTENT au repli lesbar (doc §Reste). */
 export const REST_LESBAR = [
-  "app:demoglobal", "state:admin_reset_audit", "state:anwesen", "state:aufgabenerinnerung",
+  "app:demoglobal", "state:anwesen", "state:aufgabenerinnerung",
   "state:brett", "state:brettack", "state:chatindex", "state:conf", "state:conf2",
   "state:dokumente", "state:dossiers",
   "state:durchfuehrung", "state:eventlog", "state:eventlog_archiv", "state:eventlog_archiv_stand",
   "state:eventlog_stand", "state:fahrgemeinschaften", "state:fileindex",
-  "state:hinweise", "state:kaskade_journal", "state:sentinelle",
+  "state:hinweise", "state:sentinelle",
   "state:wa",
   "state:dispomsgs", // 03.11.2026 Dispo-Team : écrit sans porte, comme le Showroom — aucun droit nouveau (Inhaber)
 ];
+/** G41 (Wilfrid 09.11.2026, 20261109110100) : les deux journaux quittent le repli
+ *  lesbar ; ils sont jugés par la table des lacunes et écrits en ajout seul
+ *  (banc g41-planwoche-journale-pglite). */
+export const G41_JOURNALE = ["state:admin_reset_audit", "state:kaskade_journal"];
 /** Lacunes passées dans la matrice, avec leurs domaines (R33 : 20261029120200). */
 const IN_DER_MATRIX = ["state:material"];
 /** Clés écartées mais jugées par une branche NOMMÉE de app_state_schreibbar. */
@@ -154,7 +158,7 @@ describe("R3.1 · Schreibmatrix-Lücken", () => {
     const gardee = new Set(aus.paare.map(([k]) => k));
     const ecartees = new Set([...aus.offen.keys(), ...aus.ausnahmen.keys(), ...aus.befreit.keys(),
       ...aus.exaktAlle.map((e) => e.schluessel)].filter((k) => !gardee.has(k)));
-    const bekannt = new Set([...Object.keys(LUECKEN), ...REST_LESBAR, ...EIGENE_ZWEIGE]);
+    const bekannt = new Set([...Object.keys(LUECKEN), ...REST_LESBAR, ...G41_JOURNALE, ...EIGENE_ZWEIGE]);
     expect([...ecartees].filter((k) => !bekannt.has(k)).sort(), "clé écartée sans verdict").toEqual([]);
     // R33 · 27.10.2026 (coordination, variante A) : state:material est passee
     // dans la matrice (20261029120200) avec EXACTEMENT les domaines de sa lacune.

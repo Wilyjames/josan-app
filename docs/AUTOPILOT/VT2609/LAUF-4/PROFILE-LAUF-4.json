@@ -3671,29 +3671,6 @@
      ]
     },
     {
-     "view": "lohnauto",
-     "label": "Lohn (automatisch)",
-     "gruppe": "LOHN",
-     "v3": [],
-     "deckung": [
-      "2026-12-14|k10-einsatzleiter-lohnauto#deckung"
-     ],
-     "verweigert": [
-      {
-       "tor": "lohnExportRepository.hinterlegen",
-       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohn-Export“ nicht schreiben"
-      },
-      {
-       "tor": "kraftstoffRepository.lohnabzugAblehnen",
-       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohnabzüge“ nicht schreiben"
-      },
-      {
-       "tor": "lohnKlaerungRepository.anlegen",
-       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
-      }
-     ]
-    },
-    {
      "view": "stamm",
      "label": "Stammdaten",
      "gruppe": "VERWALTUNG",
@@ -5210,7 +5187,10 @@
     "coquilleCommune": false,
     "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
    },
-   "fehlerDerApp": []
+   "fehlerDerApp": [],
+   "g40": [
+    "09.11.2026 · G40 (Wilfrid) : « l’Einsatzleitung ne voit en aucun cas les salaires » — menu lohnauto retiré (roles.js DISPO_ALLOW, migration 20261109110000) ; le geste k10-einsatzleiter-lohnauto du 14.12 reste au Drehbuch comme trace."
+   ]
   },
   "lohn": {
    "drole": "lohn",

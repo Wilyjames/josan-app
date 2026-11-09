@@ -189,7 +189,8 @@ describe("ROLLEN · garde-fou du banc — on mesure bien les vraies sources", ()
 
   it("SAIN — l'écran tient l'Einsatzleitung hors des TAUX : aucune vue de barème, seulement le suivi", () => {
     const allow = DISPO_ALLOW.einsatzleiter;
-    expect(allow).toContain("lohnauto");            // le suivi, décidé au Bloc 15
+    // G40 (Wilfrid 09.11, remplace Q23) : « l'Einsatzleitung ne voit EN AUCUN CAS les salaires » — plus même le suivi.
+    expect(allow).not.toContain("lohnauto");
     expect(allow).not.toContain("loehne");          // les Stundenlöhne
     expect(allow).not.toContain("lohn");
     expect(allow).not.toContain("lohnmonat");
@@ -444,9 +445,9 @@ describe("ROLLEN · 03.09 — l'état mesuré, tel qu'il est", () => {
     // cas suivant le mesure.
     expect(profils.filter((d) => DISPO_ALLOW[d].includes("loehne")).sort())
       .toEqual(["chefin", "lohn", "master", "qm"]);
-    // Le SUIVI (Bloc 15) : quatre profils — l'Einsatzleitung est le quatrième.
+    // Le SUIVI (Bloc 15) : G40 (Wilfrid 09.11) l'a RETIRÉ à l'Einsatzleitung — elle ne voit en aucun cas les salaires.
     expect(profils.filter((d) => DISPO_ALLOW[d].includes("lohnauto")).sort())
-      .toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm"]);
+      .toEqual(["chefin", "lohn", "master", "qm"]);
     // Le réseau connaît maintenant DEUX permissions au lieu d'une : 4 pour le
     // suivi, 3 pour les barèmes. Les deux nombres de l'écran, retrouvés.
     expect([...mitLohnSelect(SERRURE_1308), ...mitLohnSelect(Q23)].length).toBe(4);

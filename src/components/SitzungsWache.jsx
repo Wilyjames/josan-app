@@ -32,6 +32,12 @@ import {
 } from "../lib/sitzungsablauf.js";
 import { praesenzGeste } from "./sitzungsPraesenz.js";
 import { abmeldeGrundSetzen } from "../lib/abmeldeGrund.js";   // E5 · G30 : le push reste au téléphone après une fermeture pour inactivité
+import { STEMPEL_TAKT_MS, startNachStempel, stempelLesen, stempelLoeschen, stempelSchreiben } from "../lib/sitzungsStempel.js";   // G31 Wilfrid 09.11
+
+//  G31 : le magasin et le compte, lus sans importer `storage.js` (le banc monte ce
+//  composant sans DOM). `window.storage.kontoId()` est la source unique de l'identité.
+const magazinStandard = () => { try { return typeof localStorage !== "undefined" ? localStorage : null; } catch { return null; } };
+const kontoStandard = () => { try { return (typeof window !== "undefined" && window.storage?.kontoId?.()) || null; } catch { return null; } };
 
 export default function SitzungsWache({
   onAbmelden = null,
@@ -41,6 +47,9 @@ export default function SitzungsWache({
   //  Pour le banc : une horloge et un battement injectés.
   jetzt = null,
   taktMs = SITZUNG_TAKT_MS,
+  //  G31 : le magasin du tampon et le compte, injectables pour le banc.
+  speicher = undefined,
+  kontoLesen = kontoStandard,
 }) {
   //  L'HEURE NE SE LIT PAS PENDANT UN RENDU. Un rendu doit rendre la même
   //  chose deux fois de suite ; `Date.now()` ne le permet pas, et React le
@@ -70,11 +79,21 @@ export default function SitzungsWache({
   useEffect(() => {
     if (!aktiv || typeof window === "undefined") return undefined;
     const jetztMs = () => (jetzt ? new Date(jetzt).getTime() : Date.now());
+    //  G31 · LE TAMPON SUR L'APPAREIL. Le compte est lu au montage : sans compte,
+    //  rien n'est gardé (ancien comportement, mémoire seule).
+    const magazin = speicher === undefined ? magazinStandard() : speicher;
+    const konto = typeof kontoLesen === "function" ? kontoLesen() : null;
+    let geschrieben = null;
+    const stempeln = (at) => {
+      if (geschrieben !== null && at - geschrieben < STEMPEL_TAKT_MS) return;
+      if (stempelSchreiben(magazin, konto, at)) geschrieben = at;
+    };
     //  LA PORTE, EN UN SEUL ENDROIT : elle ne s'ouvre qu'une fois, et
     //  seulement si l'hôte en a posé une.
     const abmelden = () => {
       if (abgemeldet.current || typeof porte.current !== "function") return;
       abgemeldet.current = true;
+      stempelLoeschen(magazin);   // G31 : la prochaine connexion repart de zéro
       abmeldeGrundSetzen("inaktiv");
       porte.current({ grund: "inaktiv", fristMinuten: fristMinuten(fristMs) });
     };
@@ -94,11 +113,17 @@ export default function SitzungsWache({
       const { tun, lage: gelesen } = praesenzGeste(letzte.current, jetztDa, { fristMs, warnungMs });
       if (tun === "abmelden") { setLage(gelesen); abmelden(); return; }
       letzte.current = jetztDa;
+      stempeln(jetztDa);
     };
     //  Le montage compte comme un geste : quelqu'un vient d'ouvrir l'écran.
     //  `letzte.current` y vaut encore `null`, donc la lecture dit « on ne
     //  sait pas » et c'est bien le compteur qui part (règle ①).
-    merken();
+    //  G31 · AVANT ce premier geste, le tampon gardé est lu : expiré, on ferme
+    //  (même après un rechargement) ; vif, le compteur REPREND à lui.
+    const start = startNachStempel(stempelLesen(magazin, konto), jetztMs(), { fristMs, warnungMs });
+    if (start.tun === "abmelden") { setLage(start.lage); abmelden(); return undefined; }
+    if (start.tun === "fortsetzen") letzte.current = start.letzte;
+    else merken();
     for (const e of AKTIVITAET_EREIGNISSE) window.addEventListener(e, merken, { passive: true });
 
     const schlagen = () => {
@@ -111,8 +136,11 @@ export default function SitzungsWache({
     return () => {
       window.clearInterval(uhr);
       for (const e of AKTIVITAET_EREIGNISSE) window.removeEventListener(e, merken);
+      //  G31 : un démontage DANS l'app est une fin de session (déconnexion,
+      //  changement de coque) ; un rechargement ne passe pas ici.
+      stempelLoeschen(magazin);
     };
-  }, [aktiv, fristMs, warnungMs, jetzt, taktMs]);
+  }, [aktiv, fristMs, warnungMs, jetzt, taktMs, speicher, kontoLesen]);
 
   if (!aktiv || !lage.lesbar || !lage.warnt) return null;
 
@@ -126,6 +154,7 @@ export default function SitzungsWache({
       </span>
       <button type="button" className="sw-bleiben" data-anker="sitzung.bleiben"
         onClick={() => { letzte.current = jetzt ? new Date(jetzt).getTime() : Date.now();
+          stempelSchreiben(speicher === undefined ? magazinStandard() : speicher, kontoLesen?.(), letzte.current);
           setLage((a) => ({ ...a, warnt: false })); }}>
         {tt("Angemeldet bleiben")}
       </button>

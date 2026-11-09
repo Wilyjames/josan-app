@@ -44,21 +44,29 @@ beforeEach(() => {
 });
 
 describe("n°126 · un projet emporte ses avenants", () => {
-  it("① le défaut, reproduit : les Nachträge du projet partent", async () => {
+  //  G25 (Wilfrid 09.11.2026) REMPLACE ② : « Nachträge genehmigt/abgerechnet ARCHIVÉS,
+  //  jamais supprimés ». Les non décidés partent toujours avec leur projet ; les
+  //  décidés restent, marqués `archiviert`, et aucun écran ne les montre plus
+  //  (les listes filtrent par projektId : le n°126, l'orphelin VISIBLE, reste fermé).
+  it("① un avenant non décidé part avec son projet", async () => {
     await projekteRepository.loeschen("p-a", "Test", "Testdaten");
-    expect((MEM[NACHTRAG_KEY] || []).filter((n) => n.projektId === "p-a"),
-      "un avenant sans son projet ne veut plus rien dire").toEqual([]);
+    expect((MEM[NACHTRAG_KEY] || []).map((n) => n.nr)).not.toContain("N-003");
   });
 
-  it("② quel que soit leur statut — même « abgerechnet »", async () => {
+  it("② G25 : genehmigt et abgerechnet ne partent pas — ils sont ARCHIVÉS, avec quand et pourquoi", async () => {
     await projekteRepository.loeschen("p-a", "Test", "Testdaten");
-    const nrs = (MEM[NACHTRAG_KEY] || []).map((n) => n.nr);
-    for (const n of ["N-001", "N-002", "N-003"]) expect(nrs).not.toContain(n);
+    const reste = (MEM[NACHTRAG_KEY] || []).filter((n) => n.projektId === "p-a");
+    expect(reste.map((n) => [n.nr, n.status, n.betrag, n.archiviert, n.archivGrund])).toEqual([
+      ["N-001", "genehmigt", 950, true, "projekt_geloescht"],
+      ["N-002", "abgerechnet", 500, true, "projekt_geloescht"],
+    ]);
+    for (const n of reste) expect(Number.isFinite(Date.parse(n.archiviertAm)), n.nr).toBe(true);
   });
 
   it("③ LES AVENANTS D'UN AUTRE PROJET NE BOUGENT PAS", async () => {
     await projekteRepository.loeschen("p-a", "Test", "Testdaten");
-    expect((MEM[NACHTRAG_KEY] || []).map((n) => n.nr)).toEqual(["N-009"]);
+    expect((MEM[NACHTRAG_KEY] || []).find((n) => n.nr === "N-009")).toEqual(
+      { id: "n9", nr: "N-009", projektId: "p-b", status: "genehmigt", betrag: 111 });
   });
 
   it("④ et l'autre projet non plus", async () => {

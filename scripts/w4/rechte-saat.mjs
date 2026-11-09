@@ -24,8 +24,21 @@ export const STANDARD_NACH_W4 = Object.freeze({
   "ansicht.todosall": { neu: ["einsatzleiter"], migration: "20261031150000_qcm_r1_rechte.sql" },     // C5 b
   "ansicht.urlaubverw": { neu: ["lohn"], migration: "20261031150000_qcm_r1_rechte.sql" },            // B7 b
   "sonder.antrag_urlaub": { neu: ["verwaltung"], migration: "20261031150000_qcm_r1_rechte.sql" },    // B7 b
+  // 09.11.2026 · G40 (décision EXPLICITE de Wilfrid) : un Standard de la W4 PERD un profil après elle — `weg`.
+  //  Le bloc W4 reste byte-égal (il est rejoué AVEC ce profil) ; le retrait et la ligne de catalogue sont
+  //  portés par la migration nommée, et `standardNachW4Fehlt` reste rouge si elle ne nomme pas le droit.
+  "ansicht.lohnauto": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
+  "sonder.plan_lohnschaetzung": { neu: [], weg: ["einsatzleiter"], migration: "20261109110000_g40_einsatzleitung_ohne_lohn.sql" },
 });
-const w4Stand = (e) => (STANDARD_NACH_W4[e.recht] ? { ...e, standard: e.standard.filter((d) => !STANDARD_NACH_W4[e.recht].neu.includes(d)) } : e);
+// L'ordre du Standard dans la W4 : master puis l'ordre des profils (roles.js DROLE_ORDER) — un profil `weg` y reprend sa place.
+const W4_ORDNUNG = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm", "mitarbeiter"];
+export const w4StandardVon = (recht, standard) => {
+  const n = STANDARD_NACH_W4[recht]; if (!n) return standard;
+  const ohne = standard.filter((d) => !n.neu.includes(d));
+  if (!(n.weg || []).length) return ohne;
+  return [...ohne, ...n.weg.filter((d) => !ohne.includes(d))].sort((x, y) => W4_ORDNUNG.indexOf(x) - W4_ORDNUNG.indexOf(y));
+};
+const w4Stand = (e) => (STANDARD_NACH_W4[e.recht] ? { ...e, standard: w4StandardVon(e.recht, e.standard) } : e);
 /** Die Nachträge, deren Migration fehlt oder das Recht nicht nennt. */
 export function standardNachW4Fehlt() {
   return Object.entries(STANDARD_NACH_W4).filter(([r, { migration }]) => {
