@@ -70,7 +70,7 @@ ${ZB}::after,${MK}::after{content:none;display:none}
 ${ZB}>*,${MK}>*{position:relative}
 ${OBEN}{margin-top:calc(-1 * var(--sz-o))}
 /* 09.11.2026 (CSS bureau Dispo) : sous la Ressort-Leiste, la tete du module la prolonge ; plus de bande creme de 22 px entre deux bleus nuit, un filet les separe */
-.shell .content>.zentrale:first-child+*>.mod-kopf:first-child{margin-top:calc(-1 * var(--sz-o));border-top:1px solid var(--rf-nacht-linie)}
+.shell .content>.zentrale:first-child+*>:is(.mod-kopf,.ln-kopf):first-child,.shell .content>.zentrale:first-child+.rf-kraft>.kf-lt>.mod-kopf:first-child{margin-top:calc(-1 * var(--sz-o));border-top:1px solid var(--rf-nacht-linie)}
 ${ZB},${ZK},${MK}:not(:has(+.mod-bereiche)),${MB}{border-bottom:0}
 
 /* ② la pastille du sigle */
