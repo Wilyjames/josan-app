@@ -37,8 +37,9 @@ export function maFaedenListe(mitarbeiter, msgs, themen) {
 }
 
 /** Le message Dispo → Mitarbeiter, à la forme exacte de MsgsView. */
-export function maNachricht({ ma, text, topic, von, id, jetzt = new Date() }) {
-  return { id, maId: ma.id, name: ma.name || "", from: "dispo", von: von || "Disposition", topic: topic || "allgemein", text, ts: jetzt.toISOString(), rd: true, rm: false };
+export function maNachricht({ ma, text, topic, von, id, jetzt = new Date(), zitat = null }) {
+  const m = { id, maId: ma.id, name: ma.name || "", from: "dispo", von: von || "Disposition", topic: topic || "allgemein", text, ts: jetzt.toISOString(), rd: true, rm: false };
+  return zitat && zitat.id ? { ...m, zitat: { id: zitat.id, name: zitat.name || "", text: zitat.text || "" } } : m;   // 09.11 : la réponse à un message précis
 }
 
 /** Lire le fil : les messages du Mitarbeiter (thèmes permis) passent à rd:true. Rend la même liste si rien ne change. */

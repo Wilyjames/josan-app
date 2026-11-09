@@ -6,7 +6,7 @@
 //  `quittiert` (maAnsichtLesequittung(viewAs) : faux en vue empruntée). Nur-Ansicht : rien ne part.
 //  Composants de chat de la palette : .mx-chat, .mx-ch-h, .mx-msgs, .mx-bm, .mx-bb, .mx-comp, .mx-sendb.
 // ============================================================
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen } from "./dispoFaden.js";
 import { frage } from "../../lib/frage.js";
@@ -18,6 +18,7 @@ import I from "./Ikon.jsx";
 import NachrichtText from "./NachrichtText.jsx";   // MA-13 : le plan de semaine de la Dispo n'arrive plus en pavé brut
 import TeamVollbildKnopf from "./TeamVollbild.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
+import { msgZitat, zitatLesen, zuZitat } from "../chat/msgZitat.js";   // 09.11 KOMM-12 : répondre à un message précis
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
 const tagVon = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.toDateString(); };
@@ -29,6 +30,8 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
   const [txt, setTxt] = useState("");
   const [topic, setTopic] = useState(t0);
   const [ed, setEd] = useState(null);   // G1 : { id, text } du message en cours de modification
+  const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null);   // 09.11 : la réponse en cours ; la bulle touchée
+  const box = useRef(null); const eingabe = useRef(null);
   const [jetzt, setJetzt] = useState(() => new Date());
   useEffect(() => { const t = setInterval(() => setJetzt(new Date()), 30000); return () => clearInterval(t); }, []);   // la fenêtre de 30 min se ferme d'elle-même
   const maId = me && me.id;
@@ -41,12 +44,13 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if (nurLesen) return toast(tt(MA_ANSICHT_SPERRWORT), "warn");
     // CH-03 : le Thema a son Abteilung → son fil, brouillon prérempli (rien n'est écrit ici)
     if (abt && onAbteilung) { onAbteilung({ abteilungId: abt, label: TOPICS[topic], text: txt.trim() }); setTxt(""); return; }
-    const n = dispoNachricht({ me, name, topic, text: txt });
+    const n = dispoNachricht({ me, name, topic, text: txt, zitat });
     if (!n || !setMsgs) return;
     setMsgs((p) => [...(p || []), n]);
-    setTxt("");
+    setTxt(""); setZitat(null);
     toast(themenSatz(GESENDET_AN_STELLE, TOPICS[topic]));
   };
+  const antworten = (m) => { const z = msgZitat(m, name); if (!z) return; setZitat(z); setGewaehlt(null); if (!themaAbteilung(msgTopic(m)) && TOPICS[msgTopic(m)]) setTopic(msgTopic(m)); if (eingabe.current) eingabe.current.focus(); };
   // G1 : même règle que l'ancien MaChat — OK enregistre (ou refuse au-delà de 30 min, texte gardé), 🗑 demande d'abord
   const speichern = () => {
     if (nurLesen || !ed || !setMsgs) return;
@@ -70,14 +74,15 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
         <span className="mx-tx"><b>{tt("Disposition")}</b><small>{tt(TOPICS[topic])}</small></span>
         {vb && <TeamVollbildKnopf {...vb} tt={tt} stelle="fil" />}
       </div>
-      <div className="mx-msgs">
+      <div className="mx-msgs" ref={box}>
         {faden.length ? faden.map((m, i) => (
           <Fragment key={m.id}>
           {/* 09.11 (Wilfrid : « plus premium ») : un séparateur par jour, et « Disposition » une fois par série, pas sur chaque bulle */}
           {tagVon(m.ts) !== (i ? tagVon(faden[i - 1].ts) : "") && <div className="mx-tag-trenner" data-anker="ma-team-b1.dispo-tag">{tagWort(m.ts, jetzt)}</div>}
-          <div className={m.from === "ma" ? "mx-bm me mx-me" : "mx-bm"}>
+          <div className={m.from === "ma" ? "mx-bm me mx-me" : "mx-bm"} data-m={m.id}>
             {m.from === "dispo" && (i === 0 || faden[i - 1].from !== "dispo" || tagVon(faden[i - 1].ts) !== tagVon(m.ts)) && <span className="mx-who">{tt("Disposition")}</span>}
-            <div className="mx-bb">
+            <div className="mx-bb" onClick={!nurLesen && !(ed && ed.id === m.id) ? () => setGewaehlt((x) => (x === m.id ? null : m.id)) : undefined}>
+              {zitatLesen(m.zitat) && <button type="button" className="mx-zitat" onClick={(e) => { e.stopPropagation(); zuZitat(box.current, m.zitat.id); }} data-anker="ma-team-b1.dispo-zitat"><b>{zitatLesen(m.zitat).name}</b><span>{zitatLesen(m.zitat).text}</span></button>}
               {ed && ed.id === m.id ? (
                 <span className="mx-txt" data-anker="ma-team-b1.dispo-ed">
                   <input value={ed.text} aria-label={tt("Nachricht bearbeiten")} onChange={(e) => setEd({ id: m.id, text: e.target.value })}
@@ -87,6 +92,8 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
                 </span>
               ) : <span className="mx-txt"><NachrichtText text={m.text} tt={tt} />{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
               <span className="mx-tm2">{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
+              {!nurLesen && setMsgs && !(ed && ed.id === m.id) && msgZitat(m, name) && <button type="button" className="mx-mini mx-antw" data-zeigen={gewaehlt === m.id ? "ja" : undefined} data-a="w-dispo-antw" data-v={m.id}
+                onClick={(e) => { e.stopPropagation(); antworten(m); }} data-anker="ma-team-b1.dispo-antworten">{"↩ "}{tt("Antworten")}</button>}
               {!nurLesen && darfAendern(m, jetzt) && !(ed && ed.id === m.id) && (
                 <span className="mx-acts" data-anker="ma-team-b1.dispo-aendern">
                   <button type="button" className="mx-mini" data-a="w-dispo-ed" data-v={m.id} onClick={() => setEd({ id: m.id, text: m.text })}>{"✎ "}{tt("Bearbeiten")}</button>
@@ -100,13 +107,15 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
       {!nurLesen && faden.some((m) => m.from === "ma") && <div className="mx-sysm" data-anker="ma-team-b1.dispo-frist">{"✎ "}{tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>}
       {!nurLesen && abt && onAbteilung && <div className="mx-sysm" data-anker="ma-team-b1.dispo-abteilung">{tt("Geht an die Abteilung")} {tt(TOPICS[topic])}</div>}
       {nurLesen ? <div className="mx-ro">{tt(MA_ANSICHT_SPERRWORT)}</div> : (
+        <>{zitat && <div className="mx-antw-band" data-anker="ma-team-b1.dispo-zitat-band"><span className="mx-tx"><b>{tt("Antwort an")} {zitat.name}</b><small>{zitat.text}</small></span>
+          <button type="button" className="mx-mini" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>{"✕"}</button></div>}
         <div className="mx-comp">
           <JosanWahl className="mx-team-thema" value={topic} onChange={(e) => setTopic(e.target.value)} aria-label={tt("Thema")}>
             {Object.entries(TOPICS).map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}
           </JosanWahl>
-          <input value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") senden(); }} placeholder={tt("Nachricht an die Disposition")} aria-label={tt("Nachricht an die Disposition")} />
+          <input ref={eingabe} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") senden(); }} placeholder={tt("Nachricht an die Disposition")} aria-label={tt("Nachricht an die Disposition")} />
           <button type="button" className="mx-sendb" onClick={senden} aria-label={tt("Senden")}><I d={SENDEN} /></button>
-        </div>
+        </div></>
       )}
     </div>
   );

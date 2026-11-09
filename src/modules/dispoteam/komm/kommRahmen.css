@@ -1100,3 +1100,17 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){
   #komm-maquette.teamapp:not([data-fluid]) .app[data-view="list"]{display:block}
 }
+
+/* ---- §33 · KOMM-12 (Wilfrid : « répondre à un message en particulier ») : le fil Mitarbeiter ↔ Dispo dans Team ----
+   la citation dans la bulle se touche (le message cité revient à l'écran et brille) ; « Antworten » apparaît au survol
+   (bureau) ou quand on touche la bulle (téléphone) ; le bandeau « Antwort an … » est celui des fils Dispo (#replyBar). */
+#komm-maquette.teamapp button.km-zitat{width:100%;font:inherit;text-align:left;color:inherit;background-color:color-mix(in srgb,currentColor 7%,transparent);border-top:0;border-right:0;border-bottom:0;border-radius:var(--r-s,8px);cursor:pointer}
+#komm-maquette.teamapp .m.me button.km-zitat>span{color:color-mix(in srgb,currentColor 75%,transparent)}
+#komm-maquette.teamapp .km-antw{display:none;align-items:center;gap:var(--sp-1);margin-top:var(--sp-1);min-height:32px;padding:0 var(--sp-2);border:0;border-radius:999px;font:inherit;font-size:var(--fs-xs,.72rem);font-weight:700;color:inherit;background:color-mix(in srgb,currentColor 10%,transparent);cursor:pointer}
+#komm-maquette.teamapp .km-antw svg{width:14px;height:14px}
+#komm-maquette.teamapp .km-antw[data-zeigen]{display:inline-flex}
+@media (hover:hover){#komm-maquette.teamapp .m:is(:hover,:focus-within) .km-antw{display:inline-flex}}
+#komm-maquette.teamapp .m[data-glanz] .bub{box-shadow:0 0 0 3px color-mix(in srgb,var(--akzent) 55%,transparent);transition:box-shadow .2s}
+#komm-maquette.teamapp .m .bub>.km-antw[data-zeigen]{display:flex;width:max-content}
+@media (hover:hover){#komm-maquette.teamapp .m:is(:hover,:focus-within) .bub>.km-antw{display:flex;width:max-content}}
+#komm-maquette.teamapp #chead[data-anker="team.ma.kopf"] .who>.av.sm{color:#fff;background:var(--ab);box-shadow:none;border-color:transparent}
