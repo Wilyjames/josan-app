@@ -187,6 +187,7 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-q-lage-d b{font-weight:var(--mx-fw-stark);color:var(--mx-gold-tief)}
 .maapp .mx-q-lage-d em{font-style:normal;color:var(--tx-muted)}
 .maapp .mx-q-lage-g{margin:0}
+.maapp .mx-q-lage-blatt>section{padding:0}
 /* 09.11 MA-DESIGN-2c (A, audit de parité) — « Weitere Schichten heute » : les autres Schichten de la Mappe. */
 .maapp .mx-q-ws{display:flex;flex-direction:column;gap:var(--sp-2);padding-bottom:var(--sp-4)}
 .maapp .mx-q-ws-s{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 var(--sp-4);padding:var(--sp-3);border-radius:var(--sp-3);background:var(--grund)}

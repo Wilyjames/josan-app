@@ -2,23 +2,23 @@
  "mutant": false,
  "faelle": {
   "ma-13-412-hell": {
-   "karte": true,
-   "palette": true,
-   "zuErst": true,
-   "offen": true,
+   "blatt": true,
+   "titel": "Deine Lage",
    "horizonte": 3,
    "drin": true,
    "gekappt": false,
+   "inline": 0,
+   "menuZeile": 1,
    "fehler": []
   },
   "ma-13-412-dunkel": {
-   "karte": true,
-   "palette": true,
-   "zuErst": true,
-   "offen": true,
+   "blatt": true,
+   "titel": "Deine Lage",
    "horizonte": 3,
    "drin": true,
    "gekappt": false,
+   "inline": 0,
+   "menuZeile": 1,
    "fehler": []
   },
   "ma-13-1440-hell": {
@@ -42,23 +42,23 @@
    "fehler": []
   },
   "ma-2-412-hell": {
-   "karte": true,
-   "palette": true,
-   "zuErst": true,
-   "offen": true,
+   "blatt": true,
+   "titel": "Deine Lage",
    "horizonte": 3,
    "drin": true,
    "gekappt": false,
+   "inline": 0,
+   "menuZeile": 1,
    "fehler": []
   },
   "ma-2-412-dunkel": {
-   "karte": true,
-   "palette": true,
-   "zuErst": true,
-   "offen": true,
+   "blatt": true,
+   "titel": "Deine Lage",
    "horizonte": 3,
    "drin": true,
    "gekappt": false,
+   "inline": 0,
+   "menuZeile": 1,
    "fehler": []
   },
   "ma-2-1440-hell": {

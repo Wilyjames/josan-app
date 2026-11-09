@@ -24,6 +24,8 @@ import { initialen, offeneUebergaben } from "./kopfLogik.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
 import { ZU_ART, zusatzDerSchicht } from "../../lib/sakra-mappe.js";
 import MaWeitereSchichten from "./MaWeitereSchichten.jsx";
+import { cloneElement, isValidElement } from "react";
+import { LAGE_EREIGNIS } from "./lageOeffnen.js";
 import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
   aufgabenRing, fristHeuteZahl, fgDerSchicht } from "../maHeute/logic.js";
@@ -422,6 +424,13 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   // « Abweichung melden » (QM-01) : le formulaire d'avant ET la liste des Meldungen, dans une feuille de la palette
   // (DÉCIDÉ A 04:22Z) ; sous Heute, le bloc d'avant est masqué en mode neuf (MA_APP_CSS, coque).
   const [abwOffen, setAbwOffen] = useState(false);
+  // « Deine Lage » au téléphone : le menu de l'en-tête l'ouvre ici, en feuille (au bureau : carte dans la colonne).
+  const [lageOffen, setLageOffen] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+    const auf = () => setLageOffen(true); window.addEventListener(LAGE_EREIGNIS, auf);
+    return () => window.removeEventListener(LAGE_EREIGNIS, auf);
+  }, []);
   const zeit = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
   const breit = useBreit();
   const meId = (q && q.me && q.me.id) || "";
@@ -495,12 +504,14 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     <span><b>{tt("Josan denkt mit:")}</b> {josanHinweis.text} {josanHinweis.onZiel ? <button type="button" className="mx-lnk" onClick={josanHinweis.onZiel}>{tt("Im Profil ansehen")}</button> : null}</span></div> : null;
   const neu = neuInTeam ? <NeuInTeamKarte {...neuInTeam} jetzt={zeit} /> : null;
 
+  const lageBlatt = lageOffen && isValidElement(lageKarte) ? <Sheet titel={tt("Deine Lage")} unter={tt("Heute, 7 und 30 Tage")} onZu={() => setLageOffen(false)}>
+    {cloneElement(lageKarte, { imBlatt: true })}</Sheet> : null;
   return (
     <div className="mx-page" data-anker="ma-heute" data-moment={s0 ? ph.phase : "frei"}>
       {breit ? (<>
         <div className="mx-col">{held}{unterwegs}{aushaenge}{aufgaben}{leise}{josan}</div>
         <div className="mx-col">{zu}{alles}{weitere}{woche}{neu}{lageKarte}</div>
-      </>) : (<>{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}{lageKarte}</>)}
-      {abwBlatt}
+      </>) : (<>{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}</>)}
+      {abwBlatt}{lageBlatt}
     </div>);
 }
