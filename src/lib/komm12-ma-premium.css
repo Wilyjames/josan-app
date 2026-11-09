@@ -4,7 +4,7 @@
    collaborateur doit être également fix » ; « où sont les couleurs … le 95 % transparent des gradients
    multicolores ? » ; « enlève ce rectangle marron autour de Chats / Für dich »).
    Feuille À PART : aucun fichier de MA-13 n'est touché (ma-app.js, maTeamB1/B2, palette-zu-modul.cjs).
-   Elle pèse par `.maapp.maapp` (une classe de plus que ma-app.js) ; l'enlever = enlever son import (main.jsx l.59).
+   Elle vit dans src/lib/ (le banc r355 importe chaque src/styles/*.js sous Node). Elle pèse par `.maapp.maapp` (une classe de plus que ma-app.js) ; l'enlever = enlever son import (main.jsx l.59).
    Règles de la maison (Team Dispo, kommRahmen.css §5–§22) : voiles ≤ 5 %, or ≤ 3 %, ligne choisie ≤ 14 %,
    aucune barre collée à un bord arrondi (elle s'y tord), accents d'état pleins.
    ============================================================ */
