@@ -22,7 +22,7 @@ import "./kommRahmen.css"; import { createPortal } from "react-dom";   // la fen
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { Ic, Ro, Av, Tick, AbtAv, TeamFadenKopf, Ruecknahme, VerweisKnopf } from "./kommTeile.jsx"; import { KommAudioAufnahme, KommAudioBlase } from "./KommAudio.jsx"; import KommAnhang from "./KommAnhang.jsx"; import { kommAudioSender } from "./kommAudio.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 APRÈS-A : Sprachnachricht + Anhang (montage seul)
-import { Menue, RechtsPanel } from "./KommMenue.jsx"; import NeueGruppe from "./NeueGruppe.jsx"; import { chatArchiv, archivierbar } from "./chatArchiv.js";   // KOMM-12 ③ : archiver POUR MOI (20261109112000)   // KOMM-12 ③ : « Neue Gruppe » native
+import { Menue, RechtsPanel } from "./KommMenue.jsx"; import NeueGruppe from "./NeueGruppe.jsx"; import { chatArchiv, archivierbar } from "./chatArchiv.js"; import { dmStumm } from "./dmStumm.js";   // KOMM-12 ③ : archiver POUR MOI (20261109112000)   // KOMM-12 ③ : « Neue Gruppe » native
 import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben, mitgliederZeile, SEITEN } from "./kommAnsicht.js"; import { usePlatzhalter } from "./usePlatzhalter.js"; import { ueberlaufRef } from "../../gemeinsam/ueberlauf.js"; import VollbildLeiste from "./KommVollbild.jsx";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
@@ -544,6 +544,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const [meinArchiv, setMeinArchiv] = useState(null);
   const archivLaden = useCallback(() => chatArchiv.lesen().then(setMeinArchiv), []);
   useEffect(() => { archivLaden(); }, [archivLaden]);
+  const [stummDm, setStummDm] = useState(null);   // KOMM-12 ③ : mes sourdines de conversations privées (uuid des partenaires)
+  const stummLaden = useCallback(() => dmStumm.lesen().then(setStummDm), []);
+  useEffect(() => { stummLaden(); }, [stummLaden]);
   const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, meinArchiv,
     gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf, meinArchiv]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, filter, suche: q, archiv: q ? null : false, meinArchiv,
@@ -553,6 +556,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg), railFest: !mobil && typeof window !== "undefined" && window.innerWidth >= 1024 });   // A (a) 09.11 : le rail reste au bureau
   // Une personne choisie dans « Neuer Chat » sans fil encore : sa ligne n'existe pas dans la liste.
   const kollege = cur.startsWith("dm:") ? personen.find((k) => k.email === cur.slice(3)) || null : null;
+  const stummZeilen = useMemo(() => new Set([...(gruppe.stumm ? [FIX.team] : []), ...personen.filter((k) => k.email && k.id && stummDm && stummDm.has(String(k.id))).map((k) => "dm:" + k.email)]), [gruppe.stumm, personen, stummDm]);
   const postMa = postFaden ? maVerz.find((m) => (postFaden.maId && m.id === postFaden.maId) || (postFaden.wer && m.name === postFaden.wer)) || (postFaden.wer ? { id: postFaden.maId || postFaden.wer, name: postFaden.wer } : null) : null;   // 09.11 KOMM-12 : le Mitarbeiter du fil Postfach (gestes de l'en-tête)
   const maOffen = maIdAus(cur) && Array.isArray(msgs) ? maVerz.find((m) => m.id === maIdAus(cur)) || ((maFaeden || []).find((f) => f.ma.id === maIdAus(cur)) || {}).ma || null : null;   // 09.11 KOMM-12 : le Mitarbeiter du fil ouvert
   const zeile = zeilenAlle.find((z) => z.id === cur) || (kollege ? { id: cur, art: "dm", titel: wer(kollege), farbe: avatarFarbe(kollege.email), ini: initialen(wer(kollege)) } : null)
@@ -749,6 +753,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     : null;
   const kopfMehr = nurLesen ? []
     : cur === FIX.team ? [{ k: "stumm", i: "mute", l: gruppe.stumm ? "Stummschaltung aufheben" : "Stummschalten", tun: () => mit(async () => { await dispoGruppeRepository.stumm(meinIch, !gruppe.stumm); gruppeAnkuendigen(); await gruppeLaden(); }, "Nicht gespeichert") }]
+    : kollege && kollege.id && stummDm ? [{ k: "stumm", i: "mute", l: stummDm.has(String(kollege.id)) ? "Stummschaltung aufheben" : "Stummschalten", tun: () => mit(async () => { await dmStumm.setzen(kollege.id, !stummDm.has(String(kollege.id))); await stummLaden(); }, "Nicht gespeichert") }]
     : gId ? [{ k: "verlassen", i: "back", l: "Gruppe verlassen", tun: () => { if (!bestaetigt("Diese Gruppe verlassen?")) return; mit(async () => { await gruppenServer.verlassen(gId); setRechts(""); setCur(""); setAnsicht("list"); await gLaden(); if (toast) toast(tt("Gruppe verlassen")); }, "Nicht verlassen"); } }]
     : [];
   const onAnheften = (cur === FIX.team || kollege) && !nurLesen ? (m, an) => mit(async () => { await kommServer.anheften(cur === FIX.team ? "gruppe" : "dm", m.id, an); await anheftLaden(); }, "Nicht gespeichert") : null;
@@ -871,7 +876,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       <span className="body">
         <span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
         <span className="l"><span className="pv">{z.mein && z.stand ? <span className={"km-tick" + (z.stand === "gelesen" ? " km-gelesen" : "")}><Tick stand={z.stand} /></span> : z.wer}{ohneZeichen(tt(z.pv))}</span>
-          <span className="ics">{z.pin && <Ic n="pin" />}{z.u > 0 && <span className={"badge" + (z.urg ? " urg" : "")} data-anker={z.urg ? "team.zeile.dringend" : undefined}>{z.u}</span>}
+          <span className="ics">{stummZeilen.has(z.id) && <span className="km-stumm" title={tt("Stummgeschaltet")} aria-label={tt("Stummgeschaltet")} data-anker="team.zeile.stumm"><Ic n="mute" /></span>}{z.pin && <Ic n="pin" />}{z.u > 0 && <span className={"badge" + (z.urg ? " urg" : "")} data-anker={z.urg ? "team.zeile.dringend" : undefined}>{z.u}</span>}
             <span className="rowmenu" role="button" tabIndex={0} aria-label={tt("Chat-Menü")} aria-haspopup="menu" data-anker={"team.zeile.menue." + z.id}
               onClick={(e) => { e.stopPropagation(); const a = e.currentTarget; setMenue((x) => (x && x.anker === a ? null : { art: "zeile", anker: a, z })); }}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); const a = e.currentTarget; setMenue({ art: "zeile", anker: a, z }); } }}><Ic n="chev" /></span></span></span>

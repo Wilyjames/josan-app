@@ -1230,3 +1230,5 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette.teamapp .km-ng-los{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);border:0;border-radius:999px;background:var(--wa-knopf);color:#fff;font-weight:var(--fw-stark);cursor:pointer}
 #komm-maquette.teamapp .km-ng-los:disabled{opacity:.6;cursor:default}
 #komm-maquette.teamapp .km-ng-start .km-ng-bild{--ab:var(--wa-knopf)}
+#komm-maquette.teamapp #clist .row .ics .km-stumm{display:inline-flex;color:var(--wa-meta)}
+#komm-maquette.teamapp #clist .row .ics .km-stumm svg{width:16px;height:16px}
