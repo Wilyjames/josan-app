@@ -145,6 +145,17 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (v === "sent") return setAnsicht("sent");
     setAnsicht("list");
   }, [onMitteilungen]);
+  // FIX-TEAM 09.11 · AUDIT G4 : un Hinweis touché passe lu (markGelesen, SEULEMENT si quittiert — comme la cloche, NotificationBell l.146)
+  // puis ouvre sa cible : un sous-écran de Team, sinon l'onglet / le bereich par einreichen (même dispatch qu'App.jsx).
+  const hinweisOeffnen = useCallback((r) => {
+    if (!r) return;
+    if (quittiert && !nurLesen && r.ungelesen && r.nid != null && glocke.markGelesen) glocke.markGelesen(r.nid);
+    const z = r.ziel;
+    if (!z) return;
+    if (z.team) { oeffne(z.team); return; }
+    if (z.ansicht) { setAnsicht(z.ansicht); return; }
+    if (einreichen) einreichen(z);
+  }, [quittiert, nurLesen, glocke, oeffne, einreichen]);
   const mitteilungsListe = mitteilungsZeilen(pz ? pz.mitteilungen : glocke.list, pz ? new Date(pz.jetzt) : new Date());
 
   // B1-r3 (b) : le fil ouvert sur la palette (TeamFil : CH-07/08/10) ; « Alle Funktionen » → ChatFil de prod
@@ -193,6 +204,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   if (ansicht === "todo") {
     return <><TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
       status={<MeinStatus tt={tt} nurLesen={nurLesen} />}
+      onHinweis={hinweisOeffnen}
       onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />{blattEl}</>;
   }
   return (<>

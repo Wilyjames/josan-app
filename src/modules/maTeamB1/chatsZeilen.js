@@ -167,10 +167,24 @@ export function hinweisStelle(n) {
   return null;
 }
 
+// FIX-TEAM 09.11 · AUDIT DE PARITÉ G4 (A 00:35Z) : un Hinweis se touche — il mène à sa cible et passe « lu ».
+// Cible (décision tranchée, sonde dorian : les avis portent souvent ziel.tab « antr », la page orpheline que Team remplace) :
+// d'abord l'écran de sa Stelle (LN → LN dans Team, Kraftstoff → Tank…) ; sinon le `ziel.tab` de la notification ; « antr » → Gesendet
+// de Team (la liste de ses Anträge) ; sinon rien (lu seulement).
+const STELLE_ZIEL = Object.freeze({ disposition: { tab: "plan" }, kraftstoff: { tab: "tank" }, material: { tab: "material" },
+  ln: { bereich: "ln" }, verwaltung: { ansicht: "sent" }, lohn: { tab: "profil" }, brett: { team: { art: "brett" } } });
+export function hinweisZiel(n) {
+  const st = hinweisStelle(n);
+  if (st && STELLE_ZIEL[st]) return STELLE_ZIEL[st];
+  const tab = n && n.ziel && typeof n.ziel.tab === "string" ? n.ziel.tab : "";
+  if (tab === "antr") return { ansicht: "sent" };
+  return tab ? { tab } : null;
+}
+
 export function mitteilungsZeilen(list = [], jetzt = new Date()) {
   return (list || []).filter(Boolean).map((n, i) => {
     const stelle = hinweisStelle(n);
-    return { id: "mi-" + (n.id != null ? n.id : i), titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
-      zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am, ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
+    return { id: "mi-" + (n.id != null ? n.id : i), nid: n.id != null ? n.id : null, titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
+      zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am, ziel: hinweisZiel(n), ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
   });
 }
