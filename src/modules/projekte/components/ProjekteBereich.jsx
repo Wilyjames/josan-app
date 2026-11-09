@@ -33,7 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
-import MachbarkeitPanel from "./MachbarkeitPanel.jsx";
+import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -783,7 +783,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           sd={data && data.stammdaten ? data.stammdaten : null}
           verf={verf} antraege={antraege} qualis={qualis} katalogKunde={katalog}
           drole={drole} akteur={akteur} toast={toast} />
-      </div>
+      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} />
 
       {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
       <section className="sec">

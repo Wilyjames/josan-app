@@ -52,6 +52,8 @@ const INVENTAR = {
   "src/modules/kraftstoff/components/KraftstoffWaechter.jsx": 1,
   "src/modules/kraftstoff/components/VerbrauchWoche.jsx": 1,
   "src/modules/material/components/MaterialWaechter.jsx": 1,
+  // lv-lose L4 (09.11.2026) : la cloche LV — un effet, un lot (sendeAlle), raeumeAuf sur « lv-alarm: ».
+  "src/modules/projekte/components/LvWaechter.jsx": 1,
   // R3.5 : WirtschaftCockpit n'émet plus dans un effet — le lot est vormerkt, il part au geste (alarmGlockenGeste).
   "src/modules/unterkunft/components/UnterkunftUebersicht.jsx": 1,
   "src/modules/unterkunft/components/UnterkunftWaechter.jsx": 3,
