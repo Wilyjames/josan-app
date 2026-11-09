@@ -403,3 +403,23 @@ Saldo NEU des letzten Nachweises) ; 5. Rejeu des Septembers in der App und Vergl
 | S28 | Stundenabrechnung 2025 (Datum/Baustelle/Beginn/Ende/Std.) | Juli,August/2025 |  | nur Stunden : Pause von Hand (9 h brutto : 30 oder 60 min), keine Beträge, keine Zuschläge, keine VMA | keine Lohnkosten : kein Rejeu in € | 26 Zeilen |  |
 | S29 | Stundenabrechnung 2025 (Datum/Baustelle/Beginn/Ende/Std.) | August/2025 |  | nur Stunden : Pause von Hand (9 h brutto : 30 oder 60 min), keine Beträge, keine Zuschläge, keine VMA | keine Lohnkosten : kein Rejeu in € | 11 Zeilen |  |
 | S30 | X-Rechnung (Anzahl je Datum) | März,März (2),April,April (2),Mai,Mai (2)/2025 |  | Anzahl X-Rechnungen je Tag — kein Lohnparameter | keine Lohnkosten : kein Rejeu in € | 105 Zeilen |  |
+
+## 09.11.2026 · LN-OPTIMIERUNG — sieben Vorschläge von A, ab 01.12.2026 (noch NICHT entschieden)
+
+Rejeu der 117 Nachweise 2026 (anonymisiert, Rohdaten außerhalb des Depots). Wilfrid hat Q1–Q7 noch nicht entschieden :
+jede Regel steht in `src/lib/lnOptimierung.js` hinter EINER Konstante (Vorschlag von A = Standard ; `false` bzw. `0` =
+die Rechnung von heute). Stichtag `LN_OPT_AB` = 01.12.2026 (`src/lib/lnAbgleich.js`, `lnOptAb`) : bis November ändert
+sich nichts ; ein eigenes Stammdaten-Feld verschiebt den Stichtag, « aus » schaltet ab ; `sd.lnAbgleichAb` « aus »
+und die alte Rechnung (`sdOhneAbgleich`) kennen sie nicht.
+
+| # | Konstante | Feld (Stichtag) | Regel ab 01.12.2026 |
+|---|---|---|---|
+| ① | `AZK_STANDARD_VORTRAGEN` | `azkVortragenAb` | Vorschlag « vortragen » : der Aufbau bleibt im Konto, keine 1008 von selbst ; « auszahlen » bleibt Monatsentscheid. Ein gesetztes `sd.azkImKontoAb` geht vor. (Geht dem Entscheid vom 05.11.2026 vor — nur nach Wilfrids Entscheid Q1 aktivieren.) |
+| ② | `MINIJOB_REST_INS_AZK` | `minijobDeckelAb` | Geringfügig : Brutto (ohne VMA) höchstens `sd.minijobGrenze` (603 €) ; der Rest geht als Stunden ins AZK (erst weniger 1008, dann weniger Abbau, dann mehr Aufbau), bezahlbar. Spur `azk.minijob`. |
+| ③ | `PAUSE_AUS_SCHICHTMODELL` | `pauseSchichtmodellAb` | Pause des Plans (« 21:00-07:45 P45 ») oder des Modells (06–18 / 18–06 : 0 ; 21:00–07:45 / 22:00–08:45 : 45 ; `sd.schichtPausen`) ; sonst die Pausenregel. ArbZG misst weiter die Netto-Minuten. |
+| ④ | `NZ_MAX_6H` | `nachtDeckelAb` | NZ höchstens 6 h je Schicht ; Pause nur vom Teil nach Mitternacht, keine bei einer Schicht ohne Mitternacht (04:00–14:45 → 2 h). |
+| ⑤ | `FZ_GANZE_SCHICHT` | `feiertagGanzeSchichtAb` | FZ auf die ganze Netto-Schicht, die AM Feiertag beginnt ; Vorabend 0. Fronleichnam : im Kalender ab dem Stichtag des Abgleichs (2027 : 27.05.) ; 2026 (04.06.) bleibt draußen — der Monat ist bezahlt. |
+| ⑥ | `WERKSTUDENT_OHNE_ZULAGEN` | `werkstudentOhneZulagenAb` | Werkstudent ohne Zuschläge und VMA ; Vertragsart `werkstudent_80_mz` (Feld `mitZulagen`) gibt sie zurück. |
+| ⑦ | `VMA_AUSSENDIENST_EUR` (25) | `vmaAussendienstAb` | 25 € je Tag mit Code 999, markiert als Außendienst (`e.aussendienst === true` oder `sd.aussendienst[maId]` = Liste « YYYY-MM-DD » / « immer ») ; statt der 8 €. Die Büro-Einträge (`state:buero`, eigene Büro-Paie) sind NICHT angebunden. |
+
+Bänke : `src/modules/lohn/__tests__/ln-optimierung-0911.test.js` (P0–P7), Mutanten : `node scripts/ln-optimierung-mutanten.mjs`.
