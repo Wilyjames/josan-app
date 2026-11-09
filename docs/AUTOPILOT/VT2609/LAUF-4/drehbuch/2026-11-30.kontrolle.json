@@ -862,7 +862,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/abwesenheit/repository.js:207"
+    "quelle": "src/modules/abwesenheit/repository.js:211"
    },
    "lesen": [],
    "kontrollen": [
@@ -877,7 +877,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/abwesenheit/repository.js:207"
+     "quelle": "src/modules/abwesenheit/repository.js:211"
     }
    ],
    "deckt": [
@@ -982,7 +982,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même ligne, la porte relit la liste fraîche, voit SA reprise déjà posée (storniert, zurueckgezogenVon = lui) et rend { ok: true, unveraendert: true } sans écrire ; une ligne stornée par la Disposition, elle, reste close (entschieden: true)",
-     "quelle": "src/modules/abwesenheit/repository.js:214"
+     "quelle": "src/modules/abwesenheit/repository.js:218"
     },
     {
      "porte": "abwesenheitTor.zurueckziehen",
@@ -992,7 +992,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "antrag_zurueckgezogen",
-     "quelle": "src/modules/abwesenheit/repository.js:216"
+     "quelle": "src/modules/abwesenheit/repository.js:220"
     },
     {
      "porte": "abwesenheitTor.zurueckziehen",
