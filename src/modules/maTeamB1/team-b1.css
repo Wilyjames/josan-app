@@ -150,10 +150,3 @@
 /* pilules Team (390 : « Mitteilungen 20 » dépassait le bord, sans bout arrondi ; C.rel-css : écrasées de 320 à 430) : elles se partagent la rangée, ne rétrécissent jamais sous leur texte, jamais coupées */
 .maapp .mx-team .mx-tseg button{font-size:clamp(var(--mx-fs-13),4.2vw,var(--mx-fs-md));padding-inline:clamp(var(--sp-2),3vw,var(--sp-3));flex:0 1 auto;min-width:0;justify-content:center;white-space:nowrap}
 /* B1-r7 : à 320 px (rangée de 288 px) les trois pilules + « 20 » tiennent entières : gap et marges intérieures resserrés */
-/* MA-13 (A, 09.11 : « reprends exactement les BULLES, §10 de KOMM-12, et ce principe de nappes ») : le
-   LAVIS de la bulle d'un autre, à la couleur de SON fil. Il vit ici et non dans la coque : un dégradé
-   qui cite --c ne peut pas être porté par un jeton (déclaré sur .maapp, son var(--c) s'y résout à vide),
-   et la feuille fabriquée n'écrit aucun dégradé (banc coque-ohne-verlauf ①). Ici --c est chez lui. Tout
-   le reste de la bulle (fond, liseré, rail de 4 px, ombre) est dans le générateur, aux mêmes valeurs. */
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-image:linear-gradient(118deg,color-mix(in srgb,var(--c,var(--mx-gold-tief)) 5%,transparent) 0%,transparent 58%)}
-[data-theme="dark"] .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-image:linear-gradient(118deg,color-mix(in srgb,var(--c,var(--mx-gold-tief)) 6%,transparent) 0%,transparent 58%)}

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T04:26:06.264Z",
+ "erzeugtAm": "2026-11-09T06:11:48.423Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3468,
+  "ancresDansLeCode": 3471,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -21940,29 +21940,34 @@
   ],
   "ma:chat": [
    {
+    "anker": "alle-leer",
+    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+    "zeile": 96
+   },
+   {
     "anker": "alle-mitarbeiter",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 68
+    "zeile": 76
    },
    {
     "anker": "alle-nachricht",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 73
+    "zeile": 86
    },
    {
     "anker": "alle-senden",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 87
+    "zeile": 104
    },
    {
     "anker": "alle-text",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 83
+    "zeile": 101
    },
    {
     "anker": "alle-zurueckziehen",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 78
+    "zeile": 92
    },
    {
     "anker": "chat.reaktion.chip",
@@ -22452,27 +22457,32 @@
    {
     "anker": "ma-team-b1.dispo",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 60
+    "zeile": 63
    },
    {
     "anker": "ma-team-b1.dispo-abteilung",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 91
+    "zeile": 98
    },
    {
     "anker": "ma-team-b1.dispo-aendern",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 82
+    "zeile": 88
    },
    {
     "anker": "ma-team-b1.dispo-ed",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 73
+    "zeile": 79
    },
    {
     "anker": "ma-team-b1.dispo-frist",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 90
+    "zeile": 97
+   },
+   {
+    "anker": "ma-team-b1.dispo-tag",
+    "datei": "src/modules/maTeamB1/DispoFaden.jsx",
+    "zeile": 74
    },
    {
     "anker": "ma-team-b1.dk",
@@ -25208,7 +25218,7 @@
    {
     "anker": "ma-plan-detail",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "ma-plan-erinnerungen",
@@ -25218,7 +25228,7 @@
    {
     "anker": "ma-plan-fahrgemeinschaft",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 492
+    "zeile": 493
    },
    {
     "anker": "ma-plan-fahrzeug",
@@ -25228,17 +25238,17 @@
    {
     "anker": "ma-plan-fg-absage",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 508
+    "zeile": 509
    },
    {
     "anker": "ma-plan-fg-komme",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 507
+    "zeile": 508
    },
    {
     "anker": "ma-plan-fg-problem",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 511
+    "zeile": 512
    },
    {
     "anker": "ma-plan-freie-tage",
@@ -25248,7 +25258,7 @@
    {
     "anker": "ma-plan-karte",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 391
+    "zeile": 392
    },
    {
     "anker": "ma-plan-karte-details",
@@ -25263,7 +25273,7 @@
    {
     "anker": "ma-plan-leer",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 344
+    "zeile": 345
    },
    {
     "anker": "ma-plan-leerwoche",
@@ -25283,12 +25293,12 @@
    {
     "anker": "ma-plan-sakra-chat",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 597
+    "zeile": 598
    },
    {
     "anker": "ma-plan-schicht",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 555
+    "zeile": 556
    },
    {
     "anker": "ma-plan-treffpunkt",
@@ -25298,12 +25308,17 @@
    {
     "anker": "ma-plan-verfuegbarkeit",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 317
+    "zeile": 318
    },
    {
     "anker": "ma-plan.push",
     "datei": "src/modules/ma/maPlanSchirm.jsx",
     "zeile": 105
+   },
+   {
+    "anker": "ma-plan.wecker",
+    "datei": "src/modules/maDesign2/plan/Plan.jsx",
+    "zeile": 287
    },
    {
     "anker": "ma-sakra-zeit",
@@ -42296,12 +42311,12 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 191,
+    "ancresDeLaVue": 193,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 68
+      "zeile": 76
      },
      {
       "anker": "chat.reaktion.chip",
@@ -42367,12 +42382,12 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 191,
+    "ancresDeLaVue": 193,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 68
+      "zeile": 76
      },
      {
       "anker": "chat.reaktion.chip",
@@ -42459,12 +42474,12 @@
      "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
      "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle"
     ],
-    "ancresDeLaVue": 140,
+    "ancresDeLaVue": 141,
     "candidates": [
      {
       "anker": "ma-plan-schicht",
       "datei": "src/modules/maDesign2/plan/Plan.jsx",
-      "zeile": 555
+      "zeile": 556
      },
      {
       "anker": "ma-schicht-adresse",

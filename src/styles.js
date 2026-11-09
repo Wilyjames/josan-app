@@ -2956,7 +2956,7 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kanal-b-von{font-weight:800;font-size:var(--fs-sm);color:${C.ink}}
 .kanal-b-ts{font-size:var(--fs-xxs);color:var(--tx-muted)}
 .kanal-compose{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;border-top:1px solid ${C.line};padding-top:10px}.kanal-compose>.kf-lt-akt{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.kanal-compose>.kf-lt-akt>.inp{flex:1 1 150px;min-width:0;border-radius:999px}   /* 09.11 Wilfrid : la saisie Sakra écrasée en colonne au téléphone (choix sur leur ligne, texte + Senden dessous) */
-.kanal-compose textarea{flex:1 1 180px;min-width:0;min-height:46px;border-radius:23px;padding:12px 16px;resize:none;line-height:1.35}.kanal-compose>.btn-mini{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:${C.ink};color:#fff;font-weight:800;box-shadow:0 8px 18px -10px ${C.ink}}.kanal-compose>.btn-mini:disabled{opacity:.4;box-shadow:none}
+.kanal-compose textarea{flex:1 1 180px;min-width:0;min-height:46px;border-radius:23px;padding:12px 16px;resize:none;line-height:1.35}.kanal-compose>.btn-mini{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:${C.ink};color:${C.card};font-weight:800;box-shadow:0 8px 18px -10px ${C.ink}}.kanal-compose>.btn-mini:disabled{opacity:.4;box-shadow:none}
 [data-theme=dark] .kanal-thread{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .kanal-b{background:#212a36;border-color:#2E3947}
 [data-theme=dark] .kanal-b.mine{background:#243247;border-color:#33465f}

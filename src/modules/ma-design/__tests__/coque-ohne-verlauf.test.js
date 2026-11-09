@@ -32,13 +32,12 @@ const GRAD = /(linear|radial|conic)-gradient/g;
 
 describe("coque · seuls les 2 dégradés de team.png", () => {
   it("① la coque n'écrit aucun dégradé HORS du bloc Plan, et Team n'en écrit aucun", () => {
-    // MA-13 : les 6 restants sont ceux du bloc « PLAN PREMIUM » posé le 09.11 au matin (générateur) ; ils
-    // préexistent à ce lot et sont à retirer par celui qui l'a posé. Ce que ce banc verrouille ici : leur
-    // nombre ne bouge pas, et AUCUN n'est sous un sélecteur de Team — Team lit ses jetons, et eux seuls.
+    // MA-13 · 09.11 (après la fusion du train) : les 6 dégradés du bloc « PLAN PREMIUM » du matin ont été
+    // retirés par celui qui les avait posés. La coque n'en écrit donc plus AUCUN — c'est ce que ce banc
+    // verrouille désormais, et c'est plus strict que les 6 d'hier : zéro, pas « six et pas sept ».
     const alle = [...nu.matchAll(/([^{};]*)\{[^}]*(?:linear|radial|conic)-gradient[^}]*\}/g)].map((m) => m[1].trim());
-    expect(alle.length).toBe(6);
-    expect(alle.every((sel) => sel.includes(".mx-q-plan")), alle.join(" | ")).toBe(true);
-    expect(alle.some((sel) => /mx-team|mx-chat|mx-bm|mx-trow|mx-cav/.test(sel)), alle.join(" | ")).toBe(false);
+    expect(alle, alle.join(" | ")).toEqual([]);
+    expect((nu.match(GRAD) || []).length).toBe(0);
   });
   it("② les jetons portent exactement ces 3 dégradés, chacun une fois", () => {
     expect((tok.match(GRAD) || []).length).toBe(3);
@@ -47,7 +46,8 @@ describe("coque · seuls les 2 dégradés de team.png", () => {
     // le disque d'avatar est un APLAT de la teinte du fil : un jeton déclaré sur .maapp ne peut pas porter
     // une couleur par élément (son var(--c) s'y résout à vide), et la référence de Wilfrid le montre uni.
     expect(tok).not.toContain("--mx-grad-team-scheibe");
-    expect(tok).toMatch(/--mx-grad-team-bulle:linear-gradient\(158deg,var\(--mx-nacht3\) 0%,[^;]*var\(--mx-nacht\) 100%\);/);
+    // §10 de KOMM-12, repris aux valeurs exactes (ordre de A) : 152°, premier arrêt relevé de violet.
+    expect(tok).toMatch(/--mx-grad-team-bulle:linear-gradient\(152deg,color-mix\(in srgb,var\(--mx-team-sakra\) 26%,var\(--mx-nacht3\)\) 0%,[^;]*var\(--mx-nacht\) 100%\);/);
     // Les voiles NE SONT PAS des dégradés, et ils ne couvrent plus la page (Wilfrid : « c'est quoi cette
     // merde ? » devant une liste et un fond devenus verts, puis sa capture de référence) :
     //  · la rangée ne porte AUCUN voile — la couleur d'un fil vit dans son filet de gauche et sa pastille ;
@@ -63,9 +63,10 @@ describe("coque · seuls les 2 dégradés de team.png", () => {
     expect(nu).toMatch(/\.maapp \.mx-team \.mx-hero\{background:var\(--mx-grad-team-held\);/);
     expect(nu).toMatch(/\.maapp \.mx-team \.mx-einr\{background:var\(--mx-grad-team-aktion\);/);
     expect((nu.match(/var\(--mx-grad-team-held\)/g) || []).length).toBe(1);
-    // « Einreichen », le bouton d'envoi d'un fil et la pilule active : trois lectures nommées, pas une de plus
-    expect((nu.match(/var\(--mx-grad-team-aktion\)/g) || []).length).toBe(3);
-    expect(nu).toMatch(/\.mx-team-sakra\) \.mx-sendb\{background:var\(--mx-grad-team-aktion\)/);
+    // « Einreichen » et la pilule active : DEUX lectures nommées, pas une de plus. Le bouton d'envoi d'un
+    // fil ne lit plus ce jeton : il porte la couleur de SON fil (Wilfrid : « multicolore j'ai dit »).
+    expect((nu.match(/var\(--mx-grad-team-aktion\)/g) || []).length).toBe(2);
+    expect(nu).toMatch(/\.mx-team-sakra\) \.mx-sendb\{background:var\(--c,var\(--mx-team-aktion-a\)\)/);
     expect(nu).toMatch(/\.mx-tseg button\[aria-pressed="true"\]\{background:var\(--mx-grad-team-aktion\)/);
     // la bulle du Mitarbeiter : UNE lecture, celle de .mx-bm.me
     expect((nu.match(/var\(--mx-grad-team-bulle\)/g) || []).length).toBe(1);

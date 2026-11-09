@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { getPushStatus, subscribeToPush } from "../../notifications/push.js";
+import { getPushStatus, subscribeToPush, pushProbeSenden } from "../../notifications/push.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
 import DtIcon from "./DtIcon.jsx";
 
@@ -26,7 +26,7 @@ export default function TeamPushHinweis({ toast = null, statusVorgabe = null }) 
     setBusy(true);
     try {
       const r = await subscribeToPush();
-      if (r && r.ok) { setStatus("aktiv"); if (toast) toast(tt("Benachrichtigungen aktiviert ✓")); return; }
+      if (r && r.ok) { setStatus("aktiv"); if (toast) toast(tt("Benachrichtigungen aktiviert ✓ — eine Testnachricht kommt gleich.")); pushProbeSenden({ titel: "Josan", text: tt("Benachrichtigungen sind aktiv ✓") }).catch(() => {}); return; }   // 09.11 : la preuve tout de suite
       if (r && r.grund === "verweigert") setStatus("verweigert");
       if (toast) toast(tt(r && r.grund === "verweigert"
         ? "Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."

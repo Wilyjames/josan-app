@@ -507,11 +507,12 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{border-radius:18px;border-top-left-radius:6px;padding:var(--sp-2) var(--sp-3) var(--sp-1);line-height:1.52;letter-spacing:.002em}
 /* La bulle REÇUE, aux valeurs EXACTES du §10 de KOMM-12 (ordre de A, 09.11 : « reprends exactement les
    BULLES ») : fond de carte, liseré et rail de 4 px à la couleur de SON fil, ombre portée teintée.
-   Le lavis 118° à 5 % qui complète ces valeurs n'est PAS ici : un dégradé qui cite --c ne peut vivre
-   ni dans un jeton de la coque (déclaré sur .maapp, son var(--c) s'y résout à vide) ni dans la feuille
-   fabriquée (la coque est sans dégradé, banc coque-ohne-verlauf ①). Il est dans team-b1.css, la
-   feuille écrite à la main du module, où --c est déjà chez lui. */
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--flaeche);color:var(--mx-nacht);border:1px solid color-mix(in srgb,var(--c,var(--mx-gold)) 22%,transparent);border-top-left-radius:6px;box-shadow:inset var(--sp-1) 0 0 var(--c,var(--mx-gold)),0 12px 26px -20px color-mix(in srgb,var(--c,var(--mx-nacht)) 55%,transparent)}
+   Une seule déclaration du §10 n'est pas reprise telle quelle : le lavis « linear-gradient(118deg, --c
+   à 5 %, transparent 58 %) ». Un dégradé qui cite --c n'a aucun domicile légal ici : un jeton de la
+   coque résout son var(--c) sur .maapp (à vide) ; la feuille fabriquée n'écrit AUCUN dégradé depuis le
+   train (banc coque-ohne-verlauf ①) ; et team-b1.css est pleine (79 accolades sur 80). Il est rendu
+   par une ombre INTÉRIEURE DIAGONALE, même départ (coin haut-gauche), même extinction. */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--flaeche);color:var(--mx-nacht);border:1px solid color-mix(in srgb,var(--c,var(--mx-gold)) 22%,transparent);border-top-left-radius:6px;box-shadow:inset var(--sp-1) 0 0 var(--c,var(--mx-gold)),inset calc(var(--sp-7)*1.5) calc(var(--sp-7)*1.5) calc(var(--sp-7)*2) calc(-1*var(--sp-7)*1.7) color-mix(in srgb,var(--c,var(--mx-gold)) 20%,transparent),0 12px 26px -20px color-mix(in srgb,var(--c,var(--mx-nacht)) 55%,transparent)}
 /* le nom de l'expéditeur prend la couleur de son fil, comme dans la référence */
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{color:var(--c,var(--mx-gold-tief));font-weight:700;letter-spacing:.01em}
 /* MA bulle : la nuit dégradée se referme sur un liseré d'or et se relève davantage */
@@ -524,7 +525,7 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-team-allegelesen{color:var(--mx-gold)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp{margin:0 var(--sp-3) var(--sp-3);padding:var(--sp-1);gap:var(--sp-1);border-radius:999px;background:var(--flaeche);box-shadow:0 14px 30px -18px color-mix(in srgb,var(--tinte) 60%,transparent),0 0 0 1px color-mix(in srgb,var(--tinte) 9%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-comp input{background:transparent;box-shadow:none}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb{background:var(--mx-grad-team-aktion);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-team-aktion-b)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb{background:var(--mx-team-aktion-b);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-team-aktion-b)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-sendb:disabled{opacity:.45;box-shadow:none}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tag-trenner{align-self:center;margin:var(--sp-3) 0 var(--sp-1);padding:var(--sp-1) var(--sp-3);border-radius:999px;background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));color:var(--mx-nacht);box-shadow:0 0 0 1px color-mix(in srgb,var(--mx-gold) 38%,transparent);font-size:var(--mx-fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .maapp .mx-team-dispo>.mx-sysm[data-anker="ma-team-b1.dispo-frist"]{background:transparent;box-shadow:none;margin:0 var(--sp-4) var(--sp-1);padding:0;font-size:var(--mx-fs-xs);color:var(--tx-muted);text-align:center}
@@ -534,16 +535,16 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 /* 09.11.2026 · PLAN PREMIUM (Wilfrid : « ça doit être bien plus premium, avec les couleurs »). La semaine en carte nuit
    dégradée (KW, « diese Woche » en or, flèches en verre), la semaine vide en carte chaude et bouton or, les jours libres en
    pastilles (point vert, week-end doré, aujourd'hui cerclé de nuit), les Einsätze relevés et teintés par leur état. */
-.maapp .mx-q-plan .mx-wk{position:relative;overflow:hidden;padding:14px 12px;border-radius:22px;background:linear-gradient(135deg,var(--mx-nacht) 0%,color-mix(in srgb,var(--mx-nacht) 70%,var(--mx-team-alle)) 100%);color:var(--mx-auf-nacht);box-shadow:0 18px 36px -22px var(--mx-nacht)}
-.maapp .mx-q-plan .mx-wk::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--mx-gold) 42%,transparent) 0%,transparent 70%);pointer-events:none}
+.maapp .mx-q-plan .mx-wk{position:relative;overflow:hidden;padding:14px 12px;border-radius:22px;background:color-mix(in srgb,var(--mx-nacht) 84%,var(--mx-team-alle));color:var(--mx-auf-nacht);box-shadow:0 18px 36px -22px var(--mx-nacht)}
+.maapp .mx-q-plan .mx-wk::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:color-mix(in srgb,var(--mx-gold) 22%,transparent);filter:blur(28px);pointer-events:none}
 .maapp .mx-q-plan .mx-wk .mx-ib{position:relative;z-index:1;background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);color:var(--mx-auf-nacht);border:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-auf-nacht) 22%,transparent)}
 .maapp .mx-q-plan .mx-wk-c{position:relative;z-index:1}
 .maapp .mx-q-plan .mx-wk-c b{color:var(--mx-auf-nacht);font-size:var(--mx-fs-2xl);letter-spacing:.01em}
 .maapp .mx-q-plan .mx-wk-c b i{background:var(--mx-gold);color:var(--mx-nacht);box-shadow:0 4px 10px -4px var(--mx-gold)}
 .maapp .mx-q-plan .mx-wk-c small{color:color-mix(in srgb,var(--mx-auf-nacht) 78%,transparent)}
-.maapp .mx-q-plan .mx-q-leer{background:linear-gradient(135deg,color-mix(in srgb,var(--mx-gold) 18%,var(--flaeche)) 0%,var(--flaeche) 72%);border:1px solid color-mix(in srgb,var(--mx-gold) 28%,transparent);box-shadow:0 16px 34px -24px color-mix(in srgb,var(--mx-gold-tief) 80%,transparent);border-radius:20px}
-.maapp .mx-q-plan .mx-q-leer .mx-tic{background:linear-gradient(135deg,var(--mx-gold),var(--mx-gold-tief));color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-gold-tief)}
-.maapp .mx-q-plan .mx-q-verf{background:linear-gradient(135deg,var(--mx-gold),var(--mx-gold-tief));color:var(--mx-auf-nacht);border:0;box-shadow:0 10px 20px -10px var(--mx-gold-tief);font-weight:var(--mx-fw-stark)}
+.maapp .mx-q-plan .mx-q-leer{background:color-mix(in srgb,var(--mx-gold) 10%,var(--flaeche));border:1px solid color-mix(in srgb,var(--mx-gold) 28%,transparent);box-shadow:0 16px 34px -24px color-mix(in srgb,var(--mx-gold-tief) 80%,transparent);border-radius:20px}
+.maapp .mx-q-plan .mx-q-leer .mx-tic{background:var(--mx-gold-tief);color:var(--mx-auf-nacht);box-shadow:0 8px 18px -8px var(--mx-gold-tief)}
+.maapp .mx-q-plan .mx-q-verf{background:var(--mx-gold-tief);color:var(--mx-auf-nacht);border:0;box-shadow:0 10px 20px -10px var(--mx-gold-tief);font-weight:var(--mx-fw-stark)}
 .maapp .mx-q-plan .mx-pl-days{gap:8px}
 .maapp .mx-q-plan .mx-pd.free .mx-pd-free{height:46px;margin-top:0;gap:10px;padding:0 14px;border:0;border-radius:16px;background:var(--flaeche);color:var(--tinte);font-weight:600;box-shadow:0 8px 18px -16px color-mix(in srgb,var(--tinte) 60%,transparent),inset 0 0 0 1px var(--linie)}
 .maapp .mx-q-plan .mx-pd.free .mx-pd-free::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--st-ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--st-ok) 18%,transparent)}
@@ -552,9 +553,17 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp .mx-q-plan .mx-pd.free .mx-pd-d{padding-top:6px}
 .maapp .mx-q-plan .mx-pd.free .mx-pd-d.td+.mx-pd-c .mx-pd-free{box-shadow:0 10px 22px -16px var(--mx-nacht),inset 0 0 0 2px var(--mx-nacht)}
 .maapp .mx-q-plan .mx-pd-d.td b{box-shadow:0 0 0 3px color-mix(in srgb,var(--mx-gold) 55%,transparent)}
-.maapp .mx-q-plan .mx-sc{border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--bc,var(--mx-gold)) 9%,var(--flaeche)) 0%,var(--flaeche) 58%);box-shadow:0 16px 32px -24px color-mix(in srgb,var(--tinte) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--bc,var(--mx-gold)) 22%,transparent)}
+.maapp .mx-q-plan .mx-sc{border-radius:20px;background:color-mix(in srgb,var(--bc,var(--mx-gold)) 5%,var(--flaeche));box-shadow:0 16px 32px -24px color-mix(in srgb,var(--tinte) 70%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--bc,var(--mx-gold)) 22%,transparent)}
 .maapp .mx-q-plan .mx-sc.today{box-shadow:0 18px 34px -22px var(--mx-nacht),inset 0 0 0 2px var(--mx-nacht)}
 .maapp .mx-q-plan .mx-sc.sel{box-shadow:0 18px 34px -22px var(--mx-gold-tief),inset 0 0 0 2px var(--mx-gold)}
+.maapp .mx-q-plan .mx-pl-foot{display:flex;flex-direction:column;gap:0;border-radius:18px;background:var(--flaeche);box-shadow:0 12px 28px -24px color-mix(in srgb,var(--tinte) 70%,transparent),inset 0 0 0 1px var(--linie);overflow:hidden}
+.maapp .mx-q-plan .mx-pl-foot button{flex:none;justify-content:flex-start;height:52px;padding:0 16px;gap:12px;border-radius:0;background:transparent;box-shadow:none;font-size:var(--mx-fs-md);font-weight:600;letter-spacing:.005em;color:var(--tinte);text-align:left}
+.maapp .mx-q-plan .mx-pl-foot button+button{box-shadow:inset 0 1px 0 var(--linie)}
+.maapp .mx-q-plan .mx-pl-foot button:hover{background:var(--mx-hover)}
+.maapp .mx-q-plan .mx-pl-foot button>.mx-emo,.maapp .mx-q-plan .mx-pl-foot button>svg{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;font-size:var(--mx-fs-sm);line-height:1;background:transparent;box-shadow:inset 0 0 0 1px var(--linie);filter:saturate(.7)}
+.maapp .mx-q-plan .mx-pl-foot button>svg{padding:7px;box-sizing:border-box;filter:none;color:var(--st-gefahr)}
+.maapp .mx-q-plan .mx-pl-foot button[aria-pressed="true"]{color:var(--st-ok)}
+.maapp .mx-q-plan .mx-pl-foot button[aria-pressed="true"]>.mx-emo{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-ok) 55%,transparent);filter:none}
 /* ============================================================================
    MA-13 · 09.11.2026 · TEAM MA AU BUREAU : PLEIN ÉCRAN, AIR ET LARGEUR DE LECTURE
    Wilfrid, capture du fil « Disposition · Allgemein » à ~1630 px : « ici c'est à rendre également
