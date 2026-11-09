@@ -41,6 +41,8 @@ import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
 // FIX-TEAM · inventaire n°5 : « Anträge & Belege » ouvre la FEUILLE palette (C2Menu), plus la grille emoji legacy de l'onglet antr
 import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
 import { blattZiel } from "./antraegeBlatt.js";
+import { schichtZumOeffnen } from "./schichtOeffnen.js";
+import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx";
 
 function Zurueck({ onZurueck, tt }) {
   return <button type="button" className="btn-ghost" data-anker="ma-team-b1.zurueck" onClick={onZurueck}>‹ {tt("Zurück")}</button>;
@@ -93,11 +95,12 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     if (z.art === "abt") { setAktiv({ art: "abteilung", konvId: z.konvId, abteilung: { id: z.schluessel, label: z.titel }, archiviert: !!z.archiviert }); return setAnsicht("fil"); }
     if (z.art === "bau") {
       // R7 : le fil d'une Baustelle s'ouvre par schichtKonvId (en mode tables, l'id logique ne désigne aucune conversation)
-      const b = (zeilen.find((x) => x.konvId === z.konvId) || {});
+      // FIX-TEAM 09.11 : l'id du fil vient de z.konvId (la ligne porte id « bau:… ») ; le titre de la ligne pour le héros
+      const o = schichtZumOeffnen(z, zeilen);
       let konvId;
-      try { konvId = await chatRepository.schichtKonvId({ id: z.konvId, ...b }); } catch (e) { setFehler((e && e.message) || "schichtKonvId"); return; }
+      try { konvId = o && await chatRepository.schichtKonvId(o.schicht); } catch (e) { setFehler((e && e.message) || "schichtKonvId"); return; }
       if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
-      setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: z.titel }, archiviert: !!b.archiviert });
+      setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: o.titel }, archiviert: o.archiviert });
       setAnsicht("fil");
     }
   }, [zeilen, tt, nurLesen]);
@@ -106,9 +109,10 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
   // FIX-TEAM n°5 : le geste de l'en-tête ouvre la feuille palette ; « Meine Anträge » (Gesendet) garde l'onglet antr.
   const meineAntraege = useCallback(() => einreichen && einreichen({ tab: "antr" }), [einreichen]);
   const antraege = useCallback(() => { if (!nurLesen) setBlatt(true); }, [nurLesen]);
-  // DÉCIDÉ : « Neue Nachricht » ouvre le fil MA ↔ Disposition (sendDispo de prod) parce que App.jsx ignore { seg } (geste mort)
-  // et que la feuille « destinataire » de la maquette n'existe pas encore — le plus réversible, sans écriture.
-  const neu = useCallback(() => { if (nurLesen) return; setDispoThema("allgemein"); setAktiv(null); setAnsicht("dispo"); }, [nurLesen]);
+  // FIX-TEAM 09.11 (Wilfrid, prod : « c'est ça ici pour écrire un nouveau message ? ») : « Neue Nachricht » ouvre la feuille
+  // des destinataires de la maquette (Baustellen, Disposition, Abteilungen, Gruppen) ; un choix ouvre le fil par `oeffne`.
+  const [neuBlatt, setNeuBlatt] = useState(false);
+  const neu = useCallback(() => { if (!nurLesen) setNeuBlatt(true); }, [nurLesen]);
   const tab = useCallback((v) => {
     if (v === "bell") return onMitteilungen ? onMitteilungen() : setAnsicht("bell");   // M27 : sans cloche de l'app (démo, palette), le segment montre SES lignes
     if (v === "archive") return setAnsicht("archiv");   // M28 : « Archiviert » mène aux chats archivés
@@ -136,6 +140,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
     zurAbteilung(z);
   }, [nurLesen, einreichen, zurAbteilung]);
   const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} /> : null;
+  const neuEl = neuBlatt && !nurLesen ? <NeuNachrichtBlatt zeilen={zeilen} onClose={() => setNeuBlatt(false)} onWahl={(z) => { setNeuBlatt(false); oeffne(z); }} /> : null;
   const fil = ansicht === "fil" && aktiv && !voll ? <TeamFil key={aktiv.konvId} aktiv={aktiv} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
     onZurueck={zurueck} onVoll={() => setVoll(true)} /> : ansicht === "fil" && aktiv ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
     onZurueck={zurueck} onDirekt={() => {}} onEinreichen={(e) => {
@@ -170,7 +175,7 @@ function TeamMaB1Innen({ data, name, me, msgs = [], setMsgs = null, toast = null
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu}
       onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} />
-    {blattEl}
+    {blattEl}{neuEl}
   </>);
 }
 

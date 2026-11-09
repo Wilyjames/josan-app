@@ -2386,9 +2386,9 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-11-08T23:04:24.367Z",
+ "erzeugtAm": "2026-11-09T00:13:24.513Z",
  "gesten": 7873,
- "releve": 3908,
+ "releve": 3909,
  "noms": 53,
  "citations": 529,
  "parProposition": {
@@ -26207,6 +26207,7 @@
       "src/modules/chat/components/MaGesendet.jsx",
       "src/modules/anforderungen/components/MaFuerDich.jsx",
       "src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
+      "src/modules/maTeamB1/NeuNachrichtBlatt.jsx",
       "src/modules/maTeamB1/TeamFil.jsx",
       "src/modules/maTeamB1/DispoFaden.jsx",
       "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
@@ -26789,6 +26790,7 @@
       "ma-team-b1.fuer-dich@src/modules/maTeamB1/TeamFuerDich.jsx:37",
       "ma-team-b1.mitteilung@src/modules/maTeamB1/TeamChats.jsx:64",
       "ma-team-b1.nachricht.@src/modules/maTeamB1/TeamFil.jsx:94[ausdruck]",
+      "ma-team-b1.neu-blatt@src/modules/maTeamB1/NeuNachrichtBlatt.jsx:14",
       "ma-team-b1.tausch@src/modules/maTeamB1/TeamFuerDich.jsx:67",
       "ma-team-b1.ts1@src/modules/maTeamB1/TeamFuerDich.jsx:56",
       "ma-team-b1.unterweisung-bestaetigt@src/modules/maTeamB1/TeamChats.jsx:36",

@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-11-08T23:04:24.381Z",
+ "erzeugtAm": "2026-11-09T00:13:24.527Z",
  "lots": [
   "kontrolle"
  ],
  "gesten": 7873,
- "releve": 3908,
+ "releve": 3909,
  "noms": 53,
  "citations": 529,
  "dossier": [
@@ -22933,6 +22933,7 @@
       "src/modules/chat/components/MaGesendet.jsx",
       "src/modules/anforderungen/components/MaFuerDich.jsx",
       "src/modules/ma-einreichen/MaC2EinreichenBlatt.jsx",
+      "src/modules/maTeamB1/NeuNachrichtBlatt.jsx",
       "src/modules/maTeamB1/TeamFil.jsx",
       "src/modules/maTeamB1/DispoFaden.jsx",
       "src/modules/maTeamB2/MaTeamUnterSchirm.jsx",
@@ -23515,6 +23516,7 @@
       "ma-team-b1.fuer-dich@src/modules/maTeamB1/TeamFuerDich.jsx:37",
       "ma-team-b1.mitteilung@src/modules/maTeamB1/TeamChats.jsx:64",
       "ma-team-b1.nachricht.@src/modules/maTeamB1/TeamFil.jsx:94[ausdruck]",
+      "ma-team-b1.neu-blatt@src/modules/maTeamB1/NeuNachrichtBlatt.jsx:14",
       "ma-team-b1.tausch@src/modules/maTeamB1/TeamFuerDich.jsx:67",
       "ma-team-b1.ts1@src/modules/maTeamB1/TeamFuerDich.jsx:56",
       "ma-team-b1.unterweisung-bestaetigt@src/modules/maTeamB1/TeamChats.jsx:36",

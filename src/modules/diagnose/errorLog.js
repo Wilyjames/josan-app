@@ -154,6 +154,34 @@ function anServer(eintrag) {
   } catch { /* la remontée ne doit jamais casser l'app */ }
 }
 
+// ------------------------------------------------------------
+//  APRÈS-A · 09.11.2026 — LES PLANTAGES RATTRAPÉS NE SE TAISENT PLUS.
+//  Les barrières d'erreur React (Grenze de faul(), Rueckfall de maB3) attrapaient
+//  un plantage de rendu, montraient leur repli… et ne disaient rien : en
+//  production React ne relance pas une erreur rattrapée jusqu'à window « error »,
+//  donc rien n'arrivait à pushFehler ni au journal (client_fehler). Une panne
+//  d'affichage de tout un écran ne laissait AUCUNE trace au serveur.
+//  `grenzeMelden` la fait passer par pushFehler (donc par anServer : nettoyage,
+//  plafond de 10 par session et d'une empreinte par 10 min, rien en démo), avec :
+//    · catégorie « render », source = le NOM FIXE de la barrière (jamais un nom
+//      de composant, de personne ou d'écran construit à partir des données) ;
+//    · le message réduit : type de l'erreur + message sans AUCUN texte entre
+//      guillemets (là où vivent les valeurs) — puis fehlerBereinigen au départ ;
+//    · JAMAIS la pile, ni componentStack.
+// ------------------------------------------------------------
+export function grenzeNachricht(fehler) {
+  const name = fehler && typeof fehler === "object" && typeof fehler.name === "string" ? fehler.name.slice(0, 40) : "Error";
+  const roh = fehler && typeof fehler === "object" && "message" in fehler ? String(fehler.message) : String(fehler == null ? "" : fehler);
+  // Chaque paire de guillemets, symétrique ou non (" ' ` « » ‘ ’ “ ” „ “), perd son contenu.
+  const PAARE = [/"[^"]{0,400}"/g, /'[^']{0,400}'/g, /`[^`]{0,400}`/g, /«[^»]{0,400}»/g, /‹[^›]{0,400}›/g, /\u2018[^\u2019]{0,400}\u2019/g, /\u201C[^\u201D]{0,400}\u201D/g, /\u201E[^\u201C\u201D]{0,400}[\u201C\u201D]/g, /\u201A[^\u2018\u2019]{0,400}[\u2018\u2019]/g];
+  const ohneWerte = PAARE.reduce((t, re) => t.replace(re, "\u2026"), roh).replace(/\s+/g, " ").trim().slice(0, 160);
+  return `${name}: ${ohneWerte}`;
+}
+export function grenzeMelden(fehler, wo) {
+  try { return pushFehler({ kategorie: "render", message: grenzeNachricht(fehler), quelle: String(wo || "Grenze").slice(0, 40) }); }
+  catch { return null; /* la remontée ne doit jamais casser le repli */ }
+}
+
 /** Pour les bancs : la file des envois en cours. */
 export function serverVersandFertig() { return _versand; }
 /** Pour les bancs : une session neuve. */
