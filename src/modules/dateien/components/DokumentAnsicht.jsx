@@ -1148,7 +1148,7 @@ export default function DokumentAnsicht({
             title={rueckwegGrund ? tt(rueckwegGrund)
               : tt("Das unterschriebene PDF geht an die Personen zurück, die die Leistungsnachweise führen.")}>
             ↩ {tt("An den LN-Manager zurück")}</button>}
-        {darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&
+        {darfSchreiben && !eingefroren && !uebergangPruefen(d.zustand, Z_GESENDET) && /* 09.11 Audit K4 G18 : seulement ce que le modèle permet (jamais depuis « abgelehnt » / « zurück ») */
           <button className="btn-ghost" disabled={laeuft || !!sperre} data-anker="dokument.versenden" data-testid="dka-senden"
             title={sperre ? sperreText : tt("Für ein Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier)")}
             onClick={() => zustandSetzen(Z_GESENDET, tt("Dokument versenden"))}>
@@ -1161,14 +1161,14 @@ export default function DokumentAnsicht({
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.abgelehnt" data-testid="dka-abgelehnt"
             onClick={() => zustandSetzen(Z_ABGELEHNT, tt("Dokument wurde abgelehnt"))}>
             ✕ {tt("Ablehnung erfassen")}</button>}
-        {darfSchreiben && eingefroren &&
+        {darfSchreiben && (eingefroren || d.zustand === Z_ABGELEHNT) && /* G18 : corriger un document refusé = une version neuve, reliée */
           <button className="btn-ghost" disabled={laeuft} data-anker="dokument.neue-version" data-testid="dka-neue-version"
             onClick={neueVersion}>＋ {tt("Neue Version anlegen")}</button>}
       </div>
 
-      {eingefroren &&
-        <div className="dka-hinweis">
-          {tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.")}
+      {(eingefroren || d.zustand === Z_ABGELEHNT) &&
+        <div className="dka-hinweis" data-testid="dka-hinweis-version">
+          {eingefroren ? tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.") : tt("Dieses Dokument wurde abgelehnt. Die Korrektur entsteht als neue, verkettete Version; diese Fassung bleibt unverändert.")}
         </div>}
 
       {/* ============================================================

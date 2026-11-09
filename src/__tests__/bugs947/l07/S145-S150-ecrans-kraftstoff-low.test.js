@@ -363,7 +363,11 @@ describe("S149-3 — « non lu » existe enfin", () => {
   it("et `offenStandard` ne rouvre plus un fil deja lu", () => {
     expect(SRC, "il ouvrait des que l autre camp avait ecrit UNE fois")
       .not.toMatch(/useState\(offenStandard\);/);
-    expect(SRC).toMatch(/useState\(\(\) => !!offenStandard && vomAnderen > 0\);/);
+    // 09.11 (82a8d2ee13, APRÈS-A parité 1) : seule la feuille Tank du MA, qui AFFICHE le fil, l'ouvre d'office
+    // (`aufgeklappt`, et l'ouvrir avance la marque de lecture) ; ailleurs la règle reste : non lu de l'autre camp.
+    expect(SRC).toMatch(/useState\(\(\) => aufgeklappt \|\| \(!!offenStandard && vomAnderen > 0\)\);/);
+    expect(SRC).toMatch(/if \(aufgeklappt && offen && letzter\) gelesenSchreiben\(von, transaktionId, letzter\);/);
+    expect(SRC).toMatch(/aufgeklappt = false,/);
   });
 });
 

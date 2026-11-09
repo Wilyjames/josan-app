@@ -1,6 +1,6 @@
 // ============================================================
 //  AUDIT-SERVEUR 09.11.2026 · VITESSE — banc de la migration
-//  20261109070000_perf_glocke_meldungen_index (écrite, NON posée).
+//  20261109070200_perf_glocke_meldungen_index (écrite, NON posée).
 //
 //  Ce que le banc prouve (forme du plan, pas un temps de prod — voir
 //  ../sim5-korrektur-perf/_explain.js) :
@@ -16,7 +16,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { chargerBase, explainAnalyze, noeuds, spielen } from "../sim5-korrektur-perf/_explain.js";
 
-const MIGRATION = "20261109070000_perf_glocke_meldungen_index.sql";
+const MIGRATION = "20261109070200_perf_glocke_meldungen_index.sql";
 const DAVOR = "20261108270900_w532_uk_berlin_tag_ohne_timestamp_date.sql";
 
 // La requête du corps de glocke_meldungen (src : la fonction, p_typen null).
@@ -61,7 +61,7 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("20261109070000 · index de lecture de la cloche", () => {
+describe("20261109070200 · index de lecture de la cloche", () => {
   it("① avant : la requête trie avant son Unique", () => {
     expect(sortiert(planVorher)).toBe(true);
     expect(nutztIndex(planVorher)).toBe(false);

@@ -21,12 +21,15 @@
   },
   "ausstehend": {
     "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
+    "20261109070100": [
+      "koerper:mitarbeiter_planbar_setzen(p_ma uuid)"
+    ],
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
-    "20261109070000": [
+    "20261109070200": [
       "index:notifications_glocke_lesen_idx"
     ]
   }

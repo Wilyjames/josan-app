@@ -197,8 +197,8 @@ describe("dokument-ansicht-r15 · le document figé n'a pas de bouton d'envoi", 
 
   it("les deux boutons s'excluent sur `eingefroren`", () => {
     const src = quelle("src/modules/dateien/components/DokumentAnsicht.jsx");
-    expect(src).toContain("{darfSchreiben && !eingefroren && d.zustand !== Z_GESENDET &&");
-    expect(src).toContain("{darfSchreiben && eingefroren &&");
+    expect(src).toContain("{darfSchreiben && !eingefroren && !uebergangPruefen(d.zustand, Z_GESENDET) &&");   // 09.11 G18 : figé exclu, et seulement si le modèle permet l'envoi
+    expect(src).toContain("{darfSchreiben && (eingefroren || d.zustand === Z_ABGELEHNT) &&");   // G18 : figé, ou refusé (correction = version neuve)
     expect(src).toContain('data-anker="dokument.versenden"');
     expect(src).toContain('data-anker="dokument.neue-version"');
   });
