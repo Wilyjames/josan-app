@@ -8,18 +8,12 @@ const t = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
 const teile = readFileSync("src/modules/dispoteam/komm/kommTeile.jsx", "utf8");
 
 describe("KOMM-11 · parité KommTeam", () => {
-  it("Sprachnachricht : enregistrer (AudioAufnahme) et écouter (AudioBlase), mêmes dépôts que l'ancien", () => {
-    expect(t).toContain('import("../audio/AudioAufnahme.jsx")');
-    expect(t).toContain('<AudioBlase audio={m.roh.audio} tt={tt} />');
-    expect(t).toMatch(/audioSpeichern\(aufnahme\.blob, aufnahme\)/);
-    expect(t).toMatch(/dispoGruppeRepository\.senden\(meinIch, neueId\(\), \{ text: a\.text, art: a\.art, audio: a\.audio/);
-    expect(t).toMatch(/dispoNachrichtenRepository\.senden\(\{ id: neueId\(\)[^}]*\}, vonName: ich\.name, an: \[\{ email: kollege\.email, id: kollege\.id \}\], text: a\.text, art: a\.art, audio: a\.audio/);
-  });
-  it("pièce jointe reçue : un bouton qui ouvre DateiVorschau (getFile)", () => {
-    expect(teile).toMatch(/<button type="button" className="doc" onClick=\{auf\}/);
-    expect(teile).toContain("await getFile(datei.id)");
-    expect(teile).toContain("<DateiVorschau file={offen}");
-    expect(t).toContain("{ id: m.dateiId, name: m.dateiName");
+  it("Sprachnachricht et pièce jointe : les composants d'APRÈS-A (KommAudio, KommAnhang) sont montés dans KommTeam", () => {
+    expect(t).toContain("{!hat && onAudio ? <KommAudioAufnahme onAufnahme={onAudio} /> : ");
+    expect(t).toContain("<KommAnhang dateiId={m.roh && m.roh.dateiId}");
+    expect(t).toContain("<KommAudioBlase audio={m.roh.audio} />");
+    expect(t).toContain("const onAudio = nurLesen ? null : kommAudioSender({");
+    expect(teile).not.toContain("export function DokAnhang");
   });
   it("Lesebestätigung : le drapeau part au serveur des groupes, seulement si le groupe le permet", () => {
     expect(t).toContain("gruppenServer.senden(gId, neueGruppenNachrichtId(), t, !!best && darfBestaetigungVerlangen(");

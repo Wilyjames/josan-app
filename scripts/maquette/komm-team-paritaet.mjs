@@ -1,7 +1,8 @@
 // 09.11.2026 · KOMM-11 — AUDIT DE PARITÉ d'A (ancienne prod 407c22c317 vs train) : ce que l'ancien DispoTeamPanel / DispoGruppe /
 // TeamGruppen savaient faire, KommTeam le refait, sur le même chemin serveur. Le banc (app locale, ?dev=dispo&welt=komm), 1440 et 390 :
-//  ① Sprachnachricht : champ vide → l'enregistreur (AudioAufnahme) remplace le micro grisé, dans « Ganzes Team » et dans un fil 1:1 ;
+//  ① Sprachnachricht : champ vide → l'enregistreur remplace le micro grisé, dans « Ganzes Team » et dans un fil 1:1 ;
 //  ② pièce jointe : un fichier envoyé dans un fil 1:1 arrive comme une carte .doc qui est un BOUTON et ouvre l'aperçu (DateiVorschau) ;
+//     (①② : composants d'APRÈS-A, KommAudio / KommAnhang — leur banc komm-audio-anhang les juge ; ce banc vérifie le montage dans Team.)
 //  ③ répondre en citant : menu du message → « Antworten » → bande « Antwort an … » au-dessus du champ ; envoyé, la bulle porte la citation ;
 //  ④ retirer avec motif : menu de MON message (1:1) → « Zurücknehmen » → motif → le message est retiré ;
 //  ⑤ Lesebestätigung : dans le groupe d'Unterweisung que je gère, « Mit Lesebestätigung » est offert (absent ailleurs) ;
@@ -15,7 +16,7 @@ const require = createRequire(import.meta.url); const { chromium } = require("pl
 const BASIS = process.argv[2] || "http://127.0.0.1:5198";
 if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASIS)) { console.error("dev local seulement"); process.exit(2); }
 const MUTANT = process.env.MUTANT || "";
-const MUT = { mic: '[data-anker="team.audio.aufnehmen"]{display:none!important}', anhang: "#komm-maquette button.doc{pointer-events:none!important}", zitat: "#komm-maquette #replyBar{display:none!important}", verweis: "#komm-maquette :is(button.refcard,.km-verweis-link){pointer-events:none!important}" };
+const MUT = { mic: '[data-anker="team.audio"]{display:none!important}', anhang: "#komm-maquette button.doc{pointer-events:none!important}", zitat: "#komm-maquette #replyBar{display:none!important}", verweis: "#komm-maquette :is(button.refcard,.km-verweis-link){pointer-events:none!important}" };
 const DATEI = "/tmp/komm-paritaet-anhang.txt"; writeFileSync(DATEI, "Stundenzettel KW 46\n");
 const rot = [];
 const b = await chromium.launch();
@@ -34,7 +35,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   const zurListe = async () => { if (T) { await p.evaluate(() => { const z = document.querySelector('#komm-maquette .chead [aria-label="Zurück"], #komm-maquette .chead .ib.back'); if (z) z.click(); }); await p.waitForTimeout(600); } };
   // ① Ganzes Team
   await zeile("Ganzes Team");
-  if (!(await sicht(p, '[data-anker="team.audio.aufnehmen"] button'))) rot.push({ g, was: "Sprachnachricht", art: "Ganzes-Team-sans-enregistreur" });
+  if (!(await sicht(p, '[data-anker="team.audio"] button'))) rot.push({ g, was: "Sprachnachricht", art: "Ganzes-Team-sans-enregistreur" });
   // ③ Antworten (Ganzes Team)
   await p.evaluate(() => { const c = [...document.querySelectorAll("#komm-maquette .m .chev")].pop(); if (c) c.click(); }); await p.waitForTimeout(500);
   const hatAntw = await p.evaluate(() => { const a = document.querySelector('[data-anker="team.antworten"]'); if (a) a.click(); return !!a; }); await p.waitForTimeout(400);
@@ -48,7 +49,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   // ① ② ④ un fil 1:1 (premier collègue)
   await zurListe();
   await p.evaluate(() => { const r = [...document.querySelectorAll("#komm-maquette #clist .row")].find((x) => /^MA-\d/.test((x.querySelector(".nm") || {}).textContent || "")); if (r) r.click(); }); await p.waitForTimeout(1200);
-  if (!(await sicht(p, '[data-anker="team.audio.aufnehmen"] button'))) rot.push({ g, was: "Sprachnachricht", art: "1:1-sans-enregistreur" });
+  if (!(await sicht(p, '[data-anker="team.audio"] button'))) rot.push({ g, was: "Sprachnachricht", art: "1:1-sans-enregistreur" });
   await p.setInputFiles("#komm-maquette #file", DATEI); await p.waitForTimeout(300);
   await p.locator("#komm-maquette #text").fill("Anbei der Zettel"); await p.locator("#komm-maquette #text").press("Enter"); await p.waitForTimeout(2000);
   const doc = p.locator("#komm-maquette button.doc").last();

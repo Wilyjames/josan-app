@@ -1,5 +1,5 @@
 // 08.11.2026 · KOMM-DESIGN-3 — les petites pièces de la maquette partagées par KommTeam et ses rubriques.
-import { createElement, useEffect, useState } from "react"; import { createPortal } from "react-dom"; import { tt } from "../../../i18n.js"; import DateiVorschau from "../../../components/DateiVorschau.jsx"; import { getFile } from "../../../lib/files.js"; import { verweisAufloesen, verweisOeffnen } from "../logic.js";
+import { createElement, useEffect, useState } from "react"; import { createPortal } from "react-dom"; import { tt } from "../../../i18n.js"; import { verweisAufloesen, verweisOeffnen } from "../logic.js";
 import { IC, RIC } from "./kommIcons.js";
 
 /** `ic(n, c)` de la maquette. */
@@ -29,14 +29,6 @@ export function FadenKopfAv({ ik, wurzel }) {
     const mo = new MutationObserver(finde); mo.observe(w, { childList: true, subtree: true }); return () => mo.disconnect();
   }, [wurzel]);
   return ziel ? createPortal(<AbtAv ik={ik} cls="sm km-abt-kopf" />, ziel) : null;
-}
-/** Audit de parité (A 09.11) : une pièce jointe REÇUE s'ouvre (l'ancien ChatAnhang + DateiVorschau) — la carte .doc devient un bouton. */
-export function DokAnhang({ datei }) {
-  const [offen, setOffen] = useState(null); const [fehlt, setFehlt] = useState(false);
-  const auf = async () => { if (!datei.id) { setFehlt(true); return; } try { const f = await getFile(datei.id); if (f && f.data) setOffen({ ...f, name: f.name || datei.name }); else setFehlt(true); } catch { setFehlt(true); } };
-  return <><button type="button" className="doc" onClick={auf} data-anker="team.anhang.oeffnen" aria-label={tt("Anhang öffnen") + ": " + datei.name} title={fehlt ? tt("Datei nicht gefunden") : tt("Anhang öffnen")}>
-    <span className="fi">{datei.ext}</span><span><b>{datei.name}</b><small>{fehlt ? tt("Datei nicht gefunden") : datei.ext}</small></span><span className="dl"><Ic n="dl" /></span></button>
-    {offen && <DateiVorschau file={offen} name={offen.name} onClose={() => setOffen(null)} />}</>;   // DateiVorschau pose lui-même son voile sur document.body (n°301)
 }
 /** Audit de parité (A 09.11) : « Zurücknehmen » d'un message à moi, AVEC un motif (dispoNachrichtenRepository.zuruecknehmen, comme
  *  l'ancien DispoTeamPanel : sans motif, le serveur refuse). Dans le menu du message. */
