@@ -8626,9 +8626,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2054)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2057)",
    "tor": "notificationsRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/notifications/repository.js:2054",
+   "torOrt": "src/modules/notifications/repository.js:2057",
    "eingabe": {
     "maId": "m15",
     "akteur": "Petra Sommer",
@@ -9521,9 +9521,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2054)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.mitarbeiterEntfernt (src/modules/notifications/repository.js:2057)",
    "tor": "notificationsRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/notifications/repository.js:2054",
+   "torOrt": "src/modules/notifications/repository.js:2057",
    "eingabe": {
     "maId": "m15",
     "akteur": "Petra Sommer",
@@ -9550,7 +9550,7 @@
      "porte": "notificationsRepository.mitarbeiterEntfernt",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",

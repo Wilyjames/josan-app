@@ -6522,9 +6522,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:203)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:209)",
    "tor": "abwesenheitTor.zurueckziehen",
-   "torOrt": "src/modules/abwesenheit/repository.js:203",
+   "torOrt": "src/modules/abwesenheit/repository.js:209",
    "eingabe": {
     "maId": "m15",
     "typ": "urlaub",
@@ -6545,7 +6545,7 @@
      "porte": "abwesenheitTor.zurueckziehen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:286",
+     "zeile": "src/modules/abwesenheit/repository.js:292",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.",

@@ -1,13 +1,13 @@
 {
-  "erzeugt": "2026-11-09T13:00:21.205Z",
+  "erzeugt": "2026-11-09T16:11:36.388Z",
   "regle": "Un écran P5 n'a pas d'adresse : le joueur arrive par sa vue hôte et ouvre son volet par ses ancres. L'ordre est celui du Drehbuch (uhr, puis nach) ; un passage réunit les lectures d'un même compte sur un même écran, et un geste qui écrit ferme tous les passages ouverts : ce qui se lit après lui est une relecture.",
   "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/, lu par scripts/v10/lauf4/ecran/leseplan.mjs",
   "anzahl": {
     "tage": 22,
-    "passagen": 1393,
-    "lesungen": 1587,
-    "mit_wirtschirm": 462,
-    "ueberall": 931,
+    "passagen": 1392,
+    "lesungen": 1589,
+    "mit_wirtschirm": 459,
+    "ueberall": 933,
     "ohne_tuer": 0,
     "ohne_konto": 0,
     "ohne_tuer_entschuldigt": 0,
@@ -14135,18 +14135,18 @@
         },
         {
           "nr": 65,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
+          "konto": "p-rolle-master",
+          "profil": "master",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
+          "nach": "2026-11-28|master|passage|alleProfilRepository.lesen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
+              "geste": "2026-11-28|master|passage|alleProfilRepository.lesen#kontrolle",
               "uhr": "2026-11-28T18:03",
               "p5": "cloche",
               "anker": "glocke",
@@ -14162,6 +14162,60 @@
         },
         {
           "nr": 66,
+          "konto": "p-rolle-master",
+          "profil": "master",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|master|passage|alleProfilRepository.setzen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|master|passage|alleProfilRepository.setzen#kontrolle",
+              "uhr": "2026-11-28T18:03",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 67,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|einsatzleiter|passage|chatRepository.bloeckeVerschieben#kontrolle",
+              "uhr": "2026-11-28T18:04",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 68,
           "konto": "p-rolle-chefin",
           "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
@@ -14174,61 +14228,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
-              "uhr": "2026-11-28T18:04",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "chat_nachricht",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 67,
-          "konto": "p-rolle-master",
-          "profil": "master",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
-              "uhr": "2026-11-28T18:04",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "chat_nachricht",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 68,
-          "konto": "p-rolle-material",
-          "profil": "material",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
-              "uhr": "2026-11-28T18:04",
+              "uhr": "2026-11-28T18:06",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "chat_nachricht",
@@ -14243,8 +14243,8 @@
         },
         {
           "nr": 69,
-          "konto": "p-rolle-teamleiter",
-          "profil": "teamleiter",
+          "konto": "p-rolle-master",
+          "profil": "master",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -14255,7 +14255,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
-              "uhr": "2026-11-28T18:04",
+              "uhr": "2026-11-28T18:06",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "chat_nachricht",
@@ -14270,8 +14270,8 @@
         },
         {
           "nr": 70,
-          "konto": "m01-jonas-weber",
-          "profil": "mitarbeiter",
+          "konto": "p-rolle-material",
+          "profil": "material",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -14282,7 +14282,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
-              "uhr": "2026-11-28T18:04",
+              "uhr": "2026-11-28T18:06",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "chat_nachricht",
@@ -14297,6 +14297,60 @@
         },
         {
           "nr": 71,
+          "konto": "p-rolle-teamleiter",
+          "profil": "teamleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
+              "uhr": "2026-11-28T18:06",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "chat_nachricht",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 72,
+          "konto": "m01-jonas-weber",
+          "profil": "mitarbeiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|einsatzleiter|passage|chatRepository.dispoSenden#kontrolle",
+              "uhr": "2026-11-28T18:06",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "chat_nachricht",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 73,
           "konto": "p-rolle-einsatzleiter",
           "profil": "einsatzleiter",
           "wirtSchirm": "(l'écran courant)",
@@ -14309,7 +14363,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|einsatzleiter|passage|dateienRepository.baustelleArchivieren#kontrolle",
-              "uhr": "2026-11-28T18:06",
+              "uhr": "2026-11-28T18:08",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -14323,7 +14377,7 @@
           "entschuldigt": "le geste n'est pas jouable à l'écran : porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|einsatzleiter|passage-ecran-final|dateienRepository.baustelleArchivieren#kontrolle"
         },
         {
-          "nr": 72,
+          "nr": 74,
           "konto": "p-rolle-master",
           "profil": "master",
           "wirtSchirm": "(l'écran courant)",
@@ -14336,61 +14390,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|datencenterRepository.dokumentSetzen#kontrolle",
-              "uhr": "2026-11-28T18:08",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 73,
-          "konto": "p-rolle-master",
-          "profil": "master",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|master|passage|datencenterRepository.einstellungenSpeichern#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|master|passage|datencenterRepository.einstellungenSpeichern#kontrolle",
               "uhr": "2026-11-28T18:09",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 74,
-          "konto": "p-rolle-master",
-          "profil": "master",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
-              "uhr": "2026-11-28T18:10",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -14410,25 +14410,25 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|passage|dokumentregisterRepository.ablegenViele#kontrolle",
+          "nach": "2026-11-28|master|passage|datencenterRepository.einstellungenSpeichern#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|passage|dokumentregisterRepository.ablegenViele#kontrolle",
-              "uhr": "2026-11-28T18:12",
+              "geste": "2026-11-28|master|passage|datencenterRepository.einstellungenSpeichern#kontrolle",
+              "uhr": "2026-11-28T18:10",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
               "zustand": "absent",
               "kontoFehler": null,
-              "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
+              "entschuldigt": null
             }
           ],
           "fehlt": null,
           "tuerQuelle": null,
-          "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
+          "entschuldigt": null
         },
         {
           "nr": 76,
@@ -14437,13 +14437,40 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+          "nach": "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+              "geste": "2026-11-28|master|passage|dokumentregisterRepository.ablegen#kontrolle",
+              "uhr": "2026-11-28T18:12",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 77,
+          "konto": "p-rolle-master",
+          "profil": "master",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|master|passage|dokumentregisterRepository.ablegenViele#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|master|passage|dokumentregisterRepository.ablegenViele#kontrolle",
               "uhr": "2026-11-28T18:13",
               "p5": "cloche",
               "anker": "glocke",
@@ -14458,7 +14485,34 @@
           "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
         },
         {
-          "nr": 77,
+          "nr": 78,
+          "konto": "p-rolle-master",
+          "profil": "master",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+              "uhr": "2026-11-28T18:15",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
+        },
+        {
+          "nr": 79,
           "konto": "p-rolle-chefin",
           "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
@@ -14471,7 +14525,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|einsatzleiter|passage|dispoGruppeRepository.reagieren#kontrolle",
-              "uhr": "2026-11-28T18:15",
+              "uhr": "2026-11-28T18:16",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dispo_reaktion",
@@ -14485,7 +14539,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 78,
+          "nr": 80,
           "konto": "p-rolle-chefin",
           "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
@@ -14498,65 +14552,11 @@
           "lesungen": [
             {
               "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.antworten#kontrolle",
-              "uhr": "2026-11-28T18:16",
+              "uhr": "2026-11-28T18:17",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dispo_nachricht",
               "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 79,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeAbgelehnt#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeAbgelehnt#kontrolle",
-              "uhr": "2026-11-28T18:17",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 80,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeErledigt#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeErledigt#kontrolle",
-              "uhr": "2026-11-28T18:19",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -14572,14 +14572,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeAbgelehnt#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
-              "uhr": "2026-11-28T18:20",
+              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeAbgelehnt#kontrolle",
+              "uhr": "2026-11-28T18:19",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -14599,14 +14599,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle",
+          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeErledigt#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle",
-              "uhr": "2026-11-28T18:22",
+              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeErledigt#kontrolle",
+              "uhr": "2026-11-28T18:20",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -14621,6 +14621,60 @@
         },
         {
           "nr": 83,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.aufgabeVermerken#kontrolle",
+              "uhr": "2026-11-28T18:22",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 84,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.gelesen#kontrolle",
+              "uhr": "2026-11-28T18:23",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 85,
           "konto": "p-rolle-chefin",
           "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
@@ -14633,7 +14687,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.reagieren#kontrolle",
-              "uhr": "2026-11-28T18:23",
+              "uhr": "2026-11-28T18:25",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dispo_reaktion",
@@ -14647,7 +14701,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 84,
+          "nr": 86,
           "konto": "p-rolle-chefin",
           "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
@@ -14660,65 +14714,11 @@
           "lesungen": [
             {
               "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.senden#kontrolle",
-              "uhr": "2026-11-28T18:25",
+              "uhr": "2026-11-28T18:26",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dispo_nachricht",
               "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 85,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle",
-              "uhr": "2026-11-28T18:26",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 86,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zustellen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zustellen#kontrolle",
-              "uhr": "2026-11-28T18:28",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -14734,14 +14734,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
+          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
-              "uhr": "2026-11-28T18:29",
+              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.uebernehmen#kontrolle",
+              "uhr": "2026-11-28T18:28",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -14756,19 +14756,19 @@
         },
         {
           "nr": 88,
-          "konto": "p-rolle-fahrgemeinschaft",
-          "profil": "fahrgemeinschaft",
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
+          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zustellen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
-              "uhr": "2026-11-28T18:31",
+              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zustellen#kontrolle",
+              "uhr": "2026-11-28T18:29",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -14783,19 +14783,19 @@
         },
         {
           "nr": 89,
-          "konto": "p-rolle-fahrgemeinschaft",
-          "profil": "fahrgemeinschaft",
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
+          "nach": "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
-              "uhr": "2026-11-28T18:33",
+              "geste": "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle",
+              "uhr": "2026-11-28T18:31",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -14810,19 +14810,19 @@
         },
         {
           "nr": 90,
-          "konto": "p-rolle-fuhrpark",
-          "profil": "fuhrpark",
+          "konto": "p-rolle-fahrgemeinschaft",
+          "profil": "fahrgemeinschaft",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle",
+          "nach": "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle",
-              "uhr": "2026-11-28T18:34",
+              "geste": "2026-11-28|fahrgemeinschaft|passage|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
+              "uhr": "2026-11-28T18:32",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -14837,23 +14837,23 @@
         },
         {
           "nr": 91,
-          "konto": "p-vt2609-m10",
-          "profil": "mitarbeiter",
+          "konto": "p-rolle-fahrgemeinschaft",
+          "profil": "fahrgemeinschaft",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
+          "nach": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
-              "uhr": "2026-11-28T18:36",
+              "geste": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.geklaert#kontrolle",
+              "uhr": "2026-11-28T18:34",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "fz_anfrage",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -14869,14 +14869,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
+          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
-              "uhr": "2026-11-28T18:37",
+              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisSpeichern#kontrolle",
+              "uhr": "2026-11-28T18:36",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -14891,6 +14891,60 @@
         },
         {
           "nr": 93,
+          "konto": "p-vt2609-m10",
+          "profil": "mitarbeiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugAnfrageErledigen#kontrolle",
+              "uhr": "2026-11-28T18:37",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "fz_anfrage",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 94,
+          "konto": "p-rolle-fuhrpark",
+          "profil": "fuhrpark",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentAnlegen#kontrolle",
+              "uhr": "2026-11-28T18:39",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 95,
           "konto": "p-rolle-chefin",
           "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
@@ -14903,71 +14957,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
-              "uhr": "2026-11-28T18:39",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "fz_panne",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 94,
-          "konto": "p-vt2609-m01",
-          "profil": "mitarbeiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
-              "uhr": "2026-11-28T18:39",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "fz_panne",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            },
-            {
-              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
-              "uhr": "2026-11-28T18:39",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "fz_panne",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 95,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
-              "uhr": "2026-11-28T18:39",
+              "uhr": "2026-11-28T18:40",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "fz_panne",
@@ -14982,8 +14972,8 @@
         },
         {
           "nr": 96,
-          "konto": "p-rolle-kraftstoff",
-          "profil": "kraftstoff",
+          "konto": "p-vt2609-m01",
+          "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -14994,7 +14984,17 @@
           "lesungen": [
             {
               "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
-              "uhr": "2026-11-28T18:39",
+              "uhr": "2026-11-28T18:40",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "fz_panne",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            },
+            {
+              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
+              "uhr": "2026-11-28T18:40",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "fz_panne",
@@ -15009,23 +15009,23 @@
         },
         {
           "nr": 97,
-          "konto": "p-rolle-chefin",
-          "profil": "gf",
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|gf|passage|koordinationRepository.berichtArchivieren#kontrolle",
+          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|gf|passage|koordinationRepository.berichtArchivieren#kontrolle",
+              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
               "uhr": "2026-11-28T18:40",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
+              "wert": "fz_panne",
+              "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -15041,6 +15041,60 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
+          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.panneStatusSetzen#kontrolle",
+              "uhr": "2026-11-28T18:40",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "fz_panne",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 99,
+          "konto": "p-rolle-chefin",
+          "profil": "gf",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|gf|passage|koordinationRepository.berichtArchivieren#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|gf|passage|koordinationRepository.berichtArchivieren#kontrolle",
+              "uhr": "2026-11-28T18:42",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 100,
+          "konto": "p-rolle-kraftstoff",
+          "profil": "kraftstoff",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
           "nach": "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
@@ -15048,7 +15102,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|koordinationRepository.entscheidungSchliessen#kontrolle",
-              "uhr": "2026-11-28T18:42",
+              "uhr": "2026-11-28T18:44",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "entscheidung_geschlossen",
@@ -15062,7 +15116,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 99,
+          "nr": 101,
           "konto": "p-rolle-lnb",
           "profil": "lnb",
           "wirtSchirm": "(l'écran courant)",
@@ -15075,7 +15129,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|koordinationRepository.entscheidungVertagen#kontrolle",
-              "uhr": "2026-11-28T18:44",
+              "uhr": "2026-11-28T18:46",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "entscheidung_vertagt",
@@ -15089,7 +15143,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 100,
+          "nr": 102,
           "konto": "p-rolle-teamleiter",
           "profil": "teamleiter",
           "wirtSchirm": "(l'écran courant)",
@@ -15102,64 +15156,10 @@
           "lesungen": [
             {
               "geste": "2026-11-28|einsatzleiter|passage|koordinationRepository.todoStatus#kontrolle",
-              "uhr": "2026-11-28T18:46",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "aufgabe_rueckmeldung",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 101,
-          "konto": "p-vt2609-m03",
-          "profil": "mitarbeiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|kraftstoff|passage|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
               "uhr": "2026-11-28T18:48",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "kraftstoff_aufrechnung",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 102,
-          "konto": "p-vt2609-m03",
-          "profil": "mitarbeiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|kraftstoff|passage|kraftstoffRepository.belegPruefen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.belegPruefen#kontrolle",
-              "uhr": "2026-11-28T18:49",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "tankbeleg_korrektur",
+              "wert": "aufgabe_rueckmeldung",
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
@@ -15176,6 +15176,60 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
+          "nach": "2026-11-28|kraftstoff|passage|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.aufrechnungFreischalten#kontrolle",
+              "uhr": "2026-11-28T18:49",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "kraftstoff_aufrechnung",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 104,
+          "konto": "p-vt2609-m03",
+          "profil": "mitarbeiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|kraftstoff|passage|kraftstoffRepository.belegPruefen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.belegPruefen#kontrolle",
+              "uhr": "2026-11-28T18:51",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "tankbeleg_korrektur",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 105,
+          "konto": "p-vt2609-m03",
+          "profil": "mitarbeiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
           "nach": "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
@@ -15183,7 +15237,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle",
-              "uhr": "2026-11-28T18:51",
+              "uhr": "2026-11-28T18:52",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "kraftstoff_nachricht",
@@ -15197,7 +15251,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 104,
+          "nr": 106,
           "konto": "p-rolle-kraftstoff",
           "profil": "kraftstoff",
           "wirtSchirm": "(l'écran courant)",
@@ -15210,7 +15264,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle",
-              "uhr": "2026-11-28T18:51",
+              "uhr": "2026-11-28T18:52",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "kraftstoff_nachricht",
@@ -15224,7 +15278,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 105,
+          "nr": 107,
           "konto": "m01-jonas-weber",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -15237,7 +15291,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.doppelbelegFreigeben#kontrolle",
-              "uhr": "2026-11-28T18:53",
+              "uhr": "2026-11-28T18:54",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "tankbeleg_doppelt_freigegeben",
@@ -15251,7 +15305,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 106,
+          "nr": 108,
           "konto": "p-rolle-lohn",
           "profil": "lohn",
           "wirtSchirm": "(l'écran courant)",
@@ -15264,7 +15318,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
-              "uhr": "2026-11-28T18:54",
+              "uhr": "2026-11-28T18:56",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "kraftstoff_lohnabzug",
@@ -15278,7 +15332,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 107,
+          "nr": 109,
           "konto": "p-vt2609-m03",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -15291,7 +15345,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
-              "uhr": "2026-11-28T18:54",
+              "uhr": "2026-11-28T18:56",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "kraftstoff_lohnabzug",
@@ -15305,7 +15359,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 108,
+          "nr": 110,
           "konto": "p-vt2609-m09",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -15318,33 +15372,6 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungAnfordern#kontrolle",
-              "uhr": "2026-11-28T18:56",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "kraftstoff_rueckzahlung",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 109,
-          "konto": "p-vt2609-m09",
-          "profil": "mitarbeiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
               "uhr": "2026-11-28T18:57",
               "p5": "cloche",
               "anker": "glocke",
@@ -15359,51 +15386,24 @@
           "entschuldigt": null
         },
         {
-          "nr": 110,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|dokumentAblage.akzeptieren#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lnb|passage|dokumentAblage.akzeptieren#kontrolle",
-              "uhr": "2026-11-28T19:01",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
           "nr": 111,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
+          "konto": "p-vt2609-m09",
+          "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|dokumentAblage.papierLnAnlegen#kontrolle",
+          "nach": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|lnb|passage|dokumentAblage.papierLnAnlegen#kontrolle",
-              "uhr": "2026-11-28T19:03",
+              "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungErledigen#kontrolle",
+              "uhr": "2026-11-28T18:59",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
+              "wert": "kraftstoff_rueckzahlung",
+              "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -15419,14 +15419,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
+          "nach": "2026-11-28|lnb|passage|dokumentAblage.akzeptieren#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
-              "uhr": "2026-11-28T19:05",
+              "geste": "2026-11-28|lnb|passage|dokumentAblage.akzeptieren#kontrolle",
+              "uhr": "2026-11-28T19:03",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -15441,19 +15441,19 @@
         },
         {
           "nr": 113,
-          "konto": "p-rolle-statistiker",
-          "profil": "statistiker",
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|statistiker|passage|erloesSchichtRepository.zuordnen#kontrolle",
+          "nach": "2026-11-28|lnb|passage|dokumentAblage.papierLnAnlegen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|statistiker|passage|erloesSchichtRepository.zuordnen#kontrolle",
-              "uhr": "2026-11-28T19:06",
+              "geste": "2026-11-28|lnb|passage|dokumentAblage.papierLnAnlegen#kontrolle",
+              "uhr": "2026-11-28T19:04",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -15473,14 +15473,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnManagementRepository.akzeptieren#kontrolle",
+          "nach": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|lnb|passage|lnManagementRepository.akzeptieren#kontrolle",
-              "uhr": "2026-11-28T19:08",
+              "geste": "2026-11-28|lnb|passage|dokumentAblage.zuordnen#kontrolle",
+              "uhr": "2026-11-28T19:06",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -15495,19 +15495,19 @@
         },
         {
           "nr": 115,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
+          "konto": "p-rolle-statistiker",
+          "profil": "statistiker",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnManagementRepository.boxAkzeptieren#kontrolle",
+          "nach": "2026-11-28|statistiker|passage|erloesSchichtRepository.zuordnen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|lnb|passage|lnManagementRepository.boxAkzeptieren#kontrolle",
-              "uhr": "2026-11-28T19:09",
+              "geste": "2026-11-28|statistiker|passage|erloesSchichtRepository.zuordnen#kontrolle",
+              "uhr": "2026-11-28T19:08",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -15527,14 +15527,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle",
+          "nach": "2026-11-28|lnb|passage|lnManagementRepository.akzeptieren#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle",
-              "uhr": "2026-11-28T19:11",
+              "geste": "2026-11-28|lnb|passage|lnManagementRepository.akzeptieren#kontrolle",
+              "uhr": "2026-11-28T19:09",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -15554,14 +15554,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle",
+          "nach": "2026-11-28|lnb|passage|lnManagementRepository.boxAkzeptieren#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle",
-              "uhr": "2026-11-28T19:13",
+              "geste": "2026-11-28|lnb|passage|lnManagementRepository.boxAkzeptieren#kontrolle",
+              "uhr": "2026-11-28T19:11",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -15576,6 +15576,60 @@
         },
         {
           "nr": 118,
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle",
+              "uhr": "2026-11-28T19:12",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 119,
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle",
+              "uhr": "2026-11-28T19:14",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 120,
           "konto": "p-rolle-master",
           "profil": "master",
           "wirtSchirm": "(l'écran courant)",
@@ -15588,61 +15642,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
-              "uhr": "2026-11-28T19:15",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "ln_erwartung_bestaetigt",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 119,
-          "konto": "p-rolle-chefin",
-          "profil": "gf",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
-              "uhr": "2026-11-28T19:15",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "ln_erwartung_bestaetigt",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 120,
-          "konto": "p-rolle-teamleiter",
-          "profil": "teamleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
-              "uhr": "2026-11-28T19:15",
+              "uhr": "2026-11-28T19:16",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_erwartung_bestaetigt",
@@ -15657,8 +15657,8 @@
         },
         {
           "nr": 121,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
+          "konto": "p-rolle-chefin",
+          "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -15669,7 +15669,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
-              "uhr": "2026-11-28T19:15",
+              "uhr": "2026-11-28T19:16",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_erwartung_bestaetigt",
@@ -15684,8 +15684,8 @@
         },
         {
           "nr": 122,
-          "konto": "p-rolle-qm",
-          "profil": "qm",
+          "konto": "p-rolle-teamleiter",
+          "profil": "teamleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -15696,7 +15696,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
-              "uhr": "2026-11-28T19:15",
+              "uhr": "2026-11-28T19:16",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_erwartung_bestaetigt",
@@ -15711,6 +15711,60 @@
         },
         {
           "nr": 123,
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+              "uhr": "2026-11-28T19:16",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "ln_erwartung_bestaetigt",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 124,
+          "konto": "p-rolle-qm",
+          "profil": "qm",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+              "uhr": "2026-11-28T19:16",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "ln_erwartung_bestaetigt",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 125,
           "konto": "p-rolle-master",
           "profil": "master",
           "wirtSchirm": "(l'écran courant)",
@@ -15723,61 +15777,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
-              "uhr": "2026-11-28T19:17",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "ln_kw_geschlossen",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 124,
-          "konto": "p-rolle-chefin",
-          "profil": "gf",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
-              "uhr": "2026-11-28T19:17",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "ln_kw_geschlossen",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 125,
-          "konto": "p-rolle-teamleiter",
-          "profil": "teamleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
-              "uhr": "2026-11-28T19:17",
+              "uhr": "2026-11-28T19:18",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_kw_geschlossen",
@@ -15792,8 +15792,8 @@
         },
         {
           "nr": 126,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
+          "konto": "p-rolle-chefin",
+          "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -15804,7 +15804,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
-              "uhr": "2026-11-28T19:17",
+              "uhr": "2026-11-28T19:18",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_kw_geschlossen",
@@ -15819,8 +15819,8 @@
         },
         {
           "nr": 127,
-          "konto": "p-rolle-qm",
-          "profil": "qm",
+          "konto": "p-rolle-teamleiter",
+          "profil": "teamleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -15831,7 +15831,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
-              "uhr": "2026-11-28T19:17",
+              "uhr": "2026-11-28T19:18",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_kw_geschlossen",
@@ -15851,6 +15851,60 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
+              "uhr": "2026-11-28T19:18",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "ln_kw_geschlossen",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 129,
+          "konto": "p-rolle-qm",
+          "profil": "qm",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwSchliessen#kontrolle",
+              "uhr": "2026-11-28T19:18",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "ln_kw_geschlossen",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 130,
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
           "nach": "2026-11-28|lnb|passage|lnPostfachRepository.prioritaetSetzen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
@@ -15858,7 +15912,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.prioritaetSetzen#kontrolle",
-              "uhr": "2026-11-28T19:19",
+              "uhr": "2026-11-28T19:20",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -15872,7 +15926,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 129,
+          "nr": 131,
           "konto": "p-rolle-master",
           "profil": "master",
           "wirtSchirm": "(l'écran courant)",
@@ -15885,7 +15939,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|sonderfallNamenRepository.umhaengen#kontrolle",
-              "uhr": "2026-11-28T19:20",
+              "uhr": "2026-11-28T19:22",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -15899,7 +15953,7 @@
           "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
         },
         {
-          "nr": 130,
+          "nr": 132,
           "konto": "p-rolle-material",
           "profil": "material",
           "wirtSchirm": "(l'écran courant)",
@@ -15912,7 +15966,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|mitarbeiter|passage|materialRepository.rueckgabeEinreichen#kontrolle",
-              "uhr": "2026-11-28T19:22",
+              "uhr": "2026-11-28T19:23",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "material_rueckgabe_pruefung",
@@ -15926,7 +15980,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 131,
+          "nr": 133,
           "konto": "p-rolle-material",
           "profil": "material",
           "wirtSchirm": "(l'écran courant)",
@@ -15939,7 +15993,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|mitarbeiter|passage|materialRepository.uebergabeBestaetigen#kontrolle",
-              "uhr": "2026-11-28T19:24",
+              "uhr": "2026-11-28T19:25",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "material_uebergabe_bestaetigt",
@@ -15953,7 +16007,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 132,
+          "nr": 134,
           "konto": "p-rolle-material",
           "profil": "material",
           "wirtSchirm": "(l'écran courant)",
@@ -15966,61 +16020,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|material|passage|materialRepository.verbrauchsartSetzen#kontrolle",
-              "uhr": "2026-11-28T19:26",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 133,
-          "konto": "p-rolle-chefin",
-          "profil": "gf",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|gf|passage|notationRepository.bewertungHinzufuegen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|gf|passage|notationRepository.bewertungHinzufuegen#kontrolle",
-              "uhr": "2026-11-28T19:28",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 134,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
-              "uhr": "2026-11-28T19:30",
+              "uhr": "2026-11-28T19:27",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -16040,14 +16040,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|gf|passage|notationRepository.regelnSpeichern#kontrolle",
+          "nach": "2026-11-28|gf|passage|notationRepository.bewertungHinzufuegen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|gf|passage|notationRepository.regelnSpeichern#kontrolle",
-              "uhr": "2026-11-28T19:31",
+              "geste": "2026-11-28|gf|passage|notationRepository.bewertungHinzufuegen#kontrolle",
+              "uhr": "2026-11-28T19:29",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -16062,23 +16062,23 @@
         },
         {
           "nr": 136,
-          "konto": "p-vt2609-m01",
-          "profil": "mitarbeiter",
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|gf|passage|notationRepository.schuldEntscheiden#kontrolle",
+          "nach": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|gf|passage|notationRepository.schuldEntscheiden#kontrolle",
-              "uhr": "2026-11-28T19:33",
+              "geste": "2026-11-28|einsatzleiter|passage|notationRepository.ereignisEntscheiden#kontrolle",
+              "uhr": "2026-11-28T19:31",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "stellungnahme_entschieden",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -16094,18 +16094,18 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|gf|passage|notationRepository.stellungnahmeAntworten#kontrolle",
+          "nach": "2026-11-28|gf|passage|notationRepository.regelnSpeichern#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|gf|passage|notationRepository.stellungnahmeAntworten#kontrolle",
-              "uhr": "2026-11-28T19:35",
+              "geste": "2026-11-28|gf|passage|notationRepository.regelnSpeichern#kontrolle",
+              "uhr": "2026-11-28T19:33",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "stellungnahme_beantwortet",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -16121,6 +16121,60 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
+          "nach": "2026-11-28|gf|passage|notationRepository.schuldEntscheiden#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|gf|passage|notationRepository.schuldEntscheiden#kontrolle",
+              "uhr": "2026-11-28T19:35",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "stellungnahme_entschieden",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 139,
+          "konto": "p-rolle-chefin",
+          "profil": "gf",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|gf|passage|notationRepository.stellungnahmeAntworten#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|gf|passage|notationRepository.stellungnahmeAntworten#kontrolle",
+              "uhr": "2026-11-28T19:36",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "stellungnahme_beantwortet",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 140,
+          "konto": "p-vt2609-m01",
+          "profil": "mitarbeiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
           "nach": "2026-11-28|gf|passage|notationRepository.stellungnahmeSpeichern#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
@@ -16128,7 +16182,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|gf|passage|notationRepository.stellungnahmeSpeichern#kontrolle",
-              "uhr": "2026-11-28T19:36",
+              "uhr": "2026-11-28T19:38",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "stellungnahme_offen",
@@ -16142,7 +16196,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 139,
+          "nr": 141,
           "konto": "p-vt2609-m02",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -16155,7 +16209,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|gf|passage|notationRepository.stellungnahmeSpeichern#kontrolle",
-              "uhr": "2026-11-28T19:36",
+              "uhr": "2026-11-28T19:38",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "stellungnahme_offen",
@@ -16169,7 +16223,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 140,
+          "nr": 142,
           "konto": "p-rolle-chefin",
           "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
@@ -16182,33 +16236,6 @@
           "lesungen": [
             {
               "geste": "2026-11-28|gf|passage|notationRepository.stellungnahmeStatus#kontrolle",
-              "uhr": "2026-11-28T19:38",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 141,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
               "uhr": "2026-11-28T19:39",
               "p5": "cloche",
               "anker": "glocke",
@@ -16223,47 +16250,20 @@
           "entschuldigt": null
         },
         {
-          "nr": 142,
-          "konto": "p-rolle-projektmanager",
-          "profil": "projektmanager",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
-              "uhr": "2026-11-28T19:41",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)"
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)"
-        },
-        {
           "nr": 143,
-          "konto": "p-rolle-projektmanager",
-          "profil": "projektmanager",
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
+          "nach": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
-              "uhr": "2026-11-28T19:45",
+              "geste": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
+              "uhr": "2026-11-28T19:41",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -16278,45 +16278,45 @@
         },
         {
           "nr": 144,
-          "konto": "p-rolle-teamleiter",
-          "profil": "teamleiter",
+          "konto": "p-rolle-projektmanager",
+          "profil": "projektmanager",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+          "nach": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
-              "uhr": "2026-11-28T19:45",
+              "geste": "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle",
+              "uhr": "2026-11-28T19:42",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "machbarkeit_angenommen",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
-              "entschuldigt": null
+              "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)"
             }
           ],
           "fehlt": null,
           "tuerQuelle": null,
-          "entschuldigt": null
+          "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)"
         },
         {
           "nr": 145,
-          "konto": "p-rolle-master",
-          "profil": "master",
+          "konto": "p-rolle-projektmanager",
+          "profil": "projektmanager",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|passage|dossierRepository.abgleichen#kontrolle",
+          "nach": "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|passage|dossierRepository.abgleichen#kontrolle",
+              "geste": "2026-11-28|projektmanager|passage|projekteRepository.varianteSpeichern#kontrolle",
               "uhr": "2026-11-28T19:46",
               "p5": "cloche",
               "anker": "glocke",
@@ -16332,23 +16332,23 @@
         },
         {
           "nr": 146,
-          "konto": "p-rolle-master",
-          "profil": "master",
+          "konto": "p-rolle-teamleiter",
+          "profil": "teamleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
+          "nach": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
-              "uhr": "2026-11-28T19:48",
+              "geste": "2026-11-28|gf|passage|projekteRepository.varianteAnnehmen#kontrolle",
+              "uhr": "2026-11-28T19:46",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
+              "wert": "machbarkeit_angenommen",
+              "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -16364,14 +16364,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle",
+          "nach": "2026-11-28|master|passage|dossierRepository.abgleichen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle",
-              "uhr": "2026-11-28T19:50",
+              "geste": "2026-11-28|master|passage|dossierRepository.abgleichen#kontrolle",
+              "uhr": "2026-11-28T19:48",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -16386,33 +16386,23 @@
         },
         {
           "nr": 148,
-          "konto": "p-rolle-kraftstoff",
-          "profil": "kraftstoff",
+          "konto": "p-rolle-master",
+          "profil": "master",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
+          "nach": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
-              "uhr": "2026-11-28T19:52",
+              "geste": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
+              "uhr": "2026-11-28T19:49",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "entscheidung_geschlossen (avec erledigen, par la Koordination)",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            },
-            {
-              "geste": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
-              "uhr": "2026-11-28T19:52",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "dossier_entschieden (seulement avec erledigen: false, par besitzerMelden)",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -16428,14 +16418,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle",
+          "nach": "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle",
-              "uhr": "2026-11-28T19:53",
+              "geste": "2026-11-28|master|passage|dossierRepository.aufschieben#kontrolle",
+              "uhr": "2026-11-28T19:51",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -16455,6 +16445,70 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
+          "nach": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
+              "uhr": "2026-11-28T19:53",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "entscheidung_geschlossen (avec erledigen, par la Koordination)",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            },
+            {
+              "geste": "2026-11-28|master|passage|dossierRepository.entscheiden#kontrolle",
+              "uhr": "2026-11-28T19:53",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "dossier_entschieden (seulement avec erledigen: false, par besitzerMelden)",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 151,
+          "konto": "p-rolle-master",
+          "profil": "master",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle",
+              "uhr": "2026-11-28T19:55",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 152,
+          "konto": "p-rolle-kraftstoff",
+          "profil": "kraftstoff",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
           "nach": "2026-11-28|master|passage|dossierRepository.loesungBestaetigen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
@@ -16462,7 +16516,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|dossierRepository.loesungBestaetigen#kontrolle",
-              "uhr": "2026-11-28T19:55",
+              "uhr": "2026-11-28T19:57",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dossier_entschieden (« Dossier erledigt », par besitzerMelden)",
@@ -16476,7 +16530,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 151,
+          "nr": 153,
           "konto": "p-rolle-kraftstoff",
           "profil": "kraftstoff",
           "wirtSchirm": "(l'écran courant)",
@@ -16489,7 +16543,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|dossierRepository.weitergeben#kontrolle",
-              "uhr": "2026-11-28T19:57",
+              "uhr": "2026-11-28T19:59",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dossier_weitergegeben",
@@ -16503,7 +16557,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 152,
+          "nr": 154,
           "konto": "p-rolle-master",
           "profil": "master",
           "wirtSchirm": "(l'écran courant)",
@@ -16516,61 +16570,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|lohnkostenRepository.hinterlegen#kontrolle",
-              "uhr": "2026-11-28T19:59",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 153,
-          "konto": "p-rolle-unterkunft",
-          "profil": "unterkunft",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.aendern#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.aendern#kontrolle",
-              "uhr": "2026-11-28T20:02",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 154,
-          "konto": "p-rolle-unterkunft",
-          "profil": "unterkunft",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle",
-              "uhr": "2026-11-28T20:04",
+              "uhr": "2026-11-28T20:00",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -16585,23 +16585,23 @@
         },
         {
           "nr": 155,
-          "konto": "p-vt2609-m05",
-          "profil": "mitarbeiter",
+          "konto": "p-rolle-unterkunft",
+          "profil": "unterkunft",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.aendern#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle",
-              "uhr": "2026-11-28T20:05",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.aendern#kontrolle",
+              "uhr": "2026-11-28T20:04",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "unterkunft_zugewiesen",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -16617,18 +16617,18 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungAendern#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungAendern#kontrolle",
-              "uhr": "2026-11-28T20:07",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.anlegen#kontrolle",
+              "uhr": "2026-11-28T20:05",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "unterkunft_bett_doppelt",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -16639,22 +16639,22 @@
         },
         {
           "nr": 157,
-          "konto": "p-vt2609-m11",
+          "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle",
-              "uhr": "2026-11-28T20:08",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle",
+              "uhr": "2026-11-28T20:07",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "unterkunft_beendet",
+              "wert": "unterkunft_zugewiesen",
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
@@ -16671,18 +16671,18 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungAendern#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle",
-              "uhr": "2026-11-28T20:10",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungAendern#kontrolle",
+              "uhr": "2026-11-28T20:08",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
+              "wert": "unterkunft_bett_doppelt",
+              "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -16693,22 +16693,22 @@
         },
         {
           "nr": 159,
-          "konto": "p-rolle-unterkunft",
-          "profil": "unterkunft",
+          "konto": "p-vt2609-m11",
+          "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
-              "uhr": "2026-11-28T20:11",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.freigeben#kontrolle",
+              "uhr": "2026-11-28T20:10",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "unterkunft_kapazitaet_unzureichend",
+              "wert": "unterkunft_beendet",
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
@@ -16720,23 +16720,23 @@
         },
         {
           "nr": 160,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
+          "konto": "p-rolle-unterkunft",
+          "profil": "unterkunft",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungErfassen#kontrolle",
               "uhr": "2026-11-28T20:11",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "unterkunft_kapazitaet_unzureichend",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -16752,17 +16752,17 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
               "uhr": "2026-11-28T20:13",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "unterkunft_zuordnung_geaendert",
+              "wert": "unterkunft_kapazitaet_unzureichend",
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
@@ -16779,17 +16779,17 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.aendern#kontrolle",
               "uhr": "2026-11-28T20:13",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "unterkunft_zuordnung_geaendert",
+              "wert": "unterkunft_kapazitaet_unzureichend",
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
@@ -16806,17 +16806,17 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
-              "uhr": "2026-11-28T20:15",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
+              "uhr": "2026-11-28T20:14",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "unterkunft_kapazitaet_unzureichend",
+              "wert": "unterkunft_zuordnung_geaendert",
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
@@ -16833,6 +16833,33 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
+          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.anlegen#kontrolle",
+              "uhr": "2026-11-28T20:14",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "unterkunft_zuordnung_geaendert",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 165,
+          "konto": "p-rolle-unterkunft",
+          "profil": "unterkunft",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
           "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
@@ -16840,7 +16867,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
-              "uhr": "2026-11-28T20:15",
+              "uhr": "2026-11-28T20:16",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "unterkunft_kapazitaet_unzureichend",
@@ -16854,7 +16881,34 @@
           "entschuldigt": null
         },
         {
-          "nr": 165,
+          "nr": 166,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
+              "uhr": "2026-11-28T20:16",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "unterkunft_kapazitaet_unzureichend",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 167,
           "konto": "p-rolle-master",
           "profil": "master",
           "wirtSchirm": "(l'écran courant)",
@@ -16867,7 +16921,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|zeitbefundNamenRepository.umhaengen#kontrolle",
-              "uhr": "2026-11-28T20:16",
+              "uhr": "2026-11-28T20:18",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -16881,7 +16935,7 @@
           "entschuldigt": "le geste n'est pas jouable à l'écran : aucun écran propre : cascade de Stammdaten › Mitarbeiter › Name ändern (Verwaltung)"
         },
         {
-          "nr": 166,
+          "nr": 168,
           "konto": "p-rolle-lnb",
           "profil": "lnb",
           "wirtSchirm": "(l'écran courant)",
@@ -16894,61 +16948,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|rechte-entzug|akte|lnb#kontrolle",
-              "uhr": "2026-11-28T20:18",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "Schreibrecht entzogen",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 167,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|master|rechte-rueckgabe|akte|lnb#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|master|rechte-rueckgabe|akte|lnb#kontrolle",
-              "uhr": "2026-11-28T20:19",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "Schreibrecht erhalten",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 168,
-          "konto": "p-rolle-statistiker",
-          "profil": "statistiker",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|master|rechte-entzug|erloes_zuordnung|statistiker#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|master|rechte-entzug|erloes_zuordnung|statistiker#kontrolle",
-              "uhr": "2026-11-28T20:24",
+              "uhr": "2026-11-28T20:21",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "Schreibrecht entzogen",
@@ -16963,19 +16963,19 @@
         },
         {
           "nr": 169,
-          "konto": "p-rolle-statistiker",
-          "profil": "statistiker",
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|rechte-rueckgabe|erloes_zuordnung|statistiker#kontrolle",
+          "nach": "2026-11-28|master|rechte-rueckgabe|akte|lnb#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|rechte-rueckgabe|erloes_zuordnung|statistiker#kontrolle",
-              "uhr": "2026-11-28T20:25",
+              "geste": "2026-11-28|master|rechte-rueckgabe|akte|lnb#kontrolle",
+              "uhr": "2026-11-28T20:22",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "Schreibrecht erhalten",
@@ -16990,18 +16990,18 @@
         },
         {
           "nr": 170,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
+          "konto": "p-rolle-statistiker",
+          "profil": "statistiker",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle",
+          "nach": "2026-11-28|master|rechte-entzug|erloes_zuordnung|statistiker#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle",
+              "geste": "2026-11-28|master|rechte-entzug|erloes_zuordnung|statistiker#kontrolle",
               "uhr": "2026-11-28T20:26",
               "p5": "cloche",
               "anker": "glocke",
@@ -17017,19 +17017,19 @@
         },
         {
           "nr": 171,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
+          "konto": "p-rolle-statistiker",
+          "profil": "statistiker",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|rechte-rueckgabe|notation|einsatzleiter#kontrolle",
+          "nach": "2026-11-28|master|rechte-rueckgabe|erloes_zuordnung|statistiker#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|rechte-rueckgabe|notation|einsatzleiter#kontrolle",
-              "uhr": "2026-11-28T20:31",
+              "geste": "2026-11-28|master|rechte-rueckgabe|erloes_zuordnung|statistiker#kontrolle",
+              "uhr": "2026-11-28T20:28",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "Schreibrecht erhalten",
@@ -17049,14 +17049,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle",
+          "nach": "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle",
-              "uhr": "2026-11-28T20:32",
+              "geste": "2026-11-28|master|rechte-entzug|notation|einsatzleiter#kontrolle",
+              "uhr": "2026-11-28T20:28",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "Schreibrecht entzogen",
@@ -17071,6 +17071,60 @@
         },
         {
           "nr": 173,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|master|rechte-rueckgabe|notation|einsatzleiter#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|master|rechte-rueckgabe|notation|einsatzleiter#kontrolle",
+              "uhr": "2026-11-28T20:34",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "Schreibrecht erhalten",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 174,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|master|rechte-entzug|plan|einsatzleiter#kontrolle",
+              "uhr": "2026-11-28T20:34",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "Schreibrecht entzogen",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 175,
           "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "ma/heute",
@@ -17111,105 +17165,7 @@
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 174,
-          "konto": "p-rolle-kraftstoff",
-          "profil": "kraftstoff",
-          "wirtSchirm": "fuel",
-          "pfad": "/fuel/kw48-2026",
-          "ueberall": false,
-          "nach": "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
-          "voletAnker": [
-            "kraftstoff.reiter-verbrauch"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
-              "uhr": "2026-11-28T20:37",
-              "p5": "kraftstoff-verbrauch-woche",
-              "anker": "kraftstoff.verbrauch",
-              "wert": null,
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 175,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|master|rechte-rueckgabe|plan|einsatzleiter#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|master|rechte-rueckgabe|plan|einsatzleiter#kontrolle",
-              "uhr": "2026-11-28T20:40",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "Schreibrecht erhalten",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 176,
-          "konto": "p-rolle-projektmanager",
-          "profil": "projektmanager",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
-              "uhr": "2026-11-28T20:40",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "Schreibrecht entzogen",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 177,
-          "konto": "p-vt2609-m05",
-          "profil": "mitarbeiter",
-          "wirtSchirm": "ma/heute",
-          "pfad": "/ma/heute",
-          "ueberall": false,
-          "nach": "2026-11-28|mitarbeiter|funktion|sm-r3#v3",
-          "voletAnker": [
-            "ma-tabbar"
-          ],
-          "lesungen": [
+            },
             {
               "geste": "2026-11-28|mitarbeiter|funktion|sm-r3#v3",
               "uhr": "2026-11-28T20:41",
@@ -17236,23 +17192,22 @@
           "entschuldigt": null
         },
         {
-          "nr": 178,
-          "konto": "p-rolle-projektmanager",
-          "profil": "projektmanager",
-          "wirtSchirm": "plan",
-          "pfad": "/plan/kw48-2026",
+          "nr": 176,
+          "konto": "p-rolle-kraftstoff",
+          "profil": "kraftstoff",
+          "wirtSchirm": "fuel",
+          "pfad": "/fuel/kw48-2026",
           "ueberall": false,
-          "nach": "2026-11-28|projektmanager|recht-entzogen|aktenRepository.punktGeprueft#kontrolle",
+          "nach": "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
           "voletAnker": [
-            "phasec.anr-wahl",
-            "phasec.anr-waehlen"
+            "kraftstoff.reiter-verbrauch"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|projektmanager|recht-entzogen|aktenRepository.punktGeprueft#kontrolle",
-              "uhr": "2026-11-28T20:41",
-              "p5": "baustellen-checkliste",
-              "anker": "objekt",
+              "geste": "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
+              "uhr": "2026-11-28T20:37",
+              "p5": "kraftstoff-verbrauch-woche",
+              "anker": "kraftstoff.verbrauch",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -17264,7 +17219,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 179,
+          "nr": 177,
           "konto": "p-rolle-einsatzleiter",
           "profil": "einsatzleiter",
           "wirtSchirm": "datencenter",
@@ -17292,7 +17247,34 @@
           "entschuldigt": null
         },
         {
-          "nr": 180,
+          "nr": 178,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|master|rechte-rueckgabe|plan|einsatzleiter#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|master|rechte-rueckgabe|plan|einsatzleiter#kontrolle",
+              "uhr": "2026-11-28T20:42",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "Schreibrecht erhalten",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 179,
           "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "plan",
@@ -17312,7 +17294,79 @@
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
-            },
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 180,
+          "konto": "p-rolle-projektmanager",
+          "profil": "projektmanager",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|master|rechte-entzug|projekte|projektmanager#kontrolle",
+              "uhr": "2026-11-28T20:43",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "Schreibrecht entzogen",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 181,
+          "konto": "p-rolle-projektmanager",
+          "profil": "projektmanager",
+          "wirtSchirm": "plan",
+          "pfad": "/plan/kw48-2026",
+          "ueberall": false,
+          "nach": "2026-11-28|projektmanager|recht-entzogen|aktenRepository.punktGeprueft#kontrolle",
+          "voletAnker": [
+            "phasec.anr-wahl",
+            "phasec.anr-waehlen"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|projektmanager|recht-entzogen|aktenRepository.punktGeprueft#kontrolle",
+              "uhr": "2026-11-28T20:43",
+              "p5": "baustellen-checkliste",
+              "anker": "objekt",
+              "wert": null,
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 182,
+          "konto": "p-vt2609-m05",
+          "profil": "mitarbeiter",
+          "wirtSchirm": "plan",
+          "pfad": "/ma/plan",
+          "ueberall": false,
+          "nach": "2026-11-28|mitarbeiter|funktion|hoch474-matverfolgung#v3",
+          "voletAnker": [
+            "wochenplan.raster"
+          ],
+          "lesungen": [
             {
               "geste": "2026-11-28|mitarbeiter|funktion|hoch474-matverfolgung#v3",
               "uhr": "2026-11-28T20:44",
@@ -17342,56 +17396,32 @@
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 181,
-          "konto": "p-rolle-projektmanager",
-          "profil": "projektmanager",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|master|rechte-rueckgabe|projekte|projektmanager#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|master|rechte-rueckgabe|projekte|projektmanager#kontrolle",
-              "uhr": "2026-11-28T20:46",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "Schreibrecht erhalten",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 182,
-          "konto": "p-vt2609-m05",
-          "profil": "mitarbeiter",
-          "wirtSchirm": "plan",
-          "pfad": "/ma/plan",
-          "ueberall": false,
-          "nach": "2026-11-28|mitarbeiter|funktion|hoch474-wa#v3",
-          "voletAnker": [
-            "wochenplan.raster"
-          ],
-          "lesungen": [
+            },
             {
               "geste": "2026-11-28|mitarbeiter|funktion|hoch474-wa#v3",
               "uhr": "2026-11-28T20:47",
               "p5": "telefon-hochformat-474",
               "anker": "hoch474-wa",
+              "wert": null,
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            },
+            {
+              "geste": "2026-11-28|mitarbeiter|funktion|hoch474-unbest#v3",
+              "uhr": "2026-11-28T20:48",
+              "p5": "telefon-hochformat-474",
+              "anker": "hoch474-unbest",
+              "wert": null,
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            },
+            {
+              "geste": "2026-11-28|mitarbeiter|funktion|hoch474-durchfuehrung#v3",
+              "uhr": "2026-11-28T20:49",
+              "p5": "telefon-hochformat-474",
+              "anker": "hoch474-durchfuehrung",
               "wert": null,
               "zustand": null,
               "kontoFehler": null,
@@ -17404,22 +17434,22 @@
         },
         {
           "nr": 183,
-          "konto": "p-vt2609-m05",
-          "profil": "mitarbeiter",
-          "wirtSchirm": "plan",
-          "pfad": "/ma/plan",
-          "ueberall": false,
-          "nach": "2026-11-28|mitarbeiter|funktion|hoch474-unbest#v3",
+          "konto": "p-rolle-projektmanager",
+          "profil": "projektmanager",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|master|rechte-rueckgabe|projekte|projektmanager#kontrolle",
           "voletAnker": [
-            "wochenplan.raster"
+            "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|mitarbeiter|funktion|hoch474-unbest#v3",
-              "uhr": "2026-11-28T20:48",
-              "p5": "telefon-hochformat-474",
-              "anker": "hoch474-unbest",
-              "wert": null,
+              "geste": "2026-11-28|master|rechte-rueckgabe|projekte|projektmanager#kontrolle",
+              "uhr": "2026-11-28T20:49",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "Schreibrecht erhalten",
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
@@ -17436,21 +17466,11 @@
           "wirtSchirm": "plan",
           "pfad": "/ma/plan",
           "ueberall": false,
-          "nach": "2026-11-28|mitarbeiter|funktion|hoch474-durchfuehrung#v3",
+          "nach": "2026-11-28|mitarbeiter|funktion|hoch474-msgs#v3",
           "voletAnker": [
             "wochenplan.raster"
           ],
           "lesungen": [
-            {
-              "geste": "2026-11-28|mitarbeiter|funktion|hoch474-durchfuehrung#v3",
-              "uhr": "2026-11-28T20:49",
-              "p5": "telefon-hochformat-474",
-              "anker": "hoch474-durchfuehrung",
-              "wert": null,
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            },
             {
               "geste": "2026-11-28|mitarbeiter|funktion|hoch474-msgs#v3",
               "uhr": "2026-11-28T20:50",
@@ -17460,24 +17480,7 @@
               "zustand": null,
               "kontoFehler": null,
               "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 185,
-          "konto": "p-vt2609-m05",
-          "profil": "mitarbeiter",
-          "wirtSchirm": "plan",
-          "pfad": "/ma/plan",
-          "ueberall": false,
-          "nach": "2026-11-28|mitarbeiter|funktion|hoch474-auditmappe#v3",
-          "voletAnker": [
-            "wochenplan.raster"
-          ],
-          "lesungen": [
+            },
             {
               "geste": "2026-11-28|mitarbeiter|funktion|hoch474-auditmappe#v3",
               "uhr": "2026-11-28T20:51",
@@ -17494,34 +17497,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 186,
-          "konto": "p-rolle-master",
-          "profil": "master",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|master|passage|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|master|passage|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T20:51",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 187,
+          "nr": 185,
           "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "plan",
@@ -17548,7 +17524,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 188,
+          "nr": 186,
           "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "plan",
@@ -17575,19 +17551,19 @@
           "entschuldigt": null
         },
         {
-          "nr": 189,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
+          "nr": 187,
+          "konto": "p-rolle-master",
+          "profil": "master",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
+          "nach": "2026-11-28|master|passage|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
+              "geste": "2026-11-28|master|passage|dokumentregisterRepository.ficheZuruecknehmen#kontrolle",
               "uhr": "2026-11-28T20:53",
               "p5": "cloche",
               "anker": "glocke",
@@ -17602,7 +17578,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 190,
+          "nr": 188,
           "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "plan",
@@ -17629,7 +17605,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 191,
+          "nr": 189,
           "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "plan",
@@ -17656,23 +17632,23 @@
           "entschuldigt": null
         },
         {
-          "nr": 192,
-          "konto": "p-rolle-chefin",
-          "profil": "gf",
+          "nr": 190,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.erinnerungAbsagen#kontrolle",
               "uhr": "2026-11-28T20:55",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "dispo_nachricht",
+              "wert": null,
               "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
@@ -17683,7 +17659,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 193,
+          "nr": 191,
           "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "plan",
@@ -17710,7 +17686,34 @@
           "entschuldigt": null
         },
         {
-          "nr": 194,
+          "nr": 192,
+          "konto": "p-rolle-chefin",
+          "profil": "gf",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|einsatzleiter|passage|dispoNachrichtenRepository.zuruecknehmen#kontrolle",
+              "uhr": "2026-11-28T20:57",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "dispo_nachricht",
+              "zustand": "absent",
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 193,
           "konto": "p-rolle-fahrgemeinschaft",
           "profil": "fahrgemeinschaft",
           "wirtSchirm": "(l'écran courant)",
@@ -17723,7 +17726,34 @@
           "lesungen": [
             {
               "geste": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.wiederOeffnen#kontrolle",
-              "uhr": "2026-11-28T20:57",
+              "uhr": "2026-11-28T20:59",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "fahrgemeinschaft_sonstiges",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 194,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.wiederOeffnen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.wiederOeffnen#kontrolle",
+              "uhr": "2026-11-28T20:59",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "fahrgemeinschaft_sonstiges",
@@ -17738,23 +17768,23 @@
         },
         {
           "nr": 195,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
+          "konto": "p-rolle-fuhrpark",
+          "profil": "fuhrpark",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.wiederOeffnen#kontrolle",
+          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|fahrgemeinschaft|passage|fgProblemRepository.wiederOeffnen#kontrolle",
-              "uhr": "2026-11-28T20:57",
+              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
+              "uhr": "2026-11-28T21:01",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "fahrgemeinschaft_sonstiges",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -17770,14 +17800,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
+          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.ereignisLoeschen#kontrolle",
-              "uhr": "2026-11-28T20:59",
+              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
+              "uhr": "2026-11-28T21:03",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -17792,19 +17822,19 @@
         },
         {
           "nr": 197,
-          "konto": "p-rolle-fuhrpark",
-          "profil": "fuhrpark",
+          "konto": "p-rolle-chefin",
+          "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
+          "nach": "2026-11-28|gf|passage|koordinationRepository.berichtWiederherstellen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|fuhrpark|passage|fuhrparkRepository.fahrzeugDokumentLoeschen#kontrolle",
-              "uhr": "2026-11-28T21:01",
+              "geste": "2026-11-28|gf|passage|koordinationRepository.berichtWiederherstellen#kontrolle",
+              "uhr": "2026-11-28T21:08",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -17819,33 +17849,6 @@
         },
         {
           "nr": 198,
-          "konto": "p-rolle-chefin",
-          "profil": "gf",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|gf|passage|koordinationRepository.berichtWiederherstellen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|gf|passage|koordinationRepository.berichtWiederherstellen#kontrolle",
-              "uhr": "2026-11-28T21:06",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 199,
           "konto": "p-rolle-material",
           "profil": "material",
           "wirtSchirm": "(l'écran courant)",
@@ -17858,7 +17861,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|material|passage|koordinationRepository.entscheidungAblehnen#kontrolle",
-              "uhr": "2026-11-28T21:08",
+              "uhr": "2026-11-28T21:10",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "entscheidung_abgelehnt",
@@ -17872,7 +17875,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 200,
+          "nr": 199,
           "konto": "p-rolle-lnb",
           "profil": "lnb",
           "wirtSchirm": "(l'écran courant)",
@@ -17885,7 +17888,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T21:10",
+              "uhr": "2026-11-28T21:12",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "entscheidung_aufschub_zurueckgenommen",
@@ -17899,7 +17902,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 201,
+          "nr": 200,
           "konto": "p-rolle-kraftstoff",
           "profil": "kraftstoff",
           "wirtSchirm": "(l'écran courant)",
@@ -17912,7 +17915,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T21:12",
+              "uhr": "2026-11-28T21:14",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "entscheidung_geoeffnet",
@@ -17926,7 +17929,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 202,
+          "nr": 201,
           "konto": "p-rolle-einsatzleiter",
           "profil": "einsatzleiter",
           "wirtSchirm": "(l'écran courant)",
@@ -17939,7 +17942,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|gf|passage|koordinationRepository.todoPruefungAufheben#kontrolle",
-              "uhr": "2026-11-28T21:15",
+              "uhr": "2026-11-28T21:18",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "aufgabe_pruefung_aufgehoben",
@@ -17953,7 +17956,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 203,
+          "nr": 202,
           "konto": "p-vt2609-m09",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -17966,7 +17969,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.bewegungStornieren#kontrolle",
-              "uhr": "2026-11-28T21:19",
+              "uhr": "2026-11-28T21:21",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "kraftstoff_bewegung_storno",
@@ -17980,7 +17983,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 204,
+          "nr": 203,
           "konto": "m01-jonas-weber",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -17993,7 +17996,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.doppelVersuchVerwerfen#kontrolle",
-              "uhr": "2026-11-28T21:21",
+              "uhr": "2026-11-28T21:23",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "tankbeleg_doppelt_verworfen",
@@ -18007,7 +18010,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 205,
+          "nr": 204,
           "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -18020,7 +18023,34 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lohn|passage|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
-              "uhr": "2026-11-28T21:22",
+              "uhr": "2026-11-28T21:25",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "kraftstoff_lohnabzug",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 205,
+          "konto": "p-rolle-kraftstoff",
+          "profil": "kraftstoff",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lohn|passage|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lohn|passage|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
+              "uhr": "2026-11-28T21:25",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "kraftstoff_lohnabzug",
@@ -18035,33 +18065,6 @@
         },
         {
           "nr": 206,
-          "konto": "p-rolle-kraftstoff",
-          "profil": "kraftstoff",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lohn|passage|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lohn|passage|kraftstoffRepository.lohnabzugAblehnen#kontrolle",
-              "uhr": "2026-11-28T21:22",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "kraftstoff_lohnabzug",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 207,
           "konto": "p-vt2609-m03",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -18074,7 +18077,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.pruefungWiederOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:23",
+              "uhr": "2026-11-28T21:26",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "tankbeleg_korrektur",
@@ -18088,7 +18091,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 208,
+          "nr": 207,
           "konto": "p-vt2609-m09",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -18101,7 +18104,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.rueckzahlungWiederOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:25",
+              "uhr": "2026-11-28T21:27",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "kraftstoff_rueckzahlung",
@@ -18115,7 +18118,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 209,
+          "nr": 208,
           "konto": "p-rolle-statistiker",
           "profil": "statistiker",
           "wirtSchirm": "(l'écran courant)",
@@ -18128,7 +18131,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|statistiker|passage|erloesSchichtRepository.entfernen#kontrolle",
-              "uhr": "2026-11-28T21:26",
+              "uhr": "2026-11-28T21:28",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -18142,7 +18145,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 210,
+          "nr": 209,
           "konto": "p-vt2609-m13",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -18155,7 +18158,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle",
-              "uhr": "2026-11-28T21:28",
+              "uhr": "2026-11-28T21:30",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_abgelehnt",
@@ -18169,7 +18172,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 211,
+          "nr": 210,
           "konto": "p-rolle-einsatzleiter",
           "profil": "einsatzleiter",
           "wirtSchirm": "(l'écran courant)",
@@ -18182,7 +18185,34 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle",
-              "uhr": "2026-11-28T21:28",
+              "uhr": "2026-11-28T21:30",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "ln_abgelehnt_eskalation",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 211,
+          "konto": "p-rolle-projektmanager",
+          "profil": "projektmanager",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle",
+              "uhr": "2026-11-28T21:30",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_abgelehnt_eskalation",
@@ -18197,33 +18227,6 @@
         },
         {
           "nr": 212,
-          "konto": "p-rolle-projektmanager",
-          "profil": "projektmanager",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lnb|passage|lnManagementRepository.ablehnen#kontrolle",
-              "uhr": "2026-11-28T21:28",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "ln_abgelehnt_eskalation",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 213,
           "konto": "p-vt2609-m02",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -18236,7 +18239,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnManagementRepository.akzeptanzZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T21:30",
+              "uhr": "2026-11-28T21:32",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_akzeptanz_zurueck",
@@ -18250,7 +18253,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 214,
+          "nr": 213,
           "konto": "p-vt2609-m07",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -18263,11 +18266,38 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnManagementRepository.entkoppeln#kontrolle",
-              "uhr": "2026-11-28T21:32",
+              "uhr": "2026-11-28T21:34",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_entkoppelt",
               "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 214,
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
+              "uhr": "2026-11-28T21:36",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -18283,14 +18313,14 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
+          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|lnb|passage|lnManagementRepository.tankbelegZuordnungVerwerfen#kontrolle",
-              "uhr": "2026-11-28T21:33",
+              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
+              "uhr": "2026-11-28T21:37",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -18305,33 +18335,6 @@
         },
         {
           "nr": 216,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T21:34",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 217,
           "konto": "p-rolle-master",
           "profil": "master",
           "wirtSchirm": "(l'écran courant)",
@@ -18344,7 +18347,34 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T21:36",
+              "uhr": "2026-11-28T21:39",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "ln_erwartung_zurueckgenommen",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 217,
+          "konto": "p-rolle-chefin",
+          "profil": "gf",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
+              "uhr": "2026-11-28T21:39",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_erwartung_zurueckgenommen",
@@ -18359,8 +18389,8 @@
         },
         {
           "nr": 218,
-          "konto": "p-rolle-chefin",
-          "profil": "gf",
+          "konto": "p-rolle-teamleiter",
+          "profil": "teamleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -18371,7 +18401,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T21:36",
+              "uhr": "2026-11-28T21:39",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_erwartung_zurueckgenommen",
@@ -18386,8 +18416,8 @@
         },
         {
           "nr": 219,
-          "konto": "p-rolle-teamleiter",
-          "profil": "teamleiter",
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -18398,7 +18428,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T21:36",
+              "uhr": "2026-11-28T21:39",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_erwartung_zurueckgenommen",
@@ -18413,8 +18443,8 @@
         },
         {
           "nr": 220,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
+          "konto": "p-rolle-qm",
+          "profil": "qm",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -18425,7 +18455,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T21:36",
+              "uhr": "2026-11-28T21:39",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_erwartung_zurueckgenommen",
@@ -18440,33 +18470,6 @@
         },
         {
           "nr": 221,
-          "konto": "p-rolle-qm",
-          "profil": "qm",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T21:36",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "ln_erwartung_zurueckgenommen",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 222,
           "konto": "p-rolle-master",
           "profil": "master",
           "wirtSchirm": "(l'écran courant)",
@@ -18479,7 +18482,34 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:38",
+              "uhr": "2026-11-28T21:41",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "ln_kw_geoeffnet",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 222,
+          "konto": "p-rolle-chefin",
+          "profil": "gf",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
+              "uhr": "2026-11-28T21:41",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_kw_geoeffnet",
@@ -18494,8 +18524,8 @@
         },
         {
           "nr": 223,
-          "konto": "p-rolle-chefin",
-          "profil": "gf",
+          "konto": "p-rolle-teamleiter",
+          "profil": "teamleiter",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -18506,7 +18536,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:38",
+              "uhr": "2026-11-28T21:41",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_kw_geoeffnet",
@@ -18521,8 +18551,8 @@
         },
         {
           "nr": 224,
-          "konto": "p-rolle-teamleiter",
-          "profil": "teamleiter",
+          "konto": "p-rolle-lnb",
+          "profil": "lnb",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -18533,7 +18563,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:38",
+              "uhr": "2026-11-28T21:41",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_kw_geoeffnet",
@@ -18548,8 +18578,8 @@
         },
         {
           "nr": 225,
-          "konto": "p-rolle-lnb",
-          "profil": "lnb",
+          "konto": "p-rolle-qm",
+          "profil": "qm",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
@@ -18560,7 +18590,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:38",
+              "uhr": "2026-11-28T21:41",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "ln_kw_geoeffnet",
@@ -18575,23 +18605,23 @@
         },
         {
           "nr": 226,
-          "konto": "p-rolle-qm",
-          "profil": "qm",
+          "konto": "p-rolle-chefin",
+          "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
+          "nach": "2026-11-28|gf|passage|notationRepository.bewertungLoeschen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:38",
+              "geste": "2026-11-28|gf|passage|notationRepository.bewertungLoeschen#kontrolle",
+              "uhr": "2026-11-28T21:43",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "ln_kw_geoeffnet",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -18607,33 +18637,6 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|gf|passage|notationRepository.bewertungLoeschen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|gf|passage|notationRepository.bewertungLoeschen#kontrolle",
-              "uhr": "2026-11-28T21:40",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 228,
-          "konto": "p-rolle-chefin",
-          "profil": "gf",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
           "nach": "2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
@@ -18641,7 +18644,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle",
-              "uhr": "2026-11-28T21:42",
+              "uhr": "2026-11-28T21:45",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -18655,7 +18658,7 @@
           "entschuldigt": "le geste n'est pas jouable à l'écran : porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle"
         },
         {
-          "nr": 229,
+          "nr": 228,
           "konto": "p-rolle-chefin",
           "profil": "gf",
           "wirtSchirm": "(l'écran courant)",
@@ -18668,7 +18671,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|gf|passage|notationRepository.stellungnahmeLoeschen#kontrolle",
-              "uhr": "2026-11-28T21:44",
+              "uhr": "2026-11-28T21:47",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -18682,7 +18685,7 @@
           "entschuldigt": "le geste n'est pas jouable à l'écran : porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|gf|passage-ecran-final|notationRepository.stellungnahmeLoeschen#kontrolle"
         },
         {
-          "nr": 230,
+          "nr": 229,
           "konto": "p-rolle-projektmanager",
           "profil": "projektmanager",
           "wirtSchirm": "(l'écran courant)",
@@ -18695,7 +18698,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|projektmanager|passage|projekteRepository.varianteVerwerfen#kontrolle",
-              "uhr": "2026-11-28T21:46",
+              "uhr": "2026-11-28T21:49",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -18709,7 +18712,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 231,
+          "nr": 230,
           "konto": "p-rolle-kraftstoff",
           "profil": "kraftstoff",
           "wirtSchirm": "(l'écran courant)",
@@ -18722,7 +18725,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|master|passage|dossierRepository.wiederOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:48",
+              "uhr": "2026-11-28T21:51",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "entscheidung_geoeffnet (reprise d'une décision, par la Koordination)",
@@ -18732,7 +18735,7 @@
             },
             {
               "geste": "2026-11-28|master|passage|dossierRepository.wiederOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:48",
+              "uhr": "2026-11-28T21:51",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "entscheidung_aufschub_zurueckgenommen (reprise d'un report, par la Koordination)",
@@ -18746,7 +18749,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 232,
+          "nr": 231,
           "konto": "p-vt2609-m05",
           "profil": "mitarbeiter",
           "wirtSchirm": "(l'écran courant)",
@@ -18759,7 +18762,34 @@
           "lesungen": [
             {
               "geste": "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
-              "uhr": "2026-11-28T21:50",
+              "uhr": "2026-11-28T21:53",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "unterkunft_zugewiesen",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 232,
+          "konto": "p-vt2609-m11",
+          "profil": "mitarbeiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+              "uhr": "2026-11-28T21:55",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "unterkunft_zugewiesen",
@@ -18774,23 +18804,23 @@
         },
         {
           "nr": 233,
-          "konto": "p-vt2609-m11",
-          "profil": "mitarbeiter",
+          "konto": "p-rolle-unterkunft",
+          "profil": "unterkunft",
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
           ],
           "lesungen": [
             {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.belegungWiederOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:52",
+              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
+              "uhr": "2026-11-28T21:57",
               "p5": "cloche",
               "anker": "glocke",
-              "wert": "unterkunft_zugewiesen",
-              "zustand": null,
+              "wert": null,
+              "zustand": "absent",
               "kontoFehler": null,
               "entschuldigt": null
             }
@@ -18806,33 +18836,6 @@
           "wirtSchirm": "(l'écran courant)",
           "pfad": null,
           "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.loeschen#kontrolle",
-              "uhr": "2026-11-28T21:54",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": null,
-              "zustand": "absent",
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 235,
-          "konto": "p-rolle-unterkunft",
-          "profil": "unterkunft",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
           "nach": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
           "voletAnker": [
             "schale-glocke-knopf"
@@ -18840,7 +18843,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
-              "uhr": "2026-11-28T21:56",
+              "uhr": "2026-11-28T21:58",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "unterkunft_belegung_beendet",
@@ -18854,7 +18857,7 @@
           "entschuldigt": "le geste n'est pas jouable à l'écran : porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|verwaltung|passage-ecran-final|unterkunftRepository.mitarbeiterEntfernt#kontrolle"
         },
         {
-          "nr": 236,
+          "nr": 235,
           "konto": "p-rolle-unterkunft",
           "profil": "unterkunft",
           "wirtSchirm": "(l'écran courant)",
@@ -18867,7 +18870,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|unterkunft|passage|unterkunftRepository.zahlungLoeschen#kontrolle",
-              "uhr": "2026-11-28T21:56",
+              "uhr": "2026-11-28T21:59",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -18881,7 +18884,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 237,
+          "nr": 236,
           "konto": "p-rolle-unterkunft",
           "profil": "unterkunft",
           "wirtSchirm": "(l'écran courant)",
@@ -18894,7 +18897,34 @@
           "lesungen": [
             {
               "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:57",
+              "uhr": "2026-11-28T22:00",
+              "p5": "cloche",
+              "anker": "glocke",
+              "wert": "unterkunft_zuordnung_wieder_geoeffnet",
+              "zustand": null,
+              "kontoFehler": null,
+              "entschuldigt": null
+            }
+          ],
+          "fehlt": null,
+          "tuerQuelle": null,
+          "entschuldigt": null
+        },
+        {
+          "nr": 237,
+          "konto": "p-rolle-einsatzleiter",
+          "profil": "einsatzleiter",
+          "wirtSchirm": "(l'écran courant)",
+          "pfad": null,
+          "ueberall": true,
+          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+          "voletAnker": [
+            "schale-glocke-knopf"
+          ],
+          "lesungen": [
+            {
+              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+              "uhr": "2026-11-28T22:00",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "unterkunft_zuordnung_wieder_geoeffnet",
@@ -18909,33 +18939,6 @@
         },
         {
           "nr": 238,
-          "konto": "p-rolle-einsatzleiter",
-          "profil": "einsatzleiter",
-          "wirtSchirm": "(l'écran courant)",
-          "pfad": null,
-          "ueberall": true,
-          "nach": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
-          "voletAnker": [
-            "schale-glocke-knopf"
-          ],
-          "lesungen": [
-            {
-              "geste": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
-              "uhr": "2026-11-28T21:57",
-              "p5": "cloche",
-              "anker": "glocke",
-              "wert": "unterkunft_zuordnung_wieder_geoeffnet",
-              "zustand": null,
-              "kontoFehler": null,
-              "entschuldigt": null
-            }
-          ],
-          "fehlt": null,
-          "tuerQuelle": null,
-          "entschuldigt": null
-        },
-        {
-          "nr": 239,
           "konto": "p-rolle-lnb",
           "profil": "lnb",
           "wirtSchirm": "(l'écran courant)",
@@ -18948,7 +18951,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|lnb|passage|dokumentAblage.akzeptanzZuruecknehmen#kontrolle",
-              "uhr": "2026-11-28T22:02",
+              "uhr": "2026-11-28T22:04",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -18962,7 +18965,7 @@
           "entschuldigt": null
         },
         {
-          "nr": 240,
+          "nr": 239,
           "konto": "p-rolle-material",
           "profil": "material",
           "wirtSchirm": "(l'écran courant)",
@@ -18975,7 +18978,7 @@
           "lesungen": [
             {
               "geste": "2026-11-28|material|passage|materialRepository.annahmeKorrigieren#kontrolle",
-              "uhr": "2026-11-28T22:03",
+              "uhr": "2026-11-28T22:06",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "material_uebergabe_annahme",
@@ -32808,7 +32811,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.exportieren#kontrolle",
-              "uhr": "2026-12-04T19:46",
+              "uhr": "2026-12-04T19:47",
               "p5": "dokument-ansicht",
               "anker": "dokument.pdf",
               "wert": null,
@@ -32836,7 +32839,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.heruntergeladen#kontrolle",
-              "uhr": "2026-12-04T19:48",
+              "uhr": "2026-12-04T19:49",
               "p5": "dokument-ansicht",
               "anker": "dokument.pdf",
               "wert": null,
@@ -32863,7 +32866,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.erinnern#kontrolle",
-              "uhr": "2026-12-04T20:18",
+              "uhr": "2026-12-04T20:19",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -32890,7 +32893,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.markAlleGelesen#kontrolle",
-              "uhr": "2026-12-04T20:18",
+              "uhr": "2026-12-04T20:19",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -32917,7 +32920,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.markGelesen#kontrolle",
-              "uhr": "2026-12-04T20:19",
+              "uhr": "2026-12-04T20:20",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -32945,7 +32948,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|projektmanager|ohne-m2|aktenRepository.punktGeprueft#kontrolle",
-              "uhr": "2026-12-04T20:21",
+              "uhr": "2026-12-04T20:22",
               "p5": "baustellen-checkliste",
               "anker": "objekt",
               "wert": null,
@@ -32972,7 +32975,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.ablehnen#kontrolle",
-              "uhr": "2026-12-04T21:18",
+              "uhr": "2026-12-04T21:19",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -32999,7 +33002,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.ablehnungGrundKorrigieren#kontrolle",
-              "uhr": "2026-12-04T21:18",
+              "uhr": "2026-12-04T21:19",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33026,7 +33029,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.bestaetigen#kontrolle",
-              "uhr": "2026-12-04T21:19",
+              "uhr": "2026-12-04T21:20",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33053,7 +33056,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.letzteLesemarkierungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:19",
+              "uhr": "2026-12-04T21:20",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33080,7 +33083,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.markUngelesen#kontrolle",
-              "uhr": "2026-12-04T21:32",
+              "uhr": "2026-12-04T21:33",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33107,7 +33110,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|ohne-m2|notificationsRepository.quittungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:35",
+              "uhr": "2026-12-04T21:36",
               "p5": "cloche",
               "anker": "schale-glocke-panel",
               "wert": null,
@@ -33134,7 +33137,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagVerwerfen#kontrolle",
-              "uhr": "2026-12-04T21:37",
+              "uhr": "2026-12-04T21:38",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
@@ -33161,7 +33164,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
-              "uhr": "2026-12-04T21:39",
+              "uhr": "2026-12-04T21:40",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé)",
@@ -33188,7 +33191,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerWiederOeffnen#kontrolle",
-              "uhr": "2026-12-04T21:39",
+              "uhr": "2026-12-04T21:40",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "dokumentregister_zeiger (« Zurückgenommene Zuordnung wurde wieder geöffnet », seulement pour un Zeiger confirmé) (l'Administrator lit toute adresse dispo)",
@@ -33215,7 +33218,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|mitarbeiter|passage|kraftstoffRepository.tuevAbweisen#kontrolle",
-              "uhr": "2026-12-04T21:40",
+              "uhr": "2026-12-04T21:41",
               "p5": "cloche",
               "anker": "glocke",
               "wert": "fahrzeug_tuev",
@@ -33242,7 +33245,7 @@
           "lesungen": [
             {
               "geste": "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
-              "uhr": "2026-12-04T21:44",
+              "uhr": "2026-12-04T21:45",
               "p5": "cloche",
               "anker": "glocke",
               "wert": null,
