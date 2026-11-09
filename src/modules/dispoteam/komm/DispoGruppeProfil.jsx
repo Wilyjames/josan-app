@@ -14,7 +14,7 @@
 //  tout ceci n'apparaît : l'écran reste celui d'avant.
 // ============================================================
 import { useState } from "react";
-import { compressImage } from "../../../lib/files.js";
+import BildZuschnitt from "../../gemeinsam/BildZuschnitt.jsx";   // KOMM-12 : recadrer avant de poser, fond blanc (plus de noir)
 import { bildGueltig } from "../../chat/gruppen.js";
 import { tt } from "../../../i18n.js";
 
@@ -26,13 +26,12 @@ export default function DispoGruppeProfil({ profil, onSpeichern, onZu, toast = n
   const [laeuft, setLaeuft] = useState(false);
   const n = name.trim();
 
-  const waehlen = async (f) => {
-    if (!f) return;
-    try {
-      const d = await compressImage(f, 256, 0.85);
-      if (!bildGueltig(d)) { if (toast) toast(tt("Bitte ein Foto (PNG, JPEG oder WebP) wählen."), "warn"); return; }
-      setBild(d); setBildSetzen(true);
-    } catch { if (toast) toast(tt("Das Foto konnte nicht gelesen werden."), "err"); }
+  const [zuschnitt, setZuschnitt] = useState(null);   // le fichier choisi, en cours de recadrage
+  const waehlen = (f) => { if (f) setZuschnitt(f); };
+  const zugeschnitten = (d) => {
+    setZuschnitt(null);
+    if (!bildGueltig(d)) { if (toast) toast(tt("Bitte ein Foto (PNG, JPEG oder WebP) wählen."), "warn"); return; }
+    setBild(d); setBildSetzen(true);
   };
 
   const speichern = async () => {
@@ -57,14 +56,16 @@ export default function DispoGruppeProfil({ profil, onSpeichern, onZu, toast = n
 
         <span className="lbl">{tt("Gruppenbild")}</span>
         <div className="tg-bild-zeile">
-          {bild ? <span className="av grp km-av-foto" style={{ backgroundImage: "url(" + bild + ")" }} role="img" aria-label={tt("Gruppenbild")} />
+          {bild ? <span className="av grp km-av-foto" style={{ backgroundImage: "url(" + bild + ")", backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "#fff" }} role="img" aria-label={tt("Gruppenbild")} />
             : <span className="av grp" aria-hidden="true" />}
           <label className="tg-knopf tg-datei">{tt("Gruppenbild wählen")}
             <input type="file" accept="image/png,image/jpeg,image/webp" data-anker="team.dispogruppe.bild"
-              onChange={(e) => waehlen(e.target.files && e.target.files[0])} /></label>
+              onChange={(e) => { waehlen(e.target.files && e.target.files[0]); e.target.value = ""; }} /></label>
           {bild && <button type="button" className="linkbtn" onClick={() => { setBild(null); setBildSetzen(true); }} data-anker="team.dispogruppe.bild.weg">{tt("Bild entfernen")}</button>}
         </div>
 
+        {zuschnitt && <BildZuschnitt datei={zuschnitt} tt={tt} onFertig={zugeschnitten}
+          onAbbrechen={(m) => { setZuschnitt(null); if (m && toast) toast(m, "err"); }} />}
         <div className="m-actions">
           <button type="button" className="btn-ghost" onClick={onZu}>{tt("Abbrechen")}</button>
           <button type="button" className="btn-prim" disabled={!n || laeuft} title={!n ? tt("Zuerst einen Gruppennamen eingeben") : undefined}

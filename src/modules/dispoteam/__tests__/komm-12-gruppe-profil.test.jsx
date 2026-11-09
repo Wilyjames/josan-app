@@ -84,7 +84,8 @@ describe("KOMM-12 · le profil d'un groupe", () => {
     expect(g).toContain('rpc("dispo_gruppe_profil_setzen"');
     expect(g).toMatch(/p_name: name, p_beschreibung: beschreibung, p_bild: bild, p_bild_setzen: !!bildSetzen/);
     const f = readFileSync("src/modules/dispoteam/komm/DispoGruppeProfil.jsx", "utf8");
-    expect(f).toContain("compressImage(f, 256, 0.85)");   // la photo est compressée avant de partir
+    // 09.11 (Wilfrid : « bien cropper… ça la noircit ») : la photo passe par le recadrage (256 px, fond blanc) avant de partir
+    expect(f).toMatch(/\{zuschnitt && <BildZuschnitt datei=\{zuschnitt\}[^>]*onFertig=\{zugeschnitten\}/);
     expect(f).toContain("bildGueltig(d)");                // et vérifiée, comme pour les groupes de Team
   });
 });
