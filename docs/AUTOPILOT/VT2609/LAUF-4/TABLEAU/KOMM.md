@@ -997,6 +997,6 @@ eslint 0. Porte (bandes tol. 3, KOPF=auf) : dk-profil 5,48 ; hausses dues au con
   ombrées ; bureau et téléphone, clair et sombre. team-taps 4 tailles VERT, team-v39 14 tailles VERT, bancs komm VERT. Porte palette :
   dk-mitteilungen 6,13 % ROUGE « écart voulu, ordre de Wilfrid 09.11 ~00:20Z » (aucune borne montée), dk-profil 5,99 %, téléphone ≤ 9,74 %.
   Captures avant | après : RAPPORTS/KOMM-11/premium.
-- 09.11 ~03:55Z · KOMM-11 · A 02:31Z : au bureau (≥ 1024), sans choix gardé, le bloc du haut est MONTRÉ (recherche + puces comme la maquette),
+- 09.11 ~02:50Z · KOMM-11 · A 02:31Z : au bureau (≥ 1024), sans choix gardé, le bloc du haut est MONTRÉ (recherche + puces comme la maquette),
   téléphone masqué, choix gardé par appareil prioritaire ; le bilan planFolger « Aus dem Wochenplan abgeleitet … » (data-typ="plan") n'est
   pas rendu dans Team. team-taps 1440/1024/390 VERT, mutant kopfbureau ROUGE ; komm-kopf-bureau.test VERT (①②③).
