@@ -17,6 +17,7 @@ import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
+import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js";
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
@@ -165,7 +166,7 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
   const importieren = async (file) => {
     if (!file) return;
     try {
-      const [{ leseWorkbook }, { lvAusWorkbook, loseZusammenfuehren }] = await Promise.all([import("../../../lib/excel.js"), import("../lvImport.js")]);
+      const { leseWorkbook } = await import("../../../lib/excel.js");   // chunk existant (chargé à la demande) ; lvImport est pur, sans xlsx
       const r = lvAusWorkbook(leseWorkbook(new Uint8Array(await file.arrayBuffer())));
       if (!r.lose.length) { melde(tt("Keine LV-Tabelle gefunden (Spalten Positionen · Kurztext · Preis · Menge - LV).")); return; }
       await speichern((p) => ({ vertrag: { ...(p.vertrag || {}), ...r.vertrag }, lose: loseZusammenfuehren(p.lose || [], r.lose) }));

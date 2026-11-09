@@ -9,10 +9,26 @@
 //  Le Rest-LV de la feuille n'est pas lu non plus : l'app le recalcule sur
 //  TOUTES les LN (le modèle Excel n'en soustrayait que trois).
 // ============================================================
-import * as XLSX from "xlsx";
 import { clean } from "../../lib/format.js";
 import { einheitAusKurztext } from "./lvLose.js";
 
+// Sans `xlsx` : la feuille SheetJS est un objet { "A1": { v }, "!ref": "A1:Z27" } — on la lit
+// directement. Le module reste pur et ne crée aucun chunk de plus (MAX_ASSETS du build).
+const colNr = (lettres) => [...lettres].reduce((n, c) => n * 26 + (c.charCodeAt(0) - 64), 0) - 1;
+const zelle = (a) => { const m = /^([A-Z]+)(\d+)$/.exec(a); return m ? { c: colNr(m[1]), r: +m[2] - 1 } : null; };
+const colBuchst = (c) => { let s = ""; for (let n = c + 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s; return s; };
+export function blattZeilen(ws) {
+  const ref = String((ws && ws["!ref"]) || "").split(":");
+  const a = zelle(ref[0] || ""), b = zelle(ref[1] || ref[0] || "");
+  if (!a || !b) return [];
+  const rows = [];
+  for (let r = a.r; r <= b.r; r++) {
+    const zeile = [];
+    for (let c = 0; c <= b.c; c++) { const x = ws[colBuchst(c) + (r + 1)]; zeile.push(x ? (x.v ?? x.w ?? "") : ""); }
+    rows.push(zeile);
+  }
+  return rows;
+}
 const norm = (s) => clean(s).toLowerCase().replace(/[\s.\-–]+/g, "");
 const zahl = (v) => {
   if (typeof v === "number") return v;
@@ -31,7 +47,7 @@ export function zeitraumAus(text) {
 const META = { vergabenr: "vergabeNr", massnahme: "massnahme", maßnahme: "massnahme", projektnr: "projektNr", projekt: "titel", zeitraum: "zeitraum", bestellnr: "bestellNr" };
 
 function blattLesen(ws, name) {
-  const rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" });
+  const rows = blattZeilen(ws);
   const kopf = rows.findIndex((r, i) => i < 40 && r.some((c) => norm(c) === "positionen") && r.some((c) => norm(c) === "mengelv"));
   if (kopf < 0) return null;
   const meta = { auftraggeber: "" };
