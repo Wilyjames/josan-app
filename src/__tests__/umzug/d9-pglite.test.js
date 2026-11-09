@@ -187,7 +187,11 @@ async function serverKarte(karte) {
 }
 async function frisch(key, wert, karte, domaene) {
   KEY = key; mess = messNeu(); antworten.length = 0; netzAus = false;
+  // mise en place = maintenance : sans les claims laissés par un appareil (G41, 110100, juge les journaux sous « authenticated »)
+  const claims = (await q("select coalesce(current_setting('request.jwt.claims', true), '') c"))[0].c;
+  await q("select set_config('request.jwt.claims', '', false)");
   await q("delete from public.app_state where key = $1", [key]);
+  await q("select set_config('request.jwt.claims', $1, false)", [claims]);
   await q("delete from public.kv_zeilen where schluessel = $1", [key]);
   await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [key, JSON.stringify(wert)]);
   if (domaene) await q("select public.kv_zeilen_rueckfuellen($1, true)", [domaene]);   // Runbook : Rückfüllen vor dem Einschalten
