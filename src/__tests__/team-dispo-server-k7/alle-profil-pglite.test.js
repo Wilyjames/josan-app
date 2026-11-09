@@ -1,18 +1,18 @@
 // ============================================================
-//  09.11.2026 · LAUF 4 · KOMM-12 — 20261109120000 : « Alle Mitarbeiter » a un NOM, une DESCRIPTION
+//  09.11.2026 · LAUF 4 · KOMM-12 — 20261109110700 : « Alle Mitarbeiter » a un NOM, une DESCRIPTION
 //  et une PHOTO (Wilfrid : « on doit pouvoir changer ce groupe photo de profil et même le renommer »).
 //   ① au départ « Alle Mitarbeiter », sans photo ; tout compte connecté le lit (Mitarbeiter compris) ;
 //   ② un Verwalter (sonder.betriebsregeln, droit EXISTANT) change nom, description, photo ;
 //   ③ sans le droit (Dispo ou Mitarbeiter) : 42501, rien n'a bougé ; anonyme : 42501 à la lecture ;
 //   ④ refusés : nom vide/trop long, description trop longue, photo qui n'en est pas une (22023) ;
 //   ⑤ ce qui est remplacé est ARCHIVÉ ; la photo se retire avec le drapeau ;
-//   ⑥ les deux tables sont classées (WACHE ①). Mutants à la fin. Rouge sans 20261109120000.
+//   ⑥ les deux tables sont classées (WACHE ①). Mutants à la fin. Rouge sans 20261109110700.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, eins, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
 
-export const ALLE_PROFIL = "20261109120000_komm12_alle_kanal_profil.sql";
+export const ALLE_PROFIL = "20261109110700_komm12_alle_kanal_profil.sql";
 const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg==";
 const WEBP = "data:image/webp;base64,UklGRhYAAABXRUJQVlA4TAoAAAAvAAAAAA==";
 

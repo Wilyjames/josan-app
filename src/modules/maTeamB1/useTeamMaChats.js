@@ -16,7 +16,7 @@ import { useSakraKanal } from "../ln/hooks.js";
 import { istSakra } from "../ln/logic.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { chatsZeilen, chatsZahlen } from "./chatsZeilen.js";
-import { alleProfilRepository } from "../chat/alleProfil.js";   // 09.11 KOMM-12 : le nom et la photo de « Alle Mitarbeiter » (20261109120000)
+import { alleProfilRepository } from "../chat/alleProfil.js";   // 09.11 KOMM-12 : le nom et la photo de « Alle Mitarbeiter » (20261109110700)
 import { teamLeser } from "./teamLeser.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 

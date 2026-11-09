@@ -446,7 +446,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const gLaden = useCallback(() => gruppenServer.meine().then((r) => setGStand(r || null), () => setGStand(null)), []);
   useEffect(() => { gLaden(); }, [gLaden]);
   const [gOffen, setGOffen] = useState(null); const [gVerw, setGVerw] = useState(false); const [dgVerw, setDgVerw] = useState(false);
-  // 09.11 KOMM-12 (Wilfrid : « changer la photo de ce groupe et même le renommer ») — « Alle Mitarbeiter » (20261109120000 ; sans elle : le nom d'avant, aucun geste)
+  // 09.11 KOMM-12 (Wilfrid : « changer la photo de ce groupe et même le renommer ») — « Alle Mitarbeiter » (20261109110700 ; sans elle : le nom d'avant, aucun geste)
   const [alleProf, setAlleProf] = useState(null); const [alleVerw, setAlleVerw] = useState(false);
   useEffect(() => { let lebt = true; alleProfilRepository.lesen().then((p) => { if (lebt) setAlleProf(p); }, () => {}); return () => { lebt = false; }; }, []);   /* KOMM-12 : « Ganzes Team » (groupe Dispo) — nom, description, photo */   // « Gruppe umbenennen » (Verwalter seulement)
 

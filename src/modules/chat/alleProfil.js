@@ -1,6 +1,6 @@
 // ============================================================
 //  09.11.2026 · KOMM-12 — le NOM et la PHOTO de « Alle Mitarbeiter » (Wilfrid : « on doit pouvoir changer ce groupe
-//  photo de profil et même le renommer »). Serveur : 20261109120000 (alle_kanal_profil_lesen / _setzen), droit EXISTANT
+//  photo de profil et même le renommer »). Serveur : 20261109110700 (alle_kanal_profil_lesen / _setzen), droit EXISTANT
 //  sonder.betriebsregeln. Tant que la migration n'est pas posée : la lecture rend null → le nom d'avant, aucune photo,
 //  et le geste n'est proposé à personne (darfVerwalten faux). Démo : un magasin local, tout le monde peut l'ouvrir.
 // ============================================================
