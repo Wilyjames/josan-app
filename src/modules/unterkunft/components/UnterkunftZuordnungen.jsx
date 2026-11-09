@@ -238,7 +238,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                     <th className="r">{tt("geplant")}</th><th className="r">{tt("tatsächlich")}</th><th className="no-print" />
                   </tr></thead><tbody>
                     {eigene.map((z) => (
-                      <tr key={z.id}>
+                      <tr key={z.id} data-such-key={"zuordnung:" + z.id}>
                         <td className="b" data-label={tt("Baustelle")}>{z.baustelle}
                           {/* n°101 : pourquoi cette ligne ne pèse pas encore
                               sur la capacité — dit, au lieu d'être caché. */}
@@ -301,7 +301,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                   {beendete.map((z) => {
                     const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
                     return (
-                      <tr key={z.id}>
+                      <tr key={z.id} data-such-key={"zuordnung:" + z.id}>
                         <td className="b" data-label={tt("Unterkunft")}>🏠 {(haus && haus.name) || "—"}</td>
                         <td data-label={tt("Baustelle")}>{z.baustelle}</td>
                         <td className="tnum" data-label={tt("von")}>{z.von}</td>

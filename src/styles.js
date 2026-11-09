@@ -6619,7 +6619,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .dz-leiste>.btn-ghost.fp-typ-on,.dz-kopf.fp-typ-on,.tbl.vw-tbl .btn-ghost.fp-typ-on,.pruef-tab.on{border-color:${C.prim};color:var(--tx-gold);background:${C.primPale};box-shadow:inset 0 0 0 1px ${C.prim}}
 .pruef-tab{transition:background var(--tr),border-color var(--tr),color var(--tr)}
 [data-theme=dark] .dz-leiste>.btn-ghost.fp-typ-on,[data-theme=dark] .dz-kopf.fp-typ-on,[data-theme=dark] .tbl.vw-tbl .btn-ghost.fp-typ-on,[data-theme=dark] .pruef-tab.on{background:#26221A;color:${C.primSoft}}
-@media(max-width:620px){.dz-leiste>.btn-ghost.sm{flex:1 1 auto;justify-content:center}.dz-leiste>.inp.search{flex:1 1 100%;max-width:100%}}
+@media(max-width:620px){.dz-leiste>.btn-ghost.sm{flex:1 1 auto;justify-content:center}.dz-leiste>.fsearch-bar{flex:1 1 100%;max-width:100%}}
 
 /* — L ETAT VIDE DU TERRITOIRE. Une phrase perdue au milieu du blanc n est
      pas un etat : .empty lui donne une forme, une icone et une
@@ -9646,7 +9646,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
       specificite de la regle qui retirait l anneau et viennent apres :
       c est la cascade qui tranche, pas la chance. -- */
 .bname-in:focus-visible,.hinweis-in:focus-visible,.k2-name:focus-visible,
-.fsearch-bar input:focus-visible,.tbl tr[tabindex]:focus-visible,
+.fsearch-bar:focus-within,.tbl tr[tabindex]:focus-visible,
 .chip-pick:focus-visible,.seg button:focus-visible{
  outline:2px solid var(--fokus);outline-offset:2px}
 

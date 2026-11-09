@@ -13,7 +13,7 @@
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
 import { lesbar, lesbarAufHell } from "../../../lib/farbeLesbar.js";
-import { useEffect, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { lnSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L2 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
@@ -325,7 +325,7 @@ export default function LnManagementView(props) {
       && fokusRef.current.scrollIntoView({ block: "center", behavior: "smooth" }), 80);
     return () => clearTimeout(t);
   }, [fokusKey]);
-
+  const suchQuellen = useMemo(() => lnSuchQuellen({ mgmt, statusLabel: (st) => tt((LN_STATUS_META[st] || LN_STATUS_META.angefordert).label), oeffnen: (zielSeg, k) => zuSchirm("ln", k, { extra: { seg: zielSeg }, aktuelleView: "ln" }) }), [mgmt]);   // SUCHE-MODULE L2 : boxen + Tage de la semaine ouverte
   const wTage = week ? wochenTage(week) : [];
 
   if (!week) return <div className="empty">{tt("Keine Woche vorhanden.")}</div>;
@@ -559,7 +559,7 @@ export default function LnManagementView(props) {
       : `${tt("an Sakra")}: ${zz.ziele.join(", ")}`;
     const fokus = fokusKey && fokusKey === e.key;
     return (
-      <div key={e.key} className="ln-card" ref={fokus ? fokusRef : null}
+      <div key={e.key} data-such-key={"tag:" + e.key} className="ln-card" ref={fokus ? fokusRef : null}
         style={fokus ? { outline: `2px solid ${C.amber}`, outlineOffset: 2, borderRadius: 10 } : undefined}>
         {fokus && <div className="hint" style={{ color: lesbar(C.amber), fontWeight: 700 }}>
           ↳ {tt("Aus der Benachrichtigung geöffnet")}</div>}
@@ -868,7 +868,7 @@ export default function LnManagementView(props) {
     // hochladen » reste, c est la voie (c) du Wortlaut §14.
     const bNiemand = !bz.ziele.length;
     return (
-      <div key={box.key} className="ln-card">
+      <div key={box.key} data-such-key={"box:" + box.key} className="ln-card">
         <div className="ln-card-h">
           <span className="ln-card-tag">🗓 {zr}{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</span>
           <b className="ln-card-t">🛠 {box.title}</b>
@@ -1196,7 +1196,7 @@ export default function LnManagementView(props) {
         <Kpi l="Tage komplett (LN & RE)" v={mgmt.zaehlerLaedt ? "…" : `${bilanz.komplett}/${bilanz.gesamt}`} c={C.prim} />{/* AUD-D08-410 (04.11.2026) : un mot = un ensemble (LnKopf.jsx) */}
       </div>
 
-      {/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={bereichVon(seg)} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={bereichZahlen({ zuPruefen: ar.rueckgabe.filter((e) => e.status === "zurueck").length, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={bereichVon(seg)}>
+      <SucheKopf modulId="ln" quellen={suchQuellen} views={["ln"]} view="ln" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Leistungsnachweise durchsuchen")} platzhalter={tt("Baustelle, A-Nummer, Kunde, Sakra oder Mitarbeiter suchen")} kurz={tt("LN durchsuchen")} />{/* 03.11.2026 · die fünf Bereiche (lnBereiche.js) : das Reiterband zeigt die Reiter des gewählten Bereichs, kein Reiter fällt weg. */} <LnBereiche aktiv={bereichVon(seg)} onWahl={setSeg} reiterLabel={LN_REITER_LABEL} da={(s) => (s !== "dossier" || !!dossier) && (s !== "klassisch" || !!klassisch)} zahlen={bereichZahlen({ zuPruefen: ar.rueckgabe.filter((e) => e.status === "zurueck").length, ohneLn: boxBilanz.ohneLn || 0, rechnungen: (rgBilanz.vorschlag || 0) + (rgBilanz.manuell || 0), tankbelege: tankbelege.filter((b) => !b.zugeordnet).length })} /> <div className="plan-toolbar no-print" data-ln-gruppe={bereichVon(seg)}>
         <div className="seg2 wrap ln-reiter" ref={reiterRef}> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" data-anker="ln-volet-ausgabe-rueckgabe" onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")} {ar.rueckgabe.some((e) => e.status === "zurueck") && <span className="seg-badge" title={tt("Rückgaben zu prüfen")} aria-label={tt("Rückgaben zu prüfen")}>{ar.rueckgabe.filter((e) => e.status === "zurueck").length}</span>}</button>
           <button className={seg === "zeitraum" ? "on" : ""} data-gruppe="zuordnung" onClick={() => setSeg("zeitraum")}>{tt("Ohne LN (Zeitraum)")}
             {boxBilanz.ohneLn > 0 && <span className="seg-badge" title={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`} aria-label={`${boxBilanz.ohneLn} ${tt("Baustellen ohne LN in dieser Woche")}`}>{boxBilanz.ohneLn}</span>}</button>

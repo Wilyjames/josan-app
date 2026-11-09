@@ -9,7 +9,7 @@
 //  il n'écrit rien : c'est l'appelant qui décide quoi faire du choix.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { useDatencenter } from "../hooks.js";
 import { katMeta, KATEGORIEN, sichtbareKategorien } from "../logic.js";
@@ -77,9 +77,9 @@ export default function DokumentWaehler({
                 DatencenterView.jsx, donc même classe : `.inp.search`. Deux
                 fichiers voisins portaient deux largeurs différentes (260/240)
                 pour une recherche identique. */}
-            <input className="inp search" value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={tt("Suchen: Name, Zuordnung, Person …")} />
+            <FilterSuche label={tt("Suche")} wert={q}
+              setzen={setQ}
+              platzhalter={tt("Suchen: Name, Zuordnung, Person …")} />
             {/* Le filtre reste disponible même quand une catégorie est imposée :
                 on peut élargir si le document cherché a été re-classé. */}
             <JosanWahl className="inp w-kurz" value={kat || ""}

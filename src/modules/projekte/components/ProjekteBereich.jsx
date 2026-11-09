@@ -10,7 +10,7 @@
 //  personnel, exigences). Les candidats Nachtrag sortent pré-chiffrés ;
 //  l'homme erfasst, reicht ein, la décision du Kunde s'enregistre.
 // ============================================================
-import { Fragment, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js";
+import { Fragment, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { PJ_BEREICHE, PJ_REITER_LABEL } from "../pjBereiche.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm, zielSetzen } from "../../suche/ziel.js"; import { projekteSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10)
 // 04.09.2026, ronde « formatage » : les heures passent par l'autorité de la
@@ -197,7 +197,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const ist = useMemo(() => planIst ? mitIstKorrektur(planIst, projekt, katalog) : null,
     [planIst, projekt, katalog]);
   const projektNachtraege = useMemo(() => nachtraege.filter((n) => projekt && n.projektId === projekt.id)
-    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);
+    .sort((a, b) => String(b.ts).localeCompare(String(a.ts))), [nachtraege, projekt]);   /* SUCHE-MODULE L6 : même projet → l'événement ; autre projet (ou la liste) → l'écran change et SA barre prend la cible au montage. */ const suchKopf = <SucheKopf modulId="projekte" quellen={projekteSuchQuellen({ projekte, nachtraege, label: { status: (x) => tt(NACHTRAG_STATUS_WORT[x] || x) }, oeffnen: (k, pid) => { const ziel = pid || null; setPjSeg("projekte"); if (ziel === offenId) zuSchirm("projekte", k, { aktuelleView: "projekte" }); else { setOffenId(ziel); zielSetzen("projekte", k); } } })} views={["projekte"]} view="projekte" label={tt("Projekte durchsuchen")} platzhalter={tt("Projekt, Kunde, Nummer oder Nachtrag suchen")} kurz={tt("Projekte durchsuchen")} />;
   // n°114 : le cadre du jour, avenants accordés compris — pas celui du
   // premier jour. Sans eux, l'écran criait « dépassé » sur un projet que le
   // client venait justement d'élargir.
@@ -429,7 +429,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
   // ============ ÉTAGE 1 — les cartes projets ============
   if (!projekt) { const pjGruppe = bereichVonSeg(PJ_BEREICHE, pjSeg, "projekte"); const nOffen = nachtraege.filter((n) => ["erfasst", "pruefung", "eingereicht"].includes(n.status)).length; const nOhne = darfSchreiben ? vorschlaege.length : 0; return (
-    <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfSchreiben && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={PJ_BEREICHE} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={PJ_REITER_LABEL} />
+    <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfSchreiben && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={PJ_BEREICHE} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={PJ_REITER_LABEL} />{suchKopf}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.length})</span>
@@ -521,7 +521,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             const hatSoll = Object.values(p.sollStunden || {}).some((v) => v != null && v !== "");
             const abwH = hatSoll ? pIst.gesamtStunden - sollH : null;
             return (
-              <div key={p.id} data-anker="projekte.projekt" className={"kf-item klickbar " + (STUFE_FARBE[pStand.stufe] || "grau")}
+              <div key={p.id} data-anker="projekte.projekt" data-such-key={"projekt:" + p.id} className={"kf-item klickbar " + (STUFE_FARBE[pStand.stufe] || "grau")}
                 onClick={() => setOffenId(p.id)} role="button" tabIndex={0}
                 onKeyDown={(e) => e.key === "Enter" && setOffenId(p.id)}>
                 <div className="kf-item-h">
@@ -667,7 +667,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
      (`hoch474-projekte`, 4 cit., V3 ; décision ④, forme K16), comme
      `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk rf-qm-projekte" data-anker="projekte">
+    <div className="kf-lt stk rf-qm-projekte" data-anker="projekte">{suchKopf}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
           <span className="sec-t" data-anker="projekte.titel">{projekt.titel || projekt.pnr}</span>
@@ -1086,7 +1086,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                  (l'idiome de `notation.notation.schuld-entscheiden`) : la
                  décision se vise alors exactement —
                  `[data-anker="chefin-nachtrag"][data-id=…] [data-wert="genehmigt"]`. */
-              <div key={n.id} className={"kf-item " + (STATUS_CHIP[n.status] || "grau")} data-anker="chefin-nachtrag" data-id={n.id}>
+              <div key={n.id} className={"kf-item " + (STATUS_CHIP[n.status] || "grau")} data-anker="chefin-nachtrag" data-id={n.id} data-such-key={"nachtrag:" + n.id}>
                 <div className="kf-item-h">
                   <span className="kf-chip grau">{n.nr}</span>
                   {/* 17.09.2026 — la pastille disait la CLEF de la machine

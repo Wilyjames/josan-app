@@ -11,7 +11,7 @@
 //  Un « nicht durchgeführt » touche le salaire : le motif est donc obligatoire
 //  et le Mitarbeiter est prévenu (repository).
 // ============================================================
-import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { durchfuehrungSuchQuellen, dfSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -101,7 +101,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
 
   if (!week) return <div className="empty">{tt("Keine Woche geladen.")}</div>;
 
-  const sichtbar = df.liste.filter((z) => filter === "alle" || z.status === "offen");
+  const sichtbar = df.liste.filter((z) => filter === "alle" || z.status === "offen");   /* SUCHE-MODULE L5 : la recherche lit TOUTE la semaine ; arrivée, elle passe sur « alle ». */ const suchKopf = <SucheKopf modulId="durchfuehrung" quellen={durchfuehrungSuchQuellen({ zeilen: df.liste, label: { status: (x) => tt(durchMeta(x).label), tag: (z) => `${tt(DAYS_S[z.tag] || "")} ${z.datum ? dateLabel(z.datum) : ""}`.trim() }, oeffnen: (k) => zuSchirm("durchfuehrung", k, { aktuelleView: "durchfuehrung" }) })} views={["durchfuehrung"]} view="durchfuehrung" beimZiel={() => setFilter("alle")} label={tt("Durchführung durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle oder Tag suchen")} kurz={tt("Durchführung durchsuchen")} />;
 
   // §5.2 — les mois CLOS que touche la semaine affichée. Une semaine peut
   // enjamber deux mois : celui d'avant peut être fermé et celui d'après non.
@@ -320,7 +320,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   };
 
   return (
-    <div className="kf-lt rf-komm rf-komm-df">
+    <div className="kf-lt rf-komm rf-komm-df">{suchKopf}
       {/* §5.2 — LE MOIS EST-IL ENCORE OUVERT ? La règle doit se lire AVANT
           de buter dessus : sur un mois clos, un constat n'est plus un
           constat, c'est une correction — profil autorisé, motif obligatoire,
@@ -523,7 +523,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
             const m = durchMeta(z.status);
             const offenAusfall = ausfallFuer === zeilenId(z);
             return (
-              <div key={zeilenId(z)} data-anker="df.zeile" className={"kf-item " + (z.status === "durchgefuehrt" ? "gruen"
+              <div key={zeilenId(z)} data-anker="df.zeile" data-such-key={dfSchluessel(z)} className={"kf-item " + (z.status === "durchgefuehrt" ? "gruen"
                 : z.status === "nicht_durchgefuehrt" ? "rot" : "")}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">👤 {z.name}</b>
