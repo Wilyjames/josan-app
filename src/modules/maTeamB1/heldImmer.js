@@ -30,9 +30,13 @@ export function heldFuss({ offen = 0, ueberfaellig = 0, antraegeOffen = 0 } = {}
 
 // FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 6) : au bureau le volet droit ne reste pas vide — il ouvre UNE fois,
 // à l'arrivée, le fil du chantier du jour ; sans Einsatz, il garde l'accueil (qui reprend la carte : jour + prochain Einsatz).
-/** Le fil à ouvrir d'office au bureau, ou null (téléphone, pas de héros, pas de chantier aujourd'hui, ligne pas encore lue). */
+// A 01:04Z (décision) : sans Einsatz, le fil Disposition s'ouvre d'office (la carte y mène déjà) ; l'accueil ne reste que
+// si le MA n'a AUCUN fil (ni message ni non-lu).
+/** Le fil à ouvrir d'office au bureau, ou null (téléphone, pas de héros, aucun fil, ligne pas encore lue). */
 export function standardFaden(held, breit, zeilen = []) {
-  if (!breit || !held || held.keinEinsatz || !held.konvId) return null;
+  if (!breit || !held) return null;
+  if (held.keinEinsatz) return (zeilen || []).some((x) => x && !x.archiviert && !x.leer) ? { art: "dispo" } : null;
+  if (!held.konvId) return null;
   const z = (zeilen || []).find((x) => x && x.art === "bau" && x.konvId === held.konvId);
   return z ? { art: "bau", konvId: held.konvId, titel: z.titel } : null;
 }

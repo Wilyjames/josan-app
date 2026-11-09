@@ -25,3 +25,22 @@ export function alsGelesen(msgs, maId, quittiert) {
 // Allgemein et Problem restent à la Disposition (EINREICHEN_ZIEL : problem → disposition).
 export const THEMA_ABTEILUNG = Object.freeze({ lohn: "lohn", kraftstoff: "kraftstoff", material: "material", ln: "ln" });
 export const themaAbteilung = (topic) => (Object.prototype.hasOwnProperty.call(THEMA_ABTEILUNG, topic) ? THEMA_ABTEILUNG[topic] : null);
+
+// FIX-TEAM 09.11 · AUDIT DE PARITÉ G1 (A 00:35Z) : modifier / supprimer SON message dans le fil Dispo pendant 30 minutes —
+// le geste de l'ancien MaChat (App.jsx 407c22c317 l.21437-21440) : frisch = from "ma" et < 30 min ; OK → { …x, text, edit: ISO } ;
+// 🗑 (après confirmation) → retiré de msgs. Au-delà de 30 min : refus, le texte reste dans le champ.
+export const AENDERN_FRIST_MS = 30 * 60000;
+export const ZU_ALT = "Älter als 30 Minuten — diese Nachricht lässt sich nicht mehr ändern. Dein Text bleibt stehen.";
+export const darfAendern = (m, jetzt = new Date()) => !!m && m.from === "ma" && (new Date(jetzt) - new Date(m.ts)) < AENDERN_FRIST_MS;
+export function bearbeiten(msgs, id, roh, jetzt = new Date()) {
+  const t = clean(roh);
+  if (!t) return { ok: false, msgs };
+  const m = (msgs || []).find((x) => x && x.id === id);
+  if (!darfAendern(m, jetzt)) return { ok: false, grund: ZU_ALT, msgs };
+  return { ok: true, msgs: (msgs || []).map((x) => (x && x.id === id ? { ...x, text: t, edit: new Date(jetzt).toISOString() } : x)) };
+}
+export function loeschen(msgs, id, jetzt = new Date()) {
+  const m = (msgs || []).find((x) => x && x.id === id);
+  if (!darfAendern(m, jetzt)) return { ok: false, grund: ZU_ALT, msgs };
+  return { ok: true, msgs: (msgs || []).filter((x) => !(x && x.id === id)) };
+}

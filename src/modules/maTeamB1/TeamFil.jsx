@@ -30,8 +30,8 @@ const KLAMMER = "M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2
 const MEHR = "M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z";
 const zeit = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); };
 
-export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen = false, onZurueck = () => {}, onVoll = null, repo = chatRepository }) {
-  const { schicht, art, archiviert, abteilung } = aktiv;
+export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen = false, onZurueck = () => {}, onVoll = null, onDirekt = null, repo = chatRepository }) {
+  const { schicht, art, archiviert, abteilung, partner } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const rk = useReaktionen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen });   // CH-08
   const [txt, setTxt] = useState(() => aktiv.vorlage || "");
@@ -77,18 +77,31 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
     setBusy(false);
   };
 
-  const titel = art === "abteilung" ? (abteilung && abteilung.label) || "" : (schicht && schicht.baustelle) || "";
+  // FIX-TEAM 09.11 (B1) : un fil « direkt » porte le nom du collègue, sous-titre « Privat · <Baustelle> »
+  const titel = art === "abteilung" ? (abteilung && abteilung.label) || "" : art === "direkt" ? (partner && partner.name) || "" : (schicht && schicht.baustelle) || "";
   const gesperrt = nurLesen || !!archiviert;
   // FIX-TEAM 09.11 : l emoticone de l Abteilung (table partagee src/lib/abteilungIkonen.js) dans l en-tete du fil
-  const g = art === "abteilung" ? abteilungIkone((abteilung && abteilung.id) || "") : null;
+  // FIX-TEAM 09.11 (A 01:32Z, finesse) : la Baustelle (et le fil privé) ont aussi leur disque plein, comme dans la liste —
+  // avant, une maison pâle sur fond pâle, presque invisible (clair et sombre).
+  const g = art === "abteilung" ? abteilungIkone((abteilung && abteilung.id) || "")
+    : { farbe: art === "direkt" ? "var(--mx-team-alle)" : "var(--mx-team-bau)", pfad: art === "direkt" ? IKONE.gruppe : IKONE.bau, motiv: art === "direkt" ? "Privat" : "Baustelle" };
   return (
     <div className="mx-chat mx-team-fil" data-anker="ma-team-b1.fil" data-konv={aktiv.konvId}>
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
-        {g ? <span className="mx-cav" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span> : <span className="mx-cav mx-team-c-gold"><I d={IKONE.bau} /></span>}
-        <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt("Direkt an die Abteilung") : tt("Baustellen-Chat")}</small></span>
+        <span className="mx-cav" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span>
+        <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt("Direkt an die Abteilung") : art === "direkt" ? [tt("Privat"), schicht && schicht.baustelle].filter(Boolean).join(" · ") : tt("Baustellen-Chat")}</small></span>
         {onVoll && <button type="button" className="mx-ib0" data-a="w-voll" aria-label={tt("Alle Funktionen")} title={tt("Alle Funktionen")} onClick={onVoll}><I d={MEHR} /></button>}
       </div>
+      {/* FIX-TEAM 09.11 · AUDIT B1 (A 00:35Z) : les pastilles d'équipe de l'ancien fil (MaChatSchichten « Privat schreiben ») —
+          un collègue = un fil privat (onDirekt → chatRepository.direktOeffnen). Absentes en Nur-Ansicht et sur un fil archivé. */}
+      {art === "gruppe" && onDirekt && !gesperrt && schicht && (schicht.team || []).length > 0 && (
+        <div className="mx-tseg mx-team-kollegen" data-anker="ma-team-b1.kollegen" aria-label={tt("Privat schreiben")}>
+          {schicht.team.map((n) => (
+            <button key={n} type="button" data-a="w-direkt" data-v={n} title={tt("Privat schreiben")} onClick={() => onDirekt(schicht, n)}>
+              <span aria-hidden="true">{"✉"}</span>{String(n).split(" ")[0]}
+            </button>))}
+        </div>)}
       <div className="mx-msgs">
         {anzahl ? konv.list.map((m) => {
           const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);   // S099-4 : l'id tranche, le nom n'est qu'un repli

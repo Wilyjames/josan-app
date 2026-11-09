@@ -16,7 +16,6 @@ import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage } from
 import { KopfSlotPlatz } from "./MaKopfSlot.jsx";
 import { kopfAlt } from "./heuteSchalter.js";
 import { josanUeberKnopf } from "./josanOeffnen.js";
-import { lageOeffnen } from "./lageOeffnen.js";
 import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
 import { kopfMenuSetzen } from "./kopfMenu.js";
 import { useGlockeSaatBereit } from "./paletteSaat.js";
@@ -43,7 +42,7 @@ const MENU_ICON = Object.freeze({ Tutorial: "learn", Suchen: "search" });
 
 /** Les lignes du menu de l'avatar (mx-sheet) : le Profil, puis les autres gestes d'avant, puis « Frag Josan ».
  *  Exporté pour le banc (css fxwi : chaque ligne a un mot lisible). */
-export function KopfGesten({ altEl = null, zu = () => {}, mitLage = false }) {
+export function KopfGesten({ altEl = null, zu = () => {} }) {
   const rechts = rechtsVon(altEl);
   const profil = rechts.find((k) => istHaupt(k) && k.props["data-anker"] === "ma-avatar") || null;
   const neben = rechts.filter((k) => !istHaupt(k) && !istDekoAvatar(k));
@@ -64,9 +63,6 @@ export function KopfGesten({ altEl = null, zu = () => {}, mitLage = false }) {
     <div className="mx-rows" data-anker="ma-kopf-gesten">
       {profil ? zeile(profil, "p") : null}
       {neben.map(zeile)}
-      {/* 09.11 2c (parité) : « Deine Lage » de l'ancien Heute — sur Heute, le menu l'ouvre en feuille (lageOeffnen.js). */}
-      {mitLage ? <button type="button" className="mx-row" data-anker="ma-kopf-lage" onClick={() => { zu(); lageOeffnen(); }}>
-        <span className="mx-ri" aria-hidden="true"><Ic n="list" /></span><span className="mx-tx"><b>{tt("Deine Lage")}</b><small>{tt("Heute, 7 und 30 Tage")}</small></span><Ic n="chev" /></button> : null}
       <button type="button" className="mx-row" data-anker="ma-kopf-josan" onClick={() => { zu(); josanUeberKnopf(); }}>
         <span className="mx-ri" aria-hidden="true"><Ic n="spark" /></span><span className="mx-tx"><b>{tt("Frag Josan")}</b></span><Ic n="chev" /></button>
     </div>);
@@ -129,6 +125,6 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
         title={menuWort} aria-label={menuWort} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>
     </header>
     {menu ? <Sheet titel={name || tt("Menü")} onZu={zu}>
-      <KopfGesten altEl={altEl} zu={zu} mitLage={tab === "heute"} />
+      <KopfGesten altEl={altEl} zu={zu} />
     </Sheet> : null}</>);
 }

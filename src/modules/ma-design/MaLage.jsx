@@ -36,7 +36,7 @@ function Horizont({ h }) {
     </li>);
 }
 
-export default function MaLage({ lage = null, dimensionen = [], onDimension = null, imBlatt = false }) {
+export default function MaLage({ lage = null, dimensionen = [], onDimension = null }) {
   if (!lage || !Array.isArray(lage.horizonte)) return null;
   const tabelle = new Map((Array.isArray(dimensionen) ? dimensionen : []).map((d) => [d && d.id, d]));
   const dims = (lage.dimensionen || []).filter((d) => d.gemessen || d.grund !== OHNE_QUELLE);
@@ -45,25 +45,21 @@ export default function MaLage({ lage = null, dimensionen = [], onDimension = nu
     if (d.gemessen || d.grund === OHNE_QUELLE) continue;
     const t = tabelle.get(d.id); const l = gruende.get(d.grund) || []; l.push(t && t.wort ? tt(t.wort) : d.id); gruende.set(d.grund, l);
   }
-  const inhalt = (
+  return (
+    <details className="mx-card mx-q-lage" data-anker="start.ma.mehr">
+      <summary><span className="mx-q-lage-t"><b>{tt("Deine Lage")}</b><small>{tt("Heute, 7 und 30 Tage")}</small></span>
+        <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></summary>
       <section data-anker="lage-ma">
         <ul className="mx-q-lage-hz">{lage.horizonte.map((h) => <Horizont key={h.id} h={h} />)}</ul>
         {dims.length ? <ul className="mx-q-lage-d" aria-label={tt("Deine Lage")}>
           {dims.map((d) => {
             const t = tabelle.get(d.id) || null; const wort = t && t.wort ? tt(t.wort) : d.id;
-            const z = <><span>{wort}</span>{d.gemessen ? <b>{d.anzahl}</b> : <em>{tt("nicht gemessen")}</em>}</>;
+            const inhalt = <><span>{wort}</span>{d.gemessen ? <b>{d.anzahl}</b> : <em>{tt("nicht gemessen")}</em>}</>;
             return (<li key={d.id} data-anker="lage-ma-dimension" data-dimension={d.id} title={d.gemessen ? (t && t.satz ? tt(t.satz) : "") : tt(d.grund || "")}>
               {typeof onDimension === "function" && d.gemessen
-                ? <button type="button" data-anker="lage-ma-dimension-oeffnen" onClick={() => onDimension(d.id)}>{z}</button> : z}</li>);
+                ? <button type="button" data-anker="lage-ma-dimension-oeffnen" onClick={() => onDimension(d.id)}>{inhalt}</button> : inhalt}</li>);
           })}</ul> : null}
         {[...gruende.entries()].map(([g, namen]) => <p key={g} className="mx-q-lage-g" data-anker="lage-ma-grund">{namen.join(", ")}{" · "}{tt(g || "nicht gemessen")}</p>)}
-      </section>);
-  // Au téléphone, dans la feuille ouverte par le menu de l'en-tête : le contenu seul, déplié.
-  if (imBlatt) return <div className="mx-q-lage mx-q-lage-blatt" data-anker="start.ma.mehr">{inhalt}</div>;
-  return (
-    <details className="mx-card mx-q-lage" data-anker="start.ma.mehr">
-      <summary><span className="mx-q-lage-t"><b>{tt("Deine Lage")}</b><small>{tt("Heute, 7 und 30 Tage")}</small></span>
-        <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></summary>
-      {inhalt}
+      </section>
     </details>);
 }

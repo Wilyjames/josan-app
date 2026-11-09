@@ -1,13 +1,13 @@
 // 09.11.2026 · FIX-TEAM — ORDRE DE WILFRID (A 00:31Z, point 6) : bureau.
 //  ① le fil du chantier du jour s'ouvre d'office dans le volet droit (une fois, seulement au bureau, ligne lue) ;
-//  ② sans chantier : accueil qui reprend la carte (jour, prochain Einsatz, Chat Disposition) au lieu de « Wähle einen Chat » ;
+//  ② sans chantier : le fil Disposition d'office (A 01:04Z) ; accueil qui reprend la carte seulement sans aucun fil ;
 //  ③ le volet droit monte à côté de l'en-tête (grille + sous-grilles ; pas de contain:layout qui tuerait la sous-grille) ;
-//  ④ liste plus large : 421 px au moins, 34vw, 500 au plus.
+//  ④ liste plus large : 421 px au moins, 34vw, 500 au plus ; ⑤ bandeau des notifications compact (une ligne).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { standardFaden } from "../heldImmer.js";
-import TeamChats from "../TeamChats.jsx";
+import TeamChats, { FuerDichRechts } from "../TeamChats.jsx";
 import { MA_APP_TOKENS_CSS } from "../../../styles/ma-app-tokens.js";
 
 const CSS = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
@@ -19,7 +19,11 @@ describe("Team · bureau", () => {
   it("① standardFaden : le chantier du jour au bureau, rien au téléphone, sans Einsatz, ou avant que la ligne soit lue", () => {
     expect(standardFaden(HELD, true, ZEILEN)).toEqual({ art: "bau", konvId: "k-bs014", titel: "BS-014 Nordring" });
     expect(standardFaden(HELD, false, ZEILEN)).toBeNull();
-    expect(standardFaden(OHNE, true, ZEILEN)).toBeNull();
+    // A 01:04Z : sans Einsatz, le fil Disposition d'office dès qu'il existe un fil ; l'accueil seulement sans aucun fil
+    expect(standardFaden(OHNE, true, ZEILEN)).toEqual({ art: "dispo" });
+    expect(standardFaden(OHNE, true, [])).toBeNull();
+    expect(standardFaden(OHNE, true, [{ ...ZEILEN[0], leer: true }, { ...ZEILEN[0], archiviert: true }])).toBeNull();
+    expect(standardFaden(OHNE, false, ZEILEN)).toBeNull();
     expect(standardFaden(HELD, true, [])).toBeNull();
     expect(standardFaden(null, true, ZEILEN)).toBeNull();
   });
@@ -39,6 +43,19 @@ describe("Team · bureau", () => {
     expect(CSS).toMatch(/\.maapp \.macontent>\.mx-team-dk\{[^}]*contain:none;transform:translateZ\(0\);[^}]*grid-template-rows:subgrid\}/);
     expect(CSS).toContain(".maapp .mx-team-dk>.mx-tc{grid-column:2;grid-row:1/3}");
     expect(CSS).toContain(".maapp .mx-team-dk>.mx-tl{grid-column:1;grid-row:2}");
+  });
+  it("⑤ (A 01:04Z) bandeau « Benachrichtigungen aus » sur une ligne : sous-titre masqué à l'œil, gardé au lecteur", () => {
+    const B1 = readFileSync(new URL("../team-b1.css", import.meta.url), "utf8");
+    expect(B1).toContain(".maapp .mx-team-push small{position:absolute;width:calc(var(--sp-1)/4);height:calc(var(--sp-1)/4);overflow:hidden;clip-path:inset(50%);white-space:nowrap}");
+    expect(B1).not.toMatch(/\.mx-team-push small\{display:(block|none)/);
+  });
+  it("⑥ (A 01:32Z, finesse) Für dich / Gesendet au bureau : dans la colonne liste, le fil ouvert reste à droite, sinon le mot « Für dich »", () => {
+    const src = readFileSync(new URL("../TeamMaB1.jsx", import.meta.url), "utf8");
+    expect(src).toContain('const filOffen = !!aktiv && (ansicht === "fil" || (breit && (ansicht === "todo" || ansicht === "sent")));');
+    expect(src).toContain('<div className="mx-tc">{fil || unterEl || <FuerDichRechts />}</div>');
+    expect(src).toMatch(/return <>\{dk\(<TeamGesendet /);
+    expect(src).toMatch(/return <>\{dk\(<TeamFuerDich /);
+    expect(renderToStaticMarkup(<FuerDichRechts />)).toContain('data-anker="ma-team-b1.fuer-dich-rechts"');
   });
   it("④ liste plus large, plancher 421", () => {
     expect(MA_APP_TOKENS_CSS).toMatch(/--mx-team-liste-b:clamp\(421px,34vw,500px\);/);

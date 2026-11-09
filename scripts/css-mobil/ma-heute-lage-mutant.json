@@ -2,59 +2,51 @@
  "mutant": true,
  "faelle": {
   "ma-13-412-hell": {
-   "blatt": false,
-   "inline": 0,
-   "menuZeile": 1,
+   "karte": false,
    "fehler": [
-    "feuille « Deine Lage » absente"
+    "« Deine Lage » absente de Heute"
    ]
   },
   "ma-13-412-dunkel": {
-   "blatt": false,
-   "inline": 0,
-   "menuZeile": 1,
+   "karte": false,
    "fehler": [
-    "feuille « Deine Lage » absente"
+    "« Deine Lage » absente de Heute"
    ]
   },
   "ma-13-1440-hell": {
    "karte": false,
    "fehler": [
-    "« Deine Lage » absente de Heute (bureau)"
+    "« Deine Lage » absente de Heute"
    ]
   },
   "ma-13-1440-dunkel": {
    "karte": false,
    "fehler": [
-    "« Deine Lage » absente de Heute (bureau)"
+    "« Deine Lage » absente de Heute"
    ]
   },
   "ma-2-412-hell": {
-   "blatt": false,
-   "inline": 0,
-   "menuZeile": 1,
+   "karte": false,
    "fehler": [
-    "feuille « Deine Lage » absente"
+    "« Deine Lage » absente de Heute"
    ]
   },
   "ma-2-412-dunkel": {
-   "blatt": false,
-   "inline": 0,
-   "menuZeile": 1,
+   "karte": false,
    "fehler": [
-    "feuille « Deine Lage » absente"
+    "« Deine Lage » absente de Heute"
    ]
   },
   "ma-2-1440-hell": {
    "karte": false,
    "fehler": [
-    "« Deine Lage » absente de Heute (bureau)"
+    "« Deine Lage » absente de Heute"
    ]
   },
   "ma-2-1440-dunkel": {
    "karte": false,
    "fehler": [
-    "« Deine Lage » absente de Heute (bureau)"
+    "« Deine Lage » absente de Heute"
    ]
   }
  },

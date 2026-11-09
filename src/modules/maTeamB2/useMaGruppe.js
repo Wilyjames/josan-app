@@ -6,7 +6,7 @@
 //  `server` est injectable pour le banc ; par défaut gruppenServer (démo ou RPC).
 // ============================================================
 import { useCallback, useEffect, useState } from "react";
-import { gruppenServer } from "../chat/gruppen.js";
+import { gruppenServer, gruppenText } from "../chat/gruppen.js";
 import { paletteAktiv } from "../ma-design/seedPalette.js";
 import { maGruppeAnsicht, wartetAufMich, verlassenVerfuegbar, VERLASSEN_FEHLT, VERLASSEN_UNTERWEISUNG } from "./maGruppeAnsicht.js";
 
@@ -35,6 +35,20 @@ export async function verlassenGeste({ server = gruppenServer, gruppe, nurLesen 
 
 /** viewAs (remarque 1 de C.aud-droits) : team_gruppe_lesen juge sur auth.uid et rendrait le groupe du
  *  compte RÉEL. En Nur-Ansicht on ne lit donc rien : aucun appel, l'écran dit pourquoi. */
+// FIX-TEAM 09.11 · AUDIT DE PARITÉ B2 (A 00:35Z) : écrire dans un groupe Allgemein/Projekt, perdu (champ codé « disabled »).
+// MÊME appel que l'ancien TeamGruppen.GruppeFenster.senden : server.senden(id, entwurfId, texte, false) puis relire le groupe.
+// Le MA ne demande pas de confirmation (mitBest réservé au verwalter, ancien écran). Jamais en Nur-Ansicht, en monde palette, en Unterweisung.
+export const SCHREIBEN_UNTERWEISUNG = "In einer Unterweisung schreibt nur die Disposition.";
+export async function sendenGeste({ server = gruppenServer, gruppe, entwurfId, text, nurLesen = false, palette = paletteAktiv() }) {
+  if (nurLesen) return { ok: false, grund: NICHT_IN_ANSICHT };
+  if (palette) return { ok: false, grund: PALETTE_GRUND };
+  if (!gruppe || gruppe.typ === "unterweisung") return { ok: false, grund: SCHREIBEN_UNTERWEISUNG };
+  const t = gruppenText(text);
+  if (!t || !entwurfId) return { ok: false, grund: null };
+  await server.senden(gruppe.id, entwurfId, t, false);
+  return { ok: true, gruppe: await server.lesen(gruppe.id) };
+}
+
 export const NICHT_IN_ANSICHT = "In der Ansicht nicht verfügbar.";
 export function ladeGruppe({ server = gruppenServer, gruppeId, nurLesen = false, palette = paletteAktiv() }) {
   if (nurLesen || !gruppeId) return null;
@@ -61,5 +75,10 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
     return r;
   }, [server, roh, nurLesen, gruppeId]);
   const verlassen = useCallback(() => verlassenGeste({ server, gruppe: roh, nurLesen }), [server, roh, nurLesen]);
-  return { verlassen, ansicht: maGruppeAnsicht(roh, { jetzt, verlassenDa: verlassenVerfuegbar(server) }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
+  const senden = useCallback(async (entwurfId, text) => {
+    const r = await sendenGeste({ server, gruppe: roh, entwurfId, text, nurLesen });
+    if (r.ok) setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null });
+    return r;
+  }, [server, roh, nurLesen, gruppeId]);
+  return { verlassen, senden, ansicht: maGruppeAnsicht(roh, { jetzt, verlassenDa: verlassenVerfuegbar(server) }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
 }
