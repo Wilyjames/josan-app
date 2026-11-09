@@ -471,6 +471,10 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const team = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: ich.email, ungelesen }), [dispoProfiles, praesenz, ich.email, ungelesen]);
   const alleK = useMemo(() => teamGruppen({ team, msgs: dispoMsgs, ich, profilName: (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition")), konten }), [team, dispoMsgs, ich, konten]);
   const personen = useMemo(() => [...alleK.gespraeche, ...alleK.online, ...alleK.team, ...alleK.ehemalige], [alleK]);
+  // KOMM-12 (Wilfrid, 09.11 : « on doit également voir qui est online dans le Team Dispo ») : qui est là, maintenant
+  // (présence du canal, praesenzSpeicher.js — la même source que le « online » de l'en-tête du fil), soi-même exclu.
+  const onlineJetzt = useMemo(() => personen.filter((k) => k && k.online && k.email && k.email !== ich.email), [personen, ich.email]);
+  const onlineMenge = useMemo(() => new Set(onlineJetzt.map((k) => k.email)), [onlineJetzt]);
 
   // --- Ganzes Team (gruppe:dispo) ---
   const gruppe = useDispoGruppe();
@@ -788,7 +792,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
 
   // --- la colonne gauche (renderLeft) ---
   const zeileKnopf = (z) => (
-    <button key={z.id} className={"row " + (z.u || marke.has(z.id) ? "unread" : "")} style={{ "--c": z.farbe }} aria-current={z.id === cur && !mobil ? "true" : "false"} onClick={() => oeffnen(z.id)} data-anker={"team.zeile." + z.id}>
+    <button key={z.id} className={"row " + (z.u || marke.has(z.id) ? "unread" : "")} style={{ "--c": z.farbe }} data-online={String(z.id).startsWith("dm:") && onlineMenge.has(String(z.id).slice(3)) ? "" : undefined} aria-current={z.id === cur && !mobil ? "true" : "false"} onClick={() => oeffnen(z.id)} data-anker={"team.zeile." + z.id}>
       <Av z={z} />
       <span className="body">
         <span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
@@ -834,6 +838,12 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     <label className="search"><Ic n="search" /><input id="lq" placeholder={tt("Suchen")} aria-label={tt("Chats durchsuchen")} value={q} onChange={(e) => setQ(e.target.value)} /></label>
     <div className="chips">{[["alle", "Alle"], ["ungelesen", "Ungelesen" + (chatsU ? " " + chatsU : "")], ["gruppen", "Gruppen"], ["aufgaben", "Aufgaben"]].map(([k, l]) => (
       <button key={k} className="chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{tt(l)}</button>))}</div>
+    </div>
+    <div className="km-online" role="group" aria-label={tt("Jetzt online")} data-anker="team.online">
+      <span className="km-online-t"><i className="km-on-punkt" aria-hidden="true" />{onlineJetzt.length ? <>{tt("Jetzt online")}<b aria-label={onlineJetzt.length + " " + tt("online")}>{onlineJetzt.length}</b></> : <span>{tt("Gerade niemand online")}</span>}</span>
+      {onlineJetzt.length > 0 && <div className="km-online-av">{onlineJetzt.map((k) => (
+        <button key={k.email} type="button" className="km-on-p" title={wer(k)} aria-label={tt("Chat mit") + " " + wer(k) + " · " + tt("online")} onClick={() => oeffnen("dm:" + k.email)} data-anker="team.online.person">
+          <span className="av" style={{ "--ab": avatarFarbe(k.email) }}>{initialen(wer(k))}</span><span className="km-on-n">{String(wer(k)).split(" ")[0]}</span></button>))}</div>}
     </div>
     <div className="list" id="clist">
       {!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}
