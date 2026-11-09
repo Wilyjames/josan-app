@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T19:47:17.084Z",
+ "erzeugtAm": "2026-11-09T22:22:53.670Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7885
+   "gestes": 7886
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,7 +27,7 @@
   "liens": 5083,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7885,
+  "gestes": 7886,
   "gestesPorteurs": 5845,
   "liensOuverts": 5083,
   "liensFermes": 918,
@@ -119805,7 +119805,7 @@
     "kontoJetzt",
     "leseFehlerFrei",
     "mitLeseFrist",
-    "repliKopie"
+    "queryClient.invalidateQueries"
    ],
    "liensParCeQuElleAppelle": [
     "backup.adminProtokolleLoeschen>kv:state:material",

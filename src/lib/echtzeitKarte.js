@@ -28,7 +28,7 @@ export const ECHTZEIT_KARTE = {
   "state:anschlaege": [["alle-profil"],["anschlaege"],["chat-unread"],["dateien"],["datencenter"],["kraftstoff"]],
   "state:anschlag_lesungen": [["alle-profil"],["anschlaege"],["chat-unread"],["kraftstoff"]],
   "state:antraege": [["abschluss"],["antraege"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["ketten"],["lohn"],["lohnkosten"],["nachweis"],["qualis"],["sonstige_antraege"],["statistik"],["verwaltung"],["zeitbefund"]],
-  "state:anwesen": [["bestaetigung"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:anwesen": [["bestaetigung"],["lohn"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
   "state:auditmappen": [["auditmappen"]],
   "state:aufgabenerinnerung": [["ketten"],["koordination"]],
   "state:aufgabenerinnerung-zurueck": [["ketten"],["koordination"]],
@@ -57,7 +57,7 @@ export const ECHTZEIT_KARTE = {
   "state:dokumentregister": [["dokumentregister"],["nichtkonformitaeten"]],
   "state:dokumentregister_zeiger": [["dokumentregister"],["nichtkonformitaeten"]],
   "state:dossiers": [["smart"]],
-  "state:durchfuehrung": [["abschluss"],["bestaetigung"],["durchfuehrung"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:durchfuehrung": [["abschluss"],["bestaetigung"],["durchfuehrung"],["lohn"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
   "state:elkontrolle": [["bestaetigung"],["durchfuehrung"],["unbestaetigt"]],
   "state:erinner": [["abschluss"],["bestaetigung"],["ketten"],["kraftstoff"],["lohn"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:erloeszuordnung": [["alle-profil"],["erloeszuordnung"],["fin"],["kraftstoff"]],
@@ -77,7 +77,7 @@ export const ECHTZEIT_KARTE = {
   "state:fuelwk": [["abschluss"],["durchfuehrung"]],
   "state:fuhrpark": [["abschluss"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fuhrpark"],["kraftstoff"],["verwaltung"]],
   "state:hinweise": [["abschluss"],["akten"],["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
-  "state:ist": [["abschluss"],["bestaetigung"],["durchfuehrung"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:ist": [["abschluss"],["bestaetigung"],["durchfuehrung"],["lohn"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
   "state:kaskade_journal": [["chat-unread"],["kraftstoff"]],
   "state:ketten": [["ketten"]],
   "state:koordination": [["dateien"],["datencenter"],["eventlog"],["koordination"],["ln"],["smart"],["statistik"]],
@@ -136,7 +136,7 @@ export const ECHTZEIT_KARTE = {
   "state:wa": [["bestaetigung"],["durchfuehrung"],["unbestaetigt"],["zeitbefund"]],
   "state:warueck": [["abschluss"],["bestaetigung"],["ketten"],["kraftstoff"],["lohn"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:woerterbuch": [["smart"]],
-  "state:zeitbefunde": [["bestaetigung"],["unbestaetigt"],["zeitbefund"]],
+  "state:zeitbefunde": [["bestaetigung"],["lohn"],["unbestaetigt"],["zeitbefund"]],
 };
 
 /** Familles (préfixe) → queryKeys de leurs lecteurs. */

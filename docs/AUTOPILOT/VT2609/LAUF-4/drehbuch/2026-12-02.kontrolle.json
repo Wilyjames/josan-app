@@ -6034,9 +6034,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.lesen, src/modules/dispoteam/gruppe.js:246)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.lesen, src/modules/dispoteam/gruppe.js:248)",
    "tor": "dispoGruppeRepository.lesen",
-   "torOrt": "src/modules/dispoteam/gruppe.js:246",
+   "torOrt": "src/modules/dispoteam/gruppe.js:248",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6068,9 +6068,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.profilSetzen, src/modules/dispoteam/gruppe.js:251)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.profilSetzen, src/modules/dispoteam/gruppe.js:253)",
    "tor": "dispoGruppeRepository.profilSetzen",
-   "torOrt": "src/modules/dispoteam/gruppe.js:251",
+   "torOrt": "src/modules/dispoteam/gruppe.js:253",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6102,9 +6102,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.senden, src/modules/dispoteam/gruppe.js:255)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.senden, src/modules/dispoteam/gruppe.js:257)",
    "tor": "dispoGruppeRepository.senden",
-   "torOrt": "src/modules/dispoteam/gruppe.js:255",
+   "torOrt": "src/modules/dispoteam/gruppe.js:257",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6136,9 +6136,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.stumm, src/modules/dispoteam/gruppe.js:280)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.stumm, src/modules/dispoteam/gruppe.js:282)",
    "tor": "dispoGruppeRepository.stumm",
-   "torOrt": "src/modules/dispoteam/gruppe.js:280",
+   "torOrt": "src/modules/dispoteam/gruppe.js:282",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6170,9 +6170,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.vermerken, src/modules/dispoteam/gruppe.js:260)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.vermerken, src/modules/dispoteam/gruppe.js:262)",
    "tor": "dispoGruppeRepository.vermerken",
-   "torOrt": "src/modules/dispoteam/gruppe.js:260",
+   "torOrt": "src/modules/dispoteam/gruppe.js:262",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6194,6 +6194,40 @@
     "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
    },
    "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.vermerken » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|dispoGruppeRepository.zurueckziehen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.zurueckziehen, src/modules/dispoteam/gruppe.js:283)",
+   "tor": "dispoGruppeRepository.zurueckziehen",
+   "torOrt": "src/modules/dispoteam/gruppe.js:283",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:dispoGruppeRepository.zurueckziehen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.zurueckziehen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
    "id": "2026-12-02|master|lesung|distanzRepository.lesen#kontrolle",
