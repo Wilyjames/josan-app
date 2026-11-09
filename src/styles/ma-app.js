@@ -1291,6 +1291,15 @@ export const MA_APP_CSS = `
 /* FIX-TEAM 09.11 (audit B3) : « Mein Status » de l'ancien chat, en carte de la palette en tête de Für dich. */
 .maapp .mx-team-status{margin:0 var(--sp-4) var(--sp-3)}
 .maapp .mx-team-status:empty{display:none}
+/* FIX-TEAM 09.11 (A 01:32Z, n°7 paysage 844×390) : un fil ouvert garde une vraie zone de messages — sur un écran bas en paysage,
+   l'en-tête de la coque se retire (le fil a son propre retour), l'en-tête du fil et les pastilles se compactent. */
+@media (orientation:landscape) and (max-height:500px){
+  .maapp:has(.macontent > :is(.mx-team-fil,.mx-team-dispo)) > :is(.mx-top,.bday-banner){display:none}
+  .maapp .macontent > :is(.mx-team-fil,.mx-team-dispo) > .mx-comp{padding-block:var(--sp-1)}
+  .maapp .macontent > :is(.mx-team-fil,.mx-team-dispo) > .mx-ch-h{padding-block:var(--sp-1)}
+  .maapp .mx-team-fil>.mx-team-kollegen{padding-block:var(--sp-1)}
+  .maapp .mx-team-fil>.mx-team-kollegen button{height:calc(var(--sp-6) + var(--sp-1))}
+}
 /* FIX-TEAM 09.11 (audit G2) : la recherche de l'ancien chat, en champ de la palette au-dessus des fils. */
 .maapp .mx-team-suche{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) var(--sp-4);padding:0 var(--sp-3);height:var(--mx-ziel);border-radius:var(--sp-3);background:var(--linie-weich);color:var(--tx-muted)}
 .maapp .mx-team-suche:focus-within{box-shadow:inset 0 0 0 2px var(--akzent)}

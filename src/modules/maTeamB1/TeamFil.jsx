@@ -81,12 +81,15 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
   const titel = art === "abteilung" ? (abteilung && abteilung.label) || "" : art === "direkt" ? (partner && partner.name) || "" : (schicht && schicht.baustelle) || "";
   const gesperrt = nurLesen || !!archiviert;
   // FIX-TEAM 09.11 : l emoticone de l Abteilung (table partagee src/lib/abteilungIkonen.js) dans l en-tete du fil
-  const g = art === "abteilung" ? abteilungIkone((abteilung && abteilung.id) || "") : null;
+  // FIX-TEAM 09.11 (A 01:32Z, finesse) : la Baustelle (et le fil privé) ont aussi leur disque plein, comme dans la liste —
+  // avant, une maison pâle sur fond pâle, presque invisible (clair et sombre).
+  const g = art === "abteilung" ? abteilungIkone((abteilung && abteilung.id) || "")
+    : { farbe: art === "direkt" ? "var(--mx-team-alle)" : "var(--mx-team-bau)", pfad: art === "direkt" ? IKONE.gruppe : IKONE.bau, motiv: art === "direkt" ? "Privat" : "Baustelle" };
   return (
     <div className="mx-chat mx-team-fil" data-anker="ma-team-b1.fil" data-konv={aktiv.konvId}>
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
-        {g ? <span className="mx-cav" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span> : <span className="mx-cav mx-team-c-gold"><I d={IKONE.bau} /></span>}
+        <span className="mx-cav" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span>
         <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt("Direkt an die Abteilung") : art === "direkt" ? [tt("Privat"), schicht && schicht.baustelle].filter(Boolean).join(" · ") : tt("Baustellen-Chat")}</small></span>
         {onVoll && <button type="button" className="mx-ib0" data-a="w-voll" aria-label={tt("Alle Funktionen")} title={tt("Alle Funktionen")} onClick={onVoll}><I d={MEHR} /></button>}
       </div>
