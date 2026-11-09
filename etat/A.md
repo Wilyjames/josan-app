@@ -1,5 +1,5 @@
-A · 17:50Z
-- PROD = train 8a (coord/train-ecrans-5 @25b5ce1b1c, index D4U7fVI0) : KOMM-12 Postfach/tablettes/liste tél., Fuhrpark-Suche.
-- Train 9 en banc : suche-module b356fdc35e (tous modules) + oracle 2f1c2b8840.
-- Train 10 prévu : cs4n f184151ee7 (relu A), rmh0 6030ed19ff (relu A), KOMM-12 zitat ① (+ 111000, phrase prod reçue).
-- C sans usage (Wilfrid) : A relit. B : lv-lose (donné par Wilfrid), pas d'autre charge.
+A · 21:00Z
+- PROD = coord/train-ecrans-5 @4ae035038e, index XRzg0vht (train 11 + hotfix 3 : LN sans en-tête, onglets pleine largeur, TÜV une barre).
+- KOMM-12 en hotfix : 3 côtés Dispo/MA/Baustellen + aperçus automatiques ; puis bulles WhatsApp.
+- Paie : a/lohn-optimierung-0911 (agent de A), réponses QCM appliquées, ⑨ dès 09.11 en cours → train dès vert.
+- C sans usage. B : lv-lose seulement.
