@@ -20009,7 +20009,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         anwesen={anwesen} setAnwesen={setAnwesen} mutiereAnwesen={mutiereAnwesen} schichtZiel={schichtZiel} nurLesen={nurLesen}
         antraege={antraege} durchfuehrung={durchfuehrung} conf2={conf2} befund={befund}/>}
       {tab==="stunden"&&(MQ2.stunden?<Stunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan} onUrlaub={nurLesen?null:()=>setModal("urlaub")} nurLesen={nurLesen}/>:<MaStunden data={data} name={name} befund={befund} onZuSchicht={zuSchichtImPlan}/>)}
-      {tab==="chat"&&(teamAlt()?<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>:<TeamMaB1 data={data} name={name} me={me} antraege={antraege} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen} tt={tt}/>)}
+      {tab==="chat"&&(teamAlt()?<MaChat data={data} name={name} me={me} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setTab("antr");setAntrOeffne({bereich:z.bereich,t:Date.now()});}}} viewAs={viewAs} nurLesen={nurLesen}/>:antrOeffne&&antrOeffne.team?<MaAntraege onTeam={()=>setAntrOeffne(null)} zurueckZuTeam key="team-antr" antraege={antraege} name={name} setModal={setModal} me={me} data={data} toast={toast} setLnState={setLnState} oeffne={antrOeffne} nurLesen={nurLesen} zurSchicht={(z)=>{const idx=z&&z.weekTag?data.weeks.findIndex(w=>w.tag===z.weekTag):-1;if(idx>=0)setWi(idx);if(z&&z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});setTab("plan");}}/>/* FIX-TEAM 09.11 (A, APRÈS-A) : LN, Tausch, Vorschuss DANS Team — le même MaAntraege (même chemin serveur), plus la page orpheline /ma/antr ; retour à Team */:<TeamMaB1 data={data} name={name} me={me} antraege={antraege} msgs={msgsSicht} setMsgs={setMsgsSicht} toast={toast} einreichen={(z)=>{if(!z)return;if(z.tab)return setTab(z.tab);if(nurLesen)return;if(z.modal)return setModal(z.modal);if(z.bereich){setAntrOeffne({bereich:z.bereich,t:Date.now(),team:true});}}} viewAs={viewAs} nurLesen={nurLesen} tt={tt}/>)}
       {/* 12.09.2026 — LE LIVRE DU SALARIÉ N'EST PLUS CHEZ LE SALARIÉ.
           Deux ordres de Wilfrid le même jour. D'abord « Mein Buch ne doit pas
           être dans la nav pour les Mitarbeiter, c'est trop serré ; intègre ce
@@ -21464,7 +21464,7 @@ function MaChat({data,name,me,msgs,setMsgs,toast,einreichen=null,viewAs,nurLesen
 }
 
 // ---------- MA · ANTRÄGE (+ entrée Kraftstoff v2 — module P3) ----------
-function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,oeffne,zurSchicht,nur=null,nurLesen=false}){
+function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zurueckZuTeam=false,oeffne,zurSchicht,nur=null,nurLesen=false}){
   // n°303 · Wortlaut 162 — « pas d'Antrag (Vorschuss, Kraftstoff…) ». Les huit
   // entrées étaient ARMÉES, deux touchent de l'argent. La LISTE de ses demandes
   // et les réclamations de LN restent lues ; seules les portes de dépôt
@@ -21499,12 +21499,12 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,oeff
       onZuSchichten={zurSchicht?(ziel)=>{setBereich(null);zurSchicht(ziel);}:null}/>;
   if(bereich==="ln")
     return<SakraLnBereich data={data} name={name} me={me} toast={toast} onSync={lnSync} nurLesen={nurLesen} antraege={antraege}
-      onZurueck={()=>setBereich(null)}/>;
+      onZurueck={()=>zurueckZuTeam&&onTeam?onTeam():setBereich(null)}/>;
   // P5 : trois dossiers distincts. Tausch et Vorschuss ne partagent plus le
   // même écran ; le Check-in reste une action autonome.
   if(["tausch","vorschuss","checkin"].includes(bereich)){const twi=weekIndexForDate(data,today0());
     return<MaSonstigeAntraege me={me} mitarbeiter={data.stammdaten.mitarbeiter} nurLesen={nurLesen}
-      week={twi>=0?data.weeks[twi]:null} toast={toast} ansicht={bereich} onZurueck={()=>setBereich(null)}/>;}
+      week={twi>=0?data.weeks[twi]:null} toast={toast} ansicht={bereich} onZurueck={()=>zurueckZuTeam&&onTeam?onTeam():setBereich(null)}/>;}
   return(<div data-anker="ma-antr">
     <div className="antr-btns four antr-separated">
       <button className="kf-entry" data-anker="ma-antrag-kraftstoff" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
