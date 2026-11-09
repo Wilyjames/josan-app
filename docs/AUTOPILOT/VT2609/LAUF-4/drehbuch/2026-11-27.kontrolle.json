@@ -21152,7 +21152,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    }
   },
   {
@@ -21239,7 +21239,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle"
@@ -21350,7 +21350,7 @@
     "anker": [
      "ze-korrektur"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1277 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
+    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:1280 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.korrigieren : ansicht « durchfuehrung », chemin « Durchführung › Zeiterfassung »"
    },
    "nach": [
     "2026-11-26|lohn|passage|zeitbefundRepository.korrigieren#kontrolle"

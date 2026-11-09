@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T02:18:29.907Z",
+ "erzeugtAm": "2026-11-09T03:00:47.226Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -7757,122 +7757,122 @@
    {
     "anker": "ze-abr",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1472
+    "zeile": 1475
    },
    {
     "anker": "ze-abr-abbrechen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1635
+    "zeile": 1638
    },
    {
     "anker": "ze-abr-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1494
+    "zeile": 1497
    },
    {
     "anker": "ze-abr-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1531
+    "zeile": 1534
    },
    {
     "anker": "ze-abr-blick",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1550
+    "zeile": 1553
    },
    {
     "anker": "ze-abr-eingabe-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1618
+    "zeile": 1621
    },
    {
     "anker": "ze-abr-eingabe-kategorie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1591
+    "zeile": 1594
    },
    {
     "anker": "ze-abr-euro",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1506
+    "zeile": 1509
    },
    {
     "anker": "ze-abr-form",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1573
+    "zeile": 1576
    },
    {
     "anker": "ze-abr-gesehen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1562
+    "zeile": 1565
    },
    {
     "anker": "ze-abr-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1522
+    "zeile": 1525
    },
    {
     "anker": "ze-abr-minuten",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1487
+    "zeile": 1490
    },
    {
     "anker": "ze-abr-nachtrag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1647
+    "zeile": 1650
    },
    {
     "anker": "ze-abr-nachtrag-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1575
+    "zeile": 1578
    },
    {
     "anker": "ze-abr-nachtrag-marke",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1539
+    "zeile": 1542
    },
    {
     "anker": "ze-abr-oeffnen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1641
+    "zeile": 1644
    },
    {
     "anker": "ze-abr-offen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1488
+    "zeile": 1491
    },
    {
     "anker": "ze-abr-ohne-basis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1514
+    "zeile": 1517
    },
    {
     "anker": "ze-abr-ohne-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1477
+    "zeile": 1480
    },
    {
     "anker": "ze-abr-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1631
+    "zeile": 1634
    },
    {
     "anker": "ze-abr-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1407
+    "zeile": 1410
    },
    {
     "anker": "ze-abr-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1474
+    "zeile": 1477
    },
    {
     "anker": "ze-abr-wert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1484
+    "zeile": 1487
    },
    {
     "anker": "ze-abr-zurueck",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1654
+    "zeile": 1657
    },
    {
     "anker": "ze-abschluss",
@@ -7927,57 +7927,57 @@
    {
     "anker": "ze-chip-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1194
+    "zeile": 1197
    },
    {
     "anker": "ze-chip-abwesenheit",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1132
+    "zeile": 1133
    },
    {
     "anker": "ze-chip-durchfuehrung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1251
+    "zeile": 1254
    },
    {
     "anker": "ze-chip-korrekturen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1294
+    "zeile": 1297
    },
    {
     "anker": "ze-chip-praesenz",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1207
+    "zeile": 1210
    },
    {
     "anker": "ze-detail",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1303
+    "zeile": 1306
    },
    {
     "anker": "ze-detail-ohne-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1312
+    "zeile": 1315
    },
    {
     "anker": "ze-detail-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1310
+    "zeile": 1313
    },
    {
     "anker": "ze-doppelt-eingeteilt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1141
+    "zeile": 1142
    },
    {
     "anker": "ze-durch-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1265
+    "zeile": 1268
    },
    {
     "anker": "ze-durch-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1257
+    "zeile": 1260
    },
    {
     "anker": "ze-export-lnw",
@@ -8022,62 +8022,62 @@
    {
     "anker": "ze-historie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1275
+    "zeile": 1278
    },
    {
     "anker": "ze-historie-tafel",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1676
+    "zeile": 1679
    },
    {
     "anker": "ze-historie-zu",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1680
+    "zeile": 1683
    },
    {
     "anker": "ze-ist-bis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1154
+    "zeile": 1157
    },
    {
     "anker": "ze-ist-freigeben",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1182
+    "zeile": 1185
    },
    {
     "anker": "ze-ist-gemeldet",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1147
+    "zeile": 1148
    },
    {
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1156
+    "zeile": 1159
    },
    {
     "anker": "ze-ist-von",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1151
+    "zeile": 1154
    },
    {
     "anker": "ze-journal-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1741
+    "zeile": 1744
    },
    {
     "anker": "ze-kanal",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1247
+    "zeile": 1250
    },
    {
     "anker": "ze-kasten",
@@ -8092,22 +8092,22 @@
    {
     "anker": "ze-klaerung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1280
+    "zeile": 1283
    },
    {
     "anker": "ze-klaerung-liste",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1725
+    "zeile": 1728
    },
    {
     "anker": "ze-klaerung-n",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1290
+    "zeile": 1293
    },
    {
     "anker": "ze-klaerung-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1719
+    "zeile": 1722
    },
    {
     "anker": "ze-kopf",
@@ -8122,7 +8122,7 @@
    {
     "anker": "ze-korrektur",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1277
+    "zeile": 1280
    },
    {
     "anker": "ze-leer-filter",
@@ -8152,22 +8152,22 @@
    {
     "anker": "ze-ohne-befund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1242
+    "zeile": 1245
    },
    {
     "anker": "ze-praesenz-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1225
+    "zeile": 1228
    },
    {
     "anker": "ze-praesenz-grund-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1237
+    "zeile": 1240
    },
    {
     "anker": "ze-praesenz-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1213
+    "zeile": 1216
    },
    {
     "anker": "ze-ruecknahme",
@@ -8192,12 +8192,12 @@
    {
     "anker": "ze-zeile",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1128
+    "zeile": 1129
    },
    {
     "anker": "ze-zelle-schliessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1315
+    "zeile": 1318
    },
    {
     "anker": "ze-zusatz-fehlt",
@@ -11803,122 +11803,122 @@
    {
     "anker": "ze-abr",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1472
+    "zeile": 1475
    },
    {
     "anker": "ze-abr-abbrechen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1635
+    "zeile": 1638
    },
    {
     "anker": "ze-abr-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1494
+    "zeile": 1497
    },
    {
     "anker": "ze-abr-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1531
+    "zeile": 1534
    },
    {
     "anker": "ze-abr-blick",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1550
+    "zeile": 1553
    },
    {
     "anker": "ze-abr-eingabe-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1618
+    "zeile": 1621
    },
    {
     "anker": "ze-abr-eingabe-kategorie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1591
+    "zeile": 1594
    },
    {
     "anker": "ze-abr-euro",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1506
+    "zeile": 1509
    },
    {
     "anker": "ze-abr-form",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1573
+    "zeile": 1576
    },
    {
     "anker": "ze-abr-gesehen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1562
+    "zeile": 1565
    },
    {
     "anker": "ze-abr-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1522
+    "zeile": 1525
    },
    {
     "anker": "ze-abr-minuten",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1487
+    "zeile": 1490
    },
    {
     "anker": "ze-abr-nachtrag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1647
+    "zeile": 1650
    },
    {
     "anker": "ze-abr-nachtrag-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1575
+    "zeile": 1578
    },
    {
     "anker": "ze-abr-nachtrag-marke",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1539
+    "zeile": 1542
    },
    {
     "anker": "ze-abr-oeffnen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1641
+    "zeile": 1644
    },
    {
     "anker": "ze-abr-offen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1488
+    "zeile": 1491
    },
    {
     "anker": "ze-abr-ohne-basis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1514
+    "zeile": 1517
    },
    {
     "anker": "ze-abr-ohne-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1477
+    "zeile": 1480
    },
    {
     "anker": "ze-abr-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1631
+    "zeile": 1634
    },
    {
     "anker": "ze-abr-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1407
+    "zeile": 1410
    },
    {
     "anker": "ze-abr-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1474
+    "zeile": 1477
    },
    {
     "anker": "ze-abr-wert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1484
+    "zeile": 1487
    },
    {
     "anker": "ze-abr-zurueck",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1654
+    "zeile": 1657
    },
    {
     "anker": "ze-abschluss",
@@ -11973,57 +11973,57 @@
    {
     "anker": "ze-chip-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1194
+    "zeile": 1197
    },
    {
     "anker": "ze-chip-abwesenheit",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1132
+    "zeile": 1133
    },
    {
     "anker": "ze-chip-durchfuehrung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1251
+    "zeile": 1254
    },
    {
     "anker": "ze-chip-korrekturen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1294
+    "zeile": 1297
    },
    {
     "anker": "ze-chip-praesenz",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1207
+    "zeile": 1210
    },
    {
     "anker": "ze-detail",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1303
+    "zeile": 1306
    },
    {
     "anker": "ze-detail-ohne-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1312
+    "zeile": 1315
    },
    {
     "anker": "ze-detail-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1310
+    "zeile": 1313
    },
    {
     "anker": "ze-doppelt-eingeteilt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1141
+    "zeile": 1142
    },
    {
     "anker": "ze-durch-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1265
+    "zeile": 1268
    },
    {
     "anker": "ze-durch-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1257
+    "zeile": 1260
    },
    {
     "anker": "ze-export-lnw",
@@ -12068,62 +12068,62 @@
    {
     "anker": "ze-historie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1275
+    "zeile": 1278
    },
    {
     "anker": "ze-historie-tafel",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1676
+    "zeile": 1679
    },
    {
     "anker": "ze-historie-zu",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1680
+    "zeile": 1683
    },
    {
     "anker": "ze-ist-bis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1154
+    "zeile": 1157
    },
    {
     "anker": "ze-ist-freigeben",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1182
+    "zeile": 1185
    },
    {
     "anker": "ze-ist-gemeldet",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1147
+    "zeile": 1148
    },
    {
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1156
+    "zeile": 1159
    },
    {
     "anker": "ze-ist-von",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1151
+    "zeile": 1154
    },
    {
     "anker": "ze-journal-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1741
+    "zeile": 1744
    },
    {
     "anker": "ze-kanal",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1247
+    "zeile": 1250
    },
    {
     "anker": "ze-kasten",
@@ -12138,22 +12138,22 @@
    {
     "anker": "ze-klaerung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1280
+    "zeile": 1283
    },
    {
     "anker": "ze-klaerung-liste",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1725
+    "zeile": 1728
    },
    {
     "anker": "ze-klaerung-n",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1290
+    "zeile": 1293
    },
    {
     "anker": "ze-klaerung-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1719
+    "zeile": 1722
    },
    {
     "anker": "ze-kopf",
@@ -12168,7 +12168,7 @@
    {
     "anker": "ze-korrektur",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1277
+    "zeile": 1280
    },
    {
     "anker": "ze-leer-filter",
@@ -12198,22 +12198,22 @@
    {
     "anker": "ze-ohne-befund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1242
+    "zeile": 1245
    },
    {
     "anker": "ze-praesenz-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1225
+    "zeile": 1228
    },
    {
     "anker": "ze-praesenz-grund-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1237
+    "zeile": 1240
    },
    {
     "anker": "ze-praesenz-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1213
+    "zeile": 1216
    },
    {
     "anker": "ze-ruecknahme",
@@ -12238,12 +12238,12 @@
    {
     "anker": "ze-zeile",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1128
+    "zeile": 1129
    },
    {
     "anker": "ze-zelle-schliessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1315
+    "zeile": 1318
    },
    {
     "anker": "ze-zusatz-fehlt",
@@ -20120,122 +20120,122 @@
    {
     "anker": "ze-abr",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1472
+    "zeile": 1475
    },
    {
     "anker": "ze-abr-abbrechen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1635
+    "zeile": 1638
    },
    {
     "anker": "ze-abr-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1494
+    "zeile": 1497
    },
    {
     "anker": "ze-abr-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1531
+    "zeile": 1534
    },
    {
     "anker": "ze-abr-blick",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1550
+    "zeile": 1553
    },
    {
     "anker": "ze-abr-eingabe-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1618
+    "zeile": 1621
    },
    {
     "anker": "ze-abr-eingabe-kategorie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1591
+    "zeile": 1594
    },
    {
     "anker": "ze-abr-euro",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1506
+    "zeile": 1509
    },
    {
     "anker": "ze-abr-form",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1573
+    "zeile": 1576
    },
    {
     "anker": "ze-abr-gesehen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1562
+    "zeile": 1565
    },
    {
     "anker": "ze-abr-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1522
+    "zeile": 1525
    },
    {
     "anker": "ze-abr-minuten",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1487
+    "zeile": 1490
    },
    {
     "anker": "ze-abr-nachtrag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1647
+    "zeile": 1650
    },
    {
     "anker": "ze-abr-nachtrag-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1575
+    "zeile": 1578
    },
    {
     "anker": "ze-abr-nachtrag-marke",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1539
+    "zeile": 1542
    },
    {
     "anker": "ze-abr-oeffnen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1641
+    "zeile": 1644
    },
    {
     "anker": "ze-abr-offen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1488
+    "zeile": 1491
    },
    {
     "anker": "ze-abr-ohne-basis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1514
+    "zeile": 1517
    },
    {
     "anker": "ze-abr-ohne-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1477
+    "zeile": 1480
    },
    {
     "anker": "ze-abr-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1631
+    "zeile": 1634
    },
    {
     "anker": "ze-abr-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1407
+    "zeile": 1410
    },
    {
     "anker": "ze-abr-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1474
+    "zeile": 1477
    },
    {
     "anker": "ze-abr-wert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1484
+    "zeile": 1487
    },
    {
     "anker": "ze-abr-zurueck",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1654
+    "zeile": 1657
    },
    {
     "anker": "ze-abschluss",
@@ -20290,57 +20290,57 @@
    {
     "anker": "ze-chip-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1194
+    "zeile": 1197
    },
    {
     "anker": "ze-chip-abwesenheit",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1132
+    "zeile": 1133
    },
    {
     "anker": "ze-chip-durchfuehrung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1251
+    "zeile": 1254
    },
    {
     "anker": "ze-chip-korrekturen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1294
+    "zeile": 1297
    },
    {
     "anker": "ze-chip-praesenz",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1207
+    "zeile": 1210
    },
    {
     "anker": "ze-detail",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1303
+    "zeile": 1306
    },
    {
     "anker": "ze-detail-ohne-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1312
+    "zeile": 1315
    },
    {
     "anker": "ze-detail-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1310
+    "zeile": 1313
    },
    {
     "anker": "ze-doppelt-eingeteilt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1141
+    "zeile": 1142
    },
    {
     "anker": "ze-durch-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1265
+    "zeile": 1268
    },
    {
     "anker": "ze-durch-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1257
+    "zeile": 1260
    },
    {
     "anker": "ze-export-lnw",
@@ -20385,62 +20385,62 @@
    {
     "anker": "ze-historie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1275
+    "zeile": 1278
    },
    {
     "anker": "ze-historie-tafel",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1676
+    "zeile": 1679
    },
    {
     "anker": "ze-historie-zu",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1680
+    "zeile": 1683
    },
    {
     "anker": "ze-ist-bis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1154
+    "zeile": 1157
    },
    {
     "anker": "ze-ist-freigeben",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1182
+    "zeile": 1185
    },
    {
     "anker": "ze-ist-gemeldet",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1147
+    "zeile": 1148
    },
    {
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1156
+    "zeile": 1159
    },
    {
     "anker": "ze-ist-von",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1151
+    "zeile": 1154
    },
    {
     "anker": "ze-journal-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1741
+    "zeile": 1744
    },
    {
     "anker": "ze-kanal",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1247
+    "zeile": 1250
    },
    {
     "anker": "ze-kasten",
@@ -20455,22 +20455,22 @@
    {
     "anker": "ze-klaerung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1280
+    "zeile": 1283
    },
    {
     "anker": "ze-klaerung-liste",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1725
+    "zeile": 1728
    },
    {
     "anker": "ze-klaerung-n",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1290
+    "zeile": 1293
    },
    {
     "anker": "ze-klaerung-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1719
+    "zeile": 1722
    },
    {
     "anker": "ze-kopf",
@@ -20485,7 +20485,7 @@
    {
     "anker": "ze-korrektur",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1277
+    "zeile": 1280
    },
    {
     "anker": "ze-leer-filter",
@@ -20515,22 +20515,22 @@
    {
     "anker": "ze-ohne-befund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1242
+    "zeile": 1245
    },
    {
     "anker": "ze-praesenz-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1225
+    "zeile": 1228
    },
    {
     "anker": "ze-praesenz-grund-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1237
+    "zeile": 1240
    },
    {
     "anker": "ze-praesenz-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1213
+    "zeile": 1216
    },
    {
     "anker": "ze-ruecknahme",
@@ -20555,12 +20555,12 @@
    {
     "anker": "ze-zeile",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1128
+    "zeile": 1129
    },
    {
     "anker": "ze-zelle-schliessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1315
+    "zeile": 1318
    },
    {
     "anker": "ze-zusatz-fehlt",
@@ -21463,122 +21463,122 @@
    {
     "anker": "ze-abr",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1472
+    "zeile": 1475
    },
    {
     "anker": "ze-abr-abbrechen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1635
+    "zeile": 1638
    },
    {
     "anker": "ze-abr-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1494
+    "zeile": 1497
    },
    {
     "anker": "ze-abr-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1531
+    "zeile": 1534
    },
    {
     "anker": "ze-abr-blick",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1550
+    "zeile": 1553
    },
    {
     "anker": "ze-abr-eingabe-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1618
+    "zeile": 1621
    },
    {
     "anker": "ze-abr-eingabe-kategorie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1591
+    "zeile": 1594
    },
    {
     "anker": "ze-abr-euro",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1506
+    "zeile": 1509
    },
    {
     "anker": "ze-abr-form",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1573
+    "zeile": 1576
    },
    {
     "anker": "ze-abr-gesehen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1562
+    "zeile": 1565
    },
    {
     "anker": "ze-abr-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1522
+    "zeile": 1525
    },
    {
     "anker": "ze-abr-minuten",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1487
+    "zeile": 1490
    },
    {
     "anker": "ze-abr-nachtrag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1647
+    "zeile": 1650
    },
    {
     "anker": "ze-abr-nachtrag-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1575
+    "zeile": 1578
    },
    {
     "anker": "ze-abr-nachtrag-marke",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1539
+    "zeile": 1542
    },
    {
     "anker": "ze-abr-oeffnen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1641
+    "zeile": 1644
    },
    {
     "anker": "ze-abr-offen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1488
+    "zeile": 1491
    },
    {
     "anker": "ze-abr-ohne-basis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1514
+    "zeile": 1517
    },
    {
     "anker": "ze-abr-ohne-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1477
+    "zeile": 1480
    },
    {
     "anker": "ze-abr-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1631
+    "zeile": 1634
    },
    {
     "anker": "ze-abr-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1407
+    "zeile": 1410
    },
    {
     "anker": "ze-abr-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1474
+    "zeile": 1477
    },
    {
     "anker": "ze-abr-wert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1484
+    "zeile": 1487
    },
    {
     "anker": "ze-abr-zurueck",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1654
+    "zeile": 1657
    },
    {
     "anker": "ze-abschluss",
@@ -21633,57 +21633,57 @@
    {
     "anker": "ze-chip-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1194
+    "zeile": 1197
    },
    {
     "anker": "ze-chip-abwesenheit",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1132
+    "zeile": 1133
    },
    {
     "anker": "ze-chip-durchfuehrung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1251
+    "zeile": 1254
    },
    {
     "anker": "ze-chip-korrekturen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1294
+    "zeile": 1297
    },
    {
     "anker": "ze-chip-praesenz",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1207
+    "zeile": 1210
    },
    {
     "anker": "ze-detail",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1303
+    "zeile": 1306
    },
    {
     "anker": "ze-detail-ohne-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1312
+    "zeile": 1315
    },
    {
     "anker": "ze-detail-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1310
+    "zeile": 1313
    },
    {
     "anker": "ze-doppelt-eingeteilt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1141
+    "zeile": 1142
    },
    {
     "anker": "ze-durch-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1265
+    "zeile": 1268
    },
    {
     "anker": "ze-durch-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1257
+    "zeile": 1260
    },
    {
     "anker": "ze-export-lnw",
@@ -21728,62 +21728,62 @@
    {
     "anker": "ze-historie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1275
+    "zeile": 1278
    },
    {
     "anker": "ze-historie-tafel",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1676
+    "zeile": 1679
    },
    {
     "anker": "ze-historie-zu",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1680
+    "zeile": 1683
    },
    {
     "anker": "ze-ist-bis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1154
+    "zeile": 1157
    },
    {
     "anker": "ze-ist-freigeben",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1182
+    "zeile": 1185
    },
    {
     "anker": "ze-ist-gemeldet",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1147
+    "zeile": 1148
    },
    {
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1156
+    "zeile": 1159
    },
    {
     "anker": "ze-ist-von",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1151
+    "zeile": 1154
    },
    {
     "anker": "ze-journal-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1741
+    "zeile": 1744
    },
    {
     "anker": "ze-kanal",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1247
+    "zeile": 1250
    },
    {
     "anker": "ze-kasten",
@@ -21798,22 +21798,22 @@
    {
     "anker": "ze-klaerung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1280
+    "zeile": 1283
    },
    {
     "anker": "ze-klaerung-liste",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1725
+    "zeile": 1728
    },
    {
     "anker": "ze-klaerung-n",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1290
+    "zeile": 1293
    },
    {
     "anker": "ze-klaerung-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1719
+    "zeile": 1722
    },
    {
     "anker": "ze-kopf",
@@ -21828,7 +21828,7 @@
    {
     "anker": "ze-korrektur",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1277
+    "zeile": 1280
    },
    {
     "anker": "ze-leer-filter",
@@ -21858,22 +21858,22 @@
    {
     "anker": "ze-ohne-befund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1242
+    "zeile": 1245
    },
    {
     "anker": "ze-praesenz-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1225
+    "zeile": 1228
    },
    {
     "anker": "ze-praesenz-grund-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1237
+    "zeile": 1240
    },
    {
     "anker": "ze-praesenz-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1213
+    "zeile": 1216
    },
    {
     "anker": "ze-ruecknahme",
@@ -21898,12 +21898,12 @@
    {
     "anker": "ze-zeile",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1128
+    "zeile": 1129
    },
    {
     "anker": "ze-zelle-schliessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1315
+    "zeile": 1318
    },
    {
     "anker": "ze-zusatz-fehlt",
@@ -25368,122 +25368,122 @@
    {
     "anker": "ze-abr",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1472
+    "zeile": 1475
    },
    {
     "anker": "ze-abr-abbrechen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1635
+    "zeile": 1638
    },
    {
     "anker": "ze-abr-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1494
+    "zeile": 1497
    },
    {
     "anker": "ze-abr-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1531
+    "zeile": 1534
    },
    {
     "anker": "ze-abr-blick",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1550
+    "zeile": 1553
    },
    {
     "anker": "ze-abr-eingabe-beleg",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1618
+    "zeile": 1621
    },
    {
     "anker": "ze-abr-eingabe-kategorie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1591
+    "zeile": 1594
    },
    {
     "anker": "ze-abr-euro",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1506
+    "zeile": 1509
    },
    {
     "anker": "ze-abr-form",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1573
+    "zeile": 1576
    },
    {
     "anker": "ze-abr-gesehen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1562
+    "zeile": 1565
    },
    {
     "anker": "ze-abr-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1522
+    "zeile": 1525
    },
    {
     "anker": "ze-abr-minuten",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1487
+    "zeile": 1490
    },
    {
     "anker": "ze-abr-nachtrag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1647
+    "zeile": 1650
    },
    {
     "anker": "ze-abr-nachtrag-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1575
+    "zeile": 1578
    },
    {
     "anker": "ze-abr-nachtrag-marke",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1539
+    "zeile": 1542
    },
    {
     "anker": "ze-abr-oeffnen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1641
+    "zeile": 1644
    },
    {
     "anker": "ze-abr-offen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1488
+    "zeile": 1491
    },
    {
     "anker": "ze-abr-ohne-basis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1514
+    "zeile": 1517
    },
    {
     "anker": "ze-abr-ohne-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1477
+    "zeile": 1480
    },
    {
     "anker": "ze-abr-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1631
+    "zeile": 1634
    },
    {
     "anker": "ze-abr-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1407
+    "zeile": 1410
    },
    {
     "anker": "ze-abr-vorschlag",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1474
+    "zeile": 1477
    },
    {
     "anker": "ze-abr-wert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1484
+    "zeile": 1487
    },
    {
     "anker": "ze-abr-zurueck",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1654
+    "zeile": 1657
    },
    {
     "anker": "ze-abschluss",
@@ -25538,57 +25538,57 @@
    {
     "anker": "ze-chip-abweichung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1194
+    "zeile": 1197
    },
    {
     "anker": "ze-chip-abwesenheit",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1132
+    "zeile": 1133
    },
    {
     "anker": "ze-chip-durchfuehrung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1251
+    "zeile": 1254
    },
    {
     "anker": "ze-chip-korrekturen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1294
+    "zeile": 1297
    },
    {
     "anker": "ze-chip-praesenz",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1207
+    "zeile": 1210
    },
    {
     "anker": "ze-detail",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1303
+    "zeile": 1306
    },
    {
     "anker": "ze-detail-ohne-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1312
+    "zeile": 1315
    },
    {
     "anker": "ze-detail-quelle",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1310
+    "zeile": 1313
    },
    {
     "anker": "ze-doppelt-eingeteilt",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1141
+    "zeile": 1142
    },
    {
     "anker": "ze-durch-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1265
+    "zeile": 1268
    },
    {
     "anker": "ze-durch-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1257
+    "zeile": 1260
    },
    {
     "anker": "ze-export-lnw",
@@ -25633,62 +25633,62 @@
    {
     "anker": "ze-historie",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1275
+    "zeile": 1278
    },
    {
     "anker": "ze-historie-tafel",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1676
+    "zeile": 1679
    },
    {
     "anker": "ze-historie-zu",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1680
+    "zeile": 1683
    },
    {
     "anker": "ze-ist-bis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1154
+    "zeile": 1157
    },
    {
     "anker": "ze-ist-freigeben",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1182
+    "zeile": 1185
    },
    {
     "anker": "ze-ist-gemeldet",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1147
+    "zeile": 1148
    },
    {
     "anker": "ze-ist-geprueft",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-korrigiert",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1189
+    "zeile": 1192
    },
    {
     "anker": "ze-ist-speichern",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1156
+    "zeile": 1159
    },
    {
     "anker": "ze-ist-von",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1151
+    "zeile": 1154
    },
    {
     "anker": "ze-journal-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1741
+    "zeile": 1744
    },
    {
     "anker": "ze-kanal",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1247
+    "zeile": 1250
    },
    {
     "anker": "ze-kasten",
@@ -25703,22 +25703,22 @@
    {
     "anker": "ze-klaerung",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1280
+    "zeile": 1283
    },
    {
     "anker": "ze-klaerung-liste",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1725
+    "zeile": 1728
    },
    {
     "anker": "ze-klaerung-n",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1290
+    "zeile": 1293
    },
    {
     "anker": "ze-klaerung-ungemessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1719
+    "zeile": 1722
    },
    {
     "anker": "ze-kopf",
@@ -25733,7 +25733,7 @@
    {
     "anker": "ze-korrektur",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1277
+    "zeile": 1280
    },
    {
     "anker": "ze-leer-filter",
@@ -25763,22 +25763,22 @@
    {
     "anker": "ze-ohne-befund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1242
+    "zeile": 1245
    },
    {
     "anker": "ze-praesenz-grund",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1225
+    "zeile": 1228
    },
    {
     "anker": "ze-praesenz-grund-hinweis",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1237
+    "zeile": 1240
    },
    {
     "anker": "ze-praesenz-wahl",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1213
+    "zeile": 1216
    },
    {
     "anker": "ze-ruecknahme",
@@ -25803,12 +25803,12 @@
    {
     "anker": "ze-zeile",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1128
+    "zeile": 1129
    },
    {
     "anker": "ze-zelle-schliessen",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-    "zeile": 1315
+    "zeile": 1318
    },
    {
     "anker": "ze-zusatz-fehlt",
@@ -40958,17 +40958,17 @@
      {
       "anker": "ze-chip-durchfuehrung",
       "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1251
+      "zeile": 1254
      },
      {
       "anker": "ze-durch-grund",
       "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1265
+      "zeile": 1268
      },
      {
       "anker": "ze-durch-wahl",
       "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1257
+      "zeile": 1260
      }
     ]
    },
@@ -42742,7 +42742,7 @@
      {
       "anker": "ze-kanal",
       "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "zeile": 1247
+      "zeile": 1250
      }
     ]
    },
