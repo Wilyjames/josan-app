@@ -505,20 +505,19 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
    rendu par une ombre intérieure floue — pas par un dégradé de plus. */
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra)>.mx-msgs{padding-top:var(--sp-4);gap:var(--sp-1)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{border-radius:18px;border-top-left-radius:6px;padding:var(--sp-2) var(--sp-3) var(--sp-1);line-height:1.52;letter-spacing:.002em}
-/* La bulle REÇUE, comme sur la capture du Team Dispo (Wilfrid : « l'intérieur des messages doit être
-   premium et dégradé comme sur le screenshot 2 ») : un bord de la couleur du fil à gauche, et la couleur
-   qui se FOND dans la carte depuis ce bord. Le fondu est une OMBRE INTÉRIEURE FLOUE, pas un dégradé :
-   un dégradé par élément devrait s'écrire ici, et la coque n'en écrit aucun (banc coque-ohne-verlauf) ;
-   un jeton ne peut pas le porter non plus (déclaré sur .maapp, son var(--c) s'y résout à vide). L'ombre
-   intérieure, elle, lit --c sur la bulle même — et donne le même fondu. */
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--flaeche);color:var(--mx-nacht);border-left:calc(var(--sp-1)*.75) solid var(--c,var(--mx-gold));border-top-left-radius:calc(var(--sp-1)/2);box-shadow:inset calc(var(--sp-7)*1.6) 0 calc(var(--sp-7)*1.6) calc(-1*var(--sp-7)*1.6) color-mix(in srgb,var(--c,var(--mx-gold)) 42%,transparent),inset 0 calc(var(--sp-7)*1.1) calc(var(--sp-7)*1.1) calc(-1*var(--sp-7)*1.1) color-mix(in srgb,var(--c,var(--mx-gold)) 14%,transparent),0 12px 26px -18px color-mix(in srgb,var(--tinte) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--mx-gold) 16%,transparent)}
+/* La bulle REÇUE, aux valeurs EXACTES du §10 de KOMM-12 (ordre de A, 09.11 : « reprends exactement les
+   BULLES ») : fond de carte, liseré et rail de 4 px à la couleur de SON fil, ombre portée teintée.
+   Le lavis 118° à 5 % qui complète ces valeurs n'est PAS ici : un dégradé qui cite --c ne peut vivre
+   ni dans un jeton de la coque (déclaré sur .maapp, son var(--c) s'y résout à vide) ni dans la feuille
+   fabriquée (la coque est sans dégradé, banc coque-ohne-verlauf ①). Il est dans team-b1.css, la
+   feuille écrite à la main du module, où --c est déjà chez lui. */
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{background-color:var(--flaeche);color:var(--mx-nacht);border:1px solid color-mix(in srgb,var(--c,var(--mx-gold)) 22%,transparent);border-top-left-radius:6px;box-shadow:inset var(--sp-1) 0 0 var(--c,var(--mx-gold)),0 12px 26px -20px color-mix(in srgb,var(--c,var(--mx-nacht)) 55%,transparent)}
 /* le nom de l'expéditeur prend la couleur de son fil, comme dans la référence */
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{color:var(--c,var(--mx-gold-tief));font-weight:700;letter-spacing:.01em}
 /* MA bulle : la nuit dégradée se referme sur un liseré d'or et se relève davantage */
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{box-shadow:inset 0 calc(var(--sp-7)*1.1) calc(var(--sp-7)*1.1) calc(-1*var(--sp-7)*1.1) color-mix(in srgb,var(--mx-auf-nacht) 10%,transparent),0 16px 32px -20px var(--mx-nacht),0 0 0 1px color-mix(in srgb,var(--mx-gold) 32%,transparent)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:var(--mx-grad-team-bulle);border-top-left-radius:18px;border-top-right-radius:6px;box-shadow:0 14px 28px -18px var(--mx-nacht),0 0 0 1px color-mix(in srgb,var(--mx-gold) 30%,transparent)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:var(--mx-grad-team-bulle);color:var(--mx-auf-nacht);border:1px solid color-mix(in srgb,var(--mx-gold) 28%,transparent);border-top-left-radius:18px;border-top-right-radius:6px;box-shadow:0 12px 26px -20px var(--mx-nacht)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--mx-auf-nacht)}
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:color-mix(in srgb,var(--mx-auf-nacht) 66%,transparent)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:color-mix(in srgb,var(--mx-auf-nacht) 74%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-mini{background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);border-color:transparent}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{margin-top:var(--sp-2)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-tm2{display:flex;align-items:center;gap:var(--sp-2);justify-content:flex-end;font-variant-numeric:tabular-nums;letter-spacing:.022em}
