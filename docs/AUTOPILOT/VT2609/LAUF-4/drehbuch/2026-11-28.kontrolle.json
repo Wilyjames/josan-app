@@ -986,9 +986,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1469)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1471)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1469",
+   "torOrt": "src/modules/chat/repository.js:1471",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8
@@ -1035,7 +1035,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1043,7 +1043,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1472",
+     "zeile": "src/modules/chat/repository.js:1474",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1053,7 +1053,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1504",
+     "zeile": "src/modules/chat/repository.js:1506",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "faeden_verschoben",
@@ -1123,9 +1123,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1469)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1471)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1469",
+   "torOrt": "src/modules/chat/repository.js:1471",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8,
@@ -1136,7 +1136,7 @@
      "filter": {
       "key": "eq.state:chatindex"
      },
-     "quelle": "src/modules/chat/repository.js:1494"
+     "quelle": "src/modules/chat/repository.js:1496"
     }
    },
    "erwartet": {
@@ -1160,7 +1160,7 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1212,9 +1212,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1469)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1471)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1469",
+   "torOrt": "src/modules/chat/repository.js:1471",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 4,
@@ -1229,7 +1229,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:chatindex",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/chat/repository.js:1494"
+      "clefQuelle": "src/modules/chat/repository.js:1496"
      },
      {
       "was": "état final",
@@ -1259,14 +1259,14 @@
      "porte": "chatRepository.bloeckeVerschieben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1492",
+     "zeile": "src/modules/chat/repository.js:1494",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:chatindex",
-      "clefQuelle": "src/modules/chat/repository.js:1494"
+      "clefQuelle": "src/modules/chat/repository.js:1496"
      },
      "endzustand": "le rejeu de la file relit l'index frais et applique le second décalage après le premier : les fils de block 8 et plus sont décalés de +2, ceux de block 4 à 7 de +1 ; state:chatindex reste cohérent avec les clés ; deux lignes faeden_verschoben ; aucun message écrit entre-temps n'est perdu"
     }
@@ -1305,9 +1305,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1111)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1113)",
    "tor": "chatRepository.dispoSenden",
-   "torOrt": "src/modules/chat/repository.js:1111",
+   "torOrt": "src/modules/chat/repository.js:1113",
    "eingabe": {
     "konvId": "<id du fil rendu par chatRepository.schichtKonvId(schicht) — au banc de la maison wochenFaeden(woche)[0].id>",
     "msg": {
@@ -1399,7 +1399,7 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1407,7 +1407,7 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1189",
+     "zeile": "src/modules/chat/repository.js:1191",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1417,7 +1417,7 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1299",
+     "zeile": "src/modules/chat/repository.js:1301",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachricht_gesendet",
@@ -1427,7 +1427,7 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:969",
+     "zeile": "src/modules/chat/repository.js:971",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1493,9 +1493,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1111)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1113)",
    "tor": "chatRepository.dispoSenden",
-   "torOrt": "src/modules/chat/repository.js:1111",
+   "torOrt": "src/modules/chat/repository.js:1113",
    "eingabe": {
     "konvId": "<id du fil rendu par chatRepository.schichtKonvId(schicht) — au banc de la maison wochenFaeden(woche)[0].id>",
     "msg": {
@@ -1537,7 +1537,7 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -1589,9 +1589,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1111)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1113)",
    "tor": "chatRepository.dispoSenden",
-   "torOrt": "src/modules/chat/repository.js:1111",
+   "torOrt": "src/modules/chat/repository.js:1113",
    "eingabe": {
     "konvId": "<le MEME fil>",
     "msg": {
@@ -1648,7 +1648,7 @@
      "porte": "chatRepository.dispoSenden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1298",
+     "zeile": "src/modules/chat/repository.js:1300",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -51601,9 +51601,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1469)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.bloeckeVerschieben (src/modules/chat/repository.js:1471)",
    "tor": "chatRepository.bloeckeVerschieben",
-   "torOrt": "src/modules/chat/repository.js:1469",
+   "torOrt": "src/modules/chat/repository.js:1471",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "abBi": 8
@@ -51672,9 +51672,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1111)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1113)",
    "tor": "chatRepository.dispoSenden",
-   "torOrt": "src/modules/chat/repository.js:1111",
+   "torOrt": "src/modules/chat/repository.js:1113",
    "eingabe": {
     "konvId": "<id du fil rendu par chatRepository.schichtKonvId(schicht) — au banc de la maison wochenFaeden(woche)[0].id>",
     "msg": {

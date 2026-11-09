@@ -4116,9 +4116,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1224)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1226)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1224",
+   "torOrt": "src/modules/chat/repository.js:1226",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
@@ -4179,7 +4179,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4277,9 +4277,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1224)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1226)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1224",
+   "torOrt": "src/modules/chat/repository.js:1226",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b5",
     "michId": "m07",
@@ -4313,7 +4313,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -4365,9 +4365,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1224)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1226)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1224",
+   "torOrt": "src/modules/chat/repository.js:1226",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b5",
     "michId": "m14",
@@ -4458,9 +4458,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1244)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1246)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1244",
+   "torOrt": "src/modules/chat/repository.js:1246",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -4522,7 +4522,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4611,9 +4611,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1244)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1246)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1244",
+   "torOrt": "src/modules/chat/repository.js:1246",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -4649,7 +4649,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nichtMeins",
@@ -4699,9 +4699,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1244)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1246)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1244",
+   "torOrt": "src/modules/chat/repository.js:1246",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -4794,9 +4794,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:998)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:1000)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:998",
+   "torOrt": "src/modules/chat/repository.js:1000",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b5",
     "msg": {
@@ -4884,7 +4884,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4892,7 +4892,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1064",
+     "zeile": "src/modules/chat/repository.js:1066",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4902,7 +4902,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1299",
+     "zeile": "src/modules/chat/repository.js:1301",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachricht_gesendet",
@@ -4912,7 +4912,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:969",
+     "zeile": "src/modules/chat/repository.js:971",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -4978,9 +4978,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:998)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:1000)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:998",
+   "torOrt": "src/modules/chat/repository.js:1000",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b5",
     "msg": {
@@ -5023,7 +5023,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -5075,9 +5075,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:998)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:1000)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:998",
+   "torOrt": "src/modules/chat/repository.js:1000",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b5",
     "msg": {
@@ -5131,7 +5131,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1298",
+     "zeile": "src/modules/chat/repository.js:1300",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -43068,9 +43068,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1252)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1254)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1252",
+   "torOrt": "src/modules/chat/repository.js:1254",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -43131,7 +43131,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -43238,9 +43238,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1252)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1254)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1252",
+   "torOrt": "src/modules/chat/repository.js:1254",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -43274,7 +43274,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -43326,9 +43326,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1252)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1254)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1252",
+   "torOrt": "src/modules/chat/repository.js:1254",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m14",
@@ -43419,9 +43419,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1248)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1250)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1248",
+   "torOrt": "src/modules/chat/repository.js:1250",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -43495,9 +43495,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1248)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1250)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1248",
+   "torOrt": "src/modules/chat/repository.js:1250",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -43559,7 +43559,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -43661,9 +43661,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1248)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1250)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1248",
+   "torOrt": "src/modules/chat/repository.js:1250",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -43699,7 +43699,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1534",
+     "zeile": "src/modules/chat/repository.js:1536",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nichtMeins",
@@ -43749,9 +43749,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1248)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1250)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1248",
+   "torOrt": "src/modules/chat/repository.js:1250",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-03",
@@ -65591,9 +65591,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1244)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1246)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1244",
+   "torOrt": "src/modules/chat/repository.js:1246",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -65678,9 +65678,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:998)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:1000)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:998",
+   "torOrt": "src/modules/chat/repository.js:1000",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b5",
     "msg": {

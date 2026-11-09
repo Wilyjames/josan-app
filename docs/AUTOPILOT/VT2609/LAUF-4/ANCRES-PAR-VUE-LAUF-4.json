@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T17:38:52.234Z",
+ "erzeugtAm": "2026-11-09T18:29:03.948Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3527,
+  "ancresDansLeCode": 3533,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
   "sansCandidate": 167,
   "lecturesConcernees": 509,
-  "lecturesTotales": 13870
+  "lecturesTotales": 13872
  },
  "parVue": {
   "*dispo": [
@@ -22562,32 +22562,47 @@
    {
     "anker": "ma-team-b1.dispo",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 65
+    "zeile": 69
    },
    {
     "anker": "ma-team-b1.dispo-abteilung",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 101
+    "zeile": 108
    },
    {
     "anker": "ma-team-b1.dispo-aendern",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 91
+    "zeile": 98
+   },
+   {
+    "anker": "ma-team-b1.dispo-antworten",
+    "datei": "src/modules/maTeamB1/DispoFaden.jsx",
+    "zeile": 96
    },
    {
     "anker": "ma-team-b1.dispo-ed",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 82
+    "zeile": 87
    },
    {
     "anker": "ma-team-b1.dispo-frist",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 100
+    "zeile": 107
    },
    {
     "anker": "ma-team-b1.dispo-tag",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 77
+    "zeile": 81
+   },
+   {
+    "anker": "ma-team-b1.dispo-zitat",
+    "datei": "src/modules/maTeamB1/DispoFaden.jsx",
+    "zeile": 85
+   },
+   {
+    "anker": "ma-team-b1.dispo-zitat-band",
+    "datei": "src/modules/maTeamB1/DispoFaden.jsx",
+    "zeile": 110
    },
    {
     "anker": "ma-team-b1.dk",
@@ -34322,12 +34337,12 @@
    {
     "anker": "team.baustelle.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 941
+    "zeile": 942
    },
    {
     "anker": "team.baustelle.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 942
+    "zeile": 943
    },
    {
     "anker": "team.bell.",
@@ -34522,47 +34537,62 @@
    {
     "anker": "team.links.menue",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 879
+    "zeile": 880
    },
    {
     "anker": "team.ma.akte",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 943
+    "zeile": 944
    },
    {
     "anker": "team.ma.aktionen",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 47
+    "zeile": 50
    },
    {
     "anker": "team.ma.anrufen",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 46
+    "zeile": 49
    },
    {
-    "anker": "team.ma.form",
+    "anker": "team.ma.antworten",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
     "zeile": 65
    },
    {
+    "anker": "team.ma.form",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 71
+   },
+   {
     "anker": "team.ma.kopf",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 42
+    "zeile": 45
    },
    {
     "anker": "team.ma.senden",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 73
+    "zeile": 80
    },
    {
     "anker": "team.ma.text",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 72
+    "zeile": 79
    },
    {
     "anker": "team.ma.thema",
     "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 67
+    "zeile": 73
+   },
+   {
+    "anker": "team.ma.zitat",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 60
+   },
+   {
+    "anker": "team.ma.zitat.band",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 76
    },
    {
     "anker": "team.markieren",
@@ -34642,12 +34672,12 @@
    {
     "anker": "team.online",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 890
+    "zeile": 891
    },
    {
     "anker": "team.online.person",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 893
+    "zeile": 894
    },
    {
     "anker": "team.pin",
@@ -34682,27 +34712,27 @@
    {
     "anker": "team.postfach.aktionen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 939
+    "zeile": 940
    },
    {
     "anker": "team.postfach.anrufen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 937
+    "zeile": 938
    },
    {
     "anker": "team.postfach.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 935
+    "zeile": 936
    },
    {
     "anker": "team.postfach.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 935
+    "zeile": 936
    },
    {
     "anker": "team.postfach.schreiben",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 938
+    "zeile": 939
    },
    {
     "anker": "team.push",
@@ -34737,17 +34767,17 @@
    {
     "anker": "team.rail.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 914
+    "zeile": 915
    },
    {
     "anker": "team.rail.me",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 930
+    "zeile": 931
    },
    {
     "anker": "team.rail.set",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 929
+    "zeile": 930
    },
    {
     "anker": "team.rechts.gruppe.bearbeiten",
@@ -34867,12 +34897,12 @@
    {
     "anker": "team.zeile.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 841
+    "zeile": 842
    },
    {
     "anker": "team.zeile.menue.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 847
+    "zeile": 848
    },
    {
     "anker": "team.zitat",
@@ -42691,7 +42721,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 202,
+    "ancresDeLaVue": 205,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -42762,7 +42792,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 202,
+    "ancresDeLaVue": 205,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",

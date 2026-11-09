@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T17:38:25.261Z",
+ "erzeugtAm": "2026-11-09T18:28:38.340Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7883
+   "gestes": 7885
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 5083,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7883,
-  "gestesPorteurs": 5843,
+  "gestes": 7885,
+  "gestesPorteurs": 5845,
   "liensOuverts": 5083,
   "liensFermes": 918,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 582,
   "chaines": 17,
   "portesCiteesInconnues": 55,
-  "lectures": 13870,
+  "lectures": 13872,
   "ancresIntrouvables": 216
  },
  "parJour": {
@@ -40141,6 +40141,36 @@
       "lien:verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:papierkorb",
       "lien:verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:rechte_katalog",
       "lien:verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-29|fahrgemeinschaft|ohne-grund|fahrgemeinschaftRepository.aendern#kontrolle",
+     "tor": "fahrgemeinschaftRepository.aendern",
+     "akteur": "fahrgemeinschaft",
+     "deckt": [
+      "lien:fahrgemeinschaftRepository.aendern>kv:state:eventlog",
+      "lien:fahrgemeinschaftRepository.aendern>kv:state:fahrgemeinschaft",
+      "lien:fahrgemeinschaftRepository.aendern>lokal:verlauf:offen",
+      "lien:fahrgemeinschaftRepository.aendern>tabelle:app_state",
+      "lien:fahrgemeinschaftRepository.aendern>tabelle:kv_dateien_stand",
+      "lien:fahrgemeinschaftRepository.aendern>tabelle:papierkorb",
+      "lien:fahrgemeinschaftRepository.aendern>tabelle:rechte_katalog",
+      "lien:fahrgemeinschaftRepository.aendern>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-11-29|fahrgemeinschaft|ohne-grund|fahrgemeinschaftRepository.anlegen#kontrolle",
+     "tor": "fahrgemeinschaftRepository.anlegen",
+     "akteur": "fahrgemeinschaft",
+     "deckt": [
+      "lien:fahrgemeinschaftRepository.anlegen>kv:state:eventlog",
+      "lien:fahrgemeinschaftRepository.anlegen>kv:state:fahrgemeinschaft",
+      "lien:fahrgemeinschaftRepository.anlegen>lokal:verlauf:offen",
+      "lien:fahrgemeinschaftRepository.anlegen>tabelle:app_state",
+      "lien:fahrgemeinschaftRepository.anlegen>tabelle:kv_dateien_stand",
+      "lien:fahrgemeinschaftRepository.anlegen>tabelle:papierkorb",
+      "lien:fahrgemeinschaftRepository.anlegen>tabelle:rechte_katalog",
+      "lien:fahrgemeinschaftRepository.anlegen>tabelle:role_permissions"
      ]
     },
     {
@@ -120264,8 +120294,8 @@
    "gestesCompte": 5,
    "definiEn": [
     "src/modules/chat/repository.js:599",
-    "src/modules/chat/repository.js:895",
-    "src/modules/chat/repository.js:1463"
+    "src/modules/chat/repository.js:897",
+    "src/modules/chat/repository.js:1465"
    ],
    "appelleRpc": [
     "direkt_konversation_oeffnen"

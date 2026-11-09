@@ -24,15 +24,15 @@ export default function FreigabeFahrten({ anfrage: a, wahl, onChange }) {
         const w = +wahl[f.schichtId] || 0;
         const tag = fahrtenText([{ ...f, wege: 1 }], { immer: true }).split(" · ")[0];
         return (
-          <div key={f.schichtId} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", minHeight: 44 }}>
-            <label className="chk" style={{ display: "flex", gap: 6, alignItems: "center", minWidth: 110, margin: 0 }}>
+          <div key={f.schichtId} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", minHeight: "var(--tap)" }}>
+            <label className="chk" style={{ display: "flex", gap: 6, alignItems: "center", minWidth: "11ch", margin: 0 }}>
               <input type="checkbox" checked={w > 0} onChange={() => setze(f.schichtId, w > 0 ? 0 : f.wege)} />
               {tag}
             </label>
             {f.wege > 1 && w > 0 && Array.from({ length: f.wege }, (_, k) => k + 1).map((k) => (
               <button type="button" key={k} className={"kfs-opt" + (k === w ? " on" : "")} aria-pressed={k === w}
                 aria-label={`${k} ${tt("Fahrten")}`} onClick={() => setze(f.schichtId, k)}
-                style={{ minWidth: 36, minHeight: 36, padding: "0 6px", fontWeight: 800 }}>{k}</button>
+                style={{ minWidth: "calc(var(--tap) - 8px)", minHeight: "calc(var(--tap) - 8px)", padding: "0 6px", fontWeight: 800 }}>{k}</button>
             ))}
             <small style={{ color: "var(--tx-muted)" }}>{tt("beantragt")}: {f.wege}</small>
           </div>
