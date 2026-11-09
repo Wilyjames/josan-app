@@ -33,4 +33,13 @@ describe("KOMM-11 · parité KommTeam", () => {
     expect(t).toContain("dispoNachrichtenRepository.aufgabeVermerken(m.id, t && t.id)");
     expect(t).toMatch(/m\.roh\.art === "empfehlung" && !\(m\.roh\.aufgabe && m\.roh\.aufgabe\.id\)/);
   });
+  it("GÊNES : heure choisie (Aufgabe, Erinnerung), Erinnerung « für mich » (comme DispoTeamPanel), Verweis ouvrable", () => {
+    expect(t).toContain('faellig: art === "aufgabe" ? faelligAus(due, jetzt) + "T" + (zeit || "23:59") : ""');
+    expect(t).toContain('sichtbarAb: art === "erinnerung" ? faelligAus(due, jetzt) + "T" + (zeit || "08:00") : ""');
+    expect(t).toContain('an: art === "erinnerung" && fuerMich ? [{ email: ich.email, id: ich.kontoId }] : [{ email: kollege.email, id: kollege.id }]');
+    expect(t).toContain('kontext: art === "erinnerung" && fuerMich ? kollege.email : ""');
+    expect(teile).toContain("const r = verweisAufloesen(v, quellen || {}) || {};");
+    expect(teile).toContain("if (r.ziel) verweisOeffnen(r.ziel);");
+    expect(t).not.toContain('<span className="refcard">');
+  });
 });

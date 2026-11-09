@@ -4,15 +4,18 @@
 //  ② pièce jointe : un fichier envoyé dans un fil 1:1 arrive comme une carte .doc qui est un BOUTON et ouvre l'aperçu (DateiVorschau) ;
 //  ③ répondre en citant : menu du message → « Antworten » → bande « Antwort an … » au-dessus du champ ; envoyé, la bulle porte la citation ;
 //  ④ retirer avec motif : menu de MON message (1:1) → « Zurücknehmen » → motif → le message est retiré ;
-//  ⑤ Lesebestätigung : dans le groupe d'Unterweisung que je gère, « Mit Lesebestätigung » est offert (absent ailleurs).
-// Mutants : MUTANT=mic (l'enregistreur caché) · anhang (la carte ne s'ouvre pas) · zitat (la bande de citation cachée) → ROUGE.
+//  ⑤ Lesebestätigung : dans le groupe d'Unterweisung que je gère, « Mit Lesebestätigung » est offert (absent ailleurs) ;
+//  ⑥ GÊNES : Aufgabe et Erinnerung ont une heure (champ Uhrzeit) ; l'Erinnerung d'un fil 1:1 peut être « Für mich » ;
+//  ⑦ Verweis ouvrable : un Verweis vers une Baustelle du plan, envoyé dans « Ganzes Team », s'ouvre au clic (l'adresse quitte /showroom).
+// Mutants : MUTANT=mic (l'enregistreur caché) · anhang (la carte ne s'ouvre pas) · zitat (la bande de citation cachée) ·
+//           verweis (la carte du Verweis ne s'ouvre pas) → ROUGE.
 // Usage : node scripts/maquette/komm-team-paritaet.mjs [url-dev-local]   — sortie 1 si un rouge.
 import { createRequire } from "node:module"; import { writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url); const { chromium } = require("playwright");
 const BASIS = process.argv[2] || "http://127.0.0.1:5198";
 if (!/^http:\/\/(localhost|127\.0\.0\.1)/.test(BASIS)) { console.error("dev local seulement"); process.exit(2); }
 const MUTANT = process.env.MUTANT || "";
-const MUT = { mic: '[data-anker="team.audio.aufnehmen"]{display:none!important}', anhang: "#komm-maquette button.doc{pointer-events:none!important}", zitat: "#komm-maquette #replyBar{display:none!important}" };
+const MUT = { mic: '[data-anker="team.audio.aufnehmen"]{display:none!important}', anhang: "#komm-maquette button.doc{pointer-events:none!important}", zitat: "#komm-maquette #replyBar{display:none!important}", verweis: "#komm-maquette :is(button.refcard,.km-verweis-link){pointer-events:none!important}" };
 const DATEI = "/tmp/komm-paritaet-anhang.txt"; writeFileSync(DATEI, "Stundenzettel KW 46\n");
 const rot = [];
 const b = await chromium.launch();
@@ -63,6 +66,30 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   else { await p.locator('[data-anker="team.zuruecknehmen.grund"]').fill("falscher Empfänger"); await p.locator('[data-anker="team.zuruecknehmen.grund"]').press("Enter"); await p.waitForTimeout(1500);
     const ok = await p.evaluate(() => !!([...document.querySelectorAll("#komm-maquette .m.me")].pop() || document).querySelector(".txt.del"));   // la bulle reste, « Gelöscht » (comme la maquette)
     if (!ok) rot.push({ g, was: "Zurücknehmen", art: "message-non-retiré" }); }
+  // ⑥ GÊNES : l'heure et « Für mich » (fil 1:1 encore ouvert)
+  const typ = async (re) => { await p.evaluate((re) => { const b = [...document.querySelectorAll("#komm-maquette #typeRow button")].find((x) => new RegExp(re).test(x.textContent)); if (b) b.click(); }, re); await p.waitForTimeout(400); };
+  await typ("^Erinnerung");
+  const eri = { zeit: await sicht(p, '[data-anker="team.modus.zeit"]'), mich: await sicht(p, '[data-anker="team.modus.fuermich"]') };
+  await typ("^Aufgabe");
+  const auf = { zeit: await sicht(p, '[data-anker="team.modus.zeit"]'), mich: await sicht(p, '[data-anker="team.modus.fuermich"]') };
+  if (!eri.zeit || !eri.mich || !auf.zeit || auf.mich) rot.push({ g, was: "GÊNES", art: "heure/für-mich", sur: JSON.stringify({ eri, auf }) });
+  await typ("^Nachricht");
+  // ⑦ Verweis ouvrable (Ganzes Team)
+  await zurListe(); await zeile("Ganzes Team"); await typ("^Verweis");
+  await p.evaluate(() => { const k = document.querySelector('#komm-maquette form.comp button[aria-label="Baustelle"]'); if (k) k.click(); }); await p.waitForTimeout(500);
+  const gewaehlt = await p.evaluate(() => { const o = [...document.querySelectorAll('[role="listbox"] [role="option"]')].find((x) => x.textContent.trim() && !/wählen|—/.test(x.textContent)); if (o) o.click(); return o ? o.textContent.trim().slice(0, 40) : ""; }); await p.waitForTimeout(400);
+  if (!gewaehlt) rot.push({ g, was: "Verweis", art: "aucune-Baustelle-à-choisir" });
+  else {
+    await p.evaluate(() => { const go = document.querySelector("#komm-maquette #go"); if (go) go.click(); }); await p.waitForTimeout(1500);
+    const vor = await p.evaluate(() => location.pathname);
+    const karte = p.locator("#komm-maquette :is(button.refcard, .km-verweis-link)").last();
+    const frei = (await karte.count()) && !(await karte.isDisabled());
+    if (!frei) rot.push({ g, was: "Verweis", art: "carte-absente-ou-inerte", sur: gewaehlt });
+    else { await karte.click({ timeout: 3000 }).catch(() => {}); await p.waitForTimeout(1500);
+      const nach = await p.evaluate(() => location.pathname);
+      if (nach === vor) rot.push({ g, was: "Verweis", art: "ne-s-ouvre-pas", sur: vor + "→" + nach });
+      await p.goBack().catch(() => {}); await p.waitForTimeout(1500); }
+  }
   // ⑤ Lesebestätigung (groupe d'Unterweisung géré par moi)
   await zurListe(); await zeile("Unterweisung Gleisbereich");
   const best = await sicht(p, '[data-anker="team.gruppe.mitbest"]');

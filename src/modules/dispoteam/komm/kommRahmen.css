@@ -481,3 +481,9 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 #komm-maquette.teamapp .km-audio button{min-width:var(--tap);min-height:var(--tap)}
 /* 09.11 · Vollbild ③ + A (a) : au bureau le rail (et sa cloche) reste — la pastille de la barre Vollbild ferait un second compteur. */
 @media (min-width:1024px){#komm-maquette.teamapp .km-voll-pille{display:none}}
+/* 09.11 · KOMM-11 (GÊNES d'A) : l'heure de l'Aufgabe / de l'Erinnerung, « Für mich », le Verweis qui s'ouvre. */
+#komm-maquette.teamapp .km-zeit input{min-height:var(--tap);border:0;background:transparent;font:inherit;color:inherit}
+#komm-maquette.teamapp .km-fuermich{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap)}
+#komm-maquette.teamapp button.refcard{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;width:100%}
+#komm-maquette.teamapp .km-verweis-link{display:inline-flex;align-items:center;gap:var(--sp-1);border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#komm-maquette.teamapp :is(button.refcard,.km-verweis-link):disabled{cursor:default;opacity:.7}
