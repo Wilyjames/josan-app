@@ -12,7 +12,7 @@ import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { chatRepository } from "../chat/repository.js";
 import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
-import { abteilungKonvId } from "../chat/logic.js";
+import { abteilungKonvId, partnerAus } from "../chat/logic.js";
 import TeamFil from "./TeamFil.jsx";
 import { unterSchirmZiel } from "./teamUnterSchirm.js";
 
@@ -102,10 +102,24 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
       let konvId;
       try { konvId = o && await chatRepository.schichtKonvId(o.schicht); } catch (e) { setFehler((e && e.message) || "schichtKonvId"); return; }
       if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
-      setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: o.titel }, archiviert: o.archiviert });
+      setAktiv({ art: "gruppe", konvId, schicht: { id: z.konvId, baustelle: o.titel, team: o.schicht.team || [] }, archiviert: o.archiviert });
       setAnsicht("fil");
     }
   }, [zeilen, tt, nurLesen]);
+
+  // FIX-TEAM 09.11 · AUDIT DE PARITÉ B1 (A 00:35Z) : « Privat schreiben » — le MÊME chemin serveur que l'ancien MaChat
+  // (MaChatSchichten.jsx oeffneDirekt : chatRepository.direktOeffnen, erreur dite, fil « direkt »). Jamais en Nur-Ansicht.
+  const oeffneDirekt = useCallback(async (schicht, partnerName) => {
+    if (nurLesen || !schicht) return;
+    setFehler("");
+    const partner = partnerAus(data, partnerName);
+    let konvId;
+    try {
+      konvId = await chatRepository.direktOeffnen({ schichtId: schicht.id, michName: name, partnerName, partnerProfilId: partner.id });
+    } catch (e) { console.warn("[team] direktOeffnen", e); setFehler((e && e.message) || "direktOeffnen"); return; }
+    if (!konvId) { setFehler(tt("Dieser Faden ist noch nicht angelegt")); return; }
+    setVoll(false); setAktiv({ art: "direkt", konvId, schicht, partner, archiviert: !!(aktiv && aktiv.archiviert) }); setAnsicht("fil");
+  }, [data, name, nurLesen, tt, aktiv]);
 
   // FIX-TEAM 09.11 (point 6) : au bureau, le fil du chantier du jour s'ouvre d'office, une seule fois (retour = l'accueil)
   const standardOffen = useRef(false);
@@ -152,8 +166,8 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const blattEl = blatt && !nurLesen ? <MaC2EinreichenBlatt nurLesen={nurLesen} onClose={() => setBlatt(false)} onWahl={wahl} /> : null;
   const neuEl = neuBlatt && !nurLesen ? <NeuNachrichtBlatt zeilen={zeilen} onClose={() => setNeuBlatt(false)} onWahl={(z) => { setNeuBlatt(false); oeffne(z); }} /> : null;
   const fil = ansicht === "fil" && aktiv && !voll ? <TeamFil key={aktiv.konvId} aktiv={aktiv} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
-    onZurueck={zurueck} onVoll={() => setVoll(true)} /> : ansicht === "fil" && aktiv ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
-    onZurueck={zurueck} onDirekt={() => {}} onEinreichen={(e) => {
+    onZurueck={zurueck} onVoll={() => setVoll(true)} onDirekt={oeffneDirekt} /> : ansicht === "fil" && aktiv ? <ChatFil key={aktiv.konvId} aktiv={aktiv} data={data} name={name} michId={michId} tt={tt} nurLesen={nurLesen}
+    onZurueck={zurueck} onDirekt={oeffneDirekt} onEinreichen={(e) => {
       // comme MaChat de prod : « an die Disposition » ouvre le fil Dispo sur son sujet
       if (e && e.faden === "disposition") { setDispoThema(e.topic || "allgemein"); setAktiv(null); setAnsicht("dispo"); return; }
       if (einreichen) einreichen(e);

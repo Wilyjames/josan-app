@@ -84,7 +84,8 @@ export function chatsZeilen({ baustellen = [], unread = {}, letzte = {}, alle = 
     if (!b || !b.id) continue;
     const l = letzte[b.id] || null;
     team.push({ id: "bau:" + b.id, art: "bau", konvId: b.id, titel: String(b.baustelle || b.block || "Baustelle"),
-      vorschau: l ? mitVon(l.von, l.text) : kollegen(b.teamOhneMich), ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert });
+      vorschau: l ? mitVon(l.von, l.text) : kollegen(b.teamOhneMich), ts: l ? l.ts : null, ungelesen: Number(unread[b.id]) || 0, archiviert: !!b.archiviert,
+      team: (b.teamOhneMich || []).map((t) => t && t.name).filter(Boolean) });   // FIX-TEAM 09.11 (B1) : les collègues du fil, pour « Privat schreiben »
   }
   if (alle && Array.isArray(alle.nachrichten)) {
     const ns = alle.nachrichten.filter(Boolean), l = ns[ns.length - 1] || null;

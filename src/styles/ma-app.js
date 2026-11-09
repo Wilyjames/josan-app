@@ -1285,6 +1285,9 @@ export const MA_APP_CSS = `
 .maapp .mx-team .mx-trow .mx-l1 b{font-size:var(--mx-fs-lg);font-weight:var(--fw-text);color:var(--tinte)}
 .maapp .mx-team .mx-trow .mx-l1 small{font-size:var(--mx-fs-11-5);font-weight:500}
 .maapp .mx-team .mx-trow .mx-l2 span{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+/* FIX-TEAM 09.11 (audit B1) : sous l'en-tête d'un fil Baustelle, les collègues en pastilles « Privat schreiben » (ancien MaChat). */
+.maapp .mx-team-fil>.mx-team-kollegen{flex:none;padding:var(--sp-2) var(--sp-4);gap:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.maapp .mx-team-fil>.mx-team-kollegen button{gap:var(--sp-1)}
 /* Pastilles de non-lus : vert de statut. */
 .maapp .mx-ub{background:var(--st-ok)}
 /* Chats / Für dich / Mitteilungen : trois pilules séparées, compteur dans la pilule (pas un segmenté). */
