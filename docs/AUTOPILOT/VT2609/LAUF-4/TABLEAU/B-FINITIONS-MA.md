@@ -14,3 +14,6 @@ design.klassen-existieren : inchangé par rapport au train (l'ajout de e5e2bdb58
 
 ## État
 - 09.11.2026 · RENDU, tête : voir le dernier commit de la branche.
+- 09.11.2026 01:31Z · porte MA (scripts/portes.mjs --nur ma) sur b0f40d35c7 : Heute 4,33 · Plan 4,71 · Stunden 3,37 · Tank 3,37 · Material 3,93 VERT ;
+  Team 35,65 % (390) / 9,79 % (bureau) ROUGE — IDENTIQUE sur origin/coord/train-ecrans-1 @ 06444d2cad seul (FIX-TEAM points 5–7) : pas de cette branche
+  (diff vs train = fichiers Profil seuls). Profil n'a pas de porte ni de maquette palette.
