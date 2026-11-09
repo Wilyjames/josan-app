@@ -715,7 +715,8 @@
   "20261109110300",
   "20261109110400",
   "20261109110500",
-  "20261109110700"
+  "20261109110700",
+  "20261109111000"
  ],
  "schema": {
   "constraint": {
@@ -3377,6 +3378,8 @@
    "team_alle_mitglied(p_profil uuid)": "f definer=true config=search_path=\"\" exec=service_role public=false",
    "team_alle_senden(p_id text, p_inhalt jsonb)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_senden(p_id text, p_text text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_alle_zitat_senden(p_id text, p_inhalt jsonb, p_zitat text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_alle_zitate(p_seit timestamp with time zone)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_zurueckziehen(p_id text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_anforderung_antworten(p_id text, p_antwort jsonb)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_anforderung_auto_erinnern()": "f definer=true config=search_path=\"\" exec=service_role public=false",
@@ -3421,6 +3424,8 @@
    "team_gruppe_senden(p_gruppe uuid, p_id text, p_text text, p_bestaetigung boolean)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_umbenennen(p_gruppe uuid, p_name text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_verlassen(p_gruppe uuid)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_gruppe_zitat_senden(p_gruppe uuid, p_id text, p_text text, p_zitat text, p_bestaetigung boolean)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_gruppe_zitate(p_gruppe uuid)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_zurueckziehen(p_id text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppen_meine()": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppen_meine_nachweise()": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
@@ -3455,6 +3460,7 @@
    "team_tausch_pruefen_hinfaellig(p_id text)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "team_tausch_vorschlagen(p_id text, p_woche text, p_bi integer, p_d integer, p_pi integer, p_an_ma text, p_grund text)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
    "team_tausch_zurueckziehen(p_id text)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
+   "team_zitat_text(p_text text)": "f definer=false config=search_path=\"\" exec=authenticated,service_role public=false",
    "teilnehmer_direkt_limit()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "todo_rolle_aus_kv()": "f definer=false config=search_path=public, pg_temp exec=service_role public=false",
    "todo_rueckmeldung()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
@@ -5732,6 +5738,8 @@
    "team_alle_mitglied(p_profil uuid)": "004c2a83669755e798407909a96f7e96",
    "team_alle_senden(p_id text, p_inhalt jsonb)": "95c453d1e44630f7b443d47e2a12a125",
    "team_alle_senden(p_id text, p_text text)": "f4c8649585d0764b85edd8ff0f515565",
+   "team_alle_zitat_senden(p_id text, p_inhalt jsonb, p_zitat text)": "e460a21c3dabdd002fb3e4cc69ebf09e",
+   "team_alle_zitate(p_seit timestamp with time zone)": "97a6f4130844966e1382cf4362ba0bb8",
    "team_alle_zurueckziehen(p_id text)": "40cc777c1cc434eb6dd537c6e4c537bc",
    "team_anforderung_antworten(p_id text, p_antwort jsonb)": "4bc4f97f23ed63875ee163e4e5427919",
    "team_anforderung_auto_erinnern()": "5ffbc607ceab96c8b73b0047c9a1019c",
@@ -5776,6 +5784,8 @@
    "team_gruppe_senden(p_gruppe uuid, p_id text, p_text text, p_bestaetigung boolean)": "28f775d898dbae17908ea16a75c44060",
    "team_gruppe_umbenennen(p_gruppe uuid, p_name text)": "abfa089b3b9387a14c07f0b14faf3bdf",
    "team_gruppe_verlassen(p_gruppe uuid)": "7c5dcd967ae599fbf3f0b07ca264b3fd",
+   "team_gruppe_zitat_senden(p_gruppe uuid, p_id text, p_text text, p_zitat text, p_bestaetigung boolean)": "b6f826ff7eec32669ca9c9c1b41a1aa8",
+   "team_gruppe_zitate(p_gruppe uuid)": "b518b70501f2dda82e199c9e1b307604",
    "team_gruppe_zurueckziehen(p_id text)": "2534ee8e98950a1664029fe86d360ab1",
    "team_gruppen_meine()": "5457f6911845a3a334841b9cdda8fdb2",
    "team_gruppen_meine_nachweise()": "6520649af480a8818227108dfbb9e637",
@@ -5810,6 +5820,7 @@
    "team_tausch_pruefen_hinfaellig(p_id text)": "e802ef014fdf47658f7f89442965183f",
    "team_tausch_vorschlagen(p_id text, p_woche text, p_bi integer, p_d integer, p_pi integer, p_an_ma text, p_grund text)": "0b2fd61e223b1c0ae56a0d17fc93686a",
    "team_tausch_zurueckziehen(p_id text)": "bd7b8149d7f1e8b323fbbe40868fead7",
+   "team_zitat_text(p_text text)": "e1a0b6d1f1f9ebabaf32a6f4507bef1d",
    "teilnehmer_direkt_limit()": "5ef64eff688ae95681823f2712293388",
    "todo_rolle_aus_kv()": "7e25bb1574697b961fac9e47dba63083",
    "todo_rueckmeldung()": "afc090390aecf1e49157f7e421516c9f",
@@ -11083,6 +11094,7 @@
    "team_alle_nachrichten.text": "text not null",
    "team_alle_nachrichten.ts": "timestamp with time zone not null",
    "team_alle_nachrichten.von": "uuid not null",
+   "team_alle_nachrichten.zitat": "jsonb",
    "team_alle_nachrichten.zurueckgezogen_am": "timestamp with time zone",
    "team_anforderung.details": "jsonb not null",
    "team_anforderung.erstellt_am": "timestamp with time zone not null",
@@ -11156,6 +11168,7 @@
    "team_gruppen_nachrichten.id": "text not null",
    "team_gruppen_nachrichten.text": "text not null",
    "team_gruppen_nachrichten.von": "uuid",
+   "team_gruppen_nachrichten.zitat": "jsonb",
    "team_gruppen_nachrichten.zurueckgezogen": "timestamp with time zone",
    "team_kontakte.aktiv": "boolean",
    "team_kontakte.email": "text",
@@ -12569,5 +12582,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-09T15:46:00.091Z"
+ "gelesen_am": "2026-11-09T19:45:41.650Z"
 }
