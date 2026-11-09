@@ -71,9 +71,13 @@ describe("② <ListenFilter> : nommé, compté, vidable, et silencieux à vide",
 describe("③ le câblage : un filtre par écran de liste, sous l'échappement de la lecture seule", () => {
   const src = fs.readFileSync(path.resolve(process.cwd(), "src/modules/fuhrpark/components/FuhrparkBereich.jsx"), "utf8");
   it("FuhrparkBereich garde ses 2377 lignes", () => { expect(src.split("\n").length - 1).toBe(2377); });
-  it("onze <ListenFilter> (dix écrans + les Führerscheine alignés), tous avec LeseFeld et LeseKnopf", () => {
+  // 09.11 hotfix Wilfrid : « Dans TÜV & Wartung il y a 2 barres de recherche, efface 1 » — l'écran garde la recherche
+  // du module (en tête) et perd son filtre de liste : dix <ListenFilter> au lieu de onze, et plus aucun sur TÜV & Wartung.
+  it("dix <ListenFilter> (neuf écrans + les Führerscheine alignés), tous avec LeseFeld et LeseKnopf ; aucun sur TÜV & Wartung", () => {
     const alle = src.match(/<ListenFilter [^\n]*?\/>/g) || [];
-    expect(alle).toHaveLength(11);
+    expect(alle).toHaveLength(10);
+    expect(src).not.toContain('label={tt("TÜV & Wartung filtern")}');
+    expect(src).toMatch(/data-anker="fzwartung">\{\/\* 09\.11 Wilfrid \(hotfix\)/);
     for (const x of alle) { expect(x).toContain("Eingabe={LeseFeld}"); expect(x).toContain("Knopf={LeseKnopf}"); }
   });
   it("l'ancien champ des Führerscheine n'est pas doublé", () => {

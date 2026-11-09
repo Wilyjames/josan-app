@@ -1569,7 +1569,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
   };
 
   return (
-    <div className="kf-lt rf-fuhrpark rf-fuhrpark-wartung" data-anker="fzwartung"><ListenFilter lf={lf} label={tt("TÜV & Wartung filtern")} platzhalter={tt("Kennzeichen, Modell, Wartung …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />
+    <div className="kf-lt rf-fuhrpark rf-fuhrpark-wartung" data-anker="fzwartung">{/* 09.11 Wilfrid (hotfix) : « 2 barres de recherche, efface 1 » — la recherche du module (en tête) suffit ; plus de filtre de liste ici */}
       <section className="sec" data-anker="fp.tuev-faellig">
         <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
