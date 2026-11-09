@@ -82,6 +82,20 @@ describe("S3 · une barrière d'erreur qui rattrape un plantage le dit au journa
     expect(g[0].details.quelle).toBe("Rueckfall:maB3");
   });
 
+  it("(b″) les montages Tank et Material nomment leur lieu par rueckfallFuer, la forme épinglée <Rueckfall fallback={alter}> reste (mutant : lieu ignoré → ROUGE)", async () => {
+    const { rueckfallFuer } = await import("../../modules/maB3/rueckfallFuer.js");
+    const g = await meldet(rueckfallFuer("kraftstoff"), { fallback: null });
+    expect(g[0].details.quelle).toBe("Rueckfall:kraftstoff");
+    const ohneOrt = () => class extends Rueckfall {};
+    expect((await meldet(ohneOrt("kraftstoff"), { fallback: null }))[0].details.quelle).toBe("Rueckfall:maB3");
+    const { readFileSync } = await import("node:fs");
+    for (const [f, w] of [["KraftstoffEinstieg", "kraftstoff"], ["MaterialMaEinstieg", "material"]]) {
+      const q = readFileSync(new URL(`../../modules/maB3/${f}.jsx`, import.meta.url), "utf8");
+      expect(q).toContain(`const Rueckfall = rueckfallFuer("${w}");`);
+      expect(q).toContain("<Rueckfall fallback={alter}>");
+    }
+  });
+
   it("(c) le plafond tient : 12 plantages différents → 10 envois", async () => {
     for (let i = 0; i < 12; i++) grenzeMelden(new Error(`Fehler Art ${String.fromCharCode(65 + i)}`), "Grenze");
     await fertig();
