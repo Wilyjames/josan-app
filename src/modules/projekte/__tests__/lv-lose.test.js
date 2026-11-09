@@ -3,7 +3,7 @@
 // Données INVENTÉES (aucune donnée de client).
 import { describe, it, expect } from "vitest";
 import * as XLSX from "xlsx";
-import { losStand, projektLvStand, einheitAusKurztext, rechnungenDesLos, nachtragVorschlagAusLos, LV_REST_SCHWELLE } from "../lvLose.js";
+import { losStand, projektLvStand, einheitAusKurztext, rechnungenDesLos, nachtragVorschlagAusLos, LV_REST_SCHWELLE, lvAlarme } from "../lvLose.js";
 import { lvAusWorkbook, zeitraumAus, loseZusammenfuehren } from "../lvImport.js";
 
 const los = (over = {}) => ({
@@ -66,19 +66,33 @@ describe("lv-lose · Mengen par position", () => {
 });
 
 describe("lv-lose · Budget par factures", () => {
-  it("budget soll = Σ Preis × Menge ; consommé = factures du Los, storno exclu", () => {
-    const s = losStand(los(), { reg, zuordnung });
+  // L4 (09.11.2026, Wilfrid) — « à chaque fois qu'un LN ET la facture équivalente sortent, la somme
+  // est défalquée » : le budget ne baisse que par la PAIRE (LN compté + sa facture). Ces deux bancs
+  // tenaient avant « toute facture du Los défalque » ; ils nomment maintenant la règle de la paire.
+  const paar = (over = {}) => los({ abrufe: [
+    { ln: "LN 1", rechnungNr: "RE-1", mengen: { "01.01.0010": 450 } },
+    { ln: "LN 2", rechnungNr: "RE-2", mengen: { "01.01.0010": 300 } }], ...over });
+  it("budget soll = Σ Preis × Menge ; défalqué = factures APPAIRÉES à un LN compté, storno exclu", () => {
+    const s = losStand(paar(), { reg, zuordnung });
     expect(s.budget.soll).toBe(20400);
-    expect(s.budget.nachRechnungen).toBe(15000);
+    expect(s.budget.nachAbrechnung).toBe(15000);
     expect(s.budget.rest).toBe(5400);
-    expect(s.budget.stufe).toBe("ok"); // 5400 / 20400 = 26,5 % restant
-    expect(s.budget.rechnungen).toEqual(["RE-1", "RE-2"]);
+    expect(s.budget.stufe).toBe("ok"); // 5400 / 20400 = 26,5 % de la somme totale
+    expect(s.budget.abgerechnet).toEqual(["RE-1", "RE-2"]);
+    // les mêmes factures SANS LN : montrées, pas défalquées
+    const o = losStand(los(), { reg, zuordnung });
+    expect(o.budget).toMatchObject({ nachAbrechnung: 0, nachRechnungen: 15000, rest: 20400, ohneLn: ["RE-1", "RE-2"] });
+    // LN présent mais facture non validée : pas de paire, rien de défalqué
+    const nv = losStand(paar(), { reg, zuordnung: { k1: zuordnung.k1 } });
+    expect(nv.budget.nachAbrechnung).toBe(9000);
   });
-  it("alarme budget dès 25 % restant ; Gutschrift déduite", () => {
+  it("alarme quand il reste ≤ 25 % de la somme totale du Los ; Gutschrift défalquée", () => {
     const r = [...reg, { nr: "RE-4", anr: "P-100", netto: 300, status: "offen", von: "2027-02-01", bis: "2027-02-28" }];
-    expect(losStand(los(), { reg: r, zuordnung }).budget.stufe).toBe("nachtrag"); // 5100 / 20400 = 25 %
+    const z = { ...zuordnung, k4: { nr: "RE-4", bestaetigt: true } };
+    const mit4 = paar({ abrufe: [...paar().abrufe, { ln: "LN 3", rechnungNr: "RE-4", mengen: { "03.01.0010": 30 } }] });
+    expect(losStand(mit4, { reg: r, zuordnung: z }).budget.stufe).toBe("nachtrag"); // 5100 / 20400 = 25 %
     const g = [...r, { nr: "GS-1", anr: "P-100", netto: -300, status: "offen", von: "2027-02-01", bis: "2027-02-28" }];
-    expect(losStand(los(), { reg: g, zuordnung }).budget.nachRechnungen).toBe(15000);
+    expect(losStand(mit4, { reg: g, zuordnung: z }).budget.nachAbrechnung).toBe(15000);
   });
   it("facture hors Zeitraum du Los ou d'un autre Objekt : non comptée", () => {
     const r = [{ nr: "A", anr: "P-100", netto: 1, von: "2026-10-01", bis: "2026-10-31" }, { nr: "B", anr: "P-200", netto: 1, von: "2027-01-01" }, { nr: "C", baustelle: "p-100", netto: 1, von: "2027-01-01" }];
@@ -90,9 +104,10 @@ describe("lv-lose · Budget par factures", () => {
     expect(rechnungenDesLos(b, reg, [a, b]).map((x) => x.nr)).toEqual(["RE-2"]);
   });
   it("écart Mengen / Rechnungen signalé au-delà de 2 %", () => {
-    const s = losStand(los({ abrufe: [{ rechnungNr: "RE-1", mengen: { "01.01.0010": 450 } }] }), { reg, zuordnung });
-    expect(s.budget.nachMengen).toBe(9000);
-    expect(s.budget.abweichung).toBe(true); // 15000 facturés pour 9000 de LN validés
+    const s = losStand(los({ abrufe: [{ rechnungNr: "RE-1", mengen: { "01.01.0010": 300 } }] }), { reg, zuordnung });
+    expect(s.budget.nachMengen).toBe(6000);
+    expect(s.budget.nachAbrechnung).toBe(9000);
+    expect(s.budget.abweichung).toBe(true); // 9000 facturés pour 6000 de LN validés
   });
 });
 
@@ -155,3 +170,39 @@ describe("lv-lose · import Mengenermittlung", () => {
     expect(f.length).toBe(2);
   });
 });
+
+describe("lv-lose L4 · 25 % de la somme totale du projet et les cloches", () => {
+  const p = (a, b) => ({ id: "pj", titel: "Muster", lose: [
+    los({ id: "los_A", projektNr: "P-100", abrufe: [{ rechnungNr: "RE-1", mengen: { "01.01.0010": a } }] }),
+    los({ id: "los_B", projektNr: "P-101", abrufe: [{ rechnungNr: "RE-7", mengen: { "01.01.0010": b } }] })] });
+  const r = (a, b) => [{ nr: "RE-1", anr: "P-100", netto: a * 20, von: "2027-01-01" }, { nr: "RE-7", anr: "P-101", netto: b * 20, von: "2027-01-01" }];
+  const z = { a: { nr: "RE-1", bestaetigt: true }, b: { nr: "RE-7", bestaetigt: true } };
+  it("le projet a son propre seuil : 25 % de la somme totale de TOUS les Lose", () => {
+    // Los A : 900 h × 20 = 18000 / 20400 → 11,8 % de reste (alarme) ; Los B : 600 h → 41 % ; projet 40800 − 30000 = 26,5 %
+    const s = projektLvStand(p(900, 600), { reg: r(900, 600), zuordnung: z });
+    expect(s.gesamtStufe).toBe("ok");
+    expect(s.lose.map((l) => l.budget.stufe)).toEqual(["nachtrag", "ok"]);
+    const t = projektLvStand(p(900, 700), { reg: r(900, 700), zuordnung: z }); // 40800 − 32000 = 8800 = 21,6 %
+    expect(t.gesamtStufe).toBe("nachtrag");
+  });
+  // Los B : 700 / 1000 h → 30 % de reste, pas d'alarme ; le projet, lui, tombe à 21,6 %.
+  it("cloches : une par Los en alarme et une pour la somme totale, aux Projektmanager et à la GF ; rien dans le cadre", () => {
+    const { meldungen, soll } = lvAlarme([p(900, 700)], { reg: r(900, 700), zuordnung: z });
+    expect(soll).toEqual(meldungen.map((m) => m.id));
+    expect(meldungen.map((m) => m.id)).toEqual([
+      "lv-alarm:pj:los_A:nachtrag:projektmanager", "lv-alarm:pj:los_A:nachtrag:chefin",
+      "lv-alarm:pj:gesamt:nachtrag:projektmanager", "lv-alarm:pj:gesamt:nachtrag:chefin"]);
+    const m = meldungen[0];
+    expect(m).toMatchObject({ an: "dispo:projektmanager", typ: "lv_alarm", prioritaet: "wichtig", ziel: { view: "projekte" } });
+    expect(m.titel).toBe("Muster · Los P-100: ≤ 25 % Rest — Nachtrag beantragen");
+    expect(m.text).toContain("Gesamtsumme Los: Rest 2400,00 € von 20400,00 € (12 %)");
+    expect(m.text).toContain("01.01.0010 [h] Einsatz Aufsicht: Rest 100 von 1000 h (10 %)");
+    expect(lvAlarme([p(100, 100)], { reg: r(100, 100), zuordnung: z }).meldungen).toEqual([]);
+    expect(lvAlarme([{ id: "x", titel: "ohne LV" }], {}).meldungen).toEqual([]);
+  });
+  it("l'étage entre dans l'identifiant : ausgeschöpft sonne une seconde fois, en kritisch", () => {
+    const { meldungen } = lvAlarme([p(1000, 0)], { reg: r(1000, 0), zuordnung: z });
+    expect(meldungen[0]).toMatchObject({ id: "lv-alarm:pj:los_A:erschoepft:projektmanager", prioritaet: "kritisch" });
+  });
+});
+

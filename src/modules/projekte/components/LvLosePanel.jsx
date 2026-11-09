@@ -20,9 +20,9 @@ import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
-const WORT = { ok: "im Rahmen", ohne_lv: "ohne LV", nachtrag: "≤ 25 % Rest — Nachtrag beantragen", erschoepft: "ausgeschöpft", ueber: "überschritten" };
+const WORT = { ok: "im Rahmen", ohne_lv: "ohne LV", nachtrag: "Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen", erschoepft: "ausgeschöpft", ueber: "überschritten" };
 const GRUND = { ohne_rechnung: "ohne Rechnung", rechnung_fehlt: "Rechnung nicht im Register", nicht_validiert: "Rechnung nicht bestätigt" };
-const KURZ = { nachtrag: "≤ 25 % Rest", erschoepft: "ausgeschöpft", ueber: "überschritten" };
+const KURZ = { nachtrag: "Rest ≤ 25 % der Gesamtmenge", erschoepft: "ausgeschöpft", ueber: "überschritten" };
 const deTag = (iso) => (iso ? String(iso).slice(0, 10).split("-").reverse().join(".") : "");
 const ENG = { padding: "8px 4px", whiteSpace: "normal" };
 const CHIP = { ok: "grau", ohne_lv: "grau", nachtrag: "orange", erschoepft: "rot", ueber: "rot" };
@@ -89,9 +89,10 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
         {alarm > 0 && <span className="kf-chip orange" data-testid="lv-alarm-positionen">{alarm} {tt(alarm === 1 ? "Position ≤ 25 % Rest" : "Positionen ≤ 25 % Rest")}</span>}
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 8, margin: "8px 0" }}>
-        <Balken label="nach Rechnungen" wert={s.budget.nachRechnungen} soll={s.budget.soll} stufe={s.budget.stufe} testid="lv-balken-rechnungen" />
+        <Balken label="abgerechnet (LN + Rechnung)" wert={s.budget.nachAbrechnung} soll={s.budget.soll} stufe={s.budget.stufe} testid="lv-balken-rechnungen" />
         <Balken label="nach LN-Mengen" wert={s.budget.nachMengen} soll={s.budget.soll} stufe={s.budget.stufe} testid="lv-balken-mengen" />
       </div>
+      {s.budget.ohneLn.length > 0 && <div className="hint" data-testid="lv-ohne-ln">{tt("Rechnungen ohne LN — nicht abgezogen, bis ein LN sie nennt")}: {s.budget.ohneLn.join(", ")}</div>}
       {s.budget.abweichung && <div className="hint" data-testid="lv-abweichung">{tt("Rechnungen und bestätigte LN-Mengen weichen voneinander ab — Rechnung ohne LN oder LN ohne Rechnung prüfen.")}</div>}
       {s.unbekanntePositionen.length > 0 && <div className="hint">{tt("LN-Mengen für unbekannte Positionen")}: {s.unbekanntePositionen.join(", ")}</div>}
       <div style={{ overflowX: "auto" }}>
@@ -184,11 +185,11 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
   return (
     <section className="sec" data-testid="lv-lose">
       <div className="sec-h"><span className="sec-t">{tt("LV & Lose")}</span>
-        {stand && <span className={"kf-chip " + (CHIP[stand.stufe] || "grau")} data-testid="lv-projekt-stufe">{stand.alarmLose ? `${stand.alarmLose} ${tt(stand.alarmLose === 1 ? "Los im Alarm" : "Lose im Alarm")}` : tt("im Rahmen")}</span>}
+        {stand && <span className={"kf-chip " + (CHIP[stand.stufe] || "grau")} data-testid="lv-projekt-stufe">{stand.alarmLose ? `${stand.alarmLose} ${tt(stand.alarmLose === 1 ? "Los im Alarm" : "Lose im Alarm")}` : tt(CHIP[stand.gesamtStufe] === "grau" ? "im Rahmen" : WORT[stand.gesamtStufe])}</span>}
       </div>
       <div className="sec-b">
         {(v.vergabeNr || v.massnahme) && <div className="fns">{[v.auftraggeber, v.vergabeNr && `${tt("Vergabe-Nr.")} ${v.vergabeNr}`, v.massnahme].filter(Boolean).join(" · ")}</div>}
-        {stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(stand.nachRechnungen)} / {euro(stand.soll)} · {tt("Rest")} {euro(stand.rest)}</div>}
+        {stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(stand.nachAbrechnung)} / {euro(stand.soll)} · {tt("Rest")} {euro(stand.rest)}{stand.gesamtStufe !== "ok" && stand.gesamtStufe !== "ohne_lv" ? ` · ${tt(WORT[stand.gesamtStufe])}` : ""}</div>}
         {!stand && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}
         {stand && stand.lose.map((s) => (
           <LosBlock key={s.id} s={s} los={(projekt.lose || []).find((l) => l.id === s.id) || {}} darf={darf} darfNachtrag={darfNachtrag}

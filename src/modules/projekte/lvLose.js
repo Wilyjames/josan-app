@@ -13,6 +13,15 @@
 //     dans le Zeitraum du Los diminuent le budget.
 //  Alarme : il reste ≤ 25 % (réglable) → « Nachtrag beantragen » ; ≤ 0 →
 //  « LV überschritten ». Logique PURE : aucun accès au stockage ici.
+//
+//  lv-lose L4 (09.11.2026, Wilfrid) — « À chaque fois qu'un LN ET la facture
+//  équivalente du projet sortent, la somme est défalquée. » Le budget ne
+//  baisse donc QUE par la PAIRE : un Abruf compté (LN + facture écrite et
+//  validée) défalque ses quantités des positions ET le netto de sa facture du
+//  budget. Une facture du Los sans LN est montrée (« ohne LN »), pas
+//  défalquée. Le seuil se lit contre le TOTAL de la chose : 25 % de la somme
+//  totale du Los (et du projet entier), 25 % de la quantité totale de chaque
+//  position (LV + Nachtrag).
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isRegStorno, istGutschrift } from "../../lib/geld.js";
@@ -120,17 +129,26 @@ export function losStand(los, ctx = {}) {
   const nachMengen = R2(positionen.reduce((s, p) => s + p.betragIst, 0));
   const rechnungen = rechnungenDesLos(los, ctx.reg, ctx.alleLose);
   // Une Gutschrift (netto négatif ou typée) diminue la consommation.
-  const nachRechnungen = R2(rechnungen.reduce((s, r) => s + (istGutschrift(r) ? -Math.abs(num(r.netto)) : num(r.netto)), 0));
-  const budgetRest = R2(budgetSoll - nachRechnungen);
-  const abweichung = budgetSoll > 0 ? Math.abs(nachRechnungen - nachMengen) / budgetSoll : 0;
+  const netto = (r) => (istGutschrift(r) ? -Math.abs(num(r.netto)) : num(r.netto));
+  const nachRechnungen = R2(rechnungen.reduce((s, r) => s + netto(r), 0));
+  // L4 : la PAIRE. Seules les factures citées par un Abruf compté défalquent ;
+  // une Gutschrift du Los défalque toujours (elle corrige une facture).
+  const gepaart = new Set(abrufe.filter((x) => x.gezaehlt).map((x) => clean(x.rechnungNr)));
+  const zitiert = new Set(abrufe.map((x) => clean(x.rechnungNr)).filter(Boolean));
+  const abgerechnet = rechnungen.filter((r) => gepaart.has(clean(r.nr)) || istGutschrift(r));
+  const nachAbrechnung = R2(abgerechnet.reduce((s, r) => s + netto(r), 0));
+  const ohneLn = rechnungen.filter((r) => !zitiert.has(clean(r.nr)) && !istGutschrift(r)).map((r) => clean(r.nr));
+  const budgetRest = R2(budgetSoll - nachAbrechnung);
+  const abweichung = budgetSoll > 0 ? Math.abs(nachAbrechnung - nachMengen) / budgetSoll : 0;
   const budgetStufe = stufeAus(budgetSoll, budgetRest, schwelle);
   const alarmPositionen = positionen.filter((p) => ["nachtrag", "erschoepft", "ueber"].includes(p.stufe));
   return {
     id: los.id, projektNr: los.projektNr, titel: los.titel, zeitraum: los.zeitraum || null, schwelle,
     positionen, abrufe, unbekanntePositionen: unbekannt,
-    budget: { soll: budgetSoll, nachMengen, nachRechnungen, rest: budgetRest,
-      quote: budgetSoll > 0 ? nachRechnungen / budgetSoll : null, stufe: budgetStufe,
-      abweichung: abweichung > LV_ABWEICHUNG_SCHWELLE, rechnungen: rechnungen.map((r) => clean(r.nr)) },
+    budget: { soll: budgetSoll, nachAbrechnung, nachMengen, nachRechnungen, rest: budgetRest,
+      quote: budgetSoll > 0 ? nachAbrechnung / budgetSoll : null, stufe: budgetStufe,
+      abweichung: abweichung > LV_ABWEICHUNG_SCHWELLE, rechnungen: rechnungen.map((r) => clean(r.nr)),
+      abgerechnet: abgerechnet.map((r) => clean(r.nr)), ohneLn },
     alarmPositionen,
     alarm: alarmPositionen.length > 0 || ["nachtrag", "erschoepft", "ueber"].includes(budgetStufe),
   };
@@ -145,13 +163,17 @@ export function projektLvStand(projekt, ctx = {}) {
   const schwelle = projekt.lvSchwelle != null ? projekt.lvSchwelle : ctx.schwelle;
   const stand = lose.map((l) => losStand(l, { ...ctx, schwelle, alleLose: lose }));
   const soll = R2(stand.reduce((s, l) => s + l.budget.soll, 0));
-  const ist = R2(stand.reduce((s, l) => s + l.budget.nachRechnungen, 0));
+  const ist = R2(stand.reduce((s, l) => s + l.budget.nachAbrechnung, 0));
+  const rest = R2(soll - ist);
+  // L4 : 25 % de la somme totale DU PROJET (tous les Lose) — un seuil de plus.
+  const gesamtStufe = stufeAus(soll, rest, schwelle != null ? +schwelle : LV_REST_SCHWELLE);
   const schlimmste = stand.reduce((a, l) => {
     const r = Math.max(RANG[l.budget.stufe] || 0, ...l.alarmPositionen.map((p) => RANG[p.stufe] || 0));
     return r > a ? r : a;
-  }, 0);
+  }, 0);   // le projet n'est jamais pire que son pire Los (moyenne pondérée) : gesamtStufe a sa propre cloche
   return {
-    lose: stand, soll, nachRechnungen: ist, rest: R2(soll - ist),
+    lose: stand, soll, nachAbrechnung: ist, nachRechnungen: R2(stand.reduce((s, l) => s + l.budget.nachRechnungen, 0)), rest, gesamtStufe,
+    quote: soll > 0 ? ist / soll : null,
     stufe: Object.keys(RANG).find((k) => RANG[k] === schlimmste && k !== "ohne_lv") || "ok",
     alarmLose: stand.filter((l) => l.alarm).length,
     alarmPositionen: stand.reduce((s, l) => s + l.alarmPositionen.length, 0),
@@ -166,4 +188,47 @@ export function nachtragVorschlagAusLos(stand) {
     titel: `Nachtrag LV ${clean(stand && stand.projektNr)}`.trim(),
     positionen: pos.map((p) => ({ nr: p.nr, kurztext: p.kurztext, einheit: p.einheit, preis: p.preis, rest: p.rest, soll: p.soll })),
   };
+}
+
+// ------------------------------------------------------------
+//  L4 — LES CLOCHES. Une cloche par Los en alarme (budget ou positions),
+//  une par projet dont la somme totale tombe à ≤ 25 %. L'identifiant porte
+//  l'étage : passer de « ≤ 25 % » à « ausgeschöpft » sonne une seconde fois ;
+//  revenir dans le cadre (Nachtrag genehmigt → Menge-NT) range la cloche.
+// ------------------------------------------------------------
+export const LV_ALARM_PRAEFIX = "lv-alarm:";
+export const LV_ALARM_TYP = "lv_alarm";
+export const LV_ALARM_EMPFAENGER = ["dispo:projektmanager", "dispo:chefin"];
+const STUFE_TEXT = { nachtrag: "≤ 25 % Rest — Nachtrag beantragen", erschoepft: "ausgeschöpft", ueber: "überschritten" };
+const ALARM = ["nachtrag", "erschoepft", "ueber"];
+const pctTxt = (rest, soll) => `${Math.round((soll > 0 ? rest / soll : 0) * 100)} %`;
+const eur = (x) => `${R2(x).toFixed(2).replace(".", ",")} €`;
+const deZ = (x) => String(R3(x)).replace(".", ",");
+
+export function lvAlarme(projekte = [], ctx = {}) {
+  const meldungen = [], soll = [];
+  const leg = (id, titel, text, stufe) => LV_ALARM_EMPFAENGER.forEach((an) => {
+    const mid = `${id}:${an.split(":")[1]}`;
+    soll.push(mid);
+    meldungen.push({ id: mid, an, typ: LV_ALARM_TYP, prioritaet: stufe === "nachtrag" ? "wichtig" : "kritisch",
+      titel, text, ziel: { view: "projekte" } });
+  });
+  (projekte || []).filter((p) => p && !p.geloescht && Array.isArray(p.lose) && p.lose.length).forEach((p) => {
+    const s = projektLvStand(p, ctx);
+    s.lose.forEach((l) => {
+      if (!l.alarm) return;
+      const stufen = [l.budget.stufe, ...l.alarmPositionen.map((x) => x.stufe)].filter((k) => ALARM.includes(k));
+      const stufe = stufen.reduce((a, k) => (RANG[k] > RANG[a] ? k : a), "nachtrag");
+      const budget = ALARM.includes(l.budget.stufe)
+        ? [`Gesamtsumme Los: Rest ${eur(l.budget.rest)} von ${eur(l.budget.soll)} (${pctTxt(l.budget.rest, l.budget.soll)})`] : [];
+      const pos = l.alarmPositionen.map((x) => `${x.nr} ${x.kurztext}: Rest ${deZ(x.rest)} von ${deZ(x.soll)} ${x.einheit} (${pctTxt(x.rest, x.soll)})`);
+      leg(`${LV_ALARM_PRAEFIX}${p.id}:${l.id}:${stufe}`, `${clean(p.titel)} · Los ${clean(l.projektNr)}: ${STUFE_TEXT[stufe]}`,
+        [...budget, ...pos].join(" · "), stufe);
+    });
+    if (ALARM.includes(s.gesamtStufe)) {
+      leg(`${LV_ALARM_PRAEFIX}${p.id}:gesamt:${s.gesamtStufe}`, `${clean(p.titel)}: Gesamtsumme ${STUFE_TEXT[s.gesamtStufe]}`,
+        `Rest ${eur(s.rest)} von ${eur(s.soll)} (${pctTxt(s.rest, s.soll)}) über ${s.lose.length} Lose`, s.gesamtStufe);
+    }
+  });
+  return { meldungen, soll };
 }
