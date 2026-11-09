@@ -1,0 +1,246 @@
+{
+ "mutant": false,
+ "faelle": {
+  "ma-2-390-hell": {
+   "iconLinks": true,
+   "iconMitte": 0,
+   "motive": [
+    [
+     18,
+     496,
+     173
+    ],
+    [
+     199,
+     496,
+     173
+    ],
+    [
+     18,
+     548,
+     173
+    ],
+    [
+     199,
+     548,
+     173
+    ]
+   ],
+   "hilfe": {
+    "links": 16,
+    "unten": 12,
+    "gekappt": false
+   },
+   "fehler": []
+  },
+  "ma-2-390-dunkel": {
+   "iconLinks": true,
+   "iconMitte": 0,
+   "motive": [
+    [
+     18,
+     496,
+     173
+    ],
+    [
+     199,
+     496,
+     173
+    ],
+    [
+     18,
+     548,
+     173
+    ],
+    [
+     199,
+     548,
+     173
+    ]
+   ],
+   "hilfe": {
+    "links": 16,
+    "unten": 12,
+    "gekappt": false
+   },
+   "fehler": []
+  },
+  "ma-2-1440-hell": {
+   "iconLinks": true,
+   "iconMitte": 0,
+   "motive": [
+    [
+     482,
+     400,
+     234
+    ],
+    [
+     724,
+     400,
+     234
+    ],
+    [
+     482,
+     452,
+     234
+    ],
+    [
+     724,
+     452,
+     234
+    ]
+   ],
+   "hilfe": {
+    "links": 16,
+    "unten": 12,
+    "gekappt": false
+   },
+   "fehler": []
+  },
+  "ma-2-1440-dunkel": {
+   "iconLinks": true,
+   "iconMitte": 0,
+   "motive": [
+    [
+     482,
+     400,
+     234
+    ],
+    [
+     724,
+     400,
+     234
+    ],
+    [
+     482,
+     452,
+     234
+    ],
+    [
+     724,
+     452,
+     234
+    ]
+   ],
+   "hilfe": {
+    "links": 16,
+    "unten": 12,
+    "gekappt": false
+   },
+   "fehler": []
+  },
+  "ma-13-390-hell": {
+   "iconLinks": true,
+   "iconMitte": 0,
+   "motive": [
+    [
+     18,
+     424,
+     173
+    ],
+    [
+     199,
+     424,
+     173
+    ],
+    [
+     18,
+     476,
+     173
+    ],
+    [
+     199,
+     476,
+     173
+    ]
+   ],
+   "hilfe": null,
+   "fehler": []
+  },
+  "ma-13-390-dunkel": {
+   "iconLinks": true,
+   "iconMitte": 0,
+   "motive": [
+    [
+     18,
+     424,
+     173
+    ],
+    [
+     199,
+     424,
+     173
+    ],
+    [
+     18,
+     476,
+     173
+    ],
+    [
+     199,
+     476,
+     173
+    ]
+   ],
+   "hilfe": null,
+   "fehler": []
+  },
+  "ma-13-1440-hell": {
+   "iconLinks": true,
+   "iconMitte": 0,
+   "motive": [
+    [
+     482,
+     348,
+     234
+    ],
+    [
+     724,
+     348,
+     234
+    ],
+    [
+     482,
+     400,
+     234
+    ],
+    [
+     724,
+     400,
+     234
+    ]
+   ],
+   "hilfe": null,
+   "fehler": []
+  },
+  "ma-13-1440-dunkel": {
+   "iconLinks": true,
+   "iconMitte": 0,
+   "motive": [
+    [
+     482,
+     348,
+     234
+    ],
+    [
+     724,
+     348,
+     234
+    ],
+    [
+     482,
+     400,
+     234
+    ],
+    [
+     724,
+     400,
+     234
+    ]
+   ],
+   "hilfe": null,
+   "fehler": []
+  }
+ },
+ "rot": 0
+}
