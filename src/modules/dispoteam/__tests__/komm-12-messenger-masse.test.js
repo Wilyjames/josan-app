@@ -1,0 +1,55 @@
+// ============================================================
+//  09.11.2026 · KOMM-12 ⑥ — les DIMENSIONS d'une messagerie, Team Dispo et Team Mitarbeiter (référence de Wilfrid :
+//  « voici comment doit être le chat en termes de dimension… les couleurs doivent être à 98 % transparentes… respecte les
+//  espaces… ultra premium… là ça donne mal aux yeux » ; puis « n'enlève pas mon dashboard vert »).
+//   ① Dispo : panneaux bord à bord (liste 43 %), UN voile plat à 2 %, lignes de 72 px (avatar 49, 16/14/12), en-tête 60,
+//      bulles 14.2/19, saisie = une pilule ;
+//   ② le haut : boutons ronds sans fond, UN bouton vert « nouveau chat » ;
+//   ③ Mitarbeiter : mêmes lignes plates ; la CARTE DU JOUR verte n'est PAS touchée par cette couche (garde) ;
+//   ④ aucun !important ajouté ; les deux vieux !important de la ligne ouverte (image de fond) et de l'heure ont disparu.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+
+const D = readFileSync(new URL("../komm/kommRahmen.css", import.meta.url), "utf8");
+const M = readFileSync(new URL("../../../lib/komm12-ma-premium.css", import.meta.url), "utf8");
+const K = readFileSync(new URL("../komm/KommTeam.jsx", import.meta.url), "utf8");
+const DS = D.slice(D.indexOf("/* §38 · KOMM-12 ⑥"));
+const MS = M.slice(M.indexOf("/* §12 · KOMM-12 ⑥"));
+const P = "#komm-maquette#komm-maquette#komm-maquette.teamapp";
+const Q = ".maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk)";
+
+describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
+  it("① Dispo : voile à 2 %, panneaux bord à bord, lignes, en-tête, bulles, saisie", () => {
+    expect(DS).toContain("--km-flach:color-mix(in srgb,var(--akzent) 2%,var(--flaeche))");
+    expect(DS).toContain(P + " :is(#rail,#left,#left>.lh,#chead,#right){background-color:var(--km-flach);background-image:none;box-shadow:none}");
+    expect(DS).toContain(P + " .app{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;gap:0;padding:0}");
+    expect(DS).toContain(P + " #clist .row{min-height:72px;margin:0 8px;padding:0 12px;gap:13px;border:0;border-radius:12px;background-color:transparent;background-image:none;box-shadow:none}");
+    expect(DS).toContain(P + " #clist .row .av{width:49px;height:49px;flex:0 0 49px");
+    expect(DS).toContain(P + " #clist .row .nm{font-size:16px;font-weight:400");
+    expect(DS).toContain(P + " #clist .row .pv{font-size:14px");
+    expect(DS).toContain(P + " #clist .row .tm{font-size:12px");
+    expect(DS).toContain(P + " #chead{min-height:60px");
+    expect(DS).toContain(P + " #msgs .m .bub{font-size:14.2px;line-height:19px}");
+    expect(DS).toContain(P + " #form .crow{min-height:52px;align-items:center;gap:2px;padding:4px 6px;border-radius:26px;background:var(--wa-feld)");
+    // la ligne ouverte reste visible sans toucher à sa couleur de fond (tenue transparente plus haut)
+    expect(DS).toContain('#clist .row:is(.on,.sel,[aria-current="true"]){background-image:none;box-shadow:inset 0 0 0 100vmax var(--km-gewaehlt)}');
+  });
+  it("② le haut : boutons ronds sans fond, un bouton vert « nouveau chat »", () => {
+    expect(DS).toContain(P + " :is(#left>.lh,#chead,#rail) .ib{width:40px;height:40px;min-width:40px;border:0;border-radius:50%;background:none");
+    expect(DS).toContain(P + " #left>.lh .km-neu-knopf{border-radius:14px;background:var(--wa-knopf);color:#fff");
+    expect(K).toContain('<button className="ib km-neu-knopf" aria-label={tt("Neuer Chat")}');
+  });
+  it("③ Mitarbeiter : lignes plates ; la carte du jour verte n'est pas touchée", () => {
+    expect(MS).toContain(Q + " .mx-trow{min-height:72px;margin:0;width:100%;padding:0 16px;gap:13px;border:0;border-radius:0;background-color:transparent;background-image:none;box-shadow:none}");
+    expect(MS).toContain(Q + " .mx-trow .mx-cav{width:49px;height:49px;flex:0 0 49px;box-shadow:none}");
+    expect(MS).toContain(Q + " .mx-team-suche{height:40px;min-height:40px;border:0;border-radius:999px;background:var(--km-feld);box-shadow:none}");
+    expect(MS).not.toMatch(/mx-team-held|mx-hero/);   // « n'enlève pas mon dashboard vert » : la couche ne nomme même pas la carte
+  });
+  it("④ aucun !important dans les deux couches ; les vieux de la ligne ouverte (image) et de l'heure ont disparu", () => {
+    expect(DS).not.toMatch(/!important/);
+    expect(MS).not.toMatch(/!important/);
+    expect(D).not.toMatch(/3%,transparent\) 100%\)!important/);
+    expect(D).not.toMatch(/\.tm\{color:[^}]*!important/);
+  });
+});

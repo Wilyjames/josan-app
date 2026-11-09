@@ -936,7 +936,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   else links = <>
     <div className="lh"><h1>{tt("Chats")}</h1>
       {kopfKnopf("liste")}
-      <button className="ib" aria-label={tt("Neuer Chat")} title={tt("Neuer Chat")} onClick={() => setPanel("new")}><Ic n="newchat" /></button>
+      <button className="ib km-neu-knopf" aria-label={tt("Neuer Chat")} title={tt("Neuer Chat")} onClick={() => setPanel("new")} data-anker="team.neu"><Ic n="newchat" /></button>
       <button className="ib" aria-label={tt("Menü")} title={tt("Menü")} aria-haspopup="menu" aria-expanded={!!menue && menue.art === "links"} data-anker="team.links.menue"
         onClick={(e) => { const a = e.currentTarget; setMenue((x) => (x && x.art === "links" ? null : { art: "links", anker: a })); }}><Ic n="dots" /></button></div>
     <div className="km-kopf" id="km-kopf">

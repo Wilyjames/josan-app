@@ -170,3 +170,47 @@
 .maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>input{background:var(--wa-feld);border:0;border-radius:24px;box-shadow:var(--wa-schatten);color:var(--wa-tx)}
 .maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-ib0{color:var(--wa-meta);background:none}
 .maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-sendb,.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-sendb:disabled{width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:var(--wa-knopf);color:#fff;opacity:1;box-shadow:var(--wa-schatten)}
+
+/* §12 · KOMM-12 ⑥ — LA LISTE TEAM, SOBRE COMME UNE MESSAGERIE (Wilfrid : « rends tout ça premium, Team Dispo et Team Mitarbeiter…
+   ultra premium… là ça donne mal aux yeux » ; « les couleurs qu'on a mises doivent être à 98 % transparentes »).
+   Lignes plates de 72 px (avatar 49, nom 16, aperçu 14, heure 12), plus de voile ni de cadre de couleur par ligne, recherche en
+   pilule grise, bandeau et bouton d'action au vert de la messagerie. La CARTE DU JOUR verte reste telle quelle (Wilfrid : « n'enlève pas
+   mon dashboard vert »). */
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk){--km-linie:color-mix(in srgb,#111b21 10%,transparent);--km-hover:color-mix(in srgb,#111b21 4%,transparent);--km-gewaehlt:color-mix(in srgb,#111b21 7%,transparent);--km-feld:color-mix(in srgb,#111b21 5%,#fff);--km-an:#d9fdd3;--km-an-tx:#0a5c44}
+[data-theme="dark"] .maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk){--km-linie:color-mix(in srgb,#e9edef 11%,transparent);--km-hover:color-mix(in srgb,#e9edef 5%,transparent);--km-gewaehlt:color-mix(in srgb,#e9edef 10%,transparent);--km-feld:color-mix(in srgb,#e9edef 7%,#111b21);--km-an:#0a332c;--km-an-tx:#d9fdd3}
+/* — les lignes — */
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow{min-height:72px;margin:0;width:100%;padding:0 16px;gap:13px;border:0;border-radius:0;background-color:transparent;background-image:none;box-shadow:none}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow::before,.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow::after,.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow+.mx-trow::before{content:none}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow[data-heute]{margin:0;width:100%;border:0;border-radius:0}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow:hover{background-color:var(--km-hover)}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow:is([aria-current="true"],[aria-pressed="true"],.on,.aktiv,.sel){background-color:var(--km-gewaehlt);background-image:none;box-shadow:none}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow .mx-cav{width:49px;height:49px;flex:0 0 49px;box-shadow:none}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow .mx-l1 b{font-size:16px;font-weight:400;color:var(--wa-tx)}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow.mx-team-unread .mx-l1 b{font-weight:500}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow .mx-l2>span{font-size:14px;color:var(--wa-meta)}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow .mx-l1>small{font-size:12px;font-weight:400;color:var(--wa-meta)}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow.mx-team-unread .mx-l1>small{color:var(--wa-knopf);font-weight:500}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow .mx-ub{min-width:20px;height:20px;font-size:12px;font-weight:600;background:var(--wa-knopf);color:#fff;box-shadow:none}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow.arch{min-height:52px}
+/* — la recherche, le bandeau, le bouton d'action — */
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-suche{height:40px;min-height:40px;border:0;border-radius:999px;background:var(--km-feld);box-shadow:none}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-push{border:0;border-radius:12px;box-shadow:none;background:color-mix(in srgb,#00a884 7%,transparent)}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-push .mx-btn.pri{background:var(--wa-knopf);background-image:none;box-shadow:none;color:#fff}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-team-fab{background:var(--wa-knopf);background-image:none;border-radius:16px;box-shadow:0 4px 12px rgb(11 20 26 / .22)}
+/* — les onglets Chats / Für dich : l'onglet ouvert en pastille douce, son compteur lisible — */
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-tseg>button{box-shadow:none;background-image:none}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-tseg>button:is([aria-pressed="true"],[aria-selected="true"],.on){background:var(--km-an);color:var(--km-an-tx)}
+.maapp.maapp.maapp.maapp.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-tseg>button>i{background:var(--wa-knopf);color:#fff}
+
+/* §13 · iPhone, l'ouverture en haut de l'écran (encoche / Dynamic Island) — Wilfrid : « Antrag stellen peut poser des problèmes pour
+   les utilisateurs iPhone, avec l'ouverture sur l'écran en haut ». L'en-tête commençait EXACTEMENT au bord de la zone sûre : le
+   bouton, centré, touchait l'ouverture. Il garde désormais 10 px d'air sous la zone sûre (rien ne change sans encoche). */
+@media (max-width:1023px){
+  .maapp.maapp.maapp .mx-top,.maapp.maapp.maapp .mx-top[data-tab]{padding-top:max(16px,calc(env(safe-area-inset-top,0px) + 10px))}
+}
+/* … et la date ne se casse plus en deux lignes à côté du bouton (393 px) : en-tête un peu plus serré, bouton compact. */
+@media (max-width:599px){
+  .maapp.maapp.maapp .mx-top:has(.mx-einr){gap:8px;padding-left:16px;padding-right:16px}
+  .maapp.maapp.maapp .mx-top:has(.mx-einr) .mx-hi small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .maapp.maapp.maapp .mx-top .mx-einr{padding:0 12px 0 10px;gap:4px;font-size:14px}
+}
