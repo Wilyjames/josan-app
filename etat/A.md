@@ -1,9 +1,12 @@
-SYNC A 12:15Z (Wilfrid, 6e).
-PROD = 407c22c317 ; HOTFIX/STAGING = 0b072c4552 (270100–270400 en staging).
-URGENT (C 1eh0, d'accord) : gate-sweep GARDE rouge depuis la coque bb70929fc8 (dokumentAblage.unterschreiben WRONG ACTOR / LIVE RIGHT REMOVED) → 1b corrige sans toucher gate-sweep ; TRAIN MA BLOQUÉ jusque-là. 1b doit aussi W1/W3 (mutants exacts de cets) et S1.
-TÊTES
-- 2b : 180ab61a4f ACCEPTÉ k4, 557d cets ✓ → prêt, entre avec 1b.
-- KOMM-9 : c2c9 dt ✓, e9a3 k4 ✓ ; 76dedf795d (B5 Markierte) chez C ; B4 attend 270700 de B.
-- KOMM-10 : 37bddecc18 (dette D2–D6) ; liste 1–8 + Hintergrund 6 à 320 + team-3css à réécrire, en cours ; MJ-U1 toujours dû.
-- 15:20Z A : arbre unique coord/train-ecrans-1 b407e4ae23 (chaîne 0, portes 0/0, banc 195/195, build 0) ; suite complète en tranches ; inventaire premium par agent ; synchro toutes fenêtres faite.
-B : B1-r7 (sha attendu ; à défaut 1b prend B1-r6 dans l'essai 3), B3 complet, k5 36px.
+# ÉTAT A — 09.11.2026 09:55Z (trains, prod, poses)
+PROD = coord/train-ecrans-2 @ 4e8d06069b, index-DIXa8ERk.js sur les 3 URL. Migrations 070000/070100/070200/100000 posées en prod ; manifeste réécrit, ausstehend = 030100 seul.
+RÈGLE WILFRID (09:3x) : on DÉPLOIE DÈS QUE QUELQUE CHOSE EST PRÊT (pas d'attente « quand tout est fini »).
+TRAIN 3 (coord/train-ecrans-2, tr6) — banc en cours, prod dès vert :
+- CSS téléphone + tablette (onglets soulignés, bande d'un bloc, barre du haut tablette, raccord Kraftstoff/LN) ;
+- connexion grand écran (zoom largeur ET hauteur) ;
+- KOMM-12 audio CSP (637227b7e4) + non-lus + barre d'auteur.
+TRAIN 4 (coord/train-ecrans-4, tr7) = train 3 + KOMM-12 149d93b4c6 (Team MA + Jetzt online) : build 0, banc large en cours → prod juste après le 3.
+EN ATTENTE :
+- B : correctif chat (file de 6) à part → train dès vert ; RENDU audit-decisions (G40 G41 G31 G25 G9 G17, G39 = 110400, G1, G4/G42) → migrations staging puis prod sur phrase de Wilfrid.
+- KOMM-12 : Team MA (tel + bureau) + feuille profil Material, par petits lots.
+FENÊTRES : B actif (sa session) · C au repos · KOMM-12 actif · MA-13 au repos (Team MA confié à KOMM-12).
