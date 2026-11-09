@@ -63,7 +63,7 @@ Codes de sortie :
 | console | aucune erreur console, aucune exception de page, aucune réponse HTTP ≥ 400 |
 | débordement | ni le document ni aucun élément visible ne dépasse la fenêtre, sauf dans un conteneur qui défile en x |
 | cibles | au téléphone (largeur < 600), chaque bouton, lien, champ ou onglet visible offre une zone de toucher **≥ 44 px dans les deux sens**. Les boîtes candidates sont l'élément et ses `::before` / `::after` en position absolue (`transform` compris). Une boîte passe si elle mesure ≥ 44 × 44 et si ses quatre sondes à ±21 px de son centre (`elementFromPoint`) touchent l'élément. Dans MA, cette mesure se fait sur l'écran tel qu'il s'ouvre, avant les gestes |
-| natif | aucun `<select>` ni `<input type=date/time/datetime-local/month/week>` visible, aucune boîte confirm / alert / prompt |
+| natif | aucun `<select>` ni `<input type=date/time/datetime-local/month/week>` visible (sauf l'input couvert des champs maison DatumFeld `.datum-feld` et ZeitFeld `.zeit-feld`), aucune boîte confirm / alert / prompt |
 | réseau | rien vers un autre hôte que 127.0.0.1 |
 
 Les contrôles d'écran (débordement, cibles, natif) portent sur `#komm-maquette` dans KOMM et sur la page entière dans MA. Sur une case de refus, seuls le réseau, la console et les boîtes natives comptent, puisque l'écran affiché n'est alors pas celui que l'on recette.

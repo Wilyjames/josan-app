@@ -45,15 +45,21 @@ body{margin:0;font:14px sans-serif${defile ? "" : ";height:100vh;overflow:hidden
 #cible::after{content:"";position:absolute;left:0;top:50%;width:120px;height:44px;transform:translateY(-50%)}
 </style><div style="height:${defile ? 2000 : 10}px"></div><button id=cible>${defile ? "SousBarre" : "SousBarreFixe"}</button><nav id=tabbar data-anker="tabbar"></nav>`;
 
+// T6 (09.11) : les champs de la maison (span.datum-feld / span.zeit-feld, input natif couvert d'un calque) ne sont pas « natifs » ;
+// un <input type=time> nu l'est. Mutant M3 : la règle retirée → les champs maison redeviennent natifs.
+const HAUS = `<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><body>
+<span class="zeit-feld"><input type="time" aria-label="HausZeit"></span><span class="datum-feld"><input type="date" aria-label="HausDatum"></span>
+<input type="time" aria-label="NackteZeit"></body>`;
+
 const browser = await chromium.launch();
 let fehler = 0;
 const pruefe = (ok, was) => { console.log(`${ok ? "ok   " : "ROUGE"} ${was}`); if (!ok) fehler++; };
-async function messen(regelDefilement, page = PAGE, regelBarre = true) {
+async function messen(regelDefilement, page = PAGE, regelBarre = true, regelHaus = true) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   await ctx.route("**/*", (r) => r.abort());   // aucun réseau
   const pa = await ctx.newPage();
   await pa.setContent(page);
-  const r = await pa.evaluate(SONDE, { racine: null, tel: true, regelDefilement, regelBarre });
+  const r = await pa.evaluate(SONDE, { racine: null, tel: true, regelDefilement, regelBarre, regelHaus });
   await ctx.close();
   return r;
 }
@@ -75,6 +81,9 @@ try {
   pruefe(!b.petits.some((p) => p.startsWith("SousBarre ")), "T5 cible sous une barre FIXE, page qui défile : ramenée au centre, verte");
   pruefe(bf.petits.some((p) => p.startsWith("SousBarreFixe ") && /zone couverte/.test(p)), "T5b même barre, page qui ne défile pas : reste rouge");
   pruefe(bm.petits.some((p) => p.startsWith("SousBarre ") && /zone couverte/.test(p)), "M2 mutant sans la règle de barre : le faux rouge de T5 revient (mutant tué)");
+  const h = await messen(true, HAUS), hm = await messen(true, HAUS, true, false);
+  pruefe(h.natifs.length === 1 && /NackteZeit/.test(h.natifs[0]), `T6 ZeitFeld / DatumFeld de la maison : pas natifs ; input[time] nu : natif (${h.natifs.join(" ; ")})`);
+  pruefe(hm.natifs.some((n) => /HausZeit/.test(n)), "M3 mutant sans la règle maison : ZeitFeld redevient natif (mutant tué)");
 } finally { await browser.close(); }
 console.log(fehler ? `${fehler} rouge(s)` : "banc vert");
 process.exit(fehler ? 1 : 0);

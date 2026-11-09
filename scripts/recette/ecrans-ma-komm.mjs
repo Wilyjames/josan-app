@@ -194,8 +194,14 @@ async function maGestes(pa, ecran) {
       await versuche(g, "fil BS-014 : ouvrir", async () => { const b = await knopf(pa, /BS-014 Nordring/); if (!b) return false; await b.click(); await pa.waitForTimeout(900); });
       if (g[g.length - 1].ok) await versucheSenden(g, "envoyer fil BS-014", pa, "body", "MA BS-014");
     } else {
-      // monde démo (réel / vide) : BS-014 n'existe pas ; « + » (Neue Nachricht) ouvre le fil Disposition, présent partout
-      await versuche(g, "« + » : fil Disposition", async () => { const b = pa.locator('[data-a="w-sheet"][data-v="neu"]').filter({ visible: true }).first(); if (!(await b.count())) return false; await b.click(); await pa.waitForTimeout(900); });
+      // monde démo (réel / vide) : BS-014 n'existe pas. « + » (Neue Nachricht) ouvre la feuille des destinataires
+      // (FIX-TEAM 09.11, NeuNachrichtBlatt) ; on y choisit la Disposition, présente partout.
+      await versuche(g, "« + » → Disposition", async () => {
+        const b = pa.locator('[data-a="w-sheet"][data-v="neu"]').filter({ visible: true }).first(); if (!(await b.count())) return false; await b.click(); await pa.waitForTimeout(700);
+        const d = pa.locator('[data-a="w-neu"]').filter({ visible: true, hasText: /Disposition/ }).first();
+        if (!(await d.count())) return { ok: false, detail: "feuille « Neue Nachricht » sans Disposition" };
+        await d.click(); await pa.waitForTimeout(900);
+      });
       if (g[g.length - 1].ok) await versucheSenden(g, "envoyer fil Disposition", pa, "body", "MA Dispo");
     }
   } else if (ecran === "tank") {

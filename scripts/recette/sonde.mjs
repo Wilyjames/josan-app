@@ -4,7 +4,7 @@
 //  cibles de toucher ≥ 44 (zone de toucher, pseudo-éléments, sondes ±21, ancêtres qui défilent), champs natifs.
 //  Banc : scripts/recette/sonde-banc.mjs (pages d'essai + mutant sans la règle des ancêtres qui défilent).
 // ============================================================
-export const SONDE = ({ racine, tel, regelDefilement = true, regelBarre = true }) => {
+export const SONDE = ({ racine, tel, regelDefilement = true, regelBarre = true, regelHaus = true }) => {
   const vw = window.innerWidth;
   const root = (racine && document.querySelector(racine)) || document.body;
   const vis = (e) => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && Number(s.opacity) > 0.01 && !e.closest("[aria-hidden=true],[inert]"); };
@@ -80,6 +80,7 @@ export const SONDE = ({ racine, tel, regelDefilement = true, regelBarre = true }
     petits.push(`${nom(e)} ${Math.round(best.w)}×${Math.round(best.h)}${pourquoi}`);
   }
   // L'input interne de DatumFeld (src/components/DatumFeld.jsx, span.datum-feld) est voulu : texte transparent sous le calque maison.
-  const natifs = [...root.querySelectorAll("select,input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week]")].filter((e) => vis(e) && !e.closest(".datum-feld")).map((e) => `${e.tagName.toLowerCase()}${e.type ? "[" + e.type + "]" : ""} ${nom(e)}`);
+  // 09.11 : de même pour ZeitFeld (src/components/ZeitFeld.jsx, span.zeit-feld), le champ d'heure de la maison (KOMM-11).
+  const natifs = [...root.querySelectorAll("select,input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week]")].filter((e) => vis(e) && !(regelHaus && e.closest(".datum-feld, .zeit-feld"))).map((e) => `${e.tagName.toLowerCase()}${e.type ? "[" + e.type + "]" : ""} ${nom(e)}`);
   return { deb, petits, natifs, ignores };
 };
