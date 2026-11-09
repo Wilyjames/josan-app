@@ -132,14 +132,14 @@
    bord ; citation à barre colorée ; séparateurs et bandeau discrets ; fond doux à motif léger. Jetons --wa-* clair / sombre.
    Préfixe .maapp ×5 : passe devant les couches de la palette et du Vollbild.
    ============================================================ */
-.maapp{--wa-grund:#efeae2;--wa-motiv:color-mix(in srgb,#8a7e6b 9%,transparent);--wa-ein:#fff;--wa-aus:#d9fdd3;--wa-tx:#111b21;--wa-meta:#667781;--wa-lu:#53bdeb;
+.maapp{--wa-grund:#ece5dd;--wa-motiv:color-mix(in srgb,#8a7e6b 9%,transparent);--wa-ein:#fff;--wa-aus:#dcf8c6;--wa-tx:#111b21;--wa-meta:#667781;--wa-lu:#53bdeb;
   --wa-schatten:0 1px .5px color-mix(in srgb,#0b141a 13%,transparent);--wa-zitat-g:color-mix(in srgb,#0b141a 5%,transparent);--wa-zitat-b:#06cf9c;--wa-pille:#fff;--wa-pille-rand:color-mix(in srgb,#0b141a 8%,transparent);
-  --wa-tag:#fff;--wa-tag-tx:#54656f;--wa-sys:#ffeecd;--wa-sys-tx:#54656f}
+  --wa-tag:#e1f3fb;--wa-tag-tx:#54656f;--wa-sys:#ffeecd;--wa-sys-tx:#54656f;--wa-leiste:#f0f2f5;--wa-feld:#fff;--wa-knopf:#00a884}
 [data-theme="dark"] .maapp{--wa-grund:#0b141a;--wa-motiv:color-mix(in srgb,#fff 3%,transparent);--wa-ein:#202c33;--wa-aus:#005c4b;--wa-tx:#e9edef;--wa-meta:color-mix(in srgb,#e9edef 60%,transparent);
   --wa-schatten:0 1px .5px color-mix(in srgb,#000 30%,transparent);--wa-zitat-g:color-mix(in srgb,#000 22%,transparent);--wa-pille:#202c33;--wa-pille-rand:color-mix(in srgb,#fff 8%,transparent);
-  --wa-tag:#182229;--wa-tag-tx:#8696a0;--wa-sys:#182229;--wa-sys-tx:#ffd279}
+  --wa-tag:#182229;--wa-tag-tx:#8696a0;--wa-sys:#182229;--wa-sys-tx:#ffd279;--wa-leiste:#202c33;--wa-feld:#2a3942;--wa-knopf:#00a884}
 .maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-msgs,html[data-ma-team-voll] .maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-msgs{background-color:var(--wa-grund);background-image:radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px),radial-gradient(var(--wa-motiv) 1.2px,transparent 1.3px);background-size:26px 26px;background-position:0 0,13px 13px}
-.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-bb,.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me) .mx-bb,html[data-ma-team-voll] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me) .mx-bb,[data-theme="dark"] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me) .mx-bb{position:relative;background:var(--wa-ein);background-image:none;color:var(--wa-tx);border:0;border-radius:8px;box-shadow:var(--wa-schatten);padding:6px 9px 8px;line-height:1.38}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-bb,.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me) .mx-bb,html[data-ma-team-voll] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me) .mx-bb,[data-theme="dark"] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm:not(.me) .mx-bb{position:relative;background:var(--wa-ein);background-image:none;color:var(--wa-tx);border:0;border-radius:7.5px;box-shadow:var(--wa-schatten);padding:6px 9px 8px;line-height:1.38}
 .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me .mx-bb,[data-theme="dark"] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me .mx-bb,html[data-ma-team-voll] .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm.me .mx-bb{background:var(--wa-aus);color:var(--wa-tx);border:0}
 .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bm .mx-bb::before{display:none}
 /* la queue : sur la bulle qui suit le nom (premier d'une suite reçue) et sur chaque envoi qui n'est pas précédé d'un envoi */
@@ -163,5 +163,10 @@
 .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bb .mx-fatt{background:var(--wa-zitat-g);border:0;border-radius:6px;color:var(--wa-tx)}
 .maapp.maapp.maapp.maapp.maapp .mx-chat .mx-bb img{border-radius:6px;max-width:100%;display:block}
 /* séparateurs de jour et bandeaux : discrets */
-.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-tag-trenner{background:var(--wa-tag);color:var(--wa-tag-tx);border:0;border-radius:8px;box-shadow:var(--wa-schatten);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;padding:5px 12px}
+.maapp.maapp.maapp.maapp.maapp .mx-chat .mx-tag-trenner{background:var(--wa-tag);color:var(--wa-tag-tx);border:0;border-radius:7.5px;box-shadow:var(--wa-schatten);font-size:11.5px;font-weight:500;letter-spacing:.02em;text-transform:uppercase;padding:5px 12px}
 .maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-msgs>.mx-sysm{background:var(--wa-sys);color:var(--wa-sys-tx);border:0;border-radius:8px;box-shadow:var(--wa-schatten);font-size:12.5px}
+/* §11 suite · la saisie : champ en pilule, bouton rond vert (micro ou flèche) */
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp{background:var(--wa-leiste);border-top:0;gap:6px;align-items:center}
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>input{background:var(--wa-feld);border:0;border-radius:24px;box-shadow:var(--wa-schatten);color:var(--wa-tx)}
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-ib0{color:var(--wa-meta);background:none}
+.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-sendb,.maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>.mx-sendb:disabled{width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:var(--wa-knopf);color:#fff;opacity:1;box-shadow:var(--wa-schatten)}

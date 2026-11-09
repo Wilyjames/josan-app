@@ -29,14 +29,18 @@ function spez(sel) {
 describe("Team · l'intérieur des fils comme une messagerie", () => {
   it("① jetons clair et sombre, des deux côtés", () => {
     for (const css of [DS, MS]) {
-      expect(css).toMatch(/--wa-ein:#fff;--wa-aus:#d9fdd3;--wa-tx:#111b21;--wa-meta:#667781;--wa-lu:#53bdeb/);
+      expect(css).toMatch(/--wa-ein:#fff;--wa-aus:#dcf8c6;--wa-tx:#111b21;--wa-meta:#667781;--wa-lu:#53bdeb/);
+      expect(css).toMatch(/--wa-grund:#ece5dd;/);
+      expect(css).toMatch(/--wa-tag:#e1f3fb;/);
+      expect(css).toMatch(/--wa-leiste:#f0f2f5;--wa-feld:#fff;--wa-knopf:#00a884/);
+      expect(css).toMatch(/--wa-leiste:#202c33;--wa-feld:#2a3942;--wa-knopf:#00a884/);
       expect(css).toMatch(/--wa-grund:#0b141a;[^}]*--wa-ein:#202c33;--wa-aus:#005c4b;--wa-tx:#e9edef/);
     }
     expect(DS).toContain("[data-theme=dark] #komm-maquette.teamapp{--wa-grund:#0b141a");
     expect(MS).toContain('[data-theme="dark"] .maapp{--wa-grund:#0b141a');
   });
   it("② bulle : reçue blanche, envoyée verte, coins 8 px, ombre légère, queue sur le premier d'une suite", () => {
-    expect(regel(DS, "#komm-maquette#komm-maquette.teamapp #msgs .m .bub,[data-theme=dark] #komm-maquette#komm-maquette.teamapp #msgs .m .bub")).toContain("background:var(--wa-ein);background-image:none;color:var(--wa-tx);border:0;border-radius:8px;box-shadow:var(--wa-schatten)");
+    expect(regel(DS, "#komm-maquette#komm-maquette.teamapp #msgs .m .bub,[data-theme=dark] #komm-maquette#komm-maquette.teamapp #msgs .m .bub")).toContain("background:var(--wa-ein);background-image:none;color:var(--wa-tx);border:0;border-radius:7.5px;box-shadow:var(--wa-schatten)");
     expect(regel(DS, "#komm-maquette#komm-maquette.teamapp #msgs .m.me .bub,[data-theme=dark] #komm-maquette#komm-maquette.teamapp #msgs .m.me .bub")).toContain("background:var(--wa-aus)");
     expect(DS).toContain("#komm-maquette#komm-maquette.teamapp #msgs .m.first:not(.me) .bub::after{left:-8px;clip-path:polygon(100% 0,0 0,100% 100%)}");
     expect(DS).toContain("#komm-maquette#komm-maquette.teamapp #msgs .m.first.me .bub::after{right:-8px;background-color:var(--wa-aus);clip-path:polygon(0 0,100% 0,0 100%)}");
@@ -58,7 +62,7 @@ describe("Team · l'intérieur des fils comme une messagerie", () => {
   it("⑤ vocal sans carte ni légende ; séparateurs discrets ; fond à motif doux", () => {
     expect(DS).toContain("[data-kaudio-blase] .dta-blase{background:none;border:0;box-shadow:none;padding:0");
     expect(K).toContain('text: m.art === "audio" ? (m.audio ? "" : "🎤 " + tt("Sprachnachricht")) : ');
-    expect(regel(DS, "#komm-maquette#komm-maquette.teamapp #msgs .daypill")).toContain("text-transform:none");
+    expect(regel(DS, "#komm-maquette#komm-maquette.teamapp #msgs .daypill")).toContain("background:var(--wa-tag);color:var(--wa-tag-tx);border:0;border-radius:7.5px;box-shadow:var(--wa-schatten);font-size:11.5px;font-weight:500;letter-spacing:.02em;text-transform:uppercase");
     expect(regel(DS, "#komm-maquette#komm-maquette.teamapp #msgs")).toContain("background-color:var(--wa-grund);background-image:radial-gradient(var(--wa-motiv)");
     expect(DS + MS).not.toMatch(/!important/);
   });
@@ -69,5 +73,13 @@ describe("Team · l'intérieur des fils comme une messagerie", () => {
     const mutant = "#komm-maquette.teamapp #msgs .m.me .bub";
     expect(spez(mutant)).toBeLessThanOrEqual(Math.max(...alt.map(spez)));
     expect(D.indexOf("§34 · 09.11.2026")).toBeGreaterThan(D.indexOf("#komm-maquette.teamapp #msgs .m.me .bub{background:linear-gradient("));
+  });
+  it("⑦ la saisie : champ blanc en pilule, émoji à gauche, trombone à droite, bouton rond vert", () => {
+    expect(DS).toContain("#komm-maquette#komm-maquette.teamapp .comp .crow>#emoBtn{order:2;position:relative;z-index:1;margin-right:-44px");
+    expect(DS).toContain("#komm-maquette#komm-maquette.teamapp .comp .crow>.field{order:3;flex:1 1 auto;min-width:0;background:var(--wa-feld);border:0;border-radius:24px");
+    expect(DS).toContain("#komm-maquette#komm-maquette.teamapp .comp .crow>#attBtn{order:4;position:relative;z-index:1;margin-left:-44px");
+    expect(DS).toContain("width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:var(--wa-knopf);color:#fff");
+    expect(MS).toContain(".maapp.maapp.maapp.maapp.maapp .mx-chat>.mx-comp>input{background:var(--wa-feld);border:0;border-radius:24px");
+    expect(MS).toContain(".mx-comp>.mx-sendb:disabled{width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:var(--wa-knopf)");
   });
 });
