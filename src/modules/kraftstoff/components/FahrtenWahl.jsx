@@ -31,9 +31,10 @@ export default function FahrtenWahl({ tage = [], bisSchichtId, wegeJe = {}, betr
               <b>{DAYS[s.tag] || ""}</b><span>{dateLabel(s.datum)}{s.uhrzeit ? ` · ${s.uhrzeit}` : ""}</span>
             </button>
             {on && (
-              <span className="chk" role="group" aria-label={tt("Fahrten an diesem Tag")}>
+              <span role="group" aria-label={tt("Fahrten an diesem Tag")} style={{ display: "flex", gap: 6, alignItems: "center" }}>
                 {Array.from({ length: WEGE_JE_TAG_MAX }, (_, k) => k + 1).map((k) => (
-                  <button type="button" key={k} className={"kf-chip" + (k === w ? " on" : "")} aria-pressed={k === w}
+                  <button type="button" key={k} className={"kfs-opt" + (k === w ? " on" : "")} aria-pressed={k === w}
+                    style={{ minWidth: 40, minHeight: 44, padding: "0 6px", fontSize: "var(--fs-md)", fontWeight: 800 }}
                     onClick={() => setWege(s.schichtId, k)}>{k}</button>
                 ))}
               </span>
