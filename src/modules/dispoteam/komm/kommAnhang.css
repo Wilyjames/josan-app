@@ -1,0 +1,4 @@
+/* 09.11.2026 · APRÈS-A — la carte .doc d'une bulle KOMM devient un bouton (KommAnhang.jsx) : même aspect, curseur, focus. */
+.teamapp button.doc.km-doc{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%;min-height:44px}
+.teamapp button.doc.km-doc:disabled{cursor:default;opacity:.7}
+.teamapp button.doc.km-doc:focus-visible{outline:2px solid currentColor;outline-offset:2px}
