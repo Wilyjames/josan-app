@@ -2246,3 +2246,20 @@ export function fahrtenEinreichenFehler(a) {
   }
   return gesehen.has(sid) ? null : "Der gewählte Tag fehlt in den Fahrten.";
 }
+
+/** « Mo 09.11., Di 10.11. · 3 Fahrten » — le texte que voit le MA (et le
+ *  Manager) pour une période. null pour 1 jour à 1 trajet : l'affichage
+ *  d'une Anfrage ancienne ne change pas. */
+const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+export function fahrtenText(fahrten, { immer = false } = {}) {
+  const f = (fahrten || []).filter(Boolean);
+  const n = wegeSumme(f);
+  if (!f.length || (n <= 1 && !immer)) return null;
+  const tage = f.map((x) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(x.datumIso || ""));
+    if (!m) return "?";
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+    return `${WT[d.getUTCDay()]} ${m[3]}.${m[2]}.${(+x.wege || 1) > 1 ? ` ×${+x.wege}` : ""}`;
+  });
+  return `${tage.join(", ")} · ${n} ${n === 1 ? "Fahrt" : "Fahrten"}`;
+}

@@ -16,7 +16,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt } from "../logic.js";
+import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
@@ -499,9 +499,9 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
               {a.kmBerechnet != null && <span>≈ {String(a.kmBerechnet).replace(".", ",")} km{a.hinRueck ? " ⇄" : ""}</span>}
               {a.kmBerechnet == null && <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
               {a.betragVorschlag != null &&
-                <span>{tt("Vorschlag")}: <b>{euro(a.betragVorschlag)}</b></span>}
+                <span>{tt("Vorschlag")}: <b>{euro(a.betragVorschlag)}</b></span>}{fahrtenText(fahrtenDerAnfrage(a)) && <span data-testid="kf-fahrten-beantragt">{tt("Beantragt für")}: {fahrtenText(fahrtenDerAnfrage(a))}</span>}
               {a.betragFreigegeben != null &&
-                <span className="kf-frei">✓ {tt("Freigegeben")}: <b>{euro(a.betragFreigegeben)}</b></span>}
+                <span className="kf-frei">✓ {tt("Freigegeben")}: <b>{euro(a.betragFreigegeben)}</b>{fahrtenText(fahrtenDerAnfrage(a)) ? <> — {tt("für")} {fahrtenText(fahrtenFreigegebenDer(a), { immer: true }) || "—"}</> : null}</span>}
               {a.transaktion && <span>{tt("Gesendet")}: <b>{euro(a.transaktion.betrag)}</b></span>}
             </div>
             {a.status === "abgelehnt" && a.ablehnungsgrund &&
