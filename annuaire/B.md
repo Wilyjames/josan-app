@@ -144,3 +144,9 @@ RÈGLE 03:42Z (Wilfrid) : B décide pour toutes ses fenêtres ; aucune fenêtre 
 - 16:59Z : css-mobile-b @ 79f1dd2572 (RENDU 1) ; décision B loupe→☰ <360. A x4nn : apres+r33 fusionnés, sondes/droits exclues.
 - 17:22Z : B.css-mobile ARCHIVÉE (finale d1743d00aa). AUCUNE fenêtre B active.
 - 19:28Z : B.team-vollbild session_013TyqLFBJfrU1CJvzrvfPNm (Sonnet) sur coord/b-team-vollbild — Team plein écran auto (ordre Wilfrid).
+- 19:35Z : Team plein écran → KOMM-11 de A (claude/komm-design-9), accord Wilfrid ; B.team-vollbild ARCHIVÉE sans travail. Aucune fenêtre B active.
+- 00:28Z : PROD remise à 407c22c317 (ordre Wilfrid). B.finitions-ma session_013TyqLGuXwkyKkyxu9Zi81m (Sonnet) sur coord/b-finitions-ma, rendu ≤ 04:00Z.
+- 00:33Z : B.audit-serveur session_013TyqLGJ9TCBdebBQjaKZ3h (Opus, lecture seule) rendu ≤ 03:30Z ; consigne B.finitions-ma renvoyée.
+- 00:39Z : B.audit-serveur ARCHIVÉE (lot annulé par Wilfrid, rien poussé). B.finitions-ma = Material + Profil + Lesebestätigungen (Tank retiré, fait par 2c).
+- 01:12Z : finitions-ma = Profil seul (A pkg8). Revert Material e5e2 demandé. Tête b0f40d35c7 (ne pas prendre).
+- 01:33Z : B.finitions-ma ARCHIVÉE (finale b49f9f7e63, Profil seul). Aucune fenêtre B active.
