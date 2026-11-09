@@ -254,23 +254,10 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               {"Noch bei mir (" + mein.length + ")"}
             </h3>
           </div>
-          {/* 09.11 MA-DESIGN-2c (Wilfrid en prod : « carte creuse ») : rien chez le MA → un état vide soigné, pas une carte creuse. */}
-          {!mein.length ? (
-            <div className="mxb3-leer" data-anker="ma-material-leer">
-              <span className="mx-tic" aria-hidden="true">
-                <svg className="mx-i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="m3 8 9 5 9-5M12 13v8" /></svg>
-              </span>
-              <span className="mxb3-leer-t">
-                <b>{"Gerade ist kein Material bei dir."}</b>
-                <small>{"Nimmst du etwas mit, scanne den QR-Code — es steht dann hier, mit Baustelle und Datum."}</small>
-              </span>
-            </div>
-          ) : (
           <p className="mx-lead">
             {"Diese Positionen wurden dir zugeordnet. Wähle eine Karte, wenn du Material ins Lager zurückbringst."}
           </p>
-          )}
-          {mein.length > 0 && <div className="mx-mtl">
+          <div className="mx-mtl">
             {mein.map((m) => { const a = artikelVon(m.artikelId); return (
                 <button key={m.artikelId + "|" + m.baustelle} className="mx-mtc" data-a="mtArt" data-v={(a ? matArtikelCode(a) : m.artikelId) + "|" + m.baustelle} onClick={() => setAlt({ id: m.artikelId })}>
                   <span className="mx-mtc-q">
@@ -315,7 +302,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   </span>
                 </button>
             ); })}
-          </div>}
+          </div>
         </section>
   );
   const verl = verlauf.length > 0 && (
