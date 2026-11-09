@@ -36,8 +36,8 @@ describe("Heute · Weitere Schichten der Mappe (parité a)", () => {
   it("③ Heute monte la carte après « Alles zur Schicht », téléphone et bureau", () => {
     const src = readFileSync(new URL("../MaHeute.jsx", import.meta.url), "utf8");
     expect(src).toContain("const weitere = <WeitereSchichtenKarte liste={weitereSchichten(q && q.mappe, ms)} />;");
-    expect(src).toContain("const alles = <>{allesSchicht}{weitere}</>;");
-    expect(src).toContain("{zu}{alles}{woche}{neu}");
-    expect(src).toContain("{zu}{alles}{woche}{leise}{josan}");
+    // Fusion 2c (décision A 02:00Z) : la carte occupe la case `{weitere}` de 2c, juste après « Alles zur Schicht ».
+    expect(src).toContain("{zu}{alles}{weitere}{woche}{neu}");
+    expect(src).toContain("{zu}{alles}{weitere}{woche}{leise}{josan}");
   });
 });

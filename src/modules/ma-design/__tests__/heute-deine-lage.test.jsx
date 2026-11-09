@@ -40,7 +40,9 @@ describe("Heute · Deine Lage (parité b)", () => {
     const tor = readFileSync(new URL("../MaHeuteTor.jsx", import.meta.url), "utf8");
     expect(tor).toContain("lage={lage} dimensionen={L.dimensionen || []} onDimension={L.onDimension || null}");
     const h = readFileSync(new URL("../MaHeute.jsx", import.meta.url), "utf8");
-    expect(h).toContain("const woche = <>{wocheKarte}{lageKarte}</>;");
-    expect(h).toContain("{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{woche}{leise}{josan}");
+    // Fusion 2c (décision A 02:00Z) : la carte passe par la case `lageKarte` de 2c, en dernier, sur les deux mises en page.
+    expect(tor).toContain("lageKarte={lage ? <DeineLageKarte lage={lage}");
+    expect(h).toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}");
+    expect(h).toContain("{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}{lageKarte}");
   });
 });

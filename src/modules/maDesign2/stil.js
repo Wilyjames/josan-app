@@ -165,6 +165,42 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-q-std-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
 .maapp .mx-q-std-leer-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
 .maapp .mx-q-std-leer-t small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.45}
+/* 09.11 MA-DESIGN-2c (A, audit de parité) — « Deine Lage » revient dans Heute : carte repliable, rangées palette. */
+.maapp .mx-q-lage>summary{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--mx-ziel);padding:var(--sp-3) var(--sp-4);cursor:pointer;list-style:none}
+.maapp .mx-q-lage>summary::-webkit-details-marker{display:none}
+.maapp .mx-q-lage>summary .mx-i{flex:none;width:var(--sp-5);height:var(--sp-5);color:var(--tx-muted);transition:transform .2s}
+.maapp .mx-q-lage[open]>summary .mx-i{transform:rotate(90deg)}
+.maapp .mx-q-lage-t{flex:1;display:flex;align-items:baseline;gap:var(--sp-2);min-width:0;flex-wrap:wrap}
+.maapp .mx-q-lage-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .mx-q-lage-t small,.maapp .mx-q-lage-hk small,.maapp .mx-q-lage-g{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .mx-q-lage>section{display:flex;flex-direction:column;gap:var(--sp-3);padding:0 var(--sp-4) var(--sp-4)}
+.maapp .mx-q-lage ul{list-style:none;margin:0;padding:0}
+.maapp .mx-q-lage-hz{display:flex;flex-direction:column;gap:var(--sp-2)}
+.maapp .mx-q-lage-h{padding:var(--sp-3);border-radius:var(--sp-3);background:var(--grund)}
+.maapp .mx-q-lage-hk{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2)}
+.maapp .mx-q-lage-hk b{font-size:var(--mx-fs-sm);font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .mx-q-lage-p{margin-top:var(--sp-2)!important;display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--mx-fs-sm);color:var(--tinte)}
+.maapp .mx-q-lage-p span,.maapp .mx-q-lage-mehr{color:var(--tx-muted)}
+.maapp .mx-q-lage-d{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.maapp .mx-q-lage-d li>button,.maapp .mx-q-lage-d li>span,.maapp .mx-q-lage-d li{font-size:var(--mx-fs-sm)}
+.maapp .mx-q-lage-d li>button{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--mx-ziel);padding:0 var(--sp-3);border:0;border-radius:var(--sp-5);background:var(--grund);color:var(--tinte);font:inherit;cursor:pointer}
+.maapp .mx-q-lage-d b{font-weight:var(--mx-fw-stark);color:var(--mx-gold-tief)}
+.maapp .mx-q-lage-d em{font-style:normal;color:var(--tx-muted)}
+.maapp .mx-q-lage-g{margin:0}
+/* 09.11 MA-DESIGN-2c (A, audit de parité) — « Weitere Schichten heute » : les autres Schichten de la Mappe. */
+.maapp .mx-q-ws{display:flex;flex-direction:column;gap:var(--sp-2);padding-bottom:var(--sp-4)}
+.maapp .mx-q-ws-s{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 var(--sp-4);padding:var(--sp-3);border-radius:var(--sp-3);background:var(--grund)}
+.maapp .mx-q-ws-s header{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}
+.maapp .mx-q-ws-s header b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
+.maapp .mx-q-ws-s header span,.maapp .mx-q-ws-k,.maapp .mx-q-ws-leer{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .mx-q-ws-leer{margin:0}
+.maapp .mx-q-ws-p{list-style:none;margin:var(--sp-1) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--mx-fs-sm);color:var(--tinte)}
+.maapp .mx-q-ws-p li.rot{color:var(--mx-rot)}
+.maapp .mx-q-ws-p span{color:var(--tx-muted)}
+.maapp .mx-q-ws-f{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-1) var(--sp-3);margin:0;font-size:var(--mx-fs-sm)}
+.maapp .mx-q-ws-f dt{color:var(--tx-muted)}
+.maapp .mx-q-ws-f dd{margin:0;color:var(--tinte);overflow-wrap:anywhere}
+.maapp .mx-q-ws-f em{font-style:normal;color:var(--tx-muted)}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,

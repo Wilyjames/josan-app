@@ -1,0 +1,54 @@
+{
+ "mutant": true,
+ "faelle": {
+  "ma-13-412-hell": {
+   "karte": false,
+   "fehler": [
+    "« Deine Lage » absente de Heute"
+   ]
+  },
+  "ma-13-412-dunkel": {
+   "karte": false,
+   "fehler": [
+    "« Deine Lage » absente de Heute"
+   ]
+  },
+  "ma-13-1440-hell": {
+   "karte": false,
+   "fehler": [
+    "« Deine Lage » absente de Heute"
+   ]
+  },
+  "ma-13-1440-dunkel": {
+   "karte": false,
+   "fehler": [
+    "« Deine Lage » absente de Heute"
+   ]
+  },
+  "ma-2-412-hell": {
+   "karte": false,
+   "fehler": [
+    "« Deine Lage » absente de Heute"
+   ]
+  },
+  "ma-2-412-dunkel": {
+   "karte": false,
+   "fehler": [
+    "« Deine Lage » absente de Heute"
+   ]
+  },
+  "ma-2-1440-hell": {
+   "karte": false,
+   "fehler": [
+    "« Deine Lage » absente de Heute"
+   ]
+  },
+  "ma-2-1440-dunkel": {
+   "karte": false,
+   "fehler": [
+    "« Deine Lage » absente de Heute"
+   ]
+  }
+ },
+ "rot": 8
+}
