@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-11-09T16:11:44.111Z",
+ "erzeugtAm": "2026-11-09T16:58:07.452Z",
  "lots": [
   "kontrolle"
  ],
  "gesten": 7883,
- "releve": 4033,
+ "releve": 4039,
  "noms": 53,
  "citations": 529,
  "dossier": [
@@ -22355,10 +22355,12 @@
       "src/modules/verwaltung/components/FunktionsListe.jsx",
       "src/modules/lohn/components/StundensatzMatrix.jsx",
       "src/modules/gemeinsam/LinienIcon.jsx",
+      "src/modules/gemeinsam/ListenFilter.jsx",
       "src/modules/dokumentation/components/DokumentationBereich.jsx",
       "src/components/DateiVorschau.jsx",
       "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
       "src/components/LeseFehler.jsx",
+      "src/modules/fuhrpark/suche/FuhrparkSuche.jsx",
       "src/components/TarifFeld.jsx",
       "src/modules/lohn/components/VertragsWochenstunden.jsx",
       "src/components/SichtbarBlock.jsx",
@@ -22366,6 +22368,7 @@
       "src/components/PdfSeiten.jsx",
       "src/components/QrCode.jsx",
       "src/components/SignaturPad.jsx",
+      "src/modules/gemeinsam/ModulSuche.jsx",
       "src/modules/lohn/components/DatevPnrUebernahme.jsx"
      ],
      "ancres": [
@@ -22711,13 +22714,16 @@
       "src/modules/gemeinsam/LinienIcon.jsx",
       "src/components/DatumFeld.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
+      "src/modules/gemeinsam/ListenFilter.jsx",
       "src/modules/dokumentation/components/DokumentationBereich.jsx",
       "src/components/DateiVorschau.jsx",
       "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
       "src/components/LeseFehler.jsx",
+      "src/modules/fuhrpark/suche/FuhrparkSuche.jsx",
       "src/components/PdfSeiten.jsx",
       "src/components/QrCode.jsx",
-      "src/components/SignaturPad.jsx"
+      "src/components/SignaturPad.jsx",
+      "src/modules/gemeinsam/ModulSuche.jsx"
      ],
      "ancres": [
       ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
