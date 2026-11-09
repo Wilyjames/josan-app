@@ -99,6 +99,10 @@ class Grenze extends React.Component {
     // Le rechargement se décide ICI, pas au rendu : `getDerivedStateFromError`
     // doit rester pur (React l'appelle deux fois en mode strict).
     if (versucheNeuLaden(fehler)) return;
+    // APRÈS-A 09.11 : un plantage rattrapé se DIT au journal (client_fehler), plafonné et sans contenu ;
+    // un chunk périmé qui se recharge, lui, ne se dit pas (ligne au-dessus : rien n'est perdu).
+    // Import PARESSEUX : ce fichier est chargé par main.jsx avant la connexion, errorLog tire lib/storage.js.
+    import("../modules/diagnose/errorLog.js").then((m) => m.grenzeMelden(fehler, "Grenze")).catch(() => { /* la remontée ne casse jamais le repli */ });
     // 02.10.2026 · et s il a dû renoncer, il se rattrape SEUL (planeNachholen).
     this.abbrechen = planeNachholen(fehler);
   }
