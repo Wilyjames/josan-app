@@ -1321,6 +1321,12 @@ export const MA_APP_CSS = `
 .maapp .mx-ws-fakten dd{margin:0;color:var(--tinte)}
 .maapp .mx-ws-s .mx-cnt.u{color:var(--st-gefahr);font-weight:var(--fw-text)}
 /* FIX-TEAM 09.11 (parité Heute b, A 01:46Z) : « Deine Lage » — trois horizons en tuiles, les dimensions en pastilles qui s'ouvrent. */
+.maapp .mx-lage-kopf{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--mx-ziel);padding:var(--sp-2) var(--sp-4);cursor:pointer;list-style:none}
+.maapp .mx-lage-kopf::-webkit-details-marker{display:none}
+.maapp .mx-lage-kopf::after{content:"›";margin-left:auto;color:var(--tx-muted);font-size:var(--mx-fs-xl);transition:transform .15s}
+.maapp .mx-lage[open]>.mx-lage-kopf::after{transform:rotate(90deg)}
+.maapp .mx-lage-kopf>b{flex:none;color:var(--tinte);font-weight:var(--mx-fw-stark)}
+.maapp .mx-lage-kopf>small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--mx-fs-sm);color:var(--tx-muted)}
 .maapp .mx-lage-hz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);padding:0 var(--sp-4) var(--sp-3)}
 .maapp .mx-lage-h{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-3);background:var(--linie-weich);min-width:0}
 .maapp .mx-lage-h.mx-lage-auf{background:color-mix(in srgb,var(--st-warn) 14%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-warn) 35%,transparent)}

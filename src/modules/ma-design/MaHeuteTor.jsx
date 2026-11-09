@@ -13,6 +13,7 @@ import { tt } from "../../i18n.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
 import MaHeute from "./MaHeute.jsx";
 import DeineLageKarte from "./DeineLage.jsx";
+import { deineLageSetzen } from "./deineLageQuelle.js";
 import UnterwegsLeiste from "../../components/UnterwegsLeiste.jsx";
 import { mq2StilEinsetzen } from "../maDesign2/stil.js";
 import MaKopfTor from "./MaKopfTor.jsx";
@@ -68,6 +69,8 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
     onZiel: q && q.onProfil ? () => q.onProfil("ma-nachweise") : null } : null;
   // Une seule pièce à renouveler : la carte « Josan denkt mit » la dit (heute-*.png), la ligne « Nachweis erneuern » ne
   // la répète pas. Plusieurs : la ligne reste (elle les compte).
+  // DÉCISION A 03:25Z : la ligne « Deine Lage » du menu de l'en-tête (téléphone) lit ces mêmes props.
+  deineLageSetzen(lage ? { lage, dimensionen: L.dimensionen || [], onDimension: L.onDimension || null } : null);
   const basis = josanHinweis && hMonat.nachweise.liste.length === 1 ? basisRoh.filter((z) => z.id !== "nachweise") : basisRoh;
   // L'ancre « lage-ma.tor » reste : le Reiter « heute » EST l'accueil (hotfix 02.11), les bancs et les portes la cherchent.
   return (<div data-anker="lage-ma.tor">

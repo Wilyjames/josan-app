@@ -63,3 +63,20 @@ point ouvert (heldFuss), c'est le pied voulu, pas la pilule du lot 2c.
 Pas de monde vide dans la démo (5 MA, tous avec des données) : les états vides sont montrés par `app-412-fil-vide-einsatzleitung.png`,
 « Alles erledigt » (Für dich) et `app-412-timon-peu-de-donnees.png`.
 
+
+## Fin de nuit 09.11 (01:46Z → 04:00Z) — parité Heute, fusion 2c, recettes
+
+| tête | quoi | banc |
+|---|---|---|
+| be358da06a | APRÈS-A : motif de refus visible dans « Gesendet » (entscheidGrund, antragGrund gardé) | team-gesendet-ablehnungsgrund |
+| 8eb54be7e7 | Heute (a) : les autres Schichten de la Mappe (Kopfpunkte + faits, repliables) — `WeitereSchichten.jsx` | heute-weitere-schichten |
+| 3ab6bc9b9c | Heute (b) : panneau « Deine Lage » (horizons, dimensions cliquables) — `DeineLage.jsx` | heute-deine-lage ①–③ |
+| e649f47e9c | Fusion claude/ma-design-2 : doublons résolus (décision A 02:00Z) — mes deux cartes dans les cases de 2c ; MaLage/MaWeitereSchichten gardées non montées ; **aucun banc retiré** (règle fixe), assertions réécrites avec la raison | mq2-heute-lage ①, mq2-heute-weitere-schichten ②④ |
+| a2e6e97da6 | Recette APRÈS-A : champ de recherche Team 330×23 → 330×44 à 412 | team-suche ④ |
+| 0fc5606780 | « Deine Lage » repliée par défaut, résumé d'une ligne, ouverture mémorisée (décision A 02:55Z) | heute-deine-lage ④ |
+| 2f715f587f | Téléphone : « Deine Lage » = ligne du menu de l'avatar → feuille (décision A 03:25Z) ; bureau : carte repliée | heute-deine-lage ⑤ |
+
+Porte Heute 390 : 13,37 % (carte ouverte) → 5,05 % (repliée) → **4,34 % VERT** (menu). Capture : `heute-390-lage-menu-blatt.png`.
+
+À reprendre ailleurs : les JSON de sonde de 2c (`scripts/css-mobil/ma-heute-lage*.json`, `ma-heute-weitere*.json`) décrivent les cartes
+de 2c, plus montées → à régénérer par 2c. `design.klassen-existieren` rouge hors zone depuis 301738f3da (maB3/TankBelegAkte.jsx).

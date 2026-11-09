@@ -19,6 +19,8 @@ import { josanUeberKnopf } from "./josanOeffnen.js";
 import { glockePalette, nichtStoerenPaletteLeser, paletteWeltMarkieren } from "./paletteKopf.js";
 import { kopfMenuSetzen } from "./kopfMenu.js";
 import { useGlockeSaatBereit } from "./paletteSaat.js";
+import DeineLageKarte from "./DeineLage.jsx";
+import { deineLageQuelle } from "./deineLageQuelle.js";
 
 const rechtsVon = (el) => {
   const kinder = el && el.props ? Children.toArray(el.props.children) : [];
@@ -42,7 +44,7 @@ const MENU_ICON = Object.freeze({ Tutorial: "learn", Suchen: "search" });
 
 /** Les lignes du menu de l'avatar (mx-sheet) : le Profil, puis les autres gestes d'avant, puis « Frag Josan ».
  *  Exporté pour le banc (css fxwi : chaque ligne a un mot lisible). */
-export function KopfGesten({ altEl = null, zu = () => {} }) {
+export function KopfGesten({ altEl = null, zu = () => {}, onLage = null, lage = deineLageQuelle() }) {
   const rechts = rechtsVon(altEl);
   const profil = rechts.find((k) => istHaupt(k) && k.props["data-anker"] === "ma-avatar") || null;
   const neben = rechts.filter((k) => !istHaupt(k) && !istDekoAvatar(k));
@@ -63,6 +65,9 @@ export function KopfGesten({ altEl = null, zu = () => {} }) {
     <div className="mx-rows" data-anker="ma-kopf-gesten">
       {profil ? zeile(profil, "p") : null}
       {neben.map(zeile)}
+      {/* DÉCISION A 03:25Z : « Deine Lage » (horizons, dimensions) passe ici au téléphone — zéro hauteur dans Heute. */}
+      {lage && typeof onLage === "function" ? <button type="button" className="mx-row" data-anker="ma-kopf-lage" onClick={() => { zu(); onLage(); }}>
+        <span className="mx-ri" aria-hidden="true"><Ic n="plan" /></span><span className="mx-tx"><b>{tt("Deine Lage")}</b><small>{tt("Heute, 7 und 30 Tage")}</small></span><Ic n="chev" /></button> : null}
       <button type="button" className="mx-row" data-anker="ma-kopf-josan" onClick={() => { zu(); josanUeberKnopf(); }}>
         <span className="mx-ri" aria-hidden="true"><Ic n="spark" /></span><span className="mx-tx"><b>{tt("Frag Josan")}</b></span><Ic n="chev" /></button>
     </div>);
@@ -72,6 +77,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   // « 🌙 Nicht stören » : la même lecture que KopfZeile (maHeute), dite dans la ligne de date de la palette.
   const [ns, setNs] = useState(null);
   const [menu, setMenu] = useState(false);
+  const [lageBlatt, setLageBlatt] = useState(null);
   // A 14:22Z (DÉCIDÉ) : la bannière de la cloche n'annonce que les avis arrivés APRÈS le premier chargement ; ceux déjà là
   // se voient par la pastille. La cloche le fait déjà (ankunft.js : sa première lecture est la base). Dans le monde palette
   // (DEV), le semis écrit encore ses avis après le montage (« Schicht erfasst », demoWeltRest, +3,7 s) : la cloche ne s'y
@@ -125,6 +131,9 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
         title={menuWort} aria-label={menuWort} onClick={() => setMenu(true)}><span className="mx-av">{initialen(name)}</span></button>
     </header>
     {menu ? <Sheet titel={name || tt("Menü")} onZu={zu}>
-      <KopfGesten altEl={altEl} zu={zu} />
+      <KopfGesten altEl={altEl} zu={zu} onLage={() => setLageBlatt(deineLageQuelle())} />
+    </Sheet> : null}
+    {lageBlatt ? <Sheet titel={tt("Deine Lage")} onZu={() => setLageBlatt(null)}>
+      <DeineLageKarte {...lageBlatt} offen />
     </Sheet> : null}</>);
 }
