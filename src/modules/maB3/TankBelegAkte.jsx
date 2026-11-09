@@ -21,7 +21,7 @@ export default function TankBelegAkte({ anfrage: a, toast }) {
         <b>{b.belegBetrag != null ? euro(b.belegBetrag) : "eingereicht"}</b>
         {diff < 0 && <span>{"Differenz " + euro(diff)}</span>}
       </div>
-      {dateien.length > 0 && <div className="mxb3-akte-dateien">
+      {dateien.length > 0 && <div data-akte="dateien">
         {dateien.map((id, i) => (
           <button key={id} type="button" className="mx-btn line" data-a="tkDatei" disabled={ansicht.laedt === String(id)}
             onClick={() => ansicht.oeffnen(id, "Beleg " + (i + 1))}>
@@ -29,7 +29,7 @@ export default function TankBelegAkte({ anfrage: a, toast }) {
           </button>))}
       </div>}
       {(b.revisionen || []).map((r) => (
-        <div key={r.id} className="mxb3-akte-rev" data-anker="tank-beleg-revision">
+        <div key={r.id} data-akte="rev" data-anker="tank-beleg-revision">
           <small>{"Prüfung wieder geöffnet" + (r.ts ? " · " + tsLabel(r.ts) : "")}</small>
           <span>{(r.betragGeprueft != null ? euro(r.betragGeprueft) + " — " : "") + (r.grund || "") + (r.akteur ? " · " + r.akteur : "")}</span>
         </div>))}
