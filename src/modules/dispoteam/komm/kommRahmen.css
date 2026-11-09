@@ -874,3 +874,10 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 /* Le fond crème des non-lus (Benachrichtigungen, Postfach) : le même voile multicolore presque transparent que la liste des chats. */
 #komm-maquette.teamapp #left .row.unread:not(.rq-row),#komm-maquette.teamapp #left .km-rubrik .row.unread:not(.rq-row){background-color:transparent;
   background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--kp-c2)) 4%,transparent) 0%,color-mix(in srgb,var(--kp-c3) 3%,transparent) 60%,transparent)}
+
+/* ---- 22 · 09.11.2026 · KOMM-12 — la BARRE D'AUTEUR des bulles (bureau, capture 1440) : posée en ombre inset 4 px sur une
+   bulle arrondie, elle épousait l'arrondi et se tordait aux deux bouts (les « lignes brisées », cette fois dans le fil).
+   Gardée — c'est l'intérieur des bulles que Wilfrid a aimé — mais en trait DROIT, arrondi, posé à l'intérieur. ---- */
+#komm-maquette.teamapp #msgs .m:not(.me) .bub[style*="--c"]{position:relative;box-shadow:var(--kp-o1),0 12px 26px -20px color-mix(in srgb,var(--c) 55%,transparent);padding-left:calc(var(--sp-3) + 4px)}
+#komm-maquette.teamapp #msgs .m:not(.me) .bub[style*="--c"]::before{content:"";display:block;position:absolute;left:6px;right:auto;top:9px;bottom:9px;width:3px;height:auto;border:0;border-radius:3px;box-shadow:none;transform:none;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 80%,var(--tm-nacht)))}
