@@ -10,8 +10,8 @@ export default function AntraegeKnopf({ onAntraege = () => {}, nurLesen = false,
   if (nurLesen) return null;
   const knopf = (
     <button type="button" className="mx-einr" data-a="w-sheet" data-v="menu" data-anker="ma-team-b1.antraege" onClick={onAntraege}>
-      {/* 09.11 (Wilfrid) : au téléphone le nom long se cache à l'œil, mais le mot court « Anträge » reste ÉCRIT — sinon on ne voit plus que les demandes se font ici */}
-      <I d={P.plus} /><span className="mx-einr-wort">{"Anträge & Belege"}</span><span className="mx-einr-kurz" aria-hidden="true">{"Anträge"}</span>
+      {/* 09.11 (Wilfrid) : au téléphone le nom long se cache à l'œil, mais le mot court reste ÉCRIT ; 09.11 (Wilfrid, capture iPhone) : une ACTION, plus un nom de liste (« Antrag einreichen » coupait « Team » à 390 px : « Antrag stellen ») */}
+      <I d={P.plus} /><span className="mx-einr-wort">{"Anträge & Belege"}</span><span className="mx-einr-kurz" aria-hidden="true">{"Antrag"}<span className="mx-einr-zus">{" stellen"}</span></span>
     </button>
   );
   // MA-13 : en plein écran l'en-tête de page MA est masqué — le geste reste visible, rendu ICI (jamais d'impasse)

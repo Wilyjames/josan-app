@@ -82,7 +82,8 @@ describe("Team MA · team-b1.css : jetons, cibles, styles en ligne", () => {
     expect(c).toMatch(/\.mx-team\{position:relative;padding-bottom:calc\(var\(--sp-7\)\*2\);/);
     expect(c).toMatch(/\.mx-tseg button\{font-size:clamp\(var\(--mx-fs-13\),4\.2vw,var\(--mx-fs-md\)\);padding-inline:clamp\(var\(--sp-2\),3vw,var\(--sp-3\)\);flex:0 1 auto;min-width:0;justify-content:center;white-space:nowrap\}/);   // 320 à 430 : jamais coupées
     // FIX-TEAM (porte bureau, dk-team.png à 1285 × 1373/1285) : même haut et même bas ; les côtés passent à 22 / 12 px (l'image).
-    expect(c).toMatch(/\.mx-top\[data-tab="chat"\]\{padding-top:calc\(var\(--sp-3\) \+ calc\(var\(--sp-1\)\/2\)\);padding-bottom:calc\(var\(--sp-1\)\/2\);padding-left:calc\(var\(--sp-4\) \+ var\(--sp-1\)\*1\.5\);padding-right:var\(--sp-3\)\}/);
+    // 09.11 (Wilfrid, capture iPhone : l'heure du téléphone sur la date) : le même pas, mais jamais sous l'encoche
+    expect(c).toMatch(/\.mx-top\[data-tab="chat"\]\{padding-top:max\(calc\(var\(--sp-3\) \+ calc\(var\(--sp-1\)\/2\)\),env\(safe-area-inset-top,0px\)\);padding-bottom:calc\(var\(--sp-1\)\/2\);padding-left:calc\(var\(--sp-4\) \+ var\(--sp-1\)\*1\.5\);padding-right:var\(--sp-3\)\}/);
   });
   it("⑧ bureau (A sn0b) : la coque est bornée à la fenêtre, la zone de contenu ne défile pas, la liste de la palette (.mx-tl) défile ; plus de pile sticky ni de hauteur auto — preuve au vrai défilement : werkzeug/scroll-bureau.cjs", () => {
     const c = ohneKommentar(lies("team-b1.css"));

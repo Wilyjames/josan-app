@@ -21,7 +21,7 @@
 /* B1-r7 (C.rel-k4 rh9k) : Sakra-Kanal et Gruppe en chat. Téléphone : plein écran, en-tête (retour, titre, « Angeheftet ») fixe, seul le fil défile.
    Bureau : le sous-écran s'ouvre dans le panneau de droite (TeamMaB1, rechts=) ; les bulles sont bornées par le jeton de colonne --mx-team-liste-b (pas de jeton « bulle » : à demander à A1). */
 /* B1-r8 (C cdvt) : .mx-team.mx-team-… (0,3,0) bat .maapp .mx-team{position:relative} de team-b1.css (0,2,0, chargé après) : plein écran fixe à 390 */
-@media (max-width:63.9375em){.maapp .mx-team.mx-team-sakra,.maapp .mx-team.mx-team-gruppe{position:fixed;inset:0;z-index:9;padding-bottom:env(safe-area-inset-bottom)}}
+@media (max-width:63.9375em){.maapp .mx-team.mx-team-sakra,.maapp .mx-team.mx-team-gruppe{position:fixed;inset:0;z-index:9;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom)}}
 .maapp .mx-team-sakra .mx-bm,.maapp .mx-team-gruppe .mx-bm{max-width:min(86%,var(--mx-team-liste-b))}
 /* B1-r8 (C.rel-css r1ic) · cibles tactiles : Zurück / Info (.mx-ib0 38) et « Gelesen & verstanden » (.mx-btn.sm 36) passent à --tap (44). */
 /* FIX-TEAM (recette APRÈS-A, boîte ≥ 44 × 44) : les fils de B1 aussi — Baustelle (.mx-team-fil : Zurück, Alle Funktionen,

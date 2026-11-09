@@ -11,7 +11,7 @@
 
 /* dans la coque .maapp : l'écran va bord à bord entre l'en-tête de A1 et la barre du bas */
 .maapp .macontent:has(.mx-team){padding-left:0;padding-right:0;padding-top:0}
-@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}.maapp:has(.mx-team-dk){height:100vh;overflow:hidden}.maapp .macontent.macontent.macontent:has(.mx-team-dk){flex:1;min-height:0;overflow:hidden;padding-bottom:0}.maapp .mx-team .mx-tseg .mx-team-tabik{display:inline-flex;vertical-align:middle;margin-right:var(--sp-1)}.maapp .mx-top[data-tab="chat"]{padding-top:calc(var(--sp-3) + calc(var(--sp-1)/2));padding-bottom:calc(var(--sp-1)/2);padding-left:calc(var(--sp-4) + var(--sp-1)*1.5);padding-right:var(--sp-3)}.maapp .mx-team .mx-trow .mx-l1 small{font-size:var(--mx-fs-md)}}
+@media (min-width:64em){.maapp .macontent:has(.mx-team){max-width:none}.maapp:has(.mx-team-dk){height:100vh;overflow:hidden}.maapp .macontent.macontent.macontent:has(.mx-team-dk){flex:1;min-height:0;overflow:hidden;padding-bottom:0}.maapp .mx-team .mx-tseg .mx-team-tabik{display:inline-flex;vertical-align:middle;margin-right:var(--sp-1)}.maapp .mx-top[data-tab="chat"]{padding-top:max(calc(var(--sp-3) + calc(var(--sp-1)/2)),env(safe-area-inset-top,0px));padding-bottom:calc(var(--sp-1)/2);padding-left:calc(var(--sp-4) + var(--sp-1)*1.5);padding-right:var(--sp-3)}.maapp .mx-team .mx-trow .mx-l1 small{font-size:var(--mx-fs-md)}}
 .maapp .mx-team{position:relative;padding-bottom:calc(var(--sp-7)*2);background:var(--grund)}
 
 /* bandeau « Benachrichtigungen aus » (team.png : une ligne, cloche dans un rond, bouton bleu en pilule, ~52 px) */
