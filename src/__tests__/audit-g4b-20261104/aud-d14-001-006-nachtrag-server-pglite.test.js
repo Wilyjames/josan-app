@@ -111,7 +111,9 @@ describe("AUD-D14-001 · la décision d'un Nachtrag se juge au serveur", () => {
 
 describe("AUD-D14-006 · un projet supprimé et ses Nachträge passent par le Papierkorb", () => {
   for (const [key, domaene, V, weg] of [
-    ["state:nachtraege", "nachtraege", [nt("n1", "genehmigt"), nt("n2", "abgerechnet"), nt("n9", "genehmigt", 111, "p-b")], ["n1", "n2"]],
+    // G25 (Wilfrid 09.11.2026) : un Nachtrag genehmigt/abgerechnet ne part plus du tout (il s'archive,
+    // banc g25-nachtrag-archiv-pglite) ; le chemin du Papierkorb se montre avec des Nachträge NON décidés.
+    ["state:nachtraege", "nachtraege", [nt("n1", "erfasst"), nt("n2", "eingereicht"), nt("n9", "genehmigt", 111, "p-b")], ["n1", "n2"]],
     ["state:projekte", "projekte", [{ id: "p-a", titel: "AUDIT-PROJEKT-A" }, { id: "p-b", titel: "AUDIT-PROJEKT-B" }], ["p-a"]],
   ]) {
     it(`④ ${key} : perte non annoncée refusée ; la geste dépose chaque entrée au Papierkorb`, async () => {

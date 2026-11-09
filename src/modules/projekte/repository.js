@@ -446,19 +446,32 @@ const _projekteRepositoryRoh = {
     if (schonWeg) return;
     let weg = 0;
     const entschieden = [];
+    //  G25 (Wilfrid 09.11.2026) : « genehmigt/abgerechnet ARCHIVÉS, jamais supprimés ».
+    //  Un avenant DÉCIDÉ reste dans state:nachtraege, marqué `archiviert` (avec quand
+    //  et pourquoi) ; seuls les avenants non décidés partent (au Papierkorb, trg_93).
+    //  Le serveur le tient aussi : trg_18b (20261109110200) refuse qu'un décidé parte.
+    //  n°126 tient : le projet parti, aucun écran ne le montre plus (filtre projektId).
+    const ENTSCHIEDEN = ["genehmigt", "abgerechnet"];
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
-      const bleiben = alle.filter((n) => !n || n.projektId !== id);
-      const ids = alle.filter((n) => n && n.projektId === id).map((n) => n.id).filter(Boolean);
-      for (const n of alle) if (n && n.projektId === id && ["genehmigt", "abgerechnet"].includes(n.status))
-        entschieden.push({ nr: n.nr, status: n.status, betrag: n.betrag });
-      weg = alle.length - bleiben.length;
-      if (weg) await sSet(NACHTRAG_KEY, bleiben, { entfernen: ids, grund: clean(grund) });
+      const jetzt = new Date().toISOString();
+      const ids = [];
+      const neu = [];
+      for (const n of alle) {
+        if (!n || n.projektId !== id) { neu.push(n); continue; }
+        if (ENTSCHIEDEN.includes(n.status)) {
+          entschieden.push({ nr: n.nr, status: n.status, betrag: n.betrag });
+          neu.push(n.archiviert ? n : { ...n, archiviert: true, archiviertAm: jetzt, archivGrund: "projekt_geloescht" });
+        } else if (n.id) ids.push(n.id);
+      }
+      weg = ids.length;
+      const geaendert = weg || entschieden.length;
+      if (geaendert) await sSet(NACHTRAG_KEY, neu.filter((n) => !n || !ids.includes(n.id)), weg ? { entfernen: ids, grund: clean(grund) } : undefined);
     });
     // AUD-D14-006 : le Verlauf nomme les avenants DÉCIDÉS qui partent (nr, statut, somme), plus seulement leur nombre.
     await logEreignis({ domaene: "projekte", aktion: "projekt_geloescht", akteur,
       grund: clean(grund), ref: { projektId: id }, vorher: titel,
-      details: { nachtraege: weg, entschieden, papierkorb: true } });
+      details: { nachtraege: weg, entschieden, archiviert: entschieden.length, papierkorb: weg > 0 } });
     invalidiere();
   },
 
