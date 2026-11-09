@@ -628,10 +628,10 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
    par KOMM-11) ; au repos une pilule lavée de cette couleur, ouverte un dégradé plein. ---- */
 #komm-maquette.teamapp #rail{background-color:var(--flaeche);background-image:linear-gradient(100deg,color-mix(in srgb,var(--akzent) 3%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 28%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 56%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 80%,color-mix(in srgb,var(--akzent) 3%,transparent) 100%);border:1px solid var(--kp-hair);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),var(--kp-o1),0 10px 26px -22px color-mix(in srgb,var(--tm-nacht) 8%,transparent)}
 #komm-maquette.teamapp #rail .rb{border-radius:999px;font-weight:600;letter-spacing:.004em;color:color-mix(in srgb,var(--c,var(--akzent)) 72%,var(--tm-nacht));transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
-#komm-maquette.teamapp #rail .rb .rpill{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent),color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 85%);color:color-mix(in srgb,var(--c,var(--akzent)) 76%,var(--tm-nacht));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 28%,transparent)}
+#komm-maquette.teamapp #rail .rb .rpill{background:none;color:color-mix(in srgb,var(--c,var(--akzent)) 76%,var(--tm-nacht));box-shadow:none;border-radius:0}
 #komm-maquette.teamapp #rail .rb:hover{background:color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent)}
 #komm-maquette.teamapp #rail .rb[aria-current="true"]{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 88%,#fff) 0%,var(--c,var(--akzent)) 55%,color-mix(in srgb,var(--c,var(--akzent)) 78%,var(--tm-nacht)) 100%);color:var(--kp-auf-nuit);font-weight:var(--fw-stark,700);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 34%,transparent),0 4px 14px -4px color-mix(in srgb,var(--c,var(--akzent)) 70%,transparent)}
-#komm-maquette.teamapp #rail .rb[aria-current="true"] .rpill{background:color-mix(in srgb,#fff 26%,transparent);color:var(--kp-auf-nuit);box-shadow:none}
+#komm-maquette.teamapp #rail .rb[aria-current="true"] .rpill{background:none;color:var(--kp-auf-nuit);box-shadow:none}
 #komm-maquette.teamapp #rail .rb[data-anker="team.rail.chats"][aria-current="true"]{color:var(--kp-nuit)}
 #komm-maquette.teamapp #rail .rb[data-anker="team.rail.chats"][aria-current="true"] .rpill{color:var(--kp-nuit)}
 #komm-maquette.teamapp #rail .rsep{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--tm-nacht) 5%,transparent),transparent)}
@@ -641,7 +641,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #rail .rb:focus-visible{outline:2px solid var(--kp-nuit);outline-offset:2px}
 [data-theme=dark] #komm-maquette.teamapp #rail{background-color:var(--flaeche);background-image:linear-gradient(100deg,color-mix(in srgb,var(--akzent) 3%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 28%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 56%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 80%,color-mix(in srgb,var(--akzent) 3%,transparent) 100%);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 3%,transparent),var(--kp-o1)}
 [data-theme=dark] #komm-maquette.teamapp #rail .rb{color:color-mix(in srgb,var(--c,var(--akzent)) 46%,#fff)}
-[data-theme=dark] #komm-maquette.teamapp #rail .rb .rpill{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent),color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 85%);color:color-mix(in srgb,var(--c,var(--akzent)) 48%,#fff)}
+[data-theme=dark] #komm-maquette.teamapp #rail .rb .rpill{background:none;color:color-mix(in srgb,var(--c,var(--akzent)) 48%,#fff)}
 
 /* ---- 6 · la COLONNE DE GAUCHE : en-tête et filtres lavés de couleur ---- */
 #komm-maquette.teamapp #left .lh{background-color:var(--flaeche);background-image:linear-gradient(104deg,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 50%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 100%);border-bottom:1px solid var(--kp-hair)}
@@ -670,7 +670,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 100%)!important;box-shadow:inset 4px 0 0 var(--c,var(--akzent)),0 3px 12px -4px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)}
 #komm-maquette.teamapp #clist .row[aria-current="true"] .nm{font-weight:var(--fw-stark,700);color:var(--kp-tinte)}
 #komm-maquette.teamapp #clist .row[aria-current="true"] .av{box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px color-mix(in srgb,var(--c,var(--akzent)) 62%,transparent),0 4px 12px -3px color-mix(in srgb,var(--c,var(--akzent)) 70%,transparent)}
-#komm-maquette.teamapp #clist .row.unread{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 64%);box-shadow:inset 3px 0 0 var(--c,var(--akzent))}
+#komm-maquette.teamapp #clist .row.unread{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 64%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 16%,transparent),0 6px 18px -12px color-mix(in srgb,var(--c,var(--akzent)) 45%,transparent)}
 #komm-maquette.teamapp #clist .row .c{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 74%,var(--tm-nacht)),color-mix(in srgb,var(--c,var(--akzent)) 58%,var(--tm-nacht)));color:#fff;font-weight:var(--fw-stark,700);font-variant-numeric:tabular-nums;box-shadow:0 2px 6px -2px color-mix(in srgb,var(--c,var(--akzent)) 70%,transparent)}
 #komm-maquette.teamapp #clist .row .c[data-r="1"]{background:linear-gradient(150deg,color-mix(in srgb,var(--tm-bordeaux) 86%,#fff),var(--tm-bordeaux));color:#fff}
 [data-theme=dark] #komm-maquette.teamapp #clist .row{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,transparent 52%)}
@@ -833,3 +833,51 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
   #komm-maquette.teamapp:not([data-fluid]) #left>:is(.lh,#km-kopf,.km-voll){flex:none}
   #komm-maquette.teamapp:not([data-fluid]) #left>#clist{flex:none;min-height:auto;overflow:visible}
 }
+
+/* ---- 20 · 09.11.2026 · KOMM-12 — TÉLÉPHONE, capture de prod de Wilfrid (train 2) :
+   ① les icônes du rail portaient un CADRE CARRÉ (anneau inset sur une pastille à rayon 0 — retiré au §5) ;
+   ② la rangée était COUPÉE à droite (585 px de rubriques pour 410, overflow visible) : elle défile, fondu au bord ;
+   ③ elle COLLAIT à la barre d'état : 8 px au-dessus, 8 px sur les côtés ;
+   ④ « il n'y a pas un bouton Zurück pour sortir du Vollbild sur le tel » : la sortie, compacte, ouvre la ligne « Chats ». ---- */
+@media (max-width:760px),(max-height:599px){
+  html[data-komm-voll] #komm-maquette.teamapp #rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+    margin:max(var(--sp-2),env(safe-area-inset-top,0px)) var(--sp-2) 0;scroll-padding-inline:var(--sp-3);
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent)}
+  html[data-komm-voll] #komm-maquette.teamapp #rail::-webkit-scrollbar{display:none}
+  html[data-komm-voll] #komm-maquette.teamapp #rail .rb{flex:none}
+  html[data-komm-voll] #komm-maquette.teamapp #rail .sp{flex:0 0 var(--sp-3)}
+  #komm-maquette.teamapp #left:has(>.km-voll[data-telefon]){position:relative}
+  #komm-maquette.teamapp .km-voll[data-telefon]{position:absolute;z-index:3;top:0;left:var(--sp-2);height:var(--km-lh-h,64px);padding:0;display:flex;align-items:center}
+  #komm-maquette.teamapp .km-voll[data-telefon] .km-voll-knopf{min-height:36px;padding:0 var(--sp-3) 0 var(--sp-2);font-size:.86rem}
+  #komm-maquette.teamapp #left:has(>.km-voll[data-telefon])>.lh{padding-left:calc(var(--team-voll-breite,104px) + var(--sp-2))}
+  /* ⑤ fil ouvert : le rail (rubriques) n'a rien à faire au-dessus du fil — il laissait un moignon de 26 px en haut à gauche */
+  html[data-komm-voll] #komm-maquette.teamapp .app[data-view="thread"] #rail{display:none}
+  html[data-komm-voll] #komm-maquette.teamapp .app[data-view="thread"]{row-gap:0}
+  /* ⑥ la rangée Frage/Aufgabe/Empfehlung/Verweis « très grosse » : pastilles fines, la saisie reste la vedette */
+  #komm-maquette.teamapp #typeRow{gap:6px;padding-block:6px 2px}
+  #komm-maquette.teamapp #typeRow>button{min-height:32px;height:32px;padding:0 11px;font-size:.78rem;gap:5px}
+  #komm-maquette.teamapp #typeRow>button svg{width:14px;height:14px}
+}
+
+/* ---- 21 · 09.11.2026 · KOMM-12 — NON-LUS (Wilfrid : « ce surlignement des messages non lus est trop moche ») :
+   la barre de 3 px collée au bord d'une ligne ARRONDIE se tordait en croissant (les « lignes brisées »). Remplacée par
+   un fin liseré de la couleur du fil (§7) et un point lumineux dans la marge gauche, centré sur l'avatar. ---- */
+/* Partout dans Team Dispo (Chats, Benachrichtigungen, Postfach ; la ligne ouverte aussi) — sauf la file Anfragen (.rq-row, ANFR-1). */
+#komm-maquette.teamapp #left .row:is(.unread,.km-dienst,[aria-current="true"]):not(.rq-row){position:relative;border-radius:14px}
+#komm-maquette.teamapp #left .row.km-dienst:not(.rq-row){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 10%,transparent)}
+#komm-maquette.teamapp #left .row.unread:not(.rq-row){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 16%,transparent),0 6px 18px -12px color-mix(in srgb,var(--c,var(--akzent)) 45%,transparent)}
+#komm-maquette.teamapp #left .row[aria-current="true"]:not(.rq-row){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c,var(--akzent)) 34%,transparent),0 10px 24px -16px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)!important}
+#komm-maquette.teamapp #left .row.unread:not(.rq-row)::before,
+#komm-maquette.teamapp #clist .row.unread::before{content:"";position:absolute;left:3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--c,var(--akzent)) 55%,#fff),var(--c,var(--akzent)) 70%);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent),0 0 8px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent);pointer-events:none}
+/* Le fond crème des non-lus (Benachrichtigungen, Postfach) : le même voile multicolore presque transparent que la liste des chats. */
+#komm-maquette.teamapp #left .row.unread:not(.rq-row),#komm-maquette.teamapp #left .km-rubrik .row.unread:not(.rq-row){background-color:transparent;
+  background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--kp-c2)) 4%,transparent) 0%,color-mix(in srgb,var(--kp-c3) 3%,transparent) 60%,transparent)}
+
+/* ---- 22 · 09.11.2026 · KOMM-12 — la BARRE D'AUTEUR des bulles (bureau, capture 1440) : posée en ombre inset 4 px sur une
+   bulle arrondie, elle épousait l'arrondi et se tordait aux deux bouts (les « lignes brisées », cette fois dans le fil).
+   Gardée — c'est l'intérieur des bulles que Wilfrid a aimé — mais en trait DROIT, arrondi, posé à l'intérieur. ---- */
+#komm-maquette.teamapp #msgs .m:not(.me) .bub[style*="--c"]{position:relative;box-shadow:var(--kp-o1),0 12px 26px -20px color-mix(in srgb,var(--c) 55%,transparent);padding-left:calc(var(--sp-3) + 4px)}
+#komm-maquette.teamapp #msgs .m:not(.me) .bub[style*="--c"]::before{content:"";display:block;position:absolute;left:6px;right:auto;top:9px;bottom:9px;width:3px;height:auto;border:0;border-radius:3px;box-shadow:none;transform:none;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 60%,color-mix(in srgb,var(--c) 80%,var(--tm-nacht)))}

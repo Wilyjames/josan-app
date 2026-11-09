@@ -58,8 +58,12 @@ describe("KOMM-12 · plein écran au TÉLÉPHONE aussi", () => {
     const v = readFileSync("src/modules/dispoteam/komm/KommVollbild.jsx", "utf8");
     expect(v).toContain("const an = voll;");
     expect(v).not.toContain("const an = voll && bureau;");
-    // la barre « Zurück » reste un geste de bureau ; au téléphone la barre du bas sert de sortie
-    expect(v).toContain("if (!bureau) return null;");
+    // 09.11 (Wilfrid : « il n'y a pas un bouton Zurück pour sortir du Vollbild sur le tel ») : la sortie est rendue PARTOUT,
+    // marquée data-telefon au téléphone ; la cloche reste au bureau ; la CSS la place en tête de la liste au téléphone.
+    expect(v).not.toContain("if (!bureau) return null;");
+    expect(v).toMatch(/data-telefon=\{bureau \? undefined : ""\}/);
+    expect(v).toMatch(/\{bureau && an && z\.glocke > 0 &&/);
+    expect(CSS).toMatch(/\.km-voll\[data-telefon\]\{[^}]*position:absolute/);
     // ce que l'attribut masque : l'en-tête (mainbar), la bande Kommunikation, la barre latérale
     for (const sel of [".shell>.main>.mainbar", ".content>.zentrale", ".shell>.side"]) expect(CSS).toContain("html[data-komm-voll] " + sel);
   });
@@ -123,7 +127,10 @@ describe("KOMM-12 · la couleur voulue par Wilfrid", () => {
     expect(avecC).toBeGreaterThan(orSeul);
     // les lignes non lues et leurs pastilles prennent la couleur du fil, plus l'or
     expect(BLOC).toMatch(/#clist \.row\.unread\{background-image:linear-gradient\([^)]*var\(--c,/);
-    expect(BLOC).toMatch(/#clist \.row\.unread\{[^}]*box-shadow:inset 3px 0 0 var\(--c,/);
+    // 09.11 (« trop moche ») : plus de barre de 3 px qui se tord sur l'arrondi — un liseré 1 px de la couleur du fil + un point lumineux
+    expect(BLOC).not.toMatch(/#clist \.row\.unread\{[^}]*box-shadow:inset 3px 0 0/);
+    expect(BLOC).toMatch(/#clist \.row\.unread\{[^}]*box-shadow:inset 0 0 0 1px color-mix\(in srgb,var\(--c,var\(--akzent\)\) 16%/);
+    expect(BLOC).toMatch(/#clist \.row\.unread::before\{[^}]*border-radius:50%;[^}]*var\(--c,var\(--akzent\)\)/);
     expect(BLOC).toMatch(/#clist \.row \.c\{background:linear-gradient\([^;]*var\(--c,/);
     // le rail, les filtres et les sortes de message ont CHACUN leur teinte
     expect(BLOC).toMatch(/\.chips \.chip:nth-child\(2\)\{--kc:var\(--tm-name-3/);
