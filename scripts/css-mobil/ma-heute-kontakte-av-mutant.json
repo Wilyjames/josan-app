@@ -1,0 +1,62 @@
+{
+ "mutant": true,
+ "faelle": {
+  "412-hell": {
+   "da": true,
+   "texte": [
+    "FM",
+    "FN"
+   ],
+   "buchst": true,
+   "luecken": [
+    -7
+   ],
+   "fehler": [
+    "chevauchement -7px"
+   ]
+  },
+  "412-dunkel": {
+   "da": true,
+   "texte": [
+    "FM",
+    "FN"
+   ],
+   "buchst": true,
+   "luecken": [
+    -7
+   ],
+   "fehler": [
+    "chevauchement -7px"
+   ]
+  },
+  "1440-hell": {
+   "da": true,
+   "texte": [
+    "FM",
+    "FN"
+   ],
+   "buchst": true,
+   "luecken": [
+    -7
+   ],
+   "fehler": [
+    "chevauchement -7px"
+   ]
+  },
+  "1440-dunkel": {
+   "da": true,
+   "texte": [
+    "FM",
+    "FN"
+   ],
+   "buchst": true,
+   "luecken": [
+    -7
+   ],
+   "fehler": [
+    "chevauchement -7px"
+   ]
+  }
+ },
+ "rot": 4
+}

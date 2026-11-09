@@ -210,8 +210,12 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .macontent>.jd-band-ende,.maapp .macontent>[data-anker="assistent.feld"]{margin-inline:var(--sp-4)}
 .maapp:has(.mx-side) .macontent>.jd-band-ende,.maapp:has(.mx-side) .macontent>[data-anker="assistent.feld"]{margin-inline:calc(var(--sp-4) * 2)}
 /* 09.11 MA-DESIGN-2c (finitions, clair) — Tank « Meine Woche », tuile « Rest » de nuit : un montant négatif (b.neg)
-   restait en rouge de jour (#A2332F sur nachtblau, contraste 2,6). Il prend le rouge de nuit, comme button.neg b. */
+   restait en rouge de jour (rouge de jour sur nachtblau, contraste 2,6). Il prend le rouge de nuit, comme button.neg b. */
 .maapp .mx-tkwk button.mx-on b.neg{color:var(--mx-rot-nacht)}
+/* 09.11 MA-DESIGN-2c (finitions, monde réel) — Heute « Alles zur Schicht » › Kontakte : des initiales en LETTRES
+   (« FM », « FN ») se chevauchaient, la 2e lettre cachée sous l'avatar suivant. Elles s'alignent sans se recouvrir ;
+   les numéros de la palette (2, 14, 17) gardent le chevauchement de l'image. */
+.maapp .mx-avs:has(.mx-av[data-buchst]) .mx-av:not(:first-child){margin-left:calc(var(--sp-1) / 2)}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,
