@@ -81,7 +81,7 @@ import { periodeGrundKlaeren } from "../periodeGrund.js";
 // 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
-import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
+import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import FuhrparkSuche from "../suche/FuhrparkSuche.jsx"; import { rufSchluessel } from "../rufSchluessel.js";
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -207,7 +207,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
   const periode = laufendePeriodeDesFahrers(zuordnungen, f, heuteIso());
 
   return (
-    <div className={"kf-item " + st.farbe} data-anker="fp.fahrzeug">
+    <div className={"kf-item " + st.farbe} data-anker="fp.fahrzeug" data-fuhrpark-key={f.id}>
       <div className="kf-item-h">
         <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
@@ -706,7 +706,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   const [pBis, setPBis] = useState("");
   const [editId, setEditId] = useState(null);   // période en cours d'édition
   const [eVon, setEVon] = useState("");
-  const [eBis, setEBis] = useState("");   const pRufRef = useRef(null), pRuf = () => (pRufRef.current = pRufRef.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));   // Lot 11 (05.11.2026) : la clef de CET envoi de période, frappée au premier clic, gardée jusqu'au succès (idiome `ereignisSpeichern`)
+  const [eBis, setEBis] = useState("");   const pRufRef = useRef(null), pRuf = () => (pRufRef.current = pRufRef.current || rufSchluessel());   // Lot 11 (05.11.2026) : la clef de CET envoi de période, frappée au premier clic, gardée jusqu'au succès (idiome `ereignisSpeichern`)
   const ma = (mitarbeiter || []).find((m) => m.id === f.mitarbeiterId) || null;
   const eintraege = historieVon(zuordnungen, f.id);
   const offene = eintraege.find((z) => !z.bis);
@@ -1005,7 +1005,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
           <tbody>{liste.map((m) => {
             const f = (fp.fuehrerscheine || {})[m.id];
             const st = fuehrerscheinStatus(f);
-            return (<tr key={m.id} data-anker="fuhrpark-fuehrerschein-datenbank" data-id={m.id}>
+            return (<tr key={m.id} data-anker="fuhrpark-fuehrerschein-datenbank" data-id={m.id} data-fuhrpark-key={m.id}>
               <td className="b" data-l={tt("Mitarbeiter")}>{m.name}</td>
               <td className="mono fns" data-l={tt("Nr.")}>{f?.nummer || "—"}</td>
               <td className="fns" data-l={tt("Klasse")}>{f?.klasse || "—"}</td>
@@ -1397,7 +1397,7 @@ function PostfachTab({ fp, toast, drole = "", akteur = "" }) {
           {fp.fahrzeuge.map((f) => {
             const n = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length;
             return (
-              <div key={f.id} className="kf-item">
+              <div key={f.id} className="kf-item" data-fuhrpark-key={f.id}>
                 <div className="kf-item-h fp-postfach-kopf"><b className="kf-item-t"><LinienIcon name="auto" size={16} className="zeile-ic" /> {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
                   <span className="grow" />
                   <span className={"kf-chip " + (n ? "blau" : "grau")}>{n} {tt("Dokument(e)")}</span>
@@ -1489,7 +1489,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
         <div className="hint">{tt("Wer fährt welches Fahrzeug — und in WELCHEM Zeitraum? Fahrer wechseln schnell: jede Zuordnung trägt einen Gültigkeitszeitraum (von→bis), die Historie sagt, wer wann fuhr. „Fahrten je Fahrzeug“ und der Verbrauch nutzen die zum Fahrtdatum gültige Zuordnung. Die offene Periode liefert das Standard-Fahrzeug im Wochenplan (Spalte „mit Auto“) und für die Kraftstoff-Anfrage.")}</div>
         <div className="kf-liste" style={{ marginTop: 10 }}>
           {fp.fahrzeuge.map((f) => (
-            <div key={f.id}>
+            <div key={f.id} data-fuhrpark-key={f.id}>
               <ZuordnungKarte f={f} zuordnungen={fp.zuordnungen}
                 mitarbeiter={mitarbeiter} fuehrerscheine={fp.fuehrerscheine} zuordnen={fp.zuordnen}
                 zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
@@ -1616,7 +1616,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
                 {alle.map((f) => {
                   const w = tuevWartungInfo(f.tuevBis, now);
                   return (
-                    <tr key={f.id}>
+                    <tr key={f.id} data-fuhrpark-key={f.id}>
                       <td className="b" data-label={tt("Fahrzeug")}>{f.typ === "bus" ? "🚐 " : "🚗 "}{f.kennzeichen}{f.name ? " · " + f.name : ""}</td>
                       <td data-label={tt("Status")}><span className={"kf-chip " + statusInfo(f.status).farbe}>{tt(statusInfo(f.status).label)}</span></td>
                       <td data-label={tt("TÜV bis")}>{tagLbl(f.tuevBis)}</td>
@@ -2063,7 +2063,7 @@ function VersicherungTab({ fp, toast }) {
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
       <div className="table-scroll tbl-karten" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
-        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
+        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
       </tbody></table></div>
     </div>
   </section>;
@@ -2334,9 +2334,9 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     }
   })();
 
-  if (!nurLesen) return inhalt;
+  const kopf = <FuhrparkSuche fp={fp} mitarbeiter={ma} view={view} dokArtLabel={dokArtLabel} />; if (!nurLesen) return <>{kopf}{inhalt}</>;
   return (
-    <div>
+    <div>{kopf}
       <div className="hint" style={{ marginBottom: 8 }}>
         👁 {tt("Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern.")}
       </div>
