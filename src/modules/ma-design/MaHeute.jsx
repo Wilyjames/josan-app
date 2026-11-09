@@ -23,7 +23,6 @@ import { zeileBild } from "./zeileBild.js";
 import { initialen, offeneUebergaben } from "./kopfLogik.js";
 import { treffpunktTeile, treffpunktRoute } from "../../lib/treffpunkt.js";
 import { ZU_ART, zusatzDerSchicht } from "../../lib/sakra-mappe.js";
-import MaWeitereSchichten from "./MaWeitereSchichten.jsx";
 import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
   aufgabenRing, fristHeuteZahl, fgDerSchicht } from "../maHeute/logic.js";
@@ -38,6 +37,7 @@ import { anschlaegeRepository, ANSCHLAEGE_QK, LESUNGEN_QK } from "../anschlaege/
 import { aushaengeZuBestaetigen, alleAnschlaege } from "../anschlaege/logic.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
 import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
+import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";
 import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
 
 export function Ic({ n, k = "mx-i" }) {
@@ -476,15 +476,16 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     leerText="Nichts offen : Schichten bestätigt, nichts zu unterschreiben, alle Nachweise da." />;
   const zu = <ZurUnterschriftKarte zu={zurUnterschrift} onDokument={onDokument} nurLesen={nurLesen} />;
   const alles = ms ? <AllesZurSchichtKarte ms={ms} zu={zurUnterschrift} kollegen={s0 && s0.team} zusatz={q.data ? zusatzDerSchicht(q.data, ms.einsatz) : null} chatUngelesen={schichtChatUngelesen} uebergaben={offeneUebergaben(q.materialBewegungen, q.me && q.me.id, name)} onChat={q.onChat ? () => q.onChat(s0) : null} onDokument={onDokument} onNichtErhalten={onNichtErhalten} name={name} nurLesen={nurLesen} /> : null;
-  // Audit de parité (A 00:35Z) : les AUTRES Schichten du jour de la Mappe (l'ancienne Mappe les montrait toutes).
-  const weitere = q && q.mappe && q.mappe.gemessen === true && Array.isArray(q.mappe.schichten) && q.mappe.schichten.length > 1
-    ? <MaWeitereSchichten schichten={q.mappe.schichten.filter((x) => x !== ms)} /> : null;
+  // FIX-TEAM 09.11 (parité Heute a) : les autres Schichten de la Mappe Sakra, repliables (ancien SakraMappe l.251-275),
+  // dans la case `weitere` après « Alles zur Schicht ». DÉCISION A 02:00Z (doublon avec 2c) : cette carte-ci, seule.
+  const weitere = <WeitereSchichtenKarte liste={weitereSchichten(q && q.mappe, ms)} />;
   // « Ab morgen » un dimanche libre : la semaine qui commence demain (heute-frei.png : KW 46, aucun jour en surbrillance).
   const morgen = new Date(zeit); morgen.setDate(morgen.getDate() + 1);
   const naechsteWoche = !s0 && zeit.getDay() === 0;
-  const woche = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit))}
+  const wocheKarte = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit))}
     kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={!s0} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
+  const woche = wocheKarte;
   const abwBlatt = abwOffen && q && q.me && !nurLesen ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
     <div data-anker="heute.abweichung.blatt"><MaAbweichungMelden me={q.me} weeks={(q.data && q.data.weeks) || []} toast={q.toast} nurLesen={nurLesen} palette onZu={() => setAbwOffen(false)} /></div>
   </Sheet> : null;

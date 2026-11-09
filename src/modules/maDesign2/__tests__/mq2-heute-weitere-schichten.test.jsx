@@ -15,8 +15,11 @@ import MaWeitereSchichten from "../../ma-design/MaWeitereSchichten.jsx";
 
 const HEUTE = readFileSync(new URL("../../ma-design/MaHeute.jsx", import.meta.url), "utf8");
 const json = (f) => JSON.parse(readFileSync(new URL(`../../../../scripts/css-mobil/${f}`, import.meta.url), "utf8"));
-const BED = "q && q.mappe && q.mappe.gemessen === true && Array.isArray(q.mappe.schichten) && q.mappe.schichten.length > 1";
-const FILTER = "<MaWeitereSchichten schichten={q.mappe.schichten.filter((x) => x !== ms)} />";
+// DÉCISION A 09.11 02:00Z (doublon de FIX-TEAM) : la case `{weitere}` de 2c porte la carte de FIX-TEAM (WeitereSchichten.jsx).
+// Son branchement remplace BED/FILTER : weitereSchichten(mappe, ms) retire la principale et ne rend rien à une seule Schicht
+// (banc ma-design/heute-weitere-schichten ①). MaWeitereSchichten reste dans le dépôt (rendu ①), non montée.
+const BRANCHE = "const weitere = <WeitereSchichtenKarte liste={weitereSchichten(q && q.mappe, ms)} />;";
+const IMPORT = 'import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";';
 const S2 = { einsatz: { id: "e2", baustelle: "BS-040 · BÜ Lindenweg", uhrzeit: "22:00 – 06:10", treffpunkt: "Bahnhof Süd", funktion: "Sakra", zweitfunktion: "", kunde: "", anr: "A-77" },
   kopf: { gelesen: true, punkte: [{ id: "k1", regel: "r1", text: "Einweisung fehlt", schwere: "rot", objekte: ["Gleis 3"] }], stumm: [{ id: "s1", regel: "r2", text: "PSA" }] } };
 const S3 = { einsatz: { id: "e3", baustelle: "", uhrzeit: "" }, kopf: { gelesen: false } };
@@ -32,7 +35,8 @@ describe("MA-DESIGN-2c · « Weitere Schichten heute » (parité Mappe)", () => 
     expect(renderToStaticMarkup(createElement(MaWeitereSchichten, { schichten: [] }))).toBe("");
   });
   it("② MaHeute la branche", () => {
-    expect(HEUTE).toContain(BED); expect(HEUTE).toContain(FILTER);
+    expect(HEUTE).toContain(BRANCHE); expect(HEUTE).toContain(IMPORT);
+    expect((HEUTE.match(/<WeitereSchichtenKarte /g) || []).length).toBe(1); expect(HEUTE).not.toContain("<MaWeitereSchichten");   // une seule carte
     expect(HEUTE).toContain("{zu}{alles}{weitere}{woche}"); expect(HEUTE).toContain("{alles}{weitere}{woche}{leise}");
   });
   it("③ sonde : 0", () => {
@@ -40,7 +44,7 @@ describe("MA-DESIGN-2c · « Weitere Schichten heute » (parité Mappe)", () => 
     const mu = json("ma-heute-weitere-mutant.json"); expect(mu.mutant).toBe(true); expect(mu.rot).toBeGreaterThan(0);
   });
   it("④ mutants → rouge", () => {
-    expect(HEUTE.replace(BED, BED.replace(" > 1", " > 0"))).not.toContain(BED);
-    expect(HEUTE.replace(FILTER, "<MaWeitereSchichten schichten={q.mappe.schichten} />")).not.toContain(FILTER);
+    expect(HEUTE.replace(BRANCHE, BRANCHE.replace(", ms)", ", null)"))).not.toContain(BRANCHE);   // principale non retirée
+    expect(HEUTE.replace(BRANCHE, "const weitere = <WeitereSchichtenKarte liste={q.mappe.schichten} />;")).not.toContain(BRANCHE);
   });
 });

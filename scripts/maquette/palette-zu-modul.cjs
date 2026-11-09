@@ -327,6 +327,39 @@ ${smFix.join("\n")}
 /* FIX-TEAM 09.11 (A 01:32Z, relecture « premium ») : pictogrammes PLEINS partout où un avatar Team se montre — la feuille
    Neue Nachricht et l'en-tête des fils les dessinaient au trait (fin, pâle) quand la liste les a pleins. */
 .maapp [data-anker="ma-team-b1.neu-blatt"] .mx-cav svg,.maapp :is(.mx-team-fil,.mx-team-dispo)>.mx-ch-h .mx-cav svg{fill:currentColor;stroke:none}
+/* FIX-TEAM 09.11 (parité Heute a, A 01:46Z) : « Weitere Schichten in deiner Mappe » — une ligne repliable par Schicht,
+   Kopfpunkte puis faits (ancien SakraMappe), au dessin des cartes de la palette. */
+.maapp .mx-ws-s{border-top:1px solid var(--linie-weich);padding:0 var(--sp-4)}
+.maapp .mx-ws-s>summary .mx-tx{flex:1;min-width:0}
+.maapp .mx-ws-s>summary{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--mx-ziel);padding:var(--sp-2) 0;cursor:pointer;list-style:none}
+.maapp .mx-ws-s>summary::-webkit-details-marker{display:none}
+.maapp .mx-ws-s>summary::after{content:"›";color:var(--tx-muted);font-size:var(--mx-fs-xl);transition:transform .15s}
+.maapp .mx-ws-s[open]>summary::after{transform:rotate(90deg)}
+.maapp .mx-ws-s>summary .mx-tx b{display:block;font-weight:var(--fw-text);color:var(--tinte)}
+.maapp .mx-ws-s>summary .mx-tx small{display:block;font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .mx-ws-punkte{margin:0 0 var(--sp-2);padding-left:var(--sp-4);font-size:var(--mx-fs-md)}
+.maapp .mx-ws-punkte .mx-ws-rot{color:var(--st-gefahr);font-weight:var(--fw-text)}
+.maapp .mx-ws-leer{margin:0 0 var(--sp-2);font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .mx-ws-fakten{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-1) var(--sp-3);margin:0 0 var(--sp-3);font-size:var(--mx-fs-sm)}
+.maapp .mx-ws-fakten dt{color:var(--tx-muted)}
+.maapp .mx-ws-fakten dd{margin:0;color:var(--tinte)}
+.maapp .mx-ws-s .mx-cnt.u{color:var(--st-gefahr);font-weight:var(--fw-text)}
+/* FIX-TEAM 09.11 (parité Heute b, A 01:46Z) : « Deine Lage » — trois horizons en tuiles, les dimensions en pastilles qui s'ouvrent. */
+.maapp .mx-lage-hz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);padding:0 var(--sp-4) var(--sp-3)}
+.maapp .mx-lage-h{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2) var(--sp-3);border-radius:var(--sp-3);background:var(--linie-weich);min-width:0}
+.maapp .mx-lage-h.mx-lage-auf{background:color-mix(in srgb,var(--st-warn) 14%,var(--flaeche));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--st-warn) 35%,transparent)}
+.maapp .mx-lage-h>small{font-size:var(--mx-fs-xs);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.04em;font-weight:var(--fw-text)}
+.maapp .mx-lage-h>b{font-size:var(--mx-fs-xl);color:var(--tinte);font-weight:var(--mx-fw-stark)}
+.maapp .mx-lage-h>b>span{font-size:var(--mx-fs-sm);font-weight:500;color:var(--tx-muted)}
+.maapp .mx-lage-h>b.mx-lage-ruhig{font-size:var(--mx-fs-md);color:var(--st-ok)}
+.maapp .mx-lage-h>em,.maapp .mx-lage-leer{font-size:var(--mx-fs-sm);color:var(--tx-muted)}
+.maapp .mx-lage-leer{margin:0;padding:0 var(--sp-4) var(--sp-3)}
+.maapp .mx-lage-z{font-size:var(--mx-fs-xs);color:var(--tinte)}
+.maapp .mx-lage-dims{display:flex;flex-wrap:wrap;gap:var(--sp-2);padding:0 var(--sp-4) var(--sp-4)}
+.maapp .mx-lage-d{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--mx-ziel);padding:0 var(--sp-3);border-radius:999px;background:var(--flaeche);box-shadow:inset 0 0 0 1px var(--linie);font-size:var(--mx-fs-sm);color:var(--tinte)}
+.maapp .mx-lage-d>b{font-weight:var(--mx-fw-stark)}
+.maapp .mx-lage-d.mx-lage-stumm{color:var(--tx-muted);background:none}
+.maapp .mx-lage-d.mx-lage-stumm>em{font-size:var(--mx-fs-xs)}
 /* FIX-TEAM 09.11 (audit G2) : la recherche de l'ancien chat, en champ de la palette au-dessus des fils. */
 .maapp .mx-team-suche{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) var(--sp-4);padding:0 var(--sp-3);height:var(--mx-ziel);border-radius:var(--sp-3);background:var(--linie-weich);color:var(--tx-muted)}
 .maapp .mx-team-suche:focus-within{box-shadow:inset 0 0 0 2px var(--akzent)}

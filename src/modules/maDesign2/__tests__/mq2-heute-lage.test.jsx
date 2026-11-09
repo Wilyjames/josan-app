@@ -12,6 +12,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import MaHeuteTor from "../../ma-design/MaHeuteTor.jsx";
 import MaLage from "../../ma-design/MaLage.jsx";
+import DeineLageKarte from "../../ma-design/DeineLage.jsx";
 import { LAGE_STAND } from "../../../lib/smart/lageMitarbeiter.js";
 
 const HEUTE = readFileSync(new URL("../../ma-design/MaHeute.jsx", import.meta.url), "utf8");
@@ -28,7 +29,9 @@ describe("MA-DESIGN-2c · « Deine Lage » revient dans Heute", () => {
   it("① la porte la passe, MaHeute la place", () => {
     const el = MaHeuteTor({ lageEl: LAGE_EL(LAGE), sakraEl: null, alt: false });
     const k = el.props.children.props.lageKarte;
-    expect(k && k.type).toBe(MaLage); expect(k.props.lage).toBe(LAGE); expect(k.props.dimensionen).toBe(DIM);
+    // DÉCISION A 09.11 02:00Z (doublon de FIX-TEAM) : la case `lageKarte` de 2c reçoit la carte de FIX-TEAM (DeineLage.jsx) ;
+    // MaLage reste dans le dépôt (rendu ② ci-dessous), non montée. Même exigence : type exact, mêmes props.
+    expect(k && k.type).toBe(DeineLageKarte); expect(k.props.lage).toBe(LAGE); expect(k.props.dimensionen).toBe(DIM);
     expect(MaHeuteTor({ lageEl: LAGE_EL(null), sakraEl: null, alt: false }).props.children.props.lageKarte).toBe(null);
     expect(HEUTE).toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}"); expect(HEUTE).toContain("{leise}{josan}{lageKarte}</>)}");
   });
