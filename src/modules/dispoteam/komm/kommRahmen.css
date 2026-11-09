@@ -200,7 +200,7 @@
    puces, ligne « Archiviert ») se masque d'un bouton toujours visible (ligne « Chats » et en-tête du fil) : masqué par défaut,
    mémorisé par appareil (KommTeam.jsx, data-kopf). Le bloc rendu glisse en place (court ; rien si prefers-reduced-motion). */
 #komm-maquette.teamapp .km-kopf{display:contents}
-#komm-maquette.teamapp .app[data-kopf="zu"] #rail,
+@media (max-width:1023px){#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}}   /* 09.11 · A (a), capture de Wilfrid : au bureau (≥ 1024) le rail reste */
 #komm-maquette.teamapp .app[data-kopf="zu"] .km-kopf,
 #komm-maquette.teamapp .app[data-kopf="zu"] #clist>.arch{display:none}
 #komm-maquette.teamapp .km-kopfknopf{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);width:auto;min-width:var(--tap);height:var(--tap);padding:0 var(--sp-2);border-radius:var(--tap);box-sizing:border-box}
@@ -479,3 +479,5 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
 /* 09.11 · KOMM-11 : une rubrique sans compteur (« Anfragen ») reste une cible ≥ 44 px dans le rail (team-taps « recette », 390). */
 #komm-maquette.teamapp #rail .rb{min-width:var(--tap);justify-content:center}
 #komm-maquette.teamapp .km-audio button{min-width:var(--tap);min-height:var(--tap)}
+/* 09.11 · Vollbild ③ + A (a) : au bureau le rail (et sa cloche) reste — la pastille de la barre Vollbild ferait un second compteur. */
+@media (min-width:1024px){#komm-maquette.teamapp .km-voll-pille{display:none}}
