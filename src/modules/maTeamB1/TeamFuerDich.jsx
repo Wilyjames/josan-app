@@ -100,10 +100,12 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
         {/* FIX-TEAM 09.11 (Wilfrid : la pilule Mitteilungen disparaît, Team la remplace) : les avis du MA (cloche) vivent ici, rien de perdu */}
         {hinweise.length > 0 && (<section data-gruppe="hinweise" data-anker="ma-team-b1.hinweise">
           <div className="mx-sec-h"><h3>{"Hinweise"}</h3><small>{hinweise.length}</small></div>
-          {hinweise.map((m) => (
-            <div key={m.id} className={m.ungelesen ? "mx-trow mx-team-unread" : "mx-trow"} data-anker="ma-team-b1.mitteilung">
-              <span className="mx-cav mx-team-c-info"><I d={P.glocke} /></span>
-              <span className="mx-tx"><span className="mx-l1"><b>{m.titel}</b><small className={m.ungelesen ? "mx-team-neu" : undefined}>{m.zeit}</small></span><span className="mx-l2"><span>{m.vorschau}</span></span></span>
+          {hinweise.map((r) => (
+            <div key={r.id} className={r.ungelesen ? "mx-trow mx-team-unread" : "mx-trow"} data-anker="ma-team-b1.mitteilung" data-stelle={r.stelle || undefined}>
+              {/* FIX-TEAM 09.11 (point 7) : la couleur et le pictogramme de la Stelle (table partagée) ; sinon la cloche bleue */}
+              {r.stelle ? <span className="mx-cav" data-ikone={r.motiv} style={{ "--c": r.farbe }}><I d={r.ikone} /></span>
+                : <span className="mx-cav mx-team-c-info"><I d={P.glocke} /></span>}
+              <span className="mx-tx"><span className="mx-l1"><b>{r.titel}</b><small className={r.ungelesen ? "mx-team-neu" : undefined}>{r.zeit}</small></span><span className="mx-l2"><span>{r.vorschau}</span></span></span>
             </div>))}
         </section>)}
       </div>

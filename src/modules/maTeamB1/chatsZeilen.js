@@ -150,7 +150,26 @@ export function chatsZahlen(zeilen) {
 }
 
 /** B1-r6 (M27) : le segment « Mitteilungen » — les cloches du MA (même source que la pastille : useNotifications) en lignes de la palette. */
+// FIX-TEAM 09.11 · ORDRE DE WILFRID (A 00:31Z, point 7 « plus de couleur ») : un Hinweis prend la couleur et le pictogramme
+// de la Stelle dont il parle (même table que les Abteilungen) ; le titre décide d'abord, le texte ensuite ; rien de reconnu → la cloche.
+const HINWEIS_STELLE = [
+  [/schwarzes brett|aushang/i, "brett"], [/leistungsnachweis|\bLN\b/i, "ln"], [/lohn/i, "lohn"], [/tank|kraftstoff/i, "kraftstoff"],
+  [/material/i, "material"], [/fahrzeug|fuhrpark|kfz/i, "fuhrpark"], [/unterkunft|hotel/i, "unterkunft"], [/fahrgemeinschaft/i, "fahrgemeinschaft"],
+  [/unterweisung|sicherheit|qualit/i, "qualitaet"], [/schicht|einsatz|wochenplan|disposition/i, "disposition"], [/urlaub|krank|antrag|verwaltung/i, "verwaltung"],
+];
+export function hinweisStelle(n) {
+  for (const feld of [n && n.titel, n && n.text]) {
+    const t = String(feld || "");
+    const treffer = t && HINWEIS_STELLE.find(([re]) => re.test(t));
+    if (treffer) return treffer[1];
+  }
+  return null;
+}
+
 export function mitteilungsZeilen(list = [], jetzt = new Date()) {
-  return (list || []).filter(Boolean).map((n, i) => ({ id: "mi-" + (n.id != null ? n.id : i), titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
-    zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am }));
+  return (list || []).filter(Boolean).map((n, i) => {
+    const stelle = hinweisStelle(n);
+    return { id: "mi-" + (n.id != null ? n.id : i), titel: String(n.titel || "Mitteilung"), vorschau: String(n.text || ""),
+      zeit: zeitWort(n.erstellt_am || n.ts || null, jetzt), ungelesen: !n.gelesen_am, ...(stelle ? { stelle, ...ikonFelder(stelle, "") } : {}) };
+  });
 }
