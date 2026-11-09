@@ -1748,6 +1748,23 @@ html[data-ma-team-voll] .maapp:has(.mx-team-dk){background:var(--mx-mix-team-vol
 .maapp .mx-bm.me .mx-team-mehr{color:color-mix(in srgb,var(--mx-auf-nacht) 86%,transparent)}
 [data-theme="dark"] .maapp .mx-team-link{color:var(--mx-gold)}
 [data-theme="dark"] .maapp .mx-bm.me .mx-team-link,[data-theme="dark"] .maapp .mx-bm.me .mx-team-mehr{color:var(--mx-gold-tief)}
+/* ---------- ⑧ « NEU IN TEAM » (Heute) — tâche (a) de A : le même rendu que dans un fil de Team, un
+   aperçu COURT, et plusieurs messages du même expéditeur sur UNE ligne.
+   Avant : le texte brut tombait en pavé dans la carte — un plan de semaine de la Dispo y prenait dix
+   lignes et poussait tout le reste de Heute vers le bas. Maintenant : première ligne en titre sur une
+   seule ligne (ellipse), deux lignes de corps au plus (line-clamp), puis « Im Team lesen › ». Le
+   groupage est dans neuInTeamVorschau.js ; ici, seulement le dessin. Bureau et téléphone : la carte a
+   la même forme, le téléphone donne juste un peu plus d'air sous le doigt. ---------- */
+.maapp [data-anker="heute.neu-in-team"] .mx-msg p{margin:0;line-height:1.45}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-titel{display:block;color:var(--tinte);font-weight:var(--mx-fw-stark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-rest{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;color:var(--tx-muted)}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-zahl{display:inline-block;margin-top:calc(var(--sp-1)/2);padding:0 var(--sp-2);border-radius:999px;background:color-mix(in srgb,var(--mx-gold) 16%,var(--flaeche));color:var(--mx-gold-tief);font-size:var(--mx-fs-xs);font-weight:var(--mx-fw-stark);letter-spacing:.02em}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-lesen{position:relative;display:inline-flex;align-items:center;margin-top:calc(var(--sp-1)/2);padding:0;border:0;background:transparent;color:var(--mx-gold-tief);font-size:var(--mx-fs-sm);font-weight:var(--mx-fw-stark);letter-spacing:.01em;cursor:pointer}
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-lesen:hover{text-decoration:underline}
+/* la cible du pouce fait --mx-ziel sans gonfler la ligne : une zone transparente hors du flux (même geste que .mx-zu-i) */
+.maapp [data-anker="heute.neu-in-team"] .mx-neu-lesen::after{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;min-width:var(--mx-ziel);height:var(--mx-ziel)}
+.maapp [data-anker="heute.neu-in-team"] .mx-msg .mx-team-link{font-weight:var(--mx-fw-stark)}
+@media (max-width:63.9375em){.maapp [data-anker="heute.neu-in-team"]>.mx-msgs>.mx-msg{padding-block:var(--sp-3)}}
 `;
 
 // Le papier du Leistungsnachweis et l'aperçu PDF (valeurs fixes, comme tout document imprimé).

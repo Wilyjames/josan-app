@@ -39,6 +39,8 @@ import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
 import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
 import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";
 import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
+import NachrichtText from "../maTeamB1/NachrichtText.jsx";   // MA-13 (a) : le MÊME rendu que dans les fils de Team
+import { buendeln, vorschau } from "./neuInTeamVorschau.js";
 
 export function Ic({ n, k = "mx-i" }) {
   return <svg className={k} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -397,17 +399,31 @@ export function WocheKarte({ tage = [], kw = "", frei = false, onTag = null, onP
 // Neu in Team (dk-heute.png) : l'heure aujourd'hui, « gestern » la veille, sinon la date courte (jour de Berlin) ;
 // la Baustelle par son code seul (« MA-14 · BS-014 ») ; l'avatar dit la personne (« 2 », « 14 ») ou « D » (Disposition),
 // en nachtblau pour l'Abteilung, en indigo (--mx-avatar-neu, A 10:45Z) pour la Dispo et les fils de Schicht.
-export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, jetzt = null }) {
+export function NeuInTeamKarte({ eintraege = [], ungelesen = 0, onTeam = null, onFaden = null, jetzt = null }) {
   const j = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
+  // MA-13, tâche (a) de A : plusieurs messages du même expéditeur font UNE ligne, et le texte est lu
+  // comme dans un fil de Team (gras, italique, liens courts) au lieu d'arriver en pavé brut.
+  const gruppen = buendeln(eintraege);
+  const lesen = onFaden || onTeam;
   return (
     <section className="mx-card" data-anker="heute.neu-in-team">
       <div className="mx-sec-h"><h3>{tt("Neu in Team")}</h3><small>{ungelesen > 0 ? `${ungelesen} ${tt("ungelesen")}` : tt("alles gelesen")}</small>
         {onTeam ? <button type="button" className="mx-r" data-anker="heute.neu-in-team.oeffnen" onClick={onTeam}>{tt("Team öffnen")}</button> : null}</div>
-      {eintraege.length ? <div className="mx-msgs">{eintraege.map((m) => (
-        <div key={m.id} className="mx-msg" data-anker="heute.neu-in-team.msg" data-art={m.art}>
-          <span className={m.art === "abteilung" ? "mx-av sm" : "mx-av sm mx-av-f"} style={m.art === "abteilung" ? undefined : { background: "var(--mx-avatar-neu)" }} aria-hidden="true">{neuAvatar(m)}</span>
-          <span className="mx-tx"><b>{tt(m.wer)}{m.wo ? ` · ${m.art === "baustelle" ? bsKurz(m.wo) : m.wo}` : ""}</b><span>{neuZeit(m.ts, j)}</span><p>{m.text}</p></span>
-        </div>))}</div> : <p className="mx-lead">{tt("Noch keine Nachrichten.")}</p>}
+      {gruppen.length ? <div className="mx-msgs">{gruppen.map((g) => {
+        const v = vorschau(g.text);
+        return (
+        <div key={g.id} className="mx-msg" data-anker="heute.neu-in-team.msg" data-art={g.art} data-anzahl={g.anzahl > 1 ? g.anzahl : undefined}>
+          <span className={g.art === "abteilung" ? "mx-av sm" : "mx-av sm mx-av-f"} style={g.art === "abteilung" ? undefined : { background: "var(--mx-avatar-neu)" }} aria-hidden="true">{neuAvatar(g)}</span>
+          <span className="mx-tx"><b>{tt(g.wer)}{g.wo ? ` · ${g.art === "baustelle" ? bsKurz(g.wo) : g.wo}` : ""}</b><span>{neuZeit(g.ts, j)}</span>
+            <p data-anker="heute.neu-in-team.vorschau">
+              <b className="mx-neu-titel"><NachrichtText text={v.titel} tt={tt} pli={false} /></b>
+              {v.rest ? <span className="mx-neu-rest"><NachrichtText text={v.rest} tt={tt} pli={false} /></span> : null}
+            </p>
+            {g.anzahl > 1 ? <small className="mx-neu-zahl" data-anker="heute.neu-in-team.gruppe">{`${g.anzahl} ${tt("Nachrichten")}`}</small> : null}
+            {lesen ? <button type="button" className="mx-neu-lesen" data-anker="heute.neu-in-team.lesen"
+              onClick={() => lesen(g.eintraege[0])}>{tt("Im Team lesen")}{" \u203a"}</button> : null}
+          </span>
+        </div>); })}</div> : <p className="mx-lead">{tt("Noch keine Nachrichten.")}</p>}
     </section>);
 }
 
