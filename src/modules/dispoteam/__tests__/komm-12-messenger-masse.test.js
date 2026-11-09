@@ -103,4 +103,12 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(K).toContain('aria-controls="rail km-kopf"');
     expect(L).not.toMatch(/!important/);
   });
+  it("⑨ les écrans de détail : fil du Postfach et panneau d'info sur le voile, envoi et actions en vert", () => {
+    const E = D.slice(D.indexOf("/* §43 · KOMM-12 ⑪"));
+    expect(E).toContain(P + " .km-postfach-voll .sendbtn{width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:var(--km-prim);");
+    expect(E).toContain(P + " .km-postfach-voll .chat-ta{min-height:44px;border:0;border-radius:22px;background:var(--wa-feld)");
+    expect(E).toContain(P + " #right .rb2{background:var(--km-flach)}");
+    expect(E).toContain(P + " #right .hero .acts button{border-radius:12px;box-shadow:inset 0 0 0 1px var(--km-linie);background:transparent;color:var(--km-prim);");
+    expect(E).not.toMatch(/!important/);
+  });
 });
