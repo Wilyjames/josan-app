@@ -316,7 +316,7 @@ describe("E6 ① · paliers, retrait, source illisible, interrupteur", () => {
   });
   it("le script trocken tourne en lecture seule et compte ce qui serait écrit", async () => {
     const sql = fs.readFileSync(path.join(process.cwd(), "docs/BUSINESS-AUDIT-20261104-E6/1-ma-fristen-glocken-trocken.sql"), "utf8")
-      .replace(/,\s*'cron', \(select[^\n]*\n/, "\n");
+      .replace(/,\s*'cron', \(select[^\n]*\n/, "\n").replace(/public\.(dok_ablauf_ma_soll|uw_faellig_soll)\(\)/g, `public.$1('${TAG}'::date)`);   // 09.11 AUDIT-BUSINESS : le Stichtag du banc (TAG), pas l'horloge — le 09.11 le soll du jour comptait 7 (d13 échoit ce jour-là)
     await db.exec("begin transaction read only");
     let r;
     try { r = (await db.exec(sql)).at(-1).rows[0].jsonb_build_object; } finally { await db.exec("rollback"); }
