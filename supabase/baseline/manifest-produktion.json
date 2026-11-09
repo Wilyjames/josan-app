@@ -711,6 +711,7 @@
   "20261109100100",
   "20261109110000",
   "20261109110100",
+  "20261109110200",
   "20261109110300",
   "20261109110400",
   "20261109110500"
@@ -2417,6 +2418,7 @@
    "app_state_ma_zelle_eigen(p_tag text, p_bi integer, p_d integer, p_pi integer, p_id text, p_name text)": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_material_code_garde()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_matrix_urteil(p_key text)": "f definer=true config=search_path=public, pg_temp exec=authenticated,service_role public=false",
+   "app_state_nachtrag_archiv()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_nachtrag_entscheiden()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
    "app_state_ohne_mein(p_e jsonb, p_eigen jsonb, p_ids text[], p_name text)": "f definer=false config=search_path=public, pg_temp exec=authenticated,service_role public=false",
    "app_state_override_uebernehmen()": "f definer=true config=search_path=public, pg_temp exec=service_role public=false",
@@ -4767,6 +4769,7 @@
    "app_state_ma_zelle_eigen(p_tag text, p_bi integer, p_d integer, p_pi integer, p_id text, p_name text)": "9e92f9ddacfceaa52956256cbcb866a3",
    "app_state_material_code_garde()": "1fa6d64602d8dffcd77f788383bbb663",
    "app_state_matrix_urteil(p_key text)": "1f248925cee943e13e96047fe6d1349a",
+   "app_state_nachtrag_archiv()": "262d0db6c69fe979281ccfafc22cac40",
    "app_state_nachtrag_entscheiden()": "4e1cc36734696d95ae81889bd57d7baa",
    "app_state_ohne_mein(p_e jsonb, p_eigen jsonb, p_ids text[], p_name text)": "c081e526f8545da6b521076adb9f8bea",
    "app_state_override_uebernehmen()": "b14972934180f9ec7d830662a87db946",
@@ -12070,6 +12073,7 @@
    "app_state.trg_18_app_state_nachtrag_entscheiden": "CREATE TRIGGER trg_18_app_state_nachtrag_entscheiden BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:nachtraege'::text, 'demo:state:nachtraege'::text]))) EXECUTE FUNCTION app_state_nachtrag_entscheiden()",
    "app_state.trg_18_gf03_koordination_zuweisen": "CREATE TRIGGER trg_18_gf03_koordination_zuweisen BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:koordination'::text, 'demo:state:koordination'::text]))) EXECUTE FUNCTION app_state_gf03_zuweisen()",
    "app_state.trg_18_pj02_nachtrag_schreiben": "CREATE TRIGGER trg_18_pj02_nachtrag_schreiben BEFORE INSERT OR UPDATE ON public.app_state FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:nachtraege'::text, 'demo:state:nachtraege'::text]))) EXECUTE FUNCTION app_state_pj02_nachtrag_schreiben()",
+   "app_state.trg_18b_app_state_nachtrag_archiv": "CREATE TRIGGER trg_18b_app_state_nachtrag_archiv BEFORE UPDATE ON public.app_state FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:nachtraege'::text, 'demo:state:nachtraege'::text]))) EXECUTE FUNCTION app_state_nachtrag_archiv()",
    "app_state.trg_19_app_state_dokumente_notbremse": "CREATE TRIGGER trg_19_app_state_dokumente_notbremse BEFORE DELETE OR UPDATE OF value ON public.app_state FOR EACH ROW WHEN ((old.key = ANY (ARRAY['state:dokumente'::text, 'demo:state:dokumente'::text]))) EXECUTE FUNCTION app_state_dokumente_notbremse()",
    "app_state.trg_19_app_state_listen_wache": "CREATE TRIGGER trg_19_app_state_listen_wache BEFORE DELETE OR UPDATE ON public.app_state FOR EACH ROW WHEN (((old.key ~~ 'state:%'::text) OR (old.key ~~ 'demo:state:%'::text))) EXECUTE FUNCTION app_state_listen_wache()",
    "app_state.trg_20_lohnklaerung_nur_die_antwort": "CREATE TRIGGER trg_20_lohnklaerung_nur_die_antwort BEFORE UPDATE ON public.app_state FOR EACH ROW WHEN ((( CASE WHEN (old.key ~~ 'demo:%'::text) THEN SUBSTRING(old.key FROM 6) ELSE old.key END = 'state:lohnklaerung'::text) OR ( CASE WHEN (new.key ~~ 'demo:%'::text) THEN SUBSTRING(new.key FROM 6) ELSE new.key END = 'state:lohnklaerung'::text))) EXECUTE FUNCTION lohnklaerung_nur_die_antwort()",
@@ -12158,6 +12162,7 @@
    "dokumente_versionen.dokumente_versionen_zeit_kappen": "CREATE TRIGGER dokumente_versionen_zeit_kappen BEFORE INSERT OR UPDATE OF erstellt_am, geaendert_am ON public.dokumente_versionen FOR EACH ROW EXECUTE FUNCTION dokumente_versionen_zeit_kappen()",
    "dokumente_wache_probe.probe_app_state_schreibrechte_garde_trg": "CREATE TRIGGER probe_app_state_schreibrechte_garde_trg BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((new.key = ANY (ARRAY['app:stammdaten'::text, 'demo:app:stammdaten'::text]))) EXECUTE FUNCTION app_state_schreibrechte_garde()",
    "dokumente_wache_probe.probe_trg_00_dispomsgs_garde": "CREATE TRIGGER probe_trg_00_dispomsgs_garde BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN (((new.key = 'state:dispomsgs'::text) OR (old.key = 'state:dispomsgs'::text))) EXECUTE FUNCTION dispo_dispomsgs_garde()",
+   "dokumente_wache_probe.probe_trg_05_journal_nur_anhaengen": "CREATE TRIGGER probe_trg_05_journal_nur_anhaengen BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW EXECUTE FUNCTION app_state_journal_nur_anhaengen()",
    "dokumente_wache_probe.probe_trg_10_dokumentregel_wache": "CREATE TRIGGER probe_trg_10_dokumentregel_wache BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((new.key = 'app:stammdaten'::text)) EXECUTE FUNCTION app_state_dokumentregel_wache()",
    "dokumente_wache_probe.probe_trg_10_tankbeleg_freigabe": "CREATE TRIGGER probe_trg_10_tankbeleg_freigabe BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((new.key = 'state:tankbelegzuordnung'::text)) EXECUTE FUNCTION tankbeleg_freigabe_ziele_pruefen()",
    "dokumente_wache_probe.probe_trg_11_tankbeleg_doppel": "CREATE TRIGGER probe_trg_11_tankbeleg_doppel BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((new.key = 'state:fuelreq'::text)) EXECUTE FUNCTION tankbeleg_doppel_pruefen()",
@@ -12186,6 +12191,7 @@
    "dokumente_wache_probe.probe_trg_18_app_state_nachtrag_entscheiden": "CREATE TRIGGER probe_trg_18_app_state_nachtrag_entscheiden BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:nachtraege'::text, 'demo:state:nachtraege'::text]))) EXECUTE FUNCTION app_state_nachtrag_entscheiden()",
    "dokumente_wache_probe.probe_trg_18_gf03_koordination_zuweisen": "CREATE TRIGGER probe_trg_18_gf03_koordination_zuweisen BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:koordination'::text, 'demo:state:koordination'::text]))) EXECUTE FUNCTION app_state_gf03_zuweisen()",
    "dokumente_wache_probe.probe_trg_18_pj02_nachtrag_schreiben": "CREATE TRIGGER probe_trg_18_pj02_nachtrag_schreiben BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:nachtraege'::text, 'demo:state:nachtraege'::text]))) EXECUTE FUNCTION app_state_pj02_nachtrag_schreiben()",
+   "dokumente_wache_probe.probe_trg_18b_app_state_nachtrag_archiv": "CREATE TRIGGER probe_trg_18b_app_state_nachtrag_archiv BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((new.key = ANY (ARRAY['state:nachtraege'::text, 'demo:state:nachtraege'::text]))) EXECUTE FUNCTION app_state_nachtrag_archiv()",
    "dokumente_wache_probe.probe_trg_19_app_state_dokumente_notbremse": "CREATE TRIGGER probe_trg_19_app_state_dokumente_notbremse BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((old.key = ANY (ARRAY['state:dokumente'::text, 'demo:state:dokumente'::text]))) EXECUTE FUNCTION app_state_dokumente_notbremse()",
    "dokumente_wache_probe.probe_trg_19_app_state_listen_wache": "CREATE TRIGGER probe_trg_19_app_state_listen_wache BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN (((old.key ~~ 'state:%'::text) OR (old.key ~~ 'demo:state:%'::text))) EXECUTE FUNCTION app_state_listen_wache()",
    "dokumente_wache_probe.probe_trg_20_lohnklaerung_nur_die_antwort": "CREATE TRIGGER probe_trg_20_lohnklaerung_nur_die_antwort BEFORE UPDATE ON public.dokumente_wache_probe FOR EACH ROW WHEN ((( CASE WHEN (old.key ~~ 'demo:%'::text) THEN SUBSTRING(old.key FROM 6) ELSE old.key END = 'state:lohnklaerung'::text) OR ( CASE WHEN (new.key ~~ 'demo:%'::text) THEN SUBSTRING(new.key FROM 6) ELSE new.key END = 'state:lohnklaerung'::text))) EXECUTE FUNCTION lohnklaerung_nur_die_antwort()",
@@ -12533,5 +12539,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-09T11:02:28.491Z"
+ "gelesen_am": "2026-11-09T12:57:13.873Z"
 }
