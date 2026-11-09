@@ -119,14 +119,6 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp:has(.mx-side) .mx-q-plan .mx-sd-links.mx-q-links button svg{width:calc(var(--sp-3) + var(--sp-1) / 2);height:calc(var(--sp-3) + var(--sp-1) / 2)}
 /* « Route » est un lien (a.mx-mini) : l'encre du bouton, jamais le bleu du navigateur (dk-plan.png). */
 .maapp a.mx-mini{color:var(--tinte);text-decoration:none}
-/* 2c (A 18:21Z, porte bureau de Stunden 5,15 % brut) : Stunden au bureau comme dk-stunden.png — les deux colonnes ensemble
-   (la porte recale par bandes de toute la largeur : corriger l'une seule désaligne l'autre) :
-   · « 31:55 » : 31 px image de haut sur l'image, 22 dans l'app → 1,4 × 5xl (≈ 42) ;
-   · tuiles du haut : le libellé (réduit pour 390) et la ligne de détail reprennent la taille de l'image, trois lignes. */
-.maapp:has(.mx-side) .mx-q-stunden .mx-hero.mx-sh2 h2{font-size:calc(var(--mx-fs-5xl) * 1.4)}
-.maapp:has(.mx-side) .mx-q-stunden .mx-kpi.mx-kpi.mx-kpi small{font-size:var(--mx-fs-xs)}
-.maapp:has(.mx-side) .mx-q-stunden .mx-kpi.mx-kpi{padding:calc(var(--sp-3) + var(--sp-1) / 2) calc(var(--sp-3) + var(--sp-1) / 2) calc(var(--sp-3) + var(--sp-1) / 4);gap:calc(var(--sp-1) / 2)}
-.maapp:has(.mx-side) .mx-q-stunden .mx-kpi span{font-size:var(--mx-fs-sm);line-height:1.35}
 /* 2c (recette APRÈS-A) : le nom d'un bouton-icône aussi en TEXTE, masqué à l'œil (flèches de semaine du Plan) — la
    recette et les lecteurs le trouvent ; le dessin ne bouge pas. */
 .maapp .mx-q-sr{position:absolute;inline-size:0;block-size:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
