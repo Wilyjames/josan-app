@@ -6,9 +6,9 @@
 //  EIN Vermerk « zugestellt » für alles Neue (die Haken der anderen).
 // ============================================================
 import { useSyncExternalStore } from "react";
-import { dispoGruppeRepository, gruppeZuzustellen } from "./gruppe.js";
+import { dispoGruppeRepository, gruppeZuzustellen, gruppeProfil } from "./gruppe.js";
 
-const LEER = Object.freeze({ nachrichten: Object.freeze([]), mitglieder: Object.freeze([]), stumm: false, bereit: false });
+const LEER = Object.freeze({ nachrichten: Object.freeze([]), mitglieder: Object.freeze([]), stumm: false, bereit: false, profil: Object.freeze(gruppeProfil(null)) });   /* KOMM-12 : un nom même avant la première lecture */
 let stand = LEER;
 const hoerer = new Set();
 let melder = null;     // der Kanal setzt ihn : « gruppe » an alle

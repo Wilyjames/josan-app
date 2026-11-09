@@ -12,6 +12,8 @@ export function Ro({ n }) {
 }
 /** `pav` / `cav` de la maquette. */
 export function Av({ z, cls = "" }) {
+  /* KOMM-12 (ordre de Wilfrid : photo de profil de groupe) : la photo remplace le pictogramme ; sans photo, rien ne change. */
+  if (z.art === "grp" && z.bild) return <span className={"av grp km-av-foto " + cls} style={{ "--ab": z.farbe, backgroundImage: "url(" + z.bild + ")" }} role="img" aria-label={tt(z.titel || "Gruppe")} />;
   if (z.art === "grp") return <span className={"av grp " + cls} style={{ "--ab": z.farbe }}><Ic n={z.ikone} /></span>;
   return <span className={"av " + cls} style={{ "--ab": z.farbe }}>{z.ini}</span>;
 }

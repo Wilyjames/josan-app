@@ -555,6 +555,9 @@ body:has(#komm-maquette.teamapp) .toasts>.toast[data-typ="plan"]{display:none}
        mets bcp de dégradé » ; puis « le dégradé doit être plus ou moins transparent ».
    Donc : les dégradés sont des VOILES — ils partent d'une teinte diluée et s'éteignent dans le
    transparent, posés SUR la surface de la carte, jamais en aplat opaque.
+   Puis (KOMM-12, 2e jour) : « la couleur or semble encore trop prononcée… elle doit être à 97 % transparente »
+   et « multicolore mais tendre vers le blanc… même celle du desktop » : TOUT lavis d'or ≤ 3 %, tout autre
+   lavis de surface ≤ 5 % ; seule la ligne ouverte garde un peu plus (14 %) pour qu'on voie ce qui est choisi.
    Puis : « ça doit être à 97 % transparent ou 92 % » — les SURFACES de l'écran (colonne, fil, rail,
    en-têtes, bande de saisie) ne portent plus que 3 à 8 % de couleur. Les états CHOISIS (ligne ouverte,
    filtre, sorte de message, envoi) gardent leur force : c'est là que se lit ce qui est sélectionné.
@@ -625,7 +628,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
    par KOMM-11) ; au repos une pilule lavée de cette couleur, ouverte un dégradé plein. ---- */
 #komm-maquette.teamapp #rail{background-color:var(--flaeche);background-image:linear-gradient(100deg,color-mix(in srgb,var(--akzent) 3%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 28%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 56%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 80%,color-mix(in srgb,var(--akzent) 3%,transparent) 100%);border:1px solid var(--kp-hair);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),var(--kp-o1),0 10px 26px -22px color-mix(in srgb,var(--tm-nacht) 8%,transparent)}
 #komm-maquette.teamapp #rail .rb{border-radius:999px;font-weight:600;letter-spacing:.004em;color:color-mix(in srgb,var(--c,var(--akzent)) 72%,var(--tm-nacht));transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
-#komm-maquette.teamapp #rail .rb .rpill{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 8%,transparent),color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 85%);color:color-mix(in srgb,var(--c,var(--akzent)) 76%,var(--tm-nacht));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 28%,transparent)}
+#komm-maquette.teamapp #rail .rb .rpill{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent),color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 85%);color:color-mix(in srgb,var(--c,var(--akzent)) 76%,var(--tm-nacht));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--akzent)) 28%,transparent)}
 #komm-maquette.teamapp #rail .rb:hover{background:color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent)}
 #komm-maquette.teamapp #rail .rb[aria-current="true"]{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 88%,#fff) 0%,var(--c,var(--akzent)) 55%,color-mix(in srgb,var(--c,var(--akzent)) 78%,var(--tm-nacht)) 100%);color:var(--kp-auf-nuit);font-weight:var(--fw-stark,700);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 34%,transparent),0 4px 14px -4px color-mix(in srgb,var(--c,var(--akzent)) 70%,transparent)}
 #komm-maquette.teamapp #rail .rb[aria-current="true"] .rpill{background:color-mix(in srgb,#fff 26%,transparent);color:var(--kp-auf-nuit);box-shadow:none}
@@ -638,7 +641,7 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #rail .rb:focus-visible{outline:2px solid var(--kp-nuit);outline-offset:2px}
 [data-theme=dark] #komm-maquette.teamapp #rail{background-color:var(--flaeche);background-image:linear-gradient(100deg,color-mix(in srgb,var(--akzent) 3%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 28%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 56%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 80%,color-mix(in srgb,var(--akzent) 3%,transparent) 100%);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 3%,transparent),var(--kp-o1)}
 [data-theme=dark] #komm-maquette.teamapp #rail .rb{color:color-mix(in srgb,var(--c,var(--akzent)) 46%,#fff)}
-[data-theme=dark] #komm-maquette.teamapp #rail .rb .rpill{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 7%,transparent),color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 85%);color:color-mix(in srgb,var(--c,var(--akzent)) 48%,#fff)}
+[data-theme=dark] #komm-maquette.teamapp #rail .rb .rpill{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent),color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 85%);color:color-mix(in srgb,var(--c,var(--akzent)) 48%,#fff)}
 
 /* ---- 6 · la COLONNE DE GAUCHE : en-tête et filtres lavés de couleur ---- */
 #komm-maquette.teamapp #left .lh{background-color:var(--flaeche);background-image:linear-gradient(104deg,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 50%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 100%);border-bottom:1px solid var(--kp-hair)}
@@ -659,20 +662,20 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 [data-theme=dark] #komm-maquette.teamapp #km-kopf .chips .chip:not([aria-pressed="true"]){color:color-mix(in srgb,var(--kc) 44%,#fff)}
 
 /* ---- 7 · la LISTE DES CHATS : chaque fil lavé de SA couleur, la ligne ouverte en dégradé plein ---- */
-#komm-maquette.teamapp #clist .row{border-radius:14px;background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 7%,transparent) 0%,transparent 56%);transition:background .16s ease,box-shadow .16s ease}
+#komm-maquette.teamapp #clist .row{border-radius:14px;background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,transparent 56%);transition:background .16s ease,box-shadow .16s ease}
 #komm-maquette.teamapp #clist .row .nm{font-weight:600;letter-spacing:-.006em}
 #komm-maquette.teamapp #clist .row .tm{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 #komm-maquette.teamapp #clist .row .av{background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 78%,#fff),var(--ab,var(--akzent)));box-shadow:0 2px 6px -2px color-mix(in srgb,var(--ab,var(--tm-nacht)) 75%,transparent),inset 0 1px 0 color-mix(in srgb,#fff 34%,transparent)}
-#komm-maquette.teamapp #clist .row:not([aria-current="true"]):hover{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 7%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 70%)}
-#komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 10%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 4%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 6%,transparent) 100%)!important;box-shadow:inset 4px 0 0 var(--c,var(--akzent)),0 3px 12px -4px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)}
+#komm-maquette.teamapp #clist .row:not([aria-current="true"]):hover{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 70%)}
+#komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 100%)!important;box-shadow:inset 4px 0 0 var(--c,var(--akzent)),0 3px 12px -4px color-mix(in srgb,var(--c,var(--akzent)) 55%,transparent)}
 #komm-maquette.teamapp #clist .row[aria-current="true"] .nm{font-weight:var(--fw-stark,700);color:var(--kp-tinte)}
 #komm-maquette.teamapp #clist .row[aria-current="true"] .av{box-shadow:0 0 0 2px var(--flaeche),0 0 0 4px color-mix(in srgb,var(--c,var(--akzent)) 62%,transparent),0 4px 12px -3px color-mix(in srgb,var(--c,var(--akzent)) 70%,transparent)}
-#komm-maquette.teamapp #clist .row.unread{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 9%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 64%);box-shadow:inset 3px 0 0 var(--c,var(--akzent))}
+#komm-maquette.teamapp #clist .row.unread{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 64%);box-shadow:inset 3px 0 0 var(--c,var(--akzent))}
 #komm-maquette.teamapp #clist .row .c{background:linear-gradient(150deg,color-mix(in srgb,var(--c,var(--akzent)) 74%,var(--tm-nacht)),color-mix(in srgb,var(--c,var(--akzent)) 58%,var(--tm-nacht)));color:#fff;font-weight:var(--fw-stark,700);font-variant-numeric:tabular-nums;box-shadow:0 2px 6px -2px color-mix(in srgb,var(--c,var(--akzent)) 70%,transparent)}
 #komm-maquette.teamapp #clist .row .c[data-r="1"]{background:linear-gradient(150deg,color-mix(in srgb,var(--tm-bordeaux) 86%,#fff),var(--tm-bordeaux));color:#fff}
-[data-theme=dark] #komm-maquette.teamapp #clist .row{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 4%,transparent) 0%,transparent 52%)}
-[data-theme=dark] #komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 10%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 4%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 6%,transparent) 100%)!important}
-[data-theme=dark] #komm-maquette.teamapp #clist .row.unread{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 8%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 64%)}
+[data-theme=dark] #komm-maquette.teamapp #clist .row{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,transparent 52%)}
+[data-theme=dark] #komm-maquette.teamapp #clist .row[aria-current="true"]{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 14%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 58%,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 100%)!important}
+[data-theme=dark] #komm-maquette.teamapp #clist .row.unread{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,color-mix(in srgb,var(--c,var(--akzent)) 2%,transparent) 64%)}
 
 /* ---- 8 · l'EN-TÊTE DU FIL : quatre temps — la couleur du fil, puis violet, sarcelle, or ---- */
 #komm-maquette.teamapp #chead{background-color:var(--flaeche);background-image:linear-gradient(104deg,color-mix(in srgb,var(--kp-c1) 5%,transparent) 0%,color-mix(in srgb,var(--kp-c1) 3%,transparent) 30%,color-mix(in srgb,var(--kp-c2) 3%,transparent) 62%,color-mix(in srgb,var(--kp-c3) 3%,transparent) 100%);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--kp-c1) 8%,transparent),0 10px 26px -26px color-mix(in srgb,var(--tm-nacht) 8%,transparent)}
@@ -719,17 +722,17 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #msgs .m.me .bub{background:linear-gradient(152deg,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 26%,var(--kp-nuit3)) 0%,var(--kp-nuit2) 48%,var(--kp-nuit) 100%);color:var(--kp-auf-nuit);border:1px solid color-mix(in srgb,var(--akzent) 28%,transparent);box-shadow:var(--kp-o2)}
 #komm-maquette.teamapp #msgs .m.me .bub .meta{color:color-mix(in srgb,var(--kp-auf-nuit) 74%,transparent)}
 #komm-maquette.teamapp #msgs .m.me .bub .meta .read{color:var(--kp-or-hell)}
-#komm-maquette.teamapp #msgs .m:not(.me) .bub{background-color:var(--flaeche);background-image:linear-gradient(118deg,color-mix(in srgb,var(--c,var(--akzent)) 5%,transparent) 0%,transparent 58%);border:1px solid color-mix(in srgb,var(--c,var(--akzent)) 22%,transparent);box-shadow:var(--kp-o1),0 12px 26px -20px color-mix(in srgb,var(--c,var(--tm-nacht)) 55%,transparent)}
+#komm-maquette.teamapp #msgs .m:not(.me) .bub{background-color:var(--flaeche);background-image:linear-gradient(118deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,transparent 58%);border:1px solid color-mix(in srgb,var(--c,var(--akzent)) 22%,transparent);box-shadow:var(--kp-o1),0 12px 26px -20px color-mix(in srgb,var(--c,var(--tm-nacht)) 55%,transparent)}
 #komm-maquette.teamapp #msgs .m:not(.me) .bub[style*="--c"]{box-shadow:inset 4px 0 0 var(--c),var(--kp-o1),0 12px 26px -20px color-mix(in srgb,var(--c) 55%,transparent)}
 #komm-maquette.teamapp #msgs .m .gav .av{background:linear-gradient(145deg,color-mix(in srgb,var(--ab,var(--akzent)) 78%,#fff),var(--ab,var(--akzent)));box-shadow:0 2px 6px -2px color-mix(in srgb,var(--ab,var(--tm-nacht)) 75%,transparent)}
 #komm-maquette.teamapp #msgs .bub .meta{font-variant-numeric:tabular-nums;letter-spacing:.022em}
 #komm-maquette.teamapp #msgs .bub .sender small{font-weight:600;letter-spacing:.006em}
 #komm-maquette.teamapp #msgs .react-btn{border-radius:999px;box-shadow:var(--kp-o1)}
-[data-theme=dark] #komm-maquette.teamapp #msgs .m:not(.me) .bub{background-color:var(--flaeche);background-image:linear-gradient(118deg,color-mix(in srgb,var(--c,var(--akzent)) 6%,transparent) 0%,transparent 58%)}
+[data-theme=dark] #komm-maquette.teamapp #msgs .m:not(.me) .bub{background-color:var(--flaeche);background-image:linear-gradient(118deg,color-mix(in srgb,var(--c,var(--akzent)) 3%,transparent) 0%,transparent 58%)}
 
 /* ---- 11 · les SÉPARATEURS DE JOUR : une pilule d'or en dégradé ---- */
-#komm-maquette.teamapp #msgs .daypill{background-color:color-mix(in srgb,var(--flaeche) 76%,transparent);background-image:linear-gradient(150deg,color-mix(in srgb,var(--kp-c1) 6%,transparent),color-mix(in srgb,var(--kp-c2) 3%,transparent));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:color-mix(in srgb,var(--tm-nacht) 86%,var(--kp-c1));border:1px solid color-mix(in srgb,var(--kp-c1) 32%,transparent);box-shadow:var(--kp-o1);font-weight:var(--fw-stark,700);letter-spacing:.14em}
-[data-theme=dark] #komm-maquette.teamapp #msgs .daypill{background-color:color-mix(in srgb,var(--flaeche) 70%,transparent);background-image:linear-gradient(150deg,color-mix(in srgb,var(--kp-c1) 6%,transparent),color-mix(in srgb,var(--kp-c2) 3%,transparent));color:color-mix(in srgb,var(--kp-c1) 46%,var(--tm-auf-nacht))}
+#komm-maquette.teamapp #msgs .daypill{background-color:color-mix(in srgb,var(--flaeche) 76%,transparent);background-image:linear-gradient(150deg,color-mix(in srgb,var(--kp-c1) 5%,transparent),color-mix(in srgb,var(--kp-c2) 3%,transparent));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:color-mix(in srgb,var(--tm-nacht) 86%,var(--kp-c1));border:1px solid color-mix(in srgb,var(--kp-c1) 32%,transparent);box-shadow:var(--kp-o1);font-weight:var(--fw-stark,700);letter-spacing:.14em}
+[data-theme=dark] #komm-maquette.teamapp #msgs .daypill{background-color:color-mix(in srgb,var(--flaeche) 70%,transparent);background-image:linear-gradient(150deg,color-mix(in srgb,var(--kp-c1) 5%,transparent),color-mix(in srgb,var(--kp-c2) 3%,transparent));color:color-mix(in srgb,var(--kp-c1) 46%,var(--tm-auf-nacht))}
 
 /* ---- 12 · la RANGÉE DES TYPES : une couleur par sorte, en dégradé quand elle est choisie ---- */
 #komm-maquette.teamapp #typeRow>button{border-radius:999px;letter-spacing:.004em;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease}
@@ -774,11 +777,11 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 #komm-maquette.teamapp #left{
   background-color:var(--flaeche);
   background-image:
-    radial-gradient(620px 420px at 2% 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 8%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 44%,transparent 78%),
-    radial-gradient(560px 440px at 100% 22%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 7%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 46%,transparent 80%),
-    radial-gradient(600px 460px at 0% 56%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 7%,transparent) 0%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 46%,transparent 80%),
-    radial-gradient(580px 440px at 100% 80%,color-mix(in srgb,var(--akzent) 8%,transparent) 0%,color-mix(in srgb,var(--akzent) 3%,transparent) 46%,transparent 80%),
-    radial-gradient(620px 420px at 0% 100%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 6%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 46%,transparent 80%);
+    radial-gradient(620px 420px at 2% 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 44%,transparent 78%),
+    radial-gradient(560px 440px at 100% 22%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 46%,transparent 80%),
+    radial-gradient(600px 460px at 0% 56%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 46%,transparent 80%),
+    radial-gradient(580px 440px at 100% 80%,color-mix(in srgb,var(--akzent) 3%,transparent) 0%,color-mix(in srgb,var(--akzent) 3%,transparent) 46%,transparent 80%),
+    radial-gradient(620px 420px at 0% 100%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 46%,transparent 80%);
   background-repeat:no-repeat;background-size:cover;
 }
 #komm-maquette.teamapp #left :is(.lh,#km-kopf,#clist){background-color:transparent}
@@ -786,14 +789,26 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
 [data-theme=dark] #komm-maquette.teamapp #left{
   background-color:var(--flaeche);
   background-image:
-    radial-gradient(620px 420px at 2% 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 8%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 44%,transparent 78%),
-    radial-gradient(560px 440px at 100% 22%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 8%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 46%,transparent 80%),
-    radial-gradient(600px 460px at 0% 56%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 8%,transparent) 0%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 46%,transparent 80%),
-    radial-gradient(580px 440px at 100% 80%,color-mix(in srgb,var(--akzent) 6%,transparent) 0%,color-mix(in srgb,var(--akzent) 3%,transparent) 46%,transparent 80%),
-    radial-gradient(620px 420px at 0% 100%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 7%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 46%,transparent 80%);
+    radial-gradient(620px 420px at 2% 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 44%,transparent 78%),
+    radial-gradient(560px 440px at 100% 22%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 46%,transparent 80%),
+    radial-gradient(600px 460px at 0% 56%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 46%,transparent 80%),
+    radial-gradient(580px 440px at 100% 80%,color-mix(in srgb,var(--akzent) 3%,transparent) 0%,color-mix(in srgb,var(--akzent) 3%,transparent) 46%,transparent 80%),
+    radial-gradient(620px 420px at 0% 100%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 5%,transparent) 0%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 46%,transparent 80%);
 }
 [data-theme=dark] #komm-maquette.teamapp #left .lh{background-image:linear-gradient(104deg,color-mix(in srgb,var(--tm-name-3,#2f6db3) 3%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 3%,transparent) 50%,color-mix(in srgb,var(--tm-name-7,#1b8a8a) 3%,transparent) 100%)}
 /* au téléphone la liste EST l'écran : la nappe se pose sur la boîte qui défile, pas sur la carte */
 @media (max-width:720px),(max-height:520px) and (max-width:1000px){
   #komm-maquette.teamapp #left{background-size:100% 100vh}
 }
+/* ---- 17 · KOMM-12 (ordre de Wilfrid) : la PHOTO de profil d'un groupe remplace le pictogramme, dans la
+   liste comme dans l'en-tête du fil. Le rond garde sa taille et son liseré ; l'image couvre sans se déformer. ---- */
+#komm-maquette.teamapp .av.km-av-foto{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
+#komm-maquette.teamapp .av.km-av-foto>*{display:none}
+/* ---- 18 · KOMM-12, 2e jour (Wilfrid : « l'or … doit être à 97 % transparent », « tendre vers le blanc ») :
+   les règles KOMM-11 posaient encore un FOND CRÈME/DORÉ plein sous les lignes (non lues : --km-akz-fl, or 9 % ;
+   ouverte : la couleur du fil à 17 %, en !important). Nos lavis ne réglaient que l'image de fond : la couleur de
+   fond d'avant restait dessous. On la rend transparente — c'est la nappe de la colonne (≤ 5 %) qui se voit. ---- */
+#komm-maquette.teamapp #clist .row,#komm-maquette.teamapp #clist .row.unread,#komm-maquette.teamapp #clist .row:hover,
+#komm-maquette.teamapp #clist .row.km-dienst.unread{background-color:transparent}
+#komm-maquette.teamapp #clist .row[aria-current="true"]{background-color:transparent!important}
+[data-theme=dark] #komm-maquette.teamapp #clist .row[aria-current="true"]{background-color:transparent!important}
