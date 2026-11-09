@@ -186,6 +186,23 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
   ${ZK}{min-height:50px;padding-top:8px;padding-bottom:8px}
   ${ZK} .zentrale-glieder{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
   ${ZK}>.zentrale-kopf{padding-right:8px}
+  /* 09.11.2026, Wilfrid (captures téléphone, entourées) : « les entêtes doivent être sous forme de LIGNES, même au
+     téléphone » ; « en bas des entêtes il ne doit y avoir AUCUN dashboard ». Au téléphone l'en-tête est la seule
+     Ressort-Leiste ; la tête du module (sigle, chiffre, gestes) disparaît, ses Bereiche deviennent UNE ligne nuit
+     qui défile, collée sous la bande. Les mêmes Bereiche mènent aux mêmes écrans : aucun geste n'est perdu. */
+  ${MK}{display:none}
+  /* Wilfrid : « la deuxième ligne ne doit pas être une deuxième entête… juste des menus », « ultra premium ».
+     Les Bereiche sont un MENU À ONGLETS, la grammaire déjà posée par les onglets de LN (.ln-reiter) : texte fin,
+     filet sous la rangée, l'actif à l'encre avec un trait d'or de 2 px ; compteur en petite pastille. Une ligne qui défile. */
+  ${MB}{display:flex;flex-wrap:nowrap;align-items:stretch;gap:20px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 0 14px;padding:0 4px;background:transparent;border:0;border-bottom:1px solid var(--linie);border-radius:0;box-shadow:none}
+  ${MB}::before,${MB}::after{content:none;display:none}
+  ${MB} .mod-bereich{flex:0 0 auto;max-width:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0 0 -1px;padding:0 1px;white-space:nowrap;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:var(--tx-muted)}
+  ${MB} .mod-bereich::before{content:none;display:none}
+  ${MB} .mod-bereich .ln-card-t{white-space:nowrap;color:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.005em}
+  ${MB} .mod-bereich-zahl{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--tinte) 7%,transparent);color:var(--tx-muted)}
+  ${MB} .mod-bereich.an{background:transparent;border:0;border-bottom:2px solid var(--akzent);color:var(--tinte)}
+  ${MB} .mod-bereich.an .ln-card-t{color:var(--tinte);font-weight:700}
+  ${MB} .mod-bereich.an .mod-bereich-zahl{background:var(--akzent);color:var(--rf-nacht)}
 }
 @media (prefers-reduced-motion:reduce){
   ${ZB} .zentrale-glied,${BE} .mod-bereich,${ZK} .zentrale-glied{transition:none}

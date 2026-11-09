@@ -207,4 +207,14 @@ ${alle(".sec .btn-ghost,.plan-toolbar .btn-ghost,.kf-lt-akt .btn-ghost,.kf-item 
 .shell .rf-kraft .kf-lt-betraege>.kf-lt-b:first-child,.shell .rf-kraft .kf-zahlen>.kf-zahl:first-child{border-top:0}
 }
 /* ---- fin ANKER-css-seite-kraftstoff ---- */
+
+/* 09.11.2026, Wilfrid : la bascule « Leitstand / Auswertung » se place SOUS le bloc du module (tête + Bereiche),
+   pas entre l'en-tête et ce bloc. Sans toucher au JSX : le cadre .kf-lt se fond dans .rf-kraft (display:contents)
+   et l'ordre déjà posé (tête -2, Bereiche -1) laisse la bascule juste dessous. Même écart (14 px). */
+.shell .rf-kraft:has(>.ks-ansicht+.kf-lt){display:flex;flex-direction:column;gap:14px}
+.shell .rf-kraft>.ks-ansicht+.kf-lt{display:contents}
+@media (max-width:640px){
+.shell .rf-kraft>.ks-ansicht{display:flex;flex-wrap:nowrap;gap:4px;padding:4px}
+.shell .rf-kraft>.ks-ansicht>button{flex:1 1 0;min-width:0;min-height:44px;padding:6px 8px;justify-content:center;text-align:center;white-space:normal;font-size:12.5px;line-height:1.25}
+}
 `;
