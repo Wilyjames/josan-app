@@ -209,6 +209,9 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
    (téléphone 16, bureau 32 de chaque côté). */
 .maapp .macontent>.jd-band-ende,.maapp .macontent>[data-anker="assistent.feld"]{margin-inline:var(--sp-4)}
 .maapp:has(.mx-side) .macontent>.jd-band-ende,.maapp:has(.mx-side) .macontent>[data-anker="assistent.feld"]{margin-inline:calc(var(--sp-4) * 2)}
+/* 09.11 MA-DESIGN-2c (finitions, clair) — Tank « Meine Woche », tuile « Rest » de nuit : un montant négatif (b.neg)
+   restait en rouge de jour (#A2332F sur nachtblau, contraste 2,6). Il prend le rouge de nuit, comme button.neg b. */
+.maapp .mx-tkwk button.mx-on b.neg{color:var(--mx-rot-nacht)}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,
