@@ -152,7 +152,7 @@ describe("startAnsicht · ANTI-BOUCLE (chargements et montages successifs)", () 
 });
 
 describe("startAnsicht · branchements (le texte des portes)", () => {
-  const lire = (p) => readFileSync(resolve(__dirname, "..", p), "utf8");
+  const lire = (p) => readFileSync(resolve(new URL(".", import.meta.url).pathname, "..", p), "utf8");
   it("main.jsx : le démarrage passe par la garde, avant le premier rendu", () => {
     const m = lire("main.jsx");
     expect(m).toMatch(/import \{ startseiteBeimStart \} from "\.\/lib\/startAnsicht\.js"/);
