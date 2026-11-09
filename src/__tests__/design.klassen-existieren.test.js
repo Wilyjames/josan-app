@@ -24,6 +24,7 @@ import { MA_CABLAGE_CSS } from "../modules/maHeute/stil.js"; // injectée par st
 import { AUDIO_CSS } from "../modules/dispoteam/audio/audioStil.js"; // injectée par audioStilEinhaengen() (AudioBlase.jsx:73)
 // B1/B2 (C.rel-cets qsk6) : les feuilles Team sont importées par leur composant (import "./team-b1.css"), donc absentes de `css` — lues ici
 const TEAM_CSS = ["src/modules/maTeamB1/team-b1.css", "src/modules/maTeamB2/team-b2.css"].map((p) => fs.readFileSync(path.resolve(process.cwd(), p), "utf8")).join("\n");
+import { MODUL_SUCHE_CSS } from "../modules/gemeinsam/modulSucheStil.js"; // 09.11 FUHRPARK-SUCHE : la feuille de <ModulSuche>/<ListenFilter>, posée en <style> par stilEinsetzen
 import { MQ2_CSS } from "../modules/maDesign2/stil.js"; // 08.11 MA-DESIGN-2b (A) : la feuille de Plan/Stunden, posée en <style> par mq2StilEinsetzen
 // KOMM (C.rel-cets rro8, B15) : la feuille de l'écran Team, importée par son module (KommTeam.jsx:21 `import "./kommRahmen.css"`) —
 // Vite la pose dans <head> au chargement du module, donc absente de `css`. Lue ici comme les deux ci-dessus.
@@ -33,7 +34,7 @@ const KOMM_RUBRIKEN_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modul
 // B3 / FIX-TANK (08.11) : ma-b3.css est importée par son composant (TankMa.jsx, MaterialMa.jsx : `import "./ma-b3.css"`), comme les
 // feuilles Team — absente de `css`, lue ici. Témoin plus bas : sans elle, .mxb3-datei est signalée.
 const B3_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/maB3/ma-b3.css"), "utf8");
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
