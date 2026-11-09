@@ -31,7 +31,7 @@ import { isoDay, dayDate } from "../../lib/dates.js";
 import { blockDays, weekEinsaetze, zusatzNormalisieren } from "../../lib/woche.js"; import { qualifikationenFuerProbe, einweisungenFuerProbe } from "../../lib/audit/quellen.js";   // AUD-D15-009 (05.11.2026)
 import { MAILLON_STAND } from "../../lib/audit/auditMappe.js";
 import { nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";
-import { lnTagGedeckt } from "../ln/dossier.js";
+import { lnTagGedeckt } from "../ln/dossier.js"; import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js"; import { sidFuer } from "../../lib/schichtId.js";   // 09.11 Audit K4 G19 (21-F3)
 
 const txt = (v) => clean(v);
 const schluesselVon = (anr, titel) => txt(anr) || txt(titel);
@@ -112,7 +112,7 @@ function tageDerBaustelle(weeks, aNummer, stichtag, planSchluessel = []) {
       const d = dayDate(w.monday, x.tag);
       const tag = d ? isoDay(d) : null;
       if (!tag || (stichtag && tag > stichtag)) continue;
-      const blk = (w.blocks || [])[x.block] || {}; const jour = Array.isArray(blk.days) ? blk.days[x.tag] : null; const z = jour ? zusatzNormalisieren(jour.z) : null; out.push({ weekTag: w.tag, bi: x.block, d: x.tag, tag, titel: txt(x.name), planLn: !!x.ln, einweisungStatus: z && z.einweisung ? z.einweisung.status : undefined, mat: (blk.mat || []).filter((m) => m && txt(m.name) && +(m.tag ?? 0) === x.tag).length,   // AUD-D15-009 : Einweisung du Zusatz, matériel du jour
+      const blk = (w.blocks || [])[x.block] || {}; const jour = Array.isArray(blk.days) ? blk.days[x.tag] : null; const z = jour ? zusatzNormalisieren(jour.z) : null; out.push({ weekTag: w.tag, bi: x.block, d: x.tag, tag, titel: txt(x.name), planLn: !!x.ln, sid: sidFuer(jour && jour.sid, w.tag, x.block, x.tag), einweisungStatus: z && z.einweisung ? z.einweisung.status : undefined, mat: (blk.mat || []).filter((m) => m && txt(m.name) && +(m.tag ?? 0) === x.tag).length,   // AUD-D15-009 : Einweisung du Zusatz, matériel du jour
         schichten: einsaetze.filter((e) => e.block === x.block && e.tag === x.tag) });
     }
   }
@@ -125,16 +125,16 @@ const anteil = (n, m, wort) => `${n} von ${m} ${wort}`;
  *  forme de `befunde` (code → stand, `code_hinweis`), rien pour un maillon
  *  dont la source manque. */
 export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnState = null, durchfuehrung = null,
-  elkontrolle = null, nks = null, stichtag = null, qualis = null, jetzt = null } = {}) {
+  elkontrolle = null, nks = null, stichtag = null, qualis = null, jetzt = null, dokumente = undefined } = {}) {
   const out = {};
   if (!Array.isArray(weeks) || !txt(aNummer)) return out;
   const tage = tageDerBaustelle(weeks, txt(aNummer), stichtag, planSchluessel);
   if (!tage.length) return out;
 
   if (lnState && typeof lnState === "object") {
-    const ohne = tage.filter((t) => !lnTagGedeckt(lnState, t.weekTag, t.bi, t.d, { planX: t.planLn }));
-    out.leistungsnachweis = ohne.length ? MAILLON_STAND.FEHLT : MAILLON_STAND.DA;
-    out.leistungsnachweis_hinweis = ohne.length
+    const digital = abgeleiteteLnIndex(dokumente), digitalUnterschrieben = (t) => { const a = abgeleiteterLn(digital, t.sid); return !!a && a.lnStatus === "unterschrieben"; }; const ohne = tage.filter((t) => !lnTagGedeckt(lnState, t.weekTag, t.bi, t.d, { planX: t.planLn }) && !digitalUnterschrieben(t)), ungelesen = ohne.length > 0 && dokumente === null;   // 09.11 G19 (21-F3) : DEUX SOURCES — un LN digital SIGNÉ (state:dokumente) couvre le jour, comme Postfach et LN-Ansicht ; dokumente null (illisible) : un jour non couvert reste « nicht gemessen », jamais un faux « fehlt »
+    if (!ungelesen) out.leistungsnachweis = ohne.length ? MAILLON_STAND.FEHLT : MAILLON_STAND.DA;
+    if (!ungelesen) out.leistungsnachweis_hinweis = ohne.length
       ? `${anteil(ohne.length, tage.length, "Tagen ohne angenommenen LN")}: ${ohne.map((t) => t.tag).join(", ")}`
       : anteil(tage.length, tage.length, "Tagen mit LN");
   }
@@ -207,7 +207,7 @@ export async function mappeQuellenLaden() {
   const { LN_KEY } = await import("../ln/repository.js");
   const { DURCH_KEY } = await import("../durchfuehrung/logic.js");
   const { KONTROLLE_KEY } = await import("../durchfuehrung/kontrolle.js");
-  const { NK_KEY } = await import("../../lib/audit/nichtkonformitaeten.js"); const [{ QUALIS_KEY }, { frischGelesen }, { qualisAusLesung }] = await Promise.all([import("../verwaltung/repository.js"), import("../../lib/storage.js"), import("../../lib/qualisStand.js")]);   // AUD-D15-009 (05.11.2026) : la Befähigung
+  const { NK_KEY } = await import("../../lib/audit/nichtkonformitaeten.js"); const { dokumenteListeAbfrage } = await import("../../lib/dokument/listenLeser.js"); const [{ QUALIS_KEY }, { frischGelesen }, { qualisAusLesung }] = await Promise.all([import("../verwaltung/repository.js"), import("../../lib/storage.js"), import("../../lib/qualisStand.js")]);   // AUD-D15-009 (05.11.2026) : la Befähigung
   const sicher = async (fn) => { try { return await fn(); } catch { return null; } };
   // AUD-D15-009 (04.11.2026) — LA MAPPE S'OUVRAIT EN 8,5 s (34 requêtes) : les
   // semaines se lisaient UNE PAR UNE (`for … await readWeek`), et les quatre
@@ -228,13 +228,13 @@ export async function mappeQuellenLaden() {
     await Promise.all(Array.from({ length: Math.min(MAPPE_PARALLEL, tags.length) }, arbeiter));
     return out.filter(Boolean);
   });
-  const [weeks, lnState, durchfuehrung, elkontrolle, nks, qualis] = await Promise.all([
-    wochenLaden,
+  const magazine = Promise.all([
     sicher(() => sGet(LN_KEY, {})), sicher(() => sGet(DURCH_KEY, {})),
     sicher(() => sGet(KONTROLLE_KEY, {})), sicher(() => sGet(NK_KEY, [])),
     sicher(async () => qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY))),
-  ]);
-  return { weeks, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null, qualis };
+  ]); const dokumenteLaden = magazine.then(() => sicher(() => dokumenteListeAbfrage().queryFn()));   // 09.11 G19 : state:dokumente (le lecteur de liste de Postfach / LN-Ansicht) part APRÈS les cinq magasins, pendant les semaines (au plus 6 semaines + 5 lectures à la fois, AUD-D15-009)
+  const [weeks, [lnState, durchfuehrung, elkontrolle, nks, qualis], dokumente] = await Promise.all([wochenLaden, magazine, dokumenteLaden]);
+  return { weeks, lnState, durchfuehrung, elkontrolle, nks: Array.isArray(nks) ? nks : null, qualis, dokumente: Array.isArray(dokumente) ? dokumente : null };
 }
 
 // ============================================================
