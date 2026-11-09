@@ -1,0 +1,98 @@
+{
+ "mutant": false,
+ "faelle": {
+  "ma-2-390-hell": {
+   "titel": "Noch bei mir (0)",
+   "karten": 0,
+   "liste": false,
+   "leer": {
+    "links": 16,
+    "rechts": 16,
+    "unten": 16,
+    "innen": 16,
+    "kachel": 52,
+    "kachelGrund": true,
+    "geste": true,
+    "gekappt": false
+   },
+   "fehler": []
+  },
+  "ma-2-390-dunkel": {
+   "titel": "Noch bei mir (0)",
+   "karten": 0,
+   "liste": false,
+   "leer": {
+    "links": 16,
+    "rechts": 16,
+    "unten": 16,
+    "innen": 16,
+    "kachel": 52,
+    "kachelGrund": true,
+    "geste": true,
+    "gekappt": false
+   },
+   "fehler": []
+  },
+  "ma-2-1440-hell": {
+   "titel": "Noch bei mir (0)",
+   "karten": 0,
+   "liste": false,
+   "leer": {
+    "links": 16,
+    "rechts": 16,
+    "unten": 16,
+    "innen": 16,
+    "kachel": 52,
+    "kachelGrund": true,
+    "geste": true,
+    "gekappt": false
+   },
+   "fehler": []
+  },
+  "ma-2-1440-dunkel": {
+   "titel": "Noch bei mir (0)",
+   "karten": 0,
+   "liste": false,
+   "leer": {
+    "links": 16,
+    "rechts": 16,
+    "unten": 16,
+    "innen": 16,
+    "kachel": 52,
+    "kachelGrund": true,
+    "geste": true,
+    "gekappt": false
+   },
+   "fehler": []
+  },
+  "ma-13-390-hell": {
+   "titel": "Noch bei mir (4)",
+   "karten": 4,
+   "liste": true,
+   "leer": null,
+   "fehler": []
+  },
+  "ma-13-390-dunkel": {
+   "titel": "Noch bei mir (4)",
+   "karten": 4,
+   "liste": true,
+   "leer": null,
+   "fehler": []
+  },
+  "ma-13-1440-hell": {
+   "titel": "Noch bei mir (4)",
+   "karten": 4,
+   "liste": true,
+   "leer": null,
+   "fehler": []
+  },
+  "ma-13-1440-dunkel": {
+   "titel": "Noch bei mir (4)",
+   "karten": 4,
+   "liste": true,
+   "leer": null,
+   "fehler": []
+  }
+ },
+ "rot": 0
+}
