@@ -26,6 +26,15 @@ grant all on table public.team_chat_archiv to service_role;
 comment on table public.team_chat_archiv is
   'KOMM-12 (09.11.2026) : conversations de Team archivées PAR PERSONNE (Dispo). archiviert_am null = dans la liste. Aucune ligne n''est jamais retirée : désarchiver remet archiviert_am à null.';
 
+-- La classe de la table (garde « toute table neuve porte sa classe ») : un réglage personnel du quotidien, comme dispo_dm_stumm.
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('team_chat_archiv', 'betrieb',
+   'KOMM-12 (09.11.2026) : les conversations de Team qu''un membre de la Disposition a rangées dans « Archiviert », pour lui seul. '
+   'Réglage personnel du quotidien, sans effet sur la paie ni sur le plan ; aucun message n''y est stocké.',
+   null, 1)
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
+  quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
+
 -- L'identifiant d'une ligne de la liste Team (src/modules/dispoteam/komm/kommAnsicht.js) : un fil fixe, ou un préfixe et sa clé.
 create or replace function public.team_chat_zeile_gueltig(p_zeile text)
 returns boolean
