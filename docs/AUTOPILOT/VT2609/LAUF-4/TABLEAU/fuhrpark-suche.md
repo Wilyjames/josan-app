@@ -6,7 +6,8 @@ Wilfrid, mot pour mot : « dans le module fuhrpark tu dois instaurer un systeme 
 
 | Date (Berlin) | État | Quoi |
 |---|---|---|
-| 09.11.2026 | RENDU lot 1 | Recherche du module + navigation. Composant PARTAGÉ `gemeinsam/ModulSuche` (règle pure `modulSuche.js`, feuille JS `modulSucheStil.js`) ; le Fuhrpark en est le premier client (`fuhrpark/suche/`). Bancs 30/30 verts, mutant (forme compacte cassée) 7 rouges ; ESLint 0 ; build 0. App.jsx, styles.js, roles.js intouchés ; FuhrparkBereich 2377 lignes (remplacements purs). |
+| 09.11.2026 | RENDU lot 1 | Recherche du module + navigation. Composant PARTAGÉ `gemeinsam/ModulSuche` (règle pure `modulSuche.js`, feuille JS `modulSucheStil.js`) ; le Fuhrpark en est le premier client (`fuhrpark/suche/`). Tête 259d5657ca. Bancs 30/30 verts, mutant (forme compacte cassée) 7 rouges ; ESLint 0 ; build 0. App.jsx, styles.js, roles.js intouchés ; FuhrparkBereich 2377 lignes (remplacements purs). |
+| 09.11.2026 | RENDU lot 2 | Filtres d'écran alignés : `gemeinsam/ListenFilter` + `useListenFilter` (même grammaire que la recherche), onze filtres — dix écrans + le « Mitarbeiter suchen » des Führerscheine aligné (nom, numéro, classe), tous sous `LeseFeld`/`LeseKnopf` (lecture seule). Objet retrouvé : cellules éclairées au bureau, carte cerclée au téléphone. Bancs 41/41 ; mutant (`listePasst` laisse tout passer) 5 rouges ; module + gemeinsam + design 86 fichiers / 911 verts ; ESLint 0 ; build 0. Captures : `RAPPORTS/FUHRPARK-SUCHE/`. |
 
 ## Décisions
 
@@ -21,3 +22,6 @@ Wilfrid, mot pour mot : « dans le module fuhrpark tu dois instaurer un systeme 
 4. **Pas de fichier .css** : un asset de plus dépassait MAX_ASSETS (141 > 140, public/sw.js). Patron `maHeute/stil.js`.
 5. **ESLint 0 sur FuhrparkBereich** : deux erreurs de pureté préexistantes (l.709, `Math.random`/`Date.now` dans le corps
    de ZuordnungKarte) levées par `fuhrpark/rufSchluessel.js`, même forme de clef.
+6. **Bancs anciens alignés, pas affaiblis** : `audit-09-h1` (la recherche des Führerscheine reste un `LeseFeld`, désormais
+   via `<ListenFilter Eingabe={LeseFeld}>`) ; `design.klassen-existieren` lit `MODUL_SUCHE_CSS` comme les autres feuilles JS.
+   Les bancs C-8/C-9 lisent `{faellig.map(`/`{wartungen.map(` mot pour mot : le filtre s'applique à la définition.

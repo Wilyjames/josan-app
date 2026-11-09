@@ -143,7 +143,7 @@ describe("④ la navigation passe par l'adresse ; la cible sert une fois", () =>
     expect(zielAnwenden(doc, "fz-caddy")).toBe(el);
     expect(el.scrollIntoView).toHaveBeenCalled();
     expect(attr).toMatchObject({ "data-suchziel": "an", tabindex: "-1" });
-    expect(el.focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(el.focus).toHaveBeenCalledWith({ preventScroll: true, focusVisible: false });
     vi.runAllTimers();
     expect(attr["data-suchziel"]).toBeUndefined();
     expect(zielAnwenden(doc, "fehlt")).toBe(null);

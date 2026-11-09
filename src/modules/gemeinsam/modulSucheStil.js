@@ -26,7 +26,25 @@ export const MODUL_SUCHE_CSS = `
 .msuche-b{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);color:var(--tx-muted)}
 .msuche-mehr,.msuche-leer{padding:6px 10px 8px;font-size:var(--fs-sm);color:var(--tx-muted)}
 .msuche-leer{padding:12px 10px}
+/* <ListenFilter> (lot 2) : la même barre, plus discrète, dans le corps d'une liste */
+.lfilter{margin:10px 0;min-width:0}
+.lfilter .fsearch-bar{min-width:0;box-shadow:none;padding:6px 10px}
+.lfilter .fsearch-bar input:focus-visible{outline:none}
+.lfilter .lfilter-feld{flex:1;min-width:0;border:none;background:transparent;color:var(--tinte);outline:none;font-family:inherit;font-weight:600}
+.lfilter .lfilter-feld[role=textbox]{white-space:nowrap;overflow:hidden;line-height:1.6}
+.lfilter-n{flex-shrink:0;white-space:nowrap;font-size:var(--fs-sm);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.lfilter-leer{margin-top:8px}
 [data-suchziel=an]{outline:2px solid var(--fokus);outline-offset:3px;border-radius:var(--r);scroll-margin-block:96px}
+/* une ligne de tableau : les cellules s'éclairent par une ombre intérieure (le fond des cellules est tenu par la maison ;
+   un contour arrondi sur <tr> se dessine mal au bureau) */
+tr[data-suchziel=an]{outline:none}
+.tbl tr[data-suchziel=an]>td{box-shadow:inset 0 0 0 100vmax var(--akzent-weich)}
+.tbl tr[data-suchziel=an]>td:first-child{box-shadow:inset 3px 0 0 var(--akzent),inset 0 0 0 100vmax var(--akzent-weich)}
+/* sous 620 px la ligne est une CARTE (.tbl-karten) : on cercle la carte */
+@media (max-width:620px){
+  .tbl-karten tr[data-suchziel=an]>td,.tbl-karten tr[data-suchziel=an]>td:first-child{box-shadow:none}
+  .tbl-karten tr[data-suchziel=an][tabindex],.tbl-karten tr[data-suchziel=an][tabindex]:focus{outline:2px solid var(--fokus);outline-offset:-2px}
+}
 @media (max-width:560px){
   .msuche-kbd{display:none}
   .msuche-pop{max-height:min(56vh,420px)}

@@ -65,7 +65,8 @@ export function zielAnwenden(wurzel, schluessel, { markeMs = MARKE_MS } = {}) {
   try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch { /* jsdom */ }
   el.setAttribute("data-suchziel", "an");
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
-  try { el.focus({ preventScroll: true }); } catch { /* rien */ }
+  // Le focus pour le lecteur d'écran ; la marque visible est `data-suchziel` (pas un second anneau).
+  try { el.focus({ preventScroll: true, focusVisible: false }); } catch { /* rien */ }
   setTimeout(() => { if (el.getAttribute("data-suchziel") === "an") el.removeAttribute("data-suchziel"); }, markeMs);
   return el;
 }
