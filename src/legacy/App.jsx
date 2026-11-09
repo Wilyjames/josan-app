@@ -11,7 +11,7 @@ import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CO
 // Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
 import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
-import React from "react";
+import React from "react"; import { createPortal } from "react-dom";   // KOMM-11 : l'ex-écran Mitteilungen rendu dans Team › Anfragen (audit de parité A, 09.11)
 import { C, css, FONT_STACK } from "../styles.js"; import { AppStil } from "../hooks/useAppStil.js"; import { usePasstPlatzhalter } from "../lib/feldPassung.js";
 import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben, anzeigeAnwenderMelden } from "../lib/ui-schrift.js";
 // 30.09.2026 . D5 (clause 219, section 4A) - LES SEPT REGLES DU MENU.
@@ -4121,7 +4121,7 @@ function Dispo(props){
   const[lnZiel,setLnZiel]=useState(null);
   // 04.09.2026 (20 h 05) — deep-link cloche → LE fil de chantier visé, pas la
   // liste des Mitteilungen (`ziel:{view:"msgs",konvId}`, chatNachrichtNotifs).
-  const[chatZiel,setChatZiel]=useState(null);if(sitzung.ansicht==="msgs"&&allow.includes("showroom"))setView("showroom");   /* ordre de Wilfrid 08.11 23:52Z (« Mitteilungen löschen partout… Team le remplace ») : toute cible {view:"msgs"} (cloche, avis, recherche, liens, URL, écran mémorisé) ouvre Team ; l'ancien écran n'est plus jamais rendu ; droits et données intacts */
+  const[chatZiel,setChatZiel]=useState(null);const[anfrZiel,setAnfrZiel]=useState(null);const[anfrAuf,setAnfrAuf]=useState(0);if(sitzung.ansicht==="msgs"&&allow.includes("showroom")){setView("showroom");setAnfrAuf(n=>n+1);}   /* ordre de Wilfrid 08.11 23:52Z (« Mitteilungen löschen partout… Team le remplace ») : toute cible {view:"msgs"} (cloche, avis, recherche, liens, URL, écran mémorisé) ouvre Team ; l'ancien écran n'est plus jamais rendu ; droits et données intacts */
   // ============================================================
   //  05.09.2026 · S08 (KONF2) — LA PORTE MENAIT A L'ECRAN, PAS A L'HOMME.
   //
@@ -5807,7 +5807,7 @@ function Dispo(props){
             `dispoIch` (modules/chat/logic.js) rend l'identité de l'accès
             connecté — clé `dpAvatarId`, nom du profil, jamais un libellé de
             rôle. ============================================================ */}
-        {view==="msgs"&&<div className="mz-mod" data-anker="mitteilungen"><MitteilungenZentrale data={data} drole={drole} ansichten={allow} msgs={msgs} topics={topics} antraege={antraege} lnState={props.lnState} go={go} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={props.toast}/>{view==="msgs"&&<DispoChatFaeden data={data} week={week} drole={drole}
+        {view==="showroom"&&anfrZiel&&createPortal(<div className="mz-mod" data-anker="mitteilungen">{week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}<MitteilungenZentrale imTeam data={data} drole={drole} ansichten={allow} msgs={msgs} topics={topics} antraege={antraege} lnState={props.lnState} go={go} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={props.toast}/>{<DispoChatFaeden data={data} week={week} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           me={dispoIch(props.account?.email,props.dispoProfiles)} tt={tt} toast={props.toast}
           fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)} imZentrum/>}   {/* AUD-D05-G2-006 (04.11.2026) : sous la Zentrale, les badges se lisent à l ouverture des Nachrichten */}
@@ -5816,12 +5816,12 @@ function Dispo(props){
             de la Disposition » (Wilfrid). Seules les Abteilungen qui ont un
             lien direct avec les hommes y paraissent ; la Geschäftsführung et
             l'Administrator les voient toutes. */}
-        {view==="msgs"&&<DispoPosteingang data={data} drole={drole}
+        {<DispoPosteingang data={data} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
           michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null}
           michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}
           toast={props.toast} onFaden={setPultFaden}/>}
-        {view==="msgs"&&<MsgsView {...props} topics={topics} pultFaden={pultFaden} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}/>}</div>}
+        {<MsgsView {...props} topics={topics} pultFaden={pultFaden} michId={(dispoIch(props.account?.email,props.dispoProfiles)||{}).id||null} michName={(dispoIch(props.account?.email,props.dispoProfiles)||{}).name||""}/>}</div>,anfrZiel)}
         {view==="antr"&&<>
           {/* n°96 (06.08) : « tout doit être visible par ces Abteilungen
               (Verwaltung, Einsatzplanung, Lohn) » — le Lohn voit désormais
@@ -6136,7 +6136,7 @@ function Dispo(props){
         {view==="showroom"&&<TeamChat account={props.account} drole={drole} toast={props.toast} showroom={props.showroom}
           dispoProfiles={props.dispoProfiles} setDispoProfiles={props.setDispoProfiles}
           dispoMsgs={props.dispoMsgs} onListe={props.dispoMsgsAnzeigen}
-          go={go} data={data} glockeWer={glockeWer} antraege={props.antraege} week={week} ziel={oeffneZiel} postIch={dispoIch(props.account?.email,props.dispoProfiles)}/>}
+          go={go} data={data} glockeWer={glockeWer} antraege={props.antraege} week={week} ziel={oeffneZiel} postIch={dispoIch(props.account?.email,props.dispoProfiles)} anfr={setAnfrZiel} anfrAuf={anfrAuf}/>}
       <div className="jd-band-ende" data-anker="josan-band-ende">{/* r363.8 · JOSAN NIE OBEN (Inhaber 01.11., Wortlaut 556) : die Bande steht kompakt und eingeklappt am SEITENENDE, nach dem Inhalt — auf jedem Schirm ; der J-Knopf bleibt */}<DispoFalte k="josan-kopf" telefon={bandGefaltet(telefonHoch,view)&&!!(josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null)} titel={tt("Josan denkt mit")} zahl={josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze&&josanBeifahrer.saetze.length?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0)):null}>{!bandUnten&&<JosanBand beifahrer={josanBeifahrer} frisch={beifahrerJetzt} onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)} onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}} onLage={()=>go("lage")} onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} kompakt/>}</DispoFalte></div></div>
     </main>
     {/* 07.10.2026 · SMART v2, lot A — LE BOUTON JOSAN, fixe sur chaque écran

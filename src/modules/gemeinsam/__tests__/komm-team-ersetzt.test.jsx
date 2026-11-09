@@ -15,9 +15,9 @@ const NAV_PROD = [["KOMMUNIKATION", [["showroom", "Team"], ["wa", "WhatsApp"], [
 const navFuer = (allow) => [["KOMMUNIKATION", NAV_PROD[0][1].filter(([v]) => allow.includes(v))]];
 
 // ORDRE DE WILFRID 08.11 23:52Z : « Mitteilungen löschen partout… Team le remplace ». Mitteilungen n'est plus ni carte, ni onglet de
-// Team, ni entrée du menu ; MitteilungenZentrale n'est plus montée nulle part (Team = juste le Chat) ; le courrier MA → Abteilung
-// s'ouvre dans Team › Postfach (le fil DispoFaden, dans la colonne du milieu) et toute cible {view:"msgs"} ouvre Team. Les bancs ci-dessous gardent ce qu'ils protégeaient : 6 cartes, Team en tête, Anträge à sa
-// place, aucun accès perdu — avec la nouvelle porte.
+// Team, ni entrée du menu. Audit de parité (A, 09.11) : rien ne se perd — la file des Anfragen, le Baustellen-Chat, le Posteingang des
+// Abteilungen, les Nachrichten MA↔Dispo (MsgsView) et le Schwarzes Brett vivent dans Team › Anfragen (portail d'App), et toute cible
+// {view:"msgs"} ouvre Team › Anfragen. Les bancs ci-dessous gardent ce qu'ils protégeaient : 6 cartes, Team en tête, Anträge à sa place.
 describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () => {
   it("la bande montre 6 cartes, Team en tête, Anträge à sa place de prod, sans Mitteilungen", () => {
     const s = zentraleSicht("wa", NAV_PROD);
@@ -39,15 +39,16 @@ describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () =
     expect(s.team == null).toBe(true);
     expect(s.glieder.find((g) => g.view === TEAM_KOPF).an).toBe(false);
   });
-  it("msgs n'est plus un écran de la Zentrale ni du menu ; aucune cible msgs ne monte MitteilungenZentrale, elle ouvre Team", () => {
+  it("msgs n'est plus un écran de la Zentrale ni du menu ; son contenu vit dans Team › Anfragen, et une cible msgs ouvre Team", () => {
     const k = ZENTRALEN.find((z) => z.id === "kommunikation");
     expect(k.glieder.map((g) => g.view).sort()).toEqual(["abwesenheiten", "antr", "durchfuehrung", "showroom", "unbest", "wa"]);
     const app = readFileSync("src/legacy/App.jsx", "utf8");
     expect(app).not.toContain('["msgs","Mitteilungen"');
-    expect(app).toMatch(/if\(sitzung\.ansicht==="msgs"&&allow\.includes\("showroom"\)\)setView\("showroom"\);/);
-    expect(app).not.toMatch(/createPortal\(<div className="mz-mod"/);
+    expect(app).toMatch(/if\(sitzung\.ansicht==="msgs"&&allow\.includes\("showroom"\)\)\{setView\("showroom"\);setAnfrAuf\(n=>n\+1\);\}/);
+    expect(app).toMatch(/view==="showroom"&&anfrZiel&&createPortal\(<div className="mz-mod"/);
     const team = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
-    expect(team).not.toMatch(/MitteilungenZentrale|DispoPosteingang|MsgsView/);
+    expect(team).toContain('{rb("anfr", "Anfragen")}');
+    expect(team).toMatch(/panel === "anfr" && anfr && \(anfrVoll \|\| !mobil\) \? <section className="km-postfach-voll" data-anker="team\.anfragen\.voll"/);
     expect(team).toMatch(/panel === "post" && postFaden \? <section className="km-postfach-voll" data-anker="team\.postfach\.faden"/);
     for (const v of ["showroom", "antr", "wa", "unbest", "durchfuehrung", "abwesenheiten"]) expect(app.includes(`view==="${v}"&&`), v).toBe(true);
   });

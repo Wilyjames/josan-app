@@ -259,6 +259,15 @@ export function faelligAus(due, jetzt = Date.now()) {
 }
 
 /** « 8 Dispo · 12 Baustelle · alle sehen alles » (en-tête de Alle Mitarbeiter, maquette). */
+/** 09.11 · Vollbild ⑥ (capture de prod de Wilfrid : « I., O., A., … ») : la ligne des membres d'un groupe. Le prénom de chacun (le premier
+ *  mot qui n'est pas une initiale) ; si un seul membre n'a qu'une initiale, la ligne dit « 23 Mitglieder » — jamais une suite d'initiales. */
+export function mitgliederZeile(namen, tt = (x) => x) {
+  const vor = (namen || []).map((n) => String(n || "").trim().split(/\s+/).find((w) => w.replace(/[.,]/g, "").length > 1 && !/\.$/.test(w)) || "");
+  if (!vor.length) return tt("Du");
+  if (vor.some((v) => !v)) return (vor.length + 1) + " " + tt("Mitglieder");
+  return vor.join(", ") + ", " + tt("Du");
+}
+
 export function alleUntertitel(zaehler) {
   const z = zaehler || {};
   const d = Number(z.dispo || 0), b = Number(z.baustelle || z.mitarbeiter || 0);

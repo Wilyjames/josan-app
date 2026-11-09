@@ -12,6 +12,10 @@
 import { zeileZeit, initialen, tyVonArt, TY, tagWort, uhr } from "./kommAnsicht.js";
 import { ALLE_PROFILE } from "../../../lib/roles.js";
 import { CHAT_ABTEILUNGEN, abteilungEmpfaenger, abteilungKonvId } from "../../chat/logic.js";
+import { abteilungIkone } from "../../../lib/abteilungIkonen.js";
+import { kannBearbeiten } from "../../antraege/logic.js";
+/** FIX-TEAM 09.11 : l'icône d'un service, par id puis par libellé ; le Posteingang commun (pas un service) → le rond neutre. */
+export const dienstIkone = (id, label) => { const a = abteilungIkone(id); return a.label ? a : abteilungIkone(label); };
 
 /** Le nom de l'expéditeur d'une notification : `daten.von`, sinon le titre avant « · ». */
 export const glockeAbsender = (n) => String((n && n.daten && (n.daten.vonName || n.daten.von)) || String((n && n.titel) || "").split(" · ")[0] || "Josan").trim();
@@ -55,7 +59,7 @@ export const abteilungFarbe = (id) => ABT_FARBE[id] || "color-mix(in srgb,var(--
 /** Un fil du Posteingang → une ligne de postPanel. */
 export function postZeile(f, jetzt = Date.now()) {
   const label = (f.abteilung && f.abteilung.label) || f.abteilungId || "Postfach";
-  return { id: f.konvId, titel: label, kuerzel: abteilungKuerzel(label), farbe: abteilungFarbe(f.abteilungId), ikone: f.abteilungId === "posteingang" ? "inbox" : "",
+  return { id: f.konvId, titel: label, kuerzel: abteilungKuerzel(label), farbe: abteilungFarbe(f.abteilungId), ikone: f.abteilungId === "posteingang" ? "inbox" : "", abt: dienstIkone(f.abteilungId, label),
     tm: f.letzteTs ? zeileZeit(f.letzteTs, jetzt) : "",
     pv: f.letzterText ? (f.letzterVon ? f.letzterVon + ": " : "") + f.letzterText : "", u: Number(f.ungelesen) || 0, archiviert: !!f.archiviert };
 }
@@ -151,7 +155,7 @@ export function aufgabeZeile(z, t, ich = {}, { jetzt = Date.now(), label = (d) =
   const tag = fristTag(z.frist, jetzt);
   const pv = [fuer ? "für " + fuer : "", von ? "von " + von : "", tag ? "Frist " + tag : "ohne Frist"].filter(Boolean).join(" · ");
   const name = mein ? "Du" : abt ? label(x.besitzerRolle) : z.traeger || "";
-  return { id: z.id, titel: z.titel, tm: tag, pv, mein, abt, name, ini: mein ? "DU" : initialen(name),
+  return { id: z.id, titel: z.titel, tm: tag, pv, mein, abt, abtIk: abt && !mein ? dienstIkone(x.besitzerRolle, name) : null, name, ini: mein ? "DU" : initialen(name),
     status: { k: z.ueberfaellig ? "rd" : AUFG_AST[z.status] || "gy", l: z.ueberfaellig ? "Überfällig" : AUFG_L[z.status] || z.statusLabel || z.status },
     uebernehmbar: !!z.uebernehmbar };
 }
@@ -190,4 +194,33 @@ export function anforderungUnterzeile(r, quelle, titel = (x) => x) {
   if (quelle && quelle.name && Number.isFinite(quelle.n) && Number.isFinite(quelle.m)) return quelle.name + " · " + quelle.n + " von " + quelle.m;
   const e = (r && r.empfaenger) || [];
   return (e.length === 1 && e[0].name ? e[0].name : titel(r && r.titel)) + " · " + ((r && r.stand) || "") + " " + titel("erledigt");
+}
+
+/** KOMM-11 (APRÈS-A, ordre d'A 09.11 : « chaque Antrag rangé chez son décideur ») — les Anträge par service qui décide.
+ *  `R` = { entscheidet(drole, typ), entscheider(typ), label(drole) } (mêmes droits que la ligne des règles) : ce que JE décide d'abord
+ *  (« Du entscheidest »), puis un groupe par service décideur (le premier au rang), avec son icône. */
+const OBERSTE = Object.freeze(["chefin", "master", "admin", "teamleiter"]);
+export function antraegeNachDienst(antraege, drole, R = {}) {
+  const lab = R.label || ((d) => d);
+  const gruppen = new Map();
+  for (const a of antraege || []) {
+    const ich = typeof R.entscheidet === "function" && R.entscheidet(drole, a.typ);
+    const alle = nachRang((typeof R.entscheider === "function" && R.entscheider(a.typ)) || []);
+    const dienst = alle.filter((d) => !OBERSTE.includes(d));   // le service qui décide (Vorschuss → Lohnbuchhaltung), la GF seulement si personne d'autre
+    const erster = ich ? "ich" : dienst[0] || alle[0] || "offen";
+    if (!gruppen.has(erster)) gruppen.set(erster, { id: erster, ich: !!ich, label: ich ? "Du entscheidest" : erster === "offen" ? "Ohne Zuständigkeit" : lab(erster), antraege: [] });
+    gruppen.get(erster).antraege.push(a);
+  }
+  const l = [...gruppen.values()].map((g) => ({ ...g, ik: dienstIkone(g.id, g.label) }));
+  return l.sort((a, b) => (b.ich - a.ich) || String(a.label).localeCompare(String(b.label)));
+}
+/** Le compteur de Team (rail « Anträge ») : ce que CE profil décide — pas tous les Anträge ouverts. */
+export const antragFuerMich = (a, drole, rechte = null) => (rechte ? (rechte[a.typ] || []).includes(drole) : kannBearbeiten(drole, a.typ));
+/** Ouvrir L'Antrag cliqué : l'écran Anträge s'ouvre (go), puis sa ligne (.antrag-row[data-id]) est amenée au centre, marquée et focalisée. */
+export function antragFokus(id, versuche = 40) {
+  if (typeof document === "undefined" || !id) return;
+  const e = document.querySelector('.antrag-row[data-id="' + String(id).replace(/["\\]/g, "") + '"]');
+  if (!e) { if (versuche > 0) setTimeout(() => antragFokus(id, versuche - 1), 100); return; }
+  for (const x of document.querySelectorAll(".antrag-row[data-fokus]")) x.removeAttribute("data-fokus");
+  e.setAttribute("data-fokus", "1"); e.setAttribute("tabindex", "-1"); e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true });
 }
