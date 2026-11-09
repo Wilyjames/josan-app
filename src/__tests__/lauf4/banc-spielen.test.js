@@ -75,7 +75,10 @@ const BEFUNDE = {
   // Le monde VT2609 n'envoie jamais le plan (state:wa vide) : la semaine du
   // 23.11 est en cours le 26.11 et non envoyée, donc aucun avis ne part. Le
   // monde n'est pas touché ce soir (il nourrit d'autres attentes).
-  "2026-11-26|einsatzleiter|durchfuehrung|M01": ["NOTIFICATION"],
+  // 09.11.2026 (A tlca, audit fonctions) — CE CONSTAT QUITTE LA LISTE PAR REQUALIFICATION : le juge
+  // évalue désormais la condition de la cloche « Schicht erfasst » (wennPlanGesendet : la règle de l'app,
+  // glockeFuerMaGesendet, sur le monde d'avant) ; semaine non envoyée → aucun avis n'est DÛ, PASS mesuré.
+  // Une semaine envoyée sans cloche reste rouge : banc lauf4/audit-0911-glocke-bedingung.
   // 16.10.2026 — CE CONSTAT EST FERMÉ (BUGS-947, L12), et il quitte la liste
   // par le haut, comme le précédent du 14.10 : « l'entrée est RETIRÉE de la
   // liste, pas mise à vide — un écart nommé est un écart qui existe, et
@@ -194,7 +197,8 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
     // n'existe pour le MA avant « Plan senden » ; le monde n'envoie pas).
     // 06.11.2026 · train 23 — les deux mouvements ensemble : M03-B01 requalifié
     // (+1 PASS, 05.11) et durchfuehrung|M01 NOTIFICATION nommé (Wortlaut 558).
-    expect(TAG1.summe).toEqual({ PASS: 13, FAIL: 1 });
+    // 09.11.2026 (A tlca) : 13 → 14 PASS, 1 → 0 FAIL — durchfuehrung|M01 requalifié (voir BEFUNDE).
+    expect(TAG1.summe).toEqual({ PASS: 14 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {
