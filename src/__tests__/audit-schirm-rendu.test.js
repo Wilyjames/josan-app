@@ -574,7 +574,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "einsatzsteuerung/DispoFalten",
       "fuhrpark/FuhrparkWaechter",        // les Wächter ne peignent que l'alerte
       "koordination/KoordinationWaechter",
-      "kraftstoff/DateiLink",              // `if (!dateiId) return null`
+      "kraftstoff/DateiLink", "kraftstoff/FahrtenWahl", "kraftstoff/FreigabeFahrten",   // DateiLink : `if (!dateiId) return null` ; cs4n 09.11.2026 : sans jours de Schicht (FahrtenWahl) ou sans Anfrage multi-jours (FreigabeFahrten), rien à choisir — ils PEIGNENT dans kraftstoff/__tests__/cs4n-mehrtage-ma-schirm et cs4n-mehrtage-leitstand
       "kraftstoff/KraftstoffWaechter", "kraftstoff/LeitstandDoppelbelege",   // 27.10.2026 (R3.2) : sans Beleg refusé comme doublon, rien à décider — il PEINT dès qu’un essai attend (kraftstoff/__tests__/r32-doppelbeleg-sperre)
       "ln/LnPruefPanel",                   // liste vide
       // 30.09.2026 · Wortlaut 263 ② — `if (!dokument || !gabarit) return null`.

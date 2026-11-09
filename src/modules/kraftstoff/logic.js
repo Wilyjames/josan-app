@@ -2210,6 +2210,8 @@ export function fahrtenBis(schichten, gewaehlt, bisSchichtId, wegeJe = {}) {
 export function fahrtenFreigabeFehler(a, fahrtenFreigegeben) {
   if (fahrtenFreigegeben == null) return null;
   if (!Array.isArray(fahrtenFreigegeben)) return "Freigegebene Fahrten: ungültige Angabe.";
+  // Ne rien accorder, c'est « ablehnen » (avec son motif) ; 0 € voulu = des jours, montant 0.
+  if (!fahrtenFreigegeben.length) return "Mindestens eine Fahrt freigeben — sonst bitte ablehnen.";
   const nachId = new Map(fahrtenDerAnfrage(a).map((f) => [f.schichtId, f]));
   for (const f of fahrtenFreigegeben) {
     const v = f && nachId.get(clean(f.schichtId));
@@ -2262,4 +2264,13 @@ export function fahrtenText(fahrten, { immer = false } = {}) {
     return `${WT[d.getUTCDay()]} ${m[3]}.${m[2]}.${(+x.wege || 1) > 1 ? ` ×${+x.wege}` : ""}`;
   });
   return `${tage.join(", ")} · ${n} ${n === 1 ? "Fahrt" : "Fahrten"}`;
+}
+
+/** Le montant qui suit les trajets accordés (null si rien à proposer). */
+export function betragFuerWahl(a, wahl) {
+  const verlangt = fahrtenDerAnfrage(a);
+  const n = verlangt.reduce((s, f) => s + (+wahl[f.schichtId] || 0), 0);
+  if (a.betragJeFahrt != null && Number.isFinite(+a.betragJeFahrt)) return rund2(+a.betragJeFahrt * n);
+  const gesamt = wegeSumme(verlangt);
+  return a.betragVorschlag != null && gesamt > 0 ? rund2(+a.betragVorschlag * n / gesamt) : null;
 }
