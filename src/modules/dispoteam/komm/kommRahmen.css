@@ -1232,3 +1232,12 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette.teamapp .km-ng-start .km-ng-bild{--ab:var(--wa-knopf)}
 #komm-maquette.teamapp #clist .row .ics .km-stumm{display:inline-flex;color:var(--wa-meta)}
 #komm-maquette.teamapp #clist .row .ics .km-stumm svg{width:16px;height:16px}
+
+/* §36 · KOMM-12 ④ — « Weitergeleitet » (étiquette dans la bulle) et la fenêtre « Weiterleiten an … » (hors du cadre, sous body). */
+#komm-maquette.teamapp #msgs .bub .km-weiter-marke{display:flex;align-items:center;gap:4px;margin:0 0 2px;font-size:var(--fs-xs);font-style:italic;color:var(--wa-meta)}
+#komm-maquette.teamapp #msgs .bub .km-weiter-marke svg{width:14px;height:14px}
+.km-weiter-fenster .km-weiter-vorschau{margin:0 0 var(--sp-2);padding:var(--sp-2) var(--sp-3);border-left:4px solid var(--akzent);border-radius:6px;background:color-mix(in srgb,var(--akzent) 8%,transparent);white-space:pre-wrap;max-height:120px;overflow:auto}
+.km-weiter-fenster .km-weiter-liste{display:flex;flex-direction:column;max-height:min(50vh,360px);overflow:auto;margin:var(--sp-2) 0}
+.km-weiter-fenster .km-weiter-ziel{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-1);cursor:pointer}
+.km-weiter-fenster .km-weiter-ziel input{width:20px;height:20px;accent-color:#00a884}
+.km-weiter-fenster .km-weiter-zahl{margin-right:auto;align-self:center;font-size:var(--fs-sm);opacity:.7}
