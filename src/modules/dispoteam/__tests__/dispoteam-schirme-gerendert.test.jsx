@@ -31,10 +31,11 @@ describe("Dispo-Team · genährt malen die Schirme", () => {
   });
 
   it("die Leiste malt auf einem Schirm der Kommunikation-Zentrale, sonst nichts", () => {
-    const html = mal(<DispoTeamLeiste view="msgs" nav={NAV} account={account} dispoProfiles={dispoProfiles} dispoMsgs={[]} />);
+    // « wa » : msgs n'est plus un écran de la Zentrale (ordre de Wilfrid 08.11 23:52Z, Team remplace Mitteilungen).
+    const html = mal(<DispoTeamLeiste view="wa" nav={NAV} account={account} dispoProfiles={dispoProfiles} dispoMsgs={[]} />);
     expect(html).toContain('data-anker="dispoteam.leiste"');
     expect(html).toContain("Gerade niemand sonst verbunden");
-    expect(mal(<DispoTeamLeiste view="msgs" nav={NAV} dispoProfiles={dispoProfiles} />)).toBe("");
+    expect(mal(<DispoTeamLeiste view="wa" nav={NAV} dispoProfiles={dispoProfiles} />)).toBe("");
   });
 
   it("das Fenster fällt ohne Props nicht und nennt genährt den Kollegen", () => {

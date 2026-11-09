@@ -14,44 +14,50 @@ import { DISPO_ALLOW } from "../../../lib/roles.js";
 const NAV_PROD = [["KOMMUNIKATION", [["showroom", "Team"], ["wa", "WhatsApp"], ["unbest", "Bestätigungen"], ["durchfuehrung", "Durchführung"], ["msgs", "Mitteilungen"], ["antr", "Anträge"], ["abwesenheiten", "Abwesenheiten"]]]];
 const navFuer = (allow) => [["KOMMUNIKATION", NAV_PROD[0][1].filter(([v]) => allow.includes(v))]];
 
+// ORDRE DE WILFRID 08.11 23:52Z : « Mitteilungen löschen partout… Team le remplace ». Mitteilungen n'est plus ni carte, ni onglet de
+// Team, ni entrée du menu ; MitteilungenZentrale n'est plus montée nulle part (Team = juste le Chat) ; le courrier MA → Abteilung
+// s'ouvre dans Team › Postfach (le fil DispoFaden, dans la colonne du milieu) et toute cible {view:"msgs"} ouvre Team. Les bancs ci-dessous gardent ce qu'ils protégeaient : 6 cartes, Team en tête, Anträge à sa
+// place, aucun accès perdu — avec la nouvelle porte.
 describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () => {
   it("la bande montre 6 cartes, Team en tête, Anträge à sa place de prod, sans Mitteilungen", () => {
     const s = zentraleSicht("wa", NAV_PROD);
     expect(s.glieder.map((g) => g.view)).toEqual(["showroom", "wa", "unbest", "durchfuehrung", "antr", "abwesenheiten"]);
     expect(s.glieder[0].label).toBe("Team");
-    expect(s.glieder[0].unter).toBe("Chats und Mitteilungen.");
     expect(s.glieder.find((g) => g.view === "antr").label).toBe("Anträge");
-    expect(s.team).toBe(null);   // WhatsApp : pas d'onglets Team
+    expect(s.team == null).toBe(true);
   });
-  it.each(["showroom", "msgs"])("sur %s : carte Team active et onglets Chats · Mitteilungen", (view) => {
-    const s = zentraleSicht(view, NAV_PROD);
+  it("sur showroom : carte Team active, plus d'onglets « Chats · Mitteilungen » (ordre de Wilfrid 08.11 23:52Z)", () => {
+    const s = zentraleSicht("showroom", NAV_PROD);
     expect(s.glieder.find((g) => g.view === TEAM_KOPF).an).toBe(true);
     expect(s.glieder.filter((g) => g.an)).toHaveLength(1);
-    expect(s.team.map((t) => [t.view, t.label])).toEqual([["showroom", "Chats"], ["msgs", "Mitteilungen"]]);
-    expect(s.team.filter((t) => t.an).map((t) => t.view)).toEqual([view]);
+    expect(s.team == null).toBe(true);
+    expect(JSON.stringify(s)).not.toContain("Mitteilungen");
   });
   it.each(["wa", "unbest", "durchfuehrung", "antr", "abwesenheiten"])("%s garde sa carte, active, et aucun onglet Team", (view) => {
     const s = zentraleSicht(view, NAV_PROD);
     expect(s.glieder.find((g) => g.view === view).an).toBe(true);
-    expect(s.team).toBe(null);
+    expect(s.team == null).toBe(true);
     expect(s.glieder.find((g) => g.view === TEAM_KOPF).an).toBe(false);
   });
-  it("aucun écran retiré : msgs et antr restent dans la Zentrale et dans le menu de l'app", () => {
+  it("msgs n'est plus un écran de la Zentrale ni du menu ; aucune cible msgs ne monte MitteilungenZentrale, elle ouvre Team", () => {
     const k = ZENTRALEN.find((z) => z.id === "kommunikation");
-    expect(k.glieder.map((g) => g.view).sort()).toEqual(["abwesenheiten", "antr", "durchfuehrung", "msgs", "showroom", "unbest", "wa"]);
+    expect(k.glieder.map((g) => g.view).sort()).toEqual(["abwesenheiten", "antr", "durchfuehrung", "showroom", "unbest", "wa"]);
     const app = readFileSync("src/legacy/App.jsx", "utf8");
-    for (const v of ["showroom", "msgs", "antr", "wa", "unbest", "durchfuehrung", "abwesenheiten"]) expect(app.includes(`view==="${v}"&&`), v).toBe(true);
+    expect(app).not.toContain('["msgs","Mitteilungen"');
+    expect(app).toMatch(/if\(sitzung\.ansicht==="msgs"&&allow\.includes\("showroom"\)\)setView\("showroom"\);/);
+    expect(app).not.toMatch(/createPortal\(<div className="mz-mod"/);
+    const team = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
+    expect(team).not.toMatch(/MitteilungenZentrale|DispoPosteingang|MsgsView/);
+    expect(team).toMatch(/panel === "post" && postFaden \? <section className="km-postfach-voll" data-anker="team\.postfach\.faden"/);
+    for (const v of ["showroom", "antr", "wa", "unbest", "durchfuehrung", "abwesenheiten"]) expect(app.includes(`view==="${v}"&&`), v).toBe(true);
   });
-  it("sans Team, la tête du menu reste msgs (ordre d'avant)", () => {
-    const nav = [["K", [["wa", "WhatsApp"], ["msgs", "Mitteilungen"], ["antr", "Anträge"]]]];
-    expect(menueZentrale("msgs", nav).kopf).toBe(true);
-  });
-  it("le menu garde UNE entrée Kommunikation, qui compte tous ses écrans (Mitteilungen et Anträge compris)", () => {
+  it("le menu garde UNE entrée Kommunikation, qui compte ses écrans (Anträge compris)", () => {
     const kopf = menueZentrale("showroom", NAV_PROD);
     expect(kopf.kopf).toBe(true);
     expect(kopf.titel).toBe("Kommunikation");
-    expect(kopf.glieder).toEqual(expect.arrayContaining(["msgs", "antr"]));
-    for (const v of ["wa", "unbest", "durchfuehrung", "msgs", "antr", "abwesenheiten"]) expect(menueZentrale(v, NAV_PROD).kopf, v).toBe(false);
+    expect(kopf.glieder).toEqual(expect.arrayContaining(["antr"]));
+    expect(kopf.glieder).not.toContain("msgs");
+    for (const v of ["wa", "unbest", "durchfuehrung", "antr", "abwesenheiten"]) expect(menueZentrale(v, NAV_PROD).kopf, v).toBe(false);
   });
   it("pastille du menu : elle compte Anträge, et son clic mène à Anträge quand lui seul a un compte", () => {
     const kopf = menueZentrale("showroom", NAV_PROD);
@@ -61,24 +67,17 @@ describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () =
     const s = zentraleSicht("antr", NAV_PROD);
     expect(s.glieder.filter((g) => g.an).map((g) => g.view)).toEqual(["antr"]);
   });
-  it("chaque profil : les onglets suivent ses droits, aucun accès ne se perd", () => {
+  it("chaque profil : aucun accès ne se perd — qui avait Mitteilungen a Team (sa nouvelle porte), et Anträge reste joignable", () => {
     for (const [profil, allow] of Object.entries(DISPO_ALLOW)) {
+      if (allow.includes("msgs")) expect(allow.includes("showroom"), `${profil} : msgs sans Team`).toBe(true);
       const nav = navFuer(allow);
-      for (const v of ["showroom", "msgs", "antr"].filter((x) => allow.includes(x))) {
+      for (const v of ["showroom", "antr"].filter((x) => allow.includes(x))) {
         const s = zentraleSicht(v, nav);
         if (!s) continue;
-        // Atteignable depuis la bande : ses cartes, et les onglets de Team (via la carte Team).
-        const teamSicht = s.glieder.some((g) => g.view === TEAM_KOPF) ? zentraleSicht(TEAM_KOPF, nav) : null;
-        const erreichbar = new Set([...s.glieder.map((g) => g.view), ...(s.team || []).map((t) => t.view), ...((teamSicht && teamSicht.team) || []).map((t) => t.view)]);
-        for (const w of ["showroom", "msgs", "antr"]) expect(erreichbar.has(w), `${profil} : ${w}`).toBe(allow.includes(w));
+        const erreichbar = new Set(s.glieder.map((g) => g.view));
+        for (const w of ["showroom", "antr"]) expect(erreichbar.has(w), `${profil} : ${w}`).toBe(allow.includes(w));
       }
     }
-  });
-  it("sans Team dans le menu (droits retirés), Mitteilungen redevient une carte", () => {
-    const nav = [["K", [["wa", "WhatsApp"], ["msgs", "Mitteilungen"], ["antr", "Anträge"]]]];
-    const s = zentraleSicht("msgs", nav);
-    expect(s.glieder.map((g) => g.view)).toEqual(["msgs", "wa", "antr"]);
-    expect(s.team).toBeUndefined();
   });
 });
 
@@ -86,34 +85,25 @@ describe("KOMM · Team remplace Showroom et Mitteilungen ; Anträge reste", () =
 const kinder = (el) => { const c = el && el.props ? el.props.children : null; return (Array.isArray(c) ? c.flat(Infinity) : [c]).filter((x) => x && typeof x === "object"); };
 const finde = (el, test, aus = []) => { if (!el || typeof el !== "object") return aus; if (test(el)) aus.push(el); for (const k of kinder(el)) finde(k, test, aus); return aus; };
 
-describe("KOMM · ZentraleBand rend les onglets Team", () => {
-  it("un clic sur un onglet passe par go(view) ; l'onglet ouvert ne relance rien", () => {
+describe("KOMM · ZentraleBand : plus d'onglets Team (ordre de Wilfrid 08.11 23:52Z)", () => {
+  it("sur Team : 6 cartes, Team active, ni « Chats · Mitteilungen » ni onglet msgs ; un clic de carte passe par go(view)", () => {
     const appels = [];
-    const baum = ZentraleBand({ view: "msgs", nav: NAV_PROD, go: (v) => appels.push(v) });
-    const leiste = finde(baum, (e) => e.props && e.props["data-anker"] === "zentrale.kommunikation.team");
-    expect(leiste).toHaveLength(1);
-    const reiter = finde(leiste[0], (e) => e.type === "button");
-    expect(reiter.map((b) => b.props["data-anker"])).toEqual(["zentrale.kommunikation.team.showroom", "zentrale.kommunikation.team.msgs"]);
-    expect(reiter.map((b) => b.props["aria-current"])).toEqual([undefined, "page"]);
-    reiter[1].props.onClick(); reiter[0].props.onClick();
-    expect(appels).toEqual(["showroom"]);
+    const baum = ZentraleBand({ view: "showroom", nav: NAV_PROD, go: (v) => appels.push(v) });
+    expect(finde(baum, (e) => e.props && e.props["data-anker"] === "zentrale.kommunikation.team")).toHaveLength(0);
     const html = renderToStaticMarkup(baum);
     expect((html.match(/class="zentrale-glied[ "]/g) || [])).toHaveLength(6);
-    expect(html).toContain(">Chats<");
-    expect(html).toContain(">Mitteilungen<");
+    expect(html).not.toContain(">Mitteilungen<");
+    expect(html).not.toContain("zentrale.kommunikation.msgs");
+    expect(html).not.toContain("zentrale.kommunikation.team.msgs");
     expect(html).toContain("zentrale.kommunikation.antr");
-    expect(html).not.toContain("zentrale.kommunikation.team.antr");
     expect(html).toMatch(/Ressort · 6 Module/);
+    const karte = finde(baum, (e) => e.props && e.props["data-anker"] === "zentrale.kommunikation.wa" && typeof e.props.onClick === "function");
+    if (karte.length) { karte[0].props.onClick(); expect(appels).toEqual(["wa"]); }
   });
   it.each(["wa", "antr"])("sur %s, pas de barre d'onglets Team", (v) => {
     const html = renderToStaticMarkup(ZentraleBand({ view: v, nav: NAV_PROD, go: () => {} }));
     expect(html).not.toContain("zentrale-team");
     expect(html).toContain(`zentrale.kommunikation.${v}`);
-  });
-  it("sur WhatsApp, pas de barre d'onglets Team (témoin d'avant)", () => {
-    const html = renderToStaticMarkup(ZentraleBand({ view: "wa", nav: NAV_PROD, go: () => {} }));
-    expect(html).not.toContain("zentrale-team");
-    expect(html).toContain("zentrale.kommunikation.wa");
   });
 });
 
