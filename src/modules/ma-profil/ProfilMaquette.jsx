@@ -47,6 +47,7 @@ import { fgPlanGeaendert } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
+import ProfilTeamNachweise from "./ProfilTeamNachweise.jsx";
 import { BUERO_SPALTEN } from "./spalten.js";
 import { PROFIL_STIL } from "./profilStil.js";
 
@@ -485,6 +486,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             <small className="mx-prof-sm">{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>
           </span>
         </div>)}
+        {/* B.finitions-ma 09.11 : les Lesebestätigungen du Team-Chat comme Nachweis (ex-MaGruppenNachweise) ; jamais sous viewAs : la RPC lit le compte connecté */}
+        {!viewAs && <ProfilTeamNachweise />}
       </div>
     </section>);
   const sAnz = (
