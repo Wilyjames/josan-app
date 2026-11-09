@@ -46,7 +46,7 @@ export const LN_MODUL_CSS = `
 .ln-mgmt[data-anker="ln"] .kv,.ln-kopf-ring b{font-variant-numeric:tabular-nums}
 .ln-mgmt[data-anker="ln"]>.ln-kopf{order:-5}
 .ln-mgmt[data-anker="ln"]>.kpis{order:-4}
-.ln-mgmt[data-anker="ln"]>.ln-bereiche{order:-3}
+.ln-mgmt[data-anker="ln"]>.ln-bereiche,.ln-mgmt[data-anker="ln"]>.msuche{order:-3}
 .ln-mgmt[data-anker="ln"]>.plan-toolbar{order:-2}
 /* — le Kopf, comme la « Lage » : ivoire chaud, filet or, un seul geste — */
 .ln-kopf{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;padding:24px 28px;border-radius:22px;border:1px solid color-mix(in srgb,var(--akzent) 18%,transparent);background:color-mix(in srgb,var(--akzent) 8%,var(--flaeche));box-shadow:0 1px 0 color-mix(in srgb,var(--flaeche) 80%,transparent) inset,0 18px 40px -24px color-mix(in srgb,var(--tinte) 28%,transparent);overflow:hidden}

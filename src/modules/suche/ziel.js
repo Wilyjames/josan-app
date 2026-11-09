@@ -54,6 +54,8 @@ export function zielAnwenden(wurzel, schluessel, { markeMs = MARKE_MS } = {}) {
   if (!treffer) return null;
   // Une clé posée sur une CELLULE (quand la ligne ne peut pas la porter) marque sa ligne entière.
   const el = (treffer.tagName === "TD" && treffer.closest && treffer.closest("tr")) || treffer;
+  // Une ligne rangée dans un <details> fermé (« déjà fait », « archive ») s'ouvre d'abord.
+  for (let d = el.closest && el.closest("details"); d; d = d.parentElement && d.parentElement.closest ? d.parentElement.closest("details") : null) if (!d.open) d.open = true;
   try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch { /* jsdom */ }
   el.setAttribute("data-suchziel", "an");
   if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");

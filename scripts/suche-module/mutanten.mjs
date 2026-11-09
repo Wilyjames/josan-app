@@ -19,6 +19,12 @@ const M = [
   { modul: "Commun · cellule → ligne", datei: "src/modules/suche/ziel.js",
     alt: '(treffer.tagName === "TD" && treffer.closest && treffer.closest("tr")) || treffer', neu: "treffer",
     banc: "src/modules/suche/__tests__/ziel.test.js" },
+  { modul: "LN · boxes qui ne comptent pas", datei: "src/modules/ln/sucheQuellen.js",
+    alt: "filter((b) => b && b.zaehlt && s(b.key))", neu: "filter((b) => b && s(b.key))",
+    banc: "src/modules/ln/__tests__/suche-quellen-ln.test.js" },
+  { modul: "LN · A-Nr des jours de la box", datei: "src/modules/ln/sucheQuellen.js",
+    alt: "[s(o.anr), ...liste(o.tage).map((t) => s(t && t.anr))]", neu: "[s(o.anr)]",
+    banc: "src/modules/ln/__tests__/suche-quellen-ln.test.js" },
 ];
 let gruen = 0;
 for (const m of M) {
