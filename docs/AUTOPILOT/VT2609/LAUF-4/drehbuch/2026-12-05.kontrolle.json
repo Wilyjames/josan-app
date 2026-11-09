@@ -1362,7 +1362,7 @@
      "filter": {
       "key": "eq.state:chatindex"
      },
-     "quelle": "src/modules/chat/repository.js:1494"
+     "quelle": "src/modules/chat/repository.js:1496"
     }
    },
    "erwartet": {

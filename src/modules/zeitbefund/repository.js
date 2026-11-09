@@ -1007,8 +1007,8 @@ const _roh = {
     const rFehler = nachtragRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
-    if (aFehler) throw new Error(aFehler); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund });   // ⑨
-    if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND);
+    if (aFehler) throw new Error(aFehler);
+    if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund });   // ⑨ : nach dem Grund des Nachtrags
     const belegRef = belegNorm(beleg);
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
