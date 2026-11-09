@@ -78,7 +78,11 @@ export function useAnfragen({ data = null, drole = null, ansichten = [], schreib
   const quellen = useQuellen({ arten: artenVorab, drole, michId, marke, data, msgs, antraege, lnState });
   const schlange = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte, quellen, mitarbeiter, topics }),
     [drole, ansichten, schreibRechte, quellen, mitarbeiter, topics]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const zahlen = useMemo(() => warteschlangeZahlen(schlange.zeilen), [schlange.zeilen]);
+  // 09.11 (Wilfrid : « Anfragen reste juste avec les Anfragen des Mitarbeiter ») : les Nachrichten (fil MA → Abteilung, ancien
+  //  brett msgs) ne sont plus une Anfrage — elles vivent dans Team (Postfach, fil du Mitarbeiter). La file Team ne les montre plus.
+  const zeilen = useMemo(() => schlange.zeilen.filter((x) => x.art !== "nachricht"), [schlange.zeilen]);
+  const arten = useMemo(() => schlange.arten.filter((a) => a !== "nachricht"), [schlange.arten]);
+  const zahlen = useMemo(() => warteschlangeZahlen(zeilen), [zeilen]);
   const auffrischen = () => { setMarke((m) => m + 1); queryClient.invalidateQueries({ queryKey: ["chat-abt-buero"] }); };
-  return { zeilen: schlange.zeilen, arten: schlange.arten, zahlen, auffrischen, laedt: schlange.ungelesen.length > 0 && schlange.zeilen.length === 0 };
+  return { zeilen, arten, zahlen, auffrischen, laedt: schlange.ungelesen.length > 0 && schlange.zeilen.length === 0 };
 }

@@ -33,6 +33,15 @@ describe("Team › Anfragen natif", () => {
     expect(u).toContain("export function useQuellen(");
     expect(u).toContain("anfragenWarteschlange({ drole, ansichten, schreibRechte, quellen, mitarbeiter, topics })");
   });
+  it("Wilfrid (09.11) : « Anfragen reste juste avec les Anfragen des Mitarbeiter » — plus de Nachrichten dans la file de Team, ni ligne ni puce ; une rubrique Anfragen s'ouvre sur la FILE", () => {
+    const u = lies("../../mitteilungen/useAnfragen.js");
+    expect(u).toContain('const zeilen = useMemo(() => schlange.zeilen.filter((x) => x.art !== "nachricht"), [schlange.zeilen]);');
+    expect(u).toContain('const arten = useMemo(() => schlange.arten.filter((a) => a !== "nachricht"), [schlange.arten]);');
+    expect(u).toContain("return { zeilen, arten, zahlen, auffrischen,");
+    const t = lies("../komm/KommTeam.jsx");
+    expect(t).toContain('const panelWahl = (k) => { setPanel(k); setAnsicht("list");');
+    expect(t).not.toMatch(/setAnsicht\(k === "anfr" \? "thread"/);
+  });
 });
 
 describe("« Alle Mitarbeiter » · nom et photo", () => {

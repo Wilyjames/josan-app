@@ -1075,3 +1075,21 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette.teamapp .km-fk .who>.av.soft{color:var(--h,var(--akzent));background:color-mix(in srgb,var(--h,var(--akzent)) 14%,var(--flaeche))}
 #komm-maquette.teamapp .km-post-erkl{display:inline-flex;align-items:center;min-height:var(--tap);padding:0;border:0;background:none;color:var(--link,var(--akzent));font:inherit;font-weight:650;cursor:pointer}
 #komm-maquette.teamapp .km-post-erkl:hover{text-decoration:underline}
+
+/* ---- §32 · KOMM-12 passe tablettes (A, 09.11 : 412 / 712 / 768 / 1194, clair et sombre) ----
+   ① un aperçu ou un nom trop long finit par « … », il n'est plus tranché au milieu d'une lettre */
+#komm-maquette.teamapp .row :is(.pv,.nm){text-overflow:ellipsis}
+/* ② le rond « J » de Josan (fixe, en bas à droite) couvrait l'envoi de 600 à 760 px (712 portrait) : la saisie lui laisse son couloir,
+      celle de Team (#form) comme celle d'un fil Postfach / Baustelle ; au téléphone il vit dans la barre du bas (pas de couloir) */
+@media (min-width:600px){
+  body:has([data-anker="josan-knopf"]) #komm-maquette.teamapp #form{padding-right:60px;box-sizing:border-box}
+  body:has([data-anker="josan-knopf"]) #komm-maquette.teamapp .km-postfach-voll .dispo-chat .chat-input{padding-right:72px}
+  body:has([data-anker="josan-knopf"]) #komm-maquette.teamapp .km-postfach-voll .dispo-chat .sec-b>.hint:last-child{margin-right:72px}
+}
+/* ③ l'avatar d'un Mitarbeiter dans l'en-tête de son fil : SA couleur (comme dans la liste), pas l'or du groupe */
+#komm-maquette.teamapp [data-anker="team.ma.kopf"] .who>.av{color:#fff;background:var(--ab);box-shadow:none}
+/* ④ 721–900 px de Team (768 portrait) : le panneau de droite (Gruppeninfo, Suche…) se pose PAR-DESSUS le fil (KOMM-10 U2), mais une règle
+      plus forte le laissait sur la 3ᵉ colonne de la grille (0 px) : 14 px de large, son contenu débordait de l'écran. Il sort de la grille. */
+@container komm (min-width:721px) and (max-width:900px){
+  #komm-maquette.teamapp .app>#right.right{grid-column:auto;grid-row:auto;width:min(var(--km-rechts-max),calc(100% - var(--sp-4) * 2))}
+}
