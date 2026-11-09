@@ -3,6 +3,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import TeamChats from "../TeamChats.jsx";
+import TeamFuerDich from "../TeamFuerDich.jsx";
 import { mitteilungsZeilen } from "../chatsZeilen.js";
 
 const Z = [
@@ -18,12 +19,16 @@ describe("Team MA · Mitteilungen et Archiviert", () => {
     expect(m[1].zeit).toBe("Montag");
     expect(mitteilungsZeilen(undefined, JETZT)).toEqual([]);
   });
-  it("M27 vue : le segment est actif et SES lignes remplacent la liste (pas de héros, pas de chat)", () => {
-    const h = renderToStaticMarkup(<TeamChats zeilen={Z} tab="bell" mitteilungen={mitteilungsZeilen([{ id: "n1", titel: "Neu", text: "T", gelesen_am: null }], JETZT)} zahlen={{ mitteilungen: 20 }} />);
-    expect(h).toMatch(/data-v="bell" aria-pressed="true"/);
-    expect(h).toMatch(/data-v="list" aria-pressed="false"/);
-    expect(h).toContain("ma-team-b1.mitteilung");
-    expect(h).not.toContain("BS-014 Nordring");
+  // FIX-TEAM 09.11 (ordre de Wilfrid 23:52Z, relayé par A : « Mitteilungen löschen partout… Team le remplace ») : la pilule disparaît,
+  //  ses lignes vivent dans Für dich › Hinweise (rien de perdu). MUTANT : la pilule remise → ROUGE.
+  it("M27 vue (09.11) : plus de pilule Mitteilungen ; les lignes sont dans Für dich › Hinweise", () => {
+    const h = renderToStaticMarkup(<TeamChats zeilen={Z} zahlen={{ mitteilungen: 20 }} />);
+    expect(h).not.toMatch(/data-v="bell"/);
+    expect(h).not.toContain("Mitteilungen");
+    const f = renderToStaticMarkup(<TeamFuerDich daten={{ n: 0, ts1: [], tausch: [], gruppen: [] }} hinweise={mitteilungsZeilen([{ id: "n1", titel: "Neu", text: "T", gelesen_am: null }], JETZT)} />);
+    expect(f).toContain("ma-team-b1.hinweise");
+    expect(f).toContain("ma-team-b1.mitteilung");
+    expect(f).not.toMatch(/data-v="bell"/);
   });
   it("M27 vue : sans Mitteilung, un état vide dit la vérité", () => {
     expect(renderToStaticMarkup(<TeamChats zeilen={Z} tab="bell" />)).toContain("Keine Mitteilungen");

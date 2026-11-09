@@ -47,7 +47,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
   breit = false, rechts = null }) {
   const z = { chats: 0, fuerDich: 0, mitteilungen: 0, archiviert: 0, ...zahlen };
   const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
-  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich], ["bell", "Mitteilungen", z.mitteilungen]];
+  const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
   const liste = (
     <div className="mx-tph mx-team">
       <AntraegeKnopf onAntraege={onAntraege} nurLesen={nurLesen} />
