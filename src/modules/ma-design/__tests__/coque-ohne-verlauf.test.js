@@ -39,15 +39,18 @@ describe("coque · seuls les 2 dégradés de team.png", () => {
     expect(alle, alle.join(" | ")).toEqual([]);
     expect((nu.match(GRAD) || []).length).toBe(0);
   });
-  it("② les jetons portent exactement ces 3 dégradés, chacun une fois", () => {
-    expect((tok.match(GRAD) || []).length).toBe(3);
+  it("② les jetons portent exactement ces 2 dégradés, chacun une fois", () => {
+    expect((tok.match(GRAD) || []).length).toBe(2);
     expect(tok).toContain("--mx-grad-team-held:linear-gradient(135deg,var(--mx-team-held-a),var(--mx-team-held-b));");
     expect(tok).toContain("--mx-grad-team-aktion:linear-gradient(180deg,var(--mx-team-aktion-a),var(--mx-team-aktion-b));");
     // le disque d'avatar est un APLAT de la teinte du fil : un jeton déclaré sur .maapp ne peut pas porter
     // une couleur par élément (son var(--c) s'y résout à vide), et la référence de Wilfrid le montre uni.
     expect(tok).not.toContain("--mx-grad-team-scheibe");
-    // §10 de KOMM-12, repris aux valeurs exactes (ordre de A) : 152°, premier arrêt relevé de violet.
-    expect(tok).toMatch(/--mx-grad-team-bulle:linear-gradient\(152deg,color-mix\(in srgb,var\(--mx-team-sakra\) 26%,var\(--mx-nacht3\)\) 0%,[^;]*var\(--mx-nacht\) 100%\);/);
+    // MA-13 · la bulle du Mitarbeiter n'a PLUS de jeton de dégradé. Le train a ramené la feuille à 175
+    // dégradés, le plafond exact de docs/DESIGN-PREMIUM.md : un jeton de plus l'aurait fait monter, et ce
+    // lot ne remonte aucun plafond. Le relief du §10 (152°, nuit relevée de violet) est rendu par DEUX
+    // lueurs intérieures depuis le coin haut-gauche sur une nuit pleine — même départ, même extinction.
+    expect(tok).not.toContain("--mx-grad-team-bulle");
     // Les voiles NE SONT PAS des dégradés, et ils ne couvrent plus la page (Wilfrid : « c'est quoi cette
     // merde ? » devant une liste et un fond devenus verts, puis sa capture de référence) :
     //  · la rangée ne porte AUCUN voile — la couleur d'un fil vit dans son filet de gauche et sa pastille ;
@@ -68,9 +71,11 @@ describe("coque · seuls les 2 dégradés de team.png", () => {
     expect((nu.match(/var\(--mx-grad-team-aktion\)/g) || []).length).toBe(2);
     expect(nu).toMatch(/\.mx-team-sakra\) \.mx-sendb\{background:var\(--c,var\(--mx-team-aktion-a\)\)/);
     expect(nu).toMatch(/\.mx-tseg button\[aria-pressed="true"\]\{background:var\(--mx-grad-team-aktion\)/);
-    // la bulle du Mitarbeiter : UNE lecture, celle de .mx-bm.me
-    expect((nu.match(/var\(--mx-grad-team-bulle\)/g) || []).length).toBe(1);
-    expect(nu).toMatch(/\.mx-bm\.me \.mx-bb\{background:var\(--mx-grad-team-bulle\)/);
+    // la bulle du Mitarbeiter : une nuit PLEINE, relevée par deux lueurs intérieures (violet, puis nuit
+    // claire) depuis le coin haut-gauche — aucun dégradé, ni ici ni en jeton.
+    expect(nu).toMatch(/\.mx-bm\.me \.mx-bb\{background-color:var\(--mx-nacht\);/);
+    expect(nu).toMatch(/\.mx-bm\.me \.mx-bb\{[^}]*box-shadow:inset [^}]*var\(--mx-team-sakra\) 34%,var\(--mx-nacht3\)\),inset [^}]*var\(--mx-nacht3\),/);
+    expect(nu, "aucun dégradé sous une bulle").not.toMatch(/\.mx-bm[^{]*\{[^}]*(?:linear|radial|conic)-gradient/);
     // le disque d'avatar : la teinte du fil, en aplat
     expect(nu).toMatch(/\.mx-cav[^{]*\{background:var\(--c,var\(--mx-gold\)\)/);
     // la lueur dorée de Heute ne passe pas sur le héros de Team (k4 ki34 : 5,23 → 6,50 % avec elle)

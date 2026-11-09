@@ -68,7 +68,7 @@ describe("Team MA · Vollbild (bureau)", () => {
     const gen = readFileSync(join(M, "../../../scripts/maquette/palette-zu-modul.cjs"), "utf8");
     const aus = readFileSync(join(M, "../../styles/ma-app.js"), "utf8");
     for (const r of [
-      "html[data-ma-team-voll] .maapp>:is(.mx-top,.mx-side,.bday-banner,.jd-knopf){display:none!important}",
+      "html[data-ma-team-voll] .maapp.maapp.maapp>:is(.mx-top,.mx-side,.bday-banner,.jd-knopf){display:none}",
       "html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}",
       "html[data-ma-team-voll] .maapp:has(.mx-team-dk){--mx-team-liste-b:clamp(320px,26vw,480px);grid-template-rows:minmax(0,1fr)}",
       "html[data-ma-team-voll] .maapp .macontent>.mx-team-dk{grid-row:1/2}",

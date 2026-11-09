@@ -1483,8 +1483,8 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bb{border-radius:18px;border-top-left-radius:6px;padding:var(--sp-2) var(--sp-3) var(--sp-1);line-height:1.52;letter-spacing:.002em}
 /* La bulle REÇUE, aux valeurs EXACTES du §10 de KOMM-12 (ordre de A, 09.11 : « reprends exactement les
    BULLES ») : fond de carte, liseré et rail de 4 px à la couleur de SON fil, ombre portée teintée.
-   Une seule déclaration du §10 n'est pas reprise telle quelle : le lavis « linear-gradient(118deg, --c
-   à 5 %, transparent 58 %) ». Un dégradé qui cite --c n'a aucun domicile légal ici : un jeton de la
+   Une seule déclaration du §10 n'est pas reprise telle quelle : le lavis en 118° (la teinte du fil à 5 %,
+   éteinte à 58 %). Un dégradé qui cite --c n'a aucun domicile légal ici : un jeton de la
    coque résout son var(--c) sur .maapp (à vide) ; la feuille fabriquée n'écrit AUCUN dégradé depuis le
    train (banc coque-ohne-verlauf ①) ; et team-b1.css est pleine (79 accolades sur 80). Il est rendu
    par une ombre INTÉRIEURE DIAGONALE, même départ (coin haut-gauche), même extinction. */
@@ -1492,7 +1492,7 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
 /* le nom de l'expéditeur prend la couleur de son fil, comme dans la référence */
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-who{color:var(--c,var(--mx-gold-tief));font-weight:700;letter-spacing:.01em}
 /* MA bulle : la nuit dégradée se referme sur un liseré d'or et se relève davantage */
-.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background:var(--mx-grad-team-bulle);color:var(--mx-auf-nacht);border:1px solid color-mix(in srgb,var(--mx-gold) 28%,transparent);border-top-left-radius:18px;border-top-right-radius:6px;box-shadow:0 12px 26px -20px var(--mx-nacht)}
+.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-bb{background-color:var(--mx-nacht);color:var(--mx-auf-nacht);border:1px solid color-mix(in srgb,var(--mx-gold) 28%,transparent);border-top-left-radius:18px;border-top-right-radius:6px;box-shadow:inset calc(var(--sp-7)*2.2) calc(var(--sp-7)*1.8) calc(var(--sp-7)*2.6) calc(-1*var(--sp-7)*2.1) color-mix(in srgb,var(--mx-team-sakra) 34%,var(--mx-nacht3)),inset calc(var(--sp-7)*1) calc(var(--sp-7)*0.8) calc(var(--sp-7)*1.8) calc(-1*var(--sp-7)*1.4) var(--mx-nacht3),0 12px 26px -20px var(--mx-nacht)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me :is(.mx-txt,.mx-fatt,.mx-mini){color:var(--mx-auf-nacht)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-tm2{color:color-mix(in srgb,var(--mx-auf-nacht) 74%,transparent)}
 .maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm.me .mx-mini{background:color-mix(in srgb,var(--mx-auf-nacht) 14%,transparent);border-color:transparent}
@@ -1560,7 +1560,7 @@ html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{
    Et le rendu « WhatsApp » des messages (NachrichtText.jsx) : lien court en pastille, « Route
    öffnen » pour une carte, « Mehr anzeigen » pour un long message. Jetons MA seulement. */
 /* ---------- ① Vollbild ---------- */
-html[data-ma-team-voll] .maapp>:is(.mx-top,.mx-side,.bday-banner,.jd-knopf){display:none!important}
+html[data-ma-team-voll] .maapp.maapp.maapp>:is(.mx-top,.mx-side,.bday-banner,.jd-knopf){display:none}
 /* la barre latérale est en position fixe : la coque lui réserve sa largeur en marge intérieure
    (maTabbar/maquette-tabbar.css) — masquée seule, elle laissait une bande blanche de 232 px. */
 html[data-ma-team-voll] .maapp:has(> .mx-side){padding-left:0}

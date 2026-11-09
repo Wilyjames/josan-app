@@ -32,10 +32,15 @@ const sicht = (p, s) => p.evaluate((q) => { const e = document.querySelector(q);
     pruefe("1440 · l'attribut est posé", await p.evaluate(() => document.documentElement.hasAttribute("data-ma-team-voll")));
     pruefe("1440 · la barre latérale s'efface", (await sicht(p, ".maapp > .mx-side")) === "weg");
     pruefe("1440 · l'en-tête de page s'efface", (await sicht(p, ".maapp > .mx-top")) === "weg");
-    pruefe("1440 · la liste part du bord gauche", await p.evaluate(() => Math.round(document.querySelector(".mx-tl").getBoundingClientRect().left) === 0));
-    pruefe("1440 · la liste gagnait " + avant + " px de coque", avant > 0);
-    pruefe("1440 · le fil occupe le reste jusqu'au bord droit", await p.evaluate(() => Math.abs(document.querySelector(".mx-tc").getBoundingClientRect().right - window.innerWidth) < 2));
-    pruefe("1440 · la hauteur entière est prise", await p.evaluate(() => Math.abs(document.querySelector(".mx-team-dk").getBoundingClientRect().height - window.innerHeight) < 2));
+    // MA-13 · 09.11 : en plein écran les deux panneaux FLOTTENT (coins arrondis, ombre portée) dans une
+    // gouttière de --mx-team-rand, 8 à 24 px selon la largeur. La sonde ne jure donc plus sur « 0 », mais
+    // sur cette gouttière LUE sur la page : le retour des 232 px de coque la fait rougir tout autant.
+    const rand = await p.evaluate(() => Math.round(parseFloat(getComputedStyle(document.querySelector(".maapp")).paddingLeft)));
+    pruefe("1440 · la gouttière est celle du plein écran (" + rand + " px), pas la coque", rand > 0 && rand <= 24);
+    pruefe("1440 · la liste part du bord gauche", await p.evaluate((r) => Math.abs(document.querySelector(".mx-tl").getBoundingClientRect().left - r) < 2, rand));
+    pruefe("1440 · la liste gagnait " + avant + " px de coque", avant > rand);
+    pruefe("1440 · le fil occupe le reste jusqu'au bord droit", await p.evaluate((r) => Math.abs(document.querySelector(".mx-tc").getBoundingClientRect().right - (window.innerWidth - r)) < 2, rand));
+    pruefe("1440 · la hauteur entière est prise", await p.evaluate((r) => Math.abs(document.querySelector(".mx-team-dk").getBoundingClientRect().height - (window.innerHeight - 2 * r)) < 2, rand));
     pruefe("1440 · « Anträge & Belege » reste visible", (await sicht(p, '[data-anker="ma-team-b1.antraege-voll"]')) === "da");
     pruefe("1440 · la sortie reste visible", (await sicht(p, '[data-anker="ma-team-b1.vollbild.zurueck"]')) === "da");
     // la tête de colonne ne part pas avec le défilement

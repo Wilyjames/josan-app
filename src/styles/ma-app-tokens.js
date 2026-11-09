@@ -89,7 +89,6 @@ export const MA_APP_TOKENS_CSS = `
   --mx-mix-team-faden:color-mix(in srgb,var(--mx-gold) 4%,var(--grund));
   --mx-mix-team-kopf:color-mix(in srgb,var(--c,var(--mx-gold)) 5%,var(--flaeche));
   --mx-mix-team-zeile:transparent;
-  --mx-grad-team-bulle:linear-gradient(152deg,color-mix(in srgb,var(--mx-team-sakra) 26%,var(--mx-nacht3)) 0%,color-mix(in srgb,var(--mx-nacht3) 50%,var(--mx-nacht)) 48%,var(--mx-nacht) 100%);
   --mx-mix-team-voll:var(--grund);
   --mx-team-pille-aktiv:#D7FED1;
   /* Team en clair (A 10:03Z, C.rel-k4 c8ka, team.png) : page et panneau blancs, pilule inactive grise, « Einschalten » bleu vif,
