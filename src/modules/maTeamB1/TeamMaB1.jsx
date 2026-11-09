@@ -22,7 +22,7 @@ import { unterSchirmZiel } from "./teamUnterSchirm.js";
 import MaTeamUnterSchirm from "../maTeamB2/MaTeamUnterSchirm.jsx";
 import AlleMitarbeiterKanal from "../chat/components/AlleMitarbeiterKanal.jsx";
 import TeamGruppen from "../chat/components/TeamGruppen.jsx";
-import SakraKanal from "../ln/components/SakraKanal.jsx";
+// 09.11.2026 (Wilfrid) : l ancien SakraKanal n est plus monté dans Team — le fil Sakra est TeamSakra (MaTeamUnterSchirm art="sakra").
 import MaAnschlaege from "../anschlaege/components/MaAnschlaege.jsx";
 import { BrettAlsKanal } from "../anschlaege/brettKanal.js";
 import { istSakra } from "../ln/logic.js";
@@ -199,9 +199,9 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const unterEl = ansicht === "unter" && unter ? <MaTeamUnterSchirm art={unter.art} id={unter.id} me={me} istSakra={istSakra(data, name)}
     baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} /> : null;
   if (unterEl && !breit) return unterEl;
-  if (ansicht === "alle") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} /></div>;
+  if (ansicht === "alle") return <AlleMitarbeiterKanal tt={tt} nurLesen={nurLesen} toast={toast} palette onZurueck={zurueck} />;   // 09.11 Wilfrid : le fil premium de Team
   if (ansicht === "gruppen") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><TeamGruppen tt={tt} toast={toast} nurLesen={nurLesen} /></div>;
-  if (ansicht === "sakra") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><SakraKanal data={data} mich={me || {}} toast={toast} /></div>;
+  if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;   // 09.11 Wilfrid : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
   const fdZahl = fd.daten ? fd.daten.n : offen.n;

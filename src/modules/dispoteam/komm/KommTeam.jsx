@@ -26,7 +26,7 @@ import { Menue, RechtsPanel } from "./KommMenue.jsx";
 import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben, mitgliederZeile } from "./kommAnsicht.js"; import { usePlatzhalter } from "./usePlatzhalter.js"; import { ueberlaufRef } from "../../gemeinsam/ueberlauf.js"; import VollbildLeiste from "./KommVollbild.jsx";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
-import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, verweisKandidaten } from "../logic.js";
+import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, verweisKandidaten, dtAusstehendNehmen, OEFFNEN_EREIGNIS } from "../logic.js";
 import { hakenStand, reaktionenListe, zitatBauen } from "../modern.js";
 import { useSichtbar, useMinute } from "../hooks.js";
 import { dispoGruppeRepository, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
@@ -389,8 +389,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const [panel, setPanel] = useState("chats");
   const [filter, setFilter] = useState("alle");
   const [q, setQ] = useState("");
-  const [cur, setCur] = useState(start || FIX.team);
-  const [ansicht, setAnsicht] = useState("list"); const [postFaden, setPostFaden] = useState(null); const [anfrVoll, setAnfrVoll] = useState(false); const [anfrAuf0, setAnfrAuf0] = useState(0);   // un fil MA → Abteilung ouvert dans la colonne du milieu (Postfach)
+  const [ausstehend0] = useState(() => dtAusstehendNehmen()); const [cur, setCur] = useState(ausstehend0 ? "dm:" + ausstehend0 : (start || FIX.team));   // 09.11 : le bouton du haut / la cloche ouvrent Team sur la personne
+  const [ansicht, setAnsicht] = useState(ausstehend0 ? "thread" : "list"); const [postFaden, setPostFaden] = useState(null); const [anfrVoll, setAnfrVoll] = useState(false); const [anfrAuf0, setAnfrAuf0] = useState(0);   // un fil MA → Abteilung ouvert dans la colonne du milieu (Postfach)
   const mobil = useResthoehe(rahmen, ansicht);
   // B6–B9 (KOMM-DESIGN-8) : le panneau de droite (« info » | « search » | "") et les menus de la liste (leftMenu, chatMenu).
   const [rechts, setRechts] = useState(""); if (anfrAuf !== anfrAuf0) { setAnfrAuf0(anfrAuf); if (anfrAuf && anfr) { setPanel("anfr"); setCur(""); setRechts(""); setAnfrVoll(true); setAnsicht("thread"); } }   // KOMM-11 : une cible {view:"msgs"} (App) ouvre Team › Anfragen (valeur précédente, pas d'effet)
@@ -710,7 +710,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (String(id).startsWith("bs:")) { const k = String(id).slice(3); if (typeof ziel === "function") ziel({ view: "msgs", konvId: k }); else if (typeof go === "function") go("msgs"); return; }   // KOMM-DESIGN-4 : le fil de chantier sur son écran de prod
     if (marke.has(id)) markeSetzen(id, false);
     if (id !== cur) setRechts("");
-    setCur(id); setAnsicht("thread"); if (panel !== "chats" && panel !== "archived") setPanel("chats"); };
+    setCur(id); setAnsicht("thread"); if (panel !== "chats" && panel !== "archived") setPanel("chats"); };   useEffect(() => { const f = () => { const a = dtAusstehendNehmen(); if (a) oeffnen("dm:" + a); }; window.addEventListener(OEFFNEN_EREIGNIS, f); return () => window.removeEventListener(OEFFNEN_EREIGNIS, f); });   // 09.11 : Team déjà ouvert → la personne demandée
   // chatMenu / leftMenu « als gelesen markieren » : le même chemin que l'ouverture du fil (chaque fil a sa RPC de lecture).
   const gelesenKann = (z) => !nurLesen && z.u > 0 && (z.id === FIX.alle || z.id === FIX.team || z.id.startsWith("g:") || z.id.startsWith("dm:"));
   const gelesenSetzen = async (z) => {

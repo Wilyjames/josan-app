@@ -6,7 +6,7 @@
 //  `quittiert` (maAnsichtLesequittung(viewAs) : faux en vue empruntée). Nur-Ansicht : rien ne part.
 //  Composants de chat de la palette : .mx-chat, .mx-ch-h, .mx-msgs, .mx-bm, .mx-bb, .mx-comp, .mx-sendb.
 // ============================================================
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
 import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen } from "./dispoFaden.js";
 import { frage } from "../../lib/frage.js";
@@ -18,6 +18,9 @@ import I from "./Ikon.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
+const tagVon = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.toDateString(); };
+const tagWort = (ts, jetzt) => { const d = new Date(ts); if (Number.isNaN(+d)) return ""; const h = new Date(jetzt); const g = new Date(+h - 864e5);
+  return d.toDateString() === h.toDateString() ? "Heute" : d.toDateString() === g.toDateString() ? "Gestern" : d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }); };
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 
 export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast = () => {}, tt = (s) => s, nurLesen = false, quittiert = true, topic: t0 = "allgemein", onZurueck = () => {}, onAbteilung = null }) {
@@ -65,9 +68,12 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
         <span className="mx-tx"><b>{tt("Disposition")}</b><small>{tt(TOPICS[topic])}</small></span>
       </div>
       <div className="mx-msgs">
-        {faden.length ? faden.map((m) => (
-          <div key={m.id} className={m.from === "ma" ? "mx-bm me mx-me" : "mx-bm"}>
-            {m.from === "dispo" && <span className="mx-who">{tt("Disposition")}</span>}
+        {faden.length ? faden.map((m, i) => (
+          <Fragment key={m.id}>
+          {/* 09.11 (Wilfrid : « plus premium ») : un séparateur par jour, et « Disposition » une fois par série, pas sur chaque bulle */}
+          {tagVon(m.ts) !== (i ? tagVon(faden[i - 1].ts) : "") && <div className="mx-tag-trenner" data-anker="ma-team-b1.dispo-tag">{tagWort(m.ts, jetzt)}</div>}
+          <div className={m.from === "ma" ? "mx-bm me mx-me" : "mx-bm"}>
+            {m.from === "dispo" && (i === 0 || faden[i - 1].from !== "dispo" || tagVon(faden[i - 1].ts) !== tagVon(m.ts)) && <span className="mx-who">{tt("Disposition")}</span>}
             <div className="mx-bb">
               {ed && ed.id === m.id ? (
                 <span className="mx-txt" data-anker="ma-team-b1.dispo-ed">
@@ -77,7 +83,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
                   <button type="button" className="mx-mini" data-a="w-dispo-ed-zu" aria-label={tt("Abbrechen")} onClick={() => setEd(null)}>{"✕"}</button>
                 </span>
               ) : <span className="mx-txt">{m.text}{m.edit && <i>{` (${tt("bearbeitet")})`}</i>}</span>}
-              <span className="mx-tm2">{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</span>
+              <span className="mx-tm2">{tt(TOPICS[msgTopic(m)])} · {new Date(m.ts).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span>
               {!nurLesen && darfAendern(m, jetzt) && !(ed && ed.id === m.id) && (
                 <span className="mx-acts" data-anker="ma-team-b1.dispo-aendern">
                   <button type="button" className="mx-mini" data-a="w-dispo-ed" data-v={m.id} onClick={() => setEd({ id: m.id, text: m.text })}>{"✎ "}{tt("Bearbeiten")}</button>
@@ -85,6 +91,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
                 </span>)}
             </div>
           </div>
+          </Fragment>
         )) : <div className="mx-sysm">{tt("Noch keine Nachrichten mit der Disposition.")}</div>}
       </div>
       {!nurLesen && faden.some((m) => m.from === "ma") && <div className="mx-sysm" data-anker="ma-team-b1.dispo-frist">{"✎ "}{tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>}

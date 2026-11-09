@@ -16,8 +16,16 @@ import { teamServer } from "../teamRechte.js";
 import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "../alleKanal.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 
+// 09.11.2026 (Wilfrid : « le chat doit être premium comme les autres ») : `palette` = le MÊME fil que le chat de chantier
+// de Team (.mx-chat/.mx-ch-h/.mx-msgs/.mx-bm/.mx-comp, maTeamB1/TeamFil.jsx) ; mêmes ancres, mêmes gestes, mêmes gardes.
+const P_ALLE = "M18 11v2h4v-2h-4Zm-2 6.6c1 .7 2.2 1.6 3.2 2.4.4-.5.8-1.1 1.2-1.6-1-.8-2.3-1.7-3.2-2.4-.4.5-.8 1.1-1.2 1.6ZM20.4 5.6 19.2 4c-1 .8-2.3 1.7-3.2 2.4.4.5.8 1.1 1.2 1.6.9-.7 2.2-1.6 3.2-2.4ZM4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v4h2v-4h1l5 3V6L8 9H4Zm11.5 3c0-1.3-.6-2.5-1.5-3.4v6.7c.9-.8 1.5-2 1.5-3.3Z";
+const P_SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
+const P_ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
+const Ik = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+const wann = (v) => { const d = new Date(v); return Number.isNaN(+d) ? "" : d.toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); };
+
 export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => s, nurLesen = false, toast = null,
-  anfang = null }) {
+  anfang = null, palette = false, onZurueck = null }) {
   const [antwort, setAntwort] = useState(anfang);
   const [txt, setTxt] = useState("");
   const [laeuft, setLaeuft] = useState(false);
@@ -64,6 +72,38 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   };
 
   if (!z.mitglied) return null;   // pas membre (ou serveur muet) : l'écran ne devine pas
+  if (palette) return (
+    <div className="mx-chat mx-team-fil mx-team-alle" data-anker="alle-mitarbeiter">
+      <div className="mx-ch-h">
+        {onZurueck && <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><Ik d={P_ZURUECK} /></button>}
+        <span className="mx-cav" data-ikone="Alle" style={{ "--c": "var(--mx-team-alle)" }}><Ik d={P_ALLE} /></span>
+        <span className="mx-tx"><b>{tt("Alle Mitarbeiter")}</b><small>{alleKanalKopf(z.zaehler, tt)}</small></span>
+      </div>
+      <div className="mx-msgs">
+        {z.nachrichten.length ? z.nachrichten.map((n, i) => {
+          const erste = i === 0 || z.nachrichten[i - 1].wer !== n.wer || !!z.nachrichten[i - 1].mein !== !!n.mein;
+          return (
+            <div key={n.id} className={"mx-bm" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id}>
+              {!n.mein && erste && <span className="mx-who">{n.wer}{n.seite === "dispo" ? " · " + tt("Dispo") : ""}</span>}
+              <div className="mx-bb">
+                <span className="mx-txt">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : n.text}</span>
+                <span className="mx-tm2">{wann(n.am || n.ts)}
+                  {n.mein && !n.zurueckgezogen && z.darfSchreiben &&
+                    <button type="button" className="mx-mini" data-anker="alle-zurueckziehen" onClick={() => zurueckziehen(n.id)}>{tt("zurückziehen")}</button>}
+                </span>
+              </div>
+            </div>);
+        }) : <div className="mx-tempty" data-anker="alle-leer"><Ik d={P_ALLE} /><b>{tt("Noch keine Nachrichten")}</b>
+          {z.darfSchreiben && <small>{tt("Schreib unten die erste Nachricht an alle Mitarbeiter.")}</small>}</div>}
+      </div>
+      {!z.darfSchreiben ? <div className="mx-ro">{tt(nurLesen ? MA_ANSICHT_SPERRWORT : "Nur lesen")}</div> : (
+        <div className="mx-comp">
+          <input data-anker="alle-text" value={txt} onChange={(e) => setTxt(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
+            placeholder={tt("Nachricht an alle Mitarbeiter …")} aria-label={tt("Nachricht an alle Mitarbeiter …")} />
+          <button type="button" className="mx-sendb" data-anker="alle-senden" aria-label={tt("Senden")} disabled={laeuft || !txt.trim()} onClick={senden}><Ik d={P_SENDEN} /></button>
+        </div>)}
+    </div>);
   return (
     <div className="alle-kanal" data-anker="alle-mitarbeiter">
       <div className="alle-kopf"><b>{tt("Alle Mitarbeiter")}</b>

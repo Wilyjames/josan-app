@@ -13,12 +13,15 @@ describe("Team · en-tête de la coque", () => {
     const h = renderToStaticMarkup(<AntraegeKnopf />);
     expect(h).toMatch(/<span class="mx-einr-wort">Anträge &amp; Belege<\/span>/);
   });
-  it("au téléphone : rond de 44 (--mx-ziel), mot visuellement caché (pas display:none)", () => {
-    const m = CSS.match(/@media \(max-width:599px\)\{\.maapp \.mx-top \.mx-einr\{([^}]*)\}\.maapp \.mx-top \.mx-einr \.mx-einr-wort\{([^}]*)\}\}/);
+  it("au téléphone (ordre de Wilfrid 09.11) : pilule de 44 de haut avec le mot court « Anträge » ÉCRIT ; le nom long reste visuellement caché (pas display:none)", () => {
+    expect(renderToStaticMarkup(<AntraegeKnopf />)).toMatch(/<span class="mx-einr-kurz" aria-hidden="true">Anträge<\/span>/);
+    const m = CSS.match(/@media \(max-width:599px\)\{\.maapp \.mx-top \.mx-einr\{([^}]*)\}\.maapp \.mx-top \.mx-einr \.mx-einr-wort\{([^}]*)\}\.maapp \.mx-top \.mx-einr \.mx-einr-kurz\{([^}]*)\}\}/);
     expect(m).toBeTruthy();
-    expect(m[1]).toContain("width:var(--mx-ziel)");
+    expect(m[1]).toContain("min-width:var(--mx-ziel)");
     expect(m[1]).toContain("height:var(--mx-ziel)");
     expect(m[2]).toContain("clip-path:inset(50%)");
     expect(m[2]).not.toContain("display:none");
+    expect(m[3]).toContain("display:inline");
+    expect(CSS).toContain(".maapp .mx-einr .mx-einr-kurz{display:none}");   // hors en-tête de téléphone : le nom long seul
   });
 });

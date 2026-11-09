@@ -791,8 +791,8 @@ export function verweisOeffnen(ziel) {
 
 /** Das Fenster öffnen — von überall (Leiste, Glocke). Die Kopfleiste hört zu. */
 export const OEFFNEN_EREIGNIS = "dispoteam:oeffnen";
-export function dispoTeamOeffnen(email = "") {
-  try {
+let dtAusstehend = null; export function dtAusstehendNehmen() { const e = dtAusstehend; dtAusstehend = null; return e; }   /* 09.11 Wilfrid : la cible attend l'écran Team (KommTeam la prend au montage) */ export function dispoTeamOeffnen(email = "") {
+  dtAusstehend = em(email) || null; try {
     if (typeof window !== "undefined" && typeof CustomEvent === "function")
       window.dispatchEvent(new CustomEvent(OEFFNEN_EREIGNIS, { detail: { email: em(email) } }));
   } catch { /* ohne Fenster kein Ereignis */ }

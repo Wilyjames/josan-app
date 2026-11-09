@@ -10,8 +10,8 @@ export default function AntraegeKnopf({ onAntraege = () => {}, nurLesen = false 
   if (nurLesen) return null;
   const knopf = (
     <button type="button" className="mx-einr" data-a="w-sheet" data-v="menu" data-anker="ma-team-b1.antraege" onClick={onAntraege}>
-      {/* FIX-TEAM 09.11 : au téléphone l'en-tête porte aussi date/cloche/avatar → le mot se cache à l'œil, pas au lecteur */}
-      <I d={P.plus} /><span className="mx-einr-wort">{"Anträge & Belege"}</span>
+      {/* 09.11 (Wilfrid) : au téléphone le nom long se cache à l'œil, mais le mot court « Anträge » reste ÉCRIT — sinon on ne voit plus que les demandes se font ici */}
+      <I d={P.plus} /><span className="mx-einr-wort">{"Anträge & Belege"}</span><span className="mx-einr-kurz" aria-hidden="true">{"Anträge"}</span>
     </button>
   );
   return <MaKopfSlot ersatz={<div className="mx-tl-head mx-team-ersatz">{knopf}</div>}>{knopf}</MaKopfSlot>;
