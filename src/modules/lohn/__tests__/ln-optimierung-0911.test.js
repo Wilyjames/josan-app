@@ -97,7 +97,7 @@ describe("P1 · AZK : der Aufbau wird vorgetragen (AZK_STANDARD_VORTRAGEN)", () 
 });
 
 describe("P2 · Minijob : das Brutto an der Minijob-Grenze, der Rest ins AZK (MINIJOB_REST_INS_AZK)", () => {
-  // Grundlohn 16 € : 40 h = 640 € > 603 € (ein Satz wie MA-89, erfunden).
+  // Grundlohn 16 € : 40 h = 640 € > 603 € (Satz erfunden).
   const MJ16 = { ...MJ, id: "ot-m16", name: "Testperson Minijob Sechzehn" };
   const sd = normSd({ ...roh(), mitarbeiter: [...ALLE, MJ16], loehne: { ...roh().loehne, [MJ16.id]: { std: 16 } } });
   const eins = [...werktage("2026-11", 5), ...werktage("2026-12", 5)].map((iso) => schicht(MJ16, "07:00", "15:30", iso));
