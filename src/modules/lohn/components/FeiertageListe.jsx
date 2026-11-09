@@ -44,7 +44,7 @@ export default function FeiertageListe({ sd, setStammdaten, darf = true, toast =
         <fieldset disabled={!darf} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
           <ul style={{ listStyle: "none", padding: 0, margin: "8px 0 0", display: "flex", flexDirection: "column", gap: 4 }} data-testid="lohn-feiertage-liste">
             {tage.map((t) => (
-              <li key={t.datum} data-testid={`lohn-feiertag-${t.datum}`} style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", justifyContent: "space-between" }}>
+              <li key={t.datum} data-testid={`lohn-feiertag-${t.datum}`} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto", alignItems: "center", gap: 8 }}>
                 <span><span className="tnum" style={{ display: "inline-block", minWidth: 118 }}>{deDatum(t.datum)}</span> <b style={{ overflowWrap: "anywhere" }}>{t.name || tt("(ohne Namen)")}</b></span>
                 <button type="button" className="btn sm ghost" data-testid={`lohn-feiertag-weg-${t.datum}`} aria-label={`${tt("Entfernen")} ${t.datum}`}
                   onClick={() => anwenden(feiertagEntfernen(sd, t.datum), `${tt("Feiertag entfernt")} · ${t.datum}`, `${t.datum} ${t.name}`.trim(), "—")}>{tt("Entfernen")}</button>

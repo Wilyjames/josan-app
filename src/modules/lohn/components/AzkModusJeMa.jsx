@@ -39,10 +39,10 @@ export default function AzkModusJeMa({ sd, setStammdaten, toast = null, drole = 
             return (
               <div key={ma.id} data-testid={`lohn-azk-modus-${ma.id}`} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, justifyContent: "space-between" }}>
                 <span style={{ minWidth: 140, overflowWrap: "anywhere" }}>{ma.name}{!azkModusVon(sd, ma) ? <span className="fns"> · {tt("Standard")}</span> : null}</span>
-                <span role="group" aria-label={tt("AZK-Aufbau")} style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                <span role="group" aria-label={tt("AZK-Aufbau")} className="anw-btns">
                   {["vortragen", "auszahlen"].map((m) => (
-                    <button key={m} type="button" className={modus === m ? "btn sm ok" : "btn sm"} aria-pressed={modus === m}
-                      data-testid={`lohn-azk-modus-${ma.id}-${m}`} onClick={() => setzen(ma, m)}>{tt(m === "vortragen" ? "Vortragen" : "Auszahlen")}</button>))}
+                    <button key={m} type="button" className={"anw" + (modus === m ? " on" : "")} aria-pressed={modus === m}
+                      data-testid={`lohn-azk-modus-${ma.id}-${m}`} onClick={() => setzen(ma, m)}>{modus === m ? "✓ " : ""}{tt(m === "vortragen" ? "Vortragen" : "Auszahlen")}</button>))}
                 </span>
               </div>);
           })}

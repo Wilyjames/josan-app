@@ -1,7 +1,7 @@
 // ============================================================
 //  09.11.2026 · LN-OPTIMIERUNG — DIE SIEBEN VORSCHLÄGE AUS DEM REJEU DER 117 NACHWEISE 2026.
 //
-//  Coordinateur A (Branche a/lohn-optimierung-0911). Wilfrid hat die Fragen Q1–Q7 noch NICHT entschieden :
+//  Coordinateur A (Branche a/lohn-optimierung-0911). Wilfrid hat am 09.11.2026 abends entschieden (« Die Schalter ») ;
 //  jede Regel steht hier hinter EINER benannten Konstante (der Vorschlag von A als Standard) — eine Konstante
 //  auf `false` (bzw. 0) = die heutige Rechnung, sonst nichts umzuschreiben.
 //

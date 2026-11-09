@@ -2,7 +2,7 @@
 //  09.11.2026 · LN-OPTIMIERUNG ⑦ — DER VMA-SATZ AUSSENDIENST, EINSTELLBAR (Lohn › Konditionen › Absenzen & Lohn).
 //  Wilfrid (QCM, 09.11.2026) : « VMA Außendienst : 8 € (pas 25), et RÉGLABLE DANS L'APP ». Schreibt
 //  `sd.vmaAussendienstEur` (leer = Standard VMA_AUSSENDIENST_EUR) ; gilt für Tage ab dem 01.12.2026 mit Code 999,
-//  als Außendienst markiert. Neben den AZK-Schaltern montiert — eigene Datei : LohnBereich.jsx wird zitiert.
+//  oder Büro-Tag, als Außendienst markiert (Knopf im Nachweis). Neben den AZK-Schaltern montiert — eigene Datei : LohnBereich.jsx wird zitiert.
 // ============================================================
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { tt } from "../../../i18n.js";
@@ -28,7 +28,7 @@ export default function VmaAussendienstFeld({ sd, setStammdaten, journal = null 
         </label>
       </div>
       <div className="hint" style={{ marginTop: 4 }}>
-        {tt("Gilt ab 01.12.2026 für Tage mit Code 999, die als Außendienst markiert sind — statt des Baustellen-VMA, nie doppelt. Leer = Standard")} {de(VMA_AUSSENDIENST_EUR)} €. {tt("Aktuell")}: <b data-testid="lohn-vma-aussendienst-aktuell">{de(satz)} €</b>
+        {tt("Gilt ab 01.12.2026 für Tage mit Code 999 und Büro-Tage, die als Außendienst markiert sind (Knopf « Außendienst » in der Tageszeile des Nachweises) — statt des Baustellen-VMA, nie doppelt. Leer = Standard")} {de(VMA_AUSSENDIENST_EUR)} €. {tt("Aktuell")}: <b data-testid="lohn-vma-aussendienst-aktuell">{de(satz)} €</b>
       </div>
     </div>
   );

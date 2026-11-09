@@ -28,7 +28,7 @@ export default function AussendienstKnopf({ sd, ma, z, setStammdaten: direkt = n
     if (toast) toast(`${ma.name} · ${tag} · ${tt(an ? "Außendienst entfernt" : "als Außendienst markiert")}`);
   };
   return (
-    <button type="button" className={an ? "btn sm ok" : "btn sm"} aria-pressed={an} disabled={amEinsatz}
+    <button type="button" className={"anw no-print" + (an ? " on" : "")} aria-pressed={an} disabled={amEinsatz}
       data-testid={`lohn-nw-aussendienst-${z.datum}`} style={{ marginLeft: 6, whiteSpace: "nowrap" }}
       title={tt(amEinsatz ? "Im Einsatz als Außendienst eingetragen" : "Diesen Tag als Außendienst markieren (VMA Außendienst)")}
       aria-label={`${tt("Außendienst")} ${tag}`} onClick={umschalten}>{tt("Außendienst")}{an ? " ✓" : ""}</button>
