@@ -67,7 +67,7 @@ export function MitteilungenPanel({ glocke, jetzt, onOeffnen, pushStatus, onPush
 
 export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [], nurLesen = true, toast = null, onSchreiben = null, go = null, ansichten = null }) {
   // B4 (KOMM-DESIGN-9) : « ⋮ Aktionen » d'une personne (postfachAktionen.js, 270100 + 270700) ; absent sous Nur-Ansicht (défaut fermé).
-  const [akte, setAkte] = useState(null);
+  const [akte, setAkte] = useState(null); const [erklAuf, setErklAuf] = useState(false);
   // E3 (KOMM-DESIGN-9) : sous le nom, la fonction de l'homme (Stammdaten : funktion / zweitfunktion), puis ses non-lus (postPanel).
   const funktionVon = (g) => { const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && ((x.id && x.id === g.id) || (x.name && x.name === g.wer)));
     return m ? funktionAnzeige(m.funktion, m.zweitfunktion) : ""; };
@@ -84,7 +84,9 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   return <>
     <div className="lh"><h1>{tt("Postfach")}</h1></div>
     <div className="pf-role"><span className="sel rolesel"><Ic n="person" /><span>{tt(rolle)}</span></span><small>{tt("Angemeldet als")}</small></div>
-    <p className="rq-lead">{tt(lead)} {tt("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema.")}</p>
+    {/* 09.11 KOMM-12 (Wilfrid : « le Postfach doit être mieux intégré ») : le pavé d'explication se replie, comme « Wer entscheidet was? » des Anträge */}
+    <p className="rq-lead">{tt("Post der Mitarbeiter an die Abteilungen.")} <button type="button" className="km-post-erkl" aria-expanded={erklAuf} onClick={() => setErklAuf((x) => !x)} data-anker="team.post.erklaerung">{tt(erklAuf ? "Weniger" : "Wer liest mit?")}</button>
+      {erklAuf && <span className="rq-hint km-block">{tt(lead)} {tt("Den Posteingang der Mitarbeiter lesen alle Büro-Profile, jede Nachricht mit Thema.")}</span>}</p>
     <div className="list km-rubrik">{gruppen.map((g) => <div key={g.id}>
       <div className="pf-h"><span className="av sm" style={{ "--ab": avatarFarbe(g.wer || g.id) }}>{g.wer ? g.wer.replace(/^MA-(\d)$/, "M$1").replace(/^MA-/, "").slice(0, 2).toUpperCase() : "?"}</span>
         <span className="grow"><b>{g.wer}</b><small>{[funktionVon(g), g.ungelesen ? g.ungelesen + " " + tt("ungelesen") : ""].filter(Boolean).join(" · ")}</small></span>
