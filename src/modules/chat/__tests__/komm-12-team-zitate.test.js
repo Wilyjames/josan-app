@@ -45,3 +45,26 @@ describe("KOMM-12 · lot ② · citations d'Alle et des groupes", () => {
     expect(k).toContain("zitateEinmischen(g.nachrichten, gZit && gZit.g === g.id ? gZit.karte : null)");
   });
 });
+
+describe("KOMM-12 · lot ② · côté MA (Alle et groupes)", () => {
+  it("⑤ Alle (palette) : Antworten, bandeau, citation dans la bulle ; l'envoi cité passe par alleZitatSenden", async () => {
+    const a = readFileSync("src/modules/chat/components/AlleMitarbeiterKanal.jsx", "utf8");
+    expect(a).toContain('data-anker="alle-antworten"');
+    expect(a).toContain('data-anker="alle-zitat-band"');
+    expect(a).toContain("const weg = z0 ? { ...server, alleSenden: (id, tx) => server.alleZitatSenden(id, tx, z0) } : server;");
+    expect(a).toContain("const kannZitieren = palette && z.darfSchreiben && typeof server.alleZitatSenden === \"function\";");
+    const { teamServer } = await import("../teamRechte.js");
+    await teamServer.alleZitatSenden("a7", "Danke", "a1");
+    expect(rpcSpy).toHaveBeenLastCalledWith("team_alle_zitat_senden", { p_id: "a7", p_inhalt: { text: "Danke" }, p_zitat: "a1" });
+  });
+  it("⑥ groupe MA : sendenGeste cite par l'id ; sans citation, l'appel d'avant (4 arguments)", async () => {
+    const { sendenGeste } = await import("../../maTeamB2/useMaGruppe.js");
+    const calls = []; const server = { senden: (...x) => { calls.push(x); }, lesen: async () => ({ id: "g1" }) };
+    await sendenGeste({ server, gruppe: { id: "g1", typ: "allgemein" }, entwurfId: "grp_009", text: "Ich fahre", palette: false, zitat: "grp_001" });
+    await sendenGeste({ server, gruppe: { id: "g1", typ: "allgemein" }, entwurfId: "grp_010", text: "Hallo", palette: false });
+    expect(calls).toEqual([["g1", "grp_009", "Ich fahre", false, "grp_001"], ["g1", "grp_010", "Hallo", false]]);
+    const t = readFileSync("src/modules/maTeamB2/TeamGruppe.jsx", "utf8");
+    expect(t).toContain('data-anker="team.ma.gruppe.antworten"');
+    expect(t).toContain("const kann = !!(onZitat && a.schreiben && onSenden && !nurLesen);");   // Nur-Ansicht, Unterweisung : absent
+  });
+});

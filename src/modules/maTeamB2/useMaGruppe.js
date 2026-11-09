@@ -5,8 +5,9 @@
 //  En viewAs / lecture seule (`nurLesen`) : rien n'est écrit, le geste le dit.
 //  `server` est injectable pour le banc ; par défaut gruppenServer (démo ou RPC).
 // ============================================================
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { gruppenServer, gruppenText } from "../chat/gruppen.js";
+import { zitateEinmischen } from "../chat/teamZitate.js";
 import { paletteAktiv } from "../ma-design/seedPalette.js";
 import { maGruppeAnsicht, wartetAufMich, verlassenVerfuegbar, VERLASSEN_FEHLT, VERLASSEN_UNTERWEISUNG } from "./maGruppeAnsicht.js";
 
@@ -39,13 +40,14 @@ export async function verlassenGeste({ server = gruppenServer, gruppe, nurLesen 
 // MÊME appel que l'ancien TeamGruppen.GruppeFenster.senden : server.senden(id, entwurfId, texte, false) puis relire le groupe.
 // Le MA ne demande pas de confirmation (mitBest réservé au verwalter, ancien écran). Jamais en Nur-Ansicht, en monde palette, en Unterweisung.
 export const SCHREIBEN_UNTERWEISUNG = "In einer Unterweisung schreibt nur die Disposition.";
-export async function sendenGeste({ server = gruppenServer, gruppe, entwurfId, text, nurLesen = false, palette = paletteAktiv() }) {
+export async function sendenGeste({ server = gruppenServer, gruppe, entwurfId, text, nurLesen = false, palette = paletteAktiv(), zitat = null }) {
   if (nurLesen) return { ok: false, grund: NICHT_IN_ANSICHT };
   if (palette) return { ok: false, grund: PALETTE_GRUND };
   if (!gruppe || gruppe.typ === "unterweisung") return { ok: false, grund: SCHREIBEN_UNTERWEISUNG };
   const t = gruppenText(text);
   if (!t || !entwurfId) return { ok: false, grund: null };
-  await server.senden(gruppe.id, entwurfId, t, false);
+  // 09.11 KOMM-12 · lot ② : une réponse citée — seul l'id du cité part (team_gruppe_zitat_senden) ; sans citation, l'appel d'avant
+  if (zitat) await server.senden(gruppe.id, entwurfId, t, false, zitat); else await server.senden(gruppe.id, entwurfId, t, false);
   return { ok: true, gruppe: await server.lesen(gruppe.id) };
 }
 
@@ -68,17 +70,25 @@ export function useMaGruppe(gruppeId, { server = gruppenServer, nurLesen = false
       (e) => { if (lebt) setStand({ id: gruppeId, gruppe: null, fehler: e }); });
     return () => { lebt = false; };
   }, [gruppeId, server, nurLesen]);
-  const roh = stand.id === gruppeId ? stand.gruppe : null;
+  // 09.11 KOMM-12 · lot ② : les citations du groupe { id : citation }, lues à côté (jamais en Nur-Ansicht ni en monde palette)
+  const [karte, setKarte] = useState({ id: null, k: null });
+  const zitateLaden = useCallback(() => {
+    if (nurLesen || !gruppeId || paletteAktiv() || typeof server.zitate !== "function") return;
+    Promise.resolve(server.zitate(gruppeId)).then((k) => setKarte({ id: gruppeId, k: k || null }), () => {});
+  }, [server, gruppeId, nurLesen]);
+  useEffect(() => { zitateLaden(); }, [zitateLaden]);
+  const roh0 = stand.id === gruppeId ? stand.gruppe : null;
+  const roh = useMemo(() => (roh0 && karte.id === gruppeId && karte.k ? { ...roh0, nachrichten: zitateEinmischen(roh0.nachrichten, karte.k) } : roh0), [roh0, karte, gruppeId]);
   const bestaetigen = useCallback(async (nachrichtId) => {
     const r = await bestaetigenGeste({ server, gruppe: roh, nachrichtId, nurLesen });
     if (r.ok) setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null });
     return r;
   }, [server, roh, nurLesen, gruppeId]);
   const verlassen = useCallback(() => verlassenGeste({ server, gruppe: roh, nurLesen }), [server, roh, nurLesen]);
-  const senden = useCallback(async (entwurfId, text) => {
-    const r = await sendenGeste({ server, gruppe: roh, entwurfId, text, nurLesen });
-    if (r.ok) setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null });
+  const senden = useCallback(async (entwurfId, text, zitat = null) => {
+    const r = await sendenGeste({ server, gruppe: roh, entwurfId, text, nurLesen, zitat });
+    if (r.ok) { setStand({ id: gruppeId, gruppe: r.gruppe, fehler: null }); if (zitat) zitateLaden(); }
     return r;
-  }, [server, roh, nurLesen, gruppeId]);
+  }, [server, roh, nurLesen, gruppeId, zitateLaden]);
   return { verlassen, senden, ansicht: maGruppeAnsicht(roh, { jetzt, verlassenDa: verlassenVerfuegbar(server) }), fehler: stand.id === gruppeId ? stand.fehler : null, bestaetigen };
 }
