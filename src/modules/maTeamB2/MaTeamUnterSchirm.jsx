@@ -4,7 +4,7 @@
 //  | "brett" (Schwarzes Brett). Composants de la palette MA, jetons MA seuls (M1/M2 de C.rel-k4).
 //  viewAs (`nurLesen`) : ni confirmation, ni envoi, ni « lu » ; le geste dit pourquoi.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "./team-b2.css"; // palette MA (ma-app.js, déjà dans la feuille de la maison) + ce qu'elle ne dit pas
 import TeamGruppe from "./TeamGruppe.jsx";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
@@ -16,6 +16,7 @@ import TeamBrett from "./TeamBrett.jsx";
 import { maBrettAnsicht } from "./maBrettAnsicht.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
+import { neueGruppenNachrichtId } from "../chat/gruppen.js";
 
 export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden.";
 
@@ -33,7 +34,11 @@ export function NichtInAnsicht({ onZurueck, titel = "Gruppe" }) {
 
 function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
-  const { ansicht, fehler, bestaetigen, verlassen: verlassenGeste } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
+  const { ansicht, fehler, bestaetigen, verlassen: verlassenGeste, senden } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
+  // FIX-TEAM 09.11 (audit B2) : la saisie du groupe — un brouillon, un id d'envoi gardé jusqu'au succès (pas de doublon au réessai)
+  const [txt, setTxt] = useState("");
+  const [sendet, setSendet] = useState(false);
+  const entwurf = useRef(null);
   const [info, setInfo] = useState(false);
   const [laeuft, setLaeuft] = useState(null);
   const [grund, setGrund] = useState(null);
@@ -59,8 +64,18 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
       setGrund("Bestätigung fehlgeschlagen. Bitte erneut versuchen.");
     } finally { setLaeuft(null); }
   };
+  const onSenden = async () => {
+    if (sendet || nurLesen || !txt.trim()) return;
+    if (!entwurf.current) entwurf.current = neueGruppenNachrichtId();
+    setSendet(true);
+    try {
+      const r = await senden(entwurf.current, txt);
+      if (r.ok) { entwurf.current = null; setTxt(""); setGrund(null); } else if (r.grund) setGrund(r.grund);
+    } catch { setGrund("Senden fehlgeschlagen. Bitte erneut versuchen."); } finally { setSendet(false); }
+  };
   return (
     <TeamGruppe ansicht={ansicht} nurLesen={nurLesen} infoOffen={info} laeuft={laeuft} hinweis={grund}
+      text={txt} onText={setTxt} onSenden={onSenden} sendet={sendet}
       onZurueck={onZurueck} onInfo={() => setInfo(true)} onInfoZu={() => { setInfo(false); setVerlassen(null); }} onBestaetigen={onBestaetigen}
       verlassenHinweis={verlassen} onVerlassen={async () => {
         if (!ansicht) return;

@@ -13,7 +13,7 @@ export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Dispositi
 
 export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = null, hinweis = null,
   onZurueck = undefined, onInfo = undefined, onInfoZu = undefined, onBestaetigen = () => {},
-  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false }) {
+  verlassenHinweis = null, onVerlassen = undefined, nurLesen = false, text = "", onText = null, onSenden = null, sendet = false }) {
   if (!a) return null;
   return (
     <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe">
@@ -56,9 +56,13 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
         {hinweis && <div className="mx-b2-grund" role="status">{hinweis}</div>}
       </div>
       {a.schreiben ? (
-        <div className="mx-comp">
-          <input type="text" disabled aria-label="Nachricht" placeholder="Nachricht" />
-          <button type="button" className="mx-sendb" aria-label="Senden" disabled><I id="senden" /></button>
+        // FIX-TEAM 09.11 · AUDIT B2 : la saisie écrit vraiment (gruppenServer.senden, comme l'ancien TeamGruppen) ;
+        // fermée seulement sans geste branché ou en Nur-Ansicht.
+        <div className="mx-comp" data-anker="team.ma.gruppe.schreiben">
+          <input type="text" aria-label="Nachricht" placeholder="Nachricht" value={text} disabled={!onSenden || nurLesen}
+            onChange={(e) => onText && onText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && onSenden) { e.preventDefault(); onSenden(); } }} />
+          <button type="button" className="mx-sendb" aria-label="Senden" data-a="w-gsend" disabled={!onSenden || nurLesen || sendet || !String(text).trim()}
+            onClick={() => onSenden && onSenden()}><I id="senden" /></button>
         </div>
       ) : (
         <div className="mx-ro" role="note" title={SCHREIBEN_GRUND}><I id="schloss" />{"Nur lesen · Unterweisung"}</div>
