@@ -2145,14 +2145,14 @@ export function fahrtenDerAnfrage(a) {
 /** Les jours (trajets) accordés. Sans liste explicite : tout ce qui a été
  *  demandé si l'Anfrage est genehmigt, rien sinon. */
 export function fahrtenFreigegebenDer(a) {
-  if (!a) return [];
+  if (!a || !istGenehmigt(a.status)) return [];   // une liste posée au DÉPÔT ne vaut rien tant que le Manager n'a pas accordé
   const verlangt = fahrtenDerAnfrage(a);
   if (Array.isArray(a.fahrtenFreigegeben)) {
     const nachId = new Map(verlangt.map((f) => [f.schichtId, f]));
     return a.fahrtenFreigegeben.filter((f) => f && nachId.has(clean(f.schichtId)))
       .map((f) => ({ ...nachId.get(clean(f.schichtId)), wege: wegeVon(f) }));
   }
-  return istGenehmigt(a.status) ? verlangt : [];
+  return verlangt;
 }
 
 /** Nombre total de trajets d'une liste de fahrten. */

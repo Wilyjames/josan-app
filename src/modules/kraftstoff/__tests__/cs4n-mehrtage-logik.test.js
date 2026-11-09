@@ -68,6 +68,9 @@ describe("cs4n ④ Freigabe partielle", () => {
     const f = fahrtenFreigegebenDer({ ...a, status: "angenommen", fahrtenFreigegeben: [{ schichtId: sid(1), wege: 1 }] });
     expect(f.map((x) => [x.schichtId, x.wege])).toEqual([[sid(1), 1]]);
   });
+  it("une liste posée au dépôt (statut eingereicht) n'accorde rien", () => {
+    expect(fahrtenFreigegebenDer({ ...a, status: "eingereicht", fahrtenFreigegeben: [{ schichtId: sid(1), wege: 1 }] })).toEqual([]);
+  });
 });
 
 describe("cs4n ⑤ un jour déjà payé est vu sur chaque jour de la période", () => {
