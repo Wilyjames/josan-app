@@ -55,6 +55,9 @@ const M = [
   { modul: "QM · fait compté deux fois", datei: "src/modules/audit/sucheQuellen.js",
     alt: "if (e && s(e.id) && !gesehen.has(s(e.id))) gesehen.set(s(e.id), { e, raum: s(r.wort) });", neu: "if (e && s(e.id)) gesehen.set(s(e.id) + Math.random(), { e, raum: s(r.wort) });",
     banc: "src/modules/audit/__tests__/suche-quellen-qm.test.js" },
+  { modul: "Material · Baustelle de la position", datei: "src/modules/material/sucheQuellen.js",
+    alt: "felder: ({ m, baustelle }) => [m.name, baustelle,", neu: "felder: ({ m, baustelle }) => [m.name,",
+    banc: "src/modules/material/__tests__/suche-quellen-material.test.js" },
 ];
 let gruen = 0;
 for (const m of M) {
