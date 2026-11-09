@@ -204,6 +204,11 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 /* 09.11 MA-DESIGN-2c (feuille démo, monde réel) — Heute « Diese Woche » : un nom de Baustelle sans code (« Kaiserslautern
    Hbf ») débordait de la tuile du jour. Il tient sur une ligne, coupé par « … » ; le nom entier reste au survol (title). */
 .maapp .mx-week .mx-day i{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+/* 09.11 MA-DESIGN-2c (APRÈS-A 01:08Z, monde réel) — la bande Josan de fin de page (.jd-band-ende) collait aux bords
+   (412 : x 0 ; 1440 : 232 → 1440), le panneau « Frage an Josan » aussi : ils suivent la gouttière des cartes
+   (téléphone 16, bureau 32 de chaque côté). */
+.maapp .macontent>.jd-band-ende,.maapp .macontent>[data-anker="assistent.feld"]{margin-inline:var(--sp-4)}
+.maapp:has(.mx-side) .macontent>.jd-band-ende,.maapp:has(.mx-side) .macontent>[data-anker="assistent.feld"]{margin-inline:calc(var(--sp-4) * 2)}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,
