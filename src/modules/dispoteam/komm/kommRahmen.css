@@ -1236,8 +1236,37 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 /* §36 · KOMM-12 ④ — « Weitergeleitet » (étiquette dans la bulle) et la fenêtre « Weiterleiten an … » (hors du cadre, sous body). */
 #komm-maquette.teamapp #msgs .bub .km-weiter-marke{display:flex;align-items:center;gap:4px;margin:0 0 2px;font-size:var(--fs-xs);font-style:italic;color:var(--wa-meta)}
 #komm-maquette.teamapp #msgs .bub .km-weiter-marke svg{width:14px;height:14px}
-.km-weiter-fenster .km-weiter-vorschau{margin:0 0 var(--sp-2);padding:var(--sp-2) var(--sp-3);border-left:4px solid var(--akzent);border-radius:6px;background:color-mix(in srgb,var(--akzent) 8%,transparent);white-space:pre-wrap;max-height:120px;overflow:auto}
+.km-weiter-fenster .km-weiter-vorschau,.km-info-fenster .km-weiter-vorschau{margin:0 0 var(--sp-2);padding:var(--sp-2) var(--sp-3);border-left:4px solid var(--akzent);border-radius:6px;background:color-mix(in srgb,var(--akzent) 8%,transparent);white-space:pre-wrap;max-height:120px;overflow:auto}
 .km-weiter-fenster .km-weiter-liste{display:flex;flex-direction:column;max-height:min(50vh,360px);overflow:auto;margin:var(--sp-2) 0}
 .km-weiter-fenster .km-weiter-ziel{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-1);cursor:pointer}
 .km-weiter-fenster .km-weiter-ziel input{width:20px;height:20px;accent-color:#00a884}
 .km-weiter-fenster .km-weiter-zahl{margin-right:auto;align-self:center;font-size:var(--fs-sm);opacity:.7}
+
+/* §37 · KOMM-12 ⑤ — « Nachrichteninfo » : une PAGE comme celle de la messagerie (capture de Wilfrid). Sous body : ses propres jetons. */
+.km-ni{--ni-grund:#fff;--ni-tx:#111b21;--ni-meta:#667781;--ni-titel:#008069;--ni-linie:#e9edef;--ni-fond:#ece5dd;--ni-blase:#dcf8c6;--ni-lu:#53bdeb;--ni-kopf:#fff;
+  position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--ni-grund);color:var(--ni-tx);font-family:inherit}
+[data-theme=dark] .km-ni{--ni-grund:#0b141a;--ni-tx:#e9edef;--ni-meta:#8696a0;--ni-titel:#00a884;--ni-linie:#222d34;--ni-fond:#0b141a;--ni-blase:#005c4b;--ni-kopf:#0b141a}
+@media (min-width:900px){.km-ni{left:auto;width:min(460px,100vw);box-shadow:-8px 0 32px rgb(0 0 0 / .18)}}
+.km-ni-kopf{display:flex;align-items:center;gap:var(--sp-4);min-height:64px;padding:0 var(--sp-3);background:var(--ni-kopf);border-bottom:1px solid var(--ni-linie)}
+.km-ni-kopf h2{margin:0;font-size:1.35rem;font-weight:500}
+.km-ni-zurueck{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.km-ni-zurueck:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+.km-ni-zurueck svg{width:24px;height:24px}
+.km-ni-inhalt{flex:1 1 auto;overflow:auto}
+.km-ni-fond{display:flex;justify-content:flex-end;padding:var(--sp-4) var(--sp-4) var(--sp-5);background-color:var(--ni-fond);background-image:radial-gradient(color-mix(in srgb,var(--ni-meta) 18%,transparent) 1px,transparent 1.5px);background-size:22px 22px}
+.km-ni-blase{max-width:85%;padding:6px 9px 8px;border-radius:7.5px;background:var(--ni-blase);box-shadow:0 1px .5px rgb(11 20 26 / .13);white-space:pre-wrap;line-height:1.38}
+.km-ni-meta{float:right;display:inline-flex;align-items:center;gap:3px;position:relative;top:5px;margin:0 0 0 10px;font-size:11px;color:var(--ni-meta)}
+.km-ni-meta svg{width:16px;height:16px}
+.km-ni svg{fill:currentColor}
+.km-ni svg.blau{color:var(--ni-lu)}
+.km-ni svg.grau{color:var(--ni-meta)}
+.km-ni-abschnitt h3{display:flex;align-items:center;justify-content:space-between;margin:0;padding:var(--sp-4) var(--sp-4) var(--sp-3);border-bottom:1px solid var(--ni-linie);font-size:1.05rem;font-weight:500;color:var(--ni-titel)}
+.km-ni-abschnitt h3 svg{width:24px;height:24px}
+.km-ni-abschnitt ul{list-style:none;margin:0;padding:0}
+.km-ni-person{display:flex;align-items:center;gap:var(--sp-4);padding:0 var(--sp-4)}
+.km-ni-av{flex:0 0 auto;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ab);color:#fff;font-weight:600;font-size:.95rem}
+.km-ni-wer{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;padding:var(--sp-3) 0;border-bottom:1px solid var(--ni-linie)}
+.km-ni-person:last-child .km-ni-wer{border-bottom:0}
+.km-ni-wer b{font-weight:500;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.km-ni-wer small{color:var(--ni-meta);font-size:.9rem}
+.km-ni-rest,.km-ni-leer{margin:0;padding:var(--sp-3) var(--sp-4);color:var(--ni-meta)}

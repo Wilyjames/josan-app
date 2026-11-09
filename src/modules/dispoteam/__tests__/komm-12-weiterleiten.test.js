@@ -42,8 +42,8 @@ describe("KOMM-12 ④ · copier et transférer", () => {
     expect(K).toContain("const r = await dispoNachrichtenRepository.senden({ id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }");
     expect(K).toContain('data-anker="team.kopieren"');
     expect(K).toContain('data-anker="team.weiterleiten"');
-    expect(K).toContain("(gVerw || dgVerw || alleVerw || weiter) && !nurLesen && createPortal(");
-    expect(K).toContain("{weiter ? <WeiterleitenDialog");
+    expect(K).toContain("(gVerw || dgVerw || alleVerw || weiter || info) && !nurLesen && createPortal(");
+    expect(K).toContain(": weiter ? <WeiterleitenDialog");
     expect(K).toContain("onWeiterleiten={nurLesen ? null : (roh) => setWeiter(weiterQuelle(roh))}");
     expect(K).toContain('{wl.weiter && <span className="km-weiter-marke"');
   });
