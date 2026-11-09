@@ -1341,7 +1341,7 @@ export const MA_APP_CSS = `
 .maapp .mx-team-suche:focus-within{box-shadow:inset 0 0 0 2px var(--akzent)}
 .maapp .mx-team-suche>input::-webkit-search-cancel-button{display:none}
 .maapp .mx-team-suche>svg{width:18px;height:18px;flex:none;fill:currentColor}
-.maapp .mx-team-suche>input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:var(--mx-fs-md);color:var(--tinte);outline:none}
+.maapp .mx-team-suche>input{flex:1;min-width:0;align-self:stretch;border:0;background:none;font:inherit;font-size:var(--mx-fs-md);color:var(--tinte);outline:none}
 /* FIX-TEAM 09.11 (audit G1) : dans le fil Dispo, ✎ / 🗑 sous ses messages de moins de 30 min ; l'édition en place. */
 .maapp .mx-team-dispo .mx-bb>.mx-acts{display:flex;gap:var(--sp-2);margin-top:var(--sp-1)}
 .maapp .mx-team-dispo .mx-txt[data-anker="ma-team-b1.dispo-ed"]{display:flex;gap:var(--sp-1);align-items:center}

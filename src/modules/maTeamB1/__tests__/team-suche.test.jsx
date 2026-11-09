@@ -31,4 +31,13 @@ describe("Team · recherche (G2)", () => {
     expect(src).toContain("verzeichnisZeilen(zeilen).filter((r) => sucheTrifft(suche, r))");
     expect(readFileSync(new URL("../chatsZeilen.js", import.meta.url), "utf8")).toContain('import { trifft } from "../chat/teamHeld.js";');
   });
+  // RECETTE APRÈS-A (train 6bf370a757, 412, réel/vide, clair/sombre) : l'<input> mesurait 330×23 — le label fait 44, le champ
+  // non. Il s'étire maintenant sur la hauteur du label (--mx-ziel) : sonde dorian 412 clair/sombre → 330×44.
+  it("④ le champ tapable fait la cible tactile entière (44)", () => {
+    const css = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
+    const regel = (c) => (c.match(/\.maapp \.mx-team-suche>input\{[^}]*\}/) || [""])[0];
+    expect(css).toMatch(/\.maapp \.mx-team-suche\{[^}]*height:var\(--mx-ziel\)/);
+    expect(regel(css)).toContain("align-self:stretch");
+    expect(regel(css.replace("min-width:0;align-self:stretch;", "min-width:0;"))).not.toContain("align-self:stretch");   // mutant
+  });
 });
