@@ -13,8 +13,9 @@ describe("Team · en-tête de la coque", () => {
     const h = renderToStaticMarkup(<AntraegeKnopf />);
     expect(h).toMatch(/<span class="mx-einr-wort">Anträge &amp; Belege<\/span>/);
   });
-  it("au téléphone (ordre de Wilfrid 09.11) : pilule de 44 de haut avec le mot court « Anträge » ÉCRIT ; le nom long reste visuellement caché (pas display:none)", () => {
-    expect(renderToStaticMarkup(<AntraegeKnopf />)).toMatch(/<span class="mx-einr-kurz" aria-hidden="true">Anträge<\/span>/);
+  it("au téléphone (ordre de Wilfrid 09.11) : pilule de 44 de haut avec le mot court ÉCRIT, une action « Antrag stellen » (capture iPhone 09.11 ; « Antrag einreichen » coupait « Team » à 390 px) ; le nom long reste visuellement caché (pas display:none)", () => {
+    expect(renderToStaticMarkup(<AntraegeKnopf />)).toMatch(/<span class="mx-einr-kurz" aria-hidden="true">Antrag<span class="mx-einr-zus"> stellen<\/span><\/span>/);
+    expect(CSS).toContain("@media (max-width:359px){.maapp .mx-top .mx-einr .mx-einr-zus{display:none}}");   // 320 px : « + Antrag », le titre ne se casse plus
     const m = CSS.match(/@media \(max-width:599px\)\{\.maapp \.mx-top \.mx-einr\{([^}]*)\}\.maapp \.mx-top \.mx-einr \.mx-einr-wort\{([^}]*)\}\.maapp \.mx-top \.mx-einr \.mx-einr-kurz\{([^}]*)\}\}/);
     expect(m).toBeTruthy();
     expect(m[1]).toContain("min-width:var(--mx-ziel)");

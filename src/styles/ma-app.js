@@ -23,7 +23,7 @@ export const MA_APP_CSS = `
 /* ---------- App-Gerüst ---------- */
 .maapp .mx-app{height:100dvh;display:flex;position:relative}
 .maapp .mx-main{flex:1;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.maapp .mx-top{display:flex;align-items:center;gap:12px;padding:10px 20px 6px;background:var(--grund)}
+.maapp .mx-top{display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top,0px)) 20px 6px;background:var(--grund)}
 .maapp .mx-top .mx-hi{flex:1;min-width:0}
 .maapp .mx-top .mx-hi small{display:block;color:var(--tx-muted);font-size:var(--mx-fs-sm);font-weight:500}
 .maapp .mx-top .mx-hi b{display:block;font-size:var(--mx-fs-3xl);font-weight:var(--mx-fw-stark);letter-spacing:-.01em;text-wrap:balance}
@@ -1238,7 +1238,7 @@ export const MA_APP_CSS = `
 /* En-tête comme l'image (heute-*.png, mesuré à la corrélation) : la ligne date / salut / cloche 6 px plus bas que la
    palette convertie (le prototype avait sa barre d'état au-dessus) ; le héros suit à 80 px du haut — la marge haute de
    .macontent (maison, 16 px) n'existe pas sous une page palette. La pastille de la cloche est DANS le rond (3 px). */
-.maapp .mx-top{padding-top:16px;padding-bottom:10px}
+.maapp .mx-top{padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:10px}
 /* La date et le salut / le titre 1,5 px plus haut que la cloche (heute-*.png, plan.png, mesuré ligne à ligne). */
 .maapp .mx-top .mx-hi{position:relative;top:-1.5px}
 /* La date de l'en-tête dans le gris du texte (heute-*.png), pas le gris atténué. */
@@ -1453,7 +1453,7 @@ html[data-welt="palette"] .maapp .jd-band-ende{display:none}
 /* FIX-TEAM 09.11 (ordre de Wilfrid, point 5) : Team porte date, cloche ET avatar comme Plan ; au téléphone le geste
    « Anträge & Belege » de l'en-tête devient un rond ＋ de 44 (le mot reste son nom accessible) pour que la date tienne sur une ligne. */
 .maapp .mx-einr .mx-einr-kurz{display:none}
-@media (max-width:599px){.maapp .mx-top .mx-einr{min-width:var(--mx-ziel);height:var(--mx-ziel);padding:0 16px 0 12px;gap:5px;justify-content:center}.maapp .mx-top .mx-einr .mx-einr-wort{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.maapp .mx-top .mx-einr .mx-einr-kurz{display:inline;white-space:nowrap}}   /* 09.11 Wilfrid : « on ne voit plus qu'on peut faire les entrées » — le mot court reste ÉCRIT au téléphone */
+@media (max-width:599px){.maapp .mx-top .mx-einr{min-width:var(--mx-ziel);height:var(--mx-ziel);padding:0 16px 0 12px;gap:5px;justify-content:center}.maapp .mx-top .mx-einr .mx-einr-wort{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.maapp .mx-top .mx-einr .mx-einr-kurz{display:inline;white-space:nowrap}}@media (max-width:359px){.maapp .mx-top .mx-einr .mx-einr-zus{display:none}}   /* 09.11 Wilfrid : « on ne voit plus qu'on peut faire les entrées » — le mot court reste ÉCRIT au téléphone */
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub,.maapp .mx-team .mx-ub,.maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg i,.maapp .mx-team .mx-tseg i{background:var(--mx-team-zahl);color:var(--mx-auf-nacht)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-ub.mx-neu,.maapp .mx-team .mx-ub.mx-neu{background:var(--mx-team-neu)}
 .maapp:is(:has(.mx-top[data-tab="chat"]),:has(.mx-top[data-tab="team"])) .mx-tseg button[aria-pressed="true"],.maapp .mx-team .mx-tseg button[aria-pressed="true"]{background:var(--mx-team-pille-aktiv);color:var(--mx-team-held-a)}
