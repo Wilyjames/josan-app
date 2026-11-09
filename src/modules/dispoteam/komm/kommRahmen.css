@@ -1215,3 +1215,18 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette.teamapp .comp .crow>:is(#go,[data-kaudio]){order:5}
 #komm-maquette#komm-maquette.teamapp .comp .crow>#go,#komm-maquette#komm-maquette.teamapp .comp .crow>[data-kaudio] .dta-start .dta-knopf{width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:var(--wa-knopf);color:#fff;box-shadow:var(--wa-schatten)}
 #komm-maquette#komm-maquette.teamapp .comp .crow>#go:disabled{opacity:1;background:var(--wa-knopf);color:#fff}
+
+/* §35 · KOMM-12 ③ — « Neue Gruppe » native (NeueGruppe.jsx) : nom, membres cochés, « Erstellen » ; « Für alle löschen » dans le menu d'une bulle. */
+#komm-maquette.teamapp .km-ng{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);min-height:0;flex:1 1 auto}
+#komm-maquette.teamapp .km-ng-kopf{display:flex;align-items:center;gap:var(--sp-3)}
+#komm-maquette.teamapp .km-ng-bild{display:grid;place-items:center;--ab:var(--akzent);color:var(--flaeche)}
+#komm-maquette.teamapp .km-ng-name{flex:1 1 auto;min-width:0;min-height:var(--tap);padding:0 var(--sp-3);border:0;border-bottom:2px solid var(--akzent);background:transparent;color:var(--c);font-size:var(--fs-md)}
+#komm-maquette.teamapp .km-ng-name:focus-visible{outline:2px solid color-mix(in srgb,var(--akzent) 45%,transparent);outline-offset:2px}
+#komm-maquette.teamapp .km-ng-zahl{font-size:var(--fs-sm);color:var(--wa-meta)}
+#komm-maquette.teamapp .km-ng-liste{flex:1 1 auto;min-height:0;overflow:auto}
+#komm-maquette.teamapp .km-ng-zeile{cursor:pointer}
+#komm-maquette.teamapp .km-ng-haken{width:22px;height:22px;flex:0 0 auto;margin:0 var(--sp-2);accent-color:var(--wa-knopf)}
+#komm-maquette.teamapp .km-ng-fehler{color:var(--tm-bordeaux);font-size:var(--fs-sm)}
+#komm-maquette.teamapp .km-ng-los{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);border:0;border-radius:999px;background:var(--wa-knopf);color:#fff;font-weight:var(--fw-stark);cursor:pointer}
+#komm-maquette.teamapp .km-ng-los:disabled{opacity:.6;cursor:default}
+#komm-maquette.teamapp .km-ng-start .km-ng-bild{--ab:var(--wa-knopf)}

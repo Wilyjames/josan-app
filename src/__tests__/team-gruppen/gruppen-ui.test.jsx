@@ -87,11 +87,15 @@ describe("team-gruppen · démonstration et montage", () => {
     const tc = lies("src/modules/dispoteam/components/TeamChat.jsx");
     expect(tc).toMatch(/<KommTeam\b/);
     expect(tc).not.toMatch(/<TeamGruppen\b/);
+    // 09.11.2026 · KOMM-12 lot ③ (Wilfrid : « créer un nouveau groupe avec les Mitarbeiter de la Dispo qu'on veut ») : la bande cède la
+    // place à « Neue Gruppe » NATIVE (komm/NeueGruppe.jsx, mêmes RPC team_gruppe_kandidaten / team_gruppe_anlegen). Même exigence :
+    // une fois, dans « Neuer Chat », avant la liste des personnes ; la gestion d'un groupe reste la fenêtre de la maison (GruppeBearbeiten).
     const kt = lies("src/modules/dispoteam/komm/KommTeam.jsx");
-    expect((kt.match(/<TeamGruppen\b/g) || []).length).toBe(1);
+    expect(kt).not.toMatch(/<TeamGruppen\b/);
+    expect((kt.match(/data-anker="team\.neu\.gruppe"/g) || []).length).toBe(1);
     const neu = kt.slice(kt.indexOf('panel === "new"'));
-    expect(neu.indexOf("<TeamGruppen")).toBeGreaterThan(-1);
-    expect(neu.indexOf("<TeamGruppen")).toBeLessThan(neu.indexOf("personen.filter"));
+    expect(neu.indexOf('data-anker="team.neu.gruppe"')).toBeGreaterThan(-1);
+    expect(neu.indexOf('data-anker="team.neu.gruppe"')).toBeLessThan(neu.indexOf("personen.filter"));
     const ui = lies("src/modules/chat/components/TeamGruppen.jsx");
     expect(ui).toContain('className="modal-bg"');
     expect(ui).not.toMatch(/notificationsRepository|localStorage/);

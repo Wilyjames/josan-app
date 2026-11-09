@@ -61,7 +61,8 @@ describe("team-3css · « Alle Mitarbeiter » monté dans l'onglet Team de la Di
     expect((src.match(/<KommTeam\b/g) || []).length).toBe(1);
     expect(src).toMatch(/<KommTeam[^>]*nurLesen=\{!!nurLesen\}/);
     expect(src).not.toMatch(/<AlleMitarbeiterKanal\b/);
-    expect(src).not.toMatch(/notificationsRepository|setMsgs|alleSenden/);
+    // 09.11 KOMM-12 : TeamChat TRANSMET setMsgs à KommTeam (les fils des Mitarbeiter, MaFaden) — il ne l'APPELLE jamais lui-même.
+    expect(src).not.toMatch(/notificationsRepository|setMsgs\s*\(|alleSenden/);
     expect((lies("src/legacy/App.jsx").match(/<AlleMitarbeiterKanal\b/g) || []).length).toBe(1);   // le montage MA (B.k2) seul
   });
 });

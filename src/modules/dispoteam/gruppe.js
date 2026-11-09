@@ -220,6 +220,7 @@ const demo = {
     await sSet(DEMO_KEY, { ...d, nachrichten: d.nachrichten.map((x) => (x === n ? { ...x, erledigt: true } : x)) });
     return true;
   },
+  async zurueckziehen(ich, id) { const d = await demoLesen(), k = schluesselVon(ich); await sSet(DEMO_KEY, { ...d, nachrichten: d.nachrichten.map((x) => (x.id === id && x.von === k && !x.zurueckgezogen_am ? { ...x, zurueckgezogen_am: new Date().toISOString() } : x)) }); },
   async stumm(ich, an) { const d = await demoLesen(); await sSet(DEMO_KEY, { ...d, stumm: { ...(d.stumm || {}), [schluesselVon(ich)]: !!an } }); return !!an; },
 };
 const rpc = async (name, args) => {
@@ -234,6 +235,7 @@ const server = {
   vermerken: (_ich, ids, gelesen) => rpc("dispo_gruppe_vermerken", { p_ids: ids, p_gelesen: !!gelesen }),
   reagieren: (_ich, id, emoji) => rpc("dispo_gruppe_reagieren", { p_id: id, p_emoji: emoji }),
   stumm: (_ich, an) => rpc("dispo_gruppe_stumm_setzen", { p_stumm: !!an }),
+  zurueckziehen: (_ich, id) => rpc("dispo_gruppe_zurueckziehen", { p_id: id }),   // KOMM-12 ③ : « Für alle löschen » (le serveur ne retire que MES messages)
   profilSetzen: (_ich, { name = null, beschreibung = null, bild = null, bildSetzen = false } = {}) =>
     rpc("dispo_gruppe_profil_setzen", { p_name: name, p_beschreibung: beschreibung, p_bild: bild, p_bild_setzen: !!bildSetzen }),
 };
@@ -278,4 +280,5 @@ export const dispoGruppeRepository = {
     return dazu;
   },
   async stumm(ich, an) { return weg().stumm(ich, an); },
+  async zurueckziehen(ich, id) { if (!ich || istTestkonto(ich.email)) throw new Error("Testkonten nehmen nicht am Dispo-Team teil"); return weg().zurueckziehen(ich, id); },
 };
