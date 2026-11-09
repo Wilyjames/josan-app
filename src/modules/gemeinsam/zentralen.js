@@ -116,7 +116,7 @@ export const ZENTRALEN = Object.freeze([
       { view: "todos", unter: "Meine eigenen Aufgaben." },
     ] },
   { id: "kommunikation", ic: "💬", linie: "chat", titel: "Kommunikation", eigner: "einsatzleiter",
-    satz: "Mitteilungen, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
+    satz: "Team, Bestätigungen, Anträge und Abwesenheiten — alles, was mit dem Team gesprochen wird.",
     // 08.11.2026 · KOMM (Wilfrid) : « Team » remplace Showroom et Mitteilungen.
     // Anträge RESTE une carte avec son écran de prod (Wilfrid, 00:42Z : « Anträge peut rester »).
     // `msgs` reste un écran de la Zentrale (menu, droits, liens profonds inchangés) mais se range
@@ -125,8 +125,9 @@ export const ZENTRALEN = Object.freeze([
     glieder: [
       // Ordre : Team, puis son écran, puis les autres dans l'ordre de prod — la tête du menu et le
       // clic de la pastille (zentraleZiel) gardent leur ordre d'avant (msgs avant wa).
-      { view: "showroom", unter: "Chats und Mitteilungen." },
-      { view: "msgs", unter: "Chat, Posteingang, Schwarzes Brett.", team: true },
+      { view: "showroom", unter: "Chats, Postfach und Anfragen der Mitarbeiter." },
+      // msgs (Mitteilungen) retiré : ordre de Wilfrid 08.11 23:52Z, « Mitteilungen löschen partout… Team le remplace » — son contenu est
+      // dans Team › Postfach (App, portail) ; une cible {view:"msgs"} ouvre Team (App.jsx, sitzung.ansicht).
       { view: "wa", unter: "Der Wochenplan für WhatsApp." },
       { view: "unbest", unter: "Wer seinen Einsatz noch nicht bestätigt hat." },
       { view: "durchfuehrung", unter: "Durchführungs-Board und Zeiterfassung." },

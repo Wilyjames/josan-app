@@ -287,7 +287,7 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
     "ueberwachung", "cockpit", "monat", "finanzen", "rentab", "statzuord",
     "statkosten", "defizit", "plan", "quartal", "bilanz", "postfach",
     "datencenter", "fuel", "material", "matverfolgung", "ln", "notation", "wa",
-    "unbest", "durchfuehrung", "msgs", "antr", "abwesenheiten", "todos",
+    "unbest", "durchfuehrung", /* "msgs" : retirée sur ordre de Wilfrid 08.11 23:52Z — Team (showroom) la remplace, son contenu est dans Team › Postfach */ "antr", "abwesenheiten", "todos",
     "unterkunft", "fahrgemeinschaft", "fzliste", "fzzuord", "fzprotokoll",
     "fzpostfach", "fzfuehrerschein", "fzadac", "fzwartung", "fzereignis",
     "fzfahrten", "fzversicherung", "fzkosten", "dokumente", "schulungen",
@@ -310,6 +310,7 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
     const codes = entrees.map((e) => /\["([a-z0-9]+)"/.exec(e)[1]);
     const perdues = SOCLE.filter((c) => !codes.includes(c));
     expect(perdues, `entrée(s) du menu disparue(s) : ${perdues.join(", ")}`).toEqual([]);
+    expect(codes, "Mitteilungen ne revient pas au menu (ordre de Wilfrid 08.11 23:52Z)").not.toContain("msgs");
     // Et les dernières arrivées, nommées une par une : la file unique de D5,
     // le registre des écarts de QM2, l Ubersicht du QM, et le Josan-Assistent
     // de la clause 325.
