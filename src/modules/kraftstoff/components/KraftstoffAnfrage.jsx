@@ -6,7 +6,7 @@
 //  « Vorschlag — wird von der Disposition geprüft » ; hors-ligne
 //  l'Anfrage part sans km (« Berechnung folgt »).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react"; import FahrtenWahl from "./FahrtenWahl.jsx"; // cs4n
 import { tt } from "../../../i18n.js";
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel, isoDay } from "../../../lib/dates.js";
@@ -16,7 +16,7 @@ import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZ
   treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung, zielBehaltenVorschlag } from "../treffpunkt.js";
 import { treffpunktRoute } from "../../../lib/treffpunkt.js";
 import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
-import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig } from "../logic.js";
+import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig, fahrtenBis, tageDerSchicht, wegeSumme, betragFuerFahrten } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
 import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } from "../../../lib/geo.js";
 // ORDRE DE WILFRID (23.10, §0 bis) : « le systeme doit etre capable de tirer
@@ -365,9 +365,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // Abweichung sur ce faux. La discipline est celle de la Wochenschätzung
   // (`bereit` exige la lecture, hooks.js) ; la porte vit dans vorschlagRegel.js.
   const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() });
-  const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
-  const vorschlag = vorschlagMitRegel({ kmGesamt: route ? route.kmGesamt : null,
-    verbrauchL100: verbrauch, preisEurL: preis, regeln: regelnQ.data });
+  const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0; const gewaehlteSchicht = schichten.find((x) => x.schichtId === entwurf.schichtId) || null; const fahrten = !entwurf.besonderheit && gewaehlteSchicht ? fahrtenBis(schichten, gewaehlteSchicht, entwurf.bisSchichtId, entwurf.wegeJe || {}) : []; const mehrfach = wegeSumme(fahrten) > 1; // cs4n
+  const betragJeFahrt = vorschlagMitRegel({ kmGesamt: route ? route.kmGesamt : null,
+    verbrauchL100: verbrauch, preisEurL: preis, regeln: regelnQ.data }); const vorschlag = mehrfach ? betragFuerFahrten(betragJeFahrt, fahrten) : betragJeFahrt; // cs4n : 1 trajet × N
 
   // ============================================================
   //  DÉCISION n°11 DE WILFRID (05.09.2026) — LE TÜV REFUSE, IL N'AVERTIT PLUS.
@@ -493,7 +493,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // Adresse ist ; ein selbst geaendertes Ziel bleibt (treffpunkt.js).
       schichtId: s.schichtId, ...ziel, zielBehalten: ziel.zielQuelle === ZIEL_QUELLE.manuell,
       schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
-      baustellen: [],
+      baustellen: [], bisSchichtId: s.schichtId, wegeJe: {}, // cs4n : la période repart du jour choisi
     });
   };
 
@@ -538,7 +538,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // n°243 : au DÉPART on vérifie la Schicht principale ET chaque Baustelle
       // ajoutée — une Schicht peut avoir perdu sa confirmation entre le choix
       // et l'envoi (plan déplacé → « geändert », donc à re-confirmer).
-      const zuPruefen = [entwurf.schichtId, ...(entwurf.baustellen || []).map((b) => b.schichtId)];
+      const zuPruefen = [entwurf.schichtId, ...(entwurf.baustellen || []).map((b) => b.schichtId), ...fahrten.map((f) => f.schichtId)];
       for (const id of zuPruefen) {
         const s = schichten.find((x) => x.schichtId === id);
         // BUGS-947 S145-5 : `if (s && …)` laissait passer tout id ABSENT de
@@ -644,7 +644,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           ...((entwurf.baustellen || []).map((b) => ({ schichtId: b.schichtId, baustelle: b.baustelle }))),
         ],
         kmEinfach: route ? route.kmEinfach : null,
-        kmBerechnet: route ? route.kmGesamt : null,
+        kmBerechnet: route ? (mehrfach && route.kmGesamt != null ? Math.round(route.kmGesamt * wegeSumme(fahrten) * 10) / 10 : route.kmGesamt) : null, ...(mehrfach ? { fahrten, kmJeFahrt: route ? route.kmGesamt : null, betragJeFahrt } : {}), // cs4n
         betragVorschlag: vorschlag,
         dateiId, dateiIds,
         dateiName: (dateien[0] && dateien[0].name) || null,
@@ -770,11 +770,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 );
               })()}
             </div>
-            {/* Multi-Baustelle : « pour combien de chantiers » (Wortlaut 19.07) */}
+            {entwurf.schichtId && gewaehlteSchicht && <FahrtenWahl tage={tageDerSchicht(schichten, gewaehlteSchicht)} bisSchichtId={entwurf.bisSchichtId} wegeJe={entwurf.wegeJe || {}} betragJeFahrt={betragJeFahrt} onChange={patch} />}{/* cs4n · Multi-Baustelle : « pour combien de chantiers » (Wortlaut 19.07) */}
             {entwurf.schichtId && schichten.length > 1 && (
               <div className="kfs-list" style={{ marginTop: 6 }}>
                 <label className="lbl">{tt("Diese Fahrt/Tankfüllung diente auch (optional):")}</label>
-                {schichten.filter((s) => s.schichtId !== entwurf.schichtId).map((s) => {
+                {schichten.filter((s) => s.schichtId !== entwurf.schichtId && !fahrten.some((f) => f.schichtId === s.schichtId)).map((s) => {
                   const on = (entwurf.baustellen || []).some((b) => b.schichtId === s.schichtId);
                   return (
                     <button key={s.schichtId} className={"kfs-schicht" + (on ? " on" : "")}
@@ -1050,7 +1050,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kf-vorschlag">
             <div className="kf-vt">{tt("Geschätzter Betrag")}</div>
             <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
-            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>
+            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>{mehrfach && betragJeFahrt != null && <div className="kf-vh" data-testid="kf-vorschlag-fahrten">{wegeSumme(fahrten)} {tt("Fahrten")} × {euro(betragJeFahrt)} · {fahrten.map((f) => f.datumIso ? dateLabel(new Date(f.datumIso + "T12:00:00")) : "").join(", ")}</div>}
             {/* L'écran DIT la tolérance que son chiffre contient (ordre du 24.10). */}
             {vorschlag != null && wegToleranz > 0 &&
               <div className="kf-vh">{wegToleranzHinweis(wegToleranz, tt)}</div>}

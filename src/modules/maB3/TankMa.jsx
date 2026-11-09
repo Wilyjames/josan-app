@@ -10,7 +10,7 @@ import { werkstattText } from "./werkstattText.js";
 import { useBuero } from "./useBuero.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
-import { statusInfo, anfrageZeitpunkt, belegFehlt } from "../kraftstoff/logic.js";
+import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js";
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx";
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
@@ -237,10 +237,10 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                           {kmText(a)}
                         </i>}
                         {a.betragVorschlag != null && a.betragFreigegeben == null && <i>
-                          {"Vorschlag " + euro(a.betragVorschlag)}
+                          {"Vorschlag " + euro(a.betragVorschlag) + (fahrtenText(fahrtenDerAnfrage(a)) ? " · " + fahrtenText(fahrtenDerAnfrage(a)) : "")}
                         </i>}
                         {a.betragFreigegeben != null && <i className="mx-g">
-                          {"✓ Freigegeben " + euro(a.betragFreigegeben)}
+                          {"✓ Freigegeben " + euro(a.betragFreigegeben) + (fahrtenText(fahrtenDerAnfrage(a)) ? " — für " + (fahrtenText(fahrtenFreigegebenDer(a), { immer: true }) || "—") : "")}
                         </i>}
                         {a.beleg && a.beleg.status !== "fehlt" && <i>
                           {"Beleg " + euro(a.beleg.belegBetrag)}
