@@ -72,9 +72,17 @@ Les contrôles d'écran (débordement, cibles, natif) portent sur `#komm-maquett
 2. **`envoi sans effet`, et un refus qui laisse ➤ actif** (section « Envois » du tableau). Une saisie offerte qui n'aboutit pas est un refus silencieux.
 3. **console / exception.** Une erreur sur un écran neuf, c'est ce qu'on verra en premier dans M1 de la surveillance (`client_fehler`).
 4. **natif, débordement.** Défauts d'écran nets, souvent faciles à corriger.
-5. **`cibles <44`.** La raison dit ce qui manque : « <44 en hauteur / en largeur » (aucune boîte assez grande), ou « sondes ±21 hors de l'élément » (la boîte est assez grande, mais quelque chose la couvre ou elle est décalée).
+5. **`cibles <44`.** La raison dit ce qui manque : « <44 en hauteur / en largeur » (aucune boîte assez grande), ou « zone couverte : une sonde ±21 touche « X » » (la boîte est assez grande, mais X la recouvre en partie : la saisie, un voisin trop proche…). Au téléphone (plus petit côté < 600, portraits et paysages), le contexte est tactile (hasTouch + isMobile).
 
 Pour chaque rouge, la raison complète est dans `tableau.md`, section « Rouges », et la capture dans `png/<profil>__<écran>__<taille>.png`.
+
+## La sonde et son banc
+
+La sonde d'écran vit dans `scripts/recette/sonde.mjs`. Son banc, `node scripts/recette/sonde-banc.mjs` (pages d'essai locales, contexte tactile, aucun réseau), doit sortir à 0 avant toute recette.
+
+Règle des ancêtres qui défilent (KOMM-11) : une cible dont le centre, ou la zone de toucher ±22, sort d'un ancêtre qui défile ou rogne (`overflow` auto, scroll, hidden ou clip) est d'abord ramenée dedans, puis jugée. Si son centre ne peut pas y entrer, elle est **ignorée avec son motif** : section « Cibles ignorées » du tableau, ni verte ni rouge.
+
+Le banc contient deux mutants qui retirent cette règle. Le faux rouge doit alors revenir, sinon le banc est rouge.
 
 ## Limites connues (dites, pas cachées)
 

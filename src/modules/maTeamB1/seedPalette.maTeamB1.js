@@ -74,14 +74,14 @@ export const SEED_MA_TEAM_B1 = /* @__PURE__ */ Object.freeze({
 //  Un fil déjà posé par une autre fenêtre est gardé tel quel.
 // ============================================================
 import { maBaustellen } from "../chat/logic.js";
+import { chatPalette } from "../maDesign2/seedPalette.chat.js";
 
 export const reihenfolge = 95;
 const KONV_KEY = (id) => "chat:konv:" + id;   // = CHAT_KONV_KEY (chat/repository.js), recopié : pas de dépôt dans un seed
-const SCHICHT_CHAT_BS014 = [
-  { id: "pal-sc-1", vonId: "ma-3", von: "MA-3", text: "Einweisung um 06:45 am Tor 2, bitte pünktlich.", ts: "2026-11-09T05:30:00.000Z" },
-  { id: "pal-sc-2", vonId: "ma-14", von: "MA-14", text: "Bin unterwegs, 10 Minuten später.", ts: "2026-11-09T05:41:00.000Z" },
-  { id: "pal-sc-3", vonId: "ma-17", von: "MA-17", text: "Signalhorn für Posten 2 fehlt noch.", ts: "2026-11-09T05:58:00.000Z" },
-];
+// FIX-TEAM (A, 08.11 : « l'image prime ») : LE fil de dk-heute.png (« MA-14 · BS-014 · gestern »), celui de 2b
+//  (seedPalette.chat.js, dates relatives à l'horloge du monde) — mêmes ids, donc un seul fil de 3 messages quel que soit
+//  l'ordre des fragments, aucun daté du futur, et un auteur nommé (vonName) : plus jamais « Team · 06:58 ».
+const SCHICHT_CHAT_BS014 = (jetzt = new Date()) => chatPalette(jetzt).schichtChat.messages.map((m) => ({ ...m, von: m.vonName }));
 
 /** Le fil Baustelle de MA-13 pour BS-014 en KW 46 (id de maBaustellen), ou null. Pur. */
 export function schichtChatBs014(welt) {
@@ -104,5 +104,5 @@ export default function team(welt) {
       letzte: { von: "Disposition", text: "Unterweisung: Arbeiten im Gleisbereich", am: "2026-11-08T16:00:00" } }] };
   const id = schichtChatBs014(welt);
   if (!id || welt.demoStates[KONV_KEY(id)]) return;
-  welt.demoStates[KONV_KEY(id)] = { messages: SCHICHT_CHAT_BS014.map((m) => ({ ...m, konvId: id, typ: "nachricht", gelesenVon: [] })) };
+  welt.demoStates[KONV_KEY(id)] = { messages: SCHICHT_CHAT_BS014().map((m) => ({ ...m, konvId: id, typ: "nachricht", gelesenVon: [] })) };
 }

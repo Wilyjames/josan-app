@@ -1,0 +1,73 @@
+{
+ "rot": 4,
+ "out": [
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "feld",
+   "text": "champ",
+   "top": 87,
+   "bottom": 131,
+   "box": [
+    13,
+    131
+   ],
+   "innen": true,
+   "zu": [
+    "modal-h"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "hell",
+   "fall": "treffer",
+   "text": "⚖Stunden vom Lohn-Manager abge",
+   "top": 71,
+   "bottom": 131,
+   "box": [
+    13,
+    131
+   ],
+   "innen": true,
+   "zu": [
+    "antrag-ic"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "feld",
+   "text": "champ",
+   "top": 87,
+   "bottom": 131,
+   "box": [
+    13,
+    131
+   ],
+   "innen": true,
+   "zu": [
+    "modal-h"
+   ]
+  },
+  {
+   "w": 568,
+   "h": 320,
+   "thema": "dunkel",
+   "fall": "treffer",
+   "text": "⚖Stunden vom Lohn-Manager abge",
+   "top": 71,
+   "bottom": 131,
+   "box": [
+    13,
+    131
+   ],
+   "innen": true,
+   "zu": [
+    "antrag-ic"
+   ]
+  }
+ ]
+}

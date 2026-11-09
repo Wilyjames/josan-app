@@ -63,7 +63,7 @@ export const ERLAUBTE_PREFIXE = [
   "spiegelstand:", // version du miroir, utilisée par la reprise hors ligne
   "ma.heute", "ma.kopf", // 08.11.2026 · MA-DESIGN : repli de Heute et de l'en-tête MA sur CET appareil (« alt », modules/ma-design/heuteSchalter.js), sans données — la clé s'ajoute à la liste, jamais l'inverse
   "ma.team", // 08.11.2026 · MA-DESIGN (relevé, clé de B1) : repli de l'écran Team sur CET appareil (« alt », modules/maTeamB1/teamSchalter.js), sans données
-  "komm.team.wand", "komm.team.ungelesen-markiert", // 08.11.2026 · MA-DESIGN (relevé, clés de KOMM, dispoteam/komm/KommTeam.jsx) : fond d'écran choisi et ids des fils marqués non lus, réglages d'affichage de CET appareil, aucun contenu
+  "komm.team.wand", "komm.team.ungelesen-markiert", "komm.team.vollbild" /* A 08.11 : plein écran Team au bureau, choix de CET appareil (KommVollbild.jsx), sans données */, // 08.11.2026 · MA-DESIGN (relevé, clés de KOMM, dispoteam/komm/KommTeam.jsx) : fond d'écran choisi et ids des fils marqués non lus, réglages d'affichage de CET appareil, aucun contenu
   "josan:pwa:", // 05.11.2026 · E5 : sessionStorage — « App aktualisiert » après le rechargement automatique (modules/pwa/updateHinweis.js), sans données
   "ausstand:",   // file des écritures en attente (hors ligne)
   "diag:",       // journal d'erreurs de l'écran Diagnose

@@ -36,9 +36,9 @@ export function PushSchalter({ pushStatus, onAktivieren, onDeaktivieren = null, 
   const [zeigen, setZeigen] = useState(false);
   return (
     <div className="km-fuss">
-      <button type="button" className="tgl" onClick={an ? onDeaktivieren || undefined : onAktivieren} disabled={an && !onDeaktivieren} title={an && !onDeaktivieren ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.push.schalter">
+      <button type="button" role="switch" aria-checked={an} className="tgl" onClick={an ? onDeaktivieren || undefined : onAktivieren} disabled={an && !onDeaktivieren} title={an && !onDeaktivieren ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.push.schalter">
         <span className="grow">{tt("Benachrichtigungen auf diesem Gerät")}<br /><small className="km-leise">{an ? tt("Ein") : tt("Aus. Alles sammelt sich hier.")}</small></span>
-        <span className="switch" role="switch" aria-checked={an} />
+        <span className="switch" aria-hidden="true" data-an={an ? "1" : undefined} />
       </button>
       {vorschau && <div className="km-vorschau">{tt("Vorschau")}: <button type="button" className="km-vorschau-btn" aria-expanded={zeigen} onClick={() => setZeigen((x) => !x)} data-anker="team.push.vorschau">{tt("Neue Nachricht empfangen")}</button></div>}
       {vorschau && zeigen && <div className="km-vorschau-karte" role="status" data-anker="team.push.vorschau.karte"><b>{vorschau.titel}</b><span>{vorschau.pv}</span></div>}
@@ -192,7 +192,7 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null,
     <div className="list km-rubrik km-flaeche">
       <button className="row" onClick={onProfil}><span className="av lg" style={{ "--ab": AVC[0] }}>DU</span><span className="body"><span className="l"><span className="nm">{name || tt("Du")}</span></span><span className="l"><span className="pv">{tt("Verfügbar")}</span></span></span></button>
       <div className="km-einst">
-        <button type="button" className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} title={pushStatus === "aktiv" && !onPushAus ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" role="switch" aria-checked={pushStatus === "aktiv"} /></button>
+        <button type="button" role="switch" aria-checked={pushStatus === "aktiv"} className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} title={pushStatus === "aktiv" && !onPushAus ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" aria-hidden="true" data-an={pushStatus === "aktiv" ? "1" : undefined} /></button>
         <div><div className="km-einst-kopf"><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
           <div className="wsw">{WALLS.map((w, i) => <button key={w} type="button" style={{ "--c": w }} aria-pressed={wand === w} aria-label={tt("Hintergrund") + " " + (i + 1)} onClick={() => setWand(w)} data-anker={"team.wand." + i} />)}</div></div>
         <button type="button" className="tgl" onClick={onArchiv}><Ic n="archive" /><span className="grow">{tt("Archivierte Chats")}</span></button>

@@ -46,6 +46,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { HARNISCH_PROFILE } from "../../src/lib/dev-harnisch.js";
 import { DROLE_LABEL } from "../../src/lib/roles.js";
+import { SONDE } from "./sonde.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const args = process.argv.slice(2);
@@ -90,54 +91,7 @@ let pret = false;
 for (let i = 0; i < 180; i++) { try { if ((await fetch(BASE + "/")).ok) { pret = true; break; } } catch { /* pas encore */ } await new Promise((r) => setTimeout(r, 500)); }
 if (!pret) { console.error(`serveur local injoignable : ${BASE}`); viteStop(); process.exit(2); }
 
-// ---------- sondes dans la page ----------
-const SONDE = ({ racine, tel }) => {
-  const vw = window.innerWidth;
-  const root = (racine && document.querySelector(racine)) || document.body;
-  const vis = (e) => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && Number(s.opacity) > 0.01 && !e.closest("[aria-hidden=true],[inert]"); };
-  const nom = (e) => ((e.getAttribute("data-anker") || e.getAttribute("aria-label") || e.textContent || e.getAttribute("placeholder") || e.tagName) + "").trim().replace(/\s+/g, " ").slice(0, 32);
-  const defileX = (e) => { for (let p = e.parentElement; p && p !== document.documentElement; p = p.parentElement) { const o = getComputedStyle(p).overflowX; if (o === "auto" || o === "scroll" || o === "hidden" || o === "clip") return true; } return false; };
-  const deb = [];
-  if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) deb.push(`document ${document.documentElement.scrollWidth}>${document.documentElement.clientWidth}`);
-  for (const e of root.querySelectorAll("*")) { if (deb.length > 6) break; const r = e.getBoundingClientRect(); if (r.width > 0 && r.right > vw + 1 && vis(e) && !defileX(e)) deb.push(`${nom(e)} → ${Math.round(r.right)}px`); }
-  const petits = [];
-  if (tel) for (const e of root.querySelectorAll("button,a[href],[role=button],input:not([type=hidden]),textarea,select,[role=tab],[role=checkbox],[role=switch]")) {
-    if (!vis(e) || e.disabled) continue; let r = e.getBoundingClientRect();
-    if (r.width >= 44 && r.height >= 44) continue;
-    // LA ZONE DE TOUCHER peut dépasser la boîte : ::before/::after en position absolue, parfois décalés du texte.
-    // On mesure la boîte de toucher = élément ∪ pseudo-éléments, puis on SONDE son centre à ±21 (une cible de 44 a
-    // ses bords à ±22) par elementFromPoint : un toucher sur un pseudo-élément rend son élément.
-    if (r.top < 60 || r.bottom > innerHeight - 60 || r.left < 0 || r.right > vw) { e.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }); r = e.getBoundingClientRect(); }
-    // Boîtes candidates : l'élément, puis chaque pseudo-élément en position absolue (left/top + translation du transform).
-    const boites = [{ l: r.left, t: r.top, w: r.width, h: r.height }];
-    if (getComputedStyle(e).position !== "static") for (const ps of ["::before", "::after"]) {
-      const cs = getComputedStyle(e, ps);
-      if (cs.content === "none" || cs.content === "normal" || cs.position !== "absolute" || cs.display === "none" || cs.pointerEvents === "none") continue;
-      const w = parseFloat(cs.width), h = parseFloat(cs.height); if (!(w > 0 && h > 0)) continue;
-      const L = parseFloat(cs.left), T = parseFloat(cs.top), R = parseFloat(cs.right), B = parseFloat(cs.bottom);
-      let x0 = Number.isFinite(L) ? r.left + e.clientLeft + L : r.right - e.clientLeft - (Number.isFinite(R) ? R : 0) - w;
-      let y0 = Number.isFinite(T) ? r.top + e.clientTop + T : r.bottom - e.clientTop - (Number.isFinite(B) ? B : 0) - h;
-      const m = /matrix\(([^)]+)\)/.exec(cs.transform || ""); if (m) { const v = m[1].split(",").map(Number); x0 += v[4] || 0; y0 += v[5] || 0; }
-      boites.push({ l: x0, t: y0, w, h });
-    }
-    const touche = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === e || e.contains(t)); };
-    // Une boîte passe sur un axe si elle mesure ≥ 44 sur cet axe ET que ses deux sondes à ±21 du centre touchent l'élément.
-    let hautOk = false, largeOk = false, best = boites[0];
-    for (const b of boites) {
-      const cx = b.l + b.w / 2, cy = b.t + b.h / 2;
-      const h = b.h >= 43.5 && touche(cx, cy - 21) && touche(cx, cy + 21), w = b.w >= 43.5 && touche(cx - 21, cy) && touche(cx + 21, cy);
-      if (h && w) { hautOk = largeOk = true; break; }
-      if (b.w * b.h > best.w * best.h) best = b;
-    }
-    if (hautOk && largeOk) continue;
-    // Le libellé : quel axe manque à la plus grande boîte ; si elle est assez grande, ses sondes ont raté (couverte ou décalée).
-    const pourquoi = best.h >= 43.5 && best.w >= 43.5 ? " (sondes ±21 hors de l'élément)" : `${best.h >= 43.5 ? "" : " (<44 en hauteur)"}${best.w >= 43.5 ? "" : " (<44 en largeur)"}`;
-    petits.push(`${nom(e)} ${Math.round(best.w)}×${Math.round(best.h)}${pourquoi}`);
-  }
-  // L'input interne de DatumFeld (src/components/DatumFeld.jsx, span.datum-feld) est voulu : texte transparent sous le calque maison.
-  const natifs = [...root.querySelectorAll("select,input[type=date],input[type=time],input[type=datetime-local],input[type=month],input[type=week]")].filter((e) => vis(e) && !e.closest(".datum-feld")).map((e) => `${e.tagName.toLowerCase()}${e.type ? "[" + e.type + "]" : ""} ${nom(e)}`);
-  return { deb, petits, natifs };
-};
+// ---------- sondes dans la page : scripts/recette/sonde.mjs ----------
 
 const browser = await chromium.launch();
 const lignes = [];   // { profil, ecran, taille, verdict, raisons[], gestes[], png }
@@ -187,7 +141,7 @@ async function messen({ pa, etat }, profil, ecran, taille, racine, gestes, nurRe
   const png = `${profil}__${ecran.replace(/[^\w.-]+/g, "_")}__${taille.join("x")}.png`;
   await pa.screenshot({ path: path.join(SORTIE, "png", png) }).catch(() => {});
   const verdict = raisons.length ? "ROUGE" : (gestes.some((g) => g.refus) ? "REFUS✓" : "VERT");
-  lignes.push({ profil, ecran, taille: taille.join("x"), verdict, raisons, gestes, png });
+  lignes.push({ profil, ecran, taille: taille.join("x"), verdict, raisons, gestes, png, ignores: s.ignores || [] });
   console.log(`${profil.padEnd(16)} ${ecran.padEnd(22)} ${taille.join("x").padEnd(9)} ${verdict}${raisons.length ? "  · " + raisons[0].slice(0, 110) : ""}`);
   raz(etat);
 }
@@ -391,6 +345,8 @@ for (const t of tailles) {
 const rouges = lignes.filter((l) => l.verdict === "ROUGE");
 md += `\n## Rouges (${rouges.length} / ${lignes.length})\n\n`;
 for (const l of rouges) md += `- **${l.profil} · ${l.ecran} · ${l.taille}** — ${l.raisons.join(" · ")} (png/${l.png})\n`;
+const ign = lignes.flatMap((l) => (l.ignores || []).map((m) => `${l.profil} · ${l.ecran} · ${l.taille} — ${m}`));
+if (ign.length) md += `\n## Cibles ignorées (rognées par un ancêtre qui défile, ni vertes ni rouges : ${ign.length})\n\n${[...new Set(ign)].slice(0, 60).map((e) => "- " + e).join("\n")}\n`;
 const envois = lignes.flatMap((l) => l.gestes.filter((g) => /^envoyer/.test(g.geste)).map((g) => `${l.profil} · ${l.taille} · ${g.geste} : ${g.detail}`));
 if (envois.length) md += `\n## Envois (droits observés)\n\n${envois.map((e) => "- " + e).join("\n")}\n`;
 fs.writeFileSync(path.join(SORTIE, "tableau.md"), md);

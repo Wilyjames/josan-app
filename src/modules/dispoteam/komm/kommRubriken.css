@@ -30,7 +30,9 @@
 #komm-maquette.teamapp .rs h4{font-size:var(--km-fs-14)}
 #komm-maquette.teamapp .km-profilname{font-size:var(--km-fs-16)}
 #komm-maquette.teamapp .pf-foto .btn{font-size:var(--km-fs-14)}
-#komm-maquette.teamapp .pf-foto small{font-size:smaller}
+#komm-maquette.teamapp .pf-foto small{font-size:smaller;max-width:min(100%,calc(var(--sp-7) * 7))}   /* palette dk-profil : la légende tient sur deux lignes, coupée après « Kopfzeilen, » */
+/* palette dk-profil : Profil actif = l'anneau fin de l'avatar seul, pas la pastille dorée des autres rubriques (team.js, .rb[aria-current]). */
+#komm-maquette.teamapp .rail .rb.me[aria-current="true"]{background:transparent}
 #komm-maquette.teamapp .rs .rq-hint{font-size:var(--km-fs-125)}
 
 /* E20 · sombre : les pastilles de type des Anträge gardent un fond FONCÉ sous l'icône blanche (--crit et --lila pâlissent en sombre) */
@@ -48,6 +50,8 @@
 html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik{--km-av-0:oklch(from var(--tm-av-0) 0.562 c h);--km-av-1:oklch(from var(--tm-av-1) 0.578 c h);--km-av-2:oklch(from var(--tm-av-2) 0.565 c h);--km-av-3:oklch(from var(--tm-av-3) 0.576 c h);--km-av-4:oklch(from var(--tm-av-4) 0.565 c h);--km-av-5:oklch(from var(--tm-av-5) 0.542 c h);--km-av-6:oklch(from var(--tm-av-6) 0.586 c h);--km-av-7:oklch(from var(--tm-av-7) 0.555 c h);--km-av-8:oklch(from var(--tm-av-8) 0.568 c h);--km-av-9:oklch(from var(--tm-av-9) 0.569 c h);--km-av-10:oklch(from var(--tm-av-10) 0.552 c h);--km-av-11:oklch(from var(--tm-av-11) 0.572 c h)}
 html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .row.unread .tm, html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .secl{color:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
 html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .badge:not(.dot), html:not([data-theme=dark]) #komm-maquette.teamapp .pf-foto .btn.pri{background:color-mix(in srgb,var(--badge) 80%,var(--tm-nacht))}
+/* « Foto hochladen » : 83 % — le plus clair qui tient 4,5:1 sous le blanc (4,53), au plus près de l'or de la palette (dk-profil). */
+html:not([data-theme=dark]) #komm-maquette.teamapp .pf-foto .btn.pri{background:color-mix(in srgb,var(--badge) 83%,var(--tm-nacht))}
 html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .ast.or{color:color-mix(in srgb,color-mix(in srgb,var(--akzent) 60%,var(--tm-bordeaux)) 80%,var(--tm-nacht))}
 html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .dp.hot{color:color-mix(in srgb,color-mix(in srgb,var(--akzent) 50%,var(--tm-bordeaux)) 90%,var(--tm-nacht))}
 /* E20 · sombre : le bouton or du Profil prend l'encre de nuit (le blanc sur or clair tombait à 2:1) ; « in 4 Std. » remonte vers l'encre */
@@ -76,3 +80,7 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .row .av.lg{--km-a
 #komm-maquette.teamapp :is(.km-akte-form,.ak-ck,.ak-acts) .btn{min-height:var(--tap)}
 #komm-maquette.teamapp .km-akte-form :is(.inp:not(.datum-feld):not(.zeit-feld),textarea.inp){min-height:var(--tap);height:auto;padding-left:var(--sp-3);padding-right:var(--sp-3);box-sizing:border-box}
 #komm-maquette.teamapp .km-akte-form :is(.datum-feld,.zeit-feld).inp{min-height:var(--tap);height:auto;padding-left:var(--sp-3);padding-right:var(--sp-3)}
+/* KOMM-11 · FIX-TANK (A 18:02Z) : plus de contrôle dans un contrôle. Le BOUTON de la ligne porte role=switch + aria-checked (toute la
+   ligne, ≥ 44) ; la pastille .switch n'est plus qu'un dessin (aria-hidden) qui suit l'état du bouton. */
+#komm-maquette.teamapp [role=switch][aria-checked="true"]>.switch{background:var(--green)}
+#komm-maquette.teamapp [role=switch][aria-checked="true"]>.switch::after{translate:var(--sp-4) 0}

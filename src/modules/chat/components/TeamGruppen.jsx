@@ -136,7 +136,7 @@ function GruppeFenster({ id, server, tt, toast, nurLesen, onZu }) {
 }
 
 /** Anlegen (ohne `gruppe`) oder verwalten : Name, Typ (nur beim Anlegen), Bild, Mitglieder, Verwalter. */
-function GruppeBearbeiten({ server, tt, toast, gruppe = null, onZu }) {
+export function GruppeBearbeiten({ server, tt, toast, gruppe = null, onZu }) {
   const [name, setName] = useState(gruppe ? gruppe.name : "");
   const [typ, setTyp] = useState(gruppe ? gruppe.typ : "allgemein");
   const [kandidaten, setKandidaten] = useState([]);

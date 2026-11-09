@@ -22,7 +22,7 @@ export function useNeuInTeamDaten(q, name) {
   const unread = useSchichtUnread(offen.map((b) => b.id), michId);
   const abt = useMeineAbteilungsFaeden(name, michId, 0);
   if (!q) return null;
-  const eintraege = neuInTeamGemischt({ dispoMsgs: q.msgs || [], maId: michId || "", michId, name, abteilungen: abt,
+  const eintraege = neuInTeamGemischt({ dispoMsgs: q.msgs || [], maId: michId || "", michId, name, abteilungen: abt, jetzt: new Date(),
     baustellen: offen.map((b, i) => ({ konvId: b.id, baustelle: b.baustelle, messages: (qs[i] && qs[i].data) || [] })) });
   return { eintraege, ungelesen: teamUngelesenSumme({ dispo: q.teamUngelesen || 0, schichten: unread, abteilungen: abt }),
     onTeam: q.onTab ? () => q.onTab("chat") : null };

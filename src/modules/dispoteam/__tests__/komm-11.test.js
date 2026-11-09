@@ -41,4 +41,21 @@ describe("komm-11", () => {
     expect(zeile(true).urg).toBe(true);
     expect(zeile(false).urg).toBe(false);
   });
+  it("FIX-TANK : aucun contrôle dans un contrôle — chaque pastille .switch est un dessin (aria-hidden), le bouton porte role=switch", () => {
+    const dir = path.resolve(process.cwd(), "src/modules/dispoteam/komm");
+    const fautes = [];
+    for (const n of fs.readdirSync(dir).filter((x) => x.endsWith(".jsx"))) {
+      const src = fs.readFileSync(path.join(dir, n), "utf8");
+      for (const m of src.matchAll(/<span className="switch"[^>]*\/>/g)) {
+        const l = src.slice(0, m.index).split("\n").length;
+        if (/role="switch"/.test(m[0]) || !/aria-hidden="true"/.test(m[0])) fautes.push(`${n}:${l} pastille ${m[0].slice(0, 60)}`);
+        const debut = src.lastIndexOf("<button", m.index), btn = src.slice(debut, src.indexOf(">", debut) + 1);
+        if (!/role="switch"/.test(btn) || !/aria-checked=/.test(btn)) fautes.push(`${n}:${l} bouton sans role=switch`);
+      }
+    }
+    expect(fautes).toEqual([]);
+    const css = fs.readFileSync(path.join(dir, "kommRubriken.css"), "utf8");
+    expect(css).toMatch(/\[role=switch\]\[aria-checked="true"\]>\.switch\{background:var\(--green\)\}/);
+    expect(css).toMatch(/\[role=switch\]\[aria-checked="true"\]>\.switch::after\{translate:var\(--sp-4\) 0\}/);
+  });
 });

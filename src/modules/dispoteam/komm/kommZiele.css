@@ -28,10 +28,10 @@
    44 de haut pour de vrai ; les petits boutons (Neuer Chat, menu de la liste, « Alle gelesen », Vorschau, Aktionen, sélecteur de profil)
    gardent leur dessin : 44 de large pour de vrai côte à côte (des ::after se recouvriraient), 44 de haut par un ::after.
    À la souris, rien ne change (la palette et la porte restent celles du bureau). Banc : team-k9-ziele ④ ; mutant h5cg. */
-@media (pointer:coarse){
+@media (pointer:coarse),(max-width:760px){
   #komm-maquette.teamapp :is(.tgl,.rq-all,.km-ri,.ri,.btn,.btn-prim,.linkbtn.km-weiter){min-height:var(--tap)}
   #komm-maquette.teamapp :is(#text,#lq,input.inp,.pinbar),#komm-maquette.teamapp #pinned .pinbar.pinbar{min-height:var(--tap)}
-  #komm-maquette.teamapp .ib{min-width:var(--tap)}
+  #komm-maquette.teamapp .ib{min-width:var(--tap);min-height:var(--tap)}
   #komm-maquette.teamapp :is(.ib,.km-vorschau-btn,.pf-akte,.rolesel){position:relative}
   #komm-maquette.teamapp :is(.ib,.km-vorschau-btn,.pf-akte,.rolesel)::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--tap));transform:translateY(-50%)}
   #komm-maquette.teamapp .km-vorschau-btn::after{left:50%;right:auto;width:max(100%,var(--tap));transform:translate(-50%,-50%)}
@@ -40,3 +40,32 @@
    un disque de 44 dans un en-tête de 44. Le disque est dessiné à 38, centré, DANS la cible de 44 (qui ne change pas). */
 #komm-maquette.teamapp .chead .ib[aria-expanded="true"]{background:radial-gradient(circle at center,color-mix(in srgb,var(--tm-nacht) 10%,transparent) 18.5px,transparent 19.5px)}
 [data-theme=dark] #komm-maquette.teamapp .chead .ib[aria-expanded="true"]{background:radial-gradient(circle at center,color-mix(in srgb,var(--tm-auf-nacht) 18%,transparent) 18.5px,transparent 19.5px)}
+/* KOMM-11 · recette APRÈS-A (A 17:20Z) : au téléphone (toucher OU largeur ≤ 760, la recette mesure la BOÎTE), les puces de filtre
+   font 44 de haut pour de vrai — la pastille visible reste à 30 : bordure transparente de 7 px haut/bas, fond peint dans le padding,
+   marge négative qui garde la mise en page. Les réactions prennent 44 de large (bloc des réactions ci-dessus). Banc : team-taps
+   « recette » ; mutant recette. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp .chip{box-sizing:border-box;height:var(--tap);border-top:7px solid transparent;border-bottom:7px solid transparent;background-clip:padding-box;margin-top:-7px;margin-bottom:-7px}
+  #komm-maquette.teamapp .chip::after{content:none}
+}
+/* KOMM-11 · recette : le lien « Vorschau » (bouton texte, sans fond, 18 de haut) — au téléphone sa BOÎTE fait 44 ; une marge négative
+   garde la ligne à sa hauteur, le dessin ne change pas. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp .km-vorschau-btn{display:inline-flex;align-items:center;min-height:var(--tap);margin-top:-13px;margin-bottom:-13px;vertical-align:middle}
+  #komm-maquette.teamapp .km-vorschau-btn::after{content:none}
+}
+/* KOMM-11 · recette APRÈS-A (A 19:00Z) : le ⌄ d'une bulle que le défilement de #msgs rogne (sous la saisie, sous l'en-tête) restait
+   « visible » avec une zone de toucher couverte par la saisie ou l'en-tête. Un ⌄ ne se montre que s'il est dans la partie visible du fil
+   sa boîte ENTIÈRE dans #msgs (au toucher elle fait 44 : les sondes à ±21 restent sur lui), 22 px sous le haut du fil (les cibles de
+   l en-tête y débordent) : animation liée au défilement (view-timeline), aucun JavaScript, rien à la frappe.
+   Banc : team-taps « chev-rogne » ; mutant chevsicht. */
+@keyframes km-chev-sicht{0%{visibility:hidden}0.001%{visibility:visible}99.999%{visibility:visible}100%{visibility:hidden}}
+@supports (animation-timeline:view()){
+  #komm-maquette.teamapp #msgs .chev{animation:km-chev-sicht linear both;animation-timeline:view(block 22px 0px);animation-range:contain 0% contain 100%}
+}
+/* KOMM-11 · recette finale APRÈS-A (A 19:58Z) : le menu de la ligne (⌄, .rowmenu, 24 de large) n'apparaît qu'au survol ; au toucher,
+   la ligne qu'on vient de toucher le montre à 24 × 44. Au téléphone il fait 44 de large pour de vrai ; la marge gauche de −20 lui garde
+   l'encombrement de 24 (la ligne ne bouge pas quand il apparaît). Banc : team-taps « rowmenu » ; mutant rowmenu. */
+@media (pointer:coarse),(max-width:760px){
+  #komm-maquette.teamapp .rowmenu{min-width:var(--tap);min-height:var(--tap);margin-left:-20px;position:relative}
+}

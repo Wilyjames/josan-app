@@ -35,7 +35,9 @@ describe("komm-design-9 · rubriques", () => {
   it("contraste : AVC lit d'abord la teinte assombrie des rubriques, sinon la palette", () => {
     expect(AVC[1]).toBe("var(--km-av-1,var(--tm-av-1))");
     const css = readFileSync("src/modules/dispoteam/komm/kommRubriken.css", "utf8");
-    for (let i = 0; i < 12; i++) expect(css).toContain(`--km-av-${i}:color-mix(in srgb,var(--tm-av-${i})`);
+    // KOMM-11 · inventaire 31 (A) : la teinte assombrie GARDE la teinte et la saturation de la palette (oklch relatif, luminosité seule) ;
+    // l'ancien mélange vers la nuit (color-mix) les éteignait. Contraste, teinte et saturation : team-taps « avatar » (mutants avfarbe, avkontrast).
+    for (let i = 0; i < 12; i++) expect(css).toContain(`--km-av-${i}:oklch(from var(--tm-av-${i}) `);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
     expect(css).not.toMatch(/\d+px/);
   });

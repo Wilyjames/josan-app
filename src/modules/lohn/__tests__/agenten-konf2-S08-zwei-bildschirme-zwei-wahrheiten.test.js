@@ -113,7 +113,9 @@ describe("KONF2 · S08 ② SOURCE — les DEUX écrans du Lohn-Monat disent la m
     expect(APP).toMatch(/\["lohnauto","Lohn \(automatisch\)"/);
     expect(APP).toMatch(/\["lohnmonat","Lohn-Monat"/);
     // 27.10.2026 (W4 A12, coordination) : le bandeau des montants précède la vue (même vue, mêmes props).
-    expect(APP).toMatch(/view==="lohnmonat"&&<><LohnBetragHinweis drole=\{drole\}\/><LohnMonatView/);
+    // 08.11.2026 (A) : B.r33 R3.3 (696b304854, jeton A) monte le dépôt des coûts salariaux entre le bandeau et la vue,
+    // même agrégat que Statistik ; la vue reste la même, le bandeau la précède toujours.
+    expect(APP).toMatch(/view==="lohnmonat"&&<><LohnBetragHinweis drole=\{drole\}\/><LohnkostenAblage \{\.\.\.props\} drole=\{drole\}\/><LohnMonatView/);
     expect(APP).toMatch(/view==="lohnauto"&&<><LohnBetragHinweis drole=\{drole\}\/><LohnBereich/);   // 27.10.2026 A12 : bandeau des montants devant
   });
 

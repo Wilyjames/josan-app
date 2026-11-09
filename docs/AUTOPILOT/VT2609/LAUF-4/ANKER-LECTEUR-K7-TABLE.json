@@ -1393,9 +1393,9 @@
    "motif": "ENTRÉE DE COMPTABILITÉ, NÉE DU PORT LUI-MÊME, et elle dit une limite qu'il faut connaître. `chefin-ueberwachung` était résolu vers cette ancre ; le port a donc écrit ce nom dans le geste. Mais cette ancre vient d'une TABLE GELÉE (`D4_ANKER`, sichten.js:73, rendue TeamleiterBereich.jsx:1485) que `code-anker.mjs` ne lit pas — refus assumé du push 18. Le nom porté retombe donc aussitôt dans le tas des « non résolus », et il y restera : **porter une ancre de table gelée ne vide pas le tas, elle le RENOMME**. Ce n'est pas une faute du port, c'est l'asymétrie mesurée au push 25 — le joueur résout ce que le relevé ne voit pas — vue depuis l'autre bout. Elle se fermera le jour où le relevé lira les tables gelées RENDUES, et la règle serait la même que pour le prop : une preuve locale (la table ET son lieu de rendu), ce qui écarterait toujours `REF_TABELLEN`, jamais rendue. Cinq noms sont dans ce cas, 28 citations, tous déjà dans la table."
   }
  },
- "erzeugtAm": "2026-11-08T18:40:44.278Z",
+ "erzeugtAm": "2026-11-08T23:04:17.341Z",
  "gesten": 7873,
- "releve": 3903,
+ "releve": 3908,
  "noms": 6,
  "citations": 17,
  "parProposition": {
@@ -3569,6 +3569,7 @@
       "src/modules/dispoteam/komm/kommTeile.jsx",
       "src/modules/dispoteam/komm/KommRubriken.jsx",
       "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+      "src/modules/dispoteam/komm/KommVollbild.jsx",
       "src/modules/dispoteam/komm/KommMenue.jsx",
       "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
       "src/modules/kraftstoff/components/DateiLink.jsx",
@@ -6797,6 +6798,11 @@
       "team.umfrage.senden@src/modules/dispoteam/komm/KommMenue.jsx:55",
       "team.umfrage@src/modules/dispoteam/komm/KommTeam.jsx:264",
       "team.ungelesen@src/modules/dispoteam/komm/KommTeam.jsx:181",
+      "team.vollbild.an@src/modules/dispoteam/komm/KommVollbild.jsx:93[ausdruck]",
+      "team.vollbild.glocke@src/modules/dispoteam/komm/KommVollbild.jsx:97",
+      "team.vollbild.module@src/modules/dispoteam/komm/KommVollbild.jsx:98",
+      "team.vollbild.zurueck@src/modules/dispoteam/komm/KommVollbild.jsx:93[ausdruck]",
+      "team.vollbild@src/modules/dispoteam/komm/KommVollbild.jsx:92",
       "team.wand.@src/modules/dispoteam/komm/KommRubriken.jsx:197[ausdruck]",
       "team.zeile.@src/modules/dispoteam/komm/KommTeam.jsx:791[ausdruck]",
       "team.zeile.dringend@src/modules/dispoteam/komm/KommTeam.jsx:796[ausdruck]",
