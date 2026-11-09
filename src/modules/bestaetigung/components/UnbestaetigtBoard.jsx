@@ -12,7 +12,7 @@
 //      planungs_fall documenté, volet 3).
 //   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { bestaetigungSuchQuellen, ubSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -570,7 +570,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),
     { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 
-  return (<div className="ub rf-komm rf-komm-best">
+  return (<div className="ub rf-komm rf-komm-best"><SucheKopf modulId="bestaetigungen" quellen={bestaetigungSuchQuellen({ zeilen: ub.zeilen, label: { wort: tt }, oeffnen: (k) => zuSchirm("unbest", k, { aktuelleView: "unbest" }) })} views={["unbest"]} view="unbest" label={tt("Bestätigungen durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle oder Stand suchen")} kurz={tt("Bestätigungen durchsuchen")} />
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
     <section className="sec" data-anker="einsatzleiter-unbest-board-lecture">
       <div className="sec-h"><span className="sec-n">!</span>
@@ -598,7 +598,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       {ub.zeilen.length ? <div className="feed-scroll">{ub.zeilen.map((z) => {
         const offenPanel = erfassenFuer === z.name;
         const tel = telOf(z.name);
-        return (<div key={z.name} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
+        return (<div key={z.name} data-such-key={ubSchluessel(z)} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
           <div className="ub-main">
             <div className="ub-name"><b>{z.name}</b>
               {(() => { const p = zaehlungPro.get(namensSchluessel(z.name));

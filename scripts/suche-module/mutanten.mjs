@@ -34,6 +34,21 @@ const M = [
   { modul: "Controlling · Eigene Kosten effacées", datei: "src/modules/statistik/sucheQuellen.js",
     alt: "filter((k) => k && s(k.id) && !k.deletedAt)", neu: "filter((k) => k && s(k.id))",
     banc: "src/modules/statistik/__tests__/suche-quellen-controlling.test.js" },
+  { modul: "Abwesenheiten · ligne sans nom", datei: "src/modules/abwesenheit/sucheQuellen.js",
+    alt: "filter((z) => z && s(z.name))", neu: "filter((z) => z)",
+    banc: "src/modules/abwesenheit/__tests__/suche-quellen-abwesenheit.test.js" },
+  { modul: "Durchführung · horaire cherché", datei: "src/modules/durchfuehrung/sucheQuellen.js",
+    alt: "L.tag(z), z.uhrzeit, L.status(z.status)]", neu: "L.tag(z), L.status(z.status)]",
+    banc: "src/modules/durchfuehrung/__tests__/suche-quellen-durchfuehrung.test.js" },
+  { modul: "Entscheidungen · objets du fait", datei: "src/modules/koordination/sucheQuellen.js",
+    alt: "e.text, ...liste(e.objekte), e.baustelle", neu: "e.text, e.baustelle",
+    banc: "src/modules/koordination/__tests__/suche-quellen-entscheidungen.test.js" },
+  { modul: "Bestätigungen · Baustelle du Schicht", datei: "src/modules/bestaetigung/sucheQuellen.js",
+    alt: "felder: (z) => [z.name, ...baustellenVon(z),", neu: "felder: (z) => [z.name,",
+    banc: "src/modules/bestaetigung/__tests__/suche-quellen-bestaetigung.test.js" },
+  { modul: "Anträge · type du groupe", datei: "src/modules/antraege/sucheQuellen.js",
+    alt: "s(a.id) && a.typ === typ)", neu: "s(a.id))",
+    banc: "src/modules/antraege/__tests__/suche-quellen-antraege.test.js" },
 ];
 let gruen = 0;
 for (const m of M) {

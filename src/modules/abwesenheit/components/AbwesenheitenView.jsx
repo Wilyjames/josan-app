@@ -7,7 +7,7 @@
 //  paie passe par les mécanismes existants (Vorschlag, Zuweisung, Cockpit,
 //  bascule « pendeln », règles n°64/n°104).
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -38,7 +38,7 @@ function StatusPille({ status }) {
   return <span className={"abw-pille " + status}>{tt(status)}</span>;
 }
 
-function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle }) {
+function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam }) {
   const sichtbar = nurAktuelle ? zeilen.filter((z) => z.status !== "vorbei") : zeilen;
   return (
     <section className="sec">
@@ -57,7 +57,7 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle }) {
               {mitQuelle ? <th className="abw-md">{tt("Quelle")}</th> : <th className="r">{tt("Tage")}</th>}
               <th className="c">{tt("Status")}</th></tr></thead>
             <tbody>{sichtbar.map((z, i) => (
-              <tr key={z.antragId || z.name + z.von + i}>
+              <tr key={z.antragId || z.name + z.von + i} data-such-key={fam ? abwSchluessel(fam, z) : undefined}>
                 <td className="b" data-lbl={tt("Mitarbeiter")}>{z.name}</td>
                 <td className="tnum" data-lbl={tt("von")}>{tagLabel(z.von)}</td>
                 <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt("Tage")}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
@@ -501,7 +501,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
   const namen = useMemo(() => abwesenheitsNamen(liste), [liste]);
   const gefiltert = useMemo(() => abwesenheitenFiltern(liste, { name: filterName, monat: filterMonat }),
     [liste, filterName, filterMonat]);
-  const raster = useMemo(() => monatsRaster(gefiltert, filterMonat), [gefiltert, filterMonat]);
+  const raster = useMemo(() => monatsRaster(gefiltert, filterMonat), [gefiltert, filterMonat]);   /* SUCHE-MODULE L5 : la recherche lit la liste ENTIÈRE ; arrivée, elle lève les filtres pour que la ligne existe. */ const suchQuellen = useMemo(() => abwesenheitSuchQuellen({ liste, oeffnen: (k) => zuSchirm("abwesenheiten", k, { aktuelleView: "abwesenheiten" }) }), [liste]); const suchKopf = <SucheKopf modulId="abwesenheiten" quellen={suchQuellen} views={["abwesenheiten"]} view="abwesenheiten" beimZiel={() => { setNurAktuelle(false); setFilterName(""); setFilterMonat(""); }} label={tt("Abwesenheiten durchsuchen")} platzhalter={tt("Mitarbeiter, Datum oder Quelle suchen")} kurz={tt("Abwesenheiten durchsuchen")} />;
   const nurAkt = nurAktuelle && !filterMonat;
   const exportieren = () => {
     const name = `Abwesenheiten_${filterMonat || "alle"}.csv`;
@@ -512,7 +512,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
      (`hoch474-abwesenheiten`, 1 cit., V3 ; décision ④, forme K16), comme
      `BilanzSchirm.jsx:39`. */
   return (
-    <div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">
+    <div className="kf-lt stk rf-komm rf-komm-abw" data-anker="abwesenheiten">{suchKopf}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
           <span className="sec-t">{tt("ABWESENHEITEN — WER FEHLT WANN")}</span>
@@ -552,12 +552,12 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
-      <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} mitQuelle nurAktuelle={nurAkt} />
-      <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} mitQuelle nurAktuelle={nurAkt} />
+      <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} />
+      <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} fam="krank" mitQuelle nurAktuelle={nurAkt} />
       {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}
       {liste.abwesend.length > 0 && (
-        <Familie icon="📅" titel={tt("ABWESEND (OHNE GRUND)")} zeilen={gefiltert.abwesend} mitQuelle nurAktuelle={nurAkt} />)}
-      <Familie icon="⛔" titel={tt("NICHT VERFÜGBAR (SELBST GEMELDET)")} zeilen={gefiltert.nichtVerfuegbar} nurAktuelle={nurAkt} />
+        <Familie icon="📅" titel={tt("ABWESEND (OHNE GRUND)")} zeilen={gefiltert.abwesend} fam="abwesend" mitQuelle nurAktuelle={nurAkt} />)}
+      <Familie icon="⛔" titel={tt("NICHT VERFÜGBAR (SELBST GEMELDET)")} zeilen={gefiltert.nichtVerfuegbar} fam="nichtVerfuegbar" nurAktuelle={nurAkt} />
     </div>
   );
 }
