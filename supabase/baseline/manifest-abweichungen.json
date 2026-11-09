@@ -25,6 +25,11 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261109110200": [
+      "funktion:app_state_nachtrag_archiv()",
+      "koerper:app_state_nachtrag_archiv()",
+      "trigger:app_state.trg_18b_app_state_nachtrag_archiv"
     ]
   }
 }
