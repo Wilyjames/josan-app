@@ -68,7 +68,7 @@ const server = {
     ? rpc("team_gruppe_zitat_senden", { p_gruppe: g, p_id: id, p_text: text, p_zitat: zitat, p_bestaetigung: !!bestaetigung })
     : rpc("team_gruppe_senden", { p_gruppe: g, p_id: id, p_text: text, p_bestaetigung: !!bestaetigung })),
   /** { id : citation } du groupe ; null si la RPC manque ou refuse (l'écran montre alors les messages sans citation). */
-  zitate: (g) => rpc("team_gruppe_zitate", { p_gruppe: g }).catch(() => null),
+  zitate: async (g) => { try { return await rpc("team_gruppe_zitate", { p_gruppe: g }); } catch { return null; } },
   zurueckziehen: (id) => rpc("team_gruppe_zurueckziehen", { p_id: id }),
   bestaetigen: (id) => rpc("team_gruppe_bestaetigen", { p_nachricht: id }),
   nachweise: () => rpc("team_gruppen_meine_nachweise", {}),
