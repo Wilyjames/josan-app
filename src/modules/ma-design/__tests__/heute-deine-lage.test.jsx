@@ -8,6 +8,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import DeineLageKarte from "../DeineLage.jsx";
+import { KopfGesten } from "../MaKopfTor.jsx";
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 
 const LAGE = {
@@ -43,7 +44,8 @@ describe("Heute · Deine Lage (parité b)", () => {
     // Fusion 2c (décision A 02:00Z) : la carte passe par la case `lageKarte` de 2c, en dernier, sur les deux mises en page.
     expect(tor).toContain("lageKarte={lage ? <DeineLageKarte lage={lage}");
     expect(h).toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}");
-    expect(h).toContain("{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}{lageKarte}");
+    // DÉCISION A 03:25Z : au téléphone, la carte n'est plus montée dans Heute (voir ⑤).
+    expect(h).toContain("{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}</>)}");
   });
   // DÉCISION A 09.11 02:55Z : ouverte par défaut, la carte (+256 px au téléphone) mettait la porte Heute 390 au rouge (13,37 %).
   it("④ repliée par défaut : en-tête + résumé d'une ligne, ouverture au toucher mémorisée", () => {
@@ -51,12 +53,32 @@ describe("Heute · Deine Lage (parité b)", () => {
     expect(h.startsWith('<details class="mx-card mx-lage" data-anker="heute.lage"><summary class="mx-lage-kopf"><b>Deine Lage</b>')).toBe(true);   // pas d'attribut open
     expect(h).toContain('<small data-anker="heute.lage.kurz">Heute: nichts offen · 7 Tage: 2 offen · 30 Tage: nicht gemessen</small>');
     const src = readFileSync(new URL("../DeineLage.jsx", import.meta.url), "utf8");
-    expect(src).toContain("const [auf, setAuf] = useState(lageOffenGemerkt);");
+    const ANFANG = "const [auf, setAuf] = useState(offen === null ? lageOffenGemerkt : !!offen);";   // hors feuille : le souvenir (défaut replié)
+    expect(src).toContain(ANFANG);
     expect(src).toContain('getItem(SPEICHER) === "auf"');
     // mutant : ouverte par défaut → rouge
-    const mut = src.replace("useState(lageOffenGemerkt)", "useState(true)");
-    expect(mut).not.toContain("const [auf, setAuf] = useState(lageOffenGemerkt);");
+    const mut = src.replace("offen === null ? lageOffenGemerkt : !!offen", "true");
+    expect(mut).not.toContain(ANFANG);
     const css = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
     expect(css).toMatch(/\.maapp \.mx-lage-kopf>small\{[^}]*white-space:nowrap/);   // une seule ligne
+  });
+  // DÉCISION A 09.11 03:25Z : téléphone = une ligne « Deine Lage » dans le menu de l'avatar, qui ouvre une feuille avec la carte
+  // (zéro hauteur dans Heute : porte Heute 390 ~4,34 %) ; bureau = la carte repliée.
+  it("⑤ téléphone : pas de carte dans Heute, une ligne du menu de l'en-tête qui ouvre la carte", () => {
+    const h = readFileSync(new URL("../MaHeute.jsx", import.meta.url), "utf8");
+    const telefon = h.slice(h.indexOf("</>) : (<>"));
+    expect(telefon).not.toContain("{lageKarte}");
+    expect(h.replace("{josan}</>)}", "{josan}{lageKarte}</>)}").slice(h.indexOf("</>) : (<>"))).toContain("{lageKarte}");   // mutant : montée au téléphone → rouge
+    expect(h).toContain("<div className=\"mx-col\">{zu}{alles}{weitere}{woche}{neu}{lageKarte}</div>");   // bureau : gardée
+    const tor = readFileSync(new URL("../MaHeuteTor.jsx", import.meta.url), "utf8");
+    expect(tor).toContain("deineLageSetzen(lage ? { lage, dimensionen: L.dimensionen || [], onDimension: L.onDimension || null } : null);");
+    const z = (p) => renderToStaticMarkup(<KopfGesten zu={() => {}} {...p} />);
+    const mit = z({ lage: { lage: LAGE }, onLage: () => {} });
+    expect(mit).toMatch(/<button type="button" class="mx-row" data-anker="ma-kopf-lage">.*<b>Deine Lage<\/b>/);
+    expect(z({ lage: null, onLage: () => {} })).not.toContain("ma-kopf-lage");   // sans Lage : pas de ligne
+    const kopf = readFileSync(new URL("../MaKopfTor.jsx", import.meta.url), "utf8");
+    expect(kopf).toContain("<DeineLageKarte {...lageBlatt} offen />");
+    expect(kopf.replace(/\{lage && typeof onLage[\s\S]*?: null\}/, "")).not.toContain('data-anker="ma-kopf-lage"');   // mutant : entrée absente → rouge
+    expect(renderToStaticMarkup(<DeineLageKarte lage={LAGE} dimensionen={DIM} offen />)).toMatch(/^<details class="mx-card mx-lage" data-anker="heute.lage" open="">/);
   });
 });

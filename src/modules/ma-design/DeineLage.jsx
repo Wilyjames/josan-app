@@ -47,8 +47,9 @@ export function lageKurz(lage) {
   }).join(" · ");
 }
 
-export default function DeineLageKarte({ lage = null, dimensionen = [], onDimension = null }) {
-  const [auf, setAuf] = useState(lageOffenGemerkt);
+export default function DeineLageKarte({ lage = null, dimensionen = [], onDimension = null, offen = null }) {
+  // `offen` (feuille du menu, téléphone) : ouverte d'emblée, sans toucher au souvenir de l'appareil.
+  const [auf, setAuf] = useState(offen === null ? lageOffenGemerkt : !!offen);
   if (!lage) {
     return (<section className="mx-card mx-lage" data-anker="heute.lage">
       <div className="mx-sec-h"><h3>{tt("Deine Lage")}</h3></div>
@@ -57,7 +58,7 @@ export default function DeineLageKarte({ lage = null, dimensionen = [], onDimens
   const tabelle = new Map((Array.isArray(dimensionen) ? dimensionen : []).map((d) => [d && d.id, d]));
   const dims = (lage.dimensionen || []).filter((d) => d && (d.gemessen || d.grund !== OHNE_QUELLE));
   return (
-    <details className="mx-card mx-lage" data-anker="heute.lage" open={auf} onToggle={(e) => { const o = !!e.currentTarget.open; if (o !== auf) { setAuf(o); merke(o); } }}>
+    <details className="mx-card mx-lage" data-anker="heute.lage" open={auf} onToggle={(e) => { const o = !!e.currentTarget.open; if (o !== auf) { setAuf(o); if (offen === null) merke(o); } }}>
       <summary className="mx-lage-kopf"><b>{tt("Deine Lage")}</b><small data-anker="heute.lage.kurz">{lageKurz(lage)}</small></summary>
       <div className="mx-lage-hz">{(lage.horizonte || []).map((h) => <Horizont key={h.id} h={h} />)}</div>
       {dims.length ? (

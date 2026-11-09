@@ -500,8 +500,9 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
     <div className="mx-page" data-anker="ma-heute" data-moment={s0 ? ph.phase : "frei"}>
       {breit ? (<>
         <div className="mx-col">{held}{unterwegs}{aushaenge}{aufgaben}{leise}{josan}</div>
+        {/* « Deine Lage » : carte repliée au bureau seulement ; au téléphone, ligne du menu de l'en-tête (DÉCISION A 03:25Z, porte Heute 390). */}
         <div className="mx-col">{zu}{alles}{weitere}{woche}{neu}{lageKarte}</div>
-      </>) : (<>{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}{lageKarte}</>)}
+      </>) : (<>{held}{unterwegs}{aushaenge}{aufgaben}{zu}{alles}{weitere}{woche}{leise}{josan}</>)}
       {abwBlatt}
     </div>);
 }

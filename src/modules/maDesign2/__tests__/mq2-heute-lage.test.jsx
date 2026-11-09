@@ -33,7 +33,8 @@ describe("MA-DESIGN-2c · « Deine Lage » revient dans Heute", () => {
     // MaLage reste dans le dépôt (rendu ② ci-dessous), non montée. Même exigence : type exact, mêmes props.
     expect(k && k.type).toBe(DeineLageKarte); expect(k.props.lage).toBe(LAGE); expect(k.props.dimensionen).toBe(DIM);
     expect(MaHeuteTor({ lageEl: LAGE_EL(null), sakraEl: null, alt: false }).props.children.props.lageKarte).toBe(null);
-    expect(HEUTE).toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}"); expect(HEUTE).toContain("{leise}{josan}{lageKarte}</>)}");
+    expect(HEUTE).toContain("{zu}{alles}{weitere}{woche}{neu}{lageKarte}"); // DÉCISION A 09.11 03:25Z : au téléphone, plus de carte dans Heute (porte Heute 390) — ligne du menu de l'en-tête.
+    expect(HEUTE).toContain("{leise}{josan}</>)}"); expect(HEUTE).not.toContain("{josan}{lageKarte}");
   });
   it("② rendu", () => {
     const html = renderToStaticMarkup(createElement(MaLage, { lage: LAGE, dimensionen: DIM, onDimension: () => {} }));
