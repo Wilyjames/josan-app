@@ -101,6 +101,9 @@ export const KOMM_LIEST = Object.freeze({
   team_alle_lesen: { nachricht: ["id", "mein", "seite", "art", "frist", "erledigt", "dringend", "drole", "funktion", "leser"], zaehler: ["dispo", "baustelle"],
     typ: { mein: "boolean", erledigt: "boolean", frist: "string", leser: "number", dispo: "number", baustelle: "number" } },
   team_alle_senden: { args: ["p_id", "p_inhalt"] },
+  // KOMM-12 · lot ② · 20261109111000 : répondre à un message précis d'Alle (le serveur bâtit la citation)
+  team_alle_zitat_senden: { args: ["p_id", "p_inhalt", "p_zitat"] },
+  team_alle_zitate: { args: ["p_seit"] },
   team_alle_erledigt_setzen: { args: ["p_id"] },
   // b · 260700 : les réactions d'Alle
   team_reaktionen_lesen: { spalten: ["nachricht_id", "emoji", "anzahl", "meine", "namen"], args: ["p_schluessel"] },
@@ -125,14 +128,32 @@ export const kommServer = {
     if (nurAnsicht(o)) return null;
     const kw = kommWelt();
     if (kw) {
+      const zc = inhalt.zitat ? kw.alle.nachrichten.find((n) => n.id === inhalt.zitat && !n.zurueckgezogen) : null;   // 09.11 KOMM-12 : la citation, comme au serveur
+      if (inhalt.zitat && !zc) throw new Error("Zitierte Nachricht unbekannt");
       if (!kw.alle.nachrichten.some((n) => n.id === id)) kw.alle.nachrichten.push({ id, ts: new Date().toISOString(), wer: "Du", seite: "dispo", mein: true, gelesen: true, text: inhalt.text, leser: 0,
+        ...(zc ? { zitat: { id: zc.id, name: zc.wer, text: String(zc.text || "").replace(/\s+/g, " ").trim().slice(0, 140) } } : {}),
         ...(inhalt.art === "erinnerung" ? { art: "erinnerung", frist: inhalt.frist, erledigt: false } : {}), ...(inhalt.dringend ? { dringend: true } : {}) });
       return { id, neu: true };
+    }
+    // 09.11 KOMM-12 · lot ② (20261109111000) : une réponse citée part par la nouvelle RPC (l'id du cité seulement) — jamais amputée.
+    if (inhalt && inhalt.zitat) {
+      const { zitat, ...rest } = inhalt;
+      const z = await leiseSchreiben("team_alle_zitat_senden", { p_id: id, p_inhalt: rest, p_zitat: zitat });
+      if (z === undefined) throw new Error("Alle: Antworten nicht verfügbar");
+      alleNeuGesehen = true; return z;
     }
     const r = await leiseSchreiben("team_alle_senden", { p_id: id, p_inhalt: inhalt });
     if (r !== undefined) { alleNeuGesehen = true; return r; }
     if (alleInhaltTypisiert(inhalt)) throw new Error("Alle: typisiertes Senden nicht verfügbar");
     return rpc("team_alle_senden", { p_id: id, p_text: inhalt.text });
+  },
+  /** 09.11 KOMM-12 · lot ② : les citations du fil Alle { id : citation } (team_alle_zitate). `null` si la RPC manque ; nurLesen : rien.
+   *  Monde komm : celles que porte la démo. */
+  alleZitate: (o) => {
+    if (nurAnsicht(o)) return nichts();
+    const kw = kommWelt();
+    if (kw) return Promise.resolve(Object.fromEntries((kw.alle.nachrichten || []).filter((n) => n.zitat).map((n) => [n.id, n.zitat])));
+    return leise("team_alle_zitate", { p_seit: null });
   },
   /** API c : « Als erledigt markieren » sur une Erinnerung d'Alle (personnel). `null` si la RPC manque ; lève sur refus. nurLesen : rien. */
   alleErledigt: async (id, o) => {

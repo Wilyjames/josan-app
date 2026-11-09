@@ -63,7 +63,12 @@ const server = {
   umbenennen: (g, name) => rpc("team_gruppe_umbenennen", { p_gruppe: g, p_name: name }),
   bildSetzen: (g, bild) => rpc("team_gruppe_bild_setzen", { p_gruppe: g, p_bild: bild }),
   mitgliederSetzen: (g, hinzu, weg, verwalter = null) => rpc("team_gruppe_mitglieder_setzen", { p_gruppe: g, p_hinzu: hinzu, p_weg: weg, p_verwalter: verwalter }),
-  senden: (g, id, text, bestaetigung) => rpc("team_gruppe_senden", { p_gruppe: g, p_id: id, p_text: text, p_bestaetigung: !!bestaetigung }),
+  // 09.11 KOMM-12 · lot ② (20261109111000) : avec une citation (l'id du message cité), la nouvelle RPC ; sans, celle d'avant.
+  senden: (g, id, text, bestaetigung, zitat = null) => (zitat
+    ? rpc("team_gruppe_zitat_senden", { p_gruppe: g, p_id: id, p_text: text, p_zitat: zitat, p_bestaetigung: !!bestaetigung })
+    : rpc("team_gruppe_senden", { p_gruppe: g, p_id: id, p_text: text, p_bestaetigung: !!bestaetigung })),
+  /** { id : citation } du groupe ; null si la RPC manque ou refuse (l'écran montre alors les messages sans citation). */
+  zitate: (g) => rpc("team_gruppe_zitate", { p_gruppe: g }).catch(() => null),
   zurueckziehen: (id) => rpc("team_gruppe_zurueckziehen", { p_id: id }),
   bestaetigen: (id) => rpc("team_gruppe_bestaetigen", { p_nachricht: id }),
   nachweise: () => rpc("team_gruppen_meine_nachweise", {}),
@@ -151,9 +156,17 @@ const demo = {
     if (!m.some((x) => x.verwalter)) { const e = new Error("Eine Gruppe braucht mindestens einen Verwalter"); e.code = "22023"; throw e; }
     g.mitglieder = m;
   },
-  async senden(id, nid, text, bestaetigung) {
+  async senden(id, nid, text, bestaetigung, zitat = null) {
     const g = gruppe(id); if (bestaetigung && !(verwalter(g) && g.typ === "unterweisung")) throw verweigert();
-    if (!st().nachrichten.some((n) => n.id === nid)) st().nachrichten.push({ id: nid, gruppe: id, von: ICH, text, bestaetigung: !!bestaetigung, am: new Date().toISOString(), zurueckgezogen: false });
+    // 09.11 KOMM-12 : la citation, comme au serveur — depuis le message cité du MÊME groupe, vivant
+    const c = zitat ? st().nachrichten.find((n) => n.id === zitat && n.gruppe === id && !n.zurueckgezogen) : null;
+    if (zitat && !c) { const e = new Error("Zitierte Nachricht unbekannt"); e.code = "22023"; throw e; }
+    if (!st().nachrichten.some((n) => n.id === nid)) st().nachrichten.push({ id: nid, gruppe: id, von: ICH, text, bestaetigung: !!bestaetigung, am: new Date().toISOString(), zurueckgezogen: false,
+      ...(c ? { zitat: { id: c.id, name: nameVon(c.von), text: String(c.text).replace(/\s+/g, " ").trim().slice(0, 140) } } : {}) });
+  },
+  async zitate(id) {
+    const ns = st().nachrichten.filter((n) => n.gruppe === id && n.zitat && !n.zurueckgezogen);
+    return Object.fromEntries(ns.map((n) => { const c = st().nachrichten.find((x) => x.id === n.zitat.id); return [n.id, c && !c.zurueckgezogen ? n.zitat : { id: n.zitat.id, name: n.zitat.name, zurueckgezogen: true }]; }));
   },
   async zurueckziehen(nid) { const n = st().nachrichten.find((x) => x.id === nid && x.von === ICH); if (!n) throw verweigert(); n.zurueckgezogen = true; },
   async bestaetigen(nid) {
