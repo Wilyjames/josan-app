@@ -84,4 +84,23 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(B).toContain(P + " .km-haken{color:var(--km-prim)}");
     expect(B).not.toMatch(/!important/);
   });
+  it("⑧ au bureau, le menu est une colonne étroite à gauche (choix de Wilfrid : « à gauche, comme WhatsApp ») ; le nom paraît au survol", () => {
+    const L = D.slice(D.indexOf("/* §42 · KOMM-12 ⑩"));
+    expect(L).toContain("@media (min-width:1024px) and (min-height:521px){");
+    expect(L).toContain(P + " .app{grid-template-columns:64px clamp(340px,43%,630px) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}");
+    expect(L).toContain(P + " #rail{position:relative;z-index:5;grid-column:1;grid-row:1;flex-direction:column;align-items:center;width:64px;");
+    expect(L).toContain(P + " #left{grid-column:2;grid-row:1}");
+    expect(L).toContain(P + " #chat{grid-column:3;grid-row:1}");
+    expect(L).toContain("@container komm (min-width:901px){" + P + " #right{grid-column:4;grid-row:1}}");   // étroit : le panneau de droite reste flottant
+    expect(L).toContain(P + ' #rail .rb:not(.sm) .lb,' + P + ' #rail .rb:not(.sm)[aria-current="true"] .lb{display:none}');
+    expect(L).toContain("::after{content:attr(aria-label);");   // le nom au survol et au clavier
+    expect(K).not.toMatch(/className="rb[^"]*" aria-label=\{tt\([^)]*\)\} title=/);   // plus de title natif en double
+    expect(K).toContain('<button key={k} className="rb" aria-label={tt(l)} aria-current=');
+    // « cette barre verticale doit pouvoir se masquer » : le bouton ⌃ (data-kopf="zu") la masque, la liste reprend le bord
+    expect(L).toContain(P + ' .app[data-kopf="zu"] #rail{display:none}');
+    expect(L).toContain(P + ' .app[data-kopf="zu"]{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;padding-top:0}');
+    expect(L).toContain(P + ' .app[data-kopf="zu"] #left{grid-column:1}');
+    expect(K).toContain('aria-controls="rail km-kopf"');
+    expect(L).not.toMatch(/!important/);
+  });
 });

@@ -1464,3 +1464,38 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 /* la nuit, les compteurs du menu portent un chiffre sombre sur pastille claire (lisible : 6:1), le rouge compris */
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c{color:var(--km-prim-tx)}
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c[data-r="1"]{background:#f15c6d;color:var(--km-prim-tx)}
+
+/* §42 · KOMM-12 ⑩ — LE MENU À GAUCHE, COMME LA MESSAGERIE (Wilfrid, 10.11 : « je ne suis pas satisfait de ça », puis son choix :
+   « à gauche, comme WhatsApp ») : au bureau (≥ 1024), la barre du haut disparaît — le menu devient une colonne étroite de 64 px,
+   icônes rondes de 40 l'une sous l'autre (pas régulier), compteur vert sur l'icône, rubrique ouverte sur un rond doux ; réglages
+   et profil tout en bas ; le NOM de la rubrique paraît au survol et au clavier (bulle sombre à droite — plus de title natif).
+   Le chat et la liste gagnent toute la hauteur. Sous 1024 px, la barre du haut (§39) reste. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb{position:relative}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;display:block;width:auto;height:auto;bottom:auto;top:calc(100% + 8px);right:0;z-index:60;padding:6px 10px;border-radius:8px;background:#111b21;color:#fff;font-size:12.5px;line-height:16px;font-weight:500;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(11,20,26,.22)}
+@media (min-width:1024px) and (min-height:521px){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:64px clamp(340px,43%,630px) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail{position:relative;z-index:5;grid-column:1;grid-row:1;flex-direction:column;align-items:center;width:64px;height:auto;min-height:0;gap:6px;padding:12px 0;border:0;border-right:1px solid var(--km-linie);overflow:visible}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #left{grid-column:2;grid-row:1}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #chat{grid-column:3;grid-row:1}
+  @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp #right{grid-column:4;grid-row:1}}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)){flex:0 0 40px;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;gap:0;border-radius:50%;background:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill,#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm .rpill{width:40px;height:40px;border-radius:50%;color:var(--wa-meta)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill svg,#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm .rpill svg{width:24px;height:24px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):hover .rpill{background:var(--km-hover)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm))[aria-current="true"] .rpill{background:var(--km-gewaehlt);color:var(--wa-tx)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .lb,#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"] .lb{display:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .c{top:-3px;left:auto;right:-7px;min-width:19px;height:19px;padding:0 4px;font-size:11px;line-height:15px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rsep{display:block;flex:none;width:32px;height:1px;margin:4px 0;background:var(--km-linie)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .sp{display:block;flex:1 1 auto;min-height:8px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;display:block;width:auto;height:auto;bottom:auto;top:50%;right:auto;left:calc(100% + 14px);transform:translateY(-50%);z-index:60;padding:6px 10px;border-radius:8px;background:#111b21;color:#fff;font-size:12.5px;line-height:16px;font-weight:500;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(11,20,26,.22)}
+  /* « cette barre verticale doit pouvoir se masquer » (Wilfrid) : le bouton ⌃ « Bereiche ausblenden » de la ligne « Chats » et de
+     l'en-tête du fil masque AUSSI la colonne — la liste reprend sa place au bord ; le même bouton (avec le total des compteurs) la rend. */
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;padding-top:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #left{grid-column:1}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #chat{grid-column:2}
+  @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #right{grid-column:3}}
+  @media (prefers-reduced-motion:no-preference){#komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="auf"] #rail{animation:km-rail-ein var(--km-kopf-zeit) ease-out}}
+}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):is(:hover,:focus-visible)::after{background:#e9edef;color:#111b21}
+@keyframes km-rail-ein{from{opacity:0;transform:translateX(calc(-1 * var(--sp-2)))}to{opacity:1;transform:none}}
