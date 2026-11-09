@@ -30,7 +30,7 @@
 //  qu'ils appartiennent à l'un de ses six espaces, et les règles qu'aucun
 //  espace ne range. Un rangement qui cache son reste est un rangement qui ment.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { qmSuchQuellen, qmSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L6 */
 import { tt } from "../../../i18n.js";
 import { regelVon } from "../../../lib/entscheidungen.js";
 import { qmLage } from "../qmLage.js";
@@ -57,7 +57,7 @@ import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
 function Fakt({ e, onGehZu }) {
   return (
     <li className={`qmu-f qmu-${e.schwere || "info"}`} data-anker="qm.fakt"
-      data-regel={e.regel} data-entscheidung={e.id}>
+      data-regel={e.regel} data-entscheidung={e.id} data-such-key={qmSchluessel(e)}>
       <span className="qmu-f-ic" aria-hidden="true">{e.ic}</span>
       <span className="qmu-f-t">{tt(e.text)}</span>
       {e.anzahl != null && e.anzahl > 1
@@ -323,10 +323,10 @@ function NachfassUrlaub({ profil, antraege = null }) {
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null }) {
-  const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);
+  const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
 
   return (
-    <div className="qmu" data-anker="qm.schirm">
+    <div className="qmu" data-anker="qm.schirm"><SucheKopf modulId="qm" quellen={suchQuellen} views={["qmcockpit"]} view="qmcockpit" label={tt("QM-Übersicht durchsuchen")} platzhalter={tt("Fakt, Baustelle, Person oder Raum suchen")} kurz={tt("QM durchsuchen")} />
       <header className="qmu-kopf" data-anker="qm.kopf">
         <h3 className="qmu-h3">
           {tt("QM-Übersicht")}

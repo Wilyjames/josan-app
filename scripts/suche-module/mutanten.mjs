@@ -49,6 +49,12 @@ const M = [
   { modul: "Anträge · type du groupe", datei: "src/modules/antraege/sucheQuellen.js",
     alt: "s(a.id) && a.typ === typ)", neu: "s(a.id))",
     banc: "src/modules/antraege/__tests__/suche-quellen-antraege.test.js" },
+  { modul: "Projekte · Nachtrag d'un projet effacé", datei: "src/modules/projekte/sucheQuellen.js",
+    alt: "!n.deletedAt && titel.has(s(n.projektId)))", neu: "!n.deletedAt)",
+    banc: "src/modules/projekte/__tests__/suche-quellen-projekte.test.js" },
+  { modul: "QM · fait compté deux fois", datei: "src/modules/audit/sucheQuellen.js",
+    alt: "if (e && s(e.id) && !gesehen.has(s(e.id))) gesehen.set(s(e.id), { e, raum: s(r.wort) });", neu: "if (e && s(e.id)) gesehen.set(s(e.id) + Math.random(), { e, raum: s(r.wort) });",
+    banc: "src/modules/audit/__tests__/suche-quellen-qm.test.js" },
 ];
 let gruen = 0;
 for (const m of M) {
