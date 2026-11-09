@@ -86,6 +86,8 @@ Règle des ancêtres qui défilent (KOMM-11) : une cible dont le centre, ou la z
 
 Le banc contient deux mutants qui retirent cette règle. Le faux rouge doit alors revenir, sinon le banc est rouge.
 
+Règle des barres fixes (09.11) : quand une sonde ±21 tombe sur un élément fixe ou collant (barre d'onglets, en-tête) qui ne contient pas la cible, la cible ne passe sous la barre qu'à cette position de défilement. Elle est ramenée au centre et rejugée une fois. Si la page ne défile pas, ou si la barre la couvre encore, elle reste rouge. Banc : T5 (verte), T5b (rouge), mutant M2 (la règle retirée, le faux rouge revient).
+
 ## Limites connues (dites, pas cachées)
 
 - Les mondes DEV (`palette`, `komm`) sont des données de démonstration. Un écran vert ici ne prouve rien sur les données réelles ni sur les droits du serveur (RLS). Le kit vérifie ce que l'**écran** offre et refuse.

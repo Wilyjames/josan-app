@@ -4,7 +4,7 @@
 //  cibles de toucher ≥ 44 (zone de toucher, pseudo-éléments, sondes ±21, ancêtres qui défilent), champs natifs.
 //  Banc : scripts/recette/sonde-banc.mjs (pages d'essai + mutant sans la règle des ancêtres qui défilent).
 // ============================================================
-export const SONDE = ({ racine, tel, regelDefilement = true }) => {
+export const SONDE = ({ racine, tel, regelDefilement = true, regelBarre = true }) => {
   const vw = window.innerWidth;
   const root = (racine && document.querySelector(racine)) || document.body;
   const vis = (e) => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; const s = getComputedStyle(e); return s.visibility !== "hidden" && s.display !== "none" && Number(s.opacity) > 0.01 && !e.closest("[aria-hidden=true],[inert]"); };
@@ -38,26 +38,41 @@ export const SONDE = ({ racine, tel, regelDefilement = true }) => {
     // ses bords à ±22) par elementFromPoint : un toucher sur un pseudo-élément rend son élément.
     if (r.top < 60 || r.bottom > innerHeight - 60 || r.left < 0 || r.right > vw) { e.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }); r = e.getBoundingClientRect(); }
     // Boîtes candidates : l'élément, puis chaque pseudo-élément en position absolue (left/top + translation du transform).
-    const boites = [{ l: r.left, t: r.top, w: r.width, h: r.height }];
-    if (getComputedStyle(e).position !== "static") for (const ps of ["::before", "::after"]) {
-      const cs = getComputedStyle(e, ps);
-      if (cs.content === "none" || cs.content === "normal" || cs.position !== "absolute" || cs.display === "none" || cs.pointerEvents === "none") continue;
-      const w = parseFloat(cs.width), h = parseFloat(cs.height); if (!(w > 0 && h > 0)) continue;
-      const L = parseFloat(cs.left), T = parseFloat(cs.top), R = parseFloat(cs.right), B = parseFloat(cs.bottom);
-      let x0 = Number.isFinite(L) ? r.left + e.clientLeft + L : r.right - e.clientLeft - (Number.isFinite(R) ? R : 0) - w;
-      let y0 = Number.isFinite(T) ? r.top + e.clientTop + T : r.bottom - e.clientTop - (Number.isFinite(B) ? B : 0) - h;
-      const m = /matrix\(([^)]+)\)/.exec(cs.transform || ""); if (m) { const v = m[1].split(",").map(Number); x0 += v[4] || 0; y0 += v[5] || 0; }
-      boites.push({ l: x0, t: y0, w, h });
-    }
+    const boitesVon = (r) => {
+      const boites = [{ l: r.left, t: r.top, w: r.width, h: r.height }];
+      if (getComputedStyle(e).position !== "static") for (const ps of ["::before", "::after"]) {
+        const cs = getComputedStyle(e, ps);
+        if (cs.content === "none" || cs.content === "normal" || cs.position !== "absolute" || cs.display === "none" || cs.pointerEvents === "none") continue;
+        const w = parseFloat(cs.width), h = parseFloat(cs.height); if (!(w > 0 && h > 0)) continue;
+        const L = parseFloat(cs.left), T = parseFloat(cs.top), R = parseFloat(cs.right), B = parseFloat(cs.bottom);
+        let x0 = Number.isFinite(L) ? r.left + e.clientLeft + L : r.right - e.clientLeft - (Number.isFinite(R) ? R : 0) - w;
+        let y0 = Number.isFinite(T) ? r.top + e.clientTop + T : r.bottom - e.clientTop - (Number.isFinite(B) ? B : 0) - h;
+        const m = /matrix\(([^)]+)\)/.exec(cs.transform || ""); if (m) { const v = m[1].split(",").map(Number); x0 += v[4] || 0; y0 += v[5] || 0; }
+        boites.push({ l: x0, t: y0, w, h });
+      }
+      return boites;
+    };
     const touche = (x, y) => { const t = document.elementFromPoint(x, y); return !!t && (t === e || e.contains(t)); };
     // Une boîte passe sur un axe si elle mesure ≥ 44 sur cet axe ET que ses deux sondes à ±21 du centre touchent l'élément.
-    let hautOk = false, largeOk = false, best = boites[0];
-    for (const b of boites) {
-      const cx = b.l + b.w / 2, cy = b.t + b.h / 2;
-      const h = b.h >= 43.5 && touche(cx, cy - 21) && touche(cx, cy + 21), w = b.w >= 43.5 && touche(cx - 21, cy) && touche(cx + 21, cy);
-      if (h && w) { hautOk = largeOk = true; break; }
-      if (b.w * b.h > best.w * best.h) best = b;
-    }
+    const juger = (boites) => {
+      let best = boites[0];
+      for (const b of boites) {
+        const cx = b.l + b.w / 2, cy = b.t + b.h / 2;
+        const h = b.h >= 43.5 && touche(cx, cy - 21) && touche(cx, cy + 21), w = b.w >= 43.5 && touche(cx - 21, cy) && touche(cx + 21, cy);
+        if (h && w) return { ok: true, best: b };
+        if (b.w * b.h > best.w * best.h) best = b;
+      }
+      return { ok: false, best };
+    };
+    // Une sonde qui tombe sur un élément FIXE ou COLLANT (barre d'onglets, en-tête) qui ne contient pas la cible : la cible passe
+    // seulement sous la barre à cette position de défilement. Elle est ramenée au centre (si la page le permet) et rejugée UNE fois ;
+    // si elle reste couverte (la page ne défile pas, ou la barre la couvre au centre aussi), elle reste rouge.
+    const sousBarre = (b) => { const cx = b.l + b.w / 2, cy = b.t + b.h / 2; for (const [x, y] of [[cx, cy - 21], [cx, cy + 21], [cx - 21, cy], [cx + 21, cy]]) {
+      let t = document.elementFromPoint(x, y); if (!t || t === e || e.contains(t) || t.contains(e)) continue;
+      for (; t && t !== document.body; t = t.parentElement) { const p = getComputedStyle(t).position; if (p === "fixed" || p === "sticky") return true; } } return false; };
+    let j = juger(boitesVon(r));
+    if (!j.ok && regelBarre && sousBarre(j.best)) { e.scrollIntoView({ block: "center", inline: "nearest", behavior: "instant" }); r = e.getBoundingClientRect(); j = juger(boitesVon(r)); }
+    const hautOk = j.ok, largeOk = j.ok, best = j.best;
     if (hautOk && largeOk) continue;
     // Le libellé : quel axe manque à la plus grande boîte ; si elle est assez grande, ses sondes ont raté (couverte ou décalée).
     const qui = () => { const cx = best.l + best.w / 2, cy = best.t + best.h / 2; for (const [x, y] of [[cx, cy - 21], [cx, cy + 21], [cx - 21, cy], [cx + 21, cy]]) { const t = document.elementFromPoint(x, y); if (!t || (t !== e && !e.contains(t))) return t ? nom(t.closest("button,a,[role=button],input,textarea") || t) : "hors fenêtre"; } return "?"; };
