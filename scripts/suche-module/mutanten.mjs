@@ -1,0 +1,22 @@
+// 09.11.2026 · SUCHE-MODULE — un mutant (au moins) par module : on casse une garde de la source,
+// on rejoue son banc, la ligne doit être ROUGE. Le fichier est TOUJOURS restauré. Code 0 = tous rouges.
+// Usage : node scripts/suche-module/mutanten.mjs
+import { readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+const M = [
+  { modul: "Personal · garde santé", datei: "src/modules/verwaltung/sucheQuellen.js",
+    alt: "if (!t || sensibel(t.kategorie)) return [];", neu: "if (!t) return [];",
+    banc: "src/modules/verwaltung/__tests__/suche-quellen-personal.test.js" },
+  { modul: "Personal · corbeille", datei: "src/modules/verwaltung/sucheQuellen.js",
+    alt: "const lebt = (o) => !!o && !o.deletedAt;", neu: "const lebt = (o) => !!o;",
+    banc: "src/modules/verwaltung/__tests__/suche-quellen-personal.test.js" },
+];
+let gruen = 0;
+for (const m of M) {
+  const orig = readFileSync(m.datei, "utf8");
+  if (!orig.includes(m.alt)) { console.log(`?     ${m.modul} — motif introuvable`); gruen++; continue; }
+  try { writeFileSync(m.datei, orig.replace(m.alt, m.neu)); const r = spawnSync("npx", ["vitest", "run", m.banc], { encoding: "utf8" });
+    const rot = r.status !== 0; if (!rot) gruen++; console.log(`${rot ? "ROUGE" : "VERT "}  ${m.modul}`);
+  } finally { writeFileSync(m.datei, orig); }
+}
+console.log(`mutants : ${M.length} · VERTS ${gruen}`); process.exit(gruen ? 1 : 0);
