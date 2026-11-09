@@ -1,0 +1,81 @@
+/* ============================================================
+   09.11.2026 · KOMM-12 — TEAM CÔTÉ MITARBEITER, MÊME DIRECTION QUE TEAM DISPO.
+   Ordre direct de Wilfrid (« relance tout, tu dois tout traiter, n'oublie rien » ; « Team mobile pour
+   collaborateur doit être également fix » ; « où sont les couleurs … le 95 % transparent des gradients
+   multicolores ? » ; « enlève ce rectangle marron autour de Chats / Für dich »).
+   Feuille À PART : aucun fichier de MA-13 n'est touché (ma-app.js, maTeamB1/B2, palette-zu-modul.cjs).
+   Elle pèse par `.maapp.maapp` (une classe de plus que ma-app.js) ; l'enlever = enlever son import (main.jsx l.59).
+   Règles de la maison (Team Dispo, kommRahmen.css §5–§22) : voiles ≤ 5 %, or ≤ 3 %, ligne choisie ≤ 14 %,
+   aucune barre collée à un bord arrondi (elle s'y tord), accents d'état pleins.
+   ============================================================ */
+
+/* ---- 1 · le rectangle « marron » derrière Chats / Für dich : retiré ---- */
+.maapp.maapp .mx-team .mx-tseg{background:none;box-shadow:none}
+
+/* ---- 2 · les barres de gauche des lignes (choisie, archivée, non lue) : retirées. Il ne reste que le filet
+   séparateur entre deux lignes (comme avant, aligné sur le texte). ---- */
+.maapp.maapp :is(.mx-team,.mx-team-dk) :is(.mx-trow,.mx-rows .mx-row)::before{content:none}
+.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow+.mx-trow::before,
+.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-rows .mx-row+.mx-row::before{content:"";position:absolute;left:72px;right:0;top:0;bottom:auto;width:auto;height:1px;border-radius:0;background:var(--linie-weich)}
+.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow.arch::before{content:none}
+/* non lue : un point lumineux dans la marge, de la couleur du fil, et un voile presque transparent */
+.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow.mx-team-unread{position:relative;background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--mx-gold)) 4%,transparent) 0%,transparent 70%)}
+.maapp.maapp :is(.mx-team,.mx-team-dk) .mx-trow.mx-team-unread::after{content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--c,var(--mx-gold)) 55%,#fff),var(--c,var(--mx-gold)) 70%);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--c,var(--mx-gold)) 14%,transparent),0 0 8px color-mix(in srgb,var(--c,var(--mx-gold)) 55%,transparent)}
+/* la ligne ouverte (bureau) : un voile de sa couleur, sans barre */
+.maapp.maapp :is(.mx-team,.mx-team-dk) :is(.mx-trow,.mx-rows .mx-row):is([aria-current="true"],[aria-pressed="true"],.on,.aktiv,.sel){background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--mx-gold)) 12%,transparent) 0%,color-mix(in srgb,var(--c,var(--mx-gold)) 4%,transparent) 70%)}
+
+/* ---- 3 · la barre d'auteur des bulles : posée en ombre inset sur une bulle arrondie, elle se tordait.
+   Gardée, en trait DROIT arrondi, à l'intérieur (comme Team Dispo §22). ---- */
+.maapp.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb{position:relative;padding-left:calc(var(--sp-3,12px) + 4px);
+  box-shadow:0 1px 2px color-mix(in srgb,var(--mx-nacht) 6%,transparent),0 12px 26px -20px color-mix(in srgb,var(--c,var(--mx-nacht)) 55%,transparent);
+  background-image:linear-gradient(135deg,color-mix(in srgb,var(--c,var(--mx-gold)) 5%,transparent),transparent 60%)}
+.maapp.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-bm:not(.me) .mx-bb::before{content:"";display:block;position:absolute;left:6px;right:auto;top:9px;bottom:9px;width:3px;height:auto;border:0;border-radius:3px;box-shadow:none;transform:none;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--mx-gold)) 70%,#fff),var(--c,var(--mx-gold)) 60%,color-mix(in srgb,var(--c,var(--mx-gold)) 80%,var(--mx-nacht)))}
+
+/* ---- 4 · « inondé de couleur » mais presque blanc : voiles multicolores ≤ 5 % (or ≤ 3 %) sur la liste,
+   le fil (chantier compris) et l'en-tête du fil ; le papier peint choisi par la personne n'est pas recouvert. ---- */
+.maapp.maapp .mx-tl{background-image:
+  radial-gradient(120% 60% at 0% 0%,color-mix(in srgb,var(--mx-gold) 3%,transparent),transparent 60%),
+  radial-gradient(90% 50% at 100% 20%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 4%,transparent),transparent 65%),
+  radial-gradient(100% 60% at 20% 100%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 4%,transparent),transparent 65%)}
+.maapp.maapp .mx-tph.mx-team{background-color:transparent}
+.maapp.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra):not([style*="--wallc"]){background-image:
+  radial-gradient(70% 50% at 100% 0%,color-mix(in srgb,var(--c,var(--tm-name-5,#7a4fb5)) 5%,transparent),transparent 70%),
+  radial-gradient(60% 45% at 0% 35%,color-mix(in srgb,var(--tm-name-7,#2e8b7a) 4%,transparent),transparent 70%),
+  radial-gradient(80% 50% at 60% 100%,color-mix(in srgb,var(--mx-gold) 3%,transparent),transparent 70%)}
+.maapp.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra) .mx-ch-h{background-image:linear-gradient(100deg,color-mix(in srgb,var(--c,var(--mx-gold)) 3%,transparent) 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 4%,transparent) 50%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 4%,transparent) 100%)}
+[data-theme=dark] .maapp.maapp .mx-tl,[data-theme=dark] .maapp.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra):not([style*="--wallc"]){background-blend-mode:normal}
+
+/* ---- 5 · bureau : « VOLLBILD » seul sur sa rangée, en double de celui de l'en-tête du fil → retiré de la liste
+   quand le fil porte le sien ; le bouton « + » ne recouvre plus la dernière ligne (place au bas de la liste). ---- */
+.maapp.maapp .mx-team-dk:has(.mx-ch-h .mx-team-voll) .mx-team-leiste{display:none}
+.maapp.maapp .mx-tl-body{padding-bottom:96px}
+
+/* ---- 6 · la feuille du profil (avatar → Profil, Tutorial, Suchen, Abmelden…) : plus premium ---- */
+.maapp.maapp .mx-sheet.on{background-image:
+  radial-gradient(90% 40% at 0% 0%,color-mix(in srgb,var(--mx-gold) 3%,transparent),transparent 70%),
+  radial-gradient(80% 40% at 100% 0%,color-mix(in srgb,var(--tm-name-5,#7a4fb5) 5%,transparent),transparent 70%),
+  radial-gradient(90% 50% at 50% 100%,color-mix(in srgb,var(--tm-name-3,#2f6db3) 4%,transparent),transparent 70%)}
+.maapp.maapp .mx-sheet.on :is(.mx-row,.tut-anstoss){border-radius:14px;transition:background .18s ease}
+.maapp.maapp .mx-sheet.on .mx-row:nth-of-type(7n+1){--kc:var(--mx-gold)}
+.maapp.maapp .mx-sheet.on .mx-row:nth-of-type(7n+2){--kc:var(--tm-name-5,#7a4fb5)}
+.maapp.maapp .mx-sheet.on .mx-row:nth-of-type(7n+3){--kc:var(--tm-name-3,#2f6db3)}
+.maapp.maapp .mx-sheet.on .mx-row:nth-of-type(7n+4){--kc:var(--tm-name-7,#2e8b7a)}
+.maapp.maapp .mx-sheet.on .mx-row:nth-of-type(7n+5){--kc:var(--tm-bordeaux,#9b2c3a)}
+.maapp.maapp .mx-sheet.on .mx-row:nth-of-type(7n+6){--kc:var(--st-ok,#2e8b57)}
+.maapp.maapp .mx-sheet.on .mx-row:nth-of-type(7n+7){--kc:var(--tm-name-9,#c06a2b)}
+.maapp.maapp .mx-sheet.on .mx-row .mx-ri{border:0;border-radius:12px;color:color-mix(in srgb,var(--kc,var(--mx-gold)) 82%,var(--mx-nacht));
+  background:linear-gradient(145deg,color-mix(in srgb,var(--kc,var(--mx-gold)) 16%,var(--flaeche)),color-mix(in srgb,var(--kc,var(--mx-gold)) 6%,var(--flaeche)));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kc,var(--mx-gold)) 22%,transparent),0 6px 14px -10px color-mix(in srgb,var(--kc,var(--mx-gold)) 70%,transparent)}
+.maapp.maapp .mx-sheet.on .mx-row:hover{background:color-mix(in srgb,var(--kc,var(--mx-gold)) 6%,transparent)}
+.maapp.maapp .mx-sheet.on .mx-row .mx-tx b,.maapp.maapp .mx-sheet.on .mx-row .mx-tx>:first-child{letter-spacing:-.005em}
+.maapp.maapp .mx-sheet.on .mx-row>.mx-i{opacity:.55}
+/* le rappel « Diese Seite erklären » (tutoriel) : son anneau de 8 px était carré — arrondi, doux, multicolore */
+.maapp.maapp .mx-sheet.on .tut-anstoss.tut-anstoss-neu{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-gold) 30%,transparent),0 8px 20px -14px color-mix(in srgb,var(--tm-name-5,#7a4fb5) 60%,transparent);
+  background-image:linear-gradient(100deg,color-mix(in srgb,var(--mx-gold) 3%,transparent),color-mix(in srgb,var(--tm-name-5,#7a4fb5) 5%,transparent))}
+.maapp.maapp .mx-sheet.on .mx-x{border-radius:50%;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mx-nacht) 8%,transparent)}
+[data-theme=dark] .maapp.maapp .mx-sheet.on .mx-row .mx-ri{color:color-mix(in srgb,var(--kc,var(--mx-gold)) 55%,#fff);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--kc,var(--mx-gold)) 26%,var(--flaeche)),color-mix(in srgb,var(--kc,var(--mx-gold)) 10%,var(--flaeche)))}
+[data-theme=dark] .maapp.maapp .mx-sheet.on .mx-x{box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 12%,transparent)}
