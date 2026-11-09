@@ -53,7 +53,8 @@ describe("T2-a étape 3 · écran Team MA", () => {
     const ids = EINREICHEN_GRUPPEN.flatMap((g) => g.ids);
     expect([...ids].sort()).toEqual(EINREICHEN.map((e) => e.id).sort());
     const html = renderToStaticMarkup(<EinreichenBlatt onWahl={() => {}} />);
-    for (const e of EINREICHEN) expect(html).toContain("→ " + einreichenAbteilungLabel(e.id));
+    // Wilfrid 09.11.2026 (③) : un libellé à plusieurs destinataires porte « & » — échappé « &amp; » dans le HTML rendu.
+    for (const e of EINREICHEN) expect(html).toContain("→ " + einreichenAbteilungLabel(e.id).replace(/&/g, "&amp;"));
     expect(html).toContain("ton-verwaltung");
     expect(lies("../components/MaEinreichen.jsx")).not.toMatch(/ABTFORM|"→ (Verwaltung|Lohnbuchhaltung|Kraftstoff)"/);
   });

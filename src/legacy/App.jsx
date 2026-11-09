@@ -22038,7 +22038,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         {fname&&<button type="button" className="linkbtn" style={{color:kvFarbe(C.red)}} onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>{tt("✕ Datei entfernen")}</button>}
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Arzttermin Montag")}/>
-        <div className="hint" style={{marginTop:8}}>{tt("Geht direkt an die Verwaltung. Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}</div></>}
+        <div className="hint" style={{marginTop:8}}>{tt("Geht direkt an")+" "+tt(antragZiel("krank").kommtAn)+". "+tt("Nach Bestätigung wirst du im Plan automatisch als abwesend geführt. Die AU kannst du auch später nachreichen.")}</div></>}
       {typ==="gespraech"&&<>
         <label className="lbl">{tt("Thema / Wunschtermin")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. Gespräch über Einsatzgebiet, gern Di/Mi")}/></>}
