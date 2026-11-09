@@ -173,6 +173,7 @@ export const SERVER_GEPRUEFT = Object.freeze([
   "baustellen.adresse_bearbeiten", "sonder.baustelle_ueberall_loeschen", "sonder.werksreset",   // S1 (20261103180000 ③ + 180290 EIN) : app_state_schreibmatrix_ergaenzung (kaskade_journal, admin_reset_audit, backup:*)
   "sonder.doku_schwellen", "sonder.josan_bilanz",   // KV-DROITS A10/A11 (20261108100200) : app_state_teilrecht (dokumentation_regeln, smart-bilanz)
   "sonder.aufgabe_geben",   // 07.11.2026 (Wilfrid 8ost, 2) : dispo_nachricht_senden refuse une « aufgabe » sans le droit (20261108210000)
+  "sonder.betriebsregeln",   // 09.11.2026 (KOMM-12, 20261109100000) : dispo_gruppe_profil_setzen refuse sans le droit (nom/photo du groupe Dispo)
 ]);
 
 // C15 · E19/E21 (K1-BAU-E21K, 31.10.2026, Inhaber „alles einschalten" #43 6549378566) :
