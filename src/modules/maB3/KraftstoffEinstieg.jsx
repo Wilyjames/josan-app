@@ -11,7 +11,8 @@ export default function KraftstoffEinstieg(props) {
   if (!props.ohneZurueck) return alter;
   return (
     <Rueckfall fallback={alter}>
-      <TankMa me={props.me} name={props.name} sd={props.sd} toast={props.toast} nurLesen={props.nurLesen} onTeam={onTeam} />
+      <TankMa me={props.me} name={props.name} sd={props.sd} toast={props.toast} nurLesen={props.nurLesen} onTeam={onTeam}
+        onZuSchichten={props.onZuSchichten} />
     </Rueckfall>
   );
 }

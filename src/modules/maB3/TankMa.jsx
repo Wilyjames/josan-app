@@ -20,6 +20,7 @@ import TankBlattDetail from "./TankBlattDetail.jsx";
 import TankBlattBeleg from "./TankBlattBeleg.jsx";
 import TankBlattNeu from "./TankBlattNeu.jsx";
 import TankBlattFil from "./TankBlattFil.jsx";
+import TankBelegAkte from "./TankBelegAkte.jsx";
 import "./ma-b3.css";
 
 const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", beleg_erhalten: "b", abgeschlossen: "p", abgelehnt: "r" };
@@ -33,7 +34,7 @@ const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).re
 // palette : das echte Minuszeichen (U+2212), nicht der Bindestrich von euro()
 const minus = (t) => String(t).replace(/^-/, "\u2212");
 
-export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil }) {
+export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil, onZuSchichten = null }) {
   const buero = useBuero();
   const [ansicht, setAnsicht] = useState("bild");
   const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id } | { art: "beleg", id }
@@ -53,6 +54,8 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           : (pruef ? (pruef.nummer ? pruef.nummer + " " : "") + "wartet auf die Prüfung" + (pruef.betragVorschlag != null ? " (Vorschlag " + euro(pruef.betragVorschlag) + ")" : "") + ". " : "") + "Tippe auf eine Zahl für die Details.";
   // 09.11 APRÈS-A (parité, point 1) : « Nachrichten zum Tankbeleg » ouvre LE fil de la transaction (TransaktionsChat, même chemin
   // serveur que l'ancien écran Kraftstoff du MA) ; sans transaction encore, le fil Kraftstoff de Team.
+  // 09.11 APRÈS-A (parité 3) : « Zur Bestätigung » depuis Neue Anfrage — la feuille se ferme, le Plan s'ouvre sur la Schicht (comme KraftstoffBereich)
+  const zurBestaetigung = onZuSchichten ? (z) => { setAnsicht("bild"); onZuSchichten(z); } : undefined;
   const fadenOeffnen = (id) => { const a = anfragen.find((x) => x.id === id); if (a && a.transaktion) setBlatt({ art: "fil", id }); else { setBlatt(null); if (onTeam) onTeam("kraftstoff"); } };
   const beleg = (id) => { if (nurLesen) { setAnsicht("liste"); setTimeout(() => zurAnfrageScrollen(id), 60); } else setBlatt({ art: "beleg", id }); };
   // « liste » : la page reste, elle défile jusqu'à la liste palette (#tk-liste) — plus d'écran de remplacement.
@@ -348,6 +351,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             onClose={() => setBlatt(null)} onTeam={() => { setBlatt(null); onTeam && onTeam("kraftstoff"); }} />}
           {blatt.art === "det" && anfragen.find((x) => x.id === blatt.id) && <TankBlattDetail anfrage={anfragen.find((x) => x.id === blatt.id)} fahrzeug={((fz && fz.fahrzeuge) || []).find((f) => f.id === (anfragen.find((x) => x.id === blatt.id) || {}).fahrzeugId) || null}
             onClose={() => setBlatt(null)} onTeam={() => fadenOeffnen(blatt.id)}
+            akte={<TankBelegAkte anfrage={anfragen.find((x) => x.id === blatt.id)} toast={toast} />}
             onBeleg={(id) => { setBlatt(null); beleg(id); }} />}
           {blatt.art === "fil" && anfragen.find((x) => x.id === blatt.id) && <TankBlattFil anfrage={anfragen.find((x) => x.id === blatt.id)}
             chats={kf.chats || []} chatSenden={kf.chatSenden} name={(me && me.name) || name || ""} toast={toast} nurLesen={nurLesen}
@@ -358,7 +362,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
       )}
       {ansicht === "neu" && !nurLesen && (
         <Blatt onClose={() => setAnsicht("bild")}>
-          <TankBlattNeu me={me} name={name} sd={sd} toast={toast} onClose={() => setAnsicht("bild")} />
+          <TankBlattNeu me={me} name={name} sd={sd} toast={toast} onZurBestaetigung={zurBestaetigung} onClose={() => setAnsicht("bild")} />
         </Blatt>
       )}
     </div>
