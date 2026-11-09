@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T16:57:57.722Z",
+ "erzeugtAm": "2026-11-09T17:38:52.234Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -10550,7 +10550,7 @@
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2126
+    "zeile": 2130
    },
    {
     "anker": "statistiker-alarme",
@@ -10665,7 +10665,7 @@
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2097
+    "zeile": 2101
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
@@ -26459,7 +26459,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 19
+    "zeile": 27
    },
    {
     "anker": "material-artikel-anlegen",
@@ -27191,7 +27191,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 19
+    "zeile": 27
    },
    {
     "anker": "material-artikel-ausgeben",
@@ -32838,7 +32838,7 @@
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2126
+    "zeile": 2130
    },
    {
     "anker": "statistiker-alarme",
@@ -32953,7 +32953,7 @@
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2097
+    "zeile": 2101
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
@@ -35583,7 +35583,7 @@
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2126
+    "zeile": 2130
    },
    {
     "anker": "statistiker-alarme",
@@ -35698,7 +35698,7 @@
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2097
+    "zeile": 2101
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
@@ -36140,7 +36140,7 @@
    {
     "anker": "statistik.wirtschaft",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2126
+    "zeile": 2130
    },
    {
     "anker": "statistiker-alarme",
@@ -36255,7 +36255,7 @@
    {
     "anker": "statzuord",
     "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-    "zeile": 2097
+    "zeile": 2101
    },
    {
     "anker": "wirtschaft-cockpit.erloes-stufen",
@@ -41921,7 +41921,7 @@
      {
       "anker": "statzuord",
       "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-      "zeile": 2097
+      "zeile": 2101
      }
     ]
    },
