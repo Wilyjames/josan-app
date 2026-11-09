@@ -26,4 +26,8 @@ describe("Team · contrastes des avatars (clair = sombre)", () => {
     expect(aufWeiss(ABTEILUNG_IKONE_LEER.farbe)).toBeGreaterThanOrEqual(3);
     for (const [id, v] of Object.entries(ABTEILUNG_IKONEN)) expect(aufWeiss(v.farbe), id).toBeGreaterThanOrEqual(3);
   });
+  it("(relecture premium) pictogrammes pleins dans la feuille Neue Nachricht et l'en-tête des fils", () => {
+    const CSS = readFileSync(new URL("../../../styles/ma-app.js", import.meta.url), "utf8");
+    expect(CSS).toContain('.maapp [data-anker="ma-team-b1.neu-blatt"] .mx-cav svg,.maapp :is(.mx-team-fil,.mx-team-dispo)>.mx-ch-h .mx-cav svg{fill:currentColor;stroke:none}');
+  });
 });

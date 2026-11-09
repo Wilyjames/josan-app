@@ -1300,6 +1300,9 @@ export const MA_APP_CSS = `
   .maapp .mx-team-fil>.mx-team-kollegen{padding-block:var(--sp-1)}
   .maapp .mx-team-fil>.mx-team-kollegen button{height:calc(var(--sp-6) + var(--sp-1))}
 }
+/* FIX-TEAM 09.11 (A 01:32Z, relecture « premium ») : pictogrammes PLEINS partout où un avatar Team se montre — la feuille
+   Neue Nachricht et l'en-tête des fils les dessinaient au trait (fin, pâle) quand la liste les a pleins. */
+.maapp [data-anker="ma-team-b1.neu-blatt"] .mx-cav svg,.maapp :is(.mx-team-fil,.mx-team-dispo)>.mx-ch-h .mx-cav svg{fill:currentColor;stroke:none}
 /* FIX-TEAM 09.11 (audit G2) : la recherche de l'ancien chat, en champ de la palette au-dessus des fils. */
 .maapp .mx-team-suche{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-2) var(--sp-4);padding:0 var(--sp-3);height:var(--mx-ziel);border-radius:var(--sp-3);background:var(--linie-weich);color:var(--tx-muted)}
 .maapp .mx-team-suche:focus-within{box-shadow:inset 0 0 0 2px var(--akzent)}
