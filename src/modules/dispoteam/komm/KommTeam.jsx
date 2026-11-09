@@ -166,7 +166,7 @@ function Gespraech({ zeile, eintraege, untertitel, sys, istGruppe, kannSchreiben
         { k: "datei", i: "doc", l: "Dokument", tun: anhaengen },
         { k: "anforderung", i: "req", l: "Anforderung an Mitarbeiter", tun: () => onAnforderung() }]} />}
       {kopfMenue && <Menue anker={kopfMenue} onZu={() => setKopfMenue(null)} punkte={[
-        { k: "info", i: "info", l: istGruppe ? "Gruppeninfo" : "Kontaktinfo", tun: () => onRechts("info") }, ...(istGruppe && onVerwalten ? [{ k: "umbenennen", i: "edit", l: "Gruppe umbenennen", tun: onVerwalten }] : []),
+        { k: "info", i: "info", l: istGruppe ? "Gruppeninfo" : "Kontaktinfo", tun: () => onRechts("info") }, ...(istGruppe && onVerwalten ? [{ k: "umbenennen", i: "edit", l: "Name & Gruppenbild ändern", tun: onVerwalten }] : []),   /* KOMM-12 (Wilfrid) : la même fenêtre porte le NOM et la PHOTO du groupe — le libellé le dit */
         { k: "suchen", i: "search", l: "Suchen", tun: () => onRechts("search") },
         ...(umfrageNeu && !sperre ? [{ k: "umfrage", i: "poll", l: "Umfrage erstellen", tun: () => onRechts("umfrage") }] : []),
         { k: "schliessen", i: mobil ? "back" : "x", l: "Chat schließen", tun: mobil ? onZurueck : onSchliessen }]} />}
@@ -874,6 +874,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
           </main>{gVerw && gId && gOffen && gOffen.id === gId && gOffen.verwalter && !nurLesen && createPortal(<Suspense fallback={null}><GruppeBearbeiten server={gruppenServer} tt={tt} toast={toast} gruppe={gOffen} onZu={() => { setGVerw(false); gOeffnen(gId); gLaden(); }} /></Suspense>, document.body)}
           <aside className="right" id="right" hidden={!(rechts && zeile)} aria-label={tt(rechts === "search" ? "Nachrichten durchsuchen" : rechts === "umfrage" ? "Umfrage erstellen" : "Info")}>
             {rechts && zeile && <RechtsPanel key={zeile.id + rechts} art={rechts} zeile={zeile} istGruppe={istGruppe} untertitel={untertitel} sys={sys} eintraege={ansichtE} uhr={uhr}
+              onVerwalten={gId && gOffen && gOffen.id === gId && gOffen.verwalter && !nurLesen ? () => setGVerw(true) : null}
               onArt={setRechts} onZu={() => setRechts("")} onSprung={springen} onUmfrageNeu={onUmfrageNeu} busy={busy} />}
           </aside>
           {menue && <Menue anker={menue.anker} onZu={() => setMenue(null)} label={menue.art === "links" ? "Menü" : "Chat-Menü"} punkte={menue.art === "links" ? linksPunkte() : zeilenPunkte(menue.z)} />}

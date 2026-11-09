@@ -11206,7 +11206,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const fuTitel=fu?wochenMonatsTitel(fuelwk[week.tag]):"";
       const saldo=rech-lohnS-fu;
       return(<DispoFalte k="kosten" telefon={telefon} titel={tt("Kosten")} zahl={euro(lohnS)}><div className="geld-banner no-print">🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt("h geplant · Lohn ≈")} <b>{euro(lohnS)}</b>{fu?<> {tt("· Kraftstoff")} <b title={fuTitel||undefined}>{euro(fu)}</b></>:null}
-        {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
+        {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"var(--st-ok)":"var(--st-gefahr)"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div></DispoFalte>);})()}
     {/* S8 — « Frage an Josan » : trois questions reconnues, répondues par les

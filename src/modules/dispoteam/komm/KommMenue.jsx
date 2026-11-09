@@ -56,7 +56,7 @@ function UmfrageNeu({ onZu, onUmfrageNeu, busy }) {
     </form></>);
 }
 
-export function RechtsPanel({ art, zeile, istGruppe, untertitel, sys, eintraege, uhr, onArt, onZu, onSprung, onUmfrageNeu = null, busy = false }) {
+export function RechtsPanel({ art, zeile, istGruppe, untertitel, sys, eintraege, uhr, onArt, onZu, onSprung, onUmfrageNeu = null, busy = false, onVerwalten = null }) {
   const [q, setQ] = useState("");
   const inp = useRef(null);
   useEffect(() => { if (art === "search" && inp.current) inp.current.focus(); }, [art]);
@@ -77,7 +77,10 @@ export function RechtsPanel({ art, zeile, istGruppe, untertitel, sys, eintraege,
     <div className="rh"><button type="button" className="ib" aria-label={tt("Schließen")} onClick={onZu} data-anker="team.rechts.zu"><Ic n="x" /></button>{tt(istGruppe ? "Gruppeninfo" : "Kontaktinfo")}</div>
     <div className="rb2">
       <div className="rs hero"><Av z={zeile} cls="xl" /><b>{tt(zeile.titel)}</b><span>{untertitel}</span>
-        <div className="acts"><button type="button" onClick={() => onArt("search")} data-anker="team.rechts.suchen"><Ic n="search" />{tt("Suchen")}</button></div></div>
+        <div className="acts"><button type="button" onClick={() => onArt("search")} data-anker="team.rechts.suchen"><Ic n="search" />{tt("Suchen")}</button>
+          {/* KOMM-12 (ordre de Wilfrid) : la photo de profil du groupe et son nom se changent AUSSI depuis la Gruppeninfo,
+              pas seulement par le menu ⋮ — même fenêtre, mêmes droits (Verwalter ; absent en lecture seule). */}
+          {istGruppe && onVerwalten && <button type="button" onClick={onVerwalten} data-anker="team.rechts.gruppe.bearbeiten"><Ic n="edit" />{tt("Name & Bild")}</button>}</div></div>
       <div className="rs"><h4>{tt(istGruppe ? "Beschreibung" : "Info")}</h4><div className="km-rtext">{sys}</div></div>
     </div></>);
 }

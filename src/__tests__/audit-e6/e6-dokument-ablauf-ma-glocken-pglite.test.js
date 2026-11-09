@@ -316,7 +316,13 @@ describe("E6 ① · paliers, retrait, source illisible, interrupteur", () => {
   });
   it("le script trocken tourne en lecture seule et compte ce qui serait écrit", async () => {
     const sql = fs.readFileSync(path.join(process.cwd(), "docs/BUSINESS-AUDIT-20261104-E6/1-ma-fristen-glocken-trocken.sql"), "utf8")
-      .replace(/,\s*'cron', \(select[^\n]*\n/, "\n").replace(/public\.(dok_ablauf_ma_soll|uw_faellig_soll)\(\)/g, `public.$1('${TAG}'::date)`);   // 09.11 AUDIT-BUSINESS : le Stichtag du banc (TAG), pas l'horloge — le 09.11 le soll du jour comptait 7 (d13 échoit ce jour-là)
+      .replace(/,\s*'cron', \(select[^\n]*\n/, "\n")
+      // AUDIT-SERVEUR 09.11 : le script de prod lit « aujourd'hui » (défaut de
+      // p_heute) ; le banc compare à TAG. Sans fixer le jour ici, le banc
+      // change de verdict avec le calendrier (vert le 05.11, rouge le 09.11 :
+      // 7 au lieu de 6). Même comparaison, même exigence, jour figé.
+      .replace("public.dok_ablauf_ma_soll()", `public.dok_ablauf_ma_soll('${TAG}'::date)`)
+      .replace("public.uw_faellig_soll()", `public.uw_faellig_soll('${TAG}'::date)`);
     await db.exec("begin transaction read only");
     let r;
     try { r = (await db.exec(sql)).at(-1).rows[0].jsonb_build_object; } finally { await db.exec("rollback"); }

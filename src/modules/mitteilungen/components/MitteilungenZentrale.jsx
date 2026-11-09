@@ -43,7 +43,7 @@ import { baustellenPersonal } from "../../../lib/einsatzbereich.js";
 import { notationRepository } from "../../notation/repository.js";
 import {
   ARTEN, anfragenWarteschlange, filtereWarteschlange, warteschlangeZahlen,
-  wartetSeitText, initialen,
+  gruppiereWarteschlange, wartetSeitText, warteKurz, initialen,
 } from "../warteschlange.js";
 import { BEREICH_SPEICHER, leseBereich, mzBereichMelden } from "../bereichSignal.js";   // AUD-D05-G2-006 : le Chat se lit à l'ouverture des Nachrichten
 
@@ -116,26 +116,29 @@ function kopfSatz(zahlen) {
   return teile.join(" · ");
 }
 
-function Zeile({ z, onAktion, busy }) {
+export function Zeile({ z, onAktion, busy, imBand = false }) {   // imBand : die Bande sagt « Dringend » schon, die Zeile wiederholt es nicht
   const art = ARTEN[z.art] || {};
-  const seit = wartetSeitText(z.seit);
+  const kurz = warteKurz(z.seit);
+  const satz = wartetSeitText(z.seit);
+  const ganz = satz ? `${tt("wartet")} ${tt(satz)}` : undefined;   // ANFR-1 : der ganze Satz bleibt für den Schirmleser
   return (
     <li className="mz-zeile" data-art={z.art} data-prio={z.prioritaet} data-stufe={z.stufe} data-anker={`mitteilungen.zeile.${z.id}`}>
       <span className="mz-avatar" aria-hidden="true">{initialen(z.maName || z.baustelle)}</span>
       <div className="mz-zeile-text">
         <div className="mz-zeile-kopf">
           <b className="mz-name">{z.maName || tt("Ohne Namen")}</b>
-          <span className="mz-chip" data-art={z.art}><span aria-hidden="true">{art.ic}</span> {tt(art.einzeln || z.art)}</span>
-          {z.prioritaet >= 3 && <span className="mz-dringend">{tt("Dringend")}</span>}
+          <span className="mz-chip" data-art={z.art}><span className="mz-chip-ic" aria-hidden="true">{art.ic}</span>{tt(art.einzeln || z.art)}</span>
+          {z.prioritaet >= 3 && !imBand && <span className="mz-dringend">{tt("Dringend")}</span>}
           {z.ungelesen > 0 && <span className="mz-ungelesen" aria-label={`${z.ungelesen} ${tt("ungelesen")}`}>{z.ungelesen}</span>}
+          {kurz && <span className="mz-seit" data-stufe={z.stufe} aria-label={ganz} title={ganz}>{tt(kurz)}</span>}
         </div>
         <div className="mz-titel">{tt(z.titel)}</div>
         {z.detail && <div className="mz-detail">{z.detail}</div>}
-        <div className="mz-meta">
-          {seit && <span className="mz-seit" data-stufe={z.stufe}>{z.stufe === "lange" || z.stufe === "wartet" ? `${tt("wartet")} ${tt(seit)}` : tt(seit)}</span>}
-          {z.baustelle && <span className="mz-ort">{z.baustelle}</span>}
-          {z.kw && <span className="mz-kw">{z.kw}</span>}
-        </div>
+        {(z.baustelle || z.kw) && (
+          <div className="mz-meta">
+            {z.baustelle && <span className="mz-ort">{z.baustelle}</span>}
+            {z.kw && <span className="mz-kw">{z.kw}</span>}
+          </div>)}
       </div>
       <div className="mz-aktionen no-print">
         {z.aktionen.map((a, i) => (
@@ -144,6 +147,22 @@ function Zeile({ z, onAktion, busy }) {
             data-anker={`mitteilungen.aktion.${a.id}`} onClick={() => onAktion(z, a)}>{tt(a.label)}</button>))}
       </div>
     </li>);
+}
+
+/** Ein Band der Schlange (ANFR-1) : sein Name, seine Zahl, sein Satz, seine Zeilen. */
+export function Band({ g, onAktion, busy }) {
+  return (
+    <section className="mz-band" data-gruppe={g.id} data-anker={`mitteilungen.band.${g.id}`} aria-label={tt(g.titel)}>
+      <div className="mz-band-kopf">
+        <span className="mz-band-punkt" aria-hidden="true" />
+        <h3 className="mz-band-titel">{tt(g.titel)}</h3>
+        <span className="mz-band-n">{g.zeilen.length}</span>
+        <span className="mz-band-unter">{tt(g.unter)}</span>
+      </div>
+      <ul className="mz-liste">
+        {g.zeilen.map((z) => <Zeile key={z.id} z={z} onAktion={onAktion} busy={busy} imBand />)}
+      </ul>
+    </section>);
 }
 
 export default function MitteilungenZentrale({ data = null, drole = null, ansichten = [], msgs, topics = null, antraege, lnState = null,
@@ -165,6 +184,7 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
   const zahlen = useMemo(() => warteschlangeZahlen(schlange.zeilen), [schlange.zeilen]);
   const artGueltig = art === "alle" || schlange.arten.includes(art) ? art : "alle";
   const sichtbar = useMemo(() => filtereWarteschlange(schlange.zeilen, { art: artGueltig, suche }), [schlange.zeilen, artGueltig, suche]);
+  const baender = useMemo(() => gruppiereWarteschlange(sichtbar), [sichtbar]);   // ANFR-1 : « mieux sortiert » — Dringend, Diese Woche, Neu
   const laedt = schlange.ungelesen.length > 0 && schlange.zeilen.length === 0;
 
   useEffect(() => { if (bereich !== "anfragen") setOffen(null); }, [bereich]);
@@ -202,7 +222,11 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
   };
 
   const satz = kopfSatz(zahlen);
-  const chips = [{ id: "alle", label: "Alle", n: zahlen.gesamt }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))];
+  // ANFR-1 : eine Reihe statt zweier — eine Art ohne Anfrage steht nicht im Weg
+  // (sie kommt zurück, sobald sie wieder etwas hat) ; die gewählte bleibt immer sichtbar.
+  const chips = [{ id: "alle", label: "Alle", n: zahlen.gesamt }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]
+    .filter((c) => c.id === "alle" || c.n > 0 || c.id === artGueltig);
+  const versteckt = schlange.arten.length + 1 - chips.length;
 
   return (
     <section className="mz-zentrale rf-komm rf-komm-msgs" data-mz-bereich={bereich} data-anker="mitteilungen.zentrale" aria-label={tt(imTeam ? "Anfragen" : "Mitteilungen")}>
@@ -233,14 +257,17 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
                 <button key={c.id} type="button" role="tab" aria-selected={artGueltig === c.id}
                   className={"mz-filter-chip" + (artGueltig === c.id ? " an" : "")} data-anker={`mitteilungen.filter.${c.id}`}
                   onClick={() => setArt(c.id)}>
-                  {c.ic && <span aria-hidden="true">{c.ic}</span>} {tt(c.label)}
+                  {c.ic && <span className="mz-filter-ic" aria-hidden="true">{c.ic}</span>}
+                  <span className="mz-filter-tx">{tt(c.label)}</span>
                   <span className="mz-filter-n">{c.n}</span>
                 </button>))}
+              {versteckt > 0 && <span className="mz-filter-ruhig" aria-hidden="true">{versteckt} {tt("ohne Anfrage")}</span>}
             </div>
-            <label className="mz-suche">
+            <label className="mz-suche" data-anker="mitteilungen.suche-feld">
+              <span className="mz-suche-ic" aria-hidden="true">⌕</span>
               <span className="mz-suche-lbl">{tt("Mitarbeiter suchen")}</span>
               <input type="search" value={suche} onChange={(e) => setSuche(e.target.value)}
-                placeholder={tt("Name oder Baustelle …")} data-anker="mitteilungen.suche" />
+                placeholder={tt("Mitarbeiter oder Baustelle")} data-anker="mitteilungen.suche" />
             </label>
           </div>
 
@@ -248,10 +275,10 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
             <ul className="mz-liste" aria-busy="true">
               {[0, 1, 2].map((i) => <li key={i} className="mz-zeile mz-zeile-platz" aria-hidden="true"><span className="mz-avatar" /><div className="mz-zeile-text"><span className="mz-platz-b" /><span className="mz-platz-s" /></div></li>)}
             </ul>
-          ) : sichtbar.length ? (
-            <ul className="mz-liste">
-              {sichtbar.map((z) => <Zeile key={z.id} z={z} onAktion={onAktion} busy={busy} />)}
-            </ul>
+          ) : baender.length ? (
+            <div className="mz-baender">
+              {baender.map((g) => <Band key={g.id} g={g} onAktion={onAktion} busy={busy} />)}
+            </div>
           ) : (
             <div className="mz-leer" role="status">
               <span className="mz-leer-zeichen" aria-hidden="true">✓</span>

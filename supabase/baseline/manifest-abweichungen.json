@@ -28,6 +28,9 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261109070200": [
+      "index:notifications_glocke_lesen_idx"
     ]
   }
 }
