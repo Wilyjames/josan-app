@@ -730,8 +730,17 @@ const behandeln = async (req: Request): Promise<Response> => {
       const primary = uniq[0];
       // AUD-D01-G1-009 : l'état d'AVANT est lu pour la trace (et un id inconnu
       // répond 404 comme setRole, au lieu d'un « ok » sur zéro ligne).
-      const { data: vorZiel } = await admin.from("profiles").select("drole,droles,email").eq("id", userId).maybeSingle();
+      const { data: vorZiel } = await admin.from("profiles").select("role,drole,droles,email").eq("id", userId).maybeSingle();
       if (!vorZiel) return json({ error: "Kein Konto zu dieser userId.", grund: "kein_konto" }, 404);
+      // AUDIT2 SERVEUR EDGE-1 (10.11.2026) — LA JUMELLE DE BUGS-947 n°24. `setRole`
+      // refuse depuis longtemps de faire NAÎTRE un accès Disposition ; `setDroles`
+      // (le geste que l'écran « Rollen » envoie) imposait toujours
+      // `role: "disposition"` sans lire le rôle actuel : un compte Mitarbeiter
+      // devenait Disposition par un seul appel, sans passer par `invite` et ses
+      // gardes. Même refus, même code que setRole.
+      if (vorZiel.role !== "disposition")
+        return json({ error: "Dieses Konto ist kein Dispositions-Zugang: Rollen werden hier geändert, nicht vergeben.",
+          grund: "kein_dispo_konto" }, 409);
       const { error } = await admin.from("profiles")
         .update({ role: "disposition", drole: primary, droles: uniq }).eq("id", userId);
       if (error) return json({ error: error.message }, 400);
