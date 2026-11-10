@@ -73,8 +73,8 @@ export function lektionenFuerLage(lehren, { baustellen = [] } = {}) {
   const kontexte = orte.map((b) => ({ kontext: { kunde: txt(b.kunde) || null }, ort: b }));
 
   for (const bereich of LEHRE_BEREICHE) {
-    for (const { kontext, ort } of kontexte) {
-      const r = lehrenFuer({ lehren, bereich, kontext });
+    const jeOrt = kontexte.map(({ kontext, ort }) => ({ ort, r: lehrenFuer({ lehren, bereich, kontext }) }));
+    for (const art of ["treffen", "unklar"]) for (const { ort, r } of jeOrt) {
       if (r == null) continue;
       const nimm = (eintrag, stand) => {
         const l = eintrag.lehre;
@@ -96,8 +96,8 @@ export function lektionenFuerLage(lehren, { baustellen = [] } = {}) {
           ziel: { view: LEHRE_ZIEL[bereich] || null, anker: "erfahrung.lehren" },
         });
       };
-      for (const t of r.treffen) nimm(t, "treffen");
-      for (const u of r.unklar) nimm(u, "unklar");
+      // mod-erfahrung 1 : « treffen » D'ABORD, sur TOUS les chantiers. Un chantier au client inconnu, lu le premier, rendait « unklar » la leçon qu'un autre chantier de la semaine établit.
+      for (const e of r[art]) nimm(e, art);
       // `geschlossen` n'entre pas : une leçon close ne réapparaît pas.
     }
   }
