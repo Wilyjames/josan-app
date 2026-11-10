@@ -529,7 +529,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
           </div>
 
           {/* Recherche + tri */}
-          <div className="kf-lt-akt dz-leiste no-print">
+          <div className="kf-lt-akt dz-leiste dz-suche no-print">
             {/* 04.09.2026, audit des champs (R7) — `.inp.search` existe depuis
                 toujours (styles.js:83) et n'était utilisée nulle part : trois
                 écrans réinventaient chacun leur largeur. Le champ de recherche

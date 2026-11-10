@@ -235,4 +235,7 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
 /* 09.11.2026 hotfix Wilfrid : ① l'en-tête sombre du LN-Management s'efface ; ② au bureau, les barres d'onglets Leitstand | Auswertung et Ausgabe · Rückgabe | Anfragen (Kraftstoff, LN) prennent toute la largeur. */
 .shell .content .ln-mgmt>.ln-kopf{display:none}
 @media (min-width:1025px){.shell .content :is(.rf-kraft,.kf-lt,.ln-mgmt) .seg2.seg2:is(.ks-ansicht,.kf-reiter,.ln-reiter){display:flex;flex-wrap:nowrap;width:100%;max-width:none}.shell .content :is(.rf-kraft,.kf-lt,.ln-mgmt) .seg2.seg2:is(.ks-ansicht,.kf-reiter,.ln-reiter)>button{flex:1 1 0;justify-content:center} /* .seg2.seg2 : passe devant material.js « .seg2.wide{max-width:720px} » (racine .rf-kraft), sans !important */}
+/* audit métier 10.11.2026 (ecrans-roles m7) : la barre de RECHERCHE du Datencenter n'est pas une bande d'onglets — au téléphone
+   le champ prend la ligne et « Hausbegriffe und Text » passe dessous, entier (plus de « Hausb… » coupé au bord). */
+@media (max-width:640px),(pointer:coarse){.shell .content .kf-lt-akt.dz-leiste.dz-suche.no-print{flex-wrap:wrap;overflow-x:visible;row-gap:8px}.shell .content .kf-lt-akt.dz-leiste.dz-suche.no-print>.fsearch-bar{flex:1 1 100%;max-width:100%}}
 `;
