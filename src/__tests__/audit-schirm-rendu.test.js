@@ -99,7 +99,7 @@ vi.mock("@tanstack/react-query", () => {
   };
   // 08.11.2026 (décision B) : NeuInTeamQuellen lit plusieurs requêtes d'un coup ; chacune passe par useQuery (le registre les note).
   const useQueries = (a) => ((a && a.queries) || (Array.isArray(a) ? a : [])).map((o) => lesen(o));
-  return { useQuery, useQueries, useMutation, useQueryClient, QueryClient, QueryClientProvider };
+  return { useQuery, useQueries, useMutation, useQueryClient, QueryClient, QueryClientProvider, keepPreviousData: (alt) => alt };   // wagon 4.1 : le Papierkorb (mod-papierkorb 1) garde la liste précédente pendant qu'il lit plus loin — même fonction identité que la vraie
 });
 
 // ------------------------------------------------------------
