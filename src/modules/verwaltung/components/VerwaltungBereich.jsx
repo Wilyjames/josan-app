@@ -1346,7 +1346,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                 mot, et la garde du double-clic ne se dilue pas dans une
                 seconde condition. Le refus du type manquant vit dans
                 `speichernDok`, avant l'ecriture — c'est la qu'il compte. */}
-            {!wacheFehler && <button className="btn-prim fp-einst-btn" data-anker="verwaltung.dokument-speichern" onClick={speichernDok} disabled={dokBusy}>{tt("Speichern")}</button>}
+            {!wacheFehler && <button className="btn-prim fp-einst-btn" data-anker="verwaltung.dokument-speichern" onClick={speichernDok} disabled={dokBusy}>{tt(dokBusy ? "Wird gespeichert …" : "Speichern")}</button>}
             <button className="btn-ghost sm" onClick={() => formSetzen(null)}>{tt("Abbrechen")}</button>
           </div>
         </div>
