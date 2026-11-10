@@ -30,7 +30,7 @@ import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js"; import
 // 30.10.2026 · Audit 18 (K2, M3) — les jours d'un congé se comptent avec LA
 // règle du compte (`urlaubstage`, lundi–vendredi) ; l'export écrit ses champs
 // avec LE `csvFeld` de la maison. Aucun second compteur, aucun second échappement.
-import { urlaubstageListe } from "../verwaltung/logic.js";
+import { urlaubstageListe, istUrlaubAnrechenbar } from "../verwaltung/logic.js";
 import { csvFeld } from "../../lib/export/datev.js";
 
 const tag = (x) => String(x || "").slice(0, 10);
@@ -91,7 +91,7 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
     quelle: a.quelle === "buero" ? "telefonisch erfasst" : a.quelle === "durchfuehrung" ? "aus der Durchführung gemeldet" : "vom Mitarbeiter beantragt",   // R3.3 : la Krankmeldung de la Durchführung (F9) n'est pas une demande du Mitarbeiter
     fileId: a.fileId || null, antragId: a.id,
     // Audit 18-K2 : la liste des congés dit combien de jours le compte débite.
-    ...(art === "Urlaub" ? { tage: urlaubTageOhneFeiertag(a, feiertage) } : {}),   // audit2 A1 : le compte ne débite pas un jour férié (R3.2, urlaubVerbuchen) — la liste non plus
+    ...(art === "Urlaub" ? { tage: urlaubTageOhneFeiertag(a, feiertage), ...(istUrlaubAnrechenbar(a.art) ? {} : { nichtVomKonto: true }) } : {}),   // audit2 A1 : le compte ne débite pas un jour férié (R3.2, urlaubVerbuchen) — la liste non plus
   });
   // Z3 : `antragInKraft` est le SEUL mot qui met un Antrag en vigueur, et
   // c'est celui que le Zeitbefund lit. Le littéral « genehmigt » vivait ici en
@@ -202,7 +202,7 @@ export function monatsRaster(liste, monat) {
 }
 
 const deDatum = (iso) => { const [j, m, t] = String(iso || "").split("-"); return t ? `${t}.${m}.${j}` : ""; }; function urlaubTageOhneFeiertag(a, feiertage) { const von = tag(a.von), bis = tag(a.bis || a.von); const frei = new Set(typeof feiertage === "function" ? (feiertage(von, bis) || []).map((f) => tag(f)) : []); return urlaubstageListe(von, bis).filter((t) => !frei.has(t)).length; }   // audit2 métier A1 : lu–ve, moins les jours fériés — la règle de `urlaubVerbuchen`
-
+/** audit2 restes R3 : une absence accordée qui ne débite pas le compte (« Unbezahlt frei », « Fortbildung », « Sonstiges » — `istUrlaubAnrechenbar`) le DIT à côté de ses jours. */ export const NICHT_VOM_KONTO = "nicht vom Konto"; export const tageMitKonto = (z) => (z && z.tage != null && z.nichtVomKonto ? `${z.tage} · ${NICHT_VOM_KONTO}` : z && z.tage);
 /** L'export CSV (séparateur « ; », comme les autres exports de la maison) de
  *  la liste telle qu'elle est filtrée. Les mots restent allemands. */
 export function abwesenheitenCsv(liste) {
@@ -210,7 +210,7 @@ export function abwesenheitenCsv(liste) {
   const zeilen = [kopf.join(";")];
   for (const f of FAMILIEN) for (const z of liste[f] || []) {
     zeilen.push([z.art, z.name, deDatum(z.von), deDatum(z.bis || z.von),
-      z.tage == null ? "" : z.tage, z.status, z.quelle || ""].map((v) => csvFeld(v)).join(";"));
+      z.tage == null ? "" : tageMitKonto(z), z.status, z.quelle || ""].map((v) => csvFeld(v)).join(";"));
   }
   return zeilen.join("\n");
 }

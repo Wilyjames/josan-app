@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU, abwesenheitenFiltern, abwesenheitsNamen, monatsRaster, abwesenheitenCsv,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
-  FREIGABE_WORT, FREIGABE_ZEICHEN } from "../logic.js";
+  FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO } from "../logic.js";
 import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js";
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -60,9 +60,9 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam }) {
               <tr key={z.antragId || z.name + z.von + i} data-such-key={fam ? abwSchluessel(fam, z) : undefined}>
                 <td className="b" data-lbl={tt("Mitarbeiter")}>{z.name}</td>
                 <td className="tnum" data-lbl={tt("von")}>{tagLabel(z.von)}</td>
-                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt("Tage")}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
+                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt("Tage")}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
                 {mitQuelle ? <td className="abw-quelle abw-md" data-lbl={tt("Quelle")}>{tt(z.quelle)}</td>
-                  : <td className="r tnum" data-lbl={tt("Tage")}>{z.tage}</td>}
+                  : <td className="r tnum" data-lbl={tt("Tage")}>{z.tage}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</td>}
                 <td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
               </tr>))}</tbody>
           </table>
