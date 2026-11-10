@@ -42,9 +42,9 @@ describe("Parcours 015 · F10 — les deux voies « buero » gardent chacune leu
   it("saisie téléphonique (App.jsx telErfassen, `detail` toujours posé) → « telefonisch erfasst »", () => {
     expect(liste({ ...basis, detail: "telefonisch gemeldet — erfasst von Verwaltung" })).toBe("telefonisch erfasst");
   });
-  it("Zeiterfassung → « in der Zeiterfassung erfasst », par `herkunft` ou par sa forme (donnée déjà posée)", () => {
-    expect(liste({ ...basis, ts: "2026-11-20T09:00:00Z", akteur: "Bank" })).toBe("in der Zeiterfassung erfasst");
-    expect(liste({ ...basis, herkunft: "zeiterfassung", detail: "x" })).toBe("in der Zeiterfassung erfasst");
+  it("Zeiterfassung → « vom Büro erfasst », par `herkunft` ou par sa forme (donnée déjà posée)", () => {
+    expect(liste({ ...basis, ts: "2026-11-20T09:00:00Z", akteur: "Bank" })).toBe("vom Büro erfasst");
+    expect(liste({ ...basis, herkunft: "zeiterfassung", detail: "x" })).toBe("vom Büro erfasst");
   });
   it("les autres sources ne bougent pas", () => {
     expect(liste({ ...basis, quelle: "durchfuehrung" })).toBe("aus der Durchführung gemeldet");

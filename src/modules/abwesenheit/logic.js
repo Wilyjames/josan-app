@@ -88,7 +88,7 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
   const mach = (a, art) => ({
     name: a.name, art, von: tag(a.von), bis: tag(a.bis || a.von),
     status: periodenStatus(a.von, a.bis, heuteIso),
-    quelle: a.quelle === "buero" ? (a.herkunft === "zeiterfassung" || (a.ts && !a.detail) ? "in der Zeiterfassung erfasst" : "telefonisch erfasst") : a.quelle === "durchfuehrung" ? "aus der Durchführung gemeldet" : "vom Mitarbeiter beantragt",   // R3.3 : la Krankmeldung de la Durchführung (F9) n'est pas une demande du Mitarbeiter · P015-F10 : « buero » avec `ts` et sans `detail` = Zeiterfassung (zeitbefund/repository.js#abwesenheitEintragen) ; la saisie téléphonique (App.jsx telErfassen) porte toujours son `detail`
+    quelle: a.quelle === "buero" ? (a.herkunft === "zeiterfassung" || (a.ts && !a.detail) ? "vom Büro erfasst" : "telefonisch erfasst") : a.quelle === "durchfuehrung" ? "aus der Durchführung gemeldet" : "vom Mitarbeiter beantragt",   // R3.3 : la Krankmeldung de la Durchführung (F9) n'est pas une demande du Mitarbeiter · P015-F10 : « buero » avec `ts` et sans `detail` = Zeiterfassung (zeitbefund/repository.js#abwesenheitEintragen) ; la saisie téléphonique (App.jsx telErfassen) porte toujours son `detail`
     fileId: a.fileId || null, antragId: a.id,
     // Audit 18-K2 : la liste des congés dit combien de jours le compte débite.
     ...(art === "Urlaub" ? { tage: urlaubTageOhneFeiertag(a, feiertage), ...(istUrlaubAnrechenbar(a.art) ? {} : { nichtVomKonto: true }) } : {}),   // audit2 A1 : le compte ne débite pas un jour férié (R3.2, urlaubVerbuchen) — la liste non plus
