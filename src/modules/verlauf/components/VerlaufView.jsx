@@ -18,10 +18,10 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
+import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur, verlaufListeGezielt } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
 import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
 // 05.09.2026 · S69 — les bornes de calendrier d'une période nommée.
-import { verlaufSpanne, isoWochenWert } from "../zeitraum.js";
+import { verlaufSpanne, isoWochenWert, mitKorrekturenDerSpanne } from "../zeitraum.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { downloadText } from "../../../lib/files.js";
 // 05.09.2026 · S69 — le jour du filtre se choisit avec le champ de date de
@@ -32,7 +32,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // §12.3 : la recherche ET le texte des références vivent dans
 // konsequenzen.js — l'écran n'en tient pas une seconde version, sinon il
 // afficherait autre chose que ce sur quoi on cherche.
-import { konsequenzen, mitKorrekturen, istKorrektur,
+import { konsequenzen, istKorrektur,
   verlaufSuchen, bezugText } from "../../../lib/konsequenzen.js";
 // 05.09.2026 · S18 — la Richtigstellung passe désormais par la PORTE du
 // module (`verlauf/repository.js`) : elle y trouve son AVANT → APRÈS, ses
@@ -238,7 +238,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   const erlaubt = nurKey ? new Set(nurKey.split(",")) : null;
   const [alle, setAlle] = useState([]);
   const [archiv, setArchiv] = useState([]);  const [archivStand, setArchivStand] = useState(null);   // OPT-02 : `null` = « je ne sais pas », JAMAIS zéro (verlauf.js#archivStandNur)
-  const [mitArchiv, setMitArchiv] = useState(false);
+  const [mitArchiv, setMitArchiv] = useState(false);  const [spaeteKorr, setSpaeteKorr] = useState([]);   // rev-verlauf V4 : les Richtigstellungen écrites HORS de la période montrée
   const [laedt, setLaedt] = useState(true);
   const [fDomaene, setFDomaene] = useState("");
   const [fAkteur, setFAkteur] = useState("");
@@ -263,7 +263,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   useEffect(() => {
     let ok = true;
     (async () => {
-      const sp = verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr });  const [live, arch, stand] = await Promise.all([verlaufListe(null, sp), mitArchiv ? verlaufArchiv(null, sp) : Promise.resolve([]), archivStandNur()]);   // OPT-01 : bornée par la période montrée · OPT-02 : les ENTRÉES de l'archive ne se lisent QU'AU CLIC, son COMPTE vient du compteur
+      const sp = verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr });  const [live, arch, stand, korr] = await Promise.all([verlaufListe(null, sp), mitArchiv ? verlaufArchiv(null, sp) : Promise.resolve([]), archivStandNur(), sp.von ? verlaufListeGezielt({ aktionen: ["eintrag_richtiggestellt"] }).catch(() => []) : Promise.resolve([])]);   // OPT-01 : bornée par la période montrée · OPT-02 : les ENTRÉES de l'archive ne se lisent QU'AU CLIC, son COMPTE vient du compteur
       if (!ok) return;
       const nun = Date.now();
       setJetzt(nun);
@@ -282,7 +282,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // AUSSI l'archive — la fenêtre se vide par paquets et n'est plus toujours
       // pleine à l'entrée près.
       setVoll(fensterVoll(live, undefined, (arch || []).length > 0));  if (stand == null || stand > 0) setVoll(true);   // OPT-02 : l'archive n'est plus CHARGÉE à l'ouverture, donc sa longueur ne dit plus si elle existe — le COMPTE le dit, et un compte inconnu penche du côté prudent (« 500+ », jamais un chiffre qui se lirait comme un total)
-      setUnvollstaendig(!!(live && live.unvollstaendig) || !!(arch && arch.unvollstaendig));  setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
+      setUnvollstaendig(!!(live && live.unvollstaendig) || !!(arch && arch.unvollstaendig));  setSpaeteKorr(nur(korr));  setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
     })().catch(() => setLaedt(false));
     return () => { ok = false; };
   }, [nurKey, mitArchiv, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).von, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).bis]);   // OPT-01 : on se rejoue quand les BORNES changent — et PAS quand l'effet sème ses propres champs (« alle » ne porte aucune borne, donc le semis ne relit rien) · OPT-02 : et au CLIC sur l'archive, qui est le moment où ses entrées se lisent
@@ -291,8 +291,8 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
   // 27.10.2026 — Inhaber-QCM : le Fixgehalt d'une personne se tait hors master / chefin / lohn (lohnMaske.js).
   const drole = (verlaufAkteur() || {}).drole || "";
-  const quelle = useMemo(() => mitKorrekturen(mitArchiv ? [...alle, ...archiv] : alle).map((e) => gehaltMaskieren(e, drole)),
-    [alle, archiv, mitArchiv, drole]);
+  const quelle = useMemo(() => mitKorrekturenDerSpanne(mitArchiv ? [...alle, ...archiv] : alle, spaeteKorr).map((e) => gehaltMaskieren(e, drole)),   // rev-verlauf V4 : une période bornée (OPT-01) ne lit pas la correction écrite le mois suivant — la ligne d'origine perdait « später korrigiert » et offrait encore « richtigstellen »
+    [alle, archiv, mitArchiv, drole, spaeteKorr]);
 
   // §12.3 — la correction. Elle n'efface RIEN : elle ajoute une entrée qui
   // pointe l'ancienne et fige ce qu'elle disait. Réservée à ceux qui
@@ -331,7 +331,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       toast && toast("✓ " + tt(r.doppelt
         ? "Diese Richtigstellung stand schon — es wurde keine zweite Zeile geschrieben."
         : "Richtigstellung eingetragen — die ursprüngliche Zeile bleibt stehen."));
-      const frisch = await verlaufListe();
+      const spN = verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr });  const [frisch, korrN] = await Promise.all([verlaufListe(null, spN), spN.von ? verlaufListeGezielt({ aktionen: ["eintrag_richtiggestellt"] }).catch(() => []) : Promise.resolve([])]);  setSpaeteKorr(korrN || []);  setUnvollstaendig(!!(frisch && frisch.unvollstaendig));   // rev-verlauf V4 : relue dans la MÊME période qu'à l'ouverture (la tuile ne saute plus au journal entier), avec ses corrections
       // DÉCISION 42 — une correction est une entrée de plus : la fenêtre peut
       // atteindre son plafond ICI, sans rechargement de page. Le drapeau se
       // reprend donc avec la liste, sinon la tuile repasserait à « 500 » nu.

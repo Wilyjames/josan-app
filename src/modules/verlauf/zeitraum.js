@@ -89,3 +89,24 @@ export function verlaufSpanne(periode, { tag, woche, monat, jahr } = {}) {
   }
   return {};
 }
+
+// ============================================================
+//  11.11.2026 · rev-verlauf V4 — UNE PÉRIODE BORNÉE NE DOIT PAS TAIRE LA
+//  CORRECTION ÉCRITE APRÈS ELLE.
+//
+//  Depuis OPT-01, l'écran ne lit que la période choisie. Une ligne d'octobre
+//  corrigée le 05.11 se montrait donc, sous « Monat 10/2026 », comme si
+//  personne ne l'avait démentie : ni « später korrigiert », et le bouton
+//  « richtigstellen » encore offert. Les corrections (lecture ciblée, à part)
+//  servent ici à MARQUER les lignes de la période ; elles ne s'y ajoutent pas
+//  (elles ne sont pas de la période — compteurs et CSV restent ceux d'avant).
+// ============================================================
+import { mitKorrekturen } from "../../lib/konsequenzen.js";
+
+export function mitKorrekturenDerSpanne(liste, spaete = []) {
+  const eigen = Array.isArray(liste) ? liste : [];
+  const ids = new Set(eigen.map((e) => e && e.id).filter((x) => x != null));
+  const dazu = (Array.isArray(spaete) ? spaete : []).filter((e) => e && !ids.has(e.id));
+  if (!dazu.length) return mitKorrekturen(eigen);
+  return mitKorrekturen([...eigen, ...dazu]).slice(0, eigen.length);
+}
