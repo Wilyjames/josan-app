@@ -394,7 +394,7 @@ import { abwesenheitUnentschieden, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT,
 // 05.09.2026 · S23 (confirmation KONF2) — le refus d'une date que la maison ne
 // sait pas lire se DIT, avec le champ et la valeur telle qu'elle a été reçue.
 // Le mot vient du module, la valeur se pose à côté : un gabarit ne se traduit pas.
-const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"?"Bis":"Von")+": "+((f&&f.wert)||"");
+const datumFehlerWort=(f)=>f&&f.grund==="bis_vor_von"?tt("Bis-Datum liegt vor Von-Datum."):tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"?"Bis":"Von")+": "+((f&&f.wert)||"");   /* audit 10.11 Urlaub m1 : une période à l'envers se dit comme telle (abwesenheit/logic.js BIS_VOR_VON) */
 // 05.09.2026 · S36, TROISIÈME OUVERTURE (bilan des cent, 5.4 point 7) : la
 // garde du chevauchement était une garde d'ÉCRAN — deux postes à trois
 // secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit

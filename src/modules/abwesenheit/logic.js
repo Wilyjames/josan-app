@@ -761,7 +761,7 @@ export const DATUM_UNGUELTIG_TEXT = "kein gültiges Datum — Tag, Monat und Jah
  *   `neu` : { typ, von, bis } — la saisie ou le depot envisage.
  * → { feld: "von"|"bis", wert: <la chaine telle quelle> } | null
  */
-export function abwesenheitDatumFehler(neu) {
+export const BIS_VOR_VON = "bis_vor_von"; export const BIS_VOR_VON_TEXT = "Bis-Datum liegt vor Von-Datum."; export function abwesenheitDatumFehler(neu) {
   if (!neu) return null;
   if (!ABWESENHEIT_TYPEN.includes(String(neu.typ || "").trim())) return null;
   for (const feld of ["von", "bis"]) {
@@ -777,7 +777,7 @@ export function abwesenheitDatumFehler(neu) {
   // Les autres modules (ln, unterkunft) refusaient deja `bis < von` ; les
   // chemins des absences etaient les seuls sans ce verrou.
   if (neu.von && neu.bis && tag(neu.bis) < tag(neu.von)) {
-    return { feld: "bis", wert: String(neu.bis) };
+    return { feld: "bis", wert: String(neu.bis), grund: BIS_VOR_VON };   // audit 10.11 Urlaub m1 : le motif voyage — « kein gültiges Datum » mentait sur une date valide
   }
   return null;
 }
