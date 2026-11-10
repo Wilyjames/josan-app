@@ -5032,7 +5032,7 @@
     "anker": [
      "fg-fahrt-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:344 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-anlegen"
@@ -5586,7 +5586,7 @@
     "anker": [
      "fg-fahrt-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:344 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-anlegen"
@@ -5678,7 +5678,7 @@
     "anker": [
      "fg-fahrt-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:344 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-anlegen"
@@ -5794,7 +5794,7 @@
     "anker": [
      "fg-fahrt-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:344 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:362 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.anlegen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Fahrt anlegen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-anlegen"
@@ -5957,7 +5957,7 @@
     "anker": [
      "fg-einsteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
@@ -6041,7 +6041,7 @@
     "anker": [
      "fg-einsteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
@@ -6147,7 +6147,7 @@
     "anker": [
      "fg-einsteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
@@ -8972,9 +8972,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2846)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2866)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2846",
+   "torOrt": "src/modules/kraftstoff/repository.js:2866",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
@@ -9043,7 +9043,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2896",
+     "zeile": "src/modules/kraftstoff/repository.js:2916",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -9051,14 +9051,14 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1867",
+     "zeile": "src/modules/kraftstoff/repository.js:1871",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Lohnabzug bereits bearbeitet",
-      "quelle": "src/modules/kraftstoff/repository.js:1866"
+      "quelle": "src/modules/kraftstoff/repository.js:1870"
      },
      "gelesen": "une seule confirmation : une seule bewegung lohnabzug au konto, une seule paire de cloches, une seule ligne lohnabzug_bestaetigt ; le second appel lit le statut bestaetigt"
     },
@@ -9066,27 +9066,27 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1865",
+     "zeile": "src/modules/kraftstoff/repository.js:1869",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la retenue déjà confirmée, la porte relit l'entrée et refuse : aucune seconde bewegung, aucun second avis",
-     "quelle": "src/modules/kraftstoff/repository.js:1798"
+     "quelle": "src/modules/kraftstoff/repository.js:1802"
     },
     {
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1909",
+     "zeile": "src/modules/kraftstoff/repository.js:1929",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnabzug_bestaetigt",
-     "quelle": "src/modules/kraftstoff/repository.js:1839"
+     "quelle": "src/modules/kraftstoff/repository.js:1843"
     },
     {
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1891",
+     "zeile": "src/modules/kraftstoff/repository.js:1905",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -9140,9 +9140,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2846)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2866)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2846",
+   "torOrt": "src/modules/kraftstoff/repository.js:2866",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
@@ -9176,7 +9176,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2896",
+     "zeile": "src/modules/kraftstoff/repository.js:2916",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -9226,9 +9226,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2846)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2866)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2846",
+   "torOrt": "src/modules/kraftstoff/repository.js:2866",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
@@ -9239,13 +9239,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Lohnabzug bereits bearbeitet",
-    "quelle": "src/modules/kraftstoff/repository.js:1866",
+    "quelle": "src/modules/kraftstoff/repository.js:1870",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1888"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1902"
      },
      {
       "was": "état final",
@@ -9275,16 +9275,16 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1888",
+     "zeile": "src/modules/kraftstoff/repository.js:1902",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Lohnabzug bereits bearbeitet",
-     "quelle": "src/modules/kraftstoff/repository.js:1866",
+     "quelle": "src/modules/kraftstoff/repository.js:1870",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1888"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1902"
      },
      "endzustand": "le konto revient à zéro une seule fois (50 €) ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut bestaetigt"
     }
@@ -19936,7 +19936,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:846 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -20062,7 +20062,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:846 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -20138,7 +20138,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:846 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -20216,7 +20216,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:846 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -28921,7 +28921,7 @@
     "anker": [
      "fg-aussteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
@@ -29007,7 +29007,7 @@
     "anker": [
      "fg-aussteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
@@ -29114,7 +29114,7 @@
     "anker": [
      "fg-aussteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:413 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:431 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.aussteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › ↩ (nom du passager) »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-aussteigen"
@@ -29516,7 +29516,7 @@
     "anker": [
      "fg-fahrt-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
@@ -29673,7 +29673,7 @@
     "anker": [
      "fg-fahrt-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
@@ -29752,7 +29752,7 @@
     "anker": [
      "fg-fahrt-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
@@ -29855,7 +29855,7 @@
     "anker": [
      "fg-fahrt-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:425 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:443 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.loeschen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › 🗑 Fahrt löschen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-loeschen"
@@ -31657,9 +31657,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2857)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2877)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2857",
+   "torOrt": "src/modules/kraftstoff/repository.js:2877",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
@@ -31730,7 +31730,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2896",
+     "zeile": "src/modules/kraftstoff/repository.js:2916",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -31738,14 +31738,14 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1997",
+     "zeile": "src/modules/kraftstoff/repository.js:2017",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1998"
+      "quelle": "src/modules/kraftstoff/repository.js:2018"
      },
      "gelesen": "une seule contre-écriture au konto, une seule paire de cloches, une seule ligne lohnabzug_storniert ; le second appel lit le statut storniert"
     },
@@ -31753,27 +31753,27 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1996",
+     "zeile": "src/modules/kraftstoff/repository.js:2016",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la retenue déjà stornée, la porte relit l'entrée et refuse (le statut n'est plus bestaetigt) : aucune seconde bewegung, aucun second avis",
-     "quelle": "src/modules/kraftstoff/repository.js:1928"
+     "quelle": "src/modules/kraftstoff/repository.js:1948"
     },
     {
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2023",
+     "zeile": "src/modules/kraftstoff/repository.js:2043",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnabzug_storniert",
-     "quelle": "src/modules/kraftstoff/repository.js:1989"
+     "quelle": "src/modules/kraftstoff/repository.js:2009"
     },
     {
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2013",
+     "zeile": "src/modules/kraftstoff/repository.js:2033",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -31820,9 +31820,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2863)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2883)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2863",
+   "torOrt": "src/modules/kraftstoff/repository.js:2883",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "",
@@ -31841,7 +31841,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2176"
+    "quelle": "src/modules/kraftstoff/repository.js:2196"
    },
    "lesen": [
     {
@@ -31859,11 +31859,11 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2218",
+     "zeile": "src/modules/kraftstoff/repository.js:2238",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2176"
+     "quelle": "src/modules/kraftstoff/repository.js:2196"
     }
    ],
    "deckt": [
@@ -31897,9 +31897,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2863)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2883)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2863",
+   "torOrt": "src/modules/kraftstoff/repository.js:2883",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "LAUF 4, essai : virement jamais arrivé",
@@ -31936,7 +31936,7 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2896",
+     "zeile": "src/modules/kraftstoff/repository.js:2916",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -31986,9 +31986,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2863)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2883)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2863",
+   "torOrt": "src/modules/kraftstoff/repository.js:2883",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "second onglet, même réouverture",
@@ -32002,13 +32002,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:2222",
+    "quelle": "src/modules/kraftstoff/repository.js:2242",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2235"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2255"
      },
      {
       "was": "état final",
@@ -32038,16 +32038,16 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2235",
+     "zeile": "src/modules/kraftstoff/repository.js:2255",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:2222",
+     "quelle": "src/modules/kraftstoff/repository.js:2242",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2235"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2255"
      },
      "endzustand": "la créance est rouverte une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut offen"
     }
@@ -36316,7 +36316,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:901 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -36462,7 +36462,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:901 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -36546,7 +36546,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:901 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -36626,7 +36626,7 @@
     "anker": [
      "statistiker-leistungszeitraum-reset"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:901 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumZuruecksetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum-reset"
@@ -38211,7 +38211,7 @@
     "anker": [
      "fg-fahrt-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:527 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:545 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
@@ -38363,7 +38363,7 @@
     "anker": [
      "fg-fahrt-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:527 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:545 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
@@ -38443,7 +38443,7 @@
     "anker": [
      "fg-fahrt-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:527 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:545 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
@@ -38550,7 +38550,7 @@
     "anker": [
      "fg-fahrt-wiederherstellen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:527 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:545 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.wiederherstellen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › Papierkorb › ↩ Wiederherstellen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
@@ -40274,7 +40274,7 @@
     "anker": [
      "fg-einsteigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:375 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
+    "quelle": "ancre relevée dans le code : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:393 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fahrgemeinschaftRepository.einsteigen : ansicht « fahrgemeinschaft », chemin « Fahrgemeinschaft › Fahrten › + Mitfahrer › Einsteigen »"
    },
    "funktion": [
     "BE|fahrgemeinschaft|fg-einsteigen"
@@ -41775,7 +41775,7 @@
     "anker": [
      "statistiker-leistungszeitraum"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:846 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
+    "quelle": "ancre relevée dans le code : src/modules/statistik/components/StatistikBereich.jsx:850 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche statistikRepository.rechnungZeitraumSetzen : ansicht « rentab », chemin « Statistik › Rentabilität je Baustelle »"
    },
    "funktion": [
     "BE|statistiker|statistiker-leistungszeitraum"
@@ -42153,9 +42153,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2857)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2877)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2857",
+   "torOrt": "src/modules/kraftstoff/repository.js:2877",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
@@ -42984,9 +42984,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2846)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2866)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2846",
+   "torOrt": "src/modules/kraftstoff/repository.js:2866",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",

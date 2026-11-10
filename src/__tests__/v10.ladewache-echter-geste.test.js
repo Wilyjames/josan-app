@@ -585,7 +585,21 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // `offen`), retiré à la fermeture ; `weg` LIT `e.target` (`closest(".rk-leiste")`) et ne fait que
       // fermer la barre : aucun preventDefault, aucun stopPropagation — relu ci-dessous.
       "modules/chat/useReaktionen.js": ["pointerdown"],
+      // 10.11.2026 · KOMM-12 hotfix (2) d634317c92 : le menu d une bulle de Team (BlasenMenue) se ferme d un toucher
+      // dehors. Posé SEULEMENT pendant que le menu est monté (ouvert), retiré au démontage ; `dehors` LIT `e.target`
+      // (`contains`, `closest(".chev, .react-btn")`) et ne fait que fermer : aucun preventDefault, aucun stopPropagation.
+      "modules/dispoteam/komm/BlasenMenue.jsx": ["pointerdown"],
+      // 10.11.2026 · KOMM-12 hotfix (7) 4b21ef05ea : la grille d émojis de la saisie MA (WaEmoji). Posé SEULEMENT
+      // grille ouverte (effet gardé par `auf`), retiré à la fermeture ; `dehors` LIT `e.target` et ne fait que fermer.
+      "modules/chat/components/WaEmoji.jsx": ["pointerdown"],
     });
+    for (const rel of [["modules", "dispoteam", "komm", "BlasenMenue.jsx"], ["modules", "chat", "components", "WaEmoji.jsx"]]) {
+      const t = readFileSync(join(SRC, ...rel), "utf8");
+      const dehors = t.slice(t.indexOf("const dehors = "), t.indexOf("document.addEventListener(\"pointerdown\", dehors"));   // l écouteur de pointeur seul (la touche Échap a le sien)
+      expect(dehors.length, rel.join("/")).toBeGreaterThan(20);
+      expect(dehors, rel.join("/")).not.toMatch(/preventDefault|stopPropagation|stopImmediatePropagation/);
+      expect(t, rel.join("/")).toMatch(/removeEventListener\("pointerdown", dehors, true\)/);
+    }
     const rk = readFileSync(join(SRC, "modules", "chat", "useReaktionen.js"), "utf8");
     const weg = rk.slice(rk.indexOf("const weg = "), rk.indexOf("document.addEventListener(\"pointerdown\", weg"));
     expect(weg).toContain('closest(".rk-leiste")');
