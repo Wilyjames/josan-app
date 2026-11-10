@@ -24,6 +24,9 @@
 //    téléversée par le premier tap reste orpheline). addQuali n'a aucun verrou
 //    (ProfilMaquette.jsx l. 194-204), comme le reste de la maison en a
 //    (doppelklick.frei, App.jsx l. 8142).
+//  P006-F6 · une ligne Nachweis sans échéance dit « ohne Ablauf » DEUX fois
+//    (sous-titre l. 447 et pastille l. 443/449). Correction : l. 447,
+//    `<small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("kein Ablaufdatum hinterlegt")}</small>`.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
@@ -149,5 +152,11 @@ describe("PARCOURS 006 · Profil du Mitarbeiter — Nachweise et pièce réclam�
     const k = knopf(tree, /^Speichern$/).find((b) => b.props["data-anker"] === "mitarbeiter-nachweise");
     await Promise.all([k.props.onClick(), k.props.onClick()]);
     expect(p.setQualis, "le second tap ne doit rien écrire tant que le premier vole").toHaveBeenCalledTimes(1);
+  });
+
+  it("F6 · un Nachweis sans échéance ne dit « ohne Ablauf » qu'une fois", () => {
+    const karte = nachweisKarte(Profil(props({ qualis: [{ id: "q-1", maId: "m-1", name: "Tauglichkeit G41", ablauf: "" }] })));
+    const zeile = alle(karte, (e) => e.props && e.props.className === "mx-mat")[0];
+    expect(tief(zeile).split("ohne Ablauf").length - 1).toBe(1);
   });
 });
