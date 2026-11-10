@@ -148,7 +148,7 @@ export function stabileId(merker, inhalt, neu) {
 }
 
 /** Der Inhalt, wie er zum Server geht : nie Absender-Felder (der Server nimmt auth.uid()). */
-export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio = null, titel = "", verweis = null } = {}) {
+export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio = null, titel = "", verweis = null, dringend = false } = {}) {
   let t = clean(text).slice(0, 4000);
   if (!GRUPPE_ARTEN.includes(art)) throw new Error("In der Gruppe nicht möglich");
   if (art === "nachricht" && !t) throw new Error("Nachricht eingeben");
@@ -161,7 +161,7 @@ export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio
   if (v) aus.verweis = v;
   if (art !== "nachricht") aus.art = art;
   if (zitat && clean(zitat.id)) aus.zitat = { id: clean(zitat.id), name: clean(zitat.name).includes("@") ? "" : clean(zitat.name).slice(0, 80), text: clean(zitat.text).slice(0, 120) };
-  if (art === "audio" && audio) aus.audio = audio;
+  if (art === "audio" && audio) aus.audio = audio; if (dringend === true) aus.dringend = true;   // 11.11 (Audit K1) : « Dringend » im Ganzen Team ging verloren — der Server nimmt es seit 20261108260500 (nur true)
   return aus;
 }
 
@@ -241,13 +241,13 @@ const server = {
 };
 const weg = () => (DEMO ? demo : server);
 /** Démo seulement (kommServer.gruppeErledigt dans le monde komm) : le serveur réel passe par dispo_gruppe_erledigt_setzen. */
-export const gruppeDemoErledigt = (id) => (DEMO ? demo.erledigt(id) : Promise.resolve(null));
+export const gruppeDemoErledigt = (id) => (DEMO ? demo.erledigt(id) : Promise.resolve(null));   let leseFehler = false; /** 11.11 (Audit D3) : die LETZTE Lesung ist an einem Fehler gescheitert (Netz, Server) — nicht « kein Mitglied » (null ohne Fehler). */ export const gruppeLeseFehler = () => leseFehler;
 
 export const dispoGruppeRepository = {
   /** { nachrichten, mitglieder, stumm } — oder null (kein Mitglied, oder die Migration fehlt noch). */
   async lesen(ich, dispoProfiles = {}) {
-    try { const r = await weg().lesen(ich, dispoProfiles); return r ? gruppeNormalisieren(r, dispoProfiles) : null; }
-    catch (e) { console.warn("[dispoteam] Gruppe lesen", e); return null; }
+    try { const r = await weg().lesen(ich, dispoProfiles); leseFehler = false; return r ? gruppeNormalisieren(r, dispoProfiles) : null; }
+    catch (e) { console.warn("[dispoteam] Gruppe lesen", e); leseFehler = true; return null; }
   },
   /** KOMM-12 · nom, description et photo du groupe Dispo. Rend le profil normalisé. */
   async profilSetzen(ich, aenderung) {
