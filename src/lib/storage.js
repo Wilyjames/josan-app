@@ -1692,7 +1692,7 @@ async function mitWiederholung(key,fn,versuche=KOLLISION_VERSUCHE){   // R3.4 : 
   for(let i=0;i<versuche;i++){
     try{return await fn();}
     catch(e){
-      if(istKollision(e))kollisionMerken(key);if(!istKollision(e)||i===versuche-1)throw e;   // 29.10 Kollisions-Spur (lib/kollisionSpur.js) : le NOM de la clé seul, Schalter AUS = rien
+      if(istKollision(e))kollisionMerken(key);if(!istKollision(e)||e.feldSensibel===true||i===versuche-1)throw e;   /* LOT D : ein abgelehntes SENSIBLES Feld (lib/feldMerge.js) wird nicht still wiederholt */   // 29.10 Kollisions-Spur (lib/kollisionSpur.js) : le NOM de la clé seul, Schalter AUS = rien
       versionen.delete(key);
       // Petit décalage croissant : deux clients qui se percutent ne repartent
       // pas au même instant pour se percuter encore.
