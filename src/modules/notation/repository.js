@@ -736,7 +736,7 @@ const kv = {
     const antwort = {
       text: clean(text), sprache: clean(sprache) || null,
       beantwortetAm: eingegangenAm || jetzt(),
-      erfasstAm: jetzt(), erfasstVon: wer || mitarbeiterId,
+      erfasstAm: jetzt(), erfasstVon: wer || mitarbeiterId, ...(schon && clean(schon.text) ? { fruehere: [...(schon.fruehere || []), { text: schon.text, sprache: schon.sprache || null, beantwortetAm: schon.beantwortetAm || null, erfasstAm: schon.erfasstAm || null, erfasstVon: schon.erfasstVon || null }] } : {}),   // mod-notation 1111 ⑦ : la réponse remplacée reste au dossier — la dernière fait foi (S65), aucune déposition ne se perd
     };
     const neu = { ...s, updatedAt: jetzt(),
       antworten: { ...(s.antworten || {}), [mitarbeiterId]: antwort } };
