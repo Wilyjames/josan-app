@@ -706,7 +706,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
                 <label className="mx-fld">{tt("von")}<ZeitFeld className="mx-q-zeit" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
                 <label className="mx-fld">{tt("bis")}<ZeitFeld className="mx-q-zeit" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
-                <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; const lesbar = istHM(von) && istHM(bis); /* P002-8 : refusée, la saisie reste ouverte */ Promise.resolve(saveIst(e, dd, von, bis)).then((ok) => { if (ok === false) setIstAuf(true); }).catch((err) => console.warn("[ma] Ist-Zeit", err)); if (lesbar) setIstAuf(false); }}>{tt("speichern")}</button>
+                <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).then((ok) => { if (ok === false) setIstAuf(true); }).catch((err) => console.warn("[ma] Ist-Zeit", err)); /* P002-8 : refusée (heure illisible, ou la porte rend false), la saisie reste ouverte */ if (istHM(von) && istHM(bis)) setIstAuf(false); }}>{tt("speichern")}</button>
               </div>
             )}
             {darfLn && geplant ? (
