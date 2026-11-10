@@ -482,16 +482,19 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 10.11 23:50Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 10.11 23:58Z
 
 **a. Prod** : coord/train-ecrans-5 = `de4da92466`. Train 27+28 déployé le 10.11 à 22:27Z, staging + prod, `index-C05JbMFv.js` sur les 3 URL (josan-cockpit.de, www, staging workers.dev), 133 fichiers. Rien d'autre déployé depuis le 26c.
 
 **b. Train en cours**
-- **Train 29**, branche candidate `claude/coord-trains-27-28-pamhni` @`ee22ef58b5` (base : prod de4da92466). NON poussé sur coord/train-ecrans-5, NON déployé.
-- Contenu : a/statistik-1011 e6f1488b1d · a/sans-collision-1-1011 4cac82cf0a · a/paie-1011 62e78ecc7b · a/lot-i-sperre-strikt-1111 2bae150903 (contient a/restes-2-1011 : Team hors ligne ; restreint « sans fonction = Helfer » à l'exemption Bahnarzt/Psycho).
-- Codes nus : gate-sweep 0 · recalage fait · kontrollen 0 (2 passages) · liens/plan/tabellen/ancres 0 · profil-tage 0 · joubar 0 · leseplan 0 · leser-anker 0/0/0 · poser 0 · porte --controle 0 · porte refus-motif 0 · banc du train 0 (17 fichiers ; un rouge corrigé : `w4-reihenfolge-31-32`, greffe 112000 déclarée) · build 0 (133 fichiers, index-B9utnIiY.js).
-- **Manque avant le deploy** : le banc ENTIER (6 tranches ; tranches 1-3 lancées le 10.11 à 22:55Z sur la machine du coordinateur, 4-6 ensuite ; rejouer seuls les rouges de charge), puis `git push origin HEAD:coord/train-ecrans-5`, `npm run deploy:beide`, curl des 3 URL. Si A reprend avant : rejouer le banc depuis cette tête, rien d'autre n'est à refaire.
-- Invariants vérifiés sur cette tête : App.jsx 22520, styles.js 21440, roles.js 1901 ; `db-manifest vergleich` 0 écart.
+- **Train 29**, branche candidate `claude/coord-trains-27-28-pamhni` @`78a8e01ea3` (base : prod de4da92466). NON poussé sur coord/train-ecrans-5, NON déployé.
+- Contenu : a/statistik-1011 e6f1488b1d · a/sans-collision-1-1011 4cac82cf0a · a/paie-1011 62e78ecc7b · a/lot-i-sperre-strikt-1111 2bae150903 + 5 commits de banc du coordinateur (7aedd11d5c, 3bd1989c8f : bancs hotfix 06.11 datés ; 40056ecd37 : src/lib/echtzeitKarte.js refabriquée ; 78a8e01ea3 : buecher Ⓒ).
+- Chaîne, deux portes, banc du train : 0 sur ee22ef58b5 (détail dans l'historique de ce fichier). **echtzeitKarte.js a changé depuis : REFAIRE `npm run build` avant le deploy.**
+- **Banc ENTIER (6 tranches, sorties dans scratchpad/t29 de la machine du coordinateur, perdues si la session meurt)** : tranche 1 = 0 · tranche 2 = 1 rouge (hotfix-0611-rpc-woche ④, banc daté, CORRIGÉ) · tranche 3 = 5 rouges (hotfix-0611-rpc-relecture ×2, banc daté, CORRIGÉ ; `src/__tests__/sante-prod/s1-waechter-uhr-ticken-t23-pglite.test.js` (b)(d)(d') ×3 : hypothèse = jour de Berlin ≠ jour UTC entre 23:00Z et 00:00Z, **À REJOUER après 00:00Z**, non confirmé) · tranche 4 = 1 rouge (w2-datenschicht « carte générée », CORRIGÉ) · tranches 5 et 6 : EN COURS à 23:58Z.
+- **Décision prise dans ce train (dite à Wilfrid 23:57Z, il peut la renverser)** : statistik W6+W7 (e70acd10ed) fait porter au Wirtschaftsbuch le Kosten de l'écran « Kosten & Erlöse ». Monde VT2609 : Kosten 130 830,00 → 175 885,22 €, Gewinn 58 470,00 → 13 414,78 €. Banc buecher Ⓒ aligné. La décomposition des 45 055,22 € n'est PAS vérifiée (à faire relire par la revue statistik).
+- **Reste avant le deploy** : tranches 5-6 vertes (rejouer seuls les rouges) · waechter rejoué vert · `npm run build` · manifeste prod : retirer 20261110112000/120000/121000 d'`ausstehend` (déjà posées en prod), `db-manifest vergleich` 0 · `git push origin HEAD:coord/train-ecrans-5` · `npm run deploy:beide` · curl des 3 URL · section dans ce fichier. Si A reprend avant : rejouer le banc entier depuis la tête de la candidate.
+- **Train 30 (prévu, rien de fondu)** : wagon `a/wagon-4-1-1111` @09c06ff8be (components, rechte, stammdaten, papierkorb ; mesuré : 0 conflit contre le train 29, 81 fichiers, ni invariant ni migration ; contient l'annulation 1411cd0469 de « rev 15 » ZahlFeld — NE JAMAIS fondre 85c7fd7a5a seul) + wagon `a/wagon-2-1-1111` @8aa466e7f0 (rev abschluss, abwesenheit, anforderungen, anschlaege, assistent, audit ; 0 migration ; pas encore mesuré par le coordinateur). Wagon 1.1 (`a/wagon-1-1-1111`, lots A+E+K+F) en préparation dans la fenêtre du lot F.
+- Invariants : App.jsx 22520, styles.js 21440, roles.js 1901.
 
 **c. Migrations et fonctions**
 - **En prod ET staging** (phrases de Wilfrid, confirmées « Oui ») : 20261110110100, 110200, 110300, 110400, 110500, 110700, 110900, 111000, 111100 (manifeste de prod à jour pour ces neuf) ; **et depuis le 10.11 à 22:57Z : 20261110112000, 20261110120000, 20261110121000** (staging puis prod, code 0, registre relu). Pour ces trois : le manifeste de prod reste à réécrire dans le train 29 (`node scripts/db-manifest.mjs produktion --schreiben`, puis les retirer d'`ausstehend`, `vergleich` 0) — à faire quand le banc entier a fini de lire l'arbre. L'interrupteur de 120000 (`read_from`, eigen-zeile) est AUS : ne le basculer qu'après le déploiement du train 29, selon docs/schalter/eigen-zeile.md, staging d'abord.
@@ -506,14 +509,14 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 |---|---|---|---|---|---|
 | a/lot-a-miete-zeilen-1111 | 947f3ba2b9 | 3 | 20261111101000  | 10.11 22:42 |  |
 | a/lot-b-tank-antraege-1111 | c8c1a29204 | 5 | 20261110120000 20261111102000  | 10.11 22:45 |  |
-| a/lot-c-sid-1111 | d2a4ee2d95 | 29 |  | 11.11 00:49 | 43+/43− |
+| a/lot-c-sid-1111 | 610fed736c | 69 | 20261111104000 20261111104100  | 11.11 00:56 | 56+/56− |
 | a/lot-d-feld-merge-1111 | 5764ed447b | 4 | 20261111104000 20261111104100  | 10.11 22:50 |  |
 | a/lot-e-praesenz-1111 | 6104db17cd | 3 |  | 10.11 22:40 |  |
 | a/lot-f-lesen-schnell-1111 | b8b6222a83 | 7 | 20261111106000 20261111106100 20261111106200 20261111106300  | 11.11 00:09 |  |
 | a/lot-g-offline-nummern-1111 | e490b0b54b | 3 | 20261111107000  | 10.11 22:41 |  |
-| a/lot-h-banc-rapide-1111 | 52121762f7 | 4 |  | 11.11 00:36 |  |
+| a/lot-h-banc-rapide-1111 | f6177f269c | 8 |  | 11.11 00:55 |  |
 | a/lot-i-sperre-strikt-1111 | 2bae150903 | 4 | 20261110112000  | 10.11 23:28 |  |
-| a/lot-j-geld-sicht-1111 | f4c6c2c5c6 | 7 | 20261111109000 20261111109100  | 11.11 00:20 |  |
+| a/lot-j-geld-sicht-1111 | 9f751555d3 | 8 | 20261111109000 20261111109100  | 11.11 00:55 |  |
 | a/lot-k-paie-reste-1111 | 580ebf5e06 | 13 | 20261110121000  | 10.11 23:43 |  |
 | a/lot-l-sicherheit-1111 | 89f85d04cb | 19 | 20261111111000 20261111111100 20261111111200 20261111111300 20261111111400 20261111111500 20261111111600 20261111111700 20261111111800 20261111111900 20261111111910 20261111111920  | 11.11 00:44 |  |
 | a/lot-m-ma-schnell-1111 | 90bd45f622 | 4 |  | 10.11 23:39 |  |
@@ -541,8 +544,14 @@ But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaill
 - Les 100 parcours sont créés (22:50Z). **7 chefs de groupe** (agents du coordinateur, depuis 22:55Z) suivent toutes les fenêtres toutes les ~20 min : ils transmettent la consigne « pousse ton WIP régulièrement », relancent les fenêtres arrêtées, préviennent la revue quand l'audit finit, et envoient chaque faute d'un parcours à la revue du domaine concerné. Ils vivent dans la session du coordinateur : au signal « rends la main à A », ils s'arrêtent avec elle ; leurs relevés sont recopiés ici à ce moment-là.
 - À la fonte du lot F (b8b6222a83) : il a corrigé de son côté les deux mêmes bancs que le train (`src/__tests__/w4/_ext13-welten.js`, `w4-reihenfolge-31-32-pglite.test.js` NACH_32). Conflit attendu : prendre le côté du TRAIN (il porte en plus 20261110112000) et vérifier que les deux bancs restent verts.
 - Le lot C dit vouloir fusionner K, G, E, D dans sa branche (signalé par le chef de groupe 1) : à la fonte, mesurer `git merge-tree` et fondre C APRÈS ces lots, jamais avant.
+- **OÙ CHAQUE FENÊTRE S'EST ARRÊTÉE (mis à jour à chaque statut)** : dossier `CHEFS-1111/` de cette branche = copie des relevés des 7 sous-coordinateurs (`groupe-1.md` lots A–M + vidéo · `groupe-2.md` audits/revues 01–17 · `groupe-3.md` 18–34 · `groupe-4.md` 35–50 · `groupe-5.md` parcours 001–035 · `groupe-6.md` 036–070 · `groupe-7.md` 071–100), de `relance.md` (fenêtres jamais démarrées) et de `BRIEF.md` (règles des sous-coordinateurs, avenants 1–11). Chaque relevé donne par fenêtre : id de session, branche, tête, état, prochaine étape, et le tableau des fautes avec leur propriétaire. Pour reprendre : lire ces 9 fichiers, puis relancer un agent par groupe avec BRIEF.md.
+- **Fenêtres jamais démarrées** : cause = `Sandbox allocation failed — rate_limited`, quota PARTAGÉ par le compte (~19 machines / 4 min, puis 4–5 min de blocage). Un `send_message` relance l'allocation. UN SEUL émetteur (rafales de 12, 15 s d'écart, pause 5 min) ; ne créer aucune fenêtre tant qu'il reste des PENDING. À 23:31Z : 73 PENDING (47 parcours, 20 revues, wagons 1.1/3.1, 2 correctifs).
+- **src/legacy/App.jsx** : lot C seul auteur ; depuis 23:24Z il a mission de corriger TOUTES les fautes App.jsx relayées (il en annonce 21 corrigées sur a/lot-c-sid-1111, non vérifié).
+- **src/lib/planMerge.js:418-442 BLOQUANT** (blockFusion perd soll/spur/zeile ; trouvé par les parcours 031, 061, 091) : confié par erreur à trois fenêtres (Revue 50 lib, Audit 50 lib, Revue 15). UN SEUL auteur à retenir (arbitrage dans CHEFS-1111/groupe-5.md) ; vérifier avant toute fonte qu'une seule branche touche ce fichier.
+- Autres BLOQUANTS ouverts : P010-1 (PWA hors ligne déconnecte le Mitarbeiter vers 10 s, src/lib/startWache.js) ; 046-1 (src/supabase.js + src/lib/kvEigen.js : dépôt de pièce refusé 42501 toute la session).
+- Les sous-coordinateurs remplissent leur contexte en 15 à 60 min : chacun rend un « rapport de relève » et le coordinateur en relance un neuf sur le même relevé (déjà fait pour les groupes 2, 5 ×2, 6, 7).
 
-Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 29/50 · parcours `a/parcours-*-1111` : 43/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 30/50 · parcours `a/parcours-*-1111` : 50/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
 
 **e. Numéros**
 - Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).
@@ -554,6 +563,8 @@ Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 29/50 · parco
 - Dettes nouvelles : fonctions edge en prod (ci-dessus) et kartenlink ; LIENS-LAUF-4.json 56,6 Mo (GitHub avertit à chaque push) ; le banc entier dure > 2 h sur 4 cœurs (lot H) ; `rz-fonction-deployer.mjs` a un chemin Windows en dur ; `_ext13-welten.js` corrigé (rouge préexistant sur 26c).
 - Référence complète : PASSATION-COORDINATEUR-1111.md (même branche).
 - **Délégation de Wilfrid (10.11 ~23:20Z) : « Quand il faut trancher, tranche selon ton Vorschlag ».** Les décisions ouvertes des lots, audits, revues et parcours sont tranchées selon la recommandation la plus prudente de la fenêtre, notées « TRANCHÉ » dans les commits et rapports. Restent chez Wilfrid : retirer un droit ou cacher une donnée à un profil, supprimer des données, changer un montant ou une règle de paie, basculer un interrupteur en prod, poser une migration en prod.
+- **POUR WILFRID, relevé au 10.11 23:58Z (rien n'est basculé ni posé)** : (1) Wirtschaftsbuch = Kosten de l'écran (train 29, renversable) ; (2) seuil de vraisemblance des heures Ist, 14 h proposées (P092-2) ; (3) fuite P009-03 = P010-2 : notes ★ (taux ?) des collègues dans la part serveur du Mitarbeiter — migration + interrupteur (lot L) ; (4) interrupteur e16_01 (Mitarbeiter lit tout state:dokumente) ; (5) statut LN « digital » (P002-4) ; (6) le Teamleiter décide-t-il Gespräche / « sonstige » (S30 contre ordre du 24.10) ; (7) Urlaub/Krank accordé posé par la Zeiterfassung sans urlaubkonto (P015-F4) ; (8) règle de paie « 15:75 » (P031-F2, livrée AUS) ; (9) migrations material (P004) ; (10) schreiben.verwaltung pour le Teamleiter (P019) ; (11) abschluss : le dépôt refuse-t-il le mois courant (revient sur Q15) ; (12) « Ganze Woche abgelehnt/bestätigt » change des Schichten déjà travaillées ; (13) datencenter R3 : voiler « Pflicht offen » = cacher à un profil ; (14) fahrgemeinschaft F5 : nettoyer des adresses enregistrées ; (15) anforderungen D2 : fermeture automatique, derrière AUS ; (16) einsatzsteuerung F12 : lecture seule en prod (la session du coordinateur ne peut pas lire la prod) ; (17) chat D3 : fonction serveur 20261111208000-208300 ; (18) P082-1 : retirer à Material/Kraftstoff/Fuhrpark l'écriture de state:ist/wa/conf/conf2/durchfuehrung/anwesen (ln_manager perdrait state:wa) ; (19) P082 : lecture de state:ln/state:wa par tous les profils Dispo ; (20) P082-3 : Anträge d'autrui dans la recherche, derrière AUS ; (21) audit 44 todo D1 : borner « Meine Aufgaben » par Abteilung cacherait à un profil. « Link kopieren » : décision du 05.11, ne pas rouvrir.
+- Dette de banc : bancs DATÉS (dépendent du jour réel) — hotfix-0611 ×2 corrigés le 10.11 ; s1-waechter-uhr-ticken-t23 à confirmer ; scripts/r33/boot-bank/welt.mjs:99-106 compte la semaine en 7×86 400 000 ms (lundis faux après le 25.10 sous TZ Berlin, lot H).
 <!-- STATUT-FIN -->
 
 ## TRAIN 27+28 DÉPLOYÉ — 10.11.2026, 23:27 (coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd)

@@ -1,0 +1,51 @@
+# RELANCEUR UNIQUE — relevé (en tête, le plus récent)
+
+## 23:57Z
+Compte : démarrées 11 / encore PENDING 58 / refusées à la dernière rafale 6
+- Démarrées depuis 23:38 : Correctifs G3, Wagon 3.1, Revues 09, 12, 16, 18, 19, 20, 21, 26, 27.
+- Refusées (à renvoyer) : Revues 22, 25, 28, 29, 30, 36. Pas encore tentées dans ce passage : 37, 38, 39, 44, 45, puis Parcours.
+- Débit : par bouffées de 3-4 acceptées (une toutes les ~22 s) puis 2-3 min de refus. Envoi continu toutes les ~22 s.
+
+---
+
+
+## 23:52Z
+Compte : démarrées 5 / encore PENDING 64 / refusées à la dernière rafale 3
+- Démarrées : Correctifs G3 (~23:38), Revue 09 (23:47:56), Revue 16 (23:49:07), Wagon 3.1 (23:49:59), Revue 19 (23:51:07).
+- Refusées au dernier passage (à renvoyer) : Revues 12, 18, 20.
+- ARCHIVÉES par quelqu un d autre (send_message refusé, non relançables) : Wagon 1.1, Wagon 2.1, Wagon 2.2, Correctifs welt-woche, Correctif planMerge.
+- Débit mesuré : environ UNE allocation acceptée par minute (succès à 47:56, 49:07, 49:59, 51:07 ; tout envoi entre deux est rate_limited). Méthode : un envoi toutes les 30-60 s en continu, vérification par list_events.
+- Suite de la file : Revues 12,18,20,21,22,25,26,27,28,29,30,36,37,38,39,44,45 puis Parcours.
+
+---
+
+
+## 23:41Z
+Compte : démarrées 0 / encore PENDING 73 (72 relançables + welt-woche ARCHIVÉE) / refusées à la dernière rafale 11 sur 11
+- Rafale 1 (23:31:59–23:35:44Z, 15 s d écart) : Wagon 1.1, 3.1, 2.1, 2.2, Correctifs G3, Revues 09,12,16,18,19,20,21 -> TOUTES rate_limited.
+- Correctifs welt-woche (session_01UVC4StS3SgTXkj22VDPi4y) : ARCHIVED, send_message refusé (session_inactive). Non relançable sans désarchivage.
+- Sonde Wagon 1.1 à 23:39:39Z, après 4 min de silence total : encore rate_limited. Aucun autre émetteur vu (Parcours 041 : dernière tentative 23:30:31).
+- Donc refus continus 23:30–23:39Z : le modèle « 19 par 4 min » ne tient pas ; plutôt un plafond de machines simultanées (les 19 démarrages de 23:21 suivaient 17 archivages). Méthode adaptée : une sonde toutes les 3 min, rafale seulement si la sonde passe.
+
+---
+
+# Relance des fenêtres non démarrées — relevé
+
+## Chiffres
+- 23:11Z : 213 fenêtres Lot/Audit/Revue/Parcours ; 103 PENDING (69 Parcours + 34 Revue), 0 Audit, 0 Lot.
+- Essai archive+recréation (23:12Z) : Parcours 096-099. 096 démarré (RUNNING), 097/098/099 encore PENDING. Arrêté sur consigne.
+- Archives pour libérer de la place (23:15Z) : 16 audits finis et poussés (01,02,07,08,09,10,11,18,20,22,23,31,36,37,39,42) + Lot I. Non archivés faute de preuve de push dans le résumé : audits 04,13,17,24,26,32,33,38.
+- Cause : « Sandbox allocation failed », provision_error_category rate_limited (vu dans list_events). send_message relance l'allocation.
+- Relance par send_message (23:21-23:26Z, 6 s d'écart) : 30 Parcours (100,095,094,093,090-083,081-077,075,074,070-063,060,059,058).
+  - démarrés (19) : 100,095,093,090,089,087,086,085,084,083,081,079,078,077,074,070,069,067,066
+  - de nouveau rate_limited (11) : 094,088,080,075,068,065,064,063,060,059,058
+  - 058 renvoyé à 23:27:59 et 23:30:25 (après 60 s puis 120 s d'attente) : toujours rate_limited -> arrêt.
+- Un AUTRE émetteur envoie en même temps (Parcours 021-041 en montant, Revues, Wagons ; updated_at toutes les 6 s jusqu'à 23:30:30) : deux flux = limite dépassée.
+
+## Recréées
+| titre | ancien id (archivé) | nouvel id | état 23:31Z |
+|---|---|---|---|
+| Parcours 099 | session_01UVC4Su7u4dXBFUjZ67Rg63 | session_01UVC4SsTL3iDovHekFdfscx | PENDING |
+| Parcours 098 | session_01UVC4StQUBbLJkmJkHAp8dr | session_01UVC4SqNNLSzv8TyNuvq7dV | PENDING |
+| Parcours 097 | session_01UVC4St6L26zJTX3eu5yeaD | session_01UVC4SqXM6AEQVooLbAwTLQ | PENDING |
+| Parcours 096 | session_01UVC4SrwzgtpacxJanm1J4Q | session_01UVC4SrpJq9XPU5YUAqefjC | RUNNING |

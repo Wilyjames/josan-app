@@ -1,0 +1,69 @@
+# GROUPE 1 — Lots A…M + Vidéo — passage 20 — 10.11.2026 23:57:13 UTC (cadence 3 min)
+
+ÉTAT VU 23:57:13 : Lot A  IDLE/COMPLETED (21:47) · Lot B  IDLE/COMPLETED (23:26) · Lot C  RUNNING/WORKING (23:55) · Lot D  IDLE/COMPLETED (23:26) · Lot E  IDLE/COMPLETED (21:41) · Lot F  IDLE/COMPLETED (23:43) · Lot G  IDLE/COMPLETED (23:26) · Lot H  IDLE/WORKING (23:55) · Lot J  IDLE/COMPLETED (23:55) · Lot K  IDLE/COMPLETED (23:24) · Lot L  RUNNING/WORKING (23:40) · Lot M  IDLE/COMPLETED (23:26) · Vidéo  IDLE/COMPLETED (23:26)
+
+Rouges ouverts : 0 banc · EN ATTENTE DE MACHINE (rate_limited, relanceur unique) : Lot F (porte le WAGON 1.1 ; sa machine s'est éteinte, refus 23:43), Lots B, D, G, M, Vidéo — consignes déjà dans leur conversation. · Travaillent : C (App.jsx, 21 corrections poussées à 23:44), H, J (série de bancs voisins en cours), L (implémenté, bancs verts) · Finies sans reste : A, E, K, F · Lot I : fondu.
+
+WAGON PRÊT : aucun encore. EN PRÉPARATION : Wagon 1.1 = branche a/wagon-1-1-1111, préparée depuis 23:41 DANS LA FENÊTRE DU LOT F (01UVC4SuA71YLzASqaLkJJQK, machine déjà en marche — avenant 11.3) : A @947f3ba2b9 + E @6104db17cd + K @580ebf5e06 + F @b8b6222a83 — migrations attendues : F 20261111106000/106100/106200/106300 ; A à lire au rapport ; E, K aucune. La fenêtre « Wagon 1.1 » (01UVC4SsQAo6PzbGuWCcgXCV), jamais démarrée en 33 min, est ARCHIVÉE 23:41Z (ne pas la recréer). Suivants : B, C, D, G chacun SEUL après corrections ; J, L, M ensemble quand finis sans rouge.
+
+| Titre | Session | Branche | Tête | État | Résumé | Prochaine étape donnée |
+|---|---|---|---|---|---|---|
+| Lot A Mietmaterial | 01UVC4Ssp3jvhH243uQQpspe | a/lot-a-miete-zeilen-1111 | 947f3ba2b9 | FINI | 341 fichiers / 3591 cas exit 0 | aucune |
+| Lot B Tank & Anträge | 01UVC4SrbiZBWJkGtMusergV | a/lot-b-tank-antraege-1111 | c8c1a29204 | RELANCÉE, machine refusée (rate_limited) | rapport rendu 21:46 | messages 23:05 + réveil 23:19 en attente ; prochain essai au passage suivant (+ avenant 8) |
+| Lot C sid (App.jsx) | 01UVC4Sr5mVCrQ5vEbVtLXtJ | a/lot-c-sid-1111 | 379f768585 (bouge) | TRAVAILLE | mission écrite par le coordinateur 23:2x : corrige toutes les fautes App.jsx relayées (F1…F6 comprises) | rien à dire |
+| Lot D fusion champ | 01UVC4SrDbXjfihiEWKm6hJm | a/lot-d-feld-merge-1111 | 5764ed447b | RELANCÉE, machine refusée (rate_limited) | rapport rendu 21:51 | messages 23:05 + réveil 23:19 en attente ; nouvel essai au passage suivant |
+| Lot E présence | 01UVC4SswB75Qw7rgsjsZc6L | a/lot-e-praesenz-1111 | 6104db17cd | FINI | rien d'ouvert dans son périmètre (branchement App.jsx → F4) | aucune |
+| Lot F lectures → WAGON 1.1 | 01UVC4SuA71YLzASqaLkJJQK | a/lot-f-lesen-schnell-1111 ; wagon : a/wagon-1-1-1111 | b8b6222a83 | EN ATTENTE DE MACHINE (refus 23:43) | R1, R2 corrigés ; mission wagon 1.1 (A, E, K, F) reçue 23:41 mais machine éteinte | le relanceur la réveille ; sinon je confie le wagon à la première fenêtre du groupe qui finit avec une machine vivante |
+| Lot G hors ligne | 01UVC4SrcDokLLkZebU7hSeZ | a/lot-g-offline-nummern-1111 | e490b0b54b | RELANCÉE, machine refusée (rate_limited) | rapport rendu 22:05 | messages 23:05 + réveil 23:19 en attente ; nouvel essai au passage suivant |
+| Lot H banc rapide | 01UVC4StFBaXN6EPVrfuhGCG | a/lot-h-banc-rapide-1111 | ? (« LOT H 1 » poussé) | TRAVAILLE | tranches 1–3 chronométrées, 4–6 en cours | 22:50 WIP/push ; 23:05 avenant 2 |
+| Lot I Sperre | 01UVC4SrTk4uvb2Bft1qu7nP | — | — | FINI (déjà fondu) | non contacté | — |
+| Lot J montants | 01UVC4SuBeHL1HVjiCSDfHzk | a/lot-j-geld-sicht-1111 | f4c6c2c5c6 (code b30517a162) | TRAVAILLE (bancs voisins, puis rapport final) | 5 décisions TRANCHÉES selon recommandation (23:20) ; 6 points POUR WILFRID derrière geld_sicht.* AUS | rien à dire |
+| Lot K paie restes | 01UVC4SsAjuzAVjShApXkThY | a/lot-k-paie-reste-1111 | 580ebf5e06 | FINI | restes = App.jsx (F1, F2) + décisions | aucune |
+| Lot L sécurité | 01UVC4SrrjBY8bJbe82maQbc | a/lot-l-sicherheit-1111 | 272b8060ae (bouge) | TRAVAILLE | sondes PGlite puis corrections des points 1,2,5–8 | 23:22 : avenant 8 |
+| Lot M MA rapide | 01UVC4Sqxd7YhcvFkNjmfvdg | a/lot-m-ma-schnell-1111 | 90bd45f622 | RELANCÉE, machine refusée (rate_limited) | rapport rendu 22:39 | messages 23:05 + réveil 23:19 en attente ; nouvel essai au passage suivant |
+| Vidéo MA | 01UVC4Su7hAByQ8ps3LLzpUU | claude/coord-trains-27-28-pamhni (rien commité) | — | FINI, NON SAUVÉ, machine refusée (rate_limited) | video-ma/ hors git, seulement dans son conteneur | consigne 22:52 + réveil 23:19 ; nouvel essai au passage suivant |
+| Wagon 1.1 (fenêtre) | 01UVC4SsQAo6PzbGuWCcgXCV | — | — | ARCHIVÉE 23:41Z (jamais démarrée) | remplacée par le lot F qui prépare a/wagon-1-1-1111 | — |
+
+## Fautes (suivies jusqu'à correction)
+
+| id | trouvée par | domaine | faute | envoyée à | état |
+|---|---|---|---|---|---|
+| R1 | F | banc w4 | w4/ext13-lesepfad-paritaet rouge sur la base (cause : _ext13-welten.js:85, copies sans pièce propre) | Lot F | CORRIGÉE 74d92fe328 |
+| R2 | F, J | banc w4 | w4/w4-reihenfolge-31-32-pglite rouge (cause : liste NACH_32 sans les 2 migrations du train 28) | Lot F | CORRIGÉE b8b6222a83 |
+| F1 | K | App.jsx | l.16438 sous-vue Lohn-Monat : 630 € au lieu de 750 € (ausgleichFuer non passé) | Lot C 23:05 | ENVOYÉE (lot C y travaille depuis la mission du coordinateur) |
+| F2 | K | App.jsx | porte DATEV Lohn-Grundlage sans avertissement Personalnummer | Lot C 23:14 | ENVOYÉE |
+| F3 | G | App.jsx | l.16980 double saisie de facture non détectée (rechnungSchonErfasst non branché) | Lot C 23:14 | ENVOYÉE |
+| F4 | E | App.jsx | fiches Baustelle/Schicht/Mitarbeiter sans « bearbeitet gerade » | Lot C 23:14 | ENVOYÉE |
+| F5 | D | App.jsx | refus/avis de fusion non affichés (josan:feld-merge) | Lot C 23:14 | ENVOYÉE |
+| F6 | C, D, G | src/lib/storage.js | eslint l.437 no-useless-assignment (sur la base) | Lot C | CORRIGÉE et poussée d'après son résumé 23:27 (hash à lire dans son rapport) |
+| F7 | J | Mietmaterial | geld_sicht.material EIN : location créée par Fuhrpark sans prix | Lot J | CORRIGÉE b30517a162 (tranché : qui porte schreiben.material lit et saisit la ligne entière) — à confirmer au rapport final |
+| F8 | M | Team MA | frappe lente dans « Alle Mitarbeiter » | Lot M 23:18 | ENVOYÉE |
+| F9 | Vidéo | Team MA | « Alle Funktionen » plante dans un fil de Baustelle | Lot M 23:18 | ENVOYÉE |
+| F10 | Vidéo | Team MA | « Alle Mitarbeiter » ouvre un écran vide | Lot M 23:18 | ENVOYÉE |
+| F11 | L | sécurité serveur | points 1,2,5,6,7,8 du rapport L (zeitbefunde, dispoprofiles, cloches, compte désactivé, Personalakte, mineurs) | Lot L 23:18 | ENVOYÉE |
+| F12 | D | fusion | fusion sans effet sur Projekte / Planungsfälle (gardienne) | Lot D 23:18 | ENVOYÉE |
+| F13 | G | numéros | compteurs dokumentationen.zaehler, Akte, Mängel restés locaux | Lot G 23:18 | ENVOYÉE |
+| F14 | Vidéo | divers | 28 autres défauts de Defauts-vus-dans-l-app.md | — (fichier pas encore poussé) | À ROUTER dès la branche vidéo poussée |
+
+## Pour le coordinateur
+
+### Prêts à relire (AUCUN n'est « prêt à fondre » tant que ses fautes ci-dessus sont ouvertes ; têtes susceptibles de bouger)
+- Sans reste connu : A a/lot-a-miete-zeilen-1111 @947f3ba2b9 · E a/lot-e-praesenz-1111 @6104db17cd (aucune migration) · K a/lot-k-paie-reste-1111 @580ebf5e06 (aucune migration, base a/paie-1011)
+- En correction : B @c8c1a29204 (migr. 20261111102000 ; contient le lot 1 a/sans-collision-1-1011) · C @379f768585 (aucune) · D @5764ed447b (104000, 104100) · F @16acf2db0b (106000–106300) · G @e490b0b54b (107000) · J @71946aeae5 (109000, 109100) · L @272b8060ae (111000–111300 + edge admin-accounts) · M @90bd45f622 (aucune)
+- Attention train : le lot C va fusionner K, G, E, D dans sa branche pour F1–F5.
+
+### Décisions pour le propriétaire (dédoublonnées)
+- G : clic pour champs sensibles hors ligne (offline_sensibel) contre l'ordre du 22.10 « rien n'attend un ok ».
+- K : D-e (1 320 € vs 840 € en cours de mois) ; D-f (102,60 € vs 102,63 €) ; CAS par entrée de state:lohnkonfig.
+- L : interrupteur ln_einreichen_streng EIN ? ; ln_anfragen_select (élargit une lecture) ; verify_jwt des edge et bucket sicherung-privat non vérifiables depuis le dépôt.
+- J : Teamleiter/QM/Fuhrpark → material.miete_geld ou perte des montants ? ; Vorschuss visible seulement Administrator/GF/Lohn ? ; cloche sans Potenzial € ? ; Wirtschaftsbuch au Teamleiter (et sa Rentabilität) ? ; bascules geld_sicht.*
+- M : bilan serveur chat côté tables (migration) ; liste fenêtrée ; garde 30 s Lohnabrechnungen/Nachweise.
+- B : Dispo state:fuelreq en lignes-gardiennes ; état de schreib_zeile.antraege en prod.
+- C : sid sur listes Stammdaten sans id ; clés positionnelles (ist, anwesen, psaq…) = un lot par domaine.
+- D : ap/tp = contact et lieu ? ; rejeu coupé pour refus sensible à valider.
+- E : fiche Kunde ouverte = « en édition » ? · F : mesurer 106200/106300 en staging.
+- Vidéo : noms réels visibles (« InfraGo » ch.2, « Bf Bruchsal » ch.1) ; voix à juger.
+
+### Hors domaine restant au coordinateur
+- J : journal entscheidung_vorgeschlagen inscrit le Potenzial dans le Verlauf (hors mission J, sans propriétaire).
+- Vidéo : travail seulement dans le conteneur tant que la fenêtre n'a pas poussé.
