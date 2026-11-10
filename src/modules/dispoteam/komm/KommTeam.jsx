@@ -524,15 +524,15 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // KOMM-12 ⑦c (112500, Wilfrid : « T. Yaffo, Y. Foko… » — « Corrige ») : le nom saisi par chaque compte Dispo (team_anzeigename),
   // relu quand un message ou un membre arrive ; il remplace le nom tiré de l'adresse dans Ganzes Team et dans les lignes de personnes.
   const gruppe0 = useDispoGruppe();
-  const [dgNamen, setDgNamen] = useState(null), [namenNeu, setNamenNeu] = useState(0);
+  const [dgNamenRoh, setDgNamen] = useState(null), [namenNeu, setNamenNeu] = useState(0);
   const dgStand = gruppe0.bereit ? (gruppe0.nachrichten || []).length + ":" + (gruppe0.mitglieder || []).length : "";
   useEffect(() => { if (!dgStand || nurLesen) return undefined; let weg = false; teamNamen.lesen("dispo_gruppe").then((r) => { if (!weg && r) setDgNamen(r); }); return () => { weg = true; }; }, [dgStand, namenNeu, nurLesen]);
   // HOTFIX 10.11 (Wilfrid : « sur le chat on doit voir les prénoms ») : le nom saisi dans le profil de l'app (state:dispoprofiles)
   // complète celui du serveur quand il est plus plein (« Anna Nkem » plutôt que « A Nkem » tiré de l'adresse).
   const profilNameVon = useCallback((em) => { const p = (dispoProfiles || {})[String(em || "").toLowerCase()]; return nameSauber(p && p.name) || ""; }, [dispoProfiles]);
-  const dgVolle = useMemo(() => volleMitProfilen(dgNamen, gruppe0, profilNameVon), [dgNamen, gruppe0, profilNameVon]);
-  const gruppe = useMemo(() => gruppeMitNamen(gruppe0, dgVolle), [gruppe0, dgVolle]);
-  const jeAdresse = useMemo(() => nameJeAdresse(gruppe0.mitglieder, dgVolle), [gruppe0.mitglieder, dgVolle]);
+  const dgNamen = useMemo(() => volleMitProfilen(dgNamenRoh, gruppe0, profilNameVon), [dgNamenRoh, gruppe0, profilNameVon]);
+  const gruppe = useMemo(() => gruppeMitNamen(gruppe0, dgNamen), [gruppe0, dgNamen]);
+  const jeAdresse = useMemo(() => nameJeAdresse(gruppe0.mitglieder, dgNamen), [gruppe0.mitglieder, dgNamen]);
   const team0 = useMemo(() => teamListe({ dispoProfiles, praesenz, ich: ich.email, ungelesen }), [dispoProfiles, praesenz, ich.email, ungelesen]);
   const team = useMemo(() => { if (!jeAdresse.size) return team0; const mit = (l) => (Array.isArray(l) ? l.map((k) => (k && k.email && jeAdresse.get(String(k.email).toLowerCase()) ? { ...k, name: besserName(jeAdresse.get(String(k.email).toLowerCase()), k.name) } : k)) : l);
     return { ...team0, online: mit(team0.online), offline: mit(team0.offline) }; }, [team0, jeAdresse]);
