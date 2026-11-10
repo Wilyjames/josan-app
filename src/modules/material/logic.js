@@ -2829,7 +2829,7 @@ export function meinMaterial(inventar, bewegungen, maName) {
       if (menge <= 0) continue;
     }
     out.push({ artikelId, name: a ? a.name : artikelId, code: a ? matArtikelCode(a) : "",
-      kategorie: a ? a.kategorie : "sonstiges", baustelle, menge,
+      kategorie: a ? a.kategorie : "sonstiges", baustelle, menge, einheit: a ? a.einheit : undefined,
       // n°290 : la date de CE qui est encore chez lui — pas celle d'une remise
       // qu'il a déjà rendue ou transférée ailleurs.
       seit: seitFuerMenge(ausgJe[k] || [], menge) });
