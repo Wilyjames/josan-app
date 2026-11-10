@@ -9,6 +9,7 @@
 // start.getMonth(), start.getDate() + 7 * i);` (une ligne pour une ligne).
 import { describe, it, expect } from "vitest";
 import { execFileSync } from "node:child_process";
+import process from "node:process";
 
 describe("PARCOURS 031 · le monde de banc compte des lundis, en Europe/Berlin aussi", () => {
   it("chaque semaine du monde commence un lundi et finit un dimanche", () => {
