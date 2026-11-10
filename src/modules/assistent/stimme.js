@@ -107,7 +107,7 @@ export function plattformVon(w = fenster()) {
  *  « fehler:dienst:<code> » quand le micro marche et que le service refuse,
  *  « nicht_verfuegbar », « nicht_erlaubt »). Jamais sans accord. */
 export function diktieren({ sprache = "de", speicher = null, onText, onEnde, w = fenster() } = {}) {
-  const nichts = { stop: () => {} };
+  const nichts = { stop: () => {}, verwerfen: () => {} };
   if (!dikatVerfuegbar(w)) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
   if (dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
   const Rek = w.SpeechRecognition || w.webkitSpeechRecognition;
@@ -239,6 +239,17 @@ export function diktieren({ sprache = "de", speicher = null, onText, onEnde, w =
       if (!r) return ende("ende");
       try { r.stop(); } catch { aktiv = null; ende("ende"); }
     },
+    //  Audit 11.11.2026 — ARRÊTER SANS POSER. `stop` pose comme question ce
+    //  qui a été entendu (④) ; c'est juste quand la personne appuie sur
+    //  « Aufnahme beenden », et faux quand elle a déjà envoyé sa question à la
+    //  main ou quitté l'écran : la même question partait alors deux fois, ou
+    //  après son départ. Après `verwerfen`, plus aucun texte ne sort.
+    verwerfen: () => {
+      gesagt = true; gehoert = ""; gestoppt = true;
+      const r = aktiv;
+      if (!r) return ende("ende");
+      try { r.stop(); } catch { aktiv = null; ende("ende"); }
+    },
   };
 }
 
@@ -276,6 +287,13 @@ export const STIMME_GRUND = Object.freeze({
   FEHLER: "fehler",
 });
 
+//  Audit 11.11.2026 — UNE LECTURE QUI ATTEND SES VOIX SE RETIRE AUSSI. Quand
+//  la liste des voix est vide, `vorlesen` attend (`voiceschanged`, ou 1,2 s)
+//  avant de parler. « Vorlesen stoppen » ou le départ de l'écran pendant cette
+//  attente n'annulaient rien : `cancel()` n'avait rien à faire taire, et la
+//  voix partait ensuite, seule, bouton éteint. `wartet` retire l'attente.
+let wartet = null;
+
 /** La voix de cette langue, ou `null` si le moteur n'en porte aucune. */
 export function stimmeFuer(sprache, w = fenster()) {
   if (!w || !w.speechSynthesis || typeof w.speechSynthesis.getVoices !== "function") return null;
@@ -298,6 +316,7 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
   if (!vorlesenVerfuegbar(w)) return sag(STIMME_GRUND.NICHT_UNTERSTUETZT);
   const t = String(text == null ? "" : text).trim();
   if (!t) return sag(STIMME_GRUND.LEER);
+  if (wartet) wartet();   // une lecture neuve remplace celle qui attendait
 
   const sprechen = () => {
     try {
@@ -336,8 +355,10 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
   // et une borne de temps empêche d'attendre pour rien. Passé la borne, on
   // tente quand même : certains moteurs parlent sans jamais publier de liste.
   let fertig = false;
+  const ab = () => { fertig = true; if (wartet === ab) wartet = null; };
+  wartet = ab;
   const los = () => {
-    if (fertig) return; fertig = true;
+    if (fertig) return; ab();
     if (!sprechen()) sag(STIMME_GRUND.KEINE_STIMME);
   };
   try { w.speechSynthesis.addEventListener("voiceschanged", los, { once: true }); }
@@ -348,6 +369,7 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
 }
 
 export function vorlesenStoppen(w = fenster()) {
+  if (wartet) wartet();
   if (!vorlesenVerfuegbar(w)) return false;
   try { w.speechSynthesis.cancel(); return true; } catch { return false; }
 }
