@@ -33,13 +33,13 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 async function garde({ offline }) {
   onLine = !offline;
-  const { useStartWache } = await import("../../components/StartWache.jsx");
+  const { useStartWache: wacheStarten } = await import("../../components/StartWache.jsx");
   const { START_WACHE_MS } = await import("../../lib/startWache.js");
   const zurAnmeldung = vi.fn();
   const abmelden = vi.fn();
   // une session gardée dans l'appareil, entrée par la mémoire (veilleur S57), jeton encore valable
   const session = { access_token: "jeton-p020", expires_at: Math.floor(Date.now() / 1000) + 3600 };
-  useStartWache({ session, aktiv: true, notausgang: { current: true }, onZurAnmeldung: zurAnmeldung, onAbmelden: abmelden });
+  wacheStarten({ session, aktiv: true, notausgang: { current: true }, onZurAnmeldung: zurAnmeldung, onAbmelden: abmelden });
   effekte.forEach((f) => f());
   vi.advanceTimersByTime(START_WACHE_MS * 3);
   return { zurAnmeldung, abmelden };
