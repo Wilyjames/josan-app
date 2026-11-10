@@ -467,7 +467,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               <small className="mx-prof-sm mx-prof-sm-m">{qf ? tt("bereit") : tt("Foto oder PDF")}</small>
             </span>
           </button>}
-          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => setQf(e.target.files?.[0] || null)} />}
+          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => { setQf(e.target.files?.[0] || null); e.target.value = ""; }} />}
           {!nurLesen && <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" onClick={addQuali}>{tt("Speichern")}</button>}
         </div>
       </div>

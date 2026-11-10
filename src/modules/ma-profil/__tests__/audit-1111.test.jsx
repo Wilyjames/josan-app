@@ -49,7 +49,6 @@ vi.mock("../../../components/DateiVorschau.jsx", () => ({ default: () => null })
 const { default: ProfilFn } = await import("../ProfilMaquette.jsx");
 const Profil = (p) => { H.i = 0; return ProfilFn(p); };
 const ruhe = async () => { for (let i = 0; i < 6; i++) await Promise.resolve(); };
-const { isoDay } = await import("../../../lib/dates.js");
 
 const ME = { id: "m-1", name: "Anna Muster", start: "Weg 1", tel: "+491", geburtstag: "1990-01-01" };
 const props = (extra) => ({ me: ME, name: ME.name, data: { stammdaten: { mitarbeiter: [ME], social: { facebook: "fb.com/x" } } }, lohn: [], qualis: [],
@@ -61,7 +60,6 @@ const alle = (el, f, out = []) => {
   if (el.props) { if (f(el)) out.push(el); alle(el.props.children, f, out); }
   return out;
 };
-const sektionen = (tree) => alle(tree, (e) => e.type === "section").map((e) => e.props.id);
 const text = (e) => [].concat(e.props.children).flat(9).filter((x) => typeof x === "string").join("");
 const knopf = (tree, re) => alle(tree, (e) => e.type === "button" && re.test(text(e)));
 const fpLeer = () => ({ laedt: false, fehler: null, fahrzeuge: [], panneMelden: spy.panne, fahrzeugAnfrageStellen: spy.anfrage });
@@ -72,7 +70,6 @@ beforeEach(() => {
 });
 
 
-const tagPlus = (n) => { const t = new Date(); return isoDay(new Date(t.getFullYear(), t.getMonth(), t.getDate() + n)); };
 const tippe = (p, id, wert) => { alle(Profil(p), (e) => e.type === "input" && e.props.id === id)[0].props.onChange({ target: { value: wert } }); };
 const nwKnopf = (tree) => knopf(tree, /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise");
 const offen = () => { let los; const z = new Promise((r) => { los = r; }); return { z, los }; };
@@ -93,6 +90,15 @@ describe("AUDIT 1111 · Profil du Mitarbeiter", () => {
     expect(p.setQualis).toHaveBeenCalledTimes(2);
   });
 
+  it("A2 le fichier d'un Nachweis : le champ caché se vide après lecture, le MÊME fichier se rechoisit", () => {
+    const p = props();
+    const [datei] = alle(Profil(p), (e) => e.type === "input" && e.props.type === "file" && /pdf/.test(e.props.accept || ""));
+    const ziel = { files: [{ name: "sehtest.pdf" }], value: "C:\\fakepath\\sehtest.pdf" };
+    datei.props.onChange({ target: ziel });
+    expect(ziel.value).toBe("");   // sinon le navigateur n'émet plus « change » pour le même fichier
+    const [knopfDatei] = alle(Profil(p), (e) => e.type === "button" && /^mx-file/.test(e.props.className || ""));
+    expect(knopfDatei.props.className).toBe("mx-file ok");   // le fichier lu reste tenu
+  });
 
 
 
