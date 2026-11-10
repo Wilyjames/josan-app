@@ -34,13 +34,13 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
         <div className="mx-sh-b">
           <label className="mx-fld">{tt("Suchen")}
             <input ref={inputRef} value={q} onChange={(e) => onQ(e.target.value)} onKeyDown={onTaste}
-              role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
+              role="combobox" aria-autocomplete="list" aria-controls="mas-liste" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
               placeholder={tt("Baustelle, Material, Antrag …")} />
           </label>
           {query.length >= 2 && !results.length && <p className="mx-hint2">{laedt ? tt("Wird geladen …") : tt("Nichts gefunden.")}</p>}
           {query.length < 2 && <p className="mx-hint2">{tt("Mindestens 2 Zeichen eingeben.")}</p>}
           {results.length > 0 && (
-            <div className="mx-card mx-rows" role="listbox" data-anker="ma-suche-treffer">
+            <div className="mx-card mx-rows" id="mas-liste" role="listbox" aria-label={tt("Suchen")} data-anker="ma-suche-treffer">
               {results.map((r, i) => (
                 <button key={i} id={"mas-opt-" + i} role="option" aria-selected={i === aktiv} className="mx-row"
                   onMouseEnter={() => onAktiv(i)} onClick={() => onWahl(r)}>
