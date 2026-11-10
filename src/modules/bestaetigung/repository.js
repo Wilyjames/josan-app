@@ -1010,6 +1010,7 @@ export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRo
     ohneWache: ["uebersicht"],
   }),
 });
+{ const inDerFile = rueckRepository.abwesenheitAbgleichen; rueckRepository.abwesenheitAbgleichen = async (...a) => { await nachLadefenster(); return inDerFile(...a); }; }   // revue 11.11 (D5) : la fenêtre de chargement (≤ 8 s) s'attend DEVANT la file de state:conf2 — dedans, elle retenait toute confirmation et le verrou
 
 // ============================================================
 //  Seed DÉMO — la semaine courante montre les 4 états (recette) :
