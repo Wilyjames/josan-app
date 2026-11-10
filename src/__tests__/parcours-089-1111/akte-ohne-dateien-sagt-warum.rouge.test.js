@@ -90,6 +90,9 @@ describe("PARCOURS 089 · le Lagerist ouvre l'Akte d'un chantier depuis la Check
     const U = welt(["state:dokumente"]);
     lesen();
     const toast = vi.fn();
+    // La session du Lagerist, comme App.jsx la déclare : les gardes jugent le profil de la SESSION.
+    const V = await import("../../lib/verlauf.js");
+    V.setVerlaufAkteur({ name: "Beispiel Lager", rolle: "material", drole: "material" });
     const { default: PhaseCSchirme } = await import("../../modules/phasec/PhaseCSchirme.jsx");
     renderToStaticMarkup(createElement(PhaseCSchirme, {
       ziel: { schirm: PHASEC_SCHIRME.CHECKLISTE, baustelleKey: KEY },
