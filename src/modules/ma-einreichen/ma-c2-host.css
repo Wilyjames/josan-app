@@ -96,3 +96,6 @@
 .maapp .ma-c2-hote .mx-file .mx-tx{flex:1 1 auto;min-width:0}
 .maapp .ma-c2-hote .mx-file.ok .mx-tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .maapp .ma-c2-hote .mx-file .mx-x{flex:none;width:var(--mx-ziel);height:var(--mx-ziel)}
+/* Audit 11.11 — Vorschuss : le champ Betrag prend toute la largeur, le « € » reste collé à sa droite (avant : champ étroit, « € » flottant à côté). */
+.maapp .ma-c2-hote .mx-fld>span:has(>#wf-betrag){display:flex;align-items:center;gap:var(--sp-2)}
+.maapp .ma-c2-hote .mx-fld>span:has(>#wf-betrag)>input{flex:1 1 auto;min-width:0}
