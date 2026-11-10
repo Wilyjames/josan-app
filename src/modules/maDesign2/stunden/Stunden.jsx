@@ -28,7 +28,7 @@ import { spiegelFuer } from "../../zeitbefund/spiegel.js";
 import { istGeprueft } from "../../zeitbefund/maRecht.js";
 import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../../zeitbefund/maStundenZeitraum.js";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { urlaubKontoAnzeige, urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, urlaubRestAnzeige } from "../../verwaltung/logic.js";
+import { urlaubKontoAnzeige, urlaubAnspruchAnzeige, belegteTageAusFakten, urlaubGenommenEffektiv, uebertragGueltig, uebertragWirksam, urlaubRestAnzeige } from "../../verwaltung/logic.js";
 import { feiertageFuerKonto, feiertageZeitraum } from "../../abwesenheit/wirkung.js"; import { maTagesBoden } from "../../zeitbefund/maTagesBoden.js";
 import { stundenkontoSoll } from "../../lohn/vertragsWochen.js";
 import { stundenkontoGutschrift, abwesenheitsTage } from "../../lohn/stundenkontoGutschrift.js";
@@ -203,7 +203,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const total = anz.wert == null ? 0 : anz.wert;
   const belegtU = belegteTageAusFakten({ ma, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, konto), einsaetze: all });   // audit 10.11 Urlaub B1 : un jour travaillé (Schicht payée) n'est pas un jour de congé pris
   const genU = urlaubGenommenEffektiv(konto, belegtU); const usedThis = genU.effektiv;
-  const uebertrag = uebertragGueltig(konto, now) ? (+konto.uebertrag || 0) : 0;
+  const uebertrag = uebertragWirksam(konto, now, belegtU); const uebOffen = !(+konto.uebertrag > 0) || uebertragGueltig(konto, now);   // audit2 restes R5 : après le 31.03, la part du report prise avant le 01.04 reste acquise — la ligne montre ce qui compte au Rest
   const restA = urlaubRestAnzeige(konto, now, std, belegtU); const rest = restA.wert;
   const verplant = urlaubVerplant(belegtU, isoDay(now), yr);
   const ziel = +sd.zielStunden || 40;
@@ -283,7 +283,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
           <div className="mx-sec-h"><h3>{tt("Urlaub & Stundenkonto")}</h3></div>
           <div className="mx-ul">
             <div className="mx-ur"><span>{tt("Urlaubsanspruch")} {yr}</span><b>{anz.wert == null ? "—" : `${total} ${tt("Tage")}`}</b></div>
-            <div className="mx-ur"><span>{tt("Übertrag aus Vorjahr (gilt bis 31.03.)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
+            <div className="mx-ur"><span>{tt(uebOffen ? "Übertrag aus Vorjahr (gilt bis 31.03.)" : "Übertrag aus Vorjahr (bis 31.03. genommen)")}</span><b>{uebertrag} {tt("Tage")}</b></div>
             <div className="mx-ur mx-q-genommen"><span>{tt("Genommen")} {yr}</span><b>{usedThis} {tt("Tage")}{genU.verdraengt > 0 && <>{" "}<i className="mx-mst" title={genU.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>{tt("gebucht")} {genU.gebucht} · −{genU.verdraengt} {tt("verdrängt")}</i></>}</b></div>
             <div className="mx-ur"><span>{tt("Resturlaub verfügbar")}</span><b className={restA.unbekannt ? "" : "gr"}>{restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b></div>
             <div className="mx-ubar"><i style={{ width: `${total ? Math.min(100, usedThis / total * 100) : 0}%` }} /><i className="mx-pl" style={{ width: `${total ? Math.min(100, verplant.tage / total * 100) : 0}%` }} /></div>

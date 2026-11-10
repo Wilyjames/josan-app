@@ -41,7 +41,7 @@ export {
   // S23 (05.09.2026) — l'argent de la formation s'impute : `ALLGEMEIN` est le
   // « chantier » de ce qui n'en nomme aucun (le coût général).
   schulungFehler, schulungenKosten, schulungenAngereichert, ALLGEMEIN,
-  urlaubRest, uebertragVerfaelltAm, uebertragGueltig, urlaubFehler,
+  urlaubRest, uebertragVerfaelltAm, uebertragGueltig, uebertragWirksam, urlaubFehler,
   kostenKategorieLabel, verteilungLabel, kostenFehler, kostenSumme, kostenNachKategorie, kostenLabel,
   PSA_BESTELL_STATUS, psaStatusLabel, psaStatusInfo, psaArtikelFehler, psaBestellungFehler,
   psaUnterMindest, psaBestellungenSumme,
