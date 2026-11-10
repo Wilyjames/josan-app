@@ -180,7 +180,7 @@ describe("⑤ Feuille und Hôte", () => {
     const app = fs.readFileSync(path.join(SRC, "legacy", "App.jsx"), "utf8");
     const zeile = app.split("\n").find((z) => z.includes("<LageSchirm drole={drole}"));
     expect(zeile).toContain('heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null}');
-    expect(zeile).toContain("erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,ungelesen:unread,erlaubt:allow})}");
+    expect(zeile).toContain("erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,ungelesen:unread,erlaubt:allow,handeln:allow.filter(v=>v===\"unbest\"?darfSchreiben(\"bestaetigung\",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v===\"antr\"?darfSchreiben(\"antraege\",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}");   // 11.11.2026 (lot C, P071-3) : + handeln, les vues où le profil AGIT;
     expect(app.split("\n").length - 1).toBe(22520);
   });
 });

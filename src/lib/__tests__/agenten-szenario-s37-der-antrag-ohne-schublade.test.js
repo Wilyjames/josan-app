@@ -119,7 +119,7 @@ describe("S37 · ce qui ne doit PAS bouger — et c'est la preuve", () => {
     // `sendAntrag` n'appelle que `notificationsRepository.sende` avec
     // `typ:"antrag_neu"` — le chat reste à 0 nouveau message (cellule
     // « Chat/Anschläge » du scénario).
-    const bloc = APP.match(/for\(const\[i,an\]of\(ANTRAG_ZIELE\[typ\][\s\S]*?ziel:\{view:"antr"\}\}\)/);
+    const bloc = APP.match(/for\(const an of new Set\(\[\.\.\.antragGlockenEmpfaenger\(typ\)\.map\(d=>"dispo:"\+d\),\.\.\.\(ANTRAG_ZIELE\[typ\][\s\S]*?ziel:\{view:"antr"\}\}\)/);   // 11.11.2026 (lot C, P005-02) : la boucle suit la règle de la maison, sans retirer un destinataire d avant
     expect(bloc, "la boucle des cloches").toBeTruthy();
     expect(bloc[0]).toMatch(/typ:"antrag_neu"/);
     expect(bloc[0], "aucun message de chat au dépôt").not.toMatch(/setMsgs/);
