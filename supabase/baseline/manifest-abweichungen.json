@@ -118,6 +118,11 @@
     ],
     "20261111111910": [
       "koerper:dokumente_ablauf_pruefen()"
+    ],
+    "20261111111920": [
+      "funktion:app_state_ma_stammdaten_fremd_ohne(p_wert jsonb, p_id text)",
+      "koerper:app_state_ma_stammdaten_fremd_ohne(p_wert jsonb, p_id text)",
+      "koerper:app_state_ma_stammdaten_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)"
     ]
   }
 }

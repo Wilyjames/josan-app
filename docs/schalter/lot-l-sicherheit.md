@@ -20,6 +20,7 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 | `20261111111800` | Trigger `trg_01_fremder_absender_fest` auf `notifications`; `edge_drossel_zaehlen` + CHECK kennen `notify` | Trigger: nein — Schalter; Drossel: ja (Edge `notify`) | `drop trigger trg_01_fremder_absender_fest on public.notifications;` |
 | `20261111111900` | `app_state_datei_gesundheit`: eine nicht-medizinische Datei der Personalakte folgt der Zeile `state:personalakte` | nein — Schalter | Körper aus dem letzten Stand neu anlegen |
 | `20261111111910` | `dokumente_ablauf_pruefen`: Resttage ab dem Berliner Tag (vorher `current_date`, UTC) — kein Sicherheitsthema, roter Bank zwischen 00:00 und 01:00 | ja | `20261108120000` neu einspielen |
+| `20261111111920` | `app:stammdaten`: der Mitarbeiter-Teil trägt in `noten` und `loehne` nur noch den EIGENEN Eintrag (P009-03 / P010-2) — hinter Schalter `stammdaten_ma_fremd_ohne` | ja | `20261103172100` neu einspielen, Hilfsfunktion `app_state_ma_stammdaten_fremd_ohne` löschen |
 
 ## Schalter `ln_einreichen_streng` (AUS = Standard, kein Eintrag)
 
@@ -130,4 +131,17 @@ Voraussetzung: die Zeile `#gesundheitsdateien` der Lesematrix ist scharf (sonst 
 
 ```sql
 select grundschluessel, scharf from public.app_state_lesematrix where grundschluessel = '#gesundheitsdateien';
+```
+
+## Schalter `stammdaten_ma_fremd_ohne` (AUS = Standard) — P009-03 / P010-2
+
+AUS: wie heute — der Mitarbeiter-Teil von `app:stammdaten` trägt `noten` (★ aller Kollegen) und, falls im Blob vorhanden, `loehne` vollständig.
+EIN: in `noten` und `loehne` bleibt nur der eigene Eintrag. Schreiben des Mitarbeiters (`app_state_eigen_schreiben`) lässt die Einträge der anderen unberührt; Büro/GF lesen die Zeile wie bisher ganz.
+Nicht berührt: `zuschlaege`, `funktionsZusaetze`, `vma` (Hausregeln der Lohnrechnung, keine Personendaten).
+
+```sql
+insert into public.app_config (key, value) values ('read_from', '{"stammdaten_ma_fremd_ohne": "ein"}')
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- zurück:
+update public.app_config set value = value - 'stammdaten_ma_fremd_ohne' where key = 'read_from';
 ```
