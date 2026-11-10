@@ -811,7 +811,7 @@ const _fahrgemeinschaften = {
     const schonBestaetigt = fg.id
       ? alt.find((x) => x && x.quelleVorschlagId === fg.id && x.status === "Bestätigt")
       : null;
-    const rejeuB = entscheidungsRejeu(schonBestaetigt, schonBestaetigt ? await _vorschlaege.liste() : [], fg); if (rejeuB === "reste") await fgVorschlagRepository.entfernen(fg.id, akteur, "bestätigt"); if (rejeuB !== "neu") return schonBestaetigt;   // 11.11.2026 : fgTueren1111.js ④
+    if (schonBestaetigt && await rejeuErledigt(schonBestaetigt, fg, null, akteur, "bestätigt")) return schonBestaetigt;   // 11.11.2026 : le rejeu se juge sur la file (fgTueren1111.js ④, aide en fin de fichier)
     // Règles 9/10 : personne dans deux FG confirmées de la même journée.
     pruefeKollision(alt, fg, null);
     await monatSperrePruefen(fg.datum, "Fahrgemeinschaft bestätigen");
@@ -848,7 +848,7 @@ const _fahrgemeinschaften = {
     const schonAbgelehnt = daten && daten.id
       ? alt.find((x) => x && x.quelleVorschlagId === daten.id && x.status === "Abgelehnt")
       : null;
-    const rejeuA = entscheidungsRejeu(schonAbgelehnt, schonAbgelehnt ? await _vorschlaege.liste() : [], daten, grund); if (rejeuA === "reste") await fgVorschlagRepository.entfernen(daten.id, akteur, "abgelehnt"); if (rejeuA !== "neu") return schonAbgelehnt;   // 11.11.2026 : fgTueren1111.js ④
+    if (schonAbgelehnt && await rejeuErledigt(schonAbgelehnt, daten, grund, akteur, "abgelehnt")) return schonAbgelehnt;   // 11.11.2026 : idem
     await monatSperrePruefen(daten && daten.datum, "Fahrgemeinschaft ablehnen");
     const neu = { ...ohnePrivatadressen(daten), id: rid(), status: "Abgelehnt", ablehnGrund: clean(grund),   // 11.11.2026 : §12, fgTueren1111.js ②
       quelleVorschlagId: daten.id || null, abgelehntVon: akteur || null, ts: new Date().toISOString() };
@@ -1662,7 +1662,7 @@ export const fgProblemRepository =
   wache: torWache("fahrgemeinschaft"),
 });
 
-const norm2 = (s) => String(s || "").trim().toLowerCase();
+const norm2 = (s) => String(s || "").trim().toLowerCase(); async function rejeuErledigt(schon, daten, grund, akteur, wort) { const r = entscheidungsRejeu(schon, await _vorschlaege.liste(), daten, grund); if (r === "reste") await fgVorschlagRepository.entfernen(daten.id, akteur, wort); return r !== "neu"; }   // audit 11.11.2026 · fgTueren1111.js ④
 
 /** Règles 9/10 — personne dans deux Fahrgemeinschaften CONFIRMÉES le même
  *  jour. `ausserId` : la FG en cours de modification ne se heurte pas à
