@@ -200,7 +200,7 @@ export function C2Krank({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" />
             </svg>
-            <span>Geht sofort als dringend an die Einsatzleitung. Sie plant deine Schichten um.</span>
+            <span>{"Geht sofort an " + einreichenAbteilungLabel("krank") + ". Die Einsatzleitung bekommt sie auch, bestätigt sie und plant deine Schichten um."}</span>
           </div>
           {" "}
           <form className="mx-sh-b" id="wform" noValidate onInput={(e) => onFeld && onFeld(e.target.id)} onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>
@@ -298,7 +298,7 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
               <path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" />
             </svg>
             <span>
-              Kommt bei der Geschäftsführung unter „Anträge“ an. Entscheiden: Geschäftsführung oder Administrator.
+              {"Kommt bei " + einreichenAbteilungLabel("sonstiges") + " unter „Anträge“ an. Entscheiden: Geschäftsführung oder Administrator."}
             </span>
           </div>
           {" "}
@@ -375,7 +375,7 @@ export function C2Gespraech({ onAktion, onSenden, fehler = "", onFeld, busy = fa
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" />
             </svg>
-            <span>Kommt bei der Geschäftsführung unter „Anträge“ an. Sie meldet sich bei dir.</span>
+            <span>{"Kommt bei " + einreichenAbteilungLabel("gespraech") + " unter „Anträge“ an. Die Geschäftsführung meldet sich bei dir."}</span>
           </div>
           {" "}
           <form className="mx-sh-b" id="wform" noValidate onInput={(e) => onFeld && onFeld(e.target.id)} onSubmit={(e) => { e.preventDefault(); if (onSenden) onSenden(e.currentTarget); }}>

@@ -63,7 +63,8 @@ describe("n°475 · le type d'un Urlaubsantrag se garde en allemand et se montre
     const app = lis(APP);
     expect(app, "le découpage vient du module, il n'est pas recopié dans l'hôte")
       .toContain("antragDetailTeile } from \"../modules/antraege/logic.js\"");   // K3-MA-SCHRITT : direkter Pfad
-    const spuren = [...app.matchAll(/const d=antragDetailTeile\(a\);\s*\n?\s*return <>\{d\.art\?tt\(d\.art\):""\}\{d\.text\}<\/>;/g)];
+    // audit 10.11 Urlaub m4 : le texte nu passe par detailZumZeigen (seules les dates ISO deviennent JJ.MM.AAAA) — verrou réécrit, même rigueur.
+    const spuren = [...app.matchAll(/const d=antragDetailTeile\(a\);\s*\n?\s*return <>\{d\.art\?tt\(d\.art\):""\}\{detailZumZeigen\(d\.text\)\}<\/>;/g)];
     expect(spuren.length, "l'écran de la Dispo et celui du Mitarbeiter").toBe(2);
     expect(app, "et plus personne n'affiche le détail nu")
       .not.toContain('<div className="antrag-d">{a.detail}</div>');

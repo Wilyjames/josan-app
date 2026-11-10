@@ -590,7 +590,7 @@ import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBan
   // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
 const MaStellungnahme=faul(()=>import("../modules/notation/components/MaStellungnahme.jsx")); // K3-MA-SCHRITT : nur im Reiter « antr », nicht beim Start
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/errorLog.js";
-import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js";
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, detailZumZeigen, antragDetailTeile } from "../modules/antraege/logic.js";
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
@@ -13537,7 +13537,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
               {/* n°475 (constat VT2609 n°10) : le TYPE est une clef de
                   dictionnaire, le texte de l'homme n'en est pas une. */}
               <div className="antrag-d">{(()=>{const d=antragDetailTeile(a);
-                return <>{d.art?tt(d.art):""}{d.text}</>;})()}</div>{a.typ==="urlaub"&&((st==="eingereicht"||st==="in_pruefung"||st==="rueckfrage")||bezahltNichtVomKonto(a))&&<UrlaubVorschauZeile v={urlaubVorschau(a)} id={a.id}/>}
+                return <>{d.art?tt(d.art):""}{detailZumZeigen(d.text)}</>;})()}</div>{a.typ==="urlaub"&&((st==="eingereicht"||st==="in_pruefung"||st==="rueckfrage")||bezahltNichtVomKonto(a))&&<UrlaubVorschauZeile v={urlaubVorschau(a)} id={a.id}/>}
               <div className="antrag-m">{(a.erstellt||a.ts)?berlinDatum(a.erstellt||a.ts):"—"}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${berlinDatum(a.von)} → ${berlinDatum(a.bis||a.von)}`:""}</div>{(st==="eingereicht"||st==="in_pruefung")&&<NachfassMarke eintrag={(nfRegarde||{})[a.id]} anker="antr.nachgefasst"/>}
               {/* Konzept Optimierung 08.08 §2.4/§3.3 — AVANT de décider, ce
                   que cette absence va toucher, et ce qu'on peut y faire.
@@ -21547,7 +21547,7 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
             langue ; il le relit dans SA langue. Le texte qu'il a écrit, lui,
             ne passe par aucun dictionnaire. */}
         <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{(()=>{const d=antragDetailTeile(a);
-          return <>{d.art?tt(d.art):""}{d.text}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div><AbwesenheitWaechter.Zurueckziehen antrag={a} name={name} toast={toast} nurLesen={nurLesen}/>
+          return <>{d.art?tt(d.art):""}{detailZumZeigen(d.text)}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div><AbwesenheitWaechter.Zurueckziehen antrag={a} name={name} toast={toast} nurLesen={nurLesen}/>
         {/* 05.09.2026 · décision 15 — le seul état dont le nom-machine n'est
             pas un mot allemand. Les cinq autres (« eingereicht », « genehmigt »
             …) sont des clefs i18n depuis toujours ; « rueckfrage » ne l'est

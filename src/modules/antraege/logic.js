@@ -243,7 +243,7 @@ export function abzugStand(antrag, heute = new Date()) {
 //  sans migration.
 // ============================================================
 /** Les quatre types d'un Urlaubsantrag, dans l'écriture que le magasin garde. */
-export const URLAUB_ARTEN = ["Urlaub", "Unbezahlt frei", "Fortbildung", "Sonstiges"];
+export const URLAUB_ARTEN = ["Urlaub", "Unbezahlt frei", "Fortbildung", "Sonstiges"]; /** audit 10.11 Urlaub m4 : le texte d'un detail se MONTRE avec ses dates à l'allemande (« Krank 2026-11-10 » → « Krank 10.11.2026 ») ; le magasin et antragDetailTeile le gardent mot pour mot. */ export const detailZumZeigen = (s) => String(s == null ? "" : s).replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, "$3.$2.$1");
 
 /** `{ art, text }` — `art` est une clef à traduire (ou `null`), `text` le
  *  reste mot pour mot, séparateur compris. Un Antrag sans `art` connu rend
