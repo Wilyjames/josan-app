@@ -440,7 +440,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </div>)}
         {meineQ === null ? <div className="mx-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
           const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
-          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
+          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
           return <div className="mx-mat" key={q.id}>
             <span className="mx-tx">
               <b>{q.name}</b>

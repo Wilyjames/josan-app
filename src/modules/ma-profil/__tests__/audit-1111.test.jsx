@@ -49,6 +49,7 @@ vi.mock("../../../components/DateiVorschau.jsx", () => ({ default: () => null })
 const { default: ProfilFn } = await import("../ProfilMaquette.jsx");
 const Profil = (p) => { H.i = 0; return ProfilFn(p); };
 const ruhe = async () => { for (let i = 0; i < 6; i++) await Promise.resolve(); };
+const { isoDay } = await import("../../../lib/dates.js");
 
 const ME = { id: "m-1", name: "Anna Muster", start: "Weg 1", tel: "+491", geburtstag: "1990-01-01" };
 const props = (extra) => ({ me: ME, name: ME.name, data: { stammdaten: { mitarbeiter: [ME], social: { facebook: "fb.com/x" } } }, lohn: [], qualis: [],
@@ -70,6 +71,7 @@ beforeEach(() => {
 });
 
 
+const tagPlus = (n) => { const t = new Date(); return isoDay(new Date(t.getFullYear(), t.getMonth(), t.getDate() + n)); };
 const tippe = (p, id, wert) => { alle(Profil(p), (e) => e.type === "input" && e.props.id === id)[0].props.onChange({ target: { value: wert } }); };
 const nwKnopf = (tree) => knopf(tree, /^Speichern$/).find((k) => k.props["data-anker"] === "mitarbeiter-nachweise");
 const offen = () => { let los; const z = new Promise((r) => { los = r; }); return { z, los }; };
@@ -124,6 +126,11 @@ describe("AUDIT 1111 · Profil du Mitarbeiter", () => {
     expect(klein).toEqual(["bereitgestellt am 01.11.2026"]);
   });
 
+  it("A5 un Nachweis qui expire AUJOURD'HUI : « läuft heute ab », pas « noch 0 Tage » ; demain : « noch 1 Tag »", () => {
+    const p = props({ qualis: [{ id: "q0", maId: "m-1", name: "Sehtest", ablauf: tagPlus(0) }, { id: "q1", maId: "m-1", name: "G25", ablauf: tagPlus(1) }, { id: "q2", maId: "m-1", name: "Alt", ablauf: tagPlus(-1) }] });
+    const st = alle(Profil(p), (e) => e.type === "span" && /^mx-mst /.test(e.props.className || "")).map((e) => [e.props.className, text(e)]);
+    expect(st).toEqual([["mx-mst r", "abgelaufen"], ["mx-mst o", "läuft heute ab"], ["mx-mst o", "noch 1 Tag"]]);
+  });
 
 
 });
