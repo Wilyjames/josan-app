@@ -16,7 +16,7 @@ import { clean, euro, prozent, zahlAusDe } from "../../lib/format.js";
 // c'est précisément la médiane qui décide ici si un chantier est « au-dessus
 // des autres » — deux médianes, deux verdicts.
 import { isoWeek } from "../../lib/dates.js";
-import { median, inPeriode } from "./logic.js";
+import { median, inPeriode, positionenDerPeriode, expandRecurring, kostenHorizont } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -1466,4 +1466,55 @@ export function einsatzKennzahlenJeBaustelle({ einsaetze = [], periode = "jahr",
     if (e.wirk && e.wirk.zaehlt && +e.net > 0) stunden[k] = (stunden[k] || 0) + e.net / 60;
   }
   return { stunden, unbestaetigt };
+}
+
+/* ------------------------------------------------------------
+ *  mod-statistik 7..10 (11.11.2026) — QUATRE LECTURES DU COCKPIT, SORTIES DE
+ *  L'ÉCRAN POUR ÊTRE MESURÉES (WirtschaftCockpit.jsx les appelle).
+ * ---------------------------------------------------------- */
+
+/** mod-statistik 7 — les Forderungen ouvertes par Baustelle, par la MÊME règle que le détail
+ *  (`rechnungsAnteil` : les `anteile` de la facture, AUD-D17-001). Le tableau de pilotage lisait le TEXTE
+ *  `f.baustelle` du registre à 100 % : une facture rattachée à BAU-ECHT mais libellée « Sammel Kunde Nord »
+ *  donnait 0 € au tableau et 1.000 € dans le détail de la même ligne. Clé : nom en minuscules. */
+export function erloesOffenJeBaustelle(forderungen = [], zeilen = []) {
+  const by = Object.create(null);
+  for (const z of zeilen || []) {
+    const k = clean(z && z.baustelle).toLowerCase();
+    if (!k || k in by) continue;
+    const s = R2((forderungen || []).reduce((t, f) => t + (+((f && f.offen) || 0) || 0) * rechnungsAnteil(f, z.baustelle), 0));
+    if (s > 0) by[k] = s;
+  }
+  return by;
+}
+
+/** mod-statistik 8 — Regel 3 : des Verwaltungskosten RÉELS « déjà saisis DANS LA PÉRIODE » font taire la
+ *  Pauschale. L'écran cherchait dans TOUTE la liste, sans période : un seul coût « verwaltung » de 2025
+ *  éteignait la Pauschale de chaque Baustelle, pour toujours. Même fenêtre que le moteur
+ *  (`positionenDerPeriode` sur les récurrences dépliées jusqu'au horizon). */
+export function hatEchteVerwaltungInPeriode(alleKosten = [], periode, anker) {
+  const echt = (k) => !!k && k.kategorie === "verwaltung" && !k.pauschalisiert;
+  const kandidaten = (alleKosten || []).filter(echt);
+  if (!kandidaten.length) return false;
+  return positionenDerPeriode(expandRecurring(kandidaten, { bis: kostenHorizont(periode, anker) }), periode, anker).some(echt);
+}
+
+/** mod-statistik 10 — le refus du formulaire des règles, ou `null`. Un champ VIDÉ reste « vide » (les champs
+ *  ne passent plus par `+valeur`, qui faisait de "" un 0 enregistré sans un mot). */
+export function wirtschaftRegelnFormFehler(form) {
+  const f = form || {};
+  const felder = { margeGruen: "Grün ab Marge (%)", margeOrange: "Orange ab Marge (%)",
+    qualitaetMin: "Qualitäts-Schwelle (%)", verwaltungWert: "Verwaltungs-Wert" };
+  for (const [feld, wort] of Object.entries(felder)) {
+    const v = f[feld];
+    if (v == null || (typeof v === "string" && clean(v) === "") || zahlAusDe(v) == null) return { feld, wort };
+  }
+  if (zahlAusDe(f.margeOrange) > zahlAusDe(f.margeGruen)) return { feld: "margeOrange", ordnung: true };
+  return null;
+}
+/** Le formulaire en nombres (virgule allemande comprise) — ce que la porte reçoit. */
+export function wirtschaftRegelnAusForm(form) {
+  const f = form || {};
+  return { ...f, margeGruen: zahlAusDe(f.margeGruen), margeOrange: zahlAusDe(f.margeOrange),
+    qualitaetMin: zahlAusDe(f.qualitaetMin), verwaltungWert: zahlAusDe(f.verwaltungWert) };
 }
