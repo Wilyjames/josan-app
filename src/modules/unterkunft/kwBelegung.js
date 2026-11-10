@@ -114,7 +114,7 @@ export function kwBelegung({ kw, unterkuenfte = [], zuordnungen = [], weeks = []
 
   // Le besoin du plan : un homme planifié dans la semaine, sans lit une nuit
   // où il travaille, et que la règle de la maison juge « fehlt ».
-  const startVon = (n) => { const m = (mitarbeiter || []).find((x) => gleicherName(x.name, n)); return (m && m.start) || ""; };
+  const startVon = (n) => { const m = (mitarbeiter || []).find((x) => x && gleicherName(x.name, n)); return (m && m.start) || ""; };
   const je = new Map();
   for (const p of planImKw(weeks, k)) {
     const adr = p.kastenAdr || baustellenAdresse(baustellenAdr || {}, p.baustelle);

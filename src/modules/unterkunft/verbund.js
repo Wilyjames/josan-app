@@ -47,7 +47,7 @@
 // lit comme une erreur de calcul. C'est le banc n91-euro-in-den-texten qui
 // m'a repris, sur ce fichier même, le jour où je l'ai écrit.
 import { clean, euro, gleicherName, namensSchluessel } from "../../lib/format.js";
-import { naehe } from "../../lib/geo.js";
+import { naehe } from "../../lib/geo.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { betragDerAnfrage, rund2 } from "../kraftstoff/logic.js";
 import { tageInFolge } from "./entscheidung.js";
 import { tankParameter, tankTagIso, tankBaustelle } from "./tankgeld.js";
@@ -62,8 +62,8 @@ export const VERBUND_NAEHE = Object.freeze(["nah", "mittel"]);
  *  `null` n'est pas « loin ». */
 export function nahBeieinander(bsA, bsB, baustellenAdr = {}) {
   if (gleicherName(bsA, bsB)) return null;
-  const a = clean((baustellenAdr || {})[bsA]);
-  const b = clean((baustellenAdr || {})[bsB]);
+  const a = clean(baustellenAdresse(baustellenAdr || {}, clean(bsA)));   // MOD-1111 (n°399) : le carnet se lit sans égard à la casse
+  const b = clean(baustellenAdresse(baustellenAdr || {}, clean(bsB)));
   if (!a || !b) return null;
   const s = naehe(a, b).stufe;
   return VERBUND_NAEHE.includes(s) ? s : null;

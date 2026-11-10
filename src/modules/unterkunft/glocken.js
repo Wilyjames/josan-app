@@ -56,7 +56,7 @@ export const ukLeerstandGlockenId = (drole, unterkunftId) => `${UK_LEERSTAND_PRA
 export function planEintraegeAb(weeks = [], mitarbeiter = [], ab = "") {
   const je = {};
   const startVon = (n) => {
-    const m = (mitarbeiter || []).find((x) => gleicherName(x.name, n));
+    const m = (mitarbeiter || []).find((x) => x && gleicherName(x.name, n));
     return (m && m.start) || "";
   };
   for (const w of weeks || [])
