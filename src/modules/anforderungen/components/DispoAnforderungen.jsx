@@ -9,7 +9,7 @@
 //  échoue et le panneau le DIT — rien n'est inventé. Aucun droit ajouté :
 //  team_dispo_konto décide au serveur.
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // n°124 · Wortlaut 459 · charte 15:05Z (Frist : champ de date de la maison + heure, plus de datetime-local natif)
 import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
 import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN } from "../dispoAnsicht.js";
@@ -45,21 +45,21 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
   const [text, setText] = useState("");
   const [punkte, setPunkte] = useState("");
   const [fehler, setFehler] = useState([]);
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const sperre = useRef(false);   // REVUE R3 : deux taps dans le même rendu = un seul envoi
   const [id] = useState(() => neueAnforderungId());   // idempotence : un double clic = la même Anforderung
   const kandidaten = useMemo(() => empfaengerWahl(mitarbeiter, suche), [mitarbeiter, suche]);
   const umschalten = (mid) => setWahl((w) => (w.includes(mid) ? w.filter((x) => x !== mid) : [...w, mid]));
   const senden = async () => {
     const { fehler: f, anfrage } = anforderungEntwurf({ typ, fristLokal: frist, maIds: wahl, text, punkte, bezug }, id);
     setFehler(f);
-    if (!anfrage) return;
-    setLaeuft(true);
+    if (!anfrage || sperre.current) return;
+    sperre.current = true; setLaeuft(true);
     try {
       const r = await repo.stellen(anfrage);
       const ohne = (r && Array.isArray(r.ohne_konto)) ? r.ohne_konto.length : 0;
       if (toast) toast(tt("Anforderung gesendet") + (r && r.empfaenger ? " · " + r.empfaenger : "") + (ohne ? " · " + ohne + " " + tt("ohne Konto") : ""));
       onFertig();
-    } catch (e) { setFehler([(e && e.message) || "Nicht gespeichert"]); } finally { setLaeuft(false); }
+    } catch (e) { setFehler([(e && e.message) || "Nicht gespeichert"]); } finally { sperre.current = false; setLaeuft(false); }
   };
   return (
     <form className="dt-anf-neu" data-anker="team.anforderung.neu" onSubmit={(e) => { e.preventDefault(); senden(); }}>
