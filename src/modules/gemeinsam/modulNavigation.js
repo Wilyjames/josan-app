@@ -112,7 +112,7 @@ const flach = (v) => (Array.isArray(v) ? v.map(flach).join(" ") : v == null ? ""
 /** Chaque mot tapé se retrouve quelque part dans les champs (sans casse ni accents). */
 export function suchPasst(eintrag, suche, felder = []) {
   const woerter = suchFalten(suche).split(/\s+/).filter(Boolean);
-  if (!woerter.length) return true;
+  if (!woerter.length) { const roh = String(suche == null ? "" : suche).trim().toLowerCase(); return !roh || felder.map((f) => flach(feldWert(eintrag, f))).join(" ").toLowerCase().includes(roh); }   // audit 11.11 : emoji / autre alphabet = cherché tel quel, pas « tout passe »
   const heu = suchFalten(felder.map((f) => flach(feldWert(eintrag, f))).join(" "));
   return woerter.every((w) => heu.includes(w));
 }
