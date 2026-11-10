@@ -80,7 +80,7 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
           <label key={m.id} className="dt-anf-ma"><input type="checkbox" checked={wahl.includes(m.id)} onChange={() => umschalten(m.id)} /><span>{m.name}</span></label>))}
           {!kandidaten.length && <p className="dt-keine">{tt("Kein Mitarbeiter gefunden.")}</p>}</div>
       </fieldset>
-      {fehler.length > 0 && <p className="dt-anf-fehler" role="alert" data-anker="team.anforderung.neu.fehler">{fehler.map((f) => tt(f)).join(" · ")}</p>}
+      {fehler.length > 0 && <p className="dt-anf-fehler" role="alert" data-anker="team.anforderung.neu.fehler">{fehler.map((f) => tt(fehlerKlartext(f))).join(" · ")}</p>}
       <div className="dt-anf-aktionen">
         <button type="submit" className="btn sm pri" disabled={laeuft} data-anker="team.anforderung.neu.senden">{tt("Senden")}</button>
         <button type="button" className="btn sm" onClick={onAbbruch}>{tt("Abbrechen")}</button>
@@ -100,7 +100,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
   useEffect(() => {
     let tot = false;
     repo.lesen().then((d) => { if (!tot) { setLesung(d || { anforderungen: [] }); setFehler(""); } })
-      .catch((e) => { if (!tot) setFehler((e && e.message) || "Nicht geladen"); });
+      .catch((e) => { if (!tot) setFehler(fehlerKlartext(e) || "Nicht geladen"); });
     return () => { tot = true; };
   }, [repo, nachlauf]);
 
@@ -120,7 +120,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
         {!nurLesen && !neu && <button type="button" className="btn sm pri" onClick={() => setNeu(true)} data-anker="team.anforderung.neu.auf">{tt("Neue Anforderung")}</button>}
       </div>
       {neu && <Neu mitarbeiter={mitarbeiter} repo={repo} toast={toast} bezug={bezug} onAbbruch={() => setNeu(false)} onFertig={() => { setNeu(false); setNachlauf((n) => n + 1); }} />}
-      {fehler && <p className="dt-keine" role="status" data-anker="team.anforderungen.fehler">{tt("Anforderungen gerade nicht lesbar")} — {tt(fehler)}</p>}
+      {fehler && <p className="dt-keine" role="status" data-anker="team.anforderungen.fehler">{tt("Anforderungen gerade nicht lesbar")} — {tt(fehler)} <button type="button" className="btn sm" onClick={() => setNachlauf((n) => n + 1)} data-anker="team.anforderungen.nochmal">{tt("Erneut versuchen")}</button></p>}
       {!fehler && lesung === null && <p className="dt-keine" aria-busy="true">{tt("Wird geladen …")}</p>}
       {!fehler && lesung !== null && <>
         <div className="dt-chips" role="group" aria-label={tt("Filter")}>
