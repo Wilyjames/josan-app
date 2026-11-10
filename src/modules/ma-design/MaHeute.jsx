@@ -15,7 +15,7 @@
 //  Bureau ≥ 1024 px : deux colonnes .mx-col dans .mx-page ; téléphone : une seule colonne,
 //  dans l'ordre de la maquette.
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { sheetOeffnen } from "./sheetFokus.js";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
@@ -315,20 +315,20 @@ function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "", nur
 /** Le sheet de la palette (.mx-scrim + .mx-sheet.on) : monté seulement ouvert (fermé, un élément fixe
  *  par l'appelant ; fermé, un élément fixe traînerait sous l'écran), « on » posé à l'image suivante pour garder l'entrée animée ; Échap et le fond ferment. */
 export function Sheet({ titel, unter = "", onZu, children }) {
-  const [an, setAn] = useState(false);
+  const [an, setAn] = useState(false); const zuRef = useRef(onZu); const xRef = useRef(null);
+  // revue 11.11 : Échap appelle le onZu du moment (zuRef), sans se réabonner à chaque rendu.
+  useLayoutEffect(() => { zuRef.current = onZu; }, [onZu]);
   useEffect(() => {
     const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : (f) => setTimeout(f, 0);
     raf(() => setAn(true));
-    if (typeof document === "undefined") return undefined;
-    const esc = (ev) => { if (ev.key === "Escape") onZu(); };
-    document.addEventListener("keydown", esc);
-    return () => document.removeEventListener("keydown", esc);
-  }, [onZu]);
+    // revue 11.11 (sheetFokus.js) : une seule écoute d'Échap ; focus sur « Schließen », rendu à l'élément d'avant.
+    return sheetOeffnen({ doc: typeof document === "undefined" ? null : document, zuRef, knopf: xRef.current });
+  }, []);
   return (<>
     <div className={"mx-scrim" + (an ? " on" : "")} role="presentation" onClick={onZu} />
     <div className={"mx-sheet" + (an ? " on" : "")} role="dialog" aria-modal="true" aria-label={titel} data-anker="heute.panel">
       <div className="mx-sh-h"><h3>{titel}</h3>{unter ? <small>{unter}</small> : null}
-        <button type="button" className="mx-x" data-anker="heute.panel.schliessen" aria-label={tt("Schließen")} onClick={onZu}><Ic n="x" /></button></div>
+        <button type="button" className="mx-x" data-anker="heute.panel.schliessen" ref={xRef} aria-label={tt("Schließen")} onClick={onZu}><Ic n="x" /></button></div>
       <div className="mx-sh-b">{children}</div>
     </div></>);
 }
