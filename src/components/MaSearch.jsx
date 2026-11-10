@@ -15,7 +15,7 @@ import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
 import { lesbar } from "../lib/farbeLesbar.js";
 
-const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaub / Abwesenheit", krank: "Krankmeldung (AU)", tausch: "Schicht-Tausch", vorschuss: "Vorschuss", gespraech: "Mitarbeitergespräch", sonst: "Sonstiger Antrag" }; const ANTRAG_STATUS_TEXT = { eingereicht: "eingereicht", in_pruefung: "in Prüfung", pruefung: "in Prüfung", beantragt: "beantragt", kollege: "wartet auf Kollegen", rueckfrage: "Rückfrage", genehmigt: "genehmigt", abgelehnt: "abgelehnt", storniert: "storniert" };   // REV-COMPONENTS 10 (H2) : les mots de dispoteam/komm/kommRubriken.js#ANTRAG_TYP, pas les codes bruts
+const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag", sonst: "Sonstiger Antrag" }; const ANTRAG_STATUS_TEXT = { eingereicht: "eingereicht", in_pruefung: "in Prüfung", pruefung: "in Prüfung", beantragt: "beantragt", kollege: "wartet auf Kollegen", rueckfrage: "Rückfrage", genehmigt: "genehmigt", abgelehnt: "abgelehnt", storniert: "storniert" };   // REV-COMPONENTS 10 (H2) + 17 (P010-5) : les mots du Mitarbeiter (chat/gesendetAnsicht.js#TITEL, « Urlaubsantrag »), pas les codes bruts
 
 /** La recherche, en fonction pure (sortie du composant à l'identique, 08.11 MA-C2) :
  *  MaSearch et la feuille de la palette (modules/ma-suche/MaC2Suche.jsx)
