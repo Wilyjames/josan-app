@@ -854,7 +854,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
           </tr></thead><tbody>
             {vw.dokumentTypen.map((t) => (
               <tr key={t.id} data-verwaltung-key={t.id}>
-                <td className="b" data-lbl={tt("Dokumenttyp")}>{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}
+                <td className="b" style={{ overflowWrap: "anywhere" }} data-lbl={tt("Dokumenttyp")}>{istMedizinisch(t.kategorie) ? "🔒 " : "📄 "}{t.name}
                   {/* 11.09.2026 — LE TYPE DIT POUR QUELLES FONCTIONS IL VAUT.
                       Sans cette ligne, treize Prüfungsscheine se ressemblent au
                       catalogue et rien ne dit lequel ferme quoi.
@@ -920,7 +920,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
               </tr></thead><tbody>
                 {korb.map((t) => (
                   <tr key={t.id}>
-                    <td className="b" data-lbl={tt("Dokumenttyp")}>📄 {t.name}{t.pflicht ? " ⚠" : ""}</td>
+                    <td className="b" style={{ overflowWrap: "anywhere" }} data-lbl={tt("Dokumenttyp")}>📄 {t.name}{t.pflicht ? " ⚠" : ""}</td>
                     <td data-lbl={tt("Kategorie")}><span className="kf-chip grau">{tt(kategorieLabel(t.kategorie))}</span></td>
                     <td data-lbl={tt("entfernt")}>{tag(t.deletedAt)}{t.geloeschtVon ? ` · ${t.geloeschtVon}` : ""}</td>
                     <td data-lbl={tt("Grund")}>{t.geloeschtGrund || "—"}</td>

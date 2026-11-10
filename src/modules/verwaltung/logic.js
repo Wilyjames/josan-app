@@ -681,7 +681,7 @@ export function dokumentFehler(d) {
 export function dokumentTypFehler(t, vorhandene = []) {
   const x = t || {};
   const name = clean(x.name);
-  if (!name) return "Name ist Pflicht";
+  if (!name) return "Name ist Pflicht"; if (name.length > 120 && !vorhandene.some((v) => v && v.id === x.id && clean(v.name) === name)) return "Name ist zu lang (höchstens 120 Zeichen)";   // 046-4 (11.11.2026) : borne à la SAISIE ; un nom déjà enregistré, inchangé, reste modifiable
   if (!DOKUMENT_KATEGORIEN.includes(x.kategorie || "sonstiges")) return "Unbekannte Kategorie";
   if (vorhandene.some((v) => v && v.id !== x.id && clean(v.name).toLowerCase() === name.toLowerCase()))
     return "Dokumenttyp bereits vorhanden";
