@@ -81,7 +81,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
         {ohneAkte.length > 0 && <span className="wchip amber"
           title={ohneAkte.join(", ")}>⚠ {ohneAkte.length} {tt("eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan")}</span>}
         {lage.veraltet.length > 0 && <span className="wchip amber"
-          title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {tt("Änderungen noch nicht gesendet")}</span>}
+          title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {lage.veraltet.length === 1 ? tt("Änderung noch nicht gesendet") : tt("Änderungen noch nicht gesendet")}</span>}
         {n > 0 && <button className="linkbtn" onClick={() => {
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
             eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState })

@@ -113,7 +113,7 @@ describe("Plan senden ③ — le compteur dit la vérité, pas un total", () => 
 
   it("la seconde dette — reçu AVANT une modification — se lit EN TOUTES LETTRES", () => {
     expect(ZEILE, "une couleur seule ne se lit pas : il faut les mots")
-      .toMatch(/\{tt\("Änderungen noch nicht gesendet"\)\}/);
+      .toMatch(/lage\.veraltet\.length === 1 \? tt\("Änderung noch nicht gesendet"\) : tt\("Änderungen noch nicht gesendet"\)\}/);   // revue 11.11 (P031-F3) : le singulier juste, toujours en toutes lettres
     expect(ZEILE, "et elle compte les concernés").toMatch(/lage\.veraltet\.length/);
   });
 });

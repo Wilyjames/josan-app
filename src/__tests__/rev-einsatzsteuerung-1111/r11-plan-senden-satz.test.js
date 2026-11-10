@@ -35,7 +35,7 @@ describe("R11 · la phrase du compteur", () => {
     const html = zeile(geaendert, { [wKey(W.tag, "Anna Test")]: AM });
     expect(html).toMatch(/1 \/ 1 haben den aktuellen Plan noch nicht erhalten/);
     expect(html).toMatch(/Plan an alle senden \(1\)/);
-    expect(html).toMatch(/1 Änderungen noch nicht gesendet/);
+    expect(html).toMatch(/1 Änderung noch nicht gesendet/);
   });
   it("jamais reçu : phrase inchangée", () => {
     expect(zeile(woche("21:00-05:00"), {})).toMatch(/1 \/ 1 haben den Plan noch nicht erhalten/);
