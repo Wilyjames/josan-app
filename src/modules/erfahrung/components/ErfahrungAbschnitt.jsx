@@ -59,7 +59,7 @@ import {
 } from "../../../lib/erfahrung/statistik.js";
 import { quelleAufloesen, erfahrungFuer, archivNichtGeladen } from "../../../lib/erfahrung/lesen.js";
 import { lehrenRepository, LEHREN_BEREICH } from "../../../lib/erfahrung/repository.js";
-import { quelleSchluessel, quelleAusAuswahl } from "../festhalten.js"; import { useErfahrungsQuellenAufKlick } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
+import { quelleSchluessel, quelleAusAuswahl, festhaltenAntwort } from "../festhalten.js"; import { useErfahrungsQuellenAufKlick } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
 
 const datum = (iso) => {
   const roh = String(iso || ""), s = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : (roh ? berlinTag(roh) : "");   // ein Zeitstempel (Lehre, Verlauf, Schluss) gehört zu SEINEM Berliner Tag ; ein reiner Tag (Zeitraum) bleibt, wie er ist
@@ -485,7 +485,7 @@ export default function ErfahrungAbschnitt({
   };
 
   const onSchreiben = async (payload) => {
-    try { return melde(await lehrenRepository.lehreSchreiben(payload), "Lehre festgehalten"); }
+    try { const { antwort, ok } = festhaltenAntwort(await lehrenRepository.lehreSchreiben(payload)); return melde(antwort, ok); }   // mod-erfahrung 6 : « festgehalten » nur, wenn geschrieben wurde
     catch (e) { return { refus: { text: (e && e.message) || "Aktion fehlgeschlagen" } }; }
   };
   const onSchliessen = async (lehre) => {
