@@ -1226,7 +1226,7 @@ const _lnManagementRepositoryRoh = {
     const gleicheZiele = !!altMehr && Array.isArray(altMehr.ziele)
       && altMehr.ziele.length === ziele.length
       && altMehr.ziele.every((x, i) => x.baustelleKey === ziele[i].baustelleKey)
-      && String(altMehr.note || "") === String(note || "");
+      && String(altMehr.note || "") === String(note || "") && String(altMehr.zr_von || "") === String(zrVon || "") && String(altMehr.zr_bis || "") === String(zrBis || "") && String(altMehr.anr || "") === String(anr || "") && altMehr.modus === (modus === "anr" ? "anr" : "zeitraum");   // MOD-LN 1111 · 14
     if (gleicheZiele) return { zuordnung: z, rec: altMehr };
     await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : un mois clos ne bouge jamais
     const rec = {

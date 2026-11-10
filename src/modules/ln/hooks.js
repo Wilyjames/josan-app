@@ -216,8 +216,8 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // Les Vorschläge des AUTRES semaines sont comptés ici pour que l'écran
   // puisse les NOMMER au lieu d'annoncer « alles zugeordnet ».
   const rechnungFremdeWochen = useMemo(
-    () => vorschlaegeAndereWochen((data && data.weeks) || [], week && week.tag, rechnreg, zuordnungQ.data || {}),
-    [data, week, rechnreg, zuordnungQ.data]);
+    () => vorschlaegeAndereWochen((data && data.weeks) || [], week && week.tag, rechnreg, zuordnungQ.data || {}, finQ.data),
+    [data, week, rechnreg, zuordnungQ.data, finQ.data]);
 
   // Refs pour garder des callbacks stables malgré le flux de props legacy.
   const ref = useRef({});
@@ -1046,12 +1046,12 @@ export function useLnManagement(data, week, wi, opts = {}) {
       if (!ziele.length) { toast && toast(tt("Keine Baustelle in diesem Zeitraum"), "warn"); return 0; }
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
-      await lnManagementRepository.tankbelegMehrfachZuordnen({
+      try { await lnManagementRepository.tankbelegMehrfachZuordnen({
         belegId: b.belegId, ziele: ziele.map((k) => ({ baustelleKey: k.key, baustelle: k.title })),
         note, modus: "zeitraum",
         zrVon: iso(dayDate(week.monday, Math.min(vonD, bisD))), zrBis: iso(dayDate(week.monday, Math.max(vonD, bisD))),
         akteur: ref.current.akteur,
-      });
+      }); } catch (err) { toast && toast(String((err && err.message) || err), "err"); return 0; }   // MOD-LN 1111 · 12 : mois clos ou droit absent — la porte jette, le refus se dit (avant : clic muet)
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(`${tt("Tankbeleg per Zeitraum →")} ${ziele.length} ${tt("Baustellen")} ✓`);
@@ -1065,13 +1065,13 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
       const iso = (dd) => (dd instanceof Date ? isoDay(dd) : dd || null);
       const hatZr = vonD != null && bisD != null;
-      await lnManagementRepository.tankbelegMehrfachZuordnen({
+      try { await lnManagementRepository.tankbelegMehrfachZuordnen({
         belegId: b.belegId, ziele: ziele.map((k) => ({ baustelleKey: k.key, baustelle: k.title })),
         note, modus: "anr", anr: String(anr).trim(),
         zrVon: hatZr ? iso(dayDate(week.monday, Math.min(vonD, bisD))) : null,
         zrBis: hatZr ? iso(dayDate(week.monday, Math.max(vonD, bisD))) : null,
         akteur: ref.current.akteur,
-      });
+      }); } catch (err) { toast && toast(String((err && err.message) || err), "err"); return 0; }   // MOD-LN 1111 · 12 : mois clos ou droit absent — la porte jette, le refus se dit (avant : clic muet)
       tbZuordnungQ.refetch();
       verlaufQ.refetch();
       toast && toast(`${tt("Tankbeleg · A-Nr.")} ${String(anr).trim()} → ${ziele.length} ${tt("Baustellen")} ✓`);
@@ -1226,7 +1226,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // laissait, sur un refus, un chantier sans facture au plan et une
       // Zuordnung intacte au magasin.
       try {
-        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), tage: e.tage });
+        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), tage: e.tage, nr: e.rechnr });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return;
