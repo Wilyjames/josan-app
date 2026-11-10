@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 10.11 22:53Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 10.11 22:57Z
 
 **a. Prod** : coord/train-ecrans-5 = `de4da92466`. Train 27+28 déployé le 10.11 à 22:27Z, staging + prod, `index-C05JbMFv.js` sur les 3 URL (josan-cockpit.de, www, staging workers.dev), 133 fichiers. Rien d'autre déployé depuis le 26c.
 
@@ -494,8 +494,8 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 - Invariants vérifiés sur cette tête : App.jsx 22520, styles.js 21440, roles.js 1901 ; `db-manifest vergleich` 0 écart.
 
 **c. Migrations et fonctions**
-- **En prod ET staging** (phrases de Wilfrid des 10.11) : 20261110110100, 110200, 110300, 110400, 110500, 110700, 110900, 111000, 111100. Manifeste de prod réécrit (732), 0 écart.
-- **Posées en STAGING le 10.11 à 22:53Z (code 0, registre relu) ; PROD : attendent la phrase de Wilfrid** (train 29, code tolérant avant/après) : 20261110112000 (Sperre : miroir serveur de l'exemption, version restreinte du lot I), 20261110120000 (le MA écrit sa ligne ; interrupteur `read_from` AUS, runbook docs/schalter/eigen-zeile.md, bascule APRÈS la pose), 20261110121000 (numéro de Klärung donné par le serveur).
+- **En prod ET staging** (phrases de Wilfrid, confirmées « Oui ») : 20261110110100, 110200, 110300, 110400, 110500, 110700, 110900, 111000, 111100 (manifeste de prod à jour pour ces neuf) ; **et depuis le 10.11 à 22:57Z : 20261110112000, 20261110120000, 20261110121000** (staging puis prod, code 0, registre relu). Pour ces trois : le manifeste de prod reste à réécrire dans le train 29 (`node scripts/db-manifest.mjs produktion --schreiben`, puis les retirer d'`ausstehend`, `vergleich` 0) — à faire quand le banc entier a fini de lire l'arbre. L'interrupteur de 120000 (`read_from`, eigen-zeile) est AUS : ne le basculer qu'après le déploiement du train 29, selon docs/schalter/eigen-zeile.md, staging d'abord.
+- **Aucune migration du train 29 n'attend plus** de phrase de Wilfrid.
 - **Toujours hors prod** : 20261105030100.
 - **Fonctions edge** : admin-accounts v14 et notify v10 sont en STAGING (10.11 22:26Z). PROD NON FAITE : le garde de ma session a refusé ; commandes données à Wilfrid (`node scripts/v10/balayage/rz-fonction-deployer.mjs production admin-accounts`, puis `… production notify`). kartenlink : déployée NULLE PART (importe ./regeln.js ; l'outil n'envoie qu'index.ts).
 - Migrations des lots A–M : écrites sur leurs branches, posées nulle part (voir d).
@@ -513,7 +513,7 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 | a/lot-g-offline-nummern-1111 | e490b0b54b | 3 | 20261111107000  | 10.11 22:41 |  |
 | a/lot-h-banc-rapide-1111 | 5dd407ef20 | 1 |  | 10.11 23:40 |  |
 | a/lot-i-sperre-strikt-1111 | 2bae150903 | 4 | 20261110112000  | 10.11 23:28 |  |
-| a/lot-j-geld-sicht-1111 | 8a4ad59a11 | 3 | 20261111109000 20261111109100  | 10.11 23:27 |  |
+| a/lot-j-geld-sicht-1111 | 71946aeae5 | 4 | 20261111109000 20261111109100  | 10.11 23:56 |  |
 | a/lot-k-paie-reste-1111 | 580ebf5e06 | 13 | 20261110121000  | 10.11 23:43 |  |
 | a/lot-l-sicherheit-1111 | 272b8060ae | 6 | 20261111111000 20261111111100 20261111111200 20261111111300  | 10.11 23:27 |  |
 | a/lot-m-ma-schnell-1111 | 90bd45f622 | 4 |  | 10.11 23:39 |  |
@@ -540,7 +540,7 @@ But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaill
 - Audits (50, `a/mod-<nom>-1111`), revues (50, `a/rev-<nom>-1111`, **ne fondre que la revue d'un domaine**), parcours (100, `a/parcours-NNN-1111`, bancs ROUGES VOULUS, ne pas fondre tels quels) : missions MISSION-AUDIT-MODUL / MISSION-REVUE / MISSION-PARCOURS-1111.md. Consigne de Wilfrid (22:45Z) : les laisser finir en profondeur avant de fondre.
 - Les 100 parcours sont créés (22:50Z). **7 chefs de groupe** (agents du coordinateur, depuis 22:55Z) suivent toutes les fenêtres toutes les ~20 min : ils transmettent la consigne « pousse ton WIP régulièrement », relancent les fenêtres arrêtées, préviennent la revue quand l'audit finit, et envoient chaque faute d'un parcours à la revue du domaine concerné. Ils vivent dans la session du coordinateur : au signal « rends la main à A », ils s'arrêtent avec elle ; leurs relevés sont recopiés ici à ce moment-là.
 
-Audits `a/mod-*-1111` poussés : 42/50 · revues `a/rev-*-1111` : 12/50 · parcours `a/parcours-*-1111` : 0/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+Audits `a/mod-*-1111` poussés : 42/50 · revues `a/rev-*-1111` : 13/50 · parcours `a/parcours-*-1111` : 0/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
 
 **e. Numéros**
 - Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).
