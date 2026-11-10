@@ -58,7 +58,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
   };
   const check = async (s) => {
     try {
-      await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle });
+      await sa.checkinBuchen({ zuweisungRef: s.ref, mitarbeiterId: me.id, startIso: s.startIso, baustelle: s.baustelle, mitarbeiterName: me.name });
       toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
     } catch (e) { toast && toast(tt(e.message), "err"); return false; }
     await melden(s, "vorort");

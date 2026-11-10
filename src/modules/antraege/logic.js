@@ -980,3 +980,25 @@ export function checkinRef(week, e, maId) {
   return `${week && week.tag}:${e && e.block}:${e && e.tag}:${maId}`;
 }
 
+
+// ============================================================
+//  11.11.2026 · CORRECTIFS ANTRAEGE — trois aides pures, posées EN FIN de
+//  fichier (des bancs citent les lignes du dessus par leur numéro).
+// ============================================================
+/** F15 — le NOM sous lequel `maId` est planifié dans cette Schicht (bloc,
+ *  jour) : la cellule qui porte son identifiant, gemeldet (`maId`) ou
+ *  abgerechnet (`abMaId`). "" si le plan ne le connaît pas par identifiant.
+ *  Un Antrag Urlaub/Krank ne porte que `name` : c'est par ce nom que la
+ *  porte du check-in retrouve l'absence accordée. */
+export function checkinPlanName(week, ort, maId) {
+  const id = clean(maId);
+  const block = week && ort && Array.isArray(week.blocks) ? week.blocks[ort.block] : null;
+  if (!id || !block || !Array.isArray(block.pers)) return "";
+  for (const p of block.pers) {
+    const z = (p && Array.isArray(p.perDay) && p.perDay[ort.tag]) || null;
+    if (!z) continue;
+    if (clean(z.abMaId) === id && clean(z.abgerechnet)) return clean(z.abgerechnet);
+    if (clean(z.maId) === id && clean(z.gemeldet)) return clean(z.gemeldet);
+  }
+  return "";
+}
