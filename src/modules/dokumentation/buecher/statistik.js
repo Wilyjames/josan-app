@@ -19,7 +19,7 @@ import {
 
 export const ST_DOMAENEN = ["statistik"];
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
-const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${Math.round(Number(x) * 1000) / 10} %`);
+const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${String(Math.round(Number(x) * 1000) / 10).replace(".", ",")} %`);   // mod-dokumentation 11 (11.11.2026) : « 12,5 % », la virgule allemande
 
 /**
  *  @param welt  { rent: { zeilen, summe, pauschal }, kostenListe: [], eigeneKosten: [], entscheidungen: [], regeln: {}, rechnungen: [], verlauf }

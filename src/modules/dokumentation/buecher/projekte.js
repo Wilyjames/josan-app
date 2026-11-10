@@ -14,7 +14,7 @@ import {
 
 export const PJ_DOMAENEN = ["projekte"];
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
-const OFFEN = /erfasst|pruefung|eingereicht/i;
+const OFFEN = /erfasst|pruefung|eingereicht/i; const STUFE_WORT = { ok: "im Rahmen", warnung: "Warnung ab 80 %", ueber: "überschritten", ohne_preis: "nicht messbar: kein Katalogpreis für die geleisteten Stunden", offen: "kein Budget hinterlegt" };   // mod-dokumentation 11 (11.11.2026) : le mot, jamais la clé
 
 /**
  *  @param welt  { projekte, nachtraege, kataloge, weeks, verlauf }
@@ -65,7 +65,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     bloecke.push(postenTabelle(`Budget ${p.name || p.nummer}`, [
       ["Kunde", p.kunde || "—"], ["Nummer", p.nummer || "—"], ["Status", p.status || "laufend"],
       ["Budget (Auftrag)", euro(budget.basis)], ["Nachträge genehmigt", euro(budget.nachtrag)], ["Budget gesamt", euro(budget.gesamt)],
-      ["Verbraucht (Ist)", euro(budget.verbraucht)], ["Rest", euro(budget.rest)], ["Verbrauch", budget.quote == null ? "—" : `${Math.round(budget.quote * 100)} % (${budget.stufe})`],
+      ["Verbraucht (Ist)", euro(budget.verbraucht)], ["Rest", euro(budget.rest)], ["Verbrauch", budget.quote == null ? (budget.stufe === "ohne_preis" ? STUFE_WORT.ohne_preis : "—") : `${Math.round(budget.quote * 100)} % (${STUFE_WORT[budget.stufe] || budget.stufe})`],
       ["Geleistete Stunden", ist && ist.gesamtStunden != null ? `${rund2(ist.gesamtStunden)} h` : "—"],
       ["Nachträge offen", meineNt.filter((n) => OFFEN.test(String(n.status))).length],
     ]));
