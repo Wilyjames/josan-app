@@ -547,7 +547,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
 
   // Eröffnung / Schluss : ce qui était déjà ouvert AVANT la période, et ce qui l'est à sa fin.
   const vorher = schichtenDerPeriode(welt, { von: "0000-01-01", bis: spanne.von < "0001" ? spanne.von : tagVon(spanne.von) })
-    .filter((e) => e.datum < spanne.von && e.datum >= tagVonMinus(spanne.von, 120));
+    .filter((e) => e.datum < spanne.von && e.datum >= tagVonMinus(spanne.von, 120) && fokusPasst(fokus, e.baustelle, e.name, e.kunde, e.anr));   // mod-dokumentation 2 (11.11.2026) : le Rückstand d'ouverture porte le MÊME Fokus que le livre
   const offenVorher = (l) => ({
     durch: l.filter((e) => !(e.durch && e.durch.st && e.durch.st !== "offen") && !e.storniert).length,
     ln: l.filter((e) => !e.lnVorhanden && !e.storniert).length,
