@@ -350,7 +350,7 @@ const _roh = {
       const A = (await sGet("state:anwesen", {})) || {};
       vorher = A[k] || null;
     }
-    const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
+    const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.st) === "abwesend" && clean(vorher.grund)) || "";   // audit 11.11 : seul le motif d'une ABSENCE se reconduit — celui resté sur une case « anwesend » (écrite avant) ne qualifie pas l'absence suivante
     // Le motif RECONDUIT — jamais celui de l'appelant : `sakraFehler` vient de
     // refuser tout motif venant du téléphone. Ce nom-là est distinct du
     // paramètre `grund` pour que personne ne puisse les confondre en relisant.
@@ -409,7 +409,7 @@ const _roh = {
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund }));
 
-    const st = clean(status), g = clean(grund);
+    const st = clean(status), g = clean(status) === "abwesend" ? clean(grund) : "";   // audit 11.11 : le motif appartient à l'ABSENCE — « anwesend » gardait « krank » (le champ de l'écran), et la Meldung suivante du Sakra le ressortait comme qualification
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const k = ortSchluessel(ort);
@@ -436,7 +436,7 @@ const _roh = {
     await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_qualifiziert",
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
-      nachher: st, grund: g || null,
+      nachher: st, grund: clean(grund) || null,
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: { kanal } });
