@@ -7,6 +7,7 @@
 //  Par onglet : temps jusqu'à l'écran stable (dernière mutation du DOM après le
 //  tap), requêtes Supabase (nombre, octets) à la 1re ouverture et au RETOUR,
 //  tâches longues > 50 ms, nœuds du DOM, images sans dimensions / non paresseuses.
+//  --chat-bilanz : allume read_from["chat:bilanz"] = "server" dans le monde de banc (mesure seulement).
 //  --faden N : chaque fil de chantier demandé par l'app reçoit N messages inventés ; le banc
 //  ouvre alors le fil dans Team et mesure 20 frappes dans la saisie (ms par frappe, tâches longues).
 //
@@ -45,6 +46,8 @@ const APP = `http://${HOST}:${PORT}/`;
 
 let db;
 try { ({ db } = await weltBauen({ log: (s) => console.error("[welt] " + s), lesetuer: process.argv.includes("--lesetuer") ? LESETUER_STAGING : null })); } catch (e) { kaputt("welt", e); }
+// --chat-bilanz : l'interrupteur existant read_from["chat:bilanz"] = "server" (EXT-32 P11, éteint par défaut) — pour chiffrer ce qu'il épargne
+if (process.argv.includes("--chat-bilanz")) await db.query(`insert into public.app_config (key, value) values ('read_from', '{"chat:bilanz":"server"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value`);
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 const konto = KONTEN.find((k) => k.drole === "mitarbeiter");
 
