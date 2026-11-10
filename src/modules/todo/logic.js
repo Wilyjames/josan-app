@@ -223,7 +223,7 @@ const isoInTagen = (n, now = new Date()) =>
 // ============================================================
 const ZUM_TAG = (d) => {
   if (!d) return null;
-  const t = d instanceof Date ? d.getTime() : Date.parse(String(d).length === 10
+  const t = d instanceof Date ? TAG_ODER_INSTANT(d) : Date.parse(String(d).length === 10
     ? String(d) + 'T00:00:00Z' : String(d));
   return Number.isNaN(t) ? null : t;
 };
@@ -504,4 +504,72 @@ export function selbstTodo(f, { rolle, id } = {}) {
     deadline: frist == null ? null : new Date(frist).toISOString(),
     quelle: "selbst",
   };
+}
+
+// ------------------------------------------------------------
+//  MOD-TODO 2 (11.11.2026) — UN JOUR PASSÉ EN `Date` RESTE UN JOUR.
+//
+//  `fristAusEreignis` reçoit ses dates sous deux formes : un texte
+//  (« 2026-11-13 », lu en minuit UTC — la signature du « jour nu » que
+//  `fristVorbei` reconnaît) ou une `Date`. Les deux producteurs qui passent
+//  une `Date` (`dayDate` : la Rechnung manquante, la Schicht non confirmée)
+//  donnent MINUIT LOCAL. `d.getTime()` en faisait un instant à 23:00 UTC la
+//  veille : l'échéance n'avait plus la signature d'un jour, `fristVorbei` la
+//  jugeait à la seconde, et la proposition « bis 16.11. » portait déjà
+//  « überfällig » le 16.11 à 00:00 — un jour trop tôt, à côté d'une sœur née
+//  d'un texte qui, elle, gardait sa journée entière.
+//  Une `Date` posée exactement sur minuit local EST un jour : on rend le
+//  minuit UTC de ce jour-là. Une `Date` qui porte une heure garde son instant.
+// ------------------------------------------------------------
+function TAG_ODER_INSTANT(d) {
+  const nurTag = d.getHours() === 0 && d.getMinutes() === 0 && d.getSeconds() === 0 && d.getMilliseconds() === 0;
+  return nurTag ? Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) : d.getTime();
+}
+
+// ------------------------------------------------------------
+//  MOD-TODO 3 (11.11.2026) — LES ZONES DE « MEINE AUFGABEN ».
+//
+//  L'écran rangeait dans « offen » tout ce qui n'était pas `erledigt` : une
+//  tâche `geprueft`, `storniert` ou `verworfen` dont la Frist était passée
+//  restait donc pour toujours sous « HEUTE ZU ERLEDIGEN (inkl. überfällig) »,
+//  avec ses boutons absents — une ligne à faire que personne ne peut faire.
+//  Les états OUVERTS sont ceux de la maison (koordination `istOffen`) ; ce
+//  qui est fini (erledigt, geprüft) et ce qui est abandonné (storniert,
+//  verworfen) ont chacun leur bac, comme `offeneFristen` l'a tranché le 02.09.
+// ------------------------------------------------------------
+const OFFENE_STATUS = ["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"];
+export const istOffeneAufgabe = (t) => !!t && OFFENE_STATUS.includes(t.status);
+
+/** Les cinq bacs de l'écran, dans l'ordre reçu. `heuteIso` = jour local. */
+export function aufgabenZonen(liste, heuteIso) {
+  const alle = (liste || []).filter(Boolean);
+  const offen = alle.filter(istOffeneAufgabe);
+  return {
+    heute: offen.filter((t) => deadlineTag(t) && deadlineTag(t) <= heuteIso),
+    mitFrist: offen.filter((t) => deadlineTag(t) && deadlineTag(t) > heuteIso),
+    ohneFrist: offen.filter((t) => !deadlineTag(t)),
+    erledigt: alle.filter((t) => ["erledigt", "geprueft"].includes(t.status)),
+    abgebrochen: alle.filter((t) => ["storniert", "verworfen"].includes(t.status)),
+  };
+}
+
+// ------------------------------------------------------------
+//  MOD-TODO 4 (11.11.2026) — « ORGANISATION VORSCHLAGEN » SUIT LA PORTE.
+//
+//  La carte n'offrait le champ que pour `offen` et `in_arbeit`. Or une tâche
+//  attribuée naît souvent `zugewiesen` (Team, panneau « Zuweisen ») : l'onglet
+//  « Fristen » comptait « 1 wartet auf deine Zusage — jemand rechnet damit »
+//  (`offeneFristen` : toute tâche ouverte sans organisation) et la carte
+//  n'offrait AUCUN moyen de répondre. La porte (`todoOrganisation`) accepte
+//  tous les états ouverts tant que rien n'est accepté : la carte aussi.
+// ------------------------------------------------------------
+export function organisationMoeglich(t) {
+  return !!t && t.quelle === "zugewiesen" && t.organisationStatus !== "akzeptiert" && istOffeneAufgabe(t);
+}
+
+/** MOD-TODO 9 — le titre d'une anomalie de coût nomme la personne aussi quand
+ *  la demande ne porte que `name` (le test lisait `mitarbeiter` seul). */
+export function kostenAnomalieTitel(a) {
+  const wer = clean((a && (a.mitarbeiter || a.name)) || "");
+  return `Tankbeleg-Differenz auffällig${wer ? ": " + wer : ""}`;
 }
