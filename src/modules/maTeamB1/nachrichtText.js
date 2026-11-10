@@ -21,7 +21,7 @@ export const PLI_ZEICHEN = 620;
 // Un astérisque de liste (« * Punkt ») ou une multiplication (« 5 * 3 ») n'est pas du gras :
 // la borne ouvrante colle à son contenu, la fermante aussi, et le contenu n'est pas vide.
 const MARKEN = [["*", "stark"], ["_", "kursiv"], ["~", "durch"], ["`", "code"]];
-const WORTGRENZE = /[\s(\[{"'¿¡]/;
+const WORTGRENZE = /[\s([{"'¿¡]/;
 
 /** Vrai si le signe en `i` peut OUVRIR une marque : début de texte ou précédé d'un blanc / d'une ouvrante. */
 const darfOeffnen = (s, i) => i === 0 || WORTGRENZE.test(s[i - 1]);
