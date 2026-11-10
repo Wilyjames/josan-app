@@ -6,7 +6,8 @@
 // le fait déjà (src/modules/navigation/NavFaden.jsx:17, « VARIANTE »).
 //
 // PARCOURS 020 (Teamleiter, téléphone 390×844, 11.11.2026), monde de banc local : loupe → « Archiv » →
-// « Nichts gefunden. » ; « Konto » → « Mein Konto · Bildschirm · TEAM » ; « Lage » → « Bildschirm · SMART ».
+// « Nichts gefunden. » ; « Konto » → « Mein Konto · Bildschirm · TEAM » ; « Lage » → « Bildschirm · SMART » ;
+// au bureau, « ma » met « Lage » en tête (le code caché « SMART » contient « ma »).
 // Les entrées `schirme` sont celles qu'App.jsx:5603 construit depuis NAV (App.jsx:3483-3500).
 import { describe, it, expect } from "vitest";
 import { sucheAlles } from "../../lib/globalSuche.js";
@@ -16,6 +17,7 @@ const SCHIRME = [
   { view: "dokumentation", label: "Dokumentation", gruppe: "PROTOKOLL" },
   { view: "konto", label: "Mein Konto", gruppe: "TEAM" },
   { view: "finanzen", label: "Kosten & Erlöse", gruppe: "STEUERUNG" },
+  { view: "lage", label: "Lage", gruppe: "SMART" },
 ];
 const allow = SCHIRME.map((s) => s.view);
 const bildschirme = (q) => sucheAlles(q, { schirme: SCHIRME, allow }).filter((r) => r.art === "Bildschirm");
@@ -32,6 +34,9 @@ describe("PARCOURS 020 · la loupe parle avec les mots de la barre latérale", (
     expect(konto && konto.sub).toBe("Mein Konto");
     const verlauf = bildschirme("verlauf").find((r) => r.view === "verlauf");
     expect(verlauf && verlauf.sub).toBe("Protokoll & Archiv");
+  });
+  it("« ma » ne trouve pas « Lage » par le code caché « SMART » (bureau : 1er résultat de « ma » = Lage)", () => {
+    expect(bildschirme("ma").map((r) => r.view)).not.toContain("lage");
   });
   it("témoin : le verrou `allow` tient toujours (écran hors profil absent)", () => {
     expect(sucheAlles("verlauf", { schirme: SCHIRME, allow: ["konto"] }).filter((r) => r.art === "Bildschirm")).toEqual([]);
