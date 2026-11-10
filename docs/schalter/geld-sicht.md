@@ -1,0 +1,92 @@
+# Geld-Sicht (`geld_sicht.<Teil>`): Beträge gehen nur an Profile mit dem Recht
+
+Stand: Lot J, 11.11.2026, Zweig `a/lot-j-geld-sicht-1111`. Migrationen `20261111109000_geld_sicht_rechte.sql`, `20261111109100_geld_sicht_schalter.sql`. Client `src/lib/geldSicht.js`. Bänke: `src/__tests__/lot-j-geld-sicht/geld-sicht-pglite.test.js` (Server), `geld-sicht-client.test.js` (Verhalten im Client).
+
+Regel des Inhabers für dieses Lot: **kein Recht wird ohne seine Entscheidung entzogen.** Alles, was einem Profil weniger liefert als heute, steht hinter einem Schalter. Standard ist AUS. AUS heißt: Verhalten wie heute, byte-gleich (Bank: „AUS = vorher“, Konto für Konto).
+
+## Die vier Schalter
+
+Jeder Schalter ist ein Wert in `app_config.read_from`. Fehlt er oder steht etwas anderes als `"ein"`, ist er AUS.
+
+| Schalter | Was EIN bewirkt | Wo | Wer bekommt dann weniger |
+|---|---|---|---|
+| `geld_sicht.material` | Die Beträge des Mietmaterials (Preis, Nebenkosten, Kaution, Endkosten, Mietschein — auch in der Audit-Spur der Mietvorgänge) verlassen den Server nur noch für Profile mit dem Recht `material.miete_geld`. Alle anderen Dispo-Profile erhalten `state:material` ganz, nur ohne diese Felder. | Server (Lesematrix + Part) | Jedes Dispo-Profil ohne `material.miete_geld`. Heute: Teamleiter, QM, Fuhrpark, Verwaltung, Einsatzplaner, Statistiker, Kraftstoff, LN-Management, Unterkunft, Fahrgemeinschaft, Projektmanager. |
+| `geld_sicht.vorschuss` | Der Betrag eines fremden Vorschusses folgt dem Recht `antraege.vorschuss_betrag_sehen` statt `lohn.betraege_lesen` (Server), und Bildschirm, Suche, Warteschlange und Glocke fragen dasselbe Recht (Client). | Server + Client | Server: niemand, solange die Saat steht (dieselben drei Rollen tragen beide Rechte). Client: jedes Profil ohne das Recht — heute sehen alle außer der Einsatzleitung den Betrag *auf dem Schirm*, wenn der Server ihn liefert. |
+| `geld_sicht.potenzial` | Die Glocke „Entscheidung nötig“ (Statistik) nennt das Potenzial in € nur noch, wenn das Empfänger-Profil die Rentabilität öffnen darf (`ansicht.rentab`). Die Glocke selbst kommt weiter an. | Client (beim Absender) | Empfänger ohne Rentabilität. Heute: Einsatzleitung, Verwaltung, Kraftstoff, Fuhrpark. |
+| `geld_sicht.doku` | Ein Geld-Buch (Wirtschaftsbuch der Statistik; Lohnbuch in der vollen Fassung) lässt sich nicht mehr an einen Empfänger ohne Beträge-Recht senden. Das Lohnbuch geht weiter in der Fassung „ohne Beträge“ an den Teamleiter (Entscheidung ③, unverändert). | Client (Sende-Tür) | Teamleiter: bekommt das Wirtschaftsbuch nicht mehr zugesandt. |
+
+Der Mitarbeiter ist von keinem Schalter betroffen: seine Part von `state:material` enthält seit 20261110110100 kein Mietmaterial, und seinen eigenen Vorschuss liest er immer.
+
+## Was die Migrationen ohne Schalter tun (nur Hinzufügen)
+
+- `material.miete_geld` in `role_permissions` für administrator, geschaeftsfuehrung, lohn, materialwirtschaft, einsatzleiter — genau die Profile der bisherigen Liste `MIETE_GELD_ROLLEN`. Der Bildschirm fragt ab jetzt das Recht; die Liste ist Saat und Rückfall vor der Migration.
+- `antraege.vorschuss_betrag_sehen` für administrator, geschaeftsfuehrung, lohn.
+- Eine entschärfte Lesezeile für `state:material`, die Regel der Part, die Funktionen `geld_sicht_an`, `geld_sicht_abgleichen` und der Auslöser `trg_95_geld_sicht_abgleich` auf `app_config`.
+
+Kein bestehendes Recht wird entzogen, keine bestehende Funktion neu definiert.
+
+## Reihenfolge: zuerst Staging, dann Prod
+
+1. Code ausliefern (der Client läuft vor und nach den Migrationen gleich).
+2. Migration `20261111109000`, dann `20261111109100`.
+3. Prüfen, dass nichts scharf ist:
+
+```sql
+select public.geld_sicht_abgleichen();
+-- {"material": false, "vorschuss": false, "vorschuss_recht": "lohn.betraege_lesen", "geaendert": {alles 0}}
+select rolle from public.role_permissions where permission = 'material.miete_geld' order by 1;        -- 5 Rollen
+select rolle from public.role_permissions where permission = 'antraege.vorschuss_betrag_sehen' order by 1;  -- 3 Rollen
+```
+
+4. Entscheidung des Inhabers je Profil einholen (Liste unten). Erst danach einen Schalter umlegen.
+
+## Einen Schalter umlegen (ein Befehl, kein Deploy)
+
+```sql
+update public.app_config set value = value || '{"geld_sicht.material": "ein"}'::jsonb where key = 'read_from';
+select public.geld_sicht_abgleichen();   -- zur Kontrolle: "material": true, geaendert alles 0 (der Auslöser hat schon abgeglichen)
+```
+
+Für `vorschuss`, `potenzial`, `doku` denselben Befehl mit dem jeweiligen Namen. Der Server wirkt sofort. Die Browser lesen die Karte spätestens nach 5 Minuten neu (betrifft `vorschuss` auf dem Schirm, `potenzial`, `doku`).
+
+Wer vorher ein Profil ausnehmen will, gibt ihm im Rechte-Schirm (oder per SQL) das Recht, bevor er umlegt:
+
+```sql
+insert into public.role_permissions (rolle, permission) values ('teamleiter', 'material.miete_geld') on conflict do nothing;
+```
+
+### Probe nach dem Umlegen (Staging, zwei Konten)
+
+- `material`: als Teamleiter Material → Mietmaterial öffnen. Die Vorgänge stehen da, Beträge zeigen „—“. Im Netz-Tab enthält die Antwort zu `state:material` kein `preis`, `nebenkosten`, `endkosten`, `anhangId` in `miete`. Als Materialwirtschaft: alles wie vorher. Als Fuhrpark eine Notiz an einem Mietvorgang ändern, dann als Materialwirtschaft prüfen: Preis und Nebenkosten unverändert.
+- `vorschuss`: als Verwaltung Anträge öffnen: Vorschuss sichtbar, ohne Betrag. Als Lohn: mit Betrag. Als Mitarbeiter: eigener Betrag sichtbar.
+- `potenzial`: in der Statistik eine Entscheidung mit Potenzial für die Einsatzleitung vorschlagen; die Glocke der Einsatzleitung nennt Problem und Vorschlag, keinen Betrag.
+- `doku`: Statistik-Dokumentation an den Teamleiter senden: Meldung „Dieses Buch enthält Beträge …“, nichts wird gesendet. An die Geschäftsführung: geht.
+
+## Rollback: Schalter aus (sofort)
+
+```sql
+update public.app_config set value = value - 'geld_sicht.material' where key = 'read_from';
+select public.geld_sicht_abgleichen();   -- "material": false
+```
+
+Danach liest jedes Profil wieder wie vor dem Umlegen (Bank „RETOUR“). Es geht nichts verloren: der Schalter ändert nur, was gelesen wird.
+
+## Bekannte Grenzen (vor dem Umlegen lesen)
+
+- **Fuhrpark schreibt das Lager, trägt aber `material.miete_geld` nicht.** Bei `geld_sicht.material = ein` kann er einen Mietvorgang weiter ändern; Preis und Nebenkosten bleiben dabei serverseitig erhalten. Legt er einen *neuen* Mietvorgang an, wird dieser ohne Preis gespeichert (heute: Preis 0). Bestätigt er eine Rückgabe, bleiben die Endkosten leer, bis ein Geld-Profil den Vorgang speichert. Entscheidung: Fuhrpark das Recht geben, oder das Anlegen den Geld-Profilen lassen.
+- **`potenzial` und `doku` wirken im Browser des Absenders.** Ein Gerät mit altem Code (PWA im Cache) sendet bis zu seinem Update wie vorher. Der Server prüft diese beiden Wege nicht.
+- **Die Glocke eines neuen Vorschuss-Antrags** wird im Browser des Mitarbeiters geschrieben; für sie gilt dasselbe.
+- **Schon zugestellte Glocken und schon gesendete Dokumente** bleiben, wie sie sind. Kein Schalter ändert gespeicherte Daten.
+- **Das Wirtschaftsbuch im Archiv** (Dokumentation → Archiv) bleibt für den Teamleiter lesbar: er trägt heute `statistik.select`, `rentabilitaet.select` und `ansicht.rentab`, liest die Zahlen also auch direkt in der Statistik. `geld_sicht.doku` sperrt nur das Zusenden. Soll er die Zahlen gar nicht sehen, ist das eine Entscheidung über diese drei Rechte, nicht über diesen Schalter.
+
+## Entscheidungen des Inhabers, Profil für Profil
+
+| Frage | Betroffene Profile | Heute | Bei EIN |
+|---|---|---|---|
+| Mietmaterial-Beträge (`geld_sicht.material`) | Teamleiter, QM | erhalten die Beträge im Netz, der Schirm zeigt „—“ | erhalten sie nicht mehr |
+| | Fuhrpark, Verwaltung, Einsatzplaner, Statistiker, Kraftstoff, LN-Management, Unterkunft, Fahrgemeinschaft, Projektmanager | erhalten die Beträge im Netz (der Wächter der Glocke liest `state:material`) | erhalten sie nicht mehr |
+| | Fuhrpark (schreibt das Lager) | — | siehe Grenze oben: Recht geben oder nicht? |
+| Vorschuss-Betrag (`geld_sicht.vorschuss`) | Teamleiter, Verwaltung und alle übrigen außer Einsatzleitung | Server liefert ihn nicht (nur Administrator, GF, Lohn); der Schirm würde ihn zeigen | Schirm, Suche, Glocke folgen dem Recht |
+| | Einsatzleitung | nie (G40) | nie, auch mit dem Recht |
+| Potenzial € in der Glocke (`geld_sicht.potenzial`) | Einsatzleitung, Verwaltung, Kraftstoff, Fuhrpark | Betrag in der Glocke | Glocke ohne Betrag |
+| Geld-Buch zusenden (`geld_sicht.doku`) | Teamleiter | bekommt das Wirtschaftsbuch ganz, das Lohnbuch ohne Beträge | Wirtschaftsbuch nicht mehr; Lohnbuch ohne Beträge wie bisher |
