@@ -74,5 +74,9 @@ describe("① « 7:00 » et « 07:00 » sont la même heure", () => {
     expect(zeitAnders("abc", "abc")).toBe(false);
     expect(zeitAnders("abc", "07:00")).toBe(true);
     expect(zeitAnders("07:00", null)).toBe(true);
+    // Une plage n'est pas une heure : « 07:00–15:00 » ne vaut pas « 07:00 ».
+    expect(zeitAnders("07:00–15:00", "07:00")).toBe(true);
+    expect(zeitAnders("07:00xyz", "07:00")).toBe(true);
+    expect(zeitAnders(" 7:00 ", "07:00")).toBe(false);
   });
 });

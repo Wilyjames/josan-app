@@ -35,13 +35,23 @@ describe("S119-1 · un seul lecteur de l'horaire du Kasten", () => {
     expect("07:00–15:00".split("-")).toEqual(["07:00–15:00"]);
   });
 
+  // 11.11.2026 · MOD-DF-1111 ① — REECRIT, AUSSI STRICT. Ce cas epinglait le
+  // defaut d'AVANT sur `schichtDifferenz` elle-meme : « 07.00 » face a « 07:00 »
+  // y valait un ecart. La comparaison se fait desormais en MINUTES
+  // (`zeitAnders`, differenz.js) : la meme heure sous deux ecritures n'est plus
+  // un ecart, meme pour un appelant qui lirait encore le Kasten a l'ancienne.
+  // Ce que `split("-")` ne sait toujours pas lire — le tiret cadratin, qui
+  // laisse « 07:00–15:00 » entier dans `von` — reste, lui, un ecart : une plage
+  // n'est pas une heure.
   for (const uhrzeit of ["07.00-15.00", "07:00–15:00"]) {
-    it(`« ${uhrzeit} » : l'ancienne lecture inventait un ecart d'heures`, () => {
+    it(`« ${uhrzeit} » : l'ancienne lecture — le point ne fait plus d'ecart, le tiret cadratin si`, () => {
       const [pv, pb] = String(uhrzeit).split("-").map((x) => (x || "").trim());
       const alt = schichtDifferenz({
         plan: { personen: PERSONEN, von: pv, bis: pb }, ist: reelleSchicht(uhrzeit) });
-      expect(alt.wieGeplant).toBe(false);
-      expect(alt.unterschiede.some((u) => u.art === "zeit")).toBe(true);
+      const nurPunkt = uhrzeit === "07.00-15.00";
+      expect([pv, pb]).toEqual(nurPunkt ? ["07.00", "15.00"] : ["07:00–15:00", undefined]);
+      expect(alt.wieGeplant).toBe(nurPunkt);
+      expect(alt.unterschiede.some((u) => u.art === "zeit")).toBe(!nurPunkt);
     });
 
     it(`« ${uhrzeit} » : avec `+"`splitUhrzeit`"+`, la journee est « wie geplant »`, () => {

@@ -19,7 +19,7 @@ const norm = (s) => clean(s).toLowerCase();
 const minuten = (hhmm) => {
   const m = String(hhmm || "").match(/^\s*(\d{1,2})[:.](\d{2})/);
   return m ? +m[1] * 60 + +m[2] : null;
-}; /** MOD-DF-1111 ① — deux heures diffèrent par leurs MINUTES, pas par leur écriture : « 7:00 » (Kasten, `splitUhrzeit` ne complète pas le zéro) et « 07:00 » (Ist, `normierteIstZeit`) sont la même heure. Illisible d'un côté : la comparaison d'avant, à l'octet. */ export const zeitAnders = (a, b) => { const x = minuten(a), y = minuten(b); return x != null && y != null ? x !== y : a !== b; };
+}; /** MOD-DF-1111 ① — deux heures diffèrent par leurs MINUTES, pas par leur écriture : « 7:00 » (Kasten, `splitUhrzeit` ne complète pas le zéro) et « 07:00 » (Ist, `normierteIstZeit`) sont la même heure. Une heure et RIEN d'autre (« 07:00–15:00 » n'en est pas une) ; illisible d'un côté : la comparaison d'avant, à l'octet. */ export const zeitAnders = (a, b) => { const hm = (t) => (/^\s*\d{1,2}[:.]\d{2}\s*$/.test(String(t ?? "")) ? minuten(t) : null), x = hm(a), y = hm(b); return x != null && y != null ? x !== y : a !== b; };
 
 // ============================================================
 //  05.09.2026 · S04 « Ist-Zeiten unter dem Regen » — LA DIFFÉRENCE ÉTAIT
