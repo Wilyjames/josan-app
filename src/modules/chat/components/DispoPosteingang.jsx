@@ -28,7 +28,7 @@
 //  `logic.js#CHAT_ABTEILUNGEN`, une seule autorité pour les deux bouts.
 // ============================================================
 import { useState, useMemo, useEffect } from "react";
-import { tt } from "../../../i18n.js";
+import { tt, activeLocale } from "../../../i18n.js";
 import { useAbteilungPosteingang } from "../hooks.js";
 import { chatRepository } from "../repository.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../logic.js";
@@ -42,8 +42,8 @@ function fmtWann(ts) {
   const heute = new Date();
   const gleicherTag = d.toDateString() === heute.toDateString();
   return gleicherTag
-    ? d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })
-    : d.toLocaleDateString(undefined, { day: "2-digit", month: "2-digit", year: "2-digit" });
+    ? d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" })
+    : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
 }
 
 export default function DispoPosteingang({ data = null, drole = null, michId = null, michName = "", schreibRechte = null, toast = null, nurLesen = false, onFaden = null }) {

@@ -8,7 +8,7 @@
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
-import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank, gruppeLesenSchlank } from "./bilderSchlank.js"; import { gruppeAnlegenEinmal } from "./gruppeAnlegen.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank, gruppeLesenSchlank } from "./bilderSchlank.js"; import { gruppeAnlegenEinmal } from "./gruppeAnlegen.js"; import { erstesZeichen } from "./zeichen.js";
 
 export const GRUPPEN_TYPEN = Object.freeze([
   { id: "allgemein", label: "Allgemein", hinweis: "Austausch im Team" },
@@ -30,7 +30,7 @@ export function gruppenText(roh) {
 }
 export const neueGruppenNachrichtId = () => "g_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
 /** Les initiales d'un groupe sans image (deux lettres au plus). */
-export const gruppenKuerzel = (name) => String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+export const gruppenKuerzel = (name) => String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(erstesZeichen).join("").toUpperCase() || "?";
 
 /** Ce que l'écran montre d'une Nachricht à confirmer. */
 export function bestaetigungZustand(n) {

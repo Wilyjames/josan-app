@@ -57,7 +57,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   // autre ne marque rien en son nom). L'état se pose dans le rappel du
   // serveur, jamais dans le corps de l'effet.
   const uebernehmen = useCallback((r) => {
-    setAntwort(r);
+    setAntwort((alt) => (r == null && alleKanalZustand(alt).mitglied ? alt : r)); // 11.11 : une relecture ratée (null) ne vide pas le fil déjà lu
     const ungelesen = alleKanalZustand(r).nachrichten.filter((n) => !n.gelesen).map((n) => n.id);
     if (ungelesen.length && !nurLesen) server.alleGelesen(ungelesen);
   }, [server, nurLesen]);

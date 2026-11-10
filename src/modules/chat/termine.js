@@ -6,7 +6,7 @@
 //  bornes (les mêmes que le serveur), la normalisation, l'id, le texte de repli
 //  du message, la carte du serveur, l'affichage de la date.
 // ============================================================
-import { reaktionSchluessel } from "./reaktionen.js";
+import { reaktionSchluessel } from "./reaktionen.js"; import { ganzSchnitt } from "./zeichen.js";
 
 export const TERMIN_TITEL_MAX = 80;
 export const TERMIN_ORT_MAX = 60;
@@ -38,7 +38,7 @@ export function morgenVorschlag(jetzt = new Date()) {
 }
 
 export function terminNormal({ titel = "", ort = "" } = {}) {
-  return { titel: eineZeile(titel).slice(0, TERMIN_TITEL_MAX), ort: eineZeile(ort).slice(0, TERMIN_ORT_MAX) || null };
+  return { titel: ganzSchnitt(eineZeile(titel), TERMIN_TITEL_MAX), ort: ganzSchnitt(eineZeile(ort), TERMIN_ORT_MAX) || null };
 }
 
 /** null si le Termin partirait, sinon le mot qui dit pourquoi pas. */
@@ -69,7 +69,7 @@ export function wannText(iso) {
 }
 
 /** Le texte du message posé dans le fil (aperçu, cloche, anciens clients). */
-export const terminText = (titel, beginn) => "📅 Termin: " + eineZeile(titel).slice(0, TERMIN_TITEL_MAX) + (beginn ? " · " + wannText(beginn) : "");
+export const terminText = (titel, beginn) => "📅 Termin: " + ganzSchnitt(eineZeile(titel), TERMIN_TITEL_MAX) + (beginn ? " · " + wannText(beginn) : "");
 
 /** Lignes du serveur → Map id → Termin. */
 export function termineKarte(zeilen) {
