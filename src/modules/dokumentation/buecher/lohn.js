@@ -19,7 +19,7 @@ import {
 
 export const LOHN_DOMAENEN = ["lohn", "abschluss", "buero"];
 
-const eur = (v, mit) => (mit ? euro(v) : null);
+const roh = (v, mit) => (mit ? v : null); const katH = (h) => `${String(rund2(h)).replace(".", ",")} h`;   // audit2 métier D3 (10.11.2026) : la colonne « euro » formate elle-même — un montant DÉJÀ formaté y sortait « — » ; `katStunden` est en HEURES (lohn/logic.js : « heures PAYÉES (h) »), pas en minutes
 const FREIGEGEBEN = /freigegeben/i;
 
 /**
@@ -110,8 +110,8 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       zeilenN += 1; abzuegeGesamt += abzuege;
       if (frei) freigegebenN += 1;
       monatsZeilen.push({ monat: monatLabelDe(monat), tage: A.count != null ? A.count : (A.rows || []).length, stunden: fmtH(A.netMin || 0), zuschlaege: Object.keys(A.zuschlaege || {}).filter((k) => A.zuschlaege[k] && (A.zuschlaege[k].min || A.zuschlaege[k].eur)).join(", ") || "—",
-        kategorien: A.katStunden ? fmtH(A.katStunden) : "—", buero: bueroStd ? `${bueroStd} h` : "—",
-        brutto: eur(brutto, mitBetraegen), abzuege: eur(abzuege, mitBetraegen),
+        kategorien: A.katStunden ? katH(A.katStunden) : "—", buero: bueroStd ? `${bueroStd} h` : "—",
+        brutto: roh(brutto, mitBetraegen), abzuege: roh(abzuege, mitBetraegen),
         freigabe: frei ? `freigegeben${fr.freigegebenVon ? " von " + fr.freigegebenVon : ""}${fr.ts ? " am " + tagLabel(tagVon(fr.ts)) : ""}` : fr && fr.status ? String(fr.status) : "offen",
         klaerungen: kl.length ? kl.map((k) => k.status || "offen").join(", ") : "—" });
       if (spanne.art !== "jahr") {
@@ -138,7 +138,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       }
       const posten = [
         ["Einsatztage", A.count != null ? A.count : (A.rows || []).length], ["Stunden (Einsätze)", fmtH(A.netMin || 0) + " h"],
-        ["Ausfall bezahlt", A.ausfallMin ? fmtH(A.ausfallMin) + " h" : "—"], ["Kategorien (Urlaub, Krank, Feiertag, UP)", A.katStunden ? fmtH(A.katStunden) + " h" : "—"],
+        ["Ausfall bezahlt", A.ausfallMin ? fmtH(A.ausfallMin) + " h" : "—"], ["Kategorien (Urlaub, Krank, Feiertag, UP)", A.katStunden ? katH(A.katStunden) : "—"],
         ["Büro-Stunden (separate Abrechnung)", bueroStd ? bueroStd + " h" : "—"],
         ...(mitBetraegen ? [["Grundlohn", euro(A.grund || 0)], ["Zuschläge", euro(A.zuschlagSum || 0)], ["Kategorien (Betrag)", euro(A.katBetrag || 0)], ["VMA", A.vmaTage ? `${anzahlText(A.vmaTage, "Tag", "Tage")} · ${euro(A.vma || 0)}` : "—"], ["Abzüge", euro(abzuege)], ["Brutto", euro(brutto)]] : []),
         ["Freigabe", monatsZeilen[monatsZeilen.length - 1].freigabe],

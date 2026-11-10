@@ -746,9 +746,9 @@ LESER.lohn = async (spanne) => {
 };
 LESER.verwaltung = async () => {
   const { verwaltungRepository, QUALIS_KEY } = await import("../verwaltung/repository.js");
-  const { sonstigeAntraegeRepository } = await import("../antraege/repository.js");
+  const { sonstigeAntraegeRepository } = await import("../antraege/repository.js"); const { feiertageZeitraum } = await import("../abwesenheit/wirkung.js");
   const [u, antraege, sonstigeU, verf, qualis, sd] = await Promise.all([verwaltungRepository.uebersicht(), sGet("state:antraege", []), sonstigeAntraegeRepository.uebersicht(), sGet("state:verf", {}), sGet(QUALIS_KEY, []), stammdatenNorm()]);
-  return { verwaltung: u || {}, antraege: leer(antraege), sonstige: (sonstigeU && sonstigeU.antraege) || [], verf: verf || {}, qualis: leer(qualis), mitarbeiter: sd.mitarbeiter || [] };
+  return { verwaltung: u || {}, antraege: leer(antraege), sonstige: (sonstigeU && sonstigeU.antraege) || [], verf: verf || {}, qualis: leer(qualis), mitarbeiter: sd.mitarbeiter || [], feiertage: (von, bis) => feiertageZeitraum(sd, von, bis) };   // audit2 métier A1
 };
 LESER.ln = async (spanne) => {
   const [{ LN_KEY }, { LNANFRAGE_KEY }, { KLAERUNG_KEY }, { RECHNUNG_ZUORDNUNG_KEY }] = await Promise.all([import("../ln/repository.js"), import("../ln/anfrageRepository.js"), import("../ln/klaerung.js"), import("../ln/rechnungRepository.js")]);
