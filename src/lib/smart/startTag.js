@@ -107,32 +107,34 @@ export function dispoBestaetigung(ub, week) {
  * dieselbe wie das Abzeichen des Menüs ; `null` (nicht gelesen) ⇒ keine Zeile.
  * @returns [{ id, view, verb, fertig, zahl, teile:[[zahl, wort]…], schwere, meter? }]
  */
-export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOffen = null, ungelesen = null, erlaubt = null } = {}) {
+export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOffen = null, ungelesen = null, erlaubt = null, handeln = null } = {}) {
   const darf = (v) => !Array.isArray(erlaubt) || erlaubt.includes(v);
+  // P071-3 : `handeln` = die Türen, hinter denen das Profil HANDELT (ohne : alle). Nur lesen ⇒ dieselbe Zeile, ein feststellendes Wort.
+  const tut = (v) => !Array.isArray(handeln) || handeln.includes(v);
   const zahl = (n) => (typeof n === "number" && Number.isFinite(n) ? n : null);
   const out = [];
   if (bestaetigung && darf("unbest")) {
     const b = bestaetigung;
     out.push({
       id: "bestaetigung", view: "unbest", ic: "haken",
-      verb: b.schichten ? "Bestätigungen nachfassen" : "Alle Schichten bestätigt",
+      verb: b.schichten ? (tut("unbest") ? "Bestätigungen nachfassen" : "Offene Bestätigungen") : "Alle Schichten bestätigt",
       fertig: b.schichten === 0, zahl: b.schichten,
       teile: b.schichten ? [[b.leute, b.leute === 1 ? "Person" : "Leute"], ...(b.abgelehnt ? [[b.abgelehnt, "abgelehnt"]] : [])] : [],
       woche: b.wocheTag, schwere: b.abgelehnt || b.ueberfaellig ? "rot" : b.schichten ? "gelb" : "ok",
       meter: b.gesamt ? { wert: b.bestaetigt, von: b.gesamt, wort: "Schichten bestätigt" } : null,   // P071-4 : die Einheit (der Cockpit zählt Leute)
     });
-    if (b.rueckmeldungen) out.push({ id: "rueckmeldungen", view: "unbest", ic: "nachricht", verb: "Rückmeldungen prüfen",
+    if (b.rueckmeldungen) out.push({ id: "rueckmeldungen", view: "unbest", ic: "nachricht", verb: tut("unbest") ? "Rückmeldungen prüfen" : "Offene Rückmeldungen",
       fertig: false, zahl: b.rueckmeldungen, teile: [], woche: b.wocheTag, schwere: "gelb", meter: null });
   }
   const ln = zahl(lnOffen);
   if (ln !== null && darf("ln")) out.push({ id: "ln", view: "ln", ic: "dokument",
-    verb: ln ? "Leistungsnachweise einholen" : "Alle Leistungsnachweise da", fertig: ln === 0, zahl: ln, teile: [], schwere: ln ? "gelb" : "ok", meter: null });
+    verb: ln ? (tut("ln") ? "Leistungsnachweise einholen" : "Fehlende Leistungsnachweise") : "Alle Leistungsnachweise da", fertig: ln === 0, zahl: ln, teile: [], schwere: ln ? "gelb" : "ok", meter: null });
   const an = zahl(antraegeOffen);
   if (an !== null && darf("antr")) out.push({ id: "antr", view: "antr", ic: "kalender",
-    verb: an ? "Anträge entscheiden" : "Keine Anträge offen", fertig: an === 0, zahl: an, teile: [], schwere: an ? "gelb" : "ok", meter: null });
+    verb: an ? (tut("antr") ? "Anträge entscheiden" : "Offene Anträge") : "Keine Anträge offen", fertig: an === 0, zahl: an, teile: [], schwere: an ? "gelb" : "ok", meter: null });
   const ms = zahl(ungelesen);
   if (ms !== null && darf("msgs")) out.push({ id: "msgs", view: "msgs", ic: "nachricht",
-    verb: ms ? "Nachrichten beantworten" : "Alle Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
+    verb: ms ? (tut("msgs") ? "Nachrichten beantworten" : "Ungelesene Nachrichten") : "Alle Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
   // Offenes zuerst (rot, gelb, info), Erledigtes danach — die Reihenfolge innerhalb bleibt.
   const rang = { rot: 0, gelb: 1, info: 2, ok: 3 };
   return out.map((r, i) => [r, i]).sort((a, b) => (rang[a[0].schwere] - rang[b[0].schwere]) || (a[1] - b[1])).map(([r]) => r);
