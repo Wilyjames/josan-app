@@ -1,39 +1,39 @@
 -- =============================================================================
---  RESTES 2 A (10.11.2026) — EIN MITARBEITER OHNE FUNKTION IST HELFER, AUCH IM
---  SPIEGEL DER SPERRE.
+--  LOT I (11.11.2026) — EIN MITARBEITER OHNE FUNKTION WIRD VON BAHNARZT UND
+--  PSYCHO NICHT GESPERRT. UND NICHTS WEITER.
 --
---  DÉCISION DU COORDINATEUR (10.11.2026), à la suite du hotfix 20261110111100 :
---  « une seule vérité — là où l'on juge la planifiabilité d'un HOMME, "sans
---  fonction" se lit Helfer, donc l'exemption Bahnarzt / Psycho s'applique ; les
---  autres Pflicht (Aufenthaltstitel …) le ferment toujours ». C'est la règle de
---  la maison depuis le 30.10.2026 (Meldung 10, src/lib/funktionen.js
---  `mitStandardFunktion`) : la porte d'une Schicht sans fonction et la porte de
---  la paie lisaient déjà Helfer ; le radar, le dossier et ce miroir lisaient
---  « aucune fonction = tout Pflicht dû ».
+--  DÉCISION DU PROPRIÉTAIRE (Wilfrid, 10.11.2026), mot pour mot : « La fonction
+--  SAS et Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le
+--  Psycho… ça ne doit pas être un facteur bloquant pour ces trois
+--  fonctions-là. » Un homme SANS fonction inscrite se lit Helfer (Meldung 10,
+--  src/lib/funktionen.js `mitStandardFunktion`) POUR CETTE EXEMPTION SEULE.
+--
+--  HISTOIRE DE CE FICHIER : sa première écriture (« restes 2 A », 10.11.2026)
+--  lisait Helfer PARTOUT — un type à fonctions qui vise 200 (Prüfungsschein
+--  Helfer) devenait dû à un employé de bureau sans fonction. Ce n'était pas la
+--  décision. Le fichier n'a été posé sur AUCUNE base : il est corrigé ici, à sa
+--  place, avant toute pose (seule exception à « ne jamais réécrire »).
 --
 --  CE QUE CETTE MIGRATION FAIT — UN corps de fonction, rien d'autre :
 --  public.ma_voraussetzung_offen(p_ma uuid), corps de 20261110111100 recopié à
---  l'identique, avec UNE différence : les fonctions de l'homme se lisent par la
---  même sous-requête partout, et une liste VIDE (ou NULL) y vaut « {200} » —
---  Helfer. Une liste faite d'entrées vides ('{""}') n'est PAS visée : elle ne
---  peut pas arriver au miroir (`normFunktion` les efface à l'écriture) et reste
---  jugée comme avant, ici comme dans ma_gesperrte_funktionen. Conséquences, les
---  mêmes que côté client
---  (verwaltung/logic.js, `mannFn`) :
+--  l'identique, avec UNE différence, dans la SEULE clause d'exemption : une
+--  liste de fonctions VIDE (ou NULL) y vaut « {200} » — Helfer. La clause des
+--  types à fonctions lit m.funktionen telle quelle, comme avant. Une liste
+--  faite d'entrées vides ('{""}') n'est PAS visée : `normFunktion` les efface
+--  à l'écriture, elle reste jugée comme avant. Conséquences, les mêmes que
+--  côté client (verwaltung/logic.js, `ausnahmeSchluessel`) :
 --   · Bahnarzt / Psycho ne sont plus « offen » pour un homme sans fonction ;
 --   · tout AUTRE Pflicht le ferme comme avant ;
---   · un type à fonctions qui vise 200 (Prüfungsschein Helfer) lui est dû,
---     comme la porte de la Schicht le lui demande déjà.
+--   · AUCUN type à fonctions ne lui devient dû (Prüfungsschein Helfer compris).
 --  Un homme QUI A des fonctions : réponse inchangée, mot pour mot. Un p_ma qui
 --  ne désigne personne : inchangé (liste vide, pas de lecture Helfer).
 --
 --  NON TOUCHÉ : public.ma_gesperrte_funktionen (elle NOMME les fonctions du
---  registre ; un homme sans fonction n'en a aucune à nommer, avant comme après
---  — rien de dérivé ne s'écrit sur un Helfer présumé), planbar_medizinisch (le
---  serveur répond par personne et jour, le client applique « ausser » à la
---  liste lue Helfer), signature, stable, search_path, droits (create or replace
---  les garde), aucune donnée. AUCUN RECALCUL : mitarbeiter.planbar d'un homme
---  déjà fermé se réaligne à sa prochaine écriture de pièce (trg_60_planbar).
+--  registre ; un homme sans fonction n'en a aucune à nommer, avant comme
+--  après), planbar_medizinisch (le serveur répond par personne et jour, le
+--  client applique « ausser »), signature, stable, search_path, droits (create
+--  or replace les garde), aucune donnée. AUCUN RECALCUL : mitarbeiter.planbar
+--  se réaligne à la prochaine écriture de pièce (trg_60_planbar).
 --
 --  ROLLBACK : rejouer ma_voraussetzung_offen de 20261110111100.
 --  REJOUABLE : create or replace.
@@ -53,7 +53,7 @@ as $$
       and (
         -- HOTFIX SPERRE 10.11.2026 : Bahnarzt / Psycho ne sont pas dus à un homme
         -- dont TOUTES les fonctions sont Helfer, Bahnerder ou SAS (liste non vide).
-        -- RESTES 2 A : un homme SANS fonction se lit Helfer ({200}).
+        -- LOT I : un homme SANS fonction se lit Helfer ({200}) — ICI SEULEMENT.
         (t.pflicht and not (
           translate(lower(coalesce(t.name, '')), 'äÄ', 'aa') ~ '(bahnarzt|psycholog)'
           and exists (
@@ -68,9 +68,9 @@ as $$
         or (not coalesce(t.pflicht, false) and exists (
           select 1
           from unnest(coalesce(t.voraussetzung_fuer_funktionen, '{}')) c
-          join unnest(coalesce((select case when coalesce(array_length(m.funktionen, 1), 0) > 0
-                                         then m.funktionen else array['200'] end
-                                  from public.mitarbeiter m where m.id = p_ma), '{}')) f
+          -- LOT I : la liste TELLE QU'ELLE EST — sans fonction, aucun type à
+          -- fonctions n'est dû (pas de lecture Helfer ici).
+          join unnest(coalesce((select m.funktionen from public.mitarbeiter m where m.id = p_ma), '{}')) f
             on public.funktions_code(f) = public.funktions_code(c)
         ))
       )

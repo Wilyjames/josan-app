@@ -759,8 +759,8 @@ describe("UNIT · l'état de chaque fonction d'un homme", () => {
     const maison = funktionsLage([], [], ["Sonderposten Nord"], NOW);
     expect(maison.map((f) => f.label)).toEqual(["SONDERPOSTEN NORD"]);
     expect(maison[0].planbar, "aucun papier ne la conditionne : elle est ouverte").toBe(true);
-    // Aucune fonction au registre : l'homme se lit Helfer (restes 2 A, 10.11.2026) — UNE ligne, jugée comme la porte la juge.
-    expect(funktionsLage(DOKUMENTE, TYPEN, [], NOW)).toEqual([{ funktion: "200", label: "200 HELFER", planbar: true, gruende: [] }]);
+    // Aucune fonction au registre : rien à montrer, et le bloc s'efface (LOT I, 11.11.2026 : pas de ligne « Helfer » présumée).
+    expect([funktionsLage(DOKUMENTE, TYPEN, [], NOW), funktionsLage(DOKUMENTE, TYPEN, [""], NOW), funktionsLage(DOKUMENTE, TYPEN, null, NOW)]).toEqual([[], [], []]);
   });
 });
 
@@ -837,9 +837,9 @@ describe("KETTE · le jour du semis", () => {
       "UN seul motif : les douze autres fonctions ne le regardent pas")
       .toEqual([pruefungsscheinName(FUNKTIONS_KATALOG.find((f) => f.code === "100"))]);
     expect(sipo.gesperrteFunktionen).toEqual(["100"]);
-    const ohne = maPlanbar([], alle, [], NOW, streng);   // restes 2 A (10.11.2026) : sans fonction = Helfer, comme à la porte de la Schicht
-    expect([ohne.planbar, ohne.gruende.map((g) => g.typName), ohne.gesperrteFunktionen], "un homme sans fonction au registre produit le Schein du Helfer, et celui-là seulement")
-      .toEqual([false, [pruefungsscheinName(FUNKTIONS_KATALOG.find((f) => f.code === "200"))], ["200"]]);
+    const ohne = maPlanbar([], alle, [], NOW, streng);   // LOT I (11.11.2026) : sans fonction, AUCUN Schein de fonction — pas même celui du Helfer
+    expect([ohne.planbar, ohne.gruende, ohne.gesperrteFunktionen, maPlanbar([], alle, ["200 HELFER"], NOW, streng).gesperrteFunktionen], "un homme sans fonction au registre n'a aucun Schein de fonction à produire ; le Helfer inscrit produit le sien")
+      .toEqual([true, [], [], ["200"]]);
     expect(maPlanbar([], alle, null, NOW, streng).gruende.length, "sans liste (« pour quelqu'un ») : les treize").toBe(alle.length);
   });
 });

@@ -1,10 +1,10 @@
 // ============================================================
-//  RESTES 2 A (10.11.2026) — LA MIGRATION 20261110112000, SUR UNE VRAIE BASE.
+//  LOT I (11.11.2026) — LA MIGRATION 20261110112000, SUR UNE VRAIE BASE.
 //
-//  Décision du coordinateur (10.11.2026) : « une seule vérité — là où l'on juge
-//  la planifiabilité d'un HOMME, "sans fonction" se lit Helfer, donc l'exemption
-//  Bahnarzt / Psycho s'applique ; les autres Pflicht (Aufenthaltstitel …) le
-//  ferment toujours ».
+//  Décision du propriétaire (Wilfrid, 10.11.2026), mot pour mot : « La fonction
+//  SAS et Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho…
+//  ça ne doit pas être un facteur bloquant pour ces trois fonctions-là. » Un
+//  homme SANS fonction se lit Helfer POUR CETTE EXEMPTION, et pour rien d'autre.
 //
 //  Base de bout en bout (toutes les migrations MOINS celle-ci, droits de
 //  PRODUCTION) : on mesure AVANT, on joue la migration, on mesure APRÈS.
@@ -13,7 +13,7 @@
 //   ② LE CAS NEUF : un homme SANS fonction (liste vide) n'est plus fermé par
 //     Bahnarzt / Psycho (une liste d'entrées vides, que `normFunktion` efface à
 //     l'écriture, n'est pas visée : inchangée) ; l'Aufenthaltstitel le
-//     ferme toujours ; un type à fonctions qui vise 200 lui devient dû ;
+//     ferme toujours ; AUCUN type à fonctions ne lui devient dû (ni 200, ni 100) ;
 //   ③ le miroir dit ce que le client dit (maPlanbar du dossier complet), homme
 //     par homme, dans les deux régimes ;
 //   ④ UN seul corps change : ni ma_gesperrte_funktionen, ni planbar_medizinisch,
@@ -100,7 +100,7 @@ beforeAll(async () => {
 }, 1800000);
 afterAll(async () => { if (db) await db.close(); });
 
-describe("Restes 2 A · ① parité : un homme qui A des fonctions est jugé comme avant", () => {
+describe("Lot I · ① parité : un homme qui A des fonctions est jugé comme avant", () => {
   it("le décor : des hommes avec et sans fonction, ouverts et fermés, dans les deux régimes", () => {
     expect([OHNE.length, LEER.length, MIT.length]).toEqual([10, 2, 11]);
     for (const regel of REGELN) {
@@ -123,7 +123,7 @@ describe("Restes 2 A · ① parité : un homme qui A des fonctions est jugé com
   }
 });
 
-describe("Restes 2 A · ② le cas neuf : un homme SANS fonction se lit Helfer", () => {
+describe("Lot I · ② le cas neuf : un homme SANS fonction n'est plus fermé par Bahnarzt / Psycho, et rien de plus", () => {
   const offen = (wann, regel) => Object.fromEntries(OHNE.map((k) => [k, wann.spiegel[regel][k].offen]));
   it("avant : Bahnarzt / Psycho périmés le fermaient (les deux régimes), manquants en régime strict", () => {
     for (const regel of REGELN) expect(offen(VOR, regel), regel).toMatchObject({ ohneBa: true, ohnePsy: true, ohneBeide: true, ohneAuf: true,
@@ -139,16 +139,20 @@ describe("Restes 2 A · ② le cas neuf : un homme SANS fonction se lit Helfer",
     for (const regel of REGELN) expect(offen(NACH, regel), regel).toMatchObject({ ohneAuf: true });
     expect([NACH.spiegel.nur_abgelaufen.ohneFehltAuf.offen, NACH.spiegel.auch_fehlend.ohneFehltAuf.offen]).toEqual([false, true]);
   });
-  it("après : un type à fonctions qui vise 200 lui est dû comme à un Helfer inscrit ; le Schein du Sipo ne le regarde pas", () => {
+  it("après : AUCUN type à fonctions ne lui devient dû — celui qui vise 200 ferme le Helfer INSCRIT, pas l'homme sans fonction ; le Schein du Sipo non plus", () => {
     for (const regel of REGELN) {
-      expect([NACH.spiegel[regel].ohneBaf.offen, NACH.spiegel[regel].helferBaf.offen], regel).toEqual([true, true]);
-      expect(NACH.spiegel[regel].ohneSipo.offen, regel).toBe(false);
+      expect([NACH.spiegel[regel].ohneBaf.offen, NACH.spiegel[regel].helferBaf.offen], regel).toEqual([false, true]);
+      expect([NACH.spiegel[regel].ohneSipo.offen, NACH.spiegel[regel].ohneFehltBaf.offen], regel).toEqual([false, false]);
     }
-    expect([NACH.spiegel.nur_abgelaufen.ohneFehltBaf.offen, NACH.spiegel.auch_fehlend.ohneFehltBaf.offen]).toEqual([false, true]);
+  });
+  it("après : hors de l'exemption, RIEN ne bouge pour l'homme sans fonction — seuls Bahnarzt / Psycho changent sa réponse", () => {
+    const nurMedizin = { nur_abgelaufen: ["ohneBa", "ohneBeide", "ohnePsy"], auch_fehlend: ["ohneBa", "ohneBeide", "ohneFehlt", "ohnePsy"] };
+    for (const regel of REGELN)
+      expect(OHNE.filter((k) => NACH.spiegel[regel][k].offen !== VOR.spiegel[regel][k].offen).sort(), regel).toEqual(nurMedizin[regel]);
   });
 });
 
-describe("Restes 2 A · ③ le miroir dit ce que le client dit", () => {
+describe("Lot I · ③ le miroir dit ce que le client dit", () => {
   for (const regel of REGELN) {
     it(`${regel} : pour chacun des ${MA.length} hommes, « offen » du serveur = « nicht planbar » de maPlanbar (dossier complet)`, () => {
       const ab = [];
@@ -166,7 +170,7 @@ describe("Restes 2 A · ③ le miroir dit ce que le client dit", () => {
   }
 });
 
-describe("Restes 2 A · ④ un seul corps change, rien d'autre", () => {
+describe("Lot I · ④ un seul corps change, rien d'autre", () => {
   it("seul le corps de ma_voraussetzung_offen change ; signature, stable, search_path et droits des trois fonctions : identiques", () => {
     expect(NACH.koerper.ma_voraussetzung_offen).not.toBe(VOR.koerper.ma_voraussetzung_offen);
     expect(NACH.koerper.ma_gesperrte_funktionen).toBe(VOR.koerper.ma_gesperrte_funktionen);

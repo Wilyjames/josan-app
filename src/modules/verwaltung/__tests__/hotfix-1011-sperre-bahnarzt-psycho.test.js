@@ -16,11 +16,11 @@
 //   · les deux régimes de la maison (nur_abgelaufen / auch_fehlend).
 //  Et ce qui ne bouge PAS : un autre Pflicht ferme toujours Helfer.
 //
-//  RESTES 2 A (10.11.2026, décision du coordinateur) : « une seule vérité — là
-//  où l'on juge la planifiabilité d'un HOMME, "sans fonction" se lit Helfer,
-//  donc l'exemption Bahnarzt / Psycho s'applique ; les autres Pflicht le ferment
-//  toujours ». Une liste VIDE (`[]`) est un homme sans fonction ; une liste
-//  ABSENTE (null / undefined) reste la question « pour quelqu'un ».
+//  LOT I (11.11.2026, la décision du propriétaire, lue STRICTEMENT) : un homme
+//  SANS fonction se lit Helfer pour l'exemption Bahnarzt / Psycho, ET POUR ELLE
+//  SEULE — aucun type à fonctions ne lui devient dû, aucune ligne « Helfer » au
+//  dossier, les autres Pflicht le ferment toujours. Une liste VIDE (`[]`) est un
+//  homme sans fonction ; ABSENTE (null / undefined) : « pour quelqu'un ».
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, afterEach } from "vitest";
@@ -86,7 +86,10 @@ describe("Hotfix Sperre 10.11 · la règle, à un seul endroit", () => {
       expect(betroffeneFunktionen(t, []), t.name).toEqual([]);
       expect(betroffeneFunktionen(t), t.name).toEqual([]);
     }
-    expect([istVoraussetzung(SIPO, []), istVoraussetzung({ ...SIPO, voraussetzungFuerFunktionen: ["200"] }, [])], "un Schein de fonction : celui du Helfer est dû à l'homme sans fonction, comme à la porte").toEqual([false, true]);
+    const HELFER_SCHEIN = { ...SIPO, id: "t-h", voraussetzungFuerFunktionen: ["200"] };
+    expect([istVoraussetzung(SIPO, []), istVoraussetzung(HELFER_SCHEIN, []), istVoraussetzung(HELFER_SCHEIN, [""]), betroffeneFunktionen(HELFER_SCHEIN, ["200 HELFER"])],
+      "LOT I : AUCUN Schein de fonction n'est dû à l'homme sans fonction — pas même celui du Helfer, qui reste dû au Helfer INSCRIT").toEqual([false, false, false, ["200"]]);
+    expect([istVoraussetzung(HELFER_SCHEIN, ["200 HELFER"]), maPlanbar([], [HELFER_SCHEIN], [], JETZT, STRENG).planbar, maPlanbar([], [HELFER_SCHEIN], ["200 HELFER"], JETZT, STRENG).planbar]).toEqual([true, true, false]);
   });
   it("istVoraussetzung AVEC fonctions : faux seulement si TOUTES sont Helfer / BAE / SAS", () => {
     for (const fn of FREI) {
@@ -266,16 +269,25 @@ describe("Hotfix Sperre 10.11 · (f) chemin masqué — le profil qui ne lit pas
     expect(kurz(await frage(["200 HELFER"]))).toEqual({ planbar: false, alle: false, gesperrt: ["200"],
       gruende: [[MEDIZIN_NACHWEIS_TEXT, "abgelaufen", ["200"]]] });
   });
-  it("un homme sans fonction : lu Helfer, « ausser » s'applique — planbar ; une question sans fonctions : le Pflicht ferme tout", async () => {
+  // LOT I : un Pflicht médical que la décision NE vise PAS — lui seul fait partir la question pour un homme sans fonction.
+  const G25 = { id: "t-g25", name: "G25-Untersuchung", kategorie: "medizinisch", pflicht: true };
+  it("un homme sans fonction : « ausser » s'applique (lu Helfer pour l'exemption) — planbar ; une question sans fonctions : le Pflicht ferme tout", async () => {
     medizinProfilSetzen("teamleiter");
-    server([{ motiv: "fehlt", funktionen: [], ausser: AUSSER }]);
+    const rufe = server([{ motiv: "fehlt", funktionen: [], ausser: AUSSER }]);
     expect(kurz(await frage(null))).toEqual({ planbar: false, alle: true, gesperrt: [], gruende: [[MEDIZIN_NACHWEIS_TEXT, "fehlt", []]] });
+    expect(kurz(await frage([], [...TYPEN_M, G25]))).toEqual({ planbar: true, alle: false, gesperrt: [], gruende: [] });
+    expect(rufe.length, "le serveur A été interrogé : c'est « ausser » qui ouvre, pas un silence").toBeGreaterThan(0);
+    // sans autre Pflicht médical, aucun type médical ne concerne l'homme sans fonction (ni Bahnarzt / Psycho, ni le Hörtest du Helfer)
     expect(kurz(await frage([]))).toEqual({ planbar: true, alle: false, gesperrt: [], gruende: [] });
   });
-  it("un homme sans fonction, lu Helfer : un AUTRE Pflicht médical en défaut (motif sans « ausser ») le ferme toujours", async () => {
+  it("un homme sans fonction : un AUTRE Pflicht médical en défaut (motif sans « ausser ») le ferme toujours ; un motif à fonctions (Hörtest du Helfer) ne le regarde pas", async () => {
     medizinProfilSetzen("teamleiter");
     server([{ motiv: "fehlt", funktionen: [], ausser: AUSSER }, { motiv: "abgelaufen", funktionen: [] }]);
-    expect(kurz(await frage([]))).toEqual({ planbar: false, alle: true, gesperrt: [], gruende: [[MEDIZIN_NACHWEIS_TEXT, "abgelaufen", []]] });
+    expect(kurz(await frage([], [...TYPEN_M, G25]))).toEqual({ planbar: false, alle: true, gesperrt: [], gruende: [[MEDIZIN_NACHWEIS_TEXT, "abgelaufen", []]] });
+    medizinZuruecksetzen(); medizinProfilSetzen("teamleiter");
+    server([{ motiv: "fehlt", funktionen: [], ausser: AUSSER }, { motiv: "abgelaufen", funktionen: ["200", "100"] }]);
+    expect(kurz(await frage([], [...TYPEN_M, G25])), "LOT I : le Hörtest dû au Helfer n'est pas dû à l'homme sans fonction").toEqual({ planbar: true, alle: false, gesperrt: [], gruende: [] });
+    expect(kurz(await frage(["200 HELFER"], [...TYPEN_M, G25])).gesperrt, "…il l'est au Helfer inscrit").toEqual(["200"]);
   });
   it("sans réponse du serveur (hors ligne) : jamais planbar — mais « Prüfung nicht möglich » ne ferme que les fonctions non exemptées", async () => {
     medizinProfilSetzen("teamleiter");
@@ -288,10 +300,10 @@ describe("Hotfix Sperre 10.11 · (f) chemin masqué — le profil qui ne lit pas
     const q = await frage(["100 SI", "200 HELFER"]);
     expect(q.planbar).toBe(false);
     expect(q.gruende.map((g) => [g.nichtMoeglich, [...g.funktionen].sort()])).toEqual([[true, ["100", "200"]]]);
-    // un homme sans fonction, lu Helfer : seuls Bahnarzt / Psycho sont médicaux — rien à demander, il reste planbar ; avec le Hörtest, le doute porte sur Helfer
-    const r = await frage([], TYPEN);
-    expect([r.planbar, r.alleFunktionen, r.gruende]).toEqual([true, false, []]);
-    expect((await frage([])).gruende.map((g) => [g.nichtMoeglich, g.funktionen])).toEqual([[true, ["200"]]]);
+    // un homme sans fonction : ni Bahnarzt / Psycho ni le Hörtest du Helfer ne le concernent — rien à demander, il reste planbar (LOT I) ;
+    // avec un AUTRE Pflicht médical, le doute le ferme partout
+    for (const typen of [TYPEN, TYPEN_M]) { const r = await frage([], typen); expect([r.planbar, r.alleFunktionen, r.gruende]).toEqual([true, false, []]); }
+    expect((await frage([], [...TYPEN_M, G25])).gruende.map((g) => [g.nichtMoeglich, g.funktionen])).toEqual([[true, []]]);
   });
 });
 
@@ -323,16 +335,16 @@ describe("Hotfix Sperre 10.11 · les autres juges de la même règle", () => {
     expect(anders["t-ba"].regelVersion).not.toBe(jetzt["t-ba"].regelVersion);
     expect(anders["t-auf"].regelVersion, "un Pflicht ordinaire : son empreinte ne dépend pas de son nom").toBe(jetzt["t-auf"].regelVersion);
   });
-  it("DÉCISION du coordinateur (10.11.2026, restes 2 A) — « une seule vérité : sans fonction se lit Helfer, donc l'exemption Bahnarzt / Psycho s'applique ; les autres Pflicht le ferment toujours » : radar, dossier, paie et porte de la Schicht disent la même chose d'un homme SANS fonction au registre", async () => {
+  it("DÉCISION du propriétaire (10.11.2026), lue strictement (LOT I, 11.11.2026) — « … ça ne doit pas être un facteur bloquant pour ces trois fonctions-là » : un homme SANS fonction au registre n'est fermé par Bahnarzt / Psycho ni au radar, ni au dossier, ni à la paie, ni à la porte ; et RIEN d'autre ne lui devient dû", async () => {
     const { darfEingeplantWerden } = await import("../../einsatzsteuerung/logic.js");
     const ma = { id: "m1", name: "Testperson ohne Funktion" };
     for (const [regel, docs] of [[STRENG, akte("t-ba")], [STRENG, akte("t-psy")], [MILD, [...akte("t-ba"), D("d-alt", "t-ba", { ablaufAm: tag(-20) })]],
       [STRENG, akte("t-ba", "t-psy")]]) {
       const k = { maDokumente: docs, dokumentTypen: TYPEN, maFunktionen: {}, stammdaten: regel };
-      // le radar ne le nomme plus, le dossier montre UNE ligne Helfer ouverte, la paie sans journée reste ouverte
+      // le radar ne le nomme plus, le dossier ne montre AUCUNE ligne (pas de « Helfer » présumé), la paie sans journée reste ouverte
       expect(nichtPlanbar([ma], docs, TYPEN, {}, JETZT, regel)).toEqual([]);
       expect(nichtPlanbar([{ ...ma, funktionen: [] }], docs, TYPEN, { m1: [] }, JETZT, regel)).toEqual([]);
-      expect(funktionsLage(docs, TYPEN, [], JETZT, regel)).toEqual([{ funktion: "200", label: "200 HELFER", planbar: true, gruende: [] }]);
+      expect(funktionsLage(docs, TYPEN, [], JETZT, regel)).toEqual([]);
       expect(maPlanbarFuerEinsaetze(docs, TYPEN, [], regel, JETZT).planbar).toBe(true);
       // …et la porte dit pareil : Schicht sans fonction ou Schicht Helfer ouvertes, Schicht Sipo fermée
       expect(darfEingeplantWerden(ma, { datum: tag(3) }, k).erlaubt, "Schicht sans fonction : lu Helfer").toBe(true);
@@ -343,9 +355,24 @@ describe("Hotfix Sperre 10.11 · les autres juges de la même règle", () => {
     const k2 = { maDokumente: akte("t-auf"), dokumentTypen: TYPEN, maFunktionen: {}, stammdaten: STRENG };
     const radar = nichtPlanbar([ma], k2.maDokumente, TYPEN, {}, JETZT, STRENG);
     expect(radar.map((x) => [sperrChipText(x), x.alleFunktionen, x.funktionen, x.gruende.map((g) => g.typId)])).toEqual([["gesperrt", true, [], ["t-auf"]]]);
-    expect(funktionsLage(k2.maDokumente, TYPEN, [], JETZT, STRENG).map((x) => [x.funktion, x.planbar])).toEqual([["200", false]]);
+    expect(funktionsLage(k2.maDokumente, TYPEN, [], JETZT, STRENG)).toEqual([]);
     expect(maPlanbarFuerEinsaetze(k2.maDokumente, TYPEN, [], STRENG, JETZT).planbar).toBe(false);
     expect(darfEingeplantWerden(ma, { datum: tag(3) }, k2).erlaubt).toBe(false);
     expect(darfEingeplantWerden(ma, { datum: tag(3), funktion: "200 HELFER" }, k2).erlaubt).toBe(false);
+    // LOT I — le défaut signalé : le Prüfungsschein HELFER manque (régime strict). L'employé de bureau sans fonction n'est PAS
+    // « gesperrt für HELFER » au radar, son dossier ne montre aucune ligne « 200 HELFER », sa paie sans journée reste ouverte.
+    const HS = { id: "t-hs", name: "Prüfungsschein 200 HELFER Helfer", kategorie: "pruefung", voraussetzungFuerFunktionen: ["200"] };
+    const T3 = [...TYPEN, HS], voll = akte();
+    expect(nichtPlanbar([ma, { ...ma, id: "m2", funktionen: [] }], [...voll, ...voll.map((d) => ({ ...d, id: d.id + "-2", mitarbeiterId: "m2" }))], T3, { m2: [] }, JETZT, STRENG)).toEqual([]);
+    expect(funktionsLage(voll, T3, [], JETZT, STRENG)).toEqual([]);
+    expect(maPlanbar(voll, T3, [], JETZT, STRENG)).toEqual({ planbar: true, gruende: [], gesperrteFunktionen: [], alleFunktionen: false });
+    expect(maPlanbarFuerEinsaetze(voll, T3, [], STRENG, JETZT).planbar).toBe(true);
+    // témoin : le Helfer INSCRIT, lui, est bien « gesperrt für HELFER », et son dossier montre la ligne
+    const helfer = nichtPlanbar([{ ...ma, funktionen: ["200 HELFER"] }], voll, T3, {}, JETZT, STRENG);
+    expect(helfer.map((x) => [x.alleFunktionen, x.gesperrteFunktionen, x.gruende.map((g) => g.typId)])).toEqual([[false, ["200"], ["t-hs"]]]);
+    expect(funktionsLage(voll, T3, ["200 HELFER"], JETZT, STRENG).map((x) => [x.funktion, x.planbar])).toEqual([["200", false]]);
+    // ÉTAT CONSTATÉ, INCHANGÉ (Meldung 10, 30.10.2026, d'avant le hotfix) : la PORTE d'une Schicht sans fonction lit Helfer et demande ce Schein.
+    const k3 = { maDokumente: voll, dokumentTypen: T3, maFunktionen: {}, stammdaten: STRENG };
+    expect([darfEingeplantWerden(ma, { datum: tag(3) }, k3).erlaubt, darfEingeplantWerden(ma, { datum: tag(3), funktion: "100 SI" }, k3).erlaubt]).toEqual([false, true]);
   });
 });
