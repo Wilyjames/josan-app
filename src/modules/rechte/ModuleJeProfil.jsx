@@ -57,7 +57,7 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
     setLaeuft(true);
     try {
       await rechteSetzen(supabase, vorschau.aenderungen);
-      toast(`${tt(rolleLabel(rolle))}: ${vorschau.aenderungen.length} ${tt("Änderungen gespeichert")}`);
+      toast(`${tt(rolleLabel(rolle))}: ${vorschau.aenderungen.length} ${vorschau.aenderungen.length === 1 ? tt("Änderung gespeichert") : tt("Änderungen gespeichert")}`);
       setWahl({});
     } catch (e) { toast(tt(e && e.message) || tt("Nicht möglich"), "err"); }
     setLaeuft(false);
