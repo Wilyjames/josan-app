@@ -347,7 +347,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const t0 = today0();
   const tage = Array.from({ length: 21 }, (_, i) => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i));
   const meineVerf = (verf || {})[me.id] || {};
-  const vPlus = Object.values(meineVerf).filter((x) => x === "plus").length, vNein = Object.values(meineVerf).filter((x) => x === "nein").length;
+  const vPlus = tage.filter((d) => meineVerf[isoDay(d)] === "plus").length, vNein = tage.filter((d) => meineVerf[isoDay(d)] === "nein").length;   // AUDIT 1111 : les 21 jours AFFICHÉS, pas les marques passées du magasin
   const fs = ui.fsProzent || 100;
 
   const sFoto = (
@@ -562,8 +562,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           })}
         </div>
         <div className="mx-vleg">
-          <span className="mx-b"><i>✚</i>{vPlus} {tt("Tage möchte arbeiten")}</span>
-          <span className="mx-r"><i>✕</i>{vNein} {tt("Tage nicht verfügbar")}</span>
+          <span className="mx-b"><i>✚</i>{vPlus} {vPlus === 1 ? tt("Tag möchte arbeiten") : tt("Tage möchte arbeiten")}</span>
+          <span className="mx-r"><i>✕</i>{vNein} {vNein === 1 ? tt("Tag nicht verfügbar") : tt("Tage nicht verfügbar")}</span>
         </div>
         <p className="mx-hint2">{tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}</p>
       </div>

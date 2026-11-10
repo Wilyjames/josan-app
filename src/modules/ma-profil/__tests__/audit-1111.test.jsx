@@ -132,5 +132,14 @@ describe("AUDIT 1111 · Profil du Mitarbeiter", () => {
     expect(st).toEqual([["mx-mst r", "abgelaufen"], ["mx-mst o", "läuft heute ab"], ["mx-mst o", "noch 1 Tag"]]);
   });
 
+  it("A6 légende de la Verfügbarkeit : elle compte les 21 jours AFFICHÉS, pas les marques passées restées au magasin", () => {
+    const p = props({ verf: { "m-1": { [tagPlus(-20)]: "plus", [tagPlus(-3)]: "plus", [tagPlus(-2)]: "nein", [tagPlus(2)]: "plus", [tagPlus(5)]: "nein", [tagPlus(6)]: "nein" } } });
+    const tree = Profil(p);
+    const zeile = (kl) => { const [e] = alle(tree, (x) => x.type === "span" && x.props.className === kl); return [].concat(e.props.children).flat(9).filter((x) => typeof x === "string" || typeof x === "number").join(""); };
+    expect(alle(tree, (e) => e.type === "button" && e.props.className === "mx-vd b").length).toBe(1);
+    expect(alle(tree, (e) => e.type === "button" && e.props.className === "mx-vd r").length).toBe(2);
+    expect(zeile("mx-b")).toBe("1 Tag möchte arbeiten");
+    expect(zeile("mx-r")).toBe("2 Tage nicht verfügbar");
+  });
 
 });
