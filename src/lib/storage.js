@@ -537,7 +537,7 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
     let r;
     try{r=await mitLeseFrist((signal)=>window.storage.getViele(echt,{signal}),echt[0]+"…");if(gen!==kontoGen||kontoJetzt()!==werteKonto){await einzeln(teil);continue;}sitzungWiederDa();}
     catch(e){if(istSitzungTot(e))sitzungTotMelden();await einzeln(teil);continue;}
-    teil.forEach((k,j)=>{const key=echt[j];const z=(r&&r[key])||null;
+    teil.forEach((k,j)=>{const key=echt[j];leseFehlerFrei(key);const z=(r&&r[key])||null;   /* HOTFIX 10.11 (Quelle fehlt) : la lecture groupée passée efface le Lesefehler, comme `sGet` — l'actualisation (leseBuendel) passe par ici */
       const {stand,frisch}=versionAusLesung(key,z,losAm,losZ);
       const basisWeg=wartendBasisVerloren(key,stand);if(basisWeg)versionen.delete(key);else if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
       if(frisch&&!basisWeg)nachKollision.delete(key);

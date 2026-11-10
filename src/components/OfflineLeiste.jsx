@@ -26,7 +26,7 @@ import { offeneKaskadenHinweise, kaskadeWiederaufnahmeVorschau, baustelleKaskade
 // les mêmes que le pied du tiroir (App.jsx, `WarteschlangeFuss`, S97).
 import { frage } from "../lib/frage.js";
 import { verlaufAkteur, aufAkteur } from "../lib/verlauf.js";
-import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
+import { quelleFehltListe, aufQuelleFehlt } from "../lib/kvEigen.js"; import { ohneProfil } from "../lib/leseFehlerProfil.js"; import { quelleFehltGeteilt, useRechteStand, akteurRollen } from "../lib/kvLeseRecht.js"; import { planAusGeraet, aufPlanAusGeraet, planRejeuOffen, aufPlanRejeuOffen, planRejeuErneut, planRejeuVerstanden } from "../data/repositories/planung.js";   // K4-NOTATION-BAU (ROT 6531963988)  +  K1-OFFLINE G35/G36 : la semaine montrée depuis l'appareil, la semaine rejouée que les tables n'ont pas prise
 
 // 05.09 (a9-r06, ma-ansicht-serrure) : en VUE EMPRUNTÉE (la Disposition regarde
 // l'écran d'un Mitarbeiter, `viewAsMa`), aucune commande d'écriture n'est armée —
@@ -222,7 +222,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
   }, []);
 
   if (modus() !== "team") return null;
-  const fehltGeteilt = quelleFehltGeteilt(quelleFehlt, akteurRollen(verlaufAkteur())); const fehltHinweis = fehltGeteilt.lesefehler.length > 0 ? (   // K4-NOTATION-BAU : « Lesefehler » nur für wen GANZ lesen darf (Lesezeile der Matrix) — die Zeile hätte kommen müssen
+  const fehltGeteilt = ohneProfil() ? { lesefehler: [], eingeschraenkt: [] } : quelleFehltGeteilt(quelleFehlt, akteurRollen(verlaufAkteur()));   /* HOTFIX 10.11 (Profil wählen) : ohne gewähltes Profil kein Urteil — die Rechte fehlen noch, und vor dem Profil gefallene Lesungen werden beim Profil neu gelesen (lib/leseFehlerProfil.js) */ const fehltHinweis = fehltGeteilt.lesefehler.length > 0 ? (   // K4-NOTATION-BAU : « Lesefehler » nur für wen GANZ lesen darf (Lesezeile der Matrix) — die Zeile hätte kommen müssen
     <div className="off-leiste no-print" role="alert" style={{ background: C.amber }}>
       <span className="off-punkt" />
       <b>{tt("Quelle fehlt")}</b>
