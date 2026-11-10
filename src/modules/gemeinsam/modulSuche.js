@@ -86,19 +86,19 @@ export function modulSuchen(quellen, anfrage, { jeGruppe = JE_GRUPPE } = {}) {
     });
     if (!gefunden.length) continue;
     gefunden.sort((a, b) => b.gewicht - a.gewicht || a.i - b.i);
-    gruppen.push({
-      id: quelle.id,
-      titel: quelle.titel,
-      gesamt: gefunden.length,
-      treffer: gefunden.slice(0, jeGruppe).map(({ o, gewicht }) => {
+    // audit 11.11 : `zeile` / `schluessel` qui cassent sur UN objet écartent cette ligne, pas l'écran (on est au rendu)
+    const treffer = []; let kaputt = 0;
+    for (const { o, gewicht } of gefunden) { if (treffer.length >= jeGruppe) break;
+      try {
         const z = (quelle.zeile && quelle.zeile(o)) || {};
-        return {
+        treffer.push({
           schluessel: String(quelle.schluessel ? quelle.schluessel(o) : ""),
           titel: String(z.titel || ""), art: String(z.art || ""), bezug: String(z.bezug || ""),
           objekt: o, gewicht, quelle,
-        };
-      }),
-    });
+        });
+      } catch { kaputt += 1; }
+    }
+    if (treffer.length) gruppen.push({ id: quelle.id, titel: quelle.titel, gesamt: gefunden.length - kaputt, treffer });
   }
   return gruppen;
 }
