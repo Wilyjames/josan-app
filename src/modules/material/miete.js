@@ -67,6 +67,7 @@ export const MIETE_FEHLER = Object.freeze({
   neben: "Ein Betrag der Nebenkosten ist keine Zahl ab 0",
   nebenArt: "Eine Art der Nebenkosten ist unbekannt",
   status: "Der Status ist unbekannt",
+  statusOhneRueckgabe: "Der Status „Zurückgegeben“ entsteht nur über „Rückgabe bestätigen“ — mit Rückgabedatum",
   unbekannt: "Mietvorgang nicht gefunden",
   archiviert: "Der Mietvorgang ist archiviert — erst wiederherstellen",
   nichtArchiviert: "Der Mietvorgang ist nicht archiviert",
@@ -269,6 +270,17 @@ export function mieteFehler(n) {
     if (k.betrag == null || !(k.betrag >= 0)) return MIETE_FEHLER.neben;
   }
   if (n.status && !MIETE_STATUS.includes(n.status)) return MIETE_FEHLER.status;
+  return null;
+}
+/** relecture C8 — le juge d'une MODIFICATION (écran ET porte) : ce que la
+ *  saisie seule ne peut pas dire, parce qu'il faut l'état déjà stocké (`alt`,
+ *  ou null pour une location neuve). Rend null, ou le motif.
+ *  · « Zurückgegeben » sans date de retour : la ligne restait bloquée (ni
+ *    retour à confirmer, ni retour à retirer). Ce statut ne naît que de
+ *    `mieteRueckgabeBestaetigen`. */
+export function mieteAenderungFehler(alt, n) {
+  const zurueckAm = mieteTag(alt && alt.rueckgabeIst);
+  if (n && n.status === "zurueckgegeben" && !zurueckAm) return MIETE_FEHLER.statusOhneRueckgabe;
   return null;
 }
 /** Le juge du retour : null, ou le motif. */

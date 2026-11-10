@@ -9,6 +9,7 @@ import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { materialRepository } from "../repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
+import { MIETE_FEHLER } from "../miete.js";
 
 const RECHT = { rolle: "material", schreibRechte: null };
 const daten = (x = {}) => ({ bezeichnung: "Rüttelplatte", menge: "1", vermieter: { name: "Muster-Verleih" }, baustelle: "Bahnhof Nord",
@@ -25,6 +26,34 @@ afterEach(() => { vi.useRealTimers(); });
 const lesen = async (id) => ((await materialRepository.uebersicht()).miete || []).find((x) => x.id === id);
 const anlegen = (x) => materialRepository.mieteSpeichern({ daten: daten(x), wer: "Nadja Lager", ...RECHT });
 const aendern = (id, x) => materialRepository.mieteSpeichern({ daten: { ...daten(x), id }, wer: "Nadja Lager", ...RECHT });
+
+describe("C8 · « Zurückgegeben » ne s'écrit pas sans date de retour", () => {
+  it("une location neuve au statut « zurueckgegeben » est refusée, rien n'est écrit", async () => {
+    await expect(anlegen({ status: "zurueckgegeben" })).rejects.toThrow(MIETE_FEHLER.statusOhneRueckgabe);
+    expect((await materialRepository.uebersicht()).miete || []).toEqual([]);
+    expect(MIETE_FEHLER.statusOhneRueckgabe).toMatch(/Rückgabe bestätigen/);
+  });
+  it("une location ouverte ne passe pas à « zurueckgegeben » par la modification : elle reste ouverte et se rend encore", async () => {
+    const a = await anlegen();
+    await expect(aendern(a.id, { status: "zurueckgegeben" })).rejects.toThrow(MIETE_FEHLER.statusOhneRueckgabe);
+    expect(await lesen(a.id)).toMatchObject({ status: "im_einsatz", rueckgabeIst: null });
+    const r = await materialRepository.mieteRueckgabeBestaetigen({ id: a.id, datum: "2026-11-04", wer: "Nadja Lager", ...RECHT });
+    expect(r).toMatchObject({ status: "zurueckgegeben", rueckgabeIst: "2026-11-04" });
+  });
+  it("une location RENDUE (avec sa date) se modifie toujours, et garde son statut", async () => {
+    const a = await anlegen();
+    await materialRepository.mieteRueckgabeBestaetigen({ id: a.id, datum: "2026-11-04", wer: "Nadja Lager", ...RECHT });
+    await aendern(a.id, { status: "zurueckgegeben", notiz: "Rechnung geprüft" });
+    expect(await lesen(a.id)).toMatchObject({ status: "zurueckgegeben", rueckgabeIst: "2026-11-04", notiz: "Rechnung geprüft" });
+  });
+  it("les trois autres statuts passent comme avant", async () => {
+    const a = await anlegen();
+    for (const status of ["unterwegs", "im_einsatz", "rueckgabe_faellig"]) {
+      await aendern(a.id, { status });
+      expect((await lesen(a.id)).status).toBe(status);
+    }
+  });
+});
 
 describe("C6 · le journal de la maison (Verlauf) ne porte aucun montant de location", () => {
   it("erfassen, ändern, Rückgabe bestätigen : ni prix, ni coût à ce jour, ni coût final dans la trace", async () => {

@@ -3153,7 +3153,7 @@ function preisEinfrieren(S, alt, neuPreis) {
 // ============================================================
 import {
   mieteNormieren, mieteFehler, rueckgabeFehlerMiete, mietKosten, mieteHeute, mieteTag, istArchiviert,
-  MIETE_FEHLER, MIETE_ARCHIV_ARTEN, MIETE_STATUS_WORT, kostenImMonat, mieteMonateVon,
+  MIETE_FEHLER, MIETE_ARCHIV_ARTEN, MIETE_STATUS_WORT, kostenImMonat, mieteMonateVon, mieteAenderungFehler,
 } from "./miete.js";
 
 // 10.11.2026 · relecture C1 — LE MOIS CLOS NE SE CONTOURNE PLUS. La porte ne
@@ -3210,6 +3210,8 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const alt = n.id ? liste.find((x) => x && x.id === n.id) : null;
     if (n.id && !alt) throw new Error(MIETE_FEHLER.unbekannt);
     if (alt && istArchiviert(alt)) throw new Error(MIETE_FEHLER.archiviert);
+    const aenderungFehler = mieteAenderungFehler(alt, n);   // relecture C8 / C9 : ce que seul l'état stocké permet de juger
+    if (aenderungFehler) throw new Error(aenderungFehler);
     const status = n.status || (alt ? alt.status : (mieteTag(n.beginn) <= heute ? "im_einsatz" : "unterwegs"));
     const neu = alt
       ? { ...alt, ...n, id: alt.id, status: mieteTag(alt.rueckgabeIst) ? "zurueckgegeben" : status, geaendertAm: ts,
