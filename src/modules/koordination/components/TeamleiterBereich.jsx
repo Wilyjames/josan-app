@@ -13,7 +13,7 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { clean, prozent } from "../../../lib/format.js";
@@ -99,7 +99,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 //  vraies données de la démo (Leitstand, Verwaltung, LN, Todos).
 // ============================================================
 function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
-  const lt = useLeitstand({ enabled: true });
+  const lt = useLeitstand({ enabled: true }); const ltGelesen = useQueryClient().getQueryData(["kraftstoff", "leitstand"]) !== undefined;   // 11.11.2026 (mod-koordination 13) : lu, ou pas encore
   const vw = useVerwaltung();
   // 29.09.2026 · D4 — LA SOURCE DES CONFIRMATIONS, ENFIN LUE ICI.
   // `useUnbestaetigt` est la porte que le Zahlen-Cockpit de la GF emploie
@@ -140,7 +140,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       .filter((t) => t && t.status === "blockiert")
       .map((t) => ({ id: t.id, titel: t.titel, frist: massgeblicheFrist(t) }));
     return {
-      kraftstoffOffen, belegeFehlen, lnFehlt,
+      kraftstoffOffen, belegeFehlen, lnFehlt, anfragenGelesen: ltGelesen && !!week, anfragenLaedt: !!lt.laedt,
       // n°334 : le fait transporté est un nombre d'HOMMES bloqués, pas de
       // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
       maNichtPlanbar: npl.length,
@@ -155,7 +155,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       // et c'est le défaut que D1 a nommé sur CETTE ligne-ci.
       bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
     };
-  }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt]);
+  }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt, ltGelesen, lt.laedt]);
 }
 
 // ============================================================
@@ -396,7 +396,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
   //  le droit de dire « alles im grünen Bereich » quand une source s'est tue.
   // ============================================================
   const radar = useMemo(() => radarSicht(akteur, welt), [akteur, welt]);
-  const anfragenAlleBeantwortet = kz.kraftstoffOffen === 0 && kz.lnOffen === 0;
+  const lage = anfragenLage({ gelesen: kz.anfragenGelesen, laedt: kz.anfragenLaedt, kraftstoffOffen: kz.kraftstoffOffen, lnOffen: kz.lnOffen }); const anfragenAlleBeantwortet = lage === "beantwortet";
 
   return (
     <div data-anker="koord" className="kf-lt ko-schirm ko-lage">
@@ -447,7 +447,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
           <div className="koo-block">
             {anfragenAlleBeantwortet
               ? <div className="okrow">✓ <span>{tt("Alle Anfragen sind beantwortet — nichts offen.")}</span></div>
-              : <div className="warnrow koo-warn">
+              : lage !== "offen" ? <div className="warnrow koo-warn" data-anker="koord-anfragen-ungelesen">{tt("Kraftstoff")} · {tt("LN offen")}: {lage === "laedt" ? tt("Wird geladen …") : tt("nicht gemessen")}</div> : <div className="warnrow koo-warn">
                   {tt("Nicht alle Anfragen beantwortet")}: {kz.kraftstoffOffen} {tt("Kraftstoff")} · {kz.lnOffen} {tt("LN offen")}</div>}
           </div>
         </div>
