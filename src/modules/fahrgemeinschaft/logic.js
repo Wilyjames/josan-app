@@ -1681,3 +1681,13 @@ export function fgAlsFahrten(fahrgemeinschaften = [], datumIso = null) {
       mitfahrer: (fg.mitfahrer || []).filter(Boolean).map((m) => ({ maId: m.maId || null, name: clean(m.name) })),
     }));
 }
+
+// Audit métier 10.11.2026 (tank-fuhrpark m6) — la carte d'une proposition / d'une FG montrait les litres et euros
+// FIGÉS à sa création (« −38 km · 3 L · 6,00 € ») pendant que la Statistik les recompose depuis les km et la règle
+// AFFICHÉE (AUD-D13-003 : « 5,76 € · 38 km · 3,2 L »). Même formule ici : un seul chiffre partout. Rien n'est réécrit.
+export function ersparnisAnzeige(x, regeln) {
+  if (!x || x.kmErsparnis == null || isNaN(+x.kmErsparnis)) return { km: null, liter: null, betrag: null };
+  const R = fgRegelnMitStandard(regeln);
+  const liter = R1(+x.kmErsparnis * (+R.verbrauchL100 || 0) / 100);
+  return { km: +x.kmErsparnis, liter, betrag: R2(liter * (+R.kraftstoffPreis || 0)) };
+}
