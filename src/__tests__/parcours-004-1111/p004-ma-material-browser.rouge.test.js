@@ -14,6 +14,7 @@
 //    P004-05  Feuille « Nur teilweise » : « Abgelehnt (geht zurück): 3 » pour 2 pièces quand on tape « -1 ».
 //    P004-06  « QR-Code scannen » n'ouvre pas le scanner : il ouvre l'ancien écran, avec d'autres chiffres.
 //    P004-07  Échap ne ferme pas une feuille (Baustellen) — bureau et clavier.
+//    P004-08  Retour du navigateur depuis la fiche d'un article : on quitte Material pour le Plan.
 //  Sans Chromium, le harnais rend null et les bancs se taisent (it.skipIf).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, afterEach } from "vitest";
@@ -130,6 +131,17 @@ describe("PARCOURS 004 · Mitarbeiter · Material (390 × 844)", () => {
     expect(await page.locator(".mx-sheet").count()).toBe(1);
     await page.keyboard.press("Escape"); await warten(400);
     expect(await page.locator(".mx-sheet").count()).toBe(0);
+  }, T);
+
+  it.skipIf(!CHROME)("P004-08 · le retour du navigateur depuis la fiche d'un article revient à la liste Material", async () => {
+    await h.saeen(materialWelt());
+    const page = await h.seite();
+    await page.locator('.mx-mtc[data-v^="M-GITTER"]').click(); await warten(1200);
+    expect(await page.getByText("‹ Material").count()).toBeGreaterThan(0);
+    await page.goBack(); await warten(1500);
+    // Attendu : toujours dans Material, sur la liste (le nouvel écran, sans le lien « ‹ Material » de la fiche).
+    expect({ url: new URL(page.url()).pathname, liste: await page.locator(".mx-mth").count() > 0 })
+      .toEqual({ url: "/ma/material", liste: true });
   }, T);
 
   it.skipIf(!CHROME)("témoin : aucun appel n'a quitté la machine pendant le parcours", async () => {
