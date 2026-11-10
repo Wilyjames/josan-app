@@ -100,6 +100,23 @@ describe("AUDIT 1111 · Profil du Mitarbeiter", () => {
     expect(knopfDatei.props.className).toBe("mx-file ok");   // le fichier lu reste tenu
   });
 
+  it("A3 mot de passe : le réseau LÈVE → un mot à l'écran, le bouton redevient actif ; double tap → un seul appel", async () => {
+    const p = props();
+    tippe(p, "pw1", "geheim123"); tippe(p, "pw2", "geheim123");
+    spy.pw.mockRejectedValueOnce(new Error("Failed to fetch"));
+    await expect(knopf(Profil(p), /Passwort speichern|^…$/)[0].props.onClick()).resolves.not.toThrow();
+    expect(p.toast).toHaveBeenCalledWith("Failed to fetch", "warn");
+    const [nachher] = knopf(Profil(p), /Passwort speichern|^…$/);
+    expect(nachher.props.disabled).toBe(false);
+    expect(text(nachher)).toBe("Passwort speichern");
+    // double tap : le second ne repart pas tant que le premier n'est pas revenu
+    spy.pw.mockClear(); const o = offen(); spy.pw.mockReturnValueOnce(o.z);
+    const k = knopf(Profil(p), /Passwort speichern/)[0];
+    const a = k.props.onClick(), b = k.props.onClick();
+    await ruhe();
+    expect(spy.pw).toHaveBeenCalledTimes(1);
+    o.los({}); await a; await b;
+  });
 
 
 

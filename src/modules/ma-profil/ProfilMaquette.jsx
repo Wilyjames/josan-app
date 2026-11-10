@@ -127,7 +127,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
   const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
-  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), nwSendetRef = useRef(false);
+  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), nwSendetRef = useRef(false), pwSendetRef = useRef(false);
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
@@ -227,9 +227,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (viewAs) return sperrHinweis();
     if (p1.length < 6) { markBad("pw1"); return toast(tt("Passwort: mindestens 6 Zeichen"), "warn"); }
     if (p1 !== p2) { markBad("pw2"); return toast(tt("Passwörter stimmen nicht überein"), "warn"); }
-    setBusyPw(true); const { error } = await supabase.auth.updateUser({ password: p1 }); setBusyPw(false);
-    if (error) return toast(error.message, "warn");
-    setP1(""); setP2(""); toast(tt("Passwort geändert"));
+    if (pwSendetRef.current) return; pwSendetRef.current = true; setBusyPw(true); let error;   // AUDIT 1111 : un appel qui LÈVE ne laisse plus le bouton sur « … » ; double tap = un appel
+    try { ({ error } = await supabase.auth.updateUser({ password: p1 })); } catch (e) { error = e || {}; } finally { pwSendetRef.current = false; setBusyPw(false); }
+    if (error) return toast(error.message || tt("Speichern fehlgeschlagen"), "warn"); setP1(""); setP2(""); toast(tt("Passwort geändert"));
   };
   const pushUmschalten = async () => {
     if (viewAs || pushBusy) return;
