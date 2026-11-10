@@ -201,7 +201,9 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     const grpFarbe = (!g.archiviert && grpFarben[grpRang++]) || GRP.gruppe;
     const l = g.letzte || null;
     // HOTFIX 09.11 : un groupe est du côté Dispo ; une Unterweisung s'adresse aux Mitarbeiter
-    dms.push({ id: "g:" + g.id, seite: g.typ === "unterweisung" ? "ma" : "dispo", art: "grp", titel: g.name || "Gruppe", farbe: grpFarbe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
+    // HOTFIX 10.11 (Wilfrid : « mettre une photo dans un groupe qu'on vient de créer ne marche pas ») : la photo du groupe
+    // (team_gruppen_meine → bild) suit la ligne ; sans elle, le rond restait le pictogramme.
+    dms.push({ id: "g:" + g.id, seite: g.typ === "unterweisung" ? "ma" : "dispo", art: "grp", titel: g.name || "Gruppe", bild: g.bild || null, farbe: grpFarbe, ikone: "group", ts: l ? l.am : "", tm: l ? zeileZeit(l.am, jetzt) : "",
       // KOMM-DESIGN-6 · API f (B.k7-s) : `ungelesen` (non-lus) quand le serveur le rend, sinon `offen` (confirmations dues) ;
       // l'auteur en préfixe sauf pour mes messages (`letzte.mein`).
       wer: l && l.wer && !l.mein ? l.wer + ": " : "", mein: !!(l && l.mein), pv: l ? (l.text == null ? "Nachricht zurückgezogen" : l.text) : "",

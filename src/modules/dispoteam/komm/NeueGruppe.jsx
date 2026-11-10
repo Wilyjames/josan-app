@@ -1,12 +1,14 @@
 // ============================================================
 //  09.11.2026 · KOMM-12 · lot ③ — « Neue Gruppe » dans Team (Dispo) : un nom, les membres qu'on coche
 //  (la Dispo d'abord), « Erstellen » — le groupe s'ouvre aussitôt. Comme dans une messagerie.
+//  HOTFIX 10.11 (Wilfrid) : le rond du haut choisit la photo du groupe (recadrage), posée juste après la création.
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { Ic } from "./kommTeile.jsx";
 import { avatarFarbe, initialen } from "./kommAnsicht.js";
-import { GRUPPE_NAME_MAX } from "../../chat/gruppen.js";
+import { GRUPPE_NAME_MAX, bildGueltig } from "../../chat/gruppen.js";
+import BildZuschnitt from "../../gemeinsam/BildZuschnitt.jsx";   // HOTFIX 10.11 : la photo du groupe dès sa création (recadrée, fond blanc)
 import { gruppeKandidaten, neueGruppeFehler } from "./neueGruppe.js";
 
 export default function NeueGruppe({ kandidatenLaden, onAnlegen, onZurueck, nurLesen = false }) {
@@ -16,6 +18,7 @@ export default function NeueGruppe({ kandidatenLaden, onAnlegen, onZurueck, nurL
   const [wahl, setWahl] = useState(() => new Set());
   const [busy, setBusy] = useState(false);
   const [fehler, setFehler] = useState("");
+  const [bild, setBild] = useState(null); const [zuschnitt, setZuschnitt] = useState(null);
   useEffect(() => { let weg = false; kandidatenLaden().then((r) => { if (!weg) setListe(Array.isArray(r) ? r : []); }, () => { if (!weg) setListe([]); }); return () => { weg = true; }; }, [kandidatenLaden]);
   const { dispo, andere } = gruppeKandidaten(liste, q);
   const umschalten = (id) => setWahl((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
@@ -23,7 +26,7 @@ export default function NeueGruppe({ kandidatenLaden, onAnlegen, onZurueck, nurL
     const ids = [...wahl]; const f = neueGruppeFehler(name, ids);
     if (f) { setFehler(tt(f)); return; }
     setBusy(true); setFehler("");
-    try { await onAnlegen(name.trim(), ids); } catch (e) { setFehler(tt((e && e.code === "42501") ? "Keine Berechtigung" : "Gruppe nicht erstellt")); } finally { setBusy(false); }
+    try { await onAnlegen(name.trim(), ids, bild); } catch (e) { setFehler(tt((e && e.code === "42501") ? "Keine Berechtigung" : "Gruppe nicht erstellt")); } finally { setBusy(false); }
   };
   const zeile = (k) => (
     <label key={k.id} className="row km-ng-zeile" data-anker={"team.neue-gruppe.kandidat." + k.id}>
@@ -35,7 +38,10 @@ export default function NeueGruppe({ kandidatenLaden, onAnlegen, onZurueck, nurL
     <div className="lh sub"><button type="button" className="ib" aria-label={tt("Zurück")} onClick={onZurueck}><Ic n="back" /></button><h1>{tt("Neue Gruppe")}</h1></div>
     <section className="km-ng" data-anker="team.neue-gruppe" aria-label={tt("Neue Gruppe")}>
       <div className="km-ng-kopf">
-        <span className="av km-ng-bild" aria-hidden="true"><Ic n="group" /></span>
+        <label className={"av km-ng-bild" + (bild ? " km-av-foto" : "")} style={bild ? { backgroundImage: "url(" + bild + ")" } : undefined} title={tt("Gruppenbild wählen")} data-anker="team.neue-gruppe.bild">
+          {!bild && <Ic n="cam" />}<input type="file" hidden accept="image/png,image/jpeg,image/webp" aria-label={tt("Gruppenbild wählen")} disabled={nurLesen}
+            onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setZuschnitt(f); }} /></label>
+        {zuschnitt && <BildZuschnitt datei={zuschnitt} tt={tt} onFertig={(d) => { setZuschnitt(null); if (bildGueltig(d)) setBild(d); else setFehler(tt("Bitte ein Foto (PNG, JPEG oder WebP) wählen.")); }} onAbbrechen={(m) => { setZuschnitt(null); if (m) setFehler(m); }} />}
         <input className="km-ng-name" placeholder={tt("Gruppenname")} aria-label={tt("Gruppenname")} maxLength={GRUPPE_NAME_MAX} value={name} onChange={(e) => setName(e.target.value)} disabled={nurLesen} data-anker="team.neue-gruppe.name" />
       </div>
       <label className="search"><Ic n="search" /><input placeholder={tt("Suchen")} aria-label={tt("Mitglieder suchen")} value={q} onChange={(e) => setQ(e.target.value)} /></label>

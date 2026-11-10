@@ -1661,3 +1661,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang [data-k="galerie"]{--km-anh-c:#007bfc}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang [data-k="anforderung"]{--km-anh-c:#02a698}
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang{background:#233138;box-shadow:0 4px 18px color-mix(in srgb,#000 50%,transparent)}
+/* §56 · HOTFIX Wilfrid, 10.11 (« mettre une photo dans un groupe qu'on vient de créer ne marche pas ») — « Neue Gruppe » :
+   le rond du haut se touche pour choisir la photo (📷, puis la photo recadrée). */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-ng-kopf .km-ng-bild{cursor:pointer;flex:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-ng-kopf .km-ng-bild:hover{filter:brightness(1.06)}

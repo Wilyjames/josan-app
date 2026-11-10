@@ -867,7 +867,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   };
   // KOMM-12 ③ (Wilfrid : « les fonctionnalités d'une messagerie, à part l'appel ») — ce que le serveur sait déjà faire, branché ici.
   const gKandidaten = useCallback(() => gruppenServer.kandidaten(null), []);
-  const gAnlegen = async (name, ids) => { const id = await gruppenServer.anlegen(name, "allgemein", ids); await gLaden(); setPanel("chats"); if (id) oeffnen("g:" + id); if (toast) toast(tt("Gruppe erstellt")); };
+  const gAnlegen = async (name, ids, bild = null) => { const id = await gruppenServer.anlegen(name, "allgemein", ids);
+    if (id && bild) { try { await gruppenServer.bildSetzen(id, bild); } catch { if (toast) toast(tt("Gruppe erstellt – das Bild wurde nicht gespeichert."), "warn"); } }   /* HOTFIX 10.11 : la photo choisie à la création */
+    await gLaden(); setPanel("chats"); if (id) oeffnen("g:" + id); if (toast) toast(tt("Gruppe erstellt")); };
   const onLoeschen = nurLesen ? null
     : cur === FIX.team ? (m) => mit(async () => { await dispoGruppeRepository.zurueckziehen(meinIch, m.id); gruppeAnkuendigen(); await gruppeLaden(); }, "Nicht gelöscht")
     : cur === FIX.alle ? (m) => mit(async () => { await teamServer.alleZurueckziehen(m.id); await alleLaden(); }, "Nicht gelöscht")
