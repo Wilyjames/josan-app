@@ -11,7 +11,7 @@
 //  Q3 — la chaîne de preuve ne mesurait qu'UN maillon sur douze (l'Auftrag ;
 //  la Gleissicherung quand quelqu'un l'a saisie). Quatre maillons ont une
 //  source réelle dans l'app, et ils se mesurent ici, sur les jours PASSÉS du
-//  chantier (jusqu'au Stichtag), jamais sur une promesse :
+//  chantier (jusqu'au Stichtag), jamais sur une promesse (REV-AUDIT 9, TRANCHÉ 11.11 : le « Von » de la Mappe choisit les chantiers, il ne coupe pas leurs jours) :
 //    · `leistungsnachweis` — chaque jour a son LN (croix du plan, LN accepté
 //      ou Leistungszeitraum accepté : `lnTagGedeckt`, la règle de S5) ;
 //    · `besetzung` — chaque Schicht a son constat de Durchführung
