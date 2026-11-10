@@ -228,6 +228,17 @@ describe("⑤ totaux, filtres, CSV", () => {
     expect(menge(undefined)).toBe("1");
     expect(menge(0.25)).toBe("0,25");
   });
+  it("relecture C13 · CSV : une colonne « Notiz » et une colonne « Notiz zur Rückgabe », neutralisées comme les autres textes", () => {
+    const zeilen = mieteCsv([basis({ id: "n", notiz: "Schlüssel beim Polier", rueckgabeIst: "2026-11-05", rueckgabeNotiz: "=Kratzer links", nebenkosten: [] }),
+      basis({ id: "o", nebenkosten: [] })], { heute }).split("\r\n").map((l) => l.split(";"));
+    const spalte = (name) => zeilen[0].indexOf(name);
+    expect(spalte("Notiz")).toBeGreaterThan(0);
+    expect(spalte("Notiz zur Rückgabe")).toBeGreaterThan(spalte("Notiz"));
+    expect(zeilen[1][spalte("Notiz")]).toBe("Schlüssel beim Polier");
+    expect(zeilen[1][spalte("Notiz zur Rückgabe")]).toBe("'=Kratzer links");
+    expect([zeilen[2][spalte("Notiz")], zeilen[2][spalte("Notiz zur Rückgabe")]]).toEqual(["", ""]);
+    expect(zeilen[1]).toHaveLength(zeilen[0].length);
+  });
   it("relecture C4 · CSV : deux colonnes de prix (« je Stück » au jour et à la semaine, « gesamt » au forfait) et le coût compte la Menge", () => {
     const zeilen = mieteCsv([basis({ id: "x", menge: 3, beginn: "2026-11-01", rueckgabeIst: "2026-11-10", nebenkosten: [] }),
       basis({ id: "y", menge: 3, preisArt: "pauschal", preis: 99, beginn: "2026-11-05", rueckgabeIst: "2026-11-06", nebenkosten: [] })], { heute }).split("\r\n").map((l) => l.split(";"));

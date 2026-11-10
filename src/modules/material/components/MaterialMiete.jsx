@@ -152,6 +152,9 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
             <dd className="tnum" title={geld ? undefined : tt(GELD_HINWEIS)}>{betrag(kosten.gesamt)}{geld && m.preisArt ? <small> · {euro(m.preis)} {tt(MIETE_PREIS_WORT[m.preisArt])}{m.preisArt === "pauschal" ? "" : ` ${tt("je Stück")}`}</small> : null}</dd></div>
           {geld && kosten.kaution > 0 && <div><dt>{tt("Kaution")}</dt><dd className="tnum">{euro(kosten.kaution)}</dd></div>}
           {!offen && <div><dt>{tt("Bestätigt von")}</dt><dd>{m.rueckgabeVon || "—"}</dd></div>}
+          {/* relecture C13 : les deux notes étaient saisies et ne se lisaient nulle part */}
+          {m.notiz && <div className="mat-miete-notiz" data-anker="material-miete-notiz"><dt>{tt("Notiz")}</dt><dd>{m.notiz}</dd></div>}
+          {m.rueckgabeNotiz && <div className="mat-miete-notiz" data-anker="material-miete-rueckgabe-notiz"><dt>{tt("Notiz zur Rückgabe")}</dt><dd>{m.rueckgabeNotiz}</dd></div>}
         </dl>
         {imRueck && (
           <div className="mat-miete-rueck" data-anker="material-miete-rueckgabe-form">

@@ -395,13 +395,14 @@ export const csvText = (v) => { const s = v == null ? "" : String(v); return /^[
 /** Le CSV de la Buchhaltung (« ; », virgule décimale, CRLF — comme les autres
  *  exports de la maison ; le BOM pour Excel est posé par `csvDownload`). */
 export function mieteCsv(liste, { heute = "", monat = "", endeVon = () => "" } = {}) {
-  const kopf = ["Bezeichnung", "Menge", "Vermieter", "Kontakt", "Baustelle", "Mietschein", "Beginn", "Rückgabe geplant",
-    "Rückgabe", "Bestätigt von", "Tage", "Preisart", MIETE_PREIS_FELD.tag, MIETE_PREIS_FELD.pauschal, "Nebenkosten", "Kaution", monat ? `Kosten ${monat}` : "Kosten gesamt", "Status"];
+  // relecture C13 : « Notiz » et « Notiz zur Rückgabe » étaient saisies et ne sortaient nulle part.
+  const kopf = ["Bezeichnung", "Menge", "Vermieter", "Kontakt", "Baustelle", "Mietschein", "Notiz", "Beginn", "Rückgabe geplant",
+    "Rückgabe", "Bestätigt von", "Notiz zur Rückgabe", "Tage", "Preisart", MIETE_PREIS_FELD.tag, MIETE_PREIS_FELD.pauschal, "Nebenkosten", "Kaution", monat ? `Kosten ${monat}` : "Kosten gesamt", "Status"];
   const zeilen = [kopf.map((f) => csvFeld(f)).join(";")];
   for (const m of liste || []) {
     const k = mietKosten(m, heute);
     zeilen.push([csvText(m.bezeichnung), deMenge(m.menge), csvText(m.vermieter && m.vermieter.name), csvText(m.vermieter && m.vermieter.kontakt), csvText(m.baustelle),
-      csvText(m.vertragNr), deTag(m.beginn), deTag(m.rueckgabeGeplant), deTag(m.rueckgabeIst), csvText(m.rueckgabeVon),
+      csvText(m.vertragNr), csvText(m.notiz), deTag(m.beginn), deTag(m.rueckgabeGeplant), deTag(m.rueckgabeIst), csvText(m.rueckgabeVon), csvText(m.rueckgabeNotiz),
       k.tage, MIETE_PREIS_WORT[m.preisArt] || "", m.preisArt === "pauschal" ? "" : deZahl(m.preis), m.preisArt === "pauschal" ? deZahl(m.preis) : "", deZahl(k.neben), deZahl(k.kaution),
       deZahl(zeilenKosten(m, heute, monat)),
       istArchiviert(m) ? MIETE_ARCHIV_WORT[m.archiv.art] || "Archiviert" : MIETE_STATUS_WORT[mieteStatus(m, heute, endeVon(m.baustelle))]]

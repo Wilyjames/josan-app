@@ -190,7 +190,7 @@ export const MODUL_PREMIUM_CSS = `
 .mat-miete-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .mat-miete-karte{display:flex;flex-direction:column;gap:8px;min-width:0}
 .mat-miete-daten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:6px 14px;margin:0}
-.mat-miete-daten>div{min-width:0}
+.mat-miete-daten>div{min-width:0}.mat-miete-daten>.mat-miete-notiz{grid-column:1/-1}
 .mat-miete-daten dt{font-size:var(--fs-3xs);letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
 .mat-miete-daten dd{margin:2px 0 0;font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:anywhere}
 .mat-miete-daten dd small,.mat-miete-tabelle small{color:var(--tx-muted)}

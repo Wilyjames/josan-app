@@ -52,6 +52,21 @@ describe("C9 · le formulaire dit AVANT le clic qu'un Beginn après le retour co
   });
 });
 
+describe("C13 · la Notiz et la Notiz du retour se lisent sur la carte", () => {
+  it("location ouverte : sa Notiz est sur la carte ; sans Notiz, pas de ligne vide", () => {
+    const html = rendern([m({ notiz: "Schlüssel beim Polier" })], { drole: "teamleiter", kannSchreiben: false });
+    expect(html).toMatch(/data-anker="material-miete-notiz"><dt>Notiz<\/dt><dd>Schlüssel beim Polier<\/dd>/);
+    const ohne = rendern([m()], { drole: "material", kannSchreiben: true });
+    expect(ohne).not.toContain('data-anker="material-miete-notiz"');
+    expect(ohne).not.toContain('data-anker="material-miete-rueckgabe-notiz"');
+  });
+  it("location rendue : la Notiz saisie à la confirmation du retour est sur la carte", () => {
+    const html = rendern([m({ rueckgabeIst: "2026-11-05", rueckgabeVon: "Nadja Lager", rueckgabeNotiz: "Kratzer am Ausleger gemeldet", status: "zurueckgegeben" })],
+      { drole: "material", kannSchreiben: true });
+    expect(html).toMatch(/data-anker="material-miete-rueckgabe-notiz"><dt>Notiz zur Rückgabe<\/dt><dd>Kratzer am Ausleger gemeldet<\/dd>/);
+  });
+});
+
 describe("C2 · le Mietschein porte les prix : il ne s'ouvre qu'avec le droit aux montants", () => {
   const liste = [m({ anhangId: "matmiete-1", anhangName: "mietschein.pdf" })];
   it("Teamleiter, QM, profil vide ou inconnu : pas de bouton « Mietschein ansehen »", () => {
