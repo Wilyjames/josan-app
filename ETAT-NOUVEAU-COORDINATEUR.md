@@ -447,3 +447,10 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - Décisions A : TL/QM sans montants (règle Wochenbilanz) ; prix par ligne, semaine commencée comptée entière ; Kaution hors coûts.
 - À FAIRE au train 28 ou après (proposé par A) : migration d'une ligne pour cacher le tiroir aux MA côté serveur — dans app_state_ma_material_sicht, `return v - 'vorschlagEntscheidungen' - 'miete';` → numéro 20261110110100, staging puis prod sur phrase de Wilfrid.
 - Questions encore ouvertes pour Wilfrid : ouvrir la vue Buchhaltung Mietmaterial à la Lohnbuchhaltung (droit nouveau, serveur aussi) ; suivre le remboursement de la Kaution ; date de fin de Baustelle = clôture du projet plutôt que dernier jour planifié.
+
+## TRAIN 27 prêt côté code (A, 10.11 ~17:30Z)
+- a/audit-fix-reste-1011 @9ff43c9f69 (12 commits depuis 9e51b34016 ; base de fusion = 14aa1c8eeb, train 26b en prod). Urlaub M1 (Anträge démo dans state:antraege), textes des décideurs (antragZiel/antragEntscheiderWort), Monatsende (banc de garde), dokumentation (porte Lohn M1), Écrans m1/m2/m9/m10, LN m1 (Baustelle archivable, stammdaten.baustellenArchiv, sans migration). LN m5 NON reproduit (0 erreur sur 8 parcours) : rien changé. Droits ajoutés : aucun. Bancs de l'agent : modules + nommés 901 fichiers / 9826 tests exit 0 ; build 0.
+- ROUGES À TRAITER AU TRAIN 27 (aucun dans les fichiers du lot) :
+  · rollen-inventar-wache : POSTFACH_GELD_ZUSATZ (lot ln, commit 0b01f5de58, DÉJÀ EN PROD depuis le train 24) non inscrit à l'inventaire → l'inscrire (classement comme les autres listes de visibilité ; aucun droit retiré).
+  · ext13-lesepfad-paritaet-pglite (material) : déjà rouge sur 9e51b34016 — à regarder avec le train 28 (Mietmaterial touche material).
+  · ext21 papierkorb ⑧, waechter-bank, c13, n-extracteur ③ : rouges en passage complet, verts rejoués seuls → rejouer seuls avant de conclure.
