@@ -480,3 +480,14 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 5. Numéros de migration réservés et prochain numéro libre.
 6. Décisions en attente chez Wilfrid ; dettes nouvelles.
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
+
+## TRAIN 27+28 DÉPLOYÉ — 10.11.2026, 23:27 (coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd)
+
+- **Tête** : coord/train-ecrans-5 = `de4da92466` (base 26c `b5ae5e4a89`). Staging + prod, `index-C05JbMFv.js` aux trois adresses, 133 fichiers.
+- **Contenu** : a/audit-fix-reste-1011, a/audit2-{metier,fonction,perf,serveur,demarrage,restes}-1011, a/team-confort-1011, a/miet-material-1011, a/hotfix-sperre-medizin-1011, a/serveur-rapide-1011, correctif Plan (téléphone), phrase de Sperre de la paie.
+- **Migrations en prod** (ordre du propriétaire) : 20261110110100, 110200, 110300, 110400, 110500, 110700, 110900, 111000, 111100. Manifeste de prod réécrit (732 migrations), `ausstehend` vidé de ces neuf, vergleich 0 écart.
+- **Banc** : suite entière en 6 tranches (~56 000 tests) ; rouges de charge rejoués seuls verts ; deux bancs W4 corrigés (ordre 3.2 des greffes 110700/111100 ; `_ext13-welten.js` : fichier de Tankbeleg propre à chaque copie — ce banc était déjà rouge sur 26c).
+- **Fonctions edge** : admin-accounts v14 et notify v10 en STAGING. **PROD NON FAIT** (refusé par le garde de la session) : à faire par le propriétaire ou une fenêtre autorisée — `node scripts/v10/balayage/rz-fonction-deployer.mjs production admin-accounts` puis `… production notify`. **kartenlink** : non déployée nulle part (elle importe `./regeln.js`, l'outil n'envoie qu'`index.ts`).
+- **Prochain train (29)**, à relire puis fondre : a/sans-collision-1-1011 (migr. 20261110120000), a/statistik-1011, a/paie-1011 (migr. 20261110121000), a/restes-2-1011 (migr. 20261110112000, à restreindre : lot I).
+- **Fenêtres en cours** (règles : REGLES-LOT-1111.md ; audits : MISSION-AUDIT-MODUL-1111.md, sur cette branche) : lots A–M (branches a/lot-<x>-…-1111, migrations 2026111110x000…) et 50 audits par domaine (branches a/mod-<nom>-1111, étiquette de session `josan-audit-1111`, migrations 202611112NN000…) ; fenêtre vidéo. Rapports = dernier message de chaque session.
+- **Numéros libres** : 20261110110600, 110800 ; au-delà voir les plages réservées ci-dessus.
