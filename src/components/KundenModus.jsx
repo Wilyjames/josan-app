@@ -119,7 +119,7 @@ export function KundenModusAusgang({ gastgeber = "", gastgeberPruefen = null, on
         return;
       }
       setFehler(r && r.refus ? r.refus.text : ausgangRefus("gastgeber_nicht_bestaetigt").text);
-    } finally { setLaeuft(false); setPw(""); }
+    } catch (e) { setFehler(String((e && e.message) || e)); } finally { setLaeuft(false); setPw(""); }   // REV-COMPONENTS 1 : une porte qui JETTE (module hors ligne) se dit, comme `bestaetigen`/`anfrage`
   };
   const abmelden = () => {
     // Le verrou part AVANT la déconnexion : après elle, l'écran de connexion
