@@ -11307,11 +11307,11 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         //  un `Promise<boolean>` lu ailleurs) : cet ecran fermait le dialogue et
         //  annoncait le compte en VERT avant la reponse de la porte. `mutiereStammdaten`
         //  rend une promesse ET rejoue sa mutation sur une lecture FRAICHE, par id. — La moitie CHANTIERS, elle, n'a AUCUN verdict PAR CONSTRUCTION (plane() ne rend rien, schreibfile.js:146 ; le refus est dit par le miroir n°1928) : on n'annonce donc que le CONFIRME, et les chantiers se disent « unterwegs » (S1-bureau 3c689166f, remede d'O1 940dfed1a, train 5).
-        const nMa=startadressenAnzahl(maWerte);if(nMa){try{await mutiereStammdaten(startadressenMutation(maWerte));}catch(e){if(!e?.bereitsGemeldet)toast(tt(schreibFehlerText(e)),"err");return;}}
+        const nMa0=startadressenAnzahl(maWerte);const mutSa=startadressenMutation(maWerte);if(nMa0){try{await mutiereStammdaten(mutSa);}catch(e){if(!e?.bereitsGemeldet)toast(tt(schreibFehlerText(e)),"err");return;}}
         const bi=Object.keys(bauWerte).filter(k=>clean(bauWerte[k]));
         const biOffen=bi.filter(k=>{const b0=week&&week.blocks[+k];if(!b0)return false;for(let d0=0;d0<7;d0++)if(tagGeplant(b0.days[d0])&&tagGesperrt(d0))return false;return true;});if(biOffen.length)mut(w=>{for(const k of biOffen)w.blocks[+k].addr=clean(bauWerte[k]);});
         setAdrOffen(false);
-        if(nMa)toast(`${nMa} ${tt("Startadressen")}`,"ok");if(biOffen.length)toast(`${biOffen.length} ${tt("Baustellen-Adressen unterwegs")}`,"info");}}/>}
+        const nMa=mutSa.angewandt||0;if(nMa)toast(`${nMa} ${tt("Startadressen")}`,"ok");else if(nMa0)toast(tt("Keine Startadresse gespeichert — Mitarbeiter nicht mehr vorhanden"),"err");if(biOffen.length)toast(`${biOffen.length} ${tt("Baustellen-Adressen unterwegs")}`,"info");}}/>}
     {saatSichtbar(drole)&&<DispoFalte k="saat" telefon={telefon} titel={tt("🌱 SAAT")}><SaatPanel data={data} setStammdaten={setStammdaten} week={week}
       wi={wi} updateWeek={updateWeek} ist={ist} setIst={setIst}
       qualis={qualis} setQualis={setQualis} toast={toast}/></DispoFalte>}
