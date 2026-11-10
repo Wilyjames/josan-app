@@ -110,10 +110,10 @@ describe("W4 · la porte", () => {
 describe("W4 · supabase.js branche la porte sans changer le contrat", () => {
   const SRC = readFileSync(new URL("../../supabase.js", import.meta.url), "utf8");
   it("get : la porte d'abord, app_state sans réponse ou si refusée ; le CAS s'arme", () => {
-    expect(SRC).toContain("async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }");
+    expect(SRC).toContain("async get(key, _frisch, opts) { const sig = opts && opts.signal; if (tabellenSchluessel([key], leseModus).length) { const ueber = await ueberTabellenLesen(supabase, [key], sig); if (ueber && ueber[key]) { const { eigen, ...z } = ueber[key]; if (eigen) eigenGelesen.merken(aktuellesKonto, key, z); else eigenGelesen.vergessen(aktuellesKonto, key); if (z.version != null && !eigen) versionSpalteDa = true; return z.da ? z : null; } }");
   });
   it("getViele : les clés miroitées par la porte, le reste (et les refusées) par app_state", () => {
-    expect(SRC).toContain("const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { for (const [k, { eigen, ...z }] of Object.entries(ueber)) { if (eigen) eigenGelesen.merken(aktuellesKonto, k); else eigenGelesen.vergessen(aktuellesKonto, k); if (z.version != null && !eigen) versionSpalteDa = true; if (z.da) aus[k] = z; } liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }");
+    expect(SRC).toContain("const tk = tabellenSchluessel(liste, leseModus); const ueber = tk.length ? await ueberTabellenLesen(supabase, tk, sig) : null; if (ueber) { for (const [k, { eigen, ...z }] of Object.entries(ueber)) { if (eigen) eigenGelesen.merken(aktuellesKonto, k, z); else eigenGelesen.vergessen(aktuellesKonto, k); if (z.version != null && !eigen) versionSpalteDa = true; if (z.da) aus[k] = z; } liste = liste.filter((k) => !(k in ueber)); if (!liste.length) return aus; }");
   });
   it("les ajouts W4 tiennent sur des lignes existantes (supabase.js est cité par numéro de ligne, LAUF 4 ⑦)", () => {
     const zeilen = SRC.split("\n").filter((l) => /tabellenSchluessel|ueberTabellenLesen|leseModus/.test(l));
