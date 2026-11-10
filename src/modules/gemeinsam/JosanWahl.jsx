@@ -180,7 +180,7 @@ export default function JosanWahl({
       return;
     }
     if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); schliessen(); return; }   // audit 11.11 : Échap ferme la LISTE, pas la fenêtre autour (écouteurs window)
-    if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); waehlen(options[zeiger]); return; }
+    if (ev.key === "Tab") { setOffen(false); return; } if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); waehlen(options[zeiger]); return; }   // audit 11.11 : Tab quitte la liste, elle se ferme (sans retenir Tab)
     if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
       ev.preventDefault();
       const pas = ev.key === "ArrowDown" ? 1 : -1;
