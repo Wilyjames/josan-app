@@ -8,7 +8,7 @@
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
-import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank } from "./bilderSchlank.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank } from "./bilderSchlank.js"; import { gruppeAnlegenEinmal } from "./gruppeAnlegen.js";
 
 export const GRUPPEN_TYPEN = Object.freeze([
   { id: "allgemein", label: "Allgemein", hinweis: "Austausch im Team" },
@@ -59,7 +59,7 @@ const server = {
   meine: async () => { const pm = await paletteLaden(); const pal = pm && pm.paletteGruppenMeine(); return pal || gruppenMeineSchlank(rpc); },   // TEAM CONFORT 1 : sans les photos si le serveur le sait (20261110111000), team_gruppen_meine sinon
   lesen: (g) => rpc("team_gruppe_lesen", { p_gruppe: g }),
   kandidaten: (g = null) => rpc("team_gruppe_kandidaten", { p_gruppe: g }),
-  anlegen: (name, typ, mitglieder) => rpc("team_gruppe_anlegen", { p_name: name, p_typ: typ, p_mitglieder: mitglieder }),
+  anlegen: (name, typ, mitglieder) => gruppeAnlegenEinmal(rpc, name, typ, mitglieder),   // audit2 restes R9 : une clé par tentative — réponse perdue puis nouvel essai = le MÊME groupe (team_gruppe_anlegen_einmal, 20261110110500) ; sinon team_gruppe_anlegen, comme avant
   umbenennen: (g, name) => rpc("team_gruppe_umbenennen", { p_gruppe: g, p_name: name }),
   bildSetzen: (g, bild) => rpc("team_gruppe_bild_setzen", { p_gruppe: g, p_bild: bild }),
   mitgliederSetzen: (g, hinzu, weg, verwalter = null) => rpc("team_gruppe_mitglieder_setzen", { p_gruppe: g, p_hinzu: hinzu, p_weg: weg, p_verwalter: verwalter }),
