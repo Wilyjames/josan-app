@@ -34,7 +34,9 @@ const KOMM_RUBRIKEN_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modul
 // B3 / FIX-TANK (08.11) : ma-b3.css est importée par son composant (TankMa.jsx, MaterialMa.jsx : `import "./ma-b3.css"`), comme les
 // feuilles Team — absente de `css`, lue ici. Témoin plus bas : sans elle, .mxb3-datei est signalée.
 const B3_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/maB3/ma-b3.css"), "utf8");
-const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
+// KOMM-12 (10.11) : la carte d'anniversaire du fil Alle (chat/components/GeburtstagKarte.jsx : `import "./geburtstagKarte.css"`), comme les feuilles Team.
+const GEB_CSS = fs.readFileSync(path.resolve(process.cwd(), "src/modules/chat/components/geburtstagKarte.css"), "utf8");
+const STYLE = css + PW_STIL + MA_CABLAGE_CSS + AUDIO_CSS + MQ2_CSS + MODUL_SUCHE_CSS + TEAM_CSS + KOMM_RAHMEN_CSS + KOMM_RUBRIKEN_CSS + B3_CSS + GEB_CSS + fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf8");
 
 // UNION des feuilles MA-C1/MA-C2 (C.rel-cets, 08.11) : le Profil (ma-profil/profilStil.js) et l'hôte Einreichen (ma-einreichen/ma-c2-host.css)
 // sont lus en texte ; un fichier absent de la branche compte pour vide. Posé APRÈS la ligne STYLE (qu'on ne touche pas : B1/B2/B3 la changent aussi).
