@@ -76,20 +76,38 @@ export function eingabeImDom(dokument) {
 export const RUHE_MS = 45_000;
 let letzteAktivitaet = 0;
 let bewacht = false;
+let dateiWahlOffen = false;
 export function aktivitaetBewachen(ziel) {
   const w = ziel || (typeof window === "undefined" ? null : window);
   if (!w || bewacht) return;
   bewacht = true;
-  const jetzt = () => { letzteAktivitaet = Date.now(); };
+  const jetzt = () => { letzteAktivitaet = Date.now(); dateiWahlOffen = false; };
   for (const ev of ["pointerdown", "keydown", "touchstart", "wheel"])
     w.addEventListener(ev, jetzt, { passive: true, capture: true });
+  // 11.11.2026 · MOD-PWA — DIE KAMERA IST AUCH ARBEIT. Wer ein Foto aufnimmt
+  // oder eine Datei wählt, berührt die SEITE nicht mehr : nach RUHE_MS galt er
+  // als « frei », die wartende neue Version lud die Seite hinter der Kamera
+  // neu, und das Foto samt Formular war weg. Der Klick auf ein Dateifeld
+  // öffnet die Wahl ; sie endet mit `change`/`cancel`, mit der Rückkehr ins
+  // Fenster oder mit der nächsten Berührung (oben) — und die Uhr läuft neu an.
+  const istDatei = (e) => { const t = e && e.target; return !!t && String(t.tagName || "").toUpperCase() === "INPUT" && String(t.type || "").toLowerCase() === "file"; };
+  w.addEventListener("click", (e) => { if (istDatei(e)) dateiWahlOffen = true; }, { passive: true, capture: true });
+  const zurueck = () => { if (dateiWahlOffen) jetzt(); };
+  for (const ev of ["change", "cancel"])
+    w.addEventListener(ev, (e) => { if (istDatei(e)) zurueck(); }, { passive: true, capture: true });
+  w.addEventListener("focus", (e) => { if (e && e.target === w) zurueck(); }, { passive: true, capture: true });
+  const d = w.document;
+  if (d && typeof d.addEventListener === "function")
+    d.addEventListener("visibilitychange", () => { if (d.visibilityState === "visible") zurueck(); });
 }
+/** Vrai tant qu'une prise de photo / un choix de fichier est ouvert. */
+export function dateiWahlLaeuft() { return dateiWahlOffen; }
 export function handWarGeradeDa(now = Date.now()) {
   return letzteAktivitaet > 0 && now - letzteAktivitaet < RUHE_MS;
 }
 /** Test-only reset of the activity memory. */
-export function aktivitaetVergessen() { letzteAktivitaet = 0; }
+export function aktivitaetVergessen() { letzteAktivitaet = 0; dateiWahlOffen = false; }
 
 export function saisieLaeuftIrgendwo(dokument) {
-  return eingabeLaeuft() || eingabeImDom(dokument) || handWarGeradeDa();
+  return eingabeLaeuft() || eingabeImDom(dokument) || handWarGeradeDa() || dateiWahlOffen;
 }
