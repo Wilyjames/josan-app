@@ -1384,7 +1384,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
     luecken.push({ code: HINWEIS.KEINE_ADRESSE, text: "Keine Startadresse hinterlegt",
       fix: REPARATUR[HINWEIS.KEINE_ADRESSE] });
   }
-  for (const s of scheine.filter((x) => x.abgelaufen)) {
+  for (const s of scheine.filter((x) => x.abgelaufen && !scheine.some((y) => !y.abgelaufen && norm(y.name) === norm(x.name)))) {   // 11.11 (audit F6) : règle du 27.10 (expiredCerts) — un Schein renouvelé n'est plus une lacune
     luecken.push({ code: HINWEIS.ZERTIFIKAT, text: s.name, ablauf: s.ablauf,
       fix: REPARATUR[HINWEIS.ZERTIFIKAT] });
   }
