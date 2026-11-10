@@ -1692,3 +1692,19 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button[aria-pressed="true"]{border-color:transparent;background:var(--km-an);color:var(--km-an-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button[aria-pressed="true"] svg{color:var(--km-an-tx)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button.urgb[aria-pressed="true"]{background:color-mix(in srgb,var(--st-gefahr,#d93025) 14%,var(--wa-feld));color:var(--st-gefahr,#d93025)}
+
+/* §59 · HOTFIX Wilfrid, 10.11 (capture « Nachrichteninfo » : « arrange également ça ») — sans heure, une ligne faisait la
+   hauteur du rond (46 px) : les ronds se touchaient d'une ligne à l'autre, et les tailles en rem grossissaient tout au
+   téléphone. Comme la messagerie : lignes de 64 px, rond de 40 px centré, nom 16 px, heure 13 px, titres de section en vert
+   14 px, filet qui commence après le rond. */
+.km-ni .km-ni-kopf{min-height:60px;gap:12px;padding:0 8px}
+.km-ni .km-ni-kopf h2{font-size:19px;font-weight:500;letter-spacing:0}
+.km-ni .km-ni-abschnitt h3{padding:16px 16px 8px;border-bottom:0;font-size:14px;font-weight:500;color:var(--ni-titel)}
+.km-ni .km-ni-abschnitt h3 svg{width:20px;height:20px}
+.km-ni .km-ni-abschnitt+.km-ni-abschnitt{border-top:8px solid color-mix(in srgb,var(--ni-linie) 70%,transparent)}
+.km-ni .km-ni-person{min-height:64px;gap:14px;padding:0 0 0 16px}
+.km-ni .km-ni-av{width:40px;height:40px;font-size:14px;font-weight:600;letter-spacing:.02em}
+.km-ni .km-ni-wer{align-self:stretch;justify-content:center;gap:1px;padding:0 16px 0 0;border-bottom:1px solid var(--ni-linie)}
+.km-ni .km-ni-wer b{font-size:16px;font-weight:400;line-height:21px;color:var(--ni-tx)}
+.km-ni .km-ni-wer small{font-size:13px;line-height:18px}
+.km-ni .km-ni-rest,.km-ni .km-ni-leer{padding:8px 16px 14px;font-size:14px}
