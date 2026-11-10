@@ -193,9 +193,9 @@ export function wirdGeliefert(n, who) {
   if (!passtZuWho(n, who)) return false;
   // Q21 (03.09) : ciblage par compte = livraison garantie, comme dispo:<drole>.
   if (istKontoZiel(n && n.an)) return true;
-  if (who && who.art === "dispo" && n && n.an === "dispo") return zielErreichbar(n, who);
+  if (who && who.art === "dispo" && n && n.an === "dispo") return zielErreichbar(n, who) && !(DISPO_AUFGABE_TYPEN.includes(n.typ) && DISPO_AUFGABEN_OHNE_EMPFAENGER.includes(who.drole));
   return true;
-}
+} /** audit 10.11 Écrans m10 — DÉCISION A : la cloche de la Lohnbuchhaltung ne montre pas les tâches de la Disposition (Schicht unbesetzt, Ersatz prüfen, Bestätigungen, WhatsApp-Rückmeldung, Plan-Import) que le tronc commun diffuse. Filtre d'AFFICHAGE : aucun droit retiré, l'émetteur ne change pas, le profil garde l'écran. */ export const DISPO_AUFGABE_TYPEN = Object.freeze(["schicht_kritisch", "bestaetigung_offen", "antrag_krank", "whatsapp_rueckmeldung", "plan_import"]); export const DISPO_AUFGABEN_OHNE_EMPFAENGER = Object.freeze(["lohn"]);
 
 /** A5 — cible de clic garantie ouvrable : renvoie le `ziel` tel quel si la vue
  *  est autorisée, sinon un `ziel` replié sur un écran autorisé (jamais null si

@@ -443,7 +443,7 @@ import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.js
 // remise en phase avec elle. L'écran, lui, se charge par son CHEMIN (l.484) :
 // ce barrel est importé en dur ici, donc un composant qu'il réexporterait
 // entrerait dans le morceau de démarrage.
-import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js";
+import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { pflegeErlaubt } from "../modules/verwaltung/oeffnenPflege.js"; import { ohneArchivierte } from "../lib/baustellenArchiv.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { SchichtUnterkunft, MaUnterkunftKommend } from "../modules/unterkunft/components/MaUnterkunftKommend.jsx"; import { unterkunftRepository, UNTERKUNFT_QK, unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, unterkunftZuordnungRepository, unterkunftVertragRepository } from "../modules/unterkunft/repository.js"; import { maUnterkunftAm, maHausStatus, bettFuerBaustelle, unterkunftFuerBaustelle, unterkunftPasstZuBaustelle, REGELN_STANDARD, kapazitaetsBilanz, vertragsHinweis } from "../modules/unterkunft/logic.js";
   // 01.10.2026 : le lit se lit AVEC sa Baustelle (voir tankSignalVon).
@@ -1441,7 +1441,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     setData({weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)});
     {const t=weekIndexForDate(d,today0());setWi(t>=0?t:(d.weeks.length>1?1:0));} // 08.11 MA-DESIGN-2b (jeton A L1442) : la semaine du jour, comme la prod (L1528)
     const S=d.demoStates||{};
-    setAntraegeS(S.antraege||[]);setMsgsS(S.msgs||[]);setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
+    setAntraege(S.antraege||[]);setMsgsS(S.msgs||[]);/* audit 10.11 Urlaub M1 : par l'écrivain de l'hôte (spiegelSchreiben), pas par l'état seul — la porte (frischeListe) relit state:antraege au magasin */setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
     setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});setZeitbefundeS(S.zeitbefunde||null); // 08.11 MA-DESIGN-2b (jeton A) : le sidecar du Lohn-Manager du monde démo (null sans)
     // Lot H4 (473, 517) : ist, anwesen et psaq aussi dans le magasin, sinon la première écriture du Zeitbefund efface la mesure semée.
     // Lot H5 : et les GENS, pour la même raison. L'écran reçoit `normSd(d.stammdaten)` par sa propriété ; les portes
@@ -4489,7 +4489,7 @@ function Dispo(props){
   // qui n'a pas répondu se NOMME dans `ungelesen`, elle ne fait pas de phrase.
   const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
   const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenBaustellen});
-  const vwSchale=useVerwaltung();
+  const vwSchale=useVerwaltung();useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
   const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const pflichtMenue=useMemo(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks]);   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
   const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
@@ -6036,11 +6036,11 @@ function Dispo(props){
           <FuhrparkBereich view={view} mitarbeiter={data.stammdaten.mitarbeiter} data={data} toast={props.toast} drole={drole}/>}
         {/* Cahier §9 (Bloc 3) : Unterkunft + Fahrgemeinschaft. */}
         {view==="unterkunft"&&<UnterkunftBereich mitarbeiter={data.stammdaten.mitarbeiter}
-          baustellen={aktiveBaustellenNamen(data.weeks)} baustellenAdr={data.stammdaten.baustellenAdr||{}} stammdaten={data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
+          baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten)} baustellenAdr={data.stammdaten.baustellenAdr||{}} stammdaten={data.stammdaten} mutiereStammdaten={props.mutiereStammdaten}
           weeks={data.weeks} toast={props.toast} akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"} drole={drole}
           kraftstoffStamm={{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}}/>}
         {view==="fahrgemeinschaft"&&<FahrgemeinschaftBereich mitarbeiter={data.stammdaten.mitarbeiter}
-          baustellen={aktiveBaustellenNamen(data.weeks)} weeks={data.weeks}
+          baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten)} weeks={data.weeks}
           baustellenAdr={data.stammdaten.baustellenAdr||{}} toast={props.toast}
           akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Einsatzplanung"} drole={drole}
           schreibRechte={data.stammdaten.schreibrechte||null}/>}
@@ -6061,7 +6061,7 @@ function Dispo(props){
             réellement vide est de toute façon anormal. */}
         {["dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch"].includes(view)&&
           <VerwaltungBereich view={view} drole={drole} mitarbeiter={data.stammdaten.mitarbeiter} toast={props.toast}
-            baustellen={aktiveBaustellenNamen(data.weeks)} einstellungen={data.stammdaten}
+            baustellen={ohneArchivierte(aktiveBaustellenNamen(data.weeks),data.stammdaten)} einstellungen={data.stammdaten}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"}
             /* n°471 (Wortlaut 260) : le signataire d'un contrôle de document
                porte son NOM ENTIER — le profil Dispo, sinon l'adresse du
@@ -12607,9 +12607,9 @@ function MonatView({data,drole,toast,goto,
           (l. ~10260) : OUVERTE ⟺ NOMMÉE, par construction, dans les trois
           barres — plus jamais un bouton cliquable que personne ne peut nommer. */}
       {mode==="monat"?<div className="mp">
-        <button title={mi>0?monthLabel(months[mi-1]):undefined} aria-label={mi>0?monthLabel(months[mi-1]):undefined} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
+        <button title={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} aria-label={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
         <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
-        <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>
+        <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>
       :<div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>}
     </div>
     <div className="kpis big">
@@ -13596,7 +13596,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
               <button className="no" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
-              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt(a.typ==="urlaub"?"Entscheidung: Geschäftsführung, Verwaltung oder Lohnbuchhaltung":a.typ==="krank"?"Entscheidung: Einsatzleitung oder Geschäftsführung":"Entscheidung: Geschäftsführung / Teamleiter")}</span>)
+              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt("Entscheidung")+": "+antragZiel(a.typ).entscheiden.map(r=>tt(DROLE_LABEL[r]||r)).join(" · ")}{/* audit 10.11 : une seule source pour qui décide (antragZiel → antragEntscheidetWirklich) */}</span>)
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(a.typ==="krank"&&st==="genehmigt"?"Bestätigt":label)}</span>
                 {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>
@@ -16657,9 +16657,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
      S20.fix.json (i18n_manquant, six langues) — jamais payée en douce avec
      une chaîne allemande qui ferait rougir le garde des six langues.
      ============================================================ */
-  const mp=(<div className="mp"><button title={mi>0?monthLabel(months[mi-1]):undefined} aria-label={mi>0?monthLabel(months[mi-1]):undefined} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
+  const mp=(<div className="mp"><button title={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} aria-label={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
     <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
-    <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>);
+    <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>);
   return(<div className="rf-lohn-monat rf-lohn-monat-alt" data-anker="lohnmonat">
     {/* UPDATE 10 : « Unteransicht derselben Berechnung ». C'est le mot le plus
         important des quatre bandes : cet écran ne tient PAS un second calcul
@@ -17010,7 +17010,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const F=normFin(fin);
   const[tab,setTab]=useState("baustellen");
   const[mode,setMode]=useState("monat");
-  const[scen,setScen]=useState("");
+  const[scen,setScen]=useState("");const[bstSuche,setBstSuche]=useState("");   // audit 10.11 Écrans m9 : la liste des Baustellen se cherche
   const lohnZaehlt=useLohnPforte(data);const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg,ist,befund,lohnZaehlt,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,rechnreg,ist,befund,lohnZaehlt,scen,ezQ.data]);const stK=useStatistik();const fuE=useMemo(()=>kraftstoffJeEinsatz(G,stK),[G,stK.abgeleiteteKosten,stK.echterKraftstoff]);   /* K08 (06.11.2026) : « payé, sinon estimation », comme la Statistik */   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
   const months=useMemo(()=>[...new Set(G.valid.map(e=>monthKey(e.date)))].sort(),[G]);
   const weekTags=data.weeks.map(w=>w.tag);
@@ -17291,7 +17291,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         if(e.anr)o.anrs.add(e.anr);if(e.kunde)o.kunden.add(e.kunde);
         if(e.date<o.von)o.von=e.date;if(e.date>o.bis)o.bis=e.date;
         o.net+=e.net;o.n++;o.ein+=G.erloes[e.id]||0;o.ids.push(e.id);});
-      const rowsB=Object.values(kmap).sort((a,b)=>a.wtag.localeCompare(b.wtag)||a.title.localeCompare(b.title));
+      const rowsB=Object.values(kmap).sort((a,b)=>a.wtag.localeCompare(b.wtag)||a.title.localeCompare(b.title));const bstTrifft=(r)=>{const q=bstSuche.trim().toLowerCase();return !q||[r.title,r.wtag,...r.kunden,...r.anrs].some(x=>String(x||"").toLowerCase().includes(q));};
       // 12.08 · DÉFAUT n°82 — L'APP ANNONÇAIT UN ENREGISTREMENT QUI N'AVAIT
       // PAS EU LIEU. `setKasten` refuse une facture stornierte et sort — c'est
       // juste. Mais il sortait SANS LE DIRE À SON APPELANT, qui enchaînait un
@@ -17400,7 +17400,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         {fuelMissing.length>0&&<div className="hint" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}>
           <span style={{flex:1}}>{tt("⛽ Kraftstoff für")} {fuelMissing.length} {tt("Woche(n) im Zeitraum noch nicht berechnet — bis dahin bleibt die Kraftstoff-Spalte leer und die Marge zu hoch.")}</span>
           <button className="btn-ghost sm" disabled={busyFuel} onClick={computeFuel} style={{flex:"0 0 auto"}}>{busyFuel?tt("berechne …"):tt("Jetzt berechnen")}</button></div>}
-        <div className="fin-bst-liste">{rowsB.map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
+        {rowsB.length>0&&<FilterSuche label={tt("Baustelle suchen")} platzhalter={tt("Baustelle, Kunde, A-Nr. …")} wert={bstSuche} setzen={setBstSuche}/>}<div className="fin-bst-liste">{rowsB.filter(bstTrifft).map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
           const reg=kastenNr?regByNr[kastenNr]:null;
           const anrArr=[...r.anrs];
           const vorschlaege=!kastenNr?regRows.filter(x=>(x.anr&&anrArr.includes(x.anr))||(F.reglinks[x.nr]===r.title)):[];
@@ -17491,7 +17491,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   auditManuellWeg(r,m.nr);
                 }}>{tt("×")}</button></span>)}</div>}
           </div>);})}</div>
-        {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}
+        {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}{!!rowsB.length&&!rowsB.some(bstTrifft)&&<Empty>{tt("Keine Baustelle passt zur Suche.")}</Empty>}
       </Sec>
       </>);})()}
     {tab==="blick"&&<>

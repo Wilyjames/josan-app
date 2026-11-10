@@ -708,11 +708,11 @@ async function stammdatenNorm() {
 /** Le Lohn-Monat de chaque mois de la période, calculé EXACTEMENT comme
  *  l'écran Lohn-Monat (berechneLohnMonat + mitAbzuegen), jamais autrement. */
 async function lohnMonateLesen(spanne, weeks, sd) {
-  const [{ berechneLohnMonat, mitAbzuegen, abzuegeJeMitarbeiter }, { kategorienAusDaten }, { kraftstoffRepository }, { verwaltungRepository }, { bueroRepository }, { sonstigeAntraegeRepository }] = await Promise.all([
-    import("../lohn/logic.js"), import("../lohn/nachweis.js"), import("../kraftstoff/repository.js"), import("../verwaltung/repository.js"), import("../lohn/buero.js"), import("../antraege/repository.js")]);
-  const [konfig, ist, antraege, u, buero, sonstigeU] = await Promise.all([
-    sGet("state:lohnkonfig", {}), sGet("state:ist", {}), sGet("state:antraege", []), verwaltungRepository.uebersicht(), bueroRepository.liste(), sonstigeAntraegeRepository.uebersicht()]);
-  const einsaetze = allEinsaetze({ weeks, stammdaten: sd }).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date);
+  const [{ berechneLohnMonat, mitAbzuegen, abzuegeJeMitarbeiter, statusMapAlle }, { kategorienAusDaten }, { kraftstoffRepository }, { verwaltungRepository }, { bueroRepository }, { sonstigeAntraegeRepository }, { lohnMonatKonfig, lohnZaehltMarkiert }] = await Promise.all([
+    import("../lohn/logic.js"), import("../lohn/nachweis.js"), import("../kraftstoff/repository.js"), import("../verwaltung/repository.js"), import("../lohn/buero.js"), import("../antraege/repository.js"), import("../lohn/lohnMonatQuelle.js")]);
+  const [konfigRoh, ist, antraege, u, buero, sonstigeU, conf, conf2] = await Promise.all([
+    sGet("state:lohnkonfig", {}), sGet("state:ist", {}), sGet("state:antraege", []), verwaltungRepository.uebersicht(), bueroRepository.liste(), sonstigeAntraegeRepository.uebersicht(), sGet("state:conf", {}), sGet("state:conf2", {})]);
+  const konfig = lohnMonatKonfig(konfigRoh || {}); const statusMap = konfig.nurBestaetigt ? statusMapAlle({ weeks }, conf || {}, conf2 || {}) : null; const einsaetze = lohnZaehltMarkiert(allEinsaetze({ weeks, stammdaten: sd }).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date), konfig, statusMap);   // audit 10.11 (lot « reste », suite de Lohn M1) : la porte du Lohn-Monat — « nur bestätigt », bisTag/bisJetzt — et la marque lohnZaehltNicht, comme l'écran
   const sonstige = (sonstigeU && sonstigeU.antraege) || [];
   const monate = {};
   let m = spanne.von.slice(0, 7); let schutz = 0;
@@ -724,7 +724,7 @@ async function lohnMonateLesen(spanne, weeks, sd) {
     }
     let res = null;
     try {
-      res = berechneLohnMonat({ einsaetze, sd, konfig: konfig || {}, ist: ist || {}, monat: m, kategorienJeMa: kats });
+      res = berechneLohnMonat({ einsaetze, sd, konfig, statusMap, ist: ist || {}, monat: m, kategorienJeMa: kats });
       let ks = [];
       try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; }
       res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m }));
