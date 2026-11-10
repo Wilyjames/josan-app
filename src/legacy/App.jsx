@@ -11854,7 +11854,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         // Wortlaut 436 : la simulation lit la personne EFFECTIVE de la cellule
         // (« abgerechnet als », sinon « gemeldet als »), comme tout l'ecran.
         lesen:(bi,pi,tag)=>{const z=week.blocks[bi]?.pers[pi]?.perDay[tag]||{};return effektiveZelle(z).name||"";},
-        tuer:(ma,tag)=>tuer(ma,dayDate(week.monday,tag)),
+        tuer:(n,tag)=>tuer(maByName(data.stammdaten,n),dayDate(week.monday,tag),undefined,n),   // F10b (11.11.2026) : la porte juge la FICHE (uebernahmePlan passe le nom) — avec la chaîne seule elle ne jugeait rien
       }));
       return(<DispoFalte k="zwilling" telefon={telefon} offen titel={`🧪 ${tt("Zwilling")}`} zahl={`${sim.aktionen.length}×`}><div className="geld-banner no-print reihe" style={{border:`2px dashed ${m.abgelaufen?C.red:"#B0893C"}`}}>
         <b style={{color:m.abgelaufen?kvFarbe(C.red):"#B0893C"}} data-anker="planung.zwilling-an">🧪 {tt("Zwilling")}</b>
