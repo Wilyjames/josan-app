@@ -12,9 +12,9 @@
 /* Material au bureau (dk-material.png) : « Noch bei mir » tient « Kommunikation · 1 Stück » et « BS-014 · seit 02.11. » sur une ligne */
 @media (min-width:1024px){.maapp .mx-mtc{gap:calc(var(--sp-2) + var(--sp-1) / 2)}.maapp .mx-mtc-m{column-gap:var(--sp-2)}.maapp .mx-mtc .mx-tx small{letter-spacing:-.012em}}
 /* M20 : zone de clic invisible --mx-ziel pour le lien « Kraftstoff » (le visuel ne bouge pas) */
-.maapp .mx-lead b[role=button],.maapp .mx-nk-h b[role=button]{position:relative;cursor:pointer;white-space:nowrap}
+.maapp .mx-lead b[role=button]{position:relative;cursor:pointer;white-space:nowrap}
 /* APRÈS-A 08.11 : sous ~375 px, le lien se coupait sur deux lignes (fragments de 38 et 29 px) et sa zone ::after se calait sur une boîte disloquée (287 × 35 à 360). Insécable : le mot passe entier à la ligne, la zone reste 61 × 44. À 390 et au bureau il tient déjà sur une ligne, rien ne bouge. */
-.maapp .mx-lead b[role=button]::after,.maapp .mx-nk-h b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
+.maapp .mx-lead b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 /* Schließen-Knopf der B3-Feuilles : Zielgröße --mx-ziel (44), nicht 34 */
 .maapp .mx-sh-h .mx-x.mxb3-x{width:var(--mx-ziel);height:var(--mx-ziel)}
 /* B3-2 / B3-5 : unter 380 px nimmt der Titel der Anfrage-Karte die ganze Zeile, die Pille geht darunter ; Umbruch nur an Wortgrenzen (kein Bruch mitten im Wort) */
@@ -99,3 +99,6 @@
 .maapp .mxb3-leer-t{display:flex;flex-direction:column;gap:calc(var(--sp-1) / 2);min-width:0}
 .maapp .mxb3-leer-t b{font-size:var(--mx-fs-md);font-weight:var(--mx-fw-stark);color:var(--tinte)}
 .maapp .mxb3-leer-t small{font-size:var(--mx-fs-sm);color:var(--tx-muted);line-height:1.4}
+/* MOD-MAB3 11.11 : le même lien « Kraftstoff » au pied de la feuille Konto (.mx-nk-h) mesurait 63 × 16 — même zone invisible --mx-ziel que dans .mx-lead (M20), règle à part pour ne pas toucher celle-là */
+.maapp .mx-nk-h b[role=button]{position:relative;cursor:pointer;white-space:nowrap}
+.maapp .mx-nk-h b[role=button]::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
