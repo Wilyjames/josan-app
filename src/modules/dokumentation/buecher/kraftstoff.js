@@ -17,7 +17,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, schwelle,
-} from "./_gemeinsam.js";
+ tagen, dez } from "./_gemeinsam.js";
 
 export const KS_DOMAENEN = ["kraftstoff"];
 
@@ -177,9 +177,9 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       bloecke.push(tabelle(buch, { titel: "", spalten, objekte: sortiert.map(zeile),
         summe: ["Summe", "", "", euro(summe(sortiert, (v) => v.betragBeantragt)), "", euro(summe(sortiert, (v) => v.betragFreigegeben)), "",
           euro(summe(sortiert, (v) => v.betragGesendet)), "", "", euro(summe(sortiert, (v) => v.belegBetrag)),
-          String(rund2(summe(sortiert, (v) => v.liter))), "", euro(summe(sortiert, (v) => v.differenz)), "", "", ""] }));
+          dez(rund2(summe(sortiert, (v) => v.liter))), "", euro(summe(sortiert, (v) => v.differenz)), "", "", ""] }));
     }
-    const saldo = (S.bewegungen || []).filter((b) => b && (b.maId === (l[0] && l[0].maId) || personName(b) === name));
+    const saldo = (S.bewegungen || []).filter((b) => b && ((l[0] && l[0].maId != null && b.maId === l[0].maId) || personName(b) === name));   // mod-dokumentation 6 (11.11.2026) : `null === null` n'est pas « le même homme » (forme S112-6)
     bloecke.push(postenTabelle("Zusammenfassung " + name, [
       ["Vorgänge im Zeitraum", l.length], ["Beantragt", euro(summe(l, (v) => v.betragBeantragt))], ["Freigegeben", euro(summe(l, (v) => v.betragFreigegeben))],
       ["Ausgezahlt", euro(summe(l, (v) => v.betragGesendet))], ["Belege", euro(summe(l, (v) => v.belegBetrag))], ["Differenz", euro(summe(l, (v) => v.differenz))],
@@ -233,13 +233,13 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   ];
 
   // ---- Eröffnung / Schluss : ce qui était déjà ouvert avant, ce qui l'est à la fin ----
-  const offenAm = (tag) => alle.filter((v) => v.tx && v.gesendetAm && v.gesendetAm <= tag && !(v.beleg && v.belegDatum && v.belegDatum <= tag) && !v.verlust);
-  const rueckOffen = (S.rueckzahlungen || []).filter((r) => r && r.status !== "erledigt" && r.status !== "bezahlt");
+  const imFokus = alle.filter((v) => fokusPasst(fokus, v.maName, v.kennzeichen, v.baustelle)), fId = { a: new Set(imFokus.map((v) => v.id)), t: new Set(imFokus.map((v) => v.tx && v.tx.id).filter(Boolean)), b: new Set(imFokus.flatMap((v) => (v.belege || []).map((x) => x.id))) }, zumFokus = (r) => !clean(fokus) || fId.a.has(r.anfrageId) || fId.t.has(r.transaktionId) || fId.b.has(r.belegId); const offenAm = (tag) => imFokus.filter((v) => v.tx && v.gesendetAm && v.gesendetAm <= tag && !(v.beleg && v.belegDatum && v.belegDatum <= tag) && !v.verlust);
+  const rueckOffen = (S.rueckzahlungen || []).filter((r) => r && zumFokus(r) && r.status !== "erledigt" && r.status !== "bezahlt");   // mod-dokumentation 5 (11.11.2026) : l'ouverture porte le MÊME Fokus que le livre (Vorgänge, Rückzahlungen, Lohnabzüge)
   buch.eroeffnung = [
     { posten: "Auszahlungen ohne Beleg", anfang: offenAm(tagVon(spanne.von)).filter((v) => v.gesendetAm < spanne.von).length, ende: offenAm(spanne.bis).length },
     { posten: "Rückzahlungen offen", anfang: rueckOffen.filter((r) => datumVonX(r, "ts", "createdAt") < spanne.von).length, ende: rueckOffen.filter((r) => datumVonX(r, "ts", "createdAt") <= spanne.bis).length },
-    { posten: "Lohnabzüge vorgeschlagen", anfang: (S.lohnabzuege || []).filter((l) => l && l.status === "vorgeschlagen" && datumVonX(l, "vorgeschlagenAm", "createdAt") < spanne.von).length,
-      ende: (S.lohnabzuege || []).filter((l) => l && l.status === "vorgeschlagen" && datumVonX(l, "vorgeschlagenAm", "createdAt") <= spanne.bis).length },
+    { posten: "Lohnabzüge vorgeschlagen", anfang: (S.lohnabzuege || []).filter((l) => l && zumFokus(l) && l.status === "vorgeschlagen" && datumVonX(l, "vorgeschlagenAm", "createdAt") < spanne.von).length,
+      ende: (S.lohnabzuege || []).filter((l) => l && zumFokus(l) && l.status === "vorgeschlagen" && datumVonX(l, "vorgeschlagenAm", "createdAt") <= spanne.bis).length },
   ];
 
   // ---- Auffälligkeiten (règles nommées, seuils de la Geschäftsführung) ----
@@ -249,7 +249,7 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
     const obj = `${v.maName} · ${tagLabel(v.anfrageDatum) || "—"}${v.kennzeichen ? " · " + v.kennzeichen : ""}`;
     if (v.tx && !v.beleg && !v.verlust) {
       const t = tageZwischen(v.gesendetAm, stichtag);
-      if (t != null && t > tankTage) auff.push(auffaelligkeit({ regel: "Tankbeleg fehlt", objekt: obj, tag: v.gesendetAm, seit: v.gesendetAm, text: `${euro(v.betragGesendet)} ausgezahlt, kein Beleg nach ${t} Tagen (Schwelle ${tankTage}).` }));
+      if (t != null && t > tankTage) auff.push(auffaelligkeit({ regel: "Tankbeleg fehlt", objekt: obj, tag: v.gesendetAm, seit: v.gesendetAm, text: `${euro(v.betragGesendet)} ausgezahlt, kein Beleg nach ${tagen(t)} (Schwelle ${tankTage}).` }));
       offen.push({ was: "Tankbeleg fehlt", objekt: obj, seit: v.gesendetAm, wer: v.maName });
     }
     if (v.differenz != null && Math.abs(v.differenz) > diffEuro)
@@ -258,7 +258,7 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       auff.push(auffaelligkeit({ regel: "OCR nicht gelesen", objekt: obj, tag: v.belegDatum, seit: v.belegDatum, text: `${v.beleg.ocrNichtGelesen.length} Ticket(s) ohne lesbaren Betrag: der Betrag stammt aus der Eingabe des Mitarbeiters.` }));
     if (v.status === "eingereicht") {
       const t = tageZwischen(v.anfrageDatum, stichtag);
-      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Anfrage ohne Entscheidung", objekt: obj, tag: v.anfrageDatum, seit: v.anfrageDatum, text: `Seit ${t} Tagen ohne Entscheidung (Schwelle ${anfrageTage}).` }));
+      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Anfrage ohne Entscheidung", objekt: obj, tag: v.anfrageDatum, seit: v.anfrageDatum, text: `Seit ${tagen(t)} ohne Entscheidung (Schwelle ${anfrageTage}).` }));
       offen.push({ was: "Anfrage ohne Entscheidung", objekt: obj, seit: v.anfrageDatum, wer: "Kraftstoff" });
     }
     // S112-5 : plusieurs versements sur une même Anfrage — le livre n'en

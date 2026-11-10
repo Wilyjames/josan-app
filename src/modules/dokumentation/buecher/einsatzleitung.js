@@ -225,7 +225,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   for (const f of fahrten) if (imZeitraum(f && f.datum, spanne) && clean(f.baustelle)) ausFakten.add(clean(f.baustelle));
   for (const st of stellungnahmen) if (imZeitraum(st && (st.erstellt || st.ts || st.datum), spanne) && clean(st.baustelle)) ausFakten.add(clean(st.baustelle));
   for (const name of ausFakten) {
-    if (!name || jeBaustelle.has(name)) continue;
+    if (!name || [...jeBaustelle.keys()].some((k) => gleich(k, name))) continue;   // mod-dokumentation 3 (11.11.2026) : sans casse, comme `matB`/`fahrtenB` rattachent — sinon une seconde page « ohne Plan »
     if (!fokusPasst(fokus, name)) continue;
     // Un chantier sans Schicht : il n'a ni jour ni bloc, mais ses faits sont là.
     jeBaustelle.set(name, { titel: name, kunde: "", anr: "", schichten: [], tage: new Set(), weekTags: new Set(), blocks: new Set(), ohnePlan: true });
@@ -392,7 +392,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
         if (!kunde && !eigen) {
           for (const s of saetze) bloecke.push(absatz(`Umplanung: ${s}`));
           const matT = matB.filter((x) => tagVon(x.ts) === t);
-          const fuelT = fuelB.filter((a) => tagVon(a.ts || a.createdAt) === t || desTages.some((e) => a.schichtId === e.id));
+          const fuelT = fuelB.filter((a) => (a.schichtId && b.schichten.some((e) => e.id === a.schichtId) ? desTages.some((e) => a.schichtId === e.id) : tagVon(a.ts || a.createdAt) === t));   // mod-dokumentation 4 (11.11.2026) : la Schicht nommée décide du jour (S110-7, au niveau du jour)
           const fahrtT = fahrtenB.filter((f) => tagVon(f.datum) === t);
           const fotosT = fotosB.filter((f) => tagVon(f.ts) === t);
           const stellT = stellB.filter((s) => tagVon(s.erstellt || s.ts || s.datum) === t);
@@ -547,7 +547,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
 
   // Eröffnung / Schluss : ce qui était déjà ouvert AVANT la période, et ce qui l'est à sa fin.
   const vorher = schichtenDerPeriode(welt, { von: "0000-01-01", bis: spanne.von < "0001" ? spanne.von : tagVon(spanne.von) })
-    .filter((e) => e.datum < spanne.von && e.datum >= tagVonMinus(spanne.von, 120));
+    .filter((e) => e.datum < spanne.von && e.datum >= tagVonMinus(spanne.von, 120) && fokusPasst(fokus, e.baustelle, e.name, e.kunde, e.anr));   // mod-dokumentation 2 (11.11.2026) : le Rückstand d'ouverture porte le MÊME Fokus que le livre
   const offenVorher = (l) => ({
     durch: l.filter((e) => !(e.durch && e.durch.st && e.durch.st !== "offen") && !e.storniert).length,
     ln: l.filter((e) => !e.lnVorhanden && !e.storniert).length,

@@ -14,7 +14,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen, tagPlus,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
   korrekturenAus, anlage, anlagenSammeln, monateDer, personName, schwelle,
-} from "./_gemeinsam.js";
+ tagen } from "./_gemeinsam.js";
 
 export const UK_DOMAENEN = ["unterkunft"];
 
@@ -114,17 +114,17 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     for (const z of plan) {
       const faellig = dat(z, "faelligAm");
       const offenZ = !(/bezahlt/i.test(String(z.status)) || (z.betragSoll > 0 && z.betragIst >= z.betragSoll));
-      if (offenZ && faellig && faellig < stichtag) { ueberfaellig += 1; auff.push(auffaelligkeit({ regel: "Zahlung überfällig", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, tag: faellig, seit: faellig, text: `${euro(z.betragSoll)} fällig am ${tagLabel(faellig)}, ${tageZwischen(faellig, stichtag)} Tage überfällig.` })); offen.push({ was: "Zahlung überfällig", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, seit: faellig, wer: "Unterkunft" }); }
+      if (offenZ && faellig && faellig < stichtag) { ueberfaellig += 1; auff.push(auffaelligkeit({ regel: "Zahlung überfällig", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, tag: faellig, seit: faellig, text: `${euro(z.betragSoll)} fällig am ${tagLabel(faellig)}, ${tageZwischen(faellig, stichtag) === 1 ? "1 Tag" : tageZwischen(faellig, stichtag) + " Tage"} überfällig.` })); offen.push({ was: "Zahlung überfällig", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, seit: faellig, wer: "Unterkunft" }); }
       else if (offenZ) offen.push({ was: "Zahlung geplant", objekt: `${u.name} · ${z.monat || tagLabel(faellig)}`, seit: faellig, wer: "Unterkunft" });
     }
-    if (restTage != null && restTage >= 0 && restTage <= VERTRAG_WARNUNG_TAGE) { endend += 1; auff.push(auffaelligkeit({ regel: "Vertrag endet", objekt: u.name, tag: endeIso, seit: stichtag, text: `Vertrag endet in ${restTage} Tagen.` })); offen.push({ was: "Vertrag endet", objekt: u.name, seit: endeIso, wer: "Unterkunft" }); }
+    if (restTage != null && restTage >= 0 && restTage <= VERTRAG_WARNUNG_TAGE) { endend += 1; auff.push(auffaelligkeit({ regel: "Vertrag endet", objekt: u.name, tag: endeIso, seit: stichtag, text: `Vertrag endet in ${tagen(restTage)}.` })); offen.push({ was: "Vertrag endet", objekt: u.name, seit: endeIso, wer: "Unterkunft" }); }
     if (ueber) auff.push(auffaelligkeit({ regel: "Kapazität überschritten", objekt: u.name, tag: spanne.von, seit: spanne.von, text: `An ${ueber} Tag(en) mehr Köpfe als Plätze.` }));
     if (auslastung != null && auslastung < WARN_AUSLASTUNG && ver.length) auff.push(auffaelligkeit({ regel: "Leerstand", objekt: u.name, tag: spanne.von, seit: spanne.von, text: `Auslastung ${Math.round(auslastung * 100)} % unter Vertrag (Warnschwelle ${Math.round(WARN_AUSLASTUNG * 100)} %).` }));
     if (naechteU && !ver.length) auff.push(auffaelligkeit({ regel: "Belegung ohne Vertrag", objekt: u.name, tag: spanne.von, seit: spanne.von, text: "Köpfe im Haus, aber kein laufender Vertrag im Zeitraum." }));
     for (const p of (u.probleme || []).filter((p) => p && imZeitraum(dat(p, "ts", "datum"), spanne))) {
       if (/geklaert|erledigt/i.test(String(p.status))) continue;
       const seit = dat(p, "ts", "datum"); const t = tageZwischen(seit, stichtag);
-      if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Problem offen", objekt: u.name, tag: seit, seit, text: `${clean(p.text).slice(0, 80)} — seit ${t} Tagen (Schwelle ${problemTage}).` }));
+      if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Problem offen", objekt: u.name, tag: seit, seit, text: `${clean(p.text).slice(0, 80)} — seit ${tagen(t)} (Schwelle ${problemTage}).` }));
       offen.push({ was: "Problem offen", objekt: u.name, seit, wer: "Unterkunft" });
     }
     for (const v of ver) for (const d of (v.dateien || [])) anlagen.push(anlage({ name: (d && (d.name || d.fname)) || `Vertrag ${u.name}`, art: "Vertrag", datum: v.von, wer: v.partner, dateiId: (d && (d.id || d.dateiId || d.fileId)) || d, objekt: u.name }));

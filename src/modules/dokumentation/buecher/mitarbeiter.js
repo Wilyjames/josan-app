@@ -16,7 +16,7 @@
 //  règle « Abgerechnet als » n'écarte rien : ses Schichten sont celles où il
 //  est gemeldet ou abgerechnet (vue « durchfuehrung », non stricte).
 // ============================================================
-import { neuesBuch, objekt, postenTabelle, clean } from "./_gemeinsam.js";
+import { neuesBuch, objekt, postenTabelle, clean, anlagenSammeln } from "./_gemeinsam.js";
 
 // ============================================================
 //  DÉCISION ⑩ — LA MITARBEITER-CHRONIK POUR LA DIRECTION.
@@ -79,6 +79,6 @@ export function mitarbeiterChronik(welt, { spanne } = {}) {
   buch.auffaelligkeiten = auff;
   buch.offen = offen;
   buch.korrekturen = [];
-  buch.anlagen = anlagen;
+  buch.anlagen = anlagenSammeln(anlagen);   // mod-dokumentation 1 (11.11.2026) : le même Beleg, porté par plusieurs livres, n'entre qu'une fois (table « Anlagen » et ZIP)
   return { buch, maskieren: [] };
 }

@@ -17,7 +17,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe, jaNein,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, schwelle,
-} from "./_gemeinsam.js";
+ tagen, dez } from "./_gemeinsam.js";
 
 export const MAT_DOMAENEN = ["material"];
 
@@ -102,9 +102,9 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
       ["Im Lager am Anfang → am Ende", `${anfang.imLager} → ${ende.imLager} ${einheit}`],
       ["Draußen am Anfang → am Ende", `${anfang.draussen} → ${ende.draussen} ${einheit}`],
       ["Draußen am Ende, wo", jeBs || "—"],
-      ["Ausgaben im Zeitraum", `${ausg.length} (${rund2(summe(ausg, (b) => mengeZahl(b.menge)))} ${einheit})`],
-      ["Rückgaben im Zeitraum", `${rueck.length} (${rund2(summe(rueck, (b) => mengeZahl(b.menge)))} ${einheit})`],
-      ["Verluste / Schäden", `${verl.length} (${rund2(summe(verl, (b) => mengeZahl(b.menge)))} ${einheit})`],
+      ["Ausgaben im Zeitraum", `${ausg.length} (${dez(rund2(summe(ausg, (b) => mengeZahl(b.menge))))} ${einheit})`],
+      ["Rückgaben im Zeitraum", `${rueck.length} (${dez(rund2(summe(rueck, (b) => mengeZahl(b.menge))))} ${einheit})`],
+      ["Verluste / Schäden", `${verl.length} (${dez(rund2(summe(verl, (b) => mengeZahl(b.menge))))} ${einheit})`],
       ["Rückgaben in Prüfung", rg.filter((r) => !["angenommen", "abgelehnt", "erledigt"].includes(clean(r.status))).length],
       ["Mindestbestand", mindest != null ? `${mindest} ${einheit}${ende.imLager < mindest ? " — unterschritten" : ""}` : "—"],
       ["Wert draußen am Ende", preis ? euro(preis * ende.draussen) : "—"],
@@ -117,7 +117,7 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
       if (st === "abgelehnt") auff.push(auffaelligkeit({ regel: "Rückgabe abgelehnt", objekt: `${a.name} · ${personName(r) || r.baustelle || "—"}`, tag: tagVon(r.ts), seit: tagVon(r.ts), text: `Rückgabe von ${r.menge} ${einheit} abgelehnt${r.notiz ? ": " + clean(r.notiz) : ""}.` }));
       else if (!["angenommen", "erledigt"].includes(st)) {
         const t = tageZwischen(tagVon(r.ts), stichtag);
-        if (t != null && t > pruefTage) auff.push(auffaelligkeit({ regel: "Rückgabe in Prüfung", objekt: `${a.name} · ${personName(r) || r.baustelle || "—"}`, tag: tagVon(r.ts), seit: tagVon(r.ts), text: `Seit ${t} Tagen in Prüfung (Schwelle ${pruefTage}).` }));
+        if (t != null && t > pruefTage) auff.push(auffaelligkeit({ regel: "Rückgabe in Prüfung", objekt: `${a.name} · ${personName(r) || r.baustelle || "—"}`, tag: tagVon(r.ts), seit: tagVon(r.ts), text: `Seit ${tagen(t)} in Prüfung (Schwelle ${pruefTage}).` }));
         offen.push({ was: "Rückgabe in Prüfung", objekt: `${a.name} · ${r.menge} ${einheit}`, seit: tagVon(r.ts), wer: "Materialwirtschaft" });
       }
     }
@@ -206,7 +206,7 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     objekte.push(objekt({ art: "mitarbeiter", id: "bei-mitarbeitern", titel: "Bei Mitarbeitern: was noch nicht zurück ist",
       bloecke: [tabelle(buch, { titel: "", spalten: [["Mitarbeiter", "person"], ["Artikel", "artikel"], ["Menge", "menge", "zahl"], ["Einheit", "einheit"], ["Seit", "seit", "datum"], ["Tage", "tage", "zahl"]], objekte: beiMa })] }));
     for (const x of beiMa) {
-      if (x.tage != null && x.tage > maTage) auff.push(auffaelligkeit({ regel: "Artikel lange beim Mitarbeiter", objekt: `${x.person} · ${x.artikel}`, tag: x.seit, seit: x.seit, text: `${x.menge} ${x.einheit} seit ${x.tage} Tagen nicht zurück (Schwelle ${maTage}).` }));
+      if (x.tage != null && x.tage > maTage) auff.push(auffaelligkeit({ regel: "Artikel lange beim Mitarbeiter", objekt: `${x.person} · ${x.artikel}`, tag: x.seit, seit: x.seit, text: `${x.menge} ${x.einheit} seit ${tagen(x.tage)} nicht zurück (Schwelle ${maTage}).` }));
       offen.push({ was: "Noch beim Mitarbeiter", objekt: `${x.artikel} · ${x.menge} ${x.einheit}`, seit: x.seit, wer: x.person });
     }
   }

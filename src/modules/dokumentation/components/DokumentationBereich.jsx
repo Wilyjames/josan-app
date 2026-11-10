@@ -42,7 +42,7 @@ import {
   LEER_TEXT,
 } from "../logic.js";
 import { dokumentationRepository, hatBuch } from "../repository.js";
-import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT } from "../logic.js";
+import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon } from "../logic.js";
 import { SCHWELLEN } from "../regeln.js";
 import { hatRecht } from "../../../lib/rechte.js";
 
@@ -629,7 +629,7 @@ export function ArchivTabelle({ archiv = [], oeffnen = () => {} }) {
           <td className="tnum" data-lbl={tt("Nummer")}>{e.nummer}</td><td className="tnum" data-lbl={tt("Version")}>{e.version}</td>
           <td data-lbl={tt("Zeitraum")}>{tt(PERIODE_LABEL[e.art] || e.art)} {e.schluessel}{e.fokus ? " · " + e.fokus : ""}</td>
           <td data-lbl={tt("Fassung")}>{e.variante === "kunde" ? tt("für den Auftraggeber") : e.variante === "ohneBetraege" ? tt("Fassung ohne Beträge") : "—"}</td>
-          <td data-lbl={tt("Erstellt am")}>{tagLabel(String(e.erstelltAm || "").slice(0, 10))}</td><td data-lbl={tt("Erstellt von")}>{rolleWort(e.von)}</td>
+          <td data-lbl={tt("Erstellt am")}>{tagLabel(berlinTagVon(e.erstelltAm) || String(e.erstelltAm || "").slice(0, 10)) /* mod-dokumentation 9 : le jour de Berlin, pas celui d'UTC */}</td><td data-lbl={tt("Erstellt von")}>{rolleWort(e.von)}</td>
           <td data-lbl={tt("Stand")}>{e.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</td>
           <td className="fns" data-lbl={tt("Geändert")}>{(e.unterschied || []).join(" · ")}</td>
           {/* 16.10.2026 · BUGS-947 S117-5 — DEUX MANQUES DIFFERENTS DISAIENT
