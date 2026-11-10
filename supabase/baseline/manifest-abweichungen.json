@@ -87,6 +87,19 @@
       "koerper:ln_einreichen(p_ln_id uuid, p_datei_id uuid, p_request_id text)",
       "koerper:tankbeleg_einreichen(p_transaktion_id uuid, p_datei_id uuid, p_beleg_betrag numeric, p_ocr_betrag numeric, p_request_id text)"
     ],
-    "20261111111300": []
+    "20261111111300": [],
+    "20261111111400": [
+      "funktion:med_maske()",
+      "funktion:med_stueck_verdeckt(p_dok text, p_typ text, p_wer text, p_kategorie text, p_medizinisch boolean)"
+    ],
+    "20261111111500": [
+      "funktion:app_state_dispoprofile_fremd_fest()",
+      "koerper:app_state_dispoprofile_fremd_fest()",
+      "trigger:app_state.trg_16_dispoprofile_fremd_fest"
+    ],
+    "20261111111600": [
+      "koerper:app_state_drole()",
+      "koerper:eigene_mitarbeiter_id()"
+    ]
   }
 }
