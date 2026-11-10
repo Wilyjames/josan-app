@@ -37,7 +37,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 // ne le remplace pas. Les deux écrivent le même `state:buero` par la même
 // porte, et la validation du mois ne change pas d'un octet.
 import BueroKalender from "./BueroKalender.jsx"; import { bueroRueckfragen, bueroOhneSatzPruefliste, bueroOhneSatzVerweigern } from "../bueroPlausi.js";   // W1-d (16-H1/H2/H3) : Rückfrage vor dem Speichern, Prüfliste vor DATEV
-import { bueroAusgleich, bueroMitAusgleich, bueroStandAlt } from "../bueroAusgleich.js"; import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
+import { bueroAusgleich, bueroMitAusgleich, bueroStandAlt } from "../bueroAusgleich.js"; import { vierAugenFehler, VIER_AUGEN_TEXT } from "../buero.js"; import { bueroRepository, bueroMonat, bueroLohnMonat, bueroSoll, ventilation, bueroCsvDatev, BUERO_QK, bueroOffeneEintraege, BUERO_OFFEN_TEXT, BUERO_OFFEN_NACH_ABSCHLUSS, bueroKategorienJeMa, bueroAbwesenheitDazu, bueroMitFoto, bueroStundenkonto } from "../buero.js"; import { sGet } from "../../../lib/storage.js"; import { verwaltungRepository } from "../../verwaltung/repository.js"; import { datevPnrPrueflisteBuero, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js";
 // n°238 : l'état du mois vient de son autorité, jamais d'un second calcul.
 import { abschlussRepository } from "../../abschluss/repository.js"; import { abschlussVermerk } from "../../abschluss/logic.js";
 // 05.09.2026 · S14 — LA HUITIÈME PORTE D'EXPORT DU MODULE ÉTAIT MUETTE.
@@ -721,7 +721,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                               </span>)}
                         </>
                       : darfBuchen && !geschlossen
-                        ? <button className="btn-mini" data-anker="lohn.buero.pruefen" data-buero-key={e.id} data-ma={e.maId} data-datum={e.datum} onClick={async () => {
+                        ? <button className="btn-mini" data-anker="lohn.buero.pruefen" data-buero-key={e.id} data-ma={e.maId} data-datum={e.datum} disabled={!!vierAugenFehler(e, wer)} title={vierAugenFehler(e, wer) ? tt(VIER_AUGEN_TEXT) : undefined} onClick={async () => {   /* audit 10.11 Lohn m5 : les quatre yeux se disent AVANT le clic (même règle que la porte, buero.js#vierAugenFehler) */
                             // BUGS-947 · S161-8 : la validation NOMME son profil,
                             // comme `pruefungAufheben` juste au-dessus. La porte
                             // juge quand l'ecran le nomme ; sans ce mot, elle se
