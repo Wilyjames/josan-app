@@ -69,7 +69,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, dateiName, FARBEN } from "../../../lib/export/brand.js";
-import { DROLE_LABEL, darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js"; import { torWache } from "../../../lib/torwache.js";   // audit 10.11 (écrans M4)
 import { herkunftText } from "../../../lib/herkunft.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { normFin, isRegStorno, registerNummern } from "../../../lib/geld.js";
@@ -360,6 +360,10 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
   const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null);   // B.r33 : le Lohn-Monat dit ce que son geste a donné
   useEffect(() => {
     if (!ablegen || roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
+    // Audit 10.11.2026 (écrans M4) : le dépôt ne se TENTE que pour un profil qui a le droit `lohnkosten_ablage` (le même
+    // jugement que la porte, `torWache(...).still`). Avant, TL, Statistiker, PM et QM lisaient à l'ouverture le refus
+    // technique « Keine Berechtigung … Lohnkosten-Ablage » sur l'écran dont c'est le métier : ils LISENT l'agrégat.
+    if (torWache("lohnkosten_ablage").still("hinterlegen")) return;
     let vivant = true;
     // R3.3 Etappe 2 (1) : un dépôt refusé ne casse pas la lecture — mais il se DIT.
     lohnkostenAblegen(ankerKey, agregatVon(roh.res.zeilen, fertig.lohnSeaue))   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
