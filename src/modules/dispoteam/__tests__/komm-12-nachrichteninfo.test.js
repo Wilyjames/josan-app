@@ -22,7 +22,8 @@ describe("KOMM-12 ⑤a · Nachrichteninfo (Ganzes Team)", () => {
     expect(r.gelesen[0].am).toBe("2026-11-09T10:00:00Z");
   });
   it("② câblage", () => {
-    expect(K).toContain("const nachrichtInfo = cur === FIX.team && !nurLesen ? (roh) => setInfo({ ...gruppeInfo(roh, gruppe.mitglieder), text: weiterQuelle(roh), ts: roh.ts || null }) : null;");
+    expect(K).toContain("const nachrichtInfo = nurLesen ? null");
+    expect(K).toContain(": cur === FIX.team ? (roh) => setInfo({ ...gruppeInfo(roh, gruppe.mitglieder), text: weiterQuelle(roh), ts: roh.ts || null })");
     expect(K).toContain('{onInfo && mein && m.roh && !m.zurueckgezogen && <button type="button" className="mi"');
     expect(K).toContain("(gVerw || dgVerw || alleVerw || weiter || info) && !nurLesen && createPortal(");
     expect(K).toContain("{info ? <NachrichtenInfo {...info} onZu={() => setInfo(null)} />");
@@ -36,5 +37,22 @@ describe("KOMM-12 ⑤a · Nachrichteninfo (Ganzes Team)", () => {
     expect(infoZeit(null, jetzt)).toBe("");
     expect(infoFarbe("Anna")).toBe(infoFarbe("Anna"));
     expect(infoFarbe("Anna")).toMatch(/^#[0-9a-f]{6}$/);
+  });
+});
+
+// 10.11 · lot ⑤b (migration 20261109112100) : les groupes Team g: — « vu par » du serveur, sans « Zugestellt an ».
+describe("KOMM-12 ⑤b · Nachrichteninfo (groupes Team)", async () => {
+  const G = readFileSync(new URL("../../chat/gruppen.js", import.meta.url), "utf8");
+  const NI = readFileSync(new URL("../komm/NachrichtenInfo.jsx", import.meta.url), "utf8");
+  it("④ client : l'appel au serveur, la démo suit les mêmes règles (auteur seul, retiré → 22023)", async () => {
+    expect(G).toContain('nachrichtInfo: (id) => rpc("team_gruppe_nachricht_info", { p_nachricht: id }),');
+    expect(G).toMatch(/async nachrichtInfo\(nid\) \{[\s\S]*if \(!n \|\| n\.von !== ICH\) throw verweigert\(\);[\s\S]*e\.code = "22023"/);
+  });
+  it("⑤ câblage : dans un groupe g:, l'info vient du serveur, en mode sans « Zugestellt an »", () => {
+    expect(K).toContain(": gId ? async (roh) => {");
+    expect(K).toContain("const r = await gruppenServer.nachrichtInfo(roh.id);");
+    expect(K).toContain("ohneZustellung: true");
+    expect(NI).toContain('{!ohneZustellung && <Abschnitt titel="Zugestellt an"');
+    expect(NI).toContain('tt(ohneZustellung ? "Noch nicht gesehen" : "Noch nicht zugestellt")');
   });
 });

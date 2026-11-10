@@ -758,7 +758,16 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // KOMM-12 ⑤ (Wilfrid : « voir qui a vu le message dans le groupe ») : Ganzes Team — les repères zugestellt / gelesen
   // de chaque membre sont DÉJÀ lus avec le groupe (dispo_gruppe_lesen) ; gruppeInfo les range. Aucun appel de plus.
   const [info, setInfo] = useState(null);
-  const nachrichtInfo = cur === FIX.team && !nurLesen ? (roh) => setInfo({ ...gruppeInfo(roh, gruppe.mitglieder), text: weiterQuelle(roh), ts: roh.ts || null }) : null;
+  const nachrichtInfo = nurLesen ? null
+    : cur === FIX.team ? (roh) => setInfo({ ...gruppeInfo(roh, gruppe.mitglieder), text: weiterQuelle(roh), ts: roh.ts || null })
+    // KOMM-12 ⑤b (migration 20261109112100) : dans un groupe Team, « vu par » vient du serveur (team_gruppe_nachricht_info) —
+    // l'auteur seul ; pas de « zugestellt » dans un groupe : qui n'a pas encore lu est « noch nicht gesehen ».
+    : gId ? async (roh) => {
+      try {
+        const r = await gruppenServer.nachrichtInfo(roh.id);
+        setInfo({ gelesen: (r && r.gelesen) || [], zugestellt: [], offen: (r && r.offen) || [], ohneZustellung: true, text: weiterQuelle(roh), ts: roh.ts || roh.am || null });
+      } catch (e) { if (toast) toast((e && e.code === "22023") ? tt("Diese Nachricht wurde zurückgezogen") : tt("Info gerade nicht verfügbar"), "err"); }
+    } : null;
   const onKopieren = (roh) => { const t = weiterQuelle(roh); if (!t) return; try { navigator.clipboard.writeText(t).then(() => { if (toast) toast(tt("Kopiert")); }, () => { if (toast) toast(tt("Kopieren nicht möglich"), "err"); }); } catch { if (toast) toast(tt("Kopieren nicht möglich"), "err"); } };
   const weiterSenden = async (ziele) => {
     const t = weiterText(weiter); let ok = 0;
