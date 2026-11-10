@@ -336,11 +336,21 @@ const behandeln = async (req: Request): Promise<Response> => {
       let zielMa: string | null = null;
       if (maBrauchtTeilnehmer(an, ich)) {
         const meine = [ich.id, ich.mitarbeiter_id].filter(Boolean) as string[];
-        const { data: faeden } = await admin.from("chat_kv_nachrichten").select("konv_id").in("von_id", meine).limit(1000);
-        const konvIds = [...new Set((faeden || []).map((f: { konv_id: string }) => f.konv_id).filter(Boolean))];
-        if (konvIds.length) {
-          const { data: mit } = await admin.from("chat_kv_nachrichten").select("von_id").in("konv_id", konvIds).limit(10000);
-          for (const z of mit || []) if (z.von_id) teilnehmer.add(String(z.von_id));
+        // AUDIT2 SERVEUR EDGE-2 (10.11.2026) : la base compte les Gesprächspartner
+        // (notify_ma_teilnehmer, 20261110110400). Les deux lectures ci-dessous
+        // étaient tronquées à 1 000 lignes SANS ordre : au-delà, un fil récent
+        // manquait et l'avis légitime recevait 403. Elles restent le repli tant
+        // que la migration n'est pas posée (l'appel rend alors une erreur).
+        const { data: partner, error: partnerFehler } = await admin.rpc("notify_ma_teilnehmer", { p_ids: meine });
+        if (!partnerFehler && Array.isArray(partner)) {
+          for (const v of partner) if (v) teilnehmer.add(String(v));
+        } else {
+          const { data: faeden } = await admin.from("chat_kv_nachrichten").select("konv_id").in("von_id", meine).limit(1000);
+          const konvIds = [...new Set((faeden || []).map((f: { konv_id: string }) => f.konv_id).filter(Boolean))];
+          if (konvIds.length) {
+            const { data: mit } = await admin.from("chat_kv_nachrichten").select("von_id").in("konv_id", konvIds).limit(10000);
+            for (const z of mit || []) if (z.von_id) teilnehmer.add(String(z.von_id));
+          }
         }
         const zielKonto = maAdresse(an);
         if (zielKonto && zielKonto.art === "konto" && UUID_RE.test(zielKonto.wer)) {
