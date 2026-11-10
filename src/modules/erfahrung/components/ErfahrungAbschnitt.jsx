@@ -289,7 +289,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
 /** Der Körper der Karte (Statistik, Archiv, Lehren, unklar, geschlossen,
  *  Festhalten) — einmal geschrieben, von der vollen und der kompakten Karte
  *  gelesen (r3638 K1-BAU-MATUX). */
-function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schliessen, darfSchreiben, onSchreiben, onWiederoeffnen, onArchivLaden }) {
+function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schliessen, darfSchreiben, onSchreiben, onWiederoeffnen, onArchivLaden, archivLaedt = false }) {
   return (<>
 
       {erfahrung.bereich === "ln" ? <Statistik s={erfahrung.statistik} /> : null}
@@ -298,9 +298,9 @@ function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schli
       {archivNichtGeladen(erfahrung)
         ? <div className="sm-stumm" data-archiv="nicht-geladen">
           <span className="sm-stumm-t">{tt("Ältere Einträge (Archiv)")}</span>
-          <em className="sm-stumm-w">{tt("Nicht geladen — berücksichtigt sind nur die letzten Wochen.")}</em>
+          <em className="sm-stumm-w" aria-live="polite">{archivLaedt ? tt("Archiv wird geladen …") : tt("Nicht geladen — berücksichtigt sind nur die letzten Wochen.")}</em>
           {typeof onArchivLaden === "function"
-            ? <button type="button" className="btn-ghost" data-archiv-laden="1" onClick={onArchivLaden}>
+            ? <button type="button" className="btn-ghost" data-archiv-laden="1" disabled={archivLaedt} aria-busy={archivLaedt} onClick={onArchivLaden}>
               {tt("Archiv laden")}</button>
             : null}
         </div>
@@ -365,7 +365,7 @@ function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schli
 export function ErfahrungKarte({
   erfahrung = null, titel = "Erfahrung", kontakte = null, aktionen = null,
   darfSchreiben = false, onSchreiben = null, onSchliessen = null, onWiederoeffnen = null,
-  onArchivLaden = null, kompakt = false,
+  onArchivLaden = null, kompakt = false, archivLaedt = false,   // mod-erfahrung 4 : der Klick « Archiv laden » ist unterwegs
 }) {
   // r3638 · K1-BAU-MATUX (Inhaber 01.11.) — `kompakt` (Karte des Radars) :
   // leer = EINE dezente Zeile, eingeklappt (« + Lehre festhalten ») ; mit
@@ -424,7 +424,7 @@ export function ErfahrungKarte({
             <span className="erf-k-leise">{tt("Lehren ansehen")}</span>
           </summary>
           <ErfahrungInhalt erfahrung={erfahrung} lehren={lehren} treffen={treffen} kontakte={kontakte} aktionen={aktionen}
-            schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} />
+            schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} />
         </details>
       </section>
     );
@@ -436,7 +436,7 @@ export function ErfahrungKarte({
         {treffen.length ? <span className="sm-chip">{treffen.length}</span> : null}
       </h3>
       <ErfahrungInhalt erfahrung={erfahrung} lehren={lehren} treffen={treffen} kontakte={kontakte} aktionen={aktionen}
-        schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} />
+        schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} />
     </section>
   );
 }
@@ -504,6 +504,6 @@ export default function ErfahrungAbschnitt({
   return (
     <ErfahrungKarte erfahrung={erfahrung} titel={titel} kontakte={kontakte} aktionen={aktionen}
       darfSchreiben={darf} onSchreiben={onSchreiben} onSchliessen={onSchliessen}
-      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => setArchivGeklickt(true)} kompakt={kompakt} />
+      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => setArchivGeklickt(true)} kompakt={kompakt} archivLaedt={archivGeklickt} />
   );
 }
