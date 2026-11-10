@@ -13,7 +13,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useKonversation } from "../chat/hooks.js";
 import { chatRepository } from "../chat/repository.js";
-import { neuerSendeSchluessel, sendeGelungen, brouillonNachSenden } from "../chat/logic.js";
+import { neuerSendeSchluessel, sendeGelungen, brouillonNachSenden } from "../chat/logic.js"; import { sendeFehlerText } from "../chat/sendeFehler.js";
 import { useReaktionen } from "../chat/useReaktionen.js";
 import ReaktionenUnter from "../chat/components/Reaktionen.jsx";
 import ChatAnhang from "../chat/components/ChatAnhang.jsx";
@@ -77,7 +77,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
         setAnhang((jetzt) => (jetzt === anhang ? null : jetzt));
         setHinweis(null); schluesselRef.current = null; anhangRef.current = null;
       } else setHinweis(v.grund === "archiviert" ? "archiviert" : "nurLesen");
-    } catch (e) { console.warn("[team] senden", e); }
+    } catch (e) { console.warn("[team] senden", e); setHinweis("fehler:" + sendeFehlerText(e)); }   // audit2 F3 : l'échec se dit sous le fil, le brouillon reste
     setBusy(false);
   };
 
@@ -130,7 +130,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
       </div>
       {archiviert ? <div className="mx-ro">{tt("Diese Baustelle ist abgeschlossen — der Chat ist archiviert (nur lesen).")}</div>
         : nurLesen ? <div className="mx-ro">{tt(MA_ANSICHT_SPERRWORT)}</div> : (<>
-          {hinweis && <div className="mx-sysm" role="alert">{tt(hinweis === "archiviert" ? "Dieser Chat ist archiviert." : MA_ANSICHT_SPERRWORT)}</div>}
+          {hinweis && <div className="mx-sysm" role="alert">{tt(hinweis === "archiviert" ? "Dieser Chat ist archiviert." : hinweis.startsWith("fehler:") ? hinweis.slice(7) : MA_ANSICHT_SPERRWORT)}</div>}
           {anhang && <div className="mx-file mx-team-anhang"><I d={KLAMMER} /><span>{anhang.name}</span>
             <button type="button" className="mx-ib0" aria-label={tt("Anhang entfernen")} onClick={() => { setAnhang(null); anhangRef.current = null; }}>{"×"}</button></div>}
           <div className="mx-comp mx-wa-comp">

@@ -16,7 +16,7 @@ import { partnerAus, neuerSendeSchluessel, sendeGelungen,
   // 04.09.2026 — R6 : la fenetre des 30 minutes que l ecran PROMET.
   darfBearbeiten,
   // 13.09.2026 — ce qui reste du brouillon quand l envoi aboutit (l.366).
-  brouillonNachSenden, abteilungKonvId } from "../logic.js";
+  brouillonNachSenden, abteilungKonvId } from "../logic.js"; import { sendeFehlerText } from "../sendeFehler.js";
 // 07.11.2026 · T2-a : « Einreichen » ouvre le fil d'Abteilung existant (einreichen.js).
 import MaEinreichen, { EinreichenBlatt } from "./MaEinreichen.jsx";
 import { einreichenZiel } from "../einreichen.js";
@@ -546,13 +546,13 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
         // intact un brouillon qui a change entre-temps.
         setTxt((jetzt) => brouillonNachSenden(t, jetzt));
         setAnhang((jetzt) => (jetzt === anhang ? null : jetzt));
-        setHinweis(null);
+        setHinweis(null); setUmfrageFehlerText("");
         schluesselRef.current = null; anhangRef.current = null;
       } else {
         setHinweis(verdikt.grund === "archiviert" ? "archiviert" : "nurLesen");
         console.warn("[chat] senden abgelehnt", verdikt.grund);
       }
-    } catch (e) { console.warn("[chat] senden", e); }
+    } catch (e) { console.warn("[chat] senden", e); setUmfrageFehlerText(tt(sendeFehlerText(e))); }   // audit2 F3 : l'échec se dit sous le fil (même ligne que les refus du serveur), le brouillon reste
     setBusy(false);
   };
 
