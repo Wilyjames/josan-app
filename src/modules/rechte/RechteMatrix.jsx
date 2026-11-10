@@ -32,7 +32,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
   const [nurVorschau, setNurVorschau] = useState(false);
   const [serverKatalog, setServerKatalog] = useState([]);
   const [, setStand] = useState(0);
-  const [laeuft, setLaeuft] = useState("");
+  const [laeuft, setLaeuft] = useState([]);   // MOD-RECHTE-1111 : JEDES Recht, dessen Speicherung läuft (vorher nur das letzte : ein zweiter Haken gab den ersten wieder frei)
   const [scharfGelesen, setScharfGelesen] = useState([]);
 
   useEffect(() => rechteAbonnieren(() => setStand((n) => n + 1)), []);
@@ -68,12 +68,12 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
 
   const umschalten = async (e, an) => {
     if (!live || !supabase) { toast(tt("Rechte-Tabelle nicht geladen — bitte neu laden."), "warn"); return; }
-    setLaeuft(e.recht);
+    if (laeuft.includes(e.recht)) return; setLaeuft((l) => [...l, e.recht]);
     try {
       await rechteSetzen(supabase, [{ drole: rolle, recht: e.recht, an }]);
       toast(`${tt(e.label)} — ${tt(rolleLabel(rolle))}: ${an ? tt("erlaubt") : tt("entzogen")}`);
     } catch (err) { toast(tt(err && err.message) || tt("Nicht möglich"), "err"); }
-    setLaeuft("");
+    setLaeuft((l) => l.filter((x) => x !== e.recht));
   };
 
   // `rechte.write` : Administrator seul, fixe (Inhaber 27.10.2026) — jamais une case.
@@ -114,7 +114,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
               return (
                 <li key={e.recht} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
                   <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an}
-                    disabled={!darf || laeuft === e.recht || (an && gesperrt(e)) || e.recht === "rechte.write"}
+                    disabled={!darf || laeuft.includes(e.recht) || (an && gesperrt(e)) || e.recht === "rechte.write"}
                     onChange={(ev) => umschalten(e, ev.target.checked)} style={{ marginTop: 3 }} />
                   <div style={{ minWidth: 0 }}>
                     <div><b>{tt(e.label)}</b> <code className="muted" style={{ fontSize: "0.8em" }}>{e.recht}</code></div>
