@@ -56,8 +56,7 @@ export function dispoHeute({ weeks, jetzt = new Date() } = {}) {
   const w = wocheMitTag(weeks, tag);
   const basis = { tag, kw: Number.isFinite(kw) ? kw : null, wocheTag: w ? txt(w.tag) : null };
   if (!w) return { ...basis, plan: false, schichten: 0, leute: 0, baustellen: [], beginn: null, ende: null, unbestaetigt: 0 };
-  const idx = (() => { for (let d = 0; d < 7; d++) { const dd = dayDate(w.monday, d); if (dd && isoDay(dd) === tag) return d; } return -1; })();
-  const heute = weekEinsaetze(w).filter((e) => e && e.tag === idx && geplanteSchicht(e) && !istKeinName(e.name));
+  const heute = heuteEinsaetze(w, tagIndex(w, tag));
   const je = new Map();
   const leute = new Set();
   for (const e of heute) {
@@ -80,6 +79,15 @@ export function dispoHeute({ weeks, jetzt = new Date() } = {}) {
     beginn: vons[0] || null, ende: biss[biss.length - 1] || null,
     unbestaetigt: heute.filter((e) => e.unbestaetigt).length,
   };
+}
+
+/** Index (0 = Montag) des Tages `tagIso` in der Woche `w`, sonst -1. */
+const tagIndex = (w, tagIso) => { for (let d = 0; d < 7; d++) { const dd = dayDate(w.monday, d); if (dd && isoDay(dd) === tagIso) return d; } return -1; };
+/** P071-1 — DER EINE RICHTER « heute im Einsatz » (Lage UND Cockpit) : die Schichten des
+ *  Tages `tagIndex` der Woche, die stattfinden (nicht storniert, kein Ausfall) und eine Person tragen. */
+export function heuteEinsaetze(week, tagIndex) {
+  if (!week) return [];
+  return weekEinsaetze(week).filter((e) => e && e.tag === tagIndex && geplanteSchicht(e) && !istKeinName(e.name));
 }
 
 /** Bestätigungen der offenen Woche, aus `useUnbestaetigt` (null = nicht gelesen). */
