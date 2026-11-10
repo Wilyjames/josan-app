@@ -31,6 +31,11 @@
     ],
     "20261110110300": [
       "koerper:team_gruppe_nachricht_info(p_nachricht text)"
+    ],
+    "20261110110400": [
+      "funktion:notify_ma_teilnehmer(p_ids text[])",
+      "koerper:notify_ma_teilnehmer(p_ids text[])",
+      "index:chat_kv_nachrichten_von_idx"
     ]
   }
 }
