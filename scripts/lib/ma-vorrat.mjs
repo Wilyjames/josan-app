@@ -41,7 +41,7 @@ export const MA_FAUL = [
   "src/modules/material/components/MaterialMaBereich.jsx",
 ];
 
-export const MARKE = "[] /*__MA_VORRAT__*/";
+export const MARKE = "[] /*__MA_VORRAT__*/"; export const MARKE_BUILD = "[] /*__BUILD_ASSETS__*/";   // audit2 perf P3 (10.11.2026) : la liste des fichiers /assets/ de ce build, pour le ménage du cache (public/sw.js, zuVielAssets)
 
 const norm = (id) => String(id).split("\\").join("/").split("?")[0];
 
@@ -68,21 +68,21 @@ export function maVorratListe(chunks, ziele = MA_FAUL) {
 
 /** Plugin Vite : calcule la liste à generateBundle, l'écrit dans dist/sw.js à writeBundle. */
 export function maVorrat(ziele = MA_FAUL) {
-  let liste = null;
+  let liste = null; let alle = [];
   return {
     name: "faul-hors-ligne-ma-vorrat",
     apply: "build",
     generateBundle(_o, bundle) {
       const r = maVorratListe(Object.values(bundle).filter((c) => c.type === "chunk"), ziele);
       if (r.ohne.length) this.error("ma-vorrat : écran sans chunk : " + r.ohne.join(", "));
-      liste = r.liste;
+      liste = r.liste; alle = Object.values(bundle).map((c) => c && c.fileName).filter((f) => typeof f === "string" && f.startsWith("assets/")).sort().map((f) => "/" + f);
     },
     writeBundle(o) {
       const sw = path.join(o.dir || "dist", "sw.js");
       if (!fs.existsSync(sw)) this.error("ma-vorrat : " + sw + " introuvable");
       const text = fs.readFileSync(sw, "utf8");
       if (!text.includes(MARKE)) this.error("ma-vorrat : marqueur " + MARKE + " absent de sw.js — le MA perdrait ses écrans hors ligne sans que rien n'échoue");
-      fs.writeFileSync(sw, text.replace(MARKE, JSON.stringify(liste)));
+      fs.writeFileSync(sw, text.replace(MARKE, JSON.stringify(liste)).replace(MARKE_BUILD, () => JSON.stringify(alle)));
     },
   };
 }

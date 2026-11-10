@@ -36,19 +36,19 @@ const BUILD = "__BUILD__";
 //  fichiers ; c'est le build d'il y a trois semaines qui part.
 // ---------------------------------------------------------------------------
 const MAX_ASSETS = 140; // 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
-
+const BUILD_ASSETS = [] /*__BUILD_ASSETS__*/;   // audit2 perf P3 (10.11.2026) : les fichiers /assets/ de CE build, écrits au build (scripts/lib/ma-vorrat.mjs) — le ménage ne les retire qu'en dernier. Sans liste (dev, banc) : la règle d'avant, les plus anciens d'abord.
 /** Décision pure — quelles URL retirer pour repasser sous la borne. */
-function zuVielAssets(urls, max) {
-  const assets = (urls || []).filter((u) => String(u).includes("/assets/"));
-  const ueber = assets.length - max;
-  return ueber > 0 ? assets.slice(0, ueber) : [];
+function zuVielAssets(urls, max, behalten) {
+  const assets = (urls || []).filter((u) => String(u).includes("/assets/")); const fest = new Set(behalten || []); const pfad = (u) => String(u).slice(String(u).indexOf("/assets/"));
+  const ueber = assets.length - max; const alt = fest.size ? assets.filter((u) => !fest.has(pfad(u))) : assets;   // audit2 perf P3 : d'abord les plus anciens qui ne sont PAS du build courant (vendor-start, stil … gardent leur nom d'un train à l'autre : ils étaient les plus anciens, donc les premiers retirés)
+  return ueber > 0 ? alt.slice(0, ueber).concat(alt.length < ueber ? assets.filter((u) => fest.has(pfad(u))).slice(0, ueber - alt.length) : []) : [];   // la borne reste une borne : s'il le faut encore, les plus anciens du build courant
 }
 
 async function beschneideCache() {
   try {
     const c = await caches.open(CACHE);
     const eintraege = await c.keys();
-    const weg = new Set(zuVielAssets(eintraege.map((r) => r.url), MAX_ASSETS));
+    const weg = new Set(zuVielAssets(eintraege.map((r) => r.url), MAX_ASSETS, BUILD_ASSETS));
     if (!weg.size) return 0;
     await Promise.all(eintraege.filter((r) => weg.has(r.url)).map((r) => c.delete(r)));
     return weg.size;

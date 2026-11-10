@@ -23,7 +23,7 @@
 //  les actes les moins réversibles de l'app. `rolle` reste "master" : c'est
 //  le DROIT que `nurMaster` contrôle, et il ne se confond pas avec un nom.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { DIAG_BACKFILL_TABLES_AN } from "../../../lib/diagBackfillSchalter.js"; import { backfillInPhasenGeschuetzt } from "../backfill.js";   // audit2 perf P2 : 0,2 kB + sa logique pure, statiques dans le chunk de l'écran
 import { tt } from "../../../i18n.js";
 // 03.09.2026, agents — l'horodatage de la trace vient désormais du formateur
 // de la maison (dates.js l.141-144 : « jamais un jour/mois sans année, jamais
@@ -592,9 +592,9 @@ export default function DiagnoseView(props) {
       // 01.10.2026 · PLAN-42, fiche 25 : UNE phase par appel. « alle » en un seul
       // appel dépassait le délai du serveur (150 s) puis sa limite de ressources.
       // 30.10 · K3-DIAG-BACKFILL : phase 1 seulement sous read_from.planung = "kv" LUE ICI (PRÜFER-24 #43 6510523788, Hinweis 1 + 4).
-      const { backfillInPhasenGeschuetzt } = await import("../backfill.js");
+      // (backfillInPhasenGeschuetzt : import statique en tête — audit2 perf P2)
       const { edgeFehler, leseReadFrom } = await import("../../../data/backendFlag.js");
-      const { DIAG_BACKFILL_TABLES_AN } = await import("../../../lib/diagBackfillSchalter.js");
+      // (DIAG_BACKFILL_TABLES_AN : import statique en tête — audit2 perf P2)
       const r = await backfillInPhasenGeschuetzt(
         (phase) => supabase.functions.invoke("backfill", { body: { phase } }),
         { fehlerText: edgeFehler, tablesWeiter: DIAG_BACKFILL_TABLES_AN,
