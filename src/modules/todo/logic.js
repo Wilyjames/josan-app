@@ -430,7 +430,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
     const tage = unbestListe.map((x) => ZUM_TAG(x && x.datum)).filter((t) => t != null);
     const frueheste = tage.length ? new Date(Math.min(...tage)) : null;
     V.push({
-      vorschlagKey: "auto:unbest",
+      vorschlagKey: "auto:unbest" + (frueheste ? ":" + montagDerWoche(frueheste.getTime()) : ""),   // MOD-TODO 12 : une clef par SEMAINE (voir en bas du fichier)
       besitzerRolle: VORSCHLAG_ROLLE.unbest,
       titel: `${anzahlUnbest} Schicht(en) nicht bestätigt — nachfassen`,
       beschreibung: "Mitarbeiter haben ihre Schicht noch nicht bestätigt.",
@@ -450,7 +450,7 @@ export function neueVorschlaege(drafts, todos) {
   const refs = new Set();
   for (const t of todos || []) {
     if (t.vorschlagKey) keys.add(t.vorschlagKey);
-    if (t.quelle === "auto_vorschlag" && t.refTabelle && t.refId)
+    if (t.quelle === "auto_vorschlag" && t.refTabelle && t.refId && !t.vorschlagKey)   // MOD-TODO 11 : le repli ne vaut que SANS clef (voir en bas du fichier)
       refs.add(t.refTabelle + ":" + t.refId);
   }
   // « Deux fois le meme fait, deux lignes dans le radar » (02.09.2026,
@@ -572,4 +572,34 @@ export function organisationMoeglich(t) {
 export function kostenAnomalieTitel(a) {
   const wer = clean((a && (a.mitarbeiter || a.name)) || "");
   return `Tankbeleg-Differenz auffällig${wer ? ": " + wer : ""}`;
+}
+
+// ------------------------------------------------------------
+//  MOD-TODO 11 (11.11.2026) — LE REPLI « refTabelle + refId » BLOQUAIT UNE
+//  AUTRE ANOMALIE DU MÊME DOSSIER.
+//
+//  Le repli existe « pour les tâches auto déjà seedées SANS clé ». Il se
+//  nourrissait pourtant de TOUTES les tâches auto, clef ou pas. Or deux
+//  familles partagent le même dossier : « Kraftstoff-Anfrage unbearbeitet »
+//  (auto:anfrage:<id>) et « Tankbeleg fehlt » (auto:beleg:<id>) pointent
+//  toutes deux `kraftstoff_anfragen:<id>`. La première reprise, la demande
+//  est traitée ; trois jours plus tard le reçu manque — et la seconde
+//  proposition n'apparaissait JAMAIS : sa référence était déjà « prise ».
+//  Une tâche qui porte sa clef s'identifie par elle, et par elle seule.
+//
+//  MOD-TODO 12 (11.11.2026) — « SCHICHTEN NICHT BESTÄTIGT » NE REVENAIT PLUS.
+//
+//  La proposition agrégée portait UNE clef pour toujours (« auto:unbest »).
+//  Une fois reprise — même terminée, même geprüft — sa clef restait dans le
+//  magasin, et plus aucune semaine ne pouvait la reproposer : le radar des
+//  Schichten non confirmées servait une seule fois dans la vie de l'app.
+//  La clef porte désormais le LUNDI de la semaine de la plus proche Schicht
+//  concernée : stable toute la semaine (pas de doublon à chaque rendu),
+//  neuve la semaine suivante. Sans date (forme « nombre »), l'ancienne clef
+//  reste. Prix, payé une fois : une proposition déjà reprise sous l'ancienne
+//  clef est proposée une dernière fois sous la nouvelle.
+// ------------------------------------------------------------
+function montagDerWoche(ms) {
+  const d = new Date(ms);
+  return new Date(ms - ((d.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
 }
