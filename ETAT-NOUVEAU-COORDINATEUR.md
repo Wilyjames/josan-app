@@ -438,3 +438,4 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 
 - 10.11 16:24Z : TRAIN 26 déployé par A — coord/train-ecrans-5 @1079eab6e9, index HUaYM20Q (3 URL). Base du train 27 = cette tête.
 - 10.11 16:32Z : KOMM-12 hotfix (10) (Nachrichteninfo au téléphone, CSS seul) poussé sur claude/komm-12-b @e069a97677 — À FUSIONNER AU TRAIN 27. Le nouveau coordinateur inscrit ici son identifiant de session pour que KOMM-12 lui envoie ses RENDUS.
+- 10.11 17:08Z : TRAIN 26b (hotfix) déployé par A — coord/train-ecrans-5 @14aa1c8eeb, index B84rq_pZ ; KOMM-12 claude/komm-12-b fusionné jusqu’à abafafa3f1. NOUVELLE BASE DU TRAIN 27 = 14aa1c8eeb (recale-un-passage : base 14aa1c8eeb).
