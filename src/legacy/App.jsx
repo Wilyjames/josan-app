@@ -12227,7 +12227,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         return ma?tuer(ma,dd,clean(funktion)).erlaubt:null;};
       return(<div className="modal-bg no-print" data-anker="kette.fenster" onClick={e=>e.target===e.currentTarget&&setErsatzKette(null)}>
         <div className="modal modal-weit"><div className="modal-b">
-          <ErsatzKetteHost kontext={kontext} woche={week} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)} verfuegbarGelesen={verf!=null} meldung={(n)=>{const id=maByName(data.stammdaten,n)?.id;return (id&&verf&&verf[id]&&verf[id][isoDay(dd)])||null;}}/* AUD-D06-G2-006 : la Machbarkeit du Planungsassistent (déclarations state:verf), plus « nicht bewertet » par défaut */
+          <ErsatzKetteHost kontext={kontext} woche={week} maIdVon={(n)=>maByName(data.stammdaten,n)?.id||null} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)} verfuegbarGelesen={verf!=null} meldung={(n)=>{const id=maByName(data.stammdaten,n)?.id;return (id&&verf&&verf[id]&&verf[id][isoDay(dd)])||null;}}/* AUD-D06-G2-006 : la Machbarkeit du Planungsassistent (déclarations state:verf), plus « nicht bewertet » par défaut */
             drole={drole} darfEingeplant={darfEingeplant} toast={toast}
             onWoche={(wo)=>updateWeek(weekTag,(w)=>{w.blocks=JSON.parse(JSON.stringify(wo.blocks));})}
             onSchliessen={()=>setErsatzKette(null)}/>
