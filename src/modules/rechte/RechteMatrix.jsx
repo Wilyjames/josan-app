@@ -68,10 +68,10 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
 
   const umschalten = async (e, an) => {
     if (!live || !supabase) { toast(tt("Rechte-Tabelle nicht geladen — bitte neu laden."), "warn"); return; }
-    if (laeuft.includes(e.recht)) return; setLaeuft((l) => [...l, e.recht]);
+    if (laeuft.includes(e.recht)) return; setLaeuft((l) => [...l, e.recht]); const menuesVorher = an ? [] : katalog.filter((x) => x.art === "ansicht" && x.recht !== e.recht && hat(x.recht, rolle));   // REV-RECHTE-1111 · D2 : die Menüs, die der Server beim Entzug mitnimmt
     try {
       await rechteSetzen(supabase, [{ drole: rolle, recht: e.recht, an }]);
-      toast(`${tt(e.label)} — ${tt(rolleLabel(rolle))}: ${an ? tt("erlaubt") : tt("entzogen")}`);
+      const mitWeg = menuesVorher.filter((x) => !hat(x.recht, rolle)); toast(`${tt(e.label)} — ${tt(rolleLabel(rolle))}: ${an ? tt("erlaubt") : tt("entzogen")}${mitWeg.length ? " · " + tt("Menüs mit entzogen:") + " " + mitWeg.map((x) => tt(x.label)).join(", ") : ""}`);
     } catch (err) { toast(tt(err && err.message) || tt("Nicht möglich"), "err"); }
     setLaeuft((l) => l.filter((x) => x !== e.recht));
   };
