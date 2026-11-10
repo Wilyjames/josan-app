@@ -85,7 +85,7 @@ const STIMME_TEXT = Object.freeze({
   diktat_nichts_gehoert: "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen.",
   diktat_dienst_fehlt: "Dieser Browser bietet hier keine Spracherkennung an. Bitte Chrome oder Edge verwenden, oder mit Windows-Taste + H in das Feld diktieren.",
   diktat_dienst_fehlt_mobil: "Dieser Browser bietet hier keine Spracherkennung an. Bitte in das Feld tippen und die Mikrofon-Taste der Tastatur benutzen.",
-  diktat_sprache: "Die Spracherkennung dieses Browsers kennt die eingestellte Sprache nicht.",
+  diktat_sprache: "Die Spracherkennung dieses Browsers kennt die eingestellte Sprache nicht.",  diktat_speicher: "Die Erlaubnis lässt sich auf diesem Gerät nicht speichern (Speicher voll oder privates Fenster). Ohne gespeicherte Erlaubnis bleibt das Mikrofon aus.",   // TRANCHÉ 11.11 (D1)
 });
 
 /** La question que l'assistant se pose à lui-même à l'ouverture, par profil.
@@ -520,7 +520,7 @@ export default function AssistentFrage({
     if (dikatErlaubt(sp) !== true) { setZustimmung(true); return; }
     diktatStarten();
   };
-  const erlauben = () => { setZustimmung(false); if (dikatErlauben(sp, true)) diktatStarten(); };
+  const erlauben = () => { setZustimmung(false); if (dikatErlauben(sp, true)) diktatStarten(); else { setStimmFehler("diktat_speicher"); setStimmCode(null); } };   // TRANCHÉ 11.11 (D1) : le refus du stockage se dit
 
   // SMART §7.3 — LE RELAIS ENTRE PROFILS. Un refus de DROIT n'est plus un mur :
   // Josan nomme qui peut, et propose de lui passer la question avec ce qu'il a
