@@ -4,6 +4,7 @@
 //  une PAGE plein écran, ← Nachrichteninfo ; la bulle sur le fond du fil ; « Gesehen von » (✓✓ bleu) puis
 //  « N verbleibend », « Zugestellt an » (✓✓ gris) — une ligne par personne : avatar, nom, « Heute, 18:17 ».
 //  Rendue sous body (portail unique de KommTeam) ; ses couleurs sont les siennes, claires et sombres.
+//  10.11 · lot ⑤b : dans un groupe Team (ohneZustellung), pas de « Zugestellt an » — « Gesehen von », puis « Noch nicht gesehen ».
 // ============================================================
 import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
@@ -26,7 +27,7 @@ function Abschnitt({ titel, haken, leute, rest = 0, anker, jetzt }) {
   </section>;
 }
 
-export default function NachrichtenInfo({ text, ts = null, gelesen = [], zugestellt = [], offen = [], onZu, jetzt: jetzt0 = null }) {
+export default function NachrichtenInfo({ text, ts = null, gelesen = [], zugestellt = [], offen = [], ohneZustellung = false, onZu, jetzt: jetzt0 = null }) {
   const [jetzt] = useState(() => jetzt0 || Date.now());
   useEffect(() => { const k = (e) => { if (e.key === "Escape") onZu(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [onZu]);
   const nichtGelesen = zugestellt.length + offen.length;
@@ -41,9 +42,9 @@ export default function NachrichtenInfo({ text, ts = null, gelesen = [], zugeste
         <div className="km-ni-fond"><div className="km-ni-blase"><span className="km-ni-text">{text}</span>
           <span className="km-ni-meta">{uhr}<Ic n="checks" c={nichtGelesen ? "grau" : "blau"} /></span></div></div>
         <Abschnitt titel="Gesehen von" haken="blau" leute={gelesen} rest={nichtGelesen} anker="team.nachrichteninfo.gelesen" jetzt={jetzt} />
-        <Abschnitt titel="Zugestellt an" haken="grau" leute={zugestellt} anker="team.nachrichteninfo.zugestellt" jetzt={jetzt} />
+        {!ohneZustellung && <Abschnitt titel="Zugestellt an" haken="grau" leute={zugestellt} anker="team.nachrichteninfo.zugestellt" jetzt={jetzt} />}
         {offen.length > 0 && <section className="km-ni-abschnitt" data-anker="team.nachrichteninfo.offen">
-          <h3><span>{tt("Noch nicht zugestellt")}</span></h3>
+          <h3><span>{tt(ohneZustellung ? "Noch nicht gesehen" : "Noch nicht zugestellt")}</span></h3>
           <ul>{offen.map((x, i) => <Person key={(x.name || "") + i} x={x} jetzt={jetzt} />)}</ul></section>}
       </div>
     </div>);

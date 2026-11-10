@@ -70,7 +70,8 @@ const server = {
   /** { id : citation } du groupe ; null si la RPC manque ou refuse (l'écran montre alors les messages sans citation). */
   zitate: async (g) => { try { return await rpc("team_gruppe_zitate", { p_gruppe: g }); } catch { return null; } },
   zurueckziehen: (id) => rpc("team_gruppe_zurueckziehen", { p_id: id }),
-  verlassen: (g) => rpc("team_gruppe_verlassen", { p_gruppe: g }),   // KOMM-12 ③ (Wilfrid) : quitter un groupe — le serveur garde l'historique (ausgetreten_am)
+  verlassen: (g) => rpc("team_gruppe_verlassen", { p_gruppe: g }),
+  nachrichtInfo: (id) => rpc("team_gruppe_nachricht_info", { p_nachricht: id }),   // KOMM-12 ⑤b (migration 20261109112100) : « vu par », l'auteur seul   // KOMM-12 ③ (Wilfrid) : quitter un groupe — le serveur garde l'historique (ausgetreten_am)
   bestaetigen: (id) => rpc("team_gruppe_bestaetigen", { p_nachricht: id }),
   nachweise: () => rpc("team_gruppen_meine_nachweise", {}),
 };
@@ -147,6 +148,17 @@ const demo = {
     const id = "demo-g" + (st().gruppen.length + 1) + "-" + Date.now().toString(36);
     st().gruppen.push({ id, name, typ, bild: null, mitglieder: [{ id: ICH, verwalter: true }, ...[...new Set(mitglieder)].filter((m) => m !== ICH).map((m) => ({ id: m, verwalter: false }))] });
     return id;
+  },
+  // KOMM-12 ⑤b : « vu par » — mêmes règles que team_gruppe_nachricht_info (l'auteur seul ; message retiré → 22023).
+  // La démo n'a pas de repère « lu jusqu'à » : a lu qui a écrit après le message ou l'a confirmé.
+  async nachrichtInfo(nid) {
+    const s = st(); const n = s.nachrichten.find((x) => x.id === nid);
+    if (!n || n.von !== ICH) throw verweigert();
+    const g = gruppe(n.gruppe); if (!mitglied(g, ICH)) throw verweigert();
+    if (n.zurueckgezogen) { const e = new Error("Nachricht zurückgezogen"); e.code = "22023"; throw e; }
+    const andere = g.mitglieder.filter((m) => m.id !== ICH);
+    const hat = (m) => s.bestaetigungen.some((b) => b.nachricht === nid && b.profil === m.id) || s.nachrichten.some((x) => x.gruppe === g.id && x.von === m.id && x.am > n.am);
+    return { id: nid, gelesen: andere.filter(hat).map((m) => ({ name: nameVon(m.id) })), offen: andere.filter((m) => !hat(m)).map((m) => ({ name: nameVon(m.id) })) };
   },
   async verlassen(id) {
     const g = gruppe(id); if (!mitglied(g, ICH)) throw verweigert();
