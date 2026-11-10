@@ -77,6 +77,18 @@
       "funktion:app_state_eigen_zeile_an(p_key text)",
       "koerper:app_state_eigen_schreiben_zeile(p_key text, p_wert text, p_version bigint, p_basis text)",
       "koerper:app_state_eigen_zeile_an(p_key text)"
+    ],
+    "20261111102000": [
+      "funktion:app_state_eigen_eintrag_an(p_key text)",
+      "funktion:app_state_eigen_eintrag_bereiche(p_gk text, p_vor jsonb, p_nach jsonb)",
+      "funktion:app_state_eigen_eintrag_fuegen(p_basis jsonb, p_wert jsonb, p_jetzt jsonb, p_ids text[], p_name text)",
+      "funktion:app_state_eigen_eintrag_nz(p text)",
+      "funktion:app_state_eigen_schreiben_eintrag(p_key text, p_wert text, p_version bigint, p_basis text)",
+      "koerper:app_state_eigen_eintrag_an(p_key text)",
+      "koerper:app_state_eigen_eintrag_bereiche(p_gk text, p_vor jsonb, p_nach jsonb)",
+      "koerper:app_state_eigen_eintrag_fuegen(p_basis jsonb, p_wert jsonb, p_jetzt jsonb, p_ids text[], p_name text)",
+      "koerper:app_state_eigen_eintrag_nz(p text)",
+      "koerper:app_state_eigen_schreiben_eintrag(p_key text, p_wert text, p_version bigint, p_basis text)"
     ]
   }
 }
