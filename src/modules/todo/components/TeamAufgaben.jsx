@@ -10,7 +10,7 @@
 import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useMeineTodos } from "../hooks.js";
-import { fuerAbteilungUebernehmen } from "../teamAufgabe.js";
+import { abteilungsUebernahme } from "../teamAufgabe.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../teamAufgabenAnsicht.js";
 
 const fristText = (iso) => { const d = iso ? new Date(iso) : null; return d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : ""; };
@@ -22,11 +22,11 @@ export default function TeamAufgaben({ ich, toast, go = null, darfModul = false,
   const [laeuft, setLaeuft] = useState(false);
   const ansicht = useMemo(() => teamAufgabenAnsicht(t.alleTodos, filter, { kontoId: wer.id, drole: wer.rolle }), [t.alleTodos, filter, wer]);
   const uebernehmen = async (id) => {
-    const todo = (t.alleTodos || []).find((x) => x.id === id);
+    // MOD-TODO 10 — le geste relit le magasin avant d'écrire (voir `abteilungsUebernahme`).
     setLaeuft(true);
     try {
-      const patch = fuerAbteilungUebernehmen(todo, { kontoId: wer.id, name: (ich && ich.name) || "", drole: wer.rolle });
-      await t.todoSpeichern({ ...todo, ...patch });
+      const lesen = async () => (typeof t.frischeTodos === "function" ? t.frischeTodos() : t.alleTodos);
+      await abteilungsUebernahme({ id, ich: { kontoId: wer.id, name: (ich && ich.name) || "", drole: wer.rolle }, lesen, speichern: t.todoSpeichern });
       if (toast) toast(tt("Übernommen"));
     } catch (e) { if (toast) toast((e && e.message) || tt("Nicht gespeichert")); } finally { setLaeuft(false); }
   };

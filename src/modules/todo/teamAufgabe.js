@@ -123,3 +123,24 @@ export function maKarte(t, { kanalName = "" } = {}) {
     knopf: offen ? "Erledigt melden" : null,
   };
 }
+
+// ------------------------------------------------------------
+//  MOD-TODO 10 (11.11.2026) — « ÜBERNEHMEN » RELIT AVANT D'ÉCRIRE.
+//
+//  L'écran jugeait « encore libre » sur la liste qu'il avait en mémoire, puis
+//  renvoyait cette copie entière à la porte. Deux collègues de la même
+//  Abteilung, deux téléphones : le second lisait « Übernommen », et son nom
+//  REMPLAÇAIT celui du premier sans que personne l'apprenne — avec, au
+//  passage, les champs de sa copie périmée par-dessus ceux du magasin.
+//  Le geste relit donc le magasin (`lesen`), juge sur la tâche FRAÎCHE
+//  (`fuerAbteilungUebernehmen` : « Schon übernommen », « Nicht mehr offen »)
+//  et n'écrit que si elle est encore à prendre. Toujours pur : la lecture et
+//  l'écriture sont celles que l'appelant lui donne.
+// ------------------------------------------------------------
+export async function abteilungsUebernahme({ id, ich = {}, lesen, speichern }) {
+  const todos = await lesen();
+  const frisch = (Array.isArray(todos) ? todos : []).find((x) => x && x.id === id);
+  if (!frisch) throw new Error("Aufgabe nicht gefunden");
+  const patch = fuerAbteilungUebernehmen(frisch, ich);
+  return speichern({ ...frisch, ...patch });
+}
