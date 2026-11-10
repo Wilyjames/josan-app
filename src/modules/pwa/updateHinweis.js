@@ -10,13 +10,13 @@
 // ============================================================
 export const UPDATE_HINWEIS_KEY = "josan:pwa:aktualisiert";
 export const HINWEIS_MS = 4000;
-
-export function vorNeuladenMerken(build, s = typeof sessionStorage === "undefined" ? null : sessionStorage) {
+const lager = () => { try { return typeof sessionStorage === "undefined" ? null : sessionStorage; } catch { return null; } };   // 11.11. : Safari/Chrome « alle Cookies blockieren » WERFEN schon beim Lesen von `sessionStorage` — vorher brach das den Update-Hörer von main.jsx ab
+export function vorNeuladenMerken(build, s = lager()) {
   try { if (s) s.setItem(UPDATE_HINWEIS_KEY, String(build || "neu")); } catch { /* stockage refusé */ }
 }
 
 /** Rend le build noté (et l'efface), ou null. */
-export function hinweisNehmen(s = typeof sessionStorage === "undefined" ? null : sessionStorage) {
+export function hinweisNehmen(s = lager()) {
   try {
     if (!s) return null;
     const b = s.getItem(UPDATE_HINWEIS_KEY);
@@ -26,8 +26,8 @@ export function hinweisNehmen(s = typeof sessionStorage === "undefined" ? null :
 }
 
 export function updateHinweisZeigen({ d = typeof document === "undefined" ? null : document, s, ms = HINWEIS_MS } = {}) {
-  const b = hinweisNehmen(s);
-  if (b == null || !d || !d.body) return false;
+  const b = d && d.body ? hinweisNehmen(s) : null;   // 11.11. : ohne Seite bleibt der Vermerk liegen, statt ungesehen verbraucht zu werden
+  if (b == null) return false;
   const el = d.createElement("div");
   el.setAttribute("role", "status");
   el.setAttribute("data-anker", "pwa.aktualisiert");
