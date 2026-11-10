@@ -160,7 +160,7 @@ export async function rechteSetzen(supabase, aenderungen) {
     rolle: DROLE_ZU_ROLLE[a.drole] || a.drole, recht: a.recht, an: !!a.an }));
   const { error } = await supabase.rpc("rechte_setzen", { p_aenderungen: liste });
   if (error) throw new Error(error.message || "Rechte nicht gespeichert");
-  await rechteLaden(supabase);
+  try { await rechteLaden(supabase); } catch (e) { console.warn("[rechte] relecture après écriture", e); }   // audit 11.11 (L1) : le droit EST enregistré — une relecture en échec n'est pas un échec de l'écriture (le temps réel relit)
   return true;
 }
 

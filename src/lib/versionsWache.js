@@ -21,7 +21,7 @@
 // ============================================================
 import { hartNeuLaden } from "./hartNeuLaden.js";
 import { nachDerEingabe } from "./updateOhneKlick.js";
-import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
+import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js"; import { vorNeuladenMerken } from "../modules/pwa/updateHinweis.js";
 import { sollNeuLaden } from "./neuladung.js";
 
 const MUSTER = /\/assets\/index-[A-Za-z0-9_-]+\.js/;
@@ -70,7 +70,7 @@ export function installiereVersionswache({ fenster = window } = {}) {
       console.info("[pwa] Veraltete Seite", laufend, "→", server, "— hart neu laden nach der Eingabe");
       nachDerEingabe(() => saisieLaeuftIrgendwo(), () => {
         try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* gesperrt */ }
-        hartNeuLaden({ fenster });
+        vorNeuladenMerken(server, lager); hartNeuLaden({ fenster });   // audit 11.11 (L3) : la pastille « App aktualisiert » aussi après un rechargement de la Versionswache
       });
     } catch { /* offline : nichts zu tun */ } finally { unterwegs = false; }
   };
