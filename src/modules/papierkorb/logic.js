@@ -53,7 +53,7 @@ export const darfPapierkorbEndgueltigLoeschen = (drole) =>
   !!drole && drole === ROLLE_ZU_DROLE.administrator;
 
 const QUELLE = {
-  loeschgeste: "gelöscht",
+  loeschgeste: "gelöscht", eintraege_entfernen: "gelöscht",   // AUDIT 11.11 : la geste des listes (Stufe 2, 20261030300000) s'affichait en clé brute
   dienst: "Systemwartung",
   zeile_geloescht: "Liste gelöscht",
   schreiben: "überschrieben",
@@ -93,7 +93,7 @@ export function werText(rolle) {
 export function papierkorbZeile(z) {
   const plan = z.domaene === "plan";
   const was = z.bezeichnung || (z.domaene && z.domaene !== "dokumente"
-    ? [z.titel || z.name, z.nummer || z.eintrag_id].filter(Boolean).join(" · ")
+    ? [z.titel || z.name || z.betreff, z.nummer || z.nr || z.pnr || z.eintrag_id].filter(Boolean).join(" · ")   // AUDIT 11.11 : Nachtrag (betreff, nr) et Projekt (pnr) se nomment, plus par leur seul uuid
     : [z.vorlage, z.akte].filter(Boolean).join(" · ")) || z.eintrag_id || "—";
   return {
     id: z.id,
