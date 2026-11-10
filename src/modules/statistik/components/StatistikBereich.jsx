@@ -22,7 +22,7 @@ import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from 
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
 import { clean, euro, prozent } from "../../../lib/format.js";
 import { kostenZuordnen } from "../../../lib/befehle.metier.js";
-import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
+import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js"; import { deZahl } from "../../../lib/eingabeUrteil.js";   // rev-statistik 1 : « 2.500,00 » et « 12,50 »
 import { allEinsaetze } from "../../../lib/woche.js"; import { unterkunftBelegungenAufloesen } from "../sammler.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 26.10.2026 : `istGenehmigt`/`betragDerAnfrage` ne servaient qu'au second comptage des Besondere Fahrten (retiré, voir useRentabilitaet).
@@ -85,7 +85,7 @@ function erstelltVonZeile(drole) {
   return [tt("Erstellt von"), (DROLE_LABEL[drole] || tt("Statistiker")) + " · " + new Date().toLocaleString(activeLocale())];
 }
 
-const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
+export const zahl = (s) => (clean(String(s ?? "")) === "" ? null : deZahl(s));   // rev-statistik 1 : la virgule et le point des milliers allemands (NaN → refus nommé)
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 // 27.10.2026 : DEFIZIT_SEL — une seule clé, celle que l'écran Wirtschaft lit, importée telle quelle de ../wirtschaft.js (l. 30)
@@ -1512,7 +1512,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
-    const fehler = eigeneKostenFehler({ ...form, betrag: zahl(form.betrag) });
+    const fehler = eigeneKostenFehler({ ...form, betrag: zahl(form.betrag), satz: zahl(form.satz) });
     if (fehler) { toast && toast(tt(fehler)); return; }
     // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
     // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
@@ -1527,7 +1527,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
       grund = a.text;
     }
     try {
-      await st.eigeneKostenSpeichern({ ...form, betrag: zahl(form.betrag),
+      await st.eigeneKostenSpeichern({ ...form, betrag: zahl(form.betrag), satz: zahl(form.satz),
         akteur: akteurName(drole), drole, grund, clientRequestId: ruf() });
       rufRef.current = null;
       setForm(leer);
@@ -1541,8 +1541,8 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
   const bearbeiten = (k) => {
     setForm({
       ...leer, ...k, id: k.id,
-      betrag: k.betrag == null ? "" : String(k.betrag),
-      satz: k.satz == null ? "" : String(k.satz),
+      betrag: k.betrag == null ? "" : String(k.betrag).replace(".", ","),   // rev-statistik 1 : « 1.234 » relu 1234
+      satz: k.satz == null ? "" : String(k.satz).replace(".", ","),   // rev-statistik 1 : « 1.234 » relu 1234
       kategorieFrei: k.kategorieFrei || "", bezeichnung: k.bezeichnung || "",
       baustelle: k.baustelle || "", guelltigBis: k.guelltigBis || "",
       von: k.von || "", bis: k.bis || "", aufteilung: k.aufteilung || [],
