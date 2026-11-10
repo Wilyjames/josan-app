@@ -550,8 +550,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
     offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
-    offeneKlaerungen: offeneKlaerungen.length, nachweisTage }),
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage]);
+    offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt) }),
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig]);
 
   // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
   // pas « la case précédente de la barre ». `monate` ne liste que les mois

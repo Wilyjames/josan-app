@@ -67,6 +67,7 @@ const anzahl = (n) => Math.max(0, +n || 0);
 
 /** Les points qui doivent être en ordre avant de fermer. Chacun est une
  *  question simple à laquelle on répond oui ou non — pas un score. */
+export const NICHT_BESTAETIGT_HINWEIS = "Nicht bestätigte Stunden werden nicht bezahlt, solange der Mitarbeiter sie nicht bestätigt hat — sie fehlen im Lohn dieses Monats.";
 export function abschlussPruefung({
   einsaetze = [], statusMap = null, lnState = {}, offeneBelege = 0,
   offeneVorschlaege = 0, offeneIstZeiten = 0, monat = null,
@@ -113,8 +114,8 @@ export function abschlussPruefung({
   //  n'est pas accepté. Défaut `[]` — tout appelant qui l'ignore garde
   //  exactement le comportement d'avant.
   // ============================================================
-  nachweisTage = [],
-} = {}) {
+  nachweisTage = [], nurBestaetigt = undefined,   /* audit 10.11 Lohn m1 : la Konfig « nur bestätigt » — absente, elle se lit dans `statusMap` (posé seulement quand elle est active) */
+} = {}) { if (nurBestaetigt === undefined) nurBestaetigt = !!statusMap;
   // « Un contrôle sans mois nommé se déclare prêt » (02.09.2026, agents).
   // `monat = null` par défaut : `monatVon(date) === null` ne retenait que les
   // dates ILLISIBLES — donc zéro Einsatz, zéro point ouvert, et la pastille
@@ -177,7 +178,7 @@ export function abschlussPruefung({
 
   const punkte = [
     { id: "bestaetigt", label: "Alle Stunden bestätigt", offen: unbestaetigt,
-      hinweis: "Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat." },
+      hinweis: nurBestaetigt === false ? "Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat." : NICHT_BESTAETIGT_HINWEIS },   // audit 10.11 Lohn m1 : « Nur bestätigte Stunden zählen » — le Lohn-Monat les EXCLUT ; le point le dit
     { id: "ist", label: "Ist-Zeiten entschieden", offen: anzahl(offeneIstZeiten),
       hinweis: "Abweichungen ohne Entscheidung verfälschen den Lohn." },
     { id: "belege", label: "Tankbelege eingereicht", offen: anzahl(offeneBelege),
