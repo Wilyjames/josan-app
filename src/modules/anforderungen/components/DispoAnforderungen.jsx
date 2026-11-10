@@ -134,7 +134,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
           onAuf={() => setAuf(auf === z.id ? null : z.id)} onErinnern={() => erinnern([z.id])} onZurueck={() => zurueck(z.id)} />)}</ul>
         {ansicht.erledigt.length > 0 && <details className="dt-anf-erledigt"><summary>{tt("Erledigt")} · {ansicht.erledigt.length}</summary>
           <ul className="dt-anf-liste">{ansicht.erledigt.map((z) => <Zeile key={z.id} z={z} offen={auf === z.id} laeuft={laeuft} nurLesen={nurLesen}
-            onAuf={() => setAuf(auf === z.id ? null : z.id)} onErinnern={() => {}} onZurueck={() => {}} />)}</ul></details>}
+            onAuf={() => setAuf(auf === z.id ? null : z.id)} onErinnern={() => erinnern([z.id])} onZurueck={() => zurueck(z.id)} />)}</ul></details>}
       </>}
     </section>);
 }
