@@ -232,7 +232,7 @@ export const prozent=(n)=>{
 // (dokumentation/logic.js dateiTeil, lib/export/brand.js, verlauf/csv.js).
 const DATEI_UMLAUT={ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"};
 export const dateiSicher=(s)=>String(s==null?"":s).replace(/[äöüÄÖÜß]/g,(c)=>DATEI_UMLAUT[c]).replace(/[^\w.-]+/g,"-");
-export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(".",",")} h`;
+export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(/^-(0\.0)$/,"$1").replace(".",",")} h`;   // audit 11.11 (mod-lib K2) : jamais « -0,0 h »
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
 export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":"),m[2].replace(".",":")]:[null,null];}
 // S065-4 / S064-6 — `fmtH(-30)` rendait « -1:-30 » : `Math.floor` descend sur
@@ -240,7 +240,7 @@ export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}
 // calcul et se pose une fois, comme `fmtCountdown` le fait depuis le 02.09.
 export const fmtH=(min)=>{const n=min||0,s=n<0?"-":"",a=Math.abs(n);
   return `${s}${Math.floor(a/60)}:${String(a%60).padStart(2,"0")}`;};
-export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>[...w][0]).slice(0,2).join("").toUpperCase();   // audit 11.11 (mod-lib K1) : un émoji en tête de mot reste entier (jamais une demi-paire « � »)
 export function normTel(t){let s=String(t||"").replace(/[^0-9]/g,"");if(!s)return"";
   if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);
   // S064-7 — LE ZERO INTERURBAIN SURVIVAIT A L'INDICATIF. La forme que les

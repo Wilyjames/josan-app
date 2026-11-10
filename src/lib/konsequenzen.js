@@ -44,7 +44,7 @@ export function konsequenzen(wirkung = {}) {
   // point de consequence qui annonce qu il n y a pas de consequence. Les deux
   // lisent desormais le nombre arrondi.
   if (w.lohnStunden != null && R2(+w.lohnStunden) !== 0)
-    P("lohn", `${R2(w.lohnStunden) > 0 ? "+" : ""}${R2(w.lohnStunden)} h im Lohn`);
+    P("lohn", `${R2(w.lohnStunden) > 0 ? "+" : ""}${String(R2(w.lohnStunden)).replace(".", ",")} h im Lohn`);   // audit 11.11 (mod-lib K3) : virgule allemande (« +1,5 h »)
   if (w.statistik) P("statistik", "Statistik neu gerechnet");
   if (+w.ln > 0) P("ln", `${w.ln} Leistungsnachweis(e) betroffen`);
   if (+w.notifikationen > 0) P("meldung", `${w.notifikationen} Benachrichtigung(en) verschickt`);

@@ -1325,7 +1325,7 @@ export function buildICS(name,data,hinweise){
   items.forEach((e,i)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
     const en=new Date(s);const ab=von?null:abZeit(e.uhrzeit),tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
     if(ab)en.setMinutes(en.getMinutes()+540);else{en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv%1440)en.setDate(en.getDate()+1);}   // audit 11.11 (mod-lib M1/M2) : « ab HH:MM » garde les 9 h du défaut depuis SON heure ; « 24:00-06:00 » ne finit plus un jour trop tard
-    const hw=hinweise[`${e.wi}_${e.block}`]||"";
+    const hw=(hinweise||{})[`${e.wi}_${e.block}`]||"";
     // n°270 · 2e occurrence de la meme famille que planNachricht : le fichier
     // calendrier est l autre document qui dit au salarie « sois la ». Il naissait
     // de `nextShifts` -> `geplanteSchicht` -> `wirk.zaehlt`, donc VRAI pour un
