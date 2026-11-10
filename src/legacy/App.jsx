@@ -529,7 +529,7 @@ import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js"; const VertragsWochenstunden=faul(()=>import("../modules/lohn/components/VertragsWochenstunden.jsx")); import { stundenkontoSoll } from "../modules/lohn/vertragsWochen.js";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
-import { NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js"; import { datevGrundlageCsv } from "../modules/lohn/datevGrundlage.js";   // AUDIT L-B3
+import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/logic.js"; import { datevGrundlageCsv } from "../modules/lohn/datevGrundlage.js";   // AUDIT L-B3
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
 //
@@ -16170,7 +16170,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
   for(const k of Object.keys(zuAgg))zuAgg[k]=geldLinie(zuAgg[k]);
   grund=geldLinie(grund);
   zusum=geldLinie(Object.values(zuAgg).reduce((s,v)=>s+v,0));
-  brutto=geldLinie(grund+zusum);const mi8=mindestJeTag(all.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,bef.istFuer(e))})),{name});const mindest8=geldLinie(mi8.eur); // 22.10, ordre de Wilfrid : le plancher de 8 h, par journée — la carte des Sonderfaelle répond par le drapeau de module
+  brutto=geldLinie(grund+zusum);const mi8=mindestJeTag(all.map(e=>mindestZeile(e,lohnVoll(sd,e,e.date,bef.istFuer(e)),bef.istFuer(e))),{name,sd});const mindest8=geldLinie(mi8.eur); // 22.10, ordre de Wilfrid : le plancher de 8 h, par journée — la carte des Sonderfaelle répond par le drapeau de module
   const zuBreak=Object.entries(zuAgg).map(([n,v])=>"<div class=srow><span>"+n+"</span><span>"+eF(v)+"</span></div>").join("");
   const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Lohnabrechnung "+name+" "+mk+"</title><style>"
@@ -16599,7 +16599,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     const L=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e));const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
     // n°195 : meme regle pour le Verlauf par mois — les heures suivent ce qui
     // est paye, pas ce qui etait prevu.
-    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;(o.r8||(o.r8=[])).push({date:e.date,L});});Object.values(m).forEach(o=>{const mi=mindestJeTag(o.r8,{name:selMa,sonderfaelle:sfall.karte});if(mi.tage.length){o.mindest=mi.eur;o.brutto+=mi.eur;}delete o.r8;}); // 22.10, ordre de Wilfrid : le plancher de 8 h par journée — la semaine porte sa ligne
+    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;(o.r8||(o.r8=[])).push(mindestZeile(e,L,befundKarteHier.istFuer(e)));});Object.values(m).forEach(o=>{const mi=mindestJeTag(o.r8,{name:selMa,sonderfaelle:sfall.karte,sd});if(mi.tage.length){o.mindest=mi.eur;o.brutto+=mi.eur;}delete o.r8;}); // 22.10, ordre de Wilfrid : le plancher de 8 h par journée — la semaine porte sa ligne
     // n°225 (TEST 45) : les catégories PAYÉES (UP/Krank/Urlaub/Feiertag)
     // entrent AUSSI dans ce Wochen-Verlauf — même pont (kategorienVerlauf →
     // kategorienAusDaten) et même moteur (kategorienLohn) que le Lohn-Monat
@@ -16906,7 +16906,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           {zuNames.map(z=><td key={z} className="r b">{(()=>{const s=maMonat.reduce((t,e)=>{const zz=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).zu.list.find(x=>x.name===z);return t+(zz?geldLinie(zz.eur):0);},0);return s?euro(s):"–";})()}</td>)}
           {/* n°230 : la Summe du mois additionne les TOTAUX AFFICHES de ses lignes — la ligne du plancher (22.10) s'ajoute dessous, à part. */}
           <td className="r pet">{euro(maMonat.reduce((s,e)=>s+einsatzAnzeigeTotal(lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))),0))}</td></tr>
-        {(()=>{const mi8=mindestJeTag(maMonat.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))})),{name:selMa,sonderfaelle:sfall.karte});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
+        {(()=>{const mi8=mindestJeTag(maMonat.map(e=>mindestZeile(e,lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)),befundKarteHier.istFuer(e))),{name:selMa,sonderfaelle:sfall.karte,sd});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
     {seg==="regeln"&&<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)} style={ZS_FS}>{!darfZuschlaegeBearbeiten(drole)&&<div className="hint">{tt(ZS_NUR_LESEN)}</div>}<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole}/></fieldset>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten LESEND (Rechte-Regel ②) ; Server: 20261031099700 */}

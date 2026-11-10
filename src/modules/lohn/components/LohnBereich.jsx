@@ -1578,7 +1578,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   );
   // 04.11.2026 · AUD-D16-G5-003 : la part « Aufstockung 8 h » se montre (Verlauf : une colonne quand elle paie ; Monats-Detail : une ligne).
   const miVerlauf = aufstockungAn(verlauf.rows);
-  const detailMindest = useMemo(() => { const mi = mindestJeTag(detail.map((e) => ({ date: e.date, L: e.L })), { name, sonderfaelle }); return (mi.tage.length && +mi.eur > 0) ? mi : null; }, [detail, name, sonderfaelle]);
+  const detailMindest = useMemo(() => { const mi = mindestJeTag(detail, { name, sonderfaelle, sd }); return (mi.tage.length && +mi.eur > 0) ? mi : null; }, [detail, name, sonderfaelle, sd]);   // audit 10.11 Lohn B1 : les lignes ENTIÈRES ({ ...e, L }) et `sd`, comme le Lohn-Monat
   const alleDetails = useMemo(
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: null, statusMap }),
     [einsaetze, sd, konfig, ist, name, statusMap]

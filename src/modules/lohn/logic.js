@@ -550,7 +550,7 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
       key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0,
       zuschlaege: {},
     });
-    g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.brutto += L.brutto; (mindestRows[key] || (mindestRows[key] = [])).push({ date: e.date, L });
+    g.n += 1; g.netMin += L.netMin; g.grund += L.grund; g.brutto += L.brutto; (mindestRows[key] || (mindestRows[key] = [])).push({ ...e, L });   // audit 10.11 Lohn B1 : la ligne ENTIÈRE (statut, fonction) — comme le Lohn-Monat (`A.rows`)
     g.einsatzStd += rund2(L.netMin / 60); // n°229 : même chemin d'heures que le Lohn-Monat
     // n°230 : par Lohnart, EXACT — la période arrondit ses lignes à la clôture
     // ci-dessous. Sans ce détail, `zuschlagSum` était un seul arrondi global et
@@ -2003,10 +2003,10 @@ export function konstatOffenJeName({ einsaetze = [], konfig = null, ist = {}, be
 //  le plancher — c'est le contraire du choix du 22.10, tranché par A le 09.11).
 //  Urlaub, Krank et absences ne sont pas des lignes : rien.
 // ============================================================
-export const MINDEST_V2_AB = "2026-11-09";
+export const MINDEST_V2_AB = "2026-11-09"; /** audit 10.11 Lohn B1 — la ligne que `mindestJeTag` doit recevoir partout : l'Einsatz ENTIER (statut → Ausfall, fonction → Büro 999) + sa paie `L` + le décompte du Lohn-Manager (rmh0 L2), comme le Lohn-Monat. Le Verlauf, le Monats-Detail et la Lohnabrechnung legacy passaient `{ date, L }` et `sd` manquait (Minijob) : ils ajoutaient le plancher là où le Lohn-Monat et le DATEV ne l'ajoutent pas. */ export const mindestZeile = (e, L, istRec) => ({ ...e, L, ...(istRec !== undefined && istEinsatz(e, istRec).abrechnung ? { lmEntschieden: true } : {}) });
 /** Une ligne de paie d'Ausfall (statut du plan ou de la ligne). */
 export function mindestZeileIstAusfall(r) {
-  if (r && (r.ausfall === true || (r.L && r.L.ausfall === true))) return true;   // la ligne du Nachweis le dit en drapeau
+  if (r && (r.ausfall === true || (r.L && (r.L.ausfall === true || r.L.ausfallBezahlt === true)))) return true;   // la ligne du Nachweis le dit en drapeau · audit 10.11 Lohn B1 : `lohnEinsatz` pose `ausfallBezahlt`
   const st = String((r && (r.status || (r.e && r.e.status) || (r.L && r.L.status))) || "").toLowerCase();
   return st.startsWith("ausfall");
 }
