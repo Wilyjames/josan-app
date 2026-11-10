@@ -17,6 +17,8 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
+import { Buffer } from "node:buffer";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe } from "../bugs947/l15/_pglite-dekor.js";
@@ -24,11 +26,11 @@ import { gruppeFusion } from "../../modules/chat/gruppeSeit.js";
 
 const MIG = "20261110110900_serveur_rapide_team_lesen_seit.sql";
 const N = 300, MITGLIEDER = 36;
-const pid = (i) => `00000000-0000-4000-8000-0000aa${String(i).padStart(6, "0")}`;
 const id = (n) => KONTEN[n].sub;
 const octets = (o) => Buffer.byteLength(JSON.stringify(o), "utf8");
 const sortiert = (v) => [...v].sort((a, b) => (a.n + a.p < b.n + b.p ? -1 : 1));
-const ohneMarken = ({ stand: _s, teil: _t, ...rest }) => rest;
+const ohne = (o, ...weg) => Object.fromEntries(Object.entries(o).filter(([k]) => !weg.includes(k)));
+const ohneMarken = (r) => ohne(r, "stand", "teil");
 
 let db, G;
 const r1 = (wer, sql, p = []) => als(db, wer, () => db.query(sql, p)).then((x) => x.rows[0].r, (e) => e.code);
@@ -116,8 +118,7 @@ describe("② fusion : complète d'avant + part depuis = complète de maintenant
     const f = ohneMarken(gruppeFusion(ohneMarken(voll0), teil));
     expect(f.nachrichten).toEqual(voll1.nachrichten);                    // mêmes messages, même ordre, même contenu
     expect(sortiert(f.vermerke)).toEqual(sortiert(voll1.vermerke));
-    const { nachrichten: _a, vermerke: _b, ...restF } = f; const { nachrichten: _c, vermerke: _d, ...rest1 } = voll1;
-    expect(restF).toEqual(rest1);                                        // réactions, membres, groupe, stumm
+    expect(ohne(f, "nachrichten", "vermerke")).toEqual(ohne(voll1, "nachrichten", "vermerke"));                                       // réactions, membres, groupe, stumm
     const je = Object.fromEntries(f.nachrichten.map((n) => [n.id, n]));
     expect(je["dg-40"].zurueckgezogen_am).toBeTruthy(); expect(je["dg-40"].inhalt).toBeNull();
     expect(je["dg-80"].inhalt.text).toBe("geändert");

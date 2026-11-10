@@ -7,12 +7,13 @@
 //      masqués ou non, `daten.anrufen`), 7 comptes (bureau avec et sans droit médical, Testkonto, désactivés, Mitarbeiter)
 //      × 5 listes de types : mêmes lignes, même ordre, mêmes valeurs ;
 //   ③ mêmes refus : anon 42501 (pas de grant), session sans profil → comme avant ; plus de 500 types : 22023 ;
-//   ④ MESURE : avant / après, bureau et Mitarbeiter ;
+//   ④ MESURE : appels de fonction par lecture (comptés par Postgres) et temps, avant / après ;
 //   ⑤ la migration ne supprime rien ; rejouable ; un monde dont le corps diffère n'est pas touché.
 //  Tout est INVENTÉ.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
@@ -77,7 +78,8 @@ describe("① la migration remplace le corps de prod, et rien d'autre", () => {
     expect(nachher.md5).not.toBe(PROD_MD5);
   });
   it("signature, retour, STABLE, SECURITY DEFINER, search_path, grants : inchangés", () => {
-    const { md5: _a, src: _b, ...v } = vorher; const { md5: _c, src: _d, ...n } = nachher;
+    const ohne = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => k !== "md5" && k !== "src"));
+    const v = ohne(vorher), n = ohne(nachher);
     expect(n).toEqual(v);
     expect(n).toMatchObject({ args: "p_typen text[]", v: "s", sd: true, cfg: '{"search_path=\\"\\""}', srf: true });
     expect(n.acl).toContain("authenticated=X"); expect(n.acl).not.toContain("anon="); expect(n.acl).not.toMatch(/[{,]=X/);
@@ -142,14 +144,36 @@ describe("③ les refus", () => {
 });
 
 describe("④ mesure", () => {
-  it("le Mitarbeiter lit sa cloche nettement plus vite ; le bureau pas plus lentement", async () => {
-    const m = {};
-    for (const wer of ["tom", "anna"]) for (const fn of ["glocke_meldungen_alt", "glocke_meldungen"]) {
-      m[wer + ":" + fn] = await als(db, wer, () => zeit(() => db.query(`select count(*) from public.${fn}(null)`)));
+  // Compté par Postgres (track_functions), pas chronométré : le nombre d'appels par ligne ne dépend pas de la charge de la machine.
+  const appels = async (fn, wer) => {
+    await db.exec("set track_functions = 'all'"); await db.query("select pg_stat_reset()");
+    await db.query("select pg_stat_force_next_flush()"); await db.query("select pg_stat_clear_snapshot()");
+    await als(db, wer, () => db.query(`select count(*) from public.${fn}(null)`));
+    await db.query("select pg_stat_force_next_flush()"); await db.query("select pg_stat_clear_snapshot()");
+    const r = (await db.query("select funcname f, calls::int n from pg_stat_user_functions where funcname in ('glocke_ist_meine', 'glocke_med_verdeckt')")).rows;
+    await db.exec("reset track_functions");
+    return { meine: (r.find((x) => x.f === "glocke_ist_meine") || { n: 0 }).n, verdeckt: (r.find((x) => x.f === "glocke_med_verdeckt") || { n: 0 }).n };
+  };
+  it("appels de fonction par lecture : glocke_ist_meine 1 par avis → 0 ; glocke_med_verdeckt 1 par avis de pièce → 1 par couple (quelle_id, an)", async () => {
+    const lebend = Number((await db.query("select count(*) n from public.notifications where quelle_id is not null and zurueckgezogen_am is null and typ <> 'push_probe'")).rows[0].n);
+    const paare = Number((await db.query("select count(*) n from (select distinct quelle_id, an from public.notifications where quelle_id ~ '^dok' and zurueckgezogen_am is null and typ <> 'push_probe') x")).rows[0].n);
+    const z = {};
+    for (const wer of ["anna", "tom"]) { z[wer] = { alt: await appels("glocke_meldungen_alt", wer), neu: await appels("glocke_meldungen", wer) }; }
+    console.log(`[serveur rapide 110700] appels par lecture (${lebend} avis vivants) — Mitarbeiter : glocke_ist_meine ${z.anna.alt.meine} → ${z.anna.neu.meine}, glocke_med_verdeckt ${z.anna.alt.verdeckt} → ${z.anna.neu.verdeckt} ; bureau : glocke_med_verdeckt ${z.tom.alt.verdeckt} → ${z.tom.neu.verdeckt}`);
+    expect(z.anna.alt.meine).toBeGreaterThan(lebend * 0.9);      // avant : un appel par avis vivant (le planificateur peut en écarter quelques-uns avant)
+    expect(z.anna.neu.meine).toBe(0);                             // après : la condition est dans la requête
+    expect(z.tom.alt.meine).toBe(0); expect(z.tom.neu.meine).toBe(0);   // le bureau ne la paie pas (court-circuit), avant comme après
+    expect(z.tom.neu.verdeckt).toBe(paare);                      // une fois par couple distinct
+    expect(z.tom.neu.verdeckt).toBeLessThan(z.tom.alt.verdeckt);
+    expect(z.anna.neu.verdeckt).toBeLessThanOrEqual(z.anna.alt.verdeckt);
+  });
+  it("temps (indicatif) : le Mitarbeiter lit sa cloche nettement plus vite", async () => {
+    const m = { "anna:glocke_meldungen_alt": Infinity, "anna:glocke_meldungen": Infinity, "tom:glocke_meldungen_alt": Infinity, "tom:glocke_meldungen": Infinity };
+    for (let tour = 0; tour < 3; tour++) for (const wer of ["tom", "anna"]) for (const fn of ["glocke_meldungen_alt", "glocke_meldungen"]) {   // alterné : la charge de la machine touche les deux
+      m[wer + ":" + fn] = Math.min(m[wer + ":" + fn], await als(db, wer, () => zeit(() => db.query(`select count(*) from public.${fn}(null)`), 3)));
     }
     console.log(`[serveur rapide 110700] glocke_meldungen, 12 000 avis (PGlite) : Mitarbeiter ${m["anna:glocke_meldungen_alt"]} ms → ${m["anna:glocke_meldungen"]} ms ; bureau ${m["tom:glocke_meldungen_alt"]} ms → ${m["tom:glocke_meldungen"]} ms`);
     expect(m["anna:glocke_meldungen"]).toBeLessThan(m["anna:glocke_meldungen_alt"] * 0.6);
-    expect(m["tom:glocke_meldungen"]).toBeLessThan(m["tom:glocke_meldungen_alt"] * 1.15);
   });
 });
 

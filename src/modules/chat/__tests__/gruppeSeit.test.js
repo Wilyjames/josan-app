@@ -39,8 +39,9 @@ function welt() {
     w.nachrichten.push({ id: "m" + i, von: mitglieder[i % 4].id, ts, inhalt: { art: i % 17 === 0 ? "erinnerung" : "nachricht", text: "Nachricht " + i }, zurueckgezogen_am: null, geaendert: ts, ...(i % 17 === 0 ? { erledigt: false } : {}) });
     for (const m of mitglieder) w.vermerke.push({ n: "m" + i, p: m.id, z: ts, g: (i + m.id.length) % 3 ? ts : null, geaendert: ts });
   }
-  const nachricht = ({ geaendert: _g, ...n }) => (n.zurueckgezogen_am ? { ...n, inhalt: null, ...("erledigt" in n ? {} : {}) } : n);
-  const vermerk = ({ geaendert: _g, ...v }) => v;
+  const ohneGeaendert = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => k !== "geaendert"));
+  const nachricht = (x) => { const n = ohneGeaendert(x); return n.zurueckgezogen_am ? { ...n, inhalt: null } : n; };
+  const vermerk = ohneGeaendert;
   const rahmen = (schlank) => ({ reaktionen: w.reaktionen.map((r) => ({ ...r })), mitglieder, stumm: false,
     gruppe: { name: "Ganzes Team", beschreibung: null, darf_verwalten: true, ...(schlank ? { bild_v: FOTO_V } : { bild: FOTO }) } });
   const voll = (schlank) => ({ nachrichten: w.nachrichten.map(nachricht), vermerke: w.vermerke.map(vermerk), ...rahmen(schlank) });

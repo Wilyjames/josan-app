@@ -37,10 +37,13 @@
 --  glocke_meine_ids restent en place (d'autres lectures les appellent) ; aucune
 --  table, aucun index, aucune policy, aucune donnée.
 --
--- MESURE (PGlite, ~11 000 avis ; indicative, PAS un temps de prod — PGlite est
---  plusieurs fois plus lent que le staging ; trois passes du banc, machine chargée) :
---   · session Mitarbeiter : 140 à 170 ms → 25 à 34 ms (÷ 5) ;
---   · session bureau      :  46 à 70 ms → 38 à 45 ms.
+-- MESURE (PGlite, 7 413 avis vivants) :
+--  · appels de fonction par lecture, COMPTÉS par Postgres (track_functions) :
+--      session Mitarbeiter : glocke_ist_meine 7 413 → 0 ; glocke_med_verdeckt 327 → 122 ;
+--      session bureau      : glocke_med_verdeckt 686 → 178 ;
+--  · temps (indicatif, PAS un temps de prod — PGlite est plusieurs fois plus lent
+--    que le staging ; machine chargée) : Mitarbeiter 140 à 170 ms → 25 à 34 ms (÷ 5) ;
+--    bureau 46 à 70 ms → 38 à 52 ms.
 -- PARITÉ : src/__tests__/serveur-rapide-1011/glocke-meldungen-paritaet-pglite.test.js
 --  (l'ancien corps à côté du nouveau, 7 comptes × 5 listes de types, avis retirés,
 --  sans `an`, de pièce masqués ou non : ligne pour ligne, dans l'ordre).

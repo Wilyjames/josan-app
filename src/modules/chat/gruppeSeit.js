@@ -44,12 +44,12 @@ export function gruppeFusion(alt, teil) {
   return { ...alt, ...teil, nachrichten: [...jeId.values()].sort(nachTs), vermerke: [...jeV.values()] };
 }
 
-const ohneMarken = (r) => { const { stand: _s, teil: _t, ...rest } = r; return rest; };
+const ohne = (o, ...weg) => Object.fromEntries(Object.entries(o).filter(([k]) => !weg.includes(k)));
+const ohneMarken = (r) => ohne(r, "stand", "teil");
 async function mitFoto(roh) {
   if (!hat(roh.gruppe, "bild_v")) return roh;
   const fotos = await bilderEinsetzen([{ ort: "dispo", v: roh.gruppe.bild_v }]);
-  const { bild_v: _v, ...g } = roh.gruppe;
-  return { ...roh, gruppe: { ...g, bild: fotos.dispo || null } };
+  return { ...roh, gruppe: { ...ohne(roh.gruppe, "bild_v"), bild: fotos.dispo || null } };
 }
 
 /** dispo_gruppe_lesen, dans sa forme d'avant — en ne demandant au serveur que ce qui a changé.
