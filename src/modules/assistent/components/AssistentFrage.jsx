@@ -31,7 +31,7 @@ import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
 import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js"; import { kiBereitFuer, kiVerstanden, handbuchAntwort, kiNachdenken, handbuchNebenBefehl, befehlEintrag } from "../kiFluss.js";
-import { heuteLage } from "../../../lib/assistent/heute.js";
+import { heuteLage } from "../../../lib/assistent/heute.js"; import { lesartSatz, korrigierteFrage, zeigtRueckmeldung, relaisErgebnis } from "../fadenRegeln.js";   // audit 11.11.2026
 import {
   dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
 } from "../../../lib/assistent/dauerauftraege.js";
@@ -176,9 +176,9 @@ function VerstandenLeiste({ eintrag, onKorrektur }) {
     const alt = String(fall.text || "");
     setOffen(null);
     if (!neu || neu === alt || typeof onKorrektur !== "function") return;
-    const frage = String(eintrag.text || "");
-    const i = frage.toLowerCase().indexOf(alt.toLowerCase());
-    onKorrektur(i < 0 ? `${frage} ${neu}` : frage.slice(0, i) + neu + frage.slice(i + alt.length));
+    //  Audit 11.11.2026 : la correction se pose sur la phrase que le moteur a
+    //  LUE (celle de l'IA quand elle a reformulé), et « İ » ne décale plus rien.
+    onKorrektur(korrigierteFrage(lesartSatz(eintrag), alt, neu));
   };
 
   return (
@@ -378,7 +378,7 @@ export default function AssistentFrage({
 
   // La voix s'arrête avec l'écran : un assistant qui parle encore après
   // qu'on a quitté sa page est un défaut, pas un confort.
-  useEffect(() => () => { vorlesenStoppen(); if (diktat.current) diktat.current.stop(); }, []);
+  useEffect(() => () => { vorlesenStoppen(); if (diktat.current) (diktat.current.verwerfen || diktat.current.stop)(); }, []);   // audit 11.11 : en quittant l'écran, ce qui a été entendu ne se pose plus comme question
   useEffect(() => {
     if (gross && faden.length && ende.current && typeof ende.current.scrollIntoView === "function") {
       ende.current.scrollIntoView({ block: "nearest", behavior: "instant" });
@@ -390,7 +390,7 @@ export default function AssistentFrage({
 
   const stellen = (frage, { dauerId = null, ohneKi = false, kiSatz = null, ersetzt = null } = {}) => {
     const q = String(frage == null ? text : frage).trim();
-    if (!q) return;
+    if (!q) return; if (!ersetzt && diktat.current && diktat.current.verwerfen) diktat.current.verwerfen();   // audit 11.11 : une question partie à la main ne repart pas une 2e fois par la dictée encore ouverte
     const w0 = weltJetzt();
     const e = frageStellen(q, kontext, w0);
     // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
@@ -409,22 +409,22 @@ export default function AssistentFrage({
       const mitHandbuch = befehlEintrag(eintragB, handbuchNebenBefehl(befehl, q, e, sprache));
       setErgebnis(null);
       setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? mitHandbuch : x)) : gross ? [...alt, mitHandbuch] : [mitHandbuch]));
-      setText("");
-      setReiter("gespraech");
+      //  Audit 11.11 : une réponse de l'IA arrivée EN RETARD (`ersetzt`) ne vide pas ce que la personne tape déjà.
+      if (!ersetzt) { setText(""); setReiter("gespraech"); }
       return;
     }
-    if (dauerId) dauerGetan(dauerId);
-    const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki)) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, handbuchStatt: () => handbuchAntwort(q, e, sprache) }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache) : null;
+    const fragtKi = !!ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki); if (dauerId && !fragtKi) dauerGetan(dauerId);   // audit 11.11 : le tour d'un Dauerauftrag ne se solde qu'après la lecture de l'IA
+    const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (fragtKi) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, dauerId, handbuchStatt: () => { const h = handbuchAntwort(q, e, sprache); if (h) { if (dauerId) dauerGetan(dauerId); merken(q, h, null); } return h; } }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache) : null;
     zaehler.current += 1;
     const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || f, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
     setErgebnis(null);
     setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag]));
-    setText("");
-    setReiter("gespraech");
-    vorlesenStoppen(); setSpricht(null);
-    const neu = verlaufMerken(sp, verlaufEintrag({ text: q, sprache, art: f.art, saetze: f.saetze, zeit: eintrag.zeit }));
-    if (neu && gross) setVerlauf(neu);
+    //  Audit 11.11 : la réponse en retard de l'IA (`ersetzt`) remplace son attente et ne touche à rien d'autre —
+    //  ni au champ où la personne tape déjà la suite, ni à l'onglet qu'elle a ouvert, ni à la lecture en cours.
+    if (!ersetzt) { setText(""); setReiter("gespraech"); vorlesenStoppen(); setSpricht(null); }
+    merken(q, fH || f, eintrag.zeit);   // audit 11.11 : le Verlauf garde la réponse MONTRÉE (la citation du manuel, pas le refus qu'elle remplace)
   };
+  const merken = (q, f, zeit) => { const neu = verlaufMerken(sp, verlaufEintrag({ text: q, sprache, art: f.art, saetze: f.saetze, zeit })); if (neu && gross) setVerlauf(neu); };
 
 
   // ------------------------------------------------------------
@@ -549,7 +549,7 @@ export default function AssistentFrage({
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
         tueren, speicher: sp, frage: eintrag.text,
       });
-      setErgebnis({ ok: r.ok, art: "relais", refus: r.ok ? null : (r.refus || null), bericht: r.bericht });
+      setErgebnis(relaisErgebnis(r));   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif
       if (gross) setAuftraege(auftraegeLesen(sp));
     } finally { setLaeuft(false); }
   };
@@ -602,7 +602,7 @@ export default function AssistentFrage({
     if (neu) setRueckmeldungen(neu);
   };
 
-  const vorschlag = (eintrag, v) => stellen(`${eintrag.text}${v.einsetzen}`);
+  const vorschlag = (eintrag, v) => stellen(`${lesartSatz(eintrag)}${v.einsetzen}`);
   const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
 
   // Les exemples : ceux de l'hôte, sinon toutes les questions que CE profil
@@ -751,7 +751,7 @@ export default function AssistentFrage({
                   si une porte fermee a ete utile. L indicateur ne parait que
                   sous la derniere, pour ne pas repeter un chiffre a chaque
                   tour du fil. */}
-              {x.f && x.f.art === "antwort" ? (
+              {zeigtRueckmeldung(x) ? (
                 <RueckmeldungLeiste
                   urteil={/* S038-6 : le jugement de CE profil, pas celui du
                              collegue qui a tenu l appareil avant */
