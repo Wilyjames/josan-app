@@ -603,7 +603,7 @@ const _durchfuehrungRepositoryRoh = {
             schichtDatum: tagIso(e.datum) || null },
           details: { baustelle: e.baustelle || null, datum: tagIso(e.datum) || null,
             // ce qui distingue ce geste : il a été pris en lot, pas ligne à ligne
-            sammelbestaetigung: true, anzahl: zuSetzen.length },
+            sammelbestaetigung: true, anzahl: gebucht.length },   // REV-DF-1111 R3 : ce qui a été ÉCRIT
         });
       } catch (err) { console.warn("[durchfuehrung] Verlauf (Sammel)", err); }
     }
@@ -617,7 +617,7 @@ const _durchfuehrungRepositoryRoh = {
       await fahrerWiederDa(maId, tagIso(e.datum), { akteur });
     }
     invalidate();
-    return { anzahl: zuSetzen.length, uebersprungen };
+    return { anzahl: gebucht.length, uebersprungen };   // REV-DF-1111 R3 : depuis MOD-DF-1111 ⑥, un « durchgeführt » déjà posé n'est plus réécrit — il ne se compte plus
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin
