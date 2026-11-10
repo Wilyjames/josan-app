@@ -512,7 +512,7 @@ const WCHIP_FARBE = { orange: "amber", rot: "red", gruen: "green", blau: "blue",
 // `kritisch` pose le filtre de priorité. Aucun filtre neuf n'est inventé.
 const TAA_KPIS = [
   { id: "offen", label: "offen", farbe: "gold", feld: "status", wert: "offen" },
-  { id: "ueberfaellig", label: "überfällig", farbe: "rot", feld: "fristBis", wert: "heute" },
+  { id: "ueberfaellig", label: "überfällig", farbe: "rot", feld: "ueberfaellig", wert: true },   // 11.11.2026 (mod-koordination 12, TRANCHÉ) : la tuile filtre ce qu'elle compte (`istUeberfaellig`)
   { id: "kritisch", label: "kritisch", farbe: "orange", feld: "prioritaet", wert: "kritisch" },
   { id: "erledigt", label: "erledigt", farbe: "gruen", feld: "status", wert: "erledigt" },
 ];
@@ -954,7 +954,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
   // aussi la SOURCE (`quelle`, un filtre que `todosFiltern` accepte déjà) et
   // une recherche libre sur le titre. Rien d'autre n'a bougé.
   const [fQuelle, setFQuelle] = useState("");
-  const [fSuche, setFSuche] = useState("");
+  const [fSuche, setFSuche] = useState(""); const [fUeber, setFUeber] = useState(false);
   const [ansicht, setAnsicht] = useState("liste");   // liste | kalender (Frist de tous les profils)
   const [monat, setMonat] = useState(() => ({ jahr: new Date().getFullYear(), monat: new Date().getMonth() }));
   const [selIso, setSelIso] = useState(null);
@@ -962,23 +962,23 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
     const l = todosFiltern(ko.todos, { rolle: fRolle, status: fStatus, quelle: fQuelle,
       prioritaet: fPrio, person: fPerson, fristVon: fFristVon, fristBis: fFristBis, vonDatum: fVon });
     const s = clean(fSuche).toLowerCase();
-    return s ? l.filter((t) => (clean(t.titel) + " " + clean(t.beschreibung)).toLowerCase().includes(s)) : l;
-  }, [ko.todos, fRolle, fStatus, fQuelle, fPrio, fPerson, fFristVon, fFristBis, fVon, fSuche]);
+    return nurUeberfaellige(s ? l.filter((t) => (clean(t.titel) + " " + clean(t.beschreibung)).toLowerCase().includes(s)) : l, fUeber);
+  }, [ko.todos, fRolle, fStatus, fQuelle, fPrio, fPerson, fFristVon, fFristBis, fVon, fSuche, fUeber]);
   const gruppen = useMemo(() => todosNachRolle(gefiltert), [gefiltert]);
-  const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche);
+  const filterAktiv = !!(fRolle || fStatus || fQuelle || fPrio || fPerson || fFristVon || fFristBis || fVon || fSuche || fUeber);
   const filterLeeren = () => {
     setFRolle(""); setFStatus(""); setFQuelle(""); setFPrio(""); setFPerson("");
-    setFFristVon(""); setFFristBis(""); setFVon(""); setFSuche("");
+    setFFristVon(""); setFFristBis(""); setFVon(""); setFSuche(""); setFUeber(false);
   };
   // Une tuile POSE son filtre, et le retire si elle le portait déjà.
-  const heute = isoDay(new Date());
+  // 11.11.2026 (mod-koordination 12) : « überfällig » ne pose plus « Frist bis = heute » ; il a son propre drapeau.
   const kpiAktiv = (k) => (k.feld === "status" ? fStatus === k.wert
-    : k.feld === "prioritaet" ? fPrio === k.wert : fFristBis === heute);
+    : k.feld === "prioritaet" ? fPrio === k.wert : fUeber);
   const kpiSchalten = (k) => {
     const an = kpiAktiv(k);
     if (k.feld === "status") setFStatus(an ? "" : k.wert);
     else if (k.feld === "prioritaet") setFPrio(an ? "" : k.wert);
-    else setFFristBis(an ? "" : heute);
+    else setFUeber(!an);
   };
   // Calendrier des Frist de TOUS les profils (filtrés) — Wortlaut 18.07.
   const kal = useMemo(() => todosKalender(gefiltert, monat), [gefiltert, monat]);
