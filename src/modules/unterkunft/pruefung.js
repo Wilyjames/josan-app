@@ -695,7 +695,7 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
         mitarbeiterName: clean(f.mitarbeiterName), baustelle: clean(f.baustelle),
         grund: durchAus ? "kriterium_aus" : uebergangenGrund(f),
       });
-      if (durchAus) durchRegel.add(kandidatSchluessel(periodeVon(f)));
+      if (durchAus) durchRegel.add(kandidatSchluessel(periodeVon(f))); else if (/_unbekannt$/.test(uebergangenGrund(f))) gewaehlt.add(kandidatSchluessel(periodeVon(f))); // MOD-1111 : pas jugeable ≠ disparu (cf. S199-4)
       continue;
     }
     const { von, bis } = periodeVon(f);
