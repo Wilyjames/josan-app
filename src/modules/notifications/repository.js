@@ -35,7 +35,7 @@ import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, nochGeplant, ist
 import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 import { ANRUFEN_MA, ohneAnrufFelder, melderAusDaten } from "./anrufMa.js";
 import { wKey } from "../bestaetigung/logic.js";   // notif-bout-en-bout A12 : la clé de semaine de state:conf2
-import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
+import { istVorlaeufig, merken as warteschlangeMerken, abspielen as warteschlangeAbspielen, anzahl as warteschlangeAnzahl, vergessen as warteschlangeVergessen, vergessenGleiche as warteschlangeVergessenGleiche } from "./warteschlange.js";   // notif-bout-en-bout A5   // 06.11.2026 · anrufen-glocke (B)
 
 /** notif-bout-en-bout A5 — spielt die ohne Netz gemerkten Glocken DIESES
  *  Kontos nach. Ein Lauf zugleich ; ohne Sitzung, in der Demo : nichts. */
@@ -1557,7 +1557,7 @@ const tables = {
       throw new Error("glocke_senden: " + error.message);
     }
     if (warteschlangeAnzahl()) {
-      warteschlangeVergessen(lot.map((n) => n && n.id));   // m-A5 : la version envoyée est la plus récente
+      warteschlangeVergessen(lot.map((n) => n && n.id)); try { warteschlangeVergessenGleiche(await eigeneId(), lot); } catch { /* sans session : rien à ranger */ }   // m-A5 : la version envoyée est la plus récente ; audit 11.11 : sans id propre, le même CONTENU envoyé sort aussi de la file (sinon doublon au rejeu)
       glockenNachholen().catch(() => {});
     }
     return data || { geschrieben: 0, empfaenger: 0 };
