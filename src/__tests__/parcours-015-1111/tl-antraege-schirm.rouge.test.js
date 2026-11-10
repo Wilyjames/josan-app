@@ -22,6 +22,11 @@
 //  F6 — la recherche « Anträge durchsuchen » ne cherche que Tausch/Vorschuss :
 //       « Keine Treffer für „Hellmann“ » sous trois Anträge de Hellmann.
 //
+//  F7 — Abwesenheiten : « Heute abwesend » ne change pas de jour à minuit —
+//       l'écran resté ouvert le 20.11 à 00:02 nomme encore l'absent du 19.11
+//       (AbwesenheitenView.jsx l.489-497 : `heute: new Date()` figé dans un
+//       useMemo sans le jour dans ses dépendances).
+//
 //  Sans navigateur dans le conteneur, le banc le dit et se tait (modèle
 //  ext11.ma-mobil-390.test.js).
 // ============================================================
@@ -46,11 +51,12 @@ async function bauen() {
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^VITEST|^NODE_ENV$|^TEST$/.test(k))), VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
 }
 
-async function sitzung(drole) {
+async function sitzung(drole, { uhr = null } = {}) {
   const konto = KONTEN.find((k) => k.drole === drole);
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const rest = new PgRest(db, nutzer);
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+  if (uhr) await ctx.clock.install({ time: new Date(uhr) });
   const log = { fehler: [], antworten: [] };
   await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
     const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
@@ -89,6 +95,8 @@ beforeAll(async () => {
   ({ db } = await weltBauen({}));
   // Un Mitarbeitergespräch déposé par un Mitarbeiter (comme le fait la MA-App, typ gespraech).
   const liste = await antraegeLesen();
+  // F7 : un Urlaub accordé pour le SEUL 19.11.2026 (erfunden).
+  liste.push({ id: "p015-u1", typ: "urlaub", status: "genehmigt", name: "Fabian Nack", von: "2026-11-19", bis: "2026-11-19", erstellt: "2026-11-01T08:00:00.000Z", entschieden: "2026-11-02T08:00:00.000Z" });
   liste.push({ id: "p015-g1", typ: "gespraech", status: "eingereicht", name: "Dorian Hellmann", von: "2026-11-12", bis: "2026-11-12", erstellt: new Date().toISOString() });
   await db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:antraege'", [JSON.stringify(liste)]);
   const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".wasm": "application/wasm", ".webmanifest": "application/manifest+json" };
@@ -107,7 +115,7 @@ beforeAll(async () => {
 
 afterAll(async () => { if (browser) await browser.close(); if (server) server.close(); if (db) await db.close().catch(() => {}); });
 
-const ohne = (t) => { if (!browser) { console.warn("[parcours-015] übersprungen: " + grund); return true; } return false; };
+const ohne = () => { if (!browser) { console.warn("[parcours-015] übersprungen: " + grund); return true; } return false; };
 
 describe("Parcours 015 · Teamleiter · écran Anträge (téléphone)", () => {
   it("F3 · Lage « Anträge entscheiden N » = les demandes que l'écran Anträge le laisse décider", async () => {
@@ -192,5 +200,21 @@ describe("Parcours 015 · Teamleiter · écran Anträge (téléphone)", () => {
     expect(sichtbar).toContain("Dorian Hellmann");
     // Soit le champ ne promet plus « Anträge », soit il trouve ce qu'on voit.
     expect(verspricht && /Keine Treffer/.test(antwort) ? "aveugle" : "ok", `champ « Anträge durchsuchen » : ${antwort}`).toBe("ok");
+  }, 180000);
+
+  it("F7 · Abwesenheiten restée ouverte : à minuit, « Heute abwesend » passe au jour nouveau", async () => {
+    if (ohne()) return;
+    const { page, ctx } = await sitzung("teamleiter", { uhr: "2026-11-19T22:58:00Z" });   // 19.11.2026, 23:58 à Berlin
+    await page.locator("button:has-text('☰')").first().click().catch(() => {});
+    await page.locator(".side-grp-items:visible >> text=Kommunikation").first().click();
+    await page.locator("b.zentrale-glied-t", { hasText: "Abwesenheiten" }).first().click();
+    await page.waitForSelector(".abw-heute");
+    const vor = await page.locator(".abw-heute").innerText();
+    await ctx.clock.runFor(4 * 60000);   // 20.11.2026, 00:02
+    await page.waitForTimeout(1000);
+    const nach = await page.locator(".abw-heute").innerText();
+    await ctx.close();
+    expect(vor, "témoin : le 19.11 à 23:58, Fabian Nack est absent").toContain("Fabian Nack");
+    expect(nach, "le 20.11 à 00:02, son congé du 19.11 est fini").not.toContain("Fabian Nack");
   }, 180000);
 });
