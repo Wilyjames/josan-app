@@ -173,7 +173,8 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
             {!offen && <button type="button" className="btn-ghost sm" disabled={!kannSchreiben} title={ohneRecht} onClick={() => zuruecknehmen(m)}>{tt("Rückgabe zurücknehmen")}</button>}
             <button type="button" className="btn-ghost sm" disabled={!kannSchreiben} title={ohneRecht} data-anker="material-miete-archivieren"
               onClick={() => archivieren(m, offen ? "storniert" : "archiviert")}>{tt(offen ? "Stornieren" : "Archivieren")}</button>
-            {m.anhangId && <button type="button" className="btn-ghost sm" onClick={() => anhangOeffnen(m)}>📎 {tt("Mietschein ansehen")}</button>}
+            {/* relecture C2 : le contrat porte les prix — seuls les profils qui lisent les montants l'ouvrent */}
+            {geld && m.anhangId && <button type="button" className="btn-ghost sm" onClick={() => anhangOeffnen(m)}>📎 {tt("Mietschein ansehen")}</button>}
           </div>
         )}
       </article>
