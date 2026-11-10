@@ -226,6 +226,12 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
 .maapp .mx-sd-r[data-anker="mitarbeiter-ist-zeit"]>button{grid-column:1 / -1;width:100%;justify-content:center;min-height:var(--mx-ziel)}
 .maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links{flex-direction:column}
 .maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links button{flex:none;width:100%;justify-content:flex-start;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3)}
+/* 10.11 (capture de Wilfrid, téléphone, « Nach der Schicht ») : « hochladen » et « digital erfasst ✓ » écrasaient le mot
+   « Leistungsnachweis » (coupé en « Leistungsnachw »). Au téléphone le libellé prend sa ligne entière, les boutons passent
+   dessous, à parts égales et à la hauteur d'un doigt. La rangée Ist-Zeit peut aussi passer à la ligne (pastille + bouton). */
+.maapp [data-testid="mc-ln-ist"]>.mx-sd-r{flex-wrap:wrap}
+.maapp:not(:has(.mx-side)) .mx-sd-r[data-testid="mc-ln-nachweis"]>span:not(.mx-pc):not(.mx-av){flex:1 1 100%}
+.maapp:not(:has(.mx-side)) .mx-sd-r[data-testid="mc-ln-nachweis"]>button{flex:1 1 0;justify-content:center;min-height:var(--mx-ziel);height:auto}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,
