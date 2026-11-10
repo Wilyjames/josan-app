@@ -71,6 +71,22 @@
       "koerper:ma_gesperrte_funktionen(p_ma uuid)",
       "koerper:ma_voraussetzung_offen(p_ma uuid)",
       "koerper:planbar_medizinisch(p_fragen jsonb)"
-    ]
+    ],
+    "20261111111000": [
+      "funktion:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
+      "koerper:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
+      "policy:ln_anfrage_mahnungen.ln_anfrage_mahnungen_select",
+      "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_select"
+    ],
+    "20261111111100": [
+      "funktion:nachricht_aenderung_schutz()",
+      "koerper:nachricht_aenderung_schutz()",
+      "trigger:nachrichten.trg_03_aenderung_schutz"
+    ],
+    "20261111111200": [
+      "koerper:ln_einreichen(p_ln_id uuid, p_datei_id uuid, p_request_id text)",
+      "koerper:tankbeleg_einreichen(p_transaktion_id uuid, p_datei_id uuid, p_beleg_betrag numeric, p_ocr_betrag numeric, p_request_id text)"
+    ],
+    "20261111111300": []
   }
 }
