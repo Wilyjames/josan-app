@@ -14,7 +14,7 @@
 //  montrent qu'aux profils de `MIETE_GELD_ROLLEN` ; les autres suivent les
 //  retours sans un euro.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
@@ -25,7 +25,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { leererEntwurf, entwurfAus, rueckgabeBestaetigenGeste, mitGrundGeste, mieteSpeichernGeste, deTag } from "../mieteGesten.js";
+import { leererEntwurf, entwurfAus, rueckgabeBestaetigenGeste, mitGrundGeste, mieteSpeichernGeste, heuteWaechter, deTag } from "../mieteGesten.js";
 import { baustelleEnden } from "../logic.js";
 import {
   MIETE_STATUS, MIETE_STATUS_WORT, MIETE_PREIS_ARTEN, MIETE_PREIS_WORT, MIETE_NEBEN_ARTEN, MIETE_NEBEN_WORT,
@@ -42,7 +42,10 @@ const monatWort = (m) => (/^\d{4}-\d{2}$/.test(m) ? `${tt(MONATE[Number(m.slice(
 
 export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schreibRechte = null, kannSchreiben = false,
   wer = "", toast = null, jetzt = null, startAnsicht = "uebersicht", startEntwurf = null }) {
-  const heute = useMemo(() => mieteHeute(jetzt || new Date()), [jetzt]);
+  // relecture C14 : « heute » était figé au montage — il se recalcule quand la fenêtre reprend le focus ou redevient visible.
+  const [heuteLive, setHeuteLive] = useState(() => mieteHeute());
+  useEffect(() => heuteWaechter(() => setHeuteLive(mieteHeute())), []);
+  const heute = jetzt ? mieteHeute(jetzt) : heuteLive;
   const liste = useMemo(() => (Array.isArray(mat.miete) ? mat.miete : []), [mat.miete]);
   const geld = mieteGeldSicht(drole);
   const endeVon = useMemo(() => { const f = baustelleEnden(weeks); return (bs) => { const d = f(bs); return d ? berlinTag(d) : ""; }; }, [weeks]);

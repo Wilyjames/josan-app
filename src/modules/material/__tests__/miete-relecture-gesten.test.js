@@ -9,7 +9,8 @@ import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { materialRepository } from "../repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
-import { mieteSpeichernGeste, entwurfAus, leererEntwurf } from "../mieteGesten.js";
+import { mieteSpeichernGeste, entwurfAus, leererEntwurf, heuteWaechter } from "../mieteGesten.js";
+import { mieteHeute } from "../miete.js";
 
 const RECHT = { drole: "material", schreibRechte: null, wer: "Nadja Lager", geld: true };
 const entwurf = (x = {}) => ({ ...leererEntwurf("2026-11-01", "Bahnhof Nord"), bezeichnung: "Rüttelplatte", vermieter: { name: "Muster-Verleih", kontakt: "" },
@@ -22,6 +23,69 @@ beforeEach(() => {
   setVerlaufAkteur({ name: "Nadja Lager", rolle: "Material", drole: "material" });
 });
 afterEach(() => { vi.useRealTimers(); });
+
+describe("C14 · « heute » se recalcule quand la fenêtre revient", () => {
+  const welt = () => {
+    const fenster = new EventTarget(), dokument = new EventTarget();
+    dokument.visibilityState = "visible";
+    const typen = [];
+    for (const z of [fenster, dokument]) { const add = z.addEventListener.bind(z); z.addEventListener = (t, ...r) => { typen.push(t); return add(t, ...r); }; }
+    return { fenster, dokument, typen };
+  };
+  it("la tablette restée ouverte la nuit : au retour du focus, « heute » est le lendemain", () => {
+    const { fenster, dokument } = welt();
+    let heute = mieteHeute();
+    const ab = heuteWaechter(() => { heute = mieteHeute(); }, { fenster, dokument });
+    expect(heute).toBe("2026-11-10");
+    vi.setSystemTime(new Date("2026-11-11T06:30:00Z"));
+    expect(heute, "rien ne bouge tant que la fenêtre ne revient pas").toBe("2026-11-10");
+    fenster.dispatchEvent(new Event("focus"));
+    expect(heute).toBe("2026-11-11");
+    vi.setSystemTime(new Date("2026-11-12T06:30:00Z"));
+    dokument.dispatchEvent(new Event("visibilitychange"));
+    expect(heute, "l'onglet redevenu visible").toBe("2026-11-12");
+    ab();
+  });
+  it("l'onglet qui PASSE en arrière-plan ne recalcule rien", () => {
+    const { fenster, dokument } = welt();
+    const melden = vi.fn();
+    const ab = heuteWaechter(melden, { fenster, dokument });
+    dokument.visibilityState = "hidden";
+    dokument.dispatchEvent(new Event("visibilitychange"));
+    expect(melden).not.toHaveBeenCalled();
+    dokument.visibilityState = "visible";
+    dokument.dispatchEvent(new Event("visibilitychange"));
+    expect(melden).toHaveBeenCalledTimes(1);
+    ab();
+  });
+  it("au démontage les écouteurs sont retirés : plus aucun appel", () => {
+    const { fenster, dokument } = welt();
+    const melden = vi.fn();
+    const ab = heuteWaechter(melden, { fenster, dokument });
+    ab();
+    fenster.dispatchEvent(new Event("focus"));
+    dokument.dispatchEvent(new Event("visibilitychange"));
+    expect(melden).not.toHaveBeenCalled();
+  });
+  it("écouteurs passifs : ni preventDefault ni stopPropagation, et AUCUN écouteur de pointeur", () => {
+    const { fenster, dokument, typen } = welt();
+    const ab = heuteWaechter(() => {}, { fenster, dokument });
+    expect(typen.sort()).toEqual(["focus", "visibilitychange"]);
+    const danach = vi.fn();
+    fenster.addEventListener("focus", danach); dokument.addEventListener("visibilitychange", danach);
+    for (const [ziel, typ] of [[fenster, "focus"], [dokument, "visibilitychange"]]) {
+      const ev = new Event(typ, { cancelable: true, bubbles: true });
+      expect(ziel.dispatchEvent(ev), `${typ} : pas de preventDefault`).toBe(true);
+      expect(ev.defaultPrevented).toBe(false);
+      expect(ev.cancelBubble, `${typ} : pas de stopPropagation`).toBe(false);
+    }
+    expect(danach, "les écouteurs suivants reçoivent toujours l'évènement").toHaveBeenCalledTimes(2);
+    ab();
+  });
+  it("hors navigateur (rendu serveur) : rien à écouter, rien ne casse", () => {
+    expect(() => heuteWaechter(() => {}, { fenster: null, dokument: null })()).not.toThrow();
+  });
+});
 
 describe("C10 · « Speichern » : deux clics du même instant = UNE écriture", () => {
   const tor = () => ({ mieteSpeichern: (a) => materialRepository.mieteSpeichern(a) });

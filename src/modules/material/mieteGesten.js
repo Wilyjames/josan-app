@@ -35,6 +35,24 @@ export function entwurfAus(m) {
     status: m.status === "zurueckgegeben" || m.statusAuto ? "" : (m.status || ""), notiz: m.notiz || "" };   // C16 : un statut « automatisch » se rouvre en « automatisch »
 }
 
+/** relecture C14 — « AUJOURD'HUI » NE RESTE PAS FIGÉ AU MONTAGE. L'écran
+ *  calculait `heute` une fois : une tablette laissée ouverte la nuit montrait
+ *  le lendemain les alertes et les coûts de la veille. `melden()` est appelé
+ *  quand la fenêtre reprend le focus ou que l'onglet redevient visible ; la
+ *  fonction rendue RETIRE les deux écouteurs (démontage). Écouteurs passifs :
+ *  ni preventDefault ni stopPropagation, et aucun écouteur de pointeur. */
+export function heuteWaechter(melden, { fenster = typeof window !== "undefined" ? window : null,
+  dokument = typeof document !== "undefined" ? document : null } = {}) {
+  const beiFokus = () => { melden(); };
+  const beiSicht = () => { if (dokument.visibilityState !== "hidden") melden(); };
+  if (fenster) fenster.addEventListener("focus", beiFokus);
+  if (dokument) dokument.addEventListener("visibilitychange", beiSicht);
+  return () => {
+    if (fenster) fenster.removeEventListener("focus", beiFokus);
+    if (dokument) dokument.removeEventListener("visibilitychange", beiSicht);
+  };
+}
+
 /** relecture C10 — « Speichern ». LA GARDE EST UNE REF, PAS UN ÉTAT : un état
  *  React (`laeuft`) ne change qu'au rendu suivant, donc deux clics du même
  *  instant passaient tous les deux — en modification (pas de
