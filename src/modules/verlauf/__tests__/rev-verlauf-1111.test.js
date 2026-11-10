@@ -41,6 +41,9 @@ describe("V1 · le Bereich d'une ligne se dit en allemand", () => {
 });
 
 describe("V2 · le CSV ne porte aucune formule exécutable", () => {
+  it("espaces devant « = » : toujours une formule pour le tableur → préfixée", () => {
+    expect(zellen(verlaufCsvText([zeile("  =1+1")], spalten))[7]).toBe("\"'  =1+1\"");
+  });
   const zeile = (grund, person = "Kevin Braun") => ({ id: "x", ts: "2026-11-01T08:00:00.000Z", aktion: "a", grund, akteur: person });
   const spalten = (e) => ["01.11.2026 09:00", "Lohn", "a", e.akteur, "", "", "", e.grund, ""];
   const zellen = (txt) => txt.split("\n")[1].split(";");
@@ -52,10 +55,10 @@ describe("V2 · le CSV ne porte aucune formule exécutable", () => {
     }
     expect(zellen(verlaufCsvText([zeile("x", "=1+1")], spalten))[3]).toBe("\"'=1+1\"");
   });
-  it("le texte ordinaire et les nombres signés restent tels quels", () => {
+  it("le texte ordinaire reste tel quel ; un nombre signé prend l'apostrophe", () => {
     const c = zellen(verlaufCsvText([zeile("Tippfehler, \"Uhrzeit\"")], spalten));
     expect(c[7]).toBe("\"Tippfehler, \"\"Uhrzeit\"\"\"");
-    expect(zellen(verlaufCsvText([zeile("-5,50")], spalten))[7]).toBe("\"-5,50\"");
+    expect(zellen(verlaufCsvText([zeile("-5,50")], spalten))[7]).toBe("\"'-5,50\"");   // fusion : la règle de mod-verlauf (formelStumm) — un nombre signé prend aussi l'apostrophe, que le tableur n'affiche pas
     expect(zellen(verlaufCsvText([zeile("— ")], spalten))[7]).toBe("\"— \"");
   });
 });

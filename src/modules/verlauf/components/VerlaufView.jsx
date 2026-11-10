@@ -43,7 +43,7 @@ import { verlaufRepository } from "../repository.js";
 // 05.09.2026 (KONF2) · S18 — le fichier CSV : l'en-tête, l'ORDRE DU TEMPS et
 // la colonne « Richtigstellung ». Sorti de l'écran pour qu'un banc puisse
 // enfin le RECOMPTER, et non le lire dans le code source.
-import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk } from "../csv.js";
+import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk } from "../csv.js"; import { csvMitBom } from "../../../lib/export/brand.js"; import { heuteZahl, bereichsWahl, ohneDoppelte, zeilenSchluessel } from "../sicht.js";
 // 06.09.2026 · DÉCISION 42 — le grand chiffre de la tuile, et le drapeau de
 // la fenêtre pleine : « 500+ », jamais un nombre figé qui se lit comme un total.
 import { eintraegeAnzeige, fensterVoll } from "../zaehler.js";
@@ -254,7 +254,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // L'instant de référence est ANCRÉ à l'ouverture de l'écran : la tuile
   // « heute » et les valeurs par défaut des champs de période ne glissent
   // donc pas d'un rendu à l'autre (et le rendu reste pur — react-hooks/purity).
-  const [jetzt, setJetzt] = useState(() => 0);
+  const [jetzt, setJetzt] = useState(() => 0);  const [liest, setLiest] = useState(false);   // mod-verlauf 11.11 : une relecture en route se DIT — sinon l'ancienne période, filtrée par la nouvelle, affichait « Keine Einträge » le temps de l'aller-retour
   // 06.09.2026 · DÉCISION 42 — la fenêtre vive est-elle PLEINE ? Le drapeau
   // se prend sur la liste BRUTE, avant le filtre de domaine : une part d'une
   // fenêtre pleine reste un plancher (`zaehler.js`).
@@ -262,7 +262,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
 
   useEffect(() => {
     let ok = true;
-    (async () => {
+    (async () => { setLiest(true);
       const sp = verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr });  const [live, arch, stand, korr] = await Promise.all([verlaufListe(null, sp), mitArchiv ? verlaufArchiv(null, sp) : Promise.resolve([]), archivStandNur(), sp.von ? verlaufListeGezielt({ aktionen: ["eintrag_richtiggestellt"] }).catch(() => []) : Promise.resolve([])]);   // OPT-01 : bornée par la période montrée · OPT-02 : les ENTRÉES de l'archive ne se lisent QU'AU CLIC, son COMPTE vient du compteur
       if (!ok) return;
       const nun = Date.now();
@@ -282,8 +282,8 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // AUSSI l'archive — la fenêtre se vide par paquets et n'est plus toujours
       // pleine à l'entrée près.
       setVoll(fensterVoll(live, undefined, (arch || []).length > 0));  if (stand == null || stand > 0) setVoll(true);   // OPT-02 : l'archive n'est plus CHARGÉE à l'ouverture, donc sa longueur ne dit plus si elle existe — le COMPTE le dit, et un compte inconnu penche du côté prudent (« 500+ », jamais un chiffre qui se lirait comme un total)
-      setUnvollstaendig(!!(live && live.unvollstaendig) || !!(arch && arch.unvollstaendig));  setSpaeteKorr(nur(korr));  setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
-    })().catch(() => setLaedt(false));
+      setUnvollstaendig(!!(live && live.unvollstaendig) || !!(arch && arch.unvollstaendig));  setSpaeteKorr(nur(korr));  setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false); setLiest(false);  setArchivStand(nurKey && stand !== 0 ? null : stand);   // OPT-02 : `arch` est vide tant que personne n'a cliqué — et le COMPTE, lui, est su · relecture T5 : le compteur compte TOUS les domaines ; une vue bornée (Verwaltung) ne le montre pas, sauf vide
+    })().catch(() => { if (ok) { setUnvollstaendig(true); setLaedt(false); setLiest(false); } });   // mod-verlauf 11.11 : une lecture TOMBÉE se dit (« unvollständig gelesen »), elle ne se déguise plus en journal vide
     return () => { ok = false; };
   }, [nurKey, mitArchiv, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).von, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).bis]);   // OPT-01 : on se rejoue quand les BORNES changent — et PAS quand l'effet sème ses propres champs (« alle » ne porte aucune borne, donc le semis ne relit rien) · OPT-02 : et au CLIC sur l'archive, qui est le moment où ses entrées se lisent
 
@@ -291,7 +291,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
   // 27.10.2026 — Inhaber-QCM : le Fixgehalt d'une personne se tait hors master / chefin / lohn (lohnMaske.js).
   const drole = (verlaufAkteur() || {}).drole || "";
-  const quelle = useMemo(() => mitKorrekturenDerSpanne(mitArchiv ? [...alle, ...archiv] : alle, spaeteKorr).map((e) => gehaltMaskieren(e, drole)),   // rev-verlauf V4 : une période bornée (OPT-01) ne lit pas la correction écrite le mois suivant — la ligne d'origine perdait « später korrigiert » et offrait encore « richtigstellen »
+  const quelle = useMemo(() => mitKorrekturenDerSpanne(ohneDoppelte(mitArchiv ? [...alle, ...archiv] : alle), spaeteKorr).map((e) => gehaltMaskieren(e, drole)),   // rev-verlauf V4 : une période bornée (OPT-01) ne lit pas la correction écrite le mois suivant — la ligne d'origine perdait « später korrigiert » et offrait encore « richtigstellen »
     [alle, archiv, mitArchiv, drole, spaeteKorr]);
 
   // §12.3 — la correction. Elle n'efface RIEN : elle ajoute une entrée qui
@@ -336,7 +336,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       // atteindre son plafond ICI, sans rechargement de page. Le drapeau se
       // reprend donc avec la liste, sinon la tuile repasserait à « 500 » nu.
       setVoll(fensterVoll(frisch, undefined, archiv.length > 0));  if (archivStand == null || archivStand > 0) setVoll(true);   // OPT-02 : même raison qu'à la ligne 284 — les entrées de l'archive peuvent n'avoir jamais été lues, son COMPTE est su
-      setAlle(Array.isArray(frisch) ? frisch : []);
+      setAlle(Array.isArray(frisch) ? frisch : []); if (frisch && frisch.unvollstaendig) setUnvollstaendig(true);
     } catch (err) { toast && toast(tt(err.message || "Fehlgeschlagen"), "err"); }
     finally { korrLaeuftRef.current = false; setKorrLaeuft(false); }
   };
@@ -358,10 +358,10 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   }, [quelle, fDomaene, fAkteur, fPeriode, fTag, fWoche, fMonat, fJahr, q]);
 
   const heute = useMemo(() => {
-    if (!jetzt) return 0;
-    const t = new Date(jetzt).toDateString();
-    return alle.filter((e) => new Date(e.ts).toDateString() === t).length;
-  }, [alle, jetzt]);
+    // mod-verlauf 11.11 : le jour de BERLIN, comme chaque ligne ; et hors de
+    // la période lue, la tuile ne sait pas — `null`, rendu « — » (sicht.js ①).
+    return heuteZahl(alle, jetzt, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }));
+  }, [alle, jetzt, fPeriode, fTag, fWoche, fMonat, fJahr]);
 
   // Les jours, dans l'ordre où ils arrivent — la page affichée est découpée,
   // pas triée : `gefiltert` garde l'ordre que verlaufSuchen lui a donné.
@@ -392,13 +392,13 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   const csvExport = () => {
     const vmk = teilweiseVermerk(gefiltert.length, quelle.length, tt);
     downloadText(verlaufCsvDateiname(heuteIso(), gefiltert.length, quelle.length),
-      verlaufCsvText(gefiltert, (e) => [
+      csvMitBom("Verlauf.csv", verlaufCsvText(gefiltert, (e) => [
         berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
         personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",
-        personText(e.vorher), personText(e.nachher), e.grund,
+        personText(e.vorher), personText(e.nachher), personText(e.grund),
         // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
         bezugText(e),
-      ], quelle.length));
+      ], quelle.length)), "text/csv;charset=utf-8");   // mod-verlauf 11.11 : Excel ne lit l'UTF-8 qu'avec BOM (règle R34, brand.js#csvMitBom) — sans lui « Einträge » sortait « EintrÃ¤ge »
     // L'homme qui vient de cliquer l'apprend AVANT d'envoyer le fichier —
     // dans SA langue, elle (le fichier, lui, est une pièce d'archive).
     toast && toast("✓ " + tt("Verlauf exportiert") + (vmk ? " · " + vmk : ""));
@@ -424,7 +424,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 nombre affiché est alors un plancher, pas un total. La valeur
                 exacte se lit à côté (« im Archiv ») et sous « mit Archiv ». */}
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{eintraegeAnzeige(alle.length, voll)}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
-            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute}</div></div><div className="kl">{tt("heute")}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute == null ? "—" : heute}</div></div><div className="kl">{tt("heute")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{domaenen.length}</div></div><div className="kl">{tt("Bereiche")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archivStand == null ? tt("unbekannt") : archivStand}</div></div><div className="kl">{tt("im Archiv")}</div></div>{/* OPT-02 : le COMPTE vient du compteur, et un compte inconnu SE DIT inconnu — jamais 0 sur une archive de sept mille entrées */}
           </div>
@@ -441,7 +441,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
               <span className="lbl">{tt("Bereich")}</span>
               <JosanWahl className="inp" data-anker="verlauf.filter-bereich" value={fDomaene} onChange={(e) => setFDomaene(e.target.value)}>
                 <option value="">{tt("alle Bereiche")}</option>
-                {domaenen.map((d) => <option key={d} value={d}>{dIc(d)} {dLabel(d)}</option>)}
+                {bereichsWahl(domaenen, fDomaene).map((d) => <option key={d} value={d}>{dIc(d)} {dLabel(d)}</option>)}
               </JosanWahl>
             </label>
             <label className="vlf-f grow">
@@ -485,7 +485,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 value={q} onChange={(e) => setQ(e.target.value)} />
             </label>
             {(archivStand == null || archivStand > 0) &&   /* OPT-02 : OFFERT même quand le compte est inconnu — sans quoi une archive de sept mille entrées deviendrait inatteignable sur un compteur absent */
-              <button className={"btn-ghost sm" + (mitArchiv ? " on" : "")}
+              <button className={"btn-ghost sm" + (mitArchiv ? " on" : "")} aria-pressed={mitArchiv}
                 onClick={() => setMitArchiv((v) => !v)}>
                 🗄 {mitArchiv ? tt("Archiv ausblenden") : (archivStand == null ? tt("Archiv einblenden") : `${tt("Archiv einblenden")} (${archivStand})`)}
               </button>}
@@ -509,7 +509,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
           {!gefiltert.length &&
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">🧾</span>
-              {tt("Keine Einträge für diese Auswahl.")}
+              {liest ? tt("Wird geladen …") : tt("Keine Einträge für diese Auswahl.")}
             </div>}
 
           {/* La clé porte le RANG et non le jour : le journal est
@@ -529,8 +529,8 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 {tagName(g.tag)} · {g.tag} <span className="fns">· {g.eintraege.length}</span>
               </div>
               <div className="vlf-liste">
-                {g.eintraege.map((e) => (
-                <div key={e.id} className="vlf-e" data-anker="verlauf-zeile" data-wert={e.aktion}>
+                {g.eintraege.map((e, j) => (
+                <div key={zeilenSchluessel(e, i, j)} className="vlf-e" data-anker="verlauf-zeile" data-wert={e.aktion}>
                   {/* La ligne de tête : QUAND en colonne fixe tabulaire, PUIS le
                       domaine, PUIS l'acte. L'horodatage passait à droite derrière
                       un `.grow` : sur 150 lignes, aucune colonne ne s'alignait et
@@ -573,7 +573,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                       <span className="vlf-e-f" data-l={tt("Änderung")}><span className="vlf-wandel">{personText(e.vorher) || "—"} <em>→</em> <b>{personText(e.nachher) || "—"}</b></span></span>}
                     {Array.isArray(e.dateien) && e.dateien.length > 0 && <span className="vlf-e-f">📎 {e.dateien.length}</span>}
                   </div>
-                  {e.grund && <div className="vlf-grund">💬 {e.grund}</div>}
+                  {personText(e.grund) && <div className="vlf-grund">💬 {personText(e.grund)}</div>}
                   {/* ============================================================
                       13.08 · DÉFAUT n°129 — LE JOURNAL NE DISAIT PAS QUOI AVAIT
                       ÉTÉ SUPPRIMÉ.
@@ -610,8 +610,8 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                   {e.korrigiertDurch && (
                     <div className="vlf-korrigiert">
                       ✎ {tt("später korrigiert")}
-                      {e.korrigiertDurch[0].grund ? ` — ${e.korrigiertDurch[0].grund}` : ""}
-                      {e.korrigiertDurch[0].akteur ? ` (${e.korrigiertDurch[0].akteur})` : ""}
+                      {personText(e.korrigiertDurch[0].grund) ? ` — ${personText(e.korrigiertDurch[0].grund)}` : ""}
+                      {personText(e.korrigiertDurch[0].akteur) ? ` (${personText(e.korrigiertDurch[0].akteur)})` : ""}
                     </div>
                   )}
                   {istKorrektur(e).korrektur && (
@@ -625,7 +625,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                       {korrFuer === e.id ? (
                         <>
                           <input className="inp sm w-kurz" data-anker="teamleiter-verlauf-richtigstellen-grund"
-                            placeholder={tt("Was war falsch? (Pflicht)")}
+                            placeholder={tt("Was war falsch? (Pflicht)")} aria-label={tt("Was war falsch? (Pflicht)")}
                             value={korrGrund} onChange={(ev) => setKorrGrund(ev.target.value)} />
                           {/* S18 — le second champ : CE QUI EST JUSTE. Sans lui,
                               la ligne de correction ne pouvait dire qu'un « avant »
@@ -633,7 +633,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                               peut n'être qu'un démenti, mais quand la bonne valeur
                               est connue, elle doit pouvoir s'écrire. */}
                           <input className="inp sm w-kurz" data-anker="teamleiter-verlauf-richtigstellen-richtig"
-                            placeholder={tt("Was ist richtig?")}
+                            placeholder={tt("Was ist richtig?")} aria-label={tt("Was ist richtig?")}
                             value={korrRichtig} onChange={(ev) => setKorrRichtig(ev.target.value)} />
                           <button className="btn-ghost sm" data-anker="teamleiter-verlauf-richtigstellen-eintragen" disabled={!korrGrund.trim() || korrLaeuft}
                             onClick={() => korrigieren(e)}>✎ {tt("Korrektur eintragen")}</button>
