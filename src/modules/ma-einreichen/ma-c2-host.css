@@ -91,3 +91,8 @@
 /* ⑦ un seul retrait latéral (celui de la feuille), comme la maquette : l'en-tête, l'intro et les intitulés ne rajoutent pas le leur. */
 .maapp .ma-c2-hote .mx-sh-b>.mx-sh-h,.maapp .ma-c2-hote .mx-sh-b>.mx-eg-h,.maapp .ma-c2-hote .mx-sh-b>div>.mx-eg-h{padding-left:0;padding-right:0}
 .maapp .ma-c2-hote .mx-sh-b>.mx-lead{margin-left:0;margin-right:0}
+/* Audit 11.11 — pièce jointe choisie : le bloc passe à l'état .ok de la palette, montre le NOM du fichier (une ligne, coupée par … s'il est long)
+   et une croix « Datei entfernen » à la taille de cible. Avant : rien ne changeait après le choix, on ne savait pas si la photo était jointe. */
+.maapp .ma-c2-hote .mx-file .mx-tx{flex:1 1 auto;min-width:0}
+.maapp .ma-c2-hote .mx-file.ok .mx-tx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.maapp .ma-c2-hote .mx-file .mx-x{flex:none;width:var(--mx-ziel);height:var(--mx-ziel)}
