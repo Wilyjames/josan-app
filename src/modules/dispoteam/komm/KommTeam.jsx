@@ -54,7 +54,7 @@ import { antragZuEntscheiden, mitteilungenDesFadens, antragFuerMich, antragFokus
 import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
-import { teamNamen, nameFuer } from "./teamNamen.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
+import { teamNamen, nameFuer, volleNamenFuerInfo } from "./teamNamen.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
 import { frage } from "../../../lib/frage.js";
 import { maFaedenListe, maIdAus, maSuche, maZeilenId } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
@@ -780,7 +780,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     : gId ? async (roh) => {
       try {
         const r = await gruppenServer.nachrichtInfo(roh.id);
-        setInfo({ gelesen: (r && r.gelesen) || [], zugestellt: [], offen: (r && r.offen) || [], ohneZustellung: true, text: weiterQuelle(roh), ts: roh.ts || roh.am || null });
+        const mg = gOffen && gOffen.id === gId ? gOffen.mitglieder : [], vn = namen.quelle === namenQuelle ? namen.mitglieder : null;   // KOMM-12 ⑦ : noms complets ici aussi
+        setInfo({ gelesen: volleNamenFuerInfo((r && r.gelesen) || [], mg, vn), zugestellt: [], offen: volleNamenFuerInfo((r && r.offen) || [], mg, vn), ohneZustellung: true, text: weiterQuelle(roh), ts: roh.ts || roh.am || null });
       } catch (e) { if (toast) toast((e && e.code === "22023") ? tt("Diese Nachricht wurde zurückgezogen") : tt("Info gerade nicht verfügbar"), "err"); }
     } : null;
   const onKopieren = (roh) => { const t = weiterQuelle(roh); if (!t) return; try { navigator.clipboard.writeText(t).then(() => { if (toast) toast(tt("Kopiert")); }, () => { if (toast) toast(tt("Kopieren nicht möglich"), "err"); }); } catch { if (toast) toast(tt("Kopieren nicht möglich"), "err"); } };

@@ -7,7 +7,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { namenAus, nameFuer } from "../komm/teamNamen.js";
+import { namenAus, nameFuer, volleNamenFuerInfo } from "../komm/teamNamen.js";
 
 const K = readFileSync(new URL("../komm/KommTeam.jsx", import.meta.url), "utf8");
 const N = readFileSync(new URL("../komm/teamNamen.js", import.meta.url), "utf8");
@@ -33,5 +33,12 @@ describe("KOMM-12 ⑦ · noms complets dans Team", () => {
     expect(N).toContain("if (DEMO) return null;");
     expect(N).toMatch(/catch \(e\) \{ console\.warn\("\[komm\] Namen", e && e\.code\); return null; \}/);
     expect(N).toContain('rpc("team_namen_lesen", { p_quelle: quelle, p_gruppe: gruppe })');
+  });
+  it("④ Nachrichteninfo d'un groupe : ancien nom → membre → nom complet ; un nom en double reste tel quel", () => {
+    const mg = [{ id: "u1", name: "Roidedieu" }, { id: "u2", name: "Anna" }, { id: "u3", name: "Anna" }];
+    const volle = { u1: "Roland Dieudonné", u2: "Anna Arndt", u3: "Anna Weber" };
+    expect(volleNamenFuerInfo([{ name: "Roidedieu" }, { name: "Anna" }, { name: "Gast" }], mg, volle).map((x) => x.name)).toEqual(["Roland Dieudonné", "Anna", "Gast"]);
+    expect(volleNamenFuerInfo([{ name: "Roidedieu" }], mg, null)).toEqual([{ name: "Roidedieu" }]);
+    expect(K).toContain("gelesen: volleNamenFuerInfo((r && r.gelesen) || [], mg, vn)");
   });
 });

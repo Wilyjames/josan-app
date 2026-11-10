@@ -34,3 +34,14 @@ export const teamNamen = {
     catch (e) { console.warn("[komm] Namen", e && e.code); return null; }
   },
 };
+
+/** Nachrichteninfo d'un groupe (112100) : le serveur y rend l'ANCIEN nom affiché (team_anzeige_name). Les membres du groupe
+ *  portent ce même ancien nom avec leur id : ancien nom → id → nom complet. Un ancien nom porté par deux membres reste tel quel. */
+export function volleNamenFuerInfo(liste, mitglieder, volle) {
+  const zahl = new Map(), zuId = new Map();
+  for (const m of mitglieder || []) { if (!m || !m.name) continue; zahl.set(m.name, (zahl.get(m.name) || 0) + 1); zuId.set(m.name, String(m.id)); }
+  return (liste || []).map((x) => {
+    const id = zahl.get(x && x.name) === 1 ? zuId.get(x.name) : null;
+    return id && volle && volle[id] ? { ...x, name: volle[id] } : x;
+  });
+}
