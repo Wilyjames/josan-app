@@ -448,3 +448,17 @@ export function postfachNks(alle, { titel = "", drole = "", person = null, schre
   const ids = new Set(nkFuerBaustellen(sichtbar, { namen: [titel] }).map((x) => x.id));
   return sichtbar.filter((n) => n && ids.has(n.id));
 }
+
+// ------------------------------------------------------------
+//  11.11.2026 · MOD-DATEIEN 5 — LA CORBEILLE DES PHOTOS EST CELLE DU KASTEN
+//  OUVERT. L'écran la charge par un effet, sans annulation : en passant vite
+//  du Kasten A au Kasten B, la réponse lente de A arrivait après celle de B et
+//  la corbeille de A s'affichait sous B — « Wiederherstellen » répondait alors
+//  « Foto nicht im Papierkorb ». Chaque pièce de corbeille porte son Kasten
+//  (`baustelleKey`, écrit par `fotoLoeschen`) : l'écran ne montre que celles
+//  du Kasten ouvert, quelle que soit la réponse arrivée en dernier.
+// ------------------------------------------------------------
+export function fotoKorbVon(korb, kastenKey) {
+  if (!kastenKey) return [];
+  return (Array.isArray(korb) ? korb : []).filter((f) => f && f.baustelleKey === kastenKey);
+}
