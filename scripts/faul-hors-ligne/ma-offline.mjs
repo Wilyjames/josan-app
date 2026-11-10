@@ -154,7 +154,7 @@ try {
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
-  await page.waitForSelector("nav.side-nav, .ma-nav, nav.tabbar", { timeout: 120000 });
+  await page.waitForSelector("nav.side-nav, .ma-nav, nav.tabbar, [data-anker=\"ma-tabbar\"]", { timeout: 120000 });
 
   if (MODUS === "coupure") {
     const t0 = Date.now(); const navs = [];
@@ -165,7 +165,7 @@ try {
     const pf = await page.evaluate(() => window.__preloadFehler).catch(() => "?");
     console.log("NAVIGATIONS pendant la coupure : " + (navs.length ? navs.join(" | ") : "aucune") + " ; vite:preloadError : " + pf);
     const neu = await ctx.newPage();
-    let r; try { await neu.goto(APP, { waitUntil: "load", timeout: 20000 }); r = "ok " + neu.url().slice(0, 60) + " ; app visible : " + !!(await neu.waitForSelector("input[type=email], nav.side-nav, .ma-nav, nav.tabbar", { timeout: 20000 }).catch(() => null)); } catch (e) { r = "ÉCHEC " + String(e.message).slice(0, 80); }
+    let r; try { await neu.goto(APP, { waitUntil: "load", timeout: 20000 }); r = "ok " + neu.url().slice(0, 60) + " ; app visible : " + !!(await neu.waitForSelector("input[type=email], nav.side-nav, .ma-nav, nav.tabbar, [data-anker=\"ma-tabbar\"]", { timeout: 20000 }).catch(() => null)); } catch (e) { r = "ÉCHEC " + String(e.message).slice(0, 80); }
     const nachher = await cacheUrls(neu).catch(() => []);
     const verloren = vorher.filter((u) => !nachher.includes(u));
     console.log(`NOUVEL ONGLET hors ligne : ${r} ; entrées SW avant/après : ${vorher.length} / ${nachher.length} ; perdues : ${verloren.length}`);
