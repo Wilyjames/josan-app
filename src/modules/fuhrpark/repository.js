@@ -263,7 +263,7 @@ const kv = {
       adacNummer: clean(fahrzeug.adacNummer) || null,
       adacBis: fahrzeug.adacBis || null,
     };
-    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id);
+    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); if (alt && JSON.stringify({ ...alt, ...felder }) === JSON.stringify(alt)) return alt;   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein
     const neu = alt
       ? { ...alt, ...felder }
       : { id: fahrzeug.id || uid(), ...felder, mitarbeiterId: null,
