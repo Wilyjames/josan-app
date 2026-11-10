@@ -78,7 +78,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
 import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
-import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js";
+import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss } from "../spaeteKorrektur.js";
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -317,7 +317,7 @@ export default function Zeiterfassung({
 
   const zeileVon = (id) => flach.find((z) => z.id === id) || null;
 
-  const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); };
+  const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); }; const spaeterGrund = (z) => grundNachAbschluss({ monatZu: monatZuIn(abschlussQ.data, z && z.tag), rolle: drole, frage, tt, text: [z && z.person && z.person.name, z && z.baustelle, z && z.tag ? berlinDatum(z.tag) : ""].filter(Boolean).join(" · ") });   // audit 11.11 : sur un mois CLOS, le motif que la porte exige se demande ici (spaeteKorrektur.js)
 
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
   // L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
@@ -358,21 +358,21 @@ export default function Zeiterfassung({
       await zeitbefundRepository.melden({ sid: z.sid, tag: z.tag, person: z.person,
         ort: z.ort, status, melderTeam: eigenesTeam, schichtTeam: z.baustelle,
         heute: heuteIso, melder: akteur, rolle: drole });
-    } else {
+    } else { const spaet = status === "abwesend" ? { ok: true, grund: "" } : await spaeterGrund(z); if (!spaet.ok) return;   // mois clos : le motif d'une absence EST son motif ; tout autre choix le demande
       await zeitbefundRepository.qualifizieren({ sid: z.sid, tag: z.tag, person: z.person,
-        ort: z.ort, status, grund, akteur, rolle: drole, kanal: regel.kanal });
+        ort: z.ort, status, grund: spaet.grund || grund, akteur, rolle: drole, kanal: regel.kanal });
       merkeRuecknahme({ art: "qualifizierung", zeilen: [z],
         label: tt("Präsenz") + " · " + z.person.name });
     }
     sage(tt("Gespeichert."));
   });
 
-  const istSetzen = (z, von, bis) => mitLauf(async () => {
+  const istSetzen = (z, von, bis) => mitLauf(async () => { const spaet = sicht === "sakra" ? { ok: true, grund: "" } : await spaeterGrund(z); if (!spaet.ok) return;
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
       abgleich: abgleichBeimSpeichern(z.ist, von, bis, z.plan),   // ZF-04 : le plan dit s'il y a quelque chose à trancher
       planNetto: z.plan ? z.plan.netto : null,
-      akteur, rolle: drole, kanal: regel.kanal });
+      akteur, rolle: drole, kanal: regel.kanal, grund: spaet.grund });
     sage(tt("Gespeichert."));
   });
 
@@ -382,20 +382,20 @@ export default function Zeiterfassung({
   // Leistungsnachweis. Sans heure réelle saisie, rien à libérer : le bouton
   // est fermé, et il dit pourquoi.
   const istFreigeben = (z) => mitLauf(async () => {
-    if (!z.ist || !z.ist.von || !z.ist.bis) return;
+    if (!z.ist || !z.ist.von || !z.ist.bis) return; const spaet = await spaeterGrund(z); if (!spaet.ok) return;
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von: z.ist.von, bis: z.ist.bis, pause: z.ist.pause ?? null,
       abgleich: IST_MARKE_OK,
       planNetto: z.plan ? z.plan.netto : null,
-      akteur, rolle: drole, kanal: regel.kanal });
+      akteur, rolle: drole, kanal: regel.kanal, grund: spaet.grund });
     sage(tt("Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit."));
   });
 
-  const durchfuehrungSetzen = (z, status, grundId) => mitLauf(async () => {
+  const durchfuehrungSetzen = (z, status, grundId) => mitLauf(async () => { const spaet = await spaeterGrund(z); if (!spaet.ok) return;
     await zeitbefundRepository.durchfuehrungSetzen({ sid: z.sid, tag: z.tag,
       person: z.person, ort: z.ort, schichtDatum: z.tag, status, grundId,
       akteur, rolle: drole, baustelle: z.baustelle, maId: z.person.maId,
-      kanal: regel.kanal });
+      kanal: regel.kanal, ...(spaet.grund ? { notiz: spaet.grund } : {}) });
     sage(tt("Gespeichert."));
   });
 
@@ -558,7 +558,7 @@ export default function Zeiterfassung({
     }
     if (!await bestaetige(tt("Alle anwesend"),
       tt("Für diesen Kasten wird jede noch offene Zeile auf „anwesend“ gesetzt."),
-      auftraege, uebersprungen, tt("Alle anwesend"))) return;
+      auftraege, uebersprungen, tt("Alle anwesend"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
     // 16.10.2026 · BUGS-947 S206-2 — CE QUI A ETE POSE RESTE REPRENABLE, MEME
     // SI LA BOUCLE CASSE EN CHEMIN. Un refus sur la troisieme ligne (mois
     // clos, reseau) sautait `merkeRuecknahme` : les deux premieres etaient
@@ -568,7 +568,7 @@ export default function Zeiterfassung({
     const gelegt = [];
     try {
       for (const a of auftraege) {
-        await zeitbefundRepository.qualifizieren(a);
+        await zeitbefundRepository.qualifizieren(spaet.grund ? { ...a, grund: spaet.grund } : a);
         gelegt.push(a);
       }
     } finally {
@@ -593,9 +593,9 @@ export default function Zeiterfassung({
     // jamais par défaut.
     if (!await bestaetige(tt("Planzeiten als Ist übernehmen"),
       tt("Planzeiten als Ist übernehmen ist eine Entscheidung — die Quelle heißt „nach Plan“."),
-      eintraege, uebersprungen, tt("Übernehmen"))) return;
+      eintraege, uebersprungen, tt("Übernehmen"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
     const r = await zeitbefundRepository.kastenNachPlan({ bestaetigt: true,
-      eintraege, akteur, rolle: drole });
+      eintraege, akteur, rolle: drole, grund: spaet.grund });
     // Lot H4 (U-ZE-05) : ce que le geste n'a PAS touché voyage avec la pile, pour se dire au retrait.
     if (r && r.anzahl) merkeRuecknahme({ art: "nach_plan", eintraege,
       unberuehrt: ruecknahmeUebersprungen(uebersprungen, r.uebersprungen),
@@ -615,8 +615,8 @@ export default function Zeiterfassung({
     }
     if (!await bestaetige(tt("Kasten als durchgeführt befunden"),
       tt("Jede noch offene Zeile dieses Kastens wird als durchgeführt befundet."),
-      auftraege, uebersprungen, tt("Befunden"))) return;
-    for (const a of auftraege) await zeitbefundRepository.durchfuehrungSetzen(a);
+      auftraege, uebersprungen, tt("Befunden"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
+    for (const a of auftraege) await zeitbefundRepository.durchfuehrungSetzen(spaet.grund ? { ...a, notiz: spaet.grund } : a);
     sage(`${tt("Befundet")}: ${auftraege.length}`);
   });
 

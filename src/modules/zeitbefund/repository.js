@@ -1112,7 +1112,7 @@ const _roh = {
   //  ne recouvre pas une mesure ([[le-garde-fou-qui-cache-le-manque]]). Ce qui
   //  est sauté est NOMMÉ dans le retour, jamais perdu en silence.
   // ============================================================
-  async kastenNachPlan({ bestaetigt = false, eintraege = [], akteur, rolle } = {}) {
+  async kastenNachPlan({ bestaetigt = false, eintraege = [], akteur, rolle, grund = "" } = {}) {   // audit 11.11 : `grund` — le motif d'un mois clos, comme istSetzen
     const liste = Array.isArray(eintraege) ? eintraege : [];
     if (!liste.length) return { anzahl: 0, uebersprungen: [], gesetzt: [] };
     // La borne s'évalue sur la PREMIÈRE ligne : elle porte les heures du plan,
@@ -1134,7 +1134,7 @@ const _roh = {
         uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
         continue;
       }
-      const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: "" });
+      const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: clean(grund) });
       if (kontext && !kontext.erlaubt) {
         uebersprungen.push({ name: clean(z.person && z.person.name),
           grund: kontext.fehler.join(" · ") });
@@ -1171,7 +1171,7 @@ const _roh = {
     if (gesetzt.length) {
       await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_nach_plan",
         akteur: clean(akteur) || null, rolle: rolle || null,
-        vorher: "—", nachher: String(gesetzt.length), grund: null,
+        vorher: "—", nachher: String(gesetzt.length), grund: clean(grund) || null,
         ref: { anzahl: gesetzt.length },
         details: { kanal: "nach_plan", uebersprungen: uebersprungen.length,
           namen: gesetzt.map((g) => g.name) } });
