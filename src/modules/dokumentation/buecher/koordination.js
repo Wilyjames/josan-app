@@ -7,7 +7,7 @@
 //  gelesen), Mitteilungen en nombres. Les contenus des chats n'entrent pas
 //  (décision ②).
 // ============================================================
-import { istUeberfaellig } from "../../koordination/logic.js";
+import { istUeberfaellig, massgeblicheFrist } from "../../koordination/logic.js";   // rev-dokumentation 11 : « Fällig » montre la Frist qui décide « Überfällig »
 import {
   neuesBuch, objekt, tabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean,
@@ -51,7 +51,7 @@ export function fuehrungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
   const anlagen = [];
 
   if (todos.length) {
-    const zeilen = todos.map((t) => ({ ...t, _datum: dat(t, "ts", "createdAt"), _faellig: dat(t, "faellig", "deadline"), _ueber: istUeberfaellig(t, now) ? "ja" : "nein", _an: t.anName || personName(t), _von: t.vonName || "" }));
+    const zeilen = todos.map((t) => ({ ...t, _datum: dat(t, "ts", "createdAt"), _faellig: tagVon(massgeblicheFrist(t)) || dat(t, "faellig", "deadline"), _ueber: istUeberfaellig(t, now) ? "ja" : "nein", _an: t.anName || personName(t), _von: t.vonName || "" }));
     const jePerson = new Map();
     for (const t of zeilen) { const k = t._an || "—"; if (!jePerson.has(k)) jePerson.set(k, { n: 0, erledigt: 0, ueber: 0 }); const x = jePerson.get(k); x.n += 1; if (/erledigt|geprueft/i.test(String(t.status))) x.erledigt += 1; if (t._ueber === "ja") x.ueber += 1; }
     objekte.push(objekt({ art: "aufgaben", id: "aufgaben", titel: "Aufgaben", bloecke: [
