@@ -437,3 +437,4 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - Dettes : droit antraege.vorschuss_betrag_sehen (migration future) ; Lohn m3 démo seule ; s1-waechter minuit Berlin/UTC ; LIENS-LAUF-4.json 53,5 Mo.
 
 - 10.11 16:24Z : TRAIN 26 déployé par A — coord/train-ecrans-5 @1079eab6e9, index HUaYM20Q (3 URL). Base du train 27 = cette tête.
+- 10.11 16:32Z : KOMM-12 hotfix (10) (Nachrichteninfo au téléphone, CSS seul) poussé sur claude/komm-12-b @e069a97677 — À FUSIONNER AU TRAIN 27. Le nouveau coordinateur inscrit ici son identifiant de session pour que KOMM-12 lui envoie ses RENDUS.
