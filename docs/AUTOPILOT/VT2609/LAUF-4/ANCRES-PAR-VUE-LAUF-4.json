@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-10T07:27:15.318Z",
+ "erzeugtAm": "2026-11-10T10:17:40.961Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3576,
+  "ancresDansLeCode": 3577,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -2066,7 +2066,7 @@
    {
     "anker": "josan-knopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 388
+    "zeile": 389
    },
    {
     "anker": "josan-knopf-zahl",
@@ -5508,7 +5508,7 @@
    {
     "anker": "josan-knopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 388
+    "zeile": 389
    },
    {
     "anker": "josan-knopf-zahl",
@@ -34072,7 +34072,7 @@
    {
     "anker": "josan-knopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 388
+    "zeile": 389
    },
    {
     "anker": "lade.wache",
@@ -34227,7 +34227,7 @@
    {
     "anker": "team.als-aufgabe",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "team.anf.",
@@ -34407,7 +34407,7 @@
    {
     "anker": "team.anheften",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "team.antr.",
@@ -34427,7 +34427,7 @@
    {
     "anker": "team.antworten",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "team.archiviert",
@@ -34462,17 +34462,17 @@
    {
     "anker": "team.baustelle.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1138
+    "zeile": 1151
    },
    {
     "anker": "team.baustelle.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1139
+    "zeile": 1152
    },
    {
     "anker": "team.bearbeiten",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "team.bearbeiten.abbrechen",
@@ -34492,7 +34492,7 @@
    {
     "anker": "team.bearbeitet",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 279
+    "zeile": 280
    },
    {
     "anker": "team.bell.",
@@ -34517,7 +34517,7 @@
    {
     "anker": "team.chats.seite.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1095
+    "zeile": 1108
    },
    {
     "anker": "team.dispogruppe.beschreibung",
@@ -34552,7 +34552,7 @@
    {
     "anker": "team.erinnerung.erledigt",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 283
+    "zeile": 284
    },
    {
     "anker": "team.frage.antwort.",
@@ -34612,7 +34612,7 @@
    {
     "anker": "team.info",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "team.kopf.info",
@@ -34632,32 +34632,32 @@
    {
     "anker": "team.kopf.umschalten.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 345
+    "zeile": 346
    },
    {
     "anker": "team.kopf.zahl",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 346
+    "zeile": 347
    },
    {
     "anker": "team.kopieren",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "team.links.menue",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1076
+    "zeile": 1089
    },
    {
     "anker": "team.loeschen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "team.ma.akte",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1140
+    "zeile": 1153
    },
    {
     "anker": "team.ma.aktionen",
@@ -34735,6 +34735,11 @@
     "zeile": 178
    },
    {
+    "anker": "team.me.foto",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 287
+   },
+   {
     "anker": "team.me.info.",
     "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
     "zeile": 299
@@ -34807,27 +34812,27 @@
    {
     "anker": "team.neu",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1075
+    "zeile": 1088
    },
    {
     "anker": "team.neu.gruppe",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1066
+    "zeile": 1079
    },
    {
     "anker": "team.neu.ma.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 335
+    "zeile": 336
    },
    {
     "anker": "team.neu.mitarbeiter",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 331
+    "zeile": 332
    },
    {
     "anker": "team.neu.mitarbeiter.suche",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 333
+    "zeile": 334
    },
    {
     "anker": "team.neue-gruppe",
@@ -34852,12 +34857,12 @@
    {
     "anker": "team.online",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1087
+    "zeile": 1100
    },
    {
     "anker": "team.online.person",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1090
+    "zeile": 1103
    },
    {
     "anker": "team.pin",
@@ -34892,27 +34897,27 @@
    {
     "anker": "team.postfach.aktionen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1136
+    "zeile": 1149
    },
    {
     "anker": "team.postfach.anrufen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1134
+    "zeile": 1147
    },
    {
     "anker": "team.postfach.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1132
+    "zeile": 1145
    },
    {
     "anker": "team.postfach.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1132
+    "zeile": 1145
    },
    {
     "anker": "team.postfach.schreiben",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1135
+    "zeile": 1148
    },
    {
     "anker": "team.push",
@@ -34947,17 +34952,17 @@
    {
     "anker": "team.rail.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1111
+    "zeile": 1124
    },
    {
     "anker": "team.rail.me",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1127
+    "zeile": 1140
    },
    {
     "anker": "team.rail.set",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1126
+    "zeile": 1139
    },
    {
     "anker": "team.rechts.gruppe.bearbeiten",
@@ -34987,12 +34992,12 @@
    {
     "anker": "team.sender.av",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 263
+    "zeile": 264
    },
    {
     "anker": "team.sender.profil",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 267
+    "zeile": 268
    },
    {
     "anker": "team.set.faden-wand",
@@ -35022,7 +35027,7 @@
    {
     "anker": "team.termin.zusagen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 289
+    "zeile": 290
    },
    {
     "anker": "team.typen.umschalten",
@@ -35032,12 +35037,12 @@
    {
     "anker": "team.umfrage",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 284
+    "zeile": 285
    },
    {
     "anker": "team.umfrage.ende",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 288
+    "zeile": 289
    },
    {
     "anker": "team.umfrage.frage",
@@ -35052,7 +35057,7 @@
    {
     "anker": "team.umfrage.option.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 287
+    "zeile": 288
    },
    {
     "anker": "team.umfrage.senden",
@@ -35067,7 +35072,7 @@
    {
     "anker": "team.verweis.oeffnen",
     "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
-    "zeile": 59
+    "zeile": 66
    },
    {
     "anker": "team.vollbild",
@@ -35087,12 +35092,12 @@
    {
     "anker": "team.weitergeleitet",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 275
+    "zeile": 276
    },
    {
     "anker": "team.weiterleiten",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 295
+    "zeile": 296
    },
    {
     "anker": "team.weiterleiten.fenster",
@@ -35112,22 +35117,22 @@
    {
     "anker": "team.zeile.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1037
+    "zeile": 1050
    },
    {
     "anker": "team.zeile.menue.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1043
+    "zeile": 1056
    },
    {
     "anker": "team.zeile.stumm",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1042
+    "zeile": 1055
    },
    {
     "anker": "team.zitat",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 270
+    "zeile": 271
    },
    {
     "anker": "team.zitat.band",
@@ -35137,12 +35142,12 @@
    {
     "anker": "team.zuruecknehmen",
     "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
-    "zeile": 49
+    "zeile": 56
    },
    {
     "anker": "team.zuruecknehmen.grund",
     "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
-    "zeile": 51
+    "zeile": 58
    },
    {
     "anker": "teamleiter-schwarzes-brett",
