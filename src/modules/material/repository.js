@@ -3153,8 +3153,28 @@ function preisEinfrieren(S, alt, neuPreis) {
 // ============================================================
 import {
   mieteNormieren, mieteFehler, rueckgabeFehlerMiete, mietKosten, mieteHeute, mieteTag, istArchiviert,
-  MIETE_FEHLER, MIETE_ARCHIV_ARTEN, MIETE_STATUS_WORT,
+  MIETE_FEHLER, MIETE_ARCHIV_ARTEN, MIETE_STATUS_WORT, kostenImMonat, mieteMonateVon,
 } from "./miete.js";
+
+// 10.11.2026 · relecture C1 — LE MOIS CLOS NE SE CONTOURNE PLUS. La porte ne
+// demandait le verrou que pour une location DÉJÀ rendue : 45 €/jour depuis le
+// 15.09, encore ouverte, septembre clos → passer le prix à 60 réécrivait
+// septembre sans refus ; de même un Beginn antidaté, un Storno, une archive
+// ou son retour. La règle : tout mois dont la part de coût change (ou dont le
+// coût change de Baustelle / de Vermieter) doit être ouvert ; sortir une
+// location de la Buchhaltung (ou l'y remettre) touche CHAQUE mois qu'elle
+// couvre. Une modification qui ne change le coût d'aucun mois clos — la
+// Notiz, la date de retour prévue — passe.
+async function mieteMonateOffen(alt, neu, heute, was) {
+  const monate = new Set([...(alt ? mieteMonateVon(alt, heute) : []), ...(neu ? mieteMonateVon(neu, heute) : [])]);
+  const ort = (m) => `${clean(m && m.baustelle)}\u0000${clean(m && m.vermieter && m.vermieter.name)}`;
+  const umgebucht = !!(alt && neu && ort(alt) !== ort(neu));
+  for (const mo of [...monate].sort()) {
+    const vorher = alt ? kostenImMonat(alt, mo, heute) : 0;
+    const nachher = neu ? kostenImMonat(neu, mo, heute) : 0;
+    if (!alt || !neu || vorher !== nachher || (umgebucht && vorher !== 0)) await monatSperrePruefen(mo, was);
+  }
+}
 
 const mieteListe = (S) => (Array.isArray(S && S.miete) ? S.miete : []);
 const mieteWer = (wer) => clean(wer) || akteurPerson(verlaufAkteur()) || null;
@@ -3190,8 +3210,6 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const alt = n.id ? liste.find((x) => x && x.id === n.id) : null;
     if (n.id && !alt) throw new Error(MIETE_FEHLER.unbekannt);
     if (alt && istArchiviert(alt)) throw new Error(MIETE_FEHLER.archiviert);
-    // Un retour déjà confirmé a figé son coût : le changer touche le mois du retour.
-    if (alt && mieteTag(alt.rueckgabeIst)) await monatSperrePruefen(alt.rueckgabeIst, "Mietkosten ändern");
     const status = n.status || (alt ? alt.status : (mieteTag(n.beginn) <= heute ? "im_einsatz" : "unterwegs"));
     const neu = alt
       ? { ...alt, ...n, id: alt.id, status: mieteTag(alt.rueckgabeIst) ? "zurueckgegeben" : status, geaendertAm: ts,
@@ -3199,6 +3217,8 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
       : { ...n, id: uid(), status, rueckgabeIst: null, rueckgabeVon: null, rueckgabeNotiz: null, endkosten: null, archiv: null,
         angelegtVon: mieteWer(wer), createdAt: ts, geaendertAm: ts, clientRequestId: ruf, verlauf: [mieteSchritt("angelegt", wer)] };
     if (alt && mieteTag(alt.rueckgabeIst)) neu.endkosten = mietKosten(neu, heute).gesamt;
+    // C1 : chaque mois dont le coût change doit être ouvert (rendue ou non).
+    await mieteMonateOffen(alt, neu, heute, alt ? "Mietkosten ändern" : "Mietmaterial erfassen");
     const kosten = mietKosten(neu, heute);
     await mieteSchreiben(S, alt ? liste.map((x) => (x && x.id === alt.id ? neu : x)) : [...liste, neu],
       { aktion: alt ? "miete_geaendert" : "miete_angelegt", zielId: neu.id, wer: mieteWer(wer), ts,
@@ -3265,6 +3285,8 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = mieteFinden(S, id);
     if (istArchiviert(alt)) return alt;   // le double clic rend l'existant
+    // C1 : l'archive sort la location de la Buchhaltung de chaque mois qu'elle couvre.
+    await mieteMonateOffen(alt, null, mieteHeute(), art === "storniert" ? "Mietvorgang stornieren" : "Mietvorgang archivieren");
     const ts = new Date().toISOString();
     const neu = { ...alt, archiv: { art, grund: clean(grund), von: mieteWer(wer), am: ts }, geaendertAm: ts,
       verlauf: [...(alt.verlauf || []), mieteSchritt(art, wer, { grund: clean(grund) })] };
@@ -3281,6 +3303,8 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = mieteFinden(S, id);
     if (!istArchiviert(alt)) return alt;  // le double clic rend l'existant
+    // C1 : la rouvrir la remet dans la Buchhaltung de chaque mois qu'elle couvre.
+    await mieteMonateOffen(alt, null, mieteHeute(), "Mietvorgang wiederherstellen");
     const ts = new Date().toISOString();
     const neu = { ...alt, archiv: null, geaendertAm: ts,
       verlauf: [...(alt.verlauf || []), mieteSchritt("wiederhergestellt", wer, { grund: clean(grund) || null, war: alt.archiv })] };
