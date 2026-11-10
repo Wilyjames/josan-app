@@ -713,10 +713,10 @@ export function zeitLabel(ts, jetzt = Date.now()) {
   if (Number.isNaN(t)) return "";
   const diff = Math.max(0, jetzt - t);
   if (diff < 60000) return "gerade eben";
-  if (diff < 3600000) return "vor " + Math.round(diff / 60000) + " Min.";
+  if (diff < 3600000) return "vor " + Math.floor(diff / 60000) + " Min.";   // 11.11 (Audit D2) : volle Minuten — nie « vor 60 Min. »
   const tag = (x) => x.getFullYear() * 10000 + x.getMonth() * 100 + x.getDate();
   if (tag(d) === tag(new Date(jetzt))) return "heute " + uhrzeit(t);
-  if (tag(d) === tag(new Date(jetzt - 86400000))) return "gestern " + uhrzeit(t);
+  const h = new Date(jetzt); if (tag(d) === tag(new Date(h.getFullYear(), h.getMonth(), h.getDate() - 1))) return "gestern " + uhrzeit(t);   // 11.11 (Audit D1) : der KALENDERTAG davor — « jetzt − 24 h » fiel nach dem 23-Stunden-Sonntag auf den Samstag
   return zwei(d.getDate()) + "." + zwei(d.getMonth() + 1) + ". " + uhrzeit(t);
 }
 
