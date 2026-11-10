@@ -51,6 +51,7 @@ const Profil = (p) => { H.i = 0; return ProfilFn(p); };
 const ruhe = async () => { for (let i = 0; i < 6; i++) await Promise.resolve(); };
 const { isoDay } = await import("../../../lib/dates.js");
 const { formatTel } = await import("../../../lib/format.js");
+const { renderToStaticMarkup } = await vi.importActual("react-dom/server");
 
 const ME = { id: "m-1", name: "Anna Muster", start: "Weg 1", tel: "+491", geburtstag: "1990-01-01" };
 const props = (extra) => ({ me: ME, name: ME.name, data: { stammdaten: { mitarbeiter: [ME], social: { facebook: "fb.com/x" } } }, lohn: [], qualis: [],
@@ -153,5 +154,20 @@ describe("AUDIT 1111 · Profil du Mitarbeiter", () => {
     const q = props({ me: { ...ME, notfallName: nfT.props.defaultValue, notfallTel: "491701234567" } });
     knopf(Profil(q), /^Speichern$/).find((k) => /full/.test(k.props.className) && !k.props["data-anker"]).props.onClick();
     expect(q.setStammdaten).not.toHaveBeenCalled();
+  });
+});
+
+describe("AUDIT 1111 · Lesebestätigungen du Team-Chat", () => {
+  it("A8 une ligne sans date (ou date illisible) : ni « Invalid Date » ni « 01.01.1970 », le groupe reste", async () => {
+    const { default: TN } = await vi.importActual("../ProfilTeamNachweise.jsx");
+    const React = await vi.importActual("react");
+    const zeile = (bestaetigt) => renderToStaticMarkup(React.createElement(TN, { anfang: [{ nachricht_id: "n0", gruppe: "Halle 3", text: "Schranke", bestaetigt }] }));
+    for (const b of [null, undefined, "", "kaputt"]) {
+      const h = zeile(b);
+      expect(h, String(b)).not.toMatch(/Invalid Date|1970|bestätigt am/);
+      expect(h).toContain("Halle 3");
+      expect(h).toContain("✓ bestätigt");
+    }
+    expect(zeile("2026-11-06T15:00:00Z")).toContain("Halle 3 · bestätigt am 06.11.2026, 16:00");
   });
 });
