@@ -17,7 +17,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, monatVon, schwelle,
- tagen } from "./_gemeinsam.js";
+ tagen, dez } from "./_gemeinsam.js";
 
 export const FP_DOMAENEN = ["fuhrpark"];
 
@@ -120,7 +120,7 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     bloecke.push(postenTabelle("Zusammenfassung " + bez, [
       ["Typ · Status", `${fz.typ || "—"} · ${fz.status || "—"}`],
       ["Zugeordnet am Ende", (() => { const z = zuordnungen.filter((x) => x.fahrzeugId === fz.id && tagVon(x.von) <= spanne.bis && (!x.bis || tagVon(x.bis) >= spanne.bis)); return z.length ? z.map((x) => personName(x) || x.mitarbeiterId).join(", ") : "niemand"; })()],
-      ["Kilometer im Zeitraum (aus Protokollen)", km != null ? `${km} km` : pr.length ? "nur ein Protokoll" : "keine Protokolle"],
+      ["Kilometer im Zeitraum (aus Protokollen)", km != null ? `${dez(km)} km` : pr.length ? "nur ein Protokoll" : "keine Protokolle"],
       ["Protokolle", pr.length], ["Ereignisse", er.length], ["Kosten Ereignisse", euro(erK)], ["Kfz-Kosten", euro(kfz)], ["Kraftstoff freigegeben", euro(tankBetrag)],
       ["Kosten je km", km ? euro((kfz + erK + tankBetrag) / km) : "—"],
       ["Termine", termine.join(" · ") || "—"],
@@ -170,7 +170,7 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   buch.leer = !objekte.length;
   buch.kennzahlen = [
     { label: "Fahrzeuge", wert: aktiv },
-    { label: "Kilometer (aus Protokollen)", wert: `${kmGesamt} km` },
+    { label: "Kilometer (aus Protokollen)", wert: `${dez(kmGesamt)} km` },
     { label: "Kfz-Kosten", wert: euro(kfzSumme) },
     { label: "Kosten Ereignisse", wert: euro(ereignisSumme) },
     { label: "Kraftstoff freigegeben", wert: euro(kraftstoffSumme) },

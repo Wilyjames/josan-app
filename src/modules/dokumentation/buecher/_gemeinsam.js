@@ -214,4 +214,4 @@ export const tagen = (n) => `${n} ${Number(n) === 1 ? "Tag" : "Tagen"}`;
 
 /** Un nombre tel qu'une pièce allemande l'écrit : « 45,5 », jamais « 45.5 »
  *  (mod-dokumentation 13, 11.11.2026 — même règle que le format « zahl » des tables). */
-export const dez = (n) => String(n == null ? "" : n).replace(".", ",");
+export const dez = (n) => String(n == null ? "" : typeof n === "number" && Number.isFinite(n) ? Math.round(n * 100) / 100 : n).replace(".", ",");   // rev-dokumentation 6 : un nombre se lit au centième (400,4 — jamais 400,4000000000233)

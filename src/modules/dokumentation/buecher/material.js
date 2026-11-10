@@ -92,39 +92,39 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
         ["Menge zurück", "mengeZurueck", "zahl"], ["Verluste / Schäden", "verluste", "zahl"], ["Draußen am Monatsende", "draussen", "zahl"]], objekte: monate }));
     } else {
       if (bew.length) bloecke.push(tabelle(buch, { titel: "Bewegungen", spalten: bewSpalten,
-        objekte: bew.map((b) => ({ ...b, _art: artLabel(b.typ), _menge: `${b.menge} ${b.einheit || einheit}`, _wer: b.empfaenger || b.wer || "", _foto: jaNein(b.fotoId) })) }));
+        objekte: bew.map((b) => ({ ...b, _art: artLabel(b.typ), _menge: `${dez(b.menge)} ${b.einheit || einheit}`, _wer: b.empfaenger || b.wer || "", _foto: jaNein(b.fotoId) })) }));
       if (rg.length) bloecke.push(tabelle(buch, { titel: "Rückgaben in Prüfung und entschieden", spalten: rgSpalten,
-        objekte: rg.map((r) => ({ ...r, _menge: `${r.menge} ${einheit}`, _name: personName(r) })) }));
+        objekte: rg.map((r) => ({ ...r, _menge: `${dez(r.menge)} ${einheit}`, _name: personName(r) })) }));
     }
-    const jeBs = Object.entries(ende.jeBaustelle || {}).map(([bs, m]) => `${bs}: ${m} ${einheit}`).join(" · ");
+    const jeBs = Object.entries(ende.jeBaustelle || {}).map(([bs, m]) => `${bs}: ${dez(m)} ${einheit}`).join(" · ");
     bloecke.push(postenTabelle("Bestand " + a.name, [
       ["Bestand laut Inventar", `${a.bestand != null ? a.bestand : "—"} ${einheit}`],
-      ["Im Lager am Anfang → am Ende", `${anfang.imLager} → ${ende.imLager} ${einheit}`],
-      ["Draußen am Anfang → am Ende", `${anfang.draussen} → ${ende.draussen} ${einheit}`],
+      ["Im Lager am Anfang → am Ende", `${dez(anfang.imLager)} → ${dez(ende.imLager)} ${einheit}`],
+      ["Draußen am Anfang → am Ende", `${dez(anfang.draussen)} → ${dez(ende.draussen)} ${einheit}`],
       ["Draußen am Ende, wo", jeBs || "—"],
       ["Ausgaben im Zeitraum", `${ausg.length} (${dez(rund2(summe(ausg, (b) => mengeZahl(b.menge))))} ${einheit})`],
       ["Rückgaben im Zeitraum", `${rueck.length} (${dez(rund2(summe(rueck, (b) => mengeZahl(b.menge))))} ${einheit})`],
       ["Verluste / Schäden", `${verl.length} (${dez(rund2(summe(verl, (b) => mengeZahl(b.menge))))} ${einheit})`],
       ["Rückgaben in Prüfung", rg.filter((r) => !["angenommen", "abgelehnt", "erledigt"].includes(clean(r.status))).length],
-      ["Mindestbestand", mindest != null ? `${mindest} ${einheit}${ende.imLager < mindest ? " — unterschritten" : ""}` : "—"],
+      ["Mindestbestand", mindest != null ? `${dez(mindest)} ${einheit}${ende.imLager < mindest ? " — unterschritten" : ""}` : "—"],
       ["Wert draußen am Ende", preis ? euro(preis * ende.draussen) : "—"],
     ]));
-    objekte.push(objekt({ art: "artikel", id: a.id, titel: a.name, untertitel: [a.kategorie ? `Kategorie ${a.kategorie}` : "", `Lager ${anfang.imLager} → ${ende.imLager}`, `draußen ${anfang.draussen} → ${ende.draussen}`].filter(Boolean).join(" · "), bloecke }));
+    objekte.push(objekt({ art: "artikel", id: a.id, titel: a.name, untertitel: [a.kategorie ? `Kategorie ${a.kategorie}` : "", `Lager ${dez(anfang.imLager)} → ${dez(ende.imLager)}`, `draußen ${dez(anfang.draussen)} → ${dez(ende.draussen)}`].filter(Boolean).join(" · "), bloecke }));
 
     // Règles
     for (const r of rg) {
       const st = clean(r.status);
-      if (st === "abgelehnt") auff.push(auffaelligkeit({ regel: "Rückgabe abgelehnt", objekt: `${a.name} · ${personName(r) || r.baustelle || "—"}`, tag: tagVon(r.ts), seit: tagVon(r.ts), text: `Rückgabe von ${r.menge} ${einheit} abgelehnt${r.notiz ? ": " + clean(r.notiz) : ""}.` }));
+      if (st === "abgelehnt") auff.push(auffaelligkeit({ regel: "Rückgabe abgelehnt", objekt: `${a.name} · ${personName(r) || r.baustelle || "—"}`, tag: tagVon(r.ts), seit: tagVon(r.ts), text: `Rückgabe von ${dez(r.menge)} ${einheit} abgelehnt${r.notiz ? ": " + clean(r.notiz) : ""}.` }));
       else if (!["angenommen", "erledigt"].includes(st)) {
         const t = tageZwischen(tagVon(r.ts), stichtag);
         if (t != null && t > pruefTage) auff.push(auffaelligkeit({ regel: "Rückgabe in Prüfung", objekt: `${a.name} · ${personName(r) || r.baustelle || "—"}`, tag: tagVon(r.ts), seit: tagVon(r.ts), text: `Seit ${tagen(t)} in Prüfung (Schwelle ${pruefTage}).` }));
-        offen.push({ was: "Rückgabe in Prüfung", objekt: `${a.name} · ${r.menge} ${einheit}`, seit: tagVon(r.ts), wer: "Materialwirtschaft" });
+        offen.push({ was: "Rückgabe in Prüfung", objekt: `${a.name} · ${dez(r.menge)} ${einheit}`, seit: tagVon(r.ts), wer: "Materialwirtschaft" });
       }
     }
-    if (ende.imLager < 0) auff.push(auffaelligkeit({ regel: "Bestand negativ", objekt: a.name, tag: spanne.bis, seit: spanne.bis, text: `Im Lager ${ende.imLager} ${einheit}: mehr draußen als der Inventarbestand kennt.` }));
+    if (ende.imLager < 0) auff.push(auffaelligkeit({ regel: "Bestand negativ", objekt: a.name, tag: spanne.bis, seit: spanne.bis, text: `Im Lager ${dez(ende.imLager)} ${einheit}: mehr draußen als der Inventarbestand kennt.` }));
     if (mindest != null && ende.imLager < mindest) {
-      auff.push(auffaelligkeit({ regel: "Mindestbestand unterschritten", objekt: a.name, tag: spanne.bis, seit: spanne.bis, text: `Im Lager ${ende.imLager} ${einheit}, Mindestbestand ${mindest}.` }));
-      offen.push({ was: "Unter Mindestbestand", objekt: `${a.name} (${ende.imLager} von ${mindest} ${einheit})`, seit: spanne.bis, wer: "Materialwirtschaft" });
+      auff.push(auffaelligkeit({ regel: "Mindestbestand unterschritten", objekt: a.name, tag: spanne.bis, seit: spanne.bis, text: `Im Lager ${dez(ende.imLager)} ${einheit}, Mindestbestand ${dez(mindest)}.` }));
+      offen.push({ was: "Unter Mindestbestand", objekt: `${a.name} (${dez(ende.imLager)} von ${dez(mindest)} ${einheit})`, seit: spanne.bis, wer: "Materialwirtschaft" });
     }
     for (const b of ausg) if (b.fotoId) anlagen.push(anlage({ name: b.fotoName || `Übergabe ${a.name} ${tagLabel(tagVon(b.ts))}`, art: "Übergabe-Foto", datum: b.ts, wer: b.wer, dateiId: b.fotoId, objekt: a.name }));
   }
@@ -206,8 +206,8 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     objekte.push(objekt({ art: "mitarbeiter", id: "bei-mitarbeitern", titel: "Bei Mitarbeitern: was noch nicht zurück ist",
       bloecke: [tabelle(buch, { titel: "", spalten: [["Mitarbeiter", "person"], ["Artikel", "artikel"], ["Menge", "menge", "zahl"], ["Einheit", "einheit"], ["Seit", "seit", "datum"], ["Tage", "tage", "zahl"]], objekte: beiMa })] }));
     for (const x of beiMa) {
-      if (x.tage != null && x.tage > maTage) auff.push(auffaelligkeit({ regel: "Artikel lange beim Mitarbeiter", objekt: `${x.person} · ${x.artikel}`, tag: x.seit, seit: x.seit, text: `${x.menge} ${x.einheit} seit ${tagen(x.tage)} nicht zurück (Schwelle ${maTage}).` }));
-      offen.push({ was: "Noch beim Mitarbeiter", objekt: `${x.artikel} · ${x.menge} ${x.einheit}`, seit: x.seit, wer: x.person });
+      if (x.tage != null && x.tage > maTage) auff.push(auffaelligkeit({ regel: "Artikel lange beim Mitarbeiter", objekt: `${x.person} · ${x.artikel}`, tag: x.seit, seit: x.seit, text: `${dez(x.menge)} ${x.einheit} seit ${tagen(x.tage)} nicht zurück (Schwelle ${maTage}).` }));
+      offen.push({ was: "Noch beim Mitarbeiter", objekt: `${x.artikel} · ${dez(x.menge)} ${x.einheit}`, seit: x.seit, wer: x.person });
     }
   }
 
