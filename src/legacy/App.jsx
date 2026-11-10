@@ -15610,7 +15610,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
-  return(<div data-anker="matverfolgung" className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} week={week} engpass={engpass} total={total} wocheText={week?weekLabel(week):""}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
+  return(<div data-anker="matverfolgung" className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} week={week} weeks={data.weeks} engpass={engpass} total={total} wocheText={week?weekLabel(week):""}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
     <div className="plan-toolbar no-print">
       <div className="seg2 mat-reiter">
         <button className={seg==="woche"?"on":""} data-gruppe="planung" data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>

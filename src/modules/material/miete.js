@@ -29,7 +29,7 @@ import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { istProfil } from "../../lib/roles.js";
 import { csvFeld } from "../../lib/export/datev.js";
-import { mengeZahl } from "./logic.js";
+import { mengeZahl, baustelleEnden } from "./logic.js";
 
 /** Les quatre états d'une location (stockés), dans l'ordre de sa vie. */
 export const MIETE_STATUS = Object.freeze(["unterwegs", "im_einsatz", "rueckgabe_faellig", "zurueckgegeben"]);
@@ -206,6 +206,14 @@ export function mieteHinweise(m, heute, baustelleEndeTag = "") {
   if (d != null && d >= 0 && d <= MIETE_WARN_TAGE)
     out.push({ art: "bald", tage: d, text: d === 0 ? "Rückgabe heute fällig" : `Rückgabe in ${d} ${d === 1 ? "Tag" : "Tagen"} fällig` });
   return out;
+}
+/** relecture C7 — « quel est le dernier jour planifié de cette Baustelle ? »,
+ *  UNE fabrique pour l'onglet ET pour l'en-tête du module : l'en-tête appelait
+ *  `mieteKennzahlen` sans elle et comptait 0 quand l'onglet montrait une
+ *  alerte « Baustelle beendet ». Rend (baustelle) => « JJJJ-MM-TT » ou "". */
+export function mieteEndeVon(weeks) {
+  const ende = baustelleEnden(weeks);
+  return (baustelle) => { const d = ende(baustelle); return d ? berlinTag(d) : ""; };
 }
 /** Le signal le plus grave, ou null. */
 export function rueckgabeWarnung(m, heute, baustelleEndeTag = "") {
