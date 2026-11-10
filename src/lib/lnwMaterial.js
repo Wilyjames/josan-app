@@ -398,7 +398,7 @@ export function zahlVon(v) {
   //   · sinon, un groupage strict (1.000, 1.234, 1.000.000) → milliers ;
   //   · tout autre point (8.5, 0.1) reste une decimale.
   if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
-  else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  else if (/^-?[1-9]\d{0,2}(?:\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");   // audit 11.11 (mod-lib N1) : « 0.125 » reste un huitième (un groupe de milliers ne commence pas par 0 — règle de deZahl)
   const n = Number(s);
   return Number.isFinite(n) && n >= 0 ? n : null;
 }
@@ -769,9 +769,9 @@ export function gemeldetTabelle(gemeldet) {
     // donneur d ordre. Deux lignes du meme article sont deux quantites du
     // meme article : elles s additionnent, pour `menge` comme pour `meter`.
     const m = zahlVon(o.menge);
-    if (m != null) mengen.set(artikel, (mengen.get(artikel) || 0) + m);
+    if (m != null) mengen.set(artikel, Math.round(((mengen.get(artikel) || 0) + m) * 1000) / 1000);   // audit 11.11 (mod-lib N2) : au millième, la précision de `zahlSchreiben` — 1,1 + 2,2 = 3,3, pas 3,3000000000000003
     const mt = zahlVon(o.meter);
-    if (mt != null) meter.set(artikel, (meter.get(artikel) || 0) + mt);
+    if (mt != null) meter.set(artikel, Math.round(((meter.get(artikel) || 0) + mt) * 1000) / 1000);
   }
   return { mengen, meter };
 }
