@@ -58,7 +58,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
   const sichtbar = katalog.filter((e) =>
     (art === "alle" || e.art === art)
     && (!nurVorschau || hat(e.recht, rolle))
-    && (!suche.trim() || (e.label + " " + e.erklaerung + " " + e.recht).toLowerCase().includes(suche.trim().toLowerCase())));   // MOD-RECHTE-1111 : ohne die Leerzeichen am Rand (die Telefontastatur hängt eines an)
+    && (!suche.trim() || (e.label + " " + e.erklaerung + " " + e.recht + " " + tt(e.label) + " " + tt(e.erklaerung)).toLowerCase().includes(suche.trim().toLowerCase())));   // MOD-RECHTE-1111 : ohne die Leerzeichen am Rand (die Telefontastatur hängt eines an) ; REV-RECHTE-1111 : auch im übersetzten Wortlaut, den der Schirm zeigt
   const gruppen = new Map();
   for (const e of sichtbar) {
     const g = (ART_LABEL[e.art] || e.art) + " · " + e.gruppe;
