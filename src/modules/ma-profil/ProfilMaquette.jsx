@@ -54,7 +54,7 @@ import { PROFIL_STIL } from "./profilStil.js";
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x)); /** REV 1111 P006-F3/F4 : les cloches de l'homme, avec l'état LU de SA cloche (`list`) et le nom du type réclamé (jamais un type médical). */ function glockenMitStand(l, eigene, verw, meId) { const lu = Array.isArray(eigene) ? new Map(eigene.filter((n) => n && n.id).map((n) => [n.id, n])) : null; const typen = verw && Array.isArray(verw.dokumentTypen) ? verw.dokumentTypen : []; return (l || []).filter((n) => n && n.an === "ma:" + meId).map((n) => { const e = lu && lu.get(n.id), typId = n.typ === "dokument_angefordert" ? String(n.id || "").split(":").slice(2).join(":") : "", t = typId ? typen.find((x) => x && x.id === typId && !x.deletedAt) : null; return { ...n, gelesen_am: n.gelesen_am || (e && e.gelesen_am) || null, typName: t && t.name && t.kategorie !== "medizinisch" ? t.name : null }; }); }
 const VST = { frei: ["✓", "frei", "g"], plus: ["✚", "möchte gern zusätzlich arbeiten", "b"], nein: ["✕", "nicht verfügbar", "r"] };
-const BUERO = "(min-width:1024px)";
+const BUERO = "(min-width:1024px)"; const NICHT_GESPEICHERT = "Nicht gespeichert — deine Eingabe bleibt stehen. Bitte noch einmal speichern.";
 
 /** Bureau ou téléphone : la maquette rend deux arbres différents (1 colonne / 2 colonnes). */
 function useBuero() {
@@ -127,7 +127,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
   const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
-  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), nwSendetRef = useRef(false), pwSendetRef = useRef(false);
+  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), fgSendetRef = useRef(new Set()), nwSendetRef = useRef(false), pwSendetRef = useRef(false);
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
@@ -167,19 +167,19 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (nurLesen) return sperrHinweis();
     return setStammdaten({ ...data.stammdaten, mitarbeiter: data.stammdaten.mitarbeiter.map((m) => (m.id === me.id ? { ...m, ...extra } : m)) });
   };
-  const speichern = (extra, ok, zurueck) => {
+  const speichern = (extra, ok) => {
     if (nurLesen) return sperrHinweis();
     rueckmeldung(updMe(extra), "app:stammdaten").then((r) => {
-      if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); else zurueck();
-    }).catch(() => {});
+      if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); else toast(tt(NICHT_GESPEICHERT), "warn");   // REV 1111 D1 : refusé → la saisie RESTE dans le champ, le refus se dit
+    }).catch((e) => toast(tt((e && e.message) || NICHT_GESPEICHERT), "err"));
   };
-  const feld = (ref, v) => { try { if (ref.current) ref.current.value = v; } catch { /* démonté */ } };
-  const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || "")); };
-  const saveTel = () => { const v = normTel(refT.current ? refT.current.value : ""); if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓", () => feld(refT, formatTel(me.tel))); };
-  const saveGeb = () => { const v = gebV == null ? (me.geburtstag || "") : gebV; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!", () => setGebV(null)); };
+  // REV 1111 D1 : plus de remise du champ à la valeur stockée après un refus (la frappe était perdue) — voir speichern.
+  const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓"); };
+  const saveTel = () => { const v = normTel(refT.current ? refT.current.value : ""); if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓"); };
+  const saveGeb = () => { const v = gebV == null ? (me.geburtstag || "") : gebV; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!"); };
   const saveNotfall = () => {
     const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(refNfT.current ? refNfT.current.value : "");
-    if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, formatTel(me.notfallTel)); });
+    if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert");
   };
   // ---------- Verfügbarkeit (AV-01) ----------
   const cycVerf = (iso) => {
@@ -207,8 +207,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   // ---------- Lohnabrechnungen (ST-03) ----------
   const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id));
   const lohnNeu = glocken.some((n) => n.typ === "lohn_verfuegbar" && !n.gelesen_am);
-  const maAnsehen = async (fileId, nom) => { const f = await getFile(fileId); if (!f) return toast(tt("Datei nicht gefunden"), "err"); setMaVorschau({ ...f, name: f.name || nom }); };
-  const down = async (l) => { const f = await getFile(l.fileId); if (!f) return toast(tt("Datei nicht gefunden"), "err"); downloadDataUrl(f.name || `Lohn_${l.monat}.pdf`, f.data); };
+  const maAnsehen = async (fileId, nom) => { const f = await getFile(fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); setMaVorschau({ ...f, name: f.name || nom }); };
+  const down = async (l) => { const f = await getFile(l.fileId).catch(() => null); if (!f) return toast(tt("Datei nicht gefunden"), "err"); downloadDataUrl(f.name || `Lohn_${l.monat}.pdf`, f.data); };
   // ---------- Foto (NW-04) ----------
   const upFoto = async (e) => {
     const f = e.target.files?.[0]; if (!f) return;
@@ -253,7 +253,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   };
   const nsUmschalten = async () => {
     if (viewAs || !ns) return;
-    const r = await nichtStoerenSetzen(!ns.an);
+    const r = await Promise.resolve().then(() => nichtStoerenSetzen(!ns.an)).catch(() => ({ ok: false }));   // REV 1111 : une panne réseau se dit (plus de promesse rejetée sans écoute)
     if (r.ok) { setNs({ ...ns, an: r.an }); toast(tt(nichtStoerenToast(r.an))); } else toast(tt("Speichern fehlgeschlagen"), "warn");
   };
   // ---------- Fahrzeug (FZ-01 … FZ-04), comme MaFahrzeugPanel ----------
@@ -303,7 +303,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const ich = (x) => x && ((me.id && x.maId === me.id) || clean(x.name) === clean(nm));
   const fgMeine = (fgQ.data || [])
     .filter((f) => (f.status === "Bestätigt" || f.status === "Problem") && f.datum >= heute && (ich(f.fahrer) || (f.mitfahrer || []).some(ich)))
-    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4);
+    .sort((a, b) => String(a.datum).localeCompare(String(b.datum))).slice(0, 4); const fgLeseFehler = () => !!(fgQ.isError || leseFehlerFuer("state:fahrgemeinschaft"));   // REV 1111 D3
   const eigenerKey = (k) => !!k && (k === me.id || k === String(nm || "").trim().toLowerCase());
   const eigen = (m) => (Object.entries(m || {}).find(([k]) => eigenerKey(k)) || [])[1] || null;
   const fgMelden = async (f) => {
@@ -318,8 +318,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   };
   const fgKomme = async (f) => {
     if (nurLesen) return sperrHinweis();
-    try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast("✓ " + tt("Bestätigt — gute Fahrt!")); }
-    catch (e) { toast(tt(e.message), "err"); }
+    if (fgSendetRef.current.has(f.id)) return; fgSendetRef.current.add(f.id); try { await fahrgemeinschaftenRepository.empfangBestaetigen(f.id, { maId: me.id, name: nm }, nm); toast("✓ " + tt("Bestätigt — gute Fahrt!")); }   // REV 1111 : double tap = un envoi
+    catch (e) { toast(tt((e && e.message) || "Fehler"), "err"); } finally { fgSendetRef.current.delete(f.id); }
   };
   const fgZurueck = async (f) => {
     if (nurLesen) return sperrHinweis();
@@ -707,7 +707,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             </div>}
             {binFahrer && !nurLesen && <div className="mx-fg-a"><button className="mx-lnk" onClick={() => fgMelden(f)}>{tt("Problem melden")}</button></div>}
           </div>;
-        }) : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
+        }) : fgLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Fahrgemeinschaften konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")}</div> : <div className="mx-none">{tt("Aktuell bist du in keiner bestätigten Fahrgemeinschaft.")}</div>}
       </div>
     </section>);
   const fuss = (
