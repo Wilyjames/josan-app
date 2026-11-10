@@ -84,7 +84,7 @@ describe("S201-6 / S202-2 · ② la clef meurt avec le formulaire", () => {
   it("chaque ouverture et chaque annulation des deux formulaires passe par lui", () => {
     // Dokument : bouton « hinzufugen », crayon de la liste, la porte S38, Abbrechen.
     expect(VB).toContain('onClick={() => formSetzen({ typId: "", ausgestelltAm: "", ablaufAm: "", notiz: "" })}');
-    expect(VB).toContain("onClick={() => formSetzen({ ...d })}>✎</button>");
+    expect(VB).toContain("onClick={() => formSetzen({ ...d, pruefung: undefined })}>✎</button>");   // 11.11.2026 (046-3) : le crayon passe toujours par `formSetzen`, sans emporter le vieux contrôle
     expect(VB).toContain("onNachweisAnlegen={(p) => formSetzen({");
     // Schulung : bouton « ＋ Schulung », crayon de la liste, Abbrechen.
     // L'ouverture du formulaire NEUF garde sa forme en clair (le banc n469
