@@ -98,7 +98,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     const vorne = basis.filter((z) => z && z.id === "unterschreiben");
     const hinten = basis.filter((z) => z && z.id !== "unterschreiben");
     const L = [...vorne]; let done = basisErledigt;
-    const vorBeginn = (s) => { const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
+    const vorBeginn = (s) => { if (s.vortag) return false; const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
     const schicht = [], einweisungen = [];
     for (const ms of (mappe && Array.isArray(mappe.schichten) ? mappe.schichten : [])) {
       const e = ms && ms.einweisung && ms.einweisung.einweisung;
