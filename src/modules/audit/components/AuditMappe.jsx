@@ -450,7 +450,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                   <li key={k.aNummer} className="amp-bs" data-anker="auditmappe.baustelle" data-anummer={k.aNummer}>
                     <button type="button" className="amp-bs-kopf" aria-expanded={auf}
                       data-anker="auditmappe.baustelle.oeffnen" onClick={() => setOffen(auf ? "" : k.aNummer)}>
-                      <b className="amp-bs-t">{k.aNummer}{k.baustelle ? " · " + k.baustelle : ""}</b>
+                      <b className="amp-bs-t">{k.aNummer}{k.baustelle && k.baustelle !== k.aNummer ? " · " + k.baustelle : ""}</b>
                       <span className="amp-summe">
                         <span className="amp-z amp-z-da">{k.da}</span>
                         <span className="amp-z amp-z-fehlt">{k.fehlt}</span>
