@@ -31,7 +31,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
   const qc = useQueryClient();
   const [grenze, setGrenze] = useState(PAPIERKORB_LIMIT); const q = useQuery({ queryKey: grenze === PAPIERKORB_LIMIT ? PAPIERKORB_QK : [...PAPIERKORB_QK, grenze], queryFn: () => lesen(grenze), enabled: darfLesen, placeholderData: keepPreviousData });   // AUDIT 11.11 ④ : die Liste endete stumm bei 200 — die Tiefe wächst auf Wunsch (derselbe Schlüssel-Anfang : invalidateQueries trifft beide)
   const [laeuft, setLaeuft] = useState(() => new Set()); const imFlug = useRef(new Set()); const sperren = (id) => { if (imFlug.current.has(id)) return false; imFlug.current.add(id); setLaeuft(new Set(imFlug.current)); return true; }; const frei = (id) => { imFlug.current.delete(id); setLaeuft(new Set(imFlug.current)); };   // AUDIT 11.11 ①② : JE ZEILE gesperrt (ein einziger Wert gab A frei, sobald B gedrückt war)
-  const zeilen = q.data ? q.data.map(papierkorbZeile) : (q.isError ? [] : null); const gekuerzt = !!q.data && q.data.length >= grenze;
+  const zeilen = q.data ? q.data.map(papierkorbZeile) : (q.isError ? [] : null); const gekuerzt = !!q.data && (q.isPlaceholderData || q.data.length >= grenze);   // REVUE R2 : pendant la lecture plus profonde, l'indication reste (le bouton grisé dit « ça charge »)
   const fehler = q.isError ? fehlerKlartext(q.error) : "";   // AUDIT 11.11 ③ : ein deutscher Satz, kein « Failed to fetch »
 
   if (!darfLesen) return null;
