@@ -2993,7 +2993,7 @@ export function planungsDistanz(matrix, kriterien) {
   if (e.km == null) {
     return {
       km: null, lage: LAGE.UNBEKANNT, bekannt: false, rankfaehig: false,
-      grund: DISTANZ_GRUND.NICHT_BERECHNET, quelle: "", am: "",
+      grund: ((matrix || {})[distanzSchluessel(k)] || {}).endgueltig ? DISTANZ_GRUND.NICHT_ERMITTELBAR : DISTANZ_GRUND.NICHT_BERECHNET, quelle: "", am: "",
     };
   }
   return {
