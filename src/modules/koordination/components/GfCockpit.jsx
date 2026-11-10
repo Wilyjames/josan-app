@@ -278,7 +278,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     const vorschau = ablaufVorschau({
       weeks: (data && Array.isArray(data.weeks)) ? data.weeks : null,
       sd: (data && data.stammdaten) || null,
-      maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen,
+      maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen,
       qualis: Array.isArray(qualis) ? qualis : null,
       jetzt: new Date(),
     });
