@@ -13,7 +13,7 @@ import { clean, euroTausend } from "../../lib/format.js";
 import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
-import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage } from "../kraftstoff/logic.js";
+import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 export { periodenKey, periodenLabel };
 
 // ---------- Statuts (miroir de l'enum fahrzeug_status P3) ----------
@@ -777,9 +777,9 @@ export function fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen,
   // (1) Anfragen genehmigt avec véhicule choisi
   for (const a of anfragen || []) {
     if (!a || !a.fahrzeugId || !istGenehmigt(a.status)) continue;
-    if (!passt(a.createdAt)) continue;
+    const wann = anfrageZeitpunkt(a) || a.createdAt; if (!passt(wann)) continue;   // MOD-FUHRPARK 5 (11.11.2026) : le jour de la SCHICHT (R3.4 K2), plus celui du dépôt — sinon la même Fahrt comptait en octobre (Anfrage) ET en novembre (plan)
     push(a.fahrzeugId, {
-      id: a.id, quelle: "anfrage", datumIso: a.createdAt,
+      id: a.id, quelle: "anfrage", datumIso: wann,
       name: a.name || null,
       von: a.startAdresse || null,
       nach: a.zielAdresse || (a.schichtInfo && a.schichtInfo.baustelle) || null,
