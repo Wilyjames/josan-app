@@ -149,7 +149,7 @@ describe("S1 (a) · waechter_uhr_ticken() sur le schéma t23, interrupteur levé
     await aufraeumen();
     const DOK7 = "00000000-0000-4000-8000-0000000000d7";
     await db.query(`insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am, source_key, daten)
-      values ($1::uuid, $2, $3, (now() at time zone 'Europe/Berlin')::date + 7, $4::text, $5)`,
+      values ($1::uuid, $2, $3, current_date + 7, $4::text, $5)`,   // LOT H : le jour du SERVEUR (voir (d))
       [DOK7, MA, TYP, "dok-kv-d7", JSON.stringify({ id: "dok-kv-d7", mitarbeiterId: MA_KV, typId: TYP })]);
     expect(Number((await un("select count(*) n from public.erinnerungen")).n), "prod : table vide").toBe(0);
     const zaehlen = async () => q(`select coalesce(empfaenger_id::text, '-') e, count(*)::int n from public.erinnerungen
@@ -200,8 +200,9 @@ describe("S1 (a) · waechter_uhr_ticken() sur le schéma t23, interrupteur levé
 
   it("(d) ne double aucune cloche « Dokument läuft ab » déjà posée (porteur ET bureau)", async () => {
     await aufraeumen();
-    const heute = (await un("select (now() at time zone 'Europe/Berlin')::date::text d")).d;
-    const ablauf = (await un("select ((now() at time zone 'Europe/Berlin')::date + 30)::text d")).d;
+    //  LOT H (11.11.2026) : « J-30 » se compte au jour que dokumente_ablauf_pruefen lit, current_date de la session (UTC, comme en prod) — au jour de Berlin, ce banc était rouge de 00h à 01h (02h l'été) : docs/LOT-H-FAUTES-HORS-PERIMETRE.md, F-H1.
+    const heute = (await un("select current_date::text d")).d;
+    const ablauf = (await un("select (current_date + 30)::text d")).d;
     //  Le même document dans les deux mondes : le KV (lu par ma_fristen_glocken et le navigateur)
     //  et la table (lue par dokumente_ablauf_pruefen).
     await db.query(`insert into public.app_state (key, value) values ('state:verwaltung', $1)
@@ -243,7 +244,7 @@ describe("S1 (a) · waechter_uhr_ticken() sur le schéma t23, interrupteur levé
   it("(d') ordre inverse : le serveur d'abord, puis la cloche du navigateur — toujours une seule au bureau", async () => {
     await aufraeumen();
     const DOK_E = "00000000-0000-4000-8000-0000000000d3";
-    const ablauf = (await un("select ((now() at time zone 'Europe/Berlin')::date + 7)::text d")).d;
+    const ablauf = (await un("select (current_date + 7)::text d")).d;   // LOT H : le jour du SERVEUR (voir (d))
     await db.query(`insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am, source_key, daten) values ($1::uuid, $2, $3, $4::date, $6::text, $5)`,
       [DOK_E, MA, TYP, ablauf, JSON.stringify({ id: "dok-kv-d3", mitarbeiterId: MA_KV, typId: TYP, ablaufAm: ablauf }), "dok-kv-d3"]);
     expect(await ticken()).toBe("gelaufen");

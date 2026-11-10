@@ -1,0 +1,12 @@
+# LOT H — fautes vues hors de mon périmètre (11.11.2026)
+
+Le lot H ne pose aucune migration et ne touche pas `src` hors des bancs. Ce qui suit est à corriger par la fenêtre propriétaire.
+
+## F-H1 — les échéances de pièces se comptent au jour UTC, pas au jour de Berlin (serveur)
+
+- **Où** : `supabase/migrations/20261108120000_sante_prod_s1_dokument_ablauf_ohne_zwilling.sql:38` (`dokumente_ablauf_pruefen`, dernière définition : `v_tage := r.ablauf_am - current_date;`) et `supabase/migrations/20260718400000_p5_dokumente_kosten_notation_todos.sql:159` et `:232` (`dokument_status_wert` : `p_ablauf - current_date` ; `d.ablauf_am < current_date`).
+- **Obtenu** : la session du cron est en UTC. De 00:00 à 01:00 à Berlin (02:00 en été), `current_date` est encore la veille : le J-30 / J-7 du bureau, l'escalade `erinnerungen` et le passage du statut à « abgelaufen » tombent une à deux heures après minuit, alors que le reste du tick (`waechter_uhr_ticken`, `v_heute := (now() at time zone 'Europe/Berlin')::date`, `dok_ablauf_ma_glocken(p_heute)`) compte au jour de Berlin. Dans cette heure, le porteur et le bureau ne voient pas le même « J-30 ».
+- **Attendu** : le jour de Berlin partout, comme le reste de la maison.
+- **Correction exacte** (migration NEUVE, la fonction repart de sa dernière définition, signature / SECURITY / search_path / grants inchangés) : remplacer `current_date` par `(now() at time zone 'Europe/Berlin')::date` dans `dokumente_ablauf_pruefen()` (l. 38 de 20261108120000) et dans `dokument_status_wert(date, int[])` ; même remplacement dans le prédicat `d.ablauf_am < current_date` (l. 232 de 20260718400000, dernière définition de sa fonction à retrouver par grep).
+- **Comment c'est apparu** : `src/__tests__/sante-prod/s1-waechter-uhr-ticken-t23-pglite.test.js` posait ses pièces à « jour de Berlin + 7 / + 30 » ; joué entre 00h et 01h, 3 cas rouges ((b), (d), (d')). Le banc compte maintenant au jour que la fonction lit (`current_date`), ce qui le rend vert à toute heure SANS rien assouplir — mais il ne garde pas F-H1. Après la migration : remettre `(now() at time zone 'Europe/Berlin')::date` aux trois endroits marqués « LOT H » du banc, et ajouter un cas joué sous `set timezone to 'Etc/GMT+12'` (le jour de la session diffère alors toujours de celui de Berlin).
+- **Gravité** : faible (une alerte en retard d'une à deux heures, la nuit ; aucune perdue, aucune doublée — les clés `dokument_warnung:<id>:<palier>` et `dok-ablauf:<id>:<date>:<palier>` ne dépendent pas du jour courant).
