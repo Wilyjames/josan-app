@@ -11,11 +11,11 @@ export const PAPIERKORB_LIMIT = 200;
 export const PAPIERKORB_QK = ["papierkorb"];
 
 // `daten` peut peser (tabellen) : seuls les deux mots de « was » montent.
-const SPALTEN = "id, domaene, teil, eintrag_id, vorlage:daten->>vorlage, akte:daten->>akte, titel:daten->>titel, name:daten->>name, nummer:daten->>nummer, bezeichnung, entfernt_am, rolle, grund, quelle, wiederhergestellt_am";
+const SPALTEN = "id, domaene, teil, eintrag_id, vorlage:daten->>vorlage, akte:daten->>akte, titel:daten->>titel, name:daten->>name, nummer:daten->>nummer, betreff:daten->>betreff, nr:daten->>nr, pnr:daten->>pnr, bezeichnung, entfernt_am, rolle, grund, quelle, wiederhergestellt_am";
 
-export async function papierkorbLesen() {
-  const { data, error } = await (await client()).from("papierkorb").select(SPALTEN)
-    .order("entfernt_am", { ascending: false }).limit(PAPIERKORB_LIMIT);
+export async function papierkorbLesen(grenze = PAPIERKORB_LIMIT) {
+  const { data, error } = await (await client()).from("papierkorb").select(SPALTEN)   // AUDIT 11.11 : la profondeur demandée par l'écran (« Ältere Einträge laden »), bornée ; l'id départage deux lignes de la même seconde (ordre stable d'une lecture à l'autre)
+    .order("entfernt_am", { ascending: false }).order("id", { ascending: true }).limit(Math.min(Math.max(Math.trunc(+grenze) || PAPIERKORB_LIMIT, 1), 5000));
   if (error) throw error;
   return data || [];
 }
