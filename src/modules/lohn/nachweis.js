@@ -281,7 +281,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     if (!d || isoDay(d).slice(0, 7) !== monat) continue;
     // K-1465 (03.09) : la même question, sous le même nom que la répartition —
     // storniert / gelöscht / non confirmé : dehors. (Prédicat inchangé.)
-    if (!zaehltAlsEinsatz(e)) continue;
+    if (!zaehltAlsEinsatz(e) || e.lohnZaehltNicht) continue;   // audit 10.11 Lohn M1 : `lohnZaehltNicht` (lohnMonatQuelle.js#lohnZaehltMarkiert) — la porte du Lohn-Monat (Bestätigung, pas après aujourd'hui)
     // n°275 : à partir d'ici, `eff` — le réel constaté quand il est tranché,
     // le plan sinon. Toute la ligne (plage, pause, heures, Zuschläge, VMA) se
     // bâtit sur LUI : une heure qui n'a pas été travaillée ne s'imprime pas,
@@ -1148,7 +1148,7 @@ export function einsatzTageVon(einsaetze = [], name, monat) {
   }
   return tage;
 }
-/** AUDIT 10.11.2026 · URLAUB B1 — DÉCISION A (Wilfrid) : « le travail l'emporte ». Les jours où CE Mitarbeiter a une Schicht PAYÉE — la même question que la paie : Wirkung `lohn` (storniert / non confirmée / nicht durchgeführt : non), constat D2 pas en suspens, jour passé ou aujourd'hui. Ce jour-là un Urlaub accordé n'est ni payé (ici, `kategorienAusDaten`) ni débité (`verwaltung/logic.js#belegteTageAusFakten` → « Arbeit »), et l'écran le dit (`abwesenheit/arbeitStattUrlaub.js`). */ export function arbeitsTageVon(einsaetze = [], name, monat = null, heute = berlinTag(new Date())) { const tage = new Set(); for (const e of einsaetze || []) { if (!e || !gleicherName(e.name, name)) continue; const w = e.wirk || statusWirkung(e.status); if (!w || !w.lohn) continue; const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag); if (!d || isNaN(d)) continue; const iso = isoDay(d); if ((monat && iso.slice(0, 7) !== monat) || (heute && iso > heute) || konstatOffen(e, null, d)) continue; tage.add(iso); } return tage; }
+/** AUDIT 10.11.2026 · URLAUB B1 — DÉCISION A (Wilfrid) : « le travail l'emporte ». Les jours où CE Mitarbeiter a une Schicht PAYÉE — la même question que la paie : Wirkung `lohn` (storniert / non confirmée / nicht durchgeführt : non), constat D2 pas en suspens, jour passé ou aujourd'hui. Ce jour-là un Urlaub accordé n'est ni payé (ici, `kategorienAusDaten`) ni débité (`verwaltung/logic.js#belegteTageAusFakten` → « Arbeit »), et l'écran le dit (`abwesenheit/arbeitStattUrlaub.js`). */ export function arbeitsTageVon(einsaetze = [], name, monat = null, heute = berlinTag(new Date())) { const tage = new Set(); for (const e of einsaetze || []) { if (!e || !gleicherName(e.name, name)) continue; const w = e.wirk || statusWirkung(e.status); if (!w || !w.lohn || e.lohnZaehltNicht) continue; const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag); if (!d || isNaN(d)) continue; const iso = isoDay(d); if ((monat && iso.slice(0, 7) !== monat) || (heute && iso > heute) || konstatOffen(e, null, d)) continue; tage.add(iso); } return tage; }
 export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], buero = [],
   stundenProTag = 8, feiertage = [], einsaetze = [], sd = null, heute = undefined }) {   // 27.10.2026 (R3.2, F1) : `sd` — l'option « Urlaubsentgelt 13 Wochen » se lit dans les Stammdaten
   const out = [];

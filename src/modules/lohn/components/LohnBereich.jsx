@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -2650,7 +2650,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // 04.11.2026 · AUD-D16-G5-012/-013 : les Einsätze de la paie viennent de
   // `lohnEinsaetzeAus` — la même fonction que la sous-vue de l'App ; elle écarte
   // aussi « Kein Bestellung », remarque de la Dispo écrite comme un nom.
-  const einsaetze = useMemo(() => lohnEinsaetzeAus(data), [data]);
+  const einsaetzeRoh = useMemo(() => lohnEinsaetzeAus(data), [data]);
 
   // ============================================================
   //  05.09.2026 · KONF2 · S06 — LES JOURNÉES DE CHANTIER, PAS LES NOMS.
@@ -2716,9 +2716,9 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // parties avec elle, elle attendait une connexion libre (6 par hôte) ; parties
   // après le premier rendu de MonatTab, elles faisaient une vague de plus.
   useEffect(() => { if (seg === "monat") qc.prefetchQuery(LOHN_KONFIG_Q).then(() => { for (const q of MONAT_VORLADEN) qc.prefetchQuery(q); }); }, [qc, seg]);
+  const { statusMap, confQ } = useLohnStatusMap(data, kfg);   /* AUD-D16-G5-012 : la même carte que la sous-vue de l'App (../lohnMonatQuelle.js) */ const einsaetze = useMemo(() => (kf.laedt ? einsaetzeRoh : lohnZaehltMarkiert(einsaetzeRoh, kfg, statusMap)), [einsaetzeRoh, kf.laedt, kfg, statusMap]);   // audit 10.11.2026 · Lohn M1 : Nachweis, AZK et Lohn-Monat lisent la MÊME porte (« nicht bestätigt: erscheint hier nie ») — l'Einsatz que le Lohn-Monat ne paie pas porte `lohnZaehltNicht` (lohnMonatQuelle.js#lohnZaehltMarkiert)
   const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: abzAntraegeQ.data, verwaltung: abzVwQ.data, sd, einsaetze }),
     [abzAntraegeQ.data, abzVwQ.data, sd, einsaetze]);
-  const { statusMap, confQ } = useLohnStatusMap(data, kfg);   // AUD-D16-G5-012 : la même carte que la sous-vue de l'App (../lohnMonatQuelle.js)
   const fremdJeWoche = useMemo(() => fremdeBestaetigungenJeWoche(data.weeks || [], einsaetze, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), [data, einsaetze, confQ.data]);   // 27.10.2026 · Smoke R3
 
   // 05.09.2026 — PREMIUM §7 : un contenu de FORME CONNUE charge en squelette.
