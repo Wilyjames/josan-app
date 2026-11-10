@@ -202,7 +202,7 @@ export function monatsRaster(liste, monat) {
 }
 
 const deDatum = (iso) => { const [j, m, t] = String(iso || "").split("-"); return t ? `${t}.${m}.${j}` : ""; }; function urlaubTageOhneFeiertag(a, feiertage) { const von = tag(a.von), bis = tag(a.bis || a.von); const frei = new Set(typeof feiertage === "function" ? (feiertage(von, bis) || []).map((f) => tag(f)) : []); return urlaubstageListe(von, bis).filter((t) => !frei.has(t)).length; }   // audit2 métier A1 : lu–ve, moins les jours fériés — la règle de `urlaubVerbuchen`
-/** audit2 restes R3 : une absence accordée qui ne débite pas le compte (« Unbezahlt frei », « Fortbildung », « Sonstiges » — `istUrlaubAnrechenbar`) le DIT à côté de ses jours. */ export const NICHT_VOM_KONTO = "nicht vom Konto"; export const tageMitKonto = (z) => (z && z.tage != null && z.nichtVomKonto ? `${z.tage} · ${NICHT_VOM_KONTO}` : z && z.tage);
+/** audit2 restes R3 : une absence accordée qui ne débite pas le compte (« Unbezahlt frei », « Fortbildung », « Sonstiges » — `istUrlaubAnrechenbar`) le DIT à côté de ses jours. */ export const NICHT_VOM_KONTO = "nicht vom Konto"; export const tageWort = (n) => (Number(n) === 1 ? "Tag" : "Tage");   /* rev 1111 D1 : « 1 Tag », jamais « 1 Tage » */ export const tageMitKonto = (z) => (z && z.tage != null && z.nichtVomKonto ? `${z.tage} · ${NICHT_VOM_KONTO}` : z && z.tage);
 /** L'export CSV (séparateur « ; », comme les autres exports de la maison) de
  *  la liste telle qu'elle est filtrée. Les mots restent allemands. */
 export function abwesenheitenCsv(liste) {
