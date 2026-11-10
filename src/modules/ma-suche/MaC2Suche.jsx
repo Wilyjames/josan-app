@@ -19,7 +19,7 @@ const SUCHE_IKONE = Object.freeze({
   antr: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm2 16H8v-2h8v2Zm0-4H8v-2h8v2Zm-3-5V3.5L18.5 9H13Z",
 });
 
-export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose, onTaste, inputRef }) {
+export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose, onTaste, inputRef, laedt = false }) {
   const query = String(q || "").trim();
   return (
     <div className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
@@ -37,7 +37,7 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
               role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
               placeholder={tt("Baustelle, Material, Antrag …")} />
           </label>
-          {query.length >= 2 && !results.length && <p className="mx-hint2">{tt("Nichts gefunden.")}</p>}
+          {query.length >= 2 && !results.length && <p className="mx-hint2">{laedt ? tt("Wird geladen …") : tt("Nichts gefunden.")}</p>}
           {query.length < 2 && <p className="mx-hint2">{tt("Mindestens 2 Zeichen eingeben.")}</p>}
           {results.length > 0 && (
             <div className="mx-card mx-rows" role="listbox" data-anker="ma-suche-treffer">
@@ -84,7 +84,7 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClo
   return (
     <div className="ma-c2-hote ma-c2-fix" data-anker="ma-suche">
       <C2SucheBlatt q={q} onQ={setQ} results={results} aktiv={aktiv} onAktiv={setAktiv} onWahl={waehle}
-        onClose={onClose} onTaste={tastatur} inputRef={inputRef} />
+        onClose={onClose} onTaste={tastatur} inputRef={inputRef} laedt={material.laedt} />
     </div>
   );
 }
