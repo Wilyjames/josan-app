@@ -493,7 +493,7 @@ const kv = {
         an: "dispo:einsatzleiter", typ: "notenvorschlag_offen", prioritaet: "wichtig",
         id: "notenvorschlag:" + neu.id,
         titel: "Notenpunkt vorgeschlagen",
-        text: `${neu.notiz} — ${delta > 0 ? "+" : ""}${delta} · zu entscheiden.`,
+        text: `${neu.notiz} — ${String((verlaufAkteur() || {}).drole || "").trim() === "mitarbeiter" ? "" : (delta > 0 ? "+" : "") + delta + " · "}zu entscheiden.`,   // mod-notation 1111 ⑤ : le compte Mitarbeiter n'a pas le barème (projection) — le serveur pose le vrai delta, la cloche ne devine pas de chiffre
         ziel: { view: "notation" },
       });
     } catch (e) { console.warn("[notation] notification", e); }
