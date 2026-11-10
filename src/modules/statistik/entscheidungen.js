@@ -12,7 +12,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { clean, euro } from "../../lib/format.js"; import { potenzialBetragFuer } from "../../lib/geldSicht.js";   // LOT J 11.11 (F1)
+import { clean, euro } from "../../lib/format.js"; import { potenzialBetragFuer, geldSichtAn } from "../../lib/geldSicht.js";   // LOT J 11.11 (F1)
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -105,7 +105,7 @@ const _entscheidungen = {
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: [...alt, e] });
     await logEreignis({ domaene: "statistik", aktion: "entscheidung_vorgeschlagen", akteur,
       ref: e.id, details: { baustelle: e.baustelle, massnahme: e.massnahme,
-        potenzial: e.potenzialKosten + e.potenzialErloes } });
+        ...(geldSichtAn("potenzial") ? {} : { potenzial: e.potenzialKosten + e.potenzialErloes }) } });   // LOT J 11.11 (F1) : EIN → pas de montant dans le journal de la maison (lu par des profils sans euro)
     invalidiere();
     // §Q — la cloche va au domaine que la décision concerne.
     await melde({ an: "dispo:" + (daten.verantwortlichDrole

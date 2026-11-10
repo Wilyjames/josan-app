@@ -16,6 +16,7 @@ import { vorschussBetragSichtbar } from "../../modules/antraege/logic.js";
 import { anfragenWarteschlange } from "../../modules/mitteilungen/warteschlange.js";
 import { entscheidungRepository } from "../../modules/statistik/entscheidungen.js";
 import { notificationsRepository, _resetDemo } from "../../modules/notifications/repository.js";
+import { verlaufListe } from "../../lib/verlauf.js";
 import { dokumentationRepository } from "../../modules/dokumentation/repository.js";
 import { periodeSpanne } from "../../modules/dokumentation/logic.js";
 
@@ -113,6 +114,17 @@ describe("F1 — le Potenzial € dans la cloche « Entscheidung nötig »", () 
       expect(JSON.stringify(g), d).not.toMatch(/1.?150/);
     }
     expect(e.potenzialKosten).toBe(1150);
+  });
+  const journal = async () => (await verlaufListe()).find((x) => x.aktion === "entscheidung_vorgeschlagen");
+  it("le journal de la maison : AUS il garde le Potenzial comme avant ; EIN il ne porte plus aucun montant", async () => {
+    await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    expect((await journal()).details).toEqual({ baustelle: "Mannheim Rbf", massnahme: "2 Fahrgemeinschaften", potenzial: 1150 });
+    Object.keys(MEM).forEach((k) => delete MEM[k]); _resetDemo();
+    schalter({ "geld_sicht.potenzial": "ein" });
+    await entscheidungRepository.vorschlagen(VORSCHLAG(), "St");
+    const j = await journal();
+    expect(j.details).toEqual({ baustelle: "Mannheim Rbf", massnahme: "2 Fahrgemeinschaften" });
+    expect(JSON.stringify(j)).not.toMatch(/1.?150/);
   });
   it("EIN : un profil qui ouvre la Rentabilität (Geschäftsführung) reçoit le montant ; la table décide", async () => {
     schalter({ "geld_sicht.potenzial": "ein" });

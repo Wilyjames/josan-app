@@ -30,7 +30,9 @@ const MIGRATIONEN = ["20261111109000_geld_sicht_rechte.sql", "20261111109100_gel
 const MAT = "state:material";
 const SON = "state:sonstige_antraege";
 const DISPO = ["teamleiter", "qm", "einsatzleiter", "material", "fuhrpark", "lohn", "chefin", "verwaltung"];
-const OHNE_MIETE_GELD = ["teamleiter", "qm", "fuhrpark", "verwaltung"];
+const OHNE_MIETE_GELD = ["teamleiter", "qm", "verwaltung"];
+/** Fuhrpark : pas un profil d'argent, mais il ÉCRIT les locations (schreiben.material) — il doit lire ce qu'il écrit. */
+const SCHREIBT_MIETE_OHNE_GELD = ["fuhrpark"];
 const uuid = (n) => `00000000-0000-4000-8000-00000000${String(n).padStart(4, "0")}`;
 const KONTO = Object.fromEntries(DISPO.map((d, i) => [d, uuid(100 + i)]));
 const MA1 = uuid(1); const MA2 = uuid(2);
@@ -154,7 +156,7 @@ describe("LOT J · droits semés à parité", () => {
 
 describe("LOT J · interrupteur AUS = aujourd'hui, à l'identique", () => {
   it("AVANT : le montant du Mietmaterial arrivait à Teamleiter, QM, Fuhrpark, Verwaltung (le rouge)", () => {
-    for (const d of OHNE_MIETE_GELD) {
+    for (const d of [...OHNE_MIETE_GELD, ...SCHREIBT_MIETE_OHNE_GELD]) {
       expect(stand.vorher[d].mat.quelle, d).toBe("zeile");
       expect(stand.vorher[d].mat.wert.miete, d).toEqual(MIETE);
       expect(JSON.stringify(stand.vorher[d].matTuer), d).toContain("512.34");
@@ -165,7 +167,7 @@ describe("LOT J · interrupteur AUS = aujourd'hui, à l'identique", () => {
   });
   it("AUS : la matrice de state:material est désarmée, celle du Vorschuss et sa règle n'ont pas bougé", async () => {
     const m = await q("select grundschluessel, permission, scharf from public.app_state_lesematrix where grundschluessel in ($1, $2) order by 1", [MAT, SON]);
-    expect(m.find((x) => x.grundschluessel === MAT)).toEqual({ grundschluessel: MAT, permission: "material.miete_geld", scharf: false });
+    expect(m.find((x) => x.grundschluessel === MAT)).toEqual({ grundschluessel: MAT, permission: "material.miete_geld|schreiben.material", scharf: false });
     expect(m.filter((x) => x.grundschluessel === SON)).toEqual(stand.matrixVorher.filter((x) => x.grundschluessel === SON));
     const s = await q("select grundschluessel, spec from public.app_state_eigen_spec where grundschluessel in ($1, $2) order by 1", [MAT, SON]);
     expect(s.find((x) => x.grundschluessel === SON)).toEqual(stand.specVorher.find((x) => x.grundschluessel === SON));
@@ -191,7 +193,10 @@ describe("LOT J · F3 — geld_sicht.material EIN : les montants du Mietmaterial
   it("qui porte material.miete_geld lit la ligne entière, comme avant", () => {
     for (const d of ["einsatzleiter", "material", "lohn", "chefin"]) expect(ein[d], d).toEqual(stand.vorher[d]);
   });
-  it("Teamleiter, QM, Fuhrpark, Verwaltung : aucun montant, par aucune voie", () => {
+  it("qui ÉCRIT les locations sans être un profil d'argent (Fuhrpark, schreiben.material) lit encore la ligne entière : rien ne lui est retiré", () => {
+    for (const d of SCHREIBT_MIETE_OHNE_GELD) { expect(ein[d].mat.quelle, d).toBe("zeile"); expect(ein[d], d).toEqual(stand.vorher[d]); }
+  });
+  it("Teamleiter, QM, Verwaltung : aucun montant, par aucune voie", () => {
     for (const d of OHNE_MIETE_GELD) {
       expect(ein[d].mat.quelle, d).toBe("teil");
       for (const voie of [ein[d].mat.wert, ein[d].matTuer]) {
@@ -221,20 +226,60 @@ describe("LOT J · F3 — geld_sicht.material EIN : les montants du Mietmaterial
   });
   it("le droit d'écrire ne bouge pour personne", () => {
     for (const [n] of alleKonten()) expect(ein[n].schreibbar, n).toBe(stand.vorher[n].schreibbar);
-    expect(ein.fuhrpark.schreibbar, "Fuhrpark écrit le Lager (schreiben.material) sans voir les montants").toBe(true);
+    expect(ein.fuhrpark.schreibbar, "Fuhrpark écrit le Lager (schreiben.material)").toBe(true);
   });
-  it("une écriture d'un profil sans montants (Fuhrpark) ne perd aucun prix : les champs cachés reviennent du serveur", async () => {
+  /** Comme la porte du magasin : la ligne si le compte la lit (upsert REST, RLS), sinon sa part (app_state_eigen_schreiben). */
+  const schreibt = (sub, wert) => als(sub, async () => {
+    const z = await q("select version from public.app_state where key = $1", [MAT]);
+    if (z.length) { const r = await q("update public.app_state set value = $2, version = version + 1 where key = $1 returning version", [MAT, JSON.stringify(wert)]); return r.length ? "zeile" : "abgewiesen"; }
+    const [{ version }] = await q("select (public.app_state_eigen_lesen($1) ->> 'version')::bigint version", [MAT]);
+    await q("select public.app_state_eigen_schreiben($1, $2, $3)", [MAT, JSON.stringify(wert), version]);
+    return "teil";
+  });
+  const gespeichert = async () => JSON.parse((await q("select value from public.app_state where key = $1", [MAT]))[0].value);
+  it("Fuhrpark saisit une location neuve (prix, Kaution, Mietschein) : elle est enregistrée TELLE QUELLE — aucun montant perdu", async () => {
     await q("begin");
     try {
-      const teil = (await liest(KONTO.fuhrpark, MAT)).wert;
-      teil.miete = teil.miete.map((m) => (m.id === "mi-1" ? { ...m, notiz: "Abholung Freitag", preis: 0, nebenkosten: [] } : m));
-      const [{ version }] = await q("select version from public.app_state where key = $1", [MAT]);
-      await als(KONTO.fuhrpark, () => q("select public.app_state_eigen_schreiben($1, $2, $3)", [MAT, JSON.stringify(teil), version]));
-      const voll = JSON.parse((await q("select value from public.app_state where key = $1", [MAT]))[0].value);
-      const m = nachId(voll.miete);
-      expect(m["mi-1"]).toEqual({ ...MIETE[0], notiz: "Abholung Freitag" });
-      expect(m["mi-2"]).toEqual(MIETE[1]);
-      expect(nachId(voll.audit).a2.nachher.preis).toBe(77.01);
+      const w = (await liest(KONTO.fuhrpark, MAT)).wert;
+      const neu = { id: "mi-3", bezeichnung: "Rüttelplatte", menge: 1, vermieter: { name: "Muster-Verleih" }, baustelle: "BS-014 Nordring", beginn: "2026-11-10",
+        rueckgabeGeplant: "2026-11-14", preisArt: "tag", preis: 38.5, nebenkosten: [{ id: "nk1", art: "kaution", betrag: 150 }], endkosten: null,
+        anhangId: "file-mietschein-3", anhangName: "Mietschein-3.pdf", status: "im_einsatz" };
+      w.miete = [...w.miete, neu];
+      w.audit = [...w.audit, { id: "a6", aktion: "miete_angelegt", zielId: "mi-3", wer: "fuhrpark", vorher: null, nachher: neu }];
+      await schreibt(KONTO.fuhrpark, w);
+      const voll = await gespeichert();
+      expect(nachId(voll.miete)["mi-3"]).toEqual(neu);
+      expect(nachId(voll.audit).a6.nachher).toEqual(neu);
+      expect(nachId(voll.miete)["mi-1"]).toEqual(MIETE[0]);
+    } finally { await q("rollback"); }
+  });
+  it("Fuhrpark confirme une Rückgabe : l'Endkosten qu'il calcule est enregistré, pas vidé ; le prix reste", async () => {
+    await q("begin");
+    try {
+      const w = (await liest(KONTO.fuhrpark, MAT)).wert;
+      w.miete = w.miete.map((m) => (m.id === "mi-1" ? { ...m, rueckgabeIst: "2026-11-10", status: "zurueckgegeben", endkosten: 456.7 } : m));
+      w.audit = [...w.audit, { id: "a7", aktion: "miete_rueckgabe_bestaetigt", zielId: "mi-1", wer: "fuhrpark", vorher: { status: "im_einsatz", rueckgabeIst: null }, nachher: { status: "zurueckgegeben", rueckgabeIst: "2026-11-10", endkosten: 456.7, tage: 10 } }];
+      await schreibt(KONTO.fuhrpark, w);
+      const voll = await gespeichert();
+      expect(nachId(voll.miete)["mi-1"]).toEqual({ ...MIETE[0], rueckgabeIst: "2026-11-10", status: "zurueckgegeben", endkosten: 456.7 });
+      expect(nachId(voll.audit).a7.nachher.endkosten).toBe(456.7);
+    } finally { await q("rollback"); }
+  });
+  it("un profil qui écrit le Lager par sa part SANS écrire les locations ne perd aucun prix : les champs cachés reviennent du serveur", async () => {
+    await q("begin");
+    try {
+      // un droit d'écriture du Lager autre que schreiben.material (ici : ce que la matrice d'écriture accepte pour ce compte)
+      await q("insert into public.role_permissions (rolle, permission) select 'verwaltung', p from unnest(array['schreiben.verwaltung']) p on conflict do nothing");
+      const darf = await als(KONTO.verwaltung, async () => (await q("select public.app_state_schreibbar($1) s", [MAT]))[0].s);
+      expect(darf, "le monde d'essai donne à la Verwaltung l'écriture du Lager").toBe(true);
+      const teil = (await liest(KONTO.verwaltung, MAT)).wert;
+      expect(teil.miete[0].preis).toBeUndefined();
+      teil.rueckgaben = [...teil.rueckgaben, { id: "r9", artikelId: "i1", baustelle: "BS-014 Nordring", menge: 1, maId: "m-2", maName: "Bert Beispiel", status: "offen" }];
+      expect(await schreibt(KONTO.verwaltung, teil)).toBe("teil");
+      const voll = await gespeichert();
+      expect(voll.miete).toEqual(MIETE);
+      expect(voll.audit).toEqual(WERT().audit);
+      expect(voll.rueckgaben.length).toBe(2);
     } finally { await q("rollback"); }
   });
   it("le droit décide, pas le profil : le Teamleiter à qui l'administrateur donne material.miete_geld relit la ligne", async () => {

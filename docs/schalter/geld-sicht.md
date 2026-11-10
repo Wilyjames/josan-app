@@ -10,9 +10,9 @@ Jeder Schalter ist ein Wert in `app_config.read_from`. Fehlt er oder steht etwas
 
 | Schalter | Was EIN bewirkt | Wo | Wer bekommt dann weniger |
 |---|---|---|---|
-| `geld_sicht.material` | Die Beträge des Mietmaterials (Preis, Nebenkosten, Kaution, Endkosten, Mietschein — auch in der Audit-Spur der Mietvorgänge) verlassen den Server nur noch für Profile mit dem Recht `material.miete_geld`. Alle anderen Dispo-Profile erhalten `state:material` ganz, nur ohne diese Felder. | Server (Lesematrix + Part) | Jedes Dispo-Profil ohne `material.miete_geld`. Heute: Teamleiter, QM, Fuhrpark, Verwaltung, Einsatzplaner, Statistiker, Kraftstoff, LN-Management, Unterkunft, Fahrgemeinschaft, Projektmanager. |
+| `geld_sicht.material` | Die Beträge des Mietmaterials (Preis, Nebenkosten, Kaution, Endkosten, Mietschein — auch in der Audit-Spur der Mietvorgänge) verlassen den Server nur noch für Profile mit dem Recht `material.miete_geld` — und für Profile, die Mietvorgänge schreiben dürfen (`schreiben.material`): wer einen Mietvorgang anlegt oder eine Rückgabe bestätigt, muss lesen, was er schreibt. Alle anderen Dispo-Profile erhalten `state:material` ganz, nur ohne diese Felder. | Server (Lesematrix + Part) | Jedes Dispo-Profil ohne `material.miete_geld` und ohne `schreiben.material`. Heute: Teamleiter, QM, Verwaltung, Einsatzplaner, Statistiker, Kraftstoff, LN-Management, Unterkunft, Fahrgemeinschaft, Projektmanager. |
 | `geld_sicht.vorschuss` | Der Betrag eines fremden Vorschusses folgt dem Recht `antraege.vorschuss_betrag_sehen` statt `lohn.betraege_lesen` (Server), und Bildschirm, Suche, Warteschlange und Glocke fragen dasselbe Recht (Client). | Server + Client | Server: niemand, solange die Saat steht (dieselben drei Rollen tragen beide Rechte). Client: jedes Profil ohne das Recht — heute sehen alle außer der Einsatzleitung den Betrag *auf dem Schirm*, wenn der Server ihn liefert. |
-| `geld_sicht.potenzial` | Die Glocke „Entscheidung nötig“ (Statistik) nennt das Potenzial in € nur noch, wenn das Empfänger-Profil die Rentabilität öffnen darf (`ansicht.rentab`). Die Glocke selbst kommt weiter an. | Client (beim Absender) | Empfänger ohne Rentabilität. Heute: Einsatzleitung, Verwaltung, Kraftstoff, Fuhrpark. |
+| `geld_sicht.potenzial` | Die Glocke „Entscheidung nötig“ (Statistik) nennt das Potenzial in € nur noch, wenn das Empfänger-Profil die Rentabilität öffnen darf (`ansicht.rentab`). Die Glocke selbst kommt weiter an. Der Verlauf-Eintrag „Entscheidung vorgeschlagen“ trägt dann keinen Betrag mehr. | Client (beim Absender) | Empfänger ohne Rentabilität. Heute: Einsatzleitung, Verwaltung, Kraftstoff, Fuhrpark. |
 | `geld_sicht.doku` | Ein Geld-Buch (Wirtschaftsbuch der Statistik; Lohnbuch in der vollen Fassung) lässt sich nicht mehr an einen Empfänger ohne Beträge-Recht senden. Das Lohnbuch geht weiter in der Fassung „ohne Beträge“ an den Teamleiter (Entscheidung ③, unverändert). | Client (Sende-Tür) | Teamleiter: bekommt das Wirtschaftsbuch nicht mehr zugesandt. |
 
 Der Mitarbeiter ist von keinem Schalter betroffen: seine Part von `state:material` enthält seit 20261110110100 kein Mietmaterial, und seinen eigenen Vorschuss liest er immer.
@@ -57,7 +57,7 @@ insert into public.role_permissions (rolle, permission) values ('teamleiter', 'm
 
 ### Probe nach dem Umlegen (Staging, zwei Konten)
 
-- `material`: als Teamleiter Material → Mietmaterial öffnen. Die Vorgänge stehen da, Beträge zeigen „—“. Im Netz-Tab enthält die Antwort zu `state:material` kein `preis`, `nebenkosten`, `endkosten`, `anhangId` in `miete`. Als Materialwirtschaft: alles wie vorher. Als Fuhrpark eine Notiz an einem Mietvorgang ändern, dann als Materialwirtschaft prüfen: Preis und Nebenkosten unverändert.
+- `material`: als Teamleiter Material → Mietmaterial öffnen. Die Vorgänge stehen da, Beträge zeigen „—“. Im Netz-Tab enthält die Antwort zu `state:material` kein `preis`, `nebenkosten`, `endkosten`, `anhangId` in `miete`. Als Materialwirtschaft: alles wie vorher. Als Fuhrpark einen Mietvorgang anlegen und eine Rückgabe bestätigen, dann als Materialwirtschaft prüfen: Preis, Nebenkosten, Mietschein und Endkosten stehen da.
 - `vorschuss`: als Verwaltung Anträge öffnen: Vorschuss sichtbar, ohne Betrag. Als Lohn: mit Betrag. Als Mitarbeiter: eigener Betrag sichtbar.
 - `potenzial`: in der Statistik eine Entscheidung mit Potenzial für die Einsatzleitung vorschlagen; die Glocke der Einsatzleitung nennt Problem und Vorschlag, keinen Betrag.
 - `doku`: Statistik-Dokumentation an den Teamleiter senden: Meldung „Dieses Buch enthält Beträge …“, nichts wird gesendet. An die Geschäftsführung: geht.
@@ -73,7 +73,7 @@ Danach liest jedes Profil wieder wie vor dem Umlegen (Bank „RETOUR“). Es geh
 
 ## Bekannte Grenzen (vor dem Umlegen lesen)
 
-- **Fuhrpark schreibt das Lager, trägt aber `material.miete_geld` nicht.** Bei `geld_sicht.material = ein` kann er einen Mietvorgang weiter ändern; Preis und Nebenkosten bleiben dabei serverseitig erhalten. Legt er einen *neuen* Mietvorgang an, wird dieser ohne Preis gespeichert (heute: Preis 0). Bestätigt er eine Rückgabe, bleiben die Endkosten leer, bis ein Geld-Profil den Vorgang speichert. Entscheidung: Fuhrpark das Recht geben, oder das Anlegen den Geld-Profilen lassen.
+- **Fuhrpark schreibt Mietvorgänge (`schreiben.material`), trägt aber `material.miete_geld` nicht.** Er liest die Zeile deshalb auch bei `geld_sicht.material = ein` ganz, wie heute: sonst ginge beim Anlegen der Preis und der Mietschein verloren, und die Endkosten einer Rückgabe würden ohne Preise gerechnet (Bank: „Fuhrpark saisit une location neuve“, „Fuhrpark confirme une Rückgabe“). Sein Bildschirm zeigt die Beträge weiter als „—“. Soll auch der Fuhrpark die Beträge nicht mehr erhalten, muss zuerst entschieden werden, wer Mietvorgänge anlegt und Rückgaben bestätigt — das ist eine Entscheidung des Inhabers, kein Schalter.
 - **`potenzial` und `doku` wirken im Browser des Absenders.** Ein Gerät mit altem Code (PWA im Cache) sendet bis zu seinem Update wie vorher. Der Server prüft diese beiden Wege nicht.
 - **Die Glocke eines neuen Vorschuss-Antrags** wird im Browser des Mitarbeiters geschrieben; für sie gilt dasselbe.
 - **Schon zugestellte Glocken und schon gesendete Dokumente** bleiben, wie sie sind. Kein Schalter ändert gespeicherte Daten.
@@ -84,8 +84,8 @@ Danach liest jedes Profil wieder wie vor dem Umlegen (Bank „RETOUR“). Es geh
 | Frage | Betroffene Profile | Heute | Bei EIN |
 |---|---|---|---|
 | Mietmaterial-Beträge (`geld_sicht.material`) | Teamleiter, QM | erhalten die Beträge im Netz, der Schirm zeigt „—“ | erhalten sie nicht mehr |
-| | Fuhrpark, Verwaltung, Einsatzplaner, Statistiker, Kraftstoff, LN-Management, Unterkunft, Fahrgemeinschaft, Projektmanager | erhalten die Beträge im Netz (der Wächter der Glocke liest `state:material`) | erhalten sie nicht mehr |
-| | Fuhrpark (schreibt das Lager) | — | siehe Grenze oben: Recht geben oder nicht? |
+| | Verwaltung, Einsatzplaner, Statistiker, Kraftstoff, LN-Management, Unterkunft, Fahrgemeinschaft, Projektmanager | erhalten die Beträge im Netz (der Wächter der Glocke liest `state:material`) | erhalten sie nicht mehr |
+| | Fuhrpark (schreibt Mietvorgänge) | erhält die Beträge im Netz, der Schirm zeigt „—“ | unverändert (siehe Grenze oben). Entscheidung: wer erfasst Mietpreise und bestätigt Rückgaben? |
 | Vorschuss-Betrag (`geld_sicht.vorschuss`) | Teamleiter, Verwaltung und alle übrigen außer Einsatzleitung | Server liefert ihn nicht (nur Administrator, GF, Lohn); der Schirm würde ihn zeigen | Schirm, Suche, Glocke folgen dem Recht |
 | | Einsatzleitung | nie (G40) | nie, auch mit dem Recht |
 | Potenzial € in der Glocke (`geld_sicht.potenzial`) | Einsatzleitung, Verwaltung, Kraftstoff, Fuhrpark | Betrag in der Glocke | Glocke ohne Betrag |

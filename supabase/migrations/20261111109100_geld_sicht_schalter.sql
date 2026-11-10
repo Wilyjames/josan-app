@@ -30,7 +30,7 @@
 --  tous lisent la ligne entière, donc le tiroir « miete » avec prix, frais,
 --  Kaution, coût final et Mietschein — le masque n'existait qu'à l'écran
 --  (mieteGeldSicht). EIN : la ligne entière ne se lit plus qu'avec
---  material.miete_geld ; tout autre profil Dispo reçoit, par app_state_eigen_lesen
+--  material.miete_geld (ou schreiben.material, voir plus bas) ; tout autre profil Dispo reçoit, par app_state_eigen_lesen
 --  / kv_tabellen_lesen (la voie des Anträge et de state:dokumentationen), la
 --  valeur ENTIÈRE moins : miete[].preis, nebenkosten, endkosten, anhangId,
 --  anhangName, et ces mêmes champs dans vorher / nachher des lignes d'audit des
@@ -40,6 +40,19 @@
 --  d'écriture comme avant) : les champs cachés sont REMIS depuis le serveur.
 --  Le Mitarbeiter : inchangé (sa part « ma » = projecteur, sans « miete »
 --  depuis 20261110110100 ; app_state_eigen_spec_fuer lui rend « ma » seule).
+--
+--  QUI ÉCRIT LES LOCATIONS LIT CE QU'IL ÉCRIT (consigne du 11.11, coordinateur).
+--  La ligne entière se lit avec material.miete_geld OU schreiben.material — le
+--  droit que la porte des locations exige (mieteRecht). Raison mesurée : un
+--  profil qui saisit une location ou confirme une Rückgabe SANS lire les
+--  montants enverrait une location neuve dont le moteur « ohne » retire prix,
+--  Kaution et Mietschein (aucune valeur serveur à remettre), et un Endkosten
+--  calculé sur des prix qu'il ne voit pas. Avec cette règle, l'écriture d'une
+--  location passe toujours par la ligne entière : rien n'est perdu ni effacé.
+--  Aujourd'hui cela ne concerne que le Fuhrpark (schreiben.material sans
+--  material.miete_geld) : il reçoit EIN ce qu'il reçoit AUS. Aucun droit n'est
+--  donné ni retiré. Un profil qui écrit le Lager par un autre droit et passe par
+--  sa part ne touche pas « miete » : les champs cachés reviennent du serveur.
 --
 --  F4 — state:sonstige_antraege. Constat : le montant (betrag, abzug*) d'un
 --  Vorschuss d'un AUTRE est déjà masqué au serveur pour qui n'a pas
@@ -130,7 +143,7 @@ begin
   -- F3 : la ligne de state:material s'arme ou se désarme.
   update public.app_state_lesematrix
      set scharf = v_mat
-   where grundschluessel = 'state:material' and permission = 'material.miete_geld'
+   where grundschluessel = 'state:material' and permission = 'material.miete_geld|schreiben.material'
      and scharf is distinct from v_mat;
   get diagnostics n_mat = row_count;
   -- F4 : la ligne et la règle du Vorschuss changent de droit.
@@ -178,27 +191,27 @@ create trigger trg_95_geld_sicht_abgleich
 --  pose que « schreiben » et « ohne » au sommet.
 update public.app_state_eigen_spec
    set spec = spec || '{"schreiben": "ganz", "ohne": [
-         {"recht": "material.miete_geld",
+         {"recht": "material.miete_geld|schreiben.material",
           "pfade": [["miete", "*", "preis"], ["miete", "*", "nebenkosten"], ["miete", "*", "endkosten"],
                     ["miete", "*", "anhangId"], ["miete", "*", "anhangName"]]},
-         {"recht": "material.miete_geld", "wenn": {"aktion": "miete_angelegt"},
+         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_angelegt"},
           "pfade": [["audit", "*", "nachher", "preis"], ["audit", "*", "nachher", "nebenkosten"], ["audit", "*", "nachher", "endkosten"],
                     ["audit", "*", "nachher", "anhangId"], ["audit", "*", "nachher", "anhangName"]]},
-         {"recht": "material.miete_geld", "wenn": {"aktion": "miete_geaendert"},
+         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_geaendert"},
           "pfade": [["audit", "*", "vorher", "preis"], ["audit", "*", "vorher", "nebenkosten"], ["audit", "*", "vorher", "endkosten"],
                     ["audit", "*", "vorher", "anhangId"], ["audit", "*", "vorher", "anhangName"],
                     ["audit", "*", "nachher", "preis"], ["audit", "*", "nachher", "nebenkosten"], ["audit", "*", "nachher", "endkosten"],
                     ["audit", "*", "nachher", "anhangId"], ["audit", "*", "nachher", "anhangName"]]},
-         {"recht": "material.miete_geld", "wenn": {"aktion": "miete_rueckgabe_bestaetigt"},
+         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_rueckgabe_bestaetigt"},
           "pfade": [["audit", "*", "vorher", "endkosten"], ["audit", "*", "nachher", "endkosten"]]},
-         {"recht": "material.miete_geld", "wenn": {"aktion": "miete_rueckgabe_zurueckgenommen"},
+         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_rueckgabe_zurueckgenommen"},
           "pfade": [["audit", "*", "vorher", "endkosten"], ["audit", "*", "nachher", "endkosten"]]}]}'::jsonb,
        notiz = coalesce(notiz, '') || ' LOT J 11.11.2026 (109100) : base Dispo — la valeur entiere moins les montants du Mietmaterial pour qui n''a pas material.miete_geld ; atteinte seulement quand la ligne de matrice est armee (geld_sicht.material).'
  where grundschluessel = 'state:material'
    and not (spec ? 'ohne');
 
 insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz) values
-  ('state:material', 'material.miete_geld', false,
+  ('state:material', 'material.miete_geld|schreiben.material', false,
    'LOT J 11.11.2026 (109100) : la ligne entiere (montants du Mietmaterial). DESARMEE ; s''arme par read_from["geld_sicht.material"] = "ein" (geld_sicht_abgleichen).')
 on conflict (grundschluessel) do nothing;
 
