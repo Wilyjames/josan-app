@@ -16,7 +16,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei } from "../logic.js";
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag } from "../logic.js"; import { isoDay } from "../../../lib/dates.js";
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -168,7 +168,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
 
   const oeffnenDatei = async (a) => {
     if (!a.dateiId) return;
-    const f = await getFile(a.dateiId);
+    const f = await getFile(a.dateiId).catch(() => null);   // rev-anschlaege 1111 : un échec de lecture dit « nicht gefunden », au lieu d'un rejet muet
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
     setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
   };
@@ -232,12 +232,12 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   const [bearb, setBearb] = useState(null);   // { id, titel, text, zielgruppe, gueltigBis, grund }
   const bearbeitenStarten = (a) => setBearb({ id: a.id, titel: a.titel || "", text: a.text || "",
     zielgruppe: Array.isArray(a.zielgruppe) ? (a.zielgruppe[0] || "alle") : (a.zielgruppe || "alle"),
-    gueltigBis: a.gueltigBis || "", grund: "",
+    gueltigBis: gueltigBisTag(a.gueltigBis) || a.gueltigBis || "", grund: "",   // un horodatage complet (restauration) → le JOUR que le champ date sait lire
     // S72 — « Hanna y ajoute le plan des lits » : l'annexe se joint après coup.
     dateiName: a.dateiName || "", dateiId: a.dateiId || null });
   //  05.09.2026, S72 — joindre une pièce à un avis DÉJÀ publié. Même chemin
   //  que la création (`prepFile` → `saveFile`), même bouton, même mot.
-  const bearbDateiRef = useRef(null);
+  const bearbDateiRef = useRef(null); const speichertRef = useRef(false);
   const bearbDateiWaehlen = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = "";
@@ -250,7 +250,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const bearbeitenSpeichern = async () => {
-    if (!bearb || !bearb.grund.trim()) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
+    if (!bearb || !bearb.grund.trim()) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; } if (speichertRef.current) return; speichertRef.current = true;   // rev-anschlaege 1111 : un double tap n'écrit pas deux corrections au Verlauf
     try {
       await an.aendern(bearb.id,
         { titel: bearb.titel, text: bearb.text, zielgruppe: bearb.zielgruppe,
@@ -259,7 +259,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
         bearb.grund);
       setBearb(null);
       toast && toast("✎ " + tt("Anschlag geändert — Unterschriften bleiben"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+    } catch (e) { toast && toast(tt(e.message), "err"); } finally { speichertRef.current = false; }
   };
 
   //  S62 — « 2/6 » ne dit pas QUI manque. On nomme, et on peut rappeler.
@@ -378,7 +378,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                     <div className="an-item-h">
                       <span className="an-item-titel">📌 {a.titel}</span>
                       <span className="wchip" title={tt("Zielgruppe")}>{zielgruppeLabel(a.zielgruppe)}</span>
-                      {a.gueltigBis && <span className="fns">{tt("bis")} {revDatum(a.gueltigBis)}</span>}
+                      {a.gueltigBis && <span className="fns">{tt("bis")} {revDatum(gueltigBisTag(a.gueltigBis) || a.gueltigBis)}</span>}
                       <span className="grow" />
                       {darfVerwalten && <button data-anker="pm-aushang-suivi" className="btn-ghost sm" title={tt("Bearbeiten")}
                         onClick={() => bearbeitenStarten(a)}>✎</button>}
@@ -387,7 +387,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                     {/* Ce qui a été signé N'EST PAS ce qui est affiché : on le
                         dit, à côté du texte, et pas seulement au Verlauf. */}
                     {a.geaendertAm && (
-                      <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(String(a.geaendertAm).slice(0, 10))}
+                      <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(isoDay(new Date(a.geaendertAm)) || String(a.geaendertAm).slice(0, 10))}
                         {a.geaendertVon ? " · " + autorAnzeige(a.geaendertVon, a.geaendertVonRolle || a.vonRolle) : ""}
                         {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
                         {/* ============================================================
