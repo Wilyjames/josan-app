@@ -34,7 +34,7 @@ const LABEL = {
   pendeln: ["⏳", "unsicher"],
   geaendert: ["⚠", "neu zu bestätigen"],
   offen: ["·", "offen"],
-}; /* W3 · 27.10.2026 — POURQUOI on ne peut pas répondre, dit SUR la carte (le code arrive par `status.sperre` : la ligne d'App.jsx et son `busy` sont épinglés) : un bouton gris sans un mot est un clic mort, un bouton actif que la porte refuse aussi. */ export const SPERRE = Object.freeze({ plan: "Noch nicht freigegeben — du kannst bestätigen, sobald die Einsatzplanung dir den Plan geschickt hat.", vorbei: "Vorbei — die Einsatzleitung bestätigt" });
+}; /* W3 · 27.10.2026 — POURQUOI on ne peut pas répondre, dit SUR la carte (le code arrive par `status.sperre` : la ligne d'App.jsx et son `busy` sont épinglés) : un bouton gris sans un mot est un clic mort, un bouton actif que la porte refuse aussi. */ export const SPERRE = Object.freeze({ plan: "Noch nicht freigegeben — du kannst bestätigen, sobald die Einsatzplanung dir den Plan geschickt hat.", vorbei: "Vorbei — die Einsatzleitung bestätigt" });   // eslint-disable-line react-refresh/only-export-components -- revue 11.11 : `SPERRE` est importé par deux bancs (w3, design-0311) depuis ce fichier
 
 export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const [ablehnenOffen, setAblehnenOffen] = useState(false);
