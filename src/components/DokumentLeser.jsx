@@ -70,7 +70,7 @@ const MAL_PAUSE_MS = 180;
 /** Le pas des boutons plus et moins : un quart de plus, un quart de moins. */
 const LESER_ZOOM_SCHRITT = 1.25;
 
-import { dleVerrouNehmen } from "./leserVerrou.js";
+import { dleVerrouNehmen } from "./leserVerrou.js"; import { leserFokusNehmen } from "./leserFokus.js";
 
 // Le voile se pose sur `document.body`, comme celui du mode client : un
 // `position: fixed` posé plus bas se ferait recadrer par le premier ancêtre
@@ -199,7 +199,7 @@ export default function DokumentLeser({
 
   // ---- LA PAGE DERRIÈRE NE DÉFILE PAS tant qu'UN lecteur est ouvert (507 :
   // le verrou est compté, et rendu à chaque démontage).
-  useEffect(() => dleVerrouNehmen(), []);
+  useEffect(() => dleVerrouNehmen(), []); const mitPad = useRef(!!pad); useEffect(() => leserFokusNehmen(typeof document !== "undefined" ? document : null, { mitPad: mitPad.current }), []);   // mod-components 15 : le dialogue prend le focus et le rend (leserFokus.js) — jamais avec un pad
 
   // ---- Échap ferme, les flèches tournent les pages (au bureau).
   useEffect(() => {
@@ -387,7 +387,7 @@ export default function DokumentLeser({
   if (!liste.length) {
     return (
       <Portal>
-        <div className="dle-voile" role="dialog" aria-modal="true" aria-label={t("Dokument lesen")}
+        <div className="dle-voile" role="dialog" aria-modal="true" tabIndex={-1} aria-label={t("Dokument lesen")}
           data-anker="dokument.leser" data-seiten="0">
           <div className={"dle-rahmen" + (pad ? " dle-mit-pad" : "")}>
             {kopf()}
@@ -420,7 +420,7 @@ export default function DokumentLeser({
 
   return (
     <Portal>
-      <div className="dle-voile" role="dialog" aria-modal="true" aria-label={t("Dokument lesen")}
+      <div className="dle-voile" role="dialog" aria-modal="true" tabIndex={-1} aria-label={t("Dokument lesen")}
         data-anker="dokument.leser" data-seite={idxSicher + 1} data-seiten={liste.length}
         data-skala={ansicht.s ? ansicht.s.toFixed(4) : "0"} data-zoom={aktiv} data-scharf={scharf}>
         <div className={"dle-rahmen" + (pad ? " dle-mit-pad" : "")}>
