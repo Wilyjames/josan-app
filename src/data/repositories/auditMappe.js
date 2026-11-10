@@ -186,7 +186,7 @@ const _roh = {
     const { person, rolle } = handelnde(von);
     const am = jetzt || new Date().toISOString();
     const m = mappeNormalisieren({
-      id: `AM-${am.slice(0, 10).replace(/-/g, "")}-${String(alle.length + 1).padStart(4, "0")}`, sid: neueElementSid(),
+      id: `AM-${am.slice(0, 10).replace(/-/g, "")}-${String(await mappeLaufVergeben(alle, t)).padStart(4, "0")}`, sid: neueElementSid(),   // LOT G 3 (11.11.2026) : le serveur donne le numéro quand l'interrupteur est EIN (fin du fichier)
       titel: t, angelegtAm: am, angelegtVon: person, version: 1,
       versionen: [{ version: 1, am, von: person, geste: "angelegt" }],
     });
@@ -400,3 +400,20 @@ export const auditMappeRepository = seriellesRepository(AUDIT_MAPPE_KEY, _roh, {
   wache: torWache("audit_mappe"),
   verweigert: (grund) => amRefus("keine_berechtigung", { grund }),
 });
+
+// ============================================================
+//  11.11.2026 · LOT G 3 — LE NUMÉRO D'UNE MAPPE NEUVE EST DEMANDÉ AU SERVEUR.
+//  Avant : `alle.length + 1` — deux appareils ouvrent la Mappe n° 7, et une
+//  Mappe retirée de la liste rendait son numéro à la suivante. Le calcul local
+//  reste le REPLI (interrupteur AUS, fonction absente, hors ligne), à l'octet ;
+//  le plancher envoyé est le plus haut numéro VU (compte ou suffixe), donc le
+//  serveur ne rend jamais un numéro déjà porté (lib/serverNummer.js).
+// ============================================================
+import { nummerZiehen, anfrageFuer } from "../../lib/serverNummer.js";
+export const mappeLaufBoden = (alle) => Math.max((alle || []).length,
+  ...(alle || []).map((m) => { const x = /^AM-\d{8}-(\d{1,7})$/.exec(String((m && m.id) || "")); return x ? Number(x[1]) : 0; }));
+export async function mappeLaufVergeben(alle, titel) {
+  const lokal = (alle || []).length + 1;
+  const n = await nummerZiehen({ domaene: "auditmappe", bereich: "", boden: mappeLaufBoden(alle), anfrage: anfrageFuer("auditmappe|" + String(titel || "")) });
+  return n || lokal;
+}

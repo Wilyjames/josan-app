@@ -496,7 +496,7 @@ const _roh = {
     const f = { id: rid(), name: clean(name), monat: clean(monat) || "",
       schicht: clean(schicht) || "", grund: clean(grund),
       // Le numéro naît AVEC le cas — jamais recalculé ensuite.
-      nummer: naechsteNummer(alt, clean(monat) || isoDay(new Date()).slice(0, 7)),
+      nummer: await fallNummerVergeben(alt, clean(monat) || isoDay(new Date()).slice(0, 7), [clean(name), clean(schicht), clean(grund)]),   // LOT G 3 (11.11.2026) : le serveur donne le numéro quand l'interrupteur est EIN ; sinon le calcul d'avant (fin du fichier)
       // Une échéance illisible n'est pas une échéance : on n'en garde aucune
       // plutôt qu'une fausse (même règle que `lib/dates.js#dayDate`).
       frist: /^\d{4}-\d{2}-\d{2}$/.test(clean(frist)) ? clean(frist) : "",
@@ -506,7 +506,7 @@ const _roh = {
       entscheidung: null, geklaertVon: null, geklaertTs: null,
       freigegebenVon: null, freigabeTs: null,
       von: akteur || "Lohn", createdAt: new Date().toISOString() };
-    await sSet(LOHN_KLAERUNG_KEY, [...alt, f]);
+    await sSet(LOHN_KLAERUNG_KEY, [...alt, f]); fallNummerErledigt(f.nummer, [f.name, f.schicht, f.grund]);
     await klaerungSpur("lohnklaerung_angelegt", f,
       // 18.10.2026 · train 4 — le motif exigé (l.480) voyage au premier étage
       // de la ligne (l'enveloppe le porte déjà, l.363) ; details le garde.
@@ -779,3 +779,26 @@ export const offeneFaelleFuerPerson = (liste, monat, name) => {
   if (!clean(name)) return offen;
   return offen.filter((f) => !clean(f.name) || gleicherName(f.name, name));
 };
+
+// ============================================================
+//  11.11.2026 · LOT G 3 — LE NUMÉRO D'UN CAS NEUF EST DEMANDÉ AU SERVEUR.
+//  `naechsteNummer` (le plus haut du mois + 1) reste l'autorité du REPLI et
+//  donne le plancher : le serveur (nummer_ziehen, 20261111107000) ne rend
+//  jamais un numéro déjà posé. Interrupteur AUS, fonction absente, hors ligne :
+//  le numéro local d'avant, à l'octet (lib/serverNummer.js).
+//  Le même geste rejoué par le repository (collision → relecture → rejeu)
+//  porte la même demande, donc le même numéro.
+//  Banc : src/__tests__/lot-g-1111/server-nummer.test.js
+// ============================================================
+import { nummerZiehen, anfrageFuer, anfrageErledigt } from "../../lib/serverNummer.js";
+const fallSignatur = (monat, teile) => "lohnklaerung|" + monat + "|" + JSON.stringify(teile || []);
+export async function fallNummerVergeben(liste, monat, teile) {
+  const lokal = naechsteNummer(liste, monat);
+  const m = NUMMER_RE.exec(lokal);
+  const lauf = await nummerZiehen({ domaene: "lohnklaerung", bereich: m[1], boden: Number(m[2]) - 1, anfrage: anfrageFuer(fallSignatur(m[1], teile)) });
+  return lauf ? fallNummerText(m[1], lauf) : lokal;
+}
+export function fallNummerErledigt(nummer, teile) {
+  const m = NUMMER_RE.exec(clean(nummer));
+  if (m) anfrageErledigt(fallSignatur(m[1], teile));
+}
