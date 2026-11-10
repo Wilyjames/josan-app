@@ -1,0 +1,52 @@
+{
+  "chatMerker.setzen": {
+    "objekt": "épingler une conversation de Team en tête de MA liste, ou la mettre dans MES Favoriten, et l'en sortir : une ligne team_chat_merker { profil, zeile, angeheftet_am, favorit_seit } — aucun message touché, aucune ligne jamais retirée",
+    "akteur": "disposition",
+    "ansicht": "team",
+    "schirm": "Team › Chats › ⌄ (menu de la ligne) › Chat anheften / Chat lösen / Zu Favoriten hinzufügen / Aus Favoriten entfernen ; aussi ⋮ de l'en-tête du fil ; puce « Favoriten »",
+    "anker": "team.zeile.menue.<id de la ligne> ; team.kopf.menue",
+    "funktion": [
+      "RPC|team_chat_merker_setzen(p_zeile text, p_art text, p_an boolean) → { zeile, angeheftet, favorit }",
+      "RPC|team_chat_merker_lesen() → [ { zeile, angeheftet_am, favorit }, … ]"
+    ],
+    "migration": "supabase/migrations/20261109112300_komm12_chat_merker.sql",
+    "eingabe": {
+      "zeile": "l'id de la ligne de la liste Team (team_chat_zeile_gueltig de 112000 = archivierbar côté client) ; Archiv Showroom refusé",
+      "art": "'anheften' | 'favorit'",
+      "an": "true = poser la marque, false = l'enlever"
+    },
+    "recht": {
+      "art": "konto",
+      "bereich": "team",
+      "quelle": "supabase/migrations/20261109112300_komm12_chat_merker.sql (team_chat_merker_setzen)",
+      "begruendung": "auth.uid() obligatoire et compte Dispo actif hors compte de test (team_dispo_konto) — sinon 42501. La porte n'écrit que la ligne de l'appelant (profil = auth.uid()) : personne ne marque pour un autre. Côté écran, nurLesen (vue d'un autre) et une migration absente (lecture null) n'offrent rien."
+    },
+    "doppel": {
+      "ergebnis": "ok",
+      "quelle": "insert … on conflict do nothing, puis select … for update de MA ligne ; pour épingler, verrou de toutes MES lignes avant de compter",
+      "zaehlt": "deux gestes en vol pour la même conversation écrivent la MÊME ligne (clé profil+zeile) ; deux épinglages en vol ne passent pas la borne de 3 ensemble."
+    },
+    "idempotenz": {
+      "verhalten": "rejouer le même geste ne change ni l'heure ni geaendert_am ; banc src/__tests__/komm-12/chat-merker-pglite.test.js ②",
+      "quelle": "supabase/migrations/20261109112300_komm12_chat_merker.sql"
+    },
+    "cas": {
+      "zweite": { "akteur": "une autre personne de la Dispo", "zeile": "la même conversation" },
+      "ergebnis": "ok",
+      "endzustand": "chacun a sa ligne : ce que Tom épingle, Eva ne le voit pas (banc ④)."
+    },
+    "garde": {
+      "borne": "au plus 3 conversations épinglées par personne (comme WhatsApp) → 22023 « Höchstens 3 angeheftete Chats » ; l'écran le dit avant l'appel (« Chat anheften (höchstens 3) »)",
+      "zeile": "mal formée ou art inconnue → 22023 avant tout écrit",
+      "tabelle": "RLS active, aucune politique, droits retirés à public/anon/authenticated : on ne passe que par les deux fonctions"
+    },
+    "audit": {
+      "aktion": "aucune ligne de Verlauf",
+      "begruendung": "rangement personnel d'une liste, sans effet pour quiconque d'autre ni sur les données métier — l'état et son heure (angeheftet_am, favorit_seit, geaendert_am) restent dans la table."
+    },
+    "glocke": [],
+    "erledigt": "décision A (10.11) : « Erledigt » d'un chat = « Archiviert » (112000) ; aucune table de plus.",
+    "rueckweg": "Chat lösen / Aus Favoriten entfernen remet l'heure à null ; la ligne reste. Aucun DELETE, aucun DROP dans la migration (banc ⑤).",
+    "client": "src/modules/dispoteam/komm/chatMerker.js ; kommAnsicht.js (mitMeinenMerkern, filtre favoriten) ; KommTeam.jsx (merkerPunkte, puce Favoriten)"
+  }
+}

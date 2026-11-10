@@ -22,7 +22,7 @@ import "./kommRahmen.css"; import { createPortal } from "react-dom";   // la fen
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { Ic, Ro, Av, Tick, AbtAv, TeamFadenKopf, Ruecknahme, VerweisKnopf } from "./kommTeile.jsx"; import { KommAudioAufnahme, KommAudioBlase } from "./KommAudio.jsx"; import KommAnhang from "./KommAnhang.jsx"; import { kommAudioSender } from "./kommAudio.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 APRÈS-A : Sprachnachricht + Anhang (montage seul)
-import { Menue, RechtsPanel } from "./KommMenue.jsx"; import NeueGruppe from "./NeueGruppe.jsx"; import { chatArchiv, archivierbar } from "./chatArchiv.js"; import { dmStumm } from "./dmStumm.js"; import WeiterleitenDialog from "./WeiterleitenDialog.jsx"; import NachrichtenInfo from "./NachrichtenInfo.jsx"; import { weiterQuelle, weiterText, weiterLesen, weiterZiele } from "./weiterleiten.js";   // KOMM-12 ④   // KOMM-12 ③ : archiver POUR MOI (20261109112000)   // KOMM-12 ③ : « Neue Gruppe » native
+import { Menue, RechtsPanel } from "./KommMenue.jsx"; import NeueGruppe from "./NeueGruppe.jsx"; import { chatArchiv, archivierbar } from "./chatArchiv.js"; import { chatMerker, angeheftetZahl, MAX_ANGEHEFTET } from "./chatMerker.js"; import { dmStumm } from "./dmStumm.js"; import WeiterleitenDialog from "./WeiterleitenDialog.jsx"; import NachrichtenInfo from "./NachrichtenInfo.jsx"; import { weiterQuelle, weiterText, weiterLesen, weiterZiele } from "./weiterleiten.js";   // KOMM-12 ④   // KOMM-12 ③ : archiver POUR MOI (20261109112000)   // KOMM-12 ③ : « Neue Gruppe » native
 import { verzeichnisSetzen, AVC, TY, ORDER, DUES, QUICK, EMO, FIX, tyVonArt, WALLS, chatZeilen, alleDringendUngelesen, blasen, uhr, avatarFarbe, nameFarbe, initialen, faelligAus, alleUntertitel, anforderungBezug, textTeile, ohneZeichen, kopfZahlen, kopfZuLesen, kopfZuSchreiben, mitgliederZeile, SEITEN } from "./kommAnsicht.js"; import { usePlatzhalter } from "./usePlatzhalter.js"; import { ueberlaufRef } from "../../gemeinsam/ueberlauf.js"; import VollbildLeiste from "./KommVollbild.jsx";
 import { dispoNachrichtenRepository } from "../repository.js";
 import { dispoKontenLesen } from "../kontenLeser.js";
@@ -566,14 +566,18 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const maFaeden = useMemo(() => (Array.isArray(msgs) ? maFaedenListe(maVerz, msgs, themen) : null), [msgs, maVerz, themen]);   // eslint-disable-line react-hooks/exhaustive-deps -- verzMa est résumé par verzSchluessel
   const [meinArchiv, setMeinArchiv] = useState(null);
   const archivLaden = useCallback(() => chatArchiv.lesen().then(setMeinArchiv), []);
+  // KOMM-12 ⑧ (112300) : mes chats épinglés et favoris (null = migration absente : rien d'offert, la liste ne change pas).
+  const [meineMerker, setMeineMerker] = useState(null);
+  const merkerLaden = useCallback(() => chatMerker.lesen().then(setMeineMerker), []);
+  useEffect(() => { if (!nurLesen) merkerLaden(); }, [merkerLaden, nurLesen]);
   useEffect(() => { archivLaden(); }, [archivLaden]);
   const [stummDm, setStummDm] = useState(null);   // KOMM-12 ③ : mes sourdines de conversations privées (uuid des partenaires)
   const stummLaden = useCallback(() => dmStumm.lesen().then(setStummDm), []);
   useEffect(() => { stummLaden(); }, [stummLaden]);
-  const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, meinArchiv,
-    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf, meinArchiv]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, filter, suche: q, archiv: q ? null : false, meinArchiv,
-    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf, filter, q, meinArchiv]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const zeilenAlle = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, meinArchiv, meineMerker,
+    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf, meinArchiv, meineMerker]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const zeilen = useMemo(() => chatZeilen({ alle: alleInfo, gruppe, gruppeU, ich, jetzt, showroom, teamGruppen: tGruppen, brett: brett.liste, eingaenge, baustellen, abteilungName, maFaeden, alleProfil: alleProf, filter, suche: q, archiv: q ? null : false, meinArchiv, meineMerker,
+    gespraeche: alleK.gespraeche.map((k) => ({ ...k, anzeige: wer(k) })) }), [alleInfo.nachrichten.length, alleAntwort, gruppe, gruppeU, ich, jetzt, showroom, alleK, gStand, gGelesen, brett.liste, eingaenge, baustellen, maFaeden, alleProf, filter, q, meinArchiv, meineMerker]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zeilenArchiv = zeilenAlle.filter((z) => z.archiviert);
   const chatsU = zeilenAlle.filter((z) => z.u > 0 && !z.archiviert).length;
   const kopf = kopfZahlen({ zahl, chatsU, archivU: zeilenAlle.filter((z) => z.u > 0 && z.archiviert).length, dringend: zeilenAlle.some((z) => z.u > 0 && z.urg), railFest: !mobil && typeof window !== "undefined" && window.innerWidth >= 1024 });   // A (a) 09.11 : le rail reste au bureau
@@ -860,7 +864,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (cur.startsWith("g:")) await gOeffnen(cur.slice(2)).catch(() => null);
     if (toast) toast(ok === ziele.length ? tt("Weitergeleitet") : tt("Nicht an alle Chats weitergeleitet") + " (" + ok + "/" + ziele.length + ")", ok === ziele.length ? undefined : "err");
   };
-  const kopfMehr = nurLesen ? []
+  const kopfMehrBasis = nurLesen ? []
     : cur === FIX.team ? [{ k: "stumm", i: "mute", l: gruppe.stumm ? "Stummschaltung aufheben" : "Stummschalten", tun: () => mit(async () => { await dispoGruppeRepository.stumm(meinIch, !gruppe.stumm); gruppeAnkuendigen(); await gruppeLaden(); }, "Nicht gespeichert") }]
     : kollege && kollege.id && stummDm ? [{ k: "stumm", i: "mute", l: stummDm.has(String(kollege.id)) ? "Stummschaltung aufheben" : "Stummschalten", tun: () => mit(async () => { await dmStumm.setzen(kollege.id, !stummDm.has(String(kollege.id))); await stummLaden(); }, "Nicht gespeichert") }]
     : gId ? [{ k: "verlassen", i: "back", l: "Gruppe verlassen", tun: async () => { if (!(await bestaetigt("Diese Gruppe verlassen?"))) return; mit(async () => { await gruppenServer.verlassen(gId); setRechts(""); setCur(""); setAnsicht("list"); await gLaden(); if (toast) toast(tt("Gruppe verlassen")); }, "Nicht verlassen"); } }]
@@ -917,12 +921,28 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const archivPunkt = (z) => (nurLesen || !meinArchiv || !z || !archivierbar(z.id) || (z.archiviert && !z.persoenlich) ? null
     : z.archiviert ? { k: "entarchivieren", i: "archive", l: "Archivierung aufheben", tun: () => archivieren(z, false) }
     : { k: "archivieren", i: "archive", l: "Chat archivieren", tun: () => archivieren(z, true) });
+  // KOMM-12 ⑧ : épingler (3 au plus — le serveur tranche) et Favoriten, POUR MOI SEUL. Ganzes Team / Alle / Brett sont déjà épinglés d'office.
+  const merken = (z, art, an) => mit(async () => { await chatMerker.setzen(z.id, art, an); await merkerLaden();
+    if (toast) toast(tt(art === "anheften" ? (an ? "Chat angeheftet" : "Chat gelöst") : (an ? "Zu Favoriten hinzugefügt" : "Aus Favoriten entfernt"))); }, "Nicht gespeichert");
+  const merkerPunkte = (z) => {
+    if (nurLesen || !meineMerker || !z || !archivierbar(z.id) || z.archiviert) return [];
+    const m = meineMerker.get(z.id) || {}, voll = angeheftetZahl(meineMerker) >= MAX_ANGEHEFTET;
+    return [
+      m.angeheftet_am ? { k: "loesen", i: "pin", l: "Chat lösen", tun: () => merken(z, "anheften", false) }
+        : z.pin ? null
+        : voll ? { k: "anheften", i: "pin", l: "Chat anheften (höchstens 3)", tun: () => { if (toast) toast(tt("Höchstens 3 angeheftete Chats — erst einen lösen"), "warn"); } }
+        : { k: "anheften", i: "pin", l: "Chat anheften", tun: () => merken(z, "anheften", true) },
+      m.favorit ? { k: "favorit-weg", i: "star", l: "Aus Favoriten entfernen", tun: () => merken(z, "favorit", false) }
+        : { k: "favorit", i: "star", l: "Zu Favoriten hinzufügen", tun: () => merken(z, "favorit", true) },
+    ].filter(Boolean);
+  };
+  const kopfMehr = [...kopfMehrBasis, ...merkerPunkte(zeile)];   // KOMM-12 ⑧ : épingler / Favoriten aussi dans le ⋮ du fil
   const zeilenPunkte = (z) => {
     const ungelesen = z.u > 0 || marke.has(z.id);
     return [{ k: "oeffnen", i: "chats", l: "Chat öffnen", tun: () => oeffnen(z.id) },
       ungelesen ? (gelesenKann(z) || marke.has(z.id) ? { k: "gelesen", i: "checks", l: "Als gelesen markieren", tun: () => zeileGelesen(z) } : null)
         : { k: "ungelesen", i: "unread", l: "Als ungelesen markieren", tun: () => markeSetzen(z.id, true) },
-      archivPunkt(z)].filter(Boolean);
+      ...merkerPunkte(z), archivPunkt(z)].filter(Boolean);
   };
   const linksPunkte = () => [
     ...(gStand && gStand.darf_anlegen === false ? [] : [{ k: "neu", i: "group", l: "Neue Gruppe", tun: () => setPanel(nurLesen ? "new" : "grp") }]),
@@ -1027,7 +1047,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
         : <button type="button" onClick={pushAktivieren} data-anker="team.push.ja">{tt("Auf diesem Gerät aktivieren ›")}</button>}</span>
       <button className="ib x" aria-label={tt("Später")} onClick={() => setSpaeter(true)} data-anker="team.push.zu"><Ic n="x" /></button></div>}
     <label className="search"><Ic n="search" /><input id="lq" placeholder={tt("Suchen")} aria-label={tt("Chats durchsuchen")} value={q} onChange={(e) => setQ(e.target.value)} /></label>
-    <div className="chips">{[["alle", "Alle"], ["ungelesen", "Ungelesen" + (chatsU ? " " + chatsU : "")], ["gruppen", "Gruppen"], ["aufgaben", "Aufgaben"]].map(([k, l]) => (
+    <div className="chips">{[["alle", "Alle"], ["ungelesen", "Ungelesen" + (chatsU ? " " + chatsU : "")], ["gruppen", "Gruppen"], ["aufgaben", "Aufgaben"], ...(meineMerker ? [["favoriten", "Favoriten"]] : [])].map(([k, l]) => (
       <button key={k} className="chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{tt(l)}</button>))}</div>
     </div>
     <div className="km-online" role="group" aria-label={tt("Jetzt online")} data-anker="team.online">

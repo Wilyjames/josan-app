@@ -159,7 +159,7 @@ export function dringendUngelesen(g) { return !!g && Number(g.dringend_ungelesen
 /** B10 : Alle Mitarbeiter — un message Dringend (team_alle_lesen, 260600) que je n'ai pas lu et pas écrit. */
 export function alleDringendUngelesen(nachrichten) { return (Array.isArray(nachrichten) ? nachrichten : []).some((n) => n && n.dringend === true && !n.gelesen && !n.mein && !n.zurueckgezogen); }
 
-export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, maFaeden = null, alleProfil = null, abteilungName = () => "", meinArchiv = null } = {}) {
+export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche = [], teamGruppen = [], showroom = [], ich = {}, jetzt = Date.now(), filter = "alle", suche = "", archiv = null, brett = null, eingaenge = null, baustellen = null, maFaeden = null, alleProfil = null, abteilungName = () => "", meinArchiv = null, meineMerker = null } = {}) {
   // HOTFIX 09.11 (Wilfrid, via A) : DEUX CÔTÉS, jamais mélangés — `seite` "dispo" (Büro : Ganzes Team, collègues, groupes
   //  Dispo, Archiv) puis "ma" (Alle Mitarbeiter, Brett, chantiers, fils des Mitarbeiter). Le tri par dernier message se fait
   //  DANS chaque côté ; les épinglés restent en tête de LEUR côté.
@@ -234,7 +234,8 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     mein: false, u: 0, urg: false, leer: !sr.length, archiviert: true });
   // les deux côtés, dans l'ordre : Dispo puis Mitarbeiter (sort stable : épinglés, puis le plus récent d'abord, gardés)
   // HOTFIX 09.11 (Wilfrid, 21:53) : TROIS côtés — Disposition, Mitarbeiter, Baustellen (les chats de chantier ont le leur)
-  const getrennt = mitMeinemArchiv([...zeilen.filter((z) => z.seite !== "ma" && z.seite !== "bs"), ...zeilen.filter((z) => z.seite === "ma"), ...zeilen.filter((z) => z.seite === "bs")], meinArchiv);
+  const gemerkt = mitMeinenMerkern(zeilen, meineMerker);   // KOMM-12 ⑧ (112300) : mes épinglés en tête de leur côté, mes favoris
+  const getrennt = mitMeinemArchiv([...gemerkt.filter((z) => z.seite !== "ma" && z.seite !== "bs"), ...gemerkt.filter((z) => z.seite === "ma"), ...gemerkt.filter((z) => z.seite === "bs")], meinArchiv);
   const q = String(suche || "").trim().toLowerCase();
   // « Archiviert » (chatsPanel de la maquette) : `archiv` true = seulement les archivés, false = seulement les autres, null = tous.
   return getrennt.filter((z) => {
@@ -243,6 +244,7 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
     if (filter === "ungelesen") return z.u > 0;
     if (filter === "gruppen") return z.art !== "dm" && z.art !== "ma";
     if (filter === "aufgaben") return !!z.aufgabe;
+    if (filter === "favoriten") return !!z.favorit;
     return true;
   });
 }
@@ -252,6 +254,19 @@ export function chatZeilen({ alle = null, gruppe = null, gruppeU = 0, gespraeche
 export function mitMeinemArchiv(zeilen, meine) {
   if (!meine || !meine.size) return zeilen;
   return zeilen.map((z) => (meine.has(z.id) && !z.archiviert ? { ...z, archiviert: true, persoenlich: true } : z));
+}
+
+/** KOMM-12 lot ⑧ (20261109112300) : MES marques. Un chat que j'épingle porte l'épingle et monte juste après les fils fixes
+ *  (Ganzes Team, Alle, Brett — déjà épinglés d'office), le plus récemment épinglé d'abord ; l'ordre du reste ne bouge pas.
+ *  `favorit` sert la puce « Favoriten ». Sans marques : la liste telle quelle. */
+export function mitMeinenMerkern(zeilen, merker) {
+  if (!merker || !merker.size) return zeilen;
+  return zeilen.map((z, i) => {
+    const m = merker.get(z.id), fest = !!z.pin;
+    const neu = m ? { ...z, favorit: !!m.favorit, ...(m.angeheftet_am && !fest ? { pin: true, angeheftet: m.angeheftet_am } : {}) } : z;
+    return { z: neu, i, rang: fest ? 0 : neu.angeheftet ? 1 : 2 };
+  }).sort((a, b) => a.rang - b.rang || (a.rang === 1 ? String(b.z.angeheftet).localeCompare(String(a.z.angeheftet)) : 0) || a.i - b.i)
+    .map((x) => x.z);
 }
 
 /** HOTFIX 09.11 : le titre de chaque côté de la liste des chats. */
