@@ -888,7 +888,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
                       styles.js) et `aria-pressed` porte le même fait au
                       lecteur d'écran. La classe, elle, ne bouge pas — le banc
                       a9-ronde8 la lit mot pour mot. */}
-                  {!wacheFehler && <button className={"btn-ghost sm no-print" + (pflichtFuerAlle(t) ? " fp-typ-on" : "")}
+                  {wacheFehler ? <span className={pflichtFuerAlle(t) ? "kf-chip orange no-print" : "no-print"} data-anker="verwaltung.dokument-typ-pflicht-lesen">{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</span> : <button className={"btn-ghost sm no-print" + (pflichtFuerAlle(t) ? " fp-typ-on" : "")}
                     aria-pressed={!!pflichtFuerAlle(t)}
                     title={pflichtFuerAlle(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
                     onClick={() => pflichtUmschalten(t)} data-anker="verwaltung.verwaltung.dokument-typ-pflicht-umschalten">{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</button>}
