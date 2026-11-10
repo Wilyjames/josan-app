@@ -1010,7 +1010,7 @@ export function RentabilitaetTab({ ctx, goto }) {
   // Un lecteur qui additionnait les colonnes ne retombait pas sur les Kosten.
   // La colonne porte désormais le nom du poste, celui de l'aide juste au-dessus.
   const ol = lohnUnbekannt ? " " + tt(OHNE_LOHN_WORT) : "";   // mod-statistik 15 (11.11.2026) : PDF et Excel sortaient « Lohn 0,00 », Gewinn et Marge comme des faits pour le profil sans Lohn
-  const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), tt(lohnUnbekannt ? LOHN_NICHT_SICHTBAR : "Lohn"), tt("Kraftstoff"), tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten") + ol, tt("Gewinn") + ol, tt("Marge %") + ol];
+  const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), lohnUnbekannt === true ? tt(LOHN_NICHT_SICHTBAR) : tt("Lohn"), tt("Kraftstoff"), tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten") + ol, tt("Gewinn") + ol, tt("Marge %") + ol];
   const summeRow = res.summe;
   // R3.3 : les seaux « ohne Baustelle » sont dans la Summe — PDF et Excel les portent en lignes, comme le CSV.
   const exportZeilen = [...res.zeilen, ...seauExportZeilen(res)];
