@@ -516,7 +516,7 @@ export function antwortenGesehen(msgs, ich, kollege, jetzt = new Date().toISOStr
   return liste(msgs).map((m) => (m && ids.has(m.id) ? { ...m, antwort: { ...m.antwort, gesehen: jetzt } } : m));
 }
 /** Der Stand einer Aufgabe in der Blase. */
-export function aufgabeErledigtSetzen(msgs, id, jetzt = new Date().toISOString()) {
+/** 11.11 (Audit K14) : gibt es in meinem Faden mit dem Kollegen eine Aufgabe, die noch offen ist ? (die Puce « Aufgaben » der Liste) */ export const offeneAufgabeMit = (msgs, ich, kollege, jetzt = Date.now()) => faden(msgs, ich, kollege, jetzt).some((m) => m.art === "aufgabe" && !m.zurueckgezogen && !(m.aufgabe && m.aufgabe.status === "erledigt")); export function aufgabeErledigtSetzen(msgs, id, jetzt = new Date().toISOString()) {
   return liste(msgs).map((m) => (m && m.id === id && m.aufgabe && m.aufgabe.id ? { ...m, aufgabe: { ...m.aufgabe, status: "erledigt", erledigtAm: jetzt } } : m));
 }
 

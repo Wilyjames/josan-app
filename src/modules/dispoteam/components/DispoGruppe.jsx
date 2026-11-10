@@ -132,7 +132,7 @@ export default function DispoGruppe({ ich = { email: "", kontoId: "" }, gruppe =
         {zitat && <div className="dt-zitat-band" data-anker="dispoteam.zitat.band"><DtIcon name="antworten" groesse={16} />
           <span className="dt-zitat-band-t"><b>{tt("Antwort an")} {zitatName(zitat, meinIch)}</b><span>{zitat.text}</span></span>
           <button type="button" className="dt-datei-weg" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>×</button></div>}
-        {emojiOffen && <EmojiWahl onWahl={(e) => { setText(text + e); setEmojiOffen(false); }} onZu={() => setEmojiOffen(false)} />}
+        {emojiOffen && <EmojiWahl onWahl={(e) => { const ta = taRef.current, a = ta && Number.isInteger(ta.selectionStart) ? ta.selectionStart : text.length, b = ta && Number.isInteger(ta.selectionEnd) ? ta.selectionEnd : text.length; setText(text.slice(0, a) + e + text.slice(b)); setEmojiOffen(false); }} onZu={() => setEmojiOffen(false)} />}
         <div className="dt-eingabe">
           {audioAn && <AudioAufnahme tt={tt} onAufnahme={audioSenden} onPhase={setAudioPhase} />}
           {!nimmtAuf && <button type="button" className="dt-klammer" aria-label={tt("Emoji")} data-anker="dispoteam.emoji" onClick={() => setEmojiOffen((x) => !x)}><DtIcon name="smiley" groesse={20} /></button>}

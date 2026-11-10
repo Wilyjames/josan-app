@@ -44,7 +44,7 @@ const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypt
 const profilLabel = (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition"));
 const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));   // 06.11 : nie die Adresse
 
-const vorschauText = (v) => (v.mein ? tt("Du") + ": " : "") + (v.art ? tt(v.art) + ": " : "") + (v.inhalt || "");
+const vorschauText = (v) => (v.mein ? tt("Du") + ": " : "") + (v.art ? tt(v.art) + ": " : "") + (v.inhalt || (v.art ? "" : tt("Nachricht zurückgenommen")));   // 11.11 (Audit B10) : nie « Du: » ohne etwas dahinter
 
 function KollegeZeile({ k, an, onWahl, status = null, reaktion = null }) {
   const v = k.letzte;
@@ -102,7 +102,7 @@ function GruppeZeile({ an, onWahl, info, tab = false }) {
       <span className="dt-zeile-text">
         {/* 07.11 · Team : le même fil (gruppe:dispo, mêmes membres, mêmes droits), sous le nom voulu par Wilfrid. */}
         <b className="dt-zeile-name">{tab ? tt("Ganzes Team") : tt("Dispo")} <span className="dt-gruppe-marke">{tt("Gruppe")}</span></b>
-        <span className={"dt-zeile-profil dt-vorschau" + (info.ungelesen > 0 ? " dt-neu" : "")}>{v ? (v.fromName ? v.fromName.split(" ")[0] + ": " : "") + (v.text || "") : tab ? tt("Alle in der Disposition sehen alles") : tt("Die ganze Disposition")}</span>
+        <span className={"dt-zeile-profil dt-vorschau" + (info.ungelesen > 0 ? " dt-neu" : "")}>{v ? (v.fromName ? v.fromName.split(" ")[0] + ": " : "") + (v.text || v.titel || "") : tab ? tt("Alle in der Disposition sehen alles") : tt("Die ganze Disposition")}</span>
       </span>
       <span className="dt-zeile-rechts">
         {info.ungelesen > 0 && <span className="dt-zahl" aria-label={info.ungelesen + " " + tt("ungelesen")}>{info.ungelesen > 99 ? "99+" : info.ungelesen}</span>}
@@ -215,7 +215,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
   const [mehr, setMehr] = useState(false);
   const druck = useLangDruck(() => setLeiste(true));
   const reagierbar = !lokal && !plan;
-  const reagieren = (e) => { setLeiste(false); setMehr(false); h.onReagieren(m, e); };
+  const reagieren = (e) => { setLeiste(false); setMehr(false); h.onReagieren(m, e); };   useEffect(() => { if (!leiste || typeof document === "undefined") return undefined; const zu = (e) => { if (!(e.target && e.target.closest && e.target.closest(".dt-reakt-leiste,.dt-emoji-wahl"))) setLeiste(false); }; document.addEventListener("pointerdown", zu); return () => document.removeEventListener("pointerdown", zu); }, [leiste]);   // 11.11 (Audit B8) : ein Tipp daneben schließt die Leiste der Reaktionen
   // h2-bis : zurückgenommen — die Blase bleibt, ohne Inhalt, ohne Reaktionen.
   if (m.zurueckgezogen) return (
     <div className={"dt-msg" + (mein ? " dt-mein" : "")} data-anker={"dispoteam.nachricht." + m.id} data-msg-id={m.id}>
@@ -415,7 +415,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
     const meta = await audioSpeichern(aufnahme.blob, aufnahme);
     const a = audioNachricht(meta);
     const r = await dispoNachrichtenRepository.senden({
-      id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name,
+      id: aufnahme.sendeId || (aufnahme.sendeId = neueId()), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name,   // 11.11 (Audit B4) : dieselbe Aufnahme = dieselbe Id
       an: [{ email: kollege.email, id: kollege.id }], text: a.text, art: a.art, audio: a.audio, dringend, zitat,
     });
     if (r && r.liste) onListe(r.liste);
@@ -427,9 +427,9 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
     if (busy) return;
     const t = text.trim();
     if (art === "verweis" && !verweis) { toast && toast(tt("Verweis wählen"), "warn"); return; }
-    if (!t && !datei && art !== "aufgabe" && art !== "verweis") { toast && toast(tt(art === "frage" ? "Frage eingeben" : "Nachricht eingeben"), "warn"); return; }
+    if (!t && (art === "frage" || !(datei && DATEI_ARTEN.includes(art))) && art !== "aufgabe" && art !== "verweis") { toast && toast(tt(art === "frage" ? "Frage eingeben" : "Nachricht eingeben"), "warn"); return; }
     if ((art === "empfehlung" || art === "aufgabe") && !titel.trim()) { toast && toast(tt(art === "aufgabe" ? "Titel der Aufgabe fehlt" : "Titel der Empfehlung fehlt"), "warn"); return; }
-    if (art === "erinnerung" && !erinTag) { toast && toast(tt("Zeitpunkt der Erinnerung fehlt"), "warn"); return; }
+    if (art === "frage" && new Set(antworten.map((x) => String(x || "").trim()).filter(Boolean)).size < 2) { toast && toast(tt("Zwei bis vier Antworten"), "warn"); return; }   /* 11.11 (Audit B9) : nie still « Ja / Nein » an Stelle der getippten Antworten */ if (art === "erinnerung" && !erinTag) { toast && toast(tt("Zeitpunkt der Erinnerung fehlt"), "warn"); return; }
     setBusy(true);
     try {
       const an = art === "erinnerung" && fuerMich ? [{ email: ich.email, id: ich.kontoId }] : [{ email: kollege.email, id: kollege.id }];
@@ -552,7 +552,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
       {kollege.ehemalig ? <p className="dt-composer dt-nur-lesen" data-anker="dispoteam.nur-lesen">{tt("Nicht mehr in der Disposition — dieses Gespräch ist nur noch zu lesen.")}</p> : <div className="dt-composer">
         <div className="dt-arten" role="tablist" aria-label={tt("Art")} data-anker="dispoteam.arten">
           {arten.map((a) => <button key={a} type="button" role="tab" aria-selected={art === a} className={"dt-art" + (art === a ? " an" : "")}
-            onClick={() => setArt(a)} data-anker={"dispoteam.art." + a}><DtIcon name={ART_ICON[a]} groesse={15} />{tt(ART_WORT[a])}</button>)}
+            onClick={() => { setArt(a); if (a !== art) setAudioPhase("bereit"); }} data-anker={"dispoteam.art." + a}><DtIcon name={ART_ICON[a]} groesse={15} />{tt(ART_WORT[a])}</button>)}
         </div>
         {(art === "empfehlung" || art === "aufgabe") && <input className="inp dt-titel" maxLength={TITEL_MAX} placeholder={tt(art === "aufgabe" ? "Titel der Aufgabe" : "Titel der Empfehlung")} value={titel} onChange={(e) => setTitel(e.target.value)} />}
         {art === "empfehlung" && bezug && bezug.view && <label className="dt-bezug-wahl"><input type="checkbox" checked={mitBezug} onChange={(e) => setMitBezug(e.target.checked)} /><span>{tt("Bezug auf diesen Bildschirm")}: <b>{tt(bezug.titel || bezug.view)}</b></span></label>}
@@ -562,7 +562,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           {antworten.map((a, i) => <input key={i} className="inp" maxLength={40} value={a} aria-label={tt("Antwort") + " " + (i + 1)}
             onChange={(e) => setAntworten(antworten.map((x, j) => (j === i ? e.target.value : x)))} />)}
           {antworten.length < ANTWORTEN_MAX && <button type="button" className="dt-art" onClick={() => setAntworten([...antworten, ""])}><DtIcon name="plus" groesse={14} />{tt("Antwort")}</button>}
-          {antworten.length > 2 && <button type="button" className="dt-art" onClick={() => setAntworten(antworten.slice(0, -1))}>−</button>}
+          {antworten.length > 2 && <button type="button" className="dt-art" onClick={() => setAntworten(antworten.slice(0, -1))} aria-label={tt("Antwort entfernen")}>−</button>}
         </div>}
         {art === "erinnerung" && <div className="dt-felder"><label>{tt("Am")}<DatumFeld className="inp" value={erinTag} onChange={(e) => setErinTag(e.target.value)} /></label>
           <label>{tt("Um")}<ZeitFeld className="inp" value={erinZeit} onChange={(e) => setErinZeit(e.target.value)} /></label>
@@ -660,7 +660,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
   if (start !== startAlt) { setStartAlt(start); if (start) setGewaehlt(em(start)); }
   useEffect(() => {
     if (modus === "tab") return undefined;   // 07.11 · Team : un onglet ne se ferme pas
-    const f = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose(); };
+    const f = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !(e.target && e.target.closest && e.target.closest("textarea,.dt-composer input"))) onClose(); };   // 11.11 (Audit B12) : Escape im Entwurf schließt das Fenster nicht
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, [onClose, modus]);

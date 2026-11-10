@@ -2,7 +2,7 @@
 // que rien ne distingue. Un prénom en double porte maintenant le rôle (ou, sans rôle, l'initiale du nom).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { mitgliederZeile } from "../komm/kommAnsicht.js";
 
 describe("audit 10.11 écrans m5 — homonymes distingués", () => {
@@ -18,7 +18,7 @@ describe("audit 10.11 écrans m5 — homonymes distingués", () => {
     expect(mitgliederZeile(["Ivan Ivanov", "Olga Petrova"])).toBe("Ivan, Olga, Du");
   });
   it("« Ganzes Team » passe le rôle des membres", () => {
-    const q = readFileSync(resolve(__dirname, "../komm/KommTeam.jsx"), "utf8");
+    const q = readFileSync(fileURLToPath(new URL("../komm/KommTeam.jsx", import.meta.url)), "utf8");
     expect(q).toMatch(/untertitel = mitgliederZeile\(\(gruppe\.mitglieder \|\| \[\]\)[^\n]*rolle: x\.drole \? DROLE_LABEL\[x\.drole\]/);
   });
 });

@@ -2,7 +2,7 @@
 //  06.11.2026 · DISPO-TEAM — die Bausteine der modernen Nachricht (Teil 4) :
 //  Haken mit Quittung, Reaktionen, Emoji-Wähler, Status-Wähler, Zitat.
 // ============================================================
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 import { useLangDruck } from "../hooks.js";
 import { tt } from "../../../i18n.js";
 import DtIcon from "./DtIcon.jsx";
@@ -16,7 +16,7 @@ export function Haken({ m, kollege, lokal = null, onNochmal, stand: standVorgabe
   const [offen, setOffen] = useState(false);
   // 06.11 · Gruppe : Stand und « Gelesen von … » kommen von außen (gruppeHaken / gruppeInfo).
   const stand = lokal === "wartet" || lokal === "fehler" ? lokal : standVorgabe || hakenStand(m, kollege, lokal);
-  const druck = useLangDruck(() => setOffen((x) => !x));
+  const lang = useRef(false); const druck = useLangDruck(() => { lang.current = true; setOffen(true); });   // 11.11 (Audit B7) : ein langer Druck öffnet — der Klick danach schließt nicht wieder
   if (stand === "fehler") return (
     <span className="dt-haken dt-haken-fehler" data-haken="fehler">
       <DtIcon name="warn" groesse={14} /><button type="button" className="dt-nochmal" onClick={onNochmal}>{tt("erneut senden")}</button>
@@ -25,7 +25,7 @@ export function Haken({ m, kollege, lokal = null, onNochmal, stand: standVorgabe
   const info = stand === "wartet" ? tt("In der Warteschlange") : infoVorgabe != null ? infoVorgabe : quittungText(m, kollege);
   return (
     <span className={"dt-haken dt-haken-" + stand} data-haken={stand} title={info} role="img" aria-label={tt(HAKEN_WORT[stand]) + (info ? " — " + info : "")}
-      tabIndex={0} {...druck} onClick={() => setOffen((x) => !x)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOffen((x) => !x); } }}>
+      tabIndex={0} {...druck} onClick={() => { if (lang.current) { lang.current = false; return; } setOffen((x) => !x); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOffen((x) => !x); } }}>
       <DtIcon name={stand === "wartet" ? "uhr" : stand === "gesendet" ? "haken" : "haken2"} groesse={stand === "wartet" ? 12 : 16} />
       {offen && <span className="dt-quittung-info" role="status">{info}</span>}
     </span>
@@ -69,7 +69,7 @@ function EmojiWahlRoh({ onWahl = () => {}, onZu, anker = "dispoteam.emojis" }) {
       <input type="search" className="inp dt-emoji-suche" value={q} autoFocus placeholder={tt("Emoji suchen (z. B. daumen, baustelle, kaffee)")}
         aria-label={tt("Emoji suchen")} onChange={(e) => setQ(e.target.value)} />
       {!q.trim() && <div className="dt-emoji-gruppen" role="tablist">
-        <button type="button" role="tab" aria-selected={gruppe === "zuletzt"} className={"dt-emoji-tab" + (gruppe === "zuletzt" ? " an" : "")} title={tt("Zuletzt")} onClick={() => setGruppe("zuletzt")}><DtIcon name="uhr" groesse={16} /></button>
+        <button type="button" role="tab" aria-selected={gruppe === "zuletzt"} className={"dt-emoji-tab" + (gruppe === "zuletzt" ? " an" : "")} title={tt("Zuletzt")} aria-label={tt("Zuletzt")} onClick={() => setGruppe("zuletzt")}><DtIcon name="uhr" groesse={16} /></button>
         {EMOJI_GRUPPEN.map((g) => <button key={g.id} type="button" role="tab" aria-selected={gruppe === g.id} title={tt(g.wort)} aria-label={tt(g.wort)}
           className={"dt-emoji-tab" + (gruppe === g.id ? " an" : "")} onClick={() => setGruppe(g.id)}>{g.zeichen}</button>)}
       </div>}
@@ -86,7 +86,7 @@ export const EmojiWahl = memo(EmojiWahlRoh);
 export function StatusWahl({ jetzig, onSpeichern, onZu }) {
   const [text, setText] = useState((jetzig && jetzig.text) || "");
   const [emoji, setEmoji] = useState((jetzig && jetzig.emoji) || "");
-  const [dauer, setDauer] = useState("heute");
+  const [dauer, setDauer] = useState(jetzig && !jetzig.bis ? "offen" : "heute");   // 11.11 (Audit B6) : ein Status « bis ich es ändere » läuft nach einer Korrektur nicht plötzlich um 23:59 ab
   const [wahl, setWahl] = useState(false);
   return (
     <div className="dt-status-wahl" role="dialog" aria-label={tt("Mein Status")} data-anker="dispoteam.status.wahl"
