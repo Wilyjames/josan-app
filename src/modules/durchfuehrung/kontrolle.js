@@ -18,7 +18,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { zeitAnders } from "./differenz.js";   // MOD-DF-1111 ① : « 7:00 » et « 07:00 » sont la même heure
 import { statusWirkung } from "../../lib/lohn.js";
 import { korrekturKontext } from "./repository.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
@@ -41,8 +41,8 @@ export const KONTROLL_STATUS = [
 /** Écart d'une personne entre plan et réalité (fonde « Abweichung gemeldet »). */
 const hatAbweichung = (p) =>
   !!(p.nichtDurchgefuehrt || p.anwesend === "abwesend" || p.ersatz
-    || (p.real && ((p.real.von && p.real.von !== p.geplant.von)
-      || (p.real.bis && p.real.bis !== p.geplant.bis))));
+    || (p.real && ((p.real.von && zeitAnders(p.real.von, (p.geplant || {}).von))
+      || (p.real.bis && zeitAnders(p.real.bis, (p.geplant || {}).bis)))));
 
 /** Le statut de contrôle d'UN groupe (Kasten-jour) de praesenzVergleich.
  *  `klaerungen` : les Klärungen de CE ref ; `elk` : l'entrée state:elkontrolle. */
