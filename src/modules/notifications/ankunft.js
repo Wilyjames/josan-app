@@ -47,3 +47,20 @@ export function titelMitZahl(titel, anzahl) {
   if (!(anzahl > 0)) return roh;
   return `(${anzahl > 99 ? "99+" : anzahl}) ${roh}`;
 }
+
+// ------------------------------------------------------------
+//  Audit 11.11.2026 · mod-notifications — LA MÉMOIRE DES ARRIVÉES APPARTIENT
+//  À UN DESTINATAIRE. La cloche de la Disposition reste montée quand on change
+//  de profil (Lohn → Verwaltung, App.jsx `setSession`) : elle gardait
+//  l'ensemble « déjà vu » du profil d'AVANT, et toute la liste non lue du
+//  profil d'APRÈS passait pour arrivée à l'instant — la cloche se balançait et
+//  annonçait « 12 neue Benachrichtigungen » pour des avis vieux de trois jours.
+//  `schluessel` = la clé du destinataire (notifKey). Autre clé : la première
+//  liste lue de CE destinataire n'est pas une arrivée, exactement comme au
+//  chargement.
+// ------------------------------------------------------------
+export function ankunftFuer(gemerkt, schluessel, liste) {
+  const gleich = !!gemerkt && gemerkt.schluessel === schluessel;
+  const r = neueAnkuenfte(gleich ? gemerkt.gesehen : null, liste);
+  return { schluessel, gesehen: r.gesehen, neu: r.neu };
+}

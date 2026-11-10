@@ -13,10 +13,10 @@ import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
 import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { usePostfach } from "../postfach.js";
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
-import { notificationsRepository } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
+import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
-import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
+import { ankunftFuer, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
 const RUF_MS = 9000; /* audit 11.11 : la marque « lu » d'un clic qui OUVRE échoue sans bruit (l'écran s'ouvre quand même), mais plus jamais en rejet non attrapé */ const leise = (p) => { Promise.resolve(p).catch((e) => console.warn("[glocke] Lesemarke", e)); };
@@ -83,9 +83,9 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const [ruf, setRuf] = useState(null);
   if (bereit && list !== vorListe) {
     setVorListe(list);
-    const r = neueAnkuenfte(gesehen, list);
-    setGesehen(r.gesehen);
-    if (gesehen && quittiert && !open && r.neu.length)
+    const r = ankunftFuer(gesehen, notifKey(who), list);   // audit 11.11 : la mémoire des arrivées appartient à UN destinataire — changer de profil n'est pas une arrivée
+    setGesehen(r);
+    if (gesehen && gesehen.schluessel !== r.schluessel) setRuf(null); else if (gesehen && quittiert && !open && r.neu.length)
       setRuf((alt) => ({ liste: r.neu, nr: (alt ? alt.nr : 0) + 1 }));
   }
   useEffect(() => {
