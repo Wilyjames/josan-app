@@ -75,8 +75,9 @@ describe("ModulNavigation · tiroir de filtres (360 × 740)", () => {
     const buero = await c.seite(skript, { css, breite: 1280, hoehe: 900 });
     expect(await buero.locator("[role=dialog]").count()).toBe(0);
     await buero.focus("#davor");
-    for (let i = 0; i < 12; i++) await buero.keyboard.press("Tab");
-    expect(await buero.evaluate(() => document.activeElement.id)).toBe("danach");   // on traverse et on sort
+    const weg = [];
+    for (let i = 0; i < 12 && weg[weg.length - 1] !== "danach"; i++) { await buero.keyboard.press("Tab"); weg.push(await buero.evaluate(() => document.activeElement.id || document.activeElement.textContent.trim() || document.activeElement.type)); }
+    expect(weg).toEqual(["search", "Alle", "Ausgabe", "Rückgabe", "Baustelle", "KW", "danach"]);   // on traverse dans l'ordre et on sort : aucun piège
     await buero.context().close();
   }, 60000);
 });
