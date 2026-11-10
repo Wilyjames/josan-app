@@ -36,16 +36,16 @@ export default function BildZuschnitt({ datei, onFertig, onAbbrechen, tt = (s) =
   const [img, setImg] = useState(null);
   const [stand, setStand] = useState({ zoom: 1, dx: 0, dy: 0 });
   const zug = useRef(null);
-  const feld = useRef(null);
+  const feld = useRef(null); const rufe = useRef({ onAbbrechen, tt }); useEffect(() => { rufe.current = { onAbbrechen, tt }; });   // audit 11.11 : le dernier rappel, sans relire la photo
 
   useEffect(() => {
     if (!datei) return undefined;
     let aus = false; const url = URL.createObjectURL(datei); const i = new Image();
     i.onload = () => { if (!aus) setImg(i); };
-    i.onerror = () => { if (!aus) onAbbrechen && onAbbrechen(tt("Das Foto konnte nicht gelesen werden.")); };
+    i.onerror = () => { const r = rufe.current; if (!aus && r.onAbbrechen) r.onAbbrechen(r.tt("Das Foto konnte nicht gelesen werden.")); };
     i.src = url;
     return () => { aus = true; URL.revokeObjectURL(url); };
-  }, [datei, onAbbrechen, tt]);
+  }, [datei]);   // audit 11.11 : plus [onAbbrechen, tt] — neufs à chaque rendu du parent, ils faisaient relire la photo
 
   const iw = img ? img.naturalWidth : 1, ih = img ? img.naturalHeight : 1;
   const b = begrenzen({ iw, ih, V, ...stand });
