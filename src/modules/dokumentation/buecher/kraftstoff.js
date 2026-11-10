@@ -233,13 +233,13 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   ];
 
   // ---- Eröffnung / Schluss : ce qui était déjà ouvert avant, ce qui l'est à la fin ----
-  const offenAm = (tag) => alle.filter((v) => v.tx && v.gesendetAm && v.gesendetAm <= tag && !(v.beleg && v.belegDatum && v.belegDatum <= tag) && !v.verlust);
-  const rueckOffen = (S.rueckzahlungen || []).filter((r) => r && r.status !== "erledigt" && r.status !== "bezahlt");
+  const imFokus = alle.filter((v) => fokusPasst(fokus, v.maName, v.kennzeichen, v.baustelle)), fId = { a: new Set(imFokus.map((v) => v.id)), t: new Set(imFokus.map((v) => v.tx && v.tx.id).filter(Boolean)), b: new Set(imFokus.flatMap((v) => (v.belege || []).map((x) => x.id))) }, zumFokus = (r) => !clean(fokus) || fId.a.has(r.anfrageId) || fId.t.has(r.transaktionId) || fId.b.has(r.belegId); const offenAm = (tag) => imFokus.filter((v) => v.tx && v.gesendetAm && v.gesendetAm <= tag && !(v.beleg && v.belegDatum && v.belegDatum <= tag) && !v.verlust);
+  const rueckOffen = (S.rueckzahlungen || []).filter((r) => r && zumFokus(r) && r.status !== "erledigt" && r.status !== "bezahlt");   // mod-dokumentation 5 (11.11.2026) : l'ouverture porte le MÊME Fokus que le livre (Vorgänge, Rückzahlungen, Lohnabzüge)
   buch.eroeffnung = [
     { posten: "Auszahlungen ohne Beleg", anfang: offenAm(tagVon(spanne.von)).filter((v) => v.gesendetAm < spanne.von).length, ende: offenAm(spanne.bis).length },
     { posten: "Rückzahlungen offen", anfang: rueckOffen.filter((r) => datumVonX(r, "ts", "createdAt") < spanne.von).length, ende: rueckOffen.filter((r) => datumVonX(r, "ts", "createdAt") <= spanne.bis).length },
-    { posten: "Lohnabzüge vorgeschlagen", anfang: (S.lohnabzuege || []).filter((l) => l && l.status === "vorgeschlagen" && datumVonX(l, "vorgeschlagenAm", "createdAt") < spanne.von).length,
-      ende: (S.lohnabzuege || []).filter((l) => l && l.status === "vorgeschlagen" && datumVonX(l, "vorgeschlagenAm", "createdAt") <= spanne.bis).length },
+    { posten: "Lohnabzüge vorgeschlagen", anfang: (S.lohnabzuege || []).filter((l) => l && zumFokus(l) && l.status === "vorgeschlagen" && datumVonX(l, "vorgeschlagenAm", "createdAt") < spanne.von).length,
+      ende: (S.lohnabzuege || []).filter((l) => l && zumFokus(l) && l.status === "vorgeschlagen" && datumVonX(l, "vorgeschlagenAm", "createdAt") <= spanne.bis).length },
   ];
 
   // ---- Auffälligkeiten (règles nommées, seuils de la Geschäftsführung) ----
