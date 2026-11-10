@@ -4,7 +4,7 @@ Bänke: `src/__tests__/lot-l-sicherheit/` (PGlite; `LOTL_OHNE=1` spielt sie ohne
 
 ## Reihenfolge
 
-Code in Produktion (betroffen: die Edge Functions `admin-accounts` und `notify` neu ausrollen — `notify` verträgt die fehlende Migration: ohne `20261111111800` zählt die Drossel nicht und der Versand läuft wie bisher) → Migrationen
+Code in Produktion (betroffen: die Edge Functions `admin-accounts` und `notify` neu ausrollen; im Client nur `src/lib/data-url.js` und `src/components/DateiVorschau.jsx` — `notify` verträgt die fehlende Migration: ohne `20261111111800` zählt die Drossel nicht und der Versand läuft wie bisher) → Migrationen
 Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nicht und verträgt jeden Zwischenstand.
 
 | Migration | Was | Sofort wirksam | Rückweg |
@@ -18,6 +18,8 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 | `20261111111600` | `eigene_mitarbeiter_id()`, `app_state_drole()`: nichts mehr für ein deaktiviertes Profil | nein — Schalter | die Körper aus `20260717000000` / dem letzten Stand neu anlegen |
 | `20261111111700` | Projektor `zeitbefunde` (`app_state_ma_zeitbefunde_sicht`, ein Zweig mehr in `app_state_ma_projektion`) | nein — unscharf | Teil „ma“ der Spec entfernen (unten) |
 | `20261111111800` | Trigger `trg_01_fremder_absender_fest` auf `notifications`; `edge_drossel_zaehlen` + CHECK kennen `notify` | Trigger: nein — Schalter; Drossel: ja (Edge `notify`) | `drop trigger trg_01_fremder_absender_fest on public.notifications;` |
+| `20261111111900` | `app_state_datei_gesundheit`: eine nicht-medizinische Datei der Personalakte folgt der Zeile `state:personalakte` | nein — Schalter | Körper aus dem letzten Stand neu anlegen |
+| `20261111111910` | `dokumente_ablauf_pruefen`: Resttage ab dem Berliner Tag (vorher `current_date`, UTC) — kein Sicherheitsthema, roter Bank zwischen 00:00 und 01:00 | ja | `20261108120000` neu einspielen |
 
 ## Schalter `ln_einreichen_streng` (AUS = Standard, kein Eintrag)
 
@@ -110,4 +112,22 @@ Vor EIN prüfen (lesend): alte Glocken ohne Absender, die ein Mitarbeiter noch a
 
 ```sql
 select typ, count(*) from public.notifications where absender_id is null and quelle_id is not null group by 1 order by 2 desc;
+```
+
+## Schalter `personalakte_datei_folgt` (AUS = Standard)
+
+AUS: wie heute — eine nicht-medizinische Datei der Personalakte (Vertrag, Ausweis …) liest jedes Büro-Konto, das ihren Schlüssel kennt.
+EIN: sie liest, wer die Zeile `state:personalakte` liest (und der betroffene Mitarbeiter die eigene). Medizinische Stücke: unverändert.
+
+```sql
+insert into public.app_config (key, value) values ('read_from', '{"personalakte_datei_folgt": "ein"}')
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- zurück:
+update public.app_config set value = value - 'personalakte_datei_folgt' where key = 'read_from';
+```
+
+Voraussetzung: die Zeile `#gesundheitsdateien` der Lesematrix ist scharf (sonst urteilt `app_state_datei_gesundheit` gar nicht):
+
+```sql
+select grundschluessel, scharf from public.app_state_lesematrix where grundschluessel = '#gesundheitsdateien';
 ```

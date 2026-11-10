@@ -112,6 +112,12 @@
       "koerper:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)",
       "koerper:notification_fremder_absender_fest()",
       "trigger:notifications.trg_01_fremder_absender_fest"
+    ],
+    "20261111111900": [
+      "koerper:app_state_datei_gesundheit(p_key text)"
+    ],
+    "20261111111910": [
+      "koerper:dokumente_ablauf_pruefen()"
     ]
   }
 }
