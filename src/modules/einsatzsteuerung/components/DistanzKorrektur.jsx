@@ -35,7 +35,7 @@
 //     sa porte. Poser ici un verrou de mois donnerait l'illusion d'une
 //     protection sur un objet qui n'a pas de mois.
 // ============================================================
-import { useState } from "react";
+import { useState } from "react"; import { heuteIso } from "../../../lib/dates.js";   // revue 11.11 : le jour de Berlin, pas celui de l'UTC
 import { distanzRepository } from "../repository.js";
 // La lecture des cases est PURE : elle vit dans logic.js, avec la clé qu'elle
 // relit — un écran ne détient pas la règle de lecture d'un magasin.
@@ -91,7 +91,7 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
       await distanzRepository.setzen(
         { art: z.art, von: z.von, nach: z.nach },
         { km: Math.round(km * 10) / 10, quelle: DISTANZ_QUELLE.MANUELL,
-          lage: DISTANZ_LAGE[DISTANZ_QUELLE.MANUELL], am: new Date().toISOString() },
+          lage: DISTANZ_LAGE[DISTANZ_QUELLE.MANUELL], am: heuteIso() },
         akteur, { grund: bearb.grund });
       setBearb(null);
       toast && toast("✎ " + tt("Entfernung korrigiert"));
