@@ -28,7 +28,7 @@ import { frage } from "../../lib/frage.js";
 import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
 import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
 import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel, dateLabel } from "../../lib/dates.js";
-import { qualisVon, qualisMit, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
+import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
 import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
@@ -52,7 +52,7 @@ import { BUERO_SPALTEN } from "./spalten.js";
 import { PROFIL_STIL } from "./profilStil.js";
 
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x));
+const tag = (x) => (/^\d{4}-\d{2}-\d{2}/.test(String(x)) ? anzeigeTag(String(x).slice(0, 10)) : String(x)); /** REV 1111 P006-F3/F4 : les cloches de l'homme, avec l'état LU de SA cloche (`list`) et le nom du type réclamé (jamais un type médical). */ function glockenMitStand(l, eigene, verw, meId) { const lu = Array.isArray(eigene) ? new Map(eigene.filter((n) => n && n.id).map((n) => [n.id, n])) : null; const typen = verw && Array.isArray(verw.dokumentTypen) ? verw.dokumentTypen : []; return (l || []).filter((n) => n && n.an === "ma:" + meId).map((n) => { const e = lu && lu.get(n.id), typId = n.typ === "dokument_angefordert" ? String(n.id || "").split(":").slice(2).join(":") : "", t = typId ? typen.find((x) => x && x.id === typId && !x.deletedAt) : null; return { ...n, gelesen_am: n.gelesen_am || (e && e.gelesen_am) || null, typName: t && t.name && t.kategorie !== "medizinisch" ? t.name : null }; }); }
 const VST = { frei: ["✓", "frei", "g"], plus: ["✚", "möchte gern zusätzlich arbeiten", "b"], nein: ["✕", "nicht verfügbar", "r"] };
 const BUERO = "(min-width:1024px)";
 
@@ -156,8 +156,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     let lebt = true;
     getPushStatus().then((s) => { if (lebt) setPush(s); }).catch(() => { if (lebt) setPush("unsupported"); });
     nichtStoerenLesen().then((r) => { if (lebt) setNs(r); }, () => {});
-    notificationsRepository.meldungenVomTyp(["dokument_angefordert", "lohn_verfuegbar"])
-      .then((l) => { if (lebt) setGlocken((l || []).filter((n) => n && n.an === "ma:" + meId)); }, () => {});
+    Promise.all([notificationsRepository.meldungenVomTyp(["dokument_angefordert", "lohn_verfuegbar"]), typeof notificationsRepository.list === "function" ? Promise.resolve().then(() => notificationsRepository.list({ art: "ma", id: meId })).catch(() => null) : null, sGet(UNTERWEISUNG_QUELLE, null).catch(() => null)])   // REV 1111 P006-F3/F4 : l'état lu vient de SA cloche (list), le type réclamé du catalogue
+      .then(([l, eigene, verw]) => { if (lebt) setGlocken(glockenMitStand(l, eigene, verw, meId)); }, () => {});
     return () => { lebt = false; };
   }, [viewAs, meId]);
   if (!me) return <div className="mx-page mx-prof-page"><div className="mx-none">{tt("Profil nicht gefunden.")}</div></div>;
@@ -202,7 +202,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
       setQn(""); setQd(""); setQf(null); toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"));
     } catch (err) { toast(err.message, "err"); } finally { nwSendetRef.current = false; }
-  };
+  }; const nachweisEntfernen = async (q) => { if (nurLesen) return sperrHinweis(); if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn"); if (!await frage({ titel: tt("Nachweis entfernen?"), text: q.name || "", details: tt("Der Nachweis verschwindet aus deiner Liste und aus der Ablauf-Warnung der Disposition. Du kannst ihn jederzeit neu hinterlegen."), gefahr: true, okLabel: tt("Ja, entfernen") })) return; try { const r = await rueckmeldung(setQualis(qualisOhne(qualis, q.id)), "state:qualis"); if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis entfernt")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); } };   // REV 1111 P006-F2 (TRANCHÉ : avec confirmation)
   const angefordert = glocken.filter((n) => n.typ === "dokument_angefordert" && !n.gelesen_am);
   // ---------- Lohnabrechnungen (ST-03) ----------
   const meine = abrechnungenAnzeigen(viewAs ? null : vomServer, (lohn || []).filter((l) => l.maId === me.id));
@@ -435,7 +435,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </svg>
           <span>
             <b>{tt("Dokument angefordert")}</b>
-            {(n.text || "") + " · von der Verwaltung"}
+            {(n.typName ? n.typName + " — " : "") + (n.text || "") + " · von der Verwaltung"}
           </span>
         </div>)}
         {meineQ === null ? <div className="mx-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
@@ -444,9 +444,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           return <div className="mx-mat" key={q.id}>
             <span className="mx-tx">
               <b>{q.name}</b>
-              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("ohne Ablauf")}</small>
+              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("kein Ablaufdatum hinterlegt")}</small>
             </span>
-            <span className={"mx-mst " + c}>{lab}</span>
+            <span className={"mx-mst " + c}>{lab}</span>{q.fileId && <button className="mx-mini" onClick={() => maAnsehen(q.fileId, q.name)}>{tt("ansehen")}</button>}{!nurLesen && !q.ausDokument && <button className="mx-mini" aria-label={tt("Nachweis entfernen")} title={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
           </div>;
         }) : <div className="mx-none">{tt("Noch keine Nachweise hinterlegt.")}</div>}
         <div className="mx-prof-add">
