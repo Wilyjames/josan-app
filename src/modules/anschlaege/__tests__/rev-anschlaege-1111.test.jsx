@@ -1,3 +1,4 @@
+/* global process */
 // ============================================================
 //  REVUE anschlaege (11.11.2026) — fautes trouvées au second audit.
 //  Le VRAI hook et les VRAIS écrans sont joués : React et TanStack Query
@@ -14,8 +15,8 @@
 //   R6  un envoi que la porte refuse vide (`leer`) faisait sonner toute la
 //       maison avec une cloche sans id.
 // ============================================================
-process.env.TZ = "Europe/Berlin";
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+const TZ_VORHER = process.env.TZ; process.env.TZ = "Europe/Berlin";
+import { describe, it, expect, beforeEach, afterEach, afterAll, vi } from "vitest";
 
 const QDATA = new Map();
 const H = { slots: [], i: 0 };
@@ -72,6 +73,7 @@ beforeEach(async () => {
   await laden();
 });
 afterEach(() => setDemo(false));
+afterAll(() => { if (TZ_VORHER === undefined) delete process.env.TZ; else process.env.TZ = TZ_VORHER; });
 
 describe("REVUE anschlaege 1111", () => {
   it("R1 Dispo : ↩ retire la signature valable posée sous l'ANCIENNE clé (d:Vorname)", async () => {
@@ -79,7 +81,6 @@ describe("REVUE anschlaege 1111", () => {
     const id = r.anschlag.id;
     await anschlaegeRepository.alsGelesen({ id, leserId: "d:eva" });
     await laden();
-    // eslint-disable-next-line react-hooks/rules-of-hooks -- banc : React doublé
     const an = useAnschlaege(DISPO, { verwalten: true, empfaengerQuellen: Q });
     expect(an.hatGelesen(id), "l'écran affiche « gelesen ✓ » et le bouton ↩").toBe(true);
     await an.lesungZuruecknehmen(id, null, "versehentlich");
@@ -88,7 +89,6 @@ describe("REVUE anschlaege 1111", () => {
   });
 
   it("R6 un envoi refusé vide ne fait sonner personne", async () => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks -- banc : React doublé
     const an = useAnschlaege(DISPO, { verwalten: true, empfaengerQuellen: Q });
     const vorher = (await notificationsRepository.meldungenVomTyp(["anschlag"])).length;   // le monde démo porte déjà ses cloches
     const r = await an.erstellen({ titel: "  ", text: "\n" });

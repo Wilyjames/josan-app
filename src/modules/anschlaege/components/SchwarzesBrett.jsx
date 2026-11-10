@@ -16,7 +16,7 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { uid } from "../../../lib/format.js";
 import { useAnschlaege } from "../hooks.js";
-import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag } from "../logic.js"; import { isoDay } from "../../../lib/dates.js";
+import { ZIELGRUPPEN, anschlagEmpfaenger, leserTokens, sichtbarFuer, istGueltig, gueltigBisVorbei, gueltigBisTag, tagLokal } from "../logic.js";
 
 function zielgruppeLabel(z) {
   if (!z || z === "alle") return tt("Alle");
@@ -168,7 +168,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
 
   const oeffnenDatei = async (a) => {
     if (!a.dateiId) return;
-    const f = await getFile(a.dateiId).catch(() => null);   // rev-anschlaege 1111 : un échec de lecture dit « nicht gefunden », au lieu d'un rejet muet
+    const f = await getFile(a.dateiId).catch(() => null);   // 11.11 : hors ligne → le mot, pas une promesse rejetée
     if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
     setVorschau({ ...f, name: f.name || a.dateiName || "Anhang" });
   };
@@ -237,7 +237,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     dateiName: a.dateiName || "", dateiId: a.dateiId || null });
   //  05.09.2026, S72 — joindre une pièce à un avis DÉJÀ publié. Même chemin
   //  que la création (`prepFile` → `saveFile`), même bouton, même mot.
-  const bearbDateiRef = useRef(null); const speichertRef = useRef(false);
+  const bearbDateiRef = useRef(null); const bearbLaeuft = useRef(false);   // 11.11 : un double tap n'écrit pas deux corrections
   const bearbDateiWaehlen = async (ev) => {
     const f = ev.target.files && ev.target.files[0];
     ev.target.value = "";
@@ -250,8 +250,8 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const bearbeitenSpeichern = async () => {
-    if (!bearb || !bearb.grund.trim()) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; } if (speichertRef.current) return; speichertRef.current = true;   // rev-anschlaege 1111 : un double tap n'écrit pas deux corrections au Verlauf
-    try {
+    if (!bearb || !bearb.grund.trim()) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
+    if (bearbLaeuft.current) return; bearbLaeuft.current = true; try {
       await an.aendern(bearb.id,
         { titel: bearb.titel, text: bearb.text, zielgruppe: bearb.zielgruppe,
           gueltigBis: bearb.gueltigBis || null,
@@ -259,7 +259,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
         bearb.grund);
       setBearb(null);
       toast && toast("✎ " + tt("Anschlag geändert — Unterschriften bleiben"));
-    } catch (e) { toast && toast(tt(e.message), "err"); } finally { speichertRef.current = false; }
+    } catch (e) { toast && toast(tt(e.message), "err"); } finally { bearbLaeuft.current = false; }
   };
 
   //  S62 — « 2/6 » ne dit pas QUI manque. On nomme, et on peut rappeler.
@@ -387,7 +387,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                     {/* Ce qui a été signé N'EST PAS ce qui est affiché : on le
                         dit, à côté du texte, et pas seulement au Verlauf. */}
                     {a.geaendertAm && (
-                      <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(isoDay(new Date(a.geaendertAm)) || String(a.geaendertAm).slice(0, 10))}
+                      <div className="fns an-geaendert">✎ {tt("Geändert am")} {revDatum(tagLokal(a.geaendertAm))}
                         {a.geaendertVon ? " · " + autorAnzeige(a.geaendertVon, a.geaendertVonRolle || a.vonRolle) : ""}
                         {a.geaendertGrund ? " · " + a.geaendertGrund : ""}
                         {/* ============================================================
@@ -468,7 +468,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                                 personne est du bruit — chaque public ne paraît
                                 que s'il est visé. Un avis sans destinataire du
                                 tout le dit en clair, au lieu d'un « 0 » muet. */}
-                            {gesamt ? `${b.gelesen}/${gesamt} ${tt("gelesen")}` : ""}
+                            {gesamt ? `${cibles && an.maGelesen ? an.maGelesen(a.id) : b.gelesen}/${gesamt} ${tt("gelesen")}` : ""}
                             {gesamtDispo ? `${gesamt ? " · " : ""}${an.dispoGelesen ? an.dispoGelesen(a.id) : b.dispo}/${gesamtDispo} ${tt("Disposition")}` : ""}
                             {!gesamt && !gesamtDispo ? tt("Niemand angesprochen") : ""}</span>
                       )}

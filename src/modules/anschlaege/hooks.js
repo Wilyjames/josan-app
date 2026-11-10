@@ -11,7 +11,7 @@ import {
 import {
   anschlaegeFuer, alleAnschlaege, leserTokens, leserId as leserIdOf,
   hatGueltigGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
-  offeneLeser, dispoGelesenAnzahl, istGueltig, lesungGueltig,
+  offeneLeser, dispoGelesenAnzahl, istGueltig, lesungGueltig, maGelesenAnzahl,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { anschlagNotif } from "../notifications/ereignisse.js";
@@ -272,7 +272,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         const { empfaengerQuellen: Q } = ref.current;
         const a = (liste || []).find((x) => x && x.id === id);
         return a ? dispoGelesenAnzahl(a, lesungen, Q || {}) : 0;
-      },
+      }, maGelesen: (id) => { const a = (liste || []).find((x) => x && x.id === id); return a ? maGelesenAnzahl(a, lesungen, ref.current.empfaengerQuellen || {}) : 0; },   // 11.11 : numérateur des Mitarbeiter VISÉS
       offeneLeser: (id) => {
         const { empfaengerQuellen: Q } = ref.current;
         const a = (liste || []).find((x) => x && x.id === id);
