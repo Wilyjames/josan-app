@@ -902,7 +902,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                 texte ne peut plus n'en nommer qu'une. */}
             <div className="hint">{tt("Aus dem Lager auf eine Baustelle ausgegeben und noch nicht zurück. „Überfällig“ = Einsatz laut Plan vorbei ODER letzter Stand älter als 7 Tage. Bei Nichtrückgabe direkt die Träger anschreiben, die es noch haben.")}</div>
             {/* §6.4 — le retour groupé : tout est rentré, sauf … */}
-            {offen.length > 1 && (
+            {darfIchSchreiben && offen.length > 1 && (
               <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
                 <JosanWahl className="inp sm w-text" value={sammelOrt || ""}
                   onChange={(e) => { setSammelOrt(e.target.value || null); setSammelAus({}); }}>
@@ -1076,17 +1076,17 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                               à deux portées, dont l'un est sans retour par la
                               Prüfung, ne se distinguaient que par l'endroit du
                               clic. */}
-                          <button className="btn-ghost sm" onClick={() => ausgabeStornieren(o)} data-anker="material.material.ausgabe-stornieren" data-material-key={o.id}>✕ {tt("Ganze Position stornieren")}</button>
+                          {(admin || darfStorno) && <button className="btn-ghost sm" onClick={() => ausgabeStornieren(o)} data-anker="material.material.ausgabe-stornieren" data-material-key={o.id}>✕ {tt("Ganze Position stornieren")}</button>}
                           {/* n°143 : le transfert est ICI, avec un LIBELLÉ — troisième
                               option naturelle d'un matériel dehors, après « le faire
                               revenir » et « annuler la sortie ». Il n'existait que dans
                               l'écran de rapport, sous un « ⇄ » sans texte. */}
-                          <button className="btn-ghost sm" data-anker="material-transferieren"
-                            title={tt("Auf eine andere Baustelle transferieren")}
-                            onClick={() => setTransfer({ artikelId: o.artikelId, artikel: o.name,
-                              von: o.baustelle, max: o.menge, menge: o.menge, nach: "", grund: "",
-                              empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>
-                            ⇄ {tt("Transferieren")}</button>
+                          {darfIchSchreiben && <button className="btn-ghost sm" data-anker="material-transferieren"
+                        title={tt("Auf eine andere Baustelle transferieren")}
+                        onClick={() => setTransfer({ artikelId: o.artikelId, artikel: o.name,
+                          von: o.baustelle, max: o.menge, menge: o.menge, nach: "", grund: "",
+                          empfaenger: "", zustand: "einsatzbereit", abwGrund: "", foto: null })}>
+                        ⇄ {tt("Transferieren")}</button>}
                           {/* 09.08 : quand on ne PEUT pas écrire, on le dit.
                               La consigne juste au-dessus ordonne d'écrire aux
                               porteurs — et les boutons de contact
@@ -1121,7 +1121,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       </>}
 
       {tab === "vorschlaege" &&
-        <MaterialVorschlaege mat={mat} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast}
+        <MaterialVorschlaege mat={mat} weeks={weeks} mitarbeiter={mitarbeiter} wer={wer} toast={toast} darfSchreiben={darfIchSchreiben}
           onAktion={async(v)=>{const a=inventar.find((x)=>x.id===v.artikelId);if(!a)return;
             if(!await frage({titel:v.titel,gefahr:false,text:v.detail,
               details:`${tt("Baustelle")}: ${v.baustelle||"—"}\n${tt("Menge")}: ${v.menge||"—"}\n\n`
