@@ -49,8 +49,8 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
     for (const m of module) { if (!g.has(m.gruppe)) g.set(m.gruppe, []); g.get(m.gruppe).push(m); }
     return [...g.entries()];
   }, [module]);
-  let vorschau = { aenderungen: [], hinweise: [] }, fehler = "";
-  try { if (!admin) vorschau = vorschauBerechnen(rolle, wahl, hat); } catch (e) { fehler = e.message; }
+  let vorschau = { aenderungen: [], hinweise: [] }, fehler = "";   // MOD-RECHTE-1111 : netto — je Recht nur der LETZTE Stand, und nur wenn er vom heutigen abweicht (zwei Module mit gemeinsamem Bereich : « weg » dann « dazu »)
+  try { if (!admin) { const v = vorschauBerechnen(rolle, wahl, hat); vorschau = { ...v, aenderungen: v.aenderungen.filter((a, i, l) => hat.has(a.recht) !== a.an && l.slice(i + 1).every((b) => b.recht !== a.recht)) }; } } catch (e) { fehler = e.message; }
 
   const speichern = async () => {
     if (!live || !supabase || !vorschau.aenderungen.length) return;
