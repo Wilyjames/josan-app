@@ -23,7 +23,7 @@ import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenPostenAus } from "../../statistik/firmenkosten.js"; import { useFirmenQuellen } from "../../statistik/firmenQuellen.js"; import { useStatistik } from "../../statistik/hooks.js"; import { useLohnPforte } from "../../statistik/lohnPforte.js"; import { lohnkostenRepository, LOHNKOSTEN_QK } from "../../statistik/lohnkosten.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../../ln/erloesSchichtRepository.js";   // GF-01 (07.11.2026) : l'Erlös zugeordnet à la Schicht, comme la Statistik
+import { normFin } from "../../../lib/geld.js"; import { firmenErgebnis, kostenPostenAus, baustellenVerdikt } from "../../statistik/firmenkosten.js"; import { useFirmenQuellen } from "../../statistik/firmenQuellen.js"; import { useStatistik } from "../../statistik/hooks.js"; import { useLohnPforte } from "../../statistik/lohnPforte.js"; import { lohnkostenRepository, LOHNKOSTEN_QK } from "../../statistik/lohnkosten.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../../ln/erloesSchichtRepository.js";   // GF-01 (07.11.2026) : l'Erlös zugeordnet à la Schicht, comme la Statistik
 // 29.09.2026 · D4 — LES DEUX COCKPITS LISENT LA MÊME SOURCE. `problemSchichten`
 // alimentait le seul radar du Teamleiter : la Geschäftsführung ne voyait pas
 // une Schicht en défaut. Le fait est le même, il porte le même identifiant.
@@ -246,11 +246,11 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
     //
     // Un chantier sans AUCUNE recette saisie n'est ni « + » ni « − » : il
     // attend sa facture, et il se compte à part.
-    let plus = 0, minus = 0, ohneErloes = 0;
-    for (const z of (jahr ? jahr.res.zeilen : [])) {   // 26.10.2026 : le verdict de la Statistik « Jahr », ligne pour ligne
-      if (z.erloesFehlt) { ohneErloes++; continue; }
-      if (z.defizit) minus++; else plus++;
-    }
+    // statistik C1 (10.11.2026) : un chantier SANS recette NI coût (planifié, rien de
+    // confirmé) tombait dans le `else` et se comptait « + » — la Statistik le tient
+    // « unvollständig » (marge non calculable). Le compte vit dans la Statistik
+    // (firmenkosten.js#baustellenVerdikt), il ne se réécrit plus ici.
+    const { plus, minus, ohneErloes } = baustellenVerdikt(jahr ? jahr.res.zeilen : []);   // 26.10.2026 : le verdict de la Statistik « Jahr », ligne pour ligne
 
     const anfragen = lt.anfragen || [];
     const kraftstoffOffen = anfragen.filter((a) => a.status === "eingereicht").length;

@@ -354,7 +354,7 @@ export function datenQualitaet({ fehlend = [], basisGewicht = 20 } = {}) {
 //  mesure « prévu contre obtenu » qui dit si une décision MARCHE.
 // ------------------------------------------------------------
 export const ENTSCHEIDUNG_STATUS = ["Vorgeschlagen", "In Prüfung", "Entschieden",
-  "In Umsetzung", "Umgesetzt", "Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"];
+  "In Umsetzung", "Umgesetzt", "Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"]; export const ENTSCHEIDUNG_GESCHLOSSEN = ["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"];   // statistik W3 : UNE liste des statuts clos (Cockpit ET Wirtschaftsbuch)
 
 export function entscheidungFehler(e) {
   if (!clean(e && e.problem)) return "Problem ist Pflicht";
@@ -397,7 +397,7 @@ export function pilotUebersicht({ zeilen = [], entscheidungen = [], regeln = nul
   };
   const offeneJeBaustelle = new Map();
   for (const e of entscheidungen || []) {
-    if (["Abgelehnt", "Wirkung bestätigt", "Ohne Wirkung"].includes(e.status)) continue;
+    if (ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)) continue;
     const k = key(e.baustelle);
     if (!offeneJeBaustelle.has(k)) offeneJeBaustelle.set(k, { anzahl: 0, potenzial: 0 });
     const o = offeneJeBaustelle.get(k);
