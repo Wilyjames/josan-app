@@ -223,4 +223,4 @@ export function antragFokus(id, versuche = 40) {
   if (!e) { if (versuche > 0) setTimeout(() => antragFokus(id, versuche - 1), 100); return; }
   for (const x of document.querySelectorAll(".antrag-row[data-fokus]")) x.removeAttribute("data-fokus");
   e.setAttribute("data-fokus", "1"); e.setAttribute("tabindex", "-1"); e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true });
-}
+} /** 11.11 (audit D9) : le Mitarbeiter d'un fil — l'id d'abord, le nom seulement à défaut (deux hommes du même nom). */ export const maFuer = (mitarbeiter, g) => { const L = Array.isArray(mitarbeiter) ? mitarbeiter : []; return L.find((x) => x && x.id && g && x.id === g.id) || L.find((x) => x && x.name && g && x.name === g.wer) || null; }; /** 11.11 (audit D10) : le texte « Info » saisi n'est vidé qu'APRÈS un enregistrement réussi. */ export async function eigenAbsenden(eigen, setzen, leeren) { const t = String(eigen || "").trim(); if (t && await setzen(t)) leeren(""); }

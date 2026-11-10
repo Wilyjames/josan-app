@@ -20,7 +20,7 @@ import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
 import { markiertServer, markiertZeile, markiertEntfernen } from "./markiert.js";
 import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js";
 import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logic.js";
-import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, antraegeNachDienst, aufgabeZeile, profilRechteSatz, anforderungUnterzeile, eigeneAbteilungen } from "./kommRubriken.js";
+import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, antraegeNachDienst, aufgabeZeile, profilRechteSatz, anforderungUnterzeile, eigeneAbteilungen, maFuer, eigenAbsenden } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
 import { fuerAbteilungUebernehmen } from "../../todo/teamAufgabe.js";
 import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
@@ -70,7 +70,7 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   // B4 (KOMM-DESIGN-9) : « ⋮ Aktionen » d'une personne (postfachAktionen.js, 270100 + 270700) ; absent sous Nur-Ansicht (défaut fermé).
   const [akte, setAkte] = useState(null); const [erklAuf, setErklAuf] = useState(false);
   // E3 (KOMM-DESIGN-9) : sous le nom, la fonction de l'homme (Stammdaten : funktion / zweitfunktion), puis ses non-lus (postPanel).
-  const funktionVon = (g) => { const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && ((x.id && x.id === g.id) || (x.name && x.name === g.wer)));
+  const funktionVon = (g) => { const m = maFuer(mitarbeiter, g);
     return m ? funktionAnzeige(m.funktion, m.zweitfunktion) : ""; };
   const meine = chatAbteilungenFuer(drole).map((a) => a.label);
   const eigene = eigeneAbteilungen(drole).map((a) => a.label);   // où sonne la cloche (abteilungEmpfaenger), pas un nom de profil
@@ -79,7 +79,7 @@ export function PostfachPanel({ faeden, drole, jetzt, onOeffnen, mitarbeiter = [
   const lead = !meine.length ? "Dein Profil " + rolle + " hat kein Abteilungs-Postfach."
     : meine.length > 3 ? "Als " + rolle + " liest du alle Abteilungs-Postfächer. Die Glocke läutet nur bei der zuständigen Abteilung" + (eigene.length ? " (bei dir: " + eigene.join(", ") + ")." : ".")   // E2 : le texte de postPanel
       : "Dein Profil " + rolle + " bekommt die Post an: " + meine.join(", ") + ".";
-  const telVon = (g) => { const m = (Array.isArray(mitarbeiter) ? mitarbeiter : []).find((x) => x && ((x.id && x.id === g.id) || (x.name && x.name === g.wer))); return m && m.tel ? anrufHref(m.tel) : ""; };
+  const telVon = (g) => { const m = maFuer(mitarbeiter, g); return m && m.tel ? anrufHref(m.tel) : ""; };
   if (akte) return <PostfachAktionen maId={akte.id} wer={akte.wer || akte.id} funktion={funktionVon(akte)} nurLesen={nurLesen} toast={toast} onZurueck={() => setAkte(null)}
     onSchreiben={onSchreiben && akte.id ? () => onSchreiben(akte.id) : null} tel={telVon(akte)} go={go} ansichten={ansichten} />;
   return <>
@@ -246,8 +246,8 @@ export function ProfilPanel({ foto = null, name, drole, onKonto, ich = null, dis
     try {
       await meinStatusSpeichern(meinStatusAufruf({ dispoProfiles, ich, status, setDispoProfiles, setLokal, rpc: DEMO ? null : dispoRpc }));
       setNeu((x) => x + 1);
-      if (toast) toast(tt(status ? "Status gesetzt" : "Status gelöscht"));
-    } catch (e) { if (toast) toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }
+      if (toast) toast(tt(status ? "Status gesetzt" : "Status gelöscht")); return true;
+    } catch (e) { if (toast) toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); return false; }
   };
   // KOMM-12 ⑦c : mon nom (team_name_setzen, profil null = moi) ; avec sonder.vollzugriff, ceux des autres comptes Dispo.
   const nameDarf = !!(ich && ich.email && !nurLesen);
@@ -298,7 +298,7 @@ export function ProfilPanel({ foto = null, name, drole, onKonto, ich = null, dis
       <div className="rs"><h4>{tt("Info")}</h4>
         {INFO.concat(INFO.includes(aktuell) || !aktuell ? [] : [aktuell]).map((a) => <button key={a} type="button" className="ri km-ri" disabled={!darf} title={!darf ? tt("Nur lesen") : ""} onClick={() => setzen(a)} data-anker={"team.me.info." + a}>
           <span className="t"><b>{tt(a)}</b></span>{aktuell === a && <span className="km-haken"><Ic n="check" /></span>}</button>)}
-        {darf && <form className="km-eigen" onSubmit={(e) => { e.preventDefault(); if (eigen.trim()) { setzen(eigen.trim()); setEigen(""); } }}>
+        {darf && <form className="km-eigen" onSubmit={(e) => { e.preventDefault(); eigenAbsenden(eigen, setzen, setEigen); }}>
           <input className="inp thin" value={eigen} onChange={(e) => setEigen(e.target.value)} maxLength={80} placeholder={tt("Eigener Text, z. B. Auf BS-021")} aria-label={tt("Eigener Info-Text")} />
           <button type="submit" className="btn pri">{tt("OK")}</button></form>}</div>
       <div className="empty-l km-hinweis">{tt("Dein Team sieht diese Info neben deinem Namen.")}</div>
