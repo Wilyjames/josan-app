@@ -982,7 +982,7 @@ export function befund(kontext, entwurf) {
         : maBedarfStufe(ma.start, e.baustellenAdr || "", k.ukRegeln || null) === "bedarf");
     if (bettNoetig
       && !maUnterkunftAm(k.unterkuenfte, ma.id, e.datum)
-      && !maUnterkunftAm(k.unterkuenfte, wer, e.datum)) {
+      && (maSuchen(k.stammdaten, wer).length > 1 || !maUnterkunftAm(k.unterkuenfte, wer, e.datum))) {   // 11.11 (audit F4) : un nom partagé ne prête pas le lit de l'homonyme
       b.push(item(EBENE.B, HINWEIS.KEIN_BETT, wer, "Keine Unterkunft für diesen Tag"));
     }
 
