@@ -11369,7 +11369,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
             elle ne reordonne que des gens deja autorises. Une strategie qui
             pourrait desserrer un verrou ne serait pas une strategie, ce
             serait une derogation — et une derogation se signe. */}
-        <JosanWahl className="k2-in" value={strategie}
+        <JosanWahl className="k2-in" value={strategie} disabled={nurLesen}
           onChange={e=>strategieWaehlen(e.target.value)}
           title={tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}>
           {/* 01.10.2026 · clause 306 ①③ : la liste vient de la logique
