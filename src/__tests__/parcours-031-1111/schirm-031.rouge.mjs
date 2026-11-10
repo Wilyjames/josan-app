@@ -1,4 +1,4 @@
-// ROUGE VOULU : deux fautes d'écran du parcours 031 (Disposition · Plan), jouées dans le vrai build — à verdir par les corrections dans src/legacy/App.jsx (l.18001 ; l.9994-10001, l.10236, l.10247…)
+// ROUGE VOULU : trois fautes d'écran du parcours 031 (Disposition · Plan), jouées dans le vrai build — à verdir par les corrections dans src/legacy/App.jsx (l.18001 ; l.9994-10001, l.10236, l.10247…)
 //
 //  ① « Mein Konto » d'un compte Disposition SANS profil (drole vide) affiche la
 //     puce « 🔑 Master » — App.jsx:18001 `tt(DROLE_LABEL[drole]||"Master")`.
@@ -9,6 +9,10 @@
 //     `GeduldigesFeld` du Kasten) restent saisissables : la frappe reste à l'écran,
 //     rien ne part, rien ne le dit. Le champ « Kunde » porte `disabled={nurLesen}` ;
 //     les GeduldigesFeld du Kasten ne le portent pas. Attendu : `disabled={nurLesen}`.
+//
+//  ③ Double tap sur « Schichten anlegen » (feuille `wochenplan.schichten-bogen`,
+//     App.jsx:11987-12010) : le 1er tap ferme la feuille, le 2e tombe sur l'onglet
+//     « Datencenter » de la barre du bas. Attendu : on reste dans le Wochenplan.
 //
 //  Local seulement : build de prod servi sur 127.0.0.1, monde de banc PGlite
 //  (scripts/r33/boot-bank), Supabase doublé (PgRest), tout autre hôte coupé.
@@ -114,6 +118,22 @@ try {
   console.log(`② Kasten « Nur lesen » (Teamleiter) : champs encore saisissables : ${offen.length ? offen.join(", ") : "aucun"} → ${offen.length ? "ROUGE" : "VERT"}`);
   if (offen.length) rot++;
   await c2.close();
+
+  // ③ double tap sur « Schichten anlegen » (Einsatzleitung) : on reste dans le Wochenplan
+  const c3 = await kontext(); const p3 = await c3.newPage();
+  await anmelden(p3, "p031-dispo-doppel@bank.test");
+  await p3.getByText("Einsatzleitung", { exact: true }).first().click({ timeout: 60000 });
+  await p3.waitForTimeout(3000);
+  await menue(p3, "Wochen-Übersicht"); await p3.waitForTimeout(1000);
+  await p3.getByRole("button", { name: "Wochenplan", exact: true }).first().click(); await p3.waitForTimeout(3000);
+  await p3.getByRole("button", { name: "＋ Schicht" }).first().tap(); await p3.waitForTimeout(800);
+  await p3.locator("label.k2-marke", { hasText: "Spätschicht" }).locator("input").check();
+  await p3.getByRole("button", { name: /Schichten anlegen/ }).dblclick();
+  await p3.waitForTimeout(2500);
+  const ok3 = /\/plan\//.test(p3.url());
+  console.log(`③ double tap « Schichten anlegen » : écran ${new URL(p3.url()).pathname} → ${ok3 ? "VERT" : "ROUGE (le 2e tap a ouvert un autre écran)"}`);
+  if (!ok3) rot++;
+  await c3.close();
 } catch (e) { kaputt("geste", e); }
 await browser.close(); server.close();
 process.exit(rot ? 1 : 0);
