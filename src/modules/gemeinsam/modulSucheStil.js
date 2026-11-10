@@ -34,6 +34,7 @@ export const MODUL_SUCHE_CSS = `
 .lfilter .lfilter-feld[role=textbox]{white-space:nowrap;overflow:hidden;line-height:1.6}
 .lfilter-n{flex-shrink:0;white-space:nowrap;font-size:var(--fs-sm);font-weight:700;font-variant-numeric:tabular-nums;color:var(--tx-muted)}
 .lfilter-leer{margin-top:8px}
+.lfilter-t{margin:0 0 4px;font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted)}
 [data-suchziel=an]{outline:2px solid var(--fokus);outline-offset:3px;border-radius:var(--r);scroll-margin-block:96px}
 /* une ligne de tableau : les cellules s'éclairent par une ombre intérieure (le fond des cellules est tenu par la maison ;
    un contour arrondi sur <tr> se dessine mal au bureau) */
