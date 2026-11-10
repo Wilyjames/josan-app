@@ -723,7 +723,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
                       <td className="b" data-lbl={tt("Mitarbeiter")}>{m.name}</td>
                       <td className="fns" data-lbl={tt("Funktion")}>{m.funktion || "—"}</td>
                       <td className="r mono" data-lbl={tt("Netto-Stunden")}>{String(m.stunden).replace(".", ",")} h</td>
-                      <td className="r" data-lbl={tt("Note")}>{m.note != null ? <span className={"kf-chip " + (m.note >= 4 ? "gruen" : m.note >= 2.5 ? "orange" : "rot")}>{m.note}</span> : "—"}</td>
+                      <td className="r" data-lbl={tt("Note")}>{m.note != null ? <span className={"kf-chip " + (m.note >= 4 ? "gruen" : m.note >= 2.5 ? "orange" : "rot")}>{String(m.note).replace(".", ",")}</span> : "—"}</td>
                     </tr>
                   ))}
                 </tbody>
