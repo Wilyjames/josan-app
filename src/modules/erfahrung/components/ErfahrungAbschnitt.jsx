@@ -59,7 +59,7 @@ import {
 } from "../../../lib/erfahrung/statistik.js";
 import { quelleAufloesen, erfahrungFuer, archivNichtGeladen } from "../../../lib/erfahrung/lesen.js";
 import { lehrenRepository, LEHREN_BEREICH } from "../../../lib/erfahrung/repository.js";
-import { useErfahrungsQuellenAufKlick } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
+import { quelleSchluessel, quelleAusAuswahl } from "../festhalten.js"; import { useErfahrungsQuellenAufKlick } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
 
 const datum = (iso) => {
   const roh = String(iso || ""), s = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : (roh ? berlinTag(roh) : "");   // ein Zeitstempel (Lehre, Verlauf, Schluss) gehört zu SEINEM Berliner Tag ; ein reiner Tag (Zeitraum) bleibt, wie er ist
@@ -220,21 +220,21 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
   const [text, setText] = useState("");
   const [geltung, setGeltung] = useState(() => Object.fromEntries(dims.map((f) => [f, true])));
   const [aktion, setAktion] = useState(aktionenHier.length ? aktionenHier[0][0] : "");
-  const [gewaehlt, setGewaehlt] = useState(() => Object.fromEntries(kandidaten.map((q, i) => [i, true])));
+  const [abgewaehlt, setAbgewaehlt] = useState({});   // mod-erfahrung 5 : was der Mensch AUSGESCHLOSSEN hat, nach Identität der Quelle (nicht nach Rang — die Liste wird neu gelesen und verschiebt sich)
   const [refus, setRefus] = useState("");
   const [laeuft, setLaeuft] = useState(false), uid = useId();   // mod-erfahrung 3 : mehrere Karten auf EINEM Schirm (ein Fall je Person) — jede mit eigenen ids
   const speichern = async () => {
     setLaeuft(true);
     try {
-      const auswahl = kandidaten.filter((q, i) => gewaehlt[i]);
+      const quelle = quelleAusAuswahl(kandidaten, abgewaehlt);
       const r = await onSchreiben({
         text, bereich: erfahrung.bereich,
         geltung: Object.fromEntries(dims.filter((f) => geltung[f]).map((f) => [f, kontext[f]])),
         aktion: aktion || null,
-        quelle: {
-          verlaufIds: auswahl.map((q) => q.verlaufId).filter(Boolean),
-          dokumente: auswahl.filter((q) => !q.verlaufId && q.dokumentId).map((q) => ({ id: q.dokumentId, version: q.version })),
-        },
+        // mod-erfahrung 5 : die Quelle kommt aus `festhalten.js` (rein, mit Bank) —
+        // jede Erfahrung der Liste, außer den ausgeschlossenen ; eine neu
+        // gelesene Zeile ist dabei, bis jemand sie abwählt.
+        quelle,
       });
       if (r && r.refus) { setRefus(r.refus.text || ""); return; }
       setRefus(""); setText("");
@@ -268,9 +268,9 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
       <span className="lbl">{tt("Quelle")}</span>
       {kandidaten.length
         ? kandidaten.map((q, i) => (
-          <label key={(q.verlaufId || q.dokumentId || "q") + i} className="kp-a-kopf">
-            <input type="checkbox" checked={!!gewaehlt[i]} data-anker="erfahrung.festhalten-quelle"
-              onChange={(e) => setGewaehlt((g) => ({ ...g, [i]: e.target.checked }))} />
+          <label key={quelleSchluessel(q, i) + "#" + i} className="kp-a-kopf">
+            <input type="checkbox" checked={!abgewaehlt[quelleSchluessel(q, i)]} data-anker="erfahrung.festhalten-quelle" data-quelle={quelleSchluessel(q, i)}
+              onChange={(e) => setAbgewaehlt((g) => ({ ...g, [quelleSchluessel(q, i)]: !e.target.checked }))} />
             <span className="sm-sub">
               {datum(q.am)} · {q.motivLabel ? tt(q.motivLabel) : aktionLabel(q.aktion, tt)}
               {q.baustelle ? ` · ${q.baustelle}` : ""}{q.text ? ` — ${q.text}` : ""}
