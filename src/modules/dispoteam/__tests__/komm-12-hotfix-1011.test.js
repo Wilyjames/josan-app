@@ -7,6 +7,7 @@
 //   ⑤ téléphone hors Vollbild : la rangée des puces rognée ;
 //   ⑥ « la taille des icônes est très grande » — la barre d'onglets hors plein écran (§50).
 //   ⑦ « quand on ouvre cet écran, on ne peut plus en sortir » — le menu d'une bulle se ferme d'un toucher dehors.
+//   ⑧ « le Vollbild dans le tel n'est pas ok » — bord à bord, sans cartes ; et le nom de l'expéditeur (bouton) sans ligne vide.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -65,5 +66,14 @@ describe("KOMM-12 · hotfix du 10.11", () => {
     expect(M).toContain('document.addEventListener("pointerdown", dehors, true)');
     expect(M).toContain('document.removeEventListener("pointerdown", dehors, true)');
     expect(M).toMatch(/el\.contains\(t\)\) return/);
+  });
+  it("⑧ « le Vollbild dans le tel n'est pas ok » : bord à bord au téléphone, et le nom cliquable garde l'air d'un nom", () => {
+    const t = C.slice(C.indexOf("/* §51"));
+    expect(t).toMatch(/@media \(max-width:760px\)\{/);
+    expect(t).toMatch(/html\[data-komm-voll\][^{]*#app #rail\{margin:0;[^}]*border-radius:0/);
+    expect(t).toMatch(/html\[data-komm-voll\][^{]*#app>#left\{border-radius:0/);
+    expect(t).toMatch(/#app\[data-view="list"\]\{background-color:var\(--km-flach\)\}/);
+    expect(C).toMatch(/\.km-sender-link\{display:flex;position:relative;min-height:0;/);
+    expect(C).not.toMatch(/\.km-sender-link\{[^}]*font:inherit/);
   });
 });
