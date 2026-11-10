@@ -11,7 +11,7 @@ import {
 import {
   anschlaegeFuer, alleAnschlaege, leserTokens, leserId as leserIdOf,
   hatGueltigGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
-  offeneLeser, dispoGelesenAnzahl, istGueltig,
+  offeneLeser, dispoGelesenAnzahl, istGueltig, lesungGueltig,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { anschlagNotif } from "../notifications/ereignisse.js";
@@ -124,7 +124,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
   // CHAQUE rendu. Une liste partielle rouvrirait le même trou au premier
   // champ ajouté — le lint le dit, et il avait raison.
   useEffect(() => {
-    ref.current = { leser, mId, empfaengerQuellen };
+    ref.current = { leser, mId, mKeys, empfaengerQuellen };
   });
 
   return useMemo(() => {
@@ -159,8 +159,8 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
           // { store, anschlag } : la cible partait sans id, et une cloche sans
           // id s'EMPILE au lieu de remplacer (banc n°52 ⑬). La cible se bâtit
           // désormais sur l'annonce telle qu'écrite — voir anschlagZiel().
-          const cible = anschlagZiel(payload, r);
-          const adressen = anschlagEmpfaenger(cible, Q || {});
+          const cible = anschlagZiel(payload, r);   // rev-anschlaege 1111 : rien d'écrit (`leer`) → aucune cloche (elle partait sans id, vers toute la maison)
+          const adressen = r && r.anschlag ? anschlagEmpfaenger(cible, Q || {}) : [];
           if (adressen.length) {
             await notificationsRepository.sendeAlle(adressen.map((an) => anschlagNotif(an, cible)));
           }
@@ -242,9 +242,9 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       //  ② RETIRER une signature posée par erreur (la sienne, ou celle qu'un
       //  gestionnaire doit corriger sur la fiche de quelqu'un).
       lesungZuruecknehmen: async (id, leserId, grund) => {
-        const { leser: L, mId: id2 } = ref.current;
-        const r = await anschlaegeRepository.lesungZuruecknehmen({
-          id, leserId: leserId || id2, grund,
+        const { leser: L, mId: id2, mKeys: K } = ref.current, fuer = (lesungen || {})[id] || {}, a = (liste || []).find((x) => x && x.id === id) || null;
+        const r = await anschlaegeRepository.lesungZuruecknehmen({   // rev-anschlaege 1111 : la signature qui fait « gelesen ✓ » peut dormir sous une ANCIENNE clé (frueher, R3.3) — c'est elle qu'on retire
+          id, leserId: leserId || (K || []).find((k) => fuer[k] && lesungGueltig(a, fuer[k])) || (K || []).find((k) => fuer[k]) || id2, grund,
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
         });
         await refetch();
