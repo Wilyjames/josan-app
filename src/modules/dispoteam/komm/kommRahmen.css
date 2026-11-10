@@ -1283,7 +1283,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#rail,#left,#left>.lh,#chead,#right){background-color:var(--km-flach);background-image:none;box-shadow:none}
 /* — bureau : deux panneaux bord à bord, séparés par un trait — */
 @media (min-width:901px) and (min-height:521px){
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;gap:0;padding:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:var(--km-liste,clamp(340px,43%,630px)) minmax(0,1fr) auto;gap:0;padding:0}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #rail{margin:0;border:0;border-bottom:1px solid var(--km-linie);border-radius:0}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #left{border:0;border-right:1px solid var(--km-linie);border-radius:0}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #chat{border:0;border-radius:0;box-shadow:none}
@@ -1465,41 +1465,6 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c{color:var(--km-prim-tx)}
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c[data-r="1"]{background:#f15c6d;color:var(--km-prim-tx)}
 
-/* §42 · KOMM-12 ⑩ — LE MENU À GAUCHE, COMME LA MESSAGERIE (Wilfrid, 10.11 : « je ne suis pas satisfait de ça », puis son choix :
-   « à gauche, comme WhatsApp ») : au bureau (≥ 1024), la barre du haut disparaît — le menu devient une colonne étroite de 64 px,
-   icônes rondes de 40 l'une sous l'autre (pas régulier), compteur vert sur l'icône, rubrique ouverte sur un rond doux ; réglages
-   et profil tout en bas ; le NOM de la rubrique paraît au survol et au clavier (bulle sombre à droite — plus de title natif).
-   Le chat et la liste gagnent toute la hauteur. Sous 1024 px, la barre du haut (§39) reste. */
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb{position:relative}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;display:block;width:auto;height:auto;bottom:auto;top:calc(100% + 8px);right:0;z-index:60;padding:6px 10px;border-radius:8px;background:#111b21;color:#fff;font-size:12.5px;line-height:16px;font-weight:500;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(11,20,26,.22)}
-@media (min-width:1024px) and (min-height:521px){
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:64px clamp(340px,43%,630px) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail{position:relative;z-index:5;grid-column:1;grid-row:1;flex-direction:column;align-items:center;width:64px;height:auto;min-height:0;gap:6px;padding:12px 0;border:0;border-right:1px solid var(--km-linie);overflow:visible}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #left{grid-column:2;grid-row:1}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #chat{grid-column:3;grid-row:1}
-  @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp #right{grid-column:4;grid-row:1}}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)){flex:0 0 40px;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;gap:0;border-radius:50%;background:none}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill,#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm .rpill{width:40px;height:40px;border-radius:50%;color:var(--wa-meta)}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill svg,#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm .rpill svg{width:24px;height:24px}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):hover .rpill{background:var(--km-hover)}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm))[aria-current="true"] .rpill{background:var(--km-gewaehlt);color:var(--wa-tx)}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .lb,#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm)[aria-current="true"] .lb{display:none}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .c{top:-3px;left:auto;right:-7px;min-width:19px;height:19px;padding:0 4px;font-size:11px;line-height:15px}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rsep{display:block;flex:none;width:32px;height:1px;margin:4px 0;background:var(--km-linie)}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .sp{display:block;flex:1 1 auto;min-height:8px}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;display:block;width:auto;height:auto;bottom:auto;top:50%;right:auto;left:calc(100% + 14px);transform:translateY(-50%);z-index:60;padding:6px 10px;border-radius:8px;background:#111b21;color:#fff;font-size:12.5px;line-height:16px;font-weight:500;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(11,20,26,.22)}
-  /* « cette barre verticale doit pouvoir se masquer » (Wilfrid) : le bouton ⌃ « Bereiche ausblenden » de la ligne « Chats » et de
-     l'en-tête du fil masque AUSSI la colonne — la liste reprend sa place au bord ; le même bouton (avec le total des compteurs) la rend. */
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;padding-top:0}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #left{grid-column:1}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #chat{grid-column:2}
-  @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #right{grid-column:3}}
-  @media (prefers-reduced-motion:no-preference){#komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="auf"] #rail{animation:km-rail-ein var(--km-kopf-zeit) ease-out}}
-}
-[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):is(:hover,:focus-visible)::after{background:#e9edef;color:#111b21}
-@keyframes km-rail-ein{from{opacity:0;transform:translateX(calc(-1 * var(--sp-2)))}to{opacity:1;transform:none}}
-
 /* §43 · KOMM-12 ⑪ — LES ÉCRANS DE DÉTAIL (Wilfrid : « chaque écran doit être premium ») : le fil du Postfach et le panneau d'info
    du groupe gardaient le beige et l'or de l'ancienne charte. Fil du Postfach : en-tête et saisie sur le même voile que le chat,
    bandeaux d'aide en pastille discrète (comme « Sonntag »), envoi en rond vert. Panneau d'info : en-tête et fond sur le voile,
@@ -1520,32 +1485,22 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button:hover{background:var(--km-hover)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button span,#komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button:is(div,small){color:var(--wa-tx)}
 
-/* §44 · KOMM-12 ⑫ — LE MENU MASQUÉ, QUI PARAÎT AU PASSAGE DE LA SOURIS (Wilfrid, 10.11 : « tu ne mets plus les menus en vertical
-   mais ausgeblendet ; ça s'einblendet que lorsqu'on y passe la souris »). Au bureau, à la souris : la colonne du menu sort de la
-   grille (la liste reprend le bord gauche) et se range hors de l'écran ; une bande invisible de 10 px au bord gauche la fait
-   glisser par-dessus la liste au survol — et au clavier (Tab, :focus-visible ; un clic de souris ne la retient pas), pour qu'on n'en soit jamais privé. Au toucher (tablette sans
-   souris), la colonne visible de §42 reste : on ne peut pas survoler avec le doigt. */
-@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine){
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app,
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{position:relative;grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #left{grid-column:1}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #chat{grid-column:2}
-  @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app #right{grid-column:3}}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail,
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:flex;position:absolute;top:0;bottom:0;left:0;z-index:40;background-color:var(--flaeche);transform:translateX(-100%);box-shadow:none;transition:transform .2s ease,box-shadow .2s ease;animation:none}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail::before{content:"";position:absolute;top:0;bottom:0;left:100%;width:10px}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible)){transform:none;box-shadow:6px 0 24px rgba(11,20,26,.16)}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible))::before{content:none}
-}
-@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail{transition:none}
-}
-/* … et un PETIT REPÈRE au bord gauche quand le menu est caché (Wilfrid : « petit repère quand même ») : une languette fine
-   (4 × 32), grise quand tout est lu, VERTE dès qu'une rubrique a un compteur, ROUGE s'il y a une Anforderung en retard
-   (compteur data-r="1"). Elle s'efface quand le menu est sorti. */
-@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine){
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail::after{content:"";position:absolute;top:22px;left:100%;width:4px;height:32px;border-radius:0 4px 4px 0;background:var(--km-linie);pointer-events:none;transition:opacity .2s ease}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:has(.rb .c)::after{background:var(--wa-knopf);height:40px}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:has(.rb .c[data-r="1"])::after{background:var(--st-gefahr,#c0392b)}
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible))::after{opacity:0}
-}
+/* §45 · KOMM-12 ⑬ — EN PLEIN ÉCRAN, LES MESURES DE WHATSAPP WEB (Wilfrid, 10.11 : « dans le Vollbild, arrange-toi que les
+   dimensions soient comme celles de WhatsApp » — ce qui cloche : la largeur de la liste et les en-têtes). La liste suit les
+   paliers de WhatsApp Web : 30 % de la fenêtre au-delà de 1300 px, 35 % de 1025 à 1300, 40 % en dessous — jamais moins de
+   340 px. En-têtes : liste et chat à 64 px, avatar du chat à 40, bandeau épinglé à 48. */
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp{--km-liste:max(340px,40%)}
+@media (min-width:1025px){html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp{--km-liste:max(340px,35%)}}
+@media (min-width:1301px){html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp{--km-liste:max(340px,30%)}}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #left>.lh{min-height:64px;height:64px}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #chead{min-height:64px;height:64px;padding:0 16px}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .av{width:40px;height:40px;flex:0 0 40px}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #pinned{min-height:48px;padding-block:0;align-items:center}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll>.chead{min-height:64px;height:64px}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .rh{height:64px}
+
+/* §46 · KOMM-12 ⑭ — LE MENU REVIENT EN HAUT (Wilfrid, 10.11 : « la façon dont le menu s'ausblendet est très nulle, mieux tu
+   remets en haut ») : la colonne de gauche et son apparition au survol sont retirées ; la barre d'onglets du haut (§39 : icône,
+   nom, compteur, pas régulier) revient à toutes les largeurs. Le bouton ⌃ « Bereiche ausblenden » la masque aussi au bureau
+   (Wilfrid voulait pouvoir masquer le menu) ; le même bouton, avec le total des compteurs, la rend. */
+@media (min-width:1024px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}}
