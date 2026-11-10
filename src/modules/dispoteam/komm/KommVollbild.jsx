@@ -25,7 +25,10 @@ const ATTR = "data-komm-voll";
 const OFFEN = '#komm-maquette :is([role=menu],[role=dialog],[role=listbox],.km-pop,.km-menu,.menu,.emo,.pop):not([hidden]), .modal-bg [role=dialog]';
 
 const mq = () => (typeof window !== "undefined" && window.matchMedia ? window.matchMedia(BUREAU) : null);
-const lesen = () => { try { return sessionStorage.getItem(SCHLUESSEL) !== "aus"; } catch { return true; } };
+// HOTFIX 10.11 (Wilfrid, téléphone : « quand on ouvre Team Disposition ça doit prendre tout l'écran, même l'entête doit
+// disparaître, il ne doit y avoir que Team ») : au téléphone, Team s'ouvre TOUJOURS en plein écran — un « Zurück » d'avant
+// (gardé pour la session de l'onglet) ne le retient plus ; au bureau, le choix de la session reste.
+const lesen = () => { const m = mq(); if (m && !m.matches) return true; try { return sessionStorage.getItem(SCHLUESSEL) !== "aus"; } catch { return true; } };
 const schreiben = (an) => { try { sessionStorage.setItem(SCHLUESSEL, an ? "an" : "aus"); } catch { /* sans stockage : pour la vue seulement */ } };
 
 // Les pastilles : la cloche de la Kopfleiste (« Benachrichtigungen (10) ») et la somme des pastilles de la barre latérale,
