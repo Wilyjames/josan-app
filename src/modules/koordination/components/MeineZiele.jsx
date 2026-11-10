@@ -182,7 +182,7 @@ function ZielBlock({ titel, ziele, drole, melden }) {
                   {z.status === "gemeldet" &&
                     <span className="kf-chip blau">{tt("wartet auf Prüfung")}</span>}
                 </div>
-                {z.beschreibung && <div className="kf-item-g">{z.beschreibung}</div>}
+                {z.beschreibung && <div className="kf-item-g td-detail-text">{z.beschreibung}</div>}
                 {/* 04.09.2026 (19 h 55) — CE QUI RESTE À FAIRE, sur la tuile et
                     pas seulement dans la boîte : un objectif rendu sans sa
                     consigne renvoie le service à la devinette. */}

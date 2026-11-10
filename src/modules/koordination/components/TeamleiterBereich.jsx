@@ -72,7 +72,7 @@ import {
   // classe, se trie, se filtre, se cherche. MEME fonction que chez la GF
   // (`berichteEingang` porte aussi le drapeau `archiv`) : deux ecrans, un
   // seul tri — c est la raison d etre de `klickbar` juste au-dessus.
-  berichteEingang, berichteZaehler, berichtStatus,
+  berichteEingang, berichteZaehler, berichtStatus, berichtText,
 } from "../logic.js";
 import { todosKalender, monatVerschieben, todosAmTag } from "../../todo/logic.js";
 import DateiLink from "../../kraftstoff/components/DateiLink.jsx";
@@ -528,7 +528,7 @@ function AufgabeFormular({ start, onSave, onClose, akteur, toast = null }) {
     setBusy(true);
     try {
       await onSave({
-        ...f, titel: clean(f.titel), beschreibung: clean(f.beschreibung) || null,
+        ...f, titel: clean(f.titel), beschreibung: berichtText(f.beschreibung),
         besitzerName: clean(f.besitzerName) || null,
         deadline: f.deadline ? new Date(f.deadline).toISOString() : null,
         // Bloc 26 : les COLLABORATEURS — saisis en liste, séparés par virgule.
@@ -774,7 +774,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
         <div className="fns taa-det">
           {(t.dateien || []).map((d) => <DateiLink key={d.dateiId} dateiId={d.dateiId} name={d.name} />)}
         </div>}
-      {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
+      {t.beschreibung && <div className="kf-item-g td-detail-text">{t.beschreibung}</div>}
       {/* 04.09.2026 (20 h 00) — CE QUI RESTE À FAIRE reste sous les yeux tant
           que la tâche est rendue : le poseur relit sa propre consigne, et
           l'Überwachung ne demande pas deux fois la même chose. */}
@@ -1251,7 +1251,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
                   {z.rolle && <span className="kf-chip grau">{rolleLabel(z.rolle)}</span>}{!z.rolle && z.an && <span className="kf-chip grau">{tt(zielAdresseLabel(z))}</span>}
                   <span className={"kf-chip " + si.farbe}>{tt(si.label)}</span>
                 </div>
-                {z.beschreibung && <div className="kf-item-g">{z.beschreibung}</div>}
+                {z.beschreibung && <div className="kf-item-g td-detail-text">{z.beschreibung}</div>}
                 {/* 04.09.2026 (19 h 55) — CE QUE L'ABTEILUNG A RÉPONDU. Sans sa
                     note sous les yeux, « prüfen » se ferait à l'aveugle. */}
                 {z.status === "gemeldet" && z.gemeldetNotiz &&
@@ -1324,7 +1324,7 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
       // de la Rückmeldung que l'Abteilung fera. `akteur` est le rôle de la
       // session (App.jsx passe `drole`), jamais une personne : une cloche se
       // poste à un métier, pas à un nom.
-      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: clean(form.beschreibung) || null, ...zielSendung(form), gesetztVon: akteur, clientRequestId: zielRuf() });
+      await ko.zielSpeichern({ ...form, titel: clean(form.titel), beschreibung: berichtText(form.beschreibung), ...zielSendung(form), gesetztVon: akteur, clientRequestId: zielRuf() });
       zielRufRef.current = null;
       toast && toast("✓ " + tt("Ziel gespeichert")); setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -1719,7 +1719,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                   <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
                   {t.ueberfaellig && <span className="kf-chip rot">⏰ {tt("überfällig")}</span>}
                 </div>
-                {t.beschreibung && <div className="kf-item-g">{t.beschreibung}</div>}
+                {t.beschreibung && <div className="kf-item-g td-detail-text">{t.beschreibung}</div>}
                 <div className="kf-item-z">
                   {t.deadline && <span>📅 {tt("Deadline")}: {tagLbl(t.deadline)}</span>}
                   {t.organisationStatus

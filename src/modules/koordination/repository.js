@@ -317,7 +317,7 @@ const kv = {
         ? (clean(t.besitzerName) || null)
         : ((bisher && bisher.besitzerName) || null),
       titel: clean(t.titel),
-      beschreibung: t.beschreibung !== undefined ? (clean(t.beschreibung) || null) : ((bisher && bisher.beschreibung) || null),   // 11.11.2026 (mod-koordination 01) : la règle du module vaut aussi pour la description — « Verknüpfen » (berichtAufgabeVerweis ne la nomme pas) l'effaçait
+      beschreibung: t.beschreibung !== undefined ? berichtText(t.beschreibung) : ((bisher && bisher.beschreibung) || null),   // 11.11.2026 (mod-koordination 01) : la règle du module vaut aussi pour la description — « Verknüpfen » (berichtAufgabeVerweis ne la nomme pas) l'effaçait
       prioritaet: uebernehmen("prioritaet", "wichtig"),
       deadline: uebernehmen("deadline", null),
       status: uebernehmen("status", "offen"),
@@ -981,7 +981,7 @@ const kv = {
       periode: uebernehmen("periode", null), datum: uebernehmen("datum", null),
       titel: clean(z.titel),
       beschreibung: z.beschreibung !== undefined
-        ? (clean(z.beschreibung) || null)
+        ? berichtText(z.beschreibung)   // 11.11.2026 (mod-koordination 15) : les retours à la ligne restent
         : ((alt && alt.beschreibung) || null),
       rolle: uebernehmen("rolle", null), status: uebernehmen("status", "offen"),
       // 04.09.2026 (19 h 55) — LE ZIEL MÉMORISE QUI L'A FIXÉ. Sans ce champ,

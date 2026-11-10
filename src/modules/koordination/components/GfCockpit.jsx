@@ -91,7 +91,7 @@ import {
   // BUGS-947 S139-8 — la regle « une heure n'est pas un euro » vit dans la
   // logique, pas en double dans les deux ecrans qui montrent les MEMES
   // Kennzahlen des MEMES Berichte.
-  kennzahlWert,
+  kennzahlWert, berichtText,
 } from "../logic.js";
 import BerichtChips from "./BerichtChips.jsx";
 import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, BerichtAnlagen }
@@ -378,7 +378,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
       await ko.todoSpeichern({
         clientRequestId: ruf(),
         besitzerRolle: f.besitzerRolle, titel: clean(f.titel),
-        beschreibung: clean(f.beschreibung) || null,
+        beschreibung: berichtText(f.beschreibung),
         prioritaet: f.prioritaet, deadline: f.deadline ? new Date(f.deadline).toISOString() : null,
         quelle: "zugewiesen", zugewiesenVon: akteur,
       });
