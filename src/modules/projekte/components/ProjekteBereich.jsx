@@ -719,7 +719,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <MetaZahl label={tt("Abweichung")}
               wert={sollGesamtH == null ? "—"
                 : (ist.gesamtStunden - sollGesamtH > 0 ? "+" : "") + stunden(ist.gesamtStunden - sollGesamtH)} />
-            <MetaZahl label={tt("Verbraucht")} wert={euro(stand.verbraucht)} />
+            <MetaZahl label={tt("Verbraucht")} wert={euro(stand.verbraucht)} titel={(projekt.lose || []).length ? tt("Aus dem Plan (Stunden × Preis). Das LV unten zieht nur LN + bestätigte Rechnung ab — zwei Rechnungen, zwei Zahlen.") : undefined} />{/* audit 10.11 (ln m3) */}
             <MetaZahl label={tt("Rest")} wert={stand.gesamt ? euro(stand.rest) : "—"} />
           </div>
           <div className="kf-liste pj-abstand"><BudgetBalken stand={stand} /></div>
@@ -1099,7 +1099,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     {tt(NACHTRAG_STATUS_WORT[n.status] || n.status)}</span>
                   <b className="kf-item-t">{n.betreff}</b>
                   <ZahlBlock gross={euro(n.betrag)}
-                    klein={n.menge > 0 ? `${zahlDe(n.menge)} ${n.einheit || ""}`.trim() : tt(n.typLabel || n.typ)} />
+                    klein={n.menge > 0 ? `${zahlDe(n.menge)} ${n.einheit || ""}`.trim() : undefined} />{/* audit 10.11 (ln m3) : le type se lit une fois, juste dessous */}
                 </div>
                 <div className="kf-item-z">
                   <span className="fns">{tt(n.typLabel || n.typ)}</span>
