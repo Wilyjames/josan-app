@@ -252,7 +252,7 @@ export function lvAlarme(projekte = [], ctx = {}) {
     meldungen.push({ id: mid, an, typ: LV_ALARM_TYP, prioritaet: stufe === "nachtrag" ? "wichtig" : "kritisch",
       titel, text, ziel: { view: "projekte" } });
   });
-  (projekte || []).filter((p) => p && !p.geloescht && Array.isArray(p.lose) && p.lose.length).forEach((p) => {
+  (projekte || []).filter((p) => p && !p.geloescht && !p.archiviert && Array.isArray(p.lose) && p.lose.length).forEach((p) => {
     const s = projektLvStand(p, ctx);
     s.lose.forEach((l) => {
       if (!l.alarm) return;

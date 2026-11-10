@@ -19,7 +19,7 @@ export async function lvCockpitLesen() {
 
 export function lvCockpitStand(d) {
   if (!d || !Array.isArray(d.projekte)) return null;
-  const mit = d.projekte.filter((p) => p && !p.geloescht && Array.isArray(p.lose) && p.lose.length);
+  const mit = d.projekte.filter((p) => p && !p.geloescht && !p.archiviert && Array.isArray(p.lose) && p.lose.length);
   if (!mit.length) return null;
   let lose = 0, alarmLose = 0, alarmPositionen = 0, ueber = 0, knappster = null;
   mit.forEach((p) => {

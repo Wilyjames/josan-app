@@ -170,7 +170,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   const nachtraege = useMemo(() => (q.data && q.data.nachtraege) || [], [q.data]);
   const kataloge = useMemo(() => (q.data && q.data.kataloge) || {}, [q.data]);
 
-  const [offenId, setOffenId] = useState(null);
+  const [offenId, setOffenId] = useState(null); const [zeigeArchiv, setZeigeArchiv] = useState(false);   // audit 10.11 (ln m1) : les projets archivés, cachés par défaut
   const [ansicht, setAnsicht] = useState("kw"); const [pjSeg, setPjSeg] = useState("projekte");   // 03.11 · Ressort Projekte : der Bereich des Etage 1
   const [aufgeklappt, setAufgeklappt] = useState(null); // clé de période dépliée
   const [neuOffen, setNeuOffen] = useState(false);
@@ -340,7 +340,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       setOffenId(null); setAufgeklappt(null);
       toast && toast(tt("Projekt gelöscht ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
-  };
+  }; const projektArchivieren = async () => { const zurueck = !!projekt.archiviert; const a = await frage({ titel: tt(zurueck ? "Projekt aus dem Archiv holen?" : "Projekt archivieren?"), text: projekt.titel || projekt.pnr || projekt.id, details: tt(zurueck ? "Das Projekt erscheint wieder in der Liste, sein LV-Alarm läuft wieder." : "Das Projekt verschwindet aus der Liste und sein LV-Alarm schweigt. Nichts wird gelöscht — „Archiv anzeigen“ holt es zurück."), okLabel: tt(zurueck ? "Zurückholen" : "Archivieren") }); if (!a) return; try { await projekteRepository.aendern(projekt.id, zurueck ? { archiviert: false, archiviertAm: null, archiviertVon: null } : { archiviert: true, archiviertAm: new Date().toISOString(), archiviertVon: akteur || null }, akteur); if (!zurueck) { setOffenId(null); setAufgeklappt(null); } toast && toast(tt(zurueck ? "Projekt zurückgeholt ✓" : "Projekt archiviert ✓")); } catch (e) { toast && toast(e.message, "err"); } };   // audit 10.11 (ln m1, décision Wilfrid) : archiver CACHE, ne supprime jamais, et se défait
   const erfassen = async (k) => {
     try {
       const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: k.ref, typ: k.typ,
@@ -432,7 +432,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     <div className="kf-lt stk rf-qm-projekte" data-pj-zentrale="ja" data-pj-gruppe={pjGruppe}><ModulKopf anker="projekte" ueber={tt("Ressort")} titel="Projekte" satz={q.isSuccess ? [`${projekte.length} ${tt(projekte.length === 1 ? "Projekt" : "Projekte")}`, `${nOffen} ${tt(nOffen === 1 ? "Nachtrag offen" : "Nachträge offen")}`, `${register.length} ${tt(register.length === 1 ? "Kunde im Register" : "Kunden im Register")}`].join(" · ") : tt("Wird geladen …")} kennzahl={q.isSuccess ? { wert: nOffen, label: "Nachträge offen" } : null} aktionen={[darfSchreiben && { text: `${tt("Neues Projekt")} →`, onClick: () => { setPjSeg("projekte"); setNeuOffen(true); }, anker: "projekte.kopf-neu" }, { text: tt("Baustellen-Register"), art: "ghost", onClick: () => setPjSeg("register"), anker: "projekte.kopf-register" }]} /><ModulBereiche anker="projekte" bereiche={PJ_BEREICHE} aktiv={pjGruppe} zahlen={{ projekte: nOffen, register: nOhne }} onWahl={(x) => setPjSeg(x)} reiterLabel={PJ_REITER_LABEL} />{suchKopf}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📁")}</span>
-          <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.length})</span>
+          <span className="sec-t">{tt("PROJEKTE & NACHTRÄGE")} ({projekte.filter((p) => !p.archiviert).length})</span>{projekte.some((p) => p.archiviert) && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.archiv-anzeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((x) => !x)}>🗄 {tt(zeigeArchiv ? "Archiv ausblenden" : "Archiv anzeigen")} ({projekte.filter((p) => p.archiviert).length})</button>}
           {/* `.sec-act` porte déjà le `margin-left:auto` et la marge de droite
               de tous les en-têtes de la maison — un `style` en pixels de plus
               ne faisait que redire, moins bien, ce que la feuille sait. */}
@@ -487,7 +487,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               rangs différents empilés sur une ligne, rien d'alignable.
               ============================================================ */}
           <div className="kf-liste pj-abstand" data-pj-teil="projekte">
-          {projekte.map((p) => {
+          {projekte.filter((p) => zeigeArchiv || !p.archiviert).map((p) => {
             // AUDIT 06.08 (JOSAN-P1-031) — la carte calculait le budget sur l'Ist
             // BRUT du plan, alors que la vue du projet ouvert applique
             // `mitIstKorrektur`. Le n°109(a) dit pourtant : « une valeur saisie
@@ -692,7 +692,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {darfProjekt && (
             <button className="btn-ghost sm danger" data-anker="pm-projekt-loeschen"
               onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
-          )}
+          )}{darfProjekt && <button className="btn-ghost sm" data-anker="pm-projekt-archivieren" onClick={projektArchivieren}>{projekt.archiviert ? "↩ " + tt("Aus dem Archiv holen") : "🗄 " + tt("Archivieren")}</button>}
           <button className="btn-ghost sm" data-anker="projekte.zurueck" onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
           </div></div>
         </div>
