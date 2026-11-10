@@ -1365,7 +1365,7 @@ export function darfAnlageNachreichen(b, akteur, drole = "", schreibRechte = nul
 // GF comme chez le Teamleiter. La tâche née d'un rapport va à l'Abteilung qui
 // l'a remonté (quand c'est une Abteilung connue) ; le lecteur qui la pose
 // devient son `zugewiesenVon` (BerichtLeser) et reçoit la Rückmeldung.
-export function berichtAufgabeVorlage(b) {
+export function berichtAufgabeVorlage(b, aufgaben = null) {   // 11.11.2026 (mod-koordination 04) : avec la liste des tâches, la Vorlage porte sa clef d'envoi (double tap = une tâche)
   const x = b || {};
   if (!x.id) return null;
   const ort = berichtOrt(x);
@@ -1377,7 +1377,7 @@ export function berichtAufgabeVorlage(b) {
     refId: x.id,
     baustelle: ort ? ort.baustelle : null,
     sid: ort ? ort.sid : null,
-    quelle: "zugewiesen",
+    quelle: "zugewiesen", ...(Array.isArray(aufgaben) ? { clientRequestId: (() => { let n = 1; while (aufgaben.some((t) => t && t.clientRequestId === `bericht:${x.id}#${n}`)) n += 1; return `bericht:${x.id}#${n}`; })() } : {}),   // la plus petite clef libre : même liste → même clef ; liste relue → tâche suivante possible
   };
 }
 
