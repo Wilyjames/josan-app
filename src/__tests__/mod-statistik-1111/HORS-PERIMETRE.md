@@ -42,8 +42,25 @@ Numéros de ligne : tête de `a/mod-statistik-1111`.
   écrit encore deux pas. **Correction** : passer une clé de geste (`clientRequestId`) depuis le Cockpit
   (`wirkungRufe` existe déjà dans `WirtschaftCockpit.jsx`) jusqu'à `statusSetzen(…, { clientRequestId })`.
 
-## H6 · info · `src/modules/statistik/befunde.js` — cloche vers un rôle qui n'ouvre pas la vue
-- `melde({ an: "dispo:" + besitzerRolle, …, ziel: { view: "defizit" } })` : la cloche d'un Befund part vers le
-  porteur (lnb, material, teamleiter…) avec le montant du chantier et un lien vers la vue « defizit », que ces rôles
-  n'ont pas forcément. Fichier dans mon périmètre, mais c'est une question de DROITS : décrite, non changée
-  (décision : la cloche doit-elle porter le montant ? vers quelle vue ?).
+## H6 · POUR WILFRID · `src/modules/statistik/befunde.js:160` — la cloche du Befund porte le montant
+- `melde({ an: "dispo:" + besitzerRolle, … })` : la cloche part vers le porteur (lnb, material, teamleiter…) avec le
+  montant du chantier et un lien vers la vue « defizit », que ces rôles n'ont pas forcément.
+- **POUR WILFRID** : retirer le montant = cacher à un profil ce qu'il voit. Livré derrière l'interrupteur
+  `v2:befund_glocke_ohne_betrag`, **AUS** : éteint, la cloche est celle d'aujourd'hui au caractère près ; allumé,
+  « Betrag im Befund » remplace le montant. Banc : `ms31-glocke-befund-schalter-aus.test.js`. Le lien « defizit »
+  n'est pas changé (vers quelle vue pour ces rôles ? — même décision).
+
+# Décisions tranchées (délégation de Wilfrid du 10.11 — la recommandation la plus prudente)
+
+| n° | Tranché | Alternative écartée | Où |
+|---|---|---|---|
+| T1 | Sans le droit Kosten, les gestes d'un Befund restent VISIBLES, grisés, avec leur raison | les cacher (reste chez Wilfrid) | 29b, `Wirtschaft.jsx` |
+| T2 | Export Excel/PDF/CSV d'un profil sans Lohn : l'export sort, colonnes Lohn/Gewinn/Marge marquées « ohne Lohn » | refuser l'export (retire un geste au profil) | 15, 15b |
+| T3 | Position SANS date : la règle ne bouge pas (elle compte dans chaque période) ; la date doit venir du collecteur (H1, lot J) | l'écarter des périodes (perd un montant à l'écran, casse des bancs existants) | `logic.js` inchangé |
+| T4 | Satz avec rythme : taux continu ST-06, Jahr = Σ des mois | garder les occurrences datées (Jahr ≠ Σ mois) | 28 |
+| T5 | Budget d'un projet : Σ des coûts de ses Baustellen | la seule Baustelle homonyme | 12 |
+| T6 | Kraftstoff : l'estimation ne se tait que dans le mois qui a du réel | la taire toute la période | 24-25 |
+| T7 | « Aufgabe ablegen » du Lohn-Monat après échec : règle épinglée « une tentative par page » laissée | relance automatique (double tâche possible) | inchangé |
+
+Aucune de ces décisions ne retire un droit, ne supprime une donnée, ne change un montant payé ni une règle de paie.
+Chacune se défait en revenant sur son commit.
