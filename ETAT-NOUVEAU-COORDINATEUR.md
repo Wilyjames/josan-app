@@ -481,6 +481,77 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 6. Décisions en attente chez Wilfrid ; dettes nouvelles.
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
+<!-- STATUT-DEBUT -->
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 10.11 22:49Z
+
+**a. Prod** : coord/train-ecrans-5 = `de4da92466`. Train 27+28 déployé le 10.11 à 22:27Z, staging + prod, `index-C05JbMFv.js` sur les 3 URL (josan-cockpit.de, www, staging workers.dev), 133 fichiers. Rien d'autre déployé depuis le 26c.
+
+**b. Train en cours**
+- **Train 29**, branche candidate `claude/coord-trains-27-28-pamhni` @`ee22ef58b5` (base : prod de4da92466). NON poussé sur coord/train-ecrans-5, NON déployé.
+- Contenu : a/statistik-1011 e6f1488b1d · a/sans-collision-1-1011 4cac82cf0a · a/paie-1011 62e78ecc7b · a/lot-i-sperre-strikt-1111 2bae150903 (contient a/restes-2-1011 : Team hors ligne ; restreint « sans fonction = Helfer » à l'exemption Bahnarzt/Psycho).
+- Codes nus : gate-sweep 0 · recalage fait · kontrollen 0 (2 passages) · liens/plan/tabellen/ancres 0 · profil-tage 0 · joubar 0 · leseplan 0 · leser-anker 0/0/0 · poser 0 · porte --controle 0 · porte refus-motif 0 · banc du train 0 (17 fichiers ; un rouge corrigé : `w4-reihenfolge-31-32`, greffe 112000 déclarée) · build 0 (133 fichiers, index-B9utnIiY.js).
+- **Manque avant le deploy** : le banc ENTIER (6 tranches ; tranches 1-3 lancées le 10.11 à 22:55Z sur la machine du coordinateur, 4-6 ensuite ; rejouer seuls les rouges de charge), puis `git push origin HEAD:coord/train-ecrans-5`, `npm run deploy:beide`, curl des 3 URL. Si A reprend avant : rejouer le banc depuis cette tête, rien d'autre n'est à refaire.
+- Invariants vérifiés sur cette tête : App.jsx 22520, styles.js 21440, roles.js 1901 ; `db-manifest vergleich` 0 écart.
+
+**c. Migrations et fonctions**
+- **En prod ET staging** (phrases de Wilfrid des 10.11) : 20261110110100, 110200, 110300, 110400, 110500, 110700, 110900, 111000, 111100. Manifeste de prod réécrit (732), 0 écart.
+- **Posées nulle part, attendent staging puis la phrase de Wilfrid** (train 29, code tolérant avant/après) : 20261110112000 (Sperre : miroir serveur de l'exemption, version restreinte du lot I), 20261110120000 (le MA écrit sa ligne ; interrupteur `read_from` AUS, runbook docs/schalter/eigen-zeile.md, bascule APRÈS la pose), 20261110121000 (numéro de Klärung donné par le serveur).
+- **Toujours hors prod** : 20261105030100.
+- **Fonctions edge** : admin-accounts v14 et notify v10 sont en STAGING (10.11 22:26Z). PROD NON FAITE : le garde de ma session a refusé ; commandes données à Wilfrid (`node scripts/v10/balayage/rz-fonction-deployer.mjs production admin-accounts`, puis `… production notify`). kartenlink : déployée NULLE PART (importe ./regeln.js ; l'outil n'envoie qu'index.ts).
+- Migrations des lots A–M : écrites sur leurs branches, posées nulle part (voir d).
+
+**d. Lots** (têtes mesurées sur origin ; « commits » = hors prod ; App.jsx = lignes +/− contre la prod, vide = non touché)
+
+| Branche | Tête | Commits | Migrations neuves | Dernier push (heure machine UTC+1) | App.jsx |
+|---|---|---|---|---|---|
+| a/lot-a-miete-zeilen-1111 | 947f3ba2b9 | 3 | 20261111101000  | 10.11 22:42 |  |
+| a/lot-b-tank-antraege-1111 | c8c1a29204 | 5 | 20261110120000 20261111102000  | 10.11 22:45 |  |
+| a/lot-c-sid-1111 | 379f768585 | 3 |  | 10.11 22:36 |  |
+| a/lot-d-feld-merge-1111 | 5764ed447b | 4 | 20261111104000 20261111104100  | 10.11 22:50 |  |
+| a/lot-e-praesenz-1111 | 6104db17cd | 3 |  | 10.11 22:40 |  |
+| a/lot-f-lesen-schnell-1111 | 16acf2db0b | 5 | 20261111106000 20261111106100 20261111106200 20261111106300  | 10.11 23:13 |  |
+| a/lot-g-offline-nummern-1111 | e490b0b54b | 3 | 20261111107000  | 10.11 22:41 |  |
+| a/lot-h-banc-rapide-1111 | 5dd407ef20 | 1 |  | 10.11 23:40 |  |
+| a/lot-i-sperre-strikt-1111 | 2bae150903 | 4 | 20261110112000  | 10.11 23:28 |  |
+| a/lot-j-geld-sicht-1111 | 8a4ad59a11 | 3 | 20261111109000 20261111109100  | 10.11 23:27 |  |
+| a/lot-k-paie-reste-1111 | 580ebf5e06 | 13 | 20261110121000  | 10.11 23:43 |  |
+| a/lot-l-sicherheit-1111 | 272b8060ae | 6 | 20261111111000 20261111111100 20261111111200 20261111111300  | 10.11 23:27 |  |
+| a/lot-m-ma-schnell-1111 | 90bd45f622 | 4 |  | 10.11 23:39 |  |
+| a/sans-collision-1-1011 | 4cac82cf0a | 1 | 20261110120000  | 10.11 21:57 |  |
+| a/statistik-1011 | e6f1488b1d | 8 |  | 10.11 22:06 |  |
+| a/paie-1011 | 62e78ecc7b | 8 | 20261110121000  | 10.11 22:14 |  |
+| a/restes-2-1011 | ac778dbc13 | 2 | 20261110112000  | 10.11 22:01 |  |
+
+But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaille encore et pousse au fil de l'eau) :
+- A miete-zeilen : Mietmaterial en lignes + Kosten & Erlöse — INACHEVÉ.
+- B tank-antraege : Tank et Anträge écrits par ligne, sans « anderes Gerät war schneller » — INACHEVÉ (contient sans-collision-1).
+- C sid : clé stable pour les listes nées par position — INACHEVÉ. **SEULE branche autorisée dans src/legacy/App.jsx** (remplacements ligne pour ligne).
+- D feld-merge : fusion champ par champ, refus sur champs sensibles, interrupteur AUS — INACHEVÉ.
+- E praesenz : « X bearbeitet gerade » — INACHEVÉ.
+- F lesen-schnell : lectures serveur lentes — INACHEVÉ.
+- G offline-nummern : file hors ligne sûre, numéros donnés par le serveur — INACHEVÉ.
+- H banc-rapide : banc deux fois plus rapide — INACHEVÉ (rien poussé à 22:45Z).
+- I sperre-strikt : **FINI** (2bae150903), fondu dans le train 29.
+- J geld-sicht : montants cachés côté serveur, tout ce qui réduit derrière interrupteur AUS + décision — INACHEVÉ.
+- K paie-reste (base a/paie-1011) : restes de l'audit paie — INACHEVÉ.
+- L sicherheit : sécurité serveur — INACHEVÉ.
+- M ma-schnell : app Mitarbeiter rapide — INACHEVÉ.
+- a/statistik-1011, a/sans-collision-1-1011, a/paie-1011 : FINIS, fondus dans le train 29. a/restes-2-1011 : FINI, remplacé par le lot I (ne pas fondre seul).
+- Audits (50, `a/mod-<nom>-1111`), revues (50, `a/rev-<nom>-1111`, **ne fondre que la revue d'un domaine**), parcours (100, `a/parcours-NNN-1111`, bancs ROUGES VOULUS, ne pas fondre tels quels) : missions MISSION-AUDIT-MODUL / MISSION-REVUE / MISSION-PARCOURS-1111.md. Consigne de Wilfrid (22:45Z) : les laisser finir en profondeur avant de fondre.
+
+Audits `a/mod-*-1111` poussés : 42/50 · revues `a/rev-*-1111` : 7/50 · parcours `a/parcours-*-1111` : 0/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+
+**e. Numéros**
+- Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).
+- Réservés aux lots : 20261111101000–101300 (A), 102000 (B), 103000 (C), 104000 (D), 105000 (E), 106000 (F), 107000 (G), 108000 (I, non utilisé), 109000 (J), 110000 (K), 111000 (L), 112000 (M) — chaque plage va jusqu'à …300. Audits : 202611112NN000–2NN300. Revues : 202611113NN000–3NN300.
+- **Libres** : 20261110110600, 20261110110800 ; pour un numéro neuf hors lot, prendre à partir de **20261111400000**.
+
+**f. Décisions et dettes**
+- Décisions chez Wilfrid : (1) confirmer « sans fonction : exemption Bahnarzt/Psycho seule » (tranché ainsi, lot I) ; (2) Mietmaterial : vue Buchhaltung pour la Lohnbuchhaltung ? montants au Personalbuch ? ; (3) fuites F1–F4, bascule profil par profil (lot J) ; (4) paie D-a, D-e, D-f ; (5) statistiques D1, D3–D6 ; historique de groupe d'un membre ré-ajouté ; tables « Verwaltung » brutes en dokumentation ; (6) suppression d'anciens documents du dépôt, index notifications_glocke_lesen_idx, reset pg_stat_statements staging.
+- Dettes nouvelles : fonctions edge en prod (ci-dessus) et kartenlink ; LIENS-LAUF-4.json 56,6 Mo (GitHub avertit à chaque push) ; le banc entier dure > 2 h sur 4 cœurs (lot H) ; `rz-fonction-deployer.mjs` a un chemin Windows en dur ; `_ext13-welten.js` corrigé (rouge préexistant sur 26c).
+- Référence complète : PASSATION-COORDINATEUR-1111.md (même branche).
+<!-- STATUT-FIN -->
+
 ## TRAIN 27+28 DÉPLOYÉ — 10.11.2026, 23:27 (coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd)
 
 - **Tête** : coord/train-ecrans-5 = `de4da92466` (base 26c `b5ae5e4a89`). Staging + prod, `index-C05JbMFv.js` aux trois adresses, 133 fichiers.
