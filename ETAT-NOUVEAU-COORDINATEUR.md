@@ -418,3 +418,7 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - Prod : TRAIN 23 @06e07293c8, index Du9MtTfr (anniversaires Alle Mitarbeiter + manifest prod).
 - Train 24 en banc (tr8 @2b9f77fae9) : a/hotfix-quelle-fehlt-1011 602a592d4b (« Quelle fehlt » sur Profil wählen, capture Wilfrid) + a/audit-fix-ln-1011 3a23d69c61 (52 défauts LN/Tank/écrans) + claude/komm-12-b be76c71cfd (saisie WhatsApp, photo de groupe).
 - Fix-paie en cours ; reste App.jsx listé dans scratchpad/audit-1011/RESTE-APPJSX.md (pour la fenêtre paie). KOMM-12 livre désormais sur claude/komm-12-b.
+
+## Veille 10.11 14:46Z (A)
+- Prod : TRAIN 24 @25c13267b7, index BKIFvpbZ (hotfix Quelle fehlt, audit LN/Tank/écrans 52 défauts, KOMM-12 saisie WhatsApp + photo de groupe). Worktrees qf et fix-ln supprimés.
+- En cours : fix-paie (a/audit-fix-paie-1011) → train 25 ; puis RESTE-APPJSX.md.
