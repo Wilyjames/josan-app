@@ -81,7 +81,7 @@ export function richtigstellungsSpalte(e) {
   return istKorrektur(e).korrektur ? tt("Korrektur einer früheren Eintragung") : "";
 }
 
-const esc = (x) => '"' + String(x == null ? "" : x).replace(/"/g, '""') + '"';
+const esc = (x) => { const s = String(x == null ? "" : x); return '"' + (/^[=@\t\r]/.test(s) || (/^[+-]/.test(s) && !/^[+-][\d.,\s]*$/.test(s)) ? "'" + s : s).replace(/"/g, '""') + '"'; };   // rev-verlauf V2 : une cellule qui commence par = + - @ (texte libre : motif, nom) ne s'exécute pas comme formule dans Excel/Calc (OWASP CSV injection) — préfixe « ' » ; un nombre signé (« -5,50 ») reste tel quel
 
 // ============================================================
 //  06.09.2026 · DÉCISION 41 (S18) — UN EXTRAIT NE DIT PAS QU'IL EST UN
