@@ -23,7 +23,7 @@ Frage 8 des Inventars: ein Import oder eine Wiederherstellung könnte sich auf d
 
 1. Staging: `update public.app_config set value = value || '{"schreib_ohne_lesen":"refus"}'::jsonb where key = 'read_from';`
 2. Am Schirm durchspielen (jeweils ohne rote Meldung): Excel-Import einer Woche, Backup erstellen, Wiederherstellung in Staging, Werksreset-Vorschau, Foto/Datei hochladen und ersetzen, erster Start eines frischen Browsers (leerer Speicher) mit sofortiger Eingabe.
-3. 24 h beobachten: Kollisions-Spur (`kollision_spur`) — neue Einträge mit `ohneLesen` zeigen, welcher Weg ohne Lesen schreibt; jeder ist entweder ein echter Fund (blindes Überschreiben verhindert) oder ein Weg, der vorher lesen muss.
+3. 24 h beobachten: neue Kollisionen (Konsole `[storage]`, Kollisions-Spur falls eingeschaltet) auf Schlüsseln, die vorher nie kollidierten — jede ist entweder ein echter Fund (blindes Überschreiben verhindert) oder ein Weg, der vorher lesen muss.
 4. Produktion: dieselbe Zeile. Wirkt ohne Deploy (Karte wird alle 5 Minuten neu gelesen).
 
 ## Zurück

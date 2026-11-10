@@ -21,7 +21,7 @@ import { uid, clean, euro } from "../../lib/format.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, naechsteNachtragNr } from "./logic.js";
+import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";   // LOT G 3 (11.11.2026)
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, akteKonsolidieren, normAktenRegister } from "../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
@@ -625,7 +625,7 @@ const _projekteRepositoryRoh = {
     betrag = 0, begruendung = "", dateien = [], positionen = null }, akteur) {
     if (!projektId) throw new Error("Projekt fehlt");
     if (!clean(betreff)) throw new Error("Betreff angeben");
-    let neu = null;
+    let neu = null; const nrAnfrage = nachtragAnfrage();   // LOT G 3 : une demande par geste — le rejeu de la file garde le même numéro
     let schon = null;
     await sSeriell(NACHTRAG_KEY, async () => {
       const alle = await sGet(NACHTRAG_KEY, []);
@@ -644,7 +644,7 @@ const _projekteRepositoryRoh = {
         // VOULUE — le même objet se réclame deux fois dans deux mois.
         && frischGeschrieben(x.ts)) || null;
       if (schon) return;
-      neu = { id: uid(), projektId, nr: naechsteNachtragNr(alle, projektId),
+      neu = { id: uid(), projektId, nr: await nachtragNrVergeben(alle, projektId, nrAnfrage),
         ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
         menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
         begruendung: clean(begruendung), dateien: dateien || [],
