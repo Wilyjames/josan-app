@@ -778,8 +778,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
 
   const tuZuordnen = async (mitarbeiterId) => {
     if (mitarbeiterId && sperre) return toast && toast(tt(sperre), "err");
-    if (fsRefus(mitarbeiterId)) return;
-    setBusy(true);
+    if (fsRefus(mitarbeiterId)) return; const neuName = ((mitarbeiter || []).find((x) => x.id === mitarbeiterId) || {}).name || tt("niemand"); // audit 10.11 tank m8 : le changement immédiat se CONFIRME
+    if (!await frage({ titel: tt("Fahrer sofort wechseln?"), text: `${f.kennzeichen}: ${f.mitarbeiterId ? maName : tt("niemand")} → ${neuName}`, details: tt("Die Änderung gilt sofort (Kraftstoff, Fahrtenbuch)."), okLabel: tt("Wechseln") })) return; setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
       // n°405 : l'écran dit ce qu'il a vu — le conducteur au moment du geste.
@@ -792,7 +792,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
         if (k.ok) await ruf(k.grund);
         if (!k.ok) { setBusy(false); return; }
       }
-      toast && toast("✓ " + tt("Zuordnung gespeichert"));
+      toast && toast("✓ " + tt("Zuordnung gespeichert") + ` · ${f.kennzeichen} → ${neuName}`);
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };

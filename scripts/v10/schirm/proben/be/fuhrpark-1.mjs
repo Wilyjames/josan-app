@@ -1031,7 +1031,7 @@ async function fahrerSetzen(page, kz, name) {
   if (m.gesperrt) return { ok: false, grund: "la liste du Fahrer est desactivee (droit d ecriture refuse, ou envoi en cours)" };
   // Le choix ECRIT aussitot (`tuZuordnen`), et le bouton ne montre le nouveau
   // Fahrer qu au retour du magasin : la relecture lui laisse 15 s.
-  const r = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"fp-zuord\"] .kf-lt-form", index: 0 }, name ? name : 0, { marke: "fp-fahrer-sofort", ms: 15000 });
+  const r = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"fp-zuord\"] .kf-lt-form", index: 0 }, name ? name : 0, { marke: "fp-fahrer-sofort", ms: 15000 }); if (await frageLesen(page)) { const b = await frageBestaetigen(page); if (!b.ok) return { ok: false, grund: `confirmation « Fahrer sofort wechseln? » : ${b.grund}` }; } // audit 10.11 tank m8 : le choix se confirme
   if (r.ok) return { ok: true, option: r.text, wert: null, vorher: m.vorher, art: r.art };
   // Le clic est parti sur la bonne ligne mais le bouton ne la montre pas
   // encore : le FAIT se juge sur la pastille 👤 (fahrerAbwarten), pas ici.
