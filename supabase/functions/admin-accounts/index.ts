@@ -324,10 +324,10 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (body.userId) {
         const { data: z } = await admin.from("profiles").select("id,drole,droles").eq("id", body.userId).maybeSingle();
         if (z) ziele = [z];
-      } else if (action === "resetPassword" && normalizeEmail(body.email)) {
+      } if (action === "resetPassword" && normalizeEmail(body.email) && !(body.userId && body.newPassword)) { // LOT L 11.11.2026 : ohne newPassword geht der Link an body.email — DIESES Konto wird beurteilt, auch wenn eine (andere) userId mitkommt
         const gesucht = normalizeEmail(body.email);
         const { data: alle } = await admin.from("profiles").select("id,email,drole,droles");
-        ziele = (Array.isArray(alle) ? alle : []).filter((p: any) => normalizeEmail(p?.email) === gesucht);
+        ziele = ziele.concat((Array.isArray(alle) ? alle : []).filter((p: any) => normalizeEmail(p?.email) === gesucht));
       }
       // Verdict A1, remarque (1) : la cible est aussi jugée par le serveur
       // (hat_recht_fuer(<cible>, 'rechte.write')), pas seulement par drole/droles

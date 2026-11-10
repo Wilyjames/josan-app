@@ -37,7 +37,7 @@ function neueWelt() {
     { id: ADMIN, email: "a@x.invalid", role: "disposition", drole: "master", droles: ["master"], aktiv: true },
   ];
   const rechte = { [GF]: ["sonder.vollzugriff"], [ADMIN]: ["sonder.vollzugriff", "rechte.write"] };
-  const spuren = [];
+  const spuren = [], links = [];
   const query = () => {
     const st = { op: "select", cols: "*", f: [], payload: null };
     const treffer = () => profiles.filter((r) => st.f.every(([k, v]) => r[k] === v));
@@ -55,9 +55,9 @@ function neueWelt() {
     return q;
   };
   return {
-    profiles, spuren,
+    profiles, spuren, links,
     createClient: () => ({
-      auth: { getUser: async (jwt) => (jwt === "JWT-GF" ? { data: { user: { id: GF } }, error: null } : jwt === "JWT-ADMIN" ? { data: { user: { id: ADMIN } }, error: null } : { data: { user: null }, error: { message: "invalid" } }) },
+      auth: { resetPasswordForEmail: async (mail) => { links.push(mail); return { error: null }; }, getUser: async (jwt) => (jwt === "JWT-GF" ? { data: { user: { id: GF } }, error: null } : jwt === "JWT-ADMIN" ? { data: { user: { id: ADMIN } }, error: null } : { data: { user: null }, error: { message: "invalid" } }) },
       from: () => query(),
       rpc: async (name, args) => {
         if (name === "hat_recht_fuer") return { data: (rechte[args.p_uid] || []).includes(args.p_recht), error: null };
@@ -117,5 +117,35 @@ describe("lot L EDGE — retirer master : jugé sur ce que le geste écrit", () 
     expect((await rufe(w, { action: "setRole", userId: DISPO, drole: "master" })).status).toBe(403);
     expect((await rufe(w, { action: "setDroles", userId: DISPO, droles: ["lohn", "master"] })).status).toBe(403);
     expect(w.profiles.find((p) => p.id === DISPO).drole).toBe("lohn");
+  });
+});
+
+// ------------------------------------------------------------
+//  resetPassword : la garde « le compte de l'Administrator ne se gère que par
+//  l'Administrator » jugeait `userId` ; sans `newPassword`, le geste envoie
+//  pourtant le lien à `email`. Une userId QUELCONQUE + l'e-mail de
+//  l'Administrator faisait partir le lien vers lui. Sans la correction, ⑥ est rouge.
+// ------------------------------------------------------------
+describe("lot L EDGE — resetPassword : la cible jugée est celle qui reçoit le lien", () => {
+  it("⑥ userId d'un compte ordinaire + e-mail de l'Administrator : 403, aucun lien ne part", async () => {
+    const w = neueWelt();
+    const r = await rufe(w, { action: "resetPassword", userId: DISPO, email: "a@x.invalid" });
+    expect(r.status).toBe(403);
+    expect(r.body.grund).toBe("nur_administrator");
+    expect(w.links).toEqual([]);
+  });
+
+  it("⑦ rien ne se retire : la Geschäftsführung envoie le lien à un compte ordinaire ; l'Administrator à lui-même", async () => {
+    const w = neueWelt();
+    expect((await rufe(w, { action: "resetPassword", email: "d@x.invalid" })).status).toBe(200);
+    expect((await rufe(w, { action: "resetPassword", userId: DISPO, email: "d@x.invalid" })).status).toBe(200);
+    expect((await rufe(w, { action: "resetPassword", email: "a@x.invalid" }, "JWT-ADMIN")).status).toBe(200);
+    expect(w.links).toEqual(["d@x.invalid", "d@x.invalid", "a@x.invalid"]);
+  });
+
+  it("⑧ témoin : l'e-mail seul de l'Administrator était déjà refusé à la Geschäftsführung", async () => {
+    const w = neueWelt();
+    expect((await rufe(w, { action: "resetPassword", email: "A@X.invalid " })).status).toBe(403);
+    expect(w.links).toEqual([]);
   });
 });
