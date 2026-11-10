@@ -476,7 +476,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div>
           </div>}
           {!projekte.length && !neuOffen && <div data-pj-teil="projekte">{
-            (q.isError ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Die Projekte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} /> : q.isLoading ? <div className="hint" aria-busy="true">{tt("Wird geladen …")}</div> : <div className="hint">{tt("Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen.")}</div>)}</div>}
+            (q.isError ? <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Die Projekte konnten nicht geladen werden — die Liste ist also nicht unbedingt leer.")} /> : q.isLoading ? <div className="hint" aria-busy="true">{tt("Wird geladen …")}</div> : <div className="hint">{tt(darfProjekt ? "Noch kein Projekt — oben anlegen, oder unten aus den Nummern des Plans übernehmen." : "Noch kein Projekt angelegt.")}</div>)}</div>}{/* P019-F5 (11.11) : sans le droit `projekte`, ni « Anlegen » ni « übernehmen » — la phrase ne promet pas un geste absent */}
           {/* ============================================================
               04.09.2026, ronde « formatage » — LA LISTE DES PROJETS.
               Une `.kf-liste` de `.kf-item` : le liseré gauche dit le degré
