@@ -443,7 +443,7 @@ import FuhrparkWaechter from "../modules/fuhrpark/components/FuhrparkWaechter.js
 // remise en phase avec elle. L'écran, lui, se charge par son CHEMIN (l.484) :
 // ce barrel est importé en dur ici, donc un composant qu'il réexporterait
 // entrerait dans le morceau de démarrage.
-import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js";
+import { seedeDemoVerwaltung } from "../modules/verwaltung/repository.js"; import { useVerwaltung } from "../modules/verwaltung/hooks.js"; import { pflegeErlaubt } from "../modules/verwaltung/oeffnenPflege.js"; import { maPlanbarFuerEinsaetze } from "../modules/verwaltung/logic.js"; import { medizinVorab, medizinVerdeckt } from "../modules/verwaltung/medizinUrteil.js"; import { funktionenRepository } from "../modules/verwaltung/funktionenRepository.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { SchichtUnterkunft, MaUnterkunftKommend } from "../modules/unterkunft/components/MaUnterkunftKommend.jsx"; import { unterkunftRepository, UNTERKUNFT_QK, unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, unterkunftZuordnungRepository, unterkunftVertragRepository } from "../modules/unterkunft/repository.js"; import { maUnterkunftAm, maHausStatus, bettFuerBaustelle, unterkunftFuerBaustelle, unterkunftPasstZuBaustelle, REGELN_STANDARD, kapazitaetsBilanz, vertragsHinweis } from "../modules/unterkunft/logic.js";
   // 01.10.2026 : le lit se lit AVEC sa Baustelle (voir tankSignalVon).
@@ -4489,7 +4489,7 @@ function Dispo(props){
   // qui n'a pas répondu se NOMME dans `ungelesen`, elle ne fait pas de phrase.
   const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
   const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenBaustellen});
-  const vwSchale=useVerwaltung();
+  const vwSchale=useVerwaltung();useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
   const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const pflichtMenue=useMemo(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks]);   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
   const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
