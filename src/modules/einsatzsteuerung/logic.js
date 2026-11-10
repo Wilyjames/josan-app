@@ -5227,7 +5227,7 @@ export function gruppiertNachPerson(schluesselVon, refs = []) {
     if (!k) continue;
     for (const f of PERSONEN_FELDER) {
       const v = clean(ref[f]);
-      if (v && k === v) return true;
+      if (v && (k === v || k.split(/\s*[·|:,/;]\s*/).includes(v))) return true;   // revue 11.11 : « Baustelle · Mitarbeiter » groupe aussi par personne
     }
   }
   return false;
