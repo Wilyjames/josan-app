@@ -192,13 +192,13 @@ export function gruppieren(liste, schluessel, { label, ohne = "Ohne Zuordnung", 
 
 // ---------------- état et réducteur ----------------
 /** L'état de départ d'un module. `standard.kw === "heute"` : la semaine en cours. */
-export function navStart(standard = {}) {
+export function navStart(standard = {}, jetzt = new Date()) {
   const s = standard || {};
   return {
     suche: typeof s.suche === "string" ? s.suche : "",
     filter: s.filter && typeof s.filter === "object" && !Array.isArray(s.filter) ? { ...s.filter } : {},
     gruppe: s.gruppe ?? null,
-    kw: s.kw === "heute" ? kwVon(new Date()) : kwAus(s.kw),
+    kw: s.kw === "heute" ? kwVon(jetzt) : kwAus(s.kw),
     sheetOffen: false,
   };
 }
@@ -236,8 +236,8 @@ const speicherVon = (s) => {
 };
 
 /** Relit l'état gardé (filtres, regroupement, KW), sinon le standard. Jamais d'exception. */
-export function zustandLesen(modulId, standard = {}, speicher) {
-  const start = navStart(standard);
+export function zustandLesen(modulId, standard = {}, speicher, jetzt = new Date()) {
+  const start = navStart(standard, jetzt);
   const s = speicherVon(speicher);
   if (!s || !modulId) return start;
   let roh;
@@ -251,16 +251,16 @@ export function zustandLesen(modulId, standard = {}, speicher) {
     ...start,
     filter: { ...filter },
     gruppe: typeof g.gruppe === "string" || g.gruppe === null ? g.gruppe : start.gruppe,
-    kw: "kw" in g ? kwAus(g.kw) : start.kw,
+    kw: "kw" in g && !((standard || {}).kw === "heute" && typeof g.am === "string" && g.am !== kwSchluessel(kwVon(jetzt))) ? kwAus(g.kw) : start.kw,   // D1 TRANCHÉ 11.11 : standard « heute » — la KW gardée vaut pour la semaine où on l'a gardée (`am`)
   };
 }
 
 /** Garde filtres, regroupement et KW (pas la recherche : un mot oublié cacherait des entrées). */
-export function zustandMerken(modulId, z, speicher) {
+export function zustandMerken(modulId, z, speicher, jetzt = new Date()) {
   const s = speicherVon(speicher);
   if (!s || !modulId || !z) return false;
   try {
-    s.setItem(MERK_PRAEFIX + modulId, JSON.stringify({ v: MERK_VERSION, filter: z.filter || {}, gruppe: z.gruppe ?? null, kw: kwAus(z.kw) }));
+    s.setItem(MERK_PRAEFIX + modulId, JSON.stringify({ v: MERK_VERSION, filter: z.filter || {}, gruppe: z.gruppe ?? null, kw: kwAus(z.kw), am: kwSchluessel(kwVon(jetzt)) }));
     return true;
   } catch { return false; }
 }
