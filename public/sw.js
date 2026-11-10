@@ -37,18 +37,41 @@ const BUILD = "__BUILD__";
 // ---------------------------------------------------------------------------
 const MAX_ASSETS = 140; // 04.11.2026 (train 5) : 121 fichiers après les écrans de l’audit (Meine Unterschriften, Konto umhängen, Zentrale Mein Konto) — borne relevée, même règle.
 
-/** Décision pure — quelles URL retirer pour repasser sous la borne. */
-function zuVielAssets(urls, max) {
+/** Décision pure — quelles URL retirer pour repasser sous la borne.
+ *  `schonen` (10.11.2026, audit2 serveur SW-1) : les URL à ne JAMAIS retirer —
+ *  les fichiers encore utilisés. L'ordre d'insertion ne dit pas « plus servi » :
+ *  un chunk au nom stable d'un build à l'autre (vendor-start, stil) est la plus
+ *  ANCIENNE entrée du cache et partait donc la première, alors que chaque
+ *  démarrage en a besoin — hors ligne, l'app ne s'ouvrait plus. */
+function zuVielAssets(urls, max, schonen) {
   const assets = (urls || []).filter((u) => String(u).includes("/assets/"));
   const ueber = assets.length - max;
-  return ueber > 0 ? assets.slice(0, ueber) : [];
+  if (ueber <= 0) return [];
+  const frei = schonen && typeof schonen.has === "function" && schonen.size
+    ? assets.filter((u) => !schonen.has(String(u))) : assets;
+  return frei.slice(0, ueber);
+}
+
+// Les fichiers hachés rendus DEPUIS le cache pendant la vie de ce worker : la
+// preuve qu'un onglet s'en sert encore (build courant OU précédent). Borné :
+// jamais plus d'URL que le cache n'en porte.
+const inGebrauch = new Set();
+function gebrauchtMerken(u) {
+  if (inGebrauch.size >= 600) inGebrauch.clear();
+  inGebrauch.add(String(u));
+}
+/** Ce que la borne épargne : le vorrat du build courant + ce qui vient d'être servi. */
+function geschonteUrls() {
+  const s = new Set(inGebrauch);
+  try { for (const u of MA_VORRAT) s.add(new URL(u, self.location.origin).href); } catch { /* liste illisible : on épargne au moins ce qui est servi */ }
+  return s;
 }
 
 async function beschneideCache() {
   try {
     const c = await caches.open(CACHE);
     const eintraege = await c.keys();
-    const weg = new Set(zuVielAssets(eintraege.map((r) => r.url), MAX_ASSETS));
+    const weg = new Set(zuVielAssets(eintraege.map((r) => r.url), MAX_ASSETS, geschonteUrls()));
     if (!weg.size) return 0;
     await Promise.all(eintraege.filter((r) => weg.has(r.url)).map((r) => c.delete(r)));
     return weg.size;
@@ -480,7 +503,7 @@ self.addEventListener("fetch", (e) => {
       // Une copie du mauvais type (HTML sous une URL de script, écrite par un
       // très ancien worker) ne vaut rien : on la contourne.
       const typ = (r && r.headers && typeof r.headers.get === "function" && r.headers.get("content-type")) || "";
-      if (r && !(istSkript && /text\/html/i.test(typ))) return r;
+      if (r && !(istSkript && /text\/html/i.test(typ))) { gebrauchtMerken(req.url); return r; }   // audit2 serveur SW-1 : servi = encore utilisé, la borne l'épargne
       return vomNetz().catch(ausCache);
     }, () => vomNetz().catch(ausCache)));
     return;
