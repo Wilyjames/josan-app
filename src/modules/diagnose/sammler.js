@@ -238,8 +238,8 @@ export function syncFehlerAusJournal(fehler) {
     //  de « Beleg 14093 fehlt », compte alors comme erreur de synchronisation.
     //  Seul un compte de diagnostic etait gonfle, mais c est ce compte qui dit
     //  si la maison va bien.
-    .filter((e) => e && /sync|\b409\b|conflict/i.test(e.message || e.text || ""))   // revue 11.11 : pushFehler écrit `message` (errorLog.js) ; `text` = forme d'avant
-    .map((e) => ({ schluessel: e.quelle || "—", grund: e.message || e.text }));
+    .filter((e) => e && /\bsync|\b409\b|conflict/i.test(e.text || e.message || ""))   // 11.11.2026 (audit diagnose-demo) : le journal réel porte `message` (errorLog.pushFehler), jamais `text` — le contrôle ⑧ répondait « sauber » quoi que dise le journal ; `\bsync` : « async » n'est pas une synchro
+    .map((e) => ({ schluessel: e.quelle || "—", grund: e.text || e.message }));
 }
 
 // ============================================================
@@ -504,6 +504,6 @@ export function divergenzFuerDiagnose(marken) {
     seit: clean(aelteste.gesetzt_am).slice(0, 10),
     geste: clean(aelteste.geste),
     wer: clean(aelteste.wer),
-    grund: clean(aelteste.grund),
+    grund: clean(aelteste.grund).replace(/^Le werksreset n.a pas atteint les tables\s*:\s*/i, "Der Werksreset hat die Tabellen nicht erreicht: ").replace(/^La restauration n.a pas atteint les tables\s*:\s*/i, "Die Wiederherstellung hat die Tabellen nicht erreicht: "),   // 11.11.2026 : les deux motifs français que le client écrivait (demo/global.js, lib/backup.js) se lisent en allemand, comme celui de la cascade (lib/diagnose.js, AUD-D19-G1-003)
   };
 }

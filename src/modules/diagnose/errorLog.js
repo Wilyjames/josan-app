@@ -56,7 +56,7 @@ export function ladeDiagnose() {
     const raw = s.getItem(DIAG_KEY);
     if (raw) {
       const arr = JSON.parse(raw);
-      if (Array.isArray(arr)) _buffer = arr.slice(0, DIAG_MAX);
+      if (Array.isArray(arr)) _buffer = arr.filter((e) => e && typeof e === "object" && !Array.isArray(e)).slice(0, DIAG_MAX);   // 11.11.2026 (audit diagnose-demo) : une entrée abîmée (null, texte) dans le miroir blanchissait l'écran Diagnose (`e.typ` sur null)
     }
   } catch { /* JSON cassé → on ignore */ }
   return _buffer;
@@ -239,10 +239,10 @@ export function installFehlerCapture(win) {
       pushFehler({ typ: "fehler", kategorie: "js", message: msg, quelle: src, stack: ev && ev.error && ev.error.stack });
     } catch { /* la capture ne doit jamais casser l'app */ }
   };
-  const onRejection = (ev) => {
+  const objektText = (r) => { const f = ["name", "code", "status", "statusText", "error"].filter((k) => typeof r[k] === "string" || typeof r[k] === "number").map((k) => `${k}=${r[k]}`); return f.length ? f.join(", ") : `Objekt (${Object.keys(r).slice(0, 8).join(", ") || "leer"})`; }; const onRejection = (ev) => {   // 11.11.2026 : les champs courts d'un objet rejeté, sinon ses noms de champs — jamais ses valeurs libres
     try {
       const r = ev && ev.reason;
-      const msg = (r && (r.message || String(r))) || "Unbehandelte Promise-Ablehnung";
+      const msg = (r && (r.message || (typeof r === "object" ? objektText(r) : String(r)))) || "Unbehandelte Promise-Ablehnung";   // 11.11.2026 : un objet nu rejeté s'écrivait « [object Object] »
       pushFehler({ typ: "fehler", kategorie: "promise", message: msg, quelle: "unhandledrejection", stack: r && r.stack });
     } catch { /* idem */ }
   };
