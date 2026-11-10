@@ -17,7 +17,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, schwelle,
-} from "./_gemeinsam.js";
+ tagen } from "./_gemeinsam.js";
 
 export const KS_DOMAENEN = ["kraftstoff"];
 
@@ -249,7 +249,7 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
     const obj = `${v.maName} · ${tagLabel(v.anfrageDatum) || "—"}${v.kennzeichen ? " · " + v.kennzeichen : ""}`;
     if (v.tx && !v.beleg && !v.verlust) {
       const t = tageZwischen(v.gesendetAm, stichtag);
-      if (t != null && t > tankTage) auff.push(auffaelligkeit({ regel: "Tankbeleg fehlt", objekt: obj, tag: v.gesendetAm, seit: v.gesendetAm, text: `${euro(v.betragGesendet)} ausgezahlt, kein Beleg nach ${t} Tagen (Schwelle ${tankTage}).` }));
+      if (t != null && t > tankTage) auff.push(auffaelligkeit({ regel: "Tankbeleg fehlt", objekt: obj, tag: v.gesendetAm, seit: v.gesendetAm, text: `${euro(v.betragGesendet)} ausgezahlt, kein Beleg nach ${tagen(t)} (Schwelle ${tankTage}).` }));
       offen.push({ was: "Tankbeleg fehlt", objekt: obj, seit: v.gesendetAm, wer: v.maName });
     }
     if (v.differenz != null && Math.abs(v.differenz) > diffEuro)
@@ -258,7 +258,7 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       auff.push(auffaelligkeit({ regel: "OCR nicht gelesen", objekt: obj, tag: v.belegDatum, seit: v.belegDatum, text: `${v.beleg.ocrNichtGelesen.length} Ticket(s) ohne lesbaren Betrag: der Betrag stammt aus der Eingabe des Mitarbeiters.` }));
     if (v.status === "eingereicht") {
       const t = tageZwischen(v.anfrageDatum, stichtag);
-      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Anfrage ohne Entscheidung", objekt: obj, tag: v.anfrageDatum, seit: v.anfrageDatum, text: `Seit ${t} Tagen ohne Entscheidung (Schwelle ${anfrageTage}).` }));
+      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Anfrage ohne Entscheidung", objekt: obj, tag: v.anfrageDatum, seit: v.anfrageDatum, text: `Seit ${tagen(t)} ohne Entscheidung (Schwelle ${anfrageTage}).` }));
       offen.push({ was: "Anfrage ohne Entscheidung", objekt: obj, seit: v.anfrageDatum, wer: "Kraftstoff" });
     }
     // S112-5 : plusieurs versements sur une même Anfrage — le livre n'en

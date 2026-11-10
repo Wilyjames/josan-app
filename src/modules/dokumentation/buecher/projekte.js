@@ -10,7 +10,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, imZeitraum, euro, rund2,
   korrekturenAus, schwelle,
-} from "./_gemeinsam.js";
+ tagen } from "./_gemeinsam.js";
 
 export const PJ_DOMAENEN = ["projekte"];
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
@@ -75,7 +75,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     else if (budget.stufe === "warnung") auff.push(auffaelligkeit({ regel: "Budget fast verbraucht", objekt: obj, tag: stichtag, seit: stichtag, text: `${Math.round(budget.quote * 100)} % des Budgets verbraucht.` }));
     for (const n of meineNt.filter((x) => OFFEN.test(String(x.status)))) {
       const seit = dat(n, "ts", "createdAt", "datum"); const t = tageZwischen(seit, stichtag);
-      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Nachtrag ohne Entscheidung", objekt: `${obj} · ${n.betreff || n.nr || ""}`, tag: seit, seit, text: `Seit ${t} Tagen im Status „${n.status}“ (Schwelle ${anfrageTage}).` }));
+      if (t != null && t > anfrageTage) auff.push(auffaelligkeit({ regel: "Nachtrag ohne Entscheidung", objekt: `${obj} · ${n.betreff || n.nr || ""}`, tag: seit, seit, text: `Seit ${tagen(t)} im Status „${n.status}“ (Schwelle ${anfrageTage}).` }));
       offen.push({ was: `Nachtrag ${n.status}`, objekt: `${obj} · ${n.betreff || n.nr || ""}`, seit, wer: "Projektmanager" });
     }
   }

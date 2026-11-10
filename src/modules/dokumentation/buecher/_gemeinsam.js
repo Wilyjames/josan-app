@@ -207,3 +207,7 @@ export function nachMonat(zeilen, datumVonZeile) {
  *  `monat` une ligne par objet et par jour, `jahr` une ligne par mois. */
 export const stufeVon = (spanne) => (spanne && spanne.art) || "tag";
 export const istDetail = (spanne) => ["tag", "woche"].includes(stufeVon(spanne));
+
+/** « 1 Tag » · « 3 Tagen » — le datif des phrases « seit … », « in … », « nach … »
+ *  (mod-dokumentation 10, 11.11.2026 : « fällig in 1 Tagen » partait dans la pièce). */
+export const tagen = (n) => `${n} ${Number(n) === 1 ? "Tag" : "Tagen"}`;

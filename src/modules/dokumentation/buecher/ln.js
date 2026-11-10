@@ -14,7 +14,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, jaNein,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, schwelle,
-} from "./_gemeinsam.js"; import { anzahlText } from "../../../lib/format.js";
+ tagen } from "./_gemeinsam.js"; import { anzahlText } from "../../../lib/format.js";
 
 export const LN_DOMAENEN = ["ln", "lnanfrage", "lnklaerung", "sakra", "rechnung"];
 
@@ -113,7 +113,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
       offen.push({ was: "Leistungsnachweis fehlt", objekt: `${B.titel} · ${tagLabel(t.datum)}`, seit: t.datum, wer: "LN-Management" });
     }
     for (const a of meineAnfragen) if (/offen|angefordert/i.test(String(a.status))) { anfOffenB++; const seit = dat(a, "createdAt", "ts"); offen.push({ was: "Anforderung ohne Antwort", objekt: `${B.titel}${a.anr ? " · " + a.anr : ""}`, seit, wer: "LN-Management" }); if ((Array.isArray(a.mahnungen) ? a.mahnungen.length : Number(a.mahnungen) || 0) >= 2) auff.push(auffaelligkeit({ regel: "Anforderung mehrfach gemahnt", objekt: B.titel, tag: seit, seit, text: "Zwei oder mehr Mahnungen ohne Antwort." })); }
-    for (const k of meineKl) if (!/abgeschlossen|erledigt/i.test(String(k.status))) { klOffenB++; const seit = dat(k, "ts", "createdAt", "frageTs"); const t = tageZwischen(seit, stichtag); if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Klärungsfall offen", objekt: B.titel, tag: seit, seit, text: `Seit ${t} Tagen offen (Schwelle ${problemTage}).` })); offen.push({ was: "Klärungsfall offen", objekt: B.titel, seit, wer: k.antwort ? "LN-Management" : "Einsatzleitung" }); }
+    for (const k of meineKl) if (!/abgeschlossen|erledigt/i.test(String(k.status))) { klOffenB++; const seit = dat(k, "ts", "createdAt", "frageTs"); const t = tageZwischen(seit, stichtag); if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Klärungsfall offen", objekt: B.titel, tag: seit, seit, text: `Seit ${tagen(t)} offen (Schwelle ${problemTage}).` })); offen.push({ was: "Klärungsfall offen", objekt: B.titel, seit, wer: k.antwort ? "LN-Management" : "Einsatzleitung" }); }
   }
 
   buch.objekte = objekte;

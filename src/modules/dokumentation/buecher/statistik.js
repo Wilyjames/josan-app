@@ -15,7 +15,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
   korrekturenAus, schwelle,
-} from "./_gemeinsam.js";
+ tagen } from "./_gemeinsam.js";
 
 export const ST_DOMAENEN = ["statistik"];
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
@@ -79,7 +79,7 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
   for (const e of entscheidungen) {
     if (/erledigt|abgeschlossen|erreicht/i.test(String(e.status))) continue;
     const seit = dat(e, "ts", "datum", "getroffenAm"); const t = tageZwischen(seit, stichtag);
-    if (t != null && t > problemTage * 4) auff.push(auffaelligkeit({ regel: "Entscheidung ohne Wirkung", objekt: clean(e.baustelle), tag: seit, seit, text: `${clean(e.text || e.massnahme || e.titel).slice(0, 80)} — seit ${t} Tagen ohne gemessene Wirkung.` }));
+    if (t != null && t > problemTage * 4) auff.push(auffaelligkeit({ regel: "Entscheidung ohne Wirkung", objekt: clean(e.baustelle), tag: seit, seit, text: `${clean(e.text || e.massnahme || e.titel).slice(0, 80)} — seit ${tagen(t)} ohne gemessene Wirkung.` }));
     offen.push({ was: "Entscheidung offen", objekt: clean(e.baustelle) || "—", seit, wer: e.akteur || "Statistiker" });
   }
 
