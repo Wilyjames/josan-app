@@ -34,7 +34,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js";
 import { tt } from "../../../i18n.js";
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
@@ -240,9 +240,9 @@ function WirtschaftInhalt({ ctx }) {
   const qPj = useQuery({ queryKey: ["statistik", "projekte-budget"],
     queryFn: async () => (await import("../../../lib/storage.js")).sGet("state:projekte", []) });
   const budget = useMemo(
-    () => (zeile ? budgetAbweichung({ projekte: Array.isArray(qPj.data) ? qPj.data : [],
-      zeilen: [zeile] })[0] : null),
-    [qPj.data, zeile]);
+    () => (zeile ? (budgetAbweichung({ projekte: Array.isArray(qPj.data) ? qPj.data : [],
+      zeilen }).find((b) => b.baustelle === zeile.baustelle) || null) : null),   // mod-statistik 12 : toutes les lignes — un projet à plusieurs Baustellen compare SA somme à SON budget
+    [qPj.data, zeile, zeilen]);
 
   const serie = useMemo(() => {
     const bew = [];
@@ -273,8 +273,8 @@ function WirtschaftInhalt({ ctx }) {
     // rangées — Σ des mois (+ « ohne Datum ») = Kosten de la ligne. Avant :
     // les seules Kosten-Positionen directes (1,26 € sur 431,45 €, test d'écran).
     bew.push(...kostenBewegungen(zeile));
-    return reihen({ bewegungen: bew, achse });
-  }, [geld, forderungen, zeile, selEff, achse]);
+    return reihen({ bewegungen: bew, achse, kostenFenster: periodenFenster(res.periode, anker) });   // mod-statistik 11 : hors de la période affichée, les Kosten ne sont pas mesurées
+  }, [geld, forderungen, zeile, selEff, achse, res.periode, anker]);
 
   /* ---------- ⑦ LE SIMULATEUR ---------- */
   const [sz, setSz] = useState({ naechte: "", preisNacht: "", fahrten: "", kostenJeFahrt: "",
@@ -528,7 +528,7 @@ function WirtschaftInhalt({ ctx }) {
                   <tr key={p.key} data-anker="wirtschaft.reihen.punkt" data-punkt={p.key}>
                     <td>{/^\d{4}-\d{2}$/.test(p.key) ? `${p.key.slice(5)}.${p.key.slice(0, 4)}` : p.key}</td>
                     <td className="num">{p.fakturiert.fest ? euro(p.fakturiert.wert) : tt("nicht gemessen")}</td>
-                    <td className="num">{p.kosten.fest ? euro(p.kosten.wert) : tt("nicht gemessen")}</td>
+                    <td className="num">{p.kosten.fest && p.kostenGemessen !== false ? euro(p.kosten.wert) : tt("nicht gemessen")}</td>
                     <td className="num">{p.ergebnis == null ? tt("nicht berechenbar") : euro(p.ergebnis)}</td>
                   </tr>
                 ))}
@@ -554,7 +554,7 @@ function WirtschaftInhalt({ ctx }) {
           </div>
           : <div className="wis-vergleich" data-anker="wirtschaft.budget.ergebnis">
             <div><span>{tt("Budget")}</span><b>{euro(budget.budget)}</b></div>
-            <div><span>{tt("Ist")}</span><b>{euro(budget.ist)}</b></div>
+            <div><span>{tt("Ist")}{budget.baustellenImBudget ? ` (${budget.baustellenImBudget.length} ${tt("Baustellen des Projekts")})` : ""}</span><b>{euro(budget.ist)}</b></div>
             <div><span>{tt("Abweichung")}</span>
               <b className={budget.abweichung > 0 ? "wis-rot-t" : "wis-gruen-t"}>
                 {euro(budget.abweichung)}
@@ -701,7 +701,7 @@ function WirtschaftInhalt({ ctx }) {
                     {tt(b.wirkung.satz)}
                   </div>}
                 <div className="wis-befund-akt">
-                  {!b.aufgabeId && b.status !== "zurueckgenommen" &&
+                  {!b.aufgabeId && b.status !== "zurueckgenommen" && b.status !== "abgeschlossen" &&
                     <button type="button" className="btn-ghost wis-knopf"
                       onClick={() => ruf(() => befundRepository.aufgabeVerknuepfen({ id: b.id, akteur }),
                         "Aufgabe verknüpft.")}
