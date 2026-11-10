@@ -872,7 +872,7 @@ export function befund(kontext, entwurf) {
   const a = [], b = [], d = [];
   const iso = isoVon(e.datum);
   let ohneStrecke = 0;
-  const doppelt = e.woche ? doppelteAmTag(k.stammdaten, e.woche, e.tag) : null;
+  const doppelt = e.doppelt || (e.woche ? doppelteAmTag(k.stammdaten, e.woche, e.tag) : null);   // 11.11 (audit F19) : wochenBefund le calcule UNE fois par jour
 
   for (const p of posten) {
     // La personne est celle que U0.1 sait résoudre — jamais une chaîne.
@@ -1142,7 +1142,7 @@ export function planungsKontext(roh) {
 export function wochenBefund(kontext, week) {
   const schichten = [];
   const zahlen = { a: 0, b: 0, d: 0 };
-  const w = week || {};
+  const w = week || {}; const dop = [];
   (w.blocks || []).forEach((b, bi) => {
     if (!b) return;
     for (let d = 0; d < 7; d++) {
@@ -1157,7 +1157,7 @@ export function wochenBefund(kontext, week) {
       // S129-2 : l'adresse du Kasten part avec le brouillon — c'est elle qui
       // rend le besoin de lit mesurable, et sans elle la garde reste muette.
       const r = befund(kontext, { datum: dayDateVon(w.monday, d), tag: d, baustelle: titel,
-        baustellenAdr: clean(b.addr), posten, woche: w });
+        baustellenAdr: clean(b.addr), posten, woche: w, doppelt: (dop[d] = dop[d] || doppelteAmTag(kontext && kontext.stammdaten, w, d)) });
       schichten.push({ bi, tag: d, baustelle: titel, ...r });
       zahlen.a += r.zahlen.a; zahlen.b += r.zahlen.b; zahlen.d += r.zahlen.d;
     }
