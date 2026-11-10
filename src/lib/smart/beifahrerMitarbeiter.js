@@ -185,7 +185,7 @@ export function beifahrerMitarbeiter({
 // passait sur la liste de Team. Le suivi d'un Antrag vit dans Team > Für dich > Gesendet : `ohneAntrag` l'écarte de la
 // bande. Les autres phrases (Unterlagen, lectures tombées) restent.
 export function beifahrerMitarbeiterBand(p = {}) {
-  const liste = beifahrerMitarbeiter(p).filter((s) => !(p && p.ohneAntrag && s.text === BEIFAHRER_TEXT.ANTRAG_OFFEN));
+  const liste = beifahrerMitarbeiter(p && p.ohneAntrag ? { ...p, max: 999 } : p).filter((s) => !(p && p.ohneAntrag && s.text === BEIFAHRER_TEXT.ANTRAG_OFFEN)).slice(0, Math.max(1, Number(p && p.max) || 3));   // MOD-SMART 11.11 : écarter AVANT de couper
   const saetze = liste.map((s, i) => ({
     id: `ma|${txt(s.dimension)}|${txt(s.text)}|${s.namen.join("|")}|${i}`,
     regel: "",

@@ -146,7 +146,7 @@ export function maCountdown(startIso, endeIso, jetzt = new Date()) {
   const min = Math.round((s.getTime() - jetzt.getTime()) / 60000);
   if (min <= 0) {
     if (e && gueltig(e) && jetzt < e) { const seit = -min; return { art: "laeuft", wort: "läuft seit", wert: dauer(seit) }; }
-    if (min > -360) return { art: "laeuft", wort: "läuft seit", wert: dauer(-min) };
+    if (!(e && gueltig(e)) && min > -360) return { art: "laeuft", wort: "läuft seit", wert: dauer(-min) };   // MOD-SMART 11.11 : fin connue et passée = terminée ; les six heures ne valent que sans fin
     return null;
   }
   const tagS = isoDay(s), tagJ = isoDay(jetzt);

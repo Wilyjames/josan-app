@@ -11,7 +11,7 @@
 //  ANCRES : bilanz, bilanz-ungelesen, bilanz-liste (data-liste), bilanz-zahl,
 //  bilanz-eintrag, bilanz-stumm.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { BILANZ_STAND } from "../../../lib/smart/bilanz.js";
 import { BILANZ_LISTEN, DANACH_WORT, GRUND_WORT, QUELLE_WORT } from "../bilanzWorte.js";
 
@@ -19,7 +19,7 @@ import { BILANZ_LISTEN, DANACH_WORT, GRUND_WORT, QUELLE_WORT } from "../bilanzWo
  *  a disparu sans qu'on sache pourquoi, puis les reports, les refus, les
  *  décisions. Les mots sont des clés de traduction. */
 
-const datum = (z) => String(z || "").slice(0, 10);
+const datum = (z) => anzeigeTag(String(z || ""));
 
 function Eintrag({ listeId, e }) {
   return (

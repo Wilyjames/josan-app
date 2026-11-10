@@ -33,7 +33,7 @@
 //  (Horizonte, Dimensionen) bleibt unverändert, zum Aufklappen. Ancres neu :
 //  start.ma.countdown, start.ma.tun, start.ma.woche, start.ma.tag, start.ma.mehr.
 // ============================================================
-import { tt } from "../../../i18n.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
+import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js"; import PushEinladung from "../../notifications/components/PushEinladung.jsx";   // 03.11. : die Einladung zu den Benachrichtigungen
 import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 import { vorname, grussFuer } from "../../../lib/assistent/lesart.js";
 import { startDatum, startNaechste, startStand, startKw } from "../../../lib/smart/startseite.js";
@@ -91,7 +91,7 @@ function Horizont({ h }) {
                   <li key={(d && d.id) || i} data-anker="lage-ma-nachweis">
                     <span aria-hidden="true">🔭</span> {tt((d && d.stueck && d.stueck.name) || "Nachweis")}
                     {d && d.stueck && d.stueck.gueltigBis
-                      ? <span className="lma-ort">{" · "}{tt("gültig bis")} {d.stueck.gueltigBis}</span>
+                      ? <span className="lma-ort">{" · "}{tt("gültig bis")} {anzeigeTag(d.stueck.gueltigBis)}</span>
                       : <span className="lma-ort">{" · "}{tt("Datum unbekannt")}</span>}
                   </li>))}
               </ul>
@@ -149,7 +149,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
     const l = hMonat.nachweise.liste;
     const d0 = l[0] && l[0].stueck ? l[0].stueck : {};
     tun.push({ id: "nachweise", ic: "dokument", ton: "rot", verb: l.length === 1 ? "Nachweis erneuern" : "Nachweise erneuern", zahl: l.length > 1 ? l.length : null,
-      sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${d0.gueltigBis}` : null].filter(Boolean).join(" · "),
+      sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${anzeigeTag(d0.gueltigBis)}` : null].filter(Boolean).join(" · "),
       tuer: typeof onDimension === "function" ? () => onDimension("vorschau") : null });
   }
   // 07.11 · LAUF 4 MA : les groupes de la maquette (0 Dringend, 1 Heute & morgen, 2 Später).
