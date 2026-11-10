@@ -13596,7 +13596,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
               <button className="no" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
-              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt("Entscheidung")+": "+antragZiel(a.typ).entscheiden.map(r=>tt(DROLE_LABEL[r]||r)).join(" · ")}</span>{/* audit 10.11 : une seule source pour qui décide (antragZiel → antragEntscheidetWirklich) */})
+              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt("Entscheidung")+": "+antragZiel(a.typ).entscheiden.map(r=>tt(DROLE_LABEL[r]||r)).join(" · ")}{/* audit 10.11 : une seule source pour qui décide (antragZiel → antragEntscheidetWirklich) */}</span>)
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(a.typ==="krank"&&st==="genehmigt"?"Bestätigt":label)}</span>
                 {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>

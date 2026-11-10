@@ -28,7 +28,7 @@ describe("Urlaub M3 · pas de « Genehmigen » qu'une porte refusera", () => {
   });
   it("③ le texte d'attente nomme ceux qui décident vraiment", () => {
     // audit 10.11 (lot « reste ») — verrou réécrit, aussi strict : le texte lit la même source que le formulaire (antragZiel).
-    expect(APP).toContain('⏳ {tt("Entscheidung")+": "+antragZiel(a.typ).entscheiden.map(r=>tt(DROLE_LABEL[r]||r)).join(" · ")}</span>');
+    expect(APP).toContain('⏳ {tt("Entscheidung")+": "+antragZiel(a.typ).entscheiden.map(r=>tt(DROLE_LABEL[r]||r)).join(" · ")}');
     expect(APP).not.toContain("Urlaub gilt sofort bei GF/Teamleiter");
   });
 });
