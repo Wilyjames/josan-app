@@ -67,8 +67,8 @@ export default function ErsatzKetteHost({
   maIdVon = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
-  const [kette, setKette] = useState(null);
-  const [dossier, setDossier] = useState(null);
+  const [ketteRoh, setKette] = useState(null);
+  const [dossierRoh, setDossier] = useState(null);
   const [fehler, setFehler] = useState("");
   // Les candidats sont ceux du Planungsassistent (`kandidatenBefund`), mis en
   // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
@@ -148,6 +148,13 @@ export default function ErsatzKetteHost({
     setLageGesehen(dossierBereich);
     setKette(null); setDossier(null); setFehler("");
   }
+  // 11.11.2026 (audit du domaine) — ET LA RÉPONSE TARDIVE D UN AUTRE DOSSIER.
+  //  L oubli ci-dessus vide l écran AU changement de portée ; un geste ou une
+  //  lecture partis AVANT répondent APRÈS, et reposaient le dossier de l Akte
+  //  d avant sous la nouvelle (dont l id pilotait alors les gestes). Ce qui est
+  //  en main ne se montre et ne pilote que s il appartient à la portée courante.
+  const kette = ketteRoh && (ende ? ketteRoh.id === dossierBereich : String(ketteRoh.id).startsWith(dossierBereich)) ? ketteRoh : null;
+  const dossier = kette && dossierRoh && dossierRoh.kette && dossierRoh.kette.id === kette.id ? dossierRoh : null;
   // À l ouverture : la prévisualisation (le §10 en fait la condition du oui),
   // et le dossier déjà ouvert pour CETTE Schicht et CETTE personne absente.
   useEffect(() => {
@@ -198,7 +205,10 @@ export default function ErsatzKetteHost({
     return true;
   };
 
-  const id = kette ? kette.id : null;
+  // 11.11.2026 : une chaîne INTERROMPUE ne reçoit plus aucun geste (la porte
+  //  les refuse tous, `kette_abgebrochen`) : on ne pose pas de bouton sans effet.
+  const beendet = !!(kette && kette.abgebrochen);
+  const id = kette && !beendet ? kette.id : null;
   return (
     <div className="kf-host" data-anker="kette.host">
       <div className="kf-item-h">
@@ -226,7 +236,7 @@ export default function ErsatzKetteHost({
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
-        onErsatzWaehlen={ende ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({
+        onErsatzWaehlen={ende || beendet ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({
           kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name, ersatzMaId: await ersatzKennung(name, maIdVon) }, von, drole })))}
         onStart={id && !ende ? mitVerrou(async () => nachGeste(await kettenRepository.starten({ ketteId: id, von, drole }))) : null}
         onJa={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole }))) : null}
