@@ -19,7 +19,7 @@ export const ANFORDERUNG_FILTER = Object.freeze([
 const liste = (lesung) => (Array.isArray(lesung && lesung.anforderungen) ? lesung.anforderungen.filter((a) => a && a.id) : []);
 const zahl = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
 const offenZahl = (a) => Math.max(0, zahl(a.gesamt) - zahl(a.erledigt));
-const zurueck = (a) => !!a.zurueckgezogen_am;
+const zurueck = (a) => !!a.zurueckgezogen_am; const WEITERE_TYPEN = Object.freeze({ erinnerung: "Erinnerung", dokument_anfordern: "Dokument anfordern" });   // 260100 / 270100 : zwei Server-Typen außerhalb des Menüs — die Disposition liest ein Wort, nie den Schlüssel
 // E8 (KOMM-10, contrat KOMM_E8 / 270500) : la source lue par le serveur — « name · n von m » côté Dispo ;
 // n / m null (lecture MA) → le nom seul ; quelle null (source illisible maintenant) → rien.
 const quelleText = (q) => {
@@ -36,8 +36,8 @@ export function anforderungZeile(a) {
   const status = zurueck(a) ? "zurueckgezogen" : offen === 0 ? "erledigt" : zahl(a.ueberfaellig) > 0 ? "ueberfaellig" : "offen";
   return {
     id: a.id,
-    titel: t ? t.dispo : String(a.typ || ""),
-    text: (a.details && typeof a.details.text === "string") ? a.details.text : "",
+    titel: t ? t.dispo : WEITERE_TYPEN[a.typ] || String(a.typ || ""),
+    text: [a.details && typeof a.details.dokument === "string" ? a.details.dokument.trim() : "", (a.details && typeof a.details.text === "string") ? a.details.text : ""].filter(Boolean).join(" · "),
     stand: `${zahl(a.erledigt)} von ${zahl(a.gesamt)}`,
     quelle: quelleText(a.quelle),
     offen,

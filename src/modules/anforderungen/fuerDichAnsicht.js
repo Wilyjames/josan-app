@@ -26,18 +26,18 @@ export function fuerDichKarte(a) {
   const d = a.details && typeof a.details === "object" ? a.details : {};
   const von = s(a.von_name);
   const punkte = a.typ === "checkliste" && Array.isArray(d.punkte) ? d.punkte.map(s).filter(Boolean) : [];
-  const erledigtePunkte = a.antwort && Array.isArray(a.antwort.punkte) ? a.antwort.punkte.filter((n) => Number.isInteger(n)) : [];
+  const erledigtePunkte = a.antwort && Array.isArray(a.antwort.punkte) ? a.antwort.punkte.filter((n) => Number.isInteger(n)) : []; const fluss = a.fluss || (t && t.fluss) || null;
   return {
     id: a.id,
     typ: a.typ,
     titel: (t && t.ma) || s(a.titel) || "Anfrage",
     von: von ? "Von " + von : "Von der Disposition",
-    text: s(d.text),
+    text: [s(d.dokument), s(d.text)].filter(Boolean).join(" · "),   // 270100 dokument_anfordern : WELCHES Dokument steht in details.dokument
     etikett: s(f?.etikett),
     ueberfaellig: !!f?.ueberfaellig,
     dringend: f?.gruppe === "dringend",
-    fluss: a.fluss || (t && t.fluss) || null,
-    ziel: Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, a.fluss) ? FLUSS_ZIEL[a.fluss] : null,
+    fluss,
+    ziel: Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, fluss) ? FLUSS_ZIEL[fluss] : null,   // derselbe Fluss wie oben : ohne das Feld (ältere Lesung) führt der Tipp trotzdem ans Ziel
     punkte,
     erledigtePunkte,
     erinnert: Number(a.erinnert_zahl) > 0,
