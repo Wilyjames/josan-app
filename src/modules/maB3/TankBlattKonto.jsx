@@ -1,7 +1,7 @@
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « tkKonto » (onglet tank), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
-import { euro } from "../../lib/format.js";
+import { euro } from "../../lib/format.js"; import { tasteKlick } from "./tasteKlick.js";
 
 // Das echte Minuszeichen (U+2212), nicht der Bindestrich von euro() — wie TankMa.
 const minus = (t) => String(t).replace(/^-/, "\u2212");
@@ -76,7 +76,7 @@ export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege
         </div>
         <p className="mx-nk-h">
           {"Ist der Beleg kleiner als das gesendete Geld, entsteht eine Differenz auf deinem Konto. Fragen dazu im Chat "}
-          <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")}>
+          <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")} onKeyDown={tasteKlick(() => onTeam && onTeam("kraftstoff"))}>
             {"Kraftstoff"}
           </b>
           {" in Team."}

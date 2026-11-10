@@ -6,7 +6,7 @@
 // palette « Meine Anfragen » de cette page (#tk-liste). Banc : __tests__/tank-senden-palette.test.jsx.
 import { useEffect, useState } from "react";
 import useKaNummern from "./useKaNummern.js";
-import { werkstattText } from "./werkstattText.js";
+import { werkstattText } from "./werkstattText.js"; import { tasteKlick } from "./tasteKlick.js";
 import { useBuero } from "./useBuero.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
@@ -136,7 +136,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </p>
           <div className="mx-rows">
             {u.fehlt.map(({ anfrage: a, stufe }) => (
-              <div key={a.id} className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => setBlatt({ art: "det", id: a.id })}>
+              <div key={a.id} className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => setBlatt({ art: "det", id: a.id })} onKeyDown={tasteKlick(() => setBlatt({ art: "det", id: a.id }))}>
                 <span className="mx-ri r">
                   <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
@@ -266,7 +266,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <p className="mx-lead" style={{ paddingBottom: "12px" }}>
             {"Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
-            <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")}>
+            <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")} onKeyDown={tasteKlick(() => onTeam && onTeam("kraftstoff"))}>
               {"Kraftstoff"}
             </b>
             {" in Team."}
