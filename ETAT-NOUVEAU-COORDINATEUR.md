@@ -389,3 +389,9 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - 20261109112400 (noms complets, lecture seule) et 20261109112500 (nom affiché Dispo, table team_anzeigename + verlauf, profiles.name jamais écrit) : STAGING ; prod attend la phrase de Wilfrid (ordre 112400 puis 112500). Client : 1d3997fa01, b81f0d5745, 7e5724f8d9 (KOMM-12).
 - 20261109112200 (modifier un message) : serveur seul chez KOMM-12, NE PAS poser avant son RENDU complet.
 - KOMM-12 base ses lots sur coord/train-ecrans-5 ; prendre ses commits par cherry-pick quand sa tête porte une migration non posée.
+
+## Veille 10.11 02:46Z (A)
+- Prod : train 16 @cf41e3d91e, index BR3r7Idg (vu par dans les groupes).
+- En STAGING, prod sur phrase de Wilfrid (ordre) : 112400 (noms complets), 112500 (nom affiché Dispo), 112200 (modifier un message), 112300 (épingler / Favoriten ; « erledigt » = Archiviert, décision A).
+- Commits KOMM-12 à prendre à la pose : 1d3997fa01, b81f0d5745, 7e5724f8d9, d166fb26b3, 498054dacb, d6da42609f (ou la tête d6da42609f entière une fois les 4 posées) ; puis manifest.
+- À rappeler à Wilfrid après 112500 : saisir le nom du compte Dispo « T. Yaffo » dans Team › Profil (nom gardé hors dépôt).
