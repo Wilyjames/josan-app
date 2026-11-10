@@ -43,10 +43,10 @@ describe("MA-DESIGN · monde de démo « palette »", () => {
     const d = readFileSync(new URL("../../../lib/demoData.js", import.meta.url), "utf8").split("\n");
     expect(d.filter((l) => l.includes("seedPalette")).length).toBe(1);
     const s = readFileSync(new URL("../seedPalette.js", import.meta.url), "utf8");
-    expect(s).toMatch(/export function seedPalette\(basis\) \{\n {2}if \(!import\.meta\.env\.DEV\) return basis;/);
+    expect(s).toMatch(/export function seedPalette\(basis\) \{\n {2}if \(!\(import\.meta\.env && import\.meta\.env\.DEV\)\) return basis;/);
     // 08.11 (A · C.rel-cets bobe) : un glob eager = imports statiques que le build garde (SEED_PALETTE_NAV en prod).
     expect(s).not.toMatch(/eager:\s*true/);
-    expect(s).toMatch(/const FRAGMENTE = import\.meta\.env\.DEV && paletteAktiv\(\)\n {2}\? await/);
+    expect(s).toMatch(/const FRAGMENTE = import\.meta\.env && import\.meta\.env\.DEV && paletteAktiv\(\)\n {2}\? await/);
   });
   it("④ absent du bundle de prod (dist/ plus récent que le seed)", () => {
     const dist = new URL("../../../../dist/assets/", import.meta.url);
