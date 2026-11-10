@@ -109,7 +109,7 @@ import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
   VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js";
 import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; import SichtAnker from "../components/SichtAnker.jsx"; import { zahlAnzeige } from "../lib/zahlEingabe.js"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
 import FrageHost from "../components/FrageHost.jsx";
-import { frage } from "../lib/frage.js";
+import { frage } from "../lib/frage.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
 import { echtzeitSammler, relesenAuftrag, relesenVereinen, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js"; import { einzelLauf, leseBuendel, wochenBehalten, wochenGleich } from "../lib/refreshLauf.js"; import { versionsTout } from "../lib/versionsTout.js";   // EGRESS-TOUT 29.10.2026   // W2 P03
 import { kanalZustand } from "../lib/kanalstatus.js";
@@ -21943,7 +21943,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
     // n'était choisi. Le mot tombe ICI, dans le formulaire, à côté du bouton
     // (n°124) : c'est le seul endroit où il peut encore corriger.
     const dFehler=abwesenheitDatumFehler({typ,von,bis:bis||von});
-    if(dFehler)return setFehler(datumFehlerWort(dFehler));if(von&&bis&&String(bis)<String(von))return setFehler(tt("Bis-Datum liegt vor Von-Datum."));
+    if(dFehler)return setFehler(datumFehlerWort(dFehler));if(von&&bis&&String(bis)<String(von))return setFehler(tt("Bis-Datum liegt vor Von-Datum."));if(typ==="urlaub"&&urlaubImVergangenen(von,isoDay(new Date()))&&!await frage({titel:tt("Urlaub in der Vergangenheit?"),text:tt(URLAUB_VERGANGEN_TEXT),okLabel:tt("Trotzdem senden"),abbrechenLabel:tt("Zurück")}))return;   /* audit 10.11 Urlaub m2 : un congé qui commence avant aujourd'hui (des jours peut-être déjà travaillés) se dit AVANT l'envoi */
     if(typ==="vorschuss"&&!(+betrag>0))return setFehler(tt("Bitte Betrag angeben."));
     if(typ==="tausch"&&!von)return setFehler(tt("Bitte Schicht wählen."));
     // 05.09.2026 · S37 — un « sonstiger Antrag » SANS TEXTE ne dit rien à

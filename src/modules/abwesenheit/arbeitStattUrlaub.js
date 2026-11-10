@@ -59,3 +59,9 @@ export function urlaubArbeitKonflikte({ antraege = [], einsaetze = [], freigaben
   }
   return out.sort((x, y) => x.datum.localeCompare(y.datum) || String(x.name).localeCompare(String(y.name), "de"));
 }
+
+// AUDIT 10.11.2026 · URLAUB m2 — le MA demandait un Urlaub sur des jours passés (02.–03.11, Schichten
+// « durchgeführt ») sans un mot. La demande reste possible (un congé oublié se régularise), mais elle se DIT
+// avant l'envoi : ces jours-là ont peut-être été travaillés — et le travail l'emporte (décision A, ci-dessus).
+export const URLAUB_VERGANGEN_TEXT = "Der Urlaub beginnt vor heute. An Tagen, an denen du schon gearbeitet hast, zählt die Arbeit — dort wird kein Urlaubstag bezahlt oder abgezogen. Trotzdem senden?";
+export const urlaubImVergangenen = (von, heute) => !!von && !!heute && String(von).slice(0, 10) < String(heute).slice(0, 10);
