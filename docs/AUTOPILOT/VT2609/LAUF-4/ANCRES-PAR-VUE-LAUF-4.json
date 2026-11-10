@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-09T23:43:53.900Z",
+ "erzeugtAm": "2026-11-10T01:18:15.602Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -34447,12 +34447,12 @@
    {
     "anker": "team.baustelle.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1003
+    "zeile": 1012
    },
    {
     "anker": "team.baustelle.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1004
+    "zeile": 1013
    },
    {
     "anker": "team.bell.",
@@ -34477,7 +34477,7 @@
    {
     "anker": "team.chats.seite.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 960
+    "zeile": 969
    },
    {
     "anker": "team.dispogruppe.beschreibung",
@@ -34607,7 +34607,7 @@
    {
     "anker": "team.links.menue",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 941
+    "zeile": 950
    },
    {
     "anker": "team.loeschen",
@@ -34617,7 +34617,7 @@
    {
     "anker": "team.ma.akte",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1005
+    "zeile": 1014
    },
    {
     "anker": "team.ma.aktionen",
@@ -34732,37 +34732,37 @@
    {
     "anker": "team.nachrichteninfo",
     "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 35
+    "zeile": 36
    },
    {
     "anker": "team.nachrichteninfo.gelesen",
     "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 43
+    "zeile": 44
    },
    {
     "anker": "team.nachrichteninfo.offen",
     "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 45
+    "zeile": 46
    },
    {
     "anker": "team.nachrichteninfo.zugestellt",
     "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "team.nachrichteninfo.zurueck",
     "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 37
+    "zeile": 38
    },
    {
     "anker": "team.neu",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 940
+    "zeile": 949
    },
    {
     "anker": "team.neu.gruppe",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 931
+    "zeile": 940
    },
    {
     "anker": "team.neu.ma.",
@@ -34802,12 +34802,12 @@
    {
     "anker": "team.online",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 952
+    "zeile": 961
    },
    {
     "anker": "team.online.person",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 955
+    "zeile": 964
    },
    {
     "anker": "team.pin",
@@ -34842,27 +34842,27 @@
    {
     "anker": "team.postfach.aktionen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1001
+    "zeile": 1010
    },
    {
     "anker": "team.postfach.anrufen",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 999
+    "zeile": 1008
    },
    {
     "anker": "team.postfach.faden",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 997
+    "zeile": 1006
    },
    {
     "anker": "team.postfach.kopf",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 997
+    "zeile": 1006
    },
    {
     "anker": "team.postfach.schreiben",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1000
+    "zeile": 1009
    },
    {
     "anker": "team.push",
@@ -34897,17 +34897,17 @@
    {
     "anker": "team.rail.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 976
+    "zeile": 985
    },
    {
     "anker": "team.rail.me",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 992
+    "zeile": 1001
    },
    {
     "anker": "team.rail.set",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 991
+    "zeile": 1000
    },
    {
     "anker": "team.rechts.gruppe.bearbeiten",
@@ -35052,17 +35052,17 @@
    {
     "anker": "team.zeile.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 902
+    "zeile": 911
    },
    {
     "anker": "team.zeile.menue.",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 908
+    "zeile": 917
    },
    {
     "anker": "team.zeile.stumm",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 907
+    "zeile": 916
    },
    {
     "anker": "team.zitat",
