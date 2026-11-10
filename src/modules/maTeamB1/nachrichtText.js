@@ -81,7 +81,7 @@ export function teile(text) {
   // On avance signe par signe : les marques sont des bascules, les URL se prennent d'un bloc.
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
-    if (c === "\n") { spuelen(); aus.push({ art: "umbruch" }); continue; }
+    if (c === "\n") { spuelen(); stil.length = 0; aus.push({ art: "umbruch" }); continue; }   // mod-mateam 1 : une marque ne passe jamais à la ligne suivante
     // une URL : elle ne contient aucune marque de style, on la sort entière
     if (c === "h" || c === "H" || c === "w" || c === "W") {
       URL_RE.lastIndex = i;
@@ -105,7 +105,7 @@ export function teile(text) {
       // ouvrir : seulement si une fermante existe sur la même ligne, sinon l'astérisque est un vrai signe
       if (offen < 0 && darfOeffnen(t, i)) {
         const rest = t.slice(i + 1, t.indexOf("\n", i + 1) < 0 ? undefined : t.indexOf("\n", i + 1));
-        const j = rest.search(new RegExp("\\S" + c.replace(/[*~`]/g, "\\$&")));
+        const j = rest.split("").findIndex((x, k) => k > 0 && x === c && !/\s/.test(rest[k - 1]) && darfSchliessen(t, i + 1 + k));   // mod-mateam 1 : une VRAIE fermante (« *5*3 » n'en a pas)
         if (j >= 0 && rest[0] && !/\s/.test(rest[0])) { spuelen(); stil.push(nom); continue; }
       }
     }
