@@ -25,6 +25,9 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261110110100": [
+      "koerper:app_state_ma_material_sicht(p_wert jsonb, p_id text, p_name text)"
     ]
   }
 }
