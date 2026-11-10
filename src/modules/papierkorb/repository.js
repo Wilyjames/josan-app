@@ -69,14 +69,14 @@ export async function papierkorbEndgueltigLoeschen(id) {
   return { ok: data === true, gefunden: data === true };
 }
 
-/** Dieselbe Regel wie `papierkorbVerlaufNachziehen`: in « tables » hat der
- *  Server die Zeile schon geschrieben, sonst legt sie der Posten nach. Das
+/** AUDIT 11.11.2026 : NICHT dieselbe Regel wie `papierkorbVerlaufNachziehen` — `papierkorb_leeren`
+ *  (20261030270000) schreibt KEINE Zeile ins event_log ; der Posten legt sie in JEDEM Modus nach. Das
  *  Literal `papierkorb_endgueltig_geloescht` steht AN DER TÜR (Wache k1676),
  *  und sein deutsches Label in modules/verlauf/aktionen.js. */
 export async function papierkorbEndgueltigVerlaufNachziehen(roh, was) {
   if (!roh) return null;
-  const { verlaufModus } = await import("../../lib/verlaufTabelle.js");
-  if (verlaufModus() === "tables") return null;
+  // (in « tables » — Prod — kehrte diese Funktion hier leer zurück : die endgültige Löschung stand in
+  //  KEINEM Verlauf. `logEreignis` wählt den Weg selbst : KV, dual oder die Tür der Tabelle.)
   const { logEreignis } = await import("../../lib/verlauf.js");
   return logEreignis({ domaene: PAPIERKORB_VERLAUF_DOMAENE(roh.domaene), aktion: "papierkorb_endgueltig_geloescht",
     ref: roh.id, vorher: "im Papierkorb", nachher: "endgültig gelöscht" + (was ? `: ${was}` : ""),
