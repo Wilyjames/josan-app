@@ -426,7 +426,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).zuSenden
     : planEmpfaenger(einsaetze);
-  if (!names.length) return false;
+  if (!names.length) { const roh = eins || planSendenEinsaetze(week); const stumm = nurNeue ? planSendenLage({ week, waState, stammdaten, eins: roh }).zuSenden : planEmpfaenger(roh); if (stumm.length) toast(`${tt("Kein Plan gesendet")}: ${stumm.join(", ")} — ${tt("Abwesenheit genehmigt oder Schicht abgelehnt")}`, "info"); return false; }   //  11.11 (audit F2) : le bouton comptait ces hommes et restait muet
   if (!await bestaetigen({ titel: tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
     text: `${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
     details: names.join(", "), okLabel: tt("Senden") })) return false;
