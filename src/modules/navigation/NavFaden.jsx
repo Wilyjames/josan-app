@@ -15,8 +15,8 @@ import { fadenEltern } from "../../lib/navigation/faden.js"; import { zentraleVo
 
 const wortRoh = (t) => (t.art === "gruppe" || t.art === "schirm" ? tt(t.text) : t.text);   // VARIANTE : le groupe interne (« SMART ») se lit sous le nom du Ressort de la barre latérale ; cible du clic et ancre inchangées
 
-export default function NavFaden({ teile, onTeil, onLink, favorit = false, onFavorit = null }) {
-  if (!Array.isArray(teile) || teile.length < 2) return null; const schirm = teile.find((t) => t.art === "schirm"); const ressort = schirm ? zentraleVon(schirm.wert) : null; const wort = (t) => (t.art === "gruppe" && ressort && ressort.titel ? tt(ressort.titel) : wortRoh(t));
+export default function NavFaden({ teile, onTeil, onLink, favorit = false, onFavorit = null, nav = null }) {
+  if (!Array.isArray(teile) || teile.length < 2) return null; const schirm = teile.find((t) => t.art === "schirm"); const ressort = schirm ? zentraleVon(schirm.wert, Array.isArray(nav) ? nav : undefined) : null; const wort = (t) => (t.art === "gruppe" && ressort && ressort.titel ? tt(ressort.titel) : wortRoh(t));   // 11.11 : avec le menu FILTRÉ (`nav`), le fil nomme la Zentrale que CE profil voit (Berichte/Aufgaben vivent dans deux) ; sans lui, comme avant
   const eltern = fadenEltern(teile);
   return (
     <nav className="nav-faden no-print" data-anker="nav.faden" aria-label={tt("Brotkrumen")}>
