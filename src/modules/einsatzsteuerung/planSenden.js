@@ -453,8 +453,8 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  26.10.2026 : la cloche ne sonne QUE chez ceux qui viennent de recevoir
   //  la Mitteilung (`add`). Avant, en « nurNeue », elle sonnait chez chaque
   //  homme planifié — celui qui avait déjà son plan était redérangé.
-  const empfangen = new Set(add.map((a) => a.maId));
-  const avise = zuweisungAvise(einsaetze.filter((e) => e && empfangen.has(e.maId)), { wi });
+  const empfangen = new Set(add.map((a) => a.maId)); const idNachName = new Map(add.map((a) => [namensSchluessel(a.name), a.maId]));   //  11.11 (audit F1) : la case SANS identifiant (import Excel, semaine ancienne) retombe sur le nom, comme la Mitteilung — sa cloche se taisait
+  const avise = zuweisungAvise(einsaetze.filter((e) => e && (e.maId ? empfangen.has(e.maId) : idNachName.has(namensSchluessel(e.name)))).map((e) => (e.maId ? e : { ...e, maId: idNachName.get(namensSchluessel(e.name)) })), { wi });
   //  06.11.2026 · notif-bout-en-bout A3 (Audit C.aud-notif) : une cloche qui
   //  n'a pas pu partir ne se tait plus dans la console — l'écran le dit, avec
   //  les noms. La Mitteilung reste envoyée (elle est posée) ; seule la cloche
