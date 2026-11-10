@@ -177,7 +177,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
     setBusy(null);
   };
 
-  if (!offen.length && !entschieden.length) return null;
+  if (q.isError) return <div className="hint warn" role="status" data-testid="einsatzfreigaben-nicht-geladen">⚠ {tt("Einsatz-Freigaben nicht geladen — offene Konflikte werden hier nicht angezeigt.")} <button type="button" className="btn-ghost sm" onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>;   /* rev 1111 D3 : une lecture ratée ne se lit pas comme « rien à trancher » */ if (!offen.length && !entschieden.length) return null;
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
