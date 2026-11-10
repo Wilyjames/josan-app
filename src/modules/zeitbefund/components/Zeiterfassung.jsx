@@ -53,14 +53,14 @@ import { aktionLabel } from "../../verlauf/aktionen.js";
 import { zeitbefundAus } from "../adapter.js";
 import { zeitbefundRepository } from "../repository.js";
 import { KORREKTUR_KATEGORIEN, PRAESENZ_STATUS, ZEITBEFUND_QK,
-  praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT } from "../logic.js";
+  praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT, IST_DAUER_NULL } from "../logic.js";
 import {
   sichtRegel, sichtHindernis, zeilenAus, filtern, zaehler, filterWerte,
   gruppieren, flachAusGruppen, FILTER_MARKEN, zellId, tastenZiel,
   historieVon, abschlussHindernis, abschlussSperrGrund,
   fuerNachweis, fuerLnwVorbereitung, satzFuer,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
-  exportWo, ABSCHLUSS_OHNE_ZIEL, ruecknahmeUebersprungen, abwesenheitPerson, imLauf,
+  exportWo, ABSCHLUSS_OHNE_ZIEL, ruecknahmeUebersprungen, abwesenheitPerson, imLauf, istRueckfrage,
 } from "../zeiterfassung.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
 import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
@@ -367,12 +367,12 @@ export default function Zeiterfassung({
     sage(tt("Gespeichert."));
   });
 
-  const istSetzen = (z, von, bis) => mitLauf(async () => {
+  const istSetzen = (z, von, bis) => mitLauf(async () => { const rueckfrage = istRueckfrage(z.plan, von, bis); if (rueckfrage && !await frage({ titel: tt("Ist-Zeit prüfen"), text: tt(rueckfrage), okLabel: tt("So speichern"), gefahr: false })) return;   // P092-2 / TRANCHÉ P062 : on demande, on ne refuse pas — la saisie reste
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
       abgleich: abgleichBeimSpeichern(z.ist, von, bis, z.plan),   // ZF-04 : le plan dit s'il y a quelque chose à trancher
       planNetto: z.plan ? z.plan.netto : null,
-      akteur, rolle: drole, kanal: regel.kanal });
+      akteur, rolle: drole, kanal: regel.kanal, langBestaetigt: !!rueckfrage });
     sage(tt("Gespeichert."));
   });
 
@@ -413,12 +413,12 @@ export default function Zeiterfassung({
   //  (digue n°337) : un bouton qui reste allemand ne se corrige pas.
   // ------------------------------------------------------------
   const korrigieren = (z) => mitLauf(async () => {
-    const kat = await frage({ titel: tt("Korrektur"),
+    const kat = await frage({ titel: tt("Korrektur"), gefahr: false,   // P012-4 : rien n'est effacé — pas de corbeille, pas de bouton rouge
       text: tt("Welche Kategorie? Ohne Kategorie lässt sich die Korrektur später nicht einordnen."),
       okLabel: tt("Weiter"),
-      eingabe: { label: KORREKTUR_KATEGORIEN.map((k) => k.id).join(" · "), pflicht: true } });
+      eingabe: { label: KORREKTUR_KATEGORIEN.map((k) => tt(k.label)).join(" · "), pflicht: true } });   // P012-4 : les libellés, pas les codes
     if (!kat || !kat.ok || !clean(kat.text)) return; const katId = korrekturKategorieAus(kat.text); if (!katId) { sage(`${tt(KORREKTUR_KATEGORIE_UNBEKANNT)}: ${clean(kat.text)}`, "err"); return; }   // rev-zeitbefund 1111 : jugée AVANT le texte, qui ne se perd plus
-    const txt = await frage({ titel: tt("Korrektur"),
+    const txt = await frage({ titel: tt("Korrektur"), gefahr: false,
       text: tt("Die Kategorie sagt was, der Text sagt warum."),
       okLabel: tt("Korrektur eintragen"),
       eingabe: { label: tt("Begründung"), pflicht: true, mehrzeilig: true } });
@@ -446,7 +446,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungNachtragen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,
+      minuten: minutenZahl(minuten, z.tag), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       satzCentProStunde: satzFuer(saetzeCent, z),
       akteur, rolle: drole, clientRequestId: neuerRuf() });
@@ -457,7 +457,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungSetzen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
+      minuten: minutenZahl(minuten, z.tag), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
@@ -621,7 +621,7 @@ export default function Zeiterfassung({
   });
 
   const abwesenheitEintragen = () => mitLauf(async () => {
-    const p = await frage({ titel: tt("Abwesenheit über einen Zeitraum"),
+    const p = await frage({ titel: tt("Abwesenheit über einen Zeitraum"), gefahr: false,   // P015-F9 : rien n'est effacé
       text: tt("Name, Art, von und bis — durch Semikolon getrennt."),
       okLabel: tt("Abwesenheit eintragen"),
       eingabe: { label: "Name; Urlaub|Krank; 2026-09-21; 2026-09-25", pflicht: true, vorgabe: abwEingabe.current } });
@@ -649,7 +649,7 @@ export default function Zeiterfassung({
     if (e && e.id) await abwesenheitWirkung({ vorher: null, nachher: e, data,
       antraege: [...(Array.isArray(antraege) ? antraege : []).filter((x) => x && x.id !== e.id), e],
       akteur, sage, setMsgs, herkunft: "zeiterfassung" });
-    sage(tt("Abwesenheit eingetragen.")); abwEingabe.current = "";   // rev ③ : écrite → la boîte suivante repart vide
+    sage(e && e.status === "eingereicht" ? tt("Urlaub als Antrag eingetragen — die Lohnbuchhaltung genehmigt ihn und bucht ihn vom Urlaubskonto ab.") : tt("Abwesenheit eingetragen.")); abwEingabe.current = "";   // rev ③ : écrite → la boîte suivante repart vide
   });
 
   // ------------------------------------------------------------
@@ -1157,9 +1157,9 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, is
             data-anker="ze-ist-bis" disabled={!!sperrIst || laeuft}
             title={sperrIst} onChange={(e) => setBis(e.target.value)} />
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-ist-speichern"
-            disabled={!!sperrIst || laeuft || (von === ((z.ist && z.ist.von) || "")
+            disabled={!!sperrIst || laeuft || (!!von && von === bis) || (von === ((z.ist && z.ist.von) || "")
               && bis === ((z.ist && z.ist.bis) || ""))}
-            title={sperrIst || ((von === ((z.ist && z.ist.von) || "")
+            title={sperrIst || (!!von && von === bis ? tt(IST_DAUER_NULL) : "") || ((von === ((z.ist && z.ist.von) || "")
               && bis === ((z.ist && z.ist.bis) || ""))
               ? tt("Nichts geändert — es gibt nichts zu speichern.") : "")}
             onClick={() => onIst(z, von, bis)}>{tt("Speichern")}</button>

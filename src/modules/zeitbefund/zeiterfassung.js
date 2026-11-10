@@ -32,7 +32,7 @@ import { durchMeta } from "../durchfuehrung/logic.js";
 // lieu de la recopier : deux formes pour un seul fait divergent toujours
 // (doctrine S-072, déjà payée par le n°323).
 import { refKey } from "../ln/klaerung.js";
-import { praesenzMeta, wasFehlt, offeneNamen, KANAELE } from "./logic.js";
+import { praesenzMeta, wasFehlt, offeneNamen, KANAELE, istBruttoMinuten, uhrzeitMinuten, IST_PLAUSIBEL_MAX_MINUTEN } from "./logic.js";
 import { zurueckInAlteSchluessel } from "./adapter.js";
 import { doppelwert } from "./abrechnung.js";
 import { rateFor } from "../../lib/lohn.js";
@@ -731,4 +731,26 @@ export async function imLauf(fn, { setLaeuft = () => {}, sage = () => {} } = {})
   try { return await fn(); }
   catch (e) { sage((e && e.message) || "Aktion fehlgeschlagen", "err"); return null; }
   finally { setLaeuft(false); }
+}
+
+/** rev-zeitbefund 1111 — LA QUESTION À POSER AVANT D'ENREGISTRER UNE IST-ZEIT,
+ *  ou "" quand il n'y en a pas. Rien n'est refusé ici : l'écran demande, la
+ *  personne confirme ou corrige (la saisie reste dans la ligne).
+ *   · P092-2 : plus de IST_PLAUSIBEL_MAX_MINUTEN (seuil provisoire, décision
+ *     de Wilfrid) — la porte exige alors `langBestaetigt` ;
+ *   · TRANCHÉ (P062, délégation de Wilfrid du 10.11) : une Ist qui passe
+ *     minuit alors que la Schicht du plan ne le fait pas (15:00 → 07:00 pour
+ *     07:00–15:00) se fait confirmer — Beginn et Ende sont souvent inversés. */
+export function istRueckfrage(plan, von, bis) {
+  const brutto = istBruttoMinuten(von, bis);
+  if (brutto == null) return "";
+  const v = uhrzeitMinuten(von), b = uhrzeitMinuten(bis);
+  const std = String(Math.round((brutto / 60) * 100) / 100).replace(".", ",");
+  const pv = plan ? uhrzeitMinuten(plan.von) : null, pb = plan ? uhrzeitMinuten(plan.bis) : null;
+  const planNacht = pv != null && pb != null && pb <= pv;
+  if (b < v && pv != null && pb != null && !planNacht)
+    return `Die Ist-Zeit geht über Mitternacht (${clean(von)} → ${clean(bis)} = ${std} Std.), die Schicht laut Plan nicht (${clean(plan.von)}–${clean(plan.bis)}). Beginn und Ende vertauscht? So speichern?`;
+  if (brutto > IST_PLAUSIBEL_MAX_MINUTEN)
+    return `${clean(von)} → ${clean(bis)} sind ${std} Std. — mehr als ${IST_PLAUSIBEL_MAX_MINUTEN / 60} Std. Wirklich so gearbeitet? So speichern?`;
+  return "";
 }

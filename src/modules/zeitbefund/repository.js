@@ -47,7 +47,7 @@ import { sGet, sSet, sSeriell, seriellesRepository } from "../../lib/storage.js"
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean } from "../../lib/format.js"; import { ABWESENHEIT_TYPEN, abwesenheitUeberschneidung, abwesenheitDatumFehler, ueberschneidungZeitraum, ueberschneidungWort, DATUM_UNGUELTIG_TEXT } from "../abwesenheit/logic.js";
-import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
+import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { logEreignis, akteurPerson, verlaufAkteur, zugriffVerweigert } from "../../lib/verlauf.js"; import { unpackWeek } from "../../lib/woche.js"; import { istZellenMaId, istZelle } from "./istMaId.js"; import { istMaRolle, istGeprueft, maZeitFehler, pruefStempel } from "./maRecht.js";   // EXT-20 (même ligne : les lignes de ce fichier sont citées par LAUF-4)
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, alsGeschlossenUnlesbar, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 import { korrekturPruefen } from "../durchfuehrung/abschluss.js"; import { normierteIstZeit } from "../durchfuehrung/logic.js";
 import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
@@ -58,7 +58,7 @@ import { tt } from "../../i18n.js";
 import { zurueckInAlteSchluessel, eKey } from "./adapter.js";
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
-  korrekturFehler, korrekturKategorieLabel, gesehenFehler, nachPlanFehler } from "./logic.js";
+  korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — les règles du décompte du
 // Lohn-Manager vivent en logique pure, à côté, et se prouvent sans magasin.
 import { ABRECHNUNG_ART, BLICK_ZIELE, abrechnungFehler, abrechnungRolleFehler,
@@ -457,7 +457,7 @@ const _roh = {
   //  l'Einsatzleitung.
   // ============================================================
   async istSetzen({ sid, tag, person, ort, von, bis, pause = null, abgleich = null,
-    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "" } = {}) {
+    planNetto = null, akteur, rolle, kanal = "einsatzleiter", grund = "", langBestaetigt = false } = {}) {   // P092-2 : `langBestaetigt` = l'écran a fait confirmer une plage > IST_PLAUSIBEL_MAX_MINUTEN
     const kFehler = quelleFehler(kanal);
     if (kFehler) throw new Error(kFehler);
     const id = zeitbefundId({ sid, tag, person });
@@ -470,7 +470,7 @@ const _roh = {
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const I = (await sGet("state:ist", {})) || {};
     const vorher = I[k] || null; const ma = maSchreiber(rolle, akteur); if (ma) { const fehler = maZeitFehler({ week: await wocheLesen(ort.weekTag), ort, wer: ma, vorher }); if (fehler) { try { zugriffVerweigert({ domaene: "zeitbefund", porte: "istSetzen", rolle: "mitarbeiter", grund: fehler }); } catch { /* une trace qui échoue ne change pas un refus */ } throw new Error(tt(fehler)); } } const stempel = ma ? null : pruefStempel({ rolle, akteur, am: ts }); const vorherMeldung = vorher && vorher.meldung && typeof vorher.meldung === "object" ? vorher.meldung : null;   // EXT-20, ordre de Wilfrid 28.10.2026 : le Mitarbeiter écrit SA case, le Sakra celles de SA Schicht, personne une case geprüft (maRecht.js, même règle que le serveur « schicht_sakra »/trg_15z) ; qui décompte la paie PRÜFT en écrivant ; la Meldung du Sakra/de l'équipe se range à part (`meldung`) et survit à la correction — le Lohnbuchhalter voit Soll, Ist gemeldet, Ist corrigé
-    const v = istUhrzeit(von), b = istUhrzeit(bis); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
+    const v = istUhrzeit(von), b = istUhrzeit(bis); istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }); const zMaId = await istMaIdFuer(ort, person, new Map(), vorher && vorher.maId);   // 27.10.2026 : l'heure se juge à la porte, pour les trois écrans
     const wert = (!v && !b) ? null : {
       ...(v ? { von: v } : {}), ...(b ? { bis: b } : {}),
       ...(abgleich ? { st: clean(abgleich) } : {}), ...(zMaId ? { maId: zMaId } : {}),
@@ -577,7 +577,7 @@ const _roh = {
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const eintrag = { id: rid(), name, maId, typ: a, von: v, bis: b,
-      status: "genehmigt", quelle: "buero", akteur: clean(akteur) || null, ts, erstellt: ts,   // R3.3 : la liste des Anträge affiche `erstellt` (« Invalid Date » sans lui)
+      status: urlaubOhneKonto(a, rolle) ? "eingereicht" : "genehmigt", quelle: "buero", herkunft: "zeiterfassung", akteur: clean(akteur) || null, ts, erstellt: ts,   // R3.3 : `erstellt` (« Invalid Date » sans lui) · P015-F4 TRANCHÉ : sans droit `urlaubkonto`, un Urlaub part « eingereicht » · P015-F10/F11b : `herkunft` dit la Zeiterfassung (`quelle` reste « buero » : la Rücknahme et les lecteurs le lisent)
       clientRequestId: ruf, grund: clean(grund) || null };
     // LA CLEF SE RELIT ET S'ECRIT DANS LA MEME FILE que la liste (`sSeriell`) :
     // deux appels simultanes ne peuvent pas lire tous les deux avant d'ecrire.
@@ -676,7 +676,7 @@ const _roh = {
   async korrigieren({ sid, tag, person, ort, kategorie, text, akteur, rolle,
     feld = null, clientRequestId = null } = {}) {
     const kFehler = korrekturFehler({ kategorie, text });
-    if (kFehler) throw new Error(kFehler);
+    if (kFehler) throw new Error(kFehler); kategorie = korrekturKategorieAus(kategorie);   // P062-2/P012-4 : on range l'identifiant, jamais le texte tapé
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE ENVOI N'EST PAS DEUX CORRECTIONS.
@@ -873,7 +873,7 @@ const _roh = {
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;
     const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
-      satzCentProStunde: satz });
+      satzCentProStunde: satz, datum: tag });   // rev M1
 
     // La VERSION est un numéro d'ordre (F2), pas un solde : elle compte TOUTES
     // les entrées de décompte de cette journée, reprises comprises.
@@ -1044,7 +1044,7 @@ const _roh = {
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;
     const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
-      satzCentProStunde: satz });
+      satzCentProStunde: satz, datum: tag });   // rev M1
     // QUI AGIT A UN NOM : la personne de la session d'abord, le nom passé
     // ensuite — jamais un libellé de profil (n°159, `akteurPerson`).
     const wer = akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || null;
@@ -1324,12 +1324,12 @@ const _roh = {
 /** Les jours ISO d'une période, bornes comprises. Plafonné à un an : une
  *  période absurde (une faute de frappe sur l'année) ne doit pas fabriquer
  *  cent mille entrées avant que quelqu'un s'en aperçoive. */
-function tageZwischen(von, bis) {
+function tageZwischen(von, bis) {   // rev M2 : les jours du calendrier (berlinTagPlus), jamais un midi local relu en UTC
   const out = [];
-  const a = new Date(`${von}T12:00:00`), b = new Date(`${bis}T12:00:00`);
-  if (isNaN(a) || isNaN(b)) return out;
-  for (let d = new Date(a); d <= b && out.length < 366; d.setDate(d.getDate() + 1)) {
-    out.push(d.toISOString().slice(0, 10));
+  const a = String(von || "").slice(0, 10), b = String(bis || "").slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b)) return out;
+  for (let d = a; d && d <= b && out.length < 366; d = berlinTagPlus(d, 1)) {
+    out.push(d);
   }
   return out;
 }
@@ -1424,4 +1424,32 @@ async function istMaIdFuer(ort, person, cache, vorherMaId = "") {
   const genannt = clean(person && person.maId), vorher = clean(vorherMaId);
   if (istZelle(week, ort)) return istZellenMaId(week, ort) || (genannt && genannt !== vorher ? genannt : "");
   return genannt || vorher || "";
+}
+
+export { tageZwischen as _tageZwischen };
+
+/** rev-zeitbefund 1111 — les refus d'une Ist-Zeit qui ne peut pas être vraie,
+ *  AVANT toute écriture : 0 h (P062-3/P012-2), un jour à venir (P092-1), une
+ *  plage invraisemblable non confirmée (P092-2 ; profils du bureau seulement,
+ *  seuil provisoire — décision de Wilfrid ; une plage déjà enregistrée telle
+ *  quelle n'est pas redemandée). Effacer (deux bornes vides) reste permis. */
+function istPlausibelPruefen({ v, b, tag, vorher, ma, langBestaetigt }) {
+  if (v && b && v === b) throw new Error(tt(IST_DAUER_NULL));
+  const t = String(tag || "").slice(0, 10);
+  if ((v || b) && /^\d{4}-\d{2}-\d{2}$/.test(t) && t > heuteIso()) throw new Error(tt(IST_IN_DER_ZUKUNFT));
+  const schon = !!vorher && gleicheUhrzeit(vorher.von, v) && gleicheUhrzeit(vorher.bis, b);
+  if (!ma && v && b && !schon && langBestaetigt !== true && istBruttoMinuten(v, b) > IST_PLAUSIBEL_MAX_MINUTEN)
+    throw new Error(tt(IST_UNPLAUSIBEL_LANG));
+}
+
+/** P015-F4 — TRANCHÉ selon l'avenant 8 (délégation de Wilfrid) : un Urlaub
+ *  « genehmigt » doit se décompter du compte de congés ; le profil qui n'a
+ *  pas le droit `urlaubkonto` (le Teamleiter) ne peut pas le décompter. Son
+ *  Urlaub part donc « eingereicht » (une demande que Lohn/Verwaltung
+ *  accorde, et que le compte suit alors) — le geste reste à ce profil. */
+function urlaubOhneKonto(typ, rolle) {
+  if (typ !== "urlaub") return false;
+  const r = clean(rolle).toLowerCase() || clean((verlaufAkteur() || {}).drole).toLowerCase();
+  if (!r) return false;   // profil inconnu : la garde de la porte (torWache) a déjà jugé, on ne devine pas
+  return !darfSchreiben("urlaubkonto", r, schreibRechteAktuell());
 }

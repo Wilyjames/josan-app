@@ -43,7 +43,7 @@
 import { clean } from "../../lib/format.js";
 import { netMinutes } from "../../lib/lohn.js";
 import { minutenSeitBasis } from "../../lib/dates.js";
-import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN } from "./logic.js";
+import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN, gleicheUhrzeit } from "./logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
@@ -377,10 +377,10 @@ export function abgleichBeimSpeichern(ist, von, bis, plan = null) {
   // plan 07–15 n'était jamais tranché. Des heures nouvelles qui s'écartent du plan (ou dont le plan est
   // inconnu) sont désormais « offen » : à l'Einsatzleitung de les trancher. Égales au plan : rien à trancher.
   const v = clean(von), b = clean(bis);
-  const gleich = !!ist && v === clean(ist.von) && b === clean(ist.bis);
+  const gleich = !!ist && gleicheUhrzeit(v, ist.von) && gleicheUhrzeit(b, ist.bis);   // F11a : en minutes
   if (gleich && ist.abgleich != null) return ist.abgleich;
   if (!v || !b) return gleich ? (ist.abgleich ?? null) : null;
-  if (plan && v === clean(plan.von) && b === clean(plan.bis)) return null;
+  if (plan && gleicheUhrzeit(v, plan.von) && gleicheUhrzeit(b, plan.bis)) return null;   // F11a : Plan « 7:00 » = Ist « 07:00 »
   return IST_MARKE_OFFEN;
 }
 export const IST_MARKE_OFFEN = "offen";
@@ -393,13 +393,13 @@ export const IST_MARKE_OFFEN = "offen";
 export function istMarkeNachKorrektur({ rolle, vorher = null, von, bis, plan = null } = {}) {
   if (istFreigabeRolleFehler(rolle) === "") return IST_MARKE_OK;
   const alt = vorher || {};
-  const gleich = clean(von) === clean(alt.von) && clean(bis) === clean(alt.bis);
+  const gleich = gleicheUhrzeit(von, alt.von) && gleicheUhrzeit(bis, alt.bis);   // F11a : en minutes
   if (gleich && clean(alt.st)) return clean(alt.st);
   // 06.11.2026 · ZF-04 (contre-épreuve C 06b860a06) — la SECONDE porte d'écriture de l'Ist suit la règle de
   // `abgleichBeimSpeichern` : des heures ≠ plan (ou plan inconnu) d'un profil sans Freigabe sont « offen ».
   const v = clean(von), b = clean(bis);
   if (!v || !b) return null;
-  if (plan && v === clean(plan.von) && b === clean(plan.bis)) return null;
+  if (plan && gleicheUhrzeit(v, plan.von) && gleicheUhrzeit(b, plan.bis)) return null;   // F11a
   return IST_MARKE_OFFEN;
 }
 
@@ -444,10 +444,10 @@ export function vorschlagVon(zb) {
 //  totaux différents selon l'ordre des lignes.
 // ------------------------------------------------------------
 export function abweichungVon({ vorschlagMinuten = null, abrechnungMinuten = null,
-  satzCentProStunde = null } = {}) {
-  const abr = minutenZahl(abrechnungMinuten);
+  satzCentProStunde = null, datum = null } = {}) {   // rev M1 : le jour (25 h fin octobre) borne les minutes, comme `abrechnungFehler`
+  const abr = minutenZahl(abrechnungMinuten, datum);
   if (abr == null) return null;
-  const vor = minutenZahl(vorschlagMinuten);
+  const vor = minutenZahl(vorschlagMinuten, datum);
   const satz = (typeof satzCentProStunde === "number" && Number.isFinite(satzCentProStunde)
     && satzCentProStunde >= 0) ? satzCentProStunde : null;
   const minuten = abr - (vor == null ? 0 : vor);
@@ -560,7 +560,7 @@ export function doppelwert(zb, { satzCentProStunde = null } = {}) {
       : { minuten: vorschlag.minuten, quelle: vorschlag.herkunft },
     abweichung: abrechnung
       ? abweichungVon({ vorschlagMinuten: vergleich,
-        abrechnungMinuten: abrechnung.minuten, satzCentProStunde: satz })
+        abrechnungMinuten: abrechnung.minuten, satzCentProStunde: satz, datum: clean(zb && zb.tag) || null })
       : null,
     blick: abrechnung ? blickStand(abrechnung) : null,
     // 06.11.2026 · ZF-03 — la proposition a BOUGÉ depuis le décompte (Ist corrigé après coup) :

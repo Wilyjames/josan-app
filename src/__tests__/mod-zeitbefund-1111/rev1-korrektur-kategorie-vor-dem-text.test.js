@@ -37,8 +37,8 @@ describe("rev-zeitbefund ① — la catégorie tapée se reconnaît, et se juge 
     for (const x of ["", "  ", null, undefined, "zeit", "falsch", "irgendwas 😀"]) expect(korrekturKategorieAus(x)).toBe("");
   });
 
-  it("la porte refusait « Zeit_falsch » ; ramené par la boîte, la correction s'écrit", async () => {
-    await expect(zeitbefundRepository.korrigieren({ ...BASIS, kategorie: "Zeit_falsch" }))
+  it("la porte range l'identifiant, quelle que soit la graphie ; un mot inconnu reste refusé", async () => {
+    await expect(zeitbefundRepository.korrigieren({ ...BASIS, kategorie: "Zeit_irgendwas" }))
       .rejects.toThrow(KORREKTUR_KATEGORIE_UNBEKANNT);
     const e = await zeitbefundRepository.korrigieren({ ...BASIS, kategorie: korrekturKategorieAus("Uhrzeit war falsch erfasst") });
     expect(e.kategorie).toBe("zeit_falsch");
