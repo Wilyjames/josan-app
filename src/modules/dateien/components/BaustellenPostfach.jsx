@@ -218,7 +218,7 @@ export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = n
           ? `${tt("Teil")} ${i + 1}/${b.dateien.length}` : ""].filter(Boolean).join(" · ") });
   for (const f of (fotos || []))
     if (f) out.push({ dateiId: f.fileId, datei: f.name || "Foto.jpg", art: tt("Baustellen-Foto"),
-      datum: f.ts || null, wer: f.wer || "", notiz: f.note || "" });
+      datum: f.ts || null, wer: f.von || f.wer || "", notiz: f.note || "" });   // MOD-DATEIEN 1 : `fotoHinzufuegen` écrit l'auteur dans `von` — `wer` n'existe sur aucune photo du magasin
   return out;
 }
 
