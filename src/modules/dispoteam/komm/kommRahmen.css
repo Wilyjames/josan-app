@@ -1504,3 +1504,13 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
    nom, compteur, pas régulier) revient à toutes les largeurs. Le bouton ⌃ « Bereiche ausblenden » la masque aussi au bureau
    (Wilfrid voulait pouvoir masquer le menu) ; le même bouton, avec le total des compteurs, la rend. */
 @media (min-width:1024px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}}
+
+/* §47 · KOMM-12 ⑭c — LE MENU AU TÉLÉPHONE (capture de Wilfrid, 412 px : « Ben… Pos… Auf… », le 224 sur l'icône voisine) :
+   sous 760 px les sept onglets ne tiennent pas côte à côte — ils ne rétrécissent plus : 80 px chacun, nom entier, et la barre
+   défile du doigt (sans barre de défilement visible), l'onglet ouvert ramené à l'écran (KommTeam, E9). */
+@media (max-width:760px){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 8px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail::-webkit-scrollbar{display:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm){flex:0 0 80px;width:80px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm{flex:0 0 auto}
+}

@@ -57,6 +57,11 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(R).toContain(P + " #rail{height:76px;gap:0;padding:0 12px;align-items:center}");
     expect(R).toContain(P + " #rail .rb:not(.sm){position:relative;flex:0 1 88px;width:88px;min-width:0;");   // « trop espacé » : 88 px
     expect(K).toContain('{rb("bell", "Benachrichtigungen", null, "Meldungen")}');
+    // au téléphone (capture de Wilfrid, « Ben… Pos… », 224 sur l'icône voisine) : les onglets ne rétrécissent plus, la barre défile
+    const T = D.slice(D.indexOf("/* §47 · KOMM-12 ⑭c"));
+    expect(T).toContain("@media (max-width:760px){");
+    expect(T).toContain(P + " #rail{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;");
+    expect(T).toContain(P + " #rail .rb:not(.sm){flex:0 0 80px;width:80px}");
     expect(R).toContain(P + " #rail .rb:not(.sm) .rpill{display:grid;place-items:center;width:64px;height:32px;border-radius:16px;background:none;box-shadow:none;color:var(--wa-tx);");   // icônes et noms en texte plein, plus de gris
     expect(R).toContain("font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--wa-tx)}");
     expect(R).toContain(P + " #rail .rb:not(.sm) .lb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;");
