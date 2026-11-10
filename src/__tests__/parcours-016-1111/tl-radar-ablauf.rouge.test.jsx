@@ -37,10 +37,10 @@ const { default: TeamleiterBereich } = await import("../../modules/koordination/
 const JETZT = "2026-11-02T06:00:00.000Z";   // lundi de la semaine démo 02.11-08.11.26 (monde inventé)
 const D = demoData();
 const MA = D.stammdaten.mitarbeiter;
-const ERSTER = MA[0];   // planifié sur la semaine démo
+
 const QUALIS = [];   // la liste des titres, lue (vide)
 const TYP = { id: "typ-bank", name: "Sehtest (Bank)", kategorie: "qualifikation", warnungTage: [30, 7], pflicht: true, voraussetzungFuerFunktionen: [] };
-// Le papier de ERSTER vaut jusqu'au 02.11 inclus : il ne couvre plus sa Schicht du 03.11.
+// Le papier du premier Mitarbeiter (planifié sur la semaine démo) vaut jusqu'au 02.11 inclus : il ne couvre plus sa Schicht du 03.11.
 const VERWALTUNG = { dokumentTypen: [TYP], maFunktionen: {}, maDokumente: MA.map((m, i) => ({ id: "d" + i, mitarbeiterId: m.id, typId: TYP.id,
   ausgestelltAm: "2024-01-01", ablaufAm: i === 0 ? "2026-11-02" : "2028-01-01", deletedAt: null, pruefung: { status: "geprueft", am: "2026-01-02T08:00:00Z", wer: "bank" } })) };
 
