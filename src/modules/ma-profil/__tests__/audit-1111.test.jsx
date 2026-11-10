@@ -50,6 +50,7 @@ const { default: ProfilFn } = await import("../ProfilMaquette.jsx");
 const Profil = (p) => { H.i = 0; return ProfilFn(p); };
 const ruhe = async () => { for (let i = 0; i < 6; i++) await Promise.resolve(); };
 const { isoDay } = await import("../../../lib/dates.js");
+const { formatTel } = await import("../../../lib/format.js");
 
 const ME = { id: "m-1", name: "Anna Muster", start: "Weg 1", tel: "+491", geburtstag: "1990-01-01" };
 const props = (extra) => ({ me: ME, name: ME.name, data: { stammdaten: { mitarbeiter: [ME], social: { facebook: "fb.com/x" } } }, lohn: [], qualis: [],
@@ -142,4 +143,15 @@ describe("AUDIT 1111 · Profil du Mitarbeiter", () => {
     expect(zeile("mx-r")).toBe("2 Tage nicht verfügbar");
   });
 
+  it("A7 Notfall-Telefon : affiché comme le Telefon (« +49 … »), pas la suite de chiffres du magasin", () => {
+    const p = props({ me: { ...ME, notfallName: "Eva", notfallTel: "491701234567" } });
+    const [nfT] = alle(Profil(p), (e) => e.type === "input" && e.props.id === "nfT");
+    expect(nfT.props.defaultValue).toBe(formatTel("491701234567"));
+    expect(nfT.props.defaultValue).toMatch(/^\+49 170 /);
+    // sans changement, « Speichern » n'écrit rien (le champ formaté se relit au même numéro)
+    spy.ref.value = nfT.props.defaultValue;
+    const q = props({ me: { ...ME, notfallName: nfT.props.defaultValue, notfallTel: "491701234567" } });
+    knopf(Profil(q), /^Speichern$/).find((k) => /full/.test(k.props.className) && !k.props["data-anker"]).props.onClick();
+    expect(q.setStammdaten).not.toHaveBeenCalled();
+  });
 });

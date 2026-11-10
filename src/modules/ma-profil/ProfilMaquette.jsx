@@ -179,7 +179,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const saveGeb = () => { const v = gebV == null ? (me.geburtstag || "") : gebV; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!", () => setGebV(null)); };
   const saveNotfall = () => {
     const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(refNfT.current ? refNfT.current.value : "");
-    if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, me.notfallTel || ""); });
+    if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, formatTel(me.notfallTel)); });
   };
   // ---------- Verfügbarkeit (AV-01) ----------
   const cycVerf = (iso) => {
@@ -538,7 +538,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </label>
         <label className="mx-fld">
           {tt("Notfallkontakt — Telefon")}
-          <input id="nfT" ref={refNfT} defaultValue={me.notfallTel || ""} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
+          <input id="nfT" ref={refNfT} defaultValue={formatTel(me.notfallTel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
         </label>
         {!nurLesen && <button className="mx-btn line full" onClick={saveNotfall}>{tt("Speichern")}</button>}
         <p className="mx-hint2">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</p>
