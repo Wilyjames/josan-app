@@ -10,6 +10,7 @@ import { Fragment, useRef, useState } from "react";
 import { teamZitatVon } from "../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
 import { zuZitat } from "../chat/msgZitat.js";
 import { TeamB2Icon as I } from "./teamB2Icons.jsx";
+import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 
 export const SCHREIBEN_GRUND = "In einer Unterweisung schreibt nur die Disposition. Du liest und bestätigst.";
 
@@ -69,9 +70,10 @@ export default function TeamGruppe({ ansicht: a, infoOffen = false, laeuft = nul
         // fermée seulement sans geste branché ou en Nur-Ansicht.
         <>{zitat && onZitat && <div className="mx-antw-band" data-anker="team.ma.gruppe.zitat.band"><span className="mx-tx"><b>{"Antwort an "}{zitat.name}</b><small>{zitat.text}</small></span>
           <button type="button" className="mx-mini" aria-label="Antwort abbrechen" onClick={() => onZitat(null)}>{"✕"}</button></div>}
-        <div className="mx-comp" data-anker="team.ma.gruppe.schreiben">
+        <div className="mx-comp mx-wa-comp" data-anker="team.ma.gruppe.schreiben">
           <input ref={eingabe} type="text" aria-label="Nachricht" placeholder="Nachricht" value={text} disabled={!onSenden || nurLesen}
             onChange={(e) => onText && onText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && onSenden) { e.preventDefault(); onSenden(); } }} />
+          <WaEmoji gesperrt={!onSenden || nurLesen} onWahl={(x) => { if (onText) onText(String(text || "") + x); if (eingabe.current) eingabe.current.focus(); }} />
           <button type="button" className="mx-sendb" aria-label="Senden" data-a="w-gsend" disabled={!onSenden || nurLesen || sendet || !String(text).trim()}
             onClick={() => onSenden && onSenden()}><I id="senden" /></button>
         </div></>

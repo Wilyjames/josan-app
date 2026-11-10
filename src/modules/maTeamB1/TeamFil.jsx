@@ -17,6 +17,7 @@ import { neuerSendeSchluessel, sendeGelungen, brouillonNachSenden } from "../cha
 import { useReaktionen } from "../chat/useReaktionen.js";
 import ReaktionenUnter from "../chat/components/Reaktionen.jsx";
 import ChatAnhang from "../chat/components/ChatAnhang.jsx";
+import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
@@ -27,6 +28,7 @@ import { IKONE } from "./teamIkonen.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
 const SENDEN = "M2 21 23 12 2 3v7l15 2-15 2v7Z";
+const KAMERA = "M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4ZM9 2 7.2 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.2L15 2H9Zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z";
 const ZURUECK = "M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2Z";
 const KLAMMER = "M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5Z";
 const MEHR = "M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z";
@@ -43,7 +45,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
   const [hinweis, setHinweis] = useState(null);
   const schluesselRef = useRef(null);
   const anhangRef = useRef(null);
-  const dateiRef = useRef(null);
+  const dateiRef = useRef(null); const kameraRef = useRef(null);
   const endRef = useRef(null);
   const anzahl = konv.list.length;
   // CH-07 : la quittance de lecture — comme ChatFil, absorbée si le serveur la refuse ; jamais en Nur-Ansicht
@@ -131,10 +133,14 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
           {hinweis && <div className="mx-sysm" role="alert">{tt(hinweis === "archiviert" ? "Dieser Chat ist archiviert." : MA_ANSICHT_SPERRWORT)}</div>}
           {anhang && <div className="mx-file mx-team-anhang"><I d={KLAMMER} /><span>{anhang.name}</span>
             <button type="button" className="mx-ib0" aria-label={tt("Anhang entfernen")} onClick={() => { setAnhang(null); anhangRef.current = null; }}>{"×"}</button></div>}
-          <div className="mx-comp">
+          <div className="mx-comp mx-wa-comp">
+            <WaEmoji onWahl={(x) => setTxt((t) => t + x)} />
+            <input ref={kameraRef} type="file" accept="image/*" capture="environment" hidden data-a="w-kamera-datei"
+              onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
             <input ref={dateiRef} type="file" accept="image/*,application/pdf" hidden
               onChange={(e) => { const f = e.target.files && e.target.files[0]; e.target.value = ""; if (f) setAnhang(f); }} />
-            <button type="button" className="mx-ib0" data-a="w-anhang" aria-label={tt("Anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><I d={KLAMMER} /></button>
+            <button type="button" className="mx-ib0 mx-wa-klammer" data-a="w-anhang" aria-label={tt("Anhängen")} onClick={() => dateiRef.current && dateiRef.current.click()}><I d={KLAMMER} /></button>
+            {!txt.trim() && <button type="button" className="mx-ib0 mx-wa-kamera" data-a="w-kamera" aria-label={tt("Kamera")} onClick={() => kameraRef.current && kameraRef.current.click()}><I d={KAMERA} /></button>}
             <input value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
               placeholder={tt("Nachricht")} aria-label={tt("Nachricht")} />
             <button type="button" className="mx-sendb" data-a="w-senden" aria-label={tt("Senden")} disabled={busy || (!txt.trim() && !anhang)} onClick={senden}><I d={SENDEN} /></button>

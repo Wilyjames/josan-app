@@ -105,7 +105,7 @@ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten 
   }, [zeile.id, !!sperre]);   // eslint-disable-line react-hooks/exhaustive-deps -- la saisie renaît avec le fil ou le verrou
   const msgsRef = useRef(null);
   const taRef = useRef(null); const platzhalter = usePlatzhalter(taRef, tt(typ !== "msg" ? TY[typ].ph : "Nachricht eingeben"), tt(typ !== "msg" ? TY[typ].kurz || TY[typ].ph : "Nachricht"));   // inventaire 39 : entier ou court, jamais rogné
-  const dateiRef = useRef(null);
+  const dateiRef = useRef(null); const kameraRef = useRef(null); const bildRef = useRef(null);
   const [unten, setUnten] = useState(true);
   const anzahl = eintraege.length;
   // Le défilement de la palette (renderMsgs) : à l'ouverture d'un fil, la barre « ungelesen » en haut s'il y en a une
@@ -175,9 +175,11 @@ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten 
         <button type="button" className="ib" aria-label={tt("Suchen")} title={tt("Suchen")} onClick={() => onRechts("search")} data-anker="team.kopf.suchen"><Ic n="search" /></button>
         <button type="button" className="ib" aria-label={tt("Menü")} title={tt("Menü")} aria-haspopup="menu" aria-expanded={!!kopfMenue} onClick={(e) => { const a = e.currentTarget; setKopfMenue((x) => (x ? null : a)); }} data-anker="team.kopf.menue"><Ic n="dots" /></button>
       </header>
-      {attMenue && <Menue anker={attMenue} label="Anhängen" onZu={() => setAttMenue(null)} punkte={[
+      {attMenue && <Menue anker={attMenue} label="Anhängen" art="anhang" onZu={() => setAttMenue(null)} punkte={[   /* HOTFIX 10.11 (Wilfrid : « comme WhatsApp ») : ronds de couleur, nom dessous */
         { k: "datei", i: "doc", l: "Dokument", tun: anhaengen },
-        { k: "anforderung", i: "req", l: "Anforderung an Mitarbeiter", tun: () => onAnforderung() }]} />}
+        { k: "kamera", i: "cam", l: "Kamera", tun: () => { if (kameraRef.current) kameraRef.current.click(); } },
+        { k: "galerie", i: "photo", l: "Galerie", tun: () => { if (bildRef.current) bildRef.current.click(); } },
+        ...(onAnforderung ? [{ k: "anforderung", i: "req", l: "Anforderung an Mitarbeiter", tun: () => onAnforderung() }] : [])]} />}
       {kopfMenue && <Menue anker={kopfMenue} onZu={() => setKopfMenue(null)} punkte={[
         { k: "info", i: "info", l: istGruppe ? "Gruppeninfo" : "Kontaktinfo", tun: () => onRechts("info") }, ...(istGruppe && onVerwalten ? [{ k: "umbenennen", i: "edit", l: "Name & Gruppenbild ändern", tun: onVerwalten }] : []),   /* KOMM-12 (Wilfrid) : la même fenêtre porte le NOM et la PHOTO du groupe — le libellé le dit */
         { k: "suchen", i: "search", l: "Suchen", tun: () => onRechts("search") },
@@ -225,7 +227,8 @@ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten 
           <button type="button" className="ib typtog" aria-expanded={typenAuf} aria-pressed={!!extra} aria-label={tt("Art der Nachricht")} title={tt("Art der Nachricht")}
             onClick={() => setTypenAuf((x) => !x)} data-anker="team.typen.umschalten"><Ic n="plus" /></button>
           <button type="button" className="ib" id="attBtn" aria-expanded={!!attMenue} aria-haspopup={onAnforderung ? "menu" : undefined} aria-label={tt("Anhängen")} title={tt("Anhängen")}
-            onClick={(e) => { if (!onAnforderung) { anhaengen(); return; } const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang"><Ic n="plus" /></button>
+            onClick={(e) => { const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang"><Ic n="clip" /></button>
+          {!hat && <button type="button" className="ib" id="camBtn" aria-label={tt("Kamera")} title={tt("Kamera")} onClick={() => { if (kameraRef.current) kameraRef.current.click(); }} data-anker="team.kamera"><Ic n="cam" /></button>}
           <button type="button" className="ib" id="emoBtn" aria-expanded={pop === "emoji"} aria-label={tt("Emoji")} title={tt("Emoji")} onClick={() => setPop((p) => (p === "emoji" ? "" : "emoji"))}><Ic n="smile" /></button>
           <div className="field"><textarea id="text" ref={taRef} rows={1} placeholder={platzhalter} aria-label={tt("Nachricht")} value={text}
             onChange={(e) => { setText(e.target.value); grow(); }}
@@ -235,6 +238,8 @@ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten 
         </div>
         <div className="pop emojis" id="emojiPop" hidden={pop !== "emoji"}>{EMO.map((x) => <button key={x} type="button" onClick={() => { setText((t) => t + x); setPop(""); }}>{x}</button>)}</div>
         <input type="file" id="file" hidden ref={dateiRef} onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} />
+        <input type="file" hidden accept="image/*" capture="environment" ref={kameraRef} onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} data-anker="team.kamera.datei" />
+        <input type="file" hidden accept="image/*,video/*" ref={bildRef} onChange={(e) => setDatei((e.target.files && e.target.files[0]) || null)} data-anker="team.galerie.datei" />
       </form>}
     </>
   );

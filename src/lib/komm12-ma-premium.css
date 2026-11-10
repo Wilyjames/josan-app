@@ -214,3 +214,30 @@
   .maapp.maapp.maapp .mx-top:has(.mx-einr) .mx-hi small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .maapp.maapp.maapp .mx-top .mx-einr{padding:0 12px 0 10px;gap:4px;font-size:14px}
 }
+
+/* §20 · HOTFIX Wilfrid, 10.11 (« que cette zone ressemble vraiment à WhatsApp en tout point… dans Team Dispo et Team
+   Mitarbeiter… pareil même en dark mode ») — la saisie des fils Team du Mitarbeiter comme WhatsApp : UNE pilule (🙂 à gauche,
+   le texte, 📎 et 📷 à droite DANS la pilule — 📷 se retire dès qu'on écrit) et, à côté, le rond vert de l'envoi.
+   La même chose que Team Dispo (kommRahmen.css §55), avec les mêmes --wa-* en clair et en sombre. */
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp{position:relative;display:flex;align-items:flex-end;gap:6px;margin:0;width:auto;padding:6px 8px 8px;border:0;border-radius:0;background:var(--wa-leiste);box-shadow:none}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp:focus-within{box-shadow:none}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.mx-team-thema{order:0;align-self:center}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.mx-wa-emo-w{order:1;position:static;z-index:1;display:inline-flex;margin:0 -44px 4px 4px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>input:not([type="file"]){order:2;flex:1 1 auto;min-width:0;height:48px;min-height:48px;padding:0 12px 0 48px;border:0;border-radius:24px;background:var(--wa-feld);box-shadow:var(--wa-schatten);color:var(--wa-tx);font-size:15px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>input:not([type="file"])::placeholder{color:var(--wa-meta)}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp:has(.mx-wa-klammer)>input:not([type="file"]){padding-right:48px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp:has(.mx-wa-klammer):has(.mx-wa-kamera)>input:not([type="file"]){padding-right:88px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.mx-wa-klammer{order:3;position:relative;z-index:1;margin:0 4px 4px -48px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp:has(.mx-wa-kamera)>.mx-wa-klammer{margin:0 0 4px -88px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.mx-wa-kamera{order:4;position:relative;z-index:1;margin:0 4px 4px 0}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp :is(.mx-wa-emo,.mx-wa-klammer,.mx-wa-kamera){display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--wa-meta)}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp :is(.mx-wa-emo,.mx-wa-klammer,.mx-wa-kamera) svg{width:24px;height:24px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp :is(.mx-wa-emo,.mx-wa-klammer,.mx-wa-kamera):hover{color:var(--wa-tx)}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.mx-wa-klammer svg{transform:rotate(-45deg)}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.mx-sendb,.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.mx-sendb:disabled{order:5;flex:0 0 auto;width:48px;height:48px;min-width:48px;margin:0;border:0;border-radius:50%;background:var(--wa-knopf);color:#fff;opacity:1;box-shadow:var(--wa-schatten)}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>.mx-sendb svg{width:22px;height:22px}
+/* la grille d'émojis, au-dessus de la saisie */
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop{position:absolute;left:8px;bottom:calc(100% + 6px);z-index:20;display:grid;grid-template-columns:repeat(8,40px);gap:2px;padding:8px;border-radius:16px;background:var(--wa-feld);box-shadow:0 4px 18px color-mix(in srgb,#0b141a 22%,transparent)}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop>button{width:40px;height:40px;padding:0;border:0;border-radius:10px;background:none;font-size:22px;line-height:1}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop>button:hover{background:color-mix(in srgb,var(--wa-tx) 8%,transparent)}
+@media (max-width:420px){ .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop{grid-template-columns:repeat(6,40px)} }
