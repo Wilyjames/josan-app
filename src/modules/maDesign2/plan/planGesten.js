@@ -157,3 +157,7 @@ export async function kopieren(v, toast) {
     return false;
   }
 }
+
+/** « Jetzt melden » (feuille Problem melden) — audit 11.11 : sans texte, sendProblem ne fait rien ; le bouton est donc
+ *  désactivé et dit pourquoi. Rend le MOTIF (title), vide quand il y a quelque chose à envoyer. */
+export const problemGrund = (ptxt) => (String(ptxt == null ? "" : ptxt).trim() ? "" : tt("Bitte beschreibe kurz, was los ist."));

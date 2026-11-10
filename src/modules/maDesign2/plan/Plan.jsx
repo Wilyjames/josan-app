@@ -25,7 +25,7 @@ import { normTel } from "../../../lib/format.js";
 import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../bestaetigung/logic.js";
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
-import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren } from "./planGesten.js";
+import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { fgDerSchicht } from "../../maHeute/logic.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -797,7 +797,7 @@ function ProblemBlatt({ k }) {
           </div>
           <div className="mx-sh-f">
             <button className="mx-btn line" onClick={() => setProb(null)}>{tt("Abbrechen")}</button>
-            <button className="mx-btn pri" onClick={sendProblem}>{tt("Jetzt melden")}</button>
+            <button className="mx-btn pri" disabled={!!problemGrund(ptxt)} title={problemGrund(ptxt)} onClick={sendProblem}>{tt("Jetzt melden")}</button>
           </div>
         </>
       )}
