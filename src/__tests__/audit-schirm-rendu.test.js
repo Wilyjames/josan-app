@@ -755,6 +755,9 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // rend `null` sans Schicht dont le statut courant est « abgelehnt » — le sac de ce banc n'en a pas. Il PEINT nourri :
       // modules/bestaetigung/__tests__/hotfix-1011-ablehnung-korrigieren.
       "bestaetigung/AblehnungKorrigieren",
+      // 10.11.2026 · KOMM-12 ⑨ (Wilfrid : anniversaires dans « Alle Mitarbeiter ») : `chat/GeburtstagKarte` rend `null` sans
+      // anniversaire du jour (team_alle_geburtstage_heute) — le sac de ce banc n'en a pas. Il PEINT nourri : chat/__tests__/geburtstag-feier.
+      "chat/GeburtstagKarte",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,

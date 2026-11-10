@@ -722,7 +722,8 @@
   "20261109112200",
   "20261109112300",
   "20261109112400",
-  "20261109112500"
+  "20261109112500",
+  "20261110110000"
  ],
  "schema": {
   "constraint": {
@@ -3396,6 +3397,7 @@
    "team_abwesenheit_erfassen(p_id text, p_ma text, p_typ text, p_von date, p_bis date, p_notiz text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_abwesenheit_erfassen(p_id text, p_profil uuid, p_typ text, p_von date, p_bis date, p_notiz text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_erledigt_setzen(p_id text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_alle_geburtstage_heute()": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_gelesen_setzen(p_ids text[])": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_lesen(p_seit timestamp with time zone)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_alle_mitglied(p_profil uuid)": "f definer=true config=search_path=\"\" exec=service_role public=false",
@@ -3439,6 +3441,7 @@
    "team_faelligkeit(p_frist timestamp with time zone, p_jetzt timestamp with time zone)": "f definer=false config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_frist_text(p_frist timestamp with time zone)": "f definer=false config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_fuer_dich_lesen()": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_geburtstag_ist(p_geburtstag text, p_tag date)": "f definer=false config=search_path=\"\" exec=service_role public=false",
    "team_gruppe_anlegen(p_name text, p_typ text, p_mitglieder uuid[])": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_bestaetigen(p_nachricht text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_bild_setzen(p_gruppe uuid, p_bild text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
@@ -5775,6 +5778,7 @@
    "team_abwesenheit_erfassen(p_id text, p_ma text, p_typ text, p_von date, p_bis date, p_notiz text)": "d221d4209b4c13942b8d053d3320103e",
    "team_abwesenheit_erfassen(p_id text, p_profil uuid, p_typ text, p_von date, p_bis date, p_notiz text)": "02c89d74a881842447e592f033f0e4aa",
    "team_alle_erledigt_setzen(p_id text)": "3445701ed9a0bb8dc70daea30f52cf7f",
+   "team_alle_geburtstage_heute()": "86e1a9306303a537949440f51403100a",
    "team_alle_gelesen_setzen(p_ids text[])": "fe8dcfcfaf513ad1bc6b300bf37254d4",
    "team_alle_lesen(p_seit timestamp with time zone)": "b062ce4108717381aa0f878d16fbdafb",
    "team_alle_mitglied(p_profil uuid)": "004c2a83669755e798407909a96f7e96",
@@ -5818,6 +5822,7 @@
    "team_faelligkeit(p_frist timestamp with time zone, p_jetzt timestamp with time zone)": "048fc2fac303381551ffe50d40e0c4e6",
    "team_frist_text(p_frist timestamp with time zone)": "debe179c3ec384e64c0a81078e7aac5c",
    "team_fuer_dich_lesen()": "7ea43ad88159dd2a8d48e1f7400abb4d",
+   "team_geburtstag_ist(p_geburtstag text, p_tag date)": "1765c0ee4342d32e2c7fbf1930612442",
    "team_gruppe_anlegen(p_name text, p_typ text, p_mitglieder uuid[])": "9c71a8a7088e8010cb4a609807e48da7",
    "team_gruppe_bestaetigen(p_nachricht text)": "a96376ad82d1e9aa39f4e1e1dd7b6bf4",
    "team_gruppe_bild_setzen(p_gruppe uuid, p_bild text)": "960042db12b30c6a5eb548520f9713f4",
@@ -12684,5 +12689,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-10T05:48:27.859Z"
+ "gelesen_am": "2026-11-10T11:40:26.574Z"
 }
