@@ -14,3 +14,14 @@ export function rueckgabeDoppelt(x, liste) {
   if (x.rueckgabeId != null) return akz.some((y) => y.id === "pruefung:" + x.rueckgabeId);
   return akz.some((y) => y.artikelId === x.artikelId && y.baustelle === x.baustelle);
 }
+
+// PARCOURS 004-03 — une Übergabe REFUSÉE n'est ni « mitgenommen » ni « zurückgebracht » : la personne n'a rien pris ni rapporté.
+// La sortie refusée dit « Übergabe abgelehnt » ; sa contre-écriture (quelle « annahme_abgelehnt ») ne fait pas de seconde ligne ;
+// la part refusée d'une Teilannahme (quelle « teilannahme ») dit « nicht angenommen ».
+export const gegenbuchungAblehnung = (x) => !!x && x.typ === "rueckgabe" && x.quelle === "annahme_abgelehnt";
+export function verlaufEtikett(x) {
+  if (!x) return "";
+  if (x.typ === "rueckgabe") return x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : x.quelle === "teilannahme" ? "nicht angenommen" : "zurückgebracht";
+  if (x.typ === "pruefung") return x.status === "akzeptiert" ? "Rückgabe akzeptiert" : x.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung";
+  return x.annahme === "abgelehnt" ? "Übergabe abgelehnt" : "mitgenommen";
+}

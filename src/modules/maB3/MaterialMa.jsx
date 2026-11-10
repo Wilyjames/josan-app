@@ -14,12 +14,12 @@ import { ausstandEintrag } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { berlinZeit } from "../../lib/dates.js";
 import { qrSvg, matDeepLink } from "../../lib/qr.js";
-import { verlaufImFenster, rueckgabeDoppelt } from "./verlaufFenster.js";
+import { verlaufImFenster, rueckgabeDoppelt, verlaufEtikett, gegenbuchungAblehnung } from "./verlaufFenster.js";
 import Blatt from "./Blatt.jsx";
 import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
-import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx";
-import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx";
+import MaterialBlattUebergabe from "./MaterialBlattUebergabe.jsx"; import { teilMax } from "./materialUebergabe.js"; import { useRueckTaste } from "./rueckTaste.js";
+import MaterialMaBereich from "../material/components/MaterialMaBereich.jsx"; import MaterialScan from "../material/components/MaterialScan.jsx";
 import "./ma-b3.css";
 
 // « Do., 05.11. 09:10 » (maquette) : jour abrégé + date + heure de Berlin.
@@ -36,7 +36,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const buero = useBuero();
   const [blatt, setBlatt] = useState(null);   // "bs" | "pr" | { art: "voll" | "teil" | "ab", id } (FIX-TANK : les trois issues d'une Übergabe en un clic)
   const [fotoGesehen, setFotoGesehen] = useState({});   // Übergabe-Id → true : n°310 ⑨ — « Foto zuerst öffnen », bevor die drei Issues freigegeben sind
-  const [alt, setAlt] = useState(null);   // { id } : l'écran existant, ouvert sur un article éventuel
+  const [alt, setAlt] = useState(null); const [scan, setScan] = useState(false); const altZu = useRueckTaste(!!alt, () => setAlt(null));   // { id } : l'écran existant ; scan : le scanner au premier tap (P004-06) ; retour du navigateur = « ‹ Material » (P004-08)
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const geparkt = useMemo(() => ausstandEintrag("state:material"), [mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps -- comme MaterialMaBereich : la file se relit avec le magasin
@@ -65,7 +65,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const pruefung = useMemo(() => ohneUngesendete(rueckgaben, ungesendet).filter((r) => r.status === "pruefung" && mirZugeordnet(r.maId, r.maName)), [rueckgaben, ungesendet, mirZugeordnet]);
   const uebergaben = useMemo(() => bewegungen.filter((b) => uebergabeNochUnterwegs(b, bewegungen) && mirZugeordnet(b.empfaengerId, b.empfaenger)), [bewegungen, mirZugeordnet]);
   // Maquette v22 : une Übergabe pas encore confirmée a sa carte, elle n'est pas (encore) une ligne du Verlauf.
-  const verlauf = useMemo(() => meinVerlauf(bewegungen, rueckgaben, { maId, maName }).filter((x) => !uebergaben.some((u) => u.id === x.id))
+  const verlauf = useMemo(() => meinVerlauf(bewegungen, rueckgaben, { maId, maName }).filter((x) => !uebergaben.some((u) => u.id === x.id) && !gegenbuchungAblehnung(x))
     // une Rückgabe acceptée apparaît déjà comme ligne « Rückgabe akzeptiert » : sa ligne « zurückgebracht » (même article, même chantier) double l'événement
     .filter((x, _i, liste) => !rueckgabeDoppelt(x, liste))
     // Prüfergebnisse (Rückgabe akzeptiert / abgelehnt) zuerst, dann die Bewegungen — jeweils neueste zuerst (material.png)
@@ -79,9 +79,9 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const artikelVon = (id) => inventar.find((x) => x.id === id) || null;
   if (alt) return (
     <div>
-      <button type="button" className="linkbtn" onClick={() => setAlt(null)}>‹ Material</button>
+      <button type="button" className="linkbtn" onClick={altZu}>‹ Material</button>
       <MaterialMaBereich maName={maName} maId={maId} weeks={weeks} toast={toast} nurLesen={nurLesen} updateWeek={updateWeek}
-        openId={alt.id || undefined} onOpenConsumed={() => setAlt({ id: null })} />
+        openId={alt.id || undefined} openEinheit={alt.einheit ?? null} onOpenConsumed={() => setAlt({ id: null })} />
     </div>
   );
   const hero = (
@@ -97,7 +97,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <p className="mx-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}
           </p>
-          {!nurLesen && <button className="mx-btn gold mx-mt-scan" data-a="mtScan" onClick={() => setAlt({ id: null })}>
+          {!nurLesen && <button className="mx-btn gold mx-mt-scan" data-a="mtScan" onClick={() => setScan(true)}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
               <circle cx="12" cy="13" r="3.5" />
@@ -236,7 +236,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                   {!nurLesen && <button className="mx-btn gold" data-a="mtUeb" data-v={b.id + "|all"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "voll", id: b.id })}>
                     {"✓ Alles annehmen"}
                   </button>}
-                  {!nurLesen && <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "teil", id: b.id })}>
+                  {!nurLesen && teilMax(Number(b.menge) || 0, draussen) >= 1 && <button className="mx-btn line" data-a="mtUeb" data-v={b.id + "|teil"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "teil", id: b.id })}>
                     {"◐ Nur teilweise …"}
                   </button>}
                   {!nurLesen && <button className="mx-btn line mx-no" data-a="mtUeb" data-v={b.id + "|ab"} disabled={!!b.fotoId && !fotoGesehen[b.id]} title={(!!b.fotoId && !fotoGesehen[b.id]) ? tt("Öffne zuerst das Foto des Ablageorts.") : ""} onClick={() => setBlatt({ art: "ab", id: b.id })}>
@@ -345,8 +345,8 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
                       {wochenZeit(x.ts) + " · " + (x.baustelle || "—") + (x.pruefer ? " · Prüfer: " + x.pruefer : "") + (x.pruefNotiz ? " · " + x.pruefNotiz : "")}
                     </small>
                   </span>
-                  <span className={"mx-mst " + (x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? "g" : "")}>
-                    {x.typ === "rueckgabe" ? (x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : "zurückgebracht") : x.typ === "pruefung" ? (x.status === "akzeptiert" ? "Rückgabe akzeptiert" : x.status === "abgelehnt" ? "Rückgabe abgelehnt" : "Rückgabe in Prüfung") : "mitgenommen"}
+                  <span className={"mx-mst " + (x.typ === "pruefung" ? (x.status === "akzeptiert" ? "g" : x.status === "abgelehnt" ? "r" : "o") : x.typ === "rueckgabe" ? (x.quelle === "teilannahme" ? "o" : "g") : x.annahme === "abgelehnt" ? "r" : "")}>
+                    {verlaufEtikett(x)}
                   </span>
                 </button>
             ); })}
@@ -405,7 +405,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
       {blatt && (
         <Blatt onClose={() => setBlatt(null)}>
           {blatt === "bs" && <MaterialBlattBs mein={mein} artikelVon={artikelVon} onClose={() => setBlatt(null)}
-            onArt={(id) => { setBlatt(null); setAlt({ id }); }} onScan={() => { setBlatt(null); setAlt({ id: null }); }} />}
+            onArt={(id) => { setBlatt(null); setAlt({ id }); }} onScan={() => { setBlatt(null); setScan(true); }} />}
           {blatt === "pr" && <MaterialBlattPr offen={pruefung.map((r) => ({ id: r.id, artikelId: r.artikelId, menge: r.menge, baustelle: r.baustelle, ts: r.ts || r.createdAt }))}
             entschieden={verlauf.filter((x) => x.typ === "pruefung" && x.status !== "pruefung").slice(0, 5)} artikelVon={artikelVon} berlinZeit={berlinZeit}
             onClose={() => setBlatt(null)} onArt={(id) => { setBlatt(null); setAlt({ id }); }} onJump={() => { setBlatt(null); springe("mt-bei"); }} />}
@@ -413,7 +413,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             <MaterialBlattUebergabe key={blatt.art + "|" + b.id} art={blatt.art} b={b} artikel={artikelVon(b.artikelId)} draussen={uebergabeUnterwegsMenge(b, bewegungen)} strittigAuf={transferQuelle(b, bewegungen)}
               maName={maName} onBestaetigen={mat.uebergabeBestaetigen} toast={toast} onClose={() => setBlatt(null)} />) : null; })()}
         </Blatt>
-      )}
+      )}{scan && !nurLesen && <MaterialScan inventar={inventar} toast={toast} onClose={() => setScan(false)} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
     </div>
   );
 }
