@@ -446,7 +446,7 @@ export function fahrtRegelStand(regeln) {
   if (!(Number(P.preisEurL) > 0)) fehlt.push("preisEurL");
   return { regel: "tankgeld", bereit: !fehlt.length, fehlt,
     text: fehlt.length ? "Regel fehlt"
-      : `Tankgeld ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l` };
+      : `Tankgeld ${String(P.verbrauchL100).replace(".", ",")} l/100 km × ${euro(P.preisEurL)}/l` };
 }
 
 /** Le coût des trajets répétés, avec sa formule et ses hypothèses.
@@ -494,8 +494,8 @@ export function fahrtKosten({ distanzKm = null, fahrten = 0, regeln = null,
   const tolText = !nachKm && wegToleranz > 0
     ? ` × ${String(1 + wegToleranz / 100).replace(".", ",")} (Weg-Toleranz +${String(wegToleranz).replace(".", ",")} %)` : "";
   let formel = nachKm
-    ? `${kmGesamt} km × ${euro(P.kmSatzEuro)}/km`
-    : `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l${tolText}`;
+    ? `${String(kmGesamt).replace(".", ",")} km × ${euro(P.kmSatzEuro)}/km`
+    : `${String(kmGesamt).replace(".", ",")} km × ${String(P.verbrauchL100).replace(".", ",")} l/100 km × ${euro(P.preisEurL)}/l${tolText}`;
   if (betrag == null)
     return { betrag: null, grund: "regel_fehlt", regel: stand.regel, formel: "Regel fehlt",
       annahmen, kmGesamt, fehlt: stand.fehlt };
@@ -623,20 +623,20 @@ export function kandidatPruefen({ entfernung = null, tageInFolge: tif = 0, regel
       tageReichen: tage >= Number(P.mindestTageInFolge) };
   const kmJa = km != null && km >= Number(P.kandidatAbKm);
   const minJa = min != null && min >= Number(P.kandidatAbMinuten);
-  if (kmJa) gruende.push(`${km} km ≥ ${P.kandidatAbKm} km (einfache Fahrt)`);
+  if (kmJa) gruende.push(`${String(km).replace(".", ",")} km ≥ ${String(P.kandidatAbKm).replace(".", ",")} km (einfache Fahrt)`);
   if (minJa) gruende.push(`${min} min ≥ ${P.kandidatAbMinuten} min (einfache Fahrt)`);
   const tageReichen = tage >= Number(P.mindestTageInFolge);
   if (!gruende.length)
     return { kandidat: false, stand: "kein_kandidat", tageReichen,
-      gruende: [`unter ${P.kandidatAbKm} km und unter ${P.kandidatAbMinuten} min`] };
+      gruende: [`unter ${String(P.kandidatAbKm).replace(".", ",")} km und unter ${P.kandidatAbMinuten} min`] };
   // 07.10.2026 — « UND » : les DEUX seuils sont exigés. Une valeur INCONNUE
   // ne se compte ni pour ni contre : on n'exige pas ce qu'on n'a pas mesuré,
   // et on ne le prend pas non plus pour atteint. La phrase dit laquelle manque.
   if (clean(P.kandidatVerknuepfung) === "und" && ((km != null && !kmJa) || (min != null && !minJa)))
     return { kandidat: false, stand: "kein_kandidat", tageReichen,
       gruende: [...gruende, !kmJa && km != null
-        ? `aber nur ${km} km, verlangt sind beide Schwellen (${P.kandidatAbKm} km und ${P.kandidatAbMinuten} min)`
-        : `aber nur ${min} min, verlangt sind beide Schwellen (${P.kandidatAbKm} km und ${P.kandidatAbMinuten} min)`] };
+        ? `aber nur ${String(km).replace(".", ",")} km, verlangt sind beide Schwellen (${String(P.kandidatAbKm).replace(".", ",")} km und ${P.kandidatAbMinuten} min)`
+        : `aber nur ${min} min, verlangt sind beide Schwellen (${String(P.kandidatAbKm).replace(".", ",")} km und ${P.kandidatAbMinuten} min)`] };
   if (!tageReichen)
     return { kandidat: false, stand: "kein_kandidat", tageReichen,
       gruende: [...gruende, `nur ${tage} Tag(e) in Folge, nötig sind ${P.mindestTageInFolge}`] };
@@ -673,7 +673,7 @@ export function dringlichkeit({ abfahrtDatum = "", heute = "", tageInFolge: tif 
   if (tage >= Number(P.mindestTageInFolge)) gruende.push(`${tage} Tage in Folge`);
   const e = entfernung || entfernungLesen({});
   const km = e.km && e.km.bekannt ? e.km.wert : null;
-  if (km != null && km >= Number(P.kandidatAbKm)) gruende.push(`${km} km einfache Fahrt`);
+  if (km != null && km >= Number(P.kandidatAbKm)) gruende.push(`${String(km).replace(".", ",")} km einfache Fahrt`);
   // `null` N'EST PAS `0`. Une capacité non mesurée ne prouve pas un manque de
   // place, et ne doit donc pas monter l'urgence.
   if (freiePlaetze === 0) gruende.push("kein freier Platz in den eigenen Unterkünften");
