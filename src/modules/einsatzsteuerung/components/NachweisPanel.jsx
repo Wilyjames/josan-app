@@ -445,7 +445,7 @@ export default function NachweisPanel({
                               {tt("ohne Status")}</button>
                             {/* Et le statut que personne n'a encore écrit. */}
                             <input className="inp cell" value={eigenerStatus}
-                              placeholder={tt("Eigener Status")} maxLength={40}
+                              placeholder={tt("Eigener Status")} aria-label={tt("Eigener Status")} maxLength={40}
                               data-anker={"nw-material-status" + i + "-eigen"}
                               onChange={(e) => setEigenerStatus(e.target.value)}
                               onKeyDown={(e) => {

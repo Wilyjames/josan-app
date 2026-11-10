@@ -108,7 +108,7 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
       {offen && (
         <div className="dist-korr-b">
           <div className="fns">{tt("Eine von Hand gesetzte Entfernung gilt als „berechnet“ — sie ersetzt keine Messung, sie ersetzt eine Schätzung.")}</div>
-          <input className="inp" data-anker="distanz.suche" placeholder={tt("Adresse suchen …")} value={filter}
+          <input className="inp" data-anker="distanz.suche" placeholder={tt("Adresse suchen …")} aria-label={tt("Adresse suchen …")} value={filter}
             onChange={(e) => setFilter(e.target.value)} />
           {zeilen.length === 0 && <div className="fns">{tt("Keine Strecke gefunden")}</div>}
           {zeilen.slice(0, 40).map((z) => (
@@ -120,7 +120,7 @@ export default function DistanzKorrektur({ matrix, darfKorrigieren = false, akte
                 ? (
                   <>
                     <input className="inp dist-korr-km" data-anker="distanz.km" inputMode="decimal"
-                      value={bearb.km} placeholder="km"
+                      value={bearb.km} placeholder="km" aria-label={tt("km")}
                       onChange={(e) => setBearb({ ...bearb, km: e.target.value })} />
                     {/* Audit des champs 04.09.2026 — le dimensionnement est
                         juste (flex:1;min-width:150) ; ce qui manquait est
