@@ -71,3 +71,18 @@ export const knopfMit = (knoten, wort) => knoepfe(knoten).find((k) => textVon(k.
 export const mitAnker = (knoten, anker) => knoten.filter((k) => k.el.props && k.el.props["data-anker"] === anker);
 export const mitKlasse = (knoten, klasse) =>
   knoten.filter((k) => String((k.el.props && k.el.props.className) || "").split(/\s+/).includes(klasse));
+
+/** Le double de `useDatencenter` : l'écran est APPELABLE sans magasin ni réseau. */
+export function dzDoppel(ueber = {}) {
+  return {
+    laedt: false, papierkorb: false, imPapierkorb: 0, sichtbar: [], alleSichtbar: [], alle: [],
+    sichtbarOhneSuche: [], meine: [], nurMeine: false, nurOffen: false, suche: "",
+    kategorie: null, einst: { sortFeld: "datum", sortRichtung: "desc", kategorien: null }, quellen: null, zaehler: {}, statusOverlay: {},
+    bilanz: { neu: 0, in_bearbeitung: 0, bearbeitet: 0, archiviert: 0, offen: 0, gesamt: 0 },
+    fehlendeQuellen: [], quellenFehler: false, statusFehler: false,
+    setKategorie: () => {}, setNurMeine: () => {}, setNurOffen: () => {}, setPapierkorb: () => {},
+    setSuche: () => {}, sortSetzen: () => {}, kategorienSetzen: () => {}, dokumentSetzen: async () => true,
+    bearbStatusSetzen: async () => true, unterlageAnfordern: async () => true, refresh: () => {},
+    ...ueber,
+  };
+}

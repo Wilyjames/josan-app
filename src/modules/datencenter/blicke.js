@@ -333,3 +333,22 @@ export function ficheAus({ eintraege = [], zeilenId = null, quellen = {}, zeiger
     anforderungen,
   };
 }
+
+// ------------------------------------------------------------
+//  11.11.2026 · audit du domaine — LE VOILE COUVRE AUSSI LES ZEIGER.
+//  R3.3 filtre les ENTRÉES de la lecture par rôle avant les trois regards ;
+//  les Zeiger, eux, arrivaient entiers : la file « Zuordnungen zu bestätigen »
+//  montrait à un profil sans la paie ni la santé le Vorschlag posé sur une
+//  pièce qu'il ne voit pas (son identifiant, la personne visée, l'indice lu
+//  dans le texte), et l'onglet « Zu klären » le comptait.
+//  Un Zeiger est retenu seulement si sa pièce EST dans la lecture et N'EST PAS
+//  dans ce que le profil voit. Une pièce absente de la lecture (source
+//  disparue) reste montrée comme avant ; `null` (« non mesuré ») reste `null`.
+// ------------------------------------------------------------
+export function zeigerUnterSchleier(zeiger, alleEintraege, sichtbareEintraege) {
+  if (!Array.isArray(zeiger)) return zeiger;
+  const sicht = new Set((Array.isArray(sichtbareEintraege) ? sichtbareEintraege : []).map((e) => e && e.wurzel));
+  const verborgen = new Set((Array.isArray(alleEintraege) ? alleEintraege : [])
+    .map((e) => e && e.wurzel).filter((w) => w && !sicht.has(w)));
+  return verborgen.size ? zeiger.filter((z) => !z || !verborgen.has(z.wurzel)) : zeiger;
+}
