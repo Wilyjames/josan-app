@@ -535,7 +535,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                           l historique de la mappe ne lisait pas l heure a
                           laquelle le geste a eu lieu. `berlinZeit` est la porte
                           de la maison pour cela, et elle nomme Europe/Berlin. */}
-                      {tt("Version")} {v.version} · {v.am ? berlinZeit(v.am) : "—"}{v.von ? " · " + v.von : ""}
+                      {tt("Version")} {v.version} · {v.am ? berlinZeit(v.am) : "—"}{v.von ? " · " + (/@/.test(String(v.von)) ? tt("Konto") : v.von) : ""}{/* REV-AUDIT 6 : une adresse e-mail n'est pas un nom (AUD-D15-004) */}
                     </li>
                   ))}
                 </ol>
