@@ -981,8 +981,8 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
     .sort((a, b) => String(b.deletedAt).localeCompare(String(a.deletedAt))),
   [vw.maDokumente, vw.dokumentTypen, maId]);
   // 11.09.2026 — l'état de CHAQUE fonction de cet homme, à la date du jour.
-  // La liste suit son registre : la vider revient à n'avoir aucune fonction,
-  // et le bloc disparaît alors de lui-même.
+  // La liste suit son registre ; la vider revient à n'avoir aucune fonction, et l'homme se LIT alors
+  // Helfer (restes 2 A, 10.11.2026) : le bloc montre UNE ligne « Helfer », jugée comme la porte la juge.
   const medTaktL = medizinStand(); const lage = useMemo(() => { void medTaktL; return funktionsLage(   // B2 : la réponse du serveur refait le calcul
     (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
     vw.dokumentTypen, fn, new Date(), einstellungen, { maId }); },   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur

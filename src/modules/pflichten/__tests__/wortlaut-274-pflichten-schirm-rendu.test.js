@@ -14,7 +14,7 @@
 //  pixel. Que le formulaire s'ouvre vraiment sur le bon type au clic, que la
 //  pastille soit lisible à 375 px, cela se voit à l'écran.
 //
-//  LES MONDES SONT INVENTÉS : « Anna Muster », « Bahnarzt Beispiel ».
+//  LES MONDES SONT INVENTÉS : « Anna Muster », « G25-Untersuchung Beispiel ».
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -30,7 +30,7 @@ import { DECKUNG_SATZ, DECKUNG } from "../../../lib/pflichten/index.js";
 
 const JETZT = new Date("2026-10-01T08:00:00");
 const PERSON = { art: "person", id: "ma-muster", name: "Anna Muster" };
-const TYP = { id: "typ-muster", name: "Bahnarzt Beispiel", kategorie: "medizinisch",
+const TYP = { id: "typ-muster", name: "G25-Untersuchung Beispiel", kategorie: "medizinisch",
   pflicht: true };
 
 afterEach(() => { setActiveLang("de"); });
@@ -114,7 +114,7 @@ describe("② les trois états se voient, et un tableau vide ne se lit pas « ri
     const html = peindre(MESURE);
     expect(html).toContain("kf-item rot");
     expect(html).toContain(DECKUNG_SATZ[DECKUNG.FEHLT]);
-    expect(html).toContain("Bahnarzt Beispiel");
+    expect(html).toContain("G25-Untersuchung Beispiel");
   });
 
   it("TÉMOIN POSITIF : une obligation couverte porte sa pastille VERTE", () => {

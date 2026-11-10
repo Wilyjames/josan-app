@@ -14,7 +14,7 @@ import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
-import { funktionsCode, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
+import { funktionsCode, funktionsKuerzel, funktionsLabel, mitStandardFunktion } from "../../lib/funktionen.js";
 // S24 (CONFIRMATION KONF2, 05.09.2026) — la PHRASE du motif vit à côté de la
 // RÈGLE qui la produit (`maPlanbar`), et non recopiée dans chacun de ses
 // lecteurs. `tt` et `berlinDatum` sont des feuilles sans I/O : le module reste
@@ -189,9 +189,9 @@ export function dokumentPruefung(d) {
 //  LE PARAMÈTRE ABSENT N'EST PAS UNE LISTE VIDE. `istVoraussetzung(typ)` sans
 //  second argument répond à une AUTRE question — « ce type peut-il bloquer
 //  quelqu'un ? » — que lisent la pastille « Pflicht » de l'écran et le dossier
-//  du Mitarbeiter. `istVoraussetzung(typ, [])` répond « pour un homme qui
-//  n'exerce aucune fonction » : seul un Pflicht le concerne. Confondre les
-//  deux rendrait l'écran muet ou la porte aveugle.
+//  du Mitarbeiter. `istVoraussetzung(typ, [])` répond « pour un homme SANS fonction inscrite » — et la maison le lit HELFER (Meldung 10,
+//  `mitStandardFunktion` ; décision du coordinateur du 10.11.2026, « restes 2 A » : une seule vérité, celle de la porte de la Schicht).
+//  Bahnarzt / Psycho ne lui sont donc pas dus ; tout autre Pflicht le ferme. Confondre absent et vide rendrait l'écran muet ou la porte aveugle.
 // ============================================================
 /** La clef de comparaison d'une fonction. Le catalogue normalise « 100 SI »,
  *  « SIPO » et « 100 » sur le même code ; une écriture que le catalogue ne
@@ -208,7 +208,7 @@ export function funktionsSchluessel(funktionen) {
   const liste = Array.isArray(funktionen) ? funktionen
     : (funktionen == null ? [] : [funktionen]);
   return [...new Set(liste.map(fnSchluessel).filter(Boolean))];
-} const pflichtRest = (typ, funktionen) => pflichtRestFunktionen(typ, funktionen == null ? null : funktionsSchluessel(funktionen));   // Hotfix Sperre 10.11.2026 : les fonctions qu'un Pflicht exempté (Bahnarzt, Psycho) ferme encore ; null = l'exemption ne se pose pas (le Pflicht ferme tout)
+} const mannFn = (funktionen) => (Array.isArray(funktionen) && !funktionsSchluessel(funktionen).length ? mitStandardFunktion([]) : funktionen); /* restes 2 A (10.11.2026) : liste VIDE d'un homme = Helfer, par le helper de la porte ; absent (null / undefined) reste « pour quelqu'un » */ const pflichtRest = (typ, funktionen) => pflichtRestFunktionen(typ, funktionen == null ? null : funktionsSchluessel(funktionen));   // Hotfix Sperre 10.11.2026 : les fonctions qu'un Pflicht exempté (Bahnarzt, Psycho) ferme encore ; null = l'exemption ne se pose pas (le Pflicht ferme tout)
 
 /** Les fonctions pour lesquelles un type est exigé — clefs normalisées.
  *  Vide = le type ne vise aucune fonction en particulier. */
@@ -219,7 +219,7 @@ export function voraussetzungsFunktionen(typ) {
 /** Ce type est-il une Voraussetzung ? Sans `funktionen` : « pour quelqu'un »
  *  (la pastille de l'écran). Avec : « pour CET homme sur CES fonctions ». */
 export function istVoraussetzung(typ, funktionen) {
-  if (!typ) return false;
+  if (!typ) return false; funktionen = mannFn(funktionen);
   // Pflicht = exigé de tout le monde, quelle que soit la fonction (n°75) — sauf Bahnarzt / Psycho pour Helfer, BAE, SAS (10.11.2026) :
   if (typ.pflicht) { const rest = pflichtRest(typ, funktionen); return rest === null || rest.length > 0; }   // faux seulement si TOUTES ses fonctions sont exemptées
   const fuer = voraussetzungsFunktionen(typ);
@@ -231,7 +231,7 @@ export function istVoraussetzung(typ, funktionen) {
 
 /** Les fonctions que CE type ferme pour un homme qui exerce `funktionen`.
  *  `[]` pour un Pflicht : il les ferme toutes, il n'en nomme aucune — sauf Bahnarzt / Psycho (10.11.2026), qui nomment les fonctions NON exemptées de l'homme. */
-export function betroffeneFunktionen(typ, funktionen) { if (typ && typ.pflicht) return pflichtRest(typ, funktionen) || [];
+export function betroffeneFunktionen(typ, funktionen) { funktionen = mannFn(funktionen); if (typ && typ.pflicht) return pflichtRest(typ, funktionen) || [];
   if (!typ) return [];
   const fuer = voraussetzungsFunktionen(typ);
   if (!fuer.length) return [];
@@ -268,7 +268,7 @@ export function dokumentRegel(einstellungen) {
   return DOKUMENT_REGELN.includes(r) ? r : DOKUMENT_REGEL_STANDARD;
 }
 
-export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
+export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) { funktionen = mannFn(funktionen); if (medizinVerdeckt() && !(opt && opt.lokal)) return maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, einstellungen, opt, { maPlanbar, istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, voraussetzungsFunktionen, dokumentRegel });   // DROITS-FUITES B2 (06.11.2026) : les pièces médicales ne sont plus dans le dossier reçu — le serveur juge ces types-là (medizinUrteil.js)
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   // AUDIT 24.07 (scénario Verwaltung) : on jugeait DOCUMENT PAR DOCUMENT, si
   // bien qu'un renouvellement ne débloquait pas — l'ancien exemplaire périmé
@@ -346,9 +346,9 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
 //  la fonction qu'elle portait, jugée À SA DATE. Les motifs sont dédoublonnés
 //  (un Schein manquant sur vingt journées reste UN motif).
 //
-//  LISTE VIDE = AUCUNE FONCTION EXERCÉE. On ne juge alors que les Pflicht :
-//  un homme qui n'a pas mis le pied sur la voie ce mois-là n'a aucun Schein de
-//  fonction à produire, mais son Bahnarzt reste dû.
+//  LISTE VIDE = AUCUNE JOURNÉE. L'homme se lit alors HELFER (restes 2 A,
+//  10.11.2026 — `maPlanbar` le fait pour toute liste vide) : Bahnarzt et Psycho
+//  ne ferment pas sa paie ; tout autre Pflicht (Aufenthaltstitel …) la ferme.
 // ============================================================
 export function maPlanbarFuerEinsaetze(maDokumente, dokumentTypen, einsaetze,
   einstellungen = null, jetzt = new Date(), opt = null) {   // B2 : opt.maId, pour le oui / non du serveur
@@ -510,7 +510,7 @@ export const sperrChipText = (eintrag) => {
  *  gruende }]`, dans l'ordre de son registre. Une fonction que le catalogue
  *  ne connaît pas garde son écriture nue plutôt que de disparaître. */
 export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new Date(), einstellungen = null, opt = null) {
-  return funktionsSchluessel(funktionen).map((code) => {
+  return funktionsSchluessel(mannFn(funktionen)).map((code) => {   // restes 2 A : sans fonction = une ligne Helfer
     const p = maPlanbar(maDokumente, dokumentTypen, [code], now, einstellungen, opt);
     return { funktion: code, label: funktionsLabel(code),
       planbar: p.planbar, gruende: p.gruende };

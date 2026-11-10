@@ -71,6 +71,9 @@
       "koerper:ma_gesperrte_funktionen(p_ma uuid)",
       "koerper:ma_voraussetzung_offen(p_ma uuid)",
       "koerper:planbar_medizinisch(p_fragen jsonb)"
+    ],
+    "20261110112000": [
+      "koerper:ma_voraussetzung_offen(p_ma uuid)"
     ]
   }
 }
