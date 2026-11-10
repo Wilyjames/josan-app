@@ -45,7 +45,7 @@
 //     (BUGS-947 S145-1, S148-6). Le refus est donc attrapé ICI, une fois,
 //     pour tous les appelants.
 // ============================================================
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 import { getFile } from "../lib/files.js";
 
@@ -88,16 +88,16 @@ export async function dateiOeffnenGeste(fileId, name, { lesen = getFile, toast, 
 export function useDateiAnsicht({ toast, onFehlt } = {}) {
   const [datei, setDatei] = useState(null);
   const [laedt, setLaedt] = useState("");
-  const schliessen = useCallback(() => setDatei(null), []);
+  const gang = useRef(0); const schliessen = useCallback(() => { gang.current += 1; setDatei(null); }, []);   // mod-components 9 : le DERNIER geste gagne — une lecture lente n'écrase plus le fichier ouvert après elle, et ne rouvre pas une fenêtre fermée
   const oeffnen = useCallback(async (fileId, name) => {
     const id = fileId ? String(fileId) : "";
     if (!id) return null;
-    setLaedt(id);
+    const meiner = (gang.current += 1); setLaedt(id);
     try {
       const stueck = await dateiOeffnenGeste(id, name, { toast, onFehlt });
-      if (stueck) setDatei(stueck);
+      if (stueck && gang.current === meiner) setDatei(stueck);
       return stueck;
-    } finally { setLaedt(""); }
+    } finally { if (gang.current === meiner) setLaedt(""); }
   }, [toast, onFehlt]);
   return { datei, oeffnen, schliessen, laedt };
 }

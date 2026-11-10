@@ -21,7 +21,7 @@ export function LeseFehlerHinweis({ quelle = null, fehler = false, onErneut = nu
   if (!f && !fehler) return null;
   const erneut = async () => {
     setLaeuft(true);
-    try { if (onErneut) await onErneut(); else await quelleNeuLaden(quelle); } finally { setLaeuft(false); }
+    try { if (onErneut) await onErneut(); else await quelleNeuLaden(quelle); } catch { /* mod-components 9 : la relecture a encore échoué — l'avis reste, le bouton se rouvre, aucune promesse rejetée ne traîne */ } finally { setLaeuft(false); }
   };
   return (
     <div className={className + " lese-fehler"} role="alert">

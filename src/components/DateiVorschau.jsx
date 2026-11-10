@@ -31,7 +31,7 @@ export default function DateiVorschau({ file, name, onClose }) {
   //  se calcule au rendu, et l'effet ne garde que ce qui lui revient
   //  vraiment, la RESTITUTION de l'URL. Le message d'attente reste pour le
   //  seul cas qui l'appelle encore : une data-URL illisible, qui rend "".
-  const [miniBild, setMiniBild] = useState(false);
+  const [miniFuer, setMiniFuer] = useState(null); const miniBild = !!file && !!file.data && miniFuer === file.data; const setMiniBild = (ja) => setMiniFuer(ja ? file.data : null);   // mod-components 9 : le verdict « image 1 × 1 » vaut pour CE fichier — un autre fichier ouvert dans la même fenêtre repart de zéro
   const typ = dateiTyp(file);
   const titel = (file && file.name) || name || tt("Dokument");
   const istBild = typ.startsWith("image/");
