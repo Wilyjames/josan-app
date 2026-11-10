@@ -14,7 +14,7 @@
 import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
-import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
+import { isoDay, BERLIN_TZ } from "../../lib/dates.js"; import { deutscheFeiertage } from "../../lib/lohn.js";   // 11.11.2026 : P005-01 (fériés fédéraux par défaut)
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 import { ALLE_PROFILE, DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
 import { einreichenAbteilungLabel, einreichenEmpfaengerRollen } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
@@ -938,8 +938,8 @@ export function checkinTagFehler(schichtTag, heute = new Date()) {
 //    ENTSCHEID_RECHT — les profils PAR DÉFAUT du droit nommé (la Matrix
 //    peut les changer : le serveur reste juge, c15-e21).
 //  · antragSpanne : jours civils et jours ouvrés (lun–ven) de von→bis.
-//    Les Feiertage ne sont pas retirés ici : le compte du Urlaubskonto
-//    reste celui de abwesenheit (R3.2 ⑥).
+//    11.11.2026 (P005-01) : les Feiertage SONT retirés, comme le fait le
+//    compte du Urlaubskonto (abwesenheit, R3.2 ⑥) — un seul chiffre partout.
 // ============================================================
 const ANTRAG_EINREICHEN_ART = { sonstige: "sonstiges", tausch: "schicht_tausch" };
 export function antragZiel(typ) {
@@ -954,13 +954,13 @@ export function antragWochentag(iso) {
   return d ? (d.getUTCDay() + 6) % 7 : -1;
 }
 /** { tage, arbeitstage } de von à bis (bis vide = un jour), ou null si rien ne se compte. */
-export function antragSpanne(von, bis) {
+export function antragSpanne(von, bis, feiertage = null) {   // 11.11.2026 · P005-01 : un férié lun–ven n'est pas un Arbeitstag — `feiertage` = liste ISO de la maison (feiertageZeitraum) ; à défaut, les fériés fédéraux
   const a = isoTag(von), b = isoTag(bis || von);
   if (!a || !b || b < a) return null;
-  let tage = 0, arbeitstage = 0;
+  let tage = 0, arbeitstage = 0; const frei = antragFeiertage(feiertage, a, b);
   for (let d = new Date(a); d <= b && tage < 1000; d.setUTCDate(d.getUTCDate() + 1)) {
     tage++;
-    if (d.getUTCDay() % 6 !== 0) arbeitstage++;
+    if (d.getUTCDay() % 6 !== 0 && !frei.has(d.toISOString().slice(0, 10))) arbeitstage++;
   }
   return { tage, arbeitstage };
 }
@@ -985,6 +985,17 @@ export function checkinRef(week, e, maId) {
 //  11.11.2026 · CORRECTIFS ANTRAEGE — trois aides pures, posées EN FIN de
 //  fichier (des bancs citent les lignes du dessus par leur numéro).
 // ============================================================
+/** P005-01 — les fériés que `antragSpanne` retire : la liste passée (ISO,
+ *  celle de la maison) ; sinon les fériés fédéraux des années de von→bis.
+ *  Le formulaire et « Gesendet » disent ainsi le chiffre que le compte débite. */
+function antragFeiertage(feiertage, a, b) {
+  if (Array.isArray(feiertage)) return new Set(feiertage.map((x) => String(x == null ? "" : x).slice(0, 10)));
+  const out = new Set();
+  for (let j = a.getUTCFullYear(); j <= b.getUTCFullYear() && j - a.getUTCFullYear() < 5; j++)
+    for (const f of deutscheFeiertage(j)) out.add(f);
+  return out;
+}
+
 /** F15 — le NOM sous lequel `maId` est planifié dans cette Schicht (bloc,
  *  jour) : la cellule qui porte son identifiant, gemeldet (`maId`) ou
  *  abgerechnet (`abMaId`). "" si le plan ne le connaît pas par identifiant.
