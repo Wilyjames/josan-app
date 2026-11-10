@@ -44,7 +44,7 @@ import { frage } from "../../../lib/frage.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // 09.11 2c : champ d'heure maison chez la Sakra
 // 30.09.2026 : le jour d'un Kasten se lit « 30.09.2026 » (berlinDatum, comme au
 // Lohn) ; `tag` reste la clé ISO de toutes les portes du zeitbefund.
-import { berlinDatum } from "../../../lib/dates.js";
+import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { siehtLohnJePerson } from "../../../lib/roles.js";
@@ -1527,7 +1527,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
           <span className="ze-abr-text">{abr.text}</span>{abr.mindestGrund ? <span className="ze-abr-q" data-anker="ze-abr-mindest-grund">{tt("8-h-Minimum")}: {abr.mindestGrund}</span> : null}
           <span className="ze-abr-q">
             {abr.akteur ? abr.akteur : tt("unbekannt")}
-            {abr.ts ? ` · ${abr.ts.slice(0, 16).replace("T", " ")}` : ""}
+            {abr.ts ? ` · ${berlinZeit(abr.ts)}` : ""}{/* audit 10.11 (ln m6) : TT.MM.JJJJ, heure de Berlin (avant : ISO, heure UTC) */}
             {abr.version == null ? "" : ` · v${abr.version}`}
           </span>
           {abr.beleg ? (

@@ -464,7 +464,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {/* n°279 : l'euro s'affiche AUSSI quand la recette a été saisie à la
                 main — et l'écart reste nommé. Deux écrans montraient 250,00 €,
                 celui-ci montrait un numéro et rien d'autre. */}
-            <span className="grow fns">{e.betrag != null ? `${eur(e.betrag)} · ` : ""}
+            <span className="grow fns">{e.betrag != null ? `${eur(e.betrag)}${e.reg ? " " + tt("eingegangen") : ""}${e.reg && +e.reg.offen > 0 ? ` · ${tt("offen")} ${eur(e.reg.offen)}` : ""} · ` : ""}{/* audit 10.11 (ln m6) : l'encaissé se nomme, et le reste dû se dit */}
               {e.imRegister ? tt("im Register")
                 : e.manuellErfasst ? `${tt("manuell erfasst")} · ${tt("nicht im Register")}`
                   : tt("nicht im Register")}
