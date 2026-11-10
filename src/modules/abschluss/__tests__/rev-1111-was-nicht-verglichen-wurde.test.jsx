@@ -78,10 +78,10 @@ describe("R4 · un geste à la fois", () => {
 });
 
 describe("R5 · un jour civil appartient à son mois, quel que soit le fuseau", () => {
-  const tz = process.env.TZ;
-  afterEach(() => { if (tz === undefined) delete process.env.TZ; else process.env.TZ = tz; });
+  const tz = globalThis.process.env.TZ;
+  afterEach(() => { if (tz === undefined) delete globalThis.process.env.TZ; else globalThis.process.env.TZ = tz; });
   it("New York : l'Einsatz du 2026-09-01 compte en septembre", () => {
-    process.env.TZ = "America/New_York";
+    globalThis.process.env.TZ = "America/New_York";
     const p = abschlussPruefung({ monat: "2026-09",
       einsaetze: [{ id: "e1", date: "2026-09-01", wirk: { zaehlt: true }, block: "b", tag: "t" }] });
     expect(p.einsaetze).toBe(1);
