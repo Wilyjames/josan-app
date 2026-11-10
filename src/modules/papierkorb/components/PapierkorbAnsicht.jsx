@@ -68,14 +68,14 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
   //  Administrator den Weg zu einem Refus, er ERSETZT ihn nicht.
   // ============================================================
   async function endgueltigLoeschen(z) {
-    if (!sperren(z.id)) return; const ja = await fragen({
+    if (!sperren(z.id)) return; const ja = await Promise.resolve().then(() => fragen({   // REVUE R1 : une boîte qui échoue ne laisse pas la ligne verrouillée pour toujours
       titel: tt("Endgültig löschen?"),
       gefahr: true,
       text: z.was,
       details: tt("Dieser Eintrag verlässt den Papierkorb sofort und für immer. Er kommt nicht in die Sicherung der täglichen Purge — die gilt nur für Einträge, die 30 Tage alt geworden sind. Es gibt keinen Weg zurück."),
       wort: "LÖSCHEN",
       okLabel: tt("Endgültig löschen"),
-    }); if (!ja) frei(z.id);   // AUDIT 11.11 ② : die Zeile ist gesperrt, solange ihre Frage offen ist (zwei Drücke = zwei Fragen)
+    })).catch(() => false); if (!ja) frei(z.id);   // AUDIT 11.11 ② : die Zeile ist gesperrt, solange ihre Frage offen ist (zwei Drücke = zwei Fragen)
     if (!ja) return;
     // (die Sperre steht seit dem Druck, s. oben)
     try {
