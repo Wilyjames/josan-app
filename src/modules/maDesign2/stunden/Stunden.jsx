@@ -84,7 +84,7 @@ export function zeile(e, heute) {
   const src = e.geplant ? "geplant" : sp.abrechnung ? "korr" : sp.istZeit ? (sp.pruef ? "pruef" : "ist") : "plan";
   const d = e.date;
   return {
-    id: e.id, e, src, geplant: !!e.geplant, today: !!e.geplant && isoDay(d) === heute,
+    id: e.id, e, src, geplant: !!e.geplant, today: !!e.geplant && (isoDay(d) === heute || (!!(e.von && e.bis && e.bis <= e.von) && isoDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) === heute)),   // P008-5 : Nachtschicht encore en cours après minuit
     d: WT[d.getDay()], n: p2(d.getDate()), m: p2(d.getMonth() + 1), j: d.getFullYear(),
     site: e.baustelle || "—", fn: funktionKurz(e.funktion, e.zweitfunktion) || "",
     plan: spanne(e.von, e.bis), planNet: e.net || 0,
