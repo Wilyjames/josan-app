@@ -1571,7 +1571,8 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   #komm-maquette#komm-maquette#komm-maquette.teamapp #app #left .chips+*{margin-top:2px}
 }
 /* KOMM-12 hotfix 10.11 · dans un groupe, le nom (et la pastille) de l'expéditeur mène à son profil : un bouton qui garde l'air d'un nom */
-#komm-maquette.teamapp #msgs .m .bub .km-sender-link{display:block;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+#komm-maquette.teamapp #msgs .m .bub .km-sender-link{display:flex;position:relative;min-height:0;height:auto;background:none;border:0;padding:0;text-align:start;cursor:pointer}
+#komm-maquette.teamapp #msgs .m .bub .km-sender-link::after{content:"";position:absolute;inset:-10px -4px}
 #komm-maquette.teamapp #msgs .m .bub .km-sender-link:hover,#komm-maquette.teamapp #msgs .m .bub .km-sender-link:focus-visible{text-decoration:underline;text-underline-offset:2px}
 #komm-maquette.teamapp #msgs .m .km-sender-av{border:0;padding:0;cursor:pointer;font:inherit}
 
@@ -1592,4 +1593,15 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb:not(.sm) .lb{font-size:11px;line-height:14px}
   html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb:not(.sm) .c{top:0;left:calc(50% + 4px);min-width:18px;height:18px;font-size:10.5px;line-height:14px;padding:0 4px}
   html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb.sm{flex:0 0 auto}
+}
+
+/* §51 · HOTFIX Wilfrid, 10.11 (capture au téléphone : « le Vollbild dans le tel n'est pas ok ») — au téléphone, en plein écran,
+   la barre d'onglets et la liste des chats restaient deux CARTES arrondies posées sur le fond (marges, coins de 20, bord) :
+   la barre débordait à droite (« Ant… » rogné contre son coin) et, quand la liste est courte, le fond beige paraissait dessous.
+   Ici, comme une messagerie : bord à bord, sans coins ni marges ; la barre garde l'encoche (safe-area) et un filet dessous ;
+   sous la liste, la même surface jusqu'en bas. */
+@media (max-width:760px){
+  html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail{margin:0;padding-top:env(safe-area-inset-top,0px);border:0;border-bottom:1px solid var(--km-linie);border-radius:0;box-shadow:none}
+  html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #app>#left{border-radius:0;box-shadow:none}
+  html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #app[data-view="list"]{background-color:var(--km-flach)}
 }
