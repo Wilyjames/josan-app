@@ -3219,14 +3219,13 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     if (alt && mieteTag(alt.rueckgabeIst)) neu.endkosten = mietKosten(neu, heute).gesamt;
     // C1 : chaque mois dont le coût change doit être ouvert (rendue ou non).
     await mieteMonateOffen(alt, neu, heute, alt ? "Mietkosten ändern" : "Mietmaterial erfassen");
-    const kosten = mietKosten(neu, heute);
     await mieteSchreiben(S, alt ? liste.map((x) => (x && x.id === alt.id ? neu : x)) : [...liste, neu],
       { aktion: alt ? "miete_geaendert" : "miete_angelegt", zielId: neu.id, wer: mieteWer(wer), ts,
         vorher: alt ? { ...alt, verlauf: undefined } : null, nachher: { ...neu, verlauf: undefined }, clientRequestId: ruf });
     await logEreignis({ domaene: "material", aktion: alt ? "material_miete_geaendert" : "material_miete_angelegt", akteur: mieteWer(wer) || "Material", rolle: rolle || null,
         ref: neu.id, vorher: alt ? mieteKurz(alt) : null, nachher: mieteKurz(neu),
         details: { bezeichnung: neu.bezeichnung, vermieter: neu.vermieter && neu.vermieter.name, baustelle: neu.baustelle,
-          beginn: neu.beginn, rueckgabeGeplant: neu.rueckgabeGeplant, preisArt: neu.preisArt, preis: neu.preis, kostenBisHeute: kosten.gesamt } });
+          beginn: neu.beginn, rueckgabeGeplant: neu.rueckgabeGeplant, preisArt: neu.preisArt } });   // relecture C6 : aucun montant dans le journal de la maison (lu par des profils sans euro)
     mieteNeuLesen();
     return neu;
   },
@@ -3252,7 +3251,7 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     await logEreignis({ domaene: "material", aktion: "material_miete_rueckgabe_bestaetigt", akteur: neu.rueckgabeVon || "Material", rolle: rolle || null, ref: id,
         vorher: MIETE_STATUS_WORT[alt.status] || alt.status, nachher: `${MIETE_STATUS_WORT.zurueckgegeben} · ${tag}`,
         details: { bezeichnung: alt.bezeichnung, vermieter: alt.vermieter && alt.vermieter.name, baustelle: alt.baustelle,
-          rueckgabe: tag, tage: kosten.tage, endkosten: kosten.gesamt } });
+          rueckgabe: tag, tage: kosten.tage } });   // relecture C6 : le coût final reste sur la location, pas dans le journal
     mieteNeuLesen();
     return neu;
   },
