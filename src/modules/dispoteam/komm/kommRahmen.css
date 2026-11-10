@@ -1283,7 +1283,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#rail,#left,#left>.lh,#chead,#right){background-color:var(--km-flach);background-image:none;box-shadow:none}
 /* — bureau : deux panneaux bord à bord, séparés par un trait — */
 @media (min-width:901px) and (min-height:521px){
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;gap:0;padding:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:var(--km-liste,clamp(340px,43%,630px)) minmax(0,1fr) auto;gap:0;padding:0}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #rail{margin:0;border:0;border-bottom:1px solid var(--km-linie);border-radius:0}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #left{border:0;border-right:1px solid var(--km-linie);border-radius:0}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #chat{border:0;border-radius:0;box-shadow:none}
@@ -1473,7 +1473,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb{position:relative}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm:is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;display:block;width:auto;height:auto;bottom:auto;top:calc(100% + 8px);right:0;z-index:60;padding:6px 10px;border-radius:8px;background:#111b21;color:#fff;font-size:12.5px;line-height:16px;font-weight:500;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(11,20,26,.22)}
 @media (min-width:1024px) and (min-height:521px){
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:64px clamp(340px,43%,630px) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app{grid-template-columns:64px var(--km-liste,clamp(340px,43%,630px)) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #rail{position:relative;z-index:5;grid-column:1;grid-row:1;flex-direction:column;align-items:center;width:64px;height:auto;min-height:0;gap:6px;padding:12px 0;border:0;border-right:1px solid var(--km-linie);overflow:visible}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #left{grid-column:2;grid-row:1}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #chat{grid-column:3;grid-row:1}
@@ -1490,7 +1490,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
   #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):is(:hover,:focus-visible)::after{content:attr(aria-label);position:absolute;display:block;width:auto;height:auto;bottom:auto;top:50%;right:auto;left:calc(100% + 14px);transform:translateY(-50%);z-index:60;padding:6px 10px;border-radius:8px;background:#111b21;color:#fff;font-size:12.5px;line-height:16px;font-weight:500;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(11,20,26,.22)}
   /* « cette barre verticale doit pouvoir se masquer » (Wilfrid) : le bouton ⌃ « Bereiche ausblenden » de la ligne « Chats » et de
      l'en-tête du fil masque AUSSI la colonne — la liste reprend sa place au bord ; le même bouton (avec le total des compteurs) la rend. */
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;padding-top:0}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{grid-template-columns:var(--km-liste,clamp(340px,43%,630px)) minmax(0,1fr) auto;padding-top:0}
   #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:none}
   #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #left{grid-column:1}
   #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #chat{grid-column:2}
@@ -1527,7 +1527,7 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
    souris), la colonne visible de §42 reste : on ne peut pas survoler avec le doigt. */
 @media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine){
   #komm-maquette#komm-maquette#komm-maquette.teamapp .app,
-  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{position:relative;grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{position:relative;grid-template-columns:var(--km-liste,clamp(340px,43%,630px)) minmax(0,1fr) auto}
   #komm-maquette#komm-maquette#komm-maquette.teamapp .app #left{grid-column:1}
   #komm-maquette#komm-maquette#komm-maquette.teamapp .app #chat{grid-column:2}
   @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app #right{grid-column:3}}
@@ -1549,3 +1549,17 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
   #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:has(.rb .c[data-r="1"])::after{background:var(--st-gefahr,#c0392b)}
   #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible))::after{opacity:0}
 }
+
+/* §45 · KOMM-12 ⑬ — EN PLEIN ÉCRAN, LES MESURES DE WHATSAPP WEB (Wilfrid, 10.11 : « dans le Vollbild, arrange-toi que les
+   dimensions soient comme celles de WhatsApp » — ce qui cloche : la largeur de la liste et les en-têtes). La liste suit les
+   paliers de WhatsApp Web : 30 % de la fenêtre au-delà de 1300 px, 35 % de 1025 à 1300, 40 % en dessous — jamais moins de
+   340 px. En-têtes : liste et chat à 64 px, avatar du chat à 40, bandeau épinglé à 48. */
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp{--km-liste:max(340px,40%)}
+@media (min-width:1025px){html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp{--km-liste:max(340px,35%)}}
+@media (min-width:1301px){html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp{--km-liste:max(340px,30%)}}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #left>.lh{min-height:64px;height:64px}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #chead{min-height:64px;height:64px;padding:0 16px}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .av{width:40px;height:40px;flex:0 0 40px}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #pinned{min-height:48px;padding-block:0;align-items:center}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll>.chead{min-height:64px;height:64px}
+html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .rh{height:64px}

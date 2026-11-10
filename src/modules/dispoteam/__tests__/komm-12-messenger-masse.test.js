@@ -23,7 +23,7 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
   it("① Dispo : voile à 2 %, panneaux bord à bord, lignes, en-tête, bulles, saisie", () => {
     expect(DS).toContain("--km-flach:color-mix(in srgb,var(--akzent) 2%,var(--flaeche))");
     expect(DS).toContain(P + " :is(#rail,#left,#left>.lh,#chead,#right){background-color:var(--km-flach);background-image:none;box-shadow:none}");
-    expect(DS).toContain(P + " .app{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;gap:0;padding:0}");
+    expect(DS).toContain(P + " .app{grid-template-columns:var(--km-liste,clamp(340px,43%,630px)) minmax(0,1fr) auto;gap:0;padding:0}");
     expect(DS).toContain(P + " #clist .row{min-height:72px;margin:0 8px;padding:0 12px;gap:13px;border:0;border-radius:12px;background-color:transparent;background-image:none;box-shadow:none}");
     expect(DS).toContain(P + " #clist .row .av{width:49px;height:49px;flex:0 0 49px");
     expect(DS).toContain(P + " #clist .row .nm{font-size:16px;font-weight:400");
@@ -87,7 +87,7 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
   it("⑧ au bureau, le menu est une colonne étroite à gauche (choix de Wilfrid : « à gauche, comme WhatsApp ») ; le nom paraît au survol", () => {
     const L = D.slice(D.indexOf("/* §42 · KOMM-12 ⑩"));
     expect(L).toContain("@media (min-width:1024px) and (min-height:521px){");
-    expect(L).toContain(P + " .app{grid-template-columns:64px clamp(340px,43%,630px) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}");
+    expect(L).toContain(P + " .app{grid-template-columns:64px var(--km-liste,clamp(340px,43%,630px)) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr)}");
     expect(L).toContain(P + " #rail{position:relative;z-index:5;grid-column:1;grid-row:1;flex-direction:column;align-items:center;width:64px;");
     expect(L).toContain(P + " #left{grid-column:2;grid-row:1}");
     expect(L).toContain(P + " #chat{grid-column:3;grid-row:1}");
@@ -98,7 +98,7 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(K).toContain('<button key={k} className="rb" aria-label={tt(l)} aria-current=');
     // « cette barre verticale doit pouvoir se masquer » : le bouton ⌃ (data-kopf="zu") la masque, la liste reprend le bord
     expect(L).toContain(P + ' .app[data-kopf="zu"] #rail{display:none}');
-    expect(L).toContain(P + ' .app[data-kopf="zu"]{grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto;padding-top:0}');
+    expect(L).toContain(P + ' .app[data-kopf="zu"]{grid-template-columns:var(--km-liste,clamp(340px,43%,630px)) minmax(0,1fr) auto;padding-top:0}');
     expect(L).toContain(P + ' .app[data-kopf="zu"] #left{grid-column:1}');
     expect(K).toContain('aria-controls="rail km-kopf"');
     expect(L).not.toMatch(/!important/);
@@ -114,7 +114,7 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
   it("⑩ à la souris, le menu est masqué et ne paraît qu'au survol du bord gauche (et au clavier) ; au toucher la colonne reste", () => {
     const H = D.slice(D.indexOf("/* §44 · KOMM-12 ⑫"));
     expect(H).toContain("@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine){");
-    expect(H).toContain("{position:relative;grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto}");   // la liste reprend le bord
+    expect(H).toContain("{position:relative;grid-template-columns:var(--km-liste,clamp(340px,43%,630px)) minmax(0,1fr) auto}");   // la liste reprend le bord
     expect(H).toContain("{display:flex;position:absolute;top:0;bottom:0;left:0;z-index:40;background-color:var(--flaeche);transform:translateX(-100%);");
     expect(H).toContain(P + " .app #rail::before{content:\"\";position:absolute;top:0;bottom:0;left:100%;width:10px}");   // la bande de survol
     expect(H).toContain(P + " .app #rail:is(:hover,:has(:focus-visible)){transform:none;");   // un clic ne la retient pas, Tab oui
@@ -124,5 +124,17 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(H).toContain(P + ' .app #rail:has(.rb .c[data-r="1"])::after{background:var(--st-gefahr,#c0392b)}');
     expect(H).toContain(P + " .app #rail:is(:hover,:has(:focus-visible))::after{opacity:0}");
     expect(H).not.toMatch(/!important/);
+  });
+  it("⑪ en plein écran, les mesures de WhatsApp Web : liste à 30 / 35 / 40 % (jamais < 340 px), en-têtes à 64", () => {
+    const V = D.slice(D.indexOf("/* §45 · KOMM-12 ⑬"));
+    const H = "html[data-komm-voll] " + P;
+    expect(V).toContain(H + "{--km-liste:max(340px,40%)}");
+    expect(V).toContain("@media (min-width:1025px){" + H + "{--km-liste:max(340px,35%)}}");
+    expect(V).toContain("@media (min-width:1301px){" + H + "{--km-liste:max(340px,30%)}}");
+    expect(V).toContain(H + " #chead{min-height:64px;height:64px;padding:0 16px}");
+    expect(V).toContain(H + " #left>.lh{min-height:64px;height:64px}");
+    expect(V).toContain(H + " #pinned{min-height:48px;");
+    expect(D.match(/var\(--km-liste,clamp\(340px,43%,630px\)\)/g).length).toBe(4);   // hors plein écran, la mesure d'avant reste
+    expect(V).not.toMatch(/!important/);
   });
 });
