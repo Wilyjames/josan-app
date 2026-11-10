@@ -404,3 +404,7 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 
 ## Veille 10.11 07:46Z (A)
 - Prod : TRAIN 19 (hotfix 2 Team) @4451783fa8, index B8tTfyP2. Aucune migration en attente. Bus vide.
+
+## Veille 10.11 09:54Z (A)
+- Prod : TRAIN 20 (hotfix 3 Team) @f9ce342348, index DvCzgxkP.
+- AUDIT MÉTIER en cours (demande de Wilfrid 10.11) : 5 agents, app locale 127.0.0.1:5420 sur worktree scratchpad/audit1011 @4451783fa8 ; rapports scratchpad/audit-1011/*.md ; consignes BRIEF.md.
