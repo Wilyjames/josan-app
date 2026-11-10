@@ -8,7 +8,7 @@
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
-import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank } from "./bilderSchlank.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank, gruppeLesenSchlank } from "./bilderSchlank.js";
 
 export const GRUPPEN_TYPEN = Object.freeze([
   { id: "allgemein", label: "Allgemein", hinweis: "Austausch im Team" },
@@ -57,7 +57,7 @@ const rpc = async (name, args) => {
 const server = {
   // B1-r6 (M13, M24) : monde palette (DEV, ?dev=ma&welt=palette, DEMO faux) : la ligne de team.png, AUCUN appel serveur ; ailleurs le RPC
   meine: async () => { const pm = await paletteLaden(); const pal = pm && pm.paletteGruppenMeine(); return pal || gruppenMeineSchlank(rpc); },   // TEAM CONFORT 1 : sans les photos si le serveur le sait (20261110111000), team_gruppen_meine sinon
-  lesen: (g) => rpc("team_gruppe_lesen", { p_gruppe: g }),
+  lesen: (g) => gruppeLesenSchlank(rpc, g),   // SERVEUR RAPIDE : le fil sans la photo si le serveur le sait (20261110110900), team_gruppe_lesen sinon
   kandidaten: (g = null) => rpc("team_gruppe_kandidaten", { p_gruppe: g }),
   anlegen: (name, typ, mitglieder) => rpc("team_gruppe_anlegen", { p_name: name, p_typ: typ, p_mitglieder: mitglieder }),
   umbenennen: (g, name) => rpc("team_gruppe_umbenennen", { p_gruppe: g, p_name: name }),

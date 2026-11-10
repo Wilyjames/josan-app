@@ -19,7 +19,7 @@ vi.mock("../../../supabase.js", () => ({ supabase: { rpc: async (name, args) => 
 import { _gruppenRpc } from "../gruppen.js";
 import { alleProfilRepository } from "../alleProfil.js";
 import { dispoGruppeRepository } from "../../dispoteam/gruppe.js";
-import { _bilderZuruecksetzen, schlankRufen, funktionFehlt, bilderEinsetzen, gruppenMeineSchlank, BILDER_LS, BILDER_MAX, SCHLANK_WIEDER_MS } from "../bilderSchlank.js";
+import { _bilderZuruecksetzen, schlankRufen, funktionFehlt, bilderEinsetzen, gruppenMeineSchlank, BILDER_LS, BILDER_MAX, SCHLANK_WIEDER_MS } from "../bilderSchlank.js"; import { _gruppeSeitZuruecksetzen } from "../gruppeSeit.js";
 
 const N = 20;
 const foto = (i) => "data:image/jpeg;base64," + String(i).padStart(4, "0") + "A".repeat(28_000);
@@ -64,7 +64,7 @@ let lagerInhalt;
 beforeEach(() => {
   lagerInhalt = new Map();
   globalThis.localStorage = { getItem: (k) => (lagerInhalt.has(k) ? lagerInhalt.get(k) : null), setItem: (k, x) => { lagerInhalt.set(k, String(x)); }, removeItem: (k) => { lagerInhalt.delete(k); } };
-  _bilderZuruecksetzen(); srv.rufe.length = 0;
+  _bilderZuruecksetzen(); _gruppeSeitZuruecksetzen(); srv.rufe.length = 0;
 });
 
 describe("ÉTAT A — la migration n'est pas posée : exactement comme avant", () => {
@@ -78,7 +78,7 @@ describe("ÉTAT A — la migration n'est pas posée : exactement comme avant", (
     const g = await dispoGruppeRepository.lesen(ICH, {});
     expect(g.profil).toMatchObject({ name: "Ganzes Team", bild: foto(901), darfVerwalten: true, vomServer: true });
     expect(await alleProfilRepository.lesen()).toMatchObject({ name: "Alle Mitarbeiter", bild: foto(902), vomServer: true });
-    expect(namen()).toEqual(["dispo_gruppe_lesen_schlank", "dispo_gruppe_lesen", "alle_kanal_profil_lesen_schlank", "alle_kanal_profil_lesen"]);
+    expect(namen()).toEqual(["dispo_gruppe_seit_lesen", "dispo_gruppe_lesen_schlank", "dispo_gruppe_lesen", "alle_kanal_profil_lesen_schlank", "alle_kanal_profil_lesen"]);   // SERVEUR RAPIDE (20261110110900) : la lecture « depuis » d'abord, absente elle aussi
     expect(namen()).not.toContain("team_bilder_lesen");
   });
   it("« la fonction manque » se retient : les rafraîchissements suivants n'essaient plus, puis réessaient après 10 minutes", async () => {
