@@ -78,7 +78,7 @@ import {
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx"; import { kontrolleErfassungSpeichern } from "../projekte/kontrolleErfassungSpeichern.js"; import { nichtkonformitaetenRepository, NK_QK } from "../../lib/audit/nichtkonformitaeten.js"; import { saveFile } from "../../lib/files.js";
 import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
-import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; const PHASEC_GESTEN = new Map();   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait)
+import { eigeneGesteKennung } from "../../lib/dokument/eigeneGeste.js"; const PHASEC_GESTEN = new Map(); const EINSAETZE_MERK = new WeakMap(); const einsaetzeGemerkt = (weeks, dok, lies) => { if (!dok || typeof dok !== "object" || !weeks || typeof weeks !== "object") return lies(dok); let m = EINSAETZE_MERK.get(weeks); if (!m) { m = new WeakMap(); EINSAETZE_MERK.set(weeks, m); } if (!m.has(dok)) m.set(dok, lies(dok)); return m.get(dok); };   // AUD-D08-420 (04.11.2026) : une Kennung par geste (document, zone, trait) · MOD-PHASEC 4 (11.11.2026) : UNE lecture du plan par document et par état du plan
 
 /**
  *  `ziel` ARRIVE EN PROP, il n'est pas écouté ici — et c'est délibéré.
@@ -221,7 +221,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   // du document sont tirés dans leur propre fonction : la zone d'une Sakra ou
   // d'une SA se juge sur les Schichten mêmes qui désignent les destinataires.
   // Deux lectures du plan pour un même document finiraient par diverger.
-  const einsaetzeVon = useMemo(() => (dok) => {
+  const einsaetzeVon = useMemo(() => { const lies = (dok) => {   // MOD-PHASEC 4 (11.11.2026) : la lecture rebâtit le registre de toutes les semaines, et le panneau la demandait quatre fois par rendu — elle est gardée par document (einsaetzeGemerkt)
     if (!dok || !dok.baustelle) return null;
     const g = gruppeAusBaustelleKey(weeks, dok.baustelle);
     if (!g) return [];
@@ -239,7 +239,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       const t = tagVon(e.datum);
       return (!von || t >= von) && (!bis || t <= bis);
     });
-  }, [weeks]);
+  }; return (dok) => einsaetzeGemerkt(weeks, dok, lies); }, [weeks]);
   const empfaengerVon = useMemo(() => (dok) => {
     const eins = einsaetzeVon(dok);
     return eins === null ? null : dokumentEmpfaenger(eins, (data && data.stammdaten) || null);
