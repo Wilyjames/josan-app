@@ -33,7 +33,7 @@ import { LOGO } from "../lib/logo.js"; import LinienLogo from "../components/Lin
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
 import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js";   // 30.10 G7/G6
-import { supabase } from "../supabase.js";
+import { supabase } from "../supabase.js"; import { FELD_MERGE_EREIGNIS, feldKonfliktText, feldMergeHinweise } from "../lib/feldMerge.js"; import { readFromKarte } from "../data/backendFlag.js";   /* F5 (11.11.2026, lot D) */
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag } from "../lib/dates.js";
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
@@ -1203,7 +1203,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   // CORRECTION 3 : capture globale des erreurs (window.onerror + Promise-Ablehnungen)
   // dès le montage — alimente le cockpit « System-Health / Diagnose » (nur Admin).
   // Recharge d'abord le journal persisté (localStorage) puis attache les écouteurs.
-  useEffect(()=>{ladeDiagnose();const off=installFehlerCapture();return off;},[]);
+  useEffect(()=>{ladeDiagnose();const off=installFehlerCapture();return off;},[]);useEffect(()=>{if(typeof window==="undefined")return undefined;const an=(e)=>{const d=(e&&e.detail)||{};if(d.art==="abgelehnt")toast(tt(feldKonfliktText(d.key,d)),"warn");else if(d.art==="zusammengefuehrt")toast(tt("Gleichzeitig geändert — beide Eingaben wurden zusammengeführt."),"info");};window.addEventListener(FELD_MERGE_EREIGNIS,an);const lies=()=>{let ein;try{ein=Object.entries(readFromKarte()||{}).some(([k,v])=>k.startsWith("feld_merge.")&&v==="ein");}catch{ein=false;}if(!ein||DEMO||!session)return;feldMergeHinweise(supabase).then(l=>(l||[]).forEach(h=>toast(tt(h.text),"info"))).catch(()=>{});};lies();const takt=setInterval(lies,120000);return()=>{window.removeEventListener(FELD_MERGE_EREIGNIS,an);clearInterval(takt);};},[!!session,toast]);   /* F5 (11.11.2026, lot D) : le refus et la fusion d un champ se disent ; l avis discret de l autre personne se lit au chargement puis toutes les 2 min — interrupteur AUS = aucune requête */
 
   // Multi-profils par compte (Wortlaut 18.07) : un e-mail peut porter plusieurs
   // rôles. Après la page d'accueil (login), une PAGE DE CHOIX DU PROFIL s'affiche
