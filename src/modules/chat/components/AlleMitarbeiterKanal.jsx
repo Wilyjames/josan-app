@@ -107,7 +107,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
 
   const zurueckziehen = async (id) => {
     if (!z.darfSchreiben) return;
-    await server.alleZurueckziehen(id);
+    try { await server.alleZurueckziehen(id); } catch (e) { console.warn("[alle] zurueckziehen", e); if (toast) toast(tt("Das hat nicht geklappt — bitte erneut versuchen."), "err"); return; }   // rev-chat : l'échec se dit
     await laden();
   };
 

@@ -64,5 +64,5 @@ export const teamServer = {
   /** { id : citation } du fil Alle ; null si la RPC manque ou refuse (les messages s'affichent alors sans citation). */
   alleZitate: () => (kommWelt() ? Promise.resolve(null) : still("team_alle_zitate", { p_seit: null })),
   alleGelesen: (ids) => { const kw = kommWelt(); if (kw) { for (const n of kw.alle.nachrichten || []) if (ids.includes(n.id)) n.gelesen = true; return Promise.resolve(null); } return still("team_alle_gelesen_setzen", { p_ids: ids }); },   // KOMM-DESIGN-10 · E15 : monde « komm » (DEV)
-  alleZurueckziehen: (id) => still("team_alle_zurueckziehen", { p_id: id }),
+  alleZurueckziehen: (id) => rpc("team_alle_zurueckziehen", { p_id: id }),   // rev-chat : LÈVE sur échec (true/false = fait / déjà fait) — l'échec se dit (Alle, KommTeam « Nicht gelöscht »)
 };
