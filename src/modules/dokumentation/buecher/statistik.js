@@ -10,7 +10,7 @@
 //  Le monde VT2609 sert d'oracle : Erlös 189 300 €, Kosten 130 830 €,
 //  Gewinn 58 470 € pour l'année 2026.
 // ============================================================
-import { POSTEN, defizitAnalyse } from "../../statistik/logic.js";
+import { POSTEN, defizitAnalyse, expandRecurring, kostenPositionLabel, rhythmusLabel, wirkungMeta, zuordnungStatusInfo, kostenQuelleLabel } from "../../statistik/logic.js"; import { ENTSCHEIDUNG_GESCHLOSSEN } from "../../statistik/wirtschaft.js"; import { KAT_LABEL } from "../../statistik/kostenKategorien.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
@@ -18,7 +18,7 @@ import {
 } from "./_gemeinsam.js";
 
 export const ST_DOMAENEN = ["statistik"];
-const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
+const katWort = (k) => (k && k.kategorie === "frei" && clean(k.kategorieFrei)) || KAT_LABEL[k && k.kategorie] || (k && k.kategorie) || "";   const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
 const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${String(Math.round(Number(x) * 10) / 10).replace(".", ",")} %`);   // statistik W1 (10.11.2026) : reçoit des POUR CENT — le moteur rend `marge: 40` pour 40 %, les règles `margeGruen: 12` pour 12 % ; il multipliait encore par 100 (« Marge 4000 % »)
 
 /**
@@ -38,14 +38,14 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
   // dans sa Kennzahl comme dans ses listes `offen` / `auffaelligkeiten`.
   const entscheidungen = (welt.entscheidungen || []).filter(Boolean)
     .filter((e) => fokusPasst(fokus, e.baustelle));
-  const kostenListe = (welt.kostenListe || []).filter((k) => k && imZeitraum(dat(k, "datum", "ts"), spanne) && fokusPasst(fokus, k.titel || k.bezeichnung, k.baustelle, k.kategorie));
-  const eigene = (welt.eigeneKosten || []).filter((k) => k && imZeitraum(dat(k, "datum", "ts"), spanne) && fokusPasst(fokus, k.titel, k.baustelle, k.kategorie));
+  const kostenListe = expandRecurring((welt.kostenListe || []).filter(Boolean), { bis: spanne.bis }).filter((k) => k && imZeitraum(dat(k, "datum", "ts"), spanne) && fokusPasst(fokus, k.titel || k.bezeichnung, k.baustelle, k.kategorie));
+  const eigene = expandRecurring((welt.eigeneKosten || []).filter(Boolean), { bis: spanne.bis }).filter((k) => k && imZeitraum(dat(k, "datum", "ts"), spanne) && fokusPasst(fokus, k.bezeichnung, k.kategorieFrei, k.baustelle, k.kategorie));   // statistik W2 (10.11.2026) : le magasin écrit `bezeichnung` (statistik/repository.js#eigeneKostenSpeichern), jamais `titel` ; un coût mensuel se déplie comme dans le moteur (`expandRecurring`)
   const rechnungen = (welt.rechnungen || []).filter((r) => r && imZeitraum(dat(r, "datum", "ts", "rechnungsdatum"), spanne) && fokusPasst(fokus, r.baustelle, r.nr, r.kunde));
 
   const objekte = [];
   const auff = [];
   const offen = [];
-  const margeVon = (z) => (z.marge != null ? Number(z.marge) : (Number(z.erloes) ? Number(z.gewinn) / Number(z.erloes) * 100 : null));
+  const potenzial = (e) => rund2((Number(e.potenzialKosten) || 0) + (Number(e.potenzialErloes) || 0));   const margeVon = (z) => (z.marge != null ? Number(z.marge) : (Number(z.erloes) ? Number(z.gewinn) / Number(z.erloes) * 100 : null));
 
   for (const z of zeilen.slice().sort((a, b) => (Number(b.gewinn) || 0) - (Number(a.gewinn) || 0))) {
     const marge = margeVon(z);
@@ -55,9 +55,9 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     posten.push(["Kosten gesamt", euro(z.kosten || 0)], ["Gewinn", euro(z.gewinn || 0)], ["Marge", prozent(marge)]);
     if (zielMarge != null) posten.push(["Zielmarge", prozent(zielMarge)]);
     bloecke.push(postenTabelle(`Ergebnis ${z.baustelle}`, posten));
-    const meineE = entscheidungen.filter((e) => clean(e.baustelle).toLowerCase() === clean(z.baustelle).toLowerCase() && (imZeitraum(dat(e, "ts", "datum", "getroffenAm"), spanne) || !/erledigt|abgeschlossen/i.test(String(e.status))));
-    if (meineE.length) bloecke.push(tabelle(buch, { titel: "Entscheidungen", spalten: [["Datum", "_datum", "datum"], ["Maßnahme", "_text"], ["Ziel", "_ziel"], ["Erreicht", "erreicht", "euro"], ["Status", "status"], ["Von", "_von"]],
-      objekte: meineE.map((e) => ({ ...e, _datum: dat(e, "ts", "datum", "getroffenAm"), _text: clean(e.text || e.massnahme || e.titel), _ziel: e.ziel != null ? euro(e.ziel) : clean(e.zielText), _von: e.akteur || e.von || "" })) }));
+    const meineE = entscheidungen.filter((e) => clean(e.baustelle).toLowerCase() === clean(z.baustelle).toLowerCase() && (imZeitraum(dat(e, "ts", "datum", "getroffenAm"), spanne) || !ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)));
+    if (meineE.length) bloecke.push(tabelle(buch, { titel: "Entscheidungen", spalten: [["Datum", "_datum", "datum"], ["Maßnahme", "_text"], ["Ziel", "_ziel"], ["Erreicht", "erreicht", "euro"], ["Status", "status"], ["Verantwortlich", "_von"]],
+      objekte: meineE.map((e) => ({ ...e, _datum: dat(e, "ts", "datum", "getroffenAm"), _text: clean(e.text || e.massnahme || e.titel), _ziel: e.ziel != null ? euro(e.ziel) : potenzial(e) > 0 ? euro(potenzial(e)) : clean(e.zielText), _von: e.verantwortlich || e.akteur || e.von || "" })) }));   // statistik W3 (10.11.2026) : le magasin écrit `potenzialKosten`/`potenzialErloes` et `verantwortlich` (statistik/entscheidungen.js#vorschlagen)
     if ((Number(z.gewinn) || 0) < 0 || (zielMarge != null && marge != null && marge < zielMarge)) {
       let analyse;
       try { analyse = defizitAnalyse(z, zeilen); } catch { analyse = null; }
@@ -68,19 +68,19 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     }
     objekte.push(objekt({ art: "baustelle", id: z.baustelle, titel: z.baustelle, untertitel: `${z.kunde ? z.kunde + " · " : ""}Erlös ${euro(z.erloes || 0)} · Gewinn ${euro(z.gewinn || 0)} · Marge ${prozent(marge)}`, bloecke }));
   }
-  if (kostenListe.length) objekte.push(objekt({ art: "kosten", id: "kosten", titel: "Kostenpositionen und ihre Zuordnung", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "_datum", "datum"], ["Bezeichnung", "_titel"], ["Kategorie", "kategorie"], ["Betrag", "betrag", "euro"], ["Baustelle / Wirkung", "_wirkung"], ["Status", "_status"], ["Quelle", "quelle"]],
-    objekte: kostenListe.map((k) => ({ ...k, _datum: dat(k, "datum", "ts"), _titel: k.titel || k.bezeichnung || "", _wirkung: k.zielBaustelle || k.baustelle || (k.wirkung && (k.wirkung.label || k.wirkung)) || k.effektiv || "", _status: k.status || (k.entscheidung && k.entscheidung.status) || "" })),
+  if (kostenListe.length) objekte.push(objekt({ art: "kosten", id: "kosten", titel: "Kostenpositionen und ihre Zuordnung", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "_datum", "datum"], ["Bezeichnung", "_titel"], ["Kategorie", "_kat"], ["Betrag", "betrag", "euro"], ["Baustelle / Wirkung", "_wirkung"], ["Status", "_status"], ["Quelle", "_quelle"]],
+    objekte: kostenListe.map((k) => ({ ...k, _datum: dat(k, "datum", "ts"), _titel: k.titel || k.bezeichnung || "", _kat: katWort(k), _quelle: kostenQuelleLabel(k), _wirkung: k.zielBaustelle || (k.status ? (k.nichtUmlegen ? wirkungMeta("nicht_umlegen").label : k.status === "abgelehnt" || !k.wirkung || k.wirkung === "direkt" ? "pauschal verteilt" : wirkungMeta(k.wirkung).label) : k.baustelle || ""), _status: k.status ? zuordnungStatusInfo(k.status).label : "" })),   // statistik W5 (10.11.2026) : les mots de l'écran (« Vorschlag offen », « Pauschal … nach Einsatztagen »), plus les clés du magasin (« vorschlag », « pauschal_tage », « psa_bestellung ») ; un Vorschlag refusé est pauschal, il ne porte plus la Baustelle refusée
     summe: ["Summe", "", "", euro(summe(kostenListe, (k) => k.betrag)), "", "", ""] })] }));
-  if (eigene.length) objekte.push(objekt({ art: "eigene", id: "eigene-kosten", titel: "Eigene Kosten des Statistikers", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "datum", "datum"], ["Bezeichnung", "titel"], ["Kategorie", "kategorie"], ["Betrag", "betrag", "euro"], ["Baustelle", "baustelle"], ["Rhythmus", "rhythmus"]], objekte: eigene })] }));
+  if (eigene.length) objekte.push(objekt({ art: "eigene", id: "eigene-kosten", titel: "Eigene Kosten des Statistikers", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "datum", "datum"], ["Bezeichnung", "_titel"], ["Kategorie", "_kat"], ["Betrag", "betrag", "euro"], ["Baustelle", "_bs"], ["Rhythmus", "_rh"]], objekte: eigene.map((k) => ({ ...k, _titel: kostenPositionLabel(k), _kat: katWort(k), _bs: k.baustelle || "alle (Umlage)", _rh: rhythmusLabel(k.rhythmus) })) })] }));
   if (rechnungen.length) objekte.push(objekt({ art: "rechnungen", id: "rechnungen", titel: "Rechnungen", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "_datum", "datum"], ["Nummer", "nr"], ["Kunde", "kunde"], ["Baustelle", "baustelle"], ["Betrag", "_betrag", "euro"], ["Leistungszeitraum", "_zr"], ["Status", "status"]],
     objekte: rechnungen.map((r) => ({ ...r, _betrag: r.betrag != null ? r.betrag : r.netto /* audit2 métier D4 (10.11.2026) : le Rechnungsausgang importé porte `netto` (lib/excel.js), pas `betrag` — la colonne sortait vide */, _datum: dat(r, "datum", "ts", "rechnungsdatum"), _zr: r.zrVon || r.von ? `${tagLabel(tagVon(r.zrVon || r.von))} – ${tagLabel(tagVon(r.zrBis || r.bis))}` : "" })) })] }));
 
   for (const k of kostenListe) if (/vorschlag/i.test(String(k.status || (k.entscheidung && k.entscheidung.status)))) offen.push({ was: "Zuordnung vorgeschlagen, nicht entschieden", objekt: `${k.titel || k.bezeichnung || "—"} · ${euro(k.betrag || 0)}`, seit: dat(k, "datum", "ts"), wer: "Statistiker" });
   for (const e of entscheidungen) {
-    if (/erledigt|abgeschlossen|erreicht/i.test(String(e.status))) continue;
+    if (ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)) continue;   // statistik W3 : la règle du Cockpit (pilotUebersicht) — « Wirkung bestätigt », « Ohne Wirkung », « Abgelehnt » sont closes
     const seit = dat(e, "ts", "datum", "getroffenAm"); const t = tageZwischen(seit, stichtag);
     if (t != null && t > problemTage * 4) auff.push(auffaelligkeit({ regel: "Entscheidung ohne Wirkung", objekt: clean(e.baustelle), tag: seit, seit, text: `${clean(e.text || e.massnahme || e.titel).slice(0, 80)} — seit ${t} Tagen ohne gemessene Wirkung.` }));
-    offen.push({ was: "Entscheidung offen", objekt: clean(e.baustelle) || "—", seit, wer: e.akteur || "Statistiker" });
+    offen.push({ was: "Entscheidung offen", objekt: clean(e.baustelle) || "—", seit, wer: e.verantwortlich || e.akteur || "Statistiker" });
   }
 
   // JOSAN-V2-F13, deuxieme moitie : `rent.summe` est le total DE LA MAISON.
@@ -103,7 +103,7 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     { label: "Marge", wert: erloes ? prozent(gewinn / erloes * 100) : "—" },
     { label: "Baustellen im Minus", wert: zeilen.filter((z) => (Number(z.gewinn) || 0) < 0).length },
     { label: "Zuordnungen vorgeschlagen", wert: kostenListe.filter((k) => /vorschlag/i.test(String(k.status || (k.entscheidung && k.entscheidung.status)))).length },
-    { label: "Entscheidungen offen", wert: entscheidungen.filter((e) => !/erledigt|abgeschlossen|erreicht/i.test(String(e.status))).length },
+    { label: "Entscheidungen offen", wert: entscheidungen.filter((e) => !ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)).length },
   ];
   buch.eroeffnung = [];
   buch.auffaelligkeiten = auff;
