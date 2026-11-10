@@ -3,6 +3,7 @@
 // « In Bearbeitung » n'existe QUE si le serveur a déjà un statut intermédiaire
 // (in_pruefung, pruefung, rueckfrage, kollege) — rien n'est inventé côté client.
 import { ANTRAG_TIMELINE_WORT } from "../antraege/timeline.js";
+import { antragSpanne } from "../antraege/logic.js";
 
 // Les 9 statuts canoniques (ANTRAG_TIMELINE_WORT) + les deux mots hérités (eingereicht, in_pruefung).
 // Étape 0 = Gesendet ; étape 1 = encore entre des mains (le mot du serveur, ou « In Bearbeitung »
@@ -13,7 +14,7 @@ const ERGEBNIS = {
   abgezogen: ANTRAG_TIMELINE_WORT.abgezogen, umgesetzt: ANTRAG_TIMELINE_WORT.umgesetzt, entfallen: ANTRAG_TIMELINE_WORT.entfallen,
   erledigt: "Erledigt", storniert: "Storniert", uebernommen: "Übernommen",
 };
-const TITEL = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage" };
+const TITEL = { urlaub: "Urlaubsantrag", krank: "Krankmeldung", vorschuss: "Vorschuss", korr: "Korrektur", korrektur: "Korrektur", tausch: "Tauschanfrage", gespraech: "Mitarbeitergespräch", sonstige: "Sonstiger Antrag" };   // audit 10.11 Urlaub M5 : « gespraech » s'affichait en mot brut
 
 const norm = (s) => String(s || "").trim().toLowerCase();
 export const schritt = (status) => {
@@ -32,6 +33,9 @@ export function gesendetKarte(a) {
     id: a.id,
     titel: TITEL[norm(a.typ)] || (a.typ ? String(a.typ) : "Antrag"),
     zeile: zeitraum,
+    // audit 10.11.2026 · Urlaub M5 : deux congés en attente étaient indiscernables (« Urlaubsantrag · An Verwaltung ·
+    // Gesendet » sans dates). La période, les jours ouvrés (lun–ven, comme l'Antrag) et le jour d'envoi se lisent sur la carte.
+    tage: norm(a.typ) === "urlaub" && a.von ? ((antragSpanne(a.von, a.bis) || {}).arbeitstage ?? null) : null,
     schritte: ["Gesendet", mitte || "In Bearbeitung", res || "Erledigt"],
     st,
     abgelehnt: res === ANTRAG_TIMELINE_WORT.abgelehnt,

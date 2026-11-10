@@ -11,6 +11,7 @@ import { gesendetZahl } from "./gesendetGruppen.js";
 import I from "./Ikon.jsx";
 import { P } from "./teamIkonen.js";
 import TeamKopf from "./TeamKopf.jsx";
+import { tt } from "../../i18n.js";
 
 export default function TeamGesendet({ gruppen = [], zahlen = {}, offen = null, onTab = () => {}, onSeg = () => {}, onOeffne = () => {}, onAntraege = () => {}, onZurueck = () => {}, nurLesen = false }) {
   return (
@@ -28,7 +29,8 @@ export default function TeamGesendet({ gruppen = [], zahlen = {}, offen = null, 
               const innen = (<>
                 <span className="mx-cav mx-team-c-info"><I d={P.antrag} /></span>
                 <span className="mx-tx">
-                  <b>{k.titel}</b>
+                  <b>{tt(k.titel)}</b>
+                  {(k.zeile || k.tage != null || k.am) && <small className="mx-team-zeitraum" data-testid="gesendet-zeitraum">{[k.zeile, k.tage != null ? `${k.tage} ${tt(k.tage === 1 ? "Arbeitstag" : "Arbeitstage")}` : "", k.am ? `${tt("gesendet am")} ${k.am}` : ""].filter(Boolean).join(" · ")}</small>}
                   <small>{k.an}</small>
                   {k.grund && <small className="mx-team-grund">{k.grund}</small>}
                   <span className="mx-steps2">
