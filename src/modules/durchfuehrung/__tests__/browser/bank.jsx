@@ -8,6 +8,8 @@
 //  ?ist=offen une Ist-Zeit déclarée par le salarié, pas encore tranchée
 //  ?ist=halb  une Ist-Zeit dont seul le début est saisi
 //  ?anw=1     les deux présences sont déjà pointées
+//  ?ist=ok    une Ist-Zeit confirmée (st « ok ») pour la première personne
+//  ?tagstatus=…  le statut du jour (« Ausfallschicht bezahlt » …) — REV-DF-1111
 // ============================================================
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -34,14 +36,15 @@ const leer = () => ({ gemeldet: "", abgerechnet: "", funktion: "" });
 const zeile = (name) => ({ perDay: Array.from({ length: 7 }, (_, d) => (d === 0
   ? { gemeldet: name, abgerechnet: "", funktion: "150 SA" } : leer())) });
 const tage = Array.from({ length: 7 }, () => ({ uhrzeit: "", kunde: "", anr: "", status: "" }));
-tage[0] = { uhrzeit: "07:00-15:00", kunde: "Erfundene Bahn", anr: "A-0001", status: "" };
+tage[0] = { uhrzeit: "07:00-15:00", kunde: "Erfundene Bahn", anr: "A-0001", status: q.get("tagstatus") || "" };
 const titel = Array(7).fill(""); titel[0] = "BS-BANK-EINS";
 const week = { tag: WOCHE_TAG, monday: montag.toISOString(),   // la forme sous laquelle `monday` dort dans le magasin
   blocks: [{ titles: titel, days: tage, pers: [zeile("Erfundener Eins"), zeile("Erfundene Zwei")] }] };
 const ID = (pi) => `${WOCHE_TAG}_0_0_${pi}`;
 
 const istStart = q.get("ist") === "offen" ? { [ID(0)]: { von: "07:00", bis: "15:40", st: "offen" } }
-  : q.get("ist") === "halb" ? { [ID(0)]: { von: "07:00", bis: "" } } : {};
+  : q.get("ist") === "halb" ? { [ID(0)]: { von: "07:00", bis: "" } }
+  : q.get("ist") === "ok" ? { [ID(0)]: { von: "07:00", bis: "15:00", st: "ok" } } : {};
 const anwStart = q.get("anw") ? Object.fromEntries([0, 1].map((pi) =>
   [ID(pi), { st: "anwesend", ts: new Date().toISOString(), name: "Bank" }])) : {};
 

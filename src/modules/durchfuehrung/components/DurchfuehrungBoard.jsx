@@ -156,7 +156,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         .filter(Boolean)
         .map((name) => ({ name, anwesend: true }));
       for (const w of widersprueche({ plan: { personen: geplanteNamen },
-        ist: { von: z0.von, bis: z0.bis, nachtschicht: true, personen },
+        ist: { ...(({ von = "", bis = "" }) => ({ von, bis }))(personen.find((p) => p.von && p.bis) || {}), nachtschicht: true, personen },   // REV-DF-1111 R2 : les heures RÉELLES (Ist confirmée), pas celles du plan — sinon chaque Ausfallschicht bezahlt constatée se disait « mit Zeiten erfasst »
         status: tagStatus }))
         out.push({ ...w, baustelle: z0.baustelle, tag: z0.tag, datum: z0.datum });
     }
