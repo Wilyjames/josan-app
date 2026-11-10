@@ -252,7 +252,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const week = kasten ? weeks[kasten.wi] || null : null;
 
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
-  const zu = async () => { if (await vorDemSchliessen()) phaseCSchliessen(); }; // AUDIT 14-H2 : une saisie non enregistrée demande avant de fermer
+  const fondGeste = useRef(false); const zu = async () => { if (await vorDemSchliessen()) phaseCSchliessen(); }; // AUDIT 14-H2 : une saisie non enregistrée demande avant de fermer · MOD-PHASEC 3 (11.11.2026, famille ABW-FUHRPARK-02) : le fond ne ferme que si le geste a COMMENCÉ et FINI sur lui
 
   // 29.09.2026 — LA CONSOLIDATION, BRANCHÉE. La Checkliste n'écrit rien : elle
   // rend son geste « Akte anlegen » à son appelant (en-tête de Checkliste.jsx),
@@ -828,7 +828,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const leer = (text, grund = "") => (
     <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
       data-anker="phasec.voile"
-      onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
+      onMouseDown={(ev) => { fondGeste.current = ev.target === ev.currentTarget; }} onMouseUp={(ev) => { fondGeste.current = fondGeste.current && ev.target === ev.currentTarget; }} onClick={(ev) => { if (fondGeste.current && ev.target === ev.currentTarget) zu(); }}>
       <div className="phc-panel" data-anker="phasec.panel">
         <div className="empty phc-leer" data-anker="phasec.leer">
           {text}
@@ -1048,7 +1048,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   return (
     <div className="phc-voile" role="dialog" aria-modal="true" aria-label={tt("Dokumente und Akten")}
       data-anker="phasec.voile"
-      onClick={(ev) => { if (ev.target === ev.currentTarget) zu(); }}>
+      onMouseDown={(ev) => { fondGeste.current = ev.target === ev.currentTarget; }} onMouseUp={(ev) => { fondGeste.current = fondGeste.current && ev.target === ev.currentTarget; }} onClick={(ev) => { if (fondGeste.current && ev.target === ev.currentTarget) zu(); }}>
       <div className="phc-panel" data-anker="phasec.panel">{inhalt}</div>
     </div>
   );
