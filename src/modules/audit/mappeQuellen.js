@@ -27,7 +27,7 @@
 //  Mappe n'écrit rien (règle « ohne Geste »).
 // ============================================================
 import { clean, namensSchluessel } from "../../lib/format.js";
-import { isoDay, dayDate } from "../../lib/dates.js";
+import { isoDay, dayDate, berlinTag } from "../../lib/dates.js";
 import { blockDays, weekEinsaetze, zusatzNormalisieren } from "../../lib/woche.js"; import { qualifikationenFuerProbe, einweisungenFuerProbe } from "../../lib/audit/quellen.js";   // AUD-D15-009 (05.11.2026)
 import { MAILLON_STAND } from "../../lib/audit/auditMappe.js";
 import { nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js";
@@ -128,7 +128,7 @@ export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnSt
   elkontrolle = null, nks = null, stichtag = null, qualis = null, jetzt = null, dokumente = undefined, wochenFehlend = 0 } = {}) {
   const out = {};
   if (!Array.isArray(weeks) || !txt(aNummer)) return out;
-  const heute = isoDay(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()), grenze = stichtag && stichtag < heute ? stichtag : heute; const tage = tageDerBaustelle(weeks, txt(aNummer), grenze, planSchluessel);   // 11.11.2026 · MOD-AUDIT 1 : une période qui finit APRÈS aujourd'hui ne mesure pas ses jours à venir (« jamais sur une promesse »)
+  const heute = berlinTag(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()), grenze = stichtag && stichtag < heute ? stichtag : heute; const tage = tageDerBaustelle(weeks, txt(aNummer), grenze, planSchluessel);   // 11.11.2026 · MOD-AUDIT 1 : une période qui finit APRÈS aujourd'hui ne mesure pas ses jours à venir (« jamais sur une promesse ») · REV-AUDIT 8 (TRANCHÉ 11.11) : horloge du poste, jour compté à Berlin (`heuteIso`)
   if (!tage.length) return out;
 
   if (lnState && typeof lnState === "object") {
