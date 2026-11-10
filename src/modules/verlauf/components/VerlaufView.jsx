@@ -53,26 +53,26 @@ import { aktionLabel as aktionText } from "../aktionen.js";
 // Wilfrid, 03 h 40). Hors de l'écran, comme `csv.js` : une règle enfermée
 // dans un composant qui ne montre ses lignes qu'après deux effets
 // asynchrones n'a pour preuve possible que « code lu ».
-import { werName, werMail } from "../wer.js";
+import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon } from "../bereiche.js";
 
-// Le nom lisible d'un domaine — le reste s'affiche tel quel (aucun
-// domaine ne peut donc « disparaître » faute d'étiquette).
-const DOMAENE_LABEL = {
-  planung: "Einsatzplanung", material: "Material", lohn: "Lohn", ln: "Leistungsnachweise",
-  antraege: "Anträge", system: "System", verwaltung: "Verwaltung", kraftstoff: "Kraftstoff",
-  fuhrpark: "Fuhrpark", statistik: "Statistik", koordination: "Koordination",
-  unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", chat: "Chat",
-  notation: "Bewertung", bestaetigung: "Bestätigung", durchfuehrung: "Durchführung",
-  dateien: "Dateien", anschlaege: "Schwarzes Brett", app: "App",
-};
-const DOMAENE_IC = {
-  planung: "🗓", material: "📦", lohn: "💶", ln: "✅", antraege: "📨", system: "⚙",
-  verwaltung: "🗂️", kraftstoff: "⛽", fuhrpark: "🚐", statistik: "📊", koordination: "🎯",
-  unterkunft: "🏠", fahrgemeinschaft: "🚗", chat: "💬", notation: "⭐",
-  bestaetigung: "🟢", durchfuehrung: "✓", dateien: "📎", anschlaege: "📌", app: "•",
-};
-const dLabel = (d) => tt(DOMAENE_LABEL[d] || d || "—");
-const dIc = (d) => DOMAENE_IC[d] || "•";
+// Le nom lisible d'un domaine — un code inconnu se lit quand même
+// (« Kaskade journal »), aucun domaine ne « disparaît » faute d'étiquette.
+// 11.11.2026 · rev-verlauf V1 : les deux tables sont parties dans
+// `../bereiche.js`, où un banc les appelle. Elles ne connaissaient pas
+// `plan` — le domaine le PLUS écrit du journal (Einsatzplan) —, ni
+// `stammdaten`, `zeitbefund`, `projekte`, `einsatzsteuerung`… : le filtre
+// « Bereich » proposait alors « plan » et « stammdaten » en code brut,
+// sans icône, entre « Lohn » et « Material ».
+//
+// Les lignes d'ici restent à leur place (les bancs de l'écran citent les
+// numéros de ligne plus bas) : seul le contenu de ces deux tables a changé
+// de fichier ; `dLabel` / `dIc` gardent leurs noms et leurs appels.
+//
+// (bereichName : l'étiquette passe par tt() comme avant ;
+//  bereichIcon : « • » pour un code inconnu, comme avant.)
+//
+const dLabel = (d) => bereichName(d, tt);
+const dIc = (d) => bereichIcon(d);
 // 03.09.2026 · K-1676 — L'ACTION SE DISAIT EN ALLEMAND BRICOLÉ, HORS tt().
 // L'écran écrivait `String(a).replace(/_/g," ")` : « lohnabzug bestaetigt ».
 // Lisible pour un germanophone, intraduisible pour les cinq autres langues,
