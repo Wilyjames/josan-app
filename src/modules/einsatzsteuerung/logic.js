@@ -889,7 +889,7 @@ export function befund(kontext, entwurf) {
     }
 
     // ---- A : LA PORTE. Le Befund ne rejuge rien, il rapporte. --------
-    const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion }, k);
+    const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion, zweitfunktion: p.zweitfunktion || (p.zelle && p.zelle.zweitfunktion) || null }, k);   // 11.11 (audit F3) : la seconde fonction passe la même porte
     for (const g of tuer.gruende) {
       a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema }));
     }
