@@ -215,7 +215,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
   const [mehr, setMehr] = useState(false);
   const druck = useLangDruck(() => setLeiste(true));
   const reagierbar = !lokal && !plan;
-  const reagieren = (e) => { setLeiste(false); setMehr(false); h.onReagieren(m, e); };   useEffect(() => { if (!leiste || typeof document === "undefined") return undefined; const zu = (e) => { if (!(e.target && e.target.closest && e.target.closest(".dt-reakt-leiste,.dt-emoji-wahl"))) setLeiste(false); }; document.addEventListener("pointerdown", zu); return () => document.removeEventListener("pointerdown", zu); }, [leiste]);   // 11.11 (Audit B8) : ein Tipp daneben schließt die Leiste der Reaktionen
+  const reagieren = (e) => { setLeiste(false); setMehr(false); h.onReagieren(m, e); };
   // h2-bis : zurückgenommen — die Blase bleibt, ohne Inhalt, ohne Reaktionen.
   if (m.zurueckgezogen) return (
     <div className={"dt-msg" + (mein ? " dt-mein" : "")} data-anker={"dispoteam.nachricht." + m.id} data-msg-id={m.id}>
@@ -660,7 +660,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
   if (start !== startAlt) { setStartAlt(start); if (start) setGewaehlt(em(start)); }
   useEffect(() => {
     if (modus === "tab") return undefined;   // 07.11 · Team : un onglet ne se ferme pas
-    const f = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !(e.target && e.target.closest && e.target.closest("textarea,.dt-composer input"))) onClose(); };   // 11.11 (Audit B12) : Escape im Entwurf schließt das Fenster nicht
+    const f = (e) => { if (e.target && e.target.closest && e.target.closest("textarea,.dt-composer input")) return; if (e.key === "Escape" && !e.defaultPrevented) onClose(); };   // 11.11 (Audit B12) : Escape im Entwurf schließt das Fenster nicht
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, [onClose, modus]);

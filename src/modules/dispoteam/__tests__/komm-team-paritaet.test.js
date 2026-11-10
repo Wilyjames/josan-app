@@ -29,7 +29,7 @@ describe("KOMM-11 · parité KommTeam", () => {
   });
   it("GÊNES : heure choisie (Aufgabe, Erinnerung), Erinnerung « für mich » (comme DispoTeamPanel), Verweis ouvrable", () => {
     expect(t).toContain('faellig: art === "aufgabe" ? faelligAus(due, jetzt) + "T" + (zeit || "23:59") : ""');
-    expect(t).toContain('sichtbarAb: art === "erinnerung" ? faelligAus(due, jetzt) + "T" + (zeit || "08:00") : ""');
+    expect(t).toContain('sichtbarAb: art === "erinnerung" ? erinnerungAb(due, zeit, jetzt) : ""');   // 11.11 (audit C6) : même heure par défaut (08:00, d9-erinnern-aufgaben-freitag), « Freitag » déjà passé = le vendredi suivant
     expect(t).toContain('an: art === "erinnerung" && fuerMich ? [{ email: ich.email, id: ich.kontoId }] : [{ email: kollege.email, id: kollege.id }]');
     expect(t).toContain('kontext: art === "erinnerung" && fuerMich ? kollege.email : ""');
     expect(teile).toContain("const r = verweisAufloesen(v, quellen || {}) || {};");
