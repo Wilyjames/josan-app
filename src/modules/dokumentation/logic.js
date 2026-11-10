@@ -918,3 +918,19 @@ export function ausgabeFreigegeben(vorschau, auswahl) {
 
 export const AUSGABE_SPERRE_TEXT =
   "Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.";
+
+/** rev-dokumentation 3 (11.11.2026) — SEULE LA DERNIÈRE DEMANDE COMPTE.
+ *  L'écran lance une lecture (aperçu, archive) puis l'homme change d'Abteilung
+ *  ou de date avant la réponse : la réponse tardive affichait l'aperçu ou
+ *  l'archive du choix QUITTÉ (n°18 de l'audit). `neu()` frappe un jeton et
+ *  périme les précédents ; `gilt(jeton)` dit si la réponse est encore la bonne. */
+export function letzteAnfrage() {
+  let n = 0;
+  return { neu: () => (n += 1), gilt: (jeton) => jeton === n };
+}
+
+/** rev-dokumentation 4 (11.11.2026) — la clé React d'une ligne d'Abschnitt.
+ *  Deux objets peuvent porter le même titre (deux maisons homonymes, deux
+ *  Nebenkosten « — ») : `key={a.titel}` donnait deux clés égales et React
+ *  mélangeait les lignes (n°17 de l'audit). La position fait la différence. */
+export const abschnittSchluessel = (a, i) => `${i}·${(a && a.titel) || ""}`;

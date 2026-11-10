@@ -42,7 +42,7 @@ import {
   LEER_TEXT,
 } from "../logic.js";
 import { dokumentationRepository, hatBuch } from "../repository.js";
-import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon } from "../logic.js";
+import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel } from "../logic.js";
 import { SCHWELLEN } from "../regeln.js";
 import { hatRecht } from "../../../lib/rechte.js";
 
@@ -105,16 +105,16 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     schreibRechte: schreibRechte || null,
     fokus: clean(fokus), mitVerlauf, mitBildern,
   });
-  const zuruecksetzen = () => setVorschau(null);
+  const [lauf] = useState(() => ({ vorschau: letzteAnfrage(), archiv: letzteAnfrage() })); const zuruecksetzen = () => { lauf.vorschau.neu(); setVorschau(null); };   // rev-dokumentation 3 : changer le choix périme l'aperçu EN ROUTE
 
   const anzeigen = async () => {
     if (!gewaehlt) return;
-    setBusy("vorschau");
+    setBusy("vorschau"); const meinLauf = lauf.vorschau.neu();
     try {
       const r = await dokumentationRepository.zusammenstellen(gemeinsam());
       // Wortlaut 191 : le document ENTIER (le même objet que le PDF) est montré,
       // et sa clé dit pour quel choix ; télécharger et envoyer s'ouvrent après.
-      setVorschau({
+      if (lauf.vorschau.gilt(meinLauf)) setVorschau({   // rev-dokumentation 3 : la réponse d'un choix quitté ne s'affiche plus
         schluessel: vorschauSchluessel(wahl()),
         // 23.09.2026 (Gate Sweep ⑦) — la clef de l'ENVOI de cette pièce,
         // frappée avec l'aperçu qui l'autorise (Wortlaut 191) : un second
@@ -137,7 +137,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         auffaelligkeiten: (r.buch && r.buch.auffaelligkeiten ? r.buch.auffaelligkeiten.length : 0),
         offen: (r.buch && r.buch.offen ? r.buch.offen.length : 0),
       });
-    } catch (e) { sagen(e.message, "err"); }
+    } catch (e) { if (lauf.vorschau.gilt(meinLauf)) sagen(e.message, "err"); }
     setBusy("");
   };
 
@@ -228,7 +228,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   const [archiv, setArchiv] = useState([]); const [archivFehler, setArchivFehler] = useState(false);   // G6 / 21 F11 : une lecture tombée n'est pas une archive vide
   const ladeArchiv = () => {
     if (!abteilungId) return;
-    dokumentationRepository.archivListe({ abteilungIds: [abteilungId], drole }).then((l) => { setArchivFehler(false); setArchiv(l || []); }).catch(() => { setArchiv([]); setArchivFehler(true); });
+    const meinLauf = lauf.archiv.neu(); dokumentationRepository.archivListe({ abteilungIds: [abteilungId], drole }).then((l) => { if (!lauf.archiv.gilt(meinLauf)) return; setArchivFehler(false); setArchiv(l || []); }).catch(() => { if (!lauf.archiv.gilt(meinLauf)) return; setArchiv([]); setArchivFehler(true); });   // rev-dokumentation 3 : seule la DERNIÈRE lecture (l'Abteilung choisie) remplit le tableau
   };
   useEffect(() => { ladeArchiv(); }, [abteilungId]); // eslint-disable-line react-hooks/exhaustive-deps
   //  23.10.2026 — la piece d archive se REGARDE. Elle tombait dans le dossier
@@ -390,8 +390,8 @@ export default function DokumentationBereich({ drole = "", akteur = "",
                 {sommaire.map((a) => <a key={a.anker} href={"#dok-" + a.anker}>{a.titel}</a>)}
               </div>
             </div>)}
-          {vorschau.abschnitte.map((a) => (
-            <div key={a.titel} className="kf-item">
+          {vorschau.abschnitte.map((a, i) => (
+            <div key={abschnittSchluessel(a, i)} className="kf-item">
               <div className="kf-item-h">
                 <b className="kf-item-t">{tt(a.titel)}</b>
                 <span className="grow" />
