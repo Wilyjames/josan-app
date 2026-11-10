@@ -168,10 +168,19 @@ describe("⑤ totaux, filtres, CSV", () => {
   });
   it("totaux par Baustelle et par loueur", () => {
     const akt = mieteFiltern(liste, { heute });
-    expect(mieteSummen(akt, heute, "baustelle")).toEqual([
+    expect(mieteSummen(akt, heute, "baustelle", "", true)).toEqual([
       { name: "Bahnhof Nord", anzahl: 2, kosten: 450 + 99 }, { name: "Brücke Süd", anzahl: 1, kosten: 70 }]);
-    expect(mieteSummen(akt, heute, "vermieter")).toEqual([
+    expect(mieteSummen(akt, heute, "vermieter", "", true)).toEqual([
       { name: "Muster-Verleih", anzahl: 1, kosten: 450 }, { name: "Beispiel Mietpark", anzahl: 2, kosten: 169 }]);
+  });
+  it("relecture C5 : sans le droit aux montants, l'ordre est celui des NOMS — le rang ne trahit pas le plus cher", () => {
+    const akt = mieteFiltern(liste, { heute });
+    expect(mieteSummen(akt, heute, "vermieter", "", true).map((z) => z.name)).toEqual(["Muster-Verleih", "Beispiel Mietpark"]);
+    expect(mieteSummen(akt, heute, "vermieter", "", false).map((z) => z.name)).toEqual(["Beispiel Mietpark", "Muster-Verleih"]);
+    expect(mieteSummen(akt, heute, "vermieter").map((z) => z.name), "défaut : liste blanche, par nom").toEqual(["Beispiel Mietpark", "Muster-Verleih"]);
+    const teuerZuletzt = [basis({ id: "z", baustelle: "Zeche West", preis: 900 }), basis({ id: "y", baustelle: "Alte Mühle", preis: 1 })];
+    expect(mieteSummen(teuerZuletzt, heute, "baustelle", "", true).map((z) => z.name)).toEqual(["Zeche West", "Alte Mühle"]);
+    expect(mieteSummen(teuerZuletzt, heute, "baustelle", "", false).map((z) => z.name)).toEqual(["Alte Mühle", "Zeche West"]);
   });
   it("chiffres : les archivées ne comptent pas", () => {
     expect(mieteKennzahlen(liste, heute)).toMatchObject({ offen: 0, zurueck: 3 });

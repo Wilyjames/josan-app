@@ -15,6 +15,27 @@ const m = (x = {}) => ({ id: "m1", bezeichnung: "Minibagger 1,7 t", menge: 1, ve
 const rendern = (liste, props) => renderToStaticMarkup(createElement(MaterialMiete, {
   mat: { miete: liste }, weeks: [], jetzt: JETZT, wer: "Nadja Lager", ...props }));
 
+describe("C5 · l'ordre des totaux ne trahit pas le plus cher à un profil sans euro", () => {
+  const liste = [m({ id: "z", baustelle: "Zeche West", vermieter: { name: "Zentral-Mietpark" }, preis: 900 }),
+    m({ id: "a", baustelle: "Alte Mühle", vermieter: { name: "Anker-Verleih" }, preis: 1 })];
+  const namen = (html, anker) => {
+    const block = html.slice(html.indexOf(`data-anker="${anker}"`));
+    return [...block.slice(0, block.indexOf("</div></div></div>") + 1).matchAll(/class="kf-item-t">([^<]+)</g)].map((x) => x[1]);
+  };
+  it("avec le droit aux montants : du plus cher au moins cher", () => {
+    const html = rendern(liste, { drole: "lohn", startAnsicht: "buchhaltung" });
+    expect(namen(html, "material-miete-summe-baustelle")).toEqual(["Zeche West", "Alte Mühle"]);
+  });
+  it("Teamleiter / QM : par nom, et toujours sans un euro", () => {
+    for (const drole of ["teamleiter", "qm"]) {
+      const html = rendern(liste, { drole, startAnsicht: "buchhaltung" });
+      expect(namen(html, "material-miete-summe-baustelle"), drole).toEqual(["Alte Mühle", "Zeche West"]);
+      expect(namen(html.slice(html.indexOf('data-anker="material-miete-summe-vermieter"')), "material-miete-summe-vermieter"), drole).toEqual(["Anker-Verleih", "Zentral-Mietpark"]);
+      expect(html, drole).not.toMatch(/\d,\d\d €/);
+    }
+  });
+});
+
 describe("C2 · le Mietschein porte les prix : il ne s'ouvre qu'avec le droit aux montants", () => {
   const liste = [m({ anhangId: "matmiete-1", anhangName: "mietschein.pdf" })];
   it("Teamleiter, QM, profil vide ou inconnu : pas de bouton « Mietschein ansehen »", () => {

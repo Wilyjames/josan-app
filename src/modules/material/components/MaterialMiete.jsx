@@ -118,8 +118,8 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
   const wahl = useMemo(() => mieteFilterWahl(liste, heute), [liste, heute]);
   const buch = useMemo(() => mieteFiltern(liste, { ...filter, heute, archiv: false }), [liste, filter, heute]);
   const buchSumme = useMemo(() => buch.reduce((s, m) => s + zeilenKosten(m, heute, filter.monat), 0), [buch, heute, filter.monat]);
-  const jeBaustelle = useMemo(() => mieteSummen(buch, heute, "baustelle", filter.monat), [buch, heute, filter.monat]);
-  const jeVermieter = useMemo(() => mieteSummen(buch, heute, "vermieter", filter.monat), [buch, heute, filter.monat]);
+  const jeBaustelle = useMemo(() => mieteSummen(buch, heute, "baustelle", filter.monat, geld), [buch, heute, filter.monat, geld]);
+  const jeVermieter = useMemo(() => mieteSummen(buch, heute, "vermieter", filter.monat, geld), [buch, heute, filter.monat, geld]);
   const exportieren = () => {
     if (!geld || !buch.length) return;
     csvDownload(mieteCsv(buch, { heute, monat: filter.monat, endeVon }), `Josan_Mietmaterial_${filter.monat || heute}.csv`);

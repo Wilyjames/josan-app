@@ -315,8 +315,12 @@ export function mieteFiltern(liste, { monat = "", baustelle = "", vermieter = ""
 }
 /** Le coût d'une ligne pour la vue : du mois choisi, sinon le total. */
 export const zeilenKosten = (m, heute, monat = "") => (monat ? kostenImMonat(m, monat, heute) : mietKosten(m, heute).gesamt);
-/** Totaux par Baustelle ou par loueur : [{ name, anzahl, kosten }], du plus cher au moins cher. */
-export function mieteSummen(liste, heute, nach = "baustelle", monat = "") {
+/** Totaux par Baustelle ou par loueur : [{ name, anzahl, kosten }].
+ *  relecture C5 — l'ORDRE est une information : du plus cher au moins cher
+ *  seulement pour qui lit les montants (`geld`) ; sinon par nom, pour que le
+ *  rang ne trahisse pas le plus cher à un profil sans euro. Sans `geld`
+ *  (défaut, liste blanche) : par nom. */
+export function mieteSummen(liste, heute, nach = "baustelle", monat = "", geld = false) {
   const je = new Map();
   for (const m of liste || []) {
     const name = nach === "vermieter" ? clean(m.vermieter && m.vermieter.name) || "—" : clean(m.baustelle) || "—";
@@ -324,7 +328,7 @@ export function mieteSummen(liste, heute, nach = "baustelle", monat = "") {
     e.anzahl += 1; e.kosten = rund(e.kosten + zeilenKosten(m, heute, monat));
     je.set(name, e);
   }
-  return [...je.values()].sort((a, b) => b.kosten - a.kosten || a.name.localeCompare(b.name));
+  return [...je.values()].sort((a, b) => (geld ? b.kosten - a.kosten : 0) || a.name.localeCompare(b.name));
 }
 /** Les choix des filtres (mois, Baustellen, loueurs), triés. */
 export function mieteFilterWahl(liste, heute) {
