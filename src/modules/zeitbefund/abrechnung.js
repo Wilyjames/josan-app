@@ -42,7 +42,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { netMinutes } from "../../lib/lohn.js";
-import { minutenSeitBasis } from "../../lib/dates.js";
+import { minutenSeitBasis } from "../../lib/dates.js"; import { istTagVon } from "./zeitTag.js";   // audit 11.11 : le jour VÉCU de l'Ist
 import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN } from "./logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
@@ -412,7 +412,7 @@ export function vorschlagVon(zb) {
   const tag = clean(zb.tag) || null;
   const ist = zb.ist || null;
   if (ist && istMarke(ist) === IST_MARKE_OK && clean(ist.von) && clean(ist.bis)) {
-    const n = netMinutes(ist.von, ist.bis, tag);
+    const n = netMinutes(ist.von, ist.bis, istTagVon(zb) || tag);   // audit 11.11 : au jour VÉCU de l'Ist, comme la paie (istEinsatz, ZF-01) — plan 22–06 le 24.10, Ist 00:30–06:30 : 390 min, pas 360
     if (n > 0) {
       return { minuten: n, herkunft: "ist",
         von: clean(ist.von), bis: clean(ist.bis) };
@@ -736,7 +736,7 @@ export function istAbweichungFuerLohn(zeitbefunde, { toleranz = null } = {}) {
     if (!ist || istMarke(ist) !== IST_MARKE_OK || !clean(ist.von) || !clean(ist.bis)) continue;
     // SOLL-X18-DST — le jour de la Schicht, quand il est là.
     const tag = clean(zb.tag) || null;
-    const istMin = netMinutes(ist.von, ist.bis, tag);
+    const istMin = netMinutes(ist.von, ist.bis, istTagVon(zb) || tag);   // audit 11.11 : idem, le jour vécu
     const planMin = minutenZahl(zb.plan && zb.plan.netto != null ? zb.plan.netto : ist.planNetto, tag);
     if (!(istMin > 0) || planMin == null) continue;
     const d = istMin - planMin;
