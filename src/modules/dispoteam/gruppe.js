@@ -241,13 +241,13 @@ const server = {
 };
 const weg = () => (DEMO ? demo : server);
 /** Démo seulement (kommServer.gruppeErledigt dans le monde komm) : le serveur réel passe par dispo_gruppe_erledigt_setzen. */
-export const gruppeDemoErledigt = (id) => (DEMO ? demo.erledigt(id) : Promise.resolve(null));
+export const gruppeDemoErledigt = (id) => (DEMO ? demo.erledigt(id) : Promise.resolve(null));   let leseFehler = false; /** 11.11 (Audit D3) : die LETZTE Lesung ist an einem Fehler gescheitert (Netz, Server) — nicht « kein Mitglied » (null ohne Fehler). */ export const gruppeLeseFehler = () => leseFehler;
 
 export const dispoGruppeRepository = {
   /** { nachrichten, mitglieder, stumm } — oder null (kein Mitglied, oder die Migration fehlt noch). */
   async lesen(ich, dispoProfiles = {}) {
-    try { const r = await weg().lesen(ich, dispoProfiles); return r ? gruppeNormalisieren(r, dispoProfiles) : null; }
-    catch (e) { console.warn("[dispoteam] Gruppe lesen", e); return null; }
+    try { const r = await weg().lesen(ich, dispoProfiles); leseFehler = false; return r ? gruppeNormalisieren(r, dispoProfiles) : null; }
+    catch (e) { console.warn("[dispoteam] Gruppe lesen", e); leseFehler = true; return null; }
   },
   /** KOMM-12 · nom, description et photo du groupe Dispo. Rend le profil normalisé. */
   async profilSetzen(ich, aenderung) {
