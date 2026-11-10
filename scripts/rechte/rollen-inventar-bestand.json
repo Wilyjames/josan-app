@@ -3,7 +3,7 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 49,
+  "tor": 51,
   "admin_fest": 16,
   "empfaenger": 62,
   "kein_recht": 24,
@@ -2342,6 +2342,26 @@
    "einordnung": "admin_fest",
    "recht": "bestehend: 20261106150400 MJ-C — la garde serveur de state:dispomsgs",
    "notiz": "MJ-C (C.aud-droits, 06.11.2026) : le Master-Weg — l'administrateur actif (drole ou droles master, pas de Testkonto) est le seul à réécrire state:dispomsgs pour la restauration, le reset et la porte D9. Rôle fixe de maintenance, non délégable par role_permissions. Pas de Wortlaut (décision d'audit MJ-C)."
+  },
+  {
+   "sig": "src/modules/antraege/logic.js#konstante#VORSCHUSS_BETRAG_NIE = [\"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/antraege/logic.js:403",
+   "rollen": [
+    "einsatzleiter"
+   ],
+   "einordnung": "tor",
+   "recht": "neu: antraege.vorschuss_betrag_sehen",
+   "notiz": "audit 10.11 Écrans M2 — G40 (Wilfrid 09.11) : l'Einsatzleitung voit qu'un Vorschuss existe (n°96), jamais son montant (carte, cloche, recherche). Sperre d'AFFICHAGE : aucun droit retiré, aucune migration ; le jour où un droit « vorschuss_betrag_sehen » existe dans role_permissions, il remplace cette liste."
+  },
+  {
+   "sig": "src/modules/antraege/logic.js#verwendung#VORSCHUSS_BETRAG_NIE.includes(String(drole || \"\")#1",
+   "art": "verwendung",
+   "ort": "src/modules/antraege/logic.js:403",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "neu: antraege.vorschuss_betrag_sehen",
+   "notiz": "vorschussBetragSichtbar — la même Sperre (voir l'entrée précédente)."
   }
  ],
  "nachtraege": [
