@@ -553,7 +553,7 @@ const kv = {
         mitarbeiterId: v.mitarbeiterId, quelle: "puenktlichkeit", delta: v.delta,
         refTabelle: v.refTabelle || "checkins", refId: v.refId || null,
         notiz: `${v.notiz} — angenommen: ${clean(begruendung)}`,
-        erstelltVon: wer || null,
+        erstelltVon: wer || null, clientRequestId: "vorschlag:" + v.id,   // mod-notation 1111 ② : le geste rejoué (collision sur l'écriture du statut, plus bas) retrouve SON point au lieu d'en poser un second
       });
       ereignisId = (e && e.id) || null;
     }
