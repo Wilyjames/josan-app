@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-10T14:33:58.801Z",
+ "erzeugtAm": "2026-11-10T15:03:03.559Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7886,
- "releve": 4143,
+ "releve": 4147,
  "noms": 6,
  "citations": 17,
  "dossier": [
@@ -290,6 +290,7 @@
      "wurzeln": [
       "src/modules/lohn/components/LohnBereich.jsx",
       "src/legacy/App.jsx#LohnBetragHinweis",
+      "src/legacy/App.jsx#UrlaubArbeitHinweis",
       "src/modules/lohn/components/LohnBereich.jsx"
      ],
      "fichiers": [
@@ -337,6 +338,7 @@
       "azk-einstellungen@src/modules/lohn/components/AzkEinstellungen.jsx:90",
       "azk-entscheid-eingefroren@src/modules/lohn/components/AzkMonatsentscheid.jsx:79",
       "azk-entscheid-nur-lesen@src/modules/lohn/components/AzkMonatsentscheid.jsx:80",
+      "azk-entscheid-regel@src/modules/lohn/components/AzkMonatsentscheid.jsx:78",
       "azk-entscheid-tabelle@src/modules/lohn/components/AzkMonatsentscheid.jsx:81",
       "azk-monatsentscheid@src/modules/lohn/components/AzkMonatsentscheid.jsx:75",
       "azk-soll-monat@src/modules/lohn/components/AzkEinstellungen.jsx:125",
@@ -488,6 +490,7 @@
       "lohn-vma-aussendienst-aktuell@src/modules/lohn/components/VmaAussendienstFeld.jsx:31",
       "lohn-vma-aussendienst-block@src/modules/lohn/components/VmaAussendienstFeld.jsx:16",
       "lohn-vma-aussendienst-eur@src/modules/lohn/components/VmaAussendienstFeld.jsx:20",
+      "lohn-vma-zeile@src/modules/lohn/components/LohnBereich.jsx:1365",
       "lohn-ziel-wochenstunden@src/modules/lohn/components/LohnBereich.jsx:2370[prop]",
       "lohn-zuschlag-saetze@src/modules/lohn/components/LohnBereich.jsx:2427",
       "lohn.buero-hinweis@src/modules/lohn/components/EinsatzbereichFeld.jsx:71",
@@ -1099,6 +1102,7 @@
       "fuhrpark-qr-selfservice-ma@src/modules/ma-profil/ProfilMaquette.jsx:610",
       "fz-prot-ma-unbekannt@src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:148",
       "gesendet-karte@src/modules/chat/components/MaGesendet.jsx:31",
+      "gesendet-zeitraum@src/modules/maTeamB1/TeamGesendet.jsx:33",
       "glocke.ablehnung-grund-korrigieren@src/modules/notifications/components/NotificationCenter.jsx:125",
       "glocke.aktion-@src/modules/notifications/components/NotificationCenter.jsx:300[ausdruck]",
       "glocke.aktion-snooze-24@src/modules/notifications/components/NotificationCenter.jsx:312",
@@ -1941,6 +1945,7 @@
       "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
       "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
       "src/modules/lohn/components/LohnBetragHinweis.jsx",
+      "src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx",
       "src/modules/statistik/components/LohnkostenAblage.jsx",
       "src/modules/lohn/components/LohnBereich.jsx",
       "src/modules/statistik/components/StatistikBereich.jsx",
@@ -2578,6 +2583,7 @@
       "azk-einstellungen@src/modules/lohn/components/AzkEinstellungen.jsx:90",
       "azk-entscheid-eingefroren@src/modules/lohn/components/AzkMonatsentscheid.jsx:79",
       "azk-entscheid-nur-lesen@src/modules/lohn/components/AzkMonatsentscheid.jsx:80",
+      "azk-entscheid-regel@src/modules/lohn/components/AzkMonatsentscheid.jsx:78",
       "azk-entscheid-tabelle@src/modules/lohn/components/AzkMonatsentscheid.jsx:81",
       "azk-monatsentscheid@src/modules/lohn/components/AzkMonatsentscheid.jsx:75",
       "azk-soll-monat@src/modules/lohn/components/AzkEinstellungen.jsx:125",
@@ -3338,6 +3344,7 @@
       "fzzuord@src/modules/fuhrpark/components/FuhrparkBereich.jsx:2321",
       "gate-sweep@src/modules/diagnose/components/GateSweepTafel.jsx:206[prop]",
       "gesendet-karte@src/modules/chat/components/MaGesendet.jsx:31",
+      "gesendet-zeitraum@src/modules/maTeamB1/TeamGesendet.jsx:33",
       "gf-bericht-leser@src/modules/koordination/components/GfCockpit.jsx:906",
       "gf.abteilungen@src/modules/koordination/components/GfCockpit.jsx:636",
       "gf.aufgabe-neu@src/modules/koordination/components/GfCockpit.jsx:394",
@@ -4324,6 +4331,7 @@
       "lohn-vma-aussendienst-aktuell@src/modules/lohn/components/VmaAussendienstFeld.jsx:31",
       "lohn-vma-aussendienst-block@src/modules/lohn/components/VmaAussendienstFeld.jsx:16",
       "lohn-vma-aussendienst-eur@src/modules/lohn/components/VmaAussendienstFeld.jsx:20",
+      "lohn-vma-zeile@src/modules/lohn/components/LohnBereich.jsx:1365",
       "lohn-ziel-wochenstunden@src/modules/lohn/components/LohnBereich.jsx:2370[prop]",
       "lohn-zuschlag-saetze@src/modules/lohn/components/LohnBereich.jsx:2427",
       "lohn.betrag_hinweis@src/modules/lohn/components/LohnBetragHinweis.jsx:20",
@@ -5965,6 +5973,7 @@
       "urlaub-anspruch-fehlt@src/modules/verwaltung/components/VerwaltungBereich.jsx:2103",
       "urlaub-anspruch-quelle@src/modules/verwaltung/components/VerwaltungBereich.jsx:2096",
       "urlaub-anspruch@src/modules/verwaltung/components/VerwaltungBereich.jsx:2103",
+      "urlaub-arbeit-hinweis@src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx:28",
       "urlaub-uebertrag-verfallen@src/modules/verwaltung/components/VerwaltungBereich.jsx:2117",
       "urlaub-uebertrag@src/modules/verwaltung/components/VerwaltungBereich.jsx:2117",
       "urlaubverw@src/modules/verwaltung/components/VerwaltungBereich.jsx:3101",
