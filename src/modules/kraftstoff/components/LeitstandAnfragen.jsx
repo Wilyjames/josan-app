@@ -15,7 +15,7 @@ import { tt } from "../../../i18n.js";
 import { euro, clean, tsLabel } from "../../../lib/format.js";
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
-  genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben, anfrageZeitpunkt, freigabeStand, fahrtenDerAnfrage, fahrtenText } from "../logic.js";
+  genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben, anfrageZeitpunkt, freigabeStand, fahrtenDerAnfrage, fahrtenText, fahrtenFreigabeAbweichung } from "../logic.js";
 import { tuevInfo } from "../../fuhrpark/logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 (§F de l'audit) — les deux décisions d'ARGENT de cet écran
@@ -333,7 +333,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       <div className="kf-item-z">
         <span>{fahrzeugLabel(a, fahrzeuge)}</span>
         {tuevHinweis(a, fahrzeuge) && <span className="kf-chip rot">{tuevHinweis(a, fahrzeuge)}</span>}{schonFrei && <span className="kf-chip rot" data-anker="kraftstoff.schicht-schon-freigegeben">⚠ {tt("Schicht schon bezahlt")}: {euro(schonFrei.betragFreigegeben ?? 0)}</span>}{ohneFahrzeug && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.kein-fahrzeug" title={ohneFahrzeugText}>⚠ {tt("Kein Fahrzeug im Plan")}</span>}
-        {fahrtenText(fahrtenDerAnfrage(a)) && <span data-testid="kf-lt-fahrten">{fahrtenText(fahrtenDerAnfrage(a))}</span>}{a.kmBerechnet != null
+        {fahrtenText(fahrtenDerAnfrage(a)) && <span data-testid="kf-lt-fahrten">{fahrtenText(fahrtenDerAnfrage(a))}</span>}{fahrtenFreigabeAbweichung(a) && <span className="kf-chip gruen" data-testid="kf-lt-fahrten-frei" data-anker="kraftstoff.fahrten-freigegeben">✓ {tt("freigegeben")}: {fahrtenFreigabeAbweichung(a)}</span>}{a.kmBerechnet != null
           ? <span>≈ {String(a.kmBerechnet).replace(".", ",")} km</span>
           : <span>{tt("Berechnung folgt (offline eingereicht)")}</span>}
         {alleDateien.map((id, i) => (

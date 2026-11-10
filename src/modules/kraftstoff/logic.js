@@ -2295,3 +2295,13 @@ export function notizFuerMa(text) {
   s = s.replace(/\s*·\s*Trotz Hinweis \([\s\S]*$/, "");
   return s.trim();
 }
+
+// Audit métier 10.11.2026 (tank-fuhrpark m5) — après une Freigabe PARTIELLE, la carte du Leitstand ne montrait que
+// les jours demandés. Rend le texte des jours/trajets ACCORDÉS quand il diffère de la demande, sinon null.
+export function fahrtenFreigabeAbweichung(a) {
+  if (!a || !Array.isArray(a.fahrtenFreigegeben)) return null;
+  const frei = fahrtenFreigegebenDer(a);
+  if (!frei.length) return null;
+  const t = fahrtenText(frei, { immer: true });
+  return t && t !== fahrtenText(fahrtenDerAnfrage(a), { immer: true }) ? t : null;
+}
