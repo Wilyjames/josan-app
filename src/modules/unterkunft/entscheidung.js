@@ -963,7 +963,7 @@ function entscheidungKern({
   regeln = null,
 } = {}) {
   const P = parameterMitStandard(regeln);
-  const folge = tageInFolge(tage);
+  const folge = ((alle) => { const h = clean(heute).slice(0, 10) || isoDay(new Date()); const offen = alle.bloecke.filter((b) => b.bis >= h); return !offen.length || offen.length === alle.bloecke.length ? alle : tageInFolge((Array.isArray(tage) ? tage : []).filter((t) => clean(t).slice(0, 10) >= offen[0].von)); })(tageInFolge(tage));   // P019-F3 : un bloc entièrement passé ne date pas le dossier
   const entfernung = entfernungLesen({ routeKm, routeMinuten, plzStufe });
   const naechte = naechteRechnen({ tage: folge.laenge, nachtSchicht, anreiseVorabend, abreiseFolgetag });
   const basis = {
