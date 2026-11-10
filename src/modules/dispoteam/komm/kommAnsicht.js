@@ -302,10 +302,17 @@ export function faelligAus(due, jetzt = Date.now()) {
 /** 09.11 · Vollbild ⑥ (capture de prod de Wilfrid : « I., O., A., … ») : la ligne des membres d'un groupe. Le prénom de chacun (le premier
  *  mot qui n'est pas une initiale) ; si un seul membre n'a qu'une initiale, la ligne dit « 23 Mitglieder » — jamais une suite d'initiales. */
 export function mitgliederZeile(namen, tt = (x) => x) {
-  const vor = (namen || []).map((n) => String(n || "").trim().split(/\s+/).find((w) => w.replace(/[.,]/g, "").length > 1 && !/\.$/.test(w)) || "");
+  // Audit métier 10.11.2026 (ecrans-roles m5) : une entrée peut être { name, rolle } ; deux prénoms identiques
+  // (« Leo, Leo ») se distinguent par leur rôle — sinon par l'initiale du nom de famille.
+  const roh = (namen || []).map((n) => (n && typeof n === "object" ? { name: n.name, rolle: n.rolle || "" } : { name: n, rolle: "" }));
+  const vor = roh.map((n) => String(n.name || "").trim().split(/\s+/).find((w) => w.replace(/[.,]/g, "").length > 1 && !/\.$/.test(w)) || "");
   if (!vor.length) return tt("Du");
   if (vor.some((v) => !v)) return (vor.length + 1) + " " + tt("Mitglieder");
-  return vor.join(", ") + ", " + tt("Du");
+  const doppelt = (v) => vor.filter((x) => x === v).length > 1;
+  const zusatz = (i) => { const r = roh[i].rolle && vor.filter((x, j) => x === vor[i] && roh[j].rolle === roh[i].rolle).length === 1 ? tt(roh[i].rolle) : "";
+    const w = String(roh[i].name || "").trim().split(/\s+/); const ini = w.length > 1 ? w[w.length - 1].charAt(0).toUpperCase() + "." : "";
+    return r || ini; };
+  return vor.map((v, i) => (doppelt(v) && zusatz(i) ? `${v} (${zusatz(i)})` : v)).join(", ") + ", " + tt("Du");
 }
 
 export function alleUntertitel(zaehler) {

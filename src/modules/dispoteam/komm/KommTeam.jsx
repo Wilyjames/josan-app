@@ -669,7 +669,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     });
     const alle = nachZeit([...msgs, ...terminE, ...umfrageE]);
     eintraege = blasen(alle, { istMein: (m) => (m._d && (m._d.event || m._d.poll) ? m._mein : istMeinDm(m)), jetzt });
-    untertitel = mitgliederZeile((gruppe.mitglieder || []).filter((x) => em(x.email) !== em(ich.email)).map((x) => x.name), tt);
+    untertitel = mitgliederZeile((gruppe.mitglieder || []).filter((x) => em(x.email) !== em(ich.email)).map((x) => ({ name: x.name, rolle: x.drole ? DROLE_LABEL[x.drole] || "" : "" })), tt); // audit 10.11 écrans m5 : homonymes distingués
     sys = tt("Nur Mitglieder dieses Teams sehen diese Nachrichten.") + " " + tt("Alles, was hier geschrieben wird, sieht das ganze Dispo-Team.");
     if (!gruppe.bereit) sperre = tt("Die Gruppe ist gerade nicht lesbar.");
   } else if (cur === FIX.alle) {
