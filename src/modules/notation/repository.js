@@ -731,7 +731,7 @@ const kv = {
     if (!(s.verursacher || []).includes(mitarbeiterId))
       throw new Error("Mitarbeiter ist in dieser Stellungnahme nicht genannt");
     const fehler = stellungnahmeAntwortFehler({ text });
-    if (fehler) throw new Error(fehler);
+    if (fehler) throw new Error(fehler); const schon = (s.antworten || {})[mitarbeiterId]; if (schon && clean(schon.text) === clean(text)) return s;   // REV33 : la même réponse renvoyée (double tap, rejeu) n'écrit pas une seconde fois
 
     const antwort = {
       text: clean(text), sprache: clean(sprache) || null,
