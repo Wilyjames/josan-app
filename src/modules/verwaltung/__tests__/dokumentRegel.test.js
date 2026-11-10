@@ -118,9 +118,26 @@ describe("régime STRICT — un justificatif absent bloque aussi", () => {
       "Bahnarzt et Sehtest ne sont exigés que du Sakra — l'Arbeiter travaille").toBe(true);
     expect(maPlanbar([], TYPEN, ["150 SA"], new Date(), streng).planbar,
       "…et le Sakra, lui, doit les produire").toBe(false);
-    const echterPflicht = [...TYPEN, { id: "t-bahnarzt", name: "Bahnarzt-Untersuchung", pflicht: true }];
-    expect(maPlanbar([], echterPflicht, ["200 ARB"], new Date(), streng).planbar,
-      "un type Pflicht manquant bloque, même pour 200 ARB — n°75 intact").toBe(false);
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
+    // doit pas être un facteur bloquant pour ces trois fonctions-là. »
+    // Le « vrai Pflicht » qui ferme tout, 200 ARB compris, est donc un AUTRE papier que le Bahnarzt…
+    const echterPflicht = [...TYPEN, { id: "t-aufenthalt", name: "Aufenthaltstitel und Arbeitserlaubnis", pflicht: true }];
+    const zu = maPlanbar([], echterPflicht, ["200 ARB"], new Date(), streng);
+    expect(zu.planbar, "un type Pflicht manquant bloque, même pour 200 ARB — n°75 intact").toBe(false);
+    expect([zu.alleFunktionen, zu.gruende.map((g) => [g.typId, g.fehlt, g.funktionen])]).toEqual([true, [["t-aufenthalt", true, []]]]);
+    // …et le Bahnarzt (comme la Psychologische Untersuchung) manquant ne ferme plus Helfer / Arbeiter, BAE, SAS — il ferme le reste.
+    for (const name of ["Bahnarzt-Untersuchung", "Psychologische Untersuchung"]) {
+      const mitArzt = [...TYPEN, { id: "t-med", name, pflicht: true }];
+      for (const fn of [["200 ARB"], ["200 HELFER"], ["250 BAE"], ["300 SAS"]])
+        expect(maPlanbar([], mitArzt, fn, new Date(), streng).planbar, `${name} manquant : ${fn} reste planbar`).toBe(true);
+      const sipo = maPlanbar([], mitArzt, ["100 SI", "200 ARB"], new Date(), streng);
+      expect(sipo.planbar, `${name} manquant : le Sipo est fermé`).toBe(false);
+      expect([sipo.alleFunktionen, sipo.gesperrteFunktionen, sipo.gruende.map((g) => [g.typId, g.fehlt, g.funktionen])])
+        .toEqual([false, ["100"], [["t-med", true, ["100"]]]]);
+      // régime par défaut : une pièce jamais déposée ne ferme personne
+      expect(maPlanbar([], mitArzt, ["100 SI"], new Date(), {}).planbar).toBe(true);
+    }
   });
 });
 

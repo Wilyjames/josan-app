@@ -427,14 +427,33 @@ describe("⑥ pourquoi la contre-épreuve passe par le contrôle et non par un d
         "l'ordre des pièces ne change rien").toBe(true);
   });
 
-  it("marquer l'exemplaire valable « ungültig » ferme, et le motif ne nomme aucune fonction", () => {
+  it("marquer l'exemplaire valable « ungültig » ferme — le Bahnarzt nomme la fonction (10.11.2026), un autre Pflicht n'en nomme aucune", () => {
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
+    // doit pas être un facteur bloquant pour ces trois fonctions-là. »
+    // Le type de la contre-épreuve (PFLICHT_TYP) EST le Bahnarzt : rendu « ungültig », il ferme toujours le Sipo, mais
+    // en le NOMMANT, et il laisse passer Helfer, Bahnerder et SAS. La sonde d'écran (P5 / P5b de
+    // rz-vw-pruefungsschein-funktion.schirm.mjs) attend encore « aucune fonction nommée » : elle est à réadapter
+    // (contre-épreuve sur un Pflicht que la décision ne touche pas) avant d'être rejouée.
+    expect(PFLICHT_TYP).toBe("Bahnarzt-Untersuchung");
     const ungueltig = { ...gueltig, pruefung: { status: "ungueltig", wer: "Verwaltung", am: "2026-10-08T09:00:00.000Z" } };
     const p = maPlanbar([ungueltig], [T], ["100 SI"], JETZT);
     expect(p.planbar, "un Pflicht qui cesse de compter ferme même une fonction dont le Schein est bon").toBe(false);
-    expect(p.alleFunktionen, "il les ferme TOUTES").toBe(true);
-    expect(p.gesperrteFunktionen, "et n'en énumère aucune").toEqual([]);
-    expect(sperrGruendeText(p.gruende)).toBe(`${PFLICHT_TYP} (ungültig)`);
-    expect(sperrGruendeText(p.gruende)).not.toMatch(/nicht planbar als/);
+    expect(p.alleFunktionen, "le Bahnarzt ne ferme pas TOUT : Helfer, BAE et SAS restent ouverts").toBe(false);
+    expect(p.gesperrteFunktionen, "il énumère ce qu'il ferme").toEqual(["100"]);
+    expect(sperrGruendeText(p.gruende)).toBe(`${PFLICHT_TYP} (ungültig) — nicht planbar als SI`);
+    for (const fn of [["200 HELFER"], ["250 BAE"], ["300 SAS"]])
+      expect(maPlanbar([ungueltig], [T], fn, JETZT), `${fn} reste planbar`)
+        .toEqual({ planbar: true, gruende: [], gesperrteFunktionen: [], alleFunktionen: false });
+    // Un AUTRE Pflicht, même geste : il ferme TOUT, Helfer compris, et ne nomme rien.
+    const T2 = { ...T, id: "t-auf", name: "Aufenthaltstitel und Arbeitserlaubnis", kategorie: "aufenthalt_arbeit" };
+    for (const fn of [["100 SI"], ["200 HELFER"]]) {
+      const q = maPlanbar([{ ...ungueltig, typId: "t-auf" }], [T2], fn, JETZT);
+      expect(q.planbar, String(fn)).toBe(false);
+      expect(q.alleFunktionen, "il les ferme TOUTES").toBe(true);
+      expect(q.gesperrteFunktionen, "et n'en énumère aucune").toEqual([]);
+      expect(sperrGruendeText(q.gruende)).toBe("Aufenthaltstitel und Arbeitserlaubnis (ungültig)");
+    }
   });
 
   it("et le geste est réversible : rendu « geprüft », l'homme repasse", () => {

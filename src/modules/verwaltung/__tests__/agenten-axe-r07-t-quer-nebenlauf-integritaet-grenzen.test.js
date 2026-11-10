@@ -85,7 +85,13 @@ describe("R07 · TRANSVERSAL — INTEGRITE ET CASCADES", () => {
   });
 
   it("② LA CASCADE VERS LA PLANBARKEIT : les surfaces qui disent « gesperrt » sont d'accord entre elles (n334)", async () => {
-    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-T-Bahnarzt", kategorie: "medizinisch", pflicht: true });
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
+    // doit pas être un facteur bloquant pour ces trois fonctions-là. »
+    // L'homme de ce banc n'a aucune fonction au registre et la Schicht n'en porte pas (la porte le lit Helfer,
+    // Meldung 10) : l'accord des cinq surfaces se mesure donc sur un Pflicht que la décision ne touche pas. Le
+    // Bahnarzt est mesuré à la fin du banc, sur la règle nouvelle.
+    const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-T-Pflichtnachweis", kategorie: "medizinisch", pflicht: true });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-T-ma", typId: t.id, ablaufAm: "2025-06-30",
       pruefung: { status: "geprueft", wer: "P-Verwaltung" } });
     const u = await verwaltungRepository.uebersicht();
@@ -108,11 +114,11 @@ describe("R07 · TRANSVERSAL — INTEGRITE ET CASCADES", () => {
     expect(praedikat.erlaubt).toBe(false);
     expect(ab).toHaveLength(1);
     // Et le MOTIF est le meme partout — pas « un homme » d'un cote et « un papier » de l'autre.
-    expect(p.gruende[0].typName).toBe("P-T-Bahnarzt");
-    expect(liste[0].gruende[0].typName).toBe("P-T-Bahnarzt");
-    expect(porte.gruende.find((g) => g.code === SPERRE.DOKUMENT).text).toBe("P-T-Bahnarzt");
-    expect(sperrText(porte.gruende)).toBe("P-T-Bahnarzt (abgelaufen)");
-    expect(ab[0].typName).toBe("P-T-Bahnarzt");
+    expect(p.gruende[0].typName).toBe("P-T-Pflichtnachweis");
+    expect(liste[0].gruende[0].typName).toBe("P-T-Pflichtnachweis");
+    expect(porte.gruende.find((g) => g.code === SPERRE.DOKUMENT).text).toBe("P-T-Pflichtnachweis");
+    expect(sperrText(porte.gruende)).toBe("P-T-Pflichtnachweis (abgelaufen)");
+    expect(ab[0].typName).toBe("P-T-Pflichtnachweis");
 
     // Le deblocage se propage aux CINQ d'un seul geste.
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-T-ma", typId: t.id, ablaufAm: "2028-06-30",
@@ -122,6 +128,25 @@ describe("R07 · TRANSVERSAL — INTEGRITE ET CASCADES", () => {
     expect(maPlanbar(u2.maDokumente, u2.dokumentTypen, [], NOW).planbar).toBe(true);
     expect(nichtPlanbar([MA], u2.maDokumente, u2.dokumentTypen, u2.maFunktionen, NOW)).toHaveLength(0);
     expect(darfEingeplantWerden(MA, { datum: "2026-09-10" }, k2).erlaubt).toBe(true);
+
+    // 10.11.2026 : Bahnarzt périmé, homme inscrit Sipo + Helfer — le radar, la porte et le prédicat disent la même
+    // chose, FONCTION PAR FONCTION : fermé comme Sipo, ouvert comme Helfer.
+    const arzt = await verwaltungRepository.dokumentTypSpeichern({ name: "P-T-Bahnarzt-Untersuchung", kategorie: "medizinisch", pflicht: true });
+    await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "P-T-ma", typId: arzt.id, ablaufAm: "2025-06-30",
+      pruefung: { status: "geprueft", wer: "P-Verwaltung" } });
+    const u3 = await verwaltungRepository.uebersicht();
+    const fn3 = { "P-T-ma": ["100 SI", "200 HELFER"] };
+    const k3 = { maDokumente: u3.maDokumente, dokumentTypen: u3.dokumentTypen, maFunktionen: fn3 };
+    const radar3 = nichtPlanbar([MA], u3.maDokumente, u3.dokumentTypen, fn3, NOW);
+    expect(radar3.map((x) => [x.alleFunktionen, x.gesperrteFunktionen])).toEqual([[false, ["100"]]]);
+    for (const tuer of [darfEingeplantWerden, (m, s) => sperrPraedikat(k3)(m, s)]) {
+      const sipo = tuer(MA, { datum: "2026-09-10", funktion: "100 SI" }, k3);
+      expect(sipo.erlaubt).toBe(false);
+      expect(sipo.gruende.filter((g) => g.code === SPERRE.DOKUMENT).map((g) => [g.text, g.funktionen]))
+        .toEqual([["P-T-Bahnarzt-Untersuchung", ["100"]]]);
+      for (const fn of ["200 HELFER", "250 BAE", "300 SAS"])
+        expect(tuer(MA, { datum: "2026-09-10", funktion: fn }, k3).erlaubt, fn).toBe(true);
+    }
     expect(sperrPraedikat(k2)(MA, { datum: "2026-09-10" }).erlaubt).toBe(true);
     expect(laeuftAbListe(u2.maDokumente, u2.dokumentTypen, [MA], NOW)).toHaveLength(0);
   });

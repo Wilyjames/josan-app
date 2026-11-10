@@ -53,7 +53,7 @@ import { zeigerBeweisend } from "./register.js";
 // alors « ne s'applique pas » à un homme inscrit « SIPO » : un faux vert, et
 // le banc `k2-ein-richter-nicht-drei` l'a mesuré. La clef vient donc de
 // `funktionsSchluessel`, la seule de la maison, jamais d'une seconde.
-import { funktionsSchluessel } from "../../modules/verwaltung/logic.js";
+import { funktionsSchluessel } from "../../modules/verwaltung/logic.js"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME } from "../../modules/verwaltung/pflichtAusnahme.js";   // Hotfix Sperre 10.11.2026
 
 /** Les huit résultats. Les cinq premiers sont ceux de `vollstaendigkeit`,
  *  repris tels quels pour qu'un écran n'ait pas deux vocabulaires. */
@@ -137,7 +137,7 @@ export function normAnforderung(a) {
     // K2 : la catégorie du centre où vit la preuve attendue, pour savoir si le
     // lecteur a le DROIT de la voir (une absence d accès ne prouve rien).
     kategorie: txt(a.kategorie) || null,
-    regime: Object.values(REGIME).includes(regime) ? regime : REGIME.NUR_ABGELAUFEN,
+    regime: Object.values(REGIME).includes(regime) ? regime : REGIME.NUR_ABGELAUFEN, ...(liste(a.ausser) && a.ausser.length ? { ausser: a.ausser.map(txt).filter(Boolean) } : {}),   // Hotfix Sperre 10.11.2026 : les fonctions qu'un Pflicht (Bahnarzt, Psycho) NE ferme PAS
     blockierend: a.blockierend === true,
   };
 }
@@ -163,8 +163,8 @@ export function anforderungenAusTypen(typen, { regime = REGIME.NUR_ABGELAUFEN, r
       regelVersion,
       typ: txt(t.id) || txt(t.name),
       kategorie: "ma_dokument",
-      // Un `pflicht` ne nomme aucune fonction : il les ferme toutes.
-      funktionen: pflicht ? [] : fuer.map(txt).filter(Boolean),
+      // Un `pflicht` ne nomme aucune fonction : il les ferme toutes — sauf Bahnarzt / Psycho, qui ne ferment pas Helfer, BAE, SAS (10.11.2026, pflichtAusnahme.js).
+      funktionen: pflicht ? [] : fuer.map(txt).filter(Boolean), ...(istPflichtAusnahmeTyp(t) ? { ausser: [...PFLICHT_AUSNAHME.funktionen] } : {}),
       regime,
       // Le blocage suit le régime : une pièce périmée ferme toujours, une
       // pièce absente seulement sous `auch_fehlend` (c'est la règle que la
@@ -354,7 +354,7 @@ export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag
     const trifft = funktionsSchluessel(a.funktionen).some((f) => hat.has(f));
     if (!trifft) return ergebnis(DECKUNG.GEDECKT, { anforderung: a, nichtAnwendbar: true,
       erklaerung: "Diese Anforderung gilt für diese Funktionen nicht." });
-  }
+  } else if (a.ausser && a.ausser.length && funktionen != null) { const hat = funktionsSchluessel(liste(funktionen) || []); if (hat.length && hat.every((f) => a.ausser.includes(f))) return ergebnis(DECKUNG.GEDECKT, { anforderung: a, nichtAnwendbar: true, erklaerung: "Diese Anforderung gilt für diese Funktionen nicht." }); }   // Hotfix Sperre 10.11.2026 : même règle que istVoraussetzung — toutes les fonctions exemptées, le Pflicht ne s'applique pas
 
   // ③ L'exigence est-elle en vigueur au jour demandé ?
   const t = tag(stichtag);

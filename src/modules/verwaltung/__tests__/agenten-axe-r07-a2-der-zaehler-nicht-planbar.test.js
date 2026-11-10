@@ -34,8 +34,14 @@ beforeEach(() => {
 describe("R07 · A2 — le compteur « nicht planbar » suivi de bout en bout", () => {
   it("① le chiffre monte a 1, nomme SON motif, redescend a 0 — et la porte du planning dit la meme chose a chaque etape", async () => {
     // ---- 0. Rien au dossier : le compteur est a zero.
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
+    // doit pas être un facteur bloquant pour ces trois fonctions-là. »
+    // L'homme de ce banc n'a AUCUNE fonction au registre et la Schicht n'en porte pas : la porte le lit Helfer
+    // (Meldung 10). Le compteur et la porte se suivent donc ici sur un Pflicht que la décision ne touche pas ;
+    // le Bahnarzt est jugé à l'étape 5, fonction par fonction.
     const typ = await verwaltungRepository.dokumentTypSpeichern({
-      name: "P-A2-Bahnarzt", kategorie: "medizinisch", pflicht: true, akteur: "P-Verwaltung",
+      name: "P-A2-Pflichtnachweis", kategorie: "medizinisch", pflicht: true, akteur: "P-Verwaltung",
     });
     let u = await verwaltungRepository.uebersicht();
     expect(nichtPlanbar(MA, u.maDokumente, u.dokumentTypen, u.maFunktionen, NOW), "regime par defaut : un type sans exemplaire ne bloque pas").toHaveLength(0);
@@ -49,7 +55,7 @@ describe("R07 · A2 — le compteur « nicht planbar » suivi de bout en bout", 
     expect(liste, "le compteur passe a 1").toHaveLength(1);
     // Le motif est NOMME, pas un simple « non » : c'est la doctrine du refus motive.
     expect(liste[0].gruende).toHaveLength(1);
-    expect(liste[0].gruende[0].typName).toBe("P-A2-Bahnarzt");
+    expect(liste[0].gruende[0].typName).toBe("P-A2-Pflichtnachweis");
     expect(liste[0].gruende[0].pruef, "valable mais pas contrôlé").toBe("ungeprueft");
 
     // ---- 2. La porte du planning (R8) refuse, avec LE MEME motif.
@@ -58,10 +64,10 @@ describe("R07 · A2 — le compteur « nicht planbar » suivi de bout en bout", 
     expect(porte.erlaubt, "la porte refuse").toBe(false);
     const gDok = porte.gruende.filter((g) => g.code === SPERRE.DOKUMENT);
     expect(gDok, "un motif document, un seul").toHaveLength(1);
-    expect(gDok[0].text, "n334 : la porte NOMME le papier, elle ne compte pas des hommes").toBe("P-A2-Bahnarzt");
+    expect(gDok[0].text, "n334 : la porte NOMME le papier, elle ne compte pas des hommes").toBe("P-A2-Pflichtnachweis");
     expect(gDok[0].pruef).toBe("ungeprueft");
     expect(sperrText(porte.gruende), "le texte du refus porte le nom du type et son etat")
-      .toBe("P-A2-Bahnarzt (noch nicht kontrolliert)");
+      .toBe("P-A2-Pflichtnachweis (noch nicht kontrolliert)");
 
     // ---- 3. Le controle : la porte reelle `dokumentPruefen`.
     await verwaltungRepository.dokumentPruefen({ id: dok.id, status: "geprueft", akteur: "P-Verwaltung" });
@@ -75,6 +81,29 @@ describe("R07 · A2 — le compteur « nicht planbar » suivi de bout en bout", 
 
     // ---- 4. L'echeancier n'alarme pas non plus : un fait ENTIER (n256).
     expect(laeuftAbListe(u.maDokumente, u.dokumentTypen, MA, NOW), "valable jusqu'en 2028 : rien a signaler").toHaveLength(0);
+
+    // ---- 5. 10.11.2026 : le Bahnarzt périmé — la porte suit la FONCTION de la Schicht.
+    const arzt = await verwaltungRepository.dokumentTypSpeichern({
+      name: "P-A2-Bahnarzt-Untersuchung", kategorie: "medizinisch", pflicht: true, akteur: "P-Verwaltung",
+    });
+    await verwaltungRepository.dokumentSpeichern({
+      mitarbeiterId: "P-A2-ma", typId: arzt.id, ausgestelltAm: "2024-01-01", ablaufAm: "2025-01-01",
+      pruefung: { status: "geprueft", wer: "P-Verwaltung" },
+    });
+    u = await verwaltungRepository.uebersicht();
+    const k5 = { maDokumente: u.maDokumente, dokumentTypen: u.dokumentTypen, maFunktionen: u.maFunktionen };
+    const tuer = (funktion) => darfEingeplantWerden(MA[0], { datum: "2026-09-10", funktion }, k5);
+    for (const fn of ["200 HELFER", "250 BAE", "300 SAS"]) {
+      expect(tuer(fn).erlaubt, `Bahnarzt périmé : la porte laisse passer ${fn}`).toBe(true);
+      expect(tuer(fn).gruende).toEqual([]);
+    }
+    for (const fn of ["100 SI", "375 HIB"]) {
+      const refus = tuer(fn);
+      expect(refus.erlaubt, `Bahnarzt périmé : la porte refuse ${fn}`).toBe(false);
+      const g5 = refus.gruende.filter((g) => g.code === SPERRE.DOKUMENT);
+      expect(g5.map((g) => [g.text, g.funktionen]), "un motif, qui nomme le papier ET la fonction fermée")
+        .toEqual([["P-A2-Bahnarzt-Untersuchung", [fn.slice(0, 3)]]]);
+    }
   });
 
   it("② un SEUL geste — la bascule Pflicht — fait monter puis redescendre le meme chiffre (entree 75)", async () => {

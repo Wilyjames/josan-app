@@ -49,6 +49,11 @@
       "koerper:dispo_gruppe_lesen_schlank(p_seit timestamp with time zone)",
       "koerper:team_bilder_lesen(p_gruppen uuid[], p_dispo boolean, p_alle boolean)",
       "koerper:team_gruppen_meine_schlank()"
+    ],
+    "20261110111100": [
+      "koerper:ma_gesperrte_funktionen(p_ma uuid)",
+      "koerper:ma_voraussetzung_offen(p_ma uuid)",
+      "koerper:planbar_medizinisch(p_fragen jsonb)"
     ]
   }
 }

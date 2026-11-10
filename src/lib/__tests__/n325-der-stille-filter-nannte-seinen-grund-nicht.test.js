@@ -139,10 +139,15 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     // montrait, lui, sous « 🔒 Nicht verfügbar ». Fermer un silence en en
     // ouvrant un autre ne ferme rien. Le groupe rare passe donc devant : c'est
     // le seul que le planificateur puisse traiter autrement.
-    const ktx = porte({
-      antraege: [{ typ: "krank", status: "genehmigt", mitarbeiterId: "ma-ted",
-        von: "2026-08-03", bis: "2026-08-03", name: "Timon Neuber" }],
-    });
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
+    // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
+    // doit pas être un facteur bloquant pour ces trois fonctions-là. »
+    // La question est posée SANS fonction : la porte lit alors ces trois hommes (aucune fonction au registre) comme
+    // Helfer (Meldung 10), et le Bahnarzt ne les ferme plus. « Les mêmes documents » qui bloquent le grand groupe
+    // sont donc ici un Pflicht que la décision ne touche pas (l'Arbeitserlaubnis) ; le Bahnarzt est mesuré en dessous.
+    const krank = [{ typ: "krank", status: "genehmigt", mitarbeiterId: "ma-ted",
+      von: "2026-08-03", bis: "2026-08-03", name: "Timon Neuber" }];
+    const ktx = porte({ typen: [TYP_ERLAUBNIS], antraege: krank });
     const b = kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: ktx }, {});
     expect(b.gesperrt.personen[0].name,
       "le seul malade passe devant les deux bloques par les memes documents")
@@ -150,6 +155,16 @@ describe("UNIT · la porte repond, et sa reponse ne se jette plus sur le pas", (
     // et le grand groupe garde l'ordre des Stammdaten a l'interieur de lui-meme
     expect(b.gesperrt.personen.slice(1).map((p) => p.name))
       .toEqual(["Dorian Hellmann", "Milan Alder"]);
+    // 10.11.2026 — le Bahnarzt manquant : sans fonction demandée (Helfer), seul le malade reste écarté ; demandés
+    // comme Sipo, les trois sont de nouveau fermés par le document.
+    const arzt = porte({ typen: [TYP_BAHNARZT], antraege: krank });
+    const alsHelfer = kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: arzt }, {});
+    expect(alsHelfer.gesperrt.personen.map((p) => p.name)).toEqual(["Timon Neuber"]);
+    expect(alsHelfer.gesperrt.nachCode[SPERRE.DOKUMENT] || 0, "aucun refus pour document").toBe(0);
+    for (const fn of ["200 HELFER", "250 BAE", "300 SAS"])
+      expect(kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: arzt }, { funktion: fn }).gesperrt.nachCode[SPERRE.DOKUMENT] || 0, fn).toBe(0);
+    const alsSipo = kandidatenBefund(semaine(), 0, { ...CTX, tuerKontext: arzt }, { funktion: "100 SI" });
+    expect(alsSipo.gesperrt.nachCode[SPERRE.DOKUMENT]).toBe(3);
   });
 
   it("un predicat d'appelant qui ne dit rien est compte AINSI — on ne lui invente pas de motif", () => {
