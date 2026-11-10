@@ -4,7 +4,7 @@ Bänke: `src/__tests__/lot-l-sicherheit/` (PGlite; `LOTL_OHNE=1` spielt sie ohne
 
 ## Reihenfolge
 
-Code in Produktion (nur `supabase/functions/admin-accounts` ist betroffen: Edge Function neu ausrollen) → Migrationen
+Code in Produktion (betroffen: die Edge Functions `admin-accounts` und `notify` neu ausrollen — `notify` verträgt die fehlende Migration: ohne `20261111111800` zählt die Drossel nicht und der Versand läuft wie bisher) → Migrationen
 Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nicht und verträgt jeden Zwischenstand.
 
 | Migration | Was | Sofort wirksam | Rückweg |
@@ -16,6 +16,8 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 | `20261111111400` | `med_maske()`, `med_stueck_verdeckt()`: kein EXECUTE mehr für `authenticated` (nur die DEFINER-Richter rufen sie) | ja | `grant execute on function public.med_maske(), public.med_stueck_verdeckt(text, text, text, text, boolean) to authenticated;` |
 | `20261111111500` | Trigger `trg_16_dispoprofile_fremd_fest` auf `app_state` (nur `state:dispoprofiles`) | nein — Schalter | `drop trigger trg_16_dispoprofile_fremd_fest on public.app_state;` |
 | `20261111111600` | `eigene_mitarbeiter_id()`, `app_state_drole()`: nichts mehr für ein deaktiviertes Profil | nein — Schalter | die Körper aus `20260717000000` / dem letzten Stand neu anlegen |
+| `20261111111700` | Projektor `zeitbefunde` (`app_state_ma_zeitbefunde_sicht`, ein Zweig mehr in `app_state_ma_projektion`) | nein — unscharf | Teil „ma“ der Spec entfernen (unten) |
+| `20261111111800` | Trigger `trg_01_fremder_absender_fest` auf `notifications`; `edge_drossel_zaehlen` + CHECK kennen `notify` | Trigger: nein — Schalter; Drossel: ja (Edge `notify`) | `drop trigger trg_01_fremder_absender_fest on public.notifications;` |
 
 ## Schalter `ln_einreichen_streng` (AUS = Standard, kein Eintrag)
 
@@ -70,4 +72,42 @@ insert into public.app_config (key, value) values ('read_from', '{"inaktiv_ohne_
 on conflict (key) do update set value = public.app_config.value || excluded.value;
 -- zurück:
 update public.app_config set value = value - 'inaktiv_ohne_identitaet' where key = 'read_from';
+```
+
+## Schalter „zeitbefunde nur eigene“ (unscharf = Standard)
+
+Unscharf: wie heute — `app_state_eigen_lesen('state:zeitbefunde')` gibt einem Mitarbeiter alle Zeitbefunde (ohne €).
+Scharf: er erhält nur die eigenen (`person.maId` = seine Akte; ohne `maId`: sein Name), weiter ohne €.
+
+```sql
+update public.app_state_eigen_spec
+   set spec = spec || jsonb_build_object('ma', jsonb_build_object('projektor', 'zeitbefunde', 'ohne', spec -> 'ohne'))
+ where grundschluessel = 'state:zeitbefunde';
+-- zurück:
+update public.app_state_eigen_spec set spec = spec - 'ma' where grundschluessel = 'state:zeitbefunde';
+```
+
+Vor dem Scharfschalten prüfen (lesend): Zeitbefunde ohne `maId` — sie hängen dann am Namen.
+
+```sql
+select count(*) filter (where nullif(btrim(coalesce(e.value #>> '{person,maId}', '')), '') is null) as ohne_ma_id, count(*) as alle
+  from public.app_state a, jsonb_each(a.value::jsonb) e where a.key = 'state:zeitbefunde';
+```
+
+## Schalter `glocke_fremde_fest` (AUS = Standard)
+
+AUS: wie heute. EIN: ein Mitarbeiter-Konto ersetzt keine Glocke gleicher Kennung mehr, die ein anderer Absender oder der
+Server (ohne Absender) gestellt hat — in beiden Türen (`glocke_senden`, Edge `notify`). Das Büro bleibt unberührt.
+
+```sql
+insert into public.app_config (key, value) values ('read_from', '{"glocke_fremde_fest": "ein"}')
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- zurück:
+update public.app_config set value = value - 'glocke_fremde_fest' where key = 'read_from';
+```
+
+Vor EIN prüfen (lesend): alte Glocken ohne Absender, die ein Mitarbeiter noch aktualisieren würde.
+
+```sql
+select typ, count(*) from public.notifications where absender_id is null and quelle_id is not null group by 1 order by 2 desc;
 ```

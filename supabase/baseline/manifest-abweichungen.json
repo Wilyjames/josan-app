@@ -100,6 +100,18 @@
     "20261111111600": [
       "koerper:app_state_drole()",
       "koerper:eigene_mitarbeiter_id()"
+    ],
+    "20261111111700": [
+      "funktion:app_state_ma_zeitbefunde_sicht(p_wert jsonb, p_ma_id text, p_ma_name text)",
+      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
+      "koerper:app_state_ma_zeitbefunde_sicht(p_wert jsonb, p_ma_id text, p_ma_name text)"
+    ],
+    "20261111111800": [
+      "constraint:edge_drossel.edge_drossel_bereich_check",
+      "funktion:notification_fremder_absender_fest()",
+      "koerper:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)",
+      "koerper:notification_fremder_absender_fest()",
+      "trigger:notifications.trg_01_fremder_absender_fest"
     ]
   }
 }
