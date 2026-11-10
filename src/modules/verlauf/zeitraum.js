@@ -70,7 +70,7 @@ export function verlaufSpanne(periode, { tag, woche, monat, jahr } = {}) {
     const kw = Number(m[2]);
     if (kw < 1 || kw > 53) return {};
     const mo = montagDerKW(Number(m[1]), kw);
-    if (!mo) return {};
+    if (!mo || isoWeek(mo) !== kw) return {};   // rev-verlauf V3 : « 2025-W53 » n'existe pas (2025 n'a que 52 KW) — pas la KW1 de 2026 en silence
     const so = new Date(mo); so.setDate(mo.getDate() + 6);
     return { von: isoDay(mo), bis: isoDay(so) };
   }
