@@ -42,6 +42,16 @@
       "index:team_gruppen_anfrage_einmal",
       "koerper:team_gruppe_anlegen_einmal(p_name text, p_typ text, p_mitglieder uuid[], p_anfrage uuid)",
       "spalte:team_gruppen.anfrage"
+    ],
+    "20261110111000": [
+      "funktion:alle_kanal_profil_lesen_schlank()",
+      "funktion:dispo_gruppe_lesen_schlank(p_seit timestamp with time zone)",
+      "funktion:team_bilder_lesen(p_gruppen uuid[], p_dispo boolean, p_alle boolean)",
+      "funktion:team_gruppen_meine_schlank()",
+      "koerper:alle_kanal_profil_lesen_schlank()",
+      "koerper:dispo_gruppe_lesen_schlank(p_seit timestamp with time zone)",
+      "koerper:team_bilder_lesen(p_gruppen uuid[], p_dispo boolean, p_alle boolean)",
+      "koerper:team_gruppen_meine_schlank()"
     ]
   }
 }
