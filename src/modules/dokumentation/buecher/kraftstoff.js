@@ -179,7 +179,7 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
           euro(summe(sortiert, (v) => v.betragGesendet)), "", "", euro(summe(sortiert, (v) => v.belegBetrag)),
           String(rund2(summe(sortiert, (v) => v.liter))), "", euro(summe(sortiert, (v) => v.differenz)), "", "", ""] }));
     }
-    const saldo = (S.bewegungen || []).filter((b) => b && (b.maId === (l[0] && l[0].maId) || personName(b) === name));
+    const saldo = (S.bewegungen || []).filter((b) => b && ((l[0] && l[0].maId != null && b.maId === l[0].maId) || personName(b) === name));   // mod-dokumentation 6 (11.11.2026) : `null === null` n'est pas « le même homme » (forme S112-6)
     bloecke.push(postenTabelle("Zusammenfassung " + name, [
       ["Vorgänge im Zeitraum", l.length], ["Beantragt", euro(summe(l, (v) => v.betragBeantragt))], ["Freigegeben", euro(summe(l, (v) => v.betragFreigegeben))],
       ["Ausgezahlt", euro(summe(l, (v) => v.betragGesendet))], ["Belege", euro(summe(l, (v) => v.belegBetrag))], ["Differenz", euro(summe(l, (v) => v.differenz))],
