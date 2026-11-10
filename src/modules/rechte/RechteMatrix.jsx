@@ -36,11 +36,11 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
   const [scharfGelesen, setScharfGelesen] = useState([]);
 
   useEffect(() => rechteAbonnieren(() => setStand((n) => n + 1)), []);
-  useEffect(() => {
-    if (!supabase) return;
-    supabase.from("rechte_katalog").select("recht, art, gruppe, label, erklaerung, standard, unentziehbar")
-      .then(({ data }) => { if (Array.isArray(data)) setServerKatalog(data); })
-      .catch(() => {});
+  useEffect(() => {   // REV-RECHTE-1111 : die Antwort eines alten Clients (supabase gewechselt, Schirm verlassen) überschreibt den Katalog nicht mehr
+    if (!supabase) return undefined; let weg = false;
+    Promise.resolve(supabase.from("rechte_katalog").select("recht, art, gruppe, label, erklaerung, standard, unentziehbar"))
+      .then(({ data }) => { if (!weg && Array.isArray(data)) setServerKatalog(data); })
+      .catch(() => {}); return () => { weg = true; };
   }, [supabase]);
 
   useEffect(() => {
