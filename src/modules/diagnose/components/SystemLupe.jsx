@@ -252,7 +252,7 @@ export function Warteschlange({ wartend = null, fremd = null, verworfen = null }
             <div key={e.key} className="kf-item">
               <div className="kf-item-h">
                 <b className="kf-item-t" title={z.roh}>{z.was}</b>
-                <span className="fns">{ts(e.ts ? new Date(e.ts).toISOString() : null)}</span>
+                <span className="fns">{ts(e.ts || null)/* revue 11.11 : un ts illisible ne lève plus (toISOString) — tsLabel rend "" et l'on écrit « — » */}</span>
               </div>
               <div className="kf-item-z">
                 <span>{z.warum}</span>
