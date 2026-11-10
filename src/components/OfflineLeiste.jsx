@@ -387,16 +387,16 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
     } finally { setBusy(false); }
   };
 
-  return (
+  const ohneAuto = teilAb.filter((x) => x.teilAutoAus).length; const autoOffen = Math.max(0, offen - ohneAuto); return (   // mod-components 16 : ce qui ne repartira PAS seul n'est pas promis « automatisch gesendet »
     <div data-anker="mitarbeiter-hors-ligne" className="off-leiste no-print" role="status" aria-live="polite"
       style={{ background: online ? C.amber : C.slate }}>
       <span className="off-punkt" />
       <b>{online ? tt("Wieder online") : tt("Kein Netz")}</b>
       <span>
-        {offen
-          ? `${offen} ${offen === 1 ? tt("Änderung wartet") : tt("Änderungen warten")} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`
+        {autoOffen
+          ? `${autoOffen} ${autoOffen === 1 ? tt("Änderung wartet") : tt("Änderungen warten")} — ${tt("nichts geht verloren, sie werden automatisch gesendet.")}`
           : tt("Deine Eingaben werden gespeichert und später gesendet.")}
-      </span>
+      </span>{ohneAuto > 0 && <span className="off-alt" data-testid="offline-nicht-auto">{ohneAuto} {ohneAuto === 1 ? tt("Eingabe konnte nicht gesendet werden") : tt("Eingaben konnten nicht gesendet werden")}. {tt("Automatisch wird es nicht mehr versucht.")}</span>}
       {/* ============================================================
           05.09.2026 · S85 — LE BANDEAU DISAIT L'ÉCRITURE, JAMAIS LA LECTURE.
 
