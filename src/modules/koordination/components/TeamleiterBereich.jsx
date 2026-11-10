@@ -15,7 +15,7 @@ import { useMemo, useRef, useState } from "react"; import { secIkone } from "../
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { isoDay, dateLabel } from "../../../lib/dates.js";
+import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { clean, prozent } from "../../../lib/format.js";
 // 04.09.2026 (14 h 25/14 h 30) — la boite de la maison : le Teamleiter LIT les
 // rapports des Abteilungen exactement comme la GF les lit.
@@ -801,7 +801,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
       {(t.statusVerlauf || []).length > 0 && (() => {
         const l = t.statusVerlauf[t.statusVerlauf.length - 1];
         return <div className="fns">🕓 {tt(statusInfo(l.von).label)} → {tt(statusInfo(l.nach).label)}
-          {l.wer ? ` · ${l.wer}` : ""} · {String(l.ts).slice(0, 16).replace("T", " ")}</div>;
+          {l.wer ? ` · ${l.wer}` : ""} · {berlinZeit(l.ts)}</div>;   // 11.11.2026 (mod-koordination 03) : l'heure de BERLIN, comme le BerichtLeser (BUGS-947 S139-5) — plus le tampon UTC brut
       })()}
       <div className="kf-lt-akt taa-akt no-print">
         {/* 17.09.2026 — `blockiert` sort de cette garde : la reprise d'une tâche
