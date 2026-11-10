@@ -267,7 +267,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
           <div className="hint" style={{ marginTop: 10 }}>
             {entschieden.map((f) => (
               <div key={f.antragId} className="abw-fg-entschieden">
-                {FREIGABE_ZEICHEN[f.status] || "·"} <b>{f.maName}</b> · {tagLabel(f.von)} —
+                {FREIGABE_ZEICHEN[f.status] || "·"} <b>{f.maName}</b> · {tagLabel(f.von)}{f.bis && f.bis !== f.von ? ` – ${tagLabel(f.bis)}` : ""} —{/* audit 10.11 Urlaub m6 : la période entière, pas son premier jour */}
                 {" "}{tt(FREIGABE_WORT[f.status] || f.status || "")}
                 {f.entschiedenVon ? ` · ${f.entschiedenVon}` : ""}
                 {f.grund ? ` · „${f.grund}“` : ""}
