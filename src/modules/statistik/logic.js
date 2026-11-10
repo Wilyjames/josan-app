@@ -898,7 +898,7 @@ export function positionenDerPeriode(positionen = [], periode, ankerIso) {
     // LAUF 4 · ST-06 : un TAUX (€/Einsatztag, €/Einsatz) sans rythme vaut à partir du mois de sa date
     // (∩ von/bis, guelltigBis) dans CHAQUE période qui le croise — plus seulement celle de sa date.
     // Période entamée : `satzAb`/`satzBis` bornent la base (satzBasisImFenster). Σ mois = Jahr.
-    if (pf && kp && kp.satzModus === "satz" && (!kp.rhythmus || kp.rhythmus === "einmalig") && ISO_RE.test(clean(kp.datum))) {
+    if (pf && kp && kp.satzModus === "satz" && kp._wiederkehrend) continue; if (pf && kp && kp.satzModus === "satz" && ISO_RE.test(clean(kp.datum))) {   // mod-statistik 28 (11.11.2026) : un Satz AVEC rythme suit la même règle (ses occurrences dépliées ne comptent pas, la première porte sa date de début) — avant, « monatlich ab Juni » valait l'année ENTIÈRE en vue Jahr (janvier–mai compris), juin–décembre en Σ mois, et les seules semaines d'échéance en vue Woche
       // Au MOIS près (décision B.stat, Wortlaut muet) : la date d'un taux ancre son mois entier,
       // comme l'ont toujours lu Monat/Jahr (n°85, kosten-chemins ③) ; le début et la fin se
       // posent au 1er du mois de la date et au dernier jour du mois de guelltigBis/bis.

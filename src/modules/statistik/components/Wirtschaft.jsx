@@ -34,7 +34,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js";
+import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 import { tt } from "../../../i18n.js";
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
@@ -113,7 +113,7 @@ function StufenKarte({ summe, anker, ton }) {
           {teile.map((t, i) => (
             <li key={(t.id || "?") + ":" + i} className={t.erreichbar ? "" : "wis-ohne-id"}
               data-anker={anker + ".beleg"} data-beleg-art={t.art} data-beleg-id={t.id || ""}>
-              <span className="wis-beleg-art">{tt(t.art || "Beleg")}</span>
+              <span className="wis-beleg-art">{tt(wortAus(BELEG_ART_WORT, t.art) || "Beleg")}</span>
               <span className="wis-beleg-id">{t.id || tt("ohne Kennung")}</span>
               <span className="wis-beleg-label">{tt(t.label || "")}</span>
               <Betrag posten={t} anker={anker + ".beleg-betrag"} />
@@ -618,7 +618,7 @@ function WirtschaftInhalt({ ctx }) {
               ))}
               {szErgebnis.abgelehnt.map((s, i) => (
                 <li key={"x" + i} className="wis-ohne-id" data-anker="wirtschaft.simulator.abgelehnt">
-                  {tt(s.art || "Szenario")}: {tt(s.grund)}
+                  {tt(wortAus(SZENARIO_WORT, s.art) || "Szenario")}: {tt(s.grund)}
                 </li>
               ))}
             </ul>
@@ -638,7 +638,7 @@ function WirtschaftInhalt({ ctx }) {
             <JosanWahl className="inp" value={form.besitzerRolle}
               onChange={(e) => setForm((f) => ({ ...f, besitzerRolle: e.target.value }))}
               data-anker="wirtschaft.befund.besitzer">
-              {BESITZER.map((r) => <option key={r} value={r}>{tt(r)}</option>)}
+              {BESITZER.map((r) => <option key={r} value={r}>{tt(wortAus(DROLE_LABEL, r))}</option>)}
             </JosanWahl></label>
           <label className="field"><span>{tt("Frist")}</span>
             <DatumFeld value={form.frist} data-anker="wirtschaft.befund.frist"
@@ -688,10 +688,10 @@ function WirtschaftInhalt({ ctx }) {
                     {tt(b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese")}
                   </span>
                   <b>{b.titel}</b>
-                  <span className="wis-befund-st">{tt(b.status)}</span>
+                  <span className="wis-befund-st">{tt(wortAus(BEFUND_STATUS_WORT, b.status))}</span>
                 </div>
                 <div className="wis-befund-zeile">
-                  <span>{tt("Eigentümer")}: {tt(b.besitzerRolle)}</span>
+                  <span>{tt("Eigentümer")}: {tt(wortAus(DROLE_LABEL, b.besitzerRolle))}</span>
                   <span>{tt("Frist")}: {b.frist}</span>
                   <span>{tt("Nachweis")}: {b.nachweis}</span>
                   <span>{b.betrag == null ? tt("Betrag unbekannt") : euro(b.betrag)}</span>
@@ -712,7 +712,7 @@ function WirtschaftInhalt({ ctx }) {
                     data-anker="wirtschaft.befund.aufgabe-id">{tt("Aufgabe")} {b.aufgabeId}</span>}
                   {b.status !== "abgeschlossen" && b.status !== "zurueckgenommen" && <>
                     <input className="inp num wis-nachher" inputMode="decimal"
-                      placeholder={tt("Ergebnis nachher")}
+                      placeholder={tt("Ergebnis nachher")} aria-label={tt("Ergebnis nachher")}
                       value={nachher[b.id] == null ? "" : nachher[b.id]}
                       onChange={(e) => setNachher((n) => ({ ...n, [b.id]: e.target.value }))}
                       data-anker="wirtschaft.befund.nachher" />

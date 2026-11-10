@@ -29,3 +29,17 @@ export const KAT_LABEL = {
   kraftstoff: "Kraftstoff (tatsächlich ausgezahlt)",
   frei: "Freie Kategorien",
 };
+
+// mod-statistik 13 (11.11.2026) — LES MOTS DE L'ÉCRAN « WIRTSCHAFT » ET DU COCKPIT. Ils affichaient les CLÉS du
+// magasin (« IN_ARBEIT », « lnb », « hotel_statt_fahrten », « erloes », « kostenposition ») — même famille que
+// W5/W8 du Wirtschaftsbuch. Une clé inconnue reste lisible telle quelle (jamais vide).
+export const BEFUND_STATUS_WORT = { offen: "Offen", in_arbeit: "In Arbeit", abgeschlossen: "Abgeschlossen", zurueckgenommen: "Zurückgenommen" };
+export const SZENARIO_WORT = { hotel_statt_fahrten: "Hotel statt Fahrten", stundensatz: "Stundensatz", fehlende_rechnung: "Fehlende Rechnung", frei: "Freies Szenario" };
+export const BEREICH_WORT = { lohn: "Lohn", kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", unterkunft: "Unterkunft", material: "Material", erloes: "Erlös", sonstiges: "Sonstiges" };
+export const BELEG_ART_WORT = { rechnung: "Rechnung", rechnung_fehlt: "Rechnung fehlt", kosten: "Kosten", kostenposition: "Kostenposition", rentabilitaet: "Rentabilität",
+  erloes_fakturiert: "Erlös fakturiert", erloes_eingegangen: "Erlös eingegangen", erbracht: "Erbracht, nicht fakturiert", baustelle: "Baustelle",
+  geschaetzt: "Geschätzt", punktuell: "Punktuell", nicht_zugeordnet: "Nicht zugeordnet", betrag_unbekannt: "Betrag unbekannt", regel_fehlt: "Regel fehlt",
+  bestaetigt: "Bestätigt", hypothese: "Hypothese", einsatz: "Einsatz", schaetzung: "Schätzung", eigene: "Eigene Kosten" };
+/** Le mot d'une clé dans une table, sinon la clé elle-même. */
+export const wortAus = (tabelle, schluessel) => (tabelle && Object.prototype.hasOwnProperty.call(tabelle, schluessel) ? tabelle[schluessel] : (schluessel || ""));
+

@@ -31,7 +31,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
-import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { BEREICH_WORT, wortAus } from "../kostenKategorien.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -751,7 +751,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <span>❗ {e.problem}</span>
                 <span>👤 {e.verantwortlich}</span>
                 {e.frist && <span>📅 {e.frist}</span>}
-                <span>🧩 {e.bereich}</span>
+                <span>🧩 {tt(wortAus(BEREICH_WORT, e.bereich))}</span>
                 {+e.kostenAktuell > 0 && <span>💸 {tt("kostet aktuell")}: {euro(+e.kostenAktuell)}</span>}
                 {e.vertrauen && <span>🎯 {tt("Vertrauen")}: {tt(e.vertrauen)}</span>}
               </div>
@@ -833,7 +833,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               <label>{tt("Bereich")}
                 <JosanWahl className="inp" value={neuForm.bereich} onChange={(e) => setNeuForm({ ...neuForm, bereich: e.target.value })}>
                   {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
-                    <option key={b} value={b}>{b}</option>)}
+                    <option key={b} value={b}>{tt(wortAus(BEREICH_WORT, b))}</option>)}
                 </JosanWahl></label>
               <label>{tt("Ersparnis-Potenzial €/Monat")}
                 <ZahlFeld className="inp" geld value={neuForm.potenzialKosten}
@@ -883,15 +883,15 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             <label className="lbl">{tt("Betrag")} (€)
               <ZahlFeld className="inp w-betrag" geld placeholder="€"
                 value={simForm.betrag} onChange={(e) => setSimForm({ ...simForm, betrag: e.target.value })} /></label>
-            <JosanWahl className="inp w-kurz" value={simForm.art}
+            <JosanWahl className="inp w-kurz" aria-label={tt("Art der Maßnahme")} value={simForm.art}
               onChange={(e) => setSimForm({ ...simForm, art: e.target.value })}>
               <option value="kosten">{tt("Ersparnis (Kosten −)")}</option>
               <option value="erloes">{tt("Mehrerlös (+)")}</option>
             </JosanWahl>
-            <JosanWahl className="inp w-kurz" value={simForm.bereich || "sonstiges"}
+            <JosanWahl className="inp w-kurz" aria-label={tt("Bereich")} value={simForm.bereich || "sonstiges"}
               onChange={(e) => setSimForm({ ...simForm, bereich: e.target.value })}>
               {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
-                <option key={b} value={b}>{b}</option>)}
+                <option key={b} value={b}>{tt(wortAus(BEREICH_WORT, b))}</option>)}
             </JosanWahl>
             <button className="btn-ghost sm" onClick={() => {
               if (!simForm.label.trim() || !(+simForm.betrag > 0)) return;
@@ -915,7 +915,7 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <span className="grow">{s.label} → {euro(s.ergebnis)} · {prozent(s.marge)} · {tt(STATUS_WORT[s.status])}</span>
               </div>))}
             <div className="uk-fakten" style={{ marginTop: "var(--sp-2)" }}>
-              <span>🧩 {tt("betroffene Module")}: <b>{[...new Set(massnahmen.map((m) => m.bereich || "sonstiges"))].join(", ")}</b></span>
+              <span>🧩 {tt("betroffene Module")}: <b>{[...new Set(massnahmen.map((m) => m.bereich || "sonstiges"))].map((b) => tt(wortAus(BEREICH_WORT, b))).join(", ")}</b></span>
               <span className="fns">⚠ {tt("operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen")}</span>
             </div>
           </>}
