@@ -237,7 +237,7 @@ export default function JosanWahl({
       <Ausloeser {...(lesen ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined } : { type: "button", disabled })} ref={knopf} className="jw-knopf"
         title={disabled ? tt("Gesperrt") : undefined} {...reste}
         aria-haspopup="listbox" aria-expanded={offen} aria-controls={offen ? blattId : undefined}
-        onClick={lesen && disabled ? undefined : basculer} onKeyDown={taste}>
+        onClick={lesen && disabled ? undefined : basculer} onKeyDown={lesen && disabled ? undefined : taste}>
         {/* Wortlaut 474 : au téléphone, un libellé long s'ellipse ; le title le
             dit en entier (une liste ne coupe jamais sans le dire). */}
         <span className={"jw-wert" + (gewaehlt ? "" : " jw-leer")}
