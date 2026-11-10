@@ -748,7 +748,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
         a = await lnAnfrageRepository.anfordern({
           key: box.key, tag: week.tag, bi: box.bi, titel: box.title, anr: box.anr,
           von: iso(box.von), bis: iso(box.bis), wer,
-          empfaenger: v.personen, ganzesTeam: v.ganzesTeam,
+          empfaenger: v.personen, ganzesTeam: v.ganzesTeam, clientRequestId: `anf:${box.key}:${((queryClient.getQueryData(LNANFRAGE_QK) || []).find((x) => x && x.key === box.key && x.status === "offen") || {}).mahnungen ?? "neu"}`,   // MOD-LN 1111 · 24 : la clef du geste vient de l'état VU — un double tap n'est plus une « Erinnerung kritisch »
         });
       } catch (e) {
         toast && toast(String((e && e.message) || e), "err");
@@ -1226,7 +1226,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // laissait, sur un refus, un chantier sans facture au plan et une
       // Zuordnung intacte au magasin.
       try {
-        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), tage: e.tage, nr: e.rechnr });
+        await rechnungRepository.aufheben({ key: e.key, akteur: ref.current.akteur, baustelle: e.title, grund: String(ja.text || "").trim(), nr: e.rechnr, tage: e.tage });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
         return;

@@ -69,7 +69,7 @@ describe("MOD-LN 1111 · factures, recettes, Tankbelege", () => {
     const neu = (await verlauf()).filter((e) => e.aktion === "rechnung_zuordnung_aufgehoben");
     expect((await verlauf()).length - n0).toBe(1);
     expect(neu[neu.length - 1] || neu[0]).toMatchObject({ grund: "falsche Baustelle" });
-    expect(lies("hooks.js"), "le hook passe la Nr. du Kasten").toContain("tage: e.tage, nr: e.rechnr });");
+    expect(lies("hooks.js"), "le hook passe la Nr. du Kasten").toContain("nr: e.rechnr, tage: e.tage });");
     // Témoin : sans Nr. et sans entrée, il n'y a rien à détacher — aucune ligne (Gate Sweep ⑦).
     const n1 = (await verlauf()).length;
     await rechnungRepository.aufheben({ key: "02.11-08.11.26|3", akteur: "LN", baustelle: "B", grund: "x" });

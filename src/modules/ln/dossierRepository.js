@@ -45,7 +45,7 @@ import { clean } from "../../lib/format.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { abschlussRepository } from "../abschluss/repository.js"; import { monatSicherGelesen, MONAT_UNLESBAR } from "../abschluss/monatUnlesbar.js";   // H3 (06.11.2026)
 import { notificationsRepository } from "../notifications/repository.js";
-import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusVonRec } from "./dossier.js";
+import { LN_STATUS_NEU, statusBekannt, uebergangErlaubt, dossierStatusMitBox, dossierMeta } from "./dossier.js";
 import { lnMonatAusKey, lnRecMitInhalt } from "./logic.js";
 
 export const LN_DOSSIER_KEY = "state:ln"; // le magasin v1, inchangé
@@ -150,7 +150,7 @@ const _roh = {
     // Sinon `dossierStatusVonRec({})` = « angefordert » et reposer
     // « entwurf » sur ce jour serait refusé.
     const alt = lnRecMitInhalt(frisch[k]);
-    const vorher = alt ? dossierStatusVonRec(alt) : null;
+    const kT = k.split("|"), kD = Number(kT.pop()), vorher = alt ? dossierStatusMitBox(alt, frisch[`${kT.join("|")}|box`], kD) : null;   // MOD-LN 1111 · 22 : un jour accepté par son Leistungszeitraum EST accepté — il s'archive
     // ⑦⑧ Le deuxième clic ne réécrit rien et ne sonne pas : même adresse,
     //     même phase. Ce n'est pas une erreur — c'est un rejeu.
     if (alt && clean(alt.phase) === p) return { key: k, phase: p, unveraendert: true };
@@ -174,7 +174,7 @@ const _roh = {
       await notificationsRepository.sende({
         id: glockenId(k), an: "dispo:lnb", typ: "ln_phase",
         prioritaet: p === "rueckgabe_erhalten" ? "wichtig" : "normal",
-        titel: `Leistungsnachweis: ${p}`,
+        titel: `Leistungsnachweis: ${dossierMeta(p).label || p}`,   // MOD-LN 1111 · 23 : le mot de l'état, pas son code (« rueckgabe_erhalten »)
         text: [k, clean(grund)].filter(Boolean).join(" · "),
         ziel: { view: "ln", unteransicht: "dossier", lnKey: k },
       });
