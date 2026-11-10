@@ -318,7 +318,7 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
   if (!t) return sag(STIMME_GRUND.LEER);
   if (wartet) wartet();   // une lecture neuve remplace celle qui attendait
 
-  const sprechen = () => {
+  const sprechen = (grund = STIMME_GRUND.FEHLER) => {   // revue 11.11 : un échec = UN motif (après l attente : keine_stimme)
     try {
       w.speechSynthesis.cancel();
       const u = new w.SpeechSynthesisUtterance(t);
@@ -344,7 +344,7 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
       u.onend = () => { if (onEnde) { try { onEnde(); } catch { /* l'appelant ne casse pas la voix */ } } };
       w.speechSynthesis.speak(u);
       return true;
-    } catch { return sag(STIMME_GRUND.FEHLER); }
+    } catch { return sag(grund); }
   };
 
   let liste;
@@ -359,7 +359,7 @@ export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null,
   wartet = ab;
   const los = () => {
     if (fertig) return; ab();
-    if (!sprechen()) sag(STIMME_GRUND.KEINE_STIMME);
+    sprechen(STIMME_GRUND.KEINE_STIMME);   // revue 11.11 : avant, « fehler » PUIS « keine_stimme » — deux motifs pour un échec
   };
   try { w.speechSynthesis.addEventListener("voiceschanged", los, { once: true }); }
   catch { /* un moteur sans écouteur : la borne s'en charge */ }

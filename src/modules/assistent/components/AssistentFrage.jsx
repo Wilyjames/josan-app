@@ -26,7 +26,7 @@
 //  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
 import { useEffect, useRef, useState } from "react"; import { usePasstPlatzhalter } from "../../../lib/feldPassung.js";
-import { tt, ttFor } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
+import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
@@ -98,10 +98,10 @@ function geraeteSpeicher() {
   try { return typeof window !== "undefined" && window.localStorage ? window.localStorage : null; } catch { return null; }
 }
 
-const zeitText = (iso, sprache) => {
+const zeitText = (iso) => {   // revue 11.11 : l heure se lit en de-DE (activeLocale), pas dans la langue du profil
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  try { return d.toLocaleTimeString(sprache, { hour: "2-digit", minute: "2-digit" }); } catch { return ""; }
+  try { return d.toLocaleTimeString(activeLocale(), { hour: "2-digit", minute: "2-digit" }); } catch { return ""; }
 };
 
 /** Un bloc de faits : son titre et son compteur, ses cartes, ses noms en
@@ -216,7 +216,7 @@ function VerstandenLeiste({ eintrag, onKorrektur }) {
 }
 
 /** Une réponse entière, à l'anatomie du concept. */
-function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, onKorrektur,
+function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, onKorrektur,
   relais = null, onRelais = null }) {
   const { f } = eintrag;
   const g = gliedern(f);
@@ -226,7 +226,7 @@ function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVors
       <header className="ja-antwort-kopf">
         <span className="ja-marke" aria-hidden="true">{tt("J")}</span>
         <span className="ja-wer">Josan</span>
-        <span className="ja-zeit">{zeitText(eintrag.zeit, sprache)}</span>
+        <span className="ja-zeit">{zeitText(eintrag.zeit)}</span>
         {kannLesen ? (
           <button type="button" className={"ja-ic" + (spricht ? " ja-ic-an" : "")} data-anker="assistent.vorlesen"
             aria-pressed={spricht} title={tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen")}
@@ -414,7 +414,7 @@ export default function AssistentFrage({
       return;
     }
     const fragtKi = !!ki && !ohneKi && !kiSatz && !e.erkannt && kiBereitFuer(ki); if (dauerId && !fragtKi) dauerGetan(dauerId);   // audit 11.11 : le tour d'un Dauerauftrag ne se solde qu'après la lecture de l'IA
-    const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (fragtKi) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, dauerId, handbuchStatt: () => { const h = handbuchAntwort(q, e, sprache); if (h) { if (dauerId) dauerGetan(dauerId); merken(q, h, null); } return h; } }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache) : null;
+    const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (fragtKi) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, dauerId, handbuchStatt: () => { const h = handbuchAntwort(q, e, sprache); if (h) { if (dauerId) dauerGetan(dauerId); merken(q, h, (jetzt || new Date()).toISOString()); } return h; } }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache) : null;
     zaehler.current += 1;
     const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || f, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
     if (!ersetzt) setErgebnis(null);   // revue 11.11 : idem (« Die Anfrage ist gesendet » disparaissait au retour de l IA)
