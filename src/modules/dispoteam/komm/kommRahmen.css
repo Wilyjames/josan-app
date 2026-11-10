@@ -1540,3 +1540,12 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 @media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
   #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail{transition:none}
 }
+/* … et un PETIT REPÈRE au bord gauche quand le menu est caché (Wilfrid : « petit repère quand même ») : une languette fine
+   (4 × 32), grise quand tout est lu, VERTE dès qu'une rubrique a un compteur, ROUGE s'il y a une Anforderung en retard
+   (compteur data-r="1"). Elle s'efface quand le menu est sorti. */
+@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail::after{content:"";position:absolute;top:22px;left:100%;width:4px;height:32px;border-radius:0 4px 4px 0;background:var(--km-linie);pointer-events:none;transition:opacity .2s ease}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:has(.rb .c)::after{background:var(--wa-knopf);height:40px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:has(.rb .c[data-r="1"])::after{background:var(--st-gefahr,#c0392b)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible))::after{opacity:0}
+}

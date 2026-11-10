@@ -118,6 +118,11 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
     expect(H).toContain("{display:flex;position:absolute;top:0;bottom:0;left:0;z-index:40;background-color:var(--flaeche);transform:translateX(-100%);");
     expect(H).toContain(P + " .app #rail::before{content:\"\";position:absolute;top:0;bottom:0;left:100%;width:10px}");   // la bande de survol
     expect(H).toContain(P + " .app #rail:is(:hover,:has(:focus-visible)){transform:none;");   // un clic ne la retient pas, Tab oui
+    // « petit repère quand même » : une languette au bord, grise / verte (non-lu) / rouge (retard), effacée quand le menu sort
+    expect(H).toContain(P + " .app #rail::after{content:\"\";position:absolute;top:22px;left:100%;width:4px;height:32px;");
+    expect(H).toContain(P + " .app #rail:has(.rb .c)::after{background:var(--wa-knopf);height:40px}");
+    expect(H).toContain(P + ' .app #rail:has(.rb .c[data-r="1"])::after{background:var(--st-gefahr,#c0392b)}');
+    expect(H).toContain(P + " .app #rail:is(:hover,:has(:focus-visible))::after{opacity:0}");
     expect(H).not.toMatch(/!important/);
   });
 });
