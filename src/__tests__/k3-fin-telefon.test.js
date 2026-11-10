@@ -31,12 +31,13 @@ function regeln(css) {
 const rs = regeln(REFONTE_CONTROLLING_CSS);
 
 describe("K3 fin-telefon · Finanzen, Erlös je Baustelle", () => {
-  const anf = app.findIndex((l) => l.includes("{rowsB.map(r=>{const kastenNr="));
+  // audit 10.11 Écrans m9 (lot « reste ») — verrou réécrit, aussi strict : la liste passe par la recherche (rowsB.filter(bstTrifft)).
+  const anf = app.findIndex((l) => l.includes("{rowsB.filter(bstTrifft).map(r=>{const kastenNr="));
   const ende = app.findIndex((l, n) => n > anf && l.includes("{!rowsB.length&&<Empty>"));
 
   it("① la liste des chantiers est enveloppée par .fin-bst-liste, ouverte avant le map et fermée juste après", () => {
     expect(anf).toBeGreaterThan(0);
-    expect(app[anf]).toMatch(/<div className="fin-bst-liste">\{rowsB\.map\(r=>\{/);
+    expect(app[anf]).toMatch(/<div className="fin-bst-liste">\{rowsB\.filter\(bstTrifft\)\.map\(r=>\{/);
     expect(app[ende - 1].trim()).toBe("</div>);})}</div>");
   });
 
