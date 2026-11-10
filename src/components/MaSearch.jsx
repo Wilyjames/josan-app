@@ -15,7 +15,7 @@ import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
 import { lesbar } from "../lib/farbeLesbar.js";
 
-const norm = (s) => String(s || "").toLowerCase(); const KEINE = [];   // REV-COMPONENTS 5 : un défaut `[]` neuf à chaque rendu relançait toute la recherche au simple survol d'une ligne (useMemo)
+const norm = (s) => String(s || "").toLowerCase();
 
 /** La recherche, en fonction pure (sortie du composant à l'identique, 08.11 MA-C2) :
  *  MaSearch et la feuille de la palette (modules/ma-suche/MaC2Suche.jsx)
@@ -79,7 +79,7 @@ export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], ma
     return out.slice(0, 40);
 }
 
-export default function MaSearch({ data, name, antraege = KEINE, onNavigate, onClose }) {
+export default function MaSearch({ data, name, antraege = [], onNavigate, onClose }) {
   const material = useMaterial();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 });

@@ -19,14 +19,14 @@ import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
 import { aktenRepository, AKTEN_QK } from "../modules/projekte/repository.js";
 import { dokumenteListeAbfrage } from "../lib/dokument/listenLeser.js";   // K3-SCHALTER-D2 : têtes sous tables
 
-const norm = (s) => String(s || "").toLowerCase(); const KEINE = [];   // REV-COMPONENTS 5 : un défaut `[]` neuf à chaque rendu relançait toute la recherche au simple survol d'une ligne (useMemo)
+const norm = (s) => String(s || "").toLowerCase();
 
 // n°281 : `fin` descend jusqu'ici — les factures saisies A LA MAIN vivent là,
 // et seul le registre importé (`rechnreg`) était relu par la loupe.
 // 07.10.2026 · clause 407, lot N3 : `schirme` (le menu du profil) et
 // `entscheidungen` (la file du profil) entrent dans la loupe ; `onFragen`
 // passe la phrase à Josan quand rien ne répond.
-export default function GlobalSearch({ data, antraege = KEINE, rechnreg = null, fin = null, allow = KEINE, onNavigate, onClose,
+export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin = null, allow = [], onNavigate, onClose,
   schirme = null, entscheidungen = null, onFragen = null,
   // Lot N4 : les favoris et les récents de l'appareil, montrés avant la
   // première lettre ; `onOrt(pfad)` relit l'adresse dans la coque.
