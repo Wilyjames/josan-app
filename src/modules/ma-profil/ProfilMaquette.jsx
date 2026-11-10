@@ -127,7 +127,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
   const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
-  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false);
+  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), nwSendetRef = useRef(false), pwSendetRef = useRef(false);
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
@@ -179,7 +179,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const saveGeb = () => { const v = gebV == null ? (me.geburtstag || "") : gebV; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!", () => setGebV(null)); };
   const saveNotfall = () => {
     const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(refNfT.current ? refNfT.current.value : "");
-    if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, me.notfallTel || ""); });
+    if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, formatTel(me.notfallTel)); });
   };
   // ---------- Verfügbarkeit (AV-01) ----------
   const cycVerf = (iso) => {
@@ -195,13 +195,13 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (nurLesen) return sperrHinweis();
     const n = clean(qn); if (!n) { markBad("nwN"); return toast(tt("Bezeichnung angeben"), "warn"); }
     if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
-    try {
+    if (nwSendetRef.current) return; nwSendetRef.current = true; try {   // AUDIT 1111 : double tap = UN Nachweis (l'écriture est asynchrone)
       let fileId, fname;
       if (qf) { const pf = await prepFile(qf, 1400); fileId = uid(); await saveFile(fileId, pf); fname = pf.name; }
       const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: uid(), maId: me.id, name: n, ablauf: qd || "", fileId, fname })), "state:qualis");
       if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
       setQn(""); setQd(""); setQf(null); toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"));
-    } catch (err) { toast(err.message, "err"); }
+    } catch (err) { toast(err.message, "err"); } finally { nwSendetRef.current = false; }
   };
   const angefordert = glocken.filter((n) => n.typ === "dokument_angefordert" && !n.gelesen_am);
   // ---------- Lohnabrechnungen (ST-03) ----------
@@ -227,9 +227,9 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (viewAs) return sperrHinweis();
     if (p1.length < 6) { markBad("pw1"); return toast(tt("Passwort: mindestens 6 Zeichen"), "warn"); }
     if (p1 !== p2) { markBad("pw2"); return toast(tt("Passwörter stimmen nicht überein"), "warn"); }
-    setBusyPw(true); const { error } = await supabase.auth.updateUser({ password: p1 }); setBusyPw(false);
-    if (error) return toast(error.message, "warn");
-    setP1(""); setP2(""); toast(tt("Passwort geändert"));
+    if (pwSendetRef.current) return; pwSendetRef.current = true; setBusyPw(true); let error;   // AUDIT 1111 : un appel qui LÈVE ne laisse plus le bouton sur « … » ; double tap = un appel
+    try { ({ error } = await supabase.auth.updateUser({ password: p1 })); } catch (e) { error = e || {}; } finally { pwSendetRef.current = false; setBusyPw(false); }
+    if (error) return toast(error.message || tt("Speichern fehlgeschlagen"), "warn"); setP1(""); setP2(""); toast(tt("Passwort geändert"));
   };
   const pushUmschalten = async () => {
     if (viewAs || pushBusy) return;
@@ -347,7 +347,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const t0 = today0();
   const tage = Array.from({ length: 21 }, (_, i) => new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + i));
   const meineVerf = (verf || {})[me.id] || {};
-  const vPlus = Object.values(meineVerf).filter((x) => x === "plus").length, vNein = Object.values(meineVerf).filter((x) => x === "nein").length;
+  const vPlus = tage.filter((d) => meineVerf[isoDay(d)] === "plus").length, vNein = tage.filter((d) => meineVerf[isoDay(d)] === "nein").length;   // AUDIT 1111 : les 21 jours AFFICHÉS, pas les marques passées du magasin
   const fs = ui.fsProzent || 100;
 
   const sFoto = (
@@ -397,7 +397,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </span>
           <span className="mx-tx">
             <b>{monthLabel(l.monat)}{k === 0 && lohnNeu ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
-            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts).slice(0, 10)) : l.fname}</small>
+            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>
           </span>
           <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button>
           <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button>
@@ -440,7 +440,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </div>)}
         {meineQ === null ? <div className="mx-none">{tt(QUALIS_UNGELESEN_TEXT)}</div> : meineQ.length ? meineQ.map((q) => {
           const dl = q.ablauf ? berlinTageDiff(t0, q.ablauf) : null;
-          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
+          const [c, lab] = dl == null ? ["p", tt("ohne Ablauf")] : dl < 0 ? ["r", tt("abgelaufen")] : dl <= 30 ? ["o", dl === 0 ? tt("läuft heute ab") : `noch ${dl} ${dl === 1 ? "Tag" : "Tage"}`] : ["g", "gültig"];
           return <div className="mx-mat" key={q.id}>
             <span className="mx-tx">
               <b>{q.name}</b>
@@ -467,7 +467,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
               <small className="mx-prof-sm mx-prof-sm-m">{qf ? tt("bereit") : tt("Foto oder PDF")}</small>
             </span>
           </button>}
-          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => setQf(e.target.files?.[0] || null)} />}
+          {!nurLesen && <input type="file" accept="image/*,application/pdf" hidden ref={refDatei} onChange={(e) => { setQf(e.target.files?.[0] || null); e.target.value = ""; }} />}
           {!nurLesen && <button className="mx-btn pri full" data-anker="mitarbeiter-nachweise" onClick={addQuali}>{tt("Speichern")}</button>}
         </div>
       </div>
@@ -538,7 +538,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </label>
         <label className="mx-fld">
           {tt("Notfallkontakt — Telefon")}
-          <input id="nfT" ref={refNfT} defaultValue={me.notfallTel || ""} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
+          <input id="nfT" ref={refNfT} defaultValue={formatTel(me.notfallTel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
         </label>
         {!nurLesen && <button className="mx-btn line full" onClick={saveNotfall}>{tt("Speichern")}</button>}
         <p className="mx-hint2">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</p>
@@ -562,8 +562,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           })}
         </div>
         <div className="mx-vleg">
-          <span className="mx-b"><i>✚</i>{vPlus} {tt("Tage möchte arbeiten")}</span>
-          <span className="mx-r"><i>✕</i>{vNein} {tt("Tage nicht verfügbar")}</span>
+          <span className="mx-b"><i>✚</i>{vPlus} {vPlus === 1 ? tt("Tag möchte arbeiten") : tt("Tage möchte arbeiten")}</span>
+          <span className="mx-r"><i>✕</i>{vNein} {vNein === 1 ? tt("Tag nicht verfügbar") : tt("Tage nicht verfügbar")}</span>
         </div>
         <p className="mx-hint2">{tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}</p>
       </div>
