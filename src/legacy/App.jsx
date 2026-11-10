@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"; import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
-import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
+import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx"; import UrlaubArbeitHinweis from "../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -5875,7 +5875,7 @@ function Dispo(props){
             lieu d'en recopier une seconde dans LohnMonatView : deux
             navigations divergeraient au premier deep-link ajouté d'un seul
             côté — la leçon écrite en tête de `oeffneZiel`. */}
-        {view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><LohnkostenAblage {...props} drole={drole}/><LohnMonatView {...props} oeffneZiel={oeffneZiel}
+        {view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnkostenAblage {...props} drole={drole}/><LohnMonatView {...props} oeffneZiel={oeffneZiel}
           onKlaerung={zbKlaerungOeffnen}/></>}
         {view==="loehne"&&<><LohnBetragHinweis drole={drole}/><LohnSaetzeView {...props} satzZiel={satzZiel}/></>}
         {/* P7 (Wortlaut §24/§11) : profil LOHN optimisé — calcul automatique
@@ -5888,7 +5888,7 @@ function Dispo(props){
             Lohn-Manager jusqu'à l'agrégateur du module. Sans lui, cette entrée
             payait la PROPOSITION du système pendant que la Zeiterfassung
             montrait le DÉCOMPTE — deux vérités pour un mois de paie. */}
-        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg}
+        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg}
           befund={props.befund} tabZiel={tabFuer(tabZiel,"lohnauto")}
           setStammdaten={props.setStammdaten} mutiereStammdaten={props.mutiereStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel} onVorschau={setLohnVorschau}/></>}
         {view==="finanzen"&&<FinanzenView {...props} goto={go}/>}
@@ -21336,7 +21336,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
         // par une journée de bureau n'est pas un congé pris. Même autorité que
         // le Nachweis, pour que les deux écrans disent le même nombre.
         const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,
-          schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,konto)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris
+          schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,konto),einsaetze:allEinsaetze(data)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris · audit 10.11 Urlaub B1 : un jour travaillé non plus
         const genU=urlaubGenommenEffektiv(konto,belegtU);
         const usedThis=genU.effektiv;
         const uebertrag=uebertragGueltig(konto,now)?(+konto.uebertrag||0):0;

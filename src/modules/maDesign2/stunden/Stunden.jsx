@@ -201,7 +201,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const anz = urlaubAnspruchAnzeige(konto, std);
   const yr = anzJ.uebernommen ? now.getFullYear() : (kontoRoh.jahr || now.getFullYear());
   const total = anz.wert == null ? 0 : anz.wert;
-  const belegtU = belegteTageAusFakten({ ma, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, konto) });
+  const belegtU = belegteTageAusFakten({ ma, antraege: antraegeU, buero: bueroU, schulungen: (vwMa.schulungen || []), feiertage: feiertageFuerKonto(data && data.stammdaten, konto), einsaetze: all });   // audit 10.11 Urlaub B1 : un jour travaillé (Schicht payée) n'est pas un jour de congé pris
   const genU = urlaubGenommenEffektiv(konto, belegtU); const usedThis = genU.effektiv;
   const uebertrag = uebertragGueltig(konto, now) ? (+konto.uebertrag || 0) : 0;
   const restA = urlaubRestAnzeige(konto, now, std, belegtU); const rest = restA.wert;
