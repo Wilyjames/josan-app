@@ -28,7 +28,7 @@
 //  sont trois choses différentes, et c'est tout le sujet.
 // ============================================================
 import { lehrenFuer, LEHRE_BEREICHE } from "../../lib/erfahrung/lehren.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { blockHatEinsatz } from "../../lib/woche.js";   // rev-erfahrung F17 : la MÊME règle « Kasten actif » que `aktiveBaustellenNamen`
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -105,18 +105,18 @@ export function lektionenFuerLage(lehren, { baustellen = [] } = {}) {
 }
 
 /** Les chantiers d'une semaine, avec leur client — ce que l'écran passe à la
- *  fonction ci-dessus. Lecture du plan, sans juger : `weekEinsaetze` n'est pas
- *  appelée ici, parce que les titres et les clients d'un Kasten se lisent
- *  directement et qu'un Einsatz par personne en rendrait autant de copies. */
+ *  fonction ci-dessus. rev-erfahrung F17 : seuls les Kästen qui portent un Einsatz (`blockHatEinsatz`, la règle de
+ *  `aktiveBaustellenNamen`) et seulement leurs jours NON storniert (n°116 : storniert = storniert partout) — sinon la
+ *  Lage comptait les leçons d'un Kasten vide ou annulé que la bande ne montre pas. Un client se lit sur un jour
+ *  non storniert ; un Kasten du même nom sans client prend celui d'un Kasten frère. */
 export function baustellenDerWoche(week) {
   if (!week || !Array.isArray(week.blocks)) return [];
-  const aus = new Map();
+  const aus = new Map(), storno = (d) => !!d && txt(d.status) === "Storniert";
   for (const b of week.blocks) {
-    if (!b) continue;
-    const name = txt((b.titles || []).find(Boolean));
-    if (!name) continue;
-    const kunde = txt((b.days || []).map((d) => d && d.kunde).find(Boolean));
-    if (!aus.has(name.toLowerCase())) aus.set(name.toLowerCase(), { name, kunde });
+    const days = b && Array.isArray(b.days) ? b.days : [], name = b ? txt((b.titles || []).find(Boolean)) : "";
+    if (!name || !blockHatEinsatz({ days: days.map((d) => (storno(d) ? null : d)), pers: (b.pers || []).map((p) => ({ ...(p || {}), perDay: ((p && p.perDay) || []).map((x, i) => (storno(days[i]) ? null : x)) })) })) continue;
+    const kunde = txt(days.filter((d) => d && !storno(d)).map((d) => d.kunde).find((k) => txt(k))), alt = aus.get(name.toLowerCase());
+    if (!alt) aus.set(name.toLowerCase(), { name, kunde }); else if (!alt.kunde && kunde) alt.kunde = kunde;
   }
   return [...aus.values()];
 }

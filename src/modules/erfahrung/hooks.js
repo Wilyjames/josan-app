@@ -13,7 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { erfahrungsQuellenLesen } from "../../lib/erfahrung/lesen.js";
 import { lehrenRepository } from "../../lib/erfahrung/repository.js";
 import { LEHREN_QK } from "../../lib/erfahrung/lehren.js";
-import { lektionenFuerLage } from "./lageQuellen.js";
+import { lektionenFuerLage } from "./lageQuellen.js"; export { baustellenDerWoche } from "./lageQuellen.js";   // rev-erfahrung F17 : l'hôte de la Lage lit les chantiers ET leur client au même endroit que le crochet
 
 export const ERFAHRUNG_QK = ["erfahrung", "quellen"];
 
