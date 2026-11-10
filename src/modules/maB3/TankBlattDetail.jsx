@@ -25,7 +25,7 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
             {(a.nummer ? a.nummer + " · " : "") + anfrageTitel(a)}
           </b>
           <small>
-            {zeit ? new Date(zeit).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : ""}
+            {zeit && !isNaN(new Date(zeit).getTime()) ? new Date(zeit).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : ""}
           </small>
         </span>
         <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>

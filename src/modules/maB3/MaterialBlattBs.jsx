@@ -54,7 +54,7 @@ export default function MaterialBlattBs({ mein = [], artikelVon = () => null, on
                   </span>
                   <span className="mx-tx">
                     <b>
-                      {m.name + " · " + m.menge + " " + (m.einheit || "Stück")}
+                      {m.name + " · " + m.menge + " " + ((a && a.einheit) || m.einheit || "Stück")}
                     </b>
                     <small>
                       {(a ? matArtikelCode(a) : m.artikelId) + (m.seit ? " · seit " + kurzTag(m.seit) : "") + (m.rueckgabeBis ? " · zurück bis " + kurzTag(m.rueckgabeBis) : "")}
