@@ -168,7 +168,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   const naechsteInhalt = n ? (<>
     <span className="sx-eyebrow">
       <span className={"sx-live" + (n.heute ? "" : " sx-live-ruhig")} aria-hidden="true" />
-      {tt(n.heute ? "Heute im Einsatz" : "Nächste Schicht")}
+      {tt(n.heute || (cd && cd.art === "laeuft") ? "Heute im Einsatz" : "Nächste Schicht")}
       {cd ? <span className={"sx-countdown sx-countdown-" + cd.art} data-anker="start.ma.countdown">{tt(cd.wort)}{cd.wert ? ` ${cd.wert}` : ""}</span> : null}
     </span>
     <b className="sx-held-ort">{n.baustelle || tt("Baustelle offen")}</b>
@@ -202,7 +202,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
           {s0 ? <HeuteHeld schicht={s0} me={q.me} jetzt={zeit} nurLesen={q.nurLesen} toast={q.toast}
               onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null}
               zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen ? zuListe.length : null} onUnterschrift={zeige('[data-anker="sakra-mappe-zur-unterschrift"]')} />
-          : q && !heute.length && !(n && n.heute)
+          : q && !heute.length && !(n && n.heute) && !(cd && cd.art === "laeuft")   // P001-2 : une Schicht qui court n'est pas « Heute frei »
             ? <HeuteFreiQuellen naechste={n ? { wochentag: n.wochentag, von: roh && roh.von, baustelle: n.baustelle } : null} onPlan={onPlan} quellen={quellen} />
           : typeof onPlan === "function"
             ? <button type="button" className={"sx-karte sx-held" + (n && n.heute ? " sx-held-heute" : "")} data-anker="start.ma.naechste" onClick={onPlan}>{naechsteInhalt}</button>
