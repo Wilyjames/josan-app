@@ -68,7 +68,7 @@ const invalidiere = () => {
 async function melde(n) {
   try { await notificationsRepository.sende(n); }
   catch (e) { console.warn("[statistik/befunde] notification", e); }
-}
+} export const BEFUND_GLOCKE_OHNE_BETRAG = "v2:befund_glocke_ohne_betrag"; const glockeOhneBetrag = () => { try { return typeof localStorage !== "undefined" && localStorage.getItem(BEFUND_GLOCKE_OHNE_BETRAG) === "1"; } catch { return false; } };   // POUR WILFRID (mod-statistik H6) : interrupteur AUS par défaut — allumé, la cloche du porteur ne porte plus le montant
 
 /** LE VERROU DU MOIS DE PAIE. Un Befund porte un montant et un mois : il
  *  entre dans le tableau économique que la clôture fige. Une date inconnue
@@ -157,7 +157,7 @@ const _befunde = {
       prioritaet: b.ursacheArt === "bestaetigt" ? "wichtig" : "info",
       titel: `Befund ${b.baustelle}: ${b.titel}`,
       text: `${b.ursacheArt === "bestaetigt" ? "Bestätigte Ursache" : "Hypothese"} — `
-        + (b.betrag == null ? "Betrag unbekannt" : euro(b.betrag))
+        + (b.betrag == null ? "Betrag unbekannt" : glockeOhneBetrag() ? "Betrag im Befund" : euro(b.betrag))
         + ` · Frist ${b.frist} · Nachweis: ${b.nachweis}`,
       ziel: { view: "defizit", baustelle: b.baustelle } });
     return b;
