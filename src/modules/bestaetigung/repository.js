@@ -22,7 +22,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js";
+import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js"; import { abbildNachEinfuegen, abbildNachLoeschung, positionsSchluessel, rueckPositionenNachziehen, faellePositionenNachziehen } from "./positionen.js";   // revue 11.11 (D3)
 import { positionsUmbau } from "../../lib/umzug/d6Ziele.js";   // UMZUG U6 R9 : Umnummerierung über den heutigen Weg
 import { isoWeek, montagVonWeekTag, dayDate, dateLabel } from "../../lib/dates.js";
 // AUD-D05-G2-002 (04.11.2026) : le jour de la Schicht, lisible (« Mi 04.11.26 »), pour l'avis de réponse.
@@ -335,6 +335,8 @@ async function rpcWoche({ monday }) {
 // ============================================================
 //  Façade
 // ============================================================
+// revue 11.11 (D3, positionen.js) : les retours (state:warueck) et les cas (state:planungsfaelle) suivent la renumérotation de state:conf2 — sinon « Rückgängig » répond « übersprungen ». Appelé DANS la file de state:conf2 (celle de rueckRepository aussi).
+async function positionenNachziehen(tag, abbildFuer) { const [rueck, faelle] = await Promise.all([sGet(RUECK_KEY, []), sGet(FAELLE_KEY, [])]); const abbild = abbildFuer(positionsSchluessel(rueck, faelle, tag)); const r = rueckPositionenNachziehen(rueck, tag, abbild); const f = faellePositionenNachziehen(faelle, tag, abbild); if (r.geaendert) await sSet(RUECK_KEY, r.liste); if (f.geaendert) await sSet(FAELLE_KEY, f.liste); return { rueck: r.geaendert, faelle: f.geaendert }; }
 const _bestaetigungRepositoryRoh = {
   /** { conf, conf2 } de la semaine `tag` (formes v1 + extension). */
   async list(tag) { return kv.list(tag); },
@@ -522,11 +524,12 @@ const _bestaetigungRepositoryRoh = {
     // ci-dessus l'ignore (elle ne commence pas par `tag + "_"`).
     if (ruf) neu.__verschiebungen = { ...(conf2.__verschiebungen || {}),
       [tag]: { ...rufe, [ruf]: verschoben } };
-    if (!verschoben) { if (ruf) await positionsUmbau(() => sSet(CONF2_KEY, neu)); return 0; }
+    if (!verschoben) { if (ruf) await positionsUmbau(() => sSet(CONF2_KEY, neu)); await positionenNachziehen(tag, () => abbildNachEinfuegen(ab)); return 0; }   // D3 : un retour/cas peut nommer un bloc décalé même sans confirmation à décaler
     await positionsUmbau(() => sSet(CONF2_KEY, neu));   // UMZUG U6 R9 : Duplikation nummeriert um
+    const nach = await positionenNachziehen(tag, () => abbildNachEinfuegen(ab));   // D3
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
       vorher: `b>=${ab}`, nachher: `b>=${ab + 1}`,
-      details: { tag, abBlock: ab, verschoben } });
+      details: { tag, abBlock: ab, verschoben, rueckmeldungen: nach.rueck, faelle: nach.faelle } });
     return verschoben;
   },
 
@@ -570,6 +573,7 @@ const _bestaetigungRepositoryRoh = {
     if (!sauberGrund) return { verschoben: 0, entfernt: 0, refus: "ohne_grund" };
     const conf2 = await sGet(CONF2_KEY, {});
     const r = nachZeilenLoeschungReindexieren({ weekTag: tag, speicher: { [CONF2_KEY]: conf2 || {} } }, bi, pi);
+    const nach = await positionenNachziehen(tag, (sl) => abbildNachLoeschung(nachZeilenLoeschungReindexieren, tag, bi, pi, sl));   // D3 : retours et cas suivent la rangée (le motif est déjà exigé plus haut)
     if (!r.geaendert.length) return r.zahl;
     // La garde d'origine reste en place : elle est CITÉE par le registre
     // (gate-sweep.json, contrôle MISSING REASON) et par le banc du Wortlaut
@@ -582,7 +586,7 @@ const _bestaetigungRepositoryRoh = {
       // étage, et reste dans details pour les lecteurs d'hier.
       ...(sauberGrund ? { grund: sauberGrund } : {}),
       vorher: `b${bi}:p>=${pi}`, nachher: `b${bi}:p>=${pi}-1`,
-      details: { tag, block: bi, zeile: pi, ...r.zahl, ...(sauberGrund ? { grund: sauberGrund } : {}) } });
+      details: { tag, block: bi, zeile: pi, ...r.zahl, rueckmeldungen: nach.rueck, faelle: nach.faelle, ...(sauberGrund ? { grund: sauberGrund } : {}) } });
     return r.zahl;
   },
 };
