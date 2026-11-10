@@ -623,7 +623,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             <div className="ub-meta">
               {z.gesendetAm
                 ? <>📤 {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} · ⏳ {tt("Deadline")}{" "}
-                    {new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" })}
+                    {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}
                     {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
                 : <i>📤 {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
               <span className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
