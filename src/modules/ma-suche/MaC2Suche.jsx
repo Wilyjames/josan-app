@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { useMaterial } from "../material/hooks.js";
-import { maSuchTreffer } from "../../components/MaSearch.jsx";
+import { maSuchTreffer } from "../../components/MaSearch.jsx"; import { aktivIndex, schritt } from "./auswahl.js";
 import "../ma-einreichen/ma-c2-host.css";
 
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
@@ -19,7 +19,7 @@ const SUCHE_IKONE = Object.freeze({
   antr: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm2 16H8v-2h8v2Zm0-4H8v-2h8v2Zm-3-5V3.5L18.5 9H13Z",
 });
 
-export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose, onTaste, inputRef }) {
+export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose, onTaste, inputRef, laedt = false }) {
   const query = String(q || "").trim();
   return (
     <div className="mx-scrim on" onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
@@ -34,13 +34,13 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
         <div className="mx-sh-b">
           <label className="mx-fld">{tt("Suchen")}
             <input ref={inputRef} value={q} onChange={(e) => onQ(e.target.value)} onKeyDown={onTaste}
-              role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
+              role="combobox" aria-autocomplete="list" aria-controls="mas-liste" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
               placeholder={tt("Baustelle, Material, Antrag …")} />
           </label>
-          {query.length >= 2 && !results.length && <p className="mx-hint2">{tt("Nichts gefunden.")}</p>}
+          {query.length >= 2 && !results.length && <p className="mx-hint2">{laedt ? tt("Wird geladen …") : tt("Nichts gefunden.")}</p>}
           {query.length < 2 && <p className="mx-hint2">{tt("Mindestens 2 Zeichen eingeben.")}</p>}
           {results.length > 0 && (
-            <div className="mx-card mx-rows" role="listbox" data-anker="ma-suche-treffer">
+            <div className="mx-card mx-rows" id="mas-liste" role="listbox" aria-label={tt("Suchen")} data-anker="ma-suche-treffer">
               {results.map((r, i) => (
                 <button key={i} id={"mas-opt-" + i} role="option" aria-selected={i === aktiv} className="mx-row"
                   onMouseEnter={() => onAktiv(i)} onClick={() => onWahl(r)}>
@@ -73,18 +73,18 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClo
   const results = useMemo(
     () => maSuchTreffer({ q, weeks, name, antraege, material: { inventar: material.inventar, bewegungen: material.bewegungen } }),
     [q, weeks, name, antraege, material.inventar, material.bewegungen]);
-  const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
+  const aktiv = sel.q === query ? aktivIndex(sel.i, results.length) : 0;
   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
   const waehle = (r) => { if (!r) return; onNavigate && onNavigate(r.tab, r.ziel); onClose && onClose(); };
   const tastatur = (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => Math.min(i + 1, results.length - 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setAktiv((i) => Math.max(i - 1, 0)); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => schritt(i, 1, results.length)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setAktiv((i) => schritt(i, -1, results.length)); }
     else if (e.key === "Enter") { e.preventDefault(); waehle(results[aktiv]); }
   };
   return (
     <div className="ma-c2-hote ma-c2-fix" data-anker="ma-suche">
       <C2SucheBlatt q={q} onQ={setQ} results={results} aktiv={aktiv} onAktiv={setAktiv} onWahl={waehle}
-        onClose={onClose} onTaste={tastatur} inputRef={inputRef} />
+        onClose={onClose} onTaste={tastatur} inputRef={inputRef} laedt={material.laedt} />
     </div>
   );
 }
