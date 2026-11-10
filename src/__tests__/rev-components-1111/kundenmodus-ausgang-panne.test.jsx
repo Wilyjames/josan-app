@@ -13,6 +13,7 @@
 //  mémoire (pas de DOM ici), on tape un mot de passe, on presse
 //  « Entsperren », la porte jette — la panne doit s'afficher.
 // ============================================================
+import process from "node:process";
 import { it, expect, vi } from "vitest";
 
 const zustaende = [];
