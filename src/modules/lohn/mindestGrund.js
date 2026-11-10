@@ -34,10 +34,10 @@ const minutenVon = (m) => { if (m == null || m === "") return null; const n = Nu
 
 /** Öffnet dieses Decompte den Boden (und braucht es also einen Grund) ? `sd` : die Stammdaten (Minijob), `funktion` :
  *  die Funktion der Schicht (Code 999 = Büro). Ohne sd : kein Minijob bekannt — die Pflicht gilt (streng). */
-export function mindestGrundPflicht({ tag, minuten, funktion = "", sd = null, name = "" } = {}) {
+export function mindestGrundPflicht({ tag, minuten, funktion = "", sd = null, name = "", andereMinuten = 0 } = {}) {   // audit 10.11 Lohn m2 : `andereMinuten` — les minutes des AUTRES Schichten du même homme ce jour-là : le plancher se juge par JOUR (mindestJeTag), pas par Schicht
   if (!MINDEST_GRUND_PFLICHT) return false;
   const t = tagIso(tag); if (!t || t < MINDEST_V2_AB) return false;
-  const m = minutenVon(minuten); if (m == null || m <= 0 || m >= MINDEST_TAG_MINUTEN) return false;
+  const m = minutenVon(minuten); if (m == null || m <= 0 || m >= MINDEST_TAG_MINUTEN || m + Math.max(0, +andereMinuten || 0) >= MINDEST_TAG_MINUTEN) return false;
   if (MINDEST_NUR_BAUSTELLE && mindestZeileIstBuero({ funktion: clean(funktion || "") })) return false;
   if (MINDEST_OHNE_MINIJOB && sd && name && mindestIstMinijob(sd, name)) return false;
   return t >= mindestGrundAb(sd);
@@ -52,9 +52,9 @@ export async function mindestStammdatenLesen() {
 }
 export const MINDEST_SD_QK = ["lohn", "mindest-grund-stammdaten"];
 /** Die Porte : prüft mit den gelesenen Stammdaten, wirft den Refus. */
-export async function mindestGrundPruefen({ tag, minuten, funktion = "", person = null, mindestGrund = "" } = {}) {
-  if (!mindestGrundPflicht({ tag, minuten, funktion })) return;   // schnell : kein Boden in Sicht (Stichtag 09.11.2026, früher geht nicht)
+export async function mindestGrundPruefen({ tag, minuten, funktion = "", person = null, mindestGrund = "", andereMinuten = 0 } = {}) {
+  if (!mindestGrundPflicht({ tag, minuten, funktion, andereMinuten })) return;   // schnell : kein Boden in Sicht (Stichtag 09.11.2026, früher geht nicht)
   const sd = await mindestStammdatenLesen();
-  const f = mindestGrundFehler({ tag, minuten, funktion, sd, name: clean((person && person.name) || ""), mindestGrund });
+  const f = mindestGrundFehler({ tag, minuten, funktion, sd, name: clean((person && person.name) || ""), mindestGrund, andereMinuten });
   if (f) throw new Error(f);
 }

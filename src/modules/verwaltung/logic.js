@@ -10,7 +10,7 @@
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
 import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js";
-import { isoDay, berlinDatum } from "../../lib/dates.js";
+import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
 // « 375 HIB » et « HIBA » désignent le même homme sur la même voie).
@@ -21,7 +21,7 @@ import { funktionsCode, funktionsKuerzel, funktionsLabel } from "../../lib/funkt
 // pur (aucun magasin, aucun réseau).
 import { tt } from "../../i18n.js"; import { medizinVerdeckt, maPlanbarVerdeckt } from "./medizinUrteil.js";   // DROITS-FUITES B2 (06.11.2026) : sans dokumente.medizinisch.select, le oui / non du serveur
 // n°235 : UNE seule autorité sur « qu'est devenu ce jour » — celle du Nachweis.
-import { einTagEineKategorie } from "../lohn/nachweis.js"; const TAGE_PUFFER = new Map(); const mitternachtMs = (iso) => { const k = typeof iso === "string" ? iso : null; if (k !== null && TAGE_PUFFER.has(k)) return TAGE_PUFFER.get(k); const d = new Date(iso); let ms = null; if (!isNaN(d)) { d.setHours(0, 0, 0, 0); ms = d.getTime(); } if (k !== null) { if (TAGE_PUFFER.size >= 20000) TAGE_PUFFER.clear(); TAGE_PUFFER.set(k, ms); } return ms; };   // R3.3 P5b : profil Staging — tageBis 193 ms (maPlanbar ← la prévision du plan) : le minuit local d'une échéance déjà lue n'est plus recalculé
+import { einTagEineKategorie, arbeitsTageVon } from "../lohn/nachweis.js"; const TAGE_PUFFER = new Map(); const mitternachtMs = (iso) => { const k = typeof iso === "string" ? iso : null; if (k !== null && TAGE_PUFFER.has(k)) return TAGE_PUFFER.get(k); const d = new Date(iso); let ms = null; if (!isNaN(d)) { d.setHours(0, 0, 0, 0); ms = d.getTime(); } if (k !== null) { if (TAGE_PUFFER.size >= 20000) TAGE_PUFFER.clear(); TAGE_PUFFER.set(k, ms); } return ms; };   // R3.3 P5b : profil Staging — tageBis 193 ms (maPlanbar ← la prévision du plan) : le minuit local d'une échéance déjà lue n'est plus recalculé
 
 // ---------- Jours restants avant une échéance (00:00 local) ----------
 export function tageBis(iso, now = new Date()) {
@@ -1146,7 +1146,7 @@ export function wirksameUrlaubstage(eintrag) {
  *  question finiraient par diverger — c'est le piège du SINGLE_SOURCE.
  *  Sources = celles que le Nachweis lit : Krank/Urlaub approuvés, Büro
  *  VALIDÉ, Schulungen (UP), Feiertage. */
-export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen = [], feiertage = [] }) {
+export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen = [], feiertage = [], einsaetze = null, heute = undefined }) {   // audit 10.11.2026 · Urlaub B1 (décision A) : `einsaetze` (le plan, optionnel) — un jour avec une Schicht PAYÉE (`arbeitsTageVon`, la question de la paie) n'est pas un jour de congé pris : il revient au compte, nommé « Arbeit »
   if (!ma) return {};
   const liste = [];
   for (const b of buero) {
@@ -1189,7 +1189,7 @@ export function belegteTageAusFakten({ ma, antraege = [], buero = [], schulungen
   }
   const out = {};
   for (const e of einTagEineKategorie(liste)) out[e.datum] = e.kuerzel;
-  return out;
+  if (Array.isArray(einsaetze) && Object.values(out).includes("Urlaub")) for (const t of arbeitsTageVon(einsaetze, ma.name, null, heute === undefined ? berlinTag(new Date()) : heute)) if (out[t] === "Urlaub") out[t] = "Arbeit"; return out;
 }
 
 /** Les jours BOOKÉS d'un compte d'Urlaub — tous Anträge confondus, dédoublonnés. */

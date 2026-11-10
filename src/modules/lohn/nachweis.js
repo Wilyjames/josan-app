@@ -22,14 +22,14 @@
 //  « zuschlag » du Wortlaut 46 est supprimé ; la colonne ÜZ du template reste
 //  imprimée, à zéro, comme les autres majorations qu'un mois n'a pas gagnées.
 // ============================================================
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 // n°321 : le Nachweis croise TROIS sources de noms — la cellule du plan
 // (`e.name`, déjà normalisée), les Stammdaten (`ma.name`, brutes) et les
 // Anträge (saisis). La question « est-ce le même homme ? » passe désormais ici
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName, euro } from "../../lib/format.js"; import { krankVerdraengtUrlaub, urlaubUnbezahlt, abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { urlaubStundensatz, urlaubsentgelt13Wochen } from "./urlaubsentgelt.js"; import { mindestJeTag, mindestZeileIstBuero } from "./logic.js"; // 22.10 : le plancher de 8 h — la MÊME règle que la paie, jamais recopiée
-import { feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, lohnStamm, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
+import { statusWirkung, feiertageFuerJahr, prozentSatz, rateFor, zuschlaegeFuer, maByName, lohnStamm, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie, konstatOffen, UEZ_TYP, zuschlagBasisAm } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { absenzBezahlt, maVertragAm, vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat, upRegelNeu, istVollzeit, zuschlagVertragGesperrt, vmaVertragErlaubt } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
@@ -281,7 +281,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     if (!d || isoDay(d).slice(0, 7) !== monat) continue;
     // K-1465 (03.09) : la même question, sous le même nom que la répartition —
     // storniert / gelöscht / non confirmé : dehors. (Prédicat inchangé.)
-    if (!zaehltAlsEinsatz(e)) continue;
+    if (!zaehltAlsEinsatz(e) || e.lohnZaehltNicht) continue;   // audit 10.11 Lohn M1 : `lohnZaehltNicht` (lohnMonatQuelle.js#lohnZaehltMarkiert) — la porte du Lohn-Monat (Bestätigung, pas après aujourd'hui)
     // n°275 : à partir d'ici, `eff` — le réel constaté quand il est tranché,
     // le plan sinon. Toute la ligne (plage, pause, heures, Zuschläge, VMA) se
     // bâtit sur LUI : une heure qui n'a pas été travaillée ne s'imprime pas,
@@ -1148,9 +1148,9 @@ export function einsatzTageVon(einsaetze = [], name, monat) {
   }
   return tage;
 }
-
+/** AUDIT 10.11.2026 · URLAUB B1 — DÉCISION A (Wilfrid) : « le travail l'emporte ». Les jours où CE Mitarbeiter a une Schicht PAYÉE — la même question que la paie : Wirkung `lohn` (storniert / non confirmée / nicht durchgeführt : non), constat D2 pas en suspens, jour passé ou aujourd'hui. Ce jour-là un Urlaub accordé n'est ni payé (ici, `kategorienAusDaten`) ni débité (`verwaltung/logic.js#belegteTageAusFakten` → « Arbeit »), et l'écran le dit (`abwesenheit/arbeitStattUrlaub.js`). */ export function arbeitsTageVon(einsaetze = [], name, monat = null, heute = berlinTag(new Date())) { const tage = new Set(); for (const e of einsaetze || []) { if (!e || !gleicherName(e.name, name)) continue; const w = e.wirk || statusWirkung(e.status); if (!w || !w.lohn || e.lohnZaehltNicht) continue; const d = e.date instanceof Date ? e.date : dayDate(e.monday, e.tag); if (!d || isNaN(d)) continue; const iso = isoDay(d); if ((monat && iso.slice(0, 7) !== monat) || (heute && iso > heute) || konstatOffen(e, null, d)) continue; tage.add(iso); } return tage; }
 export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], buero = [],
-  stundenProTag = 8, feiertage = [], einsaetze = [], sd = null }) {   // 27.10.2026 (R3.2, F1) : `sd` — l'option « Urlaubsentgelt 13 Wochen » se lit dans les Stammdaten
+  stundenProTag = 8, feiertage = [], einsaetze = [], sd = null, heute = undefined }) {   // 27.10.2026 (R3.2, F1) : `sd` — l'option « Urlaubsentgelt 13 Wochen » se lit dans les Stammdaten
   const out = [];
   // n°71 (04.08) : « tout doit remonter dans le Nachweis » — chaque jour
   // Büro VALIDÉ (Bloc 15 : seul le validé fait foi) devient une ligne.
@@ -1171,12 +1171,12 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
       const iso = isoDay(d);
       if (iso.slice(0, 7) === monat) f(iso);
     }
-  }; const urlaubTage = new Set(); for (const u of antraege) if (u && abwesenheitInKraft(u) && u.typ === "urlaub" && !urlaubUnbezahlt(u) && gleicherName(u.name, ma && ma.name)) jeTag(u.von, u.bis, (iso) => urlaubTage.add(iso));   // 27.10.2026 (R3.2)
+  }; let arbeit = null; const urlaubTage = new Set(); for (const u of antraege) if (u && abwesenheitInKraft(u) && u.typ === "urlaub" && !urlaubUnbezahlt(u) && gleicherName(u.name, ma && ma.name)) jeTag(u.von, u.bis, (iso) => urlaubTage.add(iso));   // 27.10.2026 (R3.2)
   for (const a of antraege) {
     if (!abwesenheitInKraft(a) || !gleicherName(a.name, ma && ma.name)) continue;
     const kuerzel = a.typ === "krank" ? "Krank" : a.typ === "urlaub" && !urlaubUnbezahlt(a) ? "Urlaub" : null;   // 27.10.2026 (R3.2) : « Unbezahlt frei » ne se paie pas
     if (!kuerzel) continue; const ue = kuerzel === "Urlaub" && urlaubsentgelt13Wochen(sd) ? urlaubStundensatz({ sd, ma, einsaetze, von: a.von }) : null;   // F1 (option) : § 11 BUrlG, une fois par congé
-    jeTag(a.von, a.bis, (iso) => { if (a.typ === "krank" && !krankVerdraengtUrlaub(a) && urlaubTage.has(iso)) return; out.push({ datum: iso, kuerzel, stunden: stundenProTag, ...(ue && ue.quelle === "13-wochen" ? { satz: ue.satz, satzQuelle: "13-wochen" } : {}) }); });   // sans AU, le jour d'Urlaub reste Urlaub (même règle que le compte)
+    jeTag(a.von, a.bis, (iso) => { if (a.typ === "krank" && !krankVerdraengtUrlaub(a) && urlaubTage.has(iso)) return; if (kuerzel === "Urlaub" && (arbeit || (arbeit = arbeitsTageVon(einsaetze, ma && ma.name, monat, heute === undefined ? berlinTag(new Date()) : heute))).has(iso)) return; out.push({ datum: iso, kuerzel, stunden: stundenProTag, ...(ue && ue.quelle === "13-wochen" ? { satz: ue.satz, satzQuelle: "13-wochen" } : {}) }); });   // sans AU, le jour d'Urlaub reste Urlaub (même règle que le compte)
   }
   for (const s of schulungen) {
     if (s.mitarbeiterId !== (ma && ma.id)) continue;

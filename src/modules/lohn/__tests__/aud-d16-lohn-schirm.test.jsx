@@ -36,7 +36,7 @@ describe("AUD-D16-G5-004 · l'euro des écrans Lohn porte son point de milliers"
       expect(src(p), p).toContain("euroTausend as euro");
     const app = src("src/legacy/App.jsx");
     const v = app.slice(app.indexOf("function LohnMonatView("));
-    expect(v.slice(0, 6000)).toContain("const euro=euroTausend;");
+    expect(v.slice(0, 6000)).toContain('const euro=geldSicht?euroTausend:()=>"—";');   // audit 10.11 Écrans M1 : euroTausend pour qui voit les montants par personne (LOHN_JE_PERSON), « — » sinon
   });
 });
 

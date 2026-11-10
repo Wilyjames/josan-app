@@ -77,7 +77,7 @@
 .maapp .mx-team .mx-sub.mx-team-aus .mx-cav{filter:grayscale(1);opacity:.55}
 .maapp .mx-team .mx-sub.mx-team-aus,.maapp .mx-team .mx-sub.mx-team-aus b,.maapp .mx-team .mx-sub.mx-team-aus .mx-steps2 .mx-on{cursor:default;color:var(--tx-muted)}
 .maapp .mx-team .mx-sub.mx-team-aus .mx-steps2 .mx-on i{background:var(--mx-blass)}
-.maapp .mx-team .mx-sub .mx-team-grund{white-space:normal;color:var(--tx-body);margin-top:calc(var(--sp-1)/2)}
+.maapp .mx-team .mx-sub .mx-team-grund,.maapp .mx-team .mx-sub .mx-team-zeitraum{white-space:normal;color:var(--tx-body);margin-top:calc(var(--sp-1)/2)}
 
 /* fil Disposition : le sujet (Thema) dans la barre d'écriture de la palette */
 /* FIX-TEAM (inventaire 20) : le fil REMPLIT .macontent (qui s'arrête déjà à la barre d'onglets) ; la saisie est collée en bas,

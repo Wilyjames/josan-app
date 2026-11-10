@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -550,8 +550,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 
   const pruefung = useMemo(() => abschlussPruefung({ einsaetze, statusMap, monat: mk,
     offeneIstZeiten, lnState, lohnBlocker: lohnBlocker.gesamt,
-    offeneKlaerungen: offeneKlaerungen.length, nachweisTage }),
-  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage]);
+    offeneKlaerungen: offeneKlaerungen.length, nachweisTage, nurBestaetigt: !!(konfig && konfig.nurBestaetigt) }),
+  [einsaetze, statusMap, mk, offeneIstZeiten, lnState, lohnBlocker, offeneKlaerungen, nachweisTage, konfig]);
 
   // BUGS-947 · S165-2 / S165-5 — LE MOIS D'AVANT EST CELUI DU CALENDRIER,
   // pas « la case précédente de la barre ». `monate` ne liste que les mois
@@ -1362,7 +1362,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
         </td>
         <td className={"r tnum b" + (A.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}
           title={A.auszahlung < 0 ? tt("Die Abzüge übersteigen den Lohn dieses Monats") : ""}>
-          {minus(eur(A.auszahlung))}</td>
+          {minus(eur(A.auszahlung))}{+A.vma > 0 && <div className="hint" data-testid="lohn-vma-zeile" style={{ fontWeight: 400 }} title={tt("Verpflegungsmehraufwand — steuerfrei, nicht im Brutto, wird mit ausgezahlt")}>{tt("davon")} {tt("VMA")} {eur(A.vma)} ({A.vmaTage} {tt(A.vmaTage === 1 ? "Tag" : "Tage")})</div>}</td>{/* audit 10.11 Lohn m4 : Auszahlung = Brutto + VMA − Abzüge (logic.js) — le VMA se nomme sous l'Auszahlung, sinon elle dépassait le Brutto sans raison visible */}
         {/* 04.09.2026 — LA FREIGABE DE CET HOMME, SUR CE MOIS (S24/S40).
             Le clic ne doit pas replier la ligne : `stopPropagation` — la
             rangée entière est un bouton d'ouverture. */}
@@ -1578,7 +1578,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
   );
   // 04.11.2026 · AUD-D16-G5-003 : la part « Aufstockung 8 h » se montre (Verlauf : une colonne quand elle paie ; Monats-Detail : une ligne).
   const miVerlauf = aufstockungAn(verlauf.rows);
-  const detailMindest = useMemo(() => { const mi = mindestJeTag(detail.map((e) => ({ date: e.date, L: e.L })), { name, sonderfaelle }); return (mi.tage.length && +mi.eur > 0) ? mi : null; }, [detail, name, sonderfaelle]);
+  const detailMindest = useMemo(() => { const mi = mindestJeTag(detail, { name, sonderfaelle, sd }); return (mi.tage.length && +mi.eur > 0) ? mi : null; }, [detail, name, sonderfaelle, sd]);   // audit 10.11 Lohn B1 : les lignes ENTIÈRES ({ ...e, L }) et `sd`, comme le Lohn-Monat
   const alleDetails = useMemo(
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: null, statusMap }),
     [einsaetze, sd, konfig, ist, name, statusMap]
@@ -2650,7 +2650,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // 04.11.2026 · AUD-D16-G5-012/-013 : les Einsätze de la paie viennent de
   // `lohnEinsaetzeAus` — la même fonction que la sous-vue de l'App ; elle écarte
   // aussi « Kein Bestellung », remarque de la Dispo écrite comme un nom.
-  const einsaetze = useMemo(() => lohnEinsaetzeAus(data), [data]);
+  const einsaetzeRoh = useMemo(() => lohnEinsaetzeAus(data), [data]);
 
   // ============================================================
   //  05.09.2026 · KONF2 · S06 — LES JOURNÉES DE CHANTIER, PAS LES NOMS.
@@ -2716,9 +2716,9 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // parties avec elle, elle attendait une connexion libre (6 par hôte) ; parties
   // après le premier rendu de MonatTab, elles faisaient une vague de plus.
   useEffect(() => { if (seg === "monat") qc.prefetchQuery(LOHN_KONFIG_Q).then(() => { for (const q of MONAT_VORLADEN) qc.prefetchQuery(q); }); }, [qc, seg]);
+  const { statusMap, confQ } = useLohnStatusMap(data, kfg);   /* AUD-D16-G5-012 : la même carte que la sous-vue de l'App (../lohnMonatQuelle.js) */ const einsaetze = useMemo(() => (kf.laedt ? einsaetzeRoh : lohnZaehltMarkiert(einsaetzeRoh, kfg, statusMap)), [einsaetzeRoh, kf.laedt, kfg, statusMap]);   // audit 10.11.2026 · Lohn M1 : Nachweis, AZK et Lohn-Monat lisent la MÊME porte (« nicht bestätigt: erscheint hier nie ») — l'Einsatz que le Lohn-Monat ne paie pas porte `lohnZaehltNicht` (lohnMonatQuelle.js#lohnZaehltMarkiert)
   const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: abzAntraegeQ.data, verwaltung: abzVwQ.data, sd, einsaetze }),
     [abzAntraegeQ.data, abzVwQ.data, sd, einsaetze]);
-  const { statusMap, confQ } = useLohnStatusMap(data, kfg);   // AUD-D16-G5-012 : la même carte que la sous-vue de l'App (../lohnMonatQuelle.js)
   const fremdJeWoche = useMemo(() => fremdeBestaetigungenJeWoche(data.weeks || [], einsaetze, (confQ.data || {}).conf || {}, (confQ.data || {}).conf2 || {}), [data, einsaetze, confQ.data]);   // 27.10.2026 · Smoke R3
 
   // 05.09.2026 — PREMIUM §7 : un contenu de FORME CONNUE charge en squelette.

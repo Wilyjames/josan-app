@@ -32,6 +32,7 @@
 //  Ein GESCHLOSSENER Wirkungsmonat friert den Entscheid ein (die Porte verweigert) ; wieder geöffnet, änderbar.
 // ============================================================
 
+import { azkImKontoGilt } from "../../lib/lnOptimierung.js";   // audit 10.11 Lohn M3
 export const AZK_ENTSCHEID_ART = "monatsentscheid";
 export const ENTSCHEID_FELDER = Object.freeze(["vormonatAufbau", "abbau"]);
 export const AUFBAU_WAHL = Object.freeze(["auszahlen", "vortragen"]);
@@ -40,6 +41,15 @@ export const ENTSCHEID_TEXT = Object.freeze({
   auszahlen: "Auszahlen im Folgemonat", vortragen: "Auf AZK-Konto vortragen",
   ausgleichen: "Aus AZK-Konto ausgleichen", abbauVortragen: "Nicht ausgleichen (vortragen)",
 });
+// AUDIT 10.11.2026 · LOHN M3 — le texte de l'AZK-Entscheid annonçait l'ancienne règle
+// (« Aufbau wird im Folgemonat ausgezahlt ») pour tous les mois, Décembre et après
+// compris. La règle réelle (Wilfrid 09.11, ①) : à partir du 12.2026 le Aufbau reste au
+// compte (vortragen) par défaut ; il n'est payé (1008) que pour le Mitarbeiter réglé sur
+// « Auszahlen » (Lohn › AZK-Einstellungen). Le texte se lit dans la MÊME règle que le
+// Vorschlag de chaque ligne (`azkImKontoGilt`, lib/lnOptimierung.js), pour le Folgemonat.
+export const AZK_VORSCHLAG_ALT = "Vorschlag nach den Regeln: Aufbau wird im Folgemonat ausgezahlt (Lohnart 1008); aus dem AZK-Konto wird nur in einem Monat unter dem Soll ausgeglichen, sonst wird der Saldo vorgetragen. Der Lohnmanager entscheidet je Monat und Mitarbeiter; Abbau höchstens bis zum Saldo, Konto nie unter 0.";
+export const AZK_VORSCHLAG_VORTRAGEN = "Vorschlag nach den Regeln: Aufbau bleibt im AZK-Konto (vortragen) — ausgezahlt im Folgemonat (Lohnart 1008) nur für Mitarbeiter, bei denen „Auszahlen“ eingestellt ist (Lohn › AZK-Einstellungen); aus dem AZK-Konto wird nur in einem Monat unter dem Soll ausgeglichen, sonst wird der Saldo vorgetragen. Der Lohnmanager entscheidet je Monat und Mitarbeiter; Abbau höchstens bis zum Saldo, Konto nie unter 0.";
+export const azkVorschlagText = (sd, monat) => (azkImKontoGilt(sd, monatVerschieben(monat, 1), null) ? AZK_VORSCHLAG_VORTRAGEN : AZK_VORSCHLAG_ALT);
 export const ENT_MONAT_FEHLT = "Der Monat fehlt (JJJJ-MM)";
 export const ENT_MA_FEHLT = "Mitarbeiter fehlt";
 export const ENT_LEER = "Kein Entscheid eingetragen";

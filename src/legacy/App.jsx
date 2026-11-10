@@ -109,7 +109,7 @@ import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
   VORSCHAU_HORIZONT_MAX, VORSCHAU_HORIZONT_STANDARD } from "../lib/vorschauAblauf.js";
 import Bestaetigen from "../components/Bestaetigen.jsx"; import { kontenAusCache, kontenMerken, kontenCacheBinden } from "../lib/kontenCache.js"; import ZahlFeld from "../components/ZahlFeld.jsx"; import SichtAnker from "../components/SichtAnker.jsx"; import { zahlAnzeige } from "../lib/zahlEingabe.js"; /* AUD-D09-301 (04.11.2026) : la saisie décimale du lot g3 */
 import FrageHost from "../components/FrageHost.jsx";
-import { frage } from "../lib/frage.js";
+import { frage } from "../lib/frage.js"; import { urlaubImVergangenen, URLAUB_VERGANGEN_TEXT } from "../modules/abwesenheit/arbeitStattUrlaub.js";
 // Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
 import { echtzeitSammler, relesenAuftrag, relesenVereinen, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS, invalidierungFuer, echtzeitPlaner, alleDrossel } from "../lib/echtzeitAbgleich.js"; import { einzelLauf, leseBuendel, wochenBehalten, wochenGleich } from "../lib/refreshLauf.js"; import { versionsTout } from "../lib/versionsTout.js";   // EGRESS-TOUT 29.10.2026   // W2 P03
 import { kanalZustand } from "../lib/kanalstatus.js";
@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"; import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
-import { stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
+import { siehtLohnJePerson, schreibRechteAktuell, stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx"; import UrlaubArbeitHinweis from "../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -394,7 +394,7 @@ import { abwesenheitUnentschieden, abwesenheitDatumFehler, DATUM_UNGUELTIG_TEXT,
 // 05.09.2026 · S23 (confirmation KONF2) — le refus d'une date que la maison ne
 // sait pas lire se DIT, avec le champ et la valeur telle qu'elle a été reçue.
 // Le mot vient du module, la valeur se pose à côté : un gabarit ne se traduit pas.
-const datumFehlerWort=(f)=>tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"?"Bis":"Von")+": "+((f&&f.wert)||"");
+const datumFehlerWort=(f)=>f&&f.grund==="bis_vor_von"?tt("Bis-Datum liegt vor Von-Datum."):tt(DATUM_UNGUELTIG_TEXT)+" — "+tt(f&&f.feld==="bis"?"Bis":"Von")+": "+((f&&f.wert)||"");   /* audit 10.11 Urlaub m1 : une période à l'envers se dit comme telle (abwesenheit/logic.js BIS_VOR_VON) */
 // 05.09.2026 · S36, TROISIÈME OUVERTURE (bilan des cent, 5.4 point 7) : la
 // garde du chevauchement était une garde d'ÉCRAN — deux postes à trois
 // secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit
@@ -529,7 +529,7 @@ import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js"; const VertragsWochenstunden=faul(()=>import("../modules/lohn/components/VertragsWochenstunden.jsx")); import { stundenkontoSoll } from "../modules/lohn/vertragsWochen.js";   // 27.10.2026 · Stundenkonto nach Vertrag (Inhaber)
-import { NACHTRAG_SPALTE, mindestJeTag } from "../modules/lohn/logic.js"; import { datevGrundlageCsv } from "../modules/lohn/datevGrundlage.js";   // AUDIT L-B3
+import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/logic.js"; import { datevGrundlageCsv } from "../modules/lohn/datevGrundlage.js";   // AUDIT L-B3
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
 //
@@ -590,7 +590,7 @@ import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBan
   // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
 const MaStellungnahme=faul(()=>import("../modules/notation/components/MaStellungnahme.jsx")); // K3-MA-SCHRITT : nur im Reiter « antr », nicht beim Start
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/errorLog.js";
-import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js";
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js"; import { detailZumZeigen } from "../modules/antraege/logic.js";   // audit 10.11 Urlaub m4
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
@@ -5875,7 +5875,7 @@ function Dispo(props){
             lieu d'en recopier une seconde dans LohnMonatView : deux
             navigations divergeraient au premier deep-link ajouté d'un seul
             côté — la leçon écrite en tête de `oeffneZiel`. */}
-        {view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><LohnkostenAblage {...props} drole={drole}/><LohnMonatView {...props} oeffneZiel={oeffneZiel}
+        {view==="lohnmonat"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnkostenAblage {...props} drole={drole}/><LohnMonatView {...props} oeffneZiel={oeffneZiel}
           onKlaerung={zbKlaerungOeffnen}/></>}
         {view==="loehne"&&<><LohnBetragHinweis drole={drole}/><LohnSaetzeView {...props} satzZiel={satzZiel}/></>}
         {/* P7 (Wortlaut §24/§11) : profil LOHN optimisé — calcul automatique
@@ -5888,7 +5888,7 @@ function Dispo(props){
             Lohn-Manager jusqu'à l'agrégateur du module. Sans lui, cette entrée
             payait la PROPOSITION du système pendant que la Zeiterfassung
             montrait le DÉCOMPTE — deux vérités pour un mois de paie. */}
-        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg}
+        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg}
           befund={props.befund} tabZiel={tabFuer(tabZiel,"lohnauto")}
           setStammdaten={props.setStammdaten} mutiereStammdaten={props.mutiereStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel} onVorschau={setLohnVorschau}/></>}
         {view==="finanzen"&&<FinanzenView {...props} goto={go}/>}
@@ -13164,11 +13164,11 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
   // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
-  const darfEntscheiden=(t)=>t==="krank"
+  const darfEntscheiden=(t)=>((t!=="krank"&&t!=="urlaub")||darfSchreiben("abwesenheit",drole,schreibRechteAktuell()))&&(t==="krank"   /* audit 10.11 Urlaub M3 : Urlaub/Krank s'écrivent dans le domaine `abwesenheit` (roles.js, le Teamleiter l'a perdu le 24.10) — le bouton suit la porte : sans elle, pas de « Genehmigen » qui ne fait rien. Aucun droit ajouté. */
     ?rechtOderStandard("sonder.antrag_krank",drole,["einsatzleiter","chefin","teamleiter","master"])
     :t==="urlaub"
       ?rechtOderStandard("sonder.antrag_urlaub",drole,["chefin","teamleiter","master","lohn","verwaltung"])
-      :rechtOderStandard("sonder.antrag_sonstige",drole,["chefin","teamleiter","master"]);
+      :rechtOderStandard("sonder.antrag_sonstige",drole,["chefin","teamleiter","master"]));
   const[seenAU,setSeenAU]=useState(new Set());const[auVorschau,setAuVorschau]=useState(null);/* 23.10 · Wortlaut : une piece televersee se REGARDE au clic */const nfRegarde=useNachfassRegarde("antrag");/* TRAIN 5 (23.10) : le dernier regard du QM sur chaque Antrag — lu dans state:nachfassen, jamais ecrit dans la demande */
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
@@ -13334,7 +13334,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // (L'ancien message à uid() se doublait à chaque rejeu de la saisie.)
     // Voir docs/R32-ABWESENHEIT.md, ligne « Telefon-Antrag Dispo ».
     setTeName("");setTeVon("");setTeBis("");setTeNotiz("");setTeOffen(false);
-    toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt("Erfasst — wartet auf Entscheidung (GF / Teamleiter)"));
+    toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt(teTyp==="krank"?"Erfasst — wartet auf Entscheidung (Einsatzleitung oder Geschäftsführung)":"Erfasst — wartet auf Entscheidung (Geschäftsführung, Verwaltung oder Lohnbuchhaltung)"));
   };
   // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
   // rendue juste en-dessous) — on les exclut de la liste legacy pour éviter le doublon.
@@ -13502,7 +13502,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     {limited&&darfEntscheiden("krank")&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
     <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
-      sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>
+      sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei Geschäftsführung, Verwaltung oder Lohnbuchhaltung — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>
       {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>☎ {tt("Abwesenheit erfassen")}</button>
       :<div className="tel-form">
         <label>{tt("Mitarbeiter")}
@@ -13537,7 +13537,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
               {/* n°475 (constat VT2609 n°10) : le TYPE est une clef de
                   dictionnaire, le texte de l'homme n'en est pas une. */}
               <div className="antrag-d">{(()=>{const d=antragDetailTeile(a);
-                return <>{d.art?tt(d.art):""}{d.text}</>;})()}</div>{a.typ==="urlaub"&&((st==="eingereicht"||st==="in_pruefung"||st==="rueckfrage")||bezahltNichtVomKonto(a))&&<UrlaubVorschauZeile v={urlaubVorschau(a)} id={a.id}/>}
+                return <>{d.art?tt(d.art):""}{detailZumZeigen(d.text)}</>;})()}</div>{a.typ==="urlaub"&&((st==="eingereicht"||st==="in_pruefung"||st==="rueckfrage")||bezahltNichtVomKonto(a))&&<UrlaubVorschauZeile v={urlaubVorschau(a)} id={a.id}/>}
               <div className="antrag-m">{(a.erstellt||a.ts)?berlinDatum(a.erstellt||a.ts):"—"}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${berlinDatum(a.von)} → ${berlinDatum(a.bis||a.von)}`:""}</div>{(st==="eingereicht"||st==="in_pruefung")&&<NachfassMarke eintrag={(nfRegarde||{})[a.id]} anker="antr.nachgefasst"/>}
               {/* Konzept Optimierung 08.08 §2.4/§3.3 — AVANT de décider, ce
                   que cette absence va toucher, et ce qu'on peut y faire.
@@ -13592,11 +13592,11 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
               {/* S38 (11.09.2026) — SOURCE UNIQUE : l'infobulle reprend mot
                   pour mot la phrase déjà visible une ligne plus haut. Deux
                   formulations pour le même refus feraient deux vérités. */}
-              <button className="ok" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={async()=>{const v=urlaubVorschau(a);if(v&&v.insMinus&&!await frage({titel:tt("Urlaubskonto geht ins Minus"),text:`${a.name||""} · ${tt(vorschauZeile(v))}`,okLabel:tt("Trotzdem genehmigen")}))return;if(a.typ==="krank"){/* AUD-D06-G2-009/-010 (04.11.2026) : une AU se confirme dans une boîte qui nomme ses conséquences — et les Ist déjà saisis ces jours-là repassent à « offen » */const maK=(maByName(data&&data.stammdaten,a.name)||{}).id||null;const kk=krankIstKonflikte({abwesenheit:a,maId:maK,einsaetze:allEinsaetze(data),ist:ist||{},anwesen:anwesen||{}});const impK=abwesenheitsImpakt({abwesenheit:{name:a.name,von:a.von,bis:a.bis||a.von},maId:maK,einsaetze:allEinsaetze(data).map(x=>({name:x.name,baustelle:x.baustelle,datum:isoDay(dayDate(x.monday,x.tag))||null,status:x.status}))});if(!await frage({titel:tt("Krankmeldung bestätigen?"),text:`${a.name||""} · ${berlinDatum(a.von)}${a.bis&&a.bis!==a.von?" – "+berlinDatum(a.bis):""}`,details:krankIstDetails(kk,{auswirkungen:(impK.betroffen||[]).map(b=>tt(b.text))}),gefahr:true,okLabel:tt("Ja, bestätigen")}))return;await setStatus(a.id,"genehmigt");if(kk.length&&setIst){const fr=await sGet("state:antraege",null).catch(()=>null);const jetzt=Array.isArray(fr)?fr.find(x=>x&&x.id===a.id):null;if(jetzt&&jetzt.status==="genehmigt")setIst(p=>krankIstZuruecksetzen(p,kk,{antragId:a.id}));}return;}setStatus(a.id,"genehmigt");}}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
+              <button className="ok" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={async()=>{const v=urlaubVorschau(a);if(v&&v.insMinus&&!await frage({titel:tt("Urlaubskonto geht ins Minus"),text:`${a.name||""} · ${tt(vorschauZeile(v))}`,okLabel:tt("Trotzdem genehmigen")}))return;if(a.typ==="krank"){/* AUD-D06-G2-009/-010 (04.11.2026) : une AU se confirme dans une boîte qui nomme ses conséquences — et les Ist déjà saisis ces jours-là repassent à « offen » */const maK=(maByName(data&&data.stammdaten,a.name)||{}).id||null;const kk=krankIstKonflikte({abwesenheit:a,maId:maK,einsaetze:allEinsaetze(data),ist:ist||{},anwesen:anwesen||{}});const impK=abwesenheitsImpakt({abwesenheit:{name:a.name,von:a.von,bis:a.bis||a.von},maId:maK,einsaetze:allEinsaetze(data).map(x=>({name:x.name,baustelle:x.baustelle,datum:isoDay(dayDate(x.monday,x.tag))||null,status:x.status}))});if(!await frage({titel:tt("Krankmeldung bestätigen?"),text:`${a.name||""} · ${berlinDatum(a.von)}${a.bis&&a.bis!==a.von?" – "+berlinDatum(a.bis):""}`,details:krankIstDetails(kk,{auswirkungen:(impK.betroffen||[]).map(b=>tt(b.text))}),gefahr:true,okLabel:tt("Ja, bestätigen")}))return;await setStatus(a.id,"genehmigt");if(kk.length&&setIst){const fr=await sGet("state:antraege",null).catch(()=>null);const jetzt=Array.isArray(fr)?fr.find(x=>x&&x.id===a.id):null;if(jetzt&&jetzt.status==="genehmigt")setIst(p=>krankIstZuruecksetzen(p,kk,{antragId:a.id}));}return;}if(!(v&&v.insMinus)&&!await frage({titel:tt("Antrag genehmigen?"),text:`${a.name||""} · ${tt(M.label)}`,details:tt(genehmigungDetails(a,v)),okLabel:tt("Ja, genehmigen")}))return;/* audit 10.11 Urlaub m6 : le bouton principal demande, comme « → genehmigen », avec le Rest vorher → nachher */setStatus(a.id,"genehmigt");}}>{a.typ==="krank"?tt("Bestätigen"):tt("Genehmigen")}</button>
               <button className="no" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
-              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</span>)
+              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt(a.typ==="urlaub"?"Entscheidung: Geschäftsführung, Verwaltung oder Lohnbuchhaltung":a.typ==="krank"?"Entscheidung: Einsatzleitung oder Geschäftsführung":"Entscheidung: Geschäftsführung / Teamleiter")}</span>)
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(a.typ==="krank"&&st==="genehmigt"?"Bestätigt":label)}</span>
                 {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>
@@ -16170,7 +16170,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
   for(const k of Object.keys(zuAgg))zuAgg[k]=geldLinie(zuAgg[k]);
   grund=geldLinie(grund);
   zusum=geldLinie(Object.values(zuAgg).reduce((s,v)=>s+v,0));
-  brutto=geldLinie(grund+zusum);const mi8=mindestJeTag(all.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,bef.istFuer(e))})),{name});const mindest8=geldLinie(mi8.eur); // 22.10, ordre de Wilfrid : le plancher de 8 h, par journée — la carte des Sonderfaelle répond par le drapeau de module
+  brutto=geldLinie(grund+zusum);const mi8=mindestJeTag(all.map(e=>mindestZeile(e,lohnVoll(sd,e,e.date,bef.istFuer(e)),bef.istFuer(e))),{name,sd});const mindest8=geldLinie(mi8.eur); // 22.10, ordre de Wilfrid : le plancher de 8 h, par journée — la carte des Sonderfaelle répond par le drapeau de module
   const zuBreak=Object.entries(zuAgg).map(([n,v])=>"<div class=srow><span>"+n+"</span><span>"+eF(v)+"</span></div>").join("");
   const now=new Date().toLocaleDateString(activeLocale());
   const html="<!doctype html><html lang=de><head><meta charset=utf-8><title>Lohnabrechnung "+name+" "+mk+"</title><style>"
@@ -16240,7 +16240,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const befundKarteHier=useMemo(()=>karteOder(befund,{ist}),[befund,ist]);
   // §10 : « Son salaire ne doit pas non plus pouvoir être libéré ou payé tant
   // que la Verwaltung n'a pas validé la situation. » (voir JOSAN-P1-047)
-  const vwLohn=useVerwaltung();const euro=euroTausend;   // 04.11.2026 · AUD-D16-G5-004 : la Summe disait « 2556,80 € » sous la KPI « 2.556,80 € » — l'euro de cette vue porte son point de milliers
+  const vwLohn=useVerwaltung();const geldSicht=siehtLohnJePerson(drole);const euro=geldSicht?euroTausend:()=>"—";   /* audit 10.11 Écrans M1 : la règle déjà écrite (LOHN_JE_PERSON, la garde de Datencenter/Schulungen) — les montants par personne pour Lohn, GF et Admin seuls ; le bandeau 🔒 dit vrai */   // 04.11.2026 · AUD-D16-G5-004 : la Summe disait « 2556,80 € » sous la KPI « 2.556,80 € » — l'euro de cette vue porte son point de milliers
   const sd=data.stammdaten;
   // Un export de paie nomme chaque homme, son Brutto, sa Steuerklasse. La
   // barre gardée du Lohn-Bereich consulte `lohn_export` depuis le 04.09 ;
@@ -16599,7 +16599,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     const L=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e));const o=m[t]=m[t]||{net:0,brutto:0,zu:0,n:0};
     // n°195 : meme regle pour le Verlauf par mois — les heures suivent ce qui
     // est paye, pas ce qui etait prevu.
-    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;(o.r8||(o.r8=[])).push({date:e.date,L});});Object.values(m).forEach(o=>{const mi=mindestJeTag(o.r8,{name:selMa,sonderfaelle:sfall.karte});if(mi.tage.length){o.mindest=mi.eur;o.brutto+=mi.eur;}delete o.r8;}); // 22.10, ordre de Wilfrid : le plancher de 8 h par journée — la semaine porte sa ligne
+    o.n++;o.net+=L.net;o.brutto+=L.total;o.zu+=L.zu.sum;(o.r8||(o.r8=[])).push(mindestZeile(e,L,befundKarteHier.istFuer(e)));});Object.values(m).forEach(o=>{const mi=mindestJeTag(o.r8,{name:selMa,sonderfaelle:sfall.karte,sd});if(mi.tage.length){o.mindest=mi.eur;o.brutto+=mi.eur;}delete o.r8;}); // 22.10, ordre de Wilfrid : le plancher de 8 h par journée — la semaine porte sa ligne
     // n°225 (TEST 45) : les catégories PAYÉES (UP/Krank/Urlaub/Feiertag)
     // entrent AUSSI dans ce Wochen-Verlauf — même pont (kategorienVerlauf →
     // kategorienAusDaten) et même moteur (kategorienLohn) que le Lohn-Monat
@@ -16861,7 +16861,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     <div className="plan-toolbar no-print">
       <JosanWahl className="inp w-name" value={selMa} onChange={e=>setSelMa(e.target.value)}>
         {sd.mitarbeiter.map(m=><option key={m.id} value={m.name}>{m.name}</option>)}</JosanWahl>
-      <button className="btn-dark sm" onClick={()=>{const maP=maByName(sd,selMa);
+      <button className="btn-dark sm" disabled={!geldSicht} title={geldSicht?undefined:tt("Beträge je Person nur für Lohn, Geschäftsführung und Administrator")} onClick={()=>{if(!geldSicht)return;const maP=maByName(sd,selMa);
         // n°225 : la fiche voit les catégories du mois — même pont que le tableau.
         printLohnabrechnung(data,sd,selMa,mk,ist,toast,maP?kategorienAusDaten({monat:mk,ma:maP,antraege:antraege||[],
           schulungen:(vwLohn&&vwLohn.schulungen)||[],feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all,sd}):[],befund);}}>📄 <span>{tt("Lohnabrechnung als PDF")}</span></button>
@@ -16906,7 +16906,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           {zuNames.map(z=><td key={z} className="r b">{(()=>{const s=maMonat.reduce((t,e)=>{const zz=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)).zu.list.find(x=>x.name===z);return t+(zz?geldLinie(zz.eur):0);},0);return s?euro(s):"–";})()}</td>)}
           {/* n°230 : la Summe du mois additionne les TOTAUX AFFICHES de ses lignes — la ligne du plancher (22.10) s'ajoute dessous, à part. */}
           <td className="r pet">{euro(maMonat.reduce((s,e)=>s+einsatzAnzeigeTotal(lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))),0))}</td></tr>
-        {(()=>{const mi8=mindestJeTag(maMonat.map(e=>({date:e.date,L:lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e))})),{name:selMa,sonderfaelle:sfall.karte});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
+        {(()=>{const mi8=mindestJeTag(maMonat.map(e=>mindestZeile(e,lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e)),befundKarteHier.istFuer(e))),{name:selMa,sonderfaelle:sfall.karte,sd});return(mi8.tage.length||mi8.sonder)?<tr className="totrow2"><td className="b" colSpan={5+zuNames.length}>⚐ {tt("Mindestvergütung 8 h (Aufstockung)")} · {fmtH(mi8.minuten)}{mi8.sonder?` · ${mi8.sonder}× ${tt("Sonderfall")}`:""}</td><td className="r pet">{euro(geldLinie(mi8.eur))}</td></tr>:null;})()}
         </tbody></table></div>:<Empty>{tt("In diesem Monat keine Einsätze für")} {selMa}.</Empty>}
     </Sec></>}
     {seg==="regeln"&&<fieldset className="zs-lesend" disabled={!darfZuschlaegeBearbeiten(drole)} style={ZS_FS}>{!darfZuschlaegeBearbeiten(drole)&&<div className="hint">{tt(ZS_NUR_LESEN)}</div>}<ZuschlagConfig sd={sd} setStammdaten={setStammdaten} drole={drole}/></fieldset>}{/* K3-ZUSCHLAG-SAETZE 30.10.2026 : ohne lohn.zuschlaege_bearbeiten LESEND (Rechte-Regel ②) ; Server: 20261031099700 */}
@@ -21336,7 +21336,7 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Wilfrid (
         // par une journée de bureau n'est pas un congé pris. Même autorité que
         // le Nachweis, pour que les deux écrans disent le même nombre.
         const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,
-          schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,konto)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris
+          schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,konto),einsaetze:allEinsaetze(data)});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris · audit 10.11 Urlaub B1 : un jour travaillé non plus
         const genU=urlaubGenommenEffektiv(konto,belegtU);
         const usedThis=genU.effektiv;
         const uebertrag=uebertragGueltig(konto,now)?(+konto.uebertrag||0):0;
@@ -21547,7 +21547,7 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
             langue ; il le relit dans SA langue. Le texte qu'il a écrit, lui,
             ne passe par aucun dictionnaire. */}
         <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{(()=>{const d=antragDetailTeile(a);
-          return <>{d.art?tt(d.art):""}{d.text}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div><AbwesenheitWaechter.Zurueckziehen antrag={a} name={name} toast={toast} nurLesen={nurLesen}/>
+          return <>{d.art?tt(d.art):""}{detailZumZeigen(d.text)}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div><AbwesenheitWaechter.Zurueckziehen antrag={a} name={name} toast={toast} nurLesen={nurLesen}/>
         {/* 05.09.2026 · décision 15 — le seul état dont le nom-machine n'est
             pas un mot allemand. Les cinq autres (« eingereicht », « genehmigt »
             …) sont des clefs i18n depuis toujours ; « rueckfrage » ne l'est
@@ -21943,7 +21943,7 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
     // n'était choisi. Le mot tombe ICI, dans le formulaire, à côté du bouton
     // (n°124) : c'est le seul endroit où il peut encore corriger.
     const dFehler=abwesenheitDatumFehler({typ,von,bis:bis||von});
-    if(dFehler)return setFehler(datumFehlerWort(dFehler));if(von&&bis&&String(bis)<String(von))return setFehler(tt("Bis-Datum liegt vor Von-Datum."));
+    if(dFehler)return setFehler(datumFehlerWort(dFehler));if(von&&bis&&String(bis)<String(von))return setFehler(tt("Bis-Datum liegt vor Von-Datum."));if(typ==="urlaub"&&urlaubImVergangenen(von,isoDay(new Date()))&&!await frage({titel:tt("Urlaub in der Vergangenheit?"),text:tt(URLAUB_VERGANGEN_TEXT),okLabel:tt("Trotzdem senden"),abbrechenLabel:tt("Zurück")}))return;   /* audit 10.11 Urlaub m2 : un congé qui commence avant aujourd'hui (des jours peut-être déjà travaillés) se dit AVANT l'envoi */
     if(typ==="vorschuss"&&!(+betrag>0))return setFehler(tt("Bitte Betrag angeben."));
     if(typ==="tausch"&&!von)return setFehler(tt("Bitte Schicht wählen."));
     // 05.09.2026 · S37 — un « sonstiger Antrag » SANS TEXTE ne dit rien à

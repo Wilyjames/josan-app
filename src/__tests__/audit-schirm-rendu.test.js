@@ -527,6 +527,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
     //  seule façon qu'a un rendu hors ligne de voir un écran s'éteindre.
     const VIDE_PAR_DESSEIN = [
       "abwesenheit/AbwesenheitWaechter",   // rien à signaler → pas de bandeau
+      "abwesenheit/UrlaubArbeitHinweis",   // audit 10.11 Urlaub B1 : `if (!konflikte.length) return null` — sans Urlaub sur un jour travaillé, rien à dire ; sa liste est bancée dans lohn/__tests__/audit1011-urlaub-arbeit-geht-vor (④⑤)
       "abwesenheit/UrlaubGenehmigungZeile", // 30.10.2026 · W1-e : ohne Vorschau `v` (kein Urlaub) nichts; gemalt in abwesenheit/__tests__/k3fix-w1e-urlaub
       "anschlaege/AushangWarnung",         // `if (!offen.length) return null`
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`

@@ -95,8 +95,8 @@ export const kuerzel = (n) => {
 
 /** Status der Karte → [Kartenklasse, Pastillenfarbe, Wort] (Palette : st-g/b/o/p/x). */
 // eslint-disable-next-line react-refresh/only-export-components
-export function kartenStatus(e, bst, { vorbei = false, heute = false } = {}) {
-  if (!e.wirk.zaehlt && !e.unbestaetigt) return ["x", "r", e.wirk.label || "Storniert"];
+export function kartenStatus(e, bst, { vorbei = false, heute = false, abw = null } = {}) {
+  if (!e.wirk.zaehlt && !e.unbestaetigt) return ["x", "r", e.wirk.label || "Storniert"]; if (abw) return ["p", "o", typeof abw === "string" ? abw : "abwesend"];   // audit 10.11 Urlaub M4 : un jour d'absence accordée (Urlaub, Krank — `buildAbsences`, la même table que « nächste Schicht » et la Bestätigung) se DIT sur la carte, jamais « bestätigt »
   if (vorbei) return ["p", "p", "vorbei"];
   const st = (bst && bst.st) || "offen";
   if (st === "bestaetigt") return ["g", "g", heute ? "heute · bestätigt" : "bestätigt"];
@@ -373,7 +373,7 @@ export const mitFunktionsName = (fn, zweit) => {
 
 function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen, antworte }) {
   const { week, data, all, name, ist, lnState, setLnState, setLnForm, nurLesen, toast } = k;
-  const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute });
+  const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw });
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const storno = kl === "x" && !e.wirk.zaehlt;
   const marke = bst.st === "bestaetigt" ? uhrzeitMarke(bst, e) : null;
@@ -530,7 +530,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   const fg = useFg({ me, name, datum: iso, baustelle: e.baustelle });   // Fahrgemeinschaft : la section remplace la pastille « Du fährst / Fahrzeug »
   const heute = iso === heuteIso;
   const vorbei = !!(iso && iso < heuteIso);
-  const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute });
+  const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw });
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const binSakra = !!(sak && gleicherName(sak.name, name));
   const geplant = geplanteSchicht(e);

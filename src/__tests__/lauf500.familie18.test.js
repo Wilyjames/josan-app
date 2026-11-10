@@ -63,7 +63,9 @@ describe("S427→S435 · Schichten, LN, Tankbelege, coûts non attribués", () =
       statusMap: new Map() });
     const b = p.punkte.find((x) => x.id === "bestaetigt");
     expect(b.offen).toBe(2);
-    expect(b.hinweis).toMatch(/ohne dass jemand sie bestätigt hat/);
+    // audit 10.11 Lohn m1 — verrou réécrit, aussi strict : avec « nur bestätigt » (défaut dès qu'il y a une statusMap),
+    // ces heures sont EXCLUES du Lohn-Monat ; le point le dit (l'ancienne phrase reste pour nurBestaetigt:false, banc S188).
+    expect(b.hinweis).toMatch(/werden nicht bezahlt, solange der Mitarbeiter sie nicht bestätigt hat/);
     expect(p.bereit, "on ne ferme pas un mois là-dessus").toBe(false);
   });
   it("8 LN manquants, 12 Tankbelege : chaque manque garde SON chiffre", () => {

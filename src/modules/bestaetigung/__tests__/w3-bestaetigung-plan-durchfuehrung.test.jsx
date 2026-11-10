@@ -106,7 +106,7 @@ describe("W3 · Disposition — le board ne compte que des salariés, et ne rela
     // 04.11.2026 · AUD-D05-G2-008 : le même juge, plus « une absence accordée n'attend pas de réponse ».
     expect(BOARD).toMatch(/const zuErinnern = ub\.zeilen\.filter\(\(z\) => z\.wartend > 0 && nochWartend\(z\)\.length > 0 && frei\(z\.name\)\)/);
     // audit 10.11 (ln m4) : qui a déjà confirmé (bureau, WhatsApp) n'est pas « vorher kann er nicht bestätigen »
-    expect(BOARD).toMatch(/\{z\.wartend > 0 && \(!frei\(z\.name\) && !schonBestaetigt\(z\.name\) \? <span[^>]*ub-erst-senden/);
+    expect(BOARD).toMatch(/\{z\.wartend > 0 && \(!frei\(z\.name\) \? <span[^>]*ub-erst-senden/);
   });
   it("⑦ une semaine sans Schicht ne se dit pas « tout confirmé »", () => {
     expect(BOARD).toContain('{personen.length ? <>✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</> : tt("Keine Schichten in dieser Woche")}');

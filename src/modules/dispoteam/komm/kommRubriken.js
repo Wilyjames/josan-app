@@ -13,7 +13,7 @@ import { zeileZeit, initialen, tyVonArt, TY, tagWort, uhr } from "./kommAnsicht.
 import { ALLE_PROFILE } from "../../../lib/roles.js";
 import { CHAT_ABTEILUNGEN, abteilungEmpfaenger, abteilungKonvId } from "../../chat/logic.js";
 import { abteilungIkone } from "../../../lib/abteilungIkonen.js";
-import { kannBearbeiten } from "../../antraege/logic.js";
+import { kannBearbeiten, detailZumZeigen } from "../../antraege/logic.js";   // audit 10.11 Urlaub m4 : le detail montré par la même porte (dates à l'allemande)
 /** FIX-TEAM 09.11 : l'icône d'un service, par id puis par libellé ; le Posteingang commun (pas un service) → le rond neutre. */
 export const dienstIkone = (id, label) => { const a = abteilungIkone(id); return a.label ? a : abteilungIkone(label); };
 
@@ -94,7 +94,7 @@ export function antragZeile(a, jetzt = Date.now()) {
   const zeit = !tag ? "" : /^\d/.test(tag) ? tag : (tag === "Heute" || tag === "Gestern" ? tag : tag.slice(0, 2) + ".") + " " + uhr(a.erstellt);
   const zeitraum = a.von ? datumKurz(a.von) + (a.bis && a.bis !== a.von ? " – " + datumKurz(a.bis) : "") : "";
   return { id: a.id, name: a.name || "", ini: initialen(a.name), typ: T, titel: (a.name || "") + " · " + T.l, tm: zeit,
-    pv: a.typ === "urlaub" && zeitraum ? zeitraum : a.detail || zeitraum || "", status: antragStatus(a) };
+    pv: a.typ === "urlaub" && zeitraum ? zeitraum : detailZumZeigen(a.detail) || zeitraum || "", status: antragStatus(a) };
 }
 
 /** 08.11 KOMM-DESIGN-4 · l'en-tête des Anträge de la palette (« Angemeldet als … Du entscheidest: … » + qui décide chaque type),

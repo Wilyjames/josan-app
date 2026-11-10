@@ -22,7 +22,7 @@ import { uid } from "../../../lib/format.js"; import JosanWahl from "../../gemei
 import { logEreignis } from "../../../lib/verlauf.js";
 // S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
 // d'ici (AbwesenheitWaechter) ; l'arrivée, elle, ne se disait à personne.
-import { notificationsRepository } from "../../notifications/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx";   // audit 10.11 Urlaub B1 (décision A)
 
 // dateLabel attend un OBJET Date — nos périodes sont des chaînes ISO.
 // (Bug vu en direct le 06.08 : colonnes von/bis vides dans l'Übersicht.)
@@ -266,7 +266,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
           <div className="hint" style={{ marginTop: 10 }}>
             {entschieden.map((f) => (
               <div key={f.antragId} className="abw-fg-entschieden">
-                {FREIGABE_ZEICHEN[f.status] || "·"} <b>{f.maName}</b> · {tagLabel(f.von)} —
+                {FREIGABE_ZEICHEN[f.status] || "·"} <b>{f.maName}</b> · {tagLabel(f.von)}{f.bis && f.bis !== f.von ? ` – ${tagLabel(f.bis)}` : ""} —{/* audit 10.11 Urlaub m6 : la période entière, pas son premier jour */}
                 {" "}{tt(FREIGABE_WORT[f.status] || f.status || "")}
                 {f.entschiedenVon ? ` · ${f.entschiedenVon}` : ""}
                 {f.grund ? ` · „${f.grund}“` : ""}
@@ -549,7 +549,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
           <span className="sec-t">{tt("Monatsübersicht")} {filterMonat.slice(5)}.{filterMonat.slice(0, 4)}</span></div>
         <div className="sec-b"><MonatsRaster raster={raster} /></div>
       </section>}
-      <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
+      <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} />

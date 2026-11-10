@@ -160,7 +160,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  deja sans danger, donc remonter ne change aucun resultat.
   const personen = useMemo(() => standProPerson(week, ub.statusMap), [week, ub.statusMap]);
   const zaehlungPro = useMemo(
-    () => new Map(personen.map((p) => [p.schluessel, p])), [personen]); const schonBestaetigt = (name) => { const p = zaehlungPro.get(namensSchluessel(name)); return !!(p && p.n > 0); };   // audit 10.11 (ln m4) : qui a déjà confirmé a pu le faire — par le bureau ou WhatsApp
+    () => new Map(personen.map((p) => [p.schluessel, p])), [personen]);   // audit 10.11 (ln m4 = Urlaub m5) : la garde vit dans `hatGeantwortet` (plus bas, train 25)
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
   // condition on proposerait de déshabiller un chantier pour vêtir l'autre.
   // 16.10.2026 · BUGS-947 S095-6 — LES NOMS SE COMPARENT PAR LEUR CLÉ. Le
@@ -541,7 +541,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     } catch (e) { toast(tt(e.message), "err"); } finally { setBusy(false); }
   };
 
-  const chip = (n, cls, lbl) => n > 0 && <span className={"ub-chip " + cls}>{n} {tt(lbl)}</span>;
+  const chip = (n, cls, lbl) => n > 0 && <span className={"ub-chip " + cls}>{n} {tt(lbl)}</span>; const hatGeantwortet = (z) => { const p = zaehlungPro.get(namensSchluessel(z.name)); return !!(p && p.n > 0) || (z.abgelehnt || []).length > 0; };   // audit 10.11 Urlaub m5 : « Plan noch nicht gesendet — vorher kann er nicht bestätigen » à côté de « 8/9 bestätigt » — une réponse déjà là (saisie stellvertretend, ou envoi non noté) dément la phrase
   // 12.10.2026 — TOUT ce qui a été décidé cette semaine, pas les six derniers :
   // une décision qu'on ne voit plus ne peut pas se reprendre.
   const wann = (r) => String(r.zurueckgenommen_am || r.entschieden_am || "");
@@ -625,7 +625,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 ? <>📤 {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} · ⏳ {tt("Deadline")}{" "}
                     {new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" })}
                     {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
-                : <i>📤 {tt(schonBestaetigt(z.name) ? "Plan nicht über die App gesendet — Bestätigungen kamen auf anderem Weg (Büro / WhatsApp)" : "Plan noch nicht gesendet")}</i>}
+                : <i>📤 {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
               <span className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
                 {tt("Stufe")} {z.stufe}{z.erinnerungen.length > 0 && ` · ${z.erinnerungen.length}× ${tt("erinnert")}`}
                 {z.stufe >= 3 && " · " + tt("Eskalation Teamleitung")}</span>
@@ -676,7 +676,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 matériel pose déjà sur un porteur injoignable
                 (MaterialVerfolgung.jsx l.1034) : traduite dans les cinq
                 langues, et le même manque y porte le même nom. */}
-            {z.wartend > 0 && (!frei(z.name) && !schonBestaetigt(z.name) ? <span className="fns" data-testid="ub-erst-senden">📤 {tt("Erst den Plan senden — vorher kann er nicht bestätigen")}</span> : tel
+            {z.wartend > 0 && (!frei(z.name) ? <span className="fns" data-testid="ub-erst-senden">📤 {tt(hatGeantwortet(z) ? "Erst den Plan senden — die übrigen Schichten bestätigt er danach in der App" : "Erst den Plan senden — vorher kann er nicht bestätigen")}</span> : tel
               ? <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
                   onClick={() => rueckRepository.erinnern(week.tag, [z.name])
                     .then(ub.refresh)
@@ -781,7 +781,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         de la VT2609 les lisent sous ce nom. ---------- */}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("✓")}</span>
-        <span className="sec-t">{tt("Entschieden").toLocaleUpperCase(activeLocale())} ({entschiedene.length})</span></div>
+        <span className="sec-t">{tt("Antworten & Entscheidungen").toLocaleUpperCase(activeLocale())}</span></div>{/* audit 10.11 Urlaub m5 : « ENTSCHIEDEN (0) » au-dessus de « Bestätigt: 1 · Abgelehnt: 1 » — la section tient les RÉPONSES des MA puis les décisions de l'Einsatzleitung ; le titre dit les deux, le compte des décisions est dans la liste ou dans la phrase « noch nichts entschieden » */}
       <div className="sec-b">
         <div className="ub-meta"><span className="bst-pill gruen">✓ {tt("Bestätigt")}: {stand.bestaetigt.length}</span>
           {stand.bestaetigt.length > 0 && ` ${stand.bestaetigt.join(", ")}`}</div>

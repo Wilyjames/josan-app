@@ -15,7 +15,7 @@ import "./ma-c2-host.css";
 
 
 const SICHT = { krank: C2Krank, gespraech: C2Gespraech, sonstige: C2Sonst, vorschuss: C2Vorschuss };
-const datumFehlerWort = (f) => tt(DATUM_UNGUELTIG_TEXT) + " — " + tt(f && f.feld === "bis" ? "Bis" : "Von") + ": " + ((f && f.wert) || "");
+const datumFehlerWort = (f) => (f && f.grund === "bis_vor_von" ? tt("Bis-Datum liegt vor Von-Datum.") : tt(DATUM_UNGUELTIG_TEXT) + " — " + tt(f && f.feld === "bis" ? "Bis" : "Von") + ": " + ((f && f.wert) || ""));   // audit 10.11 Urlaub m1
 
 export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   const Sicht = SICHT[typ];

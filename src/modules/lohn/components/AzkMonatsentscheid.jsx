@@ -21,7 +21,7 @@ import { AZK_EINSTELLUNGEN_KEY } from "../azkEinstellungenRegel.js";
 import { AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js";
 import { azkEinstellungenRepository } from "../azkEinstellungen.js";
 import { azkEntscheidUebersicht } from "../azkAuszahlungMonat.js";
-import { ENTSCHEID_TEXT, monatVerschieben } from "../azkMonatsentscheidRegel.js";
+import { ENTSCHEID_TEXT, monatVerschieben, azkVorschlagText } from "../azkMonatsentscheidRegel.js";
 
 const h = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE")} h`;
 const plus = (x) => ((+x || 0) > 0 ? "+" : "") + euro(x);
@@ -75,7 +75,7 @@ export default function AzkMonatsentscheid({ monat, sd, einsaetze, kategorienJeM
     <section className="sec" data-testid="azk-monatsentscheid">
       <div className="sec-h"><span className="sec-n">{secIkone("⏱")}</span><span className="sec-t">{tt("AZK-Entscheid")} · {monthLabel(monat)}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Vorschlag nach den Regeln: Aufbau wird im Folgemonat ausgezahlt (Lohnart 1008); aus dem AZK-Konto wird nur in einem Monat unter dem Soll ausgeglichen, sonst wird der Saldo vorgetragen. Der Lohnmanager entscheidet je Monat und Mitarbeiter; Abbau höchstens bis zum Saldo, Konto nie unter 0.")}</div>
+        <div className="hint" data-testid="azk-entscheid-regel">{tt(azkVorschlagText(sd, monat))}</div>
         {monatZu && <div className="hint" data-testid="azk-entscheid-eingefroren">🔒 {tt("Monat geschlossen — der Entscheid ist mit dem Abschluss eingefroren. Monat wieder öffnen, um ihn zu ändern.")}</div>}
         {!darf && !monatZu && <div className="hint" data-testid="azk-entscheid-nur-lesen">{tt("Nur lesen — den AZK-Entscheid ändert nur, wer im Lohn schreiben darf.")}</div>}
         <div className="table-scroll"><table className="tbl" data-testid="azk-entscheid-tabelle"><thead><tr>

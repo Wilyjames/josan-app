@@ -52,12 +52,12 @@ import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 export function lohnEinsaetzeAus(data) {
   return allEinsaetze(data).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
     .filter((e) => e.date && !istKeinName(e.name));
-}
+} /** AUDIT 10.11.2026 · LOHN M1 — le Nachweis et l'AZK comptaient les Schichten que le Lohn-Monat ne paie pas (non confirmées, à venir). Même porte (`zaehltMit`) : l'Einsatz refusé reste dans la liste (Feiertag, Urlaubsentgelt le lisent) mais porte `lohnZaehltNicht` — le Nachweis ne l'imprime pas, l'AZK ne le compte pas, ce n'est pas un jour travaillé (`arbeitsTageVon`). Une ligne : les registres LAUF 4 citent les lignes de ce fichier. */ export function lohnZaehltMarkiert(einsaetze = [], konfig = null, statusMap = null) { if (!konfig) return einsaetze; return (einsaetze || []).map((e) => (e && !zaehltMit(e, konfig, statusMap) ? { ...e, lohnZaehltNicht: true } : e)); }
 
 /** La Konfig du calcul : la Konfig de la maison, normalisée, bornée au jour de
  *  Berlin (AUD-D16-G5-010). `heute` = AAAA-MM-JJ ; `null` = pas de borne. */
-export function lohnMonatKonfig(konfigRoh, heute = heuteIso()) {
-  return normLohnKonfig({ ...(konfigRoh || {}), ...(heute ? { bisTag: heute } : {}) });
+export function lohnMonatKonfig(konfigRoh, heute = heuteIso(), jetztMs = heute && heute === heuteIso() ? Date.now() : null) {   // audit 10.11 Lohn m6 : aujourd'hui, l'heure aussi (`bisJetzt`) ; un autre jour, le jour seul
+  return normLohnKonfig({ ...(konfigRoh || {}), ...(heute ? { bisTag: heute, ...(jetztMs != null ? { bisJetzt: jetztMs } : {}) } : {}) });
 }
 
 // 27.10.2026 · R3.4 Lohn-Perf — LA CARTE DES CATÉGORIES, UNE FOIS PAR MOIS.
@@ -187,8 +187,8 @@ export function useLohnMonatQuellen({ data, ist = {}, befund = null }) {
   const kf = useLohnKonfig(); const sfall = useLohnSonderfaelle();
   const heute = heuteIso();
   const konfig = useMemo(() => lohnMonatKonfig(kf.konfig, heute), [kf.konfig, heute]);
-  const einsaetze = useMemo(() => lohnEinsaetzeAus(data), [data]);
-  const { statusMap } = useLohnStatusMap(data, konfig);
+  const einsaetzeRoh = useMemo(() => lohnEinsaetzeAus(data), [data]);
+  const { statusMap } = useLohnStatusMap(data, konfig); const einsaetze = useMemo(() => (kf.laedt ? einsaetzeRoh : lohnZaehltMarkiert(einsaetzeRoh, konfig, statusMap)), [einsaetzeRoh, kf.laedt, konfig, statusMap]);   // audit 10.11 Lohn M1
   const antraegeQ = useQuery({ queryKey: LOHN_ANTRAEGE_QK, queryFn: () => sGet("state:antraege", []) });
   const vwQ = useQuery({ queryKey: LOHN_VERWALTUNG_QK, queryFn: () => verwaltungRepository.uebersicht() });
   const kategorienJeMaFuer = useMemo(() => kategorienJeMaBauer({ antraege: antraegeQ.data, verwaltung: vwQ.data, sd, einsaetze }),

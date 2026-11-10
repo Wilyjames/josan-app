@@ -558,7 +558,7 @@ const _roh = {
     if (!v || !b) throw new Error(ABWESENHEIT_OHNE_ZEITRAUM);
     if (b < v) throw new Error(ABWESENHEIT_VERDREHT);
     const a = clean(art).toLowerCase();   // 27.10.2026 : le vocabulaire des Anträge — tous les lecteurs comparent « urlaub » / « krank »
-    if (!a || !ABWESENHEIT_TYPEN.includes(a)) throw new Error(ABWESENHEIT_OHNE_ART); const dFehler = abwesenheitDatumFehler({ typ: a, von: v, bis: b }); if (dFehler) throw new Error(`${tt(DATUM_UNGUELTIG_TEXT)}: ${dFehler.wert}`);   // 27.10.2026 : la règle de la porte des Anträge
+    if (!a || !ABWESENHEIT_TYPEN.includes(a)) throw new Error(ABWESENHEIT_OHNE_ART); const dFehler = abwesenheitDatumFehler({ typ: a, von: v, bis: b }); if (dFehler) throw new Error(dFehler.grund === "bis_vor_von" ? tt("Bis-Datum liegt vor Von-Datum.") : `${tt(DATUM_UNGUELTIG_TEXT)}: ${dFehler.wert}`);   // 27.10.2026 : la règle de la porte des Anträge
     // S206-8 : chaque mois que la période traverse, pas seulement le premier.
     await abschlussWacheZeitraum({ von: v, bis: b, rolle, grund });
 
@@ -807,12 +807,12 @@ const _roh = {
   //  regard des trois ne bloque pas la paie, il la rend visible.
   // ============================================================
   async abrechnungSetzen({ sid, tag, person, ort, minuten, kategorie, text,
-    beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "",   // ⑨ : der Grund unter dem 8-h-Minimum, die Funktion der Schicht (999 = Büro)
+    beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "", andereMinuten = 0,   // ⑨ : der Grund unter dem 8-h-Minimum, die Funktion der Schicht (999 = Büro) · audit 10.11 Lohn m2 : les autres Schichten du jour
     akteur, rolle, clientRequestId = null } = {}) {
     const rFehler = abrechnungRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
-    if (aFehler) throw new Error(aFehler); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund });   // ⑨ : ohne Grund unter 8 h — Refus, der Boden bleibt
+    if (aFehler) throw new Error(aFehler); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund, andereMinuten });   // ⑨ : ohne Grund unter 8 h — Refus, der Boden bleibt
     // Décision 41 : la pièce est une RÉFÉRENCE au dépôt, ou rien.
     const belegRef = belegNorm(beleg);
     const id = zeitbefundId({ sid, tag, person });
@@ -1002,13 +1002,13 @@ const _roh = {
   //  en vigueur commande (append-only, garde n°158), et le premier reste lu.
   // ============================================================
   async abrechnungNachtragen({ sid, tag, person, ort, minuten, kategorie, text,
-    grund, beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "",
+    grund, beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "", andereMinuten = 0,
     akteur, rolle, clientRequestId = null } = {}) {
     const rFehler = nachtragRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
     if (aFehler) throw new Error(aFehler);
-    if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund });   // ⑨ : nach dem Grund des Nachtrags
+    if (!clean(grund)) throw new Error(NACHTRAG_OHNE_GRUND); await mindestGrundPruefen({ tag, minuten: minutenZahl(minuten, tag), funktion, person, mindestGrund, andereMinuten });   // ⑨ : nach dem Grund des Nachtrags
     const belegRef = belegNorm(beleg);
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);

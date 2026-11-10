@@ -32,12 +32,12 @@ export default function FeiertageListe({ sd, setStammdaten, darf = true, toast =
     <section className="sec" data-testid="lohn-feiertage" data-anker="lohn-feiertage">
       <div className="sec-h"><span className="sec-n">🎌</span><span className="sec-t">{tt("FEIERTAGE (GRUNDLAGE DES FZ)")}</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Ein Tag dieser Liste trägt den Feiertagszuschlag (FZ) und zählt im Nachweis als Feiertag. Startliste : der Kalender der App (Hessen, mit Fronleichnam). Die erste Änderung schreibt das Jahr in die Liste ; ohne Änderung bleibt alles wie bisher.")}</div>
+        <div className="hint">{tt("Ein Tag dieser Liste trägt den Feiertagszuschlag (FZ) und zählt im Nachweis als Feiertag. Startliste : die Liste der App — für 2026 die bisher abgerechneten Tage, für die Folgejahre der Kalender (Hessen). Die erste Änderung schreibt das Jahr in die Liste ; ohne Änderung bleibt alles wie bisher.")}</div>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
           <button type="button" className="btn sm" aria-label={tt("Vorjahr")} data-testid="lohn-feiertage-vor" onClick={() => setJahr(jahr - 1)}>‹</button>
           <b data-testid="lohn-feiertage-jahr" style={{ minWidth: 48, textAlign: "center" }}>{jahr}</b>
           <button type="button" className="btn sm" aria-label={tt("Folgejahr")} data-testid="lohn-feiertage-nach" onClick={() => setJahr(jahr + 1)}>›</button>
-          <span className={eigen ? "wchip amber" : "wchip"} data-testid="lohn-feiertage-quelle">{tt(eigen ? "eigene Liste" : "Kalender (Hessen)")}</span>
+          <span className={eigen ? "wchip amber" : "wchip"} data-testid="lohn-feiertage-quelle">{tt(eigen ? "eigene Liste" : "Liste der App")}</span>
           {eigen && darf ? <button type="button" className="btn sm ghost" data-testid="lohn-feiertage-kalender"
             onClick={() => anwenden(feiertagJahrZuruecksetzen(sd, jahr), `${jahr} · ${tt("zurück zum Kalender")}`, tt("eigene Liste"), tt("Kalender"))}>{tt("Zurück zum Kalender")}</button> : null}
         </div>

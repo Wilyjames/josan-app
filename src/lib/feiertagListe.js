@@ -50,7 +50,10 @@ export function feiertageJahr(sd, jahr) {
   const roh = feiertagListeRoh(sd);
   const namen = feiertagKalenderNamen(j), eigeneNamen = (sd && sd.feiertagNamen) || {};
   const tage = [...new Set(feiertageFuerJahr(roh, j, sd).filter((d) => d.startsWith(p)))].sort();
-  return { eigen: roh.some((d) => d.startsWith(p)), tage: tage.map((datum) => ({ datum, name: sauber(eigeneNamen[datum]) || namen[datum] || "" })) };
+  // audit 10.11.2026 · Lohn m7 : la liste de la maison (ZUSCHLAG_DEF.feiertage, telle que 2026 a été payé) n'est pas
+  // une « eigene Liste » : seule une liste qui S'EN ÉCARTE l'est. Avant, 2026 portait la puce sans aucune action.
+  const imJahr = (l) => (l || []).filter((d) => String(d).startsWith(p)).sort().join("|");
+  return { eigen: roh.some((d) => d.startsWith(p)) && imJahr(roh) !== imJahr(ZUSCHLAG_DEF.feiertage), tage: tage.map((datum) => ({ datum, name: sauber(eigeneNamen[datum]) || namen[datum] || "" })) };
 }
 function schreiben(sd, liste, namen) {
   const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;

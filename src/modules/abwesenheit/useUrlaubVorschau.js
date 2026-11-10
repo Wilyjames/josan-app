@@ -5,7 +5,7 @@ import { sGet } from "../../lib/storage.js";
 import { belegteTageAusFakten } from "../verwaltung/logic.js";
 import { useVerwaltung } from "../verwaltung/hooks.js";
 import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
-import { maByName } from "../../lib/lohn.js";
+import { maByName } from "../../lib/lohn.js"; import { allEinsaetze } from "../../lib/woche.js";
 import { feiertageZeitraum, feiertageFuerKonto } from "./wirkung.js";
 import { urlaubGenehmigungVorschau } from "./urlaubGenehmigung.js";
 
@@ -26,8 +26,8 @@ export function useUrlaubVorschau(data, antraege = []) {
     const m = maByName(sd, a.name);
     const konto = m ? (vw.urlaubKonto || {})[m.id] || null : null;
     const belegtDurch = m && konto ? belegteTageAusFakten({ ma: m, antraege, buero,
-      schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sd, konto) }) : null;
+      schulungen: vw.schulungen || [], feiertage: feiertageFuerKonto(sd, konto), einsaetze: data && Array.isArray(data.weeks) ? allEinsaetze(data) : null }) : null;   // audit 10.11 Urlaub B1 : la Schicht payée garde son jour
     return urlaubGenehmigungVorschau({ antrag: a, konto, standard: m ? urlaubsAnspruchStandard(m) : null,
       feiertage: feiertageZeitraum(sd, a.von, a.bis || a.von), belegtDurch });
-  }, [vw.laedt, vw.urlaubKonto, vw.schulungen, sd, antraege, buero]);
+  }, [vw.laedt, vw.urlaubKonto, vw.schulungen, sd, antraege, buero, data]);
 }

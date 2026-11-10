@@ -8,10 +8,10 @@ import { readFileSync } from "node:fs";
 const src = readFileSync(new URL("../components/UnbestaetigtBoard.jsx", import.meta.url), "utf8");
 describe("audit 10.11 ln m4 — pas de contradiction", () => {
   it("le juge : au moins une Schicht confirmée", () => {
-    expect(src).toMatch(/const schonBestaetigt = \(name\) => \{ const p = zaehlungPro\.get\(namensSchluessel\(name\)\); return !!\(p && p\.n > 0\); \};/);
+    expect(src).toMatch(/const hatGeantwortet = \(z\) => \{ const p = zaehlungPro\.get\(namensSchluessel\(z\.name\)\); return !!\(p && p\.n > 0\)/);   // train 25 : la garde de ln m4 et celle de Urlaub m5 sont une seule (hatGeantwortet), aussi stricte
   });
   it("la ligne méta et le geste suivent ce juge", () => {
-    expect(src).toMatch(/tt\(schonBestaetigt\(z\.name\) \? "Plan nicht über die App gesendet — Bestätigungen kamen auf anderem Weg \(Büro \/ WhatsApp\)" : "Plan noch nicht gesendet"\)/);
-    expect(src).toMatch(/!frei\(z\.name\) && !schonBestaetigt\(z\.name\) \? <span className="fns" data-testid="ub-erst-senden">/);
+    expect(src).toMatch(/tt\(hatGeantwortet\(z\) \? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet"\)/);
+    expect(src).toMatch(/!frei\(z\.name\) \? <span className="fns" data-testid="ub-erst-senden">📤 \{tt\(hatGeantwortet\(z\) \? "Erst den Plan senden — die übrigen Schichten bestätigt er danach in der App"/);
   });
 });

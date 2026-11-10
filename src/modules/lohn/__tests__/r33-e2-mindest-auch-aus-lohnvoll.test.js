@@ -36,8 +36,10 @@ describe("R3.3 E2 · mindestJeTag liest auch die Zeilen von lohnVoll", () => {
     const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     const aufrufe = app.split("\n").filter((z) => z.includes("mindestJeTag(") && !z.includes("import "));
     expect(aufrufe.length).toBe(3);
-    // zwei bauen {date, L: lohnVoll(...)}, der dritte sammelt {date, L} aus lohnVoll (o.r8)
-    expect(aufrufe.filter((z) => /L:lohnVoll\(/.test(z)).length).toBe(2);
-    expect(aufrufe.some((z) => z.includes("(o.r8||(o.r8=[])).push({date:e.date,L})"))).toBe(true);
+    // Audit 10.11.2026 · Lohn B1 : `{date, L}` allein (ohne Status, Funktion, sd) zahlte den Plancher an Ausfall/Büro/Minijob —
+    // jetzt die GANZE Zeile über `mindestZeile` (logic.js) und `sd`, wie der Lohn-Monat. Gleich streng : drei Leser, alle lohnVoll.
+    expect(aufrufe.filter((z) => /mindestZeile\(e,lohnVoll\(/.test(z)).length).toBe(2);
+    expect(aufrufe.some((z) => z.includes("(o.r8||(o.r8=[])).push(mindestZeile(e,L,"))).toBe(true);
+    expect(aufrufe.every((z) => /mindestJeTag\([\s\S]*?sd\}\)/.test(z))).toBe(true);
   });
 });
