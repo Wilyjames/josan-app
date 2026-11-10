@@ -13,6 +13,9 @@ import { DAYS_S } from "../../../lib/dates.js";
 import SucheKopf from "../../suche/SucheKopf.jsx";
 import { zuSchirm } from "../../suche/ziel.js";
 import { materialSuchQuellen } from "../sucheQuellen.js";
+import { mieteKennzahlen, mieteHeute } from "../miete.js";
+// Das Mietmaterial-Schirm reist im Stück dieses Kopfs (App.jsx lädt ihn von hier) : kein eigenes Asset, die Grenze MAX_ASSETS (public/sw.js) bleibt.
+export { default as MaterialMiete } from "./MaterialMiete.jsx";   // 10.11.2026 · Mietmaterial : les retours dus comptent sur la carte du Bereich
 
 export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [], total = 0, wocheText = "", week = null }) {
   const suchQuellen = useMemo(() => materialSuchQuellen({ week, inventar: mat.inventar, label: { tag: (i) => tt(DAYS_S[i] || "") },
@@ -21,6 +24,7 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
   const knapp = (engpass || []).length;
   const unterMindest = artikelUnterMindest(mat.inventar);
   const artikel = (mat.inventar || []).length;
+  const mieteFaellig = mieteKennzahlen(mat.miete || [], mieteHeute()).faellig;
   const satz = [`${total} ${tt("Positionen")}`, knapp ? `${knapp} ${tt("Engpässe")}` : "", pruef ? `${pruef} ${tt(pruef === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "",
     `${artikel} ${tt("Artikel im Inventar")}`].filter(Boolean).join(" · ");
   return (<>
@@ -29,10 +33,11 @@ export default function MaterialModulKopf({ seg, setSeg, mat = {}, engpass = [],
       aktionen={[
         pruef > 0 && { text: `${pruef} ${tt(pruef === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")} →`, onClick: () => setSeg("ar"), anker: "material.kopf-rueckgaben" },
         knapp > 0 && { text: `${knapp} ${tt("Engpässe ansehen")}`, onClick: () => setSeg("woche"), art: pruef > 0 ? "ghost" : "dark", anker: "material.kopf-engpass" },
+        mieteFaellig > 0 && { text: `${mieteFaellig} ${tt(mieteFaellig === 1 ? "Mietrückgabe fällig" : "Mietrückgaben fällig")} →`, onClick: () => setSeg("miete"), art: "ghost", anker: "material.kopf-miete" },
         { text: tt("QR-Verfolgung"), onClick: () => setSeg("verfolgung"), art: "ghost", anker: "material.kopf-qr" },
       ]} />
     <ModulBereiche anker="material" bereiche={MAT_BEREICHE} aktiv={bereichVonSeg(MAT_BEREICHE, seg, "planung")} onWahl={setSeg}
-      reiterLabel={MAT_REITER_LABEL} zahlen={{ planung: knapp + pruef, lager: unterMindest }} />
+      reiterLabel={MAT_REITER_LABEL} zahlen={{ planung: knapp + pruef, lager: unterMindest, miete: mieteFaellig }} />
     <SucheKopf modulId="material" quellen={suchQuellen} views={["material"]} view="material" label={tt("Material durchsuchen")}
       platzhalter={tt("Material, Baustelle, Standort oder Artikel suchen")} kurz={tt("Material durchsuchen")} />
   </>);

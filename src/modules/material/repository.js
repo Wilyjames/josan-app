@@ -3131,3 +3131,170 @@ function preisEinfrieren(S, alt, neuPreis) {
     rueckgaben: (S.rueckgaben || []).map(stempeln),
   };
 }
+
+// ============================================================
+//  10.11.2026 · MIETMATERIAL — LES PORTES DE LA LOCATION.
+//  Wilfrid : « le suivi du matériel loué […] le prix, les costings, le temps
+//  d'utilisation […] la Buchhaltung du matériel et le suivi du retour ».
+//
+//  AJOUTÉES EN FIN DE FICHIER, comme `defektErledigen` : ce fichier est cité
+//  par numéros de ligne (FAKTEN, bancs LAUF-4) — rien au-dessus ne bouge.
+//  L'`import` est en bas lui aussi : un import est hissé par le langage.
+//
+//  LE MÊME MAGASIN (`state:material`), un tiroir de plus : `miete`. LA MÊME
+//  FILE (`seriellesRepository`) et LA MÊME GARDE (`torWache("material")`) que
+//  leurs sœurs ; LE MÊME DROIT dans le corps (`materialRechtFehler`, surcharge
+//  de la direction comprise) ; LE MOIS CLOS pour ce qui fige un coût (le
+//  retour et son retrait) ; LE MOTIF pour tout retour en arrière ; LA TRACE
+//  aux deux journaux (`audit` du module, `logEreignis` de la maison) ; LE
+//  DOUBLE CLIC (`clientRequestId`) rend l'existant. JAMAIS DE SUPPRESSION :
+//  `mieteArchivieren` (Stornieren / Archivieren) et son retour
+//  `mieteWiederherstellen`.
+// ============================================================
+import {
+  mieteNormieren, mieteFehler, rueckgabeFehlerMiete, mietKosten, mieteHeute, mieteTag, istArchiviert,
+  MIETE_FEHLER, MIETE_ARCHIV_ARTEN, MIETE_STATUS_WORT,
+} from "./miete.js";
+
+const mieteListe = (S) => (Array.isArray(S && S.miete) ? S.miete : []);
+const mieteWer = (wer) => clean(wer) || akteurPerson(verlaufAkteur()) || null;
+const mieteSchritt = (aktion, wer, extra = {}) => ({ ts: new Date().toISOString(), aktion, wer: mieteWer(wer), ...extra });
+async function mieteSchreiben(S, liste, auditZeile) {
+  await sSet(MATERIAL_KEY, { ...S, miete: liste, audit: [...S.audit, { id: uid(), ...auditZeile }] });
+}
+function mieteNeuLesen() { try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ } }
+function mieteRecht(rolle, schreibRechte) {
+  if (materialRechtFehler(rolle, schreibRechte)) throw new Error(MIETE_FEHLER.recht);
+}
+function mieteFinden(S, id) {
+  const m = mieteListe(S).find((x) => x && x.id === id);
+  if (!m) throw new Error(MIETE_FEHLER.unbekannt);
+  return m;
+}
+const mieteKurz = (m) => `${m.bezeichnung} · ${(m.vermieter && m.vermieter.name) || "—"} · ${m.baustelle || "—"}`;
+
+const _mieteTor = seriellesRepository(MATERIAL_KEY, {
+  /** @rueckweg mieteArchivieren — une location saisie par erreur s'archive (Stornieren), et l'archive se rouvre. */
+  async mieteSpeichern({ daten, wer = null, clientRequestId = null, rolle, schreibRechte } = {}) {
+    mieteRecht(rolle, schreibRechte);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const liste = mieteListe(S);
+    const ruf = clean(clientRequestId) || null;
+    const schon = ruf ? liste.find((x) => x && x.clientRequestId === ruf) : null;
+    if (schon) return schon;
+    const n = mieteNormieren(daten || {});
+    const fehler = mieteFehler(n);
+    if (fehler) throw new Error(fehler);
+    const ts = new Date().toISOString();
+    const heute = mieteHeute();
+    const alt = n.id ? liste.find((x) => x && x.id === n.id) : null;
+    if (n.id && !alt) throw new Error(MIETE_FEHLER.unbekannt);
+    if (alt && istArchiviert(alt)) throw new Error(MIETE_FEHLER.archiviert);
+    // Un retour déjà confirmé a figé son coût : le changer touche le mois du retour.
+    if (alt && mieteTag(alt.rueckgabeIst)) await monatSperrePruefen(alt.rueckgabeIst, "Mietkosten ändern");
+    const status = n.status || (alt ? alt.status : (mieteTag(n.beginn) <= heute ? "im_einsatz" : "unterwegs"));
+    const neu = alt
+      ? { ...alt, ...n, id: alt.id, status: mieteTag(alt.rueckgabeIst) ? "zurueckgegeben" : status, geaendertAm: ts,
+        verlauf: [...(alt.verlauf || []), mieteSchritt("geaendert", wer)] }
+      : { ...n, id: uid(), status, rueckgabeIst: null, rueckgabeVon: null, rueckgabeNotiz: null, endkosten: null, archiv: null,
+        angelegtVon: mieteWer(wer), createdAt: ts, geaendertAm: ts, clientRequestId: ruf, verlauf: [mieteSchritt("angelegt", wer)] };
+    if (alt && mieteTag(alt.rueckgabeIst)) neu.endkosten = mietKosten(neu, heute).gesamt;
+    const kosten = mietKosten(neu, heute);
+    await mieteSchreiben(S, alt ? liste.map((x) => (x && x.id === alt.id ? neu : x)) : [...liste, neu],
+      { aktion: alt ? "miete_geaendert" : "miete_angelegt", zielId: neu.id, wer: mieteWer(wer), ts,
+        vorher: alt ? { ...alt, verlauf: undefined } : null, nachher: { ...neu, verlauf: undefined }, clientRequestId: ruf });
+    await logEreignis({ domaene: "material", aktion: alt ? "material_miete_geaendert" : "material_miete_angelegt", akteur: mieteWer(wer) || "Material", rolle: rolle || null,
+        ref: neu.id, vorher: alt ? mieteKurz(alt) : null, nachher: mieteKurz(neu),
+        details: { bezeichnung: neu.bezeichnung, vermieter: neu.vermieter && neu.vermieter.name, baustelle: neu.baustelle,
+          beginn: neu.beginn, rueckgabeGeplant: neu.rueckgabeGeplant, preisArt: neu.preisArt, preis: neu.preis, kostenBisHeute: kosten.gesamt } });
+    mieteNeuLesen();
+    return neu;
+  },
+  /** @rueckweg mieteRueckgabeZuruecknehmen — un retour confirmé par erreur se retire, motif obligatoire. */
+  async mieteRueckgabeBestaetigen({ id, datum, wer = null, notiz = null, rolle, schreibRechte } = {}) {
+    mieteRecht(rolle, schreibRechte);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = mieteFinden(S, id);
+    const heute = mieteHeute();
+    const tag = mieteTag(datum) || "";
+    const fehler = rueckgabeFehlerMiete(alt, tag, heute);
+    if (fehler) throw new Error(fehler);
+    await monatSperrePruefen(tag, "Rückgabe bestätigen");
+    const ts = new Date().toISOString();
+    const zwischen = { ...alt, rueckgabeIst: tag };
+    const kosten = mietKosten(zwischen, heute);
+    const neu = { ...zwischen, status: "zurueckgegeben", rueckgabeVon: mieteWer(wer), rueckgabeNotiz: clean(notiz) || null,
+      rueckgabeTs: ts, endkosten: kosten.gesamt, geaendertAm: ts,
+      verlauf: [...(alt.verlauf || []), mieteSchritt("rueckgabe_bestaetigt", wer, { datum: tag })] };
+    await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
+      { aktion: "miete_rueckgabe_bestaetigt", zielId: id, wer: neu.rueckgabeVon, ts, vorher: { status: alt.status, rueckgabeIst: null },
+        nachher: { status: neu.status, rueckgabeIst: tag, endkosten: neu.endkosten, tage: kosten.tage } });
+    await logEreignis({ domaene: "material", aktion: "material_miete_rueckgabe_bestaetigt", akteur: neu.rueckgabeVon || "Material", rolle: rolle || null, ref: id,
+        vorher: MIETE_STATUS_WORT[alt.status] || alt.status, nachher: `${MIETE_STATUS_WORT.zurueckgegeben} · ${tag}`,
+        details: { bezeichnung: alt.bezeichnung, vermieter: alt.vermieter && alt.vermieter.name, baustelle: alt.baustelle,
+          rueckgabe: tag, tage: kosten.tage, endkosten: kosten.gesamt } });
+    mieteNeuLesen();
+    return neu;
+  },
+  async mieteRueckgabeZuruecknehmen({ id, grund, wer = null, rolle, schreibRechte } = {}) {
+    mieteRecht(rolle, schreibRechte);
+    if (!clean(grund)) throw new Error(MIETE_FEHLER.grund);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = mieteFinden(S, id);
+    if (istArchiviert(alt)) throw new Error(MIETE_FEHLER.archiviert);
+    if (!mieteTag(alt.rueckgabeIst)) throw new Error(MIETE_FEHLER.nichtZurueck);
+    await monatSperrePruefen(alt.rueckgabeIst, "Rückgabe zurücknehmen");
+    const ts = new Date().toISOString();
+    const neu = { ...alt, status: "im_einsatz", rueckgabeIst: null, rueckgabeVon: null, rueckgabeNotiz: null, rueckgabeTs: null,
+      endkosten: null, geaendertAm: ts,
+      verlauf: [...(alt.verlauf || []), mieteSchritt("rueckgabe_zurueckgenommen", wer, { grund: clean(grund), war: alt.rueckgabeIst })] };
+    await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
+      { aktion: "miete_rueckgabe_zurueckgenommen", zielId: id, wer: mieteWer(wer), grund: clean(grund), ts,
+        vorher: { rueckgabeIst: alt.rueckgabeIst, rueckgabeVon: alt.rueckgabeVon, endkosten: alt.endkosten }, nachher: { status: neu.status } });
+    await logEreignis({ domaene: "material", aktion: "material_miete_rueckgabe_zurueckgenommen", akteur: mieteWer(wer) || "Material", rolle: rolle || null, ref: id,
+        grund: clean(grund), vorher: `${MIETE_STATUS_WORT.zurueckgegeben} · ${alt.rueckgabeIst}`, nachher: MIETE_STATUS_WORT.im_einsatz,
+        details: { bezeichnung: alt.bezeichnung, baustelle: alt.baustelle } });
+    mieteNeuLesen();
+    return neu;
+  },
+  /** @rueckweg mieteWiederherstellen — l'archive se rouvre, la location revient telle qu'elle était. */
+  async mieteArchivieren({ id, art = "archiviert", grund, wer = null, rolle, schreibRechte } = {}) {
+    mieteRecht(rolle, schreibRechte);
+    if (!MIETE_ARCHIV_ARTEN.includes(art)) throw new Error(MIETE_FEHLER.archivArt);
+    if (!clean(grund)) throw new Error(MIETE_FEHLER.grund);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = mieteFinden(S, id);
+    if (istArchiviert(alt)) return alt;   // le double clic rend l'existant
+    const ts = new Date().toISOString();
+    const neu = { ...alt, archiv: { art, grund: clean(grund), von: mieteWer(wer), am: ts }, geaendertAm: ts,
+      verlauf: [...(alt.verlauf || []), mieteSchritt(art, wer, { grund: clean(grund) })] };
+    await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
+      { aktion: "miete_archiviert", zielId: id, wer: mieteWer(wer), grund: clean(grund), ts, vorher: { archiv: null }, nachher: { archiv: neu.archiv } });
+    await logEreignis({ domaene: "material", aktion: art === "storniert" ? "material_miete_storniert" : "material_miete_archiviert", akteur: mieteWer(wer) || "Material",
+        rolle: rolle || null, ref: id, grund: clean(grund), vorher: "aktiv", nachher: art,
+        details: { bezeichnung: alt.bezeichnung, vermieter: alt.vermieter && alt.vermieter.name, baustelle: alt.baustelle } });
+    mieteNeuLesen();
+    return neu;
+  },
+  async mieteWiederherstellen({ id, grund = null, wer = null, rolle, schreibRechte } = {}) {
+    mieteRecht(rolle, schreibRechte);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const alt = mieteFinden(S, id);
+    if (!istArchiviert(alt)) return alt;  // le double clic rend l'existant
+    const ts = new Date().toISOString();
+    const neu = { ...alt, archiv: null, geaendertAm: ts,
+      verlauf: [...(alt.verlauf || []), mieteSchritt("wiederhergestellt", wer, { grund: clean(grund) || null, war: alt.archiv })] };
+    await mieteSchreiben(S, mieteListe(S).map((x) => (x && x.id === id ? neu : x)),
+      { aktion: "miete_wiederhergestellt", zielId: id, wer: mieteWer(wer), grund: clean(grund) || null, ts, vorher: { archiv: alt.archiv }, nachher: { archiv: null } });
+    await logEreignis({ domaene: "material", aktion: "material_miete_wiederhergestellt", akteur: mieteWer(wer) || "Material", rolle: rolle || null, ref: id,
+        grund: clean(grund) || null, vorher: alt.archiv.art, nachher: "aktiv",
+        details: { bezeichnung: alt.bezeichnung, baustelle: alt.baustelle } });
+    mieteNeuLesen();
+    return neu;
+  },
+}, { wache: torWache("material") });
+materialRepository.mieteSpeichern = _mieteTor.mieteSpeichern;
+materialRepository.mieteRueckgabeBestaetigen = _mieteTor.mieteRueckgabeBestaetigen;
+materialRepository.mieteRueckgabeZuruecknehmen = _mieteTor.mieteRueckgabeZuruecknehmen;
+materialRepository.mieteArchivieren = _mieteTor.mieteArchivieren;
+materialRepository.mieteWiederherstellen = _mieteTor.mieteWiederherstellen;
