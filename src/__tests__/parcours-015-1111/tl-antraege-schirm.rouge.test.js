@@ -27,6 +27,12 @@
 //       (AbwesenheitenView.jsx l.489-497 : `heute: new Date()` figé dans un
 //       useMemo sans le jour dans ses dépendances).
 //
+//  F8 — Abwesenheiten (Übersicht, téléphone) : « · 1 Tage » (AbwesenheitenView
+//       l.63) — au singulier, « 1 Tag ».
+//  F9 — Zeiterfassung › « Abwesenheit über einen Zeitraum » : la boîte
+//       s'ouvre sous l'icône 🗑 et un bouton rouge (FrageHost : `gefahr` vaut
+//       vrai par défaut) alors qu'elle n'efface rien.
+//
 //  Sans navigateur dans le conteneur, le banc le dit et se tait (modèle
 //  ext11.ma-mobil-390.test.js).
 // ============================================================
@@ -217,4 +223,35 @@ describe("Parcours 015 · Teamleiter · écran Anträge (téléphone)", () => {
     expect(vor, "témoin : le 19.11 à 23:58, Fabian Nack est absent").toContain("Fabian Nack");
     expect(nach, "le 20.11 à 00:02, son congé du 19.11 est fini").not.toContain("Fabian Nack");
   }, 180000);
+
+  async function abwesenheiten(page) {
+    await page.locator("button:has-text('☰')").first().click().catch(() => {});
+    await page.locator(".side-grp-items:visible >> text=Kommunikation").first().click();
+    await page.locator("b.zentrale-glied-t", { hasText: "Abwesenheiten" }).first().click();
+    await page.waitForSelector('[data-anker="abw-volet"]');
+  }
+
+  it("F8 · Übersicht : une absence d'un jour se dit « 1 Tag », pas « 1 Tage »", async () => {
+    if (ohne()) return;
+    const { page, ctx } = await sitzung("teamleiter", { uhr: "2026-11-12T08:00:00Z" });
+    await abwesenheiten(page);
+    await page.waitForTimeout(800);
+    const t = await page.locator("body").innerText();
+    await ctx.close();
+    expect(t, "témoin : l'absence d'un jour (19.11) est listée").toContain("Fabian Nack");
+    expect(t).not.toMatch(/(^|[^\d])1 Tage\b/);
+  }, 180000);
+
+  it("F9 · « Abwesenheit über einen Zeitraum » : pas d'icône de suppression sur une boîte qui n'efface rien", async () => {
+    if (ohne()) return;
+    const { page, ctx } = await sitzung("teamleiter");
+    await abwesenheiten(page);
+    await page.locator('[data-anker="abw-volet"] button', { hasText: "Zeiterfassung" }).click();
+    await page.locator('[data-anker="ze-abwesenheit"]').click();
+    const kopf = await page.locator(".modal .modal-h").last().innerText();
+    await ctx.close();
+    expect(kopf).toContain("Abwesenheit über einen Zeitraum");
+    expect(kopf).not.toContain("🗑");
+  }, 180000);
 });
+
