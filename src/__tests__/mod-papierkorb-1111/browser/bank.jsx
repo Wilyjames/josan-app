@@ -25,6 +25,20 @@ const SERVER = Array.from({ length: N }, (_, i) => ({
   quelle: i % 2 ? "plan_schreiben" : "loeschgeste", wiederhergestellt_am: null,
 }));
 
+if (q.get("szene") === "projekt") {
+  // Ein Projekt, gelöscht mit zwei Nachträgen (zwei Schreibungen, Sekunden auseinander) ; ein dritter Nachtrag
+  // desselben Projekts war schon Stunden vorher einzeln gelöscht worden ; ein Nachtrag eines ANDEREN Projekts.
+  const Z = (o) => ({ teil: null, vorlage: null, akte: null, bezeichnung: null, rolle: "geschaeftsfuehrung", grund: "Projekt storniert", quelle: "eintraege_entfernen", wiederhergestellt_am: null, ...o });
+  SERVER.length = 0;
+  SERVER.push(
+    Z({ id: "pk-n2", domaene: "nachtraege", eintrag_id: "n-2", betreff: "Zusätzliche Sperrpause", nr: "N-02", projektId: "pr-1", entfernt_am: "2026-11-10T09:00:02.400Z" }),
+    Z({ id: "pk-n1", domaene: "nachtraege", eintrag_id: "n-1", betreff: "Mehrmenge Schotter", nr: "N-01", projektId: "pr-1", entfernt_am: "2026-11-10T09:00:02.400Z" }),
+    Z({ id: "pk-fremd", domaene: "nachtraege", eintrag_id: "n-9", betreff: "Fremder Nachtrag", nr: "N-01", projektId: "pr-2", entfernt_am: "2026-11-10T09:00:02.100Z" }),
+    Z({ id: "pk-pr1", domaene: "projekte", eintrag_id: "pr-1", titel: "Gleiserneuerung Nordkopf", pnr: "P-2026-014", entfernt_am: "2026-11-10T09:00:01.900Z" }),
+    Z({ id: "pk-alt", domaene: "nachtraege", eintrag_id: "n-0", betreff: "Verworfener Entwurf", nr: "N-00", projektId: "pr-1", entfernt_am: "2026-11-10T06:30:00.000Z", grund: "Entwurf verworfen" }),
+  );
+}
+
 const bank = window.__bank = { rufe: [], toasts: [], fragen: [], lesungen: [], leseOk: !q.get("lesefehler") };
 
 async function lesen(grenze) {

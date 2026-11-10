@@ -12,7 +12,7 @@ import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-quer
 import { tt } from "../../../i18n.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { berlinZeit } from "../../../lib/dates.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, PAPIERKORB_GRUND as GRUND } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
-import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
+import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { papierkorbGanzZurueck } from "../ganz.js";
 import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, papierkorbEndgueltigLoeschen, papierkorbEndgueltigVerlaufNachziehen, PAPIERKORB_QK, PAPIERKORB_LIMIT } from "../repository.js";
 
 // 3.5.5 (EXT-21) : les phrases des refus du serveur (GRUND) vivent dans
@@ -44,7 +44,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
         toast(tt("Wiederhergestellt") + `: ${z.was}`);
         // RETEST-355 R5 : la ligne « wiederhergestellt » doit se lire dans le Verlauf de ce poste.
         try { await papierkorbVerlaufNachziehen((q.data || []).find((x) => x.id === z.id), z.was); } catch { /* journal */ }
-      }
+        const g = await papierkorbGanzZurueck({ roh: (q.data || []).find((x) => x.id === z.id), zeilen: q.data || [], wiederherstellen, nachziehen: papierkorbVerlaufNachziehen }); if (g.satz) toast(tt(g.satz), g.art); }   // AUDIT 11.11 : « l'objet entier » — les Nachträge partis avec le Projekt reviennent avec lui (ganz.js)
       else toast(tt(GRUND[r && r.grund] || "Wiederherstellen nicht möglich."), "err");
       await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
       if (r && r.ok) qc.invalidateQueries({ queryKey: DOKUMENTE_QK });   // la fiche revenue dans la liste des Ausgangsdokumente

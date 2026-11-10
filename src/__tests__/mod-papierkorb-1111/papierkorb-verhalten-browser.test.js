@@ -13,6 +13,9 @@
 //     versuchen. Leer ist nur, was gelesen wurde.
 //   ④ MEHR ALS 200 ZEILEN : die Liste endete stumm bei 200 ; was älter war
 //     (und noch in der Frist), war am Schirm nicht wiederherstellbar.
+//   ⑥ DAS GANZE OBJEKT : « Wiederherstellen » auf einem Projekt holte das
+//     Projekt OHNE seine Nachträge zurück (getrennte Zeilen, eine Porte je
+//     Zeile) — und sagte es nicht.
 //   ⑤ TELEFON 360 px : die Seite läuft nicht in die Breite (die Tabelle rollt
 //     in ihrem Rahmen).
 // ============================================================
@@ -166,6 +169,24 @@ describe("⑤ Telefon 360 px", () => {
     await page.waitForSelector('[data-testid="papierkorb-zeile"]');
     const m = await page.evaluate(() => ({ seite: document.documentElement.scrollWidth, fenster: window.innerWidth }));
     expect(m.seite).toBeLessThanOrEqual(m.fenster);
+    await page.close();
+  }, 60000);
+});
+
+describe("⑥ das ganze Objekt : ein Projekt kommt mit seinen Nachträgen zurück", () => {
+  it("die zwei mit ihm gelöschten Nachträge kommen mit ; der früher einzeln gelöschte und der fremde bleiben", async () => {
+    const page = await oeffnen("szene=projekt");
+    await page.waitForSelector('[data-testid="papierkorb-zeile"]');
+    expect(await page.locator('[data-testid="papierkorb"]').innerText(), "die Zeilen nennen sich").toContain("Mehrmenge Schotter · N-01");
+    await druck(page, "pr-1", "papierkorb-wiederherstellen");
+    await page.waitForFunction(() => document.querySelectorAll('[data-testid="papierkorb-zurueck"]').length === 3, null, { timeout: 5000 });
+    const b = await page.evaluate(() => ({ rufe: window.__bank.rufe.map((r) => r[1]), toasts: window.__bank.toasts }));
+    expect(b.rufe[0], "das Projekt zuerst").toBe("pk-pr1");
+    expect(b.rufe.slice(1).sort()).toEqual(["pk-n1", "pk-n2"]);
+    expect(b.toasts.map((t) => t[0]).join(" | ")).toContain("Mit dem Projekt wiederhergestellt: 2 Nachträge.");
+    expect(b.toasts.filter((t) => t[1] === "err")).toEqual([]);
+    // der einzeln gelöschte Entwurf und der fremde Nachtrag liegen weiter da, mit ihrem Knopf
+    for (const id of ["n-0", "n-9"]) expect(await druck(page, id, "papierkorb-wiederherstellen"), id).toBe(true);
     await page.close();
   }, 60000);
 });

@@ -90,7 +90,7 @@ describe("② die Lesung nimmt die Tiefe des Schirms", () => {
   });
   it("die Lesung trägt die Namen von Nachtrag und Projekt", async () => {
     await papierkorbLesen();
-    for (const s of ["betreff:daten->>betreff", "nr:daten->>nr", "pnr:daten->>pnr", "bezeichnung", "titel:daten->>titel"]) expect(ABFRAGEN[0].spalten, s).toContain(s);
+    for (const s of ["betreff:daten->>betreff", "nr:daten->>nr", "pnr:daten->>pnr", "projektId:daten->>projektId", "bezeichnung", "titel:daten->>titel"]) expect(ABFRAGEN[0].spalten, s).toContain(s);
     expect(ABFRAGEN[0].spalten, "nie die ganze Fiche").not.toMatch(/(^|, )daten(,|$)/);
   });
 });
@@ -117,5 +117,67 @@ describe("③ die Zeile nennt sich", () => {
   it("eine unbekannte Quelle von morgen bleibt lesbar (ihr Schlüssel), eine fehlende leer", () => {
     expect(papierkorbZeile(Z({ domaene: "ln", quelle: "neu_von_morgen" })).art).toBe("neu_von_morgen");
     expect(papierkorbZeile(Z({ domaene: "ln", quelle: null })).art).toBe("");
+  });
+});
+
+// ============================================================
+//  ④ « LA RESTAURATION DOIT RENDRE L'OBJET ENTIER » (ganz.js) — un Projekt
+//    revenait sans ses Nachträge (lignes séparées, une porte par ligne).
+// ============================================================
+import { papierkorbMitgeloescht, papierkorbGanzZurueck, MIT_FENSTER_MS } from "../../modules/papierkorb/ganz.js";
+
+describe("④ das ganze Objekt", () => {
+  const P = { id: "pk-p", domaene: "projekte", eintrag_id: "pr-1", titel: "Gleiserneuerung", entfernt_am: "2026-11-10T09:00:00.000Z", wiederhergestellt_am: null };
+  const N = (id, o = {}) => ({ id, domaene: "nachtraege", eintrag_id: id, betreff: "B " + id, nr: id, projektId: "pr-1", entfernt_am: "2026-11-10T09:00:01.000Z", wiederhergestellt_am: null, ...o });
+  const ZEILEN = [P, N("a"), N("b"),
+    N("frueher", { entfernt_am: "2026-11-10T06:00:00.000Z" }),                       // einzeln, Stunden vorher
+    N("rand", { entfernt_am: new Date(Date.parse(P.entfernt_am) + MIT_FENSTER_MS).toISOString() }),   // genau am Rand : dabei
+    N("knapp", { entfernt_am: new Date(Date.parse(P.entfernt_am) + MIT_FENSTER_MS + 1).toISOString() }),
+    N("schon", { wiederhergestellt_am: "2026-11-10T10:00:00Z" }),
+    N("fremd", { projektId: "pr-2" }),
+    N("ohne", { projektId: null }),
+    { id: "x", domaene: "antraege", eintrag_id: "pr-1", projektId: "pr-1", entfernt_am: P.entfernt_am, wiederhergestellt_am: null }];
+
+  it("die Kinder : dieselbe projektId, im Fenster von 2 Minuten, noch nicht zurück", () => {
+    const { kinder, weitere } = papierkorbMitgeloescht(ZEILEN, P);
+    expect(kinder.map((k) => k.id).sort()).toEqual(["a", "b", "rand"]);
+    expect(weitere, "der Antrag derselben Transaktion ist kein Kind, aber er wartet").toBe(1);
+  });
+  it("kein Projekt : keine Kinder ; dieselbe Transaktion (gleiches entfernt_am) zählt als « weitere »", () => {
+    const K = (id, am, o = {}) => ({ id, domaene: "plan", teil: "kasten", eintrag_id: id, entfernt_am: am, wiederhergestellt_am: null, ...o });
+    const zeilen = [K("k1", "2026-11-10T08:00:00.123456+00:00"), K("k2", "2026-11-10T08:00:00.123456+00:00"),
+      K("k3", "2026-11-10T08:00:00.123456+00:00", { wiederhergestellt_am: "2026-11-10T08:05:00Z" }), K("k4", "2026-11-10T08:00:00.999+00:00")];
+    expect(papierkorbMitgeloescht(zeilen, zeilen[0])).toEqual({ kinder: [], weitere: 1 });
+    expect(papierkorbMitgeloescht(zeilen, N("a"))).toMatchObject({ kinder: [] });
+  });
+  it("Altbestand und Unsinn : kein Wurf", () => {
+    expect(papierkorbMitgeloescht(null, P)).toEqual({ kinder: [], weitere: 0 });
+    expect(papierkorbMitgeloescht(ZEILEN, null)).toEqual({ kinder: [], weitere: 0 });
+    expect(papierkorbMitgeloescht([null, {}, P], { ...P, entfernt_am: null })).toEqual({ kinder: [], weitere: 0 });
+    expect(papierkorbMitgeloescht([N("a", { entfernt_am: "kein Datum" })], P).kinder).toEqual([]);
+  });
+  it("die Kinder kommen durch DIESELBE Porte, eines nach dem anderen ; der Verlauf je Kind", async () => {
+    const rufe = [], spur = [];
+    const g = await papierkorbGanzZurueck({ roh: P, zeilen: ZEILEN,
+      wiederherstellen: async (id) => { rufe.push(id); return { ok: true }; },
+      nachziehen: async (roh, was) => { spur.push([roh.id, was]); } });
+    expect(rufe.sort()).toEqual(["a", "b", "rand"]);
+    expect(spur.map((s) => s[0]).sort()).toEqual(["a", "b", "rand"]);
+    expect(spur.find((s) => s[0] === "a")[1]).toBe("B a · a");
+    expect(g).toMatchObject({ geholt: 3, offen: 0, weitere: 1, art: undefined });
+    expect(g.satz).toBe("Mit dem Projekt wiederhergestellt: 3 Nachträge. Ein weiterer Eintrag wurde im selben Vorgang gelöscht und liegt noch im Papierkorb.");
+  });
+  it("was nicht zurückkam, wird GESAGT (Absage, Netz) ; « schon wiederhergestellt » ist kein Fehlbestand", async () => {
+    const antwort = { a: { ok: false, grund: "id_vorhanden" }, b: null, rand: { ok: false, grund: "schon_wiederhergestellt" } };
+    const g = await papierkorbGanzZurueck({ roh: P, zeilen: ZEILEN,
+      wiederherstellen: async (id) => { if (antwort[id] === null) throw new TypeError("Failed to fetch"); return antwort[id]; } });
+    expect(g).toMatchObject({ geholt: 0, offen: 2, art: "err" });
+    expect(g.satz).toContain("2 Nachträge dieses Projekts liegen noch im Papierkorb — bitte einzeln wiederherstellen.");
+  });
+  it("nichts dabei : kein Satz, kein Ruf", async () => {
+    const rufe = [];
+    const g = await papierkorbGanzZurueck({ roh: N("a"), zeilen: [N("a")], wiederherstellen: async (id) => { rufe.push(id); return { ok: true }; } });
+    expect(g).toMatchObject({ geholt: 0, offen: 0, weitere: 0, satz: "" });
+    expect(rufe).toEqual([]);
   });
 });
