@@ -1708,3 +1708,21 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 .km-ni .km-ni-wer b{font-size:16px;font-weight:400;line-height:21px;color:var(--ni-tx)}
 .km-ni .km-ni-wer small{font-size:13px;line-height:18px}
 .km-ni .km-ni-rest,.km-ni .km-ni-leer{padding:8px 16px 14px;font-size:14px}
+
+/* §60 · HOTFIX Wilfrid, 10.11 (« quand on zoome… il faut faire le hotfix également ») — au zoom, la pilule prenait toute la
+   largeur, le 🙂 était coupé à gauche et le rond vert sortait de l'écran.
+   (1) Le texte de la saisie passe à 16 px : sous 16 px, Safari (iPhone, iPad) zoome tout seul la page quand on touche le
+       champ, et la rangée sort alors de l'écran — c'est l'effet vu. 16 px, c'est aussi la taille de la messagerie.
+   (2) La rangée ne peut plus déborder : le fil, la saisie et la rangée se rétrécissent avec la fenêtre (min-width:0),
+       la pilule prend la place qui reste, le 🙂 et le rond d'envoi gardent la leur et restent visibles. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app>#chat{min-width:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form{min-width:0;max-width:100%;box-sizing:border-box}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow{display:flex;flex-wrap:nowrap;min-width:0;max-width:100%;box-sizing:border-box}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>.field{flex:1 1 0;min-width:0;box-sizing:border-box}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>:is(#emoBtn,#attBtn,#camBtn,.typtog,#go,[data-kaudio]){flex:0 0 auto}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #form .crow>.field textarea{min-width:0;width:100%;box-sizing:border-box;font-size:16px;line-height:20px}
+/* sous 431 px de haut (zoom fort, paysage bas), le 📎 se range dans la bande des sortes : le 📷 reste DANS la pilule */
+@media (max-height:430px){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow:has(#camBtn)>.field{padding-right:44px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#camBtn{margin:0 4px 4px -44px}
+}
