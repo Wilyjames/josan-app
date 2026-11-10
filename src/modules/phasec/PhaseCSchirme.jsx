@@ -428,11 +428,11 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       ...checklisteLive, ...u.inhalt, akte: checklisteLive.akte || letzte.akte || null,
       baustellen: checklistenKaesten, von: u.von || akteur,
       grund: u.ohneDatum ? NACHFUEHRUNG_GRUND_OHNE_DATUM : NACHFUEHRUNG_GRUND,
-    }).then((r) => {
+    }).then((r) => {   // MOD-PHASEC 2 (11.11.2026, = BUGS-947 S184-6) : rien d'écrit ⇒ la marque est rendue, et SEULEMENT la sienne (un appel plus récent garde la sienne) — le rendu suivant réessaie
       if (r && r.art === "neue_version" && toast) {
         toast(`${tt("Checkliste dem Wochenplan nachgeführt")}: ${tt("Version")} ${r.dokument.version}`);
-      }
-    }).catch(() => { /* le bouton « Neue Version » reste là, et dira le motif */ });
+      } else if (r && r.refus && checklisteNachgefuehrt.current === zeichen) checklisteNachgefuehrt.current = "";
+    }).catch(() => { if (checklisteNachgefuehrt.current === zeichen) checklisteNachgefuehrt.current = ""; /* le bouton « Neue Version » reste là, et dira le motif */ });
     // `toast` et `akteur` ne déclenchent pas un recalcul : seul le plan le fait.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checklisteLive, checklistenKette, kannEntwurfLegen, checklistenKaesten, matQuelle, aktenRegister]);
