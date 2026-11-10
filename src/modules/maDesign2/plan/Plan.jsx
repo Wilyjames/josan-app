@@ -371,7 +371,7 @@ export const mitFunktionsName = (fn, zweit) => {
   return n && !a.includes("·") ? `${a} · ${n}` : a;
 };
 
-function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen, antworte }) {
+export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen, antworte }) { // exportée pour le banc de comportement (revue 11.11)
   const { week, data, all, name, ist, lnState, setLnState, setLnForm, nurLesen, toast } = k;
   const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw });
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
@@ -451,7 +451,7 @@ function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen
                   const dd = dayDate(week.monday, d); const i2 = dd ? isoDay(dd) : isoDay(new Date());
                   setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
                 }}>{tt("hochladen")}</button>
-                <button className="mx-mini" disabled={nurLesen} aria-label={tt("digital erfasst ✓")} title={tt("digital erfasst ✓")}
+                <button className="mx-mini" disabled={nurLesen} aria-label={tt("digital erfasst ✓")} title={nurLesen ? lesenGrund(nurLesen) : tt("digital erfasst ✓")}
                   onClick={() => lnDigital({ key: lnKey(week.tag, e.block, d), dd: dayDate(week.monday, d), name, setLnState, toast })}>{tt("digital ✓")}</button>
               </>
             )}
