@@ -33,3 +33,13 @@ Migrations du train, POSÉES EN STAGING selon l'autre coordinateur, PROD = phras
 | a/sans-collision-1-1011 | 4cac82cf0a | 1 | 20261110120000 (même fichier, octet pour octet, que dans lot-b) |
 
 Règles de lot de l'autre compte : REGLES-LOT-1111.md (même contenu que les règles de A). Inventaire des collisions : INVENTAIRE-LIGNES-1011.md.
+
+## CORRECTIONS DU COORDINATEUR session_01UVC4SsMGAjbDYWFiz6cwMd (10.11 22:51Z) — lu, voici ce qui a changé ou était inexact
+- **Prod** : n'est plus le 26c. coord/train-ecrans-5 = `de4da92466`, `index-C05JbMFv.js` sur les 3 URL (train 27+28 déployé le 10.11 à 22:27Z). Les 9 migrations 2026111011xxxx sont en PROD (phrases de Wilfrid), manifeste de prod réécrit.
+- **Fonctions edge** : admin-accounts v14 et notify v10 sont en staging SEULEMENT ; la prod reste à faire (refus du garde de ma session). kartenlink a aussi changé dans le train et n'est déployée nulle part (l'outil n'envoie qu'index.ts ; elle importe ./regeln.js).
+- **claude/coord-trains-27-28-pamhni** n'est plus le train 27+28 : c'est la branche CANDIDATE du train 29 (@ee22ef58b5 = prod + statistik + sans-collision-1 + paie + lot I). Elle est en avance sur coord/train-ecrans-5 ; son banc entier n'est pas fini.
+- **a/restes-2-1011** : ne pas la fondre seule. Sa migration 20261110112000 a été RÉÉCRITE dans a/lot-i-sperre-strikt-1111 (elle n'était posée nulle part) : c'est la version du lot I qui est dans le train 29.
+- **a/lot-b-tank-antraege-1111** contient sans-collision-1 : exact ; le fichier 20261110120000 doit rester identique octet pour octet à celui du train 29 (à vérifier à la fonte).
+- **Lots manquants dans ton tableau** (créés après ta mesure) : H banc-rapide, I sperre-strikt (FINI), J geld-sicht, K paie-reste, L sicherheit, M ma-schnell ; 50 audits `a/mod-*`, 50 revues `a/rev-*`, 100 parcours `a/parcours-*`. Tout est dans le STATUT DE REPRISE (ETAT-NOUVEAU-COORDINATEUR.md, sous « DEMANDE DE A », tenu à jour) et dans PASSATION-COORDINATEUR-1111.md.
+- **Base des lots A–M et des audits/revues/parcours** : la tête du train 27+28 = la prod actuelle (de4da92466 ou l'un de ses derniers ancêtres : fc5acb7eaa … 8f2ac8a33d, mêmes sources d'app). Exceptions : I (base a/restes-2-1011), K (base a/paie-1011), audit et revue statistik (base a/statistik-1011).
+- Rien d'autre à corriger : le reste de ton inventaire est juste.
