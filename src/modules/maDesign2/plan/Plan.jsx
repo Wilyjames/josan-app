@@ -779,7 +779,7 @@ function NotfallBlatt({ k, onClose }) {
   );
 }
 
-function ProblemBlatt({ k }) {
+export function ProblemBlatt({ k }) {   // exportée pour le banc de comportement (revue 11.11)
   const { prob, setProb, ptxt, setPtxt, sendProblem } = k;
   return (
     <Blatt offen={!!prob} onClose={() => setProb(null)} label={tt("Problem melden")}>
@@ -797,7 +797,7 @@ function ProblemBlatt({ k }) {
           </div>
           <div className="mx-sh-f">
             <button className="mx-btn line" onClick={() => setProb(null)}>{tt("Abbrechen")}</button>
-            <button className="mx-btn pri" disabled={!!problemGrund(ptxt)} title={problemGrund(ptxt)} onClick={sendProblem}>{tt("Jetzt melden")}</button>
+            <button className="mx-btn pri" disabled={!!problemGrund(ptxt)} title={problemGrund(ptxt) || undefined} onClick={sendProblem}>{tt("Jetzt melden")}</button>
           </div>
         </>
       )}

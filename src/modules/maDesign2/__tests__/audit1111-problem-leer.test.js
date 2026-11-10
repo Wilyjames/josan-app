@@ -26,7 +26,7 @@ describe("audit 11.11 · Plan : « Jetzt melden » dit pourquoi il attend", () =
     expect(treffer).toHaveLength(1);
     const attr = Object.fromEntries(treffer[0].attributes.map((a) => [a.name.name, PLAN.slice(a.value.start, a.value.end)]));
     expect(attr.disabled).toBe("{!!problemGrund(ptxt)}");
-    expect(attr.title).toBe("{problemGrund(ptxt)}");
+    expect(attr.title).toBe("{problemGrund(ptxt) || undefined}");   // revue 11.11 : pas de title vide quand le bouton agit
     expect(attr.onClick).toBe("{sendProblem}");
   });
 });
