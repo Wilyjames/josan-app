@@ -18,7 +18,7 @@ import {
 } from "./_gemeinsam.js";
 
 export const ST_DOMAENEN = ["statistik"];
-const katWort = (k) => (k && k.kategorie === "frei" && clean(k.kategorieFrei)) || KAT_LABEL[k && k.kategorie] || (k && k.kategorie) || "";   const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
+const katWort = (k) => (k && k.kategorie === "frei" && clean(k.kategorieFrei)) || KAT_LABEL[k && k.kategorie] || (k && k.kategorie) || "";   const HEBEL_WORT = { erloes_fehlt: "Erlös fehlt", pauschal_hoch: "Pauschal-Umlage", marge_niedrig: "Marge niedrig" }, hebelWort = (h) => HEBEL_WORT[h] || ((POSTEN.find((p) => "posten_" + p.key === h) || {}).label) || String(h || "");   /* statistik W8 : « Lohn », plus « posten_lohn » */   const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
 const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${String(Math.round(Number(x) * 10) / 10).replace(".", ",")} %`);   // statistik W1 (10.11.2026) : reçoit des POUR CENT — le moteur rend `marge: 40` pour 40 %, les règles `margeGruen: 12` pour 12 % ; il multipliait encore par 100 (« Marge 4000 % »)
 
 /**
@@ -62,7 +62,7 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
       let analyse;
       try { analyse = defizitAnalyse(z, zeilen); } catch { analyse = null; }
       if (analyse && Array.isArray(analyse.massnahmen) && analyse.massnahmen.length)
-        bloecke.push(tabelle(buch, { titel: "Defizit-Analyse: Hebel", spalten: [["Hebel", "hebel"], ["Maßnahme", "text"], ["Betrag", "betrag", "euro"]], objekte: analyse.massnahmen }));
+        bloecke.push(tabelle(buch, { titel: "Defizit-Analyse: Hebel", spalten: [["Hebel", "_hebel"], ["Maßnahme", "text"], ["Betrag", "betrag", "euro"]], objekte: analyse.massnahmen.map((m) => ({ ...m, _hebel: hebelWort(m.hebel) })) }));
       auff.push(auffaelligkeit({ regel: imMinus(z) ? "Baustelle im Minus" : "Marge unter Ziel", objekt: z.baustelle, tag: spanne.von, seit: spanne.von,
         text: `Erlös ${euro(z.erloes || 0)}, Kosten ${euro(z.kosten || 0)}, Gewinn ${euro(z.gewinn || 0)} (${prozent(marge)}).` }));
     }
