@@ -63,13 +63,13 @@ export function ohneBaustelleVon(res) {
 
 /** Les seaux de la période, en euros. `geld` absent : pas de plancher. */
 export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [], schulungen = [], buero = [],
-  bueroKonfig = {}, periode, anker, gemeinkosten = 0, offen = 0, ist = {}, befund = null, azk = null } = {}) {
+  bueroKonfig = {}, periode, anker, gemeinkosten = 0, offen = 0, ist = {}, befund = null, azk = null, sonderfaelle = undefined } = {}) {   // mod-statistik 2 (11.11.2026) : `sonderfaelle` — la carte `state:lohnsonderfall` de la paie (firmenQuellen.js) ; absente : le drapeau de module, comme avant
   const tage = new Set(tageDerPeriode(periode, anker)); einsaetze = lohnPforteMarkiert(einsaetze, geld);   // mod-statistik 1 (11.11.2026) : la Schicht que la paie ne paie pas porte `lohnZaehltNicht`, comme au Lohn-Monat
   const drin = (iso) => tage.has(String(iso || "").slice(0, 10));
   const monate = [...new Set([...tage].map((t) => t.slice(0, 7)))];
   const ganzeMonate = periode === "monat" || periode === "quartal" || periode === "jahr";   // 04.11.2026 · AUD-D17-004
 
-  const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker) }).summe) : 0;
+  const mindest = geld ? geldLinie(mindestAusGeld(geld, { imZeitraum: (d) => inPeriode(d, periode, anker), sonderfaelle }).summe) : 0;
 
   // les absences payées — par homme et par mois, la porte de la paie
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
@@ -226,7 +226,7 @@ export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false
   const lohn = mitLohn
     ? firmenSeaue({ geld, sd: sd || {}, einsaetze: (geld && geld.all) || [], antraege: quellen.antraege || [],
       schulungen: quellen.schulungen || [], buero: quellen.buero || [], bueroKonfig: quellen.bueroKonfig || {}, periode, anker: ankerIso,
-      ist: ist || {}, befund, azk: quellen.azk || null })
+      ist: ist || {}, befund, azk: quellen.azk || null, sonderfaelle: quellen.sonderfaelle })
     : { mindest: 0, kategorien: 0, buero: 0 };
   const azkTeil = lohn[AZK_SEAU] ? { [AZK_SEAU]: lohn[AZK_SEAU] } : {};   // B-13 Folge : nur wenn es AZK-Geld gibt (sonst bleibt das Agregat wie bisher)
   const lohnSeaue = mitLohn ? { mindest: lohn.mindest, kategorien: lohn.kategorien, buero: lohn.buero, ...azkTeil } : null;
