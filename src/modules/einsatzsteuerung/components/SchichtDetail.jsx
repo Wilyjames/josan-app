@@ -674,7 +674,7 @@ export default function SchichtDetail({
             planMaterial={planMaterial} planKunde={planKunde} planAnr={planAnr} planOrt={planOrt}
             onAnrAendern={onAnrAendern} onKundeAendern={onKundeAendern} kundenNamen={kundenNamen}
             onNachweisAendern={onNachweisAendern}
-            onLnwAendern={(zNeu) => aendern(() => zNeu)}
+            onLnwAendern={(zNeu) => aendern(() => { const n = { ...zed }; if (zNeu && zNeu.lnw) n.lnw = zNeu.lnw; else delete n.lnw; return n; })}
             onPersonAendern={onPersonAendern} />
         </div>
       )}

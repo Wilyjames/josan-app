@@ -558,7 +558,7 @@ export default function NachweisPanel({
                           className={"chip-pick" + (istSakra ? " on" : "")}
                           aria-pressed={istSakra ? "true" : "false"} disabled={lesen || !pid}
                           title={!pid ? tt("Diese Zeile hat keinen Namen") : lesen ? tt("Dieser Monat ist abgeschlossen") : tt("Diese Person als Sakra des Tages setzen")}
-                          onClick={() => lnwAendern(() => sakraSetzen(lnw, istSakra ? "" : pid))}>
+                          onClick={() => lnwAendern(() => sakraSetzen({ lnw }, istSakra ? "" : pid))}>
                           {istSakra ? tt("Sakra") : tt("wählen")}
                         </button>
                         {!istSakra && vorschlag && String(vorschlag.id || vorschlag.name) === pid && !sakraId && (
@@ -587,7 +587,7 @@ export default function NachweisPanel({
                               // `fehler`, la lettre semblait prise, et seule la
                               // console le savait.
                               try {
-                                onPersonAendern(schreibPlatz, lnwBuchstabeSetzen(p, e.target.value));
+                                onPersonAendern(schreibPlatz, { lnwBuchstabe: lnwBuchstabeSetzen(p, e.target.value).lnwBuchstabe || "" });
                               } catch (err) {
                                 setFehler(tt(err && err.message ? err.message : "Unbekannter Fehler"));
                               }
@@ -636,7 +636,7 @@ export default function NachweisPanel({
                     data-anker={"nw-meldung-f" + i} ankerName={"nw-meldung-f" + i}
                     value={g && g.menge != null ? zahlSchreiben(g.menge) : ""}
                     aria-label={tt("Gemeldete Menge")} placeholder={tt("nicht gemeldet")}
-                    onCommit={(v) => lnwAendern(() => gemeldetSetzen(lnw, m.artikel, v))} />}
+                    onCommit={(v) => lnwAendern(() => gemeldetSetzen({ lnw }, m.artikel, v))} />}
               </label>
             );
           })}
@@ -647,7 +647,7 @@ export default function NachweisPanel({
             : <GeduldigesFeld className="inp" mehrzeilig rows={2} value={l.bemerkung || ""}
               aria-label={tt("Bemerkung für den Nachweis")} placeholder={tt(ZU_ERGAENZEN)}
               data-anker="nw-meldung-bem-f" ankerName="nw-meldung-bem-f"
-              onCommit={(v) => lnwAendern(() => bemerkungLnwSetzen(lnw, v))} />}
+              onCommit={(v) => lnwAendern(() => bemerkungLnwSetzen({ lnw }, v))} />}
         </label>
       </Sektion>
 
