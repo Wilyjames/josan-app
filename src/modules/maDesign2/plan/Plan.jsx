@@ -529,7 +529,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   const heuteIso = isoDay(new Date());
   const fg = useFg({ me, name, datum: iso, baustelle: e.baustelle });   // Fahrgemeinschaft : la section remplace la pastille « Du fährst / Fahrzeug »
   const heute = iso === heuteIso;
-  const vorbei = schichtVorbei(e, week);   // P008-4 : fin réelle passée (Nachtschicht après minuit : pas encore)
+  const vorbei = schichtVorbei(e, week); const imDienst = heute || (!!iso && iso < heuteIso && !vorbei);   // P008-4/P001-1 : Nachtschicht après minuit = encore en service
   const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw });
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const binSakra = !!(sak && gleicherName(sak.name, name));
@@ -662,7 +662,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
         )}
         {slots.unterkunft && slots.unterkunft(e, iso)}
         {slots.richtigstellung && slots.richtigstellung(e)}
-        {heute && !abw && bst.st !== "abgelehnt" && geplant && (
+        {imDienst && !abw && bst.st !== "abgelehnt" && geplant && (   /* P001-1 : la nuit en cours garde unterwegs / vor Ort / feierabend */
           <div className="mx-sd-sec">
             <h4>{PIN}{tt("Heute")}{" "}<small>{tt("nur am Tag der Schicht")}</small></h4>
             <div className="mx-pres" role="group" aria-label={tt("Dein Status")}>
@@ -672,7 +672,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
                   onClick={() => praesenz({ e, s, week, me, name, mutiereAnwesen, toast })}>{z} {tt(l)}</button>
               ))}
             </div>
-            {binSakra && team.length > 0 && (
+            {binSakra && heute && team.length > 0 && (   /* l'annonce Sakra reste au jour du calendrier (`heute` part au serveur) */
               <div data-anker="mitarbeiter-sakra-team">
                 <p className="mx-hint2"><Emo z="⭐" /> {tt("Team melden (Sakra):")} {tt("wer war wirklich da?")}</p>
                 {team.map((k2) => {
