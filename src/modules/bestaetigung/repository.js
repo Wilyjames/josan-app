@@ -179,7 +179,7 @@ const kv = {
     const alt = conf2[k] || { schichten: {} };
     const schichten = materialisiereLegacy({ ...alt.schichten }, conf[k], alleSchichten, k in conf2);
     const ts = new Date().toISOString();
-    const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";
+    const vorher = (schichten[schichtKey] && schichten[schichtKey].st) || "offen";   const altEintrag = schichten[schichtKey] || null;   // HOTFIX 10.11 (Wilfrid) : la réponse que cette écriture remplace — un refus corrigé reste lisible (l.198)
     const eintrag = { st: status, ts, quelle: quelle || "app" };
     if (status === "bestaetigt") { eintrag.v = fingerprint(snap); eintrag.snap = snap; }
     // 07.11.2026 · PS-02 : un refus (ou « pendeln ») porte l'empreinte de la
@@ -195,7 +195,7 @@ const kv = {
     if (stellvertretend) {
       eintrag.stellvertretend = true;
       eintrag.erfasst_von = erfasstVon || "";
-      if (grund) eintrag.grund = grund;
+      if (grund) eintrag.grund = grund;   if (altEintrag && altEintrag.st === "abgelehnt" && status !== "abgelehnt") eintrag.ablehnung_korrigiert = { st: altEintrag.st, ts: altEintrag.ts || null, grund: altEintrag.grund || null, quelle: altEintrag.quelle || null, ...(altEintrag.stellvertretend ? { stellvertretend: true, erfasst_von: altEintrag.erfasst_von || "" } : {}) };   // HOTFIX 10.11 (Wilfrid) : « rattraper une Schicht abgelehnt, avec Grund » — le refus (motif, heure, source) voyage dans la nouvelle entrée ; rien ne disparaît
     }
     schichten[schichtKey] = eintrag;
     // §3.4 : répondre à UNE Schicht, c'est aussi l'avoir vue. Sans cette
@@ -218,7 +218,7 @@ const kv = {
       vorher, nachher: status,
       grund: grund || null, ref: { tag, schichtKey, name },
       details: { quelle: eintrag.quelle, baustelle: (snap && snap.b) || null,
-        ...(stellvertretend ? { stellvertretend: true, fuer: name } : {}) } });
+        ...(stellvertretend ? { stellvertretend: true, fuer: name } : {}), ...(eintrag.ablehnung_korrigiert ? { ablehnungKorrigiert: true, vorherGrund: eintrag.ablehnung_korrigiert.grund, vorherTs: eintrag.ablehnung_korrigiert.ts } : {}) } });   // HOTFIX 10.11 : le Verlauf dit aussi QUEL refus a été corrigé
     return eintrag;
   },
 

@@ -9,11 +9,11 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { durchfuehrungRepository } from "./repository.js";
 import { DURCH_QK, arbeitsliste, bilanz, badge, abgesagteEinsaetze } from "./logic.js";
 
-export function useDurchfuehrung(week, { jetzt } = {}) {
+export function useDurchfuehrung(week, { jetzt, welt = null } = {}) {   // HOTFIX 10.11.2026 — `welt` : le tri-état de la semaine ; sans lui, une Ablehnung corrigée restait « nicht bestätigt » sur la ligne avant le prochain changement de semaine
   const q = useQuery({ queryKey: DURCH_QK, queryFn: () => durchfuehrungRepository.list() });
   const [busy, setBusy] = useState(false);
 
-  const einsaetze = useMemo(() => (week ? weekEinsaetze(week) : []), [week]);
+  const einsaetze = useMemo(() => (week ? weekEinsaetze(week) : []), [week, welt]); // eslint-disable-line react-hooks/exhaustive-deps -- `welt` est le signal de relecture
   const liste = useMemo(
     () => arbeitsliste(week, q.data || {}, jetzt || new Date(), einsaetze),
     [week, q.data, jetzt, einsaetze]

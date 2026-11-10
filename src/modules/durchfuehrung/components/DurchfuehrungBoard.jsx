@@ -44,7 +44,7 @@ import { abschlussRepository } from "../../abschluss/repository.js";
 // par la commande qui porte ses sept etapes.
 import { rechteDienst } from "../../../lib/dienste.js";
 import { durchfuehrungAbschliessen } from "../../../lib/befehle.metier.js";
-import PraesenzKontrolle from "./PraesenzKontrolle.jsx";
+import PraesenzKontrolle from "./PraesenzKontrolle.jsx"; import AblehnungKorrigieren from "../../bestaetigung/components/AblehnungKorrigieren.jsx"; import { useBestaetigung } from "../../bestaetigung/hooks.js";   // HOTFIX 10.11.2026 (Wilfrid) : une Schicht refusée puis travaillée — la ligne où on clique « Durchgeführt » porte aussi le geste qui corrige le refus (même ligne : les numéros de ce fichier sont cités par LAUF-4)
 import KpiKachel from "../../../components/KpiKachel.jsx";
 
 // r3638 · K1-BAU-MATUX : die gemeinsame Kachel — `onOpen` macht sie klickbar (Tastatur, Fokus, Zeiger).
@@ -52,7 +52,7 @@ const Kpi = KpiKachel;
 
 export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist = {}, anwesen = {},
   setIst, setAnwesen, mutiereAnwesen = null, schreibRechte = null }) {
-  const df = useDurchfuehrung(week);
+  const best = useBestaetigung(week); const df = useDurchfuehrung(week, { welt: best.statusMap });   // HOTFIX 10.11 : le tri-état de la semaine — pour dire le refus sur sa ligne, et pour que la liste (`unbestaetigt`) se relise quand une correction passe
   const [ausfallFuer, setAusfallFuer] = useState(null); // schichtKey+name en cours de saisie
   // §5.2 — sur un mois CLOS, « Durchgeführt » n'est plus un simple clic :
   // il faut un motif. Sans ce panneau, le garde-fou serait un mur — la
@@ -535,7 +535,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                     {tt(DAYS_S[z.tag])} {z.datum ? dateLabel(z.datum) : ""} · {z.uhrzeit || "—"} · 🛠 {z.baustelle}
                   </span>
                   <span className={"kf-chip " + m.chip}>{m.ic} {tt(m.label)}</span>
-                </div>{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}
+                </div>{z.unbestaetigt && <div className="kf-item-z" data-testid="df-unbestaetigt"><span className="fns">⚠ {tt("Schicht nicht bestätigt – Lohn erst nach Bestätigung")}</span></div>}{/* W3 · 27.10 (coordinateur) : le Konstat reste permis, mais la paie suit la MÊME règle que l'Abrechnung (porte de confirmation, woche.js:877) — le board le dit */}{/* HOTFIX 10.11.2026 (Wilfrid) : « quand on clique qu il a durchgeführt la Schicht ses heures ne sont pas comptées » — un REFUS ne se lève pas par le constat ; il se corrige ici, avec motif, et la paie suit. */}{(() => { const bst = best.statusMap.get(z.id); return bst && bst.st === "abgelehnt" ? <AblehnungKorrigieren week={week} einsatz={z} status={bst} drole={drole} toast={toast} schreibRechte={schreibRechte || (sd && sd.schreibrechte) || null} onKorrigiert={() => best.refresh()} /> : null; })()}
 
                 {z.status === "nicht_durchgefuehrt" &&
                   <div className="kf-item-z">
