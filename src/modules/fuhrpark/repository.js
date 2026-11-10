@@ -263,7 +263,7 @@ const kv = {
       adacNummer: clean(fahrzeug.adacNummer) || null,
       adacBis: fahrzeug.adacBis || null,
     };
-    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id);
+    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); if (alt && JSON.stringify({ ...alt, ...felder }) === JSON.stringify(alt)) return alt;   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein
     const neu = alt
       ? { ...alt, ...felder }
       : { id: fahrzeug.id || uid(), ...felder, mitarbeiterId: null,
@@ -495,7 +495,7 @@ const kv = {
     // Zuordnungen sur le même créneau — `id` exclut la période éditée d'elle-même.
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: alt.mitarbeiterId, von: vonIso, bis: bisIso,
       fahrzeugId: alt.fahrzeugId, id, zuordnungen: S.zuordnungen });
-    if (fehler) throw new Error(fehler);
+    if (fehler) throw new Error(fehler); if (alt.bis && !bisIso && alt.mitarbeiterId) { const fzR = S.fahrzeuge.find((x) => x.id === alt.fahrzeugId); const tuevR = fzR && fahrzeugNutzungssperre(fzR); if (tuevR) throw new Error(tuevR); }   // MOD-FUHRPARK 2 : rouvrir = remettre quelqu'un au volant — la serrure du TÜV (REP.1) vaut ici aussi
     // n°408 : déplacer ou prolonger une période ne contourne pas le permis.
     if (alt.mitarbeiterId) {
       const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
@@ -505,7 +505,7 @@ const kv = {
     // Une période ouverte à laquelle on ajoute un bis libère le conducteur courant.
     let fahrzeuge = S.fahrzeuge;
     if (!alt.bis && bisIso)
-      fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x);
+      fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x); else if (alt.bis && !bisIso && alt.mitarbeiterId) fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && !x.mitarbeiterId ? { ...x, mitarbeiterId: alt.mitarbeiterId } : x);   // MOD-FUHRPARK 2 (11.11.2026) : une période ROUVERTE rend son conducteur courant — le miroir restait vide (« niemand zugeordnet » à côté d'une période « aktiv »)
     await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
     // 03.09.2026 — dette des écritures muettes (n°158) : déplacer une borne
     // RÉÉCRIT le passé du véhicule (qui roulait du … au …). Les deux bornes

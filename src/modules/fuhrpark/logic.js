@@ -10,10 +10,10 @@
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
 import { clean, euroTausend } from "../../lib/format.js";
-import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { inTagenWort } from "./tageWort.js";
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
-import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage } from "../kraftstoff/logic.js";
+import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 export { periodenKey, periodenLabel };
 
 // ---------- Statuts (miroir de l'enum fahrzeug_status P3) ----------
@@ -352,7 +352,7 @@ export function historieVon(zuordnungen, fahrzeugId) {
 //    conducteurs de voitures changent rapidement » : chaque affectation porte un
 //  Gültigkeitszeitraum (von→bis) ; l'historique permet de savoir QUI conduisait
 //  QUEL véhicule à QUELLE date — utilisé par « Fahrten je Fahrzeug » et la conso.
-const dtag = (x) => (x ? String(x).slice(0, 10) : null);
+const dtag = (x) => (x ? (/^\d{4}-\d{2}-\d{2}$/.test(String(x)) ? String(x) : (berlinTag(x) || String(x).slice(0, 10))) : null);   // MOD-FUHRPARK 4 (11.11.2026) : le JOUR DE BERLIN — `slice` lisait le jour UTC : une Zuordnung posée à 00:30 (23:30Z la veille) prenait déjà les Fahrten de la veille
 
 /** R33 · DÉCISION DU 27.10 (Koordinator, par délégation du Inhaber) —
  *  PLUSIEURS VOITURES COURANTES POUR UN HOMME : SEULEMENT AVEC MOTIF, PARTOUT.
@@ -777,9 +777,9 @@ export function fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen,
   // (1) Anfragen genehmigt avec véhicule choisi
   for (const a of anfragen || []) {
     if (!a || !a.fahrzeugId || !istGenehmigt(a.status)) continue;
-    if (!passt(a.createdAt)) continue;
+    const wann = anfrageZeitpunkt(a) || a.createdAt; if (!passt(wann)) continue;   // MOD-FUHRPARK 5 (11.11.2026) : le jour de la SCHICHT (R3.4 K2), plus celui du dépôt — sinon la même Fahrt comptait en octobre (Anfrage) ET en novembre (plan)
     push(a.fahrzeugId, {
-      id: a.id, quelle: "anfrage", datumIso: a.createdAt,
+      id: a.id, quelle: "anfrage", datumIso: wann,
       name: a.name || null,
       von: a.startAdresse || null,
       nach: a.zielAdresse || (a.schichtInfo && a.schichtInfo.baustelle) || null,
@@ -848,7 +848,7 @@ export function fuehrerscheinStatus(fs, now = new Date()) {
       const tage = tageBisBerlin(fs.gueltigBis, now);
       if (tage == null) return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
       if (tage < 0) return { status: "abgelaufen", label: "Führerschein abgelaufen", farbe: "rot", fahrbereit: false, tage };
-      if (tage <= FUHRPARK_WARN_STUFEN[0]) return { status: "laeuft_ab", label: `läuft in ${tage} Tagen ab`, farbe: "orange", fahrbereit: true, tage };  // REP.5 : 60
+      if (tage <= FUHRPARK_WARN_STUFEN[0]) return { status: "laeuft_ab", label: `läuft ${inTagenWort(tage)} ab`, farbe: "orange", fahrbereit: true, tage };  // REP.5 : 60
     }
   }
   return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
