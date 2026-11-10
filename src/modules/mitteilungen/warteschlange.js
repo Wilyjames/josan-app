@@ -29,7 +29,7 @@ import { kannBearbeiten, vorschussBetragSichtbar } from "../antraege/logic.js";
 import { abwesenheitUnentschieden } from "../abwesenheit/logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { darfSchreiben, msgTopic } from "../../lib/roles.js";
-import { kwVon } from "../gemeinsam/modulNavigation.js"; import { euro } from "../../lib/format.js";
+import { kwVon } from "../gemeinsam/modulNavigation.js"; import { euro, zahlAusDe } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 const TAG_MS = 24 * 60 * 60 * 1000;
@@ -121,7 +121,7 @@ export function warteKurz(seit, jetzt = new Date()) {
 function tageBis(datum, jetzt) {
   const t = ms(/^\d{4}-\d{2}-\d{2}$/.test(String(datum || "")) ? `${datum}T12:00:00Z` : datum);
   if (!Number.isFinite(t)) return null;
-  const heute = Date.parse(`${new Date(+jetzt).toISOString().slice(0, 10)}T12:00:00Z`);
+  const heute = Date.parse(`${berlinTag(new Date(+jetzt)) || new Date(+jetzt).toISOString().slice(0, 10)}T12:00:00Z`);   // audit 11.11 (mitteilungen H2) : le jour de BERLIN — à 00:30 le jour UTC est encore la veille
   return Math.round((t - heute) / TAG_MS);
 }
 
@@ -227,8 +227,8 @@ function ausSonstigen(antraege, drole, jetzt) {
     && !SONSTIGE_ERLEDIGT.has(clean(a.status)) && !WARTET_AUF_ANDERE.has(clean(a.status)) && kannBearbeiten(drole, a.typ))
     .map((a) => {
       const ref = a.schichtRef || {};
-      const betrag = a.typ === "vorschuss" && Number.isFinite(Number(a.betrag)) && a.betrag != null && vorschussBetragSichtbar(drole)
-        ? euro(a.betrag) : "";
+      const betragZahl = a.typ === "vorschuss" && vorschussBetragSichtbar(drole) ? zahlAusDe(a.betrag) : null;   // audit 11.11 (mitteilungen H4) : « 5,5 » se lit, un champ vide n'affiche rien
+        const betrag = betragZahl == null ? "" : euro(betragZahl);
       const genehmigt = clean(a.status) === "genehmigt";
       return zeile("antrag", {
         id: `sonstig:${a.id}`, maName: a.name, maId: a.mitarbeiterId || null,
@@ -246,7 +246,7 @@ function ausMaAnfragen(art, liste, jetzt, { name, wort, aktion }) {
   return (liste || []).filter(Boolean).map((e) => zeile(art, {
     id: `${art}:${e.id}`, maName: name(e), maId: (e.anfrage && e.anfrage.maId) || (e.einreichung && e.einreichung.maId) || null,
     titel: wort(e), detail: (e.meta || []).filter(Boolean).join(" · "), baustelle: e.baustelle,
-    seit: e.datum || null, kw: (e.kws && e.kws[0] ? `KW ${Number(String(e.kws[0]).split("-W")[1])}` : ""),
+    seit: (e.ohneDatum ? (e.box && ((e.box.boxRec && e.box.boxRec.ts) || e.box.eingereichtAm || e.box.ts)) : e.datum) || null /* audit 11.11 (mitteilungen H3) : `ohneDatum` = le datum est le début du chantier, pas la remise */, kw: (e.kws && e.kws[0] ? `KW ${Number(String(e.kws[0]).split("-W")[1])}` : ""),
     aktionen: [{ id: "oeffnen", label: aktion, ziel: ARTEN[art].ansicht }],
   }, jetzt));
 }
@@ -305,7 +305,7 @@ export function sortiereWarteschlange(zeilen) {
 export const GRUPPEN = Object.freeze([
   { id: "dringend", prio: 3, titel: "Dringend", unter: "überfällig oder heute fällig" },
   { id: "bald", prio: 2, titel: "Diese Woche", unter: "wartet seit einem Tag oder wird bald fällig" },
-  { id: "neu", prio: 1, titel: "Neu", unter: "heute eingegangen" },
+  { id: "neu", prio: 1, titel: "Neu", unter: "neu oder ohne Datum" },
 ]);
 
 /** Die Schlange in ihren Bändern ; ein leeres Band erscheint nicht.
