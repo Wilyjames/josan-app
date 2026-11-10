@@ -399,8 +399,8 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             <b>{monthLabel(l.monat)}{k === 0 && lohnNeu ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
             <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>
           </span>
-          <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button>
-          <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button>
+          {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
+          {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}
         </div>) : <div className="mx-none">{tt("Noch keine Lohnabrechnungen abgelegt — die Disposition stellt sie hier bereit.")}</div>}
       </div>
     </section>);

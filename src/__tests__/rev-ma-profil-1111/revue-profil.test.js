@@ -170,3 +170,17 @@ describe("REVUE 1111 · ma-profil — ce que la revue a corrigé en plus", () =>
     expect(p.toast).toHaveBeenCalledWith("Speichern fehlgeschlagen", "warn");
   });
 });
+
+describe("REVUE 1111 · Lohnabrechnung dont la pièce a été libérée", () => {
+  it("fileId vide (Datei freigegeben) : ni « ansehen » ni « Herunterladen » morts, un mot à la place ; avec fichier : les deux", () => {
+    const p = props({ lohn: [{ id: "l1", maId: "m-1", monat: "2026-09", fileId: null, freigegeben: true }, { id: "l2", maId: "m-1", monat: "2026-10", fileId: "f-2" }] });
+    const lohn = alle(Profil(p), (e) => e.type === "section" && e.props.id === "pf-lohn")[0];
+    const zeilen = alle(lohn, (e) => e.props && e.props.className === "mx-mat");
+    expect(zeilen.length).toBe(2);
+    const knoepfe = (z) => alle(z, (e) => e.type === "button").map(tief);
+    const z09 = zeilen.find((z) => /September/.test(tief(z))), z10 = zeilen.find((z) => /Oktober/.test(tief(z)));
+    expect(knoepfe(z09)).toEqual([]);
+    expect(tief(z09)).toContain("Datei nicht mehr vorhanden");
+    expect(knoepfe(z10)).toEqual(["ansehen", "Herunterladen"]);
+  });
+});
