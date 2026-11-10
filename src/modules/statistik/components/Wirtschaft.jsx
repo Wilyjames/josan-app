@@ -701,17 +701,17 @@ function WirtschaftInhalt({ ctx }) {
                     {tt(b.wirkung.satz)}
                   </div>}
                 <div className="wis-befund-akt">
-                  {darf && !b.aufgabeId && b.status !== "zurueckgenommen" && b.status !== "abgeschlossen" &&
-                    <button type="button" className="btn-ghost wis-knopf"
+                  {!b.aufgabeId && b.status !== "zurueckgenommen" && b.status !== "abgeschlossen" &&
+                    <button type="button" className="btn-ghost wis-knopf" disabled={!darf}
                       onClick={() => ruf(() => befundRepository.aufgabeVerknuepfen({ id: b.id, akteur }),
                         "Aufgabe verknüpft.")}
                       data-anker="wirtschaft.befund.aufgabe"
-                      title={tt("Eine Aufgabe beim Eigentümer anlegen")}>
+                      title={!darf ? tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.") : tt("Eine Aufgabe beim Eigentümer anlegen")}>
                       {tt("Aufgabe anlegen")}</button>}
                   {b.aufgabeId && <span className="wis-befund-st"
                     data-anker="wirtschaft.befund.aufgabe-id">{tt("Aufgabe")} {b.aufgabeId}</span>}
-                  {darf && b.status !== "abgeschlossen" && b.status !== "zurueckgenommen" && <>
-                    <input className="inp num wis-nachher" inputMode="decimal"
+                  {b.status !== "abgeschlossen" && b.status !== "zurueckgenommen" && <>
+                    <input className="inp num wis-nachher" inputMode="decimal" disabled={!darf}
                       placeholder={tt("Ergebnis nachher")} aria-label={tt("Ergebnis nachher")}
                       value={nachher[b.id] == null ? "" : nachher[b.id]}
                       onChange={(e) => setNachher((n) => ({ ...n, [b.id]: e.target.value }))}
@@ -724,8 +724,8 @@ function WirtschaftInhalt({ ctx }) {
                         le bouton reste fermé, avec sa raison dans le
                         titre — on ne convertit pas une absence en zéro. */}
                     <button type="button" className="btn-ghost wis-knopf"
-                      disabled={zahlAusDe(nachher[b.id]) == null}
-                      title={!clean(nachher[b.id])
+                      disabled={!darf || zahlAusDe(nachher[b.id]) == null}
+                      title={!darf ? tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.") : !clean(nachher[b.id])
                         ? tt("Ohne Ergebnis nachher ist die Wirkung nicht messbar")
                         : zahlAusDe(nachher[b.id]) == null
                           ? tt("Keine Zahl — bitte z. B. 1.150,50 eingeben")

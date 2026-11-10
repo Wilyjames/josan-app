@@ -1,7 +1,8 @@
 // mod-statistik 29 (11.11.2026) — LES GESTES D'UN BEFUND NE S'OFFRENT QU'À QUI PEUT LES FAIRE.
 // « Befund anlegen », « Aufgabe anlegen » et « Abschließen » s'affichaient à tout profil qui voit l'écran
 // Wirtschaft ; la porte (`torWache("kosten")`) refusait ensuite : un bouton qui ne rend qu'un refus. Les gestes
-// inverses (BefundRueckwege) demandaient déjà le droit. AUCUN droit ne change : la lecture reste entière.
+// inverses (BefundRueckwege) demandaient déjà le droit. AUCUN droit ne change, RIEN n'est caché (délégation du
+// 10.11 : cacher à un profil ce qu'il voit reste chez Wilfrid) : les boutons restent, grisés, avec leur raison.
 // Rendu réel de l'écran ; monde inventé.
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -34,14 +35,20 @@ describe("mod-statistik 29 · Wirtschaft : gestes d'un Befund", () => {
     expect(html).toContain('data-anker="wirtschaft.befund.aufgabe"');
     expect(html).toContain('data-anker="wirtschaft.befund.abschliessen"');
   });
-  it("Teamleiter : le Befund se lit toujours, mais aucun geste qui ne rendrait qu'un refus", () => {
+  it("Teamleiter : rien n'est caché — les trois gestes restent visibles, GRISÉS, avec leur raison", () => {
     const html = rendre("teamleiter");
     expect(html).toContain("Kran doppelt abgerechnet");                               // la lecture ne bouge pas
-    expect(html).not.toContain('data-anker="wirtschaft.befund.aufgabe"');              // ROUGE avant : offert
-    expect(html).not.toContain('data-anker="wirtschaft.befund.abschliessen"');         // ROUGE avant : offert
-    const knopf = html.match(/<button[^>]*data-anker="wirtschaft\.befund\.anlegen"[^>]*>/)[0];
-    expect(knopf).toContain("disabled");
-    expect(knopf).toContain("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.");
+    const GRUND = "Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.";
+    for (const anker of ["wirtschaft.befund.anlegen", "wirtschaft.befund.aufgabe", "wirtschaft.befund.abschliessen"]) {
+      const m = html.match(new RegExp("<button[^>]*data-anker=\"" + anker.replace(/\./g, "\\.") + "\"[^>]*>"));
+      expect(m, anker + " reste à l'écran").toBeTruthy();
+      expect(m[0], anker).toContain("disabled");                                       // ROUGE avant : actif, et la porte refusait
+      expect(m[0], anker).toContain(GRUND);
+    }
+  });
+  it("Statistiker : « Aufgabe anlegen » n'est pas grisé", () => {
+    const m = rendre("statistiker").match(/<button[^>]*data-anker="wirtschaft\.befund\.aufgabe"[^>]*>/)[0];
+    expect(m).not.toContain("disabled");
   });
   it("et le mot du statut et du porteur est allemand (mod-statistik 13) : « In Arbeit », « LN-Management »", () => {
     const html = rendre("statistiker");
