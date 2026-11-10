@@ -38,7 +38,7 @@ import { DC_PAKET_TOR } from "../anker.js";
 // `lesungHook.js`, chaque regard dans son composant.
 import { useDatencenterLesung } from "../lesungHook.js";
 import { BLICK_LABEL, blickNormal, zielNamen, dossiersAus, situationenAus, suchTrefferZeilen,
-  textStandAnzeige, ficheAus, eintragZurZeile, abgedeckteAnforderungen, FUND_FELD_LABEL, SUCH_ART_LABEL } from "../blicke.js";
+  textStandAnzeige, ficheAus, eintragZurZeile, abgedeckteAnforderungen, FUND_FELD_LABEL, SUCH_ART_LABEL, zeigerUnterSchleier } from "../blicke.js";
 import DatencenterDossiers from "./DatencenterDossiers.jsx";
 import DatencenterSituationen from "./DatencenterSituationen.jsx";
 import { veilleAusLesung } from "../veilleQuelle.js";
@@ -126,14 +126,14 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // Quellen ohne Rolle ; « Dossiers », « Zu klären » und die Fiche zeigten so
   // Lohnabrechnungen, AU und MA-Dokumente jeder Rolle (QM, Material, Statistik).
   // Dieselbe Regel wie die Liste (`alleSichtbar`), kein zweiter Filter.
-  const eintraege = useMemo(() => nurSichtbareKategorien(lz.lesung ? lz.lesung.eintraege : [], drole), [lz.lesung, drole]);
+  const eintraege = useMemo(() => nurSichtbareKategorien(lz.lesung ? lz.lesung.eintraege : [], drole), [lz.lesung, drole]); const zeigerSicht = useMemo(() => zeigerUnterSchleier(lz.zeiger, lz.lesung ? lz.lesung.eintraege : [], eintraege), [lz.zeiger, lz.lesung, eintraege]);   // 11.11 : le voile couvre aussi les Vorschläge
   const zielName = useMemo(() => zielNamen({
     personen: (stammdaten && Array.isArray(stammdaten.mitarbeiter)) ? stammdaten.mitarbeiter : ((dz.quellen && dz.quellen.mitarbeiter) || []),
     weeks, fahrzeuge: dz.quellen && dz.quellen.fuhrpark && Array.isArray(dz.quellen.fuhrpark.fahrzeuge) ? dz.quellen.fuhrpark.fahrzeuge : [],
   }), [stammdaten, weeks, dz.quellen]);
   const dossiers = useMemo(() => dossiersAus(eintraege, { zielName, lage: lz.lage }), [eintraege, zielName, lz.lage]);
-  const situationen = useMemo(() => situationenAus({ eintraege, zeiger: lz.zeiger, lage: lz.lage,
-    stand: lz.lesung ? lz.lesung.stand : null }), [eintraege, lz.zeiger, lz.lage, lz.lesung]);
+  const situationen = useMemo(() => situationenAus({ eintraege, zeiger: zeigerSicht, lage: lz.lage,
+    stand: lz.lesung ? lz.lesung.stand : null }), [eintraege, zeigerSicht, lz.lage, lz.lesung]);
 
   // K3/fn-datencenter : la veille, LUE (jamais écrite) sur la même lecture que les autres regards.
   const veilleErgebnis = useMemo(() => veilleAusLesung({ eintraege, stand: lz.lesung ? lz.lesung.stand : null,
@@ -602,11 +602,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
             <button className={"btn-ghost sm" + (dz.kategorie ? "" : " fp-typ-on")}
               aria-pressed={!dz.kategorie}
               onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({dz.meine.length})</button>
-            {reihenfolge.filter((id) => dz.zaehler[id]).map((id) => (
+            {reihenfolge.filter((id) => dz.zaehler[id] || dz.kategorie === id).map((id) => (
               <button key={id} className={"btn-ghost sm" + (dz.kategorie === id ? " fp-typ-on" : "")}
                 aria-pressed={dz.kategorie === id}
                 onClick={() => dz.setKategorie(dz.kategorie === id ? null : id)}>
-                {katMeta(id).ic} {tt(katMeta(id).label)} ({dz.zaehler[id]})</button>
+                {katMeta(id).ic} {tt(katMeta(id).label)} ({dz.zaehler[id] || 0})</button>
             ))}
           </div>
 
@@ -750,7 +750,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           <button className="linkbtn" data-testid={"pruefen-" + d.id}
                             onClick={() => setPruefen(d)}>🔍 {tt("Prüfen")}</button>
                           {" "}
-                          <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } })}>✎ {tt("Bearbeiten")}</button>
+                          <button className="linkbtn" onClick={() => { setFondFehler(""); setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } }); }}>✎ {tt("Bearbeiten")}</button>
                           {" "}
                           <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
                           {(d.bearbStatus === "archiviert" || d.bearbStatus === "geloescht") && <>
