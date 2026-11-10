@@ -19,7 +19,7 @@ import { _resetDemo } from "../../notifications/repository.js";
 import {
   mietTage, mietKosten, kostenImMonat, mieteHinweise, rueckgabeWarnung, mieteStatus, mieteFehler, mieteNormieren,
   rueckgabeFehlerMiete, mieteGeldSicht, MIETE_GELD_ROLLEN, mieteFiltern, mieteSummen, mieteKennzahlen, mieteCsv,
-  mieteMonateVon, MIETE_FEHLER, istArchiviert,
+  mieteMonateVon, MIETE_FEHLER, istArchiviert, csvText,
 } from "../miete.js";
 
 const basis = (x = {}) => ({ id: "m1", bezeichnung: "Minibagger", menge: 1, vermieter: { name: "Muster-Verleih", kontakt: "0000 111" },
@@ -193,6 +193,40 @@ describe("⑤ totaux, filtres, CSV", () => {
     expect(z).toHaveLength(5);
     expect(z[1]).toMatch(/;450,00;Zurückgegeben$/);
     expect(z[2]).toMatch(/;0,00;Zurückgegeben$/);
+  });
+  it("relecture C11 (a) · CSV : un texte qui commence par = + - @, tabulation ou retour chariot ne s'exécute pas comme formule", () => {
+    const boese = ["=HYPERLINK(\"http://example.invalid\")", "+49 000 111", "-2+3", "@SUM(A1)", "\tTAB", "\rCR"];
+    const lesen = (feld, wert) => {
+      const csv = mieteCsv([basis({ nebenkosten: [], ...feld(wert) })], { heute });
+      return csv.split("\r\n")[1];
+    };
+    for (const wert of boese) {
+      for (const [name, feld] of [["Bezeichnung", (w) => ({ bezeichnung: w })], ["Vermieter", (w) => ({ vermieter: { name: w } })],
+        ["Kontakt", (w) => ({ vermieter: { name: "Muster-Verleih", kontakt: w } })], ["Baustelle", (w) => ({ baustelle: w })],
+        ["Mietschein", (w) => ({ vertragNr: w })], ["Bestätigt von", (w) => ({ rueckgabeIst: "2026-11-05", rueckgabeVon: w })]]) {
+        const zeile = lesen(feld, wert);
+        const roh = wert.replace(/"/g, '""');
+        expect(zeile.includes(`'${roh}`), `${name} · ${JSON.stringify(wert)} est préfixé`).toBe(true);
+        expect(zeile.split(`'${roh}`).join("").includes(roh), `${name} · ${JSON.stringify(wert)} ne reste nulle part sans apostrophe`).toBe(false);
+        expect(/(^|;)"?[=+@\t\r]/.test(zeile), `${name} · aucune cellule ne commence par une formule`).toBe(false);
+      }
+    }
+    expect(csvText("=1+1")).toBe("'=1+1");
+    for (const harmlos of ["Minibagger 1,7 t", "Muster-Verleih", "a=b", "0000 111", "", null, undefined]) expect(csvText(harmlos)).toBe(harmlos == null ? "" : harmlos);
+  });
+  it("relecture C11 (a) · CSV : les nombres et les dates sortent tels quels (pas d'apostrophe)", () => {
+    const z = mieteCsv([basis({ nebenkosten: [], rueckgabeIst: "2026-11-10" })], { heute }).split("\r\n")[1].split(";");
+    expect(z).toContain("01.11.2026");
+    expect(z).toContain("450,00");
+    expect(z.some((f) => f.startsWith("'"))).toBe(false);
+  });
+  it("relecture C11 (b) · CSV : la Menge sort avec la virgule allemande", () => {
+    const menge = (m) => mieteCsv([basis({ menge: m, nebenkosten: [] })], { heute }).split("\r\n")[1].split(";")[1];
+    expect(menge(2.5)).toBe("2,5");
+    expect(menge(3)).toBe("3");
+    expect(menge(1)).toBe("1");
+    expect(menge(undefined)).toBe("1");
+    expect(menge(0.25)).toBe("0,25");
   });
   it("relecture C4 · CSV : deux colonnes de prix (« je Stück » au jour et à la semaine, « gesamt » au forfait) et le coût compte la Menge", () => {
     const zeilen = mieteCsv([basis({ id: "x", menge: 3, beginn: "2026-11-01", rueckgabeIst: "2026-11-10", nebenkosten: [] }),

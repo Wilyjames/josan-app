@@ -383,6 +383,15 @@ export function mieteKennzahlen(liste, heute, endeVon = () => "") {
 }
 const deTag = (tag) => { const t = mieteTag(tag); return t ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}` : ""; };
 const deZahl = (n) => rund(n).toFixed(2).replace(".", ",");
+/** relecture C11 (b) — la Menge à l'allemande : « 2,5 », pas « 2.5 » (Excel
+ *  allemand lirait « 2.5 » comme une date ou un texte). */
+const deMenge = (n) => { const z = Number(n); return Number.isFinite(z) && z > 0 ? String(rund(z)).replace(".", ",") : "1"; };
+/** relecture C11 (a) — un champ TEXTE saisi librement (Bezeichnung, Vermieter,
+ *  Kontakt, Baustelle, Mietschein, noms) qui commence par = + - @, une
+ *  tabulation ou un retour chariot serait exécuté comme FORMULE par le
+ *  tableur de la Buchhaltung : il est préfixé d'une apostrophe. Les nombres
+ *  et les dates sont fabriqués ici et ne passent pas par ce filtre. */
+export const csvText = (v) => { const s = v == null ? "" : String(v); return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; };
 /** Le CSV de la Buchhaltung (« ; », virgule décimale, CRLF — comme les autres
  *  exports de la maison ; le BOM pour Excel est posé par `csvDownload`). */
 export function mieteCsv(liste, { heute = "", monat = "", endeVon = () => "" } = {}) {
@@ -391,8 +400,8 @@ export function mieteCsv(liste, { heute = "", monat = "", endeVon = () => "" } =
   const zeilen = [kopf.map((f) => csvFeld(f)).join(";")];
   for (const m of liste || []) {
     const k = mietKosten(m, heute);
-    zeilen.push([m.bezeichnung, m.menge ?? 1, m.vermieter && m.vermieter.name, m.vermieter && m.vermieter.kontakt, m.baustelle,
-      m.vertragNr, deTag(m.beginn), deTag(m.rueckgabeGeplant), deTag(m.rueckgabeIst), m.rueckgabeVon,
+    zeilen.push([csvText(m.bezeichnung), deMenge(m.menge), csvText(m.vermieter && m.vermieter.name), csvText(m.vermieter && m.vermieter.kontakt), csvText(m.baustelle),
+      csvText(m.vertragNr), deTag(m.beginn), deTag(m.rueckgabeGeplant), deTag(m.rueckgabeIst), csvText(m.rueckgabeVon),
       k.tage, MIETE_PREIS_WORT[m.preisArt] || "", m.preisArt === "pauschal" ? "" : deZahl(m.preis), m.preisArt === "pauschal" ? deZahl(m.preis) : "", deZahl(k.neben), deZahl(k.kaution),
       deZahl(zeilenKosten(m, heute, monat)),
       istArchiviert(m) ? MIETE_ARCHIV_WORT[m.archiv.art] || "Archiviert" : MIETE_STATUS_WORT[mieteStatus(m, heute, endeVon(m.baustelle))]]
