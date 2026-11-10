@@ -9,25 +9,14 @@
 // ============================================================
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { clean, euroOderStrich } from "../../../lib/format.js";
+import { euroOderStrich } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { projekteRepository } from "../../projekte/repository.js";
+import { NACHTRAEGE_ABRECHENBAR_QK, abrechenbareNachtraege } from "../nachtraegeAbrechenbar.js";
 
 const eur = euroOderStrich;
-// La racine s'écrit EN CLAIR (garde interaktion.invalidation-clefs) : `invalidiere()` du repository projekte
-// invalide ["projekte"], donc cette lecture après chaque pas du circuit.
-export const NACHTRAEGE_ABRECHENBAR_QK = ["projekte", "nachtraege-abrechenbar"];
-
-/** Les Nachträge à facturer : genehmigt, avec le nom de leur projet. Pure. */
-export function abrechenbareNachtraege(nachtraege = [], projekte = []) {
-  const titel = new Map((projekte || []).filter(Boolean).map((p) => [p.id, clean(p.titel || p.nr || p.id)]));
-  return (nachtraege || []).filter((n) => n && n.status === "genehmigt")
-    .map((n) => ({ ...n, projektTitel: titel.get(n.projektId) || n.projektId || "—" }))
-    .sort((a, b) => String(a.genehmigtTs || a.ts || "").localeCompare(String(b.genehmigtTs || b.ts || "")));
-}
-
 export default function NachtraegeAbrechenbar({ drole = null, schreibRechte = null, toast = null }) {
   const q = useQuery({ queryKey: NACHTRAEGE_ABRECHENBAR_QK, queryFn: async () => {
     const [nachtraege, projekte] = await Promise.all([projekteRepository.nachtraege(), projekteRepository.liste()]);

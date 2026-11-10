@@ -13,7 +13,8 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { projekteRepository } from "../repository.js";
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
-import NachtraegeAbrechenbar, { abrechenbareNachtraege } from "../../ln/components/NachtraegeAbrechenbar.jsx";
+import NachtraegeAbrechenbar from "../../ln/components/NachtraegeAbrechenbar.jsx";
+import { abrechenbareNachtraege } from "../../ln/nachtraegeAbrechenbar.js";
 
 beforeEach(() => { setDemo(true); for (const k of Object.keys(MEM)) delete MEM[k]; });
 afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
