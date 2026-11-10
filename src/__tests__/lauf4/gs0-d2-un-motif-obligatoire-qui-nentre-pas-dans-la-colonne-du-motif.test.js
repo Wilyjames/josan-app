@@ -144,7 +144,7 @@ describe("LAUF 4 · GS-0 · D2 ① un motif obligatoire qui n'entre pas dans la 
     expect(v).toContain("vorher = null, nachher = null, grund = null, dateien = null, demo = false }");
     expect(v).toContain("...(grund ? { grund } : {}),");
     // la place que l'écran lui garde, et la colonne de l'export
-    expect(readFileSync(VIEW, "utf8")).toContain('{e.grund && <div className="vlf-grund">💬 {e.grund}</div>}');
+    expect(readFileSync(VIEW, "utf8")).toContain('{personText(e.grund) && <div className="vlf-grund">💬 {personText(e.grund)}</div>}');   // mod-verlauf 11.11 : la même ligne dédiée au motif, qui ne tombe plus sur un motif non textuel (n°128) — aussi strict
     expect(readFileSync(VIEW, "utf8")).toContain("personText(e.vorher), personText(e.nachher), e.grund,");
     expect(readFileSync(CSV, "utf8")).toContain('"Vorher", "Nachher", "Grund", "Bezug", "Richtigstellung"];');
     // les quatre portes nomment la colonne, chacune avec SON motif
