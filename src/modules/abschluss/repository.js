@@ -40,7 +40,7 @@ import { monatOeffnenSicherung } from "../../lib/backup.js";
 // Les DEUX parties fixes sont desormais des clefs ; la liste de profils reste
 // une DONNEE au milieu. `MonatsAbschluss.jsx` affiche le motif par
 // `toast(e.message)` : la phrase est traduite AU MOMENT DU THROW.
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js";   // rev-abschluss TRANCHÉ 2 : le mois courant se lit à Berlin, comme à l'écran
 
 // AUDIT G17 — L ECRAN CACHE LE BOUTON, LE DEPOT NE VERIFIAIT RIEN.
 // Fermer un mois fige la photo de la paie : trois profils seulement en ont
@@ -86,8 +86,8 @@ export const ABSCHLUSS_KEY = "state:monatsabschluss";
 // chercher le verrou là-bas. RÈGLE, tranchée par Wilfrid : on refuse TOUT
 // mois futur, on autorise le mois COURANT (on ferme le mois où l'on est).
 const laufenderMonat = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+  // rev-abschluss TRANCHÉ 2 (11.11) : le jour de BERLIN (`heuteIso`), plus l'horloge de l'appareil — à 00 h 30 le 1er à Berlin, le nouveau mois est le mois courant.
+  return heuteIso().slice(0, 7);
 };
 const zukunftFehler = (monat) => (String(monat || "").trim() > laufenderMonat()
   ? "Ein Monat in der Zukunft wird nicht geschlossen" : null);
