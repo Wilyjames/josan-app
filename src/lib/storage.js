@@ -1138,7 +1138,7 @@ function ausstandGrundSetzen(key,grund){
 export function ausstandBestaetigen(key){
   const o=ausstandLesen();
   if(!o[key]||!HALTEGRUENDE.has(o[key].grund))return false;if(h2Geparkt(o[key])&&o[key].geparkt.ursache==="spur_zu_gross")return false;/* tour 5 · B-1 : jamais envoyée, décidée ou non */schleifeVergessen(key);   // H2-bis · M2 : la décision rouvre CINQ fusions, pas une infinité (tour 3 · m2 : seulement sur une entrée RETENUE)
-  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,...(geparkt&&geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});/* tour 5 · (3) : décidée SUR cette version du serveur */meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
+  if(h2Geparkt(o[key])){const{geparkt,...rest}=o[key];ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,...(geparkt&&geparkt.ursache==="sensibel"?{meinsGilt:true}:{}),...(geparkt&&geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});/* tour 5 · (3) : décidée SUR cette version du serveur */meldeSchreiben(key);return true;}   // H2 · fusion tours 6-7 : décider sur une entrée GARÉE = « bestaetigt » comme ca85 (servie à l'écran), erw gardée et marque `entschieden` : une collision passe par la fusion à trois voies TRACÉE, jamais un upsert aveugle de la clé entière
   // 03.09.2026, agents — la reconfirmation EST le geste qui tranche. La version
   // lue avant la coupure a fait son travail : elle a ARRETE le rejeu aveugle et
   // fait revenir la personne sur sa saisie. La garder maintenant ferait refuser
@@ -2379,7 +2379,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
     // sans heure connue), ta saisie gagne — doctrine B. Mesure de la clé
     // entière : un doute laisse en place ce qui est ENREGISTRÉ.
     const serverZeit=da&&(stand.updated_at||stand.am)?Date.parse(stand.updated_at||stand.am):NaN;
-    meinsGewinnt=!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);
+    const eg=entschiedenGilt(key,eintrag,stand);meinsGewinnt=eg&&eg.entschieden&&(eg.meinsGilt||eg.serverGilt)?!eg.serverGilt:!(Number.isFinite(serverZeit)&&Number.isFinite(eintrag.ts)&&serverZeit>eintrag.ts);   // LOT G 1 (11.11.2026) : sur une entrée garée « sensibel », c'est le CHOIX de la personne qui tranche, pas l'heure
     const basis=typeof basisJson==="string"?lies(basisJson):undefined;
     const z=!da?{wert:meins,konflikte:[]}
       :ZAEHLER_SCHLUESSEL.has(key)?zaehlerZusammenfuehren(basis,meins,server)
@@ -2388,7 +2388,7 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
       :zeilenListe(meins)&&zeilenListe(server)?zeilenVereinigen(meins,server,{meinsGewinnt})
       :{wert:meinsGewinnt?meins:server,konflikte:[{pfad:"(ganz, ohne Ausgangsstand)",server,meins,gewinner:meinsGewinnt?"meins":"server"}]};
     wert=z.wert;konflikte=z.konflikte;json=JSON.stringify(wert);schonDa=da&&!konflikte.length&&gleichwertig(meins,server);
-    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:entschiedenGilt(key,eintrag,stand)});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
+    {const parken=h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag:eg});if(parken)return zurEntscheidungParken(key,eintrag,parken,da?stand.version:null,parken==="sensibel"?sensibleKonflikte(key,konflikte):undefined);}   // H2 · fusion : garée, jamais fusionnée seule (bloc en fin de fichier)
   }
   const zeile={aktion:"ausstand_automatisch_zusammengefuehrt",key,eintrag:{grund:eintrag.grund,konto:eintrag.konto||null,ts:eintrag.ts||null},
     details:{mitAusgangsstand:typeof basisJson==="string",konflikte:konflikte.length,
@@ -2972,29 +2972,29 @@ async function eventlogTuerLaden(){try{await import("./verlauf.js");}catch(e){co
 //  une décision explicite : `ausstandBestaetigen` (envoyer) ou
 //  `ausstandVerwerfen` (corbeille, récupérable). Jamais supprimée.
 // ============================================================
-import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js";
+import { D6_WERT_INDEX_SCHLUESSEL as H2_D6_WERT, D6_POSITIONS_SCHLUESSEL as H2_D6_POS } from "./umzug/d6Ziele.js"; import { sensibleKonflikte } from "./offlineSensibel.js";   // LOT G 1 (11.11.2026) : champs sensibles, module pur
 const H2_POSITIONELL=new Set([...H2_D6_WERT,...H2_D6_POS]);   // 2183 : index du Kasten dans la CLÉ (ist, anwesen, psaq, hinweise, elkontrolle)
 const h2Positionell=(key)=>H2_POSITIONELL.has(String(key||"").replace(/^demo:/,""));
 const h2Block=(k)=>!!k&&(Array.isArray(k.server)||Array.isArray(k.meins));
 const H2_UEBERHOLT="Automatisch zurückgehalten (Zusammenführung unsicher), dann von einer neuen Eingabe abgelöst — hier aufbewahrt";   // une saisie garée qu'une nouvelle remplace va au Papierkorb, jamais à la trappe ; quota plein → elle reste en file
-function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));}
+function h2Geparkt(e){return !!(e&&e.geparkt&&HALTEGRUENDE.has(e.grund));} const h2Sensibel=(key,konflikte)=>offlineSensibelAn&&!istEventlogFamilie(key)&&!ZAEHLER_SCHLUESSEL.has(key)&&sensibleKonflikte(key,konflikte).felder.length>0;   // LOT G 1 : un champ sensible (heures, paie, argent, quantités, statut) changé des DEUX côtés ne se tranche jamais seul — derrière l'interrupteur read_from["offline_sensibel"] (AUS par défaut : l'ordre du 22.10 « tout automatiquement, sans OK » reste la règle ; fin du fichier)
 /** Le jeu des chemins (index compris) de deux valeurs est-il le même ? Une ré-indexation retire, ajoute ou décale des chemins. */
 function h2Pfade(v,pre="",aus=new Set()){if(v&&typeof v==="object"){const k=Object.keys(v);if(!k.length)aus.add(pre+"{}");for(const x of k)h2Pfade(v[x],pre+"/"+x,aus);}else aus.add(pre);return aus;}
 function h2GleicheIndizes(a,b){const x=h2Pfade(a),y=h2Pfade(b);if(x.size!==y.size)return false;for(const p of x)if(!y.has(p))return false;return true;}
 /** La cause qui interdit la fusion automatique, ou null. */
 function h2ParkGrund(key,{da,basis,meins,server,konflikte,eintrag}){
   if(!da||gleichwertig(meins,server)||(eintrag&&eintrag.entschieden))return null;   // tour 6 : la personne a décidé → la fusion de ca85                     // rien à écraser / déjà là
-  if(h2Positionell(key))return basis!==undefined&&(gleichwertig(server,basis)||h2GleicheIndizes(basis,server))?null:"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici · tour 4 : garée seulement si les INDEX ont bougé (jeu de chemins différent) ; mêmes index → fusion à trois voies, comme ca85
+  if(h2Positionell(key))return basis!==undefined&&(gleichwertig(server,basis)||h2GleicheIndizes(basis,server))?(h2Sensibel(key,konflikte)?"sensibel":null):"positionell";   // 2205 / 2183 : index du Kasten dans la valeur ou dans la clé — les gardes D6 ne passent pas par ici · tour 4 : garée seulement si les INDEX ont bougé (jeu de chemins différent) ; mêmes index → fusion à trois voies, comme ca85
   if(konflikte.some(h2Block))return"liste_ohne_id";                   // 2205 : une liste sans id ne se tranche pas en bloc
   if(basis===undefined&&eintrag&&eintrag.vorab&&!istEventlogFamilie(key))return"vorab_ohne_ausgangsstand";   // 819 : dépôt pré-réseau / pagehide mort avant la réponse — copie peut-être périmée, aucune base : jamais la clé entière
   if(basis===undefined&&zeilenListe(meins)&&zeilenListe(server)&&!istEventlogFamilie(key))return"ohne_ausgangsstand";   // 2374 : l'union sans lecture de départ ressuscite ce que l'autre a supprimé — réservée aux clés à lignes ajoutées (state:eventlog*)
-  return null;
+  return h2Sensibel(key,konflikte)?"sensibel":null;   // LOT G 1 (11.11.2026) : garée avec les deux valeurs, la personne choisit
 }
 /** Garer : la saisie reste en file, entière ; rien n'est écrit ni retiré. */
-function zurEntscheidungParken(key,eintrag,ursache,sv){
+function zurEntscheidungParken(key,eintrag,ursache,sv,mehr){
   const o=ausstandLesen();const e=o[key];
   if(!e||e.json!==eintrag.json)return"offen";                          // une saisie plus récente a pris la place : jugée à son tour
-  if(!h2Geparkt(e)){const{entschieden,entschiedenAuf,...r}=e;void entschieden;void entschiedenAuf;ausstandSchreiben({...o,[key]:{...r,grund:"kollision",geparkt:{ursache,am:Date.now(),...(sv!==undefined?{sv}:{})}}});}   // tour 5 · (3) : la version du serveur VUE ; garée, une décision passée ne vaut plus
+  if(!h2Geparkt(e)){const{entschieden,entschiedenAuf,meinsGilt,serverGilt,...r}=e;void entschieden;void entschiedenAuf;void meinsGilt;void serverGilt;ausstandSchreiben({...o,[key]:{...r,grund:"kollision",geparkt:{ursache,am:Date.now(),...(sv!==undefined?{sv}:{}),...(mehr||{})}}});}   // tour 5 · (3) : la version du serveur VUE ; garée, une décision passée ne vaut plus
   console.warn("[storage] Zusammenfuehrung nicht automatisch — wartet auf Entscheidung:",key,ursache);
   meldeSchreiben(key);
   return"offen";
@@ -3342,3 +3342,34 @@ async function teilFusion(key){
   const stand=g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||g.am||null}:{value:null,version:null,updated_at:null};
   return zusammenfuehrenUndSenden(key,e,stand);
 }
+// ============================================================
+//  11.11.2026 · LOT G 1 — LE SECOND CHOIX D'UNE ENTRÉE GARÉE « sensibel » :
+//  « Gespeicherten Wert behalten ». Sur les champs changés des deux côtés,
+//  la valeur ENREGISTRÉE reste ; tout le reste de la saisie part (fusion à
+//  trois voies, tracée : la valeur écartée est gardée sur l'appareil,
+//  `ueberschriebeneWerte`, et au Verlauf). Comme `ausstandBestaetigen`, la
+//  décision vaut pour la version du serveur VUE au parcage : si le serveur a
+//  encore changé, l'entrée est rejugée (et regarée avec les valeurs fraîches).
+//  Le premier choix (« Meine Eingabe senden ») est `ausstandBestaetigen`.
+//  Banc : src/__tests__/lot-g-1111/offline-sensibel-file.test.js
+// ============================================================
+export function ausstandServerBehalten(key){
+  const o=ausstandLesen();const e=o[key];
+  if(!e||!h2Geparkt(e)||e.geparkt.ursache!=="sensibel")return false;
+  schleifeVergessen(key);
+  const{geparkt,...rest}=e;
+  ausstandSchreiben({...o,[key]:{...rest,...geparktKontoSignieren(rest),grund:"bestaetigt",entschieden:true,serverGilt:true,...(geparkt.sv!==undefined?{entschiedenAuf:geparkt.sv}:{})}});
+  meldeSchreiben(key);return true;
+}
+// ============================================================
+//  11.11.2026 · LOT G 1 — L'INTERRUPTEUR. `app_config.read_from["offline_sensibel"] = "ein"`
+//  (data/backendFlag.js le pose ici à chaque lecture de la carte ; surcharge locale `v2:read_from`
+//  comme partout). Absent ou toute autre valeur : AUS — la file règle seule, à l'heure, tracé, exactement
+//  comme depuis le 22.10 (ordre de Wilfrid : « tout doit se faire automatiquement, sans qu'on ne clique
+//  sur ok », banc urgence-2210-nichts-wartet-auf-ok). EIN : un champ sensible changé des deux côtés est
+//  garé et la personne choisit. Retour : retirer la valeur (relue toutes les 5 minutes) ; une entrée déjà
+//  garée reste garée jusqu'à sa décision. Runbook : docs/schalter/offline-sensibel.md
+// ============================================================
+let offlineSensibelAn=false;
+export function offlineSensibelSetzen(w){offlineSensibelAn=w==="ein";}
+export function offlineSensibelIstAn(){return offlineSensibelAn;}
