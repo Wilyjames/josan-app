@@ -496,8 +496,8 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           toast && toast(tt("Bestätigung zurückgenommen — alle Beteiligten sind informiert"));
                         })}>↩ {tt("Bestätigung zurücknehmen")}</button>}
                   {darfIchSchreiben && f.status === "Abgelehnt" &&
-                    <button className="btn-ghost sm" data-geste="ablehnung-aufheben"
-                      title={tt("Die Ablehnung war ein Irrtum — die Fahrgemeinschaft gilt wieder")}
+                    <button className="btn-ghost sm" data-geste="ablehnung-aufheben" disabled={!!f.simulation /* rev 11.11 · F4 : la porte refuse une Simulation, le bouton ne la propose pas */}
+                      title={f.simulation ? tt("Simulation (unbestätigte Schichten) — Analyse aktualisieren und den neuen Vorschlag bestätigen") : tt("Die Ablehnung war ein Irrtum — die Fahrgemeinschaft gilt wieder")}
                       onClick={() => mitGrund("Ablehnung aufheben — warum? (Pflicht)", "Ablehnung aufheben",
                         async (grund) => {
                           await fahrgemeinschaftenRepository.ablehnungAufheben(f.id, grund, akteur);
