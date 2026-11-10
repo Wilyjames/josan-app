@@ -434,7 +434,7 @@ const geprueftWerte=new Map();
 // chaque lecture part, comme avant. Ni disque, ni miroir : la mémoire de l'onglet seulement.
 const ABWESEND_MS=120000,abwesend=new Map();
 function abwesendMerken(key,stand,frisch,ab){if(frisch&&stand&&stand.da===false&&Number.isFinite(ab))abwesend.set(key,{stand,ab,konto:kontoJetzt()});else abwesend.delete(key);}
-function abwesendGilt(key){const a=abwesend.get(key);if(!a)return false;let ok=false;
+function abwesendGilt(key){const a=abwesend.get(key);if(!a)return false;let ok;
   try{const s=typeof window!=="undefined"?window.storage:null;
     ok=Date.now()-a.ab<=ABWESEND_MS&&a.konto===kontoJetzt()&&versionen.get(key)===a.stand&&ausstandWert(key)==null&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key)
       &&!!s&&typeof s.abwesendStillSeit==="function"&&s.abwesendStillSeit(key,a.ab)===true;}catch{ok=false;}
