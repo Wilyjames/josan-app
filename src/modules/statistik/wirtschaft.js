@@ -869,7 +869,7 @@ export function kostenBewegungen(zeile) {
 
 /** `bewegungen` : [{ datum, art, betrag?, id?, label?, quelle? }] où `art`
  *  vaut `erloes_fakturiert`, `erloes_eingegangen`, `erbracht` ou `kosten`. */
-export function reihen({ bewegungen = [], achse = "monat" } = {}) {
+export function reihen({ bewegungen = [], achse = "monat", kostenFenster = null } = {}) {   // mod-statistik 11 (11.11.2026) : `kostenFenster` {von, bis} — la fenêtre où les Kosten SONT mesurées (la période affichée)
   const gewaehlt = REIHEN_ACHSEN.includes(achse) ? achse : "monat";
   const je = new Map();
   const ohneDatum = [];
@@ -896,15 +896,19 @@ export function reihen({ bewegungen = [], achse = "monat" } = {}) {
       art: clean(b.quelle) || clean(b.art), id: b.id, label: b.label,
       quelle: clean(b.quelle) || null }));
   }
+  const kVon = kostenFenster ? reihenKey(kostenFenster.von, gewaehlt) : null, kBis = kostenFenster ? reihenKey(kostenFenster.bis, gewaehlt) : null;
   const punkte = [...je.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
     .map((p) => {
       const fakturiert = betragSumme(p.erloesFakturiert, { titel: "Erlöse fakturiert" });
       const eingegangen = betragSumme(p.erloesEingegangen, { titel: "Erlöse eingegangen" });
       const erbracht = betragSumme(p.erbracht, { titel: "Erbracht, nicht fakturiert" });
       const kosten = betragSumme(p.kosten, { titel: "Kosten" });
-      const rechenbar = fakturiert.fest && kosten.fest
+      // mod-statistik 11 : les factures viennent du registre ENTIER, les Kosten de la seule période affichée. Un
+      // point hors de cette fenêtre n'a pas « 0,00 € de Kosten » : il n'a pas de mesure (`kostenGemessen: false`).
+      const draussen = !!kostenFenster && ((kVon && p.key < kVon) || (kBis && p.key > kBis)) && kosten.teile.length === 0;
+      const rechenbar = !draussen && fakturiert.fest && kosten.fest
         && (fakturiert.teile.length > 0 || kosten.teile.length > 0);
-      return { key: p.key, achse: p.achse, fakturiert, eingegangen, erbracht, kosten,
+      return { key: p.key, achse: p.achse, fakturiert, eingegangen, erbracht, kosten, kostenGemessen: !draussen,
         // Pas de point de courbe sans base : `null` se DESSINE comme un trou.
         ergebnis: rechenbar ? R2(fakturiert.wert - kosten.wert) : null,
         fest: rechenbar };
@@ -930,9 +934,9 @@ export function reihen({ bewegungen = [], achse = "monat" } = {}) {
 
 export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
   const norm = (x) => clean(x).toLowerCase();
-  const je = new Map();
+  const je = new Map(); const jeProjekt = new Map();   // mod-statistik 12 (11.11.2026) : les lignes que CHAQUE projet couvre
   for (const p of (Array.isArray(projekte) ? projekte : [])) {
-    if (!p) continue;
+    if (!p) continue; const meine = new Set(); jeProjekt.set(p, meine);
     const anrs = new Set((p.anrs || []).map(norm).filter(Boolean));
     const zugeordnet = new Set((p.baustellen || []).map(norm).filter(Boolean));
     const titel = norm(p.titel);
@@ -944,14 +948,14 @@ export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
       const trifft = zugeordnet.has(k)
         || (clean(z.anr) && anrs.has(norm(z.anr)))
         || (titel && k === titel);
-      if (!trifft) continue;
+      if (!trifft) continue; meine.add(k);
       // Deux projets sur la même Baustelle : on additionne les budgets et on
       // NOMME les deux. Écraser le premier ferait mentir l'écart.
       const schon = je.get(k);
-      if (!schon) je.set(k, { baustelle: z.baustelle, budget,
+      if (!schon) je.set(k, { baustelle: z.baustelle, budget, quellen: [p],
         projekte: [{ id: p.id || null, titel: clean(p.titel) || null, budget }] });
       else {
-        schon.projekte.push({ id: p.id || null, titel: clean(p.titel) || null, budget });
+        schon.projekte.push({ id: p.id || null, titel: clean(p.titel) || null, budget }); schon.quellen.push(p);
         schon.budget = (schon.budget == null && budget == null) ? null
           : R2((schon.budget || 0) + (budget || 0));
       }
@@ -961,16 +965,22 @@ export function budgetAbweichung({ projekte = [], zeilen = [] } = {}) {
     const k = norm(z && z.baustelle);
     const treffer = je.get(k) || null;
     const budget = treffer ? treffer.budget : null;
-    const ist = z && z.kosten != null ? R2(z.kosten) : null;
+    // mod-statistik 12 : le budget vit sur le PROJET. Quand le projet couvre plusieurs lignes, l'Ist est la somme
+    // de leurs Kosten — comparer le budget entier à UNE Baustelle rendait « −70 % » vert sur un projet à +20 %.
+    const gruppe = new Set([k]); for (const p of (treffer ? treffer.quellen : [])) for (const x of jeProjekt.get(p) || []) gruppe.add(x);
+    const teile = (Array.isArray(zeilen) ? zeilen : []).filter((x) => gruppe.has(norm(x && x.baustelle)));
+    const istBaustelle = z && z.kosten != null ? R2(z.kosten) : null;
+    const ist = gruppe.size > 1 ? (teile.every((x) => x && x.kosten != null) ? R2(teile.reduce((s, x) => s + (+x.kosten || 0), 0)) : null) : istBaustelle;
+    const mehr = gruppe.size > 1 ? { istBaustelle, baustellenImBudget: teile.map((x) => x.baustelle) } : {};
     if (budget == null || ist == null)
-      return { baustelle: z && z.baustelle, budget: null, ist,
+      return { baustelle: z && z.baustelle, budget: null, ist, ...mehr,
         abweichung: null, abweichungProzent: null,
         projekte: treffer ? treffer.projekte : [],
         zustand: treffer ? "regel_fehlt" : "kein_projekt",
         grund: !treffer ? "Kein Projekt für diese Baustelle"
           : (budget == null ? "Regel fehlt: kein Budget im Projekt hinterlegt"
             : "Kosten unbekannt") };
-    return { baustelle: z.baustelle, budget, ist,
+    return { baustelle: z.baustelle, budget, ist, ...mehr,
       abweichung: R2(ist - budget),
       abweichungProzent: budget > 0 ? R2((ist - budget) / budget * 100) : null,
       projekte: treffer.projekte, zustand: "gemessen", grund: null };
