@@ -401,3 +401,6 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - 112400, 112500, 112200, 112300 : PROD (phrase de Wilfrid 06:0xZ), manifest réécrit. Aucune migration en attente.
 - À rappeler à Wilfrid : saisir le nom du compte Dispo « T. Yaffo » dans Team › Profil › Namen der Disposition (nom réel gardé hors dépôt).
 - KOMM-12 actif sur Team (base coord/train-ecrans-5). B : rien en file. C sans usage.
+
+## Veille 10.11 07:46Z (A)
+- Prod : TRAIN 19 (hotfix 2 Team) @4451783fa8, index B8tTfyP2. Aucune migration en attente. Bus vide.
