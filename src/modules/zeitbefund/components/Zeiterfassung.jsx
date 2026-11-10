@@ -558,7 +558,7 @@ export default function Zeiterfassung({
     }
     if (!await bestaetige(tt("Alle anwesend"),
       tt("Für diesen Kasten wird jede noch offene Zeile auf „anwesend“ gesetzt."),
-      auftraege, uebersprungen, tt("Alle anwesend"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
+      auftraege, uebersprungen, tt("Alle anwesend"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return; if (spaet.grund) for (const a of auftraege) a.grund = spaet.grund;   // mois clos : le motif part avec chaque ordre
     // 16.10.2026 · BUGS-947 S206-2 — CE QUI A ETE POSE RESTE REPRENABLE, MEME
     // SI LA BOUCLE CASSE EN CHEMIN. Un refus sur la troisieme ligne (mois
     // clos, reseau) sautait `merkeRuecknahme` : les deux premieres etaient
@@ -568,7 +568,7 @@ export default function Zeiterfassung({
     const gelegt = [];
     try {
       for (const a of auftraege) {
-        await zeitbefundRepository.qualifizieren(spaet.grund ? { ...a, grund: spaet.grund } : a);
+        await zeitbefundRepository.qualifizieren(a);
         gelegt.push(a);
       }
     } finally {

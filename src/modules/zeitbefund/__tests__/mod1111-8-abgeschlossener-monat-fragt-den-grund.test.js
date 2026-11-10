@@ -137,7 +137,7 @@ describe("audit zeitbefund ⑧ · der Schirm stellt die Frage vor jeder der sieb
     expect(stueck("const durchfuehrungSetzen =", "const korrigieren =")).toMatch(/await spaeterGrund\(z\)[\s\S]*notiz: spaet\.grund/);
   });
   it("die drei Kasten-Gesten", () => {
-    expect(stueck("const kastenAnwesend =", "const kastenNachPlan =")).toMatch(/await spaeterGrund\(k\)[\s\S]*grund: spaet\.grund/);
+    expect(stueck("const kastenAnwesend =", "const kastenNachPlan =")).toMatch(/await spaeterGrund\(k\)[\s\S]*a\.grund = spaet\.grund/);
     expect(stueck("const kastenNachPlan =", "const kastenDurchfuehrung =")).toMatch(/await spaeterGrund\(k\)[\s\S]*grund: spaet\.grund \}\)/);
     expect(stueck("const kastenDurchfuehrung =", "const abwesenheitEintragen =")).toMatch(/await spaeterGrund\(k\)[\s\S]*notiz: spaet\.grund/);
   });

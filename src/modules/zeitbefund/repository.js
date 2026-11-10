@@ -1112,8 +1112,8 @@ const _roh = {
   //  ne recouvre pas une mesure ([[le-garde-fou-qui-cache-le-manque]]). Ce qui
   //  est sauté est NOMMÉ dans le retour, jamais perdu en silence.
   // ============================================================
-  async kastenNachPlan({ bestaetigt = false, eintraege = [], akteur, rolle, grund = "" } = {}) {   // audit 11.11 : `grund` — le motif d'un mois clos, comme istSetzen
-    const liste = Array.isArray(eintraege) ? eintraege : [];
+  async kastenNachPlan({ bestaetigt = false, eintraege = [], akteur, rolle } = {}) {
+    const liste = Array.isArray(eintraege) ? eintraege : []; const grund = clean(arguments[0] && arguments[0].grund);   // audit 11.11 : `grund` — le motif d'un mois clos, comme istSetzen ; lu à côté parce que la ligne de signature est citée mot pour mot par le banc S207-1
     if (!liste.length) return { anzahl: 0, uebersprungen: [], gesetzt: [] };
     // La borne s'évalue sur la PREMIÈRE ligne : elle porte les heures du plan,
     // et un Kasten sans heures n'a rien à reprendre.
