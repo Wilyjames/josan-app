@@ -115,8 +115,8 @@ function Heute({ h, onPlan }) {
         <ul className="sx-zeilen" aria-label={tt("Baustellen heute")}>
           {liste.map((b) => {
             const inhalt = (<>
-              <span className="sx-zeit">{b.von ? <>{b.von}<span className="sx-zeit-bis">{b.bis ? `–${b.bis}` : ""}{b.nacht ? ` · ${tt("seit gestern")}` : ""}</span></> : "—"}</span>
-              <span className="sx-ort"><b>{b.name}</b>{b.kunde ? <span className="sx-ort-k">{b.kunde}</span> : null}</span>
+              <span className="sx-zeit">{b.von ? <>{b.von}<span className="sx-zeit-bis">{b.bis ? `–${b.bis}` : ""}</span></> : "—"}</span>
+              <span className="sx-ort"><b>{b.name}</b>{b.kunde ? <span className="sx-ort-k">{b.kunde}</span> : null}{b.nacht ? <span className="sx-ort-k" data-anker="start.heute.nacht">{tt("Nachtschicht seit gestern")}</span> : null}</span>
               <span className="sx-wer"><StartIcon name="leute" groesse={16} /><span>{b.leute}</span></span>
               {b.unbestaetigt
                 ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.unbestaetigt"><i aria-hidden="true" />{b.unbestaetigt} {tt("unbestätigt")}</span>

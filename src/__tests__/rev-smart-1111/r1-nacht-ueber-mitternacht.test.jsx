@@ -1,7 +1,7 @@
 // ============================================================
 //  REVUE smart · 11.11.2026 — la Schicht de nuit à cheval sur minuit (monde INVENTÉ).
 //   ① Dispo (P071-2) : le lundi 01:30, la nuit du DIMANCHE (semaine d'avant) court encore ;
-//     même si la semaine neuve n'a pas de plan ; la ligne dit « seit gestern » ;
+//     même si la semaine neuve n'a pas de plan ; la ligne de la nuit (et elle seule) dit « Nachtschicht seit gestern », sous le nom (pas dans la colonne d'heure : déborde à 360 px) ;
 //     « erster Beginn » reste celui d'aujourd'hui, pas 20:00 d'hier.
 //   ②/③ (D1, D2) : r3-d1-d2-naechste.test.js.
 // ============================================================
@@ -43,11 +43,12 @@ describe("① Dispo · Heute im Einsatz après minuit, à travers la semaine", (
     const h = dispoHeute({ weeks: [KW46], jetzt: new Date("2026-11-10T01:00:00") });
     expect(h.schichten).toBe(0);
   });
-  it("la ligne dit « seit gestern »", () => {
+  it("la ligne de la nuit (et elle seule) dit « Nachtschicht seit gestern », sous le nom (pas dans la colonne d'heure : déborde à 360 px)", () => {
     const jetzt = new Date("2026-11-09T01:30:00");
     const heute = dispoHeute({ weeks: [KW45, KW46], jetzt });
     const html = renderToStaticMarkup(createElement(Lage, { lage: lageFuer("teamleiter", {}, { jetzt }), drole: "teamleiter", name: "Bank", jetzt, heute }));
-    expect(html).toMatch(/04:30 · seit gestern/);
-    expect(html).not.toMatch(/15:00 · seit gestern/);
+    const nacht = html.match(/data-anker="start.heute.nacht">([^<]*)</g) || [];
+    expect(nacht).toEqual(['data-anker="start.heute.nacht">Nachtschicht seit gestern<']);   // une seule ligne : la nuit, pas Tag Hbf
+    expect(html.indexOf("Nacht Bf (erfunden)")).toBeLessThan(html.indexOf("Nachtschicht seit gestern"));
   });
 });
