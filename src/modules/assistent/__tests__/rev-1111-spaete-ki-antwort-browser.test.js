@@ -10,6 +10,8 @@
 //  ② la ligne de résultat d'un geste fait entre-temps reste : « Die Anfrage
 //    ist gesendet » disparaissait au retour de l'IA (`setErgebnis(null)`
 //    sans condition), le relais paraissait n'avoir rien fait.
+//  ③ un relais parti ne repart pas au second clic (avant : « Ja, fragen »
+//    restait actif et renvoyait la même question, une 2e trace au livre).
 //  Chromium et Vite locaux, monde inventé, tout autre hôte est coupé.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -73,6 +75,23 @@ describe("la réponse tardive de l'IA ne touche qu'à son attente", () => {
     await page.evaluate(() => window.__kiLoesen(null));   // l'IA n'a rien : le refus d'avant remplace l'attente
     await expect.poll(() => page.getByText("Josan denkt nach").count()).toBe(0);
     expect(await ergebnis.allTextContents()).toEqual(["Die Anfrage ist gesendet und im Verlauf vermerkt."]);
+    expect(fehler).toEqual([]);
+    await page.close();
+  }, 120000);
+
+  it("③ un relais parti ne repart pas : « Ja, fragen » s'éteint, un 2e clic n'envoie rien", async () => {
+    const { page, fehler, feld } = await oeffnen("mitarbeiter");
+    await fragen(feld, "Wer arbeitet heute?");
+    const ja = page.locator('[data-anker="assistent.relais-ja"]').last();
+    await ja.click();
+    //  On attend la FIN de l'envoi (la ligne de résultat) : pendant l'envoi, le
+    //  bouton est éteint par `laeuft`, et ce n'est pas ce qu'on mesure.
+    await expect.poll(() => page.locator('[data-anker="assistent.ergebnis"]').allTextContents()).toEqual(["Die Anfrage ist gesendet und im Verlauf vermerkt."]);
+    expect(await page.evaluate(() => window.__gesendet)).toBe(1);
+    expect(await ja.isDisabled()).toBe(true);
+    await ja.click({ force: true });
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.__gesendet)).toBe(1);
     expect(fehler).toEqual([]);
     await page.close();
   }, 120000);

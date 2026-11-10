@@ -286,7 +286,7 @@ function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVors
               </p>
               {typeof onRelais === "function" ? (
                 <button type="button" className="ja-btn" data-anker="assistent.relais-ja"
-                  disabled={laeuft} onClick={() => onRelais(eintrag, relais)}>
+                  disabled={laeuft || !!eintrag.relaisGesendet} onClick={() => onRelais(eintrag, relais)}>
                   {tt("Ja, fragen")}
                 </button>
               ) : null}
@@ -549,7 +549,7 @@ export default function AssistentFrage({
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
         tueren, speicher: sp, frage: eintrag.text,
       });
-      setErgebnis(relaisErgebnis(r));   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif
+      setErgebnis(relaisErgebnis(r)); if (r && r.ok) fadenSetzen(eintrag.id, { relaisGesendet: true });   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif ; revue 11.11 : parti, il ne repart pas au 2e clic
       if (gross) setAuftraege(auftraegeLesen(sp));
     } finally { setLaeuft(false); }
   };
