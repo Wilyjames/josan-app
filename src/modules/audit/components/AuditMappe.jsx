@@ -126,12 +126,12 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
   //  recommande pour « reprendre une valeur quand la propriete change » (et la
   //  regle `react-hooks/set-state-in-effect` de la maison refuse l autre).
   const basis = JSON.stringify(eintrag || null);
-  const [gesehen, setGesehen] = useState(basis);
+  const [gesehen, setGesehen] = useState(basis); const [geladen, setGeladen] = useState(basis); const [speichert, setSpeichert] = useState(false);   // REV-AUDIT 1 (11.11.2026) : `geladen` = le stand du magasin que la saisie a repris en dernier
   if (basis !== gesehen) {
     setGesehen(basis);
     if (!beruehrt) {
       const f = ausEintrag(eintrag);
-      setSp(f.sp); setPosten(f.posten);
+      setSp(f.sp); setPosten(f.posten); setGeladen(basis);
     }
   }
   const setzePosten = (i, feld, wert) => {
@@ -139,7 +139,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
     setPosten((l) => l.map((p, j) => (j === i ? { ...p, [feld]: wert } : p)));
   };
   const urteil = (i) => (detail && detail.posten ? detail.posten.find((p) => p.id === (posten[i] && posten[i].id)) : null);
-  const spd = detail && detail.sicherungsplan;
+  const spd = detail && detail.sicherungsplan; const uebernehmen = () => { const f = ausEintrag(eintrag); setSp(f.sp); setPosten(f.posten); setGeladen(basis); setBeruehrt(false); }; const fremd = beruehrt && !speichert && basis !== geladen ? [eintrag && eintrag.sicherungsplan && eintrag.sicherungsplan.vorhanden, ...((eintrag && Array.isArray(eintrag.posten)) ? eintrag.posten.map((p) => clean(p && p.name)) : [])].filter(Boolean).join(", ") || "—" : null;   // REV-AUDIT 1 : un stand enregistré ENTRE-TEMPS par un autre se DIT — jamais écrasé en silence par le second « Speichern » (n°428)
 
   return (
     <div className="amp-gleis" data-anker="auditmappe.gleis">
@@ -168,7 +168,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
         ? <p className="amp-warn" data-anker="auditmappe.gleis.falscheform">
           {tt("Vorhanden")}: {spd.vorhanden} · {tt("Gefordert")}: {spd.erwartet}
         </p>
-        : null}
+        : null}{fremd !== null ? <p className="amp-warn" role="status" data-anker="auditmappe.gleis.fremd">{tt("Inzwischen anders gespeichert")}: {fremd}{" "}<button type="button" className="amp-btn" data-anker="auditmappe.gleis.uebernehmen" onClick={uebernehmen}>{tt("Gespeicherten Stand übernehmen")}</button></p> : null}
 
       <ul className="amp-posten" data-anker="auditmappe.gleis.posten">
         {posten.map((p, i) => {
@@ -221,7 +221,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
           </button>
           <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.gleis.speichern"
             disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined}
-            onClick={async () => { const r = await onSpeichern({ sicherungsplan: sp, posten }); if (r && !r.refus) { setBeruehrt(false); setGesehen(""); } }}>   {/* 11.11.2026 · MOD-AUDIT 6 : « touché » ne tombe qu'APRÈS un enregistrement réussi (un refus ne jette plus la saisie) ; puis le formulaire reprend le magasin */}
+            onClick={async () => { setSpeichert(true); const r = await onSpeichern({ sicherungsplan: sp, posten }); setSpeichert(false); if (r && !r.refus) { setBeruehrt(false); setGesehen(""); } }}>   {/* 11.11.2026 · MOD-AUDIT 6 : « touché » ne tombe qu'APRÈS un enregistrement réussi (un refus ne jette plus la saisie) ; puis le formulaire reprend le magasin */}
             {tt("Speichern")}
           </button>
         </div>
