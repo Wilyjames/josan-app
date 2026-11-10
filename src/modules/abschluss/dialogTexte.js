@@ -42,3 +42,43 @@ export function schliessenNotiz(antwort, erzwungen) {
   const grund = String(antwort.text == null ? "" : antwort.text).trim();
   return grund ? grund : false;
 }
+
+// ============================================================
+//  11.11.2026 · mod-abschluss F5 — LE MOTIF APPARTIENT À SON MOIS.
+//
+//  Le panneau n'est pas remonté quand on passe ‹ mois › : le formulaire
+//  « Monat wieder öffnen » ouvert sur septembre, motif déjà tapé, restait
+//  ouvert AVEC CE MOTIF sur août (clos lui aussi) — un tap sur « Öffnen »
+//  rouvrait août avec la raison de septembre. Un état saisi porte désormais
+//  le mois pour lequel il a été saisi ; sur un autre mois il vaut `leer`.
+// ============================================================
+export function feldFuerMonat(satz, monat, leer) {
+  return satz && satz.monat === monat ? satz.wert : leer;
+}
+
+/** Revue 11.11 — UN GESTE À LA FOIS. `busy` ne tombe qu'APRÈS la question
+ *  (`frage`) : un double tap sur « Monat schließen » posait deux questions, et
+ *  la seconde confirmée finissait sur « Monat ist bereits geschlossen ». Tant
+ *  qu'un geste de ce panneau court (`ref.current`), le suivant est ignoré. */
+export async function nurEinmal(ref, fn) {
+  if (!ref || ref.current) return undefined;
+  ref.current = true;
+  try { return await fn(); } finally { ref.current = false; }
+}
+
+/** rev-abschluss TRANCHÉ 3 (délégation du 10.11) — LE JOURNAL INJOIGNABLE SE DIT.
+ *  Le dépôt ne laisse plus un journal en panne défaire la clôture (F4 de
+ *  l'audit) ; il rend alors `verlaufFehler`. L'écran le dit, sans rien
+ *  retenir : le verrou et sa trace dans le mois tiennent. `null` = rien à dire. */
+export function verlaufWarnung(r) {
+  return r && r.verlaufFehler
+    ? tt("Verlauf nicht erreichbar — der Vorgang gilt und steht im Monat, aber nicht im Verlauf. Bitte der Administration melden.")
+    : null;
+}
+
+/** F4 (partie écran) — après un refus du dépôt, on DIT le motif et on RELIT
+ *  l'état : le mois peut avoir été fermé ou rouvert ailleurs entre-temps. */
+export function nachRefus(e, { toast, laden, text } = {}) {
+  if (toast) toast(text ? text(e) : String((e && e.message) || e), "err");
+  if (laden) laden();
+}

@@ -7,7 +7,7 @@
 //    · il est prêt → on ferme, et on garde la photo ;
 //    · il est fermé → on montre la photo, et l'écart s'il a bougé.
 // ============================================================
-import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
@@ -21,13 +21,13 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
 import { frage } from "../../../lib/frage.js"; import { logEreignis } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
 import { rechteDienst } from "../../../lib/dienste.js";
-import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz } from "../dialogTexte.js";   // 17-M1/M2/M3
+import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz, nurEinmal, feldFuerMonat, verlaufWarnung, nachRefus } from "../dialogTexte.js";   // 17-M1/M2/M3
 import { abschlussRepository, archivMeldung, ABSCHLUSS_KEY } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stundenText,
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
   // plus bas, et `logic.js`.
   geschlosseneMonate } from "../logic.js";
-import { monthLabel, heuteIso, berlinDatum } from "../../../lib/dates.js"; import { monatLaeuftNoch, abschliessbarAb } from "../logic.js";   // AUD-D16-G5-002
+import { monthLabel, heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js"; import { monatLaeuftNoch, abschliessbarAb } from "../logic.js";   // AUD-D16-G5-002
 
 // 16.10.2026 · BUGS-947 S089-2 — le format des heures vit en logique pure
 // (`stundenText`) : il se trompait d'une heure entiere dans le negatif, et un
@@ -108,8 +108,8 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   // sonst ginge der Ausgleich alt → neu mit der Photo verloren (lohnAusgleich.js#abschlussVorher).
   ausgleichEigen = null, bezahltAlt = null }) {
   const [busy, setBusy] = useState(false); const [archivStand, setArchivStand] = useState(null); // AUDIT 17-H2 : les livres du mois après la clôture (`archivFolgen`)
-  const [grund, setGrund] = useState("");
-  const [oeffnenOffen, setOeffnenOffen] = useState(false);
+  const [grundSatz, setGrundSatz] = useState(null); const grund = feldFuerMonat(grundSatz, monat, ""); const setGrund = (wert) => setGrundSatz({ monat, wert });   // 11.11.2026 · mod-abschluss F5 : le motif et le formulaire appartiennent à LEUR mois (le panneau n'est pas remonté quand on change de mois)
+  const [offenSatz, setOffenSatz] = useState(null); const oeffnenOffen = feldFuerMonat(offenSatz, monat, false); const setOeffnenOffen = (wert) => setOffenSatz({ monat, wert }); const geste = useRef(false);   // rev 11.11 : un double tap ne pose pas deux questions (busy ne tombe qu'APRÈS la question)
 
   // §14.2 — fermer un mois est un droit comme un autre : il se lit et se
   // regle dans la matrice, il ne se recopie pas dans un composant.
@@ -204,9 +204,9 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
         schreibRechte, hintergrund: true,
         erzwungen, notiz, schnappschuss: schnappschuss({ monat, lohnRes, pruefung, vorher: altStand.vorher }),   // LN-ABGLEICH : die neue Photo ERBT « bereits ausgezahlt » der ersten ; erster Abschluss eines Monats « alte Regel » : bereits ausgezahlt = Brutto alt
       }); const aus = lohnAusgleich({ monat, abschluss: altStand.abschluss, res: lohnRes }); if (aus && aus.summe.personen) { try { await logEreignis({ domaene: "lohn", aktion: "lohn_ausgleich_vorgemerkt", akteur: akteurName(drole), ref: monat, vorher: `${tt("bereits ausgezahlt")} ${euro(aus.summe.bereitsAusgezahlt)}`, nachher: `${tt("neu")} ${euro(aus.summe.neu)} · ${tt("Ausgleich im Folgemonat")} ${euro(aus.summe.ausgleich)}`, grund: (ab && ab.wiedergeoeffnetGrund) || null, details: { monat, summe: aus.summe, standVom: aus.stand.erstelltAm, standVorMonatsende: aus.stand.vorMonatsende, jeMitarbeiter: [...aus.jeMa.values()].map((z) => ({ name: z.name, maId: z.maId, bereitsAusgezahlt: z.bereitsAusgezahlt, neu: z.neu, ausgleich: z.ausgleich, azkBereitsAusgezahltStunden: z.azkBereitsAusgezahltStunden, azkBereitsAusgezahltEuro: z.azkBereitsAusgezahltEuro })) } }); } catch { /* die Spur macht die Schließung nicht ungeschehen */ } }   // LN-ABGLEICH (Inhaber « B ») : wieder geschlossen — was schon ausgezahlt war, was neu ist und was der Folgemonat ausgleicht, steht im Verlauf
-      toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`);
+      toast && toast(`🔒 ${monatLabel} ${tt("geschlossen")}`); const vw = verlaufWarnung(r); if (vw && toast) toast(vw, "err");   // TRANCHÉ 3
       laden(); archivFolgen(r, monat, setArchivStand, toast); // AUDIT 17-H2 : les livres suivent sans tenir l'écran, et leur résultat se DIT
-    } catch (e) { toast && toast(abschlussFehlerText(e), "err"); }
+    } catch (e) { nachRefus(e, { toast, laden, text: abschlussFehlerText }); }   // 11.11.2026 · mod-abschluss F4 : après un refus on RELIT — le mois peut être déjà fermé (autre appareil, panne après le verrou)
     setBusy(false);
   };
 
@@ -238,12 +238,12 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
     if (!ja) return;
     setBusy(true);
     try {
-      await abschlussRepository.oeffnen({ monat, grund, rolle: drole, schreibRechte,
+      const r = await abschlussRepository.oeffnen({ monat, grund, rolle: drole, schreibRechte,
         akteur: akteurName(drole) });
-      toast && toast(tt("Monat wieder geöffnet"));
+      toast && toast(tt("Monat wieder geöffnet")); const vw = verlaufWarnung(r); if (vw && toast) toast(vw, "err");   // TRANCHÉ 3
       setOeffnenOffen(false); setGrund("");
       laden();
-    } catch (e) { toast && toast(abschlussFehlerText(e), "err"); }
+    } catch (e) { nachRefus(e, { toast, laden, text: abschlussFehlerText }); }   // mod-abschluss F4 : idem — « nicht geschlossen » = quelqu'un a déjà rouvert
     setBusy(false);
   };
 
@@ -330,9 +330,9 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             {darfSchliessen && !nurZustand && !monatLaeuftNoch(monat, heuteIso()) && (
               <div className="kf-beleg-row" style={{ marginTop: 10 }}>
                 {pruefung && pruefung.bereit
-                  ? <button className="btn-prim" disabled={busy} data-anker="lohn-abschluss-schliessen" onClick={() => schliessen(false)}>
+                  ? <button className="btn-prim" disabled={busy} data-anker="lohn-abschluss-schliessen" onClick={() => nurEinmal(geste, () => schliessen(false))}>
                     🔒 {tt("Monat schließen")}</button>
-                  : <button className="btn-ghost" disabled={busy} data-anker="lohn-abschluss-erzwungen" onClick={() => schliessen(true)}
+                  : <button className="btn-ghost" disabled={busy} data-anker="lohn-abschluss-erzwungen" onClick={() => nurEinmal(geste, () => schliessen(true))}
                     title={tt("Der Monat wird geschlossen, obwohl noch Punkte offen sind. Das wird festgehalten.")}>
                     🔒 {tt("Trotzdem schließen")}</button>}
                 {pruefung && !pruefung.bereit &&
@@ -374,7 +374,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             ============================================================ */}
         {geschlossen && (
           <>
-            {ab.schnappschuss ? <>
+            {ab.schnappschuss && ab.schnappschuss.lohn ? <>
             {/* 05.09.2026 — PREMIUM §5.3 : ces chiffres se comparent l'un à
                 l'autre, donc ils sont à CHASSE FIXE. `lohn-summen` n'est qu'un
                 ancrage de territoire — `kf-lt-betraege` reste en place. */}
@@ -424,7 +424,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 {" "}({abweichung.auszahlungDifferenz > 0 ? "+" : ""}{euro(abweichung.auszahlungDifferenz)}).
                 {" "}{tt("Bitte erklären oder Monat neu abschließen.")}
               </div>}
-            {abweichung && !abweichung.auffaellig &&
+            {abweichung && !abweichung.auffaellig && (abweichung.damals != null || abweichung.auszahlungDifferenz != null) &&
               <div className="hint" style={{ color: C.green }}>
                 ✓ {tt("Unverändert seit dem Abschluss.")}</div>}
             {/* Une photo prise avant le n°240 n'a pas de versé. Le dire, plutôt
@@ -449,7 +449,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                   <textarea className="inp ta" rows={3} value={grund} data-anker="lohn-abschluss-oeffnen-grund" data-id={monat}
                     onChange={(e) => setGrund(e.target.value)} />
                 </label>
-                <button className="btn-ghost sm" disabled={busy || !grund.trim()} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={oeffnen}>
+                <button className="btn-ghost sm" disabled={busy || !grund.trim()} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={() => nurEinmal(geste, oeffnen)}>
                   {tt("Öffnen")}</button>
               </div>
             )}
@@ -469,16 +469,16 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 aucune phrase de ce panneau ne retombe en allemand) ; le nom de
                 l'écran où vit le retour, lui, est un nom propre — il ne se
                 traduit pas plus dans cette ligne que dans le menu. */}
-            {ab.sicherungVorOeffnenVom &&
-              <div className="fns" data-anker="lohn-abschluss-oeffnen-sicherung" data-id={monat} style={{ marginTop: 6, color: lesbar(C.slate) }}>
-                ↶ {tt("Stand vom")} {new Date(ab.sicherungVorOeffnenVom).toLocaleString()}
-                {/* 05.09.2026 (verificateur) — la ponctuation se range avec le
+            {ab.sicherungVorOeffnenVom && <SicherungHinweis monat={monat} vom={ab.sicherungVorOeffnenVom} />}
+            {/* 11.11.2026 · mod-abschluss F1/F2 — la ligne vit dans `SicherungHinweis` (fin de fichier) : elle se rend AUSSI
+                sur le mois ROUVERT (plus bas, hors du bloc `geschlossen`) et sa date se dit à Berlin (`berlinZeit`). */}
+            {/* 05.09.2026 (verificateur) — la ponctuation se range avec le
                     reste de la ligne ({" · "} deux caracteres plus haut) : le
                     nom du menu « System-Health » ne se traduit pas (il est ecrit
                     ainsi dans les cinq langues), mais le deux-points colle a lui
                     faisait passer un JSXText entier hors de tt(). */}
-                {" · "}{tt("Wiederherstellen")}{": "}{tt("System-Health")}
-              </div>}
+            {/* (ligne neutre : les numéros de ligne de ce fichier sont cités par des bancs) */}
+            {/* (ligne neutre) */}
             {ab.verlauf && ab.verlauf.length > 1 &&
               <div className="fns" style={{ marginTop: 6, color: lesbar(C.slate) }}>
                 {ab.verlauf.length} {tt("Einträge im Verlauf")}
@@ -486,7 +486,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
               </div>}
           </>
         )}
-
+        {!geschlossen && ab && ab.sicherungVorOeffnenVom && <SicherungHinweis monat={monat} vom={ab.sicherungVorOeffnenVom} />}
         {/* ============================================================
             05.09.2026, S96 — LA RÈGLE DU VERROU SE DIT LÀ OÙ LE VERROU VIT.
 
@@ -565,6 +565,25 @@ function ArchivHinweis({ stand }) {
     <div className="hint" data-testid="lohn-abschluss-archiv"
       style={stand.typ === "err" ? { color: lesbar(C.red), fontWeight: 700 } : undefined}>
       📚 {stand.laeuft ? tt("Monatsbücher werden archiviert …") : stand.text}
+    </div>
+  );
+}
+
+// ============================================================
+//  11.11.2026 · mod-abschluss F1/F2 — LE FILET SE DIT AUSSI SUR LE MOIS ROUVERT.
+//
+//  La ligne « Stand vom … » n'était rendue que dans le bloc `geschlossen` :
+//  juste après la réouverture (le seul moment où le chemin de retour sert),
+//  le mois est « offen » et elle disparaissait — elle ne revenait qu'une fois
+//  le mois refermé. Et sa date sortait de `toLocaleString()` : la langue et le
+//  fuseau du NAVIGATEUR (« 10/4/2026, 12:30:00 AM »), pas le jour de Berlin
+//  que tout le reste de l'app écrit.
+// ============================================================
+function SicherungHinweis({ monat, vom }) {
+  return (
+    <div className="fns" data-anker="lohn-abschluss-oeffnen-sicherung" data-id={monat} style={{ marginTop: 6, color: lesbar(C.slate) }}>
+      ↶ {tt("Stand vom")} {berlinZeit(vom)}
+      {" · "}{tt("Wiederherstellen")}{": "}{tt("System-Health")}
     </div>
   );
 }
