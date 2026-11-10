@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import useKaNummern from "./useKaNummern.js";
 import { werkstattText } from "./werkstattText.js"; import { tasteKlick } from "./tasteKlick.js";
-import { useBuero } from "./useBuero.js";
+import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { euro } from "../../lib/format.js";
 import { useKraftstoff, useFahrzeuge } from "../kraftstoff/hooks.js";
 import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../kraftstoff/logic.js";
@@ -34,7 +34,7 @@ const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).re
 // palette : das echte Minuszeichen (U+2212), nicht der Bindestrich von euro()
 const minus = (t) => String(t).replace(/^-/, "\u2212");
 
-export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil, onZuSchichten = null }) {
+export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf = false, onTeam, onGlocke, onProfil, onZuSchichten = null, glockeZahl = 0 }) {
   const buero = useBuero();
   const [ansicht, setAnsicht] = useState("bild");
   const [blatt, setBlatt] = useState(null);   // { art: "konto" } | { art: "det", id } | { art: "beleg", id }
@@ -299,7 +299,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
       <header className="mx-top">
         <span className="mx-hi">
           <small>
-            {"Mo., 09.11.2026"}
+            {kopfDatum()}
           </small>
           <b>
             {"Tank"}
@@ -310,13 +310,13 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
           </svg>
-          <i className="mx-dotn">
-            {"5"}
-          </i>
+          {kopfGlocke(glockeZahl) && <i className="mx-dotn">
+            {kopfGlocke(glockeZahl)}
+          </i>}
         </button>
         <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil" onClick={() => onProfil && onProfil()}>
           <span className="mx-av">
-            {"13"}
+            {kopfKuerzel((me && me.name) || name)}
           </span>
         </button>
       </header>

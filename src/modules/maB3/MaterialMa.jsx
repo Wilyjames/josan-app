@@ -5,7 +5,7 @@
 // en attendant, elles ouvrent l'écran existant MaterialMaBereich (Übergabe, Foto, Rückgabe, QR-Scan).
 import { useMemo, useState } from "react";
 import { tt } from "../../i18n.js";
-import { useBuero } from "./useBuero.js";
+import { useBuero } from "./useBuero.js"; import { kopfDatum, kopfKuerzel, kopfGlocke } from "./kopfWerte.js";
 import { useMaterial } from "../material/hooks.js";
 import { kartenPuces } from "../material/maKartenPuces.js";
 import { meinMaterial, meinVerlauf, matArtikelCode, matEinheitCode, matKategorieLabel, matQrKennung, uebergabeNochUnterwegs, uebergabeUnterwegsMenge, transferQuelle } from "../material/logic.js";
@@ -14,7 +14,7 @@ import { ausstandEintrag } from "../../lib/storage.js";
 import { clean } from "../../lib/format.js";
 import { berlinZeit } from "../../lib/dates.js";
 import { qrSvg, matDeepLink } from "../../lib/qr.js";
-import { verlaufImFenster } from "./verlaufFenster.js";
+import { verlaufImFenster, rueckgabeDoppelt } from "./verlaufFenster.js";
 import Blatt from "./Blatt.jsx";
 import MaterialBlattBs from "./MaterialBlattBs.jsx";
 import MaterialBlattPr from "./MaterialBlattPr.jsx";
@@ -31,7 +31,7 @@ const codeMitBruch = (c) => { const m = /^(.*)(-\d{3})$/.exec(c); return m ? <>{
 const grossAnfang = (t) => (t ? String(t).charAt(0).toUpperCase() + String(t).slice(1) : "");
 const springe = (id) => { const el = typeof document !== "undefined" ? document.getElementById(id) : null; if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
-export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false, onGlocke, onProfil }) {
+export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen = false, updateWeek, onTeam, mitKopf = false, onGlocke, onProfil, glockeZahl = 0 }) {
   const mat = useMaterial();
   const buero = useBuero();
   const [blatt, setBlatt] = useState(null);   // "bs" | "pr" | { art: "voll" | "teil" | "ab", id } (FIX-TANK : les trois issues d'une Übergabe en un clic)
@@ -67,7 +67,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   // Maquette v22 : une Übergabe pas encore confirmée a sa carte, elle n'est pas (encore) une ligne du Verlauf.
   const verlauf = useMemo(() => meinVerlauf(bewegungen, rueckgaben, { maId, maName }).filter((x) => !uebergaben.some((u) => u.id === x.id))
     // une Rückgabe acceptée apparaît déjà comme ligne « Rückgabe akzeptiert » : sa ligne « zurückgebracht » (même article, même chantier) double l'événement
-    .filter((x, _i, liste) => !(x.typ === "rueckgabe" && x.quelle !== "storno" && x.quelle !== "fehlschlag" && liste.some((y) => y.typ === "pruefung" && y.status === "akzeptiert" && y.artikelId === x.artikelId && y.baustelle === x.baustelle)))
+    .filter((x, _i, liste) => !rueckgabeDoppelt(x, liste))
     // Prüfergebnisse (Rückgabe akzeptiert / abgelehnt) zuerst, dann die Bewegungen — jeweils neueste zuerst (material.png)
     .map((x, i) => [x, i]).sort(([a, i], [b, j]) => (b.typ === "pruefung") - (a.typ === "pruefung") || i - j).map(([x]) => x)
     // Fenster der Anzeige (material.png) : nur die Bewegungen der letzten 7 Tage (Berliner Kalendertag ≥ heute − 7). Reine ANSICHT : meinMaterial / die Daten bleiben ganz,
@@ -359,7 +359,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
       <header className="mx-top">
         <span className="mx-hi">
           <small>
-            {"Mo., 09.11.2026"}
+            {kopfDatum()}
           </small>
           <b>
             {"Material"}
@@ -370,13 +370,13 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             <path d="M6 8.5a6 6 0 0 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15 6 8.5" />
             <path d="M10.3 20.5a1.9 1.9 0 0 0 3.4 0" />
           </svg>
-          <i className="mx-dotn">
-            {"5"}
-          </i>
+          {kopfGlocke(glockeZahl) && <i className="mx-dotn">
+            {kopfGlocke(glockeZahl)}
+          </i>}
         </button>
         <button className="mx-avb" data-a="tab" data-v="profil" aria-label="Profil" onClick={() => onProfil && onProfil()}>
           <span className="mx-av">
-            {"13"}
+            {kopfKuerzel(maName)}
           </span>
         </button>
       </header>
