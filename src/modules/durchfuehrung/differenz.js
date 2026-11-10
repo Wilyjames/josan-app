@@ -19,7 +19,7 @@ const norm = (s) => clean(s).toLowerCase();
 const minuten = (hhmm) => {
   const m = String(hhmm || "").match(/^\s*(\d{1,2})[:.](\d{2})/);
   return m ? +m[1] * 60 + +m[2] : null;
-};
+}; /** MOD-DF-1111 ① — deux heures diffèrent par leurs MINUTES, pas par leur écriture : « 7:00 » (Kasten, `splitUhrzeit` ne complète pas le zéro) et « 07:00 » (Ist, `normierteIstZeit`) sont la même heure. Une heure et RIEN d'autre (« 07:00–15:00 » n'en est pas une) ; illisible d'un côté : la comparaison d'avant, à l'octet. */ export const zeitAnders = (a, b) => { const hm = (t) => (/^\s*\d{1,2}[:.]\d{2}\s*$/.test(String(t ?? "")) ? minuten(t) : null), x = hm(a), y = hm(b); return x != null && y != null ? x !== y : a !== b; };
 
 // ============================================================
 //  05.09.2026 · S04 « Ist-Zeiten unter dem Regen » — LA DIFFÉRENCE ÉTAIT
@@ -176,7 +176,7 @@ export function schichtDifferenz({ plan = {}, ist = {}, datum = null } = {}) {
     // travaillées. À défaut d'heure propre, on prend celle de la Schicht.
     const sollVon = p.von || clean(plan.von);
     const sollBis = p.bis || clean(plan.bis);
-    if ((r.von && sollVon && r.von !== sollVon) || (r.bis && sollBis && r.bis !== sollBis)) {
+    if ((r.von && sollVon && zeitAnders(r.von, sollVon)) || (r.bis && sollBis && zeitAnders(r.bis, sollBis))) {
       // S04 : la ligne portait les deux plages et laissait la soustraction à
       // celui qui lit. `abw` la fait — quand les quatre heures sont là.
       const abw = istAbweichung({ plan: { von: sollVon, bis: sollBis },
@@ -195,7 +195,7 @@ export function schichtDifferenz({ plan = {}, ist = {}, datum = null } = {}) {
 
   // ---- l'horaire et le véhicule de la Schicht ----
   const pv = clean(plan.von), pb = clean(plan.bis), iv = clean(ist.von), ib = clean(ist.bis);
-  if ((iv && pv && iv !== pv) || (ib && pb && ib !== pb)) {
+  if ((iv && pv && zeitAnders(iv, pv)) || (ib && pb && zeitAnders(ib, pb))) {
     const abwS = istAbweichung({ plan: { von: pv, bis: pb }, ist: { von: iv, bis: ib }, datum });
     unterschiede.push({ art: "zeit", minuten: abwS ? abwS.minuten : null,
       text: `Uhrzeit ${pv || "?"}–${pb || "?"} → ${iv || "?"}–${ib || "?"}`

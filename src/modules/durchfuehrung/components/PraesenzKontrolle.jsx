@@ -67,7 +67,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   // sorties de champ rapides (le second blur avant que l'hote ne rende)
   // ecrasaient l'une l'autre. Ce ref porte la prop, ET ce que cet ecran vient
   // d'ecrire : deux gestes de suite se composent au lieu de se perdre.
-  const istRef = useRef(ist);
+  const istRef = useRef(ist); const laeuft = useRef(false); const einmal = async (fn) => { if (laeuft.current) return; laeuft.current = true; try { return await fn(); } finally { laeuft.current = false; } };   // MOD-DF-1111 ⑧ : un geste en route — le second tap n'écrit pas une seconde ligne de Verlauf
   useEffect(() => { istRef.current = ist; }, [ist]);
   // §14.2 — meme matrice que la Durchfuehrung : une seule liste de profils.
   // ============================================================
@@ -488,7 +488,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               return;
             }
             // Une case videe ne se confirme pas : elle rend la valeur d'avant.
-            if (roh === "") { if (el) el.value = alt; return; } let frei = true;
+            if (roh === "") { if (el) el.value = alt; return; } if (wert === normierteIstZeit(alt)) return; /* MOD-DF-1111 ⑤ : sortir du champ SANS changer l'heure n'est pas une saisie — rien ne s'écrit, et une Ist-Zeit « offen » n'est pas libérée pour la paie par un simple passage du curseur */ let frei = true;
             if (wert !== String(alt || "")
               && !(frei = await korrekturFreigabe(g, { feld: "ist_" + feld, person: p.name,
                 text: tt(feld === "von" ? "Ist von" : "Ist bis"),
@@ -504,7 +504,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
             const nb = feld === "bis" ? wert : (jetzt[pk] && jetzt[pk].bis) || (p.real && p.real.bis) || "";
             // R3.3 · F5 : « ok » (= payé sur l'Ist) seulement par un profil qui libère (sonder.ist_freigabe).
             const st = istMarkeNachKorrektur({ rolle: drole, vorher: jetzt[pk] || null, von: nv, bis: nb, plan: p.geplant || null });   // ZF-04 : le plan dit s'il y a quelque chose à trancher
-            const { st: _altSt, ...ohneSt } = jetzt[pk] || {};
+            const ohneSt = { ...(jetzt[pk] || {}) }; delete ohneSt.st;
             const neu = { ...jetzt, [pk]: { ...ohneSt, ...(st ? { st } : {}), von: nv, bis: nb } };
             istRef.current = neu;
             if (el) el.value = wert;
@@ -651,10 +651,10 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                   texte fantôme distinguait : le placeholder disparaît à la
                   frappe, et l'étiquette avec lui. */}
               <input className="inp mini" placeholder={tt("Ist von")} aria-label={tt("Ist von")}
-                defaultValue={(p.real && p.real.von) || ""}
+                defaultValue={(p.real && p.real.von) || (ist && ist[pk] && ist[pk].von) || "" /* MOD-DF-1111 ⑨ : une Ist-Zeit à moitié saisie se relit */}
                 onBlur={(ev) => istSetzen("von", ev.target.value, ev.target)}/>
               <input className="inp mini" placeholder={tt("Ist bis")} aria-label={tt("Ist bis")}
-                defaultValue={(p.real && p.real.bis) || ""}
+                defaultValue={(p.real && p.real.bis) || (ist && ist[pk] && ist[pk].bis) || ""}
                 onBlur={(ev) => istSetzen("bis", ev.target.value, ev.target)}/>
             </span>) : (p.real ? <span className="pkx-ist fns">{p.real.von}–{p.real.bis}</span>
               : <span className="fns pk-leer">—</span>)}</span>
@@ -683,7 +683,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
                 <button key={s} className={"anw" + (p.anwesend === s ? " on" : "")}
                   title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
-                  onClick={() => anwesenSetzen(s)}>
+                  onClick={() => einmal(() => anwesenSetzen(s))}>
                   {ic} {tt(s)}{zuMonat ? " 🔒" : ""}</button>))}
               </span></span>)}
           </div>);
@@ -702,11 +702,11 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         {kl.length > 0 && <div className="fns">💬 {tt("Klärungen")}: {kl.map((k) => `${k.status === "abgeschlossen" ? "✓" : "…"} ${k.frage}`).join(" · ")}</div>}
         {darf && (<div className="pkx-actions no-print">
           {st !== "abgeschlossen" && <button data-anker="teamleiter-praesenz-kontrolle" className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
-            onClick={() => entscheiden(g, "bestaetigt")}>{tt("✓ Situation bestätigen")}{zuMonat ? " 🔒" : ""}</button>}
+            onClick={() => einmal(() => entscheiden(g, "bestaetigt"))}>{tt("✓ Situation bestätigen")}{zuMonat ? " 🔒" : ""}</button>}
           {st !== "abgeschlossen" && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
-            onClick={() => entscheiden(g, "abgeschlossen")}>{tt("🔒 Kontrolle abschließen")}</button>}
+            onClick={() => einmal(() => entscheiden(g, "abgeschlossen"))}>{tt("🔒 Kontrolle abschließen")}</button>}
           {e && <button className="linkbtn" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
-            onClick={() => entscheiden(g, "offen")}>{tt("↩ wieder öffnen")}{zuMonat ? " 🔒" : ""}</button>}
+            onClick={() => einmal(() => entscheiden(g, "offen"))}>{tt("↩ wieder öffnen")}{zuMonat ? " 🔒" : ""}</button>}
         </div>)}
       </div>);
     })}
