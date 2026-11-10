@@ -11296,7 +11296,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         proposer un champ pour un chantier d'une autre semaine promettrait une
         ecriture qui n'aurait pas lieu. Un formulaire qui accepte une saisie
         et ne l'enregistre pas est pire que pas de formulaire. */}
-    {adrOffen&&!nurLesen&&<AdressenErfassen
+    {adrOffen&&!nurLesen&&<AdressenErfassen key={week.tag}
       mitarbeiter={data.stammdaten.mitarbeiter||[]}
       baustellen={((week&&week.blocks)||[]).map((b,bi)=>({bi,
         titel:clean(b&&(b.titles||[]).find(Boolean))||`#${bi+1}`,
