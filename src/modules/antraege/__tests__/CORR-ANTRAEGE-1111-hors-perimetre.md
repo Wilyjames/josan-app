@@ -30,3 +30,22 @@ Sans le 3e paramètre, ces écrans gardent « Check-in nur am Tag der Schicht »
 Le refus du second Vorschuss dit maintenant « warte auf die Entscheidung oder schreib der
 Lohnbuchhaltung ». Un vrai geste « Betrag ändern » tant que le statut est « beantragt » reste une
 décision du propriétaire (écartée ici : texte seul).
+
+## P015-F1 — décision promise que la porte refuse (suite hors périmètre)
+- `src/legacy/App.jsx:13167` (darfEntscheiden) — obtenu : boutons « → in Prüfung / Genehmigen / Ablehnen » offerts au
+  Teamleiter sur Gespräch/Sonstiges → attendu : pas de bouton. Correction : remplacer
+  `((t!=="krank"&&t!=="urlaub")||darfSchreiben(...))` par `((t==="tausch"||t==="vorschuss")||darfSchreiben(...))`.
+- `src/legacy/App.jsx:13409` — l'appel `abwesenheitTor.entscheiden` n'est pas protégé : un refus doit se DIRE
+  (`try{…}catch(e){toast(tt(e.message),"err");return;}` sur la même ligne).
+- Pour Wilfrid : le Teamleiter doit-il décider les Gespräche/Sonstiges (S30 contre l'ordre du 24.10) ? Aucun droit
+  n'a été changé ici.
+
+## H1 — pointage sans heure de début (serveur)
+- `supabase/migrations/20261107132500_notation_ma_vorschlag_server_barem.sql:175` — la fonction serveur écarte
+  `zu_frueh` et `andere_schicht`, pas `unbekannt`. Le client ne propose plus rien pour « unbekannt », donc rien ne
+  part ; pour fermer aussi la porte serveur : migration NEUVE qui redéfinit la fonction depuis sa dernière définition
+  avec `in ('zu_frueh', 'andere_schicht', 'unbekannt')`. Non écrite ici (aucun numéro réservé).
+
+## P015-F6 — décision listée
+Le champ dit maintenant « Tausch & Vorschuss suchen ». Chercher aussi dans Urlaub/Krank/Gespräch demanderait de
+passer la liste de l'écran du dessus (App.jsx:5832, prop neuve) avec sa règle de visibilité par profil.
