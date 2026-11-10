@@ -1307,7 +1307,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
           typId: (p && p.nachweisVerlangt && p.nachweisVerlangt.typId) || "",
           ausgestelltAm: "", ablaufAm: "", notiz: "",
         })}
-      />
+      {...(wacheFehler ? { onNachweisAnlegen: null } : {})} />
       </div>
 
       <div className="kf-lt-akt no-print" style={{ marginBottom: 8 }}>
