@@ -184,12 +184,19 @@ describe("④ statusSetzen — un pas du cycle ne s'ecrit pas deux fois", () => 
     expect(apres.verlauf).toHaveLength(vorher + 1);
   });
 
-  it("SANS clef : deux lignes, deux horodatages, pour un seul pas", async () => {
+  // rev-statistik (11.11.2026) — réécrit AUSSI strict : mod-statistik 5 a fermé
+  // le rejeu SANS clef à la porte (le Cockpit l'appelle sans clef) : reposer le
+  // MÊME statut sans note n'écrit plus de pas. Ce banc tenait l'ancien défaut
+  // (« deux lignes ») comme témoin ; il tient maintenant la correction, et le
+  // geste distinct (une note) passe toujours.
+  it("SANS clef : un seul pas pour un double tap ; un geste distinct (note) passe", async () => {
     const e = await vorschlag();
     const vorher = (e.verlauf || []).length;
     await entscheidungRepository.statusSetzen(e.id, "In Prüfung", "GF");
     const apres = await entscheidungRepository.statusSetzen(e.id, "In Prüfung", "GF");
-    expect(apres.verlauf).toHaveLength(vorher + 2);
+    expect(apres.verlauf).toHaveLength(vorher + 1);
+    const mitNotiz = await entscheidungRepository.statusSetzen(e.id, "In Prüfung", "GF", "Zweite Prüfung, neue Zahlen");
+    expect(mitNotiz.verlauf).toHaveLength(vorher + 2);
   });
 });
 
