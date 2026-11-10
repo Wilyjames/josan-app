@@ -413,3 +413,8 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - Prod : TRAIN 22 @a75f260c66, index vUj4NtYy (hotfix Ablehnung korrigieren + KOMM-12 hotfix 5/6). Migration 20261110110000 (anniversaires, lecture seule) posée staging + prod.
 - Train 23 en banc : KOMM-12 8f7e16ed90 (carte d'anniversaire Alle Mitarbeiter) + manifest prod réécrit.
 - Audit métier : synthèse envoyée ; Wilfrid : M6 Postfach € = profils argent seuls ; Tank M4 = Lohnabzug reporté au mois suivant + alerte ; « corriger TOUS les défauts » (mineurs compris). Agents fix-paie (scratchpad/fix-paie, a/audit-fix-paie-1011) et fix-ln (scratchpad/fix-ln, a/audit-fix-ln-1011) en cours.
+
+## Veille 10.11 13:46Z (A)
+- Prod : TRAIN 23 @06e07293c8, index Du9MtTfr (anniversaires Alle Mitarbeiter + manifest prod).
+- Train 24 en banc (tr8 @2b9f77fae9) : a/hotfix-quelle-fehlt-1011 602a592d4b (« Quelle fehlt » sur Profil wählen, capture Wilfrid) + a/audit-fix-ln-1011 3a23d69c61 (52 défauts LN/Tank/écrans) + claude/komm-12-b be76c71cfd (saisie WhatsApp, photo de groupe).
+- Fix-paie en cours ; reste App.jsx listé dans scratchpad/audit-1011/RESTE-APPJSX.md (pour la fenêtre paie). KOMM-12 livre désormais sur claude/komm-12-b.
