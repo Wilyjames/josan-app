@@ -60,7 +60,7 @@ import {
   // conditionne, et la pastille du radar (qui NOMME ce qui est ferme).
   voraussetzungsFunktionen, sperrChipText, funktionsLage,
   schulungenAngereichert, schulungenKosten, kommendeSchulungen, ALLGEMEIN,
-  urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig,
+  urlaubAnspruchAnzeige, urlaubRestAnzeige, uebertragVerfaelltAm, uebertragGueltig, uebertragWirksam,
   belegteTageAusFakten, urlaubGenommenEffektiv, urlaubKontoAnzeige,
   kostenSumme, kostenNachKategorie, kostenLabel, istMedizinisch, verpflegungFehler,
   psaStatusInfo, psaUnterMindest, psaBestellungenSumme,
@@ -1825,8 +1825,8 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
     if (isoDay(now) < uebertragVerfaelltAm(jahr)) return;   // 27.10.2026 (F3) : la même date que la règle — le 01.04
     if (verfallAufgehoben.current.has(jahr)) return;
     const betroffene = mitarbeiter
-      .filter((m) => { const k = vw.urlaubKonto[m.id]; return k && +k.uebertrag > 0 && !uebertragGueltig(k, now); })
-      .map((m) => `${m.name} (${vw.urlaubKonto[m.id].uebertrag})`);
+      .filter((m) => { const k = vw.urlaubKonto[m.id]; return k && +k.uebertrag > 0 && !uebertragGueltig(k, now) && +k.uebertrag - uebertragWirksam(k, now) > 0; })   // audit2 restes R5 : seule la part NON consommée du report tombe — qui a tout pris avant le 01.04 ne perd rien
+      .map((m) => `${m.name} (${+vw.urlaubKonto[m.id].uebertrag - uebertragWirksam(vw.urlaubKonto[m.id], now)})`);
     vw.uebertragVerfallBuchen && vw.uebertragVerfallBuchen({ jahr, betroffene,
       akteur: (verlaufAkteur() && verlaufAkteur().name) || "System" }).catch((e) => montageMelden(toast, tt)(e && e.verwaltungUnlesbar ? { abgebrochen: true } : null));   // H3 · tour 4 : le refus de fond se dit (montageMeldung.js)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -2080,7 +2080,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 const belegt = belegtParMa[m.id] || {};
                 const gen = urlaubGenommenEffektiv(k, belegt);
                 const restA = urlaubRestAnzeige(k, now, std, belegt);
-                const uebGueltig = uebertragGueltig(k, now);
+                const uebGueltig = uebertragGueltig(k, now); const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = (+k.uebertrag > 0 ? +k.uebertrag : 0) - uebWirk;   // audit2 restes R5 : le report qui compte au Rest (la part prise avant le 01.04 reste acquise) et la part tombée
                 const inEdit = edit === m.id;
                 return (
                   <tr key={m.id} data-such-key={"urlaub:" + m.id}>
@@ -2114,7 +2114,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                           title={tt("Gebucht") + ": " + gen.gebucht + " · "
                             + gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                           −{gen.verdraengt} {tt("verdrängt")}</span>}</td>
-                      <td className="r" data-lbl={tt("Übertrag")} data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? 0 : (+k.uebertrag || 0)}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : tt("verfallen")}</span>}{(+k.uebertrag > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">{tt("verfallen am")} {uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}: {+k.uebertrag} {tt(+k.uebertrag === 1 ? "Tag" : "Tage")}</div>}</td>{/* AUD-D03-G1-001 (04.11.2026) : la colonne montrait le report BRUT (1) quand Rest comptait le report APRÈS Verfall (0) : Anspruch + Übertrag − Genommen ≠ Rest sur la même ligne. La colonne dit le report EFFECTIF, et nomme ce qui est tombé et quand. */}
+                      <td className="r" data-lbl={tt("Übertrag")} data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}{(+k.uebertrag > 0) && <span className={"kf-chip " + (uebGueltig || !uebTot ? "gruen" : "rot")} style={{ marginLeft: 6 }}>{uebGueltig ? tt("gültig") : uebTot ? tt("verfallen") : tt("verbraucht")}</span>}{(uebTot > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">{tt("verfallen am")} {uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}: {uebTot} {tt(uebTot === 1 ? "Tag" : "Tage")}{uebWirk > 0 ? ` · ${uebWirk} ${tt("vor dem Stichtag genommen")}` : ""}</div>}</td>{/* AUD-D03-G1-001 (04.11.2026) : la colonne montrait le report BRUT (1) quand Rest comptait le report APRÈS Verfall (0) : Anspruch + Übertrag − Genommen ≠ Rest sur la même ligne. La colonne dit le report EFFECTIF, et nomme ce qui est tombé et quand. */}
                       {/* ronde RESPONSIVE : l'encre du reste negatif vient de
                           `.tbl td.rot` (jeton du theme), plus d'un #A2332F. */}
                       <td title={restA.unbekannt ? tt("Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen") : ""}

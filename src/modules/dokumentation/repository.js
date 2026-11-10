@@ -394,8 +394,8 @@ const SAMMLER = {
         objekte: leer(S.maDokumente).filter(f) },
       { titel: "Schulungen",
         spalten: [["Datum", "datum", "datum"], ["Thema", "thema"], ["Mitarbeiter", "maName"],
-          ["Anbieter", "anbieter"], ["Kosten", "kosten", "euro"], ["Bezahlt", "bezahlt", "jaNein"], ["Gültig bis", "gueltigBis", "datum"]],
-        objekte: leer(S.schulungen).filter(f) },
+          ["Ort", "ort"], ["Kosten", "kosten", "euro"], ["Bezahlt", "bezahlt", "jaNein"], ["Gültig bis", "gueltigBis", "datum"]],   // audit2 restes R4 : le magasin n'a pas d'« anbieter » (colonne toujours vide) — il a `ort` ; `bezahlt` y est « offen » / « bezahlt » (« offen » se lisait « ja »), l'échéance `ablaufAm`
+        objekte: leer(S.schulungen).filter(f).map((s) => ({ ...s, bezahlt: s.bezahlt === true || s.bezahlt === "bezahlt", gueltigBis: s.gueltigBis || s.ablaufAm || "" })) },
       { titel: "Kostenpositionen",
         spalten: [["Datum", "datum", "datum"], ["Bezeichnung", "titel"], ["Kategorie", "kategorie"],
           ["Betrag", "betrag", "euro"], ["Baustelle", "baustelle"], ["Erfasst von", "wer"]],
@@ -1150,7 +1150,7 @@ const _dokumentationRepositoryRoh = {
     // qui pointe sur un fichier absent serait pire que pas d'entrée).
     let dateiId = null, dateiName = eintrag.dateiName || dokMitNummer.dateiname || "Josan_Dokumentation.pdf";
     let stueckAbgelegt = null;
-    let stueck = null;
+    let stueck;   // audit2 restes R6 : le `null` initial n'était jamais lu (écrasé dès la première ligne du try ; le catch pose le sien)
     try {
       // ⑮ : la pièce déposée porte SON numéro. Les octets qu'on nous tend ne
       // valent que si la pièce dessinée le portait déjà ; sinon on redessine

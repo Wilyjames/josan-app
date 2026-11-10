@@ -24,7 +24,7 @@ import { wKey } from "../bestaetigung/logic.js";
 
 export const PALETTE_WELT = "palette";
 
-export function paletteAktiv(suche = typeof location !== "undefined" ? location.search : "", dev = import.meta.env.DEV) {
+export function paletteAktiv(suche = typeof location !== "undefined" ? location.search : "", dev = !!(import.meta.env && import.meta.env.DEV)) {
   if (!dev) return false;
   try { const p = new URLSearchParams(suche || ""); return (p.get("dev") === "ma" || p.get("demo") === "ma") && p.get("welt") === PALETTE_WELT; } catch { return false; }
 }
@@ -91,14 +91,14 @@ export function paletteWelt(basis, fragmente) {
 // Un glob eager devient des imports statiques en tête de module, que le build garde : SEED_PALETTE_NAV partait
 // dans dist/. Ici, en production, la condition vaut `false` dès la compilation : aucun import, aucun morceau.
 // L'attente de haut de module (DEV seulement) garde seedPalette() synchrone pour demoData().
-const FRAGMENTE = import.meta.env.DEV && paletteAktiv()
+const FRAGMENTE = import.meta.env && import.meta.env.DEV && paletteAktiv()
   ? await (async () => { const lader = import.meta.glob("../**/seedPalette.*.js"); const aus = {};
     for (const [pfad, laden] of Object.entries(lader)) { try { aus[pfad] = await laden(); } catch { aus[pfad] = null; } }
     return aus; })()
   : null;
 
 export function seedPalette(basis) {
-  if (!import.meta.env.DEV) return basis;
+  if (!(import.meta.env && import.meta.env.DEV)) return basis;   // audit2 restes R7 : hors Vite (node nu, scripts/r355/boot-zeit.mjs) `import.meta.env` est indéfini — la garde de lib/pdfjsLaden.js, ici, ligne 27 et pour FRAGMENTE
   if (!paletteAktiv() || !FRAGMENTE) return basis;
   return paletteWelt(basis, FRAGMENTE);
 }

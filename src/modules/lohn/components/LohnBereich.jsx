@@ -34,7 +34,7 @@ import { blockDays } from "../../../lib/woche.js";
 import { setPausenregel, maByName, einsatzAnzeigeTotal, ZUSCHLAG_DEF, lohnartFuerRegel, mitFestenLohnarten, lohnartKollisionen, satzHerkunft, gueltigAbVon, regelGiltAm, vmaRegelAm, AUSFALL_OHNE_ZUSCHLAEGE_AB } from "../../../lib/lohn.js";
 // 05.09.2026 · DÉCISION 3 — la date d'effet d'une règle de Zuschlag se saisit
 // dans le champ de date de la maison, ici comme dans l'éditeur Stammdaten.
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 // Wortlaut 249 : le champ qui attend la fin du nombre au lieu de sauvegarder
 // (et de toaster) à chaque touche, et la porte pure qu'il appelle au commit.
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
@@ -2232,7 +2232,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               <label key={k}>{tt(l)}
                 {ohneRegel && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}
                   title={tt("ZUSCHLAG-SÄTZE")}>{tt("Regel fehlt")}</span>}
-                <span className="inp-einheit"><input className="inp" type="number" step="5" min="0"
+                <span className="inp-einheit"><ZahlFeld className="inp" punktIstDezimal
                   value={satzWert(k)} placeholder={String(k === "fz" ? 125 : NACHWEIS_SAETZE_STANDARD[k])}
                   title={ohneRegel ? tt("ZUSCHLAG-SÄTZE") : undefined}
                   {...spur(`ns|${k}`, "nachweis_satz_geaendert", { satz: l, einheit: "%" })}
@@ -2469,7 +2469,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                     cochée « Aktiv » en face — le contraire de ce que l'écran
                     montrait.
                     ============================================================ */}
-                <td className="r" data-lbl={tt("Prozent")}><input className="inp cell w-menge" type="number" value={r.proz ?? ""}
+                <td className="r" data-lbl={tt("Prozent")}><ZahlFeld className="inp cell w-menge" punktIstDezimal value={r.proz ?? ""}
                   {...spur(`zr|${r.id || i}|proz`, "zuschlag_regel_geaendert", { regel: r.name || "—", feld: "prozent" })}
                   onChange={(e) => setRegel(i, { proz: e.target.value === "" ? "" : +e.target.value })} /> %
                   {!!r.aktiv && !(+r.proz) && <span className="wchip amber" style={{ marginLeft: 6, color: AMBER_LESBAR }}
@@ -2531,11 +2531,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
               </JosanWahl>
             </label>
             <label>{tt("Satz")}
-              <input className="inp" type="number" step="0.5" min="0" data-anker="lohn.vma.satz" value={vmaFeld("satz")}
+              <ZahlFeld className="inp" punktIstDezimal data-anker="lohn.vma.satz" value={vmaFeld("satz")}
                 onChange={(e) => vmaSetzen({ satz: e.target.value })} /> €
             </label>
             <label>{tt("Schwelle")}
-              <input className="inp" type="number" step="0.5" min="0" data-anker="lohn.vma.schwelle" value={vmaFeld("schwelle")}
+              <ZahlFeld className="inp" punktIstDezimal data-anker="lohn.vma.schwelle" value={vmaFeld("schwelle")}
                 onChange={(e) => vmaSetzen({ schwelle: e.target.value })} /> h
             </label>
             <label>{tt("gültig ab")}
@@ -2571,7 +2571,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
             <thead><tr><th className="r">{tt("ab Std.")}</th><th className="r">{tt("Pause (Min.)")}</th><th /></tr></thead>
             <tbody>{pausen.map((p, i) => (
               <tr key={i}>
-                <td className="r" data-lbl={tt("ab Std.")}><input className="inp cell w-menge" type="number" step="0.5" value={p.h ?? ""}
+                <td className="r" data-lbl={tt("ab Std.")}><ZahlFeld className="inp cell w-menge" punktIstDezimal value={p.h ?? ""}
                   {...spur(`p|${i}|h`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "ab Std." })}
                   onChange={(e) => setPause(i, "h", e.target.value)} /></td>
                 <td className="r" data-lbl={tt("Pause (Min.)")}><input className="inp cell w-menge" type="number" value={p.min ?? ""}

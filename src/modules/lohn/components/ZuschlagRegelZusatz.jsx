@@ -16,7 +16,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -41,7 +41,7 @@ export function ZuschlagEinheitWahl({ r, onEinheit }) {
 export function UezSchwelle({ r, onReferenz }) {
   return (
     <label className="fns" data-testid="zr-uez-schwelle">{tt("nach")}{" "}
-      <input className="inp cell w-menge num" type="number" step="0.25" min="0" max="24" inputMode="decimal"
+      <ZahlFeld className="inp cell w-menge num" punktIstDezimal
         aria-label={tt("Schwelle in Stunden pro Tag")} placeholder="8"
         value={r && r.referenzStunden != null && r.referenzStunden !== "" ? r.referenzStunden : referenzStundenVon(r)}
         onChange={(e) => onReferenz(e.target.value === "" ? "" : +e.target.value)} />{" "}{tt("h/Tag")}

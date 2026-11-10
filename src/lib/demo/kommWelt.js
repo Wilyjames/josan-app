@@ -24,7 +24,7 @@
 
 /** Le monde est-il demandé ? (DEV + `welt=komm` dans l'adresse) */
 export function kommWeltAktiv(suche) {
-  if (!import.meta.env.DEV) return false;
+  if (!(import.meta.env && import.meta.env.DEV)) return false;
   const s = suche != null ? suche : typeof location !== "undefined" ? location.search : "";
   try { return new URLSearchParams(s).get("welt") === "komm"; } catch { return false; }
 }
@@ -280,7 +280,7 @@ function bauen(jetzt) {
 let stand = null;
 /** Le monde « komm », ou `null` (prod, ou autre monde). Construit une fois par chargement. */
 export function kommWelt() {
-  if (!import.meta.env.DEV || !kommWeltAktiv()) return null;
+  if (!(import.meta.env && import.meta.env.DEV) || !kommWeltAktiv()) return null;   // audit2 restes R7 : hors Vite (node nu) `import.meta.env` est indéfini
   return stand || (stand = bauen(Date.now()));
 }
 /** Pour les bancs. */

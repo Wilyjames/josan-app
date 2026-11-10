@@ -10,7 +10,7 @@
 // ============================================================
 import { useEffect, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -69,7 +69,7 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
             {zeilen.filter((z) => !z.gesperrt).map((z) => <option key={`${z.art}|${z.name}`} value={`${z.art}|${z.name}`}>{z.name}</option>)}
           </JosanWahl>
           <label className="fns">{tt("Satz")}{" "}
-            <input className="inp w-menge" type="number" step={gewaehlt && (gewaehlt.art === ART_VMA || einheit === EINHEIT_EUR) ? "0.01" : "0.1"} min="0" inputMode="decimal"
+            <ZahlFeld className="inp w-menge" punktIstDezimal
               value={wert} aria-label={tt("Satz")} data-testid="zs-wert" onChange={(e) => setWert(e.target.value)} />
             {" "}{gewaehlt && !mitEinheit ? gewaehlt.einheit : ""}
           </label>
@@ -80,12 +80,12 @@ export default function ZuschlagSaetze({ sd, setStammdaten, drole, journal = nul
             </JosanWahl>)}
           {gewaehlt && gewaehlt.art === ART_UEZ && (
             <label className="fns">{tt("Tagesreferenz")}{" "}
-              <input className="inp w-menge" type="number" step="0.25" min="0" inputMode="decimal" placeholder="8"
+              <ZahlFeld className="inp w-menge" punktIstDezimal placeholder="8"
                 value={referenz} aria-label={tt("Tagesreferenz")} data-testid="zs-referenz" onChange={(e) => setReferenz(e.target.value)} /> h
             </label>)}
           {gewaehlt && gewaehlt.art === ART_VMA && (
             <label className="fns">{tt("Schwelle")}{" "}
-              <input className="inp w-menge" type="number" step="0.5" min="0" inputMode="decimal" placeholder={komma(gewaehlt.schwelle)}
+              <ZahlFeld className="inp w-menge" punktIstDezimal placeholder={komma(gewaehlt.schwelle)}
                 value={referenz} aria-label={tt("Schwelle")} onChange={(e) => setReferenz(e.target.value)} /> h
             </label>)}
           <label className="fns">{tt("gültig ab")}{" "}

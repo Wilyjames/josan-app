@@ -40,6 +40,12 @@
       "koerper:notify_ma_teilnehmer(p_ids text[])",
       "index:chat_kv_nachrichten_von_idx"
     ],
+    "20261110110500": [
+      "funktion:team_gruppe_anlegen_einmal(p_name text, p_typ text, p_mitglieder uuid[], p_anfrage uuid)",
+      "index:team_gruppen_anfrage_einmal",
+      "koerper:team_gruppe_anlegen_einmal(p_name text, p_typ text, p_mitglieder uuid[], p_anfrage uuid)",
+      "spalte:team_gruppen.anfrage"
+    ],
     "20261110110700": [
       "koerper:glocke_meldungen(p_typen text[])"
     ],

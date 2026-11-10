@@ -14,7 +14,7 @@
 // ============================================================
 import { useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -53,7 +53,7 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
             {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
           </JosanWahl>
           <label className="fns">{tt("h/Woche")}{" "}
-            <input className="inp w-menge" type="number" step="0.5" min="1" max="168" inputMode="decimal"
+            <ZahlFeld className="inp w-menge" punktIstDezimal
               value={stunden} placeholder="38" aria-label={tt("Vertragliche Wochenstunden")}
               onChange={(e) => setStunden(e.target.value)} />
           </label>

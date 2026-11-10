@@ -30,7 +30,7 @@ import { darfSchreiben, siehtLohnJePerson } from "../../../lib/roles.js";
 // au même domaine que les quatre exports du Lohn-Monat — `lohn_export`, via la
 // lecture qui tient quand la matrice ignore encore le domaine (rechte.js).
 import { darfLohn } from "../rechte.js";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 // 29.09.2026 — WORTLAUT 227 (update 17 bis). LA SECONDE OPTION, DANS LE MÊME
 // ONGLET. « une autre option doit pouvoir lui être proposée […] un panel
 // visuel » : le calendrier du mois vient À CÔTÉ de « Büro-Tag erfassen », il
@@ -571,16 +571,16 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                     <option value="fix">{tt("Fixgehalt / Monat")}</option>
                   </JosanWahl></label>
                 <label>{tt("Fix €/Monat")}
-                  <input className="inp" type="number" step="50"
+                  <ZahlFeld className="inp"
                     value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} /></label>
                 <label>{tt("Soll/Tag")}
-                  <input className="inp" type="number" step="0.5"
+                  <ZahlFeld className="inp" punktIstDezimal
                     value={kForm.stundenTag} onChange={(e) => setKForm({ ...kForm, stundenTag: e.target.value })} /></label>
                 <label>{tt("Soll/Woche")}
-                  <input className="inp" type="number" step="0.5"
+                  <ZahlFeld className="inp" punktIstDezimal
                     value={kForm.stundenWoche} onChange={(e) => setKForm({ ...kForm, stundenWoche: e.target.value })} /></label>
                 <label>{tt("Soll/Monat")}
-                  <input className="inp" type="number" step="1"
+                  <ZahlFeld className="inp" punktIstDezimal
                     value={kForm.stundenMonat} onChange={(e) => setKForm({ ...kForm, stundenMonat: e.target.value })} /></label>
                 <label className="f2">{tt("Zahlungskonditionen / Notiz")}
                   <input className="inp" value={kForm.notiz} onChange={(e) => setKForm({ ...kForm, notiz: e.target.value })} /></label>
@@ -652,7 +652,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                   <input className="inp" placeholder="17:00" value={form.bis}
                     onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
                 <label>{tt("oder Std.")}
-                  <input className="inp" type="number" step="0.25"
+                  <ZahlFeld className="inp" punktIstDezimal
                     value={form.stunden} onChange={(e) => setForm({ ...form, stunden: e.target.value })} /></label>
                 <label className="f2">{tt("Notiz")}
                   <input className="inp" value={form.notiz}
@@ -784,7 +784,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                             <input className="inp" placeholder="17:00" value={korrForm.bis}
                               onChange={(ev) => setKorrForm({ ...korrForm, bis: ev.target.value })} /></label>
                           <label>{tt("oder Std.")}
-                            <input className="inp" type="number" step="0.25" value={korrForm.stunden}
+                            <ZahlFeld className="inp" punktIstDezimal value={korrForm.stunden}
                               onChange={(ev) => setKorrForm({ ...korrForm, stunden: ev.target.value })} /></label>
                           <label className="f2">{tt("Notiz")}
                             <input className="inp" value={korrForm.notiz}

@@ -52,7 +52,7 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
           setLokal(t);
           const r = punkt(t);
           // « 7, » est une frappe en cours, pas une erreur : on ne crie pas, on n'émet pas.
-          setFehler(r.p === null && !/[.,]$/.test(t.trim()) ? r.fehler : "");
+          setFehler(r.p === null && !/[.,]$|^[+\-\u2212]$/.test(t.trim()) ? r.fehler : "");   // audit2 restes R1 : un « - » seul (AZK-Korrektur ±) est aussi une frappe en cours
           // AUD-D11-406 : l'écran apprend qu'une frappe est HORS BORNES ou illisible (Speichern grisé),
           // au lieu de garder sans le savoir le dernier préfixe lisible (« 100 » de « 1000 »).
           if (onGueltig) onGueltig(r.p !== null);

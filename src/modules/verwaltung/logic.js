@@ -904,7 +904,7 @@ export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()
  *  Sans ce 4e argument le calcul reste exactement celui d'avant. */
 export function urlaubRest(konto, now = new Date(), standard = null, belegtDurch = null) {
   const k = konto || {};
-  const uebertrag = uebertragGueltig(k, now) ? (+k.uebertrag || 0) : 0;
+  const uebertrag = uebertragWirksam(k, now, belegtDurch);   // audit2 restes R5 (décision du coordinateur) : le 01.04, seule la part NON consommée du report meurt
   const roh = k.anspruch;
   const anspruch = (roh == null || String(roh).trim() === "")
     ? (standard == null ? 0 : +standard)
@@ -1336,7 +1336,7 @@ export function uebertragGueltig(konto, now = new Date()) {
   if (!(+k.uebertrag > 0)) return false;
   const jahr = k.jahr || now.getFullYear();
   return new Date(now) < new Date(`${uebertragVerfaelltAm(jahr)}T00:00:00`);
-}
+} /** audit2 restes R5 (10.11.2026, décision du coordinateur) — LE REPORT QUI COMPTE ENCORE AU SOLDE. Jusqu'au 31.03 inclus : le report entier. Ensuite : seule la part NON consommée meurt (cahier : « jours RESTANTS remis à zéro ») — reste acquise la part que des jours pris AVANT le 01.04 ont consommée : min(report, jours du registre daté `gebuchteAntraege` de l'année du compte avant le 01.04 — sans ceux qu'un fait plus fort a repris —, genommen). Sans registre daté (genommen saisi à la main), ou pour un compte resté sur une autre année : 0, le comportement d'avant — on ne devine pas quand les jours ont été pris. */ export function uebertragWirksam(konto, now = new Date(), belegtDurch = null) { const k = konto || {}; const ueb = +k.uebertrag > 0 ? +k.uebertrag : 0; if (!ueb || uebertragGueltig(k, now)) return ueb; const d = new Date(now); const jahr = +k.jahr || d.getFullYear(); if (isNaN(d) || jahr !== d.getFullYear()) return 0; const weg = new Set(belegtDurch ? verdraengteUrlaubstage(k, belegtDurch).map((x) => x.tag) : []); const vor = gebuchteUrlaubstage(k).filter((t) => t.slice(0, 4) === String(jahr) && t < uebertragVerfaelltAm(jahr) && !weg.has(t)).length; const genommen = belegtDurch ? urlaubGenommenEffektiv(k, belegtDurch).effektiv : Math.max(0, +k.genommen || 0); return Math.max(0, Math.min(ueb, vor, genommen)); }
 export function urlaubFehler(k) {
   for (const f of ["anspruch", "genommen", "uebertrag"]) {
     const v = k && k[f];
