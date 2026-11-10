@@ -164,7 +164,7 @@ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten 
   const extra = typ !== "msg" || dringend || ref;
   const antwSetzen = (i, v) => setAntw((l) => l.map((x, j) => (j === i ? v.slice(0, 40) : x)));
   const anhangOk = !(istGruppe && !GRUPPE_ANHANG_SERVER);
-  const anhaengen = (ref = dateiRef) => { if (!anhangOk) { if (toast) toast(tt("Anhänge in Gruppen kommen bald."), "info"); return; } if (ref.current) ref.current.click(); };   /* HOTFIX 10.11 (12) : Kamera et Galerie passent par la même garde que Dokument (avant : photo perdue en silence dans un groupe) */
+  const anhaengen = (ref = dateiRef) => { if (istGruppe && !GRUPPE_ANHANG_SERVER) { if (toast) toast(tt("Anhänge in Gruppen kommen bald."), "info"); return; } if (ref.current) ref.current.click(); };   /* HOTFIX 10.11 (12) : Kamera et Galerie passent par la même garde que Dokument (avant : photo perdue en silence dans un groupe) */
   const modeAn = ["task", "rem", "ver", "q"].includes(typ);
   return (
     <>
