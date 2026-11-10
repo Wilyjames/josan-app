@@ -424,6 +424,15 @@ describe("④ Schalter AN · der echte Repository auf zwei Geräten", () => {
     const m1 = (await server()).miete.find((m) => m.id === "mi-1");
     expect({ preis: m1.preis, notiz: m1.notiz }, "Monas Preis steht, Lenas Wert von vorher hat ihn nicht zurückgesetzt").toEqual({ preis: 60, notiz: null });
     expect(blob().filter((p) => p.zeilen === 1).length, "kein ganzer Wert").toBe(0);
+    // NACH der Kollision : Lena wiederholt ihre Geste — sie läuft auf dem FRISCHEN Stand (Monas Preis bleibt), als Zeile
+    B.an();
+    const nochmal = await versuch(() => B.M.mieteSpeichern({ daten: eingabe({ ...MI1(), preis: 60 }, { notiz: "Lena, zweiter Versuch" }), wer: "Lena Lager", ...RECHT }));
+    await ruhe();
+    expect(nochmal.fehler && String(nochmal.fehler.message), "die Wiederholung geht durch").toBe(null);
+    const m2 = (await server()).miete.find((m) => m.id === "mi-1");
+    expect({ preis: m2.preis, notiz: m2.notiz }).toEqual({ preis: 60, notiz: "Lena, zweiter Versuch" });
+    expect(m2.verlauf.map((v) => v.wer), "beide Schritte stehen im Verlauf des Mietvorgangs").toEqual(["Mona Lager", "Mona Lager", "Lena Lager"]);
+    expect(blob().filter((p) => p.zeilen === 1).length, "auch die Wiederholung : kein ganzer Wert").toBe(0);
   }, 240000);
 
   it("zwei NEUE Mietvorgänge von zwei Geräten im Rennen : beide stehen am Server", async () => {
