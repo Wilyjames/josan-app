@@ -11,7 +11,7 @@
 //  RIEN NE SE RECALCULE : les absences viennent de `abwesenheit/logic.js`
 //  (`abwesenheitsListe`, `krankOhneAU`), les documents de `state:verwaltung`.
 // ============================================================
-import { abwesenheitsListe, krankOhneAU } from "../../abwesenheit/logic.js"; import { urlaubstage } from "../../verwaltung/logic.js";   // audit2 métier D2 : les jours ouvrés d'un Krank (lu–ve, la règle de la colonne « Tage »)
+import { abwesenheitsListe, krankOhneAU } from "../../abwesenheit/logic.js"; import { urlaubstage, urlaubstageListe } from "../../verwaltung/logic.js";   // audit2 métier D2 : les jours ouvrés d'un Krank (lu–ve, la règle de la colonne « Tage »)
 import { typenMaskiert } from "../../verwaltung/medizinSicht.js";
 import { MEDIZIN_MASKE_TEXT } from "../../verwaltung/medizinmaske.js";
 import {
@@ -23,7 +23,7 @@ import {
 export const VW_DOMAENEN = ["verwaltung", "antraege", "dateien", "stammdaten", "abwesenheit"];
 
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; }; const stufeWort = (st) => clean(st && (st.stufe || st.label)) || (st && st.tage != null ? `ab ${st.tage} Tagen` : "");   // audit2 métier D2 : une étape d'AU_MAHN_STUFEN porte `tage`, pas de nom — « (Mahnstufe ) » sortait vide
-const ueberlappt = (von, bis, spanne) => (tagVon(von) || "0000") <= spanne.bis && (tagVon(bis) || tagVon(von) || "9999") >= spanne.von;
+const ueberlappt = (von, bis, spanne) => (tagVon(von) || "0000") <= spanne.bis && (tagVon(bis) || tagVon(von) || "9999") >= spanne.von; const tageImBuch = (a, spanne, feiertage = null) => { const v = tagVon(a.von), b = tagVon(a.bis) || v; if (!v) return 0; const von = v < spanne.von ? spanne.von : v, bis = b > spanne.bis ? spanne.bis : b; if (bis < von) return 0; const frei = new Set(typeof feiertage === "function" ? (feiertage(von, bis) || []).map((f) => tagVon(f)) : []); return urlaubstageListe(von, bis).filter((t) => !frei.has(t)).length; };   // audit2 restes R2 : les jours d'une absence DANS la période du livre — lu–ve, moins les jours fériés si `feiertage(von, bis)` est donné (Urlaub : la règle de la colonne « Tage »)
 
 /**
  *  @param welt      { verwaltung: { maDokumente, schulungen, kostenPositionen, psaBestellungen, medizinischZugriffe, dokumenttypen },
@@ -114,7 +114,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     if (meineAbw.length) {
       const zeilen = meineAbw.map((a) => { const au = ohneAU.find((x) => x.id === (a.antragId || a.id)); return { ...a, tage: a.tage != null ? a.tage : (a.art === "Krank" || a.art === "Abwesend" ? urlaubstage(a.von, a.bis || a.von) : a.tage), _au: a.art === "Krank" ? (au ? `AU fehlt (${au.stufe ? "Mahnstufe " + stufeWort(au.stufe) : au.tage + " Tage"})` : "AU vorhanden") : "" }; });   // audit2 métier D2 : la ligne de `abwesenheitsListe` porte `antragId` (pas `id`) — tout Krank se lisait « AU vorhanden » ; un Krank n'avait pas de jours
       bloecke.push(tabelle(buch, { titel: "Abwesenheiten", spalten: [["Art", "art"], ["Von", "von", "datum"], ["Bis", "bis", "datum"], ["Tage", "tage", "zahl"], ["Status", "status"], ...(mitGesundheit ? [["AU", "_au"]] : [])], objekte: zeilen }));
-      for (const a of zeilen) { if (a.art === "Urlaub") urlaubTage += Number(a.tage) || 0; if (a.art === "Krank") krankTage += Number(a.tage) || 0; }
+      for (const a of zeilen) { if (a.art === "Urlaub") urlaubTage += tageImBuch(a, spanne, welt.feiertage); if (a.art === "Krank") krankTage += tageImBuch(a, spanne); }   // audit2 restes R2 : les Kennzahlen comptaient la demande ENTIÈRE, même ses jours hors de la période du livre
     }
     for (const x of (mitGesundheit ? ohneAU : []).filter((x) => clean(x.name).toLowerCase() === name.toLowerCase() && ueberlappt(x.von, x.bis, spanne))) {
       if (x.abgeschlossen) continue;
