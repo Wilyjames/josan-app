@@ -232,7 +232,8 @@ describe("mod-anforderungen-1111 · modèles", () => {
     const k = fuerDichKarte({ id: "d1", typ: "dokument_anfordern", titel: "Dokument senden", fluss: null, details: { dokument: "AU-Bescheinigung" }, faelligkeit: { gruppe: "spaeter", etikett: "12.11." } });
     expect(k.titel).toBe("Dokument senden");
     expect(k.text).toBe("AU-Bescheinigung");
-    expect(k.ziel).toBeNull();
+    expect(k.ziel).toBe("profil");     // REVUE second tour, TRANCHÉ D1 : le tap mène à Meine Nachweise (Profil)…
+    expect(k.gesehen).toBe(false);     // …et aucune réponse ne ferme la demande sans document
   });
   it("⑦c une lecture sans le champ `fluss` : le tap mène quand même au flux du type", () => {
     const k = fuerDichKarte({ id: "t1", typ: "tankbeleg_anfordern", details: {}, faelligkeit: { gruppe: "spaeter", etikett: "12.11." } });

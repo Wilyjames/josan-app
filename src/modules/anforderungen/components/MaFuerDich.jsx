@@ -99,7 +99,7 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
       setOffen(null);
       setNachlauf((n) => n + 1);
     } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); } finally { laufend.current.delete(k.id); setSendet((x) => { const n = { ...x }; delete n[k.id]; return n; }); }
-  };
+  }; const gesehen = async (k) => { if (laufend.current.has(k.id)) return; laufend.current.add(k.id); setSendet((x) => ({ ...x, [k.id]: true })); try { await repo.antworten(k.id, {}); toast && toast(tt("Gesehen gemeldet")); setNachlauf((n) => n + 1); } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); } finally { laufend.current.delete(k.id); setSendet((x) => { const n = { ...x }; delete n[k.id]; return n; }); } };   // TRANCHÉ D1
   const umschalten = (id, i) => setHaken((h) => { const n = new Set(h[id] || []); n.has(i) ? n.delete(i) : n.add(i); return { ...h, [id]: n }; });
 
   return (
@@ -123,7 +123,7 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
                 aria-expanded={k.punkte.length ? offen === k.id : undefined} onClick={() => tippen(k)}>
                 <span className="fd-text"><b>{tt(k.titel)}</b><small>{tt(k.von)}{k.text ? " · " + k.text : ""}</small></span>
                 {k.etikett && <span className={"fd-frist" + (k.ueberfaellig || k.dringend ? " u" : "")}>{tt(k.etikett)}</span>}
-              </button>
+              </button>{k.gesehen && <div className="fd-liste"><button type="button" className="btn fd-senden" data-anker="fuer-dich-gesehen" disabled={nurLesen || !!sendet[k.id]} aria-busy={!!sendet[k.id]} onClick={() => gesehen(k)}>{tt("Gesehen")}</button></div>}
               {k.punkte.length > 0 && offen === k.id && (
                 <ul className="fd-liste">
                   {k.punkte.map((p, i) => (

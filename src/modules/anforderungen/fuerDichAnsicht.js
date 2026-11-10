@@ -37,10 +37,10 @@ export function fuerDichKarte(a) {
     ueberfaellig: !!f?.ueberfaellig,
     dringend: f?.gruppe === "dringend",
     fluss,
-    ziel: Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, fluss) ? FLUSS_ZIEL[fluss] : null,   // derselbe Fluss wie oben : ohne das Feld (ältere Lesung) führt der Tipp trotzdem ans Ziel
+    ziel: a.typ === "dokument_anfordern" ? "profil" : Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, fluss) ? FLUSS_ZIEL[fluss] : null,   // derselbe Fluss wie oben ; TRANCHÉ D1 : « Dokument senden » → Profil (Meine Nachweise), nichts wird ohne Dokument geschlossen
     punkte,
     erledigtePunkte,
-    erinnert: Number(a.erinnert_zahl) > 0,
+    erinnert: Number(a.erinnert_zahl) > 0, gesehen: a.typ === "erinnerung",   // TRANCHÉ D1 : eine Erinnerung (260100) beantwortet der MA mit « Gesehen » = team_anforderung_antworten(id, {})
   };
 }
 
