@@ -128,7 +128,7 @@ export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnSt
   elkontrolle = null, nks = null, stichtag = null, qualis = null, jetzt = null, dokumente = undefined } = {}) {
   const out = {};
   if (!Array.isArray(weeks) || !txt(aNummer)) return out;
-  const tage = tageDerBaustelle(weeks, txt(aNummer), stichtag, planSchluessel);
+  const heute = isoDay(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()), grenze = stichtag && stichtag < heute ? stichtag : heute; const tage = tageDerBaustelle(weeks, txt(aNummer), grenze, planSchluessel);   // 11.11.2026 · MOD-AUDIT 1 : une période qui finit APRÈS aujourd'hui ne mesure pas ses jours à venir (« jamais sur une promesse »)
   if (!tage.length) return out;
 
   if (lnState && typeof lnState === "object") {
