@@ -1499,3 +1499,53 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 }
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:is(.sm,:not(.sm)):is(:hover,:focus-visible)::after{background:#e9edef;color:#111b21}
 @keyframes km-rail-ein{from{opacity:0;transform:translateX(calc(-1 * var(--sp-2)))}to{opacity:1;transform:none}}
+
+/* §43 · KOMM-12 ⑪ — LES ÉCRANS DE DÉTAIL (Wilfrid : « chaque écran doit être premium ») : le fil du Postfach et le panneau d'info
+   du groupe gardaient le beige et l'or de l'ancienne charte. Fil du Postfach : en-tête et saisie sur le même voile que le chat,
+   bandeaux d'aide en pastille discrète (comme « Sonntag »), envoi en rond vert. Panneau d'info : en-tête et fond sur le voile,
+   sections blanches séparées d'un liseré fin, actions (« Suchen », « Name & Bild ») en vert sur fond neutre. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll{background:var(--km-flach)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll>.chead{min-height:60px;background:var(--km-flach);border-bottom:1px solid var(--km-linie)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll .sec-b>.hint,#komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll .bubbles>.hint{align-self:center;max-width:min(560px,calc(100% - 32px));margin:10px auto;padding:6px 12px;border:0;border-radius:8px;background:var(--flaeche);box-shadow:0 1px .5px rgba(11,20,26,.13);font-size:12.5px;line-height:17px;color:var(--wa-meta);text-align:center}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll .chat-input{gap:8px;padding:8px 12px;border:0;border-top:1px solid var(--km-linie);background:var(--km-flach)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll .chat-ta{min-height:44px;border:0;border-radius:22px;background:var(--wa-feld);font-size:15px;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll .sendbtn{width:44px;height:44px;min-width:44px;border:0;border-radius:50%;background:var(--km-prim);background-image:none;box-shadow:none;color:var(--km-prim-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-postfach-voll .sendbtn:disabled{background:var(--km-feld);color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #right .rh{background:var(--km-flach);border-bottom:1px solid var(--km-linie);font-size:16px;font-weight:500;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #right .rb2{background:var(--km-flach)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #right .rs{background:var(--flaeche);border-bottom:1px solid var(--km-linie);box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #right .rs h4{font-size:14px;font-weight:400;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero b{font-size:22px;font-weight:500;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button{border-radius:12px;box-shadow:inset 0 0 0 1px var(--km-linie);background:transparent;color:var(--km-prim);font-size:13px;font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button:hover{background:var(--km-hover)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button span,#komm-maquette#komm-maquette#komm-maquette.teamapp #right .hero .acts button:is(div,small){color:var(--wa-tx)}
+
+/* §44 · KOMM-12 ⑫ — LE MENU MASQUÉ, QUI PARAÎT AU PASSAGE DE LA SOURIS (Wilfrid, 10.11 : « tu ne mets plus les menus en vertical
+   mais ausgeblendet ; ça s'einblendet que lorsqu'on y passe la souris »). Au bureau, à la souris : la colonne du menu sort de la
+   grille (la liste reprend le bord gauche) et se range hors de l'écran ; une bande invisible de 10 px au bord gauche la fait
+   glisser par-dessus la liste au survol — et au clavier (Tab, :focus-visible ; un clic de souris ne la retient pas), pour qu'on n'en soit jamais privé. Au toucher (tablette sans
+   souris), la colonne visible de §42 reste : on ne peut pas survoler avec le doigt. */
+@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app,
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"]{position:relative;grid-template-columns:clamp(340px,43%,630px) minmax(0,1fr) auto}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #left{grid-column:1}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #chat{grid-column:2}
+  @container komm (min-width:901px){#komm-maquette#komm-maquette#komm-maquette.teamapp .app #right{grid-column:3}}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail,
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app[data-kopf="zu"] #rail{display:flex;position:absolute;top:0;bottom:0;left:0;z-index:40;background-color:var(--flaeche);transform:translateX(-100%);box-shadow:none;transition:transform .2s ease,box-shadow .2s ease;animation:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail::before{content:"";position:absolute;top:0;bottom:0;left:100%;width:10px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible)){transform:none;box-shadow:6px 0 24px rgba(11,20,26,.16)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible))::before{content:none}
+}
+@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail{transition:none}
+}
+/* … et un PETIT REPÈRE au bord gauche quand le menu est caché (Wilfrid : « petit repère quand même ») : une languette fine
+   (4 × 32), grise quand tout est lu, VERTE dès qu'une rubrique a un compteur, ROUGE s'il y a une Anforderung en retard
+   (compteur data-r="1"). Elle s'efface quand le menu est sorti. */
+@media (min-width:1024px) and (min-height:521px) and (hover:hover) and (pointer:fine){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail::after{content:"";position:absolute;top:22px;left:100%;width:4px;height:32px;border-radius:0 4px 4px 0;background:var(--km-linie);pointer-events:none;transition:opacity .2s ease}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:has(.rb .c)::after{background:var(--wa-knopf);height:40px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:has(.rb .c[data-r="1"])::after{background:var(--st-gefahr,#c0392b)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp .app #rail:is(:hover,:has(:focus-visible))::after{opacity:0}
+}
