@@ -1610,3 +1610,13 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
    teamFotos.js) remplit désormais le rond des personnes (liste, en-tête, Kontaktinfo, online, bulles, « Du »). Dans la liste,
    la règle du rond (fond en raccourci) remettait la taille et la position à zéro : la photo tombait en coin, répétée. */
 #komm-maquette#komm-maquette#komm-maquette.teamapp .av.km-av-foto{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}
+
+/* §53 · KOMM-12 (Wilfrid, 10.11 : un anniversaire fêté dans « Alle Mitarbeiter ») — l'aperçu de la ligne du fil le dit. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv .km-geb-pv{color:var(--akzent,var(--km-prim));font-weight:600}
+
+/* §54 · HOTFIX Wilfrid, 10.11 (téléphone : « quand on ouvre Team Disposition ça doit prendre tout l'écran… il ne doit y avoir
+   que Team ») — au téléphone, en plein écran, la barre du bas de l'app (Team · Datencenter · Mehr) se retire aussi : il ne
+   reste que Team. La sortie est « ← Zurück » en tête de la liste (KommVollbild) : elle rend l'en-tête et la barre du bas. */
+@media (max-width:760px){
+  html[data-komm-voll] .shell .mobbar{display:none}
+}

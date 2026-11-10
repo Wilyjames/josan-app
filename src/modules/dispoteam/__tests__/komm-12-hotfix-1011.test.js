@@ -9,6 +9,7 @@
 //   ⑦ « quand on ouvre cet écran, on ne peut plus en sortir » — le menu d'une bulle se ferme d'un toucher dehors.
 //   ⑧ « le Vollbild dans le tel n'est pas ok » — bord à bord, sans cartes ; et le nom de l'expéditeur (bouton) sans ligne vide.
 //   ⑨ « sur le chat on doit voir les prénoms » ; ⑩ « le profil de Team ne prend pas la photo » du profil de l'app.
+//   ⑪ « sur le tel, Team doit prendre tout l'écran, même l'entête doit disparaître ».
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -109,5 +110,10 @@ describe("KOMM-12 · hotfix du 10.11", () => {
     expect(K).toContain('data-anker="team.rail.me"><PersonAv foto={fotoVonAdresse(ich.email)}');
     expect(lies("../komm/KommRubriken.jsx")).toContain('data-anker="team.me.foto"');
     expect(C).toMatch(/§52[\s\S]*\.av\.km-av-foto\{background-size:cover;background-position:center;background-repeat:no-repeat/);
+  });
+  it("⑪ téléphone : Team s'ouvre toujours en plein écran, sans en-tête ni barre du bas de l'app", () => {
+    const V = lies("../komm/KommVollbild.jsx");
+    expect(V).toContain('const lesen = () => { const m = mq(); if (m && !m.matches) return true;');
+    expect(C).toMatch(/§54[\s\S]*@media \(max-width:760px\)\{\s*html\[data-komm-voll\] \.shell \.mobbar\{display:none\}/);
   });
 });
