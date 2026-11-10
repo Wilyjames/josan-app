@@ -23,7 +23,7 @@ import { chatAbteilungenFuer, posteingangNachMitarbeiter } from "../../chat/logi
 import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTER, postZeile, antragZeile, antragPasst, ANTRAG_FILTER, antragRegeln, antraegeNachDienst, aufgabeZeile, profilRechteSatz, anforderungUnterzeile, eigeneAbteilungen, maFuer, eigenAbsenden } from "./kommRubriken.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
 import { fuerAbteilungUebernehmen } from "../../todo/teamAufgabe.js";
-import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
+import { antragEntscheidetWirklich, antragEntscheider } from "../../antraege/logic.js";
 import { teamNamen, nameGueltig } from "./teamNamen.js";
 
 const Chips = ({ liste, wert, setWert, zahl = () => 0 }) => (
@@ -106,7 +106,7 @@ export function AntraegePanel({ antraege, drole, jetzt, onOeffnen, rechte = null
   const [f, setF] = useState("todo");
   // `rechte` : la matrice du monde komm (DEV, kommWelt.antragRechte) ; sinon les droits réels de l'écran Rechte.
   const R = useMemo(() => (rechte ? { entscheidet: (d, k) => (rechte[k] || []).includes(d), entscheider: (k) => rechte[k] || [], label: (d) => DROLE_LABEL[d] || d }
-    : { entscheidet: kannBearbeiten, entscheider: antragEntscheider, label: (d) => DROLE_LABEL[d] || d }), [rechte]);
+    : { entscheidet: antragEntscheidetWirklich, entscheider: (t) => antragEntscheider(t).filter((d) => antragEntscheidetWirklich(d, t)), label: (d) => DROLE_LABEL[d] || d }), [rechte]);
   const regeln = useMemo(() => antragRegeln(drole, R), [drole, R]);   // KOMM-11 (A 09.11) : R sert aussi au rangement par service (antraegeNachDienst)
   // K1 (C.rel-css) : dans la boîte fluide (téléphone court, paysage bas), les règles se replient derrière « Wer entscheidet was? ».
   const [regelnAuf, setRegelnAuf] = useState(false);

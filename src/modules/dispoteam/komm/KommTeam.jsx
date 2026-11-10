@@ -231,7 +231,7 @@ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten 
             onClick={(e) => { const a = e.currentTarget; setAttMenue((x) => (x ? null : a)); }} data-anker="team.anhang"><Ic n="clip" /></button>
           {!hat && anhangOk && <button type="button" className="ib" id="camBtn" aria-label={tt("Kamera")} title={tt("Kamera")} onClick={() => anhaengen(kameraRef)} data-anker="team.kamera"><Ic n="cam" /></button>}
           <button type="button" className="ib" id="emoBtn" aria-expanded={pop === "emoji"} aria-label={tt("Emoji")} title={tt("Emoji")} onClick={() => setPop((p) => (p === "emoji" ? "" : "emoji"))}><Ic n="smile" /></button>
-          <div className="field"><textarea id="text" ref={taRef} rows={1} placeholder={platzhalter} aria-label={tt("Nachricht")} value={text}
+          <div className="field"><textarea id="text" ref={taRef} rows={1} maxLength={bearbeitenMax} placeholder={platzhalter} aria-label={tt("Nachricht")} value={text}
             onChange={(e) => { setText(e.target.value); grow(); }}
             onKeyDown={(e) => { if (e.key === "Escape" && bearb) { e.preventDefault(); bearbAbbrechen(); return; } if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); senden(); } }} /></div>
           {bearb && <button type="button" className="ib go" id="go" aria-label={tt("Änderung speichern")} disabled={busy || !text.trim() || bearbMax} title={busy ? tt("Wird gespeichert …") : !text.trim() ? tt("Erst eine Nachricht eingeben") : bearbMax ? tt("Text zu lang") : tt("Änderung speichern")} onClick={senden} data-anker="team.bearbeiten.speichern"><Ic n="check" /></button>}
@@ -765,7 +765,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
 
   // Lu à l'ouverture, tant que le fil est ouvert et l'onglet visible (DispoTeamPanel / DispoGruppe).
   const markiert = useRef(new Set());
-  const dmZuLesen = useMemo(() => (kf && sichtbar && !nurLesen ? zuMarkieren(dispoMsgs, ich, kf).join(",") : ""), [dispoMsgs, ich, kf, sichtbar, nurLesen]);
+  const dmZuLesen = useMemo(() => (kf && sichtbar && !nurLesen && (ansicht === "thread" || !mobil) ? zuMarkieren(dispoMsgs, ich, kf).join(",") : ""), [dispoMsgs, ich, kf, sichtbar, nurLesen, ansicht, mobil]);   // 11.11 (P017-1) : am Telefon liest die LISTE nicht mit — nur der offene Faden
   useEffect(() => {
     if (!dmZuLesen) return;
     const ids = dmZuLesen.split(",").filter((id) => !markiert.current.has(id));   // M3 : la ref se lit dans l'effet
@@ -775,12 +775,12 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       .then((r) => { if (r && r.liste) onListe(r.liste); })
       .catch((e) => { ids.forEach((id) => markiert.current.delete(id)); console.warn("[komm] gelesen", e); });
   }, [dmZuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const gZuLesen = cur === FIX.team && sichtbar && !nurLesen && gruppe.bereit ? gruppeZuLesen(gruppe.nachrichten, meinIch).join(",") : "";
+  const gZuLesen = cur === FIX.team && sichtbar && !nurLesen && (ansicht === "thread" || !mobil) && gruppe.bereit ? gruppeZuLesen(gruppe.nachrichten, meinIch).join(",") : "";
   useEffect(() => {
     if (!gZuLesen) return;
     dispoGruppeRepository.vermerken(meinIch, gZuLesen.split(","), true).then(() => { gruppeAnkuendigen(); return gruppeLaden(); }).catch((e) => console.warn("[komm] Gruppe gelesen", e));
   }, [gZuLesen]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const alleZuLesen = cur === FIX.alle && sichtbar && !nurLesen ? alleZ.nachrichten.filter((n) => !n.gelesen && !n.mein).map((n) => n.id).join(",") : "";
+  const alleZuLesen = cur === FIX.alle && sichtbar && !nurLesen && (ansicht === "thread" || !mobil) ? alleZ.nachrichten.filter((n) => !n.gelesen && !n.mein).map((n) => n.id).join(",") : "";
   // E15 : la lecture posée, le fil relu — la pastille de la ligne et le compteur Chats tombent (la barre « ungelesen » du fil reste, figée à l'ouverture).
   useEffect(() => { if (alleZuLesen) Promise.resolve(teamServer.alleGelesen(alleZuLesen.split(","))).then(() => alleLaden(), () => {}); }, [alleZuLesen, alleLaden]);
   // Le fil ouvert et visible lit aussi ses Mitteilungen (daten.chat) — en une colonne, seulement une fois ouvert.
@@ -824,7 +824,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     }
     if (cur === FIX.alle) {
       const t = alleKanalText(text);
-      if (!t) { if (toast) toast(tt("Text zu lang"), "warn"); return false; }
+      if (!t) { if (toast) toast(tt("Nachricht zu lang"), "warn"); return false; }
       const aId = stabileId(alleId.current, [t, art, due, !!dringend, zitat && zitat.id], neueAlleId);   // 11.11 (Audit K9) : die Id hängt am Inhalt — ein GEÄNDERTER Text nach einem Fehlversuch ist eine neue Nachricht
       const wie = alleTyp ? { art: art === "erinnerung" ? "erinnerung" : "nachricht", frist: art === "erinnerung" ? faelligAus(due, jetzt) : "", dringend: !!dringend } : {};
       const server = { alleSenden: (id, tx) => kommServer.alleSenden(id, { ...alleInhalt(tx, wie), ...(zitat && zitat.id ? { zitat: zitat.id } : {}) }, { nurLesen }) };
@@ -832,7 +832,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     }
     if (gId) {
       const t = gruppenText(text);
-      if (!t) { if (toast) toast(tt("Text zu lang"), "warn"); return false; }
+      if (!t) { if (toast) toast(tt("Nachricht zu lang"), "warn"); return false; }
       return mit(async () => { await gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null), zitat && zitat.id ? zitat.id : null); gSendeId.current.id = null; await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
     }
     if (!kollege) return false;

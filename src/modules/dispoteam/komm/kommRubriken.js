@@ -13,7 +13,7 @@ import { zeileZeit, initialen, tyVonArt, TY, tagWort, uhr } from "./kommAnsicht.
 import { ALLE_PROFILE } from "../../../lib/roles.js";
 import { CHAT_ABTEILUNGEN, abteilungEmpfaenger, abteilungKonvId } from "../../chat/logic.js";
 import { abteilungIkone } from "../../../lib/abteilungIkonen.js";
-import { kannBearbeiten, detailZumZeigen } from "../../antraege/logic.js";   // audit 10.11 Urlaub m4 : le detail montré par la même porte (dates à l'allemande)
+import { antragEntscheidetWirklich, detailZumZeigen } from "../../antraege/logic.js";   // audit 10.11 Urlaub m4 : le detail montré par la même porte (dates à l'allemande)
 /** FIX-TEAM 09.11 : l'icône d'un service, par id puis par libellé ; le Posteingang commun (pas un service) → le rond neutre. */
 export const dienstIkone = (id, label) => { const a = abteilungIkone(id); return a.label ? a : abteilungIkone(label); };
 
@@ -215,7 +215,7 @@ export function antraegeNachDienst(antraege, drole, R = {}) {
   return l.sort((a, b) => (b.ich - a.ich) || String(a.label).localeCompare(String(b.label)));
 }
 /** Le compteur de Team (rail « Anträge ») : ce que CE profil décide — pas tous les Anträge ouverts. */
-export const antragFuerMich = (a, drole, rechte = null) => (rechte ? (rechte[a.typ] || []).includes(drole) : kannBearbeiten(drole, a.typ));
+export const antragFuerMich = (a, drole, rechte = null) => (rechte ? (rechte[a.typ] || []).includes(drole) : antragEntscheidetWirklich(drole, a.typ));   // 11.11 (P017-2) : dieselbe Pforte wie der Schirm Anträge
 /** Ouvrir L'Antrag cliqué : l'écran Anträge s'ouvre (go), puis sa ligne (.antrag-row[data-id]) est amenée au centre, marquée et focalisée. */
 export function antragFokus(id, versuche = 40) {
   if (typeof document === "undefined" || !id) return;
