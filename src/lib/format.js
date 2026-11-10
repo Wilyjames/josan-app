@@ -155,7 +155,7 @@ export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 // Même arrondi `toFixed`, même signe, même « 0,00 € » pour l'illisible ; seuls les entiers se
 // groupent par trois. UNE fabrique : `euroTausend` (lot Lohn, AUD-D16-G5-004) devient son alias.
 // Jamais pour un CSV/DATEV : ceux-là écrivent `toFixed(2)` nu (lib/export/datev.js, lohn/logic.js).
-export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",").replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."))} €`;
+export const euro=(n)=>`${rund2(n).toFixed(2).replace(".",",").replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."))} €`;
 // 04.11.2026 · AUD-D16-G5-004 — « 2.556,80 € » à la KPI, « 2556,80 € » à la ligne Summe : le lot Lohn
 // avait posé `euroTausend` à côté d'`euro`. Depuis AUD-D17-301, `euro` groupe lui-même : ALIAS gardé
 // pour les écrans Lohn qui l'importent, une seule fabrique.
@@ -388,9 +388,9 @@ export function zahlAusDe(roh) {
   if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
   let t = String(roh).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
   if (!t) return null;
-  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  if (t.includes(",") && t.includes(".") && !/^-?\d{1,3}(\.\d{3})+,\d+$/.test(t)) return null; if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");   // audit 11.11 (mod-lib G3) : « 1,234.56 » (anglais) et « 1.2.3,4 » ne sont pas des nombres allemands → null, jamais deviné
   // Que des points, et tous en groupes de trois : des milliers (« 1.150 »).
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");   // audit 11.11 (mod-lib G4) : « 0.500 » reste un demi (un groupe de milliers ne commence pas par 0 — règle de deZahl)
   if (!/^-?\d*\.?\d+$/.test(t)) return null;
   const n = Number(t);
   return Number.isFinite(n) ? n : null;

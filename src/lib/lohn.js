@@ -170,7 +170,7 @@ export const eurProStundeVon=(r)=>{if(!r||r.einheit!=="eur")return null;const s=
 /** Der Zuschlag in € für `h` Stunden : €/h-Regel → h × Satz ; sonst h × Grundlohn × % (ORDRE PAIE n°3 : % abgeschnitten). */
 export const zuschlagEuro=(r,h,rate)=>{const e=eurProStundeVon(r);return e!=null?h*e:h*rate*prozentSatz(r&&r.proz)/100;};
 /** Zahlt die Regel etwas ? (€-Satz > 0, sonst der abgeschnittene % > 0) */
-export const zuschlagZahlt=(r)=>{const e=eurProStundeVon(r);return e!=null?e>0:!!prozentSatz(r&&r.proz);};
+export const zuschlagZahlt=(r)=>{const e=eurProStundeVon(r);return e!=null?e>0:prozentSatz(r&&r.proz)>0;};   // audit 11.11 (mod-lib G6) : « % > 0 » comme écrit — un taux négatif ne verse pas un Zuschlag négatif
 const zuschlagPosten=(r,ri,h,rate,extra)=>{const e=eurProStundeVon(r),pz=e!=null?0:prozentSatz(r.proz);return{name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:zuschlagEuro(r,h,rate),...(e!=null?{eurProStunde:e}:{}),...(extra||{})};};
 // ============================================================
 //  DEFAUT S073-3 — LE FEIERTAGSZUSCHLAG S ARRETAIT AU 31.12.2026.
@@ -826,7 +826,7 @@ const istMarke=(r)=>clean(r&&r.st!=null?r.st:(r?r.abgleich:""));
 // 19:30–23:30) ne recouvre le plan d aucun côté : elle reste au jour du plan. À égalité, ou sans
 // recouvrement, le jour du plan tient (on ne déplace pas sans preuve).
 export function istTagVersatz(planVon,planBis,istVon,istBis){
-  const fenster=(v,b)=>{const a=parseHM(v),z=parseHM(b);if(!echteUhrzeit(a)||!echteUhrzeit(z))return null;return[a,z>a?z:z+1440];};
+  const fenster=(v,b)=>{const a=parseHM(v),z=parseHM(b);if(!echteUhrzeit(a)||!echteUhrzeit(z)||!minOk(v)||!minOk(b))return null;return[a,z>a?z:z+1440];};
   const p=fenster(planVon,planBis),i=fenster(istVon,istBis);if(!p||!i)return 0;
   const deckung=(t)=>Math.max(0,Math.min(p[1],i[1]+t*1440)-Math.max(p[0],i[0]+t*1440));
   const d0=deckung(0),dp=deckung(1),dm=deckung(-1);
@@ -1065,10 +1065,10 @@ export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitf
 // nuit de 25 h du 24 au 25.10.2026 se payait 450 min nettes au lieu de 495 (fin mars, 23 h,
 // l'inverse). `datum` est FACULTATIF — le jour du DÉBUT du poste : avec lui les bornes sont de
 // vrais instants ; sans lui la lecture d'avant tient. Le JOUR des majorations ne bouge pas (455).
-const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;
+const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;const minOk=(s)=>+((/^\d{1,2}[:.](\d{2})/.exec(clean(s))||[])[1]||0)<=59;   // audit 11.11 (mod-lib G5) : `min%60<=59` est toujours vrai — « 07:60 » se lisait 08:00 et se payait ; les MINUTES se jugent sur le texte
 
 export function netMinutes(von,bis,datum,pauseQuelle){const a=parseHM(von),b=parseHM(bis);   // LN-OPTIMIERUNG ③ : `pauseQuelle` — die Pause des Plans (Minuten oder Uhrzeit-Zelle « … P45 »)
-  if(!echteUhrzeit(a)||!echteUhrzeit(b))return 0;
+  if(!echteUhrzeit(a)||!echteUhrzeit(b)||!minOk(von)||!minOk(bis))return 0;
   let d=b-a;if(d===0)return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
   return Math.max(0,d-pauseFuerSchicht(von,bis,d,datum,pauseQuelle));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
@@ -1239,7 +1239,7 @@ export function satzHerkunft(sd,maId,fn,datum){
  *  n°104 `absenzBezahlt`) ; `je[id] = { kuerzel, stunden, bezahlt, satz,
  *  summe }` documente AUSSI les non payées (heures, 0 €). */
 export function kategorienLohn(sd,ma,kategorien=[]){
-  const R2=(x)=>Math.round(x*100)/100;
+  const R2=(x)=>rund2(x);   // audit 11.11 (mod-lib G1) : LA règle de la maison (BLANC-O4-PAIE-04) — 14,03 × 5,5 = 77,165 → 77,17, pas 77,16
   // E2b : une journée d'absence payée vaut le Grundlohn EN VIGUEUR À SA DATE
   // (`k.datum`, posé par `nachweis.js#kategorienAusDaten`). Une entrée sans
   // date garde le barème reçu, comme avant. `satz` (et `je[id].satz`) disent
