@@ -112,3 +112,14 @@ export function anforderungEntwurf({ typ, fristLokal, maIds, text = "", punkte =
 
 /** Charte 15:05Z (KOMM-10) : les heures proposées pour la Frist (liste de la maison, plus de datetime-local natif) — 06:00 → 20:00, par demi-heure. */
 export const FRIST_ZEITEN = Object.freeze(Array.from({ length: 29 }, (_, i) => String(6 + Math.floor(i / 2)).padStart(2, "0") + (i % 2 ? ":30" : ":00")));
+
+/** TRANCHÉ D4 : l'heure proposée quand la Dispo choisit le jour de la Frist — 12:00 ; mais AUJOURD'HUI, si 12:00 est passé,
+ *  le prochain créneau de FRIST_ZEITEN (sinon 20:00, et le serveur dit « in der Vergangenheit »). Heure de l'appareil. */
+export function fristStandardZeit(datum, jetzt = new Date()) {
+  const p = (n) => String(n).padStart(2, "0");
+  const heute = `${jetzt.getFullYear()}-${p(jetzt.getMonth() + 1)}-${p(jetzt.getDate())}`;
+  if (datum !== heute) return "12:00";
+  const nun = p(jetzt.getHours()) + ":" + p(jetzt.getMinutes());
+  if ("12:00" > nun) return "12:00";
+  return FRIST_ZEITEN.find((z) => z > nun) || FRIST_ZEITEN[FRIST_ZEITEN.length - 1];
+}

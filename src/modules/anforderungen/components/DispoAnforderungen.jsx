@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // n°124 · Wortlaut 459 · charte 15:05Z (Frist : champ de date de la maison + heure, plus de datetime-local natif)
 import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
-import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN } from "../dispoAnsicht.js";
+import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN, fristStandardZeit } from "../dispoAnsicht.js";
 
 const STATUS_WORT = { offen: "offen", ueberfaellig: "überfällig", erledigt: "erledigt", abgelehnt: "abgelehnt" };
 
@@ -68,7 +68,7 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
         <JosanWahl value={typ} onChange={(e) => setTyp(e.target.value)} data-anker="team.anforderung.neu.typ" aria-label={tt("Typ")}>
           {ANFORDERUNG_TYPEN.map((t) => <option key={t.typ} value={t.typ}>{tt(t.dispo)}</option>)}</JosanWahl></label>
       <label className="dt-feld"><span>{tt("Frist")} *</span>
-        <span className="dt-frist"><DatumFeld required value={frist.slice(0, 10)} onChange={(e) => setFrist(e.target.value ? e.target.value + "T" + (frist.slice(11, 16) || "12:00") : "")} data-anker="team.anforderung.neu.frist" aria-label={tt("Frist") + " · " + tt("Datum")} /><JosanWahl value={frist.slice(11, 16) || "12:00"} disabled={!frist} onChange={(e) => setFrist((f) => (f ? f.slice(0, 10) + "T" + e.target.value : f))} data-anker="team.anforderung.neu.uhrzeit" aria-label={tt("Frist") + " · " + tt("Uhrzeit")}>{FRIST_ZEITEN.map((z) => <option key={z} value={z}>{z}</option>)}</JosanWahl></span></label>
+        <span className="dt-frist"><DatumFeld required value={frist.slice(0, 10)} onChange={(e) => setFrist(e.target.value ? e.target.value + "T" + (frist.slice(11, 16) || fristStandardZeit(e.target.value)) : "")} data-anker="team.anforderung.neu.frist" aria-label={tt("Frist") + " · " + tt("Datum")} /><JosanWahl value={frist.slice(11, 16) || "12:00"} disabled={!frist} onChange={(e) => setFrist((f) => (f ? f.slice(0, 10) + "T" + e.target.value : f))} data-anker="team.anforderung.neu.uhrzeit" aria-label={tt("Frist") + " · " + tt("Uhrzeit")}>{FRIST_ZEITEN.map((z) => <option key={z} value={z}>{z}</option>)}</JosanWahl></span></label>
       {typ === "checkliste"
         ? <label className="dt-feld"><span>{tt("Punkte (einer pro Zeile)")} *</span>
           <textarea rows={4} value={punkte} onChange={(e) => setPunkte(e.target.value)} data-anker="team.anforderung.neu.punkte" /></label>
