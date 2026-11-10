@@ -12,7 +12,7 @@ verliert keine Daten und lässt sich mit einem Commit zurücknehmen.
 
 ## Außerhalb des Perimeters — genaue Korrektur (nicht hier geändert)
 
-1. **`src/modules/chat/maKanaele/todoKarten.js:55`** — `if (!a || !a.id || !ANFORDERUNG_TYP[a.typ]) return null;` wirft
+1. **`src/modules/chat/maKanaele/todoKarten.js:56`** — `if (!a || !a.id || !ANFORDERUNG_TYP[a.typ]) return null;` wirft
    « erinnerung » und « dokument_anfordern » weg. Ersetzen durch : Karte auch für diese zwei Typen bauen, Titel = `s(a.titel)`
    (vom Server), `zeilen` mit `s(d.dokument)` ; Knöpfe : `erinnerung` → `[antwort("Gesehen", {}, true)]`,
    `dokument_anfordern` → `[ziel(KARTEN_TEXT.nachweise, "profil")]`. `HEIM_ABTEILUNG` : beide → `"einsatzleitung"`.
