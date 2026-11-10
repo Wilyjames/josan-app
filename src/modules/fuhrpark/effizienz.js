@@ -12,7 +12,7 @@
 //  Rien n'est décidé ici : chaque constat porte une EMPFEHLUNG, et
 //  l'attribution reste validée par le Fuhrpark (§4.1 in fine).
 // ============================================================
-import { clean, euro, anzahlText } from "../../lib/format.js";
+import { clean, euro, anzahlText } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -303,7 +303,7 @@ export function monatsTage(monat) {
 }
 
 /** Les jours de `monat` couverts par au moins une Zuordnung de ce vehicule. */
-export function einsatzTageImMonat(zuordnungen, fahrzeugId, monat, tageImMonat) {
+export function einsatzTageImMonat(zuordnungen, fahrzeugId, monat, tageImMonat, abTag = 1) {   // MOD-FUHRPARK 3 : `abTag`..`tageImMonat` = la fenêtre observée
   const belegt = new Set();
   for (const z of zuordnungen || []) {
     if (!z || z.fahrzeugId !== fahrzeugId) continue;
@@ -311,12 +311,12 @@ export function einsatzTageImMonat(zuordnungen, fahrzeugId, monat, tageImMonat) 
     // complet (`toISOString`), et "2026-10-15T00:00:00.000Z" > "2026-10-15"
     // ecartait le premier jour de chaque Zuordnung (meme lecture que `dtag`,
     // logic.js).
-    const von = String(z.von || "").slice(0, 10);
+    const tagVon = (x) => { const s = String(x || ""); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : (berlinTag(s) || s.slice(0, 10)); }; const von = tagVon(z.von);   // MOD-FUHRPARK 4 : le jour de Berlin, comme `dtag`
     // Une Zuordnung sans debut ne dit pas quand elle commence : on n invente
     // pas une couverture qu elle n affirme pas.
     if (!von) continue;
-    const bis = String(z.bis || "").slice(0, 10);
-    for (let d = 1; d <= tageImMonat; d++) {
+    const bis = tagVon(z.bis);
+    for (let d = Math.max(1, +abTag || 1); d <= tageImMonat; d++) {
       const iso = `${monat}-${String(d).padStart(2, "0")}`;
       if (von > iso) continue;
       if (bis && bis < iso) continue;
@@ -348,8 +348,8 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
     if (heuteMonat === monat) bis = Math.min(bis, +String(heute).slice(8, 10) || bis);
     const ab = String((f && f.createdAt) || "").slice(0, 10);
     if (ab.slice(0, 7) === monat) von = Math.max(von, +ab.slice(8, 10) || 1);
-    else if (ab && ab.slice(0, 7) > monat) return 0;
-    return Math.max(0, bis - von + 1);
+    else if (ab && ab.slice(0, 7) > monat) return { tage: 0, von: 1, bis: 0 };
+    return { tage: Math.max(0, bis - von + 1), von, bis };   // MOD-FUHRPARK 3 (11.11.2026) : la fenêtre, pas seulement son compte
   };
   for (const f of fahrzeuge || []) {
     const eig = (ereignisse || []).filter((e) => e.fahrzeugId === f.id
@@ -360,9 +360,9 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
     const kostenMonat = eigKosten.reduce((s, e) => s + (+e.kosten || 0), 0)
       + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
     const pannen = eig.filter((e) => e.typ === "panne").length;
-    daten[f.id] = tageImMonat
-      ? { periodeTage: beobachtet(f),
-        einsatzTage: einsatzTageImMonat(zuordnungen, f.id, monat, tageImMonat),
+    const b = beobachtet(f); daten[f.id] = tageImMonat
+      ? { periodeTage: b.tage,   // MOD-FUHRPARK 3 : numérateur et dénominateur sur les MÊMES jours — affectée le 9, vue le 10, la voiture se lisait « 100 % der Tage » (22 jours à venir sur 10 observés)
+        einsatzTage: einsatzTageImMonat(zuordnungen, f.id, monat, b.bis, b.von),
         kostenMonat, pannen }
       // Sans mois lisible on ne sait rien des jours : le repli d avant.
       : { periodeTage, einsatzTage: 0, kostenMonat, pannen };
