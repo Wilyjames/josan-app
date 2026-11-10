@@ -918,7 +918,7 @@ const backends = { kv, tables };
  *  sérialisées, qui l'attendrait lui-même. */
 async function fassadeSenden(konvId, msg, optionen) {
   const verdikt = darfSenden(
-    { archiviert: konvArchiviert(konvId) === true },
+    { archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true },
     { nurLesen: !!(optionen && optionen.nurLesen) });
   if (!verdikt.ok) return { verboten: verdikt.grund };
   return backends[chatBackend()].senden(konvId, msg);
@@ -1245,11 +1245,11 @@ const _chatRepositoryRoh = {
    *  miroir KV y est écrit en second. */
   async nachrichtBearbeiten(konvId, nachrichtId, opt) {
     return backends[chatBackend()].nachrichtBearbeiten(konvId, nachrichtId,
-      { ...(opt || {}), archiviert: konvArchiviert(konvId) === true });
+      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true });
   },
   async nachrichtZuruecknehmen(konvId, nachrichtId, opt) {
     return backends[chatBackend()].nachrichtZuruecknehmen(konvId, nachrichtId,
-      { ...(opt || {}), archiviert: konvArchiviert(konvId) === true });
+      { ...(opt || {}), archiviert: konvArchiviert(konvId, undefined, { nachtGnade: true }) === true });
   },
   async lesungZuruecknehmen(konvId, michId) { return kv.lesungZuruecknehmen(konvId, michId); },
   async bilanz(konvId, michId) { return backends[chatBackend()].bilanz(konvId, michId); },
