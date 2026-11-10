@@ -1441,7 +1441,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     setData({weeks:d.weeks.map(w=>unpackWeek(packWeek(w))),stammdaten:normSd(d.stammdaten)});
     {const t=weekIndexForDate(d,today0());setWi(t>=0?t:(d.weeks.length>1?1:0));} // 08.11 MA-DESIGN-2b (jeton A L1442) : la semaine du jour, comme la prod (L1528)
     const S=d.demoStates||{};
-    setAntraegeS(S.antraege||[]);setMsgsS(S.msgs||[]);setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
+    setAntraege(S.antraege||[]);setMsgsS(S.msgs||[]);/* audit 10.11 Urlaub M1 : par l'écrivain de l'hôte (spiegelSchreiben), pas par l'état seul — la porte (frischeListe) relit state:antraege au magasin */setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
     setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});setZeitbefundeS(S.zeitbefunde||null); // 08.11 MA-DESIGN-2b (jeton A) : le sidecar du Lohn-Manager du monde démo (null sans)
     // Lot H4 (473, 517) : ist, anwesen et psaq aussi dans le magasin, sinon la première écriture du Zeitbefund efface la mesure semée.
     // Lot H5 : et les GENS, pour la même raison. L'écran reçoit `normSd(d.stammdaten)` par sa propriété ; les portes
@@ -1449,7 +1449,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // « Diese Personalakte gibt es nicht mehr » sur quelqu'un qui est à l'écran. On verse EXACTEMENT la valeur donnée à l'écran.
     import("../lib/demo/hostMagazine.demodata.js").then((m)=>{
       const p={demo:DEMO,sGet,sSet,sSeriell};
-      return Promise.all([m.demoHostMagazineVersen(S,p),m.demoStammdatenVersen(normSd(d.stammdaten),p),m.demoDispoTeamVersen(S,p),m.demoAntraegeVersen(S,p)]);   // audit 10.11 Urlaub M1 : les Anträge semés aussi
+      return Promise.all([m.demoHostMagazineVersen(S,p),m.demoStammdatenVersen(normSd(d.stammdaten),p),m.demoDispoTeamVersen(S,p)]);
     }).catch((e)=>console.warn("[demo] Magazine",e));
     setQualisS(Array.isArray(S.qualis)?S.qualis:[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});setWaStateS(S.wa||{});
     setRechnregS(S.rechnreg||{stand:"",rows:[]});setFinS(normFin(S.finanzen||null));

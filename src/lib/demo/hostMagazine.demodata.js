@@ -122,29 +122,3 @@ export async function demoDispoTeamVersen(S, { demo, sGet, sSet, sSeriell } = {}
   }
   return geschrieben;
 }
-
-// ============================================================
-//  AUDIT 10.11.2026 · URLAUB M1 : LES ANTRÄGE DE LA DÉMO VIVENT AUSSI DANS LE MAGASIN.
-//
-//  MESURÉ : « Genehmigen » sur un Antrag semé rendait « Antrag nicht mehr
-//  vorhanden », et la première saisie (téléphone, MA) remplaçait la liste par
-//  sa seule ligne. La porte (abwesenheit/repository.js, `frischeListe`) relit
-//  `state:antraege` au magasin ; la démo ne le posait que dans l'état React.
-//  LA RÈGLE (celle du Lot H4, pour un TABLEAU) : chaque Antrag semé est versé ;
-//  une ligne déjà écrite au magasin (même id) l'emporte, elle est plus jeune.
-// ============================================================
-/** @returns {Promise<string|null>} la clé écrite, ou null */
-export async function demoAntraegeVersen(S, { demo, sGet, sSet, sSeriell } = {}) {
-  if (!demo || !S || !Array.isArray(S.antraege) || !S.antraege.length) return null;
-  let geschrieben = null;
-  await sSeriell("state:antraege", async () => {
-    const frisch = await sGet("state:antraege", null);
-    const vorhanden = Array.isArray(frisch) ? frisch : [];
-    const ids = new Set(vorhanden.map((a) => a && a.id));
-    const fehlend = S.antraege.filter((a) => a && !ids.has(a.id));
-    if (!fehlend.length) return;
-    await sSet("state:antraege", [...fehlend, ...vorhanden]);
-    geschrieben = "state:antraege";
-  });
-  return geschrieben;
-}
