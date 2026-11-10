@@ -39,7 +39,7 @@ export function KetteAbbrechen({ kette = null, drole = null, laeuft = false, onA
             disabled={laeuft} onClick={() => setOffen(true)}>{tt(STEUER_WORT.abbrechen)}</button>
         </div>)}
       {offen && (
-        <div className="hint" role="alertdialog">
+        <div className="hint" role="alertdialog" aria-label={tt(STEUER_WORT.abbrechen)}>
           <div className="kf-item-g">{tt(STEUER_WORT.abbrechenFrage)}</div>
           <input className="inp" data-anker="kette.abbrechen-grund" value={grund}
             aria-label={tt(STEUER_WORT.grund)} placeholder={tt(STEUER_WORT.grund)}
@@ -68,7 +68,7 @@ export function SchrittWiederholen({ code, laeuft = false, onWiederholen }) {
         disabled={laeuft} onClick={() => setOffen(true)}>{tt(STEUER_WORT.wiederholen)}</button>);
   }
   return (
-    <div className="hint" role="alertdialog">
+    <div className="hint" role="alertdialog" aria-label={tt(STEUER_WORT.wiederholen)}>
       <div className="kf-item-g">{tt(STEUER_WORT.wiederholenFrage)}</div>
       <div className="kf-lt-akt" style={{ marginTop: 6 }}>
         <button type="button" className="btn-ghost sm" data-anker="kette.wiederholen-bestaetigen"

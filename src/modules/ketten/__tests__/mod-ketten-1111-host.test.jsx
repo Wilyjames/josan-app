@@ -217,6 +217,15 @@ describe("mod-ketten ⑤ les mots", () => {
     expect(html).not.toContain("· einsatzleiter");
   });
 
+  it("le bouton d'un candidat dit son geste (« Als Ersatz wählen »), pas le titre de la liste", async () => {
+    const { SCHIRM_WORT } = await import("../wortlaut.js");
+    const { kandidatLage } = await import("../../../lib/ketten/abwesenheit.js");
+    const html = renderToStaticMarkup(createElement(ErsatzVorbereiten, { onErsatzWaehlen: () => {},
+      kandidaten: { kandidaten: [kandidatLage({ name: "Adel Muster", gelesen: true, meldung: "plus", rang: 1 })], gelesen: true, gesperrt: null, nachgereiht: null } }));
+    expect(html).toMatch(/<button[^>]*>Als Ersatz wählen<\/button>/);
+    expect(html.split(SCHIRM_WORT.kandidaten).length - 1, "le titre de la liste, une seule fois").toBe(1);
+  });
+
   it("chaque échec d'exécution sans texte a sa phrase, sans chiffre ; un texte de porte reste le sien", async () => {
     const { FEHLER_WORT, fehlerText } = await import("../wortlaut.js");
     for (const c of ["ersatz_ohne_kennung", "woche_nicht_gelesen", "plan_nicht_gespeichert", "meldung_nicht_zurueck", "aufgabe_nicht_zurueck"]) {

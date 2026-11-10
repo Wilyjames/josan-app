@@ -159,7 +159,7 @@ export default function ErsatzVorbereiten({
               {!!onErsatzWaehlen && (
                 <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
                   <button className="btn-ghost sm" onClick={() => onErsatzWaehlen(k.name)}>
-                    {tt(SCHIRM_WORT.kandidaten)}
+                    {tt(SCHIRM_WORT.waehlen)}
                   </button>
                 </div>)}
             </div>))}

@@ -161,7 +161,7 @@ export const SCHIRM_WORT = Object.freeze({
   eigenesJa: "Diese Schritte behalten ihr eigenes Ja",
   ohneRecht: "Dieses Profil darf diesen Schritt nicht freigeben",
   kandidaten: "Mögliche Vertretungen",
-  warum: "Warum",
+  warum: "Warum", waehlen: "Als Ersatz wählen",
   gesperrt: "Von der Planungs-Tür ausgeschlossen, und hier ist der Grund",
   nachgereiht: "ohne hinterlegten Schein: hinter den Titelträgern",
   start: "Ersatz bestätigen und Kette starten",
