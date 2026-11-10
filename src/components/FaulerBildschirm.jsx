@@ -147,7 +147,7 @@ class Grenze extends React.Component {
 //  le rechargement à chaud — react-refresh/only-export-components.)
 
 /** Un écran chargé à la demande, protégé. */
-export function faul(lade) {
+export function faul(lade, { still = false } = {}) {   // audit2 F2 : `still` — même filet (Grenze, rechargement du chunk), sans gabarit d'attente (pièce d'un écran déjà posé, fenêtre en portail)
   // EXT-08b (28.10.2026) : `F.vorladen()` charge le module SANS le poser. Une
   // instance montée ensuite le rend tout de suite, sans Suspense — c'est ce
   // qui permet de le poser PENDANT `beforeprint` (sichtbarDruck.js) : un
@@ -160,7 +160,7 @@ export function faul(lade) {
     const [direkt] = React.useState(() => fertig);
     return (
     <Grenze>{direkt ? React.createElement(direkt, props) : (
-      <React.Suspense fallback={<LadeWache kompakt>
+      <React.Suspense fallback={still ? null : <LadeWache kompakt>
         <div className="skel-karte skel-lade" aria-busy="true">
           <div className="skel skel-z lang" />
           <div className="skel skel-z mittel" />

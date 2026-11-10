@@ -6,7 +6,7 @@
 //  montiert (App.jsx, `Dispo`), also meldet sich nie eine Mitarbeiter-Sitzung. Sie hört auf
 //  `dispoteam:oeffnen` (Leiste der Kommunikation-Zentrale, Glocke).
 // ============================================================
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { createPortal } from "react-dom";
 import { tt } from "../../../i18n.js";
 import { dispoIch } from "../../chat/logic.js";
@@ -19,7 +19,7 @@ import { gruppeLaden, gruppeLeeren, useDispoGruppe } from "../gruppeSpeicher.js"
 import { gruppeUngelesen } from "../gruppe.js";
 import { istTestkonto } from "../logic.js";
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
-const DispoTeamPanel = lazy(() => import("./DispoTeamPanel.jsx"));
+const DispoTeamPanel = faul(() => import("./DispoTeamPanel.jsx"), { still: true });   // audit2 F2 : la Kopfleiste vit dans la coquille — un chunk manquant n'y fait plus tomber toute l'app
 
 export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs, onListe, toast, view, viewTitel, go, data = null, setDispoProfiles = null }) {
   const email = em(account && account.email);
