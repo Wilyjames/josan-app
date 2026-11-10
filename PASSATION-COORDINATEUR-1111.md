@@ -76,3 +76,9 @@ LIENS-LAUF-4.json pèse 56,6 Mo (GitHub avertit à chaque push ; lot H) ; droit 
 
 ## 9. Sur la machine du coordinateur sortant (éphémère)
 Arbre du train : `.claude/worktrees/train28` (branche locale train-28 = de4da92466). Outils dans le scratchpad (perdus avec le conteneur) : `kette2.sh` (chaîne + portes, codes nus — son contenu est la liste du §4). Rien d'autre n'est à récupérer : tout est poussé.
+
+## 10. AJOUT 23:40 — 50 fenêtres de REVUE (autre modèle) et règle de fonte
+- Sur demande de Wilfrid : 50 fenêtres de revue (étiquette `josan-revue-1111`, titres « Revue NN — <domaine> », mission MISSION-REVUE-1111.md). Chacune refait l'audit de son domaine, FUSIONNE `a/mod-<nom>-1111` dans sa branche `a/rev-<nom>-1111`, relit chaque commit de l'audit et corrige ce qui est faux.
+- **RÈGLE DE FONTE : pour un domaine, ne fonds QUE `a/rev-<nom>-1111`** (elle contient l'audit vérifié). Ne fonds `a/mod-<nom>-1111` seule que si la revue n'a rien poussé — et alors relis-la toi-même.
+- Total : 13 lots + 50 audits + 50 revues + la vidéo = 114 fenêtres. Wilfrid en a demandé 100 de plus : NON LANCÉES — chaque dossier a déjà deux fenêtres ; d'autres écriraient dans les mêmes fichiers. Ce qui accélère vraiment : jouer le banc du train sur plusieurs machines (une fenêtre par tranche `--shard=i/6` sur la branche candidate du train, rapport = code nu + fichiers rouges).
+- Train 29 : commencé à 23:40 sur la branche `claude/coord-trains-27-28-pamhni` (candidate) — voir la tête et le dernier commit pour savoir où il en est.
