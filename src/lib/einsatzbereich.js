@@ -67,7 +67,7 @@ export function istBueroName(sd, name) {
 }
 
 export const istTag = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ""))
-  && !isNaN(new Date(String(v) + "T12:00:00"));
+  && ((d) => !isNaN(d) && d.toISOString().slice(0, 10) === String(v))(new Date(String(v) + "T12:00:00Z"));   // audit 11.11 (mod-lib T11) : le 31 février n'est pas un jour
 
 /** Die Mutation, die Felder einer Fiche setzt. */
 export const ficheAendern = (id, patch) => (fr) => ({ ...fr,

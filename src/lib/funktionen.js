@@ -24,7 +24,7 @@
 // ============================================================
 import { clean } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js";
 
-const GROSS_PUFFER = new Map(); const grossRoh = (s) => clean(s).toUpperCase().replace(/\s+/g, " "); const gross = (s) => { if (typeof s !== "string" || s.length > 256) return grossRoh(s); let r = GROSS_PUFFER.get(s); if (r === undefined) { r = grossRoh(s); if (GROSS_PUFFER.size >= 20000) GROSS_PUFFER.clear(); GROSS_PUFFER.set(s, r); } return r; };   // R3.3 P5b : profil Staging — funktionen.js:27 188 ms au boot ; même résultat, mis en mémoire (fonction pure de la chaîne)
+const GROSS_PUFFER = new Map(); const grossRoh = (s) => clean(s).normalize("NFC").toUpperCase().replace(/\s+/g, " "); const gross = (s) => { if (typeof s !== "string" || s.length > 256) return grossRoh(s); let r = GROSS_PUFFER.get(s); if (r === undefined) { r = grossRoh(s); if (GROSS_PUFFER.size >= 20000) GROSS_PUFFER.clear(); GROSS_PUFFER.set(s, r); } return r; };   // R3.3 P5b : profil Staging — funktionen.js:27 188 ms au boot ; même résultat, mis en mémoire (fonction pure de la chaîne)
 
 // ============================================================
 //  14.09.2026 — LE CATALOGUE S'ÉTEND DEPUIS LA MAISON, SANS DÉPLOIEMENT.
