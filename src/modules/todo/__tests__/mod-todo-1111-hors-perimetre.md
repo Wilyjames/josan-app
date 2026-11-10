@@ -34,7 +34,10 @@ Audit du 11.11.2026. Chaque ligne : fichier:ligne · obtenu → attendu · corre
 - Correction (l.12270, une pour une — même remède que `.kp .aktionen-unten{position:static}` l.13000) :
   `  position:static;background:var(--grund);`
 
-## D1 — DÉCISION du propriétaire (droits, rien n'est retiré ici)
+## D1 — POUR WILFRID (droits, rien n'est retiré ici)
+- Délégation du 10.11 relue : borner le panneau reviendrait à CACHER à un profil ce qu'il voit aujourd'hui — cela reste
+  chez Wilfrid. Choix le plus prudent appliqué : RIEN ne change (chaque profil voit et peut exactement ce qu'il voyait et
+  pouvait). Aucun interrupteur n'est livré : il n'y a pas de comportement neuf à basculer tant que la décision n'est pas prise.
 - `AufgabeSchirm` (vue « Meine Aufgaben », les quatorze profils Dispo) passe au panneau TOUTES les tâches du magasin :
   chaque profil y lit les tâches de toutes les Abteilungen (titre, description, Verlauf), et « Zuweisen » y est offert à
   tous (la porte ne refuse que la QM). À confirmer : est-ce voulu, ou le panneau de « Meine Aufgaben » doit-il se borner
