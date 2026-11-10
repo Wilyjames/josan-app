@@ -60,7 +60,7 @@ import {
   historieVon, abschlussHindernis, abschlussSperrGrund,
   fuerNachweis, fuerLnwVorbereitung, satzFuer,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
-  exportWo, ABSCHLUSS_OHNE_ZIEL, ruecknahmeUebersprungen, abwesenheitPerson,
+  exportWo, ABSCHLUSS_OHNE_ZIEL, ruecknahmeUebersprungen, abwesenheitPerson, imLauf,
 } from "../zeiterfassung.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
 import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
@@ -337,12 +337,12 @@ export default function Zeiterfassung({
   // rien du composant — le deplacement ne change pas un geste, et les deux
   // erreurs de lint que la base portait disparaissent.
 
-  const mitLauf = async (fn) => {
-    setLaeuft(true);
-    try { return await fn(); }
-    catch (e) { sage(tt((e && e.message) || "Aktion fehlgeschlagen"), "err"); return null; }
-    finally { setLaeuft(false); }
-  };
+  // rev-zeitbefund 1111 · ② : la course vit dans zeiterfassung.js#imLauf (même corps).
+  // Un refus y est DIT et rend `null`, jamais relancé : un geste qui doit
+  // annoncer « écrit » (abrechnen, nachtragen) rend `true`, et le formulaire
+  // du décompte ne se vide que sur ce `true`.
+  const mitLauf = (fn) => imLauf(fn, { setLaeuft, sage: (m, art) => sage(tt(m), art) });
+
 
   // ------------------------------------------------------------
   //  LES GESTES UNITAIRES. Chacun passe par UNE commande de Z1 : la porte
@@ -450,7 +450,7 @@ export default function Zeiterfassung({
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       satzCentProStunde: satzFuer(saetzeCent, z),
       akteur, rolle: drole, clientRequestId: neuerRuf() });
-    sage(tt("Nachtrag eingetragen — der Monat bleibt geschlossen."));
+    sage(tt("Nachtrag eingetragen — der Monat bleibt geschlossen.")); return true;   // rev ② : le formulaire se vide sur ce `true`
   });
 
   const abrechnen = (z, { minuten, kategorie, text, beleg = null, mindestGrund = "" }) => mitLauf(async () => {
@@ -466,7 +466,7 @@ export default function Zeiterfassung({
       // juste au-dessus. Sans elle, un envoi rejoue ecrivait une SECONDE
       // ligne de decompte : deux clics, deux lignes de paie.
       akteur, rolle: drole, clientRequestId: neuerRuf() });
-    sage(tt("Abrechnung eingetragen."));
+    sage(tt("Abrechnung eingetragen.")); return true;   // rev ② : le formulaire se vide sur ce `true`
   });
 
   const abrechnungZurueck = (z) => mitLauf(async () => {
@@ -1457,10 +1457,10 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
     try {
       if (offen === "nachtrag") {
         if (!nachtrag || !nachtrag.onNachtrag) return;
-        await nachtrag.onNachtrag(z, { minuten, kategorie, text, grund: nachtragGrund, beleg, mindestGrund });
+        if ((await nachtrag.onNachtrag(z, { minuten, kategorie, text, grund: nachtragGrund, beleg, mindestGrund })) !== true) return;   // rev ② : refus dit par `imLauf` → la saisie reste
       } else {
         if (!onAbrechnen) return;
-        await onAbrechnen(z, { minuten, kategorie, text, beleg, mindestGrund });
+        if ((await onAbrechnen(z, { minuten, kategorie, text, beleg, mindestGrund })) !== true) return;   // rev ② : refus dit par `imLauf` → la saisie reste
       }
     } catch {
       // Le motif est dit par la porte elle-meme (`mitLauf` toaste) : ici, on

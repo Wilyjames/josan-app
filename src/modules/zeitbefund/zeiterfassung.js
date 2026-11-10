@@ -719,3 +719,16 @@ export function abwesenheitPerson(sd, eingabe) {
   if (!m) return { name, maId: null, fehler: ABWESENHEIT_PERSON_UNBEKANNT };
   return { name: clean(m.name), maId: m.id || null, fehler: "" };
 }
+
+/** rev-zeitbefund 1111 · ② — LA COURSE D'UN GESTE DE L'ÉCRAN (ex-`mitLauf` du
+ *  composant, même corps). Un refus de la porte n'est PAS relancé : il est dit
+ *  (`sage`, « err ») et le geste rend `null`. Conséquence que le formulaire du
+ *  décompte ignorait : son `catch` ne voyait jamais rien, et il se vidait sur
+ *  un refus. Un geste qui doit dire « écrit » rend donc `true`, et le
+ *  formulaire ne se vide que sur ce `true`. */
+export async function imLauf(fn, { setLaeuft = () => {}, sage = () => {} } = {}) {
+  setLaeuft(true);
+  try { return await fn(); }
+  catch (e) { sage((e && e.message) || "Aktion fehlgeschlagen", "err"); return null; }
+  finally { setLaeuft(false); }
+}
