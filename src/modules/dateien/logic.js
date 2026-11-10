@@ -80,8 +80,8 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
   const out = [], storniert = [];
   (weeks || []).forEach((w, wi) => {
     const monday = w && w.monday ? new Date(w.monday) : null;
-    (w.blocks || []).forEach((b, bi) => {
-      const bTitle = (b.titles || []).find(Boolean) || "";
+    ((w && w.blocks) || []).forEach((b, bi) => {
+      if (!b) return; const bTitle = (b.titles || []).find(Boolean) || "";
       const bAnrs = new Set((b.days || []).map((D) => clean(D && D.anr)).filter(Boolean));
       if (nName && normTitle(bTitle) !== nName) return;
       if (nAnr && !bAnrs.has(nAnr)) return;
@@ -186,7 +186,7 @@ export function postfachBaustellen(weeks) {
   for (const week of weeks || []) {
     if (!week || !week.blocks) continue;
     week.blocks.forEach((b, bi) => {
-      const tage = [];
+      const tage = []; if (!b) return;
       const anrs = new Set();
       // n°107 : les numéros de FACTURATION du Kasten — Projekt-Nr (tous les
       // clients), Share-ID + SAP-Nr (Projekte Fahrwegdienst/FWD).
@@ -447,4 +447,18 @@ export function postfachNks(alle, { titel = "", drole = "", person = null, schre
   const sichtbar = nkSichtbarFuer(Array.isArray(alle) ? alle : [], { drole, person, schreibRechte });
   const ids = new Set(nkFuerBaustellen(sichtbar, { namen: [titel] }).map((x) => x.id));
   return sichtbar.filter((n) => n && ids.has(n.id));
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · MOD-DATEIEN 5 — LA CORBEILLE DES PHOTOS EST CELLE DU KASTEN
+//  OUVERT. L'écran la charge par un effet, sans annulation : en passant vite
+//  du Kasten A au Kasten B, la réponse lente de A arrivait après celle de B et
+//  la corbeille de A s'affichait sous B — « Wiederherstellen » répondait alors
+//  « Foto nicht im Papierkorb ». Chaque pièce de corbeille porte son Kasten
+//  (`baustelleKey`, écrit par `fotoLoeschen`) : l'écran ne montre que celles
+//  du Kasten ouvert, quelle que soit la réponse arrivée en dernier.
+// ------------------------------------------------------------
+export function fotoKorbVon(korb, kastenKey) {
+  if (!kastenKey) return [];
+  return (Array.isArray(korb) ? korb : []).filter((f) => f && f.baustelleKey === kastenKey);
 }

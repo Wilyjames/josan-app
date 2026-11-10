@@ -55,7 +55,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, zielBefund, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS,   // EXT-26 · Inhaber-Entscheid (a)
+  postfachMaterial, postfachEreignisse, postfachTeam, zielBefund, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon,   // EXT-26 · Inhaber-Entscheid (a)
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -182,7 +182,7 @@ export function betragAus(roh) {
   if (s.includes(",")) {
     // La virgule tranche : elle est la decimale, les points groupent.
     norm = s.replace(/\./g, "").replace(",", ".");
-    if (norm.includes(",")) return NaN;      // deux virgules : illisible
+    if (norm.includes(",") || !/^-?(\d*|\d{1,3}(\.\d{3})+),\d*$/.test(s)) return NaN;      // deux virgules : illisible · MOD-DATEIEN 2 : un point APRES la virgule ou hors groupe de trois (« 1,234.56 », « 1.23,45 ») n'est pas une ecriture allemande — il ne se devine pas
   } else {
     const stuecke = s.split(".");
     norm = stuecke.length === 1 ? s
@@ -218,7 +218,7 @@ export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = n
           ? `${tt("Teil")} ${i + 1}/${b.dateien.length}` : ""].filter(Boolean).join(" · ") });
   for (const f of (fotos || []))
     if (f) out.push({ dateiId: f.fileId, datei: f.name || "Foto.jpg", art: tt("Baustellen-Foto"),
-      datum: f.ts || null, wer: f.wer || "", notiz: f.note || "" });
+      datum: f.ts || null, wer: f.von || f.wer || "", notiz: f.note || "" });   // MOD-DATEIEN 1 : `fotoHinzufuegen` écrit l'auteur dans `von` — `wer` n'existe sur aucune photo du magasin
   return out;
 }
 
@@ -300,9 +300,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const nummern = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
   // Domaines des sélecteurs : tous les noms de Baustelle et toutes les A-Nummern connus.
   const alleNamen = useMemo(() => [...new Set((weeks || []).flatMap((w) =>
-    (w.blocks || []).map((b) => (b.titles || []).find(Boolean) || "")).filter(Boolean))].sort(), [weeks]);
+    ((w && w.blocks) || []).map((b) => ((b && b.titles) || []).find(Boolean) || "")).filter(Boolean))].sort(), [weeks]);
   const alleAnrs = useMemo(() => [...new Set((weeks || []).flatMap((w) =>
-    (w.blocks || []).flatMap((b) => (b.days || []).map((D) => clean(D && D.anr)))).filter(Boolean))].sort(), [weeks]);
+    ((w && w.blocks) || []).flatMap((b) => ((b && b.days) || []).map((D) => clean(D && D.anr)))).filter(Boolean))].sort(), [weeks]);
 
   const vD_iso = von <= bis ? von : bis;
   const bD_iso = von <= bis ? bis : von;
@@ -779,7 +779,7 @@ export default function BaustellenPostfach(props) {
   // 11.09.2026 — la liste passe maintenant dans un `useMemo` (les pièces du
   // dossier, plus bas) : sans mémo propre, elle changeait d'identité à chaque
   // rendu et refaisait le calcul pour rien.
-  const kFotos = useMemo(() => (kasten && (fotos || {})[kasten.key]) || [], [kasten, fotos]);
+  const kFotos = useMemo(() => ((kasten && (fotos || {})[kasten.key]) || []).filter(Boolean), [kasten, fotos]);
   const postfachStuecke = useMemo(
     () => postfachStueckeBauen({ ln, kraftstoff, fuelreq, fotos: kFotos, betrag: betragFormat(drole, eur) }),
     [ln, kraftstoff, kFotos, fuelreq, drole]);
@@ -911,7 +911,7 @@ export default function BaustellenPostfach(props) {
   const canTank = rechtOderStandard("sonder.postfach_tankbeleg", drole, DARF_TANK);
   const canFoto = rechtOderStandard("sonder.postfach_foto", drole, DARF_FOTO);
   // 04.09.2026, ronde 7 — la corbeille des photos de CE Kasten.
-  const [fotoKorb, setFotoKorb] = useState([]);
+  const [fotoKorbRoh, setFotoKorb] = useState([]); const fotoKorb = fotoKorbVon(fotoKorbRoh, kasten && kasten.key);   // MOD-DATEIEN 5 : une lecture lente du Kasten PRÉCÉDENT ne remplit pas la corbeille de celui-ci
 
   // n°250 — « ce qu'on ajoute, on doit pouvoir le löschen — partout où on
   // upload » (Wortlaut 19.07, la même clause que les trois autres pièces).
