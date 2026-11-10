@@ -53,7 +53,7 @@ export function nachweiseAusQualis(qualis, name, maId = "") {
   if (!id && !mid) return [];
   return qualis
     .filter((q) => q && ((mid && String(q.maId || "") === mid) || (!!id && slug(q.maId) === id)))
-    .map((q) => ({ titel: clean(q.name), gueltigVon: null, gueltigBis: clean(q.ablauf) || null }));
+    .map((q) => ({ titel: clean(q.name), gueltigVon: null, gueltigBis: clean(q.ablauf) || null, ...(Array.isArray(q.fuerFunktionen) ? { fuerFunktionen: q.fuerFunktionen.slice() } : null) }));   // CORR-LIB 3 (L6a) : les fonctions que le document nomme (27.10) voyagent jusqu'à `deckungVon`
 }
 
 /**
