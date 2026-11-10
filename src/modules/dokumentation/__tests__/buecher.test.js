@@ -629,13 +629,19 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     expect(euroZellen(el.dok)).toEqual([]);
   }, 120000);
 
-  it("le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime : Erlös 189 300, Kosten 130 830, Gewinn 58 470", async () => {
+  it("le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime : Erlös 189 300, chantiers 130 830 / Gewinn 58 470, plus 45 055,22 ohne Baustelle", async () => {
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "statistik", art: "jahr", datum: "2026", drole: "statistiker", akteur: "Stat", jetzt: new Date() });
     const k = Object.fromEntries(st.buch.kennzahlen.map((x) => [x.label, x.wert]));
+    // rev-dokumentation (11.11.2026) : depuis statistik W6+W7 (e70acd10ed), « Kosten » du livre = l'écran Kosten & Erlöse — les chantiers (l'oracle 130 830 / 58 470) PLUS les coûts sans chantier, lus sous leur nom. Les deux se referment au centime.
+    const zahl = (s) => Number(String(s).replace(/[^\d,-]/g, "").replace(",", "."));
+    const bs = st.buch.objekte.filter((o) => o.art === "baustelle");
+    const ohne = st.buch.objekte.find((o) => o.art === "ohne-baustelle");
     expect(k["Erlös"]).toBe("189.300,00 €");
-    expect(k["Kosten"]).toBe("130.830,00 €");
-    expect(k["Gewinn"]).toBe("58.470,00 €");
-    expect(st.buch.objekte.filter((o) => o.art === "baustelle").length).toBe(7);
+    expect(Math.round(bs.reduce((a, o) => a + zahl(o.untertitel.match(/Gewinn ([^·]+)/)[1]), 0) * 100) / 100, "Gewinn des chantiers = l'oracle").toBe(58470);
+    expect(ohne.bloecke[0].summe[1]).toBe("45.055,22 €");
+    expect(k["Kosten"]).toBe("175.885,22 €");   // 130.830,00 € + 45.055,22 €
+    expect(k["Gewinn"]).toBe("13.414,78 €");    // 58.470,00 € − 45.055,22 €
+    expect(bs.length).toBe(7);
   }, 120000);
 
   it("Lohnbuch, Personalbuch, LN-Buch, Belegungsbuch, Fahrtenbuch, Projektbuch et Führungsbuch de la campagne se construisent", async () => {
