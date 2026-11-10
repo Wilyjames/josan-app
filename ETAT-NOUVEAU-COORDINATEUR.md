@@ -435,3 +435,5 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - TRAIN 28 (à toi) : module « Mietmaterial » (demande de Wilfrid du 10.11) construit par un agent de A sur a/miet-material-1011 (base f4a939907b), dans src/modules/material, sans migration de préférence ; sinon plan décrit, aucune migration écrite. Toute migration : staging puis prod sur phrase explicite de Wilfrid.
 - KOMM-12 (session_016ocQJXuHapbozsQyreKeet) livre sur claude/komm-12-b. 20261110110000 posée en prod ; prochain numéro libre 20261110110100.
 - Dettes : droit antraege.vorschuss_betrag_sehen (migration future) ; Lohn m3 démo seule ; s1-waechter minuit Berlin/UTC ; LIENS-LAUF-4.json 53,5 Mo.
+
+- 10.11 16:24Z : TRAIN 26 déployé par A — coord/train-ecrans-5 @1079eab6e9, index HUaYM20Q (3 URL). Base du train 27 = cette tête.
