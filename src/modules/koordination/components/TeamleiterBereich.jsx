@@ -40,7 +40,7 @@ import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { belegFehlt } from "../../kraftstoff/logic.js";
-import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js";
+import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { aufgabeTeil, nurUeberfaellige, anfragenLage } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
 import {
@@ -733,7 +733,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
   };
   // Bloc 26 : les SOUS-TÂCHES s'éditent sur place (todoSpeichern préserve le reste).
   const unterSpeichern = async (liste) => {
-    try { await ko.todoSpeichern({ ...t, unteraufgaben: liste }); }
+    try { await ko.todoSpeichern(aufgabeTeil(t, { unteraufgaben: liste })); }   // 11.11.2026 (mod-koordination 11) : le champ changé, pas la tâche entière d'un écran peut-être périmé
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   // 04.09.2026 (18 h 15/18 h 20), ronde FORMATAGE — WILFRID : « ALLE AUFGABEN,
@@ -891,7 +891,7 @@ export function AufgabeZeile({ t, ko, toast, akteur }) {
                 const bereit = await prepFile(file, 1400);
                 const id = "todo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
                 await saveFile(id, bereit);
-                await ko.todoSpeichern({ ...t, dateien: [...(t.dateien || []), { dateiId: id, name: file.name }] });
+                await ko.todoSpeichern(aufgabeTeil(t, { dateien: [...(t.dateien || []), { dateiId: id, name: file.name }] }));
               } catch (err) { toast && toast(tt(err.message), "err"); }
             }} /></label>
         {/* 03.09 (midi) : meme corbeille que TodoEcke — la tache est nommee, le
