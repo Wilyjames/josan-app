@@ -27,7 +27,7 @@
 //  un service public qu'on martèle finit par nous bloquer, et il n'aura pas
 //  tort.
 // ============================================================
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   geoTakt, geoFortschritt, fehlendeStrecken, GEO_ERGEBNIS, GEO_PAUSE_MS,
   DISTANZ_QUELLE,
@@ -49,7 +49,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
   drole = null, schreibRechte = null, akteur = null }) {
   const [laeuft, setLaeuft] = useState(false);
   const [stand, setStand] = useState(null);
-  const weiter = useRef(false);
+  const weiter = useRef(false); useEffect(() => () => { weiter.current = false; }, []);   // revue 11.11 : l'écran qui part arrête la course
 
   const f = geoFortschritt(matrix, { mitarbeiter, baustellen });
   // 04.09.2026 — R7 : la correction manuelle du km (voir DistanzKorrektur).
@@ -116,7 +116,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
   }
 
   async function starten() {
-    weiter.current = true; setLaeuft(true);
+    if (weiter.current) return; weiter.current = true; setLaeuft(true);   // revue 11.11 : un double tap ne lance pas deux courses
     let m = { ...(matrix || {}) };
     let versuche = {};
     let letzterAufruf = 0;
