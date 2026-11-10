@@ -576,7 +576,7 @@ const _durchfuehrungRepositoryRoh = {
       const k = dwKey(tag, e.name);
       const alt = neu[k] || { schichten: {} };
       const vorherEintrag = (alt.schichten || {})[e.schichtKey] || null;
-      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen";
+      const vorherSt = (vorherEintrag && vorherEintrag.st) || "offen"; if (vorherSt === "durchgefuehrt") continue;   // MOD-DF-1111 ⑥ : déjà « durchgeführt » — le geste de masse ne réécrit ni son auteur, ni son heure, ni son motif (famille n°465 : le rejeu ne réécrit pas le magasin)
       const maIdEintrag = e.maId || (vorherEintrag && vorherEintrag.maId) || null;
       neu[k] = { ...alt, ts, schichten: { ...(alt.schichten || {}),
         [e.schichtKey]: { st: "durchgefuehrt", ts, akteur: akteur || "Einsatzplanung",
@@ -584,7 +584,7 @@ const _durchfuehrungRepositoryRoh = {
       if (vorherSt !== "durchgefuehrt") gebucht.push({ e, vorherSt });
       if (vorherSt === "nicht_durchgefuehrt") rueckgaengig.push({ e, maId: maIdEintrag });
     }
-    await sSet(DURCH_KEY, neu);
+    if (gebucht.length) await sSet(DURCH_KEY, neu);
     anwenden(neu);
 
     // 02.09.2026, agents · « Le constat de MASSE n'entre jamais au Verlauf ».
