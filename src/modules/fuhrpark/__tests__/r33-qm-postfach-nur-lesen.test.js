@@ -46,6 +46,7 @@ describe("R33 — QM im Fahrzeugpostfach : lesen ja, schreiben nein", () => {
     const box = src.slice(src.indexOf("function FahrzeugPostfach("), src.indexOf("function PostfachTab("));
     expect(box).toMatch(/<button className="btn-prim fp-einst-btn" data-anker="fuhrpark-postfach-hochladen"/);
     expect(box).toMatch(/<button className="linkbtn no-print" data-anker="fuhrpark-postfach-loeschen"/);
-    for (const m of box.matchAll(/<LeseKnopf[^>]*onClick=\{([^}]*)\}/g)) expect(m[1]).toMatch(/onClose|oeffnen/);
+    // audit 10.11 (écrans M3) : l'impression du QR (ProtokollTab, dans cette tranche) n'écrit rien — elle est permise aussi
+    for (const m of box.matchAll(/<LeseKnopf[^>]*onClick=\{([^}]*)\}/g)) expect(m[1]).toMatch(/onClose|oeffnen|druckeQrEtiketten/);
   });
 });
