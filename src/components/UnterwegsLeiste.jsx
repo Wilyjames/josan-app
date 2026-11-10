@@ -24,7 +24,7 @@
 //  Worker) se prouve par une recette sur staging, pas par le banc de rendu.
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from "react";
-import { tt } from "../i18n.js";
+import { tt } from "../i18n.js"; import { anrufHref } from "../lib/kontakt.js";
 import { kontoAktuell, gelesenVersion } from "../lib/storage.js"; import { dokumenteFrisch } from "../lib/dokument/dokumenteFrisch.js";   // R3638 : lecture KV OU portes serveur
 import {
   GESTE_STATUS, GESTE_STATUS_TEXT, GESTE_STATUS_CHIP, GESTE_ART_LABEL, MAPPE_GRUND_TEXT,
@@ -78,7 +78,7 @@ function KopieSchicht({ s, dokumente, onDokument }) {
         : kontakte.map((k, j) => (
           <span key={j} className="sm-sub" data-anker="ln-unterwegs-kontakt">
             {` · ${k.name || tt("ohne Namen")}`}
-            {k.telefon ? <> · <a className="sm-tel" href={`tel:${String(k.telefon).replace(/\s+/g, "")}`}>{k.telefon}</a></> : null}
+            {k.telefon ? <> · <a className="sm-tel" href={anrufHref(k.telefon) || `tel:${String(k.telefon).replace(/[^\d+]/g, "")}`}>{k.telefon}</a></> : null}
           </span>))}
       {ids === null
         ? <p className="sm-leer" data-anker="ln-unterwegs-dokumente-ungelesen">{tt("Die Dokumente dieser Schicht wurden nicht gelesen.")}</p>
@@ -112,7 +112,7 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
   const [ergebnis, setErgebnis] = useState(null);
   const [verwerfen, setVerwerfen] = useState(null); // { id, grund }
   const [fehler, setFehler] = useState("");
-  const lebt = useRef(true);
+  const lebt = useRef(true); const holt = useRef(false);   // mod-components 6 : EIN « Zurückholen » auf einmal (Doppeltipp)
   useEffect(() => { lebt.current = true; return () => { lebt.current = false; }; }, []);
 
   const neuLesen = useCallback(() => { if (lebt.current) setStand(lies(kontoAktuell())); }, []);
@@ -126,12 +126,12 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
 
   // LA COPIE POUR UNTERWEGS : à chaque lecture FRAÎCHE, et seulement alors.
   const quelle = unterwegs && typeof unterwegs === "object" ? unterwegs.quelle : null;
-  const liveDokumente = quelle === "live" ? unterwegs.dokumente : null;
+  const liveDokumente = quelle === "live" ? unterwegs.dokumente : null; const gelesenUm = useRef({ liste: null, um: null });   // mod-components 6 : « gelesen am » = l'heure où CETTE liste est arrivée, pas celle du dernier rendu
   useEffect(() => {
     if (quelle !== "live" || !Array.isArray(liveDokumente) || !dokumenteFrisch()) return;
-    const r = mappeVorbereiten({
+    if (gelesenUm.current.liste !== liveDokumente) gelesenUm.current = { liste: liveDokumente, um: new Date() }; const r = mappeVorbereiten({
       mappe, dokumente: liveDokumente, konto: kontoAktuell(), name, maId,
-      jetzt: new Date(), revision: gelesenVersion(DOKUMENTE_KEY),
+      jetzt: gelesenUm.current.um, revision: gelesenVersion(DOKUMENTE_KEY),
     });
     // Le disque est écrit ici (le système extérieur) ; l'écran l'apprend au
     // tour suivant, pas dans le corps de l'effet.
@@ -205,15 +205,15 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
     }
   };
   const wiederherstellen = async (id) => {
-    if (!sync) return;
-    try {
+    if (!sync || holt.current) return;
+    holt.current = true; try {
       const r = await sync.gesteWiederherstellenMitSpur(id, { konto: kontoAktuell(), von: (person && person.name) || name });
       if (!lebt.current) return;
       if (r?.refus) { setFehler(r.refus.text); return; }
       setFehler(""); neuLesen();
     } catch (e) {
       if (lebt.current) setFehler(String((e && e.message) || e));
-    }
+    } finally { holt.current = false; }
   };
 
   const gesten = stand.gesten;
