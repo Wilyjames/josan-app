@@ -88,7 +88,7 @@ export async function dateiOeffnenGeste(fileId, name, { lesen = getFile, toast, 
 export function useDateiAnsicht({ toast, onFehlt } = {}) {
   const [datei, setDatei] = useState(null);
   const [laedt, setLaedt] = useState("");
-  const gang = useRef(0); const schliessen = useCallback(() => { gang.current += 1; setDatei(null); }, []);   // mod-components 9 : le DERNIER geste gagne — une lecture lente n'écrase plus le fichier ouvert après elle, et ne rouvre pas une fenêtre fermée
+  const gang = useRef(0); const schliessen = useCallback(() => { gang.current += 1; setDatei(null); setLaedt(""); }, []);   // mod-components 9 : le DERNIER geste gagne — une lecture lente n'écrase plus le fichier ouvert après elle, et ne rouvre pas une fenêtre fermée ; REV-COMPONENTS 14 : fermer pendant une lecture éteint aussi « wird geladen » (la lecture abandonnée ne l'éteint plus)
   const oeffnen = useCallback(async (fileId, name) => {
     const id = fileId ? String(fileId) : "";
     if (!id) return null;
