@@ -104,7 +104,7 @@ export function fuehrungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
     { label: "Mitteilungen (Anzahl)", wert: mitteilungen.length },
   ];
   buch.hinweise.push("Mitteilungen und Chats erscheinen nur als Anzahl, nie mit Text (Entscheidung ② vom 12.09.2026).");
-  buch.eroeffnung = [{ posten: "Aufgaben offen", anfang: (K.todos || []).filter((t) => t && dat(t, "ts", "createdAt") < spanne.von && !/erledigt|geprueft|abgebrochen/i.test(String(t.status))).length, ende: (K.todos || []).filter((t) => t && dat(t, "ts", "createdAt") <= spanne.bis && !/erledigt|geprueft|abgebrochen/i.test(String(t.status))).length }];
+  buch.eroeffnung = [{ posten: "Aufgaben offen", ...(() => { /* mod-dokumentation 7 (11.11.2026) : une date POUR être ouverte (S112-4), ouverte AU JOUR D par `erledigtAm` (S111-5), et sous le Fokus du livre (S114-3) */ const offenAm = (tag, vorTag) => (K.todos || []).filter((t) => { if (!t || !fokusPasst(fokus, t.titel, t.anName, t.vonName)) return false; const auf = dat(t, "ts", "createdAt"); if (!auf || (vorTag ? auf >= tag : auf > tag)) return false; const zu = dat(t, "erledigtAm", "geprueftAm"); return zu ? (vorTag ? zu >= tag : zu > tag) : !/erledigt|geprueft|abgebrochen/i.test(String(t.status)); }).length; return { anfang: offenAm(spanne.von, true), ende: offenAm(spanne.bis, false) }; })() }];
   buch.auffaelligkeiten = auff;
   buch.offen = offen;
   buch.korrekturen = korrekturenAus(welt.verlauf || [], spanne, { nurDomaenen: KO_DOMAENEN, aktionName });
