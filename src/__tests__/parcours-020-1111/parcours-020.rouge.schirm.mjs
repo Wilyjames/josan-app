@@ -19,6 +19,13 @@
 //       src/lib/startWache.js (`startWacheEntscheid` : durchNotausgang →
 //       « anmelden », même hors ligne). Banc vitest jumeau :
 //       startwache-offline-meldet-ab.rouge.test.js.
+//  F10 — TÉLÉPHONE : « 🔒 Passwort ändern » DU PIED DU MENU NE MONTRE RIEN. La
+//       fenêtre s'ouvre (.modal, z-index 50) SOUS le menu latéral resté ouvert
+//       (aside.side.open, z-index 9000) ; au point du bouton « Passwort
+//       speichern », c'est « Abmelden » du menu qui reçoit le tap. Cause :
+//       src/legacy/App.jsx:5414 (`onClick={()=>setPwModal(true)}` ne ferme pas
+//       le menu, contrairement à la loupe, App.jsx:5264). À verdir :
+//       `onClick={()=>{setMenuOpen(false);setPwModal(true);}}`.
 //
 //  Code : 0 vert ; 1 rouge ; 2 banc cassé. Aucun fichier écrit dans le dépôt :
 //  le build va dans $BANK_TMP (défaut /tmp). Captures : jamais commitées.
@@ -138,6 +145,22 @@ try {
     const widerspruch = toasts.some((t) => /^Gespeichert$/.test(t)) && toasts.some((t) => /NICHT gespeichert/.test(t));
     console.log(`F8 · zwei Tabs, eigenes Profil : Telefon gespeichert=${telDa} ; Feld danach=« ${feld} » ; Toasts=${JSON.stringify(toasts)}`);
     if (!telDa && (widerspruch || feld !== TEL)) { console.log("ROUGE F8 : la saisie de l'onglet B est perdue" + (widerspruch ? " (et « Gespeichert » a été annoncé)" : "")); code = 1; }
+    await ctx.close();
+  }
+  // ---------- F10 : téléphone, Passwort ändern depuis le menu ----------
+  {
+    const netz = { aus: false };
+    const ctx = await kontext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, netz);
+    const p = await ctx.newPage(); await anmelden(p);
+    await p.locator("button.burger").click(); await warten(500);
+    await p.locator('aside.side button[aria-label="Passwort ändern"]').first().click(); await warten(800);
+    const r = await p.evaluate(() => {
+      const b = document.querySelector(".modal button.btn-prim"); if (!b) return { modal: false };
+      const bb = b.getBoundingClientRect(); const oben = document.elementFromPoint(bb.x + bb.width / 2, bb.y + bb.height / 2);
+      return { modal: true, oben: oben ? (oben.closest("button") || oben).innerText.replace(/\s+/g, " ").trim().slice(0, 40) : null, menuOffen: !!document.querySelector("aside.side.open") };
+    });
+    console.log(`F10 · Telefon, Menü › Passwort ändern : Modal=${r.modal} ; Menü noch offen=${r.menuOffen} ; unter dem Finger auf « Passwort speichern » liegt « ${r.oben} »`);
+    if (!r.modal || r.menuOffen || r.oben !== "Passwort speichern") { console.log("ROUGE F10 : la fenêtre du mot de passe est cachée sous le menu"); code = 1; }
     await ctx.close();
   }
   // ---------- F4 : hors ligne, recharger ----------
