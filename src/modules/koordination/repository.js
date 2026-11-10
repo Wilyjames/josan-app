@@ -317,7 +317,7 @@ const kv = {
         ? (clean(t.besitzerName) || null)
         : ((bisher && bisher.besitzerName) || null),
       titel: clean(t.titel),
-      beschreibung: clean(t.beschreibung) || null,
+      beschreibung: t.beschreibung !== undefined ? (clean(t.beschreibung) || null) : ((bisher && bisher.beschreibung) || null),   // 11.11.2026 (mod-koordination 01) : la règle du module vaut aussi pour la description — « Verknüpfen » (berichtAufgabeVerweis ne la nomme pas) l'effaçait
       prioritaet: uebernehmen("prioritaet", "wichtig"),
       deadline: uebernehmen("deadline", null),
       status: uebernehmen("status", "offen"),
