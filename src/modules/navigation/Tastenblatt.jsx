@@ -25,7 +25,7 @@ export default function Tastenblatt({ allow = [], onClose }) {
     <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
       <div className="modal tasten-blatt" role="dialog" aria-modal="true" aria-label={tt("Tastenkürzel")} data-anker="nav.tasten">
         <div className="modal-h"><b>{tt("Tastenkürzel")}</b>
-          <button className="m-x" data-anker="nav.tasten-schliessen" aria-label={tt("Schließen")} onClick={onClose}>{tt("×")}</button></div>
+          <button type="button" className="m-x" autoFocus data-anker="nav.tasten-schliessen" aria-label={tt("Schließen")} onClick={onClose}>{tt("×")}</button></div>
         <div className="modal-b"><dl className="tasten-liste">
           {zeilen.map(([tasten, was]) => (
             <div className="tasten-zeile" key={tasten.join("+")}>
