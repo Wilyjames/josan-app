@@ -77,7 +77,7 @@ export default function DateiVorschau({ file, name, onClose }) {
   const ohnePdfLeser = typeof navigator !== "undefined" && navigator.pdfViewerEnabled === false;
 
   useEffect(() => {
-    const taste = (e) => { if (e.key === "Escape") onClose && onClose(); };
+    const taste = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose && onClose(); };   // REV-COMPONENTS 4 : Échap déjà pris par une question au-dessus
     window.addEventListener("keydown", taste);
     return () => window.removeEventListener("keydown", taste);
   }, [onClose]);

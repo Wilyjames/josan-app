@@ -205,7 +205,7 @@ export default function DokumentLeser({
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
     const taste = (e) => {
-      if (e.key === "Escape" && typeof schliessenRef.current === "function") schliessenRef.current();
+      if (e.key === "Escape") { if (!e.defaultPrevented && typeof schliessenRef.current === "function") schliessenRef.current(); }   // REV-COMPONENTS 4 : Échap déjà pris par une question au-dessus
       // BUGS-947 · S008-2 — LES TOUCHES TOURNENT LA PAGE COMME LES BOUTONS.
       // `setIdx` seul laissait le zoom où le pinçage l'avait mis : la page
       // neuve s'ouvrait au milieu de la feuille précédente, agrandie, alors

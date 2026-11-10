@@ -54,11 +54,11 @@ export default function Bestaetigen({
   // s'il disparaît d'un geste, personne ne peut plus le retrouver et la
   // personne concernée reste dehors. Ni Échap, ni le clic à côté ne ferment.
   useEffect(() => {
-    if (geheimnis) { okRef.current && okRef.current.focus(); return undefined; }
-    const onKey = (e) => { if (e.key === "Escape") onAbbrechen && onAbbrechen(); };
-    window.addEventListener("keydown", onKey);
+    // REV-COMPONENTS 4 : Échap fermait AUSSI la fenêtre d'en dessous (aperçu, loupe, lecteur) ; la question écoute en CAPTURE, avant elles, et le marque par preventDefault — devant un secret, Échap ne ferme rien, ni elle ni celle d'en dessous.
+    const onKey = (e) => { if (e.key !== "Escape" || e.defaultPrevented) return; e.preventDefault(); if (!geheimnis && onAbbrechen) onAbbrechen(); };
+    window.addEventListener("keydown", onKey, true);
     okRef.current && okRef.current.focus();
-    return () => window.removeEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, [onAbbrechen, geheimnis]);
 
   const kopieren = async () => {
