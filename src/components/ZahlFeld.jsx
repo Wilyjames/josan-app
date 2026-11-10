@@ -64,7 +64,7 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
           if (r.p === null) {
             // Illisible : la vérité reste celle du magasin — ET ON LE DIT.
             setFehler(r.fehler + " — Wert unverändert");
-            setLokal(extern); if (onGueltig) onGueltig(true);   // REV-COMPONENTS 15 : la valeur enregistrée revient à l'écran — elle est valable, « Speichern » ne reste pas grisé sur une frappe déjà défaite
+            setLokal(extern);
             if (onBlur) onBlur(ereignis(e, String(zahlAusWert(kontrolliert ? value : defaultValue) ?? "")));
             return;
           }
