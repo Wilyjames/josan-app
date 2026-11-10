@@ -92,13 +92,13 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
     if (k.ziel && onZiel) onZiel(k.ziel, k);
   };
   const senden = async (k) => {
-    const gesetzt = [...(haken[k.id] || [])].sort((a, b) => a - b);
+    if (laufend.current.has(k.id)) return; const gesetzt = [...(haken[k.id] || [])].sort((a, b) => a - b); laufend.current.add(k.id); setSendet((x) => ({ ...x, [k.id]: true }));   // ein Versand je Checkliste : der Doppeltipp schreibt nicht zweimal
     try {
       await repo.antworten(k.id, { punkte: gesetzt });
       toast && toast(gesetzt.length === k.punkte.length ? tt("Erledigt gemeldet") : tt("Gespeichert, noch nicht alle Punkte"));
       setOffen(null);
       setNachlauf((n) => n + 1);
-    } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); }
+    } catch (e) { toast && toast(tt((e && e.message) || "Speichern fehlgeschlagen"), "err"); } finally { laufend.current.delete(k.id); setSendet((x) => { const n = { ...x }; delete n[k.id]; return n; }); }
   };
   const umschalten = (id, i) => setHaken((h) => { const n = new Set(h[id] || []); n.has(i) ? n.delete(i) : n.add(i); return { ...h, [id]: n }; });
 
@@ -130,7 +130,7 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
                     <li key={i}><label className="fd-punkt"><input type="checkbox" disabled={nurLesen}
                       checked={(haken[k.id] || new Set()).has(i)} onChange={() => umschalten(k.id, i)} /><span>{p}</span></label></li>
                   ))}
-                  <li><button type="button" className="btn fd-senden" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => senden(k)}>{tt("Senden")}</button></li>
+                  <li><button type="button" className="btn fd-senden" disabled={nurLesen || !!sendet[k.id]} aria-busy={!!sendet[k.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => senden(k)}>{tt("Senden")}</button></li>
                 </ul>
               )}
             </div>
