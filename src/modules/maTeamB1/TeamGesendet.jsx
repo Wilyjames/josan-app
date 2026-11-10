@@ -19,6 +19,7 @@ export default function TeamGesendet({ gruppen = [], zahlen = {}, offen = null, 
       <TeamKopf zahlen={zahlen} seg2="sent" offen={offen} gesendet={gesendetZahl(gruppen)} nurLesen={nurLesen}
         onZurueck={onZurueck} onTab={onTab} onSeg={onSeg} onAntraege={onAntraege} />
       <div className="mx-tl-body">
+        {gruppen.length === 0 && <div className="mx-tempty" data-anker="ma-team-b1.gesendet-leer"><I d={P.antrag} /><b>{tt("Noch nichts gesendet")}</b><small>{tt("Deine Anträge und Belege erscheinen hier, sobald du sie eingereicht hast.")}</small></div>}
         {gruppen.map((g) => (
           <Fragment key={g.label || "-"}>
             <div className="mx-sec-h mx-team-abt">

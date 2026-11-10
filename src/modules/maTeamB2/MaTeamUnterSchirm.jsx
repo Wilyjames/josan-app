@@ -19,7 +19,7 @@ import { useAnschlaege } from "../anschlaege/hooks.js";
 import { frage } from "../../lib/frage.js";
 import { neueGruppenNachrichtId } from "../chat/gruppen.js";
 
-export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden.";
+export const LADEFEHLER = "Die Gruppe konnte nicht geladen werden."; const LAEDT = "Gruppe wird geladen …";
 
 export function NichtInAnsicht({ onZurueck, titel = "Gruppe" }) {
   return (
@@ -49,14 +49,14 @@ function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   const [grund, setGrund] = useState(null);
   const [verlassen, setVerlassen] = useState(null);
   // m2 (C.rel-k4) : la voie d'erreur sur la palette (.mx-chat + .mx-sysm), comme les autres états.
-  if (fehler) {
+  if (fehler || !ansicht) {   // mod-mateam 5 : pendant la lecture aussi, l'en-tête et « Zurück » (avant : écran blanc)
     return (
-      <div className="mx-chat mx-team mx-team-gruppe" data-anker="team.ma.gruppe.fehler">
+      <div className="mx-chat mx-team mx-team-gruppe" data-anker={fehler ? "team.ma.gruppe.fehler" : "team.ma.gruppe.laedt"}>
         <div className="mx-ch-h">
           <button type="button" className="mx-ib0" aria-label="Zurück" onClick={onZurueck}><TeamB2Icon id="zurueck" /></button>
           <span className="mx-tx"><b>{"Gruppe"}</b></span>
         </div>
-        <div className="mx-msgs"><div className="mx-sysm" role="alert"><TeamB2Icon id="info" />{LADEFEHLER}</div></div>
+        <div className="mx-msgs"><div className="mx-sysm" role={fehler ? "alert" : "status"}><TeamB2Icon id="info" />{fehler ? LADEFEHLER : LAEDT}</div></div>
       </div>
     );
   }
