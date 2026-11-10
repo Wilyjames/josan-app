@@ -34,7 +34,7 @@ export function C2SucheBlatt({ q, onQ, results, aktiv, onAktiv, onWahl, onClose,
         <div className="mx-sh-b">
           <label className="mx-fld">{tt("Suchen")}
             <input ref={inputRef} value={q} onChange={(e) => onQ(e.target.value)} onKeyDown={onTaste}
-              role="combobox" aria-autocomplete="list" aria-controls="mas-liste" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
+              role="combobox" aria-autocomplete="list" aria-controls={results.length ? "mas-liste" : undefined} aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
               placeholder={tt("Baustelle, Material, Antrag …")} />
           </label>
           {query.length >= 2 && !results.length && <p className="mx-hint2">{laedt ? tt("Wird geladen …") : tt("Nichts gefunden.")}</p>}
@@ -64,7 +64,7 @@ export default function MaC2Suche({ data, name, antraege = [], onNavigate, onClo
   const inputRef = useRef();
   useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
   useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose && onClose(); };
+    const onKey = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose && onClose(); };   // rev-suche 3 : Échap déjà pris par une question au-dessus (même règle que MaSearch, rev-components 4)
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
