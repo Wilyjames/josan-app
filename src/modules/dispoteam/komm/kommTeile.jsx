@@ -15,7 +15,14 @@ export function Av({ z, cls = "" }) {
   /* KOMM-12 (ordre de Wilfrid : photo de profil de groupe) : la photo remplace le pictogramme ; sans photo, rien ne change. */
   if (z.art === "grp" && z.bild) return <span className={"av grp km-av-foto " + cls} style={{ "--ab": z.farbe, backgroundImage: "url(" + z.bild + ")" }} role="img" aria-label={tt(z.titel || "Gruppe")} />;
   if (z.art === "grp") return <span className={"av grp " + cls} style={{ "--ab": z.farbe }}><Ic n={z.ikone} /></span>;
+  if (z.foto) return <PersonAv foto={z.foto} ab={z.farbe} ini={z.ini} cls={cls} label={z.titel} />;
   return <span className={"av " + cls} style={{ "--ab": z.farbe }}>{z.ini}</span>;
+}
+/** HOTFIX 10.11 (Wilfrid : la photo du profil de l'app doit paraître dans Team) : le rond d'une personne — sa photo si elle
+ *  en a une (teamFotos.js), sinon ses initiales sur sa couleur, comme avant. */
+export function PersonAv({ foto = null, ab, ini, cls = "", label = "" }) {
+  if (foto) return <span className={"av km-av-foto " + cls} style={{ "--ab": ab, backgroundImage: "url(" + foto + ")" }} role="img" aria-label={tt(label || "Profilfoto")} />;
+  return <span className={"av " + cls} style={{ "--ab": ab }}>{ini}</span>;
 }
 /** FIX-TEAM 09.11 (ordre de Wilfrid, relayé par A) : un service = un rond de SA couleur et son pictogramme blanc (src/lib/abteilungIkonen.js), jamais d'initiales. */
 export function AbtAv({ ik, cls = "" }) {
