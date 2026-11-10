@@ -1133,6 +1133,25 @@ export function useLnManagement(data, week, wi, opts = {}) {
         ? `${tt("Rechnung bestätigt")} ${nr} → ${g.boxen.length} ${tt("Baustellen")} ✓`
         : `${tt("Rechnung bestätigt")} ${nr} — ${tt("RE auf der Baustelle gesetzt ✓")}`);
     };
+    // Audit 10.11.2026 (baustelle-ln M5) — « Zugeordnet · RE fehlt — Hier nachsetzen » n'avait AUCUN geste : il fallait
+    // défaire la Zuordnung et la refaire. Ici la même écriture que « Bestätigen & RE setzen » (la porte de la Zuordnung,
+    // puis le plan, attendus tous les deux) avec la Nr. déjà posée ; la Zuordnung existante garde son montant et son mode.
+    const rechnungReNachsetzen = async (e) => {
+      const nr = clean(e && e.rechnr);
+      if (!nr) return;
+      const z = (e && e.zrec) || null;
+      try {
+        wocheUebernehmen(e, (await rechnungZuordnenMitPlan({ e, nr, betrag: z && z.betrag != null ? z.betrag : null,
+          akteur: ref.current.akteur, manuell: z ? !!z.manuell : true })).woche);
+      } catch (err) {
+        toast && toast(String((err && err.message) || err), "err");
+        zuordnungQ.refetch();
+        return;
+      }
+      zuordnungQ.refetch();
+      verlaufQ.refetch();
+      toast && toast(`${tt("RE gesetzt ✓")} — ${tt("Rechnung")} ${nr}`);
+    };
     // Refuser un Vorschlag auto (Wortlaut : « le ln manager doit pouvoir
     // refuser »). N'attribue rien (pas de rechnr / RE) : marque abgelehnt + audit.
     // 23.09.2026 (Gate Sweep ⑤) — UN REFUS EXIGE SON MOTIF (décision du 09.08),
@@ -1328,7 +1347,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       // R34 · R2 : « liegt schon auf … » DÈS le choix ①, pas après le geste.
       rechnungSchonAuf: (nr, titel) => schonZugeordnetAuf(data, rechnreg, nr, titel),
       rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben, rechnungZeitraumZuordnen,
-      rechnungAnrZuordnen,
+      rechnungAnrZuordnen, rechnungReNachsetzen,
       rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen,
     };
     // `alleWochenListe` (S154-4) : la liste de TOUTES les semaines, que le

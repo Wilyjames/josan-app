@@ -120,11 +120,13 @@ export function kraftstoffAusgabeRueckgabe(anfragen, { fahrzeuge = [] } = {}) {
     }
     if (belegZurueck) {
       rueckgabe.push({ ...g, id: `r:${a.id}`, datum: a.beleg.createdAt || g.datum,
-        meta: [euro(a.beleg.betrag != null ? a.beleg.betrag : betrag), z.tankstelle, "Tankbeleg"].filter(Boolean),
+        // Audit 10.11.2026 (tank-fuhrpark M2) : le montant du TICKET (`belegBetrag`, fixé par la Prüfung), comme « Belege & Konten ».
+        // `beleg.betrag` n'existe pas : la ligne montrait le montant libéré. Sans montant saisi, on le dit, on ne le remplace pas.
+        meta: [a.beleg.belegBetrag != null ? euro(a.beleg.belegBetrag) : "Betrag offen", z.tankstelle, "Tankbeleg"].filter(Boolean),
         marke: BELEG_MARKE[a.beleg.status] || { text: "Beleg zurück", ton: "green" },
         status: a.beleg.status === "eingereicht" ? "zurueck" : "erledigt", typ: "beleg" });
       if (a.beleg.status === "eingereicht") {
-        maAnfragen.push({ ...g, id: `mb:${a.id}`, datum: a.beleg.createdAt || g.datum, meta: [euro(a.beleg.betrag), "Tankbeleg eingereicht"].filter(Boolean), marke: BELEG_MARKE.eingereicht });
+        maAnfragen.push({ ...g, id: `mb:${a.id}`, datum: a.beleg.createdAt || g.datum, meta: [a.beleg.belegBetrag != null ? euro(a.beleg.belegBetrag) : "Betrag offen", "Tankbeleg eingereicht"].filter(Boolean), marke: BELEG_MARKE.eingereicht });
       }
     }
     if (geldZurueck) {

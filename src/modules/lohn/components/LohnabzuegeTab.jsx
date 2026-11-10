@@ -90,7 +90,7 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
     setBusy(true);
     try {
       const r = await bestaetigen({ id: l.id });
-      toast && toast(`✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}`);
+      toast && toast(`✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}` + (r.verschobenVon ? ` · ${tt("Lohn")} ${r.verschobenVon} ${tt("ist schon freigegeben — Abzug mit Lohn")} ${r.lohnabzug.monat}` : ""), r.verschobenVon ? "warn" : undefined);   // décision Wilfrid 10.11 (tank M4) : le report se dit
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };

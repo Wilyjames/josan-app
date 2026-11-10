@@ -13,9 +13,23 @@
 // ============================================================
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { nichtkonformitaetenRepository, NK_QK, nkQuellen } from "./nichtkonformitaeten.js";
+import { nichtkonformitaetenRepository, NK_QK, nkQuellen, nkSichtbarFuer } from "./nichtkonformitaeten.js";
+import { verlaufAkteur } from "../verlauf.js";
+import { schreibRechteAktuell } from "../roles.js";
+
+// Audit 10.11.2026 (écrans M5) : la pastille « Qualitätsmanagement » disait 2 quand le registre disait 0 — le compte
+// lisait le registre ENTIER, l'écran (NkRegister) ce que le profil voit (`nkSichtbarFuer`). Le compte passe désormais
+// par le MÊME filtre, avec le profil et la personne de la session (les mêmes que l'écran reçoit), et les droits réglés.
+// Liste pas encore lue : `undefined` reste `undefined` (« nicht gemessen »), jamais une liste vide.
+export function nkSichtbareQuellen(daten, { drole = "", person = null, schreibRechte = null, jetzt = null } = {}) {
+  if (!Array.isArray(daten)) return nkQuellen(daten, { jetzt });
+  return nkQuellen(nkSichtbarFuer(daten, { drole, person, schreibRechte }), { jetzt });
+}
 
 export function useNkQuellen() {
   const q = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
-  return useMemo(() => nkQuellen(q.data, { jetzt: new Date().toISOString() }), [q.data]);
+  const a = verlaufAkteur() || {};
+  const drole = a.drole || "", person = a.name || null, rechte = schreibRechteAktuell();
+  return useMemo(() => nkSichtbareQuellen(q.data, { drole, person, schreibRechte: rechte, jetzt: new Date().toISOString() }),
+    [q.data, drole, person, rechte]);
 }

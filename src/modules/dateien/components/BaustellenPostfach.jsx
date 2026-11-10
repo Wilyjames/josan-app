@@ -20,7 +20,7 @@ import { frage } from "../../../lib/frage.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
-import { clean, uid, euro } from "../../../lib/format.js";
+import { clean, uid, euro } from "../../../lib/format.js"; import { betragFormat } from "../postfachGeld.js";   // décision Wilfrid 10.11 (écrans M6) : les montants aux profils argent seulement
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { maByName } from "../../../lib/lohn.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
@@ -198,7 +198,7 @@ export function betragAus(roh) {
 }
 
 // eslint-disable-next-line react-refresh/only-export-components -- le banc doit pouvoir appeler cette liste sans rendre l'écran du dossier (react-query, sidecars, binaires) ; c'est la condition pour que la colonne Datum se prouve hors navigateur.
-export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = null, fotos = [] } = {}) {
+export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = null, fotos = [], betrag = eur } = {}) {   // écrans M6 : `betrag` = le formateur du profil
   const out = [];
   for (const t of ((ln && ln.tage) || [])) {
     if (!t || !t.lnDatei) continue;
@@ -214,7 +214,7 @@ export function postfachStueckeBauen({ ln = null, kraftstoff = null, fuelreq = n
     for (const [i, id] of ((b && b.dateien) || []).entries())
       out.push({ dateiId: id, datei: "", art: tt("Tankbeleg"),
         datum: datumVon(belegVon.get(b.belegId)) || null,
-        wer: b.maName || "", notiz: [eur(b.belegBetrag), b.note, (b.dateien || []).length > 1
+        wer: b.maName || "", notiz: [betrag(b.belegBetrag), b.note, (b.dateien || []).length > 1
           ? `${tt("Teil")} ${i + 1}/${b.dateien.length}` : ""].filter(Boolean).join(" · ") });
   for (const f of (fotos || []))
     if (f) out.push({ dateiId: f.fileId, datei: f.name || "Foto.jpg", art: tt("Baustellen-Foto"),
@@ -257,7 +257,7 @@ const EREIGNIS_C = { ok: C.green, warn: C.amber, info: C.slate };
 //  moteur de Zuordnung (LN-Management, Rechnung, Tankbeleg) — l'app reste la
 //  source unique (haken LN/RE posés, Beleg zugeordnet, tout compte).
 // ============================================================
-function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone }) {
+function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWeek, setLnState, toast, onDone }) { const eurG = betragFormat(drole, eur);   // écrans M6
   const qc = useQueryClient();
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — la clef du lot de dépôt, frappée
   // au premier clic et gardée tant que le dépôt n'a pas abouti (voir `addLn`).
@@ -590,7 +590,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
                 <option value="">{tt("Rechnungs-Nr. aus Ausgangstabelle wählen…")}</option>
                 {nummern.map((r) => (
                   <option key={r.nr} value={r.nr}>
-                    {`Nr. ${r.nr}`}{r.eingNetto != null ? ` · ${eur(r.eingNetto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
+                    {`Nr. ${r.nr}`}{r.eingNetto != null ? ` · ${eurG(r.eingNetto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
                   </option>
                 ))}
               </JosanWahl>
@@ -665,7 +665,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 }
 
 export default function BaustellenPostfach(props) {
-  const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props;
+  const { data, lnState = {}, toast, embedded = false, onClose, drole = "", updateWeek, setLnState } = props; const eurG = betragFormat(drole, eur), euroG = betragFormat(drole, euro);   // décision Wilfrid 10.11 (écrans M6) : « ••• » hors profils argent
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   const sd = (data && data.stammdaten) || null;
   const rechnreg = props.rechnreg || null;
@@ -781,8 +781,8 @@ export default function BaustellenPostfach(props) {
   // rendu et refaisait le calcul pour rien.
   const kFotos = useMemo(() => (kasten && (fotos || {})[kasten.key]) || [], [kasten, fotos]);
   const postfachStuecke = useMemo(
-    () => postfachStueckeBauen({ ln, kraftstoff, fuelreq, fotos: kFotos }),
-    [ln, kraftstoff, kFotos, fuelreq]);
+    () => postfachStueckeBauen({ ln, kraftstoff, fuelreq, fotos: kFotos, betrag: betragFormat(drole, eur) }),
+    [ln, kraftstoff, kFotos, fuelreq, drole]);
   const anschlaege = useMemo(() =>
     alleAnschlaege(anschlaegeQ.data).filter((a) => istGueltig(a)).slice(0, 5),
     [anschlaegeQ.data]);
@@ -863,7 +863,7 @@ export default function BaustellenPostfach(props) {
       `${tt("Rechnungs-Nr.")}: ${r.nr || "—"}`,
       `${tt("A-Nr.")}: ${r.anr || "—"}`,
       r.kunde ? `${tt("Kunde")}: ${r.kunde}` : null,
-      `${tt("Betrag")}: ${eur(r.brutto != null ? r.brutto : r.betrag)}`,
+      `${tt("Betrag")}: ${eurG(r.brutto != null ? r.brutto : r.betrag)}`,
       `${tt("Status")}: ${manuell ? (r.bezahlt ? tt("bezahlt") : tt("offen")) : (r.status || "—")}`,
       manuell ? tt("manuell erfasst") : null,
       hk && hk.text ? `${tt("Herkunft")}: ${hk.text}` : null,
@@ -895,7 +895,7 @@ export default function BaustellenPostfach(props) {
         `${tt("Haus")}: ${u.name || "—"}`,
         `${tt("Adresse")}: ${u.adresse || "—"}`,
         `${tt("Belegt")}: ${belegungAm(u, heuteIso()).length}/${u.plaetze || "?"}`,
-        u.kostenMonat ? `${tt("Kosten")}: ${euro(u.kostenMonat)}/${tt("Monat")}` : null,
+        u.kostenMonat ? `${tt("Kosten")}: ${euroG(u.kostenMonat)}/${tt("Monat")}` : null,
         u.baustelle ? `${tt("Baustelle")}: ${u.baustelle}` : null,
       ].filter(Boolean).join("\n"),
       details: tt("Mieter, Verlauf und Vertrag stehen im Bereich „Unterkunft“ — dort wird die Unterkunft auch geändert."),
@@ -1077,8 +1077,8 @@ export default function BaustellenPostfach(props) {
     // 17.09. Avec `eingabe`, la boîte répond `{ ok, text }`.
     const a = await frage({
       titel: tt("Rechnungs-Zuordnung dieser Baustelle wirklich entfernen?"),
-      text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eur(summe) : ""}`
-        + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eur(manuellSumme)} (${tt("unverändert")})` : ""),
+      text: `${kasten.title || "—"} · ${tt("Rechnung")} ${nrn}${summe > 0 ? " · " + eurG(summe) : ""}`
+        + (manuellSumme > 0 ? `\n${tt("manuell erfasst")}: ${eurG(manuellSumme)} (${tt("unverändert")})` : ""),
       gefahr: true,
       details: tt("Die Rechnung bleibt im Rechnungsausgang bestehen — nur ihre Zuordnung zu dieser Baustelle verschwindet, zusammen mit den RE-Haken aller Einsatztage. Dieser Schritt ist unwiderruflich: die Zuordnung muss von Hand neu gesetzt werden."),
       okLabel: tt("Ja, Zuordnung entfernen"),
@@ -1132,7 +1132,7 @@ export default function BaustellenPostfach(props) {
     const direkt = !!(belegVor && belegVor.direkt);
     const antwortBeleg = await frage({
       titel: tt("Diesen Tankbeleg wirklich entfernen?"),
-      text: `${b.maName || "—"} · ${eur(b.belegBetrag)}${kasten && kasten.title ? " · " + kasten.title : ""}`,
+      text: `${b.maName || "—"} · ${eurG(b.belegBetrag)}${kasten && kasten.title ? " · " + kasten.title : ""}`,
       gefahr: true,
       details: direkt
         ? tt("Dieser Beleg wurde hier erfasst: er wandert mit seiner Datei in den Papierkorb der Tankbelege und lässt sich dort mit Grund wiederherstellen. Der Betrag zählt ab sofort nicht mehr auf die Kraftstoffkosten dieser Baustelle.")
@@ -1364,7 +1364,7 @@ export default function BaustellenPostfach(props) {
                   <span className="b w150">🧾 {r.nr || "—"}</span>
                   <span className="fns">{r.anr || ""}{r.kunde ? ` · ${r.kunde}` : ""}</span>
                   <span className="grow" />
-                  <span className="mono">{eur(r.brutto != null ? r.brutto : r.betrag)}</span>
+                  <span className="mono">{eurG(r.brutto != null ? r.brutto : r.betrag)}</span>
                   {r.status && <span className="wchip blue">{r.status}</span>}
                   {hk.text && <span className="fns">· {hk.text}</span>}
                   {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
@@ -1383,7 +1383,7 @@ export default function BaustellenPostfach(props) {
               <span className="wchip amber">{tt("manuell erfasst")}</span>
               <span className="fns">{r.anr || ""}{r.von ? ` · ${r.von}${r.bis && r.bis !== r.von ? `–${r.bis}` : ""}` : ""}</span>
               <span className="grow" />
-              <span className="mono">{eur(r.betrag)}</span>
+              <span className="mono">{eurG(r.betrag)}</span>
               <span className="wchip blue">{r.bezahlt ? tt("bezahlt") : tt("offen")}</span>
               {hk.text && <span className="fns">· {hk.text}</span>}
               {hk.fremd && <span className="wchip amber">⚠ {tt("Protokoll nennt eine andere Rechnung")}: {hk.fremd}</span>}
@@ -1394,19 +1394,19 @@ export default function BaustellenPostfach(props) {
 
         {/* ---------- Kraftstoff & Tankbelege ---------- */}
         <Sec ic="⛽" t="KRAFTSTOFF & TANKBELEGE"
-          chip={<span className="wchip blue">{eur(kraftstoff.betrag)}</span>}
+          chip={<span className="wchip blue">{eurG(kraftstoff.betrag)}</span>}
           sub="Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.">
           <div className="kpis">
             <div className="kpi"><div className="ka" style={{ background: C.prim }} /><div className="kpi-row"><div className="kv">{Math.round(kraftstoff.km)} km</div></div><div className="kl">{tt("Strecke")}</div></div>
             {kraftstoff.hatLiter && <div className="kpi"><div className="ka" style={{ background: C.blue }} /><div className="kpi-row"><div className="kv">{(Math.round(kraftstoff.liter * 10) / 10)} L</div></div><div className="kl">{tt("Verbrauch")}</div></div>}
-            <div className="kpi"><div className="ka" style={{ background: C.amber }} /><div className="kpi-row"><div className="kv">{eur(kraftstoff.betrag)}</div></div><div className="kl">{tt("Kosten")}</div></div>
-            <div className="kpi"><div className="ka" style={{ background: C.slate }} /><div className="kpi-row"><div className="kv">{kraftstoff.belege.length}</div></div><div className="kl">{tt("Tankbelege")}</div></div> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-ausgabe" style={{ marginTop: "var(--sp-3)", justifyContent: "space-between" }}> <h5>{tt("Ausgabe")} ({kraftstoff.anfragenAnzahl || 0})</h5> <span className="lnp-zahl"><b>{eur(kraftstoff.betrag)}</b>{tt("genehmigte Kraftstoff-Anfragen dieser Baustelle")}</span> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-rueckgabe" style={{ margin: "var(--sp-3) 0 var(--sp-2)", justifyContent: "space-between" }}> <h5>{tt("Rückgabe")} ({kraftstoff.belege.length})</h5> <span className="lnp-zahl">{tt("zugeordnete Tankbelege")}</span>
+            <div className="kpi"><div className="ka" style={{ background: C.amber }} /><div className="kpi-row"><div className="kv">{eurG(kraftstoff.betrag)}</div></div><div className="kl">{tt("Kosten")}</div></div>
+            <div className="kpi"><div className="ka" style={{ background: C.slate }} /><div className="kpi-row"><div className="kv">{kraftstoff.belege.length}</div></div><div className="kl">{tt("Tankbelege")}</div></div> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-ausgabe" style={{ marginTop: "var(--sp-3)", justifyContent: "space-between" }}> <h5>{tt("Ausgabe")} ({kraftstoff.anfragenAnzahl || 0})</h5> <span className="lnp-zahl"><b>{eurG(kraftstoff.betrag)}</b>{tt("genehmigte Kraftstoff-Anfragen dieser Baustelle")}</span> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-rueckgabe" style={{ margin: "var(--sp-3) 0 var(--sp-2)", justifyContent: "space-between" }}> <h5>{tt("Rückgabe")} ({kraftstoff.belege.length})</h5> <span className="lnp-zahl">{tt("zugeordnete Tankbelege")}</span>
           </div>
           {kraftstoff.belege.length
             ? kraftstoff.belege.map((b) => (
                 <div key={b.belegId} className="drow">
                   <span className="b w150">⛽ {b.maName || "—"}</span>
-                  <span className="mono">{eur(b.belegBetrag)}</span>
+                  <span className="mono">{eurG(b.belegBetrag)}</span>
                   <span className="grow fns">{b.note ? "📝 „" + b.note + "“" : (b.fahrt || "")}
                     {b.herkunft ? " · " + b.herkunft : ""}</span>
                   {/* 05.09.2026 — S51 : TOUTES les pièces du Beleg, pas
@@ -1597,7 +1597,7 @@ export default function BaustellenPostfach(props) {
                 {...klickbar(() => ukOeffnen(u))}>
                 <span className="b w150">🏠 {u.name}</span>
                 <span className="grow fns">{u.adresse || "—"} · {belegungAm(u, heuteIso()).length}/{u.plaetze || "?"} {tt("belegt")}</span>
-                <span className="fns">{u.kostenMonat ? euro(u.kostenMonat) + "/" + tt("Monat") : ""}</span>
+                <span className="fns">{u.kostenMonat ? euroG(u.kostenMonat) + "/" + tt("Monat") : ""}</span>
               </div>))}
           </Sec>}
         {kFahrten.length > 0 &&

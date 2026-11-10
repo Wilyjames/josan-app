@@ -83,8 +83,13 @@ export default function JosanWahl({
   // bloc, ce qui ferme la famille entiere. Et `style` reste sur l ENVELOPPE,
   // comme elle l avait vu : un `style` pose sur un select visait sa boite,
   // pas son bouton interieur.
-  value, onChange, children, disabled = false, className = "", platzhalter, style, ...reste
+  value, onChange, children, disabled = false, className = "", platzhalter, style, lesen = false, ...reste
 }) {
+  // Audit 10.11.2026 (écrans M3) — `lesen` : un choix qui n'ÉCRIT rien (un filtre). Sous le garde de lecture seule
+  // d'un écran (`<fieldset disabled>`, Fuhrpark), un <button> est gris quoi qu'on fasse ; le déclencheur devient alors
+  // un `role="button"` qui n'est pas un contrôle de formulaire (même échappement que LeseKnopf / LeseFeld). La
+  // feuille part déjà dans le corps du document, hors du garde.
+  const Ausloeser = lesen ? "span" : "button";
   const anker = reste["data-anker"];
   const [offen, setOffen] = useState(false);
   const [zeiger, setZeiger] = useState(-1);
@@ -229,16 +234,16 @@ export default function JosanWahl({
 
   return (
     <div className={"jw" + (className ? " " + className : "")} style={style}>
-      <button type="button" ref={knopf} className="jw-knopf"
-        disabled={disabled} title={disabled ? tt("Gesperrt") : undefined} {...reste}
+      <Ausloeser {...(lesen ? { role: "button", tabIndex: disabled ? -1 : 0, "aria-disabled": disabled || undefined } : { type: "button", disabled })} ref={knopf} className="jw-knopf"
+        title={disabled ? tt("Gesperrt") : undefined} {...reste}
         aria-haspopup="listbox" aria-expanded={offen} aria-controls={offen ? blattId : undefined}
-        onClick={basculer} onKeyDown={taste}>
+        onClick={lesen && disabled ? undefined : basculer} onKeyDown={taste}>
         {/* Wortlaut 474 : au téléphone, un libellé long s'ellipse ; le title le
             dit en entier (une liste ne coupe jamais sans le dire). */}
         <span className={"jw-wert" + (gewaehlt ? "" : " jw-leer")}
           title={typeof text === "string" && text ? text : undefined}>{text}</span>
         <span className="jw-pfeil" aria-hidden="true">▾</span>
-      </button>
+      </Ausloeser>
       {feuilleGesetzt}
     </div>
   );

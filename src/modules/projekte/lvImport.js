@@ -105,7 +105,16 @@ export function loseZusammenfuehren(alt = [], neu = []) {
     const a = parNr.get(l.projektNr);
     if (!a) return l;
     const eigene = (a.abrufe || []).filter((x) => !x.ausImport);
-    return { ...a, ...l, abrufe: [...eigene, ...l.abrufe], rechnungsSchluessel: a.rechnungsSchluessel || [] };
+    // Audit 10.11.2026 (baustelle-ln M3) : un Abruf importé COMPLÉTÉ à la main (Rechnungs-Nr., Datum) le reste. On
+    // fusionne par le libellé (« LN 1 ») : les Mengen viennent du nouveau fichier, la Rechnungs-Nr. et la date posées
+    // dans l'app sont gardées tant que le fichier n'en apporte pas. Avant : tout Abruf importé était jeté et remplacé.
+    const altImport = new Map((a.abrufe || []).filter((x) => x && x.ausImport && clean(x.ln)).map((x) => [clean(x.ln), x]));
+    const importiert = (l.abrufe || []).map((x) => {
+      const vorher = altImport.get(clean(x.ln));
+      if (!vorher) return x;
+      return { ...x, rechnungNr: clean(x.rechnungNr) || clean(vorher.rechnungNr) || "", datum: x.datum || vorher.datum || null };
+    });
+    return { ...a, ...l, abrufe: [...eigene, ...importiert], rechnungsSchluessel: a.rechnungsSchluessel || [] };
   });
   const neuNr = new Set(neu.map((l) => l.projektNr));
   return [...fusion, ...(alt || []).filter((l) => !neuNr.has(l.projektNr))];

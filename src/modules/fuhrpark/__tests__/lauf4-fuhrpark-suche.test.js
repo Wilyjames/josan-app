@@ -157,8 +157,9 @@ describe("⑤ le câblage dans FuhrparkBereich", () => {
     expect(src.split("\n").length - 1).toBe(2377);
   });
   it("la recherche est au-dessus des onze écrans, hors du fieldset de la lecture seule", () => {
-    expect(src).toMatch(/const kopf = <FuhrparkSuche fp=\{fp\} mitarbeiter=\{ma\} view=\{view\} dokArtLabel=\{dokArtLabel\} \/>; if \(!nurLesen\) return <>\{kopf\}\{inhalt\}<\/>;/);
-    const nurLesen = src.slice(src.indexOf("if (!nurLesen) return"));
+    // audit 10.11 (écrans M3) : « Fahrten je Fahrzeug » (aucune écriture) sort aussi du garde — la ligne reste la même ligne
+    expect(src).toMatch(/const kopf = <FuhrparkSuche fp=\{fp\} mitarbeiter=\{ma\} view=\{view\} dokArtLabel=\{dokArtLabel\} \/>; if \(!nurLesen \|\| view === "fzfahrten"\) return <>\{kopf\}\{inhalt\}<\/>;/);
+    const nurLesen = src.slice(src.indexOf("if (!nurLesen || view"));
     expect(nurLesen.indexOf("{kopf}", 40)).toBeLessThan(nurLesen.indexOf("<fieldset disabled"));
   });
   it("chaque écran visé se pose par data-fuhrpark-key", () => {

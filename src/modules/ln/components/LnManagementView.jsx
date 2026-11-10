@@ -48,7 +48,7 @@ import { klaerungRepository, klaerungenFuer, offeneKlaerungen, KLAERUNG_QK, anha
 // 04.09.2026 — qui reprend une décision LN : la MÊME liste que la porte.
 import { lnEntscheider } from "../managementRepository.js";
 import { useLnManagement } from "../hooks.js";
-import RechnungAbgleich from "./RechnungAbgleich.jsx"; import ErloesSchirm from "./ErloesSchirm.jsx";   // G1 · QCM A1 (K1-ERLOES) : Rechnungsausgang-Nr. → Schicht, Geldeingang → Baustelle
+import RechnungAbgleich from "./RechnungAbgleich.jsx"; import ErloesSchirm from "./ErloesSchirm.jsx"; import NachtraegeAbrechenbar from "./NachtraegeAbrechenbar.jsx";   // audit 10.11 (ln M4)   // G1 · QCM A1 (K1-ERLOES) : Rechnungsausgang-Nr. → Schicht, Geldeingang → Baustelle
 import { verlaufVermerk } from "../rechnung.js";
 import SakraKanal from "./SakraKanal.jsx";
 import PraesenzKontrolle from "../../durchfuehrung/components/PraesenzKontrolle.jsx";
@@ -1156,7 +1156,7 @@ export default function LnManagementView(props) {
       {!mgmt.zaehlerLaedt && bilanz.ohneLn > 0 &&
         <div className="warn-gross" role="alert">
           <LinienIcon name="alert" size={16} className="warn-ic" /> {bilanz.ohneLn} {tt("Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).")}
-          <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("zeitraum")}>→ {tt("Ohne LN (Zeitraum)")}</button>
+          {seg !== "zeitraum" && <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("zeitraum")}>→ {tt("Ohne LN (Zeitraum)")}</button>}
         </div>}
 
       {/* n°110(b) — TOUTES les semaines, pas seulement celle qu'on regarde. */}
@@ -1378,6 +1378,7 @@ export default function LnManagementView(props) {
         </Sec>}
 
       {/* ---------- Rapprochement Rechnung (Vorschlag 1:1 + file manuelle) ---------- */}
+      {seg === "rechnung" && <NachtraegeAbrechenbar drole={drole} toast={toast} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />}
       {seg === "rechnung" &&
         <RechnungAbgleich mgmt={mgmt} rechnreg={rechnreg} week={week} toast={toast}
           onWoche={props.setWi ? (zielWi) => props.setWi(zielWi) : null} />}{seg === "rechnung" && <ErloesSchirm data={data} week={week} rechnreg={rechnreg} drole={drole} toast={toast} schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null} />}

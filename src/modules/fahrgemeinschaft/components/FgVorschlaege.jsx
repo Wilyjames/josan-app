@@ -13,7 +13,7 @@ import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../
 import { euro, gleicherName } from "../../../lib/format.js";
 import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
-import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
+import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js";
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
@@ -335,9 +335,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                 <span className="w150 dchip">
                   <span className={"wchip " + (v.kmErsparnis != null ? "green" : "amber")}>{tt("Ersparnis geschätzt")}</span></span>
                 <span className="grow">{v.kmErsparnis != null
-                  ? `${v.kmErsparnis > 0 ? "−" : ""}${zahl(v.kmErsparnis)} km · ${zahl(v.liter)} L`
+                  ? `${v.kmErsparnis > 0 ? "−" : ""}${zahl(v.kmErsparnis)} km · ${zahl(ersparnisAnzeige(v, regeln).liter)} L`
                   : tt("Ersparnis unbekannt — Adressen prüfen")}</span>
-                {v.kmErsparnis != null && <span className="mono dwert">{euro(v.betrag)}</span>}
+                {v.kmErsparnis != null && <span className="mono dwert">{euro(ersparnisAnzeige(v, regeln).betrag)}</span>}
               </div>
               {/* règle 24 : les motifs du score, lisibles. */}
               {v.score && v.score.punkte && v.score.punkte.length > 0 &&
@@ -463,8 +463,8 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <span className="w150 dchip">
                       <span className={"wchip " + (f.durchgefuehrt ? "green" : "slate")}>
                         {f.durchgefuehrt ? tt("Ersparnis real") : tt("Ersparnis geschätzt")}</span></span>
-                    <span className="grow">{f.kmErsparnis > 0 ? "−" : ""}{zahl(f.kmErsparnis)} km{f.liter != null ? ` · ${zahl(f.liter)} L` : ""}</span>
-                    {f.betrag != null && <span className="mono dwert">{euro(f.betrag)}</span>}
+                    <span className="grow">{f.kmErsparnis > 0 ? "−" : ""}{zahl(f.kmErsparnis)} km{` · ${zahl(ersparnisAnzeige(f, regeln).liter)} L`}</span>
+                    <span className="mono dwert">{euro(ersparnisAnzeige(f, regeln).betrag)}</span>
                   </div>}
                 <div className="uk-akt kf-lt-akt no-print">
                   {/* ---- R6 · les quatre retours ----

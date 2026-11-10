@@ -41,7 +41,7 @@ const eur = euroOderStrich;
 // semaines, il n'y mène simplement pas.
 export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche = null }) {
   const { rechnung, rechnungFremdeWochen, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben,
-    rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen, rechnungSchonAuf } = mgmt;
+    rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen, rechnungSchonAuf, rechnungReNachsetzen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
   const [pickFor, setPickFor] = useState(null); // key ciblée pour la sélection manuelle
   const [pickNr, setPickNr] = useState("");
@@ -464,7 +464,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {/* n°279 : l'euro s'affiche AUSSI quand la recette a été saisie à la
                 main — et l'écart reste nommé. Deux écrans montraient 250,00 €,
                 celui-ci montrait un numéro et rien d'autre. */}
-            <span className="grow fns">{e.betrag != null ? `${eur(e.betrag)} · ` : ""}
+            <span className="grow fns">{e.betrag != null ? `${eur(e.betrag)}${e.reg ? " " + tt("eingegangen") : ""}${e.reg && +e.reg.offen > 0 ? ` · ${tt("offen")} ${eur(e.reg.offen)}` : ""} · ` : ""}{/* audit 10.11 (ln m6) : l'encaissé se nomme, et le reste dû se dit */}
               {e.imRegister ? tt("im Register")
                 : e.manuellErfasst ? `${tt("manuell erfasst")} · ${tt("nicht im Register")}`
                   : tt("nicht im Register")}
@@ -481,6 +481,9 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {erloesZeile(e.erloes, e.rechnr) && <span className="fns">{erloesZeile(e.erloes, e.rechnr)}</span>}
             {e.reGesetzt ? <span className="wchip green">{tt("RE ✓")}</span>
               : <span className="wchip amber">{tt("RE fehlt")}</span>}
+            {/* Audit 10.11.2026 (baustelle-ln M5) : le geste que le sous-titre promet (« Hier nachsetzen »). */}
+            {!e.reGesetzt && rechnungReNachsetzen &&
+              <button className="btn-mini green no-print" data-a="reNachsetzen" onClick={() => rechnungReNachsetzen(e)}>✓ {tt("RE setzen")}</button>}
             <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>
           </div>
         )) : <div className="empty">{tt("Noch keine bestätigten Rechnungen.")}</div>}

@@ -5,7 +5,7 @@ import { maVorrat } from './scripts/lib/ma-vorrat.mjs'   // FAUL-HORS-LIGNE 06.1
 import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import { chunkPlan, assetGrenze, maxAssetsAus } from './scripts/lib/chunk-plan.mjs'   // K4-GPT-PERF-BUNDLE 30.10.2026 : le découpage depuis le graphe
-import { faulKarte } from './scripts/lib/faul-karte.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
+import { ocrDevPlugin } from './scripts/lib/ocr-dev.mjs'; import { faulKarte } from './scripts/lib/faul-karte.mjs'   // LENTEUR 06.11 · B-1bis : les URL des écrans faul, écrites dans lib/faulVorladen.js (préchargement par fetch)
 
 // La racine que CE serveur sert, en barres obliques (les motifs de chokidar les veulent).
 const RACINE = fileURLToPath(new URL('.', import.meta.url)).split('\\').join('/').replace(/\/$/, '')
@@ -30,7 +30,7 @@ const AUSSCHLUSS = [
 
 // 30.10.2026 (K4-GPT-PERF-BUNDLE, #43 6517876057 P7) : un seul plan, partagé par le plugin et les groupes.
 const PLAN = chunkPlan()
-PLAN.plugin = [].concat(PLAN.plugin, maVorrat())   // FAUL-HORS-LIGNE 06.11 : scripts/lib/ma-vorrat.mjs écrit la liste dans dist/sw.js
+PLAN.plugin = [].concat(PLAN.plugin, maVorrat(), ocrDevPlugin())   // audit 10.11 tank m11 : /ocr/ servi en dev (apply serve) · FAUL-HORS-LIGNE 06.11 : scripts/lib/ma-vorrat.mjs écrit la liste dans dist/sw.js
 const MAX_ASSETS = maxAssetsAus(fs.readFileSync(new URL('./public/sw.js', import.meta.url), 'utf8'))
 
 // https://vite.dev/config/

@@ -137,8 +137,9 @@ describe("C6 · le circuit complet d'un Nachtrag, du PM à la GF", () => {
     expect(nachtragErloesCt(genehmigt)).toBe(200000); // 2.000,00 € en centimes.
 
     const abgerechnet = await alsAkteur(CHEFIN, () => projekteRepository.nachtragStatus(
-      n.id, "abgerechnet", CHEFIN.name, "", { istGf: true }));
+      n.id, "abgerechnet", CHEFIN.name, "", { istGf: true, rechnungNr: "RE-C6" }));   // audit 10.11 (ln M4) : la facture est nommée
     expect(abgerechnet.status).toBe("abgerechnet");
+    expect(abgerechnet.rechnungNr).toBe("RE-C6");
     expect(nachtragErloesCt(abgerechnet), "abgerechnet reste compté — la créance ne redevient pas un espoir")
       .toBe(200000);
   });

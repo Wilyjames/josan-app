@@ -16,7 +16,7 @@ import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZ
   treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung, zielBehaltenVorschlag } from "../treffpunkt.js";
 import { treffpunktRoute } from "../../../lib/treffpunkt.js";
 import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
-import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig, fahrtenBis, tageDerSchicht, wegeSumme, betragFuerFahrten } from "../logic.js";
+import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig, fahrtenBis, tageDerSchicht, wegeSumme, betragFuerFahrten, anfrageFuerSchicht } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
 import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } from "../../../lib/geo.js";
 // ORDRE DE WILFRID (23.10, §0 bis) : « le systeme doit etre capable de tirer
@@ -296,7 +296,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // chaque rendu. Rien a memoriser, donc rien a perimer.
   const heuteSchicht = schichtDesTages(schichten, heuteIso());
   const { fahrzeuge } = useFahrzeuge();
-  const kraftstoff = useKraftstoff(me);
+  const kraftstoff = useKraftstoff(me); const schonAngefragt = (schichtId) => anfrageFuerSchicht(kraftstoff.anfragen, schichtId); // audit 10.11 tank m1
 
   // Brouillon persistant : chaque changement est sauvegardé.
   useEffect(() => {
@@ -728,7 +728,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 <span className="kfs-heute-t">{tt("Heute geplant")}</span>
                 <span className="kfs-heute-s"><b>{heuteSchicht.baustelle}</b> · {heuteSchicht.uhrzeit}</span>
                 <button type="button" className="btn-ghost sm" data-anker="kraftstoff.schicht-heute-uebernehmen"
-                  onClick={() => waehleSchicht(heuteSchicht)}>{tt("Diese Schicht bestätigen")}</button>
+                  onClick={() => waehleSchicht(heuteSchicht)}>{tt("Diese Schicht wählen")}</button>
               </div>
             )}
             <div className="kfs-list">
@@ -751,7 +751,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   <span className="kfs-sd"><b>{dateLabel(s.datum)}</b><em>{tt(DAYS[s.tag])}</em></span>
                   <span className="kfs-sm"><b>{s.baustelle}</b><span>{s.uhrzeit} · {s.funktion}</span></span>
                   {/* Bloc 17 : l'état de la porte se VOIT sur la carte. */}
-                  {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}
+                  {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}{schonAngefragt(s.schichtId) && <span className="kf-chip orange" data-anker="kraftstoff.schicht-schon-angefragt" title={tt("Für diese Schicht läuft schon eine Kraftstoff-Anfrage — eine zweite wird vom Manager als « Schicht schon bezahlt » geprüft")}><KfIc n="warn" />{tt("schon angefragt")}</span>}
                   {entwurf.schichtId === s.schichtId && <span className="kfs-check">✓</span>}
                 </button>
               ))}
@@ -1050,7 +1050,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kf-vorschlag">
             <div className="kf-vt">{tt("Geschätzter Betrag")}</div>
             <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
-            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>{mehrfach && betragJeFahrt != null && <div className="kf-vh" data-testid="kf-vorschlag-fahrten">{wegeSumme(fahrten)} {tt("Fahrten")} × {euro(betragJeFahrt)} · {fahrten.map((f) => f.datumIso ? dateLabel(new Date(f.datumIso + "T12:00:00")) : "").join(", ")}</div>}
+            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>{mehrfach && <div className="kf-vh" data-testid="kf-vorschlag-fahrten">{wegeSumme(fahrten)} {tt("Fahrten")}{betragJeFahrt != null ? ` × ${euro(betragJeFahrt)}` : ""} · {fahrten.map((f) => f.datumIso ? dateLabel(new Date(f.datumIso + "T12:00:00")) : "").join(", ")}</div>}
             {/* L'écran DIT la tolérance que son chiffre contient (ordre du 24.10). */}
             {vorschlag != null && wegToleranz > 0 &&
               <div className="kf-vh">{wegToleranzHinweis(wegToleranz, tt)}</div>}

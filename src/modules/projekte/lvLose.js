@@ -101,7 +101,21 @@ export function rechnungenDesLos(los, reg, alleLose = []) {
   });
 }
 
-/** Le calcul d'UN Los. ctx = { reg, zuordnung, schwelle, alleLose } */
+/** Audit 10.11.2026 (baustelle-ln M2) — la Menge-NT ACCORDÉE par l'app : les Nachträge `genehmigt` ou
+ *  `abgerechnet` d'un Los (ref `lv:<losId>`), position par position. { [nr]: menge } */
+export function nachtragMengenDesLos(losId, nachtraege = []) {
+  const aus = {};
+  (Array.isArray(nachtraege) ? nachtraege : []).forEach((n) => {
+    if (!n || n.ref !== `lv:${losId}` || !["genehmigt", "abgerechnet"].includes(n.status)) return;
+    (Array.isArray(n.positionen) ? n.positionen : []).forEach((p) => {
+      const k = nrKey(p && p.nr), m = num(p && p.menge);
+      if (k && m > 0) aus[k] = R3((aus[k] || 0) + m);
+    });
+  });
+  return aus;
+}
+
+/** Le calcul d'UN Los. ctx = { reg, zuordnung, schwelle, alleLose, nachtraege } */
 export function losStand(los, ctx = {}) {
   const schwelle = ctx.schwelle != null ? +ctx.schwelle : LV_REST_SCHWELLE;
   const geschrieben = geschriebeneNr(ctx.reg);
@@ -112,13 +126,18 @@ export function losStand(los, ctx = {}) {
     const k = nrKey(nr), ziel = a.gezaehlt ? ist : offen;
     ziel[k] = R3((ziel[k] || 0) + num(m));
   }));
+  // Audit 10.11.2026 (baustelle-ln M2) : la Menge-NT accordée dans l'app (Nachtrag genehmigt, ref lv:<losId>) compte.
+  // Contre la Menge-NT de l'import (colonne « Menge - NT »), on garde la PLUS GRANDE des deux : le même Nachtrag,
+  // repris plus tard dans le fichier du client, n'est pas compté deux fois.
+  const ntApp = nachtragMengenDesLos(los.id, ctx.nachtraege);
   const positionen = (los.positionen || []).map((p) => {
     const k = nrKey(p.nr), preis = num(p.preis);
-    const soll = R3(num(p.mengeLV) + num(p.mengeNT));
+    const mengeNT = Math.max(num(p.mengeNT), ntApp[k] || 0);
+    const soll = R3(num(p.mengeLV) + mengeNT);
     const i = ist[k] || 0, rest = R3(soll - i);
     return {
       nr: k, kurztext: p.kurztext, einheit: p.einheit || einheitAusKurztext(p.kurztext).einheit, preis,
-      mengeLV: num(p.mengeLV), mengeNT: num(p.mengeNT), soll, ist: i, offen: offen[k] || 0, rest,
+      mengeLV: num(p.mengeLV), mengeNT, soll, ist: i, offen: offen[k] || 0, rest,
       quote: soll > 0 ? i / soll : null,
       betragSoll: R2(preis * soll), betragIst: R2(preis * i),
       stufe: stufeAus(soll, rest, schwelle),
@@ -180,13 +199,33 @@ export function projektLvStand(projekt, ctx = {}) {
   };
 }
 
-/** Préremplissage d'un Nachtrag : les positions en alarme d'un Los. */
+/** Audit 10.11.2026 (baustelle-ln M1) — la Menge-NT MINIMALE qui sort une position de l'alarme :
+ *  le plus petit entier m > 0 tel que (rest + m) / (soll + m) > schwelle. C'est une PROPOSITION chiffrée
+ *  (le Projektmanager la corrige par « Bearbeiten » tant que le Nachtrag n'est pas eingereicht). */
+export function nachtragMindestMenge(p, schwelle = LV_REST_SCHWELLE) {
+  const soll = num(p && p.soll), rest = num(p && p.rest), s = Number.isFinite(+schwelle) ? +schwelle : LV_REST_SCHWELLE;
+  if (!(s < 1)) return 0;
+  let m = Math.max(1, Math.ceil((s * soll - rest) / (1 - s) - 1e-9));
+  while ((rest + m) / (soll + m) <= s) m += 1;
+  return m;
+}
+
+/** Préremplissage d'un Nachtrag : les positions en alarme d'un Los.
+ *  Audit 10.11.2026 (baustelle-ln M1) : le Nachtrag n'est plus à 0,00 € — chaque position porte sa Menge-NT
+ *  proposée (`nachtragMindestMenge`) et son montant (Menge × Preis du LV) ; `betrag` est leur somme. */
 export function nachtragVorschlagAusLos(stand) {
   const pos = (stand && stand.alarmPositionen) || [];
+  const schwelle = stand && stand.schwelle != null ? stand.schwelle : LV_REST_SCHWELLE;
+  const positionen = pos.map((p) => {
+    const menge = nachtragMindestMenge(p, schwelle);
+    return { nr: p.nr, kurztext: p.kurztext, einheit: p.einheit, preis: p.preis, rest: p.rest, soll: p.soll,
+      menge, betrag: R2(menge * num(p.preis)) };
+  });
   return {
     art: "nicht_geplante_leistung",
     titel: `Nachtrag LV ${clean(stand && stand.projektNr)}`.trim(),
-    positionen: pos.map((p) => ({ nr: p.nr, kurztext: p.kurztext, einheit: p.einheit, preis: p.preis, rest: p.rest, soll: p.soll })),
+    positionen,
+    betrag: R2(positionen.reduce((s, p) => s + p.betrag, 0)),
   };
 }
 
@@ -213,7 +252,7 @@ export function lvAlarme(projekte = [], ctx = {}) {
     meldungen.push({ id: mid, an, typ: LV_ALARM_TYP, prioritaet: stufe === "nachtrag" ? "wichtig" : "kritisch",
       titel, text, ziel: { view: "projekte" } });
   });
-  (projekte || []).filter((p) => p && !p.geloescht && Array.isArray(p.lose) && p.lose.length).forEach((p) => {
+  (projekte || []).filter((p) => p && !p.geloescht && !p.archiviert && Array.isArray(p.lose) && p.lose.length).forEach((p) => {
     const s = projektLvStand(p, ctx);
     s.lose.forEach((l) => {
       if (!l.alarm) return;

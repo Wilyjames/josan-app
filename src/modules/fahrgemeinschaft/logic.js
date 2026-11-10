@@ -1659,3 +1659,35 @@ export function fgDurchfuehrungFehler(fg, heute) {
     return "Eine Fahrt in der Zukunft kann nicht als durchgeführt markiert werden.";
   return null;
 }
+
+// ============================================================
+//  Audit métier 10.11.2026 · tank-fuhrpark M3 — UNE FAHRGEMEINSCHAFT CONFIRMÉE EST UNE FAHRT DU JOUR.
+//  « Bestätigt » écrivait la FG dans son magasin (state des Fahrgemeinschaften), jamais dans celui des Fahrten :
+//  l'onglet « Fahrten » ne la montrait pas et « Nicht optimiert » (planVorschlaege, qui n'écarte que les Fahrten
+//  existantes) invitait à « ➕ Fahrt anlegen » une seconde fois. Ici la FG confirmée (ou beendet) du jour est lue
+//  COMME une Fahrt — lecture seule, aucune écriture, id préfixé « fg: » — pour les deux écrans.
+// ============================================================
+export const FG_ALS_FAHRT_STATUS = ["Bestätigt", "Beendet"];
+export function fgAlsFahrten(fahrgemeinschaften = [], datumIso = null) {
+  return (Array.isArray(fahrgemeinschaften) ? fahrgemeinschaften : [])
+    .filter((fg) => fg && FG_ALS_FAHRT_STATUS.includes(fg.status) && clean(fg.baustelle) && (!datumIso || fg.datum === datumIso))
+    .map((fg) => ({
+      id: "fg:" + fg.id, ausFahrgemeinschaft: true, fgId: fg.id, fgStatus: fg.status,
+      datum: fg.datum, baustelle: clean(fg.baustelle), zielOrt: clean(fg.baustelle),
+      abfahrtZeit: clean(fg.abfahrtEmpfohlen || fg.uhrzeit || ""), abfahrtOrt: clean(fg.treffpunkt || ""),
+      fahrerId: (fg.fahrer && fg.fahrer.maId) || "", fahrerName: (fg.fahrer && clean(fg.fahrer.name)) || "",
+      fahrzeugId: fg.fahrzeugId || "", privatAuto: fg.fahrzeugArt === "privat" || fg.fahrzeugId === "privat",
+      plaetze: fg.plaetze != null ? +fg.plaetze || 0 : null,
+      mitfahrer: (fg.mitfahrer || []).filter(Boolean).map((m) => ({ maId: m.maId || null, name: clean(m.name) })),
+    }));
+}
+
+// Audit métier 10.11.2026 (tank-fuhrpark m6) — la carte d'une proposition / d'une FG montrait les litres et euros
+// FIGÉS à sa création (« −38 km · 3 L · 6,00 € ») pendant que la Statistik les recompose depuis les km et la règle
+// AFFICHÉE (AUD-D13-003 : « 5,76 € · 38 km · 3,2 L »). Même formule ici : un seul chiffre partout. Rien n'est réécrit.
+export function ersparnisAnzeige(x, regeln) {
+  if (!x || x.kmErsparnis == null || isNaN(+x.kmErsparnis)) return { km: null, liter: null, betrag: null };
+  const R = fgRegelnMitStandard(regeln);
+  const liter = R1(+x.kmErsparnis * (+R.verbrauchL100 || 0) / 100);
+  return { km: +x.kmErsparnis, liter, betrag: R2(liter * (+R.kraftstoffPreis || 0)) };
+}

@@ -221,7 +221,7 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
       return rechte.fehler("nachtrag_entscheiden", drole);
     return rechte.fehler("nachtrag", drole);
   },
-  pruefen: ({ nachtrag, status, drole, notiz }, ) => {
+  pruefen: ({ nachtrag, status, drole, notiz, rechnungNr }, ) => {
     if (!nachtrag || !nachtrag.id) return "Nachtrag fehlt";
     // ============================================================
     //  13.08 · DÉFAUT n°115 — UN REFUS SANS MOTIF.
@@ -243,12 +243,17 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     // ============================================================
     if ((status === "abgelehnt" || status === "storniert") && !String(notiz || "").trim())   // AUD-D14-005 (04.11.2026) : un storno porte son motif, comme un refus
       return status === "storniert" ? "Eine Stornierung braucht ihren Grund — er steht im Verlauf des Nachtrags" : "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
-    return nachtragUebergangFehler(nachtrag.status, status,
-      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]) });
+    const weg = nachtragUebergangFehler(nachtrag.status, status,
+      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]),
+        betrag: nachtrag.betrag != null ? nachtrag.betrag : 0, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
+    if (weg) return weg;
+    if (status === "abgerechnet" && nachtrag.status !== "abgerechnet" && !String(rechnungNr || "").trim())   // audit 10.11 (ln M4) : « abgerechnet » nomme sa facture
+      return "Rechnungs-Nr. angeben — ein abgerechneter Nachtrag nennt seine Rechnung";
+    return null;
   },
-  schreiben: ({ nachtrag, status, akteur, notiz, drole }) =>
+  schreiben: ({ nachtrag, status, akteur, notiz, drole, rechnungNr }) =>
     projekteRepository.nachtragStatus(nachtrag.id, status, akteur, notiz || "",
-      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]) }),
+      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]), rechnungNr: rechnungNr || "" }),
   // §9.3 : « Erlös seulement si genehmigt » — l'impact le dit à voix haute.
   auswirkungen: ({ status, nachtrag }) => [
     { was: "erloes",

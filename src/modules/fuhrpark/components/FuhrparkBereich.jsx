@@ -38,7 +38,7 @@ import { clean, euro } from "../../../lib/format.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import {
-  verbrauchPlausibelFrage, kostenPlausibelFrage, /* AUD-D10-302 (04.11.2026) */ FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
+  verbrauchPlausibelFrage, kostenPlausibelFrage, /* AUD-D10-302 (04.11.2026) */ FAHRZEUG_STATUS, statusInfo, tuevInfo, tuevAmpelFarbe, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   // Inventaire 08.08 : existait, testée, jamais appelée.
   // n°330 : la carte lit désormais la période DU CONDUCTEUR COURANT, pas
   // n'importe laquelle couvrant le jour.
@@ -778,8 +778,8 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
 
   const tuZuordnen = async (mitarbeiterId) => {
     if (mitarbeiterId && sperre) return toast && toast(tt(sperre), "err");
-    if (fsRefus(mitarbeiterId)) return;
-    setBusy(true);
+    if (fsRefus(mitarbeiterId)) return; const neuName = ((mitarbeiter || []).find((x) => x.id === mitarbeiterId) || {}).name || tt("niemand"); // audit 10.11 tank m8 : le changement immédiat se CONFIRME
+    if (!await frage({ titel: tt("Fahrer sofort wechseln?"), text: `${f.kennzeichen}: ${f.mitarbeiterId ? maName : tt("niemand")} → ${neuName}`, details: tt("Die Änderung gilt sofort (Kraftstoff, Fahrtenbuch)."), okLabel: tt("Wechseln") })) return; setBusy(true);
     try {
       const m = (mitarbeiter || []).find((x) => x.id === mitarbeiterId) || null;
       // n°405 : l'écran dit ce qu'il a vu — le conducteur au moment du geste.
@@ -792,7 +792,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
         if (k.ok) await ruf(k.grund);
         if (!k.ok) { setBusy(false); return; }
       }
-      toast && toast("✓ " + tt("Zuordnung gespeichert"));
+      toast && toast("✓ " + tt("Zuordnung gespeichert") + ` · ${f.kennzeichen} → ${neuName}`);
     } catch (e) { toast && toast(tt(e.message), "err"); }
     setBusy(false);
   };
@@ -1001,7 +1001,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
             cellule dit son en-tete par `data-l`, le tableau du bureau ne
             bouge pas d un pixel. */}
         <div className="table-scroll tbl-karten"><table className="tbl">
-          <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Nr.")}</th><th>{tt("Klasse")}</th><th>{tt("Gültig bis")}</th><th>{tt("Status")}</th><th>{tt("Auto")}</th><th className="no-print" /></tr></thead>
+          <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Nr.")}</th><th>{tt("Klasse")}</th><th>{tt("Gültig bis")}</th><th>{tt("Status")}</th><th>{tt("Privatauto")}</th><th className="no-print" /></tr></thead>
           <tbody>{liste.map((m) => {
             const f = (fp.fuehrerscheine || {})[m.id];
             const st = fuehrerscheinStatus(f);
@@ -1015,7 +1015,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
                   c'était l'écran. Même formateur pur que le TÜV (S44). */}
               <td className="fns" data-l={tt("Gültig bis")}>{f?.gueltigBis ? fuehrerscheinDatumLabel(f.gueltigBis) : "—"}</td>
               <td data-l={tt("Status")}><span className={"kf-chip " + st.farbe}>{tt(st.label)}</span></td>
-              <td data-l={tt("Auto")}>{f?.privatAuto ? <span className="kf-chip gruen">🚙 {tt("privat")}</span> : <span className="fns">—</span>}</td>
+              <td data-l={tt("Privatauto")} title={tt("Eigenes Auto des Mitarbeiters — nicht das zugeordnete Firmenfahrzeug")}>{f?.privatAuto ? <span className="kf-chip gruen">🚙 {tt("privat")}</span> : <span className="fns">—</span>}</td>
               <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => setEdit({ maId: m.id, nummer: f?.nummer || "", klasse: f?.klasse || "B", gueltigBis: f?.gueltigBis || "", privatAuto: !!f?.privatAuto })}>✎</button></td>
             </tr>);
           })}</tbody></table></div>
@@ -1344,8 +1344,8 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
                   <button className="btn-ghost sm" data-anker="fuhrpark-protokoll-papier-hochladen" data-id={f.id} onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Papier-Protokoll hochladen")}</button>
                   {/* n°289 : la liste est écrite en dur (une étiquette, vérifié
                       à l'écran le 20.08) — mais le motif de la porte se montre. */}
-                  <button className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
-                    if (fe) toast && toast(tt(fe), "warn"); }} data-anker="fuhrpark-qr-drucken" data-id={f.id}>🖨 {tt("Fahrzeug-QR")}</button>
+                  <LeseKnopf className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
+                    if (fe) toast && toast(tt(fe), "warn"); }} data-anker="fuhrpark-qr-drucken" data-id={f.id}>🖨 {tt("Fahrzeug-QR")}</LeseKnopf>{/* audit 10.11 (écrans M3) : imprimer n'écrit rien */}
                 </div>
               </div>
             );
@@ -1501,8 +1501,8 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
                 <button className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: "uebergabeprotokoll" })}>📥 {tt("Übergabeprotokoll hochladen")}</button>
                 <LeseKnopf className="btn-ghost sm" onClick={() => setPostfach({ f, artStart: null })}>📮 {tt("Fahrzeugpostfach")} ({(fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length})</LeseKnopf>
                 {/* n°289 : même porte, même motif montré (vérifié à l'écran). */}
-                <button className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
-                  if (fe) toast && toast(tt(fe), "warn"); }}>🖨 {tt("Fahrzeug-QR drucken")}</button>
+                <LeseKnopf className="btn-ghost sm" onClick={() => { const fe = druckeQrEtiketten([{ value: fzDeepLink(f.id), name: f.kennzeichen, code: f.name || "Fahrzeug", sub: tt("Scannen: Übernahme / Rückgabe in der App"), badge: "🚗" }], { titel: `Fahrzeug-QR · ${f.kennzeichen}` });
+                  if (fe) toast && toast(tt(fe), "warn"); }}>🖨 {tt("Fahrzeug-QR drucken")}</LeseKnopf>{/* audit 10.11 (écrans M3) */}
               </div>
             </div>
           ))}
@@ -1533,7 +1533,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
 // ============================================================
 function WartungTab({ fp, toast, nurLesen = false }) {
   const now = new Date(); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, null); const lfPasst = lf.passt;
-  const faellig = wartungFaellig(fp.fahrzeuge, now).filter((x) => lf.passt(x.fahrzeug));
+  const faellig = wartungFaellig(fp.fahrzeuge, now).filter((x) => lf.passt(x.fahrzeug)); for (const x of faellig) x.tuev = { ...x.tuev, farbe: tuevAmpelFarbe(x.fahrzeug.tuevBis, now) }; // audit 10.11 tank m2 : UNE couleur, celle de la TÜV-Ampel
   const alle = useMemo(() => [...fp.fahrzeuge]
     .filter((f) => f.tuevBis && lfPasst(f))
     .sort((a, b) => String(a.tuevBis).localeCompare(String(b.tuevBis))), [fp.fahrzeuge, lfPasst]);
@@ -1574,7 +1574,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
         <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Erinnerung J-60 / J-30: orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen.")}</div>
+          <div className="hint">{tt("Erinnerung ab 60 Tagen vor dem TÜV. Farbe wie die TÜV-Ampel der Fahrzeugliste: orange ≤ 30 · rot ≤ 7 oder abgelaufen · grau = nur Erinnerung.")}</div>
           {!faellig.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein Fahrzeug im Erinnerungsfenster (J-60/J-30).")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {faellig.map(({ fahrzeug: f, tuev }) => (
@@ -1804,7 +1804,7 @@ function EreignisseTab({ fp, toast }) {
         </div>
         <ListenFilter lf={lf} label={tt("Ereignisse filtern")} platzhalter={tt("Kennzeichen, Art, Beschreibung …")} einheit={["Ereignis", "Ereignisse"]} Eingabe={LeseFeld} Knopf={LeseKnopf} /><div style={{ marginBottom: 10 }}>
           <label className="lbl" style={{ display: "inline-block" }}>{tt("Filter Fahrzeug")}
-            <JosanWahl className="inp" value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>
+            <JosanWahl className="inp" lesen value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>{/* audit 10.11 (écrans M3) : un filtre n'écrit rien */}
               <option value="">{tt("— alle Fahrzeuge —")}</option>
               {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
             </JosanWahl></label>
@@ -2334,13 +2334,13 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     }
   })();
 
-  const kopf = <FuhrparkSuche fp={fp} mitarbeiter={ma} view={view} dokArtLabel={dokArtLabel} />; if (!nurLesen) return <>{kopf}{inhalt}</>;
+  const kopf = <FuhrparkSuche fp={fp} mitarbeiter={ma} view={view} dokArtLabel={dokArtLabel} />; if (!nurLesen || view === "fzfahrten") return <>{kopf}{inhalt}</>;   // audit 10.11 (écrans M3) : « Fahrten je Fahrzeug » n'écrit rien — ses filtres (période, date, recherche) restent vivants
   return (
     <div>{kopf}
       <div className="hint" style={{ marginBottom: 8 }}>
         👁 {tt("Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern.")}
       </div>
-      <NurLesenKontext.Provider value={true}><fieldset disabled style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+      <NurLesenKontext.Provider value={true}><fieldset disabled title={tt("Nur-Lese-Zugriff: Ändern ist für dein Profil gesperrt")} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         {inhalt}
       </fieldset></NurLesenKontext.Provider>
     </div>

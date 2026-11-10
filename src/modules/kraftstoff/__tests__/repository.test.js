@@ -66,7 +66,7 @@ describe("Tankbeleg (cahier §15) — miroir de la RPC tankbeleg_einreichen", ()
 
   it("Beleg < gesendet → différence NÉGATIVE portée au saldo + statut beleg_erhalten", async () => {
     seedAngenommen();
-    const r = await kraftstoffRepository.belegEinreichen({
+    const r = await kraftstoffRepository.belegEinreichen({ dateiId: "beleg-datei-1",
       maId: "m1", transaktionId: "t1", belegBetrag: 18.6, ocrBetrag: 18.6,
     });
     expect(r.differenz).toBe(-5.4);
@@ -82,7 +82,7 @@ describe("Tankbeleg (cahier §15) — miroir de la RPC tankbeleg_einreichen", ()
 
   it("Beleg ≥ gesendet → AUCUNE bewegung (rien à réclamer)", async () => {
     seedAngenommen();
-    await kraftstoffRepository.belegEinreichen({ maId: "m1", transaktionId: "t1", belegBetrag: 26 });
+    await kraftstoffRepository.belegEinreichen({ dateiId: "beleg-datei-2", maId: "m1", transaktionId: "t1", belegBetrag: 26 });
     const u = await kraftstoffRepository.uebersicht("m1");
     expect(u.saldo).toBe(0);
     expect(u.bewegungen).toHaveLength(0);
@@ -90,9 +90,25 @@ describe("Tankbeleg (cahier §15) — miroir de la RPC tankbeleg_einreichen", ()
 
   it("double envoi refusé (statut ≠ fehlt) — comme la RPC", async () => {
     seedAngenommen();
-    await kraftstoffRepository.belegEinreichen({ maId: "m1", transaktionId: "t1", belegBetrag: 24 });
-    await expect(kraftstoffRepository.belegEinreichen({ maId: "m1", transaktionId: "t1", belegBetrag: 24 }))
+    await kraftstoffRepository.belegEinreichen({ dateiId: "beleg-datei-3", maId: "m1", transaktionId: "t1", belegBetrag: 24 });
+    await expect(kraftstoffRepository.belegEinreichen({ dateiId: "beleg-datei-4", maId: "m1", transaktionId: "t1", belegBetrag: 24 }))
       .rejects.toThrow(/bereits eingereicht/);
+  });
+
+  // Audit 10.11.2026 (tank-fuhrpark M1) : sans photo ni PDF, la porte refuse — l'Anfrage ne passe pas à « Beleg erhalten ».
+  it("Tankbeleg SANS fichier → refusé, le Beleg reste « fehlt », aucune dette posée", async () => {
+    seedAngenommen();
+    await expect(kraftstoffRepository.belegEinreichen({ maId: "m1", transaktionId: "t1", dateiId: null, dateiIds: [], belegBetrag: 18.5 }))
+      .rejects.toThrow(/Foto oder PDF/);
+    await expect(kraftstoffRepository.belegEinreichen({ maId: "m1", transaktionId: "t1", belegBetrag: 18.5 }))
+      .rejects.toThrow(/Foto oder PDF/);
+    const u = await kraftstoffRepository.uebersicht("m1");
+    expect(u.anfragen[0].status).toBe("angenommen");
+    expect(belegFehlt(u.anfragen[0])).toBe(true);
+    expect(u.bewegungen).toHaveLength(0);
+    // un fichier suffisant, même s'il ne voyage que dans dateiIds
+    await kraftstoffRepository.belegEinreichen({ maId: "m1", transaktionId: "t1", dateiId: null, dateiIds: ["beleg-datei-x"], belegBetrag: 18.5 });
+    expect((await kraftstoffRepository.uebersicht("m1")).anfragen[0].status).toBe("beleg_erhalten");
   });
 });
 
@@ -116,7 +132,7 @@ describe("seed démo — le banc de recette (Dorian Hellmann)", () => {
     seedeDemoKraftstoff([]);
     const vor = await kraftstoffRepository.uebersicht("dorian-hellmann");
     const tx = vor.anfragen.find((a) => a.status === "angenommen").transaktion;
-    await kraftstoffRepository.belegEinreichen({
+    await kraftstoffRepository.belegEinreichen({ dateiId: "beleg-datei-5",
       maId: "dorian-hellmann", transaktionId: tx.id, belegBetrag: 20.5, ocrBetrag: 20.5,
     });
     const nach = await kraftstoffRepository.uebersicht("dorian-hellmann");
@@ -130,7 +146,7 @@ describe("seed démo — le banc de recette (Dorian Hellmann)", () => {
     await kraftstoffRepository.einreichen({ maId: "m1", name: "M", besonderheit: true, besonderheitGrund: "x", umwege: [] });
     const u = await kraftstoffRepository.uebersicht("dorian-hellmann");
     const tx = u.anfragen.find((a) => a.status === "angenommen").transaktion;
-    await kraftstoffRepository.belegEinreichen({ maId: "dorian-hellmann", transaktionId: tx.id, belegBetrag: 24 });
+    await kraftstoffRepository.belegEinreichen({ dateiId: "beleg-datei-6", maId: "dorian-hellmann", transaktionId: tx.id, belegBetrag: 24 });
     expect(MEM["state:fuelwk"]).toEqual({ "13.07-19.07.26": { l: 31.2, eur: 62.4, km: 390 } });
   });
 });
@@ -258,7 +274,7 @@ describe("belegPruefen — le gestionnaire TRANCHE (miroir tankbeleg_pruefen)", 
 
   it("correction manuelle + rebooking : la différence déjà verbucht est ajustée, jamais doublée", async () => {
     // Le MA de la démo (Dorian) envoie d'abord un Beleg 20,50 < 24 → dette −3,50.
-    await kraftstoffRepository.belegEinreichen({
+    await kraftstoffRepository.belegEinreichen({ dateiId: "beleg-datei-7",
       maId: "dorian-hellmann", transaktionId: "kft-demo-2", belegBetrag: 20.5, ocrBetrag: 20.5 });
     expect((await kraftstoffRepository.uebersicht("dorian-hellmann")).saldo).toBe(-15.9);
     // Le gestionnaire corrige à 22,00 → nouvelle différence −2,00, delta +1,50.
@@ -321,7 +337,7 @@ describe("cycle COMPLET démo : Anfrage → Freigabe → Beleg → Prüfung → 
     // ② Le MA envoie le Beleg (16,00 < 18,00 → dette −2,00)
     const u1 = await kraftstoffRepository.uebersicht("milan-alder");
     const tx = u1.anfragen.find((a) => a.id === "kfa-demo-4").transaktion;
-    const rb = await kraftstoffRepository.belegEinreichen({
+    const rb = await kraftstoffRepository.belegEinreichen({ dateiId: "beleg-datei-8",
       maId: "milan-alder", transaktionId: tx.id, belegBetrag: 16, ocrBetrag: 16.4 });
     expect(rb.differenz).toBe(-2);
     // ③ Prüfung : le gestionnaire garde la saisie → clôture

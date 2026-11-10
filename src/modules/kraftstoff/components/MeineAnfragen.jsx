@@ -118,6 +118,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
   };
 
   const senden = async () => {
+    if (!fotos.length) { toast && toast(tt("Zuerst den Beleg anhängen"), "warn"); return; }   // Audit 10.11.2026 (tank-fuhrpark M1) : pas de Tankbeleg sans pièce
     const b = parseFloat(String(betrag).replace(",", "."));
     if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
     setBusy(true);
@@ -210,7 +211,8 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
              illisible se dit ici, sinon la somme passe pour complète. */}
         {!ocrLaeuft && ungelesen.length > 0 && (
           <span className="kf-ocr warn">⚠️ {ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span>)}
-        <button className="btn-prim kf-beleg-send" disabled={busy || !String(betrag).trim()} onClick={senden}>
+        <button className="btn-prim kf-beleg-send" disabled={busy || !fotos.length || !String(betrag).trim()}
+          title={!fotos.length ? tt("Zuerst den Beleg anhängen") : !String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : undefined} onClick={senden}>
           {busy ? tt("Wird gesendet …") : tt("Beleg senden")}
         </button>
       </div>

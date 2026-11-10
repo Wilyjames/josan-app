@@ -2274,3 +2274,34 @@ export function betragFuerWahl(a, wahl) {
   const gesamt = wegeSumme(verlangt);
   return a.betragVorschlag != null && gesamt > 0 ? rund2(+a.betragVorschlag * n / gesamt) : null;
 }
+
+// Audit métier 10.11.2026 (tank-fuhrpark m1) — une Schicht déjà couverte par une Anfrage vivante du même Mitarbeiter
+// (Schicht principale, Baustelle servie ou jour d'une demande multi-jours). Rend l'Anfrage, ou null. Le manager reste
+// la porte (« Schicht schon bezahlt », motif obligatoire) ; ceci n'est que l'avertissement à l'étape ①.
+export function anfrageFuerSchicht(anfragen, schichtId) {
+  if (!schichtId) return null;
+  return (Array.isArray(anfragen) ? anfragen : []).find((a) => a && !["abgelehnt", "storniert", "verworfen", "zurueckgezogen"].includes(String(a.status || "").toLowerCase())
+    && (a.schichtId === schichtId || (a.baustellen || []).some((b) => b && b.schichtId === schichtId)
+      || (a.fahrten || []).some((f) => f && f.schichtId === schichtId))) || null;
+}
+
+
+// Audit métier 10.11.2026 (tank-fuhrpark m3) — la Notiz de Freigabe porte, pour le Verlauf, la trace du contrôle
+// interne (« [Unterkunft-Prüfung: …] » devant, « · Trotz Hinweis (…): … » derrière). Le MA ne lit que la Notiz.
+// On ne touche pas ce qui est stocké : seul l'affichage côté MA est filtré.
+export function notizFuerMa(text) {
+  let s = String(text == null ? "" : text);
+  s = s.replace(/^\s*\[Unterkunft-Prüfung:[^\]]*\]\s*/, "");
+  s = s.replace(/\s*·\s*Trotz Hinweis \([\s\S]*$/, "");
+  return s.trim();
+}
+
+// Audit métier 10.11.2026 (tank-fuhrpark m5) — après une Freigabe PARTIELLE, la carte du Leitstand ne montrait que
+// les jours demandés. Rend le texte des jours/trajets ACCORDÉS quand il diffère de la demande, sinon null.
+export function fahrtenFreigabeAbweichung(a) {
+  if (!a || !Array.isArray(a.fahrtenFreigegeben)) return null;
+  const frei = fahrtenFreigegebenDer(a);
+  if (!frei.length) return null;
+  const t = fahrtenText(frei, { immer: true });
+  return t && t !== fahrtenText(fahrtenDerAnfrage(a), { immer: true }) ? t : null;
+}

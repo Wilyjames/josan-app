@@ -23,6 +23,9 @@ export default function ListenFilter({ lf, label, platzhalter, einheit = ["Eintr
   const wort = (n) => tt(n === 1 ? einheit[0] : einheit[1]);
   return (
     <div className="fsearch lfilter no-print" data-listenfilter="">
+      {/* Audit métier 10.11.2026 (ecrans-roles m4) : sous la recherche du module, une seconde barre SANS libellé se lisait
+          comme un doublon. Elle dit ce qu'elle fait : elle filtre la liste de cet écran, rien d'autre. */}
+      {label && <div className="lfilter-t" aria-hidden="true">{label} · {tt("nur diese Liste")}</div>}
       <div className="fsearch-bar" role="search" aria-label={label}>
         <span className="fsearch-ic" aria-hidden="true">🔍</span>
         <Eingabe className="lfilter-feld" aria-label={label} placeholder={platzhalter || tt("Filtern …")} title={platzhalter}

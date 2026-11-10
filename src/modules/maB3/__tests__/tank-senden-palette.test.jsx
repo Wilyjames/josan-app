@@ -37,8 +37,8 @@ describe("Tank · Senden et Neue Anfrage en feuilles palette", () => {
     expect(h).toMatch(/<label class="mx-fld">km-Stand \(Tacho\)<input/);
     expect(h).toMatch(/<label class="mx-fld">Betrag €<input/);
     expect(h).toContain('class="mx-file"');
-    expect(h).toMatch(/class="mx-btn gold" data-a="belegSenden" disabled=""/);   // sans Betrag : inerte, et le dit (title)
-    expect(h).toContain('title="Zuerst den Betrag eintragen"');
+    expect(h).toMatch(/class="mx-btn gold" data-a="belegSenden" disabled=""/);   // sans pièce ni Betrag : inerte, et le dit (title)
+    expect(h).toContain('title="Zuerst den Beleg anhängen"');   // audit 10.11 (tank M1) : la pièce d'abord, au premier dépôt aussi
     expect(EMOJI.test(h)).toBe(false);
     expect(h).not.toMatch(/kf-liste|kf-beleg|max-height/);
   });

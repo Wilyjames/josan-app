@@ -18,7 +18,7 @@ import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
   fahrgemeinschaftenRepository, fgRegelnRepository, fgProblemRepository } from "../repository.js";
 import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
   planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, plaetzeVorgabe, kraftstoffKonflikte,
-  FG_REGELN_STANDARD, fahrtenOhneSchicht } from "../logic.js";
+  FG_REGELN_STANDARD, fahrtenOhneSchicht, fgAlsFahrten } from "../logic.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
 import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
@@ -122,6 +122,8 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const unterkuenfte = useMemo(() => qU.data || [], [qU.data]);
 
   const fahrten = useMemo(() => alle.filter((f) => f.datum === datum), [alle, datum]);
+  // Audit 10.11.2026 (tank-fuhrpark M3) : les FG confirmées du jour sont des Fahrten (lecture seule, logic.js#fgAlsFahrten).
+  const fgFahrten = useMemo(() => fgAlsFahrten(fahrgemeinschaften, datum), [fahrgemeinschaften, datum]);
 
   // §6 — qui est planifié CE jour (toutes Baustellen), Schicht par Schicht.
   const tagEintraege = useMemo(() => {
@@ -171,9 +173,9 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const doppel = useMemo(() => doppelFahrer(alle, datum), [alle, datum]);
   const erkannt = useMemo(() => planVorschlaege({ weeks, datumIso: datum, mitarbeiter,
     fuehrerscheine: fpk.fuehrerscheine || {}, zuordnungen: fpk.zuordnungen || [],
-    baustellenAdr, fahrten: alle, unterkuenfte,
+    baustellenAdr, fahrten: [...alle, ...fgFahrten], unterkuenfte,   // audit 10.11 (tank M3) : une FG confirmée n'est plus « nicht optimiert »
     zeitfenster: +regeln.zeitToleranzMin || 60 }),
-    [weeks, datum, mitarbeiter, fpk.fuehrerscheine, fpk.zuordnungen, baustellenAdr, alle,
+    [weeks, datum, mitarbeiter, fpk.fuehrerscheine, fpk.zuordnungen, baustellenAdr, alle, fgFahrten,
       unterkuenfte, regeln.zeitToleranzMin]);
 
   // ============================================================
@@ -283,7 +285,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
     /* 05.09.2026, ronde PREMIUM — `fg-bereich` est la POIGNEE du territoire :
        `.uk-karte` et `.uk-akt` vivent aussi chez Lohn, Projekte et Statistik.
        Aucune classe existante ne bouge, aucune sonde ne perd sa prise. */
-    <div data-anker="fahrgemeinschaft" className="kf-lt fg-bereich rf-log rf-log-fg" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[{ text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" }, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} />
+    <div data-anker="fahrgemeinschaft" className="kf-lt fg-bereich rf-log rf-log-fg" data-fg-zentrale="ja" data-fg-gruppe={fgGruppe}><ModulKopf anker="fg" ueber={tt("Ressort")} titel="Fahrgemeinschaften" satz={fgGeladen ? [`${tagVorschlaege} ${tt(tagVorschlaege === 1 ? "Vorschlag" : "Vorschläge")}`, `${fahrten.length} ${tt(fahrten.length === 1 ? "Fahrt" : "Fahrten")}`, `${offeneProbleme} ${tt(offeneProbleme === 1 ? "offenes Problem" : "offene Probleme")}`].join(" · ") : tt("Wird geladen …")} kennzahl={fgGeladen ? { wert: tagVorschlaege, label: "Vorschläge" } : null} aktionen={[fgGeladen && tagVorschlaege > 0 && seg !== "vorschlaege" ? { text: `${tt("Vorschläge prüfen")} →`, onClick: () => setSeg("vorschlaege"), anker: "fg.kopf-vorschlaege" } : null, offeneProbleme > 0 ? { text: tt("Probleme"), art: "ghost", onClick: () => setSeg("probleme"), anker: "fg.kopf-probleme" } : { text: tt("Fahrten"), art: "ghost", onClick: () => setSeg("fahrten"), anker: "fg.kopf-fahrten" }]} /><ModulBereiche anker="fg" bereiche={FG_BEREICHE} aktiv={fgGruppe} zahlen={{ planen: tagVorschlaege, probleme: offeneProbleme }} onWahl={(x) => setSeg(x)} reiterLabel={FG_REITER_LABEL} />
       <div className="seg2 wide no-print" data-reiter="fg">
         <button className={seg === "vorschlaege" ? "on" : ""} data-gruppe="planen" data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}><LinienIcon name="ziel" size={16} />{tt("Vorschläge")}</button>
         <button className={seg === "fahrten" ? "on" : ""} data-gruppe="fahrten" data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}><LinienIcon name="auto" size={16} />{tt("Fahrten")}</button>
@@ -336,9 +338,25 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       {seg === "fahrten" && <>
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
-          <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrten.length})</span></div>
+          <span className="sec-t">{tt("FAHRGEMEINSCHAFTEN")} ({fahrten.length + fgFahrten.length})</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Fahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.")}</div>
+          {/* Audit 10.11.2026 (tank-fuhrpark M3) : la FG confirmée aux Vorschlägen EST une Fahrt du jour. Elle se lit ici ;
+              elle se change là où elle a été décidée (Vorschläge › Entschieden an diesem Tag). */}
+          {fgFahrten.map((f) => (
+            <div key={f.id} className="uk-karte" data-fg-fahrt={f.fgId}>
+              <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
+                <span className="wchip slate">🕓 {f.abfahrtZeit || "—"}</span>
+                <span className="wchip green">{tt(f.fgStatus === "Beendet" ? "Fahrgemeinschaft beendet" : "Fahrgemeinschaft bestätigt")}</span></div>
+              <div className="uk-fakten">
+                <span>👤 {tt("Fahrer")}: <b>{f.fahrerName || "—"}</b></span>
+                {f.privatAuto ? <span>🚙 {tt("Privatauto")}</span>
+                  : f.fahrzeugId ? <span>🚙 {((fahrzeuge.find((x) => x.id === f.fahrzeugId) || {}).kennzeichen) || f.fahrzeugId}</span> : null}
+                {f.abfahrtOrt ? <span>📍 {tt("Treffpunkt")}: {f.abfahrtOrt}</span> : null}
+                {f.mitfahrer.map((m) => <span key={"fgp" + (m.maId || m.name)}>👷 {m.name || m.maId}</span>)}
+              </div>
+              <div className="fns">{tt("Aus den Vorschlägen bestätigt — ändern unter „Vorschläge“.")}</div>
+            </div>))}
 
           {fahrten.map((f) => (
             <div key={f.id} className="uk-karte" data-anker="fg-fahrt-anlegen" data-id={f.id}>

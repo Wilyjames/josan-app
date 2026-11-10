@@ -705,6 +705,10 @@ const kv = {
     if (!tx) throw new Error("Transaktion nicht gefunden");
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
     if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return quittiert(geschrieben, { beleg: alt, differenz: 0, schon: true }); throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
+    // Audit 10.11.2026 (tank-fuhrpark M1) : un Tankbeleg SANS pièce n'est pas un Tankbeleg. L'écran demande
+    // « Foto oder PDF », la porte l'exige aussi : sans fichier, l'Anfrage ne passe plus à « Beleg erhalten » et la
+    // relance continue. Le ticket perdu a son propre chemin (« Beleg verloren », `belegverlustErfassen`).
+    if (![dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])].some((x) => clean(x))) throw new Error(BELEG_OHNE_DATEI_TEXT);
     // 17.09.2026 (Gate Sweep ④) — le dépôt du justificatif est le moment où
     // l'argent versé devient une DETTE : une différence négative part au konto
     // dans la même passe (`bewegungen`, plus bas). Elle tombe dans le mois de
@@ -1870,20 +1874,30 @@ const kv = {
     // salaire. `lohnabzugStornieren` refusait déjà sur un mois arrêté — donc,
     // sans cette ligne, une retenue pouvait tomber dans un mois qu'on ne pouvait
     // plus défaire. Le mois visé prime sur celui de la proposition.
-    await monatsTor(String(monat || alt.monat || "").slice(0, 7));
+    // ------------------------------------------------------------
+    //  Décision de Wilfrid du 10.11.2026 (audit tank-fuhrpark M4) : UNE PAIE « FREIGEGEBEN » NE CHANGE JAMAIS.
+    //  La retenue tombait dans le mois visé même quand la ligne de paie de cet homme y était déjà libérée : le
+    //  montant envoyé à la Lohnbuchhaltung changeait sous le cadenas, sans un mot. Elle est désormais REPORTÉE au
+    //  premier mois suivant qui n'est pas libéré pour lui, et le Lohn reçoit une alerte. Aucun chiffre stocké
+    //  n'est réécrit : seule la retenue NOUVELLE choisit son mois.
+    // ------------------------------------------------------------
+    const gewuenscht = String(monat || alt.monat || "").slice(0, 7);
+    const zielMonat = await lohnabzugZielMonat(gewuenscht, alt.maId);
+    await monatsTor(zielMonat);
+    const verschobenVon = zielMonat !== gewuenscht ? gewuenscht : null;
     const jetzt = new Date().toISOString();
     const schuld = schuldVon(S.bewegungen, alt.maId);
     const betrag = rund2(Math.min(alt.betrag, schuld));
     if (!(betrag > 0)) throw new Error("Keine offene Differenz mehr — nichts abzuziehen");
     const ausgleich = {
       id: uid(), maId: alt.maId, betrag, grund: "lohnabzug", refId: alt.id,
-      notiz: `${alt.grund} — mit Lohn ${alt.monat} verrechnet`,
+      notiz: `${alt.grund} — mit Lohn ${zielMonat || alt.monat} verrechnet${verschobenVon ? ` (verschoben von ${verschobenVon}: Lohn dort schon freigegeben)` : ""}`,
       // La trace vit SUR la bewegung : le Verlauf du Mitarbeiter dit qui a coupé.
       zugeordnetVon: bearbeiter || null, zugeordnetAm: jetzt, createdAt: jetzt,
     };
     const neu = { ...alt, status: "bestaetigt", betrag,
       gekuerzt: betrag < alt.betrag ? alt.betrag : null,
-      monat: monat || alt.monat,
+      monat: zielMonat || monat || alt.monat, ...(verschobenVon ? { verschobenVon } : {}),
       bestaetigtVon: bearbeiter || null, bestaetigtAm: jetzt, ausgleichId: ausgleich.id };
     await sSet(FUELREQ_KEY, { ...S,
       bewegungen: [...S.bewegungen, ausgleich],
@@ -1894,6 +1908,12 @@ const kv = {
       titel: "Vom Lohn abgezogen",
       text: `${euro(betrag)} — ${alt.grund}, Lohn ${neu.monat}. Dein Kraftstoff-Konto ist wieder ausgeglichen.`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
+    if (verschobenVon)   // décision Wilfrid 10.11 : le Lohn apprend le report
+      await melde({ an: "dispo:lohn", typ: "kraftstoff_lohnabzug_verschoben", prioritaet: "wichtig",
+        id: "ks-lohnabzug-verschoben:" + id,
+        titel: "Lohnabzug verschoben — Lohn schon freigegeben",
+        text: `${alt.maName || alt.maId}: ${euro(betrag)} (${alt.grund}) — Lohn ${verschobenVon} ist bereits freigegeben und bleibt unverändert; der Abzug läuft mit Lohn ${neu.monat}.`,
+        ziel: { view: "lohn" } });
     await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_lohnabzug", prioritaet: "normal",
       id: "ks-lohnabzug-kf:" + id,
       titel: "Lohnabzug bestätigt",
@@ -1910,8 +1930,8 @@ const kv = {
       ref: id, vorher: alt.status, nachher: neu.status,
       details: { mitarbeiter: alt.maName || alt.maId, betrag: euro(betrag),
         gekuerzt: betrag < alt.betrag ? euro(alt.betrag) : null,
-        monat: neu.monat, grund: alt.grund, wer: bearbeiter || null } });
-    return { lohnabzug: neu, ausgleich, saldo: saldoAus(
+        monat: neu.monat, verschobenVon, grund: alt.grund, wer: bearbeiter || null } });
+    return { lohnabzug: neu, ausgleich, verschobenVon, saldo: saldoAus(
       [...S.bewegungen, ausgleich].filter((b) => b.maId === alt.maId)) };
   },
 
@@ -3313,6 +3333,26 @@ const DOPPEL_RECHT_TEXT = "Einen zweiten Tankbeleg gibt nur der Kraftstoff-Manag
 
 /** Les empreintes sha256 des fichiers déposés — celle que `saveFile` a posée,
  *  sinon recalculée sur les octets. Un fichier illisible ne bloque rien. */
+/** Audit 10.11.2026 (tank-fuhrpark M1) : le refus de la porte quand aucun fichier n'accompagne le Tankbeleg. */
+export const BELEG_OHNE_DATEI_TEXT = "Tankbeleg fehlt — bitte Foto oder PDF des Belegs anhängen (kein Ticket mehr: « Beleg verloren » melden)";
+
+// Décision de Wilfrid du 10.11.2026 (audit tank-fuhrpark M4) — le mois d'une retenue sur salaire : le mois demandé,
+// sauf si la paie de cet homme y est déjà « freigegeben » ; alors le premier mois suivant qui ne l'est pas (au plus
+// douze pas). Lecture du magasin des Freigaben (state:lohnfreigabe, lohn/repository.js — même clé, même statut que
+// `istFreigegeben`) ; magasin illisible : le mois demandé (le doute ne fabrique pas de report).
+export const naechsterMonat = (ym) => { const [y, m] = String(ym).split("-").map(Number); const d = new Date(Date.UTC(y, m, 1)); return d.toISOString().slice(0, 7); };
+export async function lohnabzugZielMonat(monat, maId) {
+  const ym = String(monat || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(ym) || !maId) return ym;
+  let freigaben;
+  try { freigaben = (await sGet(LOHN_FREIGABE_KEY_KS, {})) || {}; } catch { return ym; }
+  const frei = (x) => { const f = freigaben[`${x}|${String(maId).trim()}`]; return !!(f && f.status === "freigegeben"); };
+  let ziel = ym;
+  for (let i = 0; i < 12 && frei(ziel); i++) ziel = naechsterMonat(ziel);
+  return ziel;
+}
+const LOHN_FREIGABE_KEY_KS = "state:lohnfreigabe";   // = lohn/repository.js#LOHN_FREIGABE_KEY (pas d'import : la paie importe déjà la moitié de la maison)
+
 async function belegShasLesen(ids) {
   const aus = [];
   for (const id of [...new Set((ids || []).map((x) => clean(x)).filter(Boolean))]) {

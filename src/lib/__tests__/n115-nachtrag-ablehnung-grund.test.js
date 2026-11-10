@@ -71,8 +71,11 @@ describe("n°115 · une Ablehnung porte son motif", () => {
       .toBe(null);
     expect(pruefe({ nachtrag: { id: "n3", status: "pruefung" }, status: "eingereicht", drole: "projektmanager" }))
       .toBe(null);
-    expect(pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet", drole: "projektmanager" }))
+    // audit 10.11 (ln M4) : « abgerechnet » nomme sa facture — la Rechnungs-Nr. est la seule exigence ajoutée
+    expect(pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet", drole: "projektmanager", rechnungNr: "RE-4" }))
       .toBe(null);
+    expect(pruefe({ nachtrag: { id: "n4", status: "genehmigt" }, status: "abgerechnet", drole: "projektmanager" }))
+      .toMatch(/Rechnungs-Nr/);
   });
 
   it("⑦ le motif ne rachète PAS un droit manquant — S-098 tient", () => {

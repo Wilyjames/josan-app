@@ -16,6 +16,7 @@ import { euro, clean } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
+import { NACHTRAG_KEY } from "../logic.js";
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 
@@ -153,8 +154,9 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
 
 export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null }) {
   const q = useQuery({ queryKey: LV_QK, queryFn: async () => {
-    const [reg, zuordnung] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {})]);
-    return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {} };
+    // Audit 10.11.2026 (baustelle-ln M2) : les Nachträge — la Menge-NT accordée compte dans le Soll et l'alarme.
+    const [reg, zuordnung, nachtraege] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {}), sGet(NACHTRAG_KEY, [])]);
+    return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {}, nachtraege: Array.isArray(nachtraege) ? nachtraege : [] };
   } });
   const stand = useMemo(() => projektLvStand(projekt, q.data || { reg: [], zuordnung: {} }), [projekt, q.data]);
   const melde = (t) => { if (toast) toast(t); };
@@ -175,10 +177,15 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
   };
   const nachtrag = async (s) => {
     const v = nachtragVorschlagAusLos(s);
-    const fehlt = v.positionen.map((p) => `${p.nr} ${p.kurztext}: ${tt("Rest")} ${de(p.rest)} ${p.einheit} / ${de(p.soll)}`).join("; ");
+    // Audit 10.11.2026 (baustelle-ln M1) : le Nachtrag part CHIFFRÉ — Menge-NT proposée × Preis du LV, position par
+    // position (lvLose.js, nachtragVorschlagAusLos) ; les positions voyagent avec lui (M2 : la Menge accordée compte).
+    const fehlt = v.positionen.map((p) => `${p.nr} ${p.kurztext}: ${tt("Rest")} ${de(p.rest)} ${p.einheit} / ${de(p.soll)} → ${tt("NT")} ${de(p.menge)} ${p.einheit} × ${euro(p.preis)} = ${euro(p.betrag)}`).join("; ");
+    const eine = v.positionen.length === 1 ? v.positionen[0] : null;
     try {
       await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: `lv:${s.id}`, typ: "budget",
-        betreff: v.titel, begruendung: fehlt || `${tt("Budget")}: ${tt("Rest")} ${euro(s.budget.rest)}` }, akteur);
+        betreff: v.titel, betrag: v.betrag, menge: eine ? eine.menge : 0, einheit: eine ? eine.einheit || "" : "",
+        positionen: v.positionen.map((p) => ({ nr: p.nr, kurztext: p.kurztext, einheit: p.einheit, preis: p.preis, menge: p.menge })),
+        begruendung: fehlt || `${tt("Budget")}: ${tt("Rest")} ${euro(s.budget.rest)} — ${tt("Betrag bitte unter „Bearbeiten“ eintragen")}` }, akteur);
       melde(tt("Nachtrag erfasst — er steht unten in der Liste zur Prüfung."));
     } catch (e) { melde(String((e && e.message) || e)); }
   };

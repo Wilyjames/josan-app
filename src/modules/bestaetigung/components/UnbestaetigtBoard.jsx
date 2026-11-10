@@ -160,7 +160,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  deja sans danger, donc remonter ne change aucun resultat.
   const personen = useMemo(() => standProPerson(week, ub.statusMap), [week, ub.statusMap]);
   const zaehlungPro = useMemo(
-    () => new Map(personen.map((p) => [p.schluessel, p])), [personen]);
+    () => new Map(personen.map((p) => [p.schluessel, p])), [personen]); const schonBestaetigt = (name) => { const p = zaehlungPro.get(namensSchluessel(name)); return !!(p && p.n > 0); };   // audit 10.11 (ln m4) : qui a déjà confirmé a pu le faire — par le bureau ou WhatsApp
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
   // condition on proposerait de déshabiller un chantier pour vêtir l'autre.
   // 16.10.2026 · BUGS-947 S095-6 — LES NOMS SE COMPARENT PAR LEUR CLÉ. Le
@@ -625,7 +625,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 ? <>📤 {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} · ⏳ {tt("Deadline")}{" "}
                     {new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" })}
                     {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
-                : <i>📤 {tt("Plan noch nicht gesendet")}</i>}
+                : <i>📤 {tt(schonBestaetigt(z.name) ? "Plan nicht über die App gesendet — Bestätigungen kamen auf anderem Weg (Büro / WhatsApp)" : "Plan noch nicht gesendet")}</i>}
               <span className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
                 {tt("Stufe")} {z.stufe}{z.erinnerungen.length > 0 && ` · ${z.erinnerungen.length}× ${tt("erinnert")}`}
                 {z.stufe >= 3 && " · " + tt("Eskalation Teamleitung")}</span>
@@ -676,7 +676,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
                 matériel pose déjà sur un porteur injoignable
                 (MaterialVerfolgung.jsx l.1034) : traduite dans les cinq
                 langues, et le même manque y porte le même nom. */}
-            {z.wartend > 0 && (!frei(z.name) ? <span className="fns" data-testid="ub-erst-senden">📤 {tt("Erst den Plan senden — vorher kann er nicht bestätigen")}</span> : tel
+            {z.wartend > 0 && (!frei(z.name) && !schonBestaetigt(z.name) ? <span className="fns" data-testid="ub-erst-senden">📤 {tt("Erst den Plan senden — vorher kann er nicht bestätigen")}</span> : tel
               ? <a className="btn-wa sm" href={waLink(tel, erinnerText(z))} target="_blank" rel="noreferrer"
                   onClick={() => rueckRepository.erinnern(week.tag, [z.name])
                     .then(ub.refresh)
