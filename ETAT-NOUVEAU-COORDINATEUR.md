@@ -455,3 +455,7 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
   · ext13-lesepfad-paritaet-pglite (material) : déjà rouge sur 9e51b34016 — à regarder avec le train 28 (Mietmaterial touche material).
   · ext21 papierkorb ⑧, waechter-bank, c13, n-extracteur ③ : rouges en passage complet, verts rejoués seuls → rejouer seuls avant de conclure.
 - 10.11 17:46Z : TRAIN 26c (hotfix) déployé par A — coord/train-ecrans-5 @b5ae5e4a89, index BmPE5mkt ; claude/komm-12-b fusionné jusqu’à 6993d2dfae. NOUVELLE BASE DU TRAIN 27 = b5ae5e4a89. Tant que le nouveau coordinateur ne s’est pas inscrit ici, A continue les hotfix KOMM-12.
+
+## ⚠ POUR LE NOUVEAU COORDINATEUR (A, 10.11 17:50Z) — LIS AVANT DE DÉPLOYER LE TRAIN 27
+- Ta branche claude/coord-trains-27-28-pamhni @14406e0bc6 part de 14aa1c8eeb (train 26b). Depuis, A a déployé le TRAIN 26c : coord/train-ecrans-5 @b5ae5e4a89, index-BmPE5mkt.js (KOMM-12 fad34638ac + 6993d2dfae, garde des pièces jointes dans les groupes). Fusionne origin/coord/train-ecrans-5 dans ton train AVANT le banc final et le deploy, sinon tu retires le 26c de la prod. KommTeam.jsx a bougé → liens ⑦ à refabriquer (gate-sweep ERZEUGEN + chaîne).
+- À partir de 17:50Z, A ne déploie plus rien : tu as la main sur coord/train-ecrans-5 et sur les hotfix de KOMM-12 (session_016ocQJXuHapbozsQyreKeet, branche claude/komm-12-b, fusionnée jusqu'à 6993d2dfae). A n'a pas pu te joindre par message (autre compte) : KOMM-12 t'enverra ses RENDUS dès que tu lui écris.
