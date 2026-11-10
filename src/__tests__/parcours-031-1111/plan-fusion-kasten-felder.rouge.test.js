@@ -44,9 +44,8 @@ const form = (w) => JSON.stringify(packWeek(w));
 describe("PARCOURS 031 · Wochenplan — ce que la Disposition pose sur un Kasten survit à l'enregistrement", () => {
   it("« Schichten anlegen » (Früh seule) : la Spur et la ligne du Kasten sont enregistrées", () => {
     const server = woche();
-    let meins = null;
     // exactement le `mut` de spurenAusfuehren (App.jsx:8329)
-    meins = wocheAendern(woche(), (w) => { const r = spurenAnlegen(w, 0, ["F"]); if (r.refus) return; w.blocks = r.woche.blocks; });
+    const meins = wocheAendern(woche(), (w) => { const r = spurenAnlegen(w, 0, ["F"]); if (r.refus) return; w.blocks = r.woche.blocks; });
     expect(meins.blocks[0].spur).toBe("F");   // l'écran le montre
     const gespeichert = speichern(woche(), meins, server);
     expect(gespeichert.blocks[0].spur).toBe("F");
