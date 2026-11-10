@@ -643,13 +643,13 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
   // 22.10, ordre de Wilfrid (15 h 05) : le plancher de 8 h entre ici aussi,
   // par JOURNÉE (une journée vit entière dans son groupe, quelle que soit la
   // période) — le Verlauf du mois dit le MÊME Brutto que le Lohn-Monat (n°225).
-  if (typeof monatsZeile === "function" && (periode === "monat" || periode === "jahr")) { for (const m of [...new Set((geldMonate || []).map((x) => String(x || "").slice(0, 7)))].filter((x) => /^[0-9]{4}-[0-9]{2}$/.test(x)).sort()) { const A = monatsZeile(m); const azk = +(A && A.azkAuszahlung) || 0, vma = +(A && A.vma) || 0; if (!azk && !vma) continue; const key = periode === "monat" ? m : m.slice(0, 4); merkeMonat(key, m); const g = groups[key] || (groups[key] = { key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0, zuschlaege: {} }); if (azk) g.azkAuszahlung = rund2((g.azkAuszahlung || 0) + azk); if (vma) { g.vma = rund2((g.vma || 0) + vma); g.vmaTage = (g.vmaTage || 0) + (+A.vmaTage || 0); } } }   /* paie A4 (10.11.2026) : le AZK-Geld (Aufbau retenu −, Abbau et Aufbau du mois d'avant +) et le VMA du mois sont MENSUELS — comme les Abzüge, ils n'entrent qu'aux vues Monat et Jahr, lus sur la ligne du Lohn-Monat (jamais recalculés ici). Sans eux le Verlauf disait un autre Brutto et une autre Auszahlung que le Lohn-Monat. */ for (const g of Object.values(groups)) {
+  if (typeof monatsZeile === "function" && (periode === "monat" || periode === "jahr")) { for (const m of [...new Set((geldMonate || []).map((x) => String(x || "").slice(0, 7)))].filter((x) => /^[0-9]{4}-[0-9]{2}$/.test(x)).sort()) { const A = monatsZeile(m); const azk = +(A && A.azkAuszahlung) || 0, vma = +(A && A.vma) || 0, ag = +(A && A.ausgleich) || 0; if (!azk && !vma && !ag) continue; const key = periode === "monat" ? m : m.slice(0, 4); merkeMonat(key, m); const g = groups[key] || (groups[key] = { key, titel: periodenTitel(key, periode), n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, einsatzStd: 0, zuschlaege: {} }); if (azk) g.azkAuszahlung = rund2((g.azkAuszahlung || 0) + azk); if (ag) g.ausgleich = rund2((g.ausgleich || 0) + ag); /* LOT K 5 (11.11.2026) : l'Ausgleich d'un mois rouvert, lu sur la ligne du Lohn-Monat comme le AZK-Geld — il est dans le Brutto que le mois paie (berechneLohnMonat), il manquait ici */ if (vma) { g.vma = rund2((g.vma || 0) + vma); g.vmaTage = (g.vmaTage || 0) + (+A.vmaTage || 0); } } }   /* paie A4 (10.11.2026) : le AZK-Geld (Aufbau retenu −, Abbau et Aufbau du mois d'avant +) et le VMA du mois sont MENSUELS — comme les Abzüge, ils n'entrent qu'aux vues Monat et Jahr, lus sur la ligne du Lohn-Monat (jamais recalculés ici). Sans eux le Verlauf disait un autre Brutto et une autre Auszahlung que le Lohn-Monat. */ for (const g of Object.values(groups)) {
     const mi = mindestJeTag(mindestRows[g.key], { name, sonderfaelle, sd });
     if (mi.tage.length || mi.sonder) { g.mindestTage = mi.tage.length; g.mindestMin = mi.minuten; g.mindest = geldLinie(mi.eur); }
     for (const z of Object.values(g.zuschlaege || {})) z.eur = geldLinie(z.eur);
     g.grund = geldLinie(g.grund);
     g.zuschlagSum = geldLinie(Object.values(g.zuschlaege || {}).reduce((s, z) => s + z.eur, 0));
-    g.brutto = geldLinie(g.grund + g.zuschlagSum + (g.katBetrag || 0) + (g.mindest || 0) + (g.azkAuszahlung || 0));   // paie A4 : + le AZK-Geld, comme `berechneLohnMonat`
+    g.brutto = geldLinie(g.grund + g.zuschlagSum + (g.katBetrag || 0) + (g.mindest || 0) + (g.azkAuszahlung || 0) + (g.ausgleich || 0));   // paie A4 : + le AZK-Geld, comme `berechneLohnMonat`
   }
   const rows = Object.values(groups)
     .sort((a, b) => String(a.key).localeCompare(String(b.key)))
@@ -668,8 +668,8 @@ export function maVerlauf({ einsaetze = [], sd, konfig, ist = {}, name, periode 
     zuschlagSum: s.zuschlagSum + g.zuschlagSum, brutto: s.brutto + g.brutto,
     katStunden: rund2(s.katStunden + (g.katStunden || 0)),
     katBetrag: rund2(s.katBetrag + (g.katBetrag || 0)), mindest: rund2(s.mindest + (g.mindest || 0)), mindestTage: s.mindestTage + (g.mindestTage || 0),
-    abzuege: s.abzuege + g.abzuege, auszahlung: s.auszahlung + g.auszahlung, azkAuszahlung: rund2(s.azkAuszahlung + (g.azkAuszahlung || 0)), vma: rund2(s.vma + (g.vma || 0)),
-  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, katStunden: 0, katBetrag: 0, mindest: 0, mindestTage: 0, abzuege: 0, auszahlung: 0, azkAuszahlung: 0, vma: 0 }); if (!summe.azkAuszahlung) delete summe.azkAuszahlung; if (!summe.vma) delete summe.vma;   // paie A4 : aucune trace quand la période n'en porte pas (sorties d'hier à l'octet près)
+    abzuege: s.abzuege + g.abzuege, auszahlung: s.auszahlung + g.auszahlung, azkAuszahlung: rund2(s.azkAuszahlung + (g.azkAuszahlung || 0)), vma: rund2(s.vma + (g.vma || 0)), ausgleich: rund2(s.ausgleich + (g.ausgleich || 0)),
+  }), { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, brutto: 0, katStunden: 0, katBetrag: 0, mindest: 0, mindestTage: 0, abzuege: 0, auszahlung: 0, azkAuszahlung: 0, vma: 0, ausgleich: 0 }); if (!summe.azkAuszahlung) delete summe.azkAuszahlung; if (!summe.vma) delete summe.vma; if (!summe.ausgleich) delete summe.ausgleich;   // paie A4 : aucune trace quand la période n'en porte pas (sorties d'hier à l'octet près)
   summe.abzuege = rund2(summe.abzuege); summe.auszahlung = rund2(summe.auszahlung); if (!summe.mindest && !summe.mindestTage) { delete summe.mindest; delete summe.mindestTage; } // règle datée : aucune trace avant son Stichtag
   return { name, periode, rows, summe, zielStundenWoche: K.zielStundenWoche };
 }
@@ -1721,18 +1721,18 @@ export function csvVerlauf(verlauf, { istFreiMonat = null } = {}) {
   const vmk = freigabeVermerk(auswahl);
   const fg = vmk ? ";" + esc(vmk) : "";
   const S = auswahl.summe; const miAn = auswahl.rows.some((g) => g && +g.mindest > 0); const miF = (x) => (miAn ? [rund2((x && x.mindest) || 0).toFixed(2)] : []); const miS = { mindest: auswahl.rows.reduce((s, g) => s + (+(g && g.mindest) || 0), 0) };   // R3.3 : la colonne du plancher, comme au CSV du mois
-  const azkAn = auswahl.rows.some((g) => g && +g.azkAuszahlung), vmaAn = auswahl.rows.some((g) => g && +g.vma); const azkF = (x) => (azkAn ? [rund2(+(x && x.azkAuszahlung) || 0).toFixed(2)] : []), vmaF = (x) => (vmaAn ? [rund2(+(x && x.vma) || 0).toFixed(2)] : []); const geldS = { azkAuszahlung: auswahl.rows.reduce((t, g) => t + (+(g && g.azkAuszahlung) || 0), 0), vma: auswahl.rows.reduce((t, g) => t + (+(g && g.vma) || 0), 0) };   /* paie A4 : AZK (dans le Brutto) et VMA (hors Brutto, dans l'Auszahlung) — colonnes seulement quand la période en porte, comme au CSV du mois */ let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + (azkAn ? AZK_SPALTE + ";" : "") + "Brutto;" + (vmaAn ? "VMA;" : "") + "Abzuege;Auszahlung"
+  const azkAn = auswahl.rows.some((g) => g && +g.azkAuszahlung), vmaAn = auswahl.rows.some((g) => g && +g.vma); const azkF = (x) => (azkAn ? [rund2(+(x && x.azkAuszahlung) || 0).toFixed(2)] : []), vmaF = (x) => (vmaAn ? [rund2(+(x && x.vma) || 0).toFixed(2)] : []); const geldS = { azkAuszahlung: auswahl.rows.reduce((t, g) => t + (+(g && g.azkAuszahlung) || 0), 0), vma: auswahl.rows.reduce((t, g) => t + (+(g && g.vma) || 0), 0), ausgleich: auswahl.rows.reduce((t, g) => t + (+(g && g.ausgleich) || 0), 0) }; const agAn = auswahl.rows.some((g) => g && +g.ausgleich), agF = (x) => (agAn ? [rund2(+(x && x.ausgleich) || 0).toFixed(2)] : []);   /* LOT K 5 : la colonne « AusgleichVormonat », comme au CSV du mois, seulement quand la période en porte */   /* paie A4 : AZK (dans le Brutto) et VMA (hors Brutto, dans l'Auszahlung) — colonnes seulement quand la période en porte, comme au CSV du mois */ let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + (azkAn ? AZK_SPALTE + ";" : "") + (agAn ? AUSGLEICH_SPALTE + ";" : "") + "Brutto;" + (vmaAn ? "VMA;" : "") + "Abzuege;Auszahlung"
     + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const g of auswahl.rows) {
     out += [esc(verlauf.name), esc(g.titel), g.n, stundenDez(g).toFixed(2), rund2(g.grund).toFixed(2),
-      rund2(g.zuschlagSum).toFixed(2), rund2(g.katBetrag || 0).toFixed(2), ...miF(g), ...azkF(g),
+      rund2(g.zuschlagSum).toFixed(2), rund2(g.katBetrag || 0).toFixed(2), ...miF(g), ...azkF(g), ...agF(g),
       rund2(g.brutto).toFixed(2), ...vmaF(g),
       rund2(g.abzuege || 0).toFixed(2),
       rund2(g.auszahlung != null ? g.auszahlung : g.brutto).toFixed(2)].join(";") + fg + "\n";
   }
   out += [esc(verlauf.name), esc("Summe"), S.n, stundenDezSumme(auswahl.rows).toFixed(2),
     rund2(S.grund).toFixed(2), rund2(S.zuschlagSum).toFixed(2),
-    rund2(S.katBetrag || 0).toFixed(2), ...miF(miS), ...azkF(geldS),
+    rund2(S.katBetrag || 0).toFixed(2), ...miF(miS), ...azkF(geldS), ...agF(geldS),
     rund2(S.brutto).toFixed(2), ...vmaF(geldS),
     rund2(S.abzuege || 0).toFixed(2),
     rund2(S.auszahlung != null ? S.auszahlung : S.brutto).toFixed(2)].join(";") + fg + "\n";

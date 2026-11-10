@@ -56,3 +56,12 @@ export function oktoberWiederGeoeffnet(tzBezahlt) {
       jeMitarbeiter: [{ maId: VZ.id, name: VZ.name, brutto: vz.brutto, ausgleich: 0, azkEinbehalten: 0, azkEinbehaltenStunden: 0 },
         { maId: TZ.id, name: TZ.name, brutto: tzBezahlt, ausgleich: 0, azkEinbehalten: Math.max(0, +zeile(okt, TZ).azkAufbauEuro || 0), azkEinbehaltenStunden: Math.max(0, +zeile(okt, TZ).azkAufbauStunden || 0) }] } } } };
 }
+
+/** Un mois quelconque clos puis rouvert : `bezahlt` = { [ma.id]: € payés } ; les autres ont été payés juste. */
+export function monatWiederGeoeffnet(monat, bezahlt = {}, leute = [VZ, TZ]) {
+  const res = referenz({})(monat);
+  const jeMitarbeiter = leute.map((ma) => ({ ma, A: zeile(res, ma) })).filter((x) => x.A).map(({ ma, A }) => ({ maId: ma.id, name: ma.name,
+    brutto: bezahlt[ma.id] != null ? bezahlt[ma.id] : A.brutto, ausgleich: 0, azkEinbehalten: Math.max(0, +A.azkAufbauEuro || 0), azkEinbehaltenStunden: Math.max(0, +A.azkAufbauStunden || 0) }));
+  return { [monat]: { monat, status: "offen", wiedergeoeffnetAm: "2026-11-09T08:00:00Z", schnappschuss: { monat,
+    bereitsAusgezahlt: { erstelltAm: "2026-11-03T09:00:00Z", brutto: Math.round(jeMitarbeiter.reduce((s, j) => s + j.brutto, 0) * 100) / 100, jeMitarbeiter } } } };
+}
