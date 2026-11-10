@@ -158,8 +158,8 @@ export function periodeSpanne({ art = "tag", datum = null } = {}, jetzt = new Da
     if (mW && Number(mW[2]) >= 1 && Number(mW[2]) <= 53) {   // mod-dokumentation 12 (11.11.2026) : une semaine hors 1..53 n'est pas une semaine (S115-8, pour la Woche)
       const jan4 = new Date(Number(mW[1]), 0, 4);
       jan4.setDate(jan4.getDate() - ((jan4.getDay() + 6) % 7) + (Number(mW[2]) - 1) * 7);
-      montag = isoDay(jan4);
-    } else montag = montagVon(!roh || mW ? heute : tag) || montagVon(heute);   // sans date (ou clé de semaine fausse) : la semaine d'AUJOURD'HUI, pas celle du 1er du mois
+      montag = isoDay(jan4); if (wochenSchluessel(montag) !== `${mW[1]}-W${zwei(mW[2])}`) montag = "";   // rev-dokumentation 2 : « 2027-W53 » n'existe pas (2027 a 52 semaines) — il rendait la KW 1/2028
+    } if (!montag) montag = montagVon(!roh || mW ? heute : tag) || montagVon(heute);   // sans date (ou clé de semaine fausse) : la semaine d'AUJOURD'HUI, pas celle du 1er du mois
     const so = new Date(Number(montag.slice(0, 4)), Number(montag.slice(5, 7)) - 1, Number(montag.slice(8, 10)) + 6);
     const k = wochenSchluessel(montag);
     return { art: a, von: montag, bis: isoDay(so), schluessel: k,
