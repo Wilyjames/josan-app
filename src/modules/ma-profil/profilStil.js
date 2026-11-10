@@ -79,7 +79,7 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-page .mx-prof-dat{width:100%;height:calc(var(--sp-7) - var(--sp-1)/2);box-sizing:border-box;border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)*.375) var(--linie);background:var(--flaeche);font-size:var(--fs-lg);color:var(--tinte)}
 .maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]{position:absolute;inset:0;width:100%;height:100%;padding:0 var(--sp-3);box-sizing:border-box;border-radius:inherit;box-shadow:none;background:transparent;color:transparent}
 .maapp .mx-prof-page .mx-fld .mx-prof-dat input[type=date]:focus{color:var(--tinte);box-shadow:inset 0 0 0 calc(var(--sp-1)/2) var(--akzent)}
-.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)}
+.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{font-size:var(--fs-lg);color:var(--tinte)} .maapp .mx-prof-page .mx-prof-dat{container-type:inline-size} @container (max-width:170px){.maapp .mx-prof-page .mx-prof-dat .datum-icon{display:none}.maapp.maapp .mx-prof-page .mx-prof-dat .datum-anzeige{left:var(--sp-2);right:var(--sp-2);font-size:var(--fs-sm)}}
 .maapp .mx-prof-page .mx-prof-dat.leer .datum-anzeige{color:var(--tx-muted)}
 .maapp .mx-prof-page .mx-prof-fr .mx-prof-dat{flex:1;min-width:0}
 /* Ce que l'hôte rend après le Profil (« Meine Unterschriften ») : même colonne et même carte
