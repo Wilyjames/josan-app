@@ -811,7 +811,7 @@ const _fahrgemeinschaften = {
     const schonBestaetigt = fg.id
       ? alt.find((x) => x && x.quelleVorschlagId === fg.id && x.status === "Bestätigt")
       : null;
-    if (schonBestaetigt) return schonBestaetigt;
+    const rejeuB = entscheidungsRejeu(schonBestaetigt, schonBestaetigt ? await _vorschlaege.liste() : [], fg); if (rejeuB === "reste") await fgVorschlagRepository.entfernen(fg.id, akteur, "bestätigt"); if (rejeuB !== "neu") return schonBestaetigt;   // 11.11.2026 : fgTueren1111.js ④
     // Règles 9/10 : personne dans deux FG confirmées de la même journée.
     pruefeKollision(alt, fg, null);
     await monatSperrePruefen(fg.datum, "Fahrgemeinschaft bestätigen");
@@ -848,7 +848,7 @@ const _fahrgemeinschaften = {
     const schonAbgelehnt = daten && daten.id
       ? alt.find((x) => x && x.quelleVorschlagId === daten.id && x.status === "Abgelehnt")
       : null;
-    if (schonAbgelehnt) return schonAbgelehnt;
+    const rejeuA = entscheidungsRejeu(schonAbgelehnt, schonAbgelehnt ? await _vorschlaege.liste() : [], daten, grund); if (rejeuA === "reste") await fgVorschlagRepository.entfernen(daten.id, akteur, "abgelehnt"); if (rejeuA !== "neu") return schonAbgelehnt;   // 11.11.2026 : fgTueren1111.js ④
     await monatSperrePruefen(daten && daten.datum, "Fahrgemeinschaft ablehnen");
     const neu = { ...daten, id: rid(), status: "Abgelehnt", ablehnGrund: clean(grund),
       quelleVorschlagId: daten.id || null, abgelehntVon: akteur || null, ts: new Date().toISOString() };
