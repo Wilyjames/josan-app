@@ -868,7 +868,7 @@ export default function Zeiterfassung({
                 <li key={u.abrechnungId || u.id} data-anker="ze-abschluss-ungesehen-zeile">
                   <b>{u.person.name || tt("ohne Namen")}</b>
                   <span className="ze-abr-q">
-                    {[u.tag, u.baustelle, u.label].filter(Boolean).join(" · ")}</span>
+                    {[u.tag ? berlinDatum(u.tag) : "", u.baustelle, u.label].filter(Boolean).join(" · ")}</span>
                   <span className="ze-abr-q" data-anker="ze-abschluss-ungesehen-offen">
                     {`${tt("Offen")}: ${u.offen.map((r) => tt(ROLLE_WORT[r] || r)).join(", ")}`}</span>
                 </li>
@@ -1072,7 +1072,7 @@ export default function Zeiterfassung({
 //  bloc de styles qui la replie (`.ze-tbl` en `display:block` sous 430 px),
 //  pas un second composant — deux rendus pour une ligne divergeraient.
 // ============================================================
-const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, laeuft, sicht, zelle, setZelle,
+export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, laeuft, sicht, zelle, setZelle,
   offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung,
   onIstFreigeben = null, darfFreigeben = false, refusFreigeben = "",
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
@@ -1311,7 +1311,7 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, is
                 : (z[offeneSpalte] && z[offeneSpalte].quelle);
               return q && q.kanal
                 ? <span data-anker="ze-detail-quelle">{tt(kanalWort(q.kanal))}
-                  {q.wer ? ` · ${q.wer}` : ""}{q.wann ? ` · ${q.wann}` : ""}</span>
+                  {q.wer ? ` · ${q.wer}` : ""}{q.wann ? ` · ${berlinZeit(q.wann)}` : ""}</span>
                 : <span className="ze-unbekannt" data-anker="ze-detail-ohne-quelle">
                   {tt("Dieser Wert trägt keine Herkunft.")}</span>;
             })()}
@@ -1673,7 +1673,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
 //  Un panneau qui afficherait « aucune entrée » sur un journal illisible
 //  serait le n°450 une seconde fois.
 // ============================================================
-function HistorieTafel({ zeile, verlauf, onSchliessen }) {
+export function HistorieTafel({ zeile, verlauf, onSchliessen }) {
   const h = historieVon(zeile, verlauf);
   return (
     <aside className="card hoch ze-historie" data-anker="ze-historie-tafel"
@@ -1693,7 +1693,7 @@ function HistorieTafel({ zeile, verlauf, onSchliessen }) {
               {h.quellen.map((q, i) => (
                 <li key={`${q.feld}-${i}`}>
                   <b>{tt(feldWort(q.feld))}</b>{" · "}{tt(kanalWort(q.kanal))}
-                  {q.wer ? ` · ${q.wer}` : ""}{q.wann ? ` · ${q.wann}` : ""}
+                  {q.wer ? ` · ${q.wer}` : ""}{q.wann ? ` · ${berlinZeit(q.wann)}` : ""}
                 </li>
               ))}
             </ul>
@@ -1747,7 +1747,7 @@ function HistorieTafel({ zeile, verlauf, onSchliessen }) {
           ) : h.verlauf.length ? (
             <ul className="ze-liste">
               {h.verlauf.map((e, i) => (
-                <li key={`${e.ts}-${i}`}>{e.ts} · {aktionLabel(e.aktion, tt)}
+                <li key={`${e.ts}-${i}`}>{e.ts ? berlinZeit(e.ts) : tt("unbekannt")} · {aktionLabel(e.aktion, tt)}
                   {e.akteur ? ` · ${e.akteur}` : ""}{e.grund ? ` · ${e.grund}` : ""}</li>
               ))}
             </ul>
