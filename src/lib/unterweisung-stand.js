@@ -20,8 +20,8 @@
  */
 export function unterweisungStand(ablaufAm, heute = new Date()) {
   if (!ablaufAm) return { stand: "ohne_ablauf", tage: null };
-  const fin = new Date(String(ablaufAm) + "T00:00:00");
-  if (isNaN(fin.getTime())) return { stand: "ohne_ablauf", tage: null };
+  const tagText = String(ablaufAm).trim().slice(0, 10), fin = new Date(tagText + "T00:00:00");   // audit 11.11 (mod-lib K8) : un horodatage complet garde son JOUR ; le 30 février n'est pas le 2 mars
+  if (isNaN(fin.getTime()) || fin.getDate() !== +tagText.slice(8, 10)) return { stand: "ohne_ablauf", tage: null };
   const jour = 86400000;
   const tage = Math.round((fin - new Date(heute.getFullYear(), heute.getMonth(), heute.getDate())) / jour);
   if (tage < 0) return { stand: "abgelaufen", tage };

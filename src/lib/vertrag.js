@@ -47,7 +47,7 @@ export const krankBezahlt = (ma) => istVollzeit(ma);
 const eigenerAnspruch = (ma) => {
   const v = ma && ma.urlaubTage;
   if (v == null || v === "") return null;
-  const n = Number(v);
+  const n = Number(typeof v === "string" ? v.trim().replace(",", ".") : v);   // audit 11.11 (mod-lib K7) : « 12,5 » est douze jours et demi, pas « illisible »
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
 export const urlaubsAnspruchStandard = (ma) =>
@@ -113,7 +113,7 @@ export function vertragWechsel(ma, neu, ab) {
 export function vertragMitVolumen(ma, sd) {
   const v = vertragVon(ma);
   if (!v) return null;
-  const eigen = sd && sd.vertragStunden ? Number(sd.vertragStunden[v.id]) : NaN;
+  const eigen = sd && sd.vertragStunden ? Number(typeof sd.vertragStunden[v.id] === "string" ? sd.vertragStunden[v.id].trim().replace(",", ".") : sd.vertragStunden[v.id]) : NaN;   // audit 11.11 (mod-lib K7) : « 86,5 »
   return Number.isFinite(eigen) && eigen > 0 ? { ...v, stunden: eigen } : v;
 }
 
@@ -268,7 +268,7 @@ export function steuerklasseVon(ma) {
 const H2 = (h) => Math.round((+h || 0) * 100) / 100;
 
 export function azkMonat({ soll = 0, ist = 0, vormonat = 0 } = {}) {
-  const s = Math.max(0, +soll || 0), i = Math.max(0, +ist || 0), v = +vormonat || 0;
+  const z = (x) => +(typeof x === "string" ? x.trim().replace(",", ".") : x) || 0, s = Math.max(0, z(soll)), i = Math.max(0, z(ist)), v = z(vormonat);   // audit 11.11 (mod-lib K7) : « 167,5 » h ne vaut pas 0
   const diff = i - s;
   const aufbau = H2(Math.max(0, diff));   // au-delà du contrat → versé au compte (−)
   const abbau = H2(Math.max(0, -diff));   // sous le contrat → repris du compte (+)
