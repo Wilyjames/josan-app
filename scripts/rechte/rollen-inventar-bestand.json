@@ -5,7 +5,7 @@
  "zaehler": {
   "tor": 51,
   "admin_fest": 16,
-  "empfaenger": 62,
+  "empfaenger": 64,
   "kein_recht": 24,
   "standardliste": 29,
   "zuordnung": 22
@@ -2362,6 +2362,26 @@
    "einordnung": "tor",
    "recht": "neu: antraege.vorschuss_betrag_sehen",
    "notiz": "vorschussBetragSichtbar — la même Sperre (voir l'entrée précédente)."
+  },
+  {
+   "sig": "src/modules/notifications/logic.js#konstante#DISPO_AUFGABEN_OHNE_EMPFAENGER = [\"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/notifications/logic.js:198",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "empfaenger",
+   "recht": "neu: benachrichtigung.dispo_aufgaben",
+   "notiz": "audit 10.11 Écrans m10 — décision A (coordination, 10.11) : la cloche de la Lohnbuchhaltung ne montre pas les tâches de la Disposition que le tronc commun (an:'dispo') diffuse (DISPO_AUFGABE_TYPEN). Filtre d'AFFICHAGE à la livraison (wirdGeliefert) : aucun droit retiré, aucun émetteur changé."
+  },
+  {
+   "sig": "src/modules/notifications/logic.js#verwendung#DISPO_AUFGABEN_OHNE_EMPFAENGER.includes(who.drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/notifications/logic.js:196",
+   "rollen": [],
+   "einordnung": "empfaenger",
+   "recht": "neu: benachrichtigung.dispo_aufgaben",
+   "notiz": "wirdGeliefert — le même filtre (voir l'entrée précédente)."
   }
  ],
  "nachtraege": [
