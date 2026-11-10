@@ -381,3 +381,16 @@ export function offeneNamen(liste = []) {
   }
   return noms.sort((a, b) => a.localeCompare(b));
 }
+
+/** rev-zeitbefund 1111 — CE QUE LA BOÎTE « Korrektur » A REÇU, RAMENÉ À UN
+ *  IDENTIFIANT DU CATALOGUE, ou "" quand rien ne correspond. La boîte est un
+ *  champ libre : « Zeit_falsch », « ZEIT_FALSCH » ou le libellé « Uhrzeit war
+ *  falsch erfasst » désignent le même motif. L'écran le juge AVANT de demander
+ *  le texte — sinon la porte refusait après coup et la Begründung tapée se
+ *  perdait. La porte (`korrekturFehler`) reste le seul juge de l'écriture. */
+export function korrekturKategorieAus(eingabe) {
+  const e = clean(eingabe).toLowerCase();
+  if (!e) return "";
+  const k = KORREKTUR_KATEGORIEN.find((x) => x.id === e || x.label.toLowerCase() === e);
+  return k ? k.id : "";
+}

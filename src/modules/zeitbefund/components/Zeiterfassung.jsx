@@ -53,7 +53,7 @@ import { aktionLabel } from "../../verlauf/aktionen.js";
 import { zeitbefundAus } from "../adapter.js";
 import { zeitbefundRepository } from "../repository.js";
 import { KORREKTUR_KATEGORIEN, PRAESENZ_STATUS, ZEITBEFUND_QK,
-  praesenzMeta, korrekturKategorieLabel } from "../logic.js";
+  praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT } from "../logic.js";
 import {
   sichtRegel, sichtHindernis, zeilenAus, filtern, zaehler, filterWerte,
   gruppieren, flachAusGruppen, FILTER_MARKEN, zellId, tastenZiel,
@@ -417,14 +417,14 @@ export default function Zeiterfassung({
       text: tt("Welche Kategorie? Ohne Kategorie lässt sich die Korrektur später nicht einordnen."),
       okLabel: tt("Weiter"),
       eingabe: { label: KORREKTUR_KATEGORIEN.map((k) => k.id).join(" · "), pflicht: true } });
-    if (!kat || !kat.ok || !clean(kat.text)) return;
+    if (!kat || !kat.ok || !clean(kat.text)) return; const katId = korrekturKategorieAus(kat.text); if (!katId) { sage(`${tt(KORREKTUR_KATEGORIE_UNBEKANNT)}: ${clean(kat.text)}`, "err"); return; }   // rev-zeitbefund 1111 : jugée AVANT le texte, qui ne se perd plus
     const txt = await frage({ titel: tt("Korrektur"),
       text: tt("Die Kategorie sagt was, der Text sagt warum."),
       okLabel: tt("Korrektur eintragen"),
       eingabe: { label: tt("Begründung"), pflicht: true, mehrzeilig: true } });
     if (!txt || !txt.ok || !clean(txt.text)) return;
     await zeitbefundRepository.korrigieren({ sid: z.sid, tag: z.tag, person: z.person,
-      ort: z.ort, kategorie: clean(kat.text), text: clean(txt.text), akteur, rolle: drole,
+      ort: z.ort, kategorie: katId, text: clean(txt.text), akteur, rolle: drole,
       clientRequestId: neuerRuf() });
     sage(tt("Korrektur eingetragen."));
   });
