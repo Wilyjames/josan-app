@@ -807,7 +807,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const gebVorschau = feier.length ? (feierTexte(feier) || {}).vorschau || "" : "";
 
   const gruppeId = useRef({ id: null, schluessel: null });
-  const alleId = useRef(null);
+  const alleId = useRef(null); const gSendeId = useRef({ id: null, schluessel: null }); const dmSendeId = useRef({ id: null, schluessel: null });   // audit2 F1 : un envoi rejoué après une réponse perdue garde SON id (groupe team, fil 1:1), comme Ganzes Team et Alle
   const onSenden = async ({ typ, text, dringend, due, verweis, datei, antworten = null, best = false, zitat = null, zeit = "", fuerMich = false }) => {
     const art = TY[typ].art;
     if (art === "verweis" && !verweis) { if (toast) toast(tt("Verweis wählen"), "warn"); return false; }
@@ -832,11 +832,11 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (gId) {
       const t = gruppenText(text);
       if (!t) return false;
-      return mit(async () => { await gruppenServer.senden(gId, neueGruppenNachrichtId(), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null), zitat && zitat.id ? zitat.id : null); await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
+      return mit(async () => { await gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(gOffen && gOffen.id === gId ? gOffen : null), zitat && zitat.id ? zitat.id : null); gSendeId.current.id = null; await gOeffnen(gId); await gLaden(); }, "Nicht gesendet");
     }
     if (!kollege) return false;
     const eingabe = {
-      id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name, an: art === "erinnerung" && fuerMich ? [{ email: ich.email, id: ich.kontoId }] : [{ email: kollege.email, id: kollege.id }],
+      id: stabileId(dmSendeId.current, [cur, typ, text, due, zeit, !!fuerMich, !!dringend, antworten, verweis && verweis.id, zitat && zitat.id, datei && [datei.name, datei.size, datei.lastModified]], neueId), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name, an: art === "erinnerung" && fuerMich ? [{ email: ich.email, id: ich.kontoId }] : [{ email: kollege.email, id: kollege.id }],
       text: art === "aufgabe" || art === "empfehlung" ? rest.join("\n").trim() : text, art,
       titel: art === "aufgabe" || art === "empfehlung" ? titel : "", zitat: zitat || null, bezug: null,
       antworten: art === "frage" ? (Array.isArray(antworten) ? antworten : [...FRAGE_STANDARD]) : null,   // B13 : normalisées par nachrichtBauen (antwortenNorm)
@@ -852,7 +852,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
         const { prepFile, saveFile } = await import("../../../lib/files.js");
         const pf = await prepFile(datei, 1600); dateiId = neueId(); await saveFile(dateiId, pf); dateiName = pf.name || datei.name;
       }
-      const r = await dispoNachrichtenRepository.senden({ ...eingabe, dateiId, dateiName });
+      const r = await dispoNachrichtenRepository.senden({ ...eingabe, dateiId, dateiName }); dmSendeId.current.id = null;
       if (r && r.aufgabeFehler && toast) toast(tt("Nachricht gesendet — die Aufgabe wurde nicht angelegt"), "warn");
       return r;
     }, "Nicht gesendet");
