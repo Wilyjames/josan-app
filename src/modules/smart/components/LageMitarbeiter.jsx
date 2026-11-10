@@ -46,7 +46,7 @@ import HeuteHeld from "../../maHeute/components/HeuteHeld.jsx";
 import { AufgabenListe, HeuteAufgabenQuellen } from "../../maHeute/components/HeuteAufgaben.jsx";
 import { HeuteWoche, AllesZurSchicht } from "../../maHeute/components/HeuteKarten.jsx";
 import HeuteFreiQuellen from "../../maHeute/components/HeuteFreiQuellen.jsx";
-import { heuteSchichten, heuteHauptSchicht, wocheMoSo } from "../../maHeute/logic.js";
+import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo } from "../../maHeute/logic.js";
 import FuerDichPlatz from "../../maHeute/components/FuerDichPlatz.jsx";
 import NeuInTeamQuellen from "../../maHeute/components/NeuInTeamQuellen.jsx";
 
@@ -157,7 +157,7 @@ function Begruessung({ lage, name, jetzt, onPlan, onDimension, zurUnterschrift =
   for (const z of tun) { const gr = GRUPPE[z.id] || [1, null]; z.g = gr[0]; if (!z.due && gr[1]) z.due = gr[1]; z.ic = z.ic === "liste" ? "liste" : z.ic; }
   const heute = q ? heuteSchichten(q.data, name, (q.me && q.me.id) || "", zeit) : [];
   const s0 = heuteHauptSchicht(heute, zeit);
-  const vor = s0 && (() => { const m = /^(\d{1,2}):(\d{2})/.exec(s0.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : false; })();
+  const vor = !!s0 && /^\d{1,2}[:.]\d{2}/.test(s0.von || "") && schichtPhase(s0, zeit).phase === "vor";   // X1 (audit maHeute) : la même phase que le héros (Schicht de nuit d'hier : « läuft », pas « vor »)
   // Les sources de la liste à faire, données telles quelles à la liste ET à « Heute frei » (un seul calcul : useHeuteAufgaben).
   const quellen = q ? { basis: tun, me: q.me, name, verf: q.verf, psaq: q.psaq, anwesen: q.anwesen, heute, mappe: q.mappe, istSakra: q.istSakra,
     jetzt: zeit, onTab: q.onTab, onSchicht: q.onSchicht, onProfil: q.onProfil, onAushaenge: q.onAushaenge,
