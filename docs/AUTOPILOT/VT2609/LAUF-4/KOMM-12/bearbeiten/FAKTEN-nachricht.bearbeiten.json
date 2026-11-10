@@ -1,0 +1,46 @@
+{
+  "nachricht.bearbeiten": {
+    "objekt": "modifier le TEXTE d'un message que j'ai écrit dans un fil de Team (Ganzes Team, Alle Mitarbeiter, groupe Team) : le nouveau texte prend sa place, bearbeitet_am = now() ; l'ancien texte part dans team_nachricht_versionen — jamais effacé",
+    "akteur": "disposition (Ganzes Team) ; membre du fil (Alle, groupe Team)",
+    "ansicht": "team",
+    "schirm": "Team › un fil › ⌄ de MA bulle › Bearbeiten → la saisie porte le texte, bande « Nachricht bearbeiten » (✕ ou Échap pour annuler) › ✓ ; la bulle porte ensuite « Bearbeitet » avant l'heure",
+    "anker": "team.bearbeiten ; team.bearbeiten.band ; team.bearbeiten.speichern ; team.bearbeiten.abbrechen ; team.bearbeitet",
+    "funktion": [
+      "RPC|team_nachricht_bearbeiten(p_quelle text, p_id text, p_text text) → { quelle, id, neu, bearbeitet_am }",
+      "RPC|team_bearbeitet_lesen(p_quelle text, p_gruppe uuid) → { <id> : bearbeitet_am }"
+    ],
+    "migration": "supabase/migrations/20261109112200_komm12_nachricht_bearbeiten.sql",
+    "eingabe": {
+      "quelle": "'dispo_gruppe' (Ganzes Team) | 'alle' | 'gruppe' — l'écran ; 'dm' existe au serveur mais l'écran ne l'offre pas (les messages directs passent par la garde de state:dispomsgs)",
+      "id": "l'id du message",
+      "text": "resserré aux bords, 1 à 2000 signes (Alle) ou 4000 (les autres)"
+    },
+    "recht": {
+      "art": "konto + auteur",
+      "bereich": "team",
+      "quelle": "supabase/migrations/20261109112200_komm12_nachricht_bearbeiten.sql (team_nachricht_bearbeiten)",
+      "begruendung": "l'AUTEUR seul (von = auth.uid()), encore membre du fil (dispo_gruppe_mitglied / team_alle_mitglied / team_gruppe_mitglied) ; inconnu, pas à moi, pas membre → 42501 (même réponse). Côté écran, « Bearbeiten » ne paraît que sur MA bulle, pour un texte de moins de 15 minutes (nachrichtBearbeiten.bearbeitbar, même juge) ; nurLesen et un fil verrouillé n'offrent rien. Le serveur tranche."
+    },
+    "doppel": {
+      "ergebnis": "ok",
+      "quelle": "team_nachricht_bearbeiten : select … for update sur la ligne du message",
+      "zaehlt": "deux modifications en vol du même message se suivent : chacune garde le texte qu'elle remplace dans team_nachricht_versionen ; le même texte → neu:false, rien d'écrit."
+    },
+    "idempotenz": {
+      "verhalten": "rejouer le même texte ne change rien (neu:false, aucune version de plus) ; à l'écran, ✓ sans changement referme la bande sans appel (banc src/__tests__/komm-12/nachricht-bearbeiten-pglite.test.js)",
+      "quelle": "supabase/migrations/20261109112200_komm12_nachricht_bearbeiten.sql"
+    },
+    "garde": {
+      "frist": "team_bearbeiten_frist : envoyé il y a 15 minutes au plus, pas « dans le futur » (+1 min) → sinon 22023 « Bearbeiten nicht mehr möglich »",
+      "art": "texte seulement (nachricht, empfehlung, verweis) ; sondage, audio, Aufgabe, Frage, Erinnerung → 22023 ; Unterweisung déjà confirmée → 22023 ; message retiré → 22023",
+      "tabelle": "team_nachricht_versionen : RLS active, aucun droit direct pour authenticated"
+    },
+    "audit": {
+      "aktion": "team_nachricht_versionen (quelle, nachricht, von, text_vorher, geaendert_am)",
+      "begruendung": "un message modifié reste traçable : chaque texte remplacé est gardé, aucune ligne n'est jamais retirée."
+    },
+    "glocke": [],
+    "rueckweg": "remettre l'ancien texte par la même porte dans les 15 minutes (il est dans team_nachricht_versionen) ; au-delà, « Für alle löschen » comme avant. Aucun DELETE dans la migration.",
+    "client": "src/modules/dispoteam/komm/nachrichtBearbeiten.js ; KommTeam.jsx (Gespraech : bearb, Blase : menu + « Bearbeitet » ; parent : bearbQuelle, onBearbeiten, team_bearbeitet_lesen) ; kommRahmen.css §48"
+  }
+}

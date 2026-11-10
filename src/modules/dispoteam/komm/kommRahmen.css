@@ -1514,3 +1514,9 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm){flex:0 0 80px;width:80px}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb.sm{flex:0 0 auto}
 }
+
+/* §48 · KOMM-12 ⑥ (112200) — « Bearbeitet » dans le méta d'une bulle modifiée (comme WhatsApp : en italique, avant l'heure),
+   et la bande « Nachricht bearbeiten » au-dessus de la saisie (même gabarit que la bande « Antwort an »). */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .bub .meta .km-bearbeitet{font-style:italic;margin-inline-end:var(--km-unter)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-bearb-bar .thumb{color:var(--km-prim)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-bearb-bar small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

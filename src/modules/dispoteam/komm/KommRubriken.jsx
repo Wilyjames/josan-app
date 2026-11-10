@@ -24,6 +24,7 @@ import { statusAusServer, mitteilungZeile, mitteilungenFiltern, MITTEILUNG_FILTE
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../../todo/teamAufgabenAnsicht.js";
 import { fuerAbteilungUebernehmen } from "../../todo/teamAufgabe.js";
 import { kannBearbeiten, antragEntscheider } from "../../antraege/logic.js";
+import { teamNamen, nameGueltig } from "./teamNamen.js";
 
 const Chips = ({ liste, wert, setWert, zahl = () => 0 }) => (
   <div className="chips">{liste.map(([k, l]) => <button key={k} className="chip" aria-pressed={wert === k} onClick={() => setWert(k)}>{tt(l)}{zahl(k) ? " · " + zahl(k) : ""}</button>)}</div>);
@@ -214,7 +215,19 @@ export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null,
 /** Les statuts « Info » de la palette (ABOUT). « Verfügbar » = pas de statut. */
 const INFO = ["Verfügbar", "Auf der Baustelle", "In Besprechung", "Pause", "Nicht stören"];
 
-export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = null, setDispoProfiles = null, toast = null, nurLesen = false }) {
+/** KOMM-12 ⑦c (112500) : un nom affiché dans Team — la ligne, puis « Ändern » ouvre le champ (prénom et nom). Le serveur juge. */
+function NameZeile({ wert, sub = "", darf, onSpeichern, anker }) {
+  const [auf, setAuf] = useState(false), [txt, setTxt] = useState(""), [busy, setBusy] = useState(false);
+  const ok = nameGueltig(txt);
+  if (!auf) return <div className="km-namezeile"><span className="t"><b>{wert}</b>{sub && <small>{sub}</small>}</span>
+    {darf && <button type="button" className="btn" onClick={() => { setTxt(wert || ""); setAuf(true); }} data-anker={anker}><Ic n="edit" />{tt("Ändern")}</button>}</div>;
+  return <form className="km-eigen km-nameform" onSubmit={async (e) => { e.preventDefault(); if (!ok || busy) return; setBusy(true); const r = await onSpeichern(txt); setBusy(false); if (r) setAuf(false); }}>
+    <input className="inp thin" value={txt} onChange={(e) => setTxt(e.target.value)} maxLength={80} autoFocus placeholder={tt("Vorname Nachname")} aria-label={tt("Vor- und Nachname")} />
+    <button type="submit" className="btn pri" disabled={!ok || busy} title={busy ? tt("Wird gespeichert …") : !ok ? tt("Bitte Vor- und Nachnamen eingeben") : ""}>{tt("Speichern")}</button>
+    <button type="button" className="btn" onClick={() => setAuf(false)}>{tt("Abbrechen")}</button></form>;
+}
+
+export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = null, setDispoProfiles = null, toast = null, nurLesen = false, dispoMitglieder = null, onNameNeu = null }) {
   // KOMM-DESIGN-6 · « Info » = MON statut Dispo, le même que DispoTeamPanel (MeinStatus) : lu dans l'annuaire (statusVon), écrit par
   // dispo_status_setzen (20261106150050) — en démo, l'annuaire local. « Verfügbar » efface le statut. Rien d'écrit pour un autre.
   const [lokal, setLokal] = useState(null);
@@ -236,6 +249,26 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
       if (toast) toast(tt(status ? "Status gesetzt" : "Status gelöscht"));
     } catch (e) { if (toast) toast(tt((e && e.message) || "Status nicht gespeichert"), "err"); }
   };
+  // KOMM-12 ⑦c : mon nom (team_name_setzen, profil null = moi) ; avec sonder.vollzugriff, ceux des autres comptes Dispo.
+  const nameDarf = !!(ich && ich.email && !nurLesen);
+  const admin = nameDarf && rechtOderStandard("sonder.vollzugriff", drole, ["master", "chefin"]);
+  const andereDispo = admin ? (dispoMitglieder || []).filter((x) => x && x.id && String(x.email || "").toLowerCase() !== String(ich.email).toLowerCase())
+    .slice().sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "de")) : [];
+  // le serveur prend auth.uid() quand profil est null ; la démo a besoin de l'id (mon compte, sinon ma ligne du Ganzes Team).
+  const ichM = (dispoMitglieder || []).find((x) => x && ich && String(x.email || "").toLowerCase() === String(ich.email || "").toLowerCase());
+  const meineId = (ich && ich.kontoId) || (ichM && ichM.id) || null;
+  const nameSpeichern = async (profil, n, selbst = false) => {
+    try {
+      const r = await teamNamen.setzen(profil, n, { selbst });
+      if (onNameNeu) onNameNeu();
+      if (toast) toast(tt(r && r.neu === false ? "Name unverändert" : "Name gespeichert"));
+      return true;
+    } catch (e) {
+      const c = e && e.code;
+      if (toast) toast(tt(c === "22023" ? "Bitte Vor- und Nachnamen eingeben" : c === "42501" ? "Keine Berechtigung" : "Name nicht gespeichert"), "err");
+      return false;
+    }
+  };
   // KOMM-DESIGN-4 : qui pose des Aushänge, lu dans la matrice (schreiben.anschlaege, SCHREIB_BEREICHE) — l'ordre du standard d'abord.
   const std = (SCHREIB_BEREICHE.anschlaege && SCHREIB_BEREICHE.anschlaege.standard) || [];
   const aushang = ALLE_PROFILE.filter((d) => rechtOderStandard("schreiben.anschlaege", d, ["master", "chefin", "teamleiter", "einsatzleiter", "material", "unterkunft", "verwaltung", "projektmanager"]))   // le repli = le standard du catalogue (banc W4 : littéral, comparé au catalogue)
@@ -254,7 +287,12 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
       <div className="pf-foto"><div className="av xl" style={{ "--ab": AVC[0] }}>DU</div>{/* div : la règle globale .pf-foto>span:first-child (styles.js, 0,2,1) aplatissait l'avatar */}
         <div className="pf-fa"><button type="button" className="btn pri" onClick={onKonto}><Ic n="cam" />{tt("Foto hochladen")}</button></div>
         <small>{tt("Dein Foto erscheint in Chats, Listen und Kopfzeilen, überall wo du auftauchst.")}</small></div>
-      <div className="rs"><h4>{tt("Dein Name")}</h4><div className="km-profilname">{(name || tt("Du")) + " · " + tt(DROLE_LABEL[drole] || drole || "")}</div></div>
+      <div className="rs"><h4>{tt("Dein Name")}</h4>
+        <NameZeile wert={name || tt("Du")} sub={tt(DROLE_LABEL[drole] || drole || "")} darf={nameDarf} onSpeichern={(n) => nameSpeichern(meineId, n, true)} anker="team.me.name" />
+        <div className="rq-hint km-oben">{tt("So erscheinst du in allen Chats von Team — Vor- und Nachname.")}</div></div>
+      {andereDispo.length > 0 && <div className="rs"><h4>{tt("Namen der Disposition")}</h4>
+        {andereDispo.map((x) => <NameZeile key={x.id} wert={x.name} sub={tt(DROLE_LABEL[x.drole] || x.drole || "")} darf onSpeichern={(n) => nameSpeichern(x.id, n)} anker={"team.me.namen." + x.id} />)}
+        <div className="rq-hint km-oben">{tt("Nur mit vollem Zugriff. Jede Änderung bleibt im Verlauf.")}</div></div>}
       <div className="rs"><h4>{tt("Angemeldet als (Profil)")}</h4><button type="button" className="sel rolesel" onClick={onKonto} data-anker="team.me.profil"><Ic n="person" /><span>{tt(DROLE_LABEL[drole] || drole || "")}</span><Ic n="down" /></button>
         <div className="rq-hint km-oben">{tt("Die Rechte kommen aus der Rechte-Matrix")}{aushang.length ? ": " + tt("Aushänge") + " " + aushang.map((d) => tt(DROLE_LABEL[d] || d)).join(", ") : ""}{gesten ? " · " + gesten : ""}.</div></div>
       <div className="rs"><h4>{tt("Info")}</h4>
