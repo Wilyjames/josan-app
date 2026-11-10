@@ -89,7 +89,7 @@ export function maGruppeAnsicht(g, { jetzt = null, verlassenDa = false } = {}) {
   });
   const zahl = Array.isArray(g.mitglieder) ? g.mitglieder.length : 0;
   return {
-    id: g.id, name: g.name, typ: g.typ,
+    id: g.id, name: g.name, typ: g.typ, bild: typeof g.bild === "string" && g.bild.startsWith("data:image/") ? g.bild : null,   // HOTFIX 10.11 : la photo du groupe (Dispo) aussi dans l'en-tête du MA
     untertitel: `Gruppe · ${zahl} ${zahl === 1 ? "Mitglied" : "Mitglieder"}`,
     infoUntertitel: g.typ === "unterweisung" ? "Gruppe · Unterweisung" : "Gruppe",
     // Le prototype écrit « Du hast die Gruppe … erstellt » : faux pour le MA (la Dispo l'a créée).
