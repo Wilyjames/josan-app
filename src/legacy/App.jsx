@@ -7744,7 +7744,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     stammdaten:data.stammdaten,
     maDokumente:vw.maDokumente,dokumentTypen:vw.dokumentTypen,maFunktionen:vw.maFunktionen,
     antraege,schulungen:vw.schulungen,verfuegbarkeit:verf,
-    qualis,arbzg,unterkuenfte,
+    qualis,arbzg,unterkuenfte,ukRegeln,   // F10d (11.11.2026) : le seuil réglé des Unterkünfte, pour le tiroir
     // U4.3 : la matrice des distances entre comme une VALEUR. Le tiroir la
     // LIT, il ne geocode jamais pendant qu'on planifie. Elle est vide tant
     // que la file de remplissage n'est pas branchee — et l'ecran le DIT
@@ -7752,7 +7752,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // multiplierait par un tarif kilometrique.
     distanzMatrix,
   }),[data.stammdaten,vw.maDokumente,vw.dokumentTypen,vw.maFunktionen,
-    antraege,vw.schulungen,verf,qualis,arbzg,unterkuenfte,distanzMatrix]);
+    antraege,vw.schulungen,verf,qualis,arbzg,unterkuenfte,ukRegeln,distanzMatrix]);
   useEffect(()=>{
     if(openBi!=null){setBannerVeraltet(true);return;}   // un Kasten est ouvert : on ne touche a rien
     setBannerZeilen(week?qualitaetsZeilen(wochenBefund(planKontext,week)):[]);
@@ -10960,7 +10960,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               // sans alias l'appel se resolvait sur un OBJET et le tiroir
               // plantait a l'ouverture. eslint l'a vu comme un import inutilise
               // — le symptome, pas la cause.
-              const sekt=befundAnsicht(schichtBefund(planKontext,{datum:dayDate(week.monday,d),tag:d,baustelle:(b.titles[d]||b.titles.find(Boolean)||""),posten,woche:week}));
+              const sekt=befundAnsicht(schichtBefund(planKontext,{datum:dayDate(week.monday,d),tag:d,baustelle:(b.titles[d]||b.titles.find(Boolean)||""),baustellenAdr:clean(b.addr),posten,woche:week}));
               if(!sekt.length)return null;
               // LES COULEURS DE NIVEAU VIVENT DANS LA FEUILLE, PAS ICI.
               // Elles etaient en styles en ligne : le filet d'un cote, la
