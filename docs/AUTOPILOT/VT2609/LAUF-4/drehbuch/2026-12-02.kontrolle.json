@@ -4996,9 +4996,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#abwesenheitTor.entscheiden, src/modules/abwesenheit/repository.js:159)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#abwesenheitTor.entscheiden, src/modules/abwesenheit/repository.js:161)",
    "tor": "abwesenheitTor.entscheiden",
-   "torOrt": "src/modules/abwesenheit/repository.js:159",
+   "torOrt": "src/modules/abwesenheit/repository.js:161",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5045,9 +5045,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#abwesenheitTor.liste, src/modules/abwesenheit/repository.js:92)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#abwesenheitTor.liste, src/modules/abwesenheit/repository.js:94)",
    "tor": "abwesenheitTor.liste",
-   "torOrt": "src/modules/abwesenheit/repository.js:92",
+   "torOrt": "src/modules/abwesenheit/repository.js:94",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -5147,9 +5147,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#anschlaegeRepository.lesungen, src/modules/anschlaege/repository.js:70)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#anschlaegeRepository.lesungen, src/modules/anschlaege/repository.js:71)",
    "tor": "anschlaegeRepository.lesungen",
-   "torOrt": "src/modules/anschlaege/repository.js:70",
+   "torOrt": "src/modules/anschlaege/repository.js:71",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -5181,9 +5181,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#anschlaegeRepository.list, src/modules/anschlaege/repository.js:69)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#anschlaegeRepository.list, src/modules/anschlaege/repository.js:70)",
    "tor": "anschlaegeRepository.list",
-   "torOrt": "src/modules/anschlaege/repository.js:69",
+   "torOrt": "src/modules/anschlaege/repository.js:70",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -5625,9 +5625,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.bilanz, src/modules/chat/repository.js:1252)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.bilanz, src/modules/chat/repository.js:1255)",
    "tor": "chatRepository.bilanz",
-   "torOrt": "src/modules/chat/repository.js:1252",
+   "torOrt": "src/modules/chat/repository.js:1255",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5670,9 +5670,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.meineAbteilungsFaeden, src/modules/chat/repository.js:1417)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.meineAbteilungsFaeden, src/modules/chat/repository.js:1421)",
    "tor": "chatRepository.meineAbteilungsFaeden",
-   "torOrt": "src/modules/chat/repository.js:1417",
+   "torOrt": "src/modules/chat/repository.js:1421",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5708,9 +5708,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.nachrichten, src/modules/chat/repository.js:986)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.nachrichten, src/modules/chat/repository.js:989)",
    "tor": "chatRepository.nachrichten",
-   "torOrt": "src/modules/chat/repository.js:986",
+   "torOrt": "src/modules/chat/repository.js:989",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -5752,9 +5752,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.schichtKonvId, src/modules/chat/repository.js:1460)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#chatRepository.schichtKonvId, src/modules/chat/repository.js:1464)",
    "tor": "chatRepository.schichtKonvId",
-   "torOrt": "src/modules/chat/repository.js:1460",
+   "torOrt": "src/modules/chat/repository.js:1464",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -6034,9 +6034,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.lesen, src/modules/dispoteam/gruppe.js:198)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.lesen, src/modules/dispoteam/gruppe.js:248)",
    "tor": "dispoGruppeRepository.lesen",
-   "torOrt": "src/modules/dispoteam/gruppe.js:198",
+   "torOrt": "src/modules/dispoteam/gruppe.js:248",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6060,6 +6060,40 @@
    "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.lesen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|dispoGruppeRepository.profilSetzen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.profilSetzen, src/modules/dispoteam/gruppe.js:253)",
+   "tor": "dispoGruppeRepository.profilSetzen",
+   "torOrt": "src/modules/dispoteam/gruppe.js:253",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:dispoGruppeRepository.profilSetzen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.profilSetzen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|dispoGruppeRepository.senden#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",
@@ -6068,9 +6102,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.senden, src/modules/dispoteam/gruppe.js:202)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.senden, src/modules/dispoteam/gruppe.js:257)",
    "tor": "dispoGruppeRepository.senden",
-   "torOrt": "src/modules/dispoteam/gruppe.js:202",
+   "torOrt": "src/modules/dispoteam/gruppe.js:257",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6102,9 +6136,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.stumm, src/modules/dispoteam/gruppe.js:227)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.stumm, src/modules/dispoteam/gruppe.js:282)",
    "tor": "dispoGruppeRepository.stumm",
-   "torOrt": "src/modules/dispoteam/gruppe.js:227",
+   "torOrt": "src/modules/dispoteam/gruppe.js:282",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6136,9 +6170,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.vermerken, src/modules/dispoteam/gruppe.js:207)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.vermerken, src/modules/dispoteam/gruppe.js:262)",
    "tor": "dispoGruppeRepository.vermerken",
-   "torOrt": "src/modules/dispoteam/gruppe.js:207",
+   "torOrt": "src/modules/dispoteam/gruppe.js:262",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -6160,6 +6194,40 @@
     "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
    },
    "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.vermerken » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
+   "id": "2026-12-02|master|lesung|dispoGruppeRepository.zurueckziehen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#dispoGruppeRepository.zurueckziehen, src/modules/dispoteam/gruppe.js:283)",
+   "tor": "dispoGruppeRepository.zurueckziehen",
+   "torOrt": "src/modules/dispoteam/gruppe.js:283",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:dispoGruppeRepository.zurueckziehen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « dispoGruppeRepository.zurueckziehen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
    "id": "2026-12-02|master|lesung|distanzRepository.lesen#kontrolle",
@@ -8951,9 +9019,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.hatPushSubscription, src/modules/notifications/repository.js:2069)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.hatPushSubscription, src/modules/notifications/repository.js:2072)",
    "tor": "notificationsRepository.hatPushSubscription",
-   "torOrt": "src/modules/notifications/repository.js:2069",
+   "torOrt": "src/modules/notifications/repository.js:2072",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8987,9 +9055,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.istPushKetteBereit, src/modules/notifications/repository.js:2071)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.istPushKetteBereit, src/modules/notifications/repository.js:2074)",
    "tor": "notificationsRepository.istPushKetteBereit",
-   "torOrt": "src/modules/notifications/repository.js:2071",
+   "torOrt": "src/modules/notifications/repository.js:2074",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9021,9 +9089,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.list, src/modules/notifications/repository.js:1910)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.list, src/modules/notifications/repository.js:1913)",
    "tor": "notificationsRepository.list",
-   "torOrt": "src/modules/notifications/repository.js:1910",
+   "torOrt": "src/modules/notifications/repository.js:1913",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9060,9 +9128,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.meldungenVomTyp, src/modules/notifications/repository.js:1999)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notificationsRepository.meldungenVomTyp, src/modules/notifications/repository.js:2002)",
    "tor": "notificationsRepository.meldungenVomTyp",
-   "torOrt": "src/modules/notifications/repository.js:1999",
+   "torOrt": "src/modules/notifications/repository.js:2002",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9238,9 +9306,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.kataloge, src/modules/projekte/repository.js:590)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.kataloge, src/modules/projekte/repository.js:603)",
    "tor": "projekteRepository.kataloge",
-   "torOrt": "src/modules/projekte/repository.js:590",
+   "torOrt": "src/modules/projekte/repository.js:603",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9306,9 +9374,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.nachtraege, src/modules/projekte/repository.js:605)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#projekteRepository.nachtraege, src/modules/projekte/repository.js:618)",
    "tor": "projekteRepository.nachtraege",
-   "torOrt": "src/modules/projekte/repository.js:605",
+   "torOrt": "src/modules/projekte/repository.js:618",
    "lesung": true,
    "eingabe": {
     "lesung": []

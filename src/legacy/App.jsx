@@ -735,7 +735,7 @@ import { bedarfPrognose, stornoKaskade, mitBestand } from "../modules/material/b
 // Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
 // panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
 // memes accessoires et rend le meme evenement { target: { value } }.
-import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx"; import MaNav from "../modules/maTabbar/MaNav.jsx"; import { MA_NAV_NEU } from "../modules/maTabbar/maNavLogik.js"; /* 08.11 LAUF 4 B2 : navigation MA de la palette (.mx-tabbar / .mx-side), bascule MA_NAV_NEU avec repli sur l'ancienne barre */
+import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx"; import MaNav from "../modules/maTabbar/MaNav.jsx"; import { MA_NAV_NEU } from "../modules/maTabbar/maNavLogik.js"; import FilterSuche from "../modules/suche/FilterSuche.jsx"; /* 08.11 LAUF 4 B2 : navigation MA de la palette (.mx-tabbar / .mx-side), bascule MA_NAV_NEU avec repli sur l'ancienne barre */
 const MaterialMaBereich=faul(()=>import("../modules/material/components/MaterialMaBereich.jsx"));const MaterialMaEinstieg=faul(()=>import("../modules/maB3/MaterialMaEinstieg.jsx"));
 
 // ---------- V13: Sprachen (DE Standard · FR · EN · TR · PL · RO) ----------
@@ -12723,7 +12723,7 @@ function QuartalView({data,openWeek,anlegen}){
     return{weeks,rows,totals,archivAnzahl:archiv.length,zukunft};},[data,mitArchiv,archivGrenze,zukunftN]);
   const rows=grid.rows.filter(r=>r.name.toLowerCase().includes(q.toLowerCase()));
   return(<div className="dispo-quartal" data-anker="quartal">
-    <div className="plan-toolbar"><input className="inp search" placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
+    <div className="plan-toolbar"><FilterSuche label={tt("Mitarbeiter suchen")} platzhalter={tt("Mitarbeiter suchen …")} wert={q} setzen={setQ}/>
       <div className="conf-pill">{tt("Übersicht ·")} {rows.length} {tt("MA ·")} {grid.weeks.length} {tt("Wochen")}</div>
       {grid.archivAnzahl>0&&<button className={"btn-ghost sm"+(mitArchiv?" on":"")} onClick={()=>{archivAbrufen();setMitArchiv(v=>!v);}}
         title={tt("Wochen älter als 8 Wochen — automatisch archiviert, vollständig konsultierbar, nichts geht verloren")}>
@@ -15610,7 +15610,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
-  return(<div data-anker="matverfolgung" className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} engpass={engpass} total={total} wocheText={week?weekLabel(week):""}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
+  return(<div data-anker="matverfolgung" className="mat-mod" data-mat-seg={seg}><MaterialModulKopf seg={seg} setSeg={setSeg} mat={mat} week={week} engpass={engpass} total={total} wocheText={week?weekLabel(week):""}/><MaterialAusgabeRueckgabe mat={mat} weeks={data.weeks} week={week} teil="anfragen"/>{/* K1-AUSGABE-RUECKGABE : Neue Rückgaben von Mitarbeitern, oben */}
     <div className="plan-toolbar no-print">
       <div className="seg2 mat-reiter">
         <button className={seg==="woche"?"on":""} data-gruppe="planung" data-anker="mat-volet-woche" onClick={()=>setSeg("woche")}>{tt("Woche (bearbeiten)")}</button>
@@ -15655,7 +15655,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
               ligne à l'autre casserait l'alignement ; c'est la CELLULE qui
               reste vide hors ATWS. Même choix qu'au Wochenplan. */}
           <thead><tr><th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th/></tr></thead>
-          <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);const matZu=matMonatUrteil(matTagVon(bi,mi));return(<tr key={mi} data-anker="mat.position" title={matZu||undefined}>
+          <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);const matZu=matMonatUrteil(matTagVon(bi,mi));return(<tr key={mi} data-anker="mat.position" data-such-key={`pos:${bi}:${mi}`} title={matZu||undefined}>
             <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial||!!matZu} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;},m.tag??0,+e.target.value)}>
               {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
@@ -15865,7 +15865,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
       </div>}
       {inventar.length?<div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Artikel")}</th><th>{tt("Kategorie")}</th><th>{tt("Gruppe")}</th><th className="r">{tt("Gesamt")}</th><th className="r">{tt("Draußen")}</th><th className="r">{tt("Defekt")}</th><th className="r">{tt("Verfügbar")}</th><th className="r">{tt("Mindest")}</th><th className="r">{tt("Wert €")}</th><th>{tt("Standort")}</th><th className="no-print"/></tr></thead>
-        <tbody>{inventar.filter(a=>invLager==="alle"||artikelLager(a)===invLager).map(a=>(<tr key={a.id}>
+        <tbody>{inventar.filter(a=>invLager==="alle"||artikelLager(a)===invLager).map(a=>(<tr key={a.id} data-such-key={"artikel:"+a.id}>
           <td className="b">{artikelLager(a)==="buero"&&<span title={tt("Büro & Firmen-Inventar")}>🏢 </span>}{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
           <td className="fns">{tt(matKategorieLabel(a.kategorie))}</td>
           <td className="fns">{a.gruppe||"—"}<div><MaterialVerbrauchsart artikel={a} lesen={!kannMaterial} sperrGrund={kannMaterial?"":"Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen"} onSetzen={async(art,grund)=>{try{return await mat.verbrauchsartSetzen(a.id,art,{wer:akteurPerson(verlaufAkteur()),grund,rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});}catch(e){toast(tt(e&&e.message?e.message:String(e)),"err");throw e;}}}/></div></td>

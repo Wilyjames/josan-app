@@ -13,7 +13,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query"; import { lvCockpitLesen, lvCockpitStand, LV_COCKPIT_QK } from "../../projekte/lvCockpit.js";   // lv-lose L3
 // 01.10.2026 · S5 (concept DB, R13) — LE REGISTRE DES NICHTKONFORMITÄTEN DANS
 // LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
 // règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
@@ -178,7 +178,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
   const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
-  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const lohnZaehlt = useLohnPforte(data); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });   // GF-01 : la même carte que useFirmenErgebnisse   // 26.10.2026 : les entrées de la Statistik « Jahr »
+  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []); const st = useStatistik(); const lohnZaehlt = useLohnPforte(data); const fkQ = useFirmenQuellen(); const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() }); const lvQ = useQuery({ queryKey: LV_COCKPIT_QK, queryFn: lvCockpitLesen });   // GF-01 : la même carte que useFirmenErgebnisse   // 26.10.2026 : les entrées de la Statistik « Jahr »
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
@@ -291,7 +291,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       .filter((o) => o.ueberfaellig).length;
     const tuevFaellig = wartungFaellig(fp.fahrzeuge).length;
 
-    const kacheln = abteilungsKacheln({
+    const kacheln = abteilungsKacheln({ lvLose: lvCockpitStand(lvQ.data),
       einsatz: { schichten: week ? computeWeek(week).schichten : 0, unbestaetigt: ub.badge || 0 },
       kraftstoff: { betrag: kraftstoff, offen: kraftstoffOffen, belegeFehlen },
       fuhrpark: { kfzKosten: kfz, fahrzeuge: (fp.fahrzeuge || []).length, tuevFaellig },
@@ -358,7 +358,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, st.alleKosten, st.zuordnungen, st.einstellungen, st.echterKraftstoff, fkQ.data, lkQ.data, ezQ.data, lvQ.data, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
       qualis]);
 }

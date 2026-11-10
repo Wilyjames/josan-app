@@ -279,7 +279,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
             // graphie nommée pour « rangé, encore lisible » — la même que
             // `.drow.dim`, en version carte.
             return (
-              <div key={v.id} className={"uk-karte" + (beendet ? " uk-karte-dim" : "")} data-anker="verwaltung-unterkunft-vertrag" data-id={v.id}>
+              <div key={v.id} className={"uk-karte" + (beendet ? " uk-karte-dim" : "")} data-anker="verwaltung-unterkunft-vertrag" data-id={v.id} data-such-key={"vertrag:" + v.id}>
                 <div className="uk-kopf">
                   {/* n°328 : la carte et la boîte lisent la MÊME autorité —
                       deux façons de nommer la même chose finissent par

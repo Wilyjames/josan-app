@@ -785,8 +785,8 @@ describe("UNIT · les gardes, et le temoin positif de chacune", () => {
       [{ tag: "input", classes: ["bname-in"], attrs: {}, etat: ["focus", "focus-visible"] }],
       [{ tag: "textarea", classes: ["hinweis-in"], attrs: {}, etat: ["focus", "focus-visible"] }],
       [{ tag: "input", classes: ["k2-name"], attrs: {}, etat: ["focus", "focus-visible"] }],
-      [{ tag: "div", classes: ["fsearch-bar"], attrs: {} },
-        { tag: "input", classes: [], attrs: {}, etat: ["focus", "focus-visible"] }],
+      [{ tag: "div", classes: ["fsearch-bar"], attrs: {}, etat: ["focus-within"] }], // 09.11.2026 SUCHE-MODULE (A) :
+      // l anneau passe du champ a la barre (un seul anneau, celui de --fokus) ; c est la barre qu on mesure.
       [{ tag: "table", classes: ["tbl"], attrs: {} },
         { tag: "tr", classes: [], attrs: { tabindex: "0" }, etat: ["focus", "focus-visible"] }],
       [{ tag: "button", classes: ["chip-pick"], attrs: {}, etat: ["focus", "focus-visible"] }],

@@ -49,7 +49,7 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { schichtBereitsFreigegeben, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
+import { schichtBereitsFreigegeben, fahrtenDerAnfrage, fahrtenEinreichenFehler, fahrtenFreigabeFehler, fahrtenFreigegebenDer, fahrtenText, DOPPEL_FREIGABE_FEHLER, anfrageZeitpunkt, rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, freigabeStand, freigabeZielFehler, freigabeZieleAusserhalb, rueckforderungBetrag, belegBasis, zuordnungMitStatus } from "./logic.js"; import { sSeriell } from "../../lib/storage.js"; // 27.10.2026 (audit, défaut 8) : la carte des attributions s'écrit dans SA file (`zuordnungAendern`, fin de fichier)
 import { belegverlustPruefung } from "./plausibilitaet.js"; import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -415,7 +415,7 @@ function ueberwachungAvise(a, betrag) {   // 26.10 : les trois avis CONSTRUITS i
 async function torPruefen(anfrage) {
   const ids = [
     anfrage && anfrage.schichtId,
-    ...(((anfrage && anfrage.baustellen) || []).map((b) => b && b.schichtId)),
+    ...(((anfrage && anfrage.baustellen) || []).map((b) => b && b.schichtId)), ...fahrtenDerAnfrage(anfrage).map((f) => f.schichtId), // cs4n : chaque jour de la période
   ].filter(Boolean);
   if (!ids.length) return;
   let conf = null, conf2 = null;
@@ -620,7 +620,7 @@ const kv = {
     //  SCHICHT ne doit pas etre clos ».
     // ------------------------------------------------------------
     const jetzt = new Date().toISOString();
-    await monatsTor(monatDerAnfrage({ ...anfrage, createdAt: jetzt }));
+    await monatsTor(monatDerAnfrage({ ...anfrage, createdAt: jetzt })); const fahrtFehler = fahrtenEinreichenFehler(anfrage); if (fahrtFehler) throw new Error(fahrtFehler); // cs4n
     // BUGS-947 S152-8 — LA MAISON POSE L IDENTITE, PAS LE CLIENT. `...anfrage`
     // venait APRES `id`, `status` et `createdAt` : tout ce que l ecran — ou un
     // appel direct — envoyait sous ces trois noms les ECRASAIT. Une demande
@@ -633,7 +633,7 @@ const kv = {
       id: uid(), status: "eingereicht",
       createdAt: jetzt,   // le MEME instant que le verrou vient de juger
       betragVorschlag: anfrage.betragVorschlag == null ? null : rund2(anfrage.betragVorschlag),
-      betragFreigegeben: null,
+      betragFreigegeben: null, fahrtenFreigegeben: undefined, // cs4n : l'accord est au Manager seul
     };
     await sSet(FUELREQ_KEY, { ...S, anfragen: [...S.anfragen, neu] }); quittiert(geschrieben, neu);
     // Correctif 24.07 : une demande deposee n'alertait PERSONNE — le
@@ -1203,7 +1203,7 @@ const kv = {
   /** Miroir de la RPC anfrage_annehmen : notiz OBLIGATOIRE, betrag fixé par
    *  le gestionnaire (les DEUX montants restent stockés), transaction +
    *  Beleg 'fehlt', Aufrechnung du saldo négatif si freigeschaltet. */
-  async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null,
+  async annehmen({ anfrageId, betragFreigegeben, notiz, bearbeiter, freigegebenFuer = null, fahrtenFreigegeben = null,
                    rolle = null, schreibRechte = null, geschrieben: geschriebenArg = null, doppelGrund = null }, { geschrieben = geschriebenArg } = {}) {
     // S71 (05.09.2026) — le droit AVANT le magasin : un rôle à qui la maison
     // vient de retirer `kraftstoff` ne libère plus rien, sur sa session vivante.
@@ -1216,7 +1216,7 @@ const kv = {
     if (!clean(notiz)) throw new Error("Bearbeitungs-Notiz ist Pflicht (Dokumentation der Annahme)");
     // AUD-D11-401 (04.11.2026) : une Schicht déjà payée ne se paie pas une seconde fois
     // en silence — la seconde Freigabe exige un motif, qui entre dans la Notiz (Verlauf).
-    const schonFrei = schichtBereitsFreigegeben(S.anfragen, a);
+    const fahrtFehler = fahrtenFreigabeFehler(a, fahrtenFreigegeben); if (fahrtFehler) throw new Error(fahrtFehler); const fahrtenFrei = Array.isArray(a.fahrten) && a.fahrten.length ? (Array.isArray(fahrtenFreigegeben) ? fahrtenFreigegeben.map((f) => ({ schichtId: clean(f.schichtId), wege: +f.wege })) : fahrtenDerAnfrage(a).map((f) => ({ schichtId: f.schichtId, wege: f.wege }))) : undefined; const schonFrei = schichtBereitsFreigegeben(S.anfragen, fahrtenFrei ? { ...a, fahrten: fahrtenFrei } : a); // cs4n : l'accord est TOUJOURS écrit par le Manager (défaut = tout ce qui est demandé)
     if (schonFrei && !clean(doppelGrund))
       throw new Error(`${DOPPEL_FREIGABE_FEHLER} (${euro(rund2(schonFrei.betragFreigegeben ?? 0))})`);
     if (schonFrei) notiz = `${clean(notiz)} · Zweite Freigabe für dieselbe Schicht: ${clean(doppelGrund)}`;
@@ -1266,7 +1266,7 @@ const kv = {
       ...S,
       anfragen: S.anfragen.map((x) => x.id === anfrageId
         ? { ...x, status: "angenommen", betragFreigegeben: betrag, bearbeitungNotiz: clean(notiz), bearbeiter: bearbeiter || null,
-            freigegebenFuer: (Array.isArray(freigegebenFuer) && freigegebenFuer.length) ? freigegebenFuer : null }
+            freigegebenFuer: (Array.isArray(freigegebenFuer) && freigegebenFuer.length) ? freigegebenFuer : null, fahrtenFreigegeben: fahrtenFrei }
         : x),
       transaktionen: [...S.transaktionen, tx],
       belege: [...S.belege, beleg],
@@ -1305,7 +1305,7 @@ const kv = {
         + (weicht ? ` Abweichung zum Vorschlag (${euro(a.betragVorschlag)}): `
           + `${abw > 0 ? "+" : ""}${euro(abw)} — Grund: ${clean(notiz)}` : "")
         + (aufrechnung > 0 ? ` Aufrechnung offener Differenzen: ${euro(aufrechnung)}.` : "")
-        + " Bitte Tankbeleg einreichen.",
+        + (fahrtenFrei ? ` Freigegeben für: ${fahrtenText(fahrtenFreigegebenDer({ ...a, status: "angenommen", fahrtenFreigegeben: fahrtenFrei }), { immer: true })}.` : "") + " Bitte Tankbeleg einreichen.",
       ziel: { tab: "antr" } });
     await meldeAlle([anMa, ...ueberwachungAvise(a, betrag)]);
     // JOSAN-P1-021 — l'ACCEPTATION non plus n'entrait pas au Verlauf. C'est

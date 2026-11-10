@@ -128,8 +128,13 @@ describe("KOORDINATION · C-14 — chaque Kachel d'Abteilung mène à son écran
   it("chaque destination est une vue du menu — pas un nom inventé", () => {
     // Les clés lues dans NAVG (legacy/App.jsx l.1519 sq.) le jour du chantier.
     const VUES = ["unbest", "fuel", "fzliste", "dokumente", "lohnauto", "ln",
-      "material", "rentab"];
+      "material", "rentab",
+      // lv-lose L3 (09.11.2026, Wilfrid) : la tuile « LV & Nachträge » ouvre
+      // « Projekte & Nachträge » — une vue du menu, vérifiée ci-dessous dans NAVG.
+      "projekte"];
     for (const v of Object.values(ABTEILUNG_VIEW)) expect(VUES, v).toContain(v);
+    const app = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(app, "« projekte » est une vue de NAVG").toMatch(/\["projekte","Projekte & Nachträge"/);
   });
 
   it("le `cursor:\"default\"` écrit à la main ne s'applique plus qu'aux cartes sans porte", () => {

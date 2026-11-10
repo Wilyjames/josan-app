@@ -8,7 +8,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import PdfSeiten from "../../../components/PdfSeiten.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
@@ -534,9 +534,9 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 toujours (styles.js:83) et n'était utilisée nulle part : trois
                 écrans réinventaient chacun leur largeur. Le champ de recherche
                 du Datencenter et celui du DokumentWaehler sont LE MÊME champ. */}
-            <input className="inp search" value={dz.suche}
-              onChange={(e) => dz.setSuche(e.target.value)}
-              placeholder={volltext ? tt("Suchen: A-Nummer, AKTE, KW, Kennzeichen, Betrag, Text …") : tt("Suchen: Name, Zuordnung, Person …")} />
+            <FilterSuche label={tt("Suche")} wert={dz.suche}
+              setzen={dz.setSuche}
+              platzhalter={volltext ? tt("Suchen: A-Nummer, AKTE, KW, Kennzeichen, Betrag, Text …") : tt("Suchen: Name, Zuordnung, Person …")} />
             {/* WORTLAUT 455, LOT D (§10 « Retrouver ») : la recherche qui
                 comprend les mots de la maison et lit le texte des pièces. */}
             <button className={"btn-ghost sm dc-tap" + (volltext ? " fp-typ-on" : "")} aria-pressed={volltext}

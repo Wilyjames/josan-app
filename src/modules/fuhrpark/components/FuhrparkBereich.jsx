@@ -81,7 +81,7 @@ import { periodeGrundKlaeren } from "../periodeGrund.js";
 // 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
-import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
+import { PostfachDownload } from "../../dokumentation/components/DokumentationBereich.jsx"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import FuhrparkSuche from "../suche/FuhrparkSuche.jsx"; import ListenFilter from "../../gemeinsam/ListenFilter.jsx"; import { listePasst } from "../../gemeinsam/modulSuche.js"; import { useFuhrparkFilter } from "../suche/useFuhrparkFilter.js"; import { fahrzeugFelder, postfachFelder, ereignisFelder, protokollFelder, fuehrerscheinFelder, versicherungFelder, kostenFelder, fahrtenFelder } from "../suche/listenFelder.js"; import { rufSchluessel } from "../rufSchluessel.js";
 
 const lKm = (v) => `${String(v).replace(".", ",")} l/100 km`;
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -207,7 +207,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
   const periode = laufendePeriodeDesFahrers(zuordnungen, f, heuteIso());
 
   return (
-    <div className={"kf-item " + st.farbe} data-anker="fp.fahrzeug">
+    <div className={"kf-item " + st.farbe} data-anker="fp.fahrzeug" data-fuhrpark-key={f.id}>
       <div className="kf-item-h">
         <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
@@ -435,7 +435,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
 }
 
 function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
-  const [form, setForm] = useState(null);
+  const [form, setForm] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, mitarbeiter);
   const loeschen=async(f)=>{
     // Cascade : le véhicule emporte ses affectations, ses événements, ses coûts.
     // 04.09.2026 (règle 1 de Wilfrid) — la boîte disait la cascade mais jamais
@@ -538,13 +538,13 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
         </div>}
         {!fp.laedt && !fp.fahrzeuge.length && !form &&
           <div className="hint">{tt("Noch keine Fahrzeuge — lege das erste an.")}</div>}
-        <div className="kf-liste">
+        {fp.fahrzeuge.length > 0 && <ListenFilter lf={lf} label={tt("Fahrzeuge filtern")} platzhalter={tt("Kennzeichen, Modell, Fahrer …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}<div className="kf-liste">
           {/* Nouveau véhicule : formulaire en tête. ÉDITION : le formulaire
               remplace la carte cliquée (42 véhicules → plus de remontée en
               haut de page pour modifier le dernier de la liste). */}
           {form && !form.id && <FahrzeugFormular start={form} speichern={fp.speichern}
             schliessen={() => setForm(null)} toast={toast} />}
-          {fp.fahrzeuge.map((f) => (
+          {fp.fahrzeuge.filter((f) => (form && form.id === f.id) || lf.passt(f)).map((f) => (
             form && form.id === f.id
               ? <FahrzeugFormular key={f.id} start={form} speichern={fp.speichern}
                   schliessen={() => setForm(null)} toast={toast} />
@@ -706,7 +706,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
   const [pBis, setPBis] = useState("");
   const [editId, setEditId] = useState(null);   // période en cours d'édition
   const [eVon, setEVon] = useState("");
-  const [eBis, setEBis] = useState("");   const pRufRef = useRef(null), pRuf = () => (pRufRef.current = pRufRef.current || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));   // Lot 11 (05.11.2026) : la clef de CET envoi de période, frappée au premier clic, gardée jusqu'au succès (idiome `ereignisSpeichern`)
+  const [eBis, setEBis] = useState("");   const pRufRef = useRef(null), pRuf = () => (pRufRef.current = pRufRef.current || rufSchluessel());   // Lot 11 (05.11.2026) : la clef de CET envoi de période, frappée au premier clic, gardée jusqu'au succès (idiome `ereignisSpeichern`)
   const ma = (mitarbeiter || []).find((m) => m.id === f.mitarbeiterId) || null;
   const eintraege = historieVon(zuordnungen, f.id);
   const offene = eintraege.find((z) => !z.bis);
@@ -947,9 +947,9 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
 // ---- Wortlaut 23.07 (1) : FÜHRERSCHEIN-DATENBANK — contrôle du permis de
 //      chaque Mitarbeiter avant toute remise de véhicule. ----
 function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
-  const [q, setQ] = useState("");
+  const lf = useFuhrparkFilter(mitarbeiter, fuehrerscheinFelder, fp, null);   // 09.11 (LAUF 4, FUHRPARK-SUCHE) : la recherche « Mitarbeiter suchen » parle la grammaire du module
   const [edit, setEdit] = useState(null); // {maId,nummer,klasse,gueltigBis}
-  const liste = (mitarbeiter || []).filter((m) => !q || clean(m.name).toLowerCase().includes(clean(q).toLowerCase()));
+  const liste = lf.liste;
   // n°333 : le compteur parle des HOMMES du tableau, pas des clés du magasin.
   const bestand = fuehrerscheinBestand(fp.fuehrerscheine, mitarbeiter);
   const speichern = async () => {
@@ -973,7 +973,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
           {bestand.verwaist > 0 && <span className="kf-chip orange" title={bestand.verwaisteIds.join(", ")}>
             {bestand.verwaist} {tt("Einträge ohne Mitarbeiter")}</span>}
         </div>
-        <LeseFeld className="inp search" style={{ margin: "8px 0" }} placeholder={tt("Mitarbeiter suchen …")} value={q} onChange={(e) => setQ(e.target.value)} />
+        <ListenFilter lf={lf} label={tt("Mitarbeiter suchen")} platzhalter={tt("Mitarbeiter suchen …")} einheit={["Mitarbeiter", "Mitarbeiter"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />
         {edit && <div className="kf-item blau rf-fuhrpark-form" style={{ marginBottom: 8 }}>
           <div className="fp-form">
             <label className="lbl">{tt("Führerschein-Nr.")} *<input className="inp" value={edit.nummer || ""} onChange={(e) => setEdit({ ...edit, nummer: e.target.value })} /></label>
@@ -1005,7 +1005,7 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
           <tbody>{liste.map((m) => {
             const f = (fp.fuehrerscheine || {})[m.id];
             const st = fuehrerscheinStatus(f);
-            return (<tr key={m.id} data-anker="fuhrpark-fuehrerschein-datenbank" data-id={m.id}>
+            return (<tr key={m.id} data-anker="fuhrpark-fuehrerschein-datenbank" data-id={m.id} data-fuhrpark-key={m.id}>
               <td className="b" data-l={tt("Mitarbeiter")}>{m.name}</td>
               <td className="mono fns" data-l={tt("Nr.")}>{f?.nummer || "—"}</td>
               <td className="fns" data-l={tt("Klasse")}>{f?.klasse || "—"}</td>
@@ -1202,7 +1202,7 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
 }
 
 // ---- Wortlaut 23.07 (2)+(5) : Protokolle Übernahme/Rückgabe signés ----
-function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = "" }) {
+function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = "", q = "" }) {
   const [vorschau, setVorschau] = useState(null);
   // 04.09.2026, constructeur B — DIGNITÉ. Le procès-verbal SIGNÉ attribue ou
   // libère un véhicule, grave un kilométrage et porte une clause
@@ -1230,7 +1230,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
       else toast && toast(tt("Unterschrift nicht gefunden"), "err");
     } catch (err) { toast && toast(tt(err && err.message ? err.message : "Unterschrift nicht gefunden"), "err"); }
   };
-  const liste = [...(fp.protokolle || [])].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 60);
+  const liste = [...(fp.protokolle || [])].filter((p) => listePasst(protokollFelder(p, fp), q)).sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 60);
   if (!liste.length) return null;
   return (
     <section className="sec" data-anker="fp.protokolle">
@@ -1265,7 +1265,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
 // ---- Wortlaut 23.07 (9) : MENUS PRINCIPAUX — Übergabe-Protokolle,
 //      Fahrzeugpostfach et Führerscheine sont des vues à part entière. ----
 function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null, akteur = "" }) {
-  const [protFz, setProtFz] = useState(null);
+  const [protFz, setProtFz] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, mitarbeiter);
   const [postfach, setPostfach] = useState(null);
   const maVon = (id) => (mitarbeiter || []).find((m) => m.id === id) || null;
   const offeneAnfragen = (fp.fahrzeugAnfragen || []).filter((a) => a.status === "offen");
@@ -1320,8 +1320,8 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
         <span className="sec-t">{tt("ÜBERGABE / RÜCKGABE JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Übergabe und Rückgabe finden im Betrieb statt: Protokoll in der App, Unterschrift auf dem Telefon — oder das PAPIER-Protokoll hier hochladen. Der QR am Fahrzeug erlaubt die Übernahme, wenn der Manager nicht da ist.")}</div>
-        <div className="kf-liste" style={{ marginTop: 10 }}>
-          {fp.fahrzeuge.map((f) => {
+        <ListenFilter lf={lf} label={tt("Fahrzeuge und Protokolle filtern")} platzhalter={tt("Kennzeichen, Fahrer, Übernahme …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} /><div className="kf-liste" style={{ marginTop: 10 }}>
+          {lf.liste.map((f) => {
             const fahrer = f.mitarbeiterId ? maVon(f.mitarbeiterId) : null;
             // DÉFAUT n°331 : c'est ICI qu'on choisit la voiture dont on remet
             // les clés — et un TÜV dépassé de 21 jours s'affichait EXACTEMENT
@@ -1353,7 +1353,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
         </div>
       </div>
     </section>
-    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} />
+    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
         écran EST celui du Fuhrpark — la SIGNATURE du protocole nomme donc son
         rôle (wer="Fuhrpark-Manager", juste en dessous), et le flux QR
@@ -1386,18 +1386,18 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
 }
 
 function PostfachTab({ fp, toast, drole = "", akteur = "" }) {
-  const [postfach, setPostfach] = useState(null);
+  const [postfach, setPostfach] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, postfachFelder, fp, null);
   return (<>
     <section className="sec rf-fuhrpark rf-fuhrpark-postfach">
       <div className="sec-h"><span className="sec-n">{secIkone("📮")}</span>
         <span className="sec-t">{tt("FAHRZEUGPOSTFACH — JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Jedes Fahrzeug hat sein Postfach: ALLE Dokumente des Autos an einem Ort — Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen.")}</div>
-        <div className="kf-liste fp-postfach-liste" style={{ marginTop: 10 }}>
-          {fp.fahrzeuge.map((f) => {
+        <ListenFilter lf={lf} label={tt("Postfächer filtern")} platzhalter={tt("Kennzeichen, Modell, Dokument …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} /><div className="kf-liste fp-postfach-liste" style={{ marginTop: 10 }}>
+          {lf.liste.map((f) => {
             const n = (fp.dokumente || []).filter((d) => d.fahrzeugId === f.id).length;
             return (
-              <div key={f.id} className="kf-item">
+              <div key={f.id} className="kf-item" data-fuhrpark-key={f.id}>
                 <div className="kf-item-h fp-postfach-kopf"><b className="kf-item-t"><LinienIcon name="auto" size={16} className="zeile-ic" /> {f.kennzeichen}{f.name ? ` · ${f.name}` : ""}</b>
                   <span className="grow" />
                   <span className={"kf-chip " + (n ? "blau" : "grau")}>{n} {tt("Dokument(e)")}</span>
@@ -1421,7 +1421,7 @@ function PostfachTab({ fp, toast, drole = "", akteur = "" }) {
 // téléchargement du dossier laisse sa ligne au journal AVEC le rôle de celui
 // qui l'emporte, ici comme dans les trois autres onglets.
 function AdacTab({ fp, toast, drole = "", akteur = "" }) {
-  const [edit, setEdit] = useState(null); // {id, adac, adacNummer, adacBis}
+  const [edit, setEdit] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, null); // edit = {id, adac, adacNummer, adacBis}
   const [postfach, setPostfach] = useState(null);
   const mit = (fp.fahrzeuge || []).filter((f) => f.adac).length;
   const speichern = async () => {
@@ -1435,8 +1435,8 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
         <span className="sec-t">{tt("ADAC-SCHUTZ — ÜBERSICHT")} ({mit}/{(fp.fahrzeuge || []).length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Welche Fahrzeuge haben bereits ADAC? Hier abhaken, Nr./Gültigkeit erfassen — und den ADAC-Ausweis direkt ins Fahrzeugpostfach hochladen.")}</div>
-        <div className="kf-liste" style={{ marginTop: 10 }}>
-          {(fp.fahrzeuge || []).map((f) => (
+        <ListenFilter lf={lf} label={tt("Fahrzeuge filtern")} platzhalter={tt("Kennzeichen, Modell, ADAC-Nr. …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} /><div className="kf-liste" style={{ marginTop: 10 }}>
+          {lf.liste.map((f) => (
             <div key={f.id} className={"kf-item " + (f.adac ? "gruen" : "orange")}>
               <div className="kf-item-h">
                 <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
@@ -1474,7 +1474,7 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
 
 function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRechte = null }) {
   const [protFz, setProtFz] = useState(null);
-  const [postfach, setPostfach] = useState(null); // {f, artStart}
+  const [postfach, setPostfach] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, mitarbeiter); // postfach = {f, artStart}
   return (<>
     <FuehrerscheinPanel fp={fp} mitarbeiter={mitarbeiter} toast={toast} />
     {/* Konzept Optimierung 08.08 §4.1 — QUEL VÉHICULE POUR CE TRAJET.
@@ -1487,9 +1487,9 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
         <span className="sec-t">{tt("ZUORDNUNG — AUTO ↔ MITARBEITER")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Wer fährt welches Fahrzeug — und in WELCHEM Zeitraum? Fahrer wechseln schnell: jede Zuordnung trägt einen Gültigkeitszeitraum (von→bis), die Historie sagt, wer wann fuhr. „Fahrten je Fahrzeug“ und der Verbrauch nutzen die zum Fahrtdatum gültige Zuordnung. Die offene Periode liefert das Standard-Fahrzeug im Wochenplan (Spalte „mit Auto“) und für die Kraftstoff-Anfrage.")}</div>
-        <div className="kf-liste" style={{ marginTop: 10 }}>
-          {fp.fahrzeuge.map((f) => (
-            <div key={f.id}>
+        <ListenFilter lf={lf} label={tt("Fahrzeuge filtern")} platzhalter={tt("Kennzeichen, Modell, Fahrer …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} /><div className="kf-liste" style={{ marginTop: 10 }}>
+          {lf.liste.map((f) => (
+            <div key={f.id} data-fuhrpark-key={f.id}>
               <ZuordnungKarte f={f} zuordnungen={fp.zuordnungen}
                 mitarbeiter={mitarbeiter} fuehrerscheine={fp.fuehrerscheine} zuordnen={fp.zuordnen}
                 zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
@@ -1509,7 +1509,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
         </div>
       </div>
     </section>
-    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} />
+    <ProtokollListe fp={fp} toast={toast} drole={drole} schreibRechte={schreibRechte} akteur={akteur} q={lf.q} />
     {/* Q58 (02.09.2026) : la Rückgabe ne se signe plus par n'importe qui. Cet
         écran EST celui du Fuhrpark — la SIGNATURE du protocole nomme donc son
         rôle (wer="Fuhrpark-Manager", juste en dessous), et le flux QR
@@ -1532,13 +1532,13 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
 //  ④ TÜV & Wartung — Erinnerungen J-60 / J-30
 // ============================================================
 function WartungTab({ fp, toast, nurLesen = false }) {
-  const now = new Date();
-  const faellig = wartungFaellig(fp.fahrzeuge, now);
+  const now = new Date(); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, null); const lfPasst = lf.passt;
+  const faellig = wartungFaellig(fp.fahrzeuge, now).filter((x) => lf.passt(x.fahrzeug));
   const alle = useMemo(() => [...fp.fahrzeuge]
-    .filter((f) => f.tuevBis)
-    .sort((a, b) => String(a.tuevBis).localeCompare(String(b.tuevBis))), [fp.fahrzeuge]);
+    .filter((f) => f.tuevBis && lfPasst(f))
+    .sort((a, b) => String(a.tuevBis).localeCompare(String(b.tuevBis))), [fp.fahrzeuge, lfPasst]);
   const wartungen = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge)
-    .filter((e) => e.typ === "wartung" || e.typ === "tuev").slice(0, 8), [fp.ereignisse, fp.fahrzeuge]);
+    .filter((e) => (e.typ === "wartung" || e.typ === "tuev") && listePasst(ereignisFelder(e, fp), lf.q)).slice(0, 8), [fp, lf.q]);
 
   // 04.09.2026 (règle 2 de Wilfrid) — audit C-8 / C-9 : ces deux listes de
   // tuiles nommaient un problème (TÜV qui expire, entretien coûteux) et ne
@@ -1569,7 +1569,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
   };
 
   return (
-    <div className="kf-lt rf-fuhrpark rf-fuhrpark-wartung" data-anker="fzwartung">
+    <div className="kf-lt rf-fuhrpark rf-fuhrpark-wartung" data-anker="fzwartung">{/* 09.11 Wilfrid (hotfix) : « 2 barres de recherche, efface 1 » — la recherche du module (en tête) suffit ; plus de filtre de liste ici */}
       <section className="sec" data-anker="fp.tuev-faellig">
         <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
@@ -1616,7 +1616,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
                 {alle.map((f) => {
                   const w = tuevWartungInfo(f.tuevBis, now);
                   return (
-                    <tr key={f.id}>
+                    <tr key={f.id} data-fuhrpark-key={f.id}>
                       <td className="b" data-label={tt("Fahrzeug")}>{f.typ === "bus" ? "🚐 " : "🚗 "}{f.kennzeichen}{f.name ? " · " + f.name : ""}</td>
                       <td data-label={tt("Status")}><span className={"kf-chip " + statusInfo(f.status).farbe}>{tt(statusInfo(f.status).label)}</span></td>
                       <td data-label={tt("TÜV bis")}>{tagLbl(f.tuevBis)}</td>
@@ -1676,7 +1676,7 @@ function EreignisseTab({ fp, toast }) {
   const [busy, setBusy] = useState(false);
   const [fzFilter, setFzFilter] = useState("");
   const list = useMemo(() => ereignisseAngereichert(fp.ereignisse, fp.fahrzeuge, fzFilter || null),
-    [fp.ereignisse, fp.fahrzeuge, fzFilter]);
+    [fp.ereignisse, fp.fahrzeuge, fzFilter]); const lf = useFuhrparkFilter(list, ereignisFelder, fp, null);
   const summe = ereignisseKosten(fp.ereignisse);
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
   // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
@@ -1802,7 +1802,7 @@ function EreignisseTab({ fp, toast }) {
         <div className="conf-pill" style={{ display: "inline-block", marginBottom: 10 }}>
           {tt("Kosten gesamt")}: {euro(summe)} · {tt("Eine Reparatur, die unter Kfz-Kosten diesem Ereignis zugeordnet ist, zählt in der Statistik nur einmal")}{/* AUD-D10-308 (04.11.2026) : « zusätzlich » annonçait le double comptage */}
         </div>
-        <div style={{ marginBottom: 10 }}>
+        <ListenFilter lf={lf} label={tt("Ereignisse filtern")} platzhalter={tt("Kennzeichen, Art, Beschreibung …")} einheit={["Ereignis", "Ereignisse"]} Eingabe={LeseFeld} Knopf={LeseKnopf} /><div style={{ marginBottom: 10 }}>
           <label className="lbl" style={{ display: "inline-block" }}>{tt("Filter Fahrzeug")}
             <JosanWahl className="inp" value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>
               <option value="">{tt("— alle Fahrzeuge —")}</option>
@@ -1839,7 +1839,7 @@ function EreignisseTab({ fp, toast }) {
 
         {!list.length && <div className="hint">{tt("Keine Ereignisse.")}</div>}
         <div className="kf-liste">
-          {list.map((e) => {
+          {lf.liste.map((e) => {
             const info = ereignisTypInfo(e.typ);
             // BALAYAGE n°329 — même lecteur aveugle : la liste des Ereignisse
             // range elle aussi le futur et le passé sous le même libellé.
@@ -1921,7 +1921,7 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
   const proFz = useMemo(() => fahrtenJeFahrzeug({
     fahrzeuge: fp.fahrzeuge, mitarbeiter, einsaetze, anfragen: lt.anfragen, zuordnungen: fp.zuordnungen,
     periode: periode === "alle" ? "monat" : periode, ankerIso,
-  }), [fp.fahrzeuge, mitarbeiter, einsaetze, lt.anfragen, fp.zuordnungen, periode, ankerIso]);
+  }), [fp.fahrzeuge, mitarbeiter, einsaetze, lt.anfragen, fp.zuordnungen, periode, ankerIso]); const lf = useFuhrparkFilter(proFz, fahrtenFelder, fp, mitarbeiter);
 
   const gesamt = proFz.reduce((s, x) => ({
     anzahl: s.anzahl + x.summe.anzahl, km: s.km + x.summe.km, betrag: s.betrag + x.summe.betrag,
@@ -1960,8 +1960,8 @@ function FahrtenTab({ fp, mitarbeiter, data }) {
           </div>
         </div>
       </section>
-
-      {proFz.map(({ fahrzeug: f, fahrten, summe }) => (
+      <ListenFilter lf={lf} label={tt("Fahrzeuge filtern")} platzhalter={tt("Kennzeichen, Modell, Mitarbeiter …")} einheit={["Fahrzeug", "Fahrzeuge"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />
+      {lf.liste.map(({ fahrzeug: f, fahrten, summe }) => (
         <section className="sec" key={f.id}>
           <div className="sec-h"><span className="sec-n">{secIkone(f.typ === "bus" ? "🚐" : "🚗")}</span>
             <span className="sec-t">{f.kennzeichen}{f.name ? " · " + f.name : ""} ({summe.anzahl})</span>
@@ -2011,7 +2011,7 @@ function VersicherungTab({ fp, toast }) {
   const [form,setForm]=useState(null);
   const vsRef=useFormularSichtbar(!!form);
   const byId=useMemo(()=>new Map(fp.fahrzeuge.map((f)=>[f.id,f])),[fp.fahrzeuge]);
-  const rows=useMemo(()=>[...(fp.versicherungen||[])].sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||""))),[fp.versicherungen]);
+  const rows=useMemo(()=>[...(fp.versicherungen||[])].sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||""))),[fp.versicherungen]); const lf=useFuhrparkFilter(rows,versicherungFelder,fp,null);
   const summe=rows.reduce((s,v)=>s+(Number(v.beitrag)||0)+(Number(v.beitragBisJanuar)||0),0);
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
   // premier clic, gardee tant que la police n'a pas ete ecrite : un double
@@ -2047,7 +2047,7 @@ function VersicherungTab({ fp, toast }) {
     <div className="sec-h"><span className="sec-n">{secIkone("🛡️")}</span><span className="sec-t">{tt("FAHRZEUGVERSICHERUNG")} ({rows.length})</span><span className="grow"/>
       {!form&&<button className="btn-ghost sm no-print" style={{margin:"0 12px"}} onClick={()=>setForm({fahrzeugId:fp.fahrzeuge[0]?.id||"",kennzeichen:fp.fahrzeuge[0]?.kennzeichen||"",versicherungsnummer:"",von:"",bis:"",beitrag:"",status:"aktiv",beitragBisJanuar:"",statusBisJanuar:""})}>＋ {tt("Versicherung")}</button>}</div>
     <div className="sec-b">
-      <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
+      <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>{rows.length>0&&<ListenFilter lf={lf} label={tt("Versicherungen filtern")} platzhalter={tt("Kennzeichen, Versicherungsnummer …")} einheit={["Versicherung", "Versicherungen"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
       {form&&<div ref={vsRef} className="kf-item blau rf-fuhrpark-form" style={{margin:"12px 0"}} data-anker="fuhrpark-versicherung-anlegen"><div className="fp-form">
         <label className="lbl">{tt("Fahrzeug")} *<JosanWahl className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}</JosanWahl></label>
@@ -2063,7 +2063,7 @@ function VersicherungTab({ fp, toast }) {
           620 px la ligne devient une carte nommee (`data-l`), au bureau rien
           ne change. */}
       <div className="table-scroll tbl-karten" style={{marginTop:10}}><table className="tbl"><thead><tr><th>{tt("Fahrzeug")}</th><th>{tt("Versicherungsnummer")}</th><th>{tt("Zeitraum")}</th><th className="r">{tt("Beitrag")}</th><th className="r">{tt("Bis Januar")}</th><th>{tt("Status")}</th><th/></tr></thead><tbody>
-        {rows.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
+        {lf.liste.map((v)=>{const f=byId.get(v.fahrzeugId);return <tr key={v.id} data-fuhrpark-key={v.id}><td className="b" data-l={tt("Fahrzeug")}><LinienIcon name="auto" size={16} className="zeile-ic" /> {f?.kennzeichen||v.kennzeichen||"—"}{f?.name?" · "+f.name:""}</td><td data-l={tt("Versicherungsnummer")}>{v.versicherungsnummer||"—"}</td><td data-l={tt("Zeitraum")}>{v.von?tagLbl(v.von):"—"} → {v.bis?tagLbl(v.bis):"—"}</td><td className="r b" data-l={tt("Beitrag")}>{euro(v.beitrag||0)}</td><td className="r" data-l={tt("Bis Januar")}>{euro(v.beitragBisJanuar||0)}</td><td data-l={tt("Status")}><span className="kf-chip gruen">{tt(v.status||"aktiv")}</span></td><td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={()=>setForm({...v})}>✎</button> <button className="linkbtn del" data-anker="fuhrpark-versicherung-loeschen" data-id={v.id} onClick={()=>loeschen(v)}>🗑</button></td></tr>;})}
       </tbody></table></div>
     </div>
   </section>;
@@ -2077,7 +2077,7 @@ function KfzKostenTab({ fp, toast }) {
   const kkRef = useFormularSichtbar(!!form);
   const summe = kfzKostenSumme(fp.kfzKosten);
   const nachArt = useMemo(() => kfzKostenNachArt(fp.kfzKosten), [fp.kfzKosten]);
-  const rows = useMemo(() => kfzKostenAngereichert(fp.kfzKosten, fp.fahrzeuge), [fp.kfzKosten, fp.fahrzeuge]);
+  const rows = useMemo(() => kfzKostenAngereichert(fp.kfzKosten, fp.fahrzeuge), [fp.kfzKosten, fp.fahrzeuge]); const lf = useFuhrparkFilter(rows, kostenFelder, fp, null);
   // 14.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DE CET ENVOI. Frappee au
   // premier clic, gardee tant que l'envoi n'a pas reussi : un double clic, un
   // F5 pendant l'envoi ou un rejeu de la file hors-ligne repart avec la MEME
@@ -2167,7 +2167,7 @@ function KfzKostenTab({ fp, toast }) {
           </div>
         )}
 
-        {!rows.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Noch keine Kfz-Kosten.")}</div>}
+        {!rows.length && <div className="hint" style={{ marginTop: 10 }}>{tt("Noch keine Kfz-Kosten.")}</div>}{rows.length > 0 && <ListenFilter lf={lf} label={tt("Kosten filtern")} platzhalter={tt("Kennzeichen, Kostenart, Bezeichnung …")} einheit={["Position", "Positionen"]} Eingabe={LeseFeld} Knopf={LeseKnopf} />}
         {/* 05.09.2026, vague PREMIUM (loi II) — la colonne qu on vient lire
             ici est le MONTANT, et c etait la derniere du glissement. Sous
             620 px chaque position devient une carte nommee. */}
@@ -2175,7 +2175,7 @@ function KfzKostenTab({ fp, toast }) {
           <table className="tbl">
             <thead><tr><th>{tt("Kostenart")}</th><th>{tt("Fahrzeug")}</th><th>{tt("Bezeichnung")}</th><th>{tt("Datum")}</th><th className="r">{tt("Betrag")}</th><th /></tr></thead>
             <tbody>
-              {rows.map((p) => (
+              {lf.liste.map((p) => (
                 <tr key={p.id} data-fuhrpark-key={p.id}>
                   <td className="b" data-l={tt("Kostenart")}>{tt(kfzKostenArtLabel(p.art))}</td>
                   <td data-l={tt("Fahrzeug")}>{p.fahrzeugId ? "🚗 " + p.kennzeichen + (p.fahrzeugName ? " · " + p.fahrzeugName : "") : tt("Flotte")}</td>
@@ -2334,9 +2334,9 @@ export default function FuhrparkBereich({ view, mitarbeiter, data, toast, drole 
     }
   })();
 
-  if (!nurLesen) return inhalt;
+  const kopf = <FuhrparkSuche fp={fp} mitarbeiter={ma} view={view} dokArtLabel={dokArtLabel} />; if (!nurLesen) return <>{kopf}{inhalt}</>;
   return (
-    <div>
+    <div>{kopf}
       <div className="hint" style={{ marginBottom: 8 }}>
         👁 {tt("Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern.")}
       </div>

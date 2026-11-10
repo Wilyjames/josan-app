@@ -842,9 +842,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:203)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:209)",
    "tor": "abwesenheitTor.zurueckziehen",
-   "torOrt": "src/modules/abwesenheit/repository.js:203",
+   "torOrt": "src/modules/abwesenheit/repository.js:209",
    "eingabe": {
     "maId": "m15",
     "typ": "urlaub",
@@ -873,7 +873,7 @@
      "porte": "abwesenheitTor.zurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:208",
+     "zeile": "src/modules/abwesenheit/repository.js:214",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -902,9 +902,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:203)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:209)",
    "tor": "abwesenheitTor.zurueckziehen",
-   "torOrt": "src/modules/abwesenheit/repository.js:203",
+   "torOrt": "src/modules/abwesenheit/repository.js:209",
    "eingabe": {
     "maId": "m15",
     "typ": "urlaub",
@@ -960,7 +960,7 @@
      "porte": "abwesenheitTor.zurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:310",
+     "zeile": "src/modules/abwesenheit/repository.js:316",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -968,7 +968,7 @@
      "porte": "abwesenheitTor.zurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:207",
+     "zeile": "src/modules/abwesenheit/repository.js:213",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -978,7 +978,7 @@
      "porte": "abwesenheitTor.zurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:209",
+     "zeile": "src/modules/abwesenheit/repository.js:215",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la même ligne, la porte relit la liste fraîche, voit SA reprise déjà posée (storniert, zurueckgezogenVon = lui) et rend { ok: true, unveraendert: true } sans écrire ; une ligne stornée par la Disposition, elle, reste close (entschieden: true)",
@@ -988,7 +988,7 @@
      "porte": "abwesenheitTor.zurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:234",
+     "zeile": "src/modules/abwesenheit/repository.js:240",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "antrag_zurueckgezogen",
@@ -1056,9 +1056,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:203)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:209)",
    "tor": "abwesenheitTor.zurueckziehen",
-   "torOrt": "src/modules/abwesenheit/repository.js:203",
+   "torOrt": "src/modules/abwesenheit/repository.js:209",
    "eingabe": {
     "maId": "m15",
     "typ": "urlaub",
@@ -1087,7 +1087,7 @@
      "porte": "abwesenheitTor.zurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:310",
+     "zeile": "src/modules/abwesenheit/repository.js:316",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Abwesenheiten“ nicht schreiben",
@@ -1128,9 +1128,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:203)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:209)",
    "tor": "abwesenheitTor.zurueckziehen",
-   "torOrt": "src/modules/abwesenheit/repository.js:203",
+   "torOrt": "src/modules/abwesenheit/repository.js:209",
    "eingabe": {
     "maId": "m15",
     "typ": "urlaub",
@@ -8281,9 +8281,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1921)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1924)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1921",
+   "torOrt": "src/modules/notifications/repository.js:1924",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -8342,7 +8342,7 @@
      "porte": "notificationsRepository.markGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8350,7 +8350,7 @@
      "porte": "notificationsRepository.markGelesen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2336",
+     "zeile": "src/modules/notifications/repository.js:2339",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la marque ne se pose que si g est vide (l.620) : rejouée, rien n'est écrit",
@@ -8429,9 +8429,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1921)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1924)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1921",
+   "torOrt": "src/modules/notifications/repository.js:1924",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -8468,7 +8468,7 @@
      "porte": "notificationsRepository.markGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -8520,9 +8520,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1921)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1924)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1921",
+   "torOrt": "src/modules/notifications/repository.js:1924",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -8597,9 +8597,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2025)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2028)",
    "tor": "notificationsRepository.raeumeAuf",
-   "torOrt": "src/modules/notifications/repository.js:2025",
+   "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
     "praefix": "fz-tuev:",
     "typen": [
@@ -8648,7 +8648,7 @@
      "porte": "notificationsRepository.raeumeAuf",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8656,7 +8656,7 @@
      "porte": "notificationsRepository.raeumeAuf",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2029",
+     "zeile": "src/modules/notifications/repository.js:2032",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -8739,9 +8739,9 @@
     "konto": "p-vt2609-m01"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2025)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2028)",
    "tor": "notificationsRepository.raeumeAuf",
-   "torOrt": "src/modules/notifications/repository.js:2025",
+   "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
     "praefix": "fz-tuev:",
     "typen": [
@@ -8773,7 +8773,7 @@
      "porte": "notificationsRepository.raeumeAuf",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -15347,9 +15347,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1936)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1939)",
    "tor": "notificationsRepository.ablehnen",
-   "torOrt": "src/modules/notifications/repository.js:1936",
+   "torOrt": "src/modules/notifications/repository.js:1939",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15403,7 +15403,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15411,7 +15411,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:282",
+     "zeile": "src/modules/notifications/repository.js:284",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "_setStatusErstmals ne pose que les champs vides (l.620) : rejoué, ni b ni g ne bougent, le motif n'est pas réécrit (l.689) et rien n'est tracé (l.693)",
@@ -15421,7 +15421,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:756",
+     "zeile": "src/modules/notifications/repository.js:759",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_abgelehnt",
@@ -15501,9 +15501,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1936)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1939)",
    "tor": "notificationsRepository.ablehnen",
-   "torOrt": "src/modules/notifications/repository.js:1936",
+   "torOrt": "src/modules/notifications/repository.js:1939",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15541,7 +15541,7 @@
      "porte": "notificationsRepository.ablehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -15593,9 +15593,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1936)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnen (src/modules/notifications/repository.js:1939)",
    "tor": "notificationsRepository.ablehnen",
-   "torOrt": "src/modules/notifications/repository.js:1936",
+   "torOrt": "src/modules/notifications/repository.js:1939",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15671,9 +15671,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1935)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1938)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1935",
+   "torOrt": "src/modules/notifications/repository.js:1938",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15725,7 +15725,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15733,7 +15733,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:275",
+     "zeile": "src/modules/notifications/repository.js:277",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "_setStatusErstmals ne pose que les champs vides (l.620) : rejoué, rien n'est posé et rien n'est tracé (`if (neu)`, l.671)",
@@ -15743,7 +15743,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:734",
+     "zeile": "src/modules/notifications/repository.js:737",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_bestaetigt",
@@ -15813,9 +15813,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1935)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1938)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1935",
+   "torOrt": "src/modules/notifications/repository.js:1938",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15852,7 +15852,7 @@
      "porte": "notificationsRepository.bestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -15904,9 +15904,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1935)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1938)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1935",
+   "torOrt": "src/modules/notifications/repository.js:1938",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -15981,9 +15981,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1962)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1959",
+   "torOrt": "src/modules/notifications/repository.js:1962",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -16021,7 +16021,7 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1457",
+     "zeile": "src/modules/notifications/repository.js:1460",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
@@ -16059,9 +16059,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1962)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1959",
+   "torOrt": "src/modules/notifications/repository.js:1962",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -16114,7 +16114,7 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -16122,7 +16122,7 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1469",
+     "zeile": "src/modules/notifications/repository.js:1472",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_ungelesen",
@@ -16194,9 +16194,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1962)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1959",
+   "torOrt": "src/modules/notifications/repository.js:1962",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -16234,7 +16234,7 @@
      "porte": "notificationsRepository.markUngelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -16286,9 +16286,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1962)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1959",
+   "torOrt": "src/modules/notifications/repository.js:1962",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -16414,9 +16414,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:119)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:121)",
    "tor": "abwesenheitTor.erfassen",
-   "torOrt": "src/modules/abwesenheit/repository.js:119",
+   "torOrt": "src/modules/abwesenheit/repository.js:121",
    "eingabe": {
     "neu": {
      "id": "krank-df-lauf4-m10-2711",
@@ -16454,7 +16454,7 @@
      "porte": "abwesenheitTor.erfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:310",
+     "zeile": "src/modules/abwesenheit/repository.js:316",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Abwesenheiten“ nicht schreiben",
@@ -16493,9 +16493,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:203)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:209)",
    "tor": "abwesenheitTor.zurueckziehen",
-   "torOrt": "src/modules/abwesenheit/repository.js:203",
+   "torOrt": "src/modules/abwesenheit/repository.js:209",
    "eingabe": {
     "maId": "m15",
     "typ": "urlaub",
@@ -16524,7 +16524,7 @@
      "porte": "abwesenheitTor.zurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:310",
+     "zeile": "src/modules/abwesenheit/repository.js:316",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Abwesenheiten“ nicht schreiben",
@@ -33185,9 +33185,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1969)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1972)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1969",
+   "torOrt": "src/modules/notifications/repository.js:1972",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -33218,7 +33218,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:262",
+     "zeile": "src/modules/notifications/repository.js:264",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
@@ -33253,9 +33253,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1969)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1972)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1969",
+   "torOrt": "src/modules/notifications/repository.js:1972",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -33312,7 +33312,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33320,7 +33320,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:773",
+     "zeile": "src/modules/notifications/repository.js:776",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -33330,7 +33330,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:264",
+     "zeile": "src/modules/notifications/repository.js:266",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même phrase réécrite laisse ag inchangé mais ajoute une seconde ligne de Verlauf ; seule une cloche non refusée est repoussée",
@@ -33340,7 +33340,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:267",
+     "zeile": "src/modules/notifications/repository.js:269",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_ablehnung_grund_korrigiert",
@@ -33407,9 +33407,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1969)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1972)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1969",
+   "torOrt": "src/modules/notifications/repository.js:1972",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -33440,7 +33440,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Diese Meldung wurde nicht abgelehnt",
@@ -33487,9 +33487,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1969)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.ablehnungGrundKorrigieren (src/modules/notifications/repository.js:1972)",
    "tor": "notificationsRepository.ablehnungGrundKorrigieren",
-   "torOrt": "src/modules/notifications/repository.js:1969",
+   "torOrt": "src/modules/notifications/repository.js:1972",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -33539,7 +33539,7 @@
      "porte": "notificationsRepository.ablehnungGrundKorrigieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1534",
+     "zeile": "src/modules/notifications/repository.js:1537",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -38679,9 +38679,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1960)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1963)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1960",
+   "torOrt": "src/modules/notifications/repository.js:1963",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -38719,7 +38719,7 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1457",
+     "zeile": "src/modules/notifications/repository.js:1460",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ohne Begründung ist keine Korrektur möglich",
@@ -38757,9 +38757,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1960)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1963)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1960",
+   "torOrt": "src/modules/notifications/repository.js:1963",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -38813,7 +38813,7 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -38821,7 +38821,7 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:1469",
+     "zeile": "src/modules/notifications/repository.js:1472",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "notification_quittung_zurueckgenommen",
@@ -38909,9 +38909,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1960)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1963)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1960",
+   "torOrt": "src/modules/notifications/repository.js:1963",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -38949,7 +38949,7 @@
      "porte": "notificationsRepository.quittungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/notifications/repository.js:2172",
+     "zeile": "src/modules/notifications/repository.js:2175",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -39001,9 +39001,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1960)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.quittungZuruecknehmen (src/modules/notifications/repository.js:1963)",
    "tor": "notificationsRepository.quittungZuruecknehmen",
-   "torOrt": "src/modules/notifications/repository.js:1960",
+   "torOrt": "src/modules/notifications/repository.js:1963",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -40176,9 +40176,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1921)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markGelesen (src/modules/notifications/repository.js:1924)",
    "tor": "notificationsRepository.markGelesen",
-   "torOrt": "src/modules/notifications/repository.js:1921",
+   "torOrt": "src/modules/notifications/repository.js:1924",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -40258,9 +40258,9 @@
     "konto": "p-rolle-fuhrpark"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2025)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.raeumeAuf (src/modules/notifications/repository.js:2028)",
    "tor": "notificationsRepository.raeumeAuf",
-   "torOrt": "src/modules/notifications/repository.js:2025",
+   "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
     "praefix": "fz-tuev:",
     "typen": [
@@ -40993,9 +40993,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1935)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.bestaetigen (src/modules/notifications/repository.js:1938)",
    "tor": "notificationsRepository.bestaetigen",
-   "torOrt": "src/modules/notifications/repository.js:1935",
+   "torOrt": "src/modules/notifications/repository.js:1938",
    "eingabe": {
     "who": {
      "art": "ma",
@@ -41232,9 +41232,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1959)",
+   "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.markUngelesen (src/modules/notifications/repository.js:1962)",
    "tor": "notificationsRepository.markUngelesen",
-   "torOrt": "src/modules/notifications/repository.js:1959",
+   "torOrt": "src/modules/notifications/repository.js:1962",
    "eingabe": {
     "who": {
      "art": "ma",

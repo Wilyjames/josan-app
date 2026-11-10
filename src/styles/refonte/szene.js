@@ -232,4 +232,7 @@ ${ZK} .zentrale-glied.an .zentrale-glied-t{color:var(--rf-nacht)}
 .shell .content .zentrale:has(.zentrale-glied+.zentrale-glied){overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .shell .content .zentrale:has(.zentrale-glied+.zentrale-glied) .zentrale-glieder{flex:0 0 auto;flex-wrap:nowrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 }
+/* 09.11.2026 hotfix Wilfrid : ① l'en-tête sombre du LN-Management s'efface ; ② au bureau, les barres d'onglets Leitstand | Auswertung et Ausgabe · Rückgabe | Anfragen (Kraftstoff, LN) prennent toute la largeur. */
+.shell .content .ln-mgmt>.ln-kopf{display:none}
+@media (min-width:1025px){.shell .content :is(.rf-kraft,.kf-lt,.ln-mgmt) .seg2.seg2:is(.ks-ansicht,.kf-reiter,.ln-reiter){display:flex;flex-wrap:nowrap;width:100%;max-width:none}.shell .content :is(.rf-kraft,.kf-lt,.ln-mgmt) .seg2.seg2:is(.ks-ansicht,.kf-reiter,.ln-reiter)>button{flex:1 1 0;justify-content:center} /* .seg2.seg2 : passe devant material.js « .seg2.wide{max-width:720px} » (racine .rf-kraft), sans !important */}
 `;

@@ -28,7 +28,7 @@
 // la porte unique de la paie, qui connaît aussi celui qui vient de partir.
 import { lohnVoll, zuschlaegeFuer, statusWirkung, lohnStamm, kategorienLohn, geldLinie, istEinsatz, ZUSCHLAG_DEF, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, regelGiltAm, vmaRegelAm, vmaTagesSatz, mindestAufstockung, MINDEST_PFLICHT_AB, ausfallZuschlagAltRecht, konstatOffen } from "../../lib/lohn.js";
 import { gleicherName, namensSchluessel } from "../../lib/format.js";
-import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
+import { zuschlaegeErlaubt, vmaVertragErlaubt } from "../../lib/vertrag.js"; import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { vmaAussendienstSatz } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ⑦
 import { isoDay, dateLabel, monthKey, monthLabel, isoWeek } from "../../lib/dates.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // n°231 : les portes d'export ne recalculent pas la clôture, elles la LISENT
@@ -248,7 +248,7 @@ export function lohnEinsatz(sd, konfig, e, istRec) {
     brutto,
     netMin: base.net,
     ausfallBezahlt,   // D2 : une Schicht qui attend son constat n'arrive pas ici — les portes la retiennent avant (`konstatOffen`)
-    ist: base.ist,        // true = heures IST (pointage) utilisées
+    ist: base.ist, ...(istEinsatz(e, istRec).abrechnung ? { lmEntschieden: true } : {}),   // rmh0 L2 : le décompte du Lohn-Manager voyage avec la ligne        // true = heures IST (pointage) utilisées
     // n°275 (balayage de famille) : la PLAGE effectivement retenue voyage avec
     // le montant. Sans elle, les écrans reprenaient `e.uhrzeit` — le plan — à
     // côté d'un `netMin` réel : mesuré le 19.08, « 07:00-15:00 · 4:00 » sur la
@@ -387,7 +387,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
       // paie qu'UN VMA. Ici on cumule ; le jugement tombe une fois par jour, plus bas (`vmaJeTag`).
       const tk = e.date instanceof Date ? isoDay(e.date) : String(e.date || "").slice(0, 10);
       const jeTag = vmaJeTag.get(A) || new Map(); vmaJeTag.set(A, jeTag);
-      const t = jeTag.get(tk) || { min: 0, regel: vmaR }; t.min += +L.netMin || 0; jeTag.set(tk, t);
+      const t = jeTag.get(tk) || { min: 0, regel: vmaR }; t.min += +L.netMin || 0; jeTag.set(tk, t); const ad = vmaAussendienstSatz(sd, (lohnStamm(sd, e.name) || {}).ma, e, tk); if (ad > (t.aussendienst || 0)) t.aussendienst = ad;   // LN-OPTIMIERUNG ⑦ : ein Außendienst-Tag (Code 999, markiert) zahlt seinen Satz statt der 8 €
     }
     A.rows.push({ ...e, L });
   }
@@ -467,7 +467,7 @@ export function berechneLohnMonat({ einsaetze = [], sd, konfig, ist = {}, monat,
     A.zuschlagSum = geldLinie(Object.values(A.zuschlaege).reduce((s, z) => s + z.eur, 0));
     A.brutto = geldLinie(A.grund + A.zuschlagSum + (A.katBetrag || 0) + (A.mindest || 0) + (A.azkAuszahlung || 0) + (A.ausgleich || 0));   /* B-13 : + das AZK-Geld (nur ab Stichtag gesetzt) · LN-ABGLEICH : + der Ausgleich des Vormonats */ if (A.brutto < 0 && A.ausgleich < 0) { const off = geldLinie(Math.min(-A.ausgleich, -A.brutto)); A.ausgleichOffen = off; A.ausgleich = geldLinie(A.ausgleich + off); A.ausgleichNachberechnung = geldLinie(A.ausgleich + (A.ausgleichAzkEuro || 0)); A.brutto = geldLinie(A.brutto + off); } if (A.brutto < 0 && A.azkAufbauEuro > 0) { const vor = A.azkAufbauEuro, kap = geldLinie(Math.min(vor, -A.brutto)); A.azkAufbauEuro = geldLinie(vor - kap); A.azkAufbauStunden = rund2((A.azkAufbauStunden || 0) * (A.azkAufbauEuro / vor)); A.azkAuszahlung = geldLinie(A.azkAuszahlung + kap); A.azkEinbehaltGekappt = kap; A.brutto = geldLinie(A.brutto + kap); }   // LN-ABGLEICH · BRUTTO NIE < 0 : ein negativer Ausgleich wird höchstens bis zum Brutto verrechnet (der Rest bleibt OFFEN, `ausgleichOffen`, sichtbar) ; der AZK-Einbehalt ist schon im Nachweis gedeckelt (azkFolgemonat.js ③) — dies ist nur das Netz, falls die beiden Rechnungen auseinanderliefen
     // BEFUND LNS-005 : la ligne VMA — steuerfrei, elle ne monte pas le Brutto.
-    for (const t of (vmaJeTag.get(A) || new Map()).values()) { const vmaSatz = vmaTagesSatz(t.min, t.regel); if (vmaSatz) { A.vmaTage += 1; A.vmaExakt += vmaSatz; if (A.vmaLohnart == null) A.vmaLohnart = t.regel.lohnart; } }   // L-M4 : un VMA par jour civil
+    for (const t of (vmaJeTag.get(A) || new Map()).values()) { const vmaSatz = t.aussendienst || vmaTagesSatz(t.min, t.regel); if (vmaSatz) { A.vmaTage += 1; A.vmaExakt += vmaSatz; if (A.vmaLohnart == null) A.vmaLohnart = t.regel.lohnart; } }   // L-M4 : un VMA par jour civil
     A.vma = geldLinie(A.vmaExakt);
     if (A.vma && A.vmaLohnart == null) A.vmaLohnart = VMA_LOHNART;
   }
@@ -1763,7 +1763,7 @@ export function lohnSonderfall(name, tagIso, karte = undefined) {
  *  `{ tage: [{tag, minuten, satz, eur}], minuten, eur, sonder }` — `eur`
  *  EXACT, l'arrondi tombe une fois sur la ligne du mois (n°230). */
 export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = null } = {}) {   // LN-KONFORMITÄT : `sd` — der Stichtag `mindestAusAb` der Stammdaten (ohne sd : der Standard)
-  const jeTag = {};
+  const jeTag = {}; const gearbeitet = {}; const lmTag = {};
   for (const r of rows || []) {
     const L = r && r.L; if (!L) continue;
     // `date` arrive en Date (la paie) ou déjà en jour ISO (le Nachweis) — les
@@ -1771,13 +1771,23 @@ export function mindestJeTag(rows, { name = "", sonderfaelle = undefined, sd = n
     const roh = r.date instanceof Date ? isoDay(r.date) : String(r.date || "").slice(0, 10);
     const tag = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : ""; if (!tag) continue;
     (jeTag[tag] || (jeTag[tag] = [])).push({ netMin: +(L.netMin != null ? L.netMin : L.net) || 0, rate: +L.rate || 0 });   // R3.3 : `lohnVoll` rend `net` (les écrans du Lohn-Monat, du Verlauf et du PDF), `lohnEinsatz` `netMin`
+    if (L.lmEntschieden === true || r.lmEntschieden === true) lmTag[tag] = true;
+    // rmh0 (Wilfrid 09.11.2026) : à partir de MINDEST_V2_AB, seul un jour TRAVAILLÉ
+    // ouvre le plancher — une ligne qui n'est ni Ausfall ni à 0 minute.
+    if (!mindestZeileIstAusfall(r) && (+(L.netMin != null ? L.netMin : L.net) || 0) > 0
+        && (!MINDEST_NUR_BAUSTELLE || !mindestZeileIstBuero(r))) gearbeitet[tag] = true;   // j1r1 : seule une Schicht de CHANTIER ouvre le plancher
   }
   const tage = []; let minuten = 0, eur = 0, sonder = 0;
+  const minijob = MINDEST_OHNE_MINIJOB && mindestIstMinijob(sd, name);   // j1r1 : contrat geringfügig — pas de plancher tant que Wilfrid n'a pas tranché
   for (const tag of Object.keys(jeTag).sort()) {
     // Le plancher est DATÉ (MINDEST_PFLICHT_AB) : une journée d'avant l'ordre
     // garde la paie d'avant — un mois déjà payé ne se réécrit pas.
     if (tag < MINDEST_PFLICHT_AB) continue;
-    if (lnAbgleichGilt(sd, "mindestAusAb", tag)) continue;   // 05.11.2026 · LN-KONFORMITÄT : die Lohnnachweise kennen keinen 8-h-Boden (2-h-Schichten mit 2 h bezahlt) — ab sd.mindestAusAb (Standard 01.09.2026) aus
+    const v2 = tag >= MINDEST_V2_AB;   // rmh0 : la décision du 09.11 remplace LN-KONFORMITÄT (mindestAusAb) à partir de ce jour
+    if (!v2 && lnAbgleichGilt(sd, "mindestAusAb", tag)) continue;   // 05.11.2026 · LN-KONFORMITÄT : die Lohnnachweise kennen keinen 8-h-Boden (2-h-Schichten mit 2 h bezahlt) — ab sd.mindestAusAb (Standard 01.09.2026) aus
+    if (v2 && !gearbeitet[tag]) continue;   // Ausfall seul, absence, Urlaub, Krank : rien
+    if (v2 && minijob) continue;
+    if (v2 && LOHN_MANAGER_IST_VOR_BODEN && lmTag[tag]) continue;   // rmh0 L2 : le Lohn-Manager a tranché ce jour — sa valeur est finale, même sous 8 h
     if (lohnSonderfall(name, tag, sonderfaelle)) { sonder += 1; continue; }
     const a = mindestAufstockung(jeTag[tag]);
     if (!a) continue;
@@ -1977,4 +1987,57 @@ export function konstatOffenJeName({ einsaetze = [], konfig = null, ist = {}, be
     je[k] = (je[k] || 0) + 1;
   }
   return je;
+}
+
+// ============================================================
+//  rmh0 (Wilfrid, 09.11.2026) — « MINIMUM 8 H PAR JOUR TRAVAILLÉ ».
+//  Le plancher du 22.10 (mindestAufstockung, Lohnart 1006, minutes réelles
+//  intactes) avait été ÉTEINT par LN-KONFORMITÄT (mindestAusAb, 05.11 : « les
+//  Nachweise payent 2-h-Schichten mit 2 h »). Wilfrid le rallume à partir du
+//  jour du déploiement : MINDEST_V2_AB. Avant ce jour, RIEN ne change (la paie
+//  de septembre, octobre et du début de novembre reste à l'octet). Le 01.11
+//  est une question posée à Wilfrid : si oui, cette constante change, rien
+//  d'autre.
+//  Jour TRAVAILLÉ = au moins une ligne payée qui n'est pas un Ausfall
+//  (« Ausfallschicht bezahlt » se paie à sa propre règle et ne déclenche pas
+//  le plancher — c'est le contraire du choix du 22.10, tranché par A le 09.11).
+//  Urlaub, Krank et absences ne sont pas des lignes : rien.
+// ============================================================
+export const MINDEST_V2_AB = "2026-11-09";
+/** Une ligne de paie d'Ausfall (statut du plan ou de la ligne). */
+export function mindestZeileIstAusfall(r) {
+  if (r && (r.ausfall === true || (r.L && r.L.ausfall === true))) return true;   // la ligne du Nachweis le dit en drapeau
+  const st = String((r && (r.status || (r.e && r.e.status) || (r.L && r.L.status))) || "").toLowerCase();
+  return st.startsWith("ausfall");
+}
+// rmh0 L2 (choix provisoire de A, dit à Wilfrid, 09.11.2026) — L'IST DU
+// LOHN-MANAGER L'EMPORTE SUR LE PLANCHER. Un jour dont une ligne porte un
+// décompte du Lohn-Manager (istEinsatz → abrechnung : la case state:ist de
+// l'Einsatz, « dernière saisie gagne ») ne reçoit PAS d'Aufstockung : 6 h
+// saisies → 6 h payées. Basculer (le plancher par-dessus le décompte) =
+// passer cette constante à false, rien d'autre.
+export const LOHN_MANAGER_IST_VOR_BODEN = true;
+
+// j1r1 (A, 09.11.2026, mesuré sur les 117 Nachweise réels de Wilfrid, pseudonymisés) — DEUX GARDES.
+//  ① Les jours BÜRO (code de fonction 999) : 1 089 lignes de 2 h payées 2 h ; les relever à 8 h ferait
+//    ≈ 29 k€ sur sept.–oct. — ce n'est pas l'intention (« un MA qui a travaillé sur une Schicht »).
+//    Le plancher ne s'ouvre qu'avec au moins une Schicht de CHANTIER (code ≠ 999) ce jour-là ; une fois
+//    ouvert, il porte le jour entier (Büro 2 h + chantier 4 h → 8 h).
+//  ② MINIJOB (geringfügig) : le plancher pourrait faire dépasser 603 € ; les fichiers paient les GF à
+//    36/40 h exactement. Pas de plancher pour un contrat geringfügig tant que Wilfrid n'a pas tranché.
+export const MINDEST_NUR_BAUSTELLE = true;
+export const MINDEST_OHNE_MINIJOB = true;
+export const MINDEST_BUERO_CODE = "999";
+/** Une ligne de Büro (code de fonction 999), lue du plan, de la ligne ou du Nachweis. */
+export function mindestZeileIstBuero(r) {
+  if (r && (r.buero === true || (r.L && r.L.buero === true))) return true;   // la ligne du Nachweis le dit en drapeau
+  const fn = String((r && (r.code || r.funktion || (r.e && r.e.funktion) || (r.L && r.L.code))) || "").trim();
+  return fn.slice(0, 3) === MINDEST_BUERO_CODE && !/^\d{4}/.test(fn);
+}
+/** Le contrat de l'homme est-il geringfügig ? (Stammdaten ; sans fiche : non.) */
+export function mindestIstMinijob(sd, name) {
+  if (!sd || !name) return false;
+  let st; try { st = lohnStamm(sd, name); } catch { st = null; }
+  const v = String((st && st.ma && st.ma.vertrag) || "");
+  return /^geringfuegig/.test(v);
 }

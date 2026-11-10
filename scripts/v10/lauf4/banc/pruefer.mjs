@@ -61,6 +61,7 @@ import { LESER } from "./leser.mjs";
 // table) ne s'exige pas d'un essai qui n'a pas joué la condition.
 import { FAKTEN } from "../kontrollen.mjs";
 import { lnMonatAusKey } from "../../../../src/modules/ln/logic.js";
+import { glockeFuerMaGesendet } from "../../../../src/modules/einsatzsteuerung/planSenden.js";
 
 /** Ce que les lecteurs du geste relisent dans l'état courant (pour le Rückweg). */
 async function ablesen(lesen, ctx) {
@@ -1092,6 +1093,17 @@ export const PRUEFER = {
       // joué la condition n'a rien éprouvé. Une glocke déclarée SANS
       // condition qui ne part pas reste un rouge.
       const glocken = [].concat((FAKTEN[k.torName] || {}).glocke || []);
+      // 09.11.2026 (A tlca, audit fonctions) : une condition LISIBLE se JUGE au lieu de se taire.
+      //   wennEingabe : { champ: valeur } de l'eingabe du geste ;
+      //   wennPlanGesendet : la règle de l'app (glockeFuerMaGesendet : semaine envoyée, ou passée),
+      //     lue sur le monde d'AVANT le geste.
+      // Aucune cloche déclarée n'est due → PASS ; une cloche due qui ne part pas reste un rouge (en bas).
+      if (glocken.length && glocken.every((g) => g && (g.wennEingabe || g.wennPlanGesendet))) {
+        const dues = glocken.map((g) => faelligeGlocke(k, g));
+        if (dues.every((d) => d === false))
+          return r("NOTIFICATION", PASS, s.text,
+            `aucun avis n'est dû (${glocken.map((g) => `${g.typ || "?"} : ${glockeBedingungText(g)}`).join(" ; ")}), et aucun n'est parti`, mesure);
+      }
       if (glocken.length && glocken.every((g) => g && (g.bedingung || g.wenn)))
         return r("NOTIFICATION", NS, s.text,
           `les avis déclarés de cette porte sont tous conditionnels (${glocken.map((g) => `${g.typ || "?"} : ${g.bedingung || g.wenn}`).join(" ; ")}) : la condition n'est pas jouée par l'essai, rien d'éprouvé`, mesure);
@@ -1412,3 +1424,23 @@ export function lesungPruefen({ vor, nach, haupt, wirkung = null, zeugen = [] })
   }
   return { verdict: PASS, motif: `lecture mesurée : rien d'écrit (magasin, avis, journal), valeur rendue (${messung.wert})`, kontrollen: [], messung };
 }
+
+// 09.11.2026 (A tlca) : la condition d'une cloche déclarée, jugée sur le geste et le monde d'avant.
+// true = due, false = pas due, null = illisible (le juge garde alors son verdict d'avant).
+export function faelligeGlocke(k, g) {
+  const e = (k.geste && k.geste.eingabe) || {};
+  if (g.wennEingabe && !Object.entries(g.wennEingabe).every(([f, v]) => e[f] === v)) return false;
+  if (g.wennPlanGesendet) {
+    const a0 = (k.built && Array.isArray(k.built.args) && k.built.args[0]) || {};
+    if (!a0.tag || !a0.name) return null;
+    let wa = ((k.vor && k.vor.mem) || {})["state:wa"];
+    if (typeof wa === "string") { try { wa = JSON.parse(wa); } catch { return null; } }
+    const heute = (k.geste && k.geste.tag) || undefined;
+    return glockeFuerMaGesendet({ tag: a0.tag, name: a0.name, waState: wa || {}, heute });
+  }
+  return true;
+}
+export const glockeBedingungText = (g) => [
+  ...(g.wennEingabe ? Object.entries(g.wennEingabe).map(([f, v]) => `${f} = ${v}`) : []),
+  ...(g.wennPlanGesendet ? ["semaine envoyée au MA (ou passée)"] : []),
+].join(" et ");

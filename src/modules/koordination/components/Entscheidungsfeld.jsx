@@ -41,7 +41,7 @@
 //  existantes — `docs/DESIGN-PREMIUM.md` et ses jetons (P0) n'existent pas
 //  encore dans cette base.
 // ============================================================
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { entscheidungSuchQuellen, entSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -247,7 +247,7 @@ function Zeile({
     // vues de cette file — de prouver que les trois endroits montrent bien le
     // MÊME fait, et non trois lignes qui se ressemblent.
     <li className={`ef-e ef-e-${e.schwere}${e.nichtGemessen ? " ef-e-stumm" : ""}`}
-      data-entscheidung={e.id} data-regel={e.regel}>
+      data-entscheidung={e.id} data-regel={e.regel} data-such-key={entSchluessel(e)}>
       {/* LE NOMBRE ET LES NOMS VIVENT HORS DE LA PHRASE (S74, 05.09) : la
           phrase reste une clé de dictionnaire, le compte tient dans sa
           pastille, et les noms se lisent tels quels — un chantier ne se
@@ -511,7 +511,7 @@ export default function Entscheidungsfeld({
   const [fehler, setFehler] = useState("");
 
   const liste = useMemo(() => entscheidungenFuer(profil, welt), [profil, welt]);
-  const unvollstaendig = useMemo(() => zaehlerUnvollstaendig(profil, welt), [profil, welt]);
+  const unvollstaendig = useMemo(() => zaehlerUnvollstaendig(profil, welt), [profil, welt]);   /* SUCHE-MODULE L5 : la recherche lit la file ENTIÈRE ; arrivée, elle ouvre le filtre où la carte vit. */ const suchQuellen = useMemo(() => entscheidungSuchQuellen({ faelle: liste, label: { text: tt, besitzer: (r) => tt(DROLE_LABEL[r] || r), schwere: (e) => (e.nichtGemessen ? tt("nicht gemessen") : e.schwere === "rot" ? tt("kritisch") : "") }, oeffnen: (k, e) => zuSchirm("entscheidungen", k, { extra: { stumm: !!e.nichtGemessen }, aktuelleView: "entscheidungen" }) }), [liste]);
 
   const zaehler = useMemo(() => ({
     alle: liste.filter((e) => !e.nichtGemessen).length,
@@ -665,7 +665,7 @@ export default function Entscheidungsfeld({
   }, [onEntscheidungSchliessen, akteur, melden]);
 
   return (
-    <div className="ef">
+    <div className="ef"><SucheKopf modulId="entscheidungen" quellen={suchQuellen} views={["entscheidungen"]} view="entscheidungen" beimZiel={(z) => setFilter(z && z.extra && z.extra.stumm ? "stumm" : "alle")} label={tt("Entscheidungen durchsuchen")} platzhalter={tt("Fakt, Baustelle, Name oder Abteilung suchen")} kurz={tt("Entscheidungen durchsuchen")} />
       <header className="ef-kopf">
         {/* 01.10.2026 · clause 311 — CE QUI EXPLIQUE SORT DE LA VUE (étalon §1.2).
             Mesuré : cette phrase valait 32 px sur les 180 px de l'en-tête

@@ -130,7 +130,7 @@ const DOKUMENTSETZEN_28_11 = ["master|passage", "statistiker|falscher-akteur"]
 const DISPOTEAM_28_11 = ["dispoGruppeRepository.reagieren", "dispoNachrichtenRepository.antworten",
   "dispoNachrichtenRepository.aufgabeAbgelehnt", "dispoNachrichtenRepository.aufgabeErledigt",
   "dispoNachrichtenRepository.reagieren", "dispoNachrichtenRepository.zustellen",
-  "dispoNachrichtenRepository.erinnerungAbsagen"].map((t) => `2026-11-28|einsatzleiter|passage|${t}#kontrolle`);
+  "dispoNachrichtenRepository.erinnerungAbsagen"].map((t) => `2026-11-28|einsatzleiter|passage|${t}#kontrolle`); /* 09.11.2026 · train 7 (KOMM-12 7c5f4a1c0b) : 556 → 559, les FAKTEN alleProfilRepository posent 3 gestes le 28.11 avant ketteVermerken (master passage lesen/setzen, veraltet setzen). Aucun geste retiré. */ const ALLEPROFIL_28_11 = ["master|passage|alleProfilRepository.lesen", "master|passage|alleProfilRepository.setzen", "master|veraltet|alleProfilRepository.setzen"].map((t) => `2026-11-28|${t}#kontrolle`);
 /** Le juge rejoue-t-il la référence du DOUBLE CLICK sous la même graine
  *  (18e08856d) ? Sans elle, deux dépôts tirent deux ids et l'écart
  *  `file:<ids>` reste, réparation ou non. Mesuré dans pruefer.mjs. */
@@ -158,11 +158,11 @@ const REMESURE_05_11 = [
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
     avant: { chaine: 533 }, apres: { chaine: 539 }, siGestes: VERBRAUCHSART_28_11.concat(DOKUMENTSETZEN_28_11) },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK",
-    avant: { chaine: 539 }, apres: { chaine: 556 }, siGestes: DISPOTEAM_28_11 },
+    avant: { chaine: 539 }, apres: { chaine: 556 }, siGestes: DISPOTEAM_28_11 }, { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "DOUBLE CLICK", avant: { chaine: 556 }, apres: { chaine: 559 }, siGestes: ALLEPROFIL_28_11 },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
     avant: { chaine: 533 }, apres: { chaine: 539 }, siGestes: VERBRAUCHSART_28_11.concat(DOKUMENTSETZEN_28_11) },
   { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE",
-    avant: { chaine: 539 }, apres: { chaine: 556 }, siGestes: DISPOTEAM_28_11 },
+    avant: { chaine: 539 }, apres: { chaine: 556 }, siGestes: DISPOTEAM_28_11 }, { id: "2026-11-28|master|passage|dossierRepository.ketteVermerken#kontrolle", famille: "IDEMPOTENCE", avant: { chaine: 556 }, apres: { chaine: 559 }, siGestes: ALLEPROFIL_28_11 },
 ];
 /** 05.11.2026 (relecture de 88529a6ca) — SANS GRAINE, LE DOUBLE CLICK DU 06.12
  *  N'EST PAS MESURABLE. Rejoué sur le train 18 (instantanés du train), `senden`

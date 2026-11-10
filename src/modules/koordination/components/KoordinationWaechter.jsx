@@ -39,7 +39,7 @@ import { eskalationsFaelligeAufgaben, aufgabePoseur, AUFGABE_ESKALATION_STUNDEN,
   naechsteEskalationsZeit } from "../logic.js";
 import { aufgabeEskalationNotifikationen, AUFGABE_ESKALATION_PRAEFIX,
   AUFGABE_ESKALATION_TYP } from "../../notifications/ereignisse.js";
-import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { istVerweigerung } from "../../notifications/waechterTor.js"; import LvWaechter from "../../projekte/components/LvWaechter.jsx";   // lv-lose L4
 
 export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUNDEN }) {
   const ko = useKoordination();
@@ -112,5 +112,5 @@ export default function KoordinationWaechter({ stunden = AUFGABE_ESKALATION_STUN
     });
   }, [notifs, ko.gelesen]);
 
-  return null;
+  return <LvWaechter />;   // lv-lose L4 : la cloche LV (25 % du total) vit dans la coque, avec ce Wächter
 }

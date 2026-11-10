@@ -1,0 +1,209 @@
+// ============================================================
+//  lv-lose L2 (09.11.2026, Wilfrid) — « LV & Lose » d'un projet.
+//  Un bloc par Los : positions (LV + NT, abgerechnet, offen, Rest), deux
+//  jauges (nach LN-Mengen / nach Rechnungen), alarme à 25 % de reste,
+//  saisie d'un Leistungsnachweis (Mengen + Rechnungs-Nr.), et
+//  « Nachtrag beantragen » qui pose un Nachtrag dans le circuit existant.
+//  Écrit par projekteRepository.aendern (droit `projekte`) et
+//  nachtragErfassen (droit `nachtrag`) : aucune porte neuve.
+//  Lu : state:rechnreg (Rechnungsausgang importé) et state:rechnungzuordnung
+//  (validation du LN-Management). Calcul : ../lvLose.js.
+// ============================================================
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import { euro, clean } from "../../../lib/format.js";
+import { sGet } from "../../../lib/storage.js";
+import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
+import { projekteRepository } from "../repository.js";
+import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
+import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
+
+const LV_QK = ["projekte", "lv-rechnungen"];
+const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
+const WORT = { ok: "im Rahmen", ohne_lv: "ohne LV", nachtrag: "Rest ≤ 25 % der Gesamtsumme — Nachtrag beantragen", erschoepft: "ausgeschöpft", ueber: "überschritten" };
+const GRUND = { ohne_rechnung: "ohne Rechnung", rechnung_fehlt: "Rechnung nicht im Register", nicht_validiert: "Rechnung nicht bestätigt" };
+const KURZ = { nachtrag: "Rest ≤ 25 % der Gesamtmenge", erschoepft: "ausgeschöpft", ueber: "überschritten" };
+const deTag = (iso) => (iso ? String(iso).slice(0, 10).split("-").reverse().join(".") : "");
+const ENG = { padding: "8px 4px", whiteSpace: "normal" };
+const CHIP = { ok: "grau", ohne_lv: "grau", nachtrag: "orange", erschoepft: "rot", ueber: "rot" };
+const de = (x) => String(Math.round((+x || 0) * 1000) / 1000).replace(".", ",");
+const pct = (q) => (q == null ? "—" : `${Math.round(q * 100)}\u00a0%`);
+
+function Balken({ label, wert, soll, stufe, testid }) {
+  const q = soll > 0 ? wert / soll : 0;
+  return (
+    <div data-testid={testid} style={{ minWidth: 0 }}>
+      <div className="fns">{tt(label)}: {euro(wert)} / {euro(soll)}</div>
+      <div className="pj-balken" title={`${pct(q)} · ${tt("Rest")}: ${euro(soll - wert)}`}>
+        <div className={"pj-fuell " + (BALKEN[stufe] || "ok")} style={{ width: Math.min(100, Math.max(0, Math.round(q * 100))) + "%" }} />
+        <span className="pj-balken-t">{pct(q)} · {tt("Rest")}: {euro(soll - wert)}</span>
+      </div>
+    </div>
+  );
+}
+
+function LnErfassen({ los, onSpeichern }) {
+  const [ln, setLn] = useState(""), [nr, setNr] = useState(""), [datum, setDatum] = useState("");
+  const [mengen, setMengen] = useState({});
+  const summe = Object.values(mengen).filter((m) => +m).length;
+  return (
+    <details data-testid="lv-ln-erfassen">
+      <summary className="linkbtn" style={{ minHeight: 44, display: "flex", alignItems: "center" }}>{tt("Leistungsnachweis erfassen")}</summary>
+      <div className="fgrid no-print pj-abstand">
+        <label className="f2"><span className="lbl">{tt("LN")}</span><input className="inp" value={ln} onChange={(e) => setLn(e.target.value)} placeholder="LN 5" /></label>
+        <label className="f2"><span className="lbl">{tt("Rechnungs-Nr.")}</span><input className="inp" value={nr} onChange={(e) => setNr(e.target.value)} /></label>
+        <label className="f2"><span className="lbl">{tt("Datum")}</span><DatumFeld className="inp" value={datum} onChange={(e) => setDatum(e.target.value)} /></label>
+      </div>
+      <div style={{ overflowX: "auto" }}>
+        <table className="tbl"><tbody>
+          {los.positionen.map((p) => (
+            <tr key={p.nr}>
+              <td className="tnum">{p.nr}</td><td>{p.kurztext}</td>
+              <td><input className="inp w-kurz" inputMode="decimal" aria-label={`${tt("Menge")} ${p.nr}`}
+                value={mengen[p.nr] ?? ""} onChange={(e) => setMengen({ ...mengen, [p.nr]: e.target.value })} /></td>
+              <td className="fns">{p.einheit}</td>
+            </tr>
+          ))}
+        </tbody></table>
+      </div>
+      <button type="button" className="btn-dark" disabled={!clean(ln) || !summe} title={!clean(ln) ? tt("LN-Nummer fehlt") : !summe ? tt("Keine Menge erfasst") : ""} style={{ minHeight: 44 }}
+        onClick={() => {
+          const m = {};
+          Object.entries(mengen).forEach(([k, v]) => { const z = +String(v).replace(",", "."); if (z) m[k] = z; });
+          onSpeichern({ ln: clean(ln), rechnungNr: clean(nr), datum: datum || null, mengen: m });
+          setLn(""); setNr(""); setDatum(""); setMengen({});
+        }}>{tt("LN speichern")}</button>
+    </details>
+  );
+}
+
+function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
+  const [schl, setSchl] = useState((los.rechnungsSchluessel || []).join(", "));
+  const alarm = s.alarmPositionen.length;
+  return (
+    <div className="kf-item-h" data-testid={`lv-los-${s.projektNr}`} style={{ display: "block", padding: "10px 0", borderTop: "1px solid var(--line, #ddd)" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+        <b>{s.projektNr}</b><span>{s.titel}</span>
+        {s.zeitraum && s.zeitraum.von && <span className="fns">{deTag(s.zeitraum.von)} – {deTag(s.zeitraum.bis)}</span>}
+        <span className={"kf-chip " + (CHIP[s.budget.stufe] || "grau")} data-testid="lv-budget-stufe">{tt("Budget")}: {tt(WORT[s.budget.stufe])}</span>
+        {alarm > 0 && <span className="kf-chip orange" data-testid="lv-alarm-positionen">{alarm} {tt(alarm === 1 ? "Position ≤ 25 % Rest" : "Positionen ≤ 25 % Rest")}</span>}
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 8, margin: "8px 0" }}>
+        <Balken label="abgerechnet (LN + Rechnung)" wert={s.budget.nachAbrechnung} soll={s.budget.soll} stufe={s.budget.stufe} testid="lv-balken-rechnungen" />
+        <Balken label="nach LN-Mengen" wert={s.budget.nachMengen} soll={s.budget.soll} stufe={s.budget.stufe} testid="lv-balken-mengen" />
+      </div>
+      {s.budget.ohneLn.length > 0 && <div className="hint" data-testid="lv-ohne-ln">{tt("Rechnungen ohne LN — nicht abgezogen, bis ein LN sie nennt")}: {s.budget.ohneLn.join(", ")}</div>}
+      {s.budget.abweichung && <div className="hint" data-testid="lv-abweichung">{tt("Rechnungen und bestätigte LN-Mengen weichen voneinander ab — Rechnung ohne LN oder LN ohne Rechnung prüfen.")}</div>}
+      {s.unbekanntePositionen.length > 0 && <div className="hint">{tt("LN-Mengen für unbekannte Positionen")}: {s.unbekanntePositionen.join(", ")}</div>}
+      <div style={{ overflowX: "auto" }}>
+        <table className="tbl" data-testid="lv-positionen">
+          <thead><tr>
+            <th style={ENG}>{tt("Position")}</th><th className="r" style={ENG} title={tt("LV + Nachtrag")}>{tt("Soll")}</th>
+            <th className="r" style={ENG} title={tt("abgerechnet (Rechnung bestätigt)")}>{tt("Ist")}</th><th className="r" style={ENG}>{tt("Rest")}</th><th className="r" style={ENG}>%</th>
+          </tr></thead>
+          <tbody>
+            {s.positionen.map((p) => (
+              <tr key={p.nr} data-stufe={p.stufe}>
+                <td style={{ ...ENG, minWidth: 0 }}>
+                  <div className="fns tnum">{p.nr} · {euro(p.preis)}/{p.einheit || tt("Einheit")}</div>
+                  <div>{p.kurztext}</div>
+                  {p.offen > 0 && <div className="fns">{tt("offen")}: {de(p.offen)}</div>}
+                  {KURZ[p.stufe] && <span className={"kf-chip " + CHIP[p.stufe]}>{tt(KURZ[p.stufe])}</span>}
+                </td>
+                <td className="r tnum" style={ENG}>{de(p.soll)}{p.mengeNT ? <div className="fns">{tt("davon NT")} {de(p.mengeNT)}</div> : null}</td>
+                <td className="r tnum" style={ENG}>{de(p.ist)}</td>
+                <td className="r tnum" style={ENG}>{de(p.rest)}</td>
+                <td className="r tnum" style={ENG}>{pct(p.quote)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {s.abrufe.length > 0 && (
+        <ul className="kf-liste pj-abstand" data-testid="lv-abrufe">
+          {s.abrufe.map((a, i) => (
+            <li key={i} className="kf-item-z" style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", minHeight: 44 }}>
+              <b>{a.ln || `LN ${i + 1}`}</b>
+              <span className="fns">{a.rechnungNr ? `${tt("Rechnung")} ${a.rechnungNr}` : tt("ohne Rechnung")}</span>
+              <span className={"kf-chip " + (a.gezaehlt ? "grau" : "orange")}>{a.gezaehlt ? tt("abgezogen") : `${tt("offen")} · ${tt(GRUND[a.grund])}`}</span>
+              {darf && !a.rechnungNr && (
+                <input className="inp w-kurz" aria-label={`${tt("Rechnungs-Nr.")} ${a.ln || i + 1}`} placeholder={tt("Rechnungs-Nr.")}
+                  onBlur={(e) => clean(e.target.value) && onLos((l) => ({ ...l, abrufe: l.abrufe.map((x, j) => (j === i ? { ...x, rechnungNr: clean(e.target.value) } : x)) }))} />
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {darf && (
+        <div className="fgrid no-print pj-abstand">
+          <label className="f2"><span className="lbl">{tt("Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.)")}</span>
+            <input className="inp" value={schl} onChange={(e) => setSchl(e.target.value)}
+              onBlur={() => onLos((l) => ({ ...l, rechnungsSchluessel: schl.split(",").map(clean).filter(Boolean) }))} /></label>
+        </div>
+      )}
+      {darf && <LnErfassen los={s} onSpeichern={(abruf) => onLos((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />}
+      {darfNachtrag && s.alarm && (
+        <button type="button" className="btn-ghost sm" data-testid="lv-nachtrag-beantragen" style={{ minHeight: 44 }}
+          onClick={() => onNachtrag(s)}>{tt("Nachtrag beantragen")}</button>
+      )}
+    </div>
+  );
+}
+
+export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null }) {
+  const q = useQuery({ queryKey: LV_QK, queryFn: async () => {
+    const [reg, zuordnung] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {})]);
+    return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {} };
+  } });
+  const stand = useMemo(() => projektLvStand(projekt, q.data || { reg: [], zuordnung: {} }), [projekt, q.data]);
+  const melde = (t) => { if (toast) toast(t); };
+  const speichern = async (patch) => {
+    if (!projekt.id) return;
+    try { await projekteRepository.aendern(projekt.id, patch, akteur); } catch (e) { melde(String((e && e.message) || e)); }
+  };
+  const losAendern = (id) => (fn) => speichern((p) => ({ lose: (p.lose || []).map((l) => (l.id === id ? fn(l) : l)) }));
+  const importieren = async (file) => {
+    if (!file) return;
+    try {
+      const { leseWorkbook } = await import("../../../lib/excel.js");   // chunk existant (chargé à la demande) ; lvImport est pur, sans xlsx
+      const r = lvAusWorkbook(leseWorkbook(new Uint8Array(await file.arrayBuffer())));
+      if (!r.lose.length) { melde(tt("Keine LV-Tabelle gefunden (Spalten Positionen · Kurztext · Preis · Menge - LV).")); return; }
+      await speichern((p) => ({ vertrag: { ...(p.vertrag || {}), ...r.vertrag }, lose: loseZusammenfuehren(p.lose || [], r.lose) }));
+      melde(`${r.lose.length} ${tt(r.lose.length === 1 ? "Los importiert" : "Lose importiert")}`);
+    } catch (e) { melde(String((e && e.message) || e)); }
+  };
+  const nachtrag = async (s) => {
+    const v = nachtragVorschlagAusLos(s);
+    const fehlt = v.positionen.map((p) => `${p.nr} ${p.kurztext}: ${tt("Rest")} ${de(p.rest)} ${p.einheit} / ${de(p.soll)}`).join("; ");
+    try {
+      await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: `lv:${s.id}`, typ: "budget",
+        betreff: v.titel, begruendung: fehlt || `${tt("Budget")}: ${tt("Rest")} ${euro(s.budget.rest)}` }, akteur);
+      melde(tt("Nachtrag erfasst — er steht unten in der Liste zur Prüfung."));
+    } catch (e) { melde(String((e && e.message) || e)); }
+  };
+  const v = projekt.vertrag || {};
+  return (
+    <section className="sec" data-testid="lv-lose">
+      <div className="sec-h"><span className="sec-t">{tt("LV & Lose")}</span>
+        {stand && <span className={"kf-chip " + (CHIP[stand.stufe] || "grau")} data-testid="lv-projekt-stufe">{stand.alarmLose ? `${stand.alarmLose} ${tt(stand.alarmLose === 1 ? "Los im Alarm" : "Lose im Alarm")}` : tt(CHIP[stand.gesamtStufe] === "grau" ? "im Rahmen" : WORT[stand.gesamtStufe])}</span>}
+      </div>
+      <div className="sec-b">
+        {(v.vergabeNr || v.massnahme) && <div className="fns">{[v.auftraggeber, v.vergabeNr && `${tt("Vergabe-Nr.")} ${v.vergabeNr}`, v.massnahme].filter(Boolean).join(" · ")}</div>}
+        {stand && <div className="fns" data-testid="lv-projekt-summe">{tt("Alle Lose")}: {euro(stand.nachAbrechnung)} / {euro(stand.soll)} · {tt("Rest")} {euro(stand.rest)}{stand.gesamtStufe !== "ok" && stand.gesamtStufe !== "ohne_lv" ? ` · ${tt(WORT[stand.gesamtStufe])}` : ""}</div>}
+        {!stand && <div className="hint">{tt("Noch kein LV. Mengenermittlung (xlsx) importieren: ein Blatt je Los.")}</div>}
+        {stand && stand.lose.map((s) => (
+          <LosBlock key={s.id} s={s} los={(projekt.lose || []).find((l) => l.id === s.id) || {}} darf={darf} darfNachtrag={darfNachtrag}
+            onLos={losAendern(s.id)} onNachtrag={nachtrag} />
+        ))}
+        {darf && (
+          <label className="btn-ghost sm no-print" style={{ minHeight: 44, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
+            {tt("Mengenermittlung importieren (xlsx)")}
+            <input type="file" accept=".xlsx,.xls" style={{ position: "absolute", width: 1, height: 1, opacity: 0 }}
+              onChange={(e) => { importieren(e.target.files && e.target.files[0]); e.target.value = ""; }} />
+          </label>
+        )}
+      </div>
+    </section>
+  );
+}

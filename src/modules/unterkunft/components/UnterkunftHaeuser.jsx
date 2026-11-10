@@ -435,7 +435,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           // engagement et la période d'un autre ne se lit pas : elle trompe.
           const zeitraum = vertragsZeitraum(u, vertraege, heute());
           return (
-            <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte">
+            <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte" data-such-key={fokusHaus === u.id ? "haus:fokus" : undefined}>
               <div className="uk-kopf">
                 <b className="uk-name">🏠 {u.name}{u.typ ? <span className="dim"> · {tt(u.typ)}</span> : null}</b>
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}

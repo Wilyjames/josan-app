@@ -1,4 +1,4 @@
-import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js";
+import { clean, gleicherName, parseHM, rund2 } from "./format.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js"; import { PAUSE_AUS_SCHICHTMODELL, schichtmodellPauseMin, schichtPausenTafel, zuschlagStundenOpt } from "./lnOptimierung.js"; import { lnTag, lnOptAb } from "./lnAbgleich.js";   // 09.11.2026 · LN-OPTIMIERUNG ③ ④ ⑤
 import { revDate, isoDay, minutenSeitBasis, berlinTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
@@ -733,7 +733,7 @@ export function zuschlaegeFuer(sd,e,date,rate){
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
       if(hit){m++;if(iMitternacht>0&&i>=iMitternacht)mNach++;}}
-    const h=m>0?stundenAusTeil(m,mNach):0;if(h>0)res.push(zuschlagPosten(r,ri,h,rate));}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
+    const h=zuschlagStundenOpt(sd,r,base,{m,mNach,mitternacht:iMitternacht>0,pauseMin,net:+e.net||0,fey,startTag:gel.length&&gel[0].d?isoDay(gel[0].d):(base?isoDay(base):""),fensterLos:v==null||b==null},m>0?stundenAusTeil(m,mNach):0);if(h>0)res.push(zuschlagPosten(r,ri,h,rate));}   /* LN-OPTIMIERUNG ④ NZ ≤ 6 h · ⑤ FZ ganze Schicht am Beginntag (ab 01.12.2026, lib/lnOptimierung.js) */   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
 // ============================================================
 //  RETEST P0 · DÉFAUT n°275 — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE
@@ -896,11 +896,11 @@ export function setPausenregel(rules){PAUSENREGEL=normPausen(rules);PAUSE_HAUS=J
 // ohne Datum : die Regel wie bisher.
 let PAUSE_HAUS=true; let PAUSENREGEL_SD=null; let PAUSE6_SD=null;   // LN-KONFORMITÄT 05.11.2026 : `sd.pause6hAb` — bis 6 h brutto keine Pause (die Nachweise : 6-h-Schichten 08:00–14:00 ohne Pause, 26 Zeilen)
 /** Der Stichtag der Pausenregel aus den Stammdaten (`normSd`) ; ohne Feld : der Standard des Abgleichs. */
-export function setPausenregelAb(sd){const f=sd&&(sd.pausenregelAb||sd.lnAbgleichAb)?lnAbgleichAb(sd,"pausenregelAb"):null;PAUSENREGEL_SD=f;PAUSE6_SD=sd&&(sd.pause6hAb||sd.lnAbgleichAb)?lnAbgleichAb(sd,"pause6hAb"):null;einsatzWeltGeaendert("pausenregelAb",String(f)+"|"+String(PAUSE6_SD));}
+export function setPausenregelAb(sd){const f=sd&&(sd.pausenregelAb||sd.lnAbgleichAb)?lnAbgleichAb(sd,"pausenregelAb"):null;PAUSENREGEL_SD=f;PAUSE6_SD=sd&&(sd.pause6hAb||sd.lnAbgleichAb)?lnAbgleichAb(sd,"pause6hAb"):null;einsatzWeltGeaendert("pausenregelAb",String(f)+"|"+String(PAUSE6_SD));setSchichtmodellPausen(sd);}   // LN-OPTIMIERUNG ③
 export const pausenregelAb=()=>PAUSENREGEL_SD||lnAbgleichStandard();
 /** LN-ABGLEICH « bereits ausgezahlt (alte Regel) » (modules/lohn/lohnAusgleich.js) : `fn` läuft SYNCHRON mit dem
  *  Pausen-Stichtag aus `sd` (z. B. der Rechnung « alt », alles « aus ») ; danach gilt wieder der vorige Stichtag. */
-export function mitPausenregelAb(sd,fn){const vorher=PAUSENREGEL_SD,vorher6=PAUSE6_SD;setPausenregelAb(sd);try{return fn();}finally{PAUSENREGEL_SD=vorher;PAUSE6_SD=vorher6;einsatzWeltGeaendert("pausenregelAb",String(vorher)+"|"+String(vorher6));}}
+export function mitPausenregelAb(sd,fn){const vorher=PAUSENREGEL_SD,vorher6=PAUSE6_SD,vorherM=schichtmodellZustand();setPausenregelAb(sd);try{return fn();}finally{PAUSENREGEL_SD=vorher;PAUSE6_SD=vorher6;schichtmodellZustand(vorherM);einsatzWeltGeaendert("pausenregelAb",String(vorher)+"|"+String(vorher6));}}
 const pauseTagAb=(datum,ab)=>{if(!PAUSE_HAUS||datum==null||datum==="")return false;const d=typeof datum==="string"?regelStichtag(datum):revDate(datum);const t=d?isoDay(d):"";return !!t&&t>=ab;};
 const pauseNeuAm=(datum)=>pauseTagAb(datum,pausenregelAb());
 export const pause6hAb=()=>PAUSE6_SD||lnAbgleichAb(null,"pause6hAb");
@@ -1067,10 +1067,10 @@ export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitf
 // vrais instants ; sans lui la lecture d'avant tient. Le JOUR des majorations ne bouge pas (455).
 const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;
 
-export function netMinutes(von,bis,datum){const a=parseHM(von),b=parseHM(bis);
+export function netMinutes(von,bis,datum,pauseQuelle){const a=parseHM(von),b=parseHM(bis);   // LN-OPTIMIERUNG ③ : `pauseQuelle` — die Pause des Plans (Minuten oder Uhrzeit-Zelle « … P45 »)
   if(!echteUhrzeit(a)||!echteUhrzeit(b))return 0;
   let d=b-a;if(d===0)return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
-  return Math.max(0,d-pauseMinFor(d,datum));}
+  return Math.max(0,d-pauseFuerSchicht(von,bis,d,datum,pauseQuelle));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
 // DATEV et le calcul du mois) : les auteurs attendaient de cette fonction
 // qu'elle survive à des Stammdaten absentes. Elle ne le faisait pas, et
@@ -1457,3 +1457,21 @@ export function mindestAufstockung(tagZeilen, { sonderfall = false, mindestMin =
 //  Une journée d'avant garde la paie d'avant — un mois déjà payé ne se
 //  réécrit pas parce qu'une règle est née après lui.
 export const MINDEST_PFLICHT_AB = "2026-10-22";
+
+// ============================================================
+//  09.11.2026 · LN-OPTIMIERUNG ③ — DIE PAUSE DES SCHICHTMODELLS (lib/lnOptimierung.js, PAUSE_AUS_SCHICHTMODELL).
+//  Ab 01.12.2026 (`sd.pauseSchichtmodellAb`) : trägt der Plan eine Pause (« 21:00-07:45 P45 ») oder ist von–bis ein
+//  Schichtmodell der Nachweise (06–18 / 18–06 ohne Pause, 21:00–07:45 und 22:00–08:45 mit 45 min ; `sd.schichtPausen`),
+//  gilt DIESE Pause ; sonst die Pausenregel (`pauseMinFor`). Ohne Datum : wie bisher. Die ArbZG-Prüfung liest die
+//  Netto-Minuten : eine 12-h-Schicht ohne Pause bleibt sichtbar. Hier am Ende : lohn.js wird mit Zeilennummern zitiert.
+//  Zustand wie `setPausenregelAb` (normSd setzt ihn, mitPausenregelAb stellt ihn wieder her) ; `var` : lesbar vor
+//  der Auswertung dieser Zeilen (undefined = Standard).
+// ============================================================
+var SCHICHT_PAUSEN_SD, PAUSE_MODELL_AB_SD;
+export function setSchichtmodellPausen(sd){SCHICHT_PAUSEN_SD=sd&&sd.schichtPausen?schichtPausenTafel(sd):null;PAUSE_MODELL_AB_SD=sd&&(sd.pauseSchichtmodellAb||sd.lnAbgleichAb)?lnOptAb(sd,"pauseSchichtmodellAb"):null;einsatzWeltGeaendert("schichtPausen",JSON.stringify(SCHICHT_PAUSEN_SD||null)+"|"+String(PAUSE_MODELL_AB_SD));}
+export function schichtmodellZustand(z){if(z===undefined)return[SCHICHT_PAUSEN_SD,PAUSE_MODELL_AB_SD];SCHICHT_PAUSEN_SD=z[0];PAUSE_MODELL_AB_SD=z[1];einsatzWeltGeaendert("schichtPausen",JSON.stringify(SCHICHT_PAUSEN_SD||null)+"|"+String(PAUSE_MODELL_AB_SD));return z;}
+export const pauseSchichtmodellAb=()=>PAUSE_MODELL_AB_SD||lnOptAb(null,"pauseSchichtmodellAb");
+function pauseFuerSchicht(von,bis,brutto,datum,quelle){
+  if(PAUSE_AUS_SCHICHTMODELL&&datum!=null&&datum!==""){const t=lnTag(datum);
+    if(t&&t>=pauseSchichtmodellAb()){const p=schichtmodellPauseMin(von,bis,{quelle,tafel:SCHICHT_PAUSEN_SD||null});if(p!=null&&p>=0&&p<brutto)return p;}}
+  return pauseMinFor(brutto,datum);}

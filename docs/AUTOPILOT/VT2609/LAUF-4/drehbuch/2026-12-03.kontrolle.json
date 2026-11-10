@@ -1427,6 +1427,7 @@
      "pi": 0
     },
     "minuten": 330,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "einsatz_nicht_erfasst",
     "text": "",
     "akteur": "Sabine Krug",
@@ -1506,6 +1507,7 @@
      "pi": 0
     },
     "minuten": 330,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "einsatz_nicht_erfasst",
     "text": "Einsatz am 26.11 vollständig erfasst, Vorschlag entspricht den Ist-Zeiten",
     "beleg": null,
@@ -1679,6 +1681,7 @@
      "pi": 0
     },
     "minuten": 330,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "einsatz_nicht_erfasst",
     "text": "Einsatz am 26.11 vollständig erfasst, Vorschlag entspricht den Ist-Zeiten",
     "beleg": null,
@@ -6522,9 +6525,9 @@
     "konto": "p-vt2609-m15"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:203)",
+   "herkunft": "src/diagnose/gate-sweep.json#abwesenheitTor.zurueckziehen (src/modules/abwesenheit/repository.js:209)",
    "tor": "abwesenheitTor.zurueckziehen",
-   "torOrt": "src/modules/abwesenheit/repository.js:203",
+   "torOrt": "src/modules/abwesenheit/repository.js:209",
    "eingabe": {
     "maId": "m15",
     "typ": "urlaub",
@@ -6545,7 +6548,7 @@
      "porte": "abwesenheitTor.zurueckziehen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/abwesenheit/repository.js:286",
+     "zeile": "src/modules/abwesenheit/repository.js:292",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.",
@@ -13849,6 +13852,7 @@
      "pi": 0
     },
     "minuten": 360,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "sonstiges",
     "text": "Nachträgliche Korrektur der Minuten nach Abschluss versucht",
     "beleg": null,
@@ -22155,6 +22159,7 @@
      "pi": 0
     },
     "minuten": 330,
+    "mindestGrund": "Schicht vom Kunden nach 6 h beendet (Fiche ⑨)",
     "kategorie": "einsatz_nicht_erfasst",
     "text": "Einsatz am 26.11 vollständig erfasst, Vorschlag entspricht den Ist-Zeiten",
     "beleg": null,

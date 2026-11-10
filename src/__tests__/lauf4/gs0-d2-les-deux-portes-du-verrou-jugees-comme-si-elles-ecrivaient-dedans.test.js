@@ -76,6 +76,7 @@ const { bueroRepository } = await import("../../modules/lohn/buero.js");
 const { abschlussRepository } = await import("../../modules/abschluss/repository.js");
 const { zeitbefundRepository } = await import("../../modules/zeitbefund/repository.js");
 const { NACHTRAG_MONAT_OFFEN } = await import("../../modules/zeitbefund/abrechnung.js");
+const { MINDEST_OHNE_GRUND } = await import("../../modules/lohn/mindestGrund.js");   // 09.11.2026 · LN-OPTIMIERUNG ⑨
 
 const PRUEFER = "scripts/v10/lauf4/banc/pruefer.mjs";
 const KONTROLLEN = "scripts/v10/lauf4/kontrollen.mjs";
@@ -87,6 +88,9 @@ const NACHTRAG = {
   kategorie: "schicht_vor_ort_geaendert", text: "Schicht vor Ort um 30 Minuten verlängert",
   grund: "Nachtrag nach Abschluss, Fahrer meldete sich verspätet", beleg: null,
   vorschlagMinuten: 330, satzCentProStunde: 1800, akteur: "Bettina Rau", rolle: "chefin",
+  // 09.11.2026 · LN-OPTIMIERUNG ⑨ (Entscheid A) : 360 min am 26.11 liegen UNTER dem 8-h-Boden (ab 09.11) — ein
+  // Decompte darunter gilt nur mit eigenem Grund. Die Fiche wird um ihn ergänzt ; ohne ihn verweigert die Porte (⑤ unten).
+  mindestGrund: "Fahrer nach 6 h abgelöst, Rest der Schicht vom Kunden gestrichen",
 };
 
 /** Le refus se LIT, il ne se devine pas : « je ne sais pas » n'est pas « non ». */
@@ -123,6 +127,11 @@ describe("LAUF 4 · GS-0 · D2 ② les deux portes du verrou, jugées comme si e
     const ouvert = await essaie(() => zeitbefundRepository.abrechnungNachtragen({ ...NACHTRAG }));
     expect(ouvert.ok).toBe(undefined);
     expect(ouvert.err).toBe(NACHTRAG_MONAT_OFFEN);
+    // ⑨ : la MÊME fiche sans le Grund sous 8 h est refusée — mois ouvert comme mois clos (plus bas)
+    const ohne = { ...NACHTRAG }; delete ohne.mindestGrund;
+    const ouvertOhne = await essaie(() => zeitbefundRepository.abrechnungNachtragen(ohne));
+    expect(ouvertOhne.ok).toBe(undefined);
+    expect(ouvertOhne.err).toBe(MINDEST_OHNE_GRUND);
 
     const zu = await essaie(() => abschlussRepository.schliessen({
       monat: "2026-11", schnappschuss: {}, akteur: "Wilfrid Nya", rolle: "master", notiz: "essai",
@@ -130,10 +139,14 @@ describe("LAUF 4 · GS-0 · D2 ② les deux portes du verrou, jugées comme si e
     expect(zu.err).toBe(undefined);
     expect(zu.ok.status).toBe("geschlossen");
 
+    const closOhne = await essaie(() => zeitbefundRepository.abrechnungNachtragen(ohne));
+    expect(closOhne.ok).toBe(undefined);
+    expect(closOhne.err).toBe(MINDEST_OHNE_GRUND);     // le verrou levé ne dispense pas du Grund
     const clos = await essaie(() => zeitbefundRepository.abrechnungNachtragen({ ...NACHTRAG }));
     expect(clos.err).toBe(undefined);
     expect(clos.ok.art).toBe("abrechnung");
     expect(clos.ok.minuten).toBe(360);               // l'écriture passe, et c'est son métier
+    expect(clos.ok.mindestGrund).toBe(NACHTRAG.mindestGrund);
   });
 
   // 05.11.2026 — RÉPARÉ : le mois jugé est celui de l'ACTE. `monatDes` lit
