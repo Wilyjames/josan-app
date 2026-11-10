@@ -19,7 +19,7 @@ import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
-import { monatsBereich } from "./monate.js";
+import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js";
 import { sGet } from "../../../lib/storage.js";
 import { maByName, PAUSENREGEL } from "../../../lib/lohn.js";
 import { funktionKurz } from "../../../lib/funktionen.js";
@@ -180,10 +180,10 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   }, [data, teil, zr]);
   // Netto je Woche : wie die Maquette acht ISO-Wochen (sechs zurück, diese, nächste)
   const ws = useMemo(() => {
-    const mo = new Date(jetztMin * 60000); mo.setHours(0, 0, 0, 0); mo.setDate(mo.getDate() - ((mo.getDay() + 6) % 7));
-    const f = [];
-    for (let k = -6; k <= 1; k++) { const d = new Date(mo); d.setDate(d.getDate() + k * 7); f.push({ key: isoDay(d), kw: String(isoWeek(d)), von: d.getTime(), bis: d.getTime() + 7 * 864e5, v: 0, plan: 0, cur: k === 0 }); }
-    const rein = (e, feld) => { const t = e.date.getTime(); const w = f.find((x) => t >= x.von && t < x.bis); if (w) w[feld] += e.sp.echt; };
+    // audit 11.11 : la semaine par date calendaire (monate.js wochenRaster) — « + 7 × 24 h » rangeait le lundi qui suit
+    // le passage à l'heure d'été dans la barre de la semaine d'avant.
+    const f = wochenRaster(new Date(jetztMin * 60000));
+    const rein = (e, feld) => { const w = wocheFuer(f, e.date); if (w) w[feld] += e.sp.echt; };
     teil.geleistet.forEach((e) => rein(e, "v")); teil.geplant.forEach((e) => rein(e, "plan"));
     return f;
   }, [teil, jetztMin]);
