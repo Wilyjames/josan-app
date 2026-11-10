@@ -203,7 +203,7 @@ export default function Zeiterfassung({
   const [laeuft, setLaeuft] = useState(false);
   const [ruecknahmen, setRuecknahmen] = useState([]); // la pile d'annulation de la session
   const [meldung, setMeldung] = useState("");
-  const gitterRef = useRef(null);
+  const gitterRef = useRef(null); const abwEingabe = useRef("");   // rev ③ : la ligne d'absence refusée revient pré-remplie
 
   /** La pile d'annulation de la session. Déclarée AVANT les gestes qui la
    *  nourrissent : l'ordre du fichier suit l'ordre de lecture, pas l'ordre
@@ -624,8 +624,8 @@ export default function Zeiterfassung({
     const p = await frage({ titel: tt("Abwesenheit über einen Zeitraum"),
       text: tt("Name, Art, von und bis — durch Semikolon getrennt."),
       okLabel: tt("Abwesenheit eintragen"),
-      eingabe: { label: "Name; Urlaub|Krank; 2026-09-21; 2026-09-25", pflicht: true } });
-    if (!p || !p.ok) return;
+      eingabe: { label: "Name; Urlaub|Krank; 2026-09-21; 2026-09-25", pflicht: true, vorgabe: abwEingabe.current } });
+    if (!p || !p.ok) return; abwEingabe.current = String(p.text || "");   // rev ③ : gardée tant que la porte n'a pas écrit
     const [eingabeName, art, von, bis] = String(p.text || "").split(";").map((x) => clean(x));
     // R3.3 : la graphie et l'identifiant de la fiche — le Wochenplan lit par la graphie.
     const person = abwesenheitPerson(data && data.stammdaten, eingabeName);
@@ -649,7 +649,7 @@ export default function Zeiterfassung({
     if (e && e.id) await abwesenheitWirkung({ vorher: null, nachher: e, data,
       antraege: [...(Array.isArray(antraege) ? antraege : []).filter((x) => x && x.id !== e.id), e],
       akteur, sage, setMsgs, herkunft: "zeiterfassung" });
-    sage(tt("Abwesenheit eingetragen."));
+    sage(tt("Abwesenheit eingetragen.")); abwEingabe.current = "";   // rev ③ : écrite → la boîte suivante repart vide
   });
 
   // ------------------------------------------------------------
