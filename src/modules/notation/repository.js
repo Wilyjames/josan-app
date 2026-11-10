@@ -623,7 +623,7 @@ const kv = {
     const nochGenannt = new Set(neu.verursacher);
     S2 = { ...S2, bewertungEreignisse: S2.bewertungEreignisse.filter((e) =>
       !(e.quelle === "stellungnahme" && e.refId === neu.id && !nochGenannt.has(e.mitarbeiterId))) };
-    await sSet(NOTATION_KEY, S2);
+    await notenMonateFrei(S.bewertungEreignisse.filter((e) => !S2.bewertungEreignisse.includes(e)), "Rücknahme"); await sSet(NOTATION_KEY, S2);   // REV33 : retirer un nommé reprend son malus — même verrou de mois clos que les cinq portes sœurs (S179-6)
     // AUDIT 24.07 : une Stellungnahme demandée à un Mitarbeiter ne lui était
     // signalée par RIEN — donc jamais répondue, et sa note en pâtissait sans
     // qu'il ait eu la moindre occasion de s'expliquer.
