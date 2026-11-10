@@ -7,7 +7,8 @@ import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import MaterialMiete from "../components/MaterialMiete.jsx";
-import { entwurfAus } from "../mieteGesten.js";
+import { entwurfAus, leererEntwurf } from "../mieteGesten.js";
+import { mieteFehler, mieteNormieren } from "../miete.js";
 
 const JETZT = new Date("2026-11-10T10:00:00Z");
 const m = (x = {}) => ({ id: "m1", bezeichnung: "Minibagger 1,7 t", menge: 1, vermieter: { name: "Muster-Verleih", kontakt: "0000 111" },
@@ -64,6 +65,24 @@ describe("C13 · la Notiz et la Notiz du retour se lisent sur la carte", () => {
     const html = rendern([m({ rueckgabeIst: "2026-11-05", rueckgabeVon: "Nadja Lager", rueckgabeNotiz: "Kratzer am Ausleger gemeldet", status: "zurueckgegeben" })],
       { drole: "material", kannSchreiben: true });
     expect(html).toMatch(/data-anker="material-miete-rueckgabe-notiz"><dt>Notiz zur Rückgabe<\/dt><dd>Kratzer am Ausleger gemeldet<\/dd>/);
+  });
+});
+
+describe("C18 · l'allemand des deux messages", () => {
+  it("Menge 0 : « größer als 0 » — dans le juge et sur le bouton grisé du formulaire", () => {
+    expect(mieteFehler(mieteNormieren({ bezeichnung: "Bauzaun", menge: "0" }))).toBe("Die Menge muss größer als 0 sein");
+    const html = rendern([], { drole: "material", kannSchreiben: true, startEntwurf: { ...leererEntwurf("2026-11-10"), bezeichnung: "Bauzaun", menge: "0" } });
+    expect(html).toMatch(/<button[^>]*title="Die Menge muss größer als 0 sein"[^>]*data-anker="material-miete-speichern"/);
+    expect(html).not.toContain("größer 0");
+  });
+  it("sans droit d'écriture : le motif nomme le profil « Materialwirtschaft », pas « Material »", () => {
+    const html = rendern([m()], { drole: "teamleiter", kannSchreiben: false });
+    const titel = [...html.matchAll(/<button[^>]*disabled=""[^>]*title="([^"]+)"/g)].map((x) => x[1]);
+    expect(titel.length).toBeGreaterThan(0);
+    for (const t of titel) {
+      expect(t).toContain("(Materialwirtschaft, Einsatzleitung, Geschäftsführung, Administrator)");
+      expect(t).not.toMatch(/\(Material,/);
+    }
   });
 });
 

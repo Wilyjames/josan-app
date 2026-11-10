@@ -63,7 +63,7 @@ export const MIETE_FEHLER = Object.freeze({
   geplantVorBeginn: "Die geplante Rückgabe liegt vor dem Beginn",
   preisArt: "Die Preisart ist unbekannt (pro Tag, pro Woche oder Pauschal)",
   preis: "Der Preis muss eine Zahl ab 0 sein",
-  menge: "Die Menge muss größer 0 sein",
+  menge: "Die Menge muss größer als 0 sein",
   neben: "Ein Betrag der Nebenkosten ist keine Zahl ab 0",
   nebenArt: "Eine Art der Nebenkosten ist unbekannt",
   status: "Der Status ist unbekannt",

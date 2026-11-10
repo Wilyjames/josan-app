@@ -34,7 +34,7 @@ import {
   mieteKennzahlen, mieteCsv, zeilenKosten, MIETE_PREIS_FELD,
 } from "../miete.js";
 
-const OHNE_RECHT = "Nur die Materialverwaltung (Material, Einsatzleitung, Geschäftsführung, Administrator) erfasst Mietmaterial";
+const OHNE_RECHT = "Nur die Materialverwaltung (Materialwirtschaft, Einsatzleitung, Geschäftsführung, Administrator) erfasst Mietmaterial";
 const GELD_HINWEIS = "Beträge nur für Materialwirtschaft, Einsatzleitung, Lohnbuchhaltung, Geschäftsführung und Administrator";
 const STATUS_FARBE = { unterwegs: "blau", im_einsatz: "gruen", rueckgabe_faellig: "orange", zurueckgegeben: "grau" };
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
