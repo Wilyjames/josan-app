@@ -31,7 +31,7 @@ export function entwurfAus(m) {
     preisArt: m.preisArt || "tag", preis: z(m.preis),
     nebenkosten: (m.nebenkosten || []).map((n) => ({ id: n.id, art: n.art, betrag: z(n.betrag), notiz: n.notiz || "" })),
     vertragNr: m.vertragNr || "", anhangId: m.anhangId || null, anhangName: m.anhangName || null,
-    status: m.status === "zurueckgegeben" ? "" : (m.status || ""), notiz: m.notiz || "" };
+    status: m.status === "zurueckgegeben" || m.statusAuto ? "" : (m.status || ""), notiz: m.notiz || "" };   // C16 : un statut « automatisch » se rouvre en « automatisch »
 }
 
 /** « Rückgabe bestätigen » : le juge d'abord, puis la question (frage), puis

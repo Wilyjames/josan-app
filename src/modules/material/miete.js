@@ -217,8 +217,17 @@ export function rueckgabeWarnung(m, heute, baustelleEndeTag = "") {
 export function mieteStatus(m, heute, baustelleEndeTag = "") {
   if (!m) return "unterwegs";
   if (istZurueck(m)) return "zurueckgegeben";
-  if (m.status === "rueckgabe_faellig" || rueckgabeWarnung(m, heute, baustelleEndeTag)) return "rueckgabe_faellig";
+  if ((!m.statusAuto && m.status === "rueckgabe_faellig") || rueckgabeWarnung(m, heute, baustelleEndeTag)) return "rueckgabe_faellig";
+  if (m.statusAuto && mieteTag(m.beginn) && mieteTag(heute)) return mieteStatusAuto(m.beginn, heute);   // C16 : « automatisch » suit le calendrier
   return MIETE_STATUS.includes(m.status) ? m.status : "unterwegs";
+}
+/** relecture C16 — le statut « automatisch » : « Unterwegs » avant le début,
+ *  « Im Einsatz » dès le jour du début. Une location créée avec un Beginn
+ *  futur restait « Unterwegs » après son début : la porte gardait l'ancien
+ *  statut. La porte le recalcule à chaque écriture en automatique et le
+ *  marque (`statusAuto`) ; l'affichage le suit sans attendre une écriture. */
+export function mieteStatusAuto(beginn, heute) {
+  return mieteTag(beginn) <= mieteTag(heute) ? "im_einsatz" : "unterwegs";
 }
 
 // ------------------------------------------------------------

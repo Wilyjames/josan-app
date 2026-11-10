@@ -3153,7 +3153,7 @@ function preisEinfrieren(S, alt, neuPreis) {
 // ============================================================
 import {
   mieteNormieren, mieteFehler, rueckgabeFehlerMiete, mietKosten, mieteHeute, mieteTag, istArchiviert,
-  MIETE_FEHLER, MIETE_ARCHIV_ARTEN, MIETE_STATUS_WORT, kostenImMonat, mieteMonateVon, mieteAenderungFehler,
+  MIETE_FEHLER, MIETE_ARCHIV_ARTEN, MIETE_STATUS_WORT, kostenImMonat, mieteMonateVon, mieteAenderungFehler, mieteStatusAuto,
 } from "./miete.js";
 
 // 10.11.2026 · relecture C1 — LE MOIS CLOS NE SE CONTOURNE PLUS. La porte ne
@@ -3212,11 +3212,12 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     if (alt && istArchiviert(alt)) throw new Error(MIETE_FEHLER.archiviert);
     const aenderungFehler = mieteAenderungFehler(alt, n);   // relecture C8 / C9 : ce que seul l'état stocké permet de juger
     if (aenderungFehler) throw new Error(aenderungFehler);
-    const status = n.status || (alt ? alt.status : (mieteTag(n.beginn) <= heute ? "im_einsatz" : "unterwegs"));
+    // relecture C16 : en « automatisch » le statut se RECALCULE (il gardait l'ancien) ; un retour confirmé n'est jamais écrasé.
+    const status = n.status || mieteStatusAuto(n.beginn, heute);
     const neu = alt
-      ? { ...alt, ...n, id: alt.id, status: mieteTag(alt.rueckgabeIst) ? "zurueckgegeben" : status, geaendertAm: ts,
+      ? { ...alt, ...n, id: alt.id, status: mieteTag(alt.rueckgabeIst) ? "zurueckgegeben" : status, statusAuto: !n.status, geaendertAm: ts,
         verlauf: [...(alt.verlauf || []), mieteSchritt("geaendert", wer)] }
-      : { ...n, id: uid(), status, rueckgabeIst: null, rueckgabeVon: null, rueckgabeNotiz: null, endkosten: null, archiv: null,
+      : { ...n, id: uid(), status, statusAuto: !n.status, rueckgabeIst: null, rueckgabeVon: null, rueckgabeNotiz: null, endkosten: null, archiv: null,
         angelegtVon: mieteWer(wer), createdAt: ts, geaendertAm: ts, clientRequestId: ruf, verlauf: [mieteSchritt("angelegt", wer)] };
     if (alt && mieteTag(alt.rueckgabeIst)) neu.endkosten = mietKosten(neu, heute).gesamt;
     // C1 : chaque mois dont le coût change doit être ouvert (rendue ou non).

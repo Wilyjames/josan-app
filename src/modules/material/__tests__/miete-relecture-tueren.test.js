@@ -9,7 +9,8 @@ import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { materialRepository } from "../repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
-import { MIETE_FEHLER } from "../miete.js";
+import { MIETE_FEHLER, mieteStatus } from "../miete.js";
+import { entwurfAus } from "../mieteGesten.js";
 
 const RECHT = { rolle: "material", schreibRechte: null };
 const daten = (x = {}) => ({ bezeichnung: "Rüttelplatte", menge: "1", vermieter: { name: "Muster-Verleih" }, baustelle: "Bahnhof Nord",
@@ -71,6 +72,56 @@ describe("C9 · le Beginn d'une location rendue ne passe pas après son retour",
   it("une location OUVERTE déplace son Beginn librement (même dans le futur)", async () => {
     const a = await anlegen();
     expect(await aendern(a.id, { beginn: "2026-11-15" })).toMatchObject({ beginn: "2026-11-15", rueckgabeIst: null });
+  });
+});
+
+describe("C16 · le statut « automatisch » suit le calendrier, aussi en modification", () => {
+  const spaeter = () => vi.setSystemTime(new Date("2026-11-16T10:00:00Z"));
+  it("créée avec un Beginn futur : « Unterwegs » ; modifiée en automatique après son début : « Im Einsatz »", async () => {
+    const a = await anlegen({ beginn: "2026-11-15" });
+    expect(a).toMatchObject({ status: "unterwegs", statusAuto: true });
+    spaeter();
+    expect(await aendern(a.id, { beginn: "2026-11-15", notiz: "angeliefert" })).toMatchObject({ status: "im_einsatz", statusAuto: true });
+  });
+  it("sans aucune écriture, l'affichage passe à « Im Einsatz » le jour du début", async () => {
+    const a = await anlegen({ beginn: "2026-11-15", rueckgabeGeplant: "2026-12-20" });
+    expect(mieteStatus(a, "2026-11-14")).toBe("unterwegs");
+    expect(mieteStatus(a, "2026-11-15")).toBe("im_einsatz");
+    expect(mieteStatus(a, "2026-12-18"), "l'alerte de retour passe toujours devant").toBe("rueckgabe_faellig");
+  });
+  it("en automatique, le Beginn repoussé dans le futur ramène « Unterwegs »", async () => {
+    const a = await anlegen();
+    expect(a.status).toBe("im_einsatz");
+    expect(await aendern(a.id, { beginn: "2026-11-15" })).toMatchObject({ status: "unterwegs" });
+  });
+  it("un statut CHOISI à la main n'est pas recalculé, ni à l'écriture ni à l'affichage", async () => {
+    const a = await anlegen({ beginn: "2026-11-15", rueckgabeGeplant: "2026-12-20", status: "unterwegs" });
+    expect(a).toMatchObject({ status: "unterwegs", statusAuto: false });
+    spaeter();
+    expect(await aendern(a.id, { beginn: "2026-11-15", rueckgabeGeplant: "2026-12-20", status: "unterwegs" })).toMatchObject({ status: "unterwegs", statusAuto: false });
+    expect(mieteStatus(await lesen(a.id), "2026-11-16")).toBe("unterwegs");
+    expect(mieteStatus({ ...a, status: "rueckgabe_faellig" }, "2026-11-16")).toBe("rueckgabe_faellig");
+  });
+  it("revenir de « manuel » à « automatisch » recalcule", async () => {
+    const a = await anlegen({ status: "rueckgabe_faellig" });
+    expect(await aendern(a.id, { status: "" })).toMatchObject({ status: "im_einsatz", statusAuto: true });
+  });
+  it("un retour confirmé n'est JAMAIS écrasé par l'automatique", async () => {
+    const a = await anlegen();
+    await materialRepository.mieteRueckgabeBestaetigen({ id: a.id, datum: "2026-11-04", wer: "Nadja Lager", ...RECHT });
+    expect(await aendern(a.id, { status: "", notiz: "Rechnung geprüft" })).toMatchObject({ status: "zurueckgegeben", rueckgabeIst: "2026-11-04" });
+    expect(mieteStatus(await lesen(a.id), "2026-11-16")).toBe("zurueckgegeben");
+  });
+  it("une location stornierte / archivée ne se modifie pas : son état reste", async () => {
+    const a = await anlegen({ beginn: "2026-11-15" });
+    await materialRepository.mieteArchivieren({ id: a.id, art: "storniert", grund: "doppelt erfasst", wer: "Nadja Lager", ...RECHT });
+    spaeter();
+    await expect(aendern(a.id, { beginn: "2026-11-15" })).rejects.toThrow(MIETE_FEHLER.archiviert);
+    expect(await lesen(a.id)).toMatchObject({ status: "unterwegs", archiv: { art: "storniert" } });
+  });
+  it("le formulaire rouvre un statut automatique en « automatisch », un statut choisi tel quel", async () => {
+    expect(entwurfAus(await anlegen({ beginn: "2026-11-15" })).status).toBe("");
+    expect(entwurfAus(await anlegen({ status: "rueckgabe_faellig" })).status).toBe("rueckgabe_faellig");
   });
 });
 
