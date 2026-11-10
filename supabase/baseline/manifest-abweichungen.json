@@ -40,6 +40,9 @@
       "koerper:notify_ma_teilnehmer(p_ids text[])",
       "index:chat_kv_nachrichten_von_idx"
     ],
+    "20261110110700": [
+      "koerper:glocke_meldungen(p_typen text[])"
+    ],
     "20261110111000": [
       "funktion:alle_kanal_profil_lesen_schlank()",
       "funktion:dispo_gruppe_lesen_schlank(p_seit timestamp with time zone)",
