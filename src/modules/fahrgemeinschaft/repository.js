@@ -1249,7 +1249,7 @@ const _fahrgemeinschaften = {
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     const wer = maId || norm2(name);
-    if (!wer) throw new Error("Wer bestätigt?");
+    if (!wer) throw new Error("Wer bestätigt?"); if (!fgIstDabei(fg, { maId, name })) throw new Error(FG_NICHT_DABEI);   // 11.11.2026 : fgTueren1111.js ⑤
     // 17.09.2026 (Gate Sweep ⑦) — « ich komme » deux fois n'est pas deux
     // réponses : la seconde rend la pièce telle quelle, sans trace de plus.
     if (fg.empfangen && fg.empfangen[wer]) return fg;
