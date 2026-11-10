@@ -50,7 +50,7 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
     return [...g.entries()];
   }, [module]);
   let vorschau = { aenderungen: [], hinweise: [] }, fehler = "";   // MOD-RECHTE-1111 : netto — je Recht nur der LETZTE Stand, und nur wenn er vom heutigen abweicht (zwei Module mit gemeinsamem Bereich : « weg » dann « dazu »)
-  try { if (!admin) { const v = vorschauBerechnen(rolle, wahl, hat); vorschau = { ...v, aenderungen: v.aenderungen.filter((a, i, l) => hat.has(a.recht) !== a.an && l.slice(i + 1).every((b) => b.recht !== a.recht)) }; } } catch (e) { fehler = e.message; }
+  try { if (!admin) { const v = vorschauBerechnen(rolle, wahl, hat); vorschau = { ...v, aenderungen: v.aenderungen.filter((a, i, l) => hat.has(a.recht) !== a.an && l.slice(i + 1).every((b) => b.recht !== a.recht)), bleibt: Object.entries(wahl).map(([a, z]) => [module.find((m) => m.ansicht === a), z, modusVon(a, v.danach)]).filter(([m, z, n]) => m && n !== z) }; } } catch (e) { fehler = e.message; }
 
   const speichern = async () => {
     if (!live || !supabase || !vorschau.aenderungen.length) return;
@@ -101,7 +101,7 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
             <ul style={{ margin: "4px 0", paddingLeft: 18 }}>
               {vorschau.aenderungen.map((a, i) => <li key={i}><code>{a.recht}</code> {a.an ? tt("dazu") : tt("weg")}</li>)}
             </ul>)}
-          {vorschau.hinweise.map((h, i) => <div key={i} className="muted" style={{ fontSize: "0.85em" }}>{tt(h)}</div>)}
+          {vorschau.hinweise.map((h, i) => <div key={i} className="muted" style={{ fontSize: "0.85em" }}>{tt(h)}</div>)}{(vorschau.bleibt || []).map(([m, z, n]) => <div key={"b." + m.ansicht} className="muted" data-anker={"module.bleibt." + m.ansicht} style={{ fontSize: "0.85em" }}>{`„${tt(m.label)}“ ${tt("bleibt")} „${tt(MODUS_LABEL[n])}“ (${tt("gewählt")}: „${tt(MODUS_LABEL[z])}“) — ${tt("Rechte mit einem anderen Modul geteilt oder für dieses Profil fest, siehe Hinweise.")}`}</div>)}{/* REV-RECHTE-1111 · D3 */}
           <button className="btn-prim" disabled={!darf || !live || laeuft || !vorschau.aenderungen.length || !!fehler}
             title={!darf ? tt("Nur der Administrator ändert Rechte") : !live ? tt("Server-Tabelle nicht geladen")
               : laeuft ? tt("Wird gespeichert …") : fehler ? tt(fehler) : !vorschau.aenderungen.length ? tt("Keine Änderung") : ""}
