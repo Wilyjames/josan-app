@@ -11,7 +11,7 @@ import { useRef, useState } from "react";
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { berlinZeit } from "../../../lib/dates.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
-import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, PAPIERKORB_GRUND as GRUND } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
+import { darfPapierkorbLesen, darfPapierkorbWiederherstellen, darfPapierkorbEndgueltigLoeschen, papierkorbZeile, papierkorbZielQk, PAPIERKORB_GRUND as GRUND } from "../logic.js"; import { frage } from "../../../lib/frage.js";   // QCM K12.8b : das Wort LÖSCHEN vor der endgültigen Löschung (Imports auf bestehenden Zeilen — die Signatur unten behält ihre Zeile, der Registre LAUF 4 ankert die Lesung dort)
 import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js"; import { papierkorbGanzZurueck } from "../ganz.js";
 import { papierkorbLesen, papierkorbWiederherstellen, papierkorbVerlaufNachziehen, papierkorbEndgueltigLoeschen, papierkorbEndgueltigVerlaufNachziehen, PAPIERKORB_QK, PAPIERKORB_LIMIT } from "../repository.js";
 
@@ -47,7 +47,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
         const g = await papierkorbGanzZurueck({ roh: (q.data || []).find((x) => x.id === z.id), zeilen: q.data || [], wiederherstellen, nachziehen: papierkorbVerlaufNachziehen }); if (g.satz) toast(tt(g.satz), g.art); }   // AUDIT 11.11 : « l'objet entier » — les Nachträge partis avec le Projekt reviennent avec lui (ganz.js)
       else toast(tt(GRUND[r && r.grund] || "Wiederherstellen nicht möglich."), "err");
       await qc.invalidateQueries({ queryKey: PAPIERKORB_QK });
-      if (r && r.ok) qc.invalidateQueries({ queryKey: DOKUMENTE_QK });   // la fiche revenue dans la liste des Ausgangsdokumente
+      if (r && r.ok) [DOKUMENTE_QK, ...papierkorbZielQk(((q.data || []).find((x) => x.id === z.id) || {}).domaene)].forEach((k) => qc.invalidateQueries({ queryKey: k }));   // la fiche revenue dans la liste des Ausgangsdokumente — REVUE R3 : et dans la liste de SON domaine (Projekte, LN, Akten …)
     } catch (e) {
       toast(String((e && e.message) || e), "err");
     } finally { frei(z.id); }

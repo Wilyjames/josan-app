@@ -126,3 +126,15 @@ export const PAPIERKORB_GRUND = {
   struktur_geaendert: "Die Woche wurde gerade geändert — bitte erneut versuchen.",
   kasten_zuerst: "Zuerst den Kasten dieses Eintrags im Wochenplan wiederherstellen.",
 };
+
+// REVUE 11.11.2026 · R3 — ce qui revient du Papierkorb doit se voir TOUT DE SUITE dans
+// sa liste : la restauration n'invalidait que les Ausgangsdokumente ; un Projekt, un LN,
+// une Akte revenus restaient absents de leur écran jusqu'au balayage. Racines react-query
+// des listes de chaque domaine (le préfixe suffit : invalidateQueries les prend toutes).
+export const PAPIERKORB_ZIEL_QK = Object.freeze({
+  dokumente: [["dokumente"]], projekte: [["projekte"]], nachtraege: [["projekte"]],
+  ln: [["ln"]], lnanfragen: [["ln"]], akten: [["akten"]], zeitbefunde: [["zeitbefund"]],
+  dokumentregister: [["dokumentregister"]], dokumentregister_zeiger: [["dokumentregister"]],
+  antraege: [["antraege"]], sonstige_antraege: [["sonstige_antraege"]], plan: [["plan"]],
+});
+export const papierkorbZielQk = (domaene) => PAPIERKORB_ZIEL_QK[domaene] || [];
