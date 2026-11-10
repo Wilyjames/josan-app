@@ -19,13 +19,13 @@ import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { getFile, prepFile, saveFile } from "../../../lib/files.js";
+import { getFile, prepFile } from "../../../lib/files.js";
 import { csvDownload } from "../../../lib/export/datev.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { leererEntwurf, entwurfAus, rueckgabeBestaetigenGeste, mitGrundGeste, mieteRufNeu, mieteDateiId, deTag } from "../mieteGesten.js";
+import { leererEntwurf, entwurfAus, rueckgabeBestaetigenGeste, mitGrundGeste, mieteSpeichernGeste, deTag } from "../mieteGesten.js";
 import { baustelleEnden } from "../logic.js";
 import {
   MIETE_STATUS, MIETE_STATUS_WORT, MIETE_PREIS_ARTEN, MIETE_PREIS_WORT, MIETE_NEBEN_ARTEN, MIETE_NEBEN_WORT,
@@ -55,6 +55,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
   const [vorschau, setVorschau] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const ruf = useRef(null);
+  const sperre = useRef(false);   // relecture C10 : la garde du double clic est synchrone (une ref), l'état `laeuft` ne fait que griser
 
   const aktive = useMemo(() => liste.filter((m) => m && !istArchiviert(m)), [liste]);
   const archiv = useMemo(() => liste.filter((m) => m && istArchiviert(m)), [liste]);
@@ -74,31 +75,18 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
   const entwurfFehler = entwurf ? (mieteFehler(entwurfNorm) || mieteAenderungFehler(entwurf.id ? liste.find((x) => x && x.id === entwurf.id) : null, entwurfNorm)) : null;
   const setze = (feld, wert) => setEntwurf((e) => ({ ...e, [feld]: wert }));
   const speichern = async () => {
-    if (!entwurf || laeuft || !kannSchreiben) return;
+    if (!entwurf || sperre.current || !kannSchreiben) return;
     if (entwurfFehler) { toast && toast(tt(entwurfFehler), "err"); return; }
     setLaeuft(true);
-    if (!ruf.current) ruf.current = mieteRufNeu();
-    try {
-      let daten = geld ? entwurf : { ...entwurf, preis: entwurf.preis === "" ? "0" : entwurf.preis };
-      if (entwurf._datei) {
-        const fileId = mieteDateiId();
-        await saveFile(fileId, entwurf._datei);
-        daten = { ...daten, anhangId: fileId, anhangName: entwurf._datei.name };
-      }
-      const { _datei, ...ohne } = daten; void _datei;
-      await mat.mieteSpeichern({ daten: ohne, wer, rolle: drole, schreibRechte, clientRequestId: entwurf.id ? null : ruf.current });
-      toast && toast(tt(entwurf.id ? "Mietvorgang gespeichert" : "Mietmaterial erfasst"), "ok");
-      setEntwurf(null); ruf.current = null;
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+    try { if (await mieteSpeichernGeste({ entwurf, geld, mat, wer, drole, schreibRechte, sperre, ruf, toast })) setEntwurf(null); }
     finally { setLaeuft(false); }
   };
 
   const bestaetigen = async (m) => {
-    if (!rueck || laeuft) return;
-    setLaeuft(true);
-    const ok = await rueckgabeBestaetigenGeste({ m, datum: rueck.datum, notiz: rueck.notiz, mat, wer, drole, schreibRechte, geld, heute, toast });
-    setLaeuft(false);
-    if (ok) setRueck(null);
+    if (!rueck || sperre.current) return;
+    sperre.current = true; setLaeuft(true);
+    try { if (await rueckgabeBestaetigenGeste({ m, datum: rueck.datum, notiz: rueck.notiz, mat, wer, drole, schreibRechte, geld, heute, toast })) setRueck(null); }
+    finally { sperre.current = false; setLaeuft(false); }
   };
   const zuruecknehmen = (m) => mitGrundGeste({ titel: tt("Rückgabe zurücknehmen"), toast, okLabel: tt("Zurücknehmen"),
     text: `${m.bezeichnung} · ${tt("zurückgegeben am")} ${deTag(m.rueckgabeIst)} — ${tt("die Miete läuft wieder, bis die Rückgabe neu bestätigt ist.")}`,

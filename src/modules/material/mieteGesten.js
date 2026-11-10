@@ -7,6 +7,7 @@
 import { tt } from "../../i18n.js";
 import { frage } from "../../lib/frage.js";
 import { clean, euro } from "../../lib/format.js";
+import { saveFile } from "../../lib/files.js";
 import { mieteHeute, mieteTag, mietKosten, rueckgabeFehlerMiete } from "./miete.js";
 
 /** « 01.11.2026 », ou « — ». */
@@ -32,6 +33,34 @@ export function entwurfAus(m) {
     nebenkosten: (m.nebenkosten || []).map((n) => ({ id: n.id, art: n.art, betrag: z(n.betrag), notiz: n.notiz || "" })),
     vertragNr: m.vertragNr || "", anhangId: m.anhangId || null, anhangName: m.anhangName || null,
     status: m.status === "zurueckgegeben" || m.statusAuto ? "" : (m.status || ""), notiz: m.notiz || "" };   // C16 : un statut « automatisch » se rouvre en « automatisch »
+}
+
+/** relecture C10 — « Speichern ». LA GARDE EST UNE REF, PAS UN ÉTAT : un état
+ *  React (`laeuft`) ne change qu'au rendu suivant, donc deux clics du même
+ *  instant passaient tous les deux — en modification (pas de
+ *  `clientRequestId`), deux écritures. `sperre.current` est posée de façon
+ *  SYNCHRONE avant le premier `await` et relâchée dans `finally` (succès ou
+ *  échec). `ruf` : la clef d'une saisie NEUVE, gardée d'un essai à l'autre
+ *  jusqu'au succès. Rend true quand la location est écrite. */
+export async function mieteSpeichernGeste({ entwurf, geld = false, mat, wer, drole, schreibRechte, sperre, ruf, toast = null,
+  dateiSpeichern = saveFile, dateiId = mieteDateiId }) {
+  if (!entwurf || sperre.current) return false;
+  sperre.current = true;
+  try {
+    if (!ruf.current) ruf.current = mieteRufNeu();
+    let daten = geld ? entwurf : { ...entwurf, preis: entwurf.preis === "" ? "0" : entwurf.preis };
+    if (entwurf._datei) {
+      const fileId = dateiId();
+      await dateiSpeichern(fileId, entwurf._datei);
+      daten = { ...daten, anhangId: fileId, anhangName: entwurf._datei.name };
+    }
+    const { _datei, ...ohne } = daten; void _datei;
+    await mat.mieteSpeichern({ daten: ohne, wer, rolle: drole, schreibRechte, clientRequestId: entwurf.id ? null : ruf.current });
+    toast && toast(tt(entwurf.id ? "Mietvorgang gespeichert" : "Mietmaterial erfasst"), "ok");
+    ruf.current = null;
+    return true;
+  } catch (e) { toast && toast(tt(e.message), "err"); return false; }
+  finally { sperre.current = false; }
 }
 
 /** « Rückgabe bestätigen » : le juge d'abord, puis la question (frage), puis
