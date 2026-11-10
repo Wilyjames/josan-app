@@ -352,7 +352,7 @@ export function historieVon(zuordnungen, fahrzeugId) {
 //    conducteurs de voitures changent rapidement » : chaque affectation porte un
 //  Gültigkeitszeitraum (von→bis) ; l'historique permet de savoir QUI conduisait
 //  QUEL véhicule à QUELLE date — utilisé par « Fahrten je Fahrzeug » et la conso.
-const dtag = (x) => (x ? String(x).slice(0, 10) : null);
+const dtag = (x) => (x ? (/^\d{4}-\d{2}-\d{2}$/.test(String(x)) ? String(x) : (berlinTag(x) || String(x).slice(0, 10))) : null);   // MOD-FUHRPARK 4 (11.11.2026) : le JOUR DE BERLIN — `slice` lisait le jour UTC : une Zuordnung posée à 00:30 (23:30Z la veille) prenait déjà les Fahrten de la veille
 
 /** R33 · DÉCISION DU 27.10 (Koordinator, par délégation du Inhaber) —
  *  PLUSIEURS VOITURES COURANTES POUR UN HOMME : SEULEMENT AVEC MOTIF, PARTOUT.
