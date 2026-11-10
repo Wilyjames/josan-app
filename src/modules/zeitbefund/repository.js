@@ -55,7 +55,7 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
 import { notificationsRepository } from "../notifications/repository.js";
 import { tt } from "../../i18n.js";
-import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus } from "./zeitTag.js";   // audit 11.11
+import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
   korrekturFehler, korrekturKategorieLabel, gesehenFehler, nachPlanFehler } from "./logic.js";
@@ -381,7 +381,7 @@ const _roh = {
           an: "dispo:einsatzleiter", typ: "zeitbefund_gemeldet", prioritaet: "wichtig",
           id: "zeitbefund:" + id,
           titel: tt("Anwesenheit gemeldet — bitte qualifizieren"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)}`,
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
@@ -511,7 +511,7 @@ const _roh = {
           an: "dispo:einsatzleiter", typ: "ist_abweichung", prioritaet: "wichtig",
           id: "ist-abweichung:" + k,
           titel: `${tt("Abweichung")} ${tt("Ist")}/${tt("Soll")}`,
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)} · ${v || "—"}–${b || "—"}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)} · ${v || "—"}–${b || "—"}`,
           ziel: { view: "durchfuehrung" },
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
@@ -525,7 +525,7 @@ const _roh = {
           an: "dispo:lohn", typ: "ist_nach_abrechnung", prioritaet: "wichtig",
           id: "ist-nach-abrechnung:" + id,
           titel: tt("Ist-Zeit nach der Abrechnung geändert — bitte prüfen"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)} · ${vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—"} → ${wert ? `${v}–${b}` : "—"}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)} · ${vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—"} → ${wert ? `${v}–${b}` : "—"}`,
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
@@ -920,7 +920,7 @@ const _roh = {
           // regards que la clause 222 nomme n'auraient jamais sonné.
           id: `zeitbefund-abrechnung:${eintrag.id}:${an}`,
           titel: tt("Lohn-Manager hat Stunden abgerechnet — bitte ansehen"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)}`,
         });
       } catch (e) { console.warn("[zeitbefund] cloche abrechnung", e); }
     }
@@ -1088,7 +1088,7 @@ const _roh = {
           an, typ: "zeitbefund_nachtrag", prioritaet: "wichtig",
           id: `zeitbefund-nachtrag:${eintrag.id}:${an}`,
           titel: tt("Nachtrag nach Monatsabschluss — bitte ansehen"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)}`,
         });
       } catch (e) { console.warn("[zeitbefund] cloche nachtrag", e); }
     }

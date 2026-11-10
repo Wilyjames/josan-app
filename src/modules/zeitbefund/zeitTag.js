@@ -71,3 +71,13 @@ export function tagIsoAus(x) {
   const jahr = m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]);
   return `${jahr}-${zwei(m[2])}-${zwei(m[1])}`;
 }
+
+/** Le jour tel qu'un lecteur allemand le lit : « 10.11.2026 ». Les cloches du
+ *  domaine écrivaient la clé ISO (« 2026-11-10 ») là où les cloches voisines
+ *  (absences, Durchführung) écrivent la date allemande. Ce qui n'est pas un
+ *  jour ISO repart tel quel — on ne fabrique pas une date sur du vide. */
+export function tagDeutsch(x) {
+  const roh = String(x || "").slice(0, 10);
+  const m = ISO_TAG.exec(roh);
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : roh;
+}
