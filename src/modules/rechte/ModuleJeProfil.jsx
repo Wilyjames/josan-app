@@ -87,7 +87,7 @@ export default function ModuleJeProfil({ supabase, toast = () => {}, tt = (s) =>
                   <JosanWahl className="inp" data-anker={"module." + m.ansicht + "." + rolle} value={soll}
                     disabled={admin || !darf || !live || laeuft}
                     onChange={(ev) => setWahl((w) => ({ ...w, [m.ansicht]: ev.target.value }))}>
-                    {(admin ? [ist] : modiFuer(rolle, m)).map((x) => <option key={x} value={x}>{tt(MODUS_LABEL[x])}</option>)}
+                    {(admin || modiFuer(rolle, m).includes(ist) ? (admin ? [ist] : modiFuer(rolle, m)) : [ist, ...modiFuer(rolle, m)]).map((x) => <option key={x} value={x}>{tt(MODUS_LABEL[x])}</option>)}
                   </JosanWahl>
                 </li>);
             })}
