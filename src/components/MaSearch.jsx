@@ -101,11 +101,11 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
     // `query` mais pas le même verdict de scan.
   }, [q, weeks, name, antraege, material.inventar, material.bewegungen]);
 
-  const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
+  const aktiv = sel.q === query ? Math.max(0, Math.min(sel.i, results.length - 1)) : 0;   // REV-COMPONENTS 11 (H1·S1) : « ↓ » avant les résultats ne laisse plus −1 (Entrée sans effet)
   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
   const waehle = (r) => { if (!r) return; onNavigate && onNavigate(r.tab, r.ziel); onClose && onClose(); };
   const tastatur = (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => Math.min(i + 1, results.length - 1)); }
+    if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => Math.max(0, Math.min(i + 1, results.length - 1))); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setAktiv((i) => Math.max(i - 1, 0)); }
     else if (e.key === "Enter") { e.preventDefault(); waehle(results[aktiv]); }
   };
@@ -121,7 +121,7 @@ export default function MaSearch({ data, name, antraege = [], onNavigate, onClos
           role="combobox" aria-expanded={results.length > 0} aria-activedescendant={results.length ? "mas-opt-" + aktiv : undefined}
           placeholder={tt("Baustelle, Material, Antrag …")} />
         {query.length >= 2 && !results.length &&
-          <div className="hint" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}
+          <div className="hint" style={{ marginTop: 10 }}>{material.laedt ? tt("Wird geladen …") : tt("Nichts gefunden.")}</div>}   {/* REV-COMPONENTS 11 (H1·S2) : pas « Nichts gefunden. » tant que le matériel se lit */}
         {query.length < 2 &&
           <div className="hint" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben.")}</div>}
         <div role="listbox" style={{ margin: "8px 22px 20px", display: "flex", flexDirection: "column", gap: 6 }}>
