@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-11-10T17:32:39.603Z",
+ "erzeugtAm": "2026-11-10T18:24:19.319Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
   "gateSweep": "src/diagnose/gate-sweep.json, champ schreibend",
   "serveur": {
    "migrations": "supabase/migrations/*.sql",
-   "fonctions": 1338,
+   "fonctions": 1343,
    "triggers": 464
   },
   "regles": [
@@ -21,19 +21,19 @@
   ]
  },
  "summe": {
-  "portesEcriture": 582,
+  "portesEcriture": 581,
   "parArt": {
    "tabelle": 2,
-   "rpc": 528,
+   "rpc": 527,
    "mixte": 10,
    "kv": 24,
    "lokal": 0,
    "service": 3,
    "ecrivainNonTrouve": 15
   },
-  "avecTable": 540,
+  "avecTable": 539,
   "tables": 52,
-  "ambigues": 579
+  "ambigues": 578
  },
  "portes": {
   "abschlussRepository.oeffnen": {
@@ -2333,34 +2333,6 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
-    }
-   }
-  },
-  "alleProfilRepository.lesen": {
-   "modul": "chat",
-   "datei": "src/modules/chat/alleProfil.js",
-   "zeile": 34,
-   "art": "rpc",
-   "tablesParRpc": {
-    "alle_kanal_profil_setzen": [
-     "alle_kanal_profil",
-     "alle_kanal_profil_verlauf"
-    ]
-   },
-   "ambigu": [
-    "plusieurs tables",
-    "rpc composite : alle_kanal_profil_setzen écrit alle_kanal_profil, alle_kanal_profil_verlauf"
-   ],
-   "preuves": {
-    "tabelle:alle_kanal_profil": {
-     "ecrit": "src/modules/chat/alleProfil.js:27",
-     "fonctionServeur": "alle_kanal_profil_setzen",
-     "definieEn": "supabase/migrations/20261109110700_komm12_alle_kanal_profil.sql:67"
-    },
-    "tabelle:alle_kanal_profil_verlauf": {
-     "ecrit": "src/modules/chat/alleProfil.js:27",
-     "fonctionServeur": "alle_kanal_profil_setzen",
-     "definieEn": "supabase/migrations/20261109110700_komm12_alle_kanal_profil.sql:67"
     }
    }
   },
@@ -179133,11 +179105,9 @@
    "planungRepository.writeWeek"
   ],
   "alle_kanal_profil": [
-   "alleProfilRepository.lesen",
    "alleProfilRepository.setzen"
   ],
   "alle_kanal_profil_verlauf": [
-   "alleProfilRepository.lesen",
    "alleProfilRepository.setzen"
   ],
   "app_config": [
@@ -189906,14 +189876,6 @@
     "plusieurs tables",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
     "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
-   ]
-  },
-  {
-   "porte": "alleProfilRepository.lesen",
-   "art": "rpc",
-   "ambigu": [
-    "plusieurs tables",
-    "rpc composite : alle_kanal_profil_setzen écrit alle_kanal_profil, alle_kanal_profil_verlauf"
    ]
   },
   {

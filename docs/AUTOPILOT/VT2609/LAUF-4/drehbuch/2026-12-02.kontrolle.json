@@ -5139,6 +5139,40 @@
    "text": "Le Master appelle la porte de lecture « aktenRepository.list » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
   },
   {
+   "id": "2026-12-02|master|lesung|alleProfilRepository.lesen#kontrolle",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T23:50",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#alleProfilRepository.lesen, src/modules/chat/alleProfil.js:34)",
+   "tor": "alleProfilRepository.lesen",
+   "torOrt": "src/modules/chat/alleProfil.js:34",
+   "lesung": true,
+   "eingabe": {
+    "lesung": []
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:alleProfilRepository.lesen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": false,
+    "motif": "porte de lecture : la mesure (rien d'écrit, une valeur rendue) se prend au banc sur le magasin entier ; l'écran ne voit ni le magasin ni le journal"
+   },
+   "text": "Le Master appelle la porte de lecture « alleProfilRepository.lesen » sur le monde du soir : elle doit rendre une valeur sans rien écrire"
+  },
+  {
    "id": "2026-12-02|master|lesung|anschlaegeRepository.lesungen#kontrolle",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T23:50",

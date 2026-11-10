@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-10T17:32:43.645Z",
+ "erzeugtAm": "2026-11-10T18:24:23.445Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3592,
+  "ancresDansLeCode": 3616,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
   "sansCandidate": 167,
   "lecturesConcernees": 509,
-  "lecturesTotales": 13872
+  "lecturesTotales": 13867
  },
  "parVue": {
   "*dispo": [
@@ -26577,6 +26577,11 @@
     "zeile": 15618
    },
    {
+    "anker": "mat-volet-miete",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 15629
+   },
+   {
     "anker": "mat-volet-verbrauch",
     "datei": "src/legacy/App.jsx",
     "zeile": 15624
@@ -26644,7 +26649,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 27
+    "zeile": 33
    },
    {
     "anker": "material-artikel-anlegen",
@@ -26745,6 +26750,116 @@
     "anker": "material-message-equipe-jour",
     "datei": "src/legacy/App.jsx",
     "zeile": 15380
+   },
+   {
+    "anker": "material-miete",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 254
+   },
+   {
+    "anker": "material-miete-alarm",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 283
+   },
+   {
+    "anker": "material-miete-archiv",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 304
+   },
+   {
+    "anker": "material-miete-archivieren",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 168
+   },
+   {
+    "anker": "material-miete-buchhaltung",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 266
+   },
+   {
+    "anker": "material-miete-buchhaltung-ansicht",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 324
+   },
+   {
+    "anker": "material-miete-csv",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 348
+   },
+   {
+    "anker": "material-miete-formular",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 179
+   },
+   {
+    "anker": "material-miete-formular-fehler",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 242
+   },
+   {
+    "anker": "material-miete-karte",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 127
+   },
+   {
+    "anker": "material-miete-nebenkosten",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 214
+   },
+   {
+    "anker": "material-miete-neu",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 268
+   },
+   {
+    "anker": "material-miete-notiz",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 145
+   },
+   {
+    "anker": "material-miete-offen",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 289
+   },
+   {
+    "anker": "material-miete-ohne-betraege",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 329
+   },
+   {
+    "anker": "material-miete-rueckgabe",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 164
+   },
+   {
+    "anker": "material-miete-rueckgabe-bestaetigen",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 157
+   },
+   {
+    "anker": "material-miete-rueckgabe-form",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 149
+   },
+   {
+    "anker": "material-miete-rueckgabe-notiz",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 146
+   },
+   {
+    "anker": "material-miete-speichern",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 246
+   },
+   {
+    "anker": "material-miete-uebersicht",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 264
+   },
+   {
+    "anker": "material-miete-zurueck",
+    "datei": "src/modules/material/components/MaterialMiete.jsx",
+    "zeile": 298
    },
    {
     "anker": "material-offene-rueckgaben-zaehler",
@@ -27376,7 +27491,7 @@
    {
     "anker": "material",
     "datei": "src/modules/material/components/MaterialModulKopf.jsx",
-    "zeile": 27
+    "zeile": 33
    },
    {
     "anker": "material-artikel-ausgeben",
@@ -34698,6 +34813,11 @@
     "anker": "team.kopf.info",
     "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
     "zeile": 172
+   },
+   {
+    "anker": "team.kopf.josan",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 175
    },
    {
     "anker": "team.kopf.menue",
