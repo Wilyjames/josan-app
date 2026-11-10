@@ -11,7 +11,7 @@ import {
 import {
   anschlaegeFuer, alleAnschlaege, leserTokens, leserId as leserIdOf,
   hatGueltigGelesen, lesungenBilanz, ungeleseneAnzahl, anschlagEmpfaenger, anschlagZiel,
-  offeneLeser, dispoGelesenAnzahl, istGueltig,
+  offeneLeser, dispoGelesenAnzahl, istGueltig, maGelesenAnzahl,
 } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { anschlagNotif } from "../notifications/ereignisse.js";
@@ -244,7 +244,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
       lesungZuruecknehmen: async (id, leserId, grund) => {
         const { leser: L, mId: id2 } = ref.current;
         const r = await anschlaegeRepository.lesungZuruecknehmen({
-          id, leserId: leserId || id2, grund,
+          id, leserId: leserId || [id2, ...mKeys].find((k) => k && (lesungen[id] || {})[k]) || id2, grund,   // 11.11 : la clé qui PORTE la signature (ancienne clé du bureau comprise)
           von: (L && L.name) || null, vonRolle: (L && L.drole) || null,
         });
         await refetch();
@@ -272,7 +272,7 @@ export function useAnschlaege(leser = {}, { verwalten = false, empfaengerQuellen
         const { empfaengerQuellen: Q } = ref.current;
         const a = (liste || []).find((x) => x && x.id === id);
         return a ? dispoGelesenAnzahl(a, lesungen, Q || {}) : 0;
-      },
+      }, maGelesen: (id) => { const a = (liste || []).find((x) => x && x.id === id); return a ? maGelesenAnzahl(a, lesungen, ref.current.empfaengerQuellen || {}) : 0; },   // 11.11 : numérateur des Mitarbeiter VISÉS
       offeneLeser: (id) => {
         const { empfaengerQuellen: Q } = ref.current;
         const a = (liste || []).find((x) => x && x.id === id);
