@@ -45,7 +45,7 @@ export default function ErinnerungenSenden({
     const r = await erinnerungenAusloesen({ drole, akteur, schreibRechte: rechte, now });
     setErgebnis(r); setPhase("fertig");
     if (typeof toast === "function") {
-      toast(r.ok ? `${r.neu} ${tt("Erinnerungen gesendet")}` : tt(r.fehler), r.ok ? "ok" : "err");
+      toast(r.ok ? `${r.neu} ${tt(r.neu === 1 ? "Erinnerung gesendet" : "Erinnerungen gesendet")}` : tt(r.fehler), r.ok ? "ok" : "err");
     }
   };
 
@@ -53,7 +53,7 @@ export default function ErinnerungenSenden({
     <section className="sec" data-anker="todo.erinnerungen">
       <div className="sec-b">
         {(phase === "ruhe" || phase === "fertig") && anzahl > 0 && <>
-          <div className="hint">{anzahl} {tt("fällige Aufgaben")}</div>
+          <div className="hint">{anzahl} {tt(anzahl === 1 ? "fällige Aufgabe" : "fällige Aufgaben")}</div>
           <button type="button" className="btn-ghost sm" data-anker="todo.erinnerungen-senden"
             onClick={oeffnen}>
             🔔 {tt("Erinnerungen senden")}
@@ -69,7 +69,7 @@ export default function ErinnerungenSenden({
             </>
           : <>
               <div className="hint">
-                {vorschau.neu} {tt("Erinnerungen an die Träger fälliger Aufgaben senden? Ein Rappel pro Aufgabe und Tag.")}
+                {vorschau.neu} {tt(vorschau.neu === 1 ? "Erinnerung an den Träger einer fälligen Aufgabe senden? Eine Erinnerung pro Aufgabe und Tag." : "Erinnerungen an die Träger fälliger Aufgaben senden? Eine Erinnerung pro Aufgabe und Tag.")}
               </div>
               <button type="button" className="btn-ghost sm" data-anker="todo.erinnerungen-bestaetigen"
                 onClick={senden}>{tt("Ja, senden")}</button>{" "}
@@ -79,7 +79,7 @@ export default function ErinnerungenSenden({
         {phase === "laeuft" && <div className="hint">{tt("Wird gesendet …")}</div>}
         {phase === "fertig" && ergebnis && (ergebnis.ok
           ? <div className="hint" role="status" data-anker="todo.erinnerungen-ergebnis">
-              {ergebnis.neu} {tt("Erinnerungen gesendet")}
+              {ergebnis.neu} {tt(ergebnis.neu === 1 ? "Erinnerung gesendet" : "Erinnerungen gesendet")}
               {ergebnis.neu === 0 ? ` — ${tt("heute bereits gesendet")}` : ""}
             </div>
           : <div className="hint" role="alert" data-anker="todo.erinnerungen-fehler">

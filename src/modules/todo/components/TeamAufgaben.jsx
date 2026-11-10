@@ -8,7 +8,7 @@
 //  Aucun droit ajouté ; aucune ligne d'App.jsx.
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 import { useMeineTodos } from "../hooks.js";
 import { fuerAbteilungUebernehmen } from "../teamAufgabe.js";
 import { TEAM_AUFGABEN_FILTER, teamAufgabenAnsicht } from "../teamAufgabenAnsicht.js";
@@ -45,7 +45,7 @@ export default function TeamAufgaben({ ich, toast, go = null, darfModul = false,
         <li key={z.id} className={"dt-anf" + (z.ueberfaellig ? " u" : "")} data-anker={"team.aufgabe." + z.id}>
           <div className="dt-anf-kopf" role="group" aria-label={z.titel}>
             <span className="dt-anf-text"><b>{z.titel}</b>
-              <small>{z.id} · {tt(z.statusLabel)}{z.traeger ? " · " + (z.abteilung ? tt("Abteilung") + " " : "") + z.traeger : ""}{z.ausTeam ? " · " + tt("aus Team") : ""}</small></span>
+              <small>{z.id} · {tt(z.statusLabel)}{z.traeger ? " · " + (z.abteilung ? tt("Abteilung") + " " : "") + tt(DROLE_LABEL[z.traeger] || z.traeger) : ""}{z.ausTeam ? " · " + tt("aus Team") : ""}</small></span>
             {z.frist && <span className={"dt-anf-frist" + (z.ueberfaellig ? " u" : "")}>{z.ueberfaellig ? tt("Überfällig") : fristText(z.frist)}</span>}
           </div>
           {!nurLesen && z.uebernehmbar && <div className="dt-anf-detail"><div className="dt-anf-aktionen">

@@ -63,7 +63,7 @@ describe("fn-rappels — Verhalten", async () => {
   });
   it("Vorschau n neue: die Bestätigung nennt n (nicht faellig)", () => {
     const h = html({ phase: "bestaetigen", vorschau: { faellig: 5, neu: 1 } });
-    expect(h).toMatch(/>1<?[^0-9]*Erinnerungen an die/);
+    expect(h).toMatch(/>1<?[^0-9]*Erinnerung an den/);   // MOD-TODO 7 (11.11) : toujours n = 1 (et non faellig = 5), au singulier
   });
   it("Vorschau liest über das Repository, ohne zu senden", async () => {
     const repo = { aufgabeErinnerungenVorschau: vi.fn(async () => ({ faellig: 2, neu: 1 })), aufgabeErinnerungenSenden: vi.fn() };
