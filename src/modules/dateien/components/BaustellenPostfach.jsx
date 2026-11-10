@@ -182,7 +182,7 @@ export function betragAus(roh) {
   if (s.includes(",")) {
     // La virgule tranche : elle est la decimale, les points groupent.
     norm = s.replace(/\./g, "").replace(",", ".");
-    if (norm.includes(",")) return NaN;      // deux virgules : illisible
+    if (norm.includes(",") || !/^-?(\d*|\d{1,3}(\.\d{3})+),\d*$/.test(s)) return NaN;      // deux virgules : illisible · MOD-DATEIEN 2 : un point APRES la virgule ou hors groupe de trois (« 1,234.56 », « 1.23,45 ») n'est pas une ecriture allemande — il ne se devine pas
   } else {
     const stuecke = s.split(".");
     norm = stuecke.length === 1 ? s
