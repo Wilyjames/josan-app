@@ -35,7 +35,7 @@ export default function BildZuschnitt({ datei, onFertig, onAbbrechen, tt = (s) =
   useEffect(() => { const f = () => setV(groesse()); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
   const [img, setImg] = useState(null);
   const [stand, setStand] = useState({ zoom: 1, dx: 0, dy: 0 });
-  const zug = useRef(null);
+  const zug = useRef(null); const gesendet = useRef(false);
   const feld = useRef(null); const rufe = useRef({ onAbbrechen, tt }); useEffect(() => { rufe.current = { onAbbrechen, tt }; });   // audit 11.11 : le dernier rappel, sans relire la photo
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export default function BildZuschnitt({ datei, onFertig, onAbbrechen, tt = (s) =
     else if (e.key === "-") setzen({ zoom: b.zoom / 1.1 });
     else if (e.key === "Escape") onAbbrechen && onAbbrechen();
   };
-  const fertig = () => { if (img) onFertig(zuschneiden(img, { V, ...stand })); };
+  const fertig = () => { if (!img || gesendet.current) return; const d = zuschneiden(img, { V, ...stand }); gesendet.current = true; onFertig(d); };   // audit 11.11 : double tap = un seul envoi
 
   const w = iw * b.s, h = ih * b.s;
   // la fenêtre vit dans document.body : hors de la palette Team, l'encre se choisit ici selon le thème
