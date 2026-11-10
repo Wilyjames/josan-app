@@ -357,7 +357,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     // vérifie le droit, le circuit, et dit ce que le pas entraîne.
     // n°115 : …et le MOTIF part avec. La commande refuse une Ablehnung sans
     // lui ; le message revient par le `catch` et s'affiche tel quel.
-    const notiz = (entscheidGrund[n.id] || "").trim();
+    const notiz = (entscheidGrund[n.id] || "").trim(); let rechnungNr = "";   // audit 10.11 (ln M4) : la Rechnungs-Nr. du pas « abgerechnet »
     // ============================================================
     //  04.09.2026 — DÉCISION DE LA SESSION (audit §F) : les décisions non
     //  destructrices mais IMPORTANTES, prises d'un clic direct avec motif,
@@ -399,12 +399,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             : status === "abgerechnet" ? ""
               : "\n\n" + tt("Kein Grund eingetragen — bei einer Ablehnung verlangt ihn die Tür.")),
         gefahr: status !== "genehmigt",
-        okLabel: tt(AKTION_LABEL[status] || status),
+        okLabel: tt(AKTION_LABEL[status] || status), ...(status === "abgerechnet" ? { eingabe: { label: tt("Rechnungs-Nr. (Pflicht)"), pflicht: true } } : {}),   // audit 10.11 (ln M4) : le lien Nachtrag → facture
       });
-      if (!sicher) return;
+      if (!sicher) return; if (status === "abgerechnet") { if (!sicher.ok) return; rechnungNr = String(sicher.text || "").trim(); }   // avec `eingabe`, la boîte rend { ok, text }
     }
     try {
-      const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole, notiz });
+      const { auswirkungen } = await nachtragEinreichen({ nachtrag: n, status, akteur, drole, notiz, rechnungNr });
       const erloes = auswirkungen.find((a) => a.was === "erloes");
       toast && toast(tt("Gespeichert ✓") + (erloes ? " · " + tt(erloes.text) : ""));
       setEntscheidGrund((g) => ({ ...g, [n.id]: "" }));
@@ -1103,7 +1103,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 </div>
                 <div className="kf-item-z">
                   <span className="fns">{tt(n.typLabel || n.typ)}</span>
-                  {n.begruendung && <span className="fns">💬 {n.begruendung}</span>}
+                  {n.begruendung && <span className="fns">💬 {n.begruendung}</span>}{n.rechnungNr && <span className="fns" data-nachtrag-rechnung={n.rechnungNr}>{tt("Rechnung")} {n.rechnungNr}</span>}{/* audit 10.11 (ln M4) */}
                 </div>
                 {/* n°115 — la décision porte son motif. Il est OBLIGATOIRE
                     pour une Ablehnung (décision du 09.08 : « un refus exige

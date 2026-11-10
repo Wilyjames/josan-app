@@ -276,6 +276,8 @@ export const aktenRepository = {
 // devenu abrechenbar concerne d'abord le Projektmanager, qui suit le cycle de
 // SON Nachtrag — il n'allait qu'au LN-Management.
 export const NACHTRAG_EINGEREICHT_EMPFAENGER = ["chefin", "statistiker"];
+/** Audit 10.11.2026 (baustelle-ln M4) : le refus du pas « abgerechnet » sans facture. */
+export const NACHTRAG_RECHNUNG_FEHLT = "Rechnungs-Nr. angeben — ein abgerechneter Nachtrag nennt seine Rechnung";
 export const NACHTRAG_ABRECHENBAR_EMPFAENGER = ["lnb", "projektmanager"];
 
 // La racine s'écrit EN CLAIR : la garde `interaktion.invalidation-clefs` lit la
@@ -673,7 +675,7 @@ const _projekteRepositoryRoh = {
    *  sortie n'était prévue). Une seule table, celle du concept. */
   //  `istGf` par DEFAUT a false : un garde-fou qui s'ouvre quand l'appelant
   //  oublie de se nommer ne garde rien.
-  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false } = {}) {
+  async nachtragStatus(id, status, akteur, notiz = "", { istGf = false, rechnungNr = "" } = {}) {
     if (!NACHTRAG_STATUS.includes(status)) throw new Error("Unbekannter Status");
     let n = null;
     await sSeriell(NACHTRAG_KEY, async () => {
@@ -683,14 +685,17 @@ const _projekteRepositoryRoh = {
       const alt = alle[i].status;
       const fehler = nachtragUebergangFehler(alt, status, { istGf, betrag: alle[i].betrag, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
       if (fehler) throw new Error(fehler);
-      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(),
+      // Audit 10.11.2026 (baustelle-ln M4) : « abgerechnet » nomme SA facture — sans Rechnungs-Nr., le lien
+      // Nachtrag → Rechnung n'existait nulle part (un Nachtrag pouvait être « facturé » sans aucune facture).
+      if (status === "abgerechnet" && alt !== "abgerechnet" && !clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT);
+      n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(), ...(status === "abgerechnet" ? { rechnungNr: clean(rechnungNr) } : {}),
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString() }] };
       alle[i] = n;
       await sSet(NACHTRAG_KEY, alle);
     });
     await logEreignis({ domaene: "projekte", aktion: "nachtrag_" + status, akteur,
       vorher: undefined, nachher: status, grund: clean(notiz) || undefined,
-      ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag } });
+      ref: { nachtragId: id, nr: n.nr, projektId: n.projektId, betrag: n.betrag, ...(n.rechnungNr ? { rechnungNr: n.rechnungNr } : {}) } });
     // La cloche : eingereicht → la GF sait ; la décision → le Projektmanager sait.
     // n°56 — LA RECETTE EN ATTENTE N'ATTEIGNAIT PAS CELUI QUI LA PROJETTE.
     // Un Nachtrag eingereicht est un « erloesOffen » : il change la prevision
@@ -800,3 +805,23 @@ _projekteRepositoryRoh.nachtragAendern = async function nachtragAendern(id, feld
   return n;
 };
 projekteRepository.nachtragAendern = mitWache({ nachtragAendern: _projekteRepositoryRoh.nachtragAendern }, torWache("nachtrag")).nachtragAendern;   // PJ-01 (07.11.2026) : le circuit Nachtrag sous `nachtrag`
+
+// ============================================================
+//  Audit métier 10.11.2026 · baustelle-ln M4 — LE NACHTRAG ACCORDÉ ARRIVE À LA FACTURE.
+//  La cloche `nachtrag_abrechenbar` part au LN-Management (vue « ln »), mais le LN ne lisait aucun Nachtrag
+//  et seul le droit `nachtrag` (master, chefin, projektmanager) menait à « abgerechnet ». Cette porte-ci ne
+//  fait QU'UN pas — genehmigt → abgerechnet, avec la Rechnungs-Nr. obligatoire — sous le droit `ln`
+//  (LN-Management) : celui qui rapproche les factures ferme le Nachtrag qu'il facture. Même écriture, même
+//  verlauf, même trace que `nachtragStatus` (elle l'appelle) ; aucun autre pas du circuit n'est ouvert au LN.
+//  Banc : src/modules/projekte/__tests__/audit-1011-m4-nachtrag-zur-rechnung.test.js
+// ============================================================
+/** @rueckweg nachtragStatus — « abgerechnet » est final dans le circuit (NACHTRAG_UEBERGANG) ; une erreur de numéro se corrige par la GF au Verlauf. */
+_projekteRepositoryRoh.nachtragAbrechnen = async function nachtragAbrechnen(id, rechnungNr, akteur) {
+  if (!clean(rechnungNr)) throw new Error(NACHTRAG_RECHNUNG_FEHLT);
+  const alle = await sGet(NACHTRAG_KEY, []);
+  const n = (alle || []).find((x) => x && x.id === id);
+  if (!n) throw new Error("Nachtrag nicht gefunden");
+  if (n.status !== "genehmigt") throw new Error("Nur ein genehmigter Nachtrag wird abgerechnet");
+  return _projekteRepositoryRoh.nachtragStatus(id, "abgerechnet", akteur, "", { rechnungNr });
+};
+projekteRepository.nachtragAbrechnen = mitWache({ nachtragAbrechnen: _projekteRepositoryRoh.nachtragAbrechnen }, torWache("ln")).nachtragAbrechnen;   // audit 10.11 (ln M4) : sous le droit `ln`
