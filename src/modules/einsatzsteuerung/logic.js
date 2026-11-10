@@ -504,7 +504,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   if (sch) {
     gruende.push({
       code: SPERRE.SCHULUNG, text: "in Schulung", thema: sch.thema || "",
-      von: sch.von || sch.datum, bis: sch.bis || sch.von || sch.datum,
+      von: sch.von || sch.datum, bis: sch.bis || sch.bisDatum || sch.von || sch.datum,
     });
   }
 
@@ -872,7 +872,7 @@ export function befund(kontext, entwurf) {
   const a = [], b = [], d = [];
   const iso = isoVon(e.datum);
   let ohneStrecke = 0;
-  const doppelt = e.woche ? doppelteAmTag(k.stammdaten, e.woche, e.tag) : null;
+  const doppelt = e.doppelt || (e.woche ? doppelteAmTag(k.stammdaten, e.woche, e.tag) : null);   // 11.11 (audit F19) : wochenBefund le calcule UNE fois par jour
 
   for (const p of posten) {
     // La personne est celle que U0.1 sait résoudre — jamais une chaîne.
@@ -889,7 +889,7 @@ export function befund(kontext, entwurf) {
     }
 
     // ---- A : LA PORTE. Le Befund ne rejuge rien, il rapporte. --------
-    const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion }, k);
+    const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion, zweitfunktion: p.zweitfunktion || (p.zelle && p.zelle.zweitfunktion) || null }, k);   // 11.11 (audit F3) : la seconde fonction passe la même porte
     for (const g of tuer.gruende) {
       a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema }));
     }
@@ -982,7 +982,7 @@ export function befund(kontext, entwurf) {
         : maBedarfStufe(ma.start, e.baustellenAdr || "", k.ukRegeln || null) === "bedarf");
     if (bettNoetig
       && !maUnterkunftAm(k.unterkuenfte, ma.id, e.datum)
-      && !maUnterkunftAm(k.unterkuenfte, wer, e.datum)) {
+      && (maSuchen(k.stammdaten, wer).length > 1 || !maUnterkunftAm(k.unterkuenfte, wer, e.datum))) {   // 11.11 (audit F4) : un nom partagé ne prête pas le lit de l'homonyme
       b.push(item(EBENE.B, HINWEIS.KEIN_BETT, wer, "Keine Unterkunft für diesen Tag"));
     }
 
@@ -1142,7 +1142,7 @@ export function planungsKontext(roh) {
 export function wochenBefund(kontext, week) {
   const schichten = [];
   const zahlen = { a: 0, b: 0, d: 0 };
-  const w = week || {};
+  const w = week || {}; const dop = [];
   (w.blocks || []).forEach((b, bi) => {
     if (!b) return;
     for (let d = 0; d < 7; d++) {
@@ -1157,7 +1157,7 @@ export function wochenBefund(kontext, week) {
       // S129-2 : l'adresse du Kasten part avec le brouillon — c'est elle qui
       // rend le besoin de lit mesurable, et sans elle la garde reste muette.
       const r = befund(kontext, { datum: dayDateVon(w.monday, d), tag: d, baustelle: titel,
-        baustellenAdr: clean(b.addr), posten, woche: w });
+        baustellenAdr: clean(b.addr), posten, woche: w, doppelt: (dop[d] = dop[d] || doppelteAmTag(kontext && kontext.stammdaten, w, d)) });
       schichten.push({ bi, tag: d, baustelle: titel, ...r });
       zahlen.a += r.zahlen.a; zahlen.b += r.zahlen.b; zahlen.d += r.zahlen.d;
     }
@@ -1351,7 +1351,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
     .map((q) => ({
       name: q.name || "Zertifikat",
       ablauf: q.ablauf || "",
-      abgelaufen: !!(q.ablauf && iso && String(q.ablauf) < iso) && !k.qualis.some((r) => r && (r.maId === ma.id || r.maId === id) && String(r.name || "").trim().toLowerCase() === String(q.name || "").trim().toLowerCase() && (!r.ablauf || String(r.ablauf) >= iso)),   // revue 11.11 : la règle « renouvelé » d'expiredCerts
+      abgelaufen: !!(q.ablauf && iso && String(q.ablauf) < iso),
     }));
 
   // Ses absences validées — les SIENNES, jamais celles d'un autre.
@@ -1384,7 +1384,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
     luecken.push({ code: HINWEIS.KEINE_ADRESSE, text: "Keine Startadresse hinterlegt",
       fix: REPARATUR[HINWEIS.KEINE_ADRESSE] });
   }
-  for (const s of scheine.filter((x) => x.abgelaufen)) {
+  for (const s of scheine.filter((x) => x.abgelaufen && !scheine.some((y) => !y.abgelaufen && norm(y.name) === norm(x.name)))) {   // 11.11 (audit F6) : règle du 27.10 (expiredCerts) — un Schein renouvelé n'est plus une lacune
     luecken.push({ code: HINWEIS.ZERTIFIKAT, text: s.name, ablauf: s.ablauf,
       fix: REPARATUR[HINWEIS.ZERTIFIKAT] });
   }
@@ -2761,7 +2761,7 @@ export function fehlendeStrecken(matrix, { mitarbeiter = [], baustellen = [] } =
   const liste = (baustellen || []).filter(Boolean);
   for (let i = 0; i < liste.length; i++)
     for (let j = i + 1; j < liste.length; j++)
-      pruefen(MATRIX_ART.BAU_BAU, liste[i], liste[j]);
+      if (schluesselTeil(liste[i]) !== schluesselTeil(liste[j])) pruefen(MATRIX_ART.BAU_BAU, liste[i], liste[j]);   // 11.11 (audit F10) : pas de trajet A → A
   return offen;
 }
 
@@ -2963,12 +2963,12 @@ export const distanzLage = (quelle) =>
 export const DISTANZ_GRUND = {
   ADRESSE_FEHLT: "adresse_fehlt",   // ne se resoudra pas tout seul
   NICHT_BERECHNET: "nicht_berechnet", // en file, se resoudra tout seul
-};
+  NICHT_ERMITTELBAR: "nicht_ermittelbar" };   // 11.11 (audit F9) : case abandonnée (endgueltig) — la file ne la redemande plus
 
 export const DISTANZ_TEXT = {
   [DISTANZ_GRUND.ADRESSE_FEHLT]: "Adresse fehlt",
   [DISTANZ_GRUND.NICHT_BERECHNET]: "wird berechnet",
-};
+  [DISTANZ_GRUND.NICHT_ERMITTELBAR]: "nicht ermittelbar" };
 
 /** LA LECTURE DU COCKPIT. Synchrone, pure, sans réseau : c'est la seule
  *  porte par laquelle une distance entre dans un écran de planification.
@@ -2993,7 +2993,7 @@ export function planungsDistanz(matrix, kriterien) {
   if (e.km == null) {
     return {
       km: null, lage: LAGE.UNBEKANNT, bekannt: false, rankfaehig: false,
-      grund: DISTANZ_GRUND.NICHT_BERECHNET, quelle: "", am: "",
+      grund: ((matrix || {})[distanzSchluessel(k)] || {}).endgueltig ? DISTANZ_GRUND.NICHT_ERMITTELBAR : DISTANZ_GRUND.NICHT_BERECHNET, quelle: "", am: "",
     };
   }
   return {
@@ -3477,7 +3477,7 @@ export function simulationAnlegen({ aktionen = [], angelegtAm = "", gueltigBis =
   // trace du `vorher` de la PREMIERE — c'est l'etat du monde qu'on a vu.
   const parZelle = new Map();
   for (const a of liste) {
-    const k = zellSchluessel(a);
+    const k = zellSchluessel(a) + (a.art === AKTION_ART.FUNKTION ? ":f" : "");   // 11.11 (audit F7) : le nom et la fonction sont deux champs — l'un n'écrase plus l'autre
     const dejaVu = parZelle.get(k);
     parZelle.set(k, dejaVu ? { ...a, vorher: dejaVu.vorher } : a);
   }
@@ -4759,7 +4759,7 @@ export function systematischeFehler(zeilen = [], {
     const hoch = g.proben.filter((p) => p > 0).length;
     const tief = g.proben.filter((p) => p < 0).length;
     const anteil = Math.max(hoch, tief) / n;
-    const med = median(g.proben);
+    const med = Math.round(median(g.proben) * 10) / 10;   // 11.11 (audit F11) : « 10.350000000000001 % » à l'écran
     const richtung = med > 0 ? "unterschaetzt" : (med < 0 ? "ueberschaetzt" : "");
     if (anteil < einigkeit) {
       return { ...g, achse, n, systematisch: false, medianProzent: med, richtung: "",
@@ -5367,7 +5367,7 @@ export async function geoTakt({
   // retente, comme une panne de réseau nommée.
   const a = antwort && typeof antwort === "object" ? antwort : { fehler: "netz" };
 
-  if (a.fehler === "netz") {
+  if (a.fehler === "netz" || (a.km != null && distanzEintrag({ km: a.km }).km == null)) {   // 11.11 (audit F8) : un km illisible (NaN) est une panne, pas une écriture
     // TEMPORAIRE : on compte l essai, on n ecrit rien, on retentera.
     return { ergebnis: GEO_ERGEBNIS.NETZ, matrix: { ...matrix },
       versuche: { ...versuche, [k]: dejaVersucht + 1 }, wartenMs: 0 };

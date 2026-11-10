@@ -49,7 +49,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
   drole = null, schreibRechte = null, akteur = null }) {
   const [laeuft, setLaeuft] = useState(false);
   const [stand, setStand] = useState(null);
-  const weiter = useRef(false); useEffect(() => () => { weiter.current = false; }, []);   // revue 11.11 : l'écran qui part arrête la course
+  const weiter = useRef(false); useEffect(() => () => { weiter.current = false; }, []);   // 11.11 (audit F18) : l'écran quitté arrête la course — sinon une seconde partait en parallèle au retour
 
   const f = geoFortschritt(matrix, { mitarbeiter, baustellen });
   // 04.09.2026 — R7 : la correction manuelle du km (voir DistanzKorrektur).

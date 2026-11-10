@@ -674,7 +674,7 @@ export default function SchichtDetail({
             planMaterial={planMaterial} planKunde={planKunde} planAnr={planAnr} planOrt={planOrt}
             onAnrAendern={onAnrAendern} onKundeAendern={onKundeAendern} kundenNamen={kundenNamen}
             onNachweisAendern={onNachweisAendern}
-            onLnwAendern={(zNeu) => aendern(() => { const n = { ...zed }; if (zNeu && zNeu.lnw) n.lnw = zNeu.lnw; else delete n.lnw; return n; })}
+            onLnwAendern={(zNeu) => aendern(() => { const n = { ...zed }; if (zNeu && zNeu.lnw) n.lnw = zNeu.lnw; else delete n.lnw; return n; })}   /* 11.11 (audit F12) : le Nachweis du jour n'écrit QUE z.lnw — il remplaçait tout le Zusatz */
             onPersonAendern={onPersonAendern} />
         </div>
       )}
