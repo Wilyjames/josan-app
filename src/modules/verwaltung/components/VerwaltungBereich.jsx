@@ -486,7 +486,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                             {d.aktionen.map((a) => (
                               <button key={a.code} type="button" className="btn-ghost"
                                 data-anker={`vorschau.verwaltung.aktion.${a.code}.${d.id}`}
-                                onClick={(ev) => { ev.stopPropagation(); onVorschauAktion(a, d); }}>
+                                onClick={(ev) => { ev.stopPropagation(); if (a.kontext && a.kontext.maId) setMaId(a.kontext.maId); onVorschauAktion(a, d); }}>
                                 {tt(aktionLabel(a))}
                               </button>
                             ))}
