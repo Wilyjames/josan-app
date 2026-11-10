@@ -35,6 +35,7 @@ vi.mock("../../lib/verlaufTabelle.js", async (orig) => {
 });
 import { MEM, setDemo } from "../../lib/storage.js";
 import { verlaufListe, setVerlaufAkteur } from "../../lib/verlauf.js";
+import { verlaufNutzungLesen } from "../../lib/verlaufNutzung.js";
 
 const jetzt = () => new Date(Date.now() - 60000).toISOString();
 const ZEILEN = () => [
@@ -55,6 +56,14 @@ describe("PARCOURS 050 · la Verwaltung relit ses propres décisions dans son Ve
       expect(ids).toEqual(expect.arrayContaining(["p050-a1", "p050-a2"]));
     });
   }
+  // F4b — même cause : « Nach Nutzung ordnen » dit « Noch nichts gemessen » pour la Verwaltung (menu,
+  // App.jsx:5374), parce que verlaufNutzungLesen retombe sur verlaufListe (lib/verlaufNutzung.js:74-77, :91)
+  // hors « tables » / insert seul. Verdit avec la même correction (lib/verlauf.js:1019).
+  it("« dual » : « Nach Nutzung ordnen » mesure les gestes de la Verwaltung (Anträge, Verwaltung)", async () => {
+    const n = await verlaufNutzungLesen("verwaltung");
+    expect(n.gemessen).toBe(true);
+    expect(n.jeAnsicht).toMatchObject({ antr: 1, dokumente: 1 });
+  });
   it("témoin : « tables » — les deux lignes (ce que l'écran montre déjà)", async () => {
     zustand.modus = "tables";
     const ids = (await verlaufListe(null, null)).map((e) => e.id);
