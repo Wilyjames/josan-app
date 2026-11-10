@@ -51,7 +51,7 @@ export function useMaterial() {
       nichtErhalten: q.data === undefined ? null : (daten.nichtErhalten || []),
       vorschlagEntscheidungen: daten.vorschlagEntscheidungen || {},
       qrEinzelKategorien: daten.qrEinzelKategorien || {},
-      audit: daten.audit || [],
+      audit: daten.audit || [], miete: daten.miete || [],   // 10.11.2026 · Mietmaterial : le tiroir des locations (miete.js) — ligne neutre (hooks.js est cité par numéro)
       refresh,
       inventarSpeichern: aktion((a) => materialRepository.inventarSpeichern(a)),
       inventarFeld: aktion((id, feld, wert) => materialRepository.inventarFeld(id, feld, wert)),
@@ -102,7 +102,7 @@ export function useMaterial() {
         materialRepository.annahmeKorrigieren(bewegungId, daten, wer, opt)),
       stornoAufheben: aktion((id, grund, wer, opt) =>
         materialRepository.stornoAufheben(id, grund, wer, opt)),
-      verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)), defektErledigen: aktion((a) => materialRepository.defektErledigen(a)), // 27.10.2026 · audit n°12 — réparer ou mettre au rebut une pièce defekt
+      mieteSpeichern: aktion((a) => materialRepository.mieteSpeichern(a)), mieteRueckgabeBestaetigen: aktion((a) => materialRepository.mieteRueckgabeBestaetigen(a)), mieteRueckgabeZuruecknehmen: aktion((a) => materialRepository.mieteRueckgabeZuruecknehmen(a)), mieteArchivieren: aktion((a) => materialRepository.mieteArchivieren(a)), mieteWiederherstellen: aktion((a) => materialRepository.mieteWiederherstellen(a)),   /* 10.11.2026 · Mietmaterial : les cinq portes (repository.js, fin de fichier) */ verlustBuchen: aktion((a) => materialRepository.verlustBuchen(a)), defektErledigen: aktion((a) => materialRepository.defektErledigen(a)), // 27.10.2026 · audit n°12 — réparer ou mettre au rebut une pièce defekt
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);

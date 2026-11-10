@@ -1,5 +1,5 @@
 {
- "quelle": "ext/train-r363.3m 0f1b13f0c — Object.keys(materialRepository) und darfSchreiben(\"material\", rolle), vor feat/material-baustelle-navigation abgelesen",
+ "quelle": "ext/train-r363.3m 0f1b13f0c — Object.keys(materialRepository) und darfSchreiben(\"material\", rolle), vor feat/material-baustelle-navigation abgelesen ; 10.11.2026 Mietmaterial : + mieteArchivieren, mieteRueckgabeBestaetigen, mieteRueckgabeZuruecknehmen, mieteSpeichern, mieteWiederherstellen (neue Türen, Tiroir state:material.miete, gleiche Garde torWache(\"material\") und darfSchreiben(\"material\") im Körper — die Rechte-Liste darunter bleibt unverändert)",
  "tueren": [
   "annahmeKorrigieren",
   "ausgabeStornieren",
@@ -13,6 +13,11 @@
   "inventarFeld",
   "inventarLoeschen",
   "inventarSpeichern",
+  "mieteArchivieren",
+  "mieteRueckgabeBestaetigen",
+  "mieteRueckgabeZuruecknehmen",
+  "mieteSpeichern",
+  "mieteWiederherstellen",
   "mitarbeiterEntfernt",
   "nichtErhaltenMelden",
   "nichtErhaltenZuruecknehmen",

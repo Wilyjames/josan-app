@@ -49,7 +49,8 @@ export const MODUL_PREMIUM_CSS = `
 .mat-mod[data-mat-seg="verbrauch"]>.plan-toolbar [data-gruppe]:not([data-gruppe="analyse"]),
 .mat-mod[data-mat-seg="lage"]>.plan-toolbar [data-gruppe]:not([data-gruppe="analyse"]),
 .mat-mod[data-mat-seg="verfolgung"]>.plan-toolbar [data-gruppe]:not([data-gruppe="verfolgung"]),
-.mat-mod[data-mat-seg="verlauf"]>.plan-toolbar [data-gruppe]:not([data-gruppe="verfolgung"]){display:none}
+.mat-mod[data-mat-seg="verlauf"]>.plan-toolbar [data-gruppe]:not([data-gruppe="verfolgung"]),
+.mat-mod[data-mat-seg="miete"]>.plan-toolbar [data-gruppe]:not([data-gruppe="miete"]){display:none}
 .mat-verf[data-qr-zentrale][data-qr-gruppe="ueberblick"]>.plan-toolbar .seg2>button[data-gruppe]:not([data-gruppe="ueberblick"]),
 .mat-verf[data-qr-zentrale][data-qr-gruppe="pruefen"]>.plan-toolbar .seg2>button[data-gruppe]:not([data-gruppe="pruefen"]),
 .mat-verf[data-qr-zentrale][data-qr-gruppe="archiv"]>.plan-toolbar .seg2>button[data-gruppe]:not([data-gruppe="archiv"]){display:none}
@@ -181,4 +182,34 @@ export const MODUL_PREMIUM_CSS = `
 .pk-akt{display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-1);min-width:max-content}
 .pk-akt>button{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);white-space:nowrap;width:100%}
 .pk-akt>.muted{white-space:normal}
+/* — 10.11.2026 · Mietmaterial (MaterialMiete.jsx) : Karten im Raster, Formular in Spalten, Tabelle als Karten am Telefon — */
+.mat-miete{display:flex;flex-direction:column;gap:14px;min-width:0}
+.mat-miete-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.mat-miete-zahlen{margin-top:12px}
+.mat-miete-alarm ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.mat-miete-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.mat-miete-karte{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mat-miete-daten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:6px 14px;margin:0}
+.mat-miete-daten>div{min-width:0}.mat-miete-daten>.mat-miete-notiz{grid-column:1/-1}
+.mat-miete-daten dt{font-size:var(--fs-3xs);letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
+.mat-miete-daten dd{margin:2px 0 0;font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:anywhere}
+.mat-miete-daten dd small,.mat-miete-tabelle small{color:var(--tx-muted)}
+.mat-miete-knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.mat-miete-rueck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--akzent) 6%,var(--flaeche))}
+.mat-miete-rueck .mat-miete-knoepfe{grid-column:1/-1}
+.mat-miete-felder,.mat-miete-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 14px;align-items:end}
+.mat-miete-felder .inp,.mat-miete-filter .inp,.mat-miete-rueck .inp{width:100%;max-width:none;box-sizing:border-box}
+.mat-miete-neben{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.mat-miete-neben-zeile{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px;align-items:center}
+.mat-miete-datei{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+.mat-miete-datei input{max-width:100%}
+.mat-miete-form .mat-miete-knoepfe{margin-top:12px}
+.mat-miete-summen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.mat-miete-archivzeile{display:flex;flex-direction:column;gap:6px;margin-top:8px;align-items:flex-start}
+@media (max-width:620px){
+.mat-miete-neben-zeile{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.mat-miete-neben-zeile>input:nth-of-type(2){grid-column:1/-1;grid-row:2}
+.mat-miete-leiste>.btn-dark{width:100%}
+.mat-miete-knoepfe>button{flex:1 1 auto}
+}
 `;

@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { MAT_BEREICHE, MATQR_BEREICHE, MAT_REITER_LABEL, MATQR_REITER_LABEL } from "../matBereiche.js";
 import { bereichVonSeg, bereicheLuecken } from "../../gemeinsam/modulBereiche.js";
 
-const MAT_SEGS = ["woche", "ar", "verlauf", "bestand", "verbrauch", "verfolgung", "lage", "abgleich"];
+const MAT_SEGS = ["woche", "ar", "verlauf", "bestand", "verbrauch", "verfolgung", "lage", "abgleich", "miete"];   // 10.11.2026 : + Mietmaterial (Bereich neu)
 const QR_TABS = ["uebersicht", "pruefung", "vorschlaege", "bericht", "journal", "artikel"];
 const app = readFileSync("src/legacy/App.jsx", "utf8");
 const verf = readFileSync("src/modules/material/components/MaterialVerfolgung.jsx", "utf8");

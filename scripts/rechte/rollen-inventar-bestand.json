@@ -3,7 +3,7 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 53,
+  "tor": 55,
   "admin_fest": 16,
   "empfaenger": 64,
   "kein_recht": 24,
@@ -2402,6 +2402,30 @@
    "einordnung": "tor",
    "recht": "bestehend: lesen.bilanz.04 ∨ Profil lohn",
    "notiz": "postfachBetraegeSichtbar : dieselbe Regel, unbekanntes Profil sieht keinen Betrag"
+  },
+  {
+   "sig": "src/modules/material/miete.js#konstante#MIETE_GELD_ROLLEN = [\"master\", \"chefin\", \"lohn\", \"material\", \"einsatzleiter\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/material/miete.js:330",
+   "rollen": [
+    "master",
+    "chefin",
+    "lohn",
+    "material",
+    "einsatzleiter"
+   ],
+   "einordnung": "tor",
+   "recht": "Sicht der Mietbeträge (noch kein eigenes Recht in role_permissions — Schuld: material.miete_geld)",
+   "notiz": "Mietmaterial (Train 28, Auftrag Wilfrid 10.11.2026) : Beträge nur für die Geld-Profile ; Teamleiter und QM sehen die Verfolgung ohne € (Regel der Wochenbilanz) ; nur Sicht, kein Schreibrecht"
+  },
+  {
+   "sig": "src/modules/material/miete.js#verwendung#MIETE_GELD_ROLLEN.includes(drole)#1",
+   "art": "verwendung",
+   "ort": "src/modules/material/miete.js:334",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "Sicht der Mietbeträge (noch kein eigenes Recht in role_permissions — Schuld: material.miete_geld)",
+   "notiz": "mieteGeldSicht : unbekanntes Profil sieht keinen Betrag"
   }
  ],
  "nachtraege": [
@@ -2446,6 +2470,12 @@
    "basis": "coord/train-ecrans-5 @ 14aa1c8eeb (prod, train 26b) — train 27",
    "stellen": 2,
    "grund": "Audit 10.11 Schirme M6 (0b01f5de58, in Produktion seit Train 24) : POSTFACH_GELD_ZUSATZ = [lohn] — Entscheid Wilfrid, die Beträge des Baustellen-Postfachs gehen an die Geld-Profile der Wochenbilanz plus Lohn ; nur Sicht, nichts gelockert, kein Recht entzogen — tor"
+  },
+  {
+   "am": "2026-11-10",
+   "basis": "coord/train-ecrans-5 — train 28 (a/miet-material-1011 ae337a4cff)",
+   "stellen": 2,
+   "grund": "Mietmaterial : MIETE_GELD_ROLLEN — neue Sicht-Liste eines neuen Bereichs, kein bestehendes Recht entzogen oder gelockert ; Schuld notiert : in ein Recht material.miete_geld (role_permissions) überführen — tor"
   }
  ]
 }
