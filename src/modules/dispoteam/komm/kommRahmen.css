@@ -1574,3 +1574,22 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette.teamapp #msgs .m .bub .km-sender-link{display:block;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
 #komm-maquette.teamapp #msgs .m .bub .km-sender-link:hover,#komm-maquette.teamapp #msgs .m .bub .km-sender-link:focus-visible{text-decoration:underline;text-underline-offset:2px}
 #komm-maquette.teamapp #msgs .m .km-sender-av{border:0;padding:0;cursor:pointer;font:inherit}
+
+/* §50 · HOTFIX Wilfrid, 10.11 (capture : « Meldu… Postfach Aufgab… Anford… Anfrag… ») — « la taille des icônes est très grande ».
+   Hors plein écran, au bureau, la barre d'onglets n'a que la largeur de la colonne des chats (≈ 410 px) : sept onglets de 88 px
+   y étaient écrasés à 42 px, icônes de 24 et noms coupés. Ici : icônes plus fines (22 partout, 20 dans la colonne), pastille
+   plus basse, et dans la colonne des onglets de 72 px qui gardent leur nom entier — la barre défile du doigt ou de la molette,
+   un fondu au bord dit qu'il y a la suite. Le plein écran et le téléphone (§47) gardent leur pas régulier. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb:not(.sm) .rpill{width:56px;height:30px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb:not(.sm) .rpill svg{width:22px;height:22px}
+@media (min-width:761px){
+  html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail{height:64px;justify-content:flex-start;padding:0 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}
+  html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail::-webkit-scrollbar{display:none}
+  html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb:not(.sm){flex:0 0 72px;width:72px;height:58px;gap:3px}
+  html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb:not(.sm) .rpill{width:44px;height:26px;border-radius:13px}
+  html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb:not(.sm) .rpill svg{width:20px;height:20px}
+  html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb:not(.sm) .lb{font-size:11px;line-height:14px}
+  html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb:not(.sm) .c{top:0;left:calc(50% + 4px);min-width:18px;height:18px;font-size:10.5px;line-height:14px;padding:0 4px}
+  html:not([data-komm-voll]) #komm-maquette#komm-maquette#komm-maquette.teamapp #app #rail .rb.sm{flex:0 0 auto}
+}

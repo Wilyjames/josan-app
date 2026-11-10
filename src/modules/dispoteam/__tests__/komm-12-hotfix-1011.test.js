@@ -4,7 +4,9 @@
 //   ② « dans un groupe, si on clique sur le nom, on doit être redirigé vers son profil » ;
 //   ③ « la photo / le nom ne se sont pas actualisés » (autre appareil) — relus au retour sur l'onglet et toutes les 60 s ;
 //   ④ chez les Mitarbeiter : le fil ouvert d'Alle garde l'ancien nom et le mégaphone, et « ça prend toujours l'e-mail » ;
-//   ⑤ téléphone hors Vollbild : la rangée des puces rognée.
+//   ⑤ téléphone hors Vollbild : la rangée des puces rognée ;
+//   ⑥ « la taille des icônes est très grande » — la barre d'onglets hors plein écran (§50).
+//   ⑦ « quand on ouvre cet écran, on ne peut plus en sortir » — le menu d'une bulle se ferme d'un toucher dehors.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -48,5 +50,20 @@ describe("KOMM-12 · hotfix du 10.11", () => {
   it("⑤ téléphone : la rangée des puces a sa hauteur, défile et le dit", () => {
     expect(C).toContain("#app #left .chips{display:flex;flex-wrap:nowrap;flex:none;height:auto;min-height:44px;");
     expect(C).toMatch(/mask-image:linear-gradient\(90deg,#000 calc\(100% - 28px\),transparent\)/);
+  });
+  it("⑥ « les icônes sont très grandes » : hors plein écran, onglets de 72 px au nom entier, icônes de 20, la molette fait défiler", () => {
+    const t = C.slice(C.indexOf("/* §50"));
+    expect(t).toContain("html:not([data-komm-voll])");
+    expect(t).toMatch(/#rail \.rb:not\(\.sm\)\{flex:0 0 72px;width:72px/);
+    expect(t).toMatch(/\.rpill svg\{width:20px;height:20px\}/);
+    expect(t).toMatch(/\.rpill svg\{width:22px;height:22px\}/);
+    expect(t).not.toMatch(/!important/);
+    expect(K).toContain('h.addEventListener("wheel", rad, { passive: false })');
+  });
+  it("⑦ « on ne peut plus en sortir » : le menu d'une bulle se ferme d'un toucher hors de lui", () => {
+    const M = lies("../komm/BlasenMenue.jsx");
+    expect(M).toContain('document.addEventListener("pointerdown", dehors, true)');
+    expect(M).toContain('document.removeEventListener("pointerdown", dehors, true)');
+    expect(M).toMatch(/el\.contains\(t\)\) return/);
   });
 });

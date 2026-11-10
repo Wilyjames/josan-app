@@ -998,6 +998,17 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (aa.left >= ra.left && aa.right <= ra.right) return;
     r.scrollTo({ left: r.scrollLeft + aa.left - ra.left - (ra.width - aa.width) / 2, behavior: "instant" });
   }, [panel, kopfAus, mobil]);
+  // HOTFIX 10.11 (§50) : hors plein écran, la barre d'onglets défile ; la molette (verticale) la fait glisser de côté.
+  useEffect(() => {
+    const h = rahmen.current; if (!h) return undefined;
+    const rad = (e) => {
+      const r = e.target && e.target.closest ? e.target.closest("#rail") : null;
+      if (!r || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || r.scrollWidth <= r.clientWidth + 1) return;
+      e.preventDefault(); r.scrollLeft += e.deltaY;
+    };
+    h.addEventListener("wheel", rad, { passive: false });
+    return () => h.removeEventListener("wheel", rad);
+  }, []);
   const kopfTaste = (e) => {   // Échap masque le bloc (sauf quand un menu ou le panneau de droite le prend)
     if (e.key !== "Escape" || kopfAus || menue || rechts || e.defaultPrevented) return;
     if (rahmen.current && rahmen.current.querySelector(".km-pop")) return;
