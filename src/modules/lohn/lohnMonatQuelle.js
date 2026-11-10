@@ -68,8 +68,8 @@ export function lohnZaehltMarkiert(einsaetze = [], konfig = null, statusMap = nu
 
 /** La Konfig du calcul : la Konfig de la maison, normalisée, bornée au jour de
  *  Berlin (AUD-D16-G5-010). `heute` = AAAA-MM-JJ ; `null` = pas de borne. */
-export function lohnMonatKonfig(konfigRoh, heute = heuteIso()) {
-  return normLohnKonfig({ ...(konfigRoh || {}), ...(heute ? { bisTag: heute } : {}) });
+export function lohnMonatKonfig(konfigRoh, heute = heuteIso(), jetztMs = heute && heute === heuteIso() ? Date.now() : null) {   // audit 10.11 Lohn m6 : aujourd'hui, l'heure aussi (`bisJetzt`) ; un autre jour, le jour seul
+  return normLohnKonfig({ ...(konfigRoh || {}), ...(heute ? { bisTag: heute, ...(jetztMs != null ? { bisJetzt: jetztMs } : {}) } : {}) });
 }
 
 // 27.10.2026 · R3.4 Lohn-Perf — LA CARTE DES CATÉGORIES, UNE FOIS PAR MOIS.
