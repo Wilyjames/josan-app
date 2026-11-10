@@ -27,6 +27,9 @@
 //  F4 · mineur — Lohnabrechnungen : « Noch keine Lohnabrechnungen
 //       hochgeladen. » alors qu'une est déposée (masquée au QM, à juste titre).
 //
+//  F5 · mineur — Monat & Statistik tait les Schichten non constatées qu'il
+//       exclut (App.jsx:12532) ; le Lohn-Monat les liste.
+//
 //  Le banc construit l'app une fois (≈ 15 s) dans $BANK_TMP (défaut /tmp).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -171,5 +174,12 @@ describe("Parcours 078 · QM au navigateur — Lohn et Kosten & Erlöse", () => 
     const t = await toasts();
     expect(t.filter((s) => s.includes("„qm“")), "id brut du profil dans un message").toEqual([]);
     expect(geklickt, "« LO setzen » offert au QM").toBe(false);
+  }, 60000);
+
+  it("F5 · Monat & Statistik dit combien de Schichten du mois ne comptent pas encore (le Lohn-Monat les liste)", async () => {
+    await geh("/lohnmonat", 5000);
+    expect(await text()).toContain("Schichten nicht bestätigt");   // témoin : le Lohn-Monat les montre
+    await geh("/monat", 5000);
+    expect(await text(), "Monat tait les Schichten exclues : 1 Mitarbeiter en novembre, 5 dans la seule KW45 de la Wochenbilanz").toMatch(/nicht bestätigt|zählen noch nicht|Entscheidung offen/);
   }, 60000);
 });
