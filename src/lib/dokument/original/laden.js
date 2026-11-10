@@ -15,10 +15,10 @@
 //  une sortie qui retomberait sur l'ancien dessin sans le dire serait un faux.
 // ============================================================
 const ADRESSEN = Object.freeze({
-  "baustellen-checkliste": () => import("../../../assets/vorlagen/baustellen-checkliste.pdf?url"),
-  "interne-baustellenkontrolle": () => import("../../../assets/vorlagen/interne-baustellenkontrolle.pdf?url"),
-  "lnw-fwd": () => import("../../../assets/vorlagen/lnw-fwd.pdf?url"),
-  "lnw-infrago": () => import("../../../assets/vorlagen/lnw-infrago.pdf?url"),
+  "baustellen-checkliste": () => ({ default: new URL("../../../assets/vorlagen/baustellen-checkliste.pdf", import.meta.url).href }),   // audit2 perf P1 (10.11.2026) : l'adresse est une constante du chunk, plus un fichier de 60 octets à aller chercher (4 assets de moins, un aller-retour de moins avant chaque PDF original)
+  "interne-baustellenkontrolle": () => ({ default: new URL("../../../assets/vorlagen/interne-baustellenkontrolle.pdf", import.meta.url).href }),
+  "lnw-fwd": () => ({ default: new URL("../../../assets/vorlagen/lnw-fwd.pdf", import.meta.url).href }),
+  "lnw-infrago": () => ({ default: new URL("../../../assets/vorlagen/lnw-infrago.pdf", import.meta.url).href }),
 });
 
 async function ausDemNetz(schluessel) {
