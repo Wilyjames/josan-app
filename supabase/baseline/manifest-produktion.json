@@ -717,7 +717,8 @@
   "20261109110500",
   "20261109110700",
   "20261109111000",
-  "20261109112000"
+  "20261109112000",
+  "20261109112100"
  ],
  "schema": {
   "constraint": {
@@ -3428,6 +3429,7 @@
    "team_gruppe_lesen(p_gruppe uuid)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_mitglied(p_gruppe uuid, p_profil uuid)": "f definer=true config=search_path=\"\" exec=service_role public=false",
    "team_gruppe_mitglieder_setzen(p_gruppe uuid, p_hinzu uuid[], p_weg uuid[], p_verwalter uuid[])": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
+   "team_gruppe_nachricht_info(p_nachricht text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_senden(p_gruppe uuid, p_id text, p_text text, p_bestaetigung boolean)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_umbenennen(p_gruppe uuid, p_name text)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
    "team_gruppe_verlassen(p_gruppe uuid)": "f definer=true config=search_path=\"\" exec=authenticated,service_role public=false",
@@ -5792,6 +5794,7 @@
    "team_gruppe_lesen(p_gruppe uuid)": "eb372391096cc461d208b1a6d810cda4",
    "team_gruppe_mitglied(p_gruppe uuid, p_profil uuid)": "6dd8146e5ca657203c4b55d18df8f59b",
    "team_gruppe_mitglieder_setzen(p_gruppe uuid, p_hinzu uuid[], p_weg uuid[], p_verwalter uuid[])": "4ca5730c963e24964f1775b9de66f1f3",
+   "team_gruppe_nachricht_info(p_nachricht text)": "0e14593a1969e559b107e55595c4af95",
    "team_gruppe_senden(p_gruppe uuid, p_id text, p_text text, p_bestaetigung boolean)": "28f775d898dbae17908ea16a75c44060",
    "team_gruppe_umbenennen(p_gruppe uuid, p_name text)": "abfa089b3b9387a14c07f0b14faf3bdf",
    "team_gruppe_verlassen(p_gruppe uuid)": "7c5dcd967ae599fbf3f0b07ca264b3fd",
@@ -12601,5 +12604,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-09T23:41:37.709Z"
+ "gelesen_am": "2026-11-10T01:16:13.340Z"
 }
