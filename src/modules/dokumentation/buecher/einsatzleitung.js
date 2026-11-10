@@ -392,7 +392,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
         if (!kunde && !eigen) {
           for (const s of saetze) bloecke.push(absatz(`Umplanung: ${s}`));
           const matT = matB.filter((x) => tagVon(x.ts) === t);
-          const fuelT = fuelB.filter((a) => tagVon(a.ts || a.createdAt) === t || desTages.some((e) => a.schichtId === e.id));
+          const fuelT = fuelB.filter((a) => (a.schichtId && b.schichten.some((e) => e.id === a.schichtId) ? desTages.some((e) => a.schichtId === e.id) : tagVon(a.ts || a.createdAt) === t));   // mod-dokumentation 4 (11.11.2026) : la Schicht nommée décide du jour (S110-7, au niveau du jour)
           const fahrtT = fahrtenB.filter((f) => tagVon(f.datum) === t);
           const fotosT = fotosB.filter((f) => tagVon(f.ts) === t);
           const stellT = stellB.filter((s) => tagVon(s.erstellt || s.ts || s.datum) === t);
