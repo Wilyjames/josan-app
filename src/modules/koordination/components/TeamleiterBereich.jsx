@@ -39,7 +39,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx";
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { belegFehlt } from "../../kraftstoff/logic.js";
+import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // P016-F2
 import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { aufgabeTeil, nurUeberfaellige, anfragenLage } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
@@ -98,7 +98,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 //  Kennzahlen partagées (Anfragen-Radar & Eskalationen) — dérivées des
 //  vraies données de la démo (Leitstand, Verwaltung, LN, Todos).
 // ============================================================
-function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
+function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, weeks = null, qualis = null }) {
   const lt = useLeitstand({ enabled: true }); const ltGelesen = useQueryClient().getQueryData(["kraftstoff", "leitstand"]) !== undefined;   // 11.11.2026 (mod-koordination 13) : lu, ou pas encore
   const vw = useVerwaltung();
   // 29.09.2026 · D4 — LA SOURCE DES CONFIRMATIONS, ENFIN LUE ICI.
@@ -145,7 +145,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
       maNichtPlanbar: npl.length,
       lnOffen: lnBil.ohneLn, lnAbgelehnt,
-      todosUeberfaellig, todosBlockiert,
+      todosUeberfaellig, todosBlockiert, nachweisLaeuftAb: Array.isArray(qualis) && Array.isArray(weeks) ? vorschauQuelle(ablaufVorschau({ weeks, sd: einstellungen || null, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis, jetzt: new Date() })) : undefined, pflichtVorEinsatz: Array.isArray(weeks) ? pflichtVorEinsatzFuerSchale({ verwaltung: { maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen }, mitarbeiter, weeks, stammdaten: einstellungen || null, jetzt: new Date() }) : undefined,   // P016-F2 : les deux sources que le GfCockpit mesure déjà (mêmes fonctions) ; sans `weeks`/`qualis`, la clé reste ABSENTE (« nicht gemessen »)
       // S-075 : les Schichten marquées « Problem » de la semaine affichée.
       problemSchichten: week ? problemSchichten(week) : [],
       // 29.09.2026 · D4 — LE COMPTE DES CONFIRMATIONS, OU RIEN.
@@ -155,7 +155,7 @@ function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen }) {
       // et c'est le défaut que D1 a nommé sur CETTE ligne-ci.
       bestaetigungOffen: (week && !ub.laedt) ? ub.badge : undefined,
     };
-  }, [einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt, ltGelesen, lt.laedt]);
+  }, [weeks, qualis, einstellungen, lt.anfragen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, week, lnState, mitarbeiter, ko.todos, ub.badge, ub.laedt, medTakt, ltGelesen, lt.laedt]);
 }
 
 // ============================================================
@@ -1784,12 +1784,12 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   // 30.09.2026 · D5 — LA PERSONNE, À CÔTÉ DU PROFIL (n°159). `akteur` porte le
   // PROFIL depuis toujours et vingt endroits de ce fichier le lisent ainsi ;
   // `person` s'ajoute et n'est employée que là où un HOMME est nommé.
-  person = "" }) {
+  person = "", weeks = null, qualis = null }) {   // P016-F2 : les semaines et les titres, comme GfCockpit (l'hôte les passe : App.jsx l.6078)
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : le droit `berichte_lesen`
   // garde la boîte à la PORTE, pas seulement au menu (App.jsx passe le profil
   // sous le nom `akteur`, comme chez la GF).
   const ko = useKoordination({ drole: akteur, akteur });
-  const kz = useKennzahlen({ ko, week, lnState, mitarbeiter: mitarbeiter || [], einstellungen });
+  const kz = useKennzahlen({ ko, week, lnState, mitarbeiter: mitarbeiter || [], einstellungen, weeks, qualis });
   // ============================================================
   //  04.09.2026 — audit C-16 · LE FILTRE VOYAGE AVEC LE CLIC.
   //
@@ -1833,7 +1833,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     belegeFehlen: kz.belegeFehlen,
     maNichtPlanbar: kz.maNichtPlanbar,
     todosUeberfaellig: kz.todosUeberfaellig,
-    todosBlockiert: kz.todosBlockiert,
+    todosBlockiert: kz.todosBlockiert, nachweisLaeuftAb: kz.nachweisLaeuftAb, pflichtVorEinsatz: kz.pflichtVorEinsatz,   // P016-F2
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
     nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
   }), [kz, ko.laedt, ko.entscheidungen, nkOffen]);
