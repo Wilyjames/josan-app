@@ -53,13 +53,13 @@ export default function Bestaetigen({
   // le danger. Le mot de passe temporaire vient d'être posé sur le serveur —
   // s'il disparaît d'un geste, personne ne peut plus le retrouver et la
   // personne concernée reste dehors. Ni Échap, ni le clic à côté ne ferment.
-  useEffect(() => {
-    if (geheimnis) { okRef.current && okRef.current.focus(); return undefined; }
-    const onKey = (e) => { if (e.key === "Escape") onAbbrechen && onAbbrechen(); };
+  const abbr = useRef(onAbbrechen); useEffect(() => { abbr.current = onAbbrechen; }); const geheim = !!geheimnis; useEffect(() => {   // mod-components 2 : le focus se pose UNE fois, à l'ouverture — un parent qui se redessine (fonction neuve à chaque rendu) ne l'arrache plus au champ en cours de frappe
+    if (geheim) { okRef.current && okRef.current.focus(); return undefined; }
+    const onKey = (e) => { if (e.key === "Escape") abbr.current && abbr.current(); };
     window.addEventListener("keydown", onKey);
     okRef.current && okRef.current.focus();
     return () => window.removeEventListener("keydown", onKey);
-  }, [onAbbrechen, geheimnis]);
+  }, [geheim]);
 
   const kopieren = async () => {
     try { await navigator.clipboard.writeText(geheimnis.wert); setKopiert(true); }
