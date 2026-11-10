@@ -68,7 +68,7 @@ const istKw = (k) => !!k && Number.isInteger(k.jahr) && Number.isInteger(k.kw) &
 export function kwAus(k) {
   if (istKw(k)) return { jahr: k.jahr, kw: k.kw };
   const m = /^(\d{4})-W(\d{1,2})$/.exec(String(k || ""));
-  return m ? { jahr: +m[1], kw: +m[2] } : null;
+  return m && istKw({ jahr: +m[1], kw: +m[2] }) ? { jahr: +m[1], kw: +m[2] } : null;   // audit 11.11 : la chaîne suit la borne de l'objet (« 2026-W99 » n'est pas une semaine)
 }
 export function kwSchluessel(k) { const x = kwAus(k); return x ? `${x.jahr}-W${String(x.kw).padStart(2, "0")}` : ""; }
 export function kwGleich(a, b) { return kwSchluessel(a) !== "" && kwSchluessel(a) === kwSchluessel(b); }
