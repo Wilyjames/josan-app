@@ -505,7 +505,7 @@ const _roh = {
     // 06.11.2026 · ZF-04 — une Ist-Zeit écrite « offen » (Sakra, Einsatzleitung sans Freigabe) sonne
     // l'Einsatzleitung depuis LA PORTE, plus seulement depuis `saveIst` (App.jsx) : même id que lui
     // (`ist-abweichung:<case>`), une cloche par case. Best-effort.
-    if (wert && wert.st === "offen") {
+    if (wert && wert.st === "offen" && !ma) {   // TRANCHÉ (P002-3, délégation de Wilfrid du 10.11) : la cloche du Mitarbeiter part de saveIst seul (tolérance jugée là)
       try {
         await notificationsRepository.sende({
           an: "dispo:einsatzleiter", typ: "ist_abweichung", prioritaet: "wichtig",
