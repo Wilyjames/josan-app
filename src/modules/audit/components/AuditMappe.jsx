@@ -284,7 +284,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
     try {
       const r = await fn();
       if (r && r.refus) setMeldung(tt(r.refus.text));
-      await Promise.all([qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK }), qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] })]);   // R3.4 Q3 : les maillons relus
+      qc.invalidateQueries({ queryKey: ["audit", "mappe-quellen"] }).catch(() => {}); await qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK });   // R3.4 Q3 : les maillons relus — REV-AUDIT 3 (11.11.2026) : sans les ATTENDRE (tout le plan + six magasins, des secondes de `busy` pour un geste qui n'en change aucun)
       return r;
     } catch (e) {
       setMeldung(tt("Nicht gespeichert") + ": " + String((e && e.message) || e));
