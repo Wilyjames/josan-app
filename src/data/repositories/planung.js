@@ -35,7 +35,7 @@ import { kastenEigentumNormalisieren } from "../../modules/einsatzsteuerung/zusa
 import { sollNormalisieren } from "../../lib/sollBesetzung.js";
 // W2 (29.09.2026, clause 241 ②) — la fusion à trois voies, PURE et à part :
 // ce fichier-ci tient la porte, `planMerge.js` tient la règle.
-import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js";
+import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js"; import { planFeldMerge } from "../../lib/feldMergePlan.js";   // LOT D : dasselbe gewöhnliche Feld — die letzte Schreibung gilt (Schalter feld_merge.plan_week, Standard AUS)
 // F1 / update 15 (28.09.2026) : le second chemin d'enregistrement de la
 // semaine. Il porte les mêmes champs que `packWeek`, sous la MÊME règle —
 // une semaine passée par le backend tables ne doit pas perdre en silence ce
@@ -959,7 +959,7 @@ const _planungRepositoryRoh = {
       if (unveraendert) {
         return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, woche: server, uebernommen: [], konflikte: [], hinweise: [] };
       }
-      const f = planZusammenfuehren(ohneStand(ausServer ? server : basis), ohneStand(meins), ohneStand(server));
+      const f = planFeldMerge(planZusammenfuehren(ohneStand(ausServer ? server : basis), ohneStand(meins), ohneStand(server)));   // LOT D : AUS = das Ergebnis unverändert
       let geschrieben;
       //  HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne se fusionne pas (ohneStand l'ôte) :
       //  elle vient du SERVEUR relu ici — ou, pour l'envoi lui-même, de la semaine qu'il a rebâtie.
