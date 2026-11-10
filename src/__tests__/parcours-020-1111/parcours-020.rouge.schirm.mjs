@@ -27,6 +27,28 @@
 //       le menu, contrairement à la loupe, App.jsx:5264). À verdir :
 //       `onClick={()=>{setMenuOpen(false);setPwModal(true);}}`.
 //
+//  F11 — VERLAUF › « ⬇ CSV » : le fichier part SANS BOM et en text/plain
+//       (src/modules/verlauf/components/VerlaufView.jsx:394, `downloadText`) — règle
+//       R34 (src/lib/export/brand.js:141, `csvMitBom`) : sans BOM, Excel lit les
+//       umlauts de travers. À verdir : `downloadText(nom, csvMitBom(nom, text), "text/csv")`.
+//  F12 — VERLAUF OUVERT À MINUIT : la tuile « heute » garde le compte de la VEILLE
+//       (VerlaufView.jsx:257 `jetzt` ancré à l'ouverture, l. 360-364). À verdir :
+//       ré-ancrer `jetzt` au prochain minuit (setTimeout jusqu'au jour suivant).
+//  F13 — DATENCENTER › 🗑 PAPIERKORB VIDE : « Noch keine Dokumente vorhanden. »
+//       (src/modules/datencenter/components/DatencenterView.jsx:649) se lit « tout a
+//       disparu ». À verdir : en mode Papierkorb (`dz.papierkorb`), « Der Papierkorb ist leer. ».
+//  F14 — ABMELDEN PUIS RECONNEXION DANS LE MÊME ONGLET : console
+//       « [dispoteam] Präsenz-Kanal Error: cannot add `presence` callbacks … after
+//       `subscribe()` » — la présence du Dispo-Team reste morte jusqu'au
+//       rechargement. Cause : src/modules/dispoteam/hooks.js:100-104 (`schliessen`
+//       n'appelle `removeChannel` qu'APRÈS `untrack()`, en différé) et :110
+//       (`supabase.channel(PRAESENZ_KANAL)` rend alors le canal ENCORE ouvert —
+//       realtime-js rend le canal existant d'un même topic, cf. src/supabase.js
+//       Wortlaut 531 — et `.on("presence")` lève). À verdir : dans `oeffnen`,
+//       retirer d'abord tout canal resté sur ce topic
+//       (`await supabase.removeChannel(...)` des `supabase.getChannels()` de topic
+//       `realtime:dispo-praesenz`), ou appeler `removeChannel` sans attendre `untrack`.
+//
 //  Code : 0 vert ; 1 rouge ; 2 banc cassé. Aucun fichier écrit dans le dépôt :
 //  le build va dans $BANK_TMP (défaut /tmp). Captures : jamais commitées.
 //  node src/__tests__/parcours-020-1111/parcours-020.rouge.schirm.mjs [--neu-bauen]
@@ -161,6 +183,56 @@ try {
     });
     console.log(`F10 · Telefon, Menü › Passwort ändern : Modal=${r.modal} ; Menü noch offen=${r.menuOffen} ; unter dem Finger auf « Passwort speichern » liegt « ${r.oben} »`);
     if (!r.modal || r.menuOffen || r.oben !== "Passwort speichern") { console.log("ROUGE F10 : la fenêtre du mot de passe est cachée sous le menu"); code = 1; }
+    await ctx.close();
+  }
+  // ---------- F11 / F12 / F13 : Verlauf (CSV, minuit), Datencenter (Papierkorb) ----------
+  {
+    const netz = { aus: false };
+    const ctx = await kontext({ viewport: { width: 1366, height: 768 }, acceptDownloads: true }, netz);
+    const morgen = new Date(); morgen.setDate(morgen.getDate() + 1); morgen.setHours(0, 0, 0, 0);
+    await ctx.clock.install({ time: new Date(morgen.getTime() - 90000) });   // 23:58:30, heure locale
+    const p = await ctx.newPage(); await anmelden(p);
+    const via = async (q) => { await p.keyboard.press("Control+k"); await warten(250); await p.keyboard.type(q); await warten(300); await p.keyboard.press("Enter"); await warten(2500); };
+    await via("Verlauf");
+    const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 10000 }).catch(() => null), p.getByRole("button", { name: /CSV/ }).first().click()]);
+    const roh = dl ? fs.readFileSync(await dl.path()) : null;
+    const bom = !!roh && roh[0] === 0xef && roh[1] === 0xbb && roh[2] === 0xbf;
+    console.log(`F11 · Verlauf CSV : Datei=${dl ? dl.suggestedFilename() : "keine"} ; BOM=${bom}`);
+    if (!bom) { console.log("ROUGE F11 : le CSV du Verlauf part sans BOM"); code = 1; }
+    await p.clock.runFor(150000); await warten(2000);
+    const m = await p.evaluate(() => {
+      const t = document.body.innerText.replace(/\s+/g, " ");
+      const kachel = (/(\d+)\s*heute/i.exec(t) || [])[1];
+      const d = new Date(); const tag = String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear();
+      const kopf = new RegExp(tag.replace(/\./g, "\\.") + " · (\\d+)").exec(t);
+      return { jetzt: d.toString().slice(0, 24), kachel: kachel == null ? null : Number(kachel), heuteListe: kopf ? Number(kopf[1]) : 0 };
+    });
+    console.log(`F12 · Verlauf über Mitternacht (${m.jetzt}) : Kachel « heute »=${m.kachel} ; Einträge des neuen Tages in der Liste=${m.heuteListe}`);
+    if (m.kachel !== m.heuteListe) { console.log("ROUGE F12 : la tuile « heute » garde le compte de la veille"); code = 1; }
+    await via("Datencenter");
+    await p.getByRole("button", { name: /Papierkorb/ }).first().click(); await warten(1500);
+    const pk = await p.evaluate(() => { const b = [...document.querySelectorAll("button")].find((x) => /Papierkorb/.test(x.innerText)); const leer = document.querySelector(".vw-leer"); return { an: b && b.getAttribute("aria-pressed"), text: leer ? leer.innerText.replace(/\s+/g, " ").trim() : null }; });
+    console.log(`F13 · Datencenter, Papierkorb an=${pk.an} : « ${pk.text} »`);
+    if (pk.an === "true" && pk.text && /Noch keine Dokumente vorhanden/.test(pk.text)) { console.log("ROUGE F13 : le Papierkorb vide dit « Noch keine Dokumente vorhanden. »"); code = 1; }
+    await ctx.close();
+  }
+  // ---------- F14 : Abmelden puis reconnexion, même onglet ----------
+  {
+    const netz = { aus: false };
+    const ctx = await kontext({ viewport: { width: 1366, height: 768 } }, netz);
+    const p = await ctx.newPage(); const konsole = [];
+    p.on("console", (m) => { if (m.type() === "warning" || m.type() === "error") konsole.push(m.text().slice(0, 200)); });
+    await anmelden(p); await warten(3000);
+    await p.locator("button.side-out").first().click();
+    await p.waitForSelector("input[type=email]", { timeout: 60000 });
+    const vorher = konsole.length;
+    await p.getByText("Disposition", { exact: true }).first().click();
+    await p.fill("input[type=email]", konto.email); await p.fill("input[type=password]", PASSWORT);
+    await p.evaluate(() => document.querySelector("form button[type=submit]").click());
+    await p.waitForSelector('[data-anker="schale-suche-oeffnen"]', { timeout: 120000 }); await warten(5000);
+    const praesenz = konsole.slice(vorher).filter((t) => /Präsenz-Kanal/.test(t));
+    console.log(`F14 · Abmelden + Anmelden im selben Tab : ${praesenz.length ? praesenz[0] : "kein Präsenz-Fehler"}`);
+    if (praesenz.length) { console.log("ROUGE F14 : la présence du Dispo-Team ne se rouvre pas après une reconnexion"); code = 1; }
     await ctx.close();
   }
   // ---------- F4 : hors ligne, recharger ----------
