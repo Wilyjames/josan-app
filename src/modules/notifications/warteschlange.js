@@ -84,3 +84,33 @@ export function vergessen(ids) {
     .filter((e) => e.liste.length);
   if (neu.length !== alle.length || neu.some((e, i) => e.liste.length !== alle[i].liste.length)) schreiben(neu);
 }
+
+// ------------------------------------------------------------
+//  Audit 11.11.2026 · mod-notifications — OHNE EIGENE KENNUNG ZÄHLT DER INHALT.
+//  `vergessen(ids)` räumt nur, was eine FESTE Kennung trägt. Eine Glocke ohne
+//  Kennung — oder mit der erfundenen `nx-<zeit>-<zufall>` (repository.js,
+//  ohneKvMeldung : bei JEDEM Versuch eine neue) — blieb nach dem Funkloch in
+//  der Warteschlange, auch wenn der Mensch denselben Tipp im Netz wiederholt
+//  hatte : das Nachspielen schickte sie ein zweites Mal, und der Empfänger las
+//  sie doppelt. Was eben mit GLEICHEM Inhalt gesendet wurde (ohne `id`, ohne
+//  `created_at` verglichen), verlässt deshalb die Warteschlange DIESES Kontos.
+//  Dieselbe Regel wie am Server für eine Glocke ohne Schlüssel (glocke_senden,
+//  BLANC-O4-NOTIF-02 : « sans clef, l'idempotence porte sur le sens »).
+// ------------------------------------------------------------
+const ERFUNDEN = /^nx-\d+-[a-z0-9]+$/;
+const ohneKennung = (n) => !!n && (n.id == null || n.id === "" || ERFUNDEN.test(String(n.id)));
+const inhalt = (n) => JSON.stringify(Object.keys(n).filter((k) => k !== "id" && k !== "created_at").sort().map((k) => [k, n[k]]));
+export function vergessenGleiche(uid, liste) {
+  const gesendet = new Set((Array.isArray(liste) ? liste : []).filter(ohneKennung).map(inhalt));
+  if (!uid || !gesendet.size) return;
+  const alle = lesen();
+  if (!alle.length) return;
+  let geaendert = false;
+  const neu = alle.map((e) => {
+    if (e.uid !== uid) return e;
+    const l = e.liste.filter((n) => !(ohneKennung(n) && gesendet.has(inhalt(n))));
+    if (l.length !== e.liste.length) geaendert = true;
+    return { ...e, liste: l };
+  }).filter((e) => e.liste.length);
+  if (geaendert) schreiben(neu);
+}
