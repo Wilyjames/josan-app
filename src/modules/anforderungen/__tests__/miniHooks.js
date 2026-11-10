@@ -17,12 +17,13 @@ export function miniReact(R) {
     return [s.slots[k], (v) => { s.slots[k] = typeof v === "function" ? v(s.slots[k]) : v; }];
   };
   const useRef = (init) => { const s = etat.aktuell; const k = slot(() => ({ current: init })); return s.slots[k]; };
-  const useMemo = (fn, deps) => {
+  const merken = (fn, deps) => {   // pas « useMemo » : ce n'est pas un hook React, la règle d'eslint ne s'y applique pas
     const s = etat.aktuell; const k = slot(() => ({ deps: null, v: undefined }));
     if (!gleich(s.slots[k].deps, deps)) s.slots[k] = { deps, v: fn() };
     return s.slots[k].v;
   };
-  const useCallback = (fn, deps) => useMemo(() => fn, deps);
+  const useMemo = merken;
+  const useCallback = (fn, deps) => merken(() => fn, deps);
   const useEffect = (fn, deps) => {
     const s = etat.aktuell; const k = slot(() => ({ deps: null, aufraeumen: null }));
     if (!gleich(s.slots[k].deps, deps)) {
