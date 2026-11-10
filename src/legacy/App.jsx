@@ -2406,8 +2406,8 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       spuelen(false);};
   },[]);
 
-  const updateWeek=useCallback((i,mut)=>{setData(d=>{const weeks=d.weeks.slice();const ix=wochenIndex(weeks,i);
-    if(!weeks[ix]){toast("Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.","err");return d;}const w=wocheAendern(weeks[ix],mut);weeks[ix]=w;saveWeekDebounced(w);
+  const updateWeek=useCallback((i,mut)=>{let gemeldet=false;setData(d=>{const weeks=d.weeks.slice();const ix=wochenIndex(weeks,i);
+    if(!weeks[ix]){if(!gemeldet){gemeldet=true;queueMicrotask(()=>toast(tt("Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen."),"err"));}return d;}   /* 11.11.2026 : le message sort de l updater (React peut le jouer deux fois) et passe par tt */const w=wocheAendern(weeks[ix],mut);weeks[ix]=w;saveWeekDebounced(w);
     return{...d,weeks};});},[toast]);
   // n°370 — l'écran garde l'objet COMPLET (les 109 lecteurs de `sd.loehne`
   // ne changent pas) ; c'est la porte du magasin qui sépare les deux clés.
