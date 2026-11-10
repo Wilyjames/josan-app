@@ -14,7 +14,7 @@
 //  ③ Rejouable ×2 ; search_path fixé ; aucun EXECUTE client sur le juge ;
 //    aucun DELETE.
 // ============================================================
-import { describe, it, expect, beforeAll } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
@@ -50,7 +50,17 @@ function woche() {
   return { tag: TAG, monday: MONTAG, blocks: [b] };
 }
 
+//  LOT H (11.11.2026) — LE JOUR JOUÉ EST CELUI DU BANC, PAS CELUI DU POSTE. Les RPC jugent « passé à Berlin » par now() :
+//  le 11.11 à 00:00, mardi 10.11 est devenu « passé » et « mardi refusé » a rougi (vert le 10.11 à 23:45, rouge 65 min
+//  plus tard) ; et l'attendu de ② ne valait que `si heuteIso() < "2026-11-10"`. L'horloge (Date du client ET now() de
+//  PGlite, qui la lit) est tenue au soir de l'envoi : toutes les assertions valent, tous les jours.
+const JOUR_JOUE = new Date("2026-11-06T19:00:00.000Z");
+const horloge = () => vi.useFakeTimers({ now: JOUR_JOUE, toFake: ["Date"] });
+beforeEach(horloge);
+afterEach(() => { vi.useRealTimers(); });
+
 async function welt({ mitFix = true, zweimal = false } = {}) {
+  vi.useRealTimers();   //  le décor se pose à l'heure vraie (les migrations datent par now()), le jeu à l'heure du banc
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
@@ -68,6 +78,7 @@ async function welt({ mitFix = true, zweimal = false } = {}) {
       values ($1, $2, '07:00', '15:00', $3) returning id`, [BAU, DATUM(d), `plan:${TAG}:b0:t${d}`]);
     await db.query("insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2)", [s.rows[0].id, MA]);
   }
+  horloge();
   return db;
 }
 const setzeWa = (db, ws) => db.query(`insert into public.app_state (key, value) values ('state:wa', $1)
@@ -156,7 +167,8 @@ describe("② la RPC woche_bestaetigen ne confirme que le visible", () => {
     //  est à venir → lundi, mercredi, vendredi, samedi, dimanche (5).
     const W = unpackWeek(packWeek(woche()));
     const erwartet = [0, 1, 2, 3, 4, 5, 6].filter((d) => jsBestaetigbar(W, d, ws, heuteIso()));
-    if (heuteIso() < "2026-11-10") expect(erwartet).toEqual([0, 2, 4, 5, 6]);
+    expect(heuteIso()).toBe("2026-11-06");   //  LOT H : le jour joué — l'attendu ci-dessous vaut donc toujours (il ne valait que « avant le 10.11 »)
+    expect(erwartet).toEqual([0, 2, 4, 5, 6]);
     expect(r.rows[0].r.bestaetigt_anzahl).toBe(erwartet.length);
     expect(await bestaetigtTage(db)).toEqual(erwartet);
   }, 120000);
