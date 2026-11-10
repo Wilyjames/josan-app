@@ -38,7 +38,7 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
   const [lokal, setLokal] = useState(extern);
   const [fehler, setFehler] = useState("");
   const fokus = useRef(false);
-  useEffect(() => { if (!fokus.current) setLokal(extern); }, [extern]);
+  useEffect(() => { if (!fokus.current) { setLokal(extern); setFehler(""); } }, [extern]);   // mod-components 10 : une AUTRE valeur arrive du magasin (autre fiche, formulaire vidé, enregistrement) — le « Wert unverändert » d'avant ne la concerne plus
   const ereignis = (e, wert) => ({ ...e, target: { ...e.target, value: wert, name: e.target.name } });
   const punkt = (t) => { const r = zahlEingabeLesen(t, opt); return { ...r, p: r.wert === "" ? "" : r.wert == null ? null : String(r.wert) }; };
   return (
@@ -64,7 +64,7 @@ export default function ZahlFeld({ value, defaultValue, onChange, onFocus, onBlu
           if (r.p === null) {
             // Illisible : la vérité reste celle du magasin — ET ON LE DIT.
             setFehler(r.fehler + " — Wert unverändert");
-            setLokal(extern);
+            setLokal(extern); if (onGueltig) onGueltig(true);   // REV-COMPONENTS 15 : la valeur enregistrée revient à l'écran — elle est valable, « Speichern » ne reste pas grisé sur une frappe déjà défaite
             if (onBlur) onBlur(ereignis(e, String(zahlAusWert(kontrolliert ? value : defaultValue) ?? "")));
             return;
           }

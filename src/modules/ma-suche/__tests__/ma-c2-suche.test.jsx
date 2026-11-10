@@ -28,7 +28,7 @@ describe("MA-C2 · Suche sur la palette", () => {
     expect(maSuchTreffer({ q: "s", name: "Dorian Hellmann", antraege })).toEqual([]);
     const r = maSuchTreffer({ q: "sommer", name: "Dorian Hellmann", antraege });
     expect(r).toHaveLength(1);
-    expect(r[0]).toMatchObject({ tab: "antr", ziel: null, titel: "urlaub" });
+    expect(r[0]).toMatchObject({ tab: "antr", ziel: null, titel: "Urlaub / Abwesenheit", sub: "eingereicht · Sommer" });   // REV-COMPONENTS 10 (H2) : le mot allemand, plus le code brut « urlaub »
     const viele = Array.from({ length: 60 }, (_, i) => ({ id: "x" + i, name: "Dorian Hellmann", typ: "urlaub", status: "eingereicht", detail: "Sommer" }));
     expect(maSuchTreffer({ q: "sommer", name: "Dorian Hellmann", antraege: viele })).toHaveLength(40);
   });

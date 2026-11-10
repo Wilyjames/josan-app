@@ -205,7 +205,7 @@ export default function DokumentLeser({
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
     const taste = (e) => {
-      if (e.key === "Escape" && typeof schliessenRef.current === "function") schliessenRef.current();
+      if (e.key === "Escape") { if (!e.defaultPrevented && typeof schliessenRef.current === "function") schliessenRef.current(); }   // REV-COMPONENTS 4 : Échap déjà pris par une question au-dessus
       // BUGS-947 · S008-2 — LES TOUCHES TOURNENT LA PAGE COMME LES BOUTONS.
       // `setIdx` seul laissait le zoom où le pinçage l'avait mis : la page
       // neuve s'ouvrait au milieu de la feuille précédente, agrandie, alors
@@ -391,8 +391,8 @@ export default function DokumentLeser({
           data-anker="dokument.leser" data-seiten="0">
           <div className={"dle-rahmen" + (pad ? " dle-mit-pad" : "")}>
             {kopf()}
-            <p className="dle-fehlt" role="status" data-anker="dokument.leser-ohne-original">{t(fehltText)}</p>
-            {padBox}
+            {pad ? null : <p className="dle-fehlt" role="status" data-anker="dokument.leser-ohne-original">{t(fehltText)}</p>}
+            {pad ? <div className="dle-mitte"><p className="dle-fehlt" role="status" data-anker="dokument.leser-ohne-original">{t(fehltText)}</p>{padBox}</div> : null /* mod-components 7 : le pad tient la MÊME place que dans le lecteur avec pages (3e enfant, .dle-mitte, 2e case) — quand les pages arrivent, React le garde : ni nom ni trait perdus */}
           </div>
         </div>
       </Portal>

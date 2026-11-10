@@ -67,7 +67,7 @@ export default function FrageHost() {
       gefahr={aktuelle.gefahr !== false}
       wort={aktuelle.wort || null}
       eingabe={aktuelle.eingabe || null}
-      geheimnis={aktuelle.geheimnis || null}
+      geheimnis={aktuelle.geheimnis || null} ic={aktuelle.ic || null}
       onOk={(freitext) => antworten(true, freitext)}
       onAbbrechen={() => antworten(false)}
     />

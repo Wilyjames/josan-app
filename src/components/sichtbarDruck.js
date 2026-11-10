@@ -26,7 +26,7 @@ if (typeof window !== "undefined" && typeof window.addEventListener === "functio
     const alle = [...aufrufe];
     try { flushSync(() => { for (const f of alle) f(); }); }
     catch { for (const f of alle) f(); }   // sans react-dom utilisable (banc) : comme avant
-  });
+  }); window.addEventListener("afterprint", () => { druckt = false; });   // REV-COMPONENTS 2 : l'impression finie, les gabarits montés ENSUITE se fenêtrent de nouveau (sinon toute la session montait chaque ligne)
 }
 
 /** L'impression a-t-elle commencé ? Un gabarit monté ensuite se pose entier. */
