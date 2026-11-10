@@ -58,7 +58,7 @@ it("eine werfende Prüfung wird gesagt, der Knopf wird wieder frei, nichts bleib
   expect(onVerlassen).not.toHaveBeenCalled();
   const fehler = finde(baum, "kundenmodus.ausgang-fehler");
   expect(fehler, "die Panne steht am Schirm").not.toBeNull();
-  expect(String(fehler.props.children)).toContain("Modul nicht geladen");
+  expect(String(fehler.props.children)).toMatch(/Netz|Verbindung/);   // fusion avec mod-components 4 : le refus « ohne Netz » en allemand, pas le message technique
   expect(finde(baum, "kundenmodus.entsperren").props.title).not.toBe("Wird geprüft …");
   expect(unbehandelt).toEqual([]);
 });

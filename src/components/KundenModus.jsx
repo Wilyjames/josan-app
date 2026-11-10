@@ -119,7 +119,7 @@ export function KundenModusAusgang({ gastgeber = "", gastgeberPruefen = null, on
         return;
       }
       setFehler(r && r.refus ? r.refus.text : ausgangRefus("gastgeber_nicht_bestaetigt").text);
-    } catch (e) { setFehler(String((e && e.message) || e)); } finally { setLaeuft(false); setPw(""); }   // REV-COMPONENTS 1 : une porte qui JETTE (module hors ligne) se dit, comme `bestaetigen`/`anfrage`
+    } catch { setFehler(ausgangRefus("gastgeber_ohne_netz").text); } finally { setLaeuft(false); setPw(""); }   // mod-components 4 (= REV-COMPONENTS 1) : la porte se charge à la demande (import) — hors ligne elle rejette, et le refus se dit au lieu de se taire
   };
   const abmelden = () => {
     // Le verrou part AVANT la déconnexion : après elle, l'écran de connexion
@@ -488,8 +488,8 @@ export default function KundenModus({
               onChange={(e) => setGrund(e.target.value)} />
             <div className="kmo-akt">
               <button type="button" className="btn-prim"
-                disabled={laeuft || (schritt === "korrektur" && !clean(grund))}
-                title={laeuft ? tt("Wird gespeichert …")
+                disabled={laeuft || !nameDa || (schritt === "korrektur" && !clean(grund))}
+                title={laeuft ? tt("Wird gespeichert …") : !nameDa ? tt("Zuerst den Namen des Unterzeichners beim Kunden eintragen.")
                   : schritt === "korrektur" && !clean(grund) ? tt("Zuerst nennen, was nicht stimmt.")
                     : tt("An den Leistungsnachweis-Manager senden.")}
                 data-anker="kundenmodus.anfrage-senden"

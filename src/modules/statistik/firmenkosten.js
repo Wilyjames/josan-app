@@ -308,3 +308,15 @@ export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen
   return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund }));
 }
 
+/** statistik C1 (10.11.2026) — LE VERDICT « + / − » PAR CHANTIER, compté une fois pour les tuiles du Cockpit.
+ *  « − » : `defizit` (un vrai déficit, Erlös > 0). « ohneErloes » : des coûts, aucune recette (attend sa facture).
+ *  « + » : une marge CALCULABLE et pas de déficit. Ni recette ni coût (`marge == null`) : ni « + » ni « − » —
+ *  `ohneBewegung`, comme l'écran Rentabilität qui tient cette ligne « unvollständig ». */
+export function baustellenVerdikt(zeilen = []) {
+  let plus = 0, minus = 0, ohneErloes = 0, ohneBewegung = 0;
+  for (const z of zeilen || []) {
+    if (!z) continue;
+    if (z.erloesFehlt) ohneErloes++; else if (z.defizit) minus++; else if (z.marge == null) ohneBewegung++; else plus++;
+  }
+  return { plus, minus, ohneErloes, ohneBewegung };
+}

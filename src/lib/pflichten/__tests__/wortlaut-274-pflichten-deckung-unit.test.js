@@ -15,7 +15,7 @@
 //  CE QU'IL NE PROUVE PAS. Un banc n'est pas un navigateur : aucun clic, aucun
 //  pixel, aucune preuve d'écran. La recette de l'écran est au registre.
 //
-//  LES MONDES SONT INVENTÉS : « Anna Muster », « Bahnarzt Beispiel »,
+//  LES MONDES SONT INVENTÉS : « Anna Muster », « G25-Untersuchung Beispiel »,
 //  « Musterstadt », « A-MUSTER-1 ». Aucune donnée réelle n'entre ici.
 //
 //  LE TÉMOIN POSITIF EST OBLIGATOIRE. Chaque garde de ce banc est accompagnée
@@ -40,7 +40,7 @@ const JETZT = new Date("2026-10-01T08:00:00");
 const PERSON = { art: "person", id: "ma-muster", name: "Anna Muster" };
 
 /** Un type de document exigé de tout le monde. */
-const TYP_PFLICHT = { id: "typ-muster", name: "Bahnarzt Beispiel", kategorie: "medizinisch",
+const TYP_PFLICHT = { id: "typ-muster", name: "G25-Untersuchung Beispiel", kategorie: "medizinisch",
   pflicht: true };
 
 /** Les sources minimales d'un monde où les documents ont RÉPONDU. */
@@ -442,7 +442,7 @@ describe("⑧ un manque devient UNE entrée de la file existante, avec sa clôtu
     expect(q.pflichtVorEinsatz).toHaveLength(1);
     const e = q.pflichtVorEinsatz[0];
     expect(e.person).toBe("Anna Muster");
-    expect(e.titel).toBe("Bahnarzt Beispiel");
+    expect(e.titel).toBe("G25-Untersuchung Beispiel");
     expect(e.tag).toBe("2026-10-12");
     // Le motif est une clé ALLEMANDE : la file s'affiche en six langues.
     expect(e.grund).toBe(DECKUNG_SATZ[DECKUNG.FEHLT]);

@@ -102,7 +102,7 @@ export default function DatumFeld({ value, onChange, className, style, disabled,
   // relire : le calque suivrait une date vide à vie. On garde donc en
   // interne la dernière valeur VUE, sans jamais contrôler l'input.
   const [gesehen, setGesehen] = useState(value != null ? value : (rest.defaultValue || ""));
-  const gezeigt = value != null ? String(value) : gesehen;
+  const [war, setWar] = useState(value != null); if (value != null && !war) setWar(true); const gezeigt = value != null ? String(value) : war ? "" : gesehen;   // mod-components 3 : un champ qui a été contrôlé le reste — `value` redevenu null/undefined (formulaire vidé, autre fiche) vide le champ au lieu de laisser la date d'avant
 
   const klassen = ["datum-feld", className, gezeigt ? "" : "leer", disabled ? "aus" : ""]
     .filter(Boolean).join(" ");
@@ -115,7 +115,7 @@ export default function DatumFeld({ value, onChange, className, style, disabled,
       <input
         type="date"
         {...rest}
-        {...(value != null ? { value } : {})}
+        {...(value != null ? { value } : war ? { value: "" } : {})}
         disabled={disabled}
         onChange={(e) => { setGesehen(e.target.value); if (onChange) onChange(e); }}
       />

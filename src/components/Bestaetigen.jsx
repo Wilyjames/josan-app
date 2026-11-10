@@ -53,13 +53,13 @@ export default function Bestaetigen({
   // le danger. Le mot de passe temporaire vient d'être posé sur le serveur —
   // s'il disparaît d'un geste, personne ne peut plus le retrouver et la
   // personne concernée reste dehors. Ni Échap, ni le clic à côté ne ferment.
-  const abbrechenRef = useRef(onAbbrechen); useEffect(() => { abbrechenRef.current = onAbbrechen; }); useEffect(() => {   // REV-COMPONENTS 7 : le focus se pose au montage, pas à chaque flèche neuve de FrageHost
+  const abbrechenRef = useRef(onAbbrechen); useEffect(() => { abbrechenRef.current = onAbbrechen; }); const geheim = !!geheimnis; useEffect(() => {   // REV-COMPONENTS 7 = mod-components 2 : le focus se pose UNE fois, à l'ouverture — un parent qui se redessine ne l'arrache plus au champ
     // REV-COMPONENTS 4 : Échap fermait AUSSI la fenêtre d'en dessous (aperçu, loupe, lecteur) ; la question écoute en CAPTURE, avant elles, et le marque par preventDefault — devant un secret, Échap ne ferme rien, ni elle ni celle d'en dessous.
-    const onKey = (e) => { if (e.key !== "Escape" || e.defaultPrevented) return; e.preventDefault(); if (!geheimnis && abbrechenRef.current) abbrechenRef.current(); };
+    const onKey = (e) => { if (e.key !== "Escape" || e.defaultPrevented) return; e.preventDefault(); if (!geheim && abbrechenRef.current) abbrechenRef.current(); };
     window.addEventListener("keydown", onKey, true);
     okRef.current && okRef.current.focus();
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [geheimnis]);
+  }, [geheim]);
 
   const kopieren = async () => {
     try { await navigator.clipboard.writeText(geheimnis.wert); setKopiert(true); }

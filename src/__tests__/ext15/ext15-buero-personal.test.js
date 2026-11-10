@@ -162,7 +162,12 @@ describe("② Büro-Personal fehlt in den Baustellen-Abläufen — bestehende Ei
     expect(src("../../modules/unterkunft/components/UnterkunftBereich.jsx")).toContain("mitarbeiterNamen={baustellenPersonal(");
     expect(src("../../modules/unterkunft/components/UnterkunftHaeuser.jsx")).toContain("baustellenPersonal(mitarbeiter).map((m) => <option");
     expect(src("../../modules/antraege/components/MaSonstigeAntraege.jsx")).toContain("baustellenPersonal(mitarbeiter || []).filter((m) => m.id !== me.id)");
-    expect(src("../../modules/dokumentation/repository.js")).toContain("baustellenPersonal(sd.mitarbeiter || [])");
+    // paie A1 (10.11.2026) : das Lohn-Buch rechnet durch das Rezept des Schirms (lohn/lohnMonatRezept.js) — der Filter steht dort, wo ihn der Schirm
+    // hat (Kategorien : lohnMonatQuelle.js, oben ; AZK-Geld : azkAuszahlungMonat.js). Gleich streng : drei Stellen statt einer, und das Verhalten
+    // (ein Büro-Mitarbeiter mit bezahltem Urlaub hat keine Zeile im Lohn-Buch) prüft dokumentation/__tests__/paie-a1-… ⑥.
+    expect(src("../../modules/dokumentation/repository.js")).toContain("lohnMonatRechner({ einsaetze, sd, konfig, statusMap,");
+    expect(src("../../modules/lohn/lohnMonatRezept.js")).toContain("const kategorienJeMaFuer = kategorienJeMaBauer({");
+    expect(src("../../modules/lohn/azkAuszahlungMonat.js")).toContain("personal: baustellenPersonal((sd && sd.mitarbeiter) || [])");
   });
 
   it("Heute / LN / Kraftstoff : einsatzbasiert — ohne Einsatz erscheint der Büro-MA nicht (Regression)", () => {
