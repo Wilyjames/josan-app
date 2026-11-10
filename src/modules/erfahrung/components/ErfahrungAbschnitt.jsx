@@ -43,7 +43,7 @@
 //  composant qui porte son nom (`<ErfahrungAbschnitt`). Deux fichiers auraient
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -196,7 +196,7 @@ function Lehre({ l, verlauf, archiv = null, kontakte, aktionen, onSchliessen }) 
       {quelleAuf ? <QuellenListe lehre={l} verlauf={verlauf} archiv={archiv} /> : null}
       <div className="aktionen-unten kp-akt">
         {aktionMoeglich
-          ? <button type="button" className="btn-prim" data-anker="erfahrung.lehre-aktion" data-lehre={l.id}
+          ? <button type="button" className="btn-prim" data-anker="erfahrung.lehre-aktion" data-lehre={l.id} aria-expanded={def.art === "kontakt" ? kontaktAuf : undefined}
             onClick={() => (def.art === "kontakt" ? setKontaktAuf((x) => !x) : aktionen[l.aktion](l))}>
             {tt(def.label)}</button>
           : null}
@@ -222,7 +222,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
   const [aktion, setAktion] = useState(aktionenHier.length ? aktionenHier[0][0] : "");
   const [gewaehlt, setGewaehlt] = useState(() => Object.fromEntries(kandidaten.map((q, i) => [i, true])));
   const [refus, setRefus] = useState("");
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false), uid = useId();   // mod-erfahrung 3 : mehrere Karten auf EINEM Schirm (ein Fall je Person) — jede mit eigenen ids
   const speichern = async () => {
     setLaeuft(true);
     try {
@@ -247,8 +247,8 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
   return (
     <Huelle className={eingebettet ? "kp-vertagt-box erf-k-form" : "kp-vertagt-box"} data-anker="erfahrung.festhalten">
       {eingebettet ? null : <summary>{tt("Lehre festhalten")}</summary>}
-      <label className="lbl" htmlFor={"erf-text-" + erfahrung.bereich}>{tt("Was soll beim nächsten Mal anders laufen?")}</label>
-      <textarea id={"erf-text-" + erfahrung.bereich} className="inp" rows={3} value={text}
+      <label className="lbl" htmlFor={"erf-text-" + erfahrung.bereich + uid}>{tt("Was soll beim nächsten Mal anders laufen?")}</label>
+      <textarea id={"erf-text-" + erfahrung.bereich + uid} className="inp" rows={3} value={text}
         data-anker="erfahrung.festhalten-text" onChange={(e) => setText(e.target.value)} />
       <span className="lbl">{tt("Gilt für")}</span>
       {dims.length
@@ -259,8 +259,8 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
             <span>{tt(GELTUNG_TEXT[f])}: {kontext[f]}</span>
           </label>))
         : <p className="sm-leer">{tt("Diese Situation nennt weder Kunde noch Material noch Unterkunft — eine Lehre braucht einen Geltungsbereich.")}</p>}
-      <label className="lbl" htmlFor={"erf-aktion-" + erfahrung.bereich}>{tt("Vorgeschlagene Aktion")}</label>
-      <JosanWahl id={"erf-aktion-" + erfahrung.bereich} className="inp" value={aktion}
+      <label className="lbl" htmlFor={"erf-aktion-" + erfahrung.bereich + uid}>{tt("Vorgeschlagene Aktion")}</label>
+      <JosanWahl id={"erf-aktion-" + erfahrung.bereich + uid} className="inp" value={aktion}
         data-anker="erfahrung.festhalten-aktion" onChange={(e) => setAktion(e.target.value)}>
         <option value="">{tt("keine")}</option>
         {aktionenHier.map(([code, a]) => <option key={code} value={code}>{tt(a.label)}</option>)}
