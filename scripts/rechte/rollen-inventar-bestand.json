@@ -7,7 +7,7 @@
   "admin_fest": 16,
   "empfaenger": 64,
   "kein_recht": 24,
-  "standardliste": 30,
+  "standardliste": 31,
   "zuordnung": 22
  },
  "stellen": [
@@ -2417,6 +2417,19 @@
    "einordnung": "standardliste",
    "recht": "bestehend: material.miete_geld (role_permissions, Saat 20261111109000 — dieselben fünf Profile)",
    "notiz": "Rückfall an rechtOderStandard (mieteGeldSicht) — Lot J 11.11.2026 : die Liste ist nur noch Saat und Rückfall vor der Migration ; das Recht entscheidet"
+  },
+  {
+   "sig": "src/lib/geldSicht.js#konstante#VORSCHUSS_BETRAG_STANDARD = [\"master\", \"chefin\", \"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/lib/geldSicht.js:40",
+   "rollen": [
+    "master",
+    "chefin",
+    "lohn"
+   ],
+   "einordnung": "standardliste",
+   "recht": "bestehend: antraege.vorschuss_betrag_sehen (role_permissions, Saat 20261111109000)",
+   "notiz": "Rückfall an rechtOderStandard (vorschussBetragRecht) — Lot J 11.11.2026 ; wirkt nur bei geld_sicht.vorschuss = ein"
   }
  ],
  "nachtraege": [
@@ -2472,7 +2485,7 @@
    "am": "2026-11-11",
    "basis": "claude/coord-trains-27-28-pamhni @ d27b867a57 — Lot J (a/lot-j-geld-sicht-1111)",
    "stellen": -1,
-   "grund": "Schuld beglichen : material.miete_geld ist ein Recht in role_permissions (Migration 20261111109000, Saat = MIETE_GELD_ROLLEN, Parität in der Bank lot-j-geld-sicht) ; mieteGeldSicht fragt rechtOderStandard — die Konstante wird Standardliste, die Verwendung .includes(drole) entfällt (tor 55 → 53, standardliste 29 → 30)"
+   "grund": "Schuld beglichen : material.miete_geld ist ein Recht in role_permissions (Migration 20261111109000, Saat = MIETE_GELD_ROLLEN, Parität in der Bank lot-j-geld-sicht) ; mieteGeldSicht fragt rechtOderStandard — die Konstante wird Standardliste, die Verwendung .includes(drole) entfällt (tor 55 → 53, standardliste 29 → 30) ; dazu die Saat-Liste VORSCHUSS_BETRAG_STANDARD des neuen Rechts antraege.vorschuss_betrag_sehen (standardliste → 31)"
   }
  ]
 }

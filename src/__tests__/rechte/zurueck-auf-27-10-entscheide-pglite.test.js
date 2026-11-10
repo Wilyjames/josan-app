@@ -169,7 +169,7 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
     // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).
     expect(Object.keys(sch["C1.b"]).filter((k) => !(k in W.S27.schalter["C1.b"])).sort())
-      .toEqual(["state:bueroabschluss", "state:buerokonfig", "state:tankbelegzuordnung", ...DROITS_FUITES_B1, ...KV_DROITS, ...LN_L123, ...NOTATION_BRETT, ...DOKU_MINEURS].sort());   // 06.11 : + DROITS-FUITES B1 (20261106120000), KV-DROITS et ln-l123 (20261107192600) (20261108100000, idem) ;   // 03.11 : + 20261103160000 (part MA de ses Belege, après le Stichtag ; le Rückweg ne la touche pas)   // t25 : + DOKU_MINEURS (doku-mineurs D-3, 20261107115200)
+      .toEqual(["state:bueroabschluss", "state:buerokonfig", "state:tankbelegzuordnung", ...DROITS_FUITES_B1, ...KV_DROITS, ...LN_L123, ...NOTATION_BRETT, ...DOKU_MINEURS, "state:material" /* Lot J 11.11 (20261111109100) : à côté de « ma », state:material porte une base Dispo (« ohne » : les montants du Mietmaterial) ; le Rückweg retire « ma », la base reste — même règle que buerokonfig : il ne la supprime pas */].sort());   // 06.11 : + DROITS-FUITES B1 (20261106120000), KV-DROITS et ln-l123 (20261107192600) (20261108100000, idem) ;   // 03.11 : + 20261103160000 (part MA de ses Belege, après le Stichtag ; le Rückweg ne la touche pas)   // t25 : + DOKU_MINEURS (doku-mineurs D-3, 20261107115200)
     expect(sch["C1.d.2"]).toEqual(W.S27.schalter["C1.d.2"]);
     expect(sch["C1.d.5"]).toEqual(W.S27.schalter["C1.d.5"]);
   });
