@@ -296,7 +296,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
     const r = await tun(() => MAGASIN.anlegen({ titel }));
     if (r && r.mappe) { setGewaehlt(r.mappe.id); setTitel(""); }
   };
-  const umfangZiehen = () => tun(() => MAGASIN.umfangSetzen({
+  const verkehrt = !!(form.von && form.bis && form.von > form.bis); const umfangZiehen = () => verkehrt ? null : tun(() => MAGASIN.umfangSetzen({
     id: mappe.id, basis: mappe.version, baustellen: baustellen || [],
     auswahl: {
       zeitraum: form.von || form.bis ? { von: form.von || null, bis: form.bis || null } : null,
@@ -427,8 +427,8 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                   </span>
                 </label>
                 <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.ziehen"
-                  disabled={busy || baustellen === undefined} onClick={umfangZiehen}
-                  title={busy || baustellen === undefined ? tt("Wird geladen …") : ""}>
+                  disabled={busy || baustellen === undefined || verkehrt} onClick={umfangZiehen}   // REV-AUDIT 2 : Von après Bis écartait tous les chantiers datés — un Umfang vide, enregistré sans un mot
+                  title={busy || baustellen === undefined ? tt("Wird geladen …") : verkehrt ? tt("Von liegt nach Bis") : ""}>
                   {tt("Umfang festlegen")}
                 </button>
               </div>
