@@ -504,7 +504,7 @@ export function darfEingeplantWerden(ma, schicht, kontext) {
   if (sch) {
     gruende.push({
       code: SPERRE.SCHULUNG, text: "in Schulung", thema: sch.thema || "",
-      von: sch.von || sch.datum, bis: sch.bis || sch.von || sch.datum,
+      von: sch.von || sch.datum, bis: sch.bis || sch.bisDatum || sch.von || sch.datum,
     });
   }
 
