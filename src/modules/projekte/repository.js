@@ -620,7 +620,7 @@ const _projekteRepositoryRoh = {
   /** Erfassen — depuis un candidat de la machine OU librement. */
   /** @rueckweg nachtragStatus — un Nachtrag saisi se retire par son statut (storniert). */
   async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
-    betrag = 0, begruendung = "", dateien = [] }, akteur) {
+    betrag = 0, begruendung = "", dateien = [], positionen = null }, akteur) {
     if (!projektId) throw new Error("Projekt fehlt");
     if (!clean(betreff)) throw new Error("Betreff angeben");
     let neu = null;
@@ -646,6 +646,12 @@ const _projekteRepositoryRoh = {
         ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff),
         menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
         begruendung: clean(begruendung), dateien: dateien || [],
+        // Audit 10.11.2026 (baustelle-ln M1/M2) : un Nachtrag LV porte ses positions (Nr., Menge-NT, Preis) —
+        // c'est ce que l'alarme du LV compte une fois le Nachtrag genehmigt (lvLose.js, nachtragMengenDesLos).
+        ...(Array.isArray(positionen) && positionen.length ? { positionen: positionen
+          .map((p) => ({ nr: clean(p && p.nr), kurztext: clean(p && p.kurztext), einheit: clean(p && p.einheit),
+            preis: Math.round((+(p && p.preis) || 0) * 100) / 100, menge: +(p && p.menge) || 0 }))
+          .filter((p) => p.nr && p.menge > 0) } : {}),
         status: "erfasst", erfasstVon: akteurPerson(akteur), ts: new Date().toISOString(), verlauf: [] };
       await sSet(NACHTRAG_KEY, [...alle, neu]);
     });
@@ -675,7 +681,7 @@ const _projekteRepositoryRoh = {
       const i = alle.findIndex((x) => x.id === id);
       if (i < 0) throw new Error("Nachtrag nicht gefunden");
       const alt = alle[i].status;
-      const fehler = nachtragUebergangFehler(alt, status, { istGf });
+      const fehler = nachtragUebergangFehler(alt, status, { istGf, betrag: alle[i].betrag, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
       if (fehler) throw new Error(fehler);
       n = { ...alle[i], status, [status + "Ts"]: new Date().toISOString(),
         verlauf: [...(alle[i].verlauf || []), { von: alt, nach: status, akteur: akteurPerson(akteur), notiz: clean(notiz), ts: new Date().toISOString() }] };

@@ -151,7 +151,7 @@ export const NACHTRAG_UEBERGANG = {
 };
 
 /** null = le pas est permis, sinon le refus. */
-export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
+export function nachtragUebergangFehler(von, nach, { istGf = false, betrag = null, notiz = "" } = {}) {
   const bekannt = Object.keys(NACHTRAG_UEBERGANG);
   if (!bekannt.includes(von)) return "unbekannter Ausgangsstatus";
   if (!bekannt.includes(nach)) return "unbekannter Zielstatus";
@@ -160,6 +160,11 @@ export function nachtragUebergangFehler(von, nach, { istGf = false } = {}) {
     return `von „${NACHTRAG_STATUS_WORT[von]}“ direkt nach „${NACHTRAG_STATUS_WORT[nach]}“ ist nicht vorgesehen`;
   if ((nach === "genehmigt" || nach === "abgelehnt") && !istGf)
     return "nur die Geschäftsführung entscheidet über einen Nachtrag";
+  // Audit 10.11.2026 (baustelle-ln M1) : un Nachtrag à 0,00 € ne s'accorde pas tel quel — « Bearbeiten » pour le
+  // chiffrer, ou le motif de la décision (p. ex. « Kunde trägt nur die Menge, Preis folgt »). `betrag` absent
+  // (appel ancien qui ne le transmet pas) : le pas n'est pas jugé ici.
+  if (nach === "genehmigt" && betrag != null && !(+betrag > 0) && !clean(notiz))
+    return "Nachtrag über 0,00 € — erst den Betrag eintragen („Bearbeiten“) oder den Grund der Entscheidung angeben";
   return null;
 }
 

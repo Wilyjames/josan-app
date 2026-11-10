@@ -175,10 +175,15 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
   };
   const nachtrag = async (s) => {
     const v = nachtragVorschlagAusLos(s);
-    const fehlt = v.positionen.map((p) => `${p.nr} ${p.kurztext}: ${tt("Rest")} ${de(p.rest)} ${p.einheit} / ${de(p.soll)}`).join("; ");
+    // Audit 10.11.2026 (baustelle-ln M1) : le Nachtrag part CHIFFRÉ — Menge-NT proposée × Preis du LV, position par
+    // position (lvLose.js, nachtragVorschlagAusLos) ; les positions voyagent avec lui (M2 : la Menge accordée compte).
+    const fehlt = v.positionen.map((p) => `${p.nr} ${p.kurztext}: ${tt("Rest")} ${de(p.rest)} ${p.einheit} / ${de(p.soll)} → ${tt("NT")} ${de(p.menge)} ${p.einheit} × ${euro(p.preis)} = ${euro(p.betrag)}`).join("; ");
+    const eine = v.positionen.length === 1 ? v.positionen[0] : null;
     try {
       await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: `lv:${s.id}`, typ: "budget",
-        betreff: v.titel, begruendung: fehlt || `${tt("Budget")}: ${tt("Rest")} ${euro(s.budget.rest)}` }, akteur);
+        betreff: v.titel, betrag: v.betrag, menge: eine ? eine.menge : 0, einheit: eine ? eine.einheit || "" : "",
+        positionen: v.positionen.map((p) => ({ nr: p.nr, kurztext: p.kurztext, einheit: p.einheit, preis: p.preis, menge: p.menge })),
+        begruendung: fehlt || `${tt("Budget")}: ${tt("Rest")} ${euro(s.budget.rest)} — ${tt("Betrag bitte unter „Bearbeiten“ eintragen")}` }, akteur);
       melde(tt("Nachtrag erfasst — er steht unten in der Liste zur Prüfung."));
     } catch (e) { melde(String((e && e.message) || e)); }
   };

@@ -244,7 +244,8 @@ export const nachtragEinreichen = befehlDefinieren("nachtragEinreichen", {
     if ((status === "abgelehnt" || status === "storniert") && !String(notiz || "").trim())   // AUD-D14-005 (04.11.2026) : un storno porte son motif, comme un refus
       return status === "storniert" ? "Eine Stornierung braucht ihren Grund — er steht im Verlauf des Nachtrags" : "Eine Ablehnung braucht ihren Grund — er steht im Verlauf und geht an den Projektmanager";
     return nachtragUebergangFehler(nachtrag.status, status,
-      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]) });
+      { istGf: rechtOderStandard("nachtrag.entscheiden", drole, ["master", "chefin"]),
+        betrag: nachtrag.betrag != null ? nachtrag.betrag : 0, notiz });   // audit 10.11 (ln M1) : 0 € ne s'accorde pas sans motif
   },
   schreiben: ({ nachtrag, status, akteur, notiz, drole }) =>
     projekteRepository.nachtragStatus(nachtrag.id, status, akteur, notiz || "",

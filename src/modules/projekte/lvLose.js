@@ -180,13 +180,33 @@ export function projektLvStand(projekt, ctx = {}) {
   };
 }
 
-/** Préremplissage d'un Nachtrag : les positions en alarme d'un Los. */
+/** Audit 10.11.2026 (baustelle-ln M1) — la Menge-NT MINIMALE qui sort une position de l'alarme :
+ *  le plus petit entier m > 0 tel que (rest + m) / (soll + m) > schwelle. C'est une PROPOSITION chiffrée
+ *  (le Projektmanager la corrige par « Bearbeiten » tant que le Nachtrag n'est pas eingereicht). */
+export function nachtragMindestMenge(p, schwelle = LV_REST_SCHWELLE) {
+  const soll = num(p && p.soll), rest = num(p && p.rest), s = Number.isFinite(+schwelle) ? +schwelle : LV_REST_SCHWELLE;
+  if (!(s < 1)) return 0;
+  let m = Math.max(1, Math.ceil((s * soll - rest) / (1 - s) - 1e-9));
+  while ((rest + m) / (soll + m) <= s) m += 1;
+  return m;
+}
+
+/** Préremplissage d'un Nachtrag : les positions en alarme d'un Los.
+ *  Audit 10.11.2026 (baustelle-ln M1) : le Nachtrag n'est plus à 0,00 € — chaque position porte sa Menge-NT
+ *  proposée (`nachtragMindestMenge`) et son montant (Menge × Preis du LV) ; `betrag` est leur somme. */
 export function nachtragVorschlagAusLos(stand) {
   const pos = (stand && stand.alarmPositionen) || [];
+  const schwelle = stand && stand.schwelle != null ? stand.schwelle : LV_REST_SCHWELLE;
+  const positionen = pos.map((p) => {
+    const menge = nachtragMindestMenge(p, schwelle);
+    return { nr: p.nr, kurztext: p.kurztext, einheit: p.einheit, preis: p.preis, rest: p.rest, soll: p.soll,
+      menge, betrag: R2(menge * num(p.preis)) };
+  });
   return {
     art: "nicht_geplante_leistung",
     titel: `Nachtrag LV ${clean(stand && stand.projektNr)}`.trim(),
-    positionen: pos.map((p) => ({ nr: p.nr, kurztext: p.kurztext, einheit: p.einheit, preis: p.preis, rest: p.rest, soll: p.soll })),
+    positionen,
+    betrag: R2(positionen.reduce((s, p) => s + p.betrag, 0)),
   };
 }
 
