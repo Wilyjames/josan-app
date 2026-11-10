@@ -128,7 +128,7 @@ export function dispoBestaetigung(ub, week) {
  * dieselbe wie das Abzeichen des Menüs ; `null` (nicht gelesen) ⇒ keine Zeile.
  * @returns [{ id, view, verb, fertig, zahl, teile:[[zahl, wort]…], schwere, meter? }]
  */
-export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOffen = null, ungelesen = null, erlaubt = null, handeln = null } = {}) {
+export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOffen = null, ungelesen = null, erlaubt = null, handeln = null, antraegeEntscheidbar = null } = {}) {
   const darf = (v) => !Array.isArray(erlaubt) || erlaubt.includes(v);
   // P071-3 : `handeln` = die Türen, hinter denen das Profil HANDELT (ohne : alle). Nur lesen ⇒ dieselbe Zeile, ein feststellendes Wort.
   const tut = (v) => !Array.isArray(handeln) || handeln.includes(v);
@@ -152,7 +152,9 @@ export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOf
     verb: ln ? (tut("ln") ? "Leistungsnachweise einholen" : "Fehlende Leistungsnachweise") : "Alle Leistungsnachweise da", fertig: ln === 0, zahl: ln, teile: [], schwere: ln ? "gelb" : "ok", meter: null });
   const an = zahl(antraegeOffen);
   if (an !== null && darf("antr")) out.push({ id: "antr", view: "antr", ic: "kalender",
-    verb: an ? (tut("antr") ? "Anträge entscheiden" : "Offene Anträge") : "Keine Anträge offen", fertig: an === 0, zahl: an, teile: [], schwere: an ? "gelb" : "ok", meter: null });
+    // P015-F3 : `antraegeEntscheidbar` (ohne : wie bisher) = was dieses Profil WIRKLICH entscheiden kann ; 0 ⇒ nur feststellen.
+    ...(() => { const ent = zahl(antraegeEntscheidbar); const kann = tut("antr") && (ent === null || ent > 0);
+      return { verb: an ? (kann ? "Anträge entscheiden" : "Offene Anträge") : "Keine Anträge offen", zahl: an && kann && ent !== null ? Math.min(ent, an) : an }; })(), fertig: an === 0, teile: [], schwere: an ? "gelb" : "ok", meter: null });
   const ms = zahl(ungelesen);
   if (ms !== null && darf("msgs")) out.push({ id: "msgs", view: "msgs", ic: "nachricht",
     verb: ms ? (tut("msgs") ? "Nachrichten beantworten" : "Ungelesene Nachrichten") : "Alle Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
