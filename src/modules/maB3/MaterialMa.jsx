@@ -50,14 +50,14 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const meinRoh = useMemo(() => meinMaterial(inventar, bewegungen, maName), [inventar, bewegungen, maName]);
   // Maquette v22 : « Noch bei mir » ne compte PAS une remise au Lager pas encore confirmée (elle a sa propre carte Übergabe).
   const mein = useMemo(() => meinRoh.map((m) => {
-    const offen = bewegungen.filter((b) => b.artikelId === m.artikelId && b.baustelle === m.baustelle && uebergabeNochUnterwegs(b, bewegungen)
+    const offen = bewegungen.filter((b) => b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle && uebergabeNochUnterwegs(b, bewegungen)
       && mirZugeordnet(b.empfaengerId, b.empfaenger)).reduce((sum, b) => sum + uebergabeUnterwegsMenge(b, bewegungen), 0);
     // MT-04 (côté MA) : la date de retour et la demande d'enlèvement, posées sur la sortie par la Materialwirtschaft, se LISENT ici.
-    const frist = [...bewegungen].reverse().find((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && b.baustelle === m.baustelle
+    const frist = [...bewegungen].reverse().find((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle
       && (b.rueckgabeBis || b.abholungAngefragt) && clean(b.empfaenger).toLowerCase() === clean(maName).toLowerCase());
     const plus = frist ? { rueckgabeBis: frist.rueckgabeBis, abholungAngefragt: frist.abholungAngefragt === true } : {};
     return { ...m, ...plus, ...(offen > 0 ? { menge: Math.max(0, m.menge - offen) } : {}) };
-  }).filter((m) => m.menge > 0).map((m) => ({ ...m, _ord: bewegungen.findIndex((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && b.baustelle === m.baustelle) }))
+  }).filter((m) => m.menge > 0).map((m) => ({ ...m, _ord: bewegungen.findIndex((b) => b.typ === "ausgabe" && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle) }))
     // Reihenfolge der Zuordnung (material.png : Handlampe, Signalhorn, Funkgerät, Absperrgitter), nicht nach dem Artikelcode
     .sort((x, y) => x._ord - y._ord), [meinRoh, bewegungen, mirZugeordnet, maName]);
   const gesamt = useMemo(() => mein.reduce((sum, m) => sum + m.menge, 0), [mein]);
@@ -74,7 +74,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
     // « Noch bei mir » behält sein « seit 28.10. ».
     .filter((x) => verlaufImFenster(x.ts)), [bewegungen, rueckgaben, maId, maName, uebergaben]);
   // Einzel-QR : hält die Person genau EINE nummerierte Einheit dieser Position, trägt die Karte « M-XXXXXX-007 » (matEinheitCode, Autorität des Etiketts).
-  const einheitVon = (m) => { const nrn = new Set(bewegungen.filter((b) => b.typ === "ausgabe" && b.einheitNr != null && b.artikelId === m.artikelId && b.baustelle === m.baustelle
+  const einheitVon = (m) => { const nrn = new Set(bewegungen.filter((b) => b.typ === "ausgabe" && b.einheitNr != null && b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle
     && clean(b.empfaenger).toLowerCase() === clean(maName).toLowerCase()).map((b) => Number(b.einheitNr))); return nrn.size === 1 ? [...nrn][0] : null; };
   const artikelVon = (id) => inventar.find((x) => x.id === id) || null;
   if (alt) return (
