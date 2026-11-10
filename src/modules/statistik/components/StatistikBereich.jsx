@@ -85,7 +85,7 @@ function erstelltVonZeile(drole) {
   return [tt("Erstellt von"), (DROLE_LABEL[drole] || tt("Statistiker")) + " · " + new Date().toLocaleString(activeLocale())];
 }
 
-export const zahl = (s) => zahlAusDe(s); /** mod-statistik 14 (11.11.2026) : « 1.234,56 » valait 1,23 € (parseFloat s'arrêtait au 2e point) et le Satz « 5,5 » était refusé (jamais lu) — la lecture de la maison (`zahlAusDe`), pour le Betrag ET le Satz. */ export const kostenFormWerte = (form) => ({ ...form, betrag: zahl(form && form.betrag), ...(form && form.satzModus === "satz" ? { satz: zahl(form.satz) } : {}) });
+export const zahl = (s) => zahlAusDe(s); /** rev-statistik 1b (11.11.2026) : « ✏ » rouvrait 1,234 € en « 1.234 », que `zahl` relit 1234 (point des milliers) — la valeur retourne au formulaire avec la virgule. */ export const formZahl = (v) => (v == null || v === "" ? "" : String(v).replace(".", ",")); /** mod-statistik 14 (11.11.2026) : « 1.234,56 » valait 1,23 € (parseFloat s'arrêtait au 2e point) et le Satz « 5,5 » était refusé (jamais lu) — la lecture de la maison (`zahlAusDe`), pour le Betrag ET le Satz. */ export const kostenFormWerte = (form) => ({ ...form, betrag: zahl(form && form.betrag), ...(form && form.satzModus === "satz" ? { satz: zahl(form.satz) } : {}) });
 const eur = (x) => euro(Math.round((+x || 0) * 100) / 100); /** mod-statistik 22 : un Satz ne connaît ni « direkt » ni « aufteilen » (l'option est retirée du choix) — l'état retombe sur la clé par défaut au lieu de garder une valeur que le champ ne montre plus. */ export const satzVerteilung = (regel) => (["direkt", "aufteilen"].includes(regel) ? "pro_kopf_tag" : regel);
 const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—"); /** mod-statistik 20 : seules les positions qui portent une DÉCISION se remettent en Vorschlag — une position « automatisch zugeordnet » (R3.4 S3) n'en a pas, la porte la saute ; la boîte l'annonçait pourtant dans son compte et dans sa somme. */ export const zuruecksetzbar = (liste) => (liste || []).filter((x) => x && x.decision && x.decision.status && x.decision.status !== "vorschlag");
 // 27.10.2026 : DEFIZIT_SEL — une seule clé, celle que l'écran Wirtschaft lit, importée telle quelle de ../wirtschaft.js (l. 30)
@@ -1541,8 +1541,8 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
   const bearbeiten = (k) => {
     setForm({
       ...leer, ...k, id: k.id,
-      betrag: k.betrag == null ? "" : String(k.betrag),
-      satz: k.satz == null ? "" : String(k.satz),
+      betrag: formZahl(k.betrag),   // rev-statistik 1b : relu par `zahl` à l'identique
+      satz: formZahl(k.satz),   // rev-statistik 1b : relu par `zahl` à l'identique
       kategorieFrei: k.kategorieFrei || "", bezeichnung: k.bezeichnung || "",
       baustelle: k.baustelle || "", guelltigBis: k.guelltigBis || "",
       von: k.von || "", bis: k.bis || "", aufteilung: k.aufteilung || [],

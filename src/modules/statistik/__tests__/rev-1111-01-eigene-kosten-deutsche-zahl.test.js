@@ -38,3 +38,13 @@ describe("rev-statistik 1 — Eigene Kosten lit le nombre allemand", () => {
     expect(zahl("-1.234,56")).toBe(-1234.56);
   });
 });
+
+// rev-statistik 1b — « ✏ Bearbeiten » rouvre le montant enregistré ; « Speichern »
+// le relit. Avant : String(1.234) = "1.234", relu 1234 (point des milliers).
+import { formZahl } from "../components/StatistikBereich.jsx";
+describe("rev-statistik 1b — corriger une position ne multiplie pas son montant", () => {
+  it("le montant rouvert puis relu reste le même", () => {
+    for (const v of [1.234, 1500, 12.5, 0.5, -2.125, 1150.5]) expect(zahl(formZahl(v))).toBe(v);
+    expect(formZahl(null)).toBe("");
+  });
+});
