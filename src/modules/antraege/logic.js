@@ -615,7 +615,7 @@ export const CHECKIN_FRUEH_MIN = 60;
 export const PUENKTLICH_GRENZE_MIN = 720;
 export function puenktlichkeit(checkinIso, startIso) {
   const c = new Date(checkinIso), s = new Date(startIso);
-  if (Number.isNaN(c.getTime()) || Number.isNaN(s.getTime())) return { minuten: 0, stufe: "puenktlich" };
+  if (Number.isNaN(c.getTime()) || Number.isNaN(s.getTime())) return { minuten: 0, stufe: "unbekannt" };   // H1 (11.11.2026) : sans heure lisible, la ponctualité est inconnue — pas « pünktlich »
   const minuten = Math.round((c.getTime() - s.getTime()) / 60000);
   if (minuten > PUENKTLICH_GRENZE_MIN) return { minuten, stufe: "andere_schicht" };   // AUD-D15-006
   const stufe = minuten < -CHECKIN_FRUEH_MIN ? "zu_frueh" : minuten <= 5 ? "puenktlich" : minuten <= 15 ? "knapp" : "spaet";
@@ -627,7 +627,7 @@ export function puenktlichkeitInfo(stufe) {
     case "spaet": return { label: "verspätet", farbe: "rot", ic: "🔴" };
     case "knapp": return { label: "knapp", farbe: "orange", ic: "🟠" };
     case "zu_frueh": return { label: "zu früh", farbe: "grau", ic: "⚪" };   // AUD-D07-G2-009
-    case "andere_schicht": return { label: "anderer Tag — nicht gewertet", farbe: "grau", ic: "⚪" };   // AUD-D15-006
+    case "andere_schicht": return { label: "anderer Tag — nicht gewertet", farbe: "grau", ic: "⚪" }; case "unbekannt": return { label: "ohne Startzeit — nicht gewertet", farbe: "grau", ic: "⚪" };   // AUD-D15-006 · H1 (11.11.2026)
     case "puenktlich":
     default:      return { label: "pünktlich", farbe: "gruen", ic: "🟢" };
   }
@@ -1027,3 +1027,6 @@ export function checkinPlanName(week, ort, maId) {
   }
   return "";
 }
+
+/** H1 — le mot d'un pointage dans la cloche de correction : « +12′ », « pünktlich », ou « ohne Startzeit » quand rien n'a pu être mesuré. */
+export const checkinWort = (minuten, stufe) => (stufe === "unbekannt" ? "ohne Startzeit" : minuten > 0 ? `+${minuten}′` : "pünktlich");
