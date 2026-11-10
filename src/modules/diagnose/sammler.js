@@ -504,6 +504,6 @@ export function divergenzFuerDiagnose(marken) {
     seit: clean(aelteste.gesetzt_am).slice(0, 10),
     geste: clean(aelteste.geste),
     wer: clean(aelteste.wer),
-    grund: clean(aelteste.grund),
+    grund: clean(aelteste.grund).replace(/^Le werksreset n.a pas atteint les tables\s*:\s*/i, "Der Werksreset hat die Tabellen nicht erreicht: ").replace(/^La restauration n.a pas atteint les tables\s*:\s*/i, "Die Wiederherstellung hat die Tabellen nicht erreicht: "),   // 11.11.2026 : les deux motifs français que le client écrivait (demo/global.js, lib/backup.js) se lisent en allemand, comme celui de la cascade (lib/diagnose.js, AUD-D19-G1-003)
   };
 }
