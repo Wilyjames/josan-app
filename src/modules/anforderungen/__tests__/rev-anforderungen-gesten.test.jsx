@@ -91,3 +91,16 @@ describe("R3 · Dispo : « Neue Anforderung » part une seule fois au double tap
     expect(text(b)).toContain("Testperson");
   });
 });
+
+describe("R5 · Dispo : 0 relance ne nomme pas une seule cause", () => {
+  it("le serveur rend 0 aussi pour un destinataire sans compte (team_ma_konto) : le toast dit les deux causes", async () => {
+    const repo = { lesen: async () => ({ anforderungen: [{ id: "a1", typ: "ln_anfordern", gesamt: 1, erledigt: 0, ueberfaellig: 1, meine: true, details: {}, empfaenger: [] }] }), erinnern: async () => 0 };
+    const toast = vi.fn();
+    const el = <DispoAnforderungen repo={repo} toast={toast} />;
+    let b = await rendern(el, R);
+    finden(b, "data-anker", "team.anforderungen.alle-erinnern")[0].props.onClick(); await ruhe();
+    expect(toast).toHaveBeenCalledTimes(1);
+    expect(toast.mock.calls[0][0]).toMatch(/Keine neue Erinnerung/);
+    expect(toast.mock.calls[0][0]).toMatch(/ohne Konto/);
+  });
+});
