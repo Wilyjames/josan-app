@@ -88,7 +88,7 @@ describe("A2-12 · la Rechnung : de l'argent, donc la phrase entière", () => {
     expect(c).toContain("kasten.title");
     expect(c).toMatch(/const nrn =/);
     expect(c).toMatch(/const summe = rechnungen\.reduce/);
-    expect(c, "le montant doit atteindre le texte de la boîte").toMatch(/eur\(summe\)/);
+    expect(c, "le montant doit atteindre le texte de la boîte").toMatch(/eurG\(summe\)/);   // décision Wilfrid 10.11 (écrans M6) : par le formateur du profil
   });
 
   it("⑦ la boîte précède l'appel à la porte", () => {
@@ -132,7 +132,7 @@ describe("A2-13 · le Tankbeleg : deux gestes, deux phrases", () => {
 
   it("⑩ elle nomme la personne et le montant du Beleg", () => {
     expect(c).toContain("b.maName");
-    expect(c).toContain("eur(b.belegBetrag)");
+    expect(c).toContain("eurG(b.belegBetrag)");   // décision Wilfrid 10.11 (écrans M6) : par le formateur du profil
     expect(c.indexOf("await frage({")).toBeLessThan(c.indexOf("tankbelegAufheben"));
   });
 });
