@@ -1572,7 +1572,7 @@ export function berichtAnlageNachgereichtNotifs(b, anlage, schreibRechte = null)
   const a = anlage || {};
   if (!x.id || !x.abteilung || !a.dateiId) return [];
   const p = berichtPeriode(x);
-  return berichtLeser(schreibRechte).map((r) => ({
+  return berichtLeser(schreibRechte).filter((r) => r !== "qm").map((r) => ({   // 11.11.2026 (mod-koordination 10) : « LIRE N'EST PAS ÊTRE PRÉVENU » (07.10) vaut aussi pour la pièce nachgereicht
     id: `bericht:${x.id}:anlage:${a.dateiId}:${r}`,
     an: "dispo:" + r,
     typ: "bericht_anlage_nachgereicht",
