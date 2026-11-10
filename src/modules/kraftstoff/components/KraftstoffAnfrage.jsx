@@ -1050,7 +1050,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kf-vorschlag">
             <div className="kf-vt">{tt("Geschätzter Betrag")}</div>
             <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
-            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>{mehrfach && betragJeFahrt != null && <div className="kf-vh" data-testid="kf-vorschlag-fahrten">{wegeSumme(fahrten)} {tt("Fahrten")} × {euro(betragJeFahrt)} · {fahrten.map((f) => f.datumIso ? dateLabel(new Date(f.datumIso + "T12:00:00")) : "").join(", ")}</div>}
+            <div className="kf-vh"><KfIc n="info" />{tt("Vorschlag — wird von der Disposition geprüft")}</div>{mehrfach && <div className="kf-vh" data-testid="kf-vorschlag-fahrten">{wegeSumme(fahrten)} {tt("Fahrten")}{betragJeFahrt != null ? ` × ${euro(betragJeFahrt)}` : ""} · {fahrten.map((f) => f.datumIso ? dateLabel(new Date(f.datumIso + "T12:00:00")) : "").join(", ")}</div>}
             {/* L'écran DIT la tolérance que son chiffre contient (ordre du 24.10). */}
             {vorschlag != null && wegToleranz > 0 &&
               <div className="kf-vh">{wegToleranzHinweis(wegToleranz, tt)}</div>}

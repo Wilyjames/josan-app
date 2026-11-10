@@ -238,7 +238,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
                         </i>}
                         {a.betragVorschlag != null && a.betragFreigegeben == null && <i>
                           {"Vorschlag " + euro(a.betragVorschlag) + (fahrtenText(fahrtenDerAnfrage(a)) ? " · " + fahrtenText(fahrtenDerAnfrage(a)) : "")}
-                        </i>}
+                        </i>}{a.betragVorschlag == null && a.betragFreigegeben == null && fahrtenText(fahrtenDerAnfrage(a)) && <i data-testid="mx-tk-fahrten">{fahrtenText(fahrtenDerAnfrage(a))}</i>}
                         {a.betragFreigegeben != null && <i className="mx-g">
                           {"✓ Freigegeben " + euro(a.betragFreigegeben) + (fahrtenText(fahrtenDerAnfrage(a)) ? " — für " + (fahrtenText(fahrtenFreigegebenDer(a), { immer: true }) || "—") : "")}
                         </i>}
