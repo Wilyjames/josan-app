@@ -5,7 +5,7 @@
 // ============================================================
 import { useState } from "react";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { berlinDatum } from "../../lib/dates.js";
 import { nachweisUebernehmen } from "./nachweisUebernahme.js";
 
 /** Les champs propres du permis, dans le formulaire d'une pièce de type Führerschein. */
@@ -46,7 +46,7 @@ export function EingereichteNachweise({ qualis, maId, toast, gesperrt = false })
       <div className="kf-item-h"><b className="kf-item-t">📥 {tt("Eingereichte Nachweise")} ({offen.length})</b></div>
       {offen.map((q) => (
         <div key={q.id} className="kf-item-z">
-          <span>{q.name}</span><span>📅 {q.ablauf ? q.ablauf : tt("ohne Ablauf")}</span>
+          <span>{q.name}</span><span>📅 {q.ablauf ? (berlinDatum(q.ablauf) === "—" ? q.ablauf : berlinDatum(q.ablauf)) : tt("ohne Ablauf")}</span>
           {!gesperrt && <button className="linkbtn no-print" disabled={busy === q.id} onClick={() => uebernehmen(q)}>{tt("übernehmen")}</button>}
         </div>
       ))}
