@@ -100,14 +100,14 @@ export function belegungsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt 
       objekte: plan.map((z) => ({ ...z, _status: z.status || (z.betragIst >= z.betragSoll && z.betragSoll > 0 ? "bezahlt" : dat(z, "faelligAm") < stichtag ? "überfällig" : "geplant") })) }));
     if (zahl.length) bloecke.push(tabelle(buch, { titel: "Zahlungen am Haus (erfasst)", spalten: [["Datum", "bezahltAm", "datum"], ["Monat", "monat"], ["Betrag", "betrag", "euro"], ["Notiz", "notiz"]], objekte: zahl }));
     let ende;
-    try { ende = vertragsEndeAm(u, vertraege, new Date(stichtag + "T12:00:00")); } catch { ende = null; }
+    try { ende = vertragsEndeAm(u, vertraege, new Date(stichtag + "T12:00:00")); ende = ende && typeof ende === "object" && !(ende instanceof Date) ? ende.ende : ende; } catch { ende = null; }   // rev-dokumentation 10 : `vertragsEndeAm` rend { ende, quelle } (n°253) — lu comme une date, il ne donnait jamais de terme
     const endeIso = ende ? tagVon(ende) : "";
     const restTage = endeIso ? tageZwischen(stichtag, endeIso) : null;
     bloecke.push(postenTabelle(`Zusammenfassung ${u.name}`, [
       ["Plätze", plaetze || "—"], ["Belegte Köpfe am Ende", koepfeAmEnde], ["Nächte im Zeitraum", naechteU],
       ["Auslastung", auslastung == null ? "—" : Math.round(auslastung * 100) + " %"], ["Kapazität überschritten (Tage)", ueber],
       ["Kosten laut Verträgen", kostenU ? euro(kostenU) : "—"], ["Kosten je Kopf und Nacht", naechteU && kostenU ? euro(kostenU / naechteU) : "—"],
-      ["Bezahlt im Zeitraum", euro(bezahltU)], ["Vertrag endet", endeIso ? `${tagLabel(endeIso)}${restTage != null && restTage <= VERTRAG_WARNUNG_TAGE ? " — in " + restTage + " Tagen" : ""}` : "—"],
+      ["Bezahlt im Zeitraum", euro(bezahltU)], ["Vertrag endet", endeIso ? `${tagLabel(endeIso)}${restTage != null && restTage <= VERTRAG_WARNUNG_TAGE ? " — in " + tagen(restTage) : ""}` : "—"],
     ]));
     objekte.push(objekt({ art: "haus", id: u.id, titel: u.name || u.id, untertitel: [u.adresse || "", plaetze ? `${plaetze} Plätze` : ""].filter(Boolean).join(" · "), bloecke }));
     // Règles

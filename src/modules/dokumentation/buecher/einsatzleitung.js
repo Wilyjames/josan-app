@@ -36,7 +36,7 @@ import {
   neuesBuch, objekt, tabelle, absatz, untertitel, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, zeitVon, fokusPasst, tagVon, tagLabel, imZeitraum, fmtH, clean, namenMaskieren,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, tagMitWochentag, nachMonat, istDetail,
-  vonN, jaNein, schwelle,
+  vonN, jaNein, schwelle, dez,
 } from "./_gemeinsam.js";
 
 /** Les domaines du journal que cette Abteilung écrit (repository.js#ABTEILUNGEN). */
@@ -495,7 +495,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
       const off = l.filter((e) => !(e.zusage && e.zusage.st && e.zusage.st !== "offen") && e.zusagePflicht && !e.storniert);
       const stunden = best.map((e) => { const t = tageZwischen(tagVon(e.zusage.ts), e.datum); return t; }).filter((t) => t != null);
       return { name, schichten: l.length, bestaetigt: best.length, abgelehnt: abg.length, offen: off.length,
-        vorlauf: stunden.length ? `${Math.round(stunden.reduce((s, x) => s + x, 0) / stunden.length * 10) / 10} Tage` : "—",
+        vorlauf: stunden.length ? ((v) => `${dez(v)} ${v === 1 ? "Tag" : "Tage"}`)(Math.round(stunden.reduce((s, x) => s + x, 0) / stunden.length * 10) / 10) : "—",   // rev-dokumentation 9 : « 2,5 Tage », « 1 Tag »
         gruende: abg.map((e) => e.zusage.grund).filter(Boolean).join("; ") };
     });
     objekte.unshift(objekt({ art: "sicht", id: "je-mitarbeiter", titel: "Zusagen je Mitarbeiter", untertitel: "Die Sicht des Teamleiters: wer hat wann geantwortet, wer nicht.",
