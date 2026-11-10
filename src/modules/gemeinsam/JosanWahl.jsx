@@ -179,7 +179,7 @@ export default function JosanWahl({
       if (ev.key === "Enter" || ev.key === " " || ev.key === "ArrowDown") { ev.preventDefault(); ouvrir(); }
       return;
     }
-    if (ev.key === "Escape") { ev.preventDefault(); schliessen(); return; }
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); schliessen(); return; }   // audit 11.11 : Échap ferme la LISTE, pas la fenêtre autour (écouteurs window)
     if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); waehlen(options[zeiger]); return; }
     if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
       ev.preventDefault();
