@@ -192,7 +192,7 @@ export const MODUL_PREMIUM_CSS = `
 .mat-miete-daten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:6px 14px;margin:0}
 .mat-miete-daten>div{min-width:0}.mat-miete-daten>.mat-miete-notiz{grid-column:1/-1}
 .mat-miete-daten dt{font-size:var(--fs-3xs);letter-spacing:.06em;text-transform:uppercase;color:var(--tx-muted)}
-.mat-miete-daten dd{margin:2px 0 0;font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:anywhere}
+.mat-miete-daten dd{margin:2px 0 0;font-size:var(--fs-sm);color:var(--tinte);overflow-wrap:break-word}
 .mat-miete-daten dd small,.mat-miete-tabelle small{color:var(--tx-muted)}
 .mat-miete-knoepfe{display:flex;flex-wrap:wrap;gap:8px}
 .mat-miete-rueck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--akzent) 6%,var(--flaeche))}
