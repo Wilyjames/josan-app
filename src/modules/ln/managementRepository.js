@@ -330,7 +330,7 @@ const _lnManagementRepositoryRoh = {
     if (schonGeprueft) return { ln: schonGeprueft.ln, rec: schonGeprueft.rec };
     // BUGS-947 S159-1 : accepter pose le haken et rend le chantier facturable.
     // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → noté.
-    const lz = await lnLohnMonatFuer(monat, key); // keine Lohnwirkung, plus de refus
+    const lz = await lnLohnMonatFuer(monat, key); /* keine Lohnwirkung, plus de refus */ const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6 : le Sakra a redéposé pendant la Prüfung — on ne juge pas une pièce que l'écran n'a pas montrée
     if (tablesAktiv())
       await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const neuRec = {
@@ -509,7 +509,7 @@ const _lnManagementRepositoryRoh = {
     const veraltet = !!schonAbgelehnt
       && (((rec && rec.anzahlAblehnungen) || 0)
         < ((schonAbgelehnt.rec || {}).anzahlAblehnungen || 0));
-    if (veraltet) return { ln: schonAbgelehnt.ln, rec: schonAbgelehnt.rec, eskalation: false };
+    if (veraltet) return { ln: schonAbgelehnt.ln, rec: schonAbgelehnt.rec, eskalation: false }; const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6
     if (tablesAktiv())
       await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
     // ------------------------------------------------------------
@@ -641,7 +641,7 @@ const _lnManagementRepositoryRoh = {
       || (await lnLohnMonatFuer(zielMonat, zielKey));
     const ln = await sGet(LN_KEY, {});
     if (!(vonKey in ln) && ln[zielKey] && ln[zielKey].umgehaengtVon === vonKey) return { ln, rec: ln[zielKey], unveraendert: true }; // R3.5.1 : le 2ᵉ clic trouve le LN déjà déplacé — rien n'est réécrit (gate-sweep DOUBLE CLICK)
-    const neu = { ...ln };
+    const neu = { ...ln }; if (ln[zielKey] && ["hochgeladen", "digital", "geprueft", "whatsapp", "excel"].includes(ln[zielKey].st)) throw new Error(ttFor("de", "Am Ziel liegt bereits ein Leistungsnachweis — zuerst dort entfernen oder die Entscheidung zurücknehmen"));   // MOD-LN 1111 · 4 : le Nachweis du jour cible (déposé ou accepté) disparaissait sans corbeille ni trace
     const moved = {
       ...(rec || {}),
       st: rec && ["digital", "whatsapp"].includes(rec.st) ? rec.st : "hochgeladen",
@@ -893,7 +893,7 @@ const _lnManagementRepositoryRoh = {
       quelle: "ln_manager",
       fileId: fileId || null,
       fname: fname || "",
-      wer: akteur || "LN-Management",
+      wer: akteur || "LN-Management", ...(alt && +alt.anzahlAblehnungen > 0 ? { anzahlAblehnungen: +alt.anzahlAblehnungen } : {}),   // MOD-LN 1111 · 5 (S-085) : le compte des refus est de l'histoire, il survit au dépôt de remplacement
       ...(von ? { von } : {}),
       ...(bis ? { bis } : {}),
       ...(Array.isArray(tage) && tage.length ? { tage } : {}),
@@ -978,9 +978,9 @@ const _lnManagementRepositoryRoh = {
     // relisent (`schonSo`, `ln0[key]`) ; celle-ci ne le faisait pas.
     const gespeichert = (await sGet(LN_KEY, {}))[key] || null;
     const alt = gespeichert || rec || {};
-    const neuRec = { ...alt, fileId: null, freigegeben: true, freiTs: jetzt,
+    const neuRec = { ...alt, fileId: null, dateien: undefined, freigegeben: true, freiTs: jetzt,   // MOD-LN 1111 · 7 : un LN à plusieurs PDF part ENTIER à la corbeille (sinon la carte restait « à ouvrir » sans rien à ouvrir)
       ...(alt.fileId
-        ? { dateiPapierkorb: { fileId: alt.fileId, fname: alt.fname || "",
+        ? { dateiPapierkorb: { fileId: alt.fileId, fname: alt.fname || "", ...(Array.isArray(alt.dateien) && alt.dateien.length > 1 ? { dateien: alt.dateien } : {}),
               von: akteur || "LN-Management", ts: jetzt,
               grund: String(grund || "").trim() || null } }
         : {}) };
@@ -1005,7 +1005,7 @@ const _lnManagementRepositoryRoh = {
     // au lieu de lâcher, sinon le retour de l'ancienne rendrait la nouvelle
     // introuvable — le mal auquel la corbeille répond.
     const abgeloest = alt.fileId && alt.fileId !== korb.fileId ? alt.fileId : null;
-    const neuRec = { ...alt, fileId: korb.fileId, fname: korb.fname || alt.fname || "",
+    const neuRec = { ...alt, fileId: korb.fileId, fname: korb.fname || alt.fname || "", ...(Array.isArray(korb.dateien) && !abgeloest ? { dateien: korb.dateien } : {}),   // MOD-LN 1111 · 7 : le retour de corbeille rend TOUS les PDF
       dateiPapierkorb: abgeloest
         ? { fileId: abgeloest, fname: alt.fname || "", von: akteur || "LN-Management",
             ts: new Date().toISOString(), grund: null }
@@ -1085,12 +1085,12 @@ const _lnManagementRepositoryRoh = {
     await sSeriell(FUELREQ_KEY_LN, async () => {
       const S = await sGet(FUELREQ_KEY_LN, null);
       if (!S || !Array.isArray(S.belege)) return;
-      if (!S.belege.some((b) => b && b.id === belegId)) return;
-      gefunden = true;
+      if (!S.belege.some((b) => b && b.id === belegId)) return; const b0 = S.belege.find((b) => b && b.id === belegId);
+      gefunden = true; if (!b0.dateiId && b0.dateiGeloescht) { gefunden = "schon"; return; }   // MOD-LN 1111 · 10 : la pièce est déjà à la corbeille — le second clic n'écrit ni le Beleg ni une seconde ligne au Verlauf
       await sSet(FUELREQ_KEY_LN, { ...S,
         belege: S.belege.map((b) => (b.id === belegId ? entnehmen(b) : b)) });
     });
-    if (!gefunden) throw new Error(ttFor("de", "Beleg nicht gefunden"));
+    if (!gefunden) throw new Error(ttFor("de", "Beleg nicht gefunden")); if (gefunden === "schon") return { ok: true, papierkorb: true };
     await logEreignis({ aktion: "datei_geloescht", akteur, ref: belegId,
       grund: sauber(grund) || undefined,
       dateien: dateiId ? [dateiId] : undefined,
@@ -1226,7 +1226,7 @@ const _lnManagementRepositoryRoh = {
     const gleicheZiele = !!altMehr && Array.isArray(altMehr.ziele)
       && altMehr.ziele.length === ziele.length
       && altMehr.ziele.every((x, i) => x.baustelleKey === ziele[i].baustelleKey)
-      && String(altMehr.note || "") === String(note || "");
+      && String(altMehr.note || "") === String(note || "") && String(altMehr.zr_von || "") === String(zrVon || "") && String(altMehr.zr_bis || "") === String(zrBis || "") && String(altMehr.anr || "") === String(anr || "") && altMehr.modus === (modus === "anr" ? "anr" : "zeitraum");   // MOD-LN 1111 · 14
     if (gleicheZiele) return { zuordnung: z, rec: altMehr };
     await (await import("../kraftstoff/repository.js")).tankbelegMonatsTor(belegId);   // 06.11.2026 (AUDIT-KOSTEN K18) : un mois clos ne bouge jamais
     const rec = {

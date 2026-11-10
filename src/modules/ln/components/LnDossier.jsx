@@ -121,7 +121,7 @@ export default function LnDossier({
     if (nichtGemessen) return null;
     return lnWarteschlange(weeks, lnState, {
       rechnungen, kunden, stammdaten,
-      ...(Number.isFinite(Number(fristTage)) ? { fristTage: Number(fristTage) } : {}),
+      ...(fristTage != null && fristTage !== "" && Number.isFinite(Number(fristTage)) ? { fristTage: Number(fristTage) } : {}),   // MOD-LN 1111 · 20 : `Number(null)` vaut 0 — un délai inconnu devenait une échéance au dernier jour du chantier
     });
   }, [nichtGemessen, weeks, lnState, rechnungen, kunden, stammdaten, fristTage]);
 
