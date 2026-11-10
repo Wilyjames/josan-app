@@ -751,6 +751,10 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // rend `null` sans `setRechnreg` ou sans le droit rechnung.register.import — le sac de ce banc n'a ni l'un ni l'autre.
       // Il PEINT nourri (profil Lohn, registre) : modules/lohn/__tests__/g1-rechnungsausgang-import ④.
       "lohn/RechnungsausgangImport",
+      // 10.11.2026 · HOTFIX Ablehnung (Wilfrid : « rattraper une Schicht abgelehnt, avec Grund ») : `bestaetigung/AblehnungKorrigieren`
+      // rend `null` sans Schicht dont le statut courant est « abgelehnt » — le sac de ce banc n'en a pas. Il PEINT nourri :
+      // modules/bestaetigung/__tests__/hotfix-1011-ablehnung-korrigieren.
+      "bestaetigung/AblehnungKorrigieren",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-10T10:17:40.961Z",
+ "erzeugtAm": "2026-11-10T11:08:32.381Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3577,
+  "ancresDansLeCode": 3579,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -11804,6 +11804,11 @@
     "anker": "U-ZE-12",
     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
     "zeile": 813
+   },
+   {
+    "anker": "bestaetigung.ablehnung-korrigieren",
+    "datei": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx",
+    "zeile": 71
    },
    {
     "anker": "df-volet",
@@ -35077,12 +35082,12 @@
    {
     "anker": "team.vollbild",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 118
+    "zeile": 121
    },
    {
     "anker": "team.vollbild.glocke",
     "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 123
+    "zeile": 126
    },
    {
     "anker": "team.wand.",
@@ -37754,6 +37759,16 @@
     "anker": "best-stand",
     "datei": "src/modules/bestaetigung/components/BestaetigungsStand.jsx",
     "zeile": 54
+   },
+   {
+    "anker": "bestaetigung.abgelehnte",
+    "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+    "zeile": 789
+   },
+   {
+    "anker": "bestaetigung.ablehnung-korrigieren",
+    "datei": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx",
+    "zeile": 71
    },
    {
     "anker": "bestaetigung.entschieden",
@@ -41613,7 +41628,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 113,
+    "ancresDeLaVue": 114,
     "candidates": [
      {
       "anker": "einsatzleiter-durch-klaerung-ln",
@@ -42254,7 +42269,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 13,
+    "ancresDeLaVue": 15,
     "candidates": [
      {
       "anker": "best-stand",
@@ -43612,7 +43627,7 @@
      "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
      "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle"
     ],
-    "ancresDeLaVue": 13,
+    "ancresDeLaVue": 15,
     "candidates": [
      {
       "anker": "best-stand",

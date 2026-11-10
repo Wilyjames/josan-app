@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-10T10:17:37.176Z",
+ "erzeugtAm": "2026-11-10T11:08:28.202Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -128945,6 +128945,9 @@
    "zeile": 774,
    "art": "rpc",
    "tablesParRpc": {
+    "glocke_zurueckziehen": [
+     "notification_gelesen"
+    ],
     "verlauf_anhaengen": [
      "app_state",
      "app_state_bereich_override",
@@ -128984,6 +128987,7 @@
     "kv_zeilen",
     "kv_zeilen_form",
     "kv_zeilen_fremd",
+    "notification_gelesen",
     "papierkorb",
     "plan_week_kopie_ersetzt",
     "rechte_katalog",
@@ -128992,7 +128996,8 @@
    ],
    "tablesDeService": [
     "event_idempotenz",
-    "event_log"
+    "event_log",
+    "notifications"
    ],
    "kv": [
     "state:conf2",
@@ -129001,15 +129006,19 @@
    "kvDeService": [
     "state:eventlog",
     "state:eventlog_archiv_stand",
-    "state:eventlog_stand"
+    "state:eventlog_stand",
+    "state:notifstatus",
+    "state:notifv2"
    ],
    "navigateur": [
+    "josan.glocke.warteschlange",
     "verlauf:offen"
    ],
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
@@ -129044,8 +129053,32 @@
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
     },
+    "kv:state:notifstatus": {
+     "ecrit": "src/modules/notifications/repository.js:463",
+     "par": [
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:823",
+      "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277",
+      "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1046"
+     ]
+    },
+    "kv:state:notifv2": {
+     "ecrit": "src/modules/notifications/repository.js:1041",
+     "par": [
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:823",
+      "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277"
+     ]
+    },
     "kv:state:warueck": {
      "ecrit": "src/modules/bestaetigung/repository.js:807"
+    },
+    "lokal:josan.glocke.warteschlange": {
+     "ecrit": "src/modules/notifications/warteschlange.js:25",
+     "par": [
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:823",
+      "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277",
+      "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
+      "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
+     ]
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -129207,6 +129240,24 @@
      ],
      "fonctionServeur": "verlauf_anhaengen",
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
+    },
+    "tabelle:notification_gelesen": {
+     "ecrit": "src/modules/notifications/repository.js:1617",
+     "par": [
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:823",
+      "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
+    },
+    "tabelle:notifications": {
+     "ecrit": "src/modules/notifications/repository.js:1617",
+     "par": [
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:823",
+      "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277"
+     ],
+     "fonctionServeur": "glocke_zurueckziehen",
+     "definieEn": "supabase/migrations/20261107170100_glocke_droits_zurueckziehen_lesers_kopie.sql:54"
     },
     "tabelle:papierkorb": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -187093,6 +187144,7 @@
    "rechnungRepository.bestaetigen",
    "rechnungRepository.zeitraumZuordnen",
    "rueckRepository.abwesenheitAbgleichen",
+   "rueckRepository.validieren",
    "sonderfallRepository.setzen",
    "sonstigeAntraegeRepository.abzugStornieren",
    "sonstigeAntraegeRepository.antragBearbeiten",
@@ -193792,8 +193844,9 @@
    "art": "rpc",
    "ambigu": [
     "plusieurs tables",
+    "plusieurs fonctions serveur",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, notification_gelesen, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {
