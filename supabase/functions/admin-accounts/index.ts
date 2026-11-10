@@ -300,7 +300,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     //  (= l'Administrator) change le statut master d'un compte.
     // ============================================================
     if (action === "invite" || action === "setRole" || action === "setDroles") {
-      const nachher = [body.drole, ...(Array.isArray(body.droles) ? body.droles : [])].includes("master");
+      const nachher = (action === "setRole" ? [body.drole] : action === "setDroles" ? (Array.isArray(body.droles) ? body.droles : []) : [body.drole, ...(Array.isArray(body.droles) ? body.droles : [])]).includes("master"); // LOT L 11.11.2026 : jugé sur ce que le geste ÉCRIT (setRole écrit drole, setDroles écrit droles) — un champ leurre ne maquille plus un retrait de master
       let vorher = false;
       if (body.userId) {
         const { data: z } = await admin.from("profiles").select("drole,droles").eq("id", body.userId).maybeSingle();
