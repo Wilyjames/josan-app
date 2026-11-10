@@ -127,7 +127,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const [anfrage, setAnfrage] = useState(null);
   const [sheetFz, setSheetFz] = useState(null);
   const refA = useRef(null), refT = useRef(null), refNfN = useRef(null), refNfT = useRef(null), refDatei = useRef(null);
-  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false);
+  const panneRufRef = useRef(null), anfrageRufRef = useRef(null), ukSendetRef = useRef(false), nwSendetRef = useRef(false);
   const fp = useFuhrpark();
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
@@ -195,13 +195,13 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     if (nurLesen) return sperrHinweis();
     const n = clean(qn); if (!n) { markBad("nwN"); return toast(tt("Bezeichnung angeben"), "warn"); }
     if (!Array.isArray(qualis)) return toast(tt(QUALIS_UNGELESEN_TEXT), "warn");
-    try {
+    if (nwSendetRef.current) return; nwSendetRef.current = true; try {   // AUDIT 1111 : double tap = UN Nachweis (l'écriture est asynchrone)
       let fileId, fname;
       if (qf) { const pf = await prepFile(qf, 1400); fileId = uid(); await saveFile(fileId, pf); fname = pf.name; }
       const r = await rueckmeldung(setQualis(qualisMit(qualis, { id: uid(), maId: me.id, name: n, ablauf: qd || "", fileId, fname })), "state:qualis");
       if (!r.ok) { if (fileId) dateiEntfernen(fileId).catch(() => {}); return; }
       setQn(""); setQd(""); setQf(null); toast(r.wartet ? tt(WARTET_TEXT) : tt("Nachweis gespeichert"));
-    } catch (err) { toast(err.message, "err"); }
+    } catch (err) { toast(err.message, "err"); } finally { nwSendetRef.current = false; }
   };
   const angefordert = glocken.filter((n) => n.typ === "dokument_angefordert" && !n.gelesen_am);
   // ---------- Lohnabrechnungen (ST-03) ----------
