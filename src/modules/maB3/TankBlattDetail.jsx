@@ -1,7 +1,7 @@
 import { euro } from "../../lib/format.js";
 import { werkstattText } from "./werkstattText.js";
 import { anfrageFrise, anfrageTitel, anfrageBetrag } from "../kraftstoff/tankHeld.js";
-import { anfrageZeitpunkt, belegFehlt, routenPunkte } from "../kraftstoff/logic.js";
+import { anfrageZeitpunkt, belegFehlt, routenPunkte, notizFuerMa } from "../kraftstoff/logic.js";
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « tkDet » (onglet tank), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
@@ -80,8 +80,8 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
             <b>
               {euro(betrag)}
             </b>
-            {a.bearbeitungNotiz && <span>
-              {a.bearbeitungNotiz}
+            {notizFuerMa(a.bearbeitungNotiz) && <span>
+              {notizFuerMa(a.bearbeitungNotiz)}
             </span>}
           </div>}
         </div>

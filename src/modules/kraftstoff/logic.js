@@ -2285,3 +2285,13 @@ export function anfrageFuerSchicht(anfragen, schichtId) {
       || (a.fahrten || []).some((f) => f && f.schichtId === schichtId))) || null;
 }
 
+
+// Audit métier 10.11.2026 (tank-fuhrpark m3) — la Notiz de Freigabe porte, pour le Verlauf, la trace du contrôle
+// interne (« [Unterkunft-Prüfung: …] » devant, « · Trotz Hinweis (…): … » derrière). Le MA ne lit que la Notiz.
+// On ne touche pas ce qui est stocké : seul l'affichage côté MA est filtré.
+export function notizFuerMa(text) {
+  let s = String(text == null ? "" : text);
+  s = s.replace(/^\s*\[Unterkunft-Prüfung:[^\]]*\]\s*/, "");
+  s = s.replace(/\s*·\s*Trotz Hinweis \([\s\S]*$/, "");
+  return s.trim();
+}
