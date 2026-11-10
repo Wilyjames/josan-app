@@ -422,3 +422,8 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 ## Veille 10.11 14:46Z (A)
 - Prod : TRAIN 24 @25c13267b7, index BKIFvpbZ (hotfix Quelle fehlt, audit LN/Tank/écrans 52 défauts, KOMM-12 saisie WhatsApp + photo de groupe). Worktrees qf et fix-ln supprimés.
 - En cours : fix-paie (a/audit-fix-paie-1011) → train 25 ; puis RESTE-APPJSX.md.
+
+## Veille 10.11 15:46Z (A)
+- Prod : TRAIN 25 @f4a939907b, index BP-4t8fd (audit paie/Urlaub : B1 Urlaub, B1 Lohn, écrans M1/M2, M+m). Les 2 BLOQUANTS de l'audit sont en prod.
+- En cours : lot a/audit-fix-reste-1011 (fenêtre paie, base 9e51b34016) : RESTE-APPJSX, Urlaub M1 démo, textes décideurs, Monatsende/dokumentation → train 26.
+- Dette : droit antraege.vorschuss_betrag_sehen (migration future) ; Lohn m3 démo seule.
