@@ -332,3 +332,96 @@ describe("MOD-TODO 9 · libellés", () => {
     expect(h).toMatch(/<button[^>]*aria-label="Aufgabe löschen"[^>]*data-anker="todo\.koordination\.todo-loeschen"/);
   });
 });
+
+// ============================================================
+//  10 — « ÜBERNEHMEN » RELIT AVANT D'ÉCRIRE
+// ============================================================
+describe("MOD-TODO 10 · deux collègues, une tâche d'Abteilung", async () => {
+  const { abteilungsUebernahme } = await import("../teamAufgabe.js");
+  const lesen = async () => (await koordinationRepository.uebersicht()).todos;
+  const speichern = (a) => koordinationRepository.todoSpeichern(a);
+  it("le second, sur sa liste périmée, est refusé — le premier reste porteur", async () => {
+    setVerlaufAkteur({ name: "A. Muster", rolle: "Disponent", drole: "lohn" });
+    const t = await koordinationRepository.todoSpeichern({ titel: "Tankkarten", besitzerRolle: "lohn", quelle: "zugewiesen", status: "offen" });
+    const erste = await abteilungsUebernahme({ id: t.id, ich: { kontoId: "k-erfunden-a", name: "A. Erfunden", drole: "lohn" }, lesen, speichern });
+    expect(erste).toMatchObject({ besitzerId: "k-erfunden-a", status: "in_arbeit" });
+    await expect(abteilungsUebernahme({ id: t.id, ich: { kontoId: "k-erfunden-b", name: "B. Erfunden", drole: "lohn" }, lesen, speichern }))
+      .rejects.toThrow("Schon übernommen");
+    expect(await holen(t.id)).toMatchObject({ besitzerId: "k-erfunden-a", besitzerName: "A. Erfunden" });
+  });
+  it("ce qui a changé entre-temps dans le magasin n'est pas écrasé par la copie de l'écran", async () => {
+    setVerlaufAkteur({ name: "A. Muster", rolle: "Disponent", drole: "lohn" });
+    const t = await koordinationRepository.todoSpeichern({ titel: "Tankkarten", besitzerRolle: "lohn", quelle: "zugewiesen", status: "offen" });
+    await koordinationRepository.todoSpeichern({ ...t, titel: "Tankkarten sperren", prioritaet: "kritisch" });
+    await abteilungsUebernahme({ id: t.id, ich: { kontoId: "k-erfunden-a", drole: "lohn" }, lesen, speichern });
+    expect(await holen(t.id)).toMatchObject({ titel: "Tankkarten sperren", prioritaet: "kritisch", besitzerId: "k-erfunden-a" });
+  });
+  it("une tâche disparue se dit, une autre Abteilung reste refusée", async () => {
+    await expect(abteilungsUebernahme({ id: "gibt-es-nicht", ich: { kontoId: "k", drole: "lohn" }, lesen, speichern }))
+      .rejects.toThrow("Aufgabe nicht gefunden");
+    const t = await koordinationRepository.todoSpeichern({ titel: "Zange", besitzerRolle: "material", quelle: "zugewiesen", status: "offen" });
+    await expect(abteilungsUebernahme({ id: t.id, ich: { kontoId: "k", drole: "lohn" }, lesen, speichern }))
+      .rejects.toThrow("Nur die Abteilung kann übernehmen");
+  });
+});
+
+// ============================================================
+//  11 / 12 — LES PROPOSITIONS QUI NE REVENAIENT PLUS
+// ============================================================
+describe("MOD-TODO 11 · une autre anomalie du même dossier est proposée", async () => {
+  const { neueVorschlaege } = await import("../logic.js");
+  it("« Anfrage unbearbeitet » reprise ne bloque pas « Tankbeleg fehlt » de la même demande", () => {
+    const [anfrage] = autoTodos({ anfrageOffen: [{ id: "K-1", mitarbeiter: "M. Erfunden", datum: "2026-11-02" }] });
+    const magasin = [{ id: "T-1", quelle: "auto_vorschlag", status: "geprueft", vorschlagKey: anfrage.vorschlagKey,
+      refTabelle: anfrage.refTabelle, refId: anfrage.refId }];
+    const drafts = autoTodos({ belegeFehlen: [{ id: "K-1", mitarbeiter: "M. Erfunden", datum: "2026-11-02" }] });
+    expect(neueVorschlaege(drafts, magasin).map((d) => d.vorschlagKey)).toEqual(["auto:beleg:K-1"]);
+  });
+  it("la même anomalie reprise reste écartée ; une tâche seedée SANS clef écarte toujours par sa référence", () => {
+    const drafts = autoTodos({ belegeFehlen: [{ id: "K-1" }] });
+    expect(neueVorschlaege(drafts, [{ id: "T", quelle: "auto_vorschlag", vorschlagKey: "auto:beleg:K-1", refTabelle: "kraftstoff_anfragen", refId: "K-1" }])).toEqual([]);
+    expect(neueVorschlaege(drafts, [{ id: "T", quelle: "auto_vorschlag", refTabelle: "kraftstoff_anfragen", refId: "K-1" }])).toEqual([]);
+  });
+});
+
+describe("MOD-TODO 12 · « Schichten nicht bestätigt » revient la semaine suivante", async () => {
+  const { neueVorschlaege } = await import("../logic.js");
+  const woche47 = [{ name: "x", datum: new Date(2026, 10, 18) }, { name: "y", datum: new Date(2026, 10, 20) }];
+  const woche48 = [{ name: "x", datum: new Date(2026, 10, 25) }];
+  it("la clef porte le lundi de la semaine, et ne bouge pas dans la semaine", () => {
+    expect(autoTodos({ schichtUnbestaetigt: woche47 })[0].vorschlagKey).toBe("auto:unbest:2026-11-16");
+    expect(autoTodos({ schichtUnbestaetigt: [woche47[1]] })[0].vorschlagKey).toBe("auto:unbest:2026-11-16");
+    expect(autoTodos({ schichtUnbestaetigt: [{ datum: "2026-11-22" }] })[0].vorschlagKey, "dimanche = même semaine").toBe("auto:unbest:2026-11-16");
+  });
+  it("reprise en semaine 47 (même close), elle est de nouveau proposée en semaine 48", () => {
+    const [d47] = autoTodos({ schichtUnbestaetigt: woche47 });
+    const magasin = [{ id: "T-47", quelle: "auto_vorschlag", status: "geprueft", vorschlagKey: d47.vorschlagKey }];
+    expect(neueVorschlaege(autoTodos({ schichtUnbestaetigt: woche47 }), magasin), "pas de doublon dans la semaine").toEqual([]);
+    expect(neueVorschlaege(autoTodos({ schichtUnbestaetigt: woche48 }), magasin).map((d) => d.vorschlagKey)).toEqual(["auto:unbest:2026-11-23"]);
+  });
+  it("par la vraie porte : deux semaines, deux tâches ; deux clics, une tâche", async () => {
+    const { todoRepository } = await import("../repository.js");
+    const [d47] = autoTodos({ schichtUnbestaetigt: woche47 });
+    const [d48] = autoTodos({ schichtUnbestaetigt: woche48 });
+    await todoRepository.vorschlagUebernehmen(d47);
+    await todoRepository.vorschlagUebernehmen(d47);
+    await todoRepository.vorschlagUebernehmen(d48);
+    const todos = (await koordinationRepository.uebersicht()).todos.filter((t) => String(t.vorschlagKey).startsWith("auto:unbest"));
+    expect(todos.map((t) => t.vorschlagKey)).toEqual(["auto:unbest:2026-11-16", "auto:unbest:2026-11-23"]);
+  });
+  it("la forme « nombre » (sans date) garde l'ancienne clef", () => {
+    expect(autoTodos({ schichtUnbestaetigt: 2 })[0].vorschlagKey).toBe("auto:unbest");
+  });
+});
+
+// ============================================================
+//  13 — LA VORSCHAU NE DIT PAS « WIRD GESENDET »
+// ============================================================
+describe("MOD-TODO 13 · pendant la Vorschau rien ne part, et l'écran le dit", () => {
+  it("phase « prueft » : « Wird geprüft … », jamais « Wird gesendet »", () => {
+    const h = renderToStaticMarkup(<ErinnerungenSenden drole="teamleiter" now={new Date("2026-11-06T10:00:00Z")} phase="prueft"
+      todos={[{ id: "a1", titel: "T", status: "offen", besitzerRolle: "lnb", deadline: "2026-11-05" }]} />);
+    expect(h).toContain("Wird geprüft …");
+    expect(h).not.toContain("Wird gesendet");
+  });
+});

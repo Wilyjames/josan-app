@@ -34,7 +34,7 @@ export default function ErinnerungenSenden({
   // Le clic compte ce qui partirait VRAIMENT (registre du jour déduit) ;
   // rien n'est lu ni écrit avant ce clic.
   const oeffnen = async () => {
-    setErgebnis(null); setPhase("laeuft");
+    setErgebnis(null); setPhase("prueft");   // MOD-TODO 13 : rien ne part pendant la Vorschau — l'écran ne dit plus « Wird gesendet »
     const v = await erinnerungenVorschau({ now });
     if (!v.ok) { setErgebnis(v); setPhase("fertig"); return; }
     setVorschau(v); setPhase("bestaetigen");
@@ -76,7 +76,7 @@ export default function ErinnerungenSenden({
               <button type="button" className="btn-ghost sm" data-anker="todo.erinnerungen-abbrechen"
                 onClick={() => setPhase("ruhe")}>{tt("Abbrechen")}</button>
             </>)}
-        {phase === "laeuft" && <div className="hint">{tt("Wird gesendet …")}</div>}
+        {phase === "laeuft" && <div className="hint" role="status">{tt("Wird gesendet …")}</div>}{phase === "prueft" && <div className="hint" role="status" data-anker="todo.erinnerungen-prueft">{tt("Wird geprüft …")}</div>}
         {phase === "fertig" && ergebnis && (ergebnis.ok
           ? <div className="hint" role="status" data-anker="todo.erinnerungen-ergebnis">
               {ergebnis.neu} {tt(ergebnis.neu === 1 ? "Erinnerung gesendet" : "Erinnerungen gesendet")}
