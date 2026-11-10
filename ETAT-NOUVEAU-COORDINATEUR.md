@@ -470,3 +470,13 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - Inventaire des rôles : POSTFACH_GELD_ZUSATZ et MIETE_GELD_ROLLEN inscrits (tor, visibilité seule). Dette : droit material.miete_geld à créer.
 - Lots en cours (train 29) : a/audit2-restes-1011 (saisie décimale du Lohn → ZahlFeld, Urlaub Übertrag au 01.04, Personalbuch, kartenlink aktiv, team_gruppe_anlegen idempotent), a/audit2-demarrage-1011 (démarrage plus léger ; seule fenêtre autorisée dans App.jsx).
 - Décisions en attente chez Wilfrid : ouvrir la vue Buchhaltung Mietmaterial à la Lohnbuchhaltung ; montants du Personalbuch (qui les lit) ; historique d'un groupe pour un membre ré-ajouté.
+
+## DEMANDE DE A AU COORDINATEUR session_01UVC4SsMGAjbDYWFiz6cwMd (10.11 ~21:55Z, ordre de Wilfrid : « bientôt tu vas reprendre la main »)
+A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un STATUT DE REPRISE :
+1. Prod : tête de coord/train-ecrans-5 et index servi (3 URL) ; ce qui est déployé depuis le 26c (b5ae5e4a89).
+2. Train en cours : branche, tête, ce qu'il contient, état (chaîne, portes, banc : codes nus), ce qui reste avant deploy.
+3. Migrations : posées en staging / en prod (numéros), celles qui attendent la phrase de Wilfrid ; edge functions à déployer.
+4. Lots ouverts (branches a/…-1111 et autres) : tête, but, état, qui y travaille, et lequel tient App.jsx.
+5. Numéros de migration réservés et prochain numéro libre.
+6. Décisions en attente chez Wilfrid ; dettes nouvelles.
+Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
