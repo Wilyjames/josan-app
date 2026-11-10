@@ -850,7 +850,7 @@ const _fahrgemeinschaften = {
       : null;
     const rejeuA = entscheidungsRejeu(schonAbgelehnt, schonAbgelehnt ? await _vorschlaege.liste() : [], daten, grund); if (rejeuA === "reste") await fgVorschlagRepository.entfernen(daten.id, akteur, "abgelehnt"); if (rejeuA !== "neu") return schonAbgelehnt;   // 11.11.2026 : fgTueren1111.js ④
     await monatSperrePruefen(daten && daten.datum, "Fahrgemeinschaft ablehnen");
-    const neu = { ...daten, id: rid(), status: "Abgelehnt", ablehnGrund: clean(grund),
+    const neu = { ...ohnePrivatadressen(daten), id: rid(), status: "Abgelehnt", ablehnGrund: clean(grund),   // 11.11.2026 : §12, fgTueren1111.js ②
       quelleVorschlagId: daten.id || null, abgelehntVon: akteur || null, ts: new Date().toISOString() };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: [...alt, neu] });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "abgelehnt", akteur,
@@ -967,7 +967,7 @@ const _fahrgemeinschaften = {
     if (fg.status !== "Abgelehnt")
       throw new Error(`Diese Fahrgemeinschaft ist nicht abgelehnt (Status: ${fg.status}).`);
     await monatSperrePruefen(fg.datum, "Ablehnung aufheben");
-    const kandidat = { ...fg, status: "Bestätigt" };
+    simulationPruefen(fg); const kandidat = { ...ohnePrivatadressen(fg), status: "Bestätigt" };   // 11.11.2026 : §4 et §12, fgTueren1111.js ②③
     pruefeKollision(alt, kandidat, id);
     const neu = { ...kandidat, ablehnGrund: null, abgelehntVon: null,
       ablehnungAufgehobenVon: akteur || null, ablehnungAufgehobenGrund: clean(grund),
