@@ -20,7 +20,7 @@ export const SENDE_FEHLER_OHNE_GRUND = "Nicht gesendet — bitte erneut versuche
 
 /** L'erreur d'un envoi → la phrase à montrer (jamais vide, jamais un objet). */
 export function sendeFehlerText(e) {
-  let grund = "";
+  let grund;
   try { grund = String(fehlerKlartext(e) || "").trim(); } catch { grund = ""; }
   if (!grund || grund === "[object Object]" || grund.length > 300) return SENDE_FEHLER_OHNE_GRUND;
   return `${SENDE_FEHLER_KOPF} — ${grund}`;
