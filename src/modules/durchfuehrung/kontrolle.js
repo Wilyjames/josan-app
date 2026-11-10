@@ -190,7 +190,7 @@ const _roh = {
     if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
     const S = await sGet(KONTROLLE_KEY, {});
     const k = kontrollKey(tag, bi, d);
-    const alt = (S || {})[k] || null;
+    const alt = (S || {})[k] || null; if (status === "offen" && !alt) return null;   // MOD-DF-1111 ⑦ : rouvrir ce qui n'est pas décidé n'est pas un acte (second tap sur « ↩ wieder öffnen ») — ni écriture, ni ligne « offen → offen » au Verlauf (Q20)
     const neu = { ...(S || {}) };
     const ts = new Date().toISOString();
     const werName = autorAnzeige(clean(wer), rolle) || null;   // AUD-D07-G2-008 (04.11.2026) : le nom ou le profil, jamais l'adresse de connexion
