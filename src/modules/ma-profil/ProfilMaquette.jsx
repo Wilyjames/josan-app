@@ -173,12 +173,12 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       if (r.ok) toast(r.wartet ? tt(WARTET_TEXT) : tt(ok)); else toast(tt(NICHT_GESPEICHERT), "warn");   // REV 1111 D1 : refusé → la saisie RESTE dans le champ, le refus se dit
     }).catch((e) => toast(tt((e && e.message) || NICHT_GESPEICHERT), "err"));
   };
-  // REV 1111 D1 : plus de remise du champ à la valeur stockée après un refus (la frappe était perdue) — voir speichern.
+  const telOk = (roh, id) => { if (!String(roh || "").trim()) return ""; const t = normTel(roh); if (t.length >= 6 && t.length <= 15) return t; markBad(id); toast(tt("Keine gültige Telefonnummer (6 bis 15 Ziffern) — nichts gespeichert."), "warn"); return null; };   // REV 1111 P010-3 · D1 : plus de remise du champ après un refus — voir speichern
   const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓"); };
-  const saveTel = () => { const v = normTel(refT.current ? refT.current.value : ""); if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓"); };
+  const saveTel = () => { const v = telOk(refT.current ? refT.current.value : "", "pdT"); if (v !== null && v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓"); };
   const saveGeb = () => { const v = gebV == null ? (me.geburtstag || "") : gebV; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!"); };
   const saveNotfall = () => {
-    const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(refNfT.current ? refNfT.current.value : "");
+    const n = clean(refNfN.current ? refNfN.current.value : ""), t = telOk(refNfT.current ? refNfT.current.value : "", "nfT"); if (t === null) return;
     if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert");
   };
   // ---------- Verfügbarkeit (AV-01) ----------
@@ -418,7 +418,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         <div className="mx-prof-fr">
           <label className="mx-fld">
             {tt("Telefon")}
-            <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
+            <input id="pdT" ref={refT} defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} inputMode="tel" aria-invalid={bad.pdT ? "true" : undefined} onInput={() => klar("pdT")} {...nurLesenFeld} />
           </label>
           {!nurLesen && <button className="mx-btn line sm2" onClick={saveTel}>{tt("Speichern")}</button>}
         </div>
@@ -538,7 +538,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
         </label>
         <label className="mx-fld">
           {tt("Notfallkontakt — Telefon")}
-          <input id="nfT" ref={refNfT} defaultValue={formatTel(me.notfallTel)} placeholder={tt("+49 …")} inputMode="tel" {...nurLesenFeld} />
+          <input id="nfT" ref={refNfT} defaultValue={formatTel(me.notfallTel)} placeholder={tt("+49 …")} inputMode="tel" aria-invalid={bad.nfT ? "true" : undefined} onInput={() => klar("nfT")} {...nurLesenFeld} />
         </label>
         {!nurLesen && <button className="mx-btn line full" onClick={saveNotfall}>{tt("Speichern")}</button>}
         <p className="mx-hint2">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</p>
