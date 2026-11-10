@@ -86,12 +86,17 @@ export function useQuellen({ arten, drole, michId, marke, data, msgs, antraege, 
 /** La file complète pour Team : { zeilen, arten, zahlen, auffrischen }. */
 /** Ce qui n'est PAS une Anfrage d'un Mitarbeiter dans Team : les Nachrichten (Postfach) et le besoin d'Unterkunft (le plan). */
 export const NICHT_IN_TEAM = new Set(["nachricht", "unterkunft"]);
+/** Leurs lectures : Team ne les montre pas — il ne les fait donc pas, et ne les attend pas (11.11, audit mod-mitteilungen). */
+const QUELLEN_NICHT_IN_TEAM = new Set(["posteingang", "mitteilungen", "unterkunft"]);
 export function useAnfragen({ data = null, drole = null, ansichten = [], schreibRechte = null, msgs, topics = null, antraege, lnState = null, michId = null }) {
   const [marke, setMarke] = useState(0);
   const mitarbeiter = (data && data.stammdaten && data.stammdaten.mitarbeiter) || LEER;
   const ansichtenKey = inhalt(ansichten), topicsKey = inhalt(topics);   // le CONTENU : `allow` (App.jsx) est une liste neuve à chaque rendu
   const artenVorab = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte }).arten, [drole, ansichtenKey, schreibRechte]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const quellen = useQuellen({ arten: artenVorab, drole, michId, marke, data, msgs, antraege, lnState });
+  // 11.11 : Team ne LIT que ce qu'il montre. Avant, il lisait aussi le Posteingang et l'Unterkunft (liste, règles, besoin sur
+  //  4 semaines de plan) pour jeter les lignes aussitôt — et leur état décidait de « Wird geladen … » (voir `laedt`).
+  const artenTeam = useMemo(() => artenVorab.filter((a) => !NICHT_IN_TEAM.has(a)), [artenVorab]);
+  const quellen = useQuellen({ arten: artenTeam, drole, michId, marke, data, msgs, antraege, lnState });
   // 11.11 : la file ne se refait que si une source, un droit ou la MINUTE change (`takt` : l'âge « seit 3 Std. » et les bandes
   //  Dringend / Diese Woche restent justes sur un écran ouvert toute la journée) — plus à chaque rendu.
   const takt = useSyncExternalStore(minutenTakt, minute, minute);
@@ -105,5 +110,11 @@ export function useAnfragen({ data = null, drole = null, ansichten = [], schreib
   const arten = useMemo(() => schlange.arten.filter((a) => !NICHT_IN_TEAM.has(a)), [schlange.arten]);
   const zahlen = useMemo(() => warteschlangeZahlen(zeilen), [zeilen]);
   const auffrischen = () => { setMarke((m) => m + 1); queryClient.invalidateQueries({ queryKey: ["chat-abt-buero"] }); };
-  return { zeilen, arten, zahlen, auffrischen, laedt: schlange.ungelesen.length > 0 && schlange.zeilen.length === 0 };
+  // 11.11 (n°450 : ne jamais dire « rien d'ouvert » sans avoir lu) : `laedt` se juge sur les sources ET les lignes de TEAM.
+  //  Avant, sur la file entière : une seule ligne d'Unterkunft ou de Posteingang (que Team ne montre pas) suffisait pour
+  //  afficher « Alles beantwortet — niemand wartet. » pendant que les Anträge n'étaient pas encore lus ; et une lecture
+  //  d'Unterkunft en panne laissait « Wird geladen … » pour toujours.
+  const ungelesen = useMemo(() => schlange.ungelesen.filter((q) => !QUELLEN_NICHT_IN_TEAM.has(q)), [schlange.ungelesen]);
+  const fehler = useMemo(() => quellen.fehler.filter((q) => ungelesen.includes(q)), [quellen.fehler, ungelesen]);
+  return { zeilen, arten, zahlen, auffrischen, laedt: ungelesen.length > 0 && zeilen.length === 0, ungelesen, fehler };
 }
