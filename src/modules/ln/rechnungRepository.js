@@ -164,6 +164,9 @@ function monateZwischen(von, bis) {
 
 function invalidate() {
   try { queryClient.invalidateQueries({ queryKey: RECHNUNG_QK }); } catch { /* hors React */ }
+  // Audit 10.11.2026 (baustelle-ln m2) : le LV d'un projet lit les validations du LN-Management (« Rechnung nicht
+  // bestätigt » → « abgezogen ») ; il attendait 30 s (staleTime). Ses deux lectures se relisent avec la Zuordnung.
+  try { queryClient.invalidateQueries({ queryKey: ["projekte", "lv-rechnungen"] }); queryClient.invalidateQueries({ queryKey: ["projekte", "lv-cockpit"] }); } catch { /* hors React */ }
 }
 
 const _rechnungRepositoryRoh = {
