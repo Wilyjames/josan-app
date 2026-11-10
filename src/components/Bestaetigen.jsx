@@ -32,7 +32,7 @@ export default function Bestaetigen({
   titel, text, details = null,
   okLabel = null, abbrechenLabel = null,
   gefahr = true, wort = null, eingabe = null, geheimnis = null,
-  onOk, onAbbrechen,
+  onOk, onAbbrechen, ic = null,   // P062-5 : l'icône peut être nommée par l'appelant ; sinon 🗑 pour une suppression seulement, ⚠ pour un autre acte grave
 }) {
   const okRef = useRef();
   const [wortEingabe, setWortEingabe] = useState("");
@@ -78,7 +78,7 @@ export default function Bestaetigen({
       <div className="modal frage-box">
         <div className="modal-h">
           <span className="antrag-ic" style={{ background: gefahr ? C.red : C.prim }}>
-            {gefahr ? "🗑" : "?"}</span>
+            {ic || (gefahr ? (!titel || /l(ö|oe|o)sch|entfern|papierkorb|verwerf|supprim|delete|remove|\bsil\b/i.test(`${titel} ${okLabel || ""}`) ? "🗑" : "⚠") : "?")}</span>
           <b>{titel || tt("Wirklich löschen?")}</b>
           {!geheimnis && <button className="m-x" onClick={onAbbrechen}>{tt("×")}</button>}
         </div>
