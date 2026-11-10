@@ -960,7 +960,7 @@ SUPABASE_SPEICHER.quittung = async function quittung(intent) {
 // EXT-32 (28.10.2026, audit P08) : les métadonnées des pièces file:% sans leurs octets (RPC app_state_datei_meta,
 // SECURITY INVOKER). Lève si la RPC manque (PGRST202) : sDateiMeta retombe alors sur la lecture groupée.
 SUPABASE_SPEICHER.dateiMeta = async function dateiMeta(keys) {
-  const { data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys });
+  let { data, error, status } = await supabase.rpc(SUPABASE_SPEICHER._dateiMetaAlt ? "app_state_datei_meta" : "app_state_datei_meta_kopf", { p_keys: keys }); if (error && !SUPABASE_SPEICHER._dateiMetaAlt && (error.code === "PGRST202" || error.code === "42883" || status === 404)) { SUPABASE_SPEICHER._dateiMetaAlt = true; ({ data, error, status } = await supabase.rpc("app_state_datei_meta", { p_keys: keys })); }   // LOT F (11.11.2026) : la porte neuve (20261111106100 : la tête sans les octets) ; serveur d'avant → l'ancienne, pour toujours
   if (error) throw mitStatus(error, status);
   return Array.isArray(data) ? data : [];
 };
