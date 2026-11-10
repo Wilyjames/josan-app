@@ -493,7 +493,7 @@ const kv = {
         an: "dispo:einsatzleiter", typ: "notenvorschlag_offen", prioritaet: "wichtig",
         id: "notenvorschlag:" + neu.id,
         titel: "Notenpunkt vorgeschlagen",
-        text: `${neu.notiz} — ${delta > 0 ? "+" : ""}${delta} · zu entscheiden.`,
+        text: `${neu.notiz} — ${String((verlaufAkteur() || {}).drole || "").trim() === "mitarbeiter" ? "" : (delta > 0 ? "+" : "") + delta + " · "}zu entscheiden.`,   // mod-notation 1111 ⑤ : le compte Mitarbeiter n'a pas le barème (projection) — le serveur pose le vrai delta, la cloche ne devine pas de chiffre
         ziel: { view: "notation" },
       });
     } catch (e) { console.warn("[notation] notification", e); }
@@ -553,7 +553,7 @@ const kv = {
         mitarbeiterId: v.mitarbeiterId, quelle: "puenktlichkeit", delta: v.delta,
         refTabelle: v.refTabelle || "checkins", refId: v.refId || null,
         notiz: `${v.notiz} — angenommen: ${clean(begruendung)}`,
-        erstelltVon: wer || null,
+        erstelltVon: wer || null, clientRequestId: "vorschlag:" + v.id,   // mod-notation 1111 ② : le geste rejoué (collision sur l'écriture du statut, plus bas) retrouve SON point au lieu d'en poser un second
       });
       ereignisId = (e && e.id) || null;
     }
@@ -884,7 +884,7 @@ const kv = {
     // motif manquant n'a de sens que sur une affaire et une personne réelles.
     const fehler = schuldEntscheidungFehler({ entscheidung, begruendung });
     if (fehler) throw new Error(fehler);
-
+    const war = (s.schuldfrage || {})[mitarbeiterId] || null; if (war && war.status === entscheidung && (war.begruendung || null) === (clean(begruendung) || null) && S.bewertungEreignisse.some((e) => e.quelle === "stellungnahme" && e.refId === id && e.mitarbeiterId === mitarbeiterId) === (entscheidung === "verschuldet")) return s;   // mod-notation 1111 ④ : le même verdict, même motif, malus en accord — le second tap n'est pas une décision (règle D1 du 17.10) ; un autre motif ou un malus disparu repassent
     const neu = { ...s, updatedAt: jetzt(), schuldfrage: { ...(s.schuldfrage || {}),
       [mitarbeiterId]: { status: entscheidung, begruendung: clean(begruendung) || null,
         entschiedenVon: entschiedenVon || null, entschiedenAm: jetzt() } } };
@@ -970,7 +970,7 @@ const kv = {
       // dos de quelqu'un sans plus jamais lui demander sa version.
       try { await notificationsRepository.zurueckziehen(MELDUNG_ISSUE(id, mitarbeiterId)); }
       catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
-      if (neu.status === "offen") await bitteUmStellungnahme(neu, mitarbeiterId);
+      if (neu.status === "offen" && unbeantwortetVon(neu).includes(mitarbeiterId)) await bitteUmStellungnahme(neu, mitarbeiterId);   // mod-notation 1111 ③ : sa version est déjà au dossier (S65) — on ne la lui réclame pas une seconde fois
     }
     return neu;
   },
