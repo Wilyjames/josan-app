@@ -1662,7 +1662,7 @@ export const fgProblemRepository =
   wache: torWache("fahrgemeinschaft"),
 });
 
-const norm2 = (s) => String(s || "").trim().toLowerCase(); async function rejeuErledigt(schon, daten, grund, akteur, wort) { const r = entscheidungsRejeu(schon, await _vorschlaege.liste(), daten, grund); if (r === "reste") await fgVorschlagRepository.entfernen(daten.id, akteur, wort); return r !== "neu"; }   // audit 11.11.2026 · fgTueren1111.js ④
+const norm2 = (s) => String(s || "").trim().toLowerCase(); async function rejeuErledigt(schon, daten, grund, akteur, wort) { const r = entscheidungsRejeu(schon, await _vorschlaege.liste(), daten, grund); if (r === "reste") { await fgVorschlagRepository.entfernen(daten.id, akteur, wort); if (grund != null && clean(grund) !== clean(schon.ablehnGrund)) await logEreignis({ domaene: "fahrgemeinschaft", aktion: "erneut_abgelehnt", akteur, grund: clean(grund), ref: schon.id, details: { datum: schon.datum, baustelle: schon.baustelle } }); } return r !== "neu"; }   // audit 11.11.2026 · fgTueren1111.js ④ ; rev F2 : un second motif va au Verlauf, pas dans une seconde pièce
 
 /** Règles 9/10 — personne dans deux Fahrgemeinschaften CONFIRMÉES le même
  *  jour. `ausserId` : la FG en cours de modification ne se heurte pas à

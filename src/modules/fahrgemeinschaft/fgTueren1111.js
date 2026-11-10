@@ -69,9 +69,11 @@ export function entscheidungsRejeu(schon, offen, daten, grund = null) {
   if (!schon) return "neu";
   const inFile = (offen || []).some((v) => v && daten && v.id === daten.id);
   if (!inFile) return "rejeu";
-  const gleich = gleicheBesatzung(schon, daten)
-    && (grund == null || clean(schon.ablehnGrund) === clean(grund));
-  return gleich ? "reste" : "neu";
+  // rev 11.11.2026 · F2 TRANCHÉ : le même équipage refusé une seconde fois, même
+  // sous un AUTRE motif, reste UNE pièce « Abgelehnt » ; le motif neuf va au
+  // Verlauf (`rejeuErledigt`). `grund` reste dans la signature (appelants).
+  void grund;
+  return gleicheBesatzung(schon, daten) ? "reste" : "neu";
 }
 
 /** ⑤ « ICH KOMME » NE SE DIT QUE POUR SOI, DANS SA VOITURE (jumelle de
