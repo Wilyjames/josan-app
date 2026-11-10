@@ -71,6 +71,12 @@
       "koerper:ma_gesperrte_funktionen(p_ma uuid)",
       "koerper:ma_voraussetzung_offen(p_ma uuid)",
       "koerper:planbar_medizinisch(p_fragen jsonb)"
+    ],
+    "20261110120000": [
+      "funktion:app_state_eigen_schreiben_zeile(p_key text, p_wert text, p_version bigint, p_basis text)",
+      "funktion:app_state_eigen_zeile_an(p_key text)",
+      "koerper:app_state_eigen_schreiben_zeile(p_key text, p_wert text, p_version bigint, p_basis text)",
+      "koerper:app_state_eigen_zeile_an(p_key text)"
     ]
   }
 }
