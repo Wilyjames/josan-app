@@ -54,7 +54,7 @@ import { ablehnungGrundFehler, rueckwirkendFehler } from "./versionierung.js";
 //  Rückmeldung fehlt ») : `tt()` les rend alors telles quelles — le câble est
 //  posé, le dictionnaire suivra (rendu i18n_manquant, S99).
 // ============================================================
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { dayDate, monthKey } from "../../lib/dates.js";
 
 const STATI = ["bestaetigt", "abgelehnt", "pendeln"];
 
@@ -358,3 +358,84 @@ export const projektionAus = (auswirkungen = []) => {
   return w ? !!w.alleGruen : null;
 };
 export { wKey };
+
+// ------------------------------------------------------------
+//  HOTFIX 10.11.2026 — ablehnungKorrigieren : UNE ABLEHNUNG SE CORRIGE.
+//
+//  Wilfrid, mot pour mot : « lorsque quelqu'un a abgelehnt une Schicht dans
+//  son app et après est quand même allé travailler, ce n'est plus possible par
+//  l'Einsatzleiter de corriger son Ablehnung, et quand on clique qu'il a
+//  durchgeführt la Schicht ses heures ne sont pas comptées ».
+//
+//  LA CAUSE DES HEURES. La porte de la paie (`torBestaetigt`, lib/woche.js)
+//  ne laisse compter qu'une Schicht « bestätigt » ; le constat
+//  « durchgeführt » ne la remplace pas (décision W3 du 27.10 : le Konstat
+//  reste permis, la paie suit la confirmation). Un refus restait donc un
+//  refus, quel que soit le constat.
+//
+//  LA CAUSE DU GESTE MANQUANT. Le seul chemin vers « bestätigt » pour une
+//  Schicht refusée passait par « Rückmeldung erfassen » (la transcription
+//  d'une réponse WhatsApp), et seulement tant que le refus figurait dans
+//  « Wer hat nicht bestätigt » : un refus déjà tenu « entschieden » (inscrit
+//  en Vertretung, rueck.js `abgelehntEntschieden`) en sortait, et la seule
+//  action de la liste « Entschieden » est « Rückgängig » — qui REMET l'état
+//  d'avant, jamais « bestätigt ». L'écran de la Durchführung, où l'on clique
+//  « Durchgeführt », disait « nicht bestätigt » sans offrir de geste.
+//
+//  LA CORRECTION : le chemin « stellvertretend » de la porte unitaire (motif,
+//  source et nom de qui écrit, déjà exigés), réservé à une Schicht DONT LE
+//  STATUT COURANT EST « abgelehnt ». Même domaine que les autres procurations
+//  (« Bestätigungen (stellvertretend) ») — aucun droit ajouté. Le refus et son
+//  motif restent : dans l'entrée (`ablehnung_korrigiert`, repository.js) et
+//  au Verlauf (la ligne du refus d'origine + celle de la correction, qui et
+//  quand). Le Mitarbeiter, lui, garde sa règle : après la Schicht, il ne
+//  répond plus lui-même (`schichtBestaetigen.pruefen`).
+// ------------------------------------------------------------
+export const ablehnungKorrigieren = befehlDefinieren("ablehnungKorrigieren", {
+  bereich: "bestaetigung",
+  titel: "Ablehnung korrigieren — Schicht nachträglich bestätigen",
+
+  rechte: ({ drole, schreibRechte = null }, rechte) => rechte.fehler("bestaetigung", drole, schreibRechte),
+
+  pruefen: async ({ week, einsatz, grund, quelle, erfasstVon }) => {
+    if (!week || !einsatz) return tt("Schicht oder Woche fehlt");
+    if (!clean(grund))
+      return tt("Grund ist Pflicht — eine nachträgliche Bestätigung ohne Grund ist nicht nachvollziehbar");
+    const rFehler = rueckwirkendFehler({ istEinsatzleiter: true, grund, quelle });
+    if (rFehler) return tt(rFehler);
+    if (!clean(erfasstVon))
+      return tt("Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung");
+    // Le statut se relit AU MAGASIN, pas à l'écran : une correction ne vise
+    // qu'un refus qui est encore un refus.
+    const d = await bestaetigungRepository.list(week.tag);
+    const jetzt = wochenStatus(week, d.conf, d.conf2).get(einsatz.id);
+    if (!jetzt || jetzt.st !== "abgelehnt")
+      return tt("Diese Schicht ist nicht abgelehnt — es gibt nichts zu korrigieren");
+    // Un mois clos ne bouge plus (même garde que le retrait d'un jour,
+    // App.jsx `tagRuecknahme`) : la paie de ce mois est déjà partie.
+    const { abschlussRepository } = await import("../abschluss/repository.js");
+    const mon = monthKey(dayDate(week.monday, einsatz.tag));
+    if (mon && await abschlussRepository.istGeschlossen(mon))
+      return tt("Monat abgeschlossen: keine Änderung mehr möglich.");
+    return null;
+  },
+
+  schreiben: ({ week, einsatz, grund, quelle, erfasstVon }) =>
+    bestaetigungRepository.antwort({
+      tag: week.tag, name: einsatz.name, monday: week.monday,
+      schichtKey: sKey(einsatz), status: "bestaetigt", grund: clean(grund),
+      quelle, stellvertretend: true, erfasstVon: clean(erfasstVon),
+      snap: schnappschuss(einsatz, week.monday),
+      alleSchichten: alleSchichtenVon(week, einsatz.name),
+      zuweisungId: einsatz.zuweisungId || null,
+      maId: einsatz.maId || null,
+      baustelle: einsatz.baustelle,
+      ziel: { weekTag: week.tag, bi: einsatz.block, tag: einsatz.tag },
+    }),
+
+  auswirkungen: ({ week, einsatz }) => wochenWirkung(week, einsatz && einsatz.name),
+
+  verlauf: OHNE("écrit par le repository (schicht_bestaetigt, vorher abgelehnt, avec le motif du refus corrigé)"),
+  meldungen: OHNE("émise par le repository, avec le ziel qui ouvre le Kasten concerné"),
+  invalidieren: ({ week }) => [...clefs(week && week.tag), ["durchfuehrung"]],
+});

@@ -44,7 +44,7 @@ import { rueckRepository, CONF_KEY } from "../repository.js";
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
 import { useUnbestaetigt } from "../hooks.js"; import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js";
-import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js";
+import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Wilfrid) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}`;
@@ -567,7 +567,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     bestaetigt: personen.filter((p) => p.n === p.m).map((p) => p.name),
     abgelehnt: personen.filter((p) => p.stati.includes("abgelehnt")).map((p) => p.name),
   };
-  const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),
+  const abgelehnteSchichten = planEins.map((e) => ({ e, st: ub.statusMap && ub.statusMap.get(e.id) })).filter((x) => x.st && x.st.st === "abgelehnt"); const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),   // HOTFIX 10.11.2026 — CHAQUE REFUS DE LA SEMAINE, ET SON GESTE DE CORRECTION : un refus déjà « entschieden » (inscrit en Vertretung) quitte « Wer hat nicht bestätigt » (rueck.js, `abgelehntEntschieden`) et « Rückgängig » ne remet que la situation antérieure — sans cette liste, un homme qui a refusé puis travaillé ne pouvait plus être confirmé
     { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 
   return (<div className="ub rf-komm rf-komm-best"><SucheKopf modulId="bestaetigungen" quellen={bestaetigungSuchQuellen({ zeilen: ub.zeilen, label: { wort: tt }, oeffnen: (k) => zuSchirm("unbest", k, { aktuelleView: "unbest" }) })} views={["unbest"]} view="unbest" label={tt("Bestätigungen durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle oder Stand suchen")} kurz={tt("Bestätigungen durchsuchen")} />
@@ -786,7 +786,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         <div className="ub-meta"><span className="bst-pill gruen">✓ {tt("Bestätigt")}: {stand.bestaetigt.length}</span>
           {stand.bestaetigt.length > 0 && ` ${stand.bestaetigt.join(", ")}`}</div>
         <div className="ub-meta"><span className="bst-pill rot">✕ {tt("Abgelehnt")}: {stand.abgelehnt.length}</span>
-          {stand.abgelehnt.length > 0 && ` ${stand.abgelehnt.join(", ")}`}</div>
+          {stand.abgelehnt.length > 0 && ` ${stand.abgelehnt.join(", ")}`}</div>{abgelehnteSchichten.length > 0 && <div className="ub-hist" data-anker="bestaetigung.abgelehnte">{abgelehnteSchichten.map(({ e, st }) => (<div key={e.id} className="ub-hist-i abgelehnt"><b>{e.name}</b> · {schichtLabel(e)}{vergangen(e) ? ` · ${tt("vorbei")}` : ""}<AblehnungKorrigieren week={week} einsatz={e} status={st} drole={drole} schreibRechte={schreibRechte} toast={toast} onKorrigiert={(name, auswirkungen) => projiziere(name, auswirkungen).then(() => ub.refresh())} /></div>))}</div>}
         {/* A16 — LE COMPTE DE CHACUN, ET LE FILTRE QUI POINTE CE QUI TRAINE.
             Un homme qui a REFUSE toutes ses Schichten ne figure pas dans la
             liste du haut (`ub.zeilen` ne tient que offen/pendeln/geaendert) :
