@@ -55,7 +55,8 @@ describe("KOMM-12 ⑥ · dimensions d'une messagerie", () => {
   it("⑤ le menu du haut : chaque rubrique dit son nom, toutes de la MÊME largeur (icônes à pas régulier) ; les rubriques en lignes plates", () => {
     const R = D.slice(D.indexOf("/* §39 · KOMM-12 ⑦"));
     expect(R).toContain(P + " #rail{height:76px;gap:0;padding:0 12px;align-items:center}");
-    expect(R).toContain(P + " #rail .rb:not(.sm){position:relative;flex:0 1 124px;width:124px;min-width:0;");
+    expect(R).toContain(P + " #rail .rb:not(.sm){position:relative;flex:0 1 88px;width:88px;min-width:0;");   // « trop espacé » : 88 px
+    expect(K).toContain('{rb("bell", "Benachrichtigungen", null, "Meldungen")}');
     expect(R).toContain(P + " #rail .rb:not(.sm) .rpill{display:grid;place-items:center;width:64px;height:32px;border-radius:16px;background:none;box-shadow:none;color:var(--wa-tx);");   // icônes et noms en texte plein, plus de gris
     expect(R).toContain("font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;color:var(--wa-tx)}");
     expect(R).toContain(P + " #rail .rb:not(.sm) .lb{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;");
