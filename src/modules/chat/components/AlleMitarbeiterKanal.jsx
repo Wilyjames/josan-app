@@ -57,18 +57,18 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   // autre ne marque rien en son nom). L'état se pose dans le rappel du
   // serveur, jamais dans le corps de l'effet.
   const uebernehmen = useCallback((r) => {
-    setAntwort((alt) => (r == null && alleKanalZustand(alt).mitglied ? alt : r)); // 11.11 : une relecture ratée (null) ne vide pas le fil déjà lu
+    setAntwort(r);   // rev-chat F20-H1 : null = le serveur dit « pas (plus) membre » ; une PANNE rejette (teamServer.alleLesen) et garde le fil (stehen, plus bas)
     const ungelesen = alleKanalZustand(r).nachrichten.filter((n) => !n.gelesen).map((n) => n.id);
     if (ungelesen.length && !nurLesen) server.alleGelesen(ungelesen);
   }, [server, nurLesen]);
   const zitateLaden = useCallback(() => (palette && !nurLesen && typeof server.alleZitate === "function" ? server.alleZitate().then((k) => setKarte(k || null), () => setKarte(null)) : Promise.resolve()), [server, palette, nurLesen]);
-  const laden = useCallback(() => { zitateLaden(); return server.alleLesen(null).then(uebernehmen); }, [server, uebernehmen, zitateLaden]);
+  const stehen = useCallback((e) => console.warn("[team] alleLesen", e), []); const laden = useCallback(() => { zitateLaden(); return server.alleLesen(null).then(uebernehmen, stehen); }, [server, uebernehmen, zitateLaden, stehen]);
   useEffect(() => {
     let aus = false;
     zitateLaden();
-    server.alleLesen(null).then((r) => { if (!aus) uebernehmen(r); });
+    server.alleLesen(null).then((r) => { if (!aus) uebernehmen(r); }, stehen);
     return () => { aus = true; };
-  }, [server, uebernehmen, zitateLaden]);
+  }, [server, uebernehmen, zitateLaden, stehen]);
 
   const senden = async () => {
     if (!z.darfSchreiben) { if (nurLesen && toast) toast(tt(MA_ANSICHT_SPERRWORT), "warn"); return; }

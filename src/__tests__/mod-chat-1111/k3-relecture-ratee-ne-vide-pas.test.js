@@ -31,8 +31,9 @@ async function alleKanal(server, anfang) {
 }
 
 describe("K3 · Alle Mitarbeiter", () => {
+  // rev-chat F20-H1 : la panne REJETTE (teamServer.alleLesen lève) ; null reste la réponse « pas (plus) membre ».
   it("gesendet, dann fällt das Neuladen aus → der Faden bleibt stehen", async () => {
-    const server = { alleLesen: vi.fn(async () => null), alleSenden: vi.fn(async (id) => ({ id })), alleGelesen: vi.fn(async () => null) };
+    const server = { alleLesen: vi.fn(async () => { throw new Error("Failed to fetch"); }), alleSenden: vi.fn(async (id) => ({ id })), alleGelesen: vi.fn(async () => null) };
     const { rendern, toast } = await alleKanal(server, ANTWORT);
     let baum = rendern();
     mitAnker(baum, "alle-text").props.onChange({ target: { value: "Bin unterwegs" } });
@@ -54,6 +55,14 @@ describe("K3 · Alle Mitarbeiter", () => {
     mitAnker(rendern(), "alle-text").props.onChange({ target: { value: "Bin unterwegs" } });
     await mitAnker(rendern(), "alle-senden").props.onClick();
     expect(textVon(rendern())).toContain("2 Dispo · 6 Baustelle");
+  });
+
+  it("rev-chat F20-H1 : der Server sagt nach dem Senden « nicht mehr Mitglied » (null) → der Kanal verschwindet", async () => {
+    const server = { alleLesen: vi.fn(async () => null), alleSenden: vi.fn(async (id) => ({ id })), alleGelesen: vi.fn(async () => null) };
+    const { rendern } = await alleKanal(server, ANTWORT);
+    mitAnker(rendern(), "alle-text").props.onChange({ target: { value: "Bin unterwegs" } });
+    await mitAnker(rendern(), "alle-senden").props.onClick();
+    expect(rendern()).toBe(null);
   });
 
   it("wer nie Mitglied war (null von Anfang an), sieht weiter nichts", async () => {

@@ -56,7 +56,7 @@ export const teamServer = {
   /** T2-f : Dispo = tous les Eingänge ; MA = les siens (« Gesendet ») ; sinon null. */
   eingaengeLesen: (seit = null) => { const kw = kommWelt(); return kw ? Promise.resolve(kw.eingaenge) : still("team_eingaenge_lesen", { p_seit: seit }); },   // 08.11 KOMM-DESIGN-3 (DEV)
   /** T2-i : { nachrichten, zaehler: { dispo, baustelle } }, ou null (pas membre). */
-  alleLesen: (seit = null) => { const kw = kommWelt(); return kw ? Promise.resolve({ ...kw.alle, nachrichten: (kw.alle.nachrichten || []).map((n) => ({ ...n })) }) : still("team_alle_lesen", { p_seit: seit }); },   // KOMM-DESIGN-10 : une copie (une lecture marquée se voit)   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
+  alleLesen: (seit = null) => { const kw = kommWelt(); return kw ? Promise.resolve({ ...kw.alle, nachrichten: (kw.alle.nachrichten || []).map((n) => ({ ...n })) }) : rpc("team_alle_lesen", { p_seit: seit }); },   // rev-chat F20-H1 (11.11) : LÈVE sur panne (null reste « pas membre ») — tous les appelants ont leur rejet · KOMM-DESIGN-10 : une copie (une lecture marquée se voit)   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
   /** T2-i : { id, neu }. Lève sur refus. */
   alleSenden: (id, text) => rpc("team_alle_senden", { p_id: id, p_text: text }),
   /** 09.11 KOMM-12 · lot ② (20261109111000) : répondre à un message précis — seul l'id du cité part, le serveur bâtit la citation. Lève sur refus. */
