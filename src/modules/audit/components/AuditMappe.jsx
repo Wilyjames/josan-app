@@ -221,7 +221,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
           </button>
           <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.gleis.speichern"
             disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined}
-            onClick={() => { setBeruehrt(false); onSpeichern({ sicherungsplan: sp, posten }); }}>
+            onClick={async () => { const r = await onSpeichern({ sicherungsplan: sp, posten }); if (r && !r.refus) { setBeruehrt(false); setGesehen(""); } }}>   {/* 11.11.2026 · MOD-AUDIT 6 : « touché » ne tombe qu'APRÈS un enregistrement réussi (un refus ne jette plus la saisie) ; puis le formulaire reprend le magasin */}
             {tt("Speichern")}
           </button>
         </div>
