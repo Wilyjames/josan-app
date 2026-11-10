@@ -25,7 +25,7 @@ import { leerlaufNach } from "./leerlauf.js";
 
 export const VERZOEGERUNG_MS = 8000;
 
-/** Les 14 modules (chemins sous src/) — lus par le plugin de build. */
+/** Les 14 modules de LENTEUR 06.11, puis ceux d'audit2 démarrage (chemins sous src/) — lus par le plugin de build. */
 export const FAUL_ZIELE = Object.freeze([
   "modules/einsatzsteuerung/components/AssistentPanel.jsx",
   "modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
@@ -41,6 +41,8 @@ export const FAUL_ZIELE = Object.freeze([
   "modules/einsatzsteuerung/components/AdressenErfassen.jsx",
   "modules/lohn/components/VertragsWochenstunden.jsx",
   "modules/material/components/LagerAbgleich.jsx",
+  // audit2 démarrage 1 (10.11.2026) : l'écran Team de la Disposition (KommTeam, ≈ 370 kB de code), sorti du démarrage.
+  "modules/dispoteam/components/TeamChat.jsx",
 ]);
 
 /** Remplacé au build par un JSON (liste d'URL) ; tel quel, ce n'est pas du JSON → aucune URL. */

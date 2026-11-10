@@ -24,14 +24,24 @@ const VITE = lies("vite.config.js");
 // les 14 du point 1 (les 58 autres faul d'App sont antérieurs au lot)
 const L1 = ["AssistentPanel", "DurchfuehrungBoard", "Zeiterfassung", "LageMitarbeiter", "KatalogSchirm", "DossierSchirm", "BueroPersonal",
   "ImportVorschau", "FahrzeugProtokollSheet", "SaatPanel", "GeoLauf", "AdressenErfassen", "VertragsWochenstunden", "LagerAbgleich"];
-const appZiele = [...APP.matchAll(/const (\w+)=faul\(\(\)=>import\("\.\.\/(modules\/[^"]+)"\)\);/g)].filter((m) => L1.includes(m[1])).map((m) => m[2]).sort();
+// audit2 démarrage 1 (10.11.2026) : l'écran Team de la Disposition quitte le démarrage ; il entre dans la MÊME liste (préchargé au repos, donc ouvert hors ligne)
+const A2 = ["TeamChat"];
+const appZiele = [...APP.matchAll(/const (\w+)=faul\(\(\)=>import\("\.\.\/(modules\/[^"]+)"\)\);/g)].filter((m) => L1.includes(m[1]) || A2.includes(m[1])).map((m) => m[2]).sort();
+const appZieleL1 = [...APP.matchAll(/const (\w+)=faul\(\(\)=>import\("\.\.\/(modules\/[^"]+)"\)\);/g)].filter((m) => L1.includes(m[1])).map((m) => m[2]);
 
 beforeEach(() => _faulVorladenVergessen());
 const sofort = () => { const box = {}; box.nach = (f, o) => { box.fn = f; box.opt = o; return () => { box.abgesagt = true; }; }; return box; };
 
 describe("lenteur B-1 / B-1bis · préchargement des écrans faul", () => {
-  it("la liste = exactement les 14 écrans faul du point 1, chemins d'App.jsx ; le plugin lit la même", () => {
-    expect(appZiele.length).toBe(14);
+  it("la liste = exactement les 14 écrans faul du point 1 + l'écran Team d'audit2 démarrage, chemins d'App.jsx ; le plugin lit la même", () => {
+    expect(appZieleL1.length).toBe(14);
+    expect(appZiele.length).toBe(15);
+    expect(FAUL_ZIELE.slice(0, 14).slice().sort()).toEqual(appZieleL1.slice().sort());            // les 14 du point 1 restent, en tête
+    expect(FAUL_ZIELE.slice(14)).toEqual(["modules/dispoteam/components/TeamChat.jsx"]);
+    expect(APP).not.toMatch(/import TeamChat from /);                                              // plus d'import statique : sinon l'écran reviendrait au démarrage
+    expect(APP.split("\n")[387]).toContain('const TeamChat=faul(()=>import("../modules/dispoteam/components/TeamChat.jsx"));');
+    // ses feuilles restent dans la feuille du démarrage, dans l'ordre d'avant : chargées avec l'écran, elles passeraient APRÈS <style id="josan-app-stil"> et la cascade de Team changerait
+    expect(APP.split("\n")[387]).toContain(["dispoteam/komm/kommRahmen.css", "dispoteam/komm/kommAudio.css", "dispoteam/komm/kommAnhang.css", "chat/components/geburtstagKarte.css", "dispoteam/komm/kommRubriken.css", "dispoteam/komm/kommZiele.css", "dispoteam/komm/blasenMenue.css"].map((c) => ` import "../modules/${c}";`).join(""));
     expect([...FAUL_ZIELE].sort()).toEqual(appZiele);
     expect(zieleAus(VOR).sort()).toEqual(appZiele);
   });
@@ -117,7 +127,7 @@ describe("lenteur B-1bis · plugin faul-karte", () => {
     const fehler = []; p.generateBundle.call({ error: (m) => { fehler.push(m); throw new Error(m); } }, {}, bundle);
     expect(fehler).toEqual([]);
     const liste = JSON.parse(JSON.parse(porteur.code.slice("const r=".length, -1)));
-    expect(liste.length).toBe(14);
+    expect(liste.length).toBe(15);
     porteur.code = "const r=1;";                           // marqueur absent : erreur, jamais une liste perdue en silence
     expect(() => p.generateBundle.call({ error: (m) => { throw new Error(m); } }, {}, bundle)).toThrow(/marqueur/);
     delete bundle[FAUL_ZIELE[0]];
