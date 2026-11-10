@@ -71,6 +71,18 @@
       "koerper:ma_gesperrte_funktionen(p_ma uuid)",
       "koerper:ma_voraussetzung_offen(p_ma uuid)",
       "koerper:planbar_medizinisch(p_fragen jsonb)"
+    ],
+    "20261111109000": [],
+    "20261111109100": [
+      "funktion:geld_sicht_abgleich_trg()",
+      "funktion:geld_sicht_abgleichen()",
+      "funktion:geld_sicht_an(p_teil text)",
+      "funktion:geld_sicht_vorschuss_spec(p_spec jsonb, p_recht text)",
+      "koerper:geld_sicht_abgleich_trg()",
+      "koerper:geld_sicht_abgleichen()",
+      "koerper:geld_sicht_an(p_teil text)",
+      "koerper:geld_sicht_vorschuss_spec(p_spec jsonb, p_recht text)",
+      "trigger:app_config.trg_95_geld_sicht_abgleich"
     ]
   }
 }
