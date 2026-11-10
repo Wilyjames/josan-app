@@ -464,7 +464,7 @@ const kv = {
     const minuten = +minutenVerspaetung || 0;
     const delta = puenktlichkeitDelta(minutenVerspaetung, S.regeln);
     const alt = refId ? liste.find((v) => v && v.quelle === "puenktlichkeit" && v.refId === refId) : null;
-    if (alt && alt.status !== "vorgeschlagen") return alt; if (!delta && !alt) return null;   // REV33 : 0 point (tolérance, source désactivée) = rien à trancher — ni proposition, ni cloche
+    if (alt && alt.status !== "vorgeschlagen") return alt; if (!delta && !alt && String((verlaufAkteur() || {}).drole || "").trim() !== "mitarbeiter") return null;   // REV33 : 0 point (tolérance, source désactivée) = rien à trancher. PAS sur le compte Mitarbeiter : sa projection n'a pas le barème (20261107132500), son 0 est celui du standard et le serveur recalcule
     const neu = {
       id: (alt && alt.id) || uid(), mitarbeiterId, quelle: "puenktlichkeit",
       delta, minutenVerspaetung: minuten,

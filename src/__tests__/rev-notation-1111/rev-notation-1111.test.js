@@ -110,6 +110,13 @@ describe("R3 · un check-in à zéro point ne demande aucune décision", () => {
     expect(v).toBe(null);
     expect((await notationRepository.uebersicht()).notenVorschlaege).toHaveLength(0);
   });
+  it("compte Mitarbeiter (projection SANS barème) : son 0 au standard part quand même — le serveur recalcule au barème maison", async () => {
+    setVerlaufAkteur({ name: "MA Eins", rolle: "mitarbeiter", drole: "mitarbeiter" });
+    const v = await notationRepository.puenktlichkeitBuchen({ mitarbeiterId: "m01",
+      minutenVerspaetung: 4, refId: "c5" });
+    expect(v && v.status).toBe("vorgeschlagen");
+    expect((await sGet(NOTATION_KEY, null)).notenVorschlaege).toHaveLength(1);
+  });
   it("un vrai retard propose toujours (−5), un pointage à l'heure aussi (+1)", async () => {
     expect((await notationRepository.puenktlichkeitBuchen({ mitarbeiterId: "m01",
       minutenVerspaetung: 20, refId: "c3" })).delta).toBe(-5);
