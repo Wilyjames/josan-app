@@ -39,7 +39,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from 
 // (et de toaster) à chaque touche, et la porte pure qu'il appelle au commit.
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
-import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js";   // LOT K 2 : la collision se nomme
+import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js"; import { datevZeilenOhnePnr, datevOhnePnrFragen } from "../datevOhnePnr.js";   // LOT K 2 : la collision se nomme
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
@@ -885,7 +885,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const datev = async () => { if (azkSperre) { toast && toast(tt(azkSperre.text) + (azkSperre.detail ? ` (${azkSperre.detail})` : ""), azkSperre.art === "fehler" ? "err" : undefined); return; }   // B-13 A5 (R6) + Folge r363.6 : die Zeile 1007 braucht die geladene AZK-Kette ; lädt sie noch ODER ist das Laden fehlgeschlagen → kein Export, mit Grund (azkAuszahlungRegel.js#azkDatevSperre)
    if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
    try {
-    const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(auswahl.rows.map((A) => A.name), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast });   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei
+    const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(auswahl.rows.map((A) => A.name), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); if (!(await datevOhnePnrFragen(datevZeilenOhnePnr(datevZeilen(resA, sd, { istFrei: istFreiFuerExport })), { frage, toast }))) return;   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei · LOT K 3 : und jede Zeile, die trotzdem ohne Nummer hinausginge, wird vorher genannt (datevOhnePnr.js)
     if (auswahl.ohneFreigabe.length) {
       const ja = await frage({
         titel: tt("DATEV-Export"),
