@@ -3,7 +3,7 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 51,
+  "tor": 53,
   "admin_fest": 16,
   "empfaenger": 64,
   "kein_recht": 24,
@@ -2382,6 +2382,26 @@
    "einordnung": "empfaenger",
    "recht": "neu: benachrichtigung.dispo_aufgaben",
    "notiz": "wirdGeliefert — le même filtre (voir l'entrée précédente)."
+  },
+  {
+   "sig": "src/modules/dateien/postfachGeld.js#konstante#POSTFACH_GELD_ZUSATZ = [\"lohn\"]#1",
+   "art": "konstante",
+   "ort": "src/modules/dateien/postfachGeld.js:11",
+   "rollen": [
+    "lohn"
+   ],
+   "einordnung": "tor",
+   "recht": "bestehend: lesen.bilanz.04 ∨ Profil lohn",
+   "notiz": "Beträge im Baustellen-Postfach : Regel der Wochenbilanz (Block 04) plus Lohn — Entscheid Wilfrid 10.11.2026 (Audit, Schirme M6) ; nur Sicht, kein Schreibrecht"
+  },
+  {
+   "sig": "src/modules/dateien/postfachGeld.js#verwendung#POSTFACH_GELD_ZUSATZ.includes(d)#1",
+   "art": "verwendung",
+   "ort": "src/modules/dateien/postfachGeld.js:17",
+   "rollen": [],
+   "einordnung": "tor",
+   "recht": "bestehend: lesen.bilanz.04 ∨ Profil lohn",
+   "notiz": "postfachBetraegeSichtbar : dieselbe Regel, unbekanntes Profil sieht keinen Betrag"
   }
  ],
  "nachtraege": [
@@ -2420,6 +2440,12 @@
    "basis": "coord/hotfix-accueil @ 52b8e99e5 (prod, train 26 + team-3css)",
    "stellen": 6,
    "grund": "B → B.dispo (ef2u, C.aud-gf) : 6 Stellen der Team-Chat-Lose, je Einordnung mit Wortlaut-Motiv oder Audit-Entscheid ; keine Grenze geöffnet, nichts gelockert"
+  },
+  {
+   "am": "2026-11-10",
+   "basis": "coord/train-ecrans-5 @ 14aa1c8eeb (prod, train 26b) — train 27",
+   "stellen": 2,
+   "grund": "Audit 10.11 Schirme M6 (0b01f5de58, in Produktion seit Train 24) : POSTFACH_GELD_ZUSATZ = [lohn] — Entscheid Wilfrid, die Beträge des Baustellen-Postfachs gehen an die Geld-Profile der Wochenbilanz plus Lohn ; nur Sicht, nichts gelockert, kein Recht entzogen — tor"
   }
  ]
 }

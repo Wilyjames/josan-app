@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-10T16:52:39.331Z",
+ "erzeugtAm": "2026-11-10T17:32:48.525Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7886,
- "releve": 4147,
+ "releve": 4149,
  "noms": 6,
  "citations": 17,
  "dossier": [
@@ -2603,6 +2603,7 @@
       "bau-postfach.foto-notiz@src/modules/dateien/components/BaustellenPostfach.jsx:637",
       "bau-postfach.foto.@src/modules/dateien/components/BaustellenPostfach.jsx:1466[ausdruck]",
       "bau-postfach.kontrolle@src/modules/dateien/components/BaustellenPostfach.jsx:1271",
+      "baustelle-archivieren@src/modules/stammdaten/BaustellenAdressenPanel.jsx:107",
       "baustelle-eigentum.fehler@src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:97",
       "baustelle-eigentum.firma@src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:87",
       "baustelle-eigentum.folge@src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:95",
@@ -2613,6 +2614,7 @@
       "baustellen-adressen.nur-lesen@src/modules/stammdaten/BaustellenAdressenPanel.jsx:95",
       "baustellen-adressen.panel@src/modules/stammdaten/BaustellenAdressenPanel.jsx:88",
       "baustellen-adressen.stand@src/modules/stammdaten/BaustellenAdressenPanel.jsx:89",
+      "baustellen-archiv-zeigen@src/modules/stammdaten/BaustellenAdressenPanel.jsx:95",
       "beenden@src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:636[geste]",
       "beiseite-hinweis@src/components/OfflineLeiste.jsx:279",
       "bericht-anlage-entfernen@src/modules/koordination/components/BerichtEingang.jsx:140",
