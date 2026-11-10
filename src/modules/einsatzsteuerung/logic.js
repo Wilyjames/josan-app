@@ -2761,7 +2761,7 @@ export function fehlendeStrecken(matrix, { mitarbeiter = [], baustellen = [] } =
   const liste = (baustellen || []).filter(Boolean);
   for (let i = 0; i < liste.length; i++)
     for (let j = i + 1; j < liste.length; j++)
-      pruefen(MATRIX_ART.BAU_BAU, liste[i], liste[j]);
+      if (schluesselTeil(liste[i]) !== schluesselTeil(liste[j])) pruefen(MATRIX_ART.BAU_BAU, liste[i], liste[j]);   // 11.11 (audit F10) : pas de trajet A → A
   return offen;
 }
 
@@ -2963,12 +2963,12 @@ export const distanzLage = (quelle) =>
 export const DISTANZ_GRUND = {
   ADRESSE_FEHLT: "adresse_fehlt",   // ne se resoudra pas tout seul
   NICHT_BERECHNET: "nicht_berechnet", // en file, se resoudra tout seul
-};
+  NICHT_ERMITTELBAR: "nicht_ermittelbar" };   // 11.11 (audit F9) : case abandonnée (endgueltig) — la file ne la redemande plus
 
 export const DISTANZ_TEXT = {
   [DISTANZ_GRUND.ADRESSE_FEHLT]: "Adresse fehlt",
   [DISTANZ_GRUND.NICHT_BERECHNET]: "wird berechnet",
-};
+  [DISTANZ_GRUND.NICHT_ERMITTELBAR]: "nicht ermittelbar" };
 
 /** LA LECTURE DU COCKPIT. Synchrone, pure, sans réseau : c'est la seule
  *  porte par laquelle une distance entre dans un écran de planification.
@@ -3477,7 +3477,7 @@ export function simulationAnlegen({ aktionen = [], angelegtAm = "", gueltigBis =
   // trace du `vorher` de la PREMIERE — c'est l'etat du monde qu'on a vu.
   const parZelle = new Map();
   for (const a of liste) {
-    const k = zellSchluessel(a);
+    const k = zellSchluessel(a) + (a.art === AKTION_ART.FUNKTION ? ":f" : "");   // 11.11 (audit F7) : le nom et la fonction sont deux champs — l'un n'écrase plus l'autre
     const dejaVu = parZelle.get(k);
     parZelle.set(k, dejaVu ? { ...a, vorher: dejaVu.vorher } : a);
   }
@@ -4759,7 +4759,7 @@ export function systematischeFehler(zeilen = [], {
     const hoch = g.proben.filter((p) => p > 0).length;
     const tief = g.proben.filter((p) => p < 0).length;
     const anteil = Math.max(hoch, tief) / n;
-    const med = median(g.proben);
+    const med = Math.round(median(g.proben) * 10) / 10;   // 11.11 (audit F11) : « 10.350000000000001 % » à l'écran
     const richtung = med > 0 ? "unterschaetzt" : (med < 0 ? "ueberschaetzt" : "");
     if (anteil < einigkeit) {
       return { ...g, achse, n, systematisch: false, medianProzent: med, richtung: "",
@@ -5367,7 +5367,7 @@ export async function geoTakt({
   // retente, comme une panne de réseau nommée.
   const a = antwort && typeof antwort === "object" ? antwort : { fehler: "netz" };
 
-  if (a.fehler === "netz") {
+  if (a.fehler === "netz" || (a.km != null && distanzEintrag({ km: a.km }).km == null)) {   // 11.11 (audit F8) : un km illisible (NaN) est une panne, pas une écriture
     // TEMPORAIRE : on compte l essai, on n ecrit rien, on retentera.
     return { ergebnis: GEO_ERGEBNIS.NETZ, matrix: { ...matrix },
       versuche: { ...versuche, [k]: dejaVersucht + 1 }, wartenMs: 0 };
