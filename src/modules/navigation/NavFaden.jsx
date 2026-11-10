@@ -13,17 +13,17 @@
 import { tt } from "../../i18n.js";
 import { fadenEltern } from "../../lib/navigation/faden.js"; import { zentraleVon } from "../gemeinsam/zentralen.js";
 
-const wortRoh = (t) => (t.art === "gruppe" || t.art === "schirm" ? tt(t.text) : t.text);   // VARIANTE : le groupe interne (« SMART ») se lit sous le nom du Ressort de la barre latérale ; cible du clic et ancre inchangées
+const wortRoh = (t) => (t.art === "gruppe" || t.art === "schirm" ? tt(t.text) : t.text); const AHN = { minWidth: "4.5em", flex: "0 99999 auto" }, ENG = { minWidth: 0 }, KURZ = { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };   // 11.11 : la rangée du téléphone (ces boutons n'existent que là) rétrécit au lieu de pousser ★ et 🔗 hors de l'écran à 360 px   // VARIANTE : le groupe interne (« SMART ») se lit sous le nom du Ressort de la barre latérale ; cible du clic et ancre inchangées
 
 export default function NavFaden({ teile, onTeil, onLink, favorit = false, onFavorit = null, nav = null }) {
   if (!Array.isArray(teile) || teile.length < 2) return null; const schirm = teile.find((t) => t.art === "schirm"); const ressort = schirm ? zentraleVon(schirm.wert, Array.isArray(nav) ? nav : undefined) : null; const wort = (t) => (t.art === "gruppe" && ressort && ressort.titel ? tt(ressort.titel) : wortRoh(t));   // 11.11 : avec le menu FILTRÉ (`nav`), le fil nomme la Zentrale que CE profil voit (Berichte/Aufgaben vivent dans deux) ; sans lui, comme avant
   const eltern = fadenEltern(teile);
   return (
     <nav className="nav-faden no-print" data-anker="nav.faden" aria-label={tt("Brotkrumen")}>
-      {teile.slice(0, -2).map((t, i) => (<button key={"ahn" + t.art + i} type="button" className="nav-faden-zurueck nav-faden-ahn" data-anker={"nav.faden-" + t.art} onClick={() => onTeil && onTeil(t)}>{i === 0 && <span aria-hidden="true">‹</span>}{wort(t)}<span className="nav-faden-sep" aria-hidden="true">›</span></button>))}
+      {teile.slice(0, -2).map((t, i) => (<button key={"ahn" + t.art + i} type="button" className="nav-faden-zurueck nav-faden-ahn" data-anker={"nav.faden-" + t.art} style={AHN} onClick={() => onTeil && onTeil(t)}>{i === 0 && <span aria-hidden="true">‹</span>}<span style={KURZ}>{wort(t)}</span><span className="nav-faden-sep" aria-hidden="true">›</span></button>))}
       {eltern && (<button type="button" className="nav-faden-zurueck" data-anker="nav.faden-zurueck"
-          onClick={() => onTeil && onTeil(eltern)}>
-          {teile.length < 3 && <span aria-hidden="true">‹</span>}{wort(eltern)}
+          style={ENG} onClick={() => onTeil && onTeil(eltern)}>
+          {teile.length < 3 && <span aria-hidden="true">‹</span>}<span style={KURZ}>{wort(eltern)}</span>
         </button>
       )}
       <ol className="nav-faden-liste">
