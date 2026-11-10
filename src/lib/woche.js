@@ -1298,7 +1298,7 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
 //  Wilfrid (`modules/kraftstoff/hooks.js` l. 167 y répond déjà autrement),
 //  et elle ne se tranche pas ici.
 // ============================================================
-export function nextShifts(data,name,now=new Date()){
+export function nextShifts(data,name,now=new Date(),mitAbgesagten=false){
   // Le MA doit VOIR ses Schichten planifiées même avant de les confirmer —
   // sinon il ne saurait pas quoi confirmer. Seule la PAIE attend la porte.
   // BUGS-947 · A.2 LL657-659 (route par L16) — UN LUNDI ILLISIBLE POSAIT UN
@@ -1309,7 +1309,7 @@ export function nextShifts(data,name,now=new Date()){
   // jour qu'on ne sait pas lire n'est pas le 1er janvier 1970 : il n'est pas
   // une Schicht, et il se tait (meme regle que `dayDate` lui-meme, qui refuse
   // plutot que de fabriquer une Date invalide).
-  return allEinsaetze(data).filter(e=>gleicherName(e.name,name)&&e.monday&&geplanteSchicht(e)).map(e=>{
+  return allEinsaetze(data).filter(e=>gleicherName(e.name,name)&&e.monday&&(geplanteSchicht(e)||(mitAbgesagten&&niemandVorOrt(e.status)))).map(e=>{
     const d=dayDate(e.monday,e.tag);if(!d)return null;
     const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||abZeit(e.uhrzeit)||"07:00");   // audit 11.11 (mod-lib M1) : « ab 09:00 » commence à 09:00, pas à 07:00
     const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})
@@ -1320,7 +1320,7 @@ export function nextShifts(data,name,now=new Date()){
     .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}
 const abZeit=(u)=>{const m=/^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(clean(u));return m&&+m[1]<=24&&+(m[2]||0)<=59?`${m[1]}:${m[2]||"00"}`:null;};export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
 export function buildICS(name,data,hinweise){
-  const items=nextShifts(data,name,new Date(0));
+  const items=nextShifts(data,name,new Date(0),true),uidVon=(e)=>{const D=(((data.weeks[e.wi]||{}).blocks||[])[e.block]||{}).days;return sidFuer(D&&D[e.tag]&&D[e.tag].sid,e.weekTag,e.block,e.tag);};   // revue 11.11 (P001-4) : UID = sid de la Schicht (stable), les stornierte y sont, en CANCELLED sous leur UID
   let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
   items.forEach((e,i)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
     const en=new Date(s);const ab=von?null:abZeit(e.uhrzeit),tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
@@ -1337,7 +1337,7 @@ export function buildICS(name,data,hinweise){
     const faellt=niemandVorOrt(e.status);
     if(faellt){
       const grund=(e.wirk&&e.wirk.label)||e.status||"Ausfall";
-      ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
+      ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidVon(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
       return;}
     // 21.10.2026, Wortlaut 552 : le calendrier est le troisième document que
     // le salarié reçoit de son app. Ansprechpartner, client et Hinweis de la
@@ -1348,6 +1348,6 @@ export function buildICS(name,data,hinweise){
       voll?`Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`:"",voll&&hw?`HINWEIS: ${hw}`:"","",
       "PSA:",...psaFor(data.stammdaten,e.funktion).map(x=>"• "+x),"","SICHERHEIT:",...safeFor(data.stammdaten,e.funktion).slice(0,4).map(x=>"• "+x)]
       .filter(Boolean).join("\\n");
-    ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;
+    ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidVon(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;
     ics+="BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 3 Tagen\r\nTRIGGER:-P3D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht MORGEN — PSA bereitlegen\r\nTRIGGER:-P1D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 2 Stunden\r\nTRIGGER:-PT2H\r\nEND:VALARM\r\nEND:VEVENT\r\n";});
-  return ics+"END:VCALENDAR\r\n";}
+  items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});return ics+"END:VCALENDAR\r\n";}   // revue 11.11 (P001-4) : les UID de POSITION des imports d'avant (josan-<name>-<i>) sont annulés — sinon chaque Schicht serait en double avec ses rappels

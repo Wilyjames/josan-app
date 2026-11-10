@@ -204,11 +204,12 @@ describe("n°320 · UNIT — le plan du salarié ne dépend plus d'une espace", 
     const ics = buildICS(KANON, mkData(), {});
     expect(ics, "un .ics VIDE : le rendez-vous n'existait plus sur son téléphone")
       .toContain("P-TEST48-ZUSCHLAG");
-    expect((ics.match(/BEGIN:VEVENT/g) || []).length,
-      "trois Schichten, trois événements").toBe(3);
+    // revue 11.11 (P001-4) : les annulations des UID de position d'avant (« Alter Eintrag ») ne sont pas des Schichten
+    const echte = (t) => t.split("BEGIN:VEVENT").slice(1).filter((ev) => !ev.includes("SUMMARY:Alter Eintrag (ersetzt)")).length;
+    expect(echte(ics), "trois Schichten, trois événements").toBe(3);
     // n°345 : la casse ne vide plus le calendrier — même fichier, même homme.
     const gleich = buildICS("t14-ma-b", mkData(), {});
-    expect((gleich.match(/BEGIN:VEVENT/g) || []).length, "169 : mêmes trois événements").toBe(3);
+    expect(echte(gleich), "169 : mêmes trois événements").toBe(3);
   });
 
   it("⑧ `einsaetzeImZeitraum` répondait DÉJÀ juste — aucune régression sur lui", () => {

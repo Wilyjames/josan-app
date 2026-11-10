@@ -184,7 +184,11 @@ describe("n°270 · KETTE — l'amont pose le fait, l'aval le respecte", () => {
     expect(geplant, "l'amont propose toujours les deux jours").toHaveLength(2);
 
     const ics = buildICS("Ali Arbeiter", data, {});
-    const events = ics.split("BEGIN:VEVENT").slice(1);
+    // revue 11.11 (P001-4) : le fichier annule aussi les UID de POSITION des imports d'avant (« Alter Eintrag ») — ils sont à part, et tous CANCELLED
+    const alle = ics.split("BEGIN:VEVENT").slice(1);
+    const alte = alle.filter((ev) => ev.includes("SUMMARY:Alter Eintrag (ersetzt)"));
+    expect(alte.every((ev) => ev.includes("STATUS:CANCELLED") && !ev.includes("BEGIN:VALARM"))).toBe(true);
+    const events = alle.filter((ev) => !alte.includes(ev));
     expect(events).toHaveLength(2);
     const [lundi, mardi] = events;
 
