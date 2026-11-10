@@ -7,7 +7,7 @@ import { Ic, Av } from "./kommTeile.jsx";
 import { menuPlatz, suchText, suchTreffer, umfrageGueltig } from "./kommMenue.js";
 
 /** `#menu` de la palette. `anker` = l'élément qui l'a ouvert ; `punkte` = [{ k, i, l, tun, gefahr }]. */
-export function Menue({ anker, punkte, onZu, label = "Menü" }) {
+export function Menue({ anker, punkte, onZu, label = "Menü", art = "" }) {
   const ref = useRef(null);
   const [pos, setPos] = useState(null);
   useLayoutEffect(() => {
@@ -24,11 +24,11 @@ export function Menue({ anker, punkte, onZu, label = "Menü" }) {
   return (
     <>
     <div className="km-pop-schirm" aria-hidden="true" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); onZu(); }} />
-    <div className="menu km-pop" role="menu" aria-label={tt(label)} ref={ref} data-pos={pos ? "1" : undefined}
+    <div className={"menu km-pop" + (art ? " km-pop-" + art : "")} role="menu" aria-label={tt(label)} ref={ref} data-pos={pos ? "1" : undefined}
       style={pos ? { "--km-mx": pos.x + "px", "--km-my": pos.y + "px" } : undefined}>
       {punkte.map((p) => (
-        <button key={p.k} type="button" role="menuitem" className={p.gefahr ? "danger" : undefined} data-anker={"team.menue." + p.k}
-          onClick={(e) => { e.stopPropagation(); onZu(); p.tun(); }}><Ic n={p.i} />{tt(p.l)}</button>))}
+        <button key={p.k} type="button" role="menuitem" className={p.gefahr ? "danger" : undefined} data-anker={"team.menue." + p.k} data-k={p.k}
+          onClick={(e) => { e.stopPropagation(); onZu(); p.tun(); }}>{art === "anhang" ? <span className="km-anh-kreis"><Ic n={p.i} /></span> : <Ic n={p.i} />}{art === "anhang" ? <span className="km-anh-l">{tt(p.l)}</span> : tt(p.l)}</button>))}
     </div></>);
 }
 

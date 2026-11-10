@@ -6,6 +6,7 @@
 // ============================================================
 import { Fragment } from "react";
 import { TeamB2Icon as I } from "./teamB2Icons.jsx";
+import WaEmoji from "../chat/components/WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 // MA-13 · 09.11.2026 : le MÊME rendu de message que les autres fils de Team MA
 import NachrichtText from "../maTeamB1/NachrichtText.jsx";
 
@@ -43,7 +44,8 @@ export default function TeamSakra({ ansicht: a, text = "", laeuft = false, hinwe
       {nurLesen ? (
         <div className="mx-ro" role="note" title={NUR_LESEN_SENDEN}><I id="schloss" />{"Nur lesen · aus dieser Ansicht wird nichts gesendet"}</div>
       ) : (
-      <form className="mx-comp" onSubmit={(e) => { e.preventDefault(); if (text.trim() && !nurLesen) onSenden(text); }}>
+      <form className="mx-comp mx-wa-comp" onSubmit={(e) => { e.preventDefault(); if (text.trim() && !nurLesen) onSenden(text); }}>
+        <WaEmoji gesperrt={gesperrt} onWahl={(x) => onText(String(text || "") + x)} />
         <input type="text" value={text} onChange={(e) => onText(e.target.value)} disabled={gesperrt} aria-label="Nachricht"
           title={nurLesen ? NUR_LESEN_SENDEN : undefined} placeholder={nurLesen ? "Nur lesen" : "Nachricht"} />
         <button type="submit" className="mx-sendb" aria-label="Senden" disabled={gesperrt || !text.trim()}><I id="senden" /></button>

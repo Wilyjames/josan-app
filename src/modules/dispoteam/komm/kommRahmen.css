@@ -1625,3 +1625,43 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .geb-karte .geb-knopf{background:var(--km-prim);color:var(--km-prim-tx);border:0;border-radius:999px;min-height:var(--tap,44px);padding:0 var(--sp-4);font-weight:600;box-shadow:0 var(--sp-1) var(--sp-3) calc(var(--sp-1) * -1) color-mix(in srgb,var(--km-prim) 60%,transparent)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .geb-karte .geb-knopf[data-ok]{background:color-mix(in srgb,var(--km-prim) 14%,var(--flaeche,transparent));color:var(--km-prim);box-shadow:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .geb-karte{white-space:normal}
+
+/* §55 · HOTFIX Wilfrid, 10.11 (« que cette zone ressemble vraiment à WhatsApp en tout point… même en dark mode ») — la saisie
+   comme WhatsApp : UNE pilule (🙂 à gauche, le texte, 📎 et 📷 à droite DANS la pilule) et, à côté, le rond vert du micro
+   (ou de ➤ dès qu'on écrit ; le 📷 se retire alors, comme WhatsApp). 📎 ouvre la feuille « Anhängen » : des ronds de
+   couleur (Dokument, Kamera, Galerie, Anforderung an Mitarbeiter), le nom dessous. Clair et sombre : les mêmes --wa-*. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow{min-height:0;align-items:flex-end;gap:6px;padding:0;border-radius:0;background:none;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>.typtog{order:0;align-self:flex-end;margin:0 0 4px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#emoBtn{order:1;position:relative;z-index:1;margin:0 -44px 4px 4px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>.field{order:2;flex:1 1 auto;min-width:0;min-height:48px;margin:0;padding:0 44px;display:flex;align-items:center;border:0;border-radius:24px;background:var(--wa-feld);box-shadow:var(--wa-schatten)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow:has(#attBtn):has(#camBtn)>.field{padding-right:84px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>.field textarea{width:100%;padding:13px 4px;border:0;background:transparent;box-shadow:none;color:var(--wa-tx);font-size:15px;line-height:20px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>.field textarea::placeholder{color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#attBtn{order:3;position:relative;z-index:1;margin:0 0 4px -44px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow:has(#camBtn)>#attBtn{margin-left:-84px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#camBtn{order:4;position:relative;z-index:1;margin:0 4px 4px 0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>:is(#emoBtn,#attBtn,#camBtn,.typtog){width:40px;height:40px;min-width:40px;padding:0;border:0;border-radius:50%;background:none;background-image:none;box-shadow:none;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>:is(#emoBtn,#attBtn,#camBtn,.typtog) svg{width:24px;height:24px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>:is(#emoBtn,#attBtn,#camBtn,.typtog):hover{color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#attBtn{transform:rotate(-45deg)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>:is(#go,[data-kaudio]){order:5;flex:0 0 auto}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#go,#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>[data-kaudio] .dta-start .dta-knopf{width:48px;height:48px;min-width:48px;margin:0;padding:0;border:0;border-radius:50%;background:var(--wa-knopf);background-image:none;color:#fff;box-shadow:var(--wa-schatten)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#go:disabled{opacity:1;background:var(--wa-knopf);color:#fff}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#go svg,#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>[data-kaudio] .dta-start .dta-knopf svg{width:24px;height:24px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#go:hover{background:color-mix(in srgb,var(--wa-knopf) 88%,#000)}
+/* la feuille « Anhängen » : une carte arrondie, des ronds de couleur pleine, le nom dessous (WhatsApp) */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang{display:grid;grid-template-columns:repeat(3,96px);gap:8px 4px;padding:16px 8px;border:0;border-radius:16px;background:var(--wa-feld);box-shadow:0 4px 18px color-mix(in srgb,#0b141a 22%,transparent)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang>button[role="menuitem"]{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:0;height:auto;padding:6px 2px;border:0;border-radius:12px;background:none;color:var(--wa-tx);font-size:12.5px;line-height:1.25;text-align:center;white-space:normal}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang>button[role="menuitem"]:hover{background:color-mix(in srgb,var(--wa-tx) 6%,transparent)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang .km-anh-kreis{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:var(--km-anh-c,#7f66ff);color:#fff}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang .km-anh-kreis svg{width:26px;height:26px;color:#fff}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang .km-anh-l{display:block;max-width:92px;color:var(--wa-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang [data-k="datei"]{--km-anh-c:#7f66ff}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang [data-k="kamera"]{--km-anh-c:#ff2e74}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang [data-k="galerie"]{--km-anh-c:#007bfc}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang [data-k="anforderung"]{--km-anh-c:#02a698}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp .km-pop.km-pop-anhang{background:#233138;box-shadow:0 4px 18px color-mix(in srgb,#000 50%,transparent)}
+/* §56 · HOTFIX Wilfrid, 10.11 (« mettre une photo dans un groupe qu'on vient de créer ne marche pas ») — « Neue Gruppe » :
+   le rond du haut se touche pour choisir la photo (📷, puis la photo recadrée). */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-ng-kopf .km-ng-bild{cursor:pointer;flex:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp .km-ng-kopf .km-ng-bild:hover{filter:brightness(1.06)}

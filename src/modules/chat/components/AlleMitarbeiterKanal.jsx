@@ -21,6 +21,7 @@ import { teamZitatVon, zitateEinmischen } from "../teamZitate.js";   // 09.11 KO
 import { zuZitat } from "../msgZitat.js";
 import { alleProfilRepository } from "../alleProfil.js";   // HOTFIX 10.11 : le nom et la photo du groupe dans l'en-tête du fil, comme dans la liste
 import { teamNamen, nameFuer } from "../../dispoteam/komm/teamNamen.js";
+import WaEmoji from "./WaEmoji.jsx";   // HOTFIX 10.11 (Wilfrid) : la saisie comme WhatsApp — 🙂 à gauche dans la pilule
 import GeburtstagKarte from "./GeburtstagKarte.jsx";   // 10.11 KOMM-12 (Wilfrid) : l'anniversaire d'un collègue fêté en tête du fil
 import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag, schonGratuliert } from "../geburtstagFeier.js";   // HOTFIX 10.11 : « Vorname Nachname » (112400/112500) au lieu du nom tiré de l'e-mail
 
@@ -144,7 +145,8 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
       {!z.darfSchreiben ? <div className="mx-ro">{tt(nurLesen ? MA_ANSICHT_SPERRWORT : "Nur lesen")}</div> : (
         <>{zitat && <div className="mx-antw-band" data-anker="alle-zitat-band"><span className="mx-tx"><b>{tt("Antwort an")} {zitat.name}</b><small>{zitat.text}</small></span>
           <button type="button" className="mx-mini" aria-label={tt("Antwort abbrechen")} onClick={() => setZitat(null)}>{"✕"}</button></div>}
-        <div className="mx-comp">
+        <div className="mx-comp mx-wa-comp">
+          <WaEmoji onWahl={(x) => { setTxt((t) => t + x); if (eingabe.current) eingabe.current.focus(); }} />
           <input ref={eingabe} data-anker="alle-text" value={txt} onChange={(e) => setTxt(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); senden(); } }}
             placeholder={tt("Nachricht an alle Mitarbeiter …")} aria-label={tt("Nachricht an alle Mitarbeiter …")} />
