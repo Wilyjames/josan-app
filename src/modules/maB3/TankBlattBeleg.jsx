@@ -75,7 +75,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
   };
   const entfernen = (i) => { const rest = fotos.filter((_, j) => j !== i); dateiIdsRef.current = null; setFotos(rest); lesen(rest); };
 
-  const fehltFoto = nach && !fotos.length;
+  const fehltFoto = !fotos.length;   // Audit 10.11.2026 (tank-fuhrpark M1) : le premier dépôt aussi exige la pièce (avant : seulement « Nachreichen »)
   const fehltBetrag = !String(betrag).trim();
   const grund = fehltFoto ? tt("Zuerst den Beleg anhängen") : fehltBetrag ? tt("Zuerst den Betrag eintragen") : "";
 

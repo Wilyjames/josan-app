@@ -144,7 +144,7 @@ describe("R3.4 · Kraftstoff — du clic à la confirmation, au magasin réel (1
     const tx = (await zeile()).wert.transaktionen[0];
     G.latenz = LATENZ;
     G.protokoll.length = 0;
-    const r = await geste((opt) => K.belegEinreichen({ maId: "ma-1", transaktionId: tx.id, dateiId: null, belegBetrag: 29.9,
+    const r = await geste((opt) => K.belegEinreichen({ maId: "ma-1", transaktionId: tx.id, dateiId: "beleg-r34-datei", belegBetrag: 29.9,
       clientRequestId: "beleg-r34", geschrieben: opt.geschrieben }));   // comme le hook : la façade passe ses arguments tels quels
     G.latenz = 0;
     expect(r.fehler, r.fehler && r.fehler.message).toBe(null);

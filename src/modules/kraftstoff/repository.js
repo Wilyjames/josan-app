@@ -705,6 +705,10 @@ const kv = {
     if (!tx) throw new Error("Transaktion nicht gefunden");
     const alt = S.belege.find((b) => b.transaktionId === transaktionId);
     if (alt && alt.status !== "fehlt") { if (clean(clientRequestId) && alt.clientRequestId === clean(clientRequestId)) return quittiert(geschrieben, { beleg: alt, differenz: 0, schon: true }); throw new Error("Tankbeleg bereits eingereicht"); }   // 27.10.2026 (R3.2) : le même envoi rejoué (double clic, file hors ligne) rend le Beleg déjà posé
+    // Audit 10.11.2026 (tank-fuhrpark M1) : un Tankbeleg SANS pièce n'est pas un Tankbeleg. L'écran demande
+    // « Foto oder PDF », la porte l'exige aussi : sans fichier, l'Anfrage ne passe plus à « Beleg erhalten » et la
+    // relance continue. Le ticket perdu a son propre chemin (« Beleg verloren », `belegverlustErfassen`).
+    if (![dateiId, ...(Array.isArray(dateiIds) ? dateiIds : [])].some((x) => clean(x))) throw new Error(BELEG_OHNE_DATEI_TEXT);
     // 17.09.2026 (Gate Sweep ④) — le dépôt du justificatif est le moment où
     // l'argent versé devient une DETTE : une différence négative part au konto
     // dans la même passe (`bewegungen`, plus bas). Elle tombe dans le mois de
@@ -3313,6 +3317,9 @@ const DOPPEL_RECHT_TEXT = "Einen zweiten Tankbeleg gibt nur der Kraftstoff-Manag
 
 /** Les empreintes sha256 des fichiers déposés — celle que `saveFile` a posée,
  *  sinon recalculée sur les octets. Un fichier illisible ne bloque rien. */
+/** Audit 10.11.2026 (tank-fuhrpark M1) : le refus de la porte quand aucun fichier n'accompagne le Tankbeleg. */
+export const BELEG_OHNE_DATEI_TEXT = "Tankbeleg fehlt — bitte Foto oder PDF des Belegs anhängen (kein Ticket mehr: « Beleg verloren » melden)";
+
 async function belegShasLesen(ids) {
   const aus = [];
   for (const id of [...new Set((ids || []).map((x) => clean(x)).filter(Boolean))]) {
