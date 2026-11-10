@@ -15,7 +15,7 @@ import { useMaterial } from "../modules/material/hooks.js";
 import { meinMaterial, matArtikelCode, matEinheitCode, matKategorieLabel, scanTreffer } from "../modules/material/logic.js";
 import { lesbar } from "../lib/farbeLesbar.js";
 
-const norm = (s) => String(s || "").toLowerCase();
+const norm = (s) => String(s || "").toLowerCase(); const ANTRAG_TYP_TEXT = { urlaub: "Urlaub / Abwesenheit", krank: "Krankmeldung (AU)", tausch: "Schicht-Tausch", vorschuss: "Vorschuss", gespraech: "Mitarbeitergespräch", sonst: "Sonstiger Antrag" }; const ANTRAG_STATUS_TEXT = { eingereicht: "eingereicht", in_pruefung: "in Prüfung", pruefung: "in Prüfung", beantragt: "beantragt", kollege: "wartet auf Kollegen", rueckfrage: "Rückfrage", genehmigt: "genehmigt", abgelehnt: "abgelehnt", storniert: "storniert" };   // REV-COMPONENTS 10 (H2) : les mots de dispoteam/komm/kommRubriken.js#ANTRAG_TYP, pas les codes bruts
 
 /** La recherche, en fonction pure (sortie du composant à l'identique, 08.11 MA-C2) :
  *  MaSearch et la feuille de la palette (modules/ma-suche/MaC2Suche.jsx)
@@ -72,9 +72,9 @@ export function maSuchTreffer({ q = "", weeks = [], name = "", antraege = [], ma
     // Mes Anträge.
     for (const a of (antraege || [])) {
       if (clean(a.name).toLowerCase() !== clean(name).toLowerCase()) continue;
-      const hay = norm([a.typ, a.detail, a.grund, a.status].filter(Boolean).join(" "));
+      const typText = ANTRAG_TYP_TEXT[a.typ] ? tt(ANTRAG_TYP_TEXT[a.typ]) : a.typ, statusText = ANTRAG_STATUS_TEXT[a.status] ? tt(ANTRAG_STATUS_TEXT[a.status]) : a.status; const hay = norm([a.typ, typText, a.detail, a.grund, a.status, statusText].filter(Boolean).join(" "));
       if (hay.includes(query))
-        add(tt("Antrag"), "📩", a.typ || tt("Antrag"), [a.status, a.detail || a.grund].filter(Boolean).join(" · "), "antr", null);
+        add(tt("Antrag"), "📩", typText || tt("Antrag"), [statusText, a.detail || a.grund].filter(Boolean).join(" · "), "antr", null);
     }
     return out.slice(0, 40);
 }
