@@ -109,7 +109,7 @@ export const MA_APP_CSS = `
 .maapp .mx-tic svg{width:19px;height:19px}
 .maapp .mx-task .mx-tx{flex:1;min-width:0}
 .maapp .mx-task .mx-tx b{display:block;font-weight:var(--fw-text);font-size:var(--mx-fs-lg);line-height:1.3}
-.maapp .mx-task .mx-tx small{display:block;color:var(--tx-muted);font-size:var(--mx-fs-sm);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.maapp .mx-task .mx-tx small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;color:var(--tx-muted);font-size:var(--mx-fs-sm);margin-top:1px;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word}
 .maapp .mx-due{flex:none;font-size:var(--mx-fs-xs);font-weight:var(--fw-text);padding:3px 9px;border-radius:999px;background:var(--linie-weich);color:var(--tx-body);white-space:nowrap}
 .maapp .mx-due.u{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .maapp .mx-due.s{background:var(--st-warn-fl);color:var(--st-warn)}
@@ -1205,7 +1205,7 @@ export const MA_APP_CSS = `
 /* « Josan denkt mit » (heute-*.png) : « Im Profil ansehen » est un lien DANS la phrase, à sa taille et en gras or ; sa cible
    de 44 px reste (::after transparent), sans gonfler la ligne (88 → 68 px comme l'image). */
 .maapp .mx-josan{font-size:var(--mx-fs-13-5);line-height:1.6;color:var(--tx-body)}
-.maapp .mx-josan .mx-lnk{min-height:0;height:auto;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline;position:relative}
+.maapp .mx-josan .mx-lnk{min-height:0;height:auto;padding:0;font-size:inherit;line-height:inherit;vertical-align:baseline;position:relative}html:not([data-theme="dark"]) .maapp .mx-josan .mx-lnk{color:${C.maGoldText}}
 .maapp .mx-josan .mx-lnk::after{content:"";position:absolute;left:calc(-1 * var(--sp-1));right:calc(-1 * var(--sp-1));top:50%;height:var(--mx-ziel);transform:translateY(-50%)}
 .maapp .mx-hero .mx-hp+.mx-acts{margin-top:19px}
 .maapp .mx-hero .mx-acts>.mx-brk~*,.maapp .mx-hero .mx-acts>.mx-btn.here~*{margin-top:8px}
@@ -1868,4 +1868,4 @@ export const MA_APP_DRUCK_CSS = `
 .maapp .mx-pf-fgh{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .maapp .mx-pf-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
 .maapp .mx-pf-soc .mx-btn{min-width:0;padding:0 6px;font-size:var(--fs-md)}
-`;
+`; import { C } from "./tokens.js";
