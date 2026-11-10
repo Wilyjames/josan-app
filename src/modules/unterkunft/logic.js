@@ -349,7 +349,7 @@ export function nachfassLage(u, datum = new Date()) {
   for (const b of (u && u.belegungen) || []) {
     if (!b || !deckt(b, heute)) continue;
     const bett = clean(b.bett) || "";
-    if (bett) belegteBetten.add(bett);
+    if (bett) belegteBetten.add(bett.toLowerCase());
     const faelligAm = nachfassFaelligAm(b);
     scharf.push({ belegungId: b.id, bett, wer: b.name || b.maId || "—",
       von: b.von, bis: b.bis || "", faelligAm,
@@ -362,7 +362,7 @@ export function nachfassLage(u, datum = new Date()) {
   }
   scharf.sort((a, b) => String(a.faelligAm).localeCompare(String(b.faelligAm))
     || String(a.bett).localeCompare(String(b.bett)));
-  const stumm = bettenListe(u).filter((n) => !belegteBetten.has(n));
+  const stumm = bettenListe(u).filter((n) => !belegteBetten.has(clean(n).toLowerCase()));
   return { scharf, stumm };
 }
 
@@ -429,12 +429,12 @@ export function zuordnungenOhneDoppel(zuordnungen = []) {
 export function koepfeAm(u, datum, zuordnungen = null) {
   const heute = tag(datum);
   if (Array.isArray(zuordnungen) && zuordnungen.length) {
-    const eigene = zuordnungenOhneDoppel(zuordnungen).filter((z) => z && z.unterkunftId === (u && u.id)
-      && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute, heute));   // AUD-D12-002
+    const eigene = zuordnungenOhneDoppel(zuordnungen.filter((z) => z && !z.beendet)).filter((z) => z.unterkunftId === (u && u.id)
+      && zeitraumUeberlappt(z.von, z.bis, heute, heute));   // AUD-D12-002 ; MOD-1111 : l'originale terminée ne cache pas sa copie vivante
     if (eigene.length) {
       const geplant = eigene.reduce((s, z) => s + (+z.geplant || 0), 0);
       const echt = eigene.reduce((s, z) => s + (+z.tatsaechlich || 0), 0);
-      return Math.max(geplant, echt);
+      return Math.max(geplant, echt, belegungAm(u, heute).length);   // MOD-1111 : comme kapazitaetsBilanz (R33)
     }
   }
   return belegungAm(u, heute).length;
@@ -446,11 +446,11 @@ export function koepfeAm(u, datum, zuordnungen = null) {
 export function belegtIstGeplant(u, datum, zuordnungen = null) {
   if (!Array.isArray(zuordnungen) || !zuordnungen.length) return false;
   const heute = tag(datum);
-  const eigene = zuordnungen.filter((z) => z && z.unterkunftId === (u && u.id)
-    && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute, heute));
+  const eigene = zuordnungenOhneDoppel(zuordnungen.filter((z) => z && !z.beendet)).filter((z) => z.unterkunftId === (u && u.id)
+    && zeitraumUeberlappt(z.von, z.bis, heute, heute));
   if (!eigene.length) return false;
   const geplant = eigene.reduce((s, z) => s + (+z.geplant || 0), 0);
-  const echt = eigene.reduce((s, z) => s + (+z.tatsaechlich || 0), 0);
+  const echt = Math.max(eigene.reduce((s, z) => s + (+z.tatsaechlich || 0), 0), belegungAm(u, heute).length);
   return geplant > echt;
 }
 
@@ -463,7 +463,7 @@ export function auslastungAm(u, datum, zuordnungen = null) {
 
 /** La 🏠 d'un Mitarbeiter à une date — pour la colonne du plan. */
 export function maUnterkunftAm(unterkuenfte, maIdOderName, datum) {
-  for (const u of unterkuenfte || []) {
+  for (const u of clean(maIdOderName) ? unterkuenfte || [] : []) {   // MOD-1111 : un identifiant vide ne trouve personne
     const b = ((u.belegungen) || []).find((x) =>
       (x.maId === maIdOderName || gleicherName(x.name, maIdOderName)) && deckt(x, datum));
     if (b) return { unterkunft: u, belegung: b };
@@ -682,7 +682,7 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
         // annonçait « niemand untergebracht ». On dit ce qu'on compte.
         text: `${u.name}: ${belegt}/${plaetze} ${belegtIstGeplant(u, heute, zuordnungen) ? "geplant" : "belegt"}`
           + ` — ${euro(kostenJeKopf(u, heute, zuordnungen, vertraege))} je Kopf`
-          + (leerKosten > 0 ? ` · ${euro(leerKosten)}/Monat für ${Math.max(0, plaetze - belegt)} leere Plätze` : "") });
+          + (leerKosten > 0 ? ` · ${euro(leerKosten)}/Monat für ${plaetze - belegt === 1 ? "1 leeren Platz" : `${Math.max(0, plaetze - belegt)} leere Plätze`}` : "") });
     }
     // ③ SANS BAUSTELLE ACTIVE : son chantier n'existe plus au plan.
     if (aktiv && clean(u.baustelle) && !aktiv.has(clean(u.baustelle).toLowerCase()))
@@ -703,10 +703,10 @@ export function verschwendung(unterkuenfte, { datum = new Date(), baustellenAkti
     const term = vertragsEndeAm(u, vertraege, heute);
     if (term.ende && term.quelle === "fiche") {
       const rest = Math.round((new Date(term.ende + "T00:00:00") - new Date(heute + "T00:00:00")) / 86400000);
-      if (rest >= 0 && rest <= warnTage)
+      if (rest >= 0 && rest <= (+warnTage > 0 ? +warnTage : VERTRAG_WARNUNG_TAGE))
         funde.push({ typ: "vertrag_endet", unterkunftId: u.id, name: u.name,
           vertragsEnde: term.ende, tage: rest,
-          text: `${u.name}: Vertrag endet in ${rest} Tagen (${datumDe(term.ende)})` });   // AUD-D12-005
+          text: `${u.name}: Vertrag endet ${rest === 0 ? "heute" : rest === 1 ? "in 1 Tag" : `in ${rest} Tagen`} (${datumDe(term.ende)})` });   // AUD-D12-005
       else if (rest < 0 && (kosten > 0 || belegt > 0))
         funde.push({ typ: "vertrag_abgelaufen", unterkunftId: u.id, name: u.name,
           vertragsEnde: term.ende, text: `${u.name}: Vertrag ist am ${datumDe(term.ende)} abgelaufen` });
@@ -1146,8 +1146,8 @@ export function naechteImMonat(von, bis, monat) {
 export function kapazitaetsBilanz(u, zuordnungen = [], datum = new Date()) {
   const heute = tag(datum);
   const kapazitaet = +(u && u.plaetze) || 0;
-  const aktive = zuordnungenOhneDoppel(zuordnungen || []).filter((z) =>   // AUD-D12-002 : une copie ne prend pas de place
-    z && z.unterkunftId === (u && u.id) && !z.beendet && zeitraumUeberlappt(z.von, z.bis, heute, heute));
+  const aktive = zuordnungenOhneDoppel((zuordnungen || []).filter((z) => z && !z.beendet)).filter((z) =>   // AUD-D12-002 : une copie ne prend pas de place
+    z.unterkunftId === (u && u.id) && zeitraumUeberlappt(z.von, z.bis, heute, heute));
   let geplant = 0, tatsaechlich = 0;
   for (const z of aktive) {
     geplant += +z.geplant || 0;
@@ -1291,8 +1291,8 @@ export function bedarfJeBaustelle({ baustelle, von, bis, eintraege = [], baustel
     (stufe === "bedarf" ? mitBedarf : stufe === "pruefen" ? pruefen : ohneBedarf).push(p);
   }
   // Capacité DÉJÀ prévue pour cette Baustelle sur la période (Zuordnungen).
-  const gedeckt = (zuordnungen || [])
-    .filter((z) => z && !z.beendet && clean(z.baustelle).toLowerCase() === clean(baustelle).toLowerCase()
+  const gedeckt = zuordnungenOhneDoppel((zuordnungen || []).filter((z) => z && !z.beendet))
+    .filter((z) => clean(z.baustelle).toLowerCase() === clean(baustelle).toLowerCase()
       && zeitraumUeberlappt(z.von, z.bis, von, bis))
     .reduce((s, z) => s + (+z.geplant || 0), 0);
   // Capacité encore LIBRE toutes maisons non terminées confondues.
@@ -2032,8 +2032,8 @@ export function auslastungsScore(u, zuordnungen = [], datum = new Date(), regeln
     : stufe === "kritisch_leer"
       ? (b.geplant > 0
         // Réservée mais personne n'a encore emménagé : ce n'est pas « vide ».
-        ? `${b.kapazitaet} Plätze · ${b.geplant} geplant, noch niemand eingezogen`
-        : `${b.kapazitaet} Plätze, niemand untergebracht`)
+        ? `${b.kapazitaet} ${b.kapazitaet === 1 ? "Platz" : "Plätze"} · ${b.geplant} geplant, noch niemand eingezogen`
+        : `${b.kapazitaet} ${b.kapazitaet === 1 ? "Platz" : "Plätze"}, niemand untergebracht`)
       : `${koepfe}/${b.kapazitaet} belegt (${Math.round(quote * 100)} %)`
         + (b.geplant > koepfe ? ` · ${b.geplant} geplant` : "");
   return { stufe, quote, ...b, text };
