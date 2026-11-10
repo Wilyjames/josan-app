@@ -32,7 +32,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
   const [nurVorschau, setNurVorschau] = useState(false);
   const [serverKatalog, setServerKatalog] = useState([]);
   const [, setStand] = useState(0);
-  const [laeuft, setLaeuft] = useState("");
+  const [laeuft, setLaeuft] = useState([]);   // MOD-RECHTE-1111 : JEDES Recht, dessen Speicherung läuft (vorher nur das letzte : ein zweiter Haken gab den ersten wieder frei)
   const [scharfGelesen, setScharfGelesen] = useState([]);
 
   useEffect(() => rechteAbonnieren(() => setStand((n) => n + 1)), []);
@@ -58,7 +58,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
   const sichtbar = katalog.filter((e) =>
     (art === "alle" || e.art === art)
     && (!nurVorschau || hat(e.recht, rolle))
-    && (!suche || (e.label + " " + e.erklaerung + " " + e.recht).toLowerCase().includes(suche.toLowerCase())));
+    && (!suche.trim() || (e.label + " " + e.erklaerung + " " + e.recht).toLowerCase().includes(suche.trim().toLowerCase())));   // MOD-RECHTE-1111 : ohne die Leerzeichen am Rand (die Telefontastatur hängt eines an)
   const gruppen = new Map();
   for (const e of sichtbar) {
     const g = (ART_LABEL[e.art] || e.art) + " · " + e.gruppe;
@@ -68,12 +68,12 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
 
   const umschalten = async (e, an) => {
     if (!live || !supabase) { toast(tt("Rechte-Tabelle nicht geladen — bitte neu laden."), "warn"); return; }
-    setLaeuft(e.recht);
+    if (laeuft.includes(e.recht)) return; setLaeuft((l) => [...l, e.recht]);
     try {
       await rechteSetzen(supabase, [{ drole: rolle, recht: e.recht, an }]);
       toast(`${tt(e.label)} — ${tt(rolleLabel(rolle))}: ${an ? tt("erlaubt") : tt("entzogen")}`);
     } catch (err) { toast(tt(err && err.message) || tt("Nicht möglich"), "err"); }
-    setLaeuft("");
+    setLaeuft((l) => l.filter((x) => x !== e.recht));
   };
 
   // `rechte.write` : Administrator seul, fixe (Inhaber 27.10.2026) — jamais une case.
@@ -94,7 +94,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
           <option value="alle">{tt("Alle Rechte")}</option>
           {Object.entries(ART_LABEL).map(([k, v]) => <option key={k} value={k}>{tt(v)}</option>)}
         </JosanWahl>
-        <input className="inp" type="search" placeholder={tt("Suchen …")} value={suche}
+        <input className="inp" type="search" placeholder={tt("Suchen …")} aria-label={tt("Rechte suchen")} value={suche}
           onChange={(ev) => setSuche(ev.target.value)} style={{ flex: "1 1 160px", minWidth: 0 }} />
         <label className="chk" style={{ flex: "1 1 220px", minWidth: 0 }}>{/* 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 4) : la légende en majuscules (.lbl) ne pouvait pas se replier et sortait du cadre à droite. Case + texte (.chk), le texte dans un span qui se replie, la ligne peut rétrécir. */}
           <input type="checkbox" checked={nurVorschau} onChange={(ev) => setNurVorschau(ev.target.checked)} />
@@ -105,7 +105,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
         {!live && " · " + tt("Standard aus dem Code (Server-Tabelle nicht geladen) — Änderungen erst nach dem Laden möglich.")}
       </div>
       <div className="kf-liste ganz">{/* Foto 4 : des <details> nus, triangles collés — chaque groupe devient une carte (kf-item) d'une liste (kf-liste). */}{[...gruppen.entries()].map(([g, liste]) => (
-        <div key={g} className="kf-item"><details open={!!suche || nurVorschau}>
+        <div key={g} className="kf-item"><details open={!!suche.trim() || nurVorschau}>
           <summary><b>{tt(g)}</b> <span className="muted">({liste.filter((e) => hat(e.recht, rolle)).length}/{liste.length})</span></summary>
           <ul style={{ listStyle: "none", padding: 0, margin: "6px 0", display: "flex", flexDirection: "column", gap: 6 }}>
             {liste.map((e) => {
@@ -113,8 +113,8 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
               const andere = rollenMitRecht(e.recht).filter((r) => r !== rolle);
               return (
                 <li key={e.recht} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-                  <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an}
-                    disabled={!darf || laeuft === e.recht || (an && gesperrt(e)) || e.recht === "rechte.write"}
+                  <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an} aria-label={tt(e.label)}
+                    disabled={!darf || laeuft.includes(e.recht) || (an && gesperrt(e)) || e.recht === "rechte.write"}
                     onChange={(ev) => umschalten(e, ev.target.checked)} style={{ marginTop: 3 }} />
                   <div style={{ minWidth: 0 }}>
                     <div><b>{tt(e.label)}</b> <code className="muted" style={{ fontSize: "0.8em" }}>{e.recht}</code></div>
