@@ -82,7 +82,7 @@ export function tankBudgetVon(entscheidung) {
   if (t) {
     const teile = [t.anreiseEuro, t.lokaleFahrtenEuro, t.abreiseEuro]
       .filter((x) => x != null && Number.isFinite(Number(x))).map(Number);
-    if (teile.length) return teile.reduce((a, b) => a + b, 0);
+    if (teile.length) return Math.round(teile.reduce((a, b) => a + b, 0) * 100) / 100;
   }
   if (e.budgetEuro != null && Number.isFinite(Number(e.budgetEuro))) return Number(e.budgetEuro);
   return null;
