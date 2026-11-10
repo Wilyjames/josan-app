@@ -1150,7 +1150,7 @@ const _dokumentationRepositoryRoh = {
     // qui pointe sur un fichier absent serait pire que pas d'entrée).
     let dateiId = null, dateiName = eintrag.dateiName || dokMitNummer.dateiname || "Josan_Dokumentation.pdf";
     let stueckAbgelegt = null;
-    let stueck = null;
+    let stueck;   // audit2 restes R6 : le `null` initial n'était jamais lu (écrasé dès la première ligne du try ; le catch pose le sien)
     try {
       // ⑮ : la pièce déposée porte SON numéro. Les octets qu'on nous tend ne
       // valent que si la pièce dessinée le portait déjà ; sinon on redessine
