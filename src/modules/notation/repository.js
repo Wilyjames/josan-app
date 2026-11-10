@@ -970,7 +970,7 @@ const kv = {
       // dos de quelqu'un sans plus jamais lui demander sa version.
       try { await notificationsRepository.zurueckziehen(MELDUNG_ISSUE(id, mitarbeiterId)); }
       catch (e) { console.warn("[notation] Meldung zurückziehen", e); }
-      if (neu.status === "offen") await bitteUmStellungnahme(neu, mitarbeiterId);
+      if (neu.status === "offen" && unbeantwortetVon(neu).includes(mitarbeiterId)) await bitteUmStellungnahme(neu, mitarbeiterId);   // mod-notation 1111 ③ : sa version est déjà au dossier (S65) — on ne la lui réclame pas une seconde fois
     }
     return neu;
   },
