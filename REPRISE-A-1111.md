@@ -1,5 +1,7 @@
 # REPRISE PAR A DE TOUTES LES FENÊTRES DU COORDINATEUR session_01UVC4SsMGAjbDYWFiz6cwMd (ordre de Wilfrid, 10.11 ~22:20Z)
 
+> ⚠ PÉRIMÉ en partie (A, 10.11 22:50Z) : le train 27+28 a été DÉPLOYÉ (coord/train-ecrans-5 @de4da92466, index-C05JbMFv.js) et ses 9 migrations sont en PROD. La référence à jour est PASSATION-COORDINATEUR-1111.md. A reprend au signal de Wilfrid, pas avant.
+
 A reprend la main sur les trains ET sur tous les lots ouverts. Mesuré par A sur origin le 10.11 vers 22:20Z.
 Les sessions de l'autre compte ne sont pas joignables depuis A : le seul lien est git et ce dépôt.
 
