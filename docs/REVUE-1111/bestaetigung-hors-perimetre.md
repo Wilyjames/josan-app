@@ -13,3 +13,6 @@
 
 ## H3 — D7, part App.jsx
 - `src/legacy/App.jsx:20705-20723` (`antworte`) avale l'échec (`catch(err){toast(err.message,"err");}`) et ne rend rien : la carte ne peut pas savoir si sa réponse a passé. La revue a corrigé dans la carte (le motif reste jusqu'à ce que le statut enregistré soit la réponse envoyée). Proposition, si un jour on touche cette ligne : rendre `true` après le toast de succès et `false` dans le `catch`, sans changer le nombre de lignes.
+
+## H4 — rouge déjà présent sur la base (domaine dokumentation)
+- `src/modules/dokumentation/__tests__/buecher.test.js` « le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime » : `expected '175.885,22 €' to be '130.830,00 €'` (Kosten). Rouge à l'identique sur `claude/coord-trains-27-28-pamhni` sans aucun changement de la revue (worktree détaché, joué seul, `--maxWorkers=1`). Hors périmètre bestaetigung : à la fenêtre dokumentation.
