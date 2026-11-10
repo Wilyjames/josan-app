@@ -45,7 +45,7 @@ export const HEIM_ABTEILUNG = Object.freeze({
   verfuegbarkeit_abfragen: "einsatzleitung",
   aushang_lesebestaetigung: "einsatzleitung",
   checkliste: "einsatzleitung",
-  wochenplan_senden: "einsatzleitung",
+  wochenplan_senden: "einsatzleitung", erinnerung: "einsatzleitung", dokument_anfordern: "einsatzleitung",   // F08 (11.11) : les deux types du serveur (270100) sans entrée dans ANFORDERUNG_TYP
 });
 
 const ziel = (label, tab, pri = true) => ({ label, ziel: tab, pri });
@@ -53,8 +53,8 @@ const antwort = (label, a, pri) => ({ label, antwort: a, pri });
 
 /** Une Anforderung brute (team_fuer_dich_lesen.offen[i]) → carte de chat. */
 export function anforderungKarte(a) {
-  if (!a || !a.id || !ANFORDERUNG_TYP[a.typ]) return null;
-  const t = ANFORDERUNG_TYP[a.typ];
+  if (!a || !a.id || !(ANFORDERUNG_TYP[a.typ] || (HEIM_ABTEILUNG[a.typ] && s(a.titel)))) return null;   // F08 : erinnerung / dokument_anfordern → titre du serveur
+  const t = ANFORDERUNG_TYP[a.typ] || { ma: s(a.titel), fluss: null };
   const d = a.details && typeof a.details === "object" ? a.details : {};
   const f = a.faelligkeit || {};
   const von = s(a.von_name);
@@ -72,7 +72,7 @@ export function anforderungKarte(a) {
   return {
     id: a.id, quelle: "anforderung", art: a.typ,
     titel: t.ma,
-    zeilen: [von ? "Von " + von : "Von der Disposition", s(d.text)].filter(Boolean),
+    zeilen: [von ? "Von " + von : "Von der Disposition", s(d.dokument) && "Dokument: " + s(d.dokument), s(d.text)].filter(Boolean),
     frist: s(f.etikett), dringend: f.gruppe === "dringend" || !!f.ueberfaellig,
     erinnert: Number(a.erinnert_zahl) > 0,
     konv: s(d.konv) || null, abteilung: HEIM_ABTEILUNG[a.typ] || null,
