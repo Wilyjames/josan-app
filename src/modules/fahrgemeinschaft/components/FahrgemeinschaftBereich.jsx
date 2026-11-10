@@ -28,7 +28,7 @@ import { sGet } from "../../../lib/storage.js";
 import FgVorschlaege from "./FgVorschlaege.jsx";
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
-import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-10
+import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -64,7 +64,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const [seg, setSeg] = useState(startSeg);
   const [datum, setDatum] = useState(heute());
   const [form, setForm] = useState({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
-  const [zustieg, setZustieg] = useState(null); // { fahrtId, maId }
+  const [zustieg, setZustieg] = useState(null); const [einmal] = useState(() => einmalSperre()); // { fahrtId, maId } ; audit 11.11.2026 : un geste à la fois (double tap)
   // 04.09.2026, R7 — la Fahrt en cours de correction : { id, fahrerId,
   // fahrzeugId, abfahrtZeit, abfahrtOrt }. Une seule à la fois.
   const [bearbeiten, setBearbeiten] = useState(null);
@@ -239,7 +239,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
 
   const maName = (id) => ((alleMitarbeiter.find((m) => m.id === id) || {}).name) || id || "";
 
-  const anlegen = async () => {
+  const anlegen = () => einmal("anlegen", async () => {
     try {
       // n°151 — LE DÉCLENCHEUR MANQUANT. La règle 7 du module dit « sans
       // Führerschein VALIDE, personne ne conduit », `fuehrerscheinStatus`
@@ -277,7 +277,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
       setForm({ baustelle: "", abfahrtOrt: "", abfahrtZeit: "", zielOrt: "", fahrerId: "", fahrzeugId: "", plaetze: "", mehrfahrzeugGrund: "" });
       toast && toast(tt("Fahrt angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
-  };
+  });
 
   const offeneProbleme = probleme.filter((p) => p.status === "offen").length; const tagVorschlaege = vorschlaege.filter((v) => v.datum === datum).length; const fgGeladen = q.isSuccess && qV.isSuccess && qP.isSuccess; const fgGruppe = bereichVonSeg(FG_BEREICHE, seg, "planen");   // 03.11 · Ressort Fahrgemeinschaften : Kopf + Bereiche, nur schon gerechnete Zahlen
 
@@ -418,12 +418,12 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                       <option value="">{tt("— Mitarbeiter —")}</option>
                       {mitarbeiter.filter((m) => m.id !== f.fahrerId).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
                     </JosanWahl></label>
-                    <button className="btn-prim fp-einst-btn" data-anker="fg-einsteigen" data-id={f.id} data-wert="einsteigen" onClick={async () => {
+                    <button className="btn-prim fp-einst-btn" data-anker="fg-einsteigen" data-id={f.id} data-wert="einsteigen" disabled={!zustieg.maId} onClick={() => einmal("einsteigen:" + f.id, async () => {
                       try {
                         await fahrgemeinschaftRepository.einsteigen(f.id, { maId: zustieg.maId, name: maName(zustieg.maId), ...recht }, akteur);
                         setZustieg(null); toast && toast(tt("Eingestiegen ✓"));
                       } catch (e) { toast && toast(e.message, "err"); }
-                    }}>{tt("Einsteigen")}</button>
+                    })}>{tt("Einsteigen")}</button>
                     <button className="btn-ghost sm" onClick={() => setZustieg(null)}>{tt("Abbrechen")}</button>
                   </>
                   : darfIchSchreiben && <button className="btn-ghost sm" onClick={() => setZustieg({ fahrtId: f.id, maId: "" })}>+ {tt("Mitfahrer")}</button>}

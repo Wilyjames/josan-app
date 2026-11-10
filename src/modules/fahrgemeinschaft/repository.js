@@ -281,7 +281,7 @@ const _roh = {
   async einsteigen(id, { maId, name, rolle = null, schreibRechte = null } = {}, akteur) {
     // VT10F-G4-001 — le droit AVANT le magasin.
     const rfEinsteigen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
-    if (rfEinsteigen) throw new Error(rfEinsteigen);
+    if (rfEinsteigen) throw new Error(rfEinsteigen); werPruefen(maId, name);   // 11.11.2026 : personne choisi = personne ne monte (fgTueren1111.js ①)
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fahrt nicht gefunden.");
@@ -567,7 +567,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
   fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId } from "./glocken.js";
-import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js";
+import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -811,7 +811,7 @@ const _fahrgemeinschaften = {
     const schonBestaetigt = fg.id
       ? alt.find((x) => x && x.quelleVorschlagId === fg.id && x.status === "Bestätigt")
       : null;
-    if (schonBestaetigt) return schonBestaetigt;
+    if (schonBestaetigt && await rejeuErledigt(schonBestaetigt, fg, null, akteur, "bestätigt")) return schonBestaetigt;   // 11.11.2026 : le rejeu se juge sur la file (fgTueren1111.js ④, aide en fin de fichier)
     // Règles 9/10 : personne dans deux FG confirmées de la même journée.
     pruefeKollision(alt, fg, null);
     await monatSperrePruefen(fg.datum, "Fahrgemeinschaft bestätigen");
@@ -848,9 +848,9 @@ const _fahrgemeinschaften = {
     const schonAbgelehnt = daten && daten.id
       ? alt.find((x) => x && x.quelleVorschlagId === daten.id && x.status === "Abgelehnt")
       : null;
-    if (schonAbgelehnt) return schonAbgelehnt;
+    if (schonAbgelehnt && await rejeuErledigt(schonAbgelehnt, daten, grund, akteur, "abgelehnt")) return schonAbgelehnt;   // 11.11.2026 : idem
     await monatSperrePruefen(daten && daten.datum, "Fahrgemeinschaft ablehnen");
-    const neu = { ...daten, id: rid(), status: "Abgelehnt", ablehnGrund: clean(grund),
+    const neu = { ...ohnePrivatadressen(daten), id: rid(), status: "Abgelehnt", ablehnGrund: clean(grund),   // 11.11.2026 : §12, fgTueren1111.js ②
       quelleVorschlagId: daten.id || null, abgelehntVon: akteur || null, ts: new Date().toISOString() };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: [...alt, neu] });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "abgelehnt", akteur,
@@ -967,7 +967,7 @@ const _fahrgemeinschaften = {
     if (fg.status !== "Abgelehnt")
       throw new Error(`Diese Fahrgemeinschaft ist nicht abgelehnt (Status: ${fg.status}).`);
     await monatSperrePruefen(fg.datum, "Ablehnung aufheben");
-    const kandidat = { ...fg, status: "Bestätigt" };
+    simulationPruefen(fg); const kandidat = { ...ohnePrivatadressen(fg), status: "Bestätigt" };   // 11.11.2026 : §4 et §12, fgTueren1111.js ②③
     pruefeKollision(alt, kandidat, id);
     const neu = { ...kandidat, ablehnGrund: null, abgelehntVon: null,
       ablehnungAufgehobenVon: akteur || null, ablehnungAufgehobenGrund: clean(grund),
@@ -1249,7 +1249,7 @@ const _fahrgemeinschaften = {
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     const wer = maId || norm2(name);
-    if (!wer) throw new Error("Wer bestätigt?");
+    if (!wer) throw new Error("Wer bestätigt?"); if (!fgIstDabei(fg, { maId, name })) throw new Error(FG_NICHT_DABEI);   // 11.11.2026 : fgTueren1111.js ⑤
     // 17.09.2026 (Gate Sweep ⑦) — « ich komme » deux fois n'est pas deux
     // réponses : la seconde rend la pièce telle quelle, sans trace de plus.
     if (fg.empfangen && fg.empfangen[wer]) return fg;
@@ -1662,7 +1662,7 @@ export const fgProblemRepository =
   wache: torWache("fahrgemeinschaft"),
 });
 
-const norm2 = (s) => String(s || "").trim().toLowerCase();
+const norm2 = (s) => String(s || "").trim().toLowerCase(); async function rejeuErledigt(schon, daten, grund, akteur, wort) { const r = entscheidungsRejeu(schon, await _vorschlaege.liste(), daten, grund); if (r === "reste") await fgVorschlagRepository.entfernen(daten.id, akteur, wort); return r !== "neu"; }   // audit 11.11.2026 · fgTueren1111.js ④
 
 /** Règles 9/10 — personne dans deux Fahrgemeinschaften CONFIRMÉES le même
  *  jour. `ausserId` : la FG en cours de modification ne se heurte pas à
