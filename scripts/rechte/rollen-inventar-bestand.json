@@ -3,11 +3,11 @@
  "basis": "de20c45fb",
  "auftrag": "#36 6494173344",
  "zaehler": {
-  "tor": 55,
+  "tor": 53,
   "admin_fest": 16,
   "empfaenger": 64,
   "kein_recht": 24,
-  "standardliste": 29,
+  "standardliste": 30,
   "zuordnung": 22
  },
  "stellen": [
@@ -2414,18 +2414,9 @@
     "material",
     "einsatzleiter"
    ],
-   "einordnung": "tor",
-   "recht": "neu: material.miete_geld (Sicht der Mietbeträge ; Recht in role_permissions noch anzulegen)",
-   "notiz": "Mietmaterial (Train 28, Auftrag Wilfrid 10.11.2026) : Beträge nur für die Geld-Profile ; Teamleiter und QM sehen die Verfolgung ohne € (Regel der Wochenbilanz) ; nur Sicht, kein Schreibrecht"
-  },
-  {
-   "sig": "src/modules/material/miete.js#verwendung#MIETE_GELD_ROLLEN.includes(drole)#1",
-   "art": "verwendung",
-   "ort": "src/modules/material/miete.js:334",
-   "rollen": [],
-   "einordnung": "tor",
-   "recht": "neu: material.miete_geld (Sicht der Mietbeträge ; Recht in role_permissions noch anzulegen)",
-   "notiz": "mieteGeldSicht : unbekanntes Profil sieht keinen Betrag"
+   "einordnung": "standardliste",
+   "recht": "bestehend: material.miete_geld (role_permissions, Saat 20261111109000 — dieselben fünf Profile)",
+   "notiz": "Rückfall an rechtOderStandard (mieteGeldSicht) — Lot J 11.11.2026 : die Liste ist nur noch Saat und Rückfall vor der Migration ; das Recht entscheidet"
   }
  ],
  "nachtraege": [
@@ -2476,6 +2467,12 @@
    "basis": "coord/train-ecrans-5 — train 28 (a/miet-material-1011 ae337a4cff)",
    "stellen": 2,
    "grund": "Mietmaterial : MIETE_GELD_ROLLEN — neue Sicht-Liste eines neuen Bereichs, kein bestehendes Recht entzogen oder gelockert ; Schuld notiert : in ein Recht material.miete_geld (role_permissions) überführen — tor"
+  },
+  {
+   "am": "2026-11-11",
+   "basis": "claude/coord-trains-27-28-pamhni @ d27b867a57 — Lot J (a/lot-j-geld-sicht-1111)",
+   "stellen": -1,
+   "grund": "Schuld beglichen : material.miete_geld ist ein Recht in role_permissions (Migration 20261111109000, Saat = MIETE_GELD_ROLLEN, Parität in der Bank lot-j-geld-sicht) ; mieteGeldSicht fragt rechtOderStandard — die Konstante wird Standardliste, die Verwendung .includes(drole) entfällt (tor 55 → 53, standardliste 29 → 30)"
   }
  ]
 }

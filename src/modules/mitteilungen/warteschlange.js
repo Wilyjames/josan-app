@@ -25,7 +25,7 @@
 //  die bestehende Ansicht). Nur die Nachricht hat eine Antwort direkt hier,
 //  über denselben Faden-Baustein wie der Posteingang.
 // ============================================================
-import { kannBearbeiten } from "../antraege/logic.js";
+import { kannBearbeiten, vorschussBetragSichtbar } from "../antraege/logic.js";
 import { abwesenheitUnentschieden } from "../abwesenheit/logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";
 import { darfSchreiben, msgTopic } from "../../lib/roles.js";
@@ -227,7 +227,7 @@ function ausSonstigen(antraege, drole, jetzt) {
     && !SONSTIGE_ERLEDIGT.has(clean(a.status)) && !WARTET_AUF_ANDERE.has(clean(a.status)) && kannBearbeiten(drole, a.typ))
     .map((a) => {
       const ref = a.schichtRef || {};
-      const betrag = a.typ === "vorschuss" && Number.isFinite(Number(a.betrag)) && a.betrag != null
+      const betrag = a.typ === "vorschuss" && Number.isFinite(Number(a.betrag)) && a.betrag != null && vorschussBetragSichtbar(drole)
         ? euro(a.betrag) : "";
       const genehmigt = clean(a.status) === "genehmigt";
       return zeile("antrag", {

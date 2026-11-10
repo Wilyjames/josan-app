@@ -59,7 +59,7 @@ import { unternehmensbuch } from "./buecher/unternehmen.js";
 import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.js";
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
-import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js";
+import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js"; import { dokuGeldSperre } from "../../lib/geldSicht.js";
 import { liestGesundheit } from "../verwaltung/medizinSicht.js"; import { baustellenPersonal } from "../../lib/einsatzbereich.js";   // EXT-15
 
 export const DOKU_DOMAENE = "dokumentation";
@@ -1359,7 +1359,7 @@ const _dokumentationRepositoryRoh = {
     if (fehler) throw new Error(fehler);
     const ziel = empfaengerVon(an);
     if (!ziel) throw new Error("Empfänger fehlt — Geschäftsführung, Teamleiter oder Administrator");
-    if (!datei || !datei.data) throw new Error("Kein Dokument zum Senden");
+    if (!datei || !datei.data) throw new Error("Kein Dokument zum Senden"); { const geldSperre = dokuGeldSperre({ abteilungId, an, variante }); if (geldSperre) throw new Error(geldSperre); }   // LOT J 11.11 (F2) : geld_sicht.doku EIN → un Geld-Buch sans Fassung « ohne Beträge » ne part pas vers un destinataire sans montants
     const abteilung = abteilungVon(abteilungId);
     const sp = spanne || periodeSpanne({});
     const titel = `Dokumentation ${abteilung.label} — ${sp.label || sp.schluessel}`;

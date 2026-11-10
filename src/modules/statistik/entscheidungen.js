@@ -12,7 +12,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js"; import { potenzialBetragFuer } from "../../lib/geldSicht.js";   // LOT J 11.11 (F1)
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -113,7 +113,7 @@ const _entscheidungen = {
       typ: "statistik_entscheidung", prioritaet: "wichtig",
       titel: `Entscheidung nötig: ${e.baustelle}`,
       text: `${e.problem} — Vorschlag: ${e.massnahme}`
-        + (e.potenzialKosten || e.potenzialErloes
+        + ((e.potenzialKosten || e.potenzialErloes) && potenzialBetragFuer(daten.verantwortlichDrole || BEREICH_DROLE[clean(daten.bereich)] || "einsatzleiter")   // LOT J 11.11 (F1) : geld_sicht.potenzial EIN → le montant seulement vers qui ouvre la Rentabilität
           ? ` (Potenzial ${euro((e.potenzialKosten + e.potenzialErloes).toFixed(0))}/Monat)` : ""),
       ziel: { view: "rentab" } });
     return e;

@@ -15,7 +15,7 @@ import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
-import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
+import { rechtOderStandard } from "../../lib/rechteSpeicher.js"; import { geldSichtAn, vorschussBetragRecht } from "../../lib/geldSicht.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 import { ALLE_PROFILE, DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
 import { einreichenAbteilungLabel, einreichenEmpfaengerRollen } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
 
@@ -400,7 +400,7 @@ export const kreisGlockenIds = (basis, altLeser = null) =>
 
 // n°96 : « tout doit être visible par ces Abteilungen (Verwaltung,
 // Einsatzplanung, Lohn) » — la VISIBILITÉ est plus large que la décision.
-const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];   /* audit 10.11 Écrans M2 — G40 (Wilfrid 09.11) : « l'Einsatzleitung ne voit EN AUCUN CAS les salaires ». Elle voit qu'un Vorschuss existe (n°96), JAMAIS son montant : carte, corbeille, recherche, boîte de décision et cloche le taisent. */ export const VORSCHUSS_BETRAG_NIE = ["einsatzleiter"]; export const vorschussBetragSichtbar = (drole) => !VORSCHUSS_BETRAG_NIE.includes(String(drole || ""));
+const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];   /* audit 10.11 Écrans M2 — G40 (Wilfrid 09.11) : « l'Einsatzleitung ne voit EN AUCUN CAS les salaires ». Elle voit qu'un Vorschuss existe (n°96), JAMAIS son montant : carte, corbeille, recherche, boîte de décision et cloche le taisent. */ export const VORSCHUSS_BETRAG_NIE = ["einsatzleiter"]; export const vorschussBetragSichtbar = (drole) => !VORSCHUSS_BETRAG_NIE.includes(String(drole || "")) && (!geldSichtAn("vorschuss") || vorschussBetragRecht(String(drole || "")));   /* LOT J 11.11 : interrupteur geld_sicht.vorschuss EIN → le droit antraege.vorschuss_betrag_sehen décide (docs/schalter/geld-sicht.md) ; AUS → comme avant */
 export function sichtbarTyp(drole, typ) {
   return rechtOderStandard("sonder.antraege_alle_sehen", drole, SICHTBAR_ALLE) || kannBearbeiten(drole, typ);   // W4 · 27.10.2026 : `sonder.antraege_alle_sehen`
 }
