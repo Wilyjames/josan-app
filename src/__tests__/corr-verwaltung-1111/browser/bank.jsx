@@ -10,6 +10,7 @@
 //    ?szene=gelesen MaDokumente seul, `vw.maDokumente` = [] (lu, vide)
 //    ?szene=gefallen MaDokumente seul, [] rendu par une lecture TOMBÉE
 //    ?szene=langsam MaDokumente seul, un enregistrement qui dure (réseau lent)
+//    ?szene=vorschau VerwaltungBereich + un plan : une Schicht d'Anna dans 8 à 14 jours, son titre échu la veille
 // ============================================================
 import { createRoot } from "react-dom/client";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -49,6 +50,19 @@ const vwSzene = (maDokumente, typen = [TYP]) => ({ laedt: false, dokumentTypen: 
   dokumentPruefen: ruf("dokumentPruefen"), dokumentAnfordern: ruf("dokumentAnfordern"), funktionenSetzen: ruf("funktionenSetzen"),
   medizinischOeffnen: ruf("medizinischOeffnen"), refresh: () => {} });
 
+// La semaine PROCHAINE (lundi UTC), Anna planifiée du lundi au vendredi ; son titre échoit le dimanche d'avant.
+const montag = (() => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() + ((8 - d.getUTCDay()) % 7 || 7)); return d; })();
+const leerTag = () => ({ uhrzeit: "", kunde: "", anr: "", ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "" });
+const woche = () => {
+  const b = { addr: "", rechnr: "", titles: Array(7).fill("Musterstadt"), days: Array(7).fill(null).map(() => leerTag()), pers: [], mat: [] };
+  for (let d = 0; d < 5; d++) b.days[d] = { ...b.days[d], uhrzeit: "22:00 - 06:00", kunde: "Musterkunde" };
+  const pz = { perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
+  for (let d = 0; d < 5; d++) pz.perDay[d] = { funktion: "150 SA", gemeldet: "Anna Probe", abgerechnet: "", auto: "x" };
+  b.pers.push(pz);
+  return { tag: "bank-woche", monday: montag.toISOString(), blocks: [b] };
+};
+const QUALIS = [{ id: "q-anna", maId: "m-anna", name: "Probeschein Sakra", ablauf: new Date(montag.getTime() - 86400000).toISOString().slice(0, 10) }];
+
 if (szene === "gefallen") leseFehlerMelden("state:verwaltung", { status: 0, message: "Failed to fetch" });
 
 function Bank() {
@@ -58,7 +72,8 @@ function Bank() {
       akteur="Verwaltung" unterzeichner="Vera Probe" rolle="verwaltung" einstellungen={REGEL} />;
   else
     schirm = <VerwaltungBereich view="dokumente" drole="verwaltung" mitarbeiter={MA} toast={toast}
-      akteur="Verwaltung" unterzeichner="Vera Probe" einstellungen={{ mitarbeiter: MA }} />;
+      akteur="Verwaltung" unterzeichner="Vera Probe" einstellungen={{ mitarbeiter: MA }}
+      {...(szene === "vorschau" ? { weeks: [woche()], qualis: QUALIS, onVorschauAktion: (a) => { window.__bank.rufe.push({ name: "onVorschauAktion", a: [a.code, a.ziel] }); } } : {})} />;
   return (
     <QueryClientProvider client={queryClient}>
       <style>{css}</style>

@@ -17,6 +17,9 @@
 //      « Wird gespeichert … » au lieu de rester muet ; le double tap n'envoie
 //      toujours qu'une fois. (Le délai lui-même vient des reprises du client
 //      réseau, src/supabase.js l.60 — hors de ce dossier, décrit au rapport.)
+//  F3  (parcours 076, part de l'écran) « Erneuerung prüfen » dans la Vorschau
+//      ouvre l'Unterlagenkasten de la personne nommée ; l'hôte reçoit toujours
+//      l'action. (La part de la coque, App.jsx:6072, est à un autre lot.)
 //  ④   « Pflichtfeld ausfüllen: Dokumenttyp », « Vorschau: » — pas d'espace
 //      avant le deux-points (Dokumente, Register ; le même mot du refus Medizin
 //      est corrigé aussi, mais son bouton est grisé avant : injouable à l'écran).
@@ -181,6 +184,19 @@ describe("Correctifs Verwaltung · Dokumente & Befähigungen", () => {
     await page.evaluate(() => window.__bank.los());
     await expect.poll(() => toasts(page).then((t) => t.join("|")), { timeout: 10000 }).toContain("Dokument gespeichert");
     expect(await knopf.count(), "le formulaire se ferme après la réponse").toBe(0);
+    expect(fehler).toEqual([]);
+    await page.close();
+  }, 180000);
+
+  it("P076-F3 « Erneuerung prüfen » : der Unterlagenkasten der genannten Person öffnet sich, der Gastgeber erhält die Aktion", async () => {
+    const { page, fehler } = await oeffnen("vorschau");
+    const knopf = page.locator('[data-anker^="vorschau.verwaltung.aktion.erneuerung_pruefen."]').first();
+    await expect.poll(() => knopf.count(), { timeout: 20000 }).toBe(1);
+    expect(await page.locator('[data-anker="verwaltung.dokument"]').count(), "avant le clic, aucun dossier n'est ouvert").toBe(0);
+    await knopf.click();
+    await expect.poll(() => page.locator('[data-anker="verwaltung.dokument"]').count(), { timeout: 10000 }).toBe(1);
+    expect(await page.locator('[data-anker="verwaltung.dokument"]').first().textContent(), "le dossier d'Anna Probe, celui que la Vorschau nomme").toContain("Testschein Sicherung");
+    expect(await page.evaluate(() => window.__bank.rufe.filter((r) => r.name === "onVorschauAktion").map((r) => r.a[0]))).toEqual(["erneuerung_pruefen"]);
     expect(fehler).toEqual([]);
     await page.close();
   }, 180000);
