@@ -28,7 +28,7 @@ import { sGet } from "../../../lib/storage.js";
 import FgVorschlaege from "./FgVorschlaege.jsx";
 import FgNichtOptimiert from "./FgNichtOptimiert.jsx";
 import FgProbleme from "./FgProbleme.jsx";
-import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
+import FgStatistik from "./FgStatistik.jsx"; import { FG_NUR_LESEN, mitfahrerEinsetzen, teilErfolgSatz } from "../fgSchreibweg.js"; import { einmalSperre, tagDe } from "../fgTueren1111.js";   // 30.10.2026 · audit 07-B-03, B-10
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -104,7 +104,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   const fahrtWiederherstellen = async (f) => {
     const a = await frage({
       titel: tt("Fahrt wiederherstellen — warum?"),
-      text: `${f.datum} · ${f.baustelle} · ${f.fahrerName || "—"}`,
+      text: `${tagDe(f.datum)} · ${f.baustelle} · ${f.fahrerName || "—"}`,
       details: tt("Die Fahrt kehrt genau so zurück, wie sie war — mit Fahrer und Mitfahrern. Der Vorgang steht im Verlauf."),
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
       okLabel: tt("Wiederherstellen") });
@@ -552,7 +552,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
                 colonne fixe, la pièce au milieu, sa trace en sous-ligne. */}
             {papierkorb.map((f) => (
               <div key={f.id} className="drow">
-                <span className="w150 dchip"><span className="wchip slate">🗑 {f.datum}</span></span>
+                <span className="w150 dchip"><span className="wchip slate">🗑 {tagDe(f.datum)}</span></span>
                 <span className="grow">{f.baustelle} · {f.fahrerName || "—"} · {(f.mitfahrer || []).length} 👥
                   <span className="fns drow-sub">{tt("gelöscht von")} {f.geloeschtVon || "—"}{f.geloeschtGrund ? ` · ${f.geloeschtGrund}` : ""}</span></span>
                 {darfIchSchreiben && <button className="linkbtn no-print" data-anker="fg-fahrt-wiederherstellen" data-id={f.id}
@@ -563,7 +563,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
 
           {/* ---------- Neue Fahrt ---------- (07-B-03 : seulement pour qui écrit) */}{!darfIchSchreiben && <div className="hint no-print" data-testid="fg.nur-lesen" style={{ marginTop: 14 }}>{tt(FG_NUR_LESEN)}</div>}
           {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
-            <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Fahrt")} · {datum}</b></div>
+            <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Fahrt")} · {tagDe(datum)}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
               <label className="f2">{tt("Ziel (Baustelle)")}
                 <input className="inp" list="fg-baustellen" value={form.baustelle}

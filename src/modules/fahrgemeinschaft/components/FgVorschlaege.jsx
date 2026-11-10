@@ -15,7 +15,7 @@ import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
 import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js";
-import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { analyseMarke, analyseGiltFuer } from "../fgTueren1111.js";   // audit 11.11.2026
+import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { analyseMarke, analyseGiltFuer, tagDe } from "../fgTueren1111.js";   // audit 11.11.2026
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
 // lien court de l'autre, partout où il s'affiche.
 import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
@@ -640,7 +640,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                           await fahrgemeinschaftenRepository.statusSetzen(f.id, "Beendet", akteur, grund);
                           toast && toast(tt("Beendet — bleibt dokumentiert"));
                         },
-                        { text: `🚗 ${f.baustelle} · ${f.datum} · ${(f.fahrer && f.fahrer.name) || "—"}`
+                        { text: `🚗 ${f.baustelle} · ${tagDe(f.datum)} · ${(f.fahrer && f.fahrer.name) || "—"}`
                             + ` + ${(f.mitfahrer || []).length} 👷`,
                         details: tt("Fahrer und Mitfahrer werden wieder frei, die Ersparnis dieser Fahrt läuft nicht weiter.") + "\n"
                             + tt("Rückgängig: ↺ wieder aktivieren — die Regeln 9/10 werden dann neu geprüft.") })}>
