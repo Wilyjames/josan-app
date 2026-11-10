@@ -43,7 +43,7 @@ async function zeitraumEintragen(drole) {
   setVerlaufAkteur({ name: "Bank " + drole, rolle: drole, drole });
   const gesagt = [];
   const sage = (t, art) => gesagt.push([art || "ok", t]);
-  let e = null;
+  let e;
   try {
     // Les mêmes appels, dans le même ordre, que Zeiterfassung.jsx l.641-648.
     e = await zeitbefundRepository.abwesenheitEintragen({ person: { name: MA.name }, maId: MA.id, art: "urlaub",
