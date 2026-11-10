@@ -94,7 +94,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
           <option value="alle">{tt("Alle Rechte")}</option>
           {Object.entries(ART_LABEL).map(([k, v]) => <option key={k} value={k}>{tt(v)}</option>)}
         </JosanWahl>
-        <input className="inp" type="search" placeholder={tt("Suchen …")} value={suche}
+        <input className="inp" type="search" placeholder={tt("Suchen …")} aria-label={tt("Rechte suchen")} value={suche}
           onChange={(ev) => setSuche(ev.target.value)} style={{ flex: "1 1 160px", minWidth: 0 }} />
         <label className="chk" style={{ flex: "1 1 220px", minWidth: 0 }}>{/* 30.10.2026 · K1-LOHN-AZK-CSS (Inhaber, Foto 4) : la légende en majuscules (.lbl) ne pouvait pas se replier et sortait du cadre à droite. Case + texte (.chk), le texte dans un span qui se replie, la ligne peut rétrécir. */}
           <input type="checkbox" checked={nurVorschau} onChange={(ev) => setNurVorschau(ev.target.checked)} />
@@ -113,7 +113,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
               const andere = rollenMitRecht(e.recht).filter((r) => r !== rolle);
               return (
                 <li key={e.recht} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-                  <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an}
+                  <input type="checkbox" data-anker={"recht." + e.recht + "." + rolle} checked={an} aria-label={tt(e.label)}
                     disabled={!darf || laeuft.includes(e.recht) || (an && gesperrt(e)) || e.recht === "rechte.write"}
                     onChange={(ev) => umschalten(e, ev.target.checked)} style={{ marginTop: 3 }} />
                   <div style={{ minWidth: 0 }}>
