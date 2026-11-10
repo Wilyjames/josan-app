@@ -472,7 +472,7 @@ function SeitenAbdeckungInhalt({ abdeckung, start = {} }) {
                   <span key={sp} data-spalte={sp} data-stand={r.z}>{SYMBOL[r.z]} {spaltenName(sp)}: {zustandWort(r.z)}
                     <span className="fns"> {r.z === "gruen" ? fremdText(beweisLang(c.beweis))
                       : r.z === "ohne" ? tt("nur lesende Tore")
-                      : r.z === "rot" ? (zustandZusatz(r) || [fremdText(c.beweis.statut) || tt("Status fehlt"), fremdText(beweisLang(c.beweis))].join(" · "))
+                      : r.z === "rot" ? (zustandZusatz(r) || [fremdText(((c && c.beweis) || {}).statut) || tt("Status fehlt"), fremdText(beweisLang(c && c.beweis))].join(" · "))
                         : (c && c.fehlt ? `${tt("fehlt")}: ${c.fehlt}` : "")}</span></span>
                 );
               })}
