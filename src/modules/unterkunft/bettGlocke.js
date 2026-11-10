@@ -1,0 +1,27 @@
+// ============================================================
+//  11.11.2026 · MOD-UNTERKUNFT-1111 — LA CLOCHE « BETT DOPPELT BELEGT » ET
+//  SA SORTIE. Hors de repository.js : ce fichier-là est cité par numéro de
+//  ligne (sim5-t6u-cascade-16 ⑨), il ne grandit pas.
+// ============================================================
+import { bettKonflikte } from "./logic.js";
+import { notificationsRepository } from "../notifications/repository.js";
+/* ============================================================
+ *  « BETT DOPPELT BELEGT » SURVIVAIT À SON PROBLÈME.
+ *  La cloche `uk-bett-doppelt:<haus>:<belegung>` se posait à `belegen` et à
+ *  `belegungAendern`, et ne se retirait NULLE PART : changer de lit,
+ *  raccourcir, sortir ou retirer le séjour la laissait sonner. Même règle
+ *  que `raeumeHausDoppelt` (n°315, « l'avis meurt avec son problème »), et
+ *  des DEUX côtés : le séjour qu'on touche ET ceux qui partageaient son lit
+ *  (la cloche a pu être posée sur le jumeau, saisi en second).
+ *  `uAlt` : la maison AVANT le geste ; `uNeu` : après (`null` = séjour retiré).
+ * ============================================================ */
+export async function raeumeBettDoppelt(uAlt, uNeu, belegungId) {
+  const vorher = ((uAlt && uAlt.belegungen) || []).find((b) => b && b.id === belegungId);
+  const ziele = [belegungId, ...(vorher ? bettKonflikte(uAlt, vorher, { ausser: belegungId }).map((k) => k.belegungId) : [])];
+  for (const bid of ziele) {
+    const b = ((uNeu && uNeu.belegungen) || []).find((x) => x && x.id === bid);
+    if (b && bettKonflikte(uNeu, b, { ausser: bid }).length) continue;
+    try { await notificationsRepository.zurueckziehen(`uk-bett-doppelt:${(uAlt || uNeu).id}:${bid}`); }
+    catch (e) { console.warn("[unterkunft] Bett-doppelt zurückziehen", e); }
+  }
+}

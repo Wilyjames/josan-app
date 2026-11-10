@@ -46,7 +46,8 @@ export async function vertragZurFiche(u, form, akteur, vertraege = null) {
   const liste = Array.isArray(vertraege) ? vertraege : await unterkunftVertragRepository.liste();
   const lebend = lebenderVertrag(u.id, liste);
   if (lebend) return lebend;
-  return unterkunftVertragRepository.anlegen({ ...v, unterkunftId: u.id, clientRequestId: `uk-anlage:${u.id}` }, akteur);
+  const tote = liste.filter((x) => x && x.unterkunftId === u.id).length;   // MOD-1111 : après un storno ou une fin, la fiche corrigée est un acte NEUF — clef neuve, sinon la porte rend le bail mort
+  return unterkunftVertragRepository.anlegen({ ...v, unterkunftId: u.id, clientRequestId: `uk-anlage:${u.id}` + (tote ? `:${tote}` : "") }, akteur);
 }
 
 /** Le contrat VIVANT (ni storniert ni beendet) de la maison, ou `null`. */
