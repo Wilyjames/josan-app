@@ -26,11 +26,11 @@ import {
   // 16.10.2026 · BUGS-947 (S091-2) — l'heure murale de Berlin → l'instant.
   // Voir `CheckinKorrektur#los` plus bas : la valeur d'un `datetime-local`
   // est une heure MURALE, sans fuseau.
-  berlinWandMs, vorschussBetragSichtbar,   // audit 10.11 Écrans M2 (G40)
+  berlinWandMs, vorschussBetragSichtbar, antragWartetAufEntscheidung,   // audit 10.11 Écrans M2 (G40) · Urlaub m3
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
-import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler } from "../timeline.js";
+import { antragTimeline, ANTRAG_UEBERGANG, liegengebliebene, tauschUmsetzbarFehler, tauschKollegeFehler } from "../timeline.js";
 
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 const maName = (mitarbeiter, id, fb) => (mitarbeiter.find((m) => m.id === id) || {}).name || fb || id || "—";
@@ -218,9 +218,9 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
             {/* R3.3 : depuis « Rückfrage », accorder n'est pas un passage permis
                 (ANTRAG_UEBERGANG) — le bouton n'apporte qu'un toast d'erreur. */}
             {ANTRAG_UEBERGANG[a.status].includes("genehmigt") &&
-            <button className="btn-ghost sm" disabled={!dateiGeprueft}
-              title={dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
-              onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>}
+            <button className="btn-ghost sm" disabled={!dateiGeprueft || !!tauschKollegeFehler(a, "genehmigt")}
+              title={tauschKollegeFehler(a, "genehmigt") ? tt(tauschKollegeFehler(a, "genehmigt")) : dateiGeprueft ? "" : tt("Bitte zuerst das hochgeladene Dokument öffnen")}
+              onClick={() => wrap("genehmigt")}>✓ {tt("Genehmigen")}</button>}{/* audit 10.11 Urlaub m3 : le refus de la porte (tauschKollegeFehler) se dit AVANT le clic */}
             {/* n°221 : même verrou que la Rückfrage une ligne plus haut —
                 un refus exige son motif (décision 09.08 ; frères n214/n220). */}
             {/* S38 (11.09.2026) — le motif ne couvrait QU'UN des deux verrous :
@@ -518,7 +518,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         const schlaeft = liegengebliebene(offen);
         return <section className={"sec antrag-einzeln " + typ} key={typ}>
           <div className="sec-h"><span className="sec-n">{info.ic}</span>
-            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")})</span>
+            <span className="sec-t">{tt(typ === "tausch" ? "SCHICHT-TAUSCH" : "VORSCHÜSSE")} ({offen.length} {tt("offen")}{offen.some((x) => !antragWartetAufEntscheidung(x.status)) ? ` · ${offen.filter((x) => antragWartetAufEntscheidung(x.status)).length} ${tt("zu entscheiden")}` : ""})</span>{/* audit 10.11 Urlaub m3 : un Vorschuss genehmigt reste « offen » (sa retenue est due, n°69) — le titre dit combien attendent encore la décision */}
             {schlaeft.length > 0 &&
               <span className="kf-chip orange" style={{ marginLeft: 8 }}>
                 ⏳ {schlaeft.length} {tt("liegen zu lange")}</span>}
