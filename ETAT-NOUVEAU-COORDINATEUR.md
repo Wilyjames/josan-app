@@ -454,3 +454,4 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
   · rollen-inventar-wache : POSTFACH_GELD_ZUSATZ (lot ln, commit 0b01f5de58, DÉJÀ EN PROD depuis le train 24) non inscrit à l'inventaire → l'inscrire (classement comme les autres listes de visibilité ; aucun droit retiré).
   · ext13-lesepfad-paritaet-pglite (material) : déjà rouge sur 9e51b34016 — à regarder avec le train 28 (Mietmaterial touche material).
   · ext21 papierkorb ⑧, waechter-bank, c13, n-extracteur ③ : rouges en passage complet, verts rejoués seuls → rejouer seuls avant de conclure.
+- 10.11 17:46Z : TRAIN 26c (hotfix) déployé par A — coord/train-ecrans-5 @b5ae5e4a89, index BmPE5mkt ; claude/komm-12-b fusionné jusqu’à 6993d2dfae. NOUVELLE BASE DU TRAIN 27 = b5ae5e4a89. Tant que le nouveau coordinateur ne s’est pas inscrit ici, A continue les hotfix KOMM-12.
