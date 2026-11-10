@@ -370,7 +370,7 @@ const FORMAT = {
   // la maison (`lib/format.js#euro`). Un montant absent rend "" et non
   // « 0,00 € » : c'est ce qui permet à `tabelleAus` de voir une colonne vide.
   euro: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : euro(v)),
-  zahl: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : String(Number(v))),
+  zahl: (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? "" : String(Number(v)).replace(".", ",")),   // mod-dokumentation 13 (11.11.2026) : la virgule décimale allemande, comme `euro`
   jaNein: (v) => (v == null || v === "" ? "" : (v ? "ja" : "nein")),
   liste: (v) => (Array.isArray(v) ? v.map((x) => (x && typeof x === "object"
     ? clean(x.name || x.titel || x.id || "") : clean(x))).filter(Boolean).join(", ") : clean(v)),

@@ -17,7 +17,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe, jaNein,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, schwelle,
- tagen } from "./_gemeinsam.js";
+ tagen, dez } from "./_gemeinsam.js";
 
 export const MAT_DOMAENEN = ["material"];
 
@@ -102,9 +102,9 @@ export function bestandsbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
       ["Im Lager am Anfang → am Ende", `${anfang.imLager} → ${ende.imLager} ${einheit}`],
       ["Draußen am Anfang → am Ende", `${anfang.draussen} → ${ende.draussen} ${einheit}`],
       ["Draußen am Ende, wo", jeBs || "—"],
-      ["Ausgaben im Zeitraum", `${ausg.length} (${rund2(summe(ausg, (b) => mengeZahl(b.menge)))} ${einheit})`],
-      ["Rückgaben im Zeitraum", `${rueck.length} (${rund2(summe(rueck, (b) => mengeZahl(b.menge)))} ${einheit})`],
-      ["Verluste / Schäden", `${verl.length} (${rund2(summe(verl, (b) => mengeZahl(b.menge)))} ${einheit})`],
+      ["Ausgaben im Zeitraum", `${ausg.length} (${dez(rund2(summe(ausg, (b) => mengeZahl(b.menge))))} ${einheit})`],
+      ["Rückgaben im Zeitraum", `${rueck.length} (${dez(rund2(summe(rueck, (b) => mengeZahl(b.menge))))} ${einheit})`],
+      ["Verluste / Schäden", `${verl.length} (${dez(rund2(summe(verl, (b) => mengeZahl(b.menge))))} ${einheit})`],
       ["Rückgaben in Prüfung", rg.filter((r) => !["angenommen", "abgelehnt", "erledigt"].includes(clean(r.status))).length],
       ["Mindestbestand", mindest != null ? `${mindest} ${einheit}${ende.imLager < mindest ? " — unterschritten" : ""}` : "—"],
       ["Wert draußen am Ende", preis ? euro(preis * ende.draussen) : "—"],

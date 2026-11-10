@@ -10,7 +10,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, imZeitraum, euro, rund2,
   korrekturenAus, schwelle,
- tagen } from "./_gemeinsam.js";
+ tagen, dez } from "./_gemeinsam.js";
 
 export const PJ_DOMAENEN = ["projekte"];
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
@@ -56,7 +56,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
     const bloecke = [];
     if (ist && ist.stunden && Object.keys(ist.stunden).length)
       bloecke.push(tabelle(buch, { titel: "Ist: geleistete Stunden je Funktion", spalten: [["Funktion", "code"], ["Stunden", "_std"], ["Preis (Katalog)", "preis", "euro"]],
-        objekte: Object.entries(ist.stunden).map(([code, h]) => ({ code, _std: `${rund2(h)} h`, preis: (kataloge[p.kunde] || {})[code] != null ? (kataloge[p.kunde] || {})[code] : null })) }));
+        objekte: Object.entries(ist.stunden).map(([code, h]) => ({ code, _std: `${dez(rund2(h))} h`, preis: (kataloge[p.kunde] || {})[code] != null ? (kataloge[p.kunde] || {})[code] : null })) }));
     if (ntImZ.length || spanne.art === "jahr") {
       const liste = spanne.art === "jahr" ? meineNt : ntImZ;
       if (liste.length) bloecke.push(tabelle(buch, { titel: "Nachträge", spalten: [["Datum", "_datum", "datum"], ["Nr.", "nr"], ["Betreff", "betreff"], ["Typ", "typ"], ["Menge", "menge", "zahl"], ["Betrag", "betrag", "euro"], ["Status", "status"], ["Entschieden von", "_von"], ["Grund", "grund"]],
@@ -66,7 +66,7 @@ export function projektbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
       ["Kunde", p.kunde || "—"], ["Nummer", p.nummer || "—"], ["Status", p.status || "laufend"],
       ["Budget (Auftrag)", euro(budget.basis)], ["Nachträge genehmigt", euro(budget.nachtrag)], ["Budget gesamt", euro(budget.gesamt)],
       ["Verbraucht (Ist)", euro(budget.verbraucht)], ["Rest", euro(budget.rest)], ["Verbrauch", budget.quote == null ? (budget.stufe === "ohne_preis" ? STUFE_WORT.ohne_preis : "—") : `${Math.round(budget.quote * 100)} % (${STUFE_WORT[budget.stufe] || budget.stufe})`],
-      ["Geleistete Stunden", ist && ist.gesamtStunden != null ? `${rund2(ist.gesamtStunden)} h` : "—"],
+      ["Geleistete Stunden", ist && ist.gesamtStunden != null ? `${dez(rund2(ist.gesamtStunden))} h` : "—"],
       ["Nachträge offen", meineNt.filter((n) => OFFEN.test(String(n.status))).length],
     ]));
     objekte.push(objekt({ art: "projekt", id: p.id, titel: p.name || p.nummer || p.id, untertitel: `${p.kunde ? p.kunde + " · " : ""}Budget ${euro(budget.gesamt)} · verbraucht ${budget.quote == null ? "—" : Math.round(budget.quote * 100) + " %"}`, bloecke }));

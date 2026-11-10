@@ -228,7 +228,7 @@ describe("Ⓐ Tankbuch — un Vorgang, une ligne de vie", () => {
     expect(buch.objekte.map((o) => o.titel)).toEqual(["Marek Nowak", "Osman Yilmaz", "Nach Fahrzeug", "Nach Baustelle"]);
     const t = buch.objekte[0].bloecke.find((b) => b.typ === "tabelle");
     const z = t.zeilen[0].join(" | ");
-    for (const w of ["02.09.2026", "KL-JB 123", "60,00 €", "angenommen", "50,00 €", "04.09.2026", "Aral", "44,50 €", "31.2", "120400", "-5,50 €", "geprüft", "Lohnabzug 2026-09: 5,50 € (vorgeschlagen)", "2"])
+    for (const w of ["02.09.2026", "KL-JB 123", "60,00 €", "angenommen", "50,00 €", "04.09.2026", "Aral", "44,50 €", "31,2", "120400", "-5,50 €", "geprüft", "Lohnabzug 2026-09: 5,50 € (vorgeschlagen)", "2"])
       expect(z, w).toContain(w);
     expect(t.summe[3]).toBe("60,00 €");
     const k = Object.fromEntries(buch.kennzahlen.map((x) => [x.label, String(x.wert)]));

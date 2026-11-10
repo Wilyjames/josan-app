@@ -17,7 +17,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, schwelle,
- tagen } from "./_gemeinsam.js";
+ tagen, dez } from "./_gemeinsam.js";
 
 export const KS_DOMAENEN = ["kraftstoff"];
 
@@ -177,7 +177,7 @@ export function tankbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       bloecke.push(tabelle(buch, { titel: "", spalten, objekte: sortiert.map(zeile),
         summe: ["Summe", "", "", euro(summe(sortiert, (v) => v.betragBeantragt)), "", euro(summe(sortiert, (v) => v.betragFreigegeben)), "",
           euro(summe(sortiert, (v) => v.betragGesendet)), "", "", euro(summe(sortiert, (v) => v.belegBetrag)),
-          String(rund2(summe(sortiert, (v) => v.liter))), "", euro(summe(sortiert, (v) => v.differenz)), "", "", ""] }));
+          dez(rund2(summe(sortiert, (v) => v.liter))), "", euro(summe(sortiert, (v) => v.differenz)), "", "", ""] }));
     }
     const saldo = (S.bewegungen || []).filter((b) => b && ((l[0] && l[0].maId != null && b.maId === l[0].maId) || personName(b) === name));   // mod-dokumentation 6 (11.11.2026) : `null === null` n'est pas « le même homme » (forme S112-6)
     bloecke.push(postenTabelle("Zusammenfassung " + name, [
