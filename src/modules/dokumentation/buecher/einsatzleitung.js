@@ -225,7 +225,7 @@ export function bautagebuch(welt, { spanne, schwellen = {}, fokus = "", sicht = 
   for (const f of fahrten) if (imZeitraum(f && f.datum, spanne) && clean(f.baustelle)) ausFakten.add(clean(f.baustelle));
   for (const st of stellungnahmen) if (imZeitraum(st && (st.erstellt || st.ts || st.datum), spanne) && clean(st.baustelle)) ausFakten.add(clean(st.baustelle));
   for (const name of ausFakten) {
-    if (!name || jeBaustelle.has(name)) continue;
+    if (!name || [...jeBaustelle.keys()].some((k) => gleich(k, name))) continue;   // mod-dokumentation 3 (11.11.2026) : sans casse, comme `matB`/`fahrtenB` rattachent — sinon une seconde page « ohne Plan »
     if (!fokusPasst(fokus, name)) continue;
     // Un chantier sans Schicht : il n'a ni jour ni bloc, mais ses faits sont là.
     jeBaustelle.set(name, { titel: name, kunde: "", anr: "", schichten: [], tage: new Set(), weekTags: new Set(), blocks: new Set(), ohnePlan: true });
