@@ -15,7 +15,7 @@ import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";im
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
-import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
+import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */ import { gesteWache } from "../gesteWache.js";   /* revue 11.11 : un geste à la fois, un refus se dit */
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
@@ -56,12 +56,12 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  A10 (2e moitié) : la liste lue, la barre du téléphone suit la cloche —
   //  une fois par identité de liste, jamais dans la vue empruntée.
   const aufgeraeumtFuer = useRef(null);
-  const wrapRef = useRef(null);const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
-  const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
+  const wrapRef = useRef(null);const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd; const [wache] = useState(gesteWache);
+  const { list, laedt, bereit, markGelesen, markAlleGelesen: alleGelesenRoh, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
     ablehnungGrundKorrigieren, lesemarkierungOffen } =
     useNotifications(who, { userId, lesemarkierung: open && quittiert });
-  const anzahl = zaehleUngelesen(list);
+  const anzahl = zaehleUngelesen(list); const markAlleGelesen = () => wache("*alle", alleGelesenRoh, toast);
 
   // ------------------------------------------------------------
   //  10.10.2026 · Wortlaut 531 — LA CLOCHE BOUGE QUAND QUELQUE CHOSE ARRIVE.
@@ -143,7 +143,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   }, []);
 
   const oeffne = (n) => {
-    if (quittiert && !n.gelesen_am) markGelesen(n.id);
+    if (quittiert && !n.gelesen_am) Promise.resolve(markGelesen(n.id)).catch((e) => console.warn("[glocke] gelesen", e));
     setOpen(false);
     if (onOpen) onOpen(n);
   };
@@ -171,10 +171,10 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //                 l'action, sinon celui de la notif) ;
   //  - bestaetigen/ablehnen/snooze → s'exécutent INLINE, la cloche reste ouverte
   //    et la liste se rafraîchit (la notif passe erledigt ou est repoussée).
-  const handleAktion = async (n, aktion, opt) => {
+  const aktionRoh = async (n, aktion, opt) => {
     if (!aktion) return;
     if (aktion.kind === "nav") {
-      if (quittiert && !n.gelesen_am) markGelesen(n.id);
+      if (quittiert && !n.gelesen_am) Promise.resolve(markGelesen(n.id)).catch((e) => console.warn("[glocke] gelesen", e));
       setOpen(false);
       if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
       return;
@@ -191,14 +191,14 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       const ok = await gruppeEntscheiden(n, aktion.kind, onEntscheidung);   /* A12 (paie) : toutes les Schichten de l'avis, pas la 1re seule */
       if (!ok) return;
     }
-    if (aktion.kind === "bestaetigen") { if (!n.bestaetigt_am) bestaetigen(n.id); return; }
+    if (aktion.kind === "bestaetigen") { if (!n.bestaetigt_am) await bestaetigen(n.id); return; }
     // 04.09.2026 — R7 : le MOTIF saisi dans le panneau descend enfin jusqu'à
     // la porte. `ablehnen(who, id, grund)` l'attendait depuis toujours ;
     // l'écran appelait `ablehnen(n.id)` et le troisième argument restait
     // `undefined` (audit l.300). Et le snooze porte SES heures : 3 h par
     // défaut, 24 h quand le bouton voisin le dit (SZENARIEN S73).
-    if (aktion.kind === "ablehnen") { ablehnen(n.id, (opt && opt.grund) || null); return; }
-    if (aktion.kind === "snooze") { erinnern(n.id, aktion.stunden || 3); return; }
+    if (aktion.kind === "ablehnen") { await ablehnen(n.id, (opt && opt.grund) || null); return; }
+    if (aktion.kind === "snooze") { await erinnern(n.id, aktion.stunden || 3); return; }
     // ------------------------------------------------------------
     //  08.10.2026 · Wortlaut 477 — LE RELAIS DE L'ASSISTANT AVAIT UN ALLER
     //  ET PAS DE RETOUR. `relaisAntworten` (staffelstab.js) préparait la
@@ -229,7 +229,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
         if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err");
       }
     }
-  };
+  }; const handleAktion = (n, aktion, opt) => (aktion && aktion.kind !== "nav" && quittiert ? wache(n.id, () => aktionRoh(n, aktion, opt), toast) : aktionRoh(n, aktion, opt));   // revue 11.11 (gesteWache.js) : un double tap ne joue pas deux fois le geste, et un refus de la porte se dit
 
   //  Les trois portes de correction du 04.09 (G8 : elles étaient nées la
   //  veille sans un bouton). `quittiert === false` = vue empruntée : on ne
