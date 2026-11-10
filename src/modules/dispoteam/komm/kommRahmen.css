@@ -1620,3 +1620,8 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 @media (max-width:760px){
   html[data-komm-voll] .shell .mobbar{display:none}
 }
+/* la carte d'anniversaire (chat/components/GeburtstagKarte.jsx) dans le fil Alle : le bouton garde son plein (les boutons de Team
+   sont remis à plat plus haut). */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .geb-karte .geb-knopf{background:var(--km-prim);color:var(--km-prim-tx);border:0;border-radius:999px;min-height:var(--tap,44px);padding:0 var(--sp-4);font-weight:600;box-shadow:0 var(--sp-1) var(--sp-3) calc(var(--sp-1) * -1) color-mix(in srgb,var(--km-prim) 60%,transparent)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .geb-karte .geb-knopf[data-ok]{background:color-mix(in srgb,var(--km-prim) 14%,var(--flaeche,transparent));color:var(--km-prim);box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .geb-karte{white-space:normal}
