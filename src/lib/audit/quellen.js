@@ -166,7 +166,7 @@ export function feststellungenFuerProbe({ einsaetze = null, durchfuehrung = null
       parJour.set(cle, vu);
     }
   }
-  return tage.map((t) => {
+  return tage.filter(Boolean).map((t) => {   // CORR-LIB 4 (11.11.2026) : un trou dans la liste n'est pas un jour
     const base = { sid: t.sid, tag: t.tag || null };
     if (!D) return base;                                  // pas lu : inconnu
     const vu = parJour.get(`${clean(t.weekTag)}|${t.bi}|${t.d}`);
@@ -198,7 +198,7 @@ export const EINWEISUNG_MIT_NACHWEIS = Object.freeze(["nachweis_erhalten", "unte
 
 export function einweisungenFuerProbe({ tage = null } = {}) {
   if (!Array.isArray(tage) || !tage.length) return null;
-  return tage.map((t) => {
+  return tage.filter(Boolean).map((t) => {   // CORR-LIB 4 : idem — `t.sid` se lisait sans garde
     const st = clean(t && t.einweisungStatus);
     if (!st) return { sid: t.sid };                       // aucun stand : inconnu
     return { sid: t.sid, nachweisId: EINWEISUNG_MIT_NACHWEIS.includes(st) ? `${t.sid}:${st}` : null };
