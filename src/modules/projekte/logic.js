@@ -414,7 +414,7 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
     const cle = name.toLowerCase() + (einheit ? ":" + einheit.toLowerCase() : "");
     const s = sollMat.get(name.toLowerCase());
     if (s != null && menge > s)
-      mach("mat:" + cle, "material", `${name}: ${menge} ${eh} geplant, ${s} vereinbart`, menge - s, eh, 0);
+      mach("mat:" + cle, "material", `${name}: ${zahlDe(menge)} ${eh} geplant, ${zahlDe(s)} vereinbart`, menge - s, eh, 0);   // audit 11.11 : « 1,5 Stück », pas « 1.5 »
     else if (sollMat.size && s == null)
       mach("matf:" + cle, "material", `${name} ist nicht im Soll vereinbart`, menge, eh, 0);
   }
@@ -600,3 +600,28 @@ export function istAlteEinsatzRef(ref) {
   return /^(af|zt):.+_\d+_\d+_\d+$/.test(String(ref || ""));
 }
 
+
+// ============================================================
+//  11.11.2026 · AUDIT MODUL PROJEKTE — LA LISTE RECALCULAIT TOUT À CHAQUE
+//  FRAPPE. Chaque carte de l'étage 1 appelle `projektIst` (tout le plan,
+//  `weekEinsaetze` semaine par semaine) puis `mitIstKorrektur` — à CHAQUE
+//  rendu : une lettre dans « Neues Projekt », dans la recherche du registre ou
+//  dans le catalogue refaisait Projets × Semaines. Le résultat ne dépend que du
+//  plan, du projet, de son catalogue et du jour : tant que ces quatre-là sont
+//  les MÊMES objets, on rend le MÊME résultat (react-query garde l'identité
+//  d'un projet inchangé). Rien n'est retenu au-delà de la vie du plan et du
+//  projet (WeakMap). En fin de fichier : logic.js est cité par numéro de ligne.
+// ============================================================
+const istMerker = new WeakMap();   // weeks -> WeakMap(projekt -> { katalog, heute, ist })
+const leer = (o) => !o || Object.keys(o).length === 0;
+export function projektIstGemerkt({ weeks = [], projekt, katalogKunde = {}, heute = null } = {}) {
+  const rechne = () => mitIstKorrektur(projektIst({ weeks, projekt, katalogKunde, heute }), projekt, katalogKunde);
+  if (!weeks || typeof weeks !== "object" || !projekt || typeof projekt !== "object") return rechne();
+  let jeProjekt = istMerker.get(weeks);
+  if (!jeProjekt) { jeProjekt = new WeakMap(); istMerker.set(weeks, jeProjekt); }
+  const da = jeProjekt.get(projekt);
+  if (da && da.heute === heute && (da.katalog === katalogKunde || (leer(da.katalog) && leer(katalogKunde)))) return da.ist;
+  const ist = rechne();
+  jeProjekt.set(projekt, { katalog: katalogKunde, heute, ist });
+  return ist;
+}
