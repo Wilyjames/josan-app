@@ -2444,7 +2444,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       mitarbeiter:mitarbeiterAlphabetisch((neu&&neu.mitarbeiter)||[])};};
     // Optimiste : la saisie reste immédiate. La même mutation pure sera
     // appliquée à la vérité fraîche dans la file réseau.
-    setData(d=>d?{...d,stammdaten:ordnen(d.stammdaten)}:d);
+    let vorher;setData(d=>{if(d&&vorher===undefined)vorher=d.stammdaten;return d?{...d,stammdaten:ordnen(d.stammdaten)}:d;});   // C2 (11.11.2026) : l etat d avant la mutation, pour y revenir si ni l ecriture ni la relecture ne passent
     return sSeriell("app:stammdaten",async()=>{
       const frisch=normSd(await stammdatenLesen());
       const geordnet=ordnen(frisch);
@@ -2454,7 +2454,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     }).catch(async(e)=>{
       // Après dix collisions ou un refus définitif, l'écran redevient la
       // vérité du serveur et l'appelant reçoit l'erreur explicite.
-      try{const frisch=await stammdatenLesen();setData(d=>d?{...d,stammdaten:normSd(frisch)}:d);}catch{/* message d'origine */}
+      try{const frisch=await stammdatenLesen();setData(d=>d?{...d,stammdaten:normSd(frisch)}:d);}catch{if(vorher!==undefined)setData(d=>d?{...d,stammdaten:vorher}:d);/* C2 : hors ligne, l etat optimiste ne reste pas a l ecran comme s il etait enregistre ; message d origine */}
       throw e;
     });
   },[session?.drole]);
