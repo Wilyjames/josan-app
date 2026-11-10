@@ -1,5 +1,5 @@
 // ROUGE VOULU : cinq fautes du Team (Kommunikation) de l'Einsatzleitung au navigateur — à verdir par les corrections dans
-//   src/modules/dispoteam/komm/KommTeam.jsx (P027-1 Retour, P027-3 hors ligne, P027-4 Dringend, P027-5 libellé de recherche),
+//   src/modules/dispoteam/komm/KommTeam.jsx (P027-1 Retour, P027-3 hors ligne, P027-4 Dringend, P027-5 libellé de recherche, P027-6 Schwarzes Brett),
 //   src/modules/dispoteam/gruppe.js (P027-4), src/modules/unterkunft/repository.js + src/modules/fahrgemeinschaft/repository.js
 //   + src/lib/audit/nichtkonformitaeten.js (P027-2). Rapport : docs/PARCOURS-1111/027.md.
 // ============================================================
@@ -11,6 +11,7 @@
 //   P027-3  Hors ligne, fil ouvert : l'en-tête (←) et la saisie restent dans la fenêtre ; au retour en ligne, pas de bande vide.
 //   P027-4  « Dringend » choisi dans « Ganzes Team » (et dans un groupe, si le bouton y est proposé) → la bulle est marquée dringend.
 //   P027-5  Recherche d'un mot d'un message ancien : la liste ne promet pas « Nachrichten gefunden » si elle ne cherche pas dedans.
+//   P027-6  « Schwarzes Brett » (ligne de la liste) → les Aushänge s'ouvrent (lire, publier) ; pas la file « Anfragen ».
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createServer } from "vite";
@@ -164,6 +165,25 @@ describe("PARCOURS 027 · Team de l'Einsatzleitung", () => {
     expect(gefunden || !/Nachrichten/.test(r.leer), "le message vide ne promet pas une recherche dans les messages : " + r.leer).toBe(true);
     await ctx.close();
   }, 240000);
+
+  it("P027-6 · « Schwarzes Brett » ouvre les Aushänge (le texte entier, de quoi publier) — pas la file « Anfragen »", async () => {
+    for (const vp of [{ breite: 390, hoehe: 844 }, { breite: 1366, hoehe: 768 }]) {
+      const { ctx, page } = await team(vp);
+      const zeile = page.locator("[data-anker='team.zeile.brett']");
+      expect(await zeile.innerText(), "la ligne annonce l'Aushang du semis").toContain("Betriebsversammlung");
+      await zeile.click();
+      await warte(2000);
+      const r = await page.evaluate(() => ({
+        titel: [...document.querySelectorAll("h1")].filter((e) => e.offsetParent).map((e) => e.innerText),
+        text: document.body.innerText,
+      }));
+      // Obtenu (téléphone et bureau) : h1 « Anfragen » ; le texte de l'Aushang (« um 15:00 Uhr findet unsere
+      // Betriebsversammlung … ») n'est nulle part : SchwarzesBrett.jsx n'est plus monté depuis 7e4be64d68 (09.11).
+      expect(r.titel, vp.breite + " px : pas la file Anfragen").not.toContain("Anfragen");
+      expect(r.text, vp.breite + " px : l'Aushang se lit en entier").toContain("um 15:00 Uhr findet unsere Betriebsversammlung");
+      await ctx.close();
+    }
+  }, 300000);
 
   it("aucune requête hors 127.0.0.1", () => {
     expect(fremd).toEqual([]);
