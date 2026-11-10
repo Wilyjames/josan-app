@@ -2024,7 +2024,7 @@ export function aufgabeWiedergeoeffnetNotifs(t, { nr = 1, grund = "", wer = "", 
     typ: "aufgabe_wiedergeoeffnet",
     prioritaet: "wichtig",
     titel: "Aufgabe wieder geöffnet",
-    text: `Aufgabe „${clean(x.titel) || "Aufgabe"}“ war ${vorher} und ist wieder offen (jetzt: ${status})`
+    text: `Aufgabe „${clean(x.titel) || "Aufgabe"}“ war ${vorher} und ist wieder offen (jetzt: ${statusInfo(status).label})`
       + (g ? ` — ${g}` : "") + (clean(wer) ? ` · ${clean(wer)}` : "") + ".",
     ziel: { view: "todos" },
   }));
