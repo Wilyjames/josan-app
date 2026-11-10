@@ -4,7 +4,7 @@
 //  sonder.betriebsregeln. Tant que la migration n'est pas posée : la lecture rend null → le nom d'avant, aucune photo,
 //  et le geste n'est proposé à personne (darfVerwalten faux). Démo : un magasin local, tout le monde peut l'ouvrir.
 // ============================================================
-import { DEMO, sGet, sSet } from "../../lib/storage.js"; import { queryClient } from "../../data/queryClient.js";   // 09.11.2026 train 12 : invalidation ciblée de « alle-profil » (n°39)
+import { DEMO, sGet, sSet } from "../../lib/storage.js"; import { queryClient } from "../../data/queryClient.js"; import { alleProfilSchlank } from "./bilderSchlank.js";   // 09.11.2026 train 12 : invalidation ciblée de « alle-profil » (n°39)
 
 export const ALLE_ANZEIGE = "Alle Mitarbeiter";
 const DEMO_KEY = "demo:alleprofil";
@@ -34,7 +34,7 @@ export const alleProfilRepository = {
   async lesen() {
     try {
       if (DEMO) { const d = await sGet(DEMO_KEY, null); return alleProfil({ ...(d && typeof d === "object" ? d : {}), darf_verwalten: true }); }
-      return alleProfil(await rpc("alle_kanal_profil_lesen", {}));
+      return alleProfil(await alleProfilSchlank(rpc));   // TEAM CONFORT 1 : sans la photo si le serveur le sait (20261110111000)
     } catch (e) { console.warn("[chat] alle_kanal_profil_lesen", e); return alleProfil(null); }
   },
   /** Lève avec le message du serveur (l'écran le dit). */
