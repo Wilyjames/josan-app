@@ -16,3 +16,8 @@
 
 ## H4 — rouge déjà présent sur la base (domaine dokumentation)
 - `src/modules/dokumentation/__tests__/buecher.test.js` « le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime » : `expected '175.885,22 €' to be '130.830,00 €'` (Kosten). Rouge à l'identique sur `claude/coord-trains-27-28-pamhni` sans aucun changement de la revue (worktree détaché, joué seul, `--maxWorkers=1`). Hors périmètre bestaetigung : à la fenêtre dokumentation.
+
+## H5 — autres rouges déjà présents sur la base (joués seuls, `--maxWorkers=1`, identiques sur `claude/coord-trains-27-28-pamhni` sans la revue)
+- `src/__tests__/w2-datenschicht.test.js` « la carte générée est identique au relevé du code d'aujourd'hui » : `src/lib/echtzeitKarte.js` (artefact fabriqué) n'est plus à jour avec `node scripts/echtzeit-karte.mjs`. À régénérer au train (fichier interdit de commit pour une fenêtre de lot).
+- `src/__tests__/sante-prod/s1-waechter-uhr-ticken-t23-pglite.test.js` (b), (d), (d') : la cloche « Dokument läuft ab » du serveur ne se pose pas (`expected 0 to be greater than 0`, `expected [] to deeply equal [ 'dok-ablauf:dok-kv-d3:2026-11-18:7' ]`) — dépend de la date du jour (11.11.2026) ; domaine dokumente/pflichten.
+- `src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-relecture-pglite.test.js` « AVEC : non envoyée → 42501 … » et « datée après l'envoi : pendeln et ablehnen passent » : la garde serveur de confirmation ne rejette plus (`promise resolved instead of rejecting`). Touche la porte de confirmation côté SQL (domaine einsatzsteuerung/serveur) ; non lié au code client de la revue. À la fenêtre einsatzsteuerung.
