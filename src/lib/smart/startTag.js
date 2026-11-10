@@ -55,23 +55,24 @@ export function dispoHeute({ weeks, jetzt = new Date() } = {}) {
   const kw = isoWeek(now);
   const w = wocheMitTag(weeks, tag);
   const basis = { tag, kw: Number.isFinite(kw) ? kw : null, wocheTag: w ? txt(w.tag) : null };
-  if (!w) return { ...basis, plan: false, schichten: 0, leute: 0, baustellen: [], beginn: null, ende: null, unbestaetigt: 0 };
-  const heute = heuteEinsaetze(w, tagIndex(w, tag));
+  const nacht = nachtVonGestern(weeks, now);
+  if (!w && !nacht.length) return { ...basis, plan: false, schichten: 0, leute: 0, baustellen: [], beginn: null, ende: null, unbestaetigt: 0 };
+  const heute = [...nacht, ...(w ? heuteEinsaetze(w, tagIndex(w, tag)) : [])];   // P071-2 : la Schicht de nuit d'hier qui court encore compte aujourd'hui
   const je = new Map();
   const leute = new Set();
   for (const e of heute) {
     leute.add(txt(e.name).toLowerCase());
     const [v, b] = splitUhrzeit(e.uhrzeit);
-    const k = `${e.block}`;
-    const g = je.get(k) || { id: k, name: txt(e.baustelle) || "—", kunde: txt(e.kunde) || null,
+    const k = e.nacht ? `gestern:${e.block}` : `${e.block}`;
+    const g = je.get(k) || { id: k, name: txt(e.baustelle) || "—", kunde: txt(e.kunde) || null, ...(e.nacht ? { nacht: true } : {}),
       von: hm(v) || null, bis: hm(b) || null, leute: 0, unbestaetigt: 0, namen: [] };
     g.leute += 1;
     if (e.unbestaetigt) g.unbestaetigt += 1;
     g.namen.push(txt(e.name));
     je.set(k, g);
   }
-  const baustellen = [...je.values()].sort((a, b) => (a.von || "99").localeCompare(b.von || "99") || a.name.localeCompare(b.name));
-  const vons = baustellen.map((b) => b.von).filter(Boolean).sort();
+  const baustellen = [...je.values()].sort((a, b) => ((a.nacht ? 0 : 1) - (b.nacht ? 0 : 1)) || (a.von || "99").localeCompare(b.von || "99") || a.name.localeCompare(b.name));
+  const vons = baustellen.filter((b) => !b.nacht).map((b) => b.von).filter(Boolean).sort();   // « erster Beginn » = heute, nicht die Nacht von gestern
   const biss = baustellen.map((b) => b.bis).filter(Boolean).sort();
   return {
     ...basis, plan: true,
@@ -88,6 +89,18 @@ const tagIndex = (w, tagIso) => { for (let d = 0; d < 7; d++) { const dd = dayDa
 export function heuteEinsaetze(week, tagIndex) {
   if (!week) return [];
   return weekEinsaetze(week).filter((e) => e && e.tag === tagIndex && geplanteSchicht(e) && !istKeinName(e.name));
+}
+/** P071-2 — die Nachtschichten von GESTERN (Ende nach Mitternacht), die um `now` noch laufen, mit `nacht: true`. */
+function nachtVonGestern(weeks, now) {
+  const g = new Date(now); g.setHours(12, 0, 0, 0); g.setDate(g.getDate() - 1);
+  const w = wocheMitTag(weeks, isoDay(g));
+  if (!w) return [];
+  const min = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(hm(s)); return m ? +m[1] * 60 + +m[2] : null; };
+  const jetztMin = now.getHours() * 60 + now.getMinutes();
+  return heuteEinsaetze(w, tagIndex(w, isoDay(g))).filter((e) => {
+    const [v, b] = splitUhrzeit(e.uhrzeit); const vm = min(v), bm = min(b);
+    return vm != null && bm != null && bm <= vm && jetztMin < bm;
+  }).map((e) => ({ ...e, nacht: true }));
 }
 
 /** Bestätigungen der offenen Woche, aus `useUnbestaetigt` (null = nicht gelesen). */
