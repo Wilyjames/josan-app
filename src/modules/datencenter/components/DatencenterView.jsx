@@ -750,7 +750,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           <button className="linkbtn" data-testid={"pruefen-" + d.id}
                             onClick={() => setPruefen(d)}>🔍 {tt("Prüfen")}</button>
                           {" "}
-                          <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } })}>✎ {tt("Bearbeiten")}</button>
+                          <button className="linkbtn" onClick={() => { setFondFehler(""); setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } }); }}>✎ {tt("Bearbeiten")}</button>
                           {" "}
                           <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
                           {(d.bearbStatus === "archiviert" || d.bearbStatus === "geloescht") && <>
