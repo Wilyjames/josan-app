@@ -6307,7 +6307,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   // perdait un jour. Une échéance illisible rend `null` et ne crie pas.
   (Array.isArray(qualis)?qualis:[]).forEach(qq=>{if(!qq.ablauf)return;const dl=berlinTageDiff(today0(),qq.ablauf);
     if(dl!=null&&dl<30){const nm=data.stammdaten.mitarbeiter.find(m=>m.id===qq.maId)?.name||"?";
-      warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} Tagen ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber,ziel:{view:qq.ausDokument?"dokumente":"stamm"}});}});
+      warns.push({t:dl<0?`Nachweis ABGELAUFEN: ${qq.name} — ${nm}`:`Nachweis läuft in ${dl} ${dl===1?"Tag":"Tagen"} ab: ${qq.name} — ${nm}`,c:dl<0?C.red:C.amber,ziel:{view:qq.ausDokument?"dokumente":"stamm"}});}});
   msgs.filter(m=>m.from==="ma"&&!m.rd&&msgTopic(m)==="problem").forEach(m=>
     warns.push({t:`⚠ Problem gemeldet — ${m.name}: ${m.text.replace(/^⚠?\s*PROBLEM\s*·?\s*/i,"").slice(0,90)}`,c:C.red,ziel:{view:"msgs"}}));
   // Test final 09.08 · S-075 : le cockpit savait nommer le problème REMONTÉ par
