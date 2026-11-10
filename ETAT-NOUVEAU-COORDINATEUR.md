@@ -376,3 +376,9 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - 20261109112000 amendée (tabellen_klassen) reposée en prod (phrase de Wilfrid), staging avant. Manifest réécrit au train 13.
 - Train 13 en banc : KOMM-12 @69ee82ce8c (archivage, Weiterleiten, Nachrichteninfo, dimensions, menus, rail gauche). bcc8324672 (CSS Postfach/#right) → train 14.
 - Disque : worktrees lohnwt/aud-biz/rollback/wt-mq retirés (branches poussées) ; a/lohn-optimierung-0911 poussée @9204dd2f50.
+
+## Veille 10.11 00:46Z (A)
+- TRAIN 13 DÉPLOYÉ : coord/train-ecrans-5 @755ecb2bce, index BcNzHJLY (prod, www, staging). KOMM-12 @62c66ebdce ; manifest avec 112000.
+- s1-waechter-uhr-ticken : vert à 00:34Z (rouge seulement 00–01h Berlin : la fonction mêle date UTC et date Berlin — petite dette serveur, hors train).
+- LIENS-LAUF-4.json : 52,8 Mo (avertissement GitHub, limite dure 100 Mo) — à alléger.
+- KOMM-12 : attend la demande de Wilfrid pour 112100/112200/112300. B : lv-lose et cs4n en prod ; appel entre profils attend le choix de Wilfrid.
