@@ -26,7 +26,6 @@ vi.mock("../components/PushErreichbarkeit.jsx", () => ({ default: () => null }))
 
 const { createElement } = await import("react");
 const { stabilMalen, alle, text, zellenLeeren } = await import("./mod-notifications-1111-baum.js");
-const { ankunftFuer } = await import("../ankunft.js");
 const { default: NotificationBell } = await import("../components/NotificationBell.jsx");
 
 const m = (id, an, o = {}) => ({ id, an, typ: "nachricht", prioritaet: "wichtig", titel: "Titel " + id, text: "",
@@ -60,6 +59,13 @@ describe("die Glocke bei einem Profilwechsel desselben Kontos", () => {
     expect(knopf(b).props.className).not.toMatch(/ruft-/);
     expect(knopf(b).props["aria-label"], "der Zähler stimmt trotzdem").toContain("(2)");
   });
+  it("während das neue Profil noch lädt, verschwindet die Karte des alten sofort", () => {
+    const l1 = [m("a", "dispo:lohn")];
+    male(LOHN, l1);
+    expect(karte(male(LOHN, [m("neu", "dispo:lohn", { created_at: "2026-11-11T09:00:00.000Z" }), ...l1])).length).toBe(1);
+    welt.bereit = false;
+    expect(karte(male(VERW, [])).length).toBe(0);
+  });
   it("nach dem Wechsel zählt wieder, was WIRKLICH ankommt — und der Weg zurück läutet auch nicht", () => {
     male(LOHN, [m("a", "dispo:lohn")]);
     const lv = [m("v1", "dispo:verwaltung")];
@@ -68,12 +74,5 @@ describe("die Glocke bei einem Profilwechsel desselben Kontos", () => {
     expect(text(karte(b)[0] || null)).toContain("Titel v9");
     const zurueck = male(LOHN, [m("a", "dispo:lohn"), m("b", "dispo:lohn")]);
     expect(karte(zurueck).length, "die Karte des anderen Profils geht, keine neue kommt").toBe(0);
-  });
-  it("die Regel, rein : anderer Schlüssel = erste Liste ; gleicher Schlüssel = Vergleich", () => {
-    const a = ankunftFuer(null, "dispo:lohn|konto:k1", [m("a")]);
-    expect(a.neu).toEqual([]);
-    expect(ankunftFuer(a, "dispo:verwaltung|konto:k1", [m("v1"), m("v2")]).neu).toEqual([]);
-    expect(ankunftFuer(a, "dispo:lohn|konto:k1", [m("a"), m("c")]).neu.map((n) => n.id)).toEqual(["c"]);
-    expect(ankunftFuer(a, "dispo:lohn|konto:k1", [m("a"), m("c", "dispo:lohn", { gelesen_am: "x" })]).neu, "gelesen ist keine Ankunft").toEqual([]);
   });
 });

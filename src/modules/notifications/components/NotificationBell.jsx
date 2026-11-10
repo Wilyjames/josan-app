@@ -16,7 +16,7 @@ import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbar
 import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
-import { ankunftFuer, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
+import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
 const RUF_MS = 9000; /* audit 11.11 : la marque « lu » d'un clic qui OUVRE échoue sans bruit (l'écran s'ouvre quand même), mais plus jamais en rejet non attrapé */ const leise = (p) => { Promise.resolve(p).catch((e) => console.warn("[glocke] Lesemarke", e)); };
@@ -57,10 +57,10 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  une fois par identité de liste, jamais dans la vue empruntée.
   const aufgeraeumtFuer = useRef(null);
   const wrapRef = useRef(null);const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
-  const { list, laedt, bereit, markGelesen, markAlleGelesen: alleGelesenRoh, bestaetigen, ablehnen, erinnern, refresh,
+  const { list, laedt, bereit, markGelesen: gelesenRoh, markAlleGelesen: alleGelesenRoh, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
     ablehnungGrundKorrigieren, lesemarkierungOffen } =
-    useNotifications(who, { userId, lesemarkierung: open && quittiert });
+    useNotifications(who, { userId, lesemarkierung: open && quittiert }); const markGelesen = (id) => leise(gelesenRoh(id));   // audit 11.11 : la marque « lu » d'un clic qui ouvre ne devient jamais un rejet non attrapé
   const anzahl = zaehleUngelesen(list);
 
   // ------------------------------------------------------------
@@ -79,13 +79,13 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  qu'avec les données.
   // ------------------------------------------------------------
   const [vorListe, setVorListe] = useState(null);
-  const [gesehen, setGesehen] = useState(null);
-  const [ruf, setRuf] = useState(null);
+  const [gemerkt, setGemerkt] = useState(null); const glKey = notifKey(who); const gesehen = gemerkt && gemerkt.schluessel === glKey ? gemerkt.gesehen : null; const setGesehen = (g) => setGemerkt({ schluessel: glKey, gesehen: g });   // audit 11.11 : la mémoire des arrivées appartient à UN destinataire — après un changement de profil, la première liste lue n'est pas une arrivée (comme au chargement)
+  const [ruf, setRuf] = useState(null); if (ruf && gemerkt && gemerkt.schluessel !== glKey) setRuf(null);   // … et la carte du profil d'avant s'en va
   if (bereit && list !== vorListe) {
     setVorListe(list);
-    const r = ankunftFuer(gesehen, notifKey(who), list);   // audit 11.11 : la mémoire des arrivées appartient à UN destinataire — changer de profil n'est pas une arrivée
-    setGesehen(r);
-    if (gesehen && gesehen.schluessel !== r.schluessel) setRuf(null); else if (gesehen && quittiert && !open && r.neu.length)
+    const r = neueAnkuenfte(gesehen, list);
+    setGesehen(r.gesehen);
+    if (gesehen && quittiert && !open && r.neu.length)
       setRuf((alt) => ({ liste: r.neu, nr: (alt ? alt.nr : 0) + 1 }));
   }
   useEffect(() => {
@@ -143,7 +143,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   }, []);
 
   const oeffne = (n) => {
-    if (quittiert && !n.gelesen_am) leise(markGelesen(n.id));
+    if (quittiert && !n.gelesen_am) markGelesen(n.id);
     setOpen(false);
     if (onOpen) onOpen(n);
   };
@@ -174,7 +174,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   /* audit 11.11 : UN geste d'écriture à la fois par cloche (double tap), et un échec se DIT (toast) au lieu de défaire l'affichage en silence */ const schreibt = useRef(null); const laufende = () => (schreibt.current || (schreibt.current = new Set())); const einmal = async (id, tun) => { const k = String(id); if (laufende().has(k)) return false; laufende().add(k); try { return await tun(); } catch (e) { console.warn("[glocke] Geste", e); if (toast) toast(tt("Speichern fehlgeschlagen") + " — " + tt(String((e && e.message) || e)), "err"); return false; } finally { laufende().delete(k); } }; const markAlleGelesen = () => einmal("\u0000alle", () => alleGelesenRoh()); const handleAktion = async (n, aktion, opt) => {
     if (!aktion) return;
     if (aktion.kind === "nav") {
-      if (quittiert && !n.gelesen_am) leise(markGelesen(n.id));
+      if (quittiert && !n.gelesen_am) markGelesen(n.id);
       setOpen(false);
       if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
       return;
