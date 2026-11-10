@@ -241,3 +241,8 @@
 .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop>button{width:40px;height:40px;padding:0;border:0;border-radius:10px;background:none;font-size:22px;line-height:1}
 .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop>button:hover{background:color-mix(in srgb,var(--wa-tx) 8%,transparent)}
 @media (max-width:420px){ .maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp .mx-wa-emopop{grid-template-columns:repeat(6,40px)} }
+/* §21 · HOTFIX Wilfrid, 10.11 (« quand on zoome… ») — la saisie du Mitarbeiter, comme Team Dispo (kommRahmen §60) : texte en
+   16 px (sous 16 px, Safari zoome la page au toucher du champ et la rangée sort de l'écran) ; la rangée ne déborde jamais. */
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp{min-width:0;max-width:100%;box-sizing:border-box;flex-wrap:nowrap}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>input:not([type="file"]){flex:1 1 0;min-width:0;box-sizing:border-box;font-size:16px}
+.maapp.maapp.maapp.maapp.maapp .mx-comp.mx-wa-comp>:is(.mx-wa-emo-w,.mx-wa-klammer,.mx-wa-kamera,.mx-sendb,.mx-team-thema){flex:0 0 auto}
