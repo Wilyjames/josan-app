@@ -7,7 +7,7 @@
 //
 // KEIN OFFENER PROXY (regeln.js) : nur https, nur Hosts einer festen Liste —
 // am Start UND bei jedem Sprung —, hoechstens 5 Weiterleitungen, 4 s fuer
-// alles, nie ein Inhalt zurueck. Vertrauen : jedes ANGEMELDETE Konto. Plafond :
+// alles, nie ein Inhalt zurueck. Vertrauen : jedes ANGEMELDETE, AKTIVE Konto. Plafond :
 // 30 Aufrufe je Konto und zehn Minuten (je Instanz). Die URL wird nie
 // protokolliert. Keine Secrets ausser den Standard-Variablen der Plattform.
 //
@@ -96,6 +96,14 @@ const behandeln = async (req: Request): Promise<Response> => {
     const jetzt = Date.now();
     if (!(await drosselErlaubt(admin, u.user.id, "kartenlink", PLAFOND, zaehler, jetzt, FENSTER_MS)))
       return json({ punkt: null, grund: "zu_viele_anfragen" }, 429);
+
+    // audit2 restes R8 (EDGE-4, 10.11.2026) : ein DEAKTIVIERTES Konto, dessen JWT noch gilt, loeste weiter Links auf.
+    // Dieselbe Pruefung und dieselbe Absage wie notify (profiles.aktiv) ; ohne Dienst-Schluessel liest das Konto
+    // seine eigene Zeile mit seinem JWT. Kein Profil lesbar = keine Berechtigung (geschlossen, nicht offen).
+    const leser = admin || createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!,
+      { auth: { persistSession: false }, global: { headers: { Authorization: `Bearer ${jwt}` } } });
+    const { data: profil } = await leser.from("profiles").select("id,aktiv").eq("id", u.user.id).maybeSingle();
+    if (!profil || profil.aktiv === false) return json({ error: "Keine Berechtigung" }, 403);
 
     // Folge-Delta C : Groessengrenze — erst die angesagte Laenge, dann die gelesene.
     const angesagt = Number(req.headers.get("content-length") || 0);
