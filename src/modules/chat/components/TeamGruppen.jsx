@@ -79,7 +79,7 @@ function GruppeFenster({ id, server, tt, toast, nurLesen, onZu }) {
   const [laeuft, setLaeuft] = useState(false);
   const [verwalten, setVerwalten] = useState(false);
   const entwurf = useRef(null);
-  const laden = useCallback(() => server.lesen(id).then(setG, (e) => { if (toast) toast(fehlerText(e, tt), "err"); onZu(); }), [server, id, toast, tt, onZu]);
+  const laden = useCallback(() => server.lesen(id).then(setG, (e) => { if (e && e.code === "42501") { if (toast) toast(fehlerText(e, tt), "err"); onZu(); } else console.warn("[gruppe] neu lesen", e); }), [server, id, toast, tt, onZu]);   // rev-chat : après un envoi RÉUSSI, une relecture ratée ne dit plus « échec » et ne ferme plus le fil ; seul « plus le droit » (42501) le ferme
   useEffect(() => {
     let aus = false;
     server.lesen(id).then((r) => { if (!aus) setG(r); }, () => { if (!aus) setG(false); });
