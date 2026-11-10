@@ -25,6 +25,102 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261110110100": [
+      "koerper:app_state_ma_material_sicht(p_wert jsonb, p_id text, p_name text)"
+    ],
+    "20261110110200": [
+      "koerper:benachrichtige_profil(p_empfaenger uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ref_tabelle text, p_ref_id uuid)"
+    ],
+    "20261110110300": [
+      "koerper:team_gruppe_nachricht_info(p_nachricht text)"
+    ],
+    "20261110110400": [
+      "funktion:notify_ma_teilnehmer(p_ids text[])",
+      "koerper:notify_ma_teilnehmer(p_ids text[])",
+      "index:chat_kv_nachrichten_von_idx"
+    ],
+    "20261110110500": [
+      "funktion:team_gruppe_anlegen_einmal(p_name text, p_typ text, p_mitglieder uuid[], p_anfrage uuid)",
+      "index:team_gruppen_anfrage_einmal",
+      "koerper:team_gruppe_anlegen_einmal(p_name text, p_typ text, p_mitglieder uuid[], p_anfrage uuid)",
+      "spalte:team_gruppen.anfrage"
+    ],
+    "20261110110700": [
+      "koerper:glocke_meldungen(p_typen text[])"
+    ],
+    "20261110110900": [
+      "funktion:dispo_gruppe_seit_lesen(p_seit timestamp with time zone)",
+      "funktion:team_gruppe_schlank_lesen(p_gruppe uuid)",
+      "index:dispo_gruppe_vermerke_gelesen_idx",
+      "index:dispo_gruppe_vermerke_zugestellt_idx",
+      "koerper:dispo_gruppe_seit_lesen(p_seit timestamp with time zone)",
+      "koerper:team_gruppe_schlank_lesen(p_gruppe uuid)"
+    ],
+    "20261110111000": [
+      "funktion:alle_kanal_profil_lesen_schlank()",
+      "funktion:dispo_gruppe_lesen_schlank(p_seit timestamp with time zone)",
+      "funktion:team_bilder_lesen(p_gruppen uuid[], p_dispo boolean, p_alle boolean)",
+      "funktion:team_gruppen_meine_schlank()",
+      "koerper:alle_kanal_profil_lesen_schlank()",
+      "koerper:dispo_gruppe_lesen_schlank(p_seit timestamp with time zone)",
+      "koerper:team_bilder_lesen(p_gruppen uuid[], p_dispo boolean, p_alle boolean)",
+      "koerper:team_gruppen_meine_schlank()"
+    ],
+    "20261110111100": [
+      "koerper:ma_gesperrte_funktionen(p_ma uuid)",
+      "koerper:ma_voraussetzung_offen(p_ma uuid)",
+      "koerper:planbar_medizinisch(p_fragen jsonb)"
+    ],
+    "20261111104000": [
+      "constraint:kv_feld_merge_hinweise.kv_feld_merge_hinweise_pkey",
+      "constraint:kv_feld_merge_regeln.kv_feld_merge_regeln_atome_check",
+      "constraint:kv_feld_merge_regeln.kv_feld_merge_regeln_pkey",
+      "constraint:kv_feld_merge_regeln.kv_feld_merge_regeln_rest_check",
+      "funktion:feld_merge_an(p_domaene text)",
+      "funktion:kv_feld_merge_drei(p_alt jsonb, p_neu text, p_ist text, p_regel jsonb)",
+      "funktion:kv_feld_merge_hinweis_buchen(p_key text, p_teil text, p_id text, p_felder text[], p_verlierer uuid)",
+      "funktion:kv_feld_merge_hinweise_gesehen(p_bis bigint)",
+      "funktion:kv_feld_merge_hinweise_lesen(p_seit timestamp with time zone)",
+      "funktion:kv_feld_merge_letzter(p_key text, p_teil text, p_id text)",
+      "funktion:kv_feld_merge_regel(p_domaene text, p_teil text)",
+      "funktion:kv_zeilen_setzen_felder(p_key text, p_aenderungen jsonb, p_entfernen jsonb)",
+      "index:kv_feld_merge_hinweise_pkey",
+      "index:kv_feld_merge_hinweise_verlierer_idx",
+      "index:kv_feld_merge_regeln_pkey",
+      "koerper:feld_merge_an(p_domaene text)",
+      "koerper:kv_feld_merge_drei(p_alt jsonb, p_neu text, p_ist text, p_regel jsonb)",
+      "koerper:kv_feld_merge_hinweis_buchen(p_key text, p_teil text, p_id text, p_felder text[], p_verlierer uuid)",
+      "koerper:kv_feld_merge_hinweise_gesehen(p_bis bigint)",
+      "koerper:kv_feld_merge_hinweise_lesen(p_seit timestamp with time zone)",
+      "koerper:kv_feld_merge_letzter(p_key text, p_teil text, p_id text)",
+      "koerper:kv_feld_merge_regel(p_domaene text, p_teil text)",
+      "koerper:kv_zeilen_setzen_felder(p_key text, p_aenderungen jsonb, p_entfernen jsonb)",
+      "recht:kv_feld_merge_hinweise anon",
+      "recht:kv_feld_merge_hinweise authenticated",
+      "recht:kv_feld_merge_hinweise service_role",
+      "recht:kv_feld_merge_regeln anon",
+      "recht:kv_feld_merge_regeln authenticated",
+      "recht:kv_feld_merge_regeln service_role",
+      "spalte:kv_feld_merge_hinweise.am",
+      "spalte:kv_feld_merge_hinweise.eintrag_id",
+      "spalte:kv_feld_merge_hinweise.feld",
+      "spalte:kv_feld_merge_hinweise.gesehen_am",
+      "spalte:kv_feld_merge_hinweise.gewinner",
+      "spalte:kv_feld_merge_hinweise.id",
+      "spalte:kv_feld_merge_hinweise.schluessel",
+      "spalte:kv_feld_merge_hinweise.teil",
+      "spalte:kv_feld_merge_hinweise.verlierer",
+      "spalte:kv_feld_merge_regeln.atome",
+      "spalte:kv_feld_merge_regeln.domaene",
+      "spalte:kv_feld_merge_regeln.gewoehnlich",
+      "spalte:kv_feld_merge_regeln.notiz",
+      "spalte:kv_feld_merge_regeln.rest",
+      "spalte:kv_feld_merge_regeln.sensibel",
+      "spalte:kv_feld_merge_regeln.stempel",
+      "spalte:kv_feld_merge_regeln.teil",
+      "tabelle:kv_feld_merge_hinweise",
+      "tabelle:kv_feld_merge_regeln"
     ]
   }
 }
