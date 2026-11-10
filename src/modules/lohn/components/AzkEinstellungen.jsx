@@ -13,7 +13,7 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -74,7 +74,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
 
   const zahlFeld = (f, step = "0.5", aus = false) => (
     <label className="fns" key={f}>{tt(AZK_FELDER[f].label)}{" "}
-      <input className="inp w-menge" type="number" step={step} inputMode="decimal" value={werte[f]} disabled={aus}
+      <ZahlFeld className="inp w-menge" punktIstDezimal={step !== "0.01"} value={werte[f]} disabled={aus}
         placeholder={eff.werte[f] != null ? zahlDe(eff.werte[f]) : ""} aria-label={tt(AZK_FELDER[f].label)} onChange={setW(f)} />
     </label>);
   const wahlFeld = (f) => (

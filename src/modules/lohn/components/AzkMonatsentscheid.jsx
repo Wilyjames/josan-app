@@ -10,7 +10,7 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import { euro } from "../../../lib/format.js";
@@ -41,7 +41,7 @@ function Wahl({ id, ent, vorschlag, optionen, max, darf, onWahl, testid }) {
         <option value="teil">{tt("Teilweise (Stunden)")}</option>
       </JosanWahl>
       {aktuell === "teil" && darf && <div className="kf-lt-akt" style={{ gap: 4 }}>
-        <input className="inp w-menge" type="number" min="0" max={max} step="0.25" inputMode="decimal" value={String(teilWert).replace(",", ".")}
+        <ZahlFeld className="inp w-menge" punktIstDezimal value={String(teilWert).replace(",", ".")}
           aria-label={tt("Stunden")} data-testid={`${testid}-h`} onChange={(e) => setTeil(e.target.value)} />
         <button className="btn sm" data-testid={`${testid}-ok`} disabled={teilWert === "" || !(+String(teilWert).replace(",", ".") >= 0)} title={teilWert === "" || !(+String(teilWert).replace(",", ".") >= 0) ? tt("Stunden eintragen (0 oder mehr)") : ""}
           onClick={() => { const n = Math.min(+max || 0, Math.max(0, +String(teilWert).replace(",", "."))); setTeil(null); onWahl(Math.round(n * 100) / 100); }}>{tt("OK")}</button>

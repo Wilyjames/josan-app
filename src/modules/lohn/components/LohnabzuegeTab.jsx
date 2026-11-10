@@ -15,7 +15,7 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 50,50 » ne devient plus « 5050 »
 import { euroTausend as euro, tsLabel, clean, gleicherName } from "../../../lib/format.js"; import { monthLabel, berlinDatum } from "../../../lib/dates.js"; const anzeigeDatum = (x) => { const s = String(x == null ? "" : x); if (/^\d{4}-\d{2}$/.test(s)) return monthLabel(s); if (/^\d{4}-\d{2}-\d{2}/.test(s)) return berlinDatum(s.slice(0, 10)); return s; };   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers · AUD-D16-G5-007 : « 2026-11-15 », « ✂ abgezogen · 2026-10 » étaient des clés du magasin — un mois s'écrit par son nom, un jour en TT.MM.JJJJ, le reste tel quel
 import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°114 : les VORSCHÜSSE retombent chez le Lohn — l'Übersicht à considérer.
@@ -551,9 +551,9 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                               maison (`kf-betrag`) au lieu d'un maxWidth de 90,
                               et une étiquette qui ne s'efface pas. */}
                           <label className="lbl">{tt("Betrag")}
-                            <input className="inp sm kf-betrag" type="number" min="0"
-                              max={st.rest != null ? st.rest : a.betrag}
-                              value={teilBetrag} onChange={(e) => setTeilBetrag(e.target.value)} /></label>
+                            <ZahlFeld className="inp sm kf-betrag" geld
+                              value={teilBetrag}
+                              onChange={(e) => setTeilBetrag(e.target.value)} /></label>
                           <label className="lbl grow" style={{ minWidth: 0 }}>
                             {tt("Grund der Abweichung (Pflicht)")}
                             <textarea className="inp ta" rows={3}

@@ -74,7 +74,7 @@ describe("n°467 · les portes de la paie portent leur ancre", () => {
     expect(balise(ab, "lohn-abschluss-schliessen")).toContain("schliessen(false)");
     expect(balise(ab, "lohn-abschluss-erzwungen")).toContain("schliessen(true)");
     const nw = lies("src/modules/lohn/components/NachweisTab.jsx");
-    expect(balise(nw, "lohn-nachweis-azk").startsWith("<input")).toBe(true);
+    expect(balise(nw, "lohn-nachweis-azk").startsWith("<ZahlFeld ")).toBe(true);   // audit2 restes R1 : le champ est un ZahlFeld (il pose l'ancre sur son <input> — banc audit2-restes-r1)
   });
 
   it("③ ces ancres sont celles que la Seitenabdeckung nomme déjà : un seul vocabulaire", () => {

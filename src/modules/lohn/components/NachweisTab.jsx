@@ -6,7 +6,7 @@
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
@@ -306,7 +306,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
               {tt("AZK Vormonat (h)")}{" "}
               {/* 04.09 — RÈGLE (3) / R8 : largeur nommée en `ch` au lieu d'un
                   90 px isolé ; l'alignement à droite vient de R1. */}
-              <input className="inp w-menge" type="number" step="0.5" data-anker="lohn-nachweis-azk"
+              <ZahlFeld className="inp w-menge" punktIstDezimal data-anker="lohn-nachweis-azk"
                 value={vormTipp != null ? vormTipp : azkVormonat}
                 onChange={(e) => setVormTipp(e.target.value)}
                 onBlur={vormonatUebernehmen}
@@ -608,7 +608,7 @@ function AzkKorrekturPanel({ ma, monat, bereich, korrekturen, toast }) {
       <div className="hint">{tt("Eine Korrektur ist eine EIGENE Zeile des Kontos: mit Grund, Autor und Datum, im Verlauf und im AZK-Journal. Zurücknehmen markiert die Zeile — die Geschichte bleibt lesbar.")}</div>
       <div className="kf-lt-akt" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
         <label className="fns">{tt("Stunden (±)")}{" "}
-          <input className="inp w-menge" type="number" step="0.5" value={stunden}
+          <ZahlFeld className="inp w-menge" punktIstDezimal value={stunden}
             onChange={(e) => setStunden(e.target.value)} /></label>
         <label className="fns" style={{ flex: "1 1 220px" }}>{tt("Grund")}{" "}
           <input className="inp" style={{ width: "100%" }} value={grund}
