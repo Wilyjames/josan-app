@@ -21,7 +21,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { supabase } from "../../supabase.js";
-import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js";
+import { sGet, sSet, schreibFehlerText } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { compressImage, prepFile, saveFile, getFile, dateiEntfernen, downloadDataUrl } from "../../lib/files.js";
 import { rueckmeldung, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js";
 import { frage } from "../../lib/frage.js";
@@ -41,9 +41,9 @@ import { useFuhrpark } from "../fuhrpark/hooks.js";
 import { meinFahrzeug, maTuevChip, maAdacText, meineFahrzeugProtokolle } from "../fuhrpark/logic.js";
 import FahrzeugProtokollSheet from "../fuhrpark/components/FahrzeugProtokollSheet.jsx";
 import { unterkunftRepository, UNTERKUNFT_QK, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER } from "../unterkunft/repository.js";
-import { maUnterkunftAm } from "../unterkunft/logic.js";
+import { maUnterkunftAm } from "../unterkunft/logic.js"; import { MaUnterkunftKommendListe } from "../unterkunft/components/MaUnterkunftKommend.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, FG_PROBLEM_EMPFAENGER } from "../fahrgemeinschaft/repository.js";
-import { fgPlanGeaendert } from "../fahrgemeinschaft/logic.js";
+import { fgPlanGeaendert, planEintraegeAm } from "../fahrgemeinschaft/logic.js";
 import DateiVorschau from "../../components/DateiVorschau.jsx";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
@@ -285,7 +285,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(e.message), "err"); }
   };
   // ---------- Unterkunft (UK-01, UK-02), comme MaUnterkunftPanel ----------
-  const heute = isoDay(new Date());
+  const heute = isoDay(new Date()); const ukLeseFehler = () => !!(ukQ.isError || leseFehlerFuer("state:unterkunft"));   // REV 1111 D3 : lecture tombée ≠ « keine »
   const uh = maUnterkunftAm(ukQ.data || [], me.id || nm, heute) || maUnterkunftAm(ukQ.data || [], nm, heute);
   const problemMelden = async () => {
     if (nurLesen) return sperrHinweis();
@@ -308,7 +308,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   const eigen = (m) => (Object.entries(m || {}).find(([k]) => eigenerKey(k)) || [])[1] || null;
   const fgMelden = async (f) => {
     if (nurLesen) return sperrHinweis();
-    const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum || ""}`,
+    const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum ? tag(f.datum) : ""}`,
       eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
     if (!a.ok) return;
     try {
@@ -323,7 +323,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   };
   const fgZurueck = async (f) => {
     if (nurLesen) return sperrHinweis();
-    const a = await frage({ titel: tt("Zusage zurückziehen?"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum || ""}`,
+    const a = await frage({ titel: tt("Zusage zurückziehen?"), gefahr: false, text: `${f.baustelle || "—"} · ${f.datum ? tag(f.datum) : ""}`,
       details: tt("Der Fahrer erfährt sofort, dass er nicht mehr auf dich wartet. Deine Schicht bleibt davon unberührt."),
       eingabe: { label: tt("Warum kannst du doch nicht mitfahren? (Pflicht)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Zurückziehen") });
     if (!a || !a.ok) return;
@@ -332,7 +332,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   };
   const fgAbsagen = async (f) => {
     if (nurLesen) return sperrHinweis();
-    const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.baustelle || "—"} · ${f.datum || ""}`,
+    const a = await frage({ titel: tt("Nicht mitfahren?"), text: `${f.baustelle || "—"} · ${f.datum ? tag(f.datum) : ""}`,
       details: tt("Die Fahrgemeinschaft geht danach auf „Problem“ — die Schicht selbst bleibt bestehen."),
       eingabe: { label: "Warum kannst du nicht mitfahren? (Pflicht — die Planung organisiert neu)", pflicht: true, mehrzeilig: true }, okLabel: tt("Absagen") });
     if (!a.ok) return;
@@ -664,7 +664,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
             {u.kontakt && <><span>☎</span><b>{u.kontakt}</b></>}
             {u.baustelle && <><span>🏗</span><b>{u.baustelle}</b></>}
           </div>; })()
-          : <div className="mx-none">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>}
+          : ukLeseFehler() ? <div className="mx-none" data-wert="unlesbar">{tt("Die Unterkunft konnte nicht geladen werden — ob dir eine zugeordnet ist, ist also offen.")}</div> : <div className="mx-none">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>}<MaUnterkunftKommendListe unterkuenfte={ukQ.data || []} maId={me.id || ""} name={nm} />
         <label className="mx-fld">
           {tt("Problem in der Unterkunft melden")}
           <textarea id="untTx" rows="2" placeholder="z. B. Heizung im Zimmer geht nicht" value={ukText} aria-invalid={bad.untTx ? "true" : undefined} onChange={(e) => { setUkText(e.target.value); klar("untTx"); }} {...nurLesenFeld} />
@@ -678,7 +678,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       <div className="mx-pfs-b">
         {fgQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div> : fgMeine.length ? fgMeine.map((f) => {
           const binFahrer = ich(f.fahrer), lebt = f.status === "Bestätigt" || f.status === "Problem";
-          const eigeneAbsage = eigen(f.absagen), eigenZurueck = eigen(f.empfangZurueckgezogen), planNeu = fgPlanGeaendert(f);
+          const eigeneAbsage = eigen(f.absagen), eigenZurueck = eigen(f.empfangZurueckgezogen), planNeu = fgPlanGeaendert(f, { eintraege: planEintraegeAm(data && data.weeks, f.datum), nur: { maId: me.id, name: nm } }).length > 0;   // REV 1111 P009-01 : [] est VRAI
           const empfangen = !!(f.empfangen || {})[me.id || clean(nm)];
           const [mc, ml] = f.status === "Problem" ? ["r", tt("Problem")] : planNeu ? ["o", tt("Plan geändert, Fahrt wird geprüft")]
             : eigeneAbsage ? ["r", tt("Du hast abgesagt")] : eigenZurueck ? ["r", tt("Du hast deine Zusage zurückgezogen")]
