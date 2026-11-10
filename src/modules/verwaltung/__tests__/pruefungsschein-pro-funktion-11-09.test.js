@@ -60,6 +60,16 @@ const T_HIB = { id: "t-hib", name: "Prüfungsschein 375 HIB Hilfsbediener",
   kategorie: "pruefung", pflicht: false, voraussetzungFuerFunktionen: ["375"], warnungTage: [30, 7] };
 const T_BAHNARZT = { id: "t-arzt", name: "Bahnarzt-Untersuchung",
   kategorie: "medizinisch", pflicht: true, warnungTage: [30, 7] };
+// HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et Bahnerder et Helfer
+// n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne doit pas être un facteur
+// bloquant pour ces trois fonctions-là. » Le Bahnarzt n'est donc plus LE Pflicht qui ferme tout sans rien nommer : la
+// moitié du n°75 « qui ne bouge pas » se mesure sur l'Aufenthaltstitel (T_PFLICHT), et le Bahnarzt sur la règle nouvelle
+// — il ferme les fonctions non exemptées de l'homme, et les NOMME.
+const T_PFLICHT = { id: "t-auf", name: "Aufenthaltstitel und Arbeitserlaubnis",
+  kategorie: "aufenthalt_arbeit", pflicht: true, warnungTage: [30, 7] };
+const D_ARZT_ALT = { id: "d-arzt", mitarbeiterId: MA.id, typId: "t-arzt", ablaufAm: "2026-08-31", deletedAt: null,
+  pruefung: { status: "geprueft", wer: "Verwaltung", am: "2026-01-10T09:00:00.000Z" } };
+const D_AUF_ALT = { ...D_ARZT_ALT, id: "d-auf", typId: "t-auf" };
 
 const geprueft = { status: "geprueft", wer: "Verwaltung", am: "2026-01-10T09:00:00.000Z" };
 // Son Schein Sipo est valable et contrôlé ; son Schein HIB a expiré le 30.09.
@@ -98,10 +108,19 @@ describe("UNIT · la règle lit les fonctions", () => {
   });
 
   it("③ un Pflicht ferme TOUT — la moitié du n°75 qui ne bouge pas", () => {
-    for (const fn of [["100 SI"], ["375 HIB"], [], null])
-      expect(istVoraussetzung(T_BAHNARZT, fn), `Pflicht pour ${JSON.stringify(fn)}`).toBe(true);
-    expect(betroffeneFunktionen(T_BAHNARZT, FUNKTIONEN),
-      "il ne NOMME aucune fonction : son silence veut dire « partout »").toEqual([]);
+    for (const fn of [["100 SI"], ["375 HIB"], ["200 HELFER"], ["250 BAE"], ["300 SAS"], [], null])
+      expect(istVoraussetzung(T_PFLICHT, fn), `Pflicht pour ${JSON.stringify(fn)}`).toBe(true);
+    for (const fn of [FUNKTIONEN, ["200 HELFER"], []])
+      expect(betroffeneFunktionen(T_PFLICHT, fn),
+        "il ne NOMME aucune fonction : son silence veut dire « partout »").toEqual([]);
+    // 10.11.2026 — le Bahnarzt : dû à tous sauf à qui n'est QUE Helfer / Bahnerder / SAS ; il nomme ce qu'il ferme.
+    for (const fn of [["100 SI"], ["375 HIB"], ["100 SI", "200 HELFER"], [], null])
+      expect(istVoraussetzung(T_BAHNARZT, fn), `Bahnarzt dû pour ${JSON.stringify(fn)}`).toBe(true);
+    for (const fn of [["200 HELFER"], ["250 BAE"], ["300 SAS"], ["200 HELFER", "300 SAS"]])
+      expect(istVoraussetzung(T_BAHNARZT, fn), `Bahnarzt non dû pour ${JSON.stringify(fn)}`).toBe(false);
+    expect(betroffeneFunktionen(T_BAHNARZT, FUNKTIONEN)).toEqual(["100", "375"]);
+    expect(betroffeneFunktionen(T_BAHNARZT, [...FUNKTIONEN, "200 HELFER", "250 BAE"])).toEqual(["100", "375"]);
+    expect(betroffeneFunktionen(T_BAHNARZT, []), "sans fonction : il ferme tout").toEqual([]);
   });
 
   it("④ sans second argument, la question est « ce type peut-il bloquer quelqu'un ? »", () => {
@@ -135,14 +154,25 @@ describe("UNIT · la règle lit les fonctions", () => {
   });
 
   it("⑦ un Pflicht périmé, lui, ferme les deux fonctions", () => {
-    const dok = [...DOKUMENTE, { id: "d-arzt", mitarbeiterId: MA.id, typId: "t-arzt",
-      ablaufAm: "2026-08-31", deletedAt: null, pruefung: geprueft }];
-    const typen = [...TYPEN, T_BAHNARZT];
-    for (const fn of [["100 SI"], ["375 HIB"]])
+    const dok = [...DOKUMENTE, D_AUF_ALT];
+    const typen = [...TYPEN, T_PFLICHT];
+    for (const fn of [["100 SI"], ["375 HIB"], ["200 HELFER"]])
       expect(maPlanbar(dok, typen, fn, NOW).planbar, `fermé aussi pour ${fn}`).toBe(false);
     const p = maPlanbar(dok, typen, FUNKTIONEN, NOW);
     expect(p.alleFunktionen, "un Pflicht dans le lot : tout est fermé").toBe(true);
     expect(p.gesperrteFunktionen, "…et on n'énumère pas une liste qui mentirait").toEqual([]);
+    // 10.11.2026 — le Bahnarzt périmé ferme aussi les deux fonctions de CET homme (Sipo, HIB), mais en les nommant ;
+    // le même homme, planifié Helfer, passe.
+    const dokArzt = [...DOKUMENTE, D_ARZT_ALT];
+    const typenArzt = [...TYPEN, T_BAHNARZT];
+    for (const fn of [["100 SI"], ["375 HIB"]])
+      expect(maPlanbar(dokArzt, typenArzt, fn, NOW).planbar, `Bahnarzt : fermé aussi pour ${fn}`).toBe(false);
+    const q = maPlanbar(dokArzt, typenArzt, FUNKTIONEN, NOW);
+    expect(q.alleFunktionen, "il nomme ce qu'il ferme : pas « tout »").toBe(false);
+    expect([...q.gesperrteFunktionen].sort()).toEqual(["100", "375"]);
+    expect(q.gruende.find((g) => g.typId === "t-arzt").funktionen).toEqual(["100", "375"]);
+    for (const fn of [["200 HELFER"], ["250 BAE"], ["300 SAS"]])
+      expect(maPlanbar(dokArzt, typenArzt, fn, NOW).planbar, `Bahnarzt : ouvert pour ${fn}`).toBe(true);
   });
 
   it("⑧ la PHRASE du motif dit pour quelle fonction l'homme est refusé", () => {
@@ -154,10 +184,11 @@ describe("UNIT · la règle lit les fonctions", () => {
       .toMatch(/nicht planbar als HIB$/);
 
     // Un Pflicht se tait sur les fonctions : il les ferme toutes.
-    const pflichtGrund = maPlanbar(
-      [{ id: "d-arzt", mitarbeiterId: MA.id, typId: "t-arzt", ablaufAm: "2026-08-31", pruefung: geprueft }],
-      [T_BAHNARZT], FUNKTIONEN, NOW).gruende[0];
-    expect(sperrGrundText(pflichtGrund)).toBe("Bahnarzt-Untersuchung (abgelaufen 31.08.2026)");
+    const pflichtGrund = maPlanbar([D_AUF_ALT], [T_PFLICHT], FUNKTIONEN, NOW).gruende[0];
+    expect(sperrGrundText(pflichtGrund)).toBe("Aufenthaltstitel und Arbeitserlaubnis (abgelaufen 31.08.2026)");
+    // 10.11.2026 — le Bahnarzt, lui, dit pour quelles fonctions (Helfer, BAE et SAS n'y figurent jamais).
+    const arztGrund = maPlanbar([D_ARZT_ALT], [T_BAHNARZT], [...FUNKTIONEN, "200 HELFER"], NOW).gruende[0];
+    expect(sperrGrundText(arztGrund)).toBe("Bahnarzt-Untersuchung (abgelaufen 31.08.2026) — nicht planbar als SI, HIB");
   });
 
   it("⑨ le dossier du Mitarbeiter sait, pour chaque pièce, quelle fonction elle conditionne", () => {
@@ -280,7 +311,12 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
     const streng = maPlanbar(meine, u.dokumentTypen, FUNKTIONEN, NOW, { dokumentRegel: "auch_fehlend" });
     expect(streng.gruende.map((g) => g.typName).filter((n) => /Prüfungsschein/.test(n)),
       "aucun Prüfungsschein ne manque plus, ni SI ni HIB").toEqual([]);
-    expect(streng.gruende.every((g) => !(g.funktionen || []).length), "ce qui reste ferme tout (Pflicht), jamais une fonction").toBe(true);
+    // 10.11.2026 : l'Aufenthaltstitel ferme tout ; Bahnarzt et Psycho ferment les fonctions de l'homme (Sipo, HIB) en
+    // les nommant — ce sont des Pflicht, pas des Prüfungsscheine.
+    expect(Object.fromEntries(streng.gruende.map((g) => [g.typName, g.funktionen])), "ce qui reste : les trois Pflicht, et eux seuls")
+      .toEqual({ "Psychologische Untersuchung": ["100", "375"], "Bahnarzt-Untersuchung": ["100", "375"],
+        "Aufenthaltstitel und Arbeitserlaubnis": [] });
+    expect(streng.alleFunktionen, "l'Aufenthaltstitel manquant ferme tout").toBe(true);
     // Rejoué (version remise à 2), le semis ne double rien.
     const S2 = await sGet(VERWALTUNG_KEY, null);
     await sSet(VERWALTUNG_KEY, { ...S2, dokumentTypenStandardVersion: 2 });
@@ -358,7 +394,7 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
     expect(sperrGruendeText(radar[0].gruende)).toMatch(/nicht planbar als HIB$/);
   });
 
-  it("⑫ un Pflicht périmé ferme tout, et le radar ne promet aucune fonction ouverte", async () => {
+  it("⑫ le Bahnarzt périmé ferme Sipo et HIB mais pas Helfer (10.11.2026) ; un autre Pflicht périmé ferme tout, et le radar ne promet rien", async () => {
     await verwaltungRepository.standardTypenSicherstellen();
     let u = await verwaltungRepository.uebersicht();
     const bahnarzt = u.dokumentTypen.find((t) => t.name === "Bahnarzt-Untersuchung");
@@ -377,10 +413,30 @@ describe("KETTE · du catalogue semé jusqu'à la porte de planification", () =>
       expect(darfEingeplantWerden(MA, { datum: NOW, funktion: fn, name: MA.name }, kontext).erlaubt,
         `le Bahnarzt périmé ferme aussi ${fn}`).toBe(false);
 
-    const radar = nichtPlanbar([MA], u.maDokumente, u.dokumentTypen, u.maFunktionen, NOW);
+    // 10.11.2026 — décision du propriétaire : le Bahnarzt ne ferme ni Helfer, ni Bahnerder, ni SAS.
+    for (const fn of ["200 HELFER", "250 BAE", "300 SAS"])
+      expect(darfEingeplantWerden(MA, { datum: NOW, funktion: fn, name: MA.name }, kontext).erlaubt,
+        `le Bahnarzt périmé ne ferme pas ${fn}`).toBe(true);
+    let radar = nichtPlanbar([MA], u.maDokumente, u.dokumentTypen, u.maFunktionen, NOW);
+    expect(radar[0].alleFunktionen, "il ferme les fonctions inscrites de l'homme, en les nommant").toBe(false);
+    expect(sperrChipText(radar[0])).toBe("gesperrt für SI, HIB");
+    expect(sperrGruendeText(radar[0].gruende)).toBe("Bahnarzt-Untersuchung (abgelaufen 31.08.2026) — nicht planbar als SI, HIB");
+
+    // Un AUTRE Pflicht périmé (Aufenthaltstitel) : tout est fermé, Helfer compris, et rien n'est nommé.
+    const aufenthalt = u.dokumentTypen.find((t) => t.name === "Aufenthaltstitel und Arbeitserlaubnis");
+    expect(aufenthalt.pflicht).toBe(true);
+    const d2 = await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: MA.id,
+      typId: aufenthalt.id, ausgestelltAm: "2024-08-31", ablaufAm: "2026-08-31" });
+    await verwaltungRepository.dokumentPruefen({ id: d2.id, status: "geprueft", akteur: "Verwaltung" });
+    u = await verwaltungRepository.uebersicht();
+    const kontext2 = { ...kontext, maDokumente: u.maDokumente, dokumentTypen: u.dokumentTypen, maFunktionen: u.maFunktionen };
+    for (const fn of ["100 SI", "375 HIB", "200 HELFER", "250 BAE", "300 SAS"])
+      expect(darfEingeplantWerden(MA, { datum: NOW, funktion: fn, name: MA.name }, kontext2).erlaubt,
+        `l'Aufenthaltstitel périmé ferme aussi ${fn}`).toBe(false);
+    radar = nichtPlanbar([MA], u.maDokumente, u.dokumentTypen, u.maFunktionen, NOW);
     expect(radar[0].alleFunktionen).toBe(true);
     expect(sperrChipText(radar[0]), "tout est fermé : la pastille ne nomme rien").toBe("gesperrt");
-    expect(sperrGruendeText(radar[0].gruende), "et la phrase ne nomme aucune fonction")
+    expect(sperrGrundText(radar[0].gruende.find((g) => g.typId === aufenthalt.id)), "et la phrase du Pflicht ne nomme aucune fonction")
       .not.toMatch(/nicht planbar als/);
   });
 });
@@ -680,12 +736,16 @@ describe("UNIT · l'état de chaque fonction d'un homme", () => {
   });
 
   it("⑰ un Pflicht périmé ferme CHAQUE ligne, et aucune ne nomme de fonction", () => {
-    const dok = [...DOKUMENTE, { id: "d-arzt", mitarbeiterId: MA.id, typId: "t-arzt",
-      ablaufAm: "2026-08-31", deletedAt: null, pruefung: geprueft }];
-    const lage = funktionsLage(dok, [...TYPEN, T_BAHNARZT], FUNKTIONEN, NOW);
-    expect(lage.every((f) => !f.planbar), "le Bahnarzt ferme les deux voies").toBe(true);
-    expect(sperrGruendeText(lage[0].gruende), "et il ne nomme aucune fonction : il les ferme toutes")
-      .toBe("Bahnarzt-Untersuchung (abgelaufen 31.08.2026)");
+    const lage = funktionsLage([...DOKUMENTE, D_AUF_ALT], [...TYPEN, T_PFLICHT], [...FUNKTIONEN, "200 HELFER"], NOW);
+    expect(lage.map((f) => f.planbar), "l'Aufenthaltstitel ferme les trois voies, Helfer compris").toEqual([false, false, false]);
+    for (const zeile of [lage[0], lage[2]])
+      expect(sperrGruendeText(zeile.gruende), "et il ne nomme aucune fonction : il les ferme toutes")
+        .toBe("Aufenthaltstitel und Arbeitserlaubnis (abgelaufen 31.08.2026)");
+    // 10.11.2026 — le Bahnarzt périmé : la ligne Sipo et la ligne HIB sont fermées et le disent, la ligne Helfer reste ouverte.
+    const mitArzt = funktionsLage([...DOKUMENTE, D_ARZT_ALT], [...TYPEN, T_BAHNARZT], [...FUNKTIONEN, "200 HELFER"], NOW);
+    expect(mitArzt.map((f) => [f.funktion, f.planbar])).toEqual([["100", false], ["375", false], ["200", true]]);
+    expect(sperrGruendeText(mitArzt[0].gruende)).toBe("Bahnarzt-Untersuchung (abgelaufen 31.08.2026) — nicht planbar als SI");
+    expect(mitArzt[2].gruende).toEqual([]);
   });
 
   it("⑱ les écritures du registre sont repliées, les inconnues gardées", () => {

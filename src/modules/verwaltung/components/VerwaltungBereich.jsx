@@ -24,7 +24,7 @@ import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung 
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
 import RueckwegKnopf from "./RueckwegKnopf.jsx"; import PapierkorbAnsicht from "../../papierkorb/components/PapierkorbAnsicht.jsx";   // EXT-21 · 28.10.2026 (Hotfix 3.5.2) : le Papierkorb des Ausgangsdokumente, sous « Dokumente » — rien sans droit de lecture
-import BestaetigungenTab from "./BestaetigungenTab.jsx";
+import BestaetigungenTab from "./BestaetigungenTab.jsx"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME_TEXT } from "../pflichtAusnahme.js";
 import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "../repository.js"; import { ablaufEingabeNeu } from "../ablaufBestand.js";
 // S41 (KONF2) — ce que la maison DIT d'une saisie retenue, et à qui elle
 // appartient : écrit une seule fois, ici seulement lu.
@@ -86,7 +86,7 @@ const istVoraussetzungTyp = (t) => istVoraussetzung(t);
 //  pas, et un bouton qui semble déjà enfoncé quand on le presse. La bascule
 //  lit donc le drapeau, et lui seul.
 // ============================================================
-const pflichtFuerAlle = (t) => !!(t && t.pflicht);
+const pflichtFuerAlle = (t) => !!(t && t.pflicht); const pflichtAusnahmeHinweis = (t) => (istPflichtAusnahmeTyp(t) ? PFLICHT_AUSNAHME_TEXT : "");   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS — l'écran le dit
 /** Les fonctions qu'un type conditionne, en sigles lisibles — « SI, HIB ». */
 const typFunktionenText = (t) => voraussetzungsFunktionen(t)
   .map((c) => `${c} ${funktionsKuerzel(c)}`).join(" · ");
@@ -892,7 +892,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
                     aria-pressed={!!pflichtFuerAlle(t)}
                     title={pflichtFuerAlle(t) ? tt("Pflicht — Klick hebt auf") : tt("Klick macht dieses Dokument zur Pflicht")}
                     onClick={() => pflichtUmschalten(t)} data-anker="verwaltung.verwaltung.dokument-typ-pflicht-umschalten">{pflichtFuerAlle(t) ? "⚠ " + tt("Pflicht") : "·"}</button>}
-                  <span className="print-only">{pflichtFuerAlle(t) ? "⚠" : ""}</span>
+                  <span className="print-only">{pflichtFuerAlle(t) ? "⚠" : ""}</span>{!!pflichtAusnahmeHinweis(t) && <div className="fns" data-testid={"dokumenttyp-pflicht-ausnahme-" + t.id}>{tt(pflichtAusnahmeHinweis(t))}</div>}
                 </td>
                 <td className="no-print" style={{ whiteSpace: "nowrap" }}>{!wacheFehler && <>
                   <button className="linkbtn" onClick={() => setForm({ ...t, pflicht: pflichtFuerAlle(t),
@@ -1365,7 +1365,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
                   les fonctions : il les ferme toutes, et c'est ce que dit
                   l'infobulle restée en place. */}
               {d.istVoraussetzung && <span className="kf-chip orange"
-                title={d.pflichtFuerAlle ? tt("Voraussetzung — sperrt bei Ablauf")
+                title={d.pflichtFuerAlle ? tt("Voraussetzung — sperrt bei Ablauf") + (pflichtAusnahmeHinweis({ pflicht: true, name: d.typName }) ? " — " + tt(PFLICHT_AUSNAHME_TEXT) : "")
                   : `${tt("Voraussetzung für")} ${(d.fuerFunktionen || []).map((c) => `${c} ${funktionsKuerzel(c)}`).join(" · ")}`}>
                 ⚠ {tt("Voraussetzung")}
                 {!d.pflichtFuerAlle && (d.fuerFunktionen || []).length

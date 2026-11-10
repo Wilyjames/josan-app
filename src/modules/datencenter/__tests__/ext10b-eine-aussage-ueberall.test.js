@@ -138,7 +138,21 @@ describe("EXT-10b · une seule affirmation, je Mitarbeiter × Funktion", () => {
   });
 
   it("④ la Frist est le premier Einsatz, l'échéance de la pièce voyage à part — et c'est celle de la porte", () => {
-    for (const [id, code] of [["m02", "375"], ["m06", "200"], ["m12", "100"]]) {
+    // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et Bahnerder et
+    // Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne doit pas être
+    // un facteur bloquant pour ces trois fonctions-là. » Le Pflicht échu de m06 est de ceux-là : comme Helfer (200)
+    // ni la porte ni la couverture ne le lèvent plus ; il se mesure donc comme BÜP (325), et le cas Helfer juste après.
+    const m06 = MA.find((x) => x.id === "m06");
+    const echuBuep = tor(m06, "325").gruende.filter((g) => g.code === SPERRE.DOKUMENT && g.ablaufAm);
+    expect(echuBuep.map((g) => g.text).every((t) => /bahnarzt|psycholog/i.test(t)) && echuBuep.length > 0,
+      "le décor : le Pflicht échu de m06 est le Bahnarzt ou la Psychologische Untersuchung").toBe(true);
+    expect(echuBuep.every((g) => JSON.stringify(g.funktionen) === JSON.stringify(["325"])), "le motif nomme la fonction fermée").toBe(true);
+    for (const [code, sigle] of [["200", "HELFER"], ["250", "BAE"], ["300", "SAS"]]) {
+      expect(tor(m06, code).gruende.filter((g) => g.code === SPERRE.DOKUMENT && g.ablaufAm), `m06 comme ${sigle} : la porte ne voit plus de pièce échue`).toEqual([]);
+      const pvFrei = pflichtVorEinsatzAusLage(lageVon(woche(m06.name, `${code} ${sigle}`)));
+      for (const g of echuBuep) expect(pvFrei.find((x) => x.titel === g.text), `m06 comme ${sigle} · ${g.text} : aucun cas`).toBeFalsy();
+    }
+    for (const [id, code] of [["m02", "375"], ["m06", "325"], ["m12", "100"]]) {
       const m = MA.find((x) => x.id === id);
       const echu = tor(m, code).gruende.filter((g) => g.code === SPERRE.DOKUMENT && g.ablaufAm);
       expect(echu.length, `${id} : la porte voit une pièce échue`).toBeGreaterThan(0);

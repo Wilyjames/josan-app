@@ -58,7 +58,7 @@
 import { normAnforderung, REGIME } from "./deckung.js";
 import { kanonisch } from "./nachweisPaket.js";
 import { regelVon } from "../entscheidungen.js";
-import { funktionsSchluessel, WARNUNG_STANDARD } from "../../modules/verwaltung/logic.js";
+import { funktionsSchluessel, WARNUNG_STANDARD } from "../../modules/verwaltung/logic.js"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME } from "../../modules/verwaltung/pflichtAusnahme.js";   // Hotfix Sperre 10.11.2026
 
 export const KATALOG_MODELL_VERSION = 1;
 
@@ -118,7 +118,7 @@ function exigence(roh) {
     gilt: norm ? norm.gilt : null,
     autoritaet: norm ? norm.autoritaet : null,
     kategorie: norm ? norm.kategorie : null,
-    quelle: norm ? norm.quelle : null,
+    quelle: norm ? norm.quelle : null, ...(norm && norm.ausser ? { ausser: [...norm.ausser].sort() } : {}),   // Hotfix Sperre 10.11.2026 : l'exemption (Helfer, BAE, SAS) FAIT la règle — elle entre dans son empreinte, pour ces types seulement
   };
   const regelVersion = fingerabdruck(definition);
   const a = normAnforderung({ ...roh, regelVersion });
@@ -175,7 +175,7 @@ export function katalogAusHaus({ dokumentTypen = null, einstellungen = null } = 
         // dit. Un champ `wirksamVon` / `wirksamBis` posé un jour dans le type
         // sera LU, pas inventé.
         gilt: { von: t.wirksamVon || null, bis: t.wirksamBis || null },
-        funktionen: pflicht ? [] : fuer,
+        funktionen: pflicht ? [] : fuer, ...(istPflichtAusnahmeTyp(t) ? { ausser: [...PFLICHT_AUSNAHME.funktionen] } : {}),   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS
         regime,
         // Une pièce périmée, refusée ou non contrôlée ferme toujours ; une pièce
         // absente seulement sous `auch_fehlend`, le moteur lit le régime.

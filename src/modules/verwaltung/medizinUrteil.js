@@ -178,7 +178,9 @@ function senden() {
         if (a && typeof a.planbar === "boolean") {
           CACHE.set(k, { urteil: Object.freeze({ planbar: a.planbar,
             gruende: Object.freeze((a.gruende || []).map((g) => Object.freeze({ motiv: String(g.motiv || ""),
-              funktionen: Object.freeze(Array.isArray(g.funktionen) ? g.funktionen.map(String) : []) }))) }), zeit });
+              funktionen: Object.freeze(Array.isArray(g.funktionen) ? g.funktionen.map(String) : []),
+              // Hotfix Sperre 10.11.2026 : `ausser` (migration 20261110111100) — les fonctions que ce motif Pflicht NE ferme PAS
+              ...(Array.isArray(g.ausser) && g.ausser.length ? { ausser: Object.freeze(g.ausser.map(String)) } : {}) }))) }), zeit });
           FEHLER.delete(k);
         } else FEHLER.set(k, zeit);
       });
@@ -249,7 +251,13 @@ export function maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, e
     const gesehen = new Set();
     extra = [];
     for (const g of urteil.gruende) {
-      const fn = !g.funktionen.length ? [] : (keys == null ? [...g.funktionen] : g.funktionen.filter((k) => keys.includes(k)));
+      // Hotfix Sperre 10.11.2026 (ordre du propriétaire) : un motif Pflicht qui porte `ausser` (Bahnarzt, Psycho) ne ferme
+      // pas ces fonctions-là (Helfer, BAE, SAS). Fonctions demandées toutes exemptées : le motif tombe ; sinon il NOMME
+      // les autres. Sans `ausser` (serveur d'avant la migration), ou sans fonction connue : comme avant, il ferme tout.
+      const aus = !g.funktionen.length && keys && keys.length && g.ausser && g.ausser.length ? g.ausser : null;
+      const rest = aus ? keys.filter((k) => !aus.includes(k)) : null;
+      if (aus && !rest.length) continue;                        // Helfer / BAE / SAS seulement : ce Pflicht ne les ferme pas
+      const fn = aus ? rest : !g.funktionen.length ? [] : (keys == null ? [...g.funktionen] : g.funktionen.filter((k) => keys.includes(k)));
       if (g.funktionen.length && !fn.length) continue;          // ce motif ne touche pas ces fonctions
       const sig = `${g.motiv}|${fn.join(",")}`;
       if (gesehen.has(sig)) continue;
@@ -260,7 +268,8 @@ export function maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, e
   } else {
     extra = [{ ...nachweis, nichtMoeglich: true, ...(stand === "offen" ? { ausstehend: true } : {}),
       pruef: stand === "offen" ? WIRD_GEPRUEFT : PRUEFUNG_NICHT_MOEGLICH,
-      funktionen: rel.some((t) => !!t.pflicht) ? [] : [...new Set(rel.flatMap((t) => h.betroffeneFunktionen(t, funktionen)))] }];
+      // Hotfix Sperre 10.11.2026 : un Pflicht exempté (Bahnarzt, Psycho) ne ferme que les fonctions qu'il nomme
+      funktionen: rel.some((t) => !!t.pflicht && !h.betroffeneFunktionen(t, funktionen).length) ? [] : [...new Set(rel.flatMap((t) => h.betroffeneFunktionen(t, funktionen)))] }];
   }
   const gruende = [...lokal.gruende, ...extra];
   const alleFunktionen = gruende.some((g) => !(g.funktionen || []).length);

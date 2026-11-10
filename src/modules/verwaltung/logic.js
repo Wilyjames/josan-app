@@ -9,7 +9,7 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js";
+import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
@@ -180,9 +180,9 @@ export function dokumentPruefung(d) {
 //  qui est OK mais bloqué sur son Prüfungsschein en tant que HiBa. »
 //
 //  LES DEUX RÉGIMES COHABITENT, ET C'EST LA CLEF DE LA RELECTURE DU n°75 :
-//   · `pflicht: true` — le papier est exigé de TOUT LE MONDE (Bahnarzt,
-//     Aufenthaltstitel). Il n'a aucune fonction à nommer : son absence ou sa
-//     péremption ferme toutes les fonctions. Le n°75 vit intact ici.
+//   · `pflicht: true` — le papier est exigé de TOUT LE MONDE (Aufenthaltstitel). Il n'a aucune fonction à nommer : son absence ou sa
+//     péremption ferme toutes les fonctions (n°75). SEULE EXCEPTION, ordre du propriétaire du 10.11.2026 : Bahnarzt et Psycho ne ferment
+//     pas Helfer (200), Bahnerder (250) ni SAS (300) — pflichtAusnahme.js ; pour ces deux pièces le motif NOMME les fonctions fermées.
 //   · sinon, `voraussetzungFuerFunktionen` décide, et SEULEMENT pour les
 //     fonctions qu'il nomme. C'est le Prüfungsschein : un par fonction.
 //
@@ -208,7 +208,7 @@ export function funktionsSchluessel(funktionen) {
   const liste = Array.isArray(funktionen) ? funktionen
     : (funktionen == null ? [] : [funktionen]);
   return [...new Set(liste.map(fnSchluessel).filter(Boolean))];
-}
+} const pflichtRest = (typ, funktionen) => pflichtRestFunktionen(typ, funktionen == null ? null : funktionsSchluessel(funktionen));   // Hotfix Sperre 10.11.2026 : les fonctions qu'un Pflicht exempté (Bahnarzt, Psycho) ferme encore ; null = l'exemption ne se pose pas (le Pflicht ferme tout)
 
 /** Les fonctions pour lesquelles un type est exigé — clefs normalisées.
  *  Vide = le type ne vise aucune fonction en particulier. */
@@ -220,8 +220,8 @@ export function voraussetzungsFunktionen(typ) {
  *  (la pastille de l'écran). Avec : « pour CET homme sur CES fonctions ». */
 export function istVoraussetzung(typ, funktionen) {
   if (!typ) return false;
-  // Pflicht = exigé de tout le monde, quelle que soit la fonction (n°75).
-  if (typ.pflicht) return true;
+  // Pflicht = exigé de tout le monde, quelle que soit la fonction (n°75) — sauf Bahnarzt / Psycho pour Helfer, BAE, SAS (10.11.2026) :
+  if (typ.pflicht) { const rest = pflichtRest(typ, funktionen); return rest === null || rest.length > 0; }   // faux seulement si TOUTES ses fonctions sont exemptées
   const fuer = voraussetzungsFunktionen(typ);
   if (!fuer.length) return false;
   if (funktionen === undefined || funktionen === null) return true;
@@ -230,9 +230,9 @@ export function istVoraussetzung(typ, funktionen) {
 }
 
 /** Les fonctions que CE type ferme pour un homme qui exerce `funktionen`.
- *  `[]` pour un Pflicht : il les ferme toutes, il n'en nomme aucune. */
-export function betroffeneFunktionen(typ, funktionen) {
-  if (!typ || typ.pflicht) return [];
+ *  `[]` pour un Pflicht : il les ferme toutes, il n'en nomme aucune — sauf Bahnarzt / Psycho (10.11.2026), qui nomment les fonctions NON exemptées de l'homme. */
+export function betroffeneFunktionen(typ, funktionen) { if (typ && typ.pflicht) return pflichtRest(typ, funktionen) || [];
+  if (!typ) return [];
   const fuer = voraussetzungsFunktionen(typ);
   if (!fuer.length) return [];
   const hat = funktionsSchluessel(funktionen);
