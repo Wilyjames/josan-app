@@ -1208,6 +1208,17 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
   // dans le fichier ; la Summe porte le total des journées rattrapées.
   const ntAn = nachtragAn(auswahl.rows);
   const ntF = (x) => (ntAn ? [nachtragZahl(x)] : []);
+  // AUDIT 10.11.2026 · LOHN M2 — L'ARGENT DE L'AZK ÉTAIT DANS LE BRUTTO SANS COLONNE.
+  // Mesuré : Dorian « Grundlohn 827,78 ; Zuschlaege 31,28 ; AbwesenheitBezahlt 0,00 ;
+  // Brutto 931,06 » — les 72,00 € d'AZK-Abbau dans aucune colonne, la ligne ne se
+  // recalculait pas. Deux colonnes, comme Aufstockung8h / VMA / Nachtrag : seulement
+  // quand le mois en porte, l'en-tête d'avant reste intact à l'octet près. Et une
+  // ligne « Hinweis » sous la Summe dit ce que la colonne contient.
+  const azkAn = auswahl.rows.some((A) => A && +A.azkAuszahlung);
+  const azkF = (x) => (azkAn ? [rund2(+(x && x.azkAuszahlung) || 0).toFixed(2)] : []);
+  const agAn = auswahl.rows.some((A) => A && +A.ausgleich);
+  const agF = (x) => (agAn ? [rund2(+(x && x.ausgleich) || 0).toFixed(2)] : []);
+  const azkSumme = { azkAuszahlung: auswahl.rows.reduce((t, A) => t + (+(A && A.azkAuszahlung) || 0), 0), ausgleich: auswahl.rows.reduce((t, A) => t + (+(A && A.ausgleich) || 0), 0) };
   const ntSumme = { nachtraege: auswahl.rows.reduce((s, A) => s + (+(A && A.nachtraege) || 0), 0) };
   // Décision 42 : la case qui libère le salaire, dans le seul fichier
   // `gesamt` ; la Summe dit « x/n » — combien de lignes sont libérées.
@@ -1218,19 +1229,20 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
     const ja = auswahl.rows.filter((A) => abgerechnetWort(abgerechnet, A) === "ja").length;
     return [`${ja}/${auswahl.rows.length}`];
   };
-  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + "Brutto;Abzuege;Auszahlung;Rundung;"
+  let out = "Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + (azkAn ? AZK_SPALTE + ";" : "") + (agAn ? AUSGLEICH_SPALTE + ";" : "") + "Brutto;Abzuege;Auszahlung;Rundung;"
     + (vmaAn ? VMA_SPALTEN + ";" : "")
     + (ntAn ? NACHTRAG_SPALTE + ";" : "")
     + (gesamt ? ABGERECHNET_SPALTE + ";" : "")
     + VERMERK_SPALTEN + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const A of auswahl.rows) {
     out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
-      rund2(A.zuschlagSum).toFixed(2), kat(A), ...miF(A), rund2(A.brutto).toFixed(2),
+      rund2(A.zuschlagSum).toFixed(2), kat(A), ...miF(A), ...azkF(A), ...agF(A), rund2(A.brutto).toFixed(2),
       abz(A), aus(A), rdg(A), ...vmaF(A), ...ntF(A), ...abF(A), vm].join(";") + fg + "\n";
   }
   out += [esc("Summe"), "", S.count, h2(S.netMin), rund2(S.grund).toFixed(2),
-    rund2(S.zuschlagSum).toFixed(2), kat(S), ...miF(miSumme), rund2(S.brutto).toFixed(2),
+    rund2(S.zuschlagSum).toFixed(2), kat(S), ...miF(miSumme), ...azkF(azkSumme), ...agF(azkSumme), rund2(S.brutto).toFixed(2),
     abz(S), aus(S), rdg(S), ...vmaF(S), ...ntF(ntSumme), ...abSumme(), vm].join(";") + fg + "\n";
+  if (azkAn || agAn) out += esc("Hinweis: " + [azkAn ? AZK_SPALTE + " = AZK-Geld des Monats (Abbau + ausgezahlter Aufbau des Vormonats - einbehaltener Aufbau, Lohnarten 1007/1008/1009)" : "", agAn ? AUSGLEICH_SPALTE + " = Ausgleich des wieder geöffneten Vormonats (Lohnarten 1012/1013)" : ""].filter(Boolean).join(" · ") + " - im Brutto enthalten") + "\n";
   return csvDeutsch(out);   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
 }
 
@@ -1244,7 +1256,7 @@ export const KATEGORIE_LOHNART = { up: 1001, krank: 1002, urlaub: 1003, feiertag
 
 /** BEFUND LNS-005 : les deux colonnes du VMA au CSV du mois, dans l'ordre de
  *  `vmaF`. Elles n'apparaissent que si le mois en verse — voir `csvMonat`. */
-export const VMA_SPALTEN = "VMATage;VMA"; export const MINDEST_SPALTE = "Aufstockung8h";   // R3.3 : le plancher de 8 h, colonne propre seulement quand il existe (comme VMA/Nachtrag)
+export const VMA_SPALTEN = "VMATage;VMA"; export const MINDEST_SPALTE = "Aufstockung8h"; export const AZK_SPALTE = "AZK"; export const AUSGLEICH_SPALTE = "AusgleichVormonat";   // audit 10.11 Lohn M2   // R3.3 : le plancher de 8 h, colonne propre seulement quand il existe (comme VMA/Nachtrag)
 // Le numéro et le libellé viennent de la table des Lohnarten de la maison :
 // re-exportés ici pour les lecteurs du module, comme `ABZUG_LOHNARTEN`.
 export { VMA_LOHNART, VMA_BEZEICHNUNG };
