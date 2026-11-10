@@ -281,7 +281,7 @@ const _roh = {
   async einsteigen(id, { maId, name, rolle = null, schreibRechte = null } = {}, akteur) {
     // VT10F-G4-001 — le droit AVANT le magasin.
     const rfEinsteigen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
-    if (rfEinsteigen) throw new Error(rfEinsteigen);
+    if (rfEinsteigen) throw new Error(rfEinsteigen); werPruefen(maId, name);   // 11.11.2026 : personne choisi = personne ne monte (fgTueren1111.js ①)
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fahrt nicht gefunden.");
@@ -567,7 +567,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
   fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId } from "./glocken.js";
-import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js";
+import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
