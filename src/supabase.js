@@ -416,7 +416,7 @@ const SUPABASE_SPEICHER = {
       if (error) versionSpalteDa = false;
     }
 
-    if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (versionSpalteDa !== false && !eigenSchluessel(key)) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
+    if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (versionSpalteDa !== false && (!eigenSchluessel(key) || blindRefus(key))) { const ohne = await ohneErwartungSchreiben(supabase, key, value, jetzt, kollisionsFehler, erwartung, eigenSchluessel(key)); if (ohne) return ohne; }   // H2 · supabase.js:1104 (06.11.2026) : l'attente donnée voyage jusqu'au CAS, une lecture tombée n'écrit jamais par-dessus (fin du fichier) · 03.11.2026 · PERF-0311 Zusatz ① (audit collisions Prod) : plus d'upsert « dernier qui écrit gagne » quand la version est inconnue — insert si absente, sinon CAS sur la version RELUE (fin du fichier). Clé « à part » : l'upsert d'avant (son 403 mène à la part, K08.3b) ; base sans colonne version : idem
     const { error, status } = await supabase
       .from("app_state").upsert({ key, value, updated_at: jetzt });
     if (error) throw mitStatus(error, status); return { version: null };
@@ -1009,7 +1009,7 @@ SUPABASE_SPEICHER.kollisionZaehlen = async function kollisionZaehlen(keys) {
 // ============================================================
 let kvEintraegeModul = null; let casJeEintragFn = null; let eintragTuerFehlt = false;
 import("./lib/kvEintraege.js").then((m) => { kvEintraegeModul = m; }).catch((e) => console.warn("[e-eintrag] lib/kvEintraege.js nicht ladbar — die Schlüssel E schreiben ganz, wie heute", e));
-import("./data/backendFlag.js").then((m) => { casJeEintragFn = m.casJeEintrag; }).catch((e) => console.warn("[e-eintrag] backendFlag nicht ladbar — Schalter <d>:cas gilt als aus", e));
+import("./data/backendFlag.js").then((m) => { casJeEintragFn = m.casJeEintrag; readFromKarteFn = m.readFromKarte; }).catch((e) => console.warn("[e-eintrag] backendFlag nicht ladbar — Schalter <d>:cas gilt als aus", e));
 const eintragBasis = new Map();
 const eintragSpecFuer = (key) => (kvEintraegeModul ? kvEintraegeModul.eintragSpec(key) : null);
 const eintragBasisMerken = (key, r) => {
@@ -1101,10 +1101,10 @@ SUPABASE_SPEICHER._praefixSeiteFuerBank = () => { praefixSeiteTuerFehlt = false;
 //     version relue = refus de la RLS (lib/nullZeilenRefus.js), comme le CAS.
 //  Rend null quand la base n'a pas la colonne : l'upsert d'avant.
 // ============================================================
-async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, erwartung) {
+async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, erwartung, eigen) {
   const { data: zeile, error: le, status: ls } = await sb.from("app_state").select("version").eq("key", key).maybeSingle();
   if (le) { if (OHNE_SPALTE(le)) { versionSpalteDa = false; return null; } throw mitStatus(le, ls); }
-  versionSpalteDa = true;
+  versionSpalteDa = true; if (!zeile && eigen) return null;   // LOT G 2 (11.11.2026) : clé « à part » dont la ligne n'est pas visible (absente, ou cachée au Mitarbeiter) — l'upsert d'avant, dont le 403 mène à la part
   // H2 · supabase.js:1104 (06.11.2026) — FERMÉ EN CAS DE DOUTE. (b) Une attente DONNÉE (la version sur laquelle la
   // valeur a été composée — p. ex. celle qui date le miroir) vaut contre la ligne, même quand la colonne n'était pas
   // encore connue de la page (`kannCas` faux) : on ne la remplace jamais par la version relue. (a) Sans attente, une
@@ -1114,7 +1114,7 @@ async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, e
   const erwV = erw && erw.da && erw.v != null && Number.isFinite(Number(erw.v)) ? Number(erw.v) : null;
   if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);
   if (!zeile && erwV != null) throw await kollisionsFehler(key);
-  if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });   // H2 tour 2 : refus « lecture tombée » — personne n'a relu, storage.js garde la saisie en file
+  if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true }); if (zeile && erwV == null && !gelesenSitzung.has(key) && blindRefus(key)) { const kol = await kollisionsFehler(key); if (kol && kol.serverStand && kol.serverStand.value === value) return { version: kol.serverStand.version == null ? null : kol.serverStand.version }; throw Object.assign(kol, { ohneLesen: true }); }   // H2 tour 2 : refus « lecture tombée » — personne n'a relu, storage.js garde la saisie en file · LOT G 2 (11.11.2026, inventaire B1/B2) : une clé JAMAIS lue par cette session ne s'écrit plus par-dessus une ligne existante — collision portant l'état du serveur (storage.js relit et rejoue, ou garde en file) ; même valeur déjà au serveur : rien à écrire. Interrupteur read_from["schreib_ohne_lesen"] = "refus", AUS par défaut (fin du fichier)
   if (!zeile) {
     const { data, error, status } = await sb.from("app_state").insert({ key, value, version: 1, updated_at: jetzt }).select("version");
     if (!error) return { version: data && data.length && data[0].version != null ? data[0].version : 1 };
@@ -1134,7 +1134,27 @@ async function ohneErwartungSchreiben(sb, key, value, jetzt, kollisionsFehler, e
 }
 // H2 · supabase.js:1104 (06.11.2026) — les clés dont la DERNIÈRE lecture (get / getViele) de cette session est tombée ;
 // levée par la lecture réussie suivante. Lu par `ohneErwartungSchreiben` et `set` (clé « à part »).
-const leseGefallen = new Set();
+const leseGefallen = new Set(); const gelesenSitzung = new Set();   // LOT G 2 : les clés lues AVEC SUCCÈS (get / getViele) par cette session
 { const getRoh = SUPABASE_SPEICHER.get, vieleRoh = SUPABASE_SPEICHER.getViele;
-  SUPABASE_SPEICHER.get = async function get(key, ...rest) { try { const r = await getRoh.call(this, key, ...rest); leseGefallen.delete(key); return r; } catch (e) { leseGefallen.add(key); throw e; } };
-  if (typeof vieleRoh === "function") SUPABASE_SPEICHER.getViele = async function getViele(keys, ...rest) { try { const r = await vieleRoh.call(this, keys, ...rest); for (const k of Array.isArray(keys) ? keys : []) leseGefallen.delete(k); return r; } catch (e) { for (const k of Array.isArray(keys) ? keys : []) leseGefallen.add(k); throw e; } }; }
+  SUPABASE_SPEICHER.get = async function get(key, ...rest) { try { const r = await getRoh.call(this, key, ...rest); leseGefallen.delete(key); gelesenSitzung.add(key); return r; } catch (e) { leseGefallen.add(key); throw e; } };
+  if (typeof vieleRoh === "function") SUPABASE_SPEICHER.getViele = async function getViele(keys, ...rest) { try { const r = await vieleRoh.call(this, keys, ...rest); for (const k of Array.isArray(keys) ? keys : []) { leseGefallen.delete(k); gelesenSitzung.add(k); } return r; } catch (e) { for (const k of Array.isArray(keys) ? keys : []) leseGefallen.add(k); throw e; } }; }
+// ============================================================
+//  11.11.2026 · LOT G 2 — L'ÉCRITURE SANS LECTURE PRÉALABLE (inventaire du 10.11, B1 et B2).
+//  B1 : `ohneErwartungSchreiben` relisait la seule VERSION d'une clé que ce navigateur n'avait jamais lue, puis
+//       écrivait dessus — la valeur n'avait pas été composée sur l'état du serveur.
+//  B2 : une clé « à part » (EIGEN_SCHLUESSEL) sans version connue partait en `upsert` nu, dernier-écrit-gagne,
+//       même pour un compte qui voit la ligne entière.
+//  Derrière `app_config.read_from["schreib_ohne_lesen"] = "refus"` (absent ou autre valeur : AUS, le chemin
+//  d'aujourd'hui à l'octet) : sans attente donnée, une clé jamais lue avec succès par cette session et dont la
+//  ligne EXISTE est refusée par une collision qui porte l'état du serveur — sauf si le serveur porte déjà
+//  exactement la valeur. Les clés « une entité = une clé » (file:, foto:, geo:, geoadr:, route:, backup:) restent
+//  hors de la garde : les remplacer est leur usage. Limite dite : une base sans colonne `version` garde l'upsert.
+//  Runbook : docs/schalter/schreib-ohne-lesen.md · Banc : src/__tests__/lot-g-1111/schreib-ohne-lesen.test.js
+// ============================================================
+let readFromKarteFn = null;
+const BLIND_FREI = /^(demo:)?(file|foto|geo|geoadr|route|backup):/;
+function blindRefus(key) {
+  try { return !!readFromKarteFn && readFromKarteFn().schreib_ohne_lesen === "refus" && !BLIND_FREI.test(String(key || "")); } catch { return false; }
+}
+/** Banc : pose la lecture de la carte read_from (ou la retire) et oublie les clés lues. */
+SUPABASE_SPEICHER._schreibOhneLesenFuerBank = (fn) => { readFromKarteFn = fn || null; gelesenSitzung.clear(); };
