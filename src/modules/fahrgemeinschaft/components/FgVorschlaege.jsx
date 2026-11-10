@@ -15,7 +15,7 @@ import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
 import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js";
-import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
+import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js"; import { analyseMarke, analyseGiltFuer } from "../fgTueren1111.js";   // audit 11.11.2026
 // n°64 : un Treffpunkt peut être un lien de carte très long — texte d'un côté,
 // lien court de l'autre, partout où il s'affiche.
 import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
@@ -162,7 +162,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       const stumm = nebenwege.filter((x) => x.status === "rejected").length;
       await fgVorschlagRepository.speichern({ datum, baustelle: gewaehlt,
         vorschlaege: r.vorschlaege }, akteur);
-      setLetzteAnalyse(r);
+      setLetzteAnalyse({ ...r, fuer: analyseMarke(datum, gewaehlt) });   // audit 11.11.2026 : le panneau « warum » appartient à CE jour et CETTE Baustelle
       toast && toast(tt("Analyse aktualisiert ✓") + ` — ${r.vorschlaege.length} ${tt("Vorschlag/Vorschläge")}`
         + (stumm ? ` · ⚠ ${stumm}× ${tt("Benachrichtigung nicht zugestellt")}` : ""),
         stumm ? "warn" : undefined);
@@ -381,7 +381,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div>}
 
           {/* §5 : personne n'est escamoté — la dernière analyse dit pourquoi. */}
-          {letzteAnalyse && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0
+          {analyseGiltFuer(letzteAnalyse, datum, gewaehlt) && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0
             || letzteAnalyse.bereitsUnterwegs.length > 0 || letzteAnalyse.ohneFahrer.length > 0) &&
             <div className="ln-panel">
               <div className="ln-panel-t">{tt("Nicht vorgeschlagen — und warum")}</div>
