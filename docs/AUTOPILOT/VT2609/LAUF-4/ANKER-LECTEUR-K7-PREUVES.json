@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-10T18:39:47.081Z",
+ "erzeugtAm": "2026-11-10T19:53:14.304Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7883,
- "releve": 4173,
+ "releve": 4174,
  "noms": 6,
  "citations": 17,
  "dossier": [
@@ -304,6 +304,7 @@
       "src/modules/gemeinsam/JosanWahl.jsx",
       "src/modules/lohn/components/ZuschlagSaetze.jsx",
       "src/modules/lohn/components/FeiertageListe.jsx",
+      "src/components/ZahlFeld.jsx",
       "src/components/GeduldigesFeld.jsx",
       "src/modules/lohn/components/AzkAuszahlungFelder.jsx",
       "src/modules/lohn/components/VmaAussendienstFeld.jsx",
@@ -3079,6 +3080,7 @@
       "dokumente@src/modules/verwaltung/components/VerwaltungBereich.jsx:3110",
       "dokumenttyp-funktion-@src/modules/verwaltung/components/VerwaltungBereich.jsx:812[ausdruck]",
       "dokumenttyp-funktionen-@src/modules/verwaltung/components/VerwaltungBereich.jsx:871[ausdruck]",
+      "dokumenttyp-pflicht-ausnahme-@src/modules/verwaltung/components/VerwaltungBereich.jsx:895[ausdruck]",
       "dokumenttyp-stufen-@src/modules/verwaltung/components/VerwaltungBereich.jsx:876[ausdruck]",
       "dokumenttyp-warnstufen@src/modules/verwaltung/components/VerwaltungBereich.jsx:774",
       "dossier.abbrechen@src/modules/smart/components/DossierSchirm.jsx:255",

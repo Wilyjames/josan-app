@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-10T18:39:41.020Z",
+ "erzeugtAm": "2026-11-10T19:53:09.418Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -192,6 +192,16 @@
     "anker": "akte.verbunden-schirm",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
     "zeile": 872
+   },
+   {
+    "anker": "alle-geburtstag",
+    "datei": "src/modules/chat/components/GeburtstagKarte.jsx",
+    "zeile": 13
+   },
+   {
+    "anker": "alle-geburtstag-gratulieren",
+    "datei": "src/modules/chat/components/GeburtstagKarte.jsx",
+    "zeile": 23
    },
    {
     "anker": "assistent.auftraege",
@@ -607,6 +617,46 @@
     "anker": "assistent.zustimmung-ja",
     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
     "zeile": 786
+   },
+   {
+    "anker": "bild.zuschnitt",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 90
+   },
+   {
+    "anker": "bild.zuschnitt.abbrechen",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 108
+   },
+   {
+    "anker": "bild.zuschnitt.feld",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 95
+   },
+   {
+    "anker": "bild.zuschnitt.ok",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 111
+   },
+   {
+    "anker": "bild.zuschnitt.zoom",
+    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
+    "zeile": 103
+   },
+   {
+    "anker": "chat.reaktion.chip",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "chat.reaktion.leiste",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "chat.reaktion.plus",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 36
    },
    {
     "anker": "checkliste.abgleich",
@@ -1617,6 +1667,11 @@
     "anker": "dossiers.zeile",
     "datei": "src/modules/smart/components/DossierListe.jsx",
     "zeile": 29
+   },
+   {
+    "anker": "einsatzleiter-msgs-envoyer",
+    "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+    "zeile": 458
    },
    {
     "anker": "fuer-dich-karte",
@@ -4214,9 +4269,414 @@
     "zeile": 157
    },
    {
+    "anker": "team.akte",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "team.akte.anrufen",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "team.akte.archiv.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 90
+   },
+   {
+    "anker": "team.akte.ck.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "team.akte.geh.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "team.akte.korr.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "team.akte.korr.form",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "team.akte.pruef.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "team.akte.schnell",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "team.akte.schreiben",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "team.akte.schul.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "team.akte.schul.form",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "team.akte.schulung",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 92
+   },
+   {
+    "anker": "team.akte.uebernehmen.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "team.akte.verwerfen.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 81
+   },
+   {
+    "anker": "team.akte.zurueck",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "team.als-aufgabe",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.anf.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 330
+   },
+   {
+    "anker": "team.anf.erinnern",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 338
+   },
+   {
+    "anker": "team.anforderung.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 21
+   },
+   {
+    "anker": "team.anforderung.auf.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 22
+   },
+   {
+    "anker": "team.anforderung.erinnern.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 33
+   },
+   {
+    "anker": "team.anforderung.neu",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 65
+   },
+   {
+    "anker": "team.anforderung.neu.auf",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "team.anforderung.neu.fehler",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "team.anforderung.neu.frist",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "team.anforderung.neu.punkte",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "team.anforderung.neu.senden",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 85
+   },
+   {
+    "anker": "team.anforderung.neu.suche",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "team.anforderung.neu.text",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "team.anforderung.neu.typ",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "team.anforderung.neu.uhrzeit",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "team.anforderung.quelle.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 25
+   },
+   {
+    "anker": "team.anforderung.zurueck.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 34
+   },
+   {
+    "anker": "team.anforderungen",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "team.anforderungen.alle-erinnern",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 130
+   },
+   {
+    "anker": "team.anforderungen.fehler",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "team.anforderungen.filter.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 127
+   },
+   {
+    "anker": "team.anforderungen.leer",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 132
+   },
+   {
+    "anker": "team.anfragen.",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 37
+   },
+   {
+    "anker": "team.anfragen.archivieren",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "team.anfragen.art.",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "team.anfragen.band.",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 34
+   },
+   {
+    "anker": "team.anfragen.detail",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 54
+   },
+   {
+    "anker": "team.anfragen.dringend",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 27
+   },
+   {
+    "anker": "team.anfragen.geste",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "team.anfragen.liste",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "team.anfragen.schreiben",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "team.anfragen.suche",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 28
+   },
+   {
+    "anker": "team.anhang",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 231
+   },
+   {
+    "anker": "team.anhang.oeffnen",
+    "datei": "src/modules/dispoteam/komm/KommAnhang.jsx",
+    "zeile": 15
+   },
+   {
+    "anker": "team.anhang.typen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 212
+   },
+   {
+    "anker": "team.anheften",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.antr.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "team.antr.dienst.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 121
+   },
+   {
+    "anker": "team.antr.regeln",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "team.antworten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.archiviert",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 311
+   },
+   {
+    "anker": "team.audio",
+    "datei": "src/modules/dispoteam/komm/KommAudio.jsx",
+    "zeile": 19
+   },
+   {
+    "anker": "team.audio.blase",
+    "datei": "src/modules/dispoteam/komm/KommAudio.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "team.aufgabe.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 153
+   },
+   {
+    "anker": "team.aufgabe.uebernehmen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 158
+   },
+   {
+    "anker": "team.aufgaben",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 153
+   },
+   {
+    "anker": "team.baustelle.faden",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1177
+   },
+   {
+    "anker": "team.baustelle.kopf",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1178
+   },
+   {
+    "anker": "team.bearbeiten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.bearbeiten.abbrechen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 214
+   },
+   {
+    "anker": "team.bearbeiten.band",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 214
+   },
+   {
+    "anker": "team.bearbeiten.speichern",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 237
+   },
+   {
+    "anker": "team.bearbeitet",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 287
+   },
+   {
+    "anker": "team.bell.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "team.bell.alle",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "team.blase.menu",
+    "datei": "src/modules/dispoteam/komm/BlasenMenue.jsx",
+    "zeile": 47
+   },
+   {
     "anker": "team.chat",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
     "zeile": 703
+   },
+   {
+    "anker": "team.chats.seite.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1134
+   },
+   {
+    "anker": "team.dispogruppe.beschreibung",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "team.dispogruppe.bild",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "team.dispogruppe.bild.weg",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "team.dispogruppe.fenster",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "team.dispogruppe.name",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "team.dispogruppe.speichern",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "team.erinnerung.erledigt",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 291
    },
    {
     "anker": "team.filter.",
@@ -4227,6 +4687,631 @@
     "anker": "team.filter.leer",
     "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
     "zeile": 137
+   },
+   {
+    "anker": "team.frage.antwort.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 221
+   },
+   {
+    "anker": "team.frage.mehr",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 223
+   },
+   {
+    "anker": "team.frage.weg.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 222
+   },
+   {
+    "anker": "team.galerie.datei",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 243
+   },
+   {
+    "anker": "team.gruppe.bearbeiten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "team.gruppe.bestaetigen",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 116
+   },
+   {
+    "anker": "team.gruppe.kandidaten",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 199
+   },
+   {
+    "anker": "team.gruppe.mitbest",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 129
+   },
+   {
+    "anker": "team.gruppe.mitglieder",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 193
+   },
+   {
+    "anker": "team.gruppe.name",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 180
+   },
+   {
+    "anker": "team.gruppe.speichern",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 204
+   },
+   {
+    "anker": "team.gruppe.typ.",
+    "datei": "src/modules/chat/components/TeamGruppen.jsx",
+    "zeile": 185
+   },
+   {
+    "anker": "team.info",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.kamera",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 232
+   },
+   {
+    "anker": "team.kamera.datei",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 242
+   },
+   {
+    "anker": "team.kopf.info",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 173
+   },
+   {
+    "anker": "team.kopf.josan",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "team.kopf.menue",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "team.kopf.suchen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "team.kopf.umschalten.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 353
+   },
+   {
+    "anker": "team.kopf.zahl",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 354
+   },
+   {
+    "anker": "team.kopieren",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.links.menue",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1115
+   },
+   {
+    "anker": "team.loeschen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.ma.akte",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1179
+   },
+   {
+    "anker": "team.ma.aktionen",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "team.ma.anrufen",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "team.ma.antworten",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 65
+   },
+   {
+    "anker": "team.ma.form",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "team.ma.kopf",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "team.ma.senden",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "team.ma.text",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "team.ma.thema",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "team.ma.zitat",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 60
+   },
+   {
+    "anker": "team.ma.zitat.band",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "team.markieren",
+    "datei": "src/modules/dispoteam/komm/MarkierenEintrag.jsx",
+    "zeile": 23
+   },
+   {
+    "anker": "team.markiert",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 179
+   },
+   {
+    "anker": "team.markiert.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 184
+   },
+   {
+    "anker": "team.markiert.entfernen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 186
+   },
+   {
+    "anker": "team.markiert.zurueck",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "team.me.foto",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 287
+   },
+   {
+    "anker": "team.me.info.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 299
+   },
+   {
+    "anker": "team.me.name",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 291
+   },
+   {
+    "anker": "team.me.namen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 294
+   },
+   {
+    "anker": "team.me.profil",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 296
+   },
+   {
+    "anker": "team.menue.",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "team.modus.baustelle",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 224
+   },
+   {
+    "anker": "team.modus.faellig",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 219
+   },
+   {
+    "anker": "team.modus.fuermich",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 219
+   },
+   {
+    "anker": "team.modus.zeit",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 219
+   },
+   {
+    "anker": "team.nachrichteninfo",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "team.nachrichteninfo.gelesen",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "team.nachrichteninfo.offen",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "team.nachrichteninfo.zugestellt",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "team.nachrichteninfo.zurueck",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "team.neu",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1114
+   },
+   {
+    "anker": "team.neu.gruppe",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1105
+   },
+   {
+    "anker": "team.neu.ma.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 343
+   },
+   {
+    "anker": "team.neu.mitarbeiter",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 339
+   },
+   {
+    "anker": "team.neu.mitarbeiter.suche",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 341
+   },
+   {
+    "anker": "team.neue-gruppe",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 39
+   },
+   {
+    "anker": "team.neue-gruppe.bild",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 41
+   },
+   {
+    "anker": "team.neue-gruppe.erstellen",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "team.neue-gruppe.kandidat.",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 32
+   },
+   {
+    "anker": "team.neue-gruppe.name",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "team.online",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1126
+   },
+   {
+    "anker": "team.online.person",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1129
+   },
+   {
+    "anker": "team.pin",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 190
+   },
+   {
+    "anker": "team.pin.umschalten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "team.pin.zu",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 192
+   },
+   {
+    "anker": "team.post.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "team.post.aktionen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 94
+   },
+   {
+    "anker": "team.post.erklaerung",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "team.postfach.aktionen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1175
+   },
+   {
+    "anker": "team.postfach.anrufen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1173
+   },
+   {
+    "anker": "team.postfach.faden",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1171
+   },
+   {
+    "anker": "team.postfach.kopf",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1171
+   },
+   {
+    "anker": "team.postfach.schreiben",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1174
+   },
+   {
+    "anker": "team.push",
+    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
+    "zeile": 40
+   },
+   {
+    "anker": "team.push.ja",
+    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "team.push.schalter",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 40
+   },
+   {
+    "anker": "team.push.vorschau",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "team.push.vorschau.karte",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "team.push.zu",
+    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
+    "zeile": 48
+   },
+   {
+    "anker": "team.rail.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1150
+   },
+   {
+    "anker": "team.rail.me",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1166
+   },
+   {
+    "anker": "team.rail.set",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1165
+   },
+   {
+    "anker": "team.rechts.gruppe.bearbeiten",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "team.rechts.suche",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "team.rechts.suchen",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "team.rechts.treffer",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "team.rechts.zu",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "team.sender.av",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 271
+   },
+   {
+    "anker": "team.sender.profil",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 275
+   },
+   {
+    "anker": "team.set.faden-wand",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 204
+   },
+   {
+    "anker": "team.set.faden-wand.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 207
+   },
+   {
+    "anker": "team.set.faden-wand.chat",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 205
+   },
+   {
+    "anker": "team.set.markiert",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 210
+   },
+   {
+    "anker": "team.set.push",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 201
+   },
+   {
+    "anker": "team.termin.zusagen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 297
+   },
+   {
+    "anker": "team.typen.umschalten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 229
+   },
+   {
+    "anker": "team.umfrage",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 292
+   },
+   {
+    "anker": "team.umfrage.ende",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 296
+   },
+   {
+    "anker": "team.umfrage.frage",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "team.umfrage.neu.",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "team.umfrage.option.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 295
+   },
+   {
+    "anker": "team.umfrage.senden",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "team.ungelesen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "team.verweis.oeffnen",
+    "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "team.vollbild",
+    "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
+    "zeile": 121
+   },
+   {
+    "anker": "team.vollbild.glocke",
+    "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
+    "zeile": 126
+   },
+   {
+    "anker": "team.wand.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "team.weitergeleitet",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 283
+   },
+   {
+    "anker": "team.weiterleiten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.weiterleiten.fenster",
+    "datei": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx",
+    "zeile": 19
+   },
+   {
+    "anker": "team.weiterleiten.senden",
+    "datei": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "team.weiterleiten.ziel.",
+    "datei": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx",
+    "zeile": 26
+   },
+   {
+    "anker": "team.zeile.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1076
+   },
+   {
+    "anker": "team.zeile.geburtstag",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1080
+   },
+   {
+    "anker": "team.zeile.menue.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1082
+   },
+   {
+    "anker": "team.zeile.stumm",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1081
+   },
+   {
+    "anker": "team.zitat",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 278
+   },
+   {
+    "anker": "team.zitat.band",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 215
+   },
+   {
+    "anker": "team.zuruecknehmen",
+    "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "team.zuruecknehmen.grund",
+    "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
+    "zeile": 58
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -4575,6 +5660,16 @@
    }
   ],
   "*ma": [
+   {
+    "anker": "alle-geburtstag",
+    "datei": "src/modules/chat/components/GeburtstagKarte.jsx",
+    "zeile": 13
+   },
+   {
+    "anker": "alle-geburtstag-gratulieren",
+    "datei": "src/modules/chat/components/GeburtstagKarte.jsx",
+    "zeile": 23
+   },
    {
     "anker": "antrag.",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
@@ -5031,6 +6126,21 @@
     "zeile": 103
    },
    {
+    "anker": "chat.reaktion.chip",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 31
+   },
+   {
+    "anker": "chat.reaktion.leiste",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 18
+   },
+   {
+    "anker": "chat.reaktion.plus",
+    "datei": "src/modules/chat/components/Reaktionen.jsx",
+    "zeile": 36
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -5049,6 +6159,11 @@
     "anker": "datei-vorschau-teilen",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 116
+   },
+   {
+    "anker": "einsatzleiter-msgs-envoyer",
+    "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+    "zeile": 458
    },
    {
     "anker": "fuer-dich-karte",
@@ -7021,6 +8136,436 @@
     "zeile": 24
    },
    {
+    "anker": "team.akte",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "team.akte.anrufen",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 57
+   },
+   {
+    "anker": "team.akte.archiv.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 90
+   },
+   {
+    "anker": "team.akte.ck.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "team.akte.geh.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "team.akte.korr.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "team.akte.korr.form",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "team.akte.pruef.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "team.akte.schnell",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "team.akte.schreiben",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "team.akte.schul.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 88
+   },
+   {
+    "anker": "team.akte.schul.form",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 93
+   },
+   {
+    "anker": "team.akte.schulung",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 92
+   },
+   {
+    "anker": "team.akte.uebernehmen.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 82
+   },
+   {
+    "anker": "team.akte.verwerfen.",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 81
+   },
+   {
+    "anker": "team.akte.zurueck",
+    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
+    "zeile": 51
+   },
+   {
+    "anker": "team.als-aufgabe",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.anf.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 330
+   },
+   {
+    "anker": "team.anf.erinnern",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 338
+   },
+   {
+    "anker": "team.anforderung.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 21
+   },
+   {
+    "anker": "team.anforderung.auf.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 22
+   },
+   {
+    "anker": "team.anforderung.erinnern.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 33
+   },
+   {
+    "anker": "team.anforderung.neu",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 65
+   },
+   {
+    "anker": "team.anforderung.neu.auf",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 120
+   },
+   {
+    "anker": "team.anforderung.neu.fehler",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "team.anforderung.neu.frist",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "team.anforderung.neu.punkte",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 74
+   },
+   {
+    "anker": "team.anforderung.neu.senden",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 85
+   },
+   {
+    "anker": "team.anforderung.neu.suche",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 78
+   },
+   {
+    "anker": "team.anforderung.neu.text",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "team.anforderung.neu.typ",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "team.anforderung.neu.uhrzeit",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "team.anforderung.quelle.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 25
+   },
+   {
+    "anker": "team.anforderung.zurueck.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 34
+   },
+   {
+    "anker": "team.anforderungen",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 117
+   },
+   {
+    "anker": "team.anforderungen.alle-erinnern",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 130
+   },
+   {
+    "anker": "team.anforderungen.fehler",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 123
+   },
+   {
+    "anker": "team.anforderungen.filter.",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 127
+   },
+   {
+    "anker": "team.anforderungen.leer",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 132
+   },
+   {
+    "anker": "team.anfragen.",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 37
+   },
+   {
+    "anker": "team.anfragen.archivieren",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 71
+   },
+   {
+    "anker": "team.anfragen.art.",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 29
+   },
+   {
+    "anker": "team.anfragen.band.",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 34
+   },
+   {
+    "anker": "team.anfragen.detail",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 54
+   },
+   {
+    "anker": "team.anfragen.dringend",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 27
+   },
+   {
+    "anker": "team.anfragen.geste",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 70
+   },
+   {
+    "anker": "team.anfragen.liste",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "team.anfragen.schreiben",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "team.anfragen.suche",
+    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
+    "zeile": 28
+   },
+   {
+    "anker": "team.anhang",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 231
+   },
+   {
+    "anker": "team.anhang.oeffnen",
+    "datei": "src/modules/dispoteam/komm/KommAnhang.jsx",
+    "zeile": 15
+   },
+   {
+    "anker": "team.anhang.typen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 212
+   },
+   {
+    "anker": "team.anheften",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.antr.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "team.antr.dienst.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 121
+   },
+   {
+    "anker": "team.antr.regeln",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 119
+   },
+   {
+    "anker": "team.antworten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.archiviert",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 311
+   },
+   {
+    "anker": "team.audio",
+    "datei": "src/modules/dispoteam/komm/KommAudio.jsx",
+    "zeile": 19
+   },
+   {
+    "anker": "team.audio.blase",
+    "datei": "src/modules/dispoteam/komm/KommAudio.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "team.aufgabe.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 153
+   },
+   {
+    "anker": "team.aufgabe.uebernehmen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 158
+   },
+   {
+    "anker": "team.aufgaben",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 153
+   },
+   {
+    "anker": "team.baustelle.faden",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1177
+   },
+   {
+    "anker": "team.baustelle.kopf",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1178
+   },
+   {
+    "anker": "team.bearbeiten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.bearbeiten.abbrechen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 214
+   },
+   {
+    "anker": "team.bearbeiten.band",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 214
+   },
+   {
+    "anker": "team.bearbeiten.speichern",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 237
+   },
+   {
+    "anker": "team.bearbeitet",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 287
+   },
+   {
+    "anker": "team.bell.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 59
+   },
+   {
+    "anker": "team.bell.alle",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "team.blase.menu",
+    "datei": "src/modules/dispoteam/komm/BlasenMenue.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "team.chat",
+    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
+    "zeile": 703
+   },
+   {
+    "anker": "team.chats.seite.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1134
+   },
+   {
+    "anker": "team.dispogruppe.beschreibung",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "team.dispogruppe.bild",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 62
+   },
+   {
+    "anker": "team.dispogruppe.bild.weg",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 64
+   },
+   {
+    "anker": "team.dispogruppe.fenster",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 47
+   },
+   {
+    "anker": "team.dispogruppe.name",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "team.dispogruppe.speichern",
+    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "team.erinnerung.erledigt",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 291
+   },
+   {
+    "anker": "team.frage.antwort.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 221
+   },
+   {
+    "anker": "team.frage.mehr",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 223
+   },
+   {
+    "anker": "team.frage.weg.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 222
+   },
+   {
+    "anker": "team.galerie.datei",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 243
+   },
+   {
     "anker": "team.gruppe",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
     "zeile": 46
@@ -7116,9 +8661,99 @@
     "zeile": 43
    },
    {
+    "anker": "team.info",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.kamera",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 232
+   },
+   {
+    "anker": "team.kamera.datei",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 242
+   },
+   {
+    "anker": "team.kopf.info",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 173
+   },
+   {
+    "anker": "team.kopf.josan",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "team.kopf.menue",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 177
+   },
+   {
+    "anker": "team.kopf.suchen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 176
+   },
+   {
+    "anker": "team.kopf.umschalten.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 353
+   },
+   {
+    "anker": "team.kopf.zahl",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 354
+   },
+   {
+    "anker": "team.kopieren",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.links.menue",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1115
+   },
+   {
+    "anker": "team.loeschen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.ma.akte",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1179
+   },
+   {
+    "anker": "team.ma.aktionen",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "team.ma.anrufen",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "team.ma.antworten",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 65
+   },
+   {
+    "anker": "team.ma.form",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 71
+   },
+   {
     "anker": "team.ma.kanaele",
     "datei": "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
     "zeile": 77
+   },
+   {
+    "anker": "team.ma.kopf",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 45
    },
    {
     "anker": "team.ma.sakra-kanal",
@@ -7129,6 +8764,481 @@
     "anker": "team.ma.sakra-kanal.fenster",
     "datei": "src/modules/chat/maKanaele/MaTeamKanaele.jsx",
     "zeile": 90
+   },
+   {
+    "anker": "team.ma.senden",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "team.ma.text",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 79
+   },
+   {
+    "anker": "team.ma.thema",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 73
+   },
+   {
+    "anker": "team.ma.zitat",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 60
+   },
+   {
+    "anker": "team.ma.zitat.band",
+    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
+    "zeile": 76
+   },
+   {
+    "anker": "team.markieren",
+    "datei": "src/modules/dispoteam/komm/MarkierenEintrag.jsx",
+    "zeile": 23
+   },
+   {
+    "anker": "team.markiert",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 179
+   },
+   {
+    "anker": "team.markiert.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 184
+   },
+   {
+    "anker": "team.markiert.entfernen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 186
+   },
+   {
+    "anker": "team.markiert.zurueck",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 178
+   },
+   {
+    "anker": "team.me.foto",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 287
+   },
+   {
+    "anker": "team.me.info.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 299
+   },
+   {
+    "anker": "team.me.name",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 291
+   },
+   {
+    "anker": "team.me.namen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 294
+   },
+   {
+    "anker": "team.me.profil",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 296
+   },
+   {
+    "anker": "team.menue.",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 30
+   },
+   {
+    "anker": "team.modus.baustelle",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 224
+   },
+   {
+    "anker": "team.modus.faellig",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 219
+   },
+   {
+    "anker": "team.modus.fuermich",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 219
+   },
+   {
+    "anker": "team.modus.zeit",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 219
+   },
+   {
+    "anker": "team.nachrichteninfo",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "team.nachrichteninfo.gelesen",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "team.nachrichteninfo.offen",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "team.nachrichteninfo.zugestellt",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "team.nachrichteninfo.zurueck",
+    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
+    "zeile": 38
+   },
+   {
+    "anker": "team.neu",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1114
+   },
+   {
+    "anker": "team.neu.gruppe",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1105
+   },
+   {
+    "anker": "team.neu.ma.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 343
+   },
+   {
+    "anker": "team.neu.mitarbeiter",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 339
+   },
+   {
+    "anker": "team.neu.mitarbeiter.suche",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 341
+   },
+   {
+    "anker": "team.neue-gruppe",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 39
+   },
+   {
+    "anker": "team.neue-gruppe.bild",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 41
+   },
+   {
+    "anker": "team.neue-gruppe.erstellen",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 58
+   },
+   {
+    "anker": "team.neue-gruppe.kandidat.",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 32
+   },
+   {
+    "anker": "team.neue-gruppe.name",
+    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "team.online",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1126
+   },
+   {
+    "anker": "team.online.person",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1129
+   },
+   {
+    "anker": "team.pin",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 190
+   },
+   {
+    "anker": "team.pin.umschalten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 174
+   },
+   {
+    "anker": "team.pin.zu",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 192
+   },
+   {
+    "anker": "team.post.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 96
+   },
+   {
+    "anker": "team.post.aktionen.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 94
+   },
+   {
+    "anker": "team.post.erklaerung",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 89
+   },
+   {
+    "anker": "team.postfach.aktionen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1175
+   },
+   {
+    "anker": "team.postfach.anrufen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1173
+   },
+   {
+    "anker": "team.postfach.faden",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1171
+   },
+   {
+    "anker": "team.postfach.kopf",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1171
+   },
+   {
+    "anker": "team.postfach.schreiben",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1174
+   },
+   {
+    "anker": "team.push",
+    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
+    "zeile": 40
+   },
+   {
+    "anker": "team.push.ja",
+    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
+    "zeile": 46
+   },
+   {
+    "anker": "team.push.schalter",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 40
+   },
+   {
+    "anker": "team.push.vorschau",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 44
+   },
+   {
+    "anker": "team.push.vorschau.karte",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 45
+   },
+   {
+    "anker": "team.push.zu",
+    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
+    "zeile": 48
+   },
+   {
+    "anker": "team.rail.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1150
+   },
+   {
+    "anker": "team.rail.me",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1166
+   },
+   {
+    "anker": "team.rail.set",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1165
+   },
+   {
+    "anker": "team.rechts.gruppe.bearbeiten",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 83
+   },
+   {
+    "anker": "team.rechts.suche",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 68
+   },
+   {
+    "anker": "team.rechts.suchen",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 80
+   },
+   {
+    "anker": "team.rechts.treffer",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "team.rechts.zu",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 50
+   },
+   {
+    "anker": "team.sender.av",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 271
+   },
+   {
+    "anker": "team.sender.profil",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 275
+   },
+   {
+    "anker": "team.set.faden-wand",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 204
+   },
+   {
+    "anker": "team.set.faden-wand.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 207
+   },
+   {
+    "anker": "team.set.faden-wand.chat",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 205
+   },
+   {
+    "anker": "team.set.markiert",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 210
+   },
+   {
+    "anker": "team.set.push",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 201
+   },
+   {
+    "anker": "team.termin.zusagen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 297
+   },
+   {
+    "anker": "team.typen.umschalten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 229
+   },
+   {
+    "anker": "team.umfrage",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 292
+   },
+   {
+    "anker": "team.umfrage.ende",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 296
+   },
+   {
+    "anker": "team.umfrage.frage",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 52
+   },
+   {
+    "anker": "team.umfrage.neu.",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 53
+   },
+   {
+    "anker": "team.umfrage.option.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 295
+   },
+   {
+    "anker": "team.umfrage.senden",
+    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
+    "zeile": 55
+   },
+   {
+    "anker": "team.ungelesen",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 198
+   },
+   {
+    "anker": "team.verweis.oeffnen",
+    "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "team.vollbild",
+    "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
+    "zeile": 121
+   },
+   {
+    "anker": "team.vollbild.glocke",
+    "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
+    "zeile": 126
+   },
+   {
+    "anker": "team.wand.",
+    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
+    "zeile": 203
+   },
+   {
+    "anker": "team.weitergeleitet",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 283
+   },
+   {
+    "anker": "team.weiterleiten",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 303
+   },
+   {
+    "anker": "team.weiterleiten.fenster",
+    "datei": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx",
+    "zeile": 19
+   },
+   {
+    "anker": "team.weiterleiten.senden",
+    "datei": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx",
+    "zeile": 36
+   },
+   {
+    "anker": "team.weiterleiten.ziel.",
+    "datei": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx",
+    "zeile": 26
+   },
+   {
+    "anker": "team.zeile.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1076
+   },
+   {
+    "anker": "team.zeile.geburtstag",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1080
+   },
+   {
+    "anker": "team.zeile.menue.",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1082
+   },
+   {
+    "anker": "team.zeile.stumm",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1081
+   },
+   {
+    "anker": "team.zitat",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 278
+   },
+   {
+    "anker": "team.zitat.band",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 215
+   },
+   {
+    "anker": "team.zuruecknehmen",
+    "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
+    "zeile": 56
+   },
+   {
+    "anker": "team.zuruecknehmen.grund",
+    "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
+    "zeile": 58
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -34170,41 +36280,6 @@
   ],
   "showroom": [
    {
-    "anker": "alle-geburtstag",
-    "datei": "src/modules/chat/components/GeburtstagKarte.jsx",
-    "zeile": 13
-   },
-   {
-    "anker": "alle-geburtstag-gratulieren",
-    "datei": "src/modules/chat/components/GeburtstagKarte.jsx",
-    "zeile": 23
-   },
-   {
-    "anker": "bild.zuschnitt",
-    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
-    "zeile": 90
-   },
-   {
-    "anker": "bild.zuschnitt.abbrechen",
-    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
-    "zeile": 108
-   },
-   {
-    "anker": "bild.zuschnitt.feld",
-    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
-    "zeile": 95
-   },
-   {
-    "anker": "bild.zuschnitt.ok",
-    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
-    "zeile": 111
-   },
-   {
-    "anker": "bild.zuschnitt.zoom",
-    "datei": "src/modules/gemeinsam/BildZuschnitt.jsx",
-    "zeile": 103
-   },
-   {
     "anker": "chat.reaktion.chip",
     "datei": "src/modules/chat/components/Reaktionen.jsx",
     "zeile": 31
@@ -34248,11 +36323,6 @@
     "anker": "einsatzleiter-plan-semaine-naviguer",
     "datei": "src/legacy/App.jsx",
     "zeile": 3409
-   },
-   {
-    "anker": "josan-knopf",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 396
    },
    {
     "anker": "lade.wache",
@@ -34323,1041 +36393,6 @@
     "anker": "postfach.zeige-offen",
     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
     "zeile": 142
-   },
-   {
-    "anker": "team.akte",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 52
-   },
-   {
-    "anker": "team.akte.anrufen",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 57
-   },
-   {
-    "anker": "team.akte.archiv.",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 90
-   },
-   {
-    "anker": "team.akte.ck.",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 66
-   },
-   {
-    "anker": "team.akte.geh.",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 59
-   },
-   {
-    "anker": "team.akte.korr.",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 68
-   },
-   {
-    "anker": "team.akte.korr.form",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 70
-   },
-   {
-    "anker": "team.akte.pruef.",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 79
-   },
-   {
-    "anker": "team.akte.schnell",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 55
-   },
-   {
-    "anker": "team.akte.schreiben",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 56
-   },
-   {
-    "anker": "team.akte.schul.",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 88
-   },
-   {
-    "anker": "team.akte.schul.form",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 93
-   },
-   {
-    "anker": "team.akte.schulung",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 92
-   },
-   {
-    "anker": "team.akte.uebernehmen.",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 82
-   },
-   {
-    "anker": "team.akte.verwerfen.",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 81
-   },
-   {
-    "anker": "team.akte.zurueck",
-    "datei": "src/modules/dispoteam/komm/PostfachAktionen.jsx",
-    "zeile": 51
-   },
-   {
-    "anker": "team.als-aufgabe",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 303
-   },
-   {
-    "anker": "team.anf.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 330
-   },
-   {
-    "anker": "team.anf.erinnern",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 338
-   },
-   {
-    "anker": "team.anforderung.",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 21
-   },
-   {
-    "anker": "team.anforderung.auf.",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 22
-   },
-   {
-    "anker": "team.anforderung.erinnern.",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 33
-   },
-   {
-    "anker": "team.anforderung.neu",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 65
-   },
-   {
-    "anker": "team.anforderung.neu.auf",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 120
-   },
-   {
-    "anker": "team.anforderung.neu.fehler",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 83
-   },
-   {
-    "anker": "team.anforderung.neu.frist",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 71
-   },
-   {
-    "anker": "team.anforderung.neu.punkte",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 74
-   },
-   {
-    "anker": "team.anforderung.neu.senden",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 85
-   },
-   {
-    "anker": "team.anforderung.neu.suche",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 78
-   },
-   {
-    "anker": "team.anforderung.neu.text",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 76
-   },
-   {
-    "anker": "team.anforderung.neu.typ",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 68
-   },
-   {
-    "anker": "team.anforderung.neu.uhrzeit",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 71
-   },
-   {
-    "anker": "team.anforderung.quelle.",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 25
-   },
-   {
-    "anker": "team.anforderung.zurueck.",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 34
-   },
-   {
-    "anker": "team.anforderungen",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 117
-   },
-   {
-    "anker": "team.anforderungen.alle-erinnern",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 130
-   },
-   {
-    "anker": "team.anforderungen.fehler",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 123
-   },
-   {
-    "anker": "team.anforderungen.filter.",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 127
-   },
-   {
-    "anker": "team.anforderungen.leer",
-    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
-    "zeile": 132
-   },
-   {
-    "anker": "team.anfragen.",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 37
-   },
-   {
-    "anker": "team.anfragen.archivieren",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 71
-   },
-   {
-    "anker": "team.anfragen.art.",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 29
-   },
-   {
-    "anker": "team.anfragen.band.",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 34
-   },
-   {
-    "anker": "team.anfragen.detail",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 54
-   },
-   {
-    "anker": "team.anfragen.dringend",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 27
-   },
-   {
-    "anker": "team.anfragen.geste",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 70
-   },
-   {
-    "anker": "team.anfragen.liste",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 30
-   },
-   {
-    "anker": "team.anfragen.schreiben",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 72
-   },
-   {
-    "anker": "team.anfragen.suche",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 28
-   },
-   {
-    "anker": "team.anhang",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 231
-   },
-   {
-    "anker": "team.anhang.oeffnen",
-    "datei": "src/modules/dispoteam/komm/KommAnhang.jsx",
-    "zeile": 15
-   },
-   {
-    "anker": "team.anhang.typen",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 212
-   },
-   {
-    "anker": "team.anheften",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 303
-   },
-   {
-    "anker": "team.antr.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 122
-   },
-   {
-    "anker": "team.antr.dienst.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 121
-   },
-   {
-    "anker": "team.antr.regeln",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 119
-   },
-   {
-    "anker": "team.antworten",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 303
-   },
-   {
-    "anker": "team.archiviert",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 311
-   },
-   {
-    "anker": "team.audio",
-    "datei": "src/modules/dispoteam/komm/KommAudio.jsx",
-    "zeile": 19
-   },
-   {
-    "anker": "team.audio.blase",
-    "datei": "src/modules/dispoteam/komm/KommAudio.jsx",
-    "zeile": 56
-   },
-   {
-    "anker": "team.aufgabe.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 153
-   },
-   {
-    "anker": "team.aufgabe.uebernehmen.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 158
-   },
-   {
-    "anker": "team.aufgaben",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 153
-   },
-   {
-    "anker": "team.baustelle.faden",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1177
-   },
-   {
-    "anker": "team.baustelle.kopf",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1178
-   },
-   {
-    "anker": "team.bearbeiten",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 303
-   },
-   {
-    "anker": "team.bearbeiten.abbrechen",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 214
-   },
-   {
-    "anker": "team.bearbeiten.band",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 214
-   },
-   {
-    "anker": "team.bearbeiten.speichern",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 237
-   },
-   {
-    "anker": "team.bearbeitet",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 287
-   },
-   {
-    "anker": "team.bell.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 59
-   },
-   {
-    "anker": "team.bell.alle",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 56
-   },
-   {
-    "anker": "team.blase.menu",
-    "datei": "src/modules/dispoteam/komm/BlasenMenue.jsx",
-    "zeile": 47
-   },
-   {
-    "anker": "team.chat",
-    "datei": "src/modules/dispoteam/components/DispoTeamPanel.jsx",
-    "zeile": 703
-   },
-   {
-    "anker": "team.chats.seite.",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1134
-   },
-   {
-    "anker": "team.dispogruppe.beschreibung",
-    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 55
-   },
-   {
-    "anker": "team.dispogruppe.bild",
-    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 62
-   },
-   {
-    "anker": "team.dispogruppe.bild.weg",
-    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 64
-   },
-   {
-    "anker": "team.dispogruppe.fenster",
-    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 47
-   },
-   {
-    "anker": "team.dispogruppe.name",
-    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 52
-   },
-   {
-    "anker": "team.dispogruppe.speichern",
-    "datei": "src/modules/dispoteam/komm/DispoGruppeProfil.jsx",
-    "zeile": 72
-   },
-   {
-    "anker": "team.erinnerung.erledigt",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 291
-   },
-   {
-    "anker": "team.frage.antwort.",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 221
-   },
-   {
-    "anker": "team.frage.mehr",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 223
-   },
-   {
-    "anker": "team.frage.weg.",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 222
-   },
-   {
-    "anker": "team.galerie.datei",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 243
-   },
-   {
-    "anker": "team.gruppe.bearbeiten",
-    "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 178
-   },
-   {
-    "anker": "team.gruppe.bestaetigen",
-    "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 116
-   },
-   {
-    "anker": "team.gruppe.kandidaten",
-    "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 199
-   },
-   {
-    "anker": "team.gruppe.mitbest",
-    "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 129
-   },
-   {
-    "anker": "team.gruppe.mitglieder",
-    "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 193
-   },
-   {
-    "anker": "team.gruppe.name",
-    "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 180
-   },
-   {
-    "anker": "team.gruppe.speichern",
-    "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 204
-   },
-   {
-    "anker": "team.gruppe.typ.",
-    "datei": "src/modules/chat/components/TeamGruppen.jsx",
-    "zeile": 185
-   },
-   {
-    "anker": "team.info",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 303
-   },
-   {
-    "anker": "team.kamera",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 232
-   },
-   {
-    "anker": "team.kamera.datei",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 242
-   },
-   {
-    "anker": "team.kopf.info",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 173
-   },
-   {
-    "anker": "team.kopf.josan",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 176
-   },
-   {
-    "anker": "team.kopf.menue",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 177
-   },
-   {
-    "anker": "team.kopf.suchen",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 176
-   },
-   {
-    "anker": "team.kopf.umschalten.",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 353
-   },
-   {
-    "anker": "team.kopf.zahl",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 354
-   },
-   {
-    "anker": "team.kopieren",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 303
-   },
-   {
-    "anker": "team.links.menue",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1115
-   },
-   {
-    "anker": "team.loeschen",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 303
-   },
-   {
-    "anker": "team.ma.akte",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1179
-   },
-   {
-    "anker": "team.ma.aktionen",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 50
-   },
-   {
-    "anker": "team.ma.anrufen",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 49
-   },
-   {
-    "anker": "team.ma.antworten",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 65
-   },
-   {
-    "anker": "team.ma.form",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 71
-   },
-   {
-    "anker": "team.ma.kopf",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 45
-   },
-   {
-    "anker": "team.ma.senden",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 80
-   },
-   {
-    "anker": "team.ma.text",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 79
-   },
-   {
-    "anker": "team.ma.thema",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 73
-   },
-   {
-    "anker": "team.ma.zitat",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 60
-   },
-   {
-    "anker": "team.ma.zitat.band",
-    "datei": "src/modules/dispoteam/komm/MaFaden.jsx",
-    "zeile": 76
-   },
-   {
-    "anker": "team.markieren",
-    "datei": "src/modules/dispoteam/komm/MarkierenEintrag.jsx",
-    "zeile": 23
-   },
-   {
-    "anker": "team.markiert",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 179
-   },
-   {
-    "anker": "team.markiert.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 184
-   },
-   {
-    "anker": "team.markiert.entfernen.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 186
-   },
-   {
-    "anker": "team.markiert.zurueck",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 178
-   },
-   {
-    "anker": "team.me.foto",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 287
-   },
-   {
-    "anker": "team.me.info.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 299
-   },
-   {
-    "anker": "team.me.name",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 291
-   },
-   {
-    "anker": "team.me.namen.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 294
-   },
-   {
-    "anker": "team.me.profil",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 296
-   },
-   {
-    "anker": "team.menue.",
-    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
-    "zeile": 30
-   },
-   {
-    "anker": "team.modus.baustelle",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 224
-   },
-   {
-    "anker": "team.modus.faellig",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 219
-   },
-   {
-    "anker": "team.modus.fuermich",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 219
-   },
-   {
-    "anker": "team.modus.zeit",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 219
-   },
-   {
-    "anker": "team.nachrichteninfo",
-    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 36
-   },
-   {
-    "anker": "team.nachrichteninfo.gelesen",
-    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 44
-   },
-   {
-    "anker": "team.nachrichteninfo.offen",
-    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 46
-   },
-   {
-    "anker": "team.nachrichteninfo.zugestellt",
-    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 45
-   },
-   {
-    "anker": "team.nachrichteninfo.zurueck",
-    "datei": "src/modules/dispoteam/komm/NachrichtenInfo.jsx",
-    "zeile": 38
-   },
-   {
-    "anker": "team.neu",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1114
-   },
-   {
-    "anker": "team.neu.gruppe",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1105
-   },
-   {
-    "anker": "team.neu.ma.",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 343
-   },
-   {
-    "anker": "team.neu.mitarbeiter",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 339
-   },
-   {
-    "anker": "team.neu.mitarbeiter.suche",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 341
-   },
-   {
-    "anker": "team.neue-gruppe",
-    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
-    "zeile": 39
-   },
-   {
-    "anker": "team.neue-gruppe.bild",
-    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
-    "zeile": 41
-   },
-   {
-    "anker": "team.neue-gruppe.erstellen",
-    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
-    "zeile": 58
-   },
-   {
-    "anker": "team.neue-gruppe.kandidat.",
-    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
-    "zeile": 32
-   },
-   {
-    "anker": "team.neue-gruppe.name",
-    "datei": "src/modules/dispoteam/komm/NeueGruppe.jsx",
-    "zeile": 45
-   },
-   {
-    "anker": "team.online",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1126
-   },
-   {
-    "anker": "team.online.person",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1129
-   },
-   {
-    "anker": "team.pin",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 190
-   },
-   {
-    "anker": "team.pin.umschalten",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 174
-   },
-   {
-    "anker": "team.pin.zu",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 192
-   },
-   {
-    "anker": "team.post.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 96
-   },
-   {
-    "anker": "team.post.aktionen.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 94
-   },
-   {
-    "anker": "team.post.erklaerung",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 89
-   },
-   {
-    "anker": "team.postfach.aktionen",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1175
-   },
-   {
-    "anker": "team.postfach.anrufen",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1173
-   },
-   {
-    "anker": "team.postfach.faden",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1171
-   },
-   {
-    "anker": "team.postfach.kopf",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1171
-   },
-   {
-    "anker": "team.postfach.schreiben",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1174
-   },
-   {
-    "anker": "team.push",
-    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
-    "zeile": 40
-   },
-   {
-    "anker": "team.push.ja",
-    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
-    "zeile": 46
-   },
-   {
-    "anker": "team.push.schalter",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 40
-   },
-   {
-    "anker": "team.push.vorschau",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 44
-   },
-   {
-    "anker": "team.push.vorschau.karte",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 45
-   },
-   {
-    "anker": "team.push.zu",
-    "datei": "src/modules/dispoteam/components/TeamPushHinweis.jsx",
-    "zeile": 48
-   },
-   {
-    "anker": "team.rail.",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1150
-   },
-   {
-    "anker": "team.rail.me",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1166
-   },
-   {
-    "anker": "team.rail.set",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1165
-   },
-   {
-    "anker": "team.rechts.gruppe.bearbeiten",
-    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
-    "zeile": 83
-   },
-   {
-    "anker": "team.rechts.suche",
-    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
-    "zeile": 68
-   },
-   {
-    "anker": "team.rechts.suchen",
-    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
-    "zeile": 80
-   },
-   {
-    "anker": "team.rechts.treffer",
-    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
-    "zeile": 72
-   },
-   {
-    "anker": "team.rechts.zu",
-    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
-    "zeile": 50
-   },
-   {
-    "anker": "team.sender.av",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 271
-   },
-   {
-    "anker": "team.sender.profil",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 275
-   },
-   {
-    "anker": "team.set.faden-wand",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 204
-   },
-   {
-    "anker": "team.set.faden-wand.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 207
-   },
-   {
-    "anker": "team.set.faden-wand.chat",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 205
-   },
-   {
-    "anker": "team.set.markiert",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 210
-   },
-   {
-    "anker": "team.set.push",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 201
-   },
-   {
-    "anker": "team.termin.zusagen",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 297
-   },
-   {
-    "anker": "team.typen.umschalten",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 229
-   },
-   {
-    "anker": "team.umfrage",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 292
-   },
-   {
-    "anker": "team.umfrage.ende",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 296
-   },
-   {
-    "anker": "team.umfrage.frage",
-    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
-    "zeile": 52
-   },
-   {
-    "anker": "team.umfrage.neu.",
-    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
-    "zeile": 53
-   },
-   {
-    "anker": "team.umfrage.option.",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 295
-   },
-   {
-    "anker": "team.umfrage.senden",
-    "datei": "src/modules/dispoteam/komm/KommMenue.jsx",
-    "zeile": 55
-   },
-   {
-    "anker": "team.ungelesen",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 198
-   },
-   {
-    "anker": "team.verweis.oeffnen",
-    "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
-    "zeile": 66
-   },
-   {
-    "anker": "team.vollbild",
-    "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 121
-   },
-   {
-    "anker": "team.vollbild.glocke",
-    "datei": "src/modules/dispoteam/komm/KommVollbild.jsx",
-    "zeile": 126
-   },
-   {
-    "anker": "team.wand.",
-    "datei": "src/modules/dispoteam/komm/KommRubriken.jsx",
-    "zeile": 203
-   },
-   {
-    "anker": "team.weitergeleitet",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 283
-   },
-   {
-    "anker": "team.weiterleiten",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 303
-   },
-   {
-    "anker": "team.weiterleiten.fenster",
-    "datei": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx",
-    "zeile": 19
-   },
-   {
-    "anker": "team.weiterleiten.senden",
-    "datei": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx",
-    "zeile": 36
-   },
-   {
-    "anker": "team.weiterleiten.ziel.",
-    "datei": "src/modules/dispoteam/komm/WeiterleitenDialog.jsx",
-    "zeile": 26
-   },
-   {
-    "anker": "team.zeile.",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1076
-   },
-   {
-    "anker": "team.zeile.geburtstag",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1080
-   },
-   {
-    "anker": "team.zeile.menue.",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1082
-   },
-   {
-    "anker": "team.zeile.stumm",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 1081
-   },
-   {
-    "anker": "team.zitat",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 278
-   },
-   {
-    "anker": "team.zitat.band",
-    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
-    "zeile": 215
-   },
-   {
-    "anker": "team.zuruecknehmen",
-    "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
-    "zeile": 56
-   },
-   {
-    "anker": "team.zuruecknehmen.grund",
-    "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
-    "zeile": 58
    },
    {
     "anker": "teamleiter-schwarzes-brett",
