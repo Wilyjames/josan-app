@@ -75,10 +75,10 @@ export async function papierkorbEndgueltigLoeschen(id) {
  *  und sein deutsches Label in modules/verlauf/aktionen.js. */
 export async function papierkorbEndgueltigVerlaufNachziehen(roh, was) {
   if (!roh) return null;
-  // (in « tables » — Prod — kehrte diese Funktion hier leer zurück : die endgültige Löschung stand in
-  //  KEINEM Verlauf. `logEreignis` wählt den Weg selbst : KV, dual oder die Tür der Tabelle.)
+  const { verlaufModus } = await import("../../lib/verlaufTabelle.js");   // AUDIT 11.11 : in « tables » — Prod — kehrte die Funktion HIER leer zurück, und die endgültige Löschung stand in KEINEM Verlauf.
+  const modus = verlaufModus();   // nur noch für die Diagnose (details.verlauf_modus) ; `logEreignis` wählt den Weg selbst : KV, dual oder die Tür der Tabelle
   const { logEreignis } = await import("../../lib/verlauf.js");
   return logEreignis({ domaene: PAPIERKORB_VERLAUF_DOMAENE(roh.domaene), aktion: "papierkorb_endgueltig_geloescht",
     ref: roh.id, vorher: "im Papierkorb", nachher: "endgültig gelöscht" + (was ? `: ${was}` : ""),
-    grund: roh.grund || null, details: { papierkorb_id: roh.id, domaene: roh.domaene, eintrag_id: roh.eintrag_id || null } });
+    grund: roh.grund || null, details: { papierkorb_id: roh.id, domaene: roh.domaene, eintrag_id: roh.eintrag_id || null, verlauf_modus: modus } });
 }

@@ -50,7 +50,7 @@ describe("① die endgültige Löschung steht im Verlauf", () => {
       expect(LOG).toHaveLength(1);
       expect(LOG[0]).toMatchObject({ aktion: "papierkorb_endgueltig_geloescht", domaene: "verwaltung", ref: "pk-9",
         vorher: "im Papierkorb", nachher: "endgültig gelöscht: Mehrmenge Schotter · N-03", grund: "Projekt gelöscht",
-        details: { papierkorb_id: "pk-9", domaene: "nachtraege", eintrag_id: "n-1" } });
+        details: { papierkorb_id: "pk-9", domaene: "nachtraege", eintrag_id: "n-1", verlauf_modus: modus } });
     });
   }
   it("dual + insert seul : auch dort", async () => {
