@@ -12,6 +12,8 @@
 //    sans condition), le relais paraissait n'avoir rien fait.
 //  ③ un relais parti ne repart pas au second clic (avant : « Ja, fragen »
 //    restait actif et renvoyait la même question, une 2e trace au livre).
+//  ④ R5 : l'entrée du Verlauf posée par la citation du manuel prend l'heure de l'écran.
+//  ⑤ D1 (TRANCHÉ 11.11) : « Erlauben » sur un appareil qui refuse d'écrire ne se tait plus.
 //  Chromium et Vite locaux, monde inventé, tout autre hôte est coupé.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -34,12 +36,12 @@ beforeAll(async () => {
 }, 120000);
 afterAll(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
-async function oeffnen(rolle) {
+async function oeffnen(rolle, extra = "") {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
   const fehler = [];
   page.on("pageerror", (e) => fehler.push(String(e)));
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
-  await page.goto(basis + SEITE + "?rolle=" + rolle);
+  await page.goto(basis + SEITE + "?rolle=" + rolle + extra);
   await page.waitForSelector('[data-anker="assistent.eingabe"]', { timeout: 90000 });
   return { page, fehler, feld: page.locator('[data-anker="assistent.eingabe"]') };
 }
@@ -92,6 +94,31 @@ describe("la réponse tardive de l'IA ne touche qu'à son attente", () => {
     await ja.click({ force: true });
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => window.__gesendet)).toBe(1);
+    expect(fehler).toEqual([]);
+    await page.close();
+  }, 120000);
+
+  it("④ (R5) le Verlauf d'une citation du manuel venue après l'IA porte l'heure de l'écran", async () => {
+    const { page, fehler, feld } = await oeffnen("einsatzleiter", "&speicher=ja");
+    await fragen(feld, "Urlaubsantrag Fristen");
+    await expect.poll(() => page.getByText("Josan denkt nach").count()).toBe(1);
+    await page.evaluate(() => window.__kiLoesen(null));   // l'IA n'a rien : les manuels répondent
+    await expect.poll(() => page.getByText("Josan denkt nach").count()).toBe(0);
+    const verlauf = JSON.parse(await page.evaluate(() => window.__speicher.get("josan:assistent:verlauf")));
+    expect(verlauf[0].text).toBe("Urlaubsantrag Fristen");
+    expect(verlauf[0].zeit).toBe(new Date(2026, 10, 11, 9).toISOString());   // l'heure du banc, pas celle de la machine
+    expect(fehler).toEqual([]);
+    await page.close();
+  }, 120000);
+
+  it("⑤ (D1) « Erlauben » quand l'appareil refuse d'écrire : une phrase dit pourquoi, et aucun micro ne s'ouvre", async () => {
+    const { page, fehler } = await oeffnen("einsatzleiter", "&speicher=voll&diktat=1");
+    await page.locator('[data-anker="assistent.mikro"]').click();
+    await page.locator('[data-anker="assistent.zustimmung-ja"]').click();
+    const satz = page.locator('[data-anker="assistent.stimme-fehlt"]');
+    await expect.poll(() => satz.count()).toBe(1);
+    expect(await satz.innerText()).toContain("nicht speichern");
+    expect(await page.locator('[data-anker="assistent.mikro"]').getAttribute("aria-pressed")).toBe("false");
     expect(fehler).toEqual([]);
     await page.close();
   }, 120000);
