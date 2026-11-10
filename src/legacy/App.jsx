@@ -20624,7 +20624,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
         ziel:{view:"durchfuehrung"}}).catch(err=>console.warn("[ma] Ist-Glocke",err));
     }
     toast(st==="ok"?(r&&r.wartet?tt(WARTET_TEXT):tt("Ist-Zeit gespeichert (bereits bestätigt)")):(r&&r.wartet?tt(WARTET_TEXT):tt("Ist-Zeit gespeichert — Einsatzleitung prüft")));};
-  const all=useMemo(()=>week?weekEinsaetze(week):[],[week]);
+  const all=useMemo(()=>week?weekEinsaetze(week):[],[week,conf,conf2]);   /* P008-2 (11.11.2026) : weekEinsaetze lit aussi la porte de confirmation (conf/conf2) */
   // n°320 — LE SITE QUE L'ÉCRAN A DÉNONCÉ. `nextShifts` réparé, le bloc
   // « NÄCHSTE SCHICHT » revenait, et la SEMAINE restait vide : compteur
   // `0 Einsätze · 0:00 h`, aucune carte de jour, les sept jours déclarés
