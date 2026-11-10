@@ -25,6 +25,9 @@
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
+    ],
+    "20261110110200": [
+      "koerper:benachrichtige_profil(p_empfaenger uuid, p_typ text, p_prioritaet notification_prioritaet, p_titel text, p_text text, p_ref_tabelle text, p_ref_id uuid)"
     ]
   }
 }
