@@ -444,10 +444,10 @@ export function vorschlagVon(zb) {
 //  totaux différents selon l'ordre des lignes.
 // ------------------------------------------------------------
 export function abweichungVon({ vorschlagMinuten = null, abrechnungMinuten = null,
-  satzCentProStunde = null } = {}) {
-  const abr = minutenZahl(abrechnungMinuten);
+  satzCentProStunde = null, datum = null } = {}) {   // audit 11.11 : `datum` — le plafond du JOUR (1500 le 25.10), comme à la porte ; sans lui un décompte de 1441–1500 min n'avait AUCUN écart
+  const abr = minutenZahl(abrechnungMinuten, datum);
   if (abr == null) return null;
-  const vor = minutenZahl(vorschlagMinuten);
+  const vor = minutenZahl(vorschlagMinuten, datum);
   const satz = (typeof satzCentProStunde === "number" && Number.isFinite(satzCentProStunde)
     && satzCentProStunde >= 0) ? satzCentProStunde : null;
   const minuten = abr - (vor == null ? 0 : vor);
@@ -559,7 +559,7 @@ export function doppelwert(zb, { satzCentProStunde = null } = {}) {
       ? { minuten: abrechnung.minuten, quelle: "abrechnung" }
       : { minuten: vorschlag.minuten, quelle: vorschlag.herkunft },
     abweichung: abrechnung
-      ? abweichungVon({ vorschlagMinuten: vergleich,
+      ? abweichungVon({ vorschlagMinuten: vergleich, datum: clean(zb && zb.tag) || null,
         abrechnungMinuten: abrechnung.minuten, satzCentProStunde: satz })
       : null,
     blick: abrechnung ? blickStand(abrechnung) : null,
@@ -785,4 +785,23 @@ export function istMitAbrechnung(ist, abrechnung) {
   basis.vorschlag = ist;
   basis.abrechnung = abrechnung;
   return basis;
+}
+
+// ------------------------------------------------------------
+//  AUDIT DU DOMAINE, 11.11.2026 — LES MINUTES D'UN DÉCOMPTE AU JOUR DU
+//  CHANGEMENT D'HEURE (SOLL-X18-DST, suite). Le plafond suit le jour depuis le
+//  21.10 à la PORTE ; deux endroits de l'écran le lisaient encore sans jour.
+// ------------------------------------------------------------
+/** Les minutes saisies sur une ligne, jugées AU JOUR de cette ligne — la même
+ *  règle que la porte. L'écran appelait `minutenZahl(minuten)` sans jour : le
+ *  25.10 (1500 min), 1441 à 1500 passaient le formulaire, repartaient `null`
+ *  et la porte répondait « Ohne abgerechnete Minuten ». */
+export const minutenAmTag = (v, zeile) => minutenZahl(v, (zeile && zeile.tag) || null);
+
+/** Le texte d'un refus de minutes avec la borne RÉELLE du jour (1500 le 25.10,
+ *  1380 le 29.03). Le texte arrive DÉJÀ traduit : seul le nombre change. */
+export function minutenGrenzeText(text, datum = null) {
+  const max = tagesMinutenMax(datum);
+  const t = String(text || "");
+  return max === MINUTEN_MAX ? t : t.replace(String(MINUTEN_MAX), String(max));
 }

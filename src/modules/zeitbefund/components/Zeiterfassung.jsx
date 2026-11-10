@@ -74,7 +74,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, belegOptionen,
   // 02.10.2026 — libérer une Ist-Zeit : la marque « ok » qu'aucun écran ne
   // posait, et sans laquelle le Leistungsnachweis gardait « geplant ».
-  IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern } from "../abrechnung.js";
+  IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern, minutenAmTag, minutenGrenzeText } from "../abrechnung.js";
 import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
@@ -446,7 +446,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungNachtragen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,
+      minuten: minutenAmTag(minuten, z), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       satzCentProStunde: satzFuer(saetzeCent, z),
       akteur, rolle: drole, clientRequestId: neuerRuf() });
@@ -457,7 +457,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungSetzen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
+      minuten: minutenAmTag(minuten, z), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
@@ -1586,7 +1586,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
               aria-label={tt("Abgerechnete Minuten")}
               placeholder={tt("Minuten")}
               pruefen={(v) => (minutenZahl(v, z.tag) == null
-                ? "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein" : "")}
+                ? minutenGrenzeText(tt("Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein"), z.tag) : "")}
               onCommit={setMinuten} />
           </label>
           <label className="ze-abr-feld">
@@ -1633,7 +1633,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
           <div className="ze-abr-tat ze-abr-form-tat">
             <button type="button" className="btn-prim ze-mini" data-anker="ze-abr-speichern"
               disabled={!!formFehler || laeuft}
-              title={formFehler ? tt(formFehler) : ""}
+              title={formFehler ? minutenGrenzeText(tt(formFehler), z.tag) : ""}
               onClick={speichern}>{offen === "nachtrag" ? tt("Nachtrag eintragen") : tt("Abrechnen")}</button>
             <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-abbrechen"
               title="" onClick={() => setOffen("")}>{tt("Schließen")}</button>

@@ -873,7 +873,7 @@ const _roh = {
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;
     const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
-      satzCentProStunde: satz });
+      satzCentProStunde: satz, datum: tag });
 
     // La VERSION est un numéro d'ordre (F2), pas un solde : elle compte TOUTES
     // les entrées de décompte de cette journée, reprises comprises.
@@ -1044,7 +1044,7 @@ const _roh = {
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;
     const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
-      satzCentProStunde: satz });
+      satzCentProStunde: satz, datum: tag });
     // QUI AGIT A UN NOM : la personne de la session d'abord, le nom passé
     // ensuite — jamais un libellé de profil (n°159, `akteurPerson`).
     const wer = akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || null;
