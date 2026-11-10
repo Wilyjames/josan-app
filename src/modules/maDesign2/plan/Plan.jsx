@@ -90,7 +90,7 @@ export const kuerzel = (n) => {
   const s = String(n || "").trim();
   const z = s.match(/(\d+)\s*$/);
   if (z) return z[1];
-  return s.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?";
+  return s.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => Array.from(w)[0].toUpperCase()).join("") || "?";   // revue 11.11 : caractère entier (émoji)
 };
 
 /** Status der Karte → [Kartenklasse, Pastillenfarbe, Wort] (Palette : st-g/b/o/p/x). */
