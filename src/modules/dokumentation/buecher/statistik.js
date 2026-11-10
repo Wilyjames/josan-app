@@ -19,7 +19,7 @@ import {
 
 export const ST_DOMAENEN = ["statistik"];
 const dat = (x, ...felder) => { for (const f of felder) { const t = tagVon(x && x[f]); if (t) return t; } return ""; };
-const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${Math.round(Number(x) * 1000) / 10} %`);
+const prozent = (x) => (x == null || !Number.isFinite(Number(x)) ? "—" : `${String(Math.round(Number(x) * 10) / 10).replace(".", ",")} %`);   // statistik W1 (10.11.2026) : reçoit des POUR CENT — le moteur rend `marge: 40` pour 40 %, les règles `margeGruen: 12` pour 12 % ; il multipliait encore par 100 (« Marge 4000 % »)
 
 /**
  *  @param welt  { rent: { zeilen, summe, pauschal }, kostenListe: [], eigeneKosten: [], entscheidungen: [], regeln: {}, rechnungen: [], verlauf }
@@ -45,7 +45,7 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
   const objekte = [];
   const auff = [];
   const offen = [];
-  const margeVon = (z) => (z.marge != null ? Number(z.marge) : (Number(z.erloes) ? Number(z.gewinn) / Number(z.erloes) : null));
+  const margeVon = (z) => (z.marge != null ? Number(z.marge) : (Number(z.erloes) ? Number(z.gewinn) / Number(z.erloes) * 100 : null));
 
   for (const z of zeilen.slice().sort((a, b) => (Number(b.gewinn) || 0) - (Number(a.gewinn) || 0))) {
     const marge = margeVon(z);
@@ -53,12 +53,12 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     const posten = [["Kunde", z.kunde || "—"], ["Einsätze", z.anzahl != null ? z.anzahl : "—"], ["Einsatztage", z.tage != null ? z.tage : "—"], ["Erlös", euro(z.erloes || 0)]];
     for (const p of POSTEN) { const w = Number(z[p.feld || p.key]); if (Number.isFinite(w) && w !== 0) posten.push([`Kosten ${p.label}`, euro(w)]); }
     posten.push(["Kosten gesamt", euro(z.kosten || 0)], ["Gewinn", euro(z.gewinn || 0)], ["Marge", prozent(marge)]);
-    if (zielMarge != null) posten.push(["Zielmarge", prozent(zielMarge > 1 ? zielMarge / 100 : zielMarge)]);
+    if (zielMarge != null) posten.push(["Zielmarge", prozent(zielMarge)]);
     bloecke.push(postenTabelle(`Ergebnis ${z.baustelle}`, posten));
     const meineE = entscheidungen.filter((e) => clean(e.baustelle).toLowerCase() === clean(z.baustelle).toLowerCase() && (imZeitraum(dat(e, "ts", "datum", "getroffenAm"), spanne) || !/erledigt|abgeschlossen/i.test(String(e.status))));
     if (meineE.length) bloecke.push(tabelle(buch, { titel: "Entscheidungen", spalten: [["Datum", "_datum", "datum"], ["Maßnahme", "_text"], ["Ziel", "_ziel"], ["Erreicht", "erreicht", "euro"], ["Status", "status"], ["Von", "_von"]],
       objekte: meineE.map((e) => ({ ...e, _datum: dat(e, "ts", "datum", "getroffenAm"), _text: clean(e.text || e.massnahme || e.titel), _ziel: e.ziel != null ? euro(e.ziel) : clean(e.zielText), _von: e.akteur || e.von || "" })) }));
-    if ((Number(z.gewinn) || 0) < 0 || (zielMarge != null && marge != null && marge < (zielMarge > 1 ? zielMarge / 100 : zielMarge))) {
+    if ((Number(z.gewinn) || 0) < 0 || (zielMarge != null && marge != null && marge < zielMarge)) {
       let analyse;
       try { analyse = defizitAnalyse(z, zeilen); } catch { analyse = null; }
       if (analyse && Array.isArray(analyse.massnahmen) && analyse.massnahmen.length)
@@ -100,7 +100,7 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     { label: "Erlös", wert: euro(erloes) },
     { label: "Kosten", wert: euro(kosten) },
     { label: "Gewinn", wert: euro(gewinn) },
-    { label: "Marge", wert: erloes ? prozent(gewinn / erloes) : "—" },
+    { label: "Marge", wert: erloes ? prozent(gewinn / erloes * 100) : "—" },
     { label: "Baustellen im Minus", wert: zeilen.filter((z) => (Number(z.gewinn) || 0) < 0).length },
     { label: "Zuordnungen vorgeschlagen", wert: kostenListe.filter((k) => /vorschlag/i.test(String(k.status || (k.entscheidung && k.entscheidung.status)))).length },
     { label: "Entscheidungen offen", wert: entscheidungen.filter((e) => !/erledigt|abgeschlossen|erreicht/i.test(String(e.status))).length },
