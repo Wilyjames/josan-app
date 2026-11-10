@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU, abwesenheitenFiltern, abwesenheitsNamen, monatsRaster, abwesenheitenCsv,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
-  FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO, monatNormalisiert, tageWort } from "../logic.js";
+  FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO, monatNormalisiert, tageWort } from "../logic.js"; import { useBerlinTag } from "../useBerlinTag.js";
 import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js";
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -316,8 +316,8 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
 //  cesse pas d'exister parce que la date est passée — c'est même là qu'il
 //  devient un problème.
 // ============================================================
-function AuFehlt({ antraege, setAntraege, toast, akteur }) {
-  const offen = useMemo(() => krankOhneAU(antraege), [antraege]);
+function AuFehlt({ antraege, setAntraege, toast, akteur, heuteTag = "" }) {
+  const offen = useMemo(() => krankOhneAU(antraege, heuteTag || new Date()), [antraege, heuteTag]);   // rev 1111 D4 : le compte de jours suit le jour de Berlin
   const [busy, setBusy] = useState("");
   // 02.09.2026, agents — « un second dépôt écrase l'AU déjà déposée » (A6, la
   // répétition). `mitAuNachgereicht` relit désormais sa porte, mais elle ne
@@ -471,7 +471,7 @@ function MonatsRaster({ raster }) {
 }
 
 export default function AbwesenheitenView({ antraege, verf, data, drole, akteur, setAntraege, toast }) {
-  const [nurAktuelle, setNurAktuelle] = useState(true);
+  const [nurAktuelle, setNurAktuelle] = useState(true); const heuteTag = useBerlinTag();   // rev 1111 D4 : écran ouvert à minuit → « heute », statuts et AU suivent le nouveau jour
   const [filterName, setFilterName] = useState("");
   const [monatRoh, setFilterMonat] = useState(""); const filterMonat = monatNormalisiert(monatRoh);   // 11.11.2026 (audit module, A2) : la SAISIE reste dans le champ (texte sur Firefox / Safari de bureau) ; seul un mois lisible filtre
   // Wortlaut n°33 : c'est l'EINSATZLEITUNG qui libère. Admin et GF gardent leur
@@ -492,8 +492,8 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
     // 16.10.2026 · BUGS-947 JOSAN-V2-R19 — l'instant part tel quel ; c'est
     // `abwesenheitsListe` qui en nomme le jour de Berlin. Une chaîne ISO
     // coupée à dix caractères aurait été le jour UTC.
-    heute: new Date(), feiertage: (von, bis) => feiertageZeitraum(data && data.stammdaten, von, bis),   // audit2 métier A1 : les jours que le compte débite (sans les jours fériés)
-  }), [antraege, verf, data]);
+    heute: heuteTag || new Date(), feiertage: (von, bis) => feiertageZeitraum(data && data.stammdaten, von, bis),   // audit2 métier A1 : les jours que le compte débite (sans les jours fériés)
+  }), [antraege, verf, data, heuteTag]);
   const heute = useMemo(() => heuteAbwesend(liste), [liste]);
   // Audit 18-M3 : le bandeau « heute » lit la liste entière ; les familles,
   // la grille et l'export lisent la liste filtrée. Un mois choisi montre tout
@@ -551,7 +551,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       </section>}
       <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
-      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
+      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} fam="krank" mitQuelle nurAktuelle={nurAkt} />
       {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}
