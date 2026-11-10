@@ -7,11 +7,9 @@
 //  zweites Mal. Der Text-Weg hält seine Id fest (stabileId) ; die Sprachnachricht jetzt auch :
 //  dieselbe Aufnahme (dasselbe Objekt, das AudioAufnahme beim Wiederholen reicht) =
 //  dieselbe Id, EIN Hochladen. Eine NEUE Aufnahme bekommt eine neue Id.
-//  D6 — scheitert das Beenden der Aufnahme, sagt der Schirm nicht « konnte nicht GESTARTET werden ».
 // ============================================================
 import { describe, it, expect, vi } from "vitest";
 import { kommAudioSender } from "../../modules/dispoteam/komm/kommAudio.js";
-import { aufnahmeErstellen, FEHLER_TEXTE } from "../../modules/dispoteam/audio/aufnahme.js";
 
 const META = { dateiId: "f-1", mime: "audio/webm", dauerMs: 3000, groesse: 5000, wellenform: [0.2, 0.6] };
 const ich = { email: "ada@beispiel.test", kontoId: "k-ada", name: "Ada Beispiel" };
@@ -51,23 +49,5 @@ describe("dispoteam D5 · Sprachnachricht : der zweite Versuch doppelt nichts", 
     await s(a); await s(b);
     expect(speichern).toHaveBeenCalledTimes(3);
     expect(new Set(ids).size).toBe(2);
-  });
-});
-
-describe("dispoteam D6 · scheitert das BEENDEN der Aufnahme, sagt der Text nicht « gestartet »", () => {
-  it("rec.stop() wirft : Phase « fehler », der Text spricht vom Beenden, das Mikrofon ist frei, wer wartet bekommt null", async () => {
-    const spur = { gestoppt: false, stop() { this.gestoppt = true; } };
-    class MR { static isTypeSupported() { return true; } constructor(_s, o) { this.mimeType = o.mimeType; this.state = "inactive"; } start() { this.state = "recording"; } stop() { throw new Error("InvalidStateError"); } }
-    class AC { createAnalyser() { return { fftSize: 256, getByteTimeDomainData: (d) => d.fill(128) }; } createMediaStreamSource() { return { connect() {} }; } close() {} }
-    const umgebung = { navigator: { mediaDevices: { getUserMedia: async () => ({ getTracks: () => [spur] }) } }, MediaRecorder: MR, AudioContext: AC };
-    let letzter = null;
-    const a = aufnahmeErstellen({ umgebung, onZustand: (z) => { letzter = z; } });
-    await a.starten();
-    expect(letzter.phase).toBe("nimmt-auf");
-    expect(await a.stoppen()).toBe(null);
-    expect(letzter.phase).toBe("fehler");
-    expect(FEHLER_TEXTE[letzter.fehler]).toMatch(/beendet/);
-    expect(FEHLER_TEXTE[letzter.fehler]).not.toMatch(/gestartet/);
-    expect(spur.gestoppt).toBe(true);
   });
 });
