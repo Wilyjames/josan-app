@@ -27,7 +27,7 @@
 //       l'hôte n'en lit que la vue : `onVorschauAktion={(a)=>go(a.ziel)}`
 //       (App.jsx:6072), et `go("dokumente")` depuis `dokumente` ne fait rien.
 //
-//  Le banc construit l'app une fois (≈ 10 s) dans $BANK_TMP (défaut /tmp).
+//  Le banc reconstruit l'app à chaque passage (≈ 10 s) dans $BANK_TMP (défaut : le dossier temporaire du système).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -57,7 +57,7 @@ const knopf = (anfang, n = 0) => page.evaluate(({ anfang, n }) => {
 const PERSON_GESPERRT = { idx: 0 }, PERSON_VORSCHAU = { idx: 3 };
 
 beforeAll(async () => {
-  if (!fs.existsSync(path.join(DIST, "index.html"))) {
+  {   // TOUJOURS reconstruit (≈ 10 s) : un build gardé d'un autre état du code jugerait autre chose que le code présent
     // comme scripts/r33/boot-bank/bank.mjs : un vrai `vite build` de production, hors du processus de vitest
     execFileSync("npx", ["vite", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
       env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
