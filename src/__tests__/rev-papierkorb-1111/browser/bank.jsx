@@ -40,7 +40,7 @@ async function endgueltig(id) { const i = SERVER.findIndex((x) => x.id === id); 
 const fragen = async () => { bank.fragen++; if (q.get("fragefehler")) throw new Error("Box kaputt"); return false; };
 const toast = (text, art) => { bank.toasts.push([String(text), art || "ok"]); };
 
-function Fremd({ k }) {
+export function Fremd({ k }) {
   useQuery({ queryKey: [k, "liste"], queryFn: async () => { bank.fremd[k]++; return []; } });
   return null;
 }
