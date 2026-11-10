@@ -216,6 +216,16 @@ html:not([data-theme="dark"]) .maapp :is(.mx-fnc.v,.mx-wk-c b i){color:${C.maGol
    (« FM », « FN ») se chevauchaient, la 2e lettre cachée sous l'avatar suivant. Elles s'alignent sans se recouvrir ;
    les numéros de la palette (2, 14, 17) gardent le chevauchement de l'image. */
 .maapp .mx-avs:has(.mx-av[data-buchst]) .mx-av:not(:first-child){margin-left:calc(var(--sp-1) / 2)}
+/* 10.11 HOTFIX (capture de Wilfrid, téléphone, panneau d'une Schicht passée) :
+   ① « Nach der Schicht › Zeiten erfassen » : von / bis tombaient à la largeur de leur icône (deux pilules vides) à côté de
+      « speichern ». Deux colonnes égales pour von et bis, « speichern » en dessous sur toute la largeur ;
+   ② la rangée « Problem … melden / Kann nicht — Einsatzleitung informieren / Notfall » : au téléphone, trois boutons côte à
+      côte coupaient « Einsatzleitung » contre le bord. Au téléphone (sans la colonne du bureau, .mx-side) ils s'empilent, pleine largeur, texte à la suite de l'icône. */
+.maapp .mx-sd-r[data-anker="mitarbeiter-ist-zeit"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-2);align-items:end}
+.maapp .mx-sd-r[data-anker="mitarbeiter-ist-zeit"]>.mx-fld{min-width:0;width:100%}
+.maapp .mx-sd-r[data-anker="mitarbeiter-ist-zeit"]>button{grid-column:1 / -1;width:100%;justify-content:center;min-height:var(--mx-ziel)}
+.maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links{flex-direction:column}
+.maapp:not(:has(.mx-side)) .mx-sd-links.mx-q-links button{flex:none;width:100%;justify-content:flex-start;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3)}
 `;
 
 /** Avatar : la classe de couleur PAR PERSON (stable sur toutes les cartes) — numéro en fin de nom,
