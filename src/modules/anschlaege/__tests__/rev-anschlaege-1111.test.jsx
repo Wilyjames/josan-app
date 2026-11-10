@@ -152,3 +152,66 @@ describe("REVUE anschlaege 1111", () => {
     expect(zeilen.length).toBe(1);
   });
 });
+
+// TRANCHÉ (délégation de Wilfrid du 10.11) — D1 et D2.
+async function bearbeiten(props, felder) {
+  let baum = rendern(SchwarzesBrett, props);
+  finde(baum, (e) => e.type === "button" && e.props.title === "Bearbeiten").props.onClick();
+  baum = rendern(SchwarzesBrett, props);
+  for (const [cls, wert] of felder) {
+    [...knoten(baum)].filter((e) => (e.type === "input" || e.type === "textarea")   // le DERNIER : le panneau ✎, pas le formulaire de création
+      && (cls === "textarea" ? e.type === "textarea" : e.type === "input" && e.props.className === cls)).pop().props.onChange({ target: { value: wert } });
+    baum = rendern(SchwarzesBrett, props);
+  }
+  await finde(baum, (e) => e.type === "button" && text(e) === "Änderung speichern").props.onClick();
+}
+
+describe("TRANCHÉ D1/D2", () => {
+  it("D1 ✎ change le texte d'un avis signé : le toast dit combien doivent relire", async () => {
+    const r = await anschlaegeRepository.erstellen({ titel: "PSA", text: "Helm", zielgruppe: "alle", von: "Chefin", vonRolle: "chefin" });
+    await anschlaegeRepository.alsGelesen({ id: r.anschlag.id, leserId: "m-anna", wann: "2026-01-01T08:00:00.000Z" });
+    await laden();
+    const toast = vi.fn();
+    await bearbeiten({ leser: DISPO, darfVerwalten: true, empfaengerQuellen: Q, toast },
+      [["textarea", "Helm und Weste"], ["inp an-grund", "Weste fehlte"]]);
+    expect(toast).toHaveBeenCalledWith("✎ Anschlag geändert — 1 · Bitte erneut lesen");
+  });
+
+  it("D1 témoin : seule la date change → « Unterschriften bleiben » reste vrai", async () => {
+    const r = await anschlaegeRepository.erstellen({ titel: "PSA", text: "Helm", zielgruppe: "alle", von: "Chefin", vonRolle: "chefin" });
+    await anschlaegeRepository.alsGelesen({ id: r.anschlag.id, leserId: "m-anna" });
+    await laden();
+    const toast = vi.fn();
+    await bearbeiten({ leser: DISPO, darfVerwalten: true, empfaengerQuellen: Q, toast }, [["inp an-grund", "Datum"]]);
+    expect(toast).toHaveBeenCalledWith("✎ Anschlag geändert — Unterschriften bleiben");
+  });
+
+  it("D2 un avis à DEUX cibles corrigé au seul titre garde ses deux cibles", async () => {
+    await sSet(ANSCHLAEGE_KEY, { items: [{ id: "a2", titel: "PSA", text: "Helm", zielgruppe: ["sakra", "dispo"], von: "Chefin",
+      ts: "2026-07-14T08:00:00.000Z" }] });
+    await laden();
+    await bearbeiten({ leser: DISPO, darfVerwalten: true, empfaengerQuellen: Q, toast: () => {} },
+      [["inp", "PSA neu"], ["inp an-grund", "Titel"]]);
+    const a = (await anschlaegeRepository.list()).items.find((x) => x.id === "a2");
+    expect(a.titel).toBe("PSA neu");
+    expect(a.zielgruppe).toEqual(["sakra", "dispo"]);
+  });
+
+  it("D2 témoin : la cible choisie EXPRÈS dans le <select> s'applique", async () => {
+    await sSet(ANSCHLAEGE_KEY, { items: [{ id: "a3", titel: "PSA", text: "Helm", zielgruppe: ["sakra", "dispo"], von: "Chefin",
+      ts: "2026-07-14T08:00:00.000Z" }] });
+    await laden();
+    const props = { leser: DISPO, darfVerwalten: true, empfaengerQuellen: Q, toast: () => {} };
+    let baum = rendern(SchwarzesBrett, props);
+    finde(baum, (e) => e.type === "button" && e.props.title === "Bearbeiten").props.onClick();
+    baum = rendern(SchwarzesBrett, props);
+    const wahl = [...knoten(baum)].filter((e) => e.props && e.props.className === "inp" && typeof e.props.onChange === "function"
+      && e.props.value === "sakra").pop();
+    wahl.props.onChange({ target: { value: "alle" } });
+    baum = rendern(SchwarzesBrett, props);
+    finde(baum, (e) => e.type === "input" && e.props.className === "inp an-grund").props.onChange({ target: { value: "alle" } });
+    baum = rendern(SchwarzesBrett, props);
+    await finde(baum, (e) => e.type === "button" && text(e) === "Änderung speichern").props.onClick();
+    expect((await anschlaegeRepository.list()).items.find((x) => x.id === "a3").zielgruppe).toBe("alle");
+  });
+});

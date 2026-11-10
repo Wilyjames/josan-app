@@ -231,7 +231,7 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   //  la cible a changé effacerait une preuve vraie.
   const [bearb, setBearb] = useState(null);   // { id, titel, text, zielgruppe, gueltigBis, grund }
   const bearbeitenStarten = (a) => setBearb({ id: a.id, titel: a.titel || "", text: a.text || "",
-    zielgruppe: Array.isArray(a.zielgruppe) ? (a.zielgruppe[0] || "alle") : (a.zielgruppe || "alle"),
+    zielgruppe: Array.isArray(a.zielgruppe) ? (a.zielgruppe[0] || "alle") : (a.zielgruppe || "alle"), zielMehrfach: Array.isArray(a.zielgruppe) && a.zielgruppe.length > 1 ? a.zielgruppe[0] : null,   // D2 : plusieurs cibles → le <select> n'en montre qu'une ; non touché, la cible reste ENTIÈRE
     gueltigBis: gueltigBisTag(a.gueltigBis) || a.gueltigBis || "", grund: "",   // un horodatage complet (restauration) → le JOUR que le champ date sait lire
     // S72 — « Hanna y ajoute le plan des lits » : l'annexe se joint après coup.
     dateiName: a.dateiName || "", dateiId: a.dateiId || null });
@@ -252,13 +252,13 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
   const bearbeitenSpeichern = async () => {
     if (!bearb || !bearb.grund.trim()) { toast && toast(tt("Grund ist Pflicht"), "warn"); return; }
     if (bearbLaeuft.current) return; bearbLaeuft.current = true; try {
-      await an.aendern(bearb.id,
-        { titel: bearb.titel, text: bearb.text, zielgruppe: bearb.zielgruppe,
+      const r = await an.aendern(bearb.id,
+        { titel: bearb.titel, text: bearb.text, zielgruppe: bearb.zielMehrfach && bearb.zielgruppe === bearb.zielMehrfach ? undefined : bearb.zielgruppe,
           gueltigBis: bearb.gueltigBis || null,
           dateiName: bearb.dateiName || null, dateiId: bearb.dateiId || null },
         bearb.grund);
       setBearb(null);
-      toast && toast("✎ " + tt("Anschlag geändert — Unterschriften bleiben"));
+      toast && toast(r && r.inhaltGeaendert && r.entwertet > 0 ? "✎ " + tt("Anschlag geändert") + " — " + r.entwertet + " · " + tt("Bitte erneut lesen") : "✎ " + tt("Anschlag geändert — Unterschriften bleiben"));   // D1 : fond changé → combien doivent relire
     } catch (e) { toast && toast(tt(e.message), "err"); } finally { bearbLaeuft.current = false; }
   };
 
