@@ -25,7 +25,7 @@ import { normTel } from "../../../lib/format.js";
 import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../bestaetigung/logic.js";
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
-import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem } from "./planGesten.js";
+import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
 import { fgDerSchicht } from "../../maHeute/logic.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -124,9 +124,9 @@ export const spanne = (a, b) => {
 export const zeit = (u) => String(u || "").replace(/\s*-\s*/, " – ");
 
 const nacht = (e) => !!(e.von && e.bis && e.bis < e.von);
-const kopieren = (v, toast) => {
-  try { navigator.clipboard.writeText(String(v)); toast(tt("Kopiert")); } catch { /* ohne Zwischenablage */ }
-};
+// audit 11.11 : `kopieren` vit dans planGesten.js — « Kopiert » seulement une fois le texte pris par le presse-papiers
+// (avant : dit tout de suite, même refusé ; sans presse-papiers, le bouton ne répondait pas).
+
 
 export function Plan({ k }) {
   mq2StilEinsetzen();
@@ -797,7 +797,7 @@ function ProblemBlatt({ k }) {
           </div>
           <div className="mx-sh-f">
             <button className="mx-btn line" onClick={() => setProb(null)}>{tt("Abbrechen")}</button>
-            <button className="mx-btn pri" onClick={sendProblem}>{tt("Jetzt melden")}</button>
+            <button className="mx-btn pri" disabled={!!problemGrund(ptxt)} title={problemGrund(ptxt)} onClick={sendProblem}>{tt("Jetzt melden")}</button>
           </div>
         </>
       )}
