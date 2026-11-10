@@ -68,7 +68,7 @@ const istKw = (k) => !!k && Number.isInteger(k.jahr) && Number.isInteger(k.kw) &
 export function kwAus(k) {
   if (istKw(k)) return { jahr: k.jahr, kw: k.kw };
   const m = /^(\d{4})-W(\d{1,2})$/.exec(String(k || ""));
-  return m ? { jahr: +m[1], kw: +m[2] } : null;
+  return m && istKw({ jahr: +m[1], kw: +m[2] }) ? { jahr: +m[1], kw: +m[2] } : null;   // audit 11.11 : la chaîne suit la borne de l'objet (« 2026-W99 » n'est pas une semaine)
 }
 export function kwSchluessel(k) { const x = kwAus(k); return x ? `${x.jahr}-W${String(x.kw).padStart(2, "0")}` : ""; }
 export function kwGleich(a, b) { return kwSchluessel(a) !== "" && kwSchluessel(a) === kwSchluessel(b); }
@@ -112,7 +112,7 @@ const flach = (v) => (Array.isArray(v) ? v.map(flach).join(" ") : v == null ? ""
 /** Chaque mot tapé se retrouve quelque part dans les champs (sans casse ni accents). */
 export function suchPasst(eintrag, suche, felder = []) {
   const woerter = suchFalten(suche).split(/\s+/).filter(Boolean);
-  if (!woerter.length) return true;
+  if (!woerter.length) { const roh = String(suche == null ? "" : suche).trim().toLowerCase(); return !roh || felder.map((f) => flach(feldWert(eintrag, f))).join(" ").toLowerCase().includes(roh); }   // audit 11.11 : emoji / autre alphabet = cherché tel quel, pas « tout passe »
   const heu = suchFalten(felder.map((f) => flach(feldWert(eintrag, f))).join(" "));
   return woerter.every((w) => heu.includes(w));
 }
@@ -192,13 +192,13 @@ export function gruppieren(liste, schluessel, { label, ohne = "Ohne Zuordnung", 
 
 // ---------------- état et réducteur ----------------
 /** L'état de départ d'un module. `standard.kw === "heute"` : la semaine en cours. */
-export function navStart(standard = {}) {
+export function navStart(standard = {}, jetzt = new Date()) {
   const s = standard || {};
   return {
     suche: typeof s.suche === "string" ? s.suche : "",
     filter: s.filter && typeof s.filter === "object" && !Array.isArray(s.filter) ? { ...s.filter } : {},
     gruppe: s.gruppe ?? null,
-    kw: s.kw === "heute" ? kwVon(new Date()) : kwAus(s.kw),
+    kw: s.kw === "heute" ? kwVon(jetzt) : kwAus(s.kw),
     sheetOffen: false,
   };
 }
@@ -236,8 +236,8 @@ const speicherVon = (s) => {
 };
 
 /** Relit l'état gardé (filtres, regroupement, KW), sinon le standard. Jamais d'exception. */
-export function zustandLesen(modulId, standard = {}, speicher) {
-  const start = navStart(standard);
+export function zustandLesen(modulId, standard = {}, speicher, jetzt = new Date()) {
+  const start = navStart(standard, jetzt);
   const s = speicherVon(speicher);
   if (!s || !modulId) return start;
   let roh;
@@ -251,16 +251,16 @@ export function zustandLesen(modulId, standard = {}, speicher) {
     ...start,
     filter: { ...filter },
     gruppe: typeof g.gruppe === "string" || g.gruppe === null ? g.gruppe : start.gruppe,
-    kw: "kw" in g ? kwAus(g.kw) : start.kw,
+    kw: "kw" in g && !((standard || {}).kw === "heute" && typeof g.am === "string" && g.am !== kwSchluessel(kwVon(jetzt))) ? kwAus(g.kw) : start.kw,   // D1 TRANCHÉ 11.11 : standard « heute » — la KW gardée vaut pour la semaine où on l'a gardée (`am`)
   };
 }
 
 /** Garde filtres, regroupement et KW (pas la recherche : un mot oublié cacherait des entrées). */
-export function zustandMerken(modulId, z, speicher) {
+export function zustandMerken(modulId, z, speicher, jetzt = new Date()) {
   const s = speicherVon(speicher);
   if (!s || !modulId || !z) return false;
   try {
-    s.setItem(MERK_PRAEFIX + modulId, JSON.stringify({ v: MERK_VERSION, filter: z.filter || {}, gruppe: z.gruppe ?? null, kw: kwAus(z.kw) }));
+    s.setItem(MERK_PRAEFIX + modulId, JSON.stringify({ v: MERK_VERSION, filter: z.filter || {}, gruppe: z.gruppe ?? null, kw: kwAus(z.kw), am: kwSchluessel(kwVon(jetzt)) }));
     return true;
   } catch { return false; }
 }

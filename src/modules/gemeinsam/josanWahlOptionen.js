@@ -115,3 +115,17 @@ export function blattBreite(knopfBreite, inhaltBreite, fensterBreite) {
   const wunsch = Math.max(knopfBreite || 0, inhalt);
   return Math.round(Math.min(wunsch, hoechstens));
 }
+
+// ============================================================
+//  AUDIT gemeinsam 11.11.2026 — LA LIGNE DANS LA VUE. Une longue liste (40 Baustellen) s ouvrait
+//  en haut : la ligne choisie et le curseur du clavier vivaient sous le bord de la feuille. Cette
+//  fonction amene la ligne `z` dans la partie visible de la feuille `n` — elle ne touche QUE le
+//  defilement de la feuille, jamais celui de la page (scrollIntoView ferait bouger l ecran derriere).
+// ============================================================
+export function zeileZeigen(n, z) {
+  if (!n || !z || typeof n.getBoundingClientRect !== "function" || typeof z.getBoundingClientRect !== "function") return;
+  const rn = n.getBoundingClientRect(), rz = z.getBoundingClientRect();
+  const oben = rn.top + (n.clientTop || 0), unten = oben + (n.clientHeight || rn.height);
+  if (rz.top < oben) n.scrollTop -= oben - rz.top;
+  else if (rz.bottom > unten) n.scrollTop += rz.bottom - unten;
+}

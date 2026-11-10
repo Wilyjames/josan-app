@@ -51,7 +51,7 @@ export function Ordnungsleiste({ nav, baustellen = [], status = null, typ = null
         <JosanWahl value={f.baustelle || ""} aria-label={tt("Baustelle")} style={{ width: "100%" }}
           onChange={(e) => nav.setFilter("baustelle", e.target.value)}>
           <option value="">{tt("Alle Baustellen")}</option>
-          {baustellen.map((b) => <option key={b.wert} value={b.wert}>{`${b.label} · ${zahlDe(b.anzahl)}`}</option>)}
+          {baustellen.map((b) => <option key={b.wert} value={b.wert}>{`${b.label} · ${zahlDe(b.anzahl)}`}</option>)}{/* audit 11.11 : la Baustelle gardée en filtre mais sans entrée se DIT (sinon « — wählen — » sur un écran vide) */ typeof f.baustelle === "string" && f.baustelle && !baustellen.some((b) => b.wert === f.baustelle) ? <option value={f.baustelle}>{`${f.baustelle} · ${zahlDe(0)}`}</option> : null}
         </JosanWahl>
       </div>
       {[status, typ].filter(Boolean).map((def) => (

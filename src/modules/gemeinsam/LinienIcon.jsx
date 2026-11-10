@@ -61,7 +61,7 @@ const P = {
   person: <><circle cx="12" cy="8" r="4" /><path d="M4 21v-1a7 7 0 0 1 16 0v1" /></>,
 };
 
-export const LINIEN_ICONS = Object.freeze(Object.keys(P));
+export const LINIEN_ICONS = Object.freeze(Object.keys(P)); // eslint-disable-line react-refresh/only-export-components -- vorbestehend : la liste des noms, lue par les bancs des Bereiche (fahrgemeinschaft, projekte)
 
 export default function LinienIcon({ name, size = 20, strich = 1.8, className = "" }) {
   const d = P[name] || P.cockpit;

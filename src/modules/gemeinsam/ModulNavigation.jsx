@@ -34,7 +34,7 @@
 //  native (clause 459) ; aucun hook dans le composant : tout l'état vit
 //  dans `nav`, ce qui le rend jouable au banc sans DOM.
 // ============================================================
-import { tt } from "../../i18n.js"; import { usePasstPlatzhalter } from "../../lib/feldPassung.js";
+import { tt } from "../../i18n.js"; import { usePasstPlatzhalter } from "../../lib/feldPassung.js"; import { blattFokus } from "./blattFokus.js";
 import { kwLabel, kwVon, kwVerschieben, zahlDe, zaehlerText, einheitFuer, optionenNorm } from "./modulNavigation.js";
 
 const ZEILE = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--sp-2)", margin: "var(--sp-2) 0 0" };
@@ -134,10 +134,10 @@ export default function ModulNavigation({ nav, suche = true, filter = [], gruppe
         </div>)}
       {hatFacetten && !nav.schmal && <div id={id}>{facetten}</div>}
       {hatFacetten && nav.schmal && nav.sheetOffen && (
-        <div className="fsearch-facets" id={id} role="dialog" aria-modal="true" aria-label={tt("Filter")}
+        <div className="fsearch-facets" id={id} role="dialog" aria-modal="true" aria-label={tt("Filter")} ref={blattFokus}
           style={{ flexDirection: "column", alignItems: "stretch" }}>
           {facetten}
-          <button type="button" className="btn-ghost" onClick={() => nav.setSheetOffen(false)}>{tt("Fertig")}</button>
+          <button type="button" className="btn-ghost" data-modnav="fertig" onClick={() => nav.setSheetOffen(false)}>{tt("Fertig")}</button>
         </div>)}
       {(kw || zaehler) && (
         <div className="wm-head" style={{ margin: "var(--sp-2) 0 0" }}>

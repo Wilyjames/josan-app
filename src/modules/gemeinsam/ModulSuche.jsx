@@ -20,7 +20,7 @@
 import { useEffect, useId, useInsertionEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { usePasstPlatzhalter } from "../../lib/feldPassung.js";
-import { modulSuchen, trefferFlach, suchKompakt, istSuchTaste, MIN_ZEICHEN } from "./modulSuche.js";
+import { modulSuchen, trefferFlach, suchAktiv, istSuchTaste } from "./modulSuche.js";
 import { stilEinsetzen } from "./modulSucheStil.js";
 
 export default function ModulSuche({ modulId = "modul", quellen = [], label, platzhalter, kurz, tastatur = true }) {
@@ -39,7 +39,7 @@ export default function ModulSuche({ modulId = "modul", quellen = [], label, pla
   // Le rang de chaque catégorie dans la liste à plat (pour ↑ ↓ et aria-activedescendant).
   const ab = useMemo(() => gruppen.reduce((acc, g, i) => [...acc, i ? acc[i - 1] + gruppen[i - 1].treffer.length : 0], []), [gruppen]);
   const gesamt = gruppen.reduce((s, g) => s + g.gesamt, 0);
-  const sucht = suchKompakt(text).length >= MIN_ZEICHEN;
+  const sucht = suchAktiv(text);
   const sichtbar = offen && sucht;
   const aktivIdx = flach.length ? Math.min(aktiv, flach.length - 1) : -1;
 
