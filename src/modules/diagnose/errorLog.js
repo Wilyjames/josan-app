@@ -56,7 +56,7 @@ export function ladeDiagnose() {
     const raw = s.getItem(DIAG_KEY);
     if (raw) {
       const arr = JSON.parse(raw);
-      if (Array.isArray(arr)) _buffer = arr.filter((e) => e && typeof e === "object" && !Array.isArray(e)).slice(0, DIAG_MAX);   // 11.11.2026 (audit diagnose-demo) : une entrée abîmée (null, texte) dans le miroir blanchissait l'écran Diagnose (`e.typ` sur null)
+      if (Array.isArray(arr)) _buffer = arr.filter((e) => e && typeof e === "object" && !Array.isArray(e)).map((e) => (["message", "quelle", "kategorie"].some((k) => e[k] != null && typeof e[k] !== "string") ? { ...e, message: String(e.message ?? ""), quelle: String(e.quelle ?? ""), kategorie: String(e.kategorie ?? "sonstige") } : e)).slice(0, DIAG_MAX);   // 11.11.2026 (audit diagnose-demo) : une entrée abîmée (null, texte) dans le miroir blanchissait l'écran Diagnose (`e.typ` sur null) ; revue 11.11 : un champ-objet (message/quelle/kategorie) aussi, rendu en enfant React — ramené au texte
     }
   } catch { /* JSON cassé → on ignore */ }
   return _buffer;
