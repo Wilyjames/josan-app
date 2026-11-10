@@ -44,6 +44,37 @@ describe("① durée et coûts", () => {
     expect(mietKosten(basis({ preisArt: "woche", preis: 300, nebenkosten: [] }), "2026-11-07").gesamt).toBe(300);
     expect(mietKosten(basis({ preisArt: "pauschal", preis: 1200, nebenkosten: [] }), "2026-11-03").gesamt).toBe(1200);
   });
+  it("relecture C4 : au jour, le prix est PAR PIÈCE — Menge 1 / 3 / 2,5", () => {
+    const tag = (menge) => mietKosten(basis({ menge, nebenkosten: [] }), "2026-11-10");
+    expect(tag(1)).toMatchObject({ tage: 10, grund: 450, gesamt: 450 });
+    expect(tag(3)).toMatchObject({ tage: 10, grund: 1350, gesamt: 1350 });
+    expect(tag(2.5)).toMatchObject({ tage: 10, grund: 1125, gesamt: 1125 });
+    expect(mietKosten(basis({ menge: mieteNormieren({ menge: "2,5" }).menge, nebenkosten: [] }), "2026-11-10").gesamt, "saisie allemande « 2,5 »").toBe(1125);
+  });
+  it("relecture C4 : à la semaine commencée, le prix est PAR PIÈCE — Menge 1 / 3 / 2,5", () => {
+    const woche = (menge) => mietKosten(basis({ menge, preisArt: "woche", preis: 300, nebenkosten: [] }), "2026-11-10").gesamt;
+    expect(woche(1)).toBe(600);
+    expect(woche(3)).toBe(1800);
+    expect(woche(2.5)).toBe(1500);
+  });
+  it("relecture C4 : le forfait est le TOTAL, jamais multiplié — Menge 1 / 3 / 2,5", () => {
+    for (const menge of [1, 3, 2.5]) expect(mietKosten(basis({ menge, preisArt: "pauschal", preis: 1200, nebenkosten: [] }), "2026-11-10").gesamt, String(menge)).toBe(1200);
+  });
+  it("relecture C4 : les frais annexes restent comptés UNE fois, la Kaution reste à part", () => {
+    expect(mietKosten(basis({ menge: 3 }), "2026-11-10")).toMatchObject({ grund: 1350, neben: 80, gesamt: 1430, kaution: 500 });
+  });
+  it("relecture C4 : une Menge absente ou illisible vaut 1 (les locations déjà saisies ne changent pas)", () => {
+    for (const menge of [undefined, null, "", 0, -2, "abc"]) expect(mietKosten(basis({ menge, nebenkosten: [] }), "2026-11-10").gesamt, String(menge)).toBe(450);
+  });
+  it("relecture C4 : la part de chaque mois compte la Menge, et la somme des mois reste le total", () => {
+    const m = basis({ menge: 3, beginn: "2026-10-28", rueckgabeIst: "2026-11-03" });
+    expect(kostenImMonat(m, "2026-10", "2026-11-30")).toBe(4 * 45 * 3 + 80);
+    expect(kostenImMonat(m, "2026-11", "2026-11-30")).toBe(3 * 45 * 3);
+    const w = basis({ menge: 2.5, preisArt: "woche", preis: 300, beginn: "2026-10-28", rueckgabeIst: "2026-11-10", nebenkosten: [] });
+    expect(kostenImMonat(w, "2026-10", "2026-11-30") + kostenImMonat(w, "2026-11", "2026-11-30")).toBe(mietKosten(w, "2026-11-30").gesamt);
+    const p = basis({ menge: 3, preisArt: "pauschal", preis: 99, beginn: "2026-10-28", rueckgabeIst: "2026-11-03", nebenkosten: [] });
+    expect([kostenImMonat(p, "2026-10", "2026-11-30"), kostenImMonat(p, "2026-11", "2026-11-30")]).toEqual([99, 0]);
+  });
   it("coût final : figé au retour (endgueltig)", () => {
     const k = mietKosten(basis({ rueckgabeIst: "2026-11-04" }), "2026-12-31");
     expect(k).toMatchObject({ tage: 4, gesamt: 4 * 45 + 80, endgueltig: true });
@@ -153,6 +184,16 @@ describe("⑤ totaux, filtres, CSV", () => {
     expect(z).toHaveLength(5);
     expect(z[1]).toMatch(/;450,00;Zurückgegeben$/);
     expect(z[2]).toMatch(/;0,00;Zurückgegeben$/);
+  });
+  it("relecture C4 · CSV : deux colonnes de prix (« je Stück » au jour et à la semaine, « gesamt » au forfait) et le coût compte la Menge", () => {
+    const zeilen = mieteCsv([basis({ id: "x", menge: 3, beginn: "2026-11-01", rueckgabeIst: "2026-11-10", nebenkosten: [] }),
+      basis({ id: "y", menge: 3, preisArt: "pauschal", preis: 99, beginn: "2026-11-05", rueckgabeIst: "2026-11-06", nebenkosten: [] })], { heute }).split("\r\n").map((l) => l.split(";"));
+    const spalte = (name) => zeilen[0].indexOf(name);
+    expect(spalte("Preis je Stück (€)")).toBeGreaterThan(0);
+    expect(spalte("Pauschale gesamt (€)")).toBe(spalte("Preis je Stück (€)") + 1);
+    expect(zeilen[0]).not.toContain("Preis");
+    expect([zeilen[1][spalte("Preis je Stück (€)")], zeilen[1][spalte("Pauschale gesamt (€)")], zeilen[1][spalte("Kosten gesamt")]]).toEqual(["45,00", "", "1350,00"]);
+    expect([zeilen[2][spalte("Preis je Stück (€)")], zeilen[2][spalte("Pauschale gesamt (€)")], zeilen[2][spalte("Kosten gesamt")]]).toEqual(["", "99,00", "99,00"]);
   });
 });
 

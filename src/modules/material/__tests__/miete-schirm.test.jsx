@@ -56,7 +56,7 @@ describe("Übersicht : alertes et cartes", () => {
 describe("le formulaire", () => {
   it("tous les champs demandés ; les dates passent par DatumFeld, jamais un <input type=date> écrit ici", () => {
     const html = rendern({ drole: "material", kannSchreiben: true, startEntwurf: leererEntwurf("2026-11-10") });
-    for (const wort of ["Bezeichnung", "Vermieter", "Kontakt", "Baustelle", "Beginn der Nutzung", "Rückgabe geplant", "Preisart", "Preis (€)",
+    for (const wort of ["Bezeichnung", "Vermieter", "Kontakt", "Baustelle", "Beginn der Nutzung", "Rückgabe geplant", "Preisart", "Preis je Stück (€)",
       "Nebenkosten", "Mietschein / Vertragsnummer", "Mietschein als Foto oder PDF", "Status"]) expect(html, wort).toContain(wort);
     expect((html.match(/class="datum-feld/g) || []).length, "Beginn + Rückgabe geplant").toBe(2);
     expect(QUELLE).not.toMatch(/type=["']date/);
@@ -64,8 +64,23 @@ describe("le formulaire", () => {
   });
   it("sans droit aux montants : pas de champ de prix, la règle est dite", () => {
     const html = rendern({ drole: "teamleiter", kannSchreiben: true, startEntwurf: leererEntwurf("2026-11-10") });
-    expect(html).not.toContain("Preis (€)");
+    expect(html).not.toContain("Preis je Stück (€)");
+    expect(html).not.toContain("Pauschale gesamt (€)");
     expect(html).toContain("Beträge nur für");
+  });
+  it("relecture C4 : le prix se dit « je Stück » au jour et à la semaine, « gesamt » au forfait", () => {
+    const woche = rendern({ drole: "material", kannSchreiben: true, startEntwurf: { ...leererEntwurf("2026-11-10"), preisArt: "woche" } });
+    expect(woche).toContain("Preis je Stück (€)");
+    expect(woche).not.toContain("Pauschale gesamt (€)");
+    const pauschal = rendern({ drole: "material", kannSchreiben: true, startEntwurf: { ...leererEntwurf("2026-11-10"), preisArt: "pauschal" } });
+    expect(pauschal).toContain("Pauschale gesamt (€)");
+    expect(pauschal).not.toContain("Preis je Stück (€)");
+  });
+  it("relecture C4 : la carte compte la Menge — 3 pièces à 45 €/jour sur 10 jours + 80 € de Lieferung", () => {
+    const html = renderToStaticMarkup(createElement(MaterialMiete, { mat: { miete: [m({ menge: 3 })] }, weeks: [], jetzt: JETZT, drole: "material", kannSchreiben: true }));
+    expect(html).toContain("1.430,00 €");
+    expect(html).not.toContain("530,00 €");
+    expect(html).toContain("pro Tag je Stück");
   });
   it("le brouillon d'une location existante relit les nombres à l'allemande", () => {
     const e = entwurfAus(m({ preis: 12.5 }));

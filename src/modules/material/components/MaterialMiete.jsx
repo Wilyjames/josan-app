@@ -31,7 +31,7 @@ import {
   MIETE_STATUS, MIETE_STATUS_WORT, MIETE_PREIS_ARTEN, MIETE_PREIS_WORT, MIETE_NEBEN_ARTEN, MIETE_NEBEN_WORT,
   MIETE_ARCHIV_WORT, mieteHeute, mieteTag, mietKosten, mieteHinweise, mieteStatus, istArchiviert,
   mieteNormieren, mieteFehler, rueckgabeFehlerMiete, mieteGeldSicht, mieteFiltern, mieteSummen, mieteFilterWahl,
-  mieteKennzahlen, mieteCsv, zeilenKosten,
+  mieteKennzahlen, mieteCsv, zeilenKosten, MIETE_PREIS_FELD,
 } from "../miete.js";
 
 const OHNE_RECHT = "Nur die Materialverwaltung (Material, Einsatzleitung, Geschäftsführung, Administrator) erfasst Mietmaterial";
@@ -147,7 +147,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
           <div><dt>{tt("Nutzungsdauer")}</dt><dd className="tnum">{kosten.tage} {tt(kosten.tage === 1 ? "Tag" : "Tage")}</dd></div>
           {m.vertragNr && <div><dt>{tt("Mietschein")}</dt><dd>{m.vertragNr}</dd></div>}
           <div><dt>{tt(offen ? "Kosten bis heute" : "Endkosten")}</dt>
-            <dd className="tnum" title={geld ? undefined : tt(GELD_HINWEIS)}>{betrag(kosten.gesamt)}{geld && m.preisArt ? <small> · {euro(m.preis)} {tt(MIETE_PREIS_WORT[m.preisArt])}</small> : null}</dd></div>
+            <dd className="tnum" title={geld ? undefined : tt(GELD_HINWEIS)}>{betrag(kosten.gesamt)}{geld && m.preisArt ? <small> · {euro(m.preis)} {tt(MIETE_PREIS_WORT[m.preisArt])}{m.preisArt === "pauschal" ? "" : ` ${tt("je Stück")}`}</small> : null}</dd></div>
           {geld && kosten.kaution > 0 && <div><dt>{tt("Kaution")}</dt><dd className="tnum">{euro(kosten.kaution)}</dd></div>}
           {!offen && <div><dt>{tt("Bestätigt von")}</dt><dd>{m.rueckgabeVon || "—"}</dd></div>}
         </dl>
@@ -212,7 +212,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
             <JosanWahl className="inp" value={entwurf.preisArt} onChange={(e) => setze("preisArt", e.target.value)}>
               {MIETE_PREIS_ARTEN.map((p) => <option key={p} value={p}>{tt(MIETE_PREIS_WORT[p])}</option>)}
             </JosanWahl></label>}
-          {geld && <label className="lbl">{tt("Preis (€)")}
+          {geld && <label className="lbl">{tt(MIETE_PREIS_FELD[entwurf.preisArt] || "Preis (€)")}
             <input className="inp" inputMode="decimal" value={entwurf.preis} placeholder="0,00" onChange={(e) => setze("preis", e.target.value)} /></label>}
         </div>
         {!geld && <div className="hint">{tt(GELD_HINWEIS)}</div>}
@@ -352,7 +352,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
                 title={!geld ? tt(GELD_HINWEIS) : !buch.length ? tt("Keine Mietvorgänge im Filter") : undefined}
                 data-anker="material-miete-csv" onClick={exportieren}>⬇ {tt("CSV exportieren")}</button>
             </div>
-            {filter.monat && geld && <div className="hint">{tt("Kosten im gewählten Monat: Tagesmiete je Tag, Wochenmiete je begonnener Woche (im Monat ihres ersten Tages), Pauschale und Nebenkosten im Monat des Beginns.")}</div>}
+            {filter.monat && geld && <div className="hint">{tt("Kosten im gewählten Monat: Tagesmiete je Tag und Stück, Wochenmiete je begonnener Woche und Stück (im Monat ihres ersten Tages), Pauschale und Nebenkosten im Monat des Beginns.")}</div>}
             {!buch.length && <div className="hint">{tt("Keine Mietvorgänge im Filter.")}</div>}
             {buch.length > 0 && (
               <div className="tbl-wrap">
@@ -373,7 +373,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
                       <td data-label={tt("Zeitraum")}>{deTag(m.beginn)} → {mieteTag(m.rueckgabeIst) ? deTag(m.rueckgabeIst) : `${deTag(m.rueckgabeGeplant)} (${tt("geplant")})`}</td>
                       <td className="num tnum" data-label={tt("Tage")}>{kk.tage}</td>
                       <td data-label={tt("Status")}>{tt(MIETE_STATUS_WORT[st])}{m.rueckgabeVon ? <small> · {m.rueckgabeVon}</small> : null}</td>
-                      {geld && <td className="num tnum" data-label={tt("Preis")}>{euro(m.preis)} <small>{tt(MIETE_PREIS_WORT[m.preisArt] || "")}</small></td>}
+                      {geld && <td className="num tnum" data-label={tt("Preis")}>{euro(m.preis)} <small>{tt(MIETE_PREIS_WORT[m.preisArt] || "")}{m.preisArt === "pauschal" ? "" : ` ${tt("je Stück")}`}</small></td>}
                       {geld && <td className="num tnum" data-label={tt("Nebenkosten")}>{euro(kk.neben)}{kk.kaution ? <small> · {tt("Kaution")} {euro(kk.kaution)}</small> : null}</td>}
                       {geld && <td className="num tnum" data-label={tt(filter.monat ? "Kosten im Monat" : "Kosten")}><b>{euro(zeilenKosten(m, heute, filter.monat))}</b></td>}
                     </tr>);

@@ -113,13 +113,26 @@ export function mietTage(m, heute) {
   const d = tageZwischen(m.beginn, ende);
   return d == null || d < 0 ? 0 : d + 1;
 }
+/** 10.11.2026 · relecture C4 (décision du coordinateur) — LA MENGE ENTRE DANS
+ *  LE COÛT. « pro Tag » et « pro Woche » : le prix est PAR PIÈCE, le loyer est
+ *  prix × durée × Menge (3 pièces à 45 €/jour sur 10 jours = 1 350 €, pas 450).
+ *  « Pauschal » : le prix est le TOTAL, jamais multiplié. Les frais annexes
+ *  restent comptés une fois. Une Menge absente ou illisible vaut 1. */
+export function mieteMengeFaktor(m) {
+  if (!m || m.preisArt === "pauschal") return 1;
+  const n = Number(m.menge);
+  return Number.isFinite(n) && n > 0 ? n : 1;
+}
+/** Le libellé du champ de prix selon la Preisart (formulaire, CSV). */
+export const MIETE_PREIS_FELD = Object.freeze({ tag: "Preis je Stück (€)", woche: "Preis je Stück (€)", pauschal: "Pauschale gesamt (€)" });
 /** Le loyer seul (sans les frais annexes) pour `tage` jours. */
 export function grundKosten(m, tage) {
   const preis = Math.max(0, Number(m && m.preis) || 0);
   const t = Math.max(0, Number(tage) || 0);
+  const menge = mieteMengeFaktor(m);
   switch (m && m.preisArt) {
-    case "tag": return rund(preis * t);
-    case "woche": return rund(preis * Math.ceil(t / 7));
+    case "tag": return rund(preis * t * menge);
+    case "woche": return rund(preis * Math.ceil(t / 7) * menge);
     case "pauschal": return rund(preis);
     default: return 0;
   }
@@ -152,7 +165,7 @@ export function kostenImMonat(m, monat, heute) {
   if (!beginn) return 0;
   const tage = mietTage(m, heute);
   let summe = beginn.slice(0, 7) === monat ? nebenKosten(m) : 0;
-  const preis = Math.max(0, Number(m.preis) || 0);
+  const preis = Math.max(0, Number(m.preis) || 0) * mieteMengeFaktor(m);   // C4 : par pièce (jour, semaine) ; le forfait n'est pas multiplié
   if (m.preisArt === "pauschal") { if (beginn.slice(0, 7) === monat) summe += preis; }
   else if (m.preisArt === "tag") {
     for (let i = 0; i < tage; i++) if (berlinTagPlus(beginn, i).slice(0, 7) === monat) summe += preis;
@@ -345,13 +358,13 @@ const deZahl = (n) => rund(n).toFixed(2).replace(".", ",");
  *  exports de la maison ; le BOM pour Excel est posé par `csvDownload`). */
 export function mieteCsv(liste, { heute = "", monat = "", endeVon = () => "" } = {}) {
   const kopf = ["Bezeichnung", "Menge", "Vermieter", "Kontakt", "Baustelle", "Mietschein", "Beginn", "Rückgabe geplant",
-    "Rückgabe", "Bestätigt von", "Tage", "Preisart", "Preis", "Nebenkosten", "Kaution", monat ? `Kosten ${monat}` : "Kosten gesamt", "Status"];
+    "Rückgabe", "Bestätigt von", "Tage", "Preisart", MIETE_PREIS_FELD.tag, MIETE_PREIS_FELD.pauschal, "Nebenkosten", "Kaution", monat ? `Kosten ${monat}` : "Kosten gesamt", "Status"];
   const zeilen = [kopf.map((f) => csvFeld(f)).join(";")];
   for (const m of liste || []) {
     const k = mietKosten(m, heute);
     zeilen.push([m.bezeichnung, m.menge ?? 1, m.vermieter && m.vermieter.name, m.vermieter && m.vermieter.kontakt, m.baustelle,
       m.vertragNr, deTag(m.beginn), deTag(m.rueckgabeGeplant), deTag(m.rueckgabeIst), m.rueckgabeVon,
-      k.tage, MIETE_PREIS_WORT[m.preisArt] || "", deZahl(m.preis), deZahl(k.neben), deZahl(k.kaution),
+      k.tage, MIETE_PREIS_WORT[m.preisArt] || "", m.preisArt === "pauschal" ? "" : deZahl(m.preis), m.preisArt === "pauschal" ? deZahl(m.preis) : "", deZahl(k.neben), deZahl(k.kaution),
       deZahl(zeilenKosten(m, heute, monat)),
       istArchiviert(m) ? MIETE_ARCHIV_WORT[m.archiv.art] || "Archiviert" : MIETE_STATUS_WORT[mieteStatus(m, heute, endeVon(m.baustelle))]]
       .map((f) => csvFeld(f)).join(";"));
