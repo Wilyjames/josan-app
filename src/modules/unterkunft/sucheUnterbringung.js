@@ -52,3 +52,15 @@ export async function hausZuordnenAblauf({ suche, haus, haeuser = [], akteur, dr
     belegung: { ...suche.belegung, bett: "", clientRequestId: ruf, ...(grund ? { grund } : {}) } });
   return { zugeordnet: true, konflikte, ergebnis };
 }
+
+/** REV-1111 — LA CLEF DU GESTE NE S'EFFACE QU'AU SUCCÈS. L'écran l'effaçait
+ *  aussi sur ÉCHEC : une réponse perdue (réseau coupé APRÈS l'écriture) puis
+ *  un second clic partaient avec une clef NEUVE, et le serveur posait un
+ *  second séjour identique. Même règle que la carte de la maison (26.10) :
+ *  le geste repris après une panne reste LE MÊME geste. */
+export async function hausZuordnenMitRuf({ rufHalter, neuerRuf, ...rest }) {
+  if (!rufHalter.current) rufHalter.current = neuerRuf();
+  const r = await hausZuordnenAblauf({ ...rest, ruf: rufHalter.current });
+  if (r.zugeordnet) rufHalter.current = "";
+  return r;
+}
