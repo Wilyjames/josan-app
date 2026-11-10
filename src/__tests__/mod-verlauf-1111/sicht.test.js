@@ -110,3 +110,30 @@ describe("④ l'écran ne tombe pas et ne ment pas sur une lecture", () => {
     expect(VUE).toContain("aria-pressed={mitArchiv}");
   });
 });
+
+describe("⑤ la semaine tapée à la main (champ texte sous Firefox / Safari de bureau)", () => {
+  it("une KW53 qui n'existe pas ne montre pas la KW01 de l'année suivante : aucune borne, comme toute semaine illisible", () => {
+    for (const j of [2025, 2027, 2028, 2029, 2030, 2031]) {
+      expect(verlaufSpanne("woche", { woche: `${j}-W53` }), `${j} n'a que 52 semaines`).toEqual({});
+    }
+  });
+  it("les années à 53 semaines la gardent", () => {
+    expect(verlaufSpanne("woche", { woche: "2026-W53" })).toEqual({ von: "2026-12-28", bis: "2027-01-03" });
+    expect(verlaufSpanne("woche", { woche: "2032-W53" })).toEqual({ von: "2032-12-27", bis: "2033-01-02" });
+  });
+  it("toutes les semaines réelles de 2024 à 2033 gardent leurs bornes : lundi → dimanche, sept jours", () => {
+    for (let j = 2024; j <= 2033; j++) {
+      for (let kw = 1; kw <= 52; kw++) {
+        const s = verlaufSpanne("woche", { woche: `${j}-W${String(kw).padStart(2, "0")}` });
+        expect(new Date(s.von + "T12:00:00").getDay(), `${j}-W${kw}`).toBe(1);
+        expect(Math.round((Date.parse(s.bis + "T12:00:00Z") - Date.parse(s.von + "T12:00:00Z")) / 86400000)).toBe(6);
+      }
+    }
+    expect(verlaufSpanne("woche", { woche: "2026-W01" })).toEqual({ von: "2025-12-29", bis: "2026-01-04" });
+    expect(verlaufSpanne("woche", { woche: "2021-W01" })).toEqual({ von: "2021-01-04", bis: "2021-01-10" });
+  });
+  it("« w » minuscule et un seul chiffre se lisent", () => {
+    expect(verlaufSpanne("woche", { woche: "2026-w46" })).toEqual({ von: "2026-11-09", bis: "2026-11-15" });
+    expect(verlaufSpanne("woche", { woche: " 2026-W7 " })).toEqual({ von: "2026-02-09", bis: "2026-02-15" });
+  });
+});

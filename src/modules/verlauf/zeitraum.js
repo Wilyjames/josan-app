@@ -65,12 +65,12 @@ export function verlaufSpanne(periode, { tag, woche, monat, jahr } = {}) {
     return /^\d{4}-\d{2}-\d{2}$/.test(String(tag || "")) ? { von: tag, bis: tag } : {};
   }
   if (periode === "woche") {
-    const m = /^(\d{4})-W(\d{1,2})$/.exec(String(woche || "").trim());
+    const m = /^(\d{4})-W(\d{1,2})$/i.exec(String(woche || "").trim());   // mod-verlauf 11.11 : « 2026-w46 » tapé à la main (Firefox et Safari de bureau n'ont pas de champ semaine : c'est un champ texte)
     if (!m) return {};
     const kw = Number(m[2]);
     if (kw < 1 || kw > 53) return {};
     const mo = montagDerKW(Number(m[1]), kw);
-    if (!mo) return {};
+    if (!mo || new Date(mo.getFullYear(), mo.getMonth(), mo.getDate() + 3).getFullYear() !== Number(m[1])) return {};   // mod-verlauf 11.11 : une KW53 qui n'existe pas cette année-là (« 2025-W53 ») montrait en silence la KW01 de l'année suivante
     const so = new Date(mo); so.setDate(mo.getDate() + 6);
     return { von: isoDay(mo), bis: isoDay(so) };
   }

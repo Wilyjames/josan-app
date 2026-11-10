@@ -66,3 +66,10 @@ describe("③ le téléchargement porte le BOM — Excel ne lit l'UTF-8 qu'avec 
     expect(bloc).toContain('"text/csv;charset=utf-8"');
   });
 });
+
+describe("④ la colonne « Grund » se lit même quand le motif n'est pas un texte", () => {
+  it("l'écran la remplit par personText, comme l'auteur, l'avant et l'après", () => {
+    const VUE = readFileSync(new URL("../../modules/verlauf/components/VerlaufView.jsx", import.meta.url), "utf8");
+    expect(VUE).toContain("personText(e.vorher), personText(e.nachher), personText(e.grund),");
+  });
+});

@@ -395,7 +395,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       csvMitBom("Verlauf.csv", verlaufCsvText(gefiltert, (e) => [
         berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
         personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",
-        personText(e.vorher), personText(e.nachher), e.grund,
+        personText(e.vorher), personText(e.nachher), personText(e.grund),
         // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
         bezugText(e),
       ], quelle.length)), "text/csv;charset=utf-8");   // mod-verlauf 11.11 : Excel ne lit l'UTF-8 qu'avec BOM (règle R34, brand.js#csvMitBom) — sans lui « Einträge » sortait « EintrÃ¤ge »
