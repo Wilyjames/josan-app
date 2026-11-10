@@ -6,7 +6,7 @@
 //  EIN Vermerk « zugestellt » für alles Neue (die Haken der anderen).
 // ============================================================
 import { useSyncExternalStore } from "react";
-import { dispoGruppeRepository, gruppeZuzustellen, gruppeProfil } from "./gruppe.js";
+import { dispoGruppeRepository, gruppeZuzustellen, gruppeProfil } from "./gruppe.js"; import { gruppeSeitVergessen } from "../chat/gruppeSeit.js";
 
 const LEER = Object.freeze({ nachrichten: Object.freeze([]), mitglieder: Object.freeze([]), stumm: false, bereit: false, profil: Object.freeze(gruppeProfil(null)) });   /* KOMM-12 : un nom même avant la première lecture */
 let stand = LEER;
@@ -19,7 +19,7 @@ export const gruppeJetzt = () => stand;
 export const gruppeAbonnieren = (f) => { hoerer.add(f); return () => { hoerer.delete(f); }; };
 export const useDispoGruppe = () => useSyncExternalStore(gruppeAbonnieren, gruppeJetzt, gruppeJetzt);
 export function gruppeSetzen(r) { stand = r ? { ...r, bereit: true } : LEER; melden(); }
-export function gruppeLeeren() { stand = LEER; kontext = null; melden(); }
+export function gruppeLeeren() { stand = LEER; kontext = null; gruppeSeitVergessen(); melden(); }
 export function gruppeMelderSetzen(f) { melder = typeof f === "function" ? f : null; }
 /** Nach meinem Senden : die anderen laden neu (best-effort). */
 export function gruppeAnkuendigen() { try { if (melder) Promise.resolve(melder()).catch(() => {}); } catch { /* best-effort */ } }

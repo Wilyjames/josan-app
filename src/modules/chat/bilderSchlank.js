@@ -141,6 +141,13 @@ export async function dispoGruppeSchlank(rpc, jetzt) {
   const fotos = await bilderEinsetzen([{ ort: "dispo", v: r.gruppe.bild_v }]);
   return { ...r, gruppe: mitBild(r.gruppe, fotos.dispo) };
 }
+/** team_gruppe_lesen (le fil d'un groupe), dans sa forme d'avant (`bild`) — SERVEUR RAPIDE, 20261110110900. */
+export async function gruppeLesenSchlank(rpc, g, jetzt) {
+  const r = await schlankRufen(rpc, "team_gruppe_schlank_lesen", "team_gruppe_lesen", { p_gruppe: g }, jetzt);
+  if (!hat(r, "bild_v")) return r;
+  const ort = "g:" + (r.id || g);
+  return mitBild(r, (await bilderEinsetzen([{ ort, v: r.bild_v }]))[ort]);
+}
 /** alle_kanal_profil_lesen, dans sa forme d'avant (`bild`). */
 export async function alleProfilSchlank(rpc, jetzt) {
   const r = await schlankRufen(rpc, "alle_kanal_profil_lesen_schlank", "alle_kanal_profil_lesen", {}, jetzt);
