@@ -5,7 +5,10 @@
 //  compte, sinon (comme avant) le nom tiré de l'e-mail. Tant que la migration n'est pas posée, ou en démo : null —
 //  l'écran garde les noms d'avant, rien ne casse.
 // ============================================================
+//  ⑦c (112500) : le nom qu'un compte Dispo saisit pour lui-même (ou l'administration, sonder.vollzugriff) — team_anzeigename,
+//  lu en premier par team_namen_lesen, aussi pour le fil 'dispo_gruppe' (Ganzes Team). profiles.name n'est jamais réécrit.
 import { DEMO } from "../../../lib/storage.js";
+import { kommWeltAktiv } from "../../../lib/demo/kommWelt.js";
 
 const LEER = Object.freeze({ nachrichten: Object.freeze({}), mitglieder: Object.freeze({}) });
 const rpc = async (name, args) => {
@@ -26,14 +29,58 @@ export function namenAus(r) {
 /** Le nom à afficher : le nom complet s'il est connu, sinon celui d'avant. */
 export const nameFuer = (namen, id, vorher) => (namen && namen[id]) || vorher;
 
+/** Le même juge que team_name_setzen (112500) : 3–80 signes, au moins deux mots, lettres (latin étendu), . ' - ; jamais '@'. */
+const B = "A-Za-zÀ-ÖØ-öø-ÿĀ-ž";
+const NAME_RE = new RegExp(`^[${B}][${B}.'-]*( [${B}][${B}.'-]*)+$`);
+export const nameSauberSetzen = (s) => String(s == null ? "" : s).trim().replace(/\s+/g, " ");
+export const nameGueltig = (s) => { const n = nameSauberSetzen(s); return n.length >= 3 && n.length <= 80 && NAME_RE.test(n); };
+let DEMO_NAMEN = {};   // démo / monde komm : la mémoire du tab (sGet/sSet visent le serveur hors DEMO)
+/** Démo, ou monde « komm » (DEV, ?welt=komm) : les noms saisis restent dans ce tab, aucun appel serveur. */
+const lokal = () => DEMO || kommWeltAktiv();
+const demoNamen = () => DEMO_NAMEN;
+
 export const teamNamen = {
-  /** quelle : "alle" | "gruppe" (avec gruppe) → { nachrichten, mitglieder } ou null (démo, pas de migration, refus). */
+  /** quelle : "alle" | "gruppe" (avec gruppe) | "dispo_gruppe" → { nachrichten, mitglieder } ou null (pas de migration, refus).
+   *  En démo (et monde komm) : null, sauf Ganzes Team (les noms saisis dans ce tab). */
   async lesen(quelle, gruppe = null) {
-    if (DEMO) return null;
+    if (lokal()) return quelle === "dispo_gruppe" ? namenAus({ nachrichten: {}, mitglieder: demoNamen() }) : null;
     try { return namenAus(await rpc("team_namen_lesen", { p_quelle: quelle, p_gruppe: gruppe })); }
     catch (e) { console.warn("[komm] Namen", e && e.code); return null; }
   },
+  /** Mon nom (selbst : le serveur prend auth.uid()) ou, avec sonder.vollzugriff, celui d'un autre compte Dispo → { profil, name, neu }.
+   *  Le serveur juge ; 22023 = le nom, 42501 = pas le droit. */
+  async setzen(profil, name, { selbst = false } = {}) {
+    const n = nameSauberSetzen(name);
+    if (!nameGueltig(n)) { const e = new Error("Bitte Vor- und Nachnamen eingeben"); e.code = "22023"; throw e; }
+    if (lokal()) {
+      const m = demoNamen(), k = String(profil || "");
+      if (!k) { const e = new Error("Keine Berechtigung"); e.code = "42501"; throw e; }
+      if (m[k] === n) return { profil: k, name: n, neu: false };
+      DEMO_NAMEN = { ...m, [k]: n };
+      return { profil: k, name: n, neu: true };
+    }
+    return rpc("team_name_setzen", { p_profil: selbst ? null : profil || null, p_name: n });
+  },
 };
+
+/** Ganzes Team : la lecture du groupe avec les noms complets (membres, auteur de chaque message). Sans noms : tel quel. */
+export function gruppeMitNamen(g, volle) {
+  const mg = (volle && volle.mitglieder) || {}, nn = (volle && volle.nachrichten) || {};
+  if (!g || (!Object.keys(mg).length && !Object.keys(nn).length)) return g;
+  const mitglieder = (g.mitglieder || []).map((x) => (x && x.id && mg[x.id] && mg[x.id] !== x.name ? { ...x, name: mg[x.id] } : x));
+  const nachrichten = (g.nachrichten || []).map((m) => {
+    const n = (m && (nn[m.id] || mg[m.fromId])) || "";
+    return n && n !== m.fromName ? { ...m, fromName: n } : m;
+  });
+  return { ...g, mitglieder, nachrichten };
+}
+
+/** Adresse → nom complet (membres du Ganzes Team), pour les lignes de personnes et les messages directs. */
+export function nameJeAdresse(mitglieder, volle) {
+  const mg = (volle && volle.mitglieder) || {}, aus = new Map();
+  for (const x of mitglieder || []) if (x && x.email && x.id && mg[x.id]) aus.set(String(x.email).toLowerCase(), mg[x.id]);
+  return aus;
+}
 
 /** Nachrichteninfo d'un groupe (112100) : le serveur y rend l'ANCIEN nom affiché (team_anzeige_name). Les membres du groupe
  *  portent ce même ancien nom avec leur id : ancien nom → id → nom complet. Un ancien nom porté par deux membres reste tel quel. */

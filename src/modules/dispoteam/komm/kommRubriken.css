@@ -29,6 +29,16 @@
 /* E18 · Profil : les tailles de profilePanel (h4 14, nom 16, bouton 14, aide 12,5, légende du portrait au cran « small ») */
 #komm-maquette.teamapp .rs h4{font-size:var(--km-fs-14)}
 #komm-maquette.teamapp .km-profilname{font-size:var(--km-fs-16)}
+/* KOMM-12 ⑦c · le nom affiché (team_name_setzen) : la ligne nom + rôle, « Ändern » à droite ; le champ remplace la ligne. Jetons seulement. */
+#komm-maquette.teamapp .km-namezeile{display:flex;align-items:center;gap:var(--sp-2);padding-block:var(--sp-2);border-bottom:thin solid var(--line)}
+#komm-maquette.teamapp .km-namezeile:last-of-type{border-bottom:0}
+#komm-maquette.teamapp .km-namezeile .t{flex:1;min-width:0;display:flex;flex-direction:column}
+#komm-maquette.teamapp .km-namezeile .t b{font-size:var(--km-fs-16);font-weight:var(--fw-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#komm-maquette.teamapp .km-namezeile .t small{font-size:var(--km-fs-125);color:var(--muted)}
+#komm-maquette.teamapp .km-namezeile .btn{flex:none;display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--km-fs-14)}
+#komm-maquette.teamapp .km-namezeile .btn .i{width:1.1em;height:1.1em}
+#komm-maquette.teamapp .km-nameform{flex-wrap:wrap}
+#komm-maquette.teamapp .km-nameform input{flex:1 1 12em;min-width:0;padding:var(--sp-2)}
 #komm-maquette.teamapp .pf-foto .btn{font-size:var(--km-fs-14)}
 #komm-maquette.teamapp .pf-foto small{font-size:smaller;max-width:min(100%,calc(var(--sp-7) * 7))}   /* palette dk-profil : la légende tient sur deux lignes, coupée après « Kopfzeilen, » */
 /* palette dk-profil : Profil actif = l'anneau fin de l'avatar seul, pas la pastille dorée des autres rubriques (team.js, .rb[aria-current]). */
