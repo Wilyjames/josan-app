@@ -101,7 +101,7 @@ const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 //  toujours douze et demi).
 // ============================================================
 const zahl = (s) => {
-  const t = clean(String(s));
+  const t = s == null ? "" : clean(String(s));   // 11.11 : null ≠ « null » (NaN)
   if (t === "") return null;
   return parseFloat((t.includes(",") ? t.replace(/\./g, "") : t).replace(",", "."));
 }; /* AUD-D10-302 (04.11.2026) — au-delà du seuil (logic.js), la boîte RÉPÈTE le chiffre lu (75 l/100 km, 38 050 € partaient avec « ✓ Gespeichert ») ; « Korrigieren » rend le formulaire intact. Sur la même ligne : FuhrparkBereich est cité par numéro de ligne (k3-fuhrpark-mittel-09). */ const plausibelBestaetigt = async (frageText) => !frageText || frage({ titel: tt("Bitte Wert prüfen"), text: tt(frageText), okLabel: tt("Ja, so speichern"), abbrechenLabel: tt("Korrigieren") });
