@@ -76,7 +76,7 @@ export function szenarioFakten(r) {
   const umwegBekannt = vs.length > 0 && umwege.every((u) => u != null);
   const umwegMax = umwegBekannt ? R1(Math.max(...umwege)) : null;
   const auslastungen = vs.filter((v) => v.plaetze > 0)
-    .map((v) => (1 + (v.mitfahrer || []).length) / v.plaetze);
+    .map((v) => (v.mitfahrer || []).length / v.plaetze);   // rev 11.11 · R2 : `plaetze` = places PASSAGERS (logic.js l.10), le conducteur n y est pas
   return {
     // Une personne laissee hors groupe (seule, ou sans conducteur possible) fait
     // sa propre fahrt : le compte des voitures reste comparable d un scenario a l autre.
