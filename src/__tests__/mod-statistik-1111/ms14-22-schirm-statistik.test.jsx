@@ -123,3 +123,13 @@ describe("mod-statistik 23 · les flèches de période ont un nom", () => {
     expect(html).toContain('aria-label="Nächste Periode"');
   });
 });
+
+describe("mod-statistik 15c · la recherche ne présente pas un Gewinn sans Lohn comme un fait", () => {
+  it("profil sans Lohn : « Gewinn … (ohne Lohn) » ; sinon la ligne d'avant", async () => {
+    const { controllingSuchQuellen } = await import("../../modules/statistik/sucheQuellen.js");
+    const zeilen = [{ baustelle: "BAU-A", kunde: "Kunde Eins", gewinn: 950 }];
+    const bezug = (opt) => { const q = controllingSuchQuellen({ zeilen, ...opt })[0]; return q.zeile(q.lesen()[0]).bezug; };
+    expect(bezug({ ohneLohn: true })).toMatch(/^Kunde Eins · Gewinn 950,00\s€ \(ohne Lohn\)$/);   // ROUGE avant : sans la mention
+    expect(bezug({})).toMatch(/^Kunde Eins · Gewinn 950,00\s€$/);
+  });
+});
