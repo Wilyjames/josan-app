@@ -37,7 +37,7 @@ export function fuerDichKarte(a) {
     ueberfaellig: !!f?.ueberfaellig,
     dringend: f?.gruppe === "dringend",
     fluss: a.fluss || (t && t.fluss) || null,
-    ziel: Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, a.fluss) ? FLUSS_ZIEL[a.fluss] : null,
+    ziel: ((fl) => (Object.prototype.hasOwnProperty.call(FLUSS_ZIEL, fl) ? FLUSS_ZIEL[fl] : null))(a.fluss || (t && t.fluss)),   // REVUE R4 : même fluss que la ligne au-dessus
     punkte,
     erledigtePunkte,
     erinnert: Number(a.erinnert_zahl) > 0,
