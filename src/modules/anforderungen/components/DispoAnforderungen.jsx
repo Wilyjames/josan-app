@@ -9,7 +9,7 @@
 //  échoue et le panneau le DIT — rien n'est inventé. Aucun droit ajouté :
 //  team_dispo_konto décide au serveur.
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { tt } from "../../../i18n.js"; import { frage } from "../../../lib/frage.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // n°124 · Wortlaut 459 · charte 15:05Z (Frist : champ de date de la maison + heure, plus de datetime-local natif)
 import { anforderungenRepository, ANFORDERUNG_TYPEN, neueAnforderungId } from "../index.js";
 import { ANFORDERUNG_FILTER, anforderungenAnsicht, anforderungEntwurf, empfaengerWahl, FRIST_ZEITEN } from "../dispoAnsicht.js";
@@ -46,20 +46,20 @@ function Neu({ mitarbeiter, onFertig, onAbbruch, repo, toast, bezug = null }) {
   const [punkte, setPunkte] = useState("");
   const [fehler, setFehler] = useState([]);
   const [laeuft, setLaeuft] = useState(false);
-  const [id] = useState(() => neueAnforderungId());   // idempotence : un double clic = la même Anforderung
+  const [id] = useState(() => neueAnforderungId()); const unterwegs = useRef(false);   // idempotence : un double clic = la même Anforderung ; et un seul envoi à la fois (Entrée + clic dans le même instant)
   const kandidaten = useMemo(() => empfaengerWahl(mitarbeiter, suche), [mitarbeiter, suche]);
   const umschalten = (mid) => setWahl((w) => (w.includes(mid) ? w.filter((x) => x !== mid) : [...w, mid]));
   const senden = async () => {
     const { fehler: f, anfrage } = anforderungEntwurf({ typ, fristLokal: frist, maIds: wahl, text, punkte, bezug }, id);
     setFehler(f);
-    if (!anfrage) return;
-    setLaeuft(true);
+    if (!anfrage || unterwegs.current) return;
+    unterwegs.current = true; setLaeuft(true);
     try {
       const r = await repo.stellen(anfrage);
       const ohne = (r && Array.isArray(r.ohne_konto)) ? r.ohne_konto.length : 0;
       if (toast) toast(tt("Anforderung gesendet") + (r && r.empfaenger ? " · " + r.empfaenger : "") + (ohne ? " · " + ohne + " " + tt("ohne Konto") : ""));
       onFertig();
-    } catch (e) { setFehler([(e && e.message) || "Nicht gespeichert"]); } finally { setLaeuft(false); }
+    } catch (e) { setFehler([(e && e.message) || "Nicht gespeichert"]); } finally { unterwegs.current = false; setLaeuft(false); }
   };
   return (
     <form className="dt-anf-neu" data-anker="team.anforderung.neu" onSubmit={(e) => { e.preventDefault(); senden(); }}>
@@ -94,7 +94,7 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
   const [filter, setFilter] = useState("alle");
   const [auf, setAuf] = useState(null);
   const [neu, setNeu] = useState(!!startNeu && !nurLesen);
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const sperre = useRef(false);   // synchron : der zweite Tipp im selben Augenblick sendet nichts
   const [nachlauf, setNachlauf] = useState(0);
 
   useEffect(() => {
@@ -106,9 +106,9 @@ export default function DispoAnforderungen({ toast, nurLesen = false, mitarbeite
 
   const ansicht = useMemo(() => anforderungenAnsicht(lesung, filter), [lesung, filter]);
   const tun = useCallback(async (fn, ok) => {
-    setLaeuft(true);
+    if (sperre.current) return; sperre.current = true; setLaeuft(true);
     try { const r = await fn(); if (toast) toast(ok(r)); setNachlauf((n) => n + 1); }
-    catch (e) { if (toast) toast((e && e.message) || tt("Nicht gespeichert")); } finally { setLaeuft(false); }
+    catch (e) { if (toast) toast(fehlerKlartext(e) || tt("Nicht gespeichert")); } finally { sperre.current = false; setLaeuft(false); }
   }, [toast]);
   const erinnern = (ids) => tun(() => repo.erinnern(ids), (n) => tt("Erinnerung gesendet") + (Number(n) ? " · " + n : ""));
   const zurueck = async (id) => { if (!await frage({ titel: tt("Anforderung zurückziehen?"), text: tt("Die Empfänger sehen sie danach nicht mehr als offen."), okLabel: tt("Zurückziehen"), gefahr: true })) return; tun(() => repo.zurueckziehen(id), () => tt("Zurückgezogen")); };
