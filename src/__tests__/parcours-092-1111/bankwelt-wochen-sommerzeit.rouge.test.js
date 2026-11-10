@@ -25,7 +25,7 @@ describe("PARCOURS 092 · le monde de banc nomme ses semaines par leur lundi", (
   it("à Berlin, chaque clé plan:week:<tag> commence un lundi, avant ET après le 25.10.2026", async () => {
     const altTz = process.env.TZ;
     process.env.TZ = "Europe/Berlin";
-    let tags = [];
+    let tags;
     let db = null;
     try {
       const { weltBauen } = await import("../../../scripts/r33/boot-bank/welt.mjs");
