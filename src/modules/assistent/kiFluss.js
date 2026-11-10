@@ -94,7 +94,7 @@ export function befehlEintrag(eintrag, antwort) {
   return antwort ? { ...eintrag, f: antwort } : eintrag;
 }
 
-export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, handbuchStatt }) {
+export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, handbuchStatt, dauerId = null }) {
   zaehler.current += 1;
   const id = `a${zaehler.current}`;
   const t = (x) => ttFor(sprache, x);
@@ -106,9 +106,9 @@ export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, 
   const r = await Promise.resolve()
     .then(() => ki(q, { woerter: woerterDerWelt(w0), sprache, heute: (jetzt || new Date()).toISOString().slice(0, 10) }))
     .catch(() => null);
-  if (r && r.satz) { stellen(r.satz, { ohneKi: true, kiSatz: { satz: r.satz, frage: q }, ersetzt: id }); return; }
+  const dau = dauerId ? { dauerId } : {};   // audit 11.11 : le Dauerauftrag suit sa phrase jusqu'au oui
+  if (r && r.satz) { stellen(r.satz, { ohneKi: true, kiSatz: { satz: r.satz, frage: q }, ersetzt: id, ...dau }); return; }
   const fH = handbuchStatt();
   if (fH) { setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, denkt: false, f: fH } : x))); return; }
-  stellen(q, { ohneKi: true, ersetzt: id });
+  stellen(q, { ohneKi: true, ersetzt: id, ...dau });
 }
-
