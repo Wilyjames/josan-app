@@ -26,6 +26,41 @@ const HOERER = new Set();
 const VON_UNS_IM_BAND = new Set();
 let leser = null;
 
+// ============================================================
+//  HOTFIX 10.11.2026 (Wilfrid, Prod, Telefon) — « QUELLE FEHLT » AUF « PROFIL
+//  WÄHLEN ». Die Startwelle (ladeplan.js#BOOT_ZUSTAND) läuft, BEVOR ein Profil
+//  gewählt ist — die Profilwahl wartet sogar auf ihre Daten (App.jsx, Router :
+//  `if(!data)return`). Fiel sie (Netz, 408, 5xx ; ein 401 geht nie hierher),
+//  stand das Band schon auf der Profilwahl, und nichts las diese Schlüssel
+//  dort je wieder : keine Bildschirmdaten, nur ein alter Ausfall.
+//  DIE REGEL : solange die App ein Profil ERWARTET und keines da ist
+//  (`ohneProfil`, gesetzt von lib/leseFehlerProfil.js), wird ein Ausfall
+//  gemerkt (FEHLER bleibt : die Schirme sehen ihn) und NICHT ans Band gegeben.
+//  Kommt das Profil (`leseFehlerProfilDa`), werden genau diese Schlüssel neu
+//  gelesen : gelingt es, ist nichts zu sagen ; fällt es wieder, sagt das Band
+//  es — mit Profil gehört JEDER Ausfall sofort ans Band, wie vorher.
+//  Ohne `ohneProfil` (Bänke, Werkzeuge) : alles wie vorher.
+//  Bank : src/__tests__/hotfix-1011-quelle-fehlt-vor-profil.test.js
+// ============================================================
+const VOR_PROFIL = new Set();
+let ohneProfil = () => false;
+const profilFehlt = () => { try { return !!ohneProfil(); } catch { return false; } };
+const insBand = (k) => { if (!online() || VON_UNS_IM_BAND.has(k)) return; VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } };
+/** lib/leseFehlerProfil.js setzt hier « kein Profil, aber eines erwartet » ein (kein Importkreis über verlauf.js). */
+export function leseFehlerProfilFrageSetzen(fn) { ohneProfil = typeof fn === "function" ? fn : () => false; }
+/** Die Ausfälle, die vor dem Profil gemerkt und noch nicht ans Band gegeben wurden. */
+export const leseFehlerVorProfil = () => [...VOR_PROFIL];
+/** Das Profil ist da : die vorher gefallenen Schlüssel neu lesen ; was danach noch fällt, sagt das Band. */
+export async function leseFehlerProfilDa() {
+  if (!VOR_PROFIL.size || profilFehlt()) return;
+  const ziel = [...VOR_PROFIL]; VOR_PROFIL.clear();
+  try { await leseFehlerErneut(ziel); } catch { /* der Stand unten entscheidet */ }
+  for (const k of ziel) {
+    if (!FEHLER.has(k)) continue;              // neu gelesen : vorbei
+    if (profilFehlt()) VOR_PROFIL.add(k); else insBand(k);
+  }
+}
+
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 const melden = () => { const l = leseFehlerListe(); for (const f of HOERER) { try { f(l); } catch { /* ein Hörer bricht nichts */ } } };
 const online = () => { try { return typeof navigator === "undefined" || navigator.onLine !== false; } catch { return true; } };
@@ -37,13 +72,14 @@ export function leseFehlerMelden(key, e) {
   lesungGefallenMerken();
   const neu = !FEHLER.has(k);
   FEHLER.set(k, { key: k, am: Date.now(), status: Number(e && e.status) || 0, roh: String((e && e.message) || e || "") });
-  if (online() && !VON_UNS_IM_BAND.has(k)) { VON_UNS_IM_BAND.add(k); try { quelleFehltMelden(k); } catch { /* Band fehlt */ } }
+  if (online() && !VON_UNS_IM_BAND.has(k)) { if (profilFehlt()) VOR_PROFIL.add(k); else insBand(k); }   // HOTFIX 10.11 : vor dem Profil gemerkt, nicht gemeldet
   if (neu) melden();
 }
 
 /** Eine Lesung von `key` ist gelungen : der Fehler ist vorbei. */
 export function leseFehlerFrei(key) {
   const k = grund(key);
+  VOR_PROFIL.delete(k);
   if (VON_UNS_IM_BAND.delete(k)) { try { quelleWiederDa(k); } catch { /* Band fehlt */ } }
   if (FEHLER.delete(k)) melden();
 }
@@ -86,5 +122,5 @@ export async function leseFehlerErneut(keys, danach) {
 /** Nur für Bänke. */
 export function _leseFehlerVergessen() {
   for (const k of VON_UNS_IM_BAND) { try { quelleWiederDa(k); } catch { /* */ } }
-  VON_UNS_IM_BAND.clear(); FEHLER.clear(); melden();
+  VON_UNS_IM_BAND.clear(); VOR_PROFIL.clear(); FEHLER.clear(); melden();
 }
