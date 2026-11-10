@@ -382,3 +382,10 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - s1-waechter-uhr-ticken : vert à 00:34Z (rouge seulement 00–01h Berlin : la fonction mêle date UTC et date Berlin — petite dette serveur, hors train).
 - LIENS-LAUF-4.json : 52,8 Mo (avertissement GitHub, limite dure 100 Mo) — à alléger.
 - KOMM-12 : attend la demande de Wilfrid pour 112100/112200/112300. B : lv-lose et cs4n en prod ; appel entre profils attend le choix de Wilfrid.
+
+## Veille 10.11 01:46Z (A)
+- Prod : train 15 (hotfix menu Team au téléphone) @4164575740, index Bckg4gup. Train 14 (menu en haut) @0d5ff35e0a.
+- 20261109112100 (vu par, lecture seule) : staging + PROD (phrase de Wilfrid). Train 16 en banc (3de768f5fc cherry-pické + manifest).
+- 20261109112400 (noms complets, lecture seule) et 20261109112500 (nom affiché Dispo, table team_anzeigename + verlauf, profiles.name jamais écrit) : STAGING ; prod attend la phrase de Wilfrid (ordre 112400 puis 112500). Client : 1d3997fa01, b81f0d5745, 7e5724f8d9 (KOMM-12).
+- 20261109112200 (modifier un message) : serveur seul chez KOMM-12, NE PAS poser avant son RENDU complet.
+- KOMM-12 base ses lots sur coord/train-ecrans-5 ; prendre ses commits par cherry-pick quand sa tête porte une migration non posée.
