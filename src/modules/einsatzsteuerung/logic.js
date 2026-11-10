@@ -1351,7 +1351,7 @@ export function meineAngaben(kontext, ma, { heute = new Date() } = {}) {
     .map((q) => ({
       name: q.name || "Zertifikat",
       ablauf: q.ablauf || "",
-      abgelaufen: !!(q.ablauf && iso && String(q.ablauf) < iso),
+      abgelaufen: !!(q.ablauf && iso && String(q.ablauf) < iso) && !k.qualis.some((r) => r && (r.maId === ma.id || r.maId === id) && String(r.name || "").trim().toLowerCase() === String(q.name || "").trim().toLowerCase() && (!r.ablauf || String(r.ablauf) >= iso)),   // revue 11.11 : la règle « renouvelé » d'expiredCerts
     }));
 
   // Ses absences validées — les SIENNES, jamais celles d'un autre.
