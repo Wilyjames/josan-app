@@ -64,7 +64,7 @@ export function ziehenZumAktualisierenInstallieren({ w = typeof window === "unde
       Object.assign(pille.style, { position: "fixed", left: "50%", top: "calc(env(safe-area-inset-top, 0px) + 8px)",
         transform: "translateX(-50%)", zIndex: "2147483000", padding: "8px 14px", borderRadius: "999px",
         background: "#0A1523", color: "#EFE6CE", font: "600 13px/1.2 var(--jf, system-ui)",
-        boxShadow: "0 6px 20px rgba(0,0,0,.25)", pointerEvents: "none", transition: "opacity .15s" });
+        boxShadow: "0 6px 20px rgba(0,0,0,.25)", pointerEvents: "none", transition: "opacity .15s", width: "max-content", maxWidth: "calc(100vw - 24px)", boxSizing: "border-box", textAlign: "center" });
       d.body.appendChild(pille);
     }
     pille.textContent = "↻ " + text;
