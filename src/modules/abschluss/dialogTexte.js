@@ -65,3 +65,20 @@ export async function nurEinmal(ref, fn) {
   ref.current = true;
   try { return await fn(); } finally { ref.current = false; }
 }
+
+/** rev-abschluss TRANCHÉ 3 (délégation du 10.11) — LE JOURNAL INJOIGNABLE SE DIT.
+ *  Le dépôt ne laisse plus un journal en panne défaire la clôture (F4 de
+ *  l'audit) ; il rend alors `verlaufFehler`. L'écran le dit, sans rien
+ *  retenir : le verrou et sa trace dans le mois tiennent. `null` = rien à dire. */
+export function verlaufWarnung(r) {
+  return r && r.verlaufFehler
+    ? tt("Verlauf nicht erreichbar — der Vorgang gilt und steht im Monat, aber nicht im Verlauf. Bitte der Administration melden.")
+    : null;
+}
+
+/** F4 (partie écran) — après un refus du dépôt, on DIT le motif et on RELIT
+ *  l'état : le mois peut avoir été fermé ou rouvert ailleurs entre-temps. */
+export function nachRefus(e, { toast, laden, text } = {}) {
+  if (toast) toast(text ? text(e) : String((e && e.message) || e), "err");
+  if (laden) laden();
+}

@@ -243,12 +243,12 @@ const kv = {
     // `buero_monat_geschlossen`) : on écrit dans le MÊME domaine, puisque
     // c'est le mois de PAIE qu'on fige — le journal universel le nomme et
     // l'icône du domaine existe déjà.
-    try { await logEreignis({   // 11.11.2026 · mod-abschluss F4 : le verrou est ÉCRIT ; un journal en panne ne le défait pas et ne retient ni la cloche ni les livres (la trace reste dans `verlauf` du mois)
+    let verlaufFehler = null; try { await logEreignis({   // 11.11.2026 · mod-abschluss F4 : le verrou est ÉCRIT ; un journal en panne ne le défait pas et ne retient ni la cloche ni les livres (la trace reste dans `verlauf` du mois)
       domaene: "lohn", aktion: "lohn_monat_geschlossen", akteur: akteur || null,
       ref: monat, vorher: alt ? alt.status || "offen" : "offen", nachher: "geschlossen",
       grund: neu.notiz || null,
       details: { erzwungen: !!erzwungen, offenBeimSchliessen: (schnappschuss && schnappschuss.offenBeimSchliessen) ?? null },
-    }); } catch (e) { console.warn("[abschluss] Verlauf", e); }
+    }); } catch (e) { verlaufFehler = String((e && e.message) || e).slice(0, 160); console.warn("[abschluss] Verlauf", e); }   // rev-abschluss TRANCHÉ 3 : l'écran le DIT
     // DÉCISION 10 — la cloche, ici et seulement ici. Deux destinataires nommés
     // par Wilfrid ; deux ids déterministes, pour qu'un mois refermé remplace
     // son avis au lieu d'en empiler un second.
@@ -288,8 +288,8 @@ const kv = {
     // AUDIT 17-H2 (30.10.2026) — avec `hintergrund`, le mois est clos dès le verrou écrit ; les livres
     // suivent (`archivLaeuft`), toujours EN SÉRIE (même clé), et ne rejettent jamais (`monatsBuecher`, fin de fichier).
     const archiv = monatsBuecher({ monat, akteur, rolle });
-    if (hintergrund) return { ...neu, dokumentationen: null, archivLaeuft: archiv };
-    return { ...neu, dokumentationen: await archiv };
+    if (hintergrund) return { ...neu, dokumentationen: null, archivLaeuft: archiv, ...(verlaufFehler ? { verlaufFehler } : {}) };
+    return { ...neu, dokumentationen: await archiv, ...(verlaufFehler ? { verlaufFehler } : {}) };
     // (ligne neutre : les numéros de ligne de ce fichier sont cités par LAUF-4/drehbuch)
   },
 
@@ -360,7 +360,7 @@ const kv = {
     };
     await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
     // n°158 — lever un verrou est une décision : elle sort du module.
-    try { await logEreignis({   // mod-abschluss F4 : idem — le mois EST rouvert, la cloche doit partir
+    let verlaufFehler = null; try { await logEreignis({   // mod-abschluss F4 : idem — le mois EST rouvert, la cloche doit partir
       domaene: "lohn", aktion: "lohn_monat_wieder_geoeffnet", akteur: akteur || null,
       ref: monat, vorher: "geschlossen", nachher: "offen", grund: String(grund).trim(),
       details: { geschlossenVon: alt.geschlossenVon || null, geschlossenAm: alt.geschlossenAm || null,
@@ -369,7 +369,7 @@ const kv = {
         // n'y en a pas, elle le dit aussi : c'est la moitié qui manque le plus
         // souvent aux journaux.
         sicherungVom, sicherungFehler },
-    }); } catch (e) { console.warn("[abschluss] Verlauf", e); }
+    }); } catch (e) { verlaufFehler = String((e && e.message) || e).slice(0, 160); console.warn("[abschluss] Verlauf", e); }   // rev-abschluss TRANCHÉ 3 : l'écran le DIT
     // 23.09.2026 (Gate Sweep ⑩) — ET CEUX QUI ONT APPRIS LA CLÔTURE APPRENNENT
     // LA RÉOUVERTURE. La Geschäftsführung et la Lohnbuchhaltung ont reçu
     // « Lohnmonat geschlossen » ; le mois rouvert, cette cloche affirmait un
@@ -387,7 +387,7 @@ const kv = {
       } catch (e) { console.warn("[abschluss] Meldung", e); }
     }
     try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ }
-    return neu;
+    return verlaufFehler ? { ...neu, verlaufFehler } : neu;   // TRANCHÉ 3 : rendu, jamais écrit au magasin
   },
 
   /** Le mois est-il verrouillé ? Une seule question, posée partout où l'on
