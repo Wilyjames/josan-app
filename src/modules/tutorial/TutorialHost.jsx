@@ -36,6 +36,7 @@ import { auftragSetzen, profilVon, sichtAnker } from "../../lib/tutorial/welt.js
 import { sichtKapitel } from "../../lib/tutorial/sichtRegister.js";
 import SeitenFuehrung from "../tutorial-integriert/SeitenFuehrung.jsx";
 import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
+import { sichtOeffnen, fuehrungsAngebot } from "./hostGesten.js";
 
 const geraet = () => { try { return window.localStorage; } catch { return null; } };
 
@@ -80,12 +81,12 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
   // Geschäftsführung), ouverte depuis la fin d'une visite, jamais d'office.
   const [uebersicht, setUebersicht] = useState(false);
   const gestartet = useRef(false);
-
+  const oeffnung = useRef({});
   // Le rôle d'exercice est pris par l'APP (Wortlaut 357) : il doit l'être avant
   // ses écrans de repli, que cet hôte ne voit pas. Ici on attend la session.
-
   // Puis ouvrir la vue du chapitre, et lancer le lecteur. Sans chapitre dans
-  // l'ordre, c'est la page d'accueil qui s'ouvre.
+  // l'ordre, c'est la page d'accueil qui s'ouvre. La vue se VÉRIFIE : le menu
+  // regroupé ouvre parfois un autre onglet de la Zentrale (hostGesten.js).
   useEffect(() => {
     if (!auftrag || !demoOn || !data || !session || gestartet.current) return undefined;
     const k = auftrag.kapitel ? kapitelNach(auftrag.profil, auftrag.kapitel) : null;
@@ -94,12 +95,11 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
     let versuche = 0;
     const t = setInterval(() => {
       versuche += 1;
-      const el = document.querySelector('[data-anker="' + anker + '"]');
-      if (el) {
+      const r = sichtOeffnen(document, oeffnung.current, { anker, sicht: k.sicht });
+      if (r === "offen") {
         clearInterval(t); gestartet.current = true;
-        try { el.click(); } catch { /* le lecteur dira ce qui manque */ }
         setTimeout(() => setSpielt(k), 600);
-      } else if (versuche > 60) {
+      } else if (r === "fehlt" && versuche > 60) {
         clearInterval(t); gestartet.current = true; onOeffnen();
       }
     }, 250);
@@ -147,9 +147,9 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
       return <TutorialStart profil={profil} profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} sicht={sicht}
         uebung={false} onKapitel={kapitelStarten} onSchliessen={() => { setUebersicht(false); onSchliessen(); }} onBeenden={tutorialBeenden} />;
     }
-    const hier = sicht || aktuelleSicht();
-    return <SeitenFuehrung key={profil + ":" + (hier || "")} profil={profil} sicht={hier} kapitel={sichtKapitel(profil, hier)}
-      onSchliessen={onSchliessen} onUeben={kapitelStarten} onAlle={kapitel.length || weitere.length ? () => setUebersicht(true) : null}
+    const hier = sicht || aktuelleSicht(), angebot = fuehrungsAngebot({ bereit, hier: sichtKapitel(profil, hier), eigene: kapitel, weitere });
+    return <SeitenFuehrung key={profil + ":" + (hier || "")} profil={profil} sicht={hier} kapitel={angebot.ueben}
+      onSchliessen={onSchliessen} onUeben={kapitelStarten} onAlle={angebot.alle ? () => setUebersicht(true) : null}
       onFertig={(id) => { const neu = fortschrittMerken(geraet(), id); if (neu) setFortschritt(neu); }} />;
   }
   return (
