@@ -5,7 +5,7 @@
 //  service worker AUTORISÉ, monde de banc local (PgRest) :
 //    1. ouverture, le SW prend la main, rechargement (tout le démarrage passe
 //       alors par le SW) ; connexion `--rolle` (mitarbeiter par défaut) ;
-//    2. repos jusqu'à `--warten` ms : les 14 chunks faul du point 1 doivent
+//    2. repos jusqu'à `--warten` ms : les chunks faul (les 14 du point 1 + TeamChat, audit2 démarrage) doivent
 //       être dans le cache du SW (lib/faulVorladen.js) ;
 //    3. réseau COUPÉ, NOUVEL onglet (carte des modules vide) : la coquille
 //       vient du cache, puis import() du chunk qui porte `--ziel` (Zeiterfassung,
@@ -28,7 +28,7 @@ const ROLLE = arg("rolle", "mitarbeiter");
 const ZIEL = arg("ziel", "Zeiterfassung");
 const WARTEN = Number(arg("warten", 40000));
 const FAUL = ["AssistentPanel", "DurchfuehrungBoard", "Zeiterfassung", "LageMitarbeiter", "KatalogSchirm", "DossierSchirm", "BueroPersonal",
-  "ImportVorschau", "FahrzeugProtokollSheet", "SaatPanel", "GeoLauf", "AdressenErfassen", "VertragsWochenstunden", "LagerAbgleich"];
+  "ImportVorschau", "FahrzeugProtokollSheet", "SaatPanel", "GeoLauf", "AdressenErfassen", "VertragsWochenstunden", "LagerAbgleich", "TeamChat"];   // audit2 démarrage 1 (10.11.2026) : + l'écran Team de la Disposition
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-faul-offline-dist")));
 const FAKE = "https://bank.supabase.co";
 const HOST = "bank.staging.localhost";
@@ -145,5 +145,5 @@ await browser.close();
 server.close();
 await db.close();
 if (fremd.length) kaputt("réseau", "anfragen nach außen : " + fremd.slice(0, 3).join(" "));
-console.log(code ? "ROUGE" : "VERT : les 14 écrans faul sont en cache et s'ouvrent hors ligne (" + ZIEL + " compris)");
+console.log(code ? "ROUGE" : "VERT : les " + FAUL.length + " écrans faul sont en cache et s'ouvrent hors ligne (" + ZIEL + " compris)");
 process.exit(code);
