@@ -110,7 +110,7 @@ export function abwesenheitsListe({ antraege = [], verf = {}, mitarbeiter = [], 
         von: p.von, bis: p.bis, tage: p.tage, status: periodenStatus(p.von, p.bis, heuteIso) });
     }
   }
-  const chrono = (a, b) => a.von.localeCompare(b.von) || a.name.localeCompare(b.name);
+  const chrono = (a, b) => a.von.localeCompare(b.von) || String(a.name || "").localeCompare(String(b.name || ""));   // 11.11.2026 (audit module, A1) : une ligne ancienne sans `name` ne fait plus lever le tri
   return { urlaub: urlaub.sort(chrono), krank: krank.sort(chrono), abwesend: abwesend.sort(chrono),
     nichtVerfuegbar: nichtVerfuegbar.sort(chrono) };
 }
@@ -139,7 +139,7 @@ export function heuteAbwesend(liste) {
     if (alt === undefined || artRang(a.art) < artRang(alt)) proName.set(a.name, a.art);
   }
   return [...proName.entries()].map(([name, art]) => ({ name, art }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
 }
 
 // ============================================================
@@ -150,7 +150,7 @@ export function heuteAbwesend(liste) {
 //  l'écran ne fait que l'appeler.
 // ============================================================
 const FAMILIEN = ["urlaub", "krank", "abwesend", "nichtVerfuegbar"];
-const MONAT_RE = /^(\d{4})-(0[1-9]|1[0-2])$/;
+const MONAT_RE = /^(\d{4})-(0[1-9]|1[0-2])$/; /** 11.11.2026 (audit module, A2) : `<input type="month">` est un champ TEXTE sur Firefox et Safari de bureau — « 11.2026 », « 11/2026 », « 2026-3 » → « YYYY-MM » ; tout le reste (saisie en cours, mois 13) → "" : pas de filtre. */ export function monatNormalisiert(roh) { const s = String(roh == null ? "" : roh).trim(); const m = /^(\d{4})-(\d{1,2})$/.exec(s); const d = m ? null : /^(\d{1,2})[./](\d{4})$/.exec(s); const j = m ? m[1] : d ? d[2] : "", mo = +(m ? m[2] : d ? d[1] : 0); return j && mo >= 1 && mo <= 12 ? `${j}-${String(mo).padStart(2, "0")}` : ""; }
 
 /** Les jours ISO d'un mois « YYYY-MM » — vide si le mois est mal formé. */
 function monatsTage(monat) {
@@ -197,7 +197,7 @@ export function monatsRaster(liste, monat) {
     }
   }
   const zeilen = [...proName.entries()].map(([name, zellen]) => ({ name, zellen }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
   return { tage, zeilen };
 }
 
