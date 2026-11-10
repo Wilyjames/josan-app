@@ -17010,7 +17010,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const F=normFin(fin);
   const[tab,setTab]=useState("baustellen");
   const[mode,setMode]=useState("monat");
-  const[scen,setScen]=useState("");
+  const[scen,setScen]=useState("");const[bstSuche,setBstSuche]=useState("");   // audit 10.11 Écrans m9 : la liste des Baustellen se cherche
   const lohnZaehlt=useLohnPforte(data);const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg,ist,befund,lohnZaehlt,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,rechnreg,ist,befund,lohnZaehlt,scen,ezQ.data]);const stK=useStatistik();const fuE=useMemo(()=>kraftstoffJeEinsatz(G,stK),[G,stK.abgeleiteteKosten,stK.echterKraftstoff]);   /* K08 (06.11.2026) : « payé, sinon estimation », comme la Statistik */   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
   const months=useMemo(()=>[...new Set(G.valid.map(e=>monthKey(e.date)))].sort(),[G]);
   const weekTags=data.weeks.map(w=>w.tag);
@@ -17291,7 +17291,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         if(e.anr)o.anrs.add(e.anr);if(e.kunde)o.kunden.add(e.kunde);
         if(e.date<o.von)o.von=e.date;if(e.date>o.bis)o.bis=e.date;
         o.net+=e.net;o.n++;o.ein+=G.erloes[e.id]||0;o.ids.push(e.id);});
-      const rowsB=Object.values(kmap).sort((a,b)=>a.wtag.localeCompare(b.wtag)||a.title.localeCompare(b.title));
+      const rowsB=Object.values(kmap).sort((a,b)=>a.wtag.localeCompare(b.wtag)||a.title.localeCompare(b.title));const bstTrifft=(r)=>{const q=bstSuche.trim().toLowerCase();return !q||[r.title,r.wtag,...r.kunden,...r.anrs].some(x=>String(x||"").toLowerCase().includes(q));};
       // 12.08 · DÉFAUT n°82 — L'APP ANNONÇAIT UN ENREGISTREMENT QUI N'AVAIT
       // PAS EU LIEU. `setKasten` refuse une facture stornierte et sort — c'est
       // juste. Mais il sortait SANS LE DIRE À SON APPELANT, qui enchaînait un
@@ -17400,7 +17400,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         {fuelMissing.length>0&&<div className="hint" style={{display:"flex",alignItems:"center",gap:10,margin:"0 0 12px"}}>
           <span style={{flex:1}}>{tt("⛽ Kraftstoff für")} {fuelMissing.length} {tt("Woche(n) im Zeitraum noch nicht berechnet — bis dahin bleibt die Kraftstoff-Spalte leer und die Marge zu hoch.")}</span>
           <button className="btn-ghost sm" disabled={busyFuel} onClick={computeFuel} style={{flex:"0 0 auto"}}>{busyFuel?tt("berechne …"):tt("Jetzt berechnen")}</button></div>}
-        <div className="fin-bst-liste">{rowsB.map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
+        {rowsB.length>0&&<FilterSuche label={tt("Baustelle suchen")} platzhalter={tt("Baustelle, Kunde, A-Nr. …")} wert={bstSuche} setzen={setBstSuche}/>}<div className="fin-bst-liste">{rowsB.filter(bstTrifft).map(r=>{const kastenNr=clean((data.weeks[r.wi].blocks[r.bi]||{}).rechnr||"");
           const reg=kastenNr?regByNr[kastenNr]:null;
           const anrArr=[...r.anrs];
           const vorschlaege=!kastenNr?regRows.filter(x=>(x.anr&&anrArr.includes(x.anr))||(F.reglinks[x.nr]===r.title)):[];
@@ -17491,7 +17491,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   auditManuellWeg(r,m.nr);
                 }}>{tt("×")}</button></span>)}</div>}
           </div>);})}</div>
-        {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}
+        {!rowsB.length&&<Empty>{tt("Keine Baustellen in dieser Periode.")}</Empty>}{!!rowsB.length&&!rowsB.some(bstTrifft)&&<Empty>{tt("Keine Baustelle passt zur Suche.")}</Empty>}
       </Sec>
       </>);})()}
     {tab==="blick"&&<>
