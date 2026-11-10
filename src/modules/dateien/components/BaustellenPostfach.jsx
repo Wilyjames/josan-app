@@ -300,9 +300,9 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   const nummern = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
   // Domaines des sélecteurs : tous les noms de Baustelle et toutes les A-Nummern connus.
   const alleNamen = useMemo(() => [...new Set((weeks || []).flatMap((w) =>
-    (w.blocks || []).map((b) => (b.titles || []).find(Boolean) || "")).filter(Boolean))].sort(), [weeks]);
+    ((w && w.blocks) || []).map((b) => ((b && b.titles) || []).find(Boolean) || "")).filter(Boolean))].sort(), [weeks]);
   const alleAnrs = useMemo(() => [...new Set((weeks || []).flatMap((w) =>
-    (w.blocks || []).flatMap((b) => (b.days || []).map((D) => clean(D && D.anr)))).filter(Boolean))].sort(), [weeks]);
+    ((w && w.blocks) || []).flatMap((b) => ((b && b.days) || []).map((D) => clean(D && D.anr)))).filter(Boolean))].sort(), [weeks]);
 
   const vD_iso = von <= bis ? von : bis;
   const bD_iso = von <= bis ? bis : von;
@@ -779,7 +779,7 @@ export default function BaustellenPostfach(props) {
   // 11.09.2026 — la liste passe maintenant dans un `useMemo` (les pièces du
   // dossier, plus bas) : sans mémo propre, elle changeait d'identité à chaque
   // rendu et refaisait le calcul pour rien.
-  const kFotos = useMemo(() => (kasten && (fotos || {})[kasten.key]) || [], [kasten, fotos]);
+  const kFotos = useMemo(() => ((kasten && (fotos || {})[kasten.key]) || []).filter(Boolean), [kasten, fotos]);
   const postfachStuecke = useMemo(
     () => postfachStueckeBauen({ ln, kraftstoff, fuelreq, fotos: kFotos, betrag: betragFormat(drole, eur) }),
     [ln, kraftstoff, kFotos, fuelreq, drole]);

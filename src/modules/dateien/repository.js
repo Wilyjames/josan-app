@@ -11,10 +11,10 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { demoPreviewDataUrl } from "../../lib/files.js";
-import { darfSchreiben, schreibRechteAktuell, istProfil, DROLE_LABEL } from "../../lib/roles.js";
+import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL } from "../../lib/roles.js";
 import { notificationsRepository, postfachEingangNotif } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 
@@ -395,7 +395,7 @@ const _dateienRepositoryRoh = {
       von: alt ? alt.von : (foto.von || ""),
       ts: alt ? alt.ts : (foto.ts || new Date().toISOString()),
     };
-    const liste = alt ? alte.map((f) => (f.id === alt.id ? { ...f, ...eintrag } : f))
+    const liste = alt ? alte.map((f) => (f && f.id === alt.id ? { ...f, ...eintrag } : f))
       : [...alte, eintrag];
     const neu = { ...S, [baustelleKey]: liste };
     await sSet(BAUSTELLENFOTOS_KEY, neu);
@@ -477,7 +477,7 @@ const _dateienRepositoryRoh = {
     // pourquoi elle a quitté le dossier. Demandé quand une photo part
     // VRAIMENT : un retrait qui ne trouve rien n'efface rien et ne doit rien.
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
-    const liste = alte.filter((f) => f.id !== fotoId);
+    const liste = alte.filter((f) => f && f.id !== fotoId);
     const neu = { ...S, [baustelleKey]: liste };
     await sSet(BAUSTELLENFOTOS_KEY, neu);
     invalidateFotos();

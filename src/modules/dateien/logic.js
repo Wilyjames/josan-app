@@ -80,8 +80,8 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
   const out = [], storniert = [];
   (weeks || []).forEach((w, wi) => {
     const monday = w && w.monday ? new Date(w.monday) : null;
-    (w.blocks || []).forEach((b, bi) => {
-      const bTitle = (b.titles || []).find(Boolean) || "";
+    ((w && w.blocks) || []).forEach((b, bi) => {
+      if (!b) return; const bTitle = (b.titles || []).find(Boolean) || "";
       const bAnrs = new Set((b.days || []).map((D) => clean(D && D.anr)).filter(Boolean));
       if (nName && normTitle(bTitle) !== nName) return;
       if (nAnr && !bAnrs.has(nAnr)) return;
@@ -186,7 +186,7 @@ export function postfachBaustellen(weeks) {
   for (const week of weeks || []) {
     if (!week || !week.blocks) continue;
     week.blocks.forEach((b, bi) => {
-      const tage = [];
+      const tage = []; if (!b) return;
       const anrs = new Set();
       // n°107 : les numéros de FACTURATION du Kasten — Projekt-Nr (tous les
       // clients), Share-ID + SAP-Nr (Projekte Fahrwegdienst/FWD).
