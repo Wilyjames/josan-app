@@ -207,12 +207,12 @@ describe("③ Lohn › Büro und Statistik : dieselbe Zahl wie Lohn-Monat und DA
   it("die Leser hängen an derselben Quelle : Büro-Hook = Lohn-Monat-Hook ; Statistik liest die Kette mit denselben Schlüsseln", () => {
     const B = lies("../components/BueroTab.jsx");
     expect(B.split("\n").length - 1).toBe(1044);
-    expect(B).toContain("const { fuer: azkAuszahlungFuer } = useAzkAuszahlungBuero({ sd, einsaetze, ist, befund });");
-    expect(B).toContain("berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, azkAuszahlungJeMa: azkAuszahlungFuer(monat) })");
+    expect(B).toContain("const { fuer: azkAuszahlungFuer, kategorienJeMaFuer: bstKategorienFuer } = useAzkAuszahlungBuero({ sd, einsaetze, ist, befund });");   // paie A3 (10.11.2026) : le même hook rend aussi SA carte des catégories — le récapitulatif Büro la passe au calcul, comme le Lohn-Monat (pin aussi strict, texte mis à jour)
+    expect(B).toContain("berechneLohnMonat({ einsaetze, sd, konfig, ist, monat, statusMap, befund, sonderfaelle, kategorienJeMa: bstKategorienFuer(monat), azkAuszahlungJeMa: azkAuszahlungFuer(monat) })");
     expect(B).toContain("bst: { stunden: r.netMin / 60, betrag: r.brutto, azk: r.azkAuszahlung || 0 } });");
     expect(B).toContain('{euroJePerson && bstOk && z.bst && z.bst.azk > 0 && <span className="wchip" data-testid="lohn-buero-azk-chip"');
     const H = lies("../useAzkAuszahlung.js");
-    expect(H).toContain("return useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund });");
+    expect(H).toContain("return { ...useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befund }), kategorienJeMaFuer };");
     const Q = lies("../../statistik/firmenQuellen.js");
     expect(Q).toContain('sGet("state:nachweis", {})'); expect(Q).toContain("sGet(AZK_KORREKTUR_KEY, [])"); expect(Q).toContain("sGet(AZK_EINSTELLUNGEN_KEY, [])");
     const ST = lies("../../statistik/components/StatistikBereich.jsx");

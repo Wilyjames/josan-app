@@ -74,11 +74,11 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   nachtragRolleFehler, NACHTRAG_OHNE_GRUND, belegOptionen,
   // 02.10.2026 — libérer une Ist-Zeit : la marque « ok » qu'aucun écran ne
   // posait, et sans laquelle le Leistungsnachweis gardait « geplant ».
-  IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern } from "../abrechnung.js";
+  IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern, minutenAmTag, minutenGrenzeText } from "../abrechnung.js";
 import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
-import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js";
+import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss } from "../spaeteKorrektur.js";
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -317,7 +317,7 @@ export default function Zeiterfassung({
 
   const zeileVon = (id) => flach.find((z) => z.id === id) || null;
 
-  const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); };
+  const sage = (text, art) => { setMeldung(text); if (toast) toast(text, art); }; const spaeterGrund = (z) => grundNachAbschluss({ monatZu: monatZuIn(abschlussQ.data, z && z.tag), rolle: drole, frage, tt, text: [z && z.person && z.person.name, z && z.baustelle, z && z.tag ? berlinDatum(z.tag) : ""].filter(Boolean).join(" · ") });   // audit 11.11 : sur un mois CLOS, le motif que la porte exige se demande ici (spaeteKorrektur.js)
 
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — LA CLEF DE
   // L'ENVOI. Elle est frappee UNE FOIS PAR GESTE, et elle VOYAGE DANS LA
@@ -358,21 +358,21 @@ export default function Zeiterfassung({
       await zeitbefundRepository.melden({ sid: z.sid, tag: z.tag, person: z.person,
         ort: z.ort, status, melderTeam: eigenesTeam, schichtTeam: z.baustelle,
         heute: heuteIso, melder: akteur, rolle: drole });
-    } else {
+    } else { const spaet = status === "abwesend" ? { ok: true, grund: "" } : await spaeterGrund(z); if (!spaet.ok) return;   // mois clos : le motif d'une absence EST son motif ; tout autre choix le demande
       await zeitbefundRepository.qualifizieren({ sid: z.sid, tag: z.tag, person: z.person,
-        ort: z.ort, status, grund, akteur, rolle: drole, kanal: regel.kanal });
+        ort: z.ort, status, grund: spaet.grund || grund, akteur, rolle: drole, kanal: regel.kanal });
       merkeRuecknahme({ art: "qualifizierung", zeilen: [z],
         label: tt("Präsenz") + " · " + z.person.name });
     }
     sage(tt("Gespeichert."));
   });
 
-  const istSetzen = (z, von, bis) => mitLauf(async () => { const rueckfrage = istRueckfrage(z.plan, von, bis); if (rueckfrage && !await frage({ titel: tt("Ist-Zeit prüfen"), text: tt(rueckfrage), okLabel: tt("So speichern"), gefahr: false })) return;   // P092-2 / TRANCHÉ P062 : on demande, on ne refuse pas — la saisie reste
+  const istSetzen = (z, von, bis) => mitLauf(async () => { const rueckfrage = istRueckfrage(z.plan, von, bis); if (rueckfrage && !await frage({ titel: tt("Ist-Zeit prüfen"), text: tt(rueckfrage), okLabel: tt("So speichern"), gefahr: false })) return; const spaet = sicht === "sakra" ? { ok: true, grund: "" } : await spaeterGrund(z); if (!spaet.ok) return;   // P092-2 / TRANCHÉ P062 : on demande, on ne refuse pas — la saisie reste
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
       abgleich: abgleichBeimSpeichern(z.ist, von, bis, z.plan),   // ZF-04 : le plan dit s'il y a quelque chose à trancher
       planNetto: z.plan ? z.plan.netto : null,
-      akteur, rolle: drole, kanal: regel.kanal, langBestaetigt: !!rueckfrage });
+      akteur, rolle: drole, kanal: regel.kanal, langBestaetigt: !!rueckfrage, grund: spaet.grund });
     sage(tt("Gespeichert."));
   });
 
@@ -382,20 +382,20 @@ export default function Zeiterfassung({
   // Leistungsnachweis. Sans heure réelle saisie, rien à libérer : le bouton
   // est fermé, et il dit pourquoi.
   const istFreigeben = (z) => mitLauf(async () => {
-    if (!z.ist || !z.ist.von || !z.ist.bis) return;
+    if (!z.ist || !z.ist.von || !z.ist.bis) return; const spaet = await spaeterGrund(z); if (!spaet.ok) return;
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von: z.ist.von, bis: z.ist.bis, pause: z.ist.pause ?? null,
       abgleich: IST_MARKE_OK,
       planNetto: z.plan ? z.plan.netto : null,
-      akteur, rolle: drole, kanal: regel.kanal });
+      akteur, rolle: drole, kanal: regel.kanal, grund: spaet.grund });
     sage(tt("Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit."));
   });
 
-  const durchfuehrungSetzen = (z, status, grundId) => mitLauf(async () => {
+  const durchfuehrungSetzen = (z, status, grundId) => mitLauf(async () => { const spaet = await spaeterGrund(z); if (!spaet.ok) return;
     await zeitbefundRepository.durchfuehrungSetzen({ sid: z.sid, tag: z.tag,
       person: z.person, ort: z.ort, schichtDatum: z.tag, status, grundId,
       akteur, rolle: drole, baustelle: z.baustelle, maId: z.person.maId,
-      kanal: regel.kanal });
+      kanal: regel.kanal, ...(spaet.grund ? { notiz: spaet.grund } : {}) });
     sage(tt("Gespeichert."));
   });
 
@@ -446,7 +446,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungNachtragen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten, z.tag), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,
+      minuten: minutenAmTag(minuten, z), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       satzCentProStunde: satzFuer(saetzeCent, z),
       akteur, rolle: drole, clientRequestId: neuerRuf() });
@@ -457,7 +457,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungSetzen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten, z.tag), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
+      minuten: minutenAmTag(minuten, z), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
@@ -558,7 +558,7 @@ export default function Zeiterfassung({
     }
     if (!await bestaetige(tt("Alle anwesend"),
       tt("Für diesen Kasten wird jede noch offene Zeile auf „anwesend“ gesetzt."),
-      auftraege, uebersprungen, tt("Alle anwesend"))) return;
+      auftraege, uebersprungen, tt("Alle anwesend"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return; if (spaet.grund) for (const a of auftraege) a.grund = spaet.grund;   // mois clos : le motif part avec chaque ordre
     // 16.10.2026 · BUGS-947 S206-2 — CE QUI A ETE POSE RESTE REPRENABLE, MEME
     // SI LA BOUCLE CASSE EN CHEMIN. Un refus sur la troisieme ligne (mois
     // clos, reseau) sautait `merkeRuecknahme` : les deux premieres etaient
@@ -593,9 +593,9 @@ export default function Zeiterfassung({
     // jamais par défaut.
     if (!await bestaetige(tt("Planzeiten als Ist übernehmen"),
       tt("Planzeiten als Ist übernehmen ist eine Entscheidung — die Quelle heißt „nach Plan“."),
-      eintraege, uebersprungen, tt("Übernehmen"))) return;
+      eintraege, uebersprungen, tt("Übernehmen"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
     const r = await zeitbefundRepository.kastenNachPlan({ bestaetigt: true,
-      eintraege, akteur, rolle: drole });
+      eintraege, akteur, rolle: drole, grund: spaet.grund });
     // Lot H4 (U-ZE-05) : ce que le geste n'a PAS touché voyage avec la pile, pour se dire au retrait.
     if (r && r.anzahl) merkeRuecknahme({ art: "nach_plan", eintraege,
       unberuehrt: ruecknahmeUebersprungen(uebersprungen, r.uebersprungen),
@@ -615,8 +615,8 @@ export default function Zeiterfassung({
     }
     if (!await bestaetige(tt("Kasten als durchgeführt befunden"),
       tt("Jede noch offene Zeile dieses Kastens wird als durchgeführt befundet."),
-      auftraege, uebersprungen, tt("Befunden"))) return;
-    for (const a of auftraege) await zeitbefundRepository.durchfuehrungSetzen(a);
+      auftraege, uebersprungen, tt("Befunden"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
+    for (const a of auftraege) await zeitbefundRepository.durchfuehrungSetzen(spaet.grund ? { ...a, notiz: spaet.grund } : a);
     sage(`${tt("Befundet")}: ${auftraege.length}`);
   });
 
@@ -868,7 +868,7 @@ export default function Zeiterfassung({
                 <li key={u.abrechnungId || u.id} data-anker="ze-abschluss-ungesehen-zeile">
                   <b>{u.person.name || tt("ohne Namen")}</b>
                   <span className="ze-abr-q">
-                    {[u.tag, u.baustelle, u.label].filter(Boolean).join(" · ")}</span>
+                    {[u.tag ? berlinDatum(u.tag) : "", u.baustelle, u.label].filter(Boolean).join(" · ")}</span>
                   <span className="ze-abr-q" data-anker="ze-abschluss-ungesehen-offen">
                     {`${tt("Offen")}: ${u.offen.map((r) => tt(ROLLE_WORT[r] || r)).join(", ")}`}</span>
                 </li>
@@ -1072,7 +1072,7 @@ export default function Zeiterfassung({
 //  bloc de styles qui la replie (`.ze-tbl` en `display:block` sous 430 px),
 //  pas un second composant — deux rendus pour une ligne divergeraient.
 // ============================================================
-const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, laeuft, sicht, zelle, setZelle,
+export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, laeuft, sicht, zelle, setZelle,
   offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung,
   onIstFreigeben = null, darfFreigeben = false, refusFreigeben = "",
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
@@ -1311,7 +1311,7 @@ const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, is
                 : (z[offeneSpalte] && z[offeneSpalte].quelle);
               return q && q.kanal
                 ? <span data-anker="ze-detail-quelle">{tt(kanalWort(q.kanal))}
-                  {q.wer ? ` · ${q.wer}` : ""}{q.wann ? ` · ${q.wann}` : ""}</span>
+                  {q.wer ? ` · ${q.wer}` : ""}{q.wann ? ` · ${berlinZeit(q.wann)}` : ""}</span>
                 : <span className="ze-unbekannt" data-anker="ze-detail-ohne-quelle">
                   {tt("Dieser Wert trägt keine Herkunft.")}</span>;
             })()}
@@ -1586,7 +1586,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
               aria-label={tt("Abgerechnete Minuten")}
               placeholder={tt("Minuten")}
               pruefen={(v) => (minutenZahl(v, z.tag) == null
-                ? "Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein" : "")}
+                ? minutenGrenzeText(tt("Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein"), z.tag) : "")}
               onCommit={setMinuten} />
           </label>
           <label className="ze-abr-feld">
@@ -1633,7 +1633,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
           <div className="ze-abr-tat ze-abr-form-tat">
             <button type="button" className="btn-prim ze-mini" data-anker="ze-abr-speichern"
               disabled={!!formFehler || laeuft}
-              title={formFehler ? tt(formFehler) : ""}
+              title={formFehler ? minutenGrenzeText(tt(formFehler), z.tag) : ""}
               onClick={speichern}>{offen === "nachtrag" ? tt("Nachtrag eintragen") : tt("Abrechnen")}</button>
             <button type="button" className="btn-ghost ze-mini" data-anker="ze-abr-abbrechen"
               title="" onClick={() => setOffen("")}>{tt("Schließen")}</button>
@@ -1673,7 +1673,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
 //  Un panneau qui afficherait « aucune entrée » sur un journal illisible
 //  serait le n°450 une seconde fois.
 // ============================================================
-function HistorieTafel({ zeile, verlauf, onSchliessen }) {
+export function HistorieTafel({ zeile, verlauf, onSchliessen }) {
   const h = historieVon(zeile, verlauf);
   return (
     <aside className="card hoch ze-historie" data-anker="ze-historie-tafel"
@@ -1693,13 +1693,13 @@ function HistorieTafel({ zeile, verlauf, onSchliessen }) {
               {h.quellen.map((q, i) => (
                 <li key={`${q.feld}-${i}`}>
                   <b>{tt(feldWort(q.feld))}</b>{" · "}{tt(kanalWort(q.kanal))}
-                  {q.wer ? ` · ${q.wer}` : ""}{q.wann ? ` · ${q.wann}` : ""}
+                  {q.wer ? ` · ${q.wer}` : ""}{q.wann ? ` · ${berlinZeit(q.wann)}` : ""}
                 </li>
               ))}
             </ul>
           ) : (
             <p className="ze-unbekannt">
-              {tt("Keiner Wert dieser Zelle trägt bisher eine Herkunft.")}
+              {tt("Kein Wert dieser Zelle trägt bisher eine Herkunft.")}
             </p>
           )}
           <h4 className="ze-h4">{tt("Korrekturen")}</h4>
@@ -1747,7 +1747,7 @@ function HistorieTafel({ zeile, verlauf, onSchliessen }) {
           ) : h.verlauf.length ? (
             <ul className="ze-liste">
               {h.verlauf.map((e, i) => (
-                <li key={`${e.ts}-${i}`}>{e.ts} · {aktionLabel(e.aktion, tt)}
+                <li key={`${e.ts}-${i}`}>{e.ts ? berlinZeit(e.ts) : tt("unbekannt")} · {aktionLabel(e.aktion, tt)}
                   {e.akteur ? ` · ${e.akteur}` : ""}{e.grund ? ` · ${e.grund}` : ""}</li>
               ))}
             </ul>

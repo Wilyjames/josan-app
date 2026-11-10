@@ -34,7 +34,7 @@ import { durchMeta } from "../durchfuehrung/logic.js";
 import { refKey } from "../ln/klaerung.js";
 import { praesenzMeta, wasFehlt, offeneNamen, KANAELE, istBruttoMinuten, uhrzeitMinuten, IST_PLAUSIBEL_MAX_MINUTEN } from "./logic.js";
 import { zurueckInAlteSchluessel } from "./adapter.js";
-import { doppelwert } from "./abrechnung.js";
+import { doppelwert } from "./abrechnung.js"; import { istTagVon, abweichungAmGelebtenTag } from "./zeitTag.js";   // audit 11.11
 import { rateFor } from "../../lib/lohn.js";
 
 /** Le taux horaire, en centimes, de la personne d'un Zeitbefund — `null`
@@ -203,8 +203,8 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
     const plan = zb.plan || null;
     const ist = zb.ist || null;
     const abw = (plan && ist)
-      ? istAbweichung({ plan: { von: plan.von, bis: plan.bis },
-        ist: { von: ist.von, bis: ist.bis }, datum: zb.tag || null })
+      ? (istTagVon(zb) !== (zb.tag || null) ? abweichungAmGelebtenTag(zb)   // audit 11.11 : une Ist décalée après minuit se compte à SON jour (nuit du changement d'heure)
+        : istAbweichung({ plan: { von: plan.von, bis: plan.bis }, ist: { von: ist.von, bis: ist.bis }, datum: zb.tag || null }))
       : null;
     const pm = praesenzMeta(zb.praesenz && zb.praesenz.status);
     const dm = durchMeta((zb.durchfuehrung && zb.durchfuehrung.status) || "offen");

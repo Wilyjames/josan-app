@@ -82,7 +82,8 @@ describe("TRANCHÉ P062 / P092-2 — l'écran demande, il ne refuse pas", () => 
 
 describe("M3, F9, P062-3 — ce que l'écran passe et montre", () => {
   it("abrechnen et nachtragen bornent les minutes par le jour de la ligne", () => {
-    expect(SRC.match(/minutenZahl\(minuten, z\.tag\)/g) || []).toHaveLength(2);
+    // Fusion de l'audit (mod-zeitbefund 1) : la même règle s'écrit `minutenAmTag(minuten, z)` (= minutenZahl(v, z.tag)).
+    expect(SRC.match(/minutenAmTag\(minuten, z\)/g) || []).toHaveLength(2);
     expect(SRC).not.toMatch(/minutenZahl\(minuten\)/);
   });
   it("la boîte d'absence et les deux boîtes Korrektur sont des boîtes sans danger", () => {

@@ -55,7 +55,7 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
 import { notificationsRepository } from "../notifications/repository.js";
 import { tt } from "../../i18n.js";
-import { zurueckInAlteSchluessel, eKey } from "./adapter.js";
+import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus, tagDeutsch } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
   korrekturFehler, korrekturKategorieLabel, korrekturKategorieAus, gesehenFehler, nachPlanFehler, IST_DAUER_NULL, IST_IN_DER_ZUKUNFT, IST_PLAUSIBEL_MAX_MINUTEN, IST_UNPLAUSIBEL_LANG, istBruttoMinuten, gleicheUhrzeit } from "./logic.js"; import { heuteIso, berlinTagPlus } from "../../lib/dates.js";
@@ -350,7 +350,7 @@ const _roh = {
       const A = (await sGet("state:anwesen", {})) || {};
       vorher = A[k] || null;
     }
-    const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.grund)) || "";
+    const vorherGrund = (vorher && typeof vorher === "object" && clean(vorher.st) === "abwesend" && clean(vorher.grund)) || "";   // audit 11.11 : seul le motif d'une ABSENCE se reconduit — celui resté sur une case « anwesend » (écrite avant) ne qualifie pas l'absence suivante
     // Le motif RECONDUIT — jamais celui de l'appelant : `sakraFehler` vient de
     // refuser tout motif venant du téléphone. Ce nom-là est distinct du
     // paramètre `grund` pour que personne ne puisse les confondre en relisant.
@@ -381,7 +381,7 @@ const _roh = {
           an: "dispo:einsatzleiter", typ: "zeitbefund_gemeldet", prioritaet: "wichtig",
           id: "zeitbefund:" + id,
           titel: tt("Anwesenheit gemeldet — bitte qualifizieren"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)}`,
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
@@ -409,7 +409,7 @@ const _roh = {
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     await abschlussWachePruefen(await abschlussKontext({ tag, rolle, grund }));
 
-    const st = clean(status), g = clean(grund);
+    const st = clean(status), g = clean(status) === "abwesend" ? clean(grund) : "";   // audit 11.11 : le motif appartient à l'ABSENCE — « anwesend » gardait « krank » (le champ de l'écran), et la Meldung suivante du Sakra le ressortait comme qualification
     const ts = jetztIso();
     const quelle = quelleVon({ wer: akteur, wann: ts, kanal });
     const k = ortSchluessel(ort);
@@ -436,7 +436,7 @@ const _roh = {
     await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_qualifiziert",
       akteur: clean(akteur) || null, rolle: rolle || null,
       vorher: (vorher && typeof vorher === "object" ? clean(vorher.st) : clean(vorher)) || "offen",
-      nachher: st, grund: g || null,
+      nachher: st, grund: clean(grund) || null,
       ref: { id, sid: clean(sid) || null, tag: String(tag || "").slice(0, 10) || null,
         name: clean(person && person.name) || null },
       details: { kanal } });
@@ -511,7 +511,7 @@ const _roh = {
           an: "dispo:einsatzleiter", typ: "ist_abweichung", prioritaet: "wichtig",
           id: "ist-abweichung:" + k,
           titel: `${tt("Abweichung")} ${tt("Ist")}/${tt("Soll")}`,
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)} · ${v || "—"}–${b || "—"}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)} · ${v || "—"}–${b || "—"}`,
           ziel: { view: "durchfuehrung" },
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
@@ -525,7 +525,7 @@ const _roh = {
           an: "dispo:lohn", typ: "ist_nach_abrechnung", prioritaet: "wichtig",
           id: "ist-nach-abrechnung:" + id,
           titel: tt("Ist-Zeit nach der Abrechnung geändert — bitte prüfen"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)} · ${vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—"} → ${wert ? `${v}–${b}` : "—"}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)} · ${vorher ? `${clean(vorher.von)}–${clean(vorher.bis)}` : "—"} → ${wert ? `${v}–${b}` : "—"}`,
         });
       } catch (e) { console.warn("[zeitbefund] notification", e); }
     }
@@ -553,10 +553,10 @@ const _roh = {
     if (kFehler) throw new Error(kFehler);
     const name = clean(person && typeof person === "object" ? person.name : person);
     if (!name) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
-    const v = String(von || "").slice(0, 10);
-    const b = String(bis || von || "").slice(0, 10);
+    const v = tagIsoAus(von);   // audit 11.11 : « 21.09.2026 » est une date — elle se comparait comme un texte ISO
+    const b = tagIsoAus(bis || von);
     if (!v || !b) throw new Error(ABWESENHEIT_OHNE_ZEITRAUM);
-    if (b < v) throw new Error(ABWESENHEIT_VERDREHT);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v) && /^\d{4}-\d{2}-\d{2}$/.test(b) && b < v) throw new Error(ABWESENHEIT_VERDREHT);   // deux dates LISIBLES seulement ; une saisie illisible reçoit « kein gültiges Datum » juste après
     const a = clean(art).toLowerCase();   // 27.10.2026 : le vocabulaire des Anträge — tous les lecteurs comparent « urlaub » / « krank »
     if (!a || !ABWESENHEIT_TYPEN.includes(a)) throw new Error(ABWESENHEIT_OHNE_ART); const dFehler = abwesenheitDatumFehler({ typ: a, von: v, bis: b }); if (dFehler) throw new Error(dFehler.grund === "bis_vor_von" ? tt("Bis-Datum liegt vor Von-Datum.") : `${tt(DATUM_UNGUELTIG_TEXT)}: ${dFehler.wert}`);   // 27.10.2026 : la règle de la porte des Anträge
     // S206-8 : chaque mois que la période traverse, pas seulement le premier.
@@ -873,7 +873,7 @@ const _roh = {
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;
     const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
-      satzCentProStunde: satz, datum: tag });   // rev M1
+      satzCentProStunde: satz, datum: tag });
 
     // La VERSION est un numéro d'ordre (F2), pas un solde : elle compte TOUTES
     // les entrées de décompte de cette journée, reprises comprises.
@@ -920,7 +920,7 @@ const _roh = {
           // regards que la clause 222 nomme n'auraient jamais sonné.
           id: `zeitbefund-abrechnung:${eintrag.id}:${an}`,
           titel: tt("Lohn-Manager hat Stunden abgerechnet — bitte ansehen"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)}`,
         });
       } catch (e) { console.warn("[zeitbefund] cloche abrechnung", e); }
     }
@@ -1044,7 +1044,7 @@ const _roh = {
       && Number.isFinite(satzCentProStunde) && satzCentProStunde >= 0)
       ? satzCentProStunde : null;
     const abw = abweichungVon({ vorschlagMinuten: vor, abrechnungMinuten: abr,
-      satzCentProStunde: satz, datum: tag });   // rev M1
+      satzCentProStunde: satz, datum: tag });
     // QUI AGIT A UN NOM : la personne de la session d'abord, le nom passé
     // ensuite — jamais un libellé de profil (n°159, `akteurPerson`).
     const wer = akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || null;
@@ -1088,7 +1088,7 @@ const _roh = {
           an, typ: "zeitbefund_nachtrag", prioritaet: "wichtig",
           id: `zeitbefund-nachtrag:${eintrag.id}:${an}`,
           titel: tt("Nachtrag nach Monatsabschluss — bitte ansehen"),
-          text: `${clean(person && person.name)} · ${String(tag || "").slice(0, 10)}`,
+          text: `${clean(person && person.name)} · ${tagDeutsch(tag)}`,
         });
       } catch (e) { console.warn("[zeitbefund] cloche nachtrag", e); }
     }
@@ -1113,7 +1113,7 @@ const _roh = {
   //  est sauté est NOMMÉ dans le retour, jamais perdu en silence.
   // ============================================================
   async kastenNachPlan({ bestaetigt = false, eintraege = [], akteur, rolle } = {}) {
-    const liste = Array.isArray(eintraege) ? eintraege : [];
+    const liste = Array.isArray(eintraege) ? eintraege : []; const grund = clean(arguments[0] && arguments[0].grund);   // audit 11.11 : `grund` — le motif d'un mois clos, comme istSetzen ; lu à côté parce que la ligne de signature est citée mot pour mot par le banc S207-1
     if (!liste.length) return { anzahl: 0, uebersprungen: [], gesetzt: [] };
     // La borne s'évalue sur la PREMIÈRE ligne : elle porte les heures du plan,
     // et un Kasten sans heures n'a rien à reprendre.
@@ -1134,7 +1134,7 @@ const _roh = {
         uebersprungen.push({ name: clean(z.person && z.person.name), grund: "schon erfasst" });
         continue;
       }
-      const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: "" });
+      const kontext = await abschlussKontext({ tag: z.tag, rolle, grund: clean(grund) });
       if (kontext && !kontext.erlaubt) {
         uebersprungen.push({ name: clean(z.person && z.person.name),
           grund: kontext.fehler.join(" · ") });
@@ -1171,7 +1171,7 @@ const _roh = {
     if (gesetzt.length) {
       await logEreignis({ domaene: "zeitbefund", aktion: "zeitbefund_nach_plan",
         akteur: clean(akteur) || null, rolle: rolle || null,
-        vorher: "—", nachher: String(gesetzt.length), grund: null,
+        vorher: "—", nachher: String(gesetzt.length), grund: clean(grund) || null,
         ref: { anzahl: gesetzt.length },
         details: { kanal: "nach_plan", uebersprungen: uebersprungen.length,
           namen: gesetzt.map((g) => g.name) } });
