@@ -397,7 +397,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </span>
           <span className="mx-tx">
             <b>{monthLabel(l.monat)}{k === 0 && lohnNeu ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
-            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts).slice(0, 10)) : l.fname}</small>
+            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>
           </span>
           <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button>
           <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button>

@@ -118,6 +118,11 @@ describe("AUDIT 1111 · Profil du Mitarbeiter", () => {
     o.los({}); await a; await b;
   });
 
+  it("A4 Lohnabrechnung déposée à 00:30 (Berlin) le 01.11 : « bereitgestellt am 01.11.2026 », pas la veille (UTC)", () => {
+    const p = props({ lohn: [{ id: "a", maId: "m-1", monat: "2026-10", fileId: "f", ts: "2026-10-31T23:30:00.000Z" }] });
+    const klein = alle(Profil(p), (e) => e.type === "small").map(text).filter((s) => /bereitgestellt am/.test(s));
+    expect(klein).toEqual(["bereitgestellt am 01.11.2026"]);
+  });
 
 
 
