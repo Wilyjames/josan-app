@@ -27,7 +27,7 @@ export default function TeamGruppen({ server = gruppenServer, tt = (s) => s, toa
   const [stand, setStand] = useState(anfang);
   const [offen, setOffen] = useState(null);     // id der geöffneten Gruppe
   const [neu, setNeu] = useState(false);
-  const laden = useCallback(() => server.meine().then((r) => setStand((alt) => r || alt), () => { /* 11.11 : relecture ratée — la bande déjà lue reste */ }), [server]);
+  const laden = useCallback(() => server.meine().then(setStand, () => { /* 11.11 : relecture ratée (rejet) — la bande déjà lue reste ; rev-chat : un null du serveur (plus de droit) la retire, comme au premier montage */ }), [server]);
   useEffect(() => {
     let aus = false;
     server.meine().then((r) => { if (!aus) setStand(r); }, () => { if (!aus) setStand(null); });
