@@ -139,7 +139,7 @@ export default function PlanungsPanel({
   const vorschlagen = async (umfang = { art: "woche" }) => {   // B2 tour 2 ⑦ : sans les pièces médicales, on attend le oui / non du serveur (« wird geprüft »), puis on juge
     setStand({});
     const u = umfang && umfang.art ? umfang : { art: "woche" }; const bauen = () => wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null });
-    if (medizinVerdeckt()) { setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: true }); setReiter("vorschlag"); setTiroir(true); } let fertig = null; try { fertig = await medizinVorab(bauen); } catch (e) { console.warn("[planung] vorschlag", e); setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: false, fehler: true }); return; } setEntwurf({ tag: wochenTag, umfang: u,   // revue 11.11 : un calcul qui lève ne laisse plus « wird geprüft » à l'écran
+    if (medizinVerdeckt()) { setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: true }); setReiter("vorschlag"); setTiroir(true); } let fertig; try { fertig = await medizinVorab(bauen); } catch (e) { console.warn("[planung] vorschlag", e); setEntwurf({ tag: wochenTag, umfang: u, r: null, prueft: false, fehler: true }); return; } setEntwurf({ tag: wochenTag, umfang: u,   // revue 11.11 : un calcul qui lève ne laisse plus « wird geprüft » à l'écran
       r: fertig });
     setReiter("vorschlag");
     setTiroir(true);
