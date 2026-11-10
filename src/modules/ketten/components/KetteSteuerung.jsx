@@ -11,7 +11,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { STEUER_WORT, SCHRITT_WORT, STAND_WORT } from "../wortlaut.js";
+import { STEUER_WORT, SCHRITT_WORT, STAND_WORT, fehlerText } from "../wortlaut.js";
 import { darfKetteSteuern, ketteAbbrechbar, schrittWiederholbarAnzeige } from "../steuerung.js";
 import { definitionVon } from "../../../lib/ketten/repository.js";
 
@@ -100,7 +100,7 @@ export function FehlgeschlageneSchritte({ kette = null, drole = null, laeuft = f
               <b className="kf-item-t">{d ? (SCHRITT_WORT[d.label] ? tt(SCHRITT_WORT[d.label]) : d.label) : code}</b>
               <span className="kf-chip rot">{tt(STAND_WORT.fehlgeschlagen)}</span>
             </div>
-            {!!(st && st.refus && st.refus.text) && <div className="kf-item-g">{tt(st.refus.text)}</div>}
+            {!!(st && fehlerText(st.refus)) && <div className="kf-item-g">{tt(fehlerText(st.refus))}</div>}
             <div className="kf-lt-akt" style={{ marginTop: 6 }}>
               <SchrittWiederholen code={code} laeuft={laeuft} onWiederholen={onWiederholen} />
             </div>

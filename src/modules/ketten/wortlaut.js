@@ -201,3 +201,23 @@ export const STEUER_WORT = Object.freeze({
   abgebrochenVon: "Abgebrochen von",
   abgebrochenGrund: "Grund",
 });
+
+// ============================================================
+//  11.11.2026 · AUDIT DU DOMAINE — LES ÉCHECS D'EXÉCUTION ONT UNE PHRASE.
+//  Un exécuteur de la porte rend `{ fehler: { code } }` sans texte pour cinq
+//  échecs : l'étape passait au rouge sans dire pourquoi, et l'hôte se taisait.
+//  Mêmes règles que le reste du fichier : aucun chiffre, aucun nom.
+// ============================================================
+export const FEHLER_WORT = Object.freeze({
+  ersatz_ohne_kennung: "Der Ersatz ist in den Stammdaten nicht eindeutig hinterlegt: die Bestätigung hat keinen Empfänger.",
+  woche_nicht_gelesen: "Der Wochenplan wurde auf dieser Seite nicht gelesen: der Schritt schreibt nichts.",
+  plan_nicht_gespeichert: "Der Wochenplan wurde nicht gespeichert. Bitte erneut versuchen.",
+  meldung_nicht_zurueck: "Die Nachricht konnte nicht zurückgezogen werden.",
+  aufgabe_nicht_zurueck: "Die Aufgabe konnte nicht zurückgenommen werden.",
+  unbekannt: "Der Schritt ist fehlgeschlagen. Die Tür hat keinen Grund genannt.",
+});
+
+/** La phrase d'un refus ou d'un échec d'étape : le mot de son code quand la
+ *  table le connaît, sinon le texte que la porte a rendu, sinon le code nu
+ *  (laid et honnête). Vide quand il n'y a rien à dire. */
+export const fehlerText = (f) => (f && (FEHLER_WORT[f.code] || f.text || f.code)) || "";

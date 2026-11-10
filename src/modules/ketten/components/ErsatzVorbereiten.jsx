@@ -49,7 +49,7 @@ import { KETTEN_KANDIDAT_ANKER } from "../anker.js";
 import {
   SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, STAND_FARBE,
   SICHTBAR_WORT, SICHTBAR_FARBE, VERFUEGBAR_WORT, VERFUEGBAR_FARBE,
-  QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT,
+  QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, fehlerText,
 } from "../wortlaut.js";
 
 /** Le mot d'un code, ou le code lui-même quand la table ne le connaît pas. Un
@@ -226,14 +226,14 @@ export default function ErsatzVorbereiten({
                 {!!(st && st.freigabe) && (
                   <div className="kf-item-g">
                     {tt(SCHIRM_WORT.freigegebenVon)}: {st.freigabe.von}
-                    {st.freigabe.rolle ? " · " + st.freigabe.rolle : ""}
+                    {st.freigabe.rolle ? " · " + tt(DROLE_LABEL[st.freigabe.rolle] || st.freigabe.rolle) : ""}
                     {" · "}#{st.freigabe.rang}
                   </div>)}
                 {/* LE MOTIF D'UN REFUS OU D'UN ÉCHEC. Il vient de la porte,
                     déjà en allemand et déjà traduisible ; l'écran ne le
                     reformule pas. */}
-                {!!(st && st.refus && st.refus.text) && (
-                  <div className="kf-item-g">{tt(st.refus.text)}</div>)}
+                {!!(st && st.refus && fehlerText(st.refus)) && (
+                  <div className="kf-item-g">{tt(fehlerText(st.refus))}</div>)}
                 {!!(st && st.refus && Array.isArray(st.refus.ungelesen) && st.refus.ungelesen.length) && (
                   <div className="kf-item-g">
                     {tt(SCHIRM_WORT.vorbedingung)}: {st.refus.ungelesen.join(" · ")}

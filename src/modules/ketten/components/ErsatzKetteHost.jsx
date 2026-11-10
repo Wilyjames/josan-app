@@ -26,8 +26,17 @@ import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenhe
 import { sidVon } from "../../../lib/ketten/planErsatz.js";
 import { sGet } from "../../../lib/storage.js";
 import { gleicherName } from "../../../lib/format.js";
+import { FEHLER_WORT, fehlerText } from "../wortlaut.js";
 
-const refusText = (r) => (r && r.refus && (r.refus.text || r.refus.code)) || "";
+// 11.11.2026 (audit du domaine) — UN ÉCHEC SE DIT AUSSI. La porte rend deux
+//  formes de « non » : `{ refus }`, et `{ art: "fehlgeschlagen", fehler }` quand
+//  l étape a buté sur SA porte (ou que le retour a été refusé). La seconde
+//  passait pour un succès : « Zurückziehen » refusé ne peignait rien du tout.
+const refusText = (r) => {
+  if (r && r.refus) return r.refus.text || r.refus.code || "";
+  if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt;
+  return "";
+};
 
 /** L identifiant du remplaçant choisi. L appelant qui le connaît le nomme
  *  (`maIdVon`) ; sinon il se lit aux Stammdaten, par le nom, comme le
