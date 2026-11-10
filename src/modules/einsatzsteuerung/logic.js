@@ -647,7 +647,7 @@ export const darfRanken = (lage) => (LAGE_RANG[lage] || 0) >= LAGE_RANG[LAGE.BER
  *  et on le force, pour qu'un appelant distrait ne puisse pas glisser un 0
  *  sous une étiquette « inconnu ». */
 export function posten(name, betrag, lage = LAGE.UNBEKANNT, grund = "") {
-  const unbekannt = lage === LAGE.UNBEKANNT || betrag == null || !Number.isFinite(Number(betrag));
+  const unbekannt = lage === LAGE.UNBEKANNT || betrag == null || typeof betrag === "boolean" || (typeof betrag === "string" && !betrag.trim()) || !Number.isFinite(Number(betrag));   // revue 11.11 : « » n'est pas 0 €
   return {
     name: clean(name),
     betrag: unbekannt ? null : Number(betrag),
@@ -3122,7 +3122,7 @@ export function schichtKosten(bricks = {}) {
   const b = bricks || {};
   const liste = KOSTEN_REIHENFOLGE.map((art) => {
     const roh = b[art];
-    if (!roh || roh.betrag == null || !Number.isFinite(Number(roh.betrag))) {
+    if (!roh || roh.betrag == null || (typeof roh.betrag === "string" && !roh.betrag.trim()) || !Number.isFinite(Number(roh.betrag))) {   // revue 11.11 : un montant vide est inconnu
       return posten(KOSTEN_LABEL[art],
         null, LAGE.UNBEKANNT,
         (roh && clean(roh.grund)) || MOTIV_STANDARD[art]);
@@ -3240,12 +3240,12 @@ export function kraftstoffKosten({ km = null, kmLage = LAGE.UNBEKANNT,
   verbrauch = null, preisJeLiter = null } = {}) {
   const v = verbrauch || { wert: null, lage: LAGE.UNBEKANNT, grund: "" };
   const d = +km, p = +preisJeLiter;
-  if (!Number.isFinite(d) || km == null) {
+  if (!Number.isFinite(d) || km == null || (typeof km === "string" && !km.trim())) {   // revue 11.11 : « » km n'est pas 0 km
     return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT,
       MOTIV_STANDARD[KOSTEN_ART.KRAFTSTOFF]);
   }
-  if (v.wert == null) {
-    return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT, v.grund);
+  if (v.wert == null || (typeof v.wert === "string" && !v.wert.trim()) || !Number.isFinite(+v.wert)) {   // revue 11.11 : consommation vide = inconnue
+    return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT, v.grund || MOTIV_STANDARD[KOSTEN_ART.KRAFTSTOFF]);
   }
   if (!Number.isFinite(p) || preisJeLiter == null || p <= 0) {
     return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], null, LAGE.UNBEKANNT,
@@ -3256,7 +3256,7 @@ export function kraftstoffKosten({ km = null, kmLage = LAGE.UNBEKANNT,
   const rang = Math.min(LAGE_RANG[kmLage] ?? 0, LAGE_RANG[v.lage] ?? 0);
   const lage = Object.keys(LAGE_RANG).find((k) => LAGE_RANG[k] === rang) || LAGE.UNBEKANNT;
   return posten(KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF], betrag, lage,
-    lage === LAGE.GESCHAETZT ? v.grund : "");
+    lage === LAGE.GESCHAETZT ? [(LAGE_RANG[kmLage] ?? 0) === rang ? "Entfernung geschätzt" : "", (LAGE_RANG[v.lage] ?? 0) === rang ? clean(v.grund) : ""].filter(Boolean).join(" · ") : "");   // revue 11.11 : le motif nomme le maillon faible
 }
 
 /** Le réel ne se juge QUE contre la norme du véhicule — jamais contre la
@@ -4651,7 +4651,7 @@ export const abweichungGrundText = (code, tt = (x) => x) =>
 export function prognoseGegenRealitaet({ ref = null, plan = {}, ist = {}, lagen = {} } = {}) {
   const achsen = {};
   for (const a of ACHSEN_REIHENFOLGE) {
-    const l = lagen[a] || {};
+    const l = (lagen || {})[a] || {};   // revue 11.11 : `lagen: null` ne fait plus tomber l'écran
     achsen[a] = achsenAbweichung((plan || {})[a], (ist || {})[a], l);
   }
   const vergleichbare = ACHSEN_REIHENFOLGE.filter((a) => achsen[a].vergleichbar);
@@ -5340,7 +5340,7 @@ export async function geoTakt({
   }
 
   const k = naechste.schluessel;
-  const dejaVersucht = +(versuche[k] || 0);
+  const dejaVersucht = +((versuche || {})[k] || 0);   // revue 11.11 : `versuche: null`
   if (dejaVersucht >= maxVersuche) {
     // On RENONCE, et on l ecrit : `unbekannt` avec son motif est une reponse.
     return {
