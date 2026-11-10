@@ -10,7 +10,7 @@
 //  genehmigt (filtre Tag/Woche/Monat).
 // ============================================================
 import { clean, euroTausend } from "../../lib/format.js";
-import { berlinTag, berlinTageDiff } from "../../lib/dates.js";
+import { berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { inTagenWort } from "./tageWort.js";
 // Réutilisation PURE du module kraftstoff (aucun cycle : kraftstoff/logic
 // n'importe que format.js). Une Fahrt provient d'une Anfrage genehmigt.
 import { periodenKey, periodenLabel, istGenehmigt, kmDerAnfrage, betragDerAnfrage, anfrageZeitpunkt } from "../kraftstoff/logic.js";
@@ -848,7 +848,7 @@ export function fuehrerscheinStatus(fs, now = new Date()) {
       const tage = tageBisBerlin(fs.gueltigBis, now);
       if (tage == null) return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };
       if (tage < 0) return { status: "abgelaufen", label: "Führerschein abgelaufen", farbe: "rot", fahrbereit: false, tage };
-      if (tage <= FUHRPARK_WARN_STUFEN[0]) return { status: "laeuft_ab", label: `läuft in ${tage} Tagen ab`, farbe: "orange", fahrbereit: true, tage };  // REP.5 : 60
+      if (tage <= FUHRPARK_WARN_STUFEN[0]) return { status: "laeuft_ab", label: `läuft ${inTagenWort(tage)} ab`, farbe: "orange", fahrbereit: true, tage };  // REP.5 : 60
     }
   }
   return { status: "gueltig", label: "gültig", farbe: "gruen", fahrbereit: true };

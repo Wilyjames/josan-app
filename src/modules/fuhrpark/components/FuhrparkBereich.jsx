@@ -77,7 +77,7 @@ import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
 import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx";
-import { periodeGrundKlaeren } from "../periodeGrund.js";
+import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js";
 // 11.09.2026 · ORDRE DE WILFRID — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
 // Baustellen-Postfach : un seul comportement, un seul journal.
@@ -216,7 +216,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
           <span className={"kf-chip " + tuev.farbe} title={tt("TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen.")}>
             TÜV {tagLbl(f.tuevBis)}
             {tuev.stufe === "abgelaufen" ? " · " + tt("abgelaufen")
-              : tuev.tage <= FUHRPARK_WARN_STUFEN[1] ? ` · ${tuev.tage} ${tt("Tage")}` : ""}   {/* REP.5 : 30 */}
+              : tuev.tage <= FUHRPARK_WARN_STUFEN[1] ? ` · ${tt(tageZahl(tuev.tage))}` : ""}   {/* REP.5 : 30 */}
           </span>
         )}
       </div>
@@ -1549,8 +1549,8 @@ function WartungTab({ fp, toast, nurLesen = false }) {
   const fahrzeugLesen = (f, tuev) => frage({
     titel: `${f.typ === "bus" ? "🚐" : "🚗"} ${f.kennzeichen}${f.name ? " · " + f.name : ""}`,
     text: `${tt("TÜV bis")}: ${tagLbl(f.tuevBis)} · ${tuev.stufe === "abgelaufen"
-      ? `${tt("abgelaufen")} · ${Math.abs(tuev.tage)} ${tt("Tage überfällig")}`
-      : `${tt("in")} ${tuev.tage} ${tt("Tagen")}`}`,
+      ? `${tt("abgelaufen")} · ${tt(ueberfaelligWort(tuev.tage))}`
+      : tt(inTagenWort(tuev.tage))}`,
     details: `${tt("Status")}: ${tt(statusInfo(f.status).label)}\n`
       + tt(nurLesen ? "Das TÜV-Datum wird im Menü „Fahrzeugliste“ am Fahrzeug geändert." : "Neuer TÜV? Datum hier eintragen — es gilt sofort und steht danach als Ereignis „TÜV“ in der Liste."),
     gefahr: false, okLabel: tt(nurLesen ? "Schließen" : "Neues TÜV-Datum eintragen"), ...(nurLesen ? {} : { abbrechenLabel: tt("Schließen"), eingabe: { label: tt("Neues TÜV-Datum (TT.MM.JJJJ)"), platzhalter: "TT.MM.JJJJ" } }),   // Audit 09-M5 (30.10.2026)
@@ -1586,8 +1586,8 @@ function WartungTab({ fp, toast, nurLesen = false }) {
                   <b className="kf-item-t"><LinienIcon name={f.typ === "bus" ? "truck" : "auto"} size={18} className="zeile-ic" /> {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
                   <span className={"kf-chip " + tuev.farbe}>
                     {tuev.stufe === "abgelaufen"
-                      ? `TÜV ${tt("abgelaufen")} · ${Math.abs(tuev.tage)} ${tt("Tage überfällig")}`
-                      : `TÜV ${tt("in")} ${tuev.tage} ${tt("Tagen")}`}
+                      ? `TÜV ${tt("abgelaufen")} · ${tt(ueberfaelligWort(tuev.tage))}`
+                      : `TÜV ${tt(inTagenWort(tuev.tage))}`}
                   </span>
                   <span className="grow" />
                   <span className="kf-chip grau">📅 {tagLbl(f.tuevBis)}</span>
@@ -1620,7 +1620,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
                       <td className="b" data-label={tt("Fahrzeug")}>{f.typ === "bus" ? "🚐 " : "🚗 "}{f.kennzeichen}{f.name ? " · " + f.name : ""}</td>
                       <td data-label={tt("Status")}><span className={"kf-chip " + statusInfo(f.status).farbe}>{tt(statusInfo(f.status).label)}</span></td>
                       <td data-label={tt("TÜV bis")}>{tagLbl(f.tuevBis)}</td>
-                      <td data-label={tt("Erinnerung")} data-anker="fuhrpark-tuev-waechter" data-id={f.id}>{w && <span className={"kf-chip " + w.farbe}>{w.stufe === "ok" ? "✓ " + tt("in Ordnung") : w.stufe === "abgelaufen" ? tt("abgelaufen") : `${w.tage} ${tt("Tage")}`}</span>}</td>
+                      <td data-label={tt("Erinnerung")} data-anker="fuhrpark-tuev-waechter" data-id={f.id}>{w && <span className={"kf-chip " + w.farbe}>{w.stufe === "ok" ? "✓ " + tt("in Ordnung") : w.stufe === "abgelaufen" ? tt("abgelaufen") : tt(tageZahl(w.tage))}</span>}</td>
                     </tr>
                   );
                 })}
@@ -1651,7 +1651,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
                   <div className="kf-item-h">
                     <b className="kf-item-t">{info.ic} {tt(ereignisTypLabel(e.typ))} · {e.kennzeichen}</b>
                     {zl && zl.kuenftig &&
-                      <span className="kf-chip orange">⏳ {tt("geplant")} · {tt("in")} {zl.tage} {tt("Tagen")}</span>}
+                      <span className="kf-chip orange">⏳ {tt("geplant")} · {tt(inTagenWort(zl.tage))}</span>}
                     <span className="grow" />
                     <span className="kf-chip grau">📅 {tagLbl(e.datum)}</span>
                     {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
@@ -1849,7 +1849,7 @@ function EreignisseTab({ fp, toast }) {
                 <div className="kf-item-h">
                   <b className="kf-item-t">{info.ic} {tt(ereignisTypLabel(e.typ))} · {e.kennzeichen}{e.fahrzeugName ? " · " + e.fahrzeugName : ""}</b>
                   {zl && zl.kuenftig &&
-                    <span className="kf-chip orange">⏳ {tt("geplant")} · {tt("in")} {zl.tage} {tt("Tagen")}</span>}
+                    <span className="kf-chip orange">⏳ {tt("geplant")} · {tt(inTagenWort(zl.tage))}</span>}
                   <span className="grow" />
                   <span className="kf-chip grau">📅 {tagLbl(e.datum)}</span>
                   {e.kosten > 0 && <span className="kf-chip blau">{euro(e.kosten)}</span>}
