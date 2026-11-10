@@ -1665,3 +1665,30 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
    le rond du haut se touche pour choisir la photo (📷, puis la photo recadrée). */
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-ng-kopf .km-ng-bild{cursor:pointer;flex:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-ng-kopf .km-ng-bild:hover{filter:brightness(1.06)}
+
+/* §57 · HOTFIX Wilfrid, 10.11 (capture du téléphone : « corrige le css ») —
+   (1) sans message épinglé, la bande de l'épinglé (#pinned, 48 px en plein écran) restait vide sous l'en-tête : elle se retire ;
+   (2) la Sprachnachricht : 64 barres × (2 px + 2 px) = 256 px ne tenaient pas dans la bulle du téléphone (≈ 185 px) et l'onde
+       passait sous « 0:05 » et « 1× ». Les barres s'amincissent (1 px d'écart, 1 px minimum) et l'onde ne déborde plus. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #pinned:not(:has(.pinbar)){display:none;min-height:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .bub [data-kaudio-blase] .dta-welle{gap:1px;overflow:hidden;min-width:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .bub [data-kaudio-blase] .dta-welle i{min-width:1px;max-width:3px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .bub [data-kaudio-blase] .dta-meta{flex:0 0 auto;white-space:nowrap}
+
+/* §58 · HOTFIX Wilfrid, 10.11 (capture : la zone de saisie entourée, « corrige, c'est pas premium ») — au téléphone :
+   (1) en plein écran, fil ouvert, le rond « J » de Josan flottait à côté du micro (la barre du bas qui le portait est
+       retirée, §54) et serrait la pilule : il se range tant qu'un fil est ouvert (il revient avec la liste) ;
+   (2) les sortes de message (Nachricht, Frage, Aufgabe…) : de petites pastilles de verre, fines et alignées, la rangée
+       glisse au doigt et s'estompe à droite au lieu de trancher un mot ; (3) des marges régulières, l'encoche du bas respectée. */
+@media (max-width:760px){
+  html[data-komm-voll] body:has(#komm-maquette .app[data-view="thread"]) [data-anker="josan-knopf"]{display:none}
+  html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #form{padding:6px 8px calc(8px + env(safe-area-inset-bottom,0px))}
+}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow{padding:0;gap:8px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types{display:flex;gap:6px;padding:2px 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types::-webkit-scrollbar{display:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:30px;min-height:30px;padding:0 12px;border:1px solid var(--wa-pille-rand);border-radius:999px;background:color-mix(in srgb,var(--wa-feld) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:none;color:var(--wa-tx);font-size:13px;font-weight:500;letter-spacing:0;white-space:nowrap}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button svg{width:15px;height:15px;color:var(--wa-meta)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button[aria-pressed="true"]{border-color:transparent;background:var(--km-an);color:var(--km-an-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button[aria-pressed="true"] svg{color:var(--km-an-tx)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #form .types>button.urgb[aria-pressed="true"]{background:color-mix(in srgb,var(--st-gefahr,#d93025) 14%,var(--wa-feld));color:var(--st-gefahr,#d93025)}
