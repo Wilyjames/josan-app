@@ -7,7 +7,7 @@
 //    · il est prêt → on ferme, et on garde la photo ;
 //    · il est fermé → on montre la photo, et l'écart s'il a bougé.
 // ============================================================
-import { useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState, useRef } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
@@ -21,7 +21,7 @@ import { C } from "../../../styles.js"; import { leseZustand } from "../../../li
 // bestaetigung-kacheln A1-2, § E point 2). Il l'importe maintenant.
 import { frage } from "../../../lib/frage.js"; import { logEreignis } from "../../../lib/verlauf.js"; import { lohnAusgleich, abschlussVorher } from "../../lohn/lohnAusgleich.js";   // LN-ABGLEICH : bereits ausgezahlt / Ausgleich
 import { rechteDienst } from "../../../lib/dienste.js";
-import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz } from "../dialogTexte.js";   // 17-M1/M2/M3
+import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js"; import { wiederOeffnenText, grundBeiErzwungen, schliessenNotiz, nurEinmal } from "../dialogTexte.js";   // 17-M1/M2/M3
 import { abschlussRepository, archivMeldung, ABSCHLUSS_KEY } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss, abschlussFehlerText, stundenText,
   // S99 (06.09) : « quels mois sont fermés ? » — voir le bloc du même nom
@@ -109,7 +109,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   ausgleichEigen = null, bezahltAlt = null }) {
   const [busy, setBusy] = useState(false); const [archivStand, setArchivStand] = useState(null); // AUDIT 17-H2 : les livres du mois après la clôture (`archivFolgen`)
   const [grund, setGrund] = useState("");
-  const [oeffnenOffen, setOeffnenOffen] = useState(false);
+  const [oeffnenOffen, setOeffnenOffen] = useState(false); const geste = useRef(false);   // rev 11.11 : un double tap ne pose pas deux questions (busy ne tombe qu'APRÈS la question)
 
   // §14.2 — fermer un mois est un droit comme un autre : il se lit et se
   // regle dans la matrice, il ne se recopie pas dans un composant.
@@ -330,9 +330,9 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             {darfSchliessen && !nurZustand && !monatLaeuftNoch(monat, heuteIso()) && (
               <div className="kf-beleg-row" style={{ marginTop: 10 }}>
                 {pruefung && pruefung.bereit
-                  ? <button className="btn-prim" disabled={busy} data-anker="lohn-abschluss-schliessen" onClick={() => schliessen(false)}>
+                  ? <button className="btn-prim" disabled={busy} data-anker="lohn-abschluss-schliessen" onClick={() => nurEinmal(geste, () => schliessen(false))}>
                     🔒 {tt("Monat schließen")}</button>
-                  : <button className="btn-ghost" disabled={busy} data-anker="lohn-abschluss-erzwungen" onClick={() => schliessen(true)}
+                  : <button className="btn-ghost" disabled={busy} data-anker="lohn-abschluss-erzwungen" onClick={() => nurEinmal(geste, () => schliessen(true))}
                     title={tt("Der Monat wird geschlossen, obwohl noch Punkte offen sind. Das wird festgehalten.")}>
                     🔒 {tt("Trotzdem schließen")}</button>}
                 {pruefung && !pruefung.bereit &&
@@ -374,7 +374,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             ============================================================ */}
         {geschlossen && (
           <>
-            {ab.schnappschuss ? <>
+            {ab.schnappschuss && ab.schnappschuss.lohn ? <>
             {/* 05.09.2026 — PREMIUM §5.3 : ces chiffres se comparent l'un à
                 l'autre, donc ils sont à CHASSE FIXE. `lohn-summen` n'est qu'un
                 ancrage de territoire — `kf-lt-betraege` reste en place. */}
@@ -424,7 +424,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 {" "}({abweichung.auszahlungDifferenz > 0 ? "+" : ""}{euro(abweichung.auszahlungDifferenz)}).
                 {" "}{tt("Bitte erklären oder Monat neu abschließen.")}
               </div>}
-            {abweichung && !abweichung.auffaellig &&
+            {abweichung && !abweichung.auffaellig && (abweichung.damals != null || abweichung.auszahlungDifferenz != null) &&
               <div className="hint" style={{ color: C.green }}>
                 ✓ {tt("Unverändert seit dem Abschluss.")}</div>}
             {/* Une photo prise avant le n°240 n'a pas de versé. Le dire, plutôt
@@ -449,7 +449,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                   <textarea className="inp ta" rows={3} value={grund} data-anker="lohn-abschluss-oeffnen-grund" data-id={monat}
                     onChange={(e) => setGrund(e.target.value)} />
                 </label>
-                <button className="btn-ghost sm" disabled={busy || !grund.trim()} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={oeffnen}>
+                <button className="btn-ghost sm" disabled={busy || !grund.trim()} data-anker="lohn-abschluss-oeffnen-bestaetigen" data-id={monat} onClick={() => nurEinmal(geste, oeffnen)}>
                   {tt("Öffnen")}</button>
               </div>
             )}

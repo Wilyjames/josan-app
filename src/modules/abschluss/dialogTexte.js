@@ -42,3 +42,13 @@ export function schliessenNotiz(antwort, erzwungen) {
   const grund = String(antwort.text == null ? "" : antwort.text).trim();
   return grund ? grund : false;
 }
+
+/** Revue 11.11 — UN GESTE À LA FOIS. `busy` ne tombe qu'APRÈS la question
+ *  (`frage`) : un double tap sur « Monat schließen » posait deux questions, et
+ *  la seconde confirmée finissait sur « Monat ist bereits geschlossen ». Tant
+ *  qu'un geste de ce panneau court (`ref.current`), le suivant est ignoré. */
+export async function nurEinmal(ref, fn) {
+  if (!ref || ref.current) return undefined;
+  ref.current = true;
+  try { return await fn(); } finally { ref.current = false; }
+}
