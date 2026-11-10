@@ -6230,7 +6230,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   // veille toute la semaine, pas seulement le lundi.
   const tag=week?berlinTageDiff(week.monday,now):null;
   const E=week?weekEinsaetze(week):[];
-  const heute=E.filter(e=>e.tag===tag).sort((a,b)=>(a.von||"").localeCompare(b.von||""));
+  const heute=E.filter(e=>e.tag===tag&&geplanteSchicht(e)&&!istKeinName(e.name)).sort((a,b)=>(a.von||"").localeCompare(b.von||""));
   const S=week?computeWeek(week):null;
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
   // Décision 18.07 : l'alerte « Ruhezeit < 11 h » a été retirée du Cockpit

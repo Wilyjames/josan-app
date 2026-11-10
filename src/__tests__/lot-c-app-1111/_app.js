@@ -34,3 +34,56 @@ export function zustand(start) {
   z.setzen = (x) => { z.rufe.push(x); z.wert = typeof x === "function" ? x(z.wert) : x; };
   return z;
 }
+
+// ---------- JSX : un élément d'App.jsx, extrait par son contenu, exécuté tel quel ----------
+/** Le texte de l'élément JSX qui commence par `<Name` à partir de (ligne, colonne) : jusqu'à son `/>`
+ *  ou à la fin de sa balise ouvrante `>` (`nurKopf`), accolades et chaînes respectées. */
+export function jsxElementAb(zeilenIndex, spalte, { nurKopf = false } = {}) {
+  const text = APP.slice(zeilenIndex, zeilenIndex + 80).join("\n").slice(spalte);
+  let tiefe = 0, zeichen = null;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (zeichen) { if (c === "\\") i++; else if (c === zeichen) zeichen = null; continue; }
+    if (tiefe > 0 && c === "/" && text[i + 1] === "/") { while (i < text.length && text[i] !== "\n") i++; continue; }   // commentaire de ligne dans du code
+    if (tiefe > 0 && c === "/" && text[i + 1] === "*") { i = text.indexOf("*/", i) + 1; continue; }
+    if (c === '"' || c === "'" || c === "`") { zeichen = c; continue; }
+    if (c === "{") tiefe++;
+    else if (c === "}") tiefe--;
+    else if (tiefe === 0 && c === "/" && text[i + 1] === ">") return text.slice(0, i + 2);
+    else if (tiefe === 0 && c === ">" && text[i - 1] !== "=" && nurKopf) return text.slice(0, i) + "/>";
+  }
+  throw new Error("élément JSX sans fin");
+}
+/** L'UNIQUE élément `<Name …>` d'App.jsx dont le texte contient `merkmal`. */
+export function jsxElement(name, merkmal, opt) {
+  const treffer = [];
+  for (let i = 0; i < APP.length; i++) {
+    let s = -1;
+    while ((s = APP[i].indexOf("<" + name, s + 1)) >= 0) {
+      const nach = APP[i][s + name.length + 1];
+      if (nach && /[A-Za-z0-9_.]/.test(nach)) continue;
+      let el; try { el = jsxElementAb(i, s, opt); } catch { continue; }
+      if (el.includes(merkmal)) treffer.push(el);
+    }
+  }
+  if (treffer.length !== 1) throw new Error(`<${name}> avec « ${merkmal} » : ${treffer.length} éléments dans App.jsx (attendu : 1)`);
+  return treffer[0];
+}
+/** Un nom que le banc ne fournit pas : appelable, indexable, sans effet. */
+export function stumm() {
+  const f = function () { return p; };
+  const p = new Proxy(f, { get: (_t, k) => (k === Symbol.toPrimitive ? () => "" : k === "then" ? undefined : p), apply: () => p, has: () => true });
+  return p;
+}
+/** Exécute une expression JSX d'App.jsx : rend { typ, props, kinder }. Les noms absents de `namen` sont muets. */
+export async function jsxAusfuehren(jsx, namen = {}) {
+  const { transformWithOxc } = await import("vite");
+  const r = await transformWithOxc(`__r=(${jsx});`, "stueck.jsx", { jsx: { runtime: "classic", pragma: "__h", pragmaFrag: "__F" } });
+  const h = (typ, props, ...kinder) => ({ typ, props: props || {}, kinder });
+  const eigen = { ...namen, __h: h, __F: "fragment", __r: undefined };
+  const leise = stumm();
+  const welt = new Proxy(eigen, { has: () => true, get: (t, k) => (k === Symbol.unscopables ? undefined : k in t ? t[k] : leise), set: (t, k, v) => { t[k] = v; return true; } });
+  // eslint-disable-next-line no-new-func
+  new Function("__welt", `with(__welt){${r.code}}`)(welt);
+  return eigen.__r;
+}
