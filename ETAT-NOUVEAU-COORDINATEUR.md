@@ -395,3 +395,9 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - En STAGING, prod sur phrase de Wilfrid (ordre) : 112400 (noms complets), 112500 (nom affiché Dispo), 112200 (modifier un message), 112300 (épingler / Favoriten ; « erledigt » = Archiviert, décision A).
 - Commits KOMM-12 à prendre à la pose : 1d3997fa01, b81f0d5745, 7e5724f8d9, d166fb26b3, 498054dacb, d6da42609f (ou la tête d6da42609f entière une fois les 4 posées) ; puis manifest.
 - À rappeler à Wilfrid après 112500 : saisir le nom du compte Dispo « T. Yaffo » dans Team › Profil (nom gardé hors dépôt).
+
+## Veille 10.11 06:46Z (A)
+- Prod : TRAIN 18 (hotfix Team) @23cb4baff2, index P-ERJNbE. Train 17 @34b53e1d19 (B0BsEmTP) : noms complets, nom Dispo, modifier, épingler/Favoriten.
+- 112400, 112500, 112200, 112300 : PROD (phrase de Wilfrid 06:0xZ), manifest réécrit. Aucune migration en attente.
+- À rappeler à Wilfrid : saisir le nom du compte Dispo « T. Yaffo » dans Team › Profil › Namen der Disposition (nom réel gardé hors dépôt).
+- KOMM-12 actif sur Team (base coord/train-ecrans-5). B : rien en file. C sans usage.
