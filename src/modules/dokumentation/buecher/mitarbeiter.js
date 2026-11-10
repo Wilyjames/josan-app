@@ -16,7 +16,7 @@
 //  règle « Abgerechnet als » n'écarte rien : ses Schichten sont celles où il
 //  est gemeldet ou abgerechnet (vue « durchfuehrung », non stricte).
 // ============================================================
-import { neuesBuch, objekt, postenTabelle, clean, anlagenSammeln } from "./_gemeinsam.js";
+import { neuesBuch, objekt, postenTabelle, clean, anlagenSammeln, untertitel } from "./_gemeinsam.js";
 
 // ============================================================
 //  DÉCISION ⑩ — LA MITARBEITER-CHRONIK POUR LA DIRECTION.
@@ -68,7 +68,7 @@ export function mitarbeiterChronik(welt, { spanne } = {}) {
     const b = B[id];
     if (!b || b.leer) continue;
     const bloecke = [postenTabelle(`Auf einen Blick — ${labels[id] || id}`, (b.kennzahlen || []).map((k) => [k.label, k.wert == null ? "—" : String(k.wert)]))];
-    for (const o of b.objekte || []) for (const bl of o.bloecke || []) bloecke.push(bl);
+    for (const o of b.objekte || []) { if (clean(o.titel)) bloecke.push(untertitel(o.titel, o.untertitel)); for (const bl of o.bloecke || []) bloecke.push(bl); }   // rev-dokumentation 5 · TRANCHÉ (délégation du 10.11) : chaque objet garde son titre (la Baustelle, le Fahrzeug…) — n°19 de l'audit
     objekte.push(objekt({ art: "abteilung", id, titel: labels[id] || id, bloecke }));
     for (const a of b.auffaelligkeiten || []) auff.push(a);
     for (const o of b.offen || []) offen.push(o);
