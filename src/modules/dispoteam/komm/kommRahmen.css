@@ -1726,3 +1726,16 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow:has(#camBtn)>.field{padding-right:44px}
   #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>#camBtn{margin:0 4px 4px -44px}
 }
+
+/* §59 · TEAM CONFORT 2 (Wilfrid, 10.11 : « Bouton Josan : au téléphone, il est masqué tant qu'une conversation est ouverte.
+   C'est voulu, mais on n'y a plus accès pendant qu'on écrit. ») — le rond flottant reste masqué (il ne recouvre ni la saisie
+   ni le clavier), et l'en-tête du fil porte une petite entrée « Josan » (team.kopf.josan, 44 px) qui ouvre le MÊME tiroir.
+   Elle n'est montrée QUE là où le rond est masqué : les deux règles ci-dessous reprennent, média pour média, celles de
+   MJ-K2b (sous 430 px de haut) et du §58 (plein écran, ≤ 760 px). Ailleurs (bureau, liste) : rien, pas de doublon. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-josan-kopf{display:none;flex:0 0 auto;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;align-items:center;justify-content:center;color:var(--akzent)}
+@media (max-height:430px){
+  body:has([data-anker="josan-knopf"]):has(#komm-maquette .app[data-view="thread"]) #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-josan-kopf{display:inline-flex}
+}
+@media (max-width:760px){
+  html[data-komm-voll] body:has([data-anker="josan-knopf"]):has(#komm-maquette .app[data-view="thread"]) #komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-josan-kopf{display:inline-flex}
+}

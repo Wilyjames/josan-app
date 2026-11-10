@@ -8,7 +8,7 @@
 //  Reaktionen, Zitat, Audio dieselben bleiben), die Haken der Gruppe, die
 //  Liste « Gelesen von / Zugestellt an », die Zahl der Ungelesenen.
 // ============================================================
-import { DEMO, sGet, sSet } from "../../lib/storage.js";
+import { DEMO, sGet, sSet } from "../../lib/storage.js"; import { dispoGruppeSchlank } from "../chat/bilderSchlank.js";
 import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-2 : monde « komm » (DEV)
 import { personName } from "../../lib/roles.js";
 import { em, kennungen, istTestkonto, uhrzeit, verweisNorm, TITEL_MAX } from "./logic.js";
@@ -230,7 +230,7 @@ const rpc = async (name, args) => {
   return data;
 };
 const server = {
-  lesen: () => rpc("dispo_gruppe_lesen", {}),
+  lesen: () => dispoGruppeSchlank(rpc),   // TEAM CONFORT 1 : sans la photo si le serveur le sait (20261110111000), dispo_gruppe_lesen sinon
   senden: (_ich, id, inhalt) => rpc("dispo_gruppe_senden", { p_id: id, p_inhalt: inhalt }),
   vermerken: (_ich, ids, gelesen) => rpc("dispo_gruppe_vermerken", { p_ids: ids, p_gelesen: !!gelesen }),
   reagieren: (_ich, id, emoji) => rpc("dispo_gruppe_reagieren", { p_id: id, p_emoji: emoji }),
