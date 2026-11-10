@@ -16,7 +16,7 @@
 //  (build : VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=sb_publishable_bank
 //   VITE_MA_SCHLANK=aus, vite build --outDir <dossier>, puis `__BUILD__` remplacé dans sw.js).
 //  Le processus Node DOIT tourner en TZ=UTC : le monde de banc compte les lundis en
-//  millisecondes et glisse d'un jour au passage à l'heure d'hiver sinon (welt.mjs:92).
+//  millisecondes et glisse d'un jour au passage à l'heure d'hiver sinon (welt.mjs:103).
 //  Code : 0 vert ; 1 rouge ; 2 banc cassé.
 import fs from "node:fs";
 import http from "node:http";
