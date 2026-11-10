@@ -427,3 +427,11 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 - Prod : TRAIN 25 @f4a939907b, index BP-4t8fd (audit paie/Urlaub : B1 Urlaub, B1 Lohn, écrans M1/M2, M+m). Les 2 BLOQUANTS de l'audit sont en prod.
 - En cours : lot a/audit-fix-reste-1011 (fenêtre paie, base 9e51b34016) : RESTE-APPJSX, Urlaub M1 démo, textes décideurs, Monatsende/dokumentation → train 26.
 - Dette : droit antraege.vorschuss_betrag_sehen (migration future) ; Lohn m3 démo seule.
+
+## PASSATION 10.11 ~16:25Z (A → autre compte, ordre de Wilfrid : « c'est l'autre compte qui va faire le train 27 et 28 »)
+- PROD : train 25 @f4a939907b, index BP-4t8fd. Train 26 (KOMM-12 hotfix 9, claude/komm-12-b 95c3f9209f, CSS seul) en banc chez A, déploiement par A ; tête à lire sur origin/coord/train-ecrans-5.
+- TRAIN 27 (à toi) : a/audit-fix-reste-1011 (base 9e51b34016 ; 9 commits au 16:18Z, LN m5 restant ; seule fenêtre autorisée dans App.jsx). Contenu : LN m1 Baustelle archivable, LN m5, Écrans m1/m2/m9/m10, Urlaub M1 démo, textes décideurs, Monatsende/dokumentation porte Lohn M1.
+  · Pièges : (1) src bouge → recale-un-passage.mjs . <fichier cité par kontrollen.mjs> <base>, puis kette (sinon kontrollen ⑦) ; (2) audit-schirm-rendu ⑨ : composant neuf qui rend null → VIDE_PAR_DESSEIN ; (3) v10.ladewache ⑦ : écouteur pointerdown global neuf → inscrit après relecture ; (4) bancs perf/pglite rouges sous charge → rejouer seuls ; banc ciblé --maxWorkers=4 --reporter=json.
+- TRAIN 28 (à toi) : module « Mietmaterial » (demande de Wilfrid du 10.11) construit par un agent de A sur a/miet-material-1011 (base f4a939907b), dans src/modules/material, sans migration de préférence ; sinon plan décrit, aucune migration écrite. Toute migration : staging puis prod sur phrase explicite de Wilfrid.
+- KOMM-12 (session_016ocQJXuHapbozsQyreKeet) livre sur claude/komm-12-b. 20261110110000 posée en prod ; prochain numéro libre 20261110110100.
+- Dettes : droit antraege.vorschuss_betrag_sehen (migration future) ; Lohn m3 démo seule ; s1-waechter minuit Berlin/UTC ; LIENS-LAUF-4.json 53,5 Mo.
