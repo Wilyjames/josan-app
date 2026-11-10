@@ -310,7 +310,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
       </div>
       <Blatt offen={!!offen} onClose={() => setTagId(null)} label={tt("Tag")}>
         {offen && <TagBlatt r={offen} zu={!!zu[monthKey(offen.e.date)]} nurLesen={nurLesen} onClose={() => setTagId(null)}
-          onPlan={onZuSchicht ? () => { setTagId(null); onZuSchicht(offen.ziel); } : null} />}
+          onPlan={onZuSchicht ? (abschnitt) => { setTagId(null); /* P002-9 : « Zeiten erfassen » vise la saisie d'Ist */ onZuSchicht(abschnitt === "ist" ? { ...offen.ziel, abschnitt } : offen.ziel); } : null} />}
       </Blatt>
     </div>
   );
@@ -324,8 +324,8 @@ export function TagBlatt({ r, zu, nurLesen = false, onClose, onPlan }) {
   // Sous la vue empruntée (nurLesen) : aucune invitation à saisir — seulement voir la Schicht dans le Plan (lecture).
   const fuss = nurLesen ? (onPlan ? <button className="mx-btn line" data-anker="ma-stunden-tag-lesen" onClick={onPlan}>{KAL}{tt("Im Plan öffnen")}</button> : null)
     : r.geplant ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{KAL}{tt("Im Plan öffnen")}</button>
-    : r.src !== "plan" && !zu && !r.korr ? <button className="mx-btn line" onClick={onPlan || undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{KAL}{tt("Im Plan öffnen, um die Zeiten zu korrigieren")}</button>
-      : r.src === "plan" && !zu ? <button className="mx-btn pri" onClick={onPlan || undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{UHR}{tt("Zeiten erfassen")}</button> : null;
+    : r.src !== "plan" && !zu && !r.korr ? <button className="mx-btn line" onClick={onPlan ? () => onPlan("ist") : undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{KAL}{tt("Im Plan öffnen, um die Zeiten zu korrigieren")}</button>
+      : r.src === "plan" && !zu ? <button className="mx-btn pri" onClick={onPlan ? () => onPlan("ist") : undefined} disabled={!onPlan} title={onPlan ? "" : tt("Der Plan ist von hier aus nicht erreichbar")}>{UHR}{tt("Zeiten erfassen")}</button> : null;
   return (<>
     <BlattKopf icon={UHR} c="gold" t={`${r.d}., ${r.n}.${r.m}.${r.j}`} s={`${r.site}${r.fn ? " · " + r.fn : ""}`} onClose={onClose} />
     <div className="mx-sh-b">

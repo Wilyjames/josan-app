@@ -8,7 +8,7 @@
 //  Render kann, steht in planGesten.js (gleiche Schreibwege).
 //  Was die Palette zeigt und nirgends herkommt : leer + MQ2_MANQUE_PLAN.
 // ============================================================
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useBreit } from "../breit.js";
 import { Blatt } from "../Blatt.jsx";
@@ -127,7 +127,6 @@ const nacht = (e) => !!(e.von && e.bis && e.bis < e.von);
 // audit 11.11 : `kopieren` vit dans planGesten.js — « Kopiert » seulement une fois le texte pris par le presse-papiers
 // (avant : dit tout de suite, même refusé ; sans presse-papiers, le bouton ne répondait pas).
 
-
 export function Plan({ k }) {
   mq2StilEinsetzen();
   const { data, name, me, week, wi, abs, toast, nurLesen, wocheFreigegeben, eins, all, best, bstBusy, karten,
@@ -136,11 +135,11 @@ export function Plan({ k }) {
   const [notfall, setNotfall] = useState(false);
   const breit = useBreit();
   // Deep-link der Glocke (wie MaPlan) : das Ziel öffnet sein Blatt, einmal je Ziel (t).
-  const [zielT, setZielT] = useState(null);
+  const [zielT, setZielT] = useState(null); const [zielIst, setZielIst] = useState(null);   // P002-9 : la Schicht dont la saisie d'Ist est demandée (Stunden)
   if (schichtZiel && schichtZiel.block != null && schichtZiel.t !== zielT) {
     setZielT(schichtZiel.t);
     const e = eins.find((x) => x.block === schichtZiel.block && x.tag === schichtZiel.tag);
-    if (e) setOffen(e.id);
+    if (e) { setOffen(e.id); setZielIst(schichtZiel.abschnitt === "ist" ? e.id : null); }
   }
 
   const heuteIso = isoDay(new Date());
@@ -294,14 +293,14 @@ export function Plan({ k }) {
         {rechts && (
           <div className="mx-col">
             <div className="mx-card" data-anker="ma-plan-detail">
-              <SchichtBlatt key={rechts.id} e={rechts} k={k} bst={bstVon(rechts)} m={sm(rechts)} abw={abwesend(rechts)}
+              <SchichtBlatt key={rechts.id} e={rechts} k={k} istZiel={zielIst === rechts.id} bst={bstVon(rechts)} m={sm(rechts)} abw={abwesend(rechts)}
                 gesperrt={gesperrt} onNotfall={() => setNotfall(true)} />
             </div>
           </div>
         )}
       </div>
       <Blatt offen={!!offenE} onClose={() => setOffen(null)} label={tt("Schicht")}>
-        {offenE && <SchichtBlatt e={offenE} k={k} bst={bstVon(offenE)} m={sm(offenE)} abw={abwesend(offenE)}
+        {offenE && <SchichtBlatt e={offenE} k={k} istZiel={zielIst === offenE.id} bst={bstVon(offenE)} m={sm(offenE)} abw={abwesend(offenE)}
           gesperrt={gesperrt} onClose={() => setOffen(null)} onNotfall={() => { setOffen(null); setNotfall(true); }} />}
       </Blatt>
       <Blatt offen={notfall} onClose={() => setNotfall(false)} label={tt("Notfall")}>
@@ -520,7 +519,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
   );
 }
 
-function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
+function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel = false }) {
   const { week, data, all, name, me, toast, nurLesen, ist, saveIst, anwesen, mutiereAnwesen, psaq, setPsaq,
     lnState, setLnState, setLnForm, lnMonatZu, setMsgs, setProb, setPtxt, antworte, slots = {} } = k;
   const d = e.tag;
@@ -534,7 +533,8 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const binSakra = !!(sak && gleicherName(sak.name, name));
   const geplant = geplanteSchicht(e);
-  const [istAuf, setIstAuf] = useState(false);
+  const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null);   // P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
+  useEffect(() => { if (istZiel && istRef.current && typeof istRef.current.scrollIntoView === "function") { setIstAuf(true); istRef.current.scrollIntoView({ block: "center" }); } }, [istZiel]);
   const [von, setVon] = useState(() => hhmm((ist[e.id] && ist[e.id].von) || e.von || ""));
   const [bis, setBis] = useState(() => hhmm((ist[e.id] && ist[e.id].bis) || e.bis || ""));
   const psa = useMemo(() => psaFuer(data.stammdaten, e.funktion, e.zweitfunktion), [data, e]);
@@ -703,7 +703,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall }) {
               <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => setIstAuf((v) => !v)}>{istAuf ? tt("schließen") : tt("Zeiten erfassen")}</button>
             </div>
             {istAuf && (
-              <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id}>
+              <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id} ref={istRef}>
                 <label className="mx-fld">{tt("von")}<ZeitFeld className="mx-q-zeit" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
                 <label className="mx-fld">{tt("bis")}<ZeitFeld className="mx-q-zeit" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
                 <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).then((ok) => { if (ok === false) setIstAuf(true); }).catch((err) => console.warn("[ma] Ist-Zeit", err)); /* P002-8 : refusée (heure illisible, ou la porte rend false), la saisie reste ouverte */ if (istHM(von) && istHM(bis)) setIstAuf(false); }}>{tt("speichern")}</button>
