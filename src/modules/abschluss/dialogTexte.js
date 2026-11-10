@@ -43,6 +43,19 @@ export function schliessenNotiz(antwort, erzwungen) {
   return grund ? grund : false;
 }
 
+// ============================================================
+//  11.11.2026 · mod-abschluss F5 — LE MOTIF APPARTIENT À SON MOIS.
+//
+//  Le panneau n'est pas remonté quand on passe ‹ mois › : le formulaire
+//  « Monat wieder öffnen » ouvert sur septembre, motif déjà tapé, restait
+//  ouvert AVEC CE MOTIF sur août (clos lui aussi) — un tap sur « Öffnen »
+//  rouvrait août avec la raison de septembre. Un état saisi porte désormais
+//  le mois pour lequel il a été saisi ; sur un autre mois il vaut `leer`.
+// ============================================================
+export function feldFuerMonat(satz, monat, leer) {
+  return satz && satz.monat === monat ? satz.wert : leer;
+}
+
 /** Revue 11.11 — UN GESTE À LA FOIS. `busy` ne tombe qu'APRÈS la question
  *  (`frage`) : un double tap sur « Monat schließen » posait deux questions, et
  *  la seconde confirmée finissait sur « Monat ist bereits geschlossen ». Tant

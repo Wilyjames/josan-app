@@ -183,7 +183,7 @@ const kv = {
 
   async fuerMonat(monat) {
     const S = await sGet(ABSCHLUSS_KEY, {});
-    return (S || {})[monat] || null;
+    return (S || {})[String(monat == null ? "" : monat).trim()] || null;   // 11.11.2026 · mod-abschluss F3 : « 2026-08 » et « 2026-08 » entouré d'espaces sont le MÊME mois
   },
 
   /** FERMER le mois. `erzwungen` : on ferme malgré des points ouverts — c'est
@@ -195,7 +195,7 @@ const kv = {
   // interdit. Le paramètre RESTE (il est lu), il n'a plus de défaut : la
   // signature dit désormais la même chose que le corps.
   async schliessen({ monat, schnappschuss, akteur, erzwungen = false, notiz, rolle, schreibRechte = null, hintergrund = false }) {
-    const rf = rolleFehler(rolle, schreibRechte);
+    const rf = rolleFehler(rolle, schreibRechte); monat = String(monat == null ? "" : monat).trim();   // mod-abschluss F3 : la forme était jugée sur le mois NETTOYÉ, le verrou posé sous la clé BRUTE — un verrou que personne ne lit
     if (rf) throw new Error(rf);
     const fehler = abschlussFehler({ monat }) || zukunftFehler(monat);
     if (fehler) throw new Error(fehler);
@@ -243,12 +243,12 @@ const kv = {
     // `buero_monat_geschlossen`) : on écrit dans le MÊME domaine, puisque
     // c'est le mois de PAIE qu'on fige — le journal universel le nomme et
     // l'icône du domaine existe déjà.
-    await logEreignis({
+    try { await logEreignis({   // 11.11.2026 · mod-abschluss F4 : le verrou est ÉCRIT ; un journal en panne ne le défait pas et ne retient ni la cloche ni les livres (la trace reste dans `verlauf` du mois)
       domaene: "lohn", aktion: "lohn_monat_geschlossen", akteur: akteur || null,
       ref: monat, vorher: alt ? alt.status || "offen" : "offen", nachher: "geschlossen",
       grund: neu.notiz || null,
       details: { erzwungen: !!erzwungen, offenBeimSchliessen: (schnappschuss && schnappschuss.offenBeimSchliessen) ?? null },
-    });
+    }); } catch (e) { console.warn("[abschluss] Verlauf", e); }
     // DÉCISION 10 — la cloche, ici et seulement ici. Deux destinataires nommés
     // par Wilfrid ; deux ids déterministes, pour qu'un mois refermé remplace
     // son avis au lieu d'en empiler un second.
@@ -299,7 +299,7 @@ const kv = {
   // 03.09.2026 — même correction qu'à `schliessen` ci-dessus (Q29) : rouvrir
   // un mois de paie est le geste JUMEAU de le fermer, il passe par la même
   // `rolleFehler`, il perd donc le même défaut de paramètre.
-  async oeffnen({ monat, grund, akteur, rolle, schreibRechte = null }) {
+  async oeffnen({ monat, grund, akteur, rolle, schreibRechte = null }) { monat = String(monat == null ? "" : monat).trim();   // mod-abschluss F3
     const rf = rolleFehler(rolle, schreibRechte);
     if (rf) throw new Error(rf);
     const S = await sGet(ABSCHLUSS_KEY, {});
@@ -360,7 +360,7 @@ const kv = {
     };
     await sSet(ABSCHLUSS_KEY, { ...(S || {}), [monat]: neu });
     // n°158 — lever un verrou est une décision : elle sort du module.
-    await logEreignis({
+    try { await logEreignis({   // mod-abschluss F4 : idem — le mois EST rouvert, la cloche doit partir
       domaene: "lohn", aktion: "lohn_monat_wieder_geoeffnet", akteur: akteur || null,
       ref: monat, vorher: "geschlossen", nachher: "offen", grund: String(grund).trim(),
       details: { geschlossenVon: alt.geschlossenVon || null, geschlossenAm: alt.geschlossenAm || null,
@@ -369,7 +369,7 @@ const kv = {
         // n'y en a pas, elle le dit aussi : c'est la moitié qui manque le plus
         // souvent aux journaux.
         sicherungVom, sicherungFehler },
-    });
+    }); } catch (e) { console.warn("[abschluss] Verlauf", e); }
     // 23.09.2026 (Gate Sweep ⑩) — ET CEUX QUI ONT APPRIS LA CLÔTURE APPRENNENT
     // LA RÉOUVERTURE. La Geschäftsführung et la Lohnbuchhaltung ont reçu
     // « Lohnmonat geschlossen » ; le mois rouvert, cette cloche affirmait un
