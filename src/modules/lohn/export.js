@@ -8,7 +8,7 @@ import { tt } from "../../i18n.js";
 import { dateLabel, DAYS_S } from "../../lib/dates.js";
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../lib/export/dokument.js";
 import { exEuro, exStundenDez, dateiName } from "../../lib/export/brand.js";
-import { periodeLabel } from "./logic.js";
+import { periodeLabel, stundenDez, stundenDezSumme } from "./logic.js";
 import { aufstockungAn, aufstockungSumme, mitAufstockung } from "./aufstockungSpalte.js";
 
 const leer = "-";
@@ -53,7 +53,7 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
     bloecke: [
       kpiBlock([
         { label: tt("Einsätze"), wert: String(summe.n || 0) },
-        { label: tt("Netto-Stunden"), wert: exStundenDez(summe.netMin) },
+        { label: tt("Netto-Stunden"), wert: exStundenDez(stundenDezSumme(reihen) * 60) },   // LOT K 4 · D-a : les heures du Stundenzettel (par Schicht, puis sommées)
         { label: tt("Grundlohn"), wert: exEuro(summe.grund) },
         { label: tt("Zuschläge"), wert: exEuro(summe.zuschlagSum) },
         ...(miAn ? [{ label: tt("Aufstockung 8 h"), wert: exEuro(aufstockungSumme(reihen)) }] : []),
@@ -66,9 +66,9 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
         kopf: mitAufstockung(mitAufstockung([tt("Zeitraum"), tt("Einsätze"), tt("Netto h"), tt("Grundlohn"), tt("Zuschläge"), tt("Abw. bez."), tt("Gesamt")], miAn, tt("Aufstockung 8 h")), azkAn, tt("AZK-Geld"), azkNach),
         ausrichtung: mitAufstockung(mitAufstockung(["l", "r", "r", "r", "r", "r", "r"], miAn, "r"), azkAn, "r", azkNach),
         zeilen: reihen.map((g) => mitAufstockung(mitAufstockung([
-          g.titel, g.n, exStundenDez(g.netMin), exEuro(g.grund), exEuro(g.zuschlagSum), exEuro(g.katBetrag || 0), exEuro(g.brutto),
+          g.titel, g.n, exStundenDez(stundenDez(g) * 60), exEuro(g.grund), exEuro(g.zuschlagSum), exEuro(g.katBetrag || 0), exEuro(g.brutto),
         ], miAn, exEuro(g.mindest || 0)), azkAn, exEuro(g.azkAuszahlung || 0), azkNach)),
-        summe: mitAufstockung(mitAufstockung([tt("Summe"), summe.n, exStundenDez(summe.netMin), exEuro(summe.grund), exEuro(summe.zuschlagSum), exEuro(summe.katBetrag || 0), exEuro(summe.brutto)], miAn, exEuro(aufstockungSumme(reihen))), azkAn, exEuro(azkSumme), azkNach),
+        summe: mitAufstockung(mitAufstockung([tt("Summe"), summe.n, exStundenDez(stundenDezSumme(reihen) * 60), exEuro(summe.grund), exEuro(summe.zuschlagSum), exEuro(summe.katBetrag || 0), exEuro(summe.brutto)], miAn, exEuro(aufstockungSumme(reihen))), azkAn, exEuro(azkSumme), azkNach),
       }),
       tabelleBlock({
         titel: tt("Schichten"),
@@ -85,7 +85,7 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
           zuschlaegeText(e.L),
           exEuro(e.L?.brutto),
         ]),
-        summe: [tt("Summe"), "", "", "", exStundenDez(sch.netMin), "", exEuro(sch.grund), exEuro(sch.zu), exEuro(sch.brutto)],
+        summe: [tt("Summe"), "", "", "", exStundenDez(stundenDezSumme(schichten.map((e) => ({ netMin: +e.L?.netMin || 0 }))) * 60), "", exEuro(sch.grund), exEuro(sch.zu), exEuro(sch.brutto)],
       }),
       textBlock(
         tt("Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln. Storniert & unbezahlter Ausfall zählen nicht.") +

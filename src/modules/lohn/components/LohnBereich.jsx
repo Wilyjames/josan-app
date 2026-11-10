@@ -39,7 +39,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from 
 // (et de toaster) à chaque touche, et la porte pure qu'il appelle au commit.
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
-import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js"; import { datevZeilenOhnePnr, datevOhnePnrFragen } from "../datevOhnePnr.js";   // LOT K 2 : la collision se nomme
+import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js"; import { datevOhnePnrListe, datevOhnePnrFragen } from "../datevOhnePnr.js";   // LOT K 2 : la collision se nomme
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
@@ -104,7 +104,7 @@ import MonatsAbschluss from "../../abschluss/components/MonatsAbschluss.jsx"; im
 import {
   PERIODEN, periodeLabel, periodenKey, periodenTitel,
   berechneLohnMonat, maVerlauf, maMonatDetail, monateVerfuegbar,
-  csvMonat, csvDatev, csvVerlauf, datevZeilen,
+  csvMonat, csvDatev, csvVerlauf, datevZeilen, stundenDez, stundenDezSumme,
   // 01.10.2026 · décision 42 : le troisième fichier, qui porte les deux.
   csvLohnGesamt,
   abzuegeJeMitarbeiter, mitAbzuegen, lohnZeitraum,
@@ -885,7 +885,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const datev = async () => { if (azkSperre) { toast && toast(tt(azkSperre.text) + (azkSperre.detail ? ` (${azkSperre.detail})` : ""), azkSperre.art === "fehler" ? "err" : undefined); return; }   // B-13 A5 (R6) + Folge r363.6 : die Zeile 1007 braucht die geladene AZK-Kette ; lädt sie noch ODER ist das Laden fehlgeschlagen → kein Export, mit Grund (azkAuszahlungRegel.js#azkDatevSperre)
    if (!(await abweichungFreigeben())) return;   // AUD-D16-G5-001
    try {
-    const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(auswahl.rows.map((A) => A.name), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); if (!(await datevOhnePnrFragen(datevZeilenOhnePnr(datevZeilen(resA, sd, { istFrei: istFreiFuerExport })), { frage, toast }))) return;   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei · LOT K 3 : und jede Zeile, die trotzdem ohne Nummer hinausginge, wird vorher genannt (datevOhnePnr.js)
+    const auswahl = freigabeAuswahl(resA, istFreiFuerExport); const pnrFehler = datevPnrPruefliste(auswahl.rows.map((A) => A.name), sd); if (pnrFehler.length) return datevPnrVerweigern(pnrFehler, { frage, oeffne: onZiel, toast }); if (!(await datevOhnePnrFragen(datevOhnePnrListe(resA, sd, { istFrei: istFreiFuerExport }), { frage, toast }))) return;   // EXT-06b : Prüfliste DATEV-Personalnummer — keine Datei · LOT K 3 : und jede Zeile, die trotzdem ohne Nummer hinausginge, wird vorher genannt (datevOhnePnr.js)
     if (auswahl.ohneFreigabe.length) {
       const ja = await frage({
         titel: tt("DATEV-Export"),
@@ -980,16 +980,16 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         bloecke: [
           kpiBlock([
             { label: tt("Mitarbeiter"), wert: String(S.mitarbeiter || A0.rows.length) },
-            { label: tt("Netto-Stunden"), wert: exStundenDez(S.netMin) },
+            { label: tt("Netto-Stunden"), wert: exStundenDez(stundenDezSumme(A0.rows) * 60) },
             { label: tt("Brutto-Summe"), wert: exEuro(S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto) },
           ]),
           tabelleBlock({
             titel: tt("LOHN-MONAT — AUTOMATISCH"),
             kopf: mitAufstockung(lohnKopf, miAn, tt("Aufstockung 8 h")), ausrichtung: mitAufstockung(["l", "r", "r", "r", "r", "r", "r", "r", "r"], miAn, "r"),
-            zeilen: A0.rows.map((A) => mitAufstockung([A.name, A.count, exStundenDez(A.netMin),
+            zeilen: A0.rows.map((A) => mitAufstockung([A.name, A.count, exStundenDez(stundenDez(A) * 60),
               exEuro(A.grund), exEuro(A.zuschlagSum), exEuro(A.katBetrag || 0), exEuro(brutto(A)),
               A.abzuege ? "−" + exEuro(A.abzuege) : "–", exEuro(A.auszahlung)], miAn, exEuro(A.mindest || 0))),
-            summe: mitAufstockung([tt("Summe"), S.count, exStundenDez(S.netMin),
+            summe: mitAufstockung([tt("Summe"), S.count, exStundenDez(stundenDezSumme(A0.rows) * 60),
               exEuro(S.grund), exEuro(S.zuschlagSum),
               exEuro(S.katBetrag || 0),
               exEuro(S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto),
@@ -1023,9 +1023,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           name: tt("Lohn"), titel: tt("Lohn-Monat"), untertitel,
           kopf: mitAufstockung(lohnKopf, miAn, tt("Aufstockung 8 h")), format: mitAufstockung(["text", "int", "num2", "euro", "euro", "euro", "euro", "euro", "euro"], miAn, "euro"),
           breiten: mitAufstockung([28, 10, 12, 14, 14, 14, 14, 14, 16], miAn, 14),
-          zeilen: A0.rows.map((A) => mitAufstockung([A.name, A.count, +(A.netMin / 60).toFixed(2), A.grund, A.zuschlagSum,
+          zeilen: A0.rows.map((A) => mitAufstockung([A.name, A.count, stundenDez(A), A.grund, A.zuschlagSum,
             A.katBetrag || 0, brutto(A), -A.abzuege, A.auszahlung], miAn, A.mindest || 0)),
-          summe: mitAufstockung([tt("Summe"), S.count, +(S.netMin / 60).toFixed(2),
+          summe: mitAufstockung([tt("Summe"), S.count, stundenDezSumme(A0.rows),
             S.grund, S.zuschlagSum, S.katBetrag || 0,
             S.bruttoGerundet != null ? S.bruttoGerundet : S.brutto,
             -S.abzuege, S.auszahlung], miAn, aufstockungSumme(A0.rows)),

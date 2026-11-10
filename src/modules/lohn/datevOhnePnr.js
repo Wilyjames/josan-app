@@ -21,6 +21,7 @@
 //  côté : ce qui est dans le fichier est ce qui est annoncé.
 // ============================================================
 import { tt } from "../../i18n.js";
+import { datevZeilen } from "./logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const euro = (x) => new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(R2(x)) + " €";
@@ -40,6 +41,9 @@ export function datevZeilenOhnePnr(zeilen) {
   return [...je.values()].sort((a, b) => a.name.localeCompare(b.name, "de"))
     .map((e) => ({ ...e, text: `${e.name} — ${e.zeilen} ${e.zeilen === 1 ? tt("Zeile") : tt("Zeilen")}, ${euro(e.betrag)}` }));
 }
+
+/** La même liste pour le DATEV du chantier : les lignes de `datevZeilen(res, sd, opt)` — celles du fichier qui part. */
+export const datevOhnePnrListe = (res, sd, opt = {}) => datevZeilenOhnePnr(datevZeilen(res, sd, opt));
 
 /** L'AVERTISSEMENT. Rend `true` si le fichier doit sortir : liste vide, ou « trotzdem erstellen ».
  *  Sans boîte de question (hôte absent), il avertit par le toast et laisse sortir : l'export reste possible. */

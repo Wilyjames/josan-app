@@ -1079,7 +1079,7 @@ export function mitAbzuegen(res, jeMa) {
 //     Gabarit CSV « alle Mitarbeiter », DATEV (une ligne par Lohnart),
 //     Verlauf Tag/Woche/Monat. Format aux normes Steuerberater (§11).
 // ============================================================
-const h2 = (min) => (min / 60).toFixed(2); // heures décimales
+const h2 = (min) => (min / 60).toFixed(2); /* heures décimales */ /* LOT K 4 (11.11.2026) · D-a — LES HEURES D'UNE LIGNE DE PAIE, EN DÉCIMAL, UNE SEULE RÈGLE : chaque Schicht arrondie à 2 décimales PUIS sommée (`einsatzStd`, n°229) — le nombre du Stundenzettel et de l'AZK. CSV, DATEV et Excel écrivaient les minutes sommées puis arrondies (85,83 contre 85,81 au Stundenzettel du même mois). L'argent ne lit pas ce nombre (Grundlohn = minutes exactes × taux, décision 32). Une ligne sans `einsatzStd` (anciens objets) garde ses minutes. */ export const stundenDez = (A) => { const e = A && A.einsatzStd != null ? +A.einsatzStd : NaN, min = (A && +A.netMin) || 0; return rund2(Number.isFinite(e) && (e > 0 || !min) ? e : min / 60); }; export const stundenDezSumme = (rows) => rund2((rows || []).reduce((s, A) => s + stundenDez(A), 0));
 
 // « Le retour chariot et la formule passent dans le fichier comptable »
 // (02.09.2026, agents). Deux bords mesurés sur csvDatev et csvMonat :
@@ -1235,11 +1235,11 @@ function csvMonatKern(res, sd, abschluss, { istFrei = null, gesamt = false, abge
     + (gesamt ? ABGERECHNET_SPALTE + ";" : "")
     + VERMERK_SPALTEN + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const A of auswahl.rows) {
-    out += [esc(A.name), stkl(A.name), A.count, h2(A.netMin), rund2(A.grund).toFixed(2),
+    out += [esc(A.name), stkl(A.name), A.count, stundenDez(A).toFixed(2), rund2(A.grund).toFixed(2),
       rund2(A.zuschlagSum).toFixed(2), kat(A), ...miF(A), ...azkF(A), ...agF(A), rund2(A.brutto).toFixed(2),
       abz(A), aus(A), rdg(A), ...vmaF(A), ...ntF(A), ...abF(A), vm].join(";") + fg + "\n";
   }
-  out += [esc("Summe"), "", S.count, h2(S.netMin), rund2(S.grund).toFixed(2),
+  out += [esc("Summe"), "", S.count, stundenDezSumme(auswahl.rows).toFixed(2), rund2(S.grund).toFixed(2),
     rund2(S.zuschlagSum).toFixed(2), kat(S), ...miF(miSumme), ...azkF(azkSumme), ...agF(azkSumme), rund2(S.brutto).toFixed(2),
     abz(S), aus(S), rdg(S), ...vmaF(S), ...ntF(ntSumme), ...abSumme(), vm].join(";") + fg + "\n";
   if (azkAn || agAn) out += esc("Hinweis: " + [azkAn ? AZK_SPALTE + " = AZK-Geld des Monats (Abbau + ausgezahlter Aufbau des Vormonats - einbehaltener Aufbau, Lohnarten 1007/1008/1009)" : "", agAn ? AUSGLEICH_SPALTE + " = Ausgleich des wieder geöffneten Vormonats (Lohnarten 1012/1013)" : ""].filter(Boolean).join(" · ") + " - im Brutto enthalten") + "\n";
@@ -1537,7 +1537,7 @@ export function datevZeilen(res, sd, { istFrei = null } = {}) {
     // On ne retire QUE le vide complet : dès qu'il y a un Einsatz, une heure
     // ou un euro, la ligne reste — des heures sans Stundensatz (stunden > 0,
     // betrag 0,00 €) sont un taux manquant qui doit se voir, pas du bruit.
-    const grundStd = +h2(A.netMin);
+    const grundStd = stundenDez(A);   // LOT K 4 · D-a : les heures du Stundenzettel (par Schicht, puis sommées)
     const grundEur = rund2(A.grund);
     if (A.count || grundStd || grundEur) {
       zeilen.push({ personalnr: pnr, name: A.name, steuerklasse: stkl, monat: res.monat, lohnart: 1000,
@@ -1724,13 +1724,13 @@ export function csvVerlauf(verlauf, { istFreiMonat = null } = {}) {
   const azkAn = auswahl.rows.some((g) => g && +g.azkAuszahlung), vmaAn = auswahl.rows.some((g) => g && +g.vma); const azkF = (x) => (azkAn ? [rund2(+(x && x.azkAuszahlung) || 0).toFixed(2)] : []), vmaF = (x) => (vmaAn ? [rund2(+(x && x.vma) || 0).toFixed(2)] : []); const geldS = { azkAuszahlung: auswahl.rows.reduce((t, g) => t + (+(g && g.azkAuszahlung) || 0), 0), vma: auswahl.rows.reduce((t, g) => t + (+(g && g.vma) || 0), 0) };   /* paie A4 : AZK (dans le Brutto) et VMA (hors Brutto, dans l'Auszahlung) — colonnes seulement quand la période en porte, comme au CSV du mois */ let out = "Mitarbeiter;Zeitraum;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;" + (miAn ? MINDEST_SPALTE + ";" : "") + (azkAn ? AZK_SPALTE + ";" : "") + "Brutto;" + (vmaAn ? "VMA;" : "") + "Abzuege;Auszahlung"
     + (vmk ? ";" + FREIGABE_VERMERK_SPALTE : "") + "\n";
   for (const g of auswahl.rows) {
-    out += [esc(verlauf.name), esc(g.titel), g.n, h2(g.netMin), rund2(g.grund).toFixed(2),
+    out += [esc(verlauf.name), esc(g.titel), g.n, stundenDez(g).toFixed(2), rund2(g.grund).toFixed(2),
       rund2(g.zuschlagSum).toFixed(2), rund2(g.katBetrag || 0).toFixed(2), ...miF(g), ...azkF(g),
       rund2(g.brutto).toFixed(2), ...vmaF(g),
       rund2(g.abzuege || 0).toFixed(2),
       rund2(g.auszahlung != null ? g.auszahlung : g.brutto).toFixed(2)].join(";") + fg + "\n";
   }
-  out += [esc(verlauf.name), esc("Summe"), S.n, h2(S.netMin),
+  out += [esc(verlauf.name), esc("Summe"), S.n, stundenDezSumme(auswahl.rows).toFixed(2),
     rund2(S.grund).toFixed(2), rund2(S.zuschlagSum).toFixed(2),
     rund2(S.katBetrag || 0).toFixed(2), ...miF(miS), ...azkF(geldS),
     rund2(S.brutto).toFixed(2), ...vmaF(geldS),

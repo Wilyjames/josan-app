@@ -14,7 +14,7 @@ import { describe, it, expect } from "vitest";
 import { datevZeilen, csvDatev } from "../logic.js";
 import { bueroDatevZeilen, bueroCsvDatev } from "../buero.js";
 import { datevPnrPruefliste, datevPnrPrueflisteBuero } from "../../../lib/datevPersonalnr.js";
-import { datevZeilenOhnePnr, datevOhnePnrFragen } from "../datevOhnePnr.js";
+import { datevZeilenOhnePnr, datevOhnePnrListe, datevOhnePnrFragen } from "../datevOhnePnr.js";
 import { normSd } from "../../../lib/lohn.js";
 import { SD, VZ, TZ, BU, referenz, zeile, cents } from "./lot-k-welt.js";
 
@@ -42,7 +42,8 @@ describe("LOT K 3 · Baustelle : ce qui est annoncé est ce qui est dans le fich
   it("un homme sans numéro : nommé une fois, avec le compte de ses lignes et leur somme (= son Brutto, sans Abzüge)", () => {
     const sd = mitPnr({ [VZ.id]: "7" });
     const z = datevZeilen(res, sd);
-    const liste = datevZeilenOhnePnr(z);
+    const liste = datevOhnePnrListe(res, sd);
+    expect(liste).toEqual(datevZeilenOhnePnr(z));
     expect(liste.map((x) => x.name)).toEqual([TZ.name]);
     expect(liste[0].zeilen).toBe(z.filter((x) => x.name === TZ.name).length);
     expect(cents(liste[0].betrag)).toBe(cents(zeile(res, TZ).brutto));
