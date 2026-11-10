@@ -407,7 +407,7 @@ export default function AssistentFrage({
       //  elle est posée À CÔTÉ de l'ordre, qui ne change pas d'un mot
       //  (`kiFluss.js` tient la règle et son banc).
       const mitHandbuch = befehlEintrag(eintragB, handbuchNebenBefehl(befehl, q, e, sprache));
-      setErgebnis(null);
+      if (!ersetzt) setErgebnis(null);   // revue 11.11 : la réponse tardive de l IA laisse la ligne de résultat d un geste fait entre-temps
       setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? mitHandbuch : x)) : gross ? [...alt, mitHandbuch] : [mitHandbuch]));
       //  Audit 11.11 : une réponse de l'IA arrivée EN RETARD (`ersetzt`) ne vide pas ce que la personne tape déjà.
       if (!ersetzt) { setText(""); setReiter("gespraech"); }
@@ -417,7 +417,7 @@ export default function AssistentFrage({
     const f = kiSatz ? kiVerstanden(formulieren(e, sprache), kiSatz.satz, sprache) : formulieren(e, sprache); if (fragtKi) { kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, setFaden, setText, setErgebnis, setReiter, stellen, dauerId, handbuchStatt: () => { const h = handbuchAntwort(q, e, sprache); if (h) { if (dauerId) dauerGetan(dauerId); merken(q, h, null); } return h; } }); return; } const fH = !kiSatz && !e.erkannt ? handbuchAntwort(q, e, sprache) : null;
     zaehler.current += 1;
     const eintrag = { id: `a${zaehler.current}`, text: kiSatz ? kiSatz.frage : q, e, f: fH || f, zeit: (jetzt || new Date()).toISOString(), ...(kiSatz ? { kiSatz: kiSatz.satz } : {}) };
-    setErgebnis(null);
+    if (!ersetzt) setErgebnis(null);   // revue 11.11 : idem (« Die Anfrage ist gesendet » disparaissait au retour de l IA)
     setFaden((alt) => (ersetzt ? alt.map((x) => (x.id === ersetzt ? eintrag : x)) : gross ? [...alt, eintrag] : [eintrag]));
     //  Audit 11.11 : la réponse en retard de l'IA (`ersetzt`) remplace son attente et ne touche à rien d'autre —
     //  ni au champ où la personne tape déjà la suite, ni à l'onglet qu'elle a ouvert, ni à la lecture en cours.
