@@ -40,3 +40,10 @@ export function standardFaden(held, breit, zeilen = []) {
   const z = (zeilen || []).find((x) => x && x.art === "bau" && x.konvId === held.konvId);
   return z ? { art: "bau", konvId: held.konvId, titel: z.titel } : null;
 }
+
+// mod-mateam 4 : la carte verte dit le MÊME chiffre que la pilule « Für dich » (Anforderungen + Tausch an mich + TS-1) et le suit
+// après chaque réponse. Tant que Für dich n'est pas lu (chargement, échec, Nur-Ansicht : daten null), la carte garde sa lecture.
+export function heldMitFuerDich(held, daten) {
+  if (!held || !daten || daten.laedt || daten.fehler) return held;
+  return { ...held, offen: daten.n, ueberfaellig: Math.min(Number(daten.ue) || 0, daten.n) };
+}

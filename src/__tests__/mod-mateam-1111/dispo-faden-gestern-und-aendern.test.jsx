@@ -4,7 +4,7 @@
 //  ② « OK » (modifier) et « Löschen » lisaient leur verdict DANS l'updater de setMsgs. React ne l'exécute pas toujours
 //     tout de suite (file non vide, StrictMode) : le verdict restait vide, le champ de modification ne se refermait pas
 //     et un refus « Älter als 30 Minuten » ne s'affichait pas. Le verdict se lit maintenant sur les messages affichés.
-process.env.TZ = "Europe/Berlin";
+globalThis.process.env.TZ = "Europe/Berlin";   // le banc compte en heure de Berlin, quelle que soit la machine
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import DispoFaden from "../../modules/maTeamB1/DispoFaden.jsx";
