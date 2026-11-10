@@ -21,23 +21,22 @@ import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../.
 import { schichtFreigegeben, zelleBestaetigbar } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
 import { packWeek, unpackWeek } from "../../../lib/woche.js";
+import { tag, zeit, TAG, MONTAG, NACHWOCHE_TAG, NACHWOCHE_ISO } from "./hotfix-0611-zeitwelt.js";   //  revue 11.11 : la semaine du scénario suit le calendrier réel
 
 const DATEI = "20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql";
 const MA = "00000000-0000-4000-8000-00000000a001";
 const KONTO = "00000000-0000-4000-8000-00000000a0a1";
 const BAU = "00000000-0000-4000-8000-00000000b001";
-const TAG = "09.11-15.11.26";
-const MONTAG = "2026-11-08T23:00:00.000Z";
-const DATUM = (d) => `2026-11-${String(9 + d).padStart(2, "0")}`;
-const ENVOI = "2026-11-06T18:00:00.000Z";
-const HEUTE = "2026-11-06";
+const DATUM = (d) => tag(`2026-11-${String(9 + d).padStart(2, "0")}`);
+const ENVOI = zeit("2026-11-06T18:00:00.000Z");
+const HEUTE = tag("2026-11-06");
 //  lundi : rien ; mardi : planificateur APRÈS l'envoi ; vendredi : le MA lui-même
 //  APRÈS l'envoi (ma:true, plan antérieur) ; samedi : le MA après un changement
 //  planificateur non envoyé (plan APRÈS l'envoi).
 const STAND = {
-  1: { am: "2026-11-07T09:00:00.000Z", von: "dispo" },
-  4: { am: "2026-11-07T11:00:00.000Z", von: "Anna Muster", ma: true, plan: "2026-11-05T09:00:00.000Z" },
-  5: { am: "2026-11-07T12:00:00.000Z", von: "Anna Muster", ma: true, plan: "2026-11-07T08:00:00.000Z" },
+  1: { am: zeit("2026-11-07T09:00:00.000Z"), von: "dispo" },
+  4: { am: zeit("2026-11-07T11:00:00.000Z"), von: "Anna Muster", ma: true, plan: zeit("2026-11-05T09:00:00.000Z") },
+  5: { am: zeit("2026-11-07T12:00:00.000Z"), von: "Anna Muster", ma: true, plan: zeit("2026-11-07T08:00:00.000Z") },
 };
 function woche(name) {
   const b = { titles: Array(7).fill("Baustelle Muster"), addr: "", rechnr: "",
@@ -177,7 +176,7 @@ describe("R-m1 · la clé du KV fait foi", () => {
     const db = await welt();
     await setzeWa(db, gesendet);
     await db.query("insert into public.wochenplan_versand (woche_tag, mitarbeiter_id, name_schluessel, gesendet_am) values ($1, $2, 'anna muster', $3)",
-      [TAG, MA, "2026-11-08T00:00:00.000Z"]);
+      [TAG, MA, zeit("2026-11-08T00:00:00.000Z")]);
     expect(await urteil(db, 1)).toBe(false);
     expect(await urteil(db, 0)).toBe(true);
   }, T);
@@ -220,9 +219,9 @@ describe("R-m3 · espaces Unicode : parité avec le client", () => {
 describe("R-m4 · semaine plan:week absente", () => {
   it("envoyée, mais aucune semaine au KV : refus", async () => {
     const db = await welt();
-    const AUTRE = "16.11-22.11.26";
+    const AUTRE = NACHWOCHE_TAG;
     await setzeWa(db, { [wKey(AUTRE, "Anna Muster")]: ENVOI });
-    await db.query(`insert into public.schichten (baustelle_id, datum, von, bis, source_key) values ($1, '2026-11-16', '07:00', '15:00', $2)`,
+    await db.query(`insert into public.schichten (baustelle_id, datum, von, bis, source_key) values ($1, '${NACHWOCHE_ISO}', '07:00', '15:00', $2)`,
       [BAU, `plan:${AUTRE}:b0:t0`]);
     expect((await db.query("select public.schicht_bestaetigbar_fuer_ma($1, $2, $3::date) ok", [`plan:${AUTRE}:b0:t0`, MA, HEUTE])).rows[0].ok).toBe(false);
   }, T);
