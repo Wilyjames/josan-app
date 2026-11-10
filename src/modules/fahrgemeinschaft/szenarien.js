@@ -133,13 +133,23 @@ export function szenarienFuer(eingabe = {}, regeln = null) {
 }
 
 /** Une Schicht vue pour le RETOUR : l heure qui compte est la fin. */
-export function rueckEintraege(eintraege = []) {
+export function rueckEintraege(eintraege = [], fenster = 60) {
   const mit = [], ohneEnde = [];
   for (const e of eintraege || []) {
     if (e && String(e.bis || "").match(/^\d{1,2}[:.]\d{2}/)) mit.push({ ...e, von: e.bis });
     else if (e && e.name) ohneEnde.push(e.name);
   }
-  return { eintraege: mit, ohneEnde };
+  // rev 11.11.2026 · R1 — des fins qui enjambent minuit (23:50 et 00:10) se
+  // suivent quand la nuit les separe de moins que la tolerance : la plus grande
+  // pause du cadran est le vrai « avant », et ce qui vient apres minuit se lit
+  // 24:10 (`minutenVon` le sait) pour rester groupe. Sinon, rien ne bouge.
+  const ms = mit.map((e) => minuten(e.von)).sort((a, b) => a - b);
+  const ueberNacht = ms.length ? 1440 - ms[ms.length - 1] + ms[0] : 0;
+  let schnitt = 0, luecke = ueberNacht;
+  for (let i = 1; i < ms.length; i++) if (ms[i] - ms[i - 1] > luecke) { luecke = ms[i] - ms[i - 1]; schnitt = ms[i]; }
+  const verschoben = schnitt > 0 && ueberNacht <= (+fenster || 60) ? mit.map((e) => { const m = minuten(e.von);
+    return m < schnitt ? { ...e, von: String(Math.floor((m + 1440) / 60)) + ":" + String(m % 60).padStart(2, "0") } : e; }) : mit;
+  return { eintraege: verschoben, ohneEnde };
 }
 
 const minuten = (hhmm) => {
@@ -157,12 +167,12 @@ export function szenarienHinRueck(eingabe = {}, regeln = null) {
   const R = fgRegelnMitStandard(regeln);
   const hin = szenarienFuer(eingabe, regeln);
   const enden = (eingabe.eintraege || []).map((e) => minuten(e && e.bis)).filter((m) => m != null);
-  const spanne = enden.length ? Math.max(...enden) - Math.min(...enden) : null;
+  const spanne = enden.length ? (() => { const s = [...enden].sort((a, b) => a - b); let luecke = 1440 - s[s.length - 1] + s[0]; for (let i = 1; i < s.length; i++) luecke = Math.max(luecke, s[i] - s[i - 1]); return 1440 - luecke; })() : null;   // rev 11.11.2026 : l écart se mesure sur le cadran (23:45 et 00:30 = 45 min, pas 23 h 15)
   const getrennt = spanne != null && spanne > (+R.zeitToleranzMin || 60);
   let rueck = null;
   let ohneEnde = [];
   if (getrennt) {
-    const re = rueckEintraege(eingabe.eintraege);
+    const re = rueckEintraege(eingabe.eintraege, R.zeitToleranzMin);
     ohneEnde = re.ohneEnde;
     rueck = szenarienFuer({ ...eingabe, eintraege: re.eintraege }, regeln);
   }
