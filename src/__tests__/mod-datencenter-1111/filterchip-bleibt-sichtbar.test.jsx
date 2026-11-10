@@ -31,11 +31,10 @@ vi.mock("../../modules/datencenter/lesungHook.js", () => ({
 // Le profil du banc écrit le domaine « dateien » : les boutons d'écriture existent.
 vi.mock("../../lib/roles.js", async (orig) => ({ ...(await orig()), darfSchreiben: () => true }));
 
-const { krochenNeu, rendern, knopfMit, mitKlasse, textVon } = await import("./_werkbank.js");
+const { krochenNeu, rendern, textVon } = await import("./_werkbank.js");
 const { default: DatencenterView } = await import("../../modules/datencenter/components/DatencenterView.jsx");
 
 const A = { id: "fz:banc-a", name: "HU-Bericht A.pdf", kategorie: "fahrzeug", bezug: "B-JS 100", datum: "2026-10-01T08:00:00.000Z", dateiId: "f-a", bearbStatus: "neu" };
-const B = { id: "fz:banc-b", name: "HU-Bericht B.pdf", kategorie: "fahrzeug", bezug: "B-JS 200", datum: "2026-10-02T08:00:00.000Z", dateiId: "f-b", bearbStatus: "neu" };
 const LN = { id: "ln:2026-KW40|0|1", name: "LN KW40.pdf", kategorie: "ln", bezug: "Banc-Baustelle", datum: "2026-10-03T08:00:00.000Z", dateiId: "f-ln", bearbStatus: "neu" };
 
 let toasts;
