@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU, abwesenheitenFiltern, abwesenheitsNamen, monatsRaster, abwesenheitenCsv,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
-  FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO } from "../logic.js";
+  FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO, monatNormalisiert } from "../logic.js";
 import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js";
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -473,7 +473,7 @@ function MonatsRaster({ raster }) {
 export default function AbwesenheitenView({ antraege, verf, data, drole, akteur, setAntraege, toast }) {
   const [nurAktuelle, setNurAktuelle] = useState(true);
   const [filterName, setFilterName] = useState("");
-  const [filterMonat, setFilterMonat] = useState("");
+  const [monatRoh, setFilterMonat] = useState(""); const filterMonat = monatNormalisiert(monatRoh);   // 11.11.2026 (audit module, A2) : la SAISIE reste dans le champ (texte sur Firefox / Safari de bureau) ; seul un mois lisible filtre
   // Wortlaut n°33 : c'est l'EINSATZLEITUNG qui libère. Admin et GF gardent leur
   // droit de regard total ; les autres profils voient le conflit sans trancher.
   // 04.09.2026 — la liste vit maintenant A COTE DE LA PORTE qu elle garde
@@ -535,8 +535,8 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
               <option value="">{tt("Alle Mitarbeiter")}</option>
               {namen.map((n) => <option key={n} value={n}>{n}</option>)}
             </JosanWahl>
-            <input type="month" value={filterMonat} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt("Monat")} />
-            {(filterName || filterMonat) && <button type="button" className="btn-ghost sm"
+            <input type="month" value={monatRoh} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt("Monat")} />
+            {(filterName || monatRoh) && <button type="button" className="btn-ghost sm"
               onClick={() => { setFilterName(""); setFilterMonat(""); }}>{tt("Filter zurücksetzen")}</button>}
             <span className="grow" />
             <button type="button" className="btn-ghost sm" onClick={exportieren}>⬇ {tt("CSV-Export")}</button>
