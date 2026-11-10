@@ -898,7 +898,7 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
         <div className="sec-h"><span className="sec-n">{secIkone("★")}</span>
           <span className="sec-t">{tt("NOTEN-ÜBERSICHT")} ({noten.length})</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente.")}</div>
+          <div className="hint">{tt("Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente.")}</div>
           {!noten.length &&
             <div className="empty">
               <span className="empty-ic" aria-hidden="true">★</span>

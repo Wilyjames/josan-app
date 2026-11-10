@@ -7,8 +7,7 @@ Relevé par la fenêtre `a/mod-notation-1111`. Rien de ce qui suit n'est corrig�
 | id | fichier:ligne | obtenu → attendu | correction exacte |
 |---|---|---|---|
 | H1 | `src/modules/antraege/repository.js:1590` | Un check-in SANS heure de début planifiée (`startIso` absent) est compté `{ minuten: 0, stufe: "puenktlich" }` et propose donc « +1 pünktlich » (l.1617-1622) → ponctualité inconnue, rien à proposer. Lu au code, non rejoué. | l.1590 : rendre `{ minuten: 0, stufe: "unbekannt" }` quand `startIso` manque, et ajouter `"unbekannt"` aux deux exclusions des l.1617 et l.1716 (`p.stufe !== "zu_frueh" && p.stufe !== "andere_schicht" && p.stufe !== "unbekannt"`). |
-| H2 | texte de `StellungnahmeBereich.jsx:901` (clé de traduction dans `src/i18n*.js`) | L'aide dit « Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente. » → depuis la décision 20 (05.09.2026) la ponctualité n'est plus une composante objective (`AUTO_QUELLEN`, `logic.js:56`). | Nouvelle clé, six langues : « … Objektive Note = Bestätigungs-Quote + LN-Termintreue + Tankbelege + Dokumente. », puis remplacer la clé à la l.901. |
-| H3 | `src/styles.js` (règles `.st-regel-feld input[type=checkbox]`, `.st-regel-chk`) | Cases « Aktiv » du barème : 24×24 px mesurés à 360 px (Chromium) → cible tactile d'au moins 32 px, comme les boutons voisins. | Remplacer la taille de ces deux sélecteurs par 32 px (une ligne remplacée, aucune insérée). |
+| H2 | `src/styles.js` (règles `.st-regel-feld input[type=checkbox]`, `.st-regel-chk`) | Cases « Aktiv » du barème : 24×24 px mesurés à 360 px (Chromium) → cible tactile d'au moins 32 px, comme les boutons voisins. | Remplacer la taille de ces deux sélecteurs par 32 px (une ligne remplacée, aucune insérée). |
 
 ## Pour Wilfrid (non livré : migration ou règle du propriétaire)
 
