@@ -15,7 +15,7 @@ import { tt } from "../../i18n.js";
 import { uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import { UEB_ARTEN, ZUSTAENDE, mitMaengeln, teilMax, uebGrund } from "./materialUebergabe.js";
+import { UEB_ARTEN, ZUSTAENDE, mitMaengeln, teilMax, teilMenge, uebGrund } from "./materialUebergabe.js";
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const KISTE = "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8";
@@ -40,7 +40,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
   const t = TEXT[art] || TEXT.voll;
   const menge = Number(b && b.menge) || 0;
   const max = teilMax(menge, draussen);
-  const n = Number(erhalten) || 0;
+  const n = teilMenge(erhalten);
   const fehlt = uebGrund({ art, menge, draussen, erhalten, grund, zustand, maengel });
   const name = (artikel && artikel.name) || (b && b.artikelId) || "";
 

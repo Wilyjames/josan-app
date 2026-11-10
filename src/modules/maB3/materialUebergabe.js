@@ -25,3 +25,9 @@ export function uebGrund({ art, menge, draussen, erhalten, grund, zustand, maeng
   if (mitMaengeln(zustand) && !clean(maengel)) return "Mängel beschreiben — Pflicht";
   return "";
 }
+
+/** La quantité reçue telle que uebGrund la lit (« 2,0 » = 2) — une seule lecture pour le contrôle, l'affichage et l'envoi. */
+export function teilMenge(erhalten) {
+  const n = Number(String(erhalten ?? "").trim().replace(",", "."));
+  return Number.isFinite(n) ? n : 0;
+}
