@@ -67,7 +67,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   // sorties de champ rapides (le second blur avant que l'hote ne rende)
   // ecrasaient l'une l'autre. Ce ref porte la prop, ET ce que cet ecran vient
   // d'ecrire : deux gestes de suite se composent au lieu de se perdre.
-  const istRef = useRef(ist); const laeuft = useRef(false); const einmal = async (fn) => { if (laeuft.current) return; laeuft.current = true; try { return await fn(); } finally { laeuft.current = false; } };   // MOD-DF-1111 ⑧ : un geste en route — le second tap n'écrit pas une seconde ligne de Verlauf
+  const istRef = useRef(ist); const laeuft = useRef(new Set()); const einmal = async (schl, fn) => { if (laeuft.current.has(schl)) return; laeuft.current.add(schl); try { return await fn(); } finally { laeuft.current.delete(schl); } };   // MOD-DF-1111 ⑧ : un geste en route — le second tap n'écrit pas une seconde ligne de Verlauf · REV-DF-1111 R4 : par personne / par carte, une autre ligne reste tapable
   useEffect(() => { istRef.current = ist; }, [ist]);
   // §14.2 — meme matrice que la Durchfuehrung : une seule liste de profils.
   // ============================================================
@@ -683,7 +683,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
               {[["anwesend", "🟢"], ["abwesend", "🔴"]].map(([s, ic]) => (
                 <button key={s} className={"anw" + (p.anwesend === s ? " on" : "")}
                   title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
-                  onClick={() => einmal(() => anwesenSetzen(s))}>
+                  onClick={() => einmal("anw|" + pk, () => anwesenSetzen(s))}>
                   {ic} {tt(s)}{zuMonat ? " 🔒" : ""}</button>))}
               </span></span>)}
           </div>);
@@ -702,11 +702,11 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         {kl.length > 0 && <div className="fns">💬 {tt("Klärungen")}: {kl.map((k) => `${k.status === "abgeschlossen" ? "✓" : "…"} ${k.frage}`).join(" · ")}</div>}
         {darf && (<div className="pkx-actions no-print">
           {st !== "abgeschlossen" && <button data-anker="teamleiter-praesenz-kontrolle" className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
-            onClick={() => einmal(() => entscheiden(g, "bestaetigt"))}>{tt("✓ Situation bestätigen")}{zuMonat ? " 🔒" : ""}</button>}
+            onClick={() => einmal(`ent|${g.bi}|${g.tag}`, () => entscheiden(g, "bestaetigt"))}>{tt("✓ Situation bestätigen")}{zuMonat ? " 🔒" : ""}</button>}
           {st !== "abgeschlossen" && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
-            onClick={() => einmal(() => entscheiden(g, "abgeschlossen"))}>{tt("🔒 Kontrolle abschließen")}</button>}
+            onClick={() => einmal(`ent|${g.bi}|${g.tag}`, () => entscheiden(g, "abgeschlossen"))}>{tt("🔒 Kontrolle abschließen")}</button>}
           {e && <button className="linkbtn" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
-            onClick={() => einmal(() => entscheiden(g, "offen"))}>{tt("↩ wieder öffnen")}{zuMonat ? " 🔒" : ""}</button>}
+            onClick={() => einmal(`ent|${g.bi}|${g.tag}`, () => entscheiden(g, "offen"))}>{tt("↩ wieder öffnen")}{zuMonat ? " 🔒" : ""}</button>}
         </div>)}
       </div>);
     })}

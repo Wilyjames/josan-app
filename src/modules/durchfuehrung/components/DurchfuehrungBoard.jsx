@@ -71,7 +71,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // quelqu'un ait nommé.
   const [grundId, setGrundId] = useState("");
   const [notiz, setNotiz] = useState("");
-  const [filter, setFilter] = useState("offen"); const laeuft = useRef(false); // offen | alle · MOD-DF-1111 ④ : `laeuft` — un constat de ligne est en route (`df.busy` ne couvre que le geste de masse)
+  const [filter, setFilter] = useState("offen"); const laeuft = useRef(new Set()); // offen | alle · MOD-DF-1111 ④ : `laeuft` — les lignes dont un constat est en route (`df.busy` ne couvre que le geste de masse) · REV-DF-1111 R4 : PAR LIGNE, une autre ligne reste tapable
 
   // 01.10.2026 — QUI AGIT A UN NOM. Ce module passait un libellé de rôle pour
   // une personne dans chaque écriture ; la personne de la session d'abord, le
@@ -229,7 +229,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
   // d'un mois clos exigent un motif par ligne, elles n'y entrent pas.
   const machbareOffene = df.liste.filter((z) => z.status === "offen" && !imAbschluss(z));
 
-  const setze = async (z, status, extra = {}) => { if (laeuft.current) return false; laeuft.current = true;   // MOD-DF-1111 ④ : le second tap n'est pas un second geste · ③ : rend `true` quand c'est écrit, `false` quand c'est refusé
+  const setze = async (z, status, extra = {}) => { const lk = zeilenId(z); if (laeuft.current.has(lk)) return false; laeuft.current.add(lk);   // MOD-DF-1111 ④ : le second tap n'est pas un second geste · ③ : rend `true` quand c'est écrit, `false` quand c'est refusé
     try {
       await durchfuehrungAbschliessen({
         tag: week.tag, name: z.name, maId: maIdVon(z.name), schichtKey: z.schichtKey,
@@ -241,7 +241,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         ...extra,
       });
       toast && toast("✓ " + tt(durchMeta(status).label)); return true;
-    } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); return false; } finally { laeuft.current = false; }
+    } catch (e) { toast && toast(tt(e.message || "Fehlgeschlagen"), "err"); return false; } finally { laeuft.current.delete(lk); }
   };
 
   // La ligne que la boîte montre : QUI, QUAND, OÙ. Un « es-tu sûr ? » qui ne
