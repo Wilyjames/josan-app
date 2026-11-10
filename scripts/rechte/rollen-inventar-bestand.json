@@ -2415,7 +2415,7 @@
     "einsatzleiter"
    ],
    "einordnung": "tor",
-   "recht": "Sicht der Mietbeträge (noch kein eigenes Recht in role_permissions — Schuld: material.miete_geld)",
+   "recht": "neu: material.miete_geld (Sicht der Mietbeträge ; Recht in role_permissions noch anzulegen)",
    "notiz": "Mietmaterial (Train 28, Auftrag Wilfrid 10.11.2026) : Beträge nur für die Geld-Profile ; Teamleiter und QM sehen die Verfolgung ohne € (Regel der Wochenbilanz) ; nur Sicht, kein Schreibrecht"
   },
   {
@@ -2424,7 +2424,7 @@
    "ort": "src/modules/material/miete.js:334",
    "rollen": [],
    "einordnung": "tor",
-   "recht": "Sicht der Mietbeträge (noch kein eigenes Recht in role_permissions — Schuld: material.miete_geld)",
+   "recht": "neu: material.miete_geld (Sicht der Mietbeträge ; Recht in role_permissions noch anzulegen)",
    "notiz": "mieteGeldSicht : unbekanntes Profil sieht keinen Betrag"
   }
  ],
