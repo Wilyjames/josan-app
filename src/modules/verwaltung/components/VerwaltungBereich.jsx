@@ -829,7 +829,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
             )}
             <div className="hint" style={{ marginTop: 6 }}>
               {tt("Eine Stufe = eine Meldung, einmalig. Mehrere Tage mit Komma trennen — z. B. 60, 30, 7 warnt zwei Monate, einen Monat und eine Woche vor Ablauf. Leer = 30, 7.")}
-              {" "}<b>{tt("Vorschau")} :</b>{" "}
+              {" "}<b>{tt("Vorschau")}:</b>{" "}
               {warnungTageParsen(form.warnungTage).length
                 ? warnungTageParsen(form.warnungTage).map((n) => "J-" + n).join(" · ")
                 : tt("J-30 · J-7")}
@@ -1134,7 +1134,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
     // ete choisi : un document sans type nomme est un document range au
     // hasard du catalogue, et c'est ce hasard qui a produit l'incident.
     if (!form || !form.typId) {
-      toast && toast(`${tt("Bitte das Pflichtfeld ausfüllen")} : ${tt("Dokumenttyp")}`, "warn");
+      toast && toast(`${tt("Bitte das Pflichtfeld ausfüllen")}: ${tt("Dokumenttyp")}`, "warn");
       return;
     }
     if (dokLaeuft.current) return;
@@ -2546,7 +2546,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
       // Le refus se dit avec des mots que la maison possede deja dans les six
       // langues — un document Art. 9 refuse ne peut pas parler allemand a un
       // lecteur roumain.
-      toast && toast(`${tt("Bitte das Pflichtfeld ausfüllen")} : ${tt("Mitarbeiter")} · ${tt("Dokumenttyp")}`, "warn");
+      toast && toast(`${tt("Bitte das Pflichtfeld ausfüllen")}: ${tt("Mitarbeiter")} · ${tt("Dokumenttyp")}`, "warn");
       return;
     }
     try {
