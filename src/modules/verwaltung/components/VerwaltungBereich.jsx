@@ -1027,14 +1027,14 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
    *  « fehlt » — une source inaccessible n'établit pas un manque (§5). */
   const nachweiseFuer = useMemo(() => (p) => {
     if (!dokGelesen) return null;
-    if (!p || !p.nachweisVerlangt || !p.nachweisVerlangt.typId) return [];
+    if (!p || !p.nachweisVerlangt || !p.nachweisVerlangt.typId) return []; if (medizinVerdeckt() && (vw.dokumentTypen || []).some((t) => t && t.id === p.nachweisVerlangt.typId && (t.maskiert || istMedizinisch(t.kategorie) || !String(t.kategorie == null ? "" : t.kategorie).trim()))) return null;   // P076-F2 : une pièce médicale masquée à ce profil n'est pas une pièce manquante
     return vw.maDokumente
       .filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt
         && d.typId === p.nachweisVerlangt.typId)
       .map((d) => ({ id: d.id, typId: d.typId,
         gueltigVon: d.ausgestelltAm || null, gueltigBis: d.ablaufAm || null,
         pruefung: dokumentPruefung(d) }));
-  }, [vw.maDokumente, maId, dokGelesen]);
+  }, [vw.maDokumente, vw.dokumentTypen, maId, dokGelesen]);
   const [fnEdit, setFnEdit] = useState(false);
   const [fnText, setFnText] = useState(fn.join(", "));
   const [form, setForm] = useState(null);
