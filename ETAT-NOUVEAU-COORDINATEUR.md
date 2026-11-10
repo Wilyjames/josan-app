@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 10.11 23:12Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 10.11 23:17Z
 
 **a. Prod** : coord/train-ecrans-5 = `de4da92466`. Train 27+28 déployé le 10.11 à 22:27Z, staging + prod, `index-C05JbMFv.js` sur les 3 URL (josan-cockpit.de, www, staging workers.dev), 133 fichiers. Rien d'autre déployé depuis le 26c.
 
@@ -513,9 +513,9 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 | a/lot-g-offline-nummern-1111 | e490b0b54b | 3 | 20261111107000  | 10.11 22:41 |  |
 | a/lot-h-banc-rapide-1111 | 5dd407ef20 | 1 |  | 10.11 23:40 |  |
 | a/lot-i-sperre-strikt-1111 | 2bae150903 | 4 | 20261110112000  | 10.11 23:28 |  |
-| a/lot-j-geld-sicht-1111 | b41c851b51 | 5 | 20261111109000 20261111109100  | 11.11 00:10 |  |
+| a/lot-j-geld-sicht-1111 | b30517a162 | 6 | 20261111109000 20261111109100  | 11.11 00:13 |  |
 | a/lot-k-paie-reste-1111 | 580ebf5e06 | 13 | 20261110121000  | 10.11 23:43 |  |
-| a/lot-l-sicherheit-1111 | 272b8060ae | 6 | 20261111111000 20261111111100 20261111111200 20261111111300  | 10.11 23:27 |  |
+| a/lot-l-sicherheit-1111 | f02d212c68 | 10 | 20261111111000 20261111111100 20261111111200 20261111111300 20261111111400 20261111111500 20261111111600  | 11.11 00:15 |  |
 | a/lot-m-ma-schnell-1111 | 90bd45f622 | 4 |  | 10.11 23:39 |  |
 | a/sans-collision-1-1011 | 4cac82cf0a | 1 | 20261110120000  | 10.11 21:57 |  |
 | a/statistik-1011 | e6f1488b1d | 8 |  | 10.11 22:06 |  |
@@ -542,7 +542,7 @@ But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaill
 - À la fonte du lot F (b8b6222a83) : il a corrigé de son côté les deux mêmes bancs que le train (`src/__tests__/w4/_ext13-welten.js`, `w4-reihenfolge-31-32-pglite.test.js` NACH_32). Conflit attendu : prendre le côté du TRAIN (il porte en plus 20261110112000) et vérifier que les deux bancs restent verts.
 - Le lot C dit vouloir fusionner K, G, E, D dans sa branche (signalé par le chef de groupe 1) : à la fonte, mesurer `git merge-tree` et fondre C APRÈS ces lots, jamais avant.
 
-Audits `a/mod-*-1111` poussés : 42/50 · revues `a/rev-*-1111` : 16/50 · parcours `a/parcours-*-1111` : 8/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+Audits `a/mod-*-1111` poussés : 43/50 · revues `a/rev-*-1111` : 16/50 · parcours `a/parcours-*-1111` : 17/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
 
 **e. Numéros**
 - Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).
