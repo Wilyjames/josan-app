@@ -776,7 +776,7 @@ export function verweisAufloesen(v, { data = null, fahrzeuge = null, dokumente =
 }
 
 /** Der Pfad des Ziels ("/" ohne Ziel). */
-export const verweisPfad = (ziel) => (ziel ? adresseBauen(ziel) : "/");
+export const verweisPfad = (ziel) => (ziel ? adresseBauen(ziel) : "/"); /** 11.11 (Audit K5) : NUR die Baustellen — erst filtern, dann kürzen (vorher : 60 Kandidaten samt Schichten, dann gefiltert → nur die ersten Wochen wählbar). */ export const baustellenKandidaten = (quellen, max = 200) => verweisKandidaten(quellen || {}, "", Infinity).filter((k) => k.typ === "baustelle").slice(0, max);
 
 /** Das Ziel öffnen : dieselbe Adresse wie Retour (popstate), ohne App.jsx. */
 export function verweisOeffnen(ziel) {

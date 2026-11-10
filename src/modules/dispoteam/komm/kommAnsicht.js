@@ -325,4 +325,4 @@ export function alleUntertitel(zaehler) {
 
 /** Les fonds de chat de la palette (WALLS), en jetons --tm-wall-* (tokens.js, hex de la palette — E17 : les jetons approchés étaient plus pâles).
  *  Le 1er est le fond de la charte (le fil reste blanc, comme dk-einstellungen) ; les autres teintent le fil par --wallc. */
-export const WALLS = Object.freeze([0, 1, 2, 3, 4, 5].map((i) => "var(--tm-wall-" + i + ")"));
+export const WALLS = Object.freeze([0, 1, 2, 3, 4, 5].map((i) => "var(--tm-wall-" + i + ")")); /** 11.11 (Audit K3) : nach Zeit sortiert, ohne je zu werfen — eine Zeile ohne lesbare Zeit steht vorn. */ export const nachZeitSicher = (l) => (Array.isArray(l) ? l : []).slice().sort((a, b) => (Date.parse(a && a.ts) || 0) - (Date.parse(b && b.ts) || 0));

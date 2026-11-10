@@ -148,7 +148,7 @@ export function stabileId(merker, inhalt, neu) {
 }
 
 /** Der Inhalt, wie er zum Server geht : nie Absender-Felder (der Server nimmt auth.uid()). */
-export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio = null, titel = "", verweis = null } = {}) {
+export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio = null, titel = "", verweis = null, dringend = false } = {}) {
   let t = clean(text).slice(0, 4000);
   if (!GRUPPE_ARTEN.includes(art)) throw new Error("In der Gruppe nicht möglich");
   if (art === "nachricht" && !t) throw new Error("Nachricht eingeben");
@@ -161,7 +161,7 @@ export function gruppeInhalt({ text = "", art = "nachricht", zitat = null, audio
   if (v) aus.verweis = v;
   if (art !== "nachricht") aus.art = art;
   if (zitat && clean(zitat.id)) aus.zitat = { id: clean(zitat.id), name: clean(zitat.name).includes("@") ? "" : clean(zitat.name).slice(0, 80), text: clean(zitat.text).slice(0, 120) };
-  if (art === "audio" && audio) aus.audio = audio;
+  if (art === "audio" && audio) aus.audio = audio; if (dringend === true) aus.dringend = true;   // 11.11 (Audit K1) : « Dringend » im Ganzen Team ging verloren — der Server nimmt es seit 20261108260500 (nur true)
   return aus;
 }
 
