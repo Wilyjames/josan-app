@@ -1,0 +1,33 @@
+// ============================================================
+//  AUDIT 10.11.2026 · URLAUB M3 — Teamleiter : « Genehmigen » affiché sur un
+//  Urlaub, le clic ne fait rien (console : « Teamleiter darf im Bereich
+//  Abwesenheiten nicht schreiben », roles.js — ordre du 24.10). Aucun droit
+//  ajouté : le bouton suit la porte. ROUGE sur b3166c1009.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { darfSchreiben, schreibRechteAktuell } from "../lib/roles.js";
+import { rechtOderStandard } from "../lib/rechteSpeicher.js";
+
+const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+const i = APP.indexOf("  const darfEntscheiden=(t)=>");
+const QUELLE = APP.slice(i, APP.indexOf(";\n", i) + 1).replace(/\/\*[\s\S]*?\*\//g, "");
+const darfFuer = (drole) => new Function("rechtOderStandard", "darfSchreiben", "schreibRechteAktuell", "drole",
+  QUELLE.replace("const darfEntscheiden=", "return ") )(rechtOderStandard, darfSchreiben, schreibRechteAktuell, drole);
+
+describe("Urlaub M3 · pas de « Genehmigen » qu'une porte refusera", () => {
+  it("① Teamleiter : ni Urlaub ni Krank à décider (il n'écrit plus `abwesenheit`)", () => {
+    expect(darfSchreiben("abwesenheit", "teamleiter", null)).toBe(false);
+    expect(darfFuer("teamleiter")("urlaub")).toBe(false);
+    expect(darfFuer("teamleiter")("krank")).toBe(false);
+  });
+  it("② rien retiré : GF, Admin, Lohn, Verwaltung décident l'Urlaub ; l'EL la Krank ; le Teamleiter les « sonstige »", () => {
+    for (const r of ["chefin", "master", "lohn", "verwaltung"]) expect(darfFuer(r)("urlaub"), r).toBe(true);
+    expect(darfFuer("einsatzleiter")("krank")).toBe(true);
+    expect(darfFuer("teamleiter")("sonstige")).toBe(true);
+  });
+  it("③ le texte d'attente nomme ceux qui décident vraiment", () => {
+    expect(APP).toContain('"Entscheidung: Geschäftsführung, Verwaltung oder Lohnbuchhaltung"');
+    expect(APP).not.toContain("Urlaub gilt sofort bei GF/Teamleiter");
+  });
+});

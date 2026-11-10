@@ -286,7 +286,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname, csvDeutsch } from "../lib/export/brand.js"; import { datevPnrPruefliste, datevPnrVerweigern, datevPnrSperre } from "../lib/datevPersonalnr.js"; import DatevPnrFeld from "../modules/lohn/components/DatevPnrFeld.jsx"; import FicheLueckenHinweis from "../modules/stammdaten/FicheLueckenHinweis.jsx"; import LohnAusgleichHinweis from "../components/LohnAusgleichHinweis.jsx"; // AUD-D02-G1-003 + LN-ABGLEICH · lot E1 (05.11.2026) : même ligne (App.jsx cité par numéro de ligne)
-import { siehtLohnJePerson, stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx"; import UrlaubArbeitHinweis from "../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
+import { siehtLohnJePerson, schreibRechteAktuell, stammGruppeDarf, DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js"; import { themenVon, darfRechteAendern, darfBetriebsregeln } from "../lib/roles.js"; import { rechteGeladen, schreibListeSetzen } from "../lib/rechte.js"; import { useRechteStand } from "../lib/rechteLive.js"; import { rechtOderStandard } from "../lib/rechteSpeicher.js"; import { standardRollen } from "../lib/rechteKatalog.js"; import RechteMatrix from "../modules/rechte/RechteMatrix.jsx"; import ModuleJeProfil from "../modules/rechte/ModuleJeProfil.jsx"; import LohnBetragHinweis from "../modules/lohn/components/LohnBetragHinweis.jsx"; import UrlaubArbeitHinweis from "../modules/abwesenheit/components/UrlaubArbeitHinweis.jsx";   // W4 · 27.10.2026 : Inhaber « Module je Profil »
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, gueltigAbVon, regelGiltAm, MINDEST_PFLICHT_AB } from "../lib/lohn.js"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../modules/lohn/zuschlagSaetze.js"; import { ZuschlagEinheitWahl, UezSchwelle, UezHinweis } from "../modules/lohn/components/ZuschlagRegelZusatz.jsx";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -13164,11 +13164,11 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
   // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
-  const darfEntscheiden=(t)=>t==="krank"
+  const darfEntscheiden=(t)=>((t!=="krank"&&t!=="urlaub")||darfSchreiben("abwesenheit",drole,schreibRechteAktuell()))&&(t==="krank"   /* audit 10.11 Urlaub M3 : Urlaub/Krank s'écrivent dans le domaine `abwesenheit` (roles.js, le Teamleiter l'a perdu le 24.10) — le bouton suit la porte : sans elle, pas de « Genehmigen » qui ne fait rien. Aucun droit ajouté. */
     ?rechtOderStandard("sonder.antrag_krank",drole,["einsatzleiter","chefin","teamleiter","master"])
     :t==="urlaub"
       ?rechtOderStandard("sonder.antrag_urlaub",drole,["chefin","teamleiter","master","lohn","verwaltung"])
-      :rechtOderStandard("sonder.antrag_sonstige",drole,["chefin","teamleiter","master"]);
+      :rechtOderStandard("sonder.antrag_sonstige",drole,["chefin","teamleiter","master"]));
   const[seenAU,setSeenAU]=useState(new Set());const[auVorschau,setAuVorschau]=useState(null);/* 23.10 · Wortlaut : une piece televersee se REGARDE au clic */const nfRegarde=useNachfassRegarde("antrag");/* TRAIN 5 (23.10) : le dernier regard du QM sur chaque Antrag — lu dans state:nachfassen, jamais ecrit dans la demande */
   // Effets d'un Urlaub GENEHMIGT — décompte du solde (CORRECTION 25.07) +
   // libération Einsatzleitung si des Schichten sont touchées (Wortlaut 33).
@@ -13334,7 +13334,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // (L'ancien message à uid() se doublait à chaque rejeu de la saisie.)
     // Voir docs/R32-ABWESENHEIT.md, ligne « Telefon-Antrag Dispo ».
     setTeName("");setTeVon("");setTeBis("");setTeNotiz("");setTeOffen(false);
-    toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt("Erfasst — wartet auf Entscheidung (GF / Teamleiter)"));
+    toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt(teTyp==="krank"?"Erfasst — wartet auf Entscheidung (Einsatzleitung oder Geschäftsführung)":"Erfasst — wartet auf Entscheidung (Geschäftsführung, Verwaltung oder Lohnbuchhaltung)"));
   };
   // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
   // rendue juste en-dessous) — on les exclut de la liste legacy pour éviter le doublon.
@@ -13502,7 +13502,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     {limited&&darfEntscheiden("krank")&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
     <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
-      sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>
+      sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei Geschäftsführung, Verwaltung oder Lohnbuchhaltung — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>
       {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>☎ {tt("Abwesenheit erfassen")}</button>
       :<div className="tel-form">
         <label>{tt("Mitarbeiter")}
@@ -13596,7 +13596,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
               <button className="no" disabled={locked} title={locked?tt("📎 zuerst öffnen"):""} onClick={()=>antragAblehnen(a)}>{tt("Ablehnen")}</button></div>
               // n°96 : les autres Abteilungen VOIENT tout — la décision, elle,
               // attend la GF ou le Teamleiter.
-              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt("Entscheidung: Geschäftsführung / Teamleiter")}</span>)
+              :<span className="fns" style={{alignSelf:"center"}} data-anker="einsatzleiter-antr-urlaub-voir" data-id={a.id}>⏳ {tt(a.typ==="urlaub"?"Entscheidung: Geschäftsführung, Verwaltung oder Lohnbuchhaltung":a.typ==="krank"?"Entscheidung: Einsatzleitung oder Geschäftsführung":"Entscheidung: Geschäftsführung / Teamleiter")}</span>)
               :<div className="antrag-btns" style={{flexDirection:"column",alignItems:"flex-end",gap:4}}>
                 <span className={"stpill "+(st==="genehmigt"?"g":"r")}>{tt(a.typ==="krank"&&st==="genehmigt"?"Bestätigt":label)}</span>
                 {darfEntscheiden(a.typ)&&<span className="no-print" style={{display:"flex",gap:6}}>
