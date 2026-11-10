@@ -324,7 +324,7 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
     if (!tx) throw new Error(`Kraftstoff ${k.nr}: keine Transaktion zur Freigabe`);
     vi.setSystemTime(D(belegTag));
     await alsAkteur(AKTEURE.ma[ma.id], () => kraftstoffRepository.belegEinreichen({
-      maId: ma.id, transaktionId: tx.id, belegBetrag: k.beleg, tankstelle: "Shell A5",
+      maId: ma.id, transaktionId: tx.id, dateiId: "tankbeleg-" + tx.id, belegBetrag: k.beleg, tankstelle: "Shell A5",
     }));
     if (!bis(pruefTag)) continue;
     const ueber2 = await kraftstoffRepository.uebersicht(ma.id);
