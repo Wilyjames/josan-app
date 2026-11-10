@@ -18,7 +18,7 @@ export const A = "00000000-0000-4000-8000-0000000a0d51";
 export const B = "00000000-0000-4000-8000-0000000b0d52";
 export const M = "00000000-0000-4000-8000-0000000c0d53";
 export const roh = async (text, p) => (await G.db.query(text, p)).rows;
-export const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../_stille.js"; export const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 export const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); return p ? (await G.db.query(text, p)).rows : G.db.exec(text); };
 export const als = async (sub, text, p) => {
   await ruhe();

@@ -26,7 +26,7 @@ const WOCHE = { blocks: [{ p: [
   [null, ["100", "Anna Muster", "", "", "m-1"]],
   [null, ["100", "Bert Beispiel", "", "", "m-2"]] ] }] };
 const roh = async (t, p) => (await G.db.query(t, p)).rows;
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 const serverWert = async () => { await ruhe(); return JSON.parse((await roh("select value from public.app_state where key = $1", [KEY]))[0].value); };
 const ls = new Map();
 const online = (an) => vi.stubGlobal("navigator", { onLine: an });
