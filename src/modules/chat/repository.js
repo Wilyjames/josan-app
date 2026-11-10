@@ -1493,7 +1493,7 @@ const _chatRepositoryRoh = {
       if (g.store == null) continue;   // H3 : une source que le serveur dit ABSENTE n'écrit rien (ni cible ni null)
       await sSet(CHAT_KONV_KEY(g.nach), g.store); await sSet(CHAT_KONV_KEY(g.von), null);   // H3 : la cible d'abord, la source ensuite seulement
     }
-    await sSet("state:chatindex", indexNeu);
+    await sSet("state:chatindex", indexNeu); if (!DEMO) sb().then((s) => s.rpc("chat_faeden_nebendaten_verschieben", { p_paare: moves.map((m) => ({ von: m.von, nach: m.nach })) })).then((r) => { if (r && r.error && !["PGRST202", "42883"].includes(r.error.code)) console.warn("[chat] nebendaten", r.error); }, (e) => console.warn("[chat] nebendaten", e));   // D3 (rev-chat 11.11) : réactions, Umfragen, Termine, Sprachnachrichten suivent le fil (migration 20261111308000, interrupteur chat_nebendaten, AUS ; RPC absente = comme avant)
     // 03.09.2026 — dette des écritures muettes (doctrine n°158, « corrige
     // tout »). Ce geste RENOMME des fils entiers : chaque conversation
     // bi ≥ abBi change d'identité et suit une AUTRE Baustelle, et l'ancienne
