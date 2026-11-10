@@ -87,7 +87,7 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
 
   it("⑤ ok() — contrôles et envoi — est octet pour octet celui de fa50f0de3", () => {
     expect(ligne(21936)).toBe("  const ok=async()=>{");
-    expect(hash(21936, 21983)).toBe("4538fbff0a1a61f2");
+    expect(hash(21936, 21983)).toBe("236ca5f40acad580"); // audit 10.11 Urlaub m2 : la ligne 21946 pose frage() pour un Urlaub qui commence dans le passé (remplacée, pas insérée) — l'ancienne empreinte était 4538fbff0a1a61f2
     // A 08.11 : seule la ligne 21935 a changé depuis fa50f0de3 — 2c (d1a68e6253, recette APRÈS-A) y ajoute
     // la fermeture de la feuille par Échap (un useEffect keydown → onClose), rien sur les contrôles ni l'envoi.
     // L'empreinte suit cette ligne, toujours exacte ; ok() (21936-21983) reste celle de fa50f0de3.
