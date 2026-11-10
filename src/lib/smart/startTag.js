@@ -55,24 +55,24 @@ export function dispoHeute({ weeks, jetzt = new Date() } = {}) {
   const kw = isoWeek(now);
   const w = wocheMitTag(weeks, tag);
   const basis = { tag, kw: Number.isFinite(kw) ? kw : null, wocheTag: w ? txt(w.tag) : null };
-  if (!w) return { ...basis, plan: false, schichten: 0, leute: 0, baustellen: [], beginn: null, ende: null, unbestaetigt: 0 };
-  const idx = (() => { for (let d = 0; d < 7; d++) { const dd = dayDate(w.monday, d); if (dd && isoDay(dd) === tag) return d; } return -1; })();
-  const heute = weekEinsaetze(w).filter((e) => e && e.tag === idx && geplanteSchicht(e) && !istKeinName(e.name));
+  const nacht = nachtVonGestern(weeks, now);
+  if (!w && !nacht.length) return { ...basis, plan: false, schichten: 0, leute: 0, baustellen: [], beginn: null, ende: null, unbestaetigt: 0 };
+  const heute = [...nacht, ...(w ? heuteEinsaetze(w, tagIndex(w, tag)) : [])];   // P071-2 : la Schicht de nuit d'hier qui court encore compte aujourd'hui
   const je = new Map();
   const leute = new Set();
   for (const e of heute) {
     leute.add(txt(e.name).toLowerCase());
     const [v, b] = splitUhrzeit(e.uhrzeit);
-    const k = `${e.block}`;
-    const g = je.get(k) || { id: k, name: txt(e.baustelle) || "—", kunde: txt(e.kunde) || null,
+    const k = e.nacht ? `gestern:${e.block}` : `${e.block}`;
+    const g = je.get(k) || { id: k, name: txt(e.baustelle) || "—", kunde: txt(e.kunde) || null, ...(e.nacht ? { nacht: true } : {}),
       von: hm(v) || null, bis: hm(b) || null, leute: 0, unbestaetigt: 0, namen: [] };
     g.leute += 1;
     if (e.unbestaetigt) g.unbestaetigt += 1;
     g.namen.push(txt(e.name));
     je.set(k, g);
   }
-  const baustellen = [...je.values()].sort((a, b) => (a.von || "99").localeCompare(b.von || "99") || a.name.localeCompare(b.name));
-  const vons = baustellen.map((b) => b.von).filter(Boolean).sort();
+  const baustellen = [...je.values()].sort((a, b) => ((a.nacht ? 0 : 1) - (b.nacht ? 0 : 1)) || (a.von || "99").localeCompare(b.von || "99") || a.name.localeCompare(b.name));
+  const vons = baustellen.filter((b) => !b.nacht).map((b) => b.von).filter(Boolean).sort();   // « erster Beginn » = heute, nicht die Nacht von gestern
   const biss = baustellen.map((b) => b.bis).filter(Boolean).sort();
   return {
     ...basis, plan: true,
@@ -80,6 +80,27 @@ export function dispoHeute({ weeks, jetzt = new Date() } = {}) {
     beginn: vons[0] || null, ende: biss[biss.length - 1] || null,
     unbestaetigt: heute.filter((e) => e.unbestaetigt).length,
   };
+}
+
+/** Index (0 = Montag) des Tages `tagIso` in der Woche `w`, sonst -1. */
+const tagIndex = (w, tagIso) => { for (let d = 0; d < 7; d++) { const dd = dayDate(w.monday, d); if (dd && isoDay(dd) === tagIso) return d; } return -1; };
+/** P071-1 — DER EINE RICHTER « heute im Einsatz » (Lage UND Cockpit) : die Schichten des
+ *  Tages `tagIndex` der Woche, die stattfinden (nicht storniert, kein Ausfall) und eine Person tragen. */
+export function heuteEinsaetze(week, tagIndex) {
+  if (!week) return [];
+  return weekEinsaetze(week).filter((e) => e && e.tag === tagIndex && geplanteSchicht(e) && !istKeinName(e.name));
+}
+/** P071-2 — die Nachtschichten von GESTERN (Ende nach Mitternacht), die um `now` noch laufen, mit `nacht: true`. */
+function nachtVonGestern(weeks, now) {
+  const g = new Date(now); g.setHours(12, 0, 0, 0); g.setDate(g.getDate() - 1);
+  const w = wocheMitTag(weeks, isoDay(g));
+  if (!w) return [];
+  const min = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(hm(s)); return m ? +m[1] * 60 + +m[2] : null; };
+  const jetztMin = now.getHours() * 60 + now.getMinutes();
+  return heuteEinsaetze(w, tagIndex(w, isoDay(g))).filter((e) => {
+    const [v, b] = splitUhrzeit(e.uhrzeit); const vm = min(v), bm = min(b);
+    return vm != null && bm != null && bm <= vm && jetztMin < bm;
+  }).map((e) => ({ ...e, nacht: true }));
 }
 
 /** Bestätigungen der offenen Woche, aus `useUnbestaetigt` (null = nicht gelesen). */
@@ -107,32 +128,36 @@ export function dispoBestaetigung(ub, week) {
  * dieselbe wie das Abzeichen des Menüs ; `null` (nicht gelesen) ⇒ keine Zeile.
  * @returns [{ id, view, verb, fertig, zahl, teile:[[zahl, wort]…], schwere, meter? }]
  */
-export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOffen = null, ungelesen = null, erlaubt = null } = {}) {
+export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOffen = null, ungelesen = null, erlaubt = null, handeln = null, antraegeEntscheidbar = null } = {}) {
   const darf = (v) => !Array.isArray(erlaubt) || erlaubt.includes(v);
+  // P071-3 : `handeln` = die Türen, hinter denen das Profil HANDELT (ohne : alle). Nur lesen ⇒ dieselbe Zeile, ein feststellendes Wort.
+  const tut = (v) => !Array.isArray(handeln) || handeln.includes(v);
   const zahl = (n) => (typeof n === "number" && Number.isFinite(n) ? n : null);
   const out = [];
   if (bestaetigung && darf("unbest")) {
     const b = bestaetigung;
     out.push({
       id: "bestaetigung", view: "unbest", ic: "haken",
-      verb: b.schichten ? "Bestätigungen nachfassen" : "Alle Schichten bestätigt",
+      verb: b.schichten ? (tut("unbest") ? "Bestätigungen nachfassen" : "Offene Bestätigungen") : "Alle Schichten bestätigt",
       fertig: b.schichten === 0, zahl: b.schichten,
       teile: b.schichten ? [[b.leute, b.leute === 1 ? "Person" : "Leute"], ...(b.abgelehnt ? [[b.abgelehnt, "abgelehnt"]] : [])] : [],
       woche: b.wocheTag, schwere: b.abgelehnt || b.ueberfaellig ? "rot" : b.schichten ? "gelb" : "ok",
-      meter: b.gesamt ? { wert: b.bestaetigt, von: b.gesamt, wort: "bestätigt" } : null,
+      meter: b.gesamt ? { wert: b.bestaetigt, von: b.gesamt, wort: "Schichten bestätigt" } : null,   // P071-4 : die Einheit (der Cockpit zählt Leute)
     });
-    if (b.rueckmeldungen) out.push({ id: "rueckmeldungen", view: "unbest", ic: "nachricht", verb: "Rückmeldungen prüfen",
+    if (b.rueckmeldungen) out.push({ id: "rueckmeldungen", view: "unbest", ic: "nachricht", verb: tut("unbest") ? "Rückmeldungen prüfen" : "Offene Rückmeldungen",
       fertig: false, zahl: b.rueckmeldungen, teile: [], woche: b.wocheTag, schwere: "gelb", meter: null });
   }
   const ln = zahl(lnOffen);
   if (ln !== null && darf("ln")) out.push({ id: "ln", view: "ln", ic: "dokument",
-    verb: ln ? "Leistungsnachweise einholen" : "Alle Leistungsnachweise da", fertig: ln === 0, zahl: ln, teile: [], schwere: ln ? "gelb" : "ok", meter: null });
+    verb: ln ? (tut("ln") ? "Leistungsnachweise einholen" : "Fehlende Leistungsnachweise") : "Alle Leistungsnachweise da", fertig: ln === 0, zahl: ln, teile: [], schwere: ln ? "gelb" : "ok", meter: null });
   const an = zahl(antraegeOffen);
   if (an !== null && darf("antr")) out.push({ id: "antr", view: "antr", ic: "kalender",
-    verb: an ? "Anträge entscheiden" : "Keine Anträge offen", fertig: an === 0, zahl: an, teile: [], schwere: an ? "gelb" : "ok", meter: null });
+    // P015-F3 : `antraegeEntscheidbar` (ohne : wie bisher) = was dieses Profil WIRKLICH entscheiden kann ; 0 ⇒ nur feststellen.
+    ...(() => { const ent = zahl(antraegeEntscheidbar); const kann = tut("antr") && (ent === null || ent > 0);
+      return { verb: an ? (kann ? "Anträge entscheiden" : "Offene Anträge") : "Keine Anträge offen", zahl: an && kann && ent !== null ? Math.min(ent, an) : an }; })(), fertig: an === 0, teile: [], schwere: an ? "gelb" : "ok", meter: null });
   const ms = zahl(ungelesen);
   if (ms !== null && darf("msgs")) out.push({ id: "msgs", view: "msgs", ic: "nachricht",
-    verb: ms ? "Nachrichten beantworten" : "Alle Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
+    verb: ms ? (tut("msgs") ? "Nachrichten beantworten" : "Ungelesene Nachrichten") : "Alle Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
   // Offenes zuerst (rot, gelb, info), Erledigtes danach — die Reihenfolge innerhalb bleibt.
   const rang = { rot: 0, gelb: 1, info: 2, ok: 3 };
   return out.map((r, i) => [r, i]).sort((a, b) => (rang[a[0].schwere] - rang[b[0].schwere]) || (a[1] - b[1])).map(([r]) => r);
@@ -146,7 +171,7 @@ export function maCountdown(startIso, endeIso, jetzt = new Date()) {
   const min = Math.round((s.getTime() - jetzt.getTime()) / 60000);
   if (min <= 0) {
     if (e && gueltig(e) && jetzt < e) { const seit = -min; return { art: "laeuft", wort: "läuft seit", wert: dauer(seit) }; }
-    if (min > -360) return { art: "laeuft", wort: "läuft seit", wert: dauer(-min) };
+    if (!(e && gueltig(e)) && min > -360) return { art: "laeuft", wort: "läuft seit", wert: dauer(-min) };   // MOD-SMART 11.11 : fin connue et passée = terminée ; les six heures ne valent que sans fin
     return null;
   }
   const tagS = isoDay(s), tagJ = isoDay(jetzt);
