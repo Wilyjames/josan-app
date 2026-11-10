@@ -238,8 +238,8 @@ export function syncFehlerAusJournal(fehler) {
     //  de « Beleg 14093 fehlt », compte alors comme erreur de synchronisation.
     //  Seul un compte de diagnostic etait gonfle, mais c est ce compte qui dit
     //  si la maison va bien.
-    .filter((e) => e && /sync|\b409\b|conflict/i.test(e.text || ""))
-    .map((e) => ({ schluessel: e.quelle || "—", grund: e.text }));
+    .filter((e) => e && /\bsync|\b409\b|conflict/i.test(e.text || e.message || ""))   // 11.11.2026 (audit diagnose-demo) : le journal réel porte `message` (errorLog.pushFehler), jamais `text` — le contrôle ⑧ répondait « sauber » quoi que dise le journal ; `\bsync` : « async » n'est pas une synchro
+    .map((e) => ({ schluessel: e.quelle || "—", grund: e.text || e.message }));
 }
 
 // ============================================================
