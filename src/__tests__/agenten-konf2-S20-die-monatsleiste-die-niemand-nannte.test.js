@@ -75,16 +75,18 @@ const APP = lire("../legacy/App.jsx");
 const LOHN = lire("../modules/lohn/components/LohnBereich.jsx");
 const wieOft = (heu, nadel) => heu.split(nadel).length - 1;
 
+// audit 10.11 Écrans m1 (lot « reste ») — verrou réécrit, aussi strict (mêmes comptes) : la dette « fleche morte muette »
+// est payée ; depuis le 26.10 la maison ne parle qu'allemand (i18n.js), la flèche grisée dit POURQUOI.
 describe("S20-KONF2 · ① l'ecran que le MENU appelle « Lohn-Monat » (App.jsx#LohnMonatView)", () => {
   it("la fleche gauche nomme le mois ou elle mene — title ET aria-label", () => {
     expect(APP, "sans nom, un lecteur d'ecran annonce « bouton » et une sonde lit null")
-      .toContain("title={mi>0?monthLabel(months[mi-1]):undefined}");
-    expect(APP).toContain("aria-label={mi>0?monthLabel(months[mi-1]):undefined}");
+      .toContain('title={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")}');
+    expect(APP).toContain('aria-label={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")}');
   });
 
   it("la fleche droite aussi", () => {
-    expect(APP).toContain("title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined}");
-    expect(APP).toContain("aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined}");
+    expect(APP).toContain('title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")}');
+    expect(APP).toContain('aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")}');
   });
 
   it("le libelle courant porte sa CLE (« 2026-09 »), celle des exports", () => {
@@ -98,12 +100,12 @@ describe("S20-KONF2 · ② la barre jumelle du tableau de bord (App.jsx#MonatVie
     // serait vert avec UNE barre nommee et l'autre muette : c'est
     // exactement le defaut qu'on repare (une promesse tenue a un seul
     // endroit). On COMPTE.
-    expect(wieOft(APP, "title={mi>0?monthLabel(months[mi-1]):undefined}"),
+    expect(wieOft(APP, 'title={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")}'),
       "la fleche gauche doit etre nommee dans LES DEUX barres").toBe(2);
-    expect(wieOft(APP, "aria-label={mi>0?monthLabel(months[mi-1]):undefined}")).toBe(2);
-    expect(wieOft(APP, "title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined}"),
+    expect(wieOft(APP, 'aria-label={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")}')).toBe(2);
+    expect(wieOft(APP, 'title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")}'),
       "la fleche droite doit etre nommee dans LES DEUX barres").toBe(2);
-    expect(wieOft(APP, "aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined}")).toBe(2);
+    expect(wieOft(APP, 'aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")}')).toBe(2);
     expect(wieOft(APP, '<span className="mp-l" title={mk}>'),
       "les deux libelles de mois portent leur cle").toBe(2);
   });

@@ -12607,9 +12607,9 @@ function MonatView({data,drole,toast,goto,
           (l. ~10260) : OUVERTE ⟺ NOMMÉE, par construction, dans les trois
           barres — plus jamais un bouton cliquable que personne ne peut nommer. */}
       {mode==="monat"?<div className="mp">
-        <button title={mi>0?monthLabel(months[mi-1]):undefined} aria-label={mi>0?monthLabel(months[mi-1]):undefined} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
+        <button title={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} aria-label={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
         <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
-        <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>
+        <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>
       :<div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>}
     </div>
     <div className="kpis big">
@@ -16657,9 +16657,9 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
      S20.fix.json (i18n_manquant, six langues) — jamais payée en douce avec
      une chaîne allemande qui ferait rougir le garde des six langues.
      ============================================================ */
-  const mp=(<div className="mp"><button title={mi>0?monthLabel(months[mi-1]):undefined} aria-label={mi>0?monthLabel(months[mi-1]):undefined} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
+  const mp=(<div className="mp"><button title={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} aria-label={mi>0?monthLabel(months[mi-1]):tt("Kein früherer Monat mit Daten")} onClick={()=>setMk(months[Math.max(0,mi-1)])} disabled={mi<=0}>‹</button>
     <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
-    <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>);
+    <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>);
   return(<div className="rf-lohn-monat rf-lohn-monat-alt" data-anker="lohnmonat">
     {/* UPDATE 10 : « Unteransicht derselben Berechnung ». C'est le mot le plus
         important des quatre bandes : cet écran ne tient PAS un second calcul
