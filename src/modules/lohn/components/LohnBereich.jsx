@@ -39,7 +39,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from 
 // (et de toaster) à chaque touche, et la porte pure qu'il appelle au commit.
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js";   // LOT K 2 : la collision se nomme
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
@@ -2012,7 +2012,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
   // de paie n'avait pas bougé — et la case déplace des euros (n°233 : 63,29 €
   // mesurés sur une Schicht). Un témoin ne précède pas le fait : on écrit
   // D'ABORD, on témoigne ENSUITE, et si l'écriture échoue, personne ne parle.
-  const setKonfig = async (patch) => {
+  const [zielEntwurf, setZielEntwurf] = useState(null); const setKonfig = async (patch, roh = null) => {
     try {
       await kf.konfigSetzen(patch);
     } catch (e) {
@@ -2033,12 +2033,12 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
       // d'ailleurs plus juste ici : `setKonfig` enregistre UN champ a la fois
       // (une case, le choix d'arrondi, les Ziel-Wochenstunden). Que la regle
       // d'avant reste intacte n'a pas besoin d'etre dit : rien n'a ete ecrit.
-      toast && toast(tt("Kondition nicht gespeichert"), "err");
+      if (istLohnKollision(e)) { const k = Object.keys(patch || {})[0]; if (k === "zielStundenWoche") setZielEntwurf((z) => ({ text: String(roh ?? patch[k] ?? ""), nr: ((z && z.nr) || 0) + 1 })); kf.refresh(); toast && toast(tt(lohnKollisionText(tt(KONFIG_LABEL[k] || "Die Einstellung"))), "err"); return false; }   /* LOT K 2 (11.11.2026) : un autre poste vient d'écrire la Lohn-Konfig — le refus le DIT, la valeur du serveur est relue (`refresh`), et la saisie reste dans le champ (`zielEntwurf`) */ toast && toast(tt("Kondition nicht gespeichert"), "err");
       return false;
     }
     for (const [k, v] of Object.entries(patch || {}))
       if (KONFIG_LABEL[k]) journal("lohn_regel_geaendert", { regel: KONFIG_LABEL[k] }, konfigWert(konfig[k]), konfigWert(v));
-    toast && toast(tt("Konditionen gespeichert"));
+    setZielEntwurf((z) => (z && z.text != null && "zielStundenWoche" in (patch || {}) ? { text: null, nr: z.nr } : z)); toast && toast(tt("Konditionen gespeichert"));
     return true;
   };
 
@@ -2366,13 +2366,13 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                 heures est refusé comme avant — une fois, avec son motif.
                 ============================================================ */}
             <label>{tt("Ziel-Wochenstunden")}
-              <GeduldigesFeld className="inp" type="text" inputMode="decimal"
+              <GeduldigesFeld className="inp" type="text" inputMode="decimal" key={`ziel-${(zielEntwurf && zielEntwurf.nr) || 0}`} entwurf={zielEntwurf ? zielEntwurf.text : null}
                 ankerName="lohn-ziel-wochenstunden"
                 value={konfig.zielStundenWoche ?? ""}
                 pruefen={(v) => zahlUrteil(v, { min: 0, max: 168, motiv: "Bitte eine Zahl eingeben — Stunden pro Woche" })}
                 /* BUGS-947 (S164-6) : plus de `spur` ici — la trace est écrite
                    par `setKonfig`, donc seulement si l'écriture a tenu. */
-                onCommit={(v) => setKonfig({ zielStundenWoche: zahlWert(v) })} />
+                onCommit={(v) => setKonfig({ zielStundenWoche: zahlWert(v) }, v)} />
             </label>
           </div>
           <div className="hint">{tt("Ausfall (bezahlt) zählt die geplanten Stunden; storniert und Ausfall (unbezahlt/offen) zählen nicht.")}</div>
