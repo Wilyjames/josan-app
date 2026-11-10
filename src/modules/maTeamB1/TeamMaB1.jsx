@@ -211,19 +211,19 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;   // 09.11 Wilfrid : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
-  const fdZahl = fd.daten ? fd.daten.n : offen.n;
+  const fdZahl = fd.daten && !fd.daten.laedt && !fd.daten.fehler ? fd.daten.n : offen.n;   // mod-mateam 2 : pas « 0 » tant que rien n'est lu
   const kopf = { vb, zahlen: { ...zahlen, fuerDich: pz ? pz.zahlen.fuerDich : fdZahl, mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : Für dich et Gesendet restent dans la colonne liste, le volet droit garde le fil
   // ouvert (le chantier du jour d'office), sinon un mot sur ce qu'on trouve à gauche — plus de page pleine largeur.
   const dk = (links) => (breit ? <div className="mx-tdk mx-team-dk" data-anker="ma-team-b1.dk"><div className="mx-tl">{links}</div>
     <div className="mx-tc">{fil || unterEl || <FuerDichRechts />}</div></div> : links);
-  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten ? fd.daten.n : null} {...kopf} onOeffne={meineAntraege} />)}{blattEl}</>;
+  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten && !fd.daten.laedt ? fd.daten.n : null} {...kopf} onOeffne={meineAntraege} />)}{blattEl}</>;
   if (ansicht === "todo") {
     return <>{dk(<TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
       status={<MeinStatus tt={tt} nurLesen={nurLesen} />}
       onHinweis={hinweisOeffnen}
-      onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
+      onZiel={(z) => einreichen && einreichen({ tab: z })} onNeu={fd.neu} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
   }
   return (<>
     {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}

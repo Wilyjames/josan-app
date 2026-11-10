@@ -28,10 +28,10 @@ function Antwort({ id, ja, nein, sendet, nurLesen, jaText = "Annehmen", neinText
 
 export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, gesendet = null, nurLesen = false, hinweise = [], status = null, onHinweis = null,
   onZurueck = () => {}, onTab = () => {}, onSeg = () => {}, onAntraege = () => {}, onZiel = () => {},
-  onTausch = () => {}, onTs1 = () => {}, onCheckliste = () => {} }) {
+  onTausch = () => {}, onTs1 = () => {}, onCheckliste = () => {}, onNeu = null }) {
   const [auf, setAuf] = useState(null);
   const [haken, setHaken] = useState({});
-  const kopf = <TeamKopf zahlen={zahlen} seg2="open" offen={daten ? daten.n : null} gesendet={gesendet} nurLesen={nurLesen}
+  const kopf = <TeamKopf zahlen={zahlen} seg2="open" offen={daten && !daten.laedt ? daten.n : null} gesendet={gesendet} nurLesen={nurLesen}
     onZurueck={onZurueck} onTab={onTab} onSeg={onSeg} onAntraege={onAntraege} />;
   if (!daten) {
     return (<div className="mx-tph mx-team" data-anker="ma-team-b1.fuer-dich">{kopf}
@@ -50,8 +50,14 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
         {/* FIX-TEAM 09.11 · AUDIT B3 (A 00:35Z) : « Mein Status » de l'ancien MaChat (ChatStatus.MeinStatus → statusRepository.setzen),
             en tête de Für dich — le coin personnel du MA. Le composant se tait seul en Nur-Ansicht et sans compte MA. */}
         {status && <div className="mx-team-status" data-anker="ma-team-b1.status">{status}</div>}
-        {daten.n === 0 && (
+        {daten.n === 0 && !daten.laedt && !daten.fehler && (
           <div className="mx-allok"><span className="mx-tic"><I d={HAKEN} /></span><span><b>{"Alles erledigt"}</b><small>{"Nichts offen für dich."}</small></span></div>
+        )}
+        {/* mod-mateam 2 : avant la première lecture et après un échec, l'écran le DIT (avant : « Alles erledigt » dans les deux cas) */}
+        {daten.laedt && <div className="mx-sysm" role="status" data-anker="ma-team-b1.fuer-dich-laedt">{"Wird geladen …"}</div>}
+        {daten.fehler && (
+          <p className="mx-team-fehler" role="alert" data-anker="ma-team-b1.fuer-dich-fehler">{"Deine offenen Punkte konnten nicht vollständig geladen werden. Prüfe die Verbindung."}
+            {onNeu && <>{" "}<button type="button" className="mx-btn sm" data-a="w-neu-laden" onClick={onNeu}>{"Erneut versuchen"}</button></>}</p>
         )}
         {daten.ts1.length > 0 && (<>
           <div className="mx-sec-h"><h3>{"Schichttausch · deine Zusage"}</h3><small>{daten.ts1.length}</small></div>
