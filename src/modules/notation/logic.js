@@ -16,7 +16,7 @@
 //      malus, parce qu'une note punie pour une faute non établie est pire
 //      qu'une note trop douce.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";   // REV33 : le mois d'un point est celui de Berlin
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 export const NOTE_START = 100;
@@ -565,5 +565,5 @@ export function bewertungKorrekturFehler({ bewertung, drole, grund } = {}) {
  *  bloque que ce qu'on SAIT daté (même prudence que `konvArchiviert`). */
 export function bewertungMonat(bewertung) {
   const iso = String((bewertung && bewertung.createdAt) || "");
-  return /^\d{4}-\d{2}/.test(iso) ? iso.slice(0, 7) : null;
+  return /^\d{4}-\d{2}/.test(iso) ? (berlinTag(iso) || iso).slice(0, 7) : null;   // REV33 : `createdAt` est UTC — le 1er à 00:30 (Berlin) tombait sur le mois d'avant
 }
