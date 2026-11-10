@@ -408,3 +408,8 @@ STAGING suivant : komm-serveur-2 (270100–270400) dès ACCEPTÉ ; KOMM client ;
 ## Veille 10.11 09:54Z (A)
 - Prod : TRAIN 20 (hotfix 3 Team) @f9ce342348, index DvCzgxkP.
 - AUDIT MÉTIER en cours (demande de Wilfrid 10.11) : 5 agents, app locale 127.0.0.1:5420 sur worktree scratchpad/audit1011 @4451783fa8 ; rapports scratchpad/audit-1011/*.md ; consignes BRIEF.md.
+
+## Veille 10.11 11:46Z (A)
+- Prod : TRAIN 22 @a75f260c66, index vUj4NtYy (hotfix Ablehnung korrigieren + KOMM-12 hotfix 5/6). Migration 20261110110000 (anniversaires, lecture seule) posée staging + prod.
+- Train 23 en banc : KOMM-12 8f7e16ed90 (carte d'anniversaire Alle Mitarbeiter) + manifest prod réécrit.
+- Audit métier : synthèse envoyée ; Wilfrid : M6 Postfach € = profils argent seuls ; Tank M4 = Lohnabzug reporté au mois suivant + alerte ; « corriger TOUS les défauts » (mineurs compris). Agents fix-paie (scratchpad/fix-paie, a/audit-fix-paie-1011) et fix-ln (scratchpad/fix-ln, a/audit-fix-ln-1011) en cours.
