@@ -34,7 +34,7 @@
 // ============================================================
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
+import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 import { tt } from "../../../i18n.js";
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
@@ -145,7 +145,7 @@ function WirtschaftInhalt({ ctx }) {
     () => (Array.isArray(geld.forderungen) ? geld.forderungen : []), [geld.forderungen]);
   const kostenPositionen = useMemo(
     () => (ctx.st && Array.isArray(ctx.st.alleKosten) ? ctx.st.alleKosten : []), [ctx.st]);
-  const akteur = drole || "Statistiker";
+  const akteur = drole || "Statistiker"; const darf = darfSchreiben("kosten", drole, ctx.schreibRechte);   // mod-statistik 29 (11.11.2026) : les trois gestes d'un Befund ne s'offrent qu'à qui la porte (`torWache("kosten")`) laisse passer — sinon un bouton qui ne rend qu'un refus
 
   const [sel, setSel] = useState(() => {
     let gemerkt = ""; try { gemerkt = sessionStorage.getItem(DEFIZIT_SEL) || ""; } catch { /* noop */ }   // 27.10.2026 : « Analysieren » de la Rentabilität
@@ -659,8 +659,8 @@ function WirtschaftInhalt({ ctx }) {
 
         <div className="aktionen-unten wis-aktionen" data-anker="wirtschaft.aktionen">
           <button type="button" className="btn wis-knopf" onClick={anlegen}
-            disabled={!!formFehler} data-anker="wirtschaft.befund.anlegen"
-            title={formFehler ? tt(formFehler) : tt("Befund anlegen und den Eigentümer benachrichtigen")}>
+            disabled={!!formFehler || !darf} data-anker="wirtschaft.befund.anlegen"
+            title={!darf ? tt("Nur Geschäftsführung, Administrator und Statistiker ordnen Kosten zu.") : formFehler ? tt(formFehler) : tt("Befund anlegen und den Eigentümer benachrichtigen")}>
             {tt("Befund anlegen")}
           </button>
         </div>
@@ -701,7 +701,7 @@ function WirtschaftInhalt({ ctx }) {
                     {tt(b.wirkung.satz)}
                   </div>}
                 <div className="wis-befund-akt">
-                  {!b.aufgabeId && b.status !== "zurueckgenommen" && b.status !== "abgeschlossen" &&
+                  {darf && !b.aufgabeId && b.status !== "zurueckgenommen" && b.status !== "abgeschlossen" &&
                     <button type="button" className="btn-ghost wis-knopf"
                       onClick={() => ruf(() => befundRepository.aufgabeVerknuepfen({ id: b.id, akteur }),
                         "Aufgabe verknüpft.")}
@@ -710,7 +710,7 @@ function WirtschaftInhalt({ ctx }) {
                       {tt("Aufgabe anlegen")}</button>}
                   {b.aufgabeId && <span className="wis-befund-st"
                     data-anker="wirtschaft.befund.aufgabe-id">{tt("Aufgabe")} {b.aufgabeId}</span>}
-                  {b.status !== "abgeschlossen" && b.status !== "zurueckgenommen" && <>
+                  {darf && b.status !== "abgeschlossen" && b.status !== "zurueckgenommen" && <>
                     <input className="inp num wis-nachher" inputMode="decimal"
                       placeholder={tt("Ergebnis nachher")} aria-label={tt("Ergebnis nachher")}
                       value={nachher[b.id] == null ? "" : nachher[b.id]}
