@@ -10,7 +10,7 @@
 //  Le monde VT2609 sert d'oracle : Erlös 189 300 €, Kosten 130 830 €,
 //  Gewinn 58 470 € pour l'année 2026.
 // ============================================================
-import { POSTEN, defizitAnalyse, expandRecurring, kostenPositionLabel, rhythmusLabel, wirkungMeta, zuordnungStatusInfo, kostenQuelleLabel } from "../../statistik/logic.js"; import { ENTSCHEIDUNG_GESCHLOSSEN } from "../../statistik/wirtschaft.js"; import { KAT_LABEL } from "../../statistik/kostenKategorien.js";
+import { POSTEN, defizitAnalyse, seauExportZeilen, expandRecurring, kostenPositionLabel, rhythmusLabel, wirkungMeta, zuordnungStatusInfo, kostenQuelleLabel } from "../../statistik/logic.js"; import { ENTSCHEIDUNG_GESCHLOSSEN } from "../../statistik/wirtschaft.js"; import { KAT_LABEL } from "../../statistik/kostenKategorien.js";
 import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, rund2, summe,
@@ -68,6 +68,8 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     }
     objekte.push(objekt({ art: "baustelle", id: z.baustelle, titel: z.baustelle, untertitel: `${z.kunde ? z.kunde + " · " : ""}Erlös ${euro(z.erloes || 0)} · Gewinn ${euro(z.gewinn || 0)} · Marge ${prozent(marge)}`, bloecke }));
   }
+  const seaue = fokus ? [] : seauExportZeilen(rent).filter((x) => Number(x.kosten));   // statistik W7 : ce que la Summe porte SANS chantier se lit ici, sous son nom — sinon « Kosten » du livre ne se refait pas sur ses lignes
+  if (seaue.length) objekte.push(objekt({ art: "ohne-baustelle", id: "ohne-baustelle", titel: "Kosten ohne Baustelle", untertitel: "in der Summe enthalten, keiner Baustelle zugerechnet", bloecke: [tabelle(buch, { titel: "", spalten: [["Posten", "baustelle"], ["Betrag", "kosten", "euro"]], objekte: seaue, summe: ["Summe", euro(summe(seaue, (x) => x.kosten))] })] }));
   if (kostenListe.length) objekte.push(objekt({ art: "kosten", id: "kosten", titel: "Kostenpositionen und ihre Zuordnung", bloecke: [tabelle(buch, { titel: "", spalten: [["Datum", "_datum", "datum"], ["Bezeichnung", "_titel"], ["Kategorie", "_kat"], ["Betrag", "betrag", "euro"], ["Baustelle / Wirkung", "_wirkung"], ["Status", "_status"], ["Quelle", "_quelle"]],
     objekte: kostenListe.map((k) => ({ ...k, _datum: dat(k, "datum", "ts"), _titel: k.titel || k.bezeichnung || "", _kat: katWort(k), _quelle: kostenQuelleLabel(k), _wirkung: k.zielBaustelle || (k.status ? (k.nichtUmlegen ? wirkungMeta("nicht_umlegen").label : k.status === "abgelehnt" || !k.wirkung || k.wirkung === "direkt" ? "pauschal verteilt" : wirkungMeta(k.wirkung).label) : k.baustelle || ""), _status: k.status ? zuordnungStatusInfo(k.status).label : "" })),   // statistik W5 (10.11.2026) : les mots de l'écran (« Vorschlag offen », « Pauschal … nach Einsatztagen »), plus les clés du magasin (« vorschlag », « pauschal_tage », « psa_bestellung ») ; un Vorschlag refusé est pauschal, il ne porte plus la Baustelle refusée
     summe: ["Summe", "", "", euro(summe(kostenListe, (k) => k.betrag)), "", "", ""] })] }));
