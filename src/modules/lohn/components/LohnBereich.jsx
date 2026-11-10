@@ -131,7 +131,7 @@ import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/e
 import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js";
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js";
-import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
+import { mitarbeiterVerlaufDokument } from "../export.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24)
 
 // Bloc 11 (mission 48) : le filtre de la recherche globale par Mitarbeiter.
 const sucheTrifft = (suche, name) =>
@@ -1566,18 +1566,18 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
     return kategorienVerlauf({ ma, antraege: antraegeQ.data || [],
       schulungen: (vwQ.data && vwQ.data.schulungen) || [],
       feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd });
-  }, [antraegeQ.data, vwQ.data, sd, name, einsaetze]);
+  }, [antraegeQ.data, vwQ.data, sd, name, einsaetze]); const azkEinstQ = useQuery({ queryKey: AZK_EINSTELLUNGEN_QK, queryFn: () => sGet(AZK_EINSTELLUNGEN_KEY, []) }); const azkKetteQ = useQuery({ queryKey: AZK_AUSZAHLUNG_KETTE_QK, queryFn: azkAuszahlungKetteLesen }); const monatsZeile = useMemo(() => lohnMonatZeileRechner({ ma: maByName(sd, name), einsaetze, sd, konfig, statusMap, ist, befund, sonderfaelle, antraege: antraegeQ.data || [], verwaltung: vwQ.data || null, azkEinstellungen: azkEinstQ.data || [], merk: (azkKetteQ.data && azkKetteQ.data.merk) || {}, azkKorrekturen: (azkKetteQ.data && azkKetteQ.data.azkKorrekturen) || [] }), [sd, name, einsaetze, konfig, statusMap, ist, befund, sonderfaelle, antraegeQ.data, vwQ.data, azkEinstQ.data, azkKetteQ.data]); const geldMonate = useMemo(() => geldMonateVon({ einsaetze, kategorien, name, bis: heuteIso().slice(0, 7) }), [einsaetze, kategorien, name]);   // paie A4 : le AZK-Geld et le VMA du mois, lus sur la ligne du Lohn-Monat (mêmes clés de cache que useAzkAuszahlung)
 
   const verlauf = useMemo(
-    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle }),
-    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle]
+    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle, monatsZeile, geldMonate }),
+    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund, sonderfaelle, monatsZeile, geldMonate]
   );
   const detail = useMemo(
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
     [einsaetze, sd, konfig, ist, name, anker, statusMap]
   );
   // 04.11.2026 · AUD-D16-G5-003 : la part « Aufstockung 8 h » se montre (Verlauf : une colonne quand elle paie ; Monats-Detail : une ligne).
-  const miVerlauf = aufstockungAn(verlauf.rows);
+  const miVerlauf = aufstockungAn(verlauf.rows); const azkVerlauf = verlauf.rows.some((g) => g && +g.azkAuszahlung), vmaVerlauf = verlauf.rows.some((g) => g && +g.vma);   // paie A4
   const detailMindest = useMemo(() => { const mi = mindestJeTag(detail, { name, sonderfaelle, sd }); return (mi.tage.length && +mi.eur > 0) ? mi : null; }, [detail, name, sonderfaelle, sd]);   // audit 10.11 Lohn B1 : les lignes ENTIÈRES ({ ...e, L }) et `sd`, comme le Lohn-Monat
   const alleDetails = useMemo(
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: null, statusMap }),
@@ -1807,7 +1807,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                       la même ligne (même colonne que le CSV, n°224). */}
                   <th className="r">{tt("Zuschläge")}</th><th className="r">{tt("Abw. bez.")}</th>
                   {miVerlauf && <th className="r">{tt("Aufstockung 8 h")}</th>}{/* AUD-D16-G5-003 (04.11.2026) : la colonne n'existe que si le plancher paie quelque chose, comme aux exports */}
-                  <th className="r">{tt("Brutto €")}</th>
+                  {azkVerlauf && <th className="r">{tt("AZK-Geld")}</th>}<th className="r">{tt("Brutto €")}</th>{vmaVerlauf && <th className="r">{tt("VMA")}</th>}
                   {/* 11.08 (Wilfrid) : « on doit voir le montant SANS Abzüge,
                       après le montant AVEC Abzüge » — et « ça doit être dans
                       Lohn », pas au Protokoll global. Ici, à côté des heures
@@ -1825,7 +1825,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                       <td className="r tnum" data-lbl={tt("Zuschläge")}>{g.zuschlagSum ? eur(g.zuschlagSum) : "–"}</td>
                       <td className="r tnum" data-lbl={tt("Abw. bez.")}>{g.katBetrag ? eur(g.katBetrag) : "–"}</td>
                       {miVerlauf && <td className="r tnum" data-lbl={tt("Aufstockung 8 h")}>{+g.mindest > 0 ? eur(g.mindest) : "–"}</td>}
-                      <td className="r tnum b" data-lbl={tt("Brutto €")}>{eur(g.brutto)}</td>
+                      {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}>{+g.azkAuszahlung ? minus(eur(g.azkAuszahlung)) : "–"}</td>}<td className="r tnum b" data-lbl={tt("Brutto €")}>{eur(g.brutto)}</td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}>{+g.vma ? eur(g.vma) : "–"}</td>}
                       <td className="r tnum" data-lbl={tt("Abzüge")}>{g.abzuege ? minus(eur(-g.abzuege)) : "–"}</td>
                       {/* Un versement NÉGATIF est arithmétiquement juste et
                           pratiquement impossible : on a retenu plus que le
@@ -1851,7 +1851,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                     <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{verlauf.summe.zuschlagSum ? eur(verlauf.summe.zuschlagSum) : "–"}</b></td>
                     <td className="r tnum" data-lbl={tt("Abw. bez.")}><b>{verlauf.summe.katBetrag ? eur(verlauf.summe.katBetrag) : "–"}</b></td>
                     {miVerlauf && <td className="r tnum" data-lbl={tt("Aufstockung 8 h")}><b>{eur(verlauf.summe.mindest || 0)}</b></td>}
-                    <td className="r tnum" data-lbl={tt("Brutto €")}><b>{eur(verlauf.summe.brutto)}</b></td>
+                    {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}><b>{minus(eur(verlauf.summe.azkAuszahlung || 0))}</b></td>}<td className="r tnum" data-lbl={tt("Brutto €")}><b>{eur(verlauf.summe.brutto)}</b></td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}><b>{eur(verlauf.summe.vma || 0)}</b></td>}
                     <td className="r tnum" data-lbl={tt("Abzüge")}><b>{verlauf.summe.abzuege ? minus(eur(-verlauf.summe.abzuege)) : "–"}</b></td>
                     <td className={"r tnum" + (verlauf.summe.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
                       <b>{minus(eur(verlauf.summe.auszahlung))}</b></td>

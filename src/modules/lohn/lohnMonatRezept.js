@@ -21,11 +21,14 @@
 //  briques sont celles de l'écran (`kategorienJeMaBauer`, `azkAuszahlungBauer`,
 //  `lohnAusgleichBauer`, `lohnMonatArgumente`, `befundKarte`) — aucun calcul ici.
 // ============================================================
-import { schluesselKarteNormalisieren } from "../../lib/format.js";
+import { schluesselKarteNormalisieren, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { befundKarte } from "../zeitbefund/leser.js";
 import { berechneLohnMonat } from "./logic.js";
 import { kategorienJeMaBauer, lohnMonatArgumente, lohnAusgleichBauer } from "./lohnMonatQuelle.js";
-import { azkAuszahlungBauer } from "./azkAuszahlungMonat.js";
+import { azkAuszahlungBauer, azkAuszahlungJeMa } from "./azkAuszahlungMonat.js";
+import { kategorienAusDaten } from "./nachweis.js";
+import { istBuero } from "../../lib/einsatzbereich.js";
+import { monthKey } from "../../lib/dates.js";
 
 /** Les magasins que la recette lit — pour que l'appelant sache quoi charger. */
 export const LOHN_MONAT_LAGER = Object.freeze({
@@ -53,4 +56,51 @@ export function lohnMonatRechner({ einsaetze = [], sd, konfig, statusMap = null,
     kategorienJeMaFuer, befund, sonderfaelle, azkAuszahlungFuer, ausgleichFuer }));
   rechne.befund = befund;
   return rechne;
+}
+
+// ============================================================
+//  paie A4 (10.11.2026) — LA LIGNE DU LOHN-MONAT D'UN SEUL HOMME, pour le
+//  Mitarbeiter-Verlauf. Le Verlauf montrait Brutto et Auszahlung par mois SANS
+//  le AZK-Geld ni le VMA du Lohn-Monat (Teilzeit 80 h à 14,00 € : octobre 88 h
+//  → Lohn-Monat 1 120,00 €, Verlauf 1 232,00 €). Il les LIT désormais sur la
+//  ligne de l'unique agrégateur — calculée pour cet homme seul (ses Einsätze,
+//  sa carte de catégories, sa chaîne AZK) : la même ligne que celle du mois
+//  entier, sans faire tourner la chaîne de toute la maison pour chaque mois.
+// ============================================================
+/** `(monat) => A | null` — la ligne de `berechneLohnMonat` de `ma` pour ce mois. Mêmes lectures que l'écran. */
+export function lohnMonatZeileRechner({ ma, einsaetze = [], sd, konfig, statusMap = null, ist = {}, befund = null, sonderfaelle = undefined,
+  antraege = null, verwaltung = null, azkEinstellungen = [], merk = {}, azkKorrekturen = [] } = {}) {
+  if (!ma || !ma.name) return () => null;
+  const eigen = (einsaetze || []).filter((e) => e && gleicherName(e.name, ma.name));
+  const key = namensSchluessel(ma.name);
+  const buero = istBuero(ma);   // EXT-15 : le personnel Büro n'a ni catégories ni AZK au Lohn de chantier
+  const katJe = new Map(); const zeileJe = new Map();
+  const kategorienJeMaFuer = (monat) => {
+    if (!katJe.has(monat)) {
+      const kats = buero ? [] : kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: (verwaltung && verwaltung.schulungen) || [],
+        feiertage: (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze: eigen, sd });
+      katJe.set(monat, new Map(kats.length ? [[key, kats]] : []));
+    }
+    return katJe.get(monat);
+  };
+  return (monat) => {
+    if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return null;
+    if (!zeileJe.has(monat)) {
+      const azk = azkAuszahlungJeMa({ monat, sd, einsaetze: eigen, kategorienJeMaFuer, ist, befund, azkEinstellungen, azkKorrekturen, merk, personal: buero ? [] : [ma] });
+      const res = berechneLohnMonat({ einsaetze: eigen, sd, konfig, ist, monat, statusMap, kategorienJeMa: kategorienJeMaFuer(monat), befund, sonderfaelle, azkAuszahlungJeMa: azk });
+      zeileJe.set(monat, res.rows.find((A) => namensSchluessel(A.name) === key) || null);
+    }
+    return zeileJe.get(monat);
+  };
+}
+
+const naechster = (m) => { const j = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 12 ? `${j + 1}-01` : `${j}-${String(mo + 1).padStart(2, "0")}`; };
+/** Les mois à demander à `lohnMonatZeileRechner` pour un homme : ceux de ses Einsätze et de ses journées de
+ *  catégorie, et le mois d'APRÈS chacun (l'Aufbau retenu en M est versé en M+1, même sans Schicht en M+1). */
+export function geldMonateVon({ einsaetze = [], kategorien = [], name, bis = null } = {}) {
+  const monate = new Set();
+  for (const e of einsaetze || []) if (e && e.date && gleicherName(e.name, name)) monate.add(e.date instanceof Date ? monthKey(e.date) : String(e.date).slice(0, 7));
+  for (const k of kategorien || []) if (k && /^\d{4}-\d{2}/.test(String(k.datum || ""))) monate.add(String(k.datum).slice(0, 7));
+  for (const m of [...monate]) monate.add(naechster(m));
+  return [...monate].filter((m) => /^\d{4}-\d{2}$/.test(m) && (!bis || m <= bis)).sort();
 }

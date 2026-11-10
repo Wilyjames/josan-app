@@ -28,8 +28,8 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
   const schichten = Array.isArray(detail) ? detail : [];
   const summe = verlauf?.summe || { n: 0, netMin: 0, grund: 0, zuschlagSum: 0, katBetrag: 0, brutto: 0 };
   // R3.3 : la colonne du plancher de 8 h, seulement quand une période en porte.
-  const reihen = verlauf?.rows || [];
-  const miAn = aufstockungAn(reihen);
+  const reihen = verlauf?.rows || []; const c0 = (x) => Math.round((+x || 0) * 100) / 100;
+  const miAn = aufstockungAn(reihen); const azkAn = reihen.some((g) => g && +g.azkAuszahlung); const azkNach = miAn ? 6 : 5; const azkSumme = c0(reihen.reduce((s, g) => s + (+(g && g.azkAuszahlung) || 0), 0));   // paie A4 : la colonne « AZK-Geld » (dans le Gesamt), seulement quand la période en porte — posée juste avant le Gesamt qu'elle explique
   // R3.3 : la Summe de la table des Schichten est celle des Schichten MONTRÉES
   // (le total du Verlauf porte aussi le plancher et les absences payées, qui
   // n'ont pas de ligne ici — et peut couvrir une autre période).
@@ -63,12 +63,12 @@ export function mitarbeiterVerlaufDokument({ name, periode, verlauf, detail, kon
         titel: tt("MITARBEITER-VERLAUF"),
         // n°225 : la colonne « Abw. bez. » (catégories payées, Grundlohn nu) —
         // sans elle, Grundlohn + Zuschläge n'expliquait plus le Gesamt.
-        kopf: mitAufstockung([tt("Zeitraum"), tt("Einsätze"), tt("Netto h"), tt("Grundlohn"), tt("Zuschläge"), tt("Abw. bez."), tt("Gesamt")], miAn, tt("Aufstockung 8 h")),
-        ausrichtung: mitAufstockung(["l", "r", "r", "r", "r", "r", "r"], miAn, "r"),
-        zeilen: reihen.map((g) => mitAufstockung([
+        kopf: mitAufstockung(mitAufstockung([tt("Zeitraum"), tt("Einsätze"), tt("Netto h"), tt("Grundlohn"), tt("Zuschläge"), tt("Abw. bez."), tt("Gesamt")], miAn, tt("Aufstockung 8 h")), azkAn, tt("AZK-Geld"), azkNach),
+        ausrichtung: mitAufstockung(mitAufstockung(["l", "r", "r", "r", "r", "r", "r"], miAn, "r"), azkAn, "r", azkNach),
+        zeilen: reihen.map((g) => mitAufstockung(mitAufstockung([
           g.titel, g.n, exStundenDez(g.netMin), exEuro(g.grund), exEuro(g.zuschlagSum), exEuro(g.katBetrag || 0), exEuro(g.brutto),
-        ], miAn, exEuro(g.mindest || 0))),
-        summe: mitAufstockung([tt("Summe"), summe.n, exStundenDez(summe.netMin), exEuro(summe.grund), exEuro(summe.zuschlagSum), exEuro(summe.katBetrag || 0), exEuro(summe.brutto)], miAn, exEuro(aufstockungSumme(reihen))),
+        ], miAn, exEuro(g.mindest || 0)), azkAn, exEuro(g.azkAuszahlung || 0), azkNach)),
+        summe: mitAufstockung(mitAufstockung([tt("Summe"), summe.n, exStundenDez(summe.netMin), exEuro(summe.grund), exEuro(summe.zuschlagSum), exEuro(summe.katBetrag || 0), exEuro(summe.brutto)], miAn, exEuro(aufstockungSumme(reihen))), azkAn, exEuro(azkSumme), azkNach),
       }),
       tabelleBlock({
         titel: tt("Schichten"),
