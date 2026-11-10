@@ -17,6 +17,5 @@ export function ausschnitt(debut, fin, ab = 0) {
 /** Évalue `code` (une expression) avec les noms de `umgebung` en portée. */
 export function auswerten(code, umgebung) {
   const namen = Object.keys(umgebung);
-  // eslint-disable-next-line no-new-func
   return new Function(...namen, `"use strict"; return (${code});`)(...namen.map((n) => umgebung[n]));
 }
