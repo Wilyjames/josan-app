@@ -75,7 +75,7 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
       <div className="geld-banner no-print reihe">
         <b>📨 {tt("Plan senden")}</b>
         <span className="fns">{n
-          ? `${n} / ${lage.mitFiche.length} ${tt("haben den Plan noch nicht erhalten")}`
+          ? `${n} / ${lage.mitFiche.length} ${lage.veraltet.length ? tt("haben den aktuellen Plan noch nicht erhalten") : tt("haben den Plan noch nicht erhalten")}`   // revue 11.11 TRANCHÉ : la phrase reste vraie quand le compteur porte aussi les modifications
           : ohneAkte.length ? `${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("haben den Plan erhalten")}`
             : tt("Alle Eingeplanten haben den Plan erhalten")}</span>
         {ohneAkte.length > 0 && <span className="wchip amber"
