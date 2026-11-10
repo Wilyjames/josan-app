@@ -90,3 +90,26 @@ Danach liest jedes Profil wieder wie vor dem Umlegen (Bank „RETOUR“). Es geh
 | | Einsatzleitung | nie (G40) | nie, auch mit dem Recht |
 | Potenzial € in der Glocke (`geld_sicht.potenzial`) | Einsatzleitung, Verwaltung, Kraftstoff, Fuhrpark | Betrag in der Glocke | Glocke ohne Betrag |
 | Geld-Buch zusenden (`geld_sicht.doku`) | Teamleiter | bekommt das Wirtschaftsbuch ganz, das Lohnbuch ohne Beträge | Wirtschaftsbuch nicht mehr; Lohnbuch ohne Beträge wie bisher |
+
+## Stand der Entscheidungen (Delegation des Inhabers vom 10.11.2026)
+
+Der Inhaber hat delegiert: offene Fragen werden nach der vorsichtigsten Empfehlung entschieden (ändert am wenigsten, was ein Profil sieht und kann; verliert keine Daten; lässt sich leicht zurücknehmen). Beim Inhaber bleibt alles, was einem Profil etwas nimmt, das es heute sieht.
+
+**ENTSCHIEDEN nach Empfehlung:**
+
+| Frage | Entscheidung | Verworfene Alternative |
+|---|---|---|
+| Wer erfasst Mietpreise und bestätigt Rückgaben (Fuhrpark)? | Es bleibt wie heute: wer `schreiben.material` trägt, schreibt Mietvorgänge und liest dafür die ganze Zeile. Kein Recht gegeben, keines entzogen. | Dem Fuhrpark `material.miete_geld` geben (er sähe die Beträge dann auch auf dem Schirm) oder ihm das Erfassen nehmen (Entzug). |
+| Einsatzleitung und Vorschuss-Betrag | Nie, auch nicht mit dem neuen Recht (G40, Entscheidung des Inhabers vom 09.11., bleibt). | Das neue Recht könnte G40 überstimmen. |
+| Welche Bücher sperrt `geld_sicht.doku`? | Nur Wirtschaftsbuch und Lohnbuch in voller Fassung — die beiden, die der Audit nennt. | Auch Tankbuch, Fahrzeugakte, Belegungsbuch, Personalbuch sperren (nähme mehr Profilen mehr). |
+| Wirtschaftsbuch im Archiv und Rentabilität für den Teamleiter | Unverändert lesbar: er trägt die Rechte dafür. | Serverseitig aus dem Archiv nehmen (wäre ein Entzug und nähme dem Statistiker sein eigenes Archiv). |
+| Saat der neuen Rechte | `material.miete_geld` = die fünf Profile der bisherigen Liste; `antraege.vorschuss_betrag_sehen` = Administrator, Geschäftsführung, Lohn (die Träger von `lohn.betraege_lesen`). | Weitere Profile in die Saat (würde etwas geben, das niemand entschieden hat). |
+
+**FÜR DEN INHABER (alle vier Schalter bleiben AUS, bis er entscheidet):**
+
+- `geld_sicht.material` umlegen: Teamleiter, QM, Verwaltung, Einsatzplaner, Statistiker, Kraftstoff, LN-Management, Unterkunft, Fahrgemeinschaft, Projektmanager erhalten die Mietbeträge dann nicht mehr.
+- `geld_sicht.vorschuss` umlegen: der Betrag auf Schirm, Suche und Glocke folgt dann dem Recht.
+- `geld_sicht.potenzial` umlegen: Einsatzleitung, Verwaltung, Kraftstoff, Fuhrpark erhalten die Glocke dann ohne Betrag.
+- `geld_sicht.doku` umlegen: der Teamleiter bekommt das Wirtschaftsbuch dann nicht mehr zugesandt.
+- Dem Teamleiter die Rentabilität selbst nehmen (`statistik.select`, `rentabilitaet.select`, `ansicht.rentab`): Entzug von Rechten, kein Schalter dieses Lots.
+- Dem Fuhrpark die Mietbeträge im Netz nehmen: setzt voraus, ihm das Erfassen der Mietvorgänge zu nehmen (Entzug).
