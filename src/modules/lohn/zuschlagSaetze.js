@@ -155,7 +155,7 @@ function abDatumFehler(abRoh, geschlossen) {
 }
 
 let _n = 0;
-const neueId = (p) => `${p}-${Date.now().toString(36)}-${(++_n).toString(36)}`;
+const neueId = (p) => `${p}-${Date.now().toString(36)}-${(++_n).toString(36)}${Math.random().toString(36).slice(2, 6)}`;   // LOT C (11.11.2026) : le compteur repart de 1 sur chaque appareil — deux naissances dans la même milliseconde avaient la même id
 
 /** Der neue Stand nach dem Eintrag « ab Datum ». Rend `{ sd, vorher, nachher }` — `sd` ist ein NEUES Objekt ;
  *  nichts wird überschrieben ausser einer Version mit GENAU demselben Datum (Korrektur derselben Version). */

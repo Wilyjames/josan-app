@@ -57,7 +57,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // rougit, et personne ne voit que la traduction n'a jamais ete demandee.
 // Toute la maison importe `tt` (MonatsAbschluss.jsx l.13) ; on s'aligne.
 import { tt } from "../../../i18n.js";
-import { anrufHref } from "../../../lib/kontakt.js";
+import { anrufHref } from "../../../lib/kontakt.js"; import { neueTechnischeId } from "../../../lib/elementSid.js";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre ecrans, sans JSX :
 // l'hote est monte une fois par App.jsx, ce fichier ne fait que demander.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
@@ -486,7 +486,7 @@ export default function SchichtDetail({
               title={!String(neuerHinweis.text).trim() ? tt("Ein Hinweis braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => hinweisSetzen(zed, {
-                  id: "h" + Date.now(), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
+                  id: neueTechnischeId("h"), text: neuerHinweis.text, kategorie: neuerHinweis.kategorie,
                   kritisch: neuerHinweis.kritisch, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
@@ -637,7 +637,7 @@ export default function SchichtDetail({
               title={!String(neueBemerkung).trim() ? tt("Eine Bemerkung braucht einen Text.") : ""}
               onClick={() => {
                 const ok = aendern(() => bemerkungHinzufuegen(zed, {
-                  id: "b" + Date.now(), text: neueBemerkung, autor: akteur, zeit: jetzt(),
+                  id: neueTechnischeId("b"), text: neueBemerkung, autor: akteur, zeit: jetzt(),
                   quelle: QUELLE.HAND, geltung: GELTUNGEN[0],
                 }));
                 if (ok) setNeueBemerkung("");
