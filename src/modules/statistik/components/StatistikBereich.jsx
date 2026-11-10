@@ -357,7 +357,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
   //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
   //  qu'on ouvre dix fois n'ecrit pas dix fois.
   const ankerKey = roh.res && roh.res.ankerKey;
-  const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null);   // B.r33 : le Lohn-Monat dit ce que son geste a donné
+  const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null); const [ablageFuer, setAblageFuer] = useState(null);   // mod-statistik 16b : la période que ce résultat concerne   // B.r33 : le Lohn-Monat dit ce que son geste a donné
   useEffect(() => {
     if (!ablegen || roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
     // Audit 10.11.2026 (écrans M4) : le dépôt ne se TENTE que pour un profil qui a le droit `lohnkosten_ablage` (le même
@@ -369,15 +369,15 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
     lohnkostenAblegen(ankerKey, agregatVon(roh.res.zeilen, fertig.lohnSeaue))   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
       .then((r) => {
         if (!vivant) return;
-        if (ablageNurWiederholung(r)) return; setAblageFehler(r.fehler || null); setAblageStand(r);   // mod-statistik 16 : « schon versucht » n'est pas un résultat — il n'efface ni l'erreur ni le « abgelegt » du vrai essai
+        if (ablageNurWiederholung(r)) return; setAblageFehler(r.fehler || null); setAblageStand(r); setAblageFuer(ankerKey);   // mod-statistik 16 : « schon versucht » n'est pas un résultat — il n'efface ni l'erreur ni le « abgelegt » du vrai essai
         if (r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK });
       });
     return () => { vivant = false; };
   }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
 
-  return useMemo(() => ({ ...fertig, ablageFehler, ablageStand }), [fertig, ablageFehler, ablageStand]);
+  return useMemo(() => ({ ...fertig, ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey]);
 }
- /** mod-statistik 16 — le dépôt n'a rien tenté de neuf (même contenu, déjà essayé sur cette page). */ export const ablageNurWiederholung = (r) => !!r && !r.geschrieben && !r.fehler && r.grund === "auf dieser Seite schon versucht";
+ /** mod-statistik 16 — le dépôt n'a rien tenté de neuf (même contenu, déjà essayé sur cette page). */ /** mod-statistik 16b — le résultat d'un dépôt ne se montre que sous SA période : l'erreur du dépôt d'octobre restait affichée sous novembre (les sorties anticipées de l'effet ne remettaient rien à zéro). */ export const ablageDerPeriode = (stand, fuer, ankerKey) => (fuer != null && fuer === ankerKey ? { ablageFehler: stand.ablageFehler || null, ablageStand: stand.ablageStand || null } : { ablageFehler: null, ablageStand: null }); export const ablageNurWiederholung = (r) => !!r && !r.geschrieben && !r.fehler && r.grund === "auf dieser Seite schon versucht";
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
 function baustellenNamen(data) {
   const s = new Set();
