@@ -1605,3 +1605,8 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
   html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #app>#left{border-radius:0;box-shadow:none}
   html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #app[data-view="list"]{background-color:var(--km-flach)}
 }
+
+/* §52 · HOTFIX Wilfrid, 10.11 — « le profil de Team ne prend pas la photo » : la photo du profil de l'app (foto:d:<email>,
+   teamFotos.js) remplit désormais le rond des personnes (liste, en-tête, Kontaktinfo, online, bulles, « Du »). Dans la liste,
+   la règle du rond (fond en raccourci) remettait la taille et la position à zéro : la photo tombait en coin, répétée. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp .av.km-av-foto{background-size:cover;background-position:center;background-repeat:no-repeat;color:transparent}

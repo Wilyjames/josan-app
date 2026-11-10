@@ -8,10 +8,16 @@
 //   ⑥ « la taille des icônes est très grande » — la barre d'onglets hors plein écran (§50).
 //   ⑦ « quand on ouvre cet écran, on ne peut plus en sortir » — le menu d'une bulle se ferme d'un toucher dehors.
 //   ⑧ « le Vollbild dans le tel n'est pas ok » — bord à bord, sans cartes ; et le nom de l'expéditeur (bouton) sans ligne vide.
+//   ⑨ « sur le chat on doit voir les prénoms » ; ⑩ « le profil de Team ne prend pas la photo » du profil de l'app.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { maGruppeAnsicht } from "../../maTeamB2/maGruppeAnsicht.js";
+import { nameGuete, besserName, volleMitProfilen } from "../komm/teamNamen.js";
+import { fotoGueltig } from "../komm/teamFotos.js";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
+import { Av, PersonAv } from "../komm/kommTeile.jsx";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const K = lies("../komm/KommTeam.jsx"), C = lies("../komm/kommRahmen.css");
@@ -75,5 +81,33 @@ describe("KOMM-12 · hotfix du 10.11", () => {
     expect(t).toMatch(/#app\[data-view="list"\]\{background-color:var\(--km-flach\)\}/);
     expect(C).toMatch(/\.km-sender-link\{display:flex;position:relative;min-height:0;/);
     expect(C).not.toMatch(/\.km-sender-link\{[^}]*font:inherit/);
+  });
+  it("⑨ « on doit voir les prénoms » : le nom le plus plein gagne (profil de l'app face à l'adresse)", () => {
+    expect(nameGuete("Anna Nkem")).toBe(2);
+    expect(nameGuete("A Nkem")).toBe(1);
+    expect(nameGuete("A. Nkem")).toBe(1);
+    expect(nameGuete("")).toBe(0);
+    expect(besserName("A Nkem", "Anna Nkem")).toBe("Anna Nkem");
+    expect(besserName("Anna Nkem", "A Nkem")).toBe("Anna Nkem");
+    expect(besserName("Anna Nkem", "")).toBe("Anna Nkem");
+    const g = { mitglieder: [{ id: "p1", email: "a.nkem@x.de" }, { id: "p2", email: "y.f@x.de" }], nachrichten: [{ id: "n1", fromId: "p1" }] };
+    const v = volleMitProfilen({ mitglieder: { p1: "A Nkem", p2: "Yves Foko" }, nachrichten: { n1: "A Nkem" } }, g, (e) => (e === "a.nkem@x.de" ? "Anna Nkem" : ""));
+    expect(v.mitglieder).toEqual({ p1: "Anna Nkem", p2: "Yves Foko" });
+    expect(v.nachrichten.n1).toBe("Anna Nkem");
+    expect(volleMitProfilen(null, g, () => "")).toBe(null);
+    expect(K).toContain("vornameAnzeige(wer(k))");
+  });
+  it("⑩ la photo du profil de l'app (foto:d:<email>) dans Team : ronds des personnes, « Du », Kontaktinfo", () => {
+    expect(fotoGueltig("data:image/png;base64,AAA")).toBe("data:image/png;base64,AAA");
+    expect(fotoGueltig("javascript:alert(1)")).toBe(null);
+    expect(fotoGueltig(null)).toBe(null);
+    const mit = renderToStaticMarkup(createElement(Av, { z: { id: "dm:a@x.de", art: "dm", farbe: "red", ini: "AN", titel: "Anna", foto: "data:image/png;base64,AAA" } }));
+    expect(mit).toContain("km-av-foto");
+    expect(mit).toContain("data:image/png;base64,AAA");
+    expect(renderToStaticMarkup(createElement(PersonAv, { ab: "red", ini: "AN" }))).toContain(">AN<");
+    expect(lies("../komm/teamFotos.js")).toContain('holen(dpAvatarId(e))');
+    expect(K).toContain('data-anker="team.rail.me"><PersonAv foto={fotoVonAdresse(ich.email)}');
+    expect(lies("../komm/KommRubriken.jsx")).toContain('data-anker="team.me.foto"');
+    expect(C).toMatch(/§52[\s\S]*\.av\.km-av-foto\{background-size:cover;background-position:center;background-repeat:no-repeat/);
   });
 });

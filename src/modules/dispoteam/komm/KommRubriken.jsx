@@ -13,7 +13,7 @@ import { DEMO } from "../../../lib/storage.js";
 import { statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf } from "../modern.js";
 import { dispoRpc } from "../nachrichtenRepository.js";
 import { kommServer } from "../kommServer.js";
-import { Ic, Av, AbtAv } from "./kommTeile.jsx";
+import { Ic, Av, AbtAv, PersonAv } from "./kommTeile.jsx";
 import { funktionAnzeige } from "../../../lib/funktionen.js";
 import "./kommRubriken.css"; import "./kommZiele.css";
 import { AVC, avatarFarbe, WALLS, zeileZeit } from "./kommAnsicht.js";
@@ -189,14 +189,14 @@ function MarkiertListe({ nurLesen = true, onZurueck, toast = null }) {
   </>;
 }
 
-export function EinstellungenPanel({ name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand, fadenWand = {}, setFadenWand = null, chats = [], nurLesen = true, toast = null }) {
+export function EinstellungenPanel({ foto = null, name, pushStatus, onPush, onPushAus = null, onArchiv, onProfil, wand, setWand, fadenWand = {}, setFadenWand = null, chats = [], nurLesen = true, toast = null }) {
   const [markiert, setMarkiert] = useState(false);
   const [fadenId, setFadenId] = useState("");   // 09.11 · KOMM-12 (Wilfrid) : le fond d'UNE conversation se choisit ICI, pas dans le fil
   if (markiert) return <MarkiertListe nurLesen={nurLesen} onZurueck={() => setMarkiert(false)} toast={toast} />;
   return <>
     <div className="lh"><h1>{tt("Einstellungen")}</h1></div>
     <div className="list km-rubrik km-flaeche">
-      <button className="row" onClick={onProfil}><span className="av lg" style={{ "--ab": AVC[0] }}>DU</span><span className="body"><span className="l"><span className="nm">{name || tt("Du")}</span></span><span className="l"><span className="pv">{tt("Verfügbar")}</span></span></span></button>
+      <button className="row" onClick={onProfil}><PersonAv foto={foto} ab={AVC[0]} ini="DU" cls="lg" label={name || "Du"} /><span className="body"><span className="l"><span className="nm">{name || tt("Du")}</span></span><span className="l"><span className="pv">{tt("Verfügbar")}</span></span></span></button>
       <div className="km-einst">
         <button type="button" role="switch" aria-checked={pushStatus === "aktiv"} className="tgl" onClick={pushStatus === "aktiv" ? onPushAus || undefined : onPush} disabled={pushStatus === "aktiv" && !onPushAus} title={pushStatus === "aktiv" && !onPushAus ? tt("Auf diesem Gerät nur in den Systemeinstellungen abschaltbar") : ""} data-anker="team.set.push"><Ic n="bell" /><span className="grow">{tt("Benachrichtigungen")}</span><span className="switch" aria-hidden="true" data-an={pushStatus === "aktiv" ? "1" : undefined} /></button>
         <div><div className="km-einst-kopf"><Ic n="palette" />{tt("Chat-Hintergrund")}</div>
@@ -227,7 +227,7 @@ function NameZeile({ wert, sub = "", darf, onSpeichern, anker }) {
     <button type="button" className="btn" onClick={() => setAuf(false)}>{tt("Abbrechen")}</button></form>;
 }
 
-export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = null, setDispoProfiles = null, toast = null, nurLesen = false, dispoMitglieder = null, onNameNeu = null }) {
+export function ProfilPanel({ foto = null, name, drole, onKonto, ich = null, dispoProfiles = null, setDispoProfiles = null, toast = null, nurLesen = false, dispoMitglieder = null, onNameNeu = null }) {
   // KOMM-DESIGN-6 · « Info » = MON statut Dispo, le même que DispoTeamPanel (MeinStatus) : lu dans l'annuaire (statusVon), écrit par
   // dispo_status_setzen (20261106150050) — en démo, l'annuaire local. « Verfügbar » efface le statut. Rien d'écrit pour un autre.
   const [lokal, setLokal] = useState(null);
@@ -284,8 +284,8 @@ export function ProfilPanel({ name, drole, onKonto, ich = null, dispoProfiles = 
   return <>
     <div className="lh"><h1>{tt("Profil")}</h1></div>
     <div className="list km-rubrik km-rail">
-      <div className="pf-foto"><div className="av xl" style={{ "--ab": AVC[0] }}>DU</div>{/* div : la règle globale .pf-foto>span:first-child (styles.js, 0,2,1) aplatissait l'avatar */}
-        <div className="pf-fa"><button type="button" className="btn pri" onClick={onKonto}><Ic n="cam" />{tt("Foto hochladen")}</button></div>
+      <div className="pf-foto">{foto ? <div className="av xl km-av-foto" style={{ "--ab": AVC[0], backgroundImage: "url(" + foto + ")" }} role="img" aria-label={tt("Profilfoto")} data-anker="team.me.foto" /> : <div className="av xl" style={{ "--ab": AVC[0] }}>DU</div>}{/* div : la règle globale .pf-foto>span:first-child (styles.js, 0,2,1) aplatissait l'avatar */}
+        <div className="pf-fa"><button type="button" className="btn pri" onClick={onKonto}><Ic n="cam" />{tt(foto ? "Foto ändern" : "Foto hochladen")}</button></div>
         <small>{tt("Dein Foto erscheint in Chats, Listen und Kopfzeilen, überall wo du auftauchst.")}</small></div>
       <div className="rs"><h4>{tt("Dein Name")}</h4>
         <NameZeile wert={name || tt("Du")} sub={tt(DROLE_LABEL[drole] || drole || "")} darf={nameDarf} onSpeichern={(n) => nameSpeichern(meineId, n, true)} anker="team.me.name" />

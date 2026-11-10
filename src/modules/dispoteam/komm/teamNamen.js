@@ -92,3 +92,33 @@ export function volleNamenFuerInfo(liste, mitglieder, volle) {
     return id && volle && volle[id] ? { ...x, name: volle[id] } : x;
   });
 }
+
+/** HOTFIX 10.11 (Wilfrid : « sur le chat on doit voir les prénoms ») — la qualité d'un nom : chaque mot plein (deux lettres au
+ *  moins, pas une initiale « A. ») compte. « Anna Nkem » (2) > « A Nkem » / « A. Nkem » (1) > « » (0). */
+export function nameGuete(n) {
+  const w = String(n == null ? "" : n).trim().split(/\s+/).filter(Boolean);
+  return w.filter((t) => /^\p{L}[\p{L}'’-]+$/u.test(t)).length;
+}
+/** Le meilleur des deux noms : celui du serveur (team_namen_lesen) l'emporte, sauf s'il est moins plein que l'autre
+ *  (le nom saisi dans le profil de l'app — state:dispoprofiles — face au nom tiré de l'adresse). */
+export const besserName = (server, lokal) => (nameGuete(lokal) > nameGuete(server) ? String(lokal).trim() : server);
+
+/** Les noms du serveur (team_namen_lesen 'dispo_gruppe'), complétés par ceux saisis dans le profil de l'app quand ils sont plus
+ *  pleins : membre (id) et auteur de chaque message. `profilName(email)` → nom propre du profil de l'app, ou "". */
+export function volleMitProfilen(volle, gruppe, profilName) {
+  if (!volle || !gruppe || typeof profilName !== "function") return volle;
+  const mg = { ...(volle.mitglieder || {}) }, nn = { ...(volle.nachrichten || {}) };
+  let anders = false;
+  const besser = new Map();
+  for (const x of gruppe.mitglieder || []) {
+    if (!x || !x.id || !x.email) continue;
+    const n = besserName(mg[x.id] || "", profilName(x.email));
+    if (n && n !== mg[x.id]) { mg[x.id] = n; anders = true; }
+    if (n) besser.set(String(x.id), n);
+  }
+  for (const m of gruppe.nachrichten || []) {
+    const n = m && m.fromId != null ? besser.get(String(m.fromId)) : null;
+    if (n && nameGuete(n) > nameGuete(nn[m.id] || "")) { nn[m.id] = n; anders = true; }
+  }
+  return anders ? { ...volle, mitglieder: mg, nachrichten: nn } : volle;
+}
