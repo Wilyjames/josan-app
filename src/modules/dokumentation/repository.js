@@ -394,8 +394,8 @@ const SAMMLER = {
         objekte: leer(S.maDokumente).filter(f) },
       { titel: "Schulungen",
         spalten: [["Datum", "datum", "datum"], ["Thema", "thema"], ["Mitarbeiter", "maName"],
-          ["Anbieter", "anbieter"], ["Kosten", "kosten", "euro"], ["Bezahlt", "bezahlt", "jaNein"], ["Gültig bis", "gueltigBis", "datum"]],
-        objekte: leer(S.schulungen).filter(f) },
+          ["Ort", "ort"], ["Kosten", "kosten", "euro"], ["Bezahlt", "bezahlt", "jaNein"], ["Gültig bis", "gueltigBis", "datum"]],   // audit2 restes R4 : le magasin n'a pas d'« anbieter » (colonne toujours vide) — il a `ort` ; `bezahlt` y est « offen » / « bezahlt » (« offen » se lisait « ja »), l'échéance `ablaufAm`
+        objekte: leer(S.schulungen).filter(f).map((s) => ({ ...s, bezahlt: s.bezahlt === true || s.bezahlt === "bezahlt", gueltigBis: s.gueltigBis || s.ablaufAm || "" })) },
       { titel: "Kostenpositionen",
         spalten: [["Datum", "datum", "datum"], ["Bezeichnung", "titel"], ["Kategorie", "kategorie"],
           ["Betrag", "betrag", "euro"], ["Baustelle", "baustelle"], ["Erfasst von", "wer"]],
