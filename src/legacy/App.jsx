@@ -5025,7 +5025,7 @@ function Dispo(props){
       if(r.aktion==="zurueck")window.history.back();
       else if(r.aktion==="vor")window.history.forward();
       else if(r.aktion==="blatt")setTastenBlatt(true);
-      else if(r.aktion==="gehe")tastenGo.current(r.view);
+      else if(r.aktion==="gehe"){setTastenBlatt(false);tastenGo.current(r.view);}
       else if(r.aktion==="suchfeld"){
         const f=document.querySelector(".fsearch input");
         if(f&&f.focus)f.focus();else setSucheOpen(true);}};
