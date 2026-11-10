@@ -139,7 +139,7 @@ const _datencenterRepositoryRoh = {
     const vorher = (alt.dokumente || {})[id] || {};
     // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la
     // date » — reclasser ou renommer une pièce EST une Zuordnung.
-    const neu = { ...vorher, ...(patch || {}), ...herkunftFelder(akteur) };
+    const neu = { ...vorher, ...(patch || {}), ...herkunftFelder(akteur) }; if (typeof neu.name === "string") neu.name = neu.name.trim();   // 11.11 : un nom d'espaces n'est pas un nom (la ligne restait sans nom pour tous)
     // Un patch qui ne dit plus rien ne doit pas laisser d'entrée fantôme.
     const leer = !neu.name && !neu.kategorie && !neu.geloescht; // herkunft seule ≠ entrée
     const dokumente = { ...(alt.dokumente || {}) };
