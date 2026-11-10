@@ -67,4 +67,6 @@ export function zeichnen(el) {
     finde: (f) => alle.filter(f), allesText: () => aus.map(text).join(" ") };
 }
 export function zuruecksetzen() { welt.speicher.clear(); welt.pfad = ""; welt.i = 0; }
+/** Démontage : les nettoyages d effets tournent, puis le magasin se vide. */
+export function abbauen() { for (const z of welt.speicher.values()) if (z && typeof z.auf === "function") { try { z.auf(); } catch { /* démontage */ } } zuruecksetzen(); }
 export const ruhe = async (n = 5) => { for (let i = 0; i < n; i++) await Promise.resolve(); await new Promise((r) => setTimeout(r, 0)); };
