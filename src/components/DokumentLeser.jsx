@@ -391,8 +391,8 @@ export default function DokumentLeser({
           data-anker="dokument.leser" data-seiten="0">
           <div className={"dle-rahmen" + (pad ? " dle-mit-pad" : "")}>
             {kopf()}
-            <p className="dle-fehlt" role="status" data-anker="dokument.leser-ohne-original">{t(fehltText)}</p>
-            {padBox}
+            {pad ? null : <p className="dle-fehlt" role="status" data-anker="dokument.leser-ohne-original">{t(fehltText)}</p>}
+            {pad ? <div className="dle-mitte"><p className="dle-fehlt" role="status" data-anker="dokument.leser-ohne-original">{t(fehltText)}</p>{padBox}</div> : null /* mod-components 7 : le pad tient la MÊME place que dans le lecteur avec pages (3e enfant, .dle-mitte, 2e case) — quand les pages arrivent, React le garde : ni nom ni trait perdus */}
           </div>
         </div>
       </Portal>
