@@ -32,7 +32,8 @@ describe("T2-a étape 3 · le formulaire Antrag (v31) — montrer, sans rien dé
     expect(antragZiel("sonstige").kommtAn).toBe(einreichenAbteilungLabel("sonstiges"));
     expect(antragZiel("vorschuss").kommtAn).toBe(einreichenAbteilungLabel("vorschuss"));
     expect(antragZiel("tausch").kommtAn).toBe("Disposition");
-    expect(antragZiel("krank").entscheiden).toEqual(["einsatzleiter", "chefin", "teamleiter", "master"]);
+    // audit 10.11 (lot « reste ») — verrou réécrit, aussi strict : le Teamleiter n'écrit plus les absences (24.10), il ne décide pas une Krankmeldung.
+    expect(antragZiel("krank").entscheiden).toEqual(["einsatzleiter", "chefin", "master"]);
     expect(antragZiel("vorschuss").entscheiden).toEqual(["master", "chefin", "lohn"]);
     expect(antragZiel("x")).toEqual({ kommtAn: "", entscheiden: [] });
     // une copie : l'écran ne peut pas écrire dans la table des droits

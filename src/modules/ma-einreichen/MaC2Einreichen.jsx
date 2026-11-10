@@ -1,7 +1,7 @@
 // AUTO — scripts/maquette/extraire.mjs scripts/maquette/ecrans/ma-c2-einreichen.json (conversion brute)
 // Source : maquettes/team.html#ma, 8 vues, conteneur #wsheet.
 import DatumFeld from "../../components/DatumFeld.jsx";
-import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js";   // Wilfrid 09.11.2026 : le menu dit le routage (une seule table)
+import { tippe, NUR_ANSICHT_EINREICHEN } from "./ma-c2-verdrahtung.js"; import { einreichenAbteilungLabel } from "../chat/einreichenZiel.js"; import { antragEntscheiderWort } from "../antraege/logic.js";   // Wilfrid 09.11.2026 : le menu dit le routage (une seule table)
 
 export function C2Menu({ onAktion, nurLesen = false }) {
   return (
@@ -298,7 +298,7 @@ export function C2Sonst({ onAktion, onSenden, fehler = "", fehlerFeld = [], onFe
               <path d="M11 7h2v2h-2V7Zm0 4h2v6h-2v-6Zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" />
             </svg>
             <span>
-              {"Kommt bei " + einreichenAbteilungLabel("sonstiges") + " unter „Anträge“ an. Entscheiden: Geschäftsführung oder Administrator."}
+              {"Kommt bei " + einreichenAbteilungLabel("sonstiges") + " unter „Anträge“ an. Entscheiden: " + antragEntscheiderWort("sonstige") + "."}
             </span>
           </div>
           {" "}

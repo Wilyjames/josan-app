@@ -16,7 +16,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
-import { ALLE_PROFILE } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
+import { ALLE_PROFILE, DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";   // Q-144 (ABW.6) : die Glocke fragt die Matrix, nie eine abgeschriebene Liste
 import { einreichenAbteilungLabel, einreichenEmpfaengerRollen } from "../chat/einreichenZiel.js";   // T2-a étape 3 : « Kommt an » lu dans la table de routage unique (MJ-D1)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -944,9 +944,9 @@ export function checkinTagFehler(schichtTag, heute = new Date()) {
 const ANTRAG_EINREICHEN_ART = { sonstige: "sonstiges", tausch: "schicht_tausch" };
 export function antragZiel(typ) {
   const t = String(typ || "");
-  const r = ENTSCHEID_RECHT[t];
-  return { kommtAn: einreichenAbteilungLabel(ANTRAG_EINREICHEN_ART[t] || t), entscheiden: r ? r[1].slice() : [] };
-}
+  const r = ENTSCHEID_RECHT[t]; const kandidaten = [...new Set([...(r ? r[1] : []), ...ALLE_PROFILE])];   // audit 10.11 : qui décide VRAIMENT — le droit (kannBearbeiten, role_permissions) ET, pour Urlaub/Krank, la porte d'écriture `abwesenheit` (le Teamleiter l'a perdue le 24.10) ; Teamleiter compris là où il décide
+  return { kommtAn: einreichenAbteilungLabel(ANTRAG_EINREICHEN_ART[t] || t), entscheiden: r ? kandidaten.filter((d) => antragEntscheidetWirklich(d, t)) : [] };
+} /** Ce profil décide-t-il vraiment ce type ? Le droit, et pour Urlaub/Krank l'écriture des absences (la même règle que le bouton, App.jsx darfEntscheiden). */ export function antragEntscheidetWirklich(drole, typ) { return kannBearbeiten(drole, typ) && ((typ !== "urlaub" && typ !== "krank") || darfSchreiben("abwesenheit", drole, schreibRechteAktuell())); } /** « Geschäftsführung, Teamleiter oder Administrator » — les décideurs réels, dans les mots des profils. */ export function antragEntscheiderWort(typ) { const n = antragZiel(typ).entscheiden.map((d) => DROLE_LABEL[d] || d); return n.length <= 1 ? (n[0] || "") : n.slice(0, -1).join(", ") + " oder " + n[n.length - 1]; }
 const isoTag = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; };
 /** Index du jour de semaine, LUNDI = 0 (comme DAYS_S), ou -1 si la date ne se lit pas. */
 export function antragWochentag(iso) {
