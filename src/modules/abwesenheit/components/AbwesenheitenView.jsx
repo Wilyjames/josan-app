@@ -22,8 +22,7 @@ import { uid } from "../../../lib/format.js"; import JosanWahl from "../../gemei
 import { logEreignis } from "../../../lib/verlauf.js";
 // S05 (05.09.2026) — l'accusé de réception de l'AU. La relance partait déjà
 // d'ici (AbwesenheitWaechter) ; l'arrivée, elle, ne se disait à personne.
-import { notificationsRepository } from "../../notifications/repository.js";
-import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx";   // audit 10.11 Urlaub B1 (décision A)
+import { notificationsRepository } from "../../notifications/repository.js"; import UrlaubArbeitHinweis from "./UrlaubArbeitHinweis.jsx";   // audit 10.11 Urlaub B1 (décision A)
 
 // dateLabel attend un OBJET Date — nos périodes sont des chaînes ISO.
 // (Bug vu en direct le 06.08 : colonnes von/bis vides dans l'Übersicht.)
@@ -550,8 +549,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
           <span className="sec-t">{tt("Monatsübersicht")} {filterMonat.slice(5)}.{filterMonat.slice(0, 4)}</span></div>
         <div className="sec-b"><MonatsRaster raster={raster} /></div>
       </section>}
-      <UrlaubArbeitHinweis antraege={antraege} data={data} />
-      <EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
+      <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
       <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} />
