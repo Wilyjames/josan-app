@@ -45,7 +45,7 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
   const objekte = [];
   const auff = [];
   const offen = [];
-  const potenzial = (e) => rund2((Number(e.potenzialKosten) || 0) + (Number(e.potenzialErloes) || 0));   const margeVon = (z) => (z.marge != null ? Number(z.marge) : (Number(z.erloes) ? Number(z.gewinn) / Number(z.erloes) * 100 : null));
+  const potenzial = (e) => rund2((Number(e.potenzialKosten) || 0) + (Number(e.potenzialErloes) || 0));   const imMinus = (z) => (typeof z.defizit === "boolean" ? z.defizit : (Number(z.gewinn) || 0) < 0);   /* statistik W4 : le verdict du moteur (S-116 : sans AUCUN Erlös, un chantier est incomplet, pas déficitaire) */   const margeVon = (z) => (z.marge != null ? Number(z.marge) : (Number(z.erloes) ? Number(z.gewinn) / Number(z.erloes) * 100 : null));
 
   for (const z of zeilen.slice().sort((a, b) => (Number(b.gewinn) || 0) - (Number(a.gewinn) || 0))) {
     const marge = margeVon(z);
@@ -58,12 +58,12 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     const meineE = entscheidungen.filter((e) => clean(e.baustelle).toLowerCase() === clean(z.baustelle).toLowerCase() && (imZeitraum(dat(e, "ts", "datum", "getroffenAm"), spanne) || !ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)));
     if (meineE.length) bloecke.push(tabelle(buch, { titel: "Entscheidungen", spalten: [["Datum", "_datum", "datum"], ["Maßnahme", "_text"], ["Ziel", "_ziel"], ["Erreicht", "erreicht", "euro"], ["Status", "status"], ["Verantwortlich", "_von"]],
       objekte: meineE.map((e) => ({ ...e, _datum: dat(e, "ts", "datum", "getroffenAm"), _text: clean(e.text || e.massnahme || e.titel), _ziel: e.ziel != null ? euro(e.ziel) : potenzial(e) > 0 ? euro(potenzial(e)) : clean(e.zielText), _von: e.verantwortlich || e.akteur || e.von || "" })) }));   // statistik W3 (10.11.2026) : le magasin écrit `potenzialKosten`/`potenzialErloes` et `verantwortlich` (statistik/entscheidungen.js#vorschlagen)
-    if ((Number(z.gewinn) || 0) < 0 || (zielMarge != null && marge != null && marge < zielMarge)) {
+    if (z.erloesFehlt === true) auff.push(auffaelligkeit({ regel: "Erlös fehlt", objekt: z.baustelle, tag: spanne.von, seit: spanne.von, text: `Kosten ${euro(z.kosten || 0)}, noch keine Rechnung zugeordnet — unvollständig, kein Defizit.` }));   if (imMinus(z) || (zielMarge != null && marge != null && marge < zielMarge)) {
       let analyse;
       try { analyse = defizitAnalyse(z, zeilen); } catch { analyse = null; }
       if (analyse && Array.isArray(analyse.massnahmen) && analyse.massnahmen.length)
         bloecke.push(tabelle(buch, { titel: "Defizit-Analyse: Hebel", spalten: [["Hebel", "hebel"], ["Maßnahme", "text"], ["Betrag", "betrag", "euro"]], objekte: analyse.massnahmen }));
-      auff.push(auffaelligkeit({ regel: (Number(z.gewinn) || 0) < 0 ? "Baustelle im Minus" : "Marge unter Ziel", objekt: z.baustelle, tag: spanne.von, seit: spanne.von,
+      auff.push(auffaelligkeit({ regel: imMinus(z) ? "Baustelle im Minus" : "Marge unter Ziel", objekt: z.baustelle, tag: spanne.von, seit: spanne.von,
         text: `Erlös ${euro(z.erloes || 0)}, Kosten ${euro(z.kosten || 0)}, Gewinn ${euro(z.gewinn || 0)} (${prozent(marge)}).` }));
     }
     objekte.push(objekt({ art: "baustelle", id: z.baustelle, titel: z.baustelle, untertitel: `${z.kunde ? z.kunde + " · " : ""}Erlös ${euro(z.erloes || 0)} · Gewinn ${euro(z.gewinn || 0)} · Marge ${prozent(marge)}`, bloecke }));
@@ -101,7 +101,7 @@ export function wirtschaftsbuch(welt, { spanne, schwellen = {}, fokus = "", jetz
     { label: "Kosten", wert: euro(kosten) },
     { label: "Gewinn", wert: euro(gewinn) },
     { label: "Marge", wert: erloes ? prozent(gewinn / erloes * 100) : "—" },
-    { label: "Baustellen im Minus", wert: zeilen.filter((z) => (Number(z.gewinn) || 0) < 0).length },
+    { label: "Baustellen im Minus", wert: zeilen.filter(imMinus).length },
     { label: "Zuordnungen vorgeschlagen", wert: kostenListe.filter((k) => /vorschlag/i.test(String(k.status || (k.entscheidung && k.entscheidung.status)))).length },
     { label: "Entscheidungen offen", wert: entscheidungen.filter((e) => !ENTSCHEIDUNG_GESCHLOSSEN.includes(e.status)).length },
   ];
