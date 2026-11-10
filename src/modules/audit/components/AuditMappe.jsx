@@ -221,7 +221,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
           </button>
           <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.gleis.speichern"
             disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined}
-            onClick={() => { setBeruehrt(false); onSpeichern({ sicherungsplan: sp, posten }); }}>
+            onClick={async () => { const r = await onSpeichern({ sicherungsplan: sp, posten }); if (r && !r.refus) { setBeruehrt(false); setGesehen(""); } }}>   {/* 11.11.2026 · MOD-AUDIT 6 : « touché » ne tombe qu'APRÈS un enregistrement réussi (un refus ne jette plus la saisie) ; puis le formulaire reprend le magasin */}
             {tt("Speichern")}
           </button>
         </div>
@@ -450,7 +450,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                   <li key={k.aNummer} className="amp-bs" data-anker="auditmappe.baustelle" data-anummer={k.aNummer}>
                     <button type="button" className="amp-bs-kopf" aria-expanded={auf}
                       data-anker="auditmappe.baustelle.oeffnen" onClick={() => setOffen(auf ? "" : k.aNummer)}>
-                      <b className="amp-bs-t">{k.aNummer}{k.baustelle ? " · " + k.baustelle : ""}</b>
+                      <b className="amp-bs-t">{k.aNummer}{k.baustelle && k.baustelle !== k.aNummer ? " · " + k.baustelle : ""}</b>
                       <span className="amp-summe">
                         <span className="amp-z amp-z-da">{k.da}</span>
                         <span className="amp-z amp-z-fehlt">{k.fehlt}</span>

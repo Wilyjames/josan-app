@@ -128,7 +128,7 @@ export function wochenBefunde({ aNummer, planSchluessel = [], weeks = null, lnSt
   elkontrolle = null, nks = null, stichtag = null, qualis = null, jetzt = null, dokumente = undefined } = {}) {
   const out = {};
   if (!Array.isArray(weeks) || !txt(aNummer)) return out;
-  const tage = tageDerBaustelle(weeks, txt(aNummer), stichtag, planSchluessel);
+  const heute = isoDay(jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date()), grenze = stichtag && stichtag < heute ? stichtag : heute; const tage = tageDerBaustelle(weeks, txt(aNummer), grenze, planSchluessel);   // 11.11.2026 · MOD-AUDIT 1 : une période qui finit APRÈS aujourd'hui ne mesure pas ses jours à venir (« jamais sur une promesse »)
   if (!tage.length) return out;
 
   if (lnState && typeof lnState === "object") {
@@ -228,9 +228,9 @@ export async function mappeQuellenLaden() {
     await Promise.all(Array.from({ length: Math.min(MAPPE_PARALLEL, tags.length) }, arbeiter));
     return out.filter(Boolean);
   });
-  const magazine = Promise.all([
-    sicher(() => sGet(LN_KEY, {})), sicher(() => sGet(DURCH_KEY, {})),
-    sicher(() => sGet(KONTROLLE_KEY, {})), sicher(() => sGet(NK_KEY, [])),
+  const gelesen = async (key, leer) => { const w = await sGet(key, null); return w != null ? w : frischGelesen(key) ? leer : null; }; const magazine = Promise.all([   // 11.11.2026 · MOD-AUDIT 4 : absente + lecture tombée → `null` (« nicht gemessen »), jamais « lu et vide » — la règle de qualisAusLesung
+    sicher(() => gelesen(LN_KEY, {})), sicher(() => gelesen(DURCH_KEY, {})),
+    sicher(() => gelesen(KONTROLLE_KEY, {})), sicher(() => gelesen(NK_KEY, [])),
     sicher(async () => qualisAusLesung(await sGet(QUALIS_KEY, null), frischGelesen(QUALIS_KEY))),
   ]); const dokumenteLaden = magazine.then(() => sicher(() => dokumenteListeAbfrage().queryFn()));   // 09.11 G19 : state:dokumente (le lecteur de liste de Postfach / LN-Ansicht) part APRÈS les cinq magasins, pendant les semaines (au plus 6 semaines + 5 lectures à la fois, AUD-D15-009)
   const [weeks, [lnState, durchfuehrung, elkontrolle, nks, qualis], dokumente] = await Promise.all([wochenLaden, magazine, dokumenteLaden]);
