@@ -117,14 +117,14 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
       await chatRepository.archivieren(f.konvId, { akteur: michName, drole });
       setMarke((m) => m + 1);
       if (toast) toast(tt("Unterhaltung archiviert"));
-    } catch (e) { console.warn("[chat] archivieren", e); }
+    } catch (e) { console.warn("[chat] archivieren", e); if (toast) toast(tt("Archivieren fehlgeschlagen"), "err"); }   // audit2 F4 : le geste raté se dit (même phrase que Team)
   };
   const hole = async (f) => {
     try {
       await chatRepository.reaktivieren(f.konvId, { akteur: michName, drole });
       setMarke((m) => m + 1);
       if (toast) toast(tt("Unterhaltung wieder geöffnet"));
-    } catch (e) { console.warn("[chat] reaktivieren", e); }
+    } catch (e) { console.warn("[chat] reaktivieren", e); if (toast) toast(tt("Das hat nicht geklappt — bitte erneut versuchen."), "err"); }
   };
 
   return (
