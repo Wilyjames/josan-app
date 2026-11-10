@@ -169,7 +169,7 @@ export default function RichtigstellungMarke({ bezug }) {
   if (!treffer.length && !treffer.archivFehlt) return null;   // r363.8 ARCHIV-LAZY (R66 B1) : rien à afficher = rien affiché — SAUF une archive non lue, qui se dit
   const a = markeAnzeige(treffer);   // hors archive non lue, le même texte qu'avant (« ✎ n »)
   return (
-    <span className="richtig-marke" title={a.titel}
+    <span className="richtig-marke" title={a.titel} role="img"
       aria-label={a.label} data-archiv-fehlt={a.archivFehlt ? "1" : undefined}>
       {a.text}
     </span>

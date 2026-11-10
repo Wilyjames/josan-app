@@ -35,9 +35,9 @@ it("H2 · un Antrag se lit en mots allemands, et se trouve aussi par eux", async
   const { maSuchTreffer } = await import("../../components/MaSearch.jsx");
   const antraege = [{ id: "a1", name: "Person A", typ: "urlaub", status: "in_pruefung", detail: "Sommer" }];
   const [r] = maSuchTreffer({ q: "sommer", name: "Person A", antraege });
-  expect(r.titel).toBe("Urlaub / Abwesenheit");
+  expect(r.titel).toBe("Urlaubsantrag");   // P010-5 : le mot du Mitarbeiter (chat/gesendetAnsicht.js#TITEL)
   expect(r.sub).toBe("in Prüfung · Sommer");
-  expect(maSuchTreffer({ q: "abwesenheit", name: "Person A", antraege })).toHaveLength(1);
+  expect(maSuchTreffer({ q: "urlaubsantrag", name: "Person A", antraege })).toHaveLength(1);
   expect(maSuchTreffer({ q: "sommer", name: "Person A", antraege: [{ ...antraege[0], typ: "neuart", status: "x_y" }] })[0])
     .toMatchObject({ titel: "neuart", sub: "x_y · Sommer" });   // un code inconnu reste lisible tel quel, rien d'inventé
 });

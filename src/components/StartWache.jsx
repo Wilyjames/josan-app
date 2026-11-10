@@ -7,7 +7,7 @@ import { START_WACHE_MS, startWacheEntscheid, bootSichtbar, sitzungAbgelaufen, h
 export function useStartWache({ session = null, aktiv = false, notausgang = null, onZurAnmeldung = null, onAbmelden = null, ms = START_WACHE_MS } = {}) {
   const entschieden = useRef(null);   // le jeton pour lequel la garde a déjà tranché
   const rufe = useRef({});
-  useEffect(() => { rufe.current = { session, notausgang, onZurAnmeldung, onAbmelden }; });   // REV-COMPONENTS 6 : posé au commit, plus pendant le rendu (un rendu abandonné ne remplace plus les rappels de la garde)
+  useEffect(() => { rufe.current = { session, notausgang, onZurAnmeldung, onAbmelden }; });   // REV-COMPONENTS 6 = mod-components 13 : posé au commit, plus pendant le rendu (un rendu abandonné ne remplace plus les rappels de la garde)
   const jeton = (aktiv && session && session.access_token) || "";
   useEffect(() => {
     if (!jeton || entschieden.current === jeton || typeof document === "undefined") return undefined;
