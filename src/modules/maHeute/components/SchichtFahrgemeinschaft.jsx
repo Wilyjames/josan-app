@@ -41,7 +41,7 @@ export default function SchichtFahrgemeinschaft({ me, name, datum, baustelle, to
     const a = await frage({ titel: tt("Problem melden"), gefahr: false, text: `${f.fg.baustelle || "—"} · ${f.fg.datum || ""}`,
       eingabe: { label: tt("Was ist das Problem? (Verspätung, Treffpunkt, Fahrzeug …)"), pflicht: true, mehrzeilig: true }, okLabel: tt("Melden") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
-    try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${f.fg.baustelle} ${f.fg.datum}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }
+    try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${[f.fg.baustelle, f.fg.datum].filter(Boolean).join(" ")}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
