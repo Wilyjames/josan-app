@@ -1449,7 +1449,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // « Diese Personalakte gibt es nicht mehr » sur quelqu'un qui est à l'écran. On verse EXACTEMENT la valeur donnée à l'écran.
     import("../lib/demo/hostMagazine.demodata.js").then((m)=>{
       const p={demo:DEMO,sGet,sSet,sSeriell};
-      return Promise.all([m.demoHostMagazineVersen(S,p),m.demoStammdatenVersen(normSd(d.stammdaten),p),m.demoDispoTeamVersen(S,p)]);
+      return Promise.all([m.demoHostMagazineVersen(S,p),m.demoStammdatenVersen(normSd(d.stammdaten),p),m.demoDispoTeamVersen(S,p),m.demoAntraegeVersen(S,p)]);   // audit 10.11 Urlaub M1 : les Anträge semés aussi
     }).catch((e)=>console.warn("[demo] Magazine",e));
     setQualisS(Array.isArray(S.qualis)?S.qualis:[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});setWaStateS(S.wa||{});
     setRechnregS(S.rechnreg||{stand:"",rows:[]});setFinS(normFin(S.finanzen||null));
