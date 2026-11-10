@@ -621,10 +621,10 @@ export function DokumentAnsicht({ dok }) {
 //  joue aucun. Le markup est celui d'avant, a la lettre.
 // ============================================================
 export function ArchivTabelle({ archiv = [], oeffnen = () => {} }) {
-  return (
+  const [alle, setAlle] = useState(false); return (   // rev-dokumentation 12 : au-delà de 40 pièces, le tableau le DIT et ouvre le reste
     <div className="tbl-wrap ts-karten"><table className="tbl tbl-karten">
       <thead><tr><th>{tt("Nummer")}</th><th>{tt("Version")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fassung")}</th><th>{tt("Erstellt am")}</th><th>{tt("Erstellt von")}</th><th>{tt("Stand")}</th><th>{tt("Geändert")}</th><th></th></tr></thead>
-      <tbody>{archiv.slice(0, 40).map((e) => (
+      <tbody>{archiv.slice(0, alle ? archiv.length : 40).map((e) => (
         <tr key={e.id}>
           <td className="tnum" data-lbl={tt("Nummer")}>{e.nummer}</td><td className="tnum" data-lbl={tt("Version")}>{e.version}</td>
           <td data-lbl={tt("Zeitraum")}>{tt(PERIODE_LABEL[e.art] || e.art)} {e.schluessel}{e.fokus ? " · " + e.fokus : ""}</td>
@@ -642,7 +642,7 @@ export function ArchivTabelle({ archiv = [], oeffnen = () => {} }) {
           <td>{e.dateiId
             ? <button className="btn-ghost sm" onClick={() => oeffnen(e)}>📄 {tt("Öffnen")}</button>
             : <span className="fns">{e.dateiFehler ? tt("Speichern fehlgeschlagen") : tt("Datei nicht mehr im Speicher")}</span>}</td>
-        </tr>))}</tbody>
+        </tr>))}</tbody>{!alle && archiv.length > 40 && <tfoot><tr><td colSpan={9} className="fns">{tt("Die neuesten 40 von")} {archiv.length} {tt("Dokumentationen")} · <button className="btn-ghost sm" onClick={() => setAlle(true)}>{tt("Alle anzeigen")}</button></td></tr></tfoot>}
     </table></div>
   );
 }
