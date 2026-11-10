@@ -602,11 +602,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
             <button className={"btn-ghost sm" + (dz.kategorie ? "" : " fp-typ-on")}
               aria-pressed={!dz.kategorie}
               onClick={() => dz.setKategorie(null)}>{tt("Alle")} ({dz.meine.length})</button>
-            {reihenfolge.filter((id) => dz.zaehler[id]).map((id) => (
+            {reihenfolge.filter((id) => dz.zaehler[id] || dz.kategorie === id).map((id) => (
               <button key={id} className={"btn-ghost sm" + (dz.kategorie === id ? " fp-typ-on" : "")}
                 aria-pressed={dz.kategorie === id}
                 onClick={() => dz.setKategorie(dz.kategorie === id ? null : id)}>
-                {katMeta(id).ic} {tt(katMeta(id).label)} ({dz.zaehler[id]})</button>
+                {katMeta(id).ic} {tt(katMeta(id).label)} ({dz.zaehler[id] || 0})</button>
             ))}
           </div>
 
