@@ -54,6 +54,7 @@ import { antragZuEntscheiden, mitteilungenDesFadens, antragFuerMich, antragFokus
 import { umfrageFaden, umfrageAnzeige, umfrageWahl } from "../kommServer.js";
 import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeErledigbar, alleTypisiert, alleAnzeige, alleInhalt } from "../kommServer.js";
 import { teamPushHinweisSichtbar } from "../modern.js";
+import { teamNamen, nameFuer } from "./teamNamen.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
 import { frage } from "../../../lib/frage.js";
 import { maFaedenListe, maIdAus, maSuche, maZeilenId } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
@@ -593,6 +594,19 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     return { id: u.id, ts: u.am, from: u.eigene ? ich.email : wer, fromId: u.eigene ? ich.kontoId : undefined, fromName: u.von_name, wer: u.von_name, _mein: !!u.eigene,
       _d: { id: u.id, ts: u.am, text: "", name: u.von_name, rolle: p.drole ? DROLE_LABEL[p.drole] || p.drole : "", nc: nameFarbe(wer), ac: avatarFarbe(wer), ini: initialen(u.von_name), reacts: [], poll: umfrageAnzeige(u), roh: u } };
   });
+  // KOMM-12 ⑦ (Wilfrid : « les noms et prénoms, pas les coupures d'e-mail ») : pour Alle et un groupe Team, le nom complet
+  // de chaque auteur et membre, relu quand le fil change ou qu'un message arrive. null = les noms d'avant.
+  const [namen, setNamen] = useState({ quelle: "", nachrichten: {}, mitglieder: {} });
+  const namenQuelle = cur === FIX.alle ? "alle" : gId ? "g:" + gId : "";
+  const namenZahl = cur === FIX.alle ? alleZ.nachrichten.length : gOffen && gOffen.id === gId ? (gOffen.nachrichten || []).length : 0;
+  useEffect(() => {
+    if (!namenQuelle || nurLesen) return undefined;
+    let weg = false;
+    teamNamen.lesen(namenQuelle === "alle" ? "alle" : "gruppe", namenQuelle === "alle" ? null : gId)
+      .then((r) => { if (!weg && r) setNamen({ quelle: namenQuelle, ...r }); });
+    return () => { weg = true; };
+  }, [namenQuelle, namenZahl, gId, nurLesen]);
+  const nN = namen.quelle === namenQuelle ? namen.nachrichten : {};
   const nachZeit = (l) => l.slice().sort((a, b) => String(new Date(a.ts).toISOString()).localeCompare(String(new Date(b.ts).toISOString())));
   const quellen = useMemo(() => ({ data: data ? { weeks: data.weeks, stammdaten: data.stammdaten } : null }), [data]);
 
@@ -614,7 +628,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     if (!gruppe.bereit) sperre = tt("Die Gruppe ist gerade nicht lesbar.");
   } else if (cur === FIX.alle) {
     istGruppe = true; arten = alleTyp ? ["nachricht", "erinnerung"] : ["nachricht"];
-    eintraege = blasen(zitateEinmischen(alleInfo.nachrichten, alleZit).map((n) => {
+    eintraege = blasen(zitateEinmischen(alleInfo.nachrichten, alleZit).map((n0) => {
+      const n = { ...n0, wer: nameFuer(nN, n0.id, n0.wer) };   // KOMM-12 ⑦ : « Vorname Nachname » quand le serveur le connaît
       const a = alleAnzeige(n, { nurLesen, zaehler: alleZ.zaehler, reaktionen: alleReakt, ordnung: QUICK });
       return { id: n.id, ts: n.ts, from: n.wer, fromName: n.wer, wer: n.wer, text: n.text, zurueckgezogen: n.zurueckgezogen, _mein: n.mein,
         _d: { id: n.id, ts: n.ts, text: n.text, name: n.wer, rolle: a.rolle, nc: nameFarbe(n.wer), ac: avatarFarbe(n.wer), ini: initialen(n.wer), reacts: a.reacts, zurueckgezogen: n.zurueckgezogen, roh: n, neu: !n.gelesen && !n.mein,
@@ -627,10 +642,10 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   } else if (gId) {
     istGruppe = true; arten = ["nachricht"];
     const g = gOffen && gOffen.id === gId ? gOffen : null;
-    eintraege = blasen(nachZeit([...(g ? zitateEinmischen(g.nachrichten, gZit && gZit.g === g.id ? gZit.karte : null) : []).map((n) => ({ id: n.id, ts: n.am, from: n.wer, wer: n.wer, _mein: n.mein,
-      _d: { id: n.id, ts: n.am, text: n.text || "", name: String(n.wer || "").split(" ")[0], rolle: "", nc: nameFarbe(n.wer), ac: avatarFarbe(n.wer), ini: initialen(n.wer),
+    eintraege = blasen(nachZeit([...(g ? zitateEinmischen(g.nachrichten, gZit && gZit.g === g.id ? gZit.karte : null) : []).map((n0) => ({ ...n0, wer: nameFuer(nN, n0.id, n0.wer) })).map((n) => ({ id: n.id, ts: n.am, from: n.wer, wer: n.wer, _mein: n.mein,
+      _d: { id: n.id, ts: n.am, text: n.text || "", name: String(n.wer || ""), rolle: "",   /* KOMM-12 ⑦ : le nom complet, plus seulement le prénom */ nc: nameFarbe(n.wer), ac: avatarFarbe(n.wer), ini: initialen(n.wer),
         reacts: [], zurueckgezogen: n.zurueckgezogen, best: bestaetigungZustand(n), roh: n } })), ...umfrageE]), { istMein: (m) => m._mein, jetzt });
-    untertitel = g ? mitgliederZeile((g.mitglieder || []).filter((x) => !x.ich).map((x) => x.name), tt) : "";
+    untertitel = g ? mitgliederZeile((g.mitglieder || []).filter((x) => !x.ich).map((x) => nameFuer(namen.quelle === namenQuelle ? namen.mitglieder : null, String(x.id), x.name)), tt) : "";
     sys = tt("Nur Mitglieder dieses Teams sehen diese Nachrichten.");
     if (gOffen === false) sperre = tt("Die Gruppe ist gerade nicht lesbar.");
   } else if (cur === FIX.archiv) {
