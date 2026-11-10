@@ -1699,7 +1699,7 @@ export function HistorieTafel({ zeile, verlauf, onSchliessen }) {
             </ul>
           ) : (
             <p className="ze-unbekannt">
-              {tt("Keiner Wert dieser Zelle trägt bisher eine Herkunft.")}
+              {tt("Kein Wert dieser Zelle trägt bisher eine Herkunft.")}
             </p>
           )}
           <h4 className="ze-h4">{tt("Korrekturen")}</h4>

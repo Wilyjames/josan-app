@@ -100,3 +100,15 @@ describe("audit zeitbefund ⑤ · die Leiste des Abschlusses nennt den Tag deuts
     expect(leiste).not.toContain("2026-10-25");
   });
 });
+
+describe("audit zeitbefund ⑥ · der Satz ohne Herkunft ist richtiges Deutsch", () => {
+  it("« Kein Wert dieser Zelle … » (vorher : « Keiner Wert … »)", () => {
+    const zb = befund();
+    zb.praesenz = { status: "offen", grund: null, quelle: null };
+    zb.ist = null;
+    const z = zeilenAus({ zeitbefunde: [zb], klaerungen: [] })[0];
+    const html = renderToStaticMarkup(h(HistorieTafel, { zeile: z, verlauf: [], onSchliessen: () => {} }));
+    expect(html).toContain("Kein Wert dieser Zelle trägt bisher eine Herkunft.");
+    expect(html).not.toContain("Keiner Wert");
+  });
+});
