@@ -47,7 +47,7 @@ import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 // `lib/pflichten/` ; ce composant ne fait que le montrer.
 import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
-import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js";
+import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
 import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js"; import { antragGruende } from "../../abwesenheit/regeln.js";
@@ -967,7 +967,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   //  dependance (« may be modified later ») pour le memo de `lage` en dessous.
   //  Une copie memorisee ferme les deux : la valeur devient suivie, et l'ecran
   //  ne partage plus son tableau avec le magasin.
-  const fn = useMemo(() => [...funktionenVon(ma, vw.maFunktionen)], [ma, vw.maFunktionen]);
+  const fn = useMemo(() => [...funktionenVon(ma, vw.maFunktionen)], [ma, vw.maFunktionen]); const dokGelesen = !useLeseFehler("state:verwaltung") && Array.isArray(vw.maDokumente);   // V1 (11.11.2026) : non lu (null) ou lecture tombée (repli []) ≠ dossier vide
   const docs = useMemo(() => dokumenteVon(vw.maDokumente, vw.dokumentTypen, maId, new Date()),
     [vw.maDokumente, vw.dokumentTypen, maId]);
   // 04.09.2026, ronde 7 — LES ARCHIVÉS SE VOIENT ENFIN. `dokumentLoeschen`
@@ -983,21 +983,21 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   // 11.09.2026 — l'état de CHAQUE fonction de cet homme, à la date du jour.
   // La liste suit son registre : la vider revient à n'avoir aucune fonction,
   // et le bloc disparaît alors de lui-même (LOT I, 11.11.2026 : pas de ligne « Helfer » présumée).
-  const medTaktL = medizinStand(); const lage = useMemo(() => { void medTaktL; return funktionsLage(   // B2 : la réponse du serveur refait le calcul
+  const medTaktL = medizinStand(); const lage = useMemo(() => { void medTaktL; if (!dokGelesen) return []; return funktionsLage(   // V1 : source muette → aucun « gesperrt » affirmé   // B2 : la réponse du serveur refait le calcul
     (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
     vw.dokumentTypen, fn, new Date(), einstellungen, { maId }); },   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
-  [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen, medTaktL]);
+  [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen, medTaktL, dokGelesen]);
   // 07.10.2026 · clause 385, chaîne « Aufnahme » — la MÊME question que la
   // porte de planification, posée pour toutes ses fonctions à la fois
   // (`maPlanbar`). La chaîne ne s'offre qu'à une personne qui n'est pas
   // planifiable : c'est là qu'une entrée reste à mener. Les motifs se disent
   // par `sperrGruendeText`, la phrase de la cellule du Wochenplan.
   const medTakt = medizinStand(); const aufnahme = useMemo(() => { void medTakt;   // B2 : medTakt — la réponse du serveur (planbar_medizinisch) refait le calcul
-    if (!Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen)) return aufnahmeLage({});
+    if (!dokGelesen || !Array.isArray(vw.dokumentTypen)) return aufnahmeLage({});
     const p = maPlanbar(vw.maDokumente.filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
       vw.dokumentTypen, fn, new Date(), einstellungen, { maId });   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur (QM)
     return { ...aufnahmeLage({ planbar: p }), gruendeText: p.gruende.length ? sperrGruendeText(p.gruende) : "" };
-  }, [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen, medTakt]);
+  }, [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen, medTakt, dokGelesen]);
   // ============================================================
   //  01.10.2026 · S1 (Wortlaut 274) — LES SOURCES DE LA LECTURE DE COUVERTURE.
   //
@@ -1016,17 +1016,17 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   // ============================================================
   const pflichtQuellen = useMemo(() => ({
     dokumentTypen: vw.dokumentTypen,
-    maDokumente: (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId),
+    maDokumente: dokGelesen ? vw.maDokumente.filter((d) => d && d.mitarbeiterId === maId) : null,   // V1 : null = « nicht gelesen » (lib/pflichten/registre.js LISTE), jamais []
     funktionen: fn,
     einstellungen,
-  }), [vw.dokumentTypen, vw.maDokumente, maId, fn, einstellungen]);
+  }), [vw.dokumentTypen, vw.maDokumente, maId, fn, einstellungen, dokGelesen]);
   const pflichtObjekt = useMemo(() => ({ art: "person", id: maId, name: ma.name || maId }),
     [maId, ma.name]);
   /** LA RECHERCHE AUTORISÉE, par obligation. Elle rend `null` quand le magasin
    *  des documents n'a pas répondu : la ligne dira « nicht bewertet », jamais
    *  « fehlt » — une source inaccessible n'établit pas un manque (§5). */
   const nachweiseFuer = useMemo(() => (p) => {
-    if (!Array.isArray(vw.maDokumente)) return null;
+    if (!dokGelesen) return null;
     if (!p || !p.nachweisVerlangt || !p.nachweisVerlangt.typId) return [];
     return vw.maDokumente
       .filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt
@@ -1034,7 +1034,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       .map((d) => ({ id: d.id, typId: d.typId,
         gueltigVon: d.ausgestelltAm || null, gueltigBis: d.ablaufAm || null,
         pruefung: dokumentPruefung(d) }));
-  }, [vw.maDokumente, maId]);
+  }, [vw.maDokumente, maId, dokGelesen]);
   const [fnEdit, setFnEdit] = useState(false);
   const [fnText, setFnText] = useState(fn.join(", "));
   const [form, setForm] = useState(null);
