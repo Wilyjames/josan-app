@@ -21,7 +21,7 @@ export function LeseFehlerHinweis({ quelle = null, fehler = false, onErneut = nu
   if (!f && !fehler) return null;
   const erneut = async () => {
     setLaeuft(true);
-    try { if (onErneut) await onErneut(); else await quelleNeuLaden(quelle); } finally { setLaeuft(false); }
+    try { if (onErneut) await onErneut(); else await quelleNeuLaden(quelle); } catch (e) { console.warn("[lese-fehler] erneut", e); } finally { setLaeuft(false); }   // REV-COMPONENTS 8 : la panne reste dite par le texte, le rejet ne s'échappe plus du clic
   };
   return (
     <div className={className + " lese-fehler"} role="alert">
