@@ -133,3 +133,23 @@ describe("mod-statistik 15c · la recherche ne présente pas un Gewinn sans Lohn
     expect(bezug({})).toMatch(/^Kunde Eins · Gewinn 950,00\s€$/);
   });
 });
+
+describe("mod-statistik 16b · le résultat d'un dépôt ne s'affiche que sous sa période", () => {
+  it("l'erreur du dépôt d'octobre ne reste pas sous novembre", async () => {
+    const { ablageDerPeriode } = await import("../../modules/statistik/components/StatistikBereich.jsx");
+    const stand = { ablageFehler: "Keine Berechtigung", ablageStand: { geschrieben: false, fehler: "Keine Berechtigung" } };
+    expect(ablageDerPeriode(stand, "2026-10", "2026-10")).toEqual(stand);
+    expect(ablageDerPeriode(stand, "2026-10", "2026-11")).toEqual({ ablageFehler: null, ablageStand: null });   // ROUGE avant : l'erreur restait
+    expect(ablageDerPeriode({ ablageFehler: null, ablageStand: null }, null, "2026-11")).toEqual({ ablageFehler: null, ablageStand: null });
+  });
+});
+
+describe("mod-statistik 9b · une liste de décisions non lue ne se dit pas « aucune »", () => {
+  it("lecture en échec, lecture en route, liste lue et vide : trois mots", async () => {
+    const { entscheidungenLeerWort } = await import("../../modules/statistik/kostenKategorien.js");
+    expect(entscheidungenLeerWort({ isError: true, data: undefined })).toMatch(/nicht gelesen/);   // ROUGE avant : « Noch keine Entscheidung »
+    expect(entscheidungenLeerWort({ isError: false, data: undefined })).toMatch(/geladen/);
+    expect(entscheidungenLeerWort({ isError: false, data: [] })).toMatch(/^Noch keine Entscheidung/);
+    expect(entscheidungenLeerWort({ isError: true, data: [] })).toMatch(/^Noch keine Entscheidung/);   // une relecture en échec garde la liste lue
+  });
+});

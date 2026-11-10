@@ -31,7 +31,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
-import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { BEREICH_WORT, wortAus } from "../kostenKategorien.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
+import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { BEREICH_WORT, wortAus, entscheidungenLeerWort } from "../kostenKategorien.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -439,7 +439,7 @@ export default function WirtschaftCockpit({ ctx }) {
         if (!r) return null;
         return <BaustellenDetail key={r.baustelle} row={r} alle={pilot.rows}
           entscheidungen={entscheidungen} regeln={regeln} toast={toast} akteur={akteur} drole={drole}
-          schreibRechte={schreibRechte}
+          schreibRechte={schreibRechte} lesung={{ isError: qE.isError, data: qE.data }}
           forderungen={geld.forderungen} periode={ctx.periode} anker={ctx.anker}
           unbestaetigt={unbestBy[schluessel(r.baustelle)] || 0}
           stunden={stundenBy[schluessel(r.baustelle)] || 0} />;
@@ -502,7 +502,7 @@ export default function WirtschaftCockpit({ ctx }) {
 // §14.2 — `drole` descend jusqu ici : le droit de faire avancer une
 // decision se lit dans la matrice, il ne se devine pas du libelle d acteur.
 function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, drole,
-  unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null, periode = null, anker = null }) {
+  unbestaetigt = 0, stunden = 0, schreibRechte = null, forderungen = null, periode = null, anker = null, lesung = null }) {   // mod-statistik 9b : `lesung` — l'état de la lecture des décisions
   // §F (E1, update 9) — `row.erloes` est l'ENCAISSÉ : les Zahlungseingänge que
   // le Geld-Motor a rattachés à la Baustelle. Il se lisait « fakturiert », et
   // « offene Forderungen » lisait un champ que personne ne remplissait. Les
@@ -819,8 +819,8 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <div className="hint">{tt("Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung.")}</div>}
             </div>))}
           {!meine.length && <div className="empty">
-            <span className="empty-ic" aria-hidden="true">✅</span>
-            {tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
+            <span className="empty-ic" aria-hidden="true">{lesung && lesung.data === undefined ? "…" : "✅"}</span>
+            {lesung && lesung.data === undefined ? tt(entscheidungenLeerWort(lesung)) : tt("Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).")}</div>}
 
           {neuForm &&
             <div className="fgrid no-print" style={{ marginTop: "var(--sp-2)" }}>

@@ -42,4 +42,6 @@ export const BELEG_ART_WORT = { rechnung: "Rechnung", rechnung_fehlt: "Rechnung 
   bestaetigt: "Bestätigt", hypothese: "Hypothese", einsatz: "Einsatz", schaetzung: "Schätzung", eigene: "Eigene Kosten" };
 /** Le mot d'une clé dans une table, sinon la clé elle-même. */
 export const wortAus = (tabelle, schluessel) => (tabelle && Object.prototype.hasOwnProperty.call(tabelle, schluessel) ? tabelle[schluessel] : (schluessel || ""));
-
+/** mod-statistik 9b — le mot d'une liste de décisions VIDE : « aucune » seulement quand la liste a été LUE ; une lecture en échec le dit (avant : « Noch keine Entscheidung » sur une panne de lecture). */
+export const entscheidungenLeerWort = (q) => (q && q.isError && q.data === undefined ? "Entscheidungen nicht gelesen — die Liste konnte nicht geladen werden."
+  : q && q.data === undefined ? "Entscheidungen werden geladen …" : "Noch keine Entscheidung — bei Rot ist eine Pflicht (Regel 13).");
