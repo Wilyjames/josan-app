@@ -55,6 +55,25 @@ describe("C8 · « Zurückgegeben » ne s'écrit pas sans date de retour", () =>
   });
 });
 
+describe("C9 · le Beginn d'une location rendue ne passe pas après son retour", () => {
+  it("rendue le 04.11 : un Beginn au 06.11 est refusé, la durée et le coût final restent", async () => {
+    const a = await anlegen({ preis: "20" });
+    await materialRepository.mieteRueckgabeBestaetigen({ id: a.id, datum: "2026-11-04", wer: "Nadja Lager", ...RECHT });
+    await expect(aendern(a.id, { preis: "20", beginn: "2026-11-06" })).rejects.toThrow(MIETE_FEHLER.beginnNachRueckgabe);
+    expect(await lesen(a.id)).toMatchObject({ beginn: "2026-11-01", rueckgabeIst: "2026-11-04", endkosten: 4 * 20 + 15 });
+  });
+  it("le Beginn LE JOUR du retour passe (un jour d'utilisation), un Beginn antérieur aussi", async () => {
+    const a = await anlegen({ preis: "20" });
+    await materialRepository.mieteRueckgabeBestaetigen({ id: a.id, datum: "2026-11-04", wer: "Nadja Lager", ...RECHT });
+    expect(await aendern(a.id, { preis: "20", beginn: "2026-11-04" })).toMatchObject({ beginn: "2026-11-04", endkosten: 1 * 20 + 15 });
+    expect(await aendern(a.id, { preis: "20", beginn: "2026-10-30" })).toMatchObject({ beginn: "2026-10-30", endkosten: 6 * 20 + 15 });
+  });
+  it("une location OUVERTE déplace son Beginn librement (même dans le futur)", async () => {
+    const a = await anlegen();
+    expect(await aendern(a.id, { beginn: "2026-11-15" })).toMatchObject({ beginn: "2026-11-15", rueckgabeIst: null });
+  });
+});
+
 describe("C6 · le journal de la maison (Verlauf) ne porte aucun montant de location", () => {
   it("erfassen, ändern, Rückgabe bestätigen : ni prix, ni coût à ce jour, ni coût final dans la trace", async () => {
     const a = await anlegen();

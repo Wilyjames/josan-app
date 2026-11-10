@@ -7,6 +7,7 @@ import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import MaterialMiete from "../components/MaterialMiete.jsx";
+import { entwurfAus } from "../mieteGesten.js";
 
 const JETZT = new Date("2026-11-10T10:00:00Z");
 const m = (x = {}) => ({ id: "m1", bezeichnung: "Minibagger 1,7 t", menge: 1, vermieter: { name: "Muster-Verleih", kontakt: "0000 111" },
@@ -33,6 +34,21 @@ describe("C5 · l'ordre des totaux ne trahit pas le plus cher à un profil sans 
       expect(namen(html.slice(html.indexOf('data-anker="material-miete-summe-vermieter"')), "material-miete-summe-vermieter"), drole).toEqual(["Anker-Verleih", "Zentral-Mietpark"]);
       expect(html, drole).not.toMatch(/\d,\d\d €/);
     }
+  });
+});
+
+describe("C9 · le formulaire dit AVANT le clic qu'un Beginn après le retour confirmé est refusé", () => {
+  const rendue = m({ rueckgabeIst: "2026-11-04", rueckgabeVon: "Nadja Lager", status: "zurueckgegeben" });
+  const knopf = (html) => (html.match(/<button[^>]*data-anker="material-miete-speichern"[^>]*>/) || [""])[0];
+  it("Beginn après le retour : « Speichern » grisé, le motif en title et sous le formulaire", () => {
+    const html = rendern([rendue], { drole: "material", kannSchreiben: true, startEntwurf: { ...entwurfAus(rendue), beginn: "2026-11-06" } });
+    expect(knopf(html)).toContain('disabled=""');
+    expect(knopf(html)).toContain('title="Der Beginn liegt nach der bestätigten Rückgabe"');
+    expect(html).toMatch(/data-anker="material-miete-formular-fehler">Der Beginn liegt nach der bestätigten Rückgabe</);
+  });
+  it("Beginn le jour du retour : « Speichern » actif", () => {
+    const html = rendern([rendue], { drole: "material", kannSchreiben: true, startEntwurf: { ...entwurfAus(rendue), beginn: "2026-11-04" } });
+    expect(knopf(html)).not.toContain("disabled");
   });
 });
 

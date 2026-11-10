@@ -30,7 +30,7 @@ import { baustelleEnden } from "../logic.js";
 import {
   MIETE_STATUS, MIETE_STATUS_WORT, MIETE_PREIS_ARTEN, MIETE_PREIS_WORT, MIETE_NEBEN_ARTEN, MIETE_NEBEN_WORT,
   MIETE_ARCHIV_WORT, mieteHeute, mieteTag, mietKosten, mieteHinweise, mieteStatus, istArchiviert,
-  mieteNormieren, mieteFehler, rueckgabeFehlerMiete, mieteGeldSicht, mieteFiltern, mieteSummen, mieteFilterWahl,
+  mieteNormieren, mieteFehler, mieteAenderungFehler, rueckgabeFehlerMiete, mieteGeldSicht, mieteFiltern, mieteSummen, mieteFilterWahl,
   mieteKennzahlen, mieteCsv, zeilenKosten, MIETE_PREIS_FELD,
 } from "../miete.js";
 
@@ -69,7 +69,9 @@ export default function MaterialMiete({ mat = {}, weeks = [], drole = "", schrei
   const betrag = (n) => (geld ? euro(n) : "—");
 
   // ---------- Saisie ----------
-  const entwurfFehler = entwurf ? mieteFehler(mieteNormieren(geld ? entwurf : { ...entwurf, preis: entwurf.preis === "" ? "0" : entwurf.preis })) : null;
+  const entwurfNorm = entwurf ? mieteNormieren(geld ? entwurf : { ...entwurf, preis: entwurf.preis === "" ? "0" : entwurf.preis }) : null;
+  // relecture C8 / C9 : le juge de la modification est celui de la porte — le motif se lit AVANT le clic.
+  const entwurfFehler = entwurf ? (mieteFehler(entwurfNorm) || mieteAenderungFehler(entwurf.id ? liste.find((x) => x && x.id === entwurf.id) : null, entwurfNorm)) : null;
   const setze = (feld, wert) => setEntwurf((e) => ({ ...e, [feld]: wert }));
   const speichern = async () => {
     if (!entwurf || laeuft || !kannSchreiben) return;

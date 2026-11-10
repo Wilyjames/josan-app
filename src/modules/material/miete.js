@@ -75,6 +75,7 @@ export const MIETE_FEHLER = Object.freeze({
   nichtZurueck: "Die Rückgabe ist noch nicht bestätigt",
   rueckDatum: "Das Rückgabedatum fehlt oder ist kein Datum",
   rueckVorBeginn: "Das Rückgabedatum liegt vor dem Beginn",
+  beginnNachRueckgabe: "Der Beginn liegt nach der bestätigten Rückgabe",
   rueckZukunft: "Eine Rückgabe in der Zukunft lässt sich nicht bestätigen",
   grund: "Ein Grund ist Pflicht",
   archivArt: "Unbekannte Art der Archivierung",
@@ -277,10 +278,13 @@ export function mieteFehler(n) {
  *  ou null pour une location neuve). Rend null, ou le motif.
  *  · « Zurückgegeben » sans date de retour : la ligne restait bloquée (ni
  *    retour à confirmer, ni retour à retirer). Ce statut ne naît que de
- *    `mieteRueckgabeBestaetigen`. */
+ *    `mieteRueckgabeBestaetigen`.
+ *  · relecture C9 — un Beginn déplacé APRÈS le retour confirmé : la location
+ *    rendue tombait à 0 jour et 0 €. Le retour se retire d'abord. */
 export function mieteAenderungFehler(alt, n) {
   const zurueckAm = mieteTag(alt && alt.rueckgabeIst);
   if (n && n.status === "zurueckgegeben" && !zurueckAm) return MIETE_FEHLER.statusOhneRueckgabe;
+  if (n && zurueckAm && mieteTag(n.beginn) && tageZwischen(n.beginn, zurueckAm) < 0) return MIETE_FEHLER.beginnNachRueckgabe;
   return null;
 }
 /** Le juge du retour : null, ou le motif. */
