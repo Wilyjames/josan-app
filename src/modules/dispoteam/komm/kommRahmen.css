@@ -1520,3 +1520,57 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 #komm-maquette#komm-maquette#komm-maquette.teamapp .bub .meta .km-bearbeitet{font-style:italic;margin-inline-end:var(--km-unter)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-bearb-bar .thumb{color:var(--km-prim)}
 #komm-maquette#komm-maquette#komm-maquette.teamapp .km-bearb-bar small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* §49 · Wilfrid, 10.11 (capture du fil « D Deumeni ») : « améliore la police, rends le design plus raffiné » —
+   « les écritures sont trop grossières ». Inter RESTE (une seule police dans toute l'app : design.schrift-einheitlich) ;
+   on l'affine, à l'intérieur de Team seulement :
+   · le lissage fin (macOS / iOS) et les chiffres tabulaires d'Inter (tnum) pour les heures ;
+   · une graisse de lecture plus fine (370–390) pour les textes courants : le fichier d'Inter porte l'axe wght de 100 à 900,
+     mais son @font-face (public/fonts/inter.css) ne déclare que 400–900 — on pose l'axe directement (font-variation-settings)
+     sur les seuls textes de Team, sans toucher la déclaration commune ; le gras dans un texte garde sa graisse ;
+   · l'interlettrage d'Inter selon la taille (Inter, « dynamic metrics ») : un peu serré au-dessus de 15 px, neutre en dessous ;
+   · les graisses ramenées à 400 / 500 / 600 — plus de 700 ni de 800 (puces des types, titres de côté, compteurs) ;
+   · (#app en tête : les règles d'avant, plus précises, passaient devant, sans forcer) ;
+   · environ 1 px de moins sur les grands textes : Inter, plus large que la police de WhatsApp, paraissait plus gros à taille égale. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* la liste */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #left>.lh h1{font-size:20px;font-weight:600;letter-spacing:-.019em}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #clist .row .nm{font-size:15.5px;font-weight:400;letter-spacing:-.011em}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #clist .row.unread .nm{font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #clist .row .pv{font-size:13.5px;letter-spacing:-.003em}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #clist .row .tm{font-size:11.5px;letter-spacing:0;font-variant-numeric:tabular-nums}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #clist .row .badge{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #clist .km-seite{font-size:11px;font-weight:600;letter-spacing:.06em}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #left .chips .chip{font-size:13px;font-weight:500;letter-spacing:0}
+/* l'en-tête du fil */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #chead .who b{font-size:15.5px;font-weight:500;letter-spacing:-.011em}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #chead .who small{font-size:12.5px;letter-spacing:0}
+/* le fil */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #msgs .m .bub .txt{font-size:14px;letter-spacing:-.006em;line-height:1.4}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #msgs .bub .meta{font-size:10.5px;font-variant-numeric:tabular-nums}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #msgs .sender{font-size:12.5px;font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #msgs .bub .label{font-weight:500}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #msgs .sys{font-size:12px}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app .daypill{font-size:11px;font-weight:500;letter-spacing:.04em}
+/* la saisie */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #form .types>button{font-size:12.5px;font-weight:500;letter-spacing:0}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #form .types>button[aria-pressed="true"]{font-weight:600}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #form .crow>.field textarea{font-size:14.5px;letter-spacing:-.006em}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app :is(#clist .row .pv,#msgs .m .bub .txt,#form .crow>.field textarea,#msgs .sys){font-variation-settings:"wght" 370}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app :is(#clist .row:not(.unread) .nm,#clist .row .tm,#msgs .bub .meta,#chead .who small){font-variation-settings:"wght" 390}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #msgs .m .bub .txt :is(b,strong,.mention,.km-weiter-marke){font-variation-settings:normal}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #app #left>.lh h1{font-weight:560}
+/* HOTFIX 10.11 (Wilfrid, capture téléphone hors Vollbild : « même ici pb de css ») : la rangée des puces défilait sans le dire —
+   collée au bord droit, le haut des puces rogné, « Gerade niemand online » collé dessous. Au téléphone : de l'air en haut et en bas,
+   un fondu à droite (la rangée continue), des puces un cran plus compactes, et la ligne « online » détachée. */
+@media (max-width:760px){
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #app #left .chips{display:flex;flex-wrap:nowrap;flex:none;height:auto;min-height:44px;align-items:center;padding:6px 16px 10px;gap:6px;overflow-x:auto;overflow-y:visible;scrollbar-width:none;scroll-padding-inline:16px;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #app #left .chips::-webkit-scrollbar{display:none}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #app #left .chips .chip{flex:none;font-size:13px;padding:5px 12px;min-height:32px}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #app #left .chips+*{margin-top:2px}
+}
+/* KOMM-12 hotfix 10.11 · dans un groupe, le nom (et la pastille) de l'expéditeur mène à son profil : un bouton qui garde l'air d'un nom */
+#komm-maquette.teamapp #msgs .m .bub .km-sender-link{display:block;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+#komm-maquette.teamapp #msgs .m .bub .km-sender-link:hover,#komm-maquette.teamapp #msgs .m .bub .km-sender-link:focus-visible{text-decoration:underline;text-underline-offset:2px}
+#komm-maquette.teamapp #msgs .m .km-sender-av{border:0;padding:0;cursor:pointer;font:inherit}

@@ -19,6 +19,8 @@ import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import NachrichtText from "../../maTeamB1/NachrichtText.jsx";
 import { teamZitatVon, zitateEinmischen } from "../teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
 import { zuZitat } from "../msgZitat.js";
+import { alleProfilRepository } from "../alleProfil.js";   // HOTFIX 10.11 : le nom et la photo du groupe dans l'en-tête du fil, comme dans la liste
+import { teamNamen, nameFuer } from "../../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 : « Vorname Nachname » (112400/112500) au lieu du nom tiré de l'e-mail
 
 // 09.11.2026 (Wilfrid : « le chat doit être premium comme les autres ») : `palette` = le MÊME fil que le chat de chantier
 // de Team (.mx-chat/.mx-ch-h/.mx-msgs/.mx-bm/.mx-comp, maTeamB1/TeamFil.jsx) ; mêmes ancres, mêmes gestes, mêmes gardes.
@@ -37,6 +39,15 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   const [zitat, setZitat] = useState(null); const [gewaehlt, setGewaehlt] = useState(null); const [karte, setKarte] = useState(null);   // la réponse en cours ; la bulle touchée ; { id : citation }
   const box = useRef(null); const eingabe = useRef(null);
   const z = alleKanalZustand(antwort, { nurLesen });
+  // HOTFIX 10.11 (Wilfrid, capture MA : la liste dit « Josan Mitarbeiter » + photo, le fil ouvert « Alle Mitarbeiter » + mégaphone ;
+  // l'auteur « ROIDEDIEU », tiré de l'e-mail) : l'en-tête lit le profil du groupe, les auteurs leur nom complet (team_namen_lesen).
+  const [prof, setProf] = useState(null); const [volle, setVolle] = useState(null);
+  const zahl = z.nachrichten.length;
+  useEffect(() => { let aus = false; alleProfilRepository.lesen().then((p) => { if (!aus) setProf(p); }, () => {}); return () => { aus = true; }; }, [zahl]);
+  useEffect(() => { if (nurLesen || !zahl) return undefined; let aus = false; teamNamen.lesen("alle").then((r) => { if (!aus && r) setVolle(r.nachrichten); }); return () => { aus = true; }; }, [zahl, nurLesen]);
+  const nachrichten = volle ? z.nachrichten.map((n) => ({ ...n, wer: nameFuer(volle, n.id, n.wer) })) : z.nachrichten;
+  const titel = (prof && prof.vomServer && prof.name) || tt("Alle Mitarbeiter");
+  const bild = (prof && prof.bild) || null;
   const kannZitieren = palette && z.darfSchreiben && typeof server.alleZitatSenden === "function";
 
   // Lire, puis poser MON « gelesen » (jamais en Nur-Ansicht : lire pour un
@@ -87,11 +98,12 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     <div className="mx-chat mx-team-fil mx-team-alle" data-anker="alle-mitarbeiter">
       <div className="mx-ch-h">
         {onZurueck && <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><Ik d={P_ZURUECK} /></button>}
-        <span className="mx-cav" data-ikone="Alle" style={{ "--c": "var(--mx-team-alle)" }}><Ik d={P_ALLE} /></span>
-        <span className="mx-tx"><b>{tt("Alle Mitarbeiter")}</b><small>{alleKanalKopf(z.zaehler, tt)}</small></span>
+        {bild ? <span className="mx-cav" data-ikone="Alle" role="img" aria-label={titel} style={{ "--c": "var(--mx-team-alle)", backgroundImage: "url(" + bild + ")", backgroundSize: "cover", backgroundPosition: "center" }} data-anker="alle-kopf-bild" />
+          : <span className="mx-cav" data-ikone="Alle" style={{ "--c": "var(--mx-team-alle)" }}><Ik d={P_ALLE} /></span>}
+        <span className="mx-tx"><b data-anker="alle-kopf-name">{titel}</b><small>{alleKanalKopf(z.zaehler, tt)}</small></span>
       </div>
       <div className="mx-msgs" ref={box}>
-        {z.nachrichten.length ? zitateEinmischen(z.nachrichten, karte).map((n, i, liste) => {
+        {nachrichten.length ? zitateEinmischen(nachrichten, karte).map((n, i, liste) => {
           const erste = i === 0 || liste[i - 1].wer !== n.wer || !!liste[i - 1].mein !== !!n.mein;
           const zv = kannZitieren ? teamZitatVon(n) : null;
           return (
@@ -123,10 +135,10 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     </div>);
   return (
     <div className="alle-kanal" data-anker="alle-mitarbeiter">
-      <div className="alle-kopf"><b>{tt("Alle Mitarbeiter")}</b>
+      <div className="alle-kopf"><b>{titel}</b>
         <span className="fns">{alleKanalKopf(z.zaehler, tt)}</span></div>
       <div className="bubbles">
-        {z.nachrichten.map((n) => (
+        {nachrichten.map((n) => (
           <div key={n.id} className={"bub" + (n.mein ? " me" : "")} data-anker="alle-nachricht" data-id={n.id}>
             {!n.mein && <div className="bub-n"><MitgliedPastille name={n.wer} size={20} />{n.wer}</div>}
             <div className="bub-t">{n.zurueckgezogen ? <i>{tt("Nachricht zurückgezogen")}</i> : <NachrichtText text={n.text} tt={tt} />}</div>

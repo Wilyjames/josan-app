@@ -9,6 +9,7 @@ import "./team-b2.css"; // palette MA (ma-app.js, déjà dans la feuille de la m
 import TeamGruppe from "./TeamGruppe.jsx";
 import { TeamB2Icon } from "./teamB2Icons.jsx";
 import { useMaGruppe, NICHT_IN_ANSICHT } from "./useMaGruppe.js";
+import { teamNamen, nameFuer } from "../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 (Wilfrid : « chez les Mitarbeiter, ça prend toujours l'e-mail ») : noms complets (112400/112500)
 import TeamSakra, { NUR_LESEN_SENDEN } from "./TeamSakra.jsx";
 import { maSakraAnsicht } from "./maSakraAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js";
@@ -34,7 +35,11 @@ export function NichtInAnsicht({ onZurueck, titel = "Gruppe" }) {
 
 function GruppeSchirm({ id, nurLesen, server, jetzt, onZurueck }) {
   const [uhr] = useState(() => jetzt || new Date().toISOString());
-  const { ansicht, fehler, bestaetigen, verlassen: verlassenGeste, senden } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
+  const { ansicht: ansicht0, fehler, bestaetigen, verlassen: verlassenGeste, senden } = useMaGruppe(id, { server, nurLesen, jetzt: uhr });
+  const [volle, setVolle] = useState(null);
+  const zahl = ansicht0 && Array.isArray(ansicht0.nachrichten) ? ansicht0.nachrichten.length : 0;
+  useEffect(() => { if (nurLesen || !id || !zahl) return undefined; let aus = false; teamNamen.lesen("gruppe", id).then((r) => { if (!aus && r) setVolle(r.nachrichten); }); return () => { aus = true; }; }, [id, zahl, nurLesen]);
+  const ansicht = useMemo(() => (ansicht0 && volle ? { ...ansicht0, nachrichten: ansicht0.nachrichten.map((n) => (n.wer === "Du" || !volle[n.id] ? n : { ...n, wer: nameFuer(volle, n.id, n.wer), name: nameFuer(volle, n.id, n.name) })) } : ansicht0), [ansicht0, volle]);
   // FIX-TEAM 09.11 (audit B2) : la saisie du groupe — un brouillon, un id d'envoi gardé jusqu'au succès (pas de doublon au réessai)
   const [txt, setTxt] = useState(""); const [zitat, setZitat] = useState(null);   // 09.11 KOMM-12 · lot ② : la réponse en cours
   const [sendet, setSendet] = useState(false);
