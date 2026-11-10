@@ -23,11 +23,27 @@ import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
 import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
+import { sidVon } from "../../../lib/ketten/planErsatz.js";
+import { sGet } from "../../../lib/storage.js";
+import { gleicherName } from "../../../lib/format.js";
 
 const refusText = (r) => (r && r.refus && (r.refus.text || r.refus.code)) || "";
 
+/** L identifiant du remplaçant choisi. L appelant qui le connaît le nomme
+ *  (`maIdVon`) ; sinon il se lit aux Stammdaten, par le nom, comme le
+ *  Wochenplan le fait (`maByName`). Introuvable : vide, jamais inventé. */
+async function ersatzKennung(name, maIdVon) {
+  const genannt = typeof maIdVon === "function" ? maIdVon(name) : null;
+  if (genannt) return String(genannt);
+  try {
+    const sd = await sGet("app:stammdaten", null);
+    const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && gleicherName(m.name, name));
+    return (ma && ma.id) || "";
+  } catch (e) { console.warn("[kette] Stammdaten nicht gelesen", e); return ""; }
+}
+
 export default function ErsatzKetteHost({
-  kontext, woche = null, befund = null, drole = null, von = null,
+  kontext: kontextVomAufrufer, woche = null, befund = null, drole = null, von = null,
   // 02.10.2026 · la MÊME porte sert la fin de chantier : seul le code change.
   ketteCode = KETTE_ABWESENHEIT, titel = null,
   // 07.10.2026 · clause 385 : le geste qui ouvre le dossier d une chaîne à
@@ -38,6 +54,8 @@ export default function ErsatzKetteHost({
   // AUD-D06-G2-006 (04.11.2026) : les déclarations de disponibilité que le Planungsassistent lit
   // déjà (state:verf) — sans elles chaque candidat restait « nicht bewertet · Quelle nicht gelesen ».
   verfuegbarGelesen = false, meldung = null,
+  // 11.11.2026 : l identifiant du remplaçant, quand l appelant le connaît.
+  maIdVon = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
   const [kette, setKette] = useState(null);
@@ -47,6 +65,22 @@ export default function ErsatzKetteHost({
   // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
   // La disponibilité déclarée vient de l hôte (AUD-D06-G2-006) ; sans elle, elle se dit non évaluée.
   const ende = ketteCode !== KETTE_ABWESENHEIT;
+  // ------------------------------------------------------------
+  //  11.11.2026 (audit du domaine) — LE CONTEXTE PORTE LE `sid` DE SA SCHICHT.
+  //
+  //  Le Wochenplan nomme la cellule par sa PLACE (semaine, bloc, jour, ligne),
+  //  sans `sid`. Or la base du oui (`basisSignatur`) se bâtit sur le contexte à
+  //  l ouverture, et se relit à l exécution sur le PLAN (`planLage`), qui, lui,
+  //  porte le `sid` du jour. Les deux signatures différaient donc TOUJOURS d un
+  //  champ, et l étape 1 était refusée à chaque essai : « Die Lage hat sich seit
+  //  der Zustimmung geändert », alors que rien n avait bougé. La chaîne ouverte
+  //  depuis le Wochenplan ne pouvait pas poser son remplaçant.
+  //  Le `sid` se lit là où le plan le range (`sidVon`), jamais deviné ; un
+  //  contexte qui le porte déjà, ou une semaine non lue, restent tels quels.
+  // ------------------------------------------------------------
+  const sid = ende || !woche || !kontextVomAufrufer || kontextVomAufrufer.sid ? "" : (sidVon(woche, kontextVomAufrufer) || "");
+  const kontextSchluessel = JSON.stringify(sid ? { ...kontextVomAufrufer, sid } : (kontextVomAufrufer || {}));
+  const kontext = useMemo(() => JSON.parse(kontextSchluessel), [kontextSchluessel]);
   // La fin de chantier n a pas de candidat : elle n en cherche aucun.
   const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund, { verfuegbarGelesen, meldung })), [ende, befund, verfuegbarGelesen, meldung]);
 
@@ -64,8 +98,8 @@ export default function ErsatzKetteHost({
   }, []);
 
   // Le contexte arrive comme un objet NEUF à chaque rendu de l hôte : l effet
-  // dépend de sa forme, sinon il relirait la porte sans fin.
-  const kontextSchluessel = JSON.stringify(kontext || {});
+  // dépend de sa forme (`kontextSchluessel`, plus haut), sinon il relirait la
+  // porte sans fin.
   // ------------------------------------------------------------
   //  S139-2 (BUGS-947) — LE DOSSIER DE LA SCHICHT D AVANT RESTAIT A L ECRAN,
   //  ET SON IDENTIFIANT PILOTAIT LES GESTES DE LA NOUVELLE.
@@ -184,7 +218,7 @@ export default function ErsatzKetteHost({
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
         onErsatzWaehlen={ende ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({
-          kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name }, von, drole })))}
+          kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name, ersatzMaId: await ersatzKennung(name, maIdVon) }, von, drole })))}
         onStart={id && !ende ? mitVerrou(async () => nachGeste(await kettenRepository.starten({ ketteId: id, von, drole }))) : null}
         onJa={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole }))) : null}
         onSchrittAusfuehren={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
