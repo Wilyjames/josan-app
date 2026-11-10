@@ -582,7 +582,7 @@ const kv = {
     const felder = {
       baustelle: clean(s.baustelle), schichtRef: s.schichtRef || null,
       betreff: clean(s.betreff), text: clean(s.text) || null,
-      status: s.status || "offen", verursacher: [...new Set(s.verursacher || [])],
+      status: s.status || (s.id && (S.stellungnahmen.find((x) => x && x.id === s.id) || {}).status) || "offen", verursacher: [...new Set(s.verursacher || [])],
       erstelltVon: s.erstelltVon || null,
     };
     const alt = s.id && S.stellungnahmen.find((x) => x.id === s.id);
