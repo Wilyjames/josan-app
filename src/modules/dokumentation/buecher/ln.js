@@ -78,7 +78,7 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
   const auff = [];
   const offen = [];
   const anlagen = [];
-  let tageN = 0, lnDa = 0, lnFehlt = 0, reDa = 0, storniertN = 0;
+  let tageN = 0, lnDa = 0, lnFehlt = 0, reDa = 0, storniertN = 0, anfOffenB = 0, klOffenB = 0;   // mod-dokumentation 8 (11.11.2026) : les « offen » des Baustellen MONTRÉES
 
   for (const B of [...jeBs.values()].sort((a, b) => a.titel.localeCompare(b.titel))) {
     const tage = B.tage.sort((a, b) => a.datum.localeCompare(b.datum));
@@ -112,8 +112,8 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
       if (t.re) auff.push(auffaelligkeit({ regel: "Abgerechnet ohne Nachweis", objekt: `${B.titel} · ${tagLabel(t.datum)}`, tag: t.datum, seit: t.datum, text: "Rechnung erwartet oder gestellt, aber kein Leistungsnachweis." }));
       offen.push({ was: "Leistungsnachweis fehlt", objekt: `${B.titel} · ${tagLabel(t.datum)}`, seit: t.datum, wer: "LN-Management" });
     }
-    for (const a of meineAnfragen) if (/offen|angefordert/i.test(String(a.status))) { const seit = dat(a, "createdAt", "ts"); offen.push({ was: "Anforderung ohne Antwort", objekt: `${B.titel}${a.anr ? " · " + a.anr : ""}`, seit, wer: "LN-Management" }); if ((Array.isArray(a.mahnungen) ? a.mahnungen.length : Number(a.mahnungen) || 0) >= 2) auff.push(auffaelligkeit({ regel: "Anforderung mehrfach gemahnt", objekt: B.titel, tag: seit, seit, text: "Zwei oder mehr Mahnungen ohne Antwort." })); }
-    for (const k of meineKl) if (!/abgeschlossen|erledigt/i.test(String(k.status))) { const seit = dat(k, "ts", "createdAt", "frageTs"); const t = tageZwischen(seit, stichtag); if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Klärungsfall offen", objekt: B.titel, tag: seit, seit, text: `Seit ${t} Tagen offen (Schwelle ${problemTage}).` })); offen.push({ was: "Klärungsfall offen", objekt: B.titel, seit, wer: k.antwort ? "LN-Management" : "Einsatzleitung" }); }
+    for (const a of meineAnfragen) if (/offen|angefordert/i.test(String(a.status))) { anfOffenB++; const seit = dat(a, "createdAt", "ts"); offen.push({ was: "Anforderung ohne Antwort", objekt: `${B.titel}${a.anr ? " · " + a.anr : ""}`, seit, wer: "LN-Management" }); if ((Array.isArray(a.mahnungen) ? a.mahnungen.length : Number(a.mahnungen) || 0) >= 2) auff.push(auffaelligkeit({ regel: "Anforderung mehrfach gemahnt", objekt: B.titel, tag: seit, seit, text: "Zwei oder mehr Mahnungen ohne Antwort." })); }
+    for (const k of meineKl) if (!/abgeschlossen|erledigt/i.test(String(k.status))) { klOffenB++; const seit = dat(k, "ts", "createdAt", "frageTs"); const t = tageZwischen(seit, stichtag); if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Klärungsfall offen", objekt: B.titel, tag: seit, seit, text: `Seit ${t} Tagen offen (Schwelle ${problemTage}).` })); offen.push({ was: "Klärungsfall offen", objekt: B.titel, seit, wer: k.antwort ? "LN-Management" : "Einsatzleitung" }); }
   }
 
   buch.objekte = objekte;
@@ -125,8 +125,8 @@ export function lnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new D
     { label: "Leistungsnachweise fehlend", wert: lnFehlt },
     { label: "LN-Quote", wert: tageN ? Math.round(100 * lnDa / tageN) + " %" : "—" },
     { label: "Rechnungen erwartet", wert: reDa },
-    { label: "Anforderungen offen", wert: anfragen.filter((a) => /offen|angefordert/i.test(String(a.status))).length },
-    { label: "Klärungsfälle offen", wert: klaerung.filter((k) => !/abgeschlossen|erledigt/i.test(String(k.status))).length },
+    { label: "Anforderungen offen", wert: clean(fokus) ? anfOffenB : anfragen.filter((a) => /offen|angefordert/i.test(String(a.status))).length },
+    { label: "Klärungsfälle offen", wert: clean(fokus) ? klOffenB : klaerung.filter((k) => !/abgeschlossen|erledigt/i.test(String(k.status))).length },
   ];
   const fehlendAm = (tag) => [...jeBs.values()].flatMap((B) => B.tage).filter((t) => !t.storniert && !t.ln && t.datum <= tag).length;
   // JOSAN-V2-F11 : `anfang` est le compte des jours d'AVANT la période, tenu
