@@ -446,7 +446,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungNachtragen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "",
+      minuten: minutenZahl(minuten), kategorie, text, grund, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       satzCentProStunde: satzFuer(saetzeCent, z),
       akteur, rolle: drole, clientRequestId: neuerRuf() });
@@ -457,7 +457,7 @@ export default function Zeiterfassung({
     const d = z.doppel;
     await zeitbefundRepository.abrechnungSetzen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
-      minuten: minutenZahl(minuten), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "",   // ⑨ : der Grund unter dem 8-h-Minimum
+      minuten: minutenZahl(minuten), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
       vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
@@ -1430,7 +1430,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
   // Ce que la PORTE refuserait de ce formulaire, posé par la même règle
   // pure : l'écran ne se donne pas raison à sa place.
   const formFehler = abrechnungFehler({ kategorie, text, minuten, datum: z.tag })
-    || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "") || mindestGrundFehler({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name, mindestGrund });   // ⑨
+    || (offen === "nachtrag" && !clean(nachtragGrund) ? NACHTRAG_OHNE_GRUND : "") || mindestGrundFehler({ tag: z.tag, minuten, funktion: z.plan && z.plan.funktion, sd: sdQ.data || null, name: z.person && z.person.name, mindestGrund, andereMinuten: z.andereMinutenTag || 0 });   // ⑨ · audit 10.11 Lohn m2 : par jour
   // LE REGARD DÉJÀ POSÉ, CALCULÉ ICI ET PAS DANS L'ATTRIBUT. Une flèche
   // (`=>`) écrite dans un `disabled` coupe la balise en deux pour tout
   // lecteur de texte — le banc de rendu de Z2 lit `<button …>` jusqu'au

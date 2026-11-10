@@ -255,6 +255,14 @@ export function zeilenAus({ zeitbefunde = null, klaerungen = null,
       kanaele: kanaeleVon(zb),
     });
   }
+  // AUDIT 10.11.2026 · LOHN m2 — le Grund « unter 8 h » se jugeait Schicht par Schicht : un jour 5 h + 4 h dont une
+  // Schicht était décomptée à 4 h exigeait un motif, alors que le JOUR fait 9 h et n'ouvre aucun plancher
+  // (`mindestJeTag` somme le jour). Chaque ligne porte les minutes retenues des AUTRES lignes du même homme ce jour-là.
+  const tagKey = (r) => `${r.tag}|${r.person.maId || namensSchluessel(r.person.name)}`;
+  const minutenVonZeile = (r) => +((r.doppel && r.doppel.massgeblich && r.doppel.massgeblich.minuten) || 0) || 0;
+  const tagSumme = new Map();
+  for (const r of out) tagSumme.set(tagKey(r), (tagSumme.get(tagKey(r)) || 0) + minutenVonZeile(r));
+  for (const r of out) r.andereMinutenTag = (tagSumme.get(tagKey(r)) || 0) - minutenVonZeile(r);
   return out;
 }
 
