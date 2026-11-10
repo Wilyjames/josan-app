@@ -17802,7 +17802,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     if(d&&d.error)throw new Error(d.error);return d;};
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
   const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
-    catch(e){setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
+    catch(e){setKonten(k=>k||[]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
   const kontenAngefragt=useRef(false);const kontenAnfordern=useCallback(()=>{if(kontenAngefragt.current||!(isAdmin||kontenLesen))return;kontenAngefragt.current=true;const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();},[]);   /* 04.11.2026 · AUD-D01-G1-012 (2e moitié) : la liste se lit quand TEAM & ROLLEN arrive à l'écran (SichtAnker), plus au montage de Mein Konto — cache 60 s inchangé */
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
   // 09.10.2026 : « la recherche même dans l'Einladung » — les Zugänge de la
@@ -18747,7 +18747,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     if(d&&d.error)throw new Error(d.error);return d;};
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
   const kontenSchl=(drole||"")+"|"+(demoOn?"demo":"live");const loadKonten=async()=>{try{kontenCacheBinden(supabase);const d=await callAdmin({action:"list"});setKonten(kontenMerken(kontenSchl,d.profiles||[]));setKontenFehler("");}   /* 04.11.2026 · AUD-D01-G1-012 : liste gardée 60 s (lib/kontenCache.js), relue après chaque écriture */
-    catch(e){setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
+    catch(e){setKonten(k=>k||[]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
   useEffect(()=>{if(isAdmin||darfEinladen){const c=kontenAusCache(kontenSchl);if(c)setKonten(c);else loadKonten();} },[]);
   const accOf=(m)=>kontoDerAdresse((konten||[]).filter(p=>p.mitarbeiter_id===m.id||(p.role==="mitarbeiter"&&!p.mitarbeiter_id&&p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase())),m);   // r33 : apres une adresse corrigee, deux comptes portent la fiche — celui de l adresse ACTUELLE d abord (verwaltung/logic.js)
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");

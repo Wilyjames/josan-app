@@ -21,5 +21,14 @@ describe("LOT C · C1 — une relecture des comptes ratée ne vide pas la table"
       expect(fehler.wert).toBe("Failed to fetch");
       expect(toasts).toEqual([["Failed to fetch", "warn"]]);
     });
+    it(`loadKonten n°${n + 1} : jamais lue (null) → [] avec l'erreur, pas « Lädt … » sans fin`, async () => {
+      const konten = zustand(null); const fehler = zustand("");
+      const loadKonten = ausfuehren(`${APP[i]}\n${APP[i + 1]}\nreturn loadKonten;`, { drole: "master", demoOn: false, kontenCacheBinden: () => {}, supabase: {},
+        callAdmin: async () => { throw new Error("Failed to fetch"); }, kontenMerken: (_s, l) => l,
+        setKonten: konten.setzen, setKontenFehler: fehler.setzen, tt: (x) => x, toast: () => {} });
+      await loadKonten();
+      expect(konten.wert).toEqual([]);
+      expect(fehler.wert).toBe("Failed to fetch");
+    });
   }
 });
