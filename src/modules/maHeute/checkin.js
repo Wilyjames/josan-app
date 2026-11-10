@@ -13,6 +13,14 @@ import { statusMelden as statusMeldenEcht } from "../antraege/checkinStatus.js";
 
 export async function checkinAusfuehren({ sa, me, schicht, nurLesen = false, tagFehler = "", toast = null, statusMelden = statusMeldenEcht }) {
   if (nurLesen || tagFehler || !me || !schicht || !sa) return { ok: false, grund: nurLesen ? "nurLesen" : tagFehler ? "tag" : "fehlt" };
+  // H3 (audit 11.11) : double tap — tant que le geste court pour CETTE Schicht, le second ne part pas (ni 2 écritures, ni 2 toasts).
+  if (UNTERWEGS.has(schicht.ref)) return { ok: false, grund: "unterwegs" };
+  UNTERWEGS.add(schicht.ref);
+  try { return await ausfuehren({ sa, me, schicht, toast, statusMelden }); } finally { UNTERWEGS.delete(schicht.ref); }
+}
+const UNTERWEGS = new Set();
+
+async function ausfuehren({ sa, me, schicht, toast, statusMelden }) {
   try {
     await sa.checkinBuchen({ zuweisungRef: schicht.ref, mitarbeiterId: me.id, startIso: schicht.startIso, baustelle: schicht.baustelle });
     toast && toast("✓ " + tt("Check-in gespeichert — du bist vor Ort"));
