@@ -1754,3 +1754,12 @@ export function protokollZuordnungMeldung(z) {
     default: return null;
   }
 }
+
+// Audit métier 10.11.2026 (tank-fuhrpark m2) — UNE seule échelle de couleur pour le TÜV : celle de la TÜV-Ampel
+// (`tuevInfo` : orange ≤ 30 · rot ≤ 7 ou dépassé). Le radar « TÜV & Wartung » garde sa FENÊTRE d'anticipation
+// (J-60, `wartungFaellig`) ; un véhicule qui n'y est que pour le rappel (31–60 j) est gris, pas orange.
+export function tuevAmpelFarbe(tuevBis, now = new Date()) {
+  const t = tuevInfo(tuevBis, now);
+  if (!t) return "grau";
+  return t.farbe === "gruen" ? "grau" : t.farbe;
+}

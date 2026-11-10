@@ -38,7 +38,7 @@ import { clean, euro } from "../../../lib/format.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
 import {
-  verbrauchPlausibelFrage, kostenPlausibelFrage, /* AUD-D10-302 (04.11.2026) */ FAHRZEUG_STATUS, statusInfo, tuevInfo, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
+  verbrauchPlausibelFrage, kostenPlausibelFrage, /* AUD-D10-302 (04.11.2026) */ FAHRZEUG_STATUS, statusInfo, tuevInfo, tuevAmpelFarbe, fahrzeugNutzungssperre, effektiverVerbrauch, historieVon,
   // Inventaire 08.08 : existait, testée, jamais appelée.
   // n°330 : la carte lit désormais la période DU CONDUCTEUR COURANT, pas
   // n'importe laquelle couvrant le jour.
@@ -1533,7 +1533,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
 // ============================================================
 function WartungTab({ fp, toast, nurLesen = false }) {
   const now = new Date(); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, null); const lfPasst = lf.passt;
-  const faellig = wartungFaellig(fp.fahrzeuge, now).filter((x) => lf.passt(x.fahrzeug));
+  const faellig = wartungFaellig(fp.fahrzeuge, now).filter((x) => lf.passt(x.fahrzeug)); for (const x of faellig) x.tuev = { ...x.tuev, farbe: tuevAmpelFarbe(x.fahrzeug.tuevBis, now) }; // audit 10.11 tank m2 : UNE couleur, celle de la TÜV-Ampel
   const alle = useMemo(() => [...fp.fahrzeuge]
     .filter((f) => f.tuevBis && lfPasst(f))
     .sort((a, b) => String(a.tuevBis).localeCompare(String(b.tuevBis))), [fp.fahrzeuge, lfPasst]);
@@ -1574,7 +1574,7 @@ function WartungTab({ fp, toast, nurLesen = false }) {
         <div className="sec-h"><span className="sec-n">{secIkone("⏰")}</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
         <div className="sec-b">
-          <div className="hint">{tt("Erinnerung J-60 / J-30: orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen.")}</div>
+          <div className="hint">{tt("Erinnerung ab 60 Tagen vor dem TÜV. Farbe wie die TÜV-Ampel der Fahrzeugliste: orange ≤ 30 · rot ≤ 7 oder abgelaufen · grau = nur Erinnerung.")}</div>
           {!faellig.length && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein Fahrzeug im Erinnerungsfenster (J-60/J-30).")}</div>}
           <div className="kf-liste" style={{ marginTop: 10 }}>
             {faellig.map(({ fahrzeug: f, tuev }) => (
