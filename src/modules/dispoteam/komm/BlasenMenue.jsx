@@ -31,8 +31,18 @@ export default function BlasenMenue({ onZu, children }) {
   }, []);
   useEffect(() => {
     const taste = (e) => { if (e.key !== "Escape" || e.defaultPrevented) return; e.preventDefault(); if (typeof onZu === "function") onZu(); };
+    // HOTFIX 10.11 (Wilfrid : « quand on ouvre cet écran, on ne peut plus en sortir ») : un toucher / clic HORS du menu le ferme,
+    // comme une messagerie. Le ⌄ et le 🙂 de la même bulle restent à leur bascule (sinon : fermé ici, rouvert par leur clic).
+    const dehors = (e) => {
+      const el = ref.current, t = e.target;
+      if (!el || !t || el.contains(t)) return;
+      const zeile = el.parentElement, knopf = t.closest ? t.closest(".chev, .react-btn") : null;
+      if (knopf && zeile && zeile.contains(knopf)) return;
+      if (typeof onZu === "function") onZu();
+    };
     window.addEventListener("keydown", taste, true);
-    return () => window.removeEventListener("keydown", taste, true);
+    document.addEventListener("pointerdown", dehors, true);
+    return () => { window.removeEventListener("keydown", taste, true); document.removeEventListener("pointerdown", dehors, true); };
   }, [onZu]);
   return <div ref={ref} className="menu km-menu" role="menu" data-anker="team.blase.menu">{children}</div>;
 }
