@@ -47,19 +47,19 @@ import { dwKey, dsKey } from "../../modules/durchfuehrung/logic.js";
  *  Le rattachement passe par `slug`, la fonction de la maison, celle que
  *  `qualifikationFuer` emploie déjà : une seconde règle écrite à la main
  *  divergerait au premier nom accentué. */
-export function nachweiseAusQualis(qualis, name) {
+export function nachweiseAusQualis(qualis, name, maId = "") {
   if (!Array.isArray(qualis)) return null;
-  const id = slug(name);
-  if (!id) return [];
+  const id = slug(name), mid = String(maId || "");   // CORR-LIB 2 (L6b, 11.11.2026) : aussi par l'identifiant, comme `scheineFuer` — un `mid` VIDE ne matche rien
+  if (!id && !mid) return [];
   return qualis
-    .filter((q) => q && slug(q.maId) === id)
+    .filter((q) => q && ((mid && String(q.maId || "") === mid) || (!!id && slug(q.maId) === id)))
     .map((q) => ({ titel: clean(q.name), gueltigVon: null, gueltigBis: clean(q.ablauf) || null }));
 }
 
 /**
  *  LES QUALIFICATIONS DU PÉRIMÈTRE, pour la ligne ③ de l'Audit-Probe.
  *
- *  @param team      `[{ name, funktion }]` — l'équipe du chantier.
+ *  @param team      `[{ name, funktion, maId? }]` — l'équipe du chantier.
  *  @param qualis    `state:qualis`, ou `null` quand il n'a pas été lu.
  *  @param zeitraum  `{ von, bis }` en jours ISO. OBLIGATOIRE pour juger à la
  *                   date des prestations ; sans lui on rend `null`, c'est-à-dire
@@ -96,7 +96,7 @@ export function qualifikationenFuerProbe({ team = null, qualis = null, zeitraum 
     // ignorance — le registre le dit par une limite, pas par une obligation.
     if (!r.pflichten.length) continue;
     for (const pflicht of r.pflichten) {
-      const d = deckungVon(pflicht, nachweiseAusQualis(qualis, name));
+      const d = deckungVon(pflicht, nachweiseAusQualis(qualis, name, clean(p && p.maId)));   // CORR-LIB 2 (L6b) : l'identifiant de l'équipe, quand l'hôte le donne
       aus.push({
         personId: name,
         dokumentId: pflicht.id,
