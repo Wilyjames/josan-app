@@ -38,7 +38,8 @@ const LABEL = {
 
 export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const [ablehnenOffen, setAblehnenOffen] = useState(false);
-  const [grund, setGrund] = useState("");
+  const [grund, setGrund] = useState(""); const [gesendet, setGesendet] = useState(null);   // revue 11.11 (D7) : la réponse partie — le motif ne s'efface qu'une fois la porte d'accord
+  if (gesendet && !busy && ((status && status.st) || "offen") === gesendet.st && (gesendet.st !== "abgelehnt" || String((status && status.grund) || "") === gesendet.grund)) { setGesendet(null); setAblehnenOffen(false); setGrund(""); }   // D7 (état ajusté au rendu, motif React) : refus de la porte (l'écran revient à l'état d'avant) → le formulaire et le motif restent
   // R34 · B5 — « Uhrzeit geändert » sur une Schicht confirmée (ordre du 22.10 :
   // l'heure ne se re-signe pas, elle se DIT). Mémoire locale, rien au serveur.
   // EXT-02b (28.10) — LA MARQUE RESTE JUSQU'AU GESTE « Verstanden ». Avant, un
@@ -64,7 +65,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   const farbe = farbeFuer(st);
 
   const sende = (s, g) => {
-    setAblehnenOffen(false); setGrund("");
+    setGesendet({ st: s, grund: String(g || "") });   // D7 (TRANCHÉ) : plus d'effacement AVANT le résultat — la ligne du haut ferme et vide quand la réponse est enregistrée
     onAntwort(e, s, g || null);
   };
 
