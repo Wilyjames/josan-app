@@ -100,3 +100,13 @@ export const analyseMarke = (datum, baustelle) => `${datum || ""}|${clean(bauste
 export function analyseGiltFuer(letzte, datum, baustelle) {
   return !!letzte && letzte.fuer === analyseMarke(datum, baustelle);
 }
+
+/** ⑧ rev 11.11.2026 · D1 — LA DATE D'UNE CLOCHE SE LIT EN ALLEMAND. Les textes
+ *  disaient « am 2026-09-07 ». « 07.09.2026 » ; une valeur qui n'est pas un
+ *  jour ISO (donnée ancienne, vide) reste telle quelle. Seulement là où la clé
+ *  de la cloche ne dépend pas du texte : un texte de CAS (`melden`) se
+ *  dédoublonne par son texte et garde l'ISO, sinon un cas ouvert doublerait. */
+export function tagDe(iso) {
+  const m = String(iso == null ? "" : iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : (iso == null ? "" : String(iso));
+}

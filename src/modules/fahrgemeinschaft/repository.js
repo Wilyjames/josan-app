@@ -567,7 +567,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
   fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId } from "./glocken.js";
-import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
+import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -622,7 +622,7 @@ const invalidiereAlles = () => {
  *  Le point de rencontre : le Treffpunkt choisi, sinon l'Unterkunft. */
 function mitfahrTextFuer(fg) {
   const treff = clean(fg.treffpunkt) || clean(fg.unterkunftName) || "";
-  return `${fg.baustelle} am ${fg.datum}`
+  return `${fg.baustelle} am ${tagDe(fg.datum)}`
     + (fg.abfahrtZeit ? ` · Abfahrt ${fg.abfahrtZeit}` : fg.uhrzeit ? ` · Beginn ${fg.uhrzeit}` : "")
     + (treff ? ` · Treffpunkt: ${treff}` : "")
     + (fg.kennzeichen ? ` · Fahrzeug ${fg.kennzeichen}` : "");
@@ -734,8 +734,8 @@ const _vorschlaege = {
       titel: neu.length ? `Fahrgemeinschaft möglich: ${clean(baustelle)}`
         : `Fahrgemeinschaft: ${clean(baustelle)} — nichts mehr offen`,
       text: neu.length
-        ? `${neu.length} Vorschlag/Vorschläge am ${datum} — Ersparnis bis ${neu[0].kmErsparnis != null ? neu[0].kmErsparnis + " km" : "unbekannt"}.`
-        : `${datum}: keine offenen Vorschläge mehr.`,
+        ? `${neu.length} Vorschlag/Vorschläge am ${tagDe(datum)} — Ersparnis bis ${neu[0].kmErsparnis != null ? neu[0].kmErsparnis + " km" : "unbekannt"}.`
+        : `${tagDe(datum)}: keine offenen Vorschläge mehr.`,
       ziel: { view: "fahrgemeinschaft" } });
     return neu;
   },
@@ -864,7 +864,7 @@ const _fahrgemeinschaften = {
       await melde({ id: fgAbgelehntGlockenId(neu.datum, neu.baustelle, drole),
         an: "dispo:" + drole, typ: "fahrgemeinschaft_abgelehnt", prioritaet: "info",
         titel: `Fahrgemeinschaft abgelehnt: ${neu.baustelle}`,
-        text: `${neu.datum} · Grund: ${neu.ablehnGrund} — neue Analyse möglich.`,
+        text: `${tagDe(neu.datum)} · Grund: ${neu.ablehnGrund} — neue Analyse möglich.`,
         ziel: { view: "fahrgemeinschaft" } });
     return neu;
   },
@@ -1091,7 +1091,7 @@ const _fahrgemeinschaften = {
         titel: "Fahrer fehlt — Mitarbeiter entfernt",
         text: `${fgsF.length} Fahrgemeinschaft(en) ohne Fahrer: `
           + fgsF
-            .map((fg) => `${fg.baustelle || "—"} am ${fg.datum || "—"}`).join(" · ")
+            .map((fg) => `${fg.baustelle || "—"} am ${tagDe(fg.datum) || "—"}`).join(" · ")
           + " — Mitfahrer bleiben eingetragen, bitte neuen Fahrer setzen.",
         ziel: { view: "fahrgemeinschaft" } });
     return { fahrten: betroffen.length, alsFahrer, alsMitfahrer };
@@ -1144,7 +1144,7 @@ const _fahrgemeinschaften = {
       typ: "fahrgemeinschaft_fahrer_fehlt", prioritaet: "wichtig",
       titel: "Fahrer fehlt — Schicht nicht durchgeführt",
       text: `${betroffen.length} Fahrgemeinschaft(en) ohne Fahrer: `
-        + betroffen.map((fg) => `${fg.baustelle || "—"} am ${fg.datum || "—"}`).join(" · ")
+        + betroffen.map((fg) => `${fg.baustelle || "—"} am ${tagDe(fg.datum) || "—"}`).join(" · ")
         + " — Mitfahrer bleiben eingetragen, bitte neuen Fahrer setzen.",
       ziel: { view: "fahrgemeinschaft" } });
     return { fahrten: betroffen.length };
@@ -1268,7 +1268,7 @@ const _fahrgemeinschaften = {
       await melde({ id: `fg-empfang:${id}:${wer}`, an: "ma:" + fg.fahrer.maId,
         typ: "fahrgemeinschaft_empfang", prioritaet: "info",
         titel: "Mitfahrer bestätigt", ziel: { view: "fahrgemeinschaft" },
-        text: `${name || maId} kommt mit — ${fg.baustelle || ""} am ${fg.datum || ""}.` });
+        text: `${name || maId} kommt mit — ${fg.baustelle || ""} am ${tagDe(fg.datum)}.` });
     return neu;
   },
 
@@ -1421,7 +1421,7 @@ const _fahrgemeinschaften = {
         for (const drole of FG_STORNO_EMPFAENGER)
           await melde({ id: fgStornoGlockenId(fg.id, drole), an: "dispo:" + drole,
             typ: "fahrgemeinschaft_storno", prioritaet: "wichtig",
-            titel: `Fahrgemeinschaft neu ordnen: ${fg.baustelle} am ${fg.datum}`,
+            titel: `Fahrgemeinschaft neu ordnen: ${fg.baustelle} am ${tagDe(fg.datum)}`,
             text: grund, ziel: { view: "fahrgemeinschaft" } });
       }
     }
@@ -1464,7 +1464,7 @@ const _fahrgemeinschaften = {
           await melde({ id: fgProblemGlockenId(fg.id, p.typ, p.text, drole),
             an: "dispo:" + drole,
             typ: "fahrgemeinschaft_" + p.typ, prioritaet: "wichtig",
-            titel: `Fahrgemeinschaft prüfen: ${fg.baustelle} am ${fg.datum}`,
+            titel: `Fahrgemeinschaft prüfen: ${fg.baustelle} am ${tagDe(fg.datum)}`,
             text: p.text, ziel: { view: "fahrgemeinschaft" } });
         if (p.typ === "fahrzeug_problem")
           await melde({ id: fgFahrzeugGlockenId(fg.id), an: "dispo:fuhrpark",
@@ -1478,7 +1478,7 @@ const _fahrgemeinschaften = {
           if (m.maId) await melde({ id: `fg-ausfall:${fg.id}:${m.maId}`, an: "ma:" + m.maId,
             typ: "fahrgemeinschaft_fahrer_ausgefallen", prioritaet: "wichtig",
             titel: "Deine Fahrgemeinschaft hat ein Problem",
-            text: `${fg.baustelle} am ${fg.datum}: der Fahrer ist ausgefallen — die Einsatzleitung organisiert neu.`,
+            text: `${fg.baustelle} am ${tagDe(fg.datum)}: der Fahrer ist ausgefallen — die Einsatzleitung organisiert neu.`,
             ziel: { view: "plan" } });
     }
     if (geaendert) {
@@ -1675,7 +1675,7 @@ function pruefeKollision(alle, fg, ausserId) {
     && [x.fahrer, ...(x.mitfahrer || [])].some((p) => p
       && ((p.maId && beteiligte.has(p.maId)) || (norm2(p.name) && beteiligte.has(norm2(p.name))))));
   if (kollision)
-    throw new Error(`Schon in einer bestätigten Fahrgemeinschaft am ${fg.datum} (${kollision.baustelle}) — erst dort austragen.`);
+    throw new Error(`Schon in einer bestätigten Fahrgemeinschaft am ${tagDe(fg.datum)} (${kollision.baustelle}) — erst dort austragen.`);
 }
 
 // ============================================================
@@ -1769,7 +1769,7 @@ async function stornoBesatzungMelden(b) {
         await melde({ id: `fg-ausfall:${fg.id}:${m.maId}`, an: "ma:" + m.maId,
           typ: "fahrgemeinschaft_fahrer_ausgefallen", prioritaet: "wichtig",
           titel: "Deine Fahrgemeinschaft hat ein Problem",
-          text: `${fg.baustelle} am ${fg.datum}: die Schicht des Fahrers ist storniert — die Einsatzleitung organisiert neu.`,
+          text: `${fg.baustelle} am ${tagDe(fg.datum)}: die Schicht des Fahrers ist storniert — die Einsatzleitung organisiert neu.`,
           ziel: { view: "plan" } });
     return;
   }
@@ -1777,7 +1777,7 @@ async function stornoBesatzungMelden(b) {
     await melde({ id: `fg-ausfall:${fg.id}:${fahrer.maId}`, an: "ma:" + fahrer.maId,
       typ: "fahrgemeinschaft_geaendert", prioritaet: "wichtig",
       titel: "Fahrgemeinschaft: Mitfahrer fällt weg",
-      text: `${fg.baustelle} am ${fg.datum}: ${(b.weg || []).map((p) => p.name).join(", ")} fährt nicht mit — Schicht storniert.`,
+      text: `${fg.baustelle} am ${tagDe(fg.datum)}: ${(b.weg || []).map((p) => p.name).join(", ")} fährt nicht mit — Schicht storniert.`,
       ziel: { view: "plan" } });
 }
 
@@ -1812,7 +1812,7 @@ function einsteigenPruefen(alle, f, { maId = null, name = "" } = {}) {
     .map((k) => maFahrtAm(alle, k, f.datum))
     .find((r) => r && r.fahrt && r.fahrt.id !== f.id);
   if (andere)
-    throw new Error(`Fährt am ${f.datum} schon mit: ${andere.fahrt.baustelle || "—"}`
+    throw new Error(`Fährt am ${tagDe(f.datum)} schon mit: ${andere.fahrt.baustelle || "—"}`
       + ` (${andere.rolle === "fahrer" ? "als Fahrer" : "als Mitfahrer"}) — erst dort aussteigen.`);
 }
 
