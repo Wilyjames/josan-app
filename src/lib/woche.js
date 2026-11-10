@@ -957,8 +957,8 @@ export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=bl
   BD.forEach(b=>{if(b.status)status[b.status]=(status[b.status]||0)+1;});
   // Doppelschicht : se juge sur le PLAN (une double réservation doit se voir
   // avant même la confirmation), pas seulement sur ce qui compte déjà.
-  const dk={};E0.filter(geplanteSchicht).forEach(e=>{if(!e.gm)return;const k=`${e.gm}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});
-  const doppel=Object.entries(dk).filter(([,l])=>l.length>1).map(([k,list])=>({name:k.split("|")[0],tag:+k.split("|")[1],list}));
+  const dk={};E0.filter(geplanteSchicht).forEach(e=>{if(!e.gm)return;const k=`${namensSchluessel(e.gm)}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});   // audit 11.11 (mod-lib M3) : même autorité que perMA (n°321) — « Max Muster » et « max muster » sont UN homme
+  const doppel=Object.entries(dk).filter(([,l])=>l.length>1).map(([k,list])=>({name:list[0].gm,tag:+k.slice(k.lastIndexOf("|")+1),list}));
   const pend=BD.filter(b=>statusWirkung(b.status).pending);
   // n°321 : « combien de personnes ? » se compte sous la même autorité que la
   // clé de `perMA` — sinon un homme écrit de deux façons compte pour deux.
@@ -1159,10 +1159,10 @@ export function ruheVerstoesse(data,fromD,toD){
   //  l'ampleur du recoupement.
   // ============================================================
   Object.values(byName).forEach((list)=>{list.sort((x,y)=>x.s-y.s);
-    for(let i=1;i<list.length;i++){const gap=(list[i].s-list[i-1].en)/36e5;
+    for(let i=1,vor=list[0];i<list.length;i++){const gap=(list[i].s-vor.en)/36e5;   // audit 11.11 (mod-lib F1) : le repos part de la DERNIÈRE FIN connue, pas du voisin de liste (un poste court dans un long cachait la nuit suivante — DÉFAUT 29 d'arbzg.js)
       if(gap<11&&(!fromD||list[i].s>=fromD)&&(!toD||list[i].s<=toD))
         out.push({name:list[i].e.name,gap,ueberschneidung:gap<0,
-          vonE:list[i-1].e,zuE:list[i].e});}});
+          vonE:vor.e,zuE:list[i].e});if(list[i].en>vor.en)vor=list[i];}});
   return out;}
 
 // ---------- Abwesenheiten (Urlaub + Krankmeldung, genehmigt) ----------
@@ -1311,20 +1311,20 @@ export function nextShifts(data,name,now=new Date()){
   // plutot que de fabriquer une Date invalide).
   return allEinsaetze(data).filter(e=>gleicherName(e.name,name)&&e.monday&&geplanteSchicht(e)).map(e=>{
     const d=dayDate(e.monday,e.tag);if(!d)return null;
-    const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||"07:00");
+    const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||abZeit(e.uhrzeit)||"07:00");   // audit 11.11 (mod-lib M1) : « ab 09:00 » commence à 09:00, pas à 07:00
     const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})
     // Les jours illisibles partent ICI, et pas dans la fenetre des six heures :
     // le banc `agenten-zeit-anzeige-der-zeit.test.js` ① lit cette phrase-la
     // dans le texte du fichier, et effacer une mesure n'est pas reparer.
     .filter(Boolean)
     .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}
-export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
+const abZeit=(u)=>{const m=/^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(clean(u));return m&&+m[1]<=24&&+(m[2]||0)<=59?`${m[1]}:${m[2]||"00"}`:null;};export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
 export function buildICS(name,data,hinweise){
   const items=nextShifts(data,name,new Date(0));
   let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
   items.forEach((e,i)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
-    const en=new Date(s);const tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
-    en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv)en.setDate(en.getDate()+1);
+    const en=new Date(s);const ab=von?null:abZeit(e.uhrzeit),tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
+    if(ab)en.setMinutes(en.getMinutes()+540);else{en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv%1440)en.setDate(en.getDate()+1);}   // audit 11.11 (mod-lib M1/M2) : « ab HH:MM » garde les 9 h du défaut depuis SON heure ; « 24:00-06:00 » ne finit plus un jour trop tard
     const hw=hinweise[`${e.wi}_${e.block}`]||"";
     // n°270 · 2e occurrence de la meme famille que planNachricht : le fichier
     // calendrier est l autre document qui dit au salarie « sois la ». Il naissait
