@@ -349,7 +349,7 @@ export default function ImportVorschau({
             )}
           </div>
         )}
-        <button className="btn-prim iv-ok" disabled={!bereit || sendet}
+        <button className="btn-prim iv-ok" disabled={!bereit} aria-busy={sendet ? "true" : undefined}
           data-anker="import-vorschau.fuss.bestaetigen"
           title={!bereit ? grund : ""}
           onClick={async () => { if (sendet || typeof onBestaetigen !== "function") return; setSendet(true); try { await onBestaetigen({ ...entscheidungen }); } finally { setSendet(false); } }}>

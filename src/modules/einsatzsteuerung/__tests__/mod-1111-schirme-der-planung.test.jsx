@@ -66,11 +66,11 @@ describe("F14 — un second tap pendant l'écriture ne renvoie rien", () => {
     const k = () => r.anker("import-vorschau.fuss.bestaetigen")[0];
     expect(k().props.disabled).toBe(false);
     k().props.onClick(); r = zeichnen(el);
-    expect(k().props.disabled, "le bouton se ferme pendant l'écriture").toBe(true);
+    expect(k().props["aria-busy"], "le bouton dit qu'il écrit").toBe("true");
     k().props.onClick();
     expect(n).toBe(1);
     fertig(); await ruhe(); r = zeichnen(el);
-    expect(k().props.disabled, "et se rouvre après (un refus de l'hôte se rejoue)").toBe(false);
+    expect(k().props["aria-busy"], "et se rouvre après (un refus de l'hôte se rejoue)").toBeUndefined(); k().props.onClick(); expect(n).toBe(2);
   });
   it("AdressenErfassen : « Speichern »", async () => {
     let n = 0; const haengt = new Promise(() => {});
