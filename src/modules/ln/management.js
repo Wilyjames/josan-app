@@ -69,7 +69,7 @@ export const grundLabel = (id) =>
 export function parseAnsprechpartner(roh) {
   const s = String(roh || "").trim();
   if (!s) return null;
-  const mail = (s.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [""])[0];
+  const mail = (s.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/) || [""])[0];   // MOD-LN 1111 · 9 : un tiret dans le domaine (strabag-rail.com) coupait l'adresse ; le point final de phrase n'en fait pas partie
   const tel = ((s.replace(mail, "")).match(/\+?\d[\d\s/().-]{5,}\d/) || [""])[0].trim();
   let name = s;
   if (mail) name = name.replace(mail, "");
@@ -205,7 +205,7 @@ export function lnManagementListe(week, lnState = {}, sd = null, dokumente = nul
         sakraTel: (sakM && sakM.tel) || (sak && sak.tel) || "",
         sakraMail: (sakM && sakM.email) || "",
         ap: parseAnsprechpartner(D.ap) || boxAp,
-        rec,
+        rec, gedecktVon: deckung ? deckung.key : null,   // MOD-LN 1111 · 3 : la clé du Nachweis qui couvre ce jour — les gestes de décision agissent sur LUI (comme sakraZielKey côté Sakra)
         // Provenance du LN (Wortlaut §92 : 3 sources — Sakra / Mitarbeiter /
         // upload direct par le LN-Manager). Vide tant qu'aucun LN n'est arrivé
         // (angefordert). Un rec v1 sans champ `quelle` = fourni par le Sakra.
@@ -864,10 +864,10 @@ export function reZuordnungZiele(week, current, lnState = {}, sd = null) {
 //  source pour un seul fait. Elle hérite au passage du n°94 : un BÜP qui porte
 //  le Nachweis entre dans la statistique, comme il entre dans le canal.
 // ============================================================
-export function sakraQualitaet(data, lnState = {}) {
-  const stat = new Map();
+/* MOD-LN 1111 · 11 */ function lnStateJeWoche(lnState) { const m = new Map(); for (const k of Object.keys(lnState || {})) { const t = k.split("|").slice(0, -2).join("|"); if (!m.has(t)) m.set(t, {}); m.get(t)[k] = lnState[k]; } return m; } export function sakraQualitaet(data, lnState = {}) {
+  const stat = new Map(); const jeWoche = lnStateJeWoche(lnState);   // MOD-LN 1111 · 11 : chaque semaine ne relit que SES clés (avant : toutes les clés × chaque jour × chaque semaine)
   (data && data.weeks || []).forEach((week) => {
-    for (const e of lnManagementListe(week, lnState, (data && data.stammdaten) || null)) {
+    for (const e of lnManagementListe(week, jeWoche.get(week && week.tag) || {}, (data && data.stammdaten) || null)) {
       if (!e.zaehlt || !e.sakra) continue;
       const s = stat.get(e.sakra) ||
         { name: e.sakra, gesamt: 0, akzeptiert: 0, abgelehnt: 0, eingereicht: 0, offen: 0 };
@@ -1054,9 +1054,9 @@ export function boxenGleicherBaustelle(weeks, lnState, sd, { titel, anr, von, bi
     return d.getTime();
   };
   const lo = grenze(von, false), hi = grenze(bis, true);
-  const out = [];
+  const out = []; const jeWoche = lnStateJeWoche(lnState);   // MOD-LN 1111 · 11
   (weeks || []).forEach((w, wi) => {
-    lnBaustellenboxen(w, lnState, sd).forEach((box) => {
+    lnBaustellenboxen(w, jeWoche.get(w && w.tag) || {}, sd).forEach((box) => {
       if (!box.zaehlt) return;
       if (vergleichbar(box.title) !== T) return;
       const gedeckteTage = (box.zaehlendTage || []).filter((d) => {

@@ -240,7 +240,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // ALLEN Tagen zurück, die `akzeptieren` über den Zeitraum gesetzt hat.
     const hakenZurueck = (e, rec) => {
       const { lnState: ls } = ref.current;
-      const tage = hakenTageZurueck(week, e.bi, e.key, rec && rec.zeitraum, ls);
+      const tage = hakenTageZurueck(week, e.bi, e.gedecktVon || e.key, rec && rec.zeitraum, ls);
       if (tage.length) setHakenTage(e.bi, [], tage);
       else setHaken(e, "ln", false);
     };
@@ -336,7 +336,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       try {
         // BUGS-947 S159-1 : le mois du jour jugé voyage jusqu'à la porte,
         // comme il le fait déjà pour `akzeptanzZurueck` et `ablehnen`.
-        r = await lnManagementRepository.akzeptieren({ key: e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer),
+        r = await lnManagementRepository.akzeptieren({ key: e.gedecktVon || e.key, rec: e.rec, akteur: ref.current.akteur, baustelle: e.title, wer: e.sakra || (e.rec && e.rec.wer),
           monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null });
       } catch (err) {
         toast && toast(String((err && err.message) || err), "err");
@@ -369,7 +369,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const akzeptanzZurueck = async (e, grund, rolle = null, schreibRechte = null) => {
       const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
       const r = await lnManagementRepository.akzeptanzZuruecknehmen({
-        key: e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
+        key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
@@ -390,7 +390,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     const entkoppeln = async (e, grund, rolle = null, schreibRechte = null) => {
       const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
       const r = await lnManagementRepository.entkoppeln({
-        key: e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
+        key: e.gedecktVon || e.key, rec: e.rec, grund, akteur: ref.current.akteur, rolle, schreibRechte,
         monat: e.dd instanceof Date ? isoDay(e.dd).slice(0, 7) : null,
         baustelle: e.title, wer: ziel, maId: sakraId(ziel), sprache: sakraSprache(ziel),
       });
@@ -408,7 +408,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const ziel = e.sakra || (e.rec && e.rec.wer) || e.team[0];
       let r;
       try {
-        r = await lnManagementRepository.ablehnen({ key: e.key, rec: e.rec, grundId, note,
+        r = await lnManagementRepository.ablehnen({ key: e.gedecktVon || e.key, rec: e.rec, grundId, note,
           akteur: ref.current.akteur, baustelle: e.title, wer: ziel,
           maId: sakraId(ziel), sprache: sakraSprache(ziel),
           // R3.3 — der Tag reist zur Monatssperre (vorher nie : ein Ablehnen
@@ -925,7 +925,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // 04.09.2026 — le motif voyage jusqu'à la porte (l'écran l'exige par la
     // `frage()` de la maison) ; le fichier va à la corbeille, pas au néant.
     const dateiLoeschen = async (e, grund = "") => {
-      const r = await lnManagementRepository.dateiLoeschen({ key: e.key, rec: e.rec,
+      const r = await lnManagementRepository.dateiLoeschen({ key: e.gedecktVon || e.key, rec: e.rec,
         akteur: ref.current.akteur, baustelle: e.title, grund });
       sync(r.ln);
       verlaufQ.refetch();
