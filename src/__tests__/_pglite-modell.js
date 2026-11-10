@@ -59,6 +59,21 @@ const SPUR = process.env.PGLITE_MODELL_SPUR || "";
 /** Ce que ce worker a fait naître (sentinelle et mesure) : bases chargées d'une image, bases nées vides. */
 export const MODELL_STAND = { geladen: 0, frisch: 0, letzte: null };
 
+/** Les appels SQL en cours dans ce worker, toutes bases confondues (lu par _stille.js : « la base est-elle au repos ? »). */
+export const PG_LAUF = { laufend: 0, begonnen: 0, hoerer: null };
+const GEZAEHLT = new Set(["query", "exec", "sql", "transaction", "describeQuery"]);
+function gezaehlt(fn, echt) {
+  return function (...a) {
+    PG_LAUF.laufend++; PG_LAUF.begonnen++;
+    if (PG_LAUF.hoerer) PG_LAUF.hoerer("pg");
+    const fertig = () => { PG_LAUF.laufend--; if (PG_LAUF.hoerer) PG_LAUF.hoerer("pg-ende"); };
+    let r;
+    try { r = fn.apply(echt, a); } catch (e) { fertig(); throw e; }
+    if (r && typeof r.then === "function") r.then(fertig, fertig); else fertig();
+    return r;
+  };
+}
+
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 export const pgliteVersion = () => JSON.parse(fs.readFileSync(path.join(WURZEL, "node_modules", "@electric-sql", "pglite", "package.json"), "utf8")).version;
 /** L'empreinte de départ d'une base : format, version de PGlite, extensions demandées. */
@@ -178,16 +193,16 @@ function faul(args, sig) {
   const proto = Echt.prototype;
   return new Proxy({}, {
     get(_t, p) {
-      if (z.echt) { const v = z.echt[p]; return typeof v === "function" ? v.bind(z.echt) : v; }
+      if (z.echt) { const v = z.echt[p]; return typeof v !== "function" ? v : GEZAEHLT.has(p) ? gezaehlt(v, z.echt) : v.bind(z.echt); }
       if (z.vor && Object.prototype.hasOwnProperty.call(z.vor, p)) return z.vor[p];
-      if (p === "exec") return exec;
+      if (p === "exec") return gezaehlt(exec, null);
       if (p === "then") return undefined;
       if (p === "waitReady") return Promise.resolve();
       if (p === "ready") return true;
       if (p === "closed") return false;
       if (p === "close") return () => (z.wird ? z.wird.then((e) => e.close()) : Promise.resolve());
       if (typeof p === "symbol") return proto[p];
-      if (typeof proto[p] === "function") return (...a) => werden(String(p)).then((e) => e[p](...a));
+      if (typeof proto[p] === "function") { const f = (...a) => werden(String(p)).then((e) => e[p](...a)); return GEZAEHLT.has(p) ? gezaehlt(f, null) : f; }
       return undefined;
     },
     set(_t, p, v) { if (z.echt) { z.echt[p] = v; return true; } (z.vor || (z.vor = {}))[p] = v; return true; },
