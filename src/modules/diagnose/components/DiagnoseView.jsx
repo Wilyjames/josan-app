@@ -1237,7 +1237,7 @@ export default function DiagnoseView(props) {
               Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
           <div className="kf-lt-akt no-print dg-tools">
             <button className="btn-ghost sm" disabled={bfBusy} onClick={backfillStarten}>
-              🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phase 1+2)")}</button>
+              🔁 {bfBusy ? tt("Befülle Tables …") : tt("Tables aus KV befüllen (Phasen 1–6)")}</button>
           </div>
           {bfErgebnis && <div className="fns dg-mono">
             {bfErgebnis.status === "fertig" ? "✓" : "⚠ " + bfErgebnis.status} {tt(bfErgebnis.meldung || "")}{bfErgebnis.stats ? " · " + Object.entries(bfErgebnis.stats).map(([k, v]) => `${k}: ${v != null && typeof v === "object" ? JSON.stringify(v) : v}`).join(" · ") : ""}</div>}

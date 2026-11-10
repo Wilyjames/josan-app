@@ -68,7 +68,7 @@ export function supabaseSpeicherStatistik(raw = {}) {
 /** Octets → libellé lisible (KB/MB). */
 export function fmtBytes(b) {
   const n = Number(b) || 0;
-  if (n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+  if (Math.round(n / 1024) >= 1024) return (n / 1048576).toFixed(1) + " MB";   // 11.11.2026 : 1 048 575 o s'écrivait « 1024 KB »
   if (n >= 1024) return Math.round(n / 1024) + " KB";
   return n + " B";
 }
