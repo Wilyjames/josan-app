@@ -18,6 +18,7 @@ const s = document.createElement("style"); s.textContent = css; document.head.ap
 setVerlaufAkteur({ name: "Quentin Prüfer", drole: "qm" });
 window.__planLesungen = 0;
 planungRepository.listWeeks = async () => { window.__planLesungen += 1; await new Promise((r) => setTimeout(r, 3000)); return []; };
+const gleisOrig = MAGASIN.gleisSetzen; MAGASIN.gleisSetzen = async (...a) => { await new Promise((r) => setTimeout(r, 1500)); return gleisOrig(...a); };   // REV-AUDIT 4 : un envoi qui dure
 const angelegt = await MAGASIN.anlegen({ titel: "DB-Audit (Bank)" });
 await MAGASIN.umfangSetzen({ id: angelegt.mappe.id, baustellen: [{ aNummer: "A-431", name: "Musterstadt Hbf", kunde: "DB InfraGO" }], auswahl: {} });
 const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

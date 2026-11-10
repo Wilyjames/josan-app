@@ -24,7 +24,7 @@
 //  Projekte passent par leur magasin ; tant qu'une requête n'a pas répondu,
 //  l'écran dit « Wird geladen … », et si elle échoue, « nicht gelesen ».
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -121,21 +121,21 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
   const [sp, setSp] = useState(() => ausEintrag(eintrag).sp);
   const [posten, setPosten] = useState(() => ausEintrag(eintrag).posten);
   // « Touche » : pose par le premier geste de l auditeur, leve par l envoi.
-  const [beruehrt, setBeruehrt] = useState(false);
+  const [beruehrt, setBeruehrt] = useState(false); const aend = useRef(0); const beruehren = () => { aend.current += 1; setBeruehrt(true); };   // REV-AUDIT 4 : chaque geste compte — une frappe PENDANT l'envoi ne se jette pas
   //  LE RECALAGE SE FAIT AU RENDU, pas dans un effet : c est la forme que React
   //  recommande pour « reprendre une valeur quand la propriete change » (et la
   //  regle `react-hooks/set-state-in-effect` de la maison refuse l autre).
   const basis = JSON.stringify(eintrag || null);
   const [gesehen, setGesehen] = useState(basis); const [geladen, setGeladen] = useState(basis); const [speichert, setSpeichert] = useState(false);   // REV-AUDIT 1 (11.11.2026) : `geladen` = le stand du magasin que la saisie a repris en dernier
   if (basis !== gesehen) {
-    setGesehen(basis);
+    setGesehen(basis); if (geladen === null) setGeladen(basis);   // REV-AUDIT 4 : après son propre envoi réussi, la saisie tardive garde sa main, le stand relu devient la référence
     if (!beruehrt) {
       const f = ausEintrag(eintrag);
       setSp(f.sp); setPosten(f.posten); setGeladen(basis);
     }
   }
   const setzePosten = (i, feld, wert) => {
-    setBeruehrt(true);
+    beruehren();
     setPosten((l) => l.map((p, j) => (j === i ? { ...p, [feld]: wert } : p)));
   };
   const urteil = (i) => (detail && detail.posten ? detail.posten.find((p) => p.id === (posten[i] && posten[i].id)) : null);
@@ -149,7 +149,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
           <span>{tt("Sicherungsplan")} · {tt("Gefordert")}</span>
           <JosanWahl className="amp-inp" value={sp.erwartet} disabled={!darf}
             data-anker="auditmappe.gleis.erwartet"
-            onChange={(e) => { setBeruehrt(true); setSp({ ...sp, erwartet: e.target.value }); }}>
+            onChange={(e) => { beruehren(); setSp({ ...sp, erwartet: e.target.value }); }}>
             <option value="">{tt("nicht gemessen")}</option>
             {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
           </JosanWahl>
@@ -158,7 +158,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
           <span>{tt("Sicherungsplan")} · {tt("Vorhanden")}</span>
           <JosanWahl className="amp-inp" value={sp.vorhanden} disabled={!darf}
             data-anker="auditmappe.gleis.vorhanden"
-            onChange={(e) => { setBeruehrt(true); setSp({ ...sp, vorhanden: e.target.value }); }}>
+            onChange={(e) => { beruehren(); setSp({ ...sp, vorhanden: e.target.value }); }}>
             <option value="">{tt("fehlt")}</option>
             {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
           </JosanWahl>
@@ -205,7 +205,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
                 </span>
                 : null}
               {darf
-                ? <button type="button" className="amp-btn" onClick={() => { setBeruehrt(true); setPosten((l) => l.filter((_, j) => j !== i)); }}>
+                ? <button type="button" className="amp-btn" onClick={() => { beruehren(); setPosten((l) => l.filter((_, j) => j !== i)); }}>
                   {tt("Entfernen")}
                 </button>
                 : null}
@@ -216,12 +216,12 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
       {darf
         ? <div className="amp-gesten">
           <button type="button" className="amp-btn" data-anker="auditmappe.gleis.hinzufuegen"
-            onClick={() => { setBeruehrt(true); setPosten((l) => [...l, { id: `p${Date.now().toString(36)}`, name: "", funktion: "", fortbildung: "", nachweisArt: "" }]); }}>
+            onClick={() => { beruehren(); setPosten((l) => [...l, { id: `p${Date.now().toString(36)}`, name: "", funktion: "", fortbildung: "", nachweisArt: "" }]); }}>
             {tt("Person hinzufügen")}
           </button>
           <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.gleis.speichern"
             disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined}
-            onClick={async () => { setSpeichert(true); const r = await onSpeichern({ sicherungsplan: sp, posten }); setSpeichert(false); if (r && !r.refus) { setBeruehrt(false); setGesehen(""); } }}>   {/* 11.11.2026 · MOD-AUDIT 6 : « touché » ne tombe qu'APRÈS un enregistrement réussi (un refus ne jette plus la saisie) ; puis le formulaire reprend le magasin */}
+            onClick={async () => { setSpeichert(true); const vor = aend.current; const r = await onSpeichern({ sicherungsplan: sp, posten }); setSpeichert(false); if (r && !r.refus) { if (aend.current === vor) setBeruehrt(false); else setGeladen(null); setGesehen(""); } }}>   {/* 11.11.2026 · MOD-AUDIT 6 : « touché » ne tombe qu'APRÈS un enregistrement réussi (un refus ne jette plus la saisie) ; puis le formulaire reprend le magasin */}
             {tt("Speichern")}
           </button>
         </div>
