@@ -26,6 +26,9 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
+    "20261110112000": [
+      "koerper:ma_voraussetzung_offen(p_ma uuid)"
+    ],
     "20261110120000": [
       "funktion:app_state_eigen_schreiben_zeile(p_key text, p_wert text, p_version bigint, p_basis text)",
       "funktion:app_state_eigen_zeile_an(p_key text)",
