@@ -50,7 +50,7 @@
 //  n'atterrit chez personne, sans un mot d'erreur (mesuré par la fenêtre 5 le
 //  01.10). Le jour où Wilfrid crée le profil, il entre dans cette liste.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../storage.js";
+import { sGet, sSet, seriellesRepository } from "../storage.js"; import { neueElementSid, gleichesElement } from "../elementSid.js";   // LOT C (11.11.2026)
 import { torWache } from "../torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean, gleicherName } from "../format.js";
@@ -568,9 +568,9 @@ const _nkRoh = {
       const schon = (txt(zwilling.erfasstVon) === txt(person) && (txt(zwilling.beschreibung) || null) === text)
         || ergaenzungen.some((e) => e && txt(e.von) === txt(person) && (txt(e.beschreibung) || null) === text);
       if (schon) return { art: "ergaenzt", unveraendert: true, nichtkonformitaet: { ...zwilling, status: nkStatus(zwilling) } };
-      const e = { von: person, rolle, am, beschreibung: text, ref: txt(herkunftRef) || null };
+      const e = { sid: neueElementSid(), von: person, rolle, am, beschreibung: text, ref: txt(herkunftRef) || null };
       const neu = { ...zwilling, ergaenzungen: [...ergaenzungen, e] };
-      await sSet(NK_KEY, alt.map((x) => (x.id === zwilling.id ? neu : x)));
+      await sSet(NK_KEY, alt.map((x) => (gleichesElement(x, zwilling) ? neu : x)));
       await spure({
         aktion: "nichtkonformitaet_ergaenzt", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,
         ref: zwilling.id, vorher: null, nachher: text, details: { herkunft: h },
@@ -587,7 +587,7 @@ const _nkRoh = {
     // même milliseconde se confondraient (défaut mesuré par L3 le 01.10 sur
     // les décisions du Postfach). Le rang dans le registre tranche.
     const n = {
-      id: `NK-${am.slice(0, 10).replace(/-/g, "")}-${String(alt.length + 1).padStart(4, "0")}`,
+      id: `NK-${am.slice(0, 10).replace(/-/g, "")}-${String(alt.length + 1).padStart(4, "0")}`, sid: neueElementSid(),   // LOT C : le rang se calcule pareil sur deux appareils, la sid non
       erfasstAm: am, erfasstVon: person, erfasstRolle: rolle,
       herkunft: { art: h, ref: txt(herkunftRef) || null },
       ziel: { art: zArt, id: zId, bezeichnung: txt(ziel.bezeichnung) || null },
@@ -703,7 +703,7 @@ const _nkRoh = {
       const schon = ruf && liste(n.massnahmen).find((x) => x && x.clientRequestId === ruf);
       if (schon) return { unveraendert: true, art: "massnahme" };
       const m = {
-        id: `${n.id}-M${String(liste(n.massnahmen).length + 1).padStart(2, "0")}`,
+        id: `${n.id}-M${String(liste(n.massnahmen).length + 1).padStart(2, "0")}`, sid: neueElementSid(),
         art: a, text: txt(text), verantwortlich: txt(verantwortlich), frist: txt(frist),
         aufgabeId: txt(aufgabeId) || null, erfasstAm: am, erfasstVon: person,
         clientRequestId: ruf,
@@ -921,7 +921,7 @@ const _nkRoh = {
         return { unveraendert: true, art: "erklaerung_angefordert", zusatz: { erklaerung: deja } };
       }
       const e = {
-        id: `${n.id}-E${String(liste(n.erklaerungen).length + 1).padStart(2, "0")}`,
+        id: `${n.id}-E${String(liste(n.erklaerungen).length + 1).padStart(2, "0")}`, sid: neueElementSid(),
         maId: txt(maId) || null, name: txt(name) || null, frage: txt(frage),
         clientRequestId: ruf,
         angefordertAm: am, angefordertVon: person, antwort: null, antwortAm: null,
@@ -1091,7 +1091,7 @@ async function aendern(id, von, drole, jetzt, machen) {
       ...(r.zusatz || null),
     };
   }
-  await sSet(NK_KEY, alt.map((x) => (x.id === ref ? r.neu : x)));
+  await sSet(NK_KEY, alt.map((x) => (gleichesElement(x, n) ? r.neu : x)));   // LOT C : par sid, repli sur id (ancien dossier sans sid)
   await spure({ akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref, ...r.spur });
   if (r.meldung) await melde(r.meldung, r.rolleDesAktes);
   return {

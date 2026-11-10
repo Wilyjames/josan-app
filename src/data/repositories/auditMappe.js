@@ -46,7 +46,7 @@
 //  partout. Le refus se REND, dans la forme des autres refus du module audit,
 //  au lieu de lever : un seul chemin dans l'écran.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { neueElementSid, istElementSid } from "../../lib/elementSid.js";   // LOT C (11.11.2026)
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
@@ -102,7 +102,7 @@ async function spure(e) {
 export function mappeNormalisieren(m) {
   const x = m || {};
   return {
-    id: txt(x.id),
+    id: txt(x.id), ...(istElementSid(x.sid) ? { sid: x.sid } : {}),   // LOT C : la sid de naissance survit à chaque version ; une ancienne Mappe n'en a pas
     titel: txt(x.titel),
     angelegtAm: txt(x.angelegtAm) || null,
     angelegtVon: txt(x.angelegtVon) || null,
@@ -186,7 +186,7 @@ const _roh = {
     const { person, rolle } = handelnde(von);
     const am = jetzt || new Date().toISOString();
     const m = mappeNormalisieren({
-      id: `AM-${am.slice(0, 10).replace(/-/g, "")}-${String(alle.length + 1).padStart(4, "0")}`,
+      id: `AM-${am.slice(0, 10).replace(/-/g, "")}-${String(alle.length + 1).padStart(4, "0")}`, sid: neueElementSid(),
       titel: t, angelegtAm: am, angelegtVon: person, version: 1,
       versionen: [{ version: 1, am, von: person, geste: "angelegt" }],
     });
