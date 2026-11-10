@@ -1370,12 +1370,12 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
    est un onglet : son icône, son NOM dessous, son compteur accroché à l'icône ; la rubrique ouverte porte une pastille douce
    derrière l'icône (comme la barre d'onglets d'une messagerie). Et toutes les rubriques de la colonne de gauche prennent les
    lignes plates de la liste des chats (plus de cartes bordées).
-   Wilfrid, 10.11 : « les espaces entre les icônes ne sont pas stables » — chaque onglet a la MÊME largeur (124 px, le nom le plus
-   long y tient) : les icônes tombent à pas régulier, quel que soit le nom dessous. Puis (capture de nuit) « je ne suis pas satisfait
+   Wilfrid, 10.11 : « les espaces entre les icônes ne sont pas stables » — chaque onglet a la MÊME largeur (88 px depuis « trop espacé » — la cloche
+   s'y nomme « Meldungen » ; le nom le plus long y tient) : les icônes tombent à pas régulier, quel que soit le nom dessous. Puis (capture de nuit) « je ne suis pas satisfait
    de ça » : la barre était pâle et menue — elle prend la tenue d'une barre d'onglets de messagerie : icônes de 24 dans une pastille
    de 64×32, noms en TEXTE PLEIN (plus de gris), onglet ouvert en pastille verte et nom gras, compteur net sur l'icône. */
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail{height:76px;gap:0;padding:0 12px;align-items:center}
-#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm){position:relative;flex:0 1 124px;width:124px;min-width:0;flex-direction:column;justify-content:center;gap:4px;height:68px;padding:0 2px;border-radius:16px;background:none;background-image:none;box-shadow:none}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm){position:relative;flex:0 1 88px;width:88px;min-width:0;flex-direction:column;justify-content:center;gap:4px;height:68px;padding:0 2px;border-radius:16px;background:none;background-image:none;box-shadow:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm):hover{background:none}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm) .rpill{display:grid;place-items:center;width:64px;height:32px;border-radius:16px;background:none;box-shadow:none;color:var(--wa-tx);transition:background-color .18s ease}
 #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb:not(.sm):hover .rpill{background:var(--km-hover)}

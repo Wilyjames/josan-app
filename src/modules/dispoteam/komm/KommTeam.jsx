@@ -990,7 +990,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
         <div className="app" id="app" data-view={ansicht} data-kopf={kopfAus ? "zu" : "auf"}>
           <nav className="rail" id="rail" aria-label={tt("Bereiche")}>
             {rb("chats", "Chats", chatsU ? <span className="c">{chatsU}</span> : null)}
-            {rb("bell", "Benachrichtigungen")}
+            {rb("bell", "Benachrichtigungen", null, "Meldungen")}   {/* 10.11 « trop espacé » : onglets de 88 px — le nom court sur l'onglet, le complet pour la lecture d'écran */}
             {rb("post", "Postfach")}
             <span className="rsep" />
             {rb("aufg", "Aufgaben")}
