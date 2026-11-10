@@ -6991,7 +6991,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const[zDetail,setZDetail]=useState(null);
   // 02.10.2026 · SMART v1 §6 — la chaîne de remplacement ouverte depuis une
   // ligne du Kasten : `{bi,pi,d}`, ou `null`.
-  const[ersatzKette,setErsatzKette]=useState(null);
+  const[ersatzKette,setErsatzKette]=useState(null);const kettenOffenQ=useQuery({queryKey:["ketten","plan-offen",!!ersatzKette],queryFn:()=>kettenRepository.liste()});const ketteOffenFuer=(bi,pi,d)=>{const k=(kettenOffenQ.data||[]).find(x=>x&&x.kontext&&x.kontext.abwesender&&x.kontext.weekTag===(week&&week.tag)&&String(x.kontext.block)===String(bi)&&String(x.kontext.tag)===String(d)&&String(x.kontext.pi)===String(pi)&&(x.stand==="vorbereitet"||x.stand==="teilweise"));return k?k.kontext:null;};   /* ketten H-2 (11.11.2026) : le dossier de chaîne OUVERT d une Schicht — après l étape 1 l occupant est le remplaçant, la chaîne doit rester atteignable depuis le plan */
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ④ — L'ASSISTENT SELON LE STYLE.
   //
@@ -10842,7 +10842,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                      Puis : « tout le reste, absence, Schein expiré… c'est toujours sur abgerechnet als ».
                      Tout se calculait déjà sur le nom effectif (`effektiveZelle`, `nmC`) ; l'affichage
                      suit maintenant : sous « Gemeldet als » il ne reste que le Doppel. */
-                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{sakraAbgesagtZeile(bi,pi,d)&&<span className="wchip red" data-anker="kasten.sakra-abgesagt" title={tt("Der Sakra dieser Schicht hat abgelehnt — die Schicht hat keinen Sakra.")}>⚠ {tt("Sakra hat abgesagt")}</span>}{a&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d})}>🔁 {tt("Ersatz vorbereiten")}</button>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
+                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{sakraAbgesagtZeile(bi,pi,d)&&<span className="wchip red" data-anker="kasten.sakra-abgesagt" title={tt("Der Sakra dieser Schicht hat abgelehnt — die Schicht hat keinen Sakra.")}>⚠ {tt("Sakra hat abgesagt")}</span>}{(a||ketteOffenFuer(bi,pi,d))&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d,kontext:a?null:ketteOffenFuer(bi,pi,d)})}>🔁 {tt("Ersatz vorbereiten")}</button>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}/></td>
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un
@@ -12219,7 +12219,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const pd=pp&&pp.perDay[ersatzKette.d];const dd=dayDate(week.monday,ersatzKette.d);
       if(!pd||!dd)return null;
       const nmw=effektiveZelle(pd).name;
-      const kontext={weekTag:week.tag,block:ersatzKette.bi,tag:ersatzKette.d,pi:ersatzKette.pi,
+      const kontext=ersatzKette.kontext||{weekTag:week.tag,block:ersatzKette.bi,tag:ersatzKette.d,pi:ersatzKette.pi,
         abwesender:nmw,baustelle:clean(b.titles&&b.titles[ersatzKette.d])||clean((b.titles||[]).find(Boolean)),
         datum:isoDay(dd),funktion:clean(pd.funktion)};
       const darfEingeplant=({name,maId,funktion})=>{
