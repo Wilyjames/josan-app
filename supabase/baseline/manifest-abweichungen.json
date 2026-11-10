@@ -71,6 +71,15 @@
       "koerper:ma_gesperrte_funktionen(p_ma uuid)",
       "koerper:ma_voraussetzung_offen(p_ma uuid)",
       "koerper:planbar_medizinisch(p_fragen jsonb)"
+    ],
+    "20261111101000": [
+      "funktion:material_miete_zeilen_an()",
+      "funktion:material_miete_zeilen_schalten(p_ein boolean)",
+      "funktion:material_spiegel_spec()",
+      "koerper:kvs_material_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:material_miete_zeilen_an()",
+      "koerper:material_miete_zeilen_schalten(p_ein boolean)",
+      "koerper:material_spiegel_spec()"
     ]
   }
 }
