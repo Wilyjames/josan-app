@@ -1,0 +1,16 @@
+/* 10.11.2026 · KOMM-12 — la carte de fête du fil « Alle Mitarbeiter » (GeburtstagKarte.jsx). Jetons seulement. */
+.geb-karte{position:relative;margin:var(--sp-3) auto var(--sp-2);max-width:min(36em,calc(100% - var(--sp-4)));padding:var(--sp-4) var(--sp-4) var(--sp-3);border-radius:calc(var(--sp-4) + var(--sp-1));text-align:center;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--akzent,goldenrod) 18%,var(--flaeche,white)),color-mix(in srgb,hotpink 10%,var(--flaeche,white)) 55%,color-mix(in srgb,mediumpurple 12%,var(--flaeche,white)));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--akzent,goldenrod) 30%,transparent),0 var(--sp-2) var(--sp-5,24px) calc(var(--sp-3) * -1) color-mix(in srgb,var(--akzent,goldenrod) 45%,transparent);
+  color:var(--tinte,currentColor)}
+.geb-deko{font-size:1.9em;line-height:1.1;letter-spacing:.12em;margin-bottom:var(--sp-1)}
+.geb-titel{display:block;font-size:1.18em;font-weight:650;letter-spacing:-.01em;margin-bottom:var(--sp-1)}
+.geb-text{margin:0 0 var(--sp-2);font-size:.95em;line-height:1.45;opacity:.92}
+.geb-aufruf{margin:0 0 var(--sp-3);font-size:.95em;font-weight:600}
+.geb-knoepfe{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:center}
+.geb-knopf{min-height:44px;padding:0 var(--sp-4);border:0;border-radius:999px;cursor:pointer;font:inherit;font-weight:600;
+  background:var(--akzent,goldenrod);color:white;box-shadow:0 var(--sp-1) var(--sp-3) calc(var(--sp-1) * -1) color-mix(in srgb,var(--akzent,goldenrod) 70%,transparent)}
+.geb-knopf:hover:not(:disabled){filter:brightness(1.06)}
+.geb-knopf[data-ok]{background:color-mix(in srgb,var(--st-ok,seagreen) 16%,var(--flaeche,white));color:var(--st-ok,seagreen);box-shadow:none;cursor:default}
+.geb-knopf:disabled:not([data-ok]){opacity:.6;cursor:progress}
+[data-theme=dark] .geb-karte{background:linear-gradient(135deg,color-mix(in srgb,var(--akzent,goldenrod) 22%,var(--flaeche,black)),color-mix(in srgb,hotpink 12%,var(--flaeche,black)) 55%,color-mix(in srgb,mediumpurple 16%,var(--flaeche,black)))}

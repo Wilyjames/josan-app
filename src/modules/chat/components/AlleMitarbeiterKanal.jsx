@@ -20,7 +20,9 @@ import NachrichtText from "../../maTeamB1/NachrichtText.jsx";
 import { teamZitatVon, zitateEinmischen } from "../teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message précis
 import { zuZitat } from "../msgZitat.js";
 import { alleProfilRepository } from "../alleProfil.js";   // HOTFIX 10.11 : le nom et la photo du groupe dans l'en-tête du fil, comme dans la liste
-import { teamNamen, nameFuer } from "../../dispoteam/komm/teamNamen.js";   // HOTFIX 10.11 : « Vorname Nachname » (112400/112500) au lieu du nom tiré de l'e-mail
+import { teamNamen, nameFuer } from "../../dispoteam/komm/teamNamen.js";
+import GeburtstagKarte from "./GeburtstagKarte.jsx";   // 10.11 KOMM-12 (Wilfrid) : l'anniversaire d'un collègue fêté en tête du fil
+import { geburtstageHeute, ichSchluessel, glueckwunschId, glueckwunschText, berlinTag, schonGratuliert } from "../geburtstagFeier.js";   // HOTFIX 10.11 : « Vorname Nachname » (112400/112500) au lieu du nom tiré de l'e-mail
 
 // 09.11.2026 (Wilfrid : « le chat doit être premium comme les autres ») : `palette` = le MÊME fil que le chat de chantier
 // de Team (.mx-chat/.mx-ch-h/.mx-msgs/.mx-bm/.mx-comp, maTeamB1/TeamFil.jsx) ; mêmes ancres, mêmes gestes, mêmes gardes.
@@ -87,6 +89,21 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     } finally { setLaeuft(false); }
   };
 
+  // 10.11 KOMM-12 (Wilfrid : « un anniversaire doit être célébré dans le groupe où il y a tout le monde ») : la carte de fête
+  // en tête du fil ; « Glückwunsch senden » envoie un vœu ordinaire (même porte que la saisie), un par collègue et par jour.
+  const [feier, setFeier] = useState([]); const [ichK, setIchK] = useState(""); const [gebBusy, setGebBusy] = useState(null);
+  useEffect(() => { if (!z.mitglied) return undefined; let aus = false; geburtstageHeute().then((l) => { if (!aus) setFeier(l); }); ichSchluessel().then((k) => { if (!aus) setIchK(k); }); return () => { aus = true; }; }, [z.mitglied]);
+  const gebTag = berlinTag();
+  const gebGesendet = (p) => !!ichK && schonGratuliert(z.nachrichten, glueckwunschId(p, gebTag, ichK));
+  const gratulieren = async (p) => {
+    if (!z.darfSchreiben || !ichK || gebBusy) return;
+    setGebBusy(p.ma);
+    try { const r = await alleSendenSchritt({ server, zustand: z, text: glueckwunschText(p), id: glueckwunschId(p, gebTag, ichK) }); if (r.gesendet) await laden(); }
+    catch (e) { console.warn("[alle] geburtstag", e); if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err"); }
+    finally { setGebBusy(null); }
+  };
+  const karteGeb = feier.length ? <GeburtstagKarte liste={feier} tt={tt} busy={gebBusy} gesendet={gebGesendet} onGratulieren={z.darfSchreiben && ichK ? gratulieren : null} /> : null;
+
   const zurueckziehen = async (id) => {
     if (!z.darfSchreiben) return;
     await server.alleZurueckziehen(id);
@@ -122,6 +139,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
             </div>);
         }) : <div className="mx-tempty" data-anker="alle-leer"><Ik d={P_ALLE} /><b>{tt("Noch keine Nachrichten")}</b>
           {z.darfSchreiben && <small>{tt("Schreib unten die erste Nachricht an alle Mitarbeiter.")}</small>}</div>}
+        {karteGeb}
       </div>
       {!z.darfSchreiben ? <div className="mx-ro">{tt(nurLesen ? MA_ANSICHT_SPERRWORT : "Nur lesen")}</div> : (
         <>{zitat && <div className="mx-antw-band" data-anker="alle-zitat-band"><span className="mx-tx"><b>{tt("Antwort an")} {zitat.name}</b><small>{zitat.text}</small></span>
@@ -147,6 +165,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
                 <button className="linkbtn del" data-anker="alle-zurueckziehen" onClick={() => zurueckziehen(n.id)}>{tt("zurückziehen")}</button>}
             </div>
           </div>))}
+        {karteGeb}
       </div>
       <div className="chat-input">
         <textarea className="inp chat-ta" rows={2} data-anker="alle-text" readOnly={!z.darfSchreiben} disabled={!z.darfSchreiben}
