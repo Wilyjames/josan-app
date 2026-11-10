@@ -884,7 +884,7 @@ const kv = {
     // motif manquant n'a de sens que sur une affaire et une personne réelles.
     const fehler = schuldEntscheidungFehler({ entscheidung, begruendung });
     if (fehler) throw new Error(fehler);
-
+    const war = (s.schuldfrage || {})[mitarbeiterId] || null; if (war && war.status === entscheidung && (war.begruendung || null) === (clean(begruendung) || null) && S.bewertungEreignisse.some((e) => e.quelle === "stellungnahme" && e.refId === id && e.mitarbeiterId === mitarbeiterId) === (entscheidung === "verschuldet")) return s;   // mod-notation 1111 ④ : le même verdict, même motif, malus en accord — le second tap n'est pas une décision (règle D1 du 17.10) ; un autre motif ou un malus disparu repassent
     const neu = { ...s, updatedAt: jetzt(), schuldfrage: { ...(s.schuldfrage || {}),
       [mitarbeiterId]: { status: entscheidung, begruendung: clean(begruendung) || null,
         entschiedenVon: entschiedenVon || null, entschiedenAm: jetzt() } } };
