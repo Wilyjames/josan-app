@@ -9,7 +9,7 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { _resetDemo } from "../../notifications/repository.js";
 import { projekteRepository as R } from "../repository.js";
 import { KATALOG_KEY, NACHTRAG_KEY, budgetStand, nachtragKandidaten, projektIstGemerkt, projektIst, mitIstKorrektur } from "../logic.js";
-import { projektForecast, forecast, nachtragErkennen } from "../nachtrag.js";
+import { projektForecast, forecast, nachtragErkennen, nachtragUebersicht } from "../nachtrag.js";
 import { sollMaterialAusText, sollMaterialText, lnMengenAusEingabe, schreibGeste } from "../eingabe.js";
 import { fotoAnMangel } from "../kontrolleEntwurf.js";
 import { emptyBlock } from "../../../lib/woche.js";
@@ -250,5 +250,42 @@ describe("⑩ la liste ne recalcule pas un projet que rien n'a changé", () => {
     const gestern = projektIstGemerkt({ weeks, projekt, katalogKunde: kat, heute: "2026-11-01" });
     expect(gestern.schichten, "la Schicht du 02.11 n'est pas encore livrée le 01.11").toBe(0);
     expect(a.schichten).toBe(1);
+  });
+});
+
+describe("⑪ « liegt seit … » se lit sur ce que la PORTE écrit (ts, <status>Ts), pas sur des champs de fixture", () => {
+  const altern = (id, feld, iso) => { MEM[NACHTRAG_KEY] = MEM[NACHTRAG_KEY].map((x) => (x.id === id ? { ...x, [feld]: iso } : x)); };
+  it("un Nachtrag saisi par la porte il y a 20 jours et jamais repris est signalé (avant : jamais)", async () => {
+    als("projektmanager");
+    const n = await R.nachtragErfassen({ projektId: "P1", betreff: "Mehrstunden (erfunden)", betrag: 500 }, "PM");
+    expect(n.updatedAt, "la porte n'écrit pas ce champ").toBeUndefined();
+    expect(n.createdAt).toBeUndefined();
+    altern(n.id, "ts", "2026-10-20T08:00:00.000Z");
+    const u = nachtragUebersicht(await sGet(NACHTRAG_KEY, []), { heute: "2026-11-11" });
+    expect(u.liegenGeblieben).toMatchObject([{ id: n.id, status: "erfasst", tage: 22, text: "Erfasst seit 22 Tagen" }]);
+    expect(nachtragUebersicht(await sGet(NACHTRAG_KEY, []), { heute: "2026-10-25" }).liegenGeblieben).toEqual([]);
+  });
+  it("genehmigt et non facturé depuis 8 jours : signalé (seuil 7), sur l'heure du PAS, pas de la saisie", async () => {
+    als("chefin");
+    const n = await R.nachtragErfassen({ projektId: "P1", betreff: "Verlängerung (erfunden)", betrag: 900 }, "GF");
+    await R.nachtragStatus(n.id, "pruefung", "GF");
+    await R.nachtragStatus(n.id, "eingereicht", "GF");
+    await R.nachtragStatus(n.id, "genehmigt", "GF", "Bestellung 4711", { istGf: true });
+    altern(n.id, "ts", "2026-08-01T08:00:00.000Z");
+    altern(n.id, "genehmigtTs", "2026-11-03T09:00:00.000Z");
+    const u = nachtragUebersicht(await sGet(NACHTRAG_KEY, []), { heute: "2026-11-11" });
+    expect(u.liegenGeblieben).toMatchObject([{ status: "genehmigt", tage: 8, text: "Vom Kunden genehmigt, seit 8 Tagen nicht abgerechnet" }]);
+  });
+  it("le jour est celui de BERLIN : un pas du 27.10 à 23:30 UTC est du 28.10 ; une modification récente remet le compte à zéro", async () => {
+    als("projektmanager");
+    const n = await R.nachtragErfassen({ projektId: "P1", betreff: "Sondermaterial (erfunden)", betrag: 70 }, "PM");
+    altern(n.id, "ts", "2026-10-27T23:30:00.000Z");
+    expect(nachtragUebersicht(await sGet(NACHTRAG_KEY, []), { heute: "2026-11-11" }).liegenGeblieben[0].tage).toBe(14);
+    altern(n.id, "geaendertTs", "2026-11-10T10:00:00.000Z");
+    expect(nachtragUebersicht(await sGet(NACHTRAG_KEY, []), { heute: "2026-11-11" }).liegenGeblieben).toEqual([]);
+  });
+  it("les formes anciennes restent lues : `updatedAt` d'un appelant, une date nue", () => {
+    expect(nachtragUebersicht([{ id: "a", status: "pruefung", updatedAt: "2026-10-01" }], { heute: "2026-11-11" }).liegenGeblieben[0].tage).toBe(41);
+    expect(nachtragUebersicht([{ id: "b", status: "erfasst" }], { heute: "2026-11-11" }).liegenGeblieben).toEqual([]);
   });
 });

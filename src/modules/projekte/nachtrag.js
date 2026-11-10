@@ -292,7 +292,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     //
     // Un `genehmigt` oublié pèse plus lourd qu'un brouillon oublié : il est
     // signalé DEUX FOIS plus tôt, et son texte dit ce qui est en jeu.
-    const seit = String(n.updatedAt || n.createdAt || "").slice(0, 10);
+    const zuletzt = [n.updatedAt, n[n.status + "Ts"], n.geaendertTs].filter(Boolean).map(String).sort().pop() || n.createdAt || n.ts || ""; const seit = /^\d{4}-\d{2}-\d{2}$/.test(zuletzt) ? zuletzt : (zuletzt && berlinTag(zuletzt)) || "";   // audit 11.11 — CES DEUX CHAMPS N'EXISTENT PAS AU MAGASIN : la porte écrit `ts` (saisie), `<status>Ts` (chaque pas) et `geaendertTs` ; `updatedAt`/`createdAt` ne vivaient que dans les fixtures (même leçon que n°114 b). `seit` restait vide : AUCUN Nachtrag réel n'était jamais signalé « liegt seit … », pas même le genehmigt non facturé (S-099). Jour de Berlin.
     const wartend = ["erfasst", "pruefung", "genehmigt"].includes(n.status);
     if (seit && wartend) {
       const tage = Math.round((new Date(h + "T12:00:00") - new Date(seit + "T12:00:00")) / 86400000);
