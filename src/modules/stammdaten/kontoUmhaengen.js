@@ -45,7 +45,7 @@ export async function kontoUmhaengenAusfuehren({ konto, von, ziel, callAdmin, fr
     toast && toast(r && r.verknuepft === false
       ? `${tt("Konto umgehängt auf")} ${nameDer(ziel)} — ${tt("die Personalakte ist am Server noch nicht angelegt; die Verknüpfung folgt, sobald sie dort ankommt.")}`
       : `${tt("Konto umgehängt auf")} ${nameDer(ziel)}`);
-    if (nachher) await nachher();
+    if (nachher) await Promise.resolve().then(nachher).catch(() => {});   // rev 11.11 : le compte A changé de fiche ; une relecture de la liste en échec ne fait pas dire « nicht umgehängt »
     return true;
   } catch (e) {
     toast && toast((e && e.message) || tt("Das Konto konnte nicht umgehängt werden."), "warn");
