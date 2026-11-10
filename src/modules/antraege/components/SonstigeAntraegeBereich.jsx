@@ -493,7 +493,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (
-    <div className="kf-lt antrag-dispo-split rf-komm rf-komm-antr"><SucheKopf modulId="antraege" quellen={suchQuellen} views={["antr"]} view="antr" label={tt("Tausch & Vorschuss durchsuchen")} platzhalter={tt("Mitarbeiter, Grund, Betrag oder Status suchen")} kurz={tt("Anträge durchsuchen")} />
+    <div className="kf-lt antrag-dispo-split rf-komm rf-komm-antr"><SucheKopf modulId="antraege" quellen={suchQuellen} views={["antr"]} view="antr" label={tt("Tausch & Vorschuss durchsuchen")} platzhalter={tt("Mitarbeiter, Grund, Betrag oder Status suchen")} kurz={tt("Tausch & Vorschuss suchen")} />
       {typen.map((typ) => {
         const info = typInfo(typ);
         // §7 : « offen » ne veut plus dire « beantragt » seulement — une
