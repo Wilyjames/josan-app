@@ -54,7 +54,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   const dokTage = schwelle(schwellen.dokumentTage, 30);
   const anfrageTage = schwelle(schwellen.anfrageTage, 5);
   const heute = new Date(stichtag + "T12:00:00");
-  const abw = abwesenheitsListe({ antraege, verf: welt.verf || {}, mitarbeiter, heute });
+  const abw = abwesenheitsListe({ antraege, verf: welt.verf || {}, mitarbeiter, heute, feiertage: typeof welt.feiertage === "function" ? welt.feiertage : null });   // audit2 métier A1 : les mêmes jours que l'écran et le compte
   const ohneAU = krankOhneAU(antraege, heute);
   // S114-8 : les deux compteurs que le livre remplit en montrant ses items.
   let auFehltN = 0, antragOffenN = 0;

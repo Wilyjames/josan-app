@@ -10,7 +10,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { abwesenheitSuchQuellen, abwSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
-import { dateLabel } from "../../../lib/dates.js";
+import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU, abwesenheitenFiltern, abwesenheitsNamen, monatsRaster, abwesenheitenCsv,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
   FREIGABE_WORT, FREIGABE_ZEICHEN } from "../logic.js";
@@ -492,7 +492,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
     // 16.10.2026 · BUGS-947 JOSAN-V2-R19 — l'instant part tel quel ; c'est
     // `abwesenheitsListe` qui en nomme le jour de Berlin. Une chaîne ISO
     // coupée à dix caractères aurait été le jour UTC.
-    heute: new Date(),
+    heute: new Date(), feiertage: (von, bis) => feiertageZeitraum(data && data.stammdaten, von, bis),   // audit2 métier A1 : les jours que le compte débite (sans les jours fériés)
   }), [antraege, verf, data]);
   const heute = useMemo(() => heuteAbwesend(liste), [liste]);
   // Audit 18-M3 : le bandeau « heute » lit la liste entière ; les familles,
