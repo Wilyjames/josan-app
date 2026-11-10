@@ -19,7 +19,7 @@ import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
 import { gleicherName, fmtH } from "../../../lib/format.js";
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
-import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js";
+import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { gemeldeteZeit } from "./gemeldet.js";
 import { sGet } from "../../../lib/storage.js";
 import { maByName, PAUSENREGEL } from "../../../lib/lohn.js";
 import { funktionKurz } from "../../../lib/funktionen.js";
@@ -81,14 +81,14 @@ export function wirdGeprueft(befund, e) {
 // eslint-disable-next-line react-refresh/only-export-components
 export function zeile(e, heute) {
   const sp = e.sp || {};
-  const src = e.geplant ? "geplant" : sp.abrechnung ? "korr" : sp.istZeit ? (sp.pruef ? "pruef" : "ist") : "plan";
+  const src = e.geplant ? "geplant" : sp.abrechnung ? "korr" : sp.istZeit ? (sp.pruef ? "pruef" : "ist") : sp.pruef ? "pruef" : "plan";   // P002-2 : déclaré, non tamponné → « wird geprüft »
   const d = e.date;
   return {
     id: e.id, e, src, geplant: !!e.geplant, today: !!e.geplant && (isoDay(d) === heute || (!!(e.von && e.bis && e.bis <= e.von) && isoDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) === heute)),   // P008-5 : Nachtschicht encore en cours après minuit
     d: WT[d.getDay()], n: p2(d.getDate()), m: p2(d.getMonth() + 1), j: d.getFullYear(),
     site: e.baustelle || "—", fn: funktionKurz(e.funktion, e.zweitfunktion) || "",
     plan: spanne(e.von, e.bis), planNet: e.net || 0,
-    ist: src === "ist" || src === "korr" || src === "pruef" ? spanne(sp.von, sp.bis) : null,
+    ist: src === "ist" || src === "korr" || src === "pruef" ? (!sp.istZeit && sp.gemeldet ? spanne(sp.gemeldet.von, sp.gemeldet.bis) : spanne(sp.von, sp.bis)) : null,
     korr: sp.abrechnung || null, night: !!(e.von && e.bis && e.bis <= e.von),
     net: sp.echt || 0, ziel: { wi: e.wi, block: e.block, tag: e.tag },
   };
@@ -152,7 +152,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const all = useMemo(() => allEinsaetze(data).filter((e) => gleicherName(e.name, name))
     .map((e) => ({ ...e, date: dayDate(e.monday, e.tag) }))
     .filter((e) => e.date && (e.wirk.zaehlt || (geplanteSchicht(e) && !istGeleistet(e, new Date(jetztMin * 60000)))))
-    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e) } })), [data, name, befund, jetztMin]);
+    .map((e) => ({ ...e, sp: { ...spiegelFuer(e, befund), pruef: wirdGeprueft(befund, e), gemeldet: gemeldeteZeit(befund, e) } })), [data, name, befund, jetztMin]);
   const teil = useMemo(() => maStundenTeilen(all, new Date(jetztMin * 60000)), [all, jetztMin]);
   const zr = teil.zeitraum;
   const heute = isoDay(new Date(jetztMin * 60000));
