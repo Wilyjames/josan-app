@@ -58,7 +58,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
   const sichtbar = katalog.filter((e) =>
     (art === "alle" || e.art === art)
     && (!nurVorschau || hat(e.recht, rolle))
-    && (!suche || (e.label + " " + e.erklaerung + " " + e.recht).toLowerCase().includes(suche.toLowerCase())));
+    && (!suche.trim() || (e.label + " " + e.erklaerung + " " + e.recht).toLowerCase().includes(suche.trim().toLowerCase())));   // MOD-RECHTE-1111 : ohne die Leerzeichen am Rand (die Telefontastatur hängt eines an)
   const gruppen = new Map();
   for (const e of sichtbar) {
     const g = (ART_LABEL[e.art] || e.art) + " · " + e.gruppe;
@@ -105,7 +105,7 @@ export default function RechteMatrix({ supabase, toast = () => {}, tt = (s) => s
         {!live && " · " + tt("Standard aus dem Code (Server-Tabelle nicht geladen) — Änderungen erst nach dem Laden möglich.")}
       </div>
       <div className="kf-liste ganz">{/* Foto 4 : des <details> nus, triangles collés — chaque groupe devient une carte (kf-item) d'une liste (kf-liste). */}{[...gruppen.entries()].map(([g, liste]) => (
-        <div key={g} className="kf-item"><details open={!!suche || nurVorschau}>
+        <div key={g} className="kf-item"><details open={!!suche.trim() || nurVorschau}>
           <summary><b>{tt(g)}</b> <span className="muted">({liste.filter((e) => hat(e.recht, rolle)).length}/{liste.length})</span></summary>
           <ul style={{ listStyle: "none", padding: 0, margin: "6px 0", display: "flex", flexDirection: "column", gap: 6 }}>
             {liste.map((e) => {
