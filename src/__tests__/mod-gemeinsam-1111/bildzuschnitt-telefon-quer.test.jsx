@@ -45,10 +45,9 @@ describe("BildZuschnitt · G8 téléphone couché", () => {
       const page = await c.seite(mit, { breite, hoehe, css });
       await page.waitForSelector(BILD_DA);
       const m = await page.evaluate(() => { const v = document.querySelector('[data-anker="bild.zuschnitt"]'), d = document.querySelector("[role=dialog]").getBoundingClientRect(); return { defile: v.scrollHeight > v.clientHeight, ecartV: Math.abs((d.top + d.bottom) / 2 - innerHeight / 2), ecartH: Math.abs((d.left + d.right) / 2 - innerWidth / 2), dansLargeur: d.left >= 0 && d.right <= innerWidth, lateral: getComputedStyle(v).overflowX }; });
-      // Le voile ne défile jamais de côté : à 360 px la fenêtre mesure 332 px pour 328 de place (le carré = largeur − 64,
-      // formule épinglée par komm-12, quand le cadre en coûte 68) — 2 px d'écart au centre, relevés AVANT cette correction.
+      // Le voile ne défile jamais de côté.
       expect(m, breite + "×" + hoehe).toEqual({ defile: false, ecartV: expect.any(Number), ecartH: expect.any(Number), dansLargeur: true, lateral: "hidden" });
-      expect(m.ecartV).toBeLessThanOrEqual(1); expect(m.ecartH).toBeLessThanOrEqual(2);
+      expect(m.ecartV).toBeLessThanOrEqual(1); expect(m.ecartH).toBeLessThanOrEqual(2);   // 2 px avant G12 (carré = largeur − 64), 0 depuis
       await page.context().close();
     }
   }, 60000);
