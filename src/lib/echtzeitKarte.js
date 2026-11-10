@@ -43,7 +43,7 @@ export const ECHTZEIT_KARTE = {
   "state:bueroabschluss": [["abschluss"],["chat-unread"],["durchfuehrung"],["erloeszuordnung"],["kraftstoff"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"]],
   "state:buerokonfig": [["chat-unread"],["erloeszuordnung"],["kraftstoff"],["lohn"],["lohnkosten"],["statistik"],["verwaltung"]],
   "state:chatindex": [["abschluss"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["durchfuehrung"],["team-alle"],["team-gruppen-meine"]],
-  "state:conf": [["abschluss"],["bestaetigung"],["ketten"],["kraftstoff"],["lohn"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
+  "state:conf": [["abschluss"],["bestaetigung"],["durchfuehrung"],["ketten"],["kraftstoff"],["lohn"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:conf2": [["abschluss"],["akten"],["alle-profil"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["dokumente"],["dokumentregister"],["durchfuehrung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["koordination"],["kraftstoff"],["lehren"],["ln"],["lohn"],["material"],["nichtkonformitaeten"],["notation"],["notifications"],["postfach"],["projekte"],["qm-freigaben"],["smart"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"]],
   "state:dateien_archiv": [["anschlaege"],["dateien"],["datencenter"]],
   "state:dateien_status": [["anschlaege"],["dateien"],["datencenter"]],
