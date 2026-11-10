@@ -9994,10 +9994,10 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
         <GeduldigesFeld className="k2-in flat" placeholder={tt("Besondere Anforderungen (z. B. Sehtest · Zufahrt Tor 3) …")} ankerName="kasten-hinweis"
           value={hinweise[hk]||""} readOnly={nurLesen} pruefen={()=>kastenUrteil(bi)} onCommit={(v)=>{if(!nurLesen)setHinweise({...hinweise,[hk]:v});}}/></div>{/* W1-h 06-M2 : une écriture par saisie (blur/Entrée), et le mois clos la refuse comme l'adresse */}
       <div className="k2-strip"><span className="k2-paar"><span className="k2-ic">📍</span>
-        <GeduldigesFeld className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
+        <GeduldigesFeld readOnly={nurLesen} className="k2-in flat" placeholder={tt("Baustellen-Adresse / Ort (für km- & Kraftstoffberechnung) …")}
           ankerName="kasten-adresse" value={b.addr||""} pruefen={()=>kastenUrteil(bi)} onCommit={(v)=>setAddr(bi,v)}/>{adresseHinweis(b.addr)&&<span className="hint" data-anker="kasten-adresse-unvollstaendig" title={tt("Straße + Ort")}>⚠ {tt(adresseHinweis(b.addr))}</span>/* R34 · U1 : derselbe Richter wie die Kraftstoff-Anfrage (adresseGenau), ohne zu sperren */}</span>
         <span className="k2-paar"><span className="k2-ic" title="Rechnungs-Nr. — verteilt die Rechnung des Registers auf diesen Kasten (und alle Kästen mit gleicher Baustelle + A-Nummer)">🧾</span>
-        <GeduldigesFeld className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
+        <GeduldigesFeld readOnly={nurLesen} className="k2-in flat k2-rechnr" placeholder={tt("Rechnungs-Nr. (optional)")}
           ankerName="kasten-rechnr" value={b.rechnr||""} pruefen={()=>{for(let dd0=0;dd0<7;dd0++)if(tagGeplant(b.days[dd0])&&tagGesperrt(dd0))return monatUrteil(dd0);return"";}} onCommit={(v)=>mut(w=>{w.blocks[bi].rechnr=v;})}/></span>
         {/* S58 — la même facture déjà posée sur un AUTRE chantier : nommée ici,
             à l'endroit de la saisie, avant que la carte Erlös ne la voie. */}
@@ -10232,7 +10232,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               /* 01.10.2026 · Wortlaut 311 — chaque champ du jour porte son ÉTIQUETTE
                  visible (k2-feld) : le texte d'attente disparaissait dès la saisie,
                  et « InfraGo » ou « A-2291 » ne disaient plus ce qu'ils étaient. */
-              return<span className="k2-feld" data-l={tt("Uhrzeit")}><GeduldigesFeld className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")}
+              return<span className="k2-feld" data-l={tt("Uhrzeit")}><GeduldigesFeld readOnly={nurLesen} className="k2-in t" value={D.uhrzeit} placeholder={tt("07:00-15:00")}
                 ankerName="kasten-uhrzeit"
                 style={ok?undefined:{borderColor:C.red,boxShadow:`0 0 0 2px ${C.red}33`}}
                 title={ok?undefined:tt("Format 07:00-15:00 — sonst zählt die Schicht 0 Stunden (Lohn/Statistik)!")}
@@ -10244,7 +10244,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               pruefe={()=>{const g=monatUrteil(d);return g?{erlaubt:false,grund:g}:{erlaubt:true};}}
               onWahl={({wert})=>{setDay(bi,d,"kunde",wert);kundeMerken(wert);}}
               onLeeren={()=>setDay(bi,d,"kunde","")}/></span>
-            <span className="k2-feld" data-l={tt("A-Nr.")}><GeduldigesFeld className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} ankerName="kasten-anr"
+            <span className="k2-feld" data-l={tt("A-Nr.")}><GeduldigesFeld readOnly={nurLesen} className="k2-in s" value={D.anr} placeholder={tt("A-Nr.")} ankerName="kasten-anr"
               pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"anr",v)}/></span>
             {!nurLesen&&<button className="linkbtn" title={tt("Funktionen + Namen des letzten aktiven Tages übernehmen (nichts wird überschrieben)")}
               onClick={()=>teamVomVortag(bi,d)}>👥 {tt("Team vom Vortag")}</button>}
@@ -10279,13 +10279,13 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               sans chercher. */}
           <div className="k2-rech">
             <span className="k2-rech-t" title={tt("Rechnungsnummern — damit die Rechnung ohne Suchen geschrieben wird")}>🧾</span>
-            <span className="k2-feld" data-l={tt("Projekt-Nr.")}><GeduldigesFeld className="k2-in s" value={D.pnr} placeholder={tt("Projekt-Nr.")} ankerName="kasten-pnr"
+            <span className="k2-feld" data-l={tt("Projekt-Nr.")}><GeduldigesFeld readOnly={nurLesen} className="k2-in s" value={D.pnr} placeholder={tt("Projekt-Nr.")} ankerName="kasten-pnr"
               title={tt("Projektnummer — für die Rechnung (InfraGO, Leonhard Weiss, alle Kunden)")}
               pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"pnr",v)}/></span>
-            <span className="k2-feld" data-l={tt("Share-ID (FWD)")}><GeduldigesFeld className="k2-in s" value={D.shareId} placeholder={tt("Share-ID (FWD)")} ankerName="kasten-shareid"
+            <span className="k2-feld" data-l={tt("Share-ID (FWD)")}><GeduldigesFeld readOnly={nurLesen} className="k2-in s" value={D.shareId} placeholder={tt("Share-ID (FWD)")} ankerName="kasten-shareid"
               title={tt("Share-ID-Nummer — Fahrwegdienst-Projekte (FWD)")}
               pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"shareId",v)}/></span>
-            <span className="k2-feld" data-l={tt("SAP-Nr. (FWD)")}><GeduldigesFeld className="k2-in s" value={D.sap} placeholder={tt("SAP-Nr. (FWD)")} ankerName="kasten-sap"
+            <span className="k2-feld" data-l={tt("SAP-Nr. (FWD)")}><GeduldigesFeld readOnly={nurLesen} className="k2-in s" value={D.sap} placeholder={tt("SAP-Nr. (FWD)")} ankerName="kasten-sap"
               title={tt("SAP-Nummer — Fahrwegdienst-Projekte (FWD)")}
               pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"sap",v)}/></span>
           </div>
@@ -10714,10 +10714,10 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
               </>}/>);
           })()}
           <div className="k2-logi">
-            <span className="k2-feld k2-feld-gross" data-l={tt("Treffpunkt")}><GeduldigesFeld className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} ankerName="kasten-treffpunkt"
+            <span className="k2-feld k2-feld-gross" data-l={tt("Treffpunkt")}><GeduldigesFeld readOnly={nurLesen} className="k2-in grow" value={D.tp} placeholder={tt("📍 Treffpunkt")} ankerName="kasten-treffpunkt"
               onFocus={e=>zeitFokus(bi,d,"tp",e)} onBlur={()=>zeitSitzt(bi,d,"tp")}
               pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"tp",v)}/></span>
-            <span className="k2-feld k2-feld-gross" data-l={tt("Ansprechpartner")}><GeduldigesFeld className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel · Mail)")} ankerName="kasten-ansprechpartner"
+            <span className="k2-feld k2-feld-gross" data-l={tt("Ansprechpartner")}><GeduldigesFeld readOnly={nurLesen} className="k2-in grow" value={D.ap} placeholder={tt("👤 Ansprechpartner (Name · Tel · Mail)")} ankerName="kasten-ansprechpartner"
               pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,"ap",v)}/></span></div>
           <div className="k2-teamwrap"><table className="k2-team"><thead><tr>
             <th>{tt("Funktion")}</th><th>{tt("Gemeldet als")}</th><th>{tt("Abgerechnet als")}</th><th className="c" title={tt("Unterkunft — wo schläft er an diesem Tag (Wortlaut 45bis)")}>🏠{(()=>{
