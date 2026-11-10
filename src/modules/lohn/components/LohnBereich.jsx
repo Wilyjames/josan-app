@@ -2366,7 +2366,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                 heures est refusé comme avant — une fois, avec son motif.
                 ============================================================ */}
             <label>{tt("Ziel-Wochenstunden")}
-              <GeduldigesFeld className="inp" type="number" step="1" inputMode="numeric"
+              <GeduldigesFeld className="inp" type="text" inputMode="decimal"
                 ankerName="lohn-ziel-wochenstunden"
                 value={konfig.zielStundenWoche ?? ""}
                 pruefen={(v) => zahlUrteil(v, { min: 0, max: 168, motiv: "Bitte eine Zahl eingeben — Stunden pro Woche" })}
@@ -2574,7 +2574,7 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null, goto = nul
                 <td className="r" data-lbl={tt("ab Std.")}><ZahlFeld className="inp cell w-menge" punktIstDezimal value={p.h ?? ""}
                   {...spur(`p|${i}|h`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "ab Std." })}
                   onChange={(e) => setPause(i, "h", e.target.value)} /></td>
-                <td className="r" data-lbl={tt("Pause (Min.)")}><input className="inp cell w-menge" type="number" value={p.min ?? ""}
+                <td className="r" data-lbl={tt("Pause (Min.)")}><ZahlFeld className="inp cell w-menge" nachkomma={0} min="0" value={p.min ?? ""}
                   {...spur(`p|${i}|min`, "pausenregel_geaendert", { stufe: String(i + 1), feld: "Pause (Min.)" })}
                   onChange={(e) => setPause(i, "min", e.target.value)} /></td>
                 <td className="r"><button className="btn ghost sm" onClick={() => {
