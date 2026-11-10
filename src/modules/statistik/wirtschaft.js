@@ -1113,7 +1113,7 @@ export function beitragsRangliste({ luecke = null, beitraege = [] } = {}) {
 
 export const SZENARIO_ARTEN = ["hotel_statt_fahrten", "stundensatz", "fehlende_rechnung", "frei"];
 
-const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
+const zahl = (x) => (x == null || x === "" ? null : zahlAusDe(x));   // mod-statistik 3 (11.11.2026) : « 19,5 » et « 2.500,00 » sont des nombres (champs inputMode="decimal") ; « 2.500 » vaut 2500, plus 2,50
 
 /** Un scénario → une mesure chiffrée, ou un refus motivé. */
 export function szenarioSchritt(sz) {
