@@ -119,7 +119,7 @@ export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOf
       fertig: b.schichten === 0, zahl: b.schichten,
       teile: b.schichten ? [[b.leute, b.leute === 1 ? "Person" : "Leute"], ...(b.abgelehnt ? [[b.abgelehnt, "abgelehnt"]] : [])] : [],
       woche: b.wocheTag, schwere: b.abgelehnt || b.ueberfaellig ? "rot" : b.schichten ? "gelb" : "ok",
-      meter: b.gesamt ? { wert: b.bestaetigt, von: b.gesamt, wort: "bestätigt" } : null,
+      meter: b.gesamt ? { wert: b.bestaetigt, von: b.gesamt, wort: "Schichten bestätigt" } : null,   // P071-4 : die Einheit (der Cockpit zählt Leute)
     });
     if (b.rueckmeldungen) out.push({ id: "rueckmeldungen", view: "unbest", ic: "nachricht", verb: "Rückmeldungen prüfen",
       fertig: false, zahl: b.rueckmeldungen, teile: [], woche: b.wocheTag, schwere: "gelb", meter: null });
