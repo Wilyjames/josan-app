@@ -15,7 +15,7 @@ import { clean, euro } from "../../lib/format.js";
 import { berlinTag } from "../../lib/dates.js";
 import { betragZahl,
   antragFehler, puenktlichkeit, abzugFaelligkeit, naechsteFaelligkeit,
-  antragOffen, kannBearbeiten,   // `schonEingecheckt` war hier importiert und nirgends benutzt (eslint no-unused-vars, schon auf der Basis rot) — der Schirm liest sie weiter aus logic.js
+  antragOffen, kannBearbeiten, vorschussBetragSichtbar,   // `schonEingecheckt` war hier importiert und nirgends benutzt (eslint no-unused-vars, schon auf der Basis rot) — der Schirm liest sie weiter aus logic.js
   // 06.09.2026 · S30 — ⑫ la porte de la DÉCISION juge enfin le rôle qu'on lui
   // nomme, et son refus NOMME l'Abteilung compétente (voir plus bas).
   zustaendigFuer, typInfo,
@@ -434,7 +434,7 @@ const kv = {
     // Schlüssel bleiben bei ihren alten Lesern (`antrag:<id>` Verwaltung,
     // `:lohn` n°114, `:gf` R3.3 · F3), jeder weitere bekommt `:p:<profil>`.
     for (const drole of antragGlockenEmpfaenger(neu.typ))
-      await melde({ ...meldung, an: "dispo:" + drole, id: antragGlockenId(neu.id, drole) });
+      await melde({ ...meldung, ...(vorschussBetragSichtbar(drole) ? {} : { text: `${neu.name || "Mitarbeiter"}` + (neu.grund ? ` · ${neu.grund}` : "") }), an: "dispo:" + drole, id: antragGlockenId(neu.id, drole) });   // audit 10.11 Écrans M2 (G40) : jamais le montant à l'Einsatzleitung
     // 11.08 — LE COLLÈGUE NOMMÉ N'APPRENAIT RIEN. `zielMitarbeiterId` était
     // stocké et affiché à la Disposition, mais celui qu'on voulait faire
     // travailler à sa place ne recevait aucune notification. Il doit répondre

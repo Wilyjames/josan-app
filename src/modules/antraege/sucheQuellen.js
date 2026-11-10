@@ -20,13 +20,13 @@ export const antragSchluessel = (a) => "antrag:" + s(a && a.id);
  * @param label     { typ(t), status(s), name(a), kollege(a) } — les libellés de l'écran
  * @param oeffnen   (schluessel, antrag) => void
  */
-export function antragSuchQuellen({ antraege, typen = [], label = {}, oeffnen } = {}) {
+export function antragSuchQuellen({ antraege, typen = [], label = {}, oeffnen, mitBetrag = true } = {}) {   // audit 10.11 Écrans M2 : `mitBetrag` — l'Einsatzleitung ne cherche ni ne lit le montant d'un Vorschuss (G40)
   const L = { typ: (t) => s(t), status: (x) => s(x), name: (a) => s(a.name), kollege: () => "", ...label };
   return liste(typen).map((typ) => ({
     id: typ, titel: L.typ(typ),
     lesen: () => liste(antraege).filter((a) => a && s(a.id) && a.typ === typ),
-    felder: (a) => [L.name(a), L.kollege(a), a.grund, L.status(a.status), a.typ === "vorschuss" ? euro(a.betrag) : "", a.bearbeitungNotiz],
-    zeile: (a) => ({ titel: L.name(a), art: L.status(a.status), bezug: [L.kollege(a), a.typ === "vorschuss" ? euro(a.betrag) : "", s(a.grund)].filter(Boolean).join(" · ") }),
+    felder: (a) => [L.name(a), L.kollege(a), a.grund, L.status(a.status), a.typ === "vorschuss" && mitBetrag ? euro(a.betrag) : "", a.bearbeitungNotiz],
+    zeile: (a) => ({ titel: L.name(a), art: L.status(a.status), bezug: [L.kollege(a), a.typ === "vorschuss" && mitBetrag ? euro(a.betrag) : "", s(a.grund)].filter(Boolean).join(" · ") }),
     schluessel: antragSchluessel,
     oeffnen: (a) => { if (oeffnen) oeffnen(antragSchluessel(a), a); },
   }));

@@ -26,7 +26,7 @@ import {
   // 16.10.2026 · BUGS-947 (S091-2) — l'heure murale de Berlin → l'instant.
   // Voir `CheckinKorrektur#los` plus bas : la valeur d'un `datetime-local`
   // est une heure MURALE, sans fuseau.
-  berlinWandMs,
+  berlinWandMs, vorschussBetragSichtbar,   // audit 10.11 Écrans M2 (G40)
 } from "../logic.js";
 // §7 — la timeline et le chemin autorisé : une seule source pour l'écran
 // et pour le repository.
@@ -65,7 +65,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
     if (a.dateiId && !dateiGeprueft) return toast && toast(tt("Bitte zuerst das hochgeladene Dokument öffnen"), "warn");
     if (status === "genehmigt" || status === "abgelehnt") {
       const wer = maName(mitarbeiter, a.mitarbeiterId, a.name);
-      const betrag = a.typ === "vorschuss" && a.betrag != null ? " · " + euro(a.betrag) : "";
+      const betrag = a.typ === "vorschuss" && a.betrag != null && vorschussBetragSichtbar(drole) ? " · " + euro(a.betrag) : "";
       const ja = await frage({
         titel: status === "genehmigt"
           ? tt("Diesen Antrag genehmigen?") : tt("Diesen Antrag ablehnen?"),
@@ -170,7 +170,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
       <div className="kf-item-h">
         <b className="kf-item-t">{ti.ic} {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
         <span className="grow" />
-        {a.typ === "vorschuss" && a.betrag != null && <span className="kf-chip grau">{euro(a.betrag)}</span>}
+        {a.typ === "vorschuss" && a.betrag != null && vorschussBetragSichtbar(drole) && <span className="kf-chip grau">{euro(a.betrag)}</span>}
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
       </div>
       <div className="kf-item-z">
@@ -337,7 +337,7 @@ export function PapierkorbKarte({ a, sa, drole, toast, mitarbeiter = [] }) {
       <div className="kf-item-h">
         <b className="kf-item-t">🗑 {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
         <span className="grow" />
-        {a.typ === "vorschuss" && a.betrag != null && <span className="kf-chip grau">{euro(a.betrag)}</span>}
+        {a.typ === "vorschuss" && a.betrag != null && vorschussBetragSichtbar(drole) && <span className="kf-chip grau">{euro(a.betrag)}</span>}
         <span className="kf-chip grau">📅 {tagLbl(a.deletedAt)}</span>
       </div>
       {a.grund && <div className="kf-item-g">{a.grund}</div>}
@@ -489,7 +489,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
     () => (sa.papierkorb || []).filter((a) => sichtbarTyp(drole, a.typ)),
     [sa.papierkorb, drole]);
   const typen = ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)); // n°96 : voir ≠ décider
-  const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);   /* SUCHE-MODULE L5 */ const suchQuellen = useMemo(() => antragSuchQuellen({ antraege: meine, typen: ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)), label: { typ: (x) => tt(typInfo(x).label), status: (x) => tt(statusInfo(x).label), name: (a) => maName(mitarbeiter, a.mitarbeiterId, a.name), kollege: (a) => (a.zielMitarbeiterId ? maName(mitarbeiter, a.zielMitarbeiterId, "") : "") }, oeffnen: (k) => zuSchirm("antr", k, { aktuelleView: "antr" }) }), [meine, drole, mitarbeiter]);
+  const checkins = useMemo(() => [...(sa.checkins || [])].sort((a, b) => String(b.am).localeCompare(String(a.am))), [sa.checkins]);   /* SUCHE-MODULE L5 */ const suchQuellen = useMemo(() => antragSuchQuellen({ mitBetrag: vorschussBetragSichtbar(drole), antraege: meine, typen: ANTRAG_TYP.filter((typ) => sichtbarTyp(drole, typ)), label: { typ: (x) => tt(typInfo(x).label), status: (x) => tt(statusInfo(x).label), name: (a) => maName(mitarbeiter, a.mitarbeiterId, a.name), kollege: (a) => (a.zielMitarbeiterId ? maName(mitarbeiter, a.zielMitarbeiterId, "") : "") }, oeffnen: (k) => zuSchirm("antr", k, { aktuelleView: "antr" }) }), [meine, drole, mitarbeiter]);
   if (sa.laedt) return <div className="hint">{tt("Wird geladen …")}</div>;
 
   return (

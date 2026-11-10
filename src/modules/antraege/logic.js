@@ -400,7 +400,7 @@ export const kreisGlockenIds = (basis, altLeser = null) =>
 
 // n°96 : « tout doit être visible par ces Abteilungen (Verwaltung,
 // Einsatzplanung, Lohn) » — la VISIBILITÉ est plus large que la décision.
-const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];
+const SICHTBAR_ALLE = ["verwaltung", "einsatzleiter", "lohn", "chefin", "teamleiter", "master"];   /* audit 10.11 Écrans M2 — G40 (Wilfrid 09.11) : « l'Einsatzleitung ne voit EN AUCUN CAS les salaires ». Elle voit qu'un Vorschuss existe (n°96), JAMAIS son montant : carte, corbeille, recherche, boîte de décision et cloche le taisent. */ export const VORSCHUSS_BETRAG_NIE = ["einsatzleiter"]; export const vorschussBetragSichtbar = (drole) => !VORSCHUSS_BETRAG_NIE.includes(String(drole || ""));
 export function sichtbarTyp(drole, typ) {
   return rechtOderStandard("sonder.antraege_alle_sehen", drole, SICHTBAR_ALLE) || kannBearbeiten(drole, typ);   // W4 · 27.10.2026 : `sonder.antraege_alle_sehen`
 }
