@@ -767,7 +767,7 @@ export function berichteVon(berichte, abteilung = null) {
   return (berichte || [])
     .filter((b) => !istArchiviert(b))
     .filter((b) => !abteilung || b.abteilung === abteilung)
-    .sort((a, b) => String(b.datum || b.createdAt || "").localeCompare(String(a.datum || a.createdAt || "")));
+    .sort((a, b) => String(b.datum || b.createdAt || "").localeCompare(String(a.datum || a.createdAt || "")) || String(b.createdAt || "").localeCompare(String(a.createdAt || "")));   // 11.11.2026 (mod-koordination 08) : même jour → le dernier ARRIVÉ d'abord
 }
 
 /** Les rapports ARCHIVÉS (d'une Abteilung ou tous), plus récents d'abord. */
@@ -1098,7 +1098,7 @@ export function berichteEingang(berichte, { status = "", abteilung = "", periode
   const datum = (b) => String(b.datum || b.createdAt || "");
   const cmp = {
     // Le plus RÉCENT d'abord — un tri de boîte d'entrée, pas d'annuaire.
-    datum: (a, b) => datum(b).localeCompare(datum(a)),
+    datum: (a, b) => datum(b).localeCompare(datum(a)) || String(b.createdAt || "").localeCompare(String(a.createdAt || "")),
     autor: (a, b) => clean(a.autor).localeCompare(clean(b.autor)) || datum(b).localeCompare(datum(a)),
     abteilung: (a, b) => String(a.abteilung || "").localeCompare(String(b.abteilung || ""))
       || datum(b).localeCompare(datum(a)),
