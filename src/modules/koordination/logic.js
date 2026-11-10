@@ -916,7 +916,7 @@ export function berichtGelesenText(b, uebersetze = (s) => s, rolleName = (r) => 
   const x = b || {};
   if (!x.gelesenAm) return "";
   const wer = clean(x.gelesenVon) || (x.gelesenRolle ? rolleName(x.gelesenRolle) : "");
-  const iso = String(x.gelesenAm).slice(0, 10);
+  const iso = (String(x.gelesenAm).length > 10 && berlinTag(x.gelesenAm)) || String(x.gelesenAm).slice(0, 10);   // 11.11.2026 (mod-koordination 02) : `gelesenAm` est un INSTANT UTC — le jour lu est celui de Berlin (00:30 le 30.09 ne se lit plus « 29.09 ») ; un jour nu reste son jour
   const [y, m, d] = iso.split("-");
   const tag = d && m ? `${d}.${m}.${y}` : iso;
   return wer
