@@ -16,7 +16,7 @@ import { treffpunktVorschlag, zielBeiSchichtwahl, treffpunktAdresse, treffpunktZ
   treffpunktOrt, treffpunktZielAufloesen, zielNachAufloesung, zielBehaltenVorschlag } from "../treffpunkt.js";
 import { treffpunktRoute } from "../../../lib/treffpunkt.js";
 import { kurzLinkPunkt } from "../../../lib/kartenlink.js";
-import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig, fahrtenBis, tageDerSchicht, wegeSumme, betragFuerFahrten } from "../logic.js";
+import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig, fahrtenBis, tageDerSchicht, wegeSumme, betragFuerFahrten, anfrageFuerSchicht } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
 import { adressePruefen, adresseBlockiert, adresseAusText, adresseAusPunkt } from "../../../lib/geo.js";
 // ORDRE DE WILFRID (23.10, §0 bis) : « le systeme doit etre capable de tirer
@@ -296,7 +296,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // chaque rendu. Rien a memoriser, donc rien a perimer.
   const heuteSchicht = schichtDesTages(schichten, heuteIso());
   const { fahrzeuge } = useFahrzeuge();
-  const kraftstoff = useKraftstoff(me);
+  const kraftstoff = useKraftstoff(me); const schonAngefragt = (schichtId) => anfrageFuerSchicht(kraftstoff.anfragen, schichtId); // audit 10.11 tank m1
 
   // Brouillon persistant : chaque changement est sauvegardé.
   useEffect(() => {
@@ -751,7 +751,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                   <span className="kfs-sd"><b>{dateLabel(s.datum)}</b><em>{tt(DAYS[s.tag])}</em></span>
                   <span className="kfs-sm"><b>{s.baustelle}</b><span>{s.uhrzeit} · {s.funktion}</span></span>
                   {/* Bloc 17 : l'état de la porte se VOIT sur la carte. */}
-                  {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}
+                  {!s.bestaetigt && <span className="kf-chip rot"><KfIc n="warn" />{tt("nicht bestätigt")}</span>}{schonAngefragt(s.schichtId) && <span className="kf-chip orange" data-anker="kraftstoff.schicht-schon-angefragt" title={tt("Für diese Schicht läuft schon eine Kraftstoff-Anfrage — eine zweite wird vom Manager als « Schicht schon bezahlt » geprüft")}><KfIc n="warn" />{tt("schon angefragt")}</span>}
                   {entwurf.schichtId === s.schichtId && <span className="kfs-check">✓</span>}
                 </button>
               ))}

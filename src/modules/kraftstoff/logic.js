@@ -2274,3 +2274,14 @@ export function betragFuerWahl(a, wahl) {
   const gesamt = wegeSumme(verlangt);
   return a.betragVorschlag != null && gesamt > 0 ? rund2(+a.betragVorschlag * n / gesamt) : null;
 }
+
+// Audit métier 10.11.2026 (tank-fuhrpark m1) — une Schicht déjà couverte par une Anfrage vivante du même Mitarbeiter
+// (Schicht principale, Baustelle servie ou jour d'une demande multi-jours). Rend l'Anfrage, ou null. Le manager reste
+// la porte (« Schicht schon bezahlt », motif obligatoire) ; ceci n'est que l'avertissement à l'étape ①.
+export function anfrageFuerSchicht(anfragen, schichtId) {
+  if (!schichtId) return null;
+  return (Array.isArray(anfragen) ? anfragen : []).find((a) => a && !["abgelehnt", "storniert", "verworfen", "zurueckgezogen"].includes(String(a.status || "").toLowerCase())
+    && (a.schichtId === schichtId || (a.baustellen || []).some((b) => b && b.schichtId === schichtId)
+      || (a.fahrten || []).some((f) => f && f.schichtId === schichtId))) || null;
+}
+
