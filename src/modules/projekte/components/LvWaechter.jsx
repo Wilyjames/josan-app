@@ -31,7 +31,7 @@ export default function LvWaechter({ drole = null }) {
 
   useEffect(() => {
     if (!aktiv || !q.isSuccess || !q.data) return;
-    const { meldungen, soll } = lvAlarme(q.data.projekte, { reg: q.data.reg, zuordnung: q.data.zuordnung });
+    const { meldungen, soll } = lvAlarme(q.data.projekte, { reg: q.data.reg, zuordnung: q.data.zuordnung, nachtraege: q.data.nachtraege });   // audit 10.11 (ln M2)
     const lot = meldungen.filter((m) => !gesendet.current.has(m.id));
     tor.lauf(sollSignatur(meldungen.map((m) => m.id), soll), async () => {
       if (lot.length) {

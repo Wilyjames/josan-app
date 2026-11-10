@@ -101,7 +101,21 @@ export function rechnungenDesLos(los, reg, alleLose = []) {
   });
 }
 
-/** Le calcul d'UN Los. ctx = { reg, zuordnung, schwelle, alleLose } */
+/** Audit 10.11.2026 (baustelle-ln M2) — la Menge-NT ACCORDÉE par l'app : les Nachträge `genehmigt` ou
+ *  `abgerechnet` d'un Los (ref `lv:<losId>`), position par position. { [nr]: menge } */
+export function nachtragMengenDesLos(losId, nachtraege = []) {
+  const aus = {};
+  (Array.isArray(nachtraege) ? nachtraege : []).forEach((n) => {
+    if (!n || n.ref !== `lv:${losId}` || !["genehmigt", "abgerechnet"].includes(n.status)) return;
+    (Array.isArray(n.positionen) ? n.positionen : []).forEach((p) => {
+      const k = nrKey(p && p.nr), m = num(p && p.menge);
+      if (k && m > 0) aus[k] = R3((aus[k] || 0) + m);
+    });
+  });
+  return aus;
+}
+
+/** Le calcul d'UN Los. ctx = { reg, zuordnung, schwelle, alleLose, nachtraege } */
 export function losStand(los, ctx = {}) {
   const schwelle = ctx.schwelle != null ? +ctx.schwelle : LV_REST_SCHWELLE;
   const geschrieben = geschriebeneNr(ctx.reg);
@@ -112,13 +126,18 @@ export function losStand(los, ctx = {}) {
     const k = nrKey(nr), ziel = a.gezaehlt ? ist : offen;
     ziel[k] = R3((ziel[k] || 0) + num(m));
   }));
+  // Audit 10.11.2026 (baustelle-ln M2) : la Menge-NT accordée dans l'app (Nachtrag genehmigt, ref lv:<losId>) compte.
+  // Contre la Menge-NT de l'import (colonne « Menge - NT »), on garde la PLUS GRANDE des deux : le même Nachtrag,
+  // repris plus tard dans le fichier du client, n'est pas compté deux fois.
+  const ntApp = nachtragMengenDesLos(los.id, ctx.nachtraege);
   const positionen = (los.positionen || []).map((p) => {
     const k = nrKey(p.nr), preis = num(p.preis);
-    const soll = R3(num(p.mengeLV) + num(p.mengeNT));
+    const mengeNT = Math.max(num(p.mengeNT), ntApp[k] || 0);
+    const soll = R3(num(p.mengeLV) + mengeNT);
     const i = ist[k] || 0, rest = R3(soll - i);
     return {
       nr: k, kurztext: p.kurztext, einheit: p.einheit || einheitAusKurztext(p.kurztext).einheit, preis,
-      mengeLV: num(p.mengeLV), mengeNT: num(p.mengeNT), soll, ist: i, offen: offen[k] || 0, rest,
+      mengeLV: num(p.mengeLV), mengeNT, soll, ist: i, offen: offen[k] || 0, rest,
       quote: soll > 0 ? i / soll : null,
       betragSoll: R2(preis * soll), betragIst: R2(preis * i),
       stufe: stufeAus(soll, rest, schwelle),

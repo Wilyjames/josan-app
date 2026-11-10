@@ -5,15 +5,16 @@
 //  n'apparaît pas : le cockpit d'avant reste à l'identique).
 // ============================================================
 import { sGet } from "../../lib/storage.js";
-import { PROJEKTE_KEY } from "./logic.js";
+import { PROJEKTE_KEY, NACHTRAG_KEY } from "./logic.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../ln/rechnungRepository.js";
 import { projektLvStand } from "./lvLose.js";
 
 export const LV_COCKPIT_QK = ["projekte", "lv-cockpit"];
 
 export async function lvCockpitLesen() {
-  const [projekte, reg, zuordnung] = await Promise.all([sGet(PROJEKTE_KEY, []), sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {})]);
-  return { projekte: projekte || [], reg: (reg && reg.rows) || [], zuordnung: zuordnung || {} };
+  // Audit 10.11.2026 (baustelle-ln M2) : les Nachträge aussi — la Menge-NT accordée range l'alarme (lvLose.js).
+  const [projekte, reg, zuordnung, nachtraege] = await Promise.all([sGet(PROJEKTE_KEY, []), sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {}), sGet(NACHTRAG_KEY, [])]);
+  return { projekte: projekte || [], reg: (reg && reg.rows) || [], zuordnung: zuordnung || {}, nachtraege: Array.isArray(nachtraege) ? nachtraege : [] };
 }
 
 export function lvCockpitStand(d) {
@@ -22,7 +23,7 @@ export function lvCockpitStand(d) {
   if (!mit.length) return null;
   let lose = 0, alarmLose = 0, alarmPositionen = 0, ueber = 0, knappster = null;
   mit.forEach((p) => {
-    const s = projektLvStand(p, { reg: d.reg, zuordnung: d.zuordnung });
+    const s = projektLvStand(p, { reg: d.reg, zuordnung: d.zuordnung, nachtraege: d.nachtraege });
     s.lose.forEach((l) => {
       lose += 1;
       if (l.alarm) alarmLose += 1;

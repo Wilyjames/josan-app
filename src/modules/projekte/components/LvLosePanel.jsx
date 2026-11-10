@@ -16,6 +16,7 @@ import { euro, clean } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
+import { NACHTRAG_KEY } from "../logic.js";
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
 
@@ -153,8 +154,9 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
 
 export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag = false, akteur = null, toast = null }) {
   const q = useQuery({ queryKey: LV_QK, queryFn: async () => {
-    const [reg, zuordnung] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {})]);
-    return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {} };
+    // Audit 10.11.2026 (baustelle-ln M2) : les Nachträge — la Menge-NT accordée compte dans le Soll et l'alarme.
+    const [reg, zuordnung, nachtraege] = await Promise.all([sGet("state:rechnreg", { rows: [] }), sGet(RECHNUNG_ZUORDNUNG_KEY, {}), sGet(NACHTRAG_KEY, [])]);
+    return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {}, nachtraege: Array.isArray(nachtraege) ? nachtraege : [] };
   } });
   const stand = useMemo(() => projektLvStand(projekt, q.data || { reg: [], zuordnung: {} }), [projekt, q.data]);
   const melde = (t) => { if (toast) toast(t); };
