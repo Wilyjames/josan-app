@@ -13,25 +13,25 @@
 //  rendent les écrans nus (renderToStaticMarkup) restent verts, et
 //  l'effet ne joue pas au rendu statique : la marque part alors vide.
 // ============================================================
-import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { tsLabel } from "../../../lib/format.js";
-import { nachfassenRepository } from "../nachfassenRepository.js";
-import { nachfassRegardeVon } from "../nachfassen.js";
-
-/** `{ refId: { ts, autor, akteurRolle } }` pour une file, ou `null` tant
- *  que rien n'est lu. `neu` relit après un geste (un compteur). */
-export function useNachfassRegarde(art, neu = 0) {
-  const [regarde, setRegarde] = useState(null);
-  useEffect(() => {
-    let lebt = true;
-    nachfassenRepository.liste()
-      .then((l) => { if (lebt) setRegarde(nachfassRegardeVon(l, art)); })
-      .catch(() => { if (lebt) setRegarde({}); });
-    return () => { lebt = false; };
-  }, [art, neu]);
-  return regarde;
-}
+//  REV-AUDIT (F07, 11.11.2026) : le crochet `useNachfassRegarde` vit dans
+//  ../nachfassRegarde.js (un fichier de composant n'exporte que des
+//  composants) ; il est ré-exporté ici pour ses deux appelants.
+export { useNachfassRegarde } from "../nachfassRegarde.js";
+//  RESTE HORS PÉRIMÈTRE : eslint (react-refresh/only-export-components)
+//  signale encore la ligne ci-dessus tant que ce ré-export vit. À faire par
+//  les fenêtres propriétaires, ligne remplacée une pour une :
+//   · src/legacy/App.jsx:406 — `import NachfassMarke, { useNachfassRegarde }
+//     from "../modules/audit/components/NachfassMarke.jsx";` devient
+//     `import NachfassMarke from "../modules/audit/components/NachfassMarke.jsx";
+//     import { useNachfassRegarde } from "../modules/audit/nachfassRegarde.js";`
+//     (même ligne : le banc t5a l.255 lit l'import de NachfassMarke) ;
+//   · src/modules/kraftstoff/components/LeitstandAnfragen.jsx:41 — même
+//     coupe, `from "../../audit/nachfassRegarde.js"` pour le crochet.
+//  Puis ce ré-export se retire (sa ligne devient un commentaire). Le
+//  crochet est le même, mot pour mot (aucun changement de comportement).
+//
 
 /** La marque d'une relance : QUAND et QUI. Rien quand rien n'a été pointé. */
 export default function NachfassMarke({ eintrag = null, anker = "nachfassen.marke" }) {
