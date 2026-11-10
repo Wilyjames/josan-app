@@ -220,7 +220,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
             {tt("Person hinzufügen")}
           </button>
           <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.gleis.speichern"
-            disabled={busy}
+            disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined}
             onClick={() => { setBeruehrt(false); onSpeichern({ sicherungsplan: sp, posten }); }}>
             {tt("Speichern")}
           </button>
@@ -351,7 +351,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
         ? <div className="amp-anlegen" data-anker="auditmappe.anlegen">
           <input className="amp-inp" value={titel} placeholder={tt("Titel")} aria-label={tt("Titel")}
             onChange={(e) => setTitel(e.target.value)} />
-          <button type="button" className="amp-btn" disabled={busy || !clean(titel)} onClick={anlegen}>
+          <button type="button" className="amp-btn" disabled={busy || !clean(titel)} onClick={anlegen} title={busy ? tt("Wird gespeichert …") : !clean(titel) ? tt("Zuerst einen Titel eingeben") : undefined}>
             {tt("Neue Audit-Mappe")}
           </button>
         </div>
@@ -361,7 +361,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
         ? <div className="amp-warn" data-anker="auditmappe.zurueckgezogen">
           {tt("Zurückgezogen")}: {mappe.zurueckgezogen.grund}
           {darf
-            ? <button type="button" className="amp-btn" data-anker="auditmappe.wiederherstellen" disabled={busy}
+            ? <button type="button" className="amp-btn" data-anker="auditmappe.wiederherstellen" disabled={busy} title={busy ? tt("Wird gespeichert …") : undefined}
               onClick={() => tun(() => MAGASIN.wiederherstellen({ id: mappe.id, basis: mappe.version }))}>
               {tt("Wiederherstellen")}
             </button>
@@ -374,7 +374,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
           <div className="amp-anlegen">
             <input className="amp-inp" value={rueckzugGrund} placeholder={tt("Grund")} aria-label={tt("Grund")}
               onChange={(e) => setRueckzugGrund(e.target.value)} />
-            <button type="button" className="amp-btn" disabled={busy || !clean(rueckzugGrund)}
+            <button type="button" className="amp-btn" disabled={busy || !clean(rueckzugGrund)} title={busy ? tt("Wird gespeichert …") : !clean(rueckzugGrund) ? tt("Zurückziehen braucht einen Grund") : undefined}
               onClick={async () => {
                 const r = await tun(() => MAGASIN.zurueckziehen({ id: mappe.id, basis: mappe.version, grund: rueckzugGrund }));
                 if (r && !r.refus) setRueckzugGrund("");
