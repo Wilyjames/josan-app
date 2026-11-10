@@ -1322,7 +1322,7 @@ const abZeit=(u)=>{const m=/^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(cle
 export function buildICS(name,data,hinweise){
   const items=nextShifts(data,name,new Date(0),true),uidVon=(e)=>{const D=(((data.weeks[e.wi]||{}).blocks||[])[e.block]||{}).days;return sidFuer(D&&D[e.tag]&&D[e.tag].sid,e.weekTag,e.block,e.tag);};   // revue 11.11 (P001-4) : UID = sid de la Schicht (stable), les stornierte y sont, en CANCELLED sous leur UID
   let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
-  items.forEach((e,i)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
+  items.forEach((e)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
     const en=new Date(s);const ab=von?null:abZeit(e.uhrzeit),tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
     if(ab)en.setMinutes(en.getMinutes()+540);else{en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv%1440)en.setDate(en.getDate()+1);}   // audit 11.11 (mod-lib M1/M2) : « ab HH:MM » garde les 9 h du défaut depuis SON heure ; « 24:00-06:00 » ne finit plus un jour trop tard
     const hw=hinweise[`${e.wi}_${e.block}`]||"";
