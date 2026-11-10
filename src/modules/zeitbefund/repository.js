@@ -55,7 +55,7 @@ import { durchfuehrungRepository } from "../durchfuehrung/repository.js";
 // qualification — la cloche part vers l'Einsatzleitung, best-effort.
 import { notificationsRepository } from "../notifications/repository.js";
 import { tt } from "../../i18n.js";
-import { zurueckInAlteSchluessel, eKey } from "./adapter.js";
+import { zurueckInAlteSchluessel, eKey } from "./adapter.js"; import { tagIsoAus } from "./zeitTag.js";   // audit 11.11
 import { ZEITBEFUND_KEY, ZEITBEFUND_QK, zeitbefundId,
   quelleVon, quelleFehler, praesenzStatusFehler, praesenzGrundFehler, sakraFehler,
   korrekturFehler, korrekturKategorieLabel, gesehenFehler, nachPlanFehler } from "./logic.js";
@@ -553,10 +553,10 @@ const _roh = {
     if (kFehler) throw new Error(kFehler);
     const name = clean(person && typeof person === "object" ? person.name : person);
     if (!name) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
-    const v = String(von || "").slice(0, 10);
-    const b = String(bis || von || "").slice(0, 10);
+    const v = tagIsoAus(von);   // audit 11.11 : « 21.09.2026 » est une date — elle se comparait comme un texte ISO
+    const b = tagIsoAus(bis || von);
     if (!v || !b) throw new Error(ABWESENHEIT_OHNE_ZEITRAUM);
-    if (b < v) throw new Error(ABWESENHEIT_VERDREHT);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v) && /^\d{4}-\d{2}-\d{2}$/.test(b) && b < v) throw new Error(ABWESENHEIT_VERDREHT);   // deux dates LISIBLES seulement ; une saisie illisible reçoit « kein gültiges Datum » juste après
     const a = clean(art).toLowerCase();   // 27.10.2026 : le vocabulaire des Anträge — tous les lecteurs comparent « urlaub » / « krank »
     if (!a || !ABWESENHEIT_TYPEN.includes(a)) throw new Error(ABWESENHEIT_OHNE_ART); const dFehler = abwesenheitDatumFehler({ typ: a, von: v, bis: b }); if (dFehler) throw new Error(dFehler.grund === "bis_vor_von" ? tt("Bis-Datum liegt vor Von-Datum.") : `${tt(DATUM_UNGUELTIG_TEXT)}: ${dFehler.wert}`);   // 27.10.2026 : la règle de la porte des Anträge
     // S206-8 : chaque mois que la période traverse, pas seulement le premier.
