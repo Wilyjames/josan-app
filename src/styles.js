@@ -14324,7 +14324,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .nwahl-liste.nach-oben{top:auto;bottom:100%;margin:0 0 var(--sp-1)}
 .nwahl-liste.fest{top:auto;bottom:auto;margin:var(--sp-1) 0}
 
-.nwahl-zeile{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+.nwahl-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-height:var(--tap);
  box-sizing:border-box;padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);cursor:pointer;
  color:var(--tinte);font-size:var(--t-text);line-height:var(--lh-eng);font-weight:var(--fw-text);
  transition:background var(--tr-fix),box-shadow var(--tr-fix)}
@@ -14332,7 +14332,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 /* Le survol et la fleche disent LA MEME chose : la ligne qu Entree prendra.
    Deux marques differentes pour un seul fait rendraient deux verites. */
 .nwahl-zeile.markiert{background:var(--akzent-weich);box-shadow:inset 0 0 0 1px var(--akzent)}
-.nwahl-nam{flex:1 1 auto;min-width:0;font-weight:var(--fw-stark);
+.nwahl-nam{flex:1 1 auto;min-width:min(10em,100%);font-weight:var(--fw-stark);
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* Le discriminant d un homonyme (la commune, ou un rang neutre). Il n est
    PAS le nom : il se lit en petit, en or de TEXTE — jamais en --akzent,
