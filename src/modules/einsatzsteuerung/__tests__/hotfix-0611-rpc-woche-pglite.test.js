@@ -217,8 +217,29 @@ describe("③ la forme du fichier", () => {
   });
 });
 
-describe("④ appel API direct : schicht_bestaetigen sur une Schicht cachée", () => {
-  const K = kalenderZukunft();   // une semaine FUTURE : les RPC jugent avec now()
+describe("④bis la règle voulue du 06.11 : un jour PASSÉ est confirmable, même ajouté après l'envoi (KW46, dates données)", () => {
+  let db;
+  beforeAll(async () => { db = await welt(); }, 120000);
+  const ok = async (d, heute) => (await db.query("select public.schicht_bestaetigbar_fuer_ma($1, $2, $3::date) as ok",
+    [`plan:${TAG}:b0:t${d}`, MA, heute])).rows[0].ok;
+  it("le 06.11 (semaine à venir) : mardi et jeudi, datés après l'envoi, refusés ; lundi confirmable", async () => {
+    await setzeWa(db, { [wKey(TAG, "Anna Muster")]: ENVOI });
+    expect([await ok(0, "2026-11-06"), await ok(1, "2026-11-06"), await ok(3, "2026-11-06")]).toEqual([true, false, false]);
+  });
+  it("le 11.11 : mardi 10.11 PASSÉ → confirmable (c'est ce qui a rougi le ④ figé) ; jeudi 12.11 à venir → refusé", async () => {
+    await setzeWa(db, { [wKey(TAG, "Anna Muster")]: ENVOI });
+    expect([await ok(1, "2026-11-11"), await ok(3, "2026-11-11")]).toEqual([true, false]);
+  });
+  it("semaine jamais envoyée : refusée même passée (la règle du jour passé ne vaut qu'après un envoi)", async () => {
+    await setzeWa(db, {});
+    expect(await ok(1, "2026-11-20")).toBe(false);
+  });
+});
+
+//  ④ joué à DEUX dates de construction (aujourd'hui et +14 j, horloge simulée pour le calendrier) :
+//  la semaine reste future pour le serveur (now()), le verdict ne doit pas dépendre du jour du banc.
+describe.each([0, 14])("④ appel API direct : schicht_bestaetigen sur une Schicht cachée (calendrier construit à J+%i)", (plus) => {
+  const K = kalenderZukunft(new Date(Date.now() + plus * 864e5));   // une semaine FUTURE : les RPC jugent avec now()
   const { TAG, ENVOI } = K;
   it("la semaine de jeu est bien à venir (sinon ce bloc ne prouverait rien)", () => {
     expect(K.DATUM(0) > new Date().toISOString().slice(0, 10)).toBe(true);
@@ -238,6 +259,7 @@ describe("④ appel API direct : schicht_bestaetigen sur une Schicht cachée", (
     const db = await welt({ K });
     await setzeWa(db, ws);
     await expect(direkt(db, 1)).rejects.toThrow(/noch nicht gesendet/);
+    await expect(direkt(db, 1)).rejects.toMatchObject({ code: "42501" });
     await direkt(db, 0);
     expect(await bestaetigtTage(db)).toEqual([0]);
     await setzeWa(db, {});
