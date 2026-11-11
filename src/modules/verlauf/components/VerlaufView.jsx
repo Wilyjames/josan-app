@@ -423,7 +423,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
             {/* DÉCISION 42 — « 500+ » quand la fenêtre vive est pleine : le
                 nombre affiché est alors un plancher, pas un total. La valeur
                 exacte se lit à côté (« im Archiv ») et sous « mit Archiv ». */}
-            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{eintraegeZahl(alle.length, voll)}</div></div><div className="kl">{tt("Einträge (aktuell)")}{nullVermerk(alle.length, voll) ? <span className="fns"> · {tt(nullVermerk(alle.length, voll))}</span> : null}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{eintraegeZahl(alle.length, voll)}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute == null ? "—" : heute}</div></div><div className="kl">{tt("heute")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{domaenen.length}</div></div><div className="kl">{tt("Bereiche")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archivStand == null ? tt("unbekannt") : archivStand}</div></div><div className="kl">{tt("im Archiv")}</div></div>{/* OPT-02 : le COMPTE vient du compteur, et un compte inconnu SE DIT inconnu — jamais 0 sur une archive de sept mille entrées */}
