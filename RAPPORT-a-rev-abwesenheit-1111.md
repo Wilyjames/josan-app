@@ -63,3 +63,6 @@ Wagon 1 rendu à A. Suite : revue en profondeur (fonction, serveur, lenteur, col
 
 ### POINT D'ARRÊT
 Wagon 3 c-zeit (PR-dispo-c-12 sur zeitbefund + PR-gf-c-15 ici) à rendre à A. Puis PR-tl-c-03, F22b.
+
+## POINT D'ARRÊT FINAL (11.11, ~12:15Z)
+- Trains 31 (d39850566f) et 31b (05b3aff10f) fusionnés par merge ; 90 fichiers / 763 verts. PR-gf-c-15 (rev-14, 4e038fa73b) rendue dans le wagon 3. Aucune migration. Poste FINI ; détail : RAPPORT-a-rev-zeitbefund-1111.md.
