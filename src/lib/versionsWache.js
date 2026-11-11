@@ -54,7 +54,7 @@ export function installiereVersionswache({ fenster = window } = {}) {
   const laufend = laufendesBuendel(fenster.document);
   if (!laufend) return () => {};
   const lager = (() => { try { return fenster.sessionStorage; } catch { return null; } })();
-  let unterwegs = false, wartet = false;
+  let unterwegs = false, wartet = false, wartenStopp = null;   // revue 11.11 (l-revue-d VW1) : l'attente « après la saisie » s'arrête avec la garde
   const pruefen = async () => {
     if (unterwegs || wartet) return;
     unterwegs = true;
@@ -68,7 +68,7 @@ export function installiereVersionswache({ fenster = window } = {}) {
       if (!sollNeuLaden(letzte, Date.now())) return;
       wartet = true;
       console.info("[pwa] Veraltete Seite", laufend, "→", server, "— hart neu laden nach der Eingabe");
-      nachDerEingabe(() => saisieLaeuftIrgendwo(), () => {
+      wartenStopp = nachDerEingabe(() => saisieLaeuftIrgendwo(), () => {
         try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* gesperrt */ }
         vorNeuladenMerken(server, lager); hartNeuLaden({ fenster });   // audit 11.11 (L3) : la pastille « App aktualisiert » aussi après un rechargement de la Versionswache
       });
@@ -78,5 +78,5 @@ export function installiereVersionswache({ fenster = window } = {}) {
   const timer = fenster.setInterval(pruefen, WACHE_TAKT_MS);
   const beiSichtbar = () => { if (fenster.document.visibilityState === "visible") pruefen(); };
   fenster.document.addEventListener("visibilitychange", beiSichtbar);
-  return () => { fenster.clearInterval(timer); fenster.document.removeEventListener("visibilitychange", beiSichtbar); };
+  return () => { fenster.clearInterval(timer); fenster.document.removeEventListener("visibilitychange", beiSichtbar); if (wartenStopp) wartenStopp(); };
 }

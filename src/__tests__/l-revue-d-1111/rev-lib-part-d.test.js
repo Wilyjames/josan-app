@@ -111,6 +111,21 @@ describe("L3 · Versionswache — le rechargement laisse la pastille « App aktu
     expect(markeBeimReload).toBe("/assets/index-NEU.js");
     stop(); info.mockRestore();
   });
+  it("VW1 · la garde arrêtée pendant une saisie ne recharge plus la page après coup", async () => {
+    vi.resetModules();
+    let saisie = true;
+    vi.doMock("../../modules/pwa/neue-version.js", async (orig) => ({ ...(await orig()), saisieLaeuftIrgendwo: () => saisie }));
+    const { installiereVersionswache: installiere } = await import("../../lib/versionsWache.js");
+    const info = vi.spyOn(console, "info").mockImplementation(() => {});
+    const f = fenster("/assets/index-NEU.js");
+    const stop = installiere({ fenster: f });
+    await vi.waitFor(() => expect(info).toHaveBeenCalled(), { timeout: 4000 });   // la garde ATTEND la fin de la saisie
+    expect(f.reload).not.toHaveBeenCalled();
+    stop(); saisie = false;
+    await new Promise((r) => setTimeout(r, 2600));   // un tic de l'attente (2 s) serait passé
+    expect(f.reload).not.toHaveBeenCalled();
+    vi.doUnmock("../../modules/pwa/neue-version.js"); info.mockRestore();
+  });
   it("même bundle → ni marque ni rechargement", async () => {
     const f = fenster("/assets/index-ALT.js");
     const stop = installiereVersionswache({ fenster: f });
