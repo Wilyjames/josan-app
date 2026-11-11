@@ -20,7 +20,7 @@ const ALLE = [...DROLES, "ma"];
 const N_ZAHLUNGEN = 4000;
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql"] })   // monde d'AVANT S-CHANTIER-06 (le vert d'après : spiegel-lesen-einmal-perf-pglite);
   await db.exec(`insert into public.app_config (key, value) values ('kv_spiegel', '{"unterkunft": "an", "unterkunft_zahlungen": "an"}')
                  on conflict (key) do update set value = public.app_config.value || excluded.value`);
   // 80 maisons × (40 séjours + 24 loyers) ≈ 400 Ko ; 4000 échéances ≈ 550 Ko (≈ 80 contrats sur 4 ans)
@@ -80,9 +80,9 @@ describe("uk-03 · miroir unterkunft_kv_eintraege : app_state_lesbar(quelle) év
     } finally { await db.exec("rollback"); }
   }, 120000);   // 16 lectures « avant » à ≈ 2 s pièce : c'est la faute elle-même qui prend ce temps
 
-  it.fails("S-CHANTIER uk-03 : la policy du miroir ne rappelle pas app_state_lesbar à chaque ligne", async () => {
+  it("S-CHANTIER-06 (uk-03), monde SANS 421100 : la policy du miroir rappelle app_state_lesbar à chaque ligne", async () => {
     const p = await als(db, "unterkunft", () => plan("select count(*) from public.unterkunft_kv_eintraege where quelle = 'state:unterkunft_zahlungen'"));
-    expect(p).not.toMatch(/Filter: .*app_state_lesbar\(quelle\)/);
+    expect(p).toMatch(/Filter: .*app_state_lesbar\(quelle\)/);
   });
 });
 

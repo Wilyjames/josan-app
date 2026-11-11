@@ -16,7 +16,7 @@ const QUELLEN = ["state:qm_freigaben", "state:nichtkonformitaeten", "state:audit
 const N = 1000;   // par quelle
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql"] })   // monde d'AVANT S-CHANTIER-06 (le vert d'après : spiegel-lesen-einmal-perf-pglite);
   await q(`insert into public.qm_kv_eintraege (quelle, teil, eintrag_id, daten, kv_version)
            select s, '', 'e' || g, jsonb_build_object('id', 'e' || g, 'titel', 'Erfundener Eintrag ' || g, 'text', repeat('x', 200)), 1
              from generate_series(1, $1) g, unnest($2::text[]) s`, [N, QUELLEN]);
@@ -62,11 +62,11 @@ describe("pd-06 · qm_kv_eintraege / statistik_kv_eintraege : la policy appelle 
     expect(r.parRole).toEqual(parRoleAvant);          // la même visibilité, profil par profil
     expect(avant / r.apres).toBeGreaterThan(10);      // mesuré : ×100 et plus
   }, 120000);
-  it.fails("S-CHANTIER pd-06 : la policy de lecture de qm_kv_eintraege ne juge pas app_state_lesbar ligne par ligne", async () => {
-    expect(await plan("qm", "select count(*) from public.qm_kv_eintraege")).not.toMatch(/Filter: app_state_lesbar\(quelle\)/);
+  it("S-CHANTIER-06 (pd-06), monde SANS 421100 : la policy de lecture de qm_kv_eintraege juge app_state_lesbar ligne par ligne", async () => {
+    expect(await plan("qm", "select count(*) from public.qm_kv_eintraege")).toMatch(/Filter: app_state_lesbar\(quelle\)/);
   }, 120000);
-  it.fails("S-CHANTIER pd-06 : idem statistik_kv_eintraege (miroir de state:nachtraege)", async () => {
-    expect(await plan("projektmanager", "select count(*) from public.statistik_kv_eintraege")).not.toMatch(/Filter: app_state_lesbar\(quelle\)/);
+  it("S-CHANTIER-06 (pd-06), monde SANS 421100 : idem statistik_kv_eintraege (miroir de state:nachtraege)", async () => {
+    expect(await plan("projektmanager", "select count(*) from public.statistik_kv_eintraege")).toMatch(/Filter: app_state_lesbar\(quelle\)/);
   }, 120000);
 });
 
