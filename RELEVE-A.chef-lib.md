@@ -327,3 +327,7 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - F-PLAN-09 (bloquant terrain) posé par moi : a/f-plan-09-1111 @c0f20ca59f, banc jsonb rouge→vert, RENDU express à A/chef-train/M2/M1.
 - lot G p002-5 transposé au verdict files.js : a/lot-g-p002-5-verdict-1111 @8c5e3f901e (sur candidat-2), RENDU à M2/A/chef-train avant FIGÉ 23:00Z.
 - lohn-l-01 réécriture M2 @9bc37d6264 validée ; correction lohnMonatQuelle à M2, paie identique prouvée.
+
+## 22:07Z
+- q-waechter-3 @2d153d35d relu (contient lots 1+2 ; 34 fichiers bancs ; 25+25 rouges datés → 0), relayé (A …uk8r, chef-train …h3mh). p029 navigateur = faux rouge de l outil, à A. q-waechter ARCHIVÉE.
+- Vivante : l-refus seule (lot 5 + fusion l-zero-3).
