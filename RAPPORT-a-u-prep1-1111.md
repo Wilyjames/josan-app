@@ -32,10 +32,25 @@ Bancs, codes nus : 1 / 1 / 0 / 0 pour chacun des 5 ; copies corrigées : syntaxe
 
 ## Écartées : voir INDEX.md (table « Écartées »).
 
-## Reste à faire (dans l'ordre)
-1. Relire les rapports des parcours déjà répartis (001–020, 025, 027–036, 042, 044, 046, 049, 050) : fautes App.jsx qui ne sont ni dans le Lot C (§2 + file), ni chez A.u-app2.
-2. 026-4 (⛔ sur la carte du Wochenplan) : mesurer le coût du calcul par cellule avant de l'écrire ; classe CSS à demander à A.u-styles.
-3. Envoyer par le bus les parts hors App.jsx des fautes non réparties que j'ai ouvertes (P024-05 → material, 026-1 → einsatzsteuerung, P037-F3 → dispoteam, P022-2 → zeitbefund).
+### Lot 3 (WIP, 2 patchs rédigés, bancs 1 / 1 / 0 / 0, PAS encore rendus au chef)
+P002-8 part App (20582, 20583, 20597-20598, 20612) · 026-4 (6484, 6545, 6723, 11955).
 
-## POINT D'ARRÊT
-Lots 1 et 2 poussés (12 patchs prêts). Prochain geste : point 1 ci-dessus.
+## À CORRIGER AVANT POSE — trois patchs cassent une épingle de texte d'un banc existant (trouvé par grep, 11.11 ~08:30Z)
+- **P040-03** (rendu au lot 2) : `src/lib/navigation/__tests__/n1-adresse.test.js:133` cherche `const ortAnwenden=(a)=>{` et `:138` exige `/if\(a\.view!==view&&!go\(a\.view\)\)/`. Réécrire le patch SANS changer la signature : l'écouteur popstate (4953) passe `(x=>x&&{...x,zurueck:true})(adresseLesen(window.location.pathname))` (`adresseNormal` ignore le champ en plus) ; ligne 4830 : mettre DEVANT l'instruction existante, sur la même ligne, `if(a.zurueck&&a.view!==view&&rechtNochDa()&&!allow.includes(a.view)){ortZiel.current=null;ortSchreiben(ortPfadRef.current,true);return;}` ; la ligne 4820 ne change plus. Adapter le banc p040-03.
+- **P021-F4 ③** (rendu au lot 1) : `src/__tests__/bugs947/l01/S029-1.test.js` (l.24-60) exige le texte exact `disabled={!(r.von&&r.bis)}` et `if(!(r.von&&r.bis))return;`. Réécrire ③ sans toucher la balise : ne pas rendre « bestätigen ✓ » pour un orphelin (`{e&&<button …` ligne 6436 et `</button>}` ligne 6441), ou poser ①② seuls (lignes 6425-6426, sans épingle).
+- **P002-8** (lot 3) : `src/__tests__/bugs947/l01/JOSAN-V2-R05.test.js:38` exige le texte exact `if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");` → la substitution 2 la casse : le porteur réécrit l'épingle aussi stricte, ou on la garde autrement. Substitution 1 (`if(nurLesen)return sperrHinweis();`) : épinglée par lot7-apres-l-attente:127/149, relecture-oubli-d-etat:83, n303:224 (à vérifier si c'est la ligne de saveIst) → la retirer du patch (Plan.jsx ferme déjà le geste en lecture seule).
+- Les autres patchs (P041-V1, P041-V2, P040-04, P037-F3, P023-F2, P045-2, P038-5, P040-01, P024-05, 026-1, 026-4) : aucune épingle trouvée par le même grep.
+
+## Reçu du chef, NON TRAITÉ
+- **P015-F1 part App.jsx** (routée par A.u-roles, prioritaire) : App.jsx:13167 et 13409, le Teamleiter voit un bouton de décision Gespräche / sonstige que la porte refuse ; décision n° 6. Rapport `origin/a/parcours-015-1111:docs/PARCOURS-1111/015.md` l.10, banc `parcours-015-1111/tl-gespraech-entscheiden.rouge.test.js` à reprendre. ATTENTION : le tableau du Lot C dit P015-F1 / F2 / P095-F2 CORRIGÉE 5643109239 et a touché 13167 et 13409 sur u-app1 → vérifier d'abord sur `origin/a/u-app1-1111` si la faute existe encore (zone Lot C).
+- Consignes du chef : écrire en tête de chaque patch « = train » ou « zone Lot C » (pas encore fait dans les fichiers ; l'INDEX le dit par colonne) ; partage de la relecture : moi 001–025, A.u-prep2 026–050 (j'avais déjà relu 001–050 : rien d'autre à préparer que la liste ci-dessus) ; commits sans ligne Co-Authored-By.
+
+## Reste à faire
+1. Les trois corrections d'épingle ci-dessus, puis rejouer `jouer` (rouge/vert) et renvoyer P040-03 et P021-F4 corrigés au chef.
+2. P015-F1 part App.
+3. RENDU du lot 3 (P002-8, 026-4) ; en-tête « = train » / « zone Lot C » dans chaque patch.
+4. Bus : envoyer les parts hors App.jsx des fautes non réparties (P024-05 → M1.c-material, 026-1 → M1.c-einsatz, P037-F3 → M1.t-dispoteam, P022-2 → M1.c-zeit, P002-8 → M1.c-ma2).
+Outils de scratch (perdus avec la session, à refaire en 5 min) : copie d'App.jsx d'u-app1, `appliquer.mjs` sur les deux versions, vitest avec `UPREP1_APP`, contrôle de syntaxe oxc.
+
+## POINT D'ARRÊT (11.11 ~08:35Z, sauvegarde et relève demandées par le chef)
+14 patchs écrits : 12 rendus (lots 1 et 2), 2 en WIP (lot 3). Trois d'entre eux (P040-03, P021-F4 ③, P002-8) doivent être réécrits pour respecter une épingle de banc existant — NE PAS LES POSER tels quels. P015-F1 reçue, non commencée. Prochain geste : point 1 de « Reste à faire ».

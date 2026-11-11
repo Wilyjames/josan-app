@@ -10,7 +10,7 @@ const WEEK = { monday: "2026-11-09", blocks: [{ days: [{}, {}, {}, {}, { uhrzeit
 function welt() {
   const gesehen = [];
   const z = zeile("const tuer=(ma,dd,funktion,name,zweitfunktion=");
-  const r = ausfuehren(z + "\nreturn {tuer,nachtEnde:typeof nachtEnde===\"undefined\"?null:nachtEnde};", { darfEingeplantWerden: (ma, schicht, k) => { gesehen.push(schicht); return { erlaubt: true }; }, tuerKontext: {}, ueberMitternacht, clean, dayDate, week: WEEK });
+  const r = ausfuehren(z + "\nreturn {tuer,nachtEnde:typeof nachtEnde===\"undefined\"?null:nachtEnde};", { darfEingeplantWerden: (ma, schicht) => { gesehen.push(schicht); return { erlaubt: true }; }, tuerKontext: {}, ueberMitternacht, clean, dayDate, week: WEEK });
   return { ...r, gesehen };
 }
 /** La `tuer:` que zellePruefen (1re) et setP (2e) passent à zellenEntscheidung, exécutée pour la case (bi, d). */

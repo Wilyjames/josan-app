@@ -24,11 +24,15 @@ Lignes : relevées sur `origin/a/u-app1-1111` @7db290422 (Lot C + candidate du t
 | P040-01 (part App, sans dépendance lib) | 5003, 5282, 5284, 5606 | = train | non (voisine 5603 oui) | prêt | p040-01.rouge.test.js · 1 / 1 / 0 / 0 |
 | P024-05 (part App) | 15898 | = train | non | prêt — COUPLÉ : sans effet seul, la faute se ferme avec `material/repository.js:805` (M1.c-material) | p024-05.rouge.test.js · 1 / 1 / 0 / 0 |
 | 026-1 (part App) | 7870, 9661-9662, 9709-9710, 10105 | = train | non | prêt — COUPLÉ : sans effet seul, le refus naît dans `einsatzsteuerung/logic.js:435/532` (M1.c-einsatz ; interrupteur AUS proposé dans la porte) | p026-1.rouge.test.js · 1 / 1 / 0 / 0 |
+| P002-8 (part App) | 20582, 20583, 20597-20598, 20612 | = train | non (voisine 20590 oui) | EN COURS — casse l'épingle JOSAN-V2-R05.test.js:38 ; à réécrire (voir RAPPORT) | p002-8.rouge.test.js · 1 / 1 / 0 / 0 |
+| 026-4 | 6484, 6545, 6723, 11955 | = train | non | prêt (non rendu) — coût du calcul par cellule à mesurer | p026-4.rouge.test.js · 1 / 1 / 0 / 0 |
+
+**ATTENTION (11.11 08:30Z)** : P040-03 et P021-F4 ③ cassent une épingle de texte d'un banc existant (n1-adresse.test.js:133/138 ; bugs947/l01/S029-1.test.js) — état réel « à réécrire », détail dans RAPPORT-a-u-prep1-1111.md. P015-F1 (part App) : reçue, non commencée.
 
 ## Pas encore préparées
 | Faute | Raison |
 |---|---|
-| 026-4 (6484, 6545, 6723, 11955 : ⛔ sur la carte du Wochenplan) | à faire : la porte serait jugée pour chaque personne × jour à chaque rendu de la grille (coût à mesurer, la lenteur est un axe de la campagne) et il faut une classe CSS `.wm-sperre` (A.u-styles) |
+| P015-F1 (part App, 13167 / 13409) | reçue du chef, non commencée ; zone Lot C |
 
 ## Écartées (avec la raison)
 | Faute | Raison |
