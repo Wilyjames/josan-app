@@ -23,3 +23,7 @@ Gel : src/modules/verwaltung/radarSchale.js (lot C) jusqu'au VERDICT du lot C.
 Wagons rendus à A : corr-verwaltung @d629466273 · rev-dateien @188a4bbf69 · rev-koordination @d3e00dd524 · rev-unterkunft @37d6294bc6 (09:02Z) (08:59Z, relais du rendu r31 de 03:55Z resté chez l'ancien chef).
 Archivage : refusé ici par le classifieur ; M1 archive les anciennes sessions (11 sur 12 faites ou demandées à 09:13Z).
 Wagon r26 @7befddd2db rendu à A 09:10Z. r28 @37d6294bc6 : conflit manifest-abweichungen.json avec le train 30 (artefact).
+
+## r24 : constats partis / à renvoyer (vérifié 09:16Z)
+- PARTIS vers A sur le bus : R24-01 … R24-11 (+ l'inventaire rev-lib).
+- NON PARTIS : R24-12 … R24-26 — leurs bancs .rouge sont sur m1/r24-1111 @9da620d211 (26 fichiers l1-… à l6-…, lots 4 fin, 5, 6) ; la relève de r24 (opus-5) les renvoie à A en premier, un message FAUTE par constat (fichier:ligne, texte, correction proposée, banc .rouge).
