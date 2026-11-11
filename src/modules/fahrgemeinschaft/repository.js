@@ -10,7 +10,7 @@ import { clean, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { berlinTag } from "../../lib/dates.js";
-import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe } from "./logic.js";
+import { fahrtFehler, freiePlaetze, fahrzeugEinsatzFehler, fuehrerscheinPruefen, maFahrtAm, sitzplaetze, ueberbelegt, plaetzeVorgabe, belegungsFehler } from "./logic.js";
 // La règle du TÜV vit chez le Fuhrpark : on l'importe, on ne la recopie pas.
 import { fahrzeugNutzungssperre } from "../fuhrpark/logic.js";
 // VT10F-G4-001 (10.09.2026) — le droit AVANT le magasin, comme chez Fuhrpark
@@ -133,7 +133,7 @@ const _roh = {
     // Grund (l'objectif : pas de véhicules inutiles).
     const schonDa = schonUnterwegs(alt, daten.datum, daten.baustelle, null);
     if (schonDa > 0 && !String(daten.mehrfahrzeugGrund || "").trim())
-      throw new Error(MEHRFAHRZEUG_PFLICHT);
+      throw new Error(MEHRFAHRZEUG_PFLICHT); { const belegt = belegungsFehler(alt, daten, { fahrzeuge: daten.fahrzeuge }); if (belegt) throw new Error(belegt); }   // PR-dispo-c-01/02 : une voiture, un conducteur, une Fahrt à la fois — sur la liste FRAÎCHE
     const f = { id: rid(), datum: daten.datum, baustelle: daten.baustelle,
       abfahrtOrt: daten.abfahrtOrt || "", abfahrtZeit: daten.abfahrtZeit || "",
       // Bloc 25 : la DESTINATION est un champ propre (défaut : la Baustelle).
@@ -208,7 +208,7 @@ const _roh = {
     // Même raison que le véhicule : une règle posée à la seule création se
     // contourne par une modification. Changer la destination ou le jour, c'est
     // se poser la question du deuxième véhicule pour la PREMIÈRE fois.
-    if (patch && ("baustelle" in patch || "datum" in patch)) {
+    if (patch && ["fahrzeugId", "fahrerId", "datum", "abfahrtZeit"].some((k) => k in patch && patch[k] !== f[k])) { const belegt = belegungsFehler(alt, neu, { ausserId: id, fahrzeuge: patch.fahrzeuge }); if (belegt) throw new Error(belegt); } if (patch && ("baustelle" in patch || "datum" in patch)) {   // PR-dispo-c-01/02 : « Fahrt bearbeiten » aussi (une voiture, un conducteur)
       const schonDa = schonUnterwegs(alt, neu.datum, neu.baustelle, id);
       if (schonDa > 0 && !String(neu.mehrfahrzeugGrund || "").trim())
         throw new Error(MEHRFAHRZEUG_PFLICHT);
