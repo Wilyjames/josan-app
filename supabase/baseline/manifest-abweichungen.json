@@ -160,6 +160,12 @@
     ],
     "20261111310000": [
       "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
+    ],
+    "20261111208000": [
+      "funktion:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
+      "funktion:chat_nebendaten_an()",
+      "koerper:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
+      "koerper:chat_nebendaten_an()"
     ]
   }
 }
