@@ -39,7 +39,8 @@ Tout ce qui est commité est vert. Rien en cours dans l'arbre de travail.
 - src/modules/material à ab3622c046 (132 fichiers, 1482 tests) : 0.
 - Après P034-02 : src/modules/material + 146 lecteurs hors module + src/__tests__/corr-g3-divers-1111 (301 fichiers, 4192 tests) : 0.
 - eslint sur les 4 fichiers touchés : 0 erreur. npm run build : NON rejoué. kraftstoff : NON rejoué (rien touché).
-- Commits déjà poussés portant une ligne Co-Authored-By : non vérifié dans cette session (à contrôler : git log --format=%B | grep Co-Authored).
+- Commits déjà poussés portant une ligne Co-Authored-By : 27 (tous d'avant cette session, origin/coord/train-ecrans-5..ab3622c046) ; laissés (ni réécriture ni force-push). Les commits de cette session n'en portent pas.
+- WAGON à 74df546614 : 4 derrière / 28 devant origin/coord/train-ecrans-5 @ac82d59cc9 ; git merge-tree --write-tree : UN conflit, supabase/baseline/manifest-abweichungen.json (ligne « ausstehend » de 307000) ; le reste propre.
 
 ---
 # (rapport de passation précédent, 01:26Z — inchangé ci-dessous)
