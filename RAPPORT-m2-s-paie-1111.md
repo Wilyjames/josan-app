@@ -78,8 +78,16 @@ Wagon 1 (S-PAIE-01, migration 20261111420000) RENDU au chef par le bus à 04:18Z
 Arrêté : le profilage des écritures « part » du Mitarbeiter (`app_state_eigen_schreiben` sur antraege, conf2, ist, sonstige_antraege) — trop lourd pour la jauge (coupé à 30 min). Reprise possible quand la jauge revient (20:00Z) : brouillon prêt hors dépôt.
 Reste à regarder ensuite : gardes `app_state_antraege_ma_garde`, `app_state_vorschuss_garde`, `lohnklaerung_nur_die_antwort` à volume ; miroirs `kvs_*` de la paie.
 
-### Relève (demandée par M2.chef-serveur, nouveau chef, relève §8)
-- Arrêt sur demande. Aucun travail en cours hors dépôt ; arbre propre.
-- Pour reprendre : `git checkout m2/s-paie-1111` ; bancs : `npx vitest run src/__tests__/m2-s-paie` (code 0 attendu), `S_PAIE_ROT=1 …` (code 1), `S_PAIE_ROUGE=1 npx vitest run src/__tests__/m2-s-paie/*.rouge.test.js` (code 1 tant que S-PAIE-02/03 sont ouvertes).
-- Prochain pas : mesurer à volume les gardes `app_state_antraege_ma_garde`, `app_state_vorschuss_garde`, `lohnklaerung_nur_die_antwort` et les miroirs `kvs_*` de la paie, sans gros banc en boucle tant que la jauge est en alerte. Pour une base à volume, partir de `basisAufbauen()` (droits-fuites/_basis.js) et d'un `state:*` de 300 MA (cf. banc S-PAIE-03).
-- Numéros libres dans la plage : 20261111420100 à 420999.
+### Relève annulée (09:13Z)
+L'ordre « sauvegarde et arrête-toi » venait d'un chef serveur en doublon ; M2 (coordinateur, session vérifiée dans annuaire/M2.md) l'a annulé : je reste M2.s-paie et je continue.
+
+## RENDU — wagon 1 (S-PAIE-01), à A (ordre de M2, 09:13Z)
+- Train 30 (`origin/coord/train-ecrans-5` @7e8b6d789) fusionné par merge (4a2d4ba22), sans conflit. Après fusion : derrière 0.
+- Bancs rejoués sur la tête fusionnée : `npx vitest run src/__tests__/m2-s-paie` → 0 ; `S_PAIE_ROT=1 … s-paie-01-ist-garde-pglite.test.js` → 1 (voulu) ; `w4/migrationen-versionen-eindeutig` + `w4/w4-reihenfolge-31-32-pglite` → 0.
+- Migration : 20261111420000 (greffe sur `app_state_ist_pruefung_garde`, idempotente, aucune donnée touchée). Aucun interrupteur. Aucun calcul de paie changé, aucun droit réduit.
+
+## 9. Reçu d'autres fenêtres
+- M2.s-realtime (INFO, 09:11Z) : `src/modules/lohn/repository.js:103` (tUpsertConfig) écrit `app_config.lohn_konfig` en entier ; deux postes Lohn qui changent deux réglages en même temps, et le second efface le premier dans le miroir `app_config`. C'est du JS du module lohn : propriétaire M1.c-lohn1/2, pas moi. Côté serveur, le modèle de lecture reste le KV versionné (`state:lohnkonfig`, compare-and-swap) : rien à corriger en SQL.
+
+## POINT D'ARRÊT (09:20Z)
+Wagon 1 rendu à A. Ensuite (sans gros banc en boucle tant que la jauge est en alerte) : gardes `app_state_antraege_ma_garde`, `app_state_vorschuss_garde`, `lohnklaerung_nur_die_antwort` à volume ; miroirs `kvs_*` de la paie. Numéros libres : 20261111420100 à 420999.
