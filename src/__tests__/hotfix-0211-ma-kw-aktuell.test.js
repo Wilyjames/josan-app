@@ -18,6 +18,6 @@ describe("Empfang des Mitarbeiters : die aktuelle KW", () => {
   });
   it("die Begrüßung zeigt die KW der Uhr und die nächste Schicht vorn", () => {
     expect(MA).toMatch(/data-anker="start\.ma\.kw">\{startKw\(zeit\)\}/);
-    expect(MA).toMatch(/tt\(n\.heute \? "Heute im Einsatz" : "Nächste Schicht"\)/);
+    expect(MA).toMatch(/tt\(n\.heute \|\| \(cd && cd\.art === "laeuft"\) \? "Heute im Einsatz" : "Nächste Schicht"\)/);   // rev-smart 11.11 (P001-2) : une Schicht qui court (nuit d'hier) est aussi « Heute im Einsatz »
   });
 });

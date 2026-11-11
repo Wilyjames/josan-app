@@ -30,7 +30,7 @@ function monatAnzeige(wert) {
 
 export default function MonatFeld({ value, onChange, className, style, disabled, ...rest }) {
   const [gesehen, setGesehen] = useState(value != null ? value : (rest.defaultValue || ""));
-  const gezeigt = value != null ? String(value) : gesehen;
+  const [war, setWar] = useState(value != null); if (value != null && !war) setWar(true); const gezeigt = value != null ? String(value) : war ? "" : gesehen;   // mod-components 3 : un champ qui a été contrôlé le reste — `value` redevenu null/undefined (formulaire vidé, autre fiche) vide le champ au lieu de laisser la date d'avant
   const klassen = ["datum-feld", "monat-feld", className, gezeigt ? "" : "leer", disabled ? "aus" : ""]
     .filter(Boolean).join(" ");
   const anzeige = monatAnzeige(gezeigt);
@@ -39,7 +39,7 @@ export default function MonatFeld({ value, onChange, className, style, disabled,
       <input
         type="month"
         {...rest}
-        {...(value != null ? { value } : {})}
+        {...(value != null ? { value } : war ? { value: "" } : {})}
         disabled={disabled}
         onClick={(e) => { try { if (!disabled && e.currentTarget.showPicker) e.currentTarget.showPicker(); } catch { /* Browser ohne showPicker : die Segmente bleiben */ } if (rest.onClick) rest.onClick(e); }}
         onChange={(e) => { setGesehen(e.target.value); if (onChange) onChange(e); }}

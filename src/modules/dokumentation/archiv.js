@@ -102,7 +102,7 @@ export function archivEintragBauen(archiv, { abteilungId, art, schluessel, fokus
     nummer: nummer.nummer, version: alt ? (alt.version || 1) + 1 : 1,
     schluesselLinie: linie, abteilungId: clean(abteilungId), art: clean(art), schluessel: clean(schluessel),
     fokus: clean(fokus), variante: clean(variante), fingerprint: fp, gliederung,
-    unterschied: alt ? gliederungUnterschied(alt.gliederung || {}, gliederung) : ["Version 1"],
+    unterschied: alt ? ((u) => (u.length ? u : ["Inhalt geändert, gleiche Gliederung"]))(gliederungUnterschied(alt.gliederung || {}, gliederung)) : ["Version 1"],   // rev-dokumentation 7 : une version nouvelle dit TOUJOURS pourquoi (comme versionsUnterschied, buch.js)
     erstelltAm: jetzt.toISOString(), von: erstelltVon ? clean(erstelltVon.name) : "", rolle: erstelltVon ? clean(erstelltVon.rolle) : "",
     stand: stand || "vorlaeufig", titel: dok && dok.titel ? String(dok.titel) : "", dateiName: dok && dok.dateiname ? String(dok.dateiname) : "",
     dateiId: null,
