@@ -39,3 +39,12 @@ Die Clients lesen `read_from` alle 5 Minuten neu, der Server sofort. Die Migrati
 
 - **Der Server zuerst.** Die Bildschirmmaske allein schützt nichts, solange der Server die Werte liefert (H1/H5). Den Schalter nie vor der Migration setzen.
 - **H2-Kosten**: nur Zeilen `eintrag_richtiggestellt` einer `dokument_*`/`medizinisch*`-Zeile suchen ihre Originalzeile (über `event_log_aktion_idx` + `payload->>'id'`). Bei sehr vielen solchen Korrekturen: Ausdrucksindex auf `(payload->>'id')` erwägen (nicht Teil dieses Entwurfs).
+
+## Train 32b — F-080-1 (Richtigstellen) hängt ebenfalls an diesem Schalter
+
+Der Gate-Sweep (Kontrolle „LIVE RIGHT REMOVED“) hat `verlaufRepository.richtigstellen` rot gemeldet, als rev-verlauf die Rechteprüfung in eine Hilfsfunktion (`richtigstellenErlaubt`) verlegt hatte. Seit 32b:
+
+- **Die Rechteregel ist in beiden Stellungen die der Produktion**, wortgleich: `darfRichtigstellen(rolle) && darfSchreiben("verlauf", rolle, schreibRechteAktuell())`, bei jedem Aufruf neu gelesen. Kein Recht wird entzogen.
+- **AUS (Schlüssel fehlt, Produktion):** Ablehnung mit dem bisherigen Satz „Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen.“; der Bildschirm bietet „richtigstellen“ wie bisher an (`!erlaubt`).
+- **AN:** ein Profil, das den Verlauf liest, aber nicht schreiben darf (QM), bekommt „… dein Profil liest den Verlauf nur (kein Schreibrecht).“; der Bildschirm bietet den Knopf nur an, wer die Tür passiert (`richtigstellenErlaubt`).
+- Bank: `src/modules/verlauf/__tests__/f080-schalter-aus-an.test.js` (AUS = Produktion, AN = Korrektur, Rechtezeile unverändert).

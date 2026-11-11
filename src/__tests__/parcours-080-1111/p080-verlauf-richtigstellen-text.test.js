@@ -16,10 +16,10 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { MEM, setDemo } from "../../lib/storage.js";
 import { logEreignis, verlaufListe, setVerlaufAkteur } from "../../lib/verlauf.js";
 import { verlaufRepository, darfRichtigstellen } from "../../modules/verlauf/repository.js";
-import { _resetDemo } from "../../modules/notifications/repository.js";
+import { _resetDemo } from "../../modules/notifications/repository.js"; import { _readFromFuerBank } from "../../data/backendFlag.js"; import { LOHNSATZ_SCHALTER } from "../../modules/verlauf/lohnMaske.js";   // 32b : F-080-1 vit derrière verlauf:lohnsatz_maske — ce banc joue AN (le cas AUS : verlauf/__tests__/f080-schalter-aus-an.test.js)
 
-beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); setVerlaufAkteur({ name: "Test Leitung", rolle: "master" }); });
-afterEach(() => { setVerlaufAkteur(null); setDemo(false); _resetDemo(); });
+beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); setVerlaufAkteur({ name: "Test Leitung", rolle: "master" }); _readFromFuerBank({ [LOHNSATZ_SCHALTER]: "an" }); });
+afterEach(() => { setVerlaufAkteur(null); setDemo(false); _resetDemo(); _readFromFuerBank(null); });
 
 async function eineZeile() {
   await logEreignis({ domaene: "planung", aktion: "schicht_bestaetigt", akteur: "Erfundene Person", grund: "Testwelt" });
@@ -62,6 +62,6 @@ describe("F-080-1 · rev-verlauf : l'écran n'offre « richtigstellen » qu'à q
   });
   it("l'écran lit cette règle", () => {
     const VUE = readFileSync(new URL("../../modules/verlauf/components/VerlaufView.jsx", import.meta.url), "utf8");
-    expect(VUE).toContain("const darfKorrigieren = !erlaubt && richtigstellenErlaubt(drole);");
+    expect(VUE).toContain("const darfKorrigieren = !erlaubt && (!lsm || richtigstellenErlaubt(drole));");
   });
 });

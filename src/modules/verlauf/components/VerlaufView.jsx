@@ -318,7 +318,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   const korrLaeuftRef = useRef(false);
   const korrSchliessen = () => { setKorrFuer(null); setKorrGrund(""); setKorrRichtig(""); };
   // Un journal de domaine se LIT : la correction reste à ceux qui voient tout.
-  const darfKorrigieren = !erlaubt && richtigstellenErlaubt(drole);   // F-080-1 : même règle que la porte (repository.js) — pas de bouton pour qui ne peut pas corriger
+  const darfKorrigieren = !erlaubt && (!lsm || richtigstellenErlaubt(drole));   // F-080-1 derrière verlauf:lohnsatz_maske : AUS = l’offre de la prod (!erlaubt), AN = même règle que la porte
   const korrigieren = async (e) => {
     if (korrLaeuftRef.current) return;
     korrLaeuftRef.current = true;

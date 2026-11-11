@@ -148,8 +148,8 @@ export const verlaufRepository = {
     // le domaine `verlauf` de la matrice d'écriture porte les mêmes rôles par
     // défaut, mais la Lohnbuchhaltung peut le retirer dans les Stammdaten — et
     // ce retrait doit valoir à l'appel suivant, pas au prochain déploiement.
-    if (!richtigstellenErlaubt(rolle)) {   // F-080-1 : le QM LIT tout le Verlauf, mais n'y écrit pas — le refus dit sa vraie cause
-      return { ok: false, fehler: darfRichtigstellen(rolle) ? "Richtigstellung nicht erlaubt — dein Profil liest den Verlauf nur (kein Schreibrecht)." : "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen." };
+    if (!darfRichtigstellen(rolle) || !darfSchreiben("verlauf", rolle, schreibRechteAktuell())) {
+      return { ok: false, fehler: darfRichtigstellen(rolle) && lohnsatzMaskeAn() ? "Richtigstellung nicht erlaubt — dein Profil liest den Verlauf nur (kein Schreibrecht)." : "Richtigstellung nicht erlaubt — nur wer den ganzen Verlauf liest, darf ihn richtigstellen." };   // F-080-1 derrière verlauf:lohnsatz_maske : AUS = le refus de la prod, mot pour mot ; la règle de droit (ligne au-dessus) est celle de la prod
     }
     // Une correction ne se corrige pas en boucle : on corrige la ligne
     // d'ORIGINE, sinon le journal devient un fil de repentirs.
