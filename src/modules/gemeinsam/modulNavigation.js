@@ -63,7 +63,7 @@ export function kwVon(x) {
   const kw = isoWeek(d), jahr = isoJahr(d);
   return Number.isFinite(kw) && Number.isFinite(jahr) ? { jahr, kw } : null;
 }
-const istKw = (k) => !!k && Number.isInteger(k.jahr) && Number.isInteger(k.kw) && k.kw >= 1 && k.kw <= 53;
+const istKw = (k) => !!k && Number.isInteger(k.jahr) && Number.isInteger(k.kw) && k.kw >= 1 && (k.kw <= 52 || (k.kw === 53 && isoWeek(new Date(Date.UTC(k.jahr, 11, 28, 12))) === 53));   // revue 11.11 : le 28.12 est toujours dans la dernière KW — la 53 seulement si l'année l'a
 /** « 2026-W44 » ↔ { jahr: 2026, kw: 44 }. */
 export function kwAus(k) {
   if (istKw(k)) return { jahr: k.jahr, kw: k.kw };
