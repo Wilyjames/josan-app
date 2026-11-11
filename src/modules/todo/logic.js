@@ -364,7 +364,7 @@ export function autoTodos(anomalien = {}, now = new Date()) {
       vorschlagKey: vorschlagKeyFuer("auto:dok:", ref, x, i),
       besitzerRolle: VORSCHLAG_ROLLE.dok,
       titel: `${ex ? "Dokument abgelaufen" : "Dokument läuft ab"}${x.maName ? ": " + x.maName : ""}`,
-      beschreibung: `${x.typ || "Voraussetzungs-Dokument"} ${ex ? "ist abgelaufen — Mitarbeiter nicht planbar." : `läuft in ${x.tage ?? "?"} Tagen ab.`} Verlängerung anfordern.`,
+      beschreibung: `${x.typ || "Voraussetzungs-Dokument"} ${ex ? "ist abgelaufen — Mitarbeiter nicht planbar." : (+x.tage === 0 && x.tage !== null && x.tage !== "" ? "läuft heute ab." : `läuft in ${x.tage ?? "?"} ${+x.tage === 1 ? "Tag" : "Tagen"} ab.`)} Verlängerung anfordern.`,
       prioritaet: ex ? "kritisch" : "wichtig", quelle: "auto_vorschlag",
       refTabelle: "ma_dokumente", refId: x.refId || null,
       // n154 : l echeance EST la date de peremption. `now + tage` donnait la
