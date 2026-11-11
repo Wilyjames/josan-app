@@ -20,6 +20,7 @@
 // ============================================================
 import { normDokument, offenePflicht, Z_ENTWURF, Z_ZU_ERGAENZEN } from "./objekt.js";
 import { logEreignis } from "../verlauf.js";
+import { kopfStattDokument } from "./kopfWache.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const gleich = (a, b) => !!a && !!b && txt(a.feld) === txt(b.feld) && txt(a.label || a.feld) === txt(b.label || b.feld);
@@ -123,7 +124,8 @@ export async function quittungSpeichern(ablage, dok, auftrag, { zurueck = false 
     const id = dok && dok.id;
     const liste = id && ablage && typeof ablage.liste === "function" ? await ablage.liste() : null;
     const abgelegt = Array.isArray(liste) ? liste.find((x) => x && x.id === id) : null;
-    if (abgelegt) basis = abgelegt;
+    // Une TÊTE (tables, listenLeser.js) garde son refus « nur_kopf » par `speichern` (kopfWache.js, banc schalter/d2) : elle n'est pas remplacée ici.
+    if (abgelegt && !kopfStattDokument(normDokument(dok), normDokument(abgelegt))) basis = abgelegt;
   } catch { /* relecture impossible : la copie de l'écran, comme avant */ }
   const r = zurueck ? quittungZuruecknehmen(basis, { ...auftrag, am }) : pflichtQuittieren(basis, { ...auftrag, am });
   if (r.refus) return r;
