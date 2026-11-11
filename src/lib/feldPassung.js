@@ -148,6 +148,12 @@ function schriftGeneration() {
     // node). Les trois réglages se lisent maintenant par la MÊME porte, en
     // attributs — `dataset.fsProzent` EST l'attribut `data-fs-prozent`
     // (ui-schrift.js l.143-144), la clé rendue ne change donc pas d'un caractère.
+    //
+    // FUSION DU TRAIN 32c : le train avait retiré le même `|| {}` par l'autre
+    // main (`const d = w.dataset;`), ce qui laisse `d.fsProzent` JETER quand un
+    // <html> n'a pas de `dataset` — le `catch` l'avale, et la génération se tait
+    // sans le dire. Les deux corrigent le même défaut ; celle-ci garde UNE seule
+    // porte et nomme le cas au lieu de le rattraper. Rien ne remet `dataset` ici.
     if (!w || typeof w.getAttribute !== "function") return "";
     return [w.getAttribute("data-fs-prozent"), w.getAttribute("data-schrift"), w.getAttribute("data-fs")]
       .map((v) => v || "").join("/");

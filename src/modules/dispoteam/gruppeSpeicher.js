@@ -6,7 +6,7 @@
 //  EIN Vermerk « zugestellt » für alles Neue (die Haken der anderen).
 // ============================================================
 import { useSyncExternalStore } from "react";
-import { dispoGruppeRepository, gruppeZuzustellen, gruppeProfil } from "./gruppe.js"; import { gruppeSeitVergessen } from "../chat/gruppeSeit.js";
+import { dispoGruppeRepository, gruppeZuzustellen, gruppeProfil, gruppeLeseFehler } from "./gruppe.js"; import { gruppeSeitVergessen } from "../chat/gruppeSeit.js";
 
 const LEER = Object.freeze({ nachrichten: Object.freeze([]), mitglieder: Object.freeze([]), stumm: false, bereit: false, profil: Object.freeze(gruppeProfil(null)) });   /* KOMM-12 : un nom même avant la première lecture */
 let stand = LEER;
@@ -32,9 +32,9 @@ export async function gruppeLaden(ich = kontext && kontext.ich, dispoProfiles = 
   laeuft = (async () => {
     try {
       const r = await dispoGruppeRepository.lesen(ich, dispoProfiles);
-      gruppeSetzen(r);
+      const setzen = (x) => { if (x || !gruppeLeseFehler() || !stand.bereit) gruppeSetzen(x); }; setzen(r);   // 11.11 (Audit D3) : ein LESEFEHLER leert nicht, was der Tab schon hat ; « kein Mitglied » (null ohne Fehler) leert wie bisher
       const neu = r ? gruppeZuzustellen(r.nachrichten, ich) : [];
-      if (neu.length) { await dispoGruppeRepository.vermerken(ich, neu, false); gruppeAnkuendigen(); gruppeSetzen(await dispoGruppeRepository.lesen(ich, dispoProfiles)); }
+      if (neu.length) { try { await dispoGruppeRepository.vermerken(ich, neu, false); gruppeAnkuendigen(); setzen(await dispoGruppeRepository.lesen(ich, dispoProfiles)); } catch (e) { console.warn("[dispoteam] Gruppe zugestellt", e); } }   // D3 : der Vermerk ist best-effort — er bricht weder das Laden noch ein geglücktes Senden
       return stand;
     } finally {
       laeuft = null;

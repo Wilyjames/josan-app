@@ -68,7 +68,7 @@ beforeAll(async () => {
   S = await import("../../lib/storage.js");
   S.setDemo(false);
 }, 300000);
-afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) await G.db.close(); });
+afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); await G.schliessen(); });   // fermeture ordonnée : la file vidée d'abord
 
 let A;
 const auftrag = (i) => ({ vorlage: "JOS-QM-CL-BAU-001", akte: "A-r355-" + i, baustelle: "BS r355 " + i, id: "dok-r355-" + i, am: "2026-10-28T10:00:0" + i + ".000Z", von: "Test" });
