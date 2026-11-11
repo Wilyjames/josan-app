@@ -42,3 +42,11 @@ Audit du 11.11.2026. Chaque ligne : fichier:ligne · obtenu → attendu · corre
   chaque profil y lit les tâches de toutes les Abteilungen (titre, description, Verlauf), et « Zuweisen » y est offert à
   tous (la porte ne refuse que la QM). À confirmer : est-ce voulu, ou le panneau de « Meine Aufgaben » doit-il se borner
   à `meineTodos` pour les profils sans « Alle Aufgaben » ?
+
+## Revue (a/rev-todo-1111, 11.11.2026)
+- H1–H4 relus dans le code : réels, corrections proposées justes ; restent HORS PÉRIMÈTRE (koordination, styles.js).
+- H5 — `src/modules/koordination/repository.js:250-387` (`todoSpeichern`) — BAS : lecture puis écriture du magasin sans
+  verrou ; deux écrivains simultanés (deux onglets) : le dernier `sSet` gagne. Côté todo, « Übernehmen » d'une proposition
+  et l'envoi des rappels sont désormais sérialisés (rev-todo 3) ; le vrai verrou appartient à la porte (même remède que H3 :
+  une file par clé `KOORD_KEY`, comme `ERINNERUNG_SCHLOSS` dans todo/repository.js).
+- D1 inchangée : POUR WILFRID, rien n'est tranché.
