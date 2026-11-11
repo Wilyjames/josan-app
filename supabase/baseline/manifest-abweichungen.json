@@ -54,7 +54,7 @@
       "spalte:lohn_klaerung_nummern.monat",
       "tabelle:lohn_klaerung_nummern"
     ],
-    "20261111308000": [
+    "20261111208000": [
       "funktion:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
       "funktion:chat_nebendaten_an()",
       "koerper:chat_faeden_nebendaten_verschieben(p_paare jsonb)",

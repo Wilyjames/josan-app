@@ -1,6 +1,6 @@
 # Runbook · Schalter `chat_nebendaten` — Reaktionen, Umfragen, Termine und Sprachnachrichten folgen ihrem Faden (rev-chat D3)
 
-11.11.2026. Migration `20261111308000_chat_faeden_nebendaten_verschieben.sql` (NICHT angewendet), Client
+11.11.2026. Migration `20261111208000_chat_faeden_nebendaten_verschieben.sql` (NICHT angewendet), Client
 `src/modules/chat/repository.js#bloeckeVerschieben`. Bank: `src/__tests__/rev-chat-1111/d3-nebendaten-verschieben-pglite.test.js`.
 
 ## Was der Schalter tut

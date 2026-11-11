@@ -1,4 +1,4 @@
-// rev-chat-1111 · D3 — migration 20261111308000 (NON posée) : après la duplication d'un Kasten,
+// rev-chat-1111 · D3 — migration 20261111208000 (NON posée) : après la duplication d'un Kasten,
 // réactions, Umfragen, Termine et Sprachnachrichten suivent leur fil (von → nach). Monde inventé.
 //  ① interrupteur AUS (défaut) : rien ne bouge, la réponse le dit
 //  ② EIN : les quatre tables suivent, l'ordre décroissant ne fait pas de collision ; demo: gardé
