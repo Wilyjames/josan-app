@@ -1,0 +1,10 @@
+# Inventaire zéro — shard 16/16 (M2.inv-s16)
+
+Têtes jouées : tête 32b a/train-32b-assemblage-1111 @40765e9346 ; prod coord/train-ecrans-5 @ce9a01c266. Deux worktrees propres, node_modules lié (lock identique), `vite build` refait (dist/) dans chacun, TZ=Europe/Berlin, `vitest run --shard=16/16`.
+Tête : 423 fichiers, 4371 tests ; fichiers rouges : 2 (1 vrai rouge, 1 effet de charge).
+Prod : 410 fichiers, 4312 tests ; fichiers rouges : 4 (gs0-d2 ci-dessous, plus 3 rouges propres au découpage prod, absents du shard 16 de la tête : m2-s-chantier/pd-spiegel-policy-perf-pglite, k4/quelle-fehlt-recht, lauf4/befunde-03-vorschuss-ohne-spur — non analysés ici).
+
+| shard | fichier | cas (nom du test, mot pour mot) | cause | rouge sur prod | wagon / prod | propriétaire | seul sur la tête |
+|---|---|---|---|---|---|---|---|
+| 16 | `src/__tests__/lauf4/gs0-d2-une-annotation-ecrite-une-fois-et-lue-par-personne.test.js` | LAUF 4 · GS-0 · D2 ④ une annotation écrite une fois et lue par personne ④ L'ÉCHAPPATOIRE EXISTE ET SERT 296 FOIS — mais pas ici | AssertionError: expected 298 to be 296 — scripts/v10/lauf4/kontrollen.mjs compte 298 `"NOTIFICATION":{` depuis fe4df4ccd6 (HOTFIX-FLOTTE K-PROGNOSE : +2 fiches kraftstoffRepository.wochenBegruendungSpeichern, ausgabeKlassieren) ; le compte du banc n'a pas suivi | oui (seul : ROUGE 1/4) | prod (HOTFIX-FLOTTE fe4df4ccd6) | A.chef-train | ROUGE 1/4 |
+| 16 | `src/__tests__/parcours-088-1111/doku-ohne-netz-belegt-nichts.rouge.test.js` | (erreur de fichier) Command failed: npx vite build --outDir /tmp/josan-parcours-088-dist --emptyOutDir | course sous charge : ce banc et son jumeau doku-ohne-netz-belegt-nichts.test.js construisent en même temps dans le MÊME dossier $BANK_TMP/josan-parcours-088-dist (--emptyOutDir) → le plugin ma-vorrat ne trouve plus le marqueur dans sw.js (« marqueur [] /*__MA_VORRAT__*/ absent de sw.js ») ; de plus un dist existant d'un autre arbre est réutilisé tel quel | absent en prod | rev-dokumentation 14 (108ccd7360) / 20 (f659967efa) | A.t32 (effet de charge) ; banc rev-dokumentation | vert (2/2) |
