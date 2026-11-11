@@ -414,7 +414,7 @@ export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene
     const cle = name.toLowerCase() + (einheit ? ":" + einheit.toLowerCase() : "");
     const s = sollMat.get(name.toLowerCase());
     if (s != null && menge > s)
-      mach("mat:" + cle, "material", `${name}: ${menge} ${eh} geplant, ${s} vereinbart`, menge - s, eh, 0);
+      mach("mat:" + cle, "material", `${name}: ${zahlDe(menge)} ${eh} geplant, ${zahlDe(s)} vereinbart`, menge - s, eh, 0);   // audit 11.11 : « 1,5 Stück », pas « 1.5 »
     else if (sollMat.size && s == null)
       mach("matf:" + cle, "material", `${name} ist nicht im Soll vereinbart`, menge, eh, 0);
   }
@@ -491,7 +491,7 @@ export function naechsteNachtragNr(nachtraege, projektId) {
  *  l'A-Nummer → une seule ligne A+B+C). La ligne fusionnée rassemble
  *  TOUS ses numéros, additionne les Schichten, unit les semaines.
  *  Comparaisons insensibles à la casse/espaces. Le plan est la source. */
-export function baustellenRegister({ weeks = [] } = {}) {
+function baustellenRegisterRoh({ weeks = [] } = {}) {   // revue 11.11 (PJ2) : le calcul ; la porte exportée, retenue, est en fin de fichier
   const norm = (x) => clean(x).toLowerCase();
   // AUDIT 06.08 (JOSAN-P1-046) — la fusion etait PARTITIONNEE PAR KUNDE avant
   // meme de commencer : le meme chantier saisi une fois avec le client et une
@@ -600,3 +600,50 @@ export function istAlteEinsatzRef(ref) {
   return /^(af|zt):.+_\d+_\d+_\d+$/.test(String(ref || ""));
 }
 
+
+// ============================================================
+//  11.11.2026 · AUDIT MODUL PROJEKTE — LA LISTE RECALCULAIT TOUT À CHAQUE
+//  FRAPPE. Chaque carte de l'étage 1 appelle `projektIst` (tout le plan,
+//  `weekEinsaetze` semaine par semaine) puis `mitIstKorrektur` — à CHAQUE
+//  rendu : une lettre dans « Neues Projekt », dans la recherche du registre ou
+//  dans le catalogue refaisait Projets × Semaines. Le résultat ne dépend que du
+//  plan, du projet, de son catalogue et du jour : tant que ces quatre-là sont
+//  les MÊMES objets, on rend le MÊME résultat (react-query garde l'identité
+//  d'un projet inchangé). Rien n'est retenu au-delà de la vie du plan et du
+//  projet (WeakMap). En fin de fichier : logic.js est cité par numéro de ligne.
+// ============================================================
+const istMerker = new WeakMap();   // weeks -> WeakMap(projekt -> { katalog, heute, ist })
+const leer = (o) => !o || Object.keys(o).length === 0;
+export function projektIstGemerkt({ weeks = [], projekt, katalogKunde = {}, heute = null } = {}) {
+  const rechne = () => mitIstKorrektur(projektIst({ weeks, projekt, katalogKunde, heute }), projekt, katalogKunde);
+  if (!weeks || typeof weeks !== "object" || !projekt || typeof projekt !== "object") return rechne();
+  let jeProjekt = istMerker.get(weeks);
+  if (!jeProjekt) { jeProjekt = new WeakMap(); istMerker.set(weeks, jeProjekt); }
+  const da = jeProjekt.get(projekt);
+  if (da && da.heute === heute && (da.katalog === katalogKunde || (leer(da.katalog) && leer(katalogKunde)))) return da.ist;
+  const ist = rechne();
+  jeProjekt.set(projekt, { katalog: katalogKunde, heute, ist });
+  return ist;
+}
+
+// ============================================================
+//  11.11.2026 · REVUE PROJEKTE — PJ2 : LE REGISTRE REBÂTI À CHAQUE APPEL.
+//  `baustellenRegister` parcourt TOUT le plan (chaque semaine, chaque
+//  Einsatz) ; phasec/gruppe.js l'appelle à chaque recherche d'une grappe,
+//  checkliste.js et `kundenVorschlag` aussi. Le plan ne se modifie jamais en
+//  place (App.jsx : `weeks.slice()` puis remplacement ; `wocheAendern`
+//  clone) : même tableau et mêmes semaines → même registre. On retient donc
+//  le dernier résultat PAR TABLEAU (WeakMap, rien ne survit au plan), avec la
+//  liste des semaines lues : un tableau qu'un appelant aurait allongé ou
+//  dont il aurait remplacé une semaine se recalcule. Le registre rendu se
+//  LIT (aucun appelant ne le modifie).
+// ============================================================
+const registerMerker = new WeakMap();   // weeks -> { wochen: [semaine…], reg }
+export function baustellenRegister({ weeks = [] } = {}) {
+  if (!Array.isArray(weeks)) return baustellenRegisterRoh({ weeks });
+  const da = registerMerker.get(weeks);
+  if (da && da.wochen.length === weeks.length && da.wochen.every((w, i) => w === weeks[i])) return da.reg;
+  const reg = baustellenRegisterRoh({ weeks });
+  registerMerker.set(weeks, { wochen: weeks.slice(), reg });
+  return reg;
+}

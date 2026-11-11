@@ -94,7 +94,7 @@ export function lohnMonatArgumente({ einsaetze = [], sd, konfig, ist = {}, monat
     azkAuszahlungJeMa: typeof azkAuszahlungFuer === "function" ? azkAuszahlungFuer(monat) : null,
     ...(ausgleich && ausgleich.jeMa ? { ausgleichJeMa: ausgleich.jeMa } : {}),
   };
-}
+} /** LOT K 5 (11.11.2026) — la part « Ausgleich » des arguments, seule : `{ ausgleichJeMa }` ou `{}`. Pour un écran qui garde son appel à `berechneLohnMonat` écrit en toutes lettres (Büro, mois précédent) et lui ajoute l'Ausgleich d'un mois rouvert EXACTEMENT comme `lohnMonatArgumente`. */ export const ausgleichArgument = (ausgleichFuer, monat) => { const a = typeof ausgleichFuer === "function" ? ausgleichFuer(monat) : null; return a && a.jeMa ? { ausgleichJeMa: a.jeMa } : {}; }; /** Un mois déjà calculé SANS Ausgleich (`res`, avec ses `argumente`) : le même mois AVEC, s'il en porte un ; sinon `res` tel quel (aucun second calcul). */ export const lohnMonatMitAusgleich = (res, argumente, ausgleichFuer) => { const ag = ausgleichArgument(ausgleichFuer, argumente && argumente.monat); return ag.ausgleichJeMa ? berechneLohnMonat({ ...argumente, ...ag }) : res; };
 
 /** LN-ABGLEICH — die Einsätze nach der ALTEN Pausenregel : nur das Netto einer Schicht, deren Netto das des Plans
  *  ist (eine Ist-/Durchführungs-Korrektur bleibt, sie rechnet `berechneLohnMonat` selbst unter derselben Regel). */
