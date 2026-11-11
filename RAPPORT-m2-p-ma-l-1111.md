@@ -13,35 +13,39 @@ Je trouve et je prouve ; je ne corrige pas l'app. Aucun fichier de l'app, aucune
 - Jeu gonflé local (avenant 2) : `--gonfle` = 86 MA, 2 ans de semaines, listes ×20 — INVENTÉ, taille réelle inconnue.
 - Banc vitest `.rouge` : `src/__tests__/profils-1111/ma-l-einzel-lesung-kaskade.rouge.test.js` (PR-ma-l-02).
 
-## Premiers chiffres « avant » (train 30 @2a8b95bc09, VITE_MA_SCHLANK=an, petit monde, RTT 150 ms, 1,5 Mo/s, CPU ×4, 5 passages)
-| mesure | médiane (ms) | requêtes | code téléchargé |
-|---|---:|---:|---|
-| démarrage à froid → formulaire de connexion | 1 000 à 2 500 | 0 | 18 fichiers, 4 006 Ko (dont vidéo 1 769 Ko) |
-| connexion → Plan utilisable | ≈ 2 320 | 25 (184 Ko brut, 9 GET vides, cascade de 9) | 71 Ko gzip |
-| démarrage à chaud (cache HTTP + session) → Plan | ≈ 3 030 | 24 | 0 (4 × 304) ; TBT ≈ 780 ms |
-| démarrage cache vide + session → Plan | ≈ 4 650 | 24 | 2 228 Ko gzip / 8 026 Ko brut (20 fichiers) |
-| repos (13 s sans geste) | — | 0 | 13 JS, 514 Ko gzip / 1 734 Ko brut préchargés (écrans Dispo) |
-| Heute, 1re ouverture / réouverture | ≈ 820 / ≈ 80 | 5 / 1 | 522 Ko gzip (`geteilt-spaet` 377, `jspdf` 122) / 0 |
-Le tableau complet (16 écrans) arrive dans `docs/PROFILS-1111/ma-l.md` et `docs/PROFILS-1111/mesures/ma-l-*.json`.
+## Chiffres « avant » (train 30 @2a8b95bc09, VITE_MA_SCHLANK=an, 360×740, CPU ×4, RTT 150 ms, 1,5 Mo/s)
+Détail écran par écran : `docs/PROFILS-1111/ma-l.md` ; relevés : `docs/PROFILS-1111/mesures/ma-l-ecrans-train30-petit.json` (5 passages, 16 écrans),
+`ma-l-ecrans-train30-gonfle.json` (jeu gonflé 86 MA / 2 ans, INVENTÉ, taille réelle inconnue, 3 passages, arrêté après Heute sur ordre du chef).
 
-## Fautes (provisoire — aucune encore routée ; vérification des doublons sur le bus avant chaque envoi)
-| n° | gravité | quoi | destinataire prévu | état |
-|---|---|---|---|---|
-| PR-ma-l-01 | MAJEUR | 2 228 Ko gzip de code avant le Plan utilisable (budget posé : 600 Ko) ; `geteilt` 1 083 Ko gzip | A.l-perf | à router |
-| PR-ma-l-02 | MAJEUR | lecture d'UNE clé partagée : GET vide puis RPC, en série (`src/supabase.js:230-234`) | A.l-supakv | banc rouge écrit, à router |
-| PR-ma-l-03 | MAJEUR | au repos le MA télécharge 13 écrans Dispo/Büro (514 Ko gzip) — `src/lib/faulVorladen.js` | A.l-perf | à router |
-| PR-ma-l-04 | MAJEUR | Heute, 1re ouverture : tout `geteilt-spaet` (377 Ko gzip) — `scripts/lib/chunk-plan.mjs` | A.l-perf | à router |
-| PR-ma-l-05 | mineur | droits de TOUS les rôles lus au démarrage du MA (2 requêtes, 111 Ko brut) — `src/lib/rechte.js:60` | A.l-revue-c | à router |
-| PR-ma-l-06 | mineur | Team : `team_fuer_dich_lesen` deux fois (`useTeamFuerDich.js:49`, `useTeamMaChats.js:72`) | M1.t-mateam | à confirmer par le relevé |
-| PR-ma-l-07 | à confirmer | démarrage à chaud ≈ 3,0 s (seuil 3,0 s), TBT ≈ 780 ms | A.l-perf | à confirmer |
-| PR-ma-l-08 | mineur | 9 GET `app_state` toujours vides au démarrage du MA (RLS) | A.l-supakv | à router |
+Les 3 pires lenteurs (médiane, petit monde → gonflé) :
+1. démarrage cache vide + session → Plan : 4 618 → 9 435 ms ; 24 → 136 requêtes ; 2 228 Ko gzip de code.
+2. démarrage à chaud → Plan : 3 125 → 7 725 ms ; 24 → 136 requêtes ; TBT 678 → 1 782 ms.
+3. connexion → Plan : 2 288 → 7 153 ms ; 25 → 137 requêtes ; cascade 9 → 31.
+Au geste (petit monde, 1re ouverture) : Tank 1 226 ms, Team 1 141, Profil 1 110, Heute 820 (chacun ≈ 410–520 Ko gzip : geteilt-spaet) ; à chaud : Team 465, Plan 415, Profil 410, le reste ≤ 263 ms.
+0 requête hors 127.0.0.1.
 
-## Bancs (codes nus)
+## Fautes (trouvées 8 · routées 8 · corrigées 0 · prouvées 0 · restantes 8)
+| n° | gravité | quoi | destinataire | id bus | état |
+|---|---|---|---|---|---|
+| PR-ma-l-01 | MAJEUR | 2 228 Ko gzip de code avant le Plan (budget 600) | A.l-perf | 20261111T091418Z-M2_p-ma-l-A_l-perf-8j7h | routée |
+| PR-ma-l-02 | MAJEUR | `src/supabase.js:234` : clé partagée lue en 2 allers-retours en série (inclut les GET toujours vides) | A.l-supakv | 20261111T091421Z-M2_p-ma-l-A_l-supakv-3par | routée, banc vitest rouge |
+| PR-ma-l-03 | MAJEUR | `faulVorladen.js` : au repos, 14 écrans Dispo/Büro (514 Ko gzip) chez le MA | A.l-perf | 20261111T091423Z-M2_p-ma-l-A_l-perf-mu0i | routée |
+| PR-ma-l-04 | MAJEUR | écrans MA (Heute, Team, Tank, Material, Profil) tirent geteilt-spaet entier = **PR-verw-l-03** (fait neuf) | A.l-perf | 20261111T091425Z-M2_p-ma-l-A_l-perf-eu4c (réponse à PR-verw-l-03) | routée |
+| PR-ma-l-05 | mineur | `rechte.js:60` : droits de tous les rôles lus à la connexion (121 Ko) | A.l-revue-c | 20261111T091427Z-M2_p-ma-l-A_l-revue-c-ygsz | routée |
+| PR-ma-l-06 | mineur | Team : `team_fuer_dich_lesen` deux fois | M1.t-mateam | 20261111T091429Z-M2_p-ma-l-M1_t-mateam-q0e7 | routée |
+| PR-ma-l-07 | MAJEUR | démarrage à chaud 3,1 s / 7,7 s, TBT 678 / 1 782 ms | A.l-perf | 20261111T091517Z-M2_p-ma-l-A_l-perf-w2lx | routée |
+| (= S-INDEX-07) | — | 1 `plan_woche_lesen` par semaine au démarrage (App.jsx:1646) : fait neuf MA | A.u-app2 | 20261111T091519Z-M2_p-ma-l-A_u-app2-6yag (réponse) | déjà chez A.u-app2 |
+Non ouvertes (déjà tenues) : FaulerBildschirm +300 ms = PR-gf-l-02 ; renommage des fichiers à chaque train = PR-off-l-02.
+Serveur (index, EXPLAIN) : `scripts/profils-1111/ma-l-serveur.mjs` écrit, NON joué (ordre d'arrêt) — à jouer au prochain train.
+
+## Bancs (liste + codes nus)
 - `node --check scripts/profils-1111/*.mjs` → 0
-- `ma-l-sonde.mjs` (3 écrans, 1 passage, essai) → 0 ; 0 requête hors 127.0.0.1
-- relevé complet petit monde : en cours ; jeu gonflé, serveur, seuils, vitest `.rouge` : à jouer
+- `npx vitest run src/__tests__/profils-1111/ma-l-einzel-lesung-kaskade.rouge.test.js` → 1 (1 rouge voulu, 2 garde-fous verts)
+- `TZ=UTC node scripts/profils-1111/ma-l-sonde.mjs --dist <dist-an> --laeufe 5` (petit monde) → passage coupé au dernier écran par le redémarrage de la session, résumé tiré du journal ; 0 requête étrangère
+- `… --laeufe 3 --gonfle` → arrêté sur ordre après Heute ; `--laeufe 1 --gonfle --ecrans '^demarrage$'` → 0
+- `node scripts/profils-1111/ma-l-seuils.mjs --mesures <relevé>` : juge, sortie 1 tant qu'une faute est rouge (le relevé complet de la sonde est requis : les résumés de journal n'ont pas la liste des requêtes)
 
 ## POINT D'ARRÊT
-Outils écrits et poussés. En cours : relevé « avant » complet du train 30 (petit monde, 5 passages). Suite : même relevé sur le jeu gonflé (3 passages,
-avenant 3), `ma-l-serveur.mjs`, `ma-l-seuils.mjs`, vitest `.rouge`, `docs/PROFILS-1111/ma-l.md`, puis routage des fautes (une par message, sans doublon).
-Pour reprendre : `TZ=UTC node scripts/profils-1111/ma-l-sonde.mjs --dist <dist> --variante an --laeufe 3 --gonfle --tete <sha> --json docs/PROFILS-1111/mesures/ma-l-ecrans-<train>-gonfle.json`.
+« avant » fait, en attente du prochain train. Au train n : `git merge` de la tête, `npm`-build `VITE_MA_SCHLANK=an` (URL du double : voir en-tête de ma-l-banc.mjs),
+`TZ=UTC node scripts/profils-1111/ma-l-sonde.mjs --dist <dist> --laeufe 3 [--gonfle] --tete <sha> --json docs/PROFILS-1111/mesures/ma-l-ecrans-<train>.json`,
+puis `ma-l-seuils.mjs` sur ce relevé, `ma-l-serveur.mjs` (jamais joué encore), vitest PR-ma-l-02 ; « après » dans `docs/PROFILS-1111/ma-l.md`.
