@@ -13,9 +13,22 @@ import { datumDe } from "../../gemeinsam/modulNavigation.js";
 import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx";
 import { useZeitOrdnung } from "../ordnungMerken.js";
 import { maEingangNachZeit } from "../zeitOrdnung.js";
+import "../ma-eingang.css";   // HOTFIX-KRAFT-CSS (11.11.2026) : la feuille du panneau, bornée à .kme
 
 /** La hauteur bornée de la liste : défile dedans, la page reste lisible. */
 export const MA_EINGANG_HOEHE = "min(55vh, 560px)";
+
+/** HOTFIX-KRAFT-CSS ② (11.11.2026) — le titre d'une ligne est « Person · Kennzeichen »
+ *  (kraftstoff/ausgabeRueckgabe.js, `grundzeile`). Sur un nom long, c'est la PLAQUE qui
+ *  se faisait couper (« … · DA-AB… »), alors qu'elle compte plus que le nom de famille.
+ *  On sépare au DERNIER « · » : le nom se coupe par ellipsis, la plaque reste entière.
+ *  Sans séparateur (titre d'une seule pièce), tout part dans le nom — rien ne change.
+ *  Gardée LOCALE : ce fichier n'exporte que son écran (règle react-refresh de la maison). */
+function titelTeile(titel) {
+  const t = String(titel == null ? "" : titel);
+  const i = t.lastIndexOf(" · ");
+  return i < 0 ? { name: t, kennzeichen: "" } : { name: t.slice(0, i), kennzeichen: t.slice(i + 3) };
+}
 
 export default function KraftstoffMaEingang({ eintraege = [], titel, baustelle = "", leer }) {
   const [ordnung, setOrdnung] = useZeitOrdnung("ma-eingang", "tag");
@@ -23,28 +36,32 @@ export default function KraftstoffMaEingang({ eintraege = [], titel, baustelle =
   const gruppen = useMemo(() => maEingangNachZeit(eintraege, ordnung, { baustelle }), [eintraege, ordnung, baustelle]);
   const n = gruppen.reduce((s, g) => s + g.anzahl, 0);
   return (
-    <section className="lnp-gruppe" data-ordnung="ma-anfragen" data-anker="kraftstoff.ma-eingang"
+    <section className="lnp-gruppe kme" data-ordnung="ma-anfragen" data-anker="kraftstoff.ma-eingang"
       style={{ borderLeft: "3px solid var(--akzent)", padding: "var(--sp-3)", gap: "var(--sp-2)", marginBottom: "var(--sp-4)" }}>
       <button type="button" className="lnp-g-kopf" aria-expanded={auf} onClick={() => setAuf(!auf)}
         style={{ justifyContent: "space-between", background: "none", border: 0, padding: 0, cursor: "pointer", font: "inherit", textAlign: "left", minHeight: "var(--tap)" }}>
         <h4 style={{ margin: 0, fontSize: "var(--fs-md)" }} data-ordnung="ma-anfragen-titel">{`${tt(titel)} (${n})`}</h4>
         <span aria-hidden="true" style={{ color: "var(--tx-muted)" }}>{auf ? "▾" : "▸"}</span>
       </button>
-      {auf && n > 0 && <ZeitOrdnungWahl wert={ordnung} onWahl={setOrdnung} anker="kraftstoff.ma-eingang-ordnung" />}
+      {auf && n > 0 && <div className="kme-ordnung"><ZeitOrdnungWahl wert={ordnung} onWahl={setOrdnung} anker="kraftstoff.ma-eingang-ordnung" /></div>}
       {auf && (n
         ? <div data-anker="kraftstoff.ma-eingang-liste" tabIndex={0} role="region" aria-label={tt(titel)}
           style={{ maxHeight: MA_EINGANG_HOEHE, overflowY: "auto", overscrollBehavior: "contain", paddingRight: 2 }}>
           {gruppen.map((g) => (
-            <div key={g.schluessel} data-ordnung="ma-eingang-gruppe" data-gruppe={g.schluessel}>
-              <div className="lnp-g-kopf" style={{ justifyContent: "space-between", marginTop: "var(--sp-1)", position: "sticky", top: 0, background: "var(--bg-karte, var(--bg))", zIndex: 1 }}>
+            <div key={g.schluessel} className="kme-gruppe" data-ordnung="ma-eingang-gruppe" data-gruppe={g.schluessel}>
+              <div className="lnp-g-kopf kme-tag" style={{ justifyContent: "space-between", position: "sticky", top: 0, background: "var(--bg-karte, var(--bg))", zIndex: 1 }}>
                 <b>{g.label}</b>
                 <span className="lnp-zahl"><b>{g.anzahl}</b> {tt(g.anzahl === 1 ? "Eintrag" : "Einträge")}</span>
               </div>
               <ul className="lnp-liste">
                 {g.eintraege.map((e) => (
-                  <li key={e.id} className="lnp-zeile" data-ordnung="zeile" data-id={e.id} style={{ gap: "var(--sp-1)" }}>
-                    <div className="lnp-kopf" style={{ justifyContent: "space-between" }}>
-                      <span className="lnp-titel" style={{ minHeight: 0 }}>{e.titel}</span>
+                  <li key={e.id} className="lnp-zeile kme-zeile" data-ordnung="zeile" data-id={e.id} style={{ gap: "var(--sp-1)" }}>
+                    <div className="lnp-kopf">
+                      <span className="lnp-titel kme-titel" style={{ minHeight: 0 }}>
+                        <span className="kme-name">{titelTeile(e.titel).name}</span>
+                        {titelTeile(e.titel).kennzeichen
+                          ? <span className="kme-kz">{"· " + titelTeile(e.titel).kennzeichen}</span> : null}
+                      </span>
                       {e.marke && e.marke.text ? <span className={"wchip " + (e.marke.ton || "gold")}>{tt(e.marke.text)}</span> : null}
                     </div>
                     <div className="lnp-meta" style={{ color: "var(--tx-muted)", fontSize: "var(--fs-xs)" }}>
