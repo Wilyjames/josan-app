@@ -47,7 +47,7 @@ Gros fichiers JSX (KommTeam.jsx 150 Ko, DispoTeamPanel.jsx) : gestes et compteur
 
 ## 2. Fautes NEUVES (banc rouge sur 32i)
 
-Tous les bancs sont rouges sur 32i @c15b37dde7, et chacun a un témoin vert.
+Tous les bancs sont rouges sur 32i @c15b37dde7, et chacun a un témoin vert. Bilan : 14 fichiers, 16 cas rouges, 14 témoins verts.
 
 | Id | Gravité | fichier:ligne | Cause | Banc | Porteur |
 |---|---|---|---|---|---|
@@ -64,8 +64,9 @@ Tous les bancs sont rouges sur 32i @c15b37dde7, et chacun a un témoin vert.
 | T7 | MINEURE | maTeamB1/chatsZeilen.js:159 | `/\bLN\b/i` : en JS, `\b` ne connaît que l'ASCII, donc « Köln » envoie le MA au LN au lieu de ses Anträge. | src/__tests__/audit-komm-1111/t7-hinweisziel-koeln.rouge.test.js | M2 |
 | C1 | MINEURE (latente, mode tables obsolète) | chat/repository.js:1254 | La façade `lesungZuruecknehmen` appelle toujours le KV ; en mode tables, « ↩ gelesen » ne recule pas `letzte_lesung_am`. | src/__tests__/audit-komm-1111/c1-lesung-zuruecknehmen-tables.rouge.test.js | M2 |
 | C3 | MINEURE (latente, mode tables obsolète) | chat/components/MaChatSchichten.jsx:198 ; maTeamB1/TeamMaB1.jsx:129 | `partnerProfilId: partner.id` passe l'id Stammdaten ou un slug, alors que la RPC `direkt_konversation_oeffnen(uuid)` attend `profiles.id` (20260718500000:306-325). En tables, le fil privé ne s'ouvre jamais. Le banc team-privat-schreiben.test.jsx fige l'argument faux. | src/__tests__/audit-komm-1111/c3-direkt-oeffnen-profil-id.rouge.test.js | M2 |
+| MT-c4 | MINEURE | src/legacy/App.jsx:21419 (ancien MaChat, repli `ma.team = "alt"`) | Hors ligne, le toast dit encore « … die zuständige Stelle sieht es sofort ». C'est le jumeau de P007-4, corrigé dans maTeamB1/DispoFaden.jsx:54. Réf. REVUE-1111/rev-mateam.md (c)4. | src/__tests__/audit-komm-1111/mt-c4-machat-offline-toast.rouge.test.js | A.chef-uniques |
 
-Compte : MAJEURES 3 (S2, N1, D1), MINEURES 10. Aucune BLOQUANTE neuve. Aucun BLOQUANT TERRAIN.
+Compte : MAJEURES 3 (S2, N1, D1), MINEURES 11 (dont MT-c4, issue des anciens audits, § 6.2). Aucune BLOQUANTE neuve. Aucun BLOQUANT TERRAIN.
 Note : C1 et C3 sont passées de MAJEURE latente à MINEURE, car le mode « tables » du chat est obsolète et bloqué dans System-Health (docs/schalter/zeile-lesen.md:37).
 
 ## 3. Serveur — tables et RPC (en vigueur)
@@ -120,5 +121,72 @@ Note : C1 et C3 sont passées de MAJEURE latente à MINEURE, car le mode « tabl
 ## 5. CONNUES (non refaites)
 P057-1, P057-5, P067-2/3, antraege_daten_nur_ansicht (428500/428510), cloche Team (428000/430100), S-KOMM-13/14/15 (`chat:tabellen_schutz` AUS), `glocke:empfaenger_schutz` AUS, P055 (antraegeZuEntscheiden, banc p055-01).
 
-## 6. Anciens audits
-(section en cours — remplie au retour des deux lectures)
+## 6. Anciens audits (état sur 32i @c15b37dde7)
+
+Lus : **156 constats Komm** (102 dans les audits propres à Komm, 54 dans les audits communs), sans compter les connues citées en § 5.
+Bancs relancés : bugs947/l11 en entier, 9 bancs de l12, 477, Postfach, n442, mateam, ma-einreichen, suche, abwesenheit, vt10f et 22 lots communs, soit environ 140 fichiers.
+Tous sont verts, sauf deux rouges déjà connus :
+- wortlaut-477 ⑦ : le banc est périmé depuis P097-4 (faecherBasis), voir docs/inventaire-zero/32d-banc-entier.md l.4 ;
+- sceaux-morts ② : traité par la fenêtre « sceaux morts ».
+
+### 6.1 Compte par état
+
+| État | Propres Komm | Communs | Total |
+|---|---|---|---|
+| CORRIGÉE-PROUVÉE | 63 | 38 | **101** |
+| CORRIGÉE-SANS-BANC (= NON COUVERT) | 12 | 3 | **15** |
+| ENCORE PRÉSENTE | 9 | 9 | **18** |
+| REJETÉE / VOULUE | 15 | 3 | **18** |
+| NON VÉRIFIABLE ICI | 3 | 1 | **4** |
+
+### 6.2 Propres à Komm (BUGS-947 L11/L12-Anträge, TOUS-LES-BUGS, CLÔTURE, TRAIN-3, ROUTAGE, NOTIFIKATION-477, lot-postfach-profile, REVUE-1111 ma-einreichen / suche / rev-mateam)
+
+| Réf | État 32i | Banc / preuve |
+|---|---|---|
+| S099-2, S099-3, S099-6 | PROUVÉE | bugs947/l11/MEDIUM-schirme-und-urteil |
+| S099-5 (affichage de la collision) | PROUVÉE | l11/S099-5-namenskollision |
+| S099-7, S100-2 | PROUVÉE | l11/S100-2-korrektur-in-tables |
+| S180-6 ; ROUT §1, §13 | PROUVÉE | l11/S180-6-clef-de-semaine, l09/S180-6-etape3 |
+| S180-8, S181-2 | PROUVÉE | l11/notifications-LOW-S180-S181 |
+| S181-5/6/7/8, S182-1/2 | PROUVÉE | l11/MEDIUM-notifications-glocken, glocke-master-doppelt, mod-notifications-1111-kv-refus |
+| R20, S091-1/2/4/5/6/7/8, S092-1/2/4, R1-21 | PROUVÉE | bugs947/l12/* |
+| TLB-A n°4, n°13, n°40 ; TLB-X18 ; TLB §8 | PROUVÉE | abwesenheit n219, r33, audit1011 ; l01/l16-routes ; vt10f-g6-antraege |
+| TRAIN-3 abteilungPosteingang | PROUVÉE | chat n442 ②bis |
+| 477-3.1.1, 3.1.2, 3.2.1, 3.2.2, 3.3, 3.4.1, 3.6.1, 5.1 | PROUVÉE | wortlaut-477 ③④⑤⑥⑧, glocke-master-doppelt |
+| PF-1, PF-2 | PROUVÉE | sim5-postfach-profile, sim5-posteingang-nach-mitarbeiter |
+| ME-H1, ME-H4 (×2) ; P010-5 | PROUVÉE | ma-einreichen rev1111-*, p005-05 ; ma-suche-ersatz-h1-h2 |
+| P082-3 (la loupe montre les Anträge d'autrui) | PROUVÉE **derrière l'interrupteur `suche:antraege_nur_antr`, livré AUS** | parcours-082-1111. État en prod non vérifiable ici : à confirmer par A |
+| MT P007-1…5, P005-03, F24, R1-3, X3, N1, D2 (13) | PROUVÉE | rev-mateam-1111/*, mod-mateam-1111/* |
+| S099-1, S099-4, S099-8, TLB-A n°55, 477-3.4.2a, 477-3.6.2, 477-3.7, 477-7.4, 477-7.6a, MT L1/F16/lint (12) | SANS-BANC | Risques : changement de jour (S099-1), affichage d'un homonyme (S099-4), verrou de la Krankmeldung (n°55), ordre des relais (3.4.2a), CSS du panneau (3.6.2), relais en mode tables (7.4) |
+| S099-5 / ROUT §3b : id du fil d'Abteilung bâti sur slug(nom) (chat/logic.js:613-617) | PRÉSENTE, **reste déclaré** (demande une migration des fils) | `abteilungKonvId("lohn","Jörg Weiss") === abteilungKonvId("lohn","Jorg Weiss")`. Pas de banc neuf : la collision est déjà dite à l'écran (repository.js:1335) |
+| 477-3.4.2b : relais Lohn → GF avant la Lohnbuchhaltung | PRÉSENTE, **reste nommé et laissé** (NOTIFIKATION-477/AUDIT.md:47) | staffelstab.js:98-116 (src/lib, A.chef-lib) |
+| 477-7.3 : réponse du relais au profil, pas au compte | PRÉSENTE, **reste nommé** (AUDIT.md:108) | staffelstab.js:192-198 |
+| 477-7.5 : PushOptIn, une erreur de lecture affichée « unsupported » | PRÉSENTE, **reste nommé** (AUDIT.md:85, 110) | PushOptIn.jsx:36. MINEURE |
+| 477-7.2 : branche morte de notifySakra | PRÉSENTE, sans effet | ln/hooks.js:261 |
+| 477-7.6b, MT c1 | PRÉSENTE (**instruments**, pas le code produit) | g8-bildschirm-je-tuer.mjs:159 ; ma-groessen.mjs:55 |
+| **ME-H3 : aucun plafond de Vorschuss** | PRÉSENTE, **décision ouverte** (rien dans FRAGEN-WILFRID ni DECISIONS) | `antragFehler({typ:"vorschuss",betrag:2000000,…})` → null. **Question au propriétaire** |
+| **MT c4 : ancien MaChat, hors ligne « … sieht es sofort »** | PRÉSENTE → **FAUTE MINEURE** | App.jsx:21419 ; banc src/__tests__/audit-komm-1111/mt-c4-machat-offline-toast.rouge.test.js ; porteur A.chef-uniques |
+| CLÔTURE bloeckeVerschieben, TLB-E (10), 477-7.1, ME-H2, MT N2, MT D1 (15) | REJETÉE / VOULUE | RAPPORT-CLOTURE §3 ; TOUS-LES-BUGS §E ; wortlaut-477 ③ ; rev-mateam.md |
+| ROUT §5 (remplissage `von_ma_id`), 477-§5 (chaîne push prod), MT c2 | NON VÉRIFIABLE | données ou navigateur de prod |
+
+### 6.3 Audits communs (AUDIT-FINDINGS, AUDIT-STATE, W4, TEST-ULTIME, TEST-FINAL, SIM5, VT2609, AUDIT-BUSINESS, PREUVES-1111, inventaire-zero)
+
+| Réf | État 32i | Banc / preuve |
+|---|---|---|
+| AUDIT-FINDINGS P0 n°115 ; REGISTRE n479, n485 ; FRAGEN Q10/Q12/Q13/Q14 ; RETEST n234 (×2), n265, n266, l.186, l.194, l.200, l.220, l.263, l.26 ; TEST-FINAL n°42, 51, 52, 53/56/59, 61, 68, 69, 119 ; VT2609 #3, #5, #6, #45, #129, -2 #18 ; K4 G8, G9 (en partie), G30, 37#4 ; E5 §5.1, §5.2 ; praefixliste team:entwurf (38) | PROUVÉE | voir les bancs nommés par la lecture (n344, n357, n358, n359, n313, n316, n319, n342, a1-glocke-ma-an-kollegen-pglite, g9-…-pglite, e5-push-sammeln, e6-*-pglite, mod-notifications-1111-nachgespielt…) |
+| VT2609 #18 (UnbestaetigtBoard), #78 (MatTeamMsg sendeAlle), E5 §5.5 (UnterkunftWaechter ziel) | SANS-BANC | Le toast, la cloche ou le clic peuvent régresser sans alarme |
+| RETEST l.189/190, VT2609 #9, E7 #25 | VOULUE | FRAGEN Q13 (27.08) ; commentaire App.jsx ; E7 l.28 |
+| AUDIT-STATE (90 contre 69 avis) | NON VÉRIFIABLE | comptage documentaire |
+| W4-LUECKEN : chat:konv, state:msgs et state:chatindex écrits sans porte | PRÉSENTE, **porte livrée AUS** (`schreiben_scharf`, 20261103180000:158-162) | Le banc w4/r31 fige `state:chatindex` dans REST_LESBAR. Décision A (interrupteur) |
+| MATRICE-RLS-1111 : le MA et « ohne » lisent et écrivent chat:konv, state:msgs, state:chatindex, state:notifstatus, state:notifv2 | PRÉSENTE, **CONNUE (PREUVES-1111/MATRICE-RLS-1111.md l.445-564)** | Un MA lit par REST tous les messages des autres MA à la Dispo. Portes E16 (20261031160100) et E19 (20261031160500) **livrées AUS**. Décision A |
+| K4 G39 (le MA lit notifv2) | PRÉSENTE en partie : RPC filtrée (g39 vert), clé KV ouverte | même porte E16 AUS |
+| K4 38#6 (boîtes par département) | PRÉSENTE, porte E19 AUS | même cause |
+| E8 : state:antraege sans CHECK | PRÉSENTE, **reporté exprès** par E8 (« à mesurer d'abord ») | — |
+| inventaire-zero : sceau mort kanalRepository.senden | PRÉSENTE, CONNUE (fenêtre sceaux morts) | lauf4/sceaux-morts ② |
+| inventaire-zero : wortlaut-477 ⑦ | CONNUE : le banc est périmé, pas le code | — |
+| RETEST l.261 : texte de la cloche dispo:verwaltung figé dans une langue | PRÉSENTE, **autre domaine** (Verwaltung) | verwaltung/repository.js:2669 → transmis à M2 |
+| K4 G29 : Diagnose affiche « ✓ KV » pour `dual` | PRÉSENTE, **autre domaine** (Diagnose) | DiagnoseView.jsx:1294-1304 → transmis à M2 |
+
+### 6.4 À retenir des anciens audits
+- **Interrupteurs de lecture et d'écriture Komm livrés AUS** (schreiben_scharf, E16, E19, suche:antraege_nur_antr, chat:tabellen_schutz, glocke:empfaenger_schutz). Sur le KV qui SERT en prod, un MA peut lire `state:msgs` et `state:notifv2`, donc les messages et les cloches des autres. C'est la plus grosse exposition réelle du domaine. Elle est connue (MATRICE-RLS-1111), mais n'est pas fermée. Décision à A : allumer, avec preuve.
+- Une décision ouverte pour le propriétaire : le plafond de Vorschuss (ME-H3).
