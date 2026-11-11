@@ -27,7 +27,8 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
 - Banc entier 6 tranches + build sur 1122914053 (BANK_TMP neuf) :
   - tranche 1/6 : code 1 — 1 fichier rouge sur 1017 (9672 tests verts) : `maB3/rev-mab3-1111-tasten` = rouge du train seul (préexistant).
   - tranche 2/6 : code 0 (1015 passed | 1 skipped (1016) ; 10409 passed | 2 skipped (10411)).
-  - tranches 3–6 + build : en cours.
+  - tranche 3/6 : code 1 — 1 fichier rouge sur 1016 (9982 tests verts) : `perf-0311/lesen-und-schreiben` (instable sous charge, déjà vu) — rejoué seul : 10/10, code 0.
+  - tranches 4–6 + build : en cours.
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
