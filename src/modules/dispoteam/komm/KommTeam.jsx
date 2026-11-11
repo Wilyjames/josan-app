@@ -37,7 +37,7 @@ import { alleKanalZustand, alleKanalText, alleSendenSchritt, neueAlleId } from "
 import { gruppenServer, gruppenText, neueGruppenNachrichtId, bestaetigungZustand, darfBestaetigungVerlangen } from "../../chat/gruppen.js";
 import { getPushStatus, subscribeToPush, unsubscribeFromPush } from "../../notifications/push.js";
 import { useNotifications } from "../../notifications/hooks.js";
-import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js"; import { postfachUngelesenZahl } from "./postfachZahl.js";
+import { useAbteilungPosteingang, useSchichtUnread } from "../../chat/hooks.js"; import { postfachUngelesen } from "./postfachZahl.js";
 import { useQueries } from "@tanstack/react-query";
 import { wochenFaeden, vonNameAnzeige, CHAT_ABTEILUNGEN } from "../../chat/logic.js";
 import { chatRepository, chatQK } from "../../chat/repository.js"; import { queryClient } from "../../../data/queryClient.js"; import { alleProfilRepository } from "../../chat/alleProfil.js";
@@ -498,7 +498,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const bsFaeden = useMemo(() => wochenFaeden(week).filter((f) => f && !f.archiviert), [week]);
   const bsUnread = useSchichtUnread(useMemo(() => bsFaeden.map((f) => f.id), [bsFaeden]), lesId);
   const bsLetzte = useQueries({ queries: bsFaeden.map((f) => ({ queryKey: chatQK(f.id), queryFn: () => chatRepository.nachrichten(f.id) })) });
-  const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(","); const [fokusFertig, setFokusFertig] = useState(null); { const ziel = fokusKonvId ? String(fokusKonvId) : ""; if (ziel && ziel !== fokusFertig) { const f = (postFaeden || []).find((x) => x && x.konvId === ziel), bs = bsFaeden.find((x) => x && (x.id === ziel || "bs:" + x.id === ziel)); if (f) { setFokusFertig(ziel); setRechts(""); setCur(""); setPanel("post"); setPostFaden(f); setAnsicht("thread"); } else if (bs) { setFokusFertig(ziel); setPostFaden(null); setRechts(""); setCur("bs:" + bs.id); setAnsicht("thread"); setPanel("chats"); } } } useEffect(() => { const ziel = fokusKonvId ? String(fokusKonvId) : ""; if (!ziel || !onFokusVerbraucht) return undefined; if (ziel === fokusFertig) { onFokusVerbraucht(); return undefined; } const uhr = setTimeout(() => onFokusVerbraucht(), 6000); return () => clearTimeout(uhr); }, [fokusKonvId, fokusFertig]);   // eslint-disable-line react-hooks/exhaustive-deps -- rev P067-2 : die Glocke « Neue Nachricht » öffnet den Faden im Postfach (oder den Baustellen-Chat) ; noch nicht gelesen → bis 6 s warten, dann bleibt Anfragen wie heute
+  const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(","); const [fokusFertig, setFokusFertig] = useState(null); if (!fokusKonvId && fokusFertig) setFokusFertig(null); else if (fokusKonvId && fokusKonvId !== fokusFertig) { const ziel = String(fokusKonvId), pf = (postFaeden || []).find((x) => x && x.konvId === ziel), bf = bsFaeden.find((x) => x && (x.id === ziel || "bs:" + x.id === ziel)); if (pf || bf || (postFaeden || []).length > 0) { setFokusFertig(fokusKonvId); if (pf) { setRechts(""); setCur(""); setPanel("post"); setPostFaden(pf); setAnsicht("thread"); } else if (bf) { setPostFaden(null); setRechts(""); setCur("bs:" + bf.id); setAnsicht("thread"); setPanel("chats"); } } }   // rev P067-2 (prod) + P067-2 t-dispoteam (train 33) : la cloche « Neue Nachricht » ouvre le fil (Postfach ou Baustellen-Chat) ; un id inconnu, Postfach chargé, est consommé sans rien ouvrir
+  useEffect(() => { if (fokusKonvId && fokusFertig === fokusKonvId && typeof onFokusVerbraucht === "function") onFokusVerbraucht(); }, [fokusKonvId, fokusFertig, onFokusVerbraucht]);
+  useEffect(() => { if (!fokusKonvId || fokusFertig === fokusKonvId || typeof onFokusVerbraucht !== "function") return undefined; const uhr = setTimeout(() => onFokusVerbraucht(), 6000); return () => clearTimeout(uhr); }, [fokusKonvId, fokusFertig, onFokusVerbraucht]);   // rev P067-2 (prod) : Postfach jamais chargé → la consigne se rend à l'hôte après 6 s
   const bsKomm = kommWelt();   // monde « komm » (DEV seulement, kommWelt.js) : le fil des images à la place de ceux du plan de démo
   const baustellen = useMemo(() => (bsKomm ? bsKomm.baustellen : bsFaeden.map((f, i) => {
     const l = (bsLetzte[i] && Array.isArray(bsLetzte[i].data) ? bsLetzte[i].data : []).slice(-1)[0] || null;
@@ -522,7 +524,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   useEffect(() => { let lebt = true; Promise.resolve(teamServer.eingaengeLesen()).then((r) => { if (lebt) setEingaenge(Array.isArray(r) ? r : null); }, () => {}); return () => { lebt = false; }; }, []);
   const zahl = {
     bell: (glocke.list || []).filter((n) => !n.gelesen_am).length,
-    post: postfachUngelesenZahl(postFaeden),   // rev P067-3 : derselbe Zähler, den App/Lage lesen (postfachZahl.js)
+    post: postfachUngelesen(postFaeden),   // rev P067-3 / P067-3 t-dispoteam : derselbe Zähler, den App/Lage lesen (postfachZahl.js)
     aufg: teamAufgabenPastille(todos.alleTodos, { kontoId: (aufgabenIch && aufgabenIch.kontoId) || "", drole: ich.drole || "" }),
     antr: !antrSicht ? 0 : (Array.isArray(antraege) ? antraege : []).filter((a) => a && !a.geloescht && antragZuEntscheiden(a) && antragFuerMich(a, ich.drole, (bsKomm && bsKomm.antragRechte) || null)).length,   // KOMM-11 (A 09.11) : ce que CE profil décide
     outbox: anfLesung ? anforderungenPastille(anfLesung) : 0,
