@@ -9,7 +9,7 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS
+import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
@@ -319,14 +319,14 @@ export function maPlanbar(maDokumente, dokumentTypen, funktionen, now = new Date
       gruende.push({ dokumentId: null, typId: t.id, typName: t.name, fehlt: true,
         funktionen: betroffeneFunktionen(t, funktionen) });
     }
-  }
+  } else if (funktionen != null) { const ks = funktionsSchluessel(funktionen); for (const t of dokumentTypen || []) { const fs = strengFuer(t, ks); if (fs.length && !jeTyp.has(t.id)) gruende.push({ dokumentId: null, typId: t.id, typName: t.name, fehlt: true, funktionen: fs }); } }   // HOTFIX PLANSPERRE 11.11.2026 : « sperrt auch wenn fehlt » POUR CETTE FONCTION (case « streng » de l'écran par Funktion) — AUS : strengFuer rend []
   // 11.09.2026 — CE QUI RESTE OUVERT SE DIT AUSSI. Les fonctions fermées sont
   // l'union des motifs ; un motif Pflicht (aucune fonction nommée) ferme tout,
   // et `alleFunktionen` le dit à ceux qui n'ont pas à relire la liste.
   const alleFunktionen = gruende.some((g) => !(g.funktionen || []).length);
   const gesperrteFunktionen = alleFunktionen ? []
     : [...new Set(gruende.flatMap((g) => g.funktionen || []))];
-  return { planbar: gruende.length === 0, gruende, gesperrteFunktionen, alleFunktionen };
+  const hinweise = funktionen == null ? [] : hinweiseBerechnen(maDokumente, dokumentTypen, funktionsSchluessel(funktionen), now, { tageBis, dokumentPruefung }); return { planbar: gruende.length === 0, gruende, gesperrteFunktionen, alleFunktionen, ...(hinweise.length ? { hinweise } : {}) };   // HOTFIX PLANSPERRE : les Hinweise ne ferment rien ; la clé n'existe que s'il y en a (AUS : jamais)
 }
 
 // ============================================================
