@@ -42,7 +42,22 @@ Constats :
 
 ## Chiffres avant / après (même machine, même scénario ; médiane de 3)
 
-CHIFFRES_ICI
+Builds mesurés : avant = prod 32m @f2390e145f ; après = m3/perf-team-1111 @7e055e43a1 (avant les fusions 32n/32o/32p, qui ne touchent pas ces fichiers).
+
+| profil | avant ms (3 courses) | médiane | après ms (3 courses, interrupteur an) | médiane | gain | requêtes avant → après |
+|---|---|---:|---|---:|---:|---|
+| Dispo (einsatzleiter) | 2302 / 2365 / 2422 | **2365** | 1498 / 1504 / 1529 | **1504** | −861 ms (−36 %) | 25 → **8** |
+| Büro (verwaltung) | 2325 / 2334 / 2363 | **2334** | 1483 / 1496 / 1540 | **1496** | −838 ms (−36 %) | 25 → **8** |
+| GF (chefin) | 2320 / 2344 / 2390 | **2344** | 1484 / 1496 / 1523 | **1496** | −848 ms (−36 %) | 25 → **8** |
+
+- Interrupteur AUS sur le build après (Dispo, une course) : 25 requêtes, 2185 ms (seul le parallèle chatindex/stammdaten joue).
+- Nœuds DOM inchangés (867 / 783 / 1093). Ko de l'écran : Dispo 9 → 12, Büro 9 → 12, GF 6 → 6. Les +3 Ko : `app:stammdaten`
+  est lu deux fois (2,7 Ko) maintenant que le Postfach le demande en même temps qu'un autre lecteur — storage.js ne partage pas
+  le vol entre `sGet` et `sGetViele` ; aucune requête de plus (la seconde lecture part avec chatindex). Signalé, pas corrigé (storage.js = A).
+- Essai NON gardé, préchargement au clic dans DispoTeamKopf.jsx (sGet chatindex, stammdaten, plan:index) : 1292 ms (une course).
+
+Cascade APRÈS (Dispo) : têtes 636→892 · stammdaten 642→903 · foto 657→921 · plan:index 699→957 · **team_buendel_lesen 709→991** ·
+valeur chatindex+stammdaten 909→1172 · chat:konv b 974→1228 · chat:konv a 1191→1445.
 
 ## Bancs
 
@@ -51,11 +66,23 @@ CHIFFRES_ICI
   ② mêmes données : chacune des 18 parts = la porte seule (statut, JSON ; seule l'horloge serveur `jetzt` / `stand` est mise à part).
   ③ garde-fous (AUS, hors liste, argument inconnu, un seul appel, RPC absente, panne, refus d'une seule porte, null) et contrat client ↔ migration.
 
-BANCS_ICI
+Codes nus (arbre @7e055e43a1 + fusion 32o) :
+- perf-team-buendel-1111 : 13/13 vert ; `BUENDEL_AUS=1` : 3 rouges (25 requêtes > 8) — le rouge attendu.
+- src/modules/dispoteam : 0 (595 passés, 1 ignoré) · src/modules/chat : 0 (484) · src/__tests__/hotfix-* : 0 (301) ·
+  src/__tests__/wortlaut-* : 0 (427) · src/modules/diagnose : 0 (171) · v10.loi : 0 (8) ·
+  gate-sweep (ERZEUGEN=1) : 0 (40 ; fichiers régénérés drehbuch / gate-sweep.json NON pris) · scripts/v10/lauf4/kontrollen.mjs : 0 · npm build : 0.
+- eslint sur mes fichiers : 0. eslint src/modules/dispoteam : 1 erreur DÉJÀ EN PROD, fichier non touché :
+  `dispoteam-modern-browser.test.js:1:11 no-redeclare 'process'`.
+- design.klassen-existieren : sans objet (aucune classe neuve).
 
 ## Ce qui reste pour ≤ 1,2 s (hors de mes fichiers)
 
-RESTE_ICI
+1. **~640 ms entre le clic et la 1re requête** (rendu de l'écran, tâches longues ≈ 450 ms sous CPU×4) : les lectures partent
+   après le premier rendu. Piste : lancer au clic, dans DispoTeamKopf.jsx (branches ouvertes : a/lot-g-p002-5-verdict, m2/zero-pr-dispo-l-04),
+   les lectures du Postfach et de plan:index — mesuré 1292 ms.
+2. **storage.js lit une clé absente du cache en DEUX allers-retours** (tête, puis valeur) : chatindex coûte 2 RTT avant chat:konv.
+   Une lecture tête+valeur en un aller (ou la valeur gardée par le préchargement) ramènerait la chaîne à 2 RTT ≈ 1,15–1,2 s. Fichier de A.
+3. Avec 1 et 2 : estimation ≈ 1,0–1,2 s. Non mesuré sur arbre fusionné : à dater de la fonte.
 
 ## Fichiers
 
@@ -66,4 +93,7 @@ RESTE_ICI
 
 ## POINT D'ARRÊT
 
-POINT_ICI
+Fait : correctif client + migration (numéro PROVISOIRE) + banc ; mesures avant/après ; suites vertes ; fusion prod 32p (@a6d314d568) propre.
+Attend : numéro de migration de A (renommer `20261111990000_team_buendel_lesen.sql`, contenu inchangé) ; pose staging puis prod par A ;
+puis A allume read_from["lesen:team_buendel"] après preuve. Le parallèle chatindex/stammdaten agit sans interrupteur.
+Suite possible (à trancher par M3.chef-perf) : préchargement au clic (DispoTeamKopf, avec ses porteurs) et lecture tête+valeur (storage.js, A).
