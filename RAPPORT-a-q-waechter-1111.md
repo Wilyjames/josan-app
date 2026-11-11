@@ -112,6 +112,23 @@ POINT D'ARRÊT : instant 2 tranches 4–6 et instants 3–5 en cours (rejeu en a
 
 → RENDU « FAUTE bancs datés » à A.chef-lib (15 fichiers, 2 familles).
 
+## LOT « 15 bancs datés » (cédés par M1 et A, ordre de A.chef-lib 14:58Z) : FAIT
+
+- Branche a/q-waechter-1111, tête 709db930b7. Sur origin/coord/train-ecrans-5 : devant 7, derrière 0 ; merge-tree --write-tree propre.
+- Commits : 243fa57e76 (famille 2), 0fef63dbd0 (famille 1). Seuls des fichiers de banc ; aucun code, aucune migration, aucune borne montée, aucune assertion retirée.
+- Famille 2 (1re heure du mois ; le mois du banc pris en UTC) → mois par berlinTag (src/lib/dates.js) : kraftstoff agenten-bau7-rueckwege, agenten-bauB-monatsschloss…, agenten-szenario-s52 (MONAT) ; fuhrpark agenten-bauB-das-protokoll… (monat) ; bugs947/l07/S151-S153 (mois de createdAt) ; verwaltung agenten-bau7-die-vier-rueckwege, agenten-szenario-s39 (mois de deletedAt).
+- Famille 1 (données datées 2026, bombe au 01.01.2027) → horloge TENUE au 2026-11-11T11:00Z (vi.useFakeTimers, toFake ["Date"], restaurée en afterAll ; PGlite suit) : abwesenheit r32 + agenten-szenario-s36 ; verwaltung agenten-r04-konto-spur + agenten-nachspiel-sain-r04 ; rappels-push/push-abdeckung-pglite ; s2/s2-aufbewahrung-pglite ; audit-g3b/aud-d08-416 ; koordination p016-f4 (tenue dès le chargement : le monde démo se calcule à la collecte).
+- Codes nus, 15 fichiers rejoués ensemble (TZ Europe/Berlin, horloge déplacée), AVANT (9e4a9b0db9) → APRÈS :
+  31.12.2026 23:30 Berlin (22:30Z) : 1 (5 rouges, 4 fichiers : aud-d08, push-abdeckung, s2-aufbewahrung, p016-f4) → 0 (219/219)
+  01.01.2027 00:30 Berlin (31.12 23:30Z) : 1 (32 rouges, 15 fichiers) → 0 (219/219)
+  01.12.2026 00:30 Berlin (30.11 23:30Z) : 1 (12 rouges, 8 fichiers) → 0 (219/219)
+  heure réelle : 0 (219) → 0 (219)
+  (en plus : famille 1 à 2027-01-15T12:00Z avant 1 (21 rouges) → après 0 ; après merge du dernier train : réel 0, 01.01 00:30 0.)
+- Réserve de M1 respectée : seules les lignes de ma liste touchées dans kraftstoff ; aucun conflit au merge.
+- eslint des 15 fichiers : 0. Build : non concerné (bancs seuls).
+- POINT D'ARRÊT : lot des 15 fini. Le rejeu daté continue (instant 2 tranche 6, puis instants 3–5).
+
+
 ## POINT D'ARRÊT
 
-11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Train 31d fondu. Wagon 2 : instant 1 FAIT (voir plus haut) ; instant 2 tranches 1–3 jugées (15 bancs datés, FAUTE à A.chef-lib), tranches 4–6 puis instants 3–5 en cours ; train 31g/32a fondu. Historique : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
+11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Train 31d fondu. Wagon 2 : instant 1 FAIT (voir plus haut) ; instant 2 tranches 1–3 jugées ; les 15 bancs datés CORRIGÉS (RENDU à A.chef-train pour le 32b, tête 709db930b7) ; tranches 4–6 de l'instant 2 puis instants 3–5 en cours ; train 31g/32a fondu. Historique : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
