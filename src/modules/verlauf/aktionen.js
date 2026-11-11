@@ -1371,6 +1371,11 @@ export const AKTION_LABEL = {
   // de l'appareil, NETTOYÉE (sans stack ni donnée personnelle), remontée au
   // journal du serveur (domaene « system »). Le détail est dans `details`.
   client_fehler: "Fehler auf einem Gerät gemeldet",
+  // `erneut_abgelehnt` (fahrgemeinschaft/repository.js · rejeuErledigt, rev F2
+  // du 11.11.2026) : le MÊME équipage, déjà « Abgelehnt », est refusé une
+  // seconde fois avec un AUTRE motif. La pièce refusée reste unique ; le motif
+  // neuf est dans `grund`, la pièce dans `ref`. Sœur de `abgelehnt` (l.33).
+  erneut_abgelehnt: "Erneut abgelehnt",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
