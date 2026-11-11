@@ -42,7 +42,7 @@
 import { logEreignis, verlaufListeGezielt, verlaufAkteur } from "../../lib/verlauf.js";
 import { korrekturEintrag, istKorrektur } from "../../lib/konsequenzen.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { istAdmin, ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { GEHALT_AKTIONEN, betragVerdeckt } from "./lohnMaske.js"; import { aktionLabel } from "./aktionen.js";
+import { istAdmin, ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { GEHALT_AKTIONEN, betragVerdeckt, STUNDENSATZ_AKTIONEN, lohnsatzMaskeAn } from "./lohnMaske.js"; import { aktionLabel } from "./aktionen.js";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 
@@ -202,7 +202,7 @@ async function eintragen({ o, k, wer, grund, richtig }) {
 
   // ① avant → après. `vorher` est ce que la ligne affirmait ; `nachher`,
   // ce que la maison tient désormais pour juste.
-  const heikel = heikleZeile(o), vorherWert = heikel.gehalt && korrigierterWert(o) ? betragVerdeckt(korrigierterWert(o)) : korrigierterWert(o);   // mod-verlauf 11.11 : la correction d'une ligne de Fixgehalt ne RECOPIE pas le montant (il reste sur la ligne d'origine, masquée par profil)
+  const heikel = heikleZeile(o), vorherWert = (heikel.gehalt || heikel.satz) && korrigierterWert(o) ? betragVerdeckt(korrigierterWert(o)) : korrigierterWert(o);   // mod-verlauf 11.11 : la correction d'une ligne de Fixgehalt ne RECOPIE pas le montant (il reste sur la ligne d'origine, masquée par profil)
   const eintrag = await logEreignis({
     domaene: o.domaene || "app",
     aktion: "eintrag_richtiggestellt",
@@ -267,6 +267,7 @@ export function heikleZeile(original) {
   const d = o.details && typeof o.details === "object" && !Array.isArray(o.details) ? o.details : {};
   const r = o.ref && typeof o.ref === "object" && !Array.isArray(o.ref) ? o.ref : {};
   const gehalt = GEHALT_AKTIONEN.includes(a);
+  const satz = STUNDENSATZ_AKTIONEN.includes(a) && lohnsatzMaskeAn();   // n° 26 : derrière l'interrupteur verlauf:lohnsatz_maske (AUS par défaut)
   const stueck = a.startsWith("dokument_") || a.startsWith("medizinisch");
   const medizin = a.startsWith("medizinisch") || d.medizinisch === true || d.medizinisch === "true"
     || clean(d.kategorie) === "medizinisch";
@@ -280,5 +281,5 @@ export function heikleZeile(original) {
     if (typ) erbe.typId = typ;
     if (ma) erbe.mitarbeiterId = ma;
   }
-  return { gehalt, medizin, still: gehalt || stueck || medizin, erbe };
+  return { gehalt, satz, medizin, still: gehalt || satz || stueck || medizin, erbe };
 }
