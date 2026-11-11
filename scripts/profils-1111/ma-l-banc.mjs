@@ -58,6 +58,9 @@ export function tailles(f) {
   return TAILLES.get(f);
 }
 
+/** Un relevé ne porte aucun nom, même inventé : les clés par personne (chat:konv:…, foto:…) et les uuid sont masqués. */
+export const ohneNamen = (t) => String(t || "").replace(/((?:chat:konv|foto|akte|ma):)[^,()\s\]&]+/g, "$1…").replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, "<uuid>");
+
 class Netz {
   constructor(n) { this.frei = n; this.warte = []; }
   async slot() { if (this.frei > 0) { this.frei--; return; } await new Promise((r) => this.warte.push(r)); }
@@ -79,7 +82,7 @@ export async function bancStarten({ dist, rtt = 150, bw = 1.5e6, verbindungen = 
       for (const t of [...aktiv]) { t.rest -= je; if (t.rest <= 0) { aktiv.delete(t); t.fertig(); } } }, 5); };
   const uebertragen = async (bytes) => { await warten(rtt); await new Promise((fertig) => { aktiv.add({ rest: bytes, fertig }); if (!takt) ticken(); }); };
 
-  const b = { statisch: [], reqs: [], offen: 0, t0: performance.now(), rest: null, ws: 0 };
+  const b = { statisch: [], reqs: [], offen: 0, t0: performance.now(), rest: null, ws: 0, aufnahme: null, ecran: "" };   // aufnahme = [] : garde chaque requête brute (pour la rejouer côté serveur)
   const seit = () => Math.round(performance.now() - b.t0);
 
   // --- serveur statique (SPA) ---
@@ -120,6 +123,7 @@ export async function bancStarten({ dist, rtt = 150, bw = 1.5e6, verbindungen = 
     const body = teile.length ? Buffer.concat(teile).toString("utf8") : null;
     const url = FAKE + req.url;
     const s = seit(); b.offen++;
+    if (b.aufnahme) b.aufnahme.push({ method: req.method, url, headers: { authorization: req.headers.authorization, prefer: req.headers.prefer, accept: req.headers.accept, "content-type": req.headers["content-type"] }, body, ecran: b.ecran || "" });
     await netz.slot();
     const q = seit(); const d0 = b.rest.dbMs;
     let antwort;
@@ -135,7 +139,7 @@ export async function bancStarten({ dist, rtt = 150, bw = 1.5e6, verbindungen = 
     try { const j = JSON.parse(body || "null"); const z = Array.isArray(j) ? j[0] : j;
       if (z && typeof z === "object") pk = Array.isArray(z.p_keys) ? `[${z.p_keys.length} clés: ${z.p_keys.slice(0, 4).join(",")}${z.p_keys.length > 4 ? ",…" : ""}]` : (z.key || z.p_key || z.p_tag) ? `[${z.key || z.p_key || z.p_tag}]` : ""; } catch { /* pas du JSON */ }
     const pfad = u.pathname.replace(/^\/(rest|auth|functions|storage)\/v1\//, (m0, a) => (a === "rest" ? "" : a + ":"));
-    b.reqs.push({ m: req.method, pfad, such: decodeURIComponent(u.search).slice(0, 300), pk: pk.slice(0, 160),
+    b.reqs.push({ m: req.method, pfad, such: ohneNamen(decodeURIComponent(u.search)).slice(0, 300), pk: ohneNamen(pk).slice(0, 160),
       sig: crypto.createHash("sha1").update(req.method + " " + req.url + " " + (body || "")).digest("hex").slice(0, 12),
       s, q, e: seit(), db: Math.round(dbMs), roh: bytes, gz, up: Buffer.byteLength(body || ""), st: antwort.status });
     res.writeHead(antwort.status, { "content-type": "application/json", ...CORS, ...(antwort.headers || {}) });

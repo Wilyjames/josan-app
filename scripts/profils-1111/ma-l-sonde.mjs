@@ -113,8 +113,9 @@ async function fenster(page, cdp, { ab, bereit, m0, maskeOk = false, max = 60000
 const PLAN_DA = da(anker("ma-plan-karte") + ", .mx-q-wkziel");
 async function bisPlan(page) { const ab = await page.evaluate(() => performance.now()).catch(() => 0); return bisNutzbar(banc, page, { ab, bereit: PLAN_DA, max: 90000 }); }
 
+const DEBUT = performance.now();
 const roh = {};   // id → { froid: [fenêtres], chaud: [fenêtres] }
-const eintragen = (id, art, f) => { ((roh[id] ||= {})[art] ||= []).push(f); const { _reqs, _dups, _stat, ...k } = f; console.error(`${id} ${art} ${JSON.stringify(k)}`); };
+const eintragen = (id, art, f) => { ((roh[id] ||= {})[art] ||= []).push(f); const { _reqs, _dups, _stat, ...k } = f; console.error(`[${Math.round((performance.now() - DEBUT) / 1000)} s] ${id} ${art} ${JSON.stringify(k)}`); };
 let fremdAlle = 0; const seitenFehler = new Set();
 let sitzung = null;
 
