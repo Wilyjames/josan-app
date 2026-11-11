@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T22:34:17.944Z",
+ "erzeugtAm": "2026-11-11T23:00:14.249Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 53,
   "lectures": 13884,
-  "ancresIntrouvables": 216
+  "ancresIntrouvables": 215
  },
  "parJour": {
   "2026-11-26": {
@@ -133374,14 +133374,6 @@
    "2026-11-29|verwaltung|ohne-r2|dateienRepository.statusSetzen#kontrolle",
    "2026-11-29|verwaltung|passage|dateienRepository.statusSetzen#kontrolle",
    "2026-12-04|lnb|recht-entzogen|dateienRepository.statusSetzen#kontrolle"
-  ],
-  "rentab": [
-   "2026-11-26|k10-statistiker-rentab#deckung",
-   "2026-11-27|gf|veraltet|entscheidungRepository.wirkungErfassen#kontrolle",
-   "2026-11-27|gf|veraltet|entscheidungRepository.wirkungErfassen#kontrolle",
-   "2026-11-27|statistiker|falscher-akteur|entscheidungRepository.wirkungErfassen#kontrolle",
-   "2026-11-27|teamleiter|passage|entscheidungRepository.wirkungErfassen#kontrolle",
-   "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle"
   ],
   "teamleiter-eskalation-aufgabe-fallige": [
    "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"
