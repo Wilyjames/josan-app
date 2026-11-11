@@ -1643,7 +1643,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       for(const welle of inBloecken(fenster.spaeter,20)){
         // 09.10.2026 : la vague ne déplace la base W2 que des semaines que
         // l'écran ADOPTE ; une semaine déjà en mémoire garde la sienne.
-        const geladen=(await Promise.all(welle.map(t=>planungRepository.readWeek(t,{basis:false}).catch(()=>null)))).filter(Boolean);
+        const geladen=(await wochenLesen(welle,{basis:false})).filter(Boolean);   // S-INDEX-07 : une lecture groupée par vague (même forme : null pour l'illisible)
         if(!geladen.length)continue;
         let vorher=null,nachher=null;
         setData(d=>{if(!d)return d;
@@ -9004,7 +9004,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const boxen=[...maIds.map(id=>({art:"ma",id})),
       ...DISPO_BOXEN_BEI_STORNO.map(drole=>({art:"dispo",drole}))];
     Promise.all(boxen.map(who=>notificationsRepository.list(who)
-      .then(l=>Promise.all(veralteteSchichtNotifs(l,zielFein).map(nid=>notificationsRepository.zurueckziehen(nid))))))
+      .then(l=>notificationsRepository.zurueckziehenAlle(veralteteSchichtNotifs(l,zielFein)))))   // S-INDEX-11 : un retrait groupé par boîte
       .then(()=>queryClient.invalidateQueries({queryKey:["notifications"]}))
       .catch(e=>console.warn("[plan] veraltete Schicht-Notifs",e));
     // Test final 10.08 · S-077 — ET LE COVOITURAGE DU JOUR.
@@ -9053,7 +9053,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // qui ne portaient aucun identifiant sur leurs cellules.
     const maIds=[...new Set(eins.map(e=>clean(e.maId)||maByName(data.stammdaten,e.name)?.id).filter(Boolean))];
     Promise.all(maIds.map(id=>notificationsRepository.list({art:"ma",id})
-      .then(l=>Promise.all(hinfaelligeStornoNotifs(l,zielFein).map(nid=>notificationsRepository.zurueckziehen(nid))))))
+      .then(l=>notificationsRepository.zurueckziehenAlle(hinfaelligeStornoNotifs(l,zielFein)))))   // S-INDEX-11 : un retrait groupé par boîte
       .then(()=>queryClient.invalidateQueries({queryKey:["notifications"]}))
       .catch(e=>console.warn("[plan] Storno-Meldung zurueckziehen",e));};
   // A3 : saisie de matériel par l'Einsatzleiter → « Material geplant » au SEUL
