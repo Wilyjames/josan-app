@@ -1,0 +1,35 @@
+44c44
+<     for pf in select x from jsonb_array_elements(coalesce(r -> 'pfade', '[]')) x loop
+---
+>     for pf in select x from jsonb_array_elements(public.app_state_spec_pfade(r)) x loop   -- 428510 (11.11.2026)
+60d59
+<  SET search_path TO 'public', 'pg_temp'
+123c122
+<     v := public.app_state_eigen_lesen_pfade(v, coalesce(r -> 'pfade', '[]'), v_ids,
+---
+>     v := public.app_state_eigen_lesen_pfade(v, public.app_state_spec_pfade(r), v_ids,   -- 428510 (11.11.2026)
+143c142,163
+<           or public.app_state_lese_recht('schreiben.antraege'));
+---
+>           or public.app_state_lese_recht('schreiben.antraege')
+>           or public.app_state_lese_recht('schreiben.zeitbefund'));   -- 428500 (11.11.2026) : la Zeiterfassung écrit dans state:antraege
+> $function$
+> 
+> ACL {postgres=X/postgres,service_role=X/postgres}
+> 
+> CREATE OR REPLACE FUNCTION public.app_state_spec_pfade(p_regel jsonb)
+>  RETURNS jsonb
+>  LANGUAGE sql
+>  STABLE
+>  SET search_path TO 'public', 'pg_temp'
+> AS $function$
+>   select case
+>     when p_regel ->> 'recht' = 'antraege.daten_lesen'
+>      and coalesce((select c.value ->> 'antraege_daten_nur_ansicht' from public.app_config c
+>                     where c.key = 'read_from'), '') = 'ein'
+>     then coalesce((select jsonb_agg(case when p = '["*fremd", "!id,name,maId,typ,art,von,bis,status"]'::jsonb
+>                                          then '["*fremd", "!id,name,maId,typ,art,von,bis,status,deletedAt"]'::jsonb
+>                                          else p end order by n)
+>                      from jsonb_array_elements(coalesce(p_regel -> 'pfade', '[]')) with ordinality t(p, n)), '[]')
+>     else coalesce(p_regel -> 'pfade', '[]')
+>   end;

@@ -790,6 +790,17 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
   - 111910 → dokumente_ablauf_pruefen : md5 identique (= 301000).
   Aucun autre cas.
 
+## §11.33 (11.11 ~20:30Z) — 428400, 428500, 428510 pour le 33 (demande du chef)
+- **Sources** :
+  - 428400 : m2 @93c17e1d0a ;
+  - 428500 et 428510 : m2/zero-ein-fix-antraege-1111 @2068321b35.
+  Base de preuve : PG16 k = prod + POSE 1 du 32b + pose combinée + 430000. Les trois fichiers sont posés, puis rejoués : rc=0 à chaque fois, rejeu identique. Diffs dans `docs/a-mig-preuve-33/428x/`.
+- **428400 : OUI.** Même prosrc (md5 85034523…), mêmes grants (service_role). Seule la clause `search_path` disparaît, ce qui rend la fonction inlinable. Elle n'est ni DEFINER ni appelable par un client, et son corps n'appelle que pg_catalog. Rien n'est retiré. Bancs lot-f eigen-viele-eintraege et s2 : 50/50.
+- **428500 : OUI.** Elle ajoute UNE ligne (`or app_state_lese_recht('schreiben.zeitbefund')`) dans la branche qui ne vaut qu'à antraege_daten_nur_ansicht = EIN. À AUS, rien ne change. Elle élargit seulement à EIN, pour rendre au LN-Management ce qu'il lit à AUS. Rien n'est retiré.
+- **428510 : OUI.** Elle ajoute une fonction neuve `app_state_spec_pfade`. À AUS, elle rend `coalesce(r -> 'pfade','[]')`, l'expression d'avant. Les deux juges changent d'UNE ligne chacun (la substitution), avec les mêmes attributs et les mêmes grants. À EIN, `deletedAt` s'ajoute à la liste courte : un horodatage d'archivage, sans motif, sans montant.
+  Bancs zero-preuve-ein et l15 : 44/44.
+- Aucun DELETE, aucune policy, aucun role_permissions. La reprouve de LISTE-POSE-33 attend le candidat figé de M2 : @8a5fd65c38 n'est pas encore sur origin.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).

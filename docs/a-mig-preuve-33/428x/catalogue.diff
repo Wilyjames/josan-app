@@ -1,0 +1,17 @@
+98c98
+< F public.app_state_eigen_lesen_ohne(p_spec jsonb, p_wert jsonb, p_roh jsonb) src=f66e79488d5be2aaf85156e5cb657490 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+---
+> F public.app_state_eigen_lesen_ohne(p_spec jsonb, p_wert jsonb, p_roh jsonb) src=48bc10fc4f6e70effe7171b322960eb7 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+103c103
+< F public.app_state_eigen_lesen_trifft(p_e jsonb, p_pfad text[]) src=85034523997046fc089e438a45e2eb24 def=false cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+---
+> F public.app_state_eigen_lesen_trifft(p_e jsonb, p_pfad text[]) src=85034523997046fc089e438a45e2eb24 def=false cfg= acl={postgres=X/postgres,service_role=X/postgres}
+107c107
+< F public.app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean) src=f0154040ce720d4cef1386e7e1a240ed def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+---
+> F public.app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean) src=d5858515a94ce358a4042435305d4312 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+258c258,259
+< F public.app_state_spec_recht(p_recht text) src=ccd5fd43f084ade9626bb4ad31489bee def=false cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+---
+> F public.app_state_spec_pfade(p_regel jsonb) src=5addb7382c900decf113c36a301364f0 def=false cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
+> F public.app_state_spec_recht(p_recht text) src=a0dcd9aaa26c4d1d76e633069ac47d94 def=false cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres}
