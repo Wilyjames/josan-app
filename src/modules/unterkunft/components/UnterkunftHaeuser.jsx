@@ -14,7 +14,7 @@ import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 // échéance (§5D) tient le mois, le versement entre par elle.
 import { unterkunftRepository, unterkunftZahlungRepository } from "../repository.js";
 import { aufenthaltRepository, aufenthaltKuenftig } from "../aufenthaltEntfernen.js";
-import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungPatch, vertragsfelderAusVertrag } from "../anlegenMitVertrag.js";
+import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAenderungPatch, vertragsfelderAusVertrag, vertragsPeriodeFehler } from "../anlegenMitVertrag.js";
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
@@ -351,7 +351,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     if (!u) { setAendern(null); return; }
     const alt = felderVon(u);
     const patch = hausAenderungPatch(alt, aendern, { vertragGesperrt: !!lebenderVertrag(u.id, vertraege) });   // R35 U4″ : un bail vivant ne se réécrit pas d'ici
-    if (!Object.keys(patch).length) { setAendern(null); toast && toast(tt("Nichts geändert")); return; }
+    if (!Object.keys(patch).length) { setAendern(null); toast && toast(tt("Nichts geändert")); return; } const periodeFehler = vertragsPeriodeFehler(alt, patch); if (periodeFehler) { toast && toast(tt(periodeFehler), "err"); return; }   // P069-03 · porte « Ändern » : refus avant écriture, saisie gardée
     try {
       await unterkunftRepository.aendern(aendern.id, patch, akteur);
       // R34 · U4′ : la fiche corrigée qui décrit un bail le pose, une fois.

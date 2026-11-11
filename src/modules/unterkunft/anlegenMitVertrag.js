@@ -111,3 +111,18 @@ export async function unterkunftMitVertragAnlegen(form, akteur) {
     return { unterkunft: u, vertrag: null, vertragFehler: String((e && e.message) || e) };
   }
 }
+
+/** P069-03, porte « Ändern » — TRANCHÉ selon la recommandation (délégation de
+ *  Wilfrid du 10.11) : une correction qui TOUCHE les dates du bail et les
+ *  laisse inversées (bis < von) se refuse AVANT d'écrire, saisie gardée. Une
+ *  correction qui ne touche pas ces dates passe, même sur une fiche ancienne
+ *  déjà inversée : rien n'est bloqué ni réécrit en silence. Pur : le message,
+ *  ou "". */
+export function vertragsPeriodeFehler(alt, patch) {
+  const p = patch || {};
+  if (!("vertragsBeginn" in p) && !("vertragsEnde" in p)) return "";
+  const a = alt || {};
+  const vb = isoTag("vertragsBeginn" in p ? p.vertragsBeginn : a.vertragsBeginn);
+  const ve = isoTag("vertragsEnde" in p ? p.vertragsEnde : a.vertragsEnde);
+  return /^\d{4}-\d{2}-\d{2}$/.test(vb) && /^\d{4}-\d{2}-\d{2}$/.test(ve) && ve < vb ? "Vertragsende liegt vor dem Beginn" : "";
+}
