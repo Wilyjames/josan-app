@@ -169,11 +169,33 @@ Les 10 rouges NEUFS du banc entier du train 30 (avenant 2) ne sont pas comptés 
 | `20261111T100236Z-M2_v18-M2_chef-preuves-y1w8` | M2.chef-preuves | COMPTE v18 train 30 + express 30b (delta rejoué, aucun verdict ne change) |
 | reçu : `20261111T100302Z-A_l-supakv-M2_v18-1bpo` | **de** A.l-supakv | P096-04 corrigée @8310ecf95 — **accusé** avec ma décision sur le banc |
 
+## Delta du train 31 — mes 15 parcours, et les parcours 006 à 085 confiés par mon chef
+
+Tout est détaillé dans **`docs/PREUVES-1111/DELTA-31.md`** (une ligne par faute : correctif, banc, code nu, verdict, pourquoi) et **`docs/PREUVES-1111/v18-codes-nus-31.md`** (les mesures nues, les 242 commits annulés, l'ancestralité vérifiée correctif par correctif).
+
+**Mes 15 parcours (086–100), 80 fautes : 25 PROUVÉES · 2 ROUVERTES (celles déjà rendues au 30) · 33 restent PAS DANS CE TRAIN · 9 ouvertes · 3 décisions · 8 non tranchables (sonde navigateur, pas de banc vitest).**
+Mouvement : **13** « PAS DANS CE TRAIN » deviennent **PROUVÉES**, **5** « ouvertes » sont vertes (corrigées depuis mon relevé), **1 rouverture levée** (P100-09, code nu 0), **aucune régression** parmi les 6 déjà PROUVÉES.
+
+**VERDICT P096-04 (ma bloquante) : reste PAS DANS CE TRAIN, faute toujours en prod.** `8310ecf95` n'est pas ancêtre de `d39850566` (train 32 visé) ; mes deux bancs donnent **1** et **1** sur la tête de prod. Rien à rendre à son propriétaire : sa correction est éprouvée sur sa branche et attend son train.
+
+**Parcours 006–085, 138 fautes : 76 PROUVÉES · 1 ROUVERTE (P073-F4) · 51 restent PAS DANS CE TRAIN · 1 n'est pas une faute (interrupteur AUS : P030-3) · 9 non tranchables par un banc.**
+
+### Ce que ce passage m'a appris (à verser aux leçons de méthode)
+
+3. **Un hash du delta n'est pas forcément le correctif.** Dix rouges auraient été rendus comme rouvertures si je m'étais arrêté à « ancêtre et non annulé » : le hash listé était une **tête de wagon** (`9d7684a035` lot-k, `b566f39087` rev-statistik) ou une **tête d'assemblage** (`8429f3f0c2`), et le vrai correctif, lu dans la colonne « correctif » de la fiche, était hors de l'arbre. **Avant d'accuser, je relis la fiche et je teste le vrai correctif.**
+4. **`TMPDIR` long = Chrome ne démarre pas** (`FATAL … Socket path too long`) et tout un banc navigateur devient rouge. Cinq dossiers de parcours (093, 094, 099, 080, 084) ont été mesurés faux, puis rejoués avec `TMPDIR=/tmp/pwF` : 093 passe à **0**. Désormais je cherche cette ligne dans les sorties avant tout verdict, et `TMPDIR` est court.
+5. **Pour trancher « wagon reverté ou pas », il ne faut pas deviner par le nom de la branche** : `git branch -r --contains` répond « oui » pour toute branche coupée après le train. J'ai construit le jeu **exact** des commits annulés — `git rev-list <fusion>^2 --not <fusion>^1` pour chacun des 16 reverts, **242 commits** — et c'est l'appartenance à ce jeu qui tranche.
+6. **Le nom d'une faute dans un commentaire d'en-tête n'est pas un titre de test** : je ne reconnais un test dédié que sur une ligne qui ouvre un `it`/`test`/`describe`. Sans cette règle, **P096-04** passait pour verte alors que son banc de comportement est rouge.
+
 ## Tête jugée
 
-`fddbebab1e` (`origin/coord/train-ecrans-5` : train 30 en prod + express 30b). Premier passage sur la candidate `2a8b95bc09`, rejoué à l'identique sur `fddbebab1e`.
+**Train 31 : `d39850566`** (`origin/coord/train-ecrans-5` : train 31 en prod `@40295b704` + le manifeste), fusionnée dans `m2/v18-1111` par `git merge`. Avant elle : `fddbebab1e` (`origin/coord/train-ecrans-5` : train 30 en prod + express 30b). Premier passage sur la candidate `2a8b95bc09`, rejoué à l'identique sur `fddbebab1e`.
 
 ## POINT D'ARRÊT
+
+**Passage du train 31 fini : les parcours 006 à 100 sont jugés sur la tête de prod `d39850566`.** `DELTA-31.md` et `v18-codes-nus-31.md` sont poussés ; deux RENDUS envoyés (P073-F4 rouverte ; P100-09 rouverture levée) ; deux écarts de wagon toujours ouverts signalés au coordinateur (lot-k et rev-statistik, dont trois fautes de paie). J'attends le train suivant : `git merge <tête>` (jamais rebase), puis rejeu du delta.
+
+### Passage précédent
 
 **Passage du train 30 et de l'express 30b fini ; j'attends le train 31.** Les 15 parcours (086–100) sont jugés sur la tête de prod `fddbebab1e` ; les 15 fiches `docs/PREUVES-1111/086..100.md`, les relevés bruts `v18-codes-nus.md` et le script `v18-rejouer.sh` sont poussés ; 13 messages envoyés, 1 reçu et accusé.
 **Dernier fait**, 10:25Z : P096-04 (la bloquante) a été corrigée par A.l-supakv (`8310ecf95`, train visé 32) ; j'ai pris son banc PGlite tel quel comme banc de comportement, mesuré **1 sur `fddbebab1e`** et **0 sur `8310ecf95`**, et la faute passe de « ouverte » à **PAS DANS CE TRAIN**. Mon banc de texte reste inchangé et rouge, avec la raison écrite dans `096.md`.
