@@ -29,7 +29,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const SEITE = "/src/__tests__/hotfix-team-css-1111/browser/team.html";
+// LA SCÈNE SUIT L'APP : sous 1000 px la coque du Dispo n'a pas de barre latérale (l'app bâtie à 744 donne un cadre de 716 px
+// sur 744) — c'est `team.html`. Au-dessus, la barre latérale est là et Team n'a que le reste : c'est `rechts.html`, qui la
+// porte (280 px). Sans ce choix, `team.html` à 1024 laisse .shell poser le .main dans sa colonne étroite de 280 px et le banc
+// accuserait la feuille d'une faute qui n'est que celle de la scène. Chaque cas vérifie d'ailleurs qu'il est représentatif.
+const SEITE = (w) => "/src/__tests__/hotfix-team-css-1111/browser/" + (w >= 1000 ? "rechts.html" : "team.html");
 let server, browser, basis;
 const fremd = [];
 
@@ -56,7 +60,7 @@ async function messen(width, height) {
   // l'instrument des écrans (HOTFIX-TEAM-CSS/outils/ecrans.mjs) : une tablette n'est pas un téléphone.
   const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, ...(width < 700 ? { isMobile: true } : {}) });
   await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:") return r.continue(); fremd.push(u.href); return r.abort(); });
-  await page.goto(basis + SEITE);
+  await page.goto(basis + SEITE(width));
   await page.waitForSelector("#komm-maquette.teamapp #left .lh h1, #komm-maquette.teamapp #left h1", { timeout: 90000 });
   await page.waitForTimeout(250);   // le ResizeObserver de KommVollbild pose --team-voll-breite
   const m = await page.evaluate(() => {
@@ -79,7 +83,11 @@ describe("HOTFIX-TEAM-CSS-8 · Team : le titre de la liste tient sur une ligne, 
       expect(m.titel, "le titre de la liste doit exister").not.toBeNull();
       expect(m.zeile, "l'interligne du titre doit se lire").toBeGreaterThan(0);
       // La scène doit ressembler à l'app : à ces tailles la mise en page est à DEUX colonnes (le fil est là), au téléphone à UNE.
-      if (t.zwei) expect(m.chat && m.chat.w > 0, `scène non représentative : #chat ${JSON.stringify(m.chat)} (deux colonnes attendues)`).toBe(true);
+      if (t.zwei) {
+        expect(m.chat && m.chat.w > 0, `scène non représentative : #chat ${JSON.stringify(m.chat)} (deux colonnes attendues)`).toBe(true);
+        // la colonne de la liste doit faire au moins les 320 px que la maison lui donne (l. 446) ; sinon la scène n'est pas l'app
+        expect(m.left && m.left.w >= 300, `scène non représentative : #left ${m.left && m.left.w} px (≥ 300 attendus)`).toBe(true);
+      }
       const zeilen = m.titel.h / m.zeile;
       expect(zeilen,
         `titre « ${m.text} » ${m.titel.w}×${m.titel.h} pour un interligne de ${m.zeile} px = ${zeilen.toFixed(1)} lignes`

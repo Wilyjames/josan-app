@@ -370,7 +370,86 @@ titre « Chats » coupé en deux lignes, 37 × 57 px**, pour la même raison ; e
 doigt**, donc il prend encore de la place au titre sur tablette. Les deux se tiennent : T2 doit être mesuré **avec** le patch 6
 posé, et corrigé en tenant compte des deux. C'est le prochain travail.
 
-## POINT D'ARRÊT (11.11, après la faute 7)
+---
+
+# LE WAGON — je pose moi-même dans l'app (décision de A, 11:27Z) — 11.11.2026
+
+A a tranché (bus `xio9`) : **`src/modules/dispoteam/komm/` est mon terrain** depuis que j'ai repris le poste de
+M1.t-dispoteam ; **personne du compte A n'y écrit** (A.hotfix-bureau et A.hotfix-ma ont l'ordre de ne pas y toucher, pour qu'il
+n'y ait jamais deux mains sur le même fichier) ; et j'**applique moi-même** mes corrections sur ma branche pour le **train
+express 31b**.
+
+Cela lève la consigne de M2 « tu n'écris pas dans l'app : seulement des fichiers neufs ». Je l'écris ici parce que c'est une
+décision, pas un oubli : l'ordre vient du chef de la campagne, il est explicite sur mon terrain, et **si je ne le fais pas
+personne ne le fait**. Je m'y tiens serré : j'écris **uniquement** sous `src/modules/dispoteam/komm/`, je reste sur ma branche
+désignée `m2/hotfix-team-css-1111`, et j'y ai d'abord **fusionné le wagon de M1.t-dispoteam @d620dbcf30** — sans son §55 mes
+patches, écrits contre sa tête, ne s'appliquent pas, et son travail ne doit pas se perdre avec sa fenêtre arrêtée. M2 en a été
+informé dans le même mouvement, avec le moyen de m'arrêter.
+
+# FAUTE HOTFIX-TEAM-CSS-8 — T2 : à 744×1133 le titre de la liste est coupé en cinq lignes d'une lettre
+
+**Reçu de A.hotfix-bureau** (bus `az51`) : « à 744×1133 (iPad mini portrait) le titre de liste "Chats" est coupé au milieu du
+mot sur deux lignes (37×57) ». **Mesuré chez moi, c'est pire** : **34 × 57** en plein écran et **15 × 142** hors plein écran —
+« Chats » sur **cinq lignes, une lettre par ligne**.
+
+**La cause n'est pas une valeur à retoucher, c'est un désaccord entre deux bornes de la maison :**
+
+| | la borne | où |
+|---|---|---|
+| la mise en page passe à **une colonne** | `(max-width:720px),(max-height:520px) and (max-width:1000px)` | `kommRahmen.css:800` et `:822` |
+| la barre de sortie « **téléphone** » (posée SUR la rangée du titre, dont elle fait payer le rembourrage, `--team-voll-breite + 8px`) | `(max-width:760px),(max-height:599px)` | `kommRahmen.css:842`, et la même borne dans `KommVollbild.jsx:20` (`BUREAU = (min-width:761px) and (min-height:600px)`) |
+
+Dans la bande **721–760 px de large** il y a donc **deux colonnes ET la barre téléphone** : la colonne de gauche fait 320 px,
+la barre en prend 105, les deux ronds de la tête 88 — **il reste 15 px au titre**. Aucun téléphone ne mesure 721–760 px de
+large : **seul l'iPad mini en portrait tombe dans ce trou**, et personne ne l'avait mesuré.
+
+**Le remède est celui que la maison écrit déjà**, l. 446-450 : « Sous 1280, la colonne de gauche fait 320–440 : la sortie et ses
+pastilles prennent leur propre rangée au-dessus du titre (le titre garde toute la largeur, rien ne se chevauche). » Il suffit
+que la barre téléphone **s'arrête où s'arrête la mise en page à une colonne** : à 744 la règle de la l. 449 reprend la main et la
+barre passe sur sa propre rangée. **Aucune valeur nouvelle, aucune règle nouvelle**, et **rien ne change pour un téléphone** —
+portrait (≤ 720) comme paysage (≤ 520 de haut et ≤ 1000 de large) : les deux bras de la requête sont **ceux de la mise en page**.
+
+Le texte de la déclaration que KOMM-12 épingle (`komm-12-vollbild-premium.test.js:66`,
+`/\.km-voll\[data-telefon\]\{[^}]*position:absolute/`) est **conservé mot pour mot** : la borne change, la règle non. On ne monte
+jamais une borne de banc.
+
+**Mesuré dans l'app bâtie** (monde de banc, Einsatzleitung, iPad mini, les 7 onglets, deux états, portrait ET paysage) :
+
+| | avant | après |
+|---|---|---|
+| titre « Chats », plein écran, portrait | **34 × 57** (2 lignes) | **122 × 28** (1 ligne) |
+| titre « Chats », hors plein écran, portrait | **15 × 142** (5 lignes) | **122 × 28** (1 ligne) |
+| les six autres onglets, portrait | 530–597 × 28 | 637–685 × 28 (+88 px rendus au titre) |
+| paysage, les 7 onglets | 186–1103 × 28 | **inchangé** (il n'y avait rien à corriger) |
+
+# FAUTE HOTFIX-TEAM-CSS-9 — T3 : les quatre ronds de la rangée de saisie à 40 px
+
+**Reçu de A.hotfix-bureau** (`az51`) : « tactile, toutes tailles tablette : 6 gestes de la barre de Team < 44 px ; "+ Vollbild"
+36 px de haut ». Démêlé au chiffre, à 744×1133, au doigt :
+
+- **« + Vollbild » 36 px** : **déjà réglé** par ma faute 6 — mesuré **97 × 44** (et la sortie **90 × 44**).
+- **les 6 gestes** sont la rangée de saisie. **Cinq** sont les pastilles de type (`Nachricht`, `Empfehlung`, `Verweis`,
+  `Dringend`, `Anhang`) à **30 px** : la maison les a amincies **exprès**, sur la plainte de Wilfrid « cette rangée est très
+  grosse » (`kommRahmen.css:860`, bloc ⑥). **Décision du propriétaire : signalée, pas renversée.**
+- **le sixième** est `#emoBtn`, **40 px de large** — et avec lui ses trois voisins `#attBtn`, `#camBtn`, `.typtog`
+  (`kommRahmen.css:1643`, le redessin façon messagerie). **La maison leur donnait pourtant `var(--tap)` l. 288** ; le redessin
+  l'a écrasé pour l'allure. **Au doigt seulement**, retour à 44 : à la souris l'allure du redessin est intacte, et 44 au doigt
+  est **plus** près de la messagerie dont Wilfrid a demandé l'allure, pas moins.
+
+**Ce qui reste sous 44 px après le wagon, et qui est assumé** :
+
+| | mesuré | pourquoi on n'y touche pas |
+|---|---|---|
+| filtres de rubrique `.chip` (Meldungen, Aufgaben, Anträge, Anforderung, Anfragen) | 32 px de haut | `kommRahmen.css:1570` les pose à 32 **dans** une rangée que la même règle met à 44 : décision du propriétaire |
+| pastilles de type de message | 30 px de haut | décision prise sur la plainte de Wilfrid « très grosse » (l. 860) |
+| trois champs de saisie d'Anfragen | 40 px de haut | **observation rendue à A** : ce ne sont pas des « gestes de la barre », je ne les prends pas de ma seule autorité |
+| chevron de l'en-tête du fil sous 430 px | 40 px | décision de M1 (§55, « 8j8c D »), et sa règle est plus précise que la mienne |
+
+**LE TÉLÉPHONE APRÈS LE WAGON** (app bâtie, 360, 390 et 430, les 7 onglets, deux états) : **0 élément hors du cadre, 0 texte
+coupé sans ellipse, aucun défilement en travers**, et **plus aucune cible sous 44 px hormis les filtres à 32 px**. La sortie du
+plein écran, le menu d'une ligne et les ronds de la tête de liste sont tous à 44.
+
+## POINT D'ARRÊT (11.11, après le wagon : fautes 8 et 9)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
@@ -379,6 +458,13 @@ posé, et corrigé en tenant compte des deux. C'est le prochain travail.
   est RETIRÉ, mon banc h4 reformulé garde la porte. Reste une observation : le titre ne s'aligne pas sur sa colonne.
 - Point **3** (volet droit vide et trop large sur un onglet sans fil) : **fini de mon côté** — patch, banc rouge
   (10 rouges + 4 verts témoins), captures avant/après, RENDU à M1.t-dispoteam.
+- **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites
+  dans `src/modules/dispoteam/komm/` (deux fichiers : `kommRahmen.css`, `KommTeam.jsx`). **merge-tree propre** contre
+  `origin/coord/train-ecrans-5` @d39850566f **et** `origin/a/train-31-assemblage-1111` @40295b7045.
+- Faute **8** (T2 : titre coupé à 744×1133) : **finie** — 34×57 et 15×142 → **122×28**, banc h8 neuf.
+- Faute **9** (T3 : les quatre ronds de la rangée de saisie à 40 px) : **finie** — banc h6 étendu aux 4 tailles de tablette.
+- **Reste à mesurer** : les cinq autres tablettes (iPad 10,2", Air, Pro 11", Pro 12,9", tablette Android), portrait et paysage,
+  UA iPad et Mac+tactile. Aucune n'est en portrait sous 760 px, donc je n'attends pas d'autre T2 ; je le vérifie quand même.
 - Faute **7** (Meldungen et Postfach sans fil) : **finie de mon côté** — patch de deux lignes contre la tête de M1,
   banc h5 passé de 4 rouges sur 14 à **14 verts**, RENDU à A (JSX).
 - **Reçu de A.hotfix-bureau** (az51) : **T2** titre « Chats » coupé à 744×1133 et **T3** gestes sous 44 px au doigt sur

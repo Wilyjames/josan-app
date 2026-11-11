@@ -1,0 +1,6929 @@
+{
+ "ipad-mini": {
+  "portrait:vollbild:chats": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "portrait",
+   "onglet": "chats",
+   "voll_an": true,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "left": {
+    "x": 14,
+    "y": 26,
+    "w": 320,
+    "h": 1093,
+    "r": 334,
+    "u": 1119
+   },
+   "chat": {
+    "x": 346,
+    "y": 26,
+    "w": 372,
+    "h": 1093,
+    "r": 718,
+    "u": 1119
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 471,
+    "y": 217,
+    "w": 123,
+    "h": 103,
+    "r": 594,
+    "u": 320
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes Team / P-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleit"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 27,
+    "w": 318,
+    "h": 52,
+    "r": 333,
+    "u": 79
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 35,
+    "w": 90,
+    "h": 44,
+    "r": 117,
+    "u": 79
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 33,
+    "y": 97,
+    "w": 122,
+    "h": 28,
+    "r": 155,
+    "u": 125
+   },
+   "titel_text": "Chats",
+   "zeilen": 5,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button",
+      "w": 104,
+      "h": 30,
+      "t": "Nachricht"
+     },
+     {
+      "wo": "button",
+      "w": 120,
+      "h": 30,
+      "t": "Empfehlung"
+     },
+     {
+      "wo": "button",
+      "w": 93,
+      "h": 30,
+      "t": "Verweis"
+     },
+     {
+      "wo": "button.urgb",
+      "w": 102,
+      "h": 30,
+      "t": "Dringend"
+     },
+     {
+      "wo": "button.typanh",
+      "w": 94,
+      "h": 30,
+      "t": "Anhang"
+     }
+    ],
+    "ziele_n": 5,
+    "quer": false
+   },
+   "bild": "team-portrait-vollbild-chats-ipad-mini-apres.png"
+  },
+  "portrait:vollbild:bell": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "portrait",
+   "onglet": "bell",
+   "voll_an": true,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 10,
+    "w": 716,
+    "h": 76,
+    "r": 730,
+    "u": 86
+   },
+   "left": {
+    "x": 14,
+    "y": 96,
+    "w": 716,
+    "h": 1023,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 97,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 149
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 105,
+    "w": 90,
+    "h": 44,
+    "r": 117,
+    "u": 149
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 33,
+    "y": 167,
+    "w": 637,
+    "h": 28,
+    "r": 670,
+    "u": 195
+   },
+   "titel_text": "Benachrichtigungen",
+   "zeilen": 1,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 94,
+      "h": 32,
+      "t": "Ungelesen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 113,
+      "h": 32,
+      "t": "Erwähnungen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 87,
+      "h": 32,
+      "t": "Aufgaben"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-portrait-vollbild-meldungen-ipad-mini-apres.png"
+  },
+  "portrait:vollbild:post": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "portrait",
+   "onglet": "post",
+   "voll_an": true,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 10,
+    "w": 716,
+    "h": 76,
+    "r": 730,
+    "u": 86
+   },
+   "left": {
+    "x": 14,
+    "y": 96,
+    "w": 716,
+    "h": 1023,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 97,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 149
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 105,
+    "w": 90,
+    "h": 44,
+    "r": 117,
+    "u": 149
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 33,
+    "y": 167,
+    "w": 685,
+    "h": 28,
+    "r": 718,
+    "u": 195
+   },
+   "titel_text": "Postfach",
+   "zeilen": 0,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [],
+    "ziele_n": 0,
+    "quer": false
+   },
+   "bild": "team-portrait-vollbild-postfach-ipad-mini-apres.png"
+  },
+  "portrait:vollbild:aufg": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "portrait",
+   "onglet": "aufg",
+   "voll_an": true,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 10,
+    "w": 716,
+    "h": 76,
+    "r": 730,
+    "u": 86
+   },
+   "left": {
+    "x": 14,
+    "y": 96,
+    "w": 716,
+    "h": 1023,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 97,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 149
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 105,
+    "w": 90,
+    "h": 44,
+    "r": 117,
+    "u": 149
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 33,
+    "y": 167,
+    "w": 685,
+    "h": 28,
+    "r": 718,
+    "u": 195
+   },
+   "titel_text": "Aufgaben",
+   "zeilen": 2,
+   "uebern": [
+    {
+     "btn": {
+      "x": 107,
+      "y": 381,
+      "w": 241,
+      "h": 44,
+      "r": 348,
+      "u": 425
+     },
+     "row": {
+      "x": 23,
+      "y": 305,
+      "w": 699,
+      "h": 72,
+      "r": 722,
+      "u": 377
+     },
+     "body": {
+      "x": 107,
+      "y": 305,
+      "w": 603,
+      "h": 72,
+      "r": 710,
+      "u": 377
+     },
+     "wrap": {
+      "x": 15,
+      "y": 305,
+      "w": 715,
+      "h": 120,
+      "r": 730,
+      "u": 425
+     }
+    },
+    {
+     "btn": {
+      "x": 107,
+      "y": 513,
+      "w": 241,
+      "h": 44,
+      "r": 348,
+      "u": 557
+     },
+     "row": {
+      "x": 23,
+      "y": 437,
+      "w": 699,
+      "h": 72,
+      "r": 722,
+      "u": 509
+     },
+     "body": {
+      "x": 107,
+      "y": 437,
+      "w": 603,
+      "h": 72,
+      "r": 710,
+      "u": 509
+     },
+     "wrap": {
+      "x": 15,
+      "y": 437,
+      "w": 715,
+      "h": 120,
+      "r": 730,
+      "u": 557
+     }
+    }
+   ],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 99,
+      "h": 32,
+      "t": "Für mich · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 136,
+      "h": 32,
+      "t": "Von mir vergeben"
+     },
+     {
+      "wo": "button.chip",
+      "w": 139,
+      "h": 32,
+      "t": "An Abteilungen · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 3"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-portrait-vollbild-aufgaben-ipad-mini-apres.png"
+  },
+  "portrait:vollbild:antr": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "portrait",
+   "onglet": "antr",
+   "voll_an": true,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 10,
+    "w": 716,
+    "h": 76,
+    "r": 730,
+    "u": 86
+   },
+   "left": {
+    "x": 14,
+    "y": 96,
+    "w": 716,
+    "h": 1023,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 97,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 149
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 105,
+    "w": 90,
+    "h": 44,
+    "r": 117,
+    "u": 149
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 33,
+    "y": 167,
+    "w": 685,
+    "h": 28,
+    "r": 718,
+    "u": 195
+   },
+   "titel_text": "Anträge",
+   "zeilen": 3,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 141,
+      "h": 32,
+      "t": "Zu entscheiden · 3"
+     },
+     {
+      "wo": "button.chip",
+      "w": 81,
+      "h": 32,
+      "t": "Wartet · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 88,
+      "h": 32,
+      "t": "Erledigt · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 5"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-portrait-vollbild-antraege-ipad-mini-apres.png"
+  },
+  "portrait:vollbild:outbox": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "portrait",
+   "onglet": "outbox",
+   "voll_an": true,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 10,
+    "w": 716,
+    "h": 76,
+    "r": 730,
+    "u": 86
+   },
+   "left": {
+    "x": 14,
+    "y": 96,
+    "w": 716,
+    "h": 1023,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 97,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 149
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 105,
+    "w": 90,
+    "h": 44,
+    "r": 117,
+    "u": 149
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 33,
+    "y": 167,
+    "w": 685,
+    "h": 28,
+    "r": 718,
+    "u": 195
+   },
+   "titel_text": "Anforderungen",
+   "zeilen": 0,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 86,
+      "h": 32,
+      "t": "Überfällig"
+     },
+     {
+      "wo": "button.chip",
+      "w": 128,
+      "h": 32,
+      "t": "Heute & morgen"
+     }
+    ],
+    "ziele_n": 3,
+    "quer": false
+   },
+   "bild": "team-portrait-vollbild-anforderung-ipad-mini-apres.png"
+  },
+  "portrait:vollbild:anfr": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "portrait",
+   "onglet": "anfr",
+   "voll_an": true,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 1133,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 10,
+    "w": 716,
+    "h": 76,
+    "r": 730,
+    "u": 86
+   },
+   "left": {
+    "x": 14,
+    "y": 96,
+    "w": 320,
+    "h": 1023,
+    "r": 334,
+    "u": 1119
+   },
+   "chat": {
+    "x": 346,
+    "y": 96,
+    "w": 372,
+    "h": 1023,
+    "r": 718,
+    "u": 1119
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 446,
+    "y": 561,
+    "w": 173,
+    "h": 92,
+    "r": 619,
+    "u": 654
+   },
+   "welcome_text": "Anfragen\nWähle eine Anfrage aus.",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Anfragen / Wähle eine Anfrage aus."
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 97,
+    "w": 318,
+    "h": 52,
+    "r": 333,
+    "u": 149
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 105,
+    "w": 90,
+    "h": 44,
+    "r": 117,
+    "u": 149
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 33,
+    "y": 167,
+    "w": 207,
+    "h": 28,
+    "r": 240,
+    "u": 195
+   },
+   "titel_text": "Anfragen",
+   "zeilen": 2,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "input",
+      "w": 232,
+      "h": 40,
+      "t": "Anfragen durchsuchen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 139,
+      "h": 32,
+      "t": "Abwesenheiten · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 90,
+      "h": 32,
+      "t": "Anträge · 1"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-portrait-vollbild-anfragen-ipad-mini-apres.png"
+  },
+  "portrait:menue:chats": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "portrait",
+   "onglet": "chats",
+   "voll_an": false,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "left": {
+    "x": 14,
+    "y": 143,
+    "w": 320,
+    "h": 976,
+    "r": 334,
+    "u": 1119
+   },
+   "chat": {
+    "x": 346,
+    "y": 143,
+    "w": 372,
+    "h": 976,
+    "r": 718,
+    "u": 1119
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 471,
+    "y": 330,
+    "w": 123,
+    "h": 103,
+    "r": 594,
+    "u": 433
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes Team / P-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleit"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 61,
+    "r": 744,
+    "u": 61
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 584,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 624,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 632,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 672,
+      "u": 50
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 680,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 720,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 143,
+    "w": 318,
+    "h": 52,
+    "r": 333,
+    "u": 195
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 151,
+    "w": 97,
+    "h": 44,
+    "r": 124,
+    "u": 195
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 33,
+    "y": 213,
+    "w": 122,
+    "h": 28,
+    "r": 155,
+    "u": 241
+   },
+   "titel_text": "Chats",
+   "zeilen": 5,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button",
+      "w": 104,
+      "h": 30,
+      "t": "Nachricht"
+     },
+     {
+      "wo": "button",
+      "w": 120,
+      "h": 30,
+      "t": "Empfehlung"
+     },
+     {
+      "wo": "button",
+      "w": 93,
+      "h": 30,
+      "t": "Verweis"
+     },
+     {
+      "wo": "button.urgb",
+      "w": 102,
+      "h": 30,
+      "t": "Dringend"
+     },
+     {
+      "wo": "button.typanh",
+      "w": 94,
+      "h": 30,
+      "t": "Anhang"
+     }
+    ],
+    "ziele_n": 5,
+    "quer": false
+   },
+   "bild": "team-portrait-menue-chats-ipad-mini-apres.png"
+  },
+  "portrait:menue:bell": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "portrait",
+   "onglet": "bell",
+   "voll_an": false,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 137,
+    "w": 320,
+    "h": 76,
+    "r": 334,
+    "u": 213
+   },
+   "left": {
+    "x": 14,
+    "y": 213,
+    "w": 716,
+    "h": 906,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 61,
+    "r": 744,
+    "u": 61
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 584,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 624,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 632,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 672,
+      "u": 50
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 680,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 720,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 213,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 265
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 221,
+    "w": 97,
+    "h": 44,
+    "r": 124,
+    "u": 265
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 33,
+    "y": 283,
+    "w": 637,
+    "h": 28,
+    "r": 670,
+    "u": 311
+   },
+   "titel_text": "Benachrichtigungen",
+   "zeilen": 1,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 94,
+      "h": 32,
+      "t": "Ungelesen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 113,
+      "h": 32,
+      "t": "Erwähnungen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 87,
+      "h": 32,
+      "t": "Aufgaben"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-portrait-menue-meldungen-ipad-mini-apres.png"
+  },
+  "portrait:menue:post": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "portrait",
+   "onglet": "post",
+   "voll_an": false,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 137,
+    "w": 320,
+    "h": 76,
+    "r": 334,
+    "u": 213
+   },
+   "left": {
+    "x": 14,
+    "y": 213,
+    "w": 716,
+    "h": 906,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 61,
+    "r": 744,
+    "u": 61
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 584,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 624,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 632,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 672,
+      "u": 50
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 680,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 720,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 213,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 265
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 221,
+    "w": 97,
+    "h": 44,
+    "r": 124,
+    "u": 265
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 33,
+    "y": 283,
+    "w": 685,
+    "h": 28,
+    "r": 718,
+    "u": 311
+   },
+   "titel_text": "Postfach",
+   "zeilen": 0,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [],
+    "ziele_n": 0,
+    "quer": false
+   },
+   "bild": "team-portrait-menue-postfach-ipad-mini-apres.png"
+  },
+  "portrait:menue:aufg": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "portrait",
+   "onglet": "aufg",
+   "voll_an": false,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 137,
+    "w": 320,
+    "h": 76,
+    "r": 334,
+    "u": 213
+   },
+   "left": {
+    "x": 14,
+    "y": 213,
+    "w": 716,
+    "h": 906,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 61,
+    "r": 744,
+    "u": 61
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 584,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 624,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 632,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 672,
+      "u": 50
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 680,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 720,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 213,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 265
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 221,
+    "w": 97,
+    "h": 44,
+    "r": 124,
+    "u": 265
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 33,
+    "y": 283,
+    "w": 685,
+    "h": 28,
+    "r": 718,
+    "u": 311
+   },
+   "titel_text": "Aufgaben",
+   "zeilen": 2,
+   "uebern": [
+    {
+     "btn": {
+      "x": 107,
+      "y": 497,
+      "w": 241,
+      "h": 44,
+      "r": 348,
+      "u": 541
+     },
+     "row": {
+      "x": 23,
+      "y": 421,
+      "w": 699,
+      "h": 72,
+      "r": 722,
+      "u": 493
+     },
+     "body": {
+      "x": 107,
+      "y": 421,
+      "w": 603,
+      "h": 72,
+      "r": 710,
+      "u": 493
+     },
+     "wrap": {
+      "x": 15,
+      "y": 421,
+      "w": 715,
+      "h": 120,
+      "r": 730,
+      "u": 541
+     }
+    },
+    {
+     "btn": {
+      "x": 107,
+      "y": 629,
+      "w": 241,
+      "h": 44,
+      "r": 348,
+      "u": 673
+     },
+     "row": {
+      "x": 23,
+      "y": 553,
+      "w": 699,
+      "h": 72,
+      "r": 722,
+      "u": 625
+     },
+     "body": {
+      "x": 107,
+      "y": 553,
+      "w": 603,
+      "h": 72,
+      "r": 710,
+      "u": 625
+     },
+     "wrap": {
+      "x": 15,
+      "y": 553,
+      "w": 715,
+      "h": 120,
+      "r": 730,
+      "u": 673
+     }
+    }
+   ],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 99,
+      "h": 32,
+      "t": "Für mich · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 136,
+      "h": 32,
+      "t": "Von mir vergeben"
+     },
+     {
+      "wo": "button.chip",
+      "w": 139,
+      "h": 32,
+      "t": "An Abteilungen · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 3"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-portrait-menue-aufgaben-ipad-mini-apres.png"
+  },
+  "portrait:menue:antr": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "portrait",
+   "onglet": "antr",
+   "voll_an": false,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 137,
+    "w": 320,
+    "h": 76,
+    "r": 334,
+    "u": 213
+   },
+   "left": {
+    "x": 14,
+    "y": 213,
+    "w": 716,
+    "h": 906,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 61,
+    "r": 744,
+    "u": 61
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 584,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 624,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 632,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 672,
+      "u": 50
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 680,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 720,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 213,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 265
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 221,
+    "w": 97,
+    "h": 44,
+    "r": 124,
+    "u": 265
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 33,
+    "y": 283,
+    "w": 685,
+    "h": 28,
+    "r": 718,
+    "u": 311
+   },
+   "titel_text": "Anträge",
+   "zeilen": 3,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 141,
+      "h": 32,
+      "t": "Zu entscheiden · 3"
+     },
+     {
+      "wo": "button.chip",
+      "w": 81,
+      "h": 32,
+      "t": "Wartet · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 88,
+      "h": 32,
+      "t": "Erledigt · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 5"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-portrait-menue-antraege-ipad-mini-apres.png"
+  },
+  "portrait:menue:outbox": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "portrait",
+   "onglet": "outbox",
+   "voll_an": false,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 137,
+    "w": 320,
+    "h": 76,
+    "r": 334,
+    "u": 213
+   },
+   "left": {
+    "x": 14,
+    "y": 213,
+    "w": 716,
+    "h": 906,
+    "r": 730,
+    "u": 1119
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 61,
+    "r": 744,
+    "u": 61
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 584,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 624,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 632,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 672,
+      "u": 50
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 680,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 720,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 213,
+    "w": 715,
+    "h": 52,
+    "r": 730,
+    "u": 265
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 221,
+    "w": 97,
+    "h": 44,
+    "r": 124,
+    "u": 265
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 33,
+    "y": 283,
+    "w": 685,
+    "h": 28,
+    "r": 718,
+    "u": 311
+   },
+   "titel_text": "Anforderungen",
+   "zeilen": 0,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 86,
+      "h": 32,
+      "t": "Überfällig"
+     },
+     {
+      "wo": "button.chip",
+      "w": 128,
+      "h": 32,
+      "t": "Heute & morgen"
+     }
+    ],
+    "ziele_n": 3,
+    "quer": false
+   },
+   "bild": "team-portrait-menue-anforderung-ipad-mini-apres.png"
+  },
+  "portrait:menue:anfr": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "portrait",
+   "onglet": "anfr",
+   "voll_an": false,
+   "fenster": {
+    "w": 744,
+    "h": 1133
+   },
+   "seite": {
+    "h": 1133,
+    "b": 744
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "app": {
+    "x": 0,
+    "y": 127,
+    "w": 744,
+    "h": 1006,
+    "r": 744,
+    "u": 1133
+   },
+   "rail": {
+    "x": 14,
+    "y": 137,
+    "w": 320,
+    "h": 76,
+    "r": 334,
+    "u": 213
+   },
+   "left": {
+    "x": 14,
+    "y": 213,
+    "w": 320,
+    "h": 906,
+    "r": 334,
+    "u": 1119
+   },
+   "chat": {
+    "x": 346,
+    "y": 137,
+    "w": 372,
+    "h": 982,
+    "r": 718,
+    "u": 1119
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 446,
+    "y": 582,
+    "w": 173,
+    "h": 92,
+    "r": 619,
+    "u": 674
+   },
+   "welcome_text": "Anfragen\nWähle eine Anfrage aus.",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Anfragen / Wähle eine Anfrage aus."
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 744,
+    "h": 61,
+    "r": 744,
+    "u": 61
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(255, 255, 255)",
+    "bord": "rgb(28, 32, 39) rgb(28, 32, 39) rgba(0, 0, 0, 0)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 584,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 624,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 632,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 672,
+      "u": 50
+     },
+     "fg": "rgb(28, 32, 39)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 680,
+      "y": 10,
+      "w": 40,
+      "h": 40,
+      "r": 720,
+      "u": 50
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(95, 102, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(255, 255, 255)"
+    }
+   ],
+   "voll": {
+    "x": 15,
+    "y": 213,
+    "w": 318,
+    "h": 52,
+    "r": 333,
+    "u": 265
+   },
+   "voll_knopf": {
+    "x": 27,
+    "y": 221,
+    "w": 97,
+    "h": 44,
+    "r": 124,
+    "u": 265
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 33,
+    "y": 283,
+    "w": 207,
+    "h": 28,
+    "r": 240,
+    "u": 311
+   },
+   "titel_text": "Anfragen",
+   "zeilen": 2,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "input",
+      "w": 232,
+      "h": 40,
+      "t": "Anfragen durchsuchen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 139,
+      "h": 32,
+      "t": "Abwesenheiten · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 90,
+      "h": 32,
+      "t": "Anträge · 1"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-portrait-menue-anfragen-ipad-mini-apres.png"
+  },
+  "paysage:vollbild:chats": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "paysage",
+   "onglet": "chats",
+   "voll_an": true,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "left": {
+    "x": 0,
+    "y": 0,
+    "w": 397,
+    "h": 744,
+    "r": 397,
+    "u": 744
+   },
+   "chat": {
+    "x": 397,
+    "y": 0,
+    "w": 736,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 703,
+    "y": 168,
+    "w": 123,
+    "h": 103,
+    "r": 826,
+    "u": 271
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes Team / P-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleit"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 0,
+    "y": 0,
+    "w": 396,
+    "h": 52,
+    "r": 396,
+    "u": 52
+   },
+   "voll_knopf": {
+    "x": 12,
+    "y": 8,
+    "w": 90,
+    "h": 44,
+    "r": 102,
+    "u": 52
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 18,
+    "y": 70,
+    "w": 216,
+    "h": 28,
+    "r": 234,
+    "u": 98
+   },
+   "titel_text": "Chats",
+   "zeilen": 5,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button",
+      "w": 104,
+      "h": 30,
+      "t": "Nachricht"
+     },
+     {
+      "wo": "button",
+      "w": 120,
+      "h": 30,
+      "t": "Empfehlung"
+     },
+     {
+      "wo": "button",
+      "w": 93,
+      "h": 30,
+      "t": "Verweis"
+     },
+     {
+      "wo": "button.urgb",
+      "w": 102,
+      "h": 30,
+      "t": "Dringend"
+     },
+     {
+      "wo": "button.typanh",
+      "w": 94,
+      "h": 30,
+      "t": "Anhang"
+     }
+    ],
+    "ziele_n": 5,
+    "quer": false
+   },
+   "bild": "team-paysage-vollbild-chats-ipad-mini-apres.png"
+  },
+  "paysage:vollbild:bell": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "paysage",
+   "onglet": "bell",
+   "voll_an": true,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 76,
+    "r": 1133,
+    "u": 76
+   },
+   "left": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 668,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 52,
+    "r": 1133,
+    "u": 128
+   },
+   "voll_knopf": {
+    "x": 12,
+    "y": 84,
+    "w": 90,
+    "h": 44,
+    "r": 102,
+    "u": 128
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 18,
+    "y": 146,
+    "w": 1055,
+    "h": 28,
+    "r": 1073,
+    "u": 174
+   },
+   "titel_text": "Benachrichtigungen",
+   "zeilen": 1,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 94,
+      "h": 32,
+      "t": "Ungelesen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 113,
+      "h": 32,
+      "t": "Erwähnungen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 87,
+      "h": 32,
+      "t": "Aufgaben"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-paysage-vollbild-meldungen-ipad-mini-apres.png"
+  },
+  "paysage:vollbild:post": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "paysage",
+   "onglet": "post",
+   "voll_an": true,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 76,
+    "r": 1133,
+    "u": 76
+   },
+   "left": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 668,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 52,
+    "r": 1133,
+    "u": 128
+   },
+   "voll_knopf": {
+    "x": 12,
+    "y": 84,
+    "w": 90,
+    "h": 44,
+    "r": 102,
+    "u": 128
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 18,
+    "y": 146,
+    "w": 1103,
+    "h": 28,
+    "r": 1121,
+    "u": 174
+   },
+   "titel_text": "Postfach",
+   "zeilen": 0,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [],
+    "ziele_n": 0,
+    "quer": false
+   },
+   "bild": "team-paysage-vollbild-postfach-ipad-mini-apres.png"
+  },
+  "paysage:vollbild:aufg": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "paysage",
+   "onglet": "aufg",
+   "voll_an": true,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 76,
+    "r": 1133,
+    "u": 76
+   },
+   "left": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 668,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 52,
+    "r": 1133,
+    "u": 128
+   },
+   "voll_knopf": {
+    "x": 12,
+    "y": 84,
+    "w": 90,
+    "h": 44,
+    "r": 102,
+    "u": 128
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 18,
+    "y": 146,
+    "w": 1103,
+    "h": 28,
+    "r": 1121,
+    "u": 174
+   },
+   "titel_text": "Aufgaben",
+   "zeilen": 2,
+   "uebern": [
+    {
+     "btn": {
+      "x": 92,
+      "y": 344,
+      "w": 241,
+      "h": 44,
+      "r": 333,
+      "u": 388
+     },
+     "row": {
+      "x": 8,
+      "y": 268,
+      "w": 1117,
+      "h": 72,
+      "r": 1125,
+      "u": 340
+     },
+     "body": {
+      "x": 92,
+      "y": 268,
+      "w": 1021,
+      "h": 72,
+      "r": 1113,
+      "u": 340
+     },
+     "wrap": {
+      "x": 0,
+      "y": 268,
+      "w": 1133,
+      "h": 120,
+      "r": 1133,
+      "u": 388
+     }
+    },
+    {
+     "btn": {
+      "x": 92,
+      "y": 476,
+      "w": 241,
+      "h": 44,
+      "r": 333,
+      "u": 520
+     },
+     "row": {
+      "x": 8,
+      "y": 400,
+      "w": 1117,
+      "h": 72,
+      "r": 1125,
+      "u": 472
+     },
+     "body": {
+      "x": 92,
+      "y": 400,
+      "w": 1021,
+      "h": 72,
+      "r": 1113,
+      "u": 472
+     },
+     "wrap": {
+      "x": 0,
+      "y": 400,
+      "w": 1133,
+      "h": 120,
+      "r": 1133,
+      "u": 520
+     }
+    }
+   ],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 99,
+      "h": 32,
+      "t": "Für mich · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 136,
+      "h": 32,
+      "t": "Von mir vergeben"
+     },
+     {
+      "wo": "button.chip",
+      "w": 139,
+      "h": 32,
+      "t": "An Abteilungen · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 3"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-paysage-vollbild-aufgaben-ipad-mini-apres.png"
+  },
+  "paysage:vollbild:antr": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "paysage",
+   "onglet": "antr",
+   "voll_an": true,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 76,
+    "r": 1133,
+    "u": 76
+   },
+   "left": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 668,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 52,
+    "r": 1133,
+    "u": 128
+   },
+   "voll_knopf": {
+    "x": 12,
+    "y": 84,
+    "w": 90,
+    "h": 44,
+    "r": 102,
+    "u": 128
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 18,
+    "y": 146,
+    "w": 1103,
+    "h": 28,
+    "r": 1121,
+    "u": 174
+   },
+   "titel_text": "Anträge",
+   "zeilen": 3,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 141,
+      "h": 32,
+      "t": "Zu entscheiden · 3"
+     },
+     {
+      "wo": "button.chip",
+      "w": 81,
+      "h": 32,
+      "t": "Wartet · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 88,
+      "h": 32,
+      "t": "Erledigt · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 5"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-paysage-vollbild-antraege-ipad-mini-apres.png"
+  },
+  "paysage:vollbild:outbox": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "paysage",
+   "onglet": "outbox",
+   "voll_an": true,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 76,
+    "r": 1133,
+    "u": 76
+   },
+   "left": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 668,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 0,
+    "y": 76,
+    "w": 1133,
+    "h": 52,
+    "r": 1133,
+    "u": 128
+   },
+   "voll_knopf": {
+    "x": 12,
+    "y": 84,
+    "w": 90,
+    "h": 44,
+    "r": 102,
+    "u": 128
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 18,
+    "y": 146,
+    "w": 1103,
+    "h": 28,
+    "r": 1121,
+    "u": 174
+   },
+   "titel_text": "Anforderungen",
+   "zeilen": 0,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 86,
+      "h": 32,
+      "t": "Überfällig"
+     },
+     {
+      "wo": "button.chip",
+      "w": 128,
+      "h": 32,
+      "t": "Heute & morgen"
+     }
+    ],
+    "ziele_n": 3,
+    "quer": false
+   },
+   "bild": "team-paysage-vollbild-anforderung-ipad-mini-apres.png"
+  },
+  "paysage:vollbild:anfr": {
+   "gefunden": true,
+   "stand": "vollbild",
+   "lage": "paysage",
+   "onglet": "anfr",
+   "voll_an": true,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 744,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 1133,
+    "h": 76,
+    "r": 1133,
+    "u": 76
+   },
+   "left": {
+    "x": 0,
+    "y": 76,
+    "w": 397,
+    "h": 668,
+    "r": 397,
+    "u": 744
+   },
+   "chat": {
+    "x": 397,
+    "y": 76,
+    "w": 736,
+    "h": 668,
+    "r": 1133,
+    "u": 744
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 678,
+    "y": 364,
+    "w": 173,
+    "h": 92,
+    "r": 851,
+    "u": 456
+   },
+   "welcome_text": "Anfragen\nWähle eine Anfrage aus.",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Anfragen / Wähle eine Anfrage aus."
+   },
+   "mainbar": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "color(srgb 0.995765 0.992863 0.985961)"
+    }
+   ],
+   "voll": {
+    "x": 0,
+    "y": 76,
+    "w": 396,
+    "h": 52,
+    "r": 396,
+    "u": 128
+   },
+   "voll_knopf": {
+    "x": 12,
+    "y": 84,
+    "w": 90,
+    "h": 44,
+    "r": 102,
+    "u": 128
+   },
+   "voll_text": "Zurück",
+   "titel": {
+    "x": 18,
+    "y": 146,
+    "w": 285,
+    "h": 28,
+    "r": 303,
+    "u": 174
+   },
+   "titel_text": "Anfragen",
+   "zeilen": 2,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "input",
+      "w": 310,
+      "h": 40,
+      "t": "Anfragen durchsuchen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 139,
+      "h": 32,
+      "t": "Abwesenheiten · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 90,
+      "h": 32,
+      "t": "Anträge · 1"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-paysage-vollbild-anfragen-ipad-mini-apres.png"
+  },
+  "paysage:menue:chats": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "paysage",
+   "onglet": "chats",
+   "voll_an": false,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "left": {
+    "x": 280,
+    "y": 57,
+    "w": 367,
+    "h": 687,
+    "r": 647,
+    "u": 744
+   },
+   "chat": {
+    "x": 647,
+    "y": 57,
+    "w": 486,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 828,
+    "y": 221,
+    "w": 123,
+    "h": 103,
+    "r": 951,
+    "u": 324
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes Team / P-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleit"
+   },
+   "mainbar": {
+    "x": 945,
+    "y": 0,
+    "w": 188,
+    "h": 57,
+    "r": 1133,
+    "u": 57
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1021,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1061,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 969,
+      "y": 9,
+      "w": 44,
+      "h": 40,
+      "r": 1013,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1069,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1109,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    }
+   ],
+   "voll": {
+    "x": 280,
+    "y": 57,
+    "w": 366,
+    "h": 52,
+    "r": 646,
+    "u": 109
+   },
+   "voll_knopf": {
+    "x": 292,
+    "y": 65,
+    "w": 97,
+    "h": 44,
+    "r": 389,
+    "u": 109
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 298,
+    "y": 127,
+    "w": 186,
+    "h": 28,
+    "r": 484,
+    "u": 155
+   },
+   "titel_text": "Chats",
+   "zeilen": 5,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button",
+      "w": 104,
+      "h": 30,
+      "t": "Nachricht"
+     },
+     {
+      "wo": "button",
+      "w": 120,
+      "h": 30,
+      "t": "Empfehlung"
+     },
+     {
+      "wo": "button",
+      "w": 93,
+      "h": 30,
+      "t": "Verweis"
+     },
+     {
+      "wo": "button.urgb",
+      "w": 102,
+      "h": 30,
+      "t": "Dringend"
+     },
+     {
+      "wo": "button.typanh",
+      "w": 94,
+      "h": 30,
+      "t": "Anhang"
+     }
+    ],
+    "ziele_n": 5,
+    "quer": false
+   },
+   "bild": "team-paysage-menue-chats-ipad-mini-apres.png"
+  },
+  "paysage:menue:bell": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "paysage",
+   "onglet": "bell",
+   "voll_an": false,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 280,
+    "y": 57,
+    "w": 367,
+    "h": 64,
+    "r": 647,
+    "u": 121
+   },
+   "left": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 623,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 945,
+    "y": 0,
+    "w": 188,
+    "h": 57,
+    "r": 1133,
+    "u": 57
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1021,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1061,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 969,
+      "y": 9,
+      "w": 44,
+      "h": 40,
+      "r": 1013,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1069,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1109,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    }
+   ],
+   "voll": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 52,
+    "r": 1133,
+    "u": 173
+   },
+   "voll_knopf": {
+    "x": 292,
+    "y": 129,
+    "w": 97,
+    "h": 44,
+    "r": 389,
+    "u": 173
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 298,
+    "y": 191,
+    "w": 775,
+    "h": 28,
+    "r": 1073,
+    "u": 219
+   },
+   "titel_text": "Benachrichtigungen",
+   "zeilen": 1,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 94,
+      "h": 32,
+      "t": "Ungelesen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 113,
+      "h": 32,
+      "t": "Erwähnungen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 87,
+      "h": 32,
+      "t": "Aufgaben"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-paysage-menue-meldungen-ipad-mini-apres.png"
+  },
+  "paysage:menue:post": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "paysage",
+   "onglet": "post",
+   "voll_an": false,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 280,
+    "y": 57,
+    "w": 367,
+    "h": 64,
+    "r": 647,
+    "u": 121
+   },
+   "left": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 623,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 945,
+    "y": 0,
+    "w": 188,
+    "h": 57,
+    "r": 1133,
+    "u": 57
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1021,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1061,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 969,
+      "y": 9,
+      "w": 44,
+      "h": 40,
+      "r": 1013,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1069,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1109,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    }
+   ],
+   "voll": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 52,
+    "r": 1133,
+    "u": 173
+   },
+   "voll_knopf": {
+    "x": 292,
+    "y": 129,
+    "w": 97,
+    "h": 44,
+    "r": 389,
+    "u": 173
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 298,
+    "y": 191,
+    "w": 823,
+    "h": 28,
+    "r": 1121,
+    "u": 219
+   },
+   "titel_text": "Postfach",
+   "zeilen": 0,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [],
+    "ziele_n": 0,
+    "quer": false
+   },
+   "bild": "team-paysage-menue-postfach-ipad-mini-apres.png"
+  },
+  "paysage:menue:aufg": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "paysage",
+   "onglet": "aufg",
+   "voll_an": false,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 280,
+    "y": 57,
+    "w": 367,
+    "h": 64,
+    "r": 647,
+    "u": 121
+   },
+   "left": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 623,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 945,
+    "y": 0,
+    "w": 188,
+    "h": 57,
+    "r": 1133,
+    "u": 57
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1021,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1061,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 969,
+      "y": 9,
+      "w": 44,
+      "h": 40,
+      "r": 1013,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1069,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1109,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    }
+   ],
+   "voll": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 52,
+    "r": 1133,
+    "u": 173
+   },
+   "voll_knopf": {
+    "x": 292,
+    "y": 129,
+    "w": 97,
+    "h": 44,
+    "r": 389,
+    "u": 173
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 298,
+    "y": 191,
+    "w": 823,
+    "h": 28,
+    "r": 1121,
+    "u": 219
+   },
+   "titel_text": "Aufgaben",
+   "zeilen": 2,
+   "uebern": [
+    {
+     "btn": {
+      "x": 372,
+      "y": 389,
+      "w": 241,
+      "h": 44,
+      "r": 613,
+      "u": 433
+     },
+     "row": {
+      "x": 288,
+      "y": 313,
+      "w": 837,
+      "h": 72,
+      "r": 1125,
+      "u": 385
+     },
+     "body": {
+      "x": 372,
+      "y": 313,
+      "w": 741,
+      "h": 72,
+      "r": 1113,
+      "u": 385
+     },
+     "wrap": {
+      "x": 280,
+      "y": 313,
+      "w": 853,
+      "h": 120,
+      "r": 1133,
+      "u": 433
+     }
+    },
+    {
+     "btn": {
+      "x": 372,
+      "y": 521,
+      "w": 241,
+      "h": 44,
+      "r": 613,
+      "u": 565
+     },
+     "row": {
+      "x": 288,
+      "y": 445,
+      "w": 837,
+      "h": 72,
+      "r": 1125,
+      "u": 517
+     },
+     "body": {
+      "x": 372,
+      "y": 445,
+      "w": 741,
+      "h": 72,
+      "r": 1113,
+      "u": 517
+     },
+     "wrap": {
+      "x": 280,
+      "y": 445,
+      "w": 853,
+      "h": 120,
+      "r": 1133,
+      "u": 565
+     }
+    }
+   ],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 99,
+      "h": 32,
+      "t": "Für mich · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 136,
+      "h": 32,
+      "t": "Von mir vergeben"
+     },
+     {
+      "wo": "button.chip",
+      "w": 139,
+      "h": 32,
+      "t": "An Abteilungen · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 3"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-paysage-menue-aufgaben-ipad-mini-apres.png"
+  },
+  "paysage:menue:antr": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "paysage",
+   "onglet": "antr",
+   "voll_an": false,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 280,
+    "y": 57,
+    "w": 367,
+    "h": 64,
+    "r": 647,
+    "u": 121
+   },
+   "left": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 623,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 945,
+    "y": 0,
+    "w": 188,
+    "h": 57,
+    "r": 1133,
+    "u": 57
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1021,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1061,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 969,
+      "y": 9,
+      "w": 44,
+      "h": 40,
+      "r": 1013,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1069,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1109,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    }
+   ],
+   "voll": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 52,
+    "r": 1133,
+    "u": 173
+   },
+   "voll_knopf": {
+    "x": 292,
+    "y": 129,
+    "w": 97,
+    "h": 44,
+    "r": 389,
+    "u": 173
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 298,
+    "y": 191,
+    "w": 823,
+    "h": 28,
+    "r": 1121,
+    "u": 219
+   },
+   "titel_text": "Anträge",
+   "zeilen": 3,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 141,
+      "h": 32,
+      "t": "Zu entscheiden · 3"
+     },
+     {
+      "wo": "button.chip",
+      "w": 81,
+      "h": 32,
+      "t": "Wartet · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 88,
+      "h": 32,
+      "t": "Erledigt · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 5"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-paysage-menue-antraege-ipad-mini-apres.png"
+  },
+  "paysage:menue:outbox": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "paysage",
+   "onglet": "outbox",
+   "voll_an": false,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 280,
+    "y": 57,
+    "w": 367,
+    "h": 64,
+    "r": 647,
+    "u": 121
+   },
+   "left": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 623,
+    "r": 1133,
+    "u": 744
+   },
+   "chat": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome_text": "Ganzes Team",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Ganzes TeamP-Rolle-Master, P-Rolle-Chefin, P-Rolle-Teamleite"
+   },
+   "mainbar": {
+    "x": 945,
+    "y": 0,
+    "w": 188,
+    "h": 57,
+    "r": 1133,
+    "u": 57
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1021,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1061,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 969,
+      "y": 9,
+      "w": 44,
+      "h": 40,
+      "r": 1013,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1069,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1109,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    }
+   ],
+   "voll": {
+    "x": 280,
+    "y": 121,
+    "w": 853,
+    "h": 52,
+    "r": 1133,
+    "u": 173
+   },
+   "voll_knopf": {
+    "x": 292,
+    "y": 129,
+    "w": 97,
+    "h": 44,
+    "r": 389,
+    "u": 173
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 298,
+    "y": 191,
+    "w": 823,
+    "h": 28,
+    "r": 1121,
+    "u": 219
+   },
+   "titel_text": "Anforderungen",
+   "zeilen": 0,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "button.chip",
+      "w": 49,
+      "h": 32,
+      "t": "Alle"
+     },
+     {
+      "wo": "button.chip",
+      "w": 86,
+      "h": 32,
+      "t": "Überfällig"
+     },
+     {
+      "wo": "button.chip",
+      "w": 128,
+      "h": 32,
+      "t": "Heute & morgen"
+     }
+    ],
+    "ziele_n": 3,
+    "quer": false
+   },
+   "bild": "team-paysage-menue-anforderung-ipad-mini-apres.png"
+  },
+  "paysage:menue:anfr": {
+   "gefunden": true,
+   "stand": "menue",
+   "lage": "paysage",
+   "onglet": "anfr",
+   "voll_an": false,
+   "fenster": {
+    "w": 1133,
+    "h": 744
+   },
+   "seite": {
+    "h": 744,
+    "b": 1133
+   },
+   "rahmen": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "app": {
+    "x": 280,
+    "y": 57,
+    "w": 853,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "rail": {
+    "x": 280,
+    "y": 57,
+    "w": 367,
+    "h": 64,
+    "r": 647,
+    "u": 121
+   },
+   "left": {
+    "x": 280,
+    "y": 121,
+    "w": 367,
+    "h": 623,
+    "r": 647,
+    "u": 744
+   },
+   "chat": {
+    "x": 647,
+    "y": 57,
+    "w": 486,
+    "h": 687,
+    "r": 1133,
+    "u": 744
+   },
+   "rechts": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "r": 0,
+    "u": 0
+   },
+   "welcome": {
+    "x": 803,
+    "y": 354,
+    "w": 173,
+    "h": 92,
+    "r": 976,
+    "u": 447
+   },
+   "welcome_text": "Anfragen\nWähle eine Anfrage aus.",
+   "chat_inhalt": {
+    "leer": false,
+    "welcome": true,
+    "faden": false,
+    "text": "Anfragen / Wähle eine Anfrage aus."
+   },
+   "mainbar": {
+    "x": 945,
+    "y": 0,
+    "w": 188,
+    "h": 57,
+    "r": 1133,
+    "u": 57
+   },
+   "mainbar_farbe": {
+    "fg": "rgb(28, 32, 39)",
+    "bg": "rgb(26, 36, 54)",
+    "bord": "rgb(28, 32, 39)",
+    "deckkraft": "1"
+   },
+   "mbts": [
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1021,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1061,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "color(srgb 0.964706 0.941176 0.878431 / 0.22)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 969,
+      "y": 9,
+      "w": 44,
+      "h": 40,
+      "r": 1013,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "r": 0,
+      "u": 0
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(246, 244, 238)"
+    },
+    {
+     "g": {
+      "x": 1069,
+      "y": 9,
+      "w": 40,
+      "h": 40,
+      "r": 1109,
+      "u": 49
+     },
+     "fg": "rgb(246, 240, 224)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "bord": "rgba(0, 0, 0, 0)",
+     "hinter": "rgb(26, 36, 54)"
+    }
+   ],
+   "voll": {
+    "x": 280,
+    "y": 121,
+    "w": 366,
+    "h": 52,
+    "r": 646,
+    "u": 173
+   },
+   "voll_knopf": {
+    "x": 292,
+    "y": 129,
+    "w": 97,
+    "h": 44,
+    "r": 389,
+    "u": 173
+   },
+   "voll_text": "Vollbild",
+   "titel": {
+    "x": 298,
+    "y": 191,
+    "w": 255,
+    "h": 28,
+    "r": 553,
+    "u": 219
+   },
+   "titel_text": "Anfragen",
+   "zeilen": 2,
+   "uebern": [],
+   "ueberlauf": {
+    "raus": [],
+    "raus_n": 0,
+    "abgeschnitten": [],
+    "abgeschnitten_n": 0,
+    "ziele": [
+     {
+      "wo": "input",
+      "w": 280,
+      "h": 40,
+      "t": "Anfragen durchsuchen"
+     },
+     {
+      "wo": "button.chip",
+      "w": 67,
+      "h": 32,
+      "t": "Alle · 2"
+     },
+     {
+      "wo": "button.chip",
+      "w": 139,
+      "h": 32,
+      "t": "Abwesenheiten · 1"
+     },
+     {
+      "wo": "button.chip",
+      "w": 90,
+      "h": 32,
+      "t": "Anträge · 1"
+     }
+    ],
+    "ziele_n": 4,
+    "quer": false
+   },
+   "bild": "team-paysage-menue-anfragen-ipad-mini-apres.png"
+  }
+ },
+ "__fremd": []
+}
