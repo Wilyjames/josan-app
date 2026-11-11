@@ -20587,7 +20587,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
     let zu=false;
     // On ne refuse jamais sur une ignorance : une lecture ratée laisse passer
     // la saisie ordinaire (le verrou du dépôt de paie reste derrière).
-    try{zu=!!(mon&&await Promise.race([Promise.resolve().then(()=>abschlussRepository.istGeschlossen(mon)).catch(err=>{console.warn("[ma] Abschluss-Stand",err);return false;}),new Promise(r=>setTimeout(r,800,false))]));}   // P002-7 : une lecture qui traîne (hors ligne, 10–12 s) est une ignorance — au-delà de 0,8 s la saisie ordinaire passe, le verrou du dépôt de paie reste derrière
+    try{zu=!!(mon&&await Promise.race([(async()=>{try{return await abschlussRepository.istGeschlossen(mon);}catch(err){console.warn("[ma] Abschluss-Stand",err);return false;}})(),new Promise(r=>setTimeout(r,800,false))]));}   // P002-7 : une lecture qui traîne (hors ligne, 10–12 s) est une ignorance — au-delà de 0,8 s la saisie ordinaire passe, le verrou du dépôt de paie reste derrière
     catch(err){console.warn("[ma] Abschluss-Stand",err);}
     if(zu){
       const a=await frage({titel:tt("Monat abgeschlossen — Korrektur anfragen?"),
