@@ -20772,7 +20772,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
     if(notif==="aktiv"){const m=await import("../modules/notifications/push.js");const r=await m.pushProbeSenden({titel:"Josan",text:tt("Benachrichtigungen sind aktiv ✓")}).catch(e=>({ok:false,grund:String((e&&e.message)||e)}));if(r&&r.ok)toast(tt("Testnachricht gesendet — sie kommt gleich aufs Handy."));else{setNotif("inaktiv");toast(tt("Push nicht erreichbar")+(r&&r.grund?" ("+r.grund+")":"")+" — "+tt("bitte erneut einschalten."),"warn");}return;}   /* 09.11 Wilfrid : aktiv → le bouton prouve (notification de test) */
     if(notif==="verweigert"){toast(tt("Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."),"warn");return;}
     // Clause 460 : dire à quoi elle sert AVANT de la demander.
-    const a=await frage({titel:tt("Benachrichtigungen aktivieren"),
+    const a=await frage({titel:tt("Benachrichtigungen aktivieren"),gefahr:false,   /* Vidéo n°28 : allumer les avis n est pas une suppression — « ? » et bouton primaire */
       text:tt("Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist."),
       okLabel:tt("Benachrichtigungen aktivieren")});
     if(!a||(a&&a.ok===false))return;
