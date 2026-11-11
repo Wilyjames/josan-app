@@ -12,6 +12,7 @@
 //  (scripts/rechte/rollen-inventar-bestand.json) wird dafür NICHT erweitert.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import process from "node:process";
 import { jsStellen, bestandLesen } from "../../../scripts/rechte/rollen-inventar.mjs";
 import { berichtAnlageNachgereichtNotifs, berichtGemeldetNotifs } from "../../modules/koordination/logic.js";
 
