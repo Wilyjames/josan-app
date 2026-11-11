@@ -340,7 +340,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       setOffenId(null); setAufgeklappt(null);
       toast && toast(tt("Projekt gelöscht ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
-  }; const projektArchivieren = async () => { const zurueck = !!projekt.archiviert; const a = await frage({ titel: tt(zurueck ? "Projekt aus dem Archiv holen?" : "Projekt archivieren?"), text: projekt.titel || projekt.pnr || projekt.id, details: tt(zurueck ? "Das Projekt erscheint wieder in der Liste, sein LV-Alarm läuft wieder." : "Das Projekt verschwindet aus der Liste und sein LV-Alarm schweigt. Nichts wird gelöscht — „Archiv anzeigen“ holt es zurück."), okLabel: tt(zurueck ? "Zurückholen" : "Archivieren") }); if (!a) return; try { await projekteRepository.aendern(projekt.id, zurueck ? { archiviert: false, archiviertAm: null, archiviertVon: null } : { archiviert: true, archiviertAm: new Date().toISOString(), archiviertVon: akteur || null }, akteur); if (!zurueck) { setOffenId(null); setAufgeklappt(null); } toast && toast(tt(zurueck ? "Projekt zurückgeholt ✓" : "Projekt archiviert ✓")); } catch (e) { toast && toast(e.message, "err"); } };   // audit 10.11 (ln m1, décision Wilfrid) : archiver CACHE, ne supprime jamais, et se défait
+  }; const projektArchivieren = async () => { const zurueck = !!projekt.archiviert; const a = await frage({ titel: tt(zurueck ? "Projekt aus dem Archiv holen?" : "Projekt archivieren?"), text: projekt.titel || projekt.pnr || projekt.id, details: tt(zurueck ? "Das Projekt erscheint wieder in der Liste, sein LV-Alarm läuft wieder." : "Das Projekt verschwindet aus der Liste und sein LV-Alarm schweigt. Nichts wird gelöscht — „Archiv anzeigen“ holt es zurück."), okLabel: tt(zurueck ? "Zurückholen" : "Archivieren"), gefahr: !zurueck }); if (!a) return; try { await projekteRepository.aendern(projekt.id, zurueck ? { archiviert: false, archiviertAm: null, archiviertVon: null } : { archiviert: true, archiviertAm: new Date().toISOString(), archiviertVon: akteur || null }, akteur); if (!zurueck) { setOffenId(null); setAufgeklappt(null); } toast && toast(tt(zurueck ? "Projekt zurückgeholt ✓" : "Projekt archiviert ✓")); } catch (e) { toast && toast(e.message, "err"); } };   // audit 10.11 (ln m1, décision Wilfrid) : archiver CACHE, ne supprime jamais, et se défait
   const erfassen = async (k) => {
     try {
       const n = await projekteRepository.nachtragErfassen({ projektId: projekt.id, ref: k.ref, typ: k.typ,
@@ -844,10 +844,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 onBlur={(e) => { const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
             <label>{tt("Personal (Soll, frei)")}
               <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfProjekt}
-                onBlur={(e) => sollSetzen({ sollPersonal: e.target.value })} /></label>
+                onBlur={(e) => { if (e.target.value !== e.target.defaultValue) sollSetzen({ sollPersonal: e.target.value }); }} /></label>
             <label className="f2">{tt("Anforderungen der Maßnahme (frei)")}
               <input className="inp" defaultValue={projekt.anforderungen || ""} disabled={!darfProjekt}
-                onBlur={(e) => sollSetzen({ anforderungen: e.target.value })} /></label>
+                onBlur={(e) => { if (e.target.value !== e.target.defaultValue) sollSetzen({ anforderungen: e.target.value }); }} /></label>
             {/* ============================================================
                 12.08 · n°92 (suite) — LA PÉRIODE NE SE SAISISSAIT QU'À LA
                 CRÉATION.
@@ -911,8 +911,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               <input className="inp" disabled={!darfProjekt}
                 defaultValue={sollMaterialText(projekt.sollMaterial)}
                 /* audit 11.11 : « Kabel: 1,5 » — la virgule décimale n'est pas un séparateur (eingabe.js) */
-                onBlur={(e) => sollSetzen({ sollMaterial: sollMaterialAusText(e.target.value)
-                  .map((m) => ({ name: m.name, menge: m.menge == null ? 0 : m.menge })) })} /></label>
+                onBlur={(e) => { if (e.target.value !== e.target.defaultValue) sollSetzen({ sollMaterial: sollMaterialAusText(e.target.value)
+                  .map((m) => ({ name: m.name, menge: m.menge == null ? 0 : m.menge })) }); }} /></label>
           </div>
         </div>
       </section>
