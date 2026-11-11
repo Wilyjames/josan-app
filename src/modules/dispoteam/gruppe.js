@@ -70,7 +70,7 @@ export function gruppeNormalisieren(roh, dispoProfiles = {}) {
     const i = inhaltKeys(n.inhalt);
     const von = jeId.get(em(n.von));
     return {
-      ...i, ...(i.zitat && weg.has(i.zitat.id) ? { zitat: { ...i.zitat, text: "", weg: true } } : {}), id: n.id, gruppe: GRUPPE_ID, fromId: em(n.von), from: von ? von.email : "", fromName: von ? von.name : personName("", null, ""),
+      ...i, ...(i.zitat && weg.has(i.zitat.id) ? { zitat: { ...i.zitat, text: "Nachricht zurückgezogen", weg: true } } : {}), id: n.id, gruppe: GRUPPE_ID, fromId: em(n.von), from: von ? von.email : "", fromName: von ? von.name : personName("", null, ""),
       to: [], ts: n.ts, readBy: [],
       ...(zugestellt[n.id] ? { zugestellt: zugestellt[n.id] } : {}), ...(gelesen[n.id] ? { gelesenAm: gelesen[n.id] } : {}),
       ...(reaktionen[n.id] ? { reaktionen: reaktionen[n.id] } : {}),
