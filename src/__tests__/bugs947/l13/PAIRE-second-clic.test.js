@@ -160,11 +160,16 @@ describe("③ erfassen (la route NORMALE, celle d'une maison planifiee)", () => 
     expect(await istVon(e.id)).toBe(900);
   });
 
-  it("SANS clef : 1800 € encaisses pour 900 dus", async () => {
+  // PR-verw-c-05 (r28, 11.11.2026) : le temoin « 1800 encaisses pour 900 » decrivait un defaut que la porte
+  // refuse maintenant — une echeance soldee ne prend un second versement que CONFIRME (surpaye nommee).
+  it("SANS clef : le second versement sur une echeance soldee est refuse ; confirme, il passe (1800)", async () => {
     const u = await hausAnlegen();
     const e = await echeance(u);
     await unterkunftZahlungRepository.erfassen(e.id, { betrag: 900 }, "Banc");
-    await unterkunftZahlungRepository.erfassen(e.id, { betrag: 900 }, "Banc");
+    await expect(unterkunftZahlungRepository.erfassen(e.id, { betrag: 900 }, "Banc"))
+      .rejects.toMatchObject({ code: "bereits_bezahlt" });
+    expect(await istVon(e.id)).toBe(900);
+    await unterkunftZahlungRepository.erfassen(e.id, { betrag: 900, ueberzahlungBestaetigt: true }, "Banc");
     expect(await istVon(e.id)).toBe(1800);
   });
 });
@@ -220,16 +225,27 @@ describe("⑤ LA MOITIE ECRAN — la frappe est HORS DU RENDU, et le lint n'y ch
 
   it("le geste frappe la clef A LA DEMANDE et la passe aux DEUX portes du meme bouton", () => {
     expect(ECRAN).toMatch(/if \(!zahlungRufRef\.current\) zahlungRufRef\.current = neuerZahlungsRuf\(\)/);
+    // r28 (PR-verw-c-05) : le geste a grandi (Ist affiche, confirmation) — la fenetre est le geste ENTIER,
+    // de sa declaration a sa fermeture, plus un nombre de caracteres.
     const geste = ECRAN.slice(ECRAN.indexOf("const zahlungSpeichern"),
-      ECRAN.indexOf("const zahlungSpeichern") + 1400);
+      ECRAN.indexOf("\n  };\n", ECRAN.indexOf("const zahlungSpeichern")));
     // Les deux portes : `erfassen` quand une echeance tient le mois,
     // `zahlungErfassen` sans echeance. Un seul bouton, donc une seule clef.
-    expect((geste.match(/clientRequestId: zahlungRufRef\.current/g) || []).length).toBe(2);
+    // r28 (PR-verw-c-05) : `erfassen` passe par l'aide `einzahlen(zid, betrag, rufKey)`, qui pose
+    // `clientRequestId: rufKey` ; la route d'une echeance unique lui donne LA clef du bouton, la route
+    // repartie en derive une par echeance (`ruf + ":" + t.id`, ruf = la meme clef).
+    expect((geste.match(/clientRequestId: zahlungRufRef\.current/g) || []).length).toBe(1);
+    expect(geste).toMatch(/clientRequestId: rufKey/);
+    expect(geste).toMatch(/einzahlen\(faellig\.id, \+zahlung\.betrag, zahlungRufRef\.current\)/);
+    expect(geste).toMatch(/const ruf = zahlungRufRef\.current;/);
+    expect(geste).toMatch(/einzahlen\(t\.id, t\.betrag, ruf \+ ":" \+ t\.id\)/);
   });
 
   it("la clef est effacee APRES l'await et AVANT rien d'autre — au succes seulement", () => {
+    // r28 (PR-verw-c-05) : le geste a grandi (Ist affiche, confirmation) — la fenetre est le geste ENTIER,
+    // de sa declaration a sa fermeture, plus un nombre de caracteres.
     const geste = ECRAN.slice(ECRAN.indexOf("const zahlungSpeichern"),
-      ECRAN.indexOf("const zahlungSpeichern") + 1400);
+      ECRAN.indexOf("\n  };\n", ECRAN.indexOf("const zahlungSpeichern")));
     const iAwait = geste.lastIndexOf("await unterkunftRepository.zahlungErfassen");
     const iVide = geste.indexOf('zahlungRufRef.current = "";', iAwait);
     const iCatch = geste.indexOf("} catch", iAwait);

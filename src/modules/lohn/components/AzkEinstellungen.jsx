@@ -11,7 +11,7 @@
 //  (Konditionen › Stundenlöhne, grundlohnAm) und die Tagesreferenz (die
 //  ÜZ-Regel, tagesreferenzAm — EINE Referenz, K3 #43 6524555703).
 // ============================================================
-import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { ZAHL_UNLESBAR, zahlUnlesbar } from "./zahlLesbar.js";   // 11.11 · revue lohn2 Z-4
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
@@ -43,7 +43,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
   const [ziel, setZiel] = useState(ZIEL_STANDARD);
   const [ab, setAb] = useState(jetztMonat());
   const [werte, setWerte] = useState(LEER);
-  const [grund, setGrund] = useState("");
+  const [grund, setGrund] = useState(""); const [lesbar, setLesbar] = useState({}); const unlesbar = zahlUnlesbar(lesbar);   // Z-4
   const ma = mitarbeiter.find((m) => String(m.id) === String(ziel)) || null;
   const istStandard = ziel === ZIEL_STANDARD;
   const eingabe = Object.fromEntries(Object.entries(werte).filter(([, v]) => v !== ""));
@@ -55,10 +55,10 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
   const neuLaden = () => queryClient.invalidateQueries({ queryKey: ["nachweis"] });
   const setW = (f) => (e) => setWerte((w) => ({ ...w, [f]: e.target.value }));
 
-  const speichern = async () => {
+  const speichern = async () => { if (unlesbar) return;
     try {
       await azkEinstellungenRepository.setzen({ ziel, name: ma ? ma.name : tt("Standard für alle"), ab, werte: eingabe, grund });
-      setWerte(LEER); setGrund("");
+      setWerte(LEER); setGrund(""); setLesbar({});
       toast && toast(tt("AZK-Einstellung gespeichert ✓"));
       neuLaden();
     } catch (e) { toast && toast(tt(e.message || "Fehler"), "err"); }
@@ -78,7 +78,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
   const zahlFeld = (f, step = "0.5", aus = false) => (
     <label className="fns" key={f}>{tt(AZK_FELDER[f].label)}{" "}
       <ZahlFeld className="inp w-menge" punktIstDezimal={step !== "0.01"} value={werte[f]} disabled={aus}
-        placeholder={eff.werte[f] != null ? zahlDe(eff.werte[f]) : ""} aria-label={tt(AZK_FELDER[f].label)} onChange={setW(f)} />
+        placeholder={eff.werte[f] != null ? zahlDe(eff.werte[f]) : ""} aria-label={tt(AZK_FELDER[f].label)} onGueltig={(g) => setLesbar((x) => ({ ...x, [f]: g }))} onChange={setW(f)} />
     </label>);
   const wahlFeld = (f) => (
     <label className="fns" key={f}>{tt(AZK_FELDER[f].label)}{" "}
@@ -146,7 +146,7 @@ export default function AzkEinstellungen({ sd, toast, drole = null }) {
               <input className="inp" style={{ width: "100%" }} value={grund} placeholder={tt("optional")} onChange={(e) => setGrund(e.target.value)} />
             </label>
             <button className="btn sm" data-testid="azk-einstellung-speichern"
-              disabled={!!pruef.fehler} title={pruef.fehler ? pruef.fehler.map((f) => tt(f)).join(" · ") : ""} onClick={speichern}>
+              disabled={!!pruef.fehler} title={pruef.fehler ? pruef.fehler.map((f) => tt(f)).join(" · ") : ""} onClick={speichern} {...(unlesbar ? { disabled: true, title: tt(ZAHL_UNLESBAR) } : {})}>
               {tt("Ab Monat speichern")}</button>
           </div>
           {pruef.fehler && Object.keys(eingabe).length > 0 && <div className="hint rot" data-testid="azk-einstellung-fehler">{pruef.fehler.map((f) => tt(f)).join(" · ")}</div>}

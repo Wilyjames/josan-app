@@ -73,7 +73,7 @@ export function stundenkontoSoll(sd, ma, einsaetze, standard = STUNDENKONTO_STAN
 export function wochenstundenSetzen(sd, maId, ab, stunden) {
   if (!maId || !TAG_RE.test(String(ab || ""))) return sd;
   const alt = wochenstundenEintraege(sd, maId).filter((e) => e.ab !== ab);
-  const n = stunden === "" || stunden == null ? NaN : Number(String(stunden).replace(",", "."));
+  const n = stunden === "" || stunden == null ? NaN : Number(String(stunden).replace(",", ".")); if (stunden !== "" && stunden != null && !(Number.isFinite(n) && n > 0 && n <= 168)) return sd;   // Z5 (c-lohn1, 11.11) : une saisie hors bornes ne retire pas le réglage existant
   const neu = Number.isFinite(n) && n > 0 && n <= 168 ? [...alt, { ab, stunden: zehntel(n) }].sort((a, b) => a.ab.localeCompare(b.ab)) : alt;
   const alle = { ...((sd && sd.vertragsWochenstunden) || {}) };
   if (neu.length) alle[maId] = neu; else delete alle[maId];

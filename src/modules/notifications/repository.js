@@ -2301,11 +2301,11 @@ export async function schichtenGlockenErledigen(paare) {
 // ============================================================
 /** La BASE d'un avis eventaille : son id prive du suffixe d'adresse. */
 const faecherBasis = (n) => {
-  const an = String((n && n.an) || "");
-  const id = String((n && n.id) || "");
+  const an = String((n && n.an) || ""), id = String((n && n.id) || "");   // parcours 097 (P097-4, tranché) : le profil peut aussi être AU MILIEU de l'id, ou l'id tiré au hasard par `sende`
   if (!an.startsWith("dispo:")) return null;
-  const suffix = ":" + an.slice(6);
-  return id.endsWith(suffix) ? id.slice(0, -suffix.length) : null;
+  const r = an.slice(6), suffix = ":" + r, mitte = ":" + r + ":";
+  if (id.endsWith(suffix)) return id.slice(0, -suffix.length); if (id.includes(mitte)) return id.replace(mitte, ":");
+  return /^nx-\d+-[a-z0-9]+$/.test(id) ? "nx:" + String(n.created_at || "").slice(0, 16) : null;   // nx : seules les copies du MÊME envoi (même minute) se replient
 };
 
 /** La clef de groupe d'un avis eventaille — le MEME fait, dit a plusieurs
