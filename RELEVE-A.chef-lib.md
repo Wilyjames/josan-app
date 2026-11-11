@@ -256,3 +256,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-zero reçoit : P040-02 factures visibles sans droit (AUS suche:rechnungen_nur_recht proposé), 031-F2 paie (cherry-pick 0506a4de31, lohn_minute_streng), P028-1 (a/l-p083 @16008dd935), puis verwaltung-persistenz + r02.
 - revue-b REPRISE zéro : ext21 papierkorb, PR-verw-l-04 (8 Mo de state:dokumente au démarrage), retrait passwortFehlerText (même train que a/u-app1-e-1111 @266ea098ea).
 - q-waechter : finit l instant 5 puis pause (instant 4 en attente de cession).
+- 19:19Z : l-zero reçoit aussi 060-F3 (globalSuche:263, montant sans droit, même AUS que P040-02), P083-F1/F2 (dd0c95ee2), P098-5 (85cd730212). 22 fautes « vertes hors wagon » (M2 wkvo) relayées à chef-train et A. P045-1 : question scharf posée à A. M1 cède l instant 4 (A pas encore). l-refus pressée de rendre sans série large.
