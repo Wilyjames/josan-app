@@ -280,7 +280,7 @@ import { useKoordination } from "../modules/koordination/hooks.js";
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js"; import { assistentCtx, assistentCtxFuer } from "../lib/assistent/assistCtx.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js"; import { radarWertDraussen, verlaufNoetig, VERLAUF_AUS } from "../modules/material/radarWert.js"; import { bilanzBrauchtKraftstoff, bilanz04OhneBerechtigung, BILANZ04_HINWEIS } from "../lib/bilanzKraftstoff.js";   // K3-MATERIAL 11-M1/11-K3 + QCM LOS-R1 C6 (Vereinigung, K3-TRAIN-2)
-import { faul } from "../components/FaulerBildschirm.jsx"; import { menueZentrale, zentraleZiel, gruppeSichtbareAnsichten } from "../modules/gemeinsam/zentralen.js"; import { secIkone } from "../modules/gemeinsam/SecIkone.jsx"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx";
+import { faul } from "../components/FaulerBildschirm.jsx"; import { menueZentrale, zentraleZiel, gruppeSichtbareAnsichten } from "../modules/gemeinsam/zentralen.js"; import { darfPapierkorbLesen } from "../modules/papierkorb/logic.js"; import { secIkone } from "../modules/gemeinsam/SecIkone.jsx"; import LinienIcon from "../modules/gemeinsam/LinienIcon.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl, dateiEntfernen } from "../lib/files.js"; import { rueckmeldung, wartetInSchlange, WARTET_TEXT } from "../lib/ehrlicheRueckmeldung.js"; import { CONF2_KEY } from "../modules/bestaetigung/repository.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » — autorite unique du format */ import { PDF_ACCEPT, nurPdfPruefen } from "../lib/dokument/nurPdf.js"; import { anhangOderOhneNetz, KRANK_AU_OHNE_NETZ_TEXT, KRANK_AU_OHNE_NETZ_GLOCKE } from "../lib/files.js";   /* K1-OFFLINE 02-H3 : la Krankmeldung avec photo part aussi sans réseau */
 // n°241 : les noms des fichiers de paie ont UNE autorite (lib/export/brand.js),
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
@@ -5600,7 +5600,7 @@ function Dispo(props){
           passe la phrase à Josan quand rien ne répond. */}
       {tastenBlatt&&<Tastenblatt allow={allow} onClose={()=>setTastenBlatt(false)}/>}
       {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
-        schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp})))}
+        schirme={[...NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp}))),...(darfPapierkorbLesen(drole)&&allow.includes("dokumente")?[{view:"dokumente",label:"Papierkorb (gelöschte Einträge)",gruppe:"PERSONAL"}]:[])]}   /* 050-F8 (Lot C f103c67cd0, forme M2) : la loupe mène au Papierkorb celui qui peut le lire — aucun droit touché */
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
         favoriten={merkSicht.favoriten} zuletzt={merkSicht.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
