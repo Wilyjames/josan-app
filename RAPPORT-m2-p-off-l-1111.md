@@ -60,3 +60,9 @@ Aucun banc existant modifié, aucune borne montée, aucun fichier de l'app touch
   2. bancs : `npx vitest run src/__tests__/profils-1111/` ; `node scripts/profils-1111/off-l-03-reseau-mort.rouge.mjs` ; `node scripts/profils-1111/off-l-maj.mjs --b-bauen` (code 0 = corrigée → PROUVÉE)
   3. sondes « après » : `off-l-demarrage.mjs --rolle mitarbeiter --cpu 4 --laeufe 3`, `--rolle mitarbeiter --cpu 1`, `--rolle einsatzleiter --cpu 4 --breite 1440` ; `off-l-rejeu.mjs --n 10,100,500 --cpu 1 --laeufe 3` ; `off-l-onglets.mjs --rolle mitarbeiter --cpu 4` ; chacune avec `--aus docs/PROFILS-1111/mesures/off-l-<sonde>-<train>.json`, puis `node scripts/profils-1111/off-l-tableau.mjs docs/PROFILS-1111/mesures` → colonne « après » ci-dessus.
 - Pas fait (passage 2) : onglets des profils Dispo hors ligne (sonde prête : `off-l-onglets.mjs --rolle einsatzleiter --breite 1440`).
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:47Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 1.
+- `off-l-01-file-quadratique.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
+- `off-l-04-coquille-boot-wache.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `off-l-03-reseau-mort.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANK KAPUTT (montage): browserType.launch: Target page, context or browser has been closed ; 
