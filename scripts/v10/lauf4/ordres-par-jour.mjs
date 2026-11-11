@@ -25,6 +25,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { RACINE } from "./geste-schema.mjs";
+import { registreLesen } from "./liens-format.mjs";
 
 const LAUF4 = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
 const lire = (p) => JSON.parse(readFileSync(p, "utf8"));
@@ -32,7 +33,7 @@ const PLAN = lire(join(LAUF4, "DECKUNG-PLAN-LAUF-4.json"));
 const V3 = lire(join(RACINE, "docs", "AUTOPILOT", "VT2609", "DREHBUCH-14-TAGE.json"));
 const LIENS_CHEMIN = [join(LAUF4, "LIENS-LAUF-4.json"), join(RACINE, "docs", "AUTOPILOT", "VT2609", "LIENS-LAUF-4.json")];
 const liensJson = LIENS_CHEMIN.find(existsSync);
-const LIENS = liensJson ? lire(liensJson) : { liens: [] };
+const LIENS = liensJson ? registreLesen(liensJson) : { liens: [] };
 
 /** Les familles que les ordres portent : les trois demandées, plus les écrans sous une seule famille. */
 const FAMILLES_JOUR = ["funktion", "tor-schreiben", "tor-lesen", "ansicht", "ma-tab", "schirm-p5"];
