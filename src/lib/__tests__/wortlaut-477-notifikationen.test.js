@@ -252,8 +252,11 @@ describe("477 · ⑥ ⑦ lecteurs et compteur", () => {
       { ...basis, id: "aufgabe:1:chefin:status", an: "dispo:chefin", gelesen_am: "2026-10-08" },
       { id: "solo", an: "dispo", typ: "x", titel: "Y" },
     ];
-    // le suffixe n'est pas en queue ici (« :status ») : pas de fusion inventée
-    expect(faecherZusammenfassen(l)).toHaveLength(4);
+    // RÉÉCRITURE DÉCLARÉE (A.chef-lib, 11.11.2026) : P097-4 a tranché depuis — le profil peut être AU MILIEU de
+    // l'id (« :lohn: », notifications/repository.js faecherBasis) ; les trois copies du même fait se replient,
+    // « solo » reste seul. Le sens du cas est gardé : un fait éventaillé se lit UNE fois, la copie à traiter passe devant.
+    expect(faecherZusammenfassen(l)).toHaveLength(2);
+    expect(faecherZusammenfassen(l).find((n) => n.typ === basis.typ).id).toBe("aufgabe:1:verwaltung:status");
     const f = [
       { ...basis, id: "k:1:lohn", an: "dispo:lohn", gelesen_am: "2026-10-08" },
       { ...basis, id: "k:1:verwaltung", an: "dispo:verwaltung" },
