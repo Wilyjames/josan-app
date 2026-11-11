@@ -1,0 +1,122 @@
+// =============================================================================
+//  M3.chef-css · 11.11.2026 — SONDE CSS « écran × largeur × thème × profil ».
+//  Local seulement : vite (DEV) + Chromium, harnais ?dev=…, réseau bloqué hors 127.0.0.1.
+//
+//  node scripts/m3-css/sonde.mjs [--profils admin,gf,dispo,buero,ma] [--themes hell,dunkel]
+//        [--breiten 320,360,…] [--views a,b,c] [--sauf-views x,y] [--parallel 3]
+//        [--out m3-css-balayage/roh/<nom>.jsonl]
+//  Une ligne JSON par mesure : {profil, theme, view, breite, cls, …messen()}.
+//  Les écrans d'un profil sont lus dans SON menu latéral (.side [data-view]) ;
+//  le Mitarbeiter (?dev=ma&mid=timon-neuber&welt=ma) dans sa barre d'onglets ([data-anker^="ma-tab-"]).
+// =============================================================================
+import { createServer } from "vite";
+import { chromium } from "playwright";
+import fs from "node:fs";
+import path from "node:path";
+import { messen } from "./messen.js";
+
+const arg = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
+const liste = (k, d) => (arg(k, d) || "").split(",").map((s) => s.trim()).filter(Boolean);
+const PROFILE = {
+  admin: { url: "/?dev=dispo&welt=komm", wahl: "Administrator" },
+  gf: { url: "/?dev=dispo&welt=komm", wahl: "Geschäftsführung" },
+  dispo: { url: "/?dev=dispo&welt=komm", wahl: "Einsatzleitung" },
+  buero: { url: "/?dev=dispo&welt=komm", wahl: "Verwaltung" },
+  ma: { url: "/?dev=ma&mid=timon-neuber&welt=ma", warte: '[data-anker^="ma-tab-"]' },
+};
+const profile = liste("profils", "admin,gf,dispo,buero,ma");
+const themes = liste("themes", "hell,dunkel");
+const breiten = liste("breiten", "320,360,390,412,768,820,1180,1280,1440,1920").map(Number);
+const nurViews = liste("views", "");
+const ohneViews = new Set(liste("sauf-views", ""));
+const PAR = +arg("parallel", "3");
+const OUT = arg("out", "m3-css-balayage/roh/sonde.jsonl");
+const HOEHE = (b) => (b < 500 ? 780 : b < 900 ? 1024 : b < 1300 ? 820 : 900);
+
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
+const schreib = fs.createWriteStream(OUT, { flags: "a" });
+const fremd = [];
+
+const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+await server.listen();
+const basis = "http://127.0.0.1:" + server.httpServer.address().port;
+const browser = await chromium.launch();
+
+async function oeffnen(profil, theme) {
+  const p = PROFILE[profil];
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: theme === "dunkel" ? "dark" : "light", reducedMotion: "reduce" });
+  await ctx.addInitScript((dunkel) => {
+    // Le thème : le réglage de CET appareil (lib/ui-schrift.js, clef josan:anzeige), comme le choix « dunkel » de la personne.
+    try { if (dunkel) localStorage.setItem("josan:anzeige", JSON.stringify({ theme: "dunkel" })); } catch { /* stockage refusé */ }
+    window.__cls = 0;
+    try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true }); } catch { /* pas de layout-shift */ }
+  }, theme === "dunkel");
+  const page = await ctx.newPage();
+  page.setDefaultTimeout(30000);
+  await page.route("**/*", (r) => { const u = new URL(r.request().url()); if (u.hostname === "127.0.0.1" || u.protocol === "data:" || u.protocol === "blob:") return r.continue(); fremd.push(u.href); return r.abort(); });
+  await page.goto(basis + p.url);
+  if (p.wahl) {
+    await page.getByText(p.wahl, { exact: true }).first().click({ timeout: 120000 });
+    await page.waitForSelector(".side [data-view]", { state: "attached", timeout: 120000 });
+  } else {
+    await page.waitForSelector(p.warte, { state: "attached", timeout: 120000 });
+  }
+  await page.waitForTimeout(1500);
+  const ist = await page.evaluate(() => document.documentElement.dataset.theme);
+  if ((theme === "dunkel") !== (ist === "dark")) throw new Error(`thème ${theme} non posé (data-theme=${ist})`);
+  return { ctx, page };
+}
+
+async function viewsVon(page, profil) {
+  if (profil !== "ma") return page.evaluate(() => [...new Set([...document.querySelectorAll(".side [data-view]")].map((e) => e.getAttribute("data-view")))]);
+  // Mitarbeiter : les onglets de la barre du bas (data-tab) ou, à défaut, l'écran d'entrée seul
+  return page.evaluate(() => [...new Set([...document.querySelectorAll('[data-anker^="ma-tab-"]')].map((e) => e.getAttribute("data-anker").slice(7)))]);
+}
+
+async function gehe(page, profil, view) {
+  const ok = await page.evaluate(([profil, view]) => {
+    const el = profil === "ma" ? document.querySelector(`[data-anker="ma-tab-${view}"]`) : document.querySelector(`.side [data-view="${view}"]`);
+    if (!el) return false;
+    el.click(); return true;
+  }, [profil, view]);
+  await page.waitForTimeout(900);
+  await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
+  return ok;
+}
+
+async function lauf(profil, theme) {
+  let { ctx, page } = await oeffnen(profil, theme);
+  let views = await viewsVon(page, profil);
+  if (nurViews.length) views = views.filter((v) => nurViews.includes(v));
+  views = views.filter((v) => !ohneViews.has(v));
+  console.log(`[${profil}/${theme}] ${views.length} écrans`);
+  for (const view of views) {
+    try {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      if (!(await gehe(page, profil, view))) { schreib.write(JSON.stringify({ profil, theme, view, fehler: "introuvable" }) + "\n"); continue; }
+      for (const breite of breiten) {
+        await page.setViewportSize({ width: breite, height: HOEHE(breite) });
+        await page.evaluate(() => { window.__cls = 0; window.scrollTo(0, 0); });
+        await page.waitForTimeout(450);
+        const m = await page.evaluate(messen, { max: 12, vars: breite === breiten[0] });
+        const cls = await page.evaluate(() => Math.round(window.__cls * 1000) / 1000);
+        const pfad = await page.evaluate(() => location.pathname);
+        schreib.write(JSON.stringify({ profil, theme, view, pfad, breite, cls, ...m }) + "\n");
+      }
+    } catch (e) {
+      schreib.write(JSON.stringify({ profil, theme, view, fehler: String(e.message || e).slice(0, 200) }) + "\n");
+      try { await ctx.close(); } catch { /* déjà fermé */ }
+      ({ ctx, page } = await oeffnen(profil, theme));
+    }
+  }
+  await ctx.close();
+}
+
+const jobs = [];
+for (const p of profile) for (const t of themes) jobs.push([p, t]);
+const t0 = Date.now();
+await Promise.all(Array.from({ length: Math.min(PAR, jobs.length) }, async () => { while (jobs.length) { const [p, t] = jobs.shift(); await lauf(p, t); } }));
+schreib.end();
+await browser.close(); await server.close();
+console.log(`fini en ${Math.round((Date.now() - t0) / 1000)} s ; requêtes hors 127.0.0.1 : ${fremd.length}`);
+process.exit(0);

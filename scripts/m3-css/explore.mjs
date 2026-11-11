@@ -1,0 +1,14 @@
+import { createServer } from "vite";
+import { chromium } from "playwright";
+const server = await createServer({ configFile: "vite.config.js", logLevel: "error", server: { port: 0, host: "127.0.0.1", hmr: false } });
+await server.listen(); const basis = "http://127.0.0.1:" + server.httpServer.address().port;
+const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.route("**/*", r => { const u = new URL(r.request().url()); return (u.hostname === "127.0.0.1" || u.protocol === "data:") ? r.continue() : r.abort(); });
+const t0 = Date.now();
+await p.goto(basis + "/?dev=dispo&welt=komm");
+await p.getByText(process.argv[2] || "Administrator", { exact: true }).first().click({ timeout: 90000 });
+await p.waitForSelector(".side [data-view]", { state: "attached", timeout: 90000 });
+console.log("ms", Date.now() - t0);
+console.log(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll(".side [data-view]")].map(e => e.getAttribute("data-view") + "=" + e.textContent.trim().slice(0, 25)))));
+console.log(await p.evaluate(() => [location.pathname, document.documentElement.getAttribute("data-theme"), document.documentElement.className, document.body.className].join(" | ")));
+await b.close(); await server.close();
