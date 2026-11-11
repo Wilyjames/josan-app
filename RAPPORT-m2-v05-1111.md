@@ -73,3 +73,7 @@ Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais re
 
 ## Note
 - Le commit d900cf7950 porte par erreur un pied « Co-Authored-By » avec un nom de modèle. Non réécrit (pas de force-push). Les commits suivants n'en portent plus.
+
+## AVENANT 2 (reçu 04:13Z)
+- Les 10 bancs rouges que A corrige avant le deploy ne sont aucun des miens : rien à changer dans mes verdicts, rien compté rouvert, rien routé.
+- La tête du train 30 ne sera plus 2a8b95bc09. À l'INFO « TRAIN 30 en prod @<tête> » : `git merge <tête>`, `git diff --name-only 2a8b95bc09 <tête>`, rejeu du delta seulement (et des 9 « PAS DANS CE TRAIN » si leur wagon y est).
