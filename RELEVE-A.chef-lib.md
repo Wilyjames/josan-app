@@ -200,3 +200,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - q-waechter 15 bancs datés @298c31059f relu (bancs seuls ; S151 : 2 expect réécrits en berlinTag, même assertion) → A.
 - revue-b @61e23f0860 (AUS schon_unterwegs_streng posé). revue-d en pause @32606c40dc. f19 démarre.
 - 15:35Z : bus calme. Train 31i @50b269f5a7. revue-b @e6cce2e057 (n°51), f19 @4edeb320f1, q-waechter rejeu.
+
+## 15:48Z
+- f19 RENDU 2 @430cf931db relu/relayé (PR-dispo-c-05 MAJEUR, D-1, S-INDEX-08, F23/F27). Reste f19 : P083-F1, revue planung.js, D1-D3 dates.js.
+- revue-d réveillée pour schreibfile.js (D-1) puis fini.
+- revue-b lots 14-15 poussés, RENDU à venir ; 47 fichiers restants.
