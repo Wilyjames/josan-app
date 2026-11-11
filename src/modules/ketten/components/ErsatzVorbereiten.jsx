@@ -37,7 +37,7 @@
 //  LE STATUT EST DANS SA PASTILLE, jamais dans un pictogramme de bouton (le
 //  « faux vert du pictogramme » a déjà coûté une revue).
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { SchrittZurueckziehen } from "./KetteSteuerung.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { OHNE_TUER } from "../../../lib/ketten/kette.js";
 // `KETTEN_SCHRITT_ANKER` n'est PAS importé ici, et c'est voulu : le juge du
@@ -253,9 +253,9 @@ export default function ErsatzVorbereiten({
                         ? SCHIRM_WORT.wiederholen : SCHIRM_WORT.ausfuehren)}
                     </button>)}
                   {!!onSchrittZurueckziehen && stand === "erledigt" && s.umkehrbar && (
-                    <button className="btn-ghost sm" onClick={() => onSchrittZurueckziehen(s.code)}>
-                      {tt(SCHIRM_WORT.zurueckziehen)}
-                    </button>)}
+                    // D-2 (revue 11.11, TRANCHÉ) : la question et le motif obligatoire, comme « Kette abbrechen ».
+                    <SchrittZurueckziehen key={"zurueck-" + s.code} code={s.code} onZurueckziehen={onSchrittZurueckziehen} />
+                  )}
                 </div>
               </div>);
           })}

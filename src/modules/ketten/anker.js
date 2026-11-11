@@ -109,3 +109,9 @@ export const KETTEN_STEUER_ANKER = Object.freeze([
 /** Le bouton de reprise d'une étape en échec : suivi du code de l'étape. En
  *  clair dans le composant aussi (le juge du registre lit les sources). */
 export const KETTEN_WIEDERHOLEN_ANKER = "kette.wiederholen-";
+// 11.11.2026 · revue (D-2) : la question de « Zurückziehen ». Le bouton d'une
+// étape est suivi de son code (en clair dans le composant, comme ci-dessus).
+export const KETTEN_ZURUECK_ANKER = Object.freeze([
+  "kette.zurueckziehen-grund", "kette.zurueckziehen-bestaetigen", "kette.zurueckziehen-abbrechen",
+]);
+export const KETTEN_ZURUECK_KNOPF_ANKER = "kette.zurueckziehen-";

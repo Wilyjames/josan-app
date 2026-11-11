@@ -242,8 +242,8 @@ export default function ErsatzKetteHost({
         onJa={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole }))) : null}
         onSchrittAusfuehren={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
           ketteId: id, schritt: code, von, drole, woche, darfEingeplant }))) : null}
-        onSchrittZurueckziehen={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittZurueckziehen({
-          ketteId: id, schritt: code, grund: tt("Zurückgezogen"), von, drole, woche }))) : null}
+        onSchrittZurueckziehen={id ? mitVerrou(async (code, grund) => nachGeste(await kettenRepository.schrittZurueckziehen({
+          ketteId: id, schritt: code, grund: String(grund == null ? "" : grund).trim(), von, drole, woche }))) : null}
       />
     </div>
   );

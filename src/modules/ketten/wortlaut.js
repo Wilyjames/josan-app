@@ -269,3 +269,16 @@ export const VORBEDINGUNG_WORT = Object.freeze({
   plan_geschrieben: "Ersatz im Wochenplan eingetragen",
   kundenregel_geprueft: "Kundenregel geprüft",
 });
+
+// ============================================================
+//  11.11.2026 · REVUE (D-2, TRANCHÉ) — « ZURÜCKZIEHEN » DEMANDE SON OUI ET SON MOTIF,
+//  comme « Kette abbrechen » : le retour réécrit le Wochenplan ou rappelle
+//  une demande ; un tap égaré ne doit plus le faire, et le Verlauf garde le
+//  vrai motif au lieu du mot fixe « Zurückgezogen ».
+// ============================================================
+export const ZURUECK_WORT = Object.freeze({
+  frage: "Diesen erledigten Schritt wirklich zurückziehen? Was er geschrieben hat, wird zurückgenommen; der Schritt wartet danach wieder auf sein Ja.",
+  grund: "Grund der Rücknahme (Pflicht)",
+  grundFehlt: "Ohne Grund wird nichts zurückgenommen.",
+  ja: "Ja, zurückziehen",
+});

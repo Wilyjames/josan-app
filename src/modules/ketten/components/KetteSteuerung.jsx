@@ -11,7 +11,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { STEUER_WORT, SCHRITT_WORT, STAND_WORT, fehlerText } from "../wortlaut.js";
+import { STEUER_WORT, SCHRITT_WORT, STAND_WORT, fehlerText, SCHIRM_WORT, ZURUECK_WORT } from "../wortlaut.js";
 import { darfKetteSteuern, ketteAbbrechbar, schrittWiederholbarAnzeige } from "../steuerung.js";
 import { definitionVon } from "../../../lib/ketten/repository.js";
 
@@ -106,6 +106,37 @@ export function FehlgeschlageneSchritte({ kette = null, drole = null, laeuft = f
             </div>
           </div>);
       })}
+    </div>);
+}
+
+/** 11.11.2026 · revue (D-2, TRANCHÉ) — « Zurückziehen » d'une étape terminée :
+ *  la question et le motif OBLIGATOIRE, comme « Kette abbrechen ». Le motif
+ *  saisi part à la porte (et au Verlauf) ; sans lui, le « Ja » reste gris. */
+export function SchrittZurueckziehen({ code, laeuft = false, onZurueckziehen }) {
+  const [offen, setOffen] = useState(false);
+  const [grund, setGrund] = useState("");
+  if (typeof onZurueckziehen !== "function") return null;
+  if (!offen) {
+    return (
+      <button type="button" className="btn-ghost sm" data-anker={"kette.zurueckziehen-" + code}
+        disabled={laeuft} onClick={() => setOffen(true)}>{tt(SCHIRM_WORT.zurueckziehen)}</button>);
+  }
+  const fertig = !!grund.trim();
+  return (
+    <div className="hint" role="alertdialog" aria-label={tt(SCHIRM_WORT.zurueckziehen)}>
+      <div className="kf-item-g">{tt(ZURUECK_WORT.frage)}</div>
+      <input className="inp" data-anker="kette.zurueckziehen-grund" value={grund}
+        aria-label={tt(ZURUECK_WORT.grund)} placeholder={tt(ZURUECK_WORT.grund)}
+        onChange={(e) => setGrund(e.target.value)} />
+      {!fertig && <div className="kf-item-g">{tt(ZURUECK_WORT.grundFehlt)}</div>}
+      <div className="kf-lt-akt" style={{ marginTop: 6 }}>
+        <button type="button" className="btn-danger sm" data-anker="kette.zurueckziehen-bestaetigen"
+          disabled={laeuft || !fertig}
+          onClick={async () => { const ok = await onZurueckziehen(code, grund.trim()); if (ok !== false) { setOffen(false); setGrund(""); } }}>
+          {tt(ZURUECK_WORT.ja)}</button>
+        <button type="button" className="btn-ghost sm" data-anker="kette.zurueckziehen-abbrechen"
+          onClick={() => { setOffen(false); setGrund(""); }}>{tt(STEUER_WORT.nein)}</button>
+      </div>
     </div>);
 }
 

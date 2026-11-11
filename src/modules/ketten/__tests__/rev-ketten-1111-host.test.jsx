@@ -81,6 +81,7 @@ beforeEach(async () => {
   _resetDemo();
   await planungRepository.writeWeek(TAG, welt());
   woche = await planungRepository.readWeek(TAG);
+  await sSet("state:antraege", [{ id: "antrag-muster-1", typ: "Urlaub", name: "Karim Muster", von: "2026-10-02", bis: "2026-10-02", status: "genehmigt" }]);
   await sSet("app:stammdaten", { mitarbeiter: [{ id: "ma-karim", name: "Karim Muster" }, { id: "ma-adel", name: "Adel Muster" }] });
   setVerlaufAkteur({ name: VON, drole: DROLE });
 });
@@ -108,5 +109,93 @@ describe("rev-ketten ① le double tap", () => {
     // Le verrou se relâche : le geste suivant n'est pas bloqué pour toujours.
     await schirm(rendre(props())).onJa("bestaetigung_anfordern"); await ruhe();
     expect(spy).toHaveBeenCalledTimes(2);
+  });
+});
+
+// ============================================================
+const { SchrittZurueckziehen } = await import("../components/KetteSteuerung.jsx");
+const { sGet } = await import("../../../lib/storage.js");
+const { KETTEN_ZURUECK_ANKER, KETTEN_ZURUECK_KNOPF_ANKER } = await import("../anker.js");
+
+/** Rend un petit composant à états comme React (registre H, à part de l'hôte). */
+function klein(Comp, p) {
+  let t, n = 0;
+  do { H.schmutzig = false; H.i = 0; H.ei = 0; t = Comp(p); } while (H.schmutzig && ++n < 10);
+  return t;
+}
+const anker = (t, a) => trouve(t, (n) => n.props && n.props["data-anker"] === a);
+const ancresDe = (t, acc = []) => {
+  if (!t || typeof t !== "object") return acc;
+  if (Array.isArray(t)) { t.forEach((x) => ancresDe(x, acc)); return acc; }
+  if (t.props && t.props["data-anker"]) acc.push(t.props["data-anker"]);
+  kinder(t).forEach((x) => ancresDe(x, acc));
+  return acc;
+};
+
+describe("rev-ketten ② D-2 TRANCHÉ : « Zurückziehen » demande son oui et son motif", () => {
+  it("un tap n'envoie rien : il ouvre la question ; sans motif le « Ja » reste gris ; le motif saisi part", async () => {
+    H.st = [];
+    const appels = [];
+    const p = { code: "plan_ersetzen", onZurueckziehen: async (c, g) => { appels.push([c, g]); return true; } };
+    let t = klein(SchrittZurueckziehen, p);
+    const knopf = anker(t, KETTEN_ZURUECK_KNOPF_ANKER + "plan_ersetzen");
+    expect(knopf, "le bouton de l'étape").toBeTruthy();
+    knopf.props.onClick();
+    expect(appels, "le premier tap n'appelle pas la porte").toEqual([]);
+    t = klein(SchrittZurueckziehen, p);
+    expect(anker(t, "kette.zurueckziehen-bestaetigen").props.disabled, "sans motif, pas de Ja").toBe(true);
+    anker(t, "kette.zurueckziehen-grund").props.onChange({ target: { value: "  Fehlbuchung im Plan " } });
+    t = klein(SchrittZurueckziehen, p);
+    expect(anker(t, "kette.zurueckziehen-bestaetigen").props.disabled).toBe(false);
+    for (const a of ancresDe(t)) expect(KETTEN_ZURUECK_ANKER.includes(a), `ancre déclarée : ${a}`).toBe(true);
+    await anker(t, "kette.zurueckziehen-bestaetigen").props.onClick();
+    expect(appels).toEqual([["plan_ersetzen", "Fehlbuchung im Plan"]]);
+    t = klein(SchrittZurueckziehen, p);
+    expect(anker(t, KETTEN_ZURUECK_KNOPF_ANKER + "plan_ersetzen"), "la question se referme").toBeTruthy();
+  });
+
+  it("« Nein » referme sans rien envoyer ; un refus de la porte garde la question ouverte et le motif", async () => {
+    H.st = [];
+    const appels = [];
+    const p = { code: "plan_ersetzen", onZurueckziehen: async (c, g) => { appels.push([c, g]); return false; } };
+    let t = klein(SchrittZurueckziehen, p);
+    anker(t, KETTEN_ZURUECK_KNOPF_ANKER + "plan_ersetzen").props.onClick();
+    t = klein(SchrittZurueckziehen, p);
+    anker(t, "kette.zurueckziehen-abbrechen").props.onClick();
+    t = klein(SchrittZurueckziehen, p);
+    expect(appels).toEqual([]);
+    anker(t, KETTEN_ZURUECK_KNOPF_ANKER + "plan_ersetzen").props.onClick();
+    t = klein(SchrittZurueckziehen, p);
+    anker(t, "kette.zurueckziehen-grund").props.onChange({ target: { value: "Irrtum" } });
+    t = klein(SchrittZurueckziehen, p);
+    await anker(t, "kette.zurueckziehen-bestaetigen").props.onClick();
+    t = klein(SchrittZurueckziehen, p);
+    expect(appels.length).toBe(1);
+    expect(anker(t, "kette.zurueckziehen-grund").props.value, "le motif est gardé").toBe("Irrtum");
+  });
+
+  it("par l'hôte : le motif saisi arrive à la porte et au Verlauf, plus jamais le mot fixe « Zurückgezogen »", async () => {
+    rendre(props()); await ruhe();
+    await schirm(rendre(props())).onErsatzWaehlen("Adel Muster"); await ruhe();
+    await schirm(rendre(props())).onJa("plan_ersetzen"); await ruhe();
+    await schirm(rendre(props())).onSchrittAusfuehren("plan_ersetzen"); await ruhe();
+    const spy = vi.spyOn(K, "schrittZurueckziehen");
+    const ok = await schirm(rendre(props())).onSchrittZurueckziehen("plan_ersetzen", "Fehlbuchung im Plan"); await ruhe();
+    expect(ok).toBe(true);
+    expect(spy.mock.calls[0][0].grund).toBe("Fehlbuchung im Plan");
+    const log = JSON.stringify(await sGet("state:eventlog", []));
+    expect(log).toContain("Fehlbuchung im Plan");
+  });
+
+  it("par l'hôte : sans motif, la porte refuse, l'écran le dit, rien n'est défait", async () => {
+    rendre(props()); await ruhe();
+    await schirm(rendre(props())).onErsatzWaehlen("Adel Muster"); await ruhe();
+    await schirm(rendre(props())).onJa("plan_ersetzen"); await ruhe();
+    await schirm(rendre(props())).onSchrittAusfuehren("plan_ersetzen"); await ruhe();
+    const ok = await schirm(rendre(props())).onSchrittZurueckziehen("plan_ersetzen", "   "); await ruhe();
+    expect(ok).toBe(false);
+    const t = rendre(props());
+    expect(trouve(t, (n) => n.props && n.props["data-anker"] === "kette.host-refus")).toBeTruthy();
+    expect(schirm(t).kette.schritte.find((s) => s.code === "plan_ersetzen").stand).toBe("erledigt");
   });
 });
