@@ -227,7 +227,7 @@ import { beifahrerFuer } from "../lib/smart/beifahrer.js";
 import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
 // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
 // pour la Lage et la bande, la Vorschau RESTREINTE du Mitarbeiter et sa bande.
-import { useErfahrungLageQuellen } from "../modules/erfahrung/hooks.js";
+import { useErfahrungLageQuellen, baustellenDerWoche } from "../modules/erfahrung/hooks.js";
 import { vorschauFuerPerson } from "../lib/smart/vorschauMitarbeiter.js";
 import { beifahrerMitarbeiterBand } from "../lib/smart/beifahrerMitarbeiter.js";
 // 07.10.2026 · SMART v2, lot E — les retenues Kraftstoff proposées, pour « Verbunden ».
@@ -4488,7 +4488,7 @@ function Dispo(props){
   // leurs écrans : aucune requête de plus quand ils ont déjà lu ; une source
   // qui n'a pas répondu se NOMME dans `ungelesen`, elle ne fait pas de phrase.
   const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
-  const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenBaustellen});
+  const wochenKaesten=useMemo(()=>baustellenDerWoche(week),[week]);const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenKaesten});   /* F10a (rev-erfahrung H1) : la Lage reçoit les chantiers AVEC leur client — des noms seuls laissaient toute leçon « Kunde » en « unklar » */
   const vwSchale=useVerwaltung();useEffect(()=>{if(!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole]);   // eslint-disable-line react-hooks/exhaustive-deps -- audit 10.11 Écrans m2 : le catalogue des types (semis + Hausfunktionen nachziehen, idempotent) se pose au démarrage et plus seulement à l'ouverture d'un écran Personal — sinon la pastille « Personal » comptait la Pflicht-Deckung sur un catalogue incomplet (3, puis 29 à l'ouverture). Même porte, mêmes profils (pflegeErlaubt).
   const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});const pflichtMenue=useMemo(()=>brauchtQuelle(drole,["pflichtVorEinsatz"])?pflichtVorEinsatzFuerSchale({verwaltung:vwSchale,stammdaten:data.stammdaten,weeks:data.weeks,jetzt:new Date()}):undefined,[drole,vwSchale,data.stammdaten,data.weeks]);   // 04.11.2026 · AUD-D19-G1-014 : la Lage du propriétaire (Verwaltung) lit la source que le Cockpit GF lisait seul
   const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
