@@ -96,7 +96,7 @@ describe("④ der Leertext behauptet unter einem Filter keine Wochen-Tatsache", 
       expect(w.leerAusgabe, JSON.stringify(f)).not.toMatch(/Woche/);
     }
     const q = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "utf8");
-    expect(q).toContain("worte={kraftstoffArWorte(arNav.filter)}");
+    expect(q).toContain("worteVon={kraftstoffArWorte}");   // HOTFIX bureau ③ : la vue du module passe SON filtre actif aux mots
   });
 });
 

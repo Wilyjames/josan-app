@@ -66,3 +66,22 @@ describe("③ le magasin porte le jour du remboursement avec la carte", () => {
     expect(a.rueckzahlungAm).toBe("2026-11-10T09:00:00Z");
   });
 });
+
+describe("③ la vue : Tag / Woche / Monat, la période et ses groupes", () => {
+  it("rendu : sélecteur de période, ◀ ▶, deux colonnes ; KW 45 montre le Beleg arrivé le 03.11", async () => {
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { default: V } = await import("../components/KraftstoffAusgabeRueckgabe.jsx");
+    const ar = kraftstoffAusgabeRueckgabe(A);
+    const html = renderToStaticMarkup(createElement(V, { ar, heute: "2026-11-04" }));
+    expect(html).toContain('data-anker="kraftstoff.ar-zeitraum"');
+    expect(html).toContain("KW 45 · 02.11.–08.11.2026");
+    expect(html).toContain("Rückgabe (1)");
+    expect(html).toContain("Di 03.11.2026");
+  });
+  it("le Leitstand monte cette vue", async () => {
+    const { readFileSync } = await import("node:fs");
+    const s = readFileSync(new URL("../components/KraftstoffLeitstand.jsx", import.meta.url), "utf8");
+    expect(s).toMatch(/<KraftstoffAusgabeRueckgabe ar=\{ar\}/);
+  });
+});
