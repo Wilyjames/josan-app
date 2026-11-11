@@ -230,16 +230,13 @@ export function nichtStoerenHalten(
 // </nichtstoeren>
 
 // S-EDGE-03 : le compte rendu de plusieurs lignes (un resume, les avis retenus)
-// part par vagues ; chaque ligne garde SON appel (l idempotence est la sienne).
+// part sur MELDE_PARALLEL voies ; chaque ligne garde SON appel (l idempotence
+// est la sienne), et dans une voie les appels se suivent.
 export const MELDE_PARALLEL = 10;
-type Melder = { rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<{ error?: { message: string } | null }> };
-export async function berichten(admin: Melder, zeilen: { id: string; stand: string }[], rest: string[] | null, ergebnis: string | null): Promise<void> {
-  for (let i = 0; i < zeilen.length; i += MELDE_PARALLEL) {
-    await Promise.all(zeilen.slice(i, i + MELDE_PARALLEL).map(async (n) => {
-      const b = await admin.rpc("push_ergebnis_melden", { p_id: n.id, p_stand: n.stand, p_rest: rest, p_ergebnis: ergebnis });
-      if (b.error) console.error("push-dispatch: compte rendu", n.id, b.error.message);
-    }));
-  }
+export function bahnen<T>(zeilen: T[], breite = MELDE_PARALLEL): T[][] {
+  const aus: T[][] = [];
+  (zeilen || []).forEach((z, i) => { (aus[i % breite] = aus[i % breite] || []).push(z); });
+  return aus;
 }
 // Le journal ne porte que l HOTE du service push, jamais l adresse (elle est
 // le secret de l appareil). Une adresse illisible ne fait pas tomber l envoi.
@@ -328,7 +325,12 @@ Deno.serve(async (req) => {
         gehalten++;
         halten.push(n);
       }
-      await berichten(admin, halten, null, NICHT_STOEREN_ERGEBNIS);
+      await Promise.all(bahnen(halten).map(async (bahn) => {
+        for (const n of bahn) {
+          const b = await admin.rpc("push_ergebnis_melden", { p_id: n.id, p_stand: n.stand, p_rest: null, p_ergebnis: NICHT_STOEREN_ERGEBNIS });
+          if (b.error) console.error("push-dispatch: compte rendu", n.id, b.error.message);
+        }
+      }));
       if (!faellig.length) {
         await melden(true, "gesendet", { notifications: gehalten, gesendet: 0, gehalten });
         return json({ ok: true, notifications: gehalten, gesendet: 0, gehalten });
@@ -423,7 +425,16 @@ Deno.serve(async (req) => {
         : ok ? "gesendet"
         : abgelehntHier ? "abgelehnt"
         : "ohne_abo";
-      await berichten(admin, sd.zeilen, rest.length ? rest : null, verdikt);   // S-EDGE-03
+      // S-EDGE-03 : une voie = un sous-ensemble des lignes de la Sendung,
+      // rapporte ligne apres ligne ; les voies partent ensemble.
+      const eineBahn = async (sd: { zeilen: Faellig[] }) => {
+        for (const n of sd.zeilen) {
+          const bericht = await admin.rpc("push_ergebnis_melden",
+            { p_id: n.id, p_stand: n.stand, p_rest: rest.length ? rest : null, p_ergebnis: verdikt });
+          if (bericht.error) console.error("push-dispatch: compte rendu", n.id, bericht.error.message);
+        }
+      };
+      await Promise.all(bahnen(sd.zeilen).map((zeilen) => eineBahn({ zeilen })));
     }
 
     // ⑤ purge, marques, pouls

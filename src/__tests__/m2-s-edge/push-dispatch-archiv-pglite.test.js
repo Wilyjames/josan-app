@@ -55,7 +55,7 @@ describe("S-EDGE-01 · push_abos_archivieren", () => {
     expect(await r("", `has_function_privilege('authenticated', 'public.push_abos_archivieren(uuid[],text)', 'EXECUTE')`)).toBe(false);
     expect(await r("", `has_function_privilege('anon', 'public.push_abos_archivieren(uuid[],text)', 'EXECUTE')`)).toBe(false);
     expect(await r("", `has_function_privilege('service_role', 'public.push_abos_archivieren(uuid[],text)', 'EXECUTE')`)).toBe(true);
-    expect(await r("", `has_table_privilege('authenticated', 'public.push_subscriptions_archiv', 'SELECT')`)).toBe(false);
+    expect((await q(`select count(*)::int n from pg_policies where tablename = 'push_subscriptions_archiv'`))[0].n).toBe(0);   // RLS sans policy : fermée
     expect((await q(`select relrowsecurity x from pg_class where oid = 'public.push_subscriptions_archiv'::regclass`))[0].x).toBe(true);
     expect((await q(`select klasse from public.tabellen_klassen where tabelle = 'push_subscriptions_archiv'`))[0].klasse).toBe("system");
   });

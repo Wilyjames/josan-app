@@ -52,7 +52,7 @@ export function neuerClient(welt, key, opts) {
   const from = (tabelle) => {
     const a = { tabelle, op: "select", spalten: "*", filter: [], daten: null, optionen: null, zurueck: null, einzel: false };
     const exec = () => messen("from:" + tabelle, async () => {
-      welt.log.push({ art: "from", wer, tabelle, op: a.op, spalten: a.spalten, filter: a.filter.map((f) => f.join(" ")), daten: a.daten });
+      welt.log.push({ art: "from", wer, tabelle, op: a.op, spalten: a.spalten, filter: [...a.filter], daten: a.daten });
       const h = (welt.tabellen || {})[tabelle];
       const r = h ? await h(a, wer) : { data: [], error: null };
       if (a.einzel) return { data: Array.isArray(r.data) ? (r.data[0] ?? null) : (r.data ?? null), error: r.error ?? null, count: r.count };
@@ -69,7 +69,7 @@ export function neuerClient(welt, key, opts) {
       then(res, rej) { return exec().then(res, rej); },
     };
     for (const m of ["eq", "neq", "in", "is", "not", "or", "gt", "gte", "lt", "like", "ilike", "order", "limit", "range"])
-      q[m] = (...x) => { a.filter.push([m, ...x.map((v) => (typeof v === "string" ? v : JSON.stringify(v)))]); return q; };
+      q[m] = (...x) => { a.filter.push([m, ...x.map((v) => (typeof v === "string" ? v : JSON.stringify(v)))].join(" ")); return q; };
     return q;
   };
   return {
