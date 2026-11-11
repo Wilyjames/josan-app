@@ -136,6 +136,14 @@
       "koerper:app_state_stammdaten_adresse_nur_recht_an()",
       "koerper:app_state_stammdaten_adresse_recht_offen()"
     ],
+    "20261111428900": [
+      "funktion:app_state_stammdaten_loehne_entfernen_lohn_an()",
+      "funktion:app_state_stammdaten_loehne_weg(p_gk text, p_alt jsonb, p_neu jsonb)",
+      "koerper:app_state_feldprojektion_garde()",
+      "koerper:app_state_ma_r32_feld(p_key text, p_voll jsonb, p_aus jsonb)",
+      "koerper:app_state_stammdaten_loehne_entfernen_lohn_an()",
+      "koerper:app_state_stammdaten_loehne_weg(p_gk text, p_alt jsonb, p_neu jsonb)"
+    ],
     "20261111430000": [
       "funktion:schicht_nach_versand_streng_an()",
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
