@@ -55,3 +55,20 @@ Aucune.
 - Bancs après fusion : `npx vitest run src/modules/notifications` 77 fichiers, 670 passed — code 0 ; `npx eslint src/modules/notifications` — code 0.
 - Lots prioritaires : C et J contiennent seulement `a/mod-notifications-1111` (aucun commit propre dans notifications) ; `git merge-tree` rev × lot C, rev × lot J : propres.
 - POINT D'ARRÊT : wagon rendu à A ; suite = deuxième revue (collisions lu sur deux appareils / compteur temps réel / double envoi, lenteur, RLS-index-N+1, CSS 390/820/1440).
+
+## SAUVEGARDE §8 (11.11 ~09:05Z) — POINT D'ARRÊT pour la session qui reprend
+- Rien en cours non commité ; aucun code changé depuis le RENDU du wagon (bus 20261111T035503Z-M1_t-notif-A-n806, tête ae0164ec6a, 670 tests verts, eslint 0). VERDICT de A pas encore reçu.
+- Fichiers gelés : aucun dans notifications (lots C et J ne portent que `a/mod-notifications-1111`, sans commit propre) ; consigne du chef : avant d'écrire un fichier, `git log --oneline <merge-base>..origin/a/lot-c-sid-1111 -- <fichier>`.
+- Consigne §7 reçue : aucun commit avec « Co-Authored-By » ni nom de modèle (mes commits n'en portent pas).
+- BOÎTE NON TRAITÉE (6 messages, AUCUN ack posé — à lire avec `bus.mjs voir --id`, corriger, puis ack) :
+  1. 20261111T041703Z-M2_s-komm-M1_t-notif-gwuz — HAUTE — FAUTE S-KOMM-21 repository.js:1310 (`_lesen` lit la ligne d'une collègue)
+  2. 20261111T041555Z-M2_s-index-M1_t-notif-b6ny — FAUTE S-INDEX-05 repository.js:1269 (lecture de la cloche non bornée)
+  3. 20261111T040513Z-A_u-app2-M1_t-notif-gr6g — FAUTE P087-F6 (hinweisMitBaustelle + prop wochen ; App.jsx:5580 prête chez A.u-app2)
+  4. 20261111T040534Z-A_q-f22b-M1_t-notif-jjaa — FAUTE F22b eslint notifications : 4 erreurs (mon `npx eslint src/modules/notifications` rend 0 : comparer la commande)
+  5. 20261111T085306Z-M1_r16a-M1_t-notif-126j — FAUTE P047-F4 (info non lue estompée comme close)
+  6. 20261111T090149Z-M1_r17b-M1_t-notif-xa4x — FAUTE V-24 (dates ISO dans la cloche)
+- 2e revue, constat NON corrigé (collisions / temps réel), à trancher puis corriger avec banc rouge :
+  · En prod (read_from.notifications = tables, notifications:kv = aus) la table `notifications` n'est plus dans la publication realtime (migration 20261105030400, canal `tabellen_rt` éteint, `starteTabellenRealtime` n'a plus d'appelant). `glockeNetzIntervall` (hooks.js:32) ne regarde que `app_state_rt` : canal vivant → aucune relecture. Une cloche posée par un autre, ou un « lu » posé sur un 2e appareil, n'arrive donc sur un écran ouvert que par : push reçu app ouverte (`push-eingang`), retour au premier plan, ou le filet de 2 min (`lib/versionsTout.js`). Sans push : jusqu'à 2 min (Wortlaut 526 ② voulait la cloche « echtzeit »).
+  · Piste dans mes fichiers : en mode tables, appliquer le filet de 20 s même canal vivant (lecture incrémentale `zeilenSeit`, 1 requête courte) — coût d'egress à mesurer avant (pour Dispo : + `state:hinweise` et `state:notifstatus` à chaque tour). Non tranché, rien écrit.
+  · Vérifié BON : le « lu » par profil (RPC `glocke_lesestand`) touche `updated_at` de la ligne par trigger, la lecture incrémentale le voit ; double tap couvert par l'audit.
+- Reste de la 2e revue non commencé : lenteur longue liste (NotificationCenter), RLS/index/N+1, CSS 390/820/1440 au Playwright.
