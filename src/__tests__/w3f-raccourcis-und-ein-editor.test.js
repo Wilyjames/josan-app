@@ -114,7 +114,7 @@ describe("W3f (B) · la Pausenregel ne s'écrit que dans Konditionen", () => {
   });
   it("le lien vers un onglet traverse `oeffneZiel` après la garde de droits", () => {
     const i = APP.indexOf("const oeffneZiel=(z)=>{");
-    const garde = APP.indexOf("if(z.view&&!go(z.view))return;", i);
+    const garde = APP.indexOf("if(z.view&&!go(z.view))return false;", i)   /* LOT C 11.11 (P083-F1) : le refus se REND (false) — même garde, même place */;
     const tab = APP.indexOf("if(z.view&&z.tab)setTabZiel(tabZielFuer(z.view,z,allow));", i);
     expect(garde).toBeGreaterThan(i);
     expect(tab).toBeGreaterThan(garde);

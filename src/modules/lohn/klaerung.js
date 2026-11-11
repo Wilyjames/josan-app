@@ -492,7 +492,7 @@ const _roh = {
     const schon = offeneFaelle(alt).find((x) => x.name === clean(name)
       && (x.monat || "") === (clean(monat) || "") && (x.schicht || "") === (clean(schicht) || "")
       && x.grund === clean(grund));
-    if (schon) return schon; const fallId = rid(), nm = clean(monat) || isoDay(new Date()).slice(0, 7), lokal = naechsteNummer(alt, nm);   // paie E3 : l'id d'abord — la RPC est idempotente par cas
+    if (schon) return schon; const fallId = rid(), nm = clean(monat) || isoDay(new Date()).slice(0, 7), lokal = await fallNummerVergeben(alt, nm, [clean(name), clean(schicht), clean(grund)]);   // paie E3 : l'id d'abord — la RPC est idempotente par cas
     const f = { id: fallId, name: clean(name), monat: clean(monat) || "",
       schicht: clean(schicht) || "", grund: clean(grund),
       // Le numéro naît AVEC le cas — jamais recalculé ensuite.
@@ -521,7 +521,7 @@ const _roh = {
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
-    if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben");
+    if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben"); if (f.verworfen) throw new Error(tt("Fall verworfen")); if (f.status === "geklärt") throw new Error("Inzwischen entschieden (Status: geklärt) — bitte neu laden");   // PR-gf-c-09 (11.11) : un cas décidé ne retombe pas en « Frage gesendet » depuis un écran périmé
     // ============================================================
     //  24.10.2026 · GATE SWEEP ① — LA MÊME QUESTION REJOUÉE RÉÉCRIVAIT SON
     //  HEURE. L'id déterministe de la cloche (plus bas) empêchait le second
@@ -609,7 +609,7 @@ const _roh = {
     // fichier (« Der Fall ist bereits verworfen », « … ist nicht verworfen »)
     // disent autre chose. Inventer une phrase neuve qui redit ce qu'une clef
     // traduite dit déjà serait une dette inutile.
-    if (f.verworfen) throw new Error(tt("Fall verworfen"));
+    if (f.verworfen) throw new Error(tt("Fall verworfen")); if (f.status === "geklärt" && f.entscheidung === clean(entscheidung)) return f;   // PR-lohn-c-03 / PR-gf-c-09 (11.11) : le même « geklärt » rejoué n'écrit pas deux fois
     const neu = { ...f, entscheidung: clean(entscheidung),
       geklaertVon: akteur || "Lohn", geklaertTs: new Date().toISOString(),
       status: "geklärt" };
@@ -707,7 +707,7 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.verworfen) throw new Error(tt("Der Fall ist bereits verworfen"));
-    if (f.status === FREI) throw new Error(tt("Bereits für Lohn freigegeben"));
+    if (f.status === FREI) throw new Error(tt("Bereits für Lohn freigegeben")); const erwartet = arguments.length > 5 ? arguments[5] : null; if (erwartet != null && f.status !== erwartet) throw new Error("Der Fall wurde inzwischen bearbeitet (Status: " + f.status + ") — bitte neu laden");   // PR-lohn-c-04 (11.11) : l'écran dit le statut qu'il a vu (6e argument, hors signature : le Wächter des portes la garde à 5) ; écarter un cas « geklärt » reste permis quand on le voit (S166-7)
     const mv = await monatVerriegelt(f.monat);
     if (mv) throw new Error(mv);
     const jetzt = new Date().toISOString();

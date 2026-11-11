@@ -40,7 +40,9 @@ describe("EXT-12 · Uhrzeit-Formatfehler sichtbar am Feld", () => {
   });
 
   it("② le juge et le cadre rouge sont inchangés", () => {
-    expect(BLOC).toContain("const ok=!clean(D.uhrzeit)||/^\\s*\\d{1,2}[:.]\\d{2}\\s*-\\s*\\d{1,2}[:.]\\d{2}\\s*$/.test(D.uhrzeit);");
+    // LOT C 11.11 (P061-2 / P091-4 / P031-F2) : le juge borne les heures (0–23, 24:00 en fin), les minutes (0–59),
+    // refuse la durée nulle et prend le tiret long — même forme, même place ; comportement : lot-c-app-1111/p061-2-….
+    expect(BLOC).toContain('const ok=!clean(D.uhrzeit)||(m=>!!m&&+m[1]<24&&+m[2]<60&&((+m[3]<24&&+m[4]<60)||(+m[3]===24&&+m[4]===0))&&!(+m[1]===+m[3]&&+m[2]===+m[4]))(/^\\s*(\\d{1,2})[:.](\\d{2})\\s*[-–]\\s*(\\d{1,2})[:.](\\d{2})\\s*$/.exec(D.uhrzeit||""));');
     expect(BLOC).toContain("style={ok?undefined:{borderColor:C.red,boxShadow:`0 0 0 2px ${C.red}33`}}");
     expect(BLOC).toContain('onCommit={(v)=>setDay(bi,d,"uhrzeit",v)}');
   });

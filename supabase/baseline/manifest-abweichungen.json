@@ -72,6 +72,12 @@
     ],
     "20261111107100": [],
     "20261111109000": [],
+    "20261111208000": [
+      "funktion:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
+      "funktion:chat_nebendaten_an()",
+      "koerper:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
+      "koerper:chat_nebendaten_an()"
+    ],
     "20261111420400": [
       "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)"
     ],
