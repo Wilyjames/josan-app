@@ -536,3 +536,49 @@ Le contenu de l'accusé est exact et vérifié (la faute est bien corrigée par 
 ## POINT D'ARRÊT (11.11 09:48Z)
 Sur la journée : **48 accusés** au nom de A (dont **1 hors mandat**, signalé ci-dessus), **6 VERDICTS** + **1 URGENT** + **1 INFO d'écart** sur le bus au nom de A ou sous ma plume, **20 RENDU** à A.chef-train. Branche propre, tout poussé.
 **En attente** : (1) **S-KOMM-01 toujours pas fondu** — ni `b0102d51b` ni `c1bbb90bf` ancêtres de `438d2d57bf`, `421000` absente de l'arbre ; dit trois fois ; (2) le chef doit trancher sur mon mandat ; (3) les deux fiches d'interrupteur de c-lohn1 ; (4) les bancs voisins avec codes nus réclamés à u-app2, r29-2, l-storage, s-edge.
+
+## 19. CORRECTION — **S-KOMM-01 EST FONDU**, et deux erreurs de méthode de ma part
+
+Le chef a corrigé ma file à 09:46Z, et il avait raison. Vérifié ici :
+- `20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql` **est dans l'arbre de `438d2d57bf`** (contrôle par nom exact) ;
+- par **patch-id** : `b0102d51b1` → **`aeb5cc6c06`**, `c1bbb90bfd` → **`464ba6ffab`**. Le cherry-pick a bien été posé.
+
+### Mes deux erreurs, nommées
+1. **`is-ancestor` ne voit pas un cherry-pick.** Mon outil ne testait que l'ascendance, donc un wagon posé par cherry-pick ressortait « pas dedans ». **Corrigé** : `fondu.sh` teste l'ancêtre **puis** le patch-id contre un index des 768 commits de la tête.
+2. **Pire, et c'est la même faute que celle du matin.** Mon « 421000 absente de l'arbre » venait d'un `grep 421000` qui matchait `2026072[4210000]_p9l_ln_zustaendigkeit.sql` — **une autre migration**, par sous-chaîne à travers la date. Et je n'ai pas refait le contrôle sur `438d2d57bf` : je l'avais fait sur `8ed29c2c90`, où 421000 était réellement absente, et **j'ai reporté la conclusion d'une tête à l'autre**. C'est exactement l'erreur du `63286234f1` ce matin. **Deux fois dans la journée**, et j'ai répété « pas fondu » trois fois avec insistance sur cette base.
+**Corrigé** : les noms de migration se comparent par **nom exact** (`comm` sur les deux `git ls-tree`), jamais par `grep` d'un numéro ; et tout contrôle est refait **sur la référence du moment**, jamais reporté.
+
+### Un piège attrapé avant de l'envoyer — le patch-id est inutilisable sur un MERGE
+`git show` sur un commit de fusion rend un diff **combiné**, souvent vide : deux merges quelconques tombent sur le **même** patch-id dégénéré. Relevé : `167ea85e36` (rev-chat n°2) et `87f4120497` (fonte de r28) partagent tous deux `2072e50a7834485be72b0940ab7e1977f4b691cf`. Mon détecteur a d'abord annoncé rev-chat « fondu par cherry-pick » — **faux**.
+**Règle** : un commit de fusion se juge par l'**ARBRE** (`merge-tree --write-tree` comparé à `<tête>^{tree}`), jamais par patch-id ; et un hit patch-id qui tombe sur un merge est ignoré. `fondu.sh` applique les deux.
+
+### ÉTAT DÉFINITIF contre `@438d2d57bf`
+| | wagons |
+|---|---|
+| **FONDUS** | S-KOMM-01 (`aeb5cc6c06` + `464ba6ffab`) · l-f19 `4fcd7b2b18` · rev-anforderungen `41b1ab62ce` · u-app2 `4f40f5414e` |
+| **DÉJÀ DANS LA TÊTE, rien à fondre** | rev-anforderungen n°3 `64038d59f5` (merge dont l'arbre fusionné = celui de la tête) · u-roles `6a4656b4fe` · u-styles `cffcfe21ed` |
+| **ATTENDUS AU 31, les deux PRÊTS** | hotfix Team `abaa8e0c95` · l-revue-a `c8fb6adb91` |
+| **→ TRAIN 32** | rev-chat n°2 `167ea85e36` (pas dedans ; merge-tree encore en conflit sur le registre) |
+
+Le train 31 est **FERMÉ** hors hotfix Team et l-revue-a.
+
+## 20. FILE DU TRAIN 32 — préparée pour A.t32, à remesurer contre la tête finale du 31
+
+**23 wagons mesurés PRÊTS en attente** (tous merge-tree propres contre la dernière tête mesurée ; conflit de registre = côté train) :
+`l-storage d21c547244` · `c-lohn1 w2 c0761bbedc` (**paie** — 2 fiches d'interrupteur toujours manquantes) · `c-lohn2 w2 727a17d071` (**paie**) · `r29-2 corr-verwaltung 28429172e2` · `r26 rev-ln 7befddd2db` (registre) · `rev-dokumentation lot 2 0c9a1c5ecc` · `diagnose-demo n°3 898c1bb529` · `rev-einsatzsteuerung cae64478c2` · `rev-projekte lot 2 9245263aa3` + `complément 9f392592fa` · `rev-maheute a9e086aa59` · `rev-mab3 4f7e72ad9d` · `rev-phasec n°2 607cc04e65` · `rev-anschlaege n°2 65507666d2` · `rev-gemeinsam n°2 0512914331` · `rev-stammdaten c200ebaad7` · `rev-rechte 54ff9a3473` (registre) · `rev-audit 714333d07f` · `rev-suche 78992bd016` · `rev-smart 7aeaf56ad8` · `rev-assistent 7e81955648` · `s-paie 12a74a9a2a` (**migration 420000**) · `s-edge 94bffee3b4` (**migration 427000**, interrupteur `edge_backfill_streng` AUS).
+
+**9 reportés, verdict déjà écrit** :
+`rev-chat n°2 167ea85e36` (registre seul ; migration 208000) · `rev-statistik` (`347b404703` **et** `df85009094` — conflit `buecher.test.js` non résolu dans les deux ; prendre le côté train) · `rev-verlauf f8dad9fd57` (**avec le lot L** ; rouge dit par l'auteur ; migrations 304000–304300 + un brouillon `NUMERO-A-VENIR` à numéroter) · `l-woche 0fe9295e0b` (sorti du 31 : bancs voisins `.ics` rouges) · `rev-fuhrpark` (sorti du 31 ; **308000 NACH_32**) · `lot-c 13ea8ecf1a` (SchichtDetail.jsx, styles.js — **en dernier**) · `lot-g eb8976231b` (klaerung.js, porteur à désigner) · `lot-l` (jamais en fusion directe) · `rev-dispoteam a8927acd0e` et `rev-mateam 52c897589` (contre lot-m → train 33).
+
+**Migrations à surveiller au 32** : 420000 (s-paie) · 427000 (s-edge) · 208000 (rev-chat) · 304000–304300 (rev-verlauf) · 308000 (rev-fuhrpark, NACH_32).
+**À réclamer avant de fondre** : les 2 fiches d'interrupteur de c-lohn1 ; les bancs voisins avec codes nus de r29-2, l-storage et s-edge.
+
+## POINT D'ARRÊT (11.11 09:52Z)
+Branche propre, tout poussé. **Outils dans le scratchpad, à réécrire à chaque reprise** : `mesure.sh` (une mesure détaillée), `lot.sh` (un lot, avec interdits sur chaque hash et marqueur `RETARD`), `fondu.sh` (ancêtre + patch-id + arbre pour les merges, avec index de patch-id en cache).
+**Les cinq règles apprises aujourd'hui, toutes payées par une erreur** :
+1. notes d'accusé en guillemets **simples** (backticks en guillemets doubles = substitution de commande, le garde-fou refuse) ;
+2. migrations comparées par **nom exact**, jamais par `grep` d'un numéro (`421000` matche `2026072`**`4210000`**) ;
+3. tout contrôle refait **sur la référence du moment** — jamais reporté d'un hash ou d'une tête à l'autre (payé deux fois : `63286234f1`, puis `421000`) ;
+4. un wagon posé par **cherry-pick** n'est pas un ancêtre : le voir par **patch-id** ;
+5. un commit de **fusion** se juge par l'**arbre** — son patch-id est dégénéré et deux merges se ressemblent.
+**Prochain pas** : attendre la tête finale du 31, puis remesurer la file du §20 contre elle et la rendre à A.t32.
