@@ -13,7 +13,7 @@
 //  Clés pipe `tag|bi|d` — la cascade Baustelle les réindexe comme
 //  state:ln (remapMap), une entrée ne glisse jamais vers un autre Kasten.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant } from "../../lib/tagMarken.js"; import { heuteIso } from "../../lib/dates.js";
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -181,7 +181,7 @@ const _roh = {
    *  l'écran a bien voulu la demander.
    *  ============================================================ */
   async setzen({ tag, bi, d, status, wer, bemerkung, baustelle, schichtDatum, rolle }) {
-    if (!tag || bi == null || d == null) throw new Error("Schicht unvollständig");
+    if (!tag || bi == null || d == null) throw new Error("Schicht unvollständig"); if (status !== "offen" && /^\d{4}-\d{2}-\d{2}$/.test(String(schichtDatum || "")) && String(schichtDatum) > heuteIso()) throw new Error("Die Schicht liegt in der Zukunft — erst nach der Schicht bestätigen oder abschließen.");   // P052-2 (= P021-F6) : personne ne constate l’avenir
     if (!["bestaetigt", "abgeschlossen", "offen"].includes(status))
       throw new Error("Unbekannter Kontroll-Status");
     // §5.2 — `null` tant que le mois est ouvert (ou que la date est inconnue) :

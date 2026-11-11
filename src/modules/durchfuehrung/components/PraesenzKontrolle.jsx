@@ -15,7 +15,7 @@ import { useMemo, useRef, useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { DAYS_S, dayDate, dateLabel, berlinZeit, isoDay, monthLabel } from "../../../lib/dates.js";
+import { DAYS_S, dayDate, dateLabel, berlinZeit, isoDay, monthLabel, heuteIso } from "../../../lib/dates.js";
 import { praesenzVergleich, klaerungRepository } from "../../ln/klaerung.js";
 import { kontrolleRepository, kontrollKey, kontrollStatus, unbesetzteSchichten } from "../kontrolle.js";
 // S05 (05.09.2026) — la règle du motif d'absence vit en logique pure : cet
@@ -427,7 +427,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
       // En lecture (LN-Management, contrôle clos, profil sans droit) la
       // dernière colonne disparaît au lieu de laisser une case vide sous un
       // en-tête qui promet une action.
-      const gesteSpalte = darf && !zu && !!setAnwesen;
+      const zukunft = !!dd && isoDay(dd) > heuteIso(); const gesteSpalte = darf && !zu && !!setAnwesen;   // P052-2 : « bestätigen » et « abschließen » ne s’offrent pas sur une Schicht à venir (zukunft, plus bas)
       return (<div key={`${g.bi}|${g.tag}`} className="pkx-card">
         <div className="pkx-h">
           <b>{g.baustelle || "—"}</b>
@@ -701,9 +701,9 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
         {zu && darf && <div className="fns">🔒 {tt("Kontrolle abgeschlossen — zum Ändern zuerst wieder öffnen.")}</div>}
         {kl.length > 0 && <div className="fns">💬 {tt("Klärungen")}: {kl.map((k) => `${k.status === "abgeschlossen" ? "✓" : "…"} ${k.frage}`).join(" · ")}</div>}
         {darf && (<div className="pkx-actions no-print">
-          {st !== "abgeschlossen" && <button data-anker="teamleiter-praesenz-kontrolle" className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
+          {st !== "abgeschlossen" && !zukunft && <button data-anker="teamleiter-praesenz-kontrolle" className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
             onClick={() => einmal(`ent|${g.bi}|${g.tag}`, () => entscheiden(g, "bestaetigt"))}>{tt("✓ Situation bestätigen")}{zuMonat ? " 🔒" : ""}</button>}
-          {st !== "abgeschlossen" && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
+          {st !== "abgeschlossen" && !zukunft && <button className="btn-ghost sm" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
             onClick={() => einmal(`ent|${g.bi}|${g.tag}`, () => entscheiden(g, "abgeschlossen"))}>{tt("🔒 Kontrolle abschließen")}</button>}
           {e && <button className="linkbtn" title={zuMonat ? tt("Abgeschlossener Monat — Grund angeben") : ""}
             onClick={() => einmal(`ent|${g.bi}|${g.tag}`, () => entscheiden(g, "offen"))}>{tt("↩ wieder öffnen")}{zuMonat ? " 🔒" : ""}</button>}
