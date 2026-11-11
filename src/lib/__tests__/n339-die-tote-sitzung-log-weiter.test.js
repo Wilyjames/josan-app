@@ -374,7 +374,7 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // le compte des collisions, fin du fichier) jette avec son statut : 21 → 22.
       // 29.10.2026, EXT Domänen E (K3-DOMAENEN, Punkt 2) : `set` des clés E par entrée
       // (RPC kv_eintraege_setzen, fin du fichier) jette avec son statut : 22 → 23 (K3-TRAIN r356, les deux portes réunies ; Koordinator #36 6494694112).
-      "chaque jet de window.storage doit porter son statut").toBe(26);   // 03.11.2026, PERF lectures (préfixe RPC, lectures conditionnelles, CAS sans upsert aveugle) : trois portes de plus, chacune avec son statut : 23 → 26
+      "chaque jet de window.storage doit porter son statut").toBe(27);   // 11.11.2026, l-supakv 10 (S-INDEX-16, 2c6713707a) : `schluesselPraefix` (RPC app_state_praefix_schluessel, les clés seules d'un préfixe, fin du fichier) jette avec son statut hors du repli « porte absente » : 26 → 27   // 03.11.2026, PERF lectures (préfixe RPC, lectures conditionnelles, CAS sans upsert aveugle) : trois portes de plus, chacune avec son statut : 23 → 26
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {

@@ -23,6 +23,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { DREHBUCH_DIR, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { schreibRollen } from "../../lib/roles.js";
+import { torWacheBereich } from "../../../scripts/v10/gardes/ohne-kommentare.mjs";
 
 const lies = (p) => readFileSync(join(RACINE, p), "utf8");
 const GATE = JSON.parse(lies("src/diagnose/gate-sweep.json"));
@@ -48,17 +49,10 @@ function bereichVon(porte) {
   const wa = t.kontrollen["WRONG ACTOR"] || {};
   if (!wa.beleg || !/torWache\(/.test(wa.beleg)) return null;
   const methode = porte.split(".").slice(1).join(".");
+  // 11.11.2026 (M2.balayage, FAUTE …553w) : der CODE allein, nie ein Kommentar
+  // noch eine Zeichenkette — scripts/v10/gardes/ohne-kommentare.mjs.
   const txt = (QUELLEN[t.datei] ??= lies(t.datei));
-  const toutes = [...txt.matchAll(/torWache\(/g)].map((m) => m.index);
-  const depart = txt.split("\n").slice(0, Math.max(0, wa.zeile - 1)).join("\n").length;
-  const i = toutes.reduce((a, b) => (Math.abs(b - depart) < Math.abs(a - depart) ? b : a));
-  let d = 0, j = i + 8;
-  for (; j < txt.length; j++) { if (txt[j] === "(") d++; else if (txt[j] === ")" && --d === 0) break; }
-  const call = txt.slice(i, j + 1);
-  const ohne = (call.match(/ohneWache:\s*\[([^\]]*)\]/) || [null, ""])[1];
-  if ([...ohne.matchAll(/"([A-Za-z0-9_]+)"/g)].some((x) => x[1] === methode)) return null;
-  const je = Object.fromEntries([...((call.match(/je:\s*\{([^}]*)\}/) || [null, ""])[1]).matchAll(/"?([A-Za-z0-9_]+)"?\s*:\s*"([a-z_]+)"/g)].map((x) => [x[1], x[2]]));
-  return je[methode] || (call.match(/torWache\(\s*"([a-z_]+)"/) || [])[1] || null;
+  return torWacheBereich(txt, wa.zeile, methode) || null;
 }
 
 const SZENE = "2026-12-15|lohn|urlaubskonto-refus|M16#woche3";
