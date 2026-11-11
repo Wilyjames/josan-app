@@ -195,3 +195,7 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - revue-d lot 3 @0ae531fd0e relu/relayé (C1 sous-chaîne : couvertures retirées en prod, affichage) ; revue-d en pause jusqu à D-1.
 - Ouverte : A.l-f19 session_016ocQJbe69GGbppptQxN4qW (opus-5-5), prompts-1111/p-f19.txt : D-1 d abord, puis PR-dispo-c-05, S-INDEX-08.
 - q-waechter @0fef63dbd0 (bancs datés famille 1). Vivantes : revue-b, q-waechter, f19 (+ revue-d en pause).
+
+## 15:24Z
+- q-waechter 15 bancs datés @298c31059f relu (bancs seuls ; S151 : 2 expect réécrits en berlinTag, même assertion) → A.
+- revue-b @61e23f0860 (AUS schon_unterwegs_streng posé). revue-d en pause @32606c40dc. f19 démarre.
