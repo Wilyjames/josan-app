@@ -95,3 +95,13 @@ POINT D'ARRÊT : wagon rendu ; il reste F22b (après la fonte de q-f22b), puis �
 ### Notes
 - Commits antérieurs à M1.r27 portant une ligne Co-Authored-By : 17, laissés tels quels (aucune réécriture). Les commits de M1.r27 n'en ont aucune.
 - Décision PK-12 : on suit R5 par analogie (papierkorbVerlaufNachziehen) : hors « tables » et hors insert seul, le poste pose la ligne au journal qu'il lit. Wortlaut : une suppression définitive doit se lire dans le Verlauf.
+
+### SAUVEGARDE pour transmission à M2 (11.11 09:56Z)
+- Fait : fusions du train 30 et de l'express 30b ; PK-12 ; PK-13 (migration 20261111419120) ; banc CSS 390/820/1440 ; liens ⑦ prouvé périmé ; wagon r27 rendu (bus 20261111T095343Z-M1_r27-M1_chef-revues-qg4q). Après la fusion de l'express 30b, rev-papierkorb-1111/ : 10 fichiers, 42 tests → 0.
+- Reste à faire : F22b, SEULEMENT après la fonte de a/q-f22b-1111 (pas encore dans le train à 09:55Z). Ensuite : ack du message bus, dernier RENDU, POINT D'ARRÊT « fini ».
+- Patch en attente (texte, à appliquer après la fonte de F22b, ligne remplacée) :
+  - src/__tests__/beiseite/papierkorb-lesen-recht-pglite.test.js:16 : `/* global process */` → `// process : globale Node, eslint.config.js bloc des bancs`
+  - src/__tests__/ext21/papierkorb-pglite.test.js:22 : même remplacement
+  - Preuve : `npx eslint <fichier> --quiet` → 0
+- Message bus non traité : 20261111T040414Z-A_q-f22b-M1_r27-8lfn (F22b, non acquitté, en attente de la fonte).
+- Aucun travail non commité.
