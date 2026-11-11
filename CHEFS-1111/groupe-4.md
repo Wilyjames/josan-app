@@ -1,9 +1,9 @@
-# Groupe 4 (Audit/Revue 35–50 + Correctifs lib-sous-dossiers + verwaltung) — relevé 00:32:39 UTC (11.11)
+# Groupe 4 (Audit/Revue 35–50 + Correctifs lib-sous-dossiers + verwaltung) — relevé 00:38:11 UTC (11.11)
 **WAGON PRÊT : a/rev-components-1111 @c1b1312db7** (3871 tests OK ; audit final 0a12ec82c8 fusionné et relu ; preuve `git merge-base --is-ancestor 1411cd0469` = 0 : l'annulation de « rev 15 » ZahlFeld y est) — REMPLACE le wagon groupé 4.1
 **WAGON PRÊT : a/rev-verlauf-1111 @c794f22f68** (bancs verts ; n° 26 livré derrière l'interrupteur verlauf:lohnsatz_maske AUS ; SQL H1/H2/`verlauf_seite` en brouillon « NUMÉRO À VENIR » hors migrations ; rouge connu sante-prod/s1 0 h–1 h Berlin = Lot H)
 **WAGON PRÊT : a/rev-statistik-1111 @b566f39087** (base a/statistik-1011 du train 29 ; 3 235 verts ; Wirtschaftsbuch relu : OUI ; n° 28 sans montant changé)
 **WAGON PRÊT : a/rev-projekte-1111 @03801bf5ff** (audit dbdd7e9cf9, 5 commits BONS ; 2911 verts ; contient corr-lib bea05cc586 ; P-20 i18n « impossible tel que demandé » → à lire dans son rapport ; P-19 → Revue 50)
-**WAGON PRÊT : a/rev-phasec-1111 @f5f9e6472e** (457 verts, build OK ; contient corr-lib bea05cc586 = câblage L4)
+**WAGON PRÊT : a/rev-phasec-1111 @166c5a9c10** (tests et build exit 0 ; contient corr-lib bea05cc586 = câblage L4 ; décisions tranchées dans HORS-PERIMETRE.md ; H1 débordement 360 px → propriétaire de styles.js)
 **WAGON PRÊT : a/rev-smart-1111 @8d2b17a694** (F97 corrigée a96dc62aeb ; 1488 verts + build)
 **WAGON PRÊT : a/rev-tutorial-1111 @32f2524cc0** (audit fusionné jusqu'à sa tête ; aucune décision restante ; HR1 + H1–H13 hors périmètre à router)
 **WAGON PRÊT : a/rev-todo-1111 @25e755ef63** (tests verts, build exit 0)
@@ -13,9 +13,9 @@
 Wagons groupés a/wagon-4-1-1111 @1651bbd95b et a/wagon-4-3-1111 @bccf206b43 : ABANDONNÉS (avenant 12), branches laissées en place
 PAS ENCORE : rev-pflichten (@ea97f2e7b3, rendue à 46336c7d94 puis au travail sur L6a/F6b/AUS médical) · rev-unterkunft · rev-lib (@50c7f2a8f7, longue file) · corr-verwaltung (@0c53348739, rejoue ses bancs)
 POUR LE RELANCEUR : messages LIVRÉS mais fenêtres toujours IDLE depuis 00:21Z (machine non rallouée ?) : Revue 35 (n° 23), Revue 40 (n° 24/29), Revue 42 (n° 25), Revue 48 (n° 2/27), Revue 46 (réponse + audit) — je ne renvoie pas (avenant 11)
-Compte : 14 wagons prêts · revues FINIES : 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49 (13 sur 16) · au travail : 36, 50 · arrêtée, réponse livrée non démarrée : 46 · audits : 14 archivés, 45 et 46 à vérifier au prochain passage · correctifs : lib archivée, verwaltung au travail · PENDING 0 · 0 échec
-Rouges ouverts : 1 — sante-prod/s1-waechter-uhr-ticken (0 h–1 h Berlin), hors groupe, au Lot H
-NUMÉRO DEMANDÉ : (a) 1 pour le Lot H — sante-prod, `current_date` → jour de Berlin (n° 32) · (b) 1 pour Revue 35 papierkorb — PK-7 archivage `papierkorb_verfallen` + event_log (n° 23) · (c) 1 pour Revue 40 rechte — message « chefin » de rechte_setzen (n° 29) · (d) 3 ou 4 pour Revue 47 verlauf — H1, H2, H4 + `verlauf_seite` (n° 26). En attendant les fenêtres écrivent le SQL sous un nom provisoire « NUMÉRO À VENIR », hors du dossier des migrations.
+Compte : 14 wagons prêts · revues FINIES : 35, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49 (13 sur 16) · au travail : 36, 50 · arrêtée, réponse livrée non démarrée : 46 · audits : 14 archivés ; 46 FINI @6862ede809 avec 2 ROUGES ; 45 au travail (chapitres src/lib/tutorial confiés) · correctifs : lib archivée, verwaltung au travail · PENDING 0 · 0 échec
+Rouges ouverts : 3 — (1) sante-prod/s1-waechter-uhr-ticken (0 h–1 h Berlin), Lot H · (2) lauf4/liens ⑧ et (3) buecher.test.js sur a/mod-unterkunft-1111 @6862ede809 (dits par l'audit 46 dans son rapport) → confiés à Revue 46 à 00:38 (message livré, fenêtre pas encore redémarrée)
+NUMÉRO DEMANDÉ : (a) 1 pour le Lot H — sante-prod, `current_date` → jour de Berlin (n° 32) · (b) 1 pour Revue 35 papierkorb — PK-7 archivage `papierkorb_verfallen` + event_log (n° 23) · (c) 1 pour Revue 40 rechte — message « chefin » de rechte_setzen (n° 29) · (d) 3 ou 4 pour Revue 47 verlauf — H1, H2, H4 + `verlauf_seite` (n° 26). En attendant les fenêtres écrivent le SQL sous un nom provisoire « NUMÉRO À VENIR », hors du dossier des migrations. · (e) l'audit unterkunft annonce UNE migration neuve dans a/mod-unterkunft-1111 (numéro et contenu à relever au rapport de Revue 46 ; rien de posé)
 POUR WILFRID : seulement des gestes (liste en bas) — poser les migrations neuves ci-dessus quand elles seront dans un train ; interrupteurs livrés AUS
 RÉPONSE Wirtschaftsbuch VT2609 (Revue 43, commit 548967f091) : OUI — les 45 055,22 € entre 130 830,00 et 175 885,22 € sont exactement les quatre seaux « ohne Baustelle » de l'écran Kosten & Erlöse (récurrents compris) ; détail chiffré dans docs/REVUE-1111/rev-statistik.md, à relever au rapport
 RÉPONSE AU GROUPE (maHeute, F97) : donnée à 00:27 à la revue smart = session_01UVC4SsSFK7RjF8UkXF4jPP (Revue 41 ; LageMitarbeiter.jsx:160)
@@ -23,11 +23,11 @@ RÉPONSE AU GROUPE (maHeute, F97) : donnée à 00:27 à la revue smart = session
 zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs ; le wagon 4.2 @e927f577 ne bouge pas
 
 ## Fenêtres
-| fenêtre | état 00:32Z | branche @tête | suite |
+| fenêtre | état 00:38Z | branche @tête | suite |
 |---|---|---|---|
 | Revue 35 papierkorb | IDLE, n° 23 envoyé (message livré, non démarrée) | rev-papierkorb @a53999bf60 | PK-7 archivage (numéro demandé) |
 | Revue 36 pflichten | RUNNING | rev-pflichten @ea97f2e7b3 | interrupteur AUS médical en cours |
-| Revue 37 phasec | IDLE FINIE → décisions renvoyées 00:32 | rev-phasec @f5f9e6472e | WAGON PRÊT |
+| Revue 37 phasec | IDLE FINIE | rev-phasec @166c5a9c10 | WAGON PRÊT |
 | Revue 38 projekte | IDLE FINIE | rev-projekte @03801bf5ff | WAGON PRÊT |
 | Revue 39 pwa | IDLE FINIE | rev-pwa @c5ca6e3ad1 | WAGON PRÊT |
 | Revue 40 rechte | IDLE, n° 24/29 envoyés (message livré, non démarrée) | rev-rechte @7e58a53cec | « chefin » (numéro demandé) |
@@ -36,13 +36,13 @@ zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs
 | Revue 43 statistik | IDLE FINIE | rev-statistik @b566f39087 | WAGON PRÊT |
 | Revue 44 todo | IDLE FINIE | rev-todo @25e755ef63 | WAGON PRÊT |
 | Revue 45 tutorial | IDLE FINIE | rev-tutorial @32f2524cc0 | WAGON PRÊT |
-| Revue 46 unterkunft | réveillée 00:22 (réponse : tranche + fusionne l'audit 23489623c3) (message livré, non démarrée) | rev-unterkunft @9264f14364 | wagon à elle seule à son rapport |
+| Revue 46 unterkunft | IDLE (2 messages livrés, non démarrée) | rev-unterkunft @9264f14364 | tranche + fusionne 6862ede809 + 2 rouges + migration |
 | Revue 47 verlauf | IDLE FINIE | rev-verlauf @c794f22f68 | WAGON PRÊT ; numéros de migration demandés |
 | Revue 48 zeitbefund | IDLE, n° 2/27 envoyés (message livré, non démarrée) | rev-zeitbefund @57b0ae46c0 | commits neufs attendus |
 | Revue 49 components | IDLE FINIE | rev-components @c1b1312db7 | WAGON PRÊT |
 | Revue 50 lib | RUNNING | rev-lib @50c7f2a8f7 | P010-1/P020-F4 corrigées ; file : P020-F5, P004-02, P001-5, VL-R1, D1–D6, P-19 |
-| Audit 45 tutorial | RUNNING | mod-tutorial @15ecfac1f2 | rapport final attendu |
-| Audit 46 unterkunft | RUNNING | mod-unterkunft @23489623c3 | rapport final attendu |
+| Audit 45 tutorial | RUNNING, questions répondues 00:38 | mod-tutorial @1b32f8622e | réécrit les chapitres src/lib/tutorial ; puis Revue 45 refusionne |
+| Audit 46 unterkunft | IDLE FINI (2 rouges, 1 migration neuve) | mod-unterkunft @6862ede809 | à archiver quand Revue 46 aura fusionné |
 | Audit 48 zeitbefund | ARCHIVÉ 00:23 | mod-zeitbefund @edef9f4f1d (dans wagon 4.2) | — |
 | Audit 50 lib | ARCHIVÉ 00:23 | mod-lib @00b80abd40 (dans rev-lib) | D1–D6 chez Revue 50 |
 | Audit 38 projekte | ARCHIVÉ 00:23 | mod-projekte @dbdd7e9cf9 (dans rev-projekte) | — |
@@ -56,8 +56,8 @@ zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs
 | wagon-4-2-1111 | e927f577b6 | 23:54 |
 | wagon-4-3-1111 | bccf206b43 | 00:11 |
 | rev-papierkorb-1111 | a53999bf60 | 00:13 |
-| rev-pflichten-1111 | ea97f2e7b3 | 00:32 |
-| rev-phasec-1111 | f5f9e6472e | 00:24 |
+| rev-pflichten-1111 | 37d2aec05b | 00:37 |
+| rev-phasec-1111 | 166c5a9c10 | 00:33 |
 | rev-projekte-1111 | 03801bf5ff | 00:28 |
 | rev-pwa-1111 | c5ca6e3ad1 | 00:21 |
 | rev-rechte-1111 | 7e58a53cec | 23:35 |
@@ -70,9 +70,9 @@ zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs
 | rev-verlauf-1111 | c794f22f68 | 00:29 |
 | rev-zeitbefund-1111 | 57b0ae46c0 | 23:50 |
 | rev-components-1111 | c1b1312db7 | 00:26 |
-| rev-lib-1111 | 50c7f2a8f7 | 00:28 |
+| rev-lib-1111 | 67129d720c | 00:37 |
 | mod-projekte-1111 | dbdd7e9cf9 | 23:39 |
-| mod-tutorial-1111 | 50ff90cd8a | 00:24 |
+| mod-tutorial-1111 | 1b32f8622e | 00:37 |
 | mod-unterkunft-1111 | 6862ede809 | 00:28 |
 | mod-zeitbefund-1111 | edef9f4f1d | 23:34 |
 | mod-lib-1111 | 00b80abd40 | 00:00 |
@@ -128,6 +128,9 @@ zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs
 | F97 | revue maHeute (groupe voisin) | smart/components/LageMitarbeiter.jsx:160 titre « Vor deiner Schicht » pendant « Läuft » | Revue 41 smart | CORRIGÉE a96dc62aeb |
 | PW-H1 | revue pwa | main.jsx (PW1 reg.update hors ligne) + H1 décrits dans le rapport de a/rev-pwa-1111 @c5ca6e3ad1 | — main.jsx sans propriétaire | POUR COORDINATEUR |
 | P-19 | revue projekte | hors périmètre, src/lib (décrit au rapport de a/rev-projekte-1111) | Revue 50 lib | ENVOYÉE 00:32 |
+| U-R1, U-R2 | audit unterkunft | bancs ROUGES lauf4/liens ⑧ et buecher.test.js sur a/mod-unterkunft-1111 @6862ede809 | Revue 46 | ENVOYÉE 00:38 (non démarrée) |
+| TU-H | audit + revue tutorial | src/lib/tutorial/ : étapes H1–H13 qui ne montrent plus rien, H10, H14 ; HR1 (rapport de rev-tutorial @32f2524cc0) | Audit 45 (chapitres confiés) ; HR1 à lire | ENVOYÉE 00:38 |
+| PH-H1 | revue phasec | débordement à 360 px, ligne de remplacement fournie (HORS-PERIMETRE.md sur a/rev-phasec-1111 @166c5a9c10) | — styles.js sans propriétaire | POUR COORDINATEUR |
 ## Tranché (DECISIONS-1111.md du coordinateur, 00:25Z — relayé aux fenêtres à 00:27Z)
 - n° 23 papierkorb PK-7 → archivage par migration neuve (Revue 35) ; PK-10 recommandation · n° 24 rechte D1 NON ; n° 29 « chefin » → migration neuve (Revue 40) · n° 25 stammdaten D1 recommandation sans rien supprimer (Revue 42) · n° 26 verlauf taux horaires + `verlauf_seite` → fermés derrière AUS, migrations H1/H2/H4 (Revue 47) · n° 2 seuil 14 h même pour Sakra/Mitarbeiter, n° 27 D3/D1 (Revue 48, + D2 de l'audit) · n° 1 reçu, n° 28 (Revue 43) · n° 21 todo D1 NON (Revue 44) · n° 22 verwaltung F1 inchangé (corr-verwaltung, dit à 00:22) · règle générale relayée à Revues 36, 37, 38, 39 ; Revue 46 l'a reçue à 00:22 ; Revue 41 smart (finie, D1/D2 déjà tranchés) non réveillée ; lib G1 (arrondi des absences payées) : NE CHANGE PAS (règle n° 8 par analogie : la paie actuelle reste), dit à Revue 50.
 - Tranchés avant : PK-9, PK-11 · rechte D2, D3 · smart D1, D2 · zeitbefund P002-3, P062, P015-F4 · statistik « Erlös negativ » · corr-verwaltung V2 et cloche inchangés · corr-lib Q-B1 ⑥ inchangée.
@@ -158,3 +161,4 @@ zeitbefund D2/D3/D1 + seuil 14 h : confiés à Revue 48 (00:27) en commits neufs
 - 00:21 : AVENANT 13 relayé : n° 23 → Revue 35 ; n° 24, 29 → Revue 40 ; n° 25 → Revue 42 ; n° 26 → Revue 47 ; n° 2, 27 → Revue 48 ; n° 1, 28 + fin du wagon groupé → Revue 43 ; n° 21 → Revue 44 ; règle générale → Revues 36, 37, 38, 39. Numéros de migration demandés (b, c, d).
 - 00:27 : Revues FINIES : 43 statistik @b566f39087 (3 235 verts), 44 todo @25e755ef63 (build 0), 39 pwa @c5ca6e3ad1 (741 verts, build 133) → WAGON PRÊT chacune. Revue 45 tutorial finie @8f5638405e avec 2 décisions : renvoyée (tranche + audit 50ff90cd8a). F97 (question du groupe maHeute) donnée à Revue 41 smart. Revues 37 et 38 avaient rendu (070a6ad182, f807a8362f) et traitent mes câblages.
 - 00:32 : 14 WAGONS PRÊTS écrits (une revue = un wagon) : components c1b1312db7 (preuve 1411cd0469 = 0), verlauf c794f22f68, statistik, projekte 03801bf5ff, phasec f5f9e6472e, smart 8d2b17a694, tutorial 32f2524cc0, todo, pwa, papierkorb, rechte, stammdaten, 4.2, corr-lib. Wagons groupés 4.1 et 4.3 abandonnés. Revue 37 : décisions renvoyées ; Revue 50 : règle + P-19. Cinq fenêtres IDLE n'ont pas redémarré après message (35, 40, 42, 48, 46) → signalé au relanceur.
+- 00:38 : Audit 46 unterkunft FINI @6862ede809 avec 2 bancs ROUGES (lauf4/liens ⑧, buecher.test.js) et 1 migration neuve annoncée → Revue 46 chargée de les rendre verts (message livré, fenêtre non redémarrée). Audit 45 : questions répondues (chapitres src/lib/tutorial confiés, H10/H14 selon sa recommandation). Revue 37 phasec @166c5a9c10 (exit 0) → wagon mis à jour.

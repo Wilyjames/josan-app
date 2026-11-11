@@ -1,11 +1,11 @@
-# Groupe 3 (Audit/Revue 18–34) — passage 30, 11.11.2026 00:33:41Z
-État vivant (auto) : TOURNENT → C:RUNN · J:RUNN · R22:RUNN · R30:RUNN · x12:RUNN · x50:RUNN | PENDING → — | changements de ce passage → R33 ARCHIVED COMPLETED 00:21 |  |  (avant: IDLE COMPLETED); x38 IDLE COMPLETED 00:31 |  |  (avant: RUNNING WORKING); x41 IDLE COMPLETED 00:30 |  |  (avant: RUNNING WORKING)
+# Groupe 3 (Audit/Revue 18–34) — passage 32, 11.11.2026 00:39:20Z
+État vivant (auto) : TOURNENT → C:RUNN · J:RUNN · R22:RUNN · R30:RUNN · x12:RUNN · x50:RUNN | PENDING → — | changements de ce passage → R24 IDLE COMPLETED 00:36 |  |  (avant: PENDING WORKING)
 Compte (00:28Z) : 15 revues en WAGON PRÊT (18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34 ; suites demandées à 21, 24, 29, 33) · 2 à l'ouvrage (22, 30) · audits : 16 ARCHIVÉS, 1 rouvert sans machine (30 : restes donnés à sa revue)
 Rouges ouverts : 2, aucun dû à une branche du groupe — F92 (w2-datenschicht.test.js:192 : artefact echtzeitKarte.js périmé, déjà rouge sur la base candidate ; POUR LE COORDINATEUR, chaîne du train) · F75 (banc sante-prod rouge seulement entre 00h et 01h Berlin, lot H ; décision n° 32)
 WAGON PRÊT : a/rev-gemeinsam-1111 @b0fc6f763b — migrations : aucune
 WAGON PRÊT : a/rev-ketten-1111 @f618cbe99f — migrations : aucune
 WAGON PRÊT : a/rev-koordination-1111 @15484df735 — migrations : aucune
-WAGON PRÊT : a/rev-ma-design-1111 @ee97bdcdd5 — migrations : aucune (contient a/corr-antraege-1111 @189766bac2 ; une suite F96 viendra en plus)
+WAGON PRÊT : a/rev-ma-design-1111 @ee97bdcdd5 — migrations : aucune (contient a/corr-antraege-1111 @189766bac2 ; plus aucune faute en attente)
 WAGON PRÊT : a/rev-ma-einreichen-1111 @d3b25073a1 — migrations : aucune (garder son banc p005-05, pas le .rouge de a/parcours-005-1111)
 WAGON PRÊT : a/rev-suche-1111 @8430358de2 — migrations : aucune
 WAGON PRÊT : a/rev-fuhrpark-1111 @fa3f38648e — migrations : 20261111318000 (droit sonder.fuehrerschein_pflegen → Geschäftsführung, décision n° 30 ; écrite, posée nulle part)
@@ -18,7 +18,7 @@ WAGON PRÊT : a/rev-notation-1111 @731f5f9881 — migrations : aucune (la relect
 WAGON PRÊT : a/rev-notifications-1111 @7c72f48c2e — migrations : aucune
 WAGON PRÊT : a/rev-ma-profil-1111 @c511ee53f5 — migrations : aucune — ATTENTION : src/__tests__/w2-datenschicht.test.js:192 y est rouge, mais il l'est DÉJÀ sur la base claude/coord-trains-27-28-pamhni (racine `nachweis` absente de src/lib/echtzeitKarte.js) : artefact à refabriquer par la chaîne du train (`node scripts/echtzeit-karte.mjs`), interdit aux fenêtres.
 Aussi disponible, déjà fondu et bâti : a/wagon-3-1-1111 @07ea4e2f85 = mitteilungen + notation + notifications + ma-design 9a21c17489 + navigation + ma-profil da9581ad90 (base 78a8e01ea3 ; build 0 ; seul rouge = F92). À savoir : depuis 431b502ce5 (gemeinsam) les bancs navigateur de gemeinsam échouent sur une machine sans Chromium.
-EN ATTENTE DE MACHINE (message en file, réveil refusé « Sandbox allocation failed : rate_limited » ; je relance UNE fenêtre par passage) : Revue 24 (F96 ; relancée 00:34Z) · Revue 21 (koordination l. 14 sous AUS) · Revue 26 (information n° 20 seulement, rien à coder) · hors groupe : Revue 44 todo (F90, F93). Revue 33 bis : créée 00:30Z, en cours d'allocation.
+EN ATTENTE DE MACHINE (message en file, réveil refusé « rate_limited » ; je relance UNE fenêtre par passage) : Revue 21 (koordination l. 14 sous AUS ; relancée 00:37Z) · hors groupe : Revue 44 todo (F90, F93). Revue 24 réveillée et finie 00:36Z. Revue 33 bis : créée 00:30Z.
 Lot C : mission donnée par le coordinateur (AV9) — mes 10 points App.jsx (F36-F44, F70) y sont routés, à suivre.
 
 | titre | session (01UVC4…) | branche | tête | état | résumé | prochaine étape donnée |
@@ -117,7 +117,7 @@ Ids revues : 18 StovpjaCKzo1BYjFtY · 19 StXnUJjMezZrSgBGPY · 20 Sr29wPh4PhUuCB
 | F93 | R18 H2 | todo/logic.js:367 « in 1 Tagen » → « morgen » | Revue 44 todo | ENVOYÉE 00:27Z |
 | F94 | R18 H3 | src/lib/rechteKatalog.js:105 valeur de secours sans `chefin` (à livrer avec la migration 20261111318000) | Revue 50 lib | ENVOYÉE 00:27Z |
 | F95 | R26 P082-3 (décision n° 20) | src/lib/globalSuche.js : Anträge d'autrui dans la recherche → fermer derrière AUS | Revue 50 lib | ENVOYÉE 00:26Z |
-| F96 | R28 X1 | ma-design/MaHeute.jsx:467 Fahrgemeinschaft du mauvais jour après minuit | Revue 24 | ENVOYÉE 00:27Z |
+| F96 | R28 X1 | ma-design/MaHeute.jsx:467 Fahrgemeinschaft du mauvais jour après minuit | Revue 24 | DÉJÀ CORRIGÉE 7399440155 (banc fg-nachtschicht-vortag) |
 | F97 | R28 X2 | src/modules/smart/components/LageMitarbeiter.jsx:160 : nuit d'hier, titre « Vor deiner Schicht » alors que le héros dit « Läuft » → `schichtPhase(s0, zeit).phase === "vor"` | domaine smart (groupe 4) | voir QUESTION AU GROUPE 4 |
 
 QUESTION AU GROUPE 4 : peux-tu donner à ta revue smart la faute F97 (src/modules/smart/components/LageMitarbeiter.jsx:160, décrite dans src/__tests__/rev-maheute-1111/RAPPORT.md de a/rev-maheute-1111 @3de0eeec8b) ? Je n'ai pas l'identifiant de cette fenêtre.

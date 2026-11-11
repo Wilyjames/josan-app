@@ -1,11 +1,12 @@
-# Groupe 7 — Parcours 071–100 — passage 27 à 00:33Z
+# Groupe 7 — Parcours 071–100 — passage 29 à 00:39Z
 
-Rouges ouverts : 58
+Rouges ouverts : 62
 
 **WAGON PRÊT : aucun — les branches de parcours ne montent pas en wagon (avenant 4) ; les corrections montent par les branches des propriétaires**
 **POUR WILFRID (gestes seulement) : (1) bascule en prod des interrupteurs AUS : P082-1 (Lot L), P082-3 = P085-2 (Revue 50 lib), P087-F1 = P085-1 (Revue 12), P085-3 (Lot L, à venir) ; (2) pose en prod des migrations du Lot L (P082-1, P085-3) ; (3) P095-Q1 — reprendre les anciens Tausch/Vorschuss dans state:sonstige_antraege = réécriture de données ; (4) rien d’autre : tout le reste est tranché (DECISIONS-1111)**
+**BLOQUANTS OUVERTS : P100-07 (src/lib/startWache.js:43, session effacée hors ligne) et P100-06 (src/lib/hartNeuLaden.js:26-38, caches vidés hors ligne) → Revue 50 lib, priorité, 00:39Z**
 
-Compte : passage 27 — 00:33Z — FINI 21 / PENDING 2 / TRAVAILLE 7
+Compte : passage 29 — 00:39Z — FINI 22 / PENDING 2 / TRAVAILLE 6
 
 | titre | id | branche | tête | état | résumé | prochaine étape |
 |---|---|---|---|---|---|---|
@@ -38,7 +39,7 @@ Compte : passage 27 — 00:33Z — FINI 21 / PENDING 2 / TRAVAILLE 7
 | Parcours 097 | session_01UVC4SqXM6AEQVooLbAwTLQ | a/parcours-097-1111 | — | TRAVAILLE | démarrée (première poussée 7f83b066bf) | travaille — rapport à lire à l’arrêt |
 | Parcours 098 | session_01UVC4SqNNLSzv8TyNuvq7dV | a/parcours-098-1111 | — | PENDING | recréée à 23:12Z (ancienne session_01UVC4StQUBbLJkmJkHAp8dr archivée sans avoir démarré) | relanceur unique (avenant 11) — rien à envoyer |
 | Parcours 099 | session_01UVC4SsTL3iDovHekFdfscx | a/parcours-099-1111 | — | TRAVAILLE | démarrée (première poussée 90a6f295cf) | travaille — rapport à lire à l’arrêt |
-| Parcours 100 | session_01UVC4Sv3YPkpgjtCVMC9zBC | a/parcours-100-1111 | — | TRAVAILLE | rapport rendu @c518f978d5 (8 bancs, 22 rouges) puis reprise : arbre, bezugText, fenêtre du mot de passe | travaille encore — à lire et router à l’arrêt |
+| Parcours 100 | session_01UVC4Sv3YPkpgjtCVMC9zBC | a/parcours-100-1111 | c76cecc127 | FINI | 11 points dont 2 BLOQUANTS hors ligne (session effacée ; « Neu laden » vide les caches) ; 27 rouges voulus ; rapport docs/PARCOURS-1111/100.md | routées 00:39Z ; ARCHIVÉE 00:39Z (avenant 12) |
 
 ## Fautes
 | id | trouvée par | domaine | envoyée à | état | description |
@@ -56,9 +57,9 @@ Compte : passage 27 — 00:33Z — FINI 21 / PENDING 2 / TRAVAILLE 7
 | P073-F2 | parcours 073 | kraftstoff LeitstandAnfragen.jsx:416 | Correctifs G3 | CORRIGÉE bbe6d46ee8 (a/corr-g3-divers-1111) | mineur : Betrag saisissable par QM |
 | P073-F3 | parcours 073 | kraftstoff LeitstandBelege.jsx:402 | Correctifs G3 | CORRIGÉE 105160ba19 (a/corr-g3-divers-1111) | mineur : chat écrit puis refusé |
 | P073-F4 | parcours 073 | kraftstoff LeitstandBelege.jsx:353 | Correctifs G3 | CORRIGÉE 105160ba19 (banc F4 repris ; à confirmer au rapport de Correctifs G3) | mineur : Erinnern actif puis refusé |
-| P073-F5 | parcours 073 | App.jsx:15291 | Lot C | ENVOYÉE 23:24Z | mineur : boutons berechnen actifs pour QM |
-| P073-F6 | parcours 073 | App.jsx:15324 + lohnsaetze.js:847-852 | Lot C + Lot K paie (…sAjuzAVjShApXkThY) | part lohnsaetze CORRIGÉE eac53f2357 (Lot K) — part App.jsx:15324 ENVOYÉE 23:24Z au Lot C, ouverte | MAJEUR : adresse Baustelle saisissable par QM, refus parle de Stundensätze |
-| P073-F7 | parcours 073 | App.jsx:15127 | Lot C | ENVOYÉE 23:24Z | mineur : Monats-Bericht propose Januar 2027 |
+| P073-F5 | parcours 073 | App.jsx:15291 | Lot C | CORRIGÉE 5f85edb699 (a/lot-c-sid-1111) | mineur : boutons berechnen actifs pour QM |
+| P073-F6 | parcours 073 | App.jsx:15324 + lohnsaetze.js:847-852 | Lot C + Lot K paie (…sAjuzAVjShApXkThY) | CORRIGÉE eac53f2357 (Lot K) + 5f85edb699 (a/lot-c-sid-1111) | MAJEUR : adresse Baustelle saisissable par QM, refus parle de Stundensätze |
+| P073-F7 | parcours 073 | App.jsx:15127 | Lot C | CORRIGÉE 5f85edb699 (a/lot-c-sid-1111) | mineur : Monats-Bericht propose Januar 2027 |
 | P074-F1 | parcours 074 | material MaterialVerfolgung.jsx (9 lignes), MaterialAktionSheet.jsx, MaterialVorschlaege.jsx | Correctifs G3 | CORRIGÉE 8b4641766c (a/corr-g3-divers-1111) | MAJEUR : tous les gestes d’écriture Material-QR offerts au QM en lecture, refus après le formulaire |
 | P074-F2 | parcours 074 | material baustelleArtikelweise.js:114, MaterialVerfolgung.jsx:1148,1313, MaterialMaBereich.jsx:228,468 + App.jsx:15754 | Correctifs G3 + Lot C | part material CORRIGÉE 8b4641766c — part App.jsx:15754 ENVOYÉE 00:11Z au Lot C, ouverte | mineur : « beschaedigt / unvollstaendig » affichés bruts |
 | P076-F1 | parcours 076 | App.jsx:4524-4574 (+431, 4493, 4559, 4577) + fichier neuf verwaltung/radarSchale.js | Lot C (en entier) | ENVOYÉE 23:36Z | MAJEUR : Lage/QM-Übersicht « nicht gemessen » pour deux règles mesurables |
@@ -71,11 +72,11 @@ Compte : passage 27 — 00:33Z — FINI 21 / PENDING 2 / TRAVAILLE 7
 | P077-2 | parcours 077 | dispoteam KommTeam.jsx:441 | Revue 12 dispoteam | CORRIGÉE d99b412503 (a/rev-dispoteam-1111) | MAJEUR : au téléphone, Retour depuis un fil quitte Team |
 | P078-F1 | parcours 078 | App.jsx:13848, 13854-13866 (lohn) | Lot C | ENVOYÉE 23:55Z | MAJEUR : QM dépose un bulletin fantôme, cloche « Lohnabrechnung ist da » envoyée |
 | P078-F2 | parcours 078 | App.jsx:5894, 17075, 17111, 17472 (statistik) | Lot C | ENVOYÉE 23:55Z | MAJEUR : « Zuordnung gespeichert » alors que tout est refusé |
-| P078-F3 | parcours 078 | App.jsx:16856 + data/repositories/planung.js:723 | Lot C + Revue 50 lib | ENVOYÉE 23:55Z (App.jsx, Lot C) + 23:59Z (planung.js, Revue 50 lib) | mineur : LO setzen offert au QM, refus « Rolle qm » |
+| P078-F3 | parcours 078 | App.jsx:16856 + data/repositories/planung.js:723 | Lot C + Revue 50 lib | part App.jsx CORRIGÉE 0d421d1ae6 (a/lot-c-sid-1111) — part planung.js:723 ENVOYÉE 23:59Z à Revue 50 lib, ouverte | mineur : LO setzen offert au QM, refus « Rolle qm » |
 | P078-F4 | parcours 078 | App.jsx:13933 | Lot C | ENVOYÉE 23:55Z | mineur : « Noch keine Lohnabrechnungen » alors que masqué |
 | P078-F5 | parcours 078 | App.jsx:12619 | Lot C | ENVOYÉE 23:55Z | mineur : Monat ne dit pas qu’il exclut les Schichten non constatées |
-| P079-01 | parcours 079 | App.jsx:19303 + verwaltung mitarbeiterAnlegen.js:58-63 | Lot C + Correctifs verwaltung | ENVOYÉE 00:05Z | MAJEUR : « + Mitarbeiter » actif pour le QM ; refus mais ligne de Verlauf « mitarbeiter_angelegt » pour une fiche jamais créée |
-| P079-02 | parcours 079 | App.jsx:19491, 19493 + lib lohnsaetze.js:809-810 | Lot C + Lot K paie | part lib CORRIGÉE eac53f2357 (a/lot-k-paie-reste-1111) — part App.jsx:19491/19493 ENVOYÉE 00:05Z au Lot C, ouverte | MAJEUR : 26 zones PSA modifiables par le QM, refus « Stundensätze » faux, texte refusé qui reste |
+| P079-01 | parcours 079 | App.jsx:19303 + verwaltung mitarbeiterAnlegen.js:58-63 | Lot C + Correctifs verwaltung | part App.jsx CORRIGÉE b0569bdd68 (a/lot-c-sid-1111) — part mitarbeiterAnlegen.js ENVOYÉE 00:05Z à Correctifs verwaltung, ouverte | MAJEUR : « + Mitarbeiter » actif pour le QM ; refus mais ligne de Verlauf « mitarbeiter_angelegt » pour une fiche jamais créée |
+| P079-02 | parcours 079 | App.jsx:19491, 19493 + lib lohnsaetze.js:809-810 | Lot C + Lot K paie | CORRIGÉE eac53f2357 (Lot K) + b0569bdd68 (a/lot-c-sid-1111) | MAJEUR : 26 zones PSA modifiables par le QM, refus « Stundensätze » faux, texte refusé qui reste |
 | P079-03 | parcours 079 | unterkunft entscheidung.js:966 (+pruefung.js:842) | Revue 46 unterkunft | CORRIGÉE 415dd8af30 (a/rev-unterkunft-1111 @69b4c2be37, banc repris) | MAJEUR : Entscheidung montre la suite de jours et l’urgence d’un vieil Einsatz au lieu de celui qui vient |
 | P079-04 | parcours 079 | unterkunft UnterkunftZuordnungen.jsx:325 | Revue 46 unterkunft | CORRIGÉE 948f75ba94 (a/rev-unterkunft-1111 @69b4c2be37, banc repris) | mineur : formulaire « Neue Zuordnung » offert en lecture |
 | P079-05 | parcours 079 | unterkunft UnterkunftZuordnungen.jsx:247,307,308 ; UnterkunftVertraege.jsx:266 | Revue 46 unterkunft | CORRIGÉE 69b4c2be37 (a/rev-unterkunft-1111) | mineur : dates ISO |
@@ -127,19 +128,30 @@ Compte : passage 27 — 00:33Z — FINI 21 / PENDING 2 / TRAVAILLE 7
 | P093-F3 | parcours 093 | kraftstoff KraftstoffEinstellungen.jsx:63, WegToleranzEinstellung.jsx:61 | Correctifs G3 | CORRIGÉE d6eca8d63f (a/corr-g3-divers-1111) | mineur : « 5.5 » en placeholder |
 | P093-F4 | parcours 093 | kraftstoff LeitstandBericht.jsx:96,98 ; LeitstandZuordnung.jsx:193 | Correctifs G3 | CORRIGÉE d6eca8d63f (a/corr-g3-divers-1111) | mineur : « 1 ANFRAGEN » |
 | P093-F5 | parcours 093 | kraftstoff MitAutoRecap.jsx:171 | Correctifs G3 | CORRIGÉE d6eca8d63f (a/corr-g3-divers-1111) | mineur : « 1 Einsätze mit Auto » |
-| P095-F1 | parcours 095 | App.jsx:13485-13487 | Lot C | ENVOYÉE 23:51Z | MAJEUR : AU introuvable → Bestätigen/Ablehnen grisés pour toujours |
+| P095-F1 | parcours 095 | App.jsx:13485-13487 | Lot C | CORRIGÉE ca80a9bc2a (a/lot-c-sid-1111) | MAJEUR : AU introuvable → Bestätigen/Ablehnen grisés pour toujours |
 | P095-F2 | parcours 095 | abwesenheit wirkung.js:238-241 + App.jsx:13454 | Revue 02 abwesenheit + Lot C | part abwesenheit CORRIGÉE dfebfe9223 (a/rev-abwesenheit-1111) — part App.jsx:13454 ENVOYÉE 23:51Z au Lot C, ouverte | MAJEUR : message au MA et cloche perdus en collision de deux onglets |
 | P095-F3 | parcours 095 | App.jsx:13595, 13614 | Lot C | CORRIGÉE 9965a220de (a/lot-c-sid-1111) | mineur : boîte d’accord en forme d’effacement |
 | P095-F4 | parcours 095 | App.jsx:13362, 13457 | Lot C | CORRIGÉE d53555c3dc (a/lot-c-sid-1111) | mineur : date ISO dans la boîte de refus et le message |
 | P095-F5 | parcours 095 | abwesenheit AbwesenheitenView.jsx:63,65 | Revue 02 abwesenheit | CORRIGÉE 7f257be113 (a/rev-abwesenheit-1111) | mineur : « 1 Tage » |
 | P095-F6 | parcours 095 | smart beifahrer.js:193 + App.jsx:5216 | Revue 41 smart + Lot C | part smart CORRIGÉE d7e0e21db5 (a/rev-smart-1111 @8d2b17a694) — part App.jsx:5216 ENVOYÉE 23:51Z au Lot C, ouverte | mineur : bande « nichts zu entscheiden » avec 2 demandes ouvertes |
 | P095-Q1 | parcours 095 | antraege (anciens tausch/vorschuss invisibles) | Correctifs antraege | CORRIGÉE (a/corr-antraege-1111 @189766bac2 : anciens Tausch/Vorschuss lus et montrés en lecture seule) — les reprendre = migration de données, POUR WILFRID | question : entrées héritées invisibles |
-| P095-Q2 | parcours 095 | antraege (Urlaub passé saisi au bureau sans question) | Lot C (Correctifs antraege l’a REFUSÉE : le geste vit dans App.jsx:13281) | ENVOYÉE 00:10Z au Lot C | question de confirmation absente au bureau |
+| P095-Q2 | parcours 095 | antraege (Urlaub passé saisi au bureau sans question) | Lot C (Correctifs antraege l’a REFUSÉE : le geste vit dans App.jsx:13281) | CORRIGÉE fbc7b9f6bc (a/lot-c-sid-1111) | question de confirmation absente au bureau |
 | P096-01 | parcours 096 | verwaltung repository.js:841 | Correctifs verwaltung | ENVOYÉE 00:22Z | MAJEUR : pièce modifiée reste « geprüft » |
 | P096-02 | parcours 096 | verwaltung BefaehigungFelder.jsx:40 | Correctifs verwaltung | ENVOYÉE 00:22Z | MAJEUR : Nachweis übernommen, écran inchangé jusqu’au rechargement |
 | P096-03 | parcours 096 | verwaltung repository.js:1366 (+ ma-profil ProfilMaquette.jsx:437) | Correctifs verwaltung | ENVOYÉE 00:22Z | MAJEUR : la cloche ne dit pas quel document est demandé |
 | P096-04 | parcours 096 | src/supabase.js:288 (hors modules, synchronisation) | COORDINATEUR | À CONFIER (hors de tout domaine) | mineur en prod / bloquant sur un monde neuf : premier enregistrement refusé à l’Administrator (course au premier démarrage) |
 | P096-05..10 | parcours 096 | verwaltung VerwaltungBereich.jsx:155, 1409, 436, 1148, 1396 ; BefaehigungFelder.jsx:49 | Correctifs verwaltung | ENVOYÉE 00:22Z | 6 mineures : « 1 Tage », Notiz coupée, date ISO, lucarne, « gespeichert » hors ligne, boutons collés |
+| P100-01 | parcours 100 | navigation (Link kopieren) | — | DÉCISION n° 31 (05.11) — INCHANGÉ, banc rouge voulu hors train | MAJEUR selon le parcours : le lien copié ouvre la Lage |
+| P100-02 | parcours 100 | lib kontenFehler.js:137-138 | Revue 50 lib | ENVOYÉE 00:39Z | MAJEUR : « Edge Function returned a non-2xx status code » affiché tel quel |
+| P100-03 | parcours 100 | verlauf VerlaufView.jsx:394-401 | Revue 47 verlauf | ENVOYÉE 00:39Z | mineur : CSV sans BOM |
+| P100-04 | parcours 100 | papierkorb PapierkorbAnsicht.jsx:34, 106 | Revue 35 papierkorb | ENVOYÉE 00:39Z | MAJEUR : erreur de lecture ET « Der Papierkorb ist leer » |
+| P100-05 | parcours 100 | verlauf VerlaufView.jsx:60-75 | Revue 47 verlauf | ENVOYÉE 00:39Z | MAJEUR : 11 domaines du Verlauf affichés en clé brute, filtre en double |
+| P100-06 | parcours 100 | lib hartNeuLaden.js:26-38 (+ components FaulerBildschirm.jsx, déjà corrigé) | Revue 50 lib | ENVOYÉE 00:39Z (priorité) | BLOQUANT : hors ligne, « Neu laden » vide les caches, l’app ne se rouvre plus |
+| P100-07 | parcours 100 | lib startWache.js:43 (= P010-1 ?) | Revue 50 lib | ENVOYÉE 00:39Z (priorité) | BLOQUANT : hors ligne, la session est effacée au bout de 8 s à la réouverture |
+| P100-08 | parcours 100 | lib profil-laden.js:143-147 + src/AuthGate.jsx:891, 980 | Revue 50 lib | ENVOYÉE 00:39Z | mineur : Abmelden dans un onglet = « Sitzung abgelaufen » dans l’autre |
+| P100-09 | parcours 100 | lib konsequenzen.js:144-151 | Revue 50 lib | ENVOYÉE 00:39Z | mineur : UUID entier dans le Verlauf |
+| P100-10 | parcours 100 | lib globalSuche.js:146-151 | Revue 50 lib | ENVOYÉE 00:39Z | mineur : Ctrl K ne trouve ni Papierkorb ni Passwort |
+| P100-11 | parcours 100 | App.jsx:3606 | Lot C | ENVOYÉE 00:39Z | mineur : refus du mot de passe en anglais brut |
 | R076-1 | parcours 076 (rouge déjà là) | dokumentation buecher.test.js « Wirtschaftsbuch 2026 au centime » | COORDINATEUR | CHEZ LE COORDINATEUR (cause : branche a/statistik-1011 ; il l’instruit lui-même) | banc existant rouge sur le code d’origine |
 | R076-2 | parcours 076 (rouge déjà là) | src/__tests__/w2-datenschicht.test.js « la carte générée est identique » (artefact src/lib/echtzeitKarte.js) | COORDINATEUR (train 29) | CORRIGÉE 40056ecd37 (train 29) | banc existant rouge sur le code d’origine |
 | R077-1 | parcours 077 (rouge déjà là) | einsatzsteuerung/__tests__/hotfix-0611-rpc-relecture-pglite.test.js | COORDINATEUR / Revue 15 (wagon 2.2 : côté de la candidate, décision déjà prise) | DÉCISION du coordinateur (wagon 2.2) | banc existant rouge sans les corrections du parcours |
@@ -165,4 +177,5 @@ Compte : passage 27 — 00:33Z — FINI 21 / PENDING 2 / TRAVAILLE 7
   - Sans machine (relanceur unique) : 075, 090, 097, 098, 099. Démarrées depuis 00:06Z : 080, 088, 094.
   - « Link kopieren » (071, 072, 073, 076, 091, 092) : décision du 05.11, un seul point, non rouvert.
   - Avenant 12 appliqué 00:22Z : parcours finis, poussés et routés archivés sans attendre les corrections (074, 079, 081, 085, 087) ; aucune « QUESTION AU GROUPE 7 » dans les relevés.
+  - CHARGE : Revue 50 lib porte maintenant 16 fautes du groupe 7 (P072-2, P078-F3 planung, P081-2, P082-3 = P085-2, P085-6, P083-F1/F2/F5, P084-05, P091-2, P100-02/06/07/08/09/10) en plus de celles des autres groupes — une fenêtre « Correctifs lib 2 » serait utile dès que les machines le permettent (je n’en crée pas : avenant 11).
 - Ids Revue/Audit : chefs/groupe-7-routage.txt

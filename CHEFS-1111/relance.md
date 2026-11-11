@@ -1,5 +1,16 @@
 # RELANCEUR UNIQUE — relevé (en tête, le plus récent)
 
+## 00:36Z — 2e relanceur (2e tour en cours)
+Compte : démarrées 21 (Parcours ; + lots D et M) / encore PENDING 20 / refusées 16
+- Lots : B FINI ; G RUNNING ; D et M relancés et DÉMARRÉS (00:15Z).
+- Parcours démarrés depuis 00:15Z : 098, 075, 065, 058, 057, 055, 049, 044, 042, 039, 036, 035, 034, 033, 032, 030, 029, 028, 026, 025, 024.
+- Refusés (à renvoyer, dans cet ordre) : 059, 056, 054, 053, 052, 051, 048, 047, 045, 043, 041, 040, 038, 037, 023.
+- Renvoyés/envoyés, non vérifiés : 022, 021, 068, 064, 060.
+- Débit : bouffée de 11 acceptées d affilée 00:28:46-00:33:08Z, puis refus.
+
+---
+
+
 ## 00:30Z — 2e relanceur
 Compte : démarrées 10 (Parcours ; + lots D et M) / encore PENDING 31 / refusées 17
 - Lots : B FINI ; G RUNNING ; D et M relancés et DÉMARRÉS (00:15Z).
