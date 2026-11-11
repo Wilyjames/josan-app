@@ -53,7 +53,7 @@ import { torWache } from "../../lib/torwache.js"; import { logEreignis } from ".
 import { abwesenheitUeberschneidung, abwesenheitDatumFehler, abwesenheitUnentschieden } from "./logic.js";
 import { ueberschneidungVerdikt } from "../antraege/logic.js";
 /** AUDIT FONCTIONS 09.11 ② : la demande n'existe plus sur l'état frais — le geste ne passe pas, et il le DIT. */
-export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden ; bitte die Liste neu laden.";
+export const ANTRAG_FEHLT_MELDUNG = "Antrag nicht mehr vorhanden — er wurde inzwischen geändert oder entfernt. Nichts wurde entschieden ; bitte die Liste neu laden."; export const ANTRAG_UEBERHOLT_MELDUNG = "Dieser Antrag wurde inzwischen auf einem anderen Gerät entschieden — nichts wurde geändert ; bitte die Liste neu laden.";   // P025-F7
 
 /** Urlaub/Krank vivent ici — la cle que `setAntraege` ecrit (App.jsx). */
 export const ABWESENHEIT_KEY = "state:antraege";
@@ -158,11 +158,11 @@ const kv = {
    *   · `fehlt` : la demande n'existe plus sur l'etat frais — on n'invente
    *     pas une ligne pour la decision de quelqu'un.
    */
-  async entscheiden({ id, status, grund = null, jetzt = null, schreibe } = {}) {
+  async entscheiden({ id, status, grund = null, jetzt = null, schreibe } = {}, { vorher = null } = {}) {   // P025-F7 : `vorher` = le statut que le décideur VOYAIT (absent : comportement d'avant, PWA en cache)
     const frisch = await frischeListe();
     const a = frisch.find((x) => x && x.id === id) || null;
     if (!a) return { ok: false, rueckfrage: false, verdikt: null, konflikt: null,
-      antrag: null, antraege: frisch, fehlt: true, meldung: ANTRAG_FEHLT_MELDUNG };   // AUDIT 09.11 ② : le refus se DIT (App.jsx le montre)
+      antrag: null, antraege: frisch, fehlt: true, meldung: ANTRAG_FEHLT_MELDUNG };   if (vorher != null && a.status !== vorher && a.status !== status) return { ok: false, ueberholt: true, rueckfrage: false, verdikt: null, konflikt: null, antrag: a, antraege: frisch, fehlt: false, meldung: ANTRAG_UEBERHOLT_MELDUNG };   // P025-F7 : décidé ailleurs depuis le rendu — rien n'est écrit   // AUDIT 09.11 ② : le refus se DIT (App.jsx le montre)
     const konflikt = abwesenheitUeberschneidung(frisch, alsAbwesenheit(a),
       { ignoriereId: a.id });
     // Re-poser le statut qu'une demande porte DEJA n'est pas une seconde
