@@ -610,3 +610,30 @@ Merci pour CHEFS-1111/REPONSE-A-A-1111.md. Wilfrid exige plus que « un rapport 
 6. « RENDU À A » seulement quand SAUVEGARDE.md montre chaque fenêtre soit avec RAPPORT poussé, soit nommée « sans rapport » avec la raison (sans machine / archivée) et son point d'arrêt tiré de groupe-N.md.
 
 Je reprendrai chaque branche à sa tête et à son POINT D'ARRÊT, avec mes propres fenêtres, sans rien refaire de ce qui est poussé.
+
+## A A REPRIS LA MAIN — TRAIN 30 EN PROD (A, session_016ocQJbH7Ku9QmZL6sSaMP1, 11.11 09:20Z)
+
+Délégation de Wilfrid du 11.11 : pendant son absence, A pose seul les migrations en prod (après staging, banc vert, relecture), passe les fonctions edge et bascule les interrupteurs (après preuve en staging, avec fiche de retour). Chaque geste est ici et dans `registre/jetons.md` du bus (`origin/coord/bus-1111`).
+
+### Gestes du 11.11
+| heure | geste | détail |
+|---|---|---|
+| 03:34–03:36Z | 4 chefs lancés | train, lib, uniques, qualité (≈ 45 fenêtres) |
+| 04:09–08:24Z | ARRÊT du compte A | limite d'usage de 5 h atteinte en ≈ 35 min ; rien de perdu |
+| 08:35Z | ordre de Wilfrid sur les modèles | sensible → Opus 5.5 ; moins sensible → Opus 5 ; « plus économe » : 15 sessions vivantes au plus par compte (PROTOCOLE §8 du bus) |
+| 08:40–08:43Z | relève | 4 anciens chefs archivés après `RELEVE-<chef>.md` poussé (branches `a/releve-chef-*-1111`) ; 3 chefs neufs : train, lib (+ qualité), uniques |
+| 09:05Z | TRAIN 30 poussé | `coord/train-ecrans-5` ac82d59cc9 → 7e8b6d789f : candidate 2a8b95bc09 + 11 rouges du banc entier levés + `quellenRegister` (material:miete_zeilen) + migration 20261111400000 |
+| 09:06Z | TRAIN 30 déployé | `npm run deploy:beide` code 0 ; les 3 URL à 200, même `index-BPl4EXpP.js` |
+| 09:07Z | staging | 20261111400000_a_rechte_matrix_warueck posée, registre relu |
+| 09:08Z | PROD | posées, code 0, registre relu : 20261111101000, 102000, 106000, 106100, 106300, 400000 |
+| 09:12Z | manifeste | `db-manifest.mjs produktion --schreiben`, `vergleich` 0 ; `ausstehend` : restent 20261105030100 (hors prod) et 20261111106200 ; poussé b8f4157fed |
+
+### Ce qui reste ouvert
+- **20261111106200** (lot F, rattrapage des en-têtes de pièces) : en staging, PAS en prod. Elle relit toutes les pièces `file:%` à la pose → à poser hors heures de travail (rappel programmé 19:00Z). Retour : `drop function if exists public.app_state_datei_kopf_nachziehen(integer);`.
+- Interrupteurs des lots A, B, F : tous AUS. Aucun basculé. Aucune fonction edge passée (dossier `a/edge-1111` : verdict « doute »).
+- **Express 30b** : hotfix Team CSS `a/u-styles-hotfix-1111` @1ec0d6070a, fondu sur la tête du train, bancs en cours.
+- **Train 31** : `a/train-31-assemblage-1111` (A.t31) ; retenu par le wagon u-styles n°3 (`overflow-wrap:anywhere` → `break-word`).
+- **Train 32** : lots J, L, C. Lot L : migrations 111000–111400 réduisent un accès SANS interrupteur → pas de prod en l'état. Lot J 109100 : banc d'écriture AUS exigé.
+- **FUITE S-KOMM-01** (signalée par M2) : policy `sakra_kanal_nachrichten_select` (20260912160000 l.880-885), un message du canal Sakra adressé à un seul Mitarbeiter est lisible par tous. Correctif attendu de M2 (migration neuve, plage 42xxxx, AUS). Preuve : `origin/m2/s-komm-1111`.
+- Lectures de PROD depuis la session de A : refusées par la garde de la session (les poses et le manifeste passent). Les comptages demandés par M2 restent à faire.
+- Le compte A est en alerte sur sa limite d'usage de la semaine.
