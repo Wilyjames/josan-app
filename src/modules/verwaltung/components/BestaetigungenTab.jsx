@@ -27,7 +27,7 @@
 import { useEffect, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js";   // R29A-2
 import { dateLabel } from "../../../lib/dates.js";
 import { CONF2_KEY, RUECK_KEY } from "../../bestaetigung/repository.js";
 // 22.10.2026 · A16 — UN SEUL VOCABULAIRE. Cet onglet tenait ses propres
@@ -67,13 +67,23 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
         if (!lebt) return;
         setConf2(c && typeof c === "object" ? c : {});
         setRueck(Array.isArray(r) ? r : []);
-      } catch { /* magasin hors de portée : l'écran le DIT plus bas */ }
+      } catch { /* magasin hors de portée : l'écran le DIT plus bas (R29A-2 : `sGet` ne jette pas, il note le Lesefehler — c'est lui que l'écran lit) */ }
       if (lebt) setGeladen(true);
     })();
     return () => { lebt = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // R29A-2 (11.11.2026) — UNE LECTURE TOMBÉE N'EST PAS UN DOSSIER VIDE : le
+  // vide ne s'affirme que si le magasin a été lu ; sinon la forme d'erreur de
+  // la maison, et « Erneut laden » relit les deux magasins de CET onglet.
+  const conf2Fehler = useLeseFehler(CONF2_KEY); const rueckFehler = useLeseFehler(RUECK_KEY);
+  const neuLaden = async () => {
+    await quelleNeuLaden([CONF2_KEY, RUECK_KEY]);
+    if (conf2Prop || rueckProp) return;
+    const [c, r] = await Promise.all([sGet(CONF2_KEY, {}), sGet(RUECK_KEY, [])]);
+    setConf2(c && typeof c === "object" ? c : {}); setRueck(Array.isArray(r) ? r : []);
+  };
   const ma = (mitarbeiter || []).find((m) => m.id === maId) || null;
   const zeilen = ma ? bestaetigungenVon(conf2, ma.name, { weeks }) : [];
   const ungeprueft = zeilen.filter((z) => !z.geprueft).length;
@@ -115,7 +125,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
             <div className="kf-lt-betraege kos-summen vw-abstand">
               <div className="kf-lt-b frei">
                 <span className="lbl">{tt("Stellvertretend bestätigt")}</span>
-                <b data-testid="bestaetigungen-vertreten">{vertreten.length}</b>
+                <b data-testid="bestaetigungen-vertreten">{conf2Fehler && !zeilen.length ? "—" : vertreten.length}</b>
               </div>
             </div>
 
@@ -149,7 +159,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                     <td data-lbl={tt("wann")}>{zeit(z.ts)}</td>
                   </tr>))}
                 {!zeilen.length && <tr><td colSpan={6} className="fns">
-                  {tt("Keine erfasste Bestätigung für diesen Mitarbeiter.")}</td></tr>}
+                  {conf2Fehler ? <LeseFehlerHinweis quelle={CONF2_KEY} onErneut={neuLaden} className="" /> : tt("Keine erfasste Bestätigung für diesen Mitarbeiter.")}</td></tr>}
               </tbody></table>
             </div>
 
@@ -168,7 +178,8 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
                   <div className="hint">{zeit(r.empfangen_am || r.ts)}
                     {r.grund ? ` · „${r.grund}“` : ""}</div>
                 </div>))}
-              {!rueckZeilen.length && <div className="empty vw-leer"><span className="empty-ic">💬</span>{tt("Keine erfasste Rückmeldung.")}</div>}
+              {!rueckZeilen.length && (rueckFehler ? <LeseFehlerHinweis quelle={RUECK_KEY} onErneut={neuLaden} className="empty vw-leer" />
+                : <div className="empty vw-leer"><span className="empty-ic">💬</span>{tt("Keine erfasste Rückmeldung.")}</div>)}
             </div>
           </>)}
       </div>
