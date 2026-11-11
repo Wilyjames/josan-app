@@ -35,5 +35,25 @@ Aucune.
 ## Boîte du bus
 Traités : P031-F2 (M2.v07 …-110v), P027-2 (…-4hkk, …-c5ry, …-l5yj). Aucune faute reçue non traitée.
 
+## Relève (11.11, après-midi)
+3. **Train 30 (+30b) fusionné** (merge 384b9dd14, jamais rebase) ; bancs rejoués : verts.
+4. **Interrupteur unique `lohn_revue_lib`** (décision A.chef-lib) — commit 3937e005d. Remplace les trois noms provisoires
+   (`lohn_minute_streng`, `lohn_abwesenheit_rund2`, `lohn_zuschlag_negativ_streng`, jamais déployés ; leurs fiches retirées).
+   Variable `VITE_LOHN_REVUE_LIB=an` ; AUS par défaut. Fiche : docs/schalter/lohn-revue-lib.md.
+   Les TROIS règles sont des calculs de paie : G5 (minute > 59 → 0 h payée), G1 (arrondi d'une absence payée, + 0,01 €),
+   G6 (Zuschlag à % négatif → la retenue disparaît). Aucune n'est de l'affichage.
+   Preuve AUS = paie du train 30 : banc `lohn-revue-lib-aus-gleich.test.js` — empreinte sha256 de 10 960 mesures
+   (netMinutes, istTagVersatz, zuschlagZahlt, zuschlaegeFuer, kategorienLohn) calculée sur le lohn.js de fddbebab1 :
+   écart train↔AUS 0, train↔AN 4 378.
+   Attentes de bancs changées : `lohn-schalter-*.test.js` (mes bancs) — seulement le nom du réglage (setter/getter), pas une valeur.
+
+## Bancs après relève
+- `npm run build` → **0**.
+- Lecteurs de lohn/nachweis/rechte/rechteModule/ladeplan/lnAbgleich/lnwMaterial/maSuche (406 fichiers) + src/lib/audit,
+  tutorial, demo + l-revue-c-1111 → 438 fichiers, 5932 tests, **0**.
+- `v10.be-recettes-310` + src/lib/rechte → **0** (levé par le train 30).
+- eslint sur lohn.js et mes bancs → **0**.
+
 ## POINT D'ARRÊT
-RELÈVE demandée par A.chef-lib (11.11 ~08:32Z). Lot 1 (rev-lib part C + P027-2) fait et vert, **RENDU pas encore écrit**. Reste, dans l'ordre : (a) `npm run build` ; (b) accord bus avec A.l-f12 / A.l-revue-d sur le nom de l'interrupteur G1 ; (c) RENDU du lot 1 à A.chef-lib ; (d) point 4 : revue en profondeur (plan*.js, rechte*.js, outboxIdb.js, ma*.js) — non commencée.
+Lot 1 rendu (RENDU à A.chef-lib). Suite : R24-11 lohnsaetze.js:807, R24-04 outboxIdb.js:191, R24-07 msgsErneuern.js:21,
+puis PR-ma-l-05, P100-08, V-25, F22b, revue en profondeur.
