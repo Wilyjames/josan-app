@@ -17,7 +17,7 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, KONTEN } from "../team-t2k/_welt.js";
 import { migrationsListe, spielen } from "../bugs947/l15/_pglite-dekor.js";
 
-const MIG = ["20261111104000_lot_d_feld_merge_kern.sql", "20261111104100_lot_d_feld_merge_regeln.sql"];
+const MIG = ["20261111104000_lot_d_feld_merge_kern.sql", "20261111104100_lot_d_feld_merge_regeln.sql", "20261111104200_lot_d_feld_merge_waechter_neutral.sql"];
 const KEY = "state:lotdprobe";
 const RECHTE = `select md5(coalesce((select string_agg(to_jsonb(r)::text, '|' order by to_jsonb(r)::text) from public.role_permissions r), '')) rp,
                        md5(coalesce((select string_agg(to_jsonb(p)::text, '|' order by to_jsonb(p)::text) from pg_policies p

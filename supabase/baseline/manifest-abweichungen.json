@@ -121,6 +121,9 @@
       "spalte:kv_feld_merge_regeln.teil",
       "tabelle:kv_feld_merge_hinweise",
       "tabelle:kv_feld_merge_regeln"
+    ],
+    "20261111104200": [
+      "spalte:kv_feld_merge_regeln.waechter_neutral"
     ]
   }
 }
