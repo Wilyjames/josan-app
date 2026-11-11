@@ -21,6 +21,11 @@
 -- retirer : text, datei_id, datei_name, zurueckgezogen*) passent telles quelles.
 -- La fenêtre de 30 minutes reste une règle d'écran (inchangée).
 --
+-- NOM (11.11, fusion du train 32a) : la fonction s'appelle lot_l_nachricht_aenderung_schutz — et
+-- NON nachricht_aenderung_schutz, que 20261111423210 (M2.s-komm, S-KOMM-13, même faute, derrière
+-- « chat:tabellen_schutz ») définit pour son déclencheur trg_05. Deux noms : aucune des deux
+-- migrations n'écrase le corps de l'autre, quel que soit l'ordre de pose ; chaque garde suit son
+-- propre interrupteur (AUS = rien n'est jugé).
 -- INTERRUPTEUR (ordre de A, 11.11 : aucun droit retiré sans interrupteur AUS) :
 -- read_from.nachrichten_nur_eigene = 'ein' → ①②③ jugés ; absent / autre valeur
 -- (AUS, défaut) → le déclencheur rend la ligne sans rien juger (comme avant).
@@ -29,7 +34,7 @@
 -- Idempotente. Aucune donnée touchée. Pas de droit retiré à un geste de l'écran.
 -- =============================================================================
 
-create or replace function public.nachricht_aenderung_schutz()
+create or replace function public.lot_l_nachricht_aenderung_schutz()
 returns trigger
 language plpgsql
 set search_path = public, pg_temp
@@ -74,8 +79,8 @@ begin
   return new;
 end $$;
 
-revoke all on function public.nachricht_aenderung_schutz() from public, anon, authenticated;
+revoke all on function public.lot_l_nachricht_aenderung_schutz() from public, anon, authenticated;
 
 drop trigger if exists trg_03_aenderung_schutz on public.nachrichten;
 create trigger trg_03_aenderung_schutz before update on public.nachrichten
-  for each row execute function public.nachricht_aenderung_schutz();
+  for each row execute function public.lot_l_nachricht_aenderung_schutz();

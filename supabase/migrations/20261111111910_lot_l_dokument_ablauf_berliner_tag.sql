@@ -16,6 +16,18 @@
 -- expression change. Mêmes attributs, grants inchangés. Idempotente. Aucune
 -- donnée touchée. ROLLBACK : rejouer 20261108120000.
 -- =============================================================================
+-- Garde (11.11, fusion du train 32a) : 20261111301000 (LOT H, décision n°32, POSÉE en prod) fait le
+-- MÊME geste (v_tage au jour de Berlin), à un commentaire près. Si le corps en place compte déjà au
+-- jour de Berlin, cette migration ne le remplace pas (raise notice) : pas d'écrasement du texte de
+-- 301000, quel que soit l'ordre de pose. Sinon (base sans 301000), le corps ci-dessous est posé.
+do $lotl$
+begin
+  if position('v_tage := r.ablauf_am - (now() at time zone ''Europe/Berlin'')::date'
+              in coalesce(pg_get_functiondef(to_regprocedure('public.dokumente_ablauf_pruefen()')), '')) > 0 then
+    raise notice 'LOT L 111910 : dokumente_ablauf_pruefen compte déjà au jour de Berlin (20261111301000) — inchangée';
+    return;
+  end if;
+  execute $q$
 create or replace function public.dokumente_ablauf_pruefen()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -87,4 +99,7 @@ begin
 
   return jsonb_build_object('alerts', v_alerts);
 end $fn$
+  $q$;
+end
+$lotl$
 ;

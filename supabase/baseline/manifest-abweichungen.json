@@ -34,8 +34,8 @@
       "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_select"
     ],
     "20261111111100": [
-      "funktion:nachricht_aenderung_schutz()",
-      "koerper:nachricht_aenderung_schutz()",
+      "funktion:lot_l_nachricht_aenderung_schutz()",
+      "koerper:lot_l_nachricht_aenderung_schutz()",
       "trigger:nachrichten.trg_03_aenderung_schutz"
     ],
     "20261111111200": [
@@ -77,9 +77,7 @@
     "20261111111900": [
       "koerper:app_state_datei_gesundheit(p_key text)"
     ],
-    "20261111111910": [
-      "koerper:dokumente_ablauf_pruefen()"
-    ],
+    "20261111111910": [],
     "20261111111920": [
       "funktion:app_state_ma_stammdaten_fremd_ohne(p_wert jsonb, p_id text)",
       "koerper:app_state_ma_stammdaten_fremd_ohne(p_wert jsonb, p_id text)",
