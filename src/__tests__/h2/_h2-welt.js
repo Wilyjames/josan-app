@@ -22,7 +22,7 @@ export const N = 9000;
 export async function h2Welt(ohne) {
   // droits-fuites B2 (20261106120500) greffe le masquage médical sur verlauf_seite / verlauf_zu_refs APRÈS H2 :
   // dans ce monde, H2 se rejoue sur la fassung d'avant elle — sans B2, que H2 ne connaît pas (sa garde md5).
-  const db = await r32Base({ ohne: [...(ohne || []), "20261106120500_droits_fuites_b2_verwaltung_medizin.sql", "20261106140300_glocke_meldungen_zwei_masken.sql"] });
+  const db = await r32Base({ ohne: [...(ohne || []), "20261106120500_droits_fuites_b2_verwaltung_medizin.sql", "20261106140300_glocke_meldungen_zwei_masken.sql", "20261111304200_rev_verlauf_h5_direkt_lesen.sql", "20261111304300_rev_verlauf_seite_maske.sql"] });   // train 32b : rev-verlauf 304200/304300 s'appuient sur verlauf_med_verdeckt (120500, exclue ici)
   const q = async (sql, p) => (await db.query(sql, p)).rows;
   for (const [i, r] of ROLLEN.entries()) {
     const ma = r === "mitarbeiter";
