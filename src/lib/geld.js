@@ -266,8 +266,8 @@ export function buildGeld(data,fin,opts){
   const all=allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)})).filter(e=>e.date);
   const valid=all.filter(e=>e.wirk.zaehlt&&e.net>0);
   const rnProp={};
-  data.weeks.forEach((w)=>w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;
-    weekEinsaetze(w).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});}));
+  data.weeks.forEach((w)=>{let we=null;w.blocks.forEach((b,bi)=>{const rn=clean(b.rechnr||"");if(!rn)return;   // statistik P1 (10.11.2026) : les Einsätze de la semaine se déplient UNE fois, plus une fois par Kasten numéroté
+    (we||(we=weekEinsaetze(w))).filter(e=>e.block===bi&&e.wirk.zaehlt).forEach(e=>{if(e.anr)rnProp[e.baustelle+"|"+e.anr]=rn;});});});
   const schichtNr=O.schichtRechnung||null;const rnOf=(e)=>{const b=data.weeks[e.wi]&&data.weeks[e.wi].blocks[e.block];const sn=schichtNr&&clean(schichtNr[e.weekTag+"|"+e.block+"|"+e.tag]||"");if(sn)return sn;   // QCM A1 (K1-ERLOES) : la Nr. posée sur la SCHICHT (`<weekTag>|<bi>|<d>`, modules/ln/erloesSchicht.js) passe devant celle du Kasten
     const own=clean((b&&b.rechnr)||"");return own||rnProp[e.baustelle+"|"+e.anr]||"";};
   // ------------------------------------------------------------
@@ -300,7 +300,7 @@ export function buildGeld(data,fin,opts){
   // Gutschrift deja deduite, part d'une Sammelrechnung — le meme euro que
   // la Statistik (Wortlaut 155 : une seule autorite pour les trois ecrans).
   const erloesQuellen={};
-  const usedNr=registerNummern(reg);   // n°280 : la meme regle que l'export DATEV
+  const usedNr=registerNummern(reg);let vIxCache=null;const vIx=()=>vIxCache||(vIxCache=einsatzIndex(valid,rnOf));   // n°280 : la meme regle que l'export DATEV · statistik P1 : chaque facture relisait TOUS les Einsätze (factures × Einsätze, `clean` compris) — un index, bâti une fois, à la première facture
   const alloc=(betrag,base,nr="")=>{const tot=base.reduce((s,e)=>s+e.net,0);if(!tot)return false;
     base.forEach(e=>{const t=betrag*e.net/tot;erloes[e.id]=(erloes[e.id]||0)+t;
       const q=erloesQuellen[e.id]||(erloesQuellen[e.id]={});const k=clean(nr)||"manuell";q[k]=(q[k]||0)+t;});return true;};
@@ -318,14 +318,14 @@ export function buildGeld(data,fin,opts){
     const inZ=(e)=>{if(von&&e.date<von)return false;
       if(bis&&e.date>bis)return false;return true;};
     // 1) Rechnungs-Nr am Kasten = maßgebliche, explizite Zuordnung → greift IMMER; der Leistungszeitraum begrenzt nur, wenn er manuell überschrieben wurde
-    const byNr=valid.filter(e=>rnOf(e)===r.nr);
+    const byNr=vIx().nr.get(r.nr)||[];
     let base=byNr.length?(hasOv?byNr.filter(inZ):byNr):[];
     // 2) Sonst automatische Vermutungen (A-Nummer / manuelle Verknüpfung / Baustellen-Name) — hier gilt der Leistungszeitraum
     const anrSet=splitAnrs(r.anr);
-    if(!base.length&&anrSet.size)base=valid.filter(e=>e.anr&&anrSet.has(clean(e.anr))&&inZ(e));
+    if(!base.length&&anrSet.size)base=vIx().mitAnr(anrSet).filter(inZ);
     const manB=F.reglinks[r.nr];
-    if(!base.length&&manB)base=valid.filter(e=>e.baustelle===manB&&inZ(e));
-    if(!base.length&&r.baustelle){const bn=nrmBst(r.baustelle);if(bn)base=valid.filter(e=>nrmBst(e.baustelle)===bn&&inZ(e));}
+    if(!base.length&&manB)base=(vIx().bst.get(manB)||[]).filter(inZ);
+    if(!base.length&&r.baustelle){const bn=nrmBst(r.baustelle);if(bn)base=(vIx().bstN.get(bn)||[]).filter(inZ);}
     return base;};
   // 28.10.2026 · EXT-05b — Inhaber-Entscheid : la Gutschrift MINDERT le Erlös
   // de sa facture d'origine, jamais deux fois (voir `gutschriftenMindern`).
@@ -378,10 +378,10 @@ export function buildGeld(data,fin,opts){
     // seule protegee.
     const zv=tagStart(r.von),zb=tagEnde(r.bis);
     const inZ=(e)=>{if(zv&&e.date<zv)return false;if(zb&&e.date>zb)return false;return true;};
-    let base=nrm?valid.filter(e=>rnOf(e)===nrm&&inZ(e)):[];
+    let base=nrm?(vIx().nr.get(nrm)||[]).filter(inZ):[];
     const anrSet2=splitAnrs(r.anr);
-    if(!base.length&&anrSet2.size)base=valid.filter(e=>e.anr&&anrSet2.has(clean(e.anr))&&inZ(e));
-    if(!base.length&&r.baustelle)base=valid.filter(e=>e.baustelle===r.baustelle&&inZ(e));
+    if(!base.length&&anrSet2.size)base=vIx().mitAnr(anrSet2).filter(inZ);
+    if(!base.length&&r.baustelle)base=(vIx().bst.get(r.baustelle)||[]).filter(inZ);
     rechnungen.push({nr:nrm||"manuell",datum:r.datum||null,von:r.von||null,bis:r.bis||null,netto:+r.betrag||0,
       eingNetto:r.bezahlt?(+r.betrag||0):0,offen:r.bezahlt?0:(+r.betrag||0),baustelle:r.baustelle||"",anteile:anteileVon(base),quelle:"manuell"});   // AUD-D17-001/005
     if(r.bezahlt){if((+r.betrag||0)>0&&!alloc(+r.betrag,base,nrm)){
@@ -390,7 +390,7 @@ export function buildGeld(data,fin,opts){
       // On distingue les deux causes qui ne se soignent pas pareil : la
       // Baustelle existe mais AUCUN de ses jours n'est dans la periode, ou
       // bien la Baustelle elle-meme reste introuvable.
-      const surBaustelle=r.baustelle?valid.filter(e=>e.baustelle===r.baustelle):[];
+      const surBaustelle=r.baustelle?(vIx().bst.get(r.baustelle)||[]):[];
       const grund=surBaustelle.length?"zeitraum":(clean(r.baustelle)?"baustelle_ohne_schichten":"kein_ziel");
       unmatched.push({nr:nrm||"manuell",anr:r.anr||"",baustelle:r.baustelle||"",eingNetto:+r.betrag||0,kunde:"",quelle:"manuell",id:r.id,grund,
         von:r.von||null,bis:r.bis||null,imBereich:imBereich(r.von,r.bis,r.baustelle)});}}
@@ -637,3 +637,14 @@ export function kostenmodellRechnen(F,pe,mode){
     base.forEach(e=>{kmBy[e.id]=(kmBy[e.id]||0)+soll*e.net/tot;});
     zeilen.push({...km,soll});});
   return{kmBy,zeilen};}
+/** statistik P1 (10.11.2026) — l'index des Einsätze retenus, pour le rapprochement des factures.
+ *  Chaque liste garde l'ORDRE de `valid` : `nr.get(x)` ≡ `valid.filter(e=>rnOf(e)===x)`, `bst.get(x)` ≡
+ *  `valid.filter(e=>e.baustelle===x)`, `bstN.get(x)` ≡ `valid.filter(e=>nrmBst(e.baustelle)===x)`,
+ *  `mitAnr(set)` ≡ `valid.filter(e=>e.anr&&set.has(clean(e.anr)))` (banc de parité : statistik-p1). */
+export function einsatzIndex(valid,rnOf){
+  const nr=new Map(),anr=new Map(),bst=new Map(),bstN=new Map(),pos=new Map();
+  const leg=(m,k,e)=>{const l=m.get(k);if(l)l.push(e);else m.set(k,[e]);};
+  (valid||[]).forEach((e,i)=>{pos.set(e,i);leg(nr,rnOf(e),e);if(e.anr)leg(anr,clean(e.anr),e);leg(bst,e.baustelle,e);leg(bstN,nrmBst(e.baustelle),e);});
+  const mitAnr=(set)=>{const teile=[];set.forEach(a=>{const l=anr.get(a);if(l)teile.push(l);});
+    return teile.length===1?teile[0]:teile.flat().sort((a,b)=>pos.get(a)-pos.get(b));};
+  return{nr,anr,bst,bstN,mitAnr};}

@@ -200,7 +200,7 @@ describe("n°334 — l'escalade nomme des hommes, pas des papiers périmés", ()
     const docs = ["t-bahn", "t-fit", "t-auf", "t-arb", "t-psy"].map(deposeNonControle);
     expect(dokumentPruefung(docs[0])).toBe("ungeprueft");
     expect(istVoraussetzung(TYPEN[0])).toBe(true);
-    const p = maPlanbar(docs, TYPEN, [], HEUTE, STAMM);
+    const p = maPlanbar(docs, TYPEN, ["100 SI"], HEUTE, STAMM);   // restes 2 A (10.11.2026) : sans fonction = Helfer (Bahnarzt / Psycho non dus) — les cinq se mesurent sur un Sipo
     expect(p.planbar).toBe(false);
     expect(p.gruende).toHaveLength(5);
     expect(p.gruende.every((g) => g.pruef === "ungeprueft")).toBe(true);

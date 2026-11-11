@@ -41,7 +41,7 @@ import { describe, it, expect } from "vitest";
 import { laeuftAbListe, nichtPlanbar } from "../modules/verwaltung/logic.js";
 
 const NOW = new Date("2026-08-16T09:00:00Z");
-const TYP = { id: "typ-bahn", name: "Bahnarzt-Untersuchung", kategorie: "medizinisch",
+const TYP = { id: "typ-bahn", name: "G25-Untersuchung", kategorie: "medizinisch", /* restes 2 A (10.11.2026) : homme sans fonction = Helfer — un Pflicht NON exempté porte le décor */
   warnungTage: [30, 7], pflicht: false, voraussetzungFuerFunktionen: [] };
 const TYPEN = [TYP];
 const MA = [{ id: "3r9br6e", name: "T14-MA-B" }];
