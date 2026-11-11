@@ -178,3 +178,10 @@ Horloge tenue dès le chargement. Codes nus, avant → après : 25.11 0 → 0 ; 
 ## POINT D'ARRÊT
 
 11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Train 31d fondu. Wagon 2 : instant 1 FAIT (voir plus haut) ; instant 2 tranches 1–3 jugées ; les 15 bancs datés CORRIGÉS (RENDU à A.chef-train pour le 32b, tête 709db930b7) ; instant 2 FINI (2e lot : 17 bancs datés, FAUTE à A.chef-lib) ; instant 3 FAIT (0 banc daté) ; lot 2 (17 bancs) FAIT, RENDU à A.chef-train ; instant 4 (29.02.2028) en cours ; instant 5 à faire ; train 31g/32a fondu. Historique : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
+
+## Instant 4 — 29.02.2028 12:00Z (18:36Z)
+
+- Plein : 62560 tests, 123 rouges, 75 fichiers. Hors déjà jugés : 16 fichiers ; seuls : 14 rouges à l'instant, 0 à l'heure réelle → 14 bancs datés (bombes de date : TÜV, ADAC, échéances, semaines 2026). Aucune trace de partition event_log (pas F-S5).
+- Non cédés : FAUTE à A.chef-lib (bus …-3oc3), liste dans le message. Rien touché.
+
+POINT D'ARRÊT : instant 4 jugé ; instant 5 (14.06.2027 22:30Z) en cours.
