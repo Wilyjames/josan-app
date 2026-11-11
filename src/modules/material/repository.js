@@ -44,7 +44,7 @@ import { berlinTag } from "../../lib/dates.js";
 // surcharge de la direction comprise), le MOIS CLOS (abschlussRepository), le
 // MOTIF (Pflicht). Elles arrivent ensemble parce qu'elles protègent la même
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
-import { darfSchreiben } from "../../lib/roles.js";
+import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
@@ -3382,6 +3382,24 @@ const _kautionTor = seriellesRepository(MATERIAL_KEY, {
   async mieteKautionSetzen({ id, erstattet = true, datum = null, grund = null, wer = null, rolle, schreibRechte } = {}) {
     mieteRecht(rolle, schreibRechte);
     if (!mieteGeldSicht(rolle)) throw new Error(KAUTION_FEHLER.recht);
+    // 11.11.2026 · REVUE DU MODULE — LA VUE DES MONTANTS SE JUGEAIT SUR UN MOT
+    // QUE L'APPELANT ENVOIE. La ligne du dessus lit `rolle`, un argument : un
+    // Teamleiter à qui l'écriture Material est accordée dans les Stammdaten
+    // (`schreibRechte: { material: ["teamleiter"] }`, donc `darfSchreiben` vrai et
+    // `torWache` qui laisse passer) écrivait la Kaution en appelant la porte avec
+    // `rolle: "material", schreibRechte: null` — mesuré : la Kaution passait à
+    // « erstattet · 2026-11-09 · T. Leiter ». La décision n°34 réserve l'état ET
+    // le montant aux profils `mieteGeldSicht` : un droit ne se juge pas sur ce
+    // que le client déclare. Le droit d'ÉCRIRE a deux couches (la garde du tor
+    // sur la SESSION, puis `mieteRecht`) ; cette vue-ci n'en avait qu'une, et
+    // c'était la couche non fiable.
+    // La SESSION est donc jugée aussi, par la même règle que `torWache` : on ne
+    // juge que si elle nomme un PROFIL (sans profil — hors session, et le
+    // « mitarbeiter » qui n'en est pas un — il n'y a rien à juger ; c'est mot
+    // pour mot le choix de `torwache.js:77`, et aucun écran du Mitarbeiter ne
+    // mène à Mietmaterial).
+    const sitzDrole = clean((verlaufAkteur() || {}).drole);
+    if (sitzDrole && istProfil(sitzDrole) && !mieteGeldSicht(sitzDrole)) throw new Error(KAUTION_FEHLER.recht);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = mieteFinden(S, id);
     const stand = kautionStand(alt);
