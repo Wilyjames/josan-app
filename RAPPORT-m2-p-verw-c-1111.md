@@ -248,3 +248,16 @@ Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ
 - `verw-c-09-offline-rejeu-doppelte-bestaetigung.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
 - `verw-c-10-fg-fahrzeug-veraltete-liste.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `verw-c-08-fahrzeug-fiche.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"faute":"PR-verw-c-08","ecran":"Fuhrpark › Fahrzeugliste","double_clic_vehicules":1,"tuev_final":"2028-12-01","tuev_attendu":"2028-12-01","toast_A":"","hors_127":0}
+
+## Rejeu au TRAIN 32c EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@145305cc56) — par le chef M2.chef-profils, 19:23Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 7, verts : 3, bancs cassés : 0.
+- `verw-c-01-inventar-bestand-letzter-gewinnt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-02-baustellen-ausgabe-wiederholt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-03-foto-loeschen-kreuzt-verschieben.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-04-foto-wiederherstellen-kollision.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-05-miete-zweimal-kassiert.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 1 passed (1)
+- `verw-c-06-07-kollision-zweite-taste.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `verw-c-08-fahrzeug-fiche-letzter-gewinnt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-09-offline-rejeu-doppelte-bestaetigung.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-10-fg-fahrzeug-veraltete-liste.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `verw-c-08-fahrzeug-fiche.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"faute":"PR-verw-c-08","ecran":"Fuhrpark › Fahrzeugliste","double_clic_vehicules":1,"tuev_final":"2028-12-01","tuev_attendu":"2028-12-01","toast_A":"","hors_127":0}
