@@ -822,3 +822,10 @@ séries CIBLÉES ci-dessus, dont le chef demande les codes nus.
   RENDU HOTFIX-FLOTTE. `a/hotfix-flotte-ort-1111` reste **GELÉE**.
 - **JE M'ARRÊTE ICI**, sur ordre du chef. Rien n'est en vol : aucune série,
   aucun processus de fond, rien qui ne soit poussé.
+
+**RENDU du lot 18 ENVOYÉ** : bus `20261111T181249Z-A_l-revue-b-A_chef-lib-42qg`
+(head `6b33612dd7`). Il porte les trois correctifs avec leurs codes nus, les deux
+correctifs écrits et non posés (n°56, n°58), les six constats à router, et le
+POINT D'ARRÊT « en pause ». **Train `ce9a01c266` vu et NON fusionné**
+(`merge-tree` propre) : premier geste de la reprise, parce que fusionner sans
+rejouer les bancs derrière rendrait un vert non mesuré.
