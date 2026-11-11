@@ -33,6 +33,7 @@ import {
 } from "../miete.js";
 import { mieteEndeLeser, mieteHinweiseVoll, mieteKennzahlenVoll } from "../mieteEnde.js";   // 11.11 · décision Mietmaterial (ii)/(iii)
 import { kautionStand, kautionFehler, kautionOffenListe, KAUTION_STATUS_WORT } from "../mieteKaution.js";   // 11.11 · décision Mietmaterial (i)
+import MaterialWochenRueckblick from "./MaterialWochenRueckblick.jsx";   // HOTFIX-FLOTTE 11.11 : récapitulatif de la semaine (complément 2, point 4)
 
 const OHNE_RECHT = "Nur die Materialverwaltung (Materialwirtschaft, Einsatzleitung, Geschäftsführung, Administrator) erfasst Mietmaterial";
 const GELD_HINWEIS = "Beträge nur für Materialwirtschaft, Einsatzleitung, Lohnbuchhaltung, Geschäftsführung und Administrator";
@@ -372,6 +373,7 @@ export default function MaterialMiete({ mat = {}, weeks = [], stammdaten = null,
         </section>
       </>}
 
+      {ansicht === "buchhaltung" && <MaterialWochenRueckblick mat={mat} weeks={weeks} geld={geld} jetzt={jetzt} />}
       {ansicht === "buchhaltung" && (
         <section className="sec" data-anker="material-miete-buchhaltung-ansicht">
           <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
