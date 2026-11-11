@@ -1,7 +1,7 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 13:36Z (UTC)** — version 9 (relance de Wilfrid via M2 13:36Z) ; complément prévu après 14:20Z.
-**Tête de `coord/train-ecrans-5` : @eadc4e6a19 = express 31d** (commit 12:22Z « correctifs des rouges nés au 31 », a/fix31-1111 @4208ae1b58 + hotfix Team Dispo 2d7f16bb16), au-dessus du train 31 (@40295b7045, INFO …-yt5b lue), 31b (@05b3aff10f) et 31c (@e7cd763130). 31b/31c : dits en prod par M2 [DIT] ; **31d : vu dans git seulement, mise en prod [INCONNU]**. etat/A.md est resté au battement 09:43Z.
+**Mise à jour : 11.11 14:18Z (UTC)** — version 9.1 (complément) : **TRAIN 32a EN PROD — 40 migrations posées**.
+**Tête de `coord/train-ecrans-5` : @3ec56f5625 = train 32a** (commit 14:11Z « manifeste relu en production après la pose des 40 migrations ; ausstehend = 030100, 109000, 420400, … »), au-dessus des express 31e (@341b2c658d, 13:41Z, pied de la feuille Tank) et 31f (@391e5d4592, 13:57Z, Tankbeleg), 31d (@eadc4e6a19), 31c, 31b et du train 31 (@40295b7045). Mise en prod du 32a : commit de manifeste en production + M2 14:22Z [DIT] ; INFO de A non relue ; etat/A.md toujours au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
 ## 1. LE TABLEAU DES COMPTEURS
@@ -63,7 +63,9 @@ Comment lire (une source par colonne) :
 | 31b express (EN PROD [DIT]) | 05b3aff10f (commit 11:45Z) | — | HOTFIX écrans/tablettes/iPad (a/hotfix-ecrans-ma-1111 @f35e295b81, a/hotfix-ecrans-bureau-1111) | 106200 déjà posée 11:35Z | — | — |
 | 31c express (EN PROD [DIT]) | e7cd763130 (commit 11:58Z) | — | HOTFIX écrans Mitarbeiter, RENDU 4 (a/hotfix-ecrans-ma-1111 @ab73f2b419) | — | — | — |
 | 31d express (sur la branche ; prod [INCONNU]) | eadc4e6a19 (commit 12:22Z) | — | a/fix31-1111 @4208ae1b58 (Papierkorb, namenUmhaengen, banc Tank) + hotfix Team Dispo 2d7f16bb16 (KommTeam.jsx, kommRahmen.css) | — | — | — |
-| 32 = TRAIN DES MIGRATIONS | candidat MIG de M2 : m2/mig32-pret-1111 @24fe7be6a5 (+ 424010 ; s-index-04 sans effet prouvé) [DIT M2 13:36Z] | visé 13:30Z ; **à 13:35Z, aucune pose de plus au registre/jetons.md (12 lignes, trains 30 et 31)** | voir §3 ter | — | — | — |
+| 32a = TRAIN DES MIGRATIONS (EN PROD) | @3ec56f5625 (pose : commit c18767b15 14:03Z « migrations du train 32 (40 sur 46 ; sans 109000, 421500, 420400, 423210 ; 424000 et 424100 ce soir … » ; manifeste 14:11Z) | 14:03–14:11Z | voir §3 ter | **40 posées** ; restent hors prod (ausstehend, M2 14:22Z) : 030100, 109000, 420400, 421500, 423210, 424000, 424100 | ordre de Wilfrid 14:05Z « tous les interrupteurs activés » : bascule par A (§3 sexies) | — |
+| 31e, 31f express | 341b2c658d ; 391e5d4592 | 13:41Z ; 13:57Z | HOTFIX Tank (pied « Nachrichten zum Tankbeleg ») ; HOTFIX Tankbeleg (belegEinreichbar) — captures de Wilfrid | — | — | — |
+| (ancienne ligne) 32 candidat MIG de M2 : m2/mig32-pret-1111 @24fe7be6a5 (+ 424010 ; s-index-04 sans effet prouvé) [DIT M2 13:36Z] | visé 13:30Z ; **à 13:35Z, aucune pose de plus au registre/jetons.md (12 lignes, trains 30 et 31)** | voir §3 ter | — | — | — |
 | 33 | — | — | garde serveur paie 420900 (m2/s-lohn-freigabe-1111) [DIT] | — | — | — |
 | 32 | — | — | J, L, C ; lot L : migrations 111000–111400 « réduisent un accès sans interrupteur → pas de prod en l'état » ; lot J 109100 : banc d'écriture AUS exigé | — | — | — |
 
@@ -119,6 +121,16 @@ Déjà posées en prod : 101000, 102000, 106000, 106100, 106300, 400000 (train 3
 | Prévision carburant (plan seul), Soll/Ist, Begründung par semaine, Buchhaltung Kraftstoff | M1.c-kraft | [INCONNU] |
 | Unterkunft (cloche, recherche, besoin, Buchhaltung), récapitulatif Material, Treffpunkt = adresse du chantier (lien → adresse), droits Treffpunkt derrière AUS | A | [INCONNU] |
 Fenêtres [DIT M2 12:20Z] : M2.v18 FINIE et archivée ; c-antraege en pause ; lot-k rouvert comme porteur du lot G.
+
+## 3 sexies. COMPLÉMENT 14:22Z (dit par M2 ; têtes relues à 14:19Z)
+| sujet | fait [DIT M2 14:22Z] | relu |
+|---|---|---|
+| HOTFIX-FLOTTE | candidat prêt sur le 31f, m2/express-flotte-1111 @8c96cb0d3a, à poser par A : 400500, 308000, 305000 ; bb8532a06d (Kaution) hors express | @8c96cb0d3a sur origin |
+| INTERRUPTEURS | ORDRE DE WILFRID 14:05Z « tous les interrupteurs activés » : bascule par A ; tableau m2/schalter-an-1111 (56 fiches, 62 clés, 26/28 AN à 0) ; alerte : 424000 avec 424010 | m2/schalter-an-1111 @a3a6cd0c4a sur origin ; aucune bascule inscrite au registre/jetons.md |
+| HOTFIX NAV | 14/30 rouges sur a/hotfix-nav-1111 @485e4eb234 | @485e4eb234 sur origin |
+| HOTFIX Leitstand Kraftstoff | M1.c-kraft, en cours | — |
+| M1 fini depuis la v9 | c-antraege, c-zeit, lot-j (…3x5q), s-chantier ; c-flotte : Fahrgemeinschaft rendu, 3 MAJEURS | non relu |
+**Contradiction** : le commit de manifeste du 32a (14:11Z) dit les 40 migrations posées en production ; registre/jetons.md « Poses en prod » n'a toujours que 12 lignes (7 du train 30, 5 du train 31). Le registre n'est pas à jour.
 
 ## 3 quinquies. RELANCE 13:36Z (faits dits par M2 ; têtes relues par git ls-remote à 13:35Z)
 | sujet | fait [DIT M2 13:36Z] | relu |
@@ -837,4 +849,4 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 13:36Z — version 9 poussée (relance) : express 31d sur la branche des trains (prod [INCONNU]) ; §3 quinquies (HOTFIX-FLOTTE 8 wagons, paie, MIG 32, profils 10 prouvées, M1 fini, hotfix nav) ; train 32 PAS ENCORE posé (registre : 12 lignes). Complément après 14:20Z : poses du train 32 au registre, INFO de A (31b, 31c, 31d, 32), liste des 10 PR-* prouvées, état des parts HOTFIX-FLOTTE, a/hotfix-nav-1111. Rapport PAS final.
+11.11 14:18Z — version 9.1 poussée : TRAIN 32a EN PROD @3ec56f5625 (40 migrations ; 7 hors prod) ; express 31e, 31f ; HOTFIX-FLOTTE prêt @8c96cb0d3a ; ordre « tous les interrupteurs activés » (14:05Z) ; hotfix nav 14/30 rouges. Compteurs de fautes inchangés (pas de compte des preuves au 32a). Ce qui manque : compte des preuves au 32a ; bascules au registre ; liste des 10 PR-* prouvées ; INFO de A. Pas de chaîne programmée : M2 réveille. Rapport PAS final.

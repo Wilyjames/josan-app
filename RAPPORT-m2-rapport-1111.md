@@ -12,6 +12,6 @@ Fichier tenu : RAPPORT-CAMPAGNE-1111.md (racine). Aucun fichier de l'app touché
 Les lignes « Fautes » de groupe-1..7.md sont classées par script (domaine = premier mot-clé de la case domaine ; état = premier mot de la case état). Unité = ligne, pas faute (dit dans le rapport).
 
 ## POINT D'ARRÊT
-11.11 13:36Z — version 9 (relance 13:36Z). Complément après 14:20Z (un réveil programmé à 14:22Z). Chef : M2.chef-serveur.
+11.11 14:18Z — version 9.1 (train 32a en prod). M2 réveille. Chef : M2.chef-serveur.
 - Pour reprendre : (1) rejeu du delta des preuves sur b8f4157fed, express 30b, train 31 ; (2) relire les branches m2/* : s-droits, s-flotte, p-tl-c, p-lohn-f, p-verw-l sans RAPPORT à 09:09Z ; 086–100 sans compte ; (3) donner un état aux 75 fautes des profils (aujourd'hui [INCONNU]) ; (4) lire les RAPPORT m1/* et a/*.
 - Outil de comptage : un script relit les tableaux « Fautes » de groupe-1..7.md (domaine = premier mot-clé de la case domaine ; état = premier mot de la case état). Le script n'est pas dans le dépôt ; la règle est écrite ici et dans §1 du rapport.
