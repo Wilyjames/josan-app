@@ -51,7 +51,7 @@ import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
 import MaterialBaustellen from "./MaterialBaustellen.jsx";
 import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301)
-import { verfolgungKpiKacheln, mengeKachel } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
+import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
@@ -1237,13 +1237,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                     <div key={g.baustelle} className={"kf-item " + (g.offen > 0 ? "orange" : "gruen")}>
                       <div className="kf-item-h"><b className="kf-item-t">🚧 {g.baustelle}</b>
                         <span className="grow" />
-                        <span className="kf-chip grau">➡ {g.ausgegeben}</span>
-                        <span className="kf-chip grau">↩ {g.zurueck}</span>
-                        <span className={"kf-chip " + (g.offen > 0 ? "rot" : "gruen")}>{tt("offen")} {g.offen}</span>
+                        <span className="kf-chip grau" title={tt("ausgegeben")}>➡ {einheitenWort(g.einheiten && g.einheiten.ausgegeben)}</span>
+                        <span className="kf-chip grau" title={tt("zurückgegeben")}>↩ {einheitenWort(g.einheiten && g.einheiten.zurueck)}</span>
+                        <span className={"kf-chip " + (g.offen > 0 ? "rot" : "gruen")}>{tt("offen")} {einheitenWort(g.einheiten && g.einheiten.offen)}</span>
                       </div>
                       <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
                         {g.posten.filter((p) => p.offen > 0).map((p) => (
-                          <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{p.name}: {p.offen}
+                          <span key={p.artikelId || p.name} className="kf-chip grau" style={{ fontSize: "var(--fs-xs)" }}>{p.name}: {p.offen}{p.einheit && !/^st(ü|u)ck$/i.test(p.einheit) ? ` ${p.einheit}` : ""}
                             {/* Cahier §8 : transfert d'une Baustelle à l'autre — deux noms + motif. */}
                             {darfIchSchreiben && <button className="linkbtn no-print" style={{ marginLeft: 4 }}
                               title={tt("Auf eine andere Baustelle transferieren")}

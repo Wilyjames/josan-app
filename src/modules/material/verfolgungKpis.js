@@ -82,3 +82,20 @@ export function verfolgungKpiKacheln(kz = {}, farben = {}) {
     return d.id === "menge" ? { ...b, ...mengeKachel(k) } : b;
   });
 }
+
+// ============================================================
+//  11.11.2026 · REVUE c-material §17.17 — CE QU'UNE QUANTITÉ DIT QUAND ELLE
+//  EST DITE : chaque unité pour elle-même, et le mot « Stück » seulement là
+//  où il est vrai. Même règle que `mengeKachel` au-dessus, pour les endroits
+//  qui n'ont pas de tuile : les trois pastilles du « Bericht je Baustelle ».
+//  Rien à dire se dit « 0 » — un zéro n'a pas d'unité à mentir.
+// ============================================================
+export function einheitenWort(teile = []) {
+  const t = (Array.isArray(teile) ? teile : []).filter((x) => x && x.einheit && (Number(x.menge) || 0) !== 0);
+  if (!t.length) return "0";
+  // UNE seule unité, et c'est la pièce : le nombre nu, comme la maison l'écrit
+  // depuis toujours. Dès qu'il y en a DEUX, chacune porte son mot — « 20 · 50 m »
+  // ne se lit pas, et c'est justement la confusion qu'on vient de retirer.
+  if (t.length === 1 && istStueck(t[0].einheit)) return deZahl(t[0].menge);
+  return t.map((x) => `${deZahl(x.menge)} ${x.einheit}`).join(" · ");
+}

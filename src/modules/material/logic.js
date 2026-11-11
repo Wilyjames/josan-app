@@ -3045,15 +3045,30 @@ export function materialWochenBericht(inventar, bewegungen, { vonIso = null, bis
     g[sorte] += m;
     const a = invById.get(b.artikelId);
     const pk = b.artikelId;
-    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId, ausgegeben: 0, zurueck: 0, verloren: 0 });
+    const p = g.posten[pk] || (g.posten[pk] = { artikelId: b.artikelId, name: a ? a.name : b.artikelId,
+      einheit: (a && clean(artikelEinheit(a))) || clean(b.einheit) || "", ausgegeben: 0, zurueck: 0, verloren: 0 });
     p[sorte] += m;
   }
   // `offen` = ce qui est ENCORE dehors : sorti, moins rendu, moins perdu.
   // Jamais negatif — un chantier ne tient pas une quantite negative.
   const offenVon = (x) => Math.max(0, Math.round((x.ausgegeben - x.zurueck - x.verloren) * 100) / 100);
+  // 11.11.2026 · revue c-material §17.17 — DES UNITÉS MÉLANGÉES NE FONT PAS
+  // UN NOMBRE (BUGS-947 · S169-4/6). Les quatre nombres de ce rapport sont des
+  // sommes de TOUS les articles d'un chantier : des Stück avec des Meter et
+  // des Rollen. Ils RESTENT (le tri, les seuils et les bancs les lisent), mais
+  // le rapport porte désormais, à côté, ce que chaque unité vaut POUR ELLE —
+  // c'est cela que l'écran montre. Même autorité que `verfolgungKennzahlen`.
+  const jeEinheit = (g, sorte) => mengenJeEinheit(Object.values(g.posten)
+    .map((p) => ({ artikelId: p.artikelId, einheit: p.einheit, menge: p[sorte] }))
+    .filter((p) => (Number(p.menge) || 0) > 0), inventar || []);
   return Object.values(jeBaustelle).map((g) => ({
     ...g, offen: offenVon(g),
     posten: Object.values(g.posten).map((p) => ({ ...p, offen: offenVon(p) })),
+    einheiten: { ausgegeben: jeEinheit(g, "ausgegeben"), zurueck: jeEinheit(g, "zurueck"),
+      verloren: jeEinheit(g, "verloren"),
+      offen: mengenJeEinheit(Object.values(g.posten)
+        .map((p) => ({ artikelId: p.artikelId, einheit: p.einheit, menge: offenVon(p) }))
+        .filter((p) => p.menge > 0), inventar || []) },
   })).sort((a, b) => b.offen - a.offen || String(a.baustelle).localeCompare(String(b.baustelle)));
 }
 
