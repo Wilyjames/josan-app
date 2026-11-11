@@ -1,0 +1,137 @@
+{
+ "sonde": "tl-c-koordination",
+ "faelle": [
+  {
+   "id": "K1",
+   "titel": {
+    "kvVorkommen": 1,
+    "kvKeys": [
+     "state:koordination",
+     "state:notifv2",
+     "state:eventlog"
+    ],
+    "tabellen": []
+   },
+   "erwartet": "1 Aufgabe",
+   "kvBewegt": {
+    "state:koordination": 1
+   },
+   "zeilenDelta": {
+    "todos": 0,
+    "ziele": 0,
+    "koordination_kv_eintraege": 0
+   },
+   "schreibenTL": [
+    "POST state:koordination 201",
+    "POST rpc/push_kette_bereit 200"
+   ],
+   "toasts": []
+  },
+  {
+   "id": "K2",
+   "titel": {
+    "kvVorkommen": 0,
+    "kvKeys": [],
+    "tabellen": []
+   },
+   "erwartet": "1 Aufgabe",
+   "kvBewegt": {},
+   "zeilenDelta": {
+    "todos": 0,
+    "ziele": 0,
+    "koordination_kv_eintraege": 0
+   },
+   "schreibenTL": [],
+   "toasts": []
+  },
+  {
+   "id": "K3",
+   "titel": {
+    "kvVorkommen": 1,
+    "kvKeys": [
+     "state:koordination",
+     "state:eventlog",
+     "state:notifv2"
+    ],
+    "tabellen": []
+   },
+   "erwartet": "1 Aufgabe",
+   "kvBewegt": {
+    "state:koordination": 1
+   },
+   "zeilenDelta": {
+    "todos": 0,
+    "ziele": 0,
+    "koordination_kv_eintraege": 0
+   },
+   "schreibenTL": [
+    "PATCH state:koordination 200"
+   ],
+   "zweiterKlickMoeglich": true,
+   "toasts": []
+  },
+  {
+   "id": "K4",
+   "titel": "TL et GF créent chacun une Aufgabe au même instant (bases périmées)",
+   "erwartet": "2 Aufgaben, aucune perdue",
+   "kvBewegt": {
+    "state:koordination": 2
+   },
+   "zeilenDelta": {
+    "todos": 0,
+    "ziele": 0,
+    "koordination_kv_eintraege": 0
+   },
+   "schreibenTL": [
+    "PATCH state:koordination 200"
+   ],
+   "tl": {
+    "kvVorkommen": 1,
+    "kvKeys": [
+     "state:koordination",
+     "state:eventlog",
+     "state:notifv2"
+    ],
+    "tabellen": []
+   },
+   "gf": {
+    "kvVorkommen": 1,
+    "kvKeys": [
+     "state:koordination",
+     "state:eventlog",
+     "state:notifv2"
+    ],
+    "tabellen": []
+   },
+   "toastsTL": [],
+   "toastsGF": []
+  },
+  {
+   "id": "Z1",
+   "titel": {
+    "kvVorkommen": 1,
+    "kvKeys": [
+     "state:koordination",
+     "state:eventlog"
+    ],
+    "tabellen": []
+   },
+   "erwartet": "1 Ziel",
+   "kvBewegt": {
+    "state:koordination": 1
+   },
+   "zeilenDelta": {
+    "todos": 0,
+    "ziele": 0,
+    "koordination_kv_eintraege": 0
+   },
+   "schreibenTL": [
+    "PATCH state:koordination 200",
+    "PATCH state:koordination 200"
+   ],
+   "toasts": []
+  }
+ ],
+ "fremd": 0,
+ "fehler": []
+}
