@@ -45,7 +45,7 @@ export function gesendetKarte(a, sd = null) {
     // audit 10.11.2026 · Urlaub M5 : deux congés en attente étaient indiscernables (« Urlaubsantrag · An Verwaltung ·
     // Gesendet » sans dates). La période, les jours ouvrés (lun–ven, comme l'Antrag) et le jour d'envoi se lisent sur la carte.
     tage: norm(a.typ) === "urlaub" && a.von ? urlaubArbeitstage(a.von, a.bis, sd) : null,   // P005-01 : 21.12.–04.01. = 9, pas 11 (25.12, 01.01)
-    schritte: ["Gesendet", mitte || "In Bearbeitung", res || "Erledigt"],
+    schritte: ["Gesendet", mitte || "In Bearbeitung", res || "Ergebnis"],   // V-09 (rev-chat) : sans résultat, l'étape reste neutre ; « Erledigt » se lisait « réglé »
     st,
     abgelehnt: res === ANTRAG_TIMELINE_WORT.abgelehnt,
     // le motif d'un refus, tel que le serveur l'a gardé (Dispo : bearbeitungNotiz ; collègue d'un tausch : kollegeGrund ;
