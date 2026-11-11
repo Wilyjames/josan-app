@@ -57,3 +57,9 @@ La sonde `off-c-01-retour-compte.rouge.mjs` (TMPDIR/BANK_TMP neuf /tmp/bk-* à c
 | 31i | f59d789c19 + 50b269f5a7 | VERT | **1** | 1 | {} |
 Lecture : course. Soit la file reste garée au retour du Mitarbeiter, sans sortie (= PR-off-c-01, rouge), soit la file part pendant que l'AUTRE compte (master) est connecté : la Kraftstoff-Anfrage du Mitarbeiter est écrite sous la session de l'autre compte (ecrituresSousLAutreCompte = 1), et le banc la compte « verte » parce qu'elle est au serveur une fois. Les deux issues sont fautives.
 → Le vert annoncé au 31g est RETIRÉ. **PR-off-c-03 (fait neuf, haute)** : file hors ligne d'un compte vidée sous la session d'un autre compte après changement de compte sur le même appareil (storage.js, même chemin que PR-off-c-01). La sonde actuelle ne doit plus compter « vert » si ecrituresSousLAutreCompte > 0 (à durcir).
+
+## Rejeu au EXPRESS 31i + interrupteurs EIN de la prod (PRET + PRET-DROITS sauf n52, n4 compris) — interrupteurs EIN au banc : 37 clés (@53678ab554) — par le chef M2.chef-profils, 15:55Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 0, bancs cassés : 0.
+- `off-c-01-retour-compte-file-sans-sortie.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `off-c-01-retour-compte.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {
+- `off-c-02-horloge-fausse.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {
