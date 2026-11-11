@@ -536,7 +536,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:531"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:536"
      },
      {
       "was": "état final",
@@ -573,7 +573,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:531"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:536"
      },
      "endzustand": "les deux décalages sont appliqués l'un après l'autre sur l'état frais (blocs à partir de 3, puis à partir de 5) ; sSeriell relit conf2 avant de rejouer la seconde mutation"
     }
@@ -35091,7 +35091,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:585"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:590"
      },
      {
       "was": "état final",
@@ -35128,7 +35128,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/repository.js:585"
+      "clefQuelle": "src/modules/bestaetigung/repository.js:590"
      },
      "endzustand": "les deux rangées sont effacées de conf2 (Kasten 2 et Kasten 3) ; la seconde mutation, rejouée sur l'état frais, relit conf2 avant de réécrire"
     }

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T14:00:38.342Z",
+ "erzeugtAm": "2026-11-11T14:18:28.819Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -13686,7 +13686,7 @@
   "bestaetigungRepository.antwort": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 350,
+   "zeile": 355,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -13776,18 +13776,18 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:216",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:221",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:207"
+     "ecrit": "src/modules/bestaetigung/repository.js:212"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:216",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:221",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -13795,7 +13795,7 @@
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:216",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:221",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -13803,7 +13803,7 @@
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:216",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:221",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
@@ -13833,109 +13833,109 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:216",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:221",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1290"
      ]
     },
     "tabelle:agg_ma_stunden": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:app_state_datei_kopf": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
@@ -13956,37 +13956,37 @@
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     },
     "tabelle:zuweisungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:320",
+     "ecrit": "src/modules/bestaetigung/repository.js:325",
      "fonctionServeur": "schicht_ablehnen",
      "definieEn": "supabase/migrations/20260717100001_p2_bestaetigung_rpcs.sql:241"
     }
@@ -13995,7 +13995,7 @@
   "bestaetigungRepository.bloeckeVerschieben": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 485,
+   "zeile": 490,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -14076,7 +14076,7 @@
      ]
     },
     "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:530"
+     "ecrit": "src/modules/bestaetigung/repository.js:535"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -14101,10 +14101,10 @@
      ]
     },
     "kv:state:planungsfaelle": {
-     "ecrit": "src/modules/bestaetigung/repository.js:342"
+     "ecrit": "src/modules/bestaetigung/repository.js:347"
     },
     "kv:state:warueck": {
-     "ecrit": "src/modules/bestaetigung/repository.js:342"
+     "ecrit": "src/modules/bestaetigung/repository.js:347"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -14326,7 +14326,7 @@
   "bestaetigungRepository.wocheBestaetigen": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 388,
+   "zeile": 393,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_senden": [
@@ -14416,18 +14416,18 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:578",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:265",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:270",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
     },
     "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:263"
+     "ecrit": "src/modules/bestaetigung/repository.js:268"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:265",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:270",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -14435,7 +14435,7 @@
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:777",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:265",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:270",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
      ]
@@ -14443,7 +14443,7 @@
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:415",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:265",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:270",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
@@ -14473,109 +14473,109 @@
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
      "par": [
-      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:265",
+      "src/modules/bestaetigung/repository.js#spure@src/modules/bestaetigung/repository.js:270",
       "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:51",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:482",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1290"
      ]
     },
     "tabelle:agg_ma_stunden": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:app_state": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:app_state_bereich_override": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:app_state_datei_kopf": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:app_state_ma_dateiautor": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:app_state_signal": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:dokumente_blob_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:dokumente_kopf_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:dokumente_kopf_weg": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:dokumente_kopf_zeile": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:dokumente_zeilen_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:erinnerungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:event_idempotenz": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:event_log": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:eventlog_archiv_marken": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:kraftstoff_anfrage_nummern": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:kv_dateien_stand": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:kv_zeilen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:kv_zeilen_form": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:kv_zeilen_fremd": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
@@ -14596,37 +14596,37 @@
      "definieEn": "supabase/migrations/20261107170000_glocke_droits_ma_an_kollegen_sachverhalt.sql:285"
     },
     "tabelle:papierkorb": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:plan_week_kopie_ersetzt": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:rechte_katalog": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:role_permissions": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:schreib_quittungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:tankbelege": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     },
     "tabelle:zuweisungen": {
-     "ecrit": "src/modules/bestaetigung/repository.js:329",
+     "ecrit": "src/modules/bestaetigung/repository.js:334",
      "fonctionServeur": "woche_bestaetigen",
      "definieEn": "supabase/migrations/20261106150600_hotfix_schicht_woche_bestaetigen_nur_gesendet.sql:172"
     }
@@ -14635,7 +14635,7 @@
   "bestaetigungRepository.zeileEntfernt": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 571,
+   "zeile": 576,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -14716,7 +14716,7 @@
      ]
     },
     "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:585"
+     "ecrit": "src/modules/bestaetigung/repository.js:590"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -14741,10 +14741,10 @@
      ]
     },
     "kv:state:planungsfaelle": {
-     "ecrit": "src/modules/bestaetigung/repository.js:342"
+     "ecrit": "src/modules/bestaetigung/repository.js:347"
     },
     "kv:state:warueck": {
-     "ecrit": "src/modules/bestaetigung/repository.js:342"
+     "ecrit": "src/modules/bestaetigung/repository.js:347"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -14966,7 +14966,7 @@
   "bestaetigungRepository.zuruecknehmen": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 429,
+   "zeile": 434,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -15045,7 +15045,7 @@
      ]
     },
     "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:441"
+     "ecrit": "src/modules/bestaetigung/repository.js:446"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -131726,7 +131726,7 @@
   "rueckRepository.abwesenheitAbgleichen": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 914,
+   "zeile": 922,
    "art": "mixte",
    "tablesDirectes": [
     "planungs_faelle"
@@ -131818,7 +131818,7 @@
      ]
     },
     "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:977"
+     "ecrit": "src/modules/bestaetigung/repository.js:985"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -131856,7 +131856,7 @@
      ]
     },
     "kv:state:planungsfaelle": {
-     "ecrit": "src/modules/bestaetigung/repository.js:978"
+     "ecrit": "src/modules/bestaetigung/repository.js:986"
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
@@ -132071,7 +132071,7 @@
      "definieEn": "supabase/migrations/20261031161400_u1_eventlog_v2.sql:62"
     },
     "tabelle:planungs_faelle": {
-     "ecrit": "src/modules/bestaetigung/repository.js:993"
+     "ecrit": "src/modules/bestaetigung/repository.js:1001"
     },
     "tabelle:rechte_katalog": {
      "ecrit": "src/lib/verlaufTabelle.js:141",
@@ -132105,7 +132105,7 @@
   "rueckRepository.erfassen": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 633,
+   "zeile": 641,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -132206,7 +132206,7 @@
      ]
     },
     "kv:state:warueck": {
-     "ecrit": "src/modules/bestaetigung/repository.js:666"
+     "ecrit": "src/modules/bestaetigung/repository.js:674"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -132428,7 +132428,7 @@
   "rueckRepository.erinnern": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 708,
+   "zeile": 716,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -132507,7 +132507,7 @@
      ]
     },
     "kv:state:erinner": {
-     "ecrit": "src/modules/bestaetigung/repository.js:732"
+     "ecrit": "src/modules/bestaetigung/repository.js:740"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -132751,7 +132751,7 @@
   "rueckRepository.fallErledigt": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 884,
+   "zeile": 892,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -132852,7 +132852,7 @@
      ]
     },
     "kv:state:planungsfaelle": {
-     "ecrit": "src/modules/bestaetigung/repository.js:895"
+     "ecrit": "src/modules/bestaetigung/repository.js:903"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -133074,7 +133074,7 @@
   "rueckRepository.validieren": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 781,
+   "zeile": 789,
    "art": "rpc",
    "tablesParRpc": {
     "glocke_zurueckziehen": [
@@ -133163,7 +133163,7 @@
      ]
     },
     "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:810"
+     "ecrit": "src/modules/bestaetigung/repository.js:818"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -133190,7 +133190,7 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:463",
      "par": [
-      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:832",
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:840",
       "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277",
       "src/modules/notifications/repository.js#statusVergessenAlle@src/modules/notifications/repository.js:1046"
      ]
@@ -133198,17 +133198,17 @@
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:1041",
      "par": [
-      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:832",
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:840",
       "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277"
      ]
     },
     "kv:state:warueck": {
-     "ecrit": "src/modules/bestaetigung/repository.js:816"
+     "ecrit": "src/modules/bestaetigung/repository.js:824"
     },
     "lokal:josan.glocke.warteschlange": {
      "ecrit": "src/modules/notifications/warteschlange.js:25",
      "par": [
-      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:832",
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:840",
       "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277",
       "src/modules/notifications/warteschlange.js#vergessen@src/modules/notifications/repository.js:1616",
       "src/modules/notifications/warteschlange.js#schreiben@src/modules/notifications/warteschlange.js:85"
@@ -133387,7 +133387,7 @@
     "tabelle:notification_gelesen": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:832",
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:840",
       "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
@@ -133396,7 +133396,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1617",
      "par": [
-      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:832",
+      "src/modules/notifications/repository.js#schichtenGlockenErledigen@src/modules/bestaetigung/repository.js:840",
       "notificationsRepository.zurueckziehenAlle@src/modules/notifications/repository.js:2277"
      ],
      "fonctionServeur": "glocke_zurueckziehen",
@@ -133452,7 +133452,7 @@
   "rueckRepository.verwerfen": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 856,
+   "zeile": 864,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -133553,7 +133553,7 @@
      ]
     },
     "kv:state:warueck": {
-     "ecrit": "src/modules/bestaetigung/repository.js:866"
+     "ecrit": "src/modules/bestaetigung/repository.js:874"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -133775,7 +133775,7 @@
   "rueckRepository.zuruecknehmen": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/repository.js",
-   "zeile": 745,
+   "zeile": 753,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -133855,7 +133855,7 @@
      ]
     },
     "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/repository.js:760"
+     "ecrit": "src/modules/bestaetigung/repository.js:768"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -133880,7 +133880,7 @@
      ]
     },
     "kv:state:warueck": {
-     "ecrit": "src/modules/bestaetigung/repository.js:761"
+     "ecrit": "src/modules/bestaetigung/repository.js:769"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T14:00:41.179Z",
+ "erzeugtAm": "2026-11-11T14:18:31.540Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3653,
+  "ancresDansLeCode": 3654,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -3621,7 +3621,7 @@
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 391
+    "zeile": 399
    },
    {
     "anker": "mitarbeiter-sans-fiche",
@@ -7613,7 +7613,7 @@
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 391
+    "zeile": 399
    },
    {
     "anker": "mitarbeiter-kraftstoff-anfrage",
@@ -14179,6 +14179,11 @@
     "anker": "einsatzleiter-plan-semaine-naviguer",
     "datei": "src/legacy/App.jsx",
     "zeile": 3409
+   },
+   {
+    "anker": "feld.fremd",
+    "datei": "src/components/StabilesFeld.jsx",
+    "zeile": 109
    },
    {
     "anker": "lade.wache",
@@ -31589,6 +31594,11 @@
     "zeile": 27
    },
    {
+    "anker": "feld.fremd",
+    "datei": "src/components/StabilesFeld.jsx",
+    "zeile": 109
+   },
+   {
     "anker": "herkunft.blatt",
     "datei": "src/modules/smart/components/Herkunft.jsx",
     "zeile": 47
@@ -39533,7 +39543,7 @@
    {
     "anker": "bestaetigung.abgelehnte",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 789
+    "zeile": 790
    },
    {
     "anker": "bestaetigung.ablehnung-korrigieren",
@@ -39543,42 +39553,42 @@
    {
     "anker": "bestaetigung.entschieden",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 816
+    "zeile": 817
    },
    {
     "anker": "bestaetigung.fall",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 869
+    "zeile": 870
    },
    {
     "anker": "bestaetigung.fall-erledigt",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 875
+    "zeile": 876
    },
    {
     "anker": "bestaetigung.personen",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 802
+    "zeile": 803
    },
    {
     "anker": "bestaetigung.rueck-validieren",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 856
+    "zeile": 857
    },
    {
     "anker": "bestaetigung.rueck-verwerfen",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 857
+    "zeile": 858
    },
    {
     "anker": "bestaetigung.rueck-zuruecknehmen",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 827
+    "zeile": 828
    },
    {
     "anker": "bestaetigung.rueckmeldung",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 845
+    "zeile": 846
    },
    {
     "anker": "einsatzleiter-plan-semaine-naviguer",
@@ -39598,7 +39608,7 @@
    {
     "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-    "zeile": 690
+    "zeile": 691
    }
   ],
   "unterkunft": [
@@ -43160,7 +43170,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 603,
+    "ancresDeLaVue": 604,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -43443,7 +43453,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 115,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "einsatzleiter-durch-klaerung-ln",
@@ -44109,7 +44119,7 @@
      {
       "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
       "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-      "zeile": 690
+      "zeile": 691
      }
     ]
    }
@@ -44252,7 +44262,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 603,
+    "ancresDeLaVue": 604,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -45467,7 +45477,7 @@
      {
       "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
       "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
-      "zeile": 690
+      "zeile": 691
      }
     ]
    }
