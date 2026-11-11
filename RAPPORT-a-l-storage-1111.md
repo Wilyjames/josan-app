@@ -12,13 +12,24 @@ Fichiers touchés : src/lib/storage.js, bancs neufs, 5 bancs existants portant s
 | 4 | **F22b** eslint (A.q-f22b) | 3d242fea8 | storage.js:437 `let ok;` (affectation morte) ; 3 bancs : noms jamais lus retirés, lignes remplacées. | `npx eslint` des fichiers : 0, sauf `'process' is not defined` (h3-backup-filet-juge:19), qui relève de la config F22b |
 | 5 | **F99** (« vérifier la relecture storage.js pour W1 notation ») | — | VÉRIFIÉ à la lecture, rien à corriger : après un `sSet`, `sGet` rend la COPIE LOCALE tant que la saisie attend en file (storage.js:483 `ausstandWert`, voulu : S10 « ce qui attend de partir est ce que la personne doit revoir »), sinon la valeur du serveur (ou la valeur gardée à version inchangée, :464). La correction, s'il en faut une, est côté notation (relire après l'envoi). | — |
 
+| 6 | **PR-off-c-01** (M2.p-off-c, HAUTE) storage.js:1029 `kontoAngleichen` | « l-storage 7 » | La saisie hors ligne du compte qui REVIENT (un autre compte est passé sur le téléphone) repart seule quand elle porte sa version attendue (`erw` da + v), n'est pas un dépôt `vorab` et n'est pas déjà retenue. Sans version attendue ou `vorab` : toujours garée `konto_rueckkehr` (H2-ter · 1 inchangé). | src/__tests__/l-storage-1111/off-c-01-rueckkehr-mit-erwartung-geht-allein.test.js (rouge 2/6 avant, 6/6) |
+| 7 | **PR-verw-c-09** (M2.p-verw-c, HAUTE) storage.js `zusammenfuehrenUndSenden` | « l-storage 8 » | Porte `nachPruefungSetzen({ name, passt, pruefe })` : la règle du métier annoncée par le module rejuge la valeur FUSIONNÉE du rejeu quand un autre a écrit entre-temps ; un motif (ou une règle qui jette) GARE l'entrée (`geparkt.ursache` « regel », `geparkt.regel`), rien n'est écrit. Sans règle annoncée : chemin d'avant. | src/__tests__/l-storage-1111/verw-c-09-nachpruefung-parkt.test.js (rouge 6/7 avant, 7/7) |
+| 8 | **S-INDEX-16** part storage.js (A.l-f12 / M2.s-index) | « l-storage 9 » | `sSchluesselPraefix(praefix)` → `{ zeilen: [{ key }], abgeschnitten }` : les clés d'une famille sans leurs valeurs (porte de l'hôte `schluesselPraefix` si elle existe, sinon repli sur `sGetPraefix`). | src/__tests__/l-storage-1111/s-index-16-schluessel-praefix.test.js (rouge 6/6 avant, 6/6) |
+| 9 | **PR-off-l-01** (M2.p-off-l, lenteur : rejeu de la file en N² octets) | — | MESURÉE, NON CORRIGÉE (tranché). Chromium, localStorage réel : 60 entrées = 10,5 ms au total (0,18 ms par entrée), 500 entrées = 391 ms (0,78 ms par entrée), contre ≥ 50 ms de réseau par entrée. Le retrait entrée par entrée est la garantie « une saisie arrivée ne repart pas » (page fermée en plein rejeu) ; la relecture synchrone du disque est la sûreté multi-onglets (H2 · 934). Sortie réelle si la file dépasse quelques centaines d'entrées : `v2:outbox_idb` — DÉCISION DE A. | (banc .rouge de M2 : reste rouge, il borne des octets, pas un temps) |
+
 ## Rendus « FAUTE » envoyés (fichiers d'autres propriétaires)
 - F27 part src/lib/files.js:195 → A.l-revue-b (qui a déjà `getFileStand` par `leseFehlerFuer` ; accord tenu, trou « session morte » signalé, `sGetStand` offert).
+- PR-off-c-01 part src/components/OfflineLeiste.jsx:295 → M1.c-components (une saisie garée n'a aucune sortie en ligne sur l'écran Mitarbeiter).
+- PR-verw-c-09 part src/modules/fahrgemeinschaft/repository.js:1670 → M1.c-flotte (annoncer `pruefeKollision` à la porte ; mêmes règles à annoncer pour fuhrpark.zuordnen, kraftstoff.annehmen).
+- S-INDEX-16 part src/supabase.js → A.l-supakv (`window.storage.schluesselPraefix`, clés seules).
 - F23/F27 signal pour `kv.readWeek` (src/data/repositories/planung.js) → A.l-f19 : `sGetStand().gefallen` (son `leseFehlerFuer` ne voit pas le 401).
 
 ## Tranché sans Wilfrid (PROTOCOLE §5)
 - P091-2 : relecture de fond (une lecture `app_state` par clé primaire par écriture du plan par la porte D9) plutôt qu'une fonction SQL neuve qui rendrait la version KV : aucune migration, aucun geste serveur. Par analogie avec EXT-19 (« valeur et version viennent ensemble du serveur »). Reste fermé en cas d'échec : un AUTRE qui écrit après la relecture → la saisie reste garée (cas ⑤) ; relecture tombée → rien ne part à l'aveugle (cas ⑥).
 - Limite connue, dite : si la page s'en va AVANT que la relecture de fond ait répondu, le dépôt part sans attente et se gare encore (fenêtre = un aller-retour réseau au lieu de toute la durée jusqu'à la lecture suivante). La fermer tout à fait demande que `plan_woche_schreiben_zeile` rende la version KV écrite (fonction SQL, schéma : décision de A).
+- PR-off-c-01 : H2-ter · 1 gare l'entrée au retour du compte parce que « sans `erw`, la valeur du collègue est écrasée sans regard » (PLAN H2-TER point 1). Avec `erw`, l'envoi conditionnel et la fusion protègent comme pour toute saisie hors ligne : elle repart seule (ordre de Wilfrid 16.10 / 22.10 cité dans OfflineLeiste.jsx:282-293 : « tout doit se faire automatiquement »). Rien n'est retiré à H2-ter pour les entrées sans version.
+- PR-verw-c-09 : porte annoncée par le module (par analogie avec `zeilenTuerSetzen`), fermée en cas d'échec ; « Prüfen & senden » reste la sortie (la personne décide).
+- PR-off-l-01 : fonction avant lenteur (voir ligne 9).
 - F27 : lecture sœur plutôt que `sGet` qui lève (36 appels de `getFile`, la plupart sans `catch`).
 
 ## Chiffres avant / après
@@ -35,9 +46,6 @@ Aucune.
 
 ## Défaut de forme, dit
 Le commit 3f114cfcf (poussé avant la consigne du chef) porte une ligne Co-Authored-By et un lien de session. Non réécrit (aucun force-push). Les suivants n'en portent pas.
-
-## Reçu, à faire (bus)
-- PR-verw-c-09 (M2.p-verw-c), PR-off-c-01 (M2.p-off-c), PR-off-l-01 (M2.p-off-l), S-INDEX-16 part storage.js (A.l-f12).
 
 ## POINT D'ARRÊT
 Wagon 1 rendu @ tête de la branche (P091-2, P020-F5, F27, F22b). Suite : les quatre fautes ci-dessus, dans cet ordre de gravité, un banc rouge chacune.
