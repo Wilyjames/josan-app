@@ -33,6 +33,8 @@ WAGON 2 à A : 20261111T231053Z-M1_ba-03-A-szuf (@01d992d8d2).
 
 | L23 + L24 | src/modules/lohn/components/NachweisTab.jsx:137, :196 | « AZK Vormonat (h) » refuse un mois clos ; l'échec d'écriture se dit | `lohn:azk_vormonat_monat_zu` AUS (L23) ; L24 sans interrupteur | ba03-l23-l24-azk-vormonat-monat-zu : 3 échecs / 4 verts ; banc .rouge M2 l23 vert ; lohn Berlin 3129 verts | après WAGON 3 |
 
+| L04 | src/modules/lohn/buero.js:648, :947 | Kondition Büro datée (abMonat + frueher), le mois lit la sienne | `lohn:buero_kondition_datiert` AUS (fiche lohn-ba03-l04.md) | ba03-l04-buero-kondition-datiert : 4 échecs / 5 verts ; lohn+statistik 4092 verts | WAGON 5 |
+
 Fiche L17/L18 : docs/schalter/lohn-ba03-l17.md. Suite lohn + maDesign2 + ma (Berlin) : 764 fichiers, 6007 verts.
 
 Fiche : docs/schalter/lohn-ba03-l14-l15.md. WAGON à A : 20261111T224627Z-M1_ba-03-A-78c5 (@887e85f85a).
@@ -54,5 +56,5 @@ Le serveur statique de mon pilote servait les `.mjs` en octet-stream (corrigé d
 
 ## POINT D'ARRÊT
 12.11 ~00:15Z, @01d992d8d2 (+ ce RAPPORT). Livrés : L14, L15, L11 (tous trois derrière AUS), AF-15, ba04-8 ; AV-06 transmis à ba-06. Essai de signature LN : bloqué au point d'envoi (voir plus haut).
-Livrés aussi : L17, L18 (AUS, WAGON 3), L19 (AUS), L23 (AUS) + L24. Reste, dans l'ordre de M1 : L04 buero.js:648 ; L12 logic.js:1919 ; L16 nachweisVorlage.js:188 ; AB-122 ln/managementRepository.js:1063 ; L21 AzkModusJeMa.jsx:25 (écran) ; puis les mineures L05, L07, L08, L09, L10, L13, L24, L29, L30, L25 (zeitbefund/leser.js:154) et la revue 22-ln P032-1/3/4/5.
+Livrés aussi : L17, L18 (AUS, WAGON 3), L19 (AUS), L23 (AUS) + L24. Livré aussi : L04 (AUS). Reste, dans l'ordre de M1 : L12 logic.js:1919 ; L16 nachweisVorlage.js:188 ; AB-122 ln/managementRepository.js:1063 ; L21 AzkModusJeMa.jsx:25 (écran) ; puis les mineures L05, L07, L08, L09, L10, L13, L24, L29, L30, L25 (zeitbefund/leser.js:154) et la revue 22-ln P032-1/3/4/5.
 Bancs .rouge de M2 : branche m2/audit-lohn-1111, src/modules/lohn/__tests__/audit-1111/, variable LOHN_AUDIT_ROUGE=1.
