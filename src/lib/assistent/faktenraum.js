@@ -40,7 +40,7 @@ import {
 import { lesen as grammatikLesen, zuFrage as grammatikZuFrage } from "./grammatik.js";
 import { fachFrageStellen, fachFrageErkennen, FACH, prozedurDarf, fachDarfPlan } from "./fachfragen.js";
 import { dayDate, isoDay, isoWeek, berlinTag } from "../dates.js";
-import { weekEinsaetze } from "../woche.js";
+import { weekEinsaetze, geplanteSchicht } from "../woche.js";
 import { maByName } from "../lohn.js";
 import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsCode, normFunktion } from "../funktionen.js";
 import { funktionslisteBauen } from "../funktionsliste.js";
@@ -909,7 +909,7 @@ export function tagesAntwort(p, welt) {
   const fund = wocheFuerDatum(weeks, p.datum);
   if (!fund) return { ...basis, gemessen: false, grund: "woche_nicht_geladen" };
   const geplant = weekEinsaetze(fund.week)
-    .filter((e) => e && e.tag === fund.tag && txt(e.name) && txt(e.status) !== "Storniert")
+    .filter((e) => e && e.tag === fund.tag && txt(e.name) && geplanteSchicht(e))   // revue 11.11 (P083-F5) : la même règle que la Lage (dispoHeute) — une Ausfallschicht n'est pas planifiée
     .map((e) => ({ name: txt(e.name), funktion: txt(e.funktion), baustelle: txt(e.baustelle),
       von: txt(e.von), bis: txt(e.bis), weekTag: e.weekTag }));
   const drin = new Set(geplant.map((x) => x.name.toLowerCase()));
