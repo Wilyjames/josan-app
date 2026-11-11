@@ -26,5 +26,14 @@ Liste à hauteur bornée `min(55vh, 560px)`, `overflow-y: auto`, en-tête de gro
 - Banc lauf4 du train : `kontrollen.test.js` ⑦ rouge AUSSI sur la prod 31g seule (motif `lohn/repository.js:602`, pas à moi) ; `leser-anker-poser` ⑬ et `liens` ⑦ = artefacts en retard que la chaîne refait (relancer liens.mjs + leser-anker-poser.mjs → 0 ; mesuré puis reverté).
 - eslint du module : 5 erreurs ANCIENNES (LeitstandBelege:239, VerbrauchWoche:125 — corrigées sur m1/c-kraft-1111, wagon 32), aucune neuve.
 
+- Train 32a (coord/train-ecrans-5 @3ec56f5625) : déjà contenu dans le 31g, donc dans cette branche (`git merge-base --is-ancestor` → vrai). Rien à fondre de plus.
+
+## Mesure Playwright LOCALE (vite 127.0.0.1, monde démo `?dev=dispo`, profil Geschäftsführung, réseau coupé hors 127.0.0.1)
+Identique à 1366×768 et à 1920×1080 :
+- ① 7 onglets Kraftstoff ; sélecteur présent. Tag : `offen` Mo 09.11 (1), Di 10.11 (2), puis `entschieden` Di 10.11 (2), Mo 09.11 (5), Fr 06.11 (1). KW : KW 46 (3) / KW 46 entschieden (7) / KW 45 entschieden (1). Monat : November 2026 (3) / entschieden (8).
+- ② `overflow-y: auto` ; max-height 422,4 px (55vh) à 1366×768 et 560 px à 1920×1080. Démo : 5 lignes sur 3 jours, 0 ligne hors d'atteinte. Liste gonflée à 65 lignes dans le DOM : scrollHeight 4468 pour une hauteur de 422 / 560, **0 ligne sur 65 hors d'atteinte** (scrollIntoView puis elementFromPoint).
+- ③ Tag « Mi 11.11.2026 » : Ausgabe 0 / Rückgabe 1. Woche « KW 46 » : 6 / 6, groupes par jour. Monat « November 2026 » : 7 / 6, groupes par KW. Pas de défilement horizontal. La marque lit « Beleg zurück am 11.11.2026 (KW 46) ».
+- Captures et script dans le scratchpad, non commités : les captures portent des noms de la démo.
+
 ## POINT D'ARRÊT
-Points ①②③ codés, verts, poussés. Mesure Playwright locale 1366×768 / 1920×1080 : voir section ci-dessous.
+Points ①②③ codés, verts, mesurés en local à 1366×768 et à 1920×1080, poussés. Prochain : RENDU URGENT à A, copie à M2.
