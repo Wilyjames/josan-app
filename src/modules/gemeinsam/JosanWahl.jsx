@@ -136,7 +136,7 @@ export default function JosanWahl({
   const waehlen = useCallback((o) => {
     if (!o || o.gesperrt) return;
     // La MÊME forme qu'un <select> : l'appelant ne change pas d'une lettre.
-    if (onChange) onChange({ target: { value: o.wert } });
+    if (onChange && o.wert !== wert) onChange({ target: { value: o.wert } });   // revue 11.11 : comme le natif, reprendre la ligne choisie n'émet rien
     schliessen();
   }, [onChange, schliessen]);
 
