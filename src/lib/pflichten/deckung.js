@@ -69,6 +69,7 @@
 import { NICHT_GEMESSEN } from "../entscheidungen.js";
 import { berlinTag } from "../dates.js";
 import { PFLICHT_ART, FAELLIG_NACHHER } from "./registre.js";
+import { scheinTitelPasst } from "./scheinTitel.js";
 import { ERWARTUNG_STAND } from "../../modules/ln/postfach.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -217,7 +218,7 @@ function passt(p, n, teil) {
     case PFLICHT_ART.DOKUMENT:
       return !!v.typId && txt(n.typId) === txt(v.typId);
     case PFLICHT_ART.QUALIFIKATION:
-      return (Array.isArray(v.titel) && v.titel.some((t) => gross(n.titel).includes(gross(t))))   // 11.11.2026 (H2) : un document qui NOMME ses fonctions
+      return (Array.isArray(v.titel) && v.titel.some((t) => scheinTitelPasst(n.titel, t)))   // 11.11.2026 (H2) : un document qui NOMME ses fonctions
         || (!!p.taetigkeit && !!txt(p.taetigkeit.code) && Array.isArray(n.fuerFunktionen) && n.fuerFunktionen.map(txt).includes(txt(p.taetigkeit.code)));   // (`fuerFunktionen`, règle du 27.10, `scheineFuer`) couvre sans mot-clé dans son nom
     case PFLICHT_ART.UNTERWEISUNG:
       return (!!v.id && txt(n.id) === txt(v.id))
