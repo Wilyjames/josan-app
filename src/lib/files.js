@@ -1,6 +1,7 @@
 import { DATEI_DATA_URL_MAX } from "./dateiGrenze.js";
 import { sGet, sSet, sSeriell, sKopf, sGetViele, sDateiMeta } from "./storage.js";
 import { FILEINDEX_KEY, fileindexIds } from "./fileindex.js";
+import { leseFehlerFuer } from "./leseFehler.js";   // F27 : la lecture tombée, déjà notée par sGet
 import { sha256VonDatenUrl, empreinteBeurteilen } from "./dokument/empreinte.js";
 
 export function downloadText(fn,text,type="text/plain"){const b=new Blob([text],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500);}
@@ -193,6 +194,20 @@ export async function dateiEntfernen(id){
   return{datei:kopf?kopf.da:!!(vorher&&vorher.data),zeile};
 }
 export async function getFile(id){return await sGet("file:"+id,null);}
+// l-revue-b (11.11.2026) · F27, côté lecteur — UNE LECTURE TOMBÉE N'EST PAS UN
+// FICHIER QUI MANQUE. Hors ligne (503, timeout), `sGet` rend son repli `null`
+// sans lever : `getFile` ne pouvait pas le savoir, et qui lisait « null »
+// concluait « la pièce n'existe pas ». `sGet` note pourtant la lecture tombée
+// (`leseFehlerMelden`, effacée à la lecture suivante réussie) : on la relit ici.
+// `stand` : « da » · « fehlt » (le serveur a répondu : rien) · « nicht_lesbar ».
+// `getFile` garde sa forme pour ses appelants.
+export async function getFileStand(id){
+  const key="file:"+String(id||"");
+  let datei=null;
+  try{datei=await sGet(key,null);}catch{return{datei:null,stand:"nicht_lesbar"};}
+  if(datei!=null)return{datei,stand:"da"};
+  return{datei:null,stand:leseFehlerFuer(key)?"nicht_lesbar":"fehlt"};
+}
 // 30.09.2026 · K0 (clause 267) — LE VERDICT D'INTÉGRITÉ D'UN FICHIER, SANS RIEN
 // ÉCRIRE. Relit le binaire et compare l'empreinte du dépôt à celle des octets
 // d'aujourd'hui (`empreinteBeurteilen`). Un fichier d'avant K0 reçoit une
@@ -201,10 +216,10 @@ export async function getFile(id){return await sGet("file:"+id,null);}
 export async function dateiEmpreinte(id){
   const dateiId=String(id||"");
   if(!dateiId)return{dateiId:"",sha256:null,gespeichert:null,stand:"datei_fehlt"};
-  let datei;
   // Une lecture qui échoue ne dit pas que le fichier manque : on ne sait pas.
-  try{datei=await sGet("file:"+dateiId,null);}
-  catch{return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};}
+  // F27 : `sGet` ne lève pas hors ligne — c'est `getFileStand` qui le sait.
+  const{datei,stand}=await getFileStand(dateiId);
+  if(stand==="nicht_lesbar")return{dateiId,sha256:null,gespeichert:null,stand:"nicht_lesbar"};
   return{dateiId,...(await empreinteBeurteilen(datei))};
 }
 export function downloadDataUrl(name,dataUrl){const a=document.createElement("a");a.href=dataUrl;a.download=name||"datei";document.body.appendChild(a);a.click();a.remove();}
