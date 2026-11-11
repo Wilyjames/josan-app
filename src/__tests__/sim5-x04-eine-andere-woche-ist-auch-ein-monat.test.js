@@ -191,8 +191,8 @@ describe("SIM5 · X04 — une autre semaine est aussi un mois", () => {
       expect(ENTFERNEN + MATVIEW).toContain("Der Plan hat sich geändert");
     });
     it("TÉMOIN — les trois écritures elles-mêmes sont toujours là", () => {
-      expect(MATVIEW).toContain("m.menge=menge");
-      expect(STANDALONE).toContain("m.menge=menge");
+      expect(MATVIEW).toContain("m.menge=Math.max(0,(Number(m.menge)||0)+(Number(menge)||0)-(Number(v.menge)||0))");   // transposé (u-app3, audit material E1) : l écriture garde le TOTAL du plan
+      expect(STANDALONE).toContain("m.menge=Math.max(0,(Number(m.menge)||0)+(Number(menge)||0)-(Number(v.menge)||0))");
       expect(MATVIEW).toMatch(/mat\.splice\(v\.mi,1\)/);
     });
   });
