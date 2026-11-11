@@ -1,4 +1,4 @@
-# LISTE DE POSE 33 — A.mig. VERSION PRÉPARATOIRE (NON FIGÉE) ; base prod 32i @c15b37dde7 = 32e côté supabase/ (diff vide) ; reprouve finale sur la tête figée par M2.
+# LISTE DE POSE 33 — A.mig. FIGÉE : m2/train33-candidat-2-1111 @9da32eaea6, base prod 32p @a6d314d568 (= 32e côté supabase/). Reprouve finale §11.39 : OUI.
 # Décisions d'A : bus x253 (18:24Z). Base : prod 32e @3b3815f013 = manifeste (829) = prod 789 + POSE 1 du 32b + 423230, plus 428000/430100 (hotfix-team-glocke, posées, HORS liste).
 # Preuve PG16 local (base p32e = celle-ci) : les 13 lignes ci-dessous, dans CET ordre, posées rc=0, rejouées identiques (422100 : rejeu refusé par sa garde, rien changé).
 #   Après la ligne 9 : pre_request posé et 2 lignes au registre. Diffs : docs/a-mig-preuve-33/prep-5bef8e723a/.

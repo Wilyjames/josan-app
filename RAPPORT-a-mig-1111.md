@@ -856,6 +856,14 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - Mon VERT du §11.31 (« seul le texte d'une erreur change ») était juste sur les droits, mais j'avais manqué ce rouge : je n'avais pas joué cette garde.
 - Tranché (§5, par analogie avec 426100 « revient avec son appelant ») : 303000 SORT de LISTE-POSE-33. Ni pose, ni manifeste. Elle revient avec son wagon, corrigé, et devra passer `rollen-inventar-wache`.
 
+## §11.39 (12.11 ~00:00Z) — REPROUVE FINALE du 33 sur la tête figée m2/train33-candidat-2-1111 @9da32eaea6 : OUI
+- Depuis la 32p, la tête ajoute 17 migrations et le fichier pose-33 ; le manifeste et les écarts changent aussi. Correspondance avec LISTE-POSE-33 :
+  - 15 lignes, toutes présentes et identiques OCTET POUR OCTET aux fichiers relus : 107000, 107100, 307000, 420900, 422100, 422300, 422400, pose-33 (424100+424110), 428400, 428500, 428510, 428700, 428800, 428900, 430000 ;
+  - 424110 (fichier seul) = a/mig-1111. 424100 et 424110 se posent SEULEMENT par le fichier pose-33 ;
+  - 428000 et 430100 : même sha que a/hotfix-team-glocke (266ed00b, 9ccea3bf). Ajoutées au manifeste prod (829 → 831), sans pose (déjà inscrites, A 20:48Z).
+- Absentes de la tête : 303000, 428600, 421910/421920/421940/421960, 422000/422200, 426100, lot_d. Hors manifeste et hors liste : 030100, 109000, 420400, 421500 (exclues).
+- PG16, base p32e (prod 32e = 32p côté supabase/) : les 15 lignes posées dans l'ordre, rc=0 partout. Rejeu identique ; seul le rejeu de 422100 est refusé par sa garde, sans rien changer. Détail : `docs/a-mig-preuve-33/final-9da32eaea6/`.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).

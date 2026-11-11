@@ -1,0 +1,15 @@
+20261111107000_lot_g_nummer_ziehen.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111107100_lot_g_nummern_akte_dokumentation.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111307000_material_rueckgabe_stueck_ganz.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111420900_s_lohn_freigabe_monat_garde_schalter.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111422100_s_flotte_kraftstoff_geld_einsatzleitung_maske.sql : 0 erreur(s) à la pose ; rejeu : psql:/tmp/pg424/final/9da32eaea6/f/20261111422100_s_flotte_kraftstoff_geld_einsatzleitung_maske.sql:46: ERROR:  s-flotte 422100 : einsatzlei
+20261111422300_s_flotte_kraftstoff_anfrage_server_zeit.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111422400_s_flotte_miete_kaution_stand_geld_sicht_greffe.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111424110_pose33_424100_et_424110.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111428400_m2_zero_eigen_lesen_trifft_inline.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111428500_lot_l_antraege_zeitbefund_liste_ganz.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111428510_lot_l_antraege_kurz_mit_archiv.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111428700_m2_material_uebergabe_beantworten.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111428800_m2_baustellen_adresse_nur_recht.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111428900_m2_loehne_entfernen_durch_lohn.sql : 0 erreur(s) à la pose ; rejeu : 
+20261111430000_schicht_nach_versand_auch_vergangen.sql : 0 erreur(s) à la pose ; rejeu : 
