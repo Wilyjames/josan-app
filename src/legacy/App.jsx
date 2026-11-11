@@ -1963,7 +1963,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     spiegelSchreiben("state:conf",n,{vorher:alt,anwenden:confAnwenden});};
   const setWaState=(v)=>{const n=frischerWert(frisch,"waState",v);setWaStateS(n);spiegelSchreiben("state:wa",n);};
   const setMsgs=(v)=>{const n=frischerWert(frisch,"msgs",v);setMsgsS(n);return spiegelSchreiben("state:msgs",n);};   // W1-f : le verdict remonte (Plan senden)
-  const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);setLohnS(n);spiegelSchreiben("state:lohn",n);};
+  const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);setLohnS(n);return spiegelSchreiben("state:lohn",n);};
   // n°278 : depuis que le Baustellen-Postfach lit les recettes saisies à la
   // main, une écriture ici doit l'atteindre TOUT DE SUITE — le balayage global
   // des 15 s est un filet, pas le mécanisme (n°39, banc invalidation-clefs).
@@ -5891,7 +5891,7 @@ function Dispo(props){
         {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg}
           befund={props.befund} tabZiel={tabFuer(tabZiel,"lohnauto")}
           setStammdaten={props.setStammdaten} mutiereStammdaten={props.mutiereStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel} onVorschau={setLohnVorschau}/></>}
-        {view==="finanzen"&&<FinanzenView {...props} goto={go}/>}
+        {view==="finanzen"&&<FinanzenView {...props} updateWeek={(darfSchreiben("plan",drole,schreibRechteAktuell())||darfSchreiben("ln",drole,schreibRechteAktuell()))?props.updateWeek:null} goto={go}/>}
         {/* P7 (Wortlaut §20/§64) : profil STATISTIKER — quatre menus détaillés
             (un seul composant routé par `view`) : Rentabilität je Baustelle
             (auto + Pauschal-Umlage carburant), Kosten-Zuordnung (Vorschläge :
@@ -13845,19 +13845,19 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
 }
 
 // ---------- LOHNABRECHNUNGEN (Dispo lädt hoch, MA lädt herunter) ----------
-function LohnView({data,lohn,setLohn,toast}){
+function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");   /* P078-F1 : ni formulaire ni « × » pour un profil sans écriture lohn (le serveur refusait déjà) */
   const mas=data.stammdaten.mitarbeiter;
   const[sel,setSel]=useState(mas[0]?.id||"");
   const[monat,setMonat]=useState(monthKey(new Date()));
   const fRef=useRef();
   const[fname,setFname]=useState("");
-  const up=async()=>{const f=fRef.current?.files?.[0];
+  const up=async()=>{if(lohnWache)return toast(lohnWache,"warn");const f=fRef.current?.files?.[0];
     if(!f)return toast(tt("Bitte Datei wählen (PDF oder Foto)"),"warn");
     if(!sel||!wahlIstSichtbar(mas,q,sel))return toast(tt("Kein Mitarbeiter gefunden"),"warn");
     try{const pf=await prepFile(f,1600);
       const fid=uid();await saveFile(fid,pf);
       const ma=mas.find(m=>m.id===sel);
-      setLohn([...lohn,{id:uid(),maId:sel,name:ma?.name||"",monat,fileId:fid,fname:pf.name,ts:new Date().toISOString()}]);
+      if(await setLohn([...lohn,{id:uid(),maId:sel,name:ma?.name||"",monat,fileId:fid,fname:pf.name,ts:new Date().toISOString()}])===false)return;   /* P078-F1 : la cloche « Deine Lohnabrechnung ist da » ne part pas pour une écriture refusée */
       fRef.current.value="";setFname("");
       // CORRECTION 25.07 : le toast disait « für X sichtbar » — mais X n'en
       // savait rien. Sa fiche de paie l'attendait sans que personne le lui
@@ -13872,7 +13872,7 @@ function LohnView({data,lohn,setLohn,toast}){
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
-  const del=async(l)=>{if(!await frage({titel:tt("Diese Lohnabrechnung löschen?"),
+  const del=async(l)=>{if(lohnWache)return toast(lohnWache,"warn");if(!await frage({titel:tt("Diese Lohnabrechnung löschen?"),
     text:[l&&l.name,l&&l.monat].filter(Boolean).join(" · ")||undefined,
     // 04.09.2026, règle (1) : un bulletin de paie stocké part pour de bon.
     details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")}))return;
@@ -13917,10 +13917,10 @@ function LohnView({data,lohn,setLohn,toast}){
             <input ref={fRef} type="file" accept="application/pdf,image/*" style={{display:"none"}}
               onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
         </div>
-        <div className="kf-lt-akt lohn-akt">
+        {lohnWache?<div className="hint">🔒 {lohnWache}</div>:<div className="kf-lt-akt lohn-akt">
           {fname&&<button type="button" className="linkbtn del" onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Entfernen")}</button>}
           <button className="btn-prim lohn-up" onClick={up}>{tt("Hochladen")}</button>
-        </div>
+        </div>}
       </div></Sec>
     <Sec n="≡" t={`Abgelegte Abrechnungen (${lohn.length})`}>
       {Object.keys(grouped).length?Object.entries(grouped).filter(([name])=>passt(name)).sort().map(([name,list])=>(
@@ -13929,7 +13929,7 @@ function LohnView({data,lohn,setLohn,toast}){
             <div key={l.id} className="drow"><span className="b w150">{monthLabel(l.monat)}</span>
               <span className="grow fns">{l.fname}</span>
               <button className="linkbtn" onClick={()=>lohnAnsehen(l)}>👁 {tt("ansehen")}</button><button className="linkbtn" onClick={()=>down(l)}>{tt("Herunterladen")}</button>
-              <button className="edp-del" onClick={()=>del(l)}>{tt("×")}</button></div>))}
+              {!lohnWache&&<button className="edp-del" onClick={()=>del(l)}>{tt("×")}</button>}</div>))}
         </div>)):<Empty>{siehtLohnJePerson((verlaufAkteur()||{}).drole)?tt("Noch keine Lohnabrechnungen hochgeladen."):"🔒 "+tt("Lohnabrechnungen sind für dein Profil nicht sichtbar.")}</Empty>}
     </Sec>{lohnVorschau&&<DateiVorschau file={lohnVorschau} name={lohnVorschau.name} onClose={()=>setLohnVorschau(null)}/>}
   </div>);
@@ -17469,7 +17469,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   onChange={e=>setFin({...F,regZeit:{...(F.regZeit||{}),[kastenNr]:{...((F.regZeit||{})[kastenNr]||{}),bis:e.target.value}}})}/>
                 {(F.regZeit||{})[kastenNr]&&<button className="linkbtn" style={{fontSize:"var(--fs-xxs)"}} onClick={()=>{const n={...(F.regZeit||{})};delete n[kastenNr];setFin({...F,regZeit:n});}}>{tt("zurücksetzen")}</button>}
               </span>}
-              {vorschlaege.slice(0,3).map(v0=>(<button key={v0.nr} className="linkbtn"
+              {(updateWeek?vorschlaege:[]).slice(0,3).map(v0=>(<button key={v0.nr} className="linkbtn"
                 onClick={()=>{if(!setKasten(r,v0.nr))return;
                   const n=propagateNr(v0.nr,v0.anr,v0.von,v0.bis,r.title,{ausser:{wi:r.wi,bi:r.bi}});
                   toast(`Rechnung ${v0.nr} zugeordnet${n>0?` — auf ${n+1} Kasten übertragen`:""}`);}}>
