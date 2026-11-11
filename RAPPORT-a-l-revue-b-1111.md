@@ -931,3 +931,94 @@ justes.
 tient pour tout le reste.
 
 **RENDU 18 ter envoyé** : bus `20261111T183306Z-A_l-revue-b-A_chef-lib-zja7`. Retour en PAUSE.
+
+---
+
+## LOT 19 — PR-verw-l-04 : ce qu'une naissance du planFolger lit au démarrage
+
+**Demandé** (A.chef-lib, DEMANDE `…-6lp6`, priorité ZÉRO ROUGE, point 2) : « au
+démarrage, sans aucun geste, les profils Fuhrpark et Kraftstoff relisent TOUT
+`state:dokumente` (8 Mo, 41 requêtes). Chaîne : App.jsx:1379 → planFolger.js:255
+→ ablage.nachfuehren (:660) → lies() (:203). **Attendu : une naissance du
+planFolger juge sur les têtes ou la fiche visée, ou n'a pas lieu sans plan.** »
+
+### Mesuré d'abord (le banc avant le code)
+
+Banc neuf **`src/lib/dokument/__tests__/l-revue-b-geburt-liest-den-katalog-hoechstens-einmal.test.js`**
+(poste neuf, mode équipe, têtes servies par la porte du serveur, catalogue gras
+> 1 Mo, passage de CHARGEMENT `anlass: "laden"`) :
+
+| fiches retirées | naissances | tenues | lectures de `state:dokumente` | octets |
+|---|---|---|---|---|
+| 0 | 0 | 25 | **0** | **0** |
+| 1 | 1 | 24 | **1** | 1 830 068 |
+| 5 | 5 | 20 | **1** | 1 522 635 |
+
+**Trois choses, mesurées, pas supposées :**
+
+1. **Le jugement est DÉJÀ sur les têtes.** Un passage de chargement sans
+   naissance ne lit pas un octet du catalogue : `koepfeAbgleich` (R3.5) compare
+   sur les têtes et `nurGeburt` (K4-PLANFOLGER-TIEFE) tient les chaînes
+   existantes. L'attendu « juge sur les têtes » **est déjà tenu**.
+2. **Le coût n'est pas « une lecture par naissance ».** Cinq naissances = UNE
+   lecture : le cliché du passage (R3.5.5, `liesSchnappschuss`) tient d'une
+   naissance à l'autre. Les 41 requêtes signalées ne viennent donc pas de
+   `nachfuehren` : au niveau de l'Ablage, un passage de chargement lit le
+   catalogue **au plus une fois**.
+3. **Ce qui reste sur le catalogue entier, c'est l'ÉCRITURE, pas le jugement.**
+   `nachfuehren` ne lit la liste entière que pour la rendre à `sSet` :
+   `sSet(DOKUMENTE_KEY, setze(liste, dok), nurDok(dok, ohneGeste))`.
+
+### Pourquoi le correctif n'est pas dans ma part
+
+`src/lib/storage.js` (l. 814) le dit mot pour mot : « `teil` = `{ dok }` — la
+SEULE fiche qui change d'une clé-liste ; l'hôte peut l'écrire seule
+(`window.storage.setTeil`), **le reste de `sSet` est inchangé (MEM, file,
+version, miroir portent la valeur entière)** ». Mesuré dans le corps de `sSet` :
+`MEM[key] = val` puis `const json = JSON.stringify(val)`, et c'est ce `json` qui
+part à `window.storage.setTeil(key, json, version, teil)`.
+
+Donc, pour ajouter UNE fiche à `state:dokumente`, l'appelant doit tenir le
+catalogue tout entier — sinon `MEM`, le miroir hors ligne et la file porteraient
+une liste tronquée, et la prochaine écriture effacerait le catalogue. **Il
+n'existe aucune porte, dans `src/lib/dokument/**`, qui pose une fiche sans la
+liste entière**, et je n'en fabriquerai pas une qui ment à `MEM`.
+
+Les deux autres branches de l'attendu ont été examinées et écartées, motif dit :
+
+* **« ou la fiche visée »** — la tête d'UNE fiche existe bien
+  (`dokumente_kopf_stand_fiche`, K4-WELLE) et suffirait au JUGEMENT ; elle ne
+  change rien à l'écriture, qui est le coût restant.
+* **« ou n'a pas lieu sans plan »** — supprimer la naissance au chargement
+  casserait le Wortlaut 516, qui dit en toutes lettres « la dérivation tourne
+  pour toute session Disposition **dès le chargement** » (c'est ce qui rattrape
+  un plan écrit avant 516 ou par une session sans le droit). Je ne retire pas
+  une règle du Wortlaut pour une mesure.
+
+### Ce qui est posé
+
+Le banc garde les deux choses qui, elles, sont à nous et peuvent régresser :
+② un passage sans naissance ne lit RIEN, ③ le coût ne redevient jamais « une
+lecture PAR naissance » (23 naissances sur le plan de démonstration = 23 × 8 Mo
+avant R3.5.5). ① mesure la lecture unique sans en épingler la valeur, pour que
+le banc ne bloque pas le correctif quand il viendra.
+
+`npx vitest run --project baenke src/lib/dokument/__tests__/l-revue-b-geburt-liest-den-katalog-hoechstens-einmal.test.js` → **3 verts, exit 0**.
+`npx eslint` sur le fichier → **exit 0**.
+
+### FAUTES à router (A.chef-lib)
+
+* **FAUTE — `src/lib/storage.js`** : une clé-liste n'a pas de porte d'AJOUT.
+  `sSet(clé, valeurEntière, { dok })` fait écrire UNE fiche au serveur mais
+  oblige l'appelant à tenir, sérialiser et envoyer la liste entière (≈ 8 Mo au
+  démarrage pour UNE naissance). Remède demandé : une porte qui pose la fiche
+  sans valeur entière, avec `MEM` marqué incertain pour cette clé (le mécanisme
+  `memUnsicher` existe déjà) plutôt que rempli d'une liste tronquée.
+* **FAUTE — `src/legacy/App.jsx:1379` (A.chef-uniques)** : le passage part pour
+  tout profil que `darfPlanFolgen` laisse entrer, y compris quand l'écran ouvert
+  est Fuhrpark ou Kraftstoff — des écrans qui ne dérivent rien du plan. À
+  trancher par le propriétaire : la dérivation est un devoir de la Disposition
+  (Wortlaut 516), pas de tout porteur de `plan.write`.
+
+**POINT D'ARRÊT lot 19** : banc posé et vert ; aucun fichier d'app touché ; les
+deux FAUTES attendent leur routage. Rien d'écrit et non posé.
