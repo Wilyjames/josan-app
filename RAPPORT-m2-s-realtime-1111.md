@@ -18,8 +18,12 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 | S-RT-03 | publication | `public.app_state_signal` | Le signal recopie la version : valeur changée, même version → le temps réel annonce « rien de neuf ». | CORRIGÉE par 426000 (la version monte), banc |
 | S-RT-04 | idempotence | `public.schreib_quittungen` | Une ligne par intention d'écriture, jamais purgée (aucune fonction ne la vide). Pas de perte, mais la table grossit sans fin. | TROUVÉE, non corrigée (une purge = suppression de données : décision à prendre) |
 | S-RT-05 | version | `public.app_state` | Clé supprimée puis recréée : la version repart de 1 (pas de mémoire). Un poste qui tient l'ancienne version 1 peut écrire dessus. Cas rare. | TROUVÉE, restante (notée dans la fiche) |
+| S-RT-06 | idempotence | `public.ansprechpartner` + `src/data/repositories/stammdatenTabellen.js:561` | Lecture puis insertion, aucune contrainte unique sur (baustelle_id, name) : un double envoi ferait deux lignes. MAIS `ansprechpartnerZeileSchreiben` n'a aucun appelant : chemin mort aujourd'hui. | TROUVÉE, pas de correction (rien à corriger tant que le chemin dort ; à l'activation : index unique derrière AUS) |
+| S-RT-07 | version | 25 tables miroir (`kv_version`) | Policy d'écriture pour `authenticated` sur des tables que seuls les déclencheurs devraient écrire ; une écriture REST directe ferait diverger le miroir du blob. Non prouvé par banc. | INFO envoyée à M2.s-droits (copie chef), domaine RLS |
 
 ## Vérifié sans faute
+- (b) Tables en lignes : 176 ont `updated_at`, 120 un déclencheur `BEFORE UPDATE` qui le pose ; les 56 autres ne sont écrites que par RPC ou déclencheur (`now()` dans le SQL), sauf `app_state` (S-RT-02) et les miroirs (S-RT-07).
+- (c) Écritures directes du client hors `app_state` : `notifications`, `nachrichten` (M2.s-komm), `fahrzeuge` (M2.s-flotte), `ma_funktionen` (clé primaire (mitarbeiter_id, funktion) + `onConflict` : idempotent), `app_config` (upsert par clé), `ansprechpartner` (S-RT-06).
 - (d) Audit en double : non. `profiles` et `push_subscriptions` ont deux déclencheurs `audit_zeile`, mais l'un pour INSERT/DELETE, l'autre pour UPDATE.
 - (d) Récursion : seuls `chatindex_folgen` et `eventlog_stand_nach_markierung` réécrivent `app_state` depuis un déclencheur ; chacun écrit une AUTRE clé.
 - (e) RPC sans verrou : `eventlog_kv_anfuegen` / `_tranche_anhaengen` verrouillent par `eventlog_kv_liste(…, true)` et dédoublonnent par `id` ; les `dispo_nachricht_*` passent par `_dispo_nachrichten_lesen` (`for update`) ; `kv_eintraege_setzen`, `app_state_eigen_schreiben`, `plan_woche_schreiben_zeile` verrouillent la ligne.
@@ -52,4 +56,6 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 3. Prod : `select count(*) from schreib_quittungen` (S-RT-04).
 
 ## POINT D'ARRÊT
-Wagon 1 rendu. Suite : tables en lignes écrites en direct (`notifications`, `nachrichten`, `fahrzeuge`, `ansprechpartner`, `app_config`) et tables miroir avec `kv_version` : contrôle de version et `updated_at` ; RPC d'insertion hors domaines voisins (stammdaten, papierkorb, todos, koordination, plan).
+Wagon 1 rendu au chef par le bus (message 20261111T040912Z-…-r9dt), tête f90ddedbc3 puis ce commit (rapport seul).
+Fait depuis : tables en lignes et miroirs relus (S-RT-06, S-RT-07).
+Reste : RPC d'insertion hors domaines voisins (todos, koordination, papierkorb, plan : `zuweisungen` 12 déclencheurs, `schichten` 10) à rejouer en double appel ; réponses de A aux 3 comptages ; à chaque « TRAIN n en prod » : merge de la tête puis rejeu du banc. Pas fini.
