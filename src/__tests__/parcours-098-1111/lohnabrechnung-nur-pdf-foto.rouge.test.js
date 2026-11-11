@@ -18,7 +18,7 @@ const datei = (name, type, inhalt = "x") => new File([inhalt], name, { type });
 let alt;
 beforeAll(() => {
   alt = globalThis.FileReader;
-  globalThis.FileReader = class { readAsDataURL(f) { f.arrayBuffer().then((b) => { this.result = `data:${f.type};base64,${Buffer.from(b).toString("base64")}`; this.onload && this.onload(); }); } };
+  globalThis.FileReader = class { readAsDataURL(f) { f.arrayBuffer().then((b) => { this.result = `data:${f.type};base64,${btoa(String.fromCharCode(...new Uint8Array(b)))}`; this.onload && this.onload(); }); } };
 });
 afterAll(() => { globalThis.FileReader = alt; });
 
