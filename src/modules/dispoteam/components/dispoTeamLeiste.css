@@ -1,0 +1,4 @@
+/* M3.css-divers (11.11.2026, wagon W4-divers) — « Team online » débordait de +24 px sous le
+   bouton « Team & Nachrichten » à 320 px : la colonne minmax(0,1fr) ne fait
+   que 70 px et le sur-titre était en nowrap (94 px). Il va à la ligne. */
+.dt-leiste .dt-leiste-kopf .dt-ueber{white-space:normal;min-width:0;overflow-wrap:anywhere}
