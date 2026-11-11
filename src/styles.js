@@ -16413,7 +16413,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  [data-anker="checkliste.personal"] .ckl-tab-wrap{max-height:none;overflow:visible}
  [data-anker="checkliste.personal"] .ckl-tab thead{display:none}
  [data-anker="checkliste.personal"] .ckl-tab,[data-anker="checkliste.personal"] .ckl-tab tbody{display:block;width:100%}
- [data-anker="checkliste.personal"] .ckl-tab tr{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+ [data-anker="checkliste.personal"] .ckl-tab tr{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
   grid-template-areas:"f s s" "m m m" "d u a";gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) var(--sp-3);
   border-bottom:1px solid var(--linie-weich)}
  [data-anker="checkliste.personal"] .ckl-tab td{display:block;padding:0;border:0;min-width:0}
