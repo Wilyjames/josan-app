@@ -6,7 +6,8 @@
 //  ces six clés, plan.write ne compte que pour qui planifie (plan.anlegen) —
 //  derrière l'interrupteur read_from.stunden_ohne_plan_write (AUS par défaut).
 //  Reprend le banc rouge du parcours 082 (material-schreibt-keine-stunden),
-//  même monde (droits de production). `LOTL_OHNE=1` : sans la migration, ② rouge.
+//  même monde (droits de production). `LOTL_OHNE=1` : sans les migrations, ② rouge.
+//  20261111111960 (décision n°18) : à EIN le LN-Manager garde state:wa.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -18,6 +19,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 
 const MIGRATION = "20261111111950_lot_l_stunden_schreiben_nicht_mit_plan_write_allein.sql";
+const FOLGE = "20261111111960_lot_l_stunden_wa_bleibt_dem_ln_manager.sql";   // décision n°18 : le LN-Manager garde state:wa
 const OHNE = process.env.LOTL_OHNE === "1";
 const schalter = (an) => db.query(an
   ? `insert into public.app_config (key, value) values ('read_from', '{"stunden_ohne_plan_write": "ein"}') on conflict (key) do update set value = public.app_config.value || excluded.value`
@@ -64,7 +66,7 @@ async function schreibt(konto, key, wert) {
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!(OHNE && f === MIGRATION)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!(OHNE && (f === MIGRATION || f === FOLGE))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   const prod = JSON.parse(fs.readFileSync(path.join(process.cwd(), "supabase/baseline/rollenrechte-produktion.json"), "utf8"));
@@ -133,7 +135,7 @@ describe("lot L 15 · ④ EIN · le compte exact des pertes, puis la bascule arr
     for (const [name, k] of Object.entries(KONTEN)) for (const key of HEURES) if (await schreibt(k, key, STUNDEN[key])) aus.push(name + " " + key);
     return aus.sort();
   };
-  it("perdent : material, kraftstoff, fuhrpark (les six clés) ; lnb (LN-Manager) perd state:wa — rien d'autre", async () => {
+  it("perdent : material, kraftstoff, fuhrpark (les six clés) — personne d'autre ; le LN-Manager garde state:wa (20261111111960)", async () => {
     const mit = await alle();
     await schalter(false);
     const vor = await alle();
@@ -142,8 +144,11 @@ describe("lot L 15 · ④ EIN · le compte exact des pertes, puis la bascule arr
     expect(mit.filter((x) => !vor.includes(x)), "aucun gain").toEqual([]);
     expect(verlust).toEqual([
       ...["fuhrpark", "kraftstoff", "material"].flatMap((d) => HEURES.map((k) => d + " " + k)),
-      "lnb state:wa",
     ].sort());
+  });
+  it("EIN : le LN-Manager écrit toujours state:wa (rien ne lui est retiré)", async () => {
+    expect(await schreibt(KONTEN.lnb, "state:wa", STUNDEN["state:wa"])).toBe(true);
+    expect(await schreibt(KONTEN.material, "state:wa", {})).toBe(false);
   });
   it("bascule arrière : AUS rend l'écriture d'avant", async () => {
     await schalter(false);
