@@ -28,3 +28,6 @@ Fusionné : a/mod-dateien-1111 @ 0f7db94ca8.
 | REV 8 (F7) | mineure | BaustellenPostfach.jsx:710 + postfachOrdnung.js `postfachStartKey` | ouverture le 11.11.26 → Kasten KW 29 (le plus ancien) → Kasten de la semaine en cours (à défaut le plus récent commencé) |
 | REV 9 (F4) | mineure | BaustellenPostfach.jsx:1401 | « 9.6 L » → « 9,6 L » |
 Bancs repris : src/__tests__/parcours-083-1111/p083-4-postfach-liter-dezimalkomma.test.jsx, p083-7-postfach-oeffnet-aelteste-woche.test.jsx (verts).
+
+## Relance au premier plan (tête ca405315ac)
+`npx vitest run --maxWorkers=4 src/modules/dateien` + 99 bancs extérieurs lisant le domaine → exit 0 (142 fichiers, 2709 passés, 2 ignorés) ; `npx eslint src/modules/dateien/` → exit 0. Aucun rouge.
