@@ -49,7 +49,7 @@ Le banc `.rouge` de M2 (PR-ma-c-02, branche m2/p-ma-c-1111) lit le texte « awai
 - Hors ligne rejoué : DispoFaden — l'écriture part en file et la promesse se résout (storage.js, file d'attente) → « Gespeichert … sobald wieder Netz da ist » reste juste après PR-ma-c-02 ; un refus ferme garde le texte.
 - Temps réel : brouillon par fil indépendant des messages qui arrivent (PR-ma-c-06) ; la suite tapée pendant l'envoi reste (PR-ma-c-07).
 - Lenteur : une lecture de Für dich par ouverture (PR-ma-l-06) ; les bulles gardées de lot-m le restent avec le brouillon (setter stable, bancs lot-m-*-frappe verts).
-- CSS 3 tailles : saisie vocale (sprache-team.cjs) et feuille Gesendet (gesendet-blatt.cjs) à 390 / 820 / 1440 : aucun débordement.
+- CSS 3 tailles : saisie vocale (sprache-team.cjs) et feuille Gesendet (gesendet-blatt.cjs) à 390 / 820 / 1440 : aucun débordement ; les 15 fils de la liste Team (Baustellen, Abteilung, Disposition, groupes, Sakra-Kanal, Schwarzes Brett) ouverts un par un aux 3 tailles : aucune barre horizontale, écran et saisie dans la largeur, Zurück → liste (werkzeug/alle-faeden-breiten.cjs → 0).
 
 ## 4. Chiffres
 - Sonde vocal (390 / 820 / 1440) : micro 48 × 48 ; débordement de la saisie 0 aux trois tailles ; barre de prise sur une rangée.
@@ -72,4 +72,7 @@ Aucune.
 - La branche porte lot-m @e970f0207c (VERDICT donné, dans l'assemblage du train 31) : si lot-m sortait du train 31, la branche le traînerait.
 
 ## POINT D'ARRÊT
-Team point 3 FAIT et poussé ; fautes routées traitées (F22b, PR-ma-c-02, V-01/03/07/08, PR-ma-c-06/07, PR-ma-l-06). Suite : revue en profondeur de maTeamB1/B2 (collisions : double envoi, temps réel, hors ligne rejoué ; lenteur des fils ; CSS 390/820/1440 de GesendetBlatt et des écrans B2).
+**FINI — en attente de fusion** (RENDU n°3 à A, bus 20261111T094500Z, tête ef70e6e065 ; VERDICT A.file : train 33, après le train 31 qui porte lot-m).
+Team point 3 fait ; toutes les fautes routées vers maTeamB1/B2 traitées (F16, F22b, PR-ma-c-02/06/07, PR-ma-l-06, V-01/03/07/08) ; revue en profondeur faite (collisions, hors ligne, lenteur, CSS 390/820/1440).
+Reste à faire par d'autres : V-03 part dépôt démo (M1.t-chat) ; clé d'idempotence SAKRA (M1.r26).
+À chaque INFO « TRAIN n en prod » : merge de la tête dans la branche, rejouer les bancs, RENDU si la tête change.
