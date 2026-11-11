@@ -44,3 +44,33 @@
    ÉTEINT, dans le `localStorage`.
 4. **Position du sammler sans date (H1)** : POUR WILFRID, non tranché. `sammler.js` est tenu
    par un autre lot, et la correction change des montants de la Statistik. Rien n'est modifié.
+
+## Relecture demandée (00:10Z) — Wirtschaftsbuch VT2609 : 130 830,00 → 175 885,22 €
+
+**Verdict : OUI.** Les 45 055,22 € sont exactement les seaux « ohne Baustelle » de l'écran
+Kosten & Erlöse. La part des coûts récurrents est de 0,00 € dans ce monde.
+
+| Poste (libellé, `statistik/logic.js:1784-1786`) | Montant |
+|---|---|
+| Mindestlohn-Aufstockung (ohne Baustelle) | 6 794,42 € |
+| Bezahlte Abwesenheiten (ohne Baustelle) | 29 184,00 € |
+| Büro-Lohn (ohne Baustelle) | 7 473,60 € |
+| AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle) | 1 603,20 € |
+| **Somme** | **45 055,22 €** |
+
+Kosten du livre : 130 830,00 + 45 055,22 = 175 885,22 €. Gewinn : 189 300,00 − 175 885,22 = 13 414,78 €.
+Les deux seaux absents du tableau (Gemeinkosten / Leerstand ; Nicht zugeordnet) valent 0 € dans ce monde.
+
+- **Même fonction, mêmes sources que l'écran.** Le livre appelle `mitLohnAgregat`, puis
+  `mitFirmenSeaue` (`dokumentation/repository.js:796-797`), avec `firmenQuellenLesen` et
+  `lohnkostenRepository.liste()`. L'écran appelle le même `mitFirmenSeaue`
+  (`statistik/components/StatistikBereich.jsx:2151`) avec la même requête `useFirmenQuellen`.
+  Les seaux sont calculés dans `statistik/firmenkosten.js:222` (`mitFirmenSeaue`), et le livre
+  les liste par `seauExportZeilen` (`statistik/logic.js:1791`).
+- **Récurrents : 0,00 €.** W6 déplie les coûts récurrents (`expandRecurring`). Dans VT2609,
+  toutes les Eigene Kosten sont « einmalig », et la somme des sept chantiers vaut 130 830,00 €
+  avant ET après W6+W7, au centime (18 332,41 + 26 956,27 + 18 339,90 + 21 832,84
+  + 12 385,13 + 12 539,73 + 20 443,72).
+- **Le banc qui le prouve :** `src/modules/dokumentation/__tests__/buecher.test.js` (rev 4,
+  commit 9161536ed4). Il exige l'oracle chantier par chantier, les quatre postes nommés, et
+  Kosten = chantiers + ohne Baustelle au centime.
