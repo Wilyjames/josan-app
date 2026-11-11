@@ -282,3 +282,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus lot 3 @69c5082203 relu, PROPRE sur 32d, relayé (A …xx0v, chef-train …tn9o). 3e cas lohn-l-01 → VERDICT A, reco (b).
 - l-refus lot 4 donné : 019-F1b umbenennenAblauf (bugs947/umbenennenServer.js), a/l-refus-4-1111.
 - M2.fix-profils-off-ma : PR-ma-f-04 déjà fait par l-refus ; PR-off-l-01 = décision A ; reste à M2.
+
+## 20:14Z
+- Prod = 32e @3b3815f013.
+- l-zero RENDU 2 @77c1491f3b relu, PROPRE, relayé (A …v9mb, chef-train …lw01). AUS suche:rechnungen_nur_recht à allumer par A.
+- l-zero lot 3 donné : a/l-zero-3-1111 (P083, P098-5, P008-3, P037-F6).
