@@ -169,3 +169,32 @@ RESTE : N4 (lenteur, préfiltre), P052-4, soupçons, relecture des 7 fichiers ge
 - MIGRATIONS : AUCUNE dans mes wagons 1–4. Les 9 interrupteurs sont des clés de `app_config.read_from` lues par `schalterAn` (absentes = AUS) : aucune table, aucune entrée « ausstehend » à poser.
 - eslint : le train 31 déclare les globals node dans eslint.config.js → les 7 `/* global … */` des bancs (dont k3-zuschlag-saetze, 8bjw, F22b fondu) remplacés ligne pour ligne par un commentaire ; eslint lohn → 0 erreur.
 - Bancs : src/modules/lohn + 265 voisins + banc-doublon + sim5 → 480 fichiers / 5751 (5 sautés) verts ; build 0.
+- Runbook des 9 interrupteurs : docs/schalter/lohn-c-lohn1-1111.md (DEMANDE …0l41 d'A). PR-lohn-l-01 (lohnMonatQuelle.js:53) en attente : allEinsaetzeGemerkt absent du train (a/l-woche-1111 non fondue).
+
+## Wagon 5 (11.11 ~13:10Z)
+- Express 31d @eadc4e6a19 fusionné (merge-tree propre).
+- N4 nachweis.js : `azkVormonatAuto`, `azkJournalFuer`, `nachweisReihe` préfiltrent les Einsätze par `gleicherName` à l'entrée (sur place, 1373 lignes inchangé). Sans interrupteur : sortie identique — sonde temporaire ancien/nouveau (monde fictif 18 personnes × 12 semaines, 6 MA × 2 mois × 3 fonctions = 36 comparaisons JSON octet pour octet), non committée.
+- Bancs : module + 265 voisins + banc-doublon + sim5 → 480 / 5751 verts (5 sautés) ; eslint 0 erreur.
+- Soupçon confirmé et corrigé : sammelfreigabe.js:196 — une trace en échec faisait lever la Sammel-Freigabe APRÈS l'écriture (écran « échec », Freigabe posée, cloches sautées). `.catch` comme à l'unité ; sans interrupteur. Banc lohn1-sammelfreigabe-trace-tombee (rouge avant).
+- P052-4 : RESTE NOTÉE (règle du chef). Le banc exige « heures × taux imprimés = somme » sur la ligne Grundlohn : ni un champ `stundenZumSatz` (0 h × 17 € ≠ 150 €) ni un taux moyen n'y suffisent sans sortir la part à taux explicite de `grundlohn.summe`. Forme possible (à décider par A, avec c-lohn2) : dans nachweis.js, sur place, une ligne `lohnkosten.festsatz` posée SEULEMENT quand un Einsatz est payé à un taux explicite (zusatz 0, satz ≠ Grundlohn) — `grundlohn.summe` sans cette part, `stdUndZulagen` inchangé ; les octets e2b ne bougent pas si leur monde n'a pas de taux explicite (à mesurer). Il faut alors que NachweisTab.jsx (c-lohn2), nachweisVorlage.js et nachweisPdf.js impriment la ligne, sinon la somme imprimée perd la part : livraison groupée, pas un geste de c-lohn1 seul.
+- Bancs : module + 265 voisins + banc-doublon + sim5 → 481 / 5752 verts (5 sautés) ; build 0 ; eslint 0 erreur.
+
+## Wagon 6 (11.11 ~13:40Z) — PR-lohn-c-02 rouge en prod 31d (chef-profils)
+- Le banc d'origine (m2/p-lohn-c-1111 scripts/profils-1111/lohn-c-abschluss-freigabe-course.rouge.mjs, pris tel quel, build local, réseau 127.0.0.1) était encore ROUGE sur MA tête b6b14594c8 : il retient la requête d'écriture ELLE-MÊME, donc après la 2e question (fdc85eb779 réduisait la fenêtre sans la fermer).
+- Correction (repository.js, sur place) : après l'écriture de la Freigabe et de la Rücknahme, `freigabeNachAbschlussZurueck` repose la question ; si le mois est clos entre-temps, l'état d'avant revient PAR L'APP (sSet de la clé, jamais SQL) et la porte refuse — avant cloche et Verlauf. Sans interrupteur : la règle (rien libéré/repris dans un mois clos) est déjà en prod, aucun montant ne change.
+- Banc d'origine : ROUGE (1 Freigabe après clôture) → VERT (0), code 0. Vitest lohn1-pr-lohn-c-02 : 2 cas neufs (clôture pendant l'écriture), rouges avant, 5/5 verts.
+- Reste côté serveur (garde complète : refuser l'écriture d'un mois clos) chez M2.s-paie / s-realtime, comme le notait p-lohn-c.
+- PR-lohn-c-04 : pas à moi (klaerung.js = Lot C, fait sur a/lot-c-sid-1111 @4b6df4f8a1 hors train ; KlaerungTab.jsx = c-lohn2, routé).
+- Bancs : module + 265 voisins + banc-doublon + sim5 → 481 / 5754 verts ; eslint 0 erreur.
+
+## Wagon 6 bis — PR-lohn-c-04, moitié ÉCRAN (boîte M1.c-lohn2 reprise, ordre M2 13:09Z)
+- components/KlaerungTab.jsx : à l'ouverture de « Verwerfen », le statut VU est figé (état React) et passé en 6e argument `erwartet` de `fallVerwerfen` (moitié dépôt : M1.lot-c, a/lot-c-sid-1111). Figé à l'ouverture, pas lu au clic : la liste rafraîchie montrerait déjà « geklärt ». Commits 8921550194 + 116d996553 (le 1er avec useRef rougissait eslint react-hooks/refs, corrigé par un état). Sans interrupteur : aucun montant, refus d'un geste périmé seulement.
+- Sonde de chef-profils lohn-c-klaerung.rouge.mjs (m2/p-lohn-c-1111, prise telle quelle), worktree temporaire = ma tête + a/lot-c-sid-1111 @6e3fa0f000 : ② ROUGE (verworfen=true, code 4) sans ma moitié → ② VERT (code 0) avec. ① vert.
+- Bancs : src/modules/lohn + bancs citant KlaerungTab → 322 / 3119 verts ; build 0 ; eslint 0 erreur.
+- Boîte c-lohn2 : FAUTE nfpz (VertragsWochenstunden.jsx:39, trace sans changement après Z5) faite ; banc lohn1-z5-wochenstunden-ohne-spur (rouge avant).
+
+## Wagon 7 — PR-lohn-c-02, refus de la garde serveur dit en clair (code fixé par M2.s-chantier)
+- Garde serveur : migration 20261111420900 (m2/s-lohn-freigabe-1111), interrupteur read_from["lohn:freigabe_monat_garde"] AUS. Code : SQLSTATE 42501, message « Lohnfreigabe: Monat <YYYY-MM> ist abgeschlossen », hint « lohnfreigabe_monat_zu ».
+- repository.js (sur place) : `istLohnfreigabeMonatZu(e)` (hint, ou 42501 + message ; suit `cause` ; un 42501 seul = refus de droits, inchangé) et `freigabeServerRefus(monat)` → « Monat wurde inzwischen abgeschlossen (YYYY-MM) ». Branché sur l'écriture de la Freigabe, de la Rücknahme et de la Sammel-Freigabe (sammelfreigabe.js, sur place). Sans interrupteur côté app : sans la garde AN, le serveur ne renvoie jamais ce code.
+- Banc lohn1-pr-lohn-c-02-garde-serveur-text : 4 rouges avant, 6/6 verts.
+- Bancs : module + 265 voisins + banc-doublon + sim5 → 483 / 5762 verts ; build 0 ; eslint 0 erreur.

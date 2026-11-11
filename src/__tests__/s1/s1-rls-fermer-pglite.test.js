@@ -345,16 +345,14 @@ describe("S1 · ④ les tables miroirs suivent app_state_lesbar(quelle)", () => 
     const pol = await q(`select tablename t, qual from pg_policies where schemaname = 'public' and cmd = 'SELECT'
                           and (tablename like '%\\_kv\\_%' or tablename = 'eventlog_archiv_marken')`);
     expect(pol.length).toBeGreaterThan(20);
-    // M2.s-chantier 11.11 (S-CHANTIER-06, migration 20261111421100) : 8 miroirs jugent une fois par requête
-    // (InitPlan), même visibilité. Réécrit sur décision de M2.chef-serveur, aussi strict (précédent sim5 ②) :
-    // le texte EXACT, l'une des deux formes ; la regclass est celle de SA table ; rouge pour toute autre.
-    for (const p of pol) expect([`app_state_lesbar(quelle)`,
-      `(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${p.t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))`], p.t).toContain(p.qual);
-    // la forme InitPlan juge elle aussi par app_state_lesbar : le corps de kv_spiegel_lesbare_quellen l'appelle
-    if (pol.some((p) => p.qual.includes("kv_spiegel_lesbare_quellen"))) {
-      const src = (await q("select prosrc from pg_proc where oid = 'public.kv_spiegel_lesbare_quellen(regclass)'::regprocedure"))[0].prosrc;
-      expect(src).toMatch(/app_state_lesbar\(/);
+    // train 32b (A.mig) : S-CHANTIER-06 (20261111421100) écrit le MÊME jugement pour ses 8 miroirs une fois par requête
+    // (InitPlan kv_spiegel_lesbare_quellen) — ce texte exact, et la fonction doit juger par app_state_lesbar de chaque source.
+    for (const p of pol) {
+      if (/kv_spiegel_lesbare_quellen/.test(p.qual)) expect(p.qual, p.t).toBe(`(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${p.t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))`);
+      else expect(p.qual, p.t).toMatch(/app_state_lesbar\(quelle\)/);
     }
+    const quellen = (await q("select pg_get_functiondef('public.kv_spiegel_lesbare_quellen(regclass)'::regprocedure) d"))[0]?.d;
+    if (pol.some((p) => /kv_spiegel_lesbare_quellen/.test(p.qual))) expect(quellen).toMatch(/app_state_lesbar\(/);
   });
 });
 

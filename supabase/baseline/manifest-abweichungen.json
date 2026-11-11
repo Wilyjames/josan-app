@@ -27,6 +27,97 @@
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
     "20261111109000": [],
+    "20261111109100": [
+      "funktion:geld_sicht_abgleich_trg()",
+      "funktion:geld_sicht_abgleichen()",
+      "funktion:geld_sicht_an(p_teil text)",
+      "funktion:geld_sicht_vorschuss_spec(p_spec jsonb, p_recht text)",
+      "koerper:geld_sicht_abgleich_trg()",
+      "koerper:geld_sicht_abgleichen()",
+      "koerper:geld_sicht_an(p_teil text)",
+      "koerper:geld_sicht_vorschuss_spec(p_spec jsonb, p_recht text)",
+      "trigger:app_config.trg_95_geld_sicht_abgleich"
+    ],
+    "20261111111000": [
+      "funktion:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
+      "koerper:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
+      "policy:ln_anfrage_mahnungen.ln_anfrage_mahnungen_select",
+      "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_select"
+    ],
+    "20261111111100": [
+      "funktion:lot_l_nachricht_aenderung_schutz()",
+      "koerper:lot_l_nachricht_aenderung_schutz()",
+      "trigger:nachrichten.trg_03_aenderung_schutz"
+    ],
+    "20261111111200": [
+      "koerper:ln_einreichen(p_ln_id uuid, p_datei_id uuid, p_request_id text)",
+      "koerper:tankbeleg_einreichen(p_transaktion_id uuid, p_datei_id uuid, p_beleg_betrag numeric, p_ocr_betrag numeric, p_request_id text)"
+    ],
+    "20261111111300": [
+      "koerper:app_state_eigen_spec_fuer(p_spec jsonb)"
+    ],
+    "20261111111400": [
+      "funktion:lot_l_med_maske_schalten(p_ein boolean)",
+      "funktion:lot_l_med_maske_schalter_folgen()",
+      "koerper:lot_l_med_maske_schalten(p_ein boolean)",
+      "koerper:lot_l_med_maske_schalter_folgen()",
+      "trigger:app_config.trg_95_lot_l_med_maske_schalter"
+    ],
+    "20261111111500": [
+      "funktion:app_state_dispoprofile_fremd_fest()",
+      "koerper:app_state_dispoprofile_fremd_fest()",
+      "trigger:app_state.trg_16_dispoprofile_fremd_fest",
+      "trigger:dokumente_wache_probe.probe_trg_16_dispoprofile_fremd_fest"
+    ],
+    "20261111111600": [
+      "koerper:app_state_drole()",
+      "koerper:eigene_mitarbeiter_id()"
+    ],
+    "20261111111700": [
+      "funktion:app_state_ma_zeitbefunde_sicht(p_wert jsonb, p_ma_id text, p_ma_name text)",
+      "koerper:app_state_ma_projektion(p_art text, p_key text, p_wert jsonb)",
+      "koerper:app_state_ma_zeitbefunde_sicht(p_wert jsonb, p_ma_id text, p_ma_name text)"
+    ],
+    "20261111111800": [
+      "constraint:edge_drossel.edge_drossel_bereich_check",
+      "funktion:notification_fremder_absender_fest()",
+      "koerper:edge_drossel_zaehlen(p_uid uuid, p_bereich text, p_max integer, p_fenster_s integer)",
+      "koerper:notification_fremder_absender_fest()",
+      "trigger:notifications.trg_01_fremder_absender_fest"
+    ],
+    "20261111111900": [
+      "koerper:app_state_datei_gesundheit(p_key text)"
+    ],
+    "20261111111910": [],
+    "20261111111920": [
+      "funktion:app_state_ma_stammdaten_fremd_ohne(p_wert jsonb, p_id text)",
+      "koerper:app_state_ma_stammdaten_fremd_ohne(p_wert jsonb, p_id text)",
+      "koerper:app_state_ma_stammdaten_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)"
+    ],
+    "20261111111930": [
+      "funktion:event_log_richtigstellung_recht()",
+      "koerper:event_log_richtigstellung_recht()",
+      "trigger:event_log.trg_05_richtigstellung_recht"
+    ],
+    "20261111111940": [
+      "funktion:app_state_ma_name_eindeutig(p_name text)",
+      "koerper:app_state_datei_gesundheit(p_key text)",
+      "koerper:app_state_ma_datei(p_key text, p_neu_zeile boolean, p_id text, p_name text)",
+      "koerper:app_state_ma_lese_datei(p_key text)",
+      "koerper:app_state_ma_name_eindeutig(p_name text)"
+    ],
+    "20261111111950": [
+      "koerper:app_state_dispo_schreib_urteil(p_key text)"
+    ],
+    "20261111111960": [
+      "koerper:app_state_dispo_schreib_urteil(p_key text)"
+    ],
+    "20261111111970": [
+      "funktion:app_state_spec_recht(p_recht text)",
+      "koerper:app_state_eigen_lesen_ohne(p_spec jsonb, p_wert jsonb, p_roh jsonb)",
+      "koerper:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean)",
+      "koerper:app_state_spec_recht(p_recht text)"
+    ],
     "20261111420400": [
       "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)"
     ],

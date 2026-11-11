@@ -26,16 +26,34 @@ import { DEMO, istTeamModus } from "../storage.js";
 
 const standardRpc = async (name, args) => (await import("../../supabase.js")).supabase.rpc(name, args);
 let rpcFuer = standardRpc;
-let tuerFehlt = false;
+
+// ------------------------------------------------------------
+//  l-revue-b (11.11.2026) — UNE PAUSE, PAS UN VERROU DÉFINITIF.
+//
+//  `tuerFehlt` était un booléen : au premier « porte absente » (le code part en
+//  production AVANT la migration 20261101566000, l'en-tête le dit), le repli —
+//  la lecture ENTIÈRE de `state:dokumente` — restait en place pour TOUTE la
+//  session, même après la pose de la migration. Une PWA ouverte toute la
+//  journée chez un Mitarbeiter ne retrouvait jamais la porte sans
+//  rechargement, alors que ce module existe précisément pour qu'il ne lise
+//  plus les fiches de tous les salariés.
+//
+//  La maison a déjà tranché ce cas, deux fois, et l'a nommé : `kvEigenZeile.js`
+//  (`EIGEN_ZEILE_WIEDER_MS`) et `kvEigenEintrag.js` (`EIGEN_EINTRAG_WIEDER_MS`)
+//  posent une pause de dix minutes. Même forme ici : on ne cogne pas à une
+//  porte absente à chaque geste, et la porte posée est retrouvée d'elle-même.
+// ------------------------------------------------------------
+export const KETTEN_WIEDER_MS = 10 * 60_000;
+let pauseBis = 0;
 const OHNE_TUER = (r) => !!(r && r.error) && (r.status === 404 || /PGRST202|42883/.test(String(r.error.code || "")));
 
 /** Die vollständigen Ketten, die eine der Fiches enthalten : `{ liste, version }` oder `null`. */
-export async function kettenDerIdsLesen(ids, { rpc = rpcFuer } = {}) {
+export async function kettenDerIdsLesen(ids, { rpc = rpcFuer, jetzt = Date.now() } = {}) {
   const gesucht = [...new Set((Array.isArray(ids) ? ids : [ids]).map((x) => String(x == null ? "" : x).trim()).filter(Boolean))];
-  if (DEMO || !istTeamModus() || tuerFehlt || !gesucht.length) return null;
+  if (DEMO || !istTeamModus() || pauseBis > jetzt || !gesucht.length) return null;
   try {
     const r = await rpc("dokumente_ketten_der_ids", { p_ids: gesucht });
-    if (!r || r.error) { if (OHNE_TUER(r)) tuerFehlt = true; return null; }
+    if (!r || r.error) { if (OHNE_TUER(r)) pauseBis = jetzt + KETTEN_WIEDER_MS; return null; }
     if (!r.data || !Array.isArray(r.data.liste)) return null;
     return { liste: r.data.liste, version: r.data.version == null ? null : Number(r.data.version) };
   } catch { return null; }
@@ -54,4 +72,4 @@ export async function dokumentMaSetzen(dok, version, { rpc = rpcFuer } = {}) {
 }
 
 /** Für die Bänke : die Tür ersetzen, das Gedächtnis leeren. */
-export function _kettenRpcSetzen(fn) { rpcFuer = typeof fn === "function" ? fn : standardRpc; tuerFehlt = false; }
+export function _kettenRpcSetzen(fn) { rpcFuer = typeof fn === "function" ? fn : standardRpc; pauseBis = 0; }

@@ -68,7 +68,7 @@ const register = async () => ({
   klassen: await q("select tabelle, klasse, quelle_key from public.tabellen_klassen where tabelle in ('dateien_kv_eintraege', 'dateien_kv_bleibend') order by 1"),
   zeilen: await q(`select 'd' t, quelle, teil, eintrag_id, daten::text, kv_version from public.dateien_kv_eintraege
                    union all select 'r', quelle, teil, eintrag_id, daten::text, kv_version from public.dateien_kv_bleibend order by 1, 2, 3, 4`),
-  policies: await q(`select tablename, policyname, cmd from pg_policies where tablename in ('dateien_kv_eintraege', 'dateien_kv_bleibend') order by 1, 2`),
+  policies: await q(`select tablename, policyname, cmd, permissive from pg_policies where tablename in ('dateien_kv_eintraege', 'dateien_kv_bleibend') order by 1, 2`),
 });
 
 beforeAll(async () => {
@@ -112,7 +112,13 @@ describe("K4-F2-DATEIEN · ① Register, Tabelle, Rechte", () => {
     const global = fs.readFileSync("src/modules/demo/global.js", "utf8");
     const leeren = global.slice(global.indexOf("export const KOMPLETT_LEEREN"), global.indexOf("];", global.indexOf("export const KOMPLETT_LEEREN")));
     for (const d of F2) expect(leeren.includes(`"state:${d}"`), d).toBe(!BLEIBEND.includes(d));
-    expect((await register()).policies.map((p) => p.cmd)).toEqual(["SELECT", "SELECT"]);
+    // train 32 (A.mig) : la seule policy qui OUVRE reste la lecture ; une RESTRICTIVE ne peut que fermer —
+    // et la seule admise est konto_gueltig_sperre (S-DROITS-01, 20261111424000), une par table au plus.
+    const pol = (await register()).policies;
+    expect(pol.filter((p) => p.permissive === "PERMISSIVE").map((p) => p.cmd)).toEqual(["SELECT", "SELECT"]);
+    const zu = pol.filter((p) => p.permissive !== "PERMISSIVE");
+    for (const p of zu) expect(`${p.tablename}.${p.policyname}`).toMatch(/^dateien_kv_(eintraege|bleibend)\.konto_gueltig_sperre$/);
+    expect(new Set(zu.map((p) => p.tablename)).size).toBe(zu.length);
     // mit den Standardrechten von Supabase (supabaseTischrechte) : die RLS ohne Schreib-Policy hält jede Rolle ab
     const fehler = async (p) => { try { await p; return null; } catch (e) { return String(e.message || e); } };
     for (const t of ["dateien_kv_eintraege", "dateien_kv_bleibend"]) {
@@ -129,10 +135,9 @@ describe("K4-F2-DATEIEN · ① Register, Tabelle, Rechte", () => {
   // die EINZIGE Sperre beim direkten Select und bei Realtime. `using (true)` muss hier rot werden.
   it("Lese-Policy = app_state_lesbar(quelle) ; direkter Select : fremde Rolle 0 Zeilen, berechtigte Rolle alle", async () => {
     for (const t of ["dateien_kv_bleibend", "dateien_kv_eintraege"]) {
-      expect(await q("select cmd, qual from pg_policies where schemaname = 'public' and tablename = $1", [t]), t)
-        // M2.s-chantier 11.11 (S-CHANTIER-06, migration 20261111421100) : la policy est jugée une fois par
-        // requête (InitPlan), même visibilité. Réécrite comme le précédent sim5 ② (A : « réécrire le banc,
-        // aussi strict ») : le texte EXACT, complet ; rouge pour using (true), l'ancienne forme, toute autre.
+      // train 32 (A.mig) : S-CHANTIER-06 (20261111421100) écrit le même jugement (app_state_lesbar de chaque source) une fois
+      // par requête : InitPlan kv_spiegel_lesbare_quellen. Ce texte-là, et lui seul (using (true) reste rouge).
+      expect(await q("select cmd, qual from pg_policies where schemaname = 'public' and tablename = $1 and permissive = 'PERMISSIVE'", [t]), t)
         .toEqual([{ cmd: "SELECT", qual: `(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))` }]);
     }
     // ein Schlüssel, den der Mitarbeiter laut app_state_lesbar nicht lesen darf, master aber schon
