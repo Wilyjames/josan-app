@@ -122,3 +122,4 @@ Tête = ce commit. RENDU « MIG 109000 109100 » envoyé à A. Reste : tranches 
 - 12:38Z : tranche 3/6 en cours.
 - Tranche 3/6 sur 4ef01c3a88 : 1013 verts, code 0.
 - 12:52Z : tranche 4/6 en cours.
+- Tranche 4/6 sur 4ef01c3a88 : 1010 verts, 3 rouges, code 1. Rejoués seuls : r332-spiegel-inkrementell VERT seul (délai sous charge) ; audit-knopf-ohne-grund (4 boutons PapierkorbAnsicht.jsx) et w2-datenschicht (queryKey PapierkorbAnsicht) ROUGES, IDENTIQUES sur la candidate d39850566f → hors lot (papierkorb, train 31).
