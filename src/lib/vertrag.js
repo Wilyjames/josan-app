@@ -44,10 +44,17 @@ export const krankBezahlt = (ma) => istVollzeit(ma);
 // Verwaltung tapait 30, l'Urlaubskonto et le salarié lisaient 24. Une valeur
 // saisie à la main pour la personne est la décision humaine que ce défaut
 // attend : elle passe avant le défaut du contrat. Vide = le contrat.
+// revue 11.11 (l-revue-d, K7) — INTERRUPTEUR `vertrag_komma`, AUS par défaut (docs/schalter/vertrag-komma.md).
+// Lire « 86,5 » comme 86,5 au lieu du défaut du contrat CHANGE un Soll, un droit à congés, un solde AZK :
+// règle de paie, donc AUS tant que A n'a pas basculé. AUS = la lecture d'hier, au caractère près.
+let KOMMA = String(import.meta.env?.VITE_VERTRAG_KOMMA || "").toLowerCase() === "an";
+export const vertragKommaSetzen = (an) => { KOMMA = !!an; };
+export const vertragKomma = () => KOMMA;
+const kommaZahl = (x) => (KOMMA && typeof x === "string" ? x.trim().replace(",", ".") : x);
 const eigenerAnspruch = (ma) => {
   const v = ma && ma.urlaubTage;
   if (v == null || v === "") return null;
-  const n = Number(typeof v === "string" ? v.trim().replace(",", ".") : v);   // audit 11.11 (mod-lib K7) : « 12,5 » est douze jours et demi, pas « illisible »
+  const n = Number(kommaZahl(v));   // audit 11.11 (mod-lib K7, interrupteur vertrag_komma) : « 12,5 » est douze jours et demi, pas « illisible »
   return Number.isFinite(n) && n >= 0 ? n : null;
 };
 export const urlaubsAnspruchStandard = (ma) =>
@@ -113,7 +120,7 @@ export function vertragWechsel(ma, neu, ab) {
 export function vertragMitVolumen(ma, sd) {
   const v = vertragVon(ma);
   if (!v) return null;
-  const eigen = sd && sd.vertragStunden ? Number(typeof sd.vertragStunden[v.id] === "string" ? sd.vertragStunden[v.id].trim().replace(",", ".") : sd.vertragStunden[v.id]) : NaN;   // audit 11.11 (mod-lib K7) : « 86,5 »
+  const eigen = sd && sd.vertragStunden ? Number(kommaZahl(sd.vertragStunden[v.id])) : NaN;   // audit 11.11 (mod-lib K7, interrupteur vertrag_komma) : « 86,5 »
   return Number.isFinite(eigen) && eigen > 0 ? { ...v, stunden: eigen } : v;
 }
 
@@ -268,7 +275,7 @@ export function steuerklasseVon(ma) {
 const H2 = (h) => Math.round((+h || 0) * 100) / 100;
 
 export function azkMonat({ soll = 0, ist = 0, vormonat = 0 } = {}) {
-  const z = (x) => +(typeof x === "string" ? x.trim().replace(",", ".") : x) || 0, s = Math.max(0, z(soll)), i = Math.max(0, z(ist)), v = z(vormonat);   // audit 11.11 (mod-lib K7) : « 167,5 » h ne vaut pas 0
+  const z = (x) => +kommaZahl(x) || 0, s = Math.max(0, z(soll)), i = Math.max(0, z(ist)), v = z(vormonat);   // audit 11.11 (mod-lib K7, interrupteur vertrag_komma) : « 167,5 » h ne vaut pas 0
   const diff = i - s;
   const aufbau = H2(Math.max(0, diff));   // au-delà du contrat → versé au compte (−)
   const abbau = H2(Math.max(0, -diff));   // sous le contrat → repris du compte (+)
