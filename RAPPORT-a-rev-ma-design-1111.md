@@ -35,3 +35,15 @@ Le commit RAPPORT de la reprise (tête poussée à 03:55Z) porte une ligne Co-Au
 
 ## POINT D'ARRÊT (mis à jour 09:10Z)
 Wagon rendu à A @a1d601ee4c (bus 20261111T035547Z-…-bows), pas encore de VERDICT. Suite, dans l'ordre : V-25, V-12, V-18, V-20, PR-ma-f-03, puis revue en profondeur ; F22b après la fonte de a/q-f22b-1111.
+
+## Constats de 09:20Z (arrêt demandé par M1 ; RIEN de codé, à reprendre par la relève)
+- V-25 : « InfraGo » / « DB Netz » de `ma-design/seedPalette.heute.js:62-78` ne sont pas des noms isolés : `maDesign2/seedPalette.stunden.js:63-66` dit que ce client déclenche le Leistungsnachweis de la démo, `src/lib/demo/palette.demodata.js:40` porte `PALETTE_KUNDE = "InfraGo"` (compte A) et `src/lib/kunden.js` a le modèle LNW_INFRAGO ; ~40 bancs emploient ce nom. Remplacer dans le seul seed casserait le récit LN de la démo : à faire ENSEMBLE avec A.l-revue-c (src/lib d'abord), ou trancher que le nom d'un modèle de LN n'est pas visé par §7 (qui parle de noms de personnes). Non tranché.
+- V-12 : « Depot Nord, Halle 2 » est le Fahrzeug-Start de l'image plan.png (MA-DESIGN-2c, 08.11) ; fixé par `ma-profil/__tests__/seed-profil.test.js:10`, `maDesign2/seedPalette.plan.js:99-107`, `demo/maB3Palette.js:178` et `scripts/maquette` (MARKEN, captures). `kraftstoff/logic.js:557 adresseGenau` le refuse (pas de chiffre côté rue). Changer le seed s'écarte de l'image décidée ; la vraie faute est la garde de pré-remplissage (M1.c-kraft). Avis : ne pas changer le seed ; non tranché.
+- PR-ma-f-03 : l'outil `src/modules/maB3/rueckTaste.js` N'EXISTE PAS sur le train 29 ni sur cette branche (il est sur a/mod-mab3-1111 @fb3c00e667 et les branches qui partent de la candidate du train 30). À faire dès qu'il est dans le train : `useRueckTaste(offen, onClose)` dans `maDesign2/Blatt.jsx:26`, menu de `ma-design/MaKopfTor.jsx`, `ma-suche/MaC2Suche.jsx:26`, `ma-einreichen/MaC2EinreichenBlatt.jsx`.
+- V-18 : `App.jsx:19981 onGehZu` ne sait ouvrir que `tab`, `weekTag`, `block/tag` — aucun moyen d'ouvrir UN Aushang ; la part module (`MaHeute.jsx:170` → `onLesen(a.id)`, `MaHeuteTor.jsx:80`) ne sert qu'avec une part App.jsx (compte A) : FAUTE à envoyer à A.u-app2, pas encore envoyée.
+- V-20 : `heuteBasis.js:54` — la ligne « nachweise » ouvre déjà `onDimension("vorschau")` ; la ligne visée par la vidéo (« Leistungsnachweise offen ») est `id: "ln"`, l.49, `tuer: onPlan` → `onSchicht(l0)` quand App.jsx le fournit (A.u-app2). Non codé.
+- Messages bus NON acquittés : 20261111T042033Z-…-jk1o, 20261111T040400Z-…-452b, 20261111T090110Z-…-a1wa.
+- ma-suche : le travail commencé est sur a/rev-suche-1111 @8430358de2 (partagée avec `suche`, M1.c-divers1) ; m1/c-ma2-1111 n'existe pas.
+
+## POINT D'ARRÊT (09:25Z) — arrêt sur ordre de M1, session à archiver
+Rien de non poussé. Reprendre à cette tête.
