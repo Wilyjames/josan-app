@@ -8,7 +8,7 @@
 import { describe, it, expect, vi } from "vitest";
 
 const FG = [{ id: "f1", status: "Bestätigt", datum: "2026-11-10", baustelle: "BS-014", fahrer: { maId: "ma-2", name: "Max Probe" }, mitfahrer: [{ maId: "ma-1", name: "Erika Muster" }] }];
-vi.mock("@tanstack/react-query", () => ({ useQuery: () => ({ data: FG }) }));
+vi.mock("@tanstack/react-query", async (importOriginal) => ({ ...(await importOriginal()), useQuery: () => ({ data: FG }) }));   // zéro rouge 11.11 : mock PARTIEL — la chaîne d'import charge src/data/queryClient.js (new QueryClient), seul useQuery est remplacé
 vi.mock("../../../lib/frage.js", () => ({ frage: vi.fn(async () => ({ ok: false })) }));
 const empfang = vi.fn();
 vi.mock("../../fahrgemeinschaft/repository.js", () => ({ fahrgemeinschaftenRepository: { liste: async () => FG, empfangBestaetigen: (...a) => empfang(...a) }, fgProblemRepository: { melden: async () => ({}) } }));
