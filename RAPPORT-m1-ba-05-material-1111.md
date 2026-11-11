@@ -87,6 +87,10 @@ Résultats (chiffres : **810 mesures**, 30 connexions, 10 profils × 3 largeurs)
 | R-04 | mineur | `fuhrpark/logic.js` `meinFahrzeug` | tri par `ts` ≠ `letztesProtokoll` : le MA garde une voiture rendue | **corrigé** | idem |
 | R-05 | mineur | `fuhrpark/planBedarf.js:246` | semaine en cours jugée au dimanche (TÜV « abgelaufen » à tort) | **corrigé** (aujourd'hui) | idem |
 | R-06 | mineur | `fuhrpark/repository.js:828`, `panneStatusSetzen` | prime / coût de panne négatifs acceptés par la porte | **corrigé** | idem (dents prouvées) |
+| F-02 | MAJEUR (interdiction de rouler) | `fuhrpark/tuevNeu.js` | nouveau TÜV sans borne : « 2017 » pour « 2027 » interdisait aussitôt le véhicule (NON COUVERT n°6 de M2) | **corrigé** : ni passé, ni > 3 ans | `ba05-tuev-neu-grenzen` 2 rouges → 3/3 |
+| F-03 | mineur | `fuhrpark/bedarfGlocke.js:19`, `components/FuhrparkWaechter.jsx:104` | cloches TÜV / besoin véhicule figées au jour d'ouverture de l'onglet (NON COUVERT n°5) | **corrigé** : `tagesTakt.js` (`useBerlinTag`), Waechter gardé à 107 lignes | `ba05-tagestakt` 1 rouge → 3/3 |
+| F-04 | MAJEUR (argent) | `kraftstoff/logic.js:2232` | Freigabe : le même jour deux fois passait (NON COUVERT n°12) | **corrigé** | `ba05-freigabe-ohne-doppelten-tag` 1 rouge → 2/2 |
+| R-05 | constat | `src/legacy/App.jsx:11088` | part pauschal par Kasten arrondie, reste non réparti (1 ct, NON COUVERT n°11) | **signalé à A** (App.jsx) | — |
 | — | — | — | G-01…G-07 (fahrgemeinschaft) : fichiers de `a/rev-fahrgemeinschaft-1111` vivante ; F-01/F-02 (`src/lib/geld.js`) ; W-01…W-04, R-01 (serveur) | **non pris** (porteurs nommés par M2) | — |
 
 ## 4. Patches pour A (texte, non écrits par moi)
@@ -114,11 +118,14 @@ Aucune migration (plage 20261111418400–418499 intacte). Aucun interrupteur.
 | R-02…R-06 | `npx vitest run …/ba05-m2-r02-r06.test.js` | 5 rouges → 7/7 ; garde panne retirée → 1 rouge (dents) |
 | R | `npx vitest run src/modules/fuhrpark` + 109 voisins | 187 fichiers, 2685 tests, 0 rouge |
 | merge 32j | ba05-* + kraftstoff-bereiche + fuhrpark | 82 / 806, 0 |
+| F-02/F-03/F-04 | bancs ba05-tuev-neu-grenzen, ba05-tagestakt, ba05-freigabe-ohne-doppelten-tag | rouges → 3/3, 3/3, 2/2 |
+| F-03 | voisins FuhrparkWaechter/bedarfGlocke (dont k3-fuhrpark-mittel-09 zeilenneutral) | 23 / 549, 0 |
+| F | `npx vitest run src/modules/fuhrpark src/__tests__/bugs947/l07` | 96 / 1018, 0 |
 | build | `vite build` | exit 0 |
 | eslint | fichiers touchés | exit 0 |
 
 ## 7. POINT D'ARRÊT
-- Poussé : `m1/ba-05-material-1111`. WAGON 1 rendu à A (bus 20261111T215526Z-M1_ba-05-A-p43m : F-01, E-01, E-02, E-03 + FAUTE App.jsx:15059 et droit). WAGON 2 (K-01…K-07, R-02…R-06) : rendu à A au bus après ce push.
+- Poussé : `m1/ba-05-material-1111`. WAGON 1 rendu à A (bus …p43m : F-01, E-01, E-02, E-03 + FAUTE App.jsx:15059 et droit). WAGON 2 rendu (…i7qm, copie M2 …cq4z : K-01…K-07, R-02…R-06). WAGON 3 (F-02, F-03, F-04) : rendu après ce push.
 - Messages du bus : aucun pour M1.ba-05 à 23:15Z.
 - Reste ouvert : R-01/R-02/R-03 de §3 chez A ; « Mein Postfach » du MA (ba-01) ; G-01…G-07 chez le porteur de `a/rev-fahrgemeinschaft-1111` ; collisions à deux utilisateurs non jouées au navigateur.
 - Prochaine étape : lire le bus, fondre le prochain TRAIN annoncé, puis les NON COUVERT de M2 qui tombent dans mes fichiers libres (fuhrpark mois clos sur les périodes, FG `einmal` — ce dernier chez rev-fahrgemeinschaft).
