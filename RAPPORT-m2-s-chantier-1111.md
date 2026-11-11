@@ -13,7 +13,7 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 « prouvé » = banc joué. Les fautes chez un autre propriétaire sont écrites en `it.fails` (banc vert au train, bascule le jour de la correction).
 | n° | objet | nature | rôle(s) | preuve (banc) | propriétaire | état |
 |---|---|---|---|---|---|---|
-| S-CHANTIER-01 (=S-KOMM-01) | policy sakra_kanal_nachrichten_select (20260912160000:880-885) : `id` capturé par e.id, + 2e cause (RLS des destinataires) | FUITE messages personnels entre Mitarbeiter | tout compte à fiche MA | sakra-kanal-empfaenger-pglite (7/7, 0) | M2 | **corrigée** 421000 derrière read_from["sakra:empfaenger_nur"] AUS ; RENDU au chef PAS ENCORE ENVOYÉ |
+| S-CHANTIER-01 (=S-KOMM-01) | policy sakra_kanal_nachrichten_select (20260912160000:880-885) : `id` capturé par e.id, + 2e cause (RLS des destinataires) | FUITE messages personnels entre Mitarbeiter | tout compte à fiche MA | sakra-kanal-empfaenger-pglite (7/7, 0) | M2 | **corrigée** 421000 derrière read_from["sakra:empfaenger_nur"] AUS ; RENDU 1 envoyé (voir section RENDU 1) |
 | S-CHANTIER-06 | policy de lecture de 8 miroirs `*_kv_*` : app_state_lesbar(quelle) par ligne | lenteur (qm 1 616 ms → 4 ms à 4 000 lignes) | 16 | spiegel-lesen-einmal-perf-pglite (4/4, 0) + pd-spiegel/uk-miroir (avant) | M2 | **corrigée** 421100 (même visibilité 8 tables × 16 rôles, pas d'interrupteur) ; WIP, pas dans un wagon |
 | ln-06 | app_state_feld_projizieren branche « karte » (trg_17) | lenteur QUADRATIQUE : state:ln 4 000 → 4 613 ms | Dispo sauf master | ln-kv-schreiben-perf-pglite | M2 (SQL) | prouvée ; correction (5 substitutions) dans notes-ln.md, à écrire en 421200 |
 | dat-01/02/03 | policies *_schreiben (dateien.write) de dokumente_versionen, ausgangsdokumente, baustellen_fotos, datei_bearbeitung, dokument_archiv, dokumentregister… | fuite en écriture (destruction/falsification d'archives) | 10 profils | dat-tabellen-rls-pglite | M2 (SQL, AUS) | prouvée ; SQL (A) dans notes-dat.md |
@@ -50,9 +50,41 @@ Déjà couvert ailleurs (non refait) : lot L 111000 (même faute que S-CHANTIER-
 - 17 fichiers du dossier joués ensemble à 05:2xZ (avant renumérotation, contenu identique) : 17 fichiers verts, 131 passés + 36 expected fail, code 0.
 - Interrupteur : read_from["sakra:empfaenger_nur"] = "an" ; fiche docs/schalter/sakra-empfaenger-nur.md.
 
+## RENDU 1 — wagon S-CHANTIER-01
+RENDU (wagon) — S-CHANTIER-01 = S-KOMM-01 : FUITE DE MESSAGES PERSONNELS, À BASCULER EN PRIORITÉ.
+Policy sakra_kanal_nachrichten_select (20260912160000:880-885) : un message du canal Sakra adressé à UN Mitarbeiter est lu par TOUS les comptes rattachés à une fiche Mitarbeiter.
+
+- Branche : m2/s-chantier-1111. Tête : à lire dans le commit « rapport, RENDU » qui suit (le RENDU est écrit dans le RAPPORT).
+- Train 30 (origin/coord/train-ecrans-5 @7e8b6d789) déjà fusionné par git merge (e99dff619). Devant/derrière : 0 derrière ; devant = wagon + travail en cours (bancs, 421100).
+- merge-tree --write-tree origin/coord/train-ecrans-5 HEAD : propre.
+- WAGON SEUL = 2 commits, à prendre par cherry-pick dans cet ordre : b0102d51b puis c1bbb90bf. Le cherry-pick des deux sur 7e8b6d789 est propre. Ils ne touchent que 3 fichiers :
+  - supabase/migrations/20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql
+  - docs/schalter/sakra-empfaenger-nur.md
+  - src/__tests__/m2-s-chantier/sakra-kanal-empfaenger-pglite.test.js
+  Ne PAS fondre toute la branche pour ce wagon : elle porte aussi la 421100 (travail en cours, autre wagon).
+- Migration : 20261111421000.
+- Interrupteur : read_from["sakra:empfaenger_nur"] = "an". AUS par défaut (aucune écriture dans app_config). Fiche : docs/schalter/sakra-empfaenger-nur.md (avant, umlegen, zurück).
+  - Umlegen : update public.app_config set value = value || '{"sakra:empfaenger_nur": "an"}'::jsonb where key = 'read_from';
+  - Zurück : update public.app_config set value = value - 'sakra:empfaenger_nur' where key = 'read_from';
+- Bancs joués :
+  - sakra-kanal-empfaenger-pglite : 8 passés, code 0. Ce qu'il prouve :
+    - le rouge d'avant, repris du banc de M2.s-komm : dans le monde SANS 421000, Ben lit 4 messages, dont 2 adressés à Anna ;
+    - AUS = aujourd'hui, à l'identique, sur 16 rôles + 2 Mitarbeiter ;
+    - AN : Anna lit m1,m2,m3, Ben lit m2,m4 ; aucun profil Dispo ne change ;
+    - témoin : un message sans destinataire reste lu par tout le canal ;
+    - la migration se rejoue deux fois sans erreur ;
+    - ordre : si lot L 111000 est déjà posé, 421000 n'y touche pas et la fuite ne se rouvre pas ;
+    - le juge et l'interrupteur ne sont pas ouverts à anon.
+  - w4/migrationen-versionen-eindeutig, szenario.28-rezeptur, w4/w4-reihenfolge-31-32-pglite : 38 passés, code 0.
+- IMPORTANT (seconde cause, prouvée par le banc) : qualifier seulement la colonne ne suffit pas. Le test « le message a-t-il des destinataires ? » se fait sous la RLS des destinataires, où le Mitarbeiter ne voit que ses propres lignes : le message adressé à un autre lui paraît donc « sans destinataire ». 421000 passe par un juge SECURITY DEFINER, sakra_kanal_hat_empfaenger, repris mot pour mot de lot L 111000.
+- Rapport avec lot L 111000 (même correction, sans interrupteur, encore dans aucun train) :
+  - si lot L est posé après 421000, il fixe la version AN, et l'interrupteur ne sert plus à rien ;
+  - s'il est posé avant, 421000 lit pg_policies et laisse la policy de lot L en place.
+- POINT D'ARRÊT : wagon prêt. Je continue sur la suite de mon poste.
+
 ## POINT D'ARRÊT (09:12Z)
 Arrêt sur ordre du chef (relève). Tout est commité et poussé.
-1. **S-KOMM-01 / 421000 : FAIT et vert**, commit SEUL b0102d51b (3 fichiers : la migration, docs/schalter/sakra-empfaenger-nur.md, src/__tests__/m2-s-chantier/sakra-kanal-empfaenger-pglite.test.js). **RENDU au chef PAS ENCORE ENVOYÉ** : à faire en premier par la reprise (devant/derrière sur origin/coord/train-ecrans-5, merge-tree, bancs). Le wagon est cherry-pickable seul ; les commits d'avant sur la branche = rapport + 13 bancs de constat (aucune migration).
+1. **S-KOMM-01 / 421000 : FAIT et vert**, commit SEUL b0102d51b (3 fichiers : la migration, docs/schalter/sakra-empfaenger-nur.md, src/__tests__/m2-s-chantier/sakra-kanal-empfaenger-pglite.test.js). RENDU 1 ENVOYÉ (chef + A, bus). Contre-ordre : l'arrêt du chef doublon est annulé, le poste continue. Le wagon est cherry-pickable seul ; les commits d'avant sur la branche = rapport + 13 bancs de constat (aucune migration).
 2. Commit WIP suivant : 421100 (S-CHANTIER-06, vert) + bancs ln/spiegel + notes. Les bancs des autres fichiers pd/uk « avant » pointent sur le monde SANS 421100.
 3. Ensuite : écrire 421200 (ln-06, le plus lourd), puis les SQL AUS (dat-01/02/03, dat-04, pd-01/02, uk-05, uk-08) ; envoyer les FAUTES JS par le bus (pd-03, pd-07/08 → M1.c-projekte ; uk-06/07 → M1.r28 ; ln-11/12 → M1.r26 ; uk-01 schrumpfRefus.js → fenêtre A de annuaire/A.md).
 4. Avant tout banc global : vérifier qu'aucun banc existant ne lit le texte de sakra_kanal_nachrichten_select ni le nombre de migrations (grep non fait : l'outil a échoué juste avant l'arrêt).
