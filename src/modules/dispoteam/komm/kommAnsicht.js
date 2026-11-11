@@ -42,7 +42,9 @@ export const QUICK = Object.freeze(["👍", "❤️", "😂", "😮", "😢", "�
  *  « Ungelesen N » répète Chats : comptée une fois. Rouge si une pastille cachée est rouge (Dringend non lu, Anforderung en retard). */
 export function kopfZahlen({ zahl = {}, chatsU = 0, archivU = 0, dringend = false, railFest = false } = {}) {
   const n = (x) => (Number.isFinite(Number(x)) && Number(x) > 0 ? Number(x) : 0);
-  // 09.11 · A (a) : au bureau (≥ 1024) le rail reste visible — la pastille ne compte que ce que le bouton cache (« Archiviert »).
+  // 09.11 · A (a) : `railFest` valait « au bureau le rail reste visible ». Depuis §46 (kommRahmen.css:1540) le bouton masque le rail
+  // à TOUTES les largeurs : KommTeam ne passe plus `railFest`, et la pastille porte bien la somme de ce qui est caché. Le drapeau
+  // reste pour l'écran qui garderait le rail (aucun aujourd'hui) — c'est la seule façon de ne RIEN perdre quand la barre est repliée.
   const summe = (railFest ? 0 : n(chatsU) + n(zahl.bell) + n(zahl.post) + n(zahl.aufg) + n(zahl.antr) + n(zahl.outbox)) + n(archivU);
   return { summe, rot: summe > 0 && (!!dringend || (!railFest && n(zahl.outbox) > 0)) };
 }
@@ -51,6 +53,14 @@ export const KOPF_KEY = "komm.team.kopf";
  *  maquette) ; « auf » / « zu » gardés par appareil l'emportent (localStorage indisponible : le défaut de l'écran). */
 export function kopfZuLesen(speicher, bureau = false) { try { const v = (speicher || window.localStorage).getItem(KOPF_KEY); return v === "auf" ? false : v === "zu" ? true : !bureau; } catch { return !bureau; } }
 export function kopfZuSchreiben(zu, speicher) { try { (speicher || window.localStorage).setItem(KOPF_KEY, zu ? "zu" : "auf"); } catch { /* stockage indisponible : le choix vit pour la séance */ } }
+/** HOTFIX 11.11 · « quand on ouvre Team, version desktop, version Dispo, ça s'ouvre avec les menus cachés » (ordre de Wilfrid,
+ *  capture du bureau, josan-cockpit.de, profil Dispo, en montrant LA BARRE DE RUBRIQUES de Team). Au bureau ET sur tablette
+ *  (`bureau` = le seuil BUREAU de komm/vollbildWunsch.js), CHAQUE ouverture de Team replie la barre : le choix ne survit pas à
+ *  l'ouverture, exactement comme le plein écran (hotfix 14:55Z). Ailleurs (téléphone) rien ne bouge : le défaut de l'écran
+ *  (`breit`) et le choix gardé par appareil, comme avant. */
+export function kopfZuStart({ bureau = false, breit = false, speicher } = {}) { return bureau ? true : kopfZuLesen(speicher, breit); }
+/** Le même hotfix côté écriture : au bureau le choix vit pour l'ouverture seulement — rien n'est gardé. Au téléphone, comme avant. */
+export function kopfZuMerken(zu, { bureau = false, speicher } = {}) { if (!bureau) kopfZuSchreiben(zu, speicher); }
 export const EMO = Object.freeze(["😀", "😂", "😊", "😍", "🤔", "😅", "😮", "😢", "🙏", "👍", "👎", "👏", "💪", "🙌", "🔥", "❤️", "✅", "❌", "⚠️", "👀", "📌", "⏰", "🚧", "🚚", "🏗️", "🔧", "📋", "📎", "☕", "🎉", "🌧️", "☀️", "📞", "💡", "🕐", "👷"]);
 
 const WOCHENTAG = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];

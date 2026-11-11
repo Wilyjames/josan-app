@@ -157,7 +157,7 @@ export function dispoErledigen({ bestaetigung = null, lnOffen = null, antraegeOf
       return { verb: an ? (kann ? "Anträge entscheiden" : "Offene Anträge") : "Keine Anträge offen", zahl: an && kann && ent !== null ? Math.min(ent, an) : an }; })(), fertig: an === 0, teile: [], schwere: an ? "gelb" : "ok", meter: null });
   const ms = zahl(ungelesen);
   if (ms !== null && darf("msgs")) out.push({ id: "msgs", view: txt(ungelesenView) || "msgs", ic: "nachricht",   // P067-3 : la porte suit la source du compte (ohne : « msgs » = Team › Anfragen, KOMM-11)
-    verb: ms ? (tut("msgs") ? "Nachrichten beantworten" : "Ungelesene Nachrichten") : "Alle Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
+    verb: ms ? (tut("msgs") ? "Mitarbeiter-Nachrichten beantworten" : "Ungelesene Mitarbeiter-Nachrichten") : "Alle Mitarbeiter-Nachrichten gelesen", fertig: ms === 0, zahl: ms, teile: [], schwere: ms ? "info" : "ok", meter: null });
   // Offenes zuerst (rot, gelb, info), Erledigtes danach — die Reihenfolge innerhalb bleibt.
   const rang = { rot: 0, gelb: 1, info: 2, ok: 3 };
   return out.map((r, i) => [r, i]).sort((a, b) => (rang[a[0].schwere] - rang[b[0].schwere]) || (a[1] - b[1])).map(([r]) => r);
