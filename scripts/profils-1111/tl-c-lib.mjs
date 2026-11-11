@@ -60,7 +60,7 @@ export async function weltStarten({ weltOptionen = {}, vorbereiten = null } = {}
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const APP = `http://bank.staging.localhost:${server.address().port}/`;
   const { chromium } = await import("playwright");
-  const browser = await chromium.launch({ executablePath: CHROME, args: ["--headless", "--no-sandbox", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
+  const browser = await chromium.launch({ executablePath: CHROME, args: ["--headless", "--no-sandbox", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--host-resolver-rules=MAP bank.staging.localhost 127.0.0.1"] });
 
   const welt = { db, rest, browser, APP, KONTEN, PASSWORT, echtzeit: true, fremd: [], sitzungen: [], versionen: new Map() };
 
@@ -154,7 +154,13 @@ export async function weltStarten({ weltOptionen = {}, vorbereiten = null } = {}
     s.page = await s.neueSeite();
     /** Les écritures (hors lectures par RPC) faites depuis `seit` (ms epoch). */
     s.schreibungen = (seit = 0, re = null) => s.log.schreiben.filter((e) => e.t >= seit && !/rpc\/(.*lesen|kv_tabellen_lesen|.*_lesbar|.*_sehen|.*bilanz|.*_liste|ma_status)/.test(e.pfad) && (!re || re.test(e.pfad + " " + (e.key || ""))));
-    s.toasts = () => s.page.evaluate(() => [...document.querySelectorAll("[class*=toast]")].map((e) => e.innerText).filter(Boolean));
+    // Feuilles seulement : le conteneur des toasts ne compte pas pour un toast.
+    s.toasts = (page = s.page) => page.evaluate(() => [...document.querySelectorAll("[class*=toast]")].filter((e) => !e.querySelector("[class*=toast]")).map((e) => e.innerText.trim()).filter(Boolean));
+    /** Observe les toasts au fil de l'eau (ils disparaissent vite) : rend ceux vus depuis `start()`. */
+    s.toastSpur = async (page = s.page) => { await page.evaluate(() => { window.__ts = []; if (window.__to) window.__to.disconnect();
+      window.__to = new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) { const l = n.matches && n.matches("[class*=toast]") ? [n] : [...(n.querySelectorAll ? n.querySelectorAll("[class*=toast]") : [])];
+        for (const e of l) if (!e.querySelector("[class*=toast]") && e.innerText.trim()) window.__ts.push(e.innerText.trim()); } });
+      window.__to.observe(document.body, { childList: true, subtree: true }); }); return () => page.evaluate(() => window.__ts.slice()); };
     welt.sitzungen.push(s);
     return s;
   };
@@ -165,9 +171,14 @@ export async function weltStarten({ weltOptionen = {}, vorbereiten = null } = {}
 
 /** Ouvre un écran par le menu (bureau : barre latérale ; téléphone : « Mehr »). */
 export async function menue(page, text) {
-  const treffer = page.locator("nav").getByText(text, { exact: true }).first();
-  if (await treffer.count()) { await treffer.click(); await page.waitForTimeout(900); return true; }
-  return false;
+  // Le clic passe par le DOM : un groupe replié ou une entrée hors du cadre ne bloque pas la sonde.
+  const ok = await page.evaluate((t) => {
+    const alle = [...document.querySelectorAll("nav button, nav a, nav [role=button], nav li, nav div")];
+    const e = alle.find((x) => x.children.length <= 3 && [...x.childNodes].some((n) => (n.textContent || "").trim() === t) && (x.innerText || "").trim().replace(/\s*\d+$/, "").trim() === t)
+      || alle.filter((x) => (x.innerText || "").trim().replace(/\s*\d+$/, "").trim() === t).sort((a, b) => a.innerHTML.length - b.innerHTML.length)[0];
+    if (!e) return false; (e.closest("button,a,[role=button]") || e).click(); return true; }, text);
+  await page.waitForTimeout(900);
+  return ok;
 }
 
 export const warte = (ms) => new Promise((r) => setTimeout(r, ms));
