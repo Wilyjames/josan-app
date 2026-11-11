@@ -24,7 +24,7 @@ Joués en local, plusieurs profils sur LA MÊME base (PGlite), à 390 px, sur la
 | la personne voit le changement | Mitarbeiter | MARCHE | heure changée et Schicht remplacée (« frei ») visibles au téléphone après reconnexion |
 | Teamleiter : équipe du jour | Teamleiter | MARCHE | Lage « Heute im Einsatz » (jeudi 12.11 : la seule Schicht est « Ausfallschicht », donc « niemand eingeplant » est juste, vérifié sur la semaine de la bank), Wochenplan en lecture « 🔒 Nur Lesen », Ziele (double clic → 1 Ziel), Überwachung |
 | Plan senden HORS LIGNE → reconnexion | Einsatzleiter + Mitarbeiter | MARCHE (une remarque mineure) | réseau coupé dans le banc (requêtes refusées) : toast « Plan für 5 Mitarbeiter: Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist. » ; à la reconnexion, state:msgs part UNE fois (app_state ×3, 0 doublon) ; le MA peut ensuite confirmer. Remarque O2 : la Sendekopie (`planSenden.js:444`, `plan_woche_schreiben_zeile`) n'est pas rejouée. C'est voulu (commentaire l.442 : « un échec … se DIT, et l'homme reste veraltet jusqu'au prochain envoi »), mais le toast dit « bitte erneut versuchen » en même temps que « wird übertragen ». Suggestion, pas faute : rejouer la copie à l'événement `online` |
-| avis d'affectation au bon jour | Dispo → MA | **FAUX → corrigé** | F-PLAN-11 (M2.audit-plan) : wagon express m1/ba-02-avis-tag-1111 @07776d297c |
+| avis d'affectation au bon jour | Dispo → MA | FAUX → corrigé par A (047fe30ce) | F-PLAN-11 : mon express est retiré, c'est un doublon |
 
 ## 1. Ne rien refaire : ce qui existe déjà
 - Branches vivantes sur mes modules (commits absents de la prod) : a/rev-dispoteam-1111 (14), a/rev-koordination-1111 (L2-1, PR-gf-c-05), m1/t-dispoteam-postfach-1111 (P067-2/3, P057-1), m2/zero-pr-dispo-c-07-1111 (MaFaden), m2/zero-pr-dispo-f-05-1111 (kommRahmen.css), m2/zero-pr-dispo-l-04-1111.
@@ -88,6 +88,15 @@ Observations :
 - Banc : `ba02-abgelehnt-ersatz-zutun.test.jsx` rouge 2/4 → vert 4/4.
 - FAUTE à A.chef-uniques (bus 20261111T225534Z-…-mp68) : 1 ligne App.jsx:11324 `statusVon={best.statusVon}`. Preuve faite avec elle dans un worktree local jeté.
 - WAGON EXPRESS (F-BA02-01 + F-BA02-02) : m1/ba-02-ersatz-1111 @9a670b300f (bus …A-xh34).
+
+### VT2609 #26 · la ligne Mitarbeiter du Zahlen-Cockpit n'ouvre pas la personne (routée par M1)
+- `koordination/components/GfCockpit.jsx` (ex-l.722) : `oeffne("stamm")` sans but, les Stammdaten s'ouvraient sur la liste entière (règle (2) de Wilfrid du 04.09, C-17).
+- Mon module : `koordination/stammZiel.js` `stammZielFuer(m)` → `oeffne("stamm", { maId, name })`. Banc `ba02-vt26-cockpit-zeile-zur-person.test.js` vert 3/3 ; avant, le helper n'existait pas et l'appel n'avait pas de but. Le banc C-17 (`agenten-bauD-koordination-frage-und-kacheln.test.js`) est transposé : même porte « stamm », plus la personne ; il n'est pas affaibli.
+- FAUTE à A.u-app1 (bus 20261111T231922Z-…-mw5a) : patch App.jsx de 5 lignes, essayé en local (recherche des Stammdaten préremplie « Bertil Bornemann »).
+
+### F-PLAN-11 : express RETIRÉ (décision de M1, 23:02Z)
+- Le correctif d'A.l-audit-mix (047fe30ce) part à sa place. Message « RETIRÉ » à A : …A-0s9t. La branche m1/ba-02-avis-tag-1111 reste telle quelle.
+- Dans m1/ba-02-dispo-1111, la fusion du doublon est annulée (`git revert -m 1 a3f169dfb2`) : planStille.js = prod, aucun conflit à venir avec 047fe30ce.
 
 ### Contrôles demandés par M1
 - F-PLAN-09 côté Dispo (32l) : MARCHE (bus …A_chef-lib-n9ik, …A-7im2).
