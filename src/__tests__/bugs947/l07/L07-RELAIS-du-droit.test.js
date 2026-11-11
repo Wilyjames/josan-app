@@ -64,9 +64,12 @@ describe("kraftstoff — toute porte qui demande le droit le RECOIT du relais", 
   // passent `bearbeiter, rolle, schreibRechte`. C est ecrit dans hooks.js, et
   // c est la seule difference entre les trois.
   it("le socle : les trois relais sont bien ce que je crois", () => {
-    expect(KS_HOOKS).toMatch(/const aktion = \(fn\) => async \(args\) => \{\s*\n\s*const r = await fn\(\{ bearbeiter, \.\.\.args \}\);/);
-    expect(KS_HOOKS).toMatch(/const revision = \(fn\) => async \(args\) => \{\s*\n\s*const r = await fn\(\{ bearbeiter, rolle, schreibRechte, \.\.\.args \}\);/);
-    expect(KS_HOOKS).toMatch(/const entscheidung = \(fn\) => async \(args\) => \{\s*\n\s*const r = await fn\(\{ bearbeiter, rolle, schreibRechte, \.\.\.args \}\);/);
+    // corr-g3 P063-F1 (11.11.2026) : RÉÉCRIT AUSSI STRICT. Les trois relais relisent désormais aussi après un REFUS de la
+    // porte (deux onglets : « bereits bearbeitet » laissait la carte périmée). La forme épinglée est la nouvelle, mot pour mot ;
+    // ce que ce banc garde (qui porte `bearbeiter`, `rolle`, `schreibRechte`, et `...args` en dernier) n'a pas bougé.
+    expect(KS_HOOKS).toMatch(/const aktion = \(fn\) => async \(args\) => \{\s*\n\s*let r; try \{ r = await fn\(\{ bearbeiter, \.\.\.args \}\); \} catch \(e\) \{ refresh\(\); throw e; \}/);
+    expect(KS_HOOKS).toMatch(/const revision = \(fn\) => async \(args\) => \{\s*\n\s*let r; try \{ r = await fn\(\{ bearbeiter, rolle, schreibRechte, \.\.\.args \}\); \} catch \(e\) \{ refresh\(\); throw e; \}/);
+    expect(KS_HOOKS).toMatch(/const entscheidung = \(fn\) => async \(args\) => \{\s*\n\s*let r; try \{ r = await fn\(\{ bearbeiter, rolle, schreibRechte, \.\.\.args \}\); \} catch \(e\) \{ refresh\(\); throw e; \}/);
     // `...args` est pose en DERNIER : un composant qui passe deja son propre
     // `rolle` (BelegPruefung, depuis S147-1) garde la main.
     for (const relais of ["revision", "entscheidung"])
