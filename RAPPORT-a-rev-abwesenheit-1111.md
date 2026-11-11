@@ -45,3 +45,9 @@ Wagon 1 rendu à A. Suite : revue en profondeur (fonction, serveur, lenteur, col
 - Aucun changement de code depuis le wagon 1 (a9e0905ca9). Ce commit-là porte une ligne « Co-Authored-By » avec un nom de modèle (défaut du harnais) : laissé (aucun force-push), signalé.
 - Fautes reçues non traitées : PR-gf-c-15 (bus `20261111T041519Z-M2_p-gf-c-M1_c-zeit-repx` : décider depuis une liste périmée renverse une décision en silence) ; P025-F7 (bus `…tgvr`) : part module déjà dans 2ac103a6e, à vérifier puis acquitter.
 - **POINT D'ARRÊT** : wagon 1 rendu à A (a9e0905ca9), VERDICT non reçu. Revue en profondeur non commencée.
+
+## TRANSMISSION §9 (11.11, ~09:55Z) — relève M1.c-zeit arrêtée sur ordre (M1 → M2)
+- Aucun changement de code par la relève. Pas de merge de `origin/coord/train-ecrans-5` (fddbebab1e) fait : 8 devant / 483 derrière. Build et bancs à rejouer après le merge (merge, jamais rebase). Aucun patch en attente.
+- Wagon 1 (a9e0905ca9) : VERDICT de A toujours non lu par ce poste.
+- Messages du bus NON traités : `20261111T041519Z-M2_p-gf-c-M1_c-zeit-repx` (PR-gf-c-15, MAJEUR paie : décision renversée depuis une liste périmée, genehmigt → abgelehnt, ok:true) ; `20261111T035243Z-M1_r15a-M1_c-zeit-tgvr` (P025-F7 repository.js:56,161,165 : vérifier au banc si 2ac103a6e le couvre, puis acquitter). Les autres messages (zeitbefund) sont listés dans RAPPORT-a-rev-zeitbefund-1111.md.
+- **POINT D'ARRÊT (transmission)** : 1. merge train-ecrans-5, bancs, build ; 2. PR-gf-c-15 (banc rouge d'abord ; correction qui réduit un droit / change la paie derrière interrupteur AUS) ; 3. P025-F7 ; 4. revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) non commencée.
