@@ -239,7 +239,7 @@ import { darfSchreiben, schreibRechteAktuell, SCHREIB_BEREICHE, DOKUMENTREGEL_RO
 // ni sa ligne de `state:fileindex` : le scanné médical restait au magasin et
 // repartait dans chaque sauvegarde. L'effaceur vit chez l'écrivain de l'index
 // (`lib/files.js`), la porte l'appelle — elle ne recopie pas sa discipline.
-import { dateiEntfernen } from "../../lib/files.js";
+import { dateiEntfernen } from "../../lib/files.js"; import { freigabeMeldungen } from "./freigabeMelden.js";
 
 /** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
  *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran
@@ -1273,7 +1273,7 @@ const kv = {
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
    *  vérifié ; date de vérification ». status : geprueft | unklar | ungueltig.
    *  unklar/ungueltig exigent un motif ; tout est tracé au Verlauf central. */
-  async dokumentPruefen({ id, status, akteur, notiz }) {
+  async dokumentPruefen({ id, status, akteur, notiz, maName = null }) {   // AV-22 : maName (sur la forme du 38, sans le `ruf` d'AV-05 du wagon 16)
     if (!["geprueft", "unklar", "ungueltig"].includes(status))
       throw new Error("Unbekannter Prüf-Status");
     if (status !== "geprueft" && !clean(notiz))
@@ -1312,7 +1312,7 @@ const kv = {
     await spure({ aktion: "dokument_" + status, akteur: akteur || null,
       vorher: (alt.pruefung && alt.pruefung.status) || "ungeprueft", nachher: status,
       grund: clean(notiz) || null, ref: { dokumentId: id, typId: alt.typId, mitarbeiterId: alt.mitarbeiterId },
-      dateien: alt.dateiId ? [alt.dateiId] : null });
+      dateien: alt.dateiId ? [alt.dateiId] : null }); await melde(freigabeMeldungen({ alt, status, typ: (S.dokumentTypen || []).find((t) => t && t.id === alt.typId), maName }));   // AV-22 : EL et Lohn apprennent le déblocage
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return pruefung;
   },

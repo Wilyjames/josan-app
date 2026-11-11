@@ -1209,7 +1209,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       // repli « Verwaltung » écrivait un RÔLE là où un homme doit être nommé.
       // Vide, le journal garde l'acteur de session (logEreignis le reprend) et
       // l'écran dit que le contrôle n'est pas signé.
-      await vw.dokumentPruefen({ id: d.id, status, akteur: clean(unterzeichner) || null, notiz });
+      await vw.dokumentPruefen({ id: d.id, status, akteur: clean(unterzeichner) || null, notiz, maName: (ma && ma.name) || null });
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       sagErfolg(toast, "✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));   // R29A-7
