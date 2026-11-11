@@ -346,3 +346,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus-5-33 @0e9ade85e3 (fachfragen résolu côté l-p083), RENDU chef-train.
 - Synthèse audits : prises par numéro envoyées ; ajouts à l-audit-mix (aup-pj-01/02, isoJahr, F-01/F-02) et l-audit-lohn (lohn.js:752 ; lot 2 dates/lnOptimierung/lohn.js).
 - FILE : E03 umbenennen.js → l-refus lot 7 ; staffelstab, ladeplan ; outil rejeu page.clock (p029) ; H3 après 308000 ; G13 à vérifier ; audit/ non montés → question A.
+
+## 23:05Z
+- Prod = 32n @34e8932e3e.
+- l-refus-6 complet @7cdad0ff73 relu, relayé. l-refus lot 7 : BA01-LIB-1, ba04-6 photo hors ligne, X5 Hinweise, F-BA02-01b, E03, ba04-7.
+- Hotfix marge M2 @4d683aa4f9 relu, VALIDÉ src/lib (AUS identique) ; margeRechnungSchalter.js est à moi.
+- l-audit-mix étape @90ee3a7c6 : F-PLAN-11 planStille.js (hors moi) → accord demandé M1/A ; VT15 App.jsx → chef-uniques ; banc vt15 rouge reste hors branche.
+- l-refus-5-33 inutile (32m en prod).
