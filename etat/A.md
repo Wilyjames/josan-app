@@ -25,3 +25,6 @@ modele: PROTOCOLE §8 — 3 chefs Opus 5.5 rouverts 08:40–08:43Z ; fenêtres r
 | a/train-31-assemblage-1111 | fa8b2118d7 | 31 | 34 fondus ; à fondre en plus : q-liens b9d4108bae (en premier), l-horsligne 854eb12723, l-woche 0fe9295e0b, l-p028 a44c494be4, l-pdf cfd587c36, l-f47 d886b7a49e, l-revue-b 4f79a88806, fix-lib-3 e1312d895, u-roles-2 86fd6acd54 + rev-koordination 70719f19d1, u-styles n°3 (attendu) |
 | M2 s-realtime 0f0abbcc77, s-index c73efe93d0, s-komm | — | 31 ou 32 | migrations à relire par A avant toute fonte |
 | lot J, lot L (revert ca9c91d7b4 d'abord), lot C | — | 32 | attend M1 |
+
+## 16:25Z
+- PROD @fe43e3832f (31n). Expresses 31j→31n depuis 15:30Z (dispo menu caché, u-styles n°5, nav-2, u-app1b n°1, u-app1c n°2, nav-3). 27 interrupteurs EIN ; #52 attend preuve backfill v14 (M2). 32b chez A.chef-train : c-components exclu, attend A.mig pour 208000 et s-chantier-3. SYNC GÉNÉRALE envoyée à M1, M2 et aux 6 fenêtres A.
