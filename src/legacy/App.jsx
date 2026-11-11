@@ -4817,7 +4817,7 @@ function Dispo(props){
     if(ortDerSchirme.kasten!=null&&ausser!=="kasten")setPlanZiel({zu:true,t:Date.now()});
     if(ortDerSchirme.person&&ausser!=="person")setPersonZiel({id:"",t:Date.now()});
     if(ortDerSchirme.datencenter&&ausser!=="datencenter")setDcZiel({blick:"dokumente",empreinte:null,t:Date.now()});};
-  const ortAnwenden=(a)=>{
+  const ortAnwenden=(a,zurueck=false)=>{
     if(!a)return;
     const zielPfad=adresseNormal(a);
     ortZiel.current={pfad:zielPfad};
@@ -4827,7 +4827,7 @@ function Dispo(props){
     // dossier quittait la page au lieu de revenir au Wochenplan).
     ortGeschrieben.current=true;
     setTimeout(()=>{if(ortZiel.current&&ortZiel.current.pfad===zielPfad){ortZiel.current=null;ortSchreiben(ortPfadRef.current,true);}},1500);
-    if(a.view!==view&&!go(a.view)){ortZiel.current=null;ortSchreiben(ortPfadRef.current,true);return;}
+    if(a.view!==view&&((zurueck&&rechtNochDa()&&!allow.includes(a.view))||!go(a.view))){ortZiel.current=null;ortSchreiben(ortPfadRef.current,true);return;}
     let idx=wi;
     if(a.kw){const i=wocheAusSegment(data.weeks,a.kw);
       if(i>=0){idx=i;if(i!==wi)setWi(i);}
@@ -4950,7 +4950,7 @@ function Dispo(props){
   // garde son propre piège (`KundenModus.jsx`) : ses entrées ne sont pas les nôtres.
   useEffect(()=>{if(typeof window==="undefined")return undefined;
     const an=(e)=>{if(e&&e.state&&e.state.kundenmodus)return;
-      ortAnwendenRef.current(adresseLesen(window.location.pathname));};
+      ortAnwendenRef.current(adresseLesen(window.location.pathname),true);};
     window.addEventListener("popstate",an);return()=>window.removeEventListener("popstate",an);},[]);
   useEffect(()=>{if(typeof window==="undefined"||!window.history)return;
     const z=ortZiel.current;
@@ -8321,13 +8321,13 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     const zl=clean(b.zeile);const da=zl?week.blocks.filter(x=>x&&clean(x.zeile)===zl).map(x=>clean(x.spur)).filter(Boolean):[];
     const wahl=Array.isArray(vorwahl)&&vorwahl.length?[...new Set([...da,...vorwahl])]:da.slice();
     setSpurBogen({bi,da,wahl});};
-  const spurenAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
+  const spurenAusfuehren=(bogen)=>{if(nurLesen||!bogen||bogen.laeuft)return;
     const neu=bogen.wahl.filter(c=>!bogen.da.includes(c));if(!neu.length&&bogen.da.length){setSpurBogen(null);return;}
     // La Spur du Kasten de départ, s'il n'en a pas : la première choisie.
     const wunsch=bogen.da.length?neu:bogen.wahl;
     let ergebnis=null;
     mut(w=>{const r=spurenAnlegen(w,bogen.bi,wunsch);if(r.refus)return;w.blocks=r.woche.blocks;ergebnis=r;});
-    setSpurBogen(null);
+    bogen.laeuft=true;setTimeout(()=>setSpurBogen(null),350);   /* P031-F6 : la feuille reste 350 ms et avale le 2e tap d un double tap (il tombait sur la barre d onglets) ; `laeuft` : ce 2e tap ne crée rien */
     if(!ergebnis){toast(tt("Keine neue Schicht angelegt."),"warn");return;}
     const titel=clean((week.blocks[bogen.bi].titles||[]).find(Boolean))||tt("Baustelle");
     logEreignis({domaene:"plan",aktion:"schichten_angelegt",ref:week.tag,nachher:titel,
@@ -15124,7 +15124,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
   const[seg,setSeg]=useState("woche");
   const[busyW,setBusyW]=useState("");
   const months=useMemo(()=>[...new Set(data.weeks.flatMap(w=>wochenMonate(w.monday)))].sort(),[data]);
-  const[selM,setSelM]=useState(months[months.length-1]||monthKey(new Date()));
+  const[selM,setSelM]=useState(()=>{const h=monthKey(new Date());return months.includes(h)?h:(months[months.length-1]||h);});   /* P073-F7 : le mois courant d abord — le dernier mois connu peut être dans le futur */
   useEffect(()=>{if(months.length&&!months.includes(selM))setSelM(months[months.length-1]);},[months.join("|")]);
   // Carnet d'adresses des chantiers (toutes les semaines) — pour un km plus précis, réutilisé chaque semaine.
   const baustellen=useMemo(()=>{const m=new Map();
@@ -15288,7 +15288,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <td className="r">{r.rec?String(r.rec.km.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r">{r.rec?String(r.rec.l.toFixed(1)).replace(".",","):"–"}</td>
           <td className="r pet">{r.rec?euro(r.rec.eur):"–"}</td>
-          <td className="r"><button className="linkbtn" disabled={!!busyW} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
+          <td className="r"><button className="linkbtn" disabled={!!busyW||!darfSchreiben("kraftstoff",drole||"",(sd&&sd.schreibrechte)||null)} data-anker="kraftstoff-auswertung-berechnen" data-id={r.tag} onClick={()=>calc(r.tag)}>{busyW===r.tag?tt("berechne …"):(r.rec?tt("↻ neu"):tt("berechnen"))}</button></td>
           <td className="r"><button className="linkbtn" data-anker="kraftstoff-whatsapp-bericht" data-wert="woche" data-id={r.tag} onClick={()=>sendWA(wkBericht(r.tag))} title={tt("WhatsApp-Bericht an die Chefin")}>{tt("📲 Bericht")}</button></td>
         </tr>))}</tbody></table></div>
     </Sec>
@@ -15321,7 +15321,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
         <thead><tr><th>{tt("Baustelle")}</th><th>{tt("Vollständige Adresse (Straße Nr., PLZ Ort)")}</th><th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th></tr></thead>
         <tbody>{baustellen.map(b=>(<tr key={b.name}>
           <td className="b">{b.name}</td>
-          <td><input className="inp cell" defaultValue={(sd.baustellenAdr||{})[b.name]||""} placeholder="z. B. Bahnhofstr. 1, 67655 Kaiserslautern"
+          <td><input className="inp cell" disabled={(kastenKarte()||{}).baustelle_adresse_nur_param==="ein"&&!canParam} defaultValue={(sd.baustellenAdr||{})[b.name]||""} placeholder="z. B. Bahnhofstr. 1, 67655 Kaiserslautern"
             onBlur={e=>{if(clean(e.target.value)!==clean((sd.baustellenAdr||{})[b.name]))setAdr(b.name,e.target.value);}}/></td>
           <td><AdressePruefChip adresse={(sd.baustellenAdr||{})[b.name]||""}/></td>
           <td className="r fns">{b.count}</td></tr>))}</tbody></table></div>
@@ -17998,7 +17998,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
             <label className="lbl rf-verwaltung-konto-feld" style={{flex:"1 1 130px",margin:0}}>{tt("Geburtstag")}<DatumFeld className="inp" value={pGeb} onChange={e=>setPGeb(e.target.value)}/></label>
           </div>
           <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-            <span className="role-chip rf-verwaltung-konto-rolle" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Master")}</span>
+            <span className="role-chip rf-verwaltung-konto-rolle" style={{margin:0}}>{DROLE_IC[drole]||"🔑"} {tt(DROLE_LABEL[drole]||"Kein Profil")}</span>
             <span style={{color:kvFarbe(C.slate),fontSize:"var(--fs-md)",wordBreak:"break-all"}}>{account?.email||(demoOn?tt("demo@josan.app"):"—")}</span>
           </div>
           <div className="rowbtns" style={{marginTop:2}}>
