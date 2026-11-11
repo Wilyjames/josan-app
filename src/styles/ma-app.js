@@ -1391,7 +1391,7 @@ export const MA_APP_CSS = `
 .maapp .mx-sheet{z-index:46}
 /* Le bouton rond Josan : la palette n'en a sur AUCUN onglet ; caché dès que l'en-tête palette est là (repli ma.kopf=alt :
    il revient). « Frag Josan » vit dans le menu avatar (A 05:02Z). */
-.maapp:has([data-anker="ma-kopf"]) [data-anker="josan-knopf"]{display:none}
+.maapp:has([data-anker="ma-kopf"]) .jd-knopf{display:none}
 /* Heute palette : « Josan denkt mit » est la carte de la page (heute-*.png) ; le bandeau Josan de la maison, quand il ne
    dit QUE ce même signal (une seule phrase, pas de « +N »), ne se répète pas en bas de page. Avec d'autres phrases, il reste. */
 .maapp .macontent:has([data-anker="heute.josan-denkt-mit"]) .jd-band-ende:not(:has([data-anker="josan-band-weitere"])){display:none}
@@ -1466,7 +1466,7 @@ html:not([data-theme="dark"]) .maapp .mx-team{--st-info:var(--mx-team-push);--st
 html:not([data-theme="dark"]) .maapp .mx-team .mx-tseg button:not([aria-pressed="true"]){background:var(--mx-team-pille)}
 html:not([data-theme="dark"]) .maapp .mx-team .mx-trow .mx-l1 small.mx-team-neu{color:var(--mx-team-zeit)}
 .maapp .mx-team .mx-cav svg{fill:currentColor;stroke:none}
-.maapp:has([data-anker="ma-heute"]) :is([data-anker="ma-anschlaege"],.warn-gross,[data-anker="heute.abweichung.tor"],.ma-anschlaege,[data-anker="assistent.feld"]:not([data-mx-offen])){display:none}
+.maapp:has([data-anker="ma-heute"]) :is(.warn-gross,.ma-abw-tor:where([data-anker="heute.abweichung.tor"]),.ma-anschlaege,.ja:where([data-anker="assistent.feld"]):not([data-mx-offen])){display:none}
 /* ---------- Le voile « écran incurvé » neutralisé sous la coque MA (la palette n'en a pas) ---------- */
 @media screen and (min-width:1021px){.app-bg:has(.maapp)::after{content:none}}
 /* 09.11.2026 · L'INTÉRIEUR DES MESSAGES DE TEAM MA — le dessin du Team Dispo (KOMM-12), repris côté

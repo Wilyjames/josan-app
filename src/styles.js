@@ -17294,7 +17294,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
    posee en haut commence sous lui. */
 .tut-leiste{z-index:9615;flex-wrap:nowrap}
 .tut-leiste-t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body:has(.tut-leiste) .tut-karte-oben{top:calc(60px + env(safe-area-inset-top,0px))}
+html[data-tut-leiste] .tut-karte-oben{top:calc(60px + env(safe-area-inset-top,0px))}
 /* 02.10.2026 · Wortlaut 373 : « SUR LE DESKTOP IL N Y A PAS LA MISE EN LUMIERE DE
    L ELEMENT ». Mesure au navigateur a 1024 px : le halo etait la, mais une
    section de 726 x 563 laissait presque tout l ecran clair, le voile etait pale
@@ -17305,7 +17305,7 @@ body:has(.tut-leiste) .tut-karte-oben{top:calc(60px + env(safe-area-inset-top,0p
 .tut-halo{border-width:3px;border-radius:var(--r-m);animation-name:tut-puls-stark}
 @keyframes tut-puls-stark{0%,100%{box-shadow:0 0 0 4px var(--akzent-weich),0 0 24px 4px var(--akzent-weich)}50%{box-shadow:0 0 0 12px var(--akzent-weich),0 0 36px 10px var(--akzent-weich)}}
 @media (prefers-reduced-motion:reduce){.tut-halo{animation:none;box-shadow:0 0 0 6px var(--akzent-weich)}}
-body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
+html[data-tut-leiste] [data-anker]{scroll-margin-top:72px}
 /* ---- fin TUTORIAL ---- */
 
 /* == LOT-F-M == la liste des travaux et le retour sous une reponse (02.10.2026)
