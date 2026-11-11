@@ -166,6 +166,26 @@ describe("la dernière signature ne sonne plus chez le manager avant que le serv
     expect(dateien().length, "le PDF est tiré avant la confirmation : c'est dit, pas caché").toBe(avantDateien + 1);
   }, 60000);
 
+  it("le client a signé sur l'appareil de la Sakra : le retour n'est pas « zurückgemeldet von » LE CLIENT", async () => {
+    // L5, concept LN digital §3.5 — « deux personnes restent distinguées : le
+    // client sous le nom qu'il a déclaré est l'acteur, le Sakra est nommé à
+    // part ». La cloche du manager dit « Unterschrieben von: … » (les
+    // signataires, le client compris) PUIS « Zurückgemeldet von … ». Le retour
+    // est le geste de la MAISON, sur l'appareil de la Sakra : y mettre le nom
+    // tapé du client attribue à quelqu'un d'extérieur une action qu'il n'a pas
+    // faite — et c'est le manager qui le lit.
+    const derniere = await bisZurLetzten();
+    GLOCKE.lots.length = 0;
+    const r = await zeichnen(derniere);
+    expect(r.refus, JSON.stringify(r.refus || {})).toBeFalsy();
+    const texte = GLOCKE.lots.flat().map((n) => String((n && n.text) || "")).join(" | ");
+    expect(texte, "le client reste nommé comme SIGNATAIRE").toContain("HERR BEISPIEL");
+    expect(texte, "mais pas comme auteur du retour").not.toContain("Zurückgemeldet von HERR BEISPIEL");
+    expect(texte).toContain("Zurückgemeldet von " + MA.name);
+    const auServeur = (await sGet(DOKUMENTE_KEY, []))[0];
+    expect(auServeur.rueckmeldung.von, "la fiche du retour nomme le compte de la maison").toBe(MA.name);
+  }, 60000);
+
   it("témoin — le serveur porte la signature : le retour part, la fiche le dit, le journal le porte", async () => {
     const derniere = await bisZurLetzten();
     GLOCKE.lots.length = 0;

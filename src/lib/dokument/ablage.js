@@ -1933,9 +1933,31 @@ const _ablageRoh = {
     }
 
     const tirage = await pdfAblegen(gabarit, dok, { von, pruefungen });
-    const { datei, plan, dateiId } = tirage;
+    const { datei, plan } = tirage;
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — UN SECOND ENVOI NE REMPLACE PAS LA FEUILLE
+    //  DÉJÀ PARTIE. C'est le motif de BUGS-947/S050-6, qui a été corrigé dans
+    //  `exportieren` et pas ici : `versenden` remplaçait `ausgabe` sans
+    //  regarder l'état. Or ajouter UN destinataire oublié à une pièce déjà
+    //  distribuée ou signée est le geste normal de cette porte (Q-B1 ⑥), et il
+    //  tirait un PDF neuf — jsPDF date chaque fabrication, donc d'autres
+    //  octets et une autre empreinte. `praesentierteEmpreinte` retombe sur
+    //  `ausgabe.empreinte` quand il n'y a pas de freigabe : une signature prise
+    //  HORS LIGNE sur le terrain revenait alors en réexamen
+    //  (« freigabe_geaendert ») parce que le bureau avait ajouté un lecteur,
+    //  alors que rien du contenu n'avait changé. §3.3 le dit : « la version est
+    //  PARTIE : son contenu est arrêté ici », et une correction fait la version
+    //  suivante.
+    //  Le destinataire oublié reçoit donc LA MÊME feuille que les autres
+    //  (l'`ausgabe` rangée), et non une refabrication. Si son binaire a
+    //  disparu, le tirage de secours sert — mieux une feuille qu'un lien mort.
+    // ------------------------------------------------------------
+    const schonUnterwegs = istVerteilt(dok)
+      || [Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT].includes(dok.zustand);
+    const alteAusgabe = schonUnterwegs && dok.ausgabe && String((dok.ausgabe.dateiId) || "").trim() ? dok.ausgabe : null;
+    const dateiId = alteAusgabe ? String(alteAusgabe.dateiId).trim() : tirage.dateiId;
     const jetzt = new Date().toISOString();
-    let neu = { ...dok, ausgabe: tirage.ausgabe, ...(sammel ? { sammelverantwortlicher: sammel } : {}) };
+    let neu = { ...dok, ...(alteAusgabe ? {} : { ausgabe: tirage.ausgabe }), ...(sammel ? { sammelverantwortlicher: sammel } : {}) };
     const meldungen = appMeldungen(neu, gabarit, neueLeute, { dateiId, von });
     await notificationsRepository.sendeAlle(meldungen);
 
@@ -1958,12 +1980,16 @@ const _ablageRoh = {
     if (!u.refus) neu = u.dokument;
     // §3.3 — la version est PARTIE : son contenu est arrêté ici, sans attendre
     // une signature. Une correction ultérieure fera la version suivante.
-    neu = verteiltMarkieren(neu, { am: jetzt, von, dateiId, weg: VERTEIL_WEG.APP, empreinte: tirage.empreinte });
+    neu = verteiltMarkieren(neu, { am: jetzt, von, dateiId, weg: VERTEIL_WEG.APP,
+      empreinte: alteAusgabe ? (alteAusgabe.empreinte || null) : tirage.empreinte });
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_exportiert", neu, {
       datei: datei.name, seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length, offenePflicht: 0,
-      empreinte: tirage.empreinte || null,
+      empreinte: (alteAusgabe ? alteAusgabe.empreinte : tirage.empreinte) || null,
+      //  l-revue-b — comme `exportieren` (S050-6) : le journal dit que l'ausgabe
+      //  rangée n'a pas bougé, pour qu'un lecteur ne cherche pas une feuille neuve.
+      ausgabeUnveraendert: alteAusgabe ? true : undefined,
     });
     dokumentSpur("ausgangsdokument_gesendet", neu, {
       weg: "app", an: namen, meldungen: meldungen.length, grund,
@@ -2206,7 +2232,15 @@ const _ablageRoh = {
     let rueckweg = null;   // le retour PRÉPARÉ : ni sonné, ni tracé
     if (r.vollstaendig && istLnwVorlage(fertig.vorlage)) {
       try {
-        const z = await rueckmeldungVorbereiten(fertig, gabarit, { von: u.name, laeuten: false });
+        // l-revue-b (11.11.2026) — LE RETOUR EST LE GESTE DE LA MAISON, PAS
+        // DU CLIENT. En mode client, `u.name` est le nom TAPÉ par le client et
+        // `u.von` le compte sur l'appareil duquel il a signé. La cloche du
+        // manager dit « Unterschrieben von: … » (les signataires, le client
+        // compris) PUIS « Zurückgemeldet von … » : y mettre le nom du client
+        // attribuait à quelqu'un d'EXTÉRIEUR une action qu'il n'a pas faite.
+        // L5, §3.5 : « deux personnes restent distinguées ». Hors mode client,
+        // `u.von` est nul et rien ne change : c'est le signataire.
+        const z = await rueckmeldungVorbereiten(fertig, gabarit, { von: u.von || u.name, laeuten: false });
         if (z.refus) rueck = { refus: z.refus };
         else if (z.wiederholung) {
           // §3.6 — le retour existe déjà pour cette version et ces preuves : il
