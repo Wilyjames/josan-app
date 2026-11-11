@@ -38,7 +38,7 @@ import { gleicherName } from "../../../lib/format.js";
 // (`state:nachfassen`, domaine `nachfassen`) : ce fichier ne l ecrit jamais
 // dans la demande, il le LIT pour le decideur et l OFFRE a qui pointe.
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
-import NachfassMarke, { useNachfassRegarde } from "../../audit/components/NachfassMarke.jsx";
+import NachfassMarke from "../../audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../../audit/nachfassRegarde.js";
 import { antwortLage } from "../../../lib/antwortzeit.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
 
