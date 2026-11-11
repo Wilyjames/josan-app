@@ -34,7 +34,7 @@ const ruhig = (aside) => aside.props["data-ruhig"] === "";
 beforeEach(() => { etat.faecher = []; tabs.length = 0; });
 
 describe("MaNav · bureau, dans Team : la retenue du menu (data-ruhig)", () => {
-  it("① le clic (ou Entrée) sur « Team » change d'onglet et RETIENT le menu retiré — décision du 09.11, inchangée", () => {
+  it("① le clic sur « Team » change d'onglet et RETIENT le menu retiré — décision du 09.11, inchangée", () => {
     let a = zeichne("plan");
     expect(ruhig(a)).toBe(false);
     knopf(a, "chat").props.onClick();
