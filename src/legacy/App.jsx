@@ -3603,7 +3603,7 @@ function PasswordModal({onClose,toast,demo}){
     if(p1!==p2){setErr(tt("Passwörter stimmen nicht überein"));return;}
     if(demo){toast&&toast(tt("Passwort geändert"));onClose();return;}   // démo : simulation, aucun vrai changement
     setBusy(true);const{error}=await supabase.auth.updateUser({password:p1});setBusy(false);
-    if(error){setErr(error.message);return;}toast&&toast(tt("Passwort geändert"));onClose();};
+    if(error){setErr(tt(fehlerKlartext(error)));return;}toast&&toast(tt("Passwort geändert"));onClose();};
   return(<div className="modal-bg" onClick={e=>e.target===e.currentTarget&&onClose()}>
     <div className="modal">
       <div className="modal-h"><span className="antrag-ic" style={{background:C.prim}}>🔑</span>
