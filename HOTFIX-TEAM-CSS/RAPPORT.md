@@ -696,7 +696,12 @@ que raisonné : wagon posé sur @e7cd763130 dans un worktree, **mes 7 bancs → 
   `ma-design/ma-responsiv.css`.
 - **Arbitrages de M2 à respecter** : les 5 pastilles de type à 30 px **ne bougent pas** (décision de Wilfrid), et le résidu
   du point 4 au bureau **reste en observation** (Wilfrid ne l'a pas demandé).
-- **Reste** : rien de mesuré en attente. Le wagon attend l'express **31d** ; M2 porte la relance (`…-2vdi`).
+- **LE WAGON EST EN PROD** : l'express **31d** @eadc4e6a19 contient `m2/team-express-1111` @2d7f16bb16 — **les points 6 à 11
+  du hotfix Team de Wilfrid sont en production**, vérifié par `git merge-base --is-ancestor`, pas supposé.
+- **Reste UN commit** : @813177ecf8 (faute 12), un fichier **+8/−1** plus le banc h9, **merge-tree propre** sur @eadc4e6a19,
+  rendu à A.chef-train (`…-6rkd`). Le patch de ce reste : `HOTFIX-TEAM-CSS/RESTE-faute-12-sur-31d.patch`. Le patch du wagon
+  déjà pris est gardé sous `WAGON-EXPRESS-31b.PRIS-au-31d.patch`.
+- **Reste** : rien de mesuré en attente, hors le jugement des points sur la prod nue du 31d (en cours, pour dire FINI à M2).
 - **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites
   dans `src/modules/dispoteam/komm/` (deux fichiers : `kommRahmen.css`, `KommTeam.jsx`). **merge-tree propre** contre
   `origin/coord/train-ecrans-5` @d39850566f **et** `origin/a/train-31-assemblage-1111` @40295b7045.
