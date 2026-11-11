@@ -15433,9 +15433,9 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    MESURE a 375 px : table de 369 a 330 px, les SEIZE cadres passent de
    39 px de debordement a zero, aucun texte vertical, la page ne deborde
    pas. */
-@media screen and (max-width:620px){
+.ze-tbl-wrap{container:ze-tbl/inline-size}@media screen and (max-width:620px){
  .ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}
-}
+}@container ze-tbl (max-width:1279px){.ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}.ze-tbl,.ze-tbl tbody,.ze-tbl th,.ze-tbl td{display:block;width:auto}.ze-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ze-tbl tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));gap:0 var(--sp-4);align-items:start;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-2);padding:var(--sp-3);margin-bottom:var(--sp-3)}.ze-tbl tr>.ze-person{grid-column:1/-1}.ze-tbl td,.ze-tbl th{border:0;padding:var(--sp-2) 0;text-align:left}.ze-tbl td[data-label]::before{content:attr(data-label);display:block;font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted);margin-bottom:var(--sp-1)}.ze-tbl td.num{text-align:left}}
 /* ---- fin LA ZEITERFASSUNG EN FICHES ---- */
 
 /* 16 · LE PANNEAU DE LA QM-FREIGABE : L OR AU GESTE QUI LIBERE, LE PALE AU
