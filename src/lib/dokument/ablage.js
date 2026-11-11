@@ -842,7 +842,35 @@ const _ablageRoh = {
     //  `neueVersion` (objekt.js) qui garantit chacun de ces vides. La version
     //  partie n'est pas touchée, et son PDF reste rangé sous son `dateiId`.
     // ============================================================
-    if (istVerteilt(dok)) {
+    // ------------------------------------------------------------
+    //  l-revue-b (11.11.2026) — « ALS GESENDET MARKIEREN » NE FIGEAIT PAS.
+    //
+    //  Cette branche ne regardait que la marque de distribution. Or le geste
+    //  « Als gesendet markieren » passe par `zustand(id, Z_GESENDET)`, et
+    //  `zustandSetzen` ne pose AUCUNE marque `verteilt` : la correction
+    //  tombait donc dans la branche d'en bas et réécrivait EN PLACE une pièce
+    //  que le manager venait de déclarer partie. La feuille que le
+    //  destinataire a en main et la version rangée différaient alors **sous le
+    //  même numéro de version** — ce que §6.1 interdit mot pour mot.
+    //
+    //  Et ce bouton ne dit rien d'autre que cela : son infobulle est « Für ein
+    //  Dokument, das außerhalb der App verschickt wurde (E-Mail, Papier) »
+    //  (`DokumentAnsicht.jsx` l.1153). C'est le critère que la maison écrit
+    //  elle-même plus bas dans ce fichier (l.1222) : « `versenden` et `teilen`
+    //  figent, eux : la pièce a quitté la maison ». Une pièce partie par
+    //  courriel ou sur papier l'a quittée tout autant.
+    //
+    //  Les trois états qui SUIVENT l'envoi (`DOKUMENT_UEBERGAENGE` : zurück,
+    //  unterschrieben, abgelehnt) ne s'atteignent que depuis « gesendet » : ils
+    //  disent la même chose, et la liste est celle que `versenden` emploie
+    //  déjà (`schonUnterwegs`, plus bas) — un seul nom pour un seul fait.
+    //
+    //  CE QUI NE CHANGE PAS : un BROUILLON se corrige toujours en place, avec
+    //  le retrait de la libération. Ce qui n'est pas parti n'est pas figé.
+    // ------------------------------------------------------------
+    const schonUnterwegs = istVerteilt(dok)
+      || [Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT].includes(dok.zustand);
+    if (schonUnterwegs) {
       //  BUGS-947/S051-2 — UNE FASSUNG N'A QU'UNE SUITE, ICI AUSSI. La garde
       //  `schon_nachfolger` ne vivait que dans `versionAnlegen` (l.1429) ;
       //  cette branche appelle `neueVersion` en direct, et ni l'une ni l'autre
