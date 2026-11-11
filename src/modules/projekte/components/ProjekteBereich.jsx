@@ -952,7 +952,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 {aufgeklappt === z.key && z.baustellen.map((bst) => (
                   <tr key={bst.key} className="pj-bst">
                     <td colSpan={5}>
-                      <span className="fns">🛠 {bst.titel}{bst.anr ? ` · A-Nr ${bst.anr}` : ""}{bst.pnr ? ` · 📋 ${bst.pnr}` : ""} · {bst.weekTag}</span>
+                      <span className="fns">🛠 {bst.titel}{bst.anr ? ` · A-Nr ${bst.anr}` : ""}{bst.pnr ? ` · 📋 ${bst.pnr}` : ""} · {bst.weekTag}</span>{" "}<button type="button" className="linkbtn no-print" data-anker="projekte.kw-postfach" title={tt("Im Baustellen-Postfach öffnen")} onClick={() => zuSchirm("postfach", bst.key, { aktuelleView: "projekte" })}>📥 {tt("Postfach")}</button>   {/* m1/ba-04 (Wortlaut 1577) : « une KW dépliée montre ses Baustellen avec lien vers le Postfach existant » */}
                     </td>
                   </tr>))}
               </Fragment>))}</tbody></table>
