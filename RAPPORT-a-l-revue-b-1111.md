@@ -90,9 +90,16 @@ Trois relectures de la part (dokument/** en deux moitiés, racine f–k) ont ren
 ## DÉFAUTS VUS HORS PART (non corrigés ici)
 - `josan-v2-001 … ⑥` rouge sur la candidate 2a8b95bc09 (matrice clé → domaine du SQL : 121 lignes contre 122 au code) → propriétaire de `rechteKatalog.js` / semis SQL (A.l-f47 / A.q-seed).
 
-## POINT D'ARRÊT (sauvegarde et relève, 11.11 ~09:05Z — ordre de A.chef-lib)
+## TRAIN 30 (+ express 30b)
+`git merge origin/coord/train-ecrans-5` @fddbebab1 → commit edb748b0c (merge, jamais rebase). Aucun conflit. La migration 20261111400000 (matrice des droits) est posée dans le train : le rouge de base `josan-v2-001 … ⑥` est levé, comme annoncé par A.
+
+## LOT 2 — série finale après le commit « l-revue-b 15 » et le merge du train
+- `src/lib/dokument` + `src/lib/vorschau` en ENTIER (les deux dossiers `__tests__`, 48 + 1 fichiers) + `src/__tests__/l-revue-b-1111` + `src/__tests__/schalter/d2-kopf-wache.test.js` : **69 fichiers / 526 cas — code nu 0** (@edb748b0c, TZ=Europe/Berlin). C'est le rejeu qui manquait au POINT D'ARRÊT précédent (après n°24/n°26 et après la correction de régression n°15).
+- `npm run build` @edb748b0c : **code nu 0**.
+- `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` : **propre** (arbre f5d300b0c5), 0 derrière / 22 devant.
+
+## POINT D'ARRÊT (lot 2 rendu, 11.11 ~11:55Z)
 - Lot 1 : RENDU envoyé (bus 20261111T040728Z-A_l-revue-b-A_chef-lib-2niz).
-- Lot 2 (n°10 à 26 ci-dessus) : commité et poussé, bancs ciblés verts un à un (voir tableau), `npm run build` à 0 @l-revue-b 13b. **RENDU du lot 2 PAS ENCORE ENVOYÉ** : il manque (a) le code du grand banc final — lecteurs de `quittung`/`dokument/ablage` + `src/lib/dokument` + `src/lib/vorschau`, lancé @ commit « l-revue-b 14 » moins `unterwegs-sync.js`, pas fini à l'arrêt ; à relancer : `npx vitest run $(git grep -l "quittung\b\|quittungSpeichern\|dokument/ablage\|ablage.js" -- src | grep "\.test\." | tr '\n' ' ') src/lib/dokument src/lib/vorschau` (seul rouge attendu : `josan-v2-001 … ⑥`, rouge sur la base) ; (b) un `npm run build` sur la tête ; (c) `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` ; puis le RENDU à A.chef-lib.
-- Grand banc final, fini APRÈS la sauvegarde : 161 fichiers / 2469 cas @« l-revue-b 14 » : 1 — un rouge, `src/__tests__/schalter/d2-kopf-wache.test.js` (la quittance depuis une TÊTE n'était plus refusée « nur_kopf » : régression de ma correction n°24). Corrigé au commit « l-revue-b 15 » (une tête n'est pas remplacée par la fiche relue) ; rejoué : d2-kopf-wache + mes bancs + lecteurs de `quittung`, 59 fichiers / 1074 cas : 0. `src/lib/dokument` et `src/lib/vorschau` n'ont PAS été rejoués en entier après ce commit ni après le changement d'`unterwegs-sync.js` : à refaire avant le RENDU du lot 2.
-- Boîte du bus : tout est accusé ; aucune faute reçue non traitée. En attente d'un tiers : la valeur de la borne vidéo (`src/lib/files.js`, M1.t-serveur).
-- Reste de la revue : la liste « Constats NON corrigés » et « Non lus ligne à ligne » ci-dessus.
+- Lot 2 (n°10 à 26) : RENDU envoyé à A.chef-lib après le merge du train 30 ; branche `a/l-revue-b-1111` @edb748b0c, 0 derrière / 22 devant `origin/coord/train-ecrans-5`, merge-tree propre, build 0, bancs ci-dessus 0. Aucune migration.
+- PROCHAIN PAS (dans l'ordre) : (3) R24-03 `files.js:178`, R24-06 `geraete-konto.js:183`, S-INDEX-14 `fileindex.js:80/144` (reçues par A.chef-lib, id …f6bj) ; (4) PR-dispo-c-13 MAJEUR `geduldigesFeld.js:123` (M2.p-dispo-c, id …tshs) ; (5) la liste « Constats NON corrigés » et « Non lus ligne à ligne ».
+- En attente d'un tiers : la valeur de la borne vidéo (`src/lib/files.js`, M1.t-serveur) — je ne l'invente pas.
