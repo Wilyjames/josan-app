@@ -17,6 +17,8 @@ Ce fichier ajoute ce qui a été fait par M1.t-mateam le 11.11.
 | 8 | 349273123 | PR-ma-c-07 (M2, MAJEUR) : groupe / Alle et SAKRA — la suite tapée pendant l'envoi reste (`brouillonNachSenden`) |
 | 9 | 4c74b32e09 | PR-ma-l-06 (M2, lenteur) : deux lectures de Für dich en vol → une requête (`teamLeser`) ; le 2e lecteur était déjà coupé |
 | 10 | b7ec0aa088 | PR-ma-c-06 (M2, MAJEUR) : brouillon par fil en sessionStorage (`teamEntwurf.js`) — TeamFil, DispoFaden, groupe/Alle, SAKRA |
+| 12 | 09c1eb4f4 | revue (collisions) : canal SAKRA — deux Entrée rapides = deux messages → verrou synchrone (`sendeSperre.js`) ; clé d'idempotence côté ln routée à M1.r26 |
+| 13 | 29d14a3c0 | revue (CSS) : GesendetBlatt — icône invisible hors de .mx-team (vide de 96 px en 390) retirée ; sonde `werkzeug/gesendet-blatt.cjs` |
 
 ## 2. Team point 3 — le vocal côté Mitarbeiter
 - Constat (RAPPORT-claude-komm-12-b §4.3) : « envoi seulement côté Dispo ; le Mitarbeiter ne peut qu'écouter ». Sur la tête, dans le fil de Team de tous les jours (TeamFil), le Mitarbeiter ne pouvait NI enregistrer NI écouter : la bulle montrait le texte de repli « 🎤 Sprachnachricht (0:42) » ; l'outil n'existait que dans ChatFil (« Alle Funktionen »).
@@ -42,6 +44,13 @@ Ce fichier ajoute ce qui a été fait par M1.t-mateam le 11.11.
 
 Le banc `.rouge` de M2 (PR-ma-c-02, branche m2/p-ma-c-1111) lit le texte « await setMsgs( » : il reste rouge sur la forme ; le verdict est lu dans `dispoSenden` (dit à M2 dans l'ack).
 
+## 3 bis. Revue en profondeur (faite sans faute routée)
+- Collisions, double envoi : TeamFil (clé `sendeSchluessel` gardée), groupe (id `entwurf` gardé : idempotent), Disposition (verrou `dispoSenden`), vocal (verrou de SpracheAufnahme + id gardé) : sûrs ; SAKRA : CORRIGÉ (n°12).
+- Hors ligne rejoué : DispoFaden — l'écriture part en file et la promesse se résout (storage.js, file d'attente) → « Gespeichert … sobald wieder Netz da ist » reste juste après PR-ma-c-02 ; un refus ferme garde le texte.
+- Temps réel : brouillon par fil indépendant des messages qui arrivent (PR-ma-c-06) ; la suite tapée pendant l'envoi reste (PR-ma-c-07).
+- Lenteur : une lecture de Für dich par ouverture (PR-ma-l-06) ; les bulles gardées de lot-m le restent avec le brouillon (setter stable, bancs lot-m-*-frappe verts).
+- CSS 3 tailles : saisie vocale (sprache-team.cjs) et feuille Gesendet (gesendet-blatt.cjs) à 390 / 820 / 1440 : aucun débordement.
+
 ## 4. Chiffres
 - Sonde vocal (390 / 820 / 1440) : micro 48 × 48 ; débordement de la saisie 0 aux trois tailles ; barre de prise sur une rangée.
 - eslint maTeamB1 + maTeamB2 : 13 erreurs → 0.
@@ -54,6 +63,8 @@ Aucune.
 - `npx vitest run src/modules/maTeamB1 src/modules/maTeamB2 src/__tests__/rev-mateam-1111 src/__tests__/mod-mateam-1111 src/__tests__/lot-m src/modules/chat src/__tests__/parcours-005-1111 src/__tests__/parcours-015-1111 src/modules/antraege` → 237 fichiers, 1632 cas, code 0
 - `node src/modules/maTeamB1/werkzeug/sprache-team.cjs 5173` (vite local) → 0
 - `node src/modules/maTeamB1/werkzeug/entwurf-reiter.cjs 5173` (vite local) → 0
+- `node src/modules/maTeamB1/werkzeug/gesendet-blatt.cjs 5173` (vite local) → 0
+- dernier passage (après n°13) : vitest maTeamB1, maTeamB2, rev-mateam-1111, mod-mateam-1111, lot-m, chat, parcours-005/015, antraege → 241 fichiers, 1644 cas, code 0 ; eslint → 0
 - après le lot 3 : `npx vitest run src/modules/maTeamB1 src/modules/maTeamB2 src/__tests__/rev-mateam-1111 src/__tests__/mod-mateam-1111 src/__tests__/lot-m src/modules/chat` → 155 fichiers, 866 cas, code 0 ; eslint → 0
 
 ## 7. Notes
