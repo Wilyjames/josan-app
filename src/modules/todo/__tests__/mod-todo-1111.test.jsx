@@ -46,10 +46,15 @@ describe("MOD-TODO 1 · « Zuweisen » du panneau passe la porte", () => {
     titel: "Kabelschacht prüfen", beschreibung: "Schacht 4 ist lose.",
     besitzerRolle: "material", quelle: "selbst", prioritaet: "wichtig", ...x });
 
-  it("le patch d'avant (sans titre) est refusé par la porte — c'était le geste de l'écran", async () => {
+  // ZÉRO ROUGE 11.11 · CONTRAT de la porte depuis rev-koordination 3 (8d4eb1981c, banc …teil-aenderung-ohne-ruecksetzen) :
+  // un patch qui ne NOMME pas le titre le garde ; seul un titre vidé EXPRÈS est refusé « Titel ist Pflicht ».
+  it("le patch d'avant (sans titre) passe désormais la porte et ne perd ni titre ni description ; un titre vidé reste refusé", async () => {
     const t = await anlegen();
-    await expect(koordinationRepository.todoSpeichern({ id: t.id, besitzerRolle: "fuhrpark",
-      quelle: "zugewiesen", gesetztVon: "teamleiter", status: "zugewiesen" }))
+    const neu = await koordinationRepository.todoSpeichern({ id: t.id, besitzerRolle: "fuhrpark",
+      quelle: "zugewiesen", gesetztVon: "teamleiter", status: "zugewiesen" });
+    expect(neu.titel).toBe("Kabelschacht prüfen");
+    expect((await holen(t.id)).beschreibung).toBe("Schacht 4 ist lose.");
+    await expect(koordinationRepository.todoSpeichern({ id: t.id, besitzerRolle: "fuhrpark", titel: "" }))
       .rejects.toThrow("Titel ist Pflicht");
   });
 
