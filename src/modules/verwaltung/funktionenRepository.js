@@ -104,15 +104,15 @@ const _funktionenRepositoryRoh = {
    *
    *  @rueckweg funktionenZuruecknehmen
    */
-  async funktionenBestaetigen({ maId, codes, von = "", grund = "" } = {}) {
+  async funktionenBestaetigen({ maId, codes, von = "", grund = "", basis = null } = {}) {   // R29A-4 : `basis` = la liste que l'écran montrait
     const id = clean(maId);
     if (!id) throw new Error("Mitarbeiter wählen");
     if (!Array.isArray(codes)) throw new Error("Funktionen fehlen");
     // « pas de fonction sans code » (Wortlaut 04.08) : `normCodes` efface ce
     // qui ne désigne aucune fonction du catalogue, et refuser ici vaut mieux
     // que d'écrire une liste raccourcie en silence.
-    const neu = normCodes(codes);
-    if (codes.length && !neu.length)
+    const gegeben = normCodes(codes);
+    if (codes.length && !gegeben.length)
       throw new Error("Keine dieser Funktionen steht im Katalog");
 
     const blob = await sGet(STAMMDATEN_KEY, null);
@@ -120,7 +120,7 @@ const _funktionenRepositoryRoh = {
     const i = zeileIndex(liste, id);
     if (i < 0) throw new Error("Diese Personalakte gibt es nicht mehr");
     const altRoh = liste[i] && liste[i].funktionen;
-    const alt = Array.isArray(altRoh) ? normCodes(altRoh) : [];
+    const alt = Array.isArray(altRoh) ? normCodes(altRoh) : []; const neu = Array.isArray(basis) ? normCodes([...alt, ...gegeben.filter((c) => !normCodes(basis).includes(c))]) : gegeben;   // R29A-4 : deux bureaux — seul l'ajout de l'écran s'ajoute à la fiche
 
     // ⑦ LE SECOND CLIC NE DÉCIDE RIEN. Reposer la MÊME liste n'est pas un
     // acte : ni écriture, ni trace, ni cloche. Sans cette sortie, un doigt
