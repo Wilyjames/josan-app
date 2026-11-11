@@ -25,6 +25,10 @@ Défaut trouvé / corrigé : R5 (ci-dessus). Aucun autre.
 Chiffres : 0 derrière / 37 devant `origin/coord/train-ecrans-5` @ac82d59cc9 à 20df75e5fa.
 App.jsx 22520, styles.js 21440, roles.js 1901 lignes (inchangées ; je n'y écris rien).
 
+Écart à la règle §7 (signalé, non réécrit : aucun force-push) : quatre commits déjà poussés de cette session
+portent une ligne « Co-Authored-By » avec un nom de modèle — bd9a42c73, 20df75e5f, a1bd96deb6, b12beb4500.
+À partir du commit suivant : la ligne « Claude-Session » seule.
+
 ## Méthode de relecture (rejouable)
 
 Sur la base reconstruite dans PGlite (toutes les migrations du dépôt avant 20261111111000, tête fusionnée) :
