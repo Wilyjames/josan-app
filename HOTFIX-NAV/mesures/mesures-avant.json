@@ -1,0 +1,2245 @@
+{
+ "mesures": {
+  "1366x768:master": {
+   "W": 1366,
+   "H": 768,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -497,
+   "navScroll": 525,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-master-1366x768-avant.png"
+  },
+  "1366x768:chefin": {
+   "W": 1366,
+   "H": 768,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -497,
+   "navScroll": 525,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-chefin-1366x768-avant.png"
+  },
+  "1366x768:einsatzleiter": {
+   "W": 1366,
+   "H": 768,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 14,
+   "knoepfe": 15,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -231,
+   "navScroll": 255,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-einsatzleiter-1366x768-avant.png"
+  },
+  "1366x768:teamleiter": {
+   "W": 1366,
+   "H": 768,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 16,
+   "knoepfe": 17,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -315,
+   "navScroll": 339,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-teamleiter-1366x768-avant.png"
+  },
+  "1366x768:verwaltung": {
+   "W": 1366,
+   "H": 768,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 12,
+   "knoepfe": 13,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -147,
+   "navScroll": 171,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-verwaltung-1366x768-avant.png"
+  },
+  "1366x768:kraftstoff": {
+   "W": 1366,
+   "H": 768,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -63,
+   "navScroll": 87,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-kraftstoff-1366x768-avant.png"
+  },
+  "1366x768:material": {
+   "W": 1366,
+   "H": 768,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 9,
+   "knoepfe": 10,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -21,
+   "navScroll": 45,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-material-1366x768-avant.png"
+  },
+  "1366x768:lohn": {
+   "W": 1366,
+   "H": 768,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 11,
+   "knoepfe": 12,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -105,
+   "navScroll": 129,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-lohn-1366x768-avant.png"
+  },
+  "1366x768:unterkunft": {
+   "W": 1366,
+   "H": 768,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -63,
+   "navScroll": 87,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-unterkunft-1366x768-avant.png"
+  },
+  "1440x900:master": {
+   "W": 1440,
+   "H": 900,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 900,
+    "h": 900,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 735,
+    "h": 541,
+    "w": 248
+   },
+   "foot": {
+    "y": 753,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -345,
+   "navScroll": 373,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-master-1440x900-avant.png"
+  },
+  "1440x900:chefin": {
+   "W": 1440,
+   "H": 900,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 900,
+    "h": 900,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 735,
+    "h": 541,
+    "w": 248
+   },
+   "foot": {
+    "y": 753,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -365,
+   "navScroll": 393,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-chefin-1440x900-avant.png"
+  },
+  "1440x900:einsatzleiter": {
+   "W": 1440,
+   "H": 900,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 900,
+    "h": 900,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 735,
+    "h": 541,
+    "w": 248
+   },
+   "foot": {
+    "y": 753,
+    "h": 131
+   },
+   "eintraege": 14,
+   "knoepfe": 15,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -99,
+   "navScroll": 123,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-einsatzleiter-1440x900-avant.png"
+  },
+  "1440x900:teamleiter": {
+   "W": 1440,
+   "H": 900,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 900,
+    "h": 900,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 735,
+    "h": 541,
+    "w": 248
+   },
+   "foot": {
+    "y": 753,
+    "h": 131
+   },
+   "eintraege": 16,
+   "knoepfe": 17,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -183,
+   "navScroll": 207,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-teamleiter-1440x900-avant.png"
+  },
+  "1440x900:verwaltung": {
+   "W": 1440,
+   "H": 900,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 900,
+    "h": 900,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 735,
+    "h": 541,
+    "w": 248
+   },
+   "foot": {
+    "y": 753,
+    "h": 131
+   },
+   "eintraege": 12,
+   "knoepfe": 13,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -15,
+   "navScroll": 39,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-verwaltung-1440x900-avant.png"
+  },
+  "1440x900:kraftstoff": {
+   "W": 1440,
+   "H": 900,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 900,
+    "h": 900,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 735,
+    "h": 541,
+    "w": 248
+   },
+   "foot": {
+    "y": 753,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 69,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-kraftstoff-1440x900-avant.png"
+  },
+  "1440x900:material": {
+   "W": 1440,
+   "H": 900,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 900,
+    "h": 900,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 735,
+    "h": 541,
+    "w": 248
+   },
+   "foot": {
+    "y": 753,
+    "h": 131
+   },
+   "eintraege": 9,
+   "knoepfe": 10,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 111,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-material-1440x900-avant.png"
+  },
+  "1440x900:lohn": {
+   "W": 1440,
+   "H": 900,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 900,
+    "h": 900,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 735,
+    "h": 541,
+    "w": 248
+   },
+   "foot": {
+    "y": 753,
+    "h": 131
+   },
+   "eintraege": 11,
+   "knoepfe": 12,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 27,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-lohn-1440x900-avant.png"
+  },
+  "1440x900:unterkunft": {
+   "W": 1440,
+   "H": 900,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 900,
+    "h": 900,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 735,
+    "h": 541,
+    "w": 248
+   },
+   "foot": {
+    "y": 753,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 69,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-unterkunft-1440x900-avant.png"
+  },
+  "1920x1080:master": {
+   "W": 1920,
+   "H": 1080,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 1080,
+    "h": 1080,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 915,
+    "h": 721,
+    "w": 248
+   },
+   "foot": {
+    "y": 933,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -165,
+   "navScroll": 193,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-master-1920x1080-avant.png"
+  },
+  "1920x1080:chefin": {
+   "W": 1920,
+   "H": 1080,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 1080,
+    "h": 1080,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 915,
+    "h": 721,
+    "w": 248
+   },
+   "foot": {
+    "y": 933,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -185,
+   "navScroll": 213,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-chefin-1920x1080-avant.png"
+  },
+  "1920x1080:einsatzleiter": {
+   "W": 1920,
+   "H": 1080,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1080,
+    "h": 1080,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 915,
+    "h": 721,
+    "w": 248
+   },
+   "foot": {
+    "y": 933,
+    "h": 131
+   },
+   "eintraege": 14,
+   "knoepfe": 15,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 81,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-einsatzleiter-1920x1080-avant.png"
+  },
+  "1920x1080:teamleiter": {
+   "W": 1920,
+   "H": 1080,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1080,
+    "h": 1080,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 915,
+    "h": 721,
+    "w": 248
+   },
+   "foot": {
+    "y": 933,
+    "h": 131
+   },
+   "eintraege": 16,
+   "knoepfe": 17,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -3,
+   "navScroll": 27,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-teamleiter-1920x1080-avant.png"
+  },
+  "1920x1080:verwaltung": {
+   "W": 1920,
+   "H": 1080,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1080,
+    "h": 1080,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 915,
+    "h": 721,
+    "w": 248
+   },
+   "foot": {
+    "y": 933,
+    "h": 131
+   },
+   "eintraege": 12,
+   "knoepfe": 13,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 165,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-verwaltung-1920x1080-avant.png"
+  },
+  "1920x1080:kraftstoff": {
+   "W": 1920,
+   "H": 1080,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1080,
+    "h": 1080,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 915,
+    "h": 721,
+    "w": 248
+   },
+   "foot": {
+    "y": 933,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 249,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-kraftstoff-1920x1080-avant.png"
+  },
+  "1920x1080:material": {
+   "W": 1920,
+   "H": 1080,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1080,
+    "h": 1080,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 915,
+    "h": 721,
+    "w": 248
+   },
+   "foot": {
+    "y": 933,
+    "h": 131
+   },
+   "eintraege": 9,
+   "knoepfe": 10,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 291,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-material-1920x1080-avant.png"
+  },
+  "1920x1080:lohn": {
+   "W": 1920,
+   "H": 1080,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1080,
+    "h": 1080,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 915,
+    "h": 721,
+    "w": 248
+   },
+   "foot": {
+    "y": 933,
+    "h": 131
+   },
+   "eintraege": 11,
+   "knoepfe": 12,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 207,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-lohn-1920x1080-avant.png"
+  },
+  "1920x1080:unterkunft": {
+   "W": 1920,
+   "H": 1080,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1080,
+    "h": 1080,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 915,
+    "h": 721,
+    "w": 248
+   },
+   "foot": {
+    "y": 933,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 249,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-unterkunft-1920x1080-avant.png"
+  },
+  "1024x768t:master": {
+   "W": 1024,
+   "H": 768,
+   "coarse": true,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -477,
+   "navScroll": 505,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "on 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 32,
+   "bild": "nav-master-1024x768t-avant.png"
+  },
+  "1024x768t:chefin": {
+   "W": 1024,
+   "H": 768,
+   "coarse": true,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -497,
+   "navScroll": 525,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 32,
+   "bild": "nav-chefin-1024x768t-avant.png"
+  },
+  "1024x768t:einsatzleiter": {
+   "W": 1024,
+   "H": 768,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 14,
+   "knoepfe": 15,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -231,
+   "navScroll": 255,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 22,
+   "bild": "nav-einsatzleiter-1024x768t-avant.png"
+  },
+  "1024x768t:teamleiter": {
+   "W": 1024,
+   "H": 768,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 16,
+   "knoepfe": 17,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -315,
+   "navScroll": 339,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 24,
+   "bild": "nav-teamleiter-1024x768t-avant.png"
+  },
+  "1024x768t:verwaltung": {
+   "W": 1024,
+   "H": 768,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 12,
+   "knoepfe": 13,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -147,
+   "navScroll": 171,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 20,
+   "bild": "nav-verwaltung-1024x768t-avant.png"
+  },
+  "1024x768t:kraftstoff": {
+   "W": 1024,
+   "H": 768,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -63,
+   "navScroll": 87,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 18,
+   "bild": "nav-kraftstoff-1024x768t-avant.png"
+  },
+  "1024x768t:material": {
+   "W": 1024,
+   "H": 768,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 9,
+   "knoepfe": 10,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -21,
+   "navScroll": 45,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 17,
+   "bild": "nav-material-1024x768t-avant.png"
+  },
+  "1024x768t:lohn": {
+   "W": 1024,
+   "H": 768,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 11,
+   "knoepfe": 12,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -105,
+   "navScroll": 129,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 19,
+   "bild": "nav-lohn-1024x768t-avant.png"
+  },
+  "1024x768t:unterkunft": {
+   "W": 1024,
+   "H": 768,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 768,
+    "h": 768,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 603,
+    "h": 409,
+    "w": 248
+   },
+   "foot": {
+    "y": 621,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -63,
+   "navScroll": 87,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 18,
+   "bild": "nav-unterkunft-1024x768t-avant.png"
+  },
+  "1180x820t:master": {
+   "W": 1180,
+   "H": 820,
+   "coarse": true,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 820,
+    "h": 820,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 655,
+    "h": 461,
+    "w": 248
+   },
+   "foot": {
+    "y": 673,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -425,
+   "navScroll": 453,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "on 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 32,
+   "bild": "nav-master-1180x820t-avant.png"
+  },
+  "1180x820t:chefin": {
+   "W": 1180,
+   "H": 820,
+   "coarse": true,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 820,
+    "h": 820,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 655,
+    "h": 461,
+    "w": 248
+   },
+   "foot": {
+    "y": 673,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -445,
+   "navScroll": 473,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 32,
+   "bild": "nav-chefin-1180x820t-avant.png"
+  },
+  "1180x820t:einsatzleiter": {
+   "W": 1180,
+   "H": 820,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 820,
+    "h": 820,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 655,
+    "h": 461,
+    "w": 248
+   },
+   "foot": {
+    "y": 673,
+    "h": 131
+   },
+   "eintraege": 14,
+   "knoepfe": 15,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -179,
+   "navScroll": 203,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 22,
+   "bild": "nav-einsatzleiter-1180x820t-avant.png"
+  },
+  "1180x820t:teamleiter": {
+   "W": 1180,
+   "H": 820,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 820,
+    "h": 820,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 655,
+    "h": 461,
+    "w": 248
+   },
+   "foot": {
+    "y": 673,
+    "h": 131
+   },
+   "eintraege": 16,
+   "knoepfe": 17,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -263,
+   "navScroll": 287,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 24,
+   "bild": "nav-teamleiter-1180x820t-avant.png"
+  },
+  "1180x820t:verwaltung": {
+   "W": 1180,
+   "H": 820,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 820,
+    "h": 820,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 655,
+    "h": 461,
+    "w": 248
+   },
+   "foot": {
+    "y": 673,
+    "h": 131
+   },
+   "eintraege": 12,
+   "knoepfe": 13,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -95,
+   "navScroll": 119,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 20,
+   "bild": "nav-verwaltung-1180x820t-avant.png"
+  },
+  "1180x820t:kraftstoff": {
+   "W": 1180,
+   "H": 820,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 820,
+    "h": 820,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 655,
+    "h": 461,
+    "w": 248
+   },
+   "foot": {
+    "y": 673,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -11,
+   "navScroll": 35,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 18,
+   "bild": "nav-kraftstoff-1180x820t-avant.png"
+  },
+  "1180x820t:material": {
+   "W": 1180,
+   "H": 820,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 820,
+    "h": 820,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 655,
+    "h": 461,
+    "w": 248
+   },
+   "foot": {
+    "y": 673,
+    "h": 131
+   },
+   "eintraege": 9,
+   "knoepfe": 10,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 31,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 17,
+   "bild": "nav-material-1180x820t-avant.png"
+  },
+  "1180x820t:lohn": {
+   "W": 1180,
+   "H": 820,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 820,
+    "h": 820,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 655,
+    "h": 461,
+    "w": 248
+   },
+   "foot": {
+    "y": 673,
+    "h": 131
+   },
+   "eintraege": 11,
+   "knoepfe": 12,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -53,
+   "navScroll": 77,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 19,
+   "bild": "nav-lohn-1180x820t-avant.png"
+  },
+  "1180x820t:unterkunft": {
+   "W": 1180,
+   "H": 820,
+   "coarse": true,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 820,
+    "h": 820,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 655,
+    "h": 461,
+    "w": 248
+   },
+   "foot": {
+    "y": 673,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": -11,
+   "navScroll": 35,
+   "sideScroll": 0,
+   "klein": [
+    "side-suche no-print 248x40",
+    "tut-tor no-print 248x40",
+    "on 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40",
+    "BUTTON 248x40"
+   ],
+   "kleinN": 18,
+   "bild": "nav-unterkunft-1180x820t-avant.png"
+  },
+  "1920x1330:master": {
+   "W": 1920,
+   "H": 1330,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 1330,
+    "h": 1330,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1165,
+    "h": 971,
+    "w": 248
+   },
+   "foot": {
+    "y": 1183,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 65,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-master-1920x1330-avant.png"
+  },
+  "1920x1330:chefin": {
+   "W": 1920,
+   "H": 1330,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 1330,
+    "h": 1330,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1165,
+    "h": 971,
+    "w": 248
+   },
+   "foot": {
+    "y": 1183,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 65,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-chefin-1920x1330-avant.png"
+  },
+  "1920x1330:einsatzleiter": {
+   "W": 1920,
+   "H": 1330,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1330,
+    "h": 1330,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1165,
+    "h": 971,
+    "w": 248
+   },
+   "foot": {
+    "y": 1183,
+    "h": 131
+   },
+   "eintraege": 14,
+   "knoepfe": 15,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 331,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-einsatzleiter-1920x1330-avant.png"
+  },
+  "1920x1330:teamleiter": {
+   "W": 1920,
+   "H": 1330,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1330,
+    "h": 1330,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1165,
+    "h": 971,
+    "w": 248
+   },
+   "foot": {
+    "y": 1183,
+    "h": 131
+   },
+   "eintraege": 16,
+   "knoepfe": 17,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 247,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-teamleiter-1920x1330-avant.png"
+  },
+  "1920x1330:verwaltung": {
+   "W": 1920,
+   "H": 1330,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1330,
+    "h": 1330,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1165,
+    "h": 971,
+    "w": 248
+   },
+   "foot": {
+    "y": 1183,
+    "h": 131
+   },
+   "eintraege": 12,
+   "knoepfe": 13,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 415,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-verwaltung-1920x1330-avant.png"
+  },
+  "1920x1330:kraftstoff": {
+   "W": 1920,
+   "H": 1330,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1330,
+    "h": 1330,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1165,
+    "h": 971,
+    "w": 248
+   },
+   "foot": {
+    "y": 1183,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 499,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-kraftstoff-1920x1330-avant.png"
+  },
+  "1920x1330:material": {
+   "W": 1920,
+   "H": 1330,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1330,
+    "h": 1330,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1165,
+    "h": 971,
+    "w": 248
+   },
+   "foot": {
+    "y": 1183,
+    "h": 131
+   },
+   "eintraege": 9,
+   "knoepfe": 10,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 541,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-material-1920x1330-avant.png"
+  },
+  "1920x1330:lohn": {
+   "W": 1920,
+   "H": 1330,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1330,
+    "h": 1330,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1165,
+    "h": 971,
+    "w": 248
+   },
+   "foot": {
+    "y": 1183,
+    "h": 131
+   },
+   "eintraege": 11,
+   "knoepfe": 12,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 457,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-lohn-1920x1330-avant.png"
+  },
+  "1920x1330:unterkunft": {
+   "W": 1920,
+   "H": 1330,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1330,
+    "h": 1330,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1165,
+    "h": 971,
+    "w": 248
+   },
+   "foot": {
+    "y": 1183,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 499,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-unterkunft-1920x1330-avant.png"
+  },
+  "2560x1440:master": {
+   "W": 2560,
+   "H": 1440,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 1440,
+    "h": 1440,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1275,
+    "h": 1081,
+    "w": 248
+   },
+   "foot": {
+    "y": 1293,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 195,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-master-2560x1440-avant.png"
+  },
+  "2560x1440:chefin": {
+   "W": 2560,
+   "H": 1440,
+   "coarse": false,
+   "mvs": true,
+   "side": {
+    "y": 0,
+    "u": 1440,
+    "h": 1440,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1275,
+    "h": 1081,
+    "w": 248
+   },
+   "foot": {
+    "y": 1293,
+    "h": 131
+   },
+   "eintraege": 19,
+   "knoepfe": 26,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 175,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-chefin-2560x1440-avant.png"
+  },
+  "2560x1440:einsatzleiter": {
+   "W": 2560,
+   "H": 1440,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1440,
+    "h": 1440,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1275,
+    "h": 1081,
+    "w": 248
+   },
+   "foot": {
+    "y": 1293,
+    "h": 131
+   },
+   "eintraege": 14,
+   "knoepfe": 15,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 441,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-einsatzleiter-2560x1440-avant.png"
+  },
+  "2560x1440:teamleiter": {
+   "W": 2560,
+   "H": 1440,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1440,
+    "h": 1440,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1275,
+    "h": 1081,
+    "w": 248
+   },
+   "foot": {
+    "y": 1293,
+    "h": 131
+   },
+   "eintraege": 16,
+   "knoepfe": 17,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 357,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-teamleiter-2560x1440-avant.png"
+  },
+  "2560x1440:verwaltung": {
+   "W": 2560,
+   "H": 1440,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1440,
+    "h": 1440,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1275,
+    "h": 1081,
+    "w": 248
+   },
+   "foot": {
+    "y": 1293,
+    "h": 131
+   },
+   "eintraege": 12,
+   "knoepfe": 13,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 525,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-verwaltung-2560x1440-avant.png"
+  },
+  "2560x1440:kraftstoff": {
+   "W": 2560,
+   "H": 1440,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1440,
+    "h": 1440,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1275,
+    "h": 1081,
+    "w": 248
+   },
+   "foot": {
+    "y": 1293,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 609,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-kraftstoff-2560x1440-avant.png"
+  },
+  "2560x1440:material": {
+   "W": 2560,
+   "H": 1440,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1440,
+    "h": 1440,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1275,
+    "h": 1081,
+    "w": 248
+   },
+   "foot": {
+    "y": 1293,
+    "h": 131
+   },
+   "eintraege": 9,
+   "knoepfe": 10,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 651,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-material-2560x1440-avant.png"
+  },
+  "2560x1440:lohn": {
+   "W": 2560,
+   "H": 1440,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1440,
+    "h": 1440,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1275,
+    "h": 1081,
+    "w": 248
+   },
+   "foot": {
+    "y": 1293,
+    "h": 131
+   },
+   "eintraege": 11,
+   "knoepfe": 12,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 567,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-lohn-2560x1440-avant.png"
+  },
+  "2560x1440:unterkunft": {
+   "W": 2560,
+   "H": 1440,
+   "coarse": false,
+   "mvs": false,
+   "side": {
+    "y": 0,
+    "u": 1440,
+    "h": 1440,
+    "w": 280
+   },
+   "nav": {
+    "y": 194,
+    "u": 1275,
+    "h": 1081,
+    "w": 248
+   },
+   "foot": {
+    "y": 1293,
+    "h": 131
+   },
+   "eintraege": 10,
+   "knoepfe": 11,
+   "zeileMin": 40,
+   "zeileMax": 40,
+   "schrift": 13.5,
+   "vide": 609,
+   "navScroll": 0,
+   "sideScroll": 0,
+   "klein": [],
+   "kleinN": 0,
+   "bild": "nav-unterkunft-2560x1440-avant.png"
+  }
+ }
+}
