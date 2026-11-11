@@ -25,7 +25,7 @@ import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleite
 import { sidFuer } from "../../lib/schichtId.js";
 import { dayDate } from "../../lib/dates.js";
 import { sichtBeobachten } from "../../lib/sichtBeobachten.js";   // REV 14
-import { lnRecMitInhalt } from "../ln/logic.js";
+import { lnRecMitInhalt, lnRecAkzeptiert } from "../ln/logic.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
 import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js"; import { nkSichtbarFuer, nkFuerBaustellen } from "../../lib/audit/nichtkonformitaeten.js"; import { schreibWacheFehler } from "../verwaltung/components/schreibWache.js";   // EXT-04 · PF2 · P016-F5
 
@@ -581,4 +581,19 @@ export function fotoBeiSichtLaden(el, fileId, laden, onDatei, { IO, marge = "300
 export async function fotoOeffnen(datei, fileId, laden, online = true) {
   if (datei) return { datei, fehler: "" };
   return dateiLaden(laden, fileId, online);
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · BA-06 T1 — UN JOUR DÉJÀ GEPRÜFT NE FAIT PLUS ÉCHOUER LE DÉPÔT.
+//  La porte `lnHochladen` (ln/managementRepository.js, rev-ln P092-3) refuse
+//  de remplacer un LN accepté sans `ersetzenBestaetigt`. Le Postfach dépose sur
+//  N cases : il sépare d'abord celles qui portent un LN accepté (à confirmer)
+//  des cases libres. La porte reste juge ; ceci ne fait que préparer la question.
+// ------------------------------------------------------------
+export const lnZielKey = (z) => `${z.weekTag}|${z.bi}|${(z.tage || [])[0]}`;
+export function lnZieleTeilen(ziele, lnState) {
+  const ln = lnState && typeof lnState === "object" ? lnState : {};
+  const geprueft = []; const frei = [];
+  for (const z of ziele || []) (lnRecAkzeptiert(ln[lnZielKey(z)]) ? geprueft : frei).push(z);
+  return { geprueft, frei };
 }
