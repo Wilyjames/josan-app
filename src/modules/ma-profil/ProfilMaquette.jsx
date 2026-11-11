@@ -175,10 +175,14 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
   };
   const feld = (ref, v) => { try { if (ref.current) ref.current.value = v; } catch { /* démonté */ } };
   const saveStart = () => { const v = clean(refA.current ? refA.current.value : ""); if (v !== (me.start || "")) speichern({ start: v }, "Startpunkt aktualisiert — Stammdaten angepasst ✓", () => feld(refA, me.start || "")); };
-  const saveTel = () => { const v = normTel(refT.current ? refT.current.value : ""); if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓", () => feld(refT, formatTel(me.tel))); };
+  // P010-3 : une saisie non vide qui n'est pas un numéro (6 à 15 chiffres, E.164) est refusée, rien n'est écrit ; vider reste possible.
+  const telUngueltig = (roh, v) => String(roh || "").trim() !== "" && (v.length < 6 || v.length > 15);
+  const saveTel = () => { const roh = refT.current ? refT.current.value : ""; const v = normTel(roh); if (telUngueltig(roh, v)) { markBad("pdT"); return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"), "warn"); } if (v !== (me.tel || "")) speichern({ tel: v }, "Telefon aktualisiert — Stammdaten angepasst ✓", () => feld(refT, formatTel(me.tel))); };
   const saveGeb = () => { const v = gebV == null ? (me.geburtstag || "") : gebV; if (v !== (me.geburtstag || "")) speichern({ geburtstag: v }, "Geburtstag gespeichert — wir denken an dich!", () => setGebV(null)); };
   const saveNotfall = () => {
-    const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(refNfT.current ? refNfT.current.value : "");
+    const rohT = refNfT.current ? refNfT.current.value : "";
+    const n = clean(refNfN.current ? refNfN.current.value : ""), t = normTel(rohT);
+    if (telUngueltig(rohT, t)) { markBad("nfT"); return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"), "warn"); }
     if (n !== (me.notfallName || "") || t !== (me.notfallTel || "")) speichern({ notfallName: n, notfallTel: t }, "Notfallkontakt gespeichert", () => { feld(refNfN, me.notfallName || ""); feld(refNfT, me.notfallTel || ""); });
   };
   // ---------- Verfügbarkeit (AV-01) ----------
