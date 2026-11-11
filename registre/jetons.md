@@ -10,6 +10,10 @@ src/legacy/App.jsx (22520) · src/styles.js (21440) · src/lib/roles.js (1901) �
 
 ## Numéros de migration
 Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Neufs : A 20261111400000–409999 · M1 410000–419999 · M2 420000–429999. Libres anciens : 20261110110600, 20261110110800.
+| numéro | pour | sujet | donné |
+|---|---|---|---|
+| 20261111400000 | A (train 30) | réservé : semis de la matrice des droits, clé state:warueck (si l'enquête le confirme) | 11.11 04:05Z |
+| 20261111400100 | A.q-waechter | F-S4 : 13 fonctions lisent current_date (suite décision 32) | 11.11 04:05Z |
 
 ## Poses en prod par A (délégation de Wilfrid du 11.11)
 | numéro | staging | prod | train |
