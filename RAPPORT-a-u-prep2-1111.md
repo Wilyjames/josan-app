@@ -1,0 +1,30 @@
+# RAPPORT A.u-prep2 — préparateur App.jsx (parcours 051–100 + Vidéo)
+
+Branche `a/u-prep2-1111`, depuis `origin/claude/coord-trains-27-28-pamhni` 2a8b95bc09. App.jsx, styles.js, roles.js : jamais touchés.
+`wc -l` : src/legacy/App.jsx 22520 · src/styles.js 21440 · src/lib/roles.js 1901.
+
+## Fait
+- Relu (ligne « cause » de chaque faute qui nomme App.jsx) : les 50 rapports 051–100 (090 sauté) et `video-ma/Defauts-vus-dans-l-app.md`. Chaque faute est croisée avec le rapport du Lot C (§2 et file), les fautes d'A.u-app2, les refus de REPRISE §6 et les 35 décisions. Détail : `PATCHS-APPJSX/INDEX.md`.
+- Constat : sur 051–100, presque toutes les fautes d'App.jsx sont déjà CORRIGÉES par le Lot C ou dans sa file (A.u-app1). Restaient non préparées : P100-12, P100-13, et le défaut Vidéo n°28.
+- Trois patchs prêts : `PATCHS-APPJSX/P100-12.md` (l.4804, 4958, 5619), `P100-13.md` (l.3601, 3608), `VIDEO-28.md` (l.20775). Lignes identiques sur la base et sur `a/u-app1-1111` (le Lot C n'y a pas touché). On remplace, on n'insère pas : 6 lignes pour 6.
+
+## Bancs (codes de sortie nus)
+`src/__tests__/u-prep2-1111/` — socle `_app.js` (repris du Lot C, variable `UPREP2_APP`).
+
+| banc | rouge base | rouge app1 | vert base corrigée | vert app1 corrigée |
+|---|---|---|---|---|
+| p100-12-suche-person-ein-verlaufseintrag.rouge.test.js | 1 | 1 | 0 | 0 |
+| p100-13-passwort-fenster-escape.rouge.test.js | 1 | 1 | 0 | 0 |
+| video-28-push-frage-nicht-gefahr.rouge.test.js | 1 | 1 | 0 | 0 |
+
+Les trois ensemble : App.jsx du dépôt → 1 (4 rouges voulus, 6 témoins verts) ; copies corrigées → 0 (10/10). Copies corrigées fabriquées hors dépôt (scratchpad), 22520 lignes, syntaxe JSX validée (`transformWithOxc`).
+Non joué : la passe complète des bancs du dépôt sur une App.jsx corrigée (elle exige d'écrire App.jsx : au porteur) ; aucune preuve navigateur.
+
+## Tranché sans Wilfrid
+- P100-13 : écoute Échap sur `window` (comme App.jsx:21935) plutôt que `onKeyDown` sur le fond proposé par le parcours — le fond n'a pas le focus à l'ouverture.
+- P100-12 : ref neuve sur la ligne 4804 plutôt que réarmer `ortErsetzenNaechst` (il faudrait insérer) ; la marque ne se pose que si l'on change d'écran. Par analogie avec le Wortlaut 454.
+- VIDEO-28 : `gefahr:false`, par analogie avec P095-F3 (Lot C) et la clause 460.
+- P081-D1 écartée : ouvrirait un droit que le serveur ne donne pas.
+
+## POINT D'ARRÊT
+Lot 1 rendu (3 patchs). Reste : VIDEO-8 à instruire (cible de « Gesendet » à lire au navigateur) ; défauts Vidéo non localisés n°2, 4, 5, 15, 17, 22, 23, 26, 29, 30 (passage navigateur nécessaire pour dire s'ils sont dans App.jsx) ; puis toute faute que le chef distribuera.
