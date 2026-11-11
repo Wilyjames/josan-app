@@ -30,7 +30,7 @@ vi.mock("@supabase/supabase-js", async () => (await import("../w4/_pglite-rest.j
 const ADMIN = "00000000-0000-4000-8000-0000e1190001";
 const KEY = "state:dokumente";
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 /** Le service (sans claims) : la Notbremse ne le juge pas. */
 const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); await G.db.query("select set_config('request.jwt.claims', '', false)"); return p ? (await G.db.query(text, p)).rows : G.db.exec(text); };
 const dok = (i, extra = {}) => ({ id: "dok-" + i, wurzel: "dok-" + i, version: 1, modellVersion: 1, vorlage: "JOS-QM-CL-BAU-001",
@@ -98,11 +98,11 @@ describe("EXT-19 · le client face à la Notbremse", () => {
 
   it("② sEntfernen retire exactement les ids nommés ; la porte passe juste après", async () => {
     await serverSetzen(docs(0, 8));
-    let liste = await S.sGet(KEY, []);
+    await S.sGet(KEY, []);   // la lecture d'avant le retrait (elle pose la base lue), son résultat ne sert pas
     const r = await S.sEntfernen(KEY, ["dok-2", "dok-5", "gibt-es-nicht"]);
     expect(r).toMatchObject({ ok: true });
     expect((await zeile()).liste.map((d) => d.id)).toEqual(docs(0, 8).map((d) => d.id).filter((i) => i !== "dok-2" && i !== "dok-5"));
-    liste = await S.sGet(KEY, []);
+    const liste = await S.sGet(KEY, []);
     const neu = dok(3, { zustand: "gesendet" });
     await S.sSet(KEY, liste.map((d) => (d.id === neu.id ? neu : d)), { dok: neu });
     expect((await zeile()).liste.find((d) => d.id === "dok-3").zustand).toBe("gesendet");

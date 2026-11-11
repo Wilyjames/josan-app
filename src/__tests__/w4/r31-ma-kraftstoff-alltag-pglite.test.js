@@ -72,7 +72,7 @@ beforeAll(async () => {
 }, 300000);
 afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) await G.db.close(); });
 
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 // 29.10.2026 · K4-ALTZWEIGE (Koordinator #43 6494041611) — depuis P20 (fc76d0401) le
 // semis arrive par import() au premier passage : on attend l'ÉVÉNEMENT (la pièce
 // du MA au registre), 10 s au plus, au lieu d'une seconde fixe. Sans passage de

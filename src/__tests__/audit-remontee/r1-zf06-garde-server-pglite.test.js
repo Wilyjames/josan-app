@@ -26,7 +26,7 @@ const WOCHE = { blocks: [{ p: [
   [null, ["100", "Anna Muster", "", "", "m-1"]],
   [null, ["100", "Bert Beispiel", "", "", "m-2"]] ] }] };
 const roh = async (t, p) => (await G.db.query(t, p)).rows;
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 const serverWert = async () => { await ruhe(); return JSON.parse((await roh("select value from public.app_state where key = $1", [KEY]))[0].value); };
 const ls = new Map();
 const online = (an) => vi.stubGlobal("navigator", { onLine: an });
@@ -96,7 +96,7 @@ describe("ZF-06 verdict · l'Einsatzleitung efface une rangée, state:ist suit a
       await serverSetzen({ [K_MA]: { von: "07:00", bis: "19:00", st: "ok", ts: "t" }, [K_ANDERER]: { von: "07:00", bis: "13:00", st: "ok", ts: "t", ...extra } });
       await planSetzen(NACH_LOESCHUNG);   // v3 : le plan d'abord (l'App attend l'écriture de la semaine)
       ls.clear(); online(true);
-      const S = await tab();
+      await tab();
       const { zeileEinsatzSpeicherNachziehen } = await import("../../lib/zeileEinsatzNachziehen.js");
       const r = await zeileEinsatzSpeicherNachziehen(WT, 0, 0, { planWarten: async () => {} });
       const wert = await serverWert();

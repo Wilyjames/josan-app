@@ -26,7 +26,7 @@ const MIGRATION = "20261029160100_r33_chatindex_serverseitig.sql";
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
 // le harnais REST joue sous `authenticated` sur la même connexion : les gestes
 // d'administration attendent que ses lectures de fond se taisent.
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 const admin = async (text) => { await ruhe(); await G.db.exec("reset role; " + text); };
 const index = async (k = "state:chatindex") => { const r = await roh("select value, version from public.app_state where key = $1", [k]); return r.length ? { ids: JSON.parse(r[0].value), v: Number(r[0].version) } : null; };
 const fadenAlsMa = async (konvId, messages) => {
