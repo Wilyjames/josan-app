@@ -41,7 +41,7 @@ import { satzAbholen } from "../../../lib/planung/satzPost.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { zwillingBlaseLesen } from "../zwillingBlase.js";
 // M1.ba-02 · F-BA02-01 : la Sollbesetzung manquante entre dans « Zu tun » (même règle que le rouge du plan).
-import { sollLueckenDerWoche } from "../sollZuTun.js";
+import { sollLueckenDerWoche, abgelehnteDerWoche } from "../sollZuTun.js";
 
 /** Ce que la phrase n'a pas dit, en mots. Des clés que `tt()` traduit. */
 const SATZ_FEHLT = {
@@ -62,6 +62,9 @@ const isoAus = (week, d) => { try { return isoDay(dayDate(week.monday, d)); } ca
 export default function PlanungsPanel({
   week = null, ctxFuer = null, gewichte = null, stammdaten = null, tuerKontext = null,
   sprache = "de", nurLesen = false,
+  // F-BA02-02 (M1.ba-02) : le statut de confirmation de chaque Schicht
+  // (`useBestaetigung(week).statusVon` chez l'hôte). Absent : rien ne change.
+  statusVon = null,
   onUebernehmen = null, onZuruecknehmen = null,
   // Lot G : l'hôte ouvre sa saisie groupée des adresses. Sans ce fil, la file
   // se LIT et ne propose pas de geste : un bouton sans porte serait un geste mort.
@@ -129,8 +132,16 @@ export default function PlanungsPanel({
 
   // « Zu tun » se lit sur la semaine affichée : il suit chaque écriture.
   const medTakt = medizinStand(); const liste = useMemo(   // B2 tour 2 : la réponse du serveur (planbar_medizinisch) refait la liste
-    () => { void medTakt; return zuTun({ week, stammdaten, tuerKontext, t: tt }); },
-    [week, stammdaten, tuerKontext, medTakt],
+    () => { void medTakt; const l = zuTun({ week, stammdaten, tuerKontext, t: tt });
+      // F-BA02-02 : la Schicht refusée attend son remplaçant ; une ligne déjà
+      // nommée par la porte (même bi|pi|d) n'est pas comptée deux fois.
+      const ab = l.gemessen ? abgelehnteDerWoche(week, statusVon, tt) : [];
+      if (!ab.length) return l;
+      const schon = new Set(l.punkte.map((x) => `${x.bi}|${x.pi}|${x.d}`));
+      const punkte = [...l.punkte, ...ab.filter((x) => !schon.has(`${x.bi}|${x.pi}|${x.d}`))]
+        .sort((a, b) => (a.d - b.d) || (a.bi - b.bi) || (a.pi - b.pi));
+      return { ...l, punkte, zahl: { ...(l.zahl || {}), tuer: punkte.filter((x) => x.art === ZU_TUN.TUER).length } }; },
+    [week, stammdaten, tuerKontext, medTakt, statusVon],
   );
   // F-BA02-01 : sans elle, « 3 × 100 SI » avec un seul SI disait « nichts offen ».
   const sollLuecken = useMemo(() => sollLueckenDerWoche(week), [week]);
