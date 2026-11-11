@@ -320,5 +320,5 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-zero : reste fiche/qui perd quoi/chemins → a/l-zero-4-1111, puis archivage.
 
 ## 21:41Z
-- l-zero-3 complément @a8436271b5 (fiche, qui perd quoi, chemins client) relu, relayé. lohn + projektmanager perdent les factures manuelles une fois EIN : à confirmer par A.
+- l-zero-3 complément @4d0f26290a (fiche, qui perd quoi, chemins client) relu, relayé. lohn + projektmanager perdent les factures manuelles une fois EIN : à confirmer par A.
 - l-zero ARCHIVÉE (poste fini). Vivantes : l-refus (lot 5 + fusion l-zero-3), q-waechter (q-waechter-3).
