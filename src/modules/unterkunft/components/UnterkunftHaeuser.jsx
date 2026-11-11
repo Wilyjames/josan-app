@@ -481,7 +481,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
               <div className="uk-fakten">
                 {u.adresse && <span>📍 {u.adresse}</span>}
                 {u.baustelle && <span>🏗 {u.baustelle}</span>}
-                {u.entfernungKm ? <span>🌍 {u.entfernungKm} km</span> : null}
+                {u.entfernungKm ? <span>🌍 {String(u.entfernungKm).replace(".", ",")} km</span> : null}
                 {(zeitraum.von || zeitraum.bis) && <span>📄 {tt("Vertrag")} {zeitraum.von || "…"} → {zeitraum.bis || tt("offen")}</span>}
                 {u.plaetze > 0 ? <span>🛏 {bilanz.frei} {tt("Plätze frei")}</span> : null}
                 {u.kontakt && <span>☎ {u.kontakt}</span>}
