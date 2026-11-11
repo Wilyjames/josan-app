@@ -33,7 +33,13 @@ const zeit = async (fn, n = 5) => { let best = Infinity; for (let i = 0; i < n; 
 
 beforeAll(async () => {
   expect(migrationsListe()).toContain(MIG);
-  db = await weltAufbauen({ ohne: [MIG] });
+  // Décision zéro-rouge (M2.fix-s11-12) : le monde « avant » est celui de la prod au 10.11 — sans MIG ET sans
+  // les migrations POSTÉRIEURES qui redéfinissent glocke_meldungen (S-KOMM-07 423100, banc propre m2-s-komm/lot2).
+  // Liste calculée, pas écrite : une prochaine redéfinition ne casse plus la garde md5. Toutes les autres migrations restent.
+  const SPAETER = migrationsListe().filter((f) => f > MIG
+    && /function\s+public\.glocke_meldungen\s*\(/i.test(fs.readFileSync(path.join(process.cwd(), "supabase", "migrations", f), "utf8")));
+  expect(SPAETER, "423100 redéfinit glocke_meldungen après MIG").toContain("20261111423100_s_komm_glocke_meldungen_adressen_index.sql");
+  db = await weltAufbauen({ ohne: [MIG, ...SPAETER] });
   await db.query("update public.profiles set drole = 'verwaltung' where id = $1", [id("eva")]);   // Eva : le droit médical (dokumente.medizinisch.select) — elle voit les pièces, Tom (teamleiter) non
   vorher = (await db.query(META, ["public.glocke_meldungen(text[])"])).rows[0];
   // l'ancien corps, gardé sous un autre nom (mêmes attributs)

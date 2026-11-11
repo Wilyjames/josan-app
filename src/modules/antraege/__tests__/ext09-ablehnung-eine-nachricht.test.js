@@ -16,7 +16,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js";
+import { abwesenheitWirkung, nachrichtEinfuegen } from "../../abwesenheit/wirkung.js";   // u-app1-d : setStatus pose le refus par nachrichtEinfuegen (P095-F2)
 import { frischerWert } from "../../../lib/bugs947/frischerWert.js";
 
 const SRC = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
@@ -52,7 +52,7 @@ async function ablehnen({ dazwischen = null } = {}) {
       return { ok: true, antrag: ANTRAG, antraege: [neu] };
     } },
     setAntraege: async () => true,
-    abwesenheitWirkung,
+    abwesenheitWirkung, nachrichtEinfuegen,
     wirkungKontext: () => ({ data, akteur: "GF", sage: () => {},
       setMsgs: (f) => setMsgs((alt) => f(alt === undefined ? msgsRender : alt)) }),
     ANTRAG_META: { urlaub: { label: "Urlaub / Abwesenheit" } },
