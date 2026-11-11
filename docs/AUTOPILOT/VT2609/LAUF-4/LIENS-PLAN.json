@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T10:02:59.999Z",
+ "erzeugtAm": "2026-11-11T10:05:40.747Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7881
+   "gestes": 7882
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -27,8 +27,8 @@
   "liens": 5100,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7881,
-  "gestesPorteurs": 5849,
+  "gestes": 7882,
+  "gestesPorteurs": 5850,
   "liensOuverts": 5100,
   "liensFermes": 934,
   "liensSansGeste": 0,
@@ -36,7 +36,7 @@
   "portesEcriture": 581,
   "chaines": 17,
   "portesCiteesInconnues": 53,
-  "lectures": 13865,
+  "lectures": 13866,
   "ancresIntrouvables": 216
  },
  "parJour": {
@@ -87588,6 +87588,24 @@
      ]
     },
     {
+     "id": "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.stornieren#kontrolle",
+     "tor": "unterkunftVertragRepository.stornieren",
+     "akteur": "unterkunft",
+     "deckt": [
+      "lien:unterkunftVertragRepository.stornieren>kv:state:eventlog",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
+      "lien:unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+      "lien:unterkunftVertragRepository.stornieren>lokal:josan.glocke.warteschlange",
+      "lien:unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:app_state",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:kv_dateien_stand",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:notifications",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:papierkorb",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:rechte_katalog",
+      "lien:unterkunftVertragRepository.stornieren>tabelle:role_permissions"
+     ]
+    },
+    {
      "id": "2026-12-04|unterkunft|ohne-m2|unterkunftZahlungRepository.klaerung#kontrolle",
      "tor": "unterkunftZahlungRepository.klaerung",
      "akteur": "unterkunft",
@@ -91858,6 +91876,17 @@
     "unterkunftRepository.nachfassBestaetigen>tabelle:papierkorb",
     "unterkunftRepository.nachfassBestaetigen>tabelle:rechte_katalog",
     "unterkunftRepository.nachfassBestaetigen>tabelle:role_permissions",
+    "unterkunftVertragRepository.stornieren>kv:state:eventlog",
+    "unterkunftVertragRepository.stornieren>kv:state:notifv2",
+    "unterkunftVertragRepository.stornieren>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.stornieren>lokal:josan.glocke.warteschlange",
+    "unterkunftVertragRepository.stornieren>lokal:verlauf:offen",
+    "unterkunftVertragRepository.stornieren>tabelle:app_state",
+    "unterkunftVertragRepository.stornieren>tabelle:kv_dateien_stand",
+    "unterkunftVertragRepository.stornieren>tabelle:notifications",
+    "unterkunftVertragRepository.stornieren>tabelle:papierkorb",
+    "unterkunftVertragRepository.stornieren>tabelle:rechte_katalog",
+    "unterkunftVertragRepository.stornieren>tabelle:role_permissions",
     "unterkunftZahlungRepository.klaerung>kv:state:eventlog",
     "unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
     "unterkunftZahlungRepository.klaerung>lokal:verlauf:offen",
