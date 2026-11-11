@@ -57,7 +57,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // rougit, et personne ne voit que la traduction n'a jamais ete demandee.
 // Toute la maison importe `tt` (MonatsAbschluss.jsx l.13) ; on s'aligne.
 import { tt } from "../../../i18n.js";
-import { anrufHref } from "../../../lib/kontakt.js"; import { neueTechnischeId } from "../../../lib/elementSid.js";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
+import { anrufHref } from "../../../lib/kontakt.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre ecrans, sans JSX :
 // l'hote est monte une fois par App.jsx, ce fichier ne fait que demander.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
@@ -69,7 +69,7 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // part parce qu'il a sa propre densite : le melanger a ce fichier aurait rendu
 // les deux illisibles.
 import NachweisPanel from "./NachweisPanel.jsx";
-import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { neueTechnischeId } from "../../../lib/elementSid.js";   // LOT C (11.11.2026) : « h » + Date.now() se calculait pareil sur deux appareils
 import {
   KONTAKT_ARTEN, HINWEIS_KATEGORIEN, EIGENTUM_WERT,
   EINWEISUNG_LABEL, KONTAKT_LABEL, KATEGORIE_LABEL, EIGENTUM_LABEL,
