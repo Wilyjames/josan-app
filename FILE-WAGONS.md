@@ -1180,3 +1180,77 @@ corrigée et `a/lot-d-feld-merge-1111` n'a pas bougé depuis 01:19Z ; modèle
 dépôt** : aucun objet de ce nom dans l'arbre du wagon ni à la racine. Référence de registre, pas
 de code : je ne peux pas la trancher par git et je ne la tiens pas pour un empêchement de fonte,
 la fonte étant propre. Au porteur ou au chef de dire ce qu'elle exige.
+
+## §46 — DELTA 32b sur la base `a/fix32a-1111 @4d5b4ea993` (corps : rendus-a-file/delta-32b-4d5b4ea993.md)
+
+Nouvelle base = `6a865cb45e` + un commit (fix32a papierkorb : `20261111302000` **non posée**
+modifiée + trois bancs). Elle ne touche aucun wagon de la file ; aucun verdict du §45 ne bouge,
+sauf un chiffre (ci-dessous). Second lot du chef mesuré : seize wagons en tout.
+
+**Huit wagons propres à insérer, six têtes en surensemble des précédentes** : rev-bestaetigung
+c18ad50fc6 → **084eef741a** (n°3) · rev-durchfuehrung → **74b50e79c4** · rev-abschluss →
+**61c791bdf9** · rev-ketten → **a463de00aa** · l-revue-c lot 3 → **40c55fa8a4** (lot 4) ·
+c-lohn1 **735d19d661** ⊃ `116d996553` (un seul objet à prendre). Neufs et propres :
+c-dokumentation **83e89a1ad2**, c-components **04b09ef22d**. Tous PROPRE, zéro migration.
+
+**RECTIFICATIF DE MA PROPRE DEMANDE — lot L : pas 74 mais 76.** `mig32-pret` porte le banc
+c-eventlog ⑤ de 73 à 75 (son commit `83f363c781`). Lu aux trois endroits : base `n: 73`,
+mig32-pret `n: 75`, lot L `n: 73` → avec le déclencheur du lot L, **`n: 76`**, et quatre
+déclencheurs à nommer (`trg_17_unterkunft_monat_garde`, `trg_99z_app_state_stempel`,
+`trg_99_app_state_datei_vorkommen`, `trg_16_dispoprofile_fremd_fest`). Envoyé en URGENT à
+M1.lot-l1 (`rendus-a-file/rect-32b-lot-l-n76.md`) : nos messages s'étaient croisés, la faute est
+à moi. Règle 19 au LISEZ-MOI.
+
+**mig32-pret `24fe7be6a5` : PROPRE, mais il RÉADMET s-realtime.** 49 commits, 58 fichiers,
+14 migrations (421700–421940, 423400–423420, 424010, **426000**, 426100, 426200) : c'est
+l'assemblage M2 (s-index, s-droits, s-edge, s-paie, s-komm, s-realtime, s-chantier-2). `426000`
+appartient à s-realtime, SORTI du 32 par `72e4a2e5ea` faute de nommer `trg_99z_app_state_stempel`
+dans c-eventlog ⑤ ; sonde de contenu : **FONDU, contenu présent** dans mig32-pret, et
+`83f363c781` **répare exactement cette faute**. Ce n'est donc pas une contamination accidentelle
+mais une réadmission réparée — **la décision revient au chef**, c'est son retrait.
+mig32-pret et s-chantier-2 **ne se contiennent pas** : mig32-pret a fondu s-chantier-2 au hash du
+bus `d9fcaa54ef`, la tête `f49ad52daa` apporte un commit de plus (**421950**, index FK) ;
+37 fichiers communs, merge entre les deux PROPRE → mig32-pret d'abord, `f49ad52daa` ensuite.
+
+**lot-c-sid `c675861807` : copie PÉRIMÉE de 107000 — la faute du lot D, en silence.** 216 commits
+devant, 282 fichiers, `src/legacy/App.jsx` 154+/154−, migrations 107000 et 208000.
+`20261111107000_lot_g_nummer_ziehen.sql` existe en **deux blobs** : lot G `e67b710ac0`, lot-c-sid
+`98a98c4569`, diff = **13 lignes ôtées, zéro ajoutée**. Ce qui manque chez lot-c-sid est le bloc
+`insert into public.tabellen_klassen (…) values` pour `nummern_domaenen`, `nummern_zaehler`,
+`nummern_vergaben`, ajouté par le lot G « avant la pose, décision M2 11:34Z » pour la garde ①
+wache1 — **mot pour mot la faute qui a fait sortir le lot D** (104000 sans la classe de
+`kv_feld_merge_regeln` / `_hinweise`). Si la copie de lot-c-sid gagne, 107000 repose sans ses
+classes et wache1 ① retombe au rouge **sans qu'aucun conflit ne le signale sur ce fichier**.
+107000 n'est ni en prod ni dans la base : §7 est sauf, c'est une copie périmée.
+**Verdict : la version du lot G gagne ; lot-c-sid rebase et laisse tomber sa copie.**
+Par ailleurs lot-c-sid × lot G ont **un** conflit réel, `src/modules/lohn/klaerung.js` (plus le
+registre) ; les trois `docs/schalter/*` communs fusionnent proprement.
+
+**c-lohn1 : je LÈVE mon blocage §5.** Les deux fichiers que j'avais demandés
+(`lohn-buero-freigabe-tueren.md`, `lohn-buero-korrektur-uhr.md`) n'existent toujours pas et
+`f2-gruppe8-lohn-buero.md` ne cite ni l'une ni l'autre clé — mais le wagon apporte
+`docs/schalter/lohn-c-lohn1-1111.md`, qui couvre **les deux** dans un tableau : l.19
+`lohn:buero_freigabe_tueren` (portée « Geste (Büro) », témoin `lohn1-buero-revue`), l.23
+`lohn:buero_korrektur_uhr` (portée **« Lohnbetrag »**, témoin
+`lohn1-p052-1-buero-korrektur-von-bis`, comportement AUS écrit). Les deux clés sont toujours dans
+`src/modules/lohn/buero.js` (l.1401, l.1408). §5 demande un interrupteur AUS documenté : c'est
+fait, dans un fichier au lieu de deux. **c-lohn1 `735d19d661` est PRÊT.**
+
+**HOTFIX-FLOTTE lib `ca89046c48`** : pas dans c-kraft `7b205162c8`, mais **dans**
+`m2/express-flotte-1111 157fc74581`. Il part par l'express M2, la file ne le voit pas. c-kraft
+reste sorti de la file (§45).
+
+**Ni contamination ni collision ailleurs** : la seule migration d'un sorti portée par quelqu'un est
+`426000` chez mig32-pret. Deux couples seulement ont un conflit réel (mig32-pret × lot L, qui est
+la signature du retrait du lot L, pas un conflit de code ; lot-c-sid × lot G). Les autres
+recouvrements fusionnent proprement : lot-c-sid × c-components (`OfflineLeiste.jsx`), lot-c-sid ×
+l-revue-c (`nichtkonformitaeten.js`), c-dokumentation × lot G (`dokumentation/repository.js`),
+c-components × lot G (`OfflineLeiste.jsx`).
+
+**Ordre proposé.** Devant, sans migration : cueillette `970706d356` (cherry-pick) ·
+rev-bestaetigung `084eef741a` · c-ketten `a463de00aa` · c-abschluss `61c791bdf9` ·
+c-durchfuehrung `74b50e79c4` · c-dokumentation `83e89a1ad2` · c-antraege 2 `8f2c193b22` ·
+c-components `04b09ef22d` · l-revue-c `40c55fa8a4` · c-lohn1 `735d19d661` · l-woche `c59d957629`.
+Puis les migrations : mig32-pret `24fe7be6a5`, s-chantier-2 `f49ad52daa` (421950), rev-verlauf
+`a1b35206fd` (refonte). Derrière, ce qui attend un porteur : lot G `e4668b7f92`, lot-c-sid
+`c675861807`, lot L `d593353820`, lot D `ae368f2b0b`.

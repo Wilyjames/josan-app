@@ -115,3 +115,24 @@ cause tient ENCORE, parce qu'une base qui a bougé lève des retraits toute seul
 Corollaire de 9 : pour compter des déclencheurs, compter `create trigger … on public.<table>`,
 jamais les fichiers qui mentionnent la table — cinq `create trigger` chez le lot L, **un seul** sur
 `app_state`.
+
+## 19. Une demande envoyée se périme ; la rectifier est du travail, pas un aveu
+J'ai demandé à M1.lot-l1 `n: 74` dans c-eventlog ⑤, et dix minutes plus tard un second lot du chef
+faisait entrer `mig32-pret`, qui porte ce même banc de 73 à **75** : le compte juste était **76**,
+et quatre déclencheurs à nommer au lieu de deux. Nos messages s'étaient croisés.
+**Un chiffre rendu à un porteur dépend de la base ET des wagons qui le précèdent dans la file.**
+Quand la base ou la file bouge, relire ses propres demandes en vol et rectifier tout de suite, en
+URGENT, en disant que la faute est à soi — un porteur qui pose 74 perd un aller-retour, et le banc
+serait faux au vert. Corollaire : lire le chiffre aux TROIS endroits (base, wagon qui précède,
+wagon demandeur), jamais à deux.
+
+## 20. Deux wagons peuvent porter deux blobs d'une même migration non posée, sans conflit visible
+`20261111107000_lot_g_nummer_ziehen.sql` existait en deux versions : celle du lot G, et celle de
+lot-c-sid, **13 lignes plus courte** — il lui manquait le bloc `insert into tabellen_klassen` de la
+garde ① wache1, c'est-à-dire exactement la faute qui avait fait sortir le lot D. Aucun conflit ne
+le dit sur ce fichier : la fonte prend simplement un des deux blobs, et la garde retombe au rouge
+en silence.
+**Comparer les blobs (`git rev-parse <tete>:<chemin>`) de toute migration qu'au moins deux wagons
+ajoutent, et dire laquelle gagne.** Le tableau des migrations ajoutées le montre gratuitement : un
+même numéro sur deux lignes est le signal. Vérifier aussi qu'elle n'est pas posée (absente de la
+prod et de la base) avant de parler de §7 : une copie périmée n'est pas une réécriture.

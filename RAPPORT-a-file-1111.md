@@ -213,3 +213,24 @@ l'express flotte. **Fait.** Corps : `rendus-a-file/file-32b-ordonnee-6a865cb45e.
 · Non tranchable par git, remonté : `lauf500.familie10:312` n'est pas un chemin du dépôt.
 · Outil neuf : `outils-a-file/file32b.py <base> nom:hash …`. Règles 17 et 18 ajoutées au LISEZ-MOI.
 · Aucun geste staging ni prod, rien poussé hors `a/file-1111`.
+
+## POINT D'ARRÊT — delta 32b rendu (A.file)
+
+Second lot du chef mesuré contre `a/fix32a-1111 @4d5b4ea993` (= `6a865cb45e` + le fix32a
+papierkorb). Delta rendu : `rendus-a-file/delta-32b-4d5b4ea993.md`, résumé §46 de `FILE-WAGONS.md`.
+
+· Six têtes en surensemble remplacent celles du §45 ; c-dokumentation et c-components neufs ;
+  c-lohn1 `116d996553` ⊂ `735d19d661` (un seul objet).
+· **Rectificatif envoyé** : lot L n'est pas `n: 74` mais **`n: 76`**, quatre déclencheurs —
+  mig32-pret porte le banc de 73 à 75 avant lui. Règle 19.
+· **mig32-pret `24fe7be6a5` réadmet s-realtime** (426000) avec la faute réparée par `83f363c781` :
+  décision au chef, c'est son retrait. Il ne contient pas la tête de s-chantier-2 (`421950`) :
+  mig32-pret puis `f49ad52daa`, merge entre les deux PROPRE.
+· **lot-c-sid `c675861807` porte une copie périmée de 107000** (13 lignes de moins : le bloc
+  `tabellen_klassen` de la garde ① wache1) — la faute du lot D, et aucun conflit ne la signale sur
+  ce fichier. La version du lot G gagne. Règle 20. Autre conflit réel : `klaerung.js`.
+· **Blocage §5 de c-lohn1 levé** : `docs/schalter/lohn-c-lohn1-1111.md` couvre les deux
+  interrupteurs (l.19 `buero_freigabe_tueren`, l.23 `buero_korrektur_uhr` portée « Lohnbetrag »).
+· HOTFIX-FLOTTE lib `ca89046c48` : dans l'express flotte, pas dans c-kraft — hors file, confirmé.
+· Toujours sans porteur : lot G (fenêtre archivée 12:35Z), lot D (branche figée 01:19Z).
+· Règles 19 et 20 ajoutées. Aucun geste staging ni prod, rien poussé hors `a/file-1111`.
