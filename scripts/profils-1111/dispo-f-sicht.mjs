@@ -15,7 +15,7 @@ const s = await b.sitzung(arg("rolle", "einsatzleiter"), { width: 1440, height: 
 const GELD = /€|EUR\b/;
 const LOHN = /Stundenlohn|Stundensatz|Brutto|Gehalt|Lohnsumme|Auszahlung|Lohnkosten|Personalkosten|Netto(?!-h)|Lohnart|Zuschlag\s*\d|Vorschuss/i;
 const lesen = () => s.page.evaluate(() => { const c = document.querySelector(".content") || document.body; return { pfad: location.pathname, text: c.innerText || "" }; });
-const SUB = ".content .seg button, .content .seg2 button, .content [role=tab], .content .tabs button, .content .subtabs button, .content .reiter button";
+const SUB = ".content .seg button, .content .seg2 button, .content [role=tab], .content .tabs button, .content .subtabs button, .content .reiter button, .content [data-anker*='reiter'], .content [data-anker='barem.feinjustierung'], .content [data-anker='herkunft.knopf'], .content [data-anker='planung.woche-vorschlagen'], .content [data-anker='planung.satz-lesen']";
 const relevee = { sonde: "dispo-f-sicht", rolle: s.konto.drole, wann: new Date().toISOString(), tete: arg("tete", ""), ansichten: [], direkt: [] };
 const merken = (wo, r) => {
   const zeilen = r.text.split("\n").map((z) => z.trim()).filter((z) => z && (GELD.test(z) || LOHN.test(z)));
@@ -25,20 +25,29 @@ const merken = (wo, r) => {
     beispiele: Object.entries(gruppen).sort((a, c) => c[1] - a[1]).slice(0, 8).map(([k, n]) => `${n}× ${k}`) });
 };
 const gesehen = new Set();
-for (const p of await s.menuePunkte()) {
+const glieder = [];
+const besuche = async (p, anker) => {
   await s.menue(p);
-  const r = await lesen(); if (gesehen.has(r.pfad)) continue; gesehen.add(r.pfad);
-  merken(p, r);
-  const namen = await s.page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((x) => x.offsetParent && !x.disabled).map((x) => (x.innerText || "").trim().split("\n")[0]).filter(Boolean))].slice(0, 14), SUB).catch(() => []);
+  if (anker) { const ok = await s.page.evaluate((a) => { const el = document.querySelector(`[data-anker="${a}"]`); if (!el) return false; el.click(); return true; }, anker).catch(() => false); if (!ok) return; await s.page.waitForTimeout(400); await s.ruhig(); }
+  const name = anker ? `${p} › ${anker.split(".").pop()}` : p;
+  const r = await lesen();
+  if (!anker) for (const a of await s.page.evaluate(() => [...document.querySelectorAll(".zentrale-glied, .zentrale-team-reiter")].map((x) => x.getAttribute("data-anker")).filter(Boolean)).catch(() => [])) if (!glieder.some((g) => g.a === a)) glieder.push({ p, a });
+  if (gesehen.has(r.pfad)) return; gesehen.add(r.pfad);
+  merken(name, r);
+  const namen = await s.page.evaluate((sel) => [...new Set([...document.querySelectorAll(sel)].filter((x) => x.offsetParent && !x.disabled).map((x) => (x.innerText || "").trim().split("\n")[0]).filter(Boolean))].slice(0, 16), SUB).catch(() => []);
   for (const nm of namen) {
     const ok = await s.page.evaluate(({ sel, nm }) => { const x = [...document.querySelectorAll(sel)].find((y) => y.offsetParent && (y.innerText || "").trim().split("\n")[0] === nm); if (!x) return false; x.click(); return true; }, { sel: SUB, nm }).catch(() => false);
     if (!ok) continue; await s.page.waitForTimeout(350); await s.ruhig(500);
     const u = await lesen(); if (u.pfad.split("/")[1] !== r.pfad.split("/")[1]) { await s.page.goBack().catch(() => {}); await s.ruhig(500); continue; }
-    merken(`${p} › ${nm.slice(0, 40)}`, u);
+    merken(`${name} › ${nm.slice(0, 40)}`, u);
+    const dlg = await s.page.evaluate(() => [...document.querySelectorAll(".modal, [role=dialog]")].filter((x) => x.getClientRects().length).map((x) => x.innerText).join("\n")).catch(() => "");
+    if (dlg) merken(`${name} › ${nm.slice(0, 40)} (Fenster)`, { pfad: u.pfad, text: dlg });
     await s.page.keyboard.press("Escape").catch(() => {});
   }
-  console.error(`${p} → ${r.pfad}`);
-}
+  console.error(`${name} → ${r.pfad}`);
+};
+for (const p of await s.menuePunkte()) await besuche(p, null);
+for (const g of glieder) await besuche(g.p, g.a);
 // adresses directes interdites
 for (const v of ["lohn", "lohnauto", "finanzen", "rechte", "admin", "gfcockpit", "ziele", "verlauf", "papierkorb", "fuel", "ln", "kosten", "wirtschaft", "rechnungen", "personalakte"]) {
   await s.page.goto(s.APP + v, { waitUntil: "domcontentloaded" }).catch(() => {});

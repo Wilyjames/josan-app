@@ -94,7 +94,7 @@ async function sitzung(viewport) {
 // ---- la mesure, dans la page ----
 function messen() {
   const W = window.innerWidth, H = window.innerHeight;
-  const sichtbar = (el) => { const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false;
+  const sichtbar = (el) => { const r = el.getBoundingClientRect(); if (r.width < 3 || r.height < 3) return false;   // 1 px = texte réservé aux lecteurs d'écran, pas « visible »
     const s = getComputedStyle(el); if (s.visibility === "hidden" || s.display === "none" || Number(s.opacity) === 0) return false;
     for (let p = el; p && p !== document.documentElement; p = p.parentElement) { const ps = getComputedStyle(p); if (ps.display === "none" || ps.visibility === "hidden") return false; }
     return true; };
@@ -121,7 +121,7 @@ function messen() {
   aus.felderKlein = Object.entries(kl).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${n}× ${k}`);
   // 3 · cibles < 44 px
   const ziele = [...wurzel.querySelectorAll("button,a[href],[role=button],[role=tab],summary,input[type=checkbox],input[type=radio],select")].filter(sichtbar);
-  const zk = ziele.map((el) => { const r = el.getBoundingClientRect(); return { el, w: Math.round(r.width), h: Math.round(r.height) }; }).filter((x) => x.w < 44 || x.h < 44);
+  const zk = ziele.map((el0) => { const el = /^(checkbox|radio)$/.test(el0.type || "") && el0.closest("label") ? el0.closest("label") : el0;   /* une case dans son label : la cible est le label */ const r = el.getBoundingClientRect(); return { el, w: Math.round(r.width), h: Math.round(r.height) }; }).filter((x) => x.w < 44 || x.h < 44);
   aus.zieleN = ziele.length; aus.ziele44N = zk.length; aus.ziele32N = zk.filter((x) => x.w < 32 || x.h < 32).length; aus.ziele24N = zk.filter((x) => x.w < 24 || x.h < 24).length;
   const zg = {}; for (const x of zk.filter((y) => y.w < 32 || y.h < 32)) { const k = pfad(x.el).split(" > ").slice(-2).join(" > ") + ` ${x.w}×${x.h}`; zg[k] = (zg[k] || 0) + 1; }
   aus.zieleKlein = Object.entries(zg).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => `${n}× ${k}`);
@@ -163,7 +163,7 @@ function messen() {
     const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect(); if (r.width < 1) continue;
     for (let p = el; p && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p);
       if (/(auto|scroll)/.test(s.overflowX)) break;
-      if (/(hidden|clip)/.test(s.overflowX)) { const pr = p.getBoundingClientRect();
+      if (/(hidden|clip)/.test(s.overflowX)) { const pr = p.getBoundingClientRect(); if (pr.width < 8) break;
         if (r.right > pr.right + 3 && r.left < pr.right && s.textOverflow !== "ellipsis" && getComputedStyle(el).textOverflow !== "ellipsis") { schnittN++; const k = pfad(el).split(" > ").slice(-2).join(" > ") + ` +${Math.round(r.right - pr.right)}px`; schnitt[k] = (schnitt[k] || 0) + 1; }
         break; } } }
   aus.schnittN = schnittN; aus.schnitt = Object.entries(schnitt).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${n}× ${k}`);
