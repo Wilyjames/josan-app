@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T09:31:07.708Z
+note: c-lohn2 wagon 2 727a17d071 mesure contre @8f3aed2243 : merge-tree PROPRE, 1013/6, 24 fichiers, 0 migration, 0 fichier sensible unique. J ai regarde si le §5 demandait un interrupteur : NON pour ce wagon — ses 17 fichiers hors bancs sont tous dans src/modules/lohn/components/ (ecrans, zahlLesbar, schirmRegeln, NachweisSammelPdf) et aucun ne touche le coeur d un calcul de paie ; les interrupteurs AUS deja en place dans le module (SammelRuecknahmeKnopf, sammelfreigabe.js) ne sont pas modifies. PRET.
