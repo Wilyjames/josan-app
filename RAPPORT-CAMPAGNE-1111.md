@@ -1,6 +1,7 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
 **Mise à jour : 11.11 11:41Z (UTC)** — version 7 : TRAIN 31 EN PROD ; train 32 = TRAIN DES MIGRATIONS (ordre de Wilfrid 11:36Z).
+**11.11 12:00Z — PAUSE demandée par M2 (plafond de 15 fenêtres).** Faits dits par M2 à 12:02Z, NON relus par moi [DIT] : express 31b EN PROD @05b3aff10f ; preuves provisoires au train 31 : prouvées 54 → 90, rouvertes 4 → 10 (le tableau ci-dessous garde les chiffres relus : 54 prouvées, 5 rouvertes).
 **Tête de train en prod : train 31, `coord/train-ecrans-5` @40295b7045, manifeste @d39850566f, index-CNAZMg-a.js** — source : INFO de A 20261111T113101Z-A-M2-yt5b (« TRAIN 31 EN PROD — ~11:35Z », deploy:beide code 0, 3 URL à 200), lue sur le bus @c935aca772 ; git origin/coord/train-ecrans-5 @d39850566f. etat/A.md est encore au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
@@ -96,7 +97,10 @@ Source de l'ordre : URGENT de A 20261111T113635Z-A-M2-a8dg. Règle : chaque wago
 | s-index (M2) | 425000, 425100, 425200 ; 425300 | ROUGE au dossier A.mig (banc sim5 ② pour 425100), retiré du 31 ; banc réécrit @73b251375, RENDU 10:34Z [DIT] | URGENT …-a8dg ; M2.chef-serveur 10:35Z |
 | s-realtime (M2) | 426000 ; 426200 (426100 écartée) | ROUGE au dossier A.mig (426000 : bloc sonde dokumente_wache_probe), retiré du 31 ; corrigé 426200, RENDU 10:34Z [DIT] | URGENT …-a8dg ; M2.chef-serveur 10:35Z |
 | s-edge (M2) | 427000 ; 427100 | RENDUS (wagons 1+2, wagon 3 @6deb662096) | bus …-0qkx ; etat/M2.md |
-| c-lohn1, c-zeit, t-serveur, autres modules M1 (410000–418999) | 410000 POSÉE (31) ; autres [INCONNU] | — | registre/jetons.md |
+| c-lohn1, c-zeit, lot C | aucune migration à eux | — | M2 11:52Z, 12:02Z [DIT] |
+| t-serveur, autres modules M1 (410000–418999) | 410000 POSÉE (31) ; autres [INCONNU] | — | registre/jetons.md |
+
+Mise à jour [DIT par M2, 11:52Z et 12:02Z, non relue sur le bus] : RENDUS EN MIG — lot L @853be110cd (…-qr2g, 111000–111400, merge 31, PGlite 315 verts) · lot J @4ef01c3a88 (…-d7bd, 109000 + 109100, PGlite 3824 verts, hors ordre signalé) · lot G (107000 + 107100) · F-L2-2 · serveur M2 : 7 wagons MIG rendus par M2.chef-serveur (…-yurr), s-chantier vers 12:15Z. ROUVERTES selon chef-preuves à 11:52Z : 4 (P100-09, P100-10, P100-06 en partie, P095-F4 ; P100-05 corrigée hors train, rev-verlauf reverté du 31).
 
 Déjà posées en prod : 101000, 102000, 106000, 106100, 106300, 400000 (train 30, 09:08Z) · 106200 (11:35Z) · 309000, 310000, 400200, 410000, 421000 (train 31, 11:3xZ). Hors prod par règle : 030100.
 
@@ -807,4 +811,11 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 11:41Z — version 7 poussée : TRAIN 31 EN PROD @40295b7045 (5 migrations + 106200 posées) ; section 3 ter « Train des migrations » (état par wagon) ; rouvertes 6 → 5 (088-1). Compteurs « en prod » à refaire avec les chefs (~12:15Z). Prochain pas : relevé avant 12:30Z (wagons MIG rendus/propres) ; express 31b ; train 32 visé 13:30Z. Rapport PAS final.
+11.11 12:00Z — **PAUSE** sur demande de M2 (place nécessaire pour porter le lot G avant 12:30Z). Version 7 poussée telle quelle. M2 rouvrira la fenêtre (même session) quand une place se libère.
+CE QUI MANQUE, à intégrer à la reprise :
+1. Compte au train 31 des chefs (preuves, profils, serveur), attendu vers 12:15Z : prouvées / rouvertes / en prod. Provisoire dit par M2 : prouvées 90, rouvertes 10 — à relire dans m2/chef-preuves-1111 avant de l'écrire.
+2. État FINAL des wagons MIG (section 3 ter) : l'état consolidé de M2 à 12:15Z ; relire sur le bus les RENDU « MIG » (…-qr2g, …-d7bd, …-yurr, lot G, s-chantier) ; [INCONNU] restants : s-chantier, s-flotte, s-droits (dans les 7 de …-yurr ?), 400100.
+3. Express 31b : INFO de A à lire (dit EN PROD @05b3aff10f) → section Trains et colonne « en prod ».
+4. Train 32 (migrations) visé 13:30Z : poses au registre/jetons.md.
+5. Toujours en attente : états des 106 fautes des profils ; RAPPORT m1/* et a/*.
+Chaîne « Rapport M2 30 min » supprimée pendant la pause. Rapport PAS final.
