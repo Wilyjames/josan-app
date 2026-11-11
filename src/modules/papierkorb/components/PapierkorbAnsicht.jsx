@@ -106,16 +106,16 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
       {zeilen === null ? <div className="muted">{tt("Lädt …")}</div>
         : zeilen.length === 0 ? (fehler ? null : <div className="muted" data-testid="papierkorb-leer">{tt("Der Papierkorb ist leer.")}</div>)
         : (
-          <div className="pk-rahmen"><table className="tbl pk-tbl"><thead><tr>
+          <div className="pk-rahmen"><table className="tbl tbl-karten pk-tbl"><thead><tr>
             <th>{tt("Domäne")}</th><th>{tt("Was")}</th><th>{tt("Wer")}</th><th>{tt("Wann")}</th><th>{tt("Grund")}</th><th></th>
           </tr></thead><tbody>
             {zeilen.map((z) => (
               <tr key={z.id} data-testid="papierkorb-zeile" data-id={z.eintragId}>
-                <td data-testid="papierkorb-domaene">{tt(z.domaene)}{z.teil && <div className="muted">{z.teil}</div>}</td>
-                <td>{z.was}{z.art && <div className="muted">{tt(z.art)}</div>}</td>
-                <td>{z.wer === "System" ? tt("System") : z.wer}</td>
-                <td>{wannText(z.wann)}</td>
-                <td>{z.grund || <span className="muted">—</span>}</td>
+                <td data-testid="papierkorb-domaene" data-lbl={tt("Domäne")}>{tt(z.domaene)}{z.teil && <div className="muted">{z.teil}</div>}</td>
+                <td data-lbl={tt("Was")}>{z.was}{z.art && <div className="muted">{tt(z.art)}</div>}</td>
+                <td data-lbl={tt("Wer")}>{z.wer === "System" ? tt("System") : z.wer}</td>
+                <td data-lbl={tt("Wann")}>{wannText(z.wann)}</td>
+                <td data-lbl={tt("Grund")}>{z.grund || <span className="muted">—</span>}</td>
                 <td className="pk-akt-zelle"><div className="pk-akt">
                   {z.zurueck ? <span className="muted" data-testid="papierkorb-zurueck">{tt("wiederhergestellt")} {wannText(z.zurueck)}</span>
                     : darfZurueck && (

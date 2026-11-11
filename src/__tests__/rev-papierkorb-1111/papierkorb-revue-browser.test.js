@@ -77,3 +77,35 @@ describe("R3 die Liste des Domänen liest neu", () => {
     await page.close();
   }, 120000);
 });
+
+describe("PK-8 Telefon 360 px : der Papierkorb passt in die Breite", () => {
+  it("keine Zeile ist breiter als ihr Rahmen, kein seitliches Rollen ; jede Angabe trägt ihr Etikett ; die Knöpfe sind ≥ 36 px hoch", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 780 } });
+    await page.route("**/*", (r) => { const u = new URL(r.request().url()); return (u.hostname === "127.0.0.1" || u.protocol === "data:") ? r.continue() : r.abort(); });
+    await page.goto(basis + SEITE + "?n=4");
+    await page.waitForSelector('[data-testid="papierkorb-zeile"]', { timeout: 90000 });
+    const m = await page.evaluate(() => {
+      const r = document.querySelector(".pk-rahmen"), t = r.querySelector("table");
+      const knoepfe = [...document.querySelectorAll('[data-testid="papierkorb-zeile"] button')].map((b) => b.getBoundingClientRect());
+      return { rahmen: r.clientWidth, rahmenScroll: r.scrollWidth, tabelle: Math.round(t.getBoundingClientRect().width),
+        seite: document.documentElement.scrollWidth,
+        knopfHoehe: Math.min(...knoepfe.map((k) => k.height)), knopfRechts: Math.max(...knoepfe.map((k) => k.right)),
+        etikett: getComputedStyle(document.querySelector('[data-testid="papierkorb-zeile"] td[data-lbl="Was"]'), "::before").content,
+        titel: document.querySelector('[data-testid="papierkorb-domaene"]').getBoundingClientRect().height };
+    });
+    expect(m.tabelle, "Tabelle ≤ Rahmen").toBeLessThanOrEqual(m.rahmen + 1);
+    expect(m.rahmenScroll, "kein seitliches Rollen im Rahmen").toBeLessThanOrEqual(m.rahmen + 1);
+    expect(m.seite, "keine Seitenbreite über 360").toBeLessThanOrEqual(360);
+    expect(m.knopfRechts, "Knöpfe im Bild").toBeLessThanOrEqual(360);
+    expect(m.knopfHoehe, "Knöpfe greifbar").toBeGreaterThanOrEqual(36);
+    expect(m.etikett, "Etikett « Was » (tbl-karten)").toMatch(/Was/);
+    expect(m.titel, "die Domäne steht als Kartentitel").toBeGreaterThan(0);
+    await page.close();
+  }, 120000);
+  it("Desktop 1280 px : die Tabelle bleibt eine Tabelle (Kopfzeile sichtbar)", async () => {
+    const page = await oeffnen("n=4");
+    expect(await page.locator(".pk-tbl thead").isVisible()).toBe(true);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector(".pk-tbl tbody tr")).display)).toBe("table-row");
+    await page.close();
+  }, 120000);
+});
