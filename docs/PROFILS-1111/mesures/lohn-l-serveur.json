@@ -1,0 +1,3962 @@
+{
+ "tete": "2539081d1a",
+ "quand": "2026-11-11T09:42:04.518Z",
+ "ligne": {
+  "rtt_ms": 150,
+  "debit_octets_s": 1500000,
+  "connexions": 6
+ },
+ "tz": "UTC",
+ "passages": 5,
+ "sonde": "lohn-l-serveur",
+ "rollen": {
+  "lohn": {
+   "lectures_distinctes": 95,
+   "somme_exec_ms": 422,
+   "zeilen": [
+    {
+     "k": "rpc/plan_wochen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 189.1,
+     "exec_ms_pire": 191.72,
+     "lignes": 1,
+     "ko_brut": 70.3,
+     "ko_gz": 14.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dokumente_offene_pflicht_zaehlen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 81.14,
+     "exec_ms_pire": 118.75,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[app:stammdaten]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 21.3,
+     "exec_ms_pire": 21.48,
+     "lignes": 1,
+     "ko_brut": 12.5,
+     "ko_gz": 2.5,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(plan:week:*.*-*.*.*,plan:week:*.*-*.*.*,plan:week:*.*-*.*.*,plan:week:*.*-*.*.*,plan:week:*.*-*.*.*,plan:week:*.*-*.*.*",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 16.13,
+     "exec_ms_pire": 16.91,
+     "lignes": 25,
+     "ko_brut": 91.9,
+     "ko_gz": 18.4,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,state:fuelwk,state:l",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 13.73,
+     "exec_ms_pire": 13.98,
+     "lignes": 17,
+     "ko_brut": 80.8,
+     "ko_gz": 16.2,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 12.77,
+     "exec_ms_pire": 13.31,
+     "lignes": 1,
+     "ko_brut": 12.6,
+     "ko_gz": 2.5,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:dokumentregister+state:dokumentregister_zeiger+…*]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 8.61,
+     "exec_ms_pire": 9.78,
+     "lignes": 1,
+     "ko_brut": 1.3,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+…5]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 6.37,
+     "exec_ms_pire": 6.74,
+     "lignes": 1,
+     "ko_brut": 3.3,
+     "ko_gz": 0.8,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:tankbelegzuordnung+state:unterkunft+…8]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "lohnmonat"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 4.88,
+     "exec_ms_pire": 5.46,
+     "lignes": 1,
+     "ko_brut": 1.3,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:datencenter,state:baustelle_delete_audit,state:dokumentregister,state:dokumentregister_zeiger,state:monatsabschlu",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "datencenter"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 4.37,
+     "exec_ms_pire": 4.55,
+     "lignes": 2,
+     "ko_brut": 1.2,
+     "ko_gz": 0.5,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:notation+state:nichtkonformitaeten+…*]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 3.92,
+     "exec_ms_pire": 4.09,
+     "lignes": 1,
+     "ko_brut": 0.3,
+     "ko_gz": 0.3,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:antraege+state:monatsabschluss+…3]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "lohnauto"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 3.72,
+     "exec_ms_pire": 3.99,
+     "lignes": 1,
+     "ko_brut": 1.1,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:antraege]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "antr"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 3.66,
+     "exec_ms_pire": 4.46,
+     "lignes": 1,
+     "ko_brut": 1.1,
+     "ko_gz": 0.3,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:antraege]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "urlaubverw"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 3.6,
+     "exec_ms_pire": 4.06,
+     "lignes": 1,
+     "ko_brut": 1.1,
+     "ko_gz": 0.3,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_gruppe_seit_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 2.18,
+     "exec_ms_pire": 2.36,
+     "lignes": 1,
+     "ko_brut": 1.9,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_namen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.88,
+     "exec_ms_pire": 2.25,
+     "lignes": 1,
+     "ko_brut": 0.9,
+     "ko_gz": 0.9,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_eingaenge_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.87,
+     "exec_ms_pire": 1.91,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/kv_tabellen_lesen[state:ketten+state:projekte]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.85,
+     "exec_ms_pire": 1.86,
+     "lignes": 2,
+     "ko_brut": 0.2,
+     "ko_gz": 0.2,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_gruppe_seit_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.75,
+     "exec_ms_pire": 1.87,
+     "lignes": 1,
+     "ko_brut": 1.9,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:antraege,state:monatsabschluss,state:azkeinstellungen,state:nachweis,state:azkkorrektur,state:conf2,state:lohnson",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "lohnauto"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.73,
+     "exec_ms_pire": 1.86,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:dokumentregister_zeiger+state:notation+…5]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "postfach"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.71,
+     "exec_ms_pire": 1.76,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "role_permissions",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.7,
+     "exec_ms_pire": 1.99,
+     "lignes": 845,
+     "ko_brut": 49,
+     "ko_gz": 9.8,
+     "filtres": [],
+     "tri": "rolle.asc,permission.asc",
+     "limit": 1000,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_anforderungen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.69,
+     "exec_ms_pire": 2.83,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:verwaltung,state:hinweise)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.64,
+     "exec_ms_pire": 1.77,
+     "lignes": 1,
+     "ko_brut": 0.2,
+     "ko_gz": 0.2,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:conf",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "lohnauto"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.62,
+     "exec_ms_pire": 1.83,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [
+      "key",
+      "value"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_alle_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.47,
+     "exec_ms_pire": 1.69,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:antraege,state:buero)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "urlaubverw"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.46,
+     "exec_ms_pire": 1.57,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/kv_tabellen_lesen[state:fuelreq]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.45,
+     "exec_ms_pire": 1.49,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:fahrgemeinschaft_vorschlaege+state:monatsabschluss+…3]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.35,
+     "exec_ms_pire": 1.42,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:ln_postfach,state:dokumentregister_zeiger,state:dateien_status,state:baustellenfotos,state:notation,state:anschla",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "postfach"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.28,
+     "exec_ms_pire": 1.71,
+     "lignes": 1,
+     "ko_brut": 0.8,
+     "ko_gz": 0.8,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "role_permissions",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.27,
+     "exec_ms_pire": 1.48,
+     "lignes": 1000,
+     "ko_brut": 60.1,
+     "ko_gz": 12,
+     "filtres": [],
+     "tri": "rolle.asc,permission.asc",
+     "limit": 1000,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.24,
+     "exec_ms_pire": 1.33,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "plan:index",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.18,
+     "exec_ms_pire": 1.4,
+     "lignes": 1,
+     "ko_brut": 0.5,
+     "ko_gz": 0.5,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:statistik,state:tankbelegzuordnung,state:unterkunft,state:unterkunft_zuordnungen,state:unterkunft_vertraege,state",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "lohnmonat"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.15,
+     "exec_ms_pire": 1.23,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rechte_katalog",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.1,
+     "exec_ms_pire": 2.95,
+     "lignes": 321,
+     "ko_brut": 10,
+     "ko_gz": 2,
+     "filtres": [],
+     "tri": "recht.asc",
+     "limit": 1000,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(app:demoglobal,plan:index)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.04,
+     "exec_ms_pire": 1.19,
+     "lignes": 1,
+     "ko_brut": 0.5,
+     "ko_gz": 0.5,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:dokumente",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion",
+      "datencenter"
+     ],
+     "n_ecrans": 2,
+     "exec_ms": 1.03,
+     "exec_ms_pire": 1.07,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [
+      "key",
+      "value"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:verwaltung+state:personalakte]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "urlaubverw"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.02,
+     "exec_ms_pire": 1.53,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_chat_umfragen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.99,
+     "exec_ms_pire": 1.05,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:durchfuehrung+state:fuelreq]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "fuel"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.95,
+     "exec_ms_pire": 1.06,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_praefix_marken",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.79,
+     "exec_ms_pire": 0.84,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:sonstige_antraege+state:fuelreq]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "lohnauto"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.71,
+     "exec_ms_pire": 0.75,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:chatindex+state:anschlag_lesungen]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.69,
+     "exec_ms_pire": 0.9,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:lnklaerung+state:monatsabschluss]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "durchfuehrung"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.69,
+     "exec_ms_pire": 0.83,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:verwaltung]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.67,
+     "exec_ms_pire": 0.75,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:monatsabschluss]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "monat"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.66,
+     "exec_ms_pire": 0.71,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_chat_angeheftet_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.64,
+     "exec_ms_pire": 0.71,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_chat_termine_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.61,
+     "exec_ms_pire": 0.71,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:fuhrpark]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "fuel"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.56,
+     "exec_ms_pire": 0.63,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_reaktionen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.55,
+     "exec_ms_pire": 0.62,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:sonstige_antraege]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "antr"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.55,
+     "exec_ms_pire": 0.57,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "profiles?id",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.48,
+     "exec_ms_pire": 0.54,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [
+      "id"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [
+      "profiles (-1 lignes, 4 index)"
+     ],
+     "tri_sans_index": false
+    },
+    {
+     "k": "plan_wochen?deleted_at&kopf",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.47,
+     "exec_ms_pire": 0.54,
+     "lignes": 25,
+     "ko_brut": 1.5,
+     "ko_gz": 0.3,
+     "filtres": [
+      "kopf",
+      "deleted_at"
+     ],
+     "tri": "monday.asc",
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:tankbelegzuordnung]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.46,
+     "exec_ms_pire": 0.71,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:dokumentationen]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "dokumentation"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.42,
+     "exec_ms_pire": 0.48,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:verwaltung]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion",
+      "bilanz",
+      "lohnauto"
+     ],
+     "n_ecrans": 3,
+     "exec_ms": 0.41,
+     "exec_ms_pire": 0.46,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_dm_stumm_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.3,
+     "exec_ms_pire": 0.33,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_chat_merker_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.25,
+     "exec_ms_pire": 0.27,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_praefix_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.24,
+     "exec_ms_pire": 0.29,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_chat_archiv_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.24,
+     "exec_ms_pire": 0.29,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_bearbeitet_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.16,
+     "exec_ms_pire": 0.17,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.11,
+     "exec_ms_pire": 0.13,
+     "lignes": 1,
+     "ko_brut": 0.4,
+     "ko_gz": 0.4,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:unterkunft_vertraege,state:bareme,state:steuerfaelle,state:unterkunft_zuordnungen,state:unterkunft_regeln,state:u",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.05,
+     "exec_ms_pire": 0.09,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.05,
+     "exec_ms_pire": 0.06,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(chat:konv:b_*-*-*-*-*_b0,chat:konv:b_*-*-*-*-*_b1)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.05,
+     "exec_ms_pire": 0.1,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(chat:konv:a_lohn_dorian-hellmann,chat:konv:a_lohn_timon-neuber,chat:konv:a_lohn_fabian-nack,chat:konv:a_lohn_milan-alde",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.05,
+     "exec_ms_pire": 0.05,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:notation,state:nichtkonformitaeten,state:lnklaerung,state:warueck,state:planungsfaelle,state:erinner,state:unterk",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.05,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:notifv2",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion",
+      "fuel"
+     ],
+     "n_ecrans": 2,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:monatsabschluss",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "monat"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.06,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:tankbelegzuordnung",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:nachfassen,state:durchfuehrung,state:fuelreq)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "fuel"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.05,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:chatindex,state:anschlag_lesungen,state:koordination)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.05,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:buero,state:nachfassen)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "antr"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.06,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:verwaltung,state:personalakte)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "urlaubverw"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:verwaltung",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion",
+      "bilanz",
+      "lohnauto"
+     ],
+     "n_ecrans": 3,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(foto:d:*@*)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:rechnungzuordnung",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "postfach"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:fuhrpark",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "fuel"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(chat:konv:a_lohn_bank-person-*,chat:konv:a_lohn_bank-person-*,chat:konv:a_lohn_bank-person-*,chat:konv:a_lohn_bank-pers",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:lnklaerung,state:elkontrolle,state:monatsabschluss,state:lohnklaerung)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "durchfuehrung"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:sonstige_antraege",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "antr"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:koordination",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "todos"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:lohnkonfig",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "lohnauto"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:sonstige_antraege,state:fuelreq)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "lohnauto"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:lohnfreigabe",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "lohnauto"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:eventlog",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.02,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:lohnkonditionen",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "loehne"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.02,
+     "exec_ms_pire": 0.06,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:dokumentationen",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "dokumentation"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.02,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dokumente_koepfe_stand_seit",
+     "m": "POST",
+     "ecrans": [
+      "postfach"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/alle_kanal_profil_lesen_schlank",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/dispo_team_konten",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/team_alle_zitate",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/team_alle_geburtstage_heute",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/team_gruppen_meine_schlank",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/push_abdeckung",
+     "m": "POST",
+     "ecrans": [
+      "konto"
+     ],
+     "nicht_rejoue": "écriture"
+    }
+   ]
+  },
+  "verwaltung": {
+   "lectures_distinctes": 108,
+   "somme_exec_ms": 446,
+   "zeilen": [
+    {
+     "k": "rpc/plan_wochen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 187.43,
+     "exec_ms_pire": 190.48,
+     "lignes": 1,
+     "ko_brut": 70.3,
+     "ko_gz": 14.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dokumente_offene_pflicht_zaehlen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 110.79,
+     "exec_ms_pire": 120.85,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,state:fuelwk,state:l",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 21.24,
+     "exec_ms_pire": 22.75,
+     "lignes": 17,
+     "ko_brut": 80.8,
+     "ko_gz": 16.2,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(plan:week:*.*-*.*.*,plan:week:*.*-*.*.*,plan:week:*.*-*.*.*,plan:week:*.*-*.*.*,plan:week:*.*-*.*.*,plan:week:*.*-*.*.*",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 15.89,
+     "exec_ms_pire": 16.11,
+     "lignes": 25,
+     "ko_brut": 91.9,
+     "ko_gz": 18.4,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[app:stammdaten]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 7.98,
+     "exec_ms_pire": 8.08,
+     "lignes": 1,
+     "ko_brut": 12.6,
+     "ko_gz": 2.5,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:dokumentregister+state:dokumentregister_zeiger+…8]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "datencenter"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 6.14,
+     "exec_ms_pire": 6.26,
+     "lignes": 1,
+     "ko_brut": 1.4,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:antraege+state:conf2+…5]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 5.95,
+     "exec_ms_pire": 6.51,
+     "lignes": 1,
+     "ko_brut": 3.4,
+     "ko_gz": 0.8,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[app:stammdaten]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 5.3,
+     "exec_ms_pire": 5.5,
+     "lignes": 1,
+     "ko_brut": 12.7,
+     "ko_gz": 2.5,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:datencenter,state:baustelle_delete_audit,state:dokumentregister,state:dokumentregister_zeiger,state:monatsabschlu",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "datencenter"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 4.85,
+     "exec_ms_pire": 4.89,
+     "lignes": 3,
+     "ko_brut": 1.6,
+     "ko_gz": 0.7,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:verwaltung]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 4.21,
+     "exec_ms_pire": 4.31,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:verwaltung,state:hinweise,state:notifv2)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 3.6,
+     "exec_ms_pire": 4.18,
+     "lignes": 1,
+     "ko_brut": 0.2,
+     "ko_gz": 0.2,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:buerokonfig+state:dispoprofiles]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "stamm"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 3.21,
+     "exec_ms_pire": 3.27,
+     "lignes": 1,
+     "ko_brut": 2.2,
+     "ko_gz": 0.5,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "role_permissions",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 3.1,
+     "exec_ms_pire": 3.88,
+     "lignes": 845,
+     "ko_brut": 49,
+     "ko_gz": 9.8,
+     "filtres": [],
+     "tri": "rolle.asc,permission.asc",
+     "limit": 1000,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:antraege]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "urlaubverw"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 2.8,
+     "exec_ms_pire": 4.92,
+     "lignes": 1,
+     "ko_brut": 1.2,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:verwaltung]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 2.79,
+     "exec_ms_pire": 4.18,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:antraege]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "antr"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 2.63,
+     "exec_ms_pire": 2.75,
+     "lignes": 1,
+     "ko_brut": 1.1,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:ln_postfach,state:dokumentregister_zeiger,state:dateien_status,state:baustellenfotos,state:notation,state:anschla",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "postfach"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 2.54,
+     "exec_ms_pire": 2.65,
+     "lignes": 2,
+     "ko_brut": 1.2,
+     "ko_gz": 0.6,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 2.53,
+     "exec_ms_pire": 2.71,
+     "lignes": 2,
+     "ko_brut": 0.4,
+     "ko_gz": 0.4,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:unterkunft+state:fahrgemeinschaften+…*]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 2.19,
+     "exec_ms_pire": 3.47,
+     "lignes": 1,
+     "ko_brut": 0.3,
+     "ko_gz": 0.3,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/kv_tabellen_lesen[state:ketten+state:projekte]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.79,
+     "exec_ms_pire": 1.86,
+     "lignes": 2,
+     "ko_brut": 0.2,
+     "ko_gz": 0.2,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/kv_tabellen_lesen[state:warueck+state:conf2]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "bestaetigungen"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.78,
+     "exec_ms_pire": 1.8,
+     "lignes": 2,
+     "ko_brut": 0.2,
+     "ko_gz": 0.2,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.77,
+     "exec_ms_pire": 1.98,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/kv_tabellen_lesen[state:fuelreq]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "stamm"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.68,
+     "exec_ms_pire": 1.82,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "role_permissions",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.66,
+     "exec_ms_pire": 1.77,
+     "lignes": 1000,
+     "ko_brut": 60.1,
+     "ko_gz": 12,
+     "filtres": [],
+     "tri": "rolle.asc,permission.asc",
+     "limit": 1000,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:unterkunft,state:unterkunft_zuordnungen,state:unterkunft_entscheidungen,state:unterkunft_entscheidung_regeln,stat",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.66,
+     "exec_ms_pire": 1.71,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:verwaltung,state:personalakte)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion",
+      "urlaubverw"
+     ],
+     "n_ecrans": 2,
+     "exec_ms": 1.66,
+     "exec_ms_pire": 1.75,
+     "lignes": 1,
+     "ko_brut": 3.6,
+     "ko_gz": 1.1,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:unterkunft_entscheidungen",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.66,
+     "exec_ms_pire": 1.79,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key",
+      "version"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:unterkunft_entscheidungen",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.65,
+     "exec_ms_pire": 1.77,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_gruppe_seit_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.55,
+     "exec_ms_pire": 1.75,
+     "lignes": 1,
+     "ko_brut": 1.9,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:notifv2",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.45,
+     "exec_ms_pire": 1.48,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:hinweise",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.43,
+     "exec_ms_pire": 1.52,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(app:demoglobal,plan:index)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.38,
+     "exec_ms_pire": 1.52,
+     "lignes": 1,
+     "ko_brut": 0.5,
+     "ko_gz": 0.5,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:dokumentregister_zeiger+state:notation+…4]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "postfach"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.38,
+     "exec_ms_pire": 1.43,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:notifstatus,state:notifv2)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.36,
+     "exec_ms_pire": 1.39,
+     "lignes": 1,
+     "ko_brut": 0.4,
+     "ko_gz": 0.4,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:chatindex,state:anschlag_lesungen,state:koordination)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.31,
+     "exec_ms_pire": 1.46,
+     "lignes": 1,
+     "ko_brut": 0.2,
+     "ko_gz": 0.2,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_namen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.28,
+     "exec_ms_pire": 1.35,
+     "lignes": 1,
+     "ko_brut": 0.9,
+     "ko_gz": 0.9,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "plan:index",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.28,
+     "exec_ms_pire": 1.49,
+     "lignes": 1,
+     "ko_brut": 0.5,
+     "ko_gz": 0.5,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_gruppe_seit_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.23,
+     "exec_ms_pire": 1.58,
+     "lignes": 1,
+     "ko_brut": 1.9,
+     "ko_gz": 0.4,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:antraege,state:buero)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "urlaubverw"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.2,
+     "exec_ms_pire": 3.45,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:verwaltung",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "dokumente"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.18,
+     "exec_ms_pire": 1.31,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [
+      "key",
+      "value"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:buerokonfig,state:dispoprofiles)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "stamm"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.17,
+     "exec_ms_pire": 1.29,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_alle_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.16,
+     "exec_ms_pire": 1.26,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:verwaltung",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.15,
+     "exec_ms_pire": 1.22,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_anforderungen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.15,
+     "exec_ms_pire": 1.66,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:monatsabschluss+state:fuelreq]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 1.1,
+     "exec_ms_pire": 1.2,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:personalakte]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion",
+      "urlaubverw"
+     ],
+     "n_ecrans": 2,
+     "exec_ms": 0.99,
+     "exec_ms_pire": 1.08,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rechte_katalog",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.95,
+     "exec_ms_pire": 1.04,
+     "lignes": 321,
+     "ko_brut": 10,
+     "ko_gz": 2,
+     "filtres": [],
+     "tri": "recht.asc",
+     "limit": 1000,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:dokumente",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion",
+      "datencenter"
+     ],
+     "n_ecrans": 2,
+     "exec_ms": 0.93,
+     "exec_ms_pire": 0.99,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [
+      "key",
+      "value"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:sonstige_antraege]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "antr"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.8,
+     "exec_ms_pire": 0.94,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:notifstatus]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.7,
+     "exec_ms_pire": 0.71,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:monatsabschluss]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "monat"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.66,
+     "exec_ms_pire": 0.71,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_eingaenge_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.65,
+     "exec_ms_pire": 0.89,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:chatindex]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.65,
+     "exec_ms_pire": 0.74,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "profiles?id",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.63,
+     "exec_ms_pire": 0.73,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [
+      "id"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [
+      "profiles (-1 lignes, 4 index)"
+     ],
+     "tri_sans_index": false
+    },
+    {
+     "k": "plan_wochen?deleted_at&kopf",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.63,
+     "exec_ms_pire": 0.64,
+     "lignes": 25,
+     "ko_brut": 1.5,
+     "ko_gz": 0.3,
+     "filtres": [
+      "kopf",
+      "deleted_at"
+     ],
+     "tri": "monday.asc",
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_viele_lesen[state:anschlaege+state:anschlag_lesungen]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.62,
+     "exec_ms_pire": 0.71,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:tankbelegzuordnung]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.62,
+     "exec_ms_pire": 0.67,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/kv_tabellen_lesen[state:personalakte]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "dokumente"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.55,
+     "exec_ms_pire": 0.58,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_eigen_lesen[state:dokumentationen]",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "dokumentation"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.43,
+     "exec_ms_pire": 0.47,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_chat_angeheftet_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.39,
+     "exec_ms_pire": 0.41,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_chat_umfragen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.36,
+     "exec_ms_pire": 0.39,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/push_kette_bereit",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.32,
+     "exec_ms_pire": 0.37,
+     "lignes": 1,
+     "ko_brut": 0.1,
+     "ko_gz": 0.1,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_chat_termine_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.31,
+     "exec_ms_pire": 0.33,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_reaktionen_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.29,
+     "exec_ms_pire": 0.33,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_praefix_marken",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.21,
+     "exec_ms_pire": 0.3,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_chat_merker_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.2,
+     "exec_ms_pire": 0.21,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_chat_archiv_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.2,
+     "exec_ms_pire": 0.25,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/dispo_dm_stumm_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.2,
+     "exec_ms_pire": 0.25,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/team_bearbeitet_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.19,
+     "exec_ms_pire": 0.2,
+     "lignes": 1,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(read_from,kv_spiegel,kollision_spur,schreib_quittung)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.14,
+     "exec_ms_pire": 0.18,
+     "lignes": 1,
+     "ko_brut": 0.4,
+     "ko_gz": 0.4,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "rpc/app_state_praefix_lesen",
+     "m": "POST",
+     "rpc": true,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.12,
+     "exec_ms_pire": 0.12,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(chat:konv:a_verwaltung_dorian-hellmann,chat:konv:a_verwaltung_timon-neuber,chat:konv:a_verwaltung_fabian-nack,chat:konv",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.07,
+     "exec_ms_pire": 0.07,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:bareme,state:steuerfaelle,state:unterkunft:elmarke,state:monatsabschluss,state:fuelreq)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.05,
+     "exec_ms_pire": 0.06,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@*,foto:d:*@",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.05,
+     "exec_ms_pire": 0.05,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:buero,state:nachfassen,state:sonstige_antraege)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "antr"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.05,
+     "exec_ms_pire": 0.05,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:eventlog",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(state:buero,state:nachfassen)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.05,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(chat:konv:b_*-*-*-*-*_b0,chat:konv:b_*-*-*-*-*_b1)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.04,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(chat:konv:a_verwaltung_bank-person-*,chat:konv:a_verwaltung_bank-person-*,chat:konv:a_verwaltung_bank-person-*,chat:kon",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "showroom"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.04,
+     "exec_ms_pire": 0.05,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "(foto:d:*@*)",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "connexion"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:monatsabschluss",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "monat"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:tankbelegzuordnung",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "plan"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:rechnungzuordnung",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "postfach"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.07,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "papierkorb",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "dokumente"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.03,
+     "exec_ms_pire": 0.08,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [],
+     "tri": "entfernt_am.desc",
+     "limit": 200,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:koordination",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "todos"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.02,
+     "exec_ms_pire": 0.06,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:unterkunft_zahlungen",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.02,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:lehren",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "unterkunft"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.02,
+     "exec_ms_pire": 0.02,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:eventlog_archiv_stand",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "stamm"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.02,
+     "exec_ms_pire": 0.02,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "state:dokumentationen",
+     "m": "GET",
+     "rpc": false,
+     "ecrans": [
+      "dokumentation"
+     ],
+     "n_ecrans": 1,
+     "exec_ms": 0.02,
+     "exec_ms_pire": 0.03,
+     "lignes": 0,
+     "ko_brut": 0,
+     "ko_gz": 0,
+     "filtres": [
+      "key"
+     ],
+     "tri": null,
+     "limit": null,
+     "select_etoile": false,
+     "sans_index": [],
+     "tri_sans_index": false
+    },
+    {
+     "k": "app_state[state:anschlaege]",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "app_state[state:anschlag_lesungen]",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "app_state[state:verwaltung]",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "app_state[state:unterkunft_entscheidungen]",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/app_state_schreibbar[state:eventlog]",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/verlauf_anhaengen",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/verlauf_anhaengen",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/dokumente_koepfe_stand_seit",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "app_state[state:notifv2]",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/verlauf_anhaengen",
+     "m": "POST",
+     "ecrans": [
+      "connexion"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/alle_kanal_profil_lesen_schlank",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/dispo_team_konten",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/team_alle_zitate",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/team_alle_geburtstage_heute",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/team_gruppen_meine_schlank",
+     "m": "POST",
+     "ecrans": [
+      "showroom"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "state:verwaltung",
+     "m": "PATCH",
+     "ecrans": [
+      "urlaubverw"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/verlauf_anhaengen",
+     "m": "POST",
+     "ecrans": [
+      "urlaubverw"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "admin-accounts",
+     "m": "POST",
+     "ecrans": [
+      "stamm"
+     ],
+     "nicht_rejoue": "écriture"
+    },
+    {
+     "k": "rpc/push_abdeckung",
+     "m": "POST",
+     "ecrans": [
+      "konto"
+     ],
+     "nicht_rejoue": "écriture"
+    }
+   ]
+  }
+ }
+}
