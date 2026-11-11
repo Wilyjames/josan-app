@@ -514,6 +514,15 @@ Mesuré (local, PGlite) : sur les 40 posées → f2-dateien, s-index-04, pd-spie
   - **ROUGE** : 421910, 421920, 421940, 421960 (chaîne) — wache1. Correction (fichiers jamais posés : réécriture permise) : **fondre 421910 et 421920** en un fichier qui ne crée que `app_state_datei_segmente`, avec SA ligne `tabellen_klassen` ; plus de `create` puis `drop`.
   - **426100 : hors 32 — tient.** Écartée par décision chef/A (5d92153191 : doublon de **427100, posée au 32a**) ; mig32-pret la réadmet sans décision neuve. Additive et sans danger, mais deux portes pour la même écriture de `read_from` ; à sortir de mig32-pret.
 
+### 11.15 32b — lot L @70fcdfe599 sur 4d5b4ea993 + mig32-pret + s-chantier-2
+- 111700 et 111920 ne recopient plus de corps de lot C : elles **greffent par motif** (`pg_get_functiondef` + ancre). **17/17 posées, 17/17 rejouées à l'identique** ; 111700 = 2 lignes de `app_state_ma_projektion`, 111920 = 6 lignes de `app_state_ma_stammdaten_sicht`. **`lot-c/eigen-lesen-schnell` ① : VERT** (reste ④, temps).
+- Bancs (22 fichiers, 181 tests) : ✔ l1, l3–l9, l12, l14, sakra, lot-c ①, m2-s-komm lot3. ✘ :
+  - **l2 ×4** : 111100 ⟂ 423210 — non renommée à la tête s-komm af4b5b8d98 ;
+  - **l9-l15 ②** : 111910 ⟂ 301000 (POSÉE au 32a) — 111910 doit sortir de lot L ;
+  - **l10 ②, l13 ②③⑥ : collision NEUVE avec la chaîne s-chantier du 32b** : 421910 (`app_state_datei_gesundheit`), 421940 (`app_state_ma_lese_datei`), 421960 (`app_state_ma_datei`) réécrivent en entier des corps d'AVANT lot L → à EIN, les protections de 111900/111940 meurent. Cette chaîne est déjà ROUGE (§11.14) ; sa refonte doit **greffer** comme lot L le fait maintenant (ou partir des corps de 111940), sinon lot L et elle ne tiennent pas dans le même train ;
+  - w4 : NACH_32 à compléter (`app_state_dispo_schreib_urteil`, `app_state_ma_projektion`) ; m02 : seulement les 4 clés de l'annexe G (lot L : manifeste juste).
+- **Verdict lot L (32b)** : 111000 ✔ (§11.9), 111700/111920 ✔ ; ENTRE si : (a) 423210 renommée, (b) 111910 sortie, (c) la chaîne s-chantier refaite en greffe. Sinon pas avec elles.
+
 ## POINT D'ARRÊT (11.11 ~14:20Z) — A.mig : 32a définitive prouvée (§11.13) ; 32b : bancs (§11.12), mig32-pret (§11.14) ; lot L 70fcdfe599 à relire
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
