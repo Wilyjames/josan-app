@@ -11,7 +11,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, clean, summe,
   korrekturenAus, monatLabelDe, tagMitWochentag, istDetail, schwelle,
-} from "./_gemeinsam.js";
+ tagen } from "./_gemeinsam.js";
 
 export const FG_DOMAENEN = ["fahrgemeinschaft"];
 
@@ -73,7 +73,7 @@ export function fahrtenbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = 
   for (const p of probleme) {
     if (/geklaert|erledigt/i.test(String(p.status))) continue;
     const seit = dat(p, "ts", "datum"); const t = tageZwischen(seit, stichtag);
-    if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Problem offen", objekt: `${p.baustelle || "—"} · ${clean(p.von)}`, tag: seit, seit, text: `${clean(p.text).slice(0, 80)} — seit ${t} Tagen (Schwelle ${problemTage}).` }));
+    if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Problem offen", objekt: `${p.baustelle || "—"} · ${clean(p.von)}`, tag: seit, seit, text: `${clean(p.text).slice(0, 80)} — seit ${tagen(t)} (Schwelle ${problemTage}).` }));
     offen.push({ was: "Problem offen", objekt: `${p.baustelle || "—"} · ${clean(p.von)}`, seit, wer: "Fahrgemeinschaft" });
   }
   for (const v of vorschlaege) if (v.status === "Vorschlag") offen.push({ was: "Vorschlag offen", objekt: `${v.baustelle || "—"} · ${tagLabel(v.datum)}`, seit: v.datum, wer: "Fahrgemeinschaft" });
