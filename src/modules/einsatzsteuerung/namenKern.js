@@ -414,6 +414,20 @@ export function refusNeuBewerten(z, abgelehnt, ctx) {
  *  Une seule implémentation — trois auraient trois comportements. */
 function abschliessen(z, ctx) {
   const c = ctx || {};
+  // 11.11.2026 · Revue M1 — CE QUE PERSONNE N'A TOUCHÉ N'ÉCRASE PAS UN COLLÈGUE
+  // (Wortlaut 241 ② : « sans qu il y ai collision »). Le champ a le focus,
+  // un autre Disponent enregistre un nom dans la même cellule : le temps réel
+  // change `aktuell`, le texte du champ, lui, ne bouge pas (S01). En sortant
+  // sans avoir rien tapé, ce texte ancien passait pour une saisie — il
+  // réécrivait l'ancien nom, ou RETIRAIT l'homme du collègue quand la cellule
+  // était vide. `gesehen` est ce que le champ a adopté ou émis en dernier
+  // (la `letzteEmission` du composant) : un texte encore égal à ce repère
+  // n'est pas une saisie. Rien ne s'écrit ; le composant adopte le magasin au
+  // blur. Le même repère éteint la seconde pose d'Entrée puis blur avant le
+  // retour de l'écho. Sans repère (appelant ancien), rien ne change.
+  if (c.gesehen != null && clean(z.text) === clean(c.gesehen) && clean(c.gesehen) !== clean(c.aktuell)) {
+    return { zustand: { text: z.text, offen: false, markiert: -1, refus: "", refusGrund: "" }, wirkung: KEINE };
+  }
   const r = aufloesenAus(c.eintraege, z.text);
   if (r.leer) {
     // Vider un champ qui portait quelqu'un est un GESTE, pas un silence.
