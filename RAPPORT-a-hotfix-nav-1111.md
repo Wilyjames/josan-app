@@ -39,4 +39,4 @@ Sonde M2 : Admin/GF identiques à la référence prod. Au doigt, Admin/GF garden
 - 272 fichiers de bancs qui lisent la feuille → 0 (3824/3824). eslint → 0.
 
 ## POINT D'ARRÊT
-v3 verte, poussée, RENDU envoyé. Ouvert (décision d'A/Wilfrid) : Admin/GF au doigt ; listes longues qui défilent à ≤ 1080 px.
+v3 fusionnée avec la prod 31g @90577fdbdc : sonde M2 code 0 (30/30), bancs verts, RENDU envoyé. Ouvert (décision d'A/Wilfrid) : Admin/GF au doigt ; listes longues qui défilent à ≤ 1080 px.
