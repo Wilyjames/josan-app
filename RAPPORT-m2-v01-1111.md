@@ -30,3 +30,18 @@ Fait : passage complet sur la candidate du train 30. Suite : à chaque INFO « T
 - Résultat : 106 tests, 73 verts, 33 rouges, IDENTIQUE à la candidate 2a8b95bc09 (0 test n'a changé d'état).
 - Le delta du train 30 (7e8b6d789f + b8f4157fed) ne touche aucune faute des parcours 001–005 : compte inchangé, verdicts inchangés.
 - POINT D'ARRÊT : rejouer à l'express 30b puis au train 31 (wagons qui portent les fautes « pas dans ce train »).
+
+## Rejeu au TRAIN 31 en prod (@40295b7045, manifeste @d39850566f) — 11.11 11:44Z
+
+- Merge de origin/coord/train-ecrans-5 @d39850566f (merge-tree propre), puis `docs/PREUVES-1111/v01-rejouer.sh`, avec un BANK_TMP/TMPDIR neuf (règle anti-cache de v18).
+- 109 tests (+3 : le banc vert p005-06-antrag-liste-langes-wort.test.js arrive avec le train) : **86 verts, 23 rouges** (train 30 : 73 / 33).
+- **10 rouges → verts** grâce au train 31, toutes des fautes dites corrigées et maintenant PROUVÉES en prod :
+  - 001 · Heute : la Schicht de nuit en cours reste « la » Schicht après minuit (1) ;
+  - 003 · F4 : aucun numéro interne dans l'assistant Tank (1) ;
+  - 003 · F1 : « Weiter » reste touchable après un refus, 1366×768 et 390×844, étapes ① et ② (4) ;
+  - 004 · P004-01 : une Rückgabe de 5,5 pièces (Stk) est refusée (2) ;
+  - 005 · P005-06 : la pastille de statut reste dans la carte (600 caractères sans espace, adresse web collée) (2).
+- 0 vert → rouge.
+- Les 23 rouges restants : fautes « pas dans ce train » ou ouvertes, inchangées.
+
+POINT D'ARRÊT : rejouer au train 32 (train des migrations) ou au 31b.
