@@ -5,7 +5,7 @@
 //  (lagerInventar/inventarRadar), en croisant l'inventaire avec le Verlauf
 //  de la planification → suivi TEMPS RÉEL.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { berlinTag } from "../../lib/dates.js"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
+import { useEffect, useMemo, useState } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository } from "./repository.js";
@@ -171,18 +171,20 @@ export function useMaterialVorschauQuellen(weeks) {
 //  Kacheln), `MaterialBaustellen` (überfällig, « seit X Tage »),
 //  `MaterialAusgabeRueckgabe` et la source de la Vorschau ci-dessus.
 //
-//  TOUT CE QUE CE MODULE JUGE AVEC L'HEURE EST CALENDAIRE : `einsatzVorbei`
-//  compare une fin de chantier, `zuLangeDraussen` et `alterTage` comptent des
-//  JOURS de Berlin (`aelterAlsTage`, n°305 ⑤). Il suffit donc de rendre une
-//  date NEUVE quand le jour de Berlin change : au plus un rendu de plus par
-//  jour, et la même référence le reste du temps (aucun rendu). On ne monte pas
-//  une horloge à la seconde pour un radar qui compte en jours.
+//  CORRIGÉ LE MÊME JOUR (c-material-fix, train 33, n°419) : « tout est
+//  calendaire » était FAUX. `aelterAlsTage` ajoute 7 jours de Berlin à l'HEURE
+//  de la sortie (`berlinPlusTage` garde heure, minute, seconde) : une Ausgabe
+//  du 04.11 à 15 h devient überfällig le 11.11 à 15 h, pas à minuit. Une date
+//  qui ne bouge qu'au changement de jour laissait l'écran QR à 0 pendant que
+//  le radar de Bestand & Radar (App.jsx, `new Date()` battu à la minute par
+//  `uhrTick`) disait 1 — exactement le différentiel de n°419. UNE horloge :
+//  l'instant réel, battu à la minute, comme le radar.
 // ============================================================
-/** La date suivante à retenir : l'ANCIENNE tant que le jour de Berlin n'a pas
- *  changé (même référence → aucun rendu), une date neuve sinon. Même forme que
- *  `tagNachTick` (abwesenheit/useBerlinTag.js) : la règle est pure, le crochet
- *  ne fait que la battre. */
-export const jetztNachTick = (alt, jetzt = new Date()) => (berlinTag(jetzt) !== berlinTag(alt) ? jetzt : alt);
+/** La date suivante à retenir : l'ANCIENNE tant que la MINUTE n'a pas changé
+ *  (même référence → aucun rendu), l'instant neuf sinon — la cadence du radar
+ *  d'App.jsx (`uhrTick`, 60 s). La règle est pure, le crochet ne fait que la
+ *  battre. */
+export const jetztNachTick = (alt, jetzt = new Date()) => (Math.floor(jetzt.getTime() / 60000) !== Math.floor(alt.getTime() / 60000) ? jetzt : alt);
 
 export function useBerlinJetzt(intervallMs = 60000) {
   const [jetzt, setJetzt] = useState(() => new Date());

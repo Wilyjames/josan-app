@@ -203,15 +203,28 @@ describe("⑥ les champs de quantité du module lisent la virgule", () => {
 //  journée, ne voit pas un retour devenir überfällig à 14 h. Le correctif
 //  n'avait été posé QUE sur la sentinelle : les trois écrans et la source de
 //  la Vorschau lisaient encore l'heure dans leur memo.
+//  c-material-fix (train 33, n°419) : la cadence est la MINUTE, pas le jour —
+//  le seuil des 7 jours garde l'heure de la sortie (preuve ci-dessous).
 describe("⑦ les écrans du module ne gèlent plus l'heure", () => {
-  it("la règle est pure : la même date tant que le JOUR de Berlin ne change pas", async () => {
+  it("la règle est pure : la même date tant que la MINUTE ne change pas, l'instant neuf sinon (n°419)", async () => {
     const { jetztNachTick } = await import("../hooks.js");
     const alt = new Date("2026-11-11T09:00:00.000Z");
-    expect(jetztNachTick(alt, new Date("2026-11-11T17:00:00.000Z"))).toBe(alt);        // même jour → même référence
+    expect(jetztNachTick(alt, new Date("2026-11-11T09:00:59.000Z"))).toBe(alt);        // même minute → même référence
+    const spaeter = new Date("2026-11-11T17:00:00.000Z");                               // MÊME jour de Berlin, plus tard
+    expect(jetztNachTick(alt, spaeter), "c-material-fix : figer au jour gelait le radar jusqu'à minuit").toBe(spaeter);
     const neuf = new Date("2026-11-12T08:00:00.000Z");
     expect(jetztNachTick(alt, neuf)).toBe(neuf);                                        // jour suivant → date neuve
     const mitternacht = new Date("2026-11-11T23:30:00.000Z");                           // 00:30 à Berlin, déjà le 12
     expect(jetztNachTick(alt, mitternacht)).toBe(mitternacht);
+  });
+  it("PREUVE n°419 : le seuil des 7 jours bascule DANS la journée — une date figée au jour le manquait", async () => {
+    const { offeneRueckgaben } = await import("../logic.js");
+    const inv = [{ id: "u419", name: "Kegel", einheit: "Stück", bestand: 5 }];
+    const bew = [{ id: "b419", artikelId: "u419", typ: "ausgabe", baustelle: "T12-A", menge: 1, ts: "2026-11-04T14:00:00.000Z" }];
+    const morgens = offeneRueckgaben(inv, bew, [], new Date("2026-11-11T08:00:00.000Z"), []);  // 09:00 Berlin
+    const nachmittags = offeneRueckgaben(inv, bew, [], new Date("2026-11-11T15:00:00.000Z"), []); // 16:00 Berlin
+    expect(morgens.filter((r) => r.zuLangeDraussen).length).toBe(0);
+    expect(nachmittags.filter((r) => r.zuLangeDraussen).length).toBe(1);
   });
   it("les quatre endroits qui jugent avec l'heure la nomment dans leurs dépendances", () => {
     const V = readFileSync(new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
