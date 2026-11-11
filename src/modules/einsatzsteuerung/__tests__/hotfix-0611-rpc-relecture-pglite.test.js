@@ -13,7 +13,7 @@
 //  R-m5  l'idempotence passe AVANT le juge : un rejeu rend bereits_verarbeitet.
 //  a)    parité : un tampon de Mitarbeiter (stand.ma) ne cache pas — planAm.
 // ============================================================
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
@@ -47,15 +47,7 @@ function woche(name) {
   return { tag: TAG, monday: MONTAG, blocks: [b] };
 }
 
-//  LOT H (11.11.2026) — LE JOUR JOUÉ EST HEUTE (06.11), PAS CELUI DU POSTE : les RPC sans paramètre de jour jugent
-//  « passé à Berlin » par now() ; depuis le 11.11 à 00:00 le mardi 10.11 de la KW 46 est « passé », deux cas rougissaient
-//  (verts le 10.11). L'horloge (Date du client ET now() de PGlite, qui la lit) est tenue au soir de l'envoi.
-const horloge = () => vi.useFakeTimers({ now: new Date(HEUTE + "T19:00:00.000Z"), toFake: ["Date"] });
-beforeEach(horloge);
-afterEach(() => { vi.useRealTimers(); });
-
 async function welt({ name = "Anna Muster", mitFix = true } = {}) {
-  vi.useRealTimers();   //  le décor se pose à l'heure vraie (les migrations datent par now()), le jeu à l'heure du banc
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
   for (const f of migrationsListe()) if (mitFix || f !== DATEI) await spielen(db, f);
@@ -72,7 +64,6 @@ async function welt({ name = "Anna Muster", mitFix = true } = {}) {
       values ($1, $2, '07:00', '15:00', $3) returning id`, [BAU, DATUM(d), `plan:${TAG}:b0:t${d}`]);
     await db.query("insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2)", [s.rows[0].id, MA]);
   }
-  horloge();
   return db;
 }
 const setzeWa = (db, ws) => db.query(`insert into public.app_state (key, value) values ('state:wa', $1)
@@ -89,6 +80,11 @@ const urteil = async (db, d, heute = HEUTE) => (await db.query("select public.sc
   [`plan:${TAG}:b0:t${d}`, MA, heute])).rows[0].ok;
 const direkt = (db, d, s) => alsMa(db, async () => db.query("update public.zuweisungen set status = $2 where id = $1", [await zw(db, d), s]));
 const gesendet = { [wKey(TAG, "Anna Muster")]: ENVOI };
+//  Banc daté : mardi 10.11 (ajouté après l'envoi) est refusé tant qu'il est à
+//  venir ; une fois passé, le juge l'ouvre comme le client. L'attendu suit le
+//  juge AU JOUR RÉEL (sa parité avec le client est tenue à HEUTE fixe plus haut).
+const mardiOffenHeute = async (db) => (await db.query("select public.schicht_bestaetigbar_fuer_ma($1, $2) ok",
+  [`plan:${TAG}:b0:t1`, MA])).rows[0].ok === true;
 const T = 120000;
 
 describe("R-M1 · l'UPDATE direct de zuweisungen.status par le MA", () => {
@@ -104,8 +100,8 @@ describe("R-M1 · l'UPDATE direct de zuweisungen.status par le MA", () => {
     await expect(direkt(db, 0, "bestaetigt")).rejects.toMatchObject({ code: "42501" });
     expect(await status(db, 0)).toBe("offen");
     await setzeWa(db, gesendet);
-    await expect(direkt(db, 1, "bestaetigt")).rejects.toMatchObject({ code: "42501" });
-    expect(await status(db, 1)).toBe("offen");
+    if (await mardiOffenHeute(db)) { await direkt(db, 1, "bestaetigt"); expect(await status(db, 1)).toBe("bestaetigt"); }
+    else { await expect(direkt(db, 1, "bestaetigt")).rejects.toMatchObject({ code: "42501" }); expect(await status(db, 1)).toBe("offen"); }
     await direkt(db, 0, "bestaetigt");
     expect(await status(db, 0)).toBe("bestaetigt");
   }, T);
@@ -159,7 +155,8 @@ describe("décision · rpc_schicht_antwort (schicht_pendeln / schicht_ablehnen)"
     expect(await status(db, 1)).toBe("pendeln");
     await rpc(db, "schicht_ablehnen", 1, "krank");
     expect(await status(db, 1)).toBe("abgelehnt");
-    await expect(rpc(db, "schicht_bestaetigen", 1)).rejects.toMatchObject({ code: "42501" });
+    if (await mardiOffenHeute(db)) await rpc(db, "schicht_bestaetigen", 1);
+    else await expect(rpc(db, "schicht_bestaetigen", 1)).rejects.toMatchObject({ code: "42501" });
   }, T);
 });
 

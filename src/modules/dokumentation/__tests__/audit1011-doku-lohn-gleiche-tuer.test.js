@@ -16,7 +16,8 @@ describe("Dokumentation · Lohn : la porte du Lohn-Monat", () => {
   it("② la carte des confirmations est lue (conf, conf2) et passée au calcul", () => {
     expect(fn).toContain('sGet("state:conf", {}), sGet("state:conf2", {})');
     expect(fn).toContain("statusMapAlle({ weeks }, conf || {}, conf2 || {})");
-    expect(fn).toContain("berechneLohnMonat({ einsaetze, sd, konfig, statusMap,");
+    expect(fn).toContain("lohnMonatRechner({ einsaetze, sd, konfig, statusMap,");   // paie A1 (10.11.2026) : le calcul passe par la recette entière de l'écran (lohn/lohnMonatRezept.js) — même exigence (Konfig, statusMap, Einsätze marqués), plus les quatre arguments qui manquaient
+    expect(fn).not.toContain("berechneLohnMonat(");
   });
   it("③ les Einsätze portent la marque lohnZaehltNicht, comme pour le Nachweis et l'AZK", () => {
     expect(fn).toMatch(/const einsaetze = lohnZaehltMarkiert\(allEinsaetze\(/);

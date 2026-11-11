@@ -51,15 +51,15 @@ describe("R07 · A15 — les clauses, VERBATIM puis jouees", () => {
     for (const fn of [[], ["100 SI"], ["200 BÜP"], ["300 SAKRA"], ["200 HELFER"], ["250 BAE"], ["300 SAS"]])
       expect(maPlanbar(u.maDokumente, u.dokumentTypen, fn, NOW).planbar,
         `bloque aussi pour ${JSON.stringify(fn)}`).toBe(false);
-    // 10.11.2026 : un Pflicht nommé Bahnarzt ferme toujours un homme sans fonction et le Sipo — plus Helfer, BAE, SAS.
+    // 10.11.2026 : un Pflicht nommé Bahnarzt ferme toujours le Sipo — plus Helfer, BAE, SAS, ni l'homme SANS fonction, qui se lit Helfer (restes 2 A).
     const arzt = await verwaltungRepository.dokumentTypSpeichern({
       name: "P-A15-Bahnarzt", kategorie: "medizinisch", pflicht: true, voraussetzungFuerFunktionen: [] });
     expect(istVoraussetzung(arzt), "« peut-il bloquer quelqu'un ? » : oui, toujours").toBe(true);
     const arztDok = [{ id: "P-A15-d2", mitarbeiterId: "P-A15-ma", typId: arzt.id, ablaufAm: "2025-01-01",
       createdAt: "2025-01-01T08:00:00.000Z" }];
-    for (const fn of [[], ["100 SI"], ["375 HIB"], ["100 SI", "200 HELFER"]])
+    for (const fn of [["100 SI"], ["375 HIB"], ["100 SI", "200 HELFER"]])
       expect(maPlanbar(arztDok, [arzt], fn, NOW).planbar, `Bahnarzt périmé : fermé pour ${JSON.stringify(fn)}`).toBe(false);
-    for (const fn of [["200 HELFER"], ["250 BAE"], ["300 SAS"], ["200 HELFER", "250 BAE", "300 SAS"]])
+    for (const fn of [[], ["200 HELFER"], ["250 BAE"], ["300 SAS"], ["200 HELFER", "250 BAE", "300 SAS"]])
       expect(maPlanbar(arztDok, [arzt], fn, NOW).planbar, `Bahnarzt périmé : ouvert pour ${JSON.stringify(fn)}`).toBe(true);
     expect(maPlanbar(arztDok, [arzt], ["100 SI", "200 HELFER"], NOW).gesperrteFunktionen, "Sipo seulement").toEqual(["100"]);
     // Et la precision du 04.08 : le type s'appelle « Prüfungsschein ».
@@ -159,8 +159,14 @@ describe("R07 · A14 — le poids : 69 dossiers × 5 types Pflicht, au regime ST
     const u = await verwaltungRepository.uebersicht();
     const streng = { dokumentRegel: "auch_fehlend" };
     const t0 = Date.now();
-    const gesperrt = nichtPlanbar(mitarbeiter, u.maDokumente, u.dokumentTypen, u.maFunktionen, NOW, streng);
+    // restes 2 A (10.11.2026) : les 69 du relevé sont des Sipo — sans fonction ils se liraient Helfer, et Bahnarzt / Psycho ne les fermeraient plus.
+    const sipo = Object.fromEntries(mitarbeiter.map((m) => [m.id, ["100 SI"]]));
+    const gesperrt = nichtPlanbar(mitarbeiter, u.maDokumente, u.dokumentTypen, sipo, NOW, streng);
     const ms = Date.now() - t0;
+    const ohneFn = nichtPlanbar(mitarbeiter, u.maDokumente, u.dokumentTypen, u.maFunktionen, NOW, streng);
+    expect(ohneFn, "sans fonction (lus Helfer) : toujours 69, fermés par les TROIS autres Pflicht").toHaveLength(69);
+    expect(ohneFn.map((x) => x.gruende.map((g) => g.typName).sort().join("|")).filter((x, i, a) => a.indexOf(x) === i))
+      .toEqual(["P-Arbeitserlaubnis|P-Aufenthaltstitel|P-Ausbildungs-FIT"]);
 
     expect(gesperrt, "le releve du 22.08 : 69").toHaveLength(69);
     expect(gesperrt[1].gruende, "cinq motifs par homme").toHaveLength(5);

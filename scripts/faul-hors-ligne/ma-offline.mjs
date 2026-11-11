@@ -7,11 +7,14 @@
 //
 //  --modus offline (défaut)
 //    1. ouverture en ligne, le SW prend la main, rechargement, connexion MA ;
-//       AUCUN des 13 écrans n'est ouvert ;
+//       AUCUN des 14 écrans n'est ouvert ;
 //    2. repos jusqu'à `--warten` ms : chaque écran (chunk qui CONTIENT son
 //       module + fermeture de ses imports statiques + CSS) doit être au cache ;
 //    3. réseau COUPÉ, NOUVEL onglet : la coquille vient du cache, puis import()
-//       du chunk de chaque écran — il doit se résoudre sans réseau.
+//       du chunk de chaque écran — il doit se résoudre sans réseau ;
+//    4. (restes 2 B, 10.11.2026) dans ce même onglet hors ligne, un tap sur
+//       l'onglet « Team » : l'écran TeamMaB1 doit S'AFFICHER (jamais ouvert en
+//       ligne), sans « Dieser Bereich konnte nicht geladen werden ».
 //  --modus coupure (B-1bis)
 //    connexion MA, réseau coupé AUSSITÔT, 25 s : aucune navigation, aucun
 //    `vite:preloadError`, le cache SW ne perd aucune entrée, un nouvel onglet
@@ -34,7 +37,7 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 const flag = (n) => process.argv.includes("--" + n);
 const MODUS = arg("modus", "offline");
 const WARTEN = Number(arg("warten", 20000));
-// Les 13 écrans faul d'App.jsx rendus dans MA / MaAntraege / MaChat (LENTEUR.md, point 8).
+// Les 13 écrans faul d'App.jsx rendus dans MA / MaAntraege / MaChat (LENTEUR.md, point 8), plus l'onglet Team du MA (restes 2 B).
 const MA_FAUL = {
   MaNkErklaerungen: "src/modules/audit/components/MaNkErklaerungen.jsx",
   MaStellungnahme: "src/modules/notation/components/MaStellungnahme.jsx",
@@ -49,6 +52,7 @@ const MA_FAUL = {
   MaSonstigeAntraege: "src/modules/antraege/components/MaSonstigeAntraege.jsx",
   MaAnschlaege: "src/modules/anschlaege/components/MaAnschlaege.jsx",
   MaterialMaBereich: "src/modules/material/components/MaterialMaBereich.jsx",
+  TeamMaB1: "src/modules/maTeamB1/TeamMaB1.jsx",
 };
 const NAMEN = Object.keys(MA_FAUL);
 const DIST = path.resolve(arg("dist", path.join(process.env.BANK_TMP || "/tmp", "josan-ma-offline-dist")));
@@ -193,6 +197,22 @@ try {
     if (schlecht.length) { console.log("ROUGE hors ligne : " + schlecht.map(([k, v]) => `${k} ${v}`).join(" | ")); code = 1; }
     const url = neu.url();
     if (!url.startsWith(APP)) { console.log("ROUGE : onglet hors ligne sur " + url.slice(0, 60)); code = 1; }
+    // 4. restes 2 B : l'onglet Team, jamais ouvert en ligne, s'ouvre hors ligne.
+    let team; const TEAM_DA = '[data-anker^="ma-team-b1"], [class*="mx-team"], [class*="mx-tl"]';   // un élément que seul l'écran Team rend
+    let t4 = null;   // BILD : RESTES2_BILD=<chemin .png> garde une capture de cet onglet (jamais commitée)
+    try {
+      t4 = await ctx.newPage();   // un onglet NEUF : le pas 3 a importé le chunk à la main dans l'autre, sa carte de modules ne prouverait rien
+      await t4.goto(APP, { waitUntil: "load", timeout: 30000 });
+      await t4.waitForSelector('[data-anker="ma-tab-chat"]', { timeout: 30000 });
+      await t4.locator('[data-anker="ma-tab-chat"]').first().click();
+      await t4.waitForSelector(TEAM_DA, { timeout: 30000 }).catch(() => null);
+      await warten(1500);
+      team = await t4.evaluate((sel) => ({ da: !!document.querySelector(sel) && !document.querySelector(".skel-lade"),
+        fehler: /konnte nicht geladen werden/.test(document.body.innerText), text: document.body.innerText.replace(/\s+/g, " ").slice(0, 160), pf: window.__preloadFehler }), TEAM_DA);
+    } catch (e) { team = { da: false, fehler: true, text: "ÉCHEC " + String((e && e.message) || e).slice(0, 120), pf: "?" }; }
+    console.log(`HORS LIGNE · onglet Team (jamais ouvert en ligne) : écran ${team.da ? "affiché" : "ABSENT"} ; « konnte nicht geladen werden » : ${team.fehler ? "OUI" : "non"} ; vite:preloadError : ${team.pf} — lu « ${team.text} »`);
+    if (process.env.RESTES2_BILD && t4) await t4.screenshot({ path: process.env.RESTES2_BILD }).catch(() => {});
+    if (!team.da || team.fehler || team.pf !== 0) { console.log("ROUGE : l'onglet Team ne s'ouvre pas hors ligne"); code = 1; }
   }
 } catch (e) { await browser.close(); server.close(); await db.close(); kaputt("parcours", e); }
 await browser.close();
