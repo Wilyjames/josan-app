@@ -7,8 +7,9 @@
 --  par défaut. AUS = le comportement d'aujourd'hui, à l'octet : cette migration
 --  ne redéfinit AUCUNE fonction existante du chemin de lecture ou d'écriture ;
 --  elle pose une ligne de matrice DÉSARMÉE (scharf = false → app_state_lese_urteil
---  rend null, comme sans ligne) et une règle « ohne » que personne n'atteint tant
---  que chaque profil Dispo lit la ligne entière.
+--  rend null, comme sans ligne) ; la règle « schreiben » / « ohne » de la base
+--  Dispo n'est posée qu'EIN (geld_sicht_abgleichen) : à AUS la spec de
+--  state:material est celle d'avant le lot, lecture ET écriture.
 --
 --  L'INTERRUPTEUR (motif de la maison) : app_config.read_from["geld_sicht.<partie>"]
 --  = "ein". Absent ou toute autre valeur : AUS. Parties :
@@ -63,17 +64,17 @@
 --  RISQUE : à la pose, nul (rien n'est armé ; preuve de parité : banc
 --  src/__tests__/lot-j-geld-sicht/geld-sicht-pglite.test.js, AUS = avant, clé
 --  pour clé, pour sept profils et le Mitarbeiter). À la bascule : voir le runbook.
---  VERROU : create function ×3, create trigger sur app_config (ACCESS EXCLUSIVE
---  bref sur app_config, une table de quelques lignes), 1 update de
---  app_state_eigen_spec, 1 insert dans app_state_lesematrix.
+--  VERROU : create function ×4, create trigger sur app_config (ACCESS EXCLUSIVE
+--  bref sur app_config, une table de quelques lignes), 1 insert dans
+--  app_state_lesematrix ; à la pose (AUS) aucune spec ne bouge.
 --  Rejouable (create or replace, drop trigger if exists, on conflict, garde « ohne »).
 --  ROLLBACK :
 --    update public.app_config set value = value - 'geld_sicht.material' - 'geld_sicht.vorschuss'
 --     where key = 'read_from';                       -- désarme (le déclencheur réaligne)
 --    drop trigger if exists trg_95_geld_sicht_abgleich on public.app_config;
 --    update public.app_state_lesematrix set scharf = false where grundschluessel = 'state:material';
---    update public.app_state_eigen_spec set spec = spec - 'ohne' - 'schreiben'
---     where grundschluessel = 'state:material';
+--    (la règle « schreiben » / « ohne » de state:material part avec le désarmement :
+--     geld_sicht_abgleichen la retire à AUS)
 -- =============================================================================
 
 -- 1) L'INTERRUPTEUR ------------------------------------------------------------
@@ -139,6 +140,23 @@ declare
   n_mat   int := 0;
   n_zeile int := 0;
   n_spec  int := 0;
+  n_mspec int := 0;
+  v_regel jsonb := '{"schreiben": "ganz", "ohne": [
+         {"recht": "material.miete_geld|schreiben.material",
+          "pfade": [["miete", "*", "preis"], ["miete", "*", "nebenkosten"], ["miete", "*", "endkosten"],
+                    ["miete", "*", "anhangId"], ["miete", "*", "anhangName"]]},
+         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_angelegt"},
+          "pfade": [["audit", "*", "nachher", "preis"], ["audit", "*", "nachher", "nebenkosten"], ["audit", "*", "nachher", "endkosten"],
+                    ["audit", "*", "nachher", "anhangId"], ["audit", "*", "nachher", "anhangName"]]},
+         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_geaendert"},
+          "pfade": [["audit", "*", "vorher", "preis"], ["audit", "*", "vorher", "nebenkosten"], ["audit", "*", "vorher", "endkosten"],
+                    ["audit", "*", "vorher", "anhangId"], ["audit", "*", "vorher", "anhangName"],
+                    ["audit", "*", "nachher", "preis"], ["audit", "*", "nachher", "nebenkosten"], ["audit", "*", "nachher", "endkosten"],
+                    ["audit", "*", "nachher", "anhangId"], ["audit", "*", "nachher", "anhangName"]]},
+         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_rueckgabe_bestaetigt"},
+          "pfade": [["audit", "*", "vorher", "endkosten"], ["audit", "*", "nachher", "endkosten"]]},
+         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_rueckgabe_zurueckgenommen"},
+          "pfade": [["audit", "*", "vorher", "endkosten"], ["audit", "*", "nachher", "endkosten"]]}]}'::jsonb;
 begin
   -- F3 : la ligne de state:material s'arme ou se désarme.
   update public.app_state_lesematrix
@@ -146,6 +164,19 @@ begin
    where grundschluessel = 'state:material' and permission = 'material.miete_geld|schreiben.material'
      and scharf is distinct from v_mat;
   get diagnostics n_mat = row_count;
+  -- F3 : la règle « schreiben » / « ohne » de la base Dispo n'existe qu'EIN (AUS = la spec d'avant le lot).
+  if v_mat then
+    update public.app_state_eigen_spec
+       set spec = spec || v_regel
+     where grundschluessel = 'state:material'
+       and (spec -> 'ohne' is distinct from v_regel -> 'ohne' or spec -> 'schreiben' is distinct from v_regel -> 'schreiben');
+  else
+    update public.app_state_eigen_spec
+       set spec = spec - 'schreiben' - 'ohne'
+     where grundschluessel = 'state:material'
+       and spec -> 'ohne' = v_regel -> 'ohne' and spec -> 'schreiben' = v_regel -> 'schreiben';
+  end if;
+  get diagnostics n_mspec = row_count;
   -- F4 : la ligne et la règle du Vorschuss changent de droit.
   update public.app_state_lesematrix
      set permission = v_recht
@@ -159,7 +190,7 @@ begin
      and spec is distinct from public.geld_sicht_vorschuss_spec(spec, v_recht);
   get diagnostics n_spec = row_count;
   return jsonb_build_object('material', v_mat, 'vorschuss', v_vor, 'vorschuss_recht', v_recht,
-                            'geaendert', jsonb_build_object('material_zeile', n_mat, 'vorschuss_zeile', n_zeile, 'vorschuss_spec', n_spec));
+                            'geaendert', jsonb_build_object('material_zeile', n_mat, 'material_spec', n_mspec, 'vorschuss_zeile', n_zeile, 'vorschuss_spec', n_spec));
 end;
 $$;
 comment on function public.geld_sicht_abgleichen() is
@@ -186,30 +217,14 @@ create trigger trg_95_geld_sicht_abgleich
   for each row when (new.key = 'read_from')
   execute function public.geld_sicht_abgleich_trg();
 
--- 4) F3 — state:material : la règle « ohne » (base Dispo) et la ligne DÉSARMÉE --
+-- 4) F3 — state:material : la ligne DÉSARMÉE. La règle « schreiben » / « ohne »
+--  (base Dispo) n'est PAS posée ici : geld_sicht_abgleichen() la pose quand
+--  geld_sicht.material passe EIN et la retire à AUS (banc d'écriture AUS,
+--  src/__tests__/lot-j-geld-sicht/geld-sicht-schreiben-aus-pglite.test.js : posée
+--  à AUS, elle ouvrait app_state_eigen_schreiben* sur state:material à cinq
+--  profils Dispo, qui avant le lot refusait « n'a pas de part »).
 --  La part « ma » (projecteur du Mitarbeiter) reste telle quelle : « || » ne
 --  pose que « schreiben » et « ohne » au sommet.
-update public.app_state_eigen_spec
-   set spec = spec || '{"schreiben": "ganz", "ohne": [
-         {"recht": "material.miete_geld|schreiben.material",
-          "pfade": [["miete", "*", "preis"], ["miete", "*", "nebenkosten"], ["miete", "*", "endkosten"],
-                    ["miete", "*", "anhangId"], ["miete", "*", "anhangName"]]},
-         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_angelegt"},
-          "pfade": [["audit", "*", "nachher", "preis"], ["audit", "*", "nachher", "nebenkosten"], ["audit", "*", "nachher", "endkosten"],
-                    ["audit", "*", "nachher", "anhangId"], ["audit", "*", "nachher", "anhangName"]]},
-         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_geaendert"},
-          "pfade": [["audit", "*", "vorher", "preis"], ["audit", "*", "vorher", "nebenkosten"], ["audit", "*", "vorher", "endkosten"],
-                    ["audit", "*", "vorher", "anhangId"], ["audit", "*", "vorher", "anhangName"],
-                    ["audit", "*", "nachher", "preis"], ["audit", "*", "nachher", "nebenkosten"], ["audit", "*", "nachher", "endkosten"],
-                    ["audit", "*", "nachher", "anhangId"], ["audit", "*", "nachher", "anhangName"]]},
-         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_rueckgabe_bestaetigt"},
-          "pfade": [["audit", "*", "vorher", "endkosten"], ["audit", "*", "nachher", "endkosten"]]},
-         {"recht": "material.miete_geld|schreiben.material", "wenn": {"aktion": "miete_rueckgabe_zurueckgenommen"},
-          "pfade": [["audit", "*", "vorher", "endkosten"], ["audit", "*", "nachher", "endkosten"]]}]}'::jsonb,
-       notiz = coalesce(notiz, '') || ' LOT J 11.11.2026 (109100) : base Dispo — la valeur entiere moins les montants du Mietmaterial pour qui n''a pas material.miete_geld ; atteinte seulement quand la ligne de matrice est armee (geld_sicht.material).'
- where grundschluessel = 'state:material'
-   and not (spec ? 'ohne');
-
 insert into public.app_state_lesematrix (grundschluessel, permission, scharf, notiz) values
   ('state:material', 'material.miete_geld|schreiben.material', false,
    'LOT J 11.11.2026 (109100) : la ligne entiere (montants du Mietmaterial). DESARMEE ; s''arme par read_from["geld_sicht.material"] = "ein" (geld_sicht_abgleichen).')

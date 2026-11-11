@@ -60,3 +60,34 @@
 
 ## POINT D'ARRÊT
 Tête `a/lot-j-geld-sicht-1111` = le commit WIP qui porte ce rapport (au-dessus de `0d21b8d03`). Prochain pas : (1) banc entier 6 tranches sur la tête ; (2) rejouer seuls les rouges et les comparer à la candidate du train 30 ; (3) bancs .rouge des parcours 021/025/027/068 ; (4) `npm run build` ; (5) RENDU au chef et sur le bus.
+
+# REPRISE 2 M1.lot-j (11.11, ~09:55Z–10:15Z) — ARRÊTÉ : TRANSMISSION À M2 (PROTOCOLE §9)
+
+## Fait
+- **Fusion de `origin/coord/train-ecrans-5 @fddbebab1e`** (train 30 + express 30b) : commit `3497aac92` (poussé). Conflit `supabase/baseline/manifest-abweichungen.json` seul → côté train + les entrées `ausstehend` du lot (109000, 109100) ; 101000/102000/106000/106100/106300 sortent (posées au train 30). `node scripts/db-manifest.mjs vergleich` : 0 écart, code 0. Après fusion : 15 devant / 0 derrière.
+- **Banc d'écriture AUS de 109100 (exigence de A)** : `src/__tests__/lot-j-geld-sicht/geld-sicht-schreiben-aus-pglite.test.js` (neuf). Grille 10 comptes × 2 clés × 4 portes (ligne REST/RLS, app_state_eigen_schreiben, _eintrag, _zeile) × 3 gestes, AVANT vs APRÈS (AUS), puis EIN (aucun montant perdu) et retour AUS (= AVANT).
+  - **DÉFAUT TROUVÉ (rouge avant)** : 72 écritures différaient à AUS. La section 4 de 109100 posait `"schreiben": "ganz"` + `ohne` sur la spec de `state:material` dès la pose : la porte `app_state_eigen_schreiben*` s'ouvrait à einsatzleiter, material, fuhrpark, chefin, verwaltung (avant : 42501 « n'a pas de part ») et le message de refus changeait pour teamleiter, qm, lohn.
+  - **CORRECTION** (dans 109100, NON posée, fichier du lot — même voie que J-D1 dans 109000) : la règle `schreiben`/`ohne` n'est plus posée à la pose ; `geld_sicht_abgleichen()` la pose quand `geld_sicht.material` = ein et la retire à AUS (`geaendert.material_spec`). En-tête, VERROU et ROLLBACK mis à jour.
+  - Bancs adaptés (fichiers du lot) : `geld-sicht-pglite.test.js` (AUS : spec de state:material = celle d'avant ; retour EIN→AUS : les deux specs = avant ; `geaendert` porte `material_spec`) ; `src/__tests__/rechte/zurueck-auf-27-10-entscheide-pglite.test.js` (l'entrée « state:material » ajoutée par Lot J 4 est retirée : la base Dispo n'existe qu'EIN).
+  - Résultat : `src/__tests__/lot-j-geld-sicht/` 4 fichiers verts (52 cas) ; avec rechte/, w4-rechte-listen, modules material/antraege/mitteilungen/statistik/dokumentation : 384 fichiers, 3816/3817 — seul rouge `rollen-inventar-wache` ① (`koordination/logic.js:1575 r !== "qm"`, hors lot = le rouge connu, levé au train 31 selon A). db-manifest vergleich 0.
+- Bancs .rouge des parcours sur 9002d2057 (avant fusion) : 021 `plan-fusion-kastenfelder` + 025 `p025-ein-tage` : 8/8 verts, code 0. (À rejouer sur la tête fusionnée.)
+- Banc entier sur 9002d2057 (tête SANS le train, ne vaut pas pour le RENDU) : t1 code 1 (r34-kraftstoff seul, levé au train 30) ; t2 code 1 (gate-sweep ×3, leser-anker-poser ⑬, audit-lohn-rejeu-buildgeld-appelants) ; t3 interrompue.
+  - `audit-lohn-rejeu-buildgeld-appelants` : rouge AUSSI sur la candidate 2a8b95bc09 (`statistik/firmenkosten.js:42`) → pas du lot.
+  - `leser-anker-poser` ⑬ : vert sur la candidate, rouge sur le lot : l'artefact de chaîne `docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md` compte 3 715 → 3 725 ancres littérales, 297 → 298 cuites (ancres neuves du lot). Artefact refabriqué par la chaîne au train (non écrit ici, hors fichiers du lot) → le dire à A dans le RENDU.
+  - `gate-sweep` : NON comparé.
+
+## RESTE À FAIRE (dans l'ordre)
+1. Banc entier 6 tranches sur la TÊTE (celle de ce commit) ; rejouer seuls les rouges ; ne plus compter les rouges levés au train 30 (k1676 erneut_abgelehnt, v10.be-recettes-310, r34-kraftstoff ×2, josan-v2-001 ⑥, sceaux-morts ②, s01-quellen-register) ni rollen-inventar-wache:44 (train 31).
+2. Bancs .rouge sur la tête : 021, 025 (rejouer), 027 `team-einsatzleiter-browser` cas P027-2 (a/parcours-027-1111 @5e9f74064b ; reste rouge tant que unterkunft + lib/audit ne sont pas fondues), 068 `kosten-tausender` (a/parcours-068-1111 @7e2708bc3d ; copier aussi `_lauf.js`, `sonde.mjs`, `kosten-tausender.szenario.mjs` ; BANK_TMP vers un dossier de travail). Fichiers copiés dans une worktree de travail, PAS dans la branche.
+3. `npm run build`.
+4. RENDU à A.file + copie M1.chef-lots : branche, tête, devant/derrière, merge-tree, bancs (dont le banc AUS d'écriture et le défaut 109100 corrigé), migrations 109000/109100 (non posées), artefact ANKER à refabriquer, POINT D'ARRÊT.
+
+## Messages du bus non traités
+- `20261111T034901Z-M1_r15a-M1_lot-j-vw4y` (P021-F1) et `20261111T035259Z-M1_r15a-M1_lot-j-jpge` (P025-F5, P027-2) : NON acquittés ; à acquitter avec le résultat des bancs sur la tête.
+- csad (A.q-dette) et 28ad (M1.r16c) : déjà acquittés.
+
+## Patchs en attente
+Aucun : tout est dans ce commit.
+
+## POINT D'ARRÊT
+Tête = ce commit WIP sur `a/lot-j-geld-sicht-1111` (au-dessus de `3497aac92`). Prochain pas : RESTE À FAIRE n°1.

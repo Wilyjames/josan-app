@@ -194,11 +194,11 @@ describe("LOT J · interrupteur AUS = aujourd'hui, à l'identique", () => {
     const alt = stand.specVorher.find((x) => x.grundschluessel === MAT).spec;
     const neu = s.find((x) => x.grundschluessel === MAT).spec;
     expect(neu.ma, "la part du Mitarbeiter n'a pas bougé").toEqual(alt.ma);
-    expect(Object.keys(neu).sort()).toEqual([...new Set([...Object.keys(alt), "ohne", "schreiben"])].sort());
+    expect(neu, "AUS : la spec de state:material est celle d'avant le lot (la règle « schreiben » / « ohne » n'existe qu'EIN)").toEqual(alt);
   });
   it("un autre interrupteur qui bouge n'écrit rien dans la matrice ni les specs", async () => {
     const [{ r }] = await q("select public.geld_sicht_abgleichen() r");
-    expect(r.geaendert).toEqual({ material_zeile: 0, vorschuss_zeile: 0, vorschuss_spec: 0 });
+    expect(r.geaendert).toEqual({ material_zeile: 0, material_spec: 0, vorschuss_zeile: 0, vorschuss_spec: 0 });
     await q(`update public.app_config set value = value || '{"irgendwas": "an"}'::jsonb where key = 'read_from'`);
     expect(await messen()).toEqual(stand.vorher);
     await q("update public.app_config set value = value - 'irgendwas' where key = 'read_from'");
@@ -355,7 +355,7 @@ describe("LOT J · RETOUR — les interrupteurs retirés rendent aujourd'hui", (
     expect(await messen()).toEqual(stand.vorher);
     const m = await q("select grundschluessel, permission, scharf from public.app_state_lesematrix where grundschluessel = $1", [SON]);
     expect(m).toEqual(stand.matrixVorher.filter((x) => x.grundschluessel === SON));
-    const s = await q("select grundschluessel, spec from public.app_state_eigen_spec where grundschluessel = $1", [SON]);
-    expect(s).toEqual(stand.specVorher.filter((x) => x.grundschluessel === SON));
+    const s = await q("select grundschluessel, spec from public.app_state_eigen_spec where grundschluessel in ($1, $2) order by 1", [MAT, SON]);
+    expect(s).toEqual(stand.specVorher);
   });
 });
