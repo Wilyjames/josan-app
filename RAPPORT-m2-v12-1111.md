@@ -80,6 +80,10 @@ Détail par faute : `docs/PREUVES-1111/056.md` … `060.md`.
 - `a/u-app1-1111` (056-1/3/4/5, P057-1, P057-2, P059-3, P059-4, 060-F4) : branche de travail du porteur d'App.jsx, pas encore rendue en wagon ; prévue en dernier (REPRISE §4, Lot C). Pas de message : son auteur est son propriétaire.
 - Compte envoyé au chef : `20261111T040420Z-M2_v12-M2_chef-preuves-btxn`.
 
+## AVENANT 2 (reçu 04:13Z)
+- Les 10 bancs rouges de la candidate que A corrige avant le deploy ne touchent aucune faute de 056–060 : rien compté, rien routé.
+- La tête du train 30 ne sera plus 2a8b95bc09 : à l'INFO « TRAIN 30 en prod @<tête> », `git merge <tête>` puis rejeu du delta seulement.
+
 ## POINT D'ARRÊT
 Passage train 30 fini, attend le train suivant (train 30b annoncé, puis 31 : têtes données par le chef).
 À l'INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), puis rejouer les 22 fautes « PAS DANS CE TRAIN » avec les bancs du tableau (ceux de `P/` sont déjà dans la branche ; ceux des branches arrivent avec le train). Une faute devient PROUVÉE quand son correctif est ancêtre de la tête ET son banc vert, joué seul. Si le correctif est fondu et le banc rouge : ROUVERTE, RENDU « FAUTE … » au propriétaire (AGENTS §4).
