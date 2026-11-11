@@ -62,12 +62,15 @@ export const FIRMA = {
 // ---------- Export-Formatierer (Zahlen tabellarisch, DE-Norm) ----------
 /** Betrag deutsch: 1.234,56 € (tabellenfähig). */
 export function exEuro(n) {
-  const v = Math.round((+n || 0) * 100) / 100;
+  const v = Math.round((+n || 0) * 100) / 100 || 0;   // revue 11.11 : −0 → 0, jamais « -0,00 € »
   return v.toLocaleString(activeLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 }
 /** Dezimalzahl deutsch ohne €. */
 export function exZahl(n, dez = 2) {
-  return (Number(n) || 0).toLocaleString(activeLocale(), { minimumFractionDigits: dez, maximumFractionDigits: dez });
+  const s = (Number(n) || 0).toLocaleString(activeLocale(), { minimumFractionDigits: dez, maximumFractionDigits: dez });
+  // Revue 11.11 : un reste d'arrondi négatif (−0,001) s'écrivait « -0,00 ». Le
+  // signe tombe quand TOUS les chiffres sont nuls ; l'arrondi lui-même ne change pas.
+  return /[1-9]/.test(s) ? s : s.replace(/^[^\d]+/, "");
 }
 /** Minuten → dezimale Stunden "7,50" (Steuerberater-Norm). */
 export function exStundenDez(min) {
@@ -80,6 +83,11 @@ export function exStundenHM(min) {
 }
 /** Date → "18.07.2026". */
 export function exDatum(d) {
+  // Revue 11.11 : une date ABSENTE n'est pas le 01.01.1970 (new Date(null)) ; et
+  // un jour civil « YYYY-MM-DD » se lit tel qu'écrit, sans passer par UTC.
+  if (d == null || d === "") return "—";
+  const iso = typeof d === "string" && /^(\d{4})-(\d{2})-(\d{2})$/.exec(d.trim());
+  if (iso) return +iso[3] >= 1 && +iso[3] <= 31 && +iso[2] >= 1 && +iso[2] <= 12 ? `${iso[3]}.${iso[2]}.${iso[1]}` : "—";
   const x = d instanceof Date ? d : new Date(d);
   if (isNaN(x)) return "—";
   return `${String(x.getDate()).padStart(2, "0")}.${String(x.getMonth() + 1).padStart(2, "0")}.${x.getFullYear()}`;

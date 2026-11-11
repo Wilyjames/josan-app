@@ -23,7 +23,24 @@ const ERSATZ = Object.freeze({
   "→": "->", "←": "<-", "⇒": "=>", "↔": "<->", "≥": ">=", "≤": "<=", "≠": "!=",
   "✓": "v", "✔": "v", "✗": "x", "✘": "x", "☐": "", "□": "", "▪": "•", "●": "•",
   "\u2009": " ", "\u202F": " ", "\u2011": "-", "\u2212": "-", "\u2010": "-",
+  // Revue 11.11.2026 : alertes et coches en pictogramme, espaces typographiques.
+  "⚠": "!", "✅": "v", "☑": "v", "❌": "x", "❎": "x", "➜": "->", "➔": "->", "➡": "->", "⬅": "<-", "≈": "~",
+  "\u2002": " ", "\u2003": " ", "\u2004": " ", "\u2005": " ", "\u2006": " ", "\u2007": " ", "\u2008": " ", "\u200A": " ",
 });
+
+// ------------------------------------------------------------
+//  Revue 11.11.2026 (A.l-pdf) — CE QUI N'EST PAS UNE LETTRE NE VAUT PAS UN « ? ».
+//  « ⚠️ Achtung » sortait « ?? Achtung », « 👷‍♂️ Kolonne » sortait « ???? Kolonne » :
+//  le sélecteur de variante, le liant (ZWJ), la teinte de peau et l'espace de
+//  largeur nulle comptaient chacun pour un signe perdu. Un « ? » doit dire
+//  qu'une LETTRE manque. Les signes invisibles tombent ; un pictogramme sans
+//  forme ASCII tombe aussi — sauf s'il était TOUT le texte : alors « ? », pour
+//  qu'une cellule ne se vide pas en silence.
+// ------------------------------------------------------------
+const UNSICHTBAR = /^(?:[\u200B-\u200D]|\u2060|\uFEFF|[\uFE00-\uFE0F]|\u20E3|[\u{1F3FB}-\u{1F3FF}]|[\u{E0020}-\u{E007F}])$/u;
+const PIKTOGRAMM = /^(?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}])$/u;
+// Le cas courant (allemand, ASCII, cp1252) en UN test, sans tableau par texte.
+const ALLES_KODIERBAR = /^[\t\n\r\x20-\x7E\xA0-\xFF€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ]*$/;
 
 const kodierbar = (z) => {
   const c = z.codePointAt(0);
@@ -35,14 +52,23 @@ export function winAnsiText(s) {
   if (s == null) return s;
   const t = String(s);
   // Le cas courant (allemand, ASCII) ne paie rien.
-  if ([...t].every(kodierbar)) return t;
-  let out = "";
+  if (ALLES_KODIERBAR.test(t)) return t;
+  let out = "", gefallen = false;
   for (const z of t) {
     if (kodierbar(z)) { out += z; continue; }
     const e = ERSATZ[z];
     if (e != null) { out += e; continue; }
+    if (UNSICHTBAR.test(z)) continue;
+    if (PIKTOGRAMM.test(z)) { gefallen = true; continue; }
     const basis = z.normalize("NFD").replace(/[̀-ͯ]/g, "");
     out += basis && basis !== z && [...basis].every(kodierbar) ? basis : "?";
+  }
+  if (gefallen) {
+    // Le pictogramme tombé ne laisse ni double espace ni espace de bord en plus.
+    out = out.replace(/ {2,}/g, " ");
+    if (!/^\s/.test(t)) out = out.replace(/^ +/, "");
+    if (!/\s$/.test(t)) out = out.replace(/ +$/, "");
+    if (!out.trim()) return "?";
   }
   return out;
 }
