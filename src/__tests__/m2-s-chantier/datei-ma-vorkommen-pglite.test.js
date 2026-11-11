@@ -46,7 +46,7 @@ async function urteile(db) {
 }
 
 beforeAll(async () => {
-  alt = await basisAufbauen({ ohne: [MIG] }); await decor(alt);
+  alt = await basisAufbauen({ ohne: [MIG, "20261111421960_s_chantier_datei_ma_datei_vorkommen.sql"] }); await decor(alt);
   neu = await basisAufbauen(); await decor(neu);
 }, 300000);
 afterAll(async () => { await alt?.close(); await neu?.close(); });

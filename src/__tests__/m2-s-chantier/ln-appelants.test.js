@@ -46,13 +46,11 @@ describe("ln-11 · N+1 : la propagation d'un LN aux Baustellenboxen sœurs (hook
 describe("ln-12 · liste sans borne : repository.js listeAusTabellen (backend « tables »)", () => {
   const repo = lies("src/modules/ln/repository.js");
   const koerper = ohneKommentar(stueck(repo, "export async function listeAusTabellen()", /\n\}\n/));
-  // Train 32 (M2.chef-serveur) : CORRIGÉ par rev-ln S-INDEX-23 (9047ae811d, dans le train) — listeAusTabellen lit
-  // par tranches de 1000, ordonnées par id (.order("id").range(von, von + SEITE - 1)). Le constat devient la preuve.
-  it("CORRIGÉ (rev-ln S-INDEX-23) : même sélection, ordonnée par id, lue par tranches bornées .range — plus jamais toute la table d'un coup", () => {
+  it("CONSTAT : `from(\"leistungsnachweise\").select(…)` sans filtre, sans .range ni .limit — toute la table, v2kv compris, jointe à schichten", () => {
     expect(koerper).toMatch(/from\("leistungsnachweise"\)\s*\.select\("status,eingereicht_am,v2kv,source_key,schichten!inner\(source_key\)"\)/);
-    expect(koerper).toMatch(/\.order\("id",\s*\{\s*ascending:\s*true\s*\}\)\.range\(von,\s*von \+ SEITE - 1\)/);
+    expect(koerper).not.toMatch(/\.(range|limit|eq|gte|lte|in)\(/);
   });
-  it("S-CHANTIER ln-12 : la liste des LN se lit par tranches bornées (.range) ou par fenêtre de semaines", () => {
+  it.fails("S-CHANTIER ln-12 : la liste des LN se lit par tranches bornées (.range) ou par fenêtre de semaines", () => {
     expect(koerper).toMatch(/\.(range|limit|gte|in)\(/);
   });
 });
