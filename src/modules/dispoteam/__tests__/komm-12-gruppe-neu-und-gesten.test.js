@@ -53,7 +53,7 @@ describe("KOMM-12 ③ · Neue Gruppe et gestes de messagerie", () => {
     expect(K).toContain("await dispoGruppeRepository.zurueckziehen(meinIch, m.id)");
     expect(K).toContain("await teamServer.alleZurueckziehen(m.id)");
     expect(K).toContain("await gruppenServer.zurueckziehen(m.id)");
-    expect(K).toContain('{onLoeschen && mein && m.roh && !m.zurueckgezogen && <button');
+    expect(K).toContain('{onLoeschen && mein && m.roh && !m.poll && !m.event && !m.zurueckgezogen && <button');
     expect(K).toContain("kopfMehr={[...kopfMehr, archivPunkt(zeile)].filter(Boolean)} onLoeschen={onLoeschen}");
     expect(G).toContain('zurueckziehen: (_ich, id) => rpc("dispo_gruppe_zurueckziehen", { p_id: id })');
     expect(K).not.toMatch(/Anruf starten|Videoanruf/);
