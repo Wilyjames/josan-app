@@ -3226,7 +3226,7 @@ const kv = {
     // 17.09.2026 (Gate Sweep ④) — la livraison POSE une Kostenposition
     // (ci-dessous) : elle tombe dans un mois, et un mois clos n'en reçoit plus.
     await monatsWache(b.datum);
-    const artikelName = b.artikelName || (S.psaArtikel.find((a) => a.id === b.artikelId) || {}).name || "PSA";
+    if (b.artikelId && !S.psaArtikel.some((a) => a.id === b.artikelId)) throw new Error((S.psaArtikelPapierkorb || []).some((a) => a && a.id === b.artikelId) ? "Artikel ist im Papierkorb — erst wiederherstellen, dann liefern" : "Artikel nicht gefunden"); const artikelName = b.artikelName || (S.psaArtikel.find((a) => a.id === b.artikelId) || {}).name || "PSA";   // P044-3 : pas de coût posé sans stock crédité
     const kostenId = uid();
     const kosten = {
       id: kostenId, kategorie: "psa_kleidung", kategorieFrei: null,
