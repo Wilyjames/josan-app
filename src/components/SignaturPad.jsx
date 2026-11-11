@@ -21,7 +21,7 @@ function kopie(c) {
 
 export default function SignaturPad({ onChange, height = 150, t = tt }) {
   const canvasRef = useRef(null);
-  const zeichnet = useRef(false);
+  const zeichnet = useRef(false); const zeiger = useRef(null); const fremd = (e) => zeiger.current != null && !!e && e.pointerId != null && e.pointerId !== zeiger.current;   // mod-components 1 : EIN Strich, EIN Zeiger — ein zweiter Finger oder der Handballen zeichnet nicht mit und beendet den Strich nicht
   // leerRef = vérité pour la LOGIQUE (un trait ultra-rapide peut finir avant
   // le re-render React — l'état seul perdrait la signature) ; l'état ne sert
   // qu'au libellé « unterschrieben ».
@@ -73,8 +73,8 @@ export default function SignaturPad({ onChange, height = 150, t = tt }) {
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
   const start = (e) => {
-    e.preventDefault();
-    zeichnet.current = true;
+    e.preventDefault(); if (zeichnet.current && fremd(e)) return;
+    zeichnet.current = true; zeiger.current = e.pointerId ?? null;
     // LE DOIGT EST POSÉ : le pad est donc forcément visible, et `offsetWidth`
     // dit enfin la vérité. C'est le dernier instant où l'on peut corriger une
     // image de fond née à 0 sans effacer quoi que ce soit.
@@ -88,7 +88,7 @@ export default function SignaturPad({ onChange, height = 150, t = tt }) {
     canvasRef.current.setPointerCapture && canvasRef.current.setPointerCapture(e.pointerId);
   };
   const move = (e) => {
-    if (!zeichnet.current) return;
+    if (!zeichnet.current || fremd(e)) return;
     e.preventDefault();
     const ctx = canvasRef.current.getContext("2d");
     const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
@@ -101,9 +101,9 @@ export default function SignaturPad({ onChange, height = 150, t = tt }) {
   // die Fußzeile sagte « unterschrieben », ein Bild entstand nicht. Jetzt
   // schließt auch der Abbruch den Strich zu einem Bild ab ; « unterschrieben »
   // steht erst, wenn das Bild gemeldet ist.
-  const ende = () => {
-    if (!zeichnet.current) return;
-    zeichnet.current = false;
+  const ende = (e) => {
+    if (!zeichnet.current || fremd(e)) return;
+    zeichnet.current = false; zeiger.current = null;
     if (!leerRef.current && canvasRef.current) quelleRef.current = kopie(canvasRef.current);
     if (!leerRef.current && onChange && canvasRef.current) onChange(canvasRef.current.toDataURL("image/png"));
     if (!leerRef.current) setLeer(false);
@@ -111,7 +111,7 @@ export default function SignaturPad({ onChange, height = 150, t = tt }) {
   const loeschen = () => {
     const c = canvasRef.current; const ctx = c.getContext("2d");
     ctx.clearRect(0, 0, c.width, c.height);
-    leerRef.current = true; quelleRef.current = null; setLeer(true); onChange && onChange(null);
+    zeichnet.current = false; zeiger.current = null; leerRef.current = true; quelleRef.current = null; setLeer(true); onChange && onChange(null);
   };
 
   return (
