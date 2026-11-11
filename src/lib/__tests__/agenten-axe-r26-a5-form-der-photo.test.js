@@ -133,7 +133,11 @@ describe("R26 · A5 — la porte de la restauration regarde la FORME de ce qu'el
     //  les trois comptes, au chiffre près. On les nomme donc un à un plutôt que
     //  de figer la liste des champs, qui s'enrichira encore.
     const rendu = await backupWiederherstellen(leer, { rolle: "master" });
-    expect(rendu).toMatchObject({ geschrieben: 1, wochen: 0, entfernteWochen: 1 });
+    // R24-02 (M1.r24, 11.11.2026) : une photo SANS `plan:index` ne touche plus
+    //  aucune semaine — « elle ne devine rien » (photo partielle). Avant, ce
+    //  compte disait 1 semaine retirée alors que `plan:index` continuait de la
+    //  nommer : un index qui pointe dans le vide.
+    expect(rendu).toMatchObject({ geschrieben: 0, wochen: 0, entfernteWochen: 0 });
     expect(rendu.tabellen, "et il DIT que la photo ne portait aucune table").toBeTruthy();
 
     // L'AUTRE VERSION : refusée, en clair, avec les deux numéros.

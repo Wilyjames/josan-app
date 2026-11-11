@@ -77,7 +77,7 @@ export function zahlAnzeige(v, opt = {}) {
     minimumFractionDigits: geld ? Math.min(2, nachkomma) : 0,
     maximumFractionDigits: nachkomma,
     useGrouping: !punktIstDezimal,   // `punktIstDezimal` : sans millier affiché, le texte relu au focus reste sans ambiguïté
-  }).format(n);
+  }).format(n).replace(/^-(0(?:,0+)?)$/, "$1");   // audit 11.11 (mod-lib K2) : jamais « -0 »
 }
 
 /** Le texte tapé → la chaîne qu'émettait le champ numérique (« 7.5 »),

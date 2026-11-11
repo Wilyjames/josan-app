@@ -40,7 +40,7 @@ import {
   ERWARTUNG_STAND, Z_ARCHIVIERT,
   kwVonIso, filtern, nachZeitraum, zaehlen,
 } from "./postfach.js";
-import { kwSchluessel } from "../gemeinsam/modulNavigation.js";
+import { kwSchluessel } from "../gemeinsam/modulNavigation.js"; import { berlinTag } from "../../lib/dates.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const ids = (liste) => new Set((Array.isArray(liste) ? liste : []).map((d) => d && d.id).filter(Boolean));
@@ -283,7 +283,7 @@ export function kwVonDossier(d) {
     const k = kwVonIso(txt(d.zeitraum.von));
     if (k) return { ...k, schluessel: kwSchluessel(k), nachEmpfang: false };
   }
-  const k = kwVonIso(txt(d.empfangAm).slice(0, 10));
+  const k = kwVonIso(berlinTag(d.empfangAm));   // MOD-LN 1111 · 28 : le JOUR de Berlin, pas celui d'UTC (un scan de 00:30 tombait la veille)
   return k ? { ...k, schluessel: kwSchluessel(k), nachEmpfang: true } : null;
 }
 
@@ -458,8 +458,8 @@ export function eingangSuchHeu(d) {
   const dateien = (Array.isArray(d.dateien) ? d.dateien : []).map((x) => txt(x && x.fname)).filter(Boolean);
   if (d.nachweise && d.nachweise.rueckgabe && txt(d.nachweise.rueckgabe.name)) dateien.push(txt(d.nachweise.rueckgabe.name));
   const zeit = [];
-  if (d.zeitraum) { zeit.push(txt(d.zeitraum.von), txt(d.zeitraum.bis)); }
-  if (txt(d.empfangAm)) zeit.push(txt(d.empfangAm).slice(0, 10));
+  if (d.zeitraum) for (const x of [d.zeitraum.von, d.zeitraum.bis]) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(txt(x)); zeit.push(txt(x), m ? `${m[3]}.${m[2]}.${m[1]} ${m[3]}.${m[2]}.${m[1].slice(2)}` : ""); }   // MOD-LN 1111 · 27 : la date se cherche comme elle s'affiche (29.09.2026, 29.09.26)
+  if (txt(d.empfangAm)) zeit.push(berlinTag(d.empfangAm));
   for (const s of kwsVonDossier(d)) {
     zeit.push(s);
     const m = /-W(\d{2})$/.exec(s);
