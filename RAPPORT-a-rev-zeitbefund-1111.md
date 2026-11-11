@@ -220,3 +220,18 @@ Passes 1–4 faites (wagons 4 et 5 rendus). Passe 5 suspendue à la réponse de 
 
 ### POINT D'ARRÊT
 Delta rejoué sur le train 31, tout vert. Passe 5 (CSS) suspendue à la réponse de M2 (ordre « aucun tour responsive »).
+
+## EXPRESS 31b + REVUE passe 5 (11.11, ~12:15Z) — RAPPORT FINAL du poste M1.c-zeit
+- Merge `origin/coord/train-ecrans-5` @05b3aff10f (express 31b, hotfix écrans/tablettes) : zeitbefund → e6d530dd89, abwesenheit → 449b926629 ; propre ; aucun de mes fichiers touché par 31b. Delta rejoué : 281 fichiers / 3669 verts.
+- Passe 5 (CSS NON responsive, taille par défaut — ordre M2 11:52Z ; le tour responsive est à A.hotfix-bureau / A.hotfix-ma) :
+  - b91e35af46 : la ligne « Inzwischen gespeichert » (PR-tl-c-03) était une légende grise en capitales (`ze-funktion`) glissée entre le champ « bis » et « Speichern » dans la rangée flex → placée APRÈS le bouton, en puce ambre existante (`wchip amber ze-chip`). Aucune classe neuve (design.klassen-existieren vert).
+  - Contraste des pilules abwesenheit (clair et sombre) : couleurs déjà relevées (tokens.js K-1902, amber 5,64:1) — rien à faire. Aucun débordement relevé dans les règles `ze-*`/`abw-*` (min-width:0, overflow-wrap posés).
+  - Aucune faute responsive vue en passant → rien envoyé aux hotfix.
+- Bancs finaux : Zeiterfassung + design 88 fichiers / 1122 verts ; build vert ; eslint 0. Lignes : Zeiterfassung.jsx 1759, repository.js 1467.
+
+### Bilan du poste (11.11)
+Wagons rendus à A : 2 (P022-1/2/3), 3 (PR-dispo-c-12, PR-tl-c-03, F22b, PR-gf-c-15), 4 (REV-ZB-17), 5 (REV-ZB-19). Aucune migration. Boîte M1.c-zeit vide. Routé : PR-gf-c-15 part App.jsx → A.u-app2.
+Restes connus (non à moi ou non instruits) : .rouge profil dispo-c-12 (appelle la porte sans `erwartet`) ; abwesenheit `entscheiden`/`erfassen` écrivent la liste entière via App.jsx ; écritures blob entier → déménagement D6 (lib/umzug).
+
+### POINT D'ARRÊT FINAL
+Poste FINI. Têtes : a/rev-zeitbefund-1111 @(ce commit), a/rev-abwesenheit-1111 @449b926629. Rien en cours, rien en attente.
