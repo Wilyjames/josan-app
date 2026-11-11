@@ -48,6 +48,19 @@ Ce fichier porte ce que le lot n'a PAS corrigé lui-même : soit la correction �
   `stunden_ohne_plan_write` (migration `20261111111950`, banc l14). NON tranché, POUR WILFRID : à EIN le LN-Manager perd
   l'écriture de `state:wa` ; et la lecture de `state:ln` / `state:wa` par les profils Dispo (select direct, hors matrice
   de lecture) n'est pas fermée.
+- Décisions du 11.11 00:25Z (relayées par le coordinateur) :
+  - n°18 : `20261111111960` — à EIN le LN-Manager GARDE `state:wa` ; pertes = Material / Kraftstoff / Fuhrpark seulement.
+  - n°19 : lecture de `state:ln` / `state:wa` par les profils Dispo INCHANGÉE.
+  - n°4 (`state:dokumente` lu entier par le Mitarbeiter) : DÉJÀ LIVRÉ au dépôt avant ce lot — migration
+    `20261101566000_r3638_dokumente_ma_lesen.sql`, interrupteur `e16_01` (AUS), banc
+    `src/__tests__/r3638/dokumente-ma-lesen-pglite.test.js`. Rien à écrire de plus ; il reste la bascule.
+  - P085-3 : `20261111111970`, interrupteur `antraege_daten_nur_ansicht`, banc l15.
+  - n°20, P082-3 (Anträge d'autrui dans la recherche) : fichier CLIENT, NON codé ici. `src/lib/globalSuche.js:209` —
+    obtenu : `for (const a of (antraege || [])) {` ajoute les Anträge pour tous (le verrou ne fait que les griser) ;
+    attendu : aucun Antrag pour un profil sans la vue ; correction exacte (1/1) :
+    `for (const a of (allow.includes("antr") ? (antraege || []) : [])) {`. Non fait ici : le parcours 085 (P085-2, P085-6)
+    corrige la même boucle (ligne 212) — une seule main sur ces lignes ; et à EIN de `antraege_daten_nur_ansicht` le
+    serveur ne livre déjà plus les motifs à ces profils.
 
 POUR WILFRID : la bascule de chaque interrupteur et la pose des migrations.
 

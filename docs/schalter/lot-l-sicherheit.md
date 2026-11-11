@@ -24,6 +24,8 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 | `20261111111930` | Verlauf: eine Richtigstellung (`eintrag_richtiggestellt`) schreibt nur, wer das ganze Journal liest — Trigger `trg_05_richtigstellung_recht` auf `event_log`, hinter Schalter `verlauf_richtigstellung_recht` | ja | `drop trigger trg_05_richtigstellung_recht on public.event_log` |
 | `20261111111940` | Dateien: der Namens-Rückfall (LN `wer`, Antrag `name`, AU ohne `maId`) gilt nur bei eindeutigem Namen — hinter Schalter `datei_name_eindeutig` | ja | `20261103…`-Stände von `app_state_ma_datei` / `app_state_ma_lese_datei` und `20261111111900` neu einspielen |
 | `20261111111950` | Stunden-Schlüssel (`state:ist`, `wa`, `conf`, `conf2`, `durchfuehrung`, `anwesen`): `plan.write` zählt nur noch mit `plan.anlegen` (P082-1) — hinter Schalter `stunden_ohne_plan_write` | ja | `app_state_dispo_schreib_urteil` aus `20261103180000` neu einspielen |
+| `20261111111960` | Folge zu `…1950` (Entscheid Nr. 18): bei EIN behält der LN-Manager das Schreiben von `state:wa` (`plan.write` zählt dort weiter mit `schreiben.ln`) — derselbe Schalter `stunden_ohne_plan_write` | ja | `20261111111950` neu einspielen |
+| `20261111111970` | `state:antraege`: `antraege.daten_lesen` zählt nur noch zusammen mit `schreiben.antraege` (P085-3) — hinter Schalter `antraege_daten_nur_ansicht` | ja | `app_state_eigen_ohne` / `app_state_eigen_lesen_ohne` aus ihrem vorigen Stand neu einspielen, `app_state_spec_recht` löschen |
 
 ## Schalter `ln_einreichen_streng` (AUS = Standard, kein Eintrag)
 
@@ -191,8 +193,8 @@ select public.app_state_ma_namensschluessel(name) n, count(*) from public.mitarb
 
 AUS: wie heute — wer `plan.write` trägt (auch Materialwirtschaft, Kraftstoff, Fuhrpark, LN-Manager), schreibt per REST die sechs Stunden-Schlüssel aller Mitarbeiter.
 EIN: auf diesen sechs Schlüsseln zählt `plan.write` nur zusammen mit `plan.anlegen`; die übrigen Rechte der Zeile (`schreiben.*`, `sonder.*`) gelten unverändert.
-Verlust bei EIN (Produktionsrechte, Bank l14 ④): Materialwirtschaft, Kraftstoff, Fuhrpark verlieren alle sechs; LN-Manager verliert `state:wa` (behält `ist`, `conf`, `conf2`). Sonst niemand.
-ENTSCHEIDUNG DES INHABERS: ein Schreibrecht wird entzogen — und ob der LN-Manager `state:wa` behalten soll (dann ihm vorher `sonder.wa_bestaetigen` oder `schreiben.bestaetigung` geben).
+Verlust bei EIN (Produktionsrechte, Bank l14 ④, mit `20261111111960`): Materialwirtschaft, Kraftstoff, Fuhrpark verlieren alle sechs. Sonst niemand — der LN-Manager behält `state:wa` (Entscheid Nr. 18 vom 11.11.).
+ENTSCHEIDUNG DES INHABERS: ein Schreibrecht wird entzogen. `…1950` und `…1960` gemeinsam einspielen, bevor der Schalter auf EIN geht.
 
 ```sql
 insert into public.app_config (key, value) values ('read_from', '{"stunden_ohne_plan_write": "ein"}')
@@ -206,4 +208,24 @@ Vor EIN prüfen (lesend): wer trägt `plan.write` ohne `plan.anlegen`?
 ```sql
 select rolle from public.role_permissions where permission = 'plan.write'
 except select rolle from public.role_permissions where permission = 'plan.anlegen';
+```
+
+## Schalter `antraege_daten_nur_ansicht` (AUS = Standard) — P085-3
+
+AUS: wie heute — jede Büro-Rolle (auch Materialwirtschaft, Statistiker, QM, Kraftstoff, Fuhrpark, LN-Manager, Projektmanager, Unterkunft, Fahrgemeinschaft) erhält `state:antraege` vollständig, mit `detail` (Gründe für Urlaub / Tausch).
+EIN: vollständig nur noch, wer zusätzlich `schreiben.antraege` trägt (Produktion: administrator, geschaeftsfuehrung, teamleiter, einsatzleiter, verwaltung, lohn — die Profile mit der Ansicht Anträge). Alle anderen erhalten die gekürzte Liste (id, name, maId, typ, art, von, bis, status) — genug für die Abwesenheiten im Plan.
+`role_permissions` wird NICHT geändert.
+
+```sql
+insert into public.app_config (key, value) values ('read_from', '{"antraege_daten_nur_ansicht": "ein"}')
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- zurück:
+update public.app_config set value = value - 'antraege_daten_nur_ansicht' where key = 'read_from';
+```
+
+Vor EIN prüfen (lesend): wer verliert die volle Liste?
+
+```sql
+select rolle from public.role_permissions where permission = 'antraege.daten_lesen'
+except select rolle from public.role_permissions where permission = 'schreiben.antraege';
 ```
