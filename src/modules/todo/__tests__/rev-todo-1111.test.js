@@ -50,3 +50,20 @@ describe("REV-TODO 3 · « Übernehmen » d'une proposition — un double tap ne
     expect([a, b].filter(Boolean)).toHaveLength(1);
   });
 });
+
+import { teamAufgabeAusNachricht, maKarte } from "../teamAufgabe.js";
+import { aufgabePoseur } from "../../koordination/logic.js";
+import { DISPO_ALLOW } from "../../../lib/roles.js";
+describe("REV-TODO 5 · Aufgabe née dans Team — le poseur est un PROFIL, pas un nom", () => {
+  const m = { id: "tm-9", art: "aufgabe", titel: "Schilder prüfen", text: "bis Freitag", faellig: "2026-11-13T15:00:00.000Z" };
+  const { todo } = teamAufgabeAusNachricht(m, { an: { abteilung: "lohn" }, ansichten: DISPO_ALLOW.teamleiter,
+    vonDrole: "teamleiter", vonName: "Erna Beispiel", kanalName: "Dispo" });
+  it("aufgabePoseur rend le profil : la cloche « erledigt » va à dispo:teamleiter, pas à dispo:Erna Beispiel", () => {
+    expect(aufgabePoseur(todo)).toBe("teamleiter");
+    expect(todo.gesetztVon).toBe("teamleiter");
+  });
+  it("le nom de l'expéditeur reste lisible (description) ; la carte MA nomme le profil en clair", () => {
+    expect(todo.beschreibung).toContain("Aus Team · Dispo · von Erna Beispiel");
+    expect(maKarte(todo, { kanalName: "Dispo" }).von).toBe("Von Teamleiter · Dispo");
+  });
+});
