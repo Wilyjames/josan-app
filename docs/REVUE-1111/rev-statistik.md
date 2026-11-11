@@ -74,3 +74,16 @@ Les deux seaux absents du tableau (Gemeinkosten / Leerstand ; Nicht zugeordnet) 
 - **Le banc qui le prouve :** `src/modules/dokumentation/__tests__/buecher.test.js` (rev 4,
   commit 9161536ed4). Il exige l'oracle chantier par chantier, les quatre postes nommés, et
   Kosten = chantiers + ohne Baustelle au centime.
+
+## Tout est tranché (ordre de Wilfrid, 00:25Z)
+
+- **n° 1 — Wirtschaftsbuch = Kosten de l'écran : GARDÉ.** W6+W7 reste tel quel ; le banc de
+  l'oracle (rev 4) le tient.
+- **n° 28 / H6 — la cloche d'un Befund : l'interrupteur reste AUS.** `v2:befund_glocke_ohne_betrag`
+  est éteint : la cloche reste celle d'aujourd'hui, montant compris. Le lien « defizit » n'est pas
+  changé. Banc : `ms31-glocke-befund-schalter-aus`. Aucun code changé.
+- **Sammler H1 — position sans date : la règle ne bouge pas.** Elle compte dans chaque période ;
+  aucun montant n'est changé. La date doit venir du collecteur (`sammler.js`, lot J). Banc neuf :
+  `rev-1111-03-position-ohne-datum-regel`.
+- **Wagon 4.3 :** abandonné, sur ordre. La branche `a/wagon-4-3-1111` @ bccf206b43 est laissée
+  en place, non supprimée ; plus rien n'y est ajouté.
