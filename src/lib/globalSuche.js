@@ -131,6 +131,15 @@ export function materialIndex(material) {
   return index;
 }
 
+// P100-10 (parcours 100, 11.11.2026 · A.l-zero) — CE QUE L'ÉCRAN CONTIENT SANS L'ANNONCER DANS SON LIBELLÉ.
+// Le Papierkorb n'a pas d'entrée de menu : il vit sous Personal › Dokumente. « Mein Konto » se présente
+// comme « Dein Konto, Passwort und Einstellungen ». La loupe ne lisait que libellé et groupe : « Nichts gefunden ».
+// Le verrou `allow` reste juge : un profil sans l'écran ne le trouve pas par ces mots.
+export const SCHIRM_STICHWORTE = Object.freeze({
+  dokumente: Object.freeze(["Papierkorb", "gelöscht", "wiederherstellen"]),
+  konto: Object.freeze(["Profil", "Einstellungen", "Passwort", "Benachrichtigungen"]),
+});
+
 export function sucheAlles(q, quellen = {}) {
   const query = norm(q).trim();
   if (query.length < MIN_ZEICHEN) return [];
@@ -160,7 +169,8 @@ export function sucheAlles(q, quellen = {}) {
   for (const s of (Array.isArray(q0.schirme) ? q0.schirme : [])) {
     if (!s || !s.view || !allow.includes(s.view)) continue;
     const name = ohneKlammer(s.label).name;
-    const hay = norm([name, tt(name), s.label, s.gruppe, tt(s.gruppe || ""), s.unter, tt(s.unter || "")].filter(Boolean).join(" "));
+    const stich = SCHIRM_STICHWORTE[s.view] || [];   // P100-10 (A.l-zero, 11.11) : les mots de ce qui VIT dans l'écran sans entrée de menu
+    const hay = norm([name, tt(name), s.label, s.gruppe, tt(s.gruppe || ""), s.unter, tt(s.unter || ""), ...stich, ...stich.map((w) => tt(w))].filter(Boolean).join(" "));
     if (hay.includes(query)) add(tt("Bildschirm"), "🧭", tt(name), tt(s.gruppe || ""), s.view, null);
   }
 
