@@ -41,7 +41,7 @@ import { zellenRefusText, SPERRE } from "../modules/einsatzsteuerung/logic.js";
 import {
   probe, KATALOG, label, kuerzel, scheinName, mannWaehlen,
   FUSIONEN, SCHEINE, voraussetzungText, codesVon,
-  PFLICHT_TYP, SCHEIN_OK, SCHEIN_TOT, PLAN_TAG,
+  PFLICHT_TYP, AUSNAHME_TYP, AUSNAHME_FUNKTIONEN, SCHEIN_OK, SCHEIN_TOT, PLAN_TAG,
   // 11.09.2026 (reprise du soir) — les trois pièces neuves de la recette :
   // la casse de l'écran, le repère d'un exemplaire, et la décision du ménage.
   bisLabel, bisVollJahr, istGeprueft, marke, gleicheMarkeK, aufraeumPlan,
@@ -282,7 +282,7 @@ describe("④ la règle et la porte produisent, mot pour mot, ce que la recette 
   });
 
   it("le motif d'un Pflicht ne nomme AUCUNE fonction — c'est la contre-épreuve", () => {
-    expect(sperrGrundText(GRUND_PFLICHT)).toBe("Bahnarzt-Untersuchung (ungültig)");
+    expect(sperrGrundText(GRUND_PFLICHT)).toBe("Aufenthaltstitel und Arbeitserlaubnis (ungültig)");   // restes 2 A (10.11.2026) : la contre-épreuve est passée sur un Pflicht NON exempté
     expect(sperrGrundText(GRUND_PFLICHT)).not.toMatch(/nicht planbar als/);
   });
 
@@ -344,7 +344,7 @@ describe("④ la règle et la porte produisent, mot pour mot, ce que la recette 
 
   it("plusieurs motifs se joignent par « · » — la recette lit donc la QUEUE, pas le tout", () => {
     expect(sperrGruendeText([GRUND_PFLICHT, GRUND_SCHEIN]))
-      .toBe("Bahnarzt-Untersuchung (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (abgelaufen 30.09.2026) — nicht planbar als HIB");
+      .toBe("Aufenthaltstitel und Arbeitserlaubnis (ungültig) · Prüfungsschein 375 HIB Hilfsbediener (abgelaufen 30.09.2026) — nicht planbar als HIB");
   });
 });
 
@@ -410,7 +410,7 @@ describe("⑤ l'homme choisi et le régime de blocage viennent du sol, pas d'un 
 //  ⑥ L'ÉCART ASSUMÉ DE LA CONTRE-ÉPREUVE PFLICHT
 // ============================================================
 describe("⑥ pourquoi la contre-épreuve passe par le contrôle et non par un dépôt périmé", () => {
-  const T = { id: "t-arzt", name: PFLICHT_TYP, kategorie: "medizinisch", pflicht: true, warnungTage: [30, 7] };
+  const T = { id: "t-arzt", name: AUSNAHME_TYP, kategorie: "medizinisch", pflicht: true, warnungTage: [30, 7] };
   const geprueft = { status: "geprueft", wer: "Verwaltung", am: "2026-01-10T09:00:00.000Z" };
   const gueltig = { id: "d-ok", mitarbeiterId: "m02", typId: "t-arzt",
     ausgestelltAm: "2026-01-15", ablaufAm: "2027-12-31", deletedAt: null, pruefung: geprueft };
@@ -431,17 +431,16 @@ describe("⑥ pourquoi la contre-épreuve passe par le contrôle et non par un d
     // HOTFIX SPERRE 10.11.2026 — décision du propriétaire (Wilfrid), mot pour mot : « La fonction SAS et
     // Bahnerder et Helfer n'ont pas de Sperre sur le Bahnarzt et le Psycho. Donc, quand on va mettre la Sperre, ça ne
     // doit pas être un facteur bloquant pour ces trois fonctions-là. »
-    // Le type de la contre-épreuve (PFLICHT_TYP) EST le Bahnarzt : rendu « ungültig », il ferme toujours le Sipo, mais
-    // en le NOMMANT, et il laisse passer Helfer, Bahnerder et SAS. La sonde d'écran (P5 / P5b de
-    // rz-vw-pruefungsschein-funktion.schirm.mjs) attend encore « aucune fonction nommée » : elle est à réadapter
-    // (contre-épreuve sur un Pflicht que la décision ne touche pas) avant d'être rejouée.
-    expect(PFLICHT_TYP).toBe("Bahnarzt-Untersuchung");
+    // Le Bahnarzt (AUSNAHME_TYP), rendu « ungültig », ferme toujours le Sipo, mais en le NOMMANT, et il laisse passer
+    // Helfer, Bahnerder et SAS : c'est la preuve P5c de la sonde. RESTES 2 A (10.11.2026) : la contre-épreuve P5 / P5b
+    // (« aucune fonction nommée ») est passée sur un Pflicht que la décision ne touche pas, l'Aufenthaltstitel.
+    expect([PFLICHT_TYP, AUSNAHME_TYP, AUSNAHME_FUNKTIONEN]).toEqual(["Aufenthaltstitel und Arbeitserlaubnis", "Bahnarzt-Untersuchung", ["200", "250", "300"]]);
     const ungueltig = { ...gueltig, pruefung: { status: "ungueltig", wer: "Verwaltung", am: "2026-10-08T09:00:00.000Z" } };
     const p = maPlanbar([ungueltig], [T], ["100 SI"], JETZT);
     expect(p.planbar, "un Pflicht qui cesse de compter ferme même une fonction dont le Schein est bon").toBe(false);
     expect(p.alleFunktionen, "le Bahnarzt ne ferme pas TOUT : Helfer, BAE et SAS restent ouverts").toBe(false);
     expect(p.gesperrteFunktionen, "il énumère ce qu'il ferme").toEqual(["100"]);
-    expect(sperrGruendeText(p.gruende)).toBe(`${PFLICHT_TYP} (ungültig) — nicht planbar als SI`);
+    expect(sperrGruendeText(p.gruende)).toBe(`${AUSNAHME_TYP} (ungültig) — nicht planbar als SI`);
     for (const fn of [["200 HELFER"], ["250 BAE"], ["300 SAS"]])
       expect(maPlanbar([ungueltig], [T], fn, JETZT), `${fn} reste planbar`)
         .toEqual({ planbar: true, gruende: [], gesperrteFunktionen: [], alleFunktionen: false });

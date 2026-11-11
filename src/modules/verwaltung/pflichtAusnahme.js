@@ -53,8 +53,8 @@ export const istAusgenommeneFunktion = (schluessel) => AUSGENOMMEN.has(String(sc
 /** Pour un Pflicht exempté et un homme qui exerce `schluessel` (clés
  *  normalisées, liste NON vide) : les fonctions qu'il lui ferme encore — `[]`
  *  quand toutes sont exemptées. Rend `null` quand l'exemption ne se pose pas
- *  (autre type, question « pour quelqu'un », homme sans fonction) : l'appelant
- *  garde alors la règle du Pflicht, qui ferme tout. */
+ *  (autre type, question « pour quelqu'un ») : l'appelant garde alors la règle du Pflicht, qui ferme tout. Un homme SANS
+ *  fonction n'arrive pas ici avec une liste vide : logic.js le lit Helfer POUR CETTE QUESTION SEULE (`ausnahmeSchluessel`, LOT I du 11.11.2026). */
 export function pflichtRestFunktionen(typ, schluessel) {
   if (!Array.isArray(schluessel) || !schluessel.length || !istPflichtAusnahmeTyp(typ)) return null;
   return schluessel.filter((k) => !AUSGENOMMEN.has(String(k)));

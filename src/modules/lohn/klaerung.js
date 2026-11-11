@@ -31,7 +31,7 @@ import { dayDate, isoDay } from "../../lib/dates.js"; import { istKeinName } fro
 // du mois qu'elle débloque : même domaine « abschluss », même surcharge lue.
 import { darfSchreiben, schreibRollen, DROLE_LABEL } from "../../lib/roles.js";
 import { tt } from "../../i18n.js";
-import { abschlussRepository } from "../abschluss/repository.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { nummerWaehlen, serverNummer } from "./klaerungNummer.js";   // paie E3
 
 export const LOHN_KLAERUNG_KEY = "state:lohnklaerung";
 export const LOHN_KLAERUNG_QK = ["lohn", "klaerung"];
@@ -492,11 +492,11 @@ const _roh = {
     const schon = offeneFaelle(alt).find((x) => x.name === clean(name)
       && (x.monat || "") === (clean(monat) || "") && (x.schicht || "") === (clean(schicht) || "")
       && x.grund === clean(grund));
-    if (schon) return schon;
-    const f = { id: rid(), name: clean(name), monat: clean(monat) || "",
+    if (schon) return schon; const fallId = rid(), nm = clean(monat) || isoDay(new Date()).slice(0, 7), lokal = naechsteNummer(alt, nm);   // paie E3 : l'id d'abord — la RPC est idempotente par cas
+    const f = { id: fallId, name: clean(name), monat: clean(monat) || "",
       schicht: clean(schicht) || "", grund: clean(grund),
       // Le numéro naît AVEC le cas — jamais recalculé ensuite.
-      nummer: naechsteNummer(alt, clean(monat) || isoDay(new Date()).slice(0, 7)),
+      nummer: nummerWaehlen(lokal, await serverNummer(fallId, nm), alt.map((x) => x && x.nummer)),   // paie E3 : le numéro du serveur s'il répond et s'il est sûr, sinon celui du client (comme hier)
       // Une échéance illisible n'est pas une échéance : on n'en garde aucune
       // plutôt qu'une fausse (même règle que `lib/dates.js#dayDate`).
       frist: /^\d{4}-\d{2}-\d{2}$/.test(clean(frist)) ? clean(frist) : "",

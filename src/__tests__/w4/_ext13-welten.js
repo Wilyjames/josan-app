@@ -82,7 +82,8 @@ function kopie(e, n) {
   const c = tief(e);
   for (const f of ID_FELDER) if (typeof c[f] === "string" && c[f]) c[f] = `${c[f]}~${n}`;
   for (const f of MA_FELDER) if (typeof c[f] === "string" && /^m\d+$/.test(c[f]) && c[f] !== "m03") c[f] = MA86[(Number(c[f].slice(1)) - 1 + 15 * n) % 86];
-  if (typeof c.kennzeichen === "string") c.kennzeichen = `${c.kennzeichen}-${n}`; if (typeof c.dateiId === "string" && c.dateiId) c.dateiId = `${c.dateiId}~${n}`; if (Array.isArray(c.dateien)) c.dateien = c.dateien.map((d) => (typeof d === "string" && d ? `${d}~${n}` : d));   // fahrzeuge.kennzeichen est unique ; Lot F R1 (11.11) : depuis 46c04760b8 un Tankbeleg du monde porte sa pièce (dateiId, dateien) — une copie a SA pièce, sinon la garde des doublons (20261027120000, « Dieser Tankbeleg wurde bereits eingereicht ») refuse à raison quatre Belege sur le même fichier
+  if (typeof c.kennzeichen === "string") c.kennzeichen = `${c.kennzeichen}-${n}`;   // fahrzeuge.kennzeichen est unique   // et le fichier d'un Tankbeleg aussi (20261027120000 refuse le même fichier deux fois) : dateiId/dateien suivent l'id
+  if (typeof c.dateiId === "string" && c.dateiId) c.dateiId = `${c.dateiId}~${n}`; if (Array.isArray(c.dateien)) c.dateien = c.dateien.map((d) => (typeof d === "string" && d ? `${d}~${n}` : d));
   return c;
 }
 const mal = (liste, faktor) => Array.from({ length: faktor }, (_, n) => (liste || []).map((e) => kopie(e, n))).flat();
