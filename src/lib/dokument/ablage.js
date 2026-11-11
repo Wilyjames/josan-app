@@ -466,8 +466,30 @@ async function rueckmeldungVorbereiten(dok, gabarit, { von = null, laeuten = tru
   const papierOffen = stand && stand.papierOffen ? stand.papierOffen.map((p) => p.label) : null;
 
   const tirage = await pdfAblegen(gabarit, d, { von });
+  // ------------------------------------------------------------
+  //  l-revue-b (11.11.2026) · n°50, décision d'A.chef-lib du 11.11 — LE RETOUR
+  //  GARDE L'ATTRIBUTION DU PREMIER RETOUR.
+  //
+  //  §3.6 : « une ligne signée après le gel met le dossier à jour ». Le
+  //  garde-fou du haut ne retient que « même version ET même compte de
+  //  signatures » : une signature de ligne arrivée APRÈS le retour le laisse
+  //  donc repasser ici — c'est voulu, les obligations papier et les preuves
+  //  se remesurent. Mais la fiche réécrivait aussi `von`, et ce `von` est
+  //  alors le SALARIÉ de la ligne (`u.von || u.name`, l.2304) : le dossier
+  //  nommait comme « Zurückgemeldet von » quelqu'un qui n'a pas rendu le
+  //  document — il a signé sa ligne.
+  //
+  //  Rendre, c'est UN acte, avec son auteur et son heure : les deux restent
+  //  ceux du premier retour de CETTE version. Ce qui se met à jour, c'est le
+  //  dossier — le tirage, le compte de preuves, les obligations papier, et
+  //  l'empreinte. Une version neuve repart sans retour du tout
+  //  (`neueVersion`, objekt.js), donc l'attribution ne traverse pas les
+  //  versions : elle ne vaut que tant que la pièce est la même.
+  // ------------------------------------------------------------
+  const erstes = alt && Number(alt.version) === d.version && clean(alt.von) ? alt : null;
   const rueckmeldung = {
-    am: new Date().toISOString(), von: akteurPerson(von),
+    am: erstes ? erstes.am : new Date().toISOString(),
+    von: erstes ? erstes.von : akteurPerson(von),
     dateiId: tirage.dateiId, version: d.version,
     unterschriften: d.unterschriften.length,
     // `null` = on n'a pas lu le modèle, et le retour le dit ; `[]` = lu, rien
