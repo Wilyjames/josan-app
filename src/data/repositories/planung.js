@@ -1843,3 +1843,37 @@ function kvPanneMerken(tag, fehler) { if (fehler) _kvPanne.set(tag, fehler); els
 /** L'erreur de la dernière lecture KV de `tag` si elle est tombée, sinon `null`. */
 export function kvPanneFuer(tag) { return _kvPanne.get(tag) || null; }
 function kvPanneWerfen(tag, gelesen) { const e = gelesen ? null : kvPanneFuer(tag); if (e) throw e; }
+
+// ============================================================
+//  D-1 (revue 11.11, A.l-revue-d → A.l-f19) — LE DERNIER SOUFFLE NE DÉPOSE PAS
+//  PAR-DESSUS LE DÉPÔT PRÉ-RÉSEAU DE `sSet`.
+//  Pendant `writeWeekZusammengefuehrt`, `sSet` dépose dans la file, avant le
+//  réseau, la semaine FUSIONNÉE ; à la réponse, `ausstandErledigt(key, json)` ne
+//  retire que CE json. Si le dernier souffle redonne la semaine de l'écran (non
+//  fusionnée) et la dépose par-dessus, elle ne sort plus jamais de la file et se
+//  rejoue au démarrage : la saisie du collègue serait défaite. Donc : même
+//  semaine que celle en vol ET dépôt de sSet fait depuis son départ → rien à
+//  déposer (rendu `true` : le disque a la saisie, fusionnée). Avant le dépôt
+//  (relecture en cours) ou saisie plus neuve → on dépose comme avant.
+//  Banc : src/__tests__/l-f19-1111/d1-vormerken-nicht-ueber-den-vorab-depot.test.js
+// ============================================================
+const _d1ImFlug = new Map();   // tag -> { json, seit } de l'écriture fusionnée en cours
+function _d1SchonDeponiert(tag, week) {
+  const f = _d1ImFlug.get(tag);
+  if (!f || JSON.stringify(packWeek(week)) !== f.json) return false;
+  const e = ausstehendeSchreibungen().find((x) => x.key === "plan:week:" + tag);
+  return !!e && !e.wartetAufBestaetigung && Number(e.ts) >= f.seit;
+}
+{
+  const _d1Wwz = planungRepository.writeWeekZusammengefuehrt;
+  planungRepository.writeWeekZusammengefuehrt = async function writeWeekZusammengefuehrt(tag, week) {
+    let f = null; try { f = { json: JSON.stringify(packWeek(week)), seit: Date.now() }; _d1ImFlug.set(tag, f); } catch { f = null; }
+    try { return await _d1Wwz.apply(this, arguments); }
+    finally { if (f && _d1ImFlug.get(tag) === f) _d1ImFlug.delete(tag); }
+  };
+  const _d1Vormerken = planungRepository.vormerkenWeek;
+  planungRepository.vormerkenWeek = function vormerkenWeek(tag, week) {
+    try { if (_d1SchonDeponiert(tag, week)) return true; } catch { /* file illisible : on dépose comme avant */ }
+    return _d1Vormerken.call(this, tag, week);
+  };
+}
