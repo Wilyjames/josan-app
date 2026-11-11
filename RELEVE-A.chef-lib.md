@@ -318,3 +318,7 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-zero lot 3 @8d8848f182 relu (contient lot 2), PROPRE sur 32i, relayé (A …2t96, chef-train …7jwe).
 - Conflit globalSuche l-zero-3 × l-refus-5 : l-refus fusionne l-zero-3.
 - l-zero : reste fiche/qui perd quoi/chemins → a/l-zero-4-1111, puis archivage.
+
+## 21:41Z
+- l-zero-3 complément @a8436271b5 (fiche, qui perd quoi, chemins client) relu, relayé. lohn + projektmanager perdent les factures manuelles une fois EIN : à confirmer par A.
+- l-zero ARCHIVÉE (poste fini). Vivantes : l-refus (lot 5 + fusion l-zero-3), q-waechter (q-waechter-3).
