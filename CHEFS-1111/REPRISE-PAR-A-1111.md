@@ -84,3 +84,14 @@ URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtre
 ### GROUPE 3 — final
 - 14 WAGON PRÊT (suche, matabbar, koordination, ma-einreichen @3f130d7a51, mab3, maheute, mateam @fb1ba0aaf5, ma-profil, ln @26d9fa1e88 [306000/306100], notation @476fe4c0bb [309000], ma-design @7a09d56683, fuhrpark @24cf919747 [308000], notifications @81237a0a5d, corr-g3 @17aab2113b).
 - corr-g3 tête d0d5d7d277 : WIP NON CONFIRMÉ, migration 307100 NON écrite → fondre 17aab2113b seulement.
+
+### Confirmations directes 01:24–01:26Z (poussé + arrêté)
+- Correctifs verwaltung — a/corr-verwaltung-1111 @bf91b449df, RAPPORT racine ; code vérifié à ad3cf8a341 (4977 tests verts, build 0).
+- Parcours 039 — @90662ab051, final, 7 fautes, docs/PARCOURS-1111/039.md.
+- Parcours 045 — @3ee29f931b, rapport + banc rouge.
+- Parcours 047 — @196f59b0f5, final, 5 fautes : F1 BLOQUANT Schwarzes Brett Dispo injoignable (KommTeam.jsx:933/444, portail retiré par 7e4be64d68) ; F2, F3 (App.jsx:4335) majeures. NON ROUTÉES.
+- Parcours 051 — @4a3fc407db. Parcours 090 — @70b774615c (WIP, à lire).
+- Revue 49 components — a/rev-components-1111 @7ac855778d, RAPPORT racine, 61 fichiers verts. Reste hors périmètre : P098-5 (datevPersonalnr.js:121, bueroPlausi.js:121, LohnBereich.jsx:709/890), P025-F3 (App.jsx:13595).
+- Audit 45 tutorial — a/mod-tutorial-1111 @943405f899 (WIP), 141/141 ; reste 13 chapitres + visites de seiten.js ; rapport dans src/__tests__/mod-tutorial-1111/.
+- Revue 48 zeitbefund — a/rev-zeitbefund-1111 @4852570c28, RAPPORT racine, 1291/1291, build 0, aucune migration ; à fondre.
+- Ordre d'arrêt envoyé directement par le coordinateur à 01:25Z, PAS ENCORE CONFIRMÉ : Correctifs G3, Parcours 037, 038, 040, 041, 060, 068, Revue 10 datencenter, Revue 09 dateien.
