@@ -551,7 +551,9 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
       if(z&&z.value!=null){abwesend.delete(key);spiegelGelesen(key,z.value);versionWertMerken(key,z,stand,losAm);if(frisch){zeileGelesen(key,z.value,losZ);zeileBeobachtet(key,z.value,false);}zeileTextV(key,z.value,z.version);aus[k]=zeileHerkunft(key,withFallback(JSON.parse(z.value),fb),z.value,losZ);return;}   // EGRESS-NOTIF-2 : gardée avec version et heure (`am`), comme dans `sGet`
       geprueftWerte.delete(key);abwesendMerken(key,stand,frisch,losAm);aus[k]=repliKopie(fb);});if(nachlesen.length)await einzeln(nachlesen);
-  }}}export async function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return null;try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
+  }}}const kopfImFlug=new Map();   // PR-tl-l-03 (M2.p-tl-l, 11.11) : la tête d'une clé déjà demandée et pas encore rendue se PARTAGE (connexion : 3 à 5 têtes de state:dokumente dans la même seconde → 1)
+export function sKopf(rohKey){const key=echteKey(rohKey);if(DEMO||!istTeamModus()||typeof window.storage.kopf!=="function"||ausstandWert(key)!=null)return Promise.resolve(null);const fl=kopfImFlug.get(key);if(fl&&fl.konto===kontoGen)return fl.p.then(r=>r&&{...r});const p=sKopfRoh(key).finally(()=>{if(kopfImFlug.get(key)===eintrag)kopfImFlug.delete(key);});const eintrag={p,konto:kontoGen};kopfImFlug.set(key,eintrag);return p;}
+async function sKopfRoh(key){try{const r=await mitLeseFrist(window.storage.kopf(key),key);if(!r||typeof r!=="object")return null;return{key,da:!!r.da,v:r.version!=null?r.version:null,am:r.am||null};}catch{return null;}}   // W2 P05/P09 (26.10.2026) : la VERSION d'une clef, sans sa valeur ({key,da,v,am}, `da` = une valeur non nulle, `am` = updated_at). `null` = « je ne sais pas » (démo, poste seul, hôte sans `kopf`, saisie en file, lecture tombée) : l'appelant relit alors par `sGet`. Ne touche NI `versionen` NI le miroir — rien n'a été lu.
 // ============================================================
 //  08.10.2026 · clause 480 — LIRE TOUTE UNE FAMILLE DE CLEFS.
 //
@@ -680,23 +682,14 @@ function meldeSchreiben(key){
 //  le cycle temps réel d'App consulte kuerzlichGeschrieben() et NE recharge
 //  PAS une clé que CE client vient d'écrire — l'écho du serveur arrivait
 //  pendant la frappe et écrasait les caractères suivants. Une écriture
-//  distante réelle n'est PAS rattrapée d'elle-même : le signal ne dit que la
-//  clé, pas qui a écrit, et un signal jeté ne revient pas (PR-ma-c-01, 11.11 :
-//  la Dispo lit le message < 1,6 s après l'envoi du Mitarbeiter → signal jeté,
-//  version de l'onglet périmée, message suivant refusé et perdu, 2/6). Qui
-//  consulte la fenêtre doit REPORTER la relecture à sa fin, pas la jeter :
-//  `echoFensterRest(key)` dit combien de ms il reste (0 = hors fenêtre).
+//  distante réelle est rattrapée : le planificateur temps réel REPORTE le
+//  signal reçu dans la fenêtre (relance à 1700 ms, src/lib/echtzeitAbgleich.js,
+//  PR-ma-c-01, 11.11) au lieu de le jeter. Ne pas changer les 1600 ms.
 // ============================================================
 const LETZTE_LOKALE_SCHREIBUNG={};
 export function kuerzlichGeschrieben(rohKey,fensterMs=1600){
-  return echoFensterRest(rohKey,fensterMs)>0;
-}
-/** PR-ma-c-01 (part storage) — le reste de la fenêtre anti-écho de la clé, en ms (0 : hors fenêtre ou jamais
- *  écrite ici). Le planificateur temps réel reporte la relecture de ce délai au lieu de jeter le signal.
- *  Banc : src/__tests__/l-storage-1111/pr-ma-c-01-echo-fenster-rest.test.js */
-export function echoFensterRest(rohKey,fensterMs=1600){
   const t=LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)];
-  if(!t)return 0;const rest=fensterMs-(Date.now()-t);return rest>0?rest:0;
+  return !!t&&(Date.now()-t)<fensterMs;
 }
 // ============================================================
 //  28.09 · DÉFAUT n°460 ③ — UNE COLLISION EN FABRIQUAIT D'AUTRES PENDANT

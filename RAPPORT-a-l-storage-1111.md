@@ -17,6 +17,16 @@ Fichiers touchés : src/lib/storage.js, bancs neufs, 5 bancs existants portant s
 | 8 | **S-INDEX-16** part storage.js (A.l-f12 / M2.s-index) | « l-storage 9 » | `sSchluesselPraefix(praefix)` → `{ zeilen: [{ key }], abgeschnitten }` : les clés d'une famille sans leurs valeurs (porte de l'hôte `schluesselPraefix` si elle existe, sinon repli sur `sGetPraefix`). | src/__tests__/l-storage-1111/s-index-16-schluessel-praefix.test.js (rouge 6/6 avant, 6/6) |
 | 9 | **PR-off-l-01** (M2.p-off-l, lenteur : rejeu de la file en N² octets) | — | MESURÉE, NON CORRIGÉE (tranché). Chromium, localStorage réel : 60 entrées = 10,5 ms au total (0,18 ms par entrée), 500 entrées = 391 ms (0,78 ms par entrée), contre ≥ 50 ms de réseau par entrée. Le retrait entrée par entrée est la garantie « une saisie arrivée ne repart pas » (page fermée en plein rejeu) ; la relecture synchrone du disque est la sûreté multi-onglets (H2 · 934). Sortie réelle si la file dépasse quelques centaines d'entrées : `v2:outbox_idb` — DÉCISION DE A. | (banc .rouge de M2 : reste rouge, il borne des octets, pas un temps) |
 
+| 10 | **PR-dispo-c-08** (M2.p-dispo-c, BLOQUANT) storage.js:829/470 | f76b7d550 | Dans un geste `sSeriell`, la version du CAS est celle de la PREMIÈRE lecture partie après l'ouverture du geste ; une relecture d'écran revenue pendant le geste range sa version à part (reprise à la fermeture si plus récente) et ne l'efface pas en tombant. Mesure avant : 1 ligne du collègue perdue par course (banc ① : CAS v2 avec liste lue en v1) ; après : CAS v1 refusé, rejeu, les 3 lignes restent. Le cas « sSet nu hors geste » du banc M2 reste rouge par construction : hors geste, rien ne dit quelle lecture a produit la valeur (contrat = dernière lecture) ; le cas par la file (sSeriell) est vert. | l-storage-1111/pr-dispo-c-08-version-der-gesten-lesung.test.js (① rouge avant) |
+| 11 | **PR-ma-c-01** part storage.js | (retirée) | Corrigé par A.l-revue-a dans echtzeitAbgleich.js (report au lieu de jeter). storage.js : commentaire de la garde anti-écho mis à jour seulement ; l'export `echoFensterRest` d'abord posé est retiré (inutile). | — |
+| 12 | **R24-08** (M1.r24) storage.js:888 | a2b861544 | `warSchonNetz` lu AVANT le dépôt préventif (`ausstandWert`) : la base d'une saisie sortie de la file ne sert plus. | l-storage-1111/r24-l1-basis-ueberlebt-ihren-eintrag.test.js (2 rouges avant) |
+| 13 | **R24-09** (M1.r24, BLOQUANT) storage.js:469 + sGetViele | a2b861544 | Lecture périmée (partie avant notre écriture) → relue UNE fois (sGet ; sGetViele renvoie la clé par sGet). Hors clés à porte de ligne : là, le contrat K2 (umzug/kern-schreib-zeile-pglite (y)/(k2)) veut la lecture d'avant — sans cette borne, 2 rouges. | r24-l1-veraltete-lesung-neue-version.test.js (2 rouges avant) |
+| 14 | **R24-10** (M1.r24) storage.js:501 | a2b861544 | Rouverte sans réseau : la saisie en file passe devant le miroir. | r24-l1-kaltstart-offline-wartende-eingabe.test.js |
+| 15 | **PR-off-l-01 complément** (M2.p-off-l) | a2b861544 | Les quittances du rejeu partent d'avance, 6 en vol (`QUITTUNG_PARALLEL`), au lieu d'une devant chaque envoi : N allers-retours séquentiels en moins (500 entrées à 100 ms : ~50 s de moins, estimé). Réécriture de la file : refus MAINTENU (garantie d'arrivée), sortie `v2:outbox_idb` = décision de A. | pr-off-l-01-quittung-vorab.test.js (en vol max 1 avant, ≥2 après) |
+| 16 | **PR-off-l-03** src/AuthGate.jsx:616/648 (attribué par A) | a2b861544 | Lecture du profil tombée SANS statut HTTP (status 0) ou rejetée : la mémoire de l'appareil est essayée (même chemin que le veilleur/mode avion). Une réponse du serveur passe telle quelle. | pr-off-l-03-netz-tot-gedaechtnis.test.js (3 rouges avant) |
+| 17 | **F22b** sim5-journal (7 erreurs) | a2b861544 | `const S/V = await import(…)` → `await import(…)` (effet gardé, ligne remplacée). eslint 0. | sim5 7/7 |
+| 18 | **PR-tl-l-03** (M2.p-tl-l) storage.js sKopf | l-storage 15 | La tête d'une clé en vol se partage (copie par appelant) ; 3 appels simultanés = 1 requête. | pr-tl-l-03-kopf-im-flug-geteilt.test.js (3 requêtes avant) |
+
 ## Rendus « FAUTE » envoyés (fichiers d'autres propriétaires)
 - F27 part src/lib/files.js:195 → A.l-revue-b (qui a déjà `getFileStand` par `leseFehlerFuer` ; accord tenu, trou « session morte » signalé, `sGetStand` offert).
 - PR-off-c-01 part src/components/OfflineLeiste.jsx:295 → M1.c-components (une saisie garée n'a aucune sortie en ligne sur l'écran Mitarbeiter).
@@ -47,7 +57,12 @@ Aucune.
 ## Défaut de forme, dit
 Le commit 3f114cfcf (poussé avant la consigne du chef) porte une ligne Co-Authored-By et un lien de session. Non réécrit (aucun force-push). Les suivants n'en portent pas.
 
-## POINT D'ARRÊT
+## POINT D'ARRÊT (relève, 11.11 ~10:10Z)
+- Train 30 fusionné (fc69de5aa, sans conflit). Wagon 3 : n° 10 à 18 ci-dessus, poussés.
+- Série large (745 fichiers, liste = celle du point ci-dessous + l-storage-1111 + sim5) @a2b861544 : **code 0** — 744 verts, 1 sauté, 8864 tests ; `npm run build` : **0**.
+- RESTE : RENDU wagon 3 à A.chef-lib (bus) ; rien d'autre reçu.
+
+## POINT D'ARRÊT précédent
 ARRÊT ordonné par le chef (sauvegarde et relève, 08:48Z). Tout est commité et poussé ; aucun travail en cours dans l'arbre.
 - Wagon 1 RENDU (bus 20261111T083522Z-A_l-storage-A_chef-lib-8nt4) : P091-2, P020-F5, F27, F22b, F99 vérifiée — série complète 751 fichiers @127139d9f : 748 verts, 2 rouges de la base (r34-kraftstoff), build 0.
 - Wagon 2 FAIT ET POUSSÉ, PAS ENCORE RENDU : PR-off-c-01, PR-verw-c-09, S-INDEX-16 (parts storage.js), PR-off-l-01 mesurée et refusée. Bancs du poste (l-storage-1111 4 fichiers 27 tests, h2, h2bis, h2ter : 44 fichiers 205 tests) : code 0 ; eslint de storage.js et des bancs neufs : 0.
