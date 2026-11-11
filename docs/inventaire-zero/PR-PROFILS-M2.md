@@ -1,6 +1,6 @@
 # PR-* des profils — état zéro (M2.ouv-profils)
 
-Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au banc. Mis à jour : 20:11Z le 11.11.
+Prod rejouée : origin/coord/train-ecrans-5 @9a67ffc849, 37 interrupteurs EIN au banc. Mis à jour : 21:24Z le 11.11.
 États : PROUVÉE (banc vert dans l'arbre de prod) · WAGON (correctif + banc, branche depuis la prod) · FAUTE (propriétaire hors M2) · PRISE (autre fenêtre) · EN COURS.
 
 | id | état | branche, banc ou FAUTE |
@@ -118,6 +118,6 @@ Prod rejouée : origin/coord/train-ecrans-5 @145305cc56, 37 interrupteurs EIN au
 | PR-verw-l-03 | WAGON | m2/zero-pr-verw-l-03-1111 @a7dd7fb613 (scripts/lib/chunk-plan.mjs) |
 | PR-verw-l-04 | PRISE | A.l-revue-b (reprise zéro de A.chef-lib, bus 094cc86a31) |
 | PR-verw-l-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-verw-l-06 | EN COURS | cause : 532 règles :has() restylent 15 000 nœuds par frappe (1,5 s) ; jeton styles.js prêté par A.chef-uniques (…195811Z-ilaw) ; wagon m2/zero-pr-verw-l-06-1111 en cours |
+| PR-verw-l-06 | BLOQUÉ | dossier m2/zero-pr-verw-l-06-dossier-1111 @d6fa86c1d1 (sonde rouge 15 364/15 469 restylés) ; lot dédié « invalidation :has » proposé au porteur de styles.js, hors 33 (décision M2) |
 
-Compte : BLOQUÉ 1 · CÉDÉE 14 · DÉCIDÉE 2 · EN 1 · INEXISTANTE 1 · PRISE 19 · PROUVÉE 55 · WAGON 21 · 
+Compte : BLOQUÉ 2 · CÉDÉE 14 · DÉCIDÉE 2 · INEXISTANTE 1 · PRISE 19 · PROUVÉE 55 · WAGON 21 · 
