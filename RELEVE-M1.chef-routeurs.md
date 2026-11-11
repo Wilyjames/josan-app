@@ -54,3 +54,18 @@ Relève : 4 fenêtres à rouvrir sur `claude-opus-5-5` (r16a, r16b, r16c, r17b),
 | M1.r17b | session_013TyqLFVvbkr2weAuvCrwv8 | session_013TyqLFvCLsRfQmCx38eWcG | 99afb553ca (13/16 ; 099, 100, Vidéo) |
 Décisions remises au chef : P060-F3 (loupe : montant/état d'une Rechnung pour un profil sans vue finanzen/ln, routée comme faute à A.l-p030 …e5uj) → portée au coordinateur M1 ; pastille « Anträge » App.jsx:4624 (r16b, à la fin de sa tranche).
 Modèle des sessions du chef-routeurs : 5/5 vivantes sur Opus 5.5 (chef + 4 fenêtres) ; 3 fenêtres finies archivées.
+
+## ROUTAGE COMPLET (09:05Z) — 7/7 fenêtres finies et archivées ; plus aucune session vivante sous M1.chef-routeurs hors le chef
+| adresse | branche | tête finale | parcours |
+|---|---|---|---|
+| M1.r15a | m1/r15a-1111 | c40a9492a9 | 8/8 (021–028) |
+| M1.r15b | m1/r15b-1111 | 68228a317d | 7/7 (029–035) |
+| M1.r16a | m1/r16a-1111 | 5063acc8fe | 12/12 (036–047) |
+| M1.r16b | m1/r16b-1111 | 941dc9dc2d | 12/12 (048–059) |
+| M1.r16c | m1/r16c-1111 | 4c91e85945 | 11/11 (060–070) |
+| M1.r17a | m1/r17a-1111 | 8be123df46 | 15/15 (071–085) |
+| M1.r17b | m1/r17b-1111 | 043f085e16 | 16/16 (086–100 + Vidéo V-01…V-31) |
+Contrôle du chef : chaque branche ne contient QUE son docs/ROUTAGE-1111/M1.<adresse>.md (aucun module touché) ; chaque ligne « routée » porte un destinataire et un id de message (complet ou abrégé « …xxxx ») ; 142 messages de routage sur origin/coord/bus-1111.
+Décisions portées : P023-D1 (adoptée, fiches A.u-app2 + M1.c-flotte) ; « loupe sans droit » P090-01 + P060-F3 + P040-02 = P082-3 (adoptée, fiche unique à A.l-p030 …085821Z-xnqb) ; pastille « Anträge » App.jsx:4624 reste sur « voir » (tranché par le chef, INFO A.u-app2 …084433Z-lo28).
+Remis au coordinateur M1 (pas des fautes) : V-30 — un nom réel de personne au pied de l'écran de connexion (src/AuthGate.jsx:1172, crédit voulu) : garder, remplacer ou déplacer, choix à faire remonter par A (touche la règle « aucun nom de personne dans le dépôt ») ; V-31 — cinq demandes de fonction côté Mitarbeiter (vues dans la Vidéo), à mettre au PLAN, pas au routage.
+POINT D'ARRÊT : fini. Chaîne « Bus M1.chef-routeurs » arrêtée (aucun rappel en attente).
