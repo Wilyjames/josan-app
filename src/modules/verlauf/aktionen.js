@@ -405,8 +405,7 @@ export const AKTION_LABEL = {
   auditmappe_befund: "Kettenglied der Audit-Mappe festgehalten",
   auditmappe_gleis: "Gleissicherung der Audit-Mappe erfasst",
   auditmappe_zurueckgezogen: "Audit-Mappe zurückgezogen",
-  auditmappe_wiederhergestellt: "Audit-Mappe wiederhergestellt",
-  auditmappe_rahmen: "Rahmen der Audit-Mappe festgelegt",   // 11.11.2026 · M2 parcours guidé (data/repositories/auditMappe.js#rahmenSetzen)
+  auditmappe_wiederhergestellt: "Audit-Mappe wiederhergestellt", auditmappe_rahmen: "Rahmen der Audit-Mappe festgelegt",   // 11.11.2026 · M2 parcours guidé (auditMappe.js#rahmenSetzen) — même ligne
   // 08.10.2026 — deux codes émis par la tête fusionnée sans libellé (banc
   // K-1676 ②) : l'effacement d'une ligne de personne au Wochenplan
   // (App.jsx) et la règle de seuil du Kraftstoff (clauses 416 et 419).

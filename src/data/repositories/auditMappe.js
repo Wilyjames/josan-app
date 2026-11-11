@@ -71,8 +71,7 @@ export const AM_REFUS = Object.freeze({
   unbekannter_stand: "Dieser Stand ist nicht vorgesehen.",
   unbekannte_form: "Diese Form des Sicherungsplans ist nicht vorgesehen.",
   keine_berechtigung: "Dein Profil darf die Audit-Mappe nicht bearbeiten.",
-  ohne_grund: "Bitte einen Grund angeben.",
-  unbekannte_art: "Diese Art von Audit ist nicht vorgesehen.",
+  ohne_grund: "Bitte einen Grund angeben.", unbekannte_art: "Diese Art von Audit ist nicht vorgesehen.",   // M2 · parcours guidé (même ligne : ce fichier est cité par numéro de ligne)
   zurueckgezogen: "Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten.",
   schon_zurueckgezogen: "Diese Audit-Mappe ist schon zurückgezogen.",
   nicht_zurueckgezogen: "Diese Audit-Mappe ist nicht zurückgezogen.",
@@ -114,30 +113,8 @@ export function mappeNormalisieren(m) {
     baustellen: Array.isArray(x.baustellen) ? x.baustellen : [],
     hand: x.hand && typeof x.hand === "object" ? x.hand : {},
     gleis: x.gleis && typeof x.gleis === "object" ? x.gleis : {},
-    zurueckgezogen: x.zurueckgezogen && typeof x.zurueckgezogen === "object" ? x.zurueckgezogen : null,
-    // 11.11.2026 · M2 (parcours guidé, interrupteur `audit:parcours_gefuehrt`) :
-    // le RAHMEN (type d'audit, exigences visées) n'existe que sur une Mappe qui
-    // l'a reçu. Une Mappe sans lui se relit EXACTEMENT comme avant : aucun champ
-    // neuf n'apparaît, même vide.
-    ...(x.rahmen && typeof x.rahmen === "object" ? { rahmen: rahmenNormalisieren(x.rahmen) } : {}),
+    zurueckgezogen: x.zurueckgezogen && typeof x.zurueckgezogen === "object" ? x.zurueckgezogen : null, ...(x.rahmen && typeof x.rahmen === "object" ? { rahmen: rahmenNormalisieren(x.rahmen) } : {}),   // M2 · le cadre n'existe que sur une Mappe qui l'a reçu (fin de fichier)
   };
-}
-
-/** Les types d'audit que le parcours guidé propose. La liste est FERMÉE : un
- *  type inconnu n'est pas rangé, il est refusé. */
-export const AUDIT_ARTEN = Object.freeze({
-  auftraggeber: "Audit des Auftraggebers (DB)",
-  intern: "Internes Audit",
-  zertifizierung: "Überwachungsaudit (Zertifizierung)",
-});
-
-/** Le cadre d'une Mappe : son type et les exigences qu'elle vise (codes de
- *  la matrice DB, V1 … M12). Une exigence vide veut dire « toutes ». */
-export function rahmenNormalisieren(r) {
-  const x = r && typeof r === "object" ? r : {};
-  const art = Object.prototype.hasOwnProperty.call(AUDIT_ARTEN, txt(x.art)) ? txt(x.art) : null;
-  const anforderungen = [...new Set((Array.isArray(x.anforderungen) ? x.anforderungen : []).map(txt).filter(Boolean))].sort();
-  return { art, anforderungen };
 }
 
 /** Une écriture : relit la liste, trouve la Mappe, juge la version, applique,
@@ -202,8 +179,7 @@ const _roh = {
    *  titre, c'est la même Mappe, rendue telle quelle. */
   async anlegen({ titel = "", rahmen = null, von = null, jetzt = null } = {}) {
     const t = txt(titel);
-    if (!t) return amRefus("ohne_titel");
-    if (rahmen && txt(rahmen.art) && !Object.prototype.hasOwnProperty.call(AUDIT_ARTEN, txt(rahmen.art))) return amRefus("unbekannte_art");
+    if (!t) return amRefus("ohne_titel"); if (rahmen && txt(rahmen.art) && !Object.prototype.hasOwnProperty.call(AUDIT_ARTEN, txt(rahmen.art))) return amRefus("unbekannte_art");   // M2 : un type d'audit inconnu est refusé
     const alle = nurListe(await sGet(AUDIT_MAPPE_KEY, null));
     const zwilling = alle.find((m) => txt(m.titel) === t);
     if (zwilling) return amRefus("schon_angelegt", { id: zwilling.id });
@@ -212,8 +188,7 @@ const _roh = {
     const m = mappeNormalisieren({
       id: `AM-${am.slice(0, 10).replace(/-/g, "")}-${String(alle.length + 1).padStart(4, "0")}`,
       titel: t, angelegtAm: am, angelegtVon: person, version: 1,
-      versionen: [{ version: 1, am, von: person, geste: "angelegt" }],
-      ...(rahmen ? { rahmen: rahmenNormalisieren(rahmen) } : {}),   // M2 · parcours guidé : sans `rahmen`, la Mappe d'hier
+      versionen: [{ version: 1, am, von: person, geste: "angelegt" }], ...(rahmen ? { rahmen: rahmenNormalisieren(rahmen) } : {}),   // M2 · parcours guidé : sans `rahmen`, la Mappe d'hier
     });
     await sSet(AUDIT_MAPPE_KEY, [...alle, m]);
     await spure({
@@ -381,28 +356,6 @@ const _roh = {
     return ergebnis(r1);
   },
 
-  /** ④ bis · LE CADRE (11.11.2026, M2 — parcours guidé). Le type d'audit et
-   *  les exigences visées, posés au premier pas du parcours ou corrigés plus
-   *  tard. Même porte d'écriture que les autres (`schreiben`, version, base,
-   *  Verlauf) ; le même cadre reposé n'est pas une version. */
-  async rahmenSetzen({ id, basis = null, art = "", anforderungen = [], von = null, jetzt = null } = {}) {
-    if (txt(art) && !Object.prototype.hasOwnProperty.call(AUDIT_ARTEN, txt(art))) return amRefus("unbekannte_art");
-    const neu = rahmenNormalisieren({ art, anforderungen });
-    const kurz = (r) => (r ? [r.art ? AUDIT_ARTEN[r.art] : null, r.anforderungen.length ? r.anforderungen.join(", ") : null].filter(Boolean).join(" · ") || null : null);
-    const r1 = await schreiben({ id, basis, von, jetzt, geste: "rahmen" }, (alt) => {
-      const vorher = alt.rahmen || null;
-      if (vorher && JSON.stringify(vorher) === JSON.stringify(neu)) return { unveraendert: true, art: "rahmen" };
-      return {
-        neu: { ...alt, rahmen: neu },
-        vorher: kurz(vorher), nachher: kurz(neu),
-        details: { art: neu.art, anforderungen: neu.anforderungen },
-        art: "rahmen",
-      };
-    });
-    if (r1 && !r1.refus && !r1.unveraendert) await spure({ aktion: "auditmappe_rahmen", ...r1.spur });
-    return ergebnis(r1);
-  },
-
   /** ⑤ LE CHEMIN DE RETOUR D'UNE MAPPE OUVERTE : on la RETIRE, avec son
    *  motif, on ne l'efface pas. Une Mappe retirée reste lisible, garde ses
    *  versions, et n'accepte plus d'écriture jusqu'à ce qu'on la rétablisse.
@@ -447,3 +400,56 @@ export const auditMappeRepository = seriellesRepository(AUDIT_MAPPE_KEY, _roh, {
   wache: torWache("audit_mappe"),
   verweigert: (grund) => amRefus("keine_berechtigung", { grund }),
 });
+
+// ============================================================
+//  11.11.2026 · M2 — LE CADRE D'UNE MAPPE (parcours guidé, interrupteur
+//  `audit:parcours_gefuehrt`). Posé EN FIN DE FICHIER : les lignes au-dessus
+//  sont citées par numéro (Gate Sweep, lauf4/kontrollen) et ne bougent pas.
+//  Même clé (`state:auditmappen`), même écriture (`schreiben` : version, base,
+//  Verlauf), même garde (`torWache("audit_mappe")`) et même file sérielle que
+//  les autres portes. Une Mappe sans cadre se relit exactement comme avant.
+// ============================================================
+/** Les types d'audit que le parcours guidé propose. La liste est FERMÉE : un
+ *  type inconnu n'est pas rangé, il est refusé. */
+export const AUDIT_ARTEN = Object.freeze({
+  auftraggeber: "Audit des Auftraggebers (DB)",
+  intern: "Internes Audit",
+  zertifizierung: "Überwachungsaudit (Zertifizierung)",
+});
+
+/** Le cadre d'une Mappe : son type et les exigences qu'elle vise (codes de
+ *  la matrice DB, V1 … M12). Une exigence vide veut dire « toutes ». */
+export function rahmenNormalisieren(r) {
+  const x = r && typeof r === "object" ? r : {};
+  const art = Object.prototype.hasOwnProperty.call(AUDIT_ARTEN, txt(x.art)) ? txt(x.art) : null;
+  const anforderungen = [...new Set((Array.isArray(x.anforderungen) ? x.anforderungen : []).map(txt).filter(Boolean))].sort();
+  return { art, anforderungen };
+}
+
+/** ④ bis · LE CADRE (11.11.2026, M2 — parcours guidé). Le type d'audit et
+ *  les exigences visées, posés au premier pas du parcours ou corrigés plus
+ *  tard. Même porte d'écriture que les autres (`schreiben`, version, base,
+ *  Verlauf) ; le même cadre reposé n'est pas une version. */
+async function rahmenSetzen({ id, basis = null, art = "", anforderungen = [], von = null, jetzt = null } = {}) {
+  if (txt(art) && !Object.prototype.hasOwnProperty.call(AUDIT_ARTEN, txt(art))) return amRefus("unbekannte_art");
+  const neu = rahmenNormalisieren({ art, anforderungen });
+  const kurz = (r) => (r ? [r.art ? AUDIT_ARTEN[r.art] : null, r.anforderungen.length ? r.anforderungen.join(", ") : null].filter(Boolean).join(" · ") || null : null);
+  const r1 = await schreiben({ id, basis, von, jetzt, geste: "rahmen" }, (alt) => {
+    const vorher = alt.rahmen || null;
+    if (vorher && JSON.stringify(vorher) === JSON.stringify(neu)) return { unveraendert: true, art: "rahmen" };
+    return {
+      neu: { ...alt, rahmen: neu },
+      vorher: kurz(vorher), nachher: kurz(neu),
+      details: { art: neu.art, anforderungen: neu.anforderungen },
+      art: "rahmen",
+    };
+  });
+  if (r1 && !r1.refus && !r1.unveraendert) await spure({ aktion: "auditmappe_rahmen", ...r1.spur });
+  return ergebnis(r1);
+}
+
+const _rahmenTor = seriellesRepository(AUDIT_MAPPE_KEY, { rahmenSetzen }, {
+  wache: torWache("audit_mappe"),
+  verweigert: (grund) => amRefus("keine_berechtigung", { grund }),
+});
+auditMappeRepository.rahmenSetzen = _rahmenTor.rahmenSetzen;

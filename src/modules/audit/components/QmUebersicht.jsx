@@ -50,11 +50,7 @@ import { antwortLage } from "../../../lib/antwortzeit.js"; import { anzeigeTag }
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../nachfassenRepository.js";
 //  TRAIN 5 (23.10) — « non decide » se demande au module des absences.
-import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
-//  11.11.2026 · M2 — les indicateurs d'audit (lib/audit/kennzahlen.js), interrupteur
-//  `audit:parcours_gefuehrt` EIN seulement. La carte lit le registre elle-même ; elle
-//  n'est MONTÉE qu'à EIN : à AUS, cet écran ne lit rien de plus (bancs nus inchangés).
-import AuditKennzahlenKarte from "./AuditKennzahlen.jsx"; import { auditParcoursAn } from "../parcours.js";
+import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js"; import AuditKennzahlenKarte from "./AuditKennzahlen.jsx"; import { auditParcoursAn } from "../parcours.js";   // 11.11.2026 · M2 : les indicateurs d'audit (kennzahlen.js), `audit:parcours_gefuehrt` EIN seulement — carte MONTÉE à EIN seulement (même ligne : fichier cité par numéro)
 
 /** Une ligne de fait, sous un espace. Elle NOMME, elle ne juge pas : la
  *  sévérité et la phrase viennent de la règle, comme partout ailleurs. */
@@ -327,8 +323,7 @@ function NachfassUrlaub({ profil, antraege = null }) {
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null, parcours = null }) {
-  const kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;   // M2 · `parcours` : bancs et scène locale seulement
-  const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
+  const kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours; const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
 
   return (
     <div className="qmu" data-anker="qm.schirm"><SucheKopf modulId="qm" quellen={suchQuellen} views={["qmcockpit"]} view="qmcockpit" label={tt("QM-Übersicht durchsuchen")} platzhalter={tt("Fakt, Baustelle, Person oder Raum suchen")} kurz={tt("QM durchsuchen")} />
