@@ -10,3 +10,6 @@ Branche : a/hotfix-team-glocke-1111 (partie de origin/coord/train-ecrans-5 @1453
 - 11.11 · RENDU 2 (précisions de A). Migration renumérotée en 430100 (428000 n'avait jamais été posée).
   Changements : typ team_nachricht, une entrée REGROUPÉE par conversation et par destinataire, pas d'envoi à qui a archivé la conversation, rejouable.
   Preuve sur Postgres 16 natif : docs/a-mig-preuve-hotfix-team-glocke-1111.md.
+- 11.11 · Correction (A) : 428000 avait été posée en staging à 19:31Z. Le fichier est remis à l'octet près, tel qu'en 55950ee45a (md5 93db71d6…), à côté de 430100.
+  Ordre de pose : 428000 puis 430100. 430100 remplace les mêmes fonctions et les mêmes déclencheurs, donc l'état final est celui de 430100.
+  Bancs rejoués avec les deux migrations : verts.
