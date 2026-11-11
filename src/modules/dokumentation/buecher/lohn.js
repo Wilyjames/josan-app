@@ -19,7 +19,7 @@ import {
 
 export const LOHN_DOMAENEN = ["lohn", "abschluss", "buero"];
 
-const roh = (v, mit) => (mit ? v : null); const katH = (h) => `${String(rund2(h)).replace(".", ",")} h`;   // audit2 métier D3 (10.11.2026) : la colonne « euro » formate elle-même — un montant DÉJÀ formaté y sortait « — » ; `katStunden` est en HEURES (lohn/logic.js : « heures PAYÉES (h) »), pas en minutes
+const roh = (v, mit) => (mit ? v : null); const tagen = (n) => `${n} ${Number(n) === 1 ? "Tag" : "Tagen"}`; const dez = (n) => String(n == null ? "" : typeof n === "number" && Number.isFinite(n) ? Math.round(n * 100) / 100 : n).replace(".", ",");   /* LOT K 6 (11.11.2026) · audit n°14/15 : mêmes règles que `tagen` / `dez` de buecher/_gemeinsam.js sur les branches de l'audit Dokumentation — posées ICI pour ne pas toucher _gemeinsam.js (collision de fusion) ; à remplacer par l'import une fois ces branches fusionnées */ const katH = (h) => `${String(rund2(h)).replace(".", ",")} h`;   // audit2 métier D3 (10.11.2026) : la colonne « euro » formate elle-même — un montant DÉJÀ formaté y sortait « — » ; `katStunden` est en HEURES (lohn/logic.js : « heures PAYÉES (h) »), pas en minutes
 const FREIGEGEBEN = /freigegeben/i;
 
 /**
@@ -110,7 +110,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       zeilenN += 1; abzuegeGesamt += abzuege;
       if (frei) freigegebenN += 1;
       monatsZeilen.push({ monat: monatLabelDe(monat), tage: A.count != null ? A.count : (A.rows || []).length, stunden: fmtH(A.netMin || 0), zuschlaege: Object.keys(A.zuschlaege || {}).filter((k) => A.zuschlaege[k] && (A.zuschlaege[k].min || A.zuschlaege[k].eur)).join(", ") || "—",
-        kategorien: A.katStunden ? katH(A.katStunden) : "—", buero: bueroStd ? `${bueroStd} h` : "—",
+        kategorien: A.katStunden ? katH(A.katStunden) : "—", buero: bueroStd ? `${dez(bueroStd)} h` : "—",
         brutto: roh(brutto, mitBetraegen), abzuege: roh(abzuege, mitBetraegen),
         freigabe: frei ? `freigegeben${fr.freigegebenVon ? " von " + fr.freigegebenVon : ""}${fr.ts ? " am " + tagLabel(tagVon(fr.ts)) : ""}` : fr && fr.status ? String(fr.status) : "offen",
         klaerungen: kl.length ? kl.map((k) => k.status || "offen").join(", ") : "—" });
@@ -139,7 +139,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
       const posten = [
         ["Einsatztage", A.count != null ? A.count : (A.rows || []).length], ["Stunden (Einsätze)", fmtH(A.netMin || 0) + " h"],
         ["Ausfall bezahlt", A.ausfallMin ? fmtH(A.ausfallMin) + " h" : "—"], ["Kategorien (Urlaub, Krank, Feiertag, UP)", A.katStunden ? katH(A.katStunden) : "—"],
-        ["Büro-Stunden (separate Abrechnung)", bueroStd ? bueroStd + " h" : "—"],
+        ["Büro-Stunden (separate Abrechnung)", bueroStd ? dez(bueroStd) + " h" : "—"],
         ...(mitBetraegen ? [["Grundlohn", euro(A.grund || 0)], ["Zuschläge", euro(A.zuschlagSum || 0)], ["Kategorien (Betrag)", euro(A.katBetrag || 0)], ...(+A.mindest ? [["Aufstockung 8 h", euro(A.mindest)]] : []), ...(+A.azkAuszahlung ? [["AZK-Geld (Abbau + Aufbau Vormonat − einbehaltener Aufbau)", euro(A.azkAuszahlung)]] : []), ...(+A.ausgleich ? [["Ausgleich Vormonat", euro(A.ausgleich)]] : []), ["VMA", A.vmaTage ? `${anzahlText(A.vmaTage, "Tag", "Tage")} · ${euro(A.vma || 0)}` : "—"], ["Abzüge", euro(abzuege)], ["Brutto", euro(brutto)]] : []),
         ["Freigabe", monatsZeilen[monatsZeilen.length - 1].freigabe],
         ["Klärungsfälle", kl.length ? `${kl.length} (${kl.filter((k) => !/frei|abgeschlossen|erledigt/i.test(String(k.status))).length} offen)` : "keine"],
@@ -153,7 +153,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
         if (/frei|abgeschlossen|erledigt/i.test(String(k.status))) continue;
         const seit = tagVon(k.frageTs || k.ts || k.createdAt);
         const t = tageZwischen(seit, stichtag);
-        if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Klärungsfall offen", objekt: obj, tag: seit, seit, text: `Seit ${t} Tagen ohne Abschluss (Schwelle ${problemTage}): ${clean(k.frage).slice(0, 80)}` }));
+        if (t != null && t > problemTage) auff.push(auffaelligkeit({ regel: "Klärungsfall offen", objekt: obj, tag: seit, seit, text: `Seit ${tagen(t)} ohne Abschluss (Schwelle ${problemTage}): ${clean(k.frage).slice(0, 80)}` }));
         offen.push({ was: "Klärungsfall offen", objekt: obj, seit, wer: k.antwort ? "Lohnbuchhaltung" : "Einsatzleitung" });
       }
     }
@@ -185,7 +185,7 @@ export function lohnbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt = new
   buch.kennzahlen = [
     { label: "Mitarbeiter", wert: jeMa.size },
     { label: "Stunden (Einsätze)", wert: fmtH(stundenGesamt) + " h" },
-    { label: "Büro-Stunden", wert: rund2(bueroGesamt) + " h" },
+    { label: "Büro-Stunden", wert: dez(rund2(bueroGesamt)) + " h" },
     // S113-1 : sous une semaine ou un jour, les Abzuege restent les valeurs du
     // MOIS — elles ne se decoupent pas — et la Kennzahl le dit au lieu de les
     // laisser passer pour celles de la periode.

@@ -208,8 +208,8 @@ describe("ALLE AUFGABEN · les quatre tuiles de tête", () => {
     expect(ouverture).toContain('tabindex="0"');
     expect(TERRITOIRE, "la forme unique de la maison, pas un onClick nu")
       .toContain("{...klickbar(() => kpiSchalten(k))}");
-    expect(TERRITOIRE, "aucun filtre inventé : status, prioritaet et fristBis existent déjà")
-      .toMatch(/feld: "status"[\s\S]{0,400}feld: "fristBis"[\s\S]{0,400}feld: "prioritaet"/);
+    expect(TERRITOIRE, "11.11.2026 (mod-koordination 12, TRANCHÉ) : überfällig ne pose plus « Frist bis = heute », il lit `istUeberfaellig` (nurUeberfaellige)")
+      .toMatch(/feld: "status"[\s\S]{0,400}feld: "ueberfaellig"[\s\S]{0,400}feld: "prioritaet"[\s\S]*nurUeberfaellige\(/);
   });
 });
 

@@ -42,8 +42,8 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { netMinutes } from "../../lib/lohn.js";
-import { minutenSeitBasis } from "../../lib/dates.js";
-import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN } from "./logic.js";
+import { minutenSeitBasis } from "../../lib/dates.js"; import { istTagVon } from "./zeitTag.js";   // audit 11.11 : le jour VÉCU de l'Ist
+import { GESEHEN_ROLLEN, KORREKTUR_KATEGORIEN, gleicheUhrzeit } from "./logic.js";
 import { rechtOderStandard } from "../../lib/rechteSpeicher.js";   // W4 · 27.10.2026 : droits nommés (role_permissions)
 
 // ------------------------------------------------------------
@@ -377,10 +377,10 @@ export function abgleichBeimSpeichern(ist, von, bis, plan = null) {
   // plan 07–15 n'était jamais tranché. Des heures nouvelles qui s'écartent du plan (ou dont le plan est
   // inconnu) sont désormais « offen » : à l'Einsatzleitung de les trancher. Égales au plan : rien à trancher.
   const v = clean(von), b = clean(bis);
-  const gleich = !!ist && v === clean(ist.von) && b === clean(ist.bis);
+  const gleich = !!ist && gleicheUhrzeit(v, ist.von) && gleicheUhrzeit(b, ist.bis);   // F11a : en minutes
   if (gleich && ist.abgleich != null) return ist.abgleich;
   if (!v || !b) return gleich ? (ist.abgleich ?? null) : null;
-  if (plan && v === clean(plan.von) && b === clean(plan.bis)) return null;
+  if (plan && gleicheUhrzeit(v, plan.von) && gleicheUhrzeit(b, plan.bis)) return null;   // F11a : Plan « 7:00 » = Ist « 07:00 »
   return IST_MARKE_OFFEN;
 }
 export const IST_MARKE_OFFEN = "offen";
@@ -393,13 +393,13 @@ export const IST_MARKE_OFFEN = "offen";
 export function istMarkeNachKorrektur({ rolle, vorher = null, von, bis, plan = null } = {}) {
   if (istFreigabeRolleFehler(rolle) === "") return IST_MARKE_OK;
   const alt = vorher || {};
-  const gleich = clean(von) === clean(alt.von) && clean(bis) === clean(alt.bis);
+  const gleich = gleicheUhrzeit(von, alt.von) && gleicheUhrzeit(bis, alt.bis);   // F11a : en minutes
   if (gleich && clean(alt.st)) return clean(alt.st);
   // 06.11.2026 · ZF-04 (contre-épreuve C 06b860a06) — la SECONDE porte d'écriture de l'Ist suit la règle de
   // `abgleichBeimSpeichern` : des heures ≠ plan (ou plan inconnu) d'un profil sans Freigabe sont « offen ».
   const v = clean(von), b = clean(bis);
   if (!v || !b) return null;
-  if (plan && v === clean(plan.von) && b === clean(plan.bis)) return null;
+  if (plan && gleicheUhrzeit(v, plan.von) && gleicheUhrzeit(b, plan.bis)) return null;   // F11a
   return IST_MARKE_OFFEN;
 }
 
@@ -412,7 +412,7 @@ export function vorschlagVon(zb) {
   const tag = clean(zb.tag) || null;
   const ist = zb.ist || null;
   if (ist && istMarke(ist) === IST_MARKE_OK && clean(ist.von) && clean(ist.bis)) {
-    const n = netMinutes(ist.von, ist.bis, tag);
+    const n = netMinutes(ist.von, ist.bis, istTagVon(zb) || tag);   // audit 11.11 : au jour VÉCU de l'Ist, comme la paie (istEinsatz, ZF-01) — plan 22–06 le 24.10, Ist 00:30–06:30 : 390 min, pas 360
     if (n > 0) {
       return { minuten: n, herkunft: "ist",
         von: clean(ist.von), bis: clean(ist.bis) };
@@ -444,10 +444,10 @@ export function vorschlagVon(zb) {
 //  totaux différents selon l'ordre des lignes.
 // ------------------------------------------------------------
 export function abweichungVon({ vorschlagMinuten = null, abrechnungMinuten = null,
-  satzCentProStunde = null } = {}) {
-  const abr = minutenZahl(abrechnungMinuten);
+  satzCentProStunde = null, datum = null } = {}) {   // audit 11.11 : `datum` — le plafond du JOUR (1500 le 25.10), comme à la porte ; sans lui un décompte de 1441–1500 min n'avait AUCUN écart
+  const abr = minutenZahl(abrechnungMinuten, datum);
   if (abr == null) return null;
-  const vor = minutenZahl(vorschlagMinuten);
+  const vor = minutenZahl(vorschlagMinuten, datum);
   const satz = (typeof satzCentProStunde === "number" && Number.isFinite(satzCentProStunde)
     && satzCentProStunde >= 0) ? satzCentProStunde : null;
   const minuten = abr - (vor == null ? 0 : vor);
@@ -559,7 +559,7 @@ export function doppelwert(zb, { satzCentProStunde = null } = {}) {
       ? { minuten: abrechnung.minuten, quelle: "abrechnung" }
       : { minuten: vorschlag.minuten, quelle: vorschlag.herkunft },
     abweichung: abrechnung
-      ? abweichungVon({ vorschlagMinuten: vergleich,
+      ? abweichungVon({ vorschlagMinuten: vergleich, datum: clean(zb && zb.tag) || null,
         abrechnungMinuten: abrechnung.minuten, satzCentProStunde: satz })
       : null,
     blick: abrechnung ? blickStand(abrechnung) : null,
@@ -736,7 +736,7 @@ export function istAbweichungFuerLohn(zeitbefunde, { toleranz = null } = {}) {
     if (!ist || istMarke(ist) !== IST_MARKE_OK || !clean(ist.von) || !clean(ist.bis)) continue;
     // SOLL-X18-DST — le jour de la Schicht, quand il est là.
     const tag = clean(zb.tag) || null;
-    const istMin = netMinutes(ist.von, ist.bis, tag);
+    const istMin = netMinutes(ist.von, ist.bis, istTagVon(zb) || tag);   // audit 11.11 : idem, le jour vécu
     const planMin = minutenZahl(zb.plan && zb.plan.netto != null ? zb.plan.netto : ist.planNetto, tag);
     if (!(istMin > 0) || planMin == null) continue;
     const d = istMin - planMin;
@@ -785,4 +785,23 @@ export function istMitAbrechnung(ist, abrechnung) {
   basis.vorschlag = ist;
   basis.abrechnung = abrechnung;
   return basis;
+}
+
+// ------------------------------------------------------------
+//  AUDIT DU DOMAINE, 11.11.2026 — LES MINUTES D'UN DÉCOMPTE AU JOUR DU
+//  CHANGEMENT D'HEURE (SOLL-X18-DST, suite). Le plafond suit le jour depuis le
+//  21.10 à la PORTE ; deux endroits de l'écran le lisaient encore sans jour.
+// ------------------------------------------------------------
+/** Les minutes saisies sur une ligne, jugées AU JOUR de cette ligne — la même
+ *  règle que la porte. L'écran appelait `minutenZahl(minuten)` sans jour : le
+ *  25.10 (1500 min), 1441 à 1500 passaient le formulaire, repartaient `null`
+ *  et la porte répondait « Ohne abgerechnete Minuten ». */
+export const minutenAmTag = (v, zeile) => minutenZahl(v, (zeile && zeile.tag) || null);
+
+/** Le texte d'un refus de minutes avec la borne RÉELLE du jour (1500 le 25.10,
+ *  1380 le 29.03). Le texte arrive DÉJÀ traduit : seul le nombre change. */
+export function minutenGrenzeText(text, datum = null) {
+  const max = tagesMinutenMax(datum);
+  const t = String(text || "");
+  return max === MINUTEN_MAX ? t : t.replace(String(MINUTEN_MAX), String(max));
 }

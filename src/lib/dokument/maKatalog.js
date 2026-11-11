@@ -30,7 +30,7 @@ import { einsaetzeDesDokuments } from "../sakra-mappe.js";
 import { weekEinsaetze } from "../woche.js";
 import { clean, gleicherName } from "../format.js";
 import { DEMO, istTeamModus, ausstehendeSchreibungen } from "../storage.js";
-import { dokumenteServerGelesen, dokumenteFrisch, _dokumenteFrischVergessen } from "./dokumenteFrisch.js";   // R3638 : la lecture serveur aboutie compte comme fraîche, pour MaDokument aussi
+import { dokumenteServerGelesen, dokumenteFrisch, _dokumenteFrischVergessen } from "./dokumenteFrisch.js"; import { koepfeHolen, kettenHolen, _seitVergessen } from "./maKatalogSeit.js";   // R3638 : la lecture serveur aboutie compte comme fraîche, pour MaDokument aussi · LOT F (11.11.2026) : têtes et chaînes relues seulement si elles ont changé
 
 export const WAHLKOPF_FELDER = Object.freeze(["id", "wurzel", "version", "zustand", "vorlage", "baustelle", "anr", "zeitraum"]);
 
@@ -97,16 +97,16 @@ export async function maDokumenteLesen({ data, person, auch = [], rpc = standard
   const vor = kopfNehmen();
   if (ausServer) {
     try {
-      let k = (vor && await vor) || await rpc("dokumente_wahlkoepfe_lesen");
+      const kk = await koepfeHolen(rpc, vor); const k = kk.k;   // LOT F (11.11.2026) : première lecture = les portes d'avant ; ensuite la marque (maKatalogSeit.js)
       // r363.8 (Datenschutz, Schalter e16_01 EIN) : die Zeile ist der MA-Sitzung verborgen (NULL, kein Fehler) →
       // die Köpfe der EIGENEN Ketten (dokumente_ma_koepfe_lesen), die Ketten über ihre Wurzel-Ids (dokumente_ketten_der_ids).
-      const ma = !k.error && k.data == null;
-      if (ma) k = await rpc("dokumente_ma_koepfe_lesen");
+      const ma = kk.ma;
+      // (dokumente_ma_koepfe_lesen se lit dans koepfeHolen — même ordre qu'avant à la première lecture)
       if (k.error) { if (!ma && (k.status === 404 || /PGRST202|42883/.test(String(k.error.code || "")))) tuerFehlt = true; }
       else if (k.data && Array.isArray(k.data.liste)) {
         const wurzeln = [...maRelevanteWurzeln(data, k.data.liste, person, auch)];
         if (!wurzeln.length) { dokumenteServerGelesen(true); return []; }
-        const v = ma ? await rpc("dokumente_ketten_der_ids", { p_ids: wurzeln }) : await rpc("dokumente_ketten_lesen", { p_wurzeln: wurzeln });
+        const v = await kettenHolen(rpc, kk, wurzeln);   // ma → dokumente_ketten_der_ids, sinon dokumente_ketten_lesen ; rien de neuf et mêmes racines → les chaînes gardées
         if (!v.error && v.data && Array.isArray(v.data.liste)) { dokumenteServerGelesen(true); return v.data.liste.map(normDokument).filter(Boolean); }
       }
     } catch { /* réseau : le catalogue, comme avant */ }
@@ -121,4 +121,4 @@ export async function maDokumenteLesen({ data, person, auch = [], rpc = standard
 export function maKatalogFrisch() { return dokumenteFrisch(); }   // R3638 : même témoin que MaDokument (dokumenteFrisch.js), lié au compte
 
 /** Pour les bancs. */
-export function _maKatalogVergessen() { tuerFehlt = false; _dokumenteFrischVergessen(); vorgelesen = null; }
+export function _maKatalogVergessen() { tuerFehlt = false; _dokumenteFrischVergessen(); vorgelesen = null; _seitVergessen(); }

@@ -37,7 +37,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   const inputRef = useRef();
   useEffect(() => { inputRef.current && inputRef.current.focus(); }, []);
   useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose && onClose(); };
+    const onKey = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose && onClose(); };   // REV-COMPONENTS 4 : Échap déjà pris par une question au-dessus
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
