@@ -9,7 +9,7 @@
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import ModulKopf from "../../gemeinsam/ModulKopf.jsx"; import ModulBereiche from "../../gemeinsam/ModulBereiche.jsx"; import { bereichVonSeg } from "../../gemeinsam/modulBereiche.js"; import { MATQR_BEREICHE, MATQR_REITER_LABEL } from "../matBereiche.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";   // §17.20 : la barre de recherche de la maison (décision « a » de A, 09.11)
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 // 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
@@ -1599,7 +1599,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           })}
         </div>
         <div className="plan-toolbar no-print mat-print-toolbar">
-          <input className="inp search" placeholder={tt("Artikel / Code suchen …")} value={suche} onChange={(e) => setSuche(e.target.value)} />
+          <FilterSuche label={tt("Artikel / Code suchen")} platzhalter={tt("Artikel / Code suchen …")} wert={suche} setzen={setSuche} />{/* §17.20 : la barre de la maison — le champ a enfin un NOM (aria-label) et un « × » pour vider */}
           <JosanWahl className="inp" value={druckArt} onChange={(e) => { setDruckArt(e.target.value); setDruckWert(""); }}>
             <option value="alle">{tt("Alle Artikel")}</option><option value="kategorie">{tt("Nach Kategorie")}</option><option value="gruppe">{tt("Nach Gruppe")}</option>
           </JosanWahl>
@@ -1647,7 +1647,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                         {(() => { const zw = matCodeMehrdeutig(a, inventar);
                           return zw.length ? <div className="kf-chip rot">⚠ {tt("Code nicht eindeutig")} · {tt("auch")}: {zw.join(" / ")}</div> : null; })()}{darfIchSchreiben && <div className="mat-qr-werkzeug"><QrNeuKnopf artikel={a} mat={mat} drole={drole} toast={toast} mehrdeutig={matCodeMehrdeutig(a, inventar).length > 0} /><QrCodeAendern artikel={a} inventar={inventar} mat={mat} drole={drole} toast={toast} /></div>}<QrVerlauf artikel={a} />
                         <div className="fns">{tt("Gruppe")}: <b>{a.gruppe || tt("Sonstiges")}</b></div>
-                        <div className="fns"><b>{st.imLager}</b> {tt("im Lager")}{st.draussen ? ` · ${st.draussen} ${tt("draußen")}` : ""}</div>
+                        <div className="fns"><b>{st.imLager}</b>{einheitZusatz(a)} {tt("im Lager")}{st.draussen ? ` · ${st.draussen}${einheitZusatz(a)} ${tt("draußen")}` : ""}</div>
                         {!!mat.qrEinzelKategorien?.[a.kategorie]&&<div className="kf-chip orange">{tt("Einzel-QR aktiv")} · {etikettenAnzahl(a,mat.qrEinzelKategorien)} {tt("Etiketten")}</div>}
                         <button className="btn-ghost sm" data-anker="material-ausgeben-direkt" data-artikel={a.id} style={{ marginTop: 4 }} onClick={() => {setAktivEinheit(null);setVorschlagAktion(null);setAktiv(a);}}>{tt(darfIchSchreiben ? "Ausgeben / Zurücknehmen" : "Details")}</button>
                         {/* Einzel-QR aktiv → imprime d'un coup TOUTES les étiquettes
@@ -1797,4 +1797,18 @@ function mengeRingVon(kz) {
   if (k.gemischt) return { wert: (kz && kz.artikelDraussen) || 0, label: "Artikelarten draußen" };
   return { wert: k.teile.length ? k.teile[0].menge : ((kz && kz.mengeDraussen) || 0),
     label: `${k.teile.length ? k.teile[0].einheit : tt("Stück")} draußen` };
+}
+
+
+// ============================================================
+//  11.11.2026 · REVUE c-material §17.20 — « 50 », DE QUOI ? La carte d'un
+//  article du Lager écrivait ses deux nombres (`im Lager`, `draußen`) sans
+//  son unité. Ici l'article est connu, donc l'unité l'est aussi : il n'y a
+//  aucune raison de la taire. Même règle que les cartes du Mitarbeiter
+//  (§17.11) : le mot de l'unité s'écrit, SAUF pour la pièce — « 12 Stück im
+//  Lager » n'apprend rien à personne, « 50 Meter im Lager » si.
+// ============================================================
+function einheitZusatz(artikel) {
+  const e = clean(artikel && artikel.einheit);
+  return !e || /^st(ü|u)ck$/i.test(e) ? "" : ` ${e}`;
 }

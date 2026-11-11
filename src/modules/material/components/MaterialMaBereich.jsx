@@ -714,5 +714,12 @@ function beiDirKacheln(mein, inventar, gesamt) {
 function einheitWortAuf(artikel) {
   const e = clean(artikel && artikel.einheit);
   if (!e || /^st(ü|u)ck$/i.test(e)) return null;
-  return <small className="ma-mat-qty-einheit"> {e}</small>;
+  // §17.11 corrigé le 11.11 (banc design.klassen-existieren) : la classe
+  // `ma-mat-qty-einheit` que j'avais écrite N'EXISTE PAS dans la feuille de
+  // style — le mot se serait affiché sans mise en forme, sans erreur, et
+  // `src/styles.js` n'est pas à moi (jeton A.hotfix-bureau). Un `<small>` nu
+  // suffit : il hérite du blanc de la pastille `.ma-mat-qty` (donc aucun
+  // risque de contraste) et il est plus petit que le nombre, ce qui était
+  // toute l'intention.
+  return <small> {e}</small>;
 }
