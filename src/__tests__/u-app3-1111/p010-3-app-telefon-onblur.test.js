@@ -1,20 +1,20 @@
-// u-app3 · P010-3, part App.jsx : le chemin hérité onBlur du profil (Telefon, Notfall-Telefon)
-// effaçait le numéro quand on tapait « abc » (normTel("abc") === "" → écrit "").
-// Le banc lit les DEUX gestionnaires tels qu'App.jsx les porte et les joue.
-// Rouge sur la prod 3b3815f013 (« abc » écrit tel:""), vert avec le correctif.
+// u-app3 · P010-3, part App.jsx : le chemin hérité onBlur du Notfall-Telefon effaçait le numéro quand on
+// tapait « abc » (normTel("abc") === "" → écrit ""). Le champ Telefon voisin est corrigé au lot C (A.u-app1).
+// Le banc lit le gestionnaire du Notfall-Telefon tel qu'App.jsx le porte et le joue.
+// Rouge sur la prod c15b37dde7 (« abc » écrit notfallTel:""), vert avec le correctif.
 import { describe, it, expect, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { normTel, formatTel } from "../../lib/format.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-const KOPF = "onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);";
+const KOPF = "defaultValue={me.notfallTel||\"\"} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);";
 
 /** Les gestionnaires onBlur du profil hérité qui normalisent un téléphone. */
 function handler() {
   const out = [];
   let i = APP.indexOf(KOPF);
   while (i >= 0) {
-    const a = i + "onBlur={".length;
+    const a = APP.indexOf("onBlur={", i) + "onBlur={".length;
     let tiefe = 0, j = a;
     for (; j < APP.length; j++) { const c = APP[j]; if (c === "{") tiefe++; else if (c === "}") { if (tiefe === 0) break; tiefe--; } }
     out.push(APP.slice(a, j));
@@ -35,9 +35,9 @@ function spielen(code, wert, me) {
 
 const ME = { tel: "491701234567", notfallTel: "491609876543" };
 
-describe("P010-3 · App.jsx : « abc » n'efface pas un téléphone", () => {
+describe("P010-3 · App.jsx : « abc » n'efface pas le Notfall-Telefon", () => {
   const hs = handler();
-  it("les deux champs (Telefon, Notfall-Telefon) sont trouvés", () => { expect(hs.length).toBe(2); });
+  it("le champ Notfall-Telefon est trouvé", () => { expect(hs.length).toBe(1); });
   it("« abc » : rien n'est écrit, un avertissement est donné, le champ reprend l'ancien numéro", () => {
     for (const h of hs) {
       const r = spielen(h, "abc", ME);
