@@ -6,7 +6,7 @@
 //  que le serveur), la normalisation, l'id, le texte de repli du message,
 //  la carte du serveur, le geste de vote, les pourcentages.
 // ============================================================
-import { reaktionSchluessel } from "./reaktionen.js";
+import { reaktionSchluessel } from "./reaktionen.js"; import { ganzSchnitt } from "./zeichen.js";
 
 export const UMFRAGE_FRAGE_MAX = 200;
 export const UMFRAGE_OPTION_MAX = 80;
@@ -26,7 +26,7 @@ export function neueUmfrageId() {
 
 /** Ce que le serveur gardera : question et réponses repliées, vides retirées. */
 export function umfrageNormal({ frage = "", optionen = [], mehrfach = false } = {}) {
-  return { frage: eineZeile(frage).slice(0, UMFRAGE_FRAGE_MAX), optionen: (optionen || []).map((o) => eineZeile(o).slice(0, UMFRAGE_OPTION_MAX)).filter(Boolean), mehrfach: !!mehrfach };
+  return { frage: ganzSchnitt(eineZeile(frage), UMFRAGE_FRAGE_MAX), optionen: (optionen || []).map((o) => ganzSchnitt(eineZeile(o), UMFRAGE_OPTION_MAX)).filter(Boolean), mehrfach: !!mehrfach };
 }
 
 /** null si l'Umfrage partirait, sinon le mot qui dit pourquoi pas. */
@@ -40,7 +40,7 @@ export function umfrageFehler(u) {
 }
 
 /** Le texte du message posé dans le fil (aperçu, cloche, anciens clients). */
-export const umfrageText = (frage) => "📊 Umfrage: " + eineZeile(frage).slice(0, UMFRAGE_FRAGE_MAX);
+export const umfrageText = (frage) => "📊 Umfrage: " + ganzSchnitt(eineZeile(frage), UMFRAGE_FRAGE_MAX);
 
 /** Lignes du serveur → Map id → Umfrage. */
 export function umfragenKarte(zeilen) {

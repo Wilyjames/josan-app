@@ -119,8 +119,8 @@ let laufend = null;   // une seule lecture à la fois dans la page
 export function SpracheBlase({ sprache, tt = (s) => s, repo = spracheRepository, abgelaufen = false }) {
   const [phase, setPhase] = useState("bereit");   // bereit | laedt | spielt | pause | fehler
   const [anteil, setAnteil] = useState(0);
-  const audioRef = useRef(null);
-  useEffect(() => () => { const a = audioRef.current; if (a) { a.pause(); if (laufend === a) laufend = null; } }, []);
+  const audioRef = useRef(null); const wegRef = useRef(false);   // rev-chat : la bulle quittée pendant le chargement ne joue plus hors écran
+  useEffect(() => { wegRef.current = false; return () => { wegRef.current = true; const a = audioRef.current; if (a) { a.pause(); if (laufend === a) laufend = null; } }; }, []);
   if (!sprache || !sprache.id) return null;
   // 08.11.2026 · vocaux 90 jours (20261108220400) : échue, la note se dit, sans lecteur ni appel au serveur.
   if (abgelaufen) return <div className="spr-blase spr-abgelaufen" data-anker="ma-chat.sprache.abgelaufen">🎤 {tt("Sprachnachricht abgelaufen")}</div>;
@@ -131,7 +131,7 @@ export function SpracheBlase({ sprache, tt = (s) => s, repo = spracheRepository,
     if (a0) { if (laufend && laufend !== a0) laufend.pause(); laufend = a0; a0.play().catch(() => setPhase("fehler")); return; }
     setPhase("laedt");
     try {
-      const url = await repo.url(sprache.id);
+      const url = await repo.url(sprache.id); if (wegRef.current) return;
       const a = new Audio(url);
       audioRef.current = a;
       a.addEventListener("play", () => setPhase("spielt"));
