@@ -37,8 +37,9 @@ beforeEach(async () => {
   if (!hatteWindow) globalThis.window = {};
   globalThis.window.storage = {
     async get(key) {
+      const panne = KAPUTT.has(key) ? KAPUTT.get(key) : null;   // l-f12 (11.11) : la panne se décide AU DÉPART de la lecture — la photo lit par vagues, une lecture partie pendant la panne tombe même si la panne cesse pendant son vol (sans quoi ce scénario ne ferait plus tomber aucune lecture)
       if (HOOK) await HOOK(key);
-      if (KAPUTT.has(key)) throw Object.assign(new Error("Bank: " + key), { status: KAPUTT.get(key) });
+      if (panne != null) throw Object.assign(new Error("Bank: " + key), { status: panne });
       const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 };
     },
     async getPraefix(p) {
@@ -70,8 +71,8 @@ afterEach(() => {
 
 async function photoAlt() { const p = await sammleBackup(); p.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }]; return p; }
 const ergebnis = (p) => p.then((x) => x, (x) => x);
-const geschriebenAusFoto = (photo) => GESCHRIEBEN.filter((k) => Object.keys(photo.keys).includes(k));
-function tot(key) { delete MEM[key]; versionVergessen(key); KAPUTT.set(key, 401); GESCHRIEBEN = []; }
+// (F22b : l'aide `geschriebenAusFoto`, jamais lue, est retirée — les cas lisent GESCHRIEBEN eux-mêmes)
+function tot(key) { delete MEM[key]; versionVergessen(key, false); KAPUTT.set(key, 401); GESCHRIEBEN = []; }
 
 describe("H3 tour 6 · le filet jugé au moment de la lecture", () => {
   const FAMILLES = [

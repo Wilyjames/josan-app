@@ -23,7 +23,7 @@ const minuten = (hhmm) => {
 export function schichtUeberMonatsende(e) {
   if (!e || !e.date) return false;
   const v = minuten(e.von); const b = minuten(e.bis);
-  if (v == null || b == null || !(b < v)) return false;
+  if (v == null || b == null || !(b < v) || b === 0) return false;   // S8 (c-lohn1, 11.11) : finir à 00:00 pile ne déborde pas sur le mois suivant
   const d = new Date(e.date);
   if (Number.isNaN(d.getTime())) return false;
   const morgen = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);

@@ -64,7 +64,7 @@ export function schichtLuecken(b, d) {
   if (!titel) out.push({ ...LUECKE.NAME });
   const uz = clean(D.uhrzeit);
   if (!uz) out.push({ ...LUECKE.UHRZEIT });
-  else if (!splitUhrzeit(uz)[0]) out.push({ ...LUECKE.UHRZEIT_FORMAT });
+  else if (!splitUhrzeit(uz)[0] || splitUhrzeit(uz).some((t) => { const [h, m] = t.split(":").map(Number); return h > 24 || m > 59 || (h === 24 && m > 0); })) out.push({ ...LUECKE.UHRZEIT_FORMAT });   // audit 11.11 (mod-lib M4) : « 25:00-99:99 » n'est pas une heure
   if (!clean(D.kunde)) out.push({ ...LUECKE.KUNDE });
   if (!clean(D.anr)) out.push({ ...LUECKE.ANR });
   if (!clean(D.ap)) out.push({ ...LUECKE.ANSPRECHPARTNER });

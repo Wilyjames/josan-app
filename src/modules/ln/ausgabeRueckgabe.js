@@ -124,3 +124,16 @@ export function lnAusgabeRueckgabe(weeks, lnState = {}, sd = null, dokumente = n
   }
   return { ausgabe, rueckgabe, maAnfragen };
 }
+
+/** REV-LN 1111 · P062-7 — les Rückgaben « zu prüfen » de la semaine AFFICHÉE
+ *  (la vue « Ausgabe · Rückgabe » s'ouvre sur elle) et celles des AUTRES
+ *  semaines, comptées à part : le badge dit ce que la vue ouverte montre. */
+export function rueckgabeZuPruefen(rueckgabe, monday) {
+  const k = kwVon(monday), s = k ? kwSchluessel(k) : null;
+  let hier = 0, andere = 0;
+  for (const e of Array.isArray(rueckgabe) ? rueckgabe : []) {
+    if (!e || e.status !== "zurueck") continue;
+    if (s && Array.isArray(e.kws) && e.kws.includes(s)) hier++; else andere++;
+  }
+  return { hier, andere };
+}

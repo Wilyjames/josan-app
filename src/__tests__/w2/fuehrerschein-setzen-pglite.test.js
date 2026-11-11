@@ -9,7 +9,7 @@
 //     pièce, aucun autre type, aucun remplacement du bloc ;
 //   ④ mitarbeiter (et un rôle sans le droit) : refusé, rien n'est écrit ;
 //   ⑤ la version attendue n'est plus la bonne : refusé, rien n'est écrit ;
-//   ⑥ le droit est nommé (sonder.fuehrerschein_pflegen), semé sur fuhrpark.write.
+//   ⑥ le droit est nommé (sonder.fuehrerschein_pflegen), semé sur fuhrpark.write (+ geschaeftsfuehrung, 308000).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -58,7 +58,8 @@ describe("Dokumente & Befähigungen · le Fuhrpark pose le permis au lieu", () =
   it("⑥ le droit est nommé, semé sur les rôles fuhrpark.write, pas ailleurs", async () => {
     const mit = (await q("select rolle::text r from public.role_permissions where permission = 'sonder.fuehrerschein_pflegen' order by 1")).map((z) => z.r);
     const fw = (await q("select rolle::text r from public.role_permissions where permission = 'fuhrpark.write' order by 1")).map((z) => z.r);
-    expect(mit).toEqual(fw);
+    // 11.11.2026 (DECISIONS-1111 n° 30, migration 20261111308000) : la Geschäftsführung s'ajoute, seule.
+    expect(mit).toEqual([...new Set([...fw, "geschaeftsfuehrung"])].sort());
     expect(mit).toContain("fuhrpark");
     expect(mit).not.toContain("mitarbeiter");
     const src = (await q("select prosrc from pg_proc where proname = 'befaehigung_fuehrerschein_setzen'"))[0].prosrc;

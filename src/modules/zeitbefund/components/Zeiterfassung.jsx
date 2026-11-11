@@ -47,13 +47,13 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import Zeit
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
-import { siehtLohnJePerson } from "../../../lib/roles.js";
+import { siehtLohnJePerson, ansichtenVon } from "../../../lib/roles.js"; const KLAERUNG_OHNE_LN = "Klärungen führt das LN-Management — von diesem Profil aus nicht erreichbar.";   // P022-2
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import { zeitbefundAus } from "../adapter.js";
 import { zeitbefundRepository } from "../repository.js";
 import { KORREKTUR_KATEGORIEN, PRAESENZ_STATUS, ZEITBEFUND_QK,
-  praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT, IST_DAUER_NULL } from "../logic.js";
+  praesenzMeta, korrekturKategorieLabel, korrekturKategorieAus, KORREKTUR_KATEGORIE_UNBEKANNT, IST_DAUER_NULL, BEFUND_IN_DER_ZUKUNFT } from "../logic.js";
 import {
   sichtRegel, sichtHindernis, zeilenAus, filtern, zaehler, filterWerte,
   gruppieren, flachAusGruppen, FILTER_MARKEN, zellId, tastenZiel,
@@ -75,7 +75,7 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   // 02.10.2026 — libérer une Ist-Zeit : la marque « ok » qu'aucun écran ne
   // posait, et sans laquelle le Leistungsnachweis gardait « geplant ».
   IST_MARKE_OK, istFreigabeRolleFehler, abgleichBeimSpeichern, minutenAmTag, minutenGrenzeText } from "../abrechnung.js";
-import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
+import { ABRECHNUNG_NACH_ABSCHLUSS, PRAESENZ_INZWISCHEN, DURCHFUEHRUNG_INZWISCHEN } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js"; import { ZEIT_MA_NUR_IST, istGeprueft, istMaRolle, maZeitFehler } from "../maRecht.js";   // EXT-20
 import { abwesenheitWirkung } from "../../abwesenheit/wirkung.js"; import { grundNachAbschluss } from "../spaeteKorrektur.js";
@@ -157,7 +157,7 @@ export default function Zeiterfassung({
   // joue le compte et les avis, sans message.
   data = null, setMsgs = null,
 }) {
-  const regel = sichtRegel(sicht);
+  const regel = sichtRegel(sicht); const klaerungErreichbar = ansichtenVon(drole).includes("ln");   // P022-2 : « Klärung » saute vers le LN-Management — fermé, avec son motif, pour un profil qui n'a pas cette vue (matrice vivante)
   const maSitzung = istMaRolle(drole); const darf = !maSitzung && rechteDienst.darf("zeitbefund", drole, schreibRechte);   // EXT-20 (ordre de Wilfrid, 28.10.2026) : le Mitarbeiter n'est pas dans la matrice — la lui demander à chaque rendu écrivait un « Zugriff verweigert » par rendu (l'Ereignis du Screenshot) ; sa règle est celle de la case (maRecht.js, `istSperreVon`), la même que la porte
   const refus = darf ? "" : maSitzung ? tt(ZEIT_MA_NUR_IST) : (rechteDienst.fehler("zeitbefund", drole, schreibRechte,
     "Zeiterfassung") || tt("Dieses Profil darf hier nicht schreiben"));
@@ -360,7 +360,7 @@ export default function Zeiterfassung({
         heute: heuteIso, melder: akteur, rolle: drole });
     } else { const spaet = status === "abwesend" ? { ok: true, grund: "" } : await spaeterGrund(z); if (!spaet.ok) return;   // mois clos : le motif d'une absence EST son motif ; tout autre choix le demande
       await zeitbefundRepository.qualifizieren({ sid: z.sid, tag: z.tag, person: z.person,
-        ort: z.ort, status, grund: spaet.grund || grund, akteur, rolle: drole, kanal: regel.kanal });
+        ort: z.ort, status, grund: spaet.grund || grund, akteur, rolle: drole, kanal: regel.kanal, erwartet: z.praesenz.status || "offen" });   // REV-ZB-19
       merkeRuecknahme({ art: "qualifizierung", zeilen: [z],
         label: tt("Präsenz") + " · " + z.person.name });
     }
@@ -372,7 +372,7 @@ export default function Zeiterfassung({
       ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
       abgleich: abgleichBeimSpeichern(z.ist, von, bis, z.plan),   // ZF-04 : le plan dit s'il y a quelque chose à trancher
       planNetto: z.plan ? z.plan.netto : null,
-      akteur, rolle: drole, kanal: regel.kanal, langBestaetigt: !!rueckfrage, grund: spaet.grund });
+      akteur, rolle: drole, kanal: regel.kanal, langBestaetigt: !!rueckfrage, erwartet: { von: (z.ist && z.ist.von) || "", bis: (z.ist && z.ist.bis) || "", pause: (z.ist && z.ist.pause) ?? null }, grund: spaet.grund });   // REV-ZB-19 : la case que l'écran voyait — un autre a écrit depuis : refus dit
     sage(tt("Gespeichert."));
   });
 
@@ -385,7 +385,7 @@ export default function Zeiterfassung({
     if (!z.ist || !z.ist.von || !z.ist.bis) return; const spaet = await spaeterGrund(z); if (!spaet.ok) return;
     await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
       ort: z.ort, von: z.ist.von, bis: z.ist.bis, pause: z.ist.pause ?? null,
-      abgleich: IST_MARKE_OK,
+      abgleich: IST_MARKE_OK, erwartet: { von: z.ist.von, bis: z.ist.bis, pause: z.ist.pause ?? null },   // PR-dispo-c-12 : libérer les heures VUES, jamais l'ancienne heure sur une correction arrivée entre-temps
       planNetto: z.plan ? z.plan.netto : null,
       akteur, rolle: drole, kanal: regel.kanal, grund: spaet.grund });
     sage(tt("Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit."));
@@ -395,7 +395,7 @@ export default function Zeiterfassung({
     await zeitbefundRepository.durchfuehrungSetzen({ sid: z.sid, tag: z.tag,
       person: z.person, ort: z.ort, schichtDatum: z.tag, status, grundId,
       akteur, rolle: drole, baustelle: z.baustelle, maId: z.person.maId,
-      kanal: regel.kanal, ...(spaet.grund ? { notiz: spaet.grund } : {}) });
+      kanal: regel.kanal, erwartet: (z.durchfuehrung && z.durchfuehrung.status) || "offen", ...(spaet.grund ? { notiz: spaet.grund } : {}) });   // REV-ZB-19
     sage(tt("Gespeichert."));
   });
 
@@ -458,7 +458,7 @@ export default function Zeiterfassung({
     await zeitbefundRepository.abrechnungSetzen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
       minuten: minutenAmTag(minuten, z), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
-      vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
+      vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null, erwartetAbrechnung: (d && d.abrechnung && d.abrechnung.id) || null,   // REV-ZB-17 : le décompte que l'écran voyait
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
       satzCentProStunde: satzFuer(saetzeCent, z),
@@ -549,11 +549,11 @@ export default function Zeiterfassung({
     return frage({ titel, text, details, okLabel: tatLabel });
   };
 
-  const kastenAnwesend = (k) => mitLauf(async () => {
+  const nurZukunft = (u) => u.length > 0 && u.every((x) => x.grund === BEFUND_IN_DER_ZUKUNFT); const kastenAnwesend = (k) => mitLauf(async () => {   // P022-1 : un Kasten entier à venir dit POURQUOI rien n'est posé
     const { auftraege, uebersprungen } = kastenAnwesendAuftrag(k,
-      { akteur, rolle: drole, kanal: regel.kanal });
+      { akteur, rolle: drole, kanal: regel.kanal, heute: heuteIso });
     if (!auftraege.length) {
-      sage(tt("Nichts zu setzen — jede Zeile ist schon qualifiziert."), "err");
+      sage(nurZukunft(uebersprungen) ? tt(BEFUND_IN_DER_ZUKUNFT) : tt("Nichts zu setzen — jede Zeile ist schon qualifiziert."), "err");
       return;
     }
     if (!await bestaetige(tt("Alle anwesend"),
@@ -565,11 +565,11 @@ export default function Zeiterfassung({
     // bien qualifiees, et la pile ne les connaissait pas — plus aucun moyen
     // d'annuler depuis l'ecran. On note donc ce qui est VRAIMENT passe, et on
     // le pose a la pile dans tous les cas.
-    const gelegt = [];
+    const gelegt = []; const verpasst = [];   // REV-ZB-19 : les lignes qualifiées par un autre depuis l'écran
     try {
-      for (const a of auftraege) {
+      for (const a of auftraege) { try {
         await zeitbefundRepository.qualifizieren(a);
-        gelegt.push(a);
+        gelegt.push(a); } catch (e) { if (e && e.message === tt(PRAESENZ_INZWISCHEN)) { verpasst.push(a.person.name); continue; } throw e; }
       }
     } finally {
       // Ce qui part à la pile, ce sont les ORDRES PASSÉS — pas les lignes de
@@ -579,7 +579,7 @@ export default function Zeiterfassung({
         merkeRuecknahme({ art: "qualifizierung", zeilen: gelegt, label: tt("Alle anwesend") });
       }
     }
-    sage(`${tt("Gesetzt")}: ${gelegt.length}`);
+    sage(`${tt("Gesetzt")}: ${gelegt.length}` + (verpasst.length ? ` · ${tt("inzwischen von jemand anderem gesetzt, nicht geändert")}: ${verpasst.join(", ")}` : ""), verpasst.length ? "err" : undefined);
   });
 
   const kastenNachPlan = (k) => mitLauf(async () => {
@@ -608,16 +608,16 @@ export default function Zeiterfassung({
 
   const kastenDurchfuehrung = (k) => mitLauf(async () => {
     const { auftraege, uebersprungen } = kastenDurchfuehrungAuftrag(k,
-      { status: "durchgefuehrt", akteur, rolle: drole, kanal: regel.kanal });
+      { status: "durchgefuehrt", akteur, rolle: drole, kanal: regel.kanal, heute: heuteIso });
     if (!auftraege.length) {
-      sage(tt("Nichts zu befunden — jede Zeile ist schon befundet."), "err");
+      sage(nurZukunft(uebersprungen) ? tt(BEFUND_IN_DER_ZUKUNFT) : tt("Nichts zu befunden — jede Zeile ist schon befundet."), "err");
       return;
     }
     if (!await bestaetige(tt("Kasten als durchgeführt befunden"),
       tt("Jede noch offene Zeile dieses Kastens wird als durchgeführt befundet."),
       auftraege, uebersprungen, tt("Befunden"))) return; const spaet = await spaeterGrund(k); if (!spaet.ok) return;
-    for (const a of auftraege) await zeitbefundRepository.durchfuehrungSetzen(spaet.grund ? { ...a, notiz: spaet.grund } : a);
-    sage(`${tt("Befundet")}: ${auftraege.length}`);
+    const verpasst = []; for (const a of auftraege) { try { await zeitbefundRepository.durchfuehrungSetzen(spaet.grund ? { ...a, notiz: spaet.grund } : a); } catch (e) { if (e && e.message === tt(DURCHFUEHRUNG_INZWISCHEN)) { verpasst.push(a.person.name); continue; } throw e; } }   // REV-ZB-19 : une ligne constatée par un autre depuis l'écran reste telle quelle
+    sage(`${tt("Befundet")}: ${auftraege.length - verpasst.length}` + (verpasst.length ? ` · ${tt("inzwischen von jemand anderem gesetzt, nicht geändert")}: ${verpasst.join(", ")}` : ""), verpasst.length ? "err" : undefined);
   });
 
   const abwesenheitEintragen = () => mitLauf(async () => {
@@ -1026,7 +1026,7 @@ export default function Zeiterfassung({
                             onGesehen={fest.onGesehen}
                             nachtrag={nachtragFest}
                             onHistorie={fest.onHistorie}
-                            onKlaerung={onKlaerung} />
+                            onKlaerung={klaerungErreichbar ? onKlaerung : null} klaerungGrund={onKlaerung && !klaerungErreichbar ? tt(KLAERUNG_OHNE_LN) : ""} />
                         ))}
                       </tbody>
                     </table>
@@ -1073,7 +1073,7 @@ export default function Zeiterfassung({
 //  pas un second composant — deux rendus pour une ligne divergeraient.
 // ============================================================
 export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, refus, istSperre = null, laeuft, sicht, zelle, setZelle,
-  offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung,
+  offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung, klaerungGrund = "",
   onIstFreigeben = null, darfFreigeben = false, refusFreigeben = "",
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
   eigeneRolle = "", onAbrechnen = null, onAbrechnungZurueck = null, onGesehen = null,
@@ -1096,11 +1096,11 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
   // effet : schéma « état dérivé du rendu précédent » (doc React), le même que
   // PraesenzKontrolle emploie depuis le 10.09.
   const marke = `${z.id}|${(z.ist && z.ist.von) || ""}|${(z.ist && z.ist.bis) || ""}|${z.praesenz.grund || ""}`;
-  const [letzte, setLetzte] = useState(marke);
-  if (letzte !== marke) {
-    setLetzte(marke);
-    setVon((z.ist && z.ist.von) || "");
-    setBis((z.ist && z.ist.bis) || "");
+  const [letzte, setLetzte] = useState(marke); const [gesehen, setGesehen] = useState({ id: z.id, von, bis }); const [fremd, setFremd] = useState(false);   // PR-tl-c-03 : `gesehen` = la valeur du magasin que le champ montrait
+  if (letzte !== marke) { const nVon = (z.ist && z.ist.von) || "", nBis = (z.ist && z.ist.bis) || "", neueZeile = gesehen.id !== z.id;
+    setLetzte(marke); setGesehen({ id: z.id, von: nVon, bis: nBis });   // PR-tl-c-03 : seul un champ NON modifié suit le magasin ; une frappe en cours reste, et l'écran dit que la valeur a changé
+    const vonBleibt = !neueZeile && von !== gesehen.von && von !== nVon, bisBleibt = !neueZeile && bis !== gesehen.bis && bis !== nBis; if (!vonBleibt) setVon(nVon);
+    if (!bisBleibt) setBis(nBis); setFremd(vonBleibt || bisBleibt);
     setGrund(z.praesenz.grund || "");
   }
 
@@ -1162,7 +1162,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
             title={sperrIst || (!!von && von === bis ? tt(IST_DAUER_NULL) : "") || ((von === ((z.ist && z.ist.von) || "")
               && bis === ((z.ist && z.ist.bis) || ""))
               ? tt("Nichts geändert — es gibt nichts zu speichern.") : "")}
-            onClick={() => onIst(z, von, bis)}>{tt("Speichern")}</button>
+            onClick={() => onIst(z, von, bis)}>{tt("Speichern")}</button>{fremd && (von !== ((z.ist && z.ist.von) || "") || bis !== ((z.ist && z.ist.bis) || "")) ? <span className="wchip amber ze-chip" role="status" data-anker="ze-ist-inzwischen">{tt("Inzwischen gespeichert:")} {(z.ist && z.ist.von) || "—"}–{(z.ist && z.ist.bis) || "—"} · {tt("Ihre Eingabe ist noch nicht gespeichert.")}</span> : null}   {/* passe 5 : après le bouton (la rangée se replie), en puce ambre — un avertissement, pas une légende grise */}
           {/* 02.10.2026 — LIBÉRER L'IST-ZEIT. Le geste qui faisait défaut : sans
               lui, la marque « ok » ne se posait jamais et le Leistungsnachweis
               gardait « geplant » pour toujours. Fermé, il dit toujours pourquoi :
@@ -1282,7 +1282,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
           onClick={() => onKorrektur(z)}>{tt("Korrektur")}</button>
         <button type="button" className="btn-ghost ze-mini" data-anker="ze-klaerung"
           disabled={!onKlaerung || !z.ort}
-          title={!onKlaerung ? tt("Dieser Schirm ist ohne Klärungsfaden eingebunden.")
+          title={!onKlaerung ? (klaerungGrund || tt("Dieser Schirm ist ohne Klärungsfaden eingebunden."))
             : !z.ort ? tt("Ohne Schicht gibt es keinen Klärungsfaden.") : ""}
           onClick={() => onKlaerung && onKlaerung({ weekTag: z.ort.weekTag, bi: z.ort.bi,
             tag: z.ort.d, name: z.person.name })}>
