@@ -7858,7 +7858,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -7926,7 +7926,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -8026,7 +8026,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -8174,7 +8174,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -8250,7 +8250,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -8350,7 +8350,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -39733,7 +39733,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"
@@ -39814,7 +39814,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -66501,7 +66501,7 @@
     "anker": [
      "master-demo-globale-off"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoDeaktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN »"
    },
    "funktion": [
     "BE|master|master-demo-globale-off"
@@ -70009,7 +70009,7 @@
     "anker": [
      "master-demo-globale-on"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
+    "quelle": "ancre relevée dans le code : src/modules/diagnose/components/DiagnoseView.jsx:1094 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche global.globalDemoAktivieren : ansicht « diagnose », chemin « Diagnose › MASTER-SCHALTER › Demo einschalten »"
    },
    "funktion": [
     "BE|master|master-demo-globale-on"

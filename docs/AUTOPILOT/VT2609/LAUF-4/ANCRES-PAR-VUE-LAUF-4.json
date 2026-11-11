@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T11:00:27.734Z",
+ "erzeugtAm": "2026-11-11T11:41:02.936Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3636,
+  "ancresDansLeCode": 3637,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -3616,7 +3616,7 @@
    {
     "anker": "mitarbeiter-connexion",
     "datei": "src/AuthGate.jsx",
-    "zeile": 1146
+    "zeile": 1159
    },
    {
     "anker": "mitarbeiter-hors-ligne",
@@ -7598,7 +7598,7 @@
    {
     "anker": "mitarbeiter-connexion",
     "datei": "src/AuthGate.jsx",
-    "zeile": 1146
+    "zeile": 1159
    },
    {
     "anker": "mitarbeiter-erstlogin",
@@ -12230,6 +12230,11 @@
     "zeile": 1349
    },
    {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
+   },
+   {
     "anker": "verwaltung.dokument-unklar",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1398
@@ -13297,7 +13302,7 @@
    {
     "anker": "dg.master-schalter",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1086
+    "zeile": 1087
    },
    {
     "anker": "dg.pruefungen",
@@ -13312,27 +13317,27 @@
    {
     "anker": "dg.system-health",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1135
+    "zeile": 1136
    },
    {
     "anker": "diagnose.dispo-praesenz",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1235
+    "zeile": 1236
    },
    {
     "anker": "diagnose.echtzeit.kanal",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1229
+    "zeile": 1230
    },
    {
     "anker": "diagnose.fehler.liste",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1169
+    "zeile": 1170
    },
    {
     "anker": "diagnose.fehler.zahl",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1168
+    "zeile": 1169
    },
    {
     "anker": "gate-sweep",
@@ -13347,37 +13352,37 @@
    {
     "anker": "master-backup-herunterladen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1376
+    "zeile": 1377
    },
    {
     "anker": "master-backup-mois-reouvert",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1389
+    "zeile": 1390
    },
    {
     "anker": "master-backup-restaurer",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1378
+    "zeile": 1379
    },
    {
     "anker": "master-backup-rueckgaengig",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1382
+    "zeile": 1383
    },
    {
     "anker": "master-baustellen-waisen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1499
+    "zeile": 1500
    },
    {
     "anker": "master-dashboards-zuruecksetzen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1498
+    "zeile": 1499
    },
    {
     "anker": "master-lese-umschalter",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1248
+    "zeile": 1249
    },
    {
     "anker": "master-lupe-datei",
@@ -13397,17 +13402,17 @@
    {
     "anker": "master-protokolle-leeren",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1500
+    "zeile": 1501
    },
    {
     "anker": "master-v2-rollen",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1255
+    "zeile": 1256
    },
    {
     "anker": "master-warnungen-bereiche",
     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-    "zeile": 1184
+    "zeile": 1185
    }
   ],
   "dokumentation": [
@@ -13947,6 +13952,11 @@
     "anker": "verwaltung.dokument-speichern",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1349
+   },
+   {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
    },
    {
     "anker": "verwaltung.dokument-unklar",
@@ -20537,6 +20547,11 @@
     "anker": "verwaltung.dokument-speichern",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1349
+   },
+   {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
    },
    {
     "anker": "verwaltung.dokument-unklar",
@@ -30631,6 +30646,11 @@
     "zeile": 1349
    },
    {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
+   },
+   {
     "anker": "verwaltung.dokument-unklar",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1398
@@ -33511,107 +33531,107 @@
    {
     "anker": "vorschau.bedarf",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 522
+    "zeile": 525
    },
    {
     "anker": "vorschau.bedarf.leer",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 534
+    "zeile": 537
    },
    {
     "anker": "vorschau.bedarf.rechnet",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 523
+    "zeile": 526
    },
    {
     "anker": "vorschau.bedarf.ungelesen",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 525
+    "zeile": 528
    },
    {
     "anker": "w4-assistent",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 247
+    "zeile": 250
    },
    {
     "anker": "w4-assistent-fakten",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 269
+    "zeile": 272
    },
    {
     "anker": "w4-assistent-filter",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 271
+    "zeile": 274
    },
    {
     "anker": "w4-assistent-kopf",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 250
+    "zeile": 253
    },
    {
     "anker": "w4-assistent-schliessen",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 262
+    "zeile": 265
    },
    {
     "anker": "w4-assistent-sektionen",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 290
+    "zeile": 293
    },
    {
     "anker": "w4-assistent-stil",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 260
+    "zeile": 263
    },
    {
     "anker": "w4-filter-alle",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 274
+    "zeile": 277
    },
    {
     "anker": "w4-kandidaten",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 380
+    "zeile": 383
    },
    {
     "anker": "w4-kandidaten-gesperrt",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 384
+    "zeile": 387
    },
    {
     "anker": "w4-kandidaten-gesperrt-rest",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 414
+    "zeile": 417
    },
    {
     "anker": "w4-kandidaten-leer",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 431
+    "zeile": 434
    },
    {
     "anker": "w4-kandidaten-ohne-grund",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 419
+    "zeile": 422
    },
    {
     "anker": "w4-vorschlaege",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 312
+    "zeile": 315
    },
    {
     "anker": "w4-vorschlaege-leer",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 318
+    "zeile": 321
    },
    {
     "anker": "w4-warum",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 490
+    "zeile": 493
    },
    {
     "anker": "w4-warum-barem",
     "datei": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx",
-    "zeile": 491
+    "zeile": 494
    },
    {
     "anker": "wochenplan.ansicht",
@@ -35155,6 +35175,11 @@
     "zeile": 1349
    },
    {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
+   },
+   {
     "anker": "verwaltung.dokument-unklar",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1398
@@ -36543,6 +36568,11 @@
     "zeile": 1349
    },
    {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
+   },
+   {
     "anker": "verwaltung.dokument-unklar",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1398
@@ -36831,7 +36861,7 @@
    {
     "anker": "funktionsliste.ausgetretene",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 482
+    "zeile": 484
    },
    {
     "anker": "funktionsliste.bestaetigt",
@@ -36856,7 +36886,7 @@
    {
     "anker": "funktionsliste.grund",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 444
+    "zeile": 446
    },
    {
     "anker": "funktionsliste.kopf",
@@ -36881,12 +36911,12 @@
    {
     "anker": "funktionsliste.rueckweg",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 434
+    "zeile": 436
    },
    {
     "anker": "funktionsliste.rueckweg-auf",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 462
+    "zeile": 464
    },
    {
     "anker": "funktionsliste.sortierung",
@@ -36901,7 +36931,7 @@
    {
     "anker": "funktionsliste.uebernehmen",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 367
+    "zeile": 369
    },
    {
     "anker": "funktionsliste.unbekannt",
@@ -36911,22 +36941,22 @@
    {
     "anker": "funktionsliste.von-hand",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 385
+    "zeile": 387
    },
    {
     "anker": "funktionsliste.von-hand-wahl",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 394
+    "zeile": 396
    },
    {
     "anker": "funktionsliste.vorschlaege",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 350
+    "zeile": 352
    },
    {
     "anker": "funktionsliste.vorschlag",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 353
+    "zeile": 355
    },
    {
     "anker": "funktionsliste.wozu",
@@ -36951,12 +36981,12 @@
    {
     "anker": "funktionsliste.zuordnen",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 413
+    "zeile": 415
    },
    {
     "anker": "funktionsliste.zuruecknehmen",
     "datei": "src/modules/verwaltung/components/FunktionsListe.jsx",
-    "zeile": 451
+    "zeile": 453
    },
    {
     "anker": "kunden.ausfall",
@@ -40945,6 +40975,11 @@
     "zeile": 1349
    },
    {
+    "anker": "verwaltung.dokument-typ-pflicht-lesen",
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "zeile": 891
+   },
+   {
     "anker": "verwaltung.dokument-unklar",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 1398
@@ -42895,7 +42930,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 112,
+    "ancresDeLaVue": 113,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -43128,7 +43163,7 @@
     "gestes": [
      "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3"
     ],
-    "ancresDeLaVue": 112,
+    "ancresDeLaVue": 113,
     "candidates": [
      {
       "anker": "kette.fehlgeschlagen",
@@ -43265,22 +43300,22 @@
      {
       "anker": "diagnose.dispo-praesenz",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1235
+      "zeile": 1236
      },
      {
       "anker": "diagnose.echtzeit.kanal",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1229
+      "zeile": 1230
      },
      {
       "anker": "diagnose.fehler.liste",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1169
+      "zeile": 1170
      },
      {
       "anker": "diagnose.fehler.zahl",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1168
+      "zeile": 1169
      }
     ]
    },
@@ -43795,7 +43830,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 112,
+    "ancresDeLaVue": 113,
     "candidates": [
      {
       "anker": "schulungen",
@@ -44477,42 +44512,42 @@
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1086
+      "zeile": 1087
      },
      {
       "anker": "master-backup-herunterladen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1376
+      "zeile": 1377
      },
      {
       "anker": "master-backup-mois-reouvert",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1389
+      "zeile": 1390
      },
      {
       "anker": "master-backup-restaurer",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1378
+      "zeile": 1379
      },
      {
       "anker": "master-backup-rueckgaengig",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1382
+      "zeile": 1383
      },
      {
       "anker": "master-baustellen-waisen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1499
+      "zeile": 1500
      },
      {
       "anker": "master-dashboards-zuruecksetzen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1498
+      "zeile": 1499
      },
      {
       "anker": "master-lese-umschalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1248
+      "zeile": 1249
      }
     ]
    }
@@ -44530,42 +44565,42 @@
      {
       "anker": "dg.master-schalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1086
+      "zeile": 1087
      },
      {
       "anker": "master-backup-herunterladen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1376
+      "zeile": 1377
      },
      {
       "anker": "master-backup-mois-reouvert",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1389
+      "zeile": 1390
      },
      {
       "anker": "master-backup-restaurer",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1378
+      "zeile": 1379
      },
      {
       "anker": "master-backup-rueckgaengig",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1382
+      "zeile": 1383
      },
      {
       "anker": "master-baustellen-waisen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1499
+      "zeile": 1500
      },
      {
       "anker": "master-dashboards-zuruecksetzen",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1498
+      "zeile": 1499
      },
      {
       "anker": "master-lese-umschalter",
       "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
-      "zeile": 1248
+      "zeile": 1249
      }
     ]
    }
@@ -45345,7 +45380,7 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 112,
+    "ancresDeLaVue": 113,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
