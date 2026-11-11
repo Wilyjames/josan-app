@@ -146,15 +146,18 @@ entier » n'était vraie pour backfill qu'à partir d'ici).
 - Variables d'environnement nouvelles : aucune. Interrupteur nouveau : aucun.
 - Bus : PR-gf-c-04 (id 20261111T040437Z-M2_p-gf-c-M2_chef-serveur-ji1m) et PR-gf-c-03 (id 20261111T040724Z-M2_p-gf-c-M2_chef-serveur-x1i2) corrigées ici ; le chef les ack.
 
-## Deux portes SQL pour PR-gf-c-04 (tranché ici)
-M2.s-realtime a écrit de son côté `read_from_schalter_setzen(jsonb)` (20261111426100, m2/s-realtime-1111 @ced9853fef), plus générale (plusieurs clés, null = retrait, config.write pour l'app). Pour ne pas bloquer : konfig **2026-11-11.3** essaie 426100, puis 427100, puis l'ancien chemin. Recommandation à A : poser **une seule** des deux (426100 de préférence, c'est la porte générale de celui qui tient les collisions d'écriture) ; 427100 peut alors rester non posée. Limite de 426100 : elle ne remplit pas `geaendert_von` (l'auteur de la bascule) ; 427100 le fait.
+## Deux portes SQL pour PR-gf-c-04 (tranché par le chef)
+M2.s-realtime avait écrit un doublon, `read_from_schalter_setzen` (20261111426100). Le chef / A gardent **427100** et écartent 426100. konfig **2026-11-11.4** n'appelle que `konfig_read_from_setzen` (sinon l'ancien chemin) ; la version .3 qui essayait 426100 est remplacée.
+
+## R3 (notify sans id) — laissée, avec la raison
+L'app envoie toujours l'`id` de l'avis (src/modules/notifications/notifyForm.js `notifyKoerper` : `id: x.id`, et les avis de la cloche naissent avec un id). Fabriquer une clé côté serveur (hachage du contenu) fusionnerait deux avis identiques voulus : c'est changer le sens, pas corriger. Reste nommée ; à reprendre seulement si un appelant sans `id` apparaît.
 
 ## Écarts à signaler
 - **Lignes Co-Authored-By** : mes commits poussés avant la consigne de 03:52Z (relayée par le chef) portent une ligne `Co-Authored-By` avec un nom de modèle. Ils ne sont PAS réécrits (pas de force-push, règle §7). Les commits suivants n'en portent plus.
 - **Lot L** (a/lot-l-sicherheit-1111, retiré du train 30 par ca9c91d7b) : ses lignes dans notify (`fremde.has(p.id)` dans la boucle des destinataires, `fremder_absender` dans la réponse) visent la boucle que S-EDGE-05 a remplacée par des vagues (`einer` + `welle`). Au retour du lot L, le saut `fremde` doit aller en tête de `einer` (avant l'appel RPC). Message à envoyer à M1.lot-l1 par la session qui reprend (pas encore envoyé).
 
 ## POINT D'ARRÊT
-L'ordre de relève (session 01CJuqpoQbtBFCfMyMhGtHNd) a été annulé par M2 : je continue. RENDU n°3 envoyé au chef (…rur2), INFO envoyée à M1.lot-l1 (…xjmz), konfig .3 (deux portes) envoyée en complément. Restent R2 (décision de A), R3, R4. J'attends VERDICT / « TRAIN n en prod » / FAUTE.
+L'ordre de relève (session 01CJuqpoQbtBFCfMyMhGtHNd) a été annulé par M2 : je continue. RENDU n°3 envoyé au chef (…rur2), INFO envoyée à M1.lot-l1 (…xjmz). konfig .4 : seulement 427100 (décision du chef). Restent R2 (décision de A), R3, R4. J'attends VERDICT / « TRAIN n en prod » / FAUTE.
 RENDU n°1 et n°2 envoyés au chef. Les 7 fonctions sont relues en entier, 15 fautes corrigées et prouvées, 4
 restantes nommées (R1–R4), 1 INFO à M2.s-komm. Suite : attendre le VERDICT / l'INFO « TRAIN n en prod » (merge de la tête,
 jamais rebase, puis refaire le delta) ; traiter les « FAUTE … » qui arrivent sur supabase/functions ; R1 (konfig)

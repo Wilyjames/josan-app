@@ -63,7 +63,7 @@ const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn"
 // EXT-28 (28.10.2026) : un schalter par famille de fichiers, prime sur « dateien »
 // pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
 const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
-const FUNKTION_VERSION = "konfig 2026-11-11.3";   // S-EDGE-14, S-EDGE-16
+const FUNKTION_VERSION = "konfig 2026-11-11.4";   // S-EDGE-14, S-EDGE-16
 
 // ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
 function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
@@ -219,14 +219,11 @@ const behandeln = async (req: Request): Promise<Response> => {
       // Base EINEN Schlüssel (konfig_read_from_setzen, Migration 20261111427100)
       // und gibt die Karte zurück, wie sie danach IST. Fehlt die RPC (Migration
       // noch nicht gesetzt) : der alte Weg, unverändert.
-      // ZWEI PFORTEN, EINE WIRD GESETZT : read_from_schalter_setzen (M2.s-realtime,
-      // 20261111426100, allgemein : jede Taste, auch für die App mit config.write)
-      // zuerst ; konfig_read_from_setzen (20261111427100) danach. Welche A auch
-      // setzt, konfig schreibt atomar ; fehlen beide, der alte Weg.
+      // (11.11, Entscheid M2.chef-serveur / A : 20261111427100 wird gesetzt,
+      // die Doppel-Pforte 426100 von M2.s-realtime nicht — sie wird nicht gerufen.)
       const fehltRpc = (e: { message?: string; code?: string } | null | undefined) =>
         !!e && /could not find the function|does not exist|PGRST202/i.test(String(e.message || "") + " " + String(e.code || ""));
-      let atomar = await admin.rpc("read_from_schalter_setzen", { p_aenderungen: { [domain]: wert } });
-      if (fehltRpc(atomar.error)) atomar = await admin.rpc("konfig_read_from_setzen", { p_domain: domain, p_wert: wert, p_uid: u.user.id });
+      const atomar = await admin.rpc("konfig_read_from_setzen", { p_domain: domain, p_wert: wert, p_uid: u.user.id });
       if (!atomar.error && atomar.data && typeof atomar.data === "object") {
         return json({ ok: true, read_from: atomar.data });
       }
