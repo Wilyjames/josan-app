@@ -20,7 +20,7 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { anrufHref } from "../../../lib/kontakt.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
@@ -31,7 +31,7 @@ import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 import {
   ukBedarf, neueAnfragen, haeuserInDerNaehe, BEDARF_STATUS, BEDARF_OFFEN,
   BEDARF_PERSON_SUCHFELDER, BEDARF_PERSON_PRUEFER, kartenLink, routenLink, naeheSuchLink,
-  geoEinstellungLesen, geoEinstellungSetzen, BEDARF_ORDNUNGEN as ORDNUNGEN, sammelZuweisen, sammelMeldungen, bedarfStatusKurz,
+  geoEinstellungLesen, geoEinstellungSetzen, BEDARF_ORDNUNGEN as ORDNUNGEN, sammelZuweisen, sammelMeldungen,
 } from "../ukBedarf.js";
 
 /** Status → Zeichen + Ton : nie nur Farbe. */
@@ -85,7 +85,7 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
                 <div key={p.kw + p.id} className="ukb-anfrage" data-anfrage={p.kw}>
                   <span className="ukb-kw">{p.kwLabel.split(" · ")[0]}</span>
                   <span className="ukb-name" title={p.name}>{p.name}</span>
-                  <span className={"wchip " + (STATUS_TON[p.status] || "slate")} data-status={p.status} title={tt(BEDARF_STATUS[p.status] || p.status)}>{STATUS_ZEICHEN[p.status]} {tt(bedarfStatusKurz(p, STATUS_KURZ))}</span>
+                  <span className={"wchip " + (STATUS_TON[p.status] || "slate")} data-status={p.status} title={tt(BEDARF_STATUS[p.status] || p.status)}>{STATUS_ZEICHEN[p.status]} {tt(STATUS_KURZ[p.status] || p.status)}</span>
                   <span className="ukb-unter">{p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
                 </div>))}
             </div>))}
@@ -102,7 +102,7 @@ function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweise
   const bis = g.eintraege.reduce((m, p) => (p.bis > m ? p.bis : m), "");
   const adresse = (g.eintraege[0] && g.eintraege[0].baustellenAdresse) || "";
   const vorschlaege = haeuserInDerNaehe({ baustelle: g.schluessel, adresse, von, bis, unterkuenfte, zuordnungen }).slice(0, 4);
-  const wahl = auswahlOffen(g.eintraege, gewaehlt, BEDARF_OFFEN);   // MOD-1111 : un coché devenu « versorgt » dans une autre KW ne part plus
+  const wahl = g.eintraege.filter((p) => gewaehlt.has(p.id));
   return (
     <div className="ukb-naehe" data-anker="unterkunft.bedarf.naehe">
       <div className="ukb-naehe-kopf">
