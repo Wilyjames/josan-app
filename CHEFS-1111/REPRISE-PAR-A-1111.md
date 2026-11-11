@@ -1,5 +1,5 @@
-# REPRISE PAR A — PASSATION COMPLÈTE ET VÉRIFIÉE (11.11 01:45Z)
-Écrit par le coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd. Tout ce qui est marqué [GIT] a été relu dans git à 01:40Z (commande rejouée, pas recopiée d'un message). Ce qui est marqué [DIT] vient d'une fenêtre ou d'un chef et n'a PAS été rejoué par moi. Ce qui est marqué [INCONNU] : je ne le sais pas.
+# REPRISE PAR A — PASSATION COMPLÈTE ET VÉRIFIÉE (11.11 01:39Z)
+Écrit par le coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd. Tout ce qui est marqué [GIT] a été relu dans git entre 01:35Z et 01:39Z (commande rejouée, pas recopiée d'un message). Ce qui est marqué [DIT] vient d'une fenêtre ou d'un chef et n'a PAS été rejoué par moi. Ce qui est marqué [INCONNU] : je ne le sais pas.
 Fichiers du dossier CHEFS-1111/ : ce fichier · REPONSE-A-A-1111.md (tes 9 demandes) · LES-50-AGENTS-1111.md (la suite) · TETES-1111.md (les 249 branches a/*, têtes lues par git) · groupe-1..7.md (relevés finals des chefs) · DECISIONS-1111.md (35 décisions) · NUMEROS-1111.md · train-30.md · BRIEF.md (règles des chefs, avenants 1–16) · archives.md · relance.md · JOURNAL-ARRET-1111.md (journal brut) · outils/.
 
 ## 0. ÉTAT À L'ARRÊT
@@ -48,7 +48,7 @@ Fichiers du dossier CHEFS-1111/ : ce fichier · REPONSE-A-A-1111.md (tes 9 deman
 
 ## 5. FENÊTRES
 - TOUTES les fenêtres prévues ont été lancées et ont une branche [GIT] : 100 parcours, 50 audits (a/mod-*), 50 revues (a/rev-*), 13 lots, 4 correctifs. Aucune n'est restée sans démarrer.
-- Les 100 parcours ont leur rapport docs/PARCOURS-1111/NNN.md sur leur branche [GIT, relu 01:40Z pour 068]. Parcours 090 : arrêté presque au début (WIP e0a944f530) → à refaire. Parcours 037, 038, 040 : WIP. 060 et 068 : rapport final.
+- Les 100 parcours ont leur rapport docs/PARCOURS-1111/NNN.md sur leur branche [GIT, relu pour 068]. Parcours 090 : arrêté presque au début (WIP e0a944f530) → à refaire. Parcours 037, 038, 040 : WIP. 060 et 068 : rapport final.
 - Elles vivent sur MON compte : A ne peut ni les lire ni leur écrire. Tout ce qui compte est dans les branches. État par fenêtre : groupe-N.md.
 - Fenêtres de la SUITE jamais lancées (l'arrêt est tombé avant) : LES-50-AGENTS-1111.md.
 - Non archivées : la plupart des revues et ~25 parcours (listes « À ARCHIVER » des relevés). archive_session a été refusé une fois à un chef : non contourné. Wilfrid peut archiver à la main.
