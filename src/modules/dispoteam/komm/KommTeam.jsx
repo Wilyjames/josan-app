@@ -408,8 +408,8 @@ function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` �
       setMobil(w <= 720 || (h <= 520 && w <= 1000));
     };
     mess();
-    window.addEventListener("resize", mess);
-    return () => window.removeEventListener("resize", mess);
+    window.addEventListener("resize", mess); const ro = typeof ResizeObserver === "function" ? new ResizeObserver(() => window.requestAnimationFrame(mess)) : null; if (ro) ro.observe(document.body);   // 11.11 (P027-3) : das Band « Kein Netz » kommt und geht — neu messen
+    return () => { window.removeEventListener("resize", mess); if (ro) ro.disconnect(); };
   }, [ref, ansicht]);
   return mobil;
 }
