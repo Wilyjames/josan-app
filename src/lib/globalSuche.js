@@ -335,7 +335,7 @@ export function sucheAlles(q, quellen = {}) {
   // N3 : les décisions de la file du profil (`entscheidungen`, celles que la
   // bande et la Lage lisent) ; une ligne ouvre son dossier.
   for (const e of (Array.isArray(q0.entscheidungen) ? q0.entscheidungen : [])) {
-    if (!e || !e.id) continue;
+    if (!e || !e.id || e.nichtGemessen) continue;   // P030-1 : un signal muet (« nicht gemessen ») n'est pas une décision à prendre — la Lage le range à part, le menu ne le compte pas
     const hay = norm([e.titel, e.sub].filter(Boolean).join(" "));
     if (!hay.includes(query)) continue;
     add(tt("Entscheidung"), "⚖", clean(e.titel) || tt("Entscheidung"), clean(e.sub),

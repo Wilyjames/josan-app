@@ -1,6 +1,6 @@
-// ROUGE VOULU : la loupe range les signaux « nicht gemessen » parmi les décisions (« ⚖ … — nicht gemessen · Entscheidung → »)
-// — à verdir par la correction dans src/lib/globalSuche.js (l. 335 : sauter `e.nichtGemessen`)
-// et src/legacy/App.jsx (l. 4986 : la carte de `sucheEntscheidungen` transmet `nichtGemessen`).
+// P030-1 · CORRIGÉ le 11.11.2026 dans src/lib/globalSuche.js (la loupe saute `e.nichtGemessen`). RESTE OUVERT, hors de
+// cette fenêtre : src/legacy/App.jsx (la carte de `sucheEntscheidungen` doit TRANSMETTRE `nichtGemessen` — tant
+// qu'elle ne le fait pas, la loupe de l'écran ne reçoit pas le drapeau). Constat d'origine (rouge voulu avant) :
 //
 // PARCOURS 030 (Einsatzleitung, bureau 1366×768 et téléphone 390×844, 11.11.2026), monde de banc local
 // (PGlite + PgRest, compte p-rolle-einsatzleiter) : loupe « Unterkunft » → « ⚖ Unterkunft nicht gebucht — nicht
