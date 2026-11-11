@@ -34,7 +34,8 @@ Aucun banc assoupli, aucun droit touché, aucun fichier à invariant touché par
 4. P007-4 jumeau : `src/legacy/App.jsx:21419` (ancien MaChat) dit encore « … sieht es sofort » hors ligne (lot C). La constante est dans `maTeamB1/dispoFaden.js` (`GESPEICHERT_OFFLINE`) pour ne pas écrire dans `schale/` ; si navigation la veut dans `schale/mitteilung-themen.js` avec ses six langues, la déplacer.
 5. P007-3 : la proposition `--off-leiste-h` (OfflineLeiste.jsx) n'est plus nécessaire pour Team ; si la revue components/pwa la publie quand même, aucun conflit.
 6. Reste N2 de l'audit : chatsZeilen corrigé (a5c7162c37) ; `TeamVollbild.jsx:41` (react-refresh) NON déplacé — le banc team-vollbild ④ épingle le hook dans ce fichier, et la règle ne concerne que le rechargement à chaud en développement (aucun effet utilisateur). Décision : laisser, ou sortir le hook ET réécrire ④.
-7. Lint déjà rouge dans le périmètre, fichiers non touchés : `__dirname` dans 9 bancs maTeamB1 (config eslint sans globals node pour les bancs ; ils passent sous vitest) et `TeamVollbild.jsx:41` (react-refresh/only-export-components). Aucun effet sur l'app.
+7. F16 (lot M) : `TeamMaB1.jsx:159` dépendance morte `[onMitteilungen]` → `[]`, prop inutilisée retirée de la signature (seul `__vorschau__/VTeamMaB1.jsx` la passait encore, ignorée) — CORRIGÉE, eslint 0 problème sur TeamMaB1.jsx.
+8. Lint déjà rouge dans le périmètre, fichiers non touchés : `__dirname` dans 9 bancs maTeamB1 (config eslint sans globals node pour les bancs ; ils passent sous vitest) et `TeamVollbild.jsx:41` (react-refresh/only-export-components). Aucun effet sur l'app.
 
 ## (d) Bancs
 Après X3 et N1 : périmètre + lecteurs → 89 fichiers, 385 cas, code 0.

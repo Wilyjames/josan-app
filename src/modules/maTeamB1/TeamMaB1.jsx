@@ -63,7 +63,7 @@ import { useBreit } from "./teamBreit.js";   // rev-mateam (N1) : une requête m
 //    même borne, même retour : vrai au bureau)
 //
 
-function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s, startAbteilung = null, onStartGenutzt = null }) {
+function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, tt = (s) => s, startAbteilung = null, onStartGenutzt = null }) {
   // M4 : la quittance de lecture (n°303) — fausse en vue empruntée, comme MaChat de prod
   const quittiert = maAnsichtLesequittung(viewAs).quittiert;
   // M4 : le vrai compte des Mitteilungen = la pastille de la cloche du MA (même destinataire que l'en-tête)
@@ -156,7 +156,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (v === "todo") return setAnsicht("todo");
     if (v === "sent") return setAnsicht("sent");
     setAnsicht("list");
-  }, [onMitteilungen]);
+  }, []);   // rev-mateam F16 : rien d'autre n'est lu (onMitteilungen ne sert plus depuis FIX-TEAM 09.11)
   // FIX-TEAM 09.11 · AUDIT G4 : un Hinweis touché passe lu (markGelesen, SEULEMENT si quittiert — comme la cloche, NotificationBell l.146)
   // puis ouvre sa cible : un sous-écran de Team, sinon l'onglet / le bereich par einreichen (même dispatch qu'App.jsx).
   const hinweisOeffnen = useCallback((r) => {
