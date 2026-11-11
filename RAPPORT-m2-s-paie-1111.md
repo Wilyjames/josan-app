@@ -77,3 +77,9 @@ Mes deux commits poussés (80476d90d5, e75cc620c1) portent une ligne de co-auteu
 Wagon 1 (S-PAIE-01, migration 20261111420000) RENDU au chef par le bus à 04:18Z (id 20261111T041820Z-M2_s-paie-M2_chef-serveur-1tmw), tête e75cc620c1, banc vert, aucun interrupteur, aucun calcul de paie changé. Fautes S-PAIE-02 (→ M2.s-droits) et S-PAIE-03 (→ M2.s-index) prouvées par bancs `.rouge`, transmises dans le même RENDU.
 Arrêté : le profilage des écritures « part » du Mitarbeiter (`app_state_eigen_schreiben` sur antraege, conf2, ist, sonstige_antraege) — trop lourd pour la jauge (coupé à 30 min). Reprise possible quand la jauge revient (20:00Z) : brouillon prêt hors dépôt.
 Reste à regarder ensuite : gardes `app_state_antraege_ma_garde`, `app_state_vorschuss_garde`, `lohnklaerung_nur_die_antwort` à volume ; miroirs `kvs_*` de la paie.
+
+### Relève (demandée par M2.chef-serveur, nouveau chef, relève §8)
+- Arrêt sur demande. Aucun travail en cours hors dépôt ; arbre propre.
+- Pour reprendre : `git checkout m2/s-paie-1111` ; bancs : `npx vitest run src/__tests__/m2-s-paie` (code 0 attendu), `S_PAIE_ROT=1 …` (code 1), `S_PAIE_ROUGE=1 npx vitest run src/__tests__/m2-s-paie/*.rouge.test.js` (code 1 tant que S-PAIE-02/03 sont ouvertes).
+- Prochain pas : mesurer à volume les gardes `app_state_antraege_ma_garde`, `app_state_vorschuss_garde`, `lohnklaerung_nur_die_antwort` et les miroirs `kvs_*` de la paie, sans gros banc en boucle tant que la jauge est en alerte. Pour une base à volume, partir de `basisAufbauen()` (droits-fuites/_basis.js) et d'un `state:*` de 300 MA (cf. banc S-PAIE-03).
+- Numéros libres dans la plage : 20261111420100 à 420999.
