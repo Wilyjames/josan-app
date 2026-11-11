@@ -94,7 +94,7 @@ export const MA_CABLAGE_CSS = `
 .maapp .mc-frise li.on i{background:var(--akzent)}
 .maapp .mc-frise.nein li.on i{background:var(--st-gefahr)}
 .maapp .mc-sheet-grund{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:color-mix(in srgb,var(--tinte) 45%,transparent)}
-.maapp .mc-sheet{width:100%;max-width:640px;max-height:85vh;overflow:auto;background:var(--flaeche);border-radius:calc(var(--sp-4) + var(--sp-1) / 2) calc(var(--sp-4) + var(--sp-1) / 2) 0 0;padding:calc(var(--sp-3) + var(--sp-1) / 2) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.maapp .mc-sheet{width:100%;max-width:640px;max-height:85vh;max-height:85dvh;overflow:auto;background:var(--flaeche);border-radius:calc(var(--sp-4) + var(--sp-1) / 2) calc(var(--sp-4) + var(--sp-1) / 2) 0 0;padding:calc(var(--sp-3) + var(--sp-1) / 2) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .maapp .mc-pl{list-style:none;margin:0;padding:0}
 .maapp .mc-pl li{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--sp-1) * 1.5);padding:calc(var(--sp-2) + var(--sp-1) / 2) 0;border-top:1px solid var(--linie-weich,var(--linie));overflow-wrap:anywhere}
 .maapp .mc-pl li:first-child{border-top:0}

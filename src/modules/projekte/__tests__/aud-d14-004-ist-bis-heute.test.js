@@ -40,7 +40,8 @@ describe("AUD-D14-004 · l'Ist s'arrête à aujourd'hui", () => {
   });
   it("les écrans et le PDF passent la borne du jour de Berlin", () => {
     const pb = readFileSync(new URL("../components/ProjekteBereich.jsx", import.meta.url), "utf8");
-    expect((pb.match(/projektIst\(\{.*heute:/g) || []).length).toBe(2);
+    expect((pb.match(/projektIst(?:Gemerkt)?\(\{.*heute:/g) || []).length).toBe(2);   // audit 11.11 : la liste passe par `projektIstGemerkt` (même calcul, même borne, retenu) — toujours DEUX appels, tous deux bornés
+    expect(pb, "aucun appel sans la borne").not.toMatch(/projektIst(?:Gemerkt)?\(\{(?!.*heute:).*\}\)/);
     const bu = readFileSync(new URL("../../dokumentation/buecher/projekte.js", import.meta.url), "utf8");
     expect(bu).toMatch(/projektIst\(\{.*heute:/);
   });
