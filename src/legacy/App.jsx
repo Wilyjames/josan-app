@@ -9855,7 +9855,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     // La garde AVANT la cloche : un mois clos ne doit pas non plus faire
     // sonner « Material gemeldet » pour une écriture qui n'aura pas lieu.
     if(matSperrt(matTagVon(bi,mi)))return;
-    if(kannMaterial&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(bi,m?(+(m.tag??0)):0);}
+    if(kannMaterial&&drole!=="material"&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(bi,m?(+(m.tag??0)):0);}
     {const m=week.blocks[bi]&&week.blocks[bi].mat[mi];const nm=f==="name"?v:(m&&m.name);
       if(kannMaterial&&m&&clean(nm))uebMerken(bi,+(m.tag??0),"matname:"+clean(nm).toLowerCase());}
     mutMat(w=>{const b=w.blocks[bi];const m=b.mat[mi];m[f]=v;
