@@ -56,12 +56,12 @@ function Zurueck({ onZurueck, tt }) {
 
 // bureau (≥ 1024 px, comme la palette) : liste | volet ; le fil s'ouvre dans le volet droit
 const BREIT = "(min-width: 1024px)";
-function useBreit() {
-  const mq = typeof window !== "undefined" && window.matchMedia ? window.matchMedia(BREIT) : null;
-  const [b, setB] = useState(() => !!(mq && mq.matches));
-  useEffect(() => { if (!mq) return undefined; const f = (e) => setB(e.matches); mq.addEventListener("change", f); return () => mq.removeEventListener("change", f); }, [mq]);
-  return b;
-}
+import { useBreit } from "./teamBreit.js";   // rev-mateam (N1) : une requête matchMedia par montage (avant : une neuve à chaque rendu)
+//   (le hook vit dans teamBreit.js : un fichier de composant n'exporte que des composants ;
+//    la borne BREIT reste ici, à côté de celle du plein écran,
+//    et TeamMaB1 la passe au hook ;
+//    même borne, même retour : vrai au bureau)
+//
 
 function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s, startAbteilung = null, onStartGenutzt = null }) {
   // M4 : la quittance de lecture (n°303) — fausse en vue empruntée, comme MaChat de prod
@@ -89,7 +89,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const push = useTeamPush({ nurLesen, toast });   // B1-r5 : bandeau « Benachrichtigungen aus » sur la vraie permission
   const fd = useTeamFuerDich({ me, nurLesen, toast, tt });
   const gesendet = useTeamMaGesendet(name, { antraege: hostAntraege, meId: me && me.id }, fd.sonstige);   // FIX-TEAM 09.11 (A, n°6) : la MÊME source que la bande Josan (antraege de l'hôte)
-  const breit = useBreit();
+  const breit = useBreit(BREIT);
   // MA-13 : UN SEUL état de plein écran pour l'écran Team ; la liste et le fil portent chacun son geste
   const vb = useTeamVollbild();
   const qc = useQueryClient();
@@ -156,7 +156,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (v === "todo") return setAnsicht("todo");
     if (v === "sent") return setAnsicht("sent");
     setAnsicht("list");
-  }, [onMitteilungen]);
+  }, []);
   // FIX-TEAM 09.11 · AUDIT G4 : un Hinweis touché passe lu (markGelesen, SEULEMENT si quittiert — comme la cloche, NotificationBell l.146)
   // puis ouvre sa cible : un sous-écran de Team, sinon l'onglet / le bereich par einreichen (même dispatch qu'App.jsx).
   const hinweisOeffnen = useCallback((r) => {
