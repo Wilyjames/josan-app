@@ -3,6 +3,7 @@
 // Mesure dans Chromium avec la feuille de la maison (index.html + styles.js) : couleur calculée du texte lu ≥ 4,5:1 sur blanc ;
 // boutons de la barre haute ≥ 44×44 au téléphone et à la tablette tactile (820 : déjà 44 par styles.js:8259 ; 900 : la faute, 40 avant).
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import process from "node:process";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";

@@ -10,6 +10,7 @@
 // à 390 px : la taille calculée de chaque champ. Vert quand tous sont à 16 px ou plus,
 // quelle que soit la forme de la correction (règle générale ou classe par classe).
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import process from "node:process";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
