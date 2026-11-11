@@ -15,7 +15,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { sichtOeffnen, zentraleReiter, gezeigteSicht, fuehrungsAngebot, SICHT_GEDULD } from "../../modules/tutorial/hostGesten.js";
+import { sichtOeffnen, zentraleReiter, gezeigteSicht, fuehrungsAngebot, profilZeile, SICHT_GEDULD } from "../../modules/tutorial/hostGesten.js";
 import { sichtAnker } from "../../lib/tutorial/welt.js";
 import { element, dokument } from "./taschen-dom.js";
 
@@ -159,5 +159,74 @@ describe("F1/F2 · l'hôte passe bien par ces gestes", () => {
     expect(host).toMatch(/sichtOeffnen\(document, oeffnung\.current, \{ anker, sicht: k\.sicht \}\)/);
     expect(host).toMatch(/fuehrungsAngebot\(\{ bereit,/);
     expect(host).not.toMatch(/setTimeout\(\(\) => setSpielt\(k\), 600\);\s*\} else if \(versuche > 60\)/);
+  });
+});
+
+// ============================================================
+//  F6 — LE PROFIL DU MITARBEITER S'OUVRE PAR LE MENU DE L'AVATAR.
+//  MESURÉ le 11.11.2026 : au téléphone la barre n'a pas d'onglet « Profil »
+//  (`ma-tab-profil` absent : 15 s d'attente, puis la liste des chapitres) ;
+//  sur grand écran `ma-tab-profil` ouvre le MENU de l'avatar, et le chapitre
+//  se jouait sur « Plan », par-dessus le menu. Après correction, « Deine
+//  Verfügbarkeit » se joue en entier sur le Profil, à 360 px comme à 1280.
+// ============================================================
+
+/** L'app du Mitarbeiter de poche. `breit` : la barre latérale porte « Profil » (qui ouvre le menu). */
+function maApp({ breit = false, tab = "plan" } = {}) {
+  const welt = { tab, menu: false };
+  const tabs = ["heute", "plan", "stunden"].map((t) => element({ "data-anker": "ma-tab-" + t }, { onClick: () => { welt.tab = t; } }));
+  const seitlich = element({ "data-anker": "ma-tab-profil" }, { onClick: () => { welt.menu = true; } });
+  const knopf = element({ "data-anker": "ma-kopf-menu" }, { onClick: () => { welt.menu = true; } });
+  const zeile = element({ "data-anker": "ma-avatar" }, { onClick: () => { welt.menu = false; welt.tab = "profil"; } });
+  const menu = element({ "data-anker": "ma-kopf-gesten" }, { tag: "div" });
+  menu.querySelector = (sel) => (sel === '[data-anker="ma-avatar"]' ? zeile : null);
+  const doc = dokument([]);
+  const malen = () => {
+    for (const t of tabs) { if (t.attrs["data-anker"] === "ma-tab-" + welt.tab) t.attrs["aria-current"] = "page"; else delete t.attrs["aria-current"]; }
+    if (welt.tab === "profil") seitlich.attrs["aria-current"] = "page"; else delete seitlich.attrs["aria-current"];
+    doc.elemente = [...tabs, ...(breit ? [seitlich] : []), knopf, ...(welt.menu ? [menu] : [])];
+  };
+  malen();
+  return { doc, welt, malen, knopf, zeile, seitlich };
+}
+
+describe("F6 · le Profil du Mitarbeiter : par le menu de l'avatar, comme une personne", () => {
+  it("au téléphone (pas d'onglet « Profil ») : le menu s'ouvre, sa ligne « Profil » se touche, le chapitre part sur le Profil", () => {
+    const a = maApp({ breit: false, tab: "plan" });
+    const folge = spielen(a, "profil", { profil: "mitarbeiter" });
+    expect(folge[folge.length - 1]).toBe("offen");
+    expect(a.welt.tab).toBe("profil");
+    expect(a.welt.menu, "le menu reste ouvert sous le lecteur").toBe(false);
+    expect(a.knopf.klicks).toBe(1);
+    expect(a.zeile.klicks).toBe(1);
+  });
+  it("sur grand écran (« Profil » ouvre le menu) : la ligne « Profil » se touche ensuite, une fois", () => {
+    const a = maApp({ breit: true, tab: "heute" });
+    const folge = spielen(a, "profil", { profil: "mitarbeiter" });
+    expect(folge[folge.length - 1]).toBe("offen");
+    expect(a.welt.tab).toBe("profil");
+    expect(a.welt.menu).toBe(false);
+    expect(a.seitlich.klicks).toBe(1);
+    expect(a.zeile.klicks).toBe(1);
+  });
+  it("un autre onglet du Mitarbeiter ne passe jamais par le menu", () => {
+    const a = maApp({ breit: false, tab: "heute" });
+    expect(spielen(a, "stunden", { profil: "mitarbeiter" })).toEqual(["getippt", "offen"]);
+    expect(a.knopf.klicks).toBe(0);
+    expect(a.welt.tab).toBe("stunden");
+  });
+  it("ni menu ni onglet : « fehlt », et le menu n'est touché qu'une fois s'il ne s'ouvre pas", () => {
+    expect(sichtOeffnen(dokument([]), {}, { anker: "ma-tab-profil", sicht: "profil" })).toBe("fehlt");
+    const stumm = element({ "data-anker": "ma-kopf-menu" });
+    const doc = dokument([stumm]); const stand = {};
+    expect(sichtOeffnen(doc, stand, { anker: "ma-tab-profil", sicht: "profil" })).toBe("getippt");
+    for (let i = 0; i < 4; i++) expect(sichtOeffnen(doc, stand, { anker: "ma-tab-profil", sicht: "profil" })).toBe("fehlt");
+    expect(stumm.klicks).toBe(1);
+    expect(profilZeile(doc)).toBeNull();
+  });
+  it("au bureau, une vue nommée « profil » ne déclenche pas ce chemin", () => {
+    const knopf = element({ "data-anker": "ma-kopf-menu" });
+    expect(sichtOeffnen(dokument([knopf]), {}, { anker: "menue-eintrag-profil", sicht: "profil" })).toBe("fehlt");
+    expect(knopf.klicks).toBe(0);
   });
 });
