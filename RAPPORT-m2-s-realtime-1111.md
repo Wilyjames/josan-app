@@ -16,8 +16,10 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 | S-RT-01 | version | `public.app_state` (porte REST) | Aucun CAS au serveur : un `update` de `value` sans `version` passe ; la version peut reculer. Un poste qui avait lu avant écrit `where version = n` et écrase l'autre sans refus. | CORRIGÉE derrière AUS (426000), banc rouge → vert |
 | S-RT-02 | updated_at | `public.app_state` | Aucun déclencheur : `updated_at` = horloge du navigateur. Horloge en retard → la ligne échappe à `updated_at > seit` (`aenderungenSeit`). | CORRIGÉE derrière AUS (426000), banc rouge → vert |
 | S-RT-03 | publication | `public.app_state_signal` | Le signal recopie la version : valeur changée, même version → le temps réel annonce « rien de neuf ». | CORRIGÉE par 426000 (la version monte), banc |
-| S-RT-04 | idempotence | `public.schreib_quittungen` | Une ligne par intention d'écriture, jamais purgée (aucune fonction ne la vide). Pas de perte de saisie. Elle ne se remplit que si l'interrupteur client `schreib_quittung` est allumé. | TROUVÉE, NON corrigée : une purge est un DELETE → décision de Wilfrid. Proposition : garder 30 jours (un rejeu de file plus vieux n'existe pas), purge par tâche, derrière AUS. Taille en prod demandée à A. |
+| S-RT-04 | idempotence | `public.schreib_quittungen` | RETIRÉE : mon constat était FAUX. `schreib_quittung(p_intent)` supprime à chaque appel les quittances du compte de plus d'un jour. La table ne grossit donc pas sans fin (sauf pour un compte qui ne revient jamais). | RETIRÉE (lecture du source) |
 | S-RT-05 | version | `public.app_state` | Clé supprimée puis recréée : la version repart de 1. | CLASSÉE sans correction : `app_state` n'a aucune policy DELETE, un compte connecté ne peut pas supprimer (banc : 0 ligne). Seul un geste du serveur (reset, migration) le fait. Un déclencheur de plus pour ce cas ne se justifie pas. |
+| S-RT-08 | idempotence | `divergenz_setzen`, `baustellen_loeschlauf_oeffnen` | Insertion nue, sans clé : un double envoi fait deux marques / deux « Löschläufe » ouverts. Gestes d'administration (`config.write`), rares. | TROUVÉE par lecture, mineure, non corrigée (une déduplication changerait ce que rend la porte ; à décider avec le propriétaire de `baustelleCascade.js`) |
+| S-RT-09 | version | `app_config.read_from` | Carte jsonb de TOUS les interrupteurs, écrite ENTIÈRE par qui la change (edge `konfig`, REST) : deux écritures croisées perdent un interrupteur sans refus. En SQL aucune autre écriture « carte entière ». | PORTE NEUVE 426100 `read_from_schalter_setzen` (clé par clé), banc rouge → vert. Additive : rien ne l'appelle encore. Proposée à M2.s-edge pour `konfig` (PR-gf-c-04). |
 | S-RT-06 | idempotence | `public.ansprechpartner` + `src/data/repositories/stammdatenTabellen.js:561` | Lecture puis insertion, aucune contrainte unique sur (baustelle_id, name) : un double envoi ferait deux lignes. MAIS `ansprechpartnerZeileSchreiben` n'a aucun appelant : chemin mort aujourd'hui. | TROUVÉE, pas de correction (rien à corriger tant que le chemin dort ; à l'activation : index unique derrière AUS) |
 | S-RT-07 | version | 25 tables miroir (`kv_version`) | Policy d'écriture pour `authenticated` sur des tables que seuls les déclencheurs devraient écrire ; une écriture REST directe ferait diverger le miroir du blob. Non prouvé par banc. | INFO envoyée à M2.s-droits (copie chef), domaine RLS. Essai local : les miroirs sont vides tant que `kv_spiegel` est éteint, donc rien à écrire dessus ici ; reste non prouvé. |
 
@@ -31,14 +33,80 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 - (f) `app_state_signal` : RLS de lecture `app_state_lesbar(key) OR app_state_hat_eigen(key)`, aucune valeur dans la ligne. `role_permissions` : lisible par tout compte connecté, comme par REST. Pas de fuite par le canal.
 - (c) Plan, todos, corbeille : l'idempotence tient par contrainte unique — `schichten` (source_key ; woche_id, block_index, wochentag), `zuweisungen` (schicht_id, mitarbeiter_id), `plan_wochen` (tag), `plan_bloecke`, `schicht_zeilen`, `todos` (kv_id, vorschlag_key), `papierkorb` (`papierkorb_einmal_idx`). Aucune RPC ouverte à `authenticated` n'insère dans ces tables en direct.
 
+## (1) Inventaire chiffré (catalogue de la candidate 2a8b95bc09, sans mes migrations)
+Liste complète : `src/__tests__/m2-s-realtime/inventaire-1111.json` (une ligne par fonction : tables insérées / mises à jour / supprimées, `definer`, ouverte à `authenticated`, verrou, CAS, `on conflict`, verdicts). Générateur : `_inventaire.mjs` (même dossier).
+Le classement est AUTOMATIQUE (expressions régulières sur le source) : c'est une lecture, pas une preuve.
+
+| objet | nombre |
+|---|---|
+| fonctions du schéma public | 1359 |
+| fonctions qui écrivent (insert / update / delete) | 360 |
+| … dont RPC (hors fonctions de déclencheur) | 316 |
+| … dont fonctions de déclencheur | 44 |
+| RPC d'écriture ouvertes à `authenticated` | 145 |
+| RPC d'écriture fermées (service, internes) | 171 |
+| déclencheurs (non internes) | 531 sur 194 tables |
+
+| verdict sur les 145 RPC ouvertes | nombre | preuve |
+|---|---|---|
+| idempotentes par construction (pas d'insertion nue, ou CAS) | 106 | lecture automatique |
+| insertion nue, idempotence À PROUVER | 39 | 34 dans les domaines voisins (komm 26, flotte 4, chantier 4… voir le fichier), 5 chez moi |
+| lisent puis écrivent sans verrou ni CAS (heuristique) | 56 | la plupart : `select … into` d'un droit, pas de la ligne écrite ; à juger par domaine |
+| prouvées par banc chez moi | 9 | `app_state` REST (insert, update, upsert), `app_state_eigen_schreiben`, `app_state_setzen_mit_entfernen`, `verlauf_anhaengen`, `eventlog_kv_anfuegen` (+ `_tranche_anhaengen`), `read_from_schalter_setzen` |
+| jugées par lecture du source chez moi | 21 | tableau (2) |
+
+Répartition des 145 par domaine (préfixe du nom) : komm 79, chantier 20, flotte 14, paie 2, sans fenêtre (moi) 30.
+Déclencheurs par table (les 10 premières) : app_state 72, dokumente_wache_probe 36, zuweisungen 12, schichten 10, profiles 7, mitarbeiter 6, buero_zeiten 6, plan_bloecke 5, notifications 5, todos 5. Liste entière dans le fichier.
+
+## (2) Double envoi — domaines sans fenêtre s-*
+notation, pflichten, todo, koordination / einsatzsteuerung, verwaltung, stammdaten n'ont AUCUNE RPC d'écriture à eux : ils écrivent par `app_state` (CAS du client, S-RT-01) et ses portes.
+
+| RPC | double appel identique | verrou / CAS | preuve |
+|---|---|---|---|
+| `app_state` par REST (update avec version) | 2e = 0 ligne | CAS client ; serveur : 426000 | banc `app-state-stempel` |
+| `app_state_eigen_schreiben` | 2e = PT409 (version) ou `unveraendert` | `for update` + version | banc |
+| `app_state_setzen_mit_entfernen` | 2e = `kollision` | CAS | banc |
+| `kv_eintraege_setzen`, `kv_zeilen_setzen`, `plan_index_setzen`, `plan_woche_schreiben_zeile` | 2e = `kollision` ou valeur égale | `for update` + CAS par entrée | lecture |
+| `verlauf_anhaengen` | 2e = `bereits: 1`, 1 ligne | clé `event_idempotenz` | banc `double-envoi` (2 appels + 2e compte) |
+| `eventlog_kv_anfuegen` / `_tranche_anhaengen` | 2e = `neu: 0`, compteur +1 une fois | verrou de la tranche, dédoublonnage par id | banc `double-envoi` |
+| `rechte_setzen` | 2e = `geaendert: 0`, pas de 2e ligne de journal | delta (`on conflict do nothing` / delete), pas de carte entière | lecture. Pas la collision de PR-gf-c-03 : deux administrateurs sur deux droits différents ne se gênent pas ; sur le MÊME droit le dernier gagne, chacun journalisé. |
+| `papierkorb_wiederherstellen_listen` | 2e refusé (version / entrée déjà rendue) | `for update` + CAS + `papierkorb_einmal_idx` | lecture |
+| `papierkorb_wiederherstellen` | n'écrit qu'une ligne de journal | — | lecture, non prouvé |
+| `mitarbeiter_umbenennen` | 2e = ancien nom introuvable | `for update` | lecture |
+| `divergenz_setzen`, `baustellen_loeschlauf_oeffnen` | 2 lignes | aucun | lecture → S-RT-08 |
+| `sicherung_ablegen`, `sicherung_tabellen_schreiben` | `on conflict` | — | lecture |
+| `kollision_zaehlen` | compteur, +1 par appel voulu, frein `kv_kollision_drossel` | `on conflict` | lecture |
+| `app_config` / `read_from` | carte entière = perte | aucun | banc `read-from-schalter` → S-RT-09 |
+Autres écritures « carte entière » d'un jsonb partagé : en SQL, aucune (seule `material_miete_zeilen_schalten` écrit `app_config`, et elle retire UNE clé). Côté client : `src/modules/lohn/repository.js:103` écrit `lohn_konfig` en entier (miroir « best effort », domaine paie → INFO à M2.s-paie).
+
+## (3) File hors ligne rejouée deux fois — ce que couvre la quittance
+- La quittance (`schreib_quittungen`) est posée par UN déclencheur, sur `app_state` seulement (`trg_97_schreib_quittung`), et seulement si la requête porte l'en-tête `x-schreib-intent`.
+- Le client pose l'en-tête sur : `update` / `insert` / `upsert` par REST, et les RPC `app_state_eigen_schreiben`, `_eintrag`, `_zeile` (`src/supabase.js:945-952`).
+- SANS quittance (l'en-tête n'est pas posé) : `kv_eintraege_setzen`, `dokument_setzen`, `dokumente_entfernen`, `app_state_setzen_mit_entfernen`, `kv_zeilen_setzen`, `plan_woche_schreiben_zeile`, `plan_index_setzen`, `d9_index_setzen`. Elles écrivent `app_state` avec CAS : un rejeu donne `kollision`, pas un double effet. Pas de faute prouvée.
+- SANS quittance et hors `app_state` : toutes les RPC des tables en lignes (les 39 « à prouver »). Leur idempotence ne peut venir que d'elles-mêmes : c'est le travail des fenêtres de domaine.
+- L'interrupteur client `schreib_quittung` est éteint par défaut : aujourd'hui la file se protège par le CAS seul.
+
+## (4) Relecture croisée des migrations neuves de m2/s-* (11.11 ~04:25Z)
+14 fichiers lus : s-paie 420000 · s-komm 423000, 423010, 423020, 423030, 423100, 423110, 423120, 423200, 423210 · s-index 425000, 425100, 425200 · s-edge 427000. (s-chantier, s-flotte, s-droits : aucune migration poussée.)
+Essai local : les 14 + mes 2, jouées DEUX fois sur la base de la candidate.
+| question | réponse |
+|---|---|
+| ordre croissant, 2 passes | aucune erreur : toutes rejouables |
+| ordre inverse | 1 erreur, interne à s-komm : 423120 appelle `komm_schalter_an`, créée par 423030. Sans effet tant que la pose suit l'ordre des numéros. |
+| objets communs avec les miennes | aucun |
+| déclencheurs de `app_state` | 73 : seul mon 426000 en ajoute (72 → 73) |
+| déclencheurs au total | 531 → 535 : +1 moi, +3 s-komm 423210 (`nachrichten`, `konversation_teilnehmer`, `interne_post_empfaenger`) |
+| 420000 (greffe dans `app_state_ist_pruefung_garde`) | passe avant mon `trg_99z` ; pas de gêne |
+
 ## Migrations (plage 20261111426000–426999)
-- `20261111426000_s_rt_app_state_stempel_server.sql` — rejouable, n'agit que si l'interrupteur est allumé. **Ajoute 1 déclencheur à `app_state` : 72 → 73.**
+- `20261111426000_s_rt_app_state_stempel_server.sql` — rejouable, n'agit que si l'interrupteur est allumé. **Ajoute 1 déclencheur à `app_state` : 72 → 73.** (wagon 1)
+- `20261111426100_s_rt_read_from_schalter_setzen.sql` — rejouable, une fonction neuve, aucun déclencheur, rien ne l'appelle encore. (wagon 2)
 
 ## Interrupteurs
 - `read_from["app_state:stempel"] = "server"` — AUS. Fiche : `docs/schalter/app-state-stempel.md`.
 
 ## Bancs (codes nus)
-- `npx vitest run src/__tests__/m2-s-realtime src/__tests__/w4/migrationen-versionen-eindeutig.test.js` → 2 fichiers, 18 tests, code 0.
+- `npx vitest run src/__tests__/m2-s-realtime` → 3 fichiers, 23 tests, code 0 (stempel 17, read-from 4, double-envoi 2).
 - `npx vitest run src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js src/__tests__/srv-app-state-declencheurs src/__tests__/w4/rls-schreiben-eigene-eintraege-pglite.test.js src/__tests__/sans-collision` → 8 fichiers, 136 verts, 1 rouge, code 1.
   Le rouge est attendu : `hygiene-base/c-eventlog` ⑤ compte 72 déclencheurs, il y en a 73. Je n'ai pas touché ce banc (règle : le lot L le met à jour avec sa migration).
 
@@ -56,6 +124,12 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 2. Prod : `select count(*) from app_state where updated_at > now() + interval '5 minutes'` et `… where version = 0` (écritures à horloge fausse ou sans version).
 3. Prod : `select count(*) from schreib_quittungen` (S-RT-04).
 
+## RENDU (wagon 2)
+- Branche `m2/s-realtime-1111`, tête : ce commit (voir le bus). Fusion propre avec `origin/coord/train-ecrans-5`.
+- Migration : 20261111426100 (porte `read_from_schalter_setzen`). Aucun déclencheur ajouté. Aucun interrupteur : la porte est additive, même droit que la RLS d'`app_config` (`config.write`) ou `service_role`.
+- Bancs neufs : `read-from-schalter-pglite.test.js` (4), `double-envoi-pglite.test.js` (2). Dossier entier : 23 tests, code 0.
+- Données : `inventaire-1111.json` + `_inventaire.mjs`.
+
 ## POINT D'ARRÊT
-Wagon 1 relu par le chef et rendu à A (bus 20261111T041355Z-M2_chef-serveur-A-nyle). Depuis : S-RT-04 (proposition, décision à prendre), S-RT-05 (classée, banc), miroirs (non prouvable en local).
-Reste : VERDICT de A ; réponses aux 3 comptages ; à chaque « TRAIN n en prod » : merge de la tête puis rejeu de `src/__tests__/m2-s-realtime`. Pas d'autre faute ouverte dans mon poste.
+Wagon 1 rendu à A par le chef. Wagon 2 rendu au chef (426100). Étapes (1) à (4) du chef écrites ci-dessus.
+Reste : VERDICT ; 3 comptages de A ; réponse de M2.s-edge sur la porte ; relecture croisée à refaire quand s-chantier, s-flotte, s-droits poussent une migration ; à chaque « TRAIN n en prod » : merge + rejeu. S-RT-08 ouverte (mineure).
