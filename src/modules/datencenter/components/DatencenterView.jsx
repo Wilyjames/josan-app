@@ -409,7 +409,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
       return false;
     }
   };
-  const bearbeitenSpeichern = async () => {
+  const bearbSpeichert = useRef(false); const bearbeitenSpeichern = async () => { if (bearbSpeichert.current) return; bearbSpeichert.current = true; try {   // 11.11 rev : un double tap sur « Speichern » écrit UNE fois (deux lignes de Verlauf, deux toasts avant)
     // S102-6 : le refus garde la boite OUVERTE — fermer sur un refus ferait
     // croire que le nom est change.
     // R3.3 — Speichern OHNE Änderung schreibt nichts. Vorher bekam die Zeile
@@ -419,7 +419,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     if (geaendert && !await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
     setBearbeiten(null);
     if (geaendert) toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
-  };
+  } finally { bearbSpeichert.current = false; } };
   const fondBearbVerlassen = () => { const u = (bearbeiten && bearbeiten.urspruenglich) || {}; if (String(bearbeiten.name) !== String(u.name) || String(bearbeiten.kategorie) !== String(u.kategorie)) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } setBearbeiten(null); };   // n°83 : l'écrit reste, le toast alerte
   // Réordonner les catégories : monter/descendre (persisté).
   const verschieben = (id, delta) => {
