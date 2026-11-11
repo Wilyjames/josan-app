@@ -20,6 +20,12 @@ Base : origin/coord/train-ecrans-5 @ c15b37dde7.
 | L14 | src/modules/lohn/nachweis.js:274, :307 | Zuschläge du Nachweis au contrat du JOUR | `lohn:nachweis_zuschlag_vertrag_tag` AUS | lohn/__tests__/ba03-l14-l15-nachweis-schalter.test.js : 3 échecs / 8 verts | 3bf73aef33 |
 | L15 | src/modules/lohn/nachweis.js:1225 | une Schicht `lohnZaehltNicht` n'est pas un jour travaillé : le férié payé reste | `lohn:nachweis_feiertag_unbezahlte_schicht` AUS | idem | 3bf73aef33 |
 
+| L11 | src/modules/lohn/abzugVerfuegbar.js:34 | le disponible lit le Vorschuss ancien format comme la paie (plus de double retenue) | `lohn:abzug_verfuegbar_altformat` AUS (fiche lohn-ba03-l11.md) | ba03-l11-abzug-verfuegbar-altformat : 3 échecs / 6 verts | WAGON 2 |
+| AF-15 | src/modules/lohn/components/LohnabzuegeTab.jsx:242/473 | une lecture tombée affiche « nicht lesbar » + Neu laden au lieu de « (0) Keine Vorschuss-Anträge » | aucun (affichage) | ba03-af15-vorschuss-panne : 2 échecs / 3 verts | WAGON 2 |
+| ba04-8 | src/modules/abwesenheit/repository.js, ausDurchfuehrung.js | porte `ausDurchfuehrungErledigen` : la Krankmeldung krank-df se marque storniert quand le constat est corrigé | aucun (pas de paie, pas de droit retiré) | ba03-ba04-8-krank-df-zuruecknehmen : 4 échecs / 4 verts | 01d992d8d2 ; l'appel côté durchfuehrung reste à M1.ba-04 |
+
+WAGON 2 à A : 20261111T231053Z-M1_ba-03-A-szuf (@01d992d8d2).
+
 Fiche : docs/schalter/lohn-ba03-l14-l15.md. WAGON à A : 20261111T224627Z-M1_ba-03-A-78c5 (@887e85f85a).
 
 Rouges déjà présents sur la base, sans lien avec ces corrections :
@@ -38,4 +44,6 @@ Verdict : **BLOQUÉ, non prouvé de bout en bout.**
 Le serveur statique de mon pilote servait les `.mjs` en octet-stream (corrigé dans le pilote). Ce n'est pas une faute de l'app.
 
 ## POINT D'ARRÊT
-12.11 ~00:00Z : L14/L15 livrés derrière AUS (WAGON envoyé). Essai de signature arrêté au point d'envoi (voir ci-dessus). Suite : les majeures dans l'ordre de M1 — L11 abzugVerfuegbar.js:34, AF-15 LohnabzuegeTab.jsx:242, L04, L12, L16, L17, L18, L19, L23, AB-122, L21 (écran) ; puis les mineures.
+12.11 ~00:15Z, @01d992d8d2 (+ ce RAPPORT). Livrés : L14, L15, L11 (tous trois derrière AUS), AF-15, ba04-8 ; AV-06 transmis à ba-06. Essai de signature LN : bloqué au point d'envoi (voir plus haut).
+Reste, dans l'ordre de M1 : L04 buero.js:648 ; L12 logic.js:1919 ; L16 nachweisVorlage.js:188 ; L17 urlaubsentgelt.js:58 ; L18 vertragsWochen.js:46 ; L19 nachweis.js:312 ; L23 NachweisTab.jsx:137 ; AB-122 ln/managementRepository.js:1063 ; L21 AzkModusJeMa.jsx:25 (écran) ; puis les mineures L05, L07, L08, L09, L10, L13, L24, L29, L30, L25 (zeitbefund/leser.js:154) et la revue 22-ln P032-1/3/4/5.
+Bancs .rouge de M2 : branche m2/audit-lohn-1111, src/modules/lohn/__tests__/audit-1111/, variable LOHN_AUDIT_ROUGE=1.
