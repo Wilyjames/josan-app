@@ -48,7 +48,7 @@ export function schwellen(einstellungen = null) {
   const out = { ...SCHWELLEN_STANDARD };
   const roh = (einstellungen && typeof einstellungen === "object") ? einstellungen : {};
   for (const s of SCHWELLEN) {
-    const v = Number(roh[s.id]);
+    const r = roh[s.id]; const v = r == null || r === "" ? NaN : Number(r);   // rev-dokumentation 8 : vide/null = le standard (« Leer = Standardwert »), jamais 0 — la règle exacte de `_gemeinsam.js#schwelle`
     if (Number.isFinite(v) && v >= 0) out[s.id] = v;
   }
   return out;

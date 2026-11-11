@@ -51,7 +51,7 @@ export function meldungenGruppieren(meldungen = [], { t = (s) => s } = {}) {
   const je = new Map();
   for (const m of meldungen || []) {
     if (!m || !clean(m.typ)) continue;
-    const k = norm(m.typ);
+    const k = norm(m.typ) + "\u0000" + norm(clean(m.titel));   // revue 11.11 (P027-7) : un paquet « n× Titel » ne compte que les avis de CE titre
     if (!je.has(k)) je.set(k, { typ: m.typ, meldungen: [] });
     je.get(k).meldungen.push(m);
   }
@@ -182,7 +182,7 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
   if (tag(m.faelligAm)) {
     const tage = Math.round((new Date(tag(m.faelligAm) + "T12:00:00") - new Date(h + "T12:00:00")) / 86400000);
     if (tage < 0) { punkte += R.ueberfaelligPunkte; gruende.push(`${anzahlText(-tage, "Tag", "Tage")} überfällig`); }
-    else if (tage <= 2) { punkte += R.faelligBaldPunkte; gruende.push(`fällig in ${tage} Tag(en)`); }
+    else if (tage <= 2) { punkte += R.faelligBaldPunkte; gruende.push(tage === 0 ? "heute fällig" : tage === 1 ? "morgen fällig" : `fällig in ${tage} Tagen`); }   // revue 11.11 (P027-8)
   }
   if (tag(m.createdAt)) {
     const tage = Math.round((new Date(h + "T12:00:00") - new Date(tag(m.createdAt) + "T12:00:00")) / 86400000);
