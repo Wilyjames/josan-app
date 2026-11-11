@@ -28,3 +28,8 @@ Base : origin/coord/train-ecrans-5 = ac82d59cc9 (train 29) à 08:47Z ; train 30 
 
 ## Messages du chef
 - 08:56Z URGENT F-L2-2 à A (bus …M1_chef-lots-A-vhdi) : correction 419500 derrière AUS par lot-l1.
+
+## Battement 09:10Z
+- Train 30 sur origin/coord/train-ecrans-5 = 7e8b6d789 (contient ca9c91d7b4). Dit à lot-k (merger, 492 derrière, propre), lot-j (merger, conflit registre seul), lot-l1 (NE PAS merger : revert ca9c91d7b4 par l'assembleur du train 32).
+- Têtes : lot-k dca536d5d0 · lot-l1 82d15a1a91 · lot-j 9002d2057.
+- Boîte M1.lot-c (sans session) : 20261111T090138Z-M1_r17b-M1_lot-c-ja84 (V-11, V-16 déjà faites sur la branche) → à donner à la relève de lot-c.
