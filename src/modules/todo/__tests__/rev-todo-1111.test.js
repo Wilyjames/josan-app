@@ -6,8 +6,8 @@ const NOW = new Date("2026-11-11T10:00:00Z");
 const dok = (tage) => autoTodos({ dokAblauf: [{ refId: "d" + tage, maName: "Muster", typ: "G25", tage, ablauf: "2026-11-20" }] }, NOW)[0].beschreibung;
 
 describe("REV-TODO 1 · « Dokument läuft ab » — le nombre de jours se lit en allemand juste", () => {
-  it("1 jour : « in 1 Tag », pas « in 1 Tagen »", () => {
-    expect(dok(1)).toBe("G25 läuft in 1 Tag ab. Verlängerung anfordern.");
+  it("1 jour : « läuft morgen ab » (comme App.jsx, revue fuhrpark H1/H2), pas « in 1 Tagen »", () => {
+    expect(dok(1)).toBe("G25 läuft morgen ab. Verlängerung anfordern.");
   });
   it("0 jour : « läuft heute ab », pas « in 0 Tagen »", () => {
     expect(dok(0)).toBe("G25 läuft heute ab. Verlängerung anfordern.");
