@@ -1063,3 +1063,31 @@ Elle **contient** `470d4b2e21` (les wagons 2–4 de ma file) **et** `0d41d2a243`
 ## POINT D'ARRÊT (11.11 12:00Z)
 Branche propre, poussée. **Quatorze règles**, huit outils, `INTERDITS` vide. **Six rendus à A.t32** : §34 (…egh2) · migrations (…rabv) · neufs (…z478) · bancs lecteurs (…wrhp) · base 05b3aff10f (…thha) · s-paie (…56ja).
 **Il ne reste rien qui dépende de moi.** J'attends des porteurs : les têtes neuves des quatre contaminés, les codes nus des quinze demandes, les deux runbooks d'interrupteur de c-lohn1, et le mot d'A.mig sur `421600`.
+
+# 43. 32b — les correctifs de paie hors de la prod : **M2.v18 a raison** (11.11 12:23Z)
+
+Wagon pour le **32b**, pas le 32a. Rendu **…f4v9** → chef, copie **…6pvk** → A.t32. Base : la prod **`e7cd763130`** — elle a encore bougé (`05b3aff10f` → `e7cd763130`, **express 31c**, hotfix écrans MA RENDU 4).
+
+## Les six correctifs ne sont pas dans la prod — **triple vérification**
+Par **patch-id**, par **arbre** (fichiers ajoutés) et par **contenu** (marque textuelle), comme le chef l'a demandé — jamais par `is-ancestor` seul.
+`762f613780` 0/2 · `0fe48b43fe` 0/1 · `ac5edfc35c` 0/2 · `cd562af012` 0/2 · `7c017938ce` 0/1 · `970706d356` 0/3 fichiers ajoutés retrouvés. Marques textuelles : « schwerer Punkt offen » **0**, « Kein Netz — die Freigabe wird gesendet » **0**, « bis 168 » **0**, `lohn/abzugBearbeiter.js` **absent**, les trois bancs `parcours-098-1111` **absents**.
+
+## **Pourquoi** ils sont dehors, et c'est la vraie information
+La tête de wagon lot-k **fondue au 31 est `9d7684a035`**, et elle **est ancêtre de la prod**. Mais **1373 commits** l'ont suivie, dont les cinq correctifs. **Le wagon est dans la prod ; son travail d'après ne l'est pas.** Quinzième règle.
+
+M2.v18 le signale lui-même (« le hash qui n'est pas le correctif ») : **`9d7684a035`** est une tête de wagon, **`8429f3f0c2`** une tête d'assemblage du 31 (« artefacts refabriqués par la chaîne »), tous deux ancêtres de la prod. **Donc `P053-1`, que son relevé rattache à `8429f3f0c2`, n'a aucun correctif identifié** : à réclamer au porteur avant toute fonte.
+
+## Ce qu'il faut fondre
+**a) `lot K 8b56f4f0aa`** — « POINT D'ARRÊT final, poste clos ». Il **contient `6d91663a32`** (la tête qu'A avait annoncée) **et les cinq correctifs** (2/2 · 1/1 · 2/2 · 2/2 · 1/1). Contre la prod : **PROPRE**, 8/28, 30 fichiers, **aucune migration**. Couvre **P098-1 · P098-6 · 058-3 · 058-5 · P059-2 · P059-5**, **plus P053-5** que le relevé n'énumérait pas. **Réponse à la question du chef : oui, lot K les contient déjà — mais prendre `8b56f4f0aa`, pas `6d91663a32`.**
+
+**b) La faute MAJEURE `P098-8` n'est PAS dans lot K.** `970706d356` (P098-4, P098-7, **P098-8 montant**) : **0/3** dans lot K, **0/3** en prod, **3/3** sur `a/rev-statistik-1111 @75a62f2988` — **tête contaminée**, marquée NE PAS FONDRE.
+**La voie mesurée** : `970706d356` **se cueille PROPREMENT sur la prod** (`cherry-pick -n` en objet détaché, **aucun conflit**, sept fichiers). **La MAJEURE peut donc être débloquée sans attendre le rebase de rev-statistik.** Deux réserves dites au chef : quand rev-statistik rendra sa tête neuve il **retrouvera son propre commit déjà posé** — qu'il le sache, sinon il croira à un conflit inexplicable ; et « cueillette propre » veut dire que l'arbre fusionne, **pas** que les trois bancs `kostenmodell-*` passent — **je ne rejoue aucun banc**.
+
+## Ce que je n'ai pas pu confirmer, et je le dis
+Les **cinq bancs témoins `.rouge`** cités par le relevé, **je ne les trouve nulle part** : ni en prod, ni dans lot K, ni sur `m2/v18-1111`. **Les six fautes sont donc confirmées par le contenu, pas par un témoin.** Si ces bancs existent, qu'on me dise où ; s'ils restent à écrire, c'est à dire aussi.
+
+### Une erreur de ma part, attrapée avant le rendu
+J'ai d'abord conclu que **P098-1 et P098-6 n'étaient couverts par rien**, parce qu'un `grep` littéral ne les trouvait nulle part dans le code. **C'était faux et le défaut était le mien** : ce sont des **numéros de fautes du relevé**, pas des chaînes présentes dans les sources, et mon second `grep` (`098.6`) matchait n'importe quoi à la place du tiret — 53 fichiers partout, du pur bruit. L'attribution de M2.v18 est **juste** : P098-1 ← `762f613780`, P098-6 ← `0fe48b43fe`. **Seizième règle : une faute se vérifie par le diff de son correctif, pas en cherchant son numéro dans le code.**
+
+## POINT D'ARRÊT (11.11 12:25Z)
+Branche propre, poussée. **Seize règles.** Base suivie huit fois : …`d39850566f` → `05b3aff10f` → `e7cd763130`.

@@ -84,3 +84,13 @@ lui-même**, donc le diff est **vide** — lot-d disparaissait du tableau alors 
 **Wagon non fondu** : `merge-base(base-du-train, wagon)` fait entrer **tout le train** dans son
 diff s'il a déjà fusionné la base — u-app2 neuf passait de 1 à 109 fichiers partagés.
 Même famille que 6, 8 et 10 : *ne jamais confondre ce que l'outil ne voit pas avec ce qui n'existe pas.*
+
+## 15. Un wagon peut être dans la prod sans que son travail d'après y soit
+La tête de lot-k fondue au 31 (`9d7684a035`) est ancêtre de la prod, et **1373 commits** l'ont
+suivie — dont cinq correctifs de paie restés dehors. **« Le wagon est fondu » ne dit rien de ce
+qu'il a fait ensuite.** Sonder les correctifs un par un, jamais le wagon.
+
+## 16. Une faute se vérifie par le diff de son correctif, pas par son numéro
+`P098-1` et `P098-6` sont des **numéros de relevé**, absents des sources : un `grep` littéral
+conclut « couvert par rien », ce qui est faux. Et `grep '098.6'` matche n'importe quoi à la place
+du tiret (53 fichiers partout). **Lire le diff du correctif, et sonder ses fichiers ajoutés.**
