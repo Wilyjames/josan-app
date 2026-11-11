@@ -106,16 +106,48 @@ H6 (non encore écrit) lib/dokument/leser.js:257 : passer `quellKategorie: dok.q
   ternaire de queryKey l.32 (racine non littérale, illisible pour `scripts/echtzeit-karte.mjs`) et les 4 `disabled=`
   sans `title` (l.105, 122, 128, 132), posés par le tour « AUDIT 11.11 ④ » / `rev-papierkorb`.
   ENVOYÉ à A pour routage avec le remède (bus 20261111T132658Z-M1_r30a-A-iknw, INFO) ; je n'y touche pas.
-- Tranches 5 et 6 : en cours. (Le lanceur de fond est mort au redémarrage du worker après la tranche 4 ; relancé
-  détaché par `setsid` pour 5 et 6, mêmes commandes, même tête.)
-- Bilan des rouges HORS de la liste des rouges connus, tous sur la tête de PROD @e7cd763130 et tous dans des
-  modules qui ne sont pas le mien : 3 (rev-mab3-1111-tasten, audit-knopf-ohne-grund, w2-datenschicht).
-  **Zéro rouge imputable à ce wagon sur 4 tranches jouées (39 722 tests verts).**
+- Tranche 5/6 : 1013 fichiers, **10463 passed | 4 failed | 1 skipped, EXIT=1**. Les 4 rouges : `audit-schirm-rendu`
+  ×3 (gardien du poison : écran-parapluie, `papierkorb/PapierkorbAnsicht`, `verwaltung/VerwaltungBereich`) — pas mon
+  module — et `josan-v2-001` ⑥, rouge CONNU de la liste.
+- Tranche 6/6 : 1013 fichiers, **10575 passed | 2 expected fail | 4 skipped, EXIT=0** — zéro rouge.
+  (Le lanceur de fond est mort au redémarrage du worker après la tranche 4 ; relancé détaché par `setsid` pour 5
+  et 6, mêmes commandes, même tête, rien de perdu.)
+- Base du balayage des 6 tranches : @e7cd763130 (31c) + wagon. Le 31d est arrivé pendant (annoncé par A).
+
+## Fusion de l'express 31d et verdict final des rouges
+- PIÈGE DU REVERT refait sur la NOUVELLE tête @eadc4e6a19 avant tout geste : aucun « rev-datencenter EXCLU »,
+  aucun `Revert` de la fonte `19ef1764b`, et `git merge-base --is-ancestor 992228966b origin/coord/train-ecrans-5`
+  = vrai. Le wagon y est toujours.
+- Le 31d NE TOUCHE AUCUN fichier de mon périmètre : `git diff --name-only e7cd76313 eadc4e6a19` filtré sur
+  `datencenter|lib/dokument` = vide. Les verdicts des 6 tranches valent donc pour le code du wagon.
+- `git merge-tree --write-tree` → `190bfbbd544e` (propre), puis `git merge` @eadc4e6a19 → 92aee72fe.
+- Périmètre rejoué sur la tête fusionnée : **76 fichiers / 607 tests, EXIT=0** ; eslint **EXIT=0**.
+- LES 5 FICHIERS QUI PORTAIENT TOUS LES ROUGES DU BALAYAGE, rejoués sur MA tête fusionnée :
+  **5 fichiers / 351 tests, EXIT=0**. Donc zéro rouge sur la tête rendue.
+  Vérifié aussi sur la tête NUE du 31d avant la fusion (4 fichiers / 339 tests verts), pour ne pas confondre
+  « corrigé par le 31d » et « masqué par ma fusion ».
+- Les trois constats envoyés à A sont CLOS par le 31d (`…nu5c` rev-mab3 ; `…iknw` audit-knopf-ohne-grund +
+  w2-datenschicht) ; `audit-schirm-rendu` ×3 est clos aussi, sans message, le fix31 l'a emporté avec le Papierkorb
+  — à noter que `verwaltung/VerwaltungBereich` y était rouge et que personne ne l'avait relevé.
+- **`josan-v2-001` ⑥ est VERT sur cette tête** alors qu'il est donné pour « rouge connu » dans la liste transmise :
+  la liste est périmée sur ce point. Signalé à A.
+- Bilan : **zéro rouge imputable à ce wagon sur les 6 tranches (60 760 tests verts)**. Les rouges rencontrés
+  étaient tous dans d'autres modules et tous déjà rouges sur la tête du train nue (sorties comparées ligne à
+  ligne pour les gardiens) ; tous verts après le 31d.
 - Rouges connus à ne pas signaler : k1676 « erneut_abgelehnt », v10.be-recettes-310, r34-kraftstoff ×2,
   josan-v2-001 ⑥, sceaux-morts ②, s01-quellen-register, rollen-inventar-wache:44.
 
 
-## POINT D'ARRÊT (09:56Z, transmission à M2)
+## POINT D'ARRÊT (11.11, après le RENDU du wagon r30a)
+**FINI. Poste terminé, wagon rendu à A.** Branche `a/rev-datencenter-1111` @92aee72fe poussée, fusionnée sur
+l'express 31d @eadc4e6a19 : 0 derrière / 17 devant, `merge-tree --write-tree` = `190bfbbd544e` (propre), AUCUNE
+migration. Banc entier 6/6 joué, zéro rouge imputable au wagon ; les 5 fichiers qui portaient les rouges du
+balayage sont verts sur la tête rendue (351 tests). Périmètre 607 verts, eslint 0. RENDU envoyé à A sur le bus avec
+l'ack des 3 INFO de M2 (P020-F13, P056-2, P030-4). Rien en attente, aucun patch non commité, rien à demander.
+Si A veut le balayage des 6 tranches rejoué sur la base du 31d (et non du 31c), c'est ~1 h 30 de machine, à sa
+demande. Reste hors périmètre, décrit et non livré : H1, H2, H3, H4, H5, H6 (voir HORS-PERIMETRE.md) ; H7 fermée.
+
+## POINT D'ARRÊT précédent (09:56Z, transmission à M2) — historique
 1. Rejouer tranche 1/6 (sur la tête, propre) puis 2/6 → 6/6 ; vert hors rouges connus → RENDU wagon r30a au chef (bus + send_message : branche, tête, devant/derrière sur origin/coord/train-ecrans-5 après fetch, `git merge-tree --write-tree`, bancs, aucune migration).
 2. Avec le wagon : ack des 3 INFO non traitées « dans le wagon r30a @<tête> » : 20261111T040134Z-M2_v04-M1_r30a-tm5g (P020-F13), 20261111T040656Z-M2_v12-M1_r30a-m6rs (P056-2), 20261111T042100Z-M2_v06-M1_r30a-34l7 (P030-4) — bancs verts dans le périmètre.
 3. Reste de la méthode : lenteur avant/après chiffrée (seul relevé : temps jusqu'à l'écran 552/464/414 ms à 390/820/1440) ; collisions hors ligne au-delà de A4.
