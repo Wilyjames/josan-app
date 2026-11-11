@@ -1,0 +1,23 @@
+{
+ "01a": {
+  "f": "src/lib/rechteKatalog.js",
+  "n": 160,
+  "avant": "    [\"lohn.saetze_pflegen\", \"Lohn\", \"Stundensätze pflegen\", \"Ändert Stundenlöhne, Zuschläge, Funktionszuschläge, VMA und Konditionen mit „gültig ab“. Braucht zusätzlich das Leserecht der Stundensätze (lohn.saetze_lesen).\", [\"master\", \"chefin\", \"lohn\"]],",
+  "apres": "    [\"lohn.saetze_pflegen\", \"Lohn\", \"Stundensätze pflegen\", \"Ändert Stundenlöhne, Zuschläge, Funktionszuschläge, VMA und Konditionen mit „gültig ab“. Braucht zusätzlich das Leserecht der Stundensätze (lohn.saetze_lesen).\", [\"master\", \"chefin\", \"lohn\"]], [\"material.miete_geld\", \"Material\", \"Mietmaterial: Beträge sehen\", \"Sieht beim Mietmaterial die Beträge: Mietpreis, Nebenkosten, Kaution, Endkosten und den Mietschein. Ohne dieses Recht stehen die Mietvorgänge da, die Beträge zeigen „—“.\", [\"master\", \"chefin\", \"lohn\", \"material\", \"einsatzleiter\"]], [\"antraege.vorschuss_betrag_sehen\", \"Kommunikation\", \"Vorschuss: Betrag fremder Anträge sehen\", \"Sieht den Betrag eines Vorschusses, den ein anderer Mitarbeiter beantragt hat. Den eigenen Betrag sieht jeder immer; die Einsatzleitung sieht fremde Beträge nie. Wirkt erst, wenn der Schalter geld_sicht.vorschuss eingeschaltet ist.\", [\"master\", \"chefin\", \"lohn\"]],   // 11.11.2026 · A.q-dette (dette du lot J, Geld-Sicht) : semés par 20261111109000 ; Standard = qui voit le montant AUJOURD'HUI (MIETE_GELD_ROLLEN ; porteurs de lohn.betraege_lesen), aucun droit retiré",
+  "lignes": 263
+ },
+ "01b": {
+  "f": "src/lib/rechteKatalog.js",
+  "n": 176,
+  "avant": "  \"sonder.betriebsregeln\",   // 09.11.2026 (KOMM-12, 20261109100000) : dispo_gruppe_profil_setzen refuse sans le droit (nom/photo du groupe Dispo)",
+  "apres": "  \"sonder.betriebsregeln\", \"material.miete_geld\", \"antraege.vorschuss_betrag_sehen\",   // 09.11.2026 (KOMM-12, 20261109100000) : dispo_gruppe_profil_setzen refuse sans le droit (nom/photo du groupe Dispo) · 11.11.2026 lot J : la matrice de lecture et geld_sicht_abgleichen les nomment (20261111109100)",
+  "lignes": 263
+ },
+ "02": {
+  "f": "scripts/w4/rechte-saat.mjs",
+  "n": 19,
+  "avant": "export const NACH_W4 = new Set([\"schreiben.chat_gruppen\", \"sonder.aufgabe_geben\", \"sonder.papierkorb_lesen\", \"schreiben.urlaubkonto\", \"baustellen.adresse_bearbeiten\", \"schreiben.erloes_zuordnung\", \"sonder.baustelle_ueberall_loeschen\", \"sonder.kontrolle_vorbereiten\", \"sonder.lohnsperren_baustelle\", \"lohn.saetze_pflegen\", \"lohn.zuschlaege_bearbeiten\"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)  +  20261031097010 · 20261031146100  +  20261031097010 · 20261031099910 (K1-ERLOES, QCM A1)  +  QCM LOS-R2 : 20261031137000  +  20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)",
+  "apres": "export const NACH_W4 = new Set([\"schreiben.chat_gruppen\", \"sonder.aufgabe_geben\", \"sonder.papierkorb_lesen\", \"schreiben.urlaubkonto\", \"baustellen.adresse_bearbeiten\", \"schreiben.erloes_zuordnung\", \"sonder.baustelle_ueberall_loeschen\", \"sonder.kontrolle_vorbereiten\", \"sonder.lohnsperren_baustelle\", \"lohn.saetze_pflegen\", \"lohn.zuschlaege_bearbeiten\", \"material.miete_geld\", \"antraege.vorschuss_betrag_sehen\"]);   // 20261031097010 · schreiben.urlaubkonto : 20261031138100 (QCM B7 b, 30.10.2026)  +  20261031097010 · 20261031146100  +  20261031097010 · 20261031099910 (K1-ERLOES, QCM A1)  +  QCM LOS-R2 : 20261031137000  +  20261031097010 · 20261031099700 (K3-ZUSCHLAG-SAETZE)  +  LOT J · 20261111109000 (Geld-Sicht)",
+  "lignes": 104
+ }
+}
