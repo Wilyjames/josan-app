@@ -34,6 +34,21 @@ Ce que cela dit : sur le train 30, seules 4 des 30 fautes « corrigées » le so
 | a/corr-antraege-1111 @e4a24312d6 (dans m1/c-antraege-1111 @1a7c31dcf5) | 065 G1, G2, G3 |
 | a/fix-styles-1111 @8886bbb4b0 (dans a/u-styles-1111 @a93265faef) | 065 G4 |
 
+## AVENANT 1 (reçu 04:03Z) — quel wagon porte chaque correction hors train
+| faute | correctif | wagon (REPRISE §4) | à signaler ? |
+|---|---|---|---|
+| P061-2 part lib | eafb57eed (a/rev-lib-1111, PAS DE WAGON) | la même ligne de schichtVollstaendig.js est déjà reprise par A.l-revue-d (a/l-revue-d-1111 @e8e08d8297, fichier identique à rev-lib) | non : le propriétaire la porte |
+| P061-2 part App, P061-3 | b58cf86fc, b9b92af9f9 | dans le hash vert du Lot C 13ea8ecf1a (fondu en dernier) | non |
+| P062-1, -4 écran, -6, -7, -8 | rev-ln | rev-ln 26d9fa1e88 TÊTE | non |
+| P062-5 | 757f2e255 | dans le hash vert de rev-components c1b1312db7 | non |
+| 063 F1–F4 | c27a8186c, a9d35c913, ed856919e9, 17aab2113 | dans le hash vert de corr-g3 17aab2113b | non |
+| 063 H1, H2 | 441107267b, 6cbb1698e | dans lot-h e6b35ddcbc | non |
+| **P064-01…08** | 9c11f1a1a | **HORS du hash vert de corr-g3 (tête WIP « +5 »), absent de m1/c-material-1111** | **OUI : signalé à M1.r25 (`20261111T040353Z-M2_v13-M1_r25-jrg9`) et à M1.c-material (`20261111T040513Z-M2_v13-M1_c-material-xmeb`)** |
+| 065 G1–G3 | 0bc7135ba, 8338f431b, b38422ec7 | a/corr-antraege-1111 n'a pas de ligne en REPRISE §4, mais m1/c-antraege-1111 (propriétaire M1.c-antraege) la contient | non : le propriétaire la porte |
+| 065 G4 | 213df911d | dans a/fix-styles-1111 8886bbb4b0 (train 31) | non |
+
+Commits : depuis l'avenant, plus de ligne Co-Authored-By ; les deux commits déjà poussés ne sont pas réécrits.
+
 ## Ce que j'ai tranché, et pourquoi
 - H1 et H2 (outil de banc, `scripts/r33`) sont comptées comme fautes du parcours 063 : le rapport les liste et les chefs les ont routées au Lot H.
 - P061-3, P062-6, P062-7, H1, H2 n'ont pas de banc vitest au parcours, mais leur correctif n'est pas dans le train : verdict PAS DANS CE TRAIN, jugé avec le banc que la branche du correctif apporte (joué vert sur cette branche). Je n'écris pas de banc neuf : « SANS BANC » vaut pour une correction déjà dans l'arbre fondu sans banc ; ici le banc arrive avec le wagon et sera rejoué au train qui le porte (CONSIGNE §4, « rien de refait »).
@@ -87,4 +102,4 @@ Sur les branches de correctifs (worktree détaché, mêmes fichiers) :
 `git merge <tête>` (jamais rebase), puis rejouer les 17 bancs de `src/__tests__/preuves-1111/` et les bancs apportés par les wagons (lot-c-app-1111/p061-3, rev-ln-1111/p062-4 et p062-6-7, lot-h/p063-h2, parcours-013-1111/f6) : chaque banc devenu vert avec son correctif ancêtre de la tête passe à PROUVÉE ; un banc resté rouge alors que le correctif est fondu → ROUVERTE et RENDU au propriétaire (ln → M1.r26 ; components → M1.c-components ; kraftstoff → M1.c-kraft ; material → M1.c-material ; antraege → M1.c-antraege ; styles.js → A.u-styles ; App.jsx → A.u-app2 ; src/lib → A.l-revue).
 
 ## POINT D'ARRÊT
-Passage train 30 FINI (5 parcours jugés sur @2a8b95bc09), attend le train suivant. Compte envoyé à M2.chef-preuves (INFO « COMPTE v13 train 30 »).
+Passage train 30 FINI (5 parcours jugés sur @2a8b95bc09), attend le train suivant. Compte envoyé à M2.chef-preuves (INFO « COMPTE v13 train 30 », id `20261111T040250Z-M2_v13-M2_chef-preuves-4o7b`). Avenant 1 appliqué. Prochain pas : à l'INFO du train 30 puis 30b, `git merge <tête>` et rejouer les deltas.
