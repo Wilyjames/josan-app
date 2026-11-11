@@ -274,3 +274,7 @@ ROUGE fahrgemeinschaft@1920x1330   n=9 h=52-52px vide=259px scroll=false — 259
 ROUGE qm@1920x1330                 n=16 h=44-44px vide=29px scroll=true — Scroll (neu)
 {"sonde":"nav-hoehe","rouges":12,"kaputt":0,"profile":15,"referenz":true}
 ```
+
+## Rejeu au EXPRESS 31m + interrupteurs EIN de la prod (37 cles) — interrupteurs EIN au banc : 37 clés (@c600df34a1) — par le chef M2.chef-profils, 16:36Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
+- `tl-f-css.rouge.test.js` (vitest) : code 1, rouge ; Tests 8 failed | 6 passed (14)
