@@ -18,7 +18,7 @@ import { abteilungKonvId, partnerAus } from "../chat/logic.js";
 import TeamFil from "./TeamFil.jsx";
 import { unterSchirmZiel } from "./teamUnterSchirm.js";
 // MA-13 : le plein écran de Team au bureau (ordre de Wilfrid : « il faut également le vollbild modus »)
-import { useTeamVollbild } from "./TeamVollbild.jsx";
+import { useTeamVollbild } from "./useTeamVollbild.js";
 
 // B1-r4 (consigne 5) : les sous-écrans de B2 (claude/ma-design-b2 eb4c056640, ACCEPTÉ) par import STATIQUE.
 import MaTeamUnterSchirm from "../maTeamB2/MaTeamUnterSchirm.jsx";

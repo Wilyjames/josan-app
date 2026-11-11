@@ -54,7 +54,7 @@ describe("Team MA · Vollbild (bureau)", () => {
     expect((b1.match(/useTeamVollbild\(/g) || []).length).toBe(1);
   });
   it("④ la borne du plein écran est CELLE du deux-colonnes de Team (1024), et le choix tient pour la session de l'onglet", () => {
-    const v = readFileSync(join(M, "TeamVollbild.jsx"), "utf8");
+    const v = readFileSync(join(M, "useTeamVollbild.js"), "utf8");   // F22b : le hook a quitté TeamVollbild.jsx, mêmes attendus
     expect(v).toContain('const BUREAU = "(min-width: 1024px)"');
     expect(readFileSync(join(M, "TeamMaB1.jsx"), "utf8")).toContain('const BREIT = "(min-width: 1024px)"');
     expect(v).toContain("sessionStorage");
