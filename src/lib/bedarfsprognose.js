@@ -92,7 +92,7 @@
 //  AUCUNE ÉCRITURE. « Une simulation ne modifie pas le réel » (§8). Ce fichier
 //  est pur : pas de React, pas d'I/O, pas de `Date.now()` implicite.
 // ============================================================
-import { isoDay, dayDate, isoWeek, revDate } from "./dates.js";
+import { isoDay, dayDate, isoWeek, isoJahr, revDate } from "./dates.js";   // T-01 (suite) : l'année ISO vient de la même autorité que le numéro
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel } from "./funktionen.js";
@@ -173,13 +173,11 @@ function verfAmTag(verf, maId, iso) {
 //  s'accorde avec `isoWeek` (meme regle que `lib/dokument/suche.js`). Le champ
 //  `kw` rendu a l'ecran ne change pas : il porte toujours le numero nu.
 // ------------------------------------------------------------
-/** L'annee ISO d'un jour : celle de son jeudi. */
-function isoJahr(d) {
-  const t = new Date(d);
-  t.setHours(0, 0, 0, 0);
-  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
-  return t.getFullYear();
-}
+//  T-01 (suite) · la copie privee est retiree : elle lisait l annee sur les
+//  champs LOCAUX quand `isoWeek`, juste a cote, lit le calendrier de Berlin.
+//  A l ouest de UTC la clef `2025-01` nommait la semaine de `2026-01`, et deux
+//  semaines distinctes se rangeaient sous la meme clef. C est la jumelle d
+//  `isoWeek` dans `dates.js` qui repond. Une regle, un fabricant.
 /** `2026-52` — l'ordre lexicographique y est l'ordre du calendrier. */
 const kwSchluessel = (d) => `${isoJahr(d)}-${String(isoWeek(d)).padStart(2, "0")}`;
 

@@ -96,7 +96,7 @@
 //  CE FICHIER EST PUR : aucune I/O, aucun `new Date()`. C'est l'écran qui
 //  appelle la porte `lib/dokument/ablage.js`.
 // ============================================================
-import { DAYS_S, isoDay, isoWeek, revDate } from "./dates.js";
+import { DAYS_S, isoDay, isoWeek, isoJahr, revDate } from "./dates.js";   // T-01 (suite) : l'année ISO vient de la même autorité que le numéro
 // 30.09.2026 · P5 — DEUX IMPORTS MORTS, RETIRÉS. `parseHM` et `pauseMinFor`
 // venaient de la version d'avant la réécriture : depuis, la pause est la
 // règle de `lib/lnwMaterial.js#pauseMinuten` et l'heure celle d'`istEinsatz`.
@@ -204,13 +204,13 @@ const alsDatum = (x) => revDate(x);
 const tagePlus = (d, n) => { const t = new Date(d); t.setDate(t.getDate() + n); t.setHours(0, 0, 0, 0); return t; };
 const spanneTage = (a, b) => Math.round((tagePlus(b, 0) - tagePlus(a, 0)) / 86400000) + 1;
 
-/** L'année ISO d'une date : celle du JEUDI de sa semaine. Sans cette règle, le
- *  31.12 tombe dans la semaine 1 de l'année suivante et l'étiquette ment. */
-function isoJahr(d) {
-  const t = tagePlus(d, 0);
-  t.setDate(t.getDate() + 3 - ((t.getDay() + 6) % 7));
-  return t.getFullYear();
-}
+//  T-01 (suite) · L'ANNÉE ISO SE LIT SUR LE MÊME CALENDRIER QUE LE NUMÉRO.
+//  Ce module avait sa copie privée d'`isoJahr`, écrite sur les champs LOCAUX,
+//  alors que son voisin `isoWeek` lit le calendrier de Berlin : à l'ouest de
+//  UTC, le lundi 29.12.2025 — KW 1 de 2026 — s'étiquetait 2025, et la pièce
+//  contractuelle portait une année que son propre numéro de semaine dément.
+//  La copie est retirée ; c'est la jumelle d'`isoWeek` dans `dates.js` qui
+//  répond. Une règle, un fabricant.
 
 /** `TT.MM.JJJJ` — l'écriture allemande d'une pièce contractuelle. Fixe, et pas
  *  celle de la locale : un justificatif signé ne change pas de format parce que
