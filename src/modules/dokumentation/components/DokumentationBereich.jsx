@@ -42,7 +42,7 @@ import {
   LEER_TEXT,
 } from "../logic.js";
 import { dokumentationRepository, hatBuch } from "../repository.js";
-import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT } from "../logic.js";
+import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel, OHNE_NETZ_TEXT } from "../logic.js";
 import { SCHWELLEN } from "../regeln.js";
 import { hatRecht } from "../../../lib/rechte.js";
 
@@ -105,16 +105,16 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     schreibRechte: schreibRechte || null,
     fokus: clean(fokus), mitVerlauf, mitBildern,
   });
-  const zuruecksetzen = () => setVorschau(null);
+  const [lauf] = useState(() => ({ vorschau: letzteAnfrage(), archiv: letzteAnfrage() })); const zuruecksetzen = () => { lauf.vorschau.neu(); setVorschau(null); };   // rev-dokumentation 3 : changer le choix périme l'aperçu EN ROUTE
 
   const anzeigen = async () => {
-    if (!gewaehlt) return;
-    setBusy("vorschau");
+    if (!gewaehlt) return; if (typeof navigator !== "undefined" && navigator.onLine === false) { zuruecksetzen(); sagen(OHNE_NETZ_TEXT, "warn"); return; }   // rev-dokumentation 14 (parcours 088-1) : hors ligne, aucune pièce — elle « belegt » ce qui n'a pas été lu
+    setBusy("vorschau"); const meinLauf = lauf.vorschau.neu();
     try {
       const r = await dokumentationRepository.zusammenstellen(gemeinsam());
       // Wortlaut 191 : le document ENTIER (le même objet que le PDF) est montré,
       // et sa clé dit pour quel choix ; télécharger et envoyer s'ouvrent après.
-      setVorschau({
+      if (lauf.vorschau.gilt(meinLauf)) setVorschau({   // rev-dokumentation 3 : la réponse d'un choix quitté ne s'affiche plus
         schluessel: vorschauSchluessel(wahl()),
         // 23.09.2026 (Gate Sweep ⑦) — la clef de l'ENVOI de cette pièce,
         // frappée avec l'aperçu qui l'autorise (Wortlaut 191) : un second
@@ -137,7 +137,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
         auffaelligkeiten: (r.buch && r.buch.auffaelligkeiten ? r.buch.auffaelligkeiten.length : 0),
         offen: (r.buch && r.buch.offen ? r.buch.offen.length : 0),
       });
-    } catch (e) { sagen(e.message, "err"); }
+    } catch (e) { if (lauf.vorschau.gilt(meinLauf)) sagen(e.message, "err"); }
     setBusy("");
   };
 
@@ -228,7 +228,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   const [archiv, setArchiv] = useState([]); const [archivFehler, setArchivFehler] = useState(false);   // G6 / 21 F11 : une lecture tombée n'est pas une archive vide
   const ladeArchiv = () => {
     if (!abteilungId) return;
-    dokumentationRepository.archivListe({ abteilungIds: [abteilungId], drole }).then((l) => { setArchivFehler(false); setArchiv(l || []); }).catch(() => { setArchiv([]); setArchivFehler(true); });
+    const meinLauf = lauf.archiv.neu(); dokumentationRepository.archivListe({ abteilungIds: [abteilungId], drole }).then((l) => { if (!lauf.archiv.gilt(meinLauf)) return; setArchivFehler(false); setArchiv(l || []); }).catch(() => { if (!lauf.archiv.gilt(meinLauf)) return; setArchiv([]); setArchivFehler(true); });   // rev-dokumentation 3 : seule la DERNIÈRE lecture (l'Abteilung choisie) remplit le tableau
   };
   useEffect(() => { ladeArchiv(); }, [abteilungId]); // eslint-disable-line react-hooks/exhaustive-deps
   //  23.10.2026 — la piece d archive se REGARDE. Elle tombait dans le dossier
@@ -390,8 +390,8 @@ export default function DokumentationBereich({ drole = "", akteur = "",
                 {sommaire.map((a) => <a key={a.anker} href={"#dok-" + a.anker}>{a.titel}</a>)}
               </div>
             </div>)}
-          {vorschau.abschnitte.map((a) => (
-            <div key={a.titel} className="kf-item">
+          {vorschau.abschnitte.map((a, i) => (
+            <div key={abschnittSchluessel(a, i)} className="kf-item">
               <div className="kf-item-h">
                 <b className="kf-item-t">{tt(a.titel)}</b>
                 <span className="grow" />
@@ -621,15 +621,15 @@ export function DokumentAnsicht({ dok }) {
 //  joue aucun. Le markup est celui d'avant, a la lettre.
 // ============================================================
 export function ArchivTabelle({ archiv = [], oeffnen = () => {} }) {
-  return (
+  const [alle, setAlle] = useState(false); return (   // rev-dokumentation 12 : au-delà de 40 pièces, le tableau le DIT et ouvre le reste
     <div className="tbl-wrap ts-karten"><table className="tbl tbl-karten">
       <thead><tr><th>{tt("Nummer")}</th><th>{tt("Version")}</th><th>{tt("Zeitraum")}</th><th>{tt("Fassung")}</th><th>{tt("Erstellt am")}</th><th>{tt("Erstellt von")}</th><th>{tt("Stand")}</th><th>{tt("Geändert")}</th><th></th></tr></thead>
-      <tbody>{archiv.slice(0, 40).map((e) => (
+      <tbody>{archiv.slice(0, alle ? archiv.length : 40).map((e) => (
         <tr key={e.id}>
           <td className="tnum" data-lbl={tt("Nummer")}>{e.nummer}</td><td className="tnum" data-lbl={tt("Version")}>{e.version}</td>
           <td data-lbl={tt("Zeitraum")}>{tt(PERIODE_LABEL[e.art] || e.art)} {e.schluessel}{e.fokus ? " · " + e.fokus : ""}</td>
           <td data-lbl={tt("Fassung")}>{e.variante === "kunde" ? tt("für den Auftraggeber") : e.variante === "ohneBetraege" ? tt("Fassung ohne Beträge") : "—"}</td>
-          <td data-lbl={tt("Erstellt am")}>{tagLabel(String(e.erstelltAm || "").slice(0, 10))}</td><td data-lbl={tt("Erstellt von")}>{rolleWort(e.von)}</td>
+          <td data-lbl={tt("Erstellt am")}>{tagLabel(berlinTagVon(e.erstelltAm) || String(e.erstelltAm || "").slice(0, 10)) /* mod-dokumentation 9 : le jour de Berlin, pas celui d'UTC */}</td><td data-lbl={tt("Erstellt von")}>{rolleWort(e.von)}</td>
           <td data-lbl={tt("Stand")}>{e.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</td>
           <td className="fns" data-lbl={tt("Geändert")}>{(e.unterschied || []).join(" · ")}</td>
           {/* 16.10.2026 · BUGS-947 S117-5 — DEUX MANQUES DIFFERENTS DISAIENT
@@ -642,7 +642,7 @@ export function ArchivTabelle({ archiv = [], oeffnen = () => {} }) {
           <td>{e.dateiId
             ? <button className="btn-ghost sm" onClick={() => oeffnen(e)}>📄 {tt("Öffnen")}</button>
             : <span className="fns">{e.dateiFehler ? tt("Speichern fehlgeschlagen") : tt("Datei nicht mehr im Speicher")}</span>}</td>
-        </tr>))}</tbody>
+        </tr>))}</tbody>{!alle && archiv.length > 40 && <tfoot><tr><td colSpan={9} className="fns">{tt("Die neuesten 40 von")} {archiv.length} {tt("Dokumentationen")} · <button className="btn-ghost sm" onClick={() => setAlle(true)}>{tt("Alle anzeigen")}</button></td></tr></tfoot>}
     </table></div>
   );
 }

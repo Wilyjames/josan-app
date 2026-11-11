@@ -41,6 +41,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { balayen, modulVon, wachenVon } from "../gardes/gate-sweep.mjs";
 import { nacktAlle } from "../gardes/g8-bildschirm-je-tuer.mjs";
+import { alsTextKompakt, registreLesen } from "./liens-format.mjs";
 
 export const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const ZIEL_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json";
@@ -6639,15 +6640,12 @@ export async function liensBerechnen(racine = RACINE) {
   return ergebnis;
 }
 
-/** L'écriture du registre : un lien par ligne, pour que le diff se lise. */
+/** L'écriture du registre : forme 2 de liens-format.mjs (un lien, un lecteur, une liste par ligne ;
+ *  chaque lecteur écrit UNE fois). La forme 1 répétait la liste des lecteurs sous chaque lien :
+ *  59,8 Mo au train 30, pour 7,9 Mo des mêmes informations. `alsTextKompakt` relit ce qu'il écrit
+ *  et lève si le registre relu n'est pas celui-ci. Se relit par `registreLesen`, jamais par JSON.parse nu. */
 export function alsText(r) {
-  const teile = [];
-  for (const [k, v] of Object.entries(r)) {
-    if (k === "liens") teile.push(`  "liens": [\n${v.map((l) => "    " + JSON.stringify(l)).join(",\n")}\n  ]`);
-    else if (["portes", "fonctions"].includes(k)) teile.push(`  ${JSON.stringify(k)}: {\n${Object.entries(v).map(([a, b]) => "    " + JSON.stringify(a) + ": " + JSON.stringify(b)).join(",\n")}\n  }`);
-    else teile.push(`  ${JSON.stringify(k)}: ${JSON.stringify(v, null, 1).split("\n").join("\n  ")}`);
-  }
-  return "{\n" + teile.join(",\n") + "\n}\n";
+  return alsTextKompakt(r);
 }
 
 async function main(argv) {
@@ -7318,7 +7316,7 @@ export function ankerImCode(racine = RACINE) {
 
 /** La table de jeu, depuis le registre écrit et les jours écrits. */
 export function planBerechnen(racine = RACINE, registre = null, anker = null) {
-  const r = registre || JSON.parse(readFileSync(join(racine, ZIEL_REL), "utf8"));
+  const r = registre || registreLesen(join(racine, ZIEL_REL));
   const tage = drehbuchLesen(racine);
   const imCode = anker || ankerImCode(racine);
   // LES NOMS SIGNÉS DU 12.10. La coordination a signé un nom de domaine

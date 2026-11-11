@@ -91,14 +91,14 @@ describe("JOSAN-V2-F10 — le refus arrive AVANT la premiere destruction", () =>
   it("archive tronquee apres la photo : le geste refuse et n'a rien efface", async () => {
     await maisonPleine();
     TRONQUE.archiv = true;
-    await expect(werksReset("Admin", "master")).rejects.toThrow(/journal archiv/);
+    await expect(werksReset("Admin", "master")).rejects.toThrow(/^Werksreset abgebrochen: Der archivierte Verlauf übersteigt die Lesegrenze des Servers .* es wurde nichts gelöscht/);   // 11.11.2026 (audit diagnose-demo) : le refus se lit en allemand — le Master le voit en toast ; motif plus strict qu'avant (/journal archiv/)
     await maisonIntacte("archive tronquee");
   });
 
   it("fenetre vive tronquee apres la photo : meme refus, meme maison intacte", async () => {
     await maisonPleine();
     TRONQUE.live = true;
-    await expect(werksReset("Admin", "master")).rejects.toThrow(/fen.tre vive/);
+    await expect(werksReset("Admin", "master")).rejects.toThrow(/^Werksreset abgebrochen: Der aktuelle Verlauf übersteigt die Lesegrenze des Servers .* es wurde nichts gelöscht/);   // 11.11.2026 : idem (avant : /fen.tre vive/)
     await maisonIntacte("fenetre vive tronquee");
   });
 

@@ -414,6 +414,10 @@ function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` �
   return mobil;
 }
 
+// HOTFIX Team CSS 11.11 · point 3 (Wilfrid, capture d'Aufgaben : volet droit « Wähle einen Chat aus » vide, liste serrée) : ces
+// rubriques n'ouvrent RIEN dans la colonne du fil (Aufgaben, Anträge, Anforderungen mènent à leurs écrans) — au bureau la liste
+// prend toute la largeur (kommRahmen.css, data-ohne-faden), le fil d'avant ne reste plus à côté sans rapport.
+const OHNE_FADEN = ["aufg", "antr", "outbox", "outboxVerwalten"];
 const MARKE_KEY = "komm.team.ungelesen-markiert";
 const WAND_KEY = "komm.team.wand";
 // 09.11 · KOMM-12 (Wilfrid) : un fond PAR conversation, de CET appareil ; sans choix, le fond général (Einstellungen)
@@ -1152,7 +1156,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   return (
     <div className="teamapp" id="komm-maquette" ref={rahmen} data-anker="team.chat" onKeyDown={kopfTaste} style={wandJetzt !== WALLS[0] ? { "--wallc": wandJetzt } : undefined}>
       <div className="shell">
-        <div className="app" id="app" data-view={ansicht} data-kopf={kopfAus ? "zu" : "auf"}>
+        <div className="app" id="app" data-view={ansicht} data-kopf={kopfAus ? "zu" : "auf"} data-ohne-faden={OHNE_FADEN.includes(panel) ? "" : undefined}>
           <nav className="rail" id="rail" aria-label={tt("Bereiche")}>
             {rb("chats", "Chats", chatsU ? <span className="c">{chatsU}</span> : null)}
             {rb("bell", "Benachrichtigungen", null, "Meldungen")}   {/* 10.11 « trop espacé » : onglets de 88 px — le nom court sur l'onglet, le complet pour la lecture d'écran */}
