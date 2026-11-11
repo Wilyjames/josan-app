@@ -1,48 +1,129 @@
 # RAPPORT — M2.v18 (postes n°41–42) · preuves des parcours 086 à 100
 
-**Arbre jugé : 2a8b95bc09** (candidate du train 30, `origin/claude/coord-trains-27-28-pamhni`). Branche : `m2/v18-1111`, partie de cette tête.
-Je TROUVE et je PROUVE ; je ne corrige aucun fichier de l'app. Mes seuls fichiers : `docs/PREUVES-1111/NNN.md`, ce rapport, et des bancs neufs `src/__tests__/preuves-1111/`.
+**Arbre jugé : 2a8b95bc09** (candidate du train 30, `origin/claude/coord-trains-27-28-pamhni`) — « train 30 : artefacts refabriqués, bloc monat de notationRepository.stellungnahmeSpeichern, greffes après la 3.2 (lots A, B, F) ».
+Branche : `m2/v18-1111`, partie de cette tête. Je TROUVE et je PROUVE ; **je n'ai corrigé aucun fichier de l'app**. Mes seuls fichiers : `docs/PREUVES-1111/NNN.md` (15), ce rapport, et un banc neuf dans `src/__tests__/preuves-1111/`.
 
 ## Fait
 
-- Lu : `coord/bus-1111:PROTOCOLE.md`, `m2/chef-preuves-1111:CONSIGNE-PREUVES-1111.md` (avenants 1, 2, 3), `coord/uebergabe:CHEFS-1111/{groupe-7.md, REPRISE-PAR-A-1111.md, train-30.md, TETES-1111.md}`, `annuaire/A.md` du bus, et les 15 rapports `docs/PARCOURS-1111/086..100.md` sur leurs branches.
-- Dressé la liste des fautes des 15 parcours et, pour chacune, son état d'après les sources.
-- **D'ABORD l'ancestralité** (avenant 1 pt 3) : `git merge-base --is-ancestor <hash> 2a8b95bc09` pour chaque hash de correctif cité. 37 hashes testés.
-- Rejoué les 65 bancs `.rouge` des 15 parcours sur l'arbre jugé (un seul passage, worktree détaché @2a8b95bc09).
-- Essai des bancs sur la branche du correctif, un passage par branche (avenant 3 pt 2 : un essai par faute suffit ; les bancs d'une même branche partent ensemble — c'est le même essai, moins cher).
-- **P096-04 (BLOQUANTE) jugée en premier** : banc NEUF écrit, joué, verdict rendu. Voir `docs/PREUVES-1111/096.md`.
+1. Lu : `coord/bus-1111:PROTOCOLE.md`, `m2/chef-preuves-1111:CONSIGNE-PREUVES-1111.md` (avenants 1, 2, 3), `coord/uebergabe:CHEFS-1111/{groupe-7.md, REPRISE-PAR-A-1111.md, train-30.md, TETES-1111.md}`, `annuaire/A.md` et `annuaire/M1.md` du bus, les 15 rapports `docs/PARCOURS-1111/086..100.md` sur leurs branches.
+2. Dressé la liste des **80 fautes** des 15 parcours (n°, gravité, fichier:ligne) et, pour chacune, son état d'après les sources.
+3. **D'ABORD l'ancestralité** (avenant 1 pt 3) : `git merge-base --is-ancestor <hash> 2a8b95bc09` sur **44 hashes** de correctifs.
+4. Rejoué les **70 bancs** `.rouge` des 15 parcours sur l'arbre jugé, en **un seul passage** (worktree détaché @2a8b95bc09) : 196 tests, **63 fichiers rouges, 7 verts**. Ces 7 verts sont toute la matière des verdicts PROUVÉE.
+5. Essai des bancs **sur la branche du correctif, une passe par branche** : 19 branches, 19 passages. (Avenant 3 pt 2 : « un essai par faute sur la branche du correctif suffit » ; j'ai groupé les bancs d'une même branche en un seul `vitest run` — c'est le même essai, et bien moins cher. Aucune pré-preuve large.)
+6. **P096-04 (BLOQUANTE) jugée en premier**, banc NEUF écrit et joué, verdict envoyé à son propriétaire et à mon chef.
+7. Vérifié, pour chaque correctif hors du train 30, s'il est **dans le wagon déclaré** de sa branche (`REPRISE §4`). Trois écarts trouvés et signalés tout de suite.
 
 ## Ce que l'ancestralité a montré, et qui commande tout le reste
 
-Le train 30 (`train-30.md`) a fondu 26 branches. **Presque aucune des branches qui portent les correctifs des parcours 086–100 n'en fait partie** :
-- hors du train : `a/corr-verwaltung-1111` (096 : 8 fautes), `a/lot-c-sid-1111` (086, 091, 095, 098, 099, 100 : non prise, « K retravaille »), `a/rev-components-1111` (093-F2, non prise), `a/rev-dispoteam-1111`, `a/rev-notifications-1111`, `a/rev-datencenter-1111`, `a/rev-dokumentation-1111`, `a/rev-fuhrpark-1111`, `a/rev-unterkunft-1111`, `a/rev-ln-1111`, `a/rev-smart-1111`, `a/rev-abwesenheit-1111`, `a/corr-g3-divers-1111`, `a/rev-lib-1111`.
-- dans le train, mais à une tête PLUS ANCIENNE que le correctif (wagon pris « à la tête dite WAGON PRÊT ») : `rev-verlauf` @3804f57b8e (les correctifs P100-03 `0ac2191c4f` et P100-05 `2af3435417` sont postérieurs), `rev-statistik` @548967f091, `rev-notifications` @7c72f48c2e (P087-F4 `15b755d165` postérieur).
-- dans le train : `a/fix-planmerge-1111` @d868851dc4 (P091-1, BLOQUANT), `a/fix-lib-1111` @fbe3ab299d (P070-01/04/09/10, famille de P100-06/02/09/10), `a/rev-ma-design` @ee97bdcdd5 qui apporte `corr-antraege` @189766bac2 (P095-Q1), et le hash de P092-1 @57b0ae46c0.
+Le train 30 a fondu 26 branches (`train-30.md`). **Presque aucune des branches qui portent les correctifs de 086–100 n'en fait partie** :
+- **hors du train** : `corr-verwaltung` (096), `lot-c-sid` (086, 091, 094, 095, 098, 099, 100 — « non prise, K retravaille »), `rev-components` (093, 098), `rev-dispoteam` (087, 097), `rev-notifications` (087, 097), `rev-datencenter` (086), `rev-dokumentation` (088), `rev-fuhrpark` (099), `rev-unterkunft` (099), `rev-ln` (092), `rev-smart` (091), `rev-abwesenheit` (095), `corr-g3-divers` (093, 094), `rev-lib` (091, 094, 097, 100), `rev-statistik` (098), `lot-k-paie-reste` (098), `fix-styles` (092), `rev-papierkorb` (100), `rev-verlauf` (100) ;
+- **dans le train, mais à une tête ANTÉRIEURE au correctif** (wagon pris « à la tête dite WAGON PRÊT ») : `rev-verlauf` @3804f57b8e, `rev-statistik` @548967f091, `rev-notifications` @7c72f48c2e ;
+- **dans le train** : `a/fix-planmerge-1111` @d868851dc4 (P091-1, BLOQUANT), `a/fix-lib-1111` @fbe3ab299d (quatre fichiers du parcours 100), `rev-zeitbefund` @57b0ae46c0 (P092-1/2), `corr-antraege` @189766bac2 par `rev-ma-design` (P095-Q1), et deux corrections arrivées sous un autre nom : `dedd096b7` (P095-F5) et `c15f9ba24` (P099-01).
 
-C'est la leçon de M2.v01 confirmée sur 15 parcours de plus : sur la candidate, ce qui est rouge ne l'est pas parce qu'une correction fondue serait fausse, mais parce que la correction n'est pas encore fondue.
+C'est la leçon de M2.v01, confirmée sur 15 parcours de plus : **sur la candidate, aucune correction fondue ne s'est révélée fausse par accident ; les rouges sont des corrections pas encore fondues**. Les trois seules vraies ROUVERTES viennent toutes de `fix-lib`, c'est-à-dire du seul endroit où une correction fondue couvrait une autre faute que celle du parcours.
 
 ## Tableau de compte par parcours
 
-| parcours | fautes | dites corrigées | PROUVÉES | ROUVERTES | PAS DANS CE TRAIN | SANS BANC (écrit) | ouvertes | décisions |
+| parcours | fautes | dites corrigées | PROUVÉES | ROUVERTES | PAS DANS CE TRAIN | SANS BANC (banc écrit) | ouvertes | décisions |
 |---|---|---|---|---|---|---|---|---|
-| 096 | 10 | 8 | 0 | 0 | 8 | 0 (1 banc neuf écrit pour la bloquante ouverte) | 2 | 0 |
-| 086–095, 097–100 | — | — | — | — | — | — | — | *en cours, voir POINT D'ARRÊT* |
+| 086 | 2 | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
+| 087 | 6 | 6 | 0 | 0 | 6 | 0 | 0 (+1 part : F6 App.jsx) | 0 |
+| 088 | 1 | 1 | 0 | **1** (correction qui ne couvre pas le cas) | 1 | 0 | 0 | 0 |
+| 089 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 090 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| 091 | 6 | 3 | **1** (P091-1, BLOQUANT) | 0 | 2 | 0 | 2 | 1 (n° 31) |
+| 092 | 5 | 4 | **2** (P092-1, P092-2) | 0 | 2 | 0 | 1 | 0 |
+| 093 | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
+| 094 | 6 | 3 | 0 | 0 | 3 | 1 (non dû) | 3 | 0 |
+| 095 | 6 | 6 | **1** (F5) | **1** (F4, ne couvre pas le cas) | 5 | 0 | 0 | 0 (+2 questions) |
+| 096 | 10 | 8 | 0 | 0 | 8 | **1 banc neuf écrit** (P096-04) | 2 | 0 |
+| 097 | 5 | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
+| 098 | 8 | 5 | 0 | 0 | 5 | 0 | 2 | 1 (P098-5) |
+| 099 | 8 | 6 | **1** (P099-01) | 0 | 5 | 0 | 2 | 0 |
+| 100 | 11 | 8 | **1** (P100-02) **+ 1 moitié** (P100-06) | **2** (P100-09, P100-10) **+ 1 moitié** (P100-06) **+ 1** (P100-05, ne couvre pas le cas) | 4 | 0 | 2 | 1 (n° 31) |
+| **TOTAL** | **80** | **60** | **6 + 1 moitié** | **3 au sens strict + 3 « ne couvre pas le cas »** | **51** | **1 banc neuf** | **17 (+2 parts)** | **3** |
+
+Lecture du total : 60 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouvée (P100-06) + 2 ROUVERTES + 51 PAS DANS CE TRAIN. Les 20 autres fautes sont 17 ouvertes et 3 décisions.
+
+- **Les 6 PROUVÉES** : P091-1 (BLOQUANT, `planMerge`), P092-1, P092-2, P095-F5, P099-01, P100-02. Plus la part bloquante de P100-06.
+- **Les 3 ROUVERTES au sens strict** (correctif DANS l'arbre fondu, banc rouge) : P100-09, P100-10, et la seconde moitié de P100-06 — toutes trois issues de `a/fix-lib-1111`.
+- **Les 3 corrections qui ne couvrent pas le cas du rapport** (hash hors du train, mais banc rouge sur la branche qui le porte — 2ᵉ cas de ROUVERTE, CONSIGNE §4) : 088-1 (MAJEUR, Dokumentation hors ligne), P100-05 (MAJEUR, Verlauf en clés brutes), P095-F4.
+- **Deux fautes croyaient être ouvertes et sont en fait PROUVÉES** : P099-01 (corrigée par `c15f9ba24`, mod-fahrgemeinschaft, pas par la revue à qui elle était routée) et P100-02 (corrigée par `d724590fe` sous le n° P070-04). **Cinq fautes du 098** (1, 4, 6, 7, 8) sont corrigées depuis le relevé `groupe-7`, qui les dit toutes « ENVOYÉE ». **P096-03** aussi.
+- **Un banc rouge sur la branche de son correctif n'est pas toujours une faute** : P087-F1 est livrée **derrière l'interrupteur AUS `komm:antraege_ansicht`** (le banc ne peut verdir qu'après la bascule, geste de A) ; 086-1 et P095-F2 ont **deux parts sur deux branches** et ne peuvent verdir sur aucune des deux seule ; P091-5, P100-01 (n° 31) et P098-5 sont **rouges par décision**. Je l'écris pour que personne ne les reroute.
+
+## Écarts de wagon trouvés (signalés tout de suite, avenant 1 pt 3)
+
+| branche | wagon déclaré (`REPRISE §4`) | ce qui est au-delà | effet si rien ne change |
+|---|---|---|---|
+| `a/corr-g3-divers-1111` | 17aab2113b | **b4ce052e16** → P094-03, 04, 05 (3 MAJEURES Material) | « 2,5 » reste avalé en 25 sur trois écrans |
+| `a/rev-statistik-1111` | b566f39087 | **970706d35** → P098-4, 07, **08 (MAJEUR)** | « 1.234,50 » reste enregistré 1,23 € |
+| `a/lot-k-paie-reste-1111` | 9d7684a035 | **762f61378**, **0fe48b43f** → P098-**1 (MAJEUR paie)**, P098-6 | Stundensatz « -3 » reste accepté |
+| `a/corr-verwaltung-1111` | **PAS DE WAGON** | tout le 096, dont **0fc35729b** (P096-03) au-delà même de sa tête déclarée | les 8 fautes du 096 restent dehors |
+| `a/rev-lib-1111` | **PAS DE WAGON** | **50c7f2a8f7** → P100-07 (**BLOQUANT**, prouvé vert sur la branche) | une bloquante corrigée qui ne monte nulle part |
+| `a/rev-unterkunft-1111` | **PAS DE WAGON** | a808de09f1 → P099-06 (mineur) | « 5.5 l/100 km » reste |
+
+## Deux notes à verser au dossier du coordinateur
+
+1. **`REPRISE §6` est à corriger sur P100-06.** La note dit : « P100-06 = P070-01 … mon ancienne note *corrigé au train 30* était FAUSSE ». Mesuré : `ebcdcf446` (P070-01, `fix-lib`) **est** ancêtre de 2a8b95bc09, et les deux tests du banc qui portent la part BLOQUANTE sont **verts** (« HORS LIGNE : aucun cache du service worker n'est supprimé » ; « EN LIGNE : la règle du 03.11 tient »). Seule la seconde moitié (`src/lib/chunkFehler.js#chunkFehlerArt`, le texte qui doit nommer le réseau) reste rouge. La bloquante du train 30 est donc à moitié réglée, pas pas-réglée.
+2. **`src/lib/globalSuche.js:208-214` porte quatre fautes de la même règle** : P082-3, P085-2, P085-6 (toutes « REPRISE COORDINATEUR, a/fix-lib-3-1111 ») et **P090-01**, qui n'est inscrite nulle part parce que le parcours 090 a poussé après le relevé. Une seule garde (`ersteErlaubte(allow, "antr")`) les ferme toutes les quatre.
 
 ## Bancs joués (liste + codes nus)
 
-| passage | arbre / branche | fichiers | commande | code nu |
-|---|---|---|---|---|
-| P096-04, banc neuf | 2a8b95bc09 | `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` | `TZ=Europe/Berlin npx vitest run <fichier>` | **1** (rouge voulu : la faute est présente ; témoin ③ vert) |
-| bancs du parcours 096 | `a/corr-verwaltung-1111` @ba22cc43e (worktree détaché) | `src/__tests__/parcours-096-1111/` (3 fichiers, 6 tests) | `TZ=Europe/Berlin npx vitest run src/__tests__/parcours-096-1111/` | **0** |
+| passage | arbre / branche | fichiers | code nu |
+|---|---|---|---|
+| **arbre jugé**, les 15 parcours en un passage | 2a8b95bc09 | 70 fichiers, 196 tests → 63 rouges / 7 verts | **1** |
+| banc neuf P096-04 | 2a8b95bc09 | `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` | **1** (rouge voulu : 2 rouges, témoin ③ vert) |
+| a/corr-verwaltung-1111 | @ba22cc43e | 3 fichiers (096), 6 tests | **0** |
+| a/rev-datencenter-1111 | @76348b186 | 2 fichiers (086), 5 tests → 1 vert / 1 rouge | **1** |
+| a/rev-dispoteam-1111 | @9101e07cd | 5 fichiers (087, 097), 16 tests → 4 verts / 1 rouge (AUS) | **1** |
+| a/rev-chat-1111 | @00601bd7a | 1 fichier (087), 2 tests | **0** |
+| a/rev-notifications-1111 | @b380568c7 | 3 fichiers (087, 097), 8 tests | **0** |
+| a/rev-dokumentation-1111 | @0c9a1c5ec | 1 fichier (088), 2 tests → 1 rouge | **1** |
+| a/rev-smart-1111 | @7aeaf56ad | 1 fichier (091), 3 tests | **0** |
+| a/rev-ln-1111 | @ca1bc6619 | 1 fichier (092), 2 tests | **0** |
+| a/rev-components-1111 | @0e38ae696 | 1 fichier (093), 2 tests | **0** |
+| a/corr-g3-divers-1111 | @28c8e4967 | 6 fichiers (093, 094), 12 tests | **0** |
+| a/rev-fuhrpark-1111 | @56830d528 | 3 fichiers (099), 8 tests | **0** |
+| a/rev-unterkunft-1111 | @7340032ea | 1 fichier (099), 2 tests | **0** |
+| a/rev-verlauf-1111 | @f8dad9fd5 | 2 fichiers (100), 7 tests → 1 vert / 1 rouge | **1** |
+| a/rev-papierkorb-1111 | @e9214d3a6 | 1 fichier (100), 3 tests | **0** |
+| a/rev-abwesenheit-1111 | @c62a4b5a2 | 1 fichier (095), 2 tests | **0** |
+| a/rev-lib-1111 | @1af4f418f | 5 fichiers (091, 094, 097, 100), 25 tests → 2 verts / 3 rouges | **1** |
+| a/lot-c-sid-1111 | @95bb9d46d | 12 fichiers (086, 091, 094, 095, 098, 099, 100), 34 tests → 3 verts / 9 rouges | **1** |
+| a/fix-styles-1111 | @8886bbb4b | 1 fichier (092), 1 test | **0** |
+| a/rev-statistik-1111 | @75a62f298 | 3 fichiers (098), 6 tests | **0** |
+| a/lot-k-paie-reste-1111 | @e9eedd513 | 2 fichiers (098), 7 tests | **0** |
+| a/rev-components-1111 (098) | @0e38ae696 | 1 fichier (098-5), 3 tests → 2 rouges (par décision) | **1** |
+
+Les 10 rouges NEUFS du banc entier du train 30 (avenant 2) ne sont pas comptés : ce ne sont pas des fautes des parcours, et je ne les route pas.
 
 ## Bancs neufs écrits (mes fichiers)
 
-- `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` — P096-04, BLOQUANT sur un monde neuf. Affirme le comportement juste, donc rouge tant que la faute est ouverte.
+- `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` — P096-04, BLOQUANT sur un monde neuf. Affirme le comportement juste (donc rouge tant que la faute est ouverte) : ① `getViele` relit la ligne avant de marquer une clé `eigen` ; ② un refus 42501/403 de la porte des parts n'est pas le dernier mot quand la ligne est écrivable ; ③ témoin vert — le repli symétrique LIGNE → PART (`kvEigen.js#teilRueckfall`, K08.3b) existe et est câblé. Écrit par analogie avec les deux bancs voisins du même sujet déjà dans l'arbre (`cockpit-k08/k08-3b-…-client.test.js`, `w4/r355-eigen-viele-client.test.js` ⑤), parce que la faute vit dans une orchestration qu'aucune fonction exportée ne couvre.
+
+## Messages envoyés sur le bus
+
+| id | à | sujet |
+|---|---|---|
+| `20261111T093502Z-M2_v18-A_l-supakv-3mue` | A.l-supakv | FAUTE P096-04 (BLOQUANT monde neuf), banc neuf rouge |
+| `20261111T093532Z-M2_v18-M2_chef-preuves-lic8` | M2.chef-preuves | VERDICT P096-04 |
+| `20261111T093534Z-M2_v18-M1_r29a-bq29` | M1.r29a | P096-03 hors hash vert + corr-verwaltung SANS WAGON |
+| `20261111T094046Z-M2_v18-M1_r25-bc31` | M1.r25 | P094-03/04/05 hors du wagon 17aab2113b |
+| `20261111T094252Z-M2_v18-M1_c-projekte-4pgw` | M1.c-projekte | FAUTE 088-1, la correction ne couvre pas le cas |
+| `20261111T095038Z-M2_v18-A_l-p030-drim` | A.l-p030 | FAUTE P100-09 et P100-10 ROUVERTES + P090-01 (même règle) |
+| `20261111T095040Z-M2_v18-A_l-perf-f07g` | A.l-perf | FAUTE P100-06 seconde moitié (`chunkFehler.js`) |
+| `20261111T095117Z-M2_v18-A_l-horsligne-fn8p` | A.l-horsligne | P100-07 (BLOQUANT) prouvée mais rev-lib sans wagon |
+| `20261111T095125Z-M2_v18-M1_c-durch-mj5t` | M1.c-durch | FAUTE P100-05, la correction ne couvre pas le cas |
+| `20261111T095211Z-M2_v18-M1_c-stat-bagw` | M1.c-stat | P098-4/07/08 hors du wagon b566f39087 |
+| `20261111T095213Z-M2_v18-M1_lot-k-l7q9` | M1.lot-k | P098-1/6 hors du wagon 9d7684a035 |
+| `20261111T095215Z-M2_v18-A_u-app2-6and` | A.u-app2 | FAUTE P095-F4, banc rouge sur lot-c @95bb9d46d |
 
 ## Tête jugée
 
-`2a8b95bc09` — « train 30 : artefacts refabriqués, bloc monat de notationRepository.stellungnahmeSpeichern, greffes après la 3.2 (lots A, B, F) ».
+`2a8b95bc09`.
 
 ## POINT D'ARRÊT
 
-Parcours 096 jugé (la BLOQUANTE P096-04 d'abord, comme demandé). Rejeu des 65 bancs des 15 parcours sur l'arbre jugé en cours ; essais par branche de correctif à suivre, puis les 14 autres fichiers `docs/PREUVES-1111/`.
+**Passage train 30 fini, attend le train suivant.** Les 15 parcours (086–100) sont jugés sur cette tête ; les 15 fiches `docs/PREUVES-1111/086..100.md` sont écrites ; les 12 messages sont partis.
+Au réveil sur l'INFO « TRAIN 30 en prod @<tête> » : `git merge <tête>` (jamais rebase), puis rejeu du **delta seulement** — les « PAS DANS CE TRAIN » (51), les ROUVERTES (P100-09, P100-10, P100-06), les trois « ne couvre pas le cas » (088-1, P100-05, P095-F4) et les fautes dont les fichiers ont changé (`git diff --name-only 2a8b95bc09 <nouvelle tête>`). Un train express 30b « hotfix Team CSS » est annoncé juste après (avenant 1 pt 5) : deux deltas à rejouer de suite, les têtes viendront du chef.
+Rien n'est en cours hors de git. Pas de chaîne de battement.
