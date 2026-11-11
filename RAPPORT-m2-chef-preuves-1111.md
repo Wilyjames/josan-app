@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 22:36Z — prod cb69b5f7e8 (express 32k) rejouée (DELTA-32k.md) : 320 PROUVÉES / 0 ROUVERTE / 108 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Sceaux morts : relu CONFORME (22:20Z, bus …2uoc) ; écran 11-26 réservé à A. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32k_full.txt). Un BANK_TMP neuf PAR banc.
+12.11 23:20Z — prod 34e8932e3e (express 32l/m/n) rejouée (DELTA-32n.md) : 327 PROUVÉES / 0 ROUVERTE / 105 pas dans ce train / 17 non tranchables / 91 ouvertes (dont PRÊTE-AUS) / 14 décisions = 554. Seul vivant : le chef. Ouvert : banc p027-team-einsatzleiter à adapter (barre repliée) ; 2 fautes neuves ba-10 à décider par M2. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32n_full.txt). Un BANK_TMP neuf PAR banc.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -329,3 +329,11 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - Rejeu ciblé de 148 bancs (DELTA-32k.md) : aucun changement de couleur, 0 régression ; banc entré 5/5.
 - Sceaux : la branche de M2.sceaux, recalée @980a258f9c sur cb69b5f7e8, est vérifiée (12 fichiers, BEWEIS identiques à la relecture).
 - Compte inchangé : **320 / 0 / 108 / 17 / 93 / 16 = 554**.
+
+## Express 32l/m/n EN PROD (34e8932e3e) — 23:20Z
+
+- Rejeu complet de 402 bancs (DELTA-32n.md). 0 régression.
+- 1 banc vert → rouge (p027-team-einsatzleiter-browser) : le hotfix Team replie la barre au bureau, et le banc ne la déplie pas. Contrôle local en dépliant d'abord : P027-2 et P027-5 verts. Le banc est à adapter.
+- +7 PROUVÉES : 050-F8, P083-F2, P098-5, P037-F6, 068-F4, P008-3, P020-F3. 060-F3 passe PRÊTE-AUS.
+- 2 fautes neuves hors compte, rouges (M1.ba-10) : signalées à M2.
+- Compte : **327 / 0 / 105 / 17 / 91 / 14 = 554**.
