@@ -901,6 +901,32 @@ export const ENTSCHEIDUNG_ANKER = Object.freeze({
 });
 
 // ------------------------------------------------------------
+//  P032-3 · 11.11.2026 — L'ONGLET QUI PORTE LA TÂCHE (écran LN).
+//  L'écran LN a treize onglets ; l'ancre de `ln_fehlt` / `ln_abgelehnt`
+//  (`teamleiter-ln-anfordern`, ci-dessus) est au registre mais aucun élément
+//  ne la rend, et `ln_ruecklauf_zu_pruefen` n'en a pas : « Erledigen » depuis
+//  la bande de l'écran LN ne bougeait rien. Cette table dit, pour chaque
+//  règle dont la cible est `ln`, l'onglet où la tâche se traite — les noms
+//  sont ceux de `LN_BEREICHE[].segs` (modules/ln/lnBereiche.js), le banc les
+//  relit. Une règle absente vaut `null` : l'écran reste où il est.
+//  Rien n'est retiré : l'ancre et la vue restent celles d'avant.
+// ------------------------------------------------------------
+export const ENTSCHEIDUNG_REITER = Object.freeze({
+  ln_ruecklauf_zu_pruefen: "postfach",
+  ln_scan_ohne_zuordnung: "postfach",
+  ln_freigabe_ohne_empfaenger: "postfach",
+  ln_unterschrift_fehlt: "postfach",
+  ln_zuordnung_abweichung: "postfach",
+  ln_abgelehnt: "offen",
+  ln_fehlt: "zeitraum",
+});
+/** L'onglet de l'écran cible où la règle se traite, ou `null`. */
+export function reiterFuer(regel) {
+  const k = text(regel);
+  return Object.prototype.hasOwnProperty.call(ENTSCHEIDUNG_REITER, k) ? ENTSCHEIDUNG_REITER[k] : null;
+}
+
+// ------------------------------------------------------------
 //  LA LECTURE D'UN OBJET DE SOURCE.
 //
 //  Les huit listes existantes portent des formes différentes — des chaînes
