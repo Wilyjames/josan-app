@@ -55,3 +55,5 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 | 11.11 09:12Z | manifeste de production réécrit | vergleich 0 ; ausstehend : reste 030100 (hors prod) et 106200 ; poussé b8f4157fed |
 | 11.11 09:26Z | EXPRESS 30b poussé et déployé (deploy:beide, code 0) | coord/train-ecrans-5 b8f4157fed → fddbebab1e : hotfix Team CSS a/u-styles-hotfix-1111 @1ec0d6070a ; 3 URL à 200, index-CpRxIrCa.js ; aucune migration |
 | 11.11 09:17Z | rappel programmé 19:00Z | pose de 20261111106200 en prod hors heures de travail |
+| 11.11 09:33Z | doublons (ordre de Wilfrid relayé par M2) | 0 doublon sur A ; 11 anciennes sessions lib/qualité archivées par A (les chefs ne peuvent pas archiver) |
+| 11.11 09:53Z | ordre de Wilfrid 09:50Z : M1 transmet toutes ses fenêtres à M2 | PROTOCOLE §9 écrit ; URGENT à M1 (…qkcv) et M2 (…06f6) ; relève attendue sur m1/releve-m1-1111 pour 10:15Z ; adresses M1.* gardées, sessions sur le compte M2 |
