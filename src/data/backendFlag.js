@@ -372,3 +372,5 @@ let lesungGestartet = false; let letzteKarte = null;
 function lesungMerken() { lesungGestartet = true; }
 export function konfigAusstehend() { return !konfig && lesungGestartet; }
 export function konfigZuletzt() { return letzteKarte; }
+// audit-1111 L02 : lohn.js reçoit le lecteur des interrupteurs de paie (`lohn:netminutes_24h_null`, AUS par défaut).
+import { lohnSchalterLeserSetzen } from "../lib/lohn.js"; lohnSchalterLeserSetzen(schalterAn);
