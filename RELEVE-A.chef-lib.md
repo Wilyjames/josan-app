@@ -212,3 +212,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - p030, f12, f22b : déjà au train (seul le RAPPORT devance). perf : WIP de mesure seulement. f47-f94 : attend rev-fuhrpark.
 - Ouverte : A.q-seed session_016ocQJYJkxp7fymoZ2JCQFp (opus-5-5), prompts-1111/p-qseed.txt (174 bancs indirects ; 6992f0be9 sort par revert sauf preuve).
 - f19 en pause (inactive, reste P083-F1, revue planung, D1-D3 dates.js). Actives : revue-b, q-waechter, q-seed.
+- 16:27Z : SYNC à A (…k8d4) — prod 31n @fe43e3832f ; 5 rendus prêts, aucun au train, tous merge-tree propres ; 3 à archiver.
