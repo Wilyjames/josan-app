@@ -12,7 +12,7 @@ import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { fahrerHinweise, hinweisNotiz } from "../fahrerHinweise.js";
 import { tt } from "../../../i18n.js";
-import { euro, clean, tsLabel } from "../../../lib/format.js";
+import { euro, clean, tsLabel } from "../../../lib/format.js"; import { geraeteZeitHinweis } from "../geraeteZeit.js"; // S-FLOTTE-10b
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
   genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben, anfrageZeitpunkt, freigabeStand, fahrtenDerAnfrage, fahrtenText, fahrtenFreigabeAbweichung } from "../logic.js";
@@ -308,7 +308,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             : plausi.stufe === "ungewoehnlich" ? "orange" : "grau")}
           title={plausi.punkte.map((p) => "• " + tt(p.grund)).join(String.fromCharCode(10))}>
             {tt(PLAUSI_WORT[plausi.stufe])}</span>}
-        <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
+        <span className="kf-item-d">{tsLabel(a.createdAt)}{geraeteZeitHinweis(a, tt) && <em className="kf-klein" data-anker="kraftstoff.anfrage-geraetezeit">{` · ${geraeteZeitHinweis(a, tt)}`}</em>}</span>
       </div>
       {offen && plausi.punkte.length > 0 &&
         <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
