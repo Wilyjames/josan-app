@@ -71,7 +71,7 @@ afterEach(() => {
 async function photoAlt() { const p = await sammleBackup(); p.keys["state:projekte"] = [{ id: "pr0", name: "P-PRJ-ALT" }]; return p; }
 const ergebnis = (p) => p.then((x) => x, (x) => x);
 const geschriebenAusFoto = (photo) => GESCHRIEBEN.filter((k) => Object.keys(photo.keys).includes(k));
-function tot(key) { delete MEM[key]; versionVergessen(key); KAPUTT.set(key, 401); GESCHRIEBEN = []; }
+function tot(key) { delete MEM[key]; versionVergessen(key, false); KAPUTT.set(key, 401); GESCHRIEBEN = []; }
 
 describe("H3 tour 6 · le filet jugé au moment de la lecture", () => {
   const FAMILLES = [
