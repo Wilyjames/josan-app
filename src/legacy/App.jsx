@@ -5599,7 +5599,7 @@ function Dispo(props){
           file ; elle ouvre la chose trouvée (Akte, Personalakte, dossier) et
           passe la phrase à Josan quand rien ne répond. */}
       {tastenBlatt&&<Tastenblatt allow={allow} onClose={()=>setTastenBlatt(false)}/>}
-      {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
+      {sucheOpen&&<GlobalSearch papierkorbLesbar={darfPapierkorbLesen(drole)} data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
         schirme={[...NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp}))),...(darfPapierkorbLesen(drole)&&allow.includes("dokumente")?[{view:"dokumente",label:"Papierkorb (gelöschte Einträge)",gruppe:"PERSONAL"}]:[])]}   /* 050-F8 (Lot C f103c67cd0, forme M2) : la loupe mène au Papierkorb celui qui peut le lire — aucun droit touché */
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
