@@ -171,7 +171,7 @@ export function beifahrerPlan(e = {}) {
   const x = e && typeof e === "object" ? e : {};
   const week = x.week;
   if (!week || !Array.isArray(week.blocks) || !week.monday) return { gelesen: false, saetze: [], ungelesen: [] };
-  const heute = txt(x.jetzt).slice(0, 10) || isoDay(new Date());
+  const heute = (txt(x.jetzt).length > 10 ? isoDay(new Date(txt(x.jetzt))) : "") || txt(x.jetzt).slice(0, 10) || isoDay(new Date());   // MOD-SMART 11.11 : un instant se lit au jour d'ICI (comme `datumVon`), pas au jour UTC de sa chaîne
   const datumVon = (d) => isoDay(dayDate(week.monday, d)) || "";
   const offen = (d) => { const t = datumVon(d); return !!t && t >= heute; };
   const saetze = [];

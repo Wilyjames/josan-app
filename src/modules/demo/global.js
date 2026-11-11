@@ -19,7 +19,7 @@
 //     personnes connectées ». Sauvegarde COMPLÈTE d'abord, puis :
 //     la CONFIGURATION reste, les SAISIES d'exploitation partent.
 // ============================================================
-import { sGet, sSet, sGetPraefix, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js"; import { ersetzenMitLoeschGeste } from "../../lib/dokument/loeschGeste.js"; import { h3WerksResetVorher, h3MischSicher } from "./werksResetSicher.js";   // H3 · tour 5 : les magasins mixtes (werksResetSicher.js)
+import { sGet, sSet, sGetPraefix, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js"; import { ersetzenMitLoeschGeste } from "../../lib/dokument/loeschGeste.js"; import { h3WerksResetVorher, h3MischSicher } from "./werksResetSicher.js"; import { fileindexIds } from "../../lib/fileindex.js";   // H3 · tour 5 : les magasins mixtes (werksResetSicher.js)
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "../../lib/roles.js";
@@ -188,7 +188,7 @@ async function demoWeltFotografieren(akteur) {
     const v = await sGet("chat:konv:" + konvId, null);
     if (v != null) { await sSet("demo:chat:konv:" + konvId, tief(v)); kopierteDateien++; }
   }
-  for (const fileId of (await sGet("state:fileindex", [])) || []) {
+  for (const fileId of fileindexIds(await sGet("state:fileindex", []))) {   // 11.11.2026 (audit diagnose-demo) : l'index a porté des objets { id, name } — « file:[object Object] » n'atteignait aucun fichier
     const v = await sGet("file:" + fileId, null);
     if (v != null) { await sSet("demo:file:" + fileId, tief(v)); kopierteDateien++; }
   }
@@ -557,7 +557,7 @@ export async function demoRaumLeeren() {
     if (vorhanden) n++;
   };
   for (const konvId of await beideIndizes("state:chatindex")) await leer("chat:konv:" + konvId);
-  for (const fileId of await beideIndizes("state:fileindex")) await leer("file:" + fileId);
+  for (const fileId of fileindexIds(await beideIndizes("state:fileindex"))) await leer("file:" + fileId);   // 11.11.2026 : idem, lignes anciennes { id, name }
   const sdDemo = await sGet("demo:app:stammdaten", null);
   const sdEcht = await sGet("app:stammdaten", null);
   for (const m of [...((sdEcht && sdEcht.mitarbeiter) || []),
@@ -667,15 +667,15 @@ export async function werksReset(akteur, rolle, grund) {
   //  entre le controle et le vidage.
   const archivScheibenVorher = await archivScheiben();
   if (archivScheibenVorher.abgeschnitten) {
-    throw new Error("sortie d'usine refusée : les tranches du journal archivé "
-      + "dépassent le plafond de lecture du serveur (" + archivScheibenVorher.zeilen.length + " lues) ; "
-      + "en vider une partie laisserait une maison qui se dit neuve avec un journal");
+    throw new Error("Werksreset abgebrochen: Der archivierte Verlauf übersteigt die Lesegrenze "   // 11.11.2026 : ce refus s'affichait en français au Master (toast)
+      + "des Servers (" + archivScheibenVorher.zeilen.length + " Tagesabschnitte gelesen) — es wurde nichts gelöscht. "
+      + "Ein nur teilweise geleerter Verlauf bliebe in einem Betrieb stehen, der sich neu nennt.");
   }
   const liveScheibenVorher = await liveScheiben();
   if (liveScheibenVorher.abgeschnitten) {
-    throw new Error("sortie d'usine refusée : les tranches de la fenêtre vive du journal "
-      + "dépassent le plafond de lecture du serveur (" + liveScheibenVorher.zeilen.length + " lues) ; "
-      + "en vider une partie laisserait une maison qui se dit neuve avec un journal");
+    throw new Error("Werksreset abgebrochen: Der aktuelle Verlauf übersteigt die Lesegrenze "
+      + "des Servers (" + liveScheibenVorher.zeilen.length + " Tagesabschnitte gelesen) — es wurde nichts gelöscht. "
+      + "Ein nur teilweise geleerter Verlauf bliebe in einem Betrieb stehen, der sich neu nennt.");
   }
 
   // 1bis) Q44 (Wilfrid, 02.09) : « tout ce que j'ai mis fictivement pour tester
@@ -711,7 +711,7 @@ export async function werksReset(akteur, rolle, grund) {
     if ((await sGet("chat:konv:" + konvId, null)) == null) continue;
     await sSet("chat:konv:" + konvId, null); geloeschteBlobs++;
   }
-  for (const fileId of (await sGet("state:fileindex", [])) || []) {
+  for (const fileId of fileindexIds(await sGet("state:fileindex", []))) {   // 11.11.2026 (audit diagnose-demo) : l'index a porté des objets { id, name } — « file:[object Object] » n'atteignait aucun fichier
     if ((await sGet("file:" + fileId, null)) == null) continue;
     await sSet("file:" + fileId, null); geloeschteBlobs++;
   }
@@ -908,7 +908,7 @@ export async function werksReset(akteur, rolle, grund) {
         //  constat), mais il est desormais DIT.
         const { error: dFehler } = await supabase.rpc("divergenz_setzen", {
           p_geste: "werksreset", p_wer: akteur || "Werksreset",
-          p_grund: "Le werksreset n'a pas atteint les tables : " + tabellen.fehler,
+          p_grund: "Der Werksreset hat die Tabellen nicht erreicht: " + tabellen.fehler,   // 11.11.2026 : ce motif se lit à l'écran Diagnose (⑫) — en allemand ; les marques déjà posées en français sont traduites à la lecture (diagnose/sammler.js)
         });
         if (dFehler) tabellen.divergenzFehler = dFehler.message;
       } catch { /* la marque est un appui, son échec ne défait pas le constat */ }
