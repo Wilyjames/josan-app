@@ -690,7 +690,7 @@ const _ablageRoh = {
     await sSet(DOKUMENTE_KEY, setze(liste, neu), nurDok(neu, ohneGeste));
     schnappMerken(setze(liste, neu));
     invalidierenOderMerken(gebuendelt);
-    dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) });
+    dokumentSpur("ausgangsdokument_version", neu, { vorgaenger: letzte.id, vorgaengerVersion: letzte.version, grund: grund || null, ...zeitraumSpur(zeitraum) }, ohneGeste ? { akteur: "Wochenplan (automatisch)", rolle: null } : null);   // l-revue-b (11.11.2026), sœur de P020-F2 : une VERSION née sans geste est signée de la machine, pas de la personne connectée
     await vorgaengerAuslagern(letzte, setze(liste, neu));   // DOK-SCHLANK A : la dépassée s'en va si elle le peut (schalter AUS = rien)
     return { art: "neue_version", dokument: neu };
   },

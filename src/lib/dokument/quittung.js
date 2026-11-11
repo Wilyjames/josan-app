@@ -113,7 +113,19 @@ export function quittungenUebernehmen(alt, neu) {
  */
 export async function quittungSpeichern(ablage, dok, auftrag, { zurueck = false } = {}) {
   const am = new Date().toISOString();
-  const r = zurueck ? quittungZuruecknehmen(dok, { ...auftrag, am }) : pflichtQuittieren(dok, { ...auftrag, am });
+  // l-revue-b (11.11.2026) — LE GESTE PORTE SUR LA FICHE RANGÉE, PAS SUR LA COPIE
+  // DE L'ÉCRAN. `speichern` remplace la fiche entière : appliqué à la copie de
+  // l'écran, le geste effaçait la quittance qu'un collègue venait de poser, et
+  // remettait « zu ergänzen » une pièce partie entre-temps. La fiche est relue ;
+  // c'est SON état qui décide (une pièce partie refuse : `QUITTUNG_TEXT.zustand`).
+  let basis = dok;
+  try {
+    const id = dok && dok.id;
+    const liste = id && ablage && typeof ablage.liste === "function" ? await ablage.liste() : null;
+    const abgelegt = Array.isArray(liste) ? liste.find((x) => x && x.id === id) : null;
+    if (abgelegt) basis = abgelegt;
+  } catch { /* relecture impossible : la copie de l'écran, comme avant */ }
+  const r = zurueck ? quittungZuruecknehmen(basis, { ...auftrag, am }) : pflichtQuittieren(basis, { ...auftrag, am });
   if (r.refus) return r;
   const s = await ablage.speichern(r.dokument, { von: auftrag.von || null });
   if (!s || s.refus) return s || refus("keine_antwort", "Die Quittung konnte nicht gespeichert werden");
