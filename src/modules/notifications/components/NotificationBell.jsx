@@ -11,7 +11,7 @@ import { useState, useRef, useEffect } from "react"; import { useAnkerUnterkante
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
-import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung, hinweisMitBaustelle } from "../logic.js";import { usePostfach } from "../postfach.js";
+import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { usePostfach } from "../postfach.js";
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
@@ -314,13 +314,13 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
           <div className="nbell-panel" data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
             <PushErreichbarkeit aktiv={open && !!who && who.art === "dispo" && quittiert} />
             <AnrufStammdaten.Provider value={who && who.art === "ma" ? null : stammdaten}><NotificationCenter
-              list={wochen ? (pf.liste || list).map((n) => hinweisMitBaustelle(n, wochen)) : (pf.liste || list)} laedt={laedt || pf.laedt}
+              list={pf.liste || list} laedt={laedt || pf.laedt}
               onOeffnen={oeffne}
               onAktion={handleAktion}
               onAlleGelesen={quittiert ? markAlleGelesen : null}
               onKorrigieren={korrigieren}
               onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
-              onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast}
+              onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast} wochen={wochen}
               onClose={() => setOpen(false)} /></AnrufStammdaten.Provider>
           </div>
         </>
