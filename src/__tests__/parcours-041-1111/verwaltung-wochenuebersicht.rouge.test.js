@@ -1,4 +1,4 @@
-// ROUGE VOULU : Verwaltung (plan en LECTURE SEULE) — la Wochen-Übersicht offre « ＋ KW… » (« Woche anlegen & öffnen ») ; un tap pose une semaine fantôme et deux toasts rouges « Keine Berechtigung » — à verdir par la correction dans src/legacy/App.jsx:5732
+// ROUGE VOULU : Verwaltung (plan en LECTURE SEULE) — ③ la recherche de la Wochen-Übersicht vide la liste pour « ␣␣ » ou un double espace (App.jsx:12724) ; la Wochen-Übersicht offre « ＋ KW… » (« Woche anlegen & öffnen ») ; un tap pose une semaine fantôme et deux toasts rouges « Keine Berechtigung » — à verdir par la correction dans src/legacy/App.jsx:5732
 // ============================================================
 //  PARCOURS 041 (Verwaltung · Plan, Einsätze, Schichten, Einsatzsteuerung), 11.11.2026.
 //  L'app CONSTRUITE dans Chromium, monde de banc local (PGlite), compte
@@ -14,6 +14,9 @@
 //     `addWeek` (l.2598) pose la semaine localement avant que la porte refuse.
 //     Attendu : pas de colonne « ＋ KW » pour qui ne peut pas créer de semaine ;
 //     ou, si elle reste, aucun état fantôme ni toast d'erreur.
+//  ③ Wochen-Übersicht › « Mitarbeiter suchen … » : deux espaces seuls, ou « Dorian  Hellmann »
+//     (double espace), donnent « 0 MA » — la recherche ne rogne ni ne normalise
+//     les espaces (App.jsx:12724 `r.name.toLowerCase().includes(q.toLowerCase())`).
 //  ② (confirmation pour Verwaltung de P011-1 / F4 du parcours 031) : le Kasten
 //     « Nur lesen » laisse taper l'Uhrzeit — la frappe reste affichée, rien ne
 //     part. Cause : `GeduldigesFeld` sans `readOnly={nurLesen}` (App.jsx:10235…).
@@ -75,6 +78,21 @@ describe("Parcours 041 · Verwaltung, Wochen-Übersicht et Wochenplan en lecture
       const geschrieben = page.schreibt.some((u) => /plan_woche_schreiben/.test(u));
       expect(geschrieben, "rien n'est écrit (droit tenu)").toBe(false);
       expect(nachher, "la frappe ne reste pas affichée comme acceptée").toBe(vorher);
+    } finally { await ctx.close(); }
+  }, 300000);
+
+  it("③ Wochen-Übersicht : des espaces en trop ne vident pas la recherche", async () => {
+    const { page, ctx } = await app.anmelden("verwaltung", { jetzt: MITTWOCH, telefon: false });
+    try {
+      await menue(page, "Wochen-Übersicht"); await page.waitForTimeout(2500);
+      const suche = page.locator("input[placeholder^='Mitarbeiter suchen']").first();
+      const pille = async (q) => { await suche.fill(q); await page.waitForTimeout(400);
+        return page.evaluate(() => [...document.querySelectorAll(".conf-pill")].map((x) => x.innerText).join(" ")); };
+      const alle = await pille("");
+      expect(await pille("Dorian Hellmann"), "témoin").toMatch(/· 1 MA ·/);
+      expect(await pille("  "), "deux espaces = pas de filtre").toBe(alle);
+      expect(await pille("Dorian  Hellmann"), "double espace = même personne").toMatch(/· 1 MA ·/);
+      expect(await pille(" dorian "), "espaces autour").toMatch(/· 1 MA ·/);
     } finally { await ctx.close(); }
   }, 300000);
 });
