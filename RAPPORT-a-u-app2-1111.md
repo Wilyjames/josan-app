@@ -71,17 +71,35 @@ Preuves faites hors dépôt (copie candidate = base + ces 21 lignes) : les 12 ba
 
 Décisions du chef : F39 écartée (posée par A.u-app1 c82f0b0a41) · P025-F3 → A.u-app1 · P048-1 aucun patch. Bus envoyés : FAUTE P087-F6 → M1.t-notif, INFO P048-1 → M1.c-stat, INFO lenteur → A.l-perf.
 
-## POINT D'ARRÊT (relève ordonnée par le chef, 11.11 08:33Z)
+## 6. Créneau 1 POSÉ (reprise, 11.11)
 
-**0 ligne posée dans src/legacy/App.jsx.** Le message « JETON App.jsx → A.u-app2 » (04:09Z) m'est parvenu à 08:33Z avec l'ordre de relève : je n'ai pas commencé. `wc -l` : 22520 / 21440 / 1901.
+12 fautes, 21 remplacements sur 20 lignes (l.601 porte P043-1 et P045-2), 0 insérée ; un commit par faute (100b82b46e..d0ffe40be5), `wc -l` 22520 à chaque commit. Bancs renommés sans `.rouge` au commit de leur faute.
 
-À faire par qui reprend, dans l'ordre :
-1. Demander au chef si le jeton est encore à ce poste ; relire `origin/a/u-app1-1111` (tête vue : 3d245b0d9, le chef cite 2d45e5123) et refaire la vérification « aucune des 21 lignes touchée à ±2 ».
-2. Poser le tableau ci-dessus, un commit par faute, sans ligne Co-Authored-By ; renommer chaque banc sans `.rouge` ; `wc -l` à chaque commit.
-3. Preuve Playwright P100-12 sur l'arbre réel (script de la section 5 à réécrire : il était dans le scratchpad de cette session, perdu avec elle — modèle : `origin/a/parcours-043-1111:src/__tests__/parcours-043-1111/_parcours-welt.mjs`, `parcoursStarten({drole:"master"})`, loupe `[data-anker='schale-suche-oeffnen']`, nom d'un Mitarbeiter, Entrée, `history.length` avant/après, `goBack`).
-4. `git merge-tree --write-tree` sur coord/train-ecrans-5 ET sur a/u-app1-1111 ; passe `npx vitest run src/__tests__/lot-c-app-1111 src/__tests__/u-app2-1111 src/__tests__/u-prep1-1111 src/__tests__/u-prep2-1111` (le dossier lot-c-app-1111 n'existe pas sur cette base) ; eslint App.jsx ; `npm run build` ; RENDU ; « JETON App.jsx RENDU @<tête> ».
-5. Si le temps le permet : P023-D1 (décision de M1, bus 20261111T035556Z-M1-A-rpz0 : montants Kraftstoff masqués à l'Einsatzleitung, App.jsx:11094, interrupteur AUS + fiche) — même `kEuro` que P043-1, sans élargir P043-1. NON lue, non préparée.
+| Faute | Banc | Base | Après |
+|---|---|---|---|
+| P030-1 | u-app2-1111/p030-1-lupe-karte-nicht-gemessen | 1 | 0 (2/2) |
+| P043-1 (AUS `kasten_kraftstoff_betrag` + docs/schalter/kasten-kraftstoff-betrag.md) | u-app2-1111/p043-1-kasten-kraftstoff-betrag-schalter | 1 | 0 (3/3) |
+| P087-F6 | u-app2-1111/p087-f6-glocke-bekommt-wochen | 1 | 0 (2/2) |
+| P083-W2 part 2 | u-app2-1111/p083-w2-ma-tuer-sagt-nein | 1 | 0 (2/2) |
+| P100-12 | u-prep2-1111/p100-12-suche-person-ein-verlaufseintrag | 1 | 0 (5/5) |
+| P100-13 | u-prep2-1111/p100-13-passwort-fenster-escape | 1 | 0 (3/3) |
+| VIDEO-28 | u-prep2-1111/video-28-push-frage-nicht-gefahr | 1 | 0 (2/2) |
+| P041-V1 | u-prep1-1111/p041-v1 | 1 | 0 (4/4) |
+| P041-V2 | u-prep1-1111/p041-v2 | 1 | 0 (4/4) |
+| P023-F2 | u-prep1-1111/p023-f2 | 1 | 0 (4/4) |
+| P045-2 | u-prep1-1111/p045-2 | 1 | 0 (5/5) |
+| P021-F4 ①② | u-prep1-1111/p021-f4 | 1 | 0 (5/5) |
 
-Fautes reçues sur le bus, NON traitées (non accusées) : PR-gf-c-03 (M2.p-gf-c, prio haute : « ✎ Rollen » écrase les droits depuis une liste périmée, 20261111T040433Z-M2_p-gf-c-A_u-app2-6rtf) · P083-F1 reste (A.l-p083, …-yh6p ; zone l.4731 du Lot C) · P032-3 (A.l-p030, …-asr3 ; l.5726/6140) · P023-F2 (M1.r15a, …-sqlh : doublon de celle du créneau).
-Accusées, en file après le Lot C (mêmes lignes que lui) : P083-W2 part 1 (4731) · P080-6 + P060-F5 (17774–17776) · P032-4 (12345/12397).
+Passe `npx vitest run src/__tests__/lot-c-app-1111 src/__tests__/u-app2-1111 src/__tests__/u-prep1-1111 src/__tests__/u-prep2-1111` : 16 fichiers, 46 verts, 4 rouges — tous `.rouge` voulus, NON posés ici : P025-F3 (→ A.u-app1), P021-F4 ③ (retire un geste), P037-F3 et P040-04 (→ A.u-app1). `lot-c-app-1111` n'existe pas sur cette branche.
+eslint App.jsx : 0 erreur, 1 avertissement (l.4492, directive inutile, ligne non touchée). `npm run build` : 0. merge-tree --write-tree : propre sur origin/coord/train-ecrans-5 (ac82d59cc) et sur origin/a/u-app1-1111 (2d45e5123). Co-Authored-By depuis 100b82b46e : 0. `wc -l` 22520 / 21440 / 1901.
+
+Preuve Playwright P100-12 REJOUÉE sur l'arbre réel (build de prod local, monde boot-bank, profil master, réseau bloqué hors 127.0.0.1, 0 requête étrangère ; loupe → « Bertil » → Entrée → Personalakte → Retour) :
+- base 100b82b46e : history 2 → 4 (/bestaetigungen/person-…), Retour → /bestaetigungen ;
+- tête d0ffe40be5 : history 2 → 3, Retour → /lage.
+Script hors dépôt (modèle : origin/a/parcours-043-1111:src/__tests__/parcours-043-1111/_parcours-welt.mjs). NB : le monde par défaut n'a pas de « Bank Person NNN » (option `ma`) ; prendre un nom de la démo.
+
+## POINT D'ARRÊT (11.11, après pose du créneau 1)
+
+Créneau 1 posé et RENDU @d0ffe40be5 (voir §6). JETON App.jsx gardé par A.u-app2 (étape 3 de l'ordre du chef).
+Suite, dans l'ordre : boîte A.u-app2 — PR-gf-c-03 · PR-gf-c-11 · P055-F1 (si hors zone Lot C) · S-INDEX-07/08/11 · PR-gf-c-15 · App.jsx:7636 · P023-D1 · reste ; acks « corrigé par A.u-app1 » pour P075-2, P094-02, P067-2/3, P098-2/3, P055-F3/F6, P059-3/4, P049-F2.
 Écart connu : le commit b145930af (lot 1) porte une ligne Co-Authored-By (poussé, pas de force-push).
