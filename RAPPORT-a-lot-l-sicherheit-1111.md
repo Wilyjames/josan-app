@@ -28,7 +28,8 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
   - tranche 1/6 : code 1 — 1 fichier rouge sur 1017 (9672 tests verts) : `maB3/rev-mab3-1111-tasten` = rouge du train seul (préexistant).
   - tranche 2/6 : code 0 (1015 passed | 1 skipped (1016) ; 10409 passed | 2 skipped (10411)).
   - tranche 3/6 : code 1 — 1 fichier rouge sur 1016 (9982 tests verts) : `perf-0311/lesen-und-schreiben` (instable sous charge, déjà vu) — rejoué seul : 10/10, code 0.
-  - tranches 4–6 + build : en cours.
+  - tranche 4/6 : code 1 — 2 fichiers rouges sur 1016 (9764 tests verts) : `audit-knopf-ohne-grund` (S38) et `w2-datenschicht` (P04, carte des clés) — ROUGES AUSSI sur le train seul @e7cd763130 (rejoués : mêmes 2 échecs) : préexistants, hors lot.
+  - tranches 5–6 + build : en cours.
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
