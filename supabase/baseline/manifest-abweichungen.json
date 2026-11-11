@@ -204,6 +204,7 @@
     ],
     "20261111423120": [
       "koerper:eigene_meldungs_kanaele()",
+      "koerper:glocke_meldungen(p_typen text[])",
       "koerper:glocke_zurueckziehen(p_ids text[])",
       "koerper:sieht_anschlag(p_anschlag uuid)"
     ],
@@ -219,9 +220,11 @@
       "koerper:dispo_nachricht_vermerken(p_ids text[], p_was text)"
     ],
     "20261111423210": [
+      "funktion:komm_schalter_an(p_schluessel text)",
       "funktion:nachricht_aenderung_schutz()",
       "funktion:post_empfaenger_aenderung_schutz()",
       "funktion:teilnehmer_aenderung_schutz()",
+      "koerper:komm_schalter_an(p_schluessel text)",
       "koerper:nachricht_aenderung_schutz()",
       "koerper:post_empfaenger_aenderung_schutz()",
       "koerper:teilnehmer_aenderung_schutz()",
