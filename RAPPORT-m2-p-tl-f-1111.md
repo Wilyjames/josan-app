@@ -62,3 +62,6 @@ Sonde `TZ=UTC node scripts/profils-1111/tl-f-css-rouge.mjs --json <f>` (le harna
 | 3a1bdb52c5 (train 31c) | 0 | 0 | 0 | **0 VERT** |
 | tête actuelle (express 31d) | 0 | 0 | 0 | **0 VERT** |
 → **PR-tl-f-01, PR-tl-f-02, PR-tl-f-03 prouvées corrigées au train 31.** Le banc statique `tl-f-css.rouge.test.js` reste rouge (8/14) : il ne lit pas `:is()`/`:not(#…)` — faux rouge connu, le verdict est celui du navigateur.
+
+## Sonde HOTFIX NAV (barre latérale du bureau) — préparée par le chef M2.chef-profils, 13:46Z
+`TZ=UTC node scripts/profils-1111/nav-hoehe.rouge.mjs --referenz docs/PROFILS-1111/mesures/nav-hoehe-referenz-prod-31d.json` (harnais tl-f, build de banc, /tmp/bk-* neuf). 15 profils de bureau × 1440×900 et 1280×720. Prod 31d @eadc4e6a19 : **code 1, 26 rouges / 4 verts** (Admin/GF = référence). Tous les profils : entrées à 40 px (< 44) ; vide sous la liste jusqu à 111 px à 1440×900 au monde de banc (8 entrées).
