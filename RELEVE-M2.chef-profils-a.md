@@ -59,3 +59,9 @@ Aucun (M2 trouve et prouve ; pas de wagon de code).
 ## 09:51Z
 - Archivées par M2 : p-dispo-l @df395e93a8, p-tl-c @a9ddf22bbc, p-tl-l @3efa0b2bc5 (et p-dispo-c, p-lohn-c). Rejeux de toutes les adresses archivées : par le chef, à chaque train.
 - Vivantes (2) relancées : p-ma-f → rejeu 30b puis axe F TL (delta train 30) ; p-ma-l → fin de mesure MA puis axe L Lohn (avant + PR-lohn-l-01/02).
+
+## 09:55Z (battement)
+- p-ma-f FINI @3dfb3388ab : rejeu 30b fait, 6 fautes MA routées, delta TL du train 30 sans faute neuve.
+- p-ma-l FINI @73787f71a5 : avant MA complet routé ; avant Lohn/Büro fait, 3 fautes routées.
+- p-tl-c (4 fautes) et p-tl-l (avant fait, 3 fautes) ont envoyé leur fin avant archivage.
+- Plus aucune fenêtre vivante sous le chef après archivage de p-ma-f et p-ma-l. Train 31 (visé 10:30Z) : le chef fusionne la tête dans chaque branche p-* et rejoue les bancs rouges / sondes des écrans touchés ; une fenêtre ne rouvre que si M2 le dit.
