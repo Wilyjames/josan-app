@@ -23,7 +23,7 @@ Branche `m2/v14-1111`, partie de la candidate du train 30 `origin/claude/coord-t
 Ce que cela dit : sur 28 fautes « dites corrigées », **5 seulement sont dans le train 30**. Les 23 autres sont corrigées sur des branches PAS encore fondues ; leurs bancs y sont tous verts (voir ci-dessous). Aucune correction n'est fausse : 0 rouverte.
 
 Où sont les 23 :
-- dans `a/train-31-assemblage-1111` @bb5dde618c (14) : 066-F1, 066-F2, P069-01, 02, 06, 07, 08, 09, P070-03, 05, 07, 11, et les parts rev-smart de P067-3 ;
+- dans `a/train-31-assemblage-1111` @bb5dde618c (12) : 066-F1, 066-F2, P069-01, 02, 06, 07, 08, 09, P070-03, 05, 07, 11 (+ la part rev-smart de P067-3) ;
 - `a/rev-dispoteam-1111` + `a/u-app1-1111` (App.jsx : c82f0b0a41, 8ea65d97cf) : P067-1…5 — P067-2 et P067-3 ont besoin des DEUX ;
 - `a/u-app1-1111` / Lot C (f103c67cd0, bc80105a44) : P070-06, P070-08, part App.jsx de P070-10 ;
 - `a/rev-unterkunft-1111` : P069-03, P069-10 ; `a/corr-verwaltung-1111` : P069-11 ;
