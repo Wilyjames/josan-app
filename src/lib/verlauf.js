@@ -437,7 +437,7 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
   const kvLauf = () => logEreignisKv(e).catch(async (err) => {
     if (!kvJournalVerweigert(err)) throw err;
     const ev = eintragBauen(e);
-    try { await zurTabelle(ev); } catch { throw err; }
+    try { await zurTabelle(ev); } catch (netz) { throw netzFehler(netz) ? netz : err; }   // revue 11.11 (P084-05) : table injoignable → l'erreur RÉSEAU, pas le refus S1 interne
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
     return ev;
   });
@@ -1286,11 +1286,11 @@ function verlaufGemerkt(e, lauf) {
   // disque refuse la ligne — sans lui, un rejet que personne n'attend
   // remonterait en « unhandled rejection ».
   const id = verlaufSpurId();
-  try { verlaufVormerken({ id, e }); }
+  let gemerkt = false; try { gemerkt = verlaufVormerken({ id, e }) !== false; }
   catch (err) { console.warn("[verlauf] ligne non déposée sur le disque", err); }
   const p = lauf();
-  verlaufBeobachten(id, p);
-  return p;
+  verlaufBeobachten(id, p);   // la file suit l'écriture RÉELLE : la ligne reste sur le disque jusqu'au vrai envoi
+  return p.catch((err) => { if (gemerkt && netzFehler(err)) return eintragBauen({ ...e, id: e.id || id, ts: e.ts || new Date().toISOString() }); throw err; });   // revue 11.11 (P084-05) : hors ligne, le geste ne tombe pas pour une trace déjà gardée
 }
 
 /** LA PORTE DES DIX-NEUF `spure` : la ligne part, PERSONNE NE L'ATTEND. Rend
