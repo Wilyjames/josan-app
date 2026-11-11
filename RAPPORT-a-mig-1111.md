@@ -486,6 +486,18 @@ A.t32 a fondu **65 migrations** : 104000–104200, 109000/109100, 111000–11197
 2. Reprise de lot L @1122914053 : 111000 levé (§11.9) ; reste 111100 ⟂ 423210 (renommage dans 423210, non posée) et 111910 ⟂ 301000 (301000 POSÉE au 32a → c'est **111910 qui doit sortir** de lot L ou devenir sans effet ; on ne réécrit pas 301000).
 3. Correctif A.fix31 (302000 sans nom de rôle) vers 13:10Z : à rejouer s'il touche `supabase/`.
 
+### 11.12 32b — bancs faits suivre (aussi stricts), prouvés sur le 32a posé ET avec 424000
+Patch à appliquer sur l'assemblage : `PATCH-a-mig-bancs-32b.patch` (base 6a865cb45e ; `git apply`), fichiers entiers aussi sur cette branche.
+| Banc | Cause | Ce qui change (rien d'affaibli) |
+|---|---|---|
+| `ext-domaenen/f2-dateien` ① | 424000 (RESTRICTIVE) | les policies PERMISSIVE restent exactement [SELECT, SELECT] ; une RESTRICTIVE n'est admise que si elle s'appelle `konto_gueltig_sperre`, une par table au plus |
+| `ext-domaenen/f2-dateien` ② | 421100 (posée au 32a) | la policy PERMISSIVE doit être EXACTEMENT le texte InitPlan de 421100 (`kv_spiegel_lesbare_quellen('<table>'::regclass)`) ; `using (true)` reste rouge ; le contrôle par lignes (rôle étranger 0, rôle permis tout) inchangé |
+| `m2-s-index/s-index-04` | 419120 (posée) avant 425200 | le monde « avant » est le dépôt SANS 419120 (`basisOhnePlage({ ohne })`, défaut inchangé) ; un 2e monde, dans l'ordre réel, exige : 425200 ne change rien, 0 appel par ligne, mêmes lignes par compte |
+| `m2-s-chantier/ln-rpc-garde-idempotenz` ln-05 | 424000 | 0 policy PERMISSIVE UPDATE/ALL (comme avant) ; RESTRICTIVE seulement `konto_gueltig_sperre` |
+| `m2-s-chantier/pd-spiegel-policy-perf`, `spiegel-lesen-einmal-perf` | 424000 | le témoin « avant » accepte `Filter: ((InitPlan n).col1 AND app_state_lesbar(quelle))` en plus de `Filter: app_state_lesbar(quelle)` — toujours le jugement PAR LIGNE ; « après » doit toujours en être exempt |
+| `m2-s-chantier/ln-appelants` ln-12 | client rev-ln 9047ae811d (fondu) a borné `listeAusTabellen` | le CONSTAT et le `.fails` deviennent l'exigence : `.order("id").range(von, von + SEITE - 1)`, SEITE ≤ 1000, erreur levée, arrêt à la page incomplète |
+Mesuré (local, PGlite) : sur les 40 posées → f2-dateien, s-index-04, pd-spiegel, spiegel-lesen-einmal, ln-rpc-garde, ln-appelants **verts** ; + 424000 → **verts** (48 tests : 44 + 4 expected fail).
+
 ## POINT D'ARRÊT (11.11 ~13:35Z) — A.mig : 32a prouvé tel que posé (§11.10) ; 32b ouvert (§11.11)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).

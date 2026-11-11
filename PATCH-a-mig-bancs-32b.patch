@@ -1,0 +1,182 @@
+diff --git a/src/__tests__/ext-domaenen/f2-dateien-pglite.test.js b/src/__tests__/ext-domaenen/f2-dateien-pglite.test.js
+index e98e8d5390..a087cdfa59 100644
+--- a/src/__tests__/ext-domaenen/f2-dateien-pglite.test.js
++++ b/src/__tests__/ext-domaenen/f2-dateien-pglite.test.js
+@@ -68,7 +68,7 @@ const register = async () => ({
+   klassen: await q("select tabelle, klasse, quelle_key from public.tabellen_klassen where tabelle in ('dateien_kv_eintraege', 'dateien_kv_bleibend') order by 1"),
+   zeilen: await q(`select 'd' t, quelle, teil, eintrag_id, daten::text, kv_version from public.dateien_kv_eintraege
+                    union all select 'r', quelle, teil, eintrag_id, daten::text, kv_version from public.dateien_kv_bleibend order by 1, 2, 3, 4`),
+-  policies: await q(`select tablename, policyname, cmd from pg_policies where tablename in ('dateien_kv_eintraege', 'dateien_kv_bleibend') order by 1, 2`),
++  policies: await q(`select tablename, policyname, cmd, permissive from pg_policies where tablename in ('dateien_kv_eintraege', 'dateien_kv_bleibend') order by 1, 2`),
+ });
+ 
+ beforeAll(async () => {
+@@ -112,7 +112,13 @@ describe("K4-F2-DATEIEN · ① Register, Tabelle, Rechte", () => {
+     const global = fs.readFileSync("src/modules/demo/global.js", "utf8");
+     const leeren = global.slice(global.indexOf("export const KOMPLETT_LEEREN"), global.indexOf("];", global.indexOf("export const KOMPLETT_LEEREN")));
+     for (const d of F2) expect(leeren.includes(`"state:${d}"`), d).toBe(!BLEIBEND.includes(d));
+-    expect((await register()).policies.map((p) => p.cmd)).toEqual(["SELECT", "SELECT"]);
++    // train 32 (A.mig) : la seule policy qui OUVRE reste la lecture ; une RESTRICTIVE ne peut que fermer —
++    // et la seule admise est konto_gueltig_sperre (S-DROITS-01, 20261111424000), une par table au plus.
++    const pol = (await register()).policies;
++    expect(pol.filter((p) => p.permissive === "PERMISSIVE").map((p) => p.cmd)).toEqual(["SELECT", "SELECT"]);
++    const zu = pol.filter((p) => p.permissive !== "PERMISSIVE");
++    for (const p of zu) expect(`${p.tablename}.${p.policyname}`).toMatch(/^dateien_kv_(eintraege|bleibend)\.konto_gueltig_sperre$/);
++    expect(new Set(zu.map((p) => p.tablename)).size).toBe(zu.length);
+     // mit den Standardrechten von Supabase (supabaseTischrechte) : die RLS ohne Schreib-Policy hält jede Rolle ab
+     const fehler = async (p) => { try { await p; return null; } catch (e) { return String(e.message || e); } };
+     for (const t of ["dateien_kv_eintraege", "dateien_kv_bleibend"]) {
+@@ -129,8 +135,10 @@ describe("K4-F2-DATEIEN · ① Register, Tabelle, Rechte", () => {
+   // die EINZIGE Sperre beim direkten Select und bei Realtime. `using (true)` muss hier rot werden.
+   it("Lese-Policy = app_state_lesbar(quelle) ; direkter Select : fremde Rolle 0 Zeilen, berechtigte Rolle alle", async () => {
+     for (const t of ["dateien_kv_bleibend", "dateien_kv_eintraege"]) {
+-      expect(await q("select cmd, qual from pg_policies where schemaname = 'public' and tablename = $1", [t]), t)
+-        .toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
++      // train 32 (A.mig) : S-CHANTIER-06 (20261111421100) écrit le même jugement (app_state_lesbar de chaque source) une fois
++      // par requête : InitPlan kv_spiegel_lesbare_quellen. Ce texte-là, et lui seul (using (true) reste rouge).
++      expect(await q("select cmd, qual from pg_policies where schemaname = 'public' and tablename = $1 and permissive = 'PERMISSIVE'", [t]), t)
++        .toEqual([{ cmd: "SELECT", qual: `(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))` }]);
+     }
+     // ein Schlüssel, den der Mitarbeiter laut app_state_lesbar nicht lesen darf, master aber schon
+     const lesbar = async (rolle, key) => (await als(rolle, () => q("select public.app_state_lesbar($1) r", [key])))[0].r;
+diff --git a/src/__tests__/m2-s-chantier/ln-appelants.test.js b/src/__tests__/m2-s-chantier/ln-appelants.test.js
+index 71c4f585d6..594f875019 100644
+--- a/src/__tests__/m2-s-chantier/ln-appelants.test.js
++++ b/src/__tests__/m2-s-chantier/ln-appelants.test.js
+@@ -46,12 +46,14 @@ describe("ln-11 · N+1 : la propagation d'un LN aux Baustellenboxen sœurs (hook
+ describe("ln-12 · liste sans borne : repository.js listeAusTabellen (backend « tables »)", () => {
+   const repo = lies("src/modules/ln/repository.js");
+   const koerper = ohneKommentar(stueck(repo, "export async function listeAusTabellen()", /\n\}\n/));
+-  it("CONSTAT : `from(\"leistungsnachweise\").select(…)` sans filtre, sans .range ni .limit — toute la table, v2kv compris, jointe à schichten", () => {
+-    expect(koerper).toMatch(/from\("leistungsnachweise"\)\s*\.select\("status,eingereicht_am,v2kv,source_key,schichten!inner\(source_key\)"\)/);
+-    expect(koerper).not.toMatch(/\.(range|limit|eq|gte|lte|in)\(/);
+-  });
+-  it.fails("S-CHANTIER ln-12 : la liste des LN se lit par tranches bornées (.range) ou par fenêtre de semaines", () => {
+-    expect(koerper).toMatch(/\.(range|limit|gte|in)\(/);
++  // train 32 (A.mig) : rev-ln 9047ae811d (S-INDEX-23, fondu au 32a) a borné la lecture — le constat est levé, le banc le tient.
++  it("S-CHANTIER ln-12 : la liste des LN se lit par tranches bornées (.range sur un ordre stable, pages ≤ 1000) jusqu'à la page incomplète", () => {
++    expect(koerper).toMatch(/from\("leistungsnachweise"\)\s*\.select\("status,eingereicht_am,v2kv,source_key,schichten!inner\(source_key\)"\)\s*\.order\("id", \{ ascending: true \}\)\.range\(von, von \+ SEITE - 1\)/);
++    const seite = Number((koerper.match(/const SEITE = (\d+);/) || [])[1]);
++    expect(seite).toBeGreaterThan(0);
++    expect(seite).toBeLessThanOrEqual(1000);
++    expect(koerper).toMatch(/if \(error\) throw/);
++    expect(koerper).toMatch(/if \(!teil \|\| teil\.length < SEITE\) break;/);
+   });
+ });
+ 
+diff --git a/src/__tests__/m2-s-chantier/ln-rpc-garde-idempotenz-pglite.test.js b/src/__tests__/m2-s-chantier/ln-rpc-garde-idempotenz-pglite.test.js
+index 0dfd24eb6e..364f735623 100644
+--- a/src/__tests__/m2-s-chantier/ln-rpc-garde-idempotenz-pglite.test.js
++++ b/src/__tests__/m2-s-chantier/ln-rpc-garde-idempotenz-pglite.test.js
+@@ -190,7 +190,9 @@ describe("ln-05 · le miroir client de leistungsnachweise (src/modules/ln/reposi
+       });
+     }
+     expect(Object.values(out)).toEqual(new Array(16).fill(0));
+-    expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL')")).toBe(0);
++    // train 32 (A.mig) : aucune policy qui OUVRE l'UPDATE ; la seule RESTRICTIVE admise est konto_gueltig_sperre (424000), qui ne peut que fermer
++    expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL') and permissive = 'PERMISSIVE'")).toBe(0);
++    expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL') and permissive <> 'PERMISSIVE' and policyname <> 'konto_gueltig_sperre'")).toBe(0);
+   });
+   it.fails("S-CHANTIER ln-05 : le LN-Manager (lnb), qui écrit le miroir v2kv depuis l'app, touche bien 1 ligne", async () => {
+     const n = await als(db, "lnb", async () => {
+diff --git a/src/__tests__/m2-s-chantier/pd-spiegel-policy-perf-pglite.test.js b/src/__tests__/m2-s-chantier/pd-spiegel-policy-perf-pglite.test.js
+index 687c691b38..098a3300d8 100644
+--- a/src/__tests__/m2-s-chantier/pd-spiegel-policy-perf-pglite.test.js
++++ b/src/__tests__/m2-s-chantier/pd-spiegel-policy-perf-pglite.test.js
+@@ -55,18 +55,18 @@ describe("pd-06 · qm_kv_eintraege / statistik_kv_eintraege : la policy appelle
+     console.log(`[pd-06] qm_kv_eintraege ${N * 4} lignes : avant ${avant.toFixed(0)} ms (sans RLS ${nu.toFixed(0)} ms), après ${r.apres.toFixed(0)} ms, rapport ×${(avant / r.apres).toFixed(0)} ; statistik_kv_eintraege (nachtraege, ${N * 4} lignes) avant ${avantNt.toFixed(0)} ms`);
+     console.log("[pd-06] plan avant :\n" + avantPlan + "\n[pd-06] plan après :\n" + r.apresPlan);
+     console.log("[pd-06] lignes vues avant/après par profil :", JSON.stringify(parRoleAvant), JSON.stringify(r.parRole));
+-    expect(avantPlan).toMatch(/Filter: app_state_lesbar\(quelle\)/);
++    expect(avantPlan).toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
+     expect(r.apresPlan).toMatch(/InitPlan/);
+-    expect(r.apresPlan).not.toMatch(/Filter: app_state_lesbar\(quelle\)/);
++    expect(r.apresPlan).not.toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
+     expect(a[0].n).toBe(N * 4); expect(r.b[0].n).toBe(N * 4); expect(an[0].n).toBe(N * 4);
+     expect(r.parRole).toEqual(parRoleAvant);          // la même visibilité, profil par profil
+     expect(avant / r.apres).toBeGreaterThan(10);      // mesuré : ×100 et plus
+   }, 120000);
+   it("S-CHANTIER-06 (pd-06), monde SANS 421100 : la policy de lecture de qm_kv_eintraege juge app_state_lesbar ligne par ligne", async () => {
+-    expect(await plan("qm", "select count(*) from public.qm_kv_eintraege")).toMatch(/Filter: app_state_lesbar\(quelle\)/);
++    expect(await plan("qm", "select count(*) from public.qm_kv_eintraege")).toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
+   }, 120000);
+   it("S-CHANTIER-06 (pd-06), monde SANS 421100 : idem statistik_kv_eintraege (miroir de state:nachtraege)", async () => {
+-    expect(await plan("projektmanager", "select count(*) from public.statistik_kv_eintraege")).toMatch(/Filter: app_state_lesbar\(quelle\)/);
++    expect(await plan("projektmanager", "select count(*) from public.statistik_kv_eintraege")).toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
+   }, 120000);
+ });
+ 
+diff --git a/src/__tests__/m2-s-chantier/spiegel-lesen-einmal-perf-pglite.test.js b/src/__tests__/m2-s-chantier/spiegel-lesen-einmal-perf-pglite.test.js
+index 1a66642f8f..3c69c93108 100644
+--- a/src/__tests__/m2-s-chantier/spiegel-lesen-einmal-perf-pglite.test.js
++++ b/src/__tests__/m2-s-chantier/spiegel-lesen-einmal-perf-pglite.test.js
+@@ -64,10 +64,10 @@ describe("S-CHANTIER-06 · policy de lecture des miroirs : une fois par requête
+   }, 240000);
+   it("avant : Filter app_state_lesbar(quelle) ligne par ligne ; après : InitPlan, sur les 8 tables", async () => {
+     for (const t of Object.keys(TAFELN)) {
+-      expect(await plan(alt, "master", t), t).toMatch(/Filter: app_state_lesbar\(quelle\)/);
++      expect(await plan(alt, "master", t), t).toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
+       const p = await plan(neu, "master", t);
+       expect(p, t).toMatch(/InitPlan/);
+-      expect(p, t).not.toMatch(/Filter: app_state_lesbar\(quelle\)/);
++      expect(p, t).not.toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
+     }
+   }, 120000);
+   it("mesure avant/après (master, count(*) sur chaque table) : rapport, sans borne en ms", async () => {
+diff --git a/src/__tests__/m2-s-index/_welt.js b/src/__tests__/m2-s-index/_welt.js
+index b8591183f9..86f6bf7da7 100644
+--- a/src/__tests__/m2-s-index/_welt.js
++++ b/src/__tests__/m2-s-index/_welt.js
+@@ -24,10 +24,10 @@ export const KONTEN = Object.freeze({
+ export const eigeneMigrationen = () => migrationsListe().filter((f) => f.startsWith(PLAGE));
+ 
+ /** La base « avant » : tout le dépôt sauf la plage, seed, trois comptes. */
+-export async function basisOhnePlage() {
++export async function basisOhnePlage({ ohne = [] } = {}) {
+   const db = new PGlite({ extensions: { pgcrypto } });
+   await db.exec(DECOR);
+-  for (const f of migrationsListe()) if (!f.startsWith(PLAGE)) await spielen(db, f);
++  for (const f of migrationsListe()) if (!f.startsWith(PLAGE) && !ohne.some((p) => f.startsWith(p))) await spielen(db, f);
+   await db.exec(fs.readFileSync(SEED, "utf8"));
+   await supabaseTischrechte(db);
+   await db.query("insert into public.mitarbeiter (name, source_key) values ($1, $2)", [KONTEN.ma.name, KONTEN.ma.maId]);
+diff --git a/src/__tests__/m2-s-index/s-index-04-papierkorb-lesen-pglite.test.js b/src/__tests__/m2-s-index/s-index-04-papierkorb-lesen-pglite.test.js
+index cbba5d7c3c..0b3594d522 100644
+--- a/src/__tests__/m2-s-index/s-index-04-papierkorb-lesen-pglite.test.js
++++ b/src/__tests__/m2-s-index/s-index-04-papierkorb-lesen-pglite.test.js
+@@ -28,7 +28,9 @@ const mesure = async () => {
+ };
+ 
+ beforeAll(async () => {
+-  db = await basisOhnePlage();
++  // train 32 (A.mig) : 20261111419120 (r27, posée au 32a) réécrit déjà papierkorb_lesen en InitPlan ; le monde
++  // « avant » de ce banc est donc le dépôt SANS elle, et la vraie suite (419120 puis 425200) est jugée plus bas.
++  db = await basisOhnePlage({ ohne: ["20261111419120"] });
+   await gonfler(db, "papierkorb", N, { domaene: "(array['dokumente','ln','plan','antraege','akten'])[1 + (i % 5)]" });
+   // un compte qui n'a QUE la lecture du Papierkorb des documents (ni vollzugriff) : la branche « dokumente »
+   await db.query(`insert into public.role_permissions (rolle, permission) select 'lohn'::public.rolle, x from unnest(array['sonder.papierkorb_lesen','schreiben.dateien']) x on conflict do nothing`).catch(() => {});
+@@ -76,3 +78,24 @@ describe("S-INDEX-04 · papierkorb : les droits jugés une fois par requête", (
+     expect(await lire()).toBe(q);
+   });
+ });
++
++describe("S-INDEX-04 · dans l'ordre réel du train 32 (19120 posée avant 425200)", () => {
++  let db2;
++  beforeAll(async () => {
++    db2 = await basisOhnePlage();
++    await gonfler(db2, "papierkorb", N, { domaene: "(array['dokumente','ln','plan','antraege','akten'])[1 + (i % 5)]" });
++    await db2.query(`insert into public.role_permissions (rolle, permission) select 'lohn'::public.rolle, x from unnest(array['sonder.papierkorb_lesen','schreiben.dateien']) x on conflict do nothing`).catch(() => {});
++  }, 300000);
++  afterAll(async () => { if (db2) await db2.close(); });
++  it("425200 n'y change rien, et la lecture n'appelle déjà plus la fonction par ligne", async () => {
++    const lire = async () => (await db2.query("select qual from pg_policies where tablename = 'papierkorb' and policyname = 'papierkorb_lesen'")).rows[0].qual;
++    const q = await lire();
++    await anwenden(db2, "20261111425200");
++    expect(await lire()).toBe(q);
++    for (const [n, k] of Object.entries(KONTEN)) {
++      const f = await appelsPendant(db2, "papierkorb_darf_lesen", () => als(db2, k, () => db2.query(REQ)));
++      expect(f, n).toBe(0);
++      expect(await sichtbar(db2, k, "papierkorb"), n).toBe(apres[n].vues);
++    }
++  });
++});
