@@ -297,3 +297,11 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - lot-c × 32g tranché : backendFlag union ; files.js:203 = prod L-REFUS-2 (toute erreur → false).
 - P100-10 × 050-F8 (globalSuche Papierkorb pour Teamleiter) → l-refus lot 5 a/l-refus-5-1111 ; GlobalSearch.jsx via chef-uniques ; App.jsx u-app1 après.
 - M2.fix-app-a prend Link kopieren (startAnsicht.js) : pas en cours chez moi.
+
+## 21:00Z — SYNCHRO
+- Prod = 32h @9a67ffc849.
+- Archivées par moi : revue-b, q-waechter, l-perf (archive_session marche maintenant).
+- Vivantes : l-zero (lot 3), l-refus (lot 5).
+- l-refus lot 4 en prod ; chef-uniques prévenu pour App.jsx.
+- ACK synchro envoyé à A.
+- M2 lohn-entscheide @f430fb0cae, 7 AUS : copie reçue, PROPRE.
