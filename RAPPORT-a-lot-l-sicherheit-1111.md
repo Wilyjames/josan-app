@@ -22,7 +22,9 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
   vergleich 0 ; merge-tree propre.
 - Autres rouges de la tranche 1/6, hors lot : `v10.oeil-sol-propre-port-libre` (build concurrent pendant la tranche ; vert seul,
   `npm run build` 0) ; `maB3/rev-mab3-1111-tasten` (ROUGE AUSSI sur le train 31 @d39850566f seul : préexistant).
-- Banc entier tranches 2–6 + build : en cours.
+- COMPLÉMENT 12:2xZ : le train a avancé (express 31b/31c, @e7cd763130) → nouvelle fusion (conflit sur le manifeste seul : train +
+  ausstehend lot L) → tête cd9207743b ; merge-tree propre ; vergleich 0 ; PGlite (BANK_TMP neuf) 37 fichiers, 324 tests, code 0.
+- Banc entier 6 tranches + build : relancé sur la tête finale.
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
