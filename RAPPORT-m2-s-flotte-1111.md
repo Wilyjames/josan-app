@@ -84,7 +84,11 @@ kraftstoff_anfrage_einreichen, tankbeleg_einreichen, tankbeleg_pruefen, tankbele
 - Migrations : 20261111422000, 20261111422100, 20261111422200 — toutes AUS ; ordre de pose 422000, 422100, 422200 (422200 exige 422000). Aucun déclencheur ajouté.
 - Interrupteurs : `app_state_lesematrix['state:material'].scharf` ; `app_config.read_from["kraftstoff:geld_einsatzleitung_maske"]`. Bascule AN de P023-D1 seulement APRÈS les écrans (FAUTES 03b, 03c).
 
-## POINT D'ARRÊT
-- Wagon 2 rendu : S-FLOTTE-01, 03, 08, 10 corrigées AUS ; 02, 05, 06, 07, 09 décrites ; 04 retirée. Fautes envoyées aux propriétaires (03b, 03c, 08b, 10b).
-- Attendu : réponse de A aux comptages prod (S-FLOTTE-05) ; lignes « ausstehend » de 422100 et 422300 (A).
-- Suite possible : S-FLOTTE-07 (state:fuelwk) si M1 l'inclut dans P023-D1 ; S-FLOTTE-02 si une décision tombe.
+## POINT D'ARRÊT (11.11, ordre « tout doit être poussé »)
+- FAIT et rendu (wagons 1+2, relus par le chef, rendus à A) : S-FLOTTE-01, 03, 08, 10 corrigées AUS (422000–422300) ; 02, 05, 06, 07, 09 décrites ; 04 retirée. Fautes envoyées : 03b → A.u-app2, 03c → M1.c-flotte, 08b → M1.c-material, 10b → M1.c-kraft.
+- RESTE (court) :
+  1. S-FLOTTE-05 (lenteur d'écriture de state:fuelreq) : décider seulement quand A aura répondu aux comptages (bus 20261111T041154Z-M2_s-flotte-A-ge9h). Si le blob prod dépasse ~1 Mo : candidats trg_16_teilrecht et trg_95k_anfrage_nummer (mesures ci-dessus, outil `outils/prof.mjs`).
+  2. S-FLOTTE-07 (state:fuelwk lu entier par l'Einsatzleitung) : une ligne de lesematrix si M1/s-droits l'ajoutent à P023-D1.
+  3. S-FLOTTE-02 (prix d'inventaire dans la part du Mitarbeiter) : attendre une décision.
+  4. Lignes « ausstehend » 422100 et 422300 du manifeste : à A (texte dans le RENDU wagon 2).
+- COMMENT REPRENDRE : `git checkout m2/s-flotte-1111` ; `npx vitest run src/__tests__/m2-s-flotte/` (20 tests) ; outils d'exploration dans `src/__tests__/m2-s-flotte/outils/` (LISEZMOI.md) ; plage de migrations libre à partir de 20261111422400.
