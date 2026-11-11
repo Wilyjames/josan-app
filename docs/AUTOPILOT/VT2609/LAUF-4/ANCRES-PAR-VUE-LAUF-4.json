@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T14:45:28.238Z",
+ "erzeugtAm": "2026-11-11T15:22:31.156Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3708,
+  "ancresDansLeCode": 3717,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -2709,9 +2709,39 @@
     "zeile": 572
    },
    {
+    "anker": "kraftstoff.anfragen-gruppe",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 826
+   },
+   {
+    "anker": "kraftstoff.anfragen-ordnung",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 824
+   },
+   {
     "anker": "kraftstoff.anfragen.unterkunft-hinweise",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 765
+   },
+   {
+    "anker": "kraftstoff.ar-ohne-datum",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kraftstoff.ar-periode",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "kraftstoff.ar-zeitraum",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kraftstoff.ausgabe-rueckgabe-zeit",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx",
+    "zeile": 64
    },
    {
     "anker": "kraftstoff.auszahlung-ohne-beleg-ruhend",
@@ -2807,6 +2837,21 @@
     "anker": "kraftstoff.fahrten-freigegeben",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 336
+   },
+   {
+    "anker": "kraftstoff.ma-eingang",
+    "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
+    "zeile": 26
+   },
+   {
+    "anker": "kraftstoff.ma-eingang-liste",
+    "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "kraftstoff.ma-eingang-ordnung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
+    "zeile": 33
    },
    {
     "anker": "kraftstoff.navi-zeile",
@@ -15624,9 +15669,39 @@
     "zeile": 572
    },
    {
+    "anker": "kraftstoff.anfragen-gruppe",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 826
+   },
+   {
+    "anker": "kraftstoff.anfragen-ordnung",
+    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+    "zeile": 824
+   },
+   {
     "anker": "kraftstoff.anfragen.unterkunft-hinweise",
     "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
     "zeile": 765
+   },
+   {
+    "anker": "kraftstoff.ar-ohne-datum",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx",
+    "zeile": 49
+   },
+   {
+    "anker": "kraftstoff.ar-periode",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx",
+    "zeile": 72
+   },
+   {
+    "anker": "kraftstoff.ar-zeitraum",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx",
+    "zeile": 66
+   },
+   {
+    "anker": "kraftstoff.ausgabe-rueckgabe-zeit",
+    "datei": "src/modules/kraftstoff/components/KraftstoffAusgabeRueckgabe.jsx",
+    "zeile": 64
    },
    {
     "anker": "kraftstoff.auszahlung-ohne-beleg-ruhend",
@@ -15727,6 +15802,21 @@
     "anker": "kraftstoff.leitstand",
     "datei": "src/legacy/App.jsx",
     "zeile": 15045
+   },
+   {
+    "anker": "kraftstoff.ma-eingang",
+    "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
+    "zeile": 26
+   },
+   {
+    "anker": "kraftstoff.ma-eingang-liste",
+    "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
+    "zeile": 35
+   },
+   {
+    "anker": "kraftstoff.ma-eingang-ordnung",
+    "datei": "src/modules/kraftstoff/components/KraftstoffMaEingang.jsx",
+    "zeile": 33
    },
    {
     "anker": "kraftstoff.navi-zeile",
