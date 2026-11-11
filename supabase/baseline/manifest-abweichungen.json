@@ -29,6 +29,31 @@
     "20261111106200": [
       "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
       "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    ],
+    "20261111427000": [
+      "constraint:push_subscriptions_archiv.push_subscriptions_archiv_grund_check",
+      "constraint:push_subscriptions_archiv.push_subscriptions_archiv_pkey",
+      "funktion:push_abos_archivieren(p_ids uuid[], p_grund text)",
+      "index:push_subscriptions_archiv_pkey",
+      "index:push_subscriptions_archiv_profil_idx",
+      "koerper:push_abos_archivieren(p_ids uuid[], p_grund text)",
+      "recht:push_subscriptions_archiv anon",
+      "recht:push_subscriptions_archiv authenticated",
+      "recht:push_subscriptions_archiv service_role",
+      "spalte:push_subscriptions_archiv.abgelehnt_am",
+      "spalte:push_subscriptions_archiv.archiviert_am",
+      "spalte:push_subscriptions_archiv.created_at",
+      "spalte:push_subscriptions_archiv.endpoint",
+      "spalte:push_subscriptions_archiv.grund",
+      "spalte:push_subscriptions_archiv.id",
+      "spalte:push_subscriptions_archiv.profile_id",
+      "spalte:push_subscriptions_archiv.user_agent",
+      "spalte:push_subscriptions_archiv.zuletzt_bestaetigt_am",
+      "tabelle:push_subscriptions_archiv"
+    ],
+    "20261111427100": [
+      "funktion:konfig_read_from_setzen(p_domain text, p_wert text, p_uid uuid)",
+      "koerper:konfig_read_from_setzen(p_domain text, p_wert text, p_uid uuid)"
     ]
   }
 }
