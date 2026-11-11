@@ -1,0 +1,1770 @@
+{
+ "rolle": "chefin",
+ "taille": 1440,
+ "quand": "2026-11-11T09:47:15.082Z",
+ "ecrans": {
+  "lage": {
+   "tabs": [
+    {
+     "t": "",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    }
+   ],
+   "offen": {
+    "pfad": "/lage",
+    "aktiv": "lage",
+    "titre": "Assistenz",
+    "len": 1283
+   },
+   "suspekt": null,
+   "errs": [],
+   "bad": []
+  },
+  "assistent": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/assistent",
+    "aktiv": "lage",
+    "titre": "Assistenz",
+    "len": 14997
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/lage",
+    "aktiv": "lage",
+    "titre": "Assistenz",
+    "len": 1283
+   },
+   "vor": {
+    "pfad": "/assistent",
+    "aktiv": "lage",
+    "titre": "Assistenz",
+    "len": 14997
+   },
+   "errs": [],
+   "bad": []
+  },
+  "entscheidungen": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/entscheidungen",
+    "aktiv": "lage",
+    "titre": "Assistenz",
+    "len": 13992
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/assistent",
+    "aktiv": "lage",
+    "titre": "Assistenz",
+    "len": 14997
+   },
+   "vor": {
+    "pfad": "/entscheidungen",
+    "aktiv": "lage",
+    "titre": "Assistenz",
+    "len": 13992
+   },
+   "errs": [],
+   "bad": []
+  },
+  "gfcockpit": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/gfcockpit",
+    "aktiv": "gfcockpit",
+    "titre": "Koordination",
+    "len": 13461
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/entscheidungen",
+    "aktiv": "lage",
+    "titre": "Assistenz",
+    "len": 13992
+   },
+   "vor": {
+    "pfad": "/gfcockpit",
+    "aktiv": "gfcockpit",
+    "titre": "Koordination",
+    "len": 13461
+   },
+   "errs": [],
+   "bad": []
+  },
+  "berichte": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/berichte",
+    "aktiv": "berichte",
+    "titre": "Koordination",
+    "len": 652
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/gfcockpit",
+    "aktiv": "gfcockpit",
+    "titre": "Koordination",
+    "len": 13461
+   },
+   "vor": {
+    "pfad": "/berichte",
+    "aktiv": "berichte",
+    "titre": "Koordination",
+    "len": 652
+   },
+   "errs": [],
+   "bad": []
+  },
+  "koord": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/koord",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 2779
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/berichte",
+    "aktiv": "berichte",
+    "titre": "Koordination",
+    "len": 652
+   },
+   "vor": {
+    "pfad": "/koord",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 2779
+   },
+   "errs": [],
+   "bad": []
+  },
+  "todosall": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/todosall",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 787
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/koord",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 2779
+   },
+   "vor": {
+    "pfad": "/todosall",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 787
+   },
+   "errs": [],
+   "bad": []
+  },
+  "ziele": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/ziele",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 658
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/todosall",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 787
+   },
+   "vor": {
+    "pfad": "/ziele",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 658
+   },
+   "errs": [],
+   "bad": []
+  },
+  "ueberwachung": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/ueberwachung",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 1060
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/ziele",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 658
+   },
+   "vor": {
+    "pfad": "/ueberwachung",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 1060
+   },
+   "errs": [],
+   "bad": []
+  },
+  "cockpit": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/cockpit",
+    "aktiv": "cockpit",
+    "titre": "Disposition",
+    "len": 1853
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/ueberwachung",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 1060
+   },
+   "vor": {
+    "pfad": "/cockpit",
+    "aktiv": "cockpit",
+    "titre": "Disposition",
+    "len": 1853
+   },
+   "errs": [],
+   "bad": []
+  },
+  "monat": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/monat",
+    "aktiv": "monat",
+    "titre": "Controlling",
+    "len": 1424
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/cockpit",
+    "aktiv": "cockpit",
+    "titre": "Disposition",
+    "len": 1853
+   },
+   "vor": {
+    "pfad": "/monat",
+    "aktiv": "monat",
+    "titre": "Controlling",
+    "len": 1424
+   },
+   "errs": [],
+   "bad": []
+  },
+  "finanzen": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/finanzen",
+    "aktiv": "finanzen",
+    "titre": "Controlling",
+    "len": 2896
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/monat",
+    "aktiv": "monat",
+    "titre": "Controlling",
+    "len": 1424
+   },
+   "vor": {
+    "pfad": "/finanzen",
+    "aktiv": "finanzen",
+    "titre": "Controlling",
+    "len": 2896
+   },
+   "errs": [],
+   "bad": []
+  },
+  "rentab": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/rentab",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 2966
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/finanzen",
+    "aktiv": "finanzen",
+    "titre": "Controlling",
+    "len": 2896
+   },
+   "vor": {
+    "pfad": "/rentab",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 2966
+   },
+   "errs": [],
+   "bad": []
+  },
+  "statzuord": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/statzuord",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 2291
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/rentab",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 2966
+   },
+   "vor": {
+    "pfad": "/statzuord",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 2291
+   },
+   "errs": [],
+   "bad": []
+  },
+  "statkosten": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/statkosten",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 1057
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/statzuord",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 2291
+   },
+   "vor": {
+    "pfad": "/statkosten",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 1057
+   },
+   "errs": [],
+   "bad": []
+  },
+  "defizit": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/defizit",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 2850
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/statkosten",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 1057
+   },
+   "vor": {
+    "pfad": "/defizit",
+    "aktiv": "rentab",
+    "titre": "Controlling",
+    "len": 2850
+   },
+   "errs": [],
+   "bad": []
+  },
+  "plan": {
+   "tabs": [
+    {
+     "t": "Zu tun",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "Nach Zeitraum",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "Deckung",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "Eingang",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    }
+   ],
+   "offen": {
+    "pfad": "/postfach",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 3727
+   },
+   "suspekt": null,
+   "errs": [],
+   "bad": []
+  },
+  "quartal": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/quartal",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 2119
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/postfach",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 3727
+   },
+   "vor": {
+    "pfad": "/quartal",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 2119
+   },
+   "errs": [],
+   "bad": []
+  },
+  "bilanz": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/bilanz/kw46-2026",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 2709
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/quartal",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 2119
+   },
+   "vor": {
+    "pfad": "/bilanz/kw46-2026",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 2709
+   },
+   "errs": [
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "bad": []
+  },
+  "postfach": {
+   "tabs": [
+    {
+     "t": "Zu tun",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "Nach Zeitraum",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "Deckung",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "Eingang",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    }
+   ],
+   "offen": {
+    "pfad": "/postfach",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 3727
+   },
+   "suspekt": null,
+   "errs": [
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "bad": []
+  },
+  "datencenter": {
+   "tabs": [
+    {
+     "t": "Dokumente",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "Dossiers 8",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "Zu klären 21",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    }
+   ],
+   "offen": {
+    "pfad": "/datencenter",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 1431
+   },
+   "suspekt": null,
+   "errs": [],
+   "bad": []
+  },
+  "ln": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/ln/kw46-2026",
+    "aktiv": "ln",
+    "titre": "Leistungsnachweise",
+    "len": 2372
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/datencenter/dc-situationen",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 5291
+   },
+   "vor": {
+    "pfad": "/ln/kw46-2026",
+    "aktiv": "ln",
+    "titre": "Leistungsnachweise",
+    "len": 2372
+   },
+   "errs": [],
+   "bad": []
+  },
+  "notation": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/notation",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 1177
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/ln/kw46-2026",
+    "aktiv": "ln",
+    "titre": "Leistungsnachweise",
+    "len": 2372
+   },
+   "vor": {
+    "pfad": "/notation",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 1177
+   },
+   "errs": [],
+   "bad": []
+  },
+  "material": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/material/kw46-2026",
+    "aktiv": "material",
+    "titre": "Material",
+    "len": 1370
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/notation",
+    "aktiv": "plan",
+    "titre": "Disposition",
+    "len": 1177
+   },
+   "vor": {
+    "pfad": "/material/kw46-2026",
+    "aktiv": "material",
+    "titre": "Material",
+    "len": 1370
+   },
+   "errs": [],
+   "bad": []
+  },
+  "matverfolgung": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/matverfolgung",
+    "aktiv": "material",
+    "titre": "Material",
+    "len": 2791
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/material/kw46-2026",
+    "aktiv": "material",
+    "titre": "Material",
+    "len": 1370
+   },
+   "vor": {
+    "pfad": "/matverfolgung",
+    "aktiv": "material",
+    "titre": "Material",
+    "len": 2791
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fuel": {
+   "tabs": [
+    {
+     "t": "⇄ Ausgabe · Rückgabe",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "⛽ Anfragen",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "🧾 Belege & Konten",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "🛠 Zuordnung",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "↩ Rückzahlungen",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "📈 Verbrauch",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "🧭 Navigation",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "Σ Bericht",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "⚙ Einstellungen",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    }
+   ],
+   "offen": {
+    "pfad": "/fuel/kw46-2026",
+    "aktiv": "fuel",
+    "titre": "Kraftstoff",
+    "len": 929
+   },
+   "suspekt": null,
+   "errs": [],
+   "bad": []
+  },
+  "showroom": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/unbest/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 2364
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fuel/kw46-2026",
+    "aktiv": "fuel",
+    "titre": "Kraftstoff",
+    "len": 929
+   },
+   "vor": {
+    "pfad": "/unbest/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 2364
+   },
+   "errs": [],
+   "bad": []
+  },
+  "wa": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/wa/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 1386
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/unbest/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 2364
+   },
+   "vor": {
+    "pfad": "/wa/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 1386
+   },
+   "errs": [],
+   "bad": []
+  },
+  "unbest": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/unbest/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 2364
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/wa/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 1386
+   },
+   "vor": {
+    "pfad": "/unbest/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 2364
+   },
+   "errs": [],
+   "bad": []
+  },
+  "durchfuehrung": {
+   "tabs": [
+    {
+     "t": "✅ Durchführungs-Board",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "🕐 Zeiterfassung",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    }
+   ],
+   "offen": {
+    "pfad": "/durchfuehrung/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 3394
+   },
+   "suspekt": null,
+   "errs": [],
+   "bad": []
+  },
+  "antr": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/antr",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 2619
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/durchfuehrung/kw46-2026",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 2849
+   },
+   "vor": {
+    "pfad": "/antr",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 2619
+   },
+   "errs": [],
+   "bad": []
+  },
+  "abwesenheiten": {
+   "tabs": [
+    {
+     "t": "👥 Übersicht",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    },
+    {
+     "t": "🕐 Zeiterfassung",
+     "ok": true,
+     "sel": "true",
+     "err": [],
+     "s": null,
+     "bad": []
+    }
+   ],
+   "offen": {
+    "pfad": "/abwesenheiten",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 1326
+   },
+   "suspekt": null,
+   "errs": [],
+   "bad": []
+  },
+  "todos": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/todos",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 2326
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/abwesenheiten",
+    "aktiv": "showroom",
+    "titre": "Kommunikation",
+    "len": 2850
+   },
+   "vor": {
+    "pfad": "/todos",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 2326
+   },
+   "errs": [],
+   "bad": []
+  },
+  "unterkunft": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/unterkunft",
+    "aktiv": "unterkunft",
+    "titre": "Unterkunft",
+    "len": 2249
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/todos",
+    "aktiv": "koord",
+    "titre": "Koordination",
+    "len": 2326
+   },
+   "vor": {
+    "pfad": "/unterkunft",
+    "aktiv": "unterkunft",
+    "titre": "Unterkunft",
+    "len": 2249
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fahrgemeinschaft": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fahrgemeinschaft",
+    "aktiv": "fahrgemeinschaft",
+    "titre": "Fahrgemeinschaften",
+    "len": 1179
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/unterkunft",
+    "aktiv": "unterkunft",
+    "titre": "Unterkunft",
+    "len": 2249
+   },
+   "vor": {
+    "pfad": "/fahrgemeinschaft",
+    "aktiv": "fahrgemeinschaft",
+    "titre": "Fahrgemeinschaften",
+    "len": 1179
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzliste": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzliste",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1098
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fahrgemeinschaft",
+    "aktiv": "fahrgemeinschaft",
+    "titre": "Fahrgemeinschaften",
+    "len": 1179
+   },
+   "vor": {
+    "pfad": "/fzliste",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1098
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzzuord": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzzuord",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1678
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzliste",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1098
+   },
+   "vor": {
+    "pfad": "/fzzuord",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1678
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzprotokoll": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzprotokoll",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1028
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzzuord",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1678
+   },
+   "vor": {
+    "pfad": "/fzprotokoll",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1028
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzpostfach": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzpostfach",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 936
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzprotokoll",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1028
+   },
+   "vor": {
+    "pfad": "/fzpostfach",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 936
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzfuehrerschein": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzfuehrerschein",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1228
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzpostfach",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 936
+   },
+   "vor": {
+    "pfad": "/fzfuehrerschein",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1228
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzadac": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzadac",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 914
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzfuehrerschein",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1228
+   },
+   "vor": {
+    "pfad": "/fzadac",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 914
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzwartung": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzwartung",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1149
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzadac",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 914
+   },
+   "vor": {
+    "pfad": "/fzwartung",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1149
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzereignis": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzereignis",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 962
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzwartung",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1149
+   },
+   "vor": {
+    "pfad": "/fzereignis",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 962
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzfahrten": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzfahrten",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1059
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzereignis",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 962
+   },
+   "vor": {
+    "pfad": "/fzfahrten",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1059
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzversicherung": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzversicherung",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1015
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzfahrten",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1059
+   },
+   "vor": {
+    "pfad": "/fzversicherung",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1015
+   },
+   "errs": [],
+   "bad": []
+  },
+  "fzkosten": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/fzkosten",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 953
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzversicherung",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 1015
+   },
+   "vor": {
+    "pfad": "/fzkosten",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 953
+   },
+   "errs": [],
+   "bad": []
+  },
+  "dokumente": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/dokumente",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 3936
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/fzkosten",
+    "aktiv": "fzliste",
+    "titre": "Fuhrpark",
+    "len": 953
+   },
+   "vor": {
+    "pfad": "/dokumente",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 3936
+   },
+   "errs": [],
+   "bad": []
+  },
+  "schulungen": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/schulungen",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 851
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/dokumente",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 3936
+   },
+   "vor": {
+    "pfad": "/schulungen",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 851
+   },
+   "errs": [],
+   "bad": []
+  },
+  "urlaubverw": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/urlaubverw",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 1568
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/schulungen",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 851
+   },
+   "vor": {
+    "pfad": "/urlaubverw",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 1568
+   },
+   "errs": [],
+   "bad": []
+  },
+  "bestaetigungen": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/bestaetigungen",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 763
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/urlaubverw",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 1568
+   },
+   "vor": {
+    "pfad": "/bestaetigungen",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 763
+   },
+   "errs": [],
+   "bad": []
+  },
+  "kosten": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/kosten",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 903
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/bestaetigungen",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 763
+   },
+   "vor": {
+    "pfad": "/kosten",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 903
+   },
+   "errs": [],
+   "bad": []
+  },
+  "psakleidung": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/psakleidung",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 940
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/kosten",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 903
+   },
+   "vor": {
+    "pfad": "/psakleidung",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 940
+   },
+   "errs": [],
+   "bad": []
+  },
+  "medizinisch": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/medizinisch",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 735
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/psakleidung",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 940
+   },
+   "vor": {
+    "pfad": "/medizinisch",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 735
+   },
+   "errs": [],
+   "bad": []
+  },
+  "lohnauto": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/lohnmonat",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 2999
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/medizinisch",
+    "aktiv": "dokumente",
+    "titre": "Personal",
+    "len": 735
+   },
+   "vor": {
+    "pfad": "/lohnmonat",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 2999
+   },
+   "errs": [],
+   "bad": []
+  },
+  "lohn": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/lohn",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 661
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/lohnmonat",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 2999
+   },
+   "vor": {
+    "pfad": "/lohn",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 661
+   },
+   "errs": [],
+   "bad": []
+  },
+  "lohnmonat": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/lohnmonat",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 2999
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/lohn",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 661
+   },
+   "vor": {
+    "pfad": "/lohnmonat",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 2999
+   },
+   "errs": [],
+   "bad": []
+  },
+  "loehne": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/loehne",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 2786
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/lohnmonat",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 2999
+   },
+   "vor": {
+    "pfad": "/loehne",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 2786
+   },
+   "errs": [],
+   "bad": []
+  },
+  "speicher": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/speicher",
+    "aktiv": "speicher",
+    "titre": "Verwaltung & System",
+    "len": 1124
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/loehne",
+    "aktiv": "lohnauto",
+    "titre": "Lohn & Gehalt",
+    "len": 2786
+   },
+   "vor": {
+    "pfad": "/speicher",
+    "aktiv": "speicher",
+    "titre": "Verwaltung & System",
+    "len": 1124
+   },
+   "errs": [],
+   "bad": []
+  },
+  "stamm": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/stamm",
+    "aktiv": "stamm",
+    "titre": "Verwaltung & System",
+    "len": 35302
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/speicher",
+    "aktiv": "speicher",
+    "titre": "Verwaltung & System",
+    "len": 1124
+   },
+   "vor": {
+    "pfad": "/stamm",
+    "aktiv": "stamm",
+    "titre": "Verwaltung & System",
+    "len": 35302
+   },
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "bad": [
+    "POST /functions/v1/admin-accounts 404"
+   ]
+  },
+  "projekte": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/projekte",
+    "aktiv": "projekte",
+    "titre": "Projekte",
+    "len": 953
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/stamm",
+    "aktiv": "stamm",
+    "titre": "Verwaltung & System",
+    "len": 35302
+   },
+   "vor": {
+    "pfad": "/projekte",
+    "aktiv": "projekte",
+    "titre": "Projekte",
+    "len": 953
+   },
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "bad": [
+    "POST /functions/v1/admin-accounts 404"
+   ]
+  },
+  "qmcockpit": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/qmcockpit",
+    "aktiv": "qmcockpit",
+    "titre": "Qualitätsmanagement",
+    "len": 5469
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/projekte",
+    "aktiv": "projekte",
+    "titre": "Projekte",
+    "len": 953
+   },
+   "vor": {
+    "pfad": "/qmcockpit",
+    "aktiv": "qmcockpit",
+    "titre": "Qualitätsmanagement",
+    "len": 5469
+   },
+   "errs": [],
+   "bad": []
+  },
+  "abweichungen": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/abweichungen",
+    "aktiv": "qmcockpit",
+    "titre": "Qualitätsmanagement",
+    "len": 495
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/qmcockpit",
+    "aktiv": "qmcockpit",
+    "titre": "Qualitätsmanagement",
+    "len": 5469
+   },
+   "vor": {
+    "pfad": "/abweichungen",
+    "aktiv": "qmcockpit",
+    "titre": "Qualitätsmanagement",
+    "len": 495
+   },
+   "errs": [],
+   "bad": []
+  },
+  "auditmappe": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/auditmappe",
+    "aktiv": "qmcockpit",
+    "titre": "Qualitätsmanagement",
+    "len": 369
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/abweichungen",
+    "aktiv": "qmcockpit",
+    "titre": "Qualitätsmanagement",
+    "len": 495
+   },
+   "vor": {
+    "pfad": "/auditmappe",
+    "aktiv": "qmcockpit",
+    "titre": "Qualitätsmanagement",
+    "len": 369
+   },
+   "errs": [],
+   "bad": []
+  },
+  "dokumentation": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/dokumentation",
+    "aktiv": "dokumentation",
+    "titre": "Protokoll & Archiv",
+    "len": 1324
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/auditmappe",
+    "aktiv": "qmcockpit",
+    "titre": "Qualitätsmanagement",
+    "len": 369
+   },
+   "vor": {
+    "pfad": "/dokumentation",
+    "aktiv": "dokumentation",
+    "titre": "Protokoll & Archiv",
+    "len": 1324
+   },
+   "errs": [],
+   "bad": []
+  },
+  "verlauf": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/verlauf",
+    "aktiv": "dokumentation",
+    "titre": "Protokoll & Archiv",
+    "len": 3039
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/dokumentation",
+    "aktiv": "dokumentation",
+    "titre": "Protokoll & Archiv",
+    "len": 1324
+   },
+   "vor": {
+    "pfad": "/verlauf",
+    "aktiv": "dokumentation",
+    "titre": "Protokoll & Archiv",
+    "len": 3039
+   },
+   "errs": [],
+   "bad": []
+  },
+  "konto": {
+   "tabs": [],
+   "offen": {
+    "pfad": "/konto",
+    "aktiv": "konto",
+    "titre": "Mein Konto",
+    "len": 1487
+   },
+   "suspekt": null,
+   "zurueck": {
+    "pfad": "/verlauf",
+    "aktiv": "dokumentation",
+    "titre": "Protokoll & Archiv",
+    "len": 3039
+   },
+   "vor": {
+    "pfad": "/konto",
+    "aktiv": "konto",
+    "titre": "Mein Konto",
+    "len": 1487
+   },
+   "errs": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "bad": [
+    "POST /functions/v1/admin-accounts 404"
+   ]
+  }
+ }
+}

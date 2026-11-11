@@ -13,4 +13,16 @@ Fautes : PR-gf-f-01 (champs < 16 px au téléphone, = PR-tl-f-01), PR-gf-f-02 (b
 (à remplir au fil du passage)
 - master 1440, 67 écrans : menu, onglets, retour/avant — 0 erreur de l'app (gf-f-fonction.mjs).
 - Rechargement → accueil : voulu (startAnsicht.js, Inhaber 05.11).
-- CANDIDAT : seed.sql:160-162 rend rechte.write à GF + Teamleiter (voir RAPPORT).
+- chefin 1440, 66 écrans : menu, onglets, retour/avant — 0 faute de l'app (gf-f-fonction.mjs, train 30 fondu).
+- seed.sql:158-163 (rechte.write à GF + Teamleiter) = **P019-F7**, faute déjà connue : pas de fiche neuve. Mon banc ajoute le fait
+  neuf que l'écriture ABOUTIT (rechte_setzen → 200, role_permissions 1845 → 1844). Voir RAPPORT.
+- « Verwaltung — keine Berechtigung » sur Schulungen : piste CLOSE, identique en Administrator, et le geste propre réussit
+  (state:verwaltung.schulungen 0 → 1 pour les deux rôles). Pas une faute.
+
+## 3. Formulaires (passage 1)
+8 formulaires réels × 3 gestes (vide / invalide / valide), base comptée avant et après chaque geste.
+**Un envoi vide ou invalide est toujours refusé avec un message visible et n'écrit rien** — ni ligne, ni champ d'une ligne JSON.
+Détail et limites de la sonde : RAPPORT. Relevés : `mesures/gf-f-fonction-chefin.json`, `mesures/gf-f-formulare-chefin.json`.
+
+## 4. Train 30
+Fondu (@b8f4157fed). PR-gf-f-01 / 02 / 03 restent rouges, jugés au Chromium : leurs correctifs sont au train 31. 0 faute neuve.

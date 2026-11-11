@@ -8,11 +8,11 @@
 - Détail par écran : `docs/PROFILS-1111/gf-f.md`.
 
 ## Fautes
-| n° | gravité | fichier | destinataire | id du message | état |
-|---|---|---|---|---|---|
-| PR-gf-f-01 | MAJEUR (téléphone) | src/styles.js:4386-4389 (+541, 151, 155, 156, 1126 …) | A.u-styles | 20261111T040941Z-M2_p-gf-f-A_u-styles-urlk | **01 = PR-tl-f-01** (fiche de référence chez A.u-styles) ; attend VERDICT |
-| PR-gf-f-02 | mineur | src/modules/statistik/components/LohnkostenAblage.jsx:67,80 | M1.c-stat | 20261111T040952Z-M2_p-gf-f-M1_c-stat-73td | routée ; attend VERDICT |
-| PR-gf-f-03 | mineur | src/styles.js:3337, 2888, 5060 | A.u-styles | 20261111T040957Z-M2_p-gf-f-A_u-styles-524x | **03 = PR-tl-f-02** (fiche de référence chez A.u-styles) ; attend VERDICT |
+| n° | gravité | fichier | destinataire | id du message | état | train 30 |
+|---|---|---|---|---|---|---|
+| PR-gf-f-01 | MAJEUR (téléphone) | src/styles.js:4386-4389 (+541, 151, 155, 156, 1126 …) | A.u-styles | 20261111T040941Z-M2_p-gf-f-A_u-styles-urlk | **01 = PR-tl-f-01** (fiche de référence chez A.u-styles) ; attend VERDICT | **ROUGE** (voulu : correctif au train 31) |
+| PR-gf-f-02 | mineur | src/modules/statistik/components/LohnkostenAblage.jsx:67,80 | M1.c-stat | 20261111T040952Z-M2_p-gf-f-M1_c-stat-73td | routée ; attend VERDICT | **ROUGE** (mêmes mesures) |
+| PR-gf-f-03 | mineur | src/styles.js:3337, 2888, 5060 | A.u-styles | 20261111T040957Z-M2_p-gf-f-A_u-styles-524x | **03 = PR-tl-f-02** (fiche de référence chez A.u-styles) ; attend VERDICT | **ROUGE** (mêmes lignes, mêmes rapports) |
 
 Doubles au chef : 20261111T040950Z-…-f9nw (01), 20261111T040955Z-…-5h48 (02), 20261111T040959Z-…-raxe (03).
 PR-verw-f-01 = PR-gf-f-01 (message 20261111T041247Z-M2_p-verw-f-A_u-styles-habs).
@@ -46,21 +46,92 @@ Console : `POST /functions/v1/admin-accounts 404` (stamm, konto) et `rpc/app_spe
 - Rechargement / lien profond → accueil : PAS une faute, décision Inhaber 05.11.2026 (src/lib/startAnsicht.js, main.jsx:100). Sonde : `gf-f-lien-profond.mjs`.
 - Droits : menus master vs chefin = roles.js (seul écart `diagnose`, réservé admin, CORRECTION 3) — conforme.
 
-## CANDIDAT (non prouvé, non routé)
-- **rechte.write chez GF et Teamleiter sur toute base semée** : supabase/seed.sql:160-162 sème `('geschaeftsfuehrung','rechte.write')` et
-  `('teamleiter','rechte.write')`, alors que 20261028030100 ④ les retire (Inhaber 27.10 : « exclusivement l'admin ») et roles.js:1754
-  `DARF_RECHTE_AENDERN=["master"]`. Mesuré sur le banc : role_permissions rechte.write = administrator, geschaeftsfuehrung, teamleiter ;
-  chefin voit « Alle Rechte » (stammdaten.alle_rechte) avec 320 cases actives sur 322. La prod n'est a priori pas touchée (seed non joué ;
-  le « 030100 hors prod » du protocole = 20261105030100, pas celle-ci). Reste à faire : prouver l'écriture (rpc rechte_setzen en chefin → 200 ?),
-  vérifier le doublon (bus, a/rev-*, a/parcours-*), banc .rouge, puis router à M2.chef-serveur (seed.sql = serveur). Aucun droit retiré sans AUS.
-  Sonde : `TZ=UTC BANK_TMP=<tmp> node scripts/profils-1111/gf-f-rechte-probe.mjs --rolle chefin --klick` (le clic n'a pas émis de requête : à creuser).
+## CANDIDAT seed — TRANCHÉ : c'est **= P019-F7**, pas une faute neuve
+`supabase/seed.sql:158-163` est exactement la fiche **P019-F7** (sans propriétaire, citée dans
+`coord/uebergabe:CHEFS-1111/REPRISE-PAR-A-1111.md` §6, l.61 : « P019-F7 (supabase/seed.sql:158-163) »). Donc :
+**aucune fiche neuve, aucun numéro PR-gf-f-04.** Vérifié au bus (`suivi --moi M2 --n 300 | grep -i seed` : rien) et dans la passation.
 
-## Reste du passage 1
-- `gf-f-fonction.mjs --rolle chefin` (non joué) ; formulaires valide/vide/invalide et états vide/erreur sur : lohn, antr, bestaetigungen,
-  einsatzsteuerung (plan/durchfuehrung), projekte, koord, mitteilungen (cloche), Papierkorb (dans dokumente), auditmappe, datencenter.
-- `gf-f-tableaux-hauteur.mjs` (Wortlaut l.187) jamais joué.
+Mon banc apporte en revanche un **FAIT NEUF** que la fiche ne dit pas : l'écriture n'est pas seulement visible, elle **aboutit**.
+Mesuré sur l'arbre du train 30 (tête e514e55516), monde de banc semé par seed.sql :
+| étape | mesure |
+|---|---|
+| `role_permissions` | `rechte.write` = administrator, **geschaeftsfuehrung, teamleiter** (attendu : administrator seul) |
+| écran Stammdaten en cheffe | « Alle Rechte » : **319 cases de droit actives sur 321** |
+| un clic (décocher `sonder.betriebsregeln` au Teamleiter) | `POST /rest/v1/rpc/rechte_setzen` → **200** : le serveur ne refuse pas une non-admin |
+| base après | `role_permissions` **1845 → 1844** ; `sonder.betriebsregeln` tombe à [administrator, geschaeftsfuehrung] |
 
-## POINT D'ARRÊT
-Arrêt demandé par M2.chef-profils-b (09:22Z, quota). Balayage CSS fait aux 3 tailles ; fonction jouée pour master à 1440 ; 3 fautes routées ;
-1 CANDIDAT (seed rechte.write) à prouver. TRAIN 30 EN PROD @b8f4157fed : la session suivante fait `git merge b8f4157fed` (jamais rebase),
-refait le build (`--neu-bauen`), rejoue `gf-f-01-champs-16px.rouge.mjs` et `gf-f-css.rouge.mjs`, puis reprend au CANDIDAT ci-dessus.
+La garde citée dans `roles.js:1754` (« `rechte_setzen` refuse de toucher `rechte.write` ») ne protège que la ligne `rechte.write`
+elle-même : **aucun autre droit**. Portée : toute base semée (dev, banc, environnement neuf). La **prod n'est a priori pas touchée** —
+`20261028030100` l.54-55 fait `delete from role_permissions where permission='rechte.write' and rolle <> 'administrator'`.
+Rien d'ouvert ni de retiré de ma main (PROTOCOLE §7). Routé en un message court, sans fiche :
+`20261111T093834Z-M2_p-gf-f-A_q-seed-uifr` (double au chef : `…-M2_chef-profils-b-rn50`).
+Bancs : `gf-f-rechte-seed.rouge.mjs` → **1** ; sonde détaillée `gf-f-rechte-schreiben.mjs`.
+
+## Passage 1 — fonction, second rôle (cheffe) : fait
+`gf-f-fonction.mjs --rolle chefin` (1440) : **66 écrans** ouverts par le menu, onglets cliqués, retour/avant joués — **0 faute de l'app**.
+0 texte suspect (`undefined`, `NaN`, `[object Object]`, `Invalid Date`, `TypeError`), 0 onglet non sélectionné.
+Relevé : `docs/PROFILS-1111/mesures/gf-f-fonction-chefin.json`.
+
+Deux défauts de **mon propre outil** trouvés et corrigés en passant (ils faisaient 4 faux écarts de retour arrière) :
+- l'attente après un clic de menu était de 1800 ms : trop court pour la Disposition, le chemin d'avant tenait encore
+  (`plan` se lisait « /postfach »). Portée à **3200 ms** ; vérifié : `plan` ouvre bien `/plan/kw46-2026`.
+- le retour arrière était jugé contre le **nom de la vue**, alors que plusieurs entrées de menu ouvrent un autre chemin
+  (`showroom` → `/unbest/kwNN`, `lohnauto` → `/lohnmonat`). Jugé désormais contre le **chemin réellement ouvert**, et seulement
+  sur un écran **sans onglet** (les onglets poussent eux aussi des entrées d'historique).
+Restent, inchangés, les deux **limites du double** (pas des fautes de l'app) : `POST /functions/v1/admin-accounts 404`
+(stamm, projekte, konto : pas de fonction Edge au banc) et `net::ERR_FAILED` (bilanz, postfach, datencenter : ressource externe,
+réseau coupé hors 127.0.0.1).
+
+## Passage 1 — formulaires : vide · invalide · valide (fait)
+`gf-f-formulare.mjs --rolle chefin` : **8 formulaires réels × 3 gestes = 24 gestes**, en comptant la base avant/après chaque geste.
+Relevé : `docs/PROFILS-1111/mesures/gf-f-formulare-chefin.json`.
+
+| écran | formulaire | vide | invalide | valide |
+|---|---|---|---|---|
+| kosten | ＋ Kostenposition | refusé, « Betrag ist Pflicht » | refusé, idem | pas rempli par la sonde (voir plus bas) |
+| schulungen | ＋ Schulung | refusé, dit | refusé, dit | écrit |
+| psakleidung | ＋ PSA-Artikel | refusé, dit | refusé, dit | écrit (`state:eventlog` 3250→3611) |
+| notation | ＋ Erfassen | refusé, dit | refusé, dit | écrit (`state:notation` créé, 432 o) |
+| ziele | ＋ Ziel anlegen | refusé, dit | refusé, dit | écrit (`state:koordination` créé, 355 o) |
+| todosall | ＋ Aufgabe zuweisen | refusé, « Titel ist Pflicht » | refusé, idem | pas rempli par la sonde |
+| projekte | ＋ Neues Projekt | refusé, « Titel oder Projekt-Nr angeben » | refusé, idem | écrit (`state:projekte` créé, 383 o) |
+| dokumente | ＋ Typ | refusé, dit | refusé, dit | écrit |
+
+**Ce qui compte : sur les 8 formulaires, un envoi VIDE et un envoi INVALIDE sont refusés avec un message visible, et n'écrivent
+RIEN — ni une ligne, ni un champ d'une ligne JSON. Aucune faute.** Les nombres sont jugés au format allemand
+(« Keine gültige Zahl (z. B. 7,5 oder 1.234,56) ») et les champs fautifs portent `aria-invalid`.
+
+Deux cases « valide » restent à la charge de ma sonde, **pas de l'app** : `kosten` veut une personne choisie dans une liste de
+recherche et `todosall` un titre plus un destinataire (rôle) ; ma sonde ne sait pas manœuvrer une liste de recherche, et l'app dit
+chaque fois exactement ce qui manque. À faire au passage 2, à la main.
+
+Deux défauts de **ma mesure**, trouvés et corrigés (ils donnaient de faux « ÉCRIT QUAND MÊME ») :
+- `pg_stat_user_tables.n_live_tup` est une **estimation** : elle bougeait de +3 sans **aucune** requête. Remplacée par un
+  `count(*)` réel sur les 150 tables.
+- **un enregistrement n'est pas une ligne** : une Schulung, un Ziel, un coût vivent comme **champ** d'une ligne JSON de
+  `app_state` (`state:verwaltung.schulungen` …). Ajouté : la taille et la version de chaque valeur `app_state`.
+
+## Piste suivie jusqu'au bout, puis CLOSE : « Verwaltung — keine Berechtigung » en cheffe
+En remplissant d'un coup tous les champs visibles de l'écran Schulungen (y compris l'éditeur de types de documents voisin), la
+sauvegarde part en `POST rpc/app_state_eigen_schreiben` → **403**, réponse du serveur
+`42501 app_state_eigen : « schulungen » ne reçoit pas d'entrée ici`, et l'écran dit
+« 1 Eingabe vom Server abgelehnt · Verwaltung — keine Berechtigung. Nicht gespeichert — sie liegt im Papierkorb dieses Geräts. »
+Ce n'est **pas** une faute de droit, et ce n'est pas une faute :
+- l'**Administrator** (master) obtient **le même 403 et le même message**, sur le même geste : donc aucun écart entre profils ;
+- `schreiben.verwaltung` est bien semé pour `geschaeftsfuehrung` (mesuré : administrator, geschaeftsfuehrung, verwaltung), et
+  `roles.js:1746` donne le même standard ;
+- sur un **geste propre** (ouvrir « ＋ Schulung », remplir ses 7 champs seulement, Speichern), l'enregistrement **réussit** et à
+  l'identique pour les deux rôles : `state:verwaltung.schulungen` **0 → 1** en cheffe **comme** en admin.
+Donc : déclenché par ma saisie irréaliste (écrire dans deux formulaires du même écran puis valider), pas routé, pas de fiche.
+
+Trouvées 3 · routées 3 · corrigées 0 · prouvées 1 (le fait neuf de P019-F7) · restantes 3 · fautes neuves au train 30 : **0**.
+
+## POINT D'ARRÊT — **passage 1 fini**
+Train 30 @b8f4157fed **fondu** (merge, jamais rebase). Build refait. Les trois bancs rejoués **au Chromium** (les bancs statiques ne
+lisent pas `:is()` / `:not(#…)`, note de A.u-styles) : 01, 02, 03 **rouges**, comme prévu — leurs correctifs sont au train 31
+(`a/u-styles-1111` @8f516434de). **Aucune faute neuve au train 30.**
+Fait depuis la reprise : (1) merge + rejeu des bancs rouges ; (2) le CANDIDAT seed tranché (= P019-F7, fait neuf routé à A.q-seed,
+pas de fiche) ; (3) fonction pour le second rôle (cheffe, 66 écrans, 0 faute) et formulaires (8 × vide/invalide/valide, 0 faute).
+Reste pour le passage 2 : les deux cases « valide » que ma sonde ne sait pas remplir (`kosten` : choisir une personne ;
+`todosall` : titre + destinataire), et `gf-f-tableaux-hauteur.mjs` (Wortlaut l.187), jamais joué.
+Rien de poussé n'est réécrit. Aucun geste staging ni prod.

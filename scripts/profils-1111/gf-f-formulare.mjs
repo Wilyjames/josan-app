@@ -27,6 +27,10 @@ const TABELLEN = (await h.db.query("select table_name from information_schema.ta
 const zaehl_sql = "select " + TABELLEN.map((t, i) => `(select count(*) from public."${t}") z${i}`).join(", ");
 const zeilen = async () => { const r = (await h.db.query(zaehl_sql)).rows[0]; return Object.values(r).reduce((a, b) => a + Number(b), 0); };
 const nach_tabelle = async () => { const r = (await h.db.query(zaehl_sql)).rows[0]; const o = {}; TABELLEN.forEach((t, i) => { o[t] = Number(r["z" + i]); }); return o; };
+// UN ENREGISTREMENT N'EST PAS UNE LIGNE : une Schulung, un Ziel, un coût vivent comme CHAMP d'une ligne JSON de
+// app_state (state:verwaltung.schulungen …). Compter les lignes ne les voit pas. On relève donc aussi la TAILLE
+// de chaque valeur app_state : si une valeur change, une écriture a eu lieu, et on dit laquelle.
+const nach_wert = async () => Object.fromEntries((await h.db.query("select key, length(value::text) n, coalesce(version,0) v from public.app_state")).rows.map((r) => [r.key, `${r.n}/${r.v}`]));
 const c = await h.kontext(1440); const page = await c.newPage();
 let errs = []; page.on("pageerror", (e) => errs.push("PAGEERROR " + String(e).slice(0, 200))); page.on("console", (m) => { if (m.type() === "error") errs.push(m.text().slice(0, 160)); });
 await h.anmelden(page, rolle);
@@ -101,6 +105,7 @@ for (const v of ECRANS) {
     else r.gesten[art] = {};
     const g = r.gesten[art];
     const t0_tab = await nach_tabelle(); const n_vor = Object.values(t0_tab).reduce((a, b) => a + b, 0);
+    const w0 = await nach_wert();
     const a0 = h.antworten.length; const e0 = errs.length;
     g.abgesandt = await klick("__absender");
     await warten(3000);
@@ -108,18 +113,20 @@ for (const v of ECRANS) {
     g.zeilen = [n_vor, await zeilen()];
     g.geschrieben = g.zeilen[1] - g.zeilen[0];
     if (g.geschrieben) { const t1 = await nach_tabelle(); g.tabellen = Object.keys(t1).filter((t) => t1[t] !== (t0_tab[t] || 0)).map((t) => `${t} ${t0_tab[t] || 0}→${t1[t]}`); }
+    const w1 = await nach_wert();
+    g.werte = [...new Set([...Object.keys(w0), ...Object.keys(w1)])].filter((k) => w0[k] !== w1[k]).map((k) => `${k} ${w0[k] || "—"}→${w1[k] || "—"}`);
     g.schreibanfragen = h.antworten.slice(a0).filter((a) => a.m !== "GET" && a.m !== "OPTIONS").map((a) => `${a.m} ${a.pfad.slice(0, 70)} ${a.status}`).slice(0, 4);
     g.meldung = sN.meldung.map(sauber); g.ungueltig = sN.ungueltig; g.dialog_noch_da = sN.dialog; g.errs = [...new Set(errs.slice(e0))].slice(0, 3);
     // jugement : vide / invalide doivent être REFUSÉS de façon visible et ne RIEN écrire
     // SANS bouton de validation trouvé, rien n'est jugé : « non mesuré » (et pas « refusé »).
     g.urteil = !r.absender.length || !g.abgesandt ? "non mesuré (pas de bouton de validation)"
       : art === "valide"
-      ? (g.geschrieben > 0 || g.schreibanfragen.some((x) => / 2\d\d$/.test(x)) ? "ok" : "rien écrit")
-      : (g.geschrieben > 0 ? "ÉCRIT QUAND MÊME" : (g.meldung.length || g.ungueltig || r.absender.some((b) => b.aus) ? "refusé, dit" : "refusé, MUET"));
+      ? (g.geschrieben > 0 || g.werte.length || g.schreibanfragen.some((x) => / 2\d\d$/.test(x)) ? "ok" : "rien écrit")
+      : (g.geschrieben > 0 || g.werte.length ? "ÉCRIT QUAND MÊME" : (g.meldung.length || g.ungueltig || r.absender.some((b) => b.aus) ? "refusé, dit" : "refusé, MUET"));
     if (art !== "valide" && g.geschrieben === 0 && g.urteil === "refusé, MUET") g.urteil = "refusé, MUET (rien à l'écran)";
   }
   aus.ecrans[v] = r;
-  const l = Object.entries(r.gesten).map(([k, g]) => `${k}:${g.urteil}${g.geschrieben ? "(+" + g.geschrieben + ")" : ""}`).join(" · ");
+  const l = Object.entries(r.gesten).map(([k, g]) => `${k}:${g.urteil}${g.geschrieben ? "(+" + g.geschrieben + " lignes)" : ""}${g.werte && g.werte.length ? "(" + g.werte.join("; ") + ")" : ""}`).join(" · ");
   console.log(`${v.padEnd(16)} champs ${String(r.felder).padStart(3)} (dont requis ${r.pflicht}) ${r.dialog ? "dialogue" : "page   "} · ${l}`);
   // revenir à un état propre
   await page.keyboard.press("Escape"); await warten(600);
