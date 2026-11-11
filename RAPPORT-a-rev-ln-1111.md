@@ -1,9 +1,14 @@
 # RAPPORT — a/rev-ln-1111 (M1.r26 · revue ln + parcours 032)
 
-## POINT D'ARRÊT (11.11.2026 ~10:10Z — M1.r26, reprise)
+## POINT D'ARRÊT (11.11.2026 ~10:50Z — M1.r26) : **FINI**
 
-**État : WAGON r26 rendu** (tête = le commit qui porte ce texte ; 0 derrière origin/coord/train-ecrans-5 @ac82d59cc9 ; merge-tree propre).
-Après le wagon : S-INDEX-23 FAIT (voir ci-dessous). Reste : chemin neuf P092-3 ③ ; remarques « à décider » de docs/REVUE-1111/22-ln.md (b) ; sonde schirm-032 ①③ ; CSS 390/820/1440.
+Poste n°26 rendu (wagon r26 + compléments, tête = le commit qui porte ce texte ; 0 derrière origin/coord/train-ecrans-5 @ac82d59cc9 ; merge-tree propre). Boîte M1.r26 vide, tout acquitté.
+
+Laissé, avec la raison :
+- P092-3 ③, chemin neuf (« ↩ Zeitraum-Zuordnung aufheben » sur une box dont des jours sont geprüft) : `boxStatus` (ln/management.js:402) retombe à « angefordert » parce que `boxZuordnungAufheben` (hooks.js:593) décoche AUSSI les haken LN des jours acceptés un par un → la box dit « Wartet auf den LN » alors que le LN reste. Corriger, c'est changer quels haken LN du plan restent posés (lu par la paie) : PROTOCOLE §5 → derrière un interrupteur AUS, décision de A. Non livré ; le texte de la box dit déjà « Für einen Teil der Tage liegt schon ein geprüfter LN vor » (P092-3 ③ d'avant).
+- Remarques mineures mod-ln 4 de 22-ln.md (b) (`aufheben` + `nr` rejoué sur un écran périmé, nom du refuseur d'origine au retour d'un refus) : laissées, sans effet sur données ni paie.
+- Sonde d'écran `schirm-032.rouge.mjs` (a/parcours-032-1111, propriétaire du parcours) jouée sur un build de cette tête : ③ VERT ; ① VERT une fois le geste complété (la box choisie porte un LN geprüft → la question P092-3 « Ja, ersetzen » s'ouvre : la sonde doit la confirmer, sinon elle casse en code 2) ; ② ROUGE attendu (fil App.jsx l.5726/6140, part de A).
+- CSS 390/820/1440 de l'écran LN (onglets Ohne LN, Nach Tag, Postfach, LN-Dossier, Verlauf) : scrollWidth = clientWidth aux trois largeurs ; les seuls éléments hors cadre sont dans les bandes défilantes voulues (`.ln-bereiche`, `.ln-reiter`, overflow-x:auto).
 
 Fait à la reprise :
 - P032-3 : `LN_REGEL_REITER` RETIRÉE de ln/lnBereiche.js (A.l-p030 : ne pas doubler `reiterFuer` de lib). Aucun adaptateur : rien dans l'app ne lisait la table ln ; la coque lira `reiterFuer` (lib, a/fix-lib-3-1111 @098f7b9c5, pas encore au train). Gardés : `lnZielReiter` et la lecture d'un `lnZiel` sans box dans la vue. Banc p032-3 adapté (ln n'exporte plus de table ; postfach/offen/zeitraum s'ouvrent).
