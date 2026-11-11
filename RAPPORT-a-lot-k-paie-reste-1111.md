@@ -40,10 +40,21 @@
 - P059-5 sur 9d7684a035 (arbre à part) → exit 1 (4 rouges sur 12) ; sur la tête → exit 0.
 - R4 seul : sur 9d7684a035 → exit 1 (2 sur 21) ; sur la tête → exit 0 (21 sur 21).
 - `npx eslint` des fichiers touchés et des deux dossiers de bancs → 0 erreur.
-- Banc entier (6 tranches) + `npm run build` : EN COURS au moment de ce commit (lancé 03:51Z).
+- **Banc entier, tranches 1 à 3 seulement** (`npx vitest run src/__tests__ src/lib src/components src/modules --shard=i/6 --maxWorkers=3`, sur 8c24643b1, 03:51Z–04:34Z) : tranche 1 → exit 0 (901 fichiers, 9116 tests) ; tranche 2 → exit 1 (901 fichiers, 9885 tests, **1 rouge** : `src/modules/lohn/__tests__/agenten-bauD-frage-vor-dem-geld.test.js` « la boîte précède `bestaetigen(` ») ; tranche 3 → exit 0 (901 fichiers, 9442 tests).
+  - Ce rouge venait de MA correction P053-1 : le banc épinglait la chaîne `await bestaetigen({` dans `ok()`, que la porte joint désormais par `abzugBestaetigenMitAusweg`. Banc ré-épinglé sur ce chemin, aussi strict (la boîte AVANT la porte, `if (!ja) return;` entre les deux) ; rejoué seul → exit 0 (16 tests).
+  - Le banc rouge VOULU `p059-6-stundenlohn-wartet-app.rouge.test.js` n'est pas tombé dans les tranches 1–3 : il sera rouge (4 tests) dans l'une des tranches 4–6, c'est attendu.
+- **NON JOUÉ** : tranches 4, 5, 6 du banc entier ; `npm run build`. (Arrêt sur ordre de sauvegarde, 08:47Z.)
+
+## Commits qui portent une ligne « Co-Authored-By: Claude » (règle §7 rappelée après coup ; déjà poussés, laissés tels quels, aucun force-push)
+515e5f018 8c24643b1 a40946821 cd562af01 7c017938c (cette reprise) ; 762f61378 5ba49e25b ac5edfc35 0fe48b43f f231a138d 9d7684a03 88ef85270 eac53f235 580ebf5e0 ce141ae14 0fb13ace6 836d2bbd0 7075a9a18 (avant). Aucun ne porte de nom de modèle. Les commits suivants n'ont que « Claude-Session ».
 
 ## Invariants
 src/legacy/App.jsx (22520), src/styles.js (21440), src/lib/roles.js (1901), src/lib/** : non touchés. Aucune PR, aucun stash, aucun force-push, aucun geste prod/staging. Bancs : données fabriquées (P-MA-BANK-053, p059-ma…), aucune donnée de paie personnelle.
 
+## Fautes reçues au bus, NON traitées (dans mes fichiers, à prendre par qui reprend le poste)
+- **P048-2 MAJEUR** (bus `20261111T034744Z-M1_r16b-M1_lot-k-xikx`, non acquitté) : `src/modules/dokumentation/buecher/verwaltung.js:153, :171, :174` — les Kennzahlen du Personalbuch ignorent le Fokus. Correction proposée dans le message (3 lignes) ; banc rouge existant : `a/parcours-048-1111` @1bb38a7339, `src/__tests__/parcours-048-1111/personalbuch-fokus-kennzahlen.rouge.test.js`. Non commencée.
+- **P052-5, P052-6** (+ appoint P052-1) (bus `20261111T035015Z-M1_r16b-M1_lot-k-3awq`, non acquitté) : `src/modules/lohn/components/BueroTab.jsx:1008, :1023` (cellules sans `data-lbl` à 390 px) et `:444` (aucun retour hors ligne à « Erfassen »). Bancs rouges à écrire. Non commencées.
+- Acquittés en local mais l'accusé n'a PAS pu être poussé sur le bus (course de push, 12 essais) : `20261111T034554Z-A-M1_lot-k-28jj` (fusionner le train : fait) et `20261111T035111Z-M1_c-kraft-M1_lot-k-5jx4` (part écran de P053-1 : faite, a40946821). À rejouer : `node bus.mjs ack --moi M1.lot-k --id …`.
+
 ## POINT D'ARRÊT
-Tête poussée : voir `git log -1`. Fait : étapes 1 à 7 de la mission (fusion du train, WIP confirmé, P059-5 banc, P053-5, P053-1 écran, P059-6 module + FAUTE rendue à A, cause de R4). **Reste** : étape 8 (banc entier 6 tranches + `npm run build`, en cours) puis étape 9 (RENDU wagon au chef et sur le bus). Si une session reprend ici : relancer `npx vitest run src/__tests__ src/lib src/components src/modules --shard=i/6 --maxWorkers=4 --reporter=json --outputFile=…` (3 tranches par commande), rejouer seuls les rouges, `npm run build`, puis RENDU.
+**Arrêt sur ordre de sauvegarde (relève du chef, 08:47Z).** Tête poussée : voir `git log -1`. Fait : étapes 1 à 7 de la mission. **Reste, dans l'ordre** : ① tranches 4–6 du banc entier (`npx vitest run src/__tests__ src/lib src/components src/modules --shard=i/6 --maxWorkers=4 --reporter=json --outputFile=…`, i = 4, 5, 6 ; seul rouge attendu : le banc `.rouge` voulu de P059-6) et rejouer la tranche 2 ou au moins `agenten-bauD-frage-vor-dem-geld` (déjà vert seul) ; ② `npm run build` ; ③ `git merge` de la tête du train si elle a bougé depuis ac82d59cc9 (jamais rebase) ; ④ P048-2 puis P052-5/6 ; ⑤ RENDU wagon (chef + bus). FAUTE P059-6 (App.jsx) : rendue à A, attend son VERDICT.
