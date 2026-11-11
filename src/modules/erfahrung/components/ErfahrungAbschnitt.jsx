@@ -59,7 +59,7 @@ import {
 } from "../../../lib/erfahrung/statistik.js";
 import { quelleAufloesen, erfahrungFuer, archivNichtGeladen } from "../../../lib/erfahrung/lesen.js";
 import { lehrenRepository, LEHREN_BEREICH } from "../../../lib/erfahrung/repository.js";
-import { quelleSchluessel, quelleAusAuswahl, festhaltenAntwort } from "../festhalten.js"; import { useErfahrungsQuellenAufKlick } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
+import { quelleSchluessel, quelleAusAuswahl, festhaltenAntwort } from "../festhalten.js"; import { useErfahrungsQuellenAufKlickStand } from "../hooks.js";   // r363.8 TEMPO-ARCH : `archiv="auf-klick"` (Unterkunft) liest das Archiv erst auf Klick ; sonst wie useErfahrungsQuellen
 
 const datum = (iso) => {
   const roh = String(iso || ""), s = /^\d{4}-\d{2}-\d{2}$/.test(roh) ? roh : (roh ? berlinTag(roh) : "");   // ein Zeitstempel (Lehre, Verlauf, Schluss) gehört zu SEINEM Berliner Tag ; ein reiner Tag (Zeitraum) bleibt, wie er ist
@@ -289,7 +289,7 @@ function Festhalten({ erfahrung, onSchreiben, eingebettet = false }) {
 /** Der Körper der Karte (Statistik, Archiv, Lehren, unklar, geschlossen,
  *  Festhalten) — einmal geschrieben, von der vollen und der kompakten Karte
  *  gelesen (r3638 K1-BAU-MATUX). */
-function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schliessen, darfSchreiben, onSchreiben, onWiederoeffnen, onArchivLaden, archivLaedt = false }) {
+function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schliessen, darfSchreiben, onSchreiben, onWiederoeffnen, onArchivLaden, archivLaedt = false, archivFehler = false }) {
   return (<>
 
       {erfahrung.bereich === "ln" ? <Statistik s={erfahrung.statistik} /> : null}
@@ -298,10 +298,10 @@ function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schli
       {archivNichtGeladen(erfahrung)
         ? <div className="sm-stumm" data-archiv="nicht-geladen">
           <span className="sm-stumm-t">{tt("Ältere Einträge (Archiv)")}</span>
-          <em className="sm-stumm-w" aria-live="polite">{archivLaedt ? tt("Archiv wird geladen …") : tt("Nicht geladen — berücksichtigt sind nur die letzten Wochen.")}</em>
+          <em className="sm-stumm-w" aria-live="polite">{archivLaedt ? tt("Archiv wird geladen …") : archivFehler ? tt("Archiv nicht geladen — keine Verbindung? Berücksichtigt sind nur die letzten Wochen.") : tt("Nicht geladen — berücksichtigt sind nur die letzten Wochen.")}</em>
           {typeof onArchivLaden === "function"
             ? <button type="button" className="btn-ghost" data-archiv-laden="1" disabled={archivLaedt} aria-busy={archivLaedt} onClick={onArchivLaden}>
-              {tt("Archiv laden")}</button>
+              {tt(archivFehler && !archivLaedt ? "Erneut versuchen" : "Archiv laden")}</button>
             : null}
         </div>
         : null}
@@ -365,7 +365,7 @@ function ErfahrungInhalt({ erfahrung, lehren, treffen, kontakte, aktionen, schli
 export function ErfahrungKarte({
   erfahrung = null, titel = "Erfahrung", kontakte = null, aktionen = null,
   darfSchreiben = false, onSchreiben = null, onSchliessen = null, onWiederoeffnen = null,
-  onArchivLaden = null, kompakt = false, archivLaedt = false,   // mod-erfahrung 4 : der Klick « Archiv laden » ist unterwegs
+  onArchivLaden = null, kompakt = false, archivLaedt = false, archivFehler = false,   // mod-erfahrung 4 · rev-erfahrung D2 : `archivFehler` = die Lesung kam ohne Archiv zurück : der Klick « Archiv laden » ist unterwegs
 }) {
   // r3638 · K1-BAU-MATUX (Inhaber 01.11.) — `kompakt` (Karte des Radars) :
   // leer = EINE dezente Zeile, eingeklappt (« + Lehre festhalten ») ; mit
@@ -424,7 +424,7 @@ export function ErfahrungKarte({
             <span className="erf-k-leise">{tt("Lehren ansehen")}</span>
           </summary>
           <ErfahrungInhalt erfahrung={erfahrung} lehren={lehren} treffen={treffen} kontakte={kontakte} aktionen={aktionen}
-            schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} />
+            schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} archivFehler={archivFehler} />
         </details>
       </section>
     );
@@ -436,7 +436,7 @@ export function ErfahrungKarte({
         {treffen.length ? <span className="sm-chip">{treffen.length}</span> : null}
       </h3>
       <ErfahrungInhalt erfahrung={erfahrung} lehren={lehren} treffen={treffen} kontakte={kontakte} aktionen={aktionen}
-        schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} />
+        schliessen={schliessen} darfSchreiben={darfSchreiben} onSchreiben={onSchreiben} onWiederoeffnen={onWiederoeffnen} onArchivLaden={onArchivLaden} archivLaedt={archivLaedt} archivFehler={archivFehler} />
     </section>
   );
 }
@@ -462,7 +462,7 @@ export default function ErfahrungAbschnitt({
   kontakte = null, aktionen = null, titel = "Erfahrung", toast = null, archiv = "sofort", kompakt = false,
 }) {
   const [archivGeklickt, setArchivGeklickt] = useState(false);
-  const quellen = useErfahrungsQuellenAufKlick({ mitLn: bereich === "ln", archivAn: archiv !== "auf-klick" || archivGeklickt });
+  const { daten: quellen, laedt: archivLaedt, fehlgeschlagen: archivFehler, nochmal } = useErfahrungsQuellenAufKlickStand({ mitLn: bereich === "ln", archivAn: archiv !== "auf-klick" || archivGeklickt });   // rev-erfahrung D2
   const erfahrung = useMemo(
     () => erfahrungFuer({ quellen, bereich, kontext, weeks, stammdaten }),
     [quellen, bereich, kontext, weeks, stammdaten]);
@@ -504,6 +504,6 @@ export default function ErfahrungAbschnitt({
   return (
     <ErfahrungKarte erfahrung={erfahrung} titel={titel} kontakte={kontakte} aktionen={aktionen}
       darfSchreiben={darf} onSchreiben={onSchreiben} onSchliessen={onSchliessen}
-      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => setArchivGeklickt(true)} kompakt={kompakt} archivLaedt={archivGeklickt} />
+      onWiederoeffnen={onWiederoeffnen} onArchivLaden={() => (archivGeklickt ? nochmal() : setArchivGeklickt(true))} kompakt={kompakt} archivLaedt={archivGeklickt && archivLaedt} archivFehler={archivFehler} />
   );
 }

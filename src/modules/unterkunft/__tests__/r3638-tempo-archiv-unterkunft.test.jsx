@@ -170,7 +170,8 @@ describe("r363.8 TEMPO-ARCH · Unterkunft öffnen", () => {
     const lehre = { quelle: { verlaufIds: ["a-uk"], dokumente: [] } };
     expect(quelleAufloesen(lehre, r.verlauf)[0]).toMatchObject({ verlaufId: "a-uk", fehlt: false });
     const quelle = readFileSync(fileURLToPath(new URL("../../erfahrung/components/ErfahrungAbschnitt.jsx", import.meta.url)), "utf8");
-    expect(quelle, "der Klick schaltet archivAn").toMatch(/onArchivLaden=\{\(\) => setArchivGeklickt\(true\)\}/);
+    // rev-erfahrung D2 : le PREMIER clic allume archivAn ; un clic après un échec (hors ligne) relance la même lecture.
+    expect(quelle, "der Klick schaltet archivAn").toMatch(/onArchivLaden=\{\(\) => \(archivGeklickt \? nochmal\(\) : setArchivGeklickt\(true\)\)\}/);
     expect(quelle).toMatch(/archivAn: archiv !== "auf-klick" \|\| archivGeklickt/);
   });
 
