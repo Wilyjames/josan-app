@@ -90,3 +90,7 @@ Rien de poussé n'est réécrit. Aucun geste staging ni prod. Monde de banc loca
 
 ## Règle anti-doublon (chef, 04:12Z)
 Une règle de styles.js, d'App.jsx ou de src/lib est GLOBALE. Avant tout RENDU vers un fichier partagé : `bus.mjs suivi --moi M2 --n 200 | grep <mot>` ; déjà signalée par une fenêtre M2 → pas de fiche, je note « = n° existant ». Déjà connues : champs < 16 px = PR-tl-f-01 ; texte en slate2 (dont « Datum wählen », contraste 2,64) = PR-tl-f-02.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:46Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 1, bancs cassés : 0.
+- `verw-f-01-champs-sous-16px-telephone.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 9 passed (9)
