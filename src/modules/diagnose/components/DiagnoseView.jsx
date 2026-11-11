@@ -40,6 +40,7 @@ import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { istGlobalDemo } from "../../../lib/storage.js";
+import { wirksameLesequelle, kvKopieAus, lesequelleHinweis } from "../lesequelle.js";   // M1.ba-08 11.11 : Audit K4 G29 (30 #1, #2, #11)
 import { globalDemoAktivieren, globalDemoDeaktivieren, werksReset, WERKSRESET_BACKUP_KEY } from "../../demo/global.js"; import { werksResetNichtGelesenText } from "../../demo/werksResetSicher.js";   // H3 · tour 6
 import { useVerwaltung } from "../../verwaltung/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
@@ -631,9 +632,9 @@ export default function DiagnoseView(props) {
     try {
       const { pruefeBereitschaft, pruefeJwtRolle } = await import("../../../data/backendFlag.js");
       const [p, j] = await Promise.all([pruefeBereitschaft(), pruefeJwtRolle()]);
-      setRfPruef({ ...p, jwt: j });
+      const pr = { ...p, jwt: j }; setRfPruef(pr); setRfBusy(false); return pr;   // M1.ba-08 (30 #11) : le résultat sert aussi au geste qui l'a demandé
     } catch (e) { toast && toast(tt(e.message || "Prüfung fehlgeschlagen"), "err"); }
-    setRfBusy(false);
+    setRfBusy(false); return null;
   };
   // Attribution des rôles v2 : simulation puis application (2 clics).
   const [rvPlan, setRvPlan] = useState(null);
@@ -663,8 +664,14 @@ export default function DiagnoseView(props) {
     // Garde-fou : basculer un domaine « non prêt » viderait les écrans de
     // ceux dont le compte n'est pas encore relié (RLS) — on prévient.
     const brauchtRolle = domain !== "notifications" && domain !== "chat";
-    const nichtBereit = rfPruef && (rfPruef.bereit?.[domain] === false
-      || (brauchtRolle && rfPruef.jwt && !rfPruef.jwt.hookAktiv));
+    // M1.ba-08 (30 #11) : sans « Bereitschaft prüfen » préalable, la garde ne voyait rien — la prüfung part d'elle-même avant « tables ».
+    const pruef = wert === "tables" && !rfPruef ? await rfPruefen() : rfPruef;
+    const nichtBereit = pruef && (pruef.bereit?.[domain] === false
+      || (brauchtRolle && pruef.jwt && !pruef.jwt.hookAktiv));
+    // M1.ba-08 (30 #1) : la copie KV éteinte (`<domaine>:kv = aus`) rend le retour sur KV PÉRIMÉ — il se dit et se confirme.
+    if (wert === "kv" && kvKopieAus(rfMap, domain)
+      && !await frage({ titel: tt("ACHTUNG — die KV-Kopie dieses Bereichs ist abgeschaltet"),
+        text: tt("Seit dem Abschalten wird der KV nicht mehr geschrieben. Zurück auf KV zeigt dem ganzen Team den alten Stand — kein sofortiger Rollback."), okLabel: tt("Trotzdem auf KV") })) return;
     if (wert === "tables" && nichtBereit
       && !await frage({ titel: tt("ACHTUNG — dieser Bereich ist laut Prüfung NICHT bereit"),
         text: tt("Einige Konten würden leere Listen sehen."), okLabel: tt("Trotzdem umstellen") })) return;
@@ -1291,17 +1298,18 @@ export default function DiagnoseView(props) {
           {rfMap && ["planung", "notifications", "chat", "kraftstoff"].map((d) => (
             <div key={d} className="fns dg-bereit">
               <span className="dg-mono-k">{d}</span>
-              <button className={"btn-ghost sm" + ((rfMap[d] || "kv") !== "tables" ? " dg-an" : "")}
+              <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "kv" ? " dg-an" : "")}
                 disabled={rfBusy}
-                onClick={() => rfSetzen(d, "kv")}>{(rfMap[d] || "kv") !== "tables" ? "✓ " : ""}{tt("KV")}</button>
-              <button className={"btn-ghost sm" + (rfMap[d] === "tables" ? " dg-an" : "")}
+                onClick={() => rfSetzen(d, "kv")}>{wirksameLesequelle(rfMap, d) === "kv" ? "✓ " : ""}{tt("KV")}</button>
+              <button className={"btn-ghost sm" + (wirksameLesequelle(rfMap, d) === "tables" ? " dg-an" : "")}
                 disabled={rfBusy || rfVeraltet(d)} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
-                onClick={() => rfSetzen(d, "tables")}>{rfMap[d] === "tables" ? "✓ " : ""}{tt("Tables")}</button>
+                onClick={() => rfSetzen(d, "tables")}>{wirksameLesequelle(rfMap, d) === "tables" ? "✓ " : ""}{tt("Tables")}</button>
+              <span className="dg-mono-z leise" data-testid={"dg-lesequelle-" + d}>{wirksameLesequelle(rfMap, d) === "dual" ? "✓ dual · " : ""}{tt(lesequelleHinweis(rfMap, d))}</span>{/* M1.ba-08 (30 #2) : ce qui VAUT, même sans valeur posée */}
               {rfVeraltet(d) && <span className="dg-mono-z leise">{tt("veraltet — würde leer lesen")}</span>}
             </div>
           ))}
           {rfMap && <div className="fns dg-mono leise">
-            {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV = sofortiger Rollback.")}</div>}
+            {tt("Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV ist ein sofortiger Rollback — außer die KV-Kopie des Bereichs ist abgeschaltet (<Bereich>:kv = aus): dann wäre der KV veraltet.")}</div>}
           <div className="fns dg-bereit">
             <button className="btn-ghost sm" disabled={rfBusy} onClick={sdAbgleichen}>{tt("Stammdaten und Löhne abgleichen")}</button>
           </div>
