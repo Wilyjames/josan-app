@@ -387,12 +387,192 @@ C'est le défaut que **BUGS-947/S057-2** a nommé en toutes lettres — « une S
 ### Comment ce défaut a été trouvé — la méthode, pour qu'elle serve aux autres fenêtres
 Après n°46 (la même famille sur l'`ausfallArt`), j'ai balayé **toute ma part** à la recherche du motif : une comparaison exacte à un statut allemand que la paie, elle, lit plié. Trois sites sont sortis, et aucun autre. Le balayage vaut aussi pour les voisins : `src/lib/checkliste.js` (l.346, 419, 427, 512) et `src/lib/befehle.metier.js` portent le même motif, et ils **ne sont pas à moi** — à leurs propriétaires de juger (rien n'est démontré de mon côté sur leurs chemins).
 
-## POINT D'ARRÊT (lot 13 poussé, 11.11 ~15:5xZ)
-- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo** · **lots 10 à 13** (ce RENDU-ci).
-- Branche `a/l-revue-b-1111` @`3ddabaf03`, **train 32a `3ec56f562` fusionné** (jamais rebasé) : **0 derrière**, `merge-tree --write-tree` propre. Le train n'a touché AUCUN de mes fichiers.
-- Corrections de cette fenêtre : **n°37 à n°47** (11), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc existante montée** ; un seul fichier NEUF (`src/lib/istStorniert.js`, dans ma part).
-- Séries : **193 lecteurs** de la signature et du dossier → 2652 cas, 192 verts / 1 rouge (le `gate-sweep.json` périmé, 3 cas, une cause) ; **60 lecteurs** de `kunden.js` → 910 cas, code 0 ; **27 lecteurs** des trois sites de n°47 → 467 cas, code 0 ; **15 lecteurs** de la porte des chaînes → 164 cas, code 0 ; `npm run build` → 0 ; eslint 0. Série large relancée à `3ddabaf03` (chiffres au RENDU).
-- **CE QUI RESTE SUR MA PART** : **52 fichiers**. Ordre : `geraete-konto.js` (249), `feldPassung.js` (215), `kanalstatus.js` (205), `geduldigesFeld.js` (199), `herkunft.js` (186), `fileindex.js` (182), `kontenFehler.js` (172), `gleissicherung.js` (156), puis `dokument/register.js`, `dokument/korrektur.js`, `dokument/vertrauen.js` (relu en partie), `dokument/suche.js`, `dokument/versionenArchiv.js`, et la fin de `funktionsliste.js`.
-- Constats ouverts : `anrOffen` · `kostenmodellRechnen` · le contrat de la porte `kontrolleErfassen` · l'id de Mangel · `pdf.js` et le `s.geraet` · `rueckmeldung.von` après une signature de ligne tardive · les deux lectures des codes d'une cellule · `akte_ohne_kaesten` sur le compte des cibles. **Quatre questions au chef** (interrupteur AUS n°39/n°41 · `anrOffen` · l'attribution du retour au manager · l'unification des codes d'une cellule, qui élargirait un droit).
-- **Deux signalements hors de ma part** : le motif de n°46/n°47 (comparaison exacte d'un statut allemand) existe aussi dans `src/lib/checkliste.js` et `src/lib/befehle.metier.js` — à leurs propriétaires. Et une PROPOSITION au propriétaire de `lohn.js` : exporter `statusSchluessel`, mes deux fichiers le prendraient en une ligne.
-- En attente d'un tiers : `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) · la borne vidéo de `files.js` (M1.t-serveur) · `StabilesFeld.jsx` (M1.c-components) · les deux questions du RENDU HOTFIX-FLOTTE. La branche `a/hotfix-flotte-ort-1111` reste GELÉE.
+## TRAIN 32b
+
+`origin/coord/train-ecrans-5` @`5f5420910f` (express 31h : barre de navigation par profil, c-material, App.jsx) **fusionné** (jamais rebasé) dans `a/l-revue-b-1111`. 116 commits, `merge-tree --write-tree` propre AVANT la fusion, **aucun de mes fichiers touché** (`git diff --stat` sur `src/lib/dokument`, `src/lib/vorschau` et `src/lib/[f-k]*.js` : vide).
+
+## LOT 14 — la ligne d'un ordre de correction, le nom d'un responsable, l'interrupteur du chef, l'auteur d'un retour (n°48, n°49, n°50)
+
+| # | Défaut | Fichiers | Commit | Banc |
+|---|---|---|---|---|
+| 48 | `korrekturPruefenAlle` lisait la ligne par `Number(a.zeile)`. Or `Number("")`, `Number(null)`, `Number(false)`, `Number([])` valent **0** : un ordre de correction qui ne nommait PAS sa ligne écrivait la **première ligne** de la feuille, sans un mot — et c'est la forme que le module **invite** (`art` est déduit de la présence de `tabelle`, donc `{tabelle, feld, wert}` est un ordre complet à ses yeux). | `dokument/korrektur.js`, `dokument/objekt.js` (corps unique `zeilenIndex`) | `fef3c4043` | `l-revue-b-eine-korrektur-ohne-zeile-trifft-nicht-die-erste` (rouge avant 2/5, vert après **6/6**) |
+| 49 | `versenden` juge le droit du responsable de collecte avec `gleicherName`, puis retrouvait le candidat avec `===` et un `toLowerCase()` qui ne plie pas les espaces, puis comparait l'ancien au nouveau avec `===` tout court : **trois lectures d'un nom dans une porte**, et le juge de la maison n'en était aucune. | `dokument/ablage.js` | `28cc5c524` | `l-revue-b-derselbe-name-ist-kein-anderer-verantwortlicher` (rouge avant 3/5, vert après 5/5) |
+| 50 | Le retour (`rueckmeldung`) réécrivait son `von` à chaque signature de PLUS : le dossier nommait comme « Zurückgemeldet von » le **salarié de la ligne**, qui n'avait pas rendu le document. | `dokument/ablage.js` | `05b33b77f8` | `l-revue-b-wer-zurueckgemeldet-hat-bleibt-wer-es-tat` (rouge avant 3/4, vert après 4/4) |
+
+### n°48, les chiffres — sonde pure sur un vrai FWD (`blatt1` : ANNA BEISPIEL / BERT BEISPIEL / la ligne vide du vordruck), ordre « von = 07:30 »
+
+| `zeile` | avant | après |
+|---|---|---|
+| `0` / `1` / `"1"` | écrit la bonne ligne | inchangé |
+| `""` | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| `null` | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| `false` | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| `[]` | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| absent | **ÉCRIT la ligne 0 — ANNA** | refus `unbekannte_zeile` |
+| `undefined` / `1.5` / `"2abc"` | `zelleSetzen` refusait (plus tard) | refus ici, plus tôt |
+| `99` | `zelleSetzen` refuse (hors borne) | **INCHANGÉ : c'est SA règle** |
+
+Il n'y avait **pas de lot à moitié appliqué** : la porte `korrigieren` accumule dans un `arbeit` en mémoire et sort au premier refus. Le défaut était exactement la **coercition silencieuse**. Le juge de la FORME vit maintenant en UN endroit (`objekt.js#zeilenIndex`) et les deux lectures de la maison s'y tiennent (`dokumentZelle` et `zelleSetzen` faisaient le même `Number(zeile)`) ; la **borne de la table** reste chez l'appelant, qui seul sait combien de lignes il a — une règle, un propriétaire, et le **cas ④** du banc épingle ce partage.
+
+### n°49, ce que la divergence coûtait, un nom du plan écrit « Anna  Muster » (deux espaces)
+- le droit **PASSE** (`gleicherName` plie casse ET espaces), mais le candidat n'est pas retrouvé : la personne est rangée **sans `maId`, sans `drole` et sans son MOTIF** (`grund: null` au lieu de `"schicht"`). Un refus nomme toujours son motif ; une attribution aussi — c'est ce motif que l'écran montre et que le journal garde.
+- au clic suivant, la MÊME personne écrite autrement n'était plus « le même responsable » : le garde-fou de **Q-B1 ⑥** (« rien n'est tiré, rien ne sonne, rien n'est écrit ») était contourné. Mesuré : un PDF tiré pour rien, et la circulation notait un `app_gesendet` avec **ZÉRO cloche** — un envoi que personne n'avait voulu.
+
+L'exactitude garde la priorité (deux candidats peuvent ne différer que par leurs espaces) ; en second rang `gleicherName`, qui **contient** l'ancien `toLowerCase()`. Le **cas ③** du banc garde l'autre côté : un VRAI changement de responsable reste un changement, et le **cas ④** qu'une personne hors liste est toujours refusée, le refus nommant les candidats.
+
+### L'INTERRUPTEUR du chef — `dokumente:schon_unterwegs_streng` (commit `61e23f0860`)
+
+Décision d'A.chef-lib (11.11) sur ma question 1 : « un refus nouveau sur un chemin que des écrans empruntent retire un geste, et rien ne se retire sans interrupteur ». **UN** interrupteur pour **DEUX** portes (n°39 `korrigieren`, n°41 `kontrolleErfassen`), parce que c'est **UNE** question — la pièce a-t-elle quitté la maison ? — et que deux interrupteurs pour une question finiraient par ne pas dire la même chose. La question garde son corps unique (`vertrauen.js#istUnterwegs`).
+
+| | ÉTEINT (Standard, aucune entrée) | ALLUMÉ |
+|---|---|---|
+| `korrigieren`, pièce seulement DÉCLARÉE partie (« Als gesendet markieren ») | correction **en place**, comme avant n°39 | **version suivante**, chaînée (jamais un refus) |
+| `korrigieren`, pièce VERTEILT / brouillon | inchangé | inchangé |
+| `kontrolleErfassen`, Bogen parti | la saisie **passe**, comme aujourd'hui | refus **nommé** `schon_unterwegs` |
+| droits, formes, spurs, PDF | inchangé | inchangé |
+
+Au moindre doute — valeur illisible, carte absente, import en échec — **ÉTEINT** ; jamais un jet. Aucun droit vendu ni retiré, aucune ligne rangée modifiée, **aucun texte de refus neuf** (`schon_unterwegs` et `schon_nachfolger` sont déjà dans `DOKUMENT_REFUS`). `backendFlag` est chargé **paresseusement** et les bancs passent l'interrupteur **à la main** (`schalter`) : une porte qui lit un global ne se mesure pas deux fois de suite dans le même processus — la règle que `versionenArchiv.js` s'est déjà donnée.
+
+**Fiche** : `docs/schalter/dokumente-schon-unterwegs-streng.md` (Warum, le tableau AUS/EIN ligne par ligne, l'allumage SQL sur `read_from`, le retour, et ce que l'interrupteur **n'est pas** — les lectures « faut-il garder la feuille rangée ? » de `exportieren` et `versenden` restent les leurs, non commutées).
+
+**DEUX BANCS EXISTANTS ONT CHANGÉ D'ATTENTE, et je le dis** : les bancs de n°39 et n°41 portent désormais un bloc **ALLUMÉ** et un bloc **ÉTEINT** (6 cas chacun, contre 3). Leurs attentes d'origine passent avec `schalter: true` ; les cas ÉTEINT épinglent le geste d'aujourd'hui, pour qu'un éteint ne soit jamais pris pour un correctif absent. Aucune borne n'a été montée.
+
+### n°50 — ce que le chef a tranché, et ce que j'ai jugé moi-même
+Décision ③ du chef : « l'attribution du retour reste celle du premier retour ». J'ai gardé **`von` ET `am`** du premier retour de cette version, parce que rendre est **un acte** : son auteur et son heure vont ensemble, et un « Zurückgemeldet von Clara am T2 » pour un retour fait à T1 serait un fait faux d'une autre façon. Ce qui se met à jour, et que le banc épingle, c'est le **dossier** : `dateiId`, `unterschriften`, les obligations papier, l'empreinte. L'attribution **ne traverse pas les versions** (`neueVersion` repart sans retour), donc elle ne vaut que tant que la pièce est la même.
+
+### Un constat de plus, pas corrigé — et pourquoi
+`src/lib/funktionsliste.js` l.213 `scheinBeleg` : **FAUTE reçue d'A.l-revue-d** (bus …6112) — le titre du Schein est jugé par **sous-chaîne** (`includes`), donc « LF » colle dans « HELFER ». La règle unique qu'ils me nomment, `src/lib/pflichten/scheinTitel.js#scheinTitelPasst`, **n'existe pas encore dans mon arbre** : elle vit sur `a/l-revue-d-1111`, qui n'est pas au train. En écrire une seconde copie chez moi serait exactement ce que la maison interdit (« deux copies d'une règle finissent par différer »). Je corrige **dès que le train porte leur fichier** ; d'ici là le constat est ici, et l'accusé le dit sur le bus.
+
+## LOT 15 — les écrans qui décident sans rien dire (n°51, n°52, n°53)
+
+Trois fichiers de l'inventaire lus en entier (`feldPassung.js` 215 l., `kanalstatus.js` 205 l., `geduldigesFeld.js` 199 l. avec `feldVorschlaege.js`), trois défauts de la MÊME famille : **une décision prise sous une condition qui change ensuite, et que personne ne reprend**.
+
+| # | Défaut | Fichiers | Commit | Banc |
+|---|---|---|---|---|
+| 51 | La mesure du placeholder se fait « mit der Schrift des Felds » — mais au premier rendu c'est la police de REMPLACEMENT qui mesure. `leinwandBreite` refuse déjà de mettre une telle largeur en cache (R71) ; la **décision**, elle, partait avec, et plus rien ne la reprenait (l'échange de police ne change pas la largeur d'un `<input>` : aucun `resize`, aucune mesure de plus). | `feldPassung.js` | `e6cce2e057` | `l-revue-b-der-platzhalter-wird-mit-der-echten-schrift-gemessen` (rouge avant 0/6 — le corps n'existait pas —, vert après 6/6) |
+| 52 | Le carnet des faits déjà dits (`gesagt`) ne se rouvrait qu'au RETOUR. Or les trois chemins temps réel ferment eux-mêmes leur canal et se rabonnent **sous le même nom** : un canal refusé après un démontage passait **muet** — le défaut n°342 revenu par la porte de côté. | `kanalstatus.js` | `dd037a0bca` | `l-revue-b-der-naechste-kanal-darf-auch-sprechen` (rouge avant 4/5, vert après 5/5) |
+| 53 | `istVollstaendigeWahl` — le SEUL endroit qui autorise un jugement pendant la frappe — rendait `true` dès que le texte tapé égalait une proposition, **même quand une autre la continuait** : taper « Ost 2 » devant `["Ost", "Ost 2"]` jugeait et **écrivait « Ost »** au milieu du mot. | `feldVorschlaege.js` | `44bd1e7a45` | `l-revue-b-ein-name-der-anfang-eines-anderen-ist` (rouge avant 1/5, vert après 5/5) |
+
+### n°51 — ce que la police de remplacement décidait
+Selon qu'elle est plus large ou plus étroite que la vraie : la forme courte restait dans un champ où le texte long passe, ou — **le défaut même que `feldPassung.js` existe pour corriger** — le texte long restait coupé (« Baustelle, Person, Kunde, Nu »), jusqu'au prochain F5. `schriftenAbwarten` attend **une** fois, et seulement quand il y a quelque chose à attendre (`status === "loading"`) : dans le cas normal, ni abonnement, ni mesure, ni observateur de plus (cas ③). `loadingdone` **et** `fonts.ready`, parce que les deux n'arrivent pas partout et que la première gagne (cas ①, ②) ; une promesse qui **échoue** remesure quand même (cas ⑥) ; le démontage coupe l'attente (cas ④) ; sans `document.fonts` : `null`, jamais un jet (cas ⑤). C'est la même famille que ma correction d'il y a deux lots dans ce fichier (la police d'un champ ne dépend pas que de sa classe).
+
+### n°52 — les trois chemins qui se rabonnent sous le même nom
+`app_state_rt` (`supabase.js` l.531/538), le topic d'une table (`data/broadcast.js` l.50/74), `PRAESENZ_KANAL` (`modules/dispoteam/hooks.js` l.102/121). Les données ne sont pas perdues (le filet des 15 s reste), mais **plus rien ne distingue un canal vivant d'un canal refusé** — et l'en-tête de `kanalstatus.js` le dit lui-même : « un canal refusé qui n'y apparaît pas est un canal que personne ne verra jamais » (console niveau error, le canal de preuve que la campagne interroge). Fermer, c'est finir l'épisode : le carnet rouvre. Ça ne rend **pas** la boucle bavarde — rien n'appelle `kanalAbsichtlichSchliessen` pendant qu'un canal refusé se relance, et le **cas ③** l'épingle sur trois tours de Phoenix. Le registre n'est pas touché, `jemalsVerbunden` garde sa mémoire (cas ②), et ce module ne met toujours rien sous les yeux de personne.
+
+### n°53 — deux écritures pour une saisie, et la première fausse
+`geduldigesFeld.js` promet : « une frappe n'appelle JAMAIS la porte … tant que le mot n'est pas fini », et « le jugement tombe à trois instants seulement ». Une valeur que personne n'a choisie partait donc au magasin au milieu d'un mot, avec sa collision possible chez le collègue et **son refus affiché en pleine frappe** (cas ⑤). Le VRAI choix dans la liste n'est pas concerné : un `<datalist>` le livre par `inputType` (`insertReplacementText`), donc en « einsetzen », qui juge tout de suite — le **cas ④** le mesure avec `istEinsetzen` à l'appui. Et « Ost » tout court s'écrit toujours, à la sortie du champ ou à Entrée (cas ③) : rien n'est perdu.
+
+**UN FIXTURE D'UN BANC EXISTANT A CHANGÉ, et je le dis** : dans `pr-dispo-c-13-fremd-waehrend-tippen` (un banc à moi, fenêtre précédente), le cas « choisir dans la liste pendant la collision » utilisait `["Anna", "Annabel"]` — et « Annabel » continue « Anna ». Ce cas parle du CHOIX pendant une collision : sa liste doit donc en être un, sans ambiguïté (`["Anna", "Bertha"]`). **Son attente n'a pas bougé d'une virgule**, et le commentaire sur place dit pourquoi. Aucune borne n'a été montée.
+
+## POINT D'ARRÊT (lot 15 poussé, 11.11 ~17:3xZ)
+- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo** · **lots 10 à 13 …mvhp**. Le RENDU des **lots 14 et 15** part avec la série large de ce head.
+- Branche `a/l-revue-b-1111` @`44bd1e7a45`, **train 32b `5f5420910f` fusionné** (jamais rebasé) : **0 derrière**, `merge-tree` propre avant la fusion, **aucun de mes fichiers touché** par le train.
+- Corrections de cette fenêtre : **n°37 à n°53** (17), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc montée** ; deux fichiers NEUFS, tous deux dans ma part (`src/lib/istStorniert.js`, `src/lib/dokument/schonUnterwegsStreng.js`) ; une fiche d'interrupteur (`docs/schalter/dokumente-schon-unterwegs-streng.md`).
+- Décisions du chef (bus …zbsb) **toutes exécutées ou rangées** : ① interrupteur AUS commun **posé** avec sa fiche, un banc ALLUMÉ et un banc ÉTEINT ; ② `anrOffen` → constat, aucun changement ; ③ attribution du retour → **corrigée** (n°50) ; ④ codes d'une cellule **non unifiés** → constat.
+- Séries : **100 lecteurs** des portes du dossier → 1293 cas, code 0 ; **70 lecteurs** des fichiers de n°48/n°49 → 1096 cas, code 0 ; **62 lecteurs** de `feldPassung.js` et ses cinq appelants → 722 cas, code 0 ; **16 lecteurs** du chemin temps réel → 200 cas, code 0 (banc n°342 compris, aucune attente bougée) ; **25 lecteurs** du champ patient → 386 cas, code 0 ; eslint 0 sur chaque fichier touché. Série large + build à `44bd1e7a45` (chiffres au RENDU).
+- **CE QUI RESTE SUR MA PART** : **47 fichiers**. Ordre : `herkunft.js` (186), `fileindex.js` (182), `kontenFehler.js` (172), `gleissicherung.js` (156), puis `dokument/register.js`, `dokument/vertrauen.js` (relu en partie), `dokument/suche.js`, `dokument/versionenArchiv.js`, et la fin de `funktionsliste.js`. (`dokument/korrektur.js` est **lu en entier** — c'est n°48.)
+- Constats ouverts : `anrOffen` (le chef l'a laissé ouvert) · `kostenmodellRechnen` · le contrat de la porte `kontrolleErfassen` · l'id de Mangel · `pdf.js` et le `s.geraet` · les deux lectures des codes d'une cellule (le chef : **ne pas unifier**, ça élargirait un droit) · `akte_ohne_kaesten` sur le compte des cibles · `sammelKandidaten` dédoublonne par `name.toLowerCase()` et non par `namensSchluessel` (deux graphies d'un même nom font deux candidats ; conséquence bornée — le choix reste admissible, le motif aussi — donc constat, pas correction).
+- **Hors de ma part, signalé et non touché** : le motif de n°46/n°47 dans `src/lib/checkliste.js` et `src/lib/befehle.metier.js` (le chef route) ; la PROPOSITION d'exporter `statusSchluessel` de `lohn.js` (le chef la porte au propriétaire) ; `src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js` l.247 **épingle une ligne de `src/modules/verwaltung/logic.js` qui n'existe plus** (la chaîne `if (!clean(grund)) throw new Error("Grund ist Pflicht");` est absente du fichier) : 1 rouge, pas à moi, rien de mon côté ne le touche.
+- En attente d'un tiers : `src/lib/pflichten/scheinTitel.js` (FAUTE d'A.l-revue-d sur `funktionsliste.js:213` — je corrige dès que le train porte leur fichier) · `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) · la borne vidéo de `files.js` (M1.t-serveur) · `StabilesFeld.jsx` (M1.c-components) · les deux questions du RENDU HOTFIX-FLOTTE. La branche `a/hotfix-flotte-ort-1111` reste **GELÉE**.
+- **Je continue** sur ma part, dans l'ordre ci-dessus. Je pousse à chaque pas fini et au moins tous les quarts d'heure.
+
+## LOT 16 — LA SÉRIE LARGE MISE À L'ÉPREUVE : CE QUI EST À MOI, CE QUI NE L'EST PAS (n°54)
+
+La série large de `44bd1e7a45` a rendu **42 rouges**. Un chiffre pareil ne se
+rapporte pas tel quel : il faut dire lesquels sont à moi. Je l'ai **mesuré**,
+pas supposé.
+
+### La mesure d'attribution
+
+1. Les **27 fichiers** impliqués, rejoués seuls sur ma branche :
+   `Test Files 27 failed (27)` / `Tests 41 failed`.
+2. Les **mêmes 27 fichiers**, dans un arbre de travail séparé à la tête du
+   train **`5f5420910f`** (`node_modules` partagé par lien) :
+   `Test Files 23 failed | 4 passed (27)` / `Tests 36 failed`.
+3. La différence des deux ensembles, comparée nom par nom : **5 rouges
+   n'existent qu'avec mes commits**. Les 36 autres sont déjà rouges à la tête
+   du train — ils viennent des changements de droits et de menus du train
+   (`App.jsx` : `sonder.plan_mit_auto` élargi à
+   `["kraftstoff","master","chefin","einsatzleiter"]`, `treffpunktDarf` neuf,
+   et deux migrations `20261111308000`, `20261111400500`). `App.jsx` et
+   `roles.js` ne sont pas à moi : je les signale, je n'y touche pas.
+
+**Correction d'un de mes chiffres** : `lauf4/kontrollen ⑦` (« chaque motif cité
+se lit à sa ligne de source ») est rouge **aussi** à la tête du train — je
+l'avais compté chez moi. Il n'est pas à moi. Mesuré à nouveau ce soir dans
+l'arbre `5f5420910f` : `Tests 1 failed | 9 passed` sur ce fichier, et le seul
+rouge est ⑦.
+
+### n°54 — DEUX défauts réels, corrigés (commit `f1c278c20d`)
+
+**(a) `src/lib/feldPassung.js` — une garde sur un champ que personne n'écrit.**
+`audit-gesten-und-gardes ③` le nomme ligne par ligne : « 1 garde(s) sur un
+champ que personne n'écrit : `src/lib/feldPassung.js:145` champ « dataset » —
+`const d = w.dataset || {};` ». Le banc a raison. Personne n'écrit `dataset`
+(on écrit `dataset.schrift`), donc ce repli gardait un manque **qui ne peut pas
+arriver**, et il cachait le seul vrai cas : un `<html>` **sans**
+`getAttribute`. Les trois réglages se lisent maintenant par la MÊME porte, en
+attributs — `dataset.fsProzent` EST l'attribut `data-fs-prozent`
+(`ui-schrift.js` l.143-144) —, la clé de cache rendue ne change pas d'un
+caractère, et il n'y a ni lecture de mise en page ni observateur de plus.
+
+**Le faux `<html>` de mon propre banc mentait, et je le dis** :
+`feldpassung-schrift-geaendert` servait `data-fs` et rendait `null` pour les
+deux autres attributs, alors que dans le DOM `dataset.fsProzent` et
+`getAttribute("data-fs-prozent")` sont **le même magasin**. Il est rendu
+fidèle. **Aucune attente n'a bougé** (4 cas, mêmes bornes) : un faux qui
+mentirait là-dessus rendrait **vert une mécanique morte**.
+
+**(b) `src/lib/dokument/ablage.js` — le balayage des droits ne retrouvait plus
+l'appel de la garde.** `lauf4/profile ⑦` rendait **15 entrées** de la forme
+« motif « … Bereich „Leistungsnachweis archivieren“ … » au lieu de « …
+Bereich „**undefined**“ … » ». Aucun droit n'était cassé : `rechtVon` cherche
+l'appel `torWache` **par son texte** dans `ablage.js` et départage par le
+numéro enregistré au registre. Mes +54 lignes ont fait passer l'appel réel
+(l.2431) **derrière** le mot cité dans le commentaire qui le précède (l.2424),
+plus proche du numéro enregistré. Le balayage lisait donc le commentaire, y
+trouvait `torWache("…")`, et n'en tirait aucun domaine : les **six** portes de
+`dokumentAblage` rendaient `bereich: undefined`, et avec elles les 15 motifs.
+Sonde avant : 6 portes cassées. Après : **0**.
+Le commentaire ne cite plus le nom de la garde suivi d'une parenthèse. **Une
+ligne pour une ligne** : le fichier garde ses **2601** lignes, parce que
+**1913 citations** du registre LAUF-4 pointent dedans.
+
+**La fragilité RESTE, et elle n'est pas à moi** : le départage peut élire une
+occurrence **en commentaire**. Le balayage des droits s'est déjà donné la règle
+qu'il faut — « UNE CITATION SE VÉRIFIE PAR SON TEXTE, PAS PAR SON NUMÉRO »
+(commentaire du 15.10.2026 dans `profile.test.js`) — mais son départage, lui,
+se fait encore par le numéro, et il ne distingue pas le code du commentaire.
+FAUTE au propriétaire du balayage, par le chef.
+
+### Les trois rouges qui restent : des registres DÉRIVÉS, en retard sur mon code
+
+| banc | ce qu'il dit | ce que mes lots ont fait bouger | le remède que le banc nomme |
+|---|---|---|---|
+| `lauf4/liens ⑦` | « registre en retard sur le code », **20 entrées** (c'est un `slice(0,20)`) | **toutes** des citations `src/lib/dokument/ablage.js:<ligne>` | `node scripts/v10/lauf4/liens.mjs` (sans option : écrit **le seul** `LIENS-LAUF-4.json`) |
+| `lauf4/kontrollen ①` | les fichiers de jour ≠ ce que le générateur rend | les mêmes citations (`clefQuelle` : `ablage.js:658` écrit, `616` rendu) | le générateur des **fichiers de jour** `drehbuch/<jour>.deckung.json` |
+| `v10.loi ③c` | le document de couverture a dérivé de sa source | **mes propres fichiers neufs**, comptés : n°207 8→9, n°249 32→33 | `node scripts/v10/loi/wortlaut-abdeckung.mjs` (« n'écrit que ce document, ni réseau ni base ») |
+
+**Aucun de ces trois fichiers n'est à moi**, et le troisième remède touche les
+fichiers **drehbuch** du gate-sweep, que je ne prends jamais. Je ne les relance
+donc pas de ma main : **DEMANDE au chef**. Et une raison de fond, pas seulement
+une règle : un registre régénéré sur **mon seul wagon** porte les numéros de
+**mon** arbre ; le wagon suivant qui bouge une ligne le repérime, et la
+fusion de deux registres régénérés chacun de son côté n'a pas de sens. Ces
+trois registres se régénèrent **une fois, après les fusions**, par qui tient le
+train. Si le chef préfère que je lance les deux qui n'écrivent qu'un fichier
+(`liens.mjs`, `wortlaut-abdeckung.mjs`), je le fais au mot.
+
+**Le vrai constat de fond, pour le chef** : un fichier qui porte **1913
+citations à la ligne** ne peut plus être corrigé par son propriétaire sans
+périmer un registre. Ce n'est pas une raison de ne pas le corriger — c'est une
+raison pour que les trois contrôles ci-dessus vérifient **par le texte**, comme
+le balayage des droits a appris à le faire le 15.10.
+
+## POINT D'ARRÊT (lot 16 poussé, 11.11 ~17:10Z)
+- **RENDU des lots 14 à 16 ENVOYÉ** : bus `20261111T171002Z-A_l-revue-b-A_chef-lib-feca`. Il porte, outre les sept correctifs, **une FAUTE** (le départage du balayage des droits peut élire une occurrence en COMMENTAIRE : deux remèdes proposés à son propriétaire) et **une DEMANDE** (qui régénère les trois registres dérivés — mon avis : le train, une fois, après les fusions).
+- Branche `a/l-revue-b-1111` @`17401f5e2d`, **train 31p `c074bf6fbd` fusionné** (jamais rebasé, `merge-tree` propre avant la fusion, aucun conflit) : **0 derrière, 47 devant**. Aucun de mes fichiers touché par le train.
+- Corrections de cette fenêtre : **n°37 à n°54**. Aucune borne de banc montée. Trois déclarations faites et motivées : les blocs ÉTEINT des bancs de n°39/n°41, le fixture de `pr-dispo-c-13`, et le faux `<html>` de `feldpassung-schrift-geaendert` rendu fidèle au DOM (attentes inchangées dans les trois cas).
+- **Série large + `npm run build` : en cours sur ce head**, seuls, sans rien à côté (la série porte des bancs de TEMPS). Les deux codes nus partent au chef dès qu'elle rend.
+- **LOT 17 prêt à poser** (n°55 à n°58 — `herkunft.js`, `fileindex.js`, `dokument/register.js`, `dokument/suche.js`), chacun avec son banc rouge-avant / vert-après. Posé dès la série finie : on ne touche pas `src` pendant une série de temps.
+- Reste ensuite **43 fichiers** de l'inventaire du lot 7 : `kontenFehler.js` (172), `gleissicherung.js` (156), `dokument/vertrauen.js` (relu en partie), `dokument/versionenArchiv.js`, la fin de `funktionsliste.js`.

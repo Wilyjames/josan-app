@@ -21,6 +21,7 @@
 // ============================================================
 import { normDokument, refus, Z_UNTERSCHRIEBEN, Z_ARCHIVIERT } from "./objekt.js";
 import { freigabeZuruecknehmen, istUnterwegs } from "./vertrauen.js";
+import { strengAktiv } from "./schonUnterwegsStreng.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil, DROLE_LABEL, SCHREIB_BEREICHE } from "../roles.js";
 import { verlaufAkteur, zugriffVerweigert, akteurPerson } from "../verlauf.js";
 import { tt } from "../../i18n.js";
@@ -44,7 +45,7 @@ export function kontrolleErfassenWache() {
 }
 
 /** Die Tür selbst. `intern` : die Werkzeuge des Magasins (lies ; schreibe(liste, neu) = sSet mit nurDok, R3.3 P3 ; invalidate). */
-export async function kontrolleErfassenTuer(dokument, { von = null } = {}, { lies, schreibe, invalidate }) {
+export async function kontrolleErfassenTuer(dokument, { von = null, schalter = null } = {}, { lies, schreibe, invalidate }) {
   const nein = kontrolleErfassenWache();
   if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
   const d = normDokument(dokument);
@@ -78,7 +79,12 @@ export async function kontrolleErfassenTuer(dokument, { von = null } = {}, { lie
   //  PARTI, et l'écran doit envoyer vers une version neuve, pas vers une
   //  autorisation.
   // ------------------------------------------------------------
-  if (istUnterwegs(alt)) return { refus: refus("schon_unterwegs", { zustand: alt.zustand, verteilt: !!alt.verteilt }) };
+  //  A.chef-lib, 11.11.2026 — ce refus RETIRE un geste que des écrans
+  //  empruntent : il vit donc sous l'interrupteur commun
+  //  `schon_unterwegs_streng`, ÉTEINT par défaut (cf. schonUnterwegsStreng.js).
+  if (await strengAktiv({ schalter }) && istUnterwegs(alt)) {
+    return { refus: refus("schon_unterwegs", { zustand: alt.zustand, verteilt: !!alt.verteilt }) };
+  }
   const altNorm = normDokument(alt);
   if (altNorm && altNorm.unterschriften.length) {
     return { refus: refus("inhalt_unterschrieben", { unterschriften: altNorm.unterschriften.length }) };

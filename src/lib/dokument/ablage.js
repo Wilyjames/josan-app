@@ -54,7 +54,7 @@ import { torWache } from "../torwache.js"; import { serverZaehlen } from "./serv
 // 01.10 : « Nachtrag décidé par Frida » n'est pas « décidé par la Disposition ».
 import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { saveFile, dateiEntfernen } from "../files.js";
-import { clean, uid } from "../format.js";
+import { clean, uid, gleicherName } from "../format.js";
 import { queryClient } from "../../data/queryClient.js";
 import {
   normDokument, neuesDokument, neueVersion, zustandSetzen,
@@ -65,6 +65,7 @@ import {
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js"; import { quittungenUebernehmen } from "./quittung.js"; import { fassungKandidatGleich } from "./fassungInhalt.js"; import { zeitraumKetteGleich, zeitraumSpur } from "./zeitraumKette.js";
 import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
+import { strengAktiv } from "./schonUnterwegsStreng.js";
 import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } from "./teilen.js";
 // K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A (#43 6533064417) — la RÈGLE de « qui
 // peut quitter la clé chaude » et les deux portes serveur vivent dans
@@ -465,8 +466,30 @@ async function rueckmeldungVorbereiten(dok, gabarit, { von = null, laeuten = tru
   const papierOffen = stand && stand.papierOffen ? stand.papierOffen.map((p) => p.label) : null;
 
   const tirage = await pdfAblegen(gabarit, d, { von });
+  // ------------------------------------------------------------
+  //  l-revue-b (11.11.2026) · n°50, décision d'A.chef-lib du 11.11 — LE RETOUR
+  //  GARDE L'ATTRIBUTION DU PREMIER RETOUR.
+  //
+  //  §3.6 : « une ligne signée après le gel met le dossier à jour ». Le
+  //  garde-fou du haut ne retient que « même version ET même compte de
+  //  signatures » : une signature de ligne arrivée APRÈS le retour le laisse
+  //  donc repasser ici — c'est voulu, les obligations papier et les preuves
+  //  se remesurent. Mais la fiche réécrivait aussi `von`, et ce `von` est
+  //  alors le SALARIÉ de la ligne (`u.von || u.name`, l.2304) : le dossier
+  //  nommait comme « Zurückgemeldet von » quelqu'un qui n'a pas rendu le
+  //  document — il a signé sa ligne.
+  //
+  //  Rendre, c'est UN acte, avec son auteur et son heure : les deux restent
+  //  ceux du premier retour de CETTE version. Ce qui se met à jour, c'est le
+  //  dossier — le tirage, le compte de preuves, les obligations papier, et
+  //  l'empreinte. Une version neuve repart sans retour du tout
+  //  (`neueVersion`, objekt.js), donc l'attribution ne traverse pas les
+  //  versions : elle ne vaut que tant que la pièce est la même.
+  // ------------------------------------------------------------
+  const erstes = alt && Number(alt.version) === d.version && clean(alt.von) ? alt : null;
   const rueckmeldung = {
-    am: new Date().toISOString(), von: akteurPerson(von),
+    am: erstes ? erstes.am : new Date().toISOString(),
+    von: erstes ? erstes.von : akteurPerson(von),
     dateiId: tirage.dateiId, version: d.version,
     unterschriften: d.unterschriften.length,
     // `null` = on n'a pas lu le modèle, et le retour le dit ; `[]` = lu, rien
@@ -789,7 +812,7 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `versenden`, `geteilt` et
    *  `nachfuehren` : le balayage n'énumère que les objets `…Repository`.
    */
-  async korrigieren(id, gabarit, { aenderungen = [], von = null, grund = "" } = {}) {
+  async korrigieren(id, gabarit, { aenderungen = [], von = null, grund = "", schalter = null } = {}) {
     const nein = wache("korrigieren");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -871,7 +894,13 @@ const _ablageRoh = {
     //  CE QUI NE CHANGE PAS : un BROUILLON se corrige toujours en place, avec
     //  le retrait de la libération. Ce qui n'est pas parti n'est pas figé.
     // ------------------------------------------------------------
-    if (istUnterwegs(dok)) {
+    //  A.chef-lib, 11.11.2026 — l'élargissement de n°39 vit sous l'interrupteur
+    //  commun `schon_unterwegs_streng`, ÉTEINT par défaut : éteint, le critère
+    //  est celui d'avant (la seule marque de distribution) ; allumé, c'est la
+    //  question à un corps (`istUnterwegs`). La correction n'est refusée dans
+    //  aucun des deux cas — elle fait la version suivante.
+    const strengHier = await strengAktiv({ schalter });
+    if (strengHier ? istUnterwegs(dok) : istVerteilt(dok)) {
       //  BUGS-947/S051-2 — UNE FASSUNG N'A QU'UNE SUITE, ICI AUSSI. La garde
       //  `schon_nachfolger` ne vivait que dans `versionAnlegen` (l.1429) ;
       //  cette branche appelle `neueVersion` en direct, et ni l'une ni l'autre
@@ -1929,8 +1958,27 @@ const _ablageRoh = {
       if (neinSammel) return { refus: neinSammel };
       const gewaehltName = typeof sammelverantwortlicher === "object" && sammelverantwortlicher
         ? sammelverantwortlicher.name : sammelverantwortlicher;
-      const treffer = (kandidaten || []).find((k) => k.name === String(gewaehltName || "").trim())
-        || (kandidaten || []).find((k) => k.name.toLowerCase() === String(gewaehltName || "").trim().toLowerCase())
+      // ------------------------------------------------------------
+      //  l-revue-b (11.11.2026) · n°49 — TROIS LECTURES D'UN NOM DANS UNE
+      //  SEULE PORTE, et le juge de la maison n'en était aucune.
+      //
+      //  La porte VÉRIFIE le droit avec `gleicherName` (n°321/n°322 :
+      //  `namensSchluessel` = casse pliée ET espaces pliés) — puis elle
+      //  RETROUVAIT le candidat avec `===`, puis avec un `toLowerCase()` qui
+      //  ne plie PAS les espaces. Un nom du plan écrit « Anna  Muster » (deux
+      //  espaces — ça arrive, c'est tapé à la main) passait donc le droit et
+      //  ratait le candidat : la personne était rangée SANS son `maId`, sans
+      //  son `drole` et SANS SON MOTIF (`grund: null` au lieu de
+      //  `"schicht"`). Un refus nomme toujours son motif ; une attribution
+      //  aussi — c'est ce motif que l'écran et le journal montrent.
+      //
+      //  L'exactitude garde la priorité (deux candidats peuvent ne différer
+      //  que par leurs espaces) ; en second rang, le juge de la maison, et
+      //  lui seul. L'ancien `toLowerCase()` est inclus dedans.
+      // ------------------------------------------------------------
+      const gewaehlt = String(gewaehltName || "").trim();
+      const treffer = (kandidaten || []).find((k) => k.name === gewaehlt)
+        || (kandidaten || []).find((k) => gleicherName(k.name, gewaehlt))
         || null;
       sammel = treffer
         ? { name: treffer.name, maId: treffer.maId, drole: treffer.drole, grund: treffer.grund }
@@ -1952,8 +2000,14 @@ const _ablageRoh = {
     // ------------------------------------------------------------
     const erreicht = schonErreicht(dok);
     const neueLeute = leute.filter((p) => !erreicht.has(empfaengerAdresse(p)));
+    //  l-revue-b (11.11.2026) · n°49 — et la MÊME personne, écrite autrement,
+    //  n'est pas un changement de responsable. `===` ici faisait retomber le
+    //  second clic dans le chemin d'envoi : un PDF tiré pour rien et une
+    //  ligne « gesendet » au journal de circulation avec ZÉRO cloche — un
+    //  envoi que personne n'avait voulu, exactement ce que Q-B1 ⑥ a fermé.
+    //  Le juge d'un nom est `gleicherName`, ici comme à la porte du droit.
     const sammelGleich = sammel === null
-      || (dok.sammelverantwortlicher !== null && dok.sammelverantwortlicher.name === sammel.name);
+      || (dok.sammelverantwortlicher !== null && gleicherName(dok.sammelverantwortlicher.name, sammel.name));
     if (!neueLeute.length && sammelGleich) {
       return {
         dokument: dok, gesendet: 0, datei: null, plan: null, wiederholung: true,
@@ -2367,7 +2421,7 @@ const _ablageRoh = {
 // 01.10.2026 · clause 301 — LA GARDE DÉCLARÉE LÀ OÙ LE BALAYAGE LA LIT. La même
 // garde que `const wache` plus haut, recopiée À LA LETTRE (domaine et domaines
 // particuliers en littéraux, les cinq portes sans domaine nommées) : le
-// balayage ne lit qu'un `torWache("…")` littéral posé dans l'appel. Les quinze
+// balayage ne lit que l'appel littéral du code ; le citer ici le leurre. Les quinze
 // gardes internes RESTENT, en doublon assumé ; le banc
 // `dokument.ablage-wache-doublon` compare les deux, porte par porte et profil
 // par profil, et rougit dès qu'elles divergent. `verweigert` garde la FORME du
