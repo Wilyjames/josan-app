@@ -359,7 +359,7 @@ describe("S025 · un Mitarbeiter non planbar selon Verwaltung", () => {
       [{ id: "m1", name: "Anna Muster" }],
       [{ mitarbeiterId: "m1", typId: "t1", ablaufAm: "2026-06-30" }],
       [{ id: "t1", name: "Bahnärztliche Untersuchung", pflicht: true }],
-      {}, new Date(2026, 7, 10));
+      { m1: ["100 SI"] }, new Date(2026, 7, 10));   // restes 2 A (10.11.2026) : sans fonction elle se lirait Helfer, que le Bahnarzt ne ferme plus — Anna est Sipo
     expect(gesperrt).toHaveLength(1);
     // `gruende` porte des OBJETS (typName + la nature du défaut), pas des
     // phrases : c'est l'écran qui compose la phrase, et c'est ce qui lui
