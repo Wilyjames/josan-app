@@ -183,3 +183,9 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - q-waechter g60o (15 bancs datés hors lib) routé à M1 + A (+ chef-train), cession à q-waechter proposée.
 - D-2 tranché : resserrer wocheErsetzenPlan.js:356 (alleWoerter), envoyé à revue-d.
 - revue-b lot 12 @823c265dfd ; revue-d @2f452a7d6a (candidate 6).
+
+## 14:55Z
+- M1 cède les bancs datés à q-waechter (réserve : bancs kraftstoff de M1.c-kraft, garder les deux côtés).
+- revue-b lots 10-13 @182ee18bf5 relu/relayé. Décisions : n°39/41 sous AUS schon_unterwegs_streng ; anrOffen ouvert ; attribution = premier retour ; codes non unifiés.
+- FAUTE candidate « storniert » checkliste.js/befehle.metier.js → A.l-revue-a (session non vivante, boîte en attente).
+- À faire : proposer l export de statusSchluessel (lohn.js, part C, poste clos).
