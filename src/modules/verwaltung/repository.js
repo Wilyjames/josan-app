@@ -3315,7 +3315,7 @@ const kv = {
     // payer, et `psaUnterMindest` croyait le minimum couvert par une
     // marchandise fantôme. Décision de Wilfrid : bug franc — la suppression
     // défait AUSSI le stock, exactement les deux gestes de la livraison.
-    const geliefert = b && b.status === "geliefert" && b.artikelId;
+    const geliefert = b && b.status === "geliefert" && b.artikelId; const bestandVor = geliefert ? (+((S.psaArtikel.find((a) => a.id === b.artikelId) || {}).bestand) || 0) : 0; const zurueck = geliefert ? bestandVor - Math.max(0, bestandVor - (+b.menge || 0)) : 0;   // AV-14 : on note ce qui est VRAIMENT sorti du stock (le plancher à 0 en garde une part), pas la menge entière — sinon le retour crée un stock fantôme
     const psaArtikel = geliefert
       ? S.psaArtikel.map((a) => (a.id === b.artikelId
         ? { ...a, bestand: Math.max(0, (+a.bestand || 0) - (+b.menge || 0)), rev: (+a.rev || 0) + 1 } : a))
@@ -3340,14 +3340,14 @@ const kv = {
         ? [...korb.filter((x) => x && x.id !== id),
           { ...b, geloescht: true, deletedAt: new Date().toISOString(),
             geloeschtVon: akteur || null, geloeschtGrund: g,
-            bestandZurueckgenommen: geliefert ? (+b.menge || 0) : 0,
+            bestandZurueckgenommen: zurueck,
             kostenVorher }]
         : korb,
     });
     await spure({ aktion: "psa_bestellung_geloescht", akteur: akteur || null, ref: id,
       vorher: b ? b.artikelName : null, nachher: null, grund: g,
       details: b ? { artikelName: b.artikelName, menge: b.menge, betrag: b.betrag, status: b.status,
-        kostenId: b.kostenId || null, bestandZurueck: geliefert ? (+b.menge || 0) : 0,
+        kostenId: b.kostenId || null, bestandZurueck: zurueck,
         papierkorb: true } : null });
     return { id };
   },
