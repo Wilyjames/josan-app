@@ -155,9 +155,9 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
               <input value={trajekt} onChange={(e) => setTrajekt(e.target.value)} placeholder={tt("z. B. über Lager Nord")} /></label>
           </>}
           {!nach && <label className="mx-fld">{tt("km-Stand (Tacho)")}
-            <ZahlFeld nachkomma={0} value={kmStand} placeholder={tt("z. B. 84 210")} onChange={(e) => setKmStand(e.target.value)} onGueltig={(ok) => setUngueltig((u) => ({ ...u, km: !ok }))} /></label>}
+            <ZahlFeld nachkomma={0} value={kmStand} placeholder={tt("z. B. 84 210")} onChange={(e) => setKmStand(e.target.value)} onGueltig={(ok) => setUngueltig((u) => ({ ...u, km: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, km: false }))} /></label>}
           <label className="mx-fld">{nach ? tt("Betrag des Nachtrags €") : tt("Betrag €")}
-            <ZahlFeld min="0" geld value={betrag} placeholder="0,00" onChange={(e) => setBetrag(e.target.value)} onGueltig={(ok) => setUngueltig((u) => ({ ...u, betrag: !ok }))} /></label>
+            <ZahlFeld min="0" geld value={betrag} placeholder="0,00" onChange={(e) => setBetrag(e.target.value)} onGueltig={(ok) => setUngueltig((u) => ({ ...u, betrag: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, betrag: false }))} /></label>
           {ocrLaeuft && <p className="mx-nk-h" data-ocr="laeuft">{tt("Beleg wird gelesen …")}</p>}
           {!ocrLaeuft && ocr != null && <p className="mx-nk-h" data-ocr="erkannt">{tt("Erkannt:")} <b>{euro(ocr)}</b>{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""} — {tt("nur ein Vorschlag, deine Eingabe zählt.")}</p>}
           {!ocrLaeuft && ungelesen.length > 0 && <div className="mx-sd-warn sm"><Ic d="M12 3 2 21h20zM12 10v5M12 18h.01" /><span>{ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span></div>}
