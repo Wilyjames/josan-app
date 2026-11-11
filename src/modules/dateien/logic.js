@@ -526,3 +526,12 @@ export function lnPlanMarkeSetzen(updateWeek, z) {
   });
   return true;
 }
+
+// P016-F5, même famille : la facture rattachée (`rechnr`, croix RE) et les
+// retraits LN/RE touchent aussi le plan. Même garde : le registre fait foi,
+// le plan ne reçoit la marque que de qui peut l'écrire.
+export function planSchreiben(updateWeek, wi, fn) {
+  if (typeof updateWeek !== "function" || schreibWacheFehler("plan", "postfachMarke")) return false;
+  updateWeek(wi, fn);
+  return true;
+}

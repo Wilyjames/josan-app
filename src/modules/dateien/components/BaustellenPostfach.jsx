@@ -55,7 +55,7 @@ import { usePostfachSidecars } from "../hooks.js";
 import { dateienRepository, FOTOS_QK } from "../repository.js";
 import {
   postfachBaustellen, baustelleAusKey, postfachLn, postfachKraftstoff,
-  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden, lnPlanMarkeSetzen,   // EXT-26 · Inhaber-Entscheid (a)
+  postfachMaterial, postfachEreignisse, postfachTeam, postfachNks, gleicherTagZiele, GLEICHER_TAG_HINWEIS, fotoKorbVon, fotoKorbMischen, ablageZiele, ZEITRAUM_FEHLT, dateiLaden, lnPlanMarkeSetzen, planSchreiben,   // EXT-26 · Inhaber-Entscheid (a)
 } from "../logic.js";
 import { useMaterial } from "../../material/hooks.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans. Le module
@@ -397,7 +397,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         akteur, baustellen: ziele.map((z) => z.title), anr: zielAnr || null,
       });
       for (const z of ziele) {
-        updateWeek(z.wi, (ww) => {
+        planSchreiben(updateWeek, z.wi, (ww) => {   // P016-F5 (même famille)
           const b = ww.blocks[z.bi]; if (!b) return;
           b.rechnr = n;
           z.tage.forEach((d) => { if (b.days[d]) b.days[d].re = "X"; });
@@ -1048,7 +1048,7 @@ export default function BaustellenPostfach(props) {
       for (const k of zuLoeschen) {
         await lnManagementRepository.dateiLoeschen({ key: k, rec: cur[k], akteur, baustelle: kasten.title, art: "ln", grund: (a.text || "").trim() });
       }
-      updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.days.forEach((D) => { if (D) D.ln = ""; }); });
+      planSchreiben(updateWeek, kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.days.forEach((D) => { if (D) D.ln = ""; }); });   // P016-F5
       if (setLnState) setLnState(await sGet("state:ln", {}));
       toast && toast(tt("Leistungsnachweis entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
@@ -1087,7 +1087,7 @@ export default function BaustellenPostfach(props) {
     if (!a || !a.ok) return;
     try {
       await rechnungRepository.aufheben({ key: `${kasten.weekTag}|${kasten.bi}`, akteur, baustelle: kasten.title, grund: String(a.text || "").trim() });
-      updateWeek(kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
+      planSchreiben(updateWeek, kasten.wi, (ww) => { const b = ww.blocks[kasten.bi]; if (!b) return; b.rechnr = ""; b.days.forEach((D) => { if (D) D.re = ""; }); });
       toast && toast(tt("Rechnungs-Zuordnung entfernt"));
     } catch (e) { toast && toast(tt("Löschen fehlgeschlagen") + (e && e.message ? `: ${e.message}` : ""), "err"); }
   };
