@@ -77,7 +77,7 @@ export default function KraftstoffAusgabeRueckgabe({ ar, worteVon = () => ({}), 
           <option value="">{tt("Alle Baustellen")}</option>
           {sicht.baustellen.map((b) => <option key={b.wert} value={b.wert}>{b.label}</option>)}
         </JosanWahl>
-        {status && <div className="aufg-filter" role="group" aria-label={tt(status.label)}>
+        {status && Array.isArray(status.optionen) && <div className="aufg-filter" role="group" aria-label={tt(status.label)}>   {/* zéro rouge 11.11 : `status` est ici { label, optionen } — un statut nu (« offen ») ne fait plus tomber l'écran */}
           <button type="button" className={"chip-pick" + (!stand ? " on" : "")} aria-pressed={!stand} onClick={() => setStand("")}>{tt("Alle")}</button>
           {status.optionen.map((o) => <button key={o.wert} type="button" className={"chip-pick" + (stand === o.wert ? " on" : "")}
             aria-pressed={stand === o.wert} onClick={() => setStand(o.wert)}>{tt(o.label)}</button>)}
