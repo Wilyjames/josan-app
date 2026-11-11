@@ -1,4 +1,4 @@
-# PROFIL Geschäftsführung / Admin — axe C : COLLISIONS (M2.p-gf-c, passage 1, 11.11.2026)
+# PROFIL Geschäftsführung / Admin — axe C : COLLISIONS (M2.p-gf-c, passages 1 et 2, 11.11.2026)
 
 Base : `m2/p-gf-c-1111`, partie de `2a8b95bc09` (arbre fondu du train 30).
 Banc : build de prod LOCAL (adresse Supabase factice), monde PGlite du dépôt (`scripts/r33/boot-bank`, toutes les migrations, RLS par compte), double PostgREST, Chromium. Réseau coupé hors 127.0.0.1 : 0 requête sortie. Comptes : `p-rolle-master@bank.test` (Administrator) et `p-rolle-chefin@bank.test` (Geschäftsführung).
@@ -9,7 +9,7 @@ Limites du banc (dites une fois) :
 - les fonctions edge (`admin-accounts`, `konfig`) ne tournent pas dans le banc : leurs fautes sont prouvées par lecture et contrat de source ;
 - la vraie coupure réseau n'est pas jouable sous `page.route` (déjà dit par les parcours 019, 050, 066).
 
-## 1. Fautes (13) — chacune a son banc `.rouge`
+## 1. Fautes du passage 1 (13) — chacune a son banc `.rouge` (14 à 16 : voir §4)
 
 | n° | prio | écran et scénario | obtenu → attendu | cause fichier:ligne | propriétaire | banc |
 |---|---|---|---|---|---|---|
@@ -63,14 +63,24 @@ Légende : N = joué au navigateur local ; V = prouvé en vitest sur la vraie po
 
 Protections lues et trouvées solides (à ne pas re-tester) : contrôle de version de chaque `sSet` (`src/lib/storage.js`), file par clé avec verrou entre onglets et rejeu sur lecture fraîche (`sSeriell`, `seriellesRepository`), file hors ligne à une entrée par clé avec fusion à trois voies et quittance d'intention (`src/supabase.js:934-956`), `rechte_setzen` absolu et journal seulement si une ligne change, portes serveur du Papierkorb.
 
-## 4. Candidats lus, PAS encore prouvés (pas de numéro tant qu'il n'y a pas de banc)
+## 4. Passage 2 (11.11, sur demande du chef) — les six candidats
 
-- C1 — Bestätigung : `rueckRepository.validieren` écrit deux clés (`state:conf2` puis `state:warueck`) ; rejoué après collision sur la seconde, il enregistre l'état DÉJÀ appliqué comme « état d'avant » : « Rückgängig » ne défait plus rien (`bestaetigung/repository.js:806-816`). Touche la porte de paie. À prouver au passage 2.
-- C2 — Urlaub / Krank : accorder contre refuser depuis une liste périmée, le dernier gagne en silence et le Verlauf écrit l'« avant » du rendu (`abwesenheit/repository.js:170-185`, `App.jsx:13448`). Voisin de P095-F2.
-- C3 — Tausch accordé : le balayage « entfallen » des demandes concurrentes est perdu au rejeu (`antraege/repository.js:513-514`).
-- C4 — Datencenter : ordre des catégories écrit en liste entière (`DatencenterView.jsx:425-431`) ; Auffälligkeiten `setRep` depuis une fermeture périmée (affichage seul).
-- C5 — Registre : fiche retirée pendant qu'un Zeiger est posé (deux clés) — porte sans écran aujourd'hui (`registerRepository.js:281-283`).
-- C6 — Konten : verrou `busyK` à une seule case : « Deaktivieren » peut partir deux fois (2 lignes de Verlauf, 2 cloches).
+| candidat | verdict | suite |
+|---|---|---|
+| C1 — Bestätigung : `validieren` rejoué après collision | **TIENT → PR-gf-c-14** (haute, porte de paie). Mesuré sur la vraie porte, 1 collision simulée sur le 2e `sSet` : après « zurücknehmen », la Schicht reste « bestaetigt » au lieu de « offen ». `bestaetigung/repository.js:806-816`, `rueck.js:175-178`, `:242-244` | M1.c-antraege · `gf-c-14-rueck-validieren-wiederholt.rouge.test.js` |
+| C2 — Urlaub / Krank : décider depuis une liste périmée | **TIENT → PR-gf-c-15** (normale). A accorde, B (voyait « eingereicht ») refuse : `ok:true`, « abgelehnt » par-dessus « genehmigt », rien n'est dit. `abwesenheit/repository.js:161-185`, `App.jsx:13448` | M1.c-zeit + A.u-app2 · `gf-c-15-urlaub-entscheid-veraltet.rouge.test.js` |
+| C3 — Tausch accordé, balayage perdu au rejeu | **TIENT → PR-gf-c-16** (normale). 1 collision simulée : la demande concurrente reste « kollege » au lieu de « entfallen », pas de cloche. `antraege/repository.js:513-514`, `:642-646` | M1.c-antraege · `gf-c-16-tausch-entfallen-nach-kollision.rouge.test.js` |
+| C4 — Datencenter : ordre des catégories, Auffälligkeiten | **ÉCARTÉ.** L'ordre est une préférence d'affichage partagée : « le dernier gagne » ne perd aucune donnée. Auffälligkeiten : affichage seul, le serveur reste juste (upsert idempotent), un rechargement remet l'écran. | — |
+| C5 — Registre : fiche retirée pendant qu'un Zeiger est posé | **ÉCARTÉ pour ce poste.** `ficheZuruecknehmen` n'a aucun appelant d'écran : aucun utilisateur ne peut provoquer la course aujourd'hui. À reprendre le jour où un bouton l'appelle. | — |
+| C6 — Konten : verrou `busyK` à une seule case | **ÉCARTÉ.** Il faut trois clics croisés pendant un envoi ; le serveur pose une valeur absolue (`setActive`), l'état final est juste ; l'effet se limite à une ligne de Verlauf et une cloche en double. Mineur, pas de banc. | — |
+
+Dédoublonnage contre les revues (branches `a/rev-*`, `a/mod-*`, `a/corr-antraege`, `a/lot-k`, `a/lot-c`, `a/lot-l`, `a/u-app1`, `a/u-app2`, têtes du 11.11) — le texte fautif de chaque faute a été cherché sur la branche de son module :
+- **PR-gf-c-01 et PR-gf-c-02 : DÉJÀ CORRIGÉES** sur `a/rev-stammdaten-1111` @43246066d8 (commit 50483a8a9b, « mod-stammdaten 2 »), pas encore dans le train. Mes deux bancs rejoués sur cette tête sont VERTS (sonde 01 : 0 écriture, « Mainz », code 0 ; vitest 02 : 1/1). Dit à M1.c-divers1.
+- PR-gf-c-03 à 16 : texte fautif encore présent partout, aucune correction existante.
+
+Navigateur, monde semé par la sonde (aucun fichier du dépôt touché) :
+- **Projekte** : PR-gf-c-06 jouée à deux utilisateurs — 1 écriture pour 0 frappe, « alt » revient par-dessus « neu von B » (`scripts/profils-1111/gf-c-06-projekte-soll-blur.rouge.mjs`, code 1).
+- Lohn, Anträge, Koordination, Datencenter, Papierkorb : PAS ENCORE joués au navigateur (semis à écrire) ; leurs fautes restent prouvées sur les vraies portes en vitest.
 
 ## 5. Non joué, et pourquoi
 
