@@ -85,3 +85,33 @@ Aucune.
 Wagon 1 (ba-01 1 → 6) vert sur la tête 32j fusionnée. RENDU FAUTE App.jsx (V-18/V-19 : `abschnitt`, `onTeamGruppe`, `onBrett`, patch dans
 `src/modules/ma-design/patchs/ba01-app-heute-tueren.js`) et RENDU WAGON à A sur le bus. Suite possible : rejouer les gestes d'écriture
 (Einreichen, Tank, Material) au banc local avec deux appareils (collisions) ; V-22/V-24/V-27/V-29 restent à leurs propriétaires.
+
+## 9. RECENTRAGE TERRAIN (ordre de Wilfrid ~21:40Z, transmis par M1) — les gestes, joués de bout en bout en local
+Banc : app bâtie (Supabase factice) + double PGlite, compte Mitarbeiter, Playwright ; outils dans `docs/BA01-MA-1111/outils/`
+(`gesten.mjs` + scénarios `g1`…`g6`, `walk.mjs`). Téléphone 390 × 844 d'abord ; confirmer, Krank et « Kann nicht » rejoués en 820 et 1440.
+Chaque geste : bouton visible → écriture au serveur (code 200/201) → relu après rechargement → avis à qui doit le voir.
+
+| Geste | Verdict | Ce qui a été vu (390 px sauf mention) |
+|---|---|---|
+| Se connecter (onglet Mitarbeiter, e-mail, mot de passe) | MARCHE | app prête en 0,8 s ; « Ersteinrichtung ansehen (erste Anmeldung) » au Profil |
+| Voir son Einsatz du jour / de la semaine | MARCHE | Heute (prochaine Schicht, semaine), Plan KW par KW, feuille de la Schicht (Sakra, équipe, véhicule, matériel) ; « Ab morgen » faux corrigé (BA-01) |
+| CONFIRMER SON PLANNING | MARCHE (390/820/1440) | Plan › « ✓✓ Wochenplan bestätigen » → `state:conf2` + `state:conf` + avis Dispo + Verlauf ; après rechargement « bestätigt », la bande « 2 Schichten warten » a disparu |
+| Pointer (heures réelles) | MARCHE, réserve | Schicht passée › « Zeiten erfassen » → « Ist-Zeit gespeichert — Einsatzleitung prüft », relu « Ist wird geprüft ». Réserve : l'écriture annexe `state:zeitbefunde` reçoit 403 (RLS) au banc — clé absente du monde de banc (insertion directe) ; à vérifier sur une base où la clé existe (propriétaire zeitbefund / M2.s-paie). Présence « Ich bin vor Ort » non jouable : aucune Schicht le jour du banc |
+| Retard / empêchement | MARCHE (390/820/1440) | « Kann nicht — Einsatzleitung informieren » → Absage dans `state:msgs` + cloche ; « Problem auf dieser Baustelle melden » → message + avis ; chat privé au Sakra : message écrit, relu |
+| Urlaub beantragen | MARCHE | Team › Anträge & Belege › Urlaub › dates › « Urlaub beantragen » → `state:antraege`, `team_eingang_melden`, avis |
+| Krank melden | MARCHE (390/820/1440) | « Krankmeldung senden » → `state:antraege` + avis « kritisch » à la Dispo ; « gute Besserung » |
+| Envoyer photo / justificatif (LN) | MARCHE | Plan › « hochladen » (PDF) → fichier + `state:ln` ; relu « LN: hochgeladen ✓ » après rechargement |
+| Joindre le Sakra / Teamleiter | MARCHE | feuille de la Schicht › « Chat » → fil privé, message envoyé ; « Anrufen » (tel:) affiché seulement si la fiche porte un numéro — le Sakra du banc n'en a pas (donnée) |
+| Changer son mot de passe | MARCHE | Profil › Neues Passwort › « Passwort speichern » → « Passwort geändert » ; nouvelle connexion avec le nouveau mot de passe : OK |
+| Sans réseau puis reconnexion (Krank) | PARTIEL → FAUTE routée | avec le service worker (prod) : Team et le formulaire s'ouvrent hors ligne, « 3 Änderungen warten — nichts geht verloren » ; à la reconnexion la Krankmeldung part UNE fois (pas de doublon) MAIS la ligne de Verlauf mise en file est rejouée en écriture directe de `state:eventlog` → 403 → le Mitarbeiter lit « 1 Eingabe vom Server abgelehnt — Verlauf — keine Berechtigung. Nicht gespeichert » alors que sa Krankmeldung EST enregistrée (risque de la renvoyer) ; l'entrée Verlauf « antrag_eingereicht » est perdue. Cause dans `src/lib/verlauf.js` (logEreignis : le repli « KV refusé → table », l.437-444, ne joue qu'en ligne) et `src/lib/storage.js:2372` (verweigertBeiseitelegen) → RENDU FAUTE à A.chef-lib. Capture : `docs/BA01-MA-1111/offline-reconnexion-faux-refus.png`. Sans service worker (première visite jamais en ligne) Team ne s'ouvre pas hors ligne (`offline-sans-sw-team.png`) : attendu, le Vorrat du SW le couvre |
+| Tankbeleg | non joué ici | domaine ba-05 (Tankantrag → Beleg) ; l'entrée « Tankbeleg » de la feuille mène bien à l'onglet Tank |
+
+Aucun geste BLOQUÉ dans les modules MA. Fautes prises en plus (bus « pris par M1.ba-01 », 20261111T215729Z) :
+- BA09-F1 (M1.ba-09) : deux fils de la même Baustelle, deux semaines, indiscernables → le titre porte la période (`maTeamB1/chatsZeilen.js:87`) ; vu au banc : « Karlsruhe Gbf · 09.11. – 11.11. » / « Karlsruhe Gbf · 16.11. – 18.11. ».
+- T7 (M2.audit-komm) : « Köln » lu comme LN (`chatsZeilen.js:159`, borne Unicode).
+- Banc : `maTeamB1/__tests__/ba01-chatszeilen-f1-t7.test.js` rouge avant 1 (2 tests), vert après 0 ; maTeamB1/B2 79 fichiers verts.
+
+Note §7 : les commits ba-01 1 à 7 portent une ligne « Claude-Session » (l'ordre d'origine la permettait ; M1 l'a retirée à 21:33Z). Déjà poussés : laissés (aucun force-push). À partir de ba-01 8, aucune ligne de signature.
+
+## POINT D'ARRÊT (mis à jour)
+Wagon 2 = ba-01 8 (F1, T7) + outils et tableau des gestes. FAUTE Verlauf hors ligne → A.chef-lib. Suite : relancer la faute chaque heure jusqu'à « pris » ; rejouer « pointer » sur une base où `state:zeitbefunde` existe.
