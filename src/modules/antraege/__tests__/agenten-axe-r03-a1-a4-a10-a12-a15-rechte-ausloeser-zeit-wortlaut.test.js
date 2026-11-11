@@ -167,7 +167,7 @@ describe("R03 · A4 — chaque fait de ce territoire declenche ce qu'il doit", (
       const m = lohn.find((x) => x.id === "antrag-lohn:va-1");
       expect(m, "l'accord ne mene nulle part chez le Lohn").toBeTruthy();
       expect(m.titel).toContain("vom Lohn abziehen");
-      expect(m.text, "la cloche doit dire l'echeance du 15").toContain(a.abzugFaellig);
+      expect(m.text, "la cloche doit dire l'echeance du 15 (11.11.2026, P065-G2 : au format de l'ecran)").toContain("fällig " + a.abzugFaellig.slice(8, 10) + "." + a.abzugFaellig.slice(5, 7) + "." + a.abzugFaellig.slice(0, 4)); expect(a.abzugFaellig).toMatch(/^\d{4}-\d{2}-15$/); expect(m.text).not.toContain(a.abzugFaellig);
     });
 
   it("ETALON n221 · le refus porte son motif — et sans motif il est REFUSE", async () => {
