@@ -372,3 +372,8 @@ let lesungGestartet = false; let letzteKarte = null;
 function lesungMerken() { lesungGestartet = true; }
 export function konfigAusstehend() { return !konfig && lesungGestartet; }
 export function konfigZuletzt() { return letzteKarte; }
+
+/** 11.11.2026 · ENTSCHEIDE DES INHABERS (m2/lohn-entscheide-1111) : die Schalter `lohn:entscheide_1111_*` der Paie
+ *  (src/lib/lohnEntscheide1111.js, rein) lesen `read_from` über `schalterAn` — nur "an" schaltet EIN.
+ *  Fiche : docs/schalter/lohn-entscheide-1111.md. */
+import { lohnEntscheideQuelle } from "../lib/lohnEntscheide1111.js"; lohnEntscheideQuelle(schalterAn);

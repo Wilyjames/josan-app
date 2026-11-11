@@ -58,6 +58,14 @@ export function bueroKeineStundenText({ von = "", bis = "", stunden = null } = {
   return "Keine Stunden — von/bis oder Stundenzahl angeben.";
 }
 
+/** 11.11.2026 · ENTSCHEID DES INHABERS (G) : eine Zeile mit Beginn = Ende (« 07:00–07:00 ») wird an der Porte des Büros
+ *  ABGELEHNT (eintragen und bearbeiten), auch wenn eine Stundenzahl getippt ist — mit dem Text `bueroKeineStundenText`.
+ *  Wahr, wenn von und bis lesbare Uhrzeiten sind und gleich. */
+export function bueroBeginnGleichEnde({ von = "", bis = "" } = {}) {
+  const a = minuten(von), b = minuten(bis);
+  return a != null && a === b;
+}
+
 /** Die harte Grenze der Porte — wirft über `BUERO_STUNDEN_MAX`. */
 export function bueroStundenGrenze(net) {
   if (+net > BUERO_STUNDEN_MAX)
