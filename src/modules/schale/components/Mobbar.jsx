@@ -54,7 +54,7 @@ export default function Mobbar({ drole, nav, file, view, onGo, onMehr }) {
       ))}
       <button type="button" className="mobbar-mehr" data-anker="schale-mobbar-mehr"
         title={mehr.pastille.unbekannt ? tt(mehr.pastille.titel) : tt("Das ganze Menü öffnen")}
-        aria-haspopup="menu" onClick={() => onMehr && onMehr()}>
+        onClick={() => onMehr && onMehr()}>
         <span className="mobbar-ic" aria-hidden="true">☰</span>
         <span>{tt("Mehr")}</span>
         {mehr.pastille.zeigen

@@ -17,7 +17,7 @@ import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
 import { belegDifferenz } from "../kraftstoff/logic.js";
-import { belegModus, belegOptionen } from "./tankBeleg.js";
+import { belegModus, belegOptionen, belegZahlGrund } from "./tankBeleg.js";
 import { erkenneDateien } from "../kraftstoff/ocr.js";
 import { anfrageTitel } from "../kraftstoff/tankHeld.js";
 
@@ -33,7 +33,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
   const belegOpt = nach ? [] : belegOptionen(a);
   const [fotos, setFotos] = useState([]);
   const [betrag, setBetrag] = useState("");
-  const [kmStand, setKmStand] = useState("");
+  const [kmStand, setKmStand] = useState(""); const [ungueltig, setUngueltig] = useState({});   // PARCOURS 003 F2 : ZahlFeld garde la dernière valeur VALIDE ; une saisie refusée ferme l'envoi
   const [trajekt, setTrajekt] = useState("");
   const [served, setServed] = useState(() => new Set(belegOpt.map((o) => o.schichtId)));
   const [ocr, setOcr] = useState(null);
@@ -77,7 +77,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
 
   const fehltFoto = !fotos.length;   // Audit 10.11.2026 (tank-fuhrpark M1) : le premier dépôt aussi exige la pièce (avant : seulement « Nachreichen »)
   const fehltBetrag = !String(betrag).trim();
-  const grund = fehltFoto ? tt("Zuerst den Beleg anhängen") : fehltBetrag ? tt("Zuerst den Betrag eintragen") : "";
+  const grund = fehltFoto ? tt("Zuerst den Beleg anhängen") : fehltBetrag ? tt("Zuerst den Betrag eintragen") : belegZahlGrund(ungueltig) ? tt(belegZahlGrund(ungueltig)) : "";
 
   const senden = async () => {
     if (grund) { toast && toast(grund, "warn"); return; }
@@ -155,9 +155,9 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
               <input value={trajekt} onChange={(e) => setTrajekt(e.target.value)} placeholder={tt("z. B. über Lager Nord")} /></label>
           </>}
           {!nach && <label className="mx-fld">{tt("km-Stand (Tacho)")}
-            <ZahlFeld nachkomma={0} value={kmStand} placeholder={tt("z. B. 84 210")} onChange={(e) => setKmStand(e.target.value)} /></label>}
+            <ZahlFeld nachkomma={0} value={kmStand} placeholder={tt("z. B. 84 210")} onChange={(e) => setKmStand(e.target.value)} onGueltig={(ok) => setUngueltig((u) => ({ ...u, km: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, km: false }))} /></label>}
           <label className="mx-fld">{nach ? tt("Betrag des Nachtrags €") : tt("Betrag €")}
-            <ZahlFeld min="0" geld value={betrag} placeholder="0,00" onChange={(e) => setBetrag(e.target.value)} /></label>
+            <ZahlFeld min="0" geld value={betrag} placeholder="0,00" onChange={(e) => setBetrag(e.target.value)} onGueltig={(ok) => setUngueltig((u) => ({ ...u, betrag: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, betrag: false }))} /></label>
           {ocrLaeuft && <p className="mx-nk-h" data-ocr="laeuft">{tt("Beleg wird gelesen …")}</p>}
           {!ocrLaeuft && ocr != null && <p className="mx-nk-h" data-ocr="erkannt">{tt("Erkannt:")} <b>{euro(ocr)}</b>{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""} — {tt("nur ein Vorschlag, deine Eingabe zählt.")}</p>}
           {!ocrLaeuft && ungelesen.length > 0 && <div className="mx-sd-warn sm"><Ic d="M12 3 2 21h20zM12 10v5M12 18h.01" /><span>{ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span></div>}

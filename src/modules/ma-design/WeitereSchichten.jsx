@@ -11,7 +11,7 @@ import { tt } from "../../i18n.js";
 const wert = (v) => (String(v == null ? "" : v).trim() || tt("nicht gemessen"));
 
 /** Les Schichten de la Mappe autres que celle que Heute montre déjà (`ms`) ; [] sans Mappe mesurée. Pur. */
-export function weitereSchichten(mappe, ms) {
+export function weitereSchichten(mappe, ms) { // eslint-disable-line react-refresh/only-export-components
   const alle = mappe && Array.isArray(mappe.schichten) ? mappe.schichten : [];
   return alle.filter((s) => s && s.einsatz && s !== ms && !(ms && ms.einsatz && s.einsatz.id && s.einsatz.id === ms.einsatz.id));
 }
