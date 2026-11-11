@@ -54,3 +54,8 @@ Quand tes 5 parcours sont jugés sur la tête courante : pousse, écris le POINT
 Le banc entier du train 30 a rendu 10 fichiers rouges NEUFS et déterministes sur 2a8b95bc09, que A corrige avant le deploy : audit-knopf-ohne-grund ; v10.be-recettes-310 ; lauf4/un-trou-de-motif ; lauf4/sceaux-morts ; w4/r34-kraftstoff-ein-schreiben ; w4/r34-kraftstoff-geste-unter-einer-sekunde ; verlauf/k1676 ; lib/a-der-mindestlohn-erreicht-statistik-und-cockpit ; lohn/audit-lohn-rejeu-buildgeld-appelants ; bugs947/l15/josan-v2-001 ⑥.
 - Ne les compte PAS comme fautes rouvertes des parcours ; ne les route pas.
 - Les preuves reprennent sur la tête du train 30 dès l'INFO « TRAIN 30 en prod @<tête> » : la tête ne sera plus 2a8b95bc09 → `git merge <tête>`, puis rejeu du delta seulement.
+
+## AVENANT 3 (04:20Z, de M2 : jauge d'usage du compte en alerte)
+1. Pousse MAINTENANT et toutes les 20 min : RAPPORT + docs/PREUVES-1111/NNN.md, POINT D'ARRÊT à jour. Rien hors de git.
+2. Quand ton passage du train 30 est fini : ARRÊTE-TOI et attends l'INFO « TRAIN 30 en prod ». Pas de rejeu en boucle, pas de pré-preuve large sur les branches des wagons (un essai par faute sur la branche du correctif suffit).
+3. Messages courts : le total et ce qui a changé.
