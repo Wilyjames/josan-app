@@ -2,7 +2,9 @@
 // « … in Team zur Anfrage senden », alors que le Beleg se dépose dans la feuille Tank (« Beleg senden »).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+const __dirname = dirname(fileURLToPath(import.meta.url));   // rev-mab3 : ESM, eslint no-undef
 
 const q = readFileSync(resolve(__dirname, "../TankMa.jsx"), "utf8");
 const detail = readFileSync(resolve(__dirname, "../TankBlattDetail.jsx"), "utf8");

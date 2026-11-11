@@ -5,6 +5,7 @@
 //  ③ « Mein Verlauf » : 7 KALENDERtage — in der Stunde nach der Zeitumstellung reichte 7 × 24 h einen Tag weiter zurück (8 Tage).
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import process from "node:process";
 
 let KF = { laedt: false, anfragen: [], saldo: 0, bewegungen: [] };
 vi.mock("../../kraftstoff/hooks.js", () => ({ useKraftstoff: () => KF, useFahrzeuge: () => ({ fahrzeuge: [], gelesen: true }) }));
