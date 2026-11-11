@@ -51,6 +51,10 @@ import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../nachfassenRepository.js";
 //  TRAIN 5 (23.10) — « non decide » se demande au module des absences.
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
+//  11.11.2026 · M2 — les indicateurs d'audit (lib/audit/kennzahlen.js), interrupteur
+//  `audit:parcours_gefuehrt` EIN seulement. La carte lit le registre elle-même ; elle
+//  n'est MONTÉE qu'à EIN : à AUS, cet écran ne lit rien de plus (bancs nus inchangés).
+import AuditKennzahlenKarte from "./AuditKennzahlen.jsx"; import { auditParcoursAn } from "../parcours.js";
 
 /** Une ligne de fait, sous un espace. Elle NOMME, elle ne juge pas : la
  *  sévérité et la phrase viennent de la règle, comme partout ailleurs. */
@@ -322,7 +326,8 @@ function NachfassUrlaub({ profil, antraege = null }) {
 }
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
-  anfragen = null, antraege = null }) {
+  anfragen = null, antraege = null, parcours = null }) {
+  const kennzahlenAn = parcours === null ? auditParcoursAn() : !!parcours;   // M2 · `parcours` : bancs et scène locale seulement
   const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);   /* SUCHE-MODULE L6 */ const suchQuellen = useMemo(() => qmSuchQuellen({ lage, label: { text: tt, raum: tt }, oeffnen: (k) => zuSchirm("qmcockpit", k, { aktuelleView: "qmcockpit" }) }), [lage]);
 
   return (
@@ -518,6 +523,7 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
            faute que cet ecran refuse ailleurs (« un zero et un inconnu ne se
            disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
            attrape : sans elles, un banc de texte serait reste vert. */}
+      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
       <NachfassTankanfragen profil={profil} anfragen={anfragen} />
       {/* TRAIN 5 — les Urlaub non decides, meme patron, meme limite. */}
       <NachfassUrlaub profil={profil} antraege={antraege} />
