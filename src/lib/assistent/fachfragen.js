@@ -267,7 +267,7 @@ function simulationFrage(n, text, kontext, welt, woerter) {
 
 function anomalieFrage(n, kontext, welt) {
   const kopf = { erkannt: true, frage: FACH.ANOMALIE, spracheDerFrage: "de" };
-  const mass = massAus(n) === MASS.ABWEICHUNGEN ? MASS.ABWEICHUNGEN : MASS.STUNDEN;
+  if (/\b(kraftstoff\w*|tank\w*|sprit\w*|diesel|benzin)\b/.test(n)) return { ...kopf, refus: { code: "nicht_gemessen", text: "Auffälligkeiten beim Kraftstoff misst Josan noch nicht — gemessen werden nur die Stunden im Plan und die Abweichungen.", ausgang: null } }; const mass = massAus(n) === MASS.ABWEICHUNGEN ? MASS.ABWEICHUNGEN : MASS.STUNDEN;
   const ansicht = RECHT_ANSICHT[mass];
   const refus = darfAnsicht(kontext, ansicht, RECHT_AUSGANG[ansicht]);
   if (refus) return { ...kopf, refus };
