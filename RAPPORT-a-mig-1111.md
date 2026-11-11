@@ -556,6 +556,38 @@ Mesuré (local, PGlite) : sur les 40 posées → f2-dateien, s-index-04, pd-spie
   - Conditions d'entrée : ① 423210 et ② 111910, **levées**. ③ La chaîne s-chantier 421910/40/60 réécrit encore 111900/111940 : à refaire en greffe côté mig32-pret ou s-chantier-2. **Ce n'est pas une faute de lot L.**
   - Verdict lot L : VERT sous ③ et sous les règles de lot L (§11.15). 109000 : DOUTE.
 
+### 11.20 Reste du 32 (`m2/reste32-1111` @58541efff6) contre 32b @13cacc9b89 (lot L fondu)
+- **Monde de preuve** : 32b @13cacc9b89 + reste32, fusionnés en local. Les migrations de lot L sont identiques à 2955375f3d. Conflits de bancs résolus en union : manifeste, NACH_32 (+ `20261111111` + `20261111424010`), c-eventlog.
+- **Preuve PGlite dans l'ordre réel** : base = les 789 migrations de `manifest-produktion`. Les 40 non posées sont ensuite posées par horodatage, puis rejouées : **40/40 posées, 40/40 rejouées identiques, aucune erreur**. Parmi elles, 030100 reste hors prod. Elles se composent ainsi : 109000, les 17 de lot L, 304000–304300, 420400, 421500, 423210, 424000, 424100, et les 12 de reste32.
+- **Recouvrements** : parmi les 40, un seul objet est touché deux fois : `app_state_datei_gesundheit`, par 111900 puis 111940, toutes deux de lot L et dans l'ordre. **Aucune de reste32 ne réécrit un objet de lot L.**
+- **Les 5 questions du chef** :
+  1. **wache1** : 421910, 421920, 421940 et 421960 sont toutes retirées, donc plus de table neuve. wache1 est verte.
+  2. **426100** : c'est un **doublon fonctionnel** de 427100, déjà posée. Les deux écrivent `read_from` clé par clé. 427100 est la porte de la fonction edge `konfig` ; 426100, en SECURITY DEFINER pour config.write, n'a **aucun appelant**. **Elle SORT.** Par analogie avec 421910/421920 : pas deux portes pour une même carte.
+  3. **421910 contre 111900** : 421910 est retirée, et plus aucune réécriture ne reste (voir les recouvrements ci-dessus).
+  4. **423410** : le tri se fait toujours sur (ts|am, id), à la fois pour le curseur (comparaison de lignes), pour la fenêtre et pour la sortie. À temps égal, `id` tranche. komm-lesen-seite est vert 6 fois sur 6, dont 4 sous charge (s-komm + lot L en parallèle). Le seul rouge vu est un banc de VITESSE, `m2-s-komm/lot4-dispo-gruppe-seit` (423300, déjà posée), instable sous charge (12,9 ms contre une borne de 11,7) ; il ne concerne pas 423410. **DOUTE levé : VERT.**
+  5. **424000 → 424010** : elles se posent dans la même pose, 424010 juste après. 424000 crée 394 policies RESTRICTIVE `konto_gueltig_sperre`, que 424010 retire toutes : le bilan est de 0. **424000 seule : ROUGE.**
+- **Verdicts reste32** :
+
+  | Migration | Verdict | Raison |
+  |---|---|---|
+  | 421700 | VERT | une geste répétée rend « schon » |
+  | 421800 | VERT | interrupteur `sakra:schreiben_fest` AUS : policies inchangées en effet |
+  | 421900 | VERT | même compte sans la liste |
+  | 421930 | VERT | idempotence de `ln_erfassen` |
+  | 421950 | VERT | 3 index ; pose CONCURRENTLY possible |
+  | 423400 | VERT | `nachrichten_select` réécrite à visibilité égale : `nachrichten_teilnahme_ids` = mêmes lignes que `ist_teilnehmer`, archive inchangée |
+  | 423410 | VERT | voir la question 4 |
+  | 423420 | VERT | limite derrière `dispo:nachricht_grenze` AUS, avec garde md5 ; nouvelle surcharge `reagieren` au même portier |
+  | 424010 | VERT | avec 424000, dans la même pose |
+  | 426000 | VERT | tampon serveur derrière AUS ; c-eventlog passe de 74 à **75** (trg_16 de lot L + trg_99z) |
+  | 426200 | VERT | sonde, après 426000 |
+  | **426100** | **SORT** | voir la question 2 |
+- **Bancs** sur le monde fusionné : 253 fichiers, 3111 verts.
+  - 19 rouges en 5 fichiers : pd-doku-wochen-n1, admin-accounts, notify, w2-datenschicht et r35. **Ils sont tous rouges aussi sur 13cacc9b89 seule**, et verts sur reste32 seule.
+  - **r35** : elle construit un monde sans B2, alors que 304200/304300 ont besoin de `verlauf_med_verdeckt`. → `PATCH-a-mig-r35-32b.patch` les exclut, comme pour h2 ; avec lui, 28/28 vertes.
+  - **Les 4 autres sont du code, pas des migrations**, et sont à remettre au train : les artefacts de la chaîne et le code edge diffèrent entre 32b et la prod 31g.
+  - **c-eventlog** : le banc est à fondre à **n = 75**, en gardant trg_16 et trg_99z.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
