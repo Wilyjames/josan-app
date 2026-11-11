@@ -38,6 +38,7 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 | S-KOMM-33 (de M2.s-komm) | dispo_gruppe_reagieren : rejouer retire la réaction ; 23503 brut | idempotence | Dispo | dispo-senden-reagieren-pglite | M2 + M1.t-dispoteam | **corrigée** 423420 : surcharge neuve (p_id, p_emoji, p_an), l'ancienne inchangée ; FAUTE au client |
 | S-CHANTIER-20 (mon RENDU 2) | 421100 rougit ext-domaenen/f2-dateien ① : le banc exige le texte « app_state_lesbar(quelle) » | banc d'autrui | — | f2-dateien 26/26 | chef | **réécrit** sur décision du chef (10:55Z), précédent sim5 ② : texte exact et complet de la nouvelle policy ; prouvé rouge pour using (true), l'ancienne forme et une autre forme ; commit à part f1001e2bc. Le banc est d'autrui (K4-F2) |
 | S-CHANTIER-22 (421100, suite) | autres bancs d'autrui qui figent le texte « app_state_lesbar(quelle) » | banc d'autrui | — | voir à droite | chef | s1/s1-rls-fermer ④ (signalé par le chef), ext-domaenen/f2-statistik-qm-16 ④ et ext-f2/f2-unterkunft-16 ④ (trouvés au grep) **réécrits** dans un commit à part (f3b90d085), aussi stricts : texte exact, regclass de SA table ; prouvé rouge sur using (true) et, pour s1, sur la regclass d'une autre table. Grep complet de src/__tests__ : figent aussi ce texte, mais sur des tables que 421100 ne touche pas (verts) : ext-f1/f1-monatsabschluss-16, umzug/d9, ext-domaenen/f2-planung-kanaele, f2-lohn-16, f2-legacy, e-domaenen-16, w4/w4-spiegel-bestaetigungen-material. Mention seule : team-chat-t2 (commentaire), droits-fuites/b1 (titre) |
+| S-CHANTIER-23 (ln-03) | ln_erfassen : même p_request_id deux fois → deux LN | idempotence | lnb, master (ln.bearbeiten) ; RPC dormante | ln-erfassen-einmal-pglite (4/4) + ln-rpc (avant) | M2 | **corrigée** 421930 sans interrupteur : client_request_id = 'rpc:ln_erfassen:'‖id + on conflict ; rejeu → bereits_verarbeitet, même ln_id ; rejeu d'un appel d'avant la migration couvert. ln-04 (portée de la clé des 7 autres RPC) : conception seulement — une clé par LN change le sens des clés déjà stockées ; il faudrait d'abord consulter l'ancienne clé et son ref_id |
 | S-CHANTIER-21 (dat-05, dat-06) | juges app_state_datei_urteil / _gesundheit : un blob d'état entier relu par clé file: | lenteur | Dispo (lectures groupées, dateien_select) | datei-vorkommen-pglite (6/6) | M2 | **corrigée** 421910 puis 421920 (variante liste, choisie par le chef 11:30Z), sans interrupteur ; verdicts identiques (16 rôles + MA, état périmé, effacement, demo:). 421910 n'a été rendue à personne et ne change pas : 421920 (neuve) remplace sa table, sa fonction et son déclencheur, de façon rejouable. Reste : app_state_ma_lese_datei (Mitarbeiter) décode les blobs sans pré-filtre |
 | ln-02, ln-08 | droits ln.bearbeiten (chefin) / schreiben.ln (einsatzleiter) | droit à trancher | — | ln-rpc / ln-rls | décision | soupçon / décision |
 | uk-04, ln-14 | notifications.quelle_id like … | index selon collation prod | — | — | M2 | soupçon (DEMANDE collation) |
@@ -53,7 +54,7 @@ Déjà couvert ailleurs (non refait) : lot L 111000 (même faute que S-CHANTIER-
 - S-CHANTIER-06 : qm_kv_eintraege 4 000 lignes 1 616 ms → 4 ms ; somme 8 tables : rapport > ×5 (banc), visibilité 8 × 16 identique.
 
 ## 4. Migrations (numéros pris)
-- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; 20261111421910 et 20261111421920 (S-CHANTIER-21, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
+- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; 20261111421910 et 20261111421920 (S-CHANTIER-21, sans interrupteur) ; 20261111421930 (S-CHANTIER-23, ln-03, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
 - 20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql (wagon, commit b0102d51b)
 - 20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql (WIP, renumérotée depuis 421000 avant tout push)
 
@@ -242,13 +243,10 @@ POINT D'ARRÊT : wagon 3 prêt. Je continue avec uk-08 (garde serveur du mois cl
 - Bancs sur l'arbre fusionné, après le dernier commit (11:45Z → 11:53Z) : m2-s-chantier + hygiene-base + s1-rls-fermer + f2-unterkunft-16 + f2-statistik-qm-16 + f2-dateien + w2/m02 + lauf4/wache-sonden-t26 = 41 fichiers ; 39 verts ; 329 passés + 35 it.fails ; exit 1. Deux rouges attendus : c-eventlog ⑤ (74 ≠ 72, pour l'assembleur) et m02 (91 écarts « ausstehend », pour A).
 - POINT D'ARRÊT : wagon 5 prêt.
 
-## POINT D'ARRÊT (MAJ 11:55Z ; avant : 11:35Z)
-- RENDU 4 envoyé (@4073656a68). Pour le RENDU 5 :
-  - 421910 et 421920 (S-CHANTIER-21) ;
-  - bancs d'autrui réécrits (f3b90d085) : s1 ④, f2-statistik-qm-16 ④, f2-unterkunft-16 ④.
-- Pour l'assembleur (c-eventlog ⑤) : avec 421920, 1 déclencheur de 421910 est remplacé par 1 autre, de même nom : trg_99_app_state_datei_vorkommen, AFTER INSERT OR UPDATE, FOR EACH ROW, WHEN new.key in (les 4 clés et demo:). Avec 421600 : 74 dans ma branche.
-- Sonde : dokumente_probe_wachen_angleichen ne recopie que les déclencheurs BEFORE UPDATE ; celui-ci est AFTER, rien à réaligner. Preuve : lauf4/wache-sonden-t26 vert.
-- Suite : ln-03/04 (dormantes : conception de la clé) ; glocke_meldungen_seite quand s-komm sera dans le train ; reste Mitarbeiter de dat-05 (app_state_ma_lese_datei).
+## POINT D'ARRÊT (MAJ 12:25Z ; avant : 11:55Z)
+- RENDU 5 rendu (train 32 des migrations ; écarts au manifeste ajoutés par le chef, a85c68e0b7).
+- Depuis : 421930 (S-CHANTIER-23, ln-03), hors train 32. Écart m02 pour « ausstehend » : koerper:ln_erfassen(p_quelle ln_quelle, p_datei_id uuid, p_mitarbeiter_id uuid, p_request_id text).
+- Suite : ln-04 (conception, voir le tableau) ; glocke_meldungen_seite quand s-komm sera dans le train ; reste Mitarbeiter de dat-05 (app_state_ma_lese_datei).
 
 ## POINT D'ARRÊT (ancien, 09:1xZ)
  (09:12Z)
