@@ -71,3 +71,16 @@ URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtre
 - Ouvertes sans commit : P005-07, P027-2, P031-F4, P031-F2 (App), P035-1/2/3, P004-02, P029-1/2/4/5, P030-4/5, P033-F3..F6.
 - Sans propriétaire : P028-3 (fehlerKlartext.js:79, storage.js:809, supabase.js:386), P032-4 MAJEUR (woche.js:969), P032-3 (entscheidungen.js:879), P061-5 (styles.js), P019-F7 (supabase/seed.sql:158-163).
 - Migration 20261111307000 écrite (d0d5d7d277, AUS), non posée.
+
+## ARRÊT GÉNÉRAL 01:25Z (ordre de Wilfrid) — banc entier du train 30 ARRÊTÉ par le coordinateur (aucune tranche finie : à rejouer en entier). Les relevés groupe-1..7.md font foi pour les têtes.
+### GROUPE 1 (lots) — final
+- Tous ont poussé WIP + RAPPORT racine : C @13ea8ecf1a (PAS fini, se fond en dernier), H @e6b35ddcbc (migration 301000 non posée ; reste banc « après » tranches 2–6), J @9287a29b8c (WAGON PRÊT, contient train 30 assemblage ca9c91d7b4, migrations 109000/109100 ; 390/392 à 323af1b30a, tête non rejouée), L @99a730dd77 (n'a PAS fusionné le train 30, voulu : `git revert ca9c91d7b4` puis fondre ; 17 migrations 111000…111970), K @762f613780 (WIP non confirmé au-dessus de 9d7684a035 → fondre 9d7684a035 ou relire son rapport). D @ae368f2b0b, G @eb8976231b, M @e970f0207c : WAGON PRÊT.
+- Vidéo : RIEN poussé (attend le feu vert direct de Wilfrid) ; ses scripts video-ma/outils/ ne vivent que dans son conteneur.
+- Rouges : R4 vt-lns-lohn-klaerung-freigabe.test.js (2/21, cause non instruite, voir rapport de K) ; R5 déjà corrigé dans le train 30 (NACH_32) ; R6 rechte/rollen-inventar-wache.test.js:44 → rev-koordination @70719f19d1 à relire.
+### GROUPE 2 — final
+- Têtes : rev-dispoteam @a8927acd0e (WAGON PRÊT, contient rev-chat 61524bbb84 donc migration 208000), rev-bestaetigung @ebf9558afc (WAGON PRÊT, migration 310000 non posée), rev-dokumentation @0582a5b07d (vert confirmé à 108ccd7360), rev-audit @2f5b3a6dcc, rev-einsatzsteuerung @496dff4d85.
+- NON CONFIRMÉ : rev-datencenter @3439eab82e, rev-dateien @6b87b6c5ed → rejouer ; têtes vertes connues 992228966b et 694cbb5db1.
+- 20 fautes ouvertes sur 39 ; rouge ouvert : F22b (eslint audit).
+### GROUPE 3 — final
+- 14 WAGON PRÊT (suche, matabbar, koordination, ma-einreichen @3f130d7a51, mab3, maheute, mateam @fb1ba0aaf5, ma-profil, ln @26d9fa1e88 [306000/306100], notation @476fe4c0bb [309000], ma-design @7a09d56683, fuhrpark @24cf919747 [308000], notifications @81237a0a5d, corr-g3 @17aab2113b).
+- corr-g3 tête d0d5d7d277 : WIP NON CONFIRMÉ, migration 307100 NON écrite → fondre 17aab2113b seulement.
