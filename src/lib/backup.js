@@ -754,9 +754,9 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   keys["plan:index"] = index;
   keys["app:stammdaten"] = h3L(h3Notiz, "app:stammdaten", await sGet("app:stammdaten", null));   // H3 · tour 6
   keys["app:ui"] = h3L(h3Notiz, "app:ui", await sGet("app:ui", null));   // H3 · tour 6
-  for (const tag of (index || [])) {
-    keys["plan:week:" + tag] = h3L(h3Notiz, "plan:week:" + tag, await sGet("plan:week:" + tag, null));   // H3 · tours 5-6 : issue de la lecture notée sur-le-champ (fin du fichier)
-  }
+  const lies = (k) => sGet(k, null).then((v) => h3L(h3Notiz, k, v));   // l-f12 (11.11) : les lectures partent par VAGUES (fin du fichier, `inWellen`) — le lecteur groupé ne groupe que ce qui part au même instant
+  { const tags = Array.isArray(index) ? index : [...(index || [])], werte = await inWellen(tags, 24, (tag) => lies("plan:week:" + tag));   // H3 · tours 5-6 : issue de la lecture notée sur-le-champ (fin du fichier)
+    tags.forEach((tag, i) => { keys["plan:week:" + tag] = werte[i]; }); }
   // 03.09.2026, agents (R26 · transversal CONCURRENCE) — LA PHOTO PROMETTAIT
   //  DES SEMAINES QU'ELLE NE PORTAIT PAS. L'index est lu d'abord, les semaines
   //  ensuite : entre les deux, un AUTRE écrivain peut supprimer une semaine
@@ -781,7 +781,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   }
   // Tous les sidecars — BACKUP_KEYS, pas STATE_KEYS : la portée d'une
   // sauvegarde est plus large que celle d'un reset (voir ZUSATZ_BACKUP_KEYS).
-  const ohneKopie = await kvAusGlocke(); for (const k of BACKUP_KEYS) { if (ohneKopie && k === "state:notifv2") continue; keys[k] = h3L(h3Notiz, k, await sGet(k, null)); }   // K4-NOTIF-KV-AUS : unter kvAus ist die Kopie nicht mehr gepflegt — sie kommt nicht in die Sicherung (die Glocken stehen in der Tabelle)
+  const ohneKopie = await kvAusGlocke(); { const ks = BACKUP_KEYS.filter((k) => !(ohneKopie && k === "state:notifv2")), werte = await inWellen(ks, 24, lies); ks.forEach((k, i) => { keys[k] = werte[i]; }); }   // K4-NOTIF-KV-AUS : unter kvAus ist die Kopie nicht mehr gepflegt — sie kommt nicht in die Sicherung (die Glocken stehen in der Tabelle)
 
   // 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
   // Même recette que `chat:konv:*` et `file:*` plus bas : une famille dont les
@@ -812,18 +812,11 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
 
   // Audit 23.07 — un backup « complet » perdait chats, pièces jointes et
   // avatars : on les emporte via les index incrémentaux + les ids Stammdaten.
-  for (const konvId of (keys["state:chatindex"] || [])) {
-    const v = h3L(h3Notiz, "chat:konv:" + konvId, await sGet("chat:konv:" + konvId, null));   // H3 · tours 5-6
-    if (v != null) keys["chat:konv:" + konvId] = v;
-  }
-  for (const fileId of fileindexIds(keys["state:fileindex"])) {   // F12a : une ligne { id, name } se lit par son id — plus de « file:[object Object] », la pièce est emportée
-    const v = h3L(h3Notiz, "file:" + fileId, await sGet("file:" + fileId, null));   // H3 · tours 5-6
-    if (v != null) keys["file:" + fileId] = v;
-  }
-  for (const m of ((keys["app:stammdaten"] && keys["app:stammdaten"].mitarbeiter) || [])) {
-    const v = h3L(h3Notiz, "foto:" + m.id, await sGet("foto:" + m.id, null));   // H3 · tours 5-6
-    if (v != null) keys["foto:" + m.id] = v;
-  }
+  const mitnehmen = async (ks, breite) => { const werte = await inWellen(ks, breite, lies); ks.forEach((k, i) => { if (werte[i] != null) keys[k] = werte[i]; }); };   // l-f12 : même ordre des clés qu'avant, quel que soit l'ordre des réponses
+  await mitnehmen((keys["state:chatindex"] || []).map((konvId) => "chat:konv:" + konvId), 12);   // H3 · tours 5-6
+  // Les pièces et les vignettes sont des blobs : vagues plus étroites.
+  await mitnehmen(fileindexIds(keys["state:fileindex"]).map((fileId) => "file:" + fileId), 6);   // F12a : une ligne { id, name } se lit par son id — plus de « file:[object Object] », la pièce est emportée
+  await mitnehmen(((keys["app:stammdaten"] && keys["app:stammdaten"].mitarbeiter) || []).map((m) => "foto:" + m.id), 12);   // H3 · tours 5-6
   // R25 (03.09.2026, agents) — MÊME TROU QUE DANS LA PHOTOGRAPHIE DE LA DÉMO :
   //  sous `foto:` vivent DEUX familles, les Mitarbeiter (`foto:<ma.id>`,
   //  ci-dessus) et les accès Disposition (`foto:` + `dpAvatarId(email)`, qui
@@ -833,11 +826,7 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   //  index — l'écran Disposition y inscrit chaque accès dès l'entrée
   //  (roles.js `dispoEintragFaellig`), et la photo ne se téléverse que depuis
   //  KontoView, donc après cette inscription.
-  for (const em of Object.keys(keys["state:dispoprofiles"] || {})) {
-    const k = "foto:" + dpAvatarId(em);
-    const v = h3L(h3Notiz, k, await sGet(k, null));   // H3 · tours 5-6
-    if (v != null) keys[k] = v;
-  }
+  await mitnehmen(Object.keys(keys["state:dispoprofiles"] || {}).map((em) => "foto:" + dpAvatarId(em)), 12);   // H3 · tours 5-6
 
   const projiziert = Object.keys(keys).filter((k) => keys[k] != null && alsTeilGelesen(k)).sort(); const nichtLeer = Object.entries(keys).filter(([, v]) => v != null);   // r35 : une part n'est pas une valeur (fin du fichier)
   const bk = {
@@ -2268,4 +2257,4 @@ async function h3FotoSicher(lesen) {
 // L'issue d'une lecture, notée sur-le-champ : `frischGelesen` dit si CETTE
 // lecture a été servie par le serveur (présente ou absente) ; le 401 et toute
 // lecture tombée effacent la version (storage.js:492). Sans notes, rien.
-function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }
+function h3L(notiz, k, v) { if (notiz) { notiz.versucht.add(k); if (!frischGelesen(k)) notiz.unsicher.add(k); } return v; }   /* l-f12 (11.11.2026) — LIRE PAR VAGUES : `breite` lectures partent ensemble, la vague suivante attend la fin de celle-ci ; le résultat garde l'ordre de `liste`. Borné exprès : des blobs en rafale feraient tomber la borne de lecture. */ async function inWellen(liste, breite, lesen) { const aus = []; for (let i = 0; i < liste.length; i += breite) aus.push(...await Promise.all(liste.slice(i, i + breite).map((x) => lesen(x)))); return aus; }
