@@ -545,7 +545,7 @@ import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js
 import { useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
 import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import { StundensatzAbweichungen } from "../modules/lohn/components/StundensatzMatrix.jsx";   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
-import { saetzeCentAm } from "../modules/zeitbefund/zeiterfassung.js";
+import { saetzeCentAm } from "../modules/zeitbefund/zeiterfassung.js"; import { istRueckfrage } from "../modules/zeitbefund/zeiterfassung.js"; import { useLnDigitalAn } from "../modules/maDesign2/plan/lnDigitalAn.js";   /* P062, P002-4 */
 // 24.09.2026 — la porte ETROITE des bulletins du salarie (voir le fichier).
 import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../modules/lohn/meineAbrechnungen.js";
 // Le domaine `lohn_export` (décision C5 du 04.09) se lit par CE fichier-là et
@@ -20497,7 +20497,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
   // les Schichten, l'équipe, le Treffpunkt, la PSA, les statuts restent lus.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
   const sperrHinweis=()=>toast(tt(MA_ANSICHT_SPERRWORT),"warn");
-  const[mcAuf,setMcAuf]=useState({});/* r363.8 · Tageskarten eingeklappt, Details je Karte (Schlüssel block-tag) */const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);const lnMonatZu=useGeschlosseneMonate(week&&week.monday?[0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}):[]);   // R3.5.1 L-B1 : mois clos de la semaine, lus une fois (même autorité que « digital erfasst »)
+  const[mcAuf,setMcAuf]=useState({});/* r363.8 · Tageskarten eingeklappt, Details je Karte (Schlüssel block-tag) */const lnFileRef=useRef();const[lnForm,setLnForm]=useState(null);const lnDigitalOk=useLnDigitalAn();/* P002-4 (décision n° 5) : « digital erfasst ✓ » seulement si la porte serveur l admet — même question que le Plan maDesign2 */const lnMonatZu=useGeschlosseneMonate(week&&week.monday?[0,1,2,3,4,5,6].map(d=>{const dd=dayDate(week.monday,d);return dd?monthKey(dd):null;}):[]);   // R3.5.1 L-B1 : mois clos de la semaine, lus une fois (même autorité que « digital erfasst »)
   // Deep-link cloche (Wortlaut 18.07) : ouvrir/agrandir le Schicht concerné et
   // montrer avec qui je suis eingeplant (l'équipe est déjà rendue en temps réel).
   useEffect(()=>{if(!schichtZiel||schichtZiel.block==null)return;
@@ -20580,7 +20580,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
   //  reconnexion après la panne ne fait pas une seconde cloche.
   // ============================================================
   const saveIst=async(e,dd,von,bis)=>{if(nurLesen)return sperrHinweis();
-    if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");
+    if(!istHM(von)||!istHM(bis))return toast(tt("Zeiten im Format HH:MM"),"warn");const rueckfrage=istRueckfrage({von:e.von,bis:e.bis},von,bis);if(rueckfrage&&!await frage({titel:tt("Ist-Zeit prüfen"),text:tt(rueckfrage),okLabel:tt("So speichern"),gefahr:false}))return;   // TRANCHÉ P062 : une Ist-Zeit improbable se fait confirmer — l app demande, elle ne bloque pas (même règle que Zeiterfassung.jsx)
     const istN=netMinutes(von,bis,dd);   // 01-B9 : la nuit du changement d'heure se mesure comme le plan (woche.js, avec la date)
     const vorherIst=ist[e.id];const neuerWert=!vorherIst||vorherIst.von!==von||vorherIst.bis!==bis;const entschieden=!!(vorherIst&&vorherIst.st&&vorherIst.st!=="offen");const imToleranz=Math.abs(istN-e.net)<=tol;const st=(entschieden&&!neuerWert)?vorherIst.st:"offen";   // AUD-D07-G2-005 (04.11.2026) : le salarié DÉCLARE, il ne libère pas — « ok » seulement par un profil sonder.ist_freigabe (R3.3 · F5)
     const mon=dd?monthKey(dd):(e.date?monthKey(e.date):null);
@@ -21078,7 +21078,7 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
                     try{if(rec.fileId&&!bleibt.length)await dateiEntfernen(rec.fileId);}catch(err){return toast(tt(schreibFehlerText(err)),"err");}entfernenAnkuendigen("state:ln",[...mitgehen,key]);setLnState(p=>{const nn={...(p||{})};mitgehen.forEach(k=>{delete nn[k];});delete nn[key];return nn;});if(zuE)logEreignis({domaene:"ln",aktion:"ln_entfernt",akteur:name,ref:key,vorher:rec.st||null,nachher:null,details:{key,nachAbschluss:mkL,vermerk:lnNachAbschlussText(mkL)}});toast(zuE?`${tt("LN entfernt")} · ${tt(lnNachAbschlussText(mkL))}`:tt("LN entfernt"));}}>{tt("entfernen")}</button>}
                   {(!rec||rec.st==="abgelehnt")&&<>
                     <button data-anker="mitarbeiter-ln" className="linkbtn" {...gesperrt} onClick={()=>{if(nurLesen)return sperrHinweis();const anr=(week.blocks[e.block]&&week.blocks[e.block].days[d]&&week.blocks[e.block].days[d].anr)||"";const iso=dd?isoDay(dd):isoDay(new Date());setLnForm({block:e.block,baustelle:e.baustelle,anr,von:iso,bis:iso});}}>{tt("hochladen")}</button>
-                    <button className="linkbtn" {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();const mkL=dd?monthKey(dd):null;const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);setLnState(p=>({...(p||{}),[key]:{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}}));if(zuL)toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mkL))}`);}}>{tt("digital erfasst ✓")}</button></>}{lnZuGrund&&<span className="fns" data-anker="ma-ln-monat-zu" style={{color:kvFarbe(C.amber)}}>🔒 {tt(lnZuGrund)}</span>}
+                    {lnDigitalOk&&<button className="linkbtn" {...gesperrt} onClick={async()=>{if(nurLesen)return sperrHinweis();const mkL=dd?monthKey(dd):null;const zuL=mkL&&await abschlussRepository.istGeschlossen(mkL).catch(()=>false);setLnState(p=>({...(p||{}),[key]:{st:"digital",wer:name,quelle:"mitarbeiter",ts:new Date().toISOString()}}));if(zuL)toast(`${tt("digital erfasst ✓")} · ${tt(lnLohnWirkungText(mkL))}`);}}>{tt("digital erfasst ✓")}</button>}</>}{lnZuGrund&&<span className="fns" data-anker="ma-ln-monat-zu" style={{color:kvFarbe(C.amber)}}>🔒 {tt(lnZuGrund)}</span>}
                 </div>);})()}
               {dd&&dd<=new Date()&&e.wirk.zaehlt&&(()=>{const rec=ist[e.id];const zbAb=befund?(((befund.fuerEinsatz(e)||{}).abrechnung)||null):null; // 22.10, ordre de Wilfrid (volet 3) : le décompte du Lohn-Manager se VOIT ici, sans attendre un OK
                 // 05.09.2026, S04 — « L'écran doit afficher la DIFFÉRENCE :
