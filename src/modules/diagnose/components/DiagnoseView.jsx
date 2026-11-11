@@ -1036,7 +1036,7 @@ export default function DiagnoseView(props) {
     // quoi que ce soit. La réponse devient `{ ok, text }` (lib/frage.js).
     const a = await frage({
       titel: tt("Werksreset ausführen?"),
-      text: tt("Alle Test-Eingaben werden gelöscht (Plan, Bestätigungen, LN, Belege, Chats, Protokolle)."),
+      text: tt("Alle Bewegungsdaten werden gelöscht — echte Eingaben genauso wie Tests (Plan, Bestätigungen, LN, Belege, Chats, Protokolle)."),   // M1.ba-08 (Audit K4 30 #7) : « Test-Eingaben » taisait que les données RÉELLES partent aussi
       // 04.09.2026, audit A2-25 — LE TEXTE DISAIT L'INVERSE DE LA RÈGLE.
       // « umkehrbar » est vrai, mais SEULEMENT par le backup : si la photo
       // manque, échoue ou est écrasée, plus rien ne revient. La phrase que
@@ -1133,7 +1133,7 @@ export default function DiagnoseView(props) {
                 un banc voisin (`lib/__tests__/agenten-zeit-anzeige-der-zeit`)
                 compte ses appels un par un pour surveiller les surfaces qu'il
                 sert. Le tiret est écrit ici, la mesure du voisin reste juste. */}
-            <span className="grow fns">{tt("Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || (props.nurLesen ? tt("Inhalt nur für den Administrator") : "—")}</span>
+            <span className="grow fns">{tt("Werksreset: alle Bewegungsdaten weg (auch echte), Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher:")} {(resetBackup && tsLabel(resetBackup.erstelltAm)) || (props.nurLesen ? tt("Inhalt nur für den Administrator") : "—")}</span>
             <button className="btn-mini red" disabled={busy6 || demoAn} title={demoAn ? tt("Erst die Demo ausschalten") : ""}
               onClick={resetStarten}>{tt("Werksreset ausführen")}</button>
           </div>

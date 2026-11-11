@@ -32,3 +32,12 @@ describe("ba-08 · Lese-Umschalter", () => {
     expect(view).toMatch(/return pr;/);
   });
 });
+
+describe("ba-08 · Werksreset — le texte dit que les données réelles partent (30 #7)", () => {
+  it("plus aucun « Test-Eingaben » à l'écran ; la boîte et la carte disent « auch echte »", () => {
+    const ohneKommentare = view.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/.*$/gm, "$1");
+    expect(ohneKommentare).not.toMatch(/Test-Eingaben/);
+    expect(ohneKommentare).toMatch(/echte Eingaben genauso wie Tests/);
+    expect(ohneKommentare).toMatch(/alle Bewegungsdaten weg \(auch echte\)/);
+  });
+});
