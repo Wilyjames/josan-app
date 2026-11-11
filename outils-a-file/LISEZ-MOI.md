@@ -94,3 +94,24 @@ qu'il a fait ensuite.** Sonder les correctifs un par un, jamais le wagon.
 `P098-1` et `P098-6` sont des **numéros de relevé**, absents des sources : un `grep` littéral
 conclut « couvert par rien », ce qui est faux. Et `grep '098.6'` matche n'importe quoi à la place
 du tiret (53 fichiers partout). **Lire le diff du correctif, et sonder ses fichiers ajoutés.**
+
+## 17. Le hash d'un bus est un instantané ; la tête de branche l'a presque toujours dépassé
+Au 32b, **six** wagons sur douze avaient une tête plus récente que le hash du bus, et **chaque
+fois en surensemble** (le hash cité était ancêtre de la tête). Mesurer le hash seul, c'est rendre
+une file périmée ; mesurer la tête seule, c'est répondre à côté de la question posée.
+**`git for-each-ref` sur les branches du lot AVANT de mesurer, puis `--is-ancestor` cité → tête :
+surensemble, on prend la tête et on donne les deux ; divergent, on le dit et on demande.**
+
+## 18. Un motif de retrait se revérifie contre la base du jour, par l'arité et non par le nom
+rev-verlauf était sorti parce que « 304200 appelle `verlauf_med_verdeckt`, absente sans le lot L ».
+Faux : 304200 n'appelle que la surcharge à **quatre** arguments, créée par `20261106120500` l.811,
+déjà dans l'arbre de la base, et qu'aucun `drop function` ne retire ; le lot L ne la crée nulle
+part — il redéfinit, comme 304100, celle à **trois** arguments. Un `grep` sur le nom voit les deux
+surcharges et les commentaires, et conclut de travers dans les deux sens.
+Pareil pour le lot L : à la tête du moment du retrait, 111000 portait **déjà** son interrupteur ;
+le vrai trou était l'écrasement d'une politique posée ailleurs (`drop policy if exists + create`
+contre `20261111421000`). **Lire la signature, le `create` qui la pose, et les `drop` ; dire si la
+cause tient ENCORE, parce qu'une base qui a bougé lève des retraits toute seule.**
+Corollaire de 9 : pour compter des déclencheurs, compter `create trigger … on public.<table>`,
+jamais les fichiers qui mentionnent la table — cinq `create trigger` chez le lot L, **un seul** sur
+`app_state`.

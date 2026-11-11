@@ -1108,3 +1108,75 @@ Branche propre, poussée. **Seize règles**, huit outils, `INTERDITS` vide. Ordr
 
 **Chez A.t32** : la file complète (…egh2) · les wagons à migration (…rabv) · les huit neufs (…z478) · les bancs lecteurs (…wrhp) · la base `05b3aff10f` (…thha) · s-paie (…56ja) · le 32b (…6pvk).
 **J'attends** : les têtes neuves des quatre contaminés · les codes nus des quinze demandes · les deux runbooks d'interrupteur de `M1.c-lohn1` (**§5**, seule chose qui empêche de poser ce wagon) · le mot d'A.mig sur `421600` · le correctif de `P053-1` · l'emplacement des cinq bancs témoins.
+
+## §45 — FILE 32b ORDONNÉE contre la base 32a @6a865cb45e (corps : rendus-a-file/file-32b-ordonnee-6a865cb45e.md)
+
+Base 32a = 31d `de7f5f5c93` + un commit d'artefacts de chaîne ; prod `eadc4e6a19` en est un
+ancêtre (682 derrière). Douze wagons mesurés, outil neuf `outils-a-file/file32b.py` (collisions
+deux à deux + contamination, sur arguments). **Ni contamination ni collision** : aucun wagon ne
+porte la migration d'un sorti, aucun fichier commun deux à deux.
+
+**Les deux « revert du revert » sont déjà dans la base** : `350579ace6` défait `5eb26ef303`
+(c-antraege 2, option (a)) et `d3b99381a2` défait `bbf82f64d4` (l-woche) ; sondes de contenu
+FONDUES sur `c2f5b6f124` et `0fe9295e0b`. Rien à refaire.
+
+**Six têtes de branche ont dépassé les hashes du bus, chaque fois en surensemble** : c-antraege
+db6622ce85 → **8f2c193b22**, rev-durchfuehrung e93e08c4ca → **2d2372d33b**, rev-abschluss
+6f041df6c4 → **93b77b61b0**, s-chantier-2 d9fcaa54ef → **f49ad52daa**, lot L 1122914053 →
+**d593353820**, c-kraft 8ff4cc6d4a → **7b205162c8**. c-antraege n°3 ⊂ n°4 ⊂ n°5 ⊂ tête : un seul
+wagon. rev-durchfuehrung / rev-abschluss / rev-ketten : parallèles depuis le train 29.
+
+La file : 1 cueillette `970706d356` (cherry-pick décidé) · 2 rev-bestaetigung `c18ad50fc6` ·
+3 rev-ketten `f2fe655b45` · 4 rev-abschluss `93b77b61b0` · 5 rev-durchfuehrung `2d2372d33b` ·
+6 c-antraege 2 `8f2c193b22` · 7 l-revue-c `53d71272f6` · 8 l-woche `c59d957629` (RAPPORT seul,
+code déjà fondu) · 9 s-chantier-2 `f49ad52daa` (REGISTRE, 11 migrations) · 10 rev-verlauf
+`a1b35206fd` (REFONTE propre) · 11 lot G `e4668b7f92` (2 conflits réels) · 12 lot L `d593353820`
+(conflit au revert). Hors file : lot D `ae368f2b0b` BLOQUÉ, c-kraft `7b205162c8` HORS FILE.
+
+**Trois verdicts tranchés (§5, PROTOCOLE) :**
+· **421940 passe sans interrupteur.** « RECHTE : unverändert », préfiltre de performance, et le
+  repli va vers plus de lecture : `coalesce(kommt_vor_wert, true)` — tout cas douteux rend `null`,
+  donc `true`, donc on lit le blob comme aujourd'hui. §5 ne vise que ce qui RÉDUIT ou change une
+  paie. Rollback écrit, banc nommé. `421950` (index FK) est additive.
+· **La cause du retrait de rev-verlauf est tombée.** Le motif était « 304200 appelle
+  `verlauf_med_verdeckt`, absente sans le lot L » : faux sur cette base. 304200 n'appelle que la
+  surcharge à QUATRE arguments, créée par `20261106120500` **l.811**, présente dans l'arbre, et
+  **aucun `drop function`** ne la retire dans toute l'histoire de 32a ; le lot L ne la crée
+  nulle part. (304100 crée la surcharge à trois args, que la base a aussi, l.762.) Refonte :
+  défaire `0a7e40a0e2` puis `9e38f117b9` (registre au train) → fonte PROPRE, 32 fich, 4 migrations.
+  §5 tenu derrière `read_from["verlauf:lohnsatz_maske"]`, runbook présent.
+· **La cause du retrait du lot L est réparée, un banc reste.** À la tête du moment du retrait
+  (`730ac9c265`), 111000 portait déjà son interrupteur `rls_namensfang_fest` AUS par défaut : le
+  vrai trou était que son `drop policy if exists + create` écrasait la même politique posée en
+  prod par `20261111421000` et son interrupteur `sakra:empfaenger_nur` — dans une position des
+  deux, un droit était réduit, donc §5 engagé et retrait justifié dans son effet. `23f2bab1f6`
+  ferme le trou (les deux interrupteurs en OU, dans n'importe quel ordre de pose).
+  Reste un conflit de contenu arithmétique dans
+  `src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js` : les deux côtés
+  écrivent `n: 73` (la base par `trg_17_unterkunft_monat_garde` / 421600 revenu en `355aaf230c`,
+  le lot L par `trg_16_dispoprofile_fremd_fest` / 111500). Un seul de ses cinq `create trigger`
+  porte sur `app_state` (les autres : `nachrichten` 111100, `app_config` 111400, `notifications`
+  111800, `event_log` 111930) — j'avais compté cinq et je me suis relu avant de rendre. **Le
+  compte juste est 74**, aucun des deux bancs ne le dit. À M1.lot-l1 de le poser, pas à moi.
+
+**RECOUVREMENT AVEC L'EXPRESS FLOTTE — total.** `c-kraft 7b205162c8` est un ancêtre de
+`m2/express-flotte-1111 157fc74581` et **en est la base de fusion** (0/71) ; son commit de tête
+s'appelle « HOTFIX-FLOTTE K-PROGNOSE ». 53 fichiers communs (tout `src/modules/kraftstoff/**`,
+`wochenPrognose.js`, les bancs `hotfix-flotte-k-prognose*`), dont **52 blobs identiques au bit** ;
+seul `scripts/v10/lauf4/kontrollen.mjs` diverge ; `merge-tree` entre les deux : PROPRE. Les hashes
+du bus sont dedans (`f8c82aa8af` ⊂ `8ff4cc6d4a` ⊂ `7b205162c8`). `hotfix-flotte-ort f103ef37e9`
+est déjà dans c-kraft ; `hotfix-flotte-rechte` et `hotfix-flotte-app` sont dans l'express flotte.
+`m2/s-flotte-1111` n'a aucun fichier commun avec c-kraft. **Je sors c-kraft de la file 32b** : sa
+tête EST le K-PROGNOSE qui va à M2.express-flotte, la prendre au 32b ferait entrer le même travail
+par deux portes. Repli si l'express ne part pas : `7b205162c8`, 54 fich, fonte PROPRE, 0 migration.
+
+**lot G** : les deux conflits réels (`src/lib/storage.js`, `src/supabase.js`) **ne viennent pas**
+du retrait du lot D — avec le lot D refondu dans l'arbre, exactement les mêmes trois marques.
+Rebase par le porteur. **lot D** : refonte propre (13 fich, 3 migrations) mais sa faute n'est pas
+corrigée et `a/lot-d-feld-merge-1111` n'a pas bougé depuis 01:19Z ; modèle
+`20261108221000_wache1_team_klassen.sql`.
+
+**`lauf500.familie10:312`** (dépendance annoncée de c-antraege n°5) **n'est pas un chemin du
+dépôt** : aucun objet de ce nom dans l'arbre du wagon ni à la racine. Référence de registre, pas
+de code : je ne peux pas la trancher par git et je ne la tiens pas pour un empêchement de fonte,
+la fonte étant propre. Au porteur ou au chef de dire ce qu'elle exige.

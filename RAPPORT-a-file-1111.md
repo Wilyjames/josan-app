@@ -186,3 +186,30 @@ A.chef-train a accusé réception du §42 et **retenu ma recommandation** : A.t3
 | `M1.c-lohn1` | les **deux runbooks d'interrupteur** (`lohn:buero_freigabe_tueren`, `lohn:buero_korrektur_uhr`) — **§5**, seule chose qui empêche de poser ce wagon |
 | `A.mig` | le mot sur `421600` (s-chantier), que le chef a incluse sous réserve |
 | le chef | l'appel au prochain wagon |
+
+## POINT D'ARRÊT — 32b rendu (A.file)
+
+Mandat du chef : mesurer les wagons du 32b contre la base 32a `6a865cb45e`
+(`a/train-32-chaine-31d-1111`), rendre la file ordonnée, signaler tout recouvrement avec
+l'express flotte. **Fait.** Corps : `rendus-a-file/file-32b-ordonnee-6a865cb45e.md`, résumé au
+§45 de `FILE-WAGONS.md`. Envoyé au chef, copie A.t32.
+
+État pour qui reprend :
+· Base 32a `6a865cb45e` = 31d `de7f5f5c93` + un commit d'artefacts ; prod `eadc4e6a19` ancêtre.
+· Douze wagons mesurés. **Ni contamination ni collision deux à deux.**
+· Les deux « revert du revert » (`5eb26ef303` c-antraege, `bbf82f64d4` l-woche) étaient **déjà
+  dans la base** (`350579ace6`, `d3b99381a2`) : sondes de contenu FONDUES.
+· Six têtes de branche en surensemble des hashes du bus → têtes prises, les deux données (règle 17).
+· File : cueillette `970706d356` (cherry-pick) · rev-bestaetigung `c18ad50fc6` · rev-ketten
+  `f2fe655b45` · rev-abschluss `93b77b61b0` · rev-durchfuehrung `2d2372d33b` · c-antraege 2
+  `8f2c193b22` · l-revue-c `53d71272f6` · l-woche `c59d957629` · s-chantier-2 `f49ad52daa`
+  (REGISTRE) · rev-verlauf `a1b35206fd` (REFONTE propre) · lot G `e4668b7f92` (2 conflits) ·
+  lot L `d593353820` (conflit au revert, arithmétique de banc : 74).
+· Hors file : lot D `ae368f2b0b` BLOQUÉ (faute non corrigée, branche figée 01:19Z) ;
+  **c-kraft `7b205162c8` SORTI de la file — il est la base de fusion de `m2/express-flotte-1111`
+  `157fc74581`, 52 des 53 fichiers communs identiques au bit, merge-tree PROPRE.**
+· Tranché : 421940 passe sans interrupteur (§5 non engagé) ; la cause du retrait de rev-verlauf
+  est tombée ; celle du lot L est réparée par `23f2bab1f6`.
+· Non tranchable par git, remonté : `lauf500.familie10:312` n'est pas un chemin du dépôt.
+· Outil neuf : `outils-a-file/file32b.py <base> nom:hash …`. Règles 17 et 18 ajoutées au LISEZ-MOI.
+· Aucun geste staging ni prod, rien poussé hors `a/file-1111`.
