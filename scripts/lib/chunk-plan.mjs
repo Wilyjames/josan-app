@@ -110,13 +110,22 @@ export function maxAssetsAus(swText) {
   return m ? Number(m[1]) : null;
 }
 
+/** Pur : les fichiers d'un bundle qui comptent pour le cache du Service Worker.
+ *  11.11.2026 (A.l-perf) — une sourcemap (`*.map`) n'est JAMAIS demandée par le navigateur :
+ *  elle n'entre pas dans le cache du SW et ne peut donc pas refroidir un démarrage chaud.
+ *  Les builds de prod n'en émettent aucune ; une course de mesure avec `--sourcemap` en émet
+ *  une par chunk, et la borne se déclenchait sur des fichiers que personne ne sert.
+ *  La borne elle-même n'est PAS montée : elle reste MAX_ASSETS de public/sw.js.
+ *  Banc : src/__tests__/l-perf-1111/c2-asset-grenze-ohne-karten.test.js */
+export const gezaehlteAssets = (bundle) => Object.keys(bundle || {}).filter((f) => f.startsWith("assets/") && !f.endsWith(".map"));
+
 /** Plugin : der Build bricht ab, wenn er mehr Dateien unter assets/ legt, als der SW-Cache hält. */
 export function assetGrenze(maxAssets) {
   return {
     name: "k4-asset-grenze",
     apply: "build",
     generateBundle(_o, bundle) {
-      const n = Object.keys(bundle).filter((f) => f.startsWith("assets/")).length;
+      const n = gezaehlteAssets(bundle).length;
       if (maxAssets != null && n > maxAssets) this.error(`assets/ hat ${n} Dateien > MAX_ASSETS ${maxAssets} (public/sw.js) : warme Starts würden kalt.`);
     },
   };
