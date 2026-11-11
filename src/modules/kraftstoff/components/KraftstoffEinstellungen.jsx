@@ -60,7 +60,7 @@ export default function KraftstoffEinstellungen({ regeln, drole, schreibRechte, 
         <label className="lbl" htmlFor="kf-einst-toleranz-feld">{tt("Toleranz")}</label>
         <ZahlFeld id="kf-einst-toleranz-feld" className="inp kf-einst-toleranz-feld" min="1" max="500" nachkomma={1} onGueltig={setGueltig}
           inputMode="decimal" disabled={!darf || busy} value={wert}
-          placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
+          placeholder={jetzt == null ? "" : String(jetzt).replace(".", ",")} onChange={(e) => setWert(e.target.value)} />
         <span className="kfv-klein">%</span>
         <button type="button" className="btn-ghost sm" data-anker="kraftstoff.einstellungen-toleranz-speichern"
           disabled={!darf || busy || !String(wert).trim() || !gueltig} onClick={speichern}
