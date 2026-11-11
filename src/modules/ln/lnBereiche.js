@@ -56,22 +56,13 @@ export function bereichZahlen({ zuPruefen = 0, ohneLn = 0, rechnungen = 0, tankb
 }
 
 // ============================================================
-//  REV-LN 1111 · P032-3 — L'ONGLET QUI PORTE CHAQUE TÂCHE.
+//  REV-LN 1111 · P032-3 — L'ONGLET QU'OUVRE UN `lnZiel` SANS BOX.
 //
-//  Parcours 032 : sur l'écran LN, « Erledigen » de la bande « Josan denkt
-//  mit » ne bougeait rien — la tâche vise l'écran déjà ouvert, et rien ne
-//  disait dans QUEL onglet elle se traite. La table vit ici, avec les
-//  onglets ; la coque la lit pour viser (`lnZiel = { key: "", unteransicht, t }`).
-//  Chaque règle `ln_*` du registre des décisions qui vise l'écran « ln » y
-//  figure (banc p032-3) ; chaque valeur est un `seg` de LN_BEREICHE.
+//  Parcours 032 : « Erledigen » de la bande « Josan denkt mit » ne bougeait
+//  rien sur l'écran LN. La table règle → onglet vit en lib
+//  (`reiterFuer`, src/lib/entscheidungen.js, compte A) — on ne la double pas
+//  ici ; la coque la lit et vise `lnZiel = { key: "", unteransicht, t }`.
 // ============================================================
-export const LN_REGEL_REITER = Object.freeze({
-  ln_ruecklauf_zu_pruefen: "postfach", ln_scan_ohne_zuordnung: "postfach",
-  ln_freigabe_ohne_empfaenger: "postfach", ln_unterschrift_fehlt: "postfach",
-  ln_zuordnung_abweichung: "postfach", ln_korrektur_angefordert: "postfach",
-  ln_abgelehnt: "offen", ln_fehlt: "zeitraum",
-});
-
 /** Les onglets qu'un `lnZiel` peut viser, hors du défaut « Nach Tag ». */
 const ZIEL_REITER = Object.freeze(["dossier", "klassisch", "postfach", "zeitraum"]);
 
