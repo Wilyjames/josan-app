@@ -1,7 +1,7 @@
-# Groupe 4 (Audit/Revue 35–50) — relevé 00:00:12 UTC (10.11→11.11)
-**Rouges ouverts : 1** (sante-prod/s1-waechter-uhr-ticken, hors groupe, routé Lot H) · WAGON 4.1 PAS PRÊT (refonte dans Revue 49 : rev-components ≥ d535b80c4b, rev-papierkorb @7a4d091, rev-rechte @7e58a53cec, rev-stammdaten @fb9cf899e1, rev-smart @4d4edb4564) · WAGON 4.2 EN PRÉPARATION (dans Revue 48) : rev-zeitbefund @57b0ae46c0 · retenues : rev-verlauf @3804f57b8e (rouge SQL existant), rev-statistik @ac7636ab4b (décisions + base), rev-unterkunft @948f75ba94 (audit 46 pas fini) · PENDING (au relanceur) : Revues 36–39, 44, 45, Correctifs verwaltung
+# Groupe 4 (Audit/Revue 35–50) — relevé 00:03:17 UTC (10.11→11.11)
+**WAGON PRÊT : a/wagon-4-2-1111 @e927f577 — branches : a/rev-zeitbefund-1111 @57b0ae46c0 (audit @edef9f4f1d inclus) — migrations : aucune — 1283/1283 verts, build 0 (133 fichiers)** · Rouges ouverts : 1 (sante-prod/s1-waechter-uhr-ticken, hors groupe, routé Lot H) · WAGON 4.1 PAS PRÊT (refonte dans Revue 49 : rev-components ≥ d535b80c4b, rev-papierkorb @7a4d091, rev-rechte @7e58a53cec, rev-stammdaten @fb9cf899e1, rev-smart @4d4edb4564) · retenues : rev-verlauf @3804f57b8e (rouge SQL existant), rev-statistik @169bc9cabe (fusion audit final en cours), rev-unterkunft @948f75ba94 (audit 46 pas fini) · PENDING (au relanceur) : Revues 36–39, 44, 45, Correctifs verwaltung
 <!--LIVE-->
-**État vivant 00:00:12 UTC** — RUNNING 4 · IDLE 16 · PENDING 6 · ARCHIVED 6
+**État vivant 00:03:17 UTC** — RUNNING 6 · IDLE 12 · PENDING 4 · ARCHIVED 10
 
 | fenêtre | id | état | activité |
 |---|---|---|---|
@@ -11,32 +11,32 @@
 | Audit 38 — projekte | …mdDuha | IDLE/BLOCKED |  |
 | Audit 39 — pwa | …zm1UEB | ARCHIVED/COMPLETED |  |
 | Audit 40 — rechte | …mv928P | ARCHIVED/COMPLETED |  |
-| Audit 41 — smart | …ESwgZM | IDLE/BLOCKED |  |
+| Audit 41 — smart | …ESwgZM | ARCHIVED/COMPLETED |  |
 | Audit 42 — stammdaten | …nncrAX | ARCHIVED/COMPLETED |  |
 | Audit 43 — statistik | …ZJgdnY | IDLE/COMPLETED |  |
-| Audit 44 — todo | …AC6bXL | IDLE/COMPLETED |  |
-| Audit 45 — tutorial | …ahNe5F | RUNNING/WORKING | audit tutorial: fix pushed 74ad4afa3f; checking mobile 360px |
+| Audit 44 — todo | …AC6bXL | ARCHIVED/COMPLETED |  |
+| Audit 45 — tutorial | …ahNe5F | RUNNING/WORKING | tutorial audit: focus/Esc fix done; writing bench, pushing |
 | Audit 46 — unterkunft | …vXEkq2 | RUNNING/WORKING | unterkunft audit: screen fixes in, replaying module tests |
-| Audit 47 — verlauf | …xUQrtz | IDLE/COMPLETED |  |
+| Audit 47 — verlauf | …xUQrtz | ARCHIVED/COMPLETED |  |
 | Audit 48 — zeitbefund | …MNPF54 | IDLE/BLOCKED |  |
-| Audit 49 — src/components | …gpzLvD | IDLE/COMPLETED |  |
+| Audit 49 — src/components | …gpzLvD | ARCHIVED/COMPLETED |  |
 | Audit 50 — src/lib (dates, nom | …FeVeif | IDLE/BLOCKED |  |
 | Revue 35 — papierkorb | …oMbSum | IDLE/COMPLETED |  |
 | Revue 36 — pflichten | …2YXchB | PENDING/WORKING |  |
-| Revue 37 — phasec | …Geowki | PENDING/WORKING |  |
-| Revue 38 — projekte | …xmcsSE | PENDING/WORKING |  |
+| Revue 37 — phasec | …Geowki | IDLE/REVIEW_READY |  |
+| Revue 38 — projekte | …xmcsSE | IDLE/REVIEW_READY |  |
 | Revue 39 — pwa | …o31WX8 | PENDING/WORKING |  |
 | Revue 40 — rechte | …NzaPfu | IDLE/COMPLETED |  |
 | Revue 41 — smart | …XF4jPP | IDLE/COMPLETED |  |
 | Revue 42 — stammdaten | …jZikBG | IDLE/COMPLETED |  |
-| Revue 43 — statistik | …DyEEoz | IDLE/BLOCKED |  |
+| Revue 43 — statistik | …DyEEoz | RUNNING/WORKING |  |
 | Revue 44 — todo | …DTpNCp | PENDING/WORKING |  |
 | Revue 45 — tutorial | …zcJ17c | PENDING/WORKING |  |
-| Revue 46 — unterkunft | …SGLJZa | IDLE/COMPLETED |  |
+| Revue 46 — unterkunft | …SGLJZa | RUNNING/WORKING |  |
 | Revue 47 — verlauf | …SWKfnH | IDLE/COMPLETED |  |
 | Revue 48 — zeitbefund | …ZWaVAB | IDLE/COMPLETED |  |
-| Revue 49 — components | …MWeTHw | RUNNING/WORKING | red bench audit-schirm-rendu; checking cause, then committing |
-| Revue 50 — lib | …ybshHB | RUNNING/WORKING | hotfix-0611 red locally, green on base; hunting env diff |
+| Revue 49 — components | …MWeTHw | RUNNING/WORKING | Papierkorb green; replaying smart+components batch on wagon |
+| Revue 50 — lib | …ybshHB | RUNNING/WORKING | revue lib : bancs en cours, enquête hotfix-0611 rouge chez moi |
 <!--/LIVE-->
 Compte : 8 audits FINIS (35–42) · 2 revues rendues sans audit (48, 49 — relancées pour finir) · 22 fenêtres RELANCÉES à 23:05–23:15Z (étaient PENDING) · 0 échec · 1 fenêtre créée (Correctifs verwaltung)
 
@@ -104,6 +104,7 @@ Non fait : l'avenant 2 n'a pas été renvoyé aux audits 35–42 déjà finis (l
 | ZB-ext1 | revue zeitbefund | abwesenheit/logic.js:91 « telefonisch erfasst » pour une absence posée par le bureau | Revue 02 abwesenheit | ENVOYÉE 23:57 |
 | ZB-ext2 | revue zeitbefund | durchfuehrung Präsenz-Kontrolle : gardes Beginn=Ende et > 14 h manquantes | Revue 14 durchfuehrung | ENVOYÉE 23:57 |
 | C5, C6 | audit zeitbefund | App.jsx:2573 (`istToleranz || 15`), App.jsx:20647 (carte Sakra perdue après minuit) | Lot C | ENVOYÉE 23:57 |
+| P091-1 | parcours 091 (relayée à l'audit lib) | planMerge.js / storage.js (chemin d'écriture) — description à venir dans a/mod-lib-1111 | — lot d'écriture | POUR COORDINATEUR |
 ## Tranché (pour information de Wilfrid) — délégation envoyée à 23:20Z, résultats à relever dans les rapports des revues
 - papierkorb PK-9, PK-11 (Revue 35) · pflichten D1–D4 (Revue 36) · phasec D1 Échap/pad (Revue 37) · projekte P-15 à P-18 (Revue 38) · pwa D1, D2 (Revue 39) · rechte D2, D3 (Revue 40) · smart D1, D2 (Revue 41) · zeitbefund boîte « Korrektur » (à l'audit 48/components).
 ## POUR WILFRID (seulement : droit retiré / chose cachée, donnée supprimée, paie, interrupteur ou migration en prod)
@@ -129,3 +130,4 @@ Non fait : l'avenant 2 n'a pas été renvoyé aux audits 35–42 déjà finis (l
 - 23:50 : WAGON 4.1 @85c7fd7a5a REFUSÉ par le coordinateur (contient la correction ZahlFeld annulée en 1411cd0469) : demandé à Revue 49 de refondre la tête actuelle de rev-components (≥ d535b80c4b), contrôle is-ancestor 1411cd0469, bancs, build.
 - 23:54 : Revue 48 zeitbefund FINIE @57b0ae46c0 (audit @edef9f4f1d fusionné, 10 commits BONS, 1281/1281, manifest 0 écart, aucune migration ; toutes les fautes de parcours du domaine CORRIGÉES ; tranchés : P002-3, P062, P015-F4) → WAGON 4.2 demandé dans sa fenêtre. Revue 43 statistik rendue @ac7636ab4b (verts) avec 4 décisions : renvoyée pour trancher ; ATTENTION sa source est a/statistik-1011 (base à confirmer avant wagon). Hors périmètre routés : Revue 02, Revue 14, Lot C.
 - 23:57 : Revue 43 statistik @169bc9cabe (verts ; verdict « Erlös negativ » figé par banc) : 2 décisions POUR WILFRID ; l'audit 43 travaille encore → revue à renvoyer à sa tête finale.
+- 00:00 : WAGON 4.2 poussé @e927f577 par Revue 48 : fusion sans conflit, 1283/1283, build OK (133 fichiers), aucune migration. Audit 43 statistik FINI (H6 POUR WILFRID) → Revue 43 renvoyée pour fusionner sa tête. Audit 50 lib a fini son audit, demandait D1–D6 + P091-1 : répondu (trancher D1–D6 ; P091-1 hors périmètre, chemin d'écriture → coordinateur).

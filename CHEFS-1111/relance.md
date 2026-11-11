@@ -1,5 +1,14 @@
 # RELANCEUR UNIQUE — relevé (en tête, le plus récent)
 
+## 00:03Z
+Compte : démarrées 18 / encore PENDING 51 / refusées à la dernière rafale 4
+- Démarrées depuis 23:38 : Correctifs G3, Wagon 3.1, Revues 09, 12, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28, 37, 38, 44, 45.
+- Refusées (à renvoyer) : Revues 29, 30, 36, 39. Restent ensuite 47 Parcours PENDING.
+- Débit observé : ~1 acceptée sur 2 à 22 s d écart.
+
+---
+
+
 ## 23:57Z
 Compte : démarrées 11 / encore PENDING 58 / refusées à la dernière rafale 6
 - Démarrées depuis 23:38 : Correctifs G3, Wagon 3.1, Revues 09, 12, 16, 18, 19, 20, 21, 26, 27.
