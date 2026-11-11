@@ -83,9 +83,16 @@ describe("P002-5 · dateiEntfernen face au refus de la ligne d'index", () => {
     expect(toasts.some(([t, art]) => /LN entfernt/.test(t) && art !== "err"), JSON.stringify(toasts)).toBe(true);
     expect(toasts.some(([, art]) => art === "err"), "plus de message d'erreur pour un geste abouti").toBe(false);
   });
-  it("une AUTRE erreur sur l'index (pas un refus de droit) remonte comme avant", async () => {
+  // RÉÉCRITURE DÉCLARÉE (A.chef-lib, 11.11.2026, verdict lot-c × 32g …xcv3) : la prod garde L-REFUS-2 (fa908118c4) —
+  // toute erreur sur la ligne d'index (droit OU réseau) rend zeile:false sans jeter, car le binaire est déjà parti ;
+  // jeter laisserait l'entrée « hochgeladen ✓ » sur un fichier vide. L'assertion est gardée dans son sens neuf :
+  // une AUTRE erreur sur l'index n'est plus avalée en silence — elle se DIT (zeile:false), le contenu est parti, la ligne reste.
+  it("une AUTRE erreur sur l'index (pas un refus de droit) se dit (zeile:false) sans faire échouer l'effacement", async () => {
     const { dateiEntfernen } = await import("../../lib/files.js");
     globalThis.__p002IndexRefus = "netz";
-    await expect(dateiEntfernen(ID)).rejects.toThrow(/Failed to fetch/);
+    await expect(dateiEntfernen(ID)).resolves.toEqual({ datei: true, zeile: false });
+    const datei = await sGet("file:" + ID, null);
+    expect(!!(datei && datei.data), "le contenu a disparu").toBe(false);
+    expect(await sGet("state:fileindex", []), "la ligne restée seule est visible (fileindexZeilenPruefen la répare)").toEqual([ID]);
   });
 });
