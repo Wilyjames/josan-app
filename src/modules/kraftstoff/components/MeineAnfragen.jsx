@@ -16,7 +16,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 // est celui de la maison, une fois : `DateiVorschau` montre, le hook lit et dit.
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
-import { monatDe, statusInfo, belegFehlt, belegEinreichbar, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js";
+import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js";
 import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
@@ -518,7 +518,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             </div>
             {a.status === "abgelehnt" && a.ablehnungsgrund &&
               <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
-            {(tuer || belegEinreichbar(a)) && !nurLesen && <BelegUpload anfrage={a} faellig={fehlt} onEinreichen={belegEinreichen} toast={toast} />}   {/* c-kraft belegTuerOffen + express 31f belegEinreichbar : l'une ou l'autre ouvre l'envoi */}
+            {tuer && !nurLesen && <BelegUpload anfrage={a} faellig={fehlt} onEinreichen={belegEinreichen} toast={toast} />}
             {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt(MA_ANSICHT_SPERRWORT)}</div>}
             {/* Le fil du Tankbeleg — il n'existait que chez le gestionnaire.
                 Il s'ouvre tout seul quand il y a un message non lu de sa part. */}
