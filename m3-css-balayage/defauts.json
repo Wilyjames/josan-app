@@ -2,99 +2,14 @@
  {
   "fam": "texte-deborde",
   "grav": 2,
-  "sig": "thead > tr > th ⟂coupé",
-  "ex": "« Entscheidung » +808px (coupe:div.table-scroll.ts-karten > table.tbl.tbl-karten > thead)",
-  "views": [
-   "bilanz",
-   "abwesenheiten",
-   "matverfolgung",
-   "schulungen",
-   "urlaubverw",
-   "kosten",
-   "psakleidung",
-   "medizinisch",
-   "stamm",
-   "fzliste",
-   "fzzuord",
-   "fzwartung",
-   "fzfahrten",
-   "ueberwachung",
-   "rentab",
-   "lohnauto",
-   "loehne"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 1852,
-  "pire": 808,
-  "porteur": "",
-  "exclu": "",
-  "poids": 3374
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "thead > tr > th.r ⟂coupé",
-  "ex": "« Potenzial » +678px (coupe:div.table-scroll.ts-karten > table.tbl.tbl-karten > thead)",
-  "views": [
-   "bilanz",
-   "matverfolgung",
-   "schulungen",
-   "urlaubverw",
-   "kosten",
-   "psakleidung",
-   "fzfahrten",
-   "ueberwachung",
-   "rentab",
-   "loehne"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 616,
-  "pire": 678,
-  "porteur": "",
-  "exclu": "",
-  "poids": 3234
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
   "sig": "section[data-anker=\"dispoteam.leiste\"].dt-leiste.no-print > div.dt-leiste-kopf > span.dt-ueber ⟂boîte",
   "ex": "« Team online » +24px (boite)",
   "views": [
-   "antr",
-   "abwesenheiten",
    "wa",
    "unbest",
-   "durchfuehrung"
+   "durchfuehrung",
+   "antr",
+   "abwesenheiten"
   ],
   "breiten": [
    320
@@ -104,52 +19,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 34,
   "pire": 24,
   "porteur": "dispoteam.leiste → src/lib/tutorial/seiten.js, src/modules/dispoteam/components/DispoTeamLeiste.jsx",
   "exclu": "",
-  "poids": 3119
- },
- {
-  "fam": "sticky-transparent",
-  "grav": 2,
-  "sig": "div#root > div.app-bg > div.toasts",
-  "ex": "fixed fond rgba(0, 0, 0, 0) « Aus dem Wochenplan abgeleitet: 11 Leistu »",
-  "views": [
-   "lage",
-   "stamm",
-   "konto"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "gf",
-   "admin"
-  ],
-  "n": 29,
-  "pire": null,
-  "porteur": "toasts → src/__tests__/agenten-responsive-shell.test.jsx, src/__tests__/corr-verwaltung-1111/browser/bank.jsx, src/__tests__/corr-verwaltung-1111/p075-urlaub-vorlage-qm.test.jsx",
-  "exclu": "",
-  "poids": 3118
+  "poids": 3119,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -173,28 +53,28 @@
    1920
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "buero",
    "gf",
-   "admin"
+   "admin",
+   "buero"
   ],
   "n": 120,
   "pire": 1.94,
   "porteur": "empty-ic → src/components/DateiVorschau.jsx, src/legacy/App.jsx, src/modules/datencenter/components/DatencenterDossiers.jsx",
   "exclu": "",
-  "poids": 3101
+  "poids": 3101,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
   "grav": 2,
-  "sig": "button.mx-btn.gold > span > small",
-  "ex": "« Mitnehmen oder zurückbringen » 1.02:1 (seuil 4.5) rgb(34, 26, 8) sur rgb(12,24,38)",
+  "sig": "span.body > span.l > span.tm",
+  "ex": "« 08:12 » 2.76:1 (seuil 4.5) rgb(0, 168, 132) sur rgb(244,244,243)",
   "views": [
-   "material",
-   "profil"
+   "showroom"
   ],
   "breiten": [
    320,
@@ -209,50 +89,20 @@
    1920
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "hell"
   ],
   "profils": [
-   "ma"
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
   ],
-  "n": 40,
-  "pire": 1.02,
-  "porteur": "src/AuthGate.jsx, src/__tests__/design-0311/ma-plan-design.test.jsx, src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx",
+  "n": 147,
+  "pire": 2.76,
+  "porteur": "body → src/__tests__/agenten-responsive-shell.test.jsx, src/__tests__/bugs947/l15/_matrix-aus-dem-code.js, src/__tests__/corr-g3-divers-1111/_buehne.js",
   "exclu": "",
-  "poids": 3095
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button.mx-btn.gold > span > b",
-  "ex": "« QR-Code scannen » 1.04:1 (seuil 4.5) rgb(34, 26, 8) sur rgb(12,24,38)",
-  "views": [
-   "material",
-   "profil"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "dunkel"
-  ],
-  "profils": [
-   "ma"
-  ],
-  "n": 20,
-  "pire": 1.04,
-  "porteur": "src/AuthGate.jsx, src/__tests__/design-0311/ma-plan-design.test.jsx, src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx",
-  "exclu": "",
-  "poids": 3094
+  "poids": 3083,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -278,83 +128,17 @@
    "dunkel"
   ],
   "profils": [
-   "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "dispo",
+   "buero"
   ],
   "n": 480,
   "pire": 2.96,
   "porteur": "wm-inhalt-liste → src/legacy/App.jsx, src/styles.js, src/styles/refonte/dispo.js",
   "exclu": "",
-  "poids": 3083
- },
- {
-  "fam": "sticky-transparent",
-  "grav": 2,
-  "sig": "thead > tr > th",
-  "ex": "sticky fond color(srgb 0.966667 0.958824 0.941176) « Zugeordnet von »",
-  "views": [
-   "postfach",
-   "datencenter"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 178,
-  "pire": null,
-  "porteur": "",
-  "exclu": "",
-  "poids": 3083
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"team.rail.me\"].rb.sm > span.av.xs",
-  "ex": "« DU » 1.1:1 (seuil 4.5) rgb(255, 255, 255) sur rgb(246,244,238)",
-  "views": [
-   "showroom"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 40,
-  "pire": 1.1,
-  "porteur": "team.rail.me → src/modules/dispoteam/komm/KommTeam.jsx",
-  "exclu": "",
-  "poids": 3083
+  "poids": 3083,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
@@ -380,16 +164,17 @@
    "dunkel"
   ],
   "profils": [
-   "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "dispo",
+   "buero"
   ],
   "n": 216,
   "pire": 2.34,
   "porteur": "",
   "exclu": "",
-  "poids": 3083
+  "poids": 3083,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -415,22 +200,23 @@
    "dunkel"
   ],
   "profils": [
-   "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "dispo",
+   "buero"
   ],
   "n": 40,
   "pire": 2.25,
   "porteur": "team.zeile.dringend → src/modules/dispoteam/komm/KommTeam.jsx",
   "exclu": "",
-  "poids": 3083
+  "poids": 3083,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
   "grav": 2,
   "sig": "thead > tr > th.kwcol",
-  "ex": "« ＋ KW4823.11-29.11.26 » 2.31:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(255,255,255)",
+  "ex": "« ＋ KW4823.11-29.11.26 » 2.23:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(247,245,240)",
   "views": [
    "quartal"
   ],
@@ -452,20 +238,21 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 360,
-  "pire": 2.31,
+  "pire": 2.23,
   "porteur": "kwcol → src/legacy/App.jsx, src/styles.js, src/styles/refonte/dispo.js",
   "exclu": "",
-  "poids": 3081
+  "poids": 3081,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
   "grav": 2,
   "sig": "tr > th.kwcol > small",
-  "ex": "« 23.11-29.11.26 » 2.31:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(255,255,255)",
+  "ex": "« 23.11-29.11.26 » 2.23:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(247,245,240)",
   "views": [
    "quartal"
   ],
@@ -487,14 +274,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 360,
-  "pire": 2.31,
+  "pire": 2.23,
   "porteur": "src/legacy/App.jsx, src/styles.js, src/styles/refonte/dispo.js",
   "exclu": "",
-  "poids": 3081
+  "poids": 3081,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
@@ -522,20 +310,56 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 180,
   "pire": 2.76,
   "porteur": "st-offen → src/modules/material/components/MaterialLageVerbrauch.jsx, src/styles.js, src/styles/refonte/kommunikation.js",
   "exclu": "",
-  "poids": 3081
+  "poids": 3081,
+  "wagon": "W4-divers"
+ },
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "button[data-anker=\"team.rail.me\"].rb.sm > span.av.xs",
+  "ex": "« DU » 1.02:1 (seuil 4.5) rgb(255, 255, 255) sur rgb(254,253,251)",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "buero"
+  ],
+  "n": 30,
+  "pire": 1.02,
+  "porteur": "team.rail.me → src/modules/dispoteam/komm/KommTeam.jsx",
+  "exclu": "",
+  "poids": 3080,
+  "wagon": "W1-team"
  },
  {
   "fam": "sticky-transparent",
   "grav": 2,
   "sig": "tbody > tr.totrow2 > td.r.b",
-  "ex": "sticky fond rgba(26, 39, 56, 0.024) « 207,6 »",
+  "ex": "sticky fond rgba(255, 255, 255, 0.024) « 207,6 »",
   "views": [
    "bilanz"
   ],
@@ -552,8 +376,8 @@
    1920
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "gf",
@@ -563,421 +387,14 @@
   "pire": null,
   "porteur": "totrow2 → src/legacy/App.jsx, src/modules/kraftstoff/components/LeitstandBericht.jsx, src/styles.js",
   "exclu": "",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-planung\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Material je Baustelle und Tag planen, au » +222px (coupe:button[data-anker=\"material.bereich-planung\"].ln-card.mod-bereich)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 222,
-  "porteur": "mod-bereich-unter → src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-lager\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Bestand, Radar und der Abgleich mit dem  » +133px (coupe:button[data-anker=\"material.bereich-lager\"].ln-card.mod-bereich)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 133,
-  "porteur": "material.bereich-lager → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-analyse\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Wo das Material ist, was verbraucht wird » +193px (coupe:button[data-anker=\"material.bereich-analyse\"].ln-card.mod-bereich)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 193,
-  "porteur": "material.bereich-analyse → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-verfolgung\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Scans, Bewegungen und der Verlauf jeder  » +118px (coupe:button[data-anker=\"material.bereich-verfolgung\"].ln-card.mod-bereich)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 118,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-miete\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Gemietetes Material: Kosten, Nutzungsdau » +352px (coupe:button[data-anker=\"material.bereich-miete\"].ln-card.mod-bereich)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 352,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"material-qr.bereich-ueberblick\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Material je Baustelle, Echtzeit, offene  » +256px (coupe:button[data-anker=\"material-qr.bereich-ueberblick\"].ln-card.mod-bereich)",
-  "views": [
-   "matverfolgung"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 256,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"material-qr.bereich-pruefen\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Rückgaben prüfen, Vorschläge des Radars  » +131px (coupe:button[data-anker=\"material-qr.bereich-pruefen\"].ln-card.mod-bereich)",
-  "views": [
-   "matverfolgung"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 131,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"material-qr.bereich-archiv\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Jede Bewegung im Journal, die Artikel un » +215px (coupe:button[data-anker=\"material-qr.bereich-archiv\"].ln-card.mod-bereich)",
-  "views": [
-   "matverfolgung"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 215,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"kraftstoff.bereich-eingang\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Neue Tankanfragen, Geld und Karte ausgeb » +188px (coupe:button[data-anker=\"kraftstoff.bereich-eingang\"].ln-card.mod-bereich)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 188,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"kraftstoff.bereich-belege\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Tankbelege prüfen, Baustellen zuordnen,  » +205px (coupe:button[data-anker=\"kraftstoff.bereich-belege\"].ln-card.mod-bereich)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 205,
-  "porteur": "kraftstoff.bereich-belege → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md",
-  "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"kraftstoff.bereich-analyse\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Verbrauch je Fahrzeug, Navigation, der B » +129px (coupe:button[data-anker=\"kraftstoff.bereich-analyse\"].ln-card.mod-bereich)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 30,
-  "pire": 129,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 3078
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"projekte.bereich-register\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Nummern aus dem Plan, nach Kunde geordne » +96px (coupe:button[data-anker=\"projekte.bereich-register\"].ln-card.mod-bereich)",
-  "views": [
-   "projekte"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "gf",
-   "admin"
-  ],
-  "n": 30,
-  "pire": 96,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3078
+  "poids": 3078,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
   "grav": 2,
   "sig": "div.kf-item.blau > div.kf-item-h > span.kf-item-d",
-  "ex": "« 06.11.2026 22:57 » 2.64:1 (seuil 4.5) rgb(154, 160, 168) sur rgb(255,255,255)",
+  "ex": "« 06.11.2026 23:23 » 2.64:1 (seuil 4.5) rgb(154, 160, 168) sur rgb(255,255,255)",
   "views": [
    "ueberwachung"
   ],
@@ -997,20 +414,21 @@
    "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 34,
   "pire": 2.64,
   "porteur": "kf-item-d → src/modules/diagnose/components/DiagnoseView.jsx, src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx, src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
   "exclu": "",
-  "poids": 3077
+  "poids": 3077,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
   "grav": 2,
   "sig": "div.kf-item.orange > div.kf-item-h > span.kf-item-d",
-  "ex": "« 10.11.2026 00:57 » 2.64:1 (seuil 4.5) rgb(154, 160, 168) sur rgb(255,255,255)",
+  "ex": "« 10.11.2026 01:23 » 2.64:1 (seuil 4.5) rgb(154, 160, 168) sur rgb(255,255,255)",
   "views": [
    "ueberwachung"
   ],
@@ -1030,14 +448,15 @@
    "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 92,
   "pire": 2.64,
   "porteur": "src/modules/diagnose/components/DiagnoseView.jsx, src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx, src/modules/kraftstoff/components/KraftstoffNavigationsListe.jsx",
   "exclu": "",
-  "poids": 3077
+  "poids": 3077,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -1063,113 +482,15 @@
    "dunkel"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
-  "n": 70,
+  "n": 68,
   "pire": 2.99,
   "porteur": "ln-card-tag → src/modules/ln/components/LnManagementView.jsx, src/modules/ln/components/LnZentrale.jsx, src/styles.js",
   "exclu": "",
-  "poids": 3077
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "div[data-anker=\"kraftstoff.anfrage\"].kf-item.orange > div.kf-item-h > span.kf-item-d",
-  "ex": "« 19:57 » 2.64:1 (seuil 4.5) rgb(154, 160, 168) sur rgb(255,255,255)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 52,
-  "pire": 2.64,
-  "porteur": "kraftstoff.anfrage → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md, src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.sonde.mjs, src/lib/tutorial/kapitel/kraftstoff.js",
-  "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 3077
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "div.kf-route.sm > div.kf-pt.start > i",
-  "ex": "« ● » 2.36:1 (seuil 4.5) rgb(201, 164, 76) sur rgb(255,255,255)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 48,
-  "pire": 2.36,
-  "porteur": "start → src/AuthGate.jsx, src/__tests__/_kaskade.js, src/__tests__/_pglite-modell-bau.mjs",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3077
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "div.kf-route.sm > div.kf-pt.umweg > i",
-  "ex": "« ○ » 2.36:1 (seuil 4.5) rgb(201, 164, 76) sur rgb(255,255,255)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 36,
-  "pire": 2.36,
-  "porteur": "umweg → src/__tests__/m2-s-realtime/inventaire-1111.json, src/legacy/App.jsx, src/lib/assistent/handbuchIndex.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3077
+  "poids": 3077,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -1195,14 +516,117 @@
    "dunkel"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 52,
   "pire": 2.5,
   "porteur": "ziel → src/__tests__/_artefakt.js, src/__tests__/_radiographie.js, src/__tests__/anrufen/anrufen-glocke-abfrage.test.jsx",
   "exclu": "M1.zero-responsive (écran)",
-  "poids": 3077
+  "poids": 3077,
+  "wagon": "exclu"
+ },
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "div[data-anker=\"kraftstoff.anfrage\"].kf-item.orange > div.kf-item-h > span.kf-item-d",
+  "ex": "« 20:23 » 2.64:1 (seuil 4.5) rgb(154, 160, 168) sur rgb(255,255,255)",
+  "views": [
+   "fuel"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "gf",
+   "admin"
+  ],
+  "n": 52,
+  "pire": 2.64,
+  "porteur": "kraftstoff.anfrage → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md, src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.sonde.mjs, src/lib/tutorial/kapitel/kraftstoff.js",
+  "exclu": "M1.zero-responsive (kraftstoff)",
+  "poids": 3077,
+  "wagon": "exclu"
+ },
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "div.kf-route.sm > div.kf-pt.start > i",
+  "ex": "« ● » 2.36:1 (seuil 4.5) rgb(201, 164, 76) sur rgb(255,255,255)",
+  "views": [
+   "fuel"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "gf",
+   "admin"
+  ],
+  "n": 56,
+  "pire": 2.36,
+  "porteur": "start → src/AuthGate.jsx, src/__tests__/_kaskade.js, src/__tests__/_pglite-modell-bau.mjs",
+  "exclu": "M1.zero-responsive (écran)",
+  "poids": 3077,
+  "wagon": "exclu"
+ },
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "div.kf-route.sm > div.kf-pt.umweg > i",
+  "ex": "« ○ » 2.36:1 (seuil 4.5) rgb(201, 164, 76) sur rgb(255,255,255)",
+  "views": [
+   "fuel"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "gf",
+   "admin"
+  ],
+  "n": 36,
+  "pire": 2.36,
+  "porteur": "umweg → src/__tests__/m2-s-realtime/inventaire-1111.json, src/legacy/App.jsx, src/lib/assistent/handbuchIndex.js",
+  "exclu": "M1.zero-responsive (écran)",
+  "poids": 3077,
+  "wagon": "exclu"
  },
  {
   "fam": "contraste",
@@ -1235,7 +659,41 @@
   "pire": 2.36,
   "porteur": "vlf-wandel → src/modules/verlauf/components/VerlaufView.jsx, src/styles.js",
   "exclu": "",
-  "poids": 3077
+  "poids": 3077,
+  "wagon": "W4-divers"
+ },
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "span[data-anker=\"team.zeile.geburtstag\"].km-geb-pv",
+  "ex": "« 🎂 Heute hat Anna Geburtstag – gratulier » 2.32:1 (seuil 4.5) rgb(201, 164, 76) sur rgb(254,253,251)",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 10,
+  "pire": 2.32,
+  "porteur": "team.zeile.geburtstag → src/modules/dispoteam/komm/KommTeam.jsx",
+  "exclu": "",
+  "poids": 3074,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -1267,71 +725,8 @@
   "pire": 2.61,
   "porteur": "has → src/AuthGate.jsx, src/__tests__/_kaskade.js, src/__tests__/_pglite-modell-bau.mjs",
   "exclu": "",
-  "poids": 3074
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "div.mx-wk > span.mx-wk-c.mx-q-wk > b",
-  "ex": "« KW 46 diese Woche » 1.06:1 (seuil 3) rgb(255, 255, 255) sur rgb(250,248,244)",
-  "views": [
-   "plan"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "ma"
-  ],
-  "n": 10,
-  "pire": 1.06,
-  "porteur": "mx-q-wk → src/modules/maDesign2/plan/Plan.jsx, src/modules/maDesign2/stil.js",
-  "exclu": "",
-  "poids": 3074
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "span.mx-wk-c.mx-q-wk > b > i",
-  "ex": "« diese Woche » 1.02:1 (seuil 4.5) rgb(12, 24, 38) sur rgb(20,25,34)",
-  "views": [
-   "plan"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "dunkel"
-  ],
-  "profils": [
-   "ma"
-  ],
-  "n": 10,
-  "pire": 1.02,
-  "porteur": "src/modules/maDesign2/plan/Plan.jsx, src/modules/maDesign2/stil.js",
-  "exclu": "",
-  "poids": 3074
+  "poids": 3074,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
@@ -1363,7 +758,41 @@
   "pire": 1.85,
   "porteur": "ma-plan-verfuegbarkeit → src/modules/maDesign2/plan/Plan.jsx",
   "exclu": "",
-  "poids": 3074
+  "poids": 3074,
+  "wagon": "W3-ma"
+ },
+ {
+  "fam": "contraste",
+  "grav": 2,
+  "sig": "span[data-anker=\"ma-team-b1.dispo-aendern\"].mx-acts > button.mx-mini",
+  "ex": "« ✎ Bearbeiten » 1.13:1 (seuil 4.5) rgb(255, 255, 255) sur rgb(225,249,206)",
+  "views": [
+   "chat"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "ma"
+  ],
+  "n": 20,
+  "pire": 1.13,
+  "porteur": "ma-team-b1.dispo-aendern → src/modules/maTeamB1/DispoFaden.jsx",
+  "exclu": "",
+  "poids": 3074,
+  "wagon": "W3-ma"
  },
  {
   "fam": "contraste",
@@ -1395,199 +824,8 @@
   "pire": 2.45,
   "porteur": "kf-lt-b → src/legacy/App.jsx, src/modules/abschluss/components/MonatsAbschluss.jsx, src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
   "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
-  "poids": 3074
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "span[data-anker=\"ma-team-b1.dispo-aendern\"].mx-acts > button.mx-mini",
-  "ex": "« ✎ Bearbeiten » 1.15:1 (seuil 4.5) rgb(255, 255, 255) sur rgb(220,248,198)",
-  "views": [
-   "chat"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "ma"
-  ],
-  "n": 20,
-  "pire": 1.15,
-  "porteur": "ma-team-b1.dispo-aendern → src/modules/maTeamB1/DispoFaden.jsx",
-  "exclu": "",
-  "poids": 3074
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"projekte.bereich-projekte\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Budget, Soll/Ist und Nachträge je Projek » +61px (coupe:button[data-anker=\"projekte.bereich-projekte\"].ln-card.mod-bereich)",
-  "views": [
-   "projekte"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "gf",
-   "admin"
-  ],
-  "n": 27,
-  "pire": 61,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3073
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"kraftstoff.bereich-einstellungen\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Preise, Schwellen, Regeln des Moduls. » +121px (coupe:button[data-anker=\"kraftstoff.bereich-einstellungen\"].ln-card.mod-bereich)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 24,
-  "pire": 121,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 3068
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"projekte.bereich-katalog\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter ⟂coupé",
-  "ex": "« Verkaufspreise je Kunde und Funktion. » +129px (coupe:button[data-anker=\"projekte.bereich-katalog\"].ln-card.mod-bereich)",
-  "views": [
-   "projekte"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "gf",
-   "admin"
-  ],
-  "n": 24,
-  "pire": 129,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3068
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"material-qr.bereich-archiv\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Jede Bewegung im Journal, die Artikel un » 1.97:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(43,58,87)",
-  "views": [
-   "matverfolgung"
-  ],
-  "breiten": [
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 14,
-  "pire": 1.97,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3067
- },
- {
-  "fam": "sticky-transparent",
-  "grav": 2,
-  "sig": "tbody > tr.totrow > td.stick",
-  "ex": "sticky fond color(srgb 0.966667 0.958824 0.941176) « Σ Schichten »",
-  "views": [
-   "quartal"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 48,
-  "pire": null,
-  "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/__tests__/lauf4/_harmonie.js, src/__tests__/lauf4/d2-lange-listen-rollen.test.jsx",
-  "exclu": "",
-  "poids": 3064
+  "poids": 3074,
+  "wagon": "exclu"
  },
  {
   "fam": "texte-deborde",
@@ -1610,47 +848,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 192,
   "pire": 4,
   "porteur": "team.sender.profil → src/modules/dispoteam/komm/KommTeam.jsx",
   "exclu": "",
-  "poids": 3064
- },
- {
-  "fam": "sticky-transparent",
-  "grav": 2,
-  "sig": "thead > tr > th.stick",
-  "ex": "sticky fond color(srgb 0.966667 0.958824 0.941176) « Mitarbeiter »",
-  "views": [
-   "quartal"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 24,
-  "pire": null,
-  "porteur": "stick → src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/__tests__/lauf4/_harmonie.js, src/__tests__/lauf4/d2-lange-listen-rollen.test.jsx",
-  "exclu": "",
-  "poids": 3063
+  "poids": 3064,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -1672,136 +880,17 @@
    "dunkel"
   ],
   "profils": [
-   "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "dispo",
+   "buero"
   ],
-  "n": 96,
+  "n": 84,
   "pire": 2.26,
   "porteur": "src/modules/dispoteam/komm/KommTeam.jsx",
   "exclu": "",
-  "poids": 3063
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-planung\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Material je Baustelle und Tag planen, au » 1.31:1 (seuil 4.5) rgb(185, 194, 208) sur rgb(201,164,76)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 18,
-  "pire": 1.31,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3058
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"material-qr.bereich-ueberblick\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Material je Baustelle, Echtzeit, offene  » 1.31:1 (seuil 4.5) rgb(185, 194, 208) sur rgb(201,164,76)",
-  "views": [
-   "matverfolgung"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 18,
-  "pire": 1.31,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3058
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"kraftstoff.bereich-eingang\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Neue Tankanfragen, Geld und Karte ausgeb » 1.31:1 (seuil 4.5) rgb(185, 194, 208) sur rgb(201,164,76)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 18,
-  "pire": 1.31,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 3058
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"projekte.bereich-projekte\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Budget, Soll/Ist und Nachträge je Projek » 1.31:1 (seuil 4.5) rgb(185, 194, 208) sur rgb(201,164,76)",
-  "views": [
-   "projekte"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "gf",
-   "admin"
-  ],
-  "n": 18,
-  "pire": 1.31,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3058
+  "poids": 3063,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -1823,254 +912,23 @@
    "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 12,
   "pire": 2.36,
   "porteur": "src/components/KpiKachel.jsx, src/legacy/App.jsx, src/modules/dateien/components/BaustellenPostfach.jsx",
   "exclu": "",
-  "poids": 3057
+  "poids": 3057,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
   "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-lager\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Bestand, Radar und der Abgleich mit dem  » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 2.28,
-  "porteur": "src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-analyse\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Wo das Material ist, was verbraucht wird » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 2.28,
-  "porteur": "src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-verfolgung\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Scans, Bewegungen und der Verlauf jeder  » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 2.28,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"material.bereich-miete\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Gemietetes Material: Kosten, Nutzungsdau » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
-  "views": [
-   "material"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 2.28,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"material-qr.bereich-pruefen\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Rückgaben prüfen, Vorschläge des Radars  » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
-  "views": [
-   "matverfolgung"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 2.28,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (écran)",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"kraftstoff.bereich-belege\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Tankbelege prüfen, Baustellen zuordnen,  » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
+  "sig": "div[data-anker=\"kraftstoff.anfrage\"].kf-item.blau > div.kf-item-h > span.kf-item-d",
+  "ex": "« 03:23 » 2.64:1 (seuil 4.5) rgb(154, 160, 168) sur rgb(255,255,255)",
   "views": [
    "fuel"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 2.28,
-  "porteur": "src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md",
-  "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"kraftstoff.bereich-analyse\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Verbrauch je Fahrzeug, Navigation, der B » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 2.28,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"kraftstoff.bereich-einstellungen\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Preise, Schwellen, Regeln des Moduls. » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
-  "views": [
-   "fuel"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 2.28,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"projekte.bereich-register\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Nummern aus dem Plan, nach Kunde geordne » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
-  "views": [
-   "projekte"
   ],
   "breiten": [
    768,
@@ -2088,68 +946,11 @@
    "admin"
   ],
   "n": 12,
-  "pire": 2.28,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"projekte.bereich-katalog\"].ln-card.mod-bereich > span.mod-bereich-text > span.fns.mod-bereich-unter",
-  "ex": "« Verkaufspreise je Kunde und Funktion. » 2.28:1 (seuil 4.5) rgb(95, 102, 114) sur rgb(36,48,73)",
-  "views": [
-   "projekte"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "gf",
-   "admin"
-  ],
-  "n": 12,
-  "pire": 2.28,
-  "porteur": "src/modules/gemeinsam/ModulBereiche.jsx, src/styles/modulPremium.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3057
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "button[data-anker=\"zentrale.konto-*\"].zentrale-glied > span.zentrale-glied-text > span.zentrale-glied-u",
-  "ex": "« Zugänge, Rollen und Einladungen. » 1.5:1 (seuil 4.5) rgb(185, 194, 208) sur rgb(238,234,225)",
-  "views": [
-   "konto"
-  ],
-  "breiten": [
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "gf",
-   "admin"
-  ],
-  "n": 42,
-  "pire": 1.5,
-  "porteur": "zentrale-glied-u → src/modules/gemeinsam/ZentraleBand.jsx, src/styles/modulPremium.js, src/styles/refonte/szene.js",
-  "exclu": "",
-  "poids": 3057
+  "pire": 2.64,
+  "porteur": "src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md, src/__tests__/rev-components-1111/p033-f1-doppeltipp-frage.sonde.mjs, src/lib/tutorial/kapitel/kraftstoff.js",
+  "exclu": "M1.zero-responsive (kraftstoff)",
+  "poids": 3057,
+  "wagon": "exclu"
  },
  {
   "fam": "contraste",
@@ -2172,14 +973,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 30,
   "pire": 2.64,
   "porteur": "pk-leer → src/modules/durchfuehrung/components/PraesenzKontrolle.jsx, src/modules/einsatzsteuerung/components/PlanKonflikte.jsx, src/styles.js",
   "exclu": "",
-  "poids": 3056
+  "poids": 3056,
+  "wagon": "W4-divers"
  },
  {
   "fam": "texte-deborde",
@@ -2194,19 +996,20 @@
    320
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "buero",
    "gf",
-   "admin"
+   "admin",
+   "buero"
   ],
   "n": 18,
   "pire": 20,
   "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/__tests__/agenten-responsive-shell.test.jsx, src/__tests__/cockpit/k4-k20-7-je-kunde.test.jsx",
   "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
-  "poids": 3056
+  "poids": 3056,
+  "wagon": "exclu"
  },
  {
   "fam": "contraste",
@@ -2234,65 +1037,8 @@
   "pire": 2.62,
   "porteur": "wochenplan.besetzung → src/legacy/App.jsx, src/lib/tutorial/kapitel/einsatzleiter.js, src/lib/tutorial/seiten.js",
   "exclu": "",
-  "poids": 3054
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "thead > tr > th.c ⟂coupé",
-  "ex": "« Status » +242px (coupe:div.table-scroll.ts-karten > table.tbl.tbl-karten > thead)",
-  "views": [
-   "abwesenheiten"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 32,
-  "pire": 242,
-  "porteur": "",
-  "exclu": "",
-  "poids": 3054
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "div.mx-page > section.mx-hero.mx-tkh > button.mx-btn.gold",
-  "ex": "« Neue Anfrage » 1.04:1 (seuil 4.5) rgb(34, 26, 8) sur rgb(12,24,38)",
-  "views": [
-   "tank"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820
-  ],
-  "themes": [
-   "dunkel"
-  ],
-  "profils": [
-   "ma"
-  ],
-  "n": 6,
-  "pire": 1.04,
-  "porteur": "gold → src/AuthGate.jsx, src/__tests__/design-0311/ma-plan-design.test.jsx, src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx",
-  "exclu": "",
-  "poids": 3054
+  "poids": 3054,
+  "wagon": "W2-planung"
  },
  {
   "fam": "texte-deborde",
@@ -2307,18 +1053,19 @@
    768
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 8,
   "pire": 8,
   "porteur": "kpi-row → src/components/KpiKachel.jsx, src/legacy/App.jsx, src/modules/dateien/components/BaustellenPostfach.jsx",
   "exclu": "",
-  "poids": 3053
+  "poids": 3053,
+  "wagon": "W4-divers"
  },
  {
   "fam": "texte-deborde",
@@ -2335,8 +1082,8 @@
    412
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -2347,181 +1094,14 @@
   "pire": 82,
   "porteur": "fzbedarf-uebersicht → src/modules/fuhrpark/components/FahrzeugBedarf.jsx",
   "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
-  "poids": 3051
- },
- {
-  "fam": "sticky-transparent",
-  "grav": 2,
-  "sig": "thead > tr > th.r",
-  "ex": "sticky fond color(srgb 0.966667 0.958824 0.941176) « Menge »",
-  "views": [
-   "postfach"
-  ],
-  "breiten": [
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": null,
-  "porteur": "",
-  "exclu": "",
-  "poids": 3048
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"ln.bereich-eingang\"].ln-card.ln-bereich > span.mod-bereich-text > span.fns.ln-bereich-unter ⟂coupé",
-  "ex": "« Was zurückkommt: öffnen, prüfen, annehme » +164px (coupe:button[data-anker=\"ln.bereich-eingang\"].ln-card.ln-bereich)",
-  "views": [
-   "ln"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 164,
-  "porteur": "ln.bereich-eingang → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md",
-  "exclu": "",
-  "poids": 3048
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"ln.bereich-zuordnung\"].ln-card.ln-bereich > span.mod-bereich-text > span.fns.ln-bereich-unter ⟂coupé",
-  "ex": "« Den LN seinem Leistungszeitraum und sein » +267px (coupe:button[data-anker=\"ln.bereich-zuordnung\"].ln-card.ln-bereich)",
-  "views": [
-   "ln"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 267,
-  "porteur": "ln-bereich-unter → src/modules/ln/components/LnBereiche.jsx, src/styles/lnModul.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3048
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"ln.bereich-vorbereitung\"].ln-card.ln-bereich > span.mod-bereich-text > span.fns.ln-bereich-unter ⟂coupé",
-  "ex": "« LN vorbereiten, an Sakra und Mitarbeiter » +124px (coupe:button[data-anker=\"ln.bereich-vorbereitung\"].ln-card.ln-bereich)",
-  "views": [
-   "ln"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 124,
-  "porteur": "src/modules/ln/components/LnBereiche.jsx, src/styles/lnModul.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3048
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"ln.bereich-abrechnung\"].ln-card.ln-bereich > span.mod-bereich-text > span.fns.ln-bereich-unter ⟂coupé",
-  "ex": "« Rechnungen, Tankbelege und Präsenz der W » +109px (coupe:button[data-anker=\"ln.bereich-abrechnung\"].ln-card.ln-bereich)",
-  "views": [
-   "ln"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 109,
-  "porteur": "src/modules/ln/components/LnBereiche.jsx, src/styles/lnModul.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3048
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"ln.bereich-archiv\"].ln-card.ln-bereich > span.mod-bereich-text > span.fns.ln-bereich-unter ⟂coupé",
-  "ex": "« Sakra-Qualität, alle Dateien, der Verlau » +110px (coupe:button[data-anker=\"ln.bereich-archiv\"].ln-card.ln-bereich)",
-  "views": [
-   "ln"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "admin",
-   "gf"
-  ],
-  "n": 12,
-  "pire": 110,
-  "porteur": "src/modules/ln/components/LnBereiche.jsx, src/styles/lnModul.js, src/styles/refonte/basis.js",
-  "exclu": "",
-  "poids": 3048
+  "poids": 3051,
+  "wagon": "exclu"
  },
  {
   "fam": "contraste",
   "grav": 2,
   "sig": "button[data-anker=\"ln.bereich-zuordnung\"].ln-card.ln-bereich > span.ln-bereich-zahl",
-  "ex": "« 5 » 1.53:1 (seuil 4.5) rgb(228, 234, 242) sur rgb(212,188,133)",
+  "ex": "« 4 » 1.53:1 (seuil 4.5) rgb(228, 234, 242) sur rgb(212,188,133)",
   "views": [
    "ln"
   ],
@@ -2535,14 +1115,15 @@
    "dunkel"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 8,
   "pire": 1.53,
   "porteur": "ln-bereich-zahl → src/modules/ln/components/LnBereiche.jsx, src/styles/kopfPremium.js, src/styles/lnModul.js",
   "exclu": "",
-  "poids": 3047
+  "poids": 3047,
+  "wagon": "W4-divers"
  },
  {
   "fam": "texte-deborde",
@@ -2569,7 +1150,66 @@
   "pire": 25,
   "porteur": "dg-mini-l → src/modules/diagnose/components/DiagnoseView.jsx, src/styles.js, src/styles/refonte/verwaltung.js",
   "exclu": "",
-  "poids": 3045
+  "poids": 3045,
+  "wagon": "W4-divers"
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "span[data-anker=\"wochenplan.luecken\"].wm-marke > small ⟂coupé",
+  "ex": "« fehlt » +9px (coupe:span[data-anker=\"wochenplan.luecken\"].wm-marke)",
+  "views": [
+   "plan"
+  ],
+  "breiten": [
+   320,
+   1280
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 24,
+  "pire": 9,
+  "porteur": "wochenplan.luecken → src/legacy/App.jsx",
+  "exclu": "",
+  "poids": 3044,
+  "wagon": "W2-planung"
+ },
+ {
+  "fam": "texte-deborde",
+  "grav": 2,
+  "sig": "button[data-anker=\"team.pin\"].pinbar > span ⟂coupé",
+  "ex": "« MA-1: Ab Montag gilt der neue Einsatzpla » +259px (coupe:main#chat.chat)",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": 259,
+  "porteur": "team.pin → src/modules/dispoteam/komm/KommTeam.jsx",
+  "exclu": "",
+  "poids": 3044,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -2593,9 +1233,10 @@
   ],
   "n": 12,
   "pire": 2.62,
-  "porteur": "wochenplan.fuss → src/legacy/App.jsx, src/lib/tutorial/kapitel/einsatzleiter.js",
+  "porteur": "src/legacy/App.jsx, src/lib/tutorial/kapitel/einsatzleiter.js",
   "exclu": "",
-  "poids": 3044
+  "poids": 3044,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
@@ -2621,115 +1262,8 @@
   "pire": 2.64,
   "porteur": "src/legacy/App.jsx, src/lib/tutorial/kapitel/einsatzleiter.js",
   "exclu": "",
-  "poids": 3044
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "span[data-anker=\"wochenplan.luecken\"].wm-marke > small ⟂coupé",
-  "ex": "« fehlt » +9px (coupe:span[data-anker=\"wochenplan.luecken\"].wm-marke)",
-  "views": [
-   "plan"
-  ],
-  "breiten": [
-   1280,
-   320
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 24,
-  "pire": 9,
-  "porteur": "src/legacy/App.jsx",
-  "exclu": "",
-  "poids": 3044
- },
- {
-  "fam": "texte-deborde",
-  "grav": 2,
-  "sig": "button[data-anker=\"team.pin\"].pinbar > span ⟂coupé",
-  "ex": "« MA-1: Ab Montag gilt der neue Einsatzpla » +259px (coupe:main#chat.chat)",
-  "views": [
-   "showroom"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 16,
-  "pire": 259,
-  "porteur": "team.pin → src/modules/dispoteam/komm/KommTeam.jsx",
-  "exclu": "",
-  "poids": 3044
- },
- {
-  "fam": "contraste",
-  "grav": 2,
-  "sig": "div.mx-col > section.mx-hero.mx-tkh > button.mx-btn.gold",
-  "ex": "« Neue Anfrage » 1.04:1 (seuil 4.5) rgb(34, 26, 8) sur rgb(12,24,38)",
-  "views": [
-   "tank"
-  ],
-  "breiten": [
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "dunkel"
-  ],
-  "profils": [
-   "ma"
-  ],
-  "n": 4,
-  "pire": 1.04,
-  "porteur": "src/AuthGate.jsx, src/__tests__/design-0311/ma-plan-design.test.jsx, src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx",
-  "exclu": "",
-  "poids": 3044
- },
- {
-  "fam": "sticky-transparent",
-  "grav": 2,
-  "sig": "tbody > tr > td.sumcol",
-  "ex": "sticky fond color(srgb 0.966667 0.958824 0.941176) « 51:00 »",
-  "views": [
-   "quartal"
-  ],
-  "breiten": [
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero"
-  ],
-  "n": 30,
-  "pire": null,
-  "porteur": "src/legacy/App.jsx, src/styles.js, src/styles/refonte/dispo.js",
-  "exclu": "",
-  "poids": 3040
+  "poids": 3044,
+  "wagon": "W2-planung"
  },
  {
   "fam": "texte-deborde",
@@ -2747,41 +1281,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": 9,
-  "porteur": "src/legacy/App.jsx, src/lib/tutorial/kapitel/einsatzleiter.js",
+  "porteur": "wochenplan.fuss → src/legacy/App.jsx, src/lib/tutorial/kapitel/einsatzleiter.js",
   "exclu": "",
-  "poids": 3039
- },
- {
-  "fam": "sticky-transparent",
-  "grav": 2,
-  "sig": "thead > tr > th.sumcol",
-  "ex": "sticky fond color(srgb 0.966667 0.958824 0.941176) « Σ h »",
-  "views": [
-   "quartal"
-  ],
-  "breiten": [
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "buero"
-  ],
-  "n": 3,
-  "pire": null,
-  "porteur": "sumcol → src/legacy/App.jsx, src/styles.js, src/styles/refonte/dispo.js",
-  "exclu": "",
-  "poids": 3039
+  "poids": 3039,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
@@ -2799,14 +1309,15 @@
    "dunkel"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 4,
   "pire": 1.86,
   "porteur": "edp-del → src/legacy/App.jsx, src/modules/anschlaege/components/SchwarzesBrett.jsx, src/modules/lohn/components/BueroTab.jsx",
   "exclu": "",
-  "poids": 3037
+  "poids": 3037,
+  "wagon": "W4-divers"
  },
  {
   "fam": "texte-deborde",
@@ -2820,19 +1331,20 @@
    320
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "buero",
    "gf",
-   "admin"
+   "admin",
+   "buero"
   ],
   "n": 6,
   "pire": 6,
   "porteur": "lbl → src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/__tests__/agenten-responsive-shell.test.jsx, src/__tests__/cockpit/k4-k20-7-je-kunde.test.jsx",
   "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
-  "poids": 3036
+  "poids": 3036,
+  "wagon": "exclu"
  },
  {
   "fam": "texte-deborde",
@@ -2857,13 +1369,14 @@
   "pire": 12,
   "porteur": "src/legacy/App.jsx, src/lib/tutorial/kapitel/einsatzleiter.js",
   "exclu": "",
-  "poids": 3035
+  "poids": 3035,
+  "wagon": "W2-planung"
  },
  {
   "fam": "sticky-transparent",
   "grav": 2,
   "sig": "tbody > tr.totrow2 > td.r.pet",
-  "ex": "sticky fond rgba(26, 39, 56, 0.024) « 33,00 € »",
+  "ex": "sticky fond rgba(255, 255, 255, 0.024) « 33,00 € »",
   "views": [
    "bilanz"
   ],
@@ -2871,24 +1384,25 @@
    1920
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 4,
   "pire": null,
   "porteur": "pet → src/AuthGate.jsx, src/__tests__/corr-g3-divers-1111/_buehne.js, src/__tests__/corr-g3-divers-1111/welt.js",
   "exclu": "",
-  "poids": 3033
+  "poids": 3033,
+  "wagon": "W2-planung"
  },
  {
   "fam": "texte-deborde",
   "grav": 2,
   "sig": "div[data-anker=\"verlauf-zeile\"].vlf-e > div.vlf-e-h > span.vlf-zeit.w150 ⟂boîte",
-  "ex": "« 11.11.2026, 23:03 » +3px (boite)",
+  "ex": "« 11.11.2026, 23:29 » +3px (boite)",
   "views": [
    "verlauf"
   ],
@@ -2896,8 +1410,8 @@
    320
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "gf",
@@ -2907,7 +1421,8 @@
   "pire": 3,
   "porteur": "verlauf-zeile → src/diagnose/gate-sweep.json, src/modules/verlauf/components/VerlaufView.jsx",
   "exclu": "",
-  "poids": 3033
+  "poids": 3033,
+  "wagon": "W4-divers"
  },
  {
   "fam": "var-non-definie",
@@ -2930,7 +1445,8 @@
   "pire": null,
   "porteur": "",
   "exclu": "",
-  "poids": 3029
+  "poids": 3029,
+  "wagon": "W4-divers"
  },
  {
   "fam": "var-non-definie",
@@ -2953,7 +1469,8 @@
   "pire": null,
   "porteur": "",
   "exclu": "",
-  "poids": 3029
+  "poids": 3029,
+  "wagon": "W4-divers"
  },
  {
   "fam": "var-non-definie",
@@ -2976,7 +1493,8 @@
   "pire": null,
   "porteur": "",
   "exclu": "",
-  "poids": 3029
+  "poids": 3029,
+  "wagon": "W4-divers"
  },
  {
   "fam": "var-non-definie",
@@ -2999,7 +1517,8 @@
   "pire": null,
   "porteur": "",
   "exclu": "",
-  "poids": 3029
+  "poids": 3029,
+  "wagon": "W4-divers"
  },
  {
   "fam": "var-non-definie",
@@ -3022,7 +1541,8 @@
   "pire": null,
   "porteur": "",
   "exclu": "",
-  "poids": 3029
+  "poids": 3029,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -3035,57 +1555,57 @@
    "assistent",
    "fahrgemeinschaft",
    "todosall",
+   "entscheidungen",
    "cockpit",
+   "gfcockpit",
    "monat",
+   "berichte",
    "plan",
+   "koord",
    "quartal",
    "bilanz",
+   "ziele",
    "postfach",
+   "ueberwachung",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
+   "finanzen",
    "matverfolgung",
+   "rentab",
+   "statzuord",
+   "wa",
+   "statkosten",
+   "unbest",
+   "defizit",
+   "durchfuehrung",
+   "antr",
+   "abwesenheiten",
    "todos",
+   "ln",
+   "fzliste",
+   "fzzuord",
+   "fzprotokoll",
+   "fzpostfach",
+   "fzfuehrerschein",
+   "fuel",
+   "fzadac",
+   "fzwartung",
+   "fzereignis",
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
    "fzversicherung",
    "fzkosten",
-   "wa",
    "dokumente",
-   "unbest",
    "schulungen",
-   "durchfuehrung",
    "urlaubverw",
    "bestaetigungen",
    "kosten",
    "psakleidung",
    "medizinisch",
-   "stamm",
-   "fzliste",
-   "abweichungen",
-   "fzzuord",
-   "dokumentation",
-   "fzprotokoll",
-   "konto",
-   "fzpostfach",
-   "fzfuehrerschein",
-   "fzadac",
-   "fzwartung",
-   "fzereignis",
-   "fzfahrten",
-   "entscheidungen",
-   "gfcockpit",
-   "berichte",
-   "koord",
-   "ziele",
-   "ueberwachung",
-   "finanzen",
-   "rentab",
-   "statzuord",
-   "statkosten",
-   "defizit",
-   "ln",
-   "fuel",
    "lohnauto",
    "lohn",
    "lohnmonat",
@@ -3115,15 +1635,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
-  "n": 2758,
+  "n": 2752,
   "pire": null,
   "porteur": "menue-ordnung-schalter → src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json, src/legacy/App.jsx",
   "exclu": "",
-  "poids": 3384
+  "poids": 3384,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3136,57 +1657,57 @@
    "assistent",
    "fahrgemeinschaft",
    "todosall",
+   "entscheidungen",
    "cockpit",
+   "gfcockpit",
    "monat",
+   "berichte",
    "plan",
+   "koord",
    "quartal",
    "bilanz",
+   "ziele",
    "postfach",
+   "ueberwachung",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
+   "finanzen",
    "matverfolgung",
+   "rentab",
+   "statzuord",
+   "wa",
+   "statkosten",
+   "unbest",
+   "defizit",
+   "durchfuehrung",
+   "antr",
+   "abwesenheiten",
    "todos",
+   "ln",
+   "fzliste",
+   "fzzuord",
+   "fzprotokoll",
+   "fzpostfach",
+   "fzfuehrerschein",
+   "fuel",
+   "fzadac",
+   "fzwartung",
+   "fzereignis",
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
    "fzversicherung",
    "fzkosten",
-   "wa",
    "dokumente",
-   "unbest",
    "schulungen",
-   "durchfuehrung",
    "urlaubverw",
    "bestaetigungen",
    "kosten",
    "psakleidung",
    "medizinisch",
-   "stamm",
-   "fzliste",
-   "abweichungen",
-   "fzzuord",
-   "dokumentation",
-   "fzprotokoll",
-   "konto",
-   "fzpostfach",
-   "fzfuehrerschein",
-   "fzadac",
-   "fzwartung",
-   "fzereignis",
-   "fzfahrten",
-   "entscheidungen",
-   "gfcockpit",
-   "berichte",
-   "koord",
-   "ziele",
-   "ueberwachung",
-   "finanzen",
-   "rentab",
-   "statzuord",
-   "statkosten",
-   "defizit",
-   "ln",
-   "fuel",
    "lohnauto",
    "lohn",
    "lohnmonat",
@@ -3212,15 +1733,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
-  "n": 1170,
+  "n": 1168,
   "pire": null,
   "porteur": "dispoteam.kopf → src/modules/dispoteam/components/DispoTeamKopf.jsx",
   "exclu": "",
-  "poids": 3364
+  "poids": 3364,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3233,57 +1755,57 @@
    "assistent",
    "fahrgemeinschaft",
    "todosall",
+   "entscheidungen",
    "cockpit",
+   "gfcockpit",
    "monat",
+   "berichte",
    "plan",
+   "koord",
    "quartal",
    "bilanz",
+   "ziele",
    "postfach",
+   "ueberwachung",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
+   "finanzen",
    "matverfolgung",
+   "rentab",
+   "statzuord",
+   "wa",
+   "statkosten",
+   "unbest",
+   "defizit",
+   "durchfuehrung",
+   "antr",
+   "abwesenheiten",
    "todos",
+   "ln",
+   "fzliste",
+   "fzzuord",
+   "fzprotokoll",
+   "fzpostfach",
+   "fzfuehrerschein",
+   "fuel",
+   "fzadac",
+   "fzwartung",
+   "fzereignis",
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
    "fzversicherung",
    "fzkosten",
-   "wa",
    "dokumente",
-   "unbest",
    "schulungen",
-   "durchfuehrung",
    "urlaubverw",
    "bestaetigungen",
    "kosten",
    "psakleidung",
    "medizinisch",
-   "stamm",
-   "fzliste",
-   "abweichungen",
-   "fzzuord",
-   "dokumentation",
-   "fzprotokoll",
-   "konto",
-   "fzpostfach",
-   "fzfuehrerschein",
-   "fzadac",
-   "fzwartung",
-   "fzereignis",
-   "fzfahrten",
-   "entscheidungen",
-   "gfcockpit",
-   "berichte",
-   "koord",
-   "ziele",
-   "ueberwachung",
-   "finanzen",
-   "rentab",
-   "statzuord",
-   "statkosten",
-   "defizit",
-   "ln",
-   "fuel",
    "lohnauto",
    "lohn",
    "lohnmonat",
@@ -3309,15 +1831,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
-  "n": 1170,
+  "n": 1168,
   "pire": null,
   "porteur": "schale-glocke-knopf → src/modules/notifications/components/NotificationBell.jsx",
   "exclu": "",
-  "poids": 3364
+  "poids": 3364,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3330,57 +1853,57 @@
    "assistent",
    "fahrgemeinschaft",
    "todosall",
+   "entscheidungen",
    "cockpit",
+   "gfcockpit",
    "monat",
+   "berichte",
    "plan",
+   "koord",
    "quartal",
    "bilanz",
+   "ziele",
    "postfach",
+   "ueberwachung",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
+   "finanzen",
    "matverfolgung",
+   "rentab",
+   "statzuord",
+   "wa",
+   "statkosten",
+   "unbest",
+   "defizit",
+   "durchfuehrung",
+   "antr",
+   "abwesenheiten",
    "todos",
+   "ln",
+   "fzliste",
+   "fzzuord",
+   "fzprotokoll",
+   "fzpostfach",
+   "fzfuehrerschein",
+   "fuel",
+   "fzadac",
+   "fzwartung",
+   "fzereignis",
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
    "fzversicherung",
    "fzkosten",
-   "wa",
    "dokumente",
-   "unbest",
    "schulungen",
-   "durchfuehrung",
    "urlaubverw",
    "bestaetigungen",
    "kosten",
    "psakleidung",
    "medizinisch",
-   "stamm",
-   "fzliste",
-   "abweichungen",
-   "fzzuord",
-   "dokumentation",
-   "fzprotokoll",
-   "konto",
-   "fzpostfach",
-   "fzfuehrerschein",
-   "fzadac",
-   "fzwartung",
-   "fzereignis",
-   "fzfahrten",
-   "entscheidungen",
-   "gfcockpit",
-   "berichte",
-   "koord",
-   "ziele",
-   "ueberwachung",
-   "finanzen",
-   "rentab",
-   "statzuord",
-   "statkosten",
-   "defizit",
-   "ln",
-   "fuel",
    "lohnauto",
    "lohn",
    "lohnmonat",
@@ -3404,15 +1927,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
    "admin",
-   "gf"
+   "gf",
+   "buero"
   ],
-  "n": 1523,
+  "n": 1520,
   "pire": null,
   "porteur": "menue-suche → src/legacy/App.jsx",
   "exclu": "",
-  "poids": 3354
+  "poids": 3354,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3421,7 +1945,9 @@
   "ex": "« Tutorial » 248x40",
   "views": [
    "lage",
+   "unterkunft",
    "assistent",
+   "fahrgemeinschaft",
    "entscheidungen",
    "gfcockpit",
    "berichte",
@@ -3483,9 +2009,7 @@
    "dokumentation",
    "verlauf",
    "konto",
-   "diagnose",
-   "unterkunft",
-   "fahrgemeinschaft"
+   "diagnose"
   ],
   "breiten": [
    1180,
@@ -3494,18 +2018,19 @@
    1920
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "admin",
    "gf"
   ],
-  "n": 1051,
+  "n": 1048,
   "pire": null,
   "porteur": "menue-tutorial → src/legacy/App.jsx",
   "exclu": "",
-  "poids": 3348
+  "poids": 3348,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3514,7 +2039,9 @@
   "ex": "« LageAssistenz » 248x40",
   "views": [
    "lage",
+   "unterkunft",
    "assistent",
+   "fahrgemeinschaft",
    "entscheidungen",
    "gfcockpit",
    "berichte",
@@ -3576,9 +2103,7 @@
    "dokumentation",
    "verlauf",
    "konto",
-   "diagnose",
-   "unterkunft",
-   "fahrgemeinschaft"
+   "diagnose"
   ],
   "breiten": [
    1180,
@@ -3587,18 +2112,19 @@
    1920
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "admin",
    "gf"
   ],
-  "n": 10510,
+  "n": 10480,
   "pire": null,
   "porteur": "",
   "exclu": "",
-  "poids": 3348
+  "poids": 3348,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3611,57 +2137,57 @@
    "assistent",
    "fahrgemeinschaft",
    "todosall",
+   "entscheidungen",
    "cockpit",
+   "gfcockpit",
    "monat",
+   "berichte",
    "plan",
+   "koord",
    "quartal",
    "bilanz",
+   "ziele",
    "postfach",
+   "ueberwachung",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
+   "finanzen",
    "matverfolgung",
+   "rentab",
+   "statzuord",
+   "wa",
+   "statkosten",
+   "unbest",
+   "defizit",
+   "durchfuehrung",
+   "antr",
+   "abwesenheiten",
    "todos",
+   "ln",
+   "fzliste",
+   "fzzuord",
+   "fzprotokoll",
+   "fzpostfach",
+   "fzfuehrerschein",
+   "fuel",
+   "fzadac",
+   "fzwartung",
+   "fzereignis",
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
    "fzversicherung",
    "fzkosten",
-   "wa",
    "dokumente",
-   "unbest",
    "schulungen",
-   "durchfuehrung",
    "urlaubverw",
    "bestaetigungen",
    "kosten",
    "psakleidung",
    "medizinisch",
-   "stamm",
-   "fzliste",
-   "abweichungen",
-   "fzzuord",
-   "dokumentation",
-   "fzprotokoll",
-   "konto",
-   "fzpostfach",
-   "fzfuehrerschein",
-   "fzadac",
-   "fzwartung",
-   "fzereignis",
-   "fzfahrten",
-   "entscheidungen",
-   "gfcockpit",
-   "berichte",
-   "koord",
-   "ziele",
-   "ueberwachung",
-   "finanzen",
-   "rentab",
-   "statzuord",
-   "statkosten",
-   "defizit",
-   "ln",
-   "fuel",
    "lohnauto",
    "lohn",
    "lohnmonat",
@@ -3683,15 +2209,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
-  "n": 762,
+  "n": 760,
   "pire": null,
   "porteur": "schale-suche-oeffnen → src/__tests__/hotfix-team-css-1111/browser/kopfleiste.jsx, src/diagnose/schirme-nach-abbildung.json, src/diagnose/seiten-abdeckung.json",
   "exclu": "",
-  "poids": 3344
+  "poids": 3344,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3700,9 +2227,7 @@
   "ex": "« Hell / Dunkel » 32x32",
   "views": [
    "lage",
-   "unterkunft",
    "assistent",
-   "fahrgemeinschaft",
    "todosall",
    "cockpit",
    "monat",
@@ -3712,36 +2237,38 @@
    "postfach",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
    "matverfolgung",
-   "todos",
-   "fzversicherung",
-   "fzkosten",
    "wa",
-   "dokumente",
    "unbest",
-   "schulungen",
    "durchfuehrung",
-   "urlaubverw",
-   "bestaetigungen",
-   "kosten",
-   "psakleidung",
-   "medizinisch",
-   "stamm",
+   "antr",
+   "abwesenheiten",
+   "todos",
+   "unterkunft",
+   "fahrgemeinschaft",
    "fzliste",
-   "abweichungen",
    "fzzuord",
-   "dokumentation",
    "fzprotokoll",
-   "konto",
    "fzpostfach",
    "fzfuehrerschein",
    "fzadac",
    "fzwartung",
    "fzereignis",
-   "fzfahrten"
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
+   "fzversicherung",
+   "fzkosten",
+   "dokumente",
+   "schulungen",
+   "urlaubverw",
+   "bestaetigungen",
+   "kosten",
+   "psakleidung",
+   "medizinisch"
   ],
   "breiten": [
    1180,
@@ -3761,7 +2288,8 @@
   "pire": null,
   "porteur": "ui-ic → src/legacy/App.jsx, src/styles.js, src/styles/menueZentralen.js",
   "exclu": "",
-  "poids": 2888
+  "poids": 2888,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3770,9 +2298,7 @@
   "ex": "« Schrift kleiner » 32x32",
   "views": [
    "lage",
-   "unterkunft",
    "assistent",
-   "fahrgemeinschaft",
    "todosall",
    "cockpit",
    "monat",
@@ -3782,36 +2308,38 @@
    "postfach",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
    "matverfolgung",
-   "todos",
-   "fzversicherung",
-   "fzkosten",
    "wa",
-   "dokumente",
    "unbest",
-   "schulungen",
    "durchfuehrung",
-   "urlaubverw",
-   "bestaetigungen",
-   "kosten",
-   "psakleidung",
-   "medizinisch",
-   "stamm",
+   "antr",
+   "abwesenheiten",
+   "todos",
+   "unterkunft",
+   "fahrgemeinschaft",
    "fzliste",
-   "abweichungen",
    "fzzuord",
-   "dokumentation",
    "fzprotokoll",
-   "konto",
    "fzpostfach",
    "fzfuehrerschein",
    "fzadac",
    "fzwartung",
    "fzereignis",
-   "fzfahrten"
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
+   "fzversicherung",
+   "fzkosten",
+   "dokumente",
+   "schulungen",
+   "urlaubverw",
+   "bestaetigungen",
+   "kosten",
+   "psakleidung",
+   "medizinisch"
   ],
   "breiten": [
    1180,
@@ -3831,7 +2359,8 @@
   "pire": null,
   "porteur": "fs-btn → src/legacy/App.jsx, src/styles.js, src/styles/menueZentralen.js",
   "exclu": "",
-  "poids": 2888
+  "poids": 2888,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3840,9 +2369,7 @@
   "ex": "« Standard▾ » 246x34",
   "views": [
    "lage",
-   "unterkunft",
    "assistent",
-   "fahrgemeinschaft",
    "todosall",
    "cockpit",
    "monat",
@@ -3852,36 +2379,38 @@
    "postfach",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
    "matverfolgung",
-   "todos",
-   "fzversicherung",
-   "fzkosten",
    "wa",
-   "dokumente",
    "unbest",
-   "schulungen",
    "durchfuehrung",
-   "urlaubverw",
-   "bestaetigungen",
-   "kosten",
-   "psakleidung",
-   "medizinisch",
-   "stamm",
+   "antr",
+   "abwesenheiten",
+   "todos",
+   "unterkunft",
+   "fahrgemeinschaft",
    "fzliste",
-   "abweichungen",
    "fzzuord",
-   "dokumentation",
    "fzprotokoll",
-   "konto",
    "fzpostfach",
    "fzfuehrerschein",
    "fzadac",
    "fzwartung",
    "fzereignis",
-   "fzfahrten"
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
+   "fzversicherung",
+   "fzkosten",
+   "dokumente",
+   "schulungen",
+   "urlaubverw",
+   "bestaetigungen",
+   "kosten",
+   "psakleidung",
+   "medizinisch"
   ],
   "breiten": [
    1180,
@@ -3901,7 +2430,8 @@
   "pire": null,
   "porteur": "jw-knopf → src/__tests__/u-styles-1111/fixtures/ze-zeile.html, src/__tests__/v10.be-gf-note-korrektur.test.jsx, src/__tests__/vt2609/hauswahl-doublure-dom.js",
   "exclu": "",
-  "poids": 2888
+  "poids": 2888,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3910,9 +2440,7 @@
   "ex": "« Profil wechseln » 122x34",
   "views": [
    "lage",
-   "unterkunft",
    "assistent",
-   "fahrgemeinschaft",
    "todosall",
    "cockpit",
    "monat",
@@ -3922,36 +2450,38 @@
    "postfach",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
    "matverfolgung",
-   "todos",
-   "fzversicherung",
-   "fzkosten",
    "wa",
-   "dokumente",
    "unbest",
-   "schulungen",
    "durchfuehrung",
-   "urlaubverw",
-   "bestaetigungen",
-   "kosten",
-   "psakleidung",
-   "medizinisch",
-   "stamm",
+   "antr",
+   "abwesenheiten",
+   "todos",
+   "unterkunft",
+   "fahrgemeinschaft",
    "fzliste",
-   "abweichungen",
    "fzzuord",
-   "dokumentation",
    "fzprotokoll",
-   "konto",
    "fzpostfach",
    "fzfuehrerschein",
    "fzadac",
    "fzwartung",
    "fzereignis",
-   "fzfahrten"
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
+   "fzversicherung",
+   "fzkosten",
+   "dokumente",
+   "schulungen",
+   "urlaubverw",
+   "bestaetigungen",
+   "kosten",
+   "psakleidung",
+   "medizinisch"
   ],
   "breiten": [
    1180,
@@ -3971,7 +2501,8 @@
   "pire": null,
   "porteur": "side-wechsel → src/__tests__/agenten-responsive-shell.test.jsx, src/legacy/App.jsx, src/styles.js",
   "exclu": "",
-  "poids": 2888
+  "poids": 2888,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -3980,9 +2511,7 @@
   "ex": "« Abmelden » 122x34",
   "views": [
    "lage",
-   "unterkunft",
    "assistent",
-   "fahrgemeinschaft",
    "todosall",
    "cockpit",
    "monat",
@@ -3992,36 +2521,38 @@
    "postfach",
    "datencenter",
    "notation",
-   "antr",
    "material",
-   "abwesenheiten",
    "matverfolgung",
-   "todos",
-   "fzversicherung",
-   "fzkosten",
    "wa",
-   "dokumente",
    "unbest",
-   "schulungen",
    "durchfuehrung",
-   "urlaubverw",
-   "bestaetigungen",
-   "kosten",
-   "psakleidung",
-   "medizinisch",
-   "stamm",
+   "antr",
+   "abwesenheiten",
+   "todos",
+   "unterkunft",
+   "fahrgemeinschaft",
    "fzliste",
-   "abweichungen",
    "fzzuord",
-   "dokumentation",
    "fzprotokoll",
-   "konto",
    "fzpostfach",
    "fzfuehrerschein",
    "fzadac",
    "fzwartung",
    "fzereignis",
-   "fzfahrten"
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
+   "fzversicherung",
+   "fzkosten",
+   "dokumente",
+   "schulungen",
+   "urlaubverw",
+   "bestaetigungen",
+   "kosten",
+   "psakleidung",
+   "medizinisch"
   ],
   "breiten": [
    1180,
@@ -4041,7 +2572,8 @@
   "pire": null,
   "porteur": "side-out → src/__tests__/agenten-responsive-shell.test.jsx, src/legacy/App.jsx, src/styles.js",
   "exclu": "",
-  "poids": 2888
+  "poids": 2888,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4050,9 +2582,7 @@
   "ex": "« Diese Seite erklären » 40x40",
   "views": [
    "lage",
-   "unterkunft",
    "assistent",
-   "fahrgemeinschaft",
    "todosall",
    "cockpit",
    "monat",
@@ -4060,10 +2590,25 @@
    "postfach",
    "datencenter",
    "notation",
+   "matverfolgung",
    "antr",
    "abwesenheiten",
-   "matverfolgung",
    "todos",
+   "unterkunft",
+   "fahrgemeinschaft",
+   "fzliste",
+   "fzzuord",
+   "fzprotokoll",
+   "fzpostfach",
+   "fzfuehrerschein",
+   "fzadac",
+   "fzwartung",
+   "fzereignis",
+   "fzfahrten",
+   "stamm",
+   "abweichungen",
+   "dokumentation",
+   "konto",
    "fzversicherung",
    "fzkosten",
    "dokumente",
@@ -4072,20 +2617,7 @@
    "bestaetigungen",
    "kosten",
    "psakleidung",
-   "medizinisch",
-   "stamm",
-   "fzliste",
-   "abweichungen",
-   "fzzuord",
-   "dokumentation",
-   "fzprotokoll",
-   "konto",
-   "fzpostfach",
-   "fzfuehrerschein",
-   "fzadac",
-   "fzwartung",
-   "fzereignis",
-   "fzfahrten"
+   "medizinisch"
   ],
   "breiten": [
    1180,
@@ -4105,7 +2637,8 @@
   "pire": null,
   "porteur": "tutorial.anstoss → src/modules/tutorial-integriert/TutorialAnstoss.jsx, src/modules/tutorial/TutorialHost.jsx, src/modules/tutorial/hostGesten.js",
   "exclu": "",
-  "poids": 2768
+  "poids": 2768,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4116,55 +2649,56 @@
    "fahrgemeinschaft",
    "cockpit",
    "monat",
+   "berichte",
+   "koord",
    "quartal",
-   "bilanz",
+   "ziele",
+   "ueberwachung",
    "datencenter",
    "notation",
+   "wa",
+   "statkosten",
    "abwesenheiten",
+   "fzpostfach",
+   "fzfuehrerschein",
+   "fzereignis",
+   "fzfahrten",
+   "dokumentation",
+   "konto",
    "fzversicherung",
    "fzkosten",
-   "wa",
    "schulungen",
    "urlaubverw",
    "bestaetigungen",
    "psakleidung",
    "medizinisch",
-   "abweichungen",
-   "dokumentation",
-   "konto",
-   "fzpostfach",
-   "fzfuehrerschein",
-   "fzereignis",
-   "fzfahrten",
-   "berichte",
-   "koord",
-   "ziele",
-   "ueberwachung",
-   "statkosten",
    "lohn",
    "loehne",
    "speicher",
-   "verlauf"
+   "verlauf",
+   "bilanz",
+   "abweichungen"
   ],
   "breiten": [
    768,
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
-   "dispo",
-   "buero",
    "admin",
-   "gf"
+   "dispo",
+   "gf",
+   "buero"
   ],
   "n": 344,
   "pire": null,
   "porteur": "josan-anderswo → src/modules/smart/anker.js, src/modules/smart/components/JosanBand.jsx",
   "exclu": "",
-  "poids": 2664
+  "poids": 2664,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4173,35 +2707,35 @@
   "ex": "« Unterkunft durchsuchen » 657x34",
   "views": [
    "unterkunft",
-   "antr",
+   "entscheidungen",
    "material",
+   "rentab",
+   "statzuord",
+   "statkosten",
+   "unbest",
+   "defizit",
+   "antr",
    "abwesenheiten",
+   "ln",
+   "fzliste",
+   "fzzuord",
+   "fzprotokoll",
+   "fzpostfach",
+   "fzfuehrerschein",
+   "fuel",
+   "fzadac",
+   "fzwartung",
+   "fzereignis",
+   "fzfahrten",
    "fzversicherung",
    "fzkosten",
    "dokumente",
-   "unbest",
    "schulungen",
    "urlaubverw",
    "bestaetigungen",
    "kosten",
    "psakleidung",
    "medizinisch",
-   "fzliste",
-   "fzzuord",
-   "fzprotokoll",
-   "fzpostfach",
-   "fzfuehrerschein",
-   "fzadac",
-   "fzwartung",
-   "fzereignis",
-   "fzfahrten",
-   "entscheidungen",
-   "rentab",
-   "statzuord",
-   "statkosten",
-   "defizit",
-   "ln",
-   "fuel",
    "projekte"
   ],
   "breiten": [
@@ -4213,16 +2747,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
-   "dispo",
    "admin",
-   "gf"
+   "gf",
+   "dispo",
+   "buero"
   ],
-  "n": 354,
+  "n": 352,
   "pire": null,
   "porteur": "fsearch-bar → src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
   "exclu": "",
-  "poids": 2644
+  "poids": 2644,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4252,16 +2787,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 320,
   "pire": null,
   "porteur": "einsatzleiter-plan-semaine-naviguer → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2204
+  "poids": 2204,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4291,16 +2827,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 160,
   "pire": null,
   "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2204
+  "poids": 2204,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4323,8 +2860,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -4335,7 +2872,8 @@
   "pire": null,
   "porteur": "src/modules/gemeinsam/ListenFilter.jsx, src/modules/gemeinsam/modulSucheStil.js, src/styles/bueroEcrans.js",
   "exclu": "",
-  "poids": 2201
+  "poids": 2201,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4343,14 +2881,14 @@
   "sig": "div.fsearch.lfilter > div.fsearch-bar > span.lfilter-feld",
   "ex": "«  » 220x26",
   "views": [
-   "fzversicherung",
-   "fzkosten",
    "fzzuord",
    "fzprotokoll",
    "fzpostfach",
    "fzfuehrerschein",
    "fzadac",
-   "fzereignis"
+   "fzereignis",
+   "fzversicherung",
+   "fzkosten"
   ],
   "breiten": [
    320,
@@ -4365,14 +2903,15 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
-   "dispo"
+   "dispo",
+   "buero"
   ],
   "n": 100,
   "pire": null,
   "porteur": "lfilter-feld → src/modules/gemeinsam/ListenFilter.jsx, src/modules/gemeinsam/modulSucheStil.js, src/styles/bueroEcrans.js",
   "exclu": "",
-  "poids": 2198
+  "poids": 2198,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4380,11 +2919,11 @@
   "sig": "section[data-anker=\"dispoteam.leiste\"].dt-leiste.no-print > div.dt-leiste-kopf > button.dt-leiste-alle",
   "ex": "« Team & Nachrichten » 166x40",
   "views": [
-   "antr",
-   "abwesenheiten",
    "wa",
    "unbest",
-   "durchfuehrung"
+   "durchfuehrung",
+   "antr",
+   "abwesenheiten"
   ],
   "breiten": [
    768,
@@ -4395,16 +2934,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 68,
   "pire": null,
   "porteur": "src/lib/tutorial/seiten.js, src/modules/dispoteam/components/DispoTeamLeiste.jsx",
   "exclu": "",
-  "poids": 2124
+  "poids": 2124,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4425,18 +2965,90 @@
    412
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 104,
   "pire": null,
   "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md, src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2098
+  "poids": 2098,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "button.mx-btn.gold > span > small",
+  "ex": "« Mitnehmen oder zurückbringen » 3.62:1 (seuil 4.5) rgb(34, 26, 8) sur rgb(176,137,60)",
+  "views": [
+   "material",
+   "profil"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "ma"
+  ],
+  "n": 20,
+  "pire": 3.62,
+  "porteur": "gold → src/AuthGate.jsx, src/__tests__/design-0311/ma-plan-design.test.jsx, src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx",
+  "exclu": "",
+  "poids": 2094,
+  "wagon": "W3-ma"
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "span.l > span.ics > span.badge",
+  "ex": "« 4 » 3.03:1 (seuil 4.5) rgb(255, 255, 255) sur rgb(0,168,132)",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 337,
+  "pire": 3.03,
+  "porteur": "badge → src/__tests__/audit-a2perf/aud-d05-g2-006-chat-zur-oeffnung.test.jsx, src/__tests__/audit-notif-2/n1-archiv-ungelesen.test.jsx, src/__tests__/rev-koordination-1111/f3-nicht-planbar-nennt-die-person.test.jsx",
+  "exclu": "",
+  "poids": 2084,
+  "wagon": "W1-team"
  },
  {
   "fam": "cible<44",
@@ -4463,16 +3075,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 80,
   "pire": null,
-  "porteur": "src/__tests__/hotfix-team-css-1111/browser/vollbild.jsx, src/modules/dispoteam/komm/KommVollbild.jsx",
+  "porteur": "team.vollbild.zurueck → src/__tests__/hotfix-team-css-1111/browser/vollbild.jsx, src/modules/dispoteam/komm/KommVollbild.jsx",
   "exclu": "",
-  "poids": 2084
+  "poids": 2084,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4499,16 +3112,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
-  "n": 80,
+  "n": 74,
   "pire": null,
   "porteur": "km-kopfknopf → src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css",
   "exclu": "",
-  "poids": 2084
+  "poids": 2084,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4535,16 +3149,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 80,
   "pire": null,
   "porteur": "team.neu → src/__tests__/rev-dispoteam-1111/p067-2-3-postfach-fokus.test.jsx, src/__tests__/team-gruppen/gruppen-ui.test.jsx, src/modules/chat/components/MaChatSchichten.jsx",
   "exclu": "",
-  "poids": 2084
+  "poids": 2084,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4571,16 +3186,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 80,
   "pire": null,
   "porteur": "team.links.menue → src/modules/dispoteam/komm/KommTeam.jsx",
   "exclu": "",
-  "poids": 2084
+  "poids": 2084,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4607,22 +3223,23 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
-  "n": 400,
+  "n": 350,
   "pire": null,
-  "porteur": "src/__tests__/audit-g3b/aud-d08-412-knoepfe-vor-dem-klick.test.jsx, src/__tests__/bugs947/l14/MEDIUM-schirme.test.jsx, src/__tests__/corr-g3-divers-1111/p013-f5-beleg-fehlt-seit-0-tagen.test.jsx",
+  "porteur": "chip → src/__tests__/audit-g3b/aud-d08-412-knoepfe-vor-dem-klick.test.jsx, src/__tests__/bugs947/l14/MEDIUM-schirme.test.jsx, src/__tests__/corr-g3-divers-1111/p013-f5-beleg-fehlt-seit-0-tagen.test.jsx",
   "exclu": "",
-  "poids": 2084
+  "poids": 2084,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
   "grav": 3,
   "sig": "div.sec-b > div.seg2.wide > button",
-  "ex": "« 🗒️ Meine Aufgaben (1) » 257x40",
+  "ex": "« 🗒️ Meine Aufgaben » 251x40",
   "views": [
    "todos",
    "fzfahrten"
@@ -4640,16 +3257,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 144,
   "pire": null,
   "porteur": "wide → src/AuthGate.jsx, src/__tests__/ext21/papierkorb-ansicht-plan.test.jsx, src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md",
   "exclu": "",
-  "poids": 2084
+  "poids": 2084,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -4673,16 +3291,53 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
    "gf",
-   "admin"
+   "admin",
+   "buero"
   ],
   "n": 72,
   "pire": null,
   "porteur": "nk.kopf → src/diagnose/schirme-nach-abbildung.json, src/lib/tutorial/kapitel/qm.js, src/modules/audit/components/NkRegister.jsx",
   "exclu": "",
-  "poids": 2084
+  "poids": 2084,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "div[data-anker=\"team.online\"].km-online > span.km-online-t > span",
+  "ex": "« Gerade niemand online » 3.59:1 (seuil 4.5) color(srgb 0.105882 0.145098 0.215686 / 0.55) sur rgb(254,253,251)",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 40,
+  "pire": 3.59,
+  "porteur": "team.online → src/modules/dispoteam/components/DispoTeamKopf.jsx, src/modules/dispoteam/components/DispoTeamLeiste.jsx, src/modules/dispoteam/components/DispoTeamPanel.jsx",
+  "exclu": "",
+  "poids": 2083,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -4708,16 +3363,16 @@
    "hell"
   ],
   "profils": [
-   "buero",
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "buero"
   ],
-  "n": 40,
+  "n": 30,
   "pire": 3.03,
   "porteur": "team.rail.chats → src/modules/dispoteam/komm/kommRahmen.css",
   "exclu": "",
-  "poids": 2083
+  "poids": 2080,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -4743,16 +3398,16 @@
    "hell"
   ],
   "profils": [
-   "buero",
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "buero"
   ],
-  "n": 40,
+  "n": 30,
   "pire": 3.03,
   "porteur": "team.rail.bell → src/modules/dispoteam/komm/kommRahmen.css",
   "exclu": "",
-  "poids": 2083
+  "poids": 2080,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -4778,16 +3433,16 @@
    "hell"
   ],
   "profils": [
-   "buero",
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "buero"
   ],
-  "n": 40,
+  "n": 30,
   "pire": 3.03,
   "porteur": "team.rail.post → src/modules/dispoteam/komm/kommRahmen.css",
   "exclu": "",
-  "poids": 2083
+  "poids": 2080,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -4813,16 +3468,16 @@
    "hell"
   ],
   "profils": [
-   "buero",
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "buero"
   ],
-  "n": 40,
+  "n": 30,
   "pire": 3.03,
   "porteur": "team.rail.aufg → src/modules/dispoteam/komm/kommRahmen.css",
   "exclu": "",
-  "poids": 2083
+  "poids": 2080,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -4848,156 +3503,16 @@
    "hell"
   ],
   "profils": [
-   "buero",
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "buero"
   ],
-  "n": 40,
+  "n": 30,
   "pire": 3.03,
   "porteur": "team.rail.antr → src/__tests__/rev-dispoteam-1111/parcours/p085-komm-antraege-ohne-recht.test.jsx, src/modules/dispoteam/komm/kommRahmen.css",
   "exclu": "",
-  "poids": 2083
- },
- {
-  "fam": "contraste",
-  "grav": 3,
-  "sig": "button[data-anker=\"team.vollbild.zurueck\"].km-voll-knopf > span",
-  "ex": "« Zurück » 4.22:1 (seuil 4.5) rgb(102, 119, 129) sur rgb(246,244,238)",
-  "views": [
-   "showroom"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 40,
-  "pire": 4.22,
-  "porteur": "team.vollbild.zurueck → src/__tests__/hotfix-team-css-1111/browser/vollbild.jsx, src/modules/dispoteam/komm/KommVollbild.jsx",
-  "exclu": "",
-  "poids": 2083
- },
- {
-  "fam": "contraste",
-  "grav": 3,
-  "sig": "div#km-kopf.km-kopf > div.chips > button.chip",
-  "ex": "« Ungelesen 6 » 4.22:1 (seuil 4.5) rgb(102, 119, 129) sur rgb(246,244,238)",
-  "views": [
-   "showroom"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 160,
-  "pire": 4.22,
-  "porteur": "chip → src/__tests__/audit-g3b/aud-d08-412-knoepfe-vor-dem-klick.test.jsx, src/__tests__/bugs947/l14/MEDIUM-schirme.test.jsx, src/__tests__/corr-g3-divers-1111/p013-f5-beleg-fehlt-seit-0-tagen.test.jsx",
-  "exclu": "",
-  "poids": 2083
- },
- {
-  "fam": "contraste",
-  "grav": 3,
-  "sig": "div[data-anker=\"team.chats.seite.dispo\"].km-seite",
-  "ex": "« Disposition » 4.22:1 (seuil 4.5) rgb(102, 119, 129) sur rgb(246,244,238)",
-  "views": [
-   "showroom"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 40,
-  "pire": 4.22,
-  "porteur": "km-seite → src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/NeueGruppe.jsx, src/modules/dispoteam/komm/kommRahmen.css",
-  "exclu": "",
-  "poids": 2083
- },
- {
-  "fam": "contraste",
-  "grav": 3,
-  "sig": "span.l > span.ics > span.badge",
-  "ex": "« 4 » 3.03:1 (seuil 4.5) rgb(255, 255, 255) sur rgb(0,168,132)",
-  "views": [
-   "showroom"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "dunkel"
-  ],
-  "profils": [
-   "dispo",
-   "buero",
-   "admin",
-   "gf"
-  ],
-  "n": 240,
-  "pire": 3.03,
-  "porteur": "badge → src/__tests__/audit-a2perf/aud-d05-g2-006-chat-zur-oeffnung.test.jsx, src/__tests__/audit-notif-2/n1-archiv-ungelesen.test.jsx, src/__tests__/rev-koordination-1111/f3-nicht-planbar-nennt-die-person.test.jsx",
-  "exclu": "",
-  "poids": 2083
+  "poids": 2080,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -5023,14 +3538,15 @@
    "dunkel"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 20,
   "pire": 3.05,
-  "porteur": "src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js",
+  "porteur": "ef-info → src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js",
   "exclu": "",
-  "poids": 2077
+  "poids": 2077,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5056,14 +3572,15 @@
    "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 61,
   "pire": 4.4,
   "porteur": "wchip → src/__tests__/audit-g3b/aud-d08-412-knoepfe-vor-dem-klick.test.jsx, src/__tests__/hotfix-kraft-css-1111/outils/mess.mjs, src/__tests__/hotfix4-signatur-pad-layout.test.jsx",
   "exclu": "",
-  "poids": 2077
+  "poids": 2077,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5089,14 +3606,15 @@
    "dunkel"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 40,
   "pire": 4.4,
   "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/statistik/components/StatistikBereich.jsx",
   "exclu": "",
-  "poids": 2077
+  "poids": 2077,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5122,14 +3640,49 @@
    "dunkel"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 20,
   "pire": 4.4,
   "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/statistik/components/StatistikBereich.jsx",
   "exclu": "",
-  "poids": 2077
+  "poids": 2077,
+  "wagon": "W4-divers"
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "div.mx-bm.me > div.mx-bb > span.mx-tm2",
+  "ex": "« Allgemein · 23:32 » 3.48:1 (seuil 4.5) color(srgb 0.913725 0.929412 0.937255 / 0.6) sur rgb(0,92,75)",
+  "views": [
+   "chat"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412,
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "ma"
+  ],
+  "n": 20,
+  "pire": 3.48,
+  "porteur": "mx-tm2 → src/lib/komm12-ma-premium.css, src/modules/chat/components/AlleMitarbeiterKanal.jsx, src/modules/maTeamB1/DispoFaden.jsx",
+  "exclu": "",
+  "poids": 2075,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -5162,7 +3715,8 @@
   "pire": null,
   "porteur": "team.ma.emoji → src/modules/chat/components/WaEmoji.jsx",
   "exclu": "",
-  "poids": 2075
+  "poids": 2075,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -5195,39 +3749,8 @@
   "pire": null,
   "porteur": "mx-lead → src/modules/ma-design/MaHeute.jsx, src/modules/ma-einreichen/MaC2Einreichen.jsx, src/modules/ma-einreichen/MaC2ProblemWahl.jsx",
   "exclu": "",
-  "poids": 2075
- },
- {
-  "fam": "contraste",
-  "grav": 3,
-  "sig": "div.mx-bm.me > div.mx-bb > span.mx-tm2",
-  "ex": "« Allgemein · 23:19 » 4.04:1 (seuil 4.5) rgb(102, 119, 129) sur rgb(220,248,198)",
-  "views": [
-   "chat"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412,
-   768,
-   820,
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell"
-  ],
-  "profils": [
-   "ma"
-  ],
-  "n": 10,
-  "pire": 4.04,
-  "porteur": "mx-tm2 → src/lib/komm12-ma-premium.css, src/modules/chat/components/AlleMitarbeiterKanal.jsx, src/modules/maTeamB1/DispoFaden.jsx",
-  "exclu": "",
-  "poids": 2074
+  "poids": 2075,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -5245,18 +3768,19 @@
    390
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 40,
   "pire": null,
   "porteur": "statistiker-periode → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/statistik/components/StatistikBereich.jsx",
   "exclu": "",
-  "poids": 2068
+  "poids": 2068,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -5277,15 +3801,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 176,
   "pire": null,
   "porteur": "kompass-aufgabe-oeffnen → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md, src/__tests__/r3638-startseite-warm.test.jsx, src/components/Kompass.jsx",
   "exclu": "",
-  "poids": 2064
+  "poids": 2064,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -5308,16 +3833,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 48,
   "pire": null,
   "porteur": "ca-sm → src/components/ContactActions.jsx, src/styles.js, src/styles/bueroEcrans.js",
   "exclu": "",
-  "poids": 2064
+  "poids": 2064,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -5340,16 +3866,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
-  "n": 48,
+  "n": 42,
   "pire": null,
   "porteur": "team.push.zu → src/modules/dispoteam/components/TeamPushHinweis.jsx, src/modules/dispoteam/komm/KommTeam.jsx",
   "exclu": "",
-  "poids": 2064
+  "poids": 2064,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -5372,16 +3899,50 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
-  "n": 48,
+  "n": 42,
   "pire": null,
   "porteur": "",
   "exclu": "",
-  "poids": 2064
+  "poids": 2064,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"team.kopf.umschalten.faden\"].ib.km-kopfknopf",
+  "ex": "« Bereiche ausblenden » 40x44",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 18,
+  "pire": null,
+  "porteur": "src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css",
+  "exclu": "",
+  "poids": 2064,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "contraste",
@@ -5404,15 +3965,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 4.32,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5435,15 +3997,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 4.32,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5466,15 +4029,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 4.32,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5497,15 +4061,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 4.32,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5528,15 +4093,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 4.32,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5559,15 +4125,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 4.32,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5590,15 +4157,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 4.07,
   "porteur": "kat-marke-auftrag → src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5621,15 +4189,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 4.07,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5652,15 +4221,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 22,
   "pire": 4.07,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5683,15 +4253,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 18,
   "pire": 4.07,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -5713,16 +4284,17 @@
    "hell"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 3.24,
   "porteur": "fns → src/__tests__/notif-bout-en-bout/d1-telefon-nicht-verbunden.test.jsx, src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md, src/components/ContactActions.jsx",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
@@ -5744,16 +4316,49 @@
    "hell"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": 4.31,
   "porteur": "wm-today → src/legacy/App.jsx, src/styles.js, src/styles/wochenplanPremium.js",
   "exclu": "",
-  "poids": 2063
+  "poids": 2063,
+  "wagon": "W2-planung"
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "div.m.me > div.bub > span.meta",
+  "ex": "« 11:10 » 3.48:1 (seuil 4.5) color(srgb 0.913725 0.929412 0.937255 / 0.6) sur rgb(0,92,75)",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "dunkel"
+  ],
+  "profils": [
+   "gf",
+   "admin",
+   "dispo",
+   "buero"
+  ],
+  "n": 24,
+  "pire": 3.48,
+  "porteur": "meta → src/AuthGate.jsx, src/__tests__/_pglite-modell-bau.mjs, src/__tests__/_pglite-modell.js",
+  "exclu": "",
+  "poids": 2063,
+  "wagon": "W1-team"
  },
  {
   "fam": "contraste",
@@ -5776,14 +4381,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 18,
   "pire": 4.32,
   "porteur": "kat-marke-frage → src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2060
+  "poids": 2060,
+  "wagon": "W4-divers"
  },
  {
   "fam": "cible<44",
@@ -5813,7 +4419,8 @@
   "pire": null,
   "porteur": "heute.panel.schliessen → src/modules/ma-design/MaHeute.jsx, src/modules/maHeute/components/HeuteKarten.jsx",
   "exclu": "",
-  "poids": 2060
+  "poids": 2060,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -5832,18 +4439,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 24,
   "pire": null,
-  "porteur": "ef-info → src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js",
+  "porteur": "src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js",
   "exclu": "",
-  "poids": 2058
+  "poids": 2058,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -5862,18 +4470,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 24,
   "pire": null,
-  "porteur": "src/__tests__/rev-datencenter-1111/HORS-PERIMETRE.md, src/__tests__/rev-datencenter-1111/fautes/h7-tablette-aktionen-spalte.rouge.js, src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md",
+  "porteur": "linkbtn → src/__tests__/rev-datencenter-1111/HORS-PERIMETRE.md, src/__tests__/rev-datencenter-1111/fautes/h7-tablette-aktionen-spalte.rouge.js, src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md",
   "exclu": "M1.zero-responsive (écran)",
-  "poids": 2058
+  "poids": 2058,
+  "wagon": "exclu"
  },
  {
   "fam": "cible<44",
@@ -5892,8 +4501,8 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "gf",
@@ -5903,7 +4512,8 @@
   "pire": null,
   "porteur": "src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/statistik/components/StatistikBereich.jsx",
   "exclu": "",
-  "poids": 2058
+  "poids": 2058,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -5922,8 +4532,8 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "gf",
@@ -5933,7 +4543,8 @@
   "pire": null,
   "porteur": "chk → src/__tests__/cockpit/k4-k20-7-je-kunde.test.jsx, src/__tests__/ext-domaenen/_e-werte.js, src/__tests__/ext-domaenen/_f2-legacy-werte.js",
   "exclu": "",
-  "poids": 2058
+  "poids": 2058,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -5952,8 +4563,8 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "gf",
@@ -5963,7 +4574,8 @@
   "pire": null,
   "porteur": "auditmappe.kopf → src/diagnose/schirme-nach-abbildung.json, src/modules/audit/components/AuditMappe.jsx",
   "exclu": "",
-  "poids": 2058
+  "poids": 2058,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -5985,15 +4597,281 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 32,
   "pire": null,
   "porteur": "ja-reit → src/modules/assistent/components/AssistentFrage.jsx, src/styles.js, src/styles/bueroEcrans.js",
   "exclu": "",
-  "poids": 2054
+  "poids": 2054,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"team.push.ja\"]",
+  "ex": "« Auf diesem Gerät aktivieren › » 214x20",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 28,
+  "pire": null,
+  "porteur": "team.push.ja → src/modules/dispoteam/components/TeamPushHinweis.jsx, src/modules/dispoteam/komm/KommTeam.jsx",
+  "exclu": "",
+  "poids": 2054,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "contraste",
+  "grav": 3,
+  "sig": "span.body > span.l > span.pv",
+  "ex": "« MA-7: Begehung BS-040 verschiebt sich au » 4.23:1 (seuil 4.5) rgb(102, 119, 129) sur rgb(244,244,243)",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   360,
+   390,
+   412,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 6,
+  "pire": 4.23,
+  "porteur": "src/__tests__/agenten-responsive-shell.test.jsx, src/__tests__/bugs947/l15/_matrix-aus-dem-code.js, src/__tests__/corr-g3-divers-1111/_buehne.js",
+  "exclu": "",
+  "poids": 2054,
+  "wagon": "W1-team"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"team.kopf.suchen\"].ib",
+  "ex": "« Suchen » 40x44",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "team.kopf.suchen → src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css",
+  "exclu": "",
+  "poids": 2054,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"team.kopf.menue\"].ib",
+  "ex": "« Menü » 40x44",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "team.kopf.menue → src/modules/dispoteam/komm/KommTeam.jsx",
+  "exclu": "",
+  "poids": 2054,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"team.pin\"].pinbar",
+  "ex": "« MA-1: Ab Montag gilt der neue Einsatzpla » 394x42",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 6,
+  "pire": null,
+  "porteur": "src/modules/dispoteam/komm/KommTeam.jsx",
+  "exclu": "",
+  "poids": 2054,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"team.sender.av\"].av.xs",
+  "ex": "« M1 » 28x28",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 8,
+  "pire": null,
+  "porteur": "team.sender.av → src/modules/dispoteam/komm/KommTeam.jsx",
+  "exclu": "",
+  "poids": 2054,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"team.sender.profil\"].sender.km-sender-link",
+  "ex": "« MA-1Geschäftsführung » 141x22",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 8,
+  "pire": null,
+  "porteur": "src/modules/dispoteam/komm/KommTeam.jsx",
+  "exclu": "",
+  "poids": 2054,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "div.bub > div.reacts > button",
+  "ex": "« 👍 » 18x20",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   768,
+   820,
+   1180,
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 8,
+  "pire": null,
+  "porteur": "reacts → src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css, src/modules/dispoteam/komm/kommZiele.css",
+  "exclu": "",
+  "poids": 2054,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
+  "ex": "« Excel » 38x44",
+  "views": [
+   "stamm"
+  ],
+  "breiten": [
+   320,
+   360,
+   390,
+   412
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 32,
+  "pire": null,
+  "porteur": "src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx, src/__tests__/mod-datencenter-1111/filterchip-bleibt-sichtbar.test.jsx",
+  "exclu": "",
+  "poids": 2054,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "contraste",
@@ -6019,9 +4897,10 @@
   ],
   "n": 6,
   "pire": 4.16,
-  "porteur": "wochenplan.luecken → src/legacy/App.jsx",
+  "porteur": "src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2054
+  "poids": 2054,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
@@ -6049,7 +4928,8 @@
   "pire": 4.16,
   "porteur": "src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2054
+  "poids": 2054,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
@@ -6077,67 +4957,8 @@
   "pire": 4.41,
   "porteur": "warn → src/__tests__/audit-entscheid/d9-konto-umhaengen-schirm.test.jsx, src/__tests__/bugs947/l06/composants-gardes.test.jsx, src/__tests__/corr-verwaltung-1111/browser/bank.jsx",
   "exclu": "",
-  "poids": 2054
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "button[data-anker=\"team.push.ja\"]",
-  "ex": "« Auf diesem Gerät aktivieren › » 214x20",
-  "views": [
-   "showroom"
-  ],
-  "breiten": [
-   1180,
-   1280,
-   1440,
-   1920
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 32,
-  "pire": null,
-  "porteur": "team.push.ja → src/modules/dispoteam/components/TeamPushHinweis.jsx, src/modules/dispoteam/komm/KommTeam.jsx",
-  "exclu": "",
-  "poids": 2054
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "nav.stamm-kopf > div.rowbtns > button.btn-ghost",
-  "ex": "« Excel » 38x44",
-  "views": [
-   "stamm"
-  ],
-  "breiten": [
-   320,
-   360,
-   390,
-   412
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 32,
-  "pire": null,
-  "porteur": "btn-ghost → src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx, src/__tests__/mod-datencenter-1111/filterchip-bleibt-sichtbar.test.jsx",
-  "exclu": "",
-  "poids": 2054
+  "poids": 2054,
+  "wagon": "W2-planung"
  },
  {
   "fam": "contraste",
@@ -6158,15 +4979,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": 4.07,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2053
+  "poids": 2053,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -6193,7 +5015,8 @@
   "pire": 3.03,
   "porteur": "mx-tseg → src/lib/komm12-ma-premium.css, src/modules/ma-design/ma-responsiv.css, src/modules/maTeamB1/TeamChats.jsx",
   "exclu": "",
-  "poids": 2045
+  "poids": 2045,
+  "wagon": "W3-ma"
  },
  {
   "fam": "contraste",
@@ -6220,7 +5043,8 @@
   "pire": 3.03,
   "porteur": "mx-btn → src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx, src/lib/komm12-ma-premium.css, src/modules/audit/components/MaAbweichungMelden.jsx",
   "exclu": "",
-  "poids": 2045
+  "poids": 2045,
+  "wagon": "W3-ma"
  },
  {
   "fam": "contraste",
@@ -6247,7 +5071,8 @@
   "pire": 3.03,
   "porteur": "mx-ub → src/__tests__/mod-mateam-1111/held-zahl-wie-fuer-dich.test.jsx, src/lib/komm12-ma-premium.css, src/modules/maDesign2/stunden/Stunden.jsx",
   "exclu": "",
-  "poids": 2045
+  "poids": 2045,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -6267,15 +5092,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "start.heute.plan → src/__tests__/design-0311/lage-real.test.jsx, src/modules/smart/components/Lage.jsx",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6294,16 +5120,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
-   "dispo",
    "admin",
-   "gf"
+   "dispo",
+   "gf",
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "unterkunft-entscheidung.parameter → src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json, src/modules/unterkunft/anker.js",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6322,16 +5149,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
-   "dispo",
    "admin",
-   "gf"
+   "dispo",
+   "gf",
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "unterkunft-entscheidung.filter.alle → src/lib/tutorial/seiten.js",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6350,16 +5178,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
-   "dispo",
    "admin",
-   "gf"
+   "dispo",
+   "gf",
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "chip-pick → src/__tests__/hotfix-kraft-css-1111/RAPPORT.md, src/__tests__/hotfix-kraft-css-1111/outils/mess.mjs, src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6378,16 +5207,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
-   "dispo",
    "admin",
-   "gf"
+   "dispo",
+   "gf",
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "unterkunft-entscheidung.filter.unterkunft-pruefen → src/diagnose/schirme-nach-abbildung.json, src/lib/tutorial/kapitel/unterkunft.js",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6406,16 +5236,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
-   "dispo",
    "admin",
-   "gf"
+   "dispo",
+   "gf",
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "src/__tests__/hotfix-kraft-css-1111/RAPPORT.md, src/__tests__/hotfix-kraft-css-1111/outils/mess.mjs, src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6434,16 +5265,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
-   "dispo",
    "admin",
-   "gf"
+   "dispo",
+   "gf",
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "src/__tests__/hotfix-kraft-css-1111/RAPPORT.md, src/__tests__/hotfix-kraft-css-1111/outils/mess.mjs, src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6462,16 +5294,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
-   "dispo",
    "admin",
-   "gf"
+   "dispo",
+   "gf",
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "unterkunft-entscheidung.kandidat-neu → src/diagnose/schirme-nach-abbildung.json, src/lib/tutorial/kapitel/unterkunft.js, src/modules/unterkunft/anker.js",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6491,15 +5324,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "assistent.vorlesen → src/modules/assistent/components/AssistentFrage.jsx",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6519,15 +5353,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "ja-vst-chip → src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/verstanden.css.txt, src/styles.js",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6547,15 +5382,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/verstanden.css.txt, src/styles.js",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6575,15 +5411,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "ja-btn → src/modules/assistent/components/AssistentFrage.jsx, src/modules/assistent/components/AuftragKarte.jsx, src/modules/assistent/components/HeuteReiter.jsx",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6603,15 +5440,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "assistent.rueckmeldung.hilfreich → src/modules/assistent/anker.js, src/modules/assistent/components/RueckmeldungLeiste.jsx",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6631,15 +5469,16 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "assistent.rueckmeldung.nicht → src/modules/assistent/anker.js, src/modules/assistent/components/RueckmeldungLeiste.jsx",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -6659,15 +5498,449 @@
   ],
   "profils": [
    "dispo",
-   "buero",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 32,
   "pire": null,
   "porteur": "assistent.beispiel → src/lib/tutorial/kapitel/gemeinsam.js, src/modules/assistent/components/AssistentFrage.jsx",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "div.plan-toolbar > div.seg2 > button",
+  "ex": "« Monat » 65x40",
+  "views": [
+   "monat"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 32,
+  "pire": null,
+  "porteur": "seg2 → src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md, src/legacy/App.jsx",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "div.fsearch.no-print > div.fsearch-bar > input",
+  "ex": "« Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion … » 603x34",
+  "views": [
+   "plan"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "span[data-anker=\"wochenplan.dichte\"].wm-dichte.no-print > button.pa2-chip",
+  "ex": "« Übersicht » 80x28",
+  "views": [
+   "plan"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 32,
+  "pire": null,
+  "porteur": "wochenplan.dichte → src/legacy/App.jsx, src/lib/tutorial/seiten.js",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "span[data-anker=\"wochenplan.dichte\"].wm-dichte.no-print > button.pa2-chip.pa2-chip-an",
+  "ex": "« Detail » 57x28",
+  "views": [
+   "plan"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "src/legacy/App.jsx, src/lib/tutorial/seiten.js",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "span[data-anker=\"wochenplan.unvollstaendig\"].wm-luecken-leiste.no-print > button.wm-luecken-zahl",
+  "ex": "« ⛔ 18 Schichten unvollständig » 197x32",
+  "views": [
+   "plan"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "wochenplan.unvollstaendig → src/legacy/App.jsx, src/lib/tutorial/seiten.js",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "div.plan-toolbar > div.fsearch-bar > input",
+  "ex": "« Mitarbeiter suchen » 265x34",
+  "views": [
+   "quartal"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "div.kf-lt-akt.dz-leiste > div.fsearch-bar > input",
+  "ex": "« Suche » 265x34",
+  "views": [
+   "datencenter"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
+  "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
+  "poids": 2044,
+  "wagon": "exclu"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "td.no-print > div.kf-lt-akt > button.linkbtn.del",
+  "ex": "« 🗑 » 12x44",
+  "views": [
+   "datencenter"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 96,
+  "pire": null,
+  "porteur": "del → src/__tests__/_pglite-modell-bau.mjs, src/__tests__/_pglite-modell.js, src/__tests__/_radiographie.js",
+  "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
+  "poids": 2044,
+  "wagon": "exclu"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "span[data-anker=\"team.zeile.menue.team\"].rowmenu",
+  "ex": "« Chat-Menü » 24x20",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   360,
+   390,
+   412,
+   1180
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 4,
+  "pire": null,
+  "porteur": "rowmenu → src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css, src/modules/dispoteam/komm/kommZiele.css",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "input[data-anker=\"stammdaten.mitarbeiter-suche\"].inp",
+  "ex": "« Mitarbeiter suchen » 694x38",
+  "views": [
+   "stamm"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "stammdaten.mitarbeiter-suche → src/legacy/App.jsx",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "details[data-anker=\"stammdaten.fiche-luecken\"].hint.warn > summary",
+  "ex": "« ⚠ 5 / 5 aktive Mitarbeiter-Fichen unvoll » 664x19",
+  "views": [
+   "stamm"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "stammdaten.fiche-luecken → src/modules/stammdaten/FicheLueckenHinweis.jsx",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "tr > td > input.inp.cell",
+  "ex": "« Bertil Bornemann » 242x41",
+  "views": [
+   "stamm"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 64,
+  "pire": null,
+  "porteur": "src/AuthGate.jsx, src/__tests__/_fenster.js, src/__tests__/_pglite-modell.js",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "input[data-anker=\"ma-urlaubtage\"].inp.cell",
+  "ex": "« Wird geprüft, wenn das Feld verlassen wird » 90x41",
+  "views": [
+   "stamm"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "ma-urlaubtage → src/legacy/App.jsx",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
+  "ex": "« × » 32x32",
+  "views": [
+   "stamm"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "verwaltung-stamm-mitarbeiter-entfernen → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/legacy/App.jsx",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "details[data-anker=\"dokumentation.archiv\"].dok-regeln.no-print > summary",
+  "ex": "« 🗂 Archiv der Dokumentationen Nummer und » 664x19",
+  "views": [
+   "dokumentation"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "hell",
+   "dunkel"
+  ],
+  "profils": [
+   "dispo",
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 16,
+  "pire": null,
+  "porteur": "dokumentation.archiv → src/modules/dokumentation/components/DokumentationBereich.jsx",
+  "exclu": "",
+  "poids": 2044,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "contraste",
@@ -6693,433 +5966,14 @@
   "pire": 4.07,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "div.plan-toolbar > div.seg2 > button",
-  "ex": "« Monat » 65x40",
-  "views": [
-   "monat"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 32,
-  "pire": null,
-  "porteur": "seg2 → src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md, src/legacy/App.jsx",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "div.fsearch.no-print > div.fsearch-bar > input",
-  "ex": "« Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion … » 603x34",
-  "views": [
-   "plan"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "span[data-anker=\"wochenplan.dichte\"].wm-dichte.no-print > button.pa2-chip",
-  "ex": "« Übersicht » 80x28",
-  "views": [
-   "plan"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 32,
-  "pire": null,
-  "porteur": "wochenplan.dichte → src/legacy/App.jsx, src/lib/tutorial/seiten.js",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "span[data-anker=\"wochenplan.dichte\"].wm-dichte.no-print > button.pa2-chip.pa2-chip-an",
-  "ex": "« Detail » 57x28",
-  "views": [
-   "plan"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "src/legacy/App.jsx, src/lib/tutorial/seiten.js",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "span[data-anker=\"wochenplan.unvollstaendig\"].wm-luecken-leiste.no-print > button.wm-luecken-zahl",
-  "ex": "« ⛔ 18 Schichten unvollständig » 197x32",
-  "views": [
-   "plan"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "wochenplan.unvollstaendig → src/legacy/App.jsx, src/lib/tutorial/seiten.js",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "div.plan-toolbar > div.fsearch-bar > input",
-  "ex": "« Mitarbeiter suchen » 265x34",
-  "views": [
-   "quartal"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "div.kf-lt-akt.dz-leiste > div.fsearch-bar > input",
-  "ex": "« Suche » 265x34",
-  "views": [
-   "datencenter"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
-  "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "td.no-print > div.kf-lt-akt > button.linkbtn.del",
-  "ex": "« 🗑 » 12x44",
-  "views": [
-   "datencenter"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 96,
-  "pire": null,
-  "porteur": "del → src/__tests__/_pglite-modell-bau.mjs, src/__tests__/_pglite-modell.js, src/__tests__/_radiographie.js",
-  "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "button[data-anker=\"team.kopf.umschalten.faden\"].ib.km-kopfknopf",
-  "ex": "« Bereiche ausblenden » 40x44",
-  "views": [
-   "showroom"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "admin",
-   "gf"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "input[data-anker=\"stammdaten.mitarbeiter-suche\"].inp",
-  "ex": "« Mitarbeiter suchen » 694x38",
-  "views": [
-   "stamm"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "stammdaten.mitarbeiter-suche → src/legacy/App.jsx",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "details[data-anker=\"stammdaten.fiche-luecken\"].hint.warn > summary",
-  "ex": "« ⚠ 5 / 5 aktive Mitarbeiter-Fichen unvoll » 664x19",
-  "views": [
-   "stamm"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "stammdaten.fiche-luecken → src/modules/stammdaten/FicheLueckenHinweis.jsx",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "tr > td > input.inp.cell",
-  "ex": "« Bertil Bornemann » 242x41",
-  "views": [
-   "stamm"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 64,
-  "pire": null,
-  "porteur": "src/AuthGate.jsx, src/__tests__/_fenster.js, src/__tests__/_pglite-modell.js",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "input[data-anker=\"ma-urlaubtage\"].inp.cell",
-  "ex": "« Wird geprüft, wenn das Feld verlassen wird » 90x41",
-  "views": [
-   "stamm"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "ma-urlaubtage → src/legacy/App.jsx",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "td[data-anker=\"verwaltung-stamm-mitarbeiter-entfernen\"] > button.edp-del",
-  "ex": "« × » 32x32",
-  "views": [
-   "stamm"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "verwaltung-stamm-mitarbeiter-entfernen → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/legacy/App.jsx",
-  "exclu": "",
-  "poids": 2044
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "details[data-anker=\"dokumentation.archiv\"].dok-regeln.no-print > summary",
-  "ex": "« 🗂 Archiv der Dokumentationen Nummer und » 664x19",
-  "views": [
-   "dokumentation"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "dispo",
-   "gf",
-   "admin"
-  ],
-  "n": 16,
-  "pire": null,
-  "porteur": "dokumentation.archiv → src/modules/dokumentation/components/DokumentationBereich.jsx",
-  "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
   "grav": 3,
   "sig": "span.mx-tx > span.mx-l1 > small.mx-team-neu",
-  "ex": "« 13:19 » 3.03:1 (seuil 4.5) rgb(0, 168, 132) sur rgb(255,255,255)",
+  "ex": "« 13:32 » 3.03:1 (seuil 4.5) rgb(0, 168, 132) sur rgb(255,255,255)",
   "views": [
    "chat"
   ],
@@ -7139,7 +5993,8 @@
   "pire": 3.03,
   "porteur": "mx-team-neu → src/modules/maTeamB1/TeamChats.jsx, src/modules/maTeamB1/TeamFuerDich.jsx, src/modules/maTeamB1/team-b1.css",
   "exclu": "",
-  "poids": 2044
+  "poids": 2044,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -7159,14 +6014,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 12,
   "pire": null,
   "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7186,14 +6042,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 48,
   "pire": null,
   "porteur": "chefin-aufgabe-pruefen → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/koordination/components/TeamleiterBereich.jsx",
   "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "exclu"
  },
  {
   "fam": "cible<44",
@@ -7213,14 +6070,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 36,
   "pire": null,
   "porteur": "teamleiter-aufgabe-loeschen → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/koordination/components/TeamleiterBereich.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7240,14 +6098,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 12,
   "pire": null,
   "porteur": "notation.notation.stellungnahme-loeschen → src/diagnose/gate-sweep.json, src/modules/notation/components/StellungnahmeBereich.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7267,14 +6126,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 48,
   "pire": null,
   "porteur": "cell → src/AuthGate.jsx, src/__tests__/_fenster.js, src/__tests__/_pglite-modell.js",
   "exclu": "M1.zero-responsive (écran)",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "exclu"
  },
  {
   "fam": "cible<44",
@@ -7294,68 +6154,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 12,
   "pire": null,
   "porteur": "src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/legacy/App.jsx, src/modules/gemeinsam/ListenFilter.jsx",
   "exclu": "M1.zero-responsive (écran)",
-  "poids": 2041
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "section[data-anker=\"fzversicherung\"].sec.rf-fuhrpark > div.sec-h > button.btn-ghost.sm",
-  "ex": "« ＋ Versicherung » 127x36",
-  "views": [
-   "fzversicherung"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "gf",
-   "admin"
-  ],
-  "n": 12,
-  "pire": null,
-  "porteur": "fzversicherung → src/__tests__/vt2609/welt/drehbuch-ketten.mjs, src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json",
-  "exclu": "",
-  "poids": 2041
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "section[data-anker=\"fzkosten\"].sec.rf-fuhrpark > div.sec-h > button.btn-ghost.sm",
-  "ex": "« ＋ Kfz-Kosten » 114x36",
-  "views": [
-   "fzkosten"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "gf",
-   "admin"
-  ],
-  "n": 12,
-  "pire": null,
-  "porteur": "fzkosten → src/__tests__/vt2609/welt/drehbuch-ketten.mjs, src/diagnose/abbildung-seiten.json, src/diagnose/gate-sweep.json",
-  "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "exclu"
  },
  {
   "fam": "cible<44",
@@ -7375,68 +6182,15 @@
   ],
   "profils": [
    "dispo",
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 12,
   "pire": null,
   "porteur": "btn-wa → src/__tests__/parcours-051-1111/unbest-whatsapp-ohne-recht.rouge.test.jsx, src/legacy/App.jsx, src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
   "exclu": "",
-  "poids": 2041
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "td.no-print > span.kos-tab-akt > button.linkbtn",
-  "ex": "« ✎ » 10x44",
-  "views": [
-   "kosten"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "gf",
-   "admin"
-  ],
-  "n": 48,
-  "pire": null,
-  "porteur": "linkbtn → src/__tests__/rev-datencenter-1111/HORS-PERIMETRE.md, src/__tests__/rev-datencenter-1111/fautes/h7-tablette-aktionen-spalte.rouge.js, src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md",
-  "exclu": "",
-  "poids": 2041
- },
- {
-  "fam": "cible<44",
-  "grav": 3,
-  "sig": "button[data-anker=\"verwaltung.verwaltung.kosten-loeschen\"].linkbtn",
-  "ex": "« 🗑 » 12x44",
-  "views": [
-   "kosten"
-  ],
-  "breiten": [
-   768,
-   820
-  ],
-  "themes": [
-   "hell",
-   "dunkel"
-  ],
-  "profils": [
-   "buero",
-   "gf",
-   "admin"
-  ],
-  "n": 36,
-  "pire": null,
-  "porteur": "verwaltung.verwaltung.kosten-loeschen → src/modules/verwaltung/components/VerwaltungBereich.jsx",
-  "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7451,8 +6205,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -7461,9 +6215,10 @@
   ],
   "n": 24,
   "pire": null,
-  "porteur": "src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx, src/__tests__/mod-datencenter-1111/filterchip-bleibt-sichtbar.test.jsx",
+  "porteur": "btn-ghost → src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx, src/__tests__/mod-datencenter-1111/filterchip-bleibt-sichtbar.test.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7478,8 +6233,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -7490,7 +6245,8 @@
   "pire": null,
   "porteur": "src/__tests__/hotfix4-signatur-pad-layout.test.jsx, src/__tests__/mod-components-1111/c2-frage-fokus-bleibt.test.jsx, src/__tests__/mod-datencenter-1111/filterchip-bleibt-sichtbar.test.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7505,8 +6261,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -7517,7 +6273,8 @@
   "pire": null,
   "porteur": "fuhrpark-protokoll-unterschreiben → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/fuhrpark/components/FuhrparkBereich.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7532,8 +6289,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -7544,7 +6301,8 @@
   "pire": null,
   "porteur": "fuhrpark-protokoll-papier-hochladen → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/fuhrpark/components/FuhrparkBereich.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7559,8 +6317,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -7571,7 +6329,8 @@
   "pire": null,
   "porteur": "fuhrpark-qr-drucken → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/fuhrpark/components/FuhrparkBereich.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7586,8 +6345,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -7598,7 +6357,8 @@
   "pire": null,
   "porteur": "fp-einst-btn → src/legacy/App.jsx, src/modules/antraege/components/MaSonstigeAntraege.jsx, src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7613,8 +6373,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -7625,7 +6385,8 @@
   "pire": null,
   "porteur": "fuhrpark-adac-bearbeiten → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/fuhrpark/components/FuhrparkBereich.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7640,8 +6401,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -7652,7 +6413,8 @@
   "pire": null,
   "porteur": "fuhrpark-adac-postfach → src/diagnose/abbildung-seiten.json, src/diagnose/seiten-abdeckung.json, src/modules/fuhrpark/components/FuhrparkBereich.jsx",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7667,8 +6429,8 @@
    820
   ],
   "themes": [
-   "dunkel",
-   "hell"
+   "hell",
+   "dunkel"
   ],
   "profils": [
    "dispo",
@@ -7679,7 +6441,120 @@
   "pire": null,
   "porteur": "fzereignis → src/__tests__/vt2609/welt/drehbuch-ketten.mjs, src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json",
   "exclu": "",
-  "poids": 2041
+  "poids": 2041,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "section[data-anker=\"fzversicherung\"].sec.rf-fuhrpark > div.sec-h > button.btn-ghost.sm",
+  "ex": "« ＋ Versicherung » 127x36",
+  "views": [
+   "fzversicherung"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel",
+   "hell"
+  ],
+  "profils": [
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 12,
+  "pire": null,
+  "porteur": "fzversicherung → src/__tests__/vt2609/welt/drehbuch-ketten.mjs, src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json",
+  "exclu": "",
+  "poids": 2041,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "section[data-anker=\"fzkosten\"].sec.rf-fuhrpark > div.sec-h > button.btn-ghost.sm",
+  "ex": "« ＋ Kfz-Kosten » 114x36",
+  "views": [
+   "fzkosten"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel",
+   "hell"
+  ],
+  "profils": [
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 12,
+  "pire": null,
+  "porteur": "fzkosten → src/__tests__/vt2609/welt/drehbuch-ketten.mjs, src/diagnose/abbildung-seiten.json, src/diagnose/gate-sweep.json",
+  "exclu": "",
+  "poids": 2041,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "td.no-print > span.kos-tab-akt > button.linkbtn",
+  "ex": "« ✎ » 10x44",
+  "views": [
+   "kosten"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel",
+   "hell"
+  ],
+  "profils": [
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 48,
+  "pire": null,
+  "porteur": "src/__tests__/rev-datencenter-1111/HORS-PERIMETRE.md, src/__tests__/rev-datencenter-1111/fautes/h7-tablette-aktionen-spalte.rouge.js, src/__tests__/u-styles-1111/mesures/relai-hotfix-bureau.md",
+  "exclu": "",
+  "poids": 2041,
+  "wagon": "W5-cibles"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 3,
+  "sig": "button[data-anker=\"verwaltung.verwaltung.kosten-loeschen\"].linkbtn",
+  "ex": "« 🗑 » 12x44",
+  "views": [
+   "kosten"
+  ],
+  "breiten": [
+   768,
+   820
+  ],
+  "themes": [
+   "dunkel",
+   "hell"
+  ],
+  "profils": [
+   "gf",
+   "admin",
+   "buero"
+  ],
+  "n": 36,
+  "pire": null,
+  "porteur": "verwaltung.verwaltung.kosten-loeschen → src/modules/verwaltung/components/VerwaltungBereich.jsx",
+  "exclu": "",
+  "poids": 2041,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7697,16 +6572,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 8,
   "pire": null,
   "porteur": "wochenplan.tage → src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2039
+  "poids": 2039,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7724,16 +6600,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 24,
   "pire": null,
   "porteur": "src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2039
+  "poids": 2039,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7751,16 +6628,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 8,
   "pire": null,
   "porteur": "src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2039
+  "poids": 2039,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7778,16 +6656,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 16,
   "pire": null,
   "porteur": "src/legacy/App.jsx",
   "exclu": "",
-  "poids": 2039
+  "poids": 2039,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7805,16 +6684,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 48,
   "pire": null,
   "porteur": "aus → src/AuthGate.jsx, src/__tests__/_fenster.js, src/__tests__/_ln-abgleich-aus.js",
   "exclu": "",
-  "poids": 2039
+  "poids": 2039,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7832,16 +6712,17 @@
    "dunkel"
   ],
   "profils": [
-   "buero",
    "dispo",
+   "gf",
    "admin",
-   "gf"
+   "buero"
   ],
   "n": 40,
   "pire": null,
   "porteur": "td-cal-d → src/modules/todo/components/Kalender.jsx, src/styles.js",
   "exclu": "",
-  "poids": 2039
+  "poids": 2039,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7856,18 +6737,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 8,
   "pire": null,
   "porteur": "ef-f-an → src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7882,18 +6764,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 32,
   "pire": null,
   "porteur": "ef-f → src/modules/koordination/components/Entscheidungsfeld.jsx, src/modules/material/components/MaterialMaBereich.jsx, src/modules/material/components/MaterialVerfolgung.jsx",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7908,18 +6791,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 8,
   "pire": null,
   "porteur": "ef-btn-stark → src/modules/koordination/components/Entscheidungsfeld.jsx, src/styles.js, src/styles/dunkel.js",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7934,18 +6818,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 32,
   "pire": null,
   "porteur": "koordination.koordination.bericht-loeschen → src/diagnose/gate-sweep.json, src/modules/koordination/components/GfCockpit.jsx",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7960,18 +6845,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 16,
   "pire": null,
   "porteur": "teamleiter-ziel-loeschen → src/diagnose/abbildung-seiten.json, src/diagnose/gate-sweep.json, src/diagnose/seiten-abdeckung.json",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -7986,18 +6872,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 8,
   "pire": null,
   "porteur": "sec-b → src/__tests__/agenten-responsive-shell.test.jsx, src/__tests__/lauf4/d2-lange-listen-rollen.test.jsx, src/__tests__/rev-datencenter-1111/fautes/h7-tablette-aktionen-spalte.rouge.js",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -8012,18 +6899,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
-  "n": 40,
+  "n": 32,
   "pire": null,
   "porteur": "st-wahl → src/modules/statistik/components/StatistikBereich.jsx, src/styles.js, src/styles/refonte/controlling.js",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -8038,18 +6926,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 24,
   "pire": null,
   "porteur": "src/AuthGate.jsx, src/__tests__/_fenster.js, src/__tests__/_pglite-modell.js",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -8064,18 +6953,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 16,
   "pire": null,
   "porteur": "kmwrap → src/legacy/App.jsx, src/styles.js",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -8090,18 +6980,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 24,
   "pire": null,
   "porteur": "kraftstoff-postfach-entfernen → src/diagnose/abbildung-seiten.json, src/diagnose/gate-sweep.json, src/diagnose/seiten-abdeckung.json",
   "exclu": "M1.zero-responsive (kraftstoff)",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "exclu"
  },
  {
   "fam": "cible<44",
@@ -8116,18 +7007,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 16,
   "pire": null,
   "porteur": "wrap → src/App.css, src/AuthGate.jsx, src/__tests__/agenten-datumfeld.test.jsx",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -8142,18 +7034,19 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
-   "admin",
-   "gf"
+   "gf",
+   "admin"
   ],
   "n": 8,
   "pire": null,
   "porteur": "ln-volet-dossier → src/modules/ln/components/LnManagementView.jsx",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -8168,8 +7061,8 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "gf",
@@ -8179,7 +7072,8 @@
   "pire": null,
   "porteur": "kf-lt-akt → src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/__tests__/agenten-responsive-shell.test.jsx, src/__tests__/bugs947/l06/composants-gardes.test.jsx",
   "exclu": "hotfix A a/hotfix-fuhrpark-kw-1111",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "exclu"
  },
  {
   "fam": "cible<44",
@@ -8194,8 +7088,8 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "gf",
@@ -8205,7 +7099,8 @@
   "pire": null,
   "porteur": "lm-volet-zeit → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md, src/diagnose/gate-sweep.json, src/diagnose/schirme-nach-abbildung.json",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "cible<44",
@@ -8220,8 +7115,8 @@
    820
   ],
   "themes": [
-   "hell",
-   "dunkel"
+   "dunkel",
+   "hell"
   ],
   "profils": [
    "gf",
@@ -8231,7 +7126,8 @@
   "pire": null,
   "porteur": "no-print → src/__tests__/agenten-responsive-legacy-dispo.test.jsx, src/__tests__/agenten-responsive-shell.test.jsx, src/__tests__/bugs947/l06/composants-gardes.test.jsx",
   "exclu": "",
-  "poids": 2038
+  "poids": 2038,
+  "wagon": "W5-cibles"
  },
  {
   "fam": "contraste",
@@ -8255,7 +7151,8 @@
   "pire": 4.12,
   "porteur": "src/modules/smart/katalog.css.txt, src/styles.js, src/styles/refonte/assistenz.js",
   "exclu": "",
-  "poids": 2034
+  "poids": 2034,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -8279,7 +7176,8 @@
   "pire": 4.05,
   "porteur": "kat-hinweis → src/modules/smart/components/KatalogSchirm.jsx, src/modules/smart/katalog.css.txt, src/styles.js",
   "exclu": "",
-  "poids": 2034
+  "poids": 2034,
+  "wagon": "W4-divers"
  },
  {
   "fam": "contraste",
@@ -8303,7 +7201,8 @@
   "pire": 3.98,
   "porteur": "kat-traeger → src/modules/smart/components/KatalogSchirm.jsx, src/modules/smart/katalog.css.txt, src/styles.js",
   "exclu": "",
-  "poids": 2034
+  "poids": 2034,
+  "wagon": "W4-divers"
  },
  {
   "fam": "cible<44",
@@ -8329,7 +7228,8 @@
   "pire": null,
   "porteur": "start.ma.woche → src/__tests__/design-0311/lage-real.test.jsx, src/lib/tutorial/seiten.js, src/modules/ma-design/MaHeute.jsx",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8355,7 +7255,8 @@
   "pire": null,
   "porteur": "heute.neu-in-team.oeffnen → src/modules/ma-design/MaHeute.jsx, src/modules/maHeute/components/HeuteKarten.jsx",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8381,7 +7282,8 @@
   "pire": null,
   "porteur": "ma-team-b1.antraege → src/__tests__/mod-tutorial-1111/HORS-PERIMETRE-1111.md, src/modules/maTeamB1/AntraegeKnopf.jsx, src/modules/maTeamB1/werkzeug/tap-team.cjs",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8407,7 +7309,8 @@
   "pire": null,
   "porteur": "src/lib/komm12-ma-premium.css, src/modules/ma-design/ma-responsiv.css, src/modules/maTeamB1/TeamChats.jsx",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8433,7 +7336,8 @@
   "pire": null,
   "porteur": "glass → src/lib/dokument/zeilenTuer.js, src/modules/ma-design/MaHeute.jsx, src/modules/ma-design/ma-shell.css",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8459,7 +7363,8 @@
   "pire": null,
   "porteur": "src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx, src/lib/komm12-ma-premium.css, src/modules/audit/components/MaAbweichungMelden.jsx",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8485,7 +7390,8 @@
   "pire": null,
   "porteur": "mx-ib0 → src/lib/komm12-ma-premium.css, src/modules/chat/components/AlleMitarbeiterKanal.jsx, src/modules/chat/components/WaEmoji.jsx",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8511,7 +7417,8 @@
   "pire": null,
   "porteur": "ma-team-b1.suche → src/modules/maTeamB1/TeamChats.jsx, src/modules/maTeamB1/werkzeug/team-suche.cjs",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8537,7 +7444,8 @@
   "pire": null,
   "porteur": "ma-team-b1.vollbild → src/modules/maTeamB1/TeamVollbild.jsx, src/modules/maTeamB1/werkzeug/vollbild-team.cjs",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8563,7 +7471,8 @@
   "pire": null,
   "porteur": "src/modules/maTeamB1/DispoFaden.jsx",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
  },
  {
   "fam": "cible<44",
@@ -8589,6 +7498,33 @@
   "pire": null,
   "porteur": "mx-tkv → src/modules/maB3/TankMa.jsx, src/styles/ma-app.js",
   "exclu": "",
-  "poids": 1040
+  "poids": 1040,
+  "wagon": "W3-ma"
+ },
+ {
+  "fam": "cible<44",
+  "grav": 4,
+  "sig": "span[data-anker=\"team.zeile.menue.g:komm-dispo\"].rowmenu",
+  "ex": "« Chat-Menü » 24x20",
+  "views": [
+   "showroom"
+  ],
+  "breiten": [
+   1280,
+   1440,
+   1920
+  ],
+  "themes": [
+   "hell"
+  ],
+  "profils": [
+   "admin"
+  ],
+  "n": 3,
+  "pire": null,
+  "porteur": "src/modules/dispoteam/komm/KommTeam.jsx, src/modules/dispoteam/komm/kommRahmen.css, src/modules/dispoteam/komm/kommZiele.css",
+  "exclu": "",
+  "poids": 1039,
+  "wagon": "W5-cibles"
  }
 ]
