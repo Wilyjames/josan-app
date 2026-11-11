@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 20:55Z — prod 1627764b56 (express 32e/f/g) rejouée (DELTA-32g.md) : 315 PROUVÉES / 0 ROUVERTE / 113 pas dans ce train / 17 non tranchables / 92 ouvertes (dont PRÊTE-AUS) / 16 décisions. Seul vivant : le chef. Prochain pas : tête suivante → delta (run32g.sh adapté : b32g.txt + bancs entrés) ; wagons ouv jugés à la fonte. Un BANK_TMP neuf PAR banc ; lire test par test un banc à plusieurs fautes.
+11.11 21:22Z — prod 9a67ffc849 (express 32h) rejouée (DELTA-32h.md) : 319 PROUVÉES / 0 ROUVERTE / 109 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Prochain pas : tête suivante → delta (run32h.sh adapté : b32h.txt + bancs entrés ; kb.json + kb32d_ext.json) ; banc à interrupteur allumé = PRÊTE-AUS. Un BANK_TMP neuf PAR banc ; lire test par test un banc à plusieurs fautes.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -295,3 +295,10 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - Rejeu complet de 367 bancs (DELTA-32g.md). Aucun changement de couleur depuis le 32d. 0 régression.
 - 12 bancs entrés, tous verts ; dont un .rouge neuf du parcours 002 (faute hors compte), déjà vert.
 - Compte inchangé : **315 / 0 / 113 / 17 / 92 / 16**.
+
+## Express 32h EN PROD (9a67ffc849) — 21:22Z
+
+- Rejeu complet de 372 bancs (DELTA-32h.md). 0 vert → rouge, 0 régression.
+- +3 PROUVÉES : P019-F1b (le « 019-F1b neuf » est cette faute déjà comptée ; ligne en double retirée), P028-1, P083-F1.
+- PRÊTE-AUS : 031-F2 et P040-02 (interrupteurs AUS en prod).
+- Compte : **319 PROUVÉES / 0 ROUVERTE / 109 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554**.
