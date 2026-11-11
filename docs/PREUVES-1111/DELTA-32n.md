@@ -45,3 +45,24 @@ Rejeu complet : 379 bancs + 23 entrés = 402. Worktree détaché @34e8932e3e ; 2
 | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes (dont PRÊTE-AUS) | décisions | total |
 |---|---|---|---|---|---|---|
 | 327 (+7) | 0 | 105 (−3) | 17 | 91 (−2) | 14 (−2) | 554 |
+
+## ADDENDUM 23:25Z (12.11) — décisions de M2 (23:21Z)
+
+### Banc P027 adapté (réécriture déclarée, ordre de M2)
+- src/__tests__/preuves-1111/p027-team-einsatzleiter-browser.rouge.test.js, posé sur m2/chef-preuves-1111.
+  - Source : m2/v06-1111.
+  - En tête du fichier : « le hotfix Team 32l replie la barre au bureau, le banc clique d'abord team.kopf.umschalten ».
+  - Seul ajout : la fonction barreDepliee, appelée avant P027-2 (Meldungen) et P027-5 (recherche).
+  - **21 assertions avant, 21 après**, aucune retirée ni changée.
+- Rejoué sur la prod 34e8932e3e, BANK_TMP neuf : **9/9 VERT**.
+- Effet sur le compte : ma carte des bancs ne reliait que P027-1 à ce fichier. Les cas P027-3/3b, P027-5 et P027-6 y vivent aussi, et sont verts. P027-8 est dans p027-glocke-gruppe-titel.rouge (5/5 vert).
+- **+4 PROUVÉES** (depuis « pas dans ce train ») : P027-3, P027-5, P027-6, P027-8.
+
+### 2 fautes neuves comptées OUVERTES (décision M2 : zéro faute, rouges en prod)
+- ba10-1111/wochenplan-bestaetigen-bleibt-offen.rouge.mjs — « Ganze Woche bestätigen ». BLOQUANT TERRAIN, porteur M1.ba-10 (express, bus …6tqr / …7cv7).
+- suche/ba10-baustelle-woche.rouge.mjs — FAUTE F-2 de M1.ba-10 (bus 20261111T220009Z-M1_ba-10-A-3x95, envoyée à A), src/lib/globalSuche.js:182. Porteur : A.chef-lib (src/lib) ; correctif proposé par M1.ba-10 dans le même message.
+
+### Compte après addendum
+| PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes (dont PRÊTE-AUS) | décisions | total |
+|---|---|---|---|---|---|---|
+| 331 (+4) | 0 | 101 (−4) | 17 | 93 (+2) | 14 | **556** |

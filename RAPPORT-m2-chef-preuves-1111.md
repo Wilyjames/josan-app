@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-12.11 23:20Z — prod 34e8932e3e (express 32l/m/n) rejouée (DELTA-32n.md) : 327 PROUVÉES / 0 ROUVERTE / 105 pas dans ce train / 17 non tranchables / 91 ouvertes (dont PRÊTE-AUS) / 14 décisions = 554. Seul vivant : le chef. Ouvert : banc p027-team-einsatzleiter à adapter (barre repliée) ; 2 fautes neuves ba-10 à décider par M2. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32n_full.txt). Un BANK_TMP neuf PAR banc.
+12.11 23:20Z — prod 34e8932e3e (express 32l/m/n) rejouée (DELTA-32n.md)  + addendum 23:25Z : 331 PROUVÉES / 0 ROUVERTE / 101 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 14 décisions = 556. Seul vivant : le chef. Banc p027 adapté (9/9) ; 2 fautes ba-10 ouvertes. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32n_full.txt). Un BANK_TMP neuf PAR banc.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -337,3 +337,9 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - +7 PROUVÉES : 050-F8, P083-F2, P098-5, P037-F6, 068-F4, P008-3, P020-F3. 060-F3 passe PRÊTE-AUS.
 - 2 fautes neuves hors compte, rouges (M1.ba-10) : signalées à M2.
 - Compte : **327 / 0 / 105 / 17 / 91 / 14 = 554**.
+
+## Addendum 32n — 23:25Z
+
+- Banc p027-team-einsatzleiter-browser adapté (réécriture déclarée, 21 assertions avant et après) : 9/9 vert sur la prod. +4 PROUVÉES : P027-3, P027-5, P027-6, P027-8.
+- 2 fautes ba-10 entrent comme OUVERTES (« Ganze Woche bestätigen » → M1.ba-10 ; loupe F-2 → A.chef-lib).
+- Compte : **331 / 0 / 101 / 17 / 93 / 14 = 556**.
