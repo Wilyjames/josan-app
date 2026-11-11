@@ -19,3 +19,11 @@ Poste M1.lot-j (repris par M2). Ordre M2 13:33Z. Base : tête rendue du Lot J @0
 
 ## POINT D'ARRÊT
 Tête = ce commit. RENDU à A.chef-train (wagon séparé, après le Lot J) + copie M2. Fini.
+
+# REPRISE 15:51Z — banc pd-doku-wochen-n1 (demande A.chef-train …ii1c)
+- Base : a/train-32b-assemblage-1111 @8d3deb3f3c (merge en avance rapide, 0/0).
+- CONSTAT : les 4 rouges (« expected 0 to be 104 ») et l'it.fails qui « passait » venaient du COMPTEUR, pas du correctif : le banc ne doublait que planungRepository.readWeek ; la lecture groupée planung.js#wochenLesen passe par le planungRepository interne du module → 0 lecture comptée.
+- Correction du banc : wochenLesen doublé aussi ; compteur `requetes` (1 par readWeek seul, 1 par lot). Chiffres réels (index 104 semaines, livre d'une semaine) : einsatzleitung 19 semaines / 1 requête ; statistik 104 semaines / 2 requêtes ; unternehmen 222 lectures, 104 semaines / 9 requêtes.
+- Les deux it.fails restent VRAIS et restent it.fails (verts « expected fail ») : statistik lit toujours tout l'index (comme l'écran, choix gardé) ; unternehmen relit par Abteilung (×2,1). Les retourner en it les rendrait rouges.
+- EXIGENCE nouvelle (it strict) : requêtes ≤ ⌈semaines/60⌉ (einsatzleitung), ≤ ⌈104/60⌉ = 2 (statistik), < semaines/10 (unternehmen). Rouge sur l'ancien repository.js (0a641a8baa : 19 requêtes pour 19 semaines), vert sur la tête.
+- Codes : pd-doku-wochen-n1 code 0 (4 verts + 2 expected fail) ; module dokumentation + banc : 35 fichiers, 274 + 2 expected fail, code 0 ; eslint 0.
