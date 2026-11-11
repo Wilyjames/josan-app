@@ -5,7 +5,7 @@
 // 056-4 / P098-2 — un .txt / .exe était rangé comme bulletin. Attendu : refus « Bitte Datei wählen (PDF oder Foto) ».
 // 056-5 — la question de suppression disait « 2026-11 ». Attendu : « November 2026 ».
 import { describe, it, expect } from "vitest";
-import { block, zeile, ausfuehren, klammerAb } from "./_app.js";
+import { block, zeile, ausfuehren } from "./_app.js";
 
 const upCode = block("const up=async()=>{const f=fRef.current?.files?.[0];", 'catch(err){toast(err.message,"err");}');
 function welt({ type = "application/pdf", lohn = [], langsam = false } = {}) {
