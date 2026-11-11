@@ -14,8 +14,8 @@ Quota : 3 fenêtres vivantes à la fois (plafond du compte M1 : 15). Battement :
 | M1.c-zeit | …LGtVBQGtixVfyJr1sB (archivée) | a/rev-zeitbefund-1111, a/rev-abwesenheit-1111 | 58a8a92199, c62a4b5a2a | wagon 2 zeitbefund (P022-1/2/3, 1925 tests : 0) prêt mais build à rejouer avant RENDU ; kontrollen.test.js épingle les lignes de Zeiterfassung.jsx et repository.js (remplacer, pas insérer) | F22b 19f0, PR-gf-c-15 repx, P025-F7 tgvr+o6tj (déjà dans 2ac103a6e ?), P021-F6 → M2.s-paie, P052-1/2/3 non routées | SENSIBLE | en attente (quota) |
 | M1.c-antraege | …LH6zWWRgkeyyMmRiBz (archivée) | m1/c-antraege-1111, a/rev-bestaetigung-1111 | c2f5b6f124, 931156d66d | wagon 2 (L1, F1) vert RENDU par le chef 09:00Z (…zkjp) ; suite : fautes, timeline.js, composants, CSS | 8 (2w1s P051-F1, dfai PR-gf-c-14, 6fwb PR-gf-c-10, mpu5 PR-gf-c-16, rnxe F22b ; rwpd/9hnl/f98w attendent lot J) | SENSIBLE | en attente (quota) |
 | M1.t-serveur | …LGpECmg1tYHEjgVguG (archivée) | m1/t-serveur-1111 | 8c3f446bb9 | point 1 (migration 410000) RENDU par le chef 09:01Z (…vt9m) ; reste point 4 (410100 anniversaires) et point 2 (FAUTE files.js:18 → A.l-revue-a) | 0 | SENSIBLE | en attente (quota) |
-| M1.c-components | …LEa7qcU2kUgkHBRZPp | a/rev-components-1111 | 3a6ab7a8ea | sauvegarde demandée 09:02Z | 11 | SENSIBLE (P060-F1) | à sauvegarder |
-| M1.c-flotte | …LENrRGnpGKC6RUisru | a/rev-fuhrpark-1111, a/rev-fahrgemeinschaft-1111 | 0d1e9b4dda, 0fad43a98e | sauvegarde demandée 09:02Z | 13 | MOINS SENSIBLE (masque € derrière AUS : SENSIBLE) | à sauvegarder |
+| M1.c-components | …LEa7qcU2kUgkHBRZPp (archivée) | a/rev-components-1111 | 0e38ae6966 | wagon b7218f2917 rendu à A (…81u2), pas de VERDICT ; P060-F1 partie composant faite (StartWache passe offline ; effet attend src/lib/startWache.js → A.l-horsligne) ; banc navigateur lecteur/pad .wip.js jamais passé ; revue de ~28 fichiers non commencée | 0 | SENSIBLE | en attente (quota) |
+| M1.c-flotte | …LENrRGnpGKC6RUisru (archivée) | a/rev-fuhrpark-1111, a/rev-fahrgemeinschaft-1111 | 56830d528d, 916a0cf8b3 | 2 wagons rendus (0d1e9b4dda, 0fad43a98e), pas de VERDICT ; aucune correction écrite depuis ; CSS 10/11 écrans fuhrpark faits | 15 dont 3 MAJEURS fahrgemeinschaft (PR-dispo-c-01/02/03 collisions), P023-D1 derrière AUS, audit-knopf-ohne-grund | SENSIBLE (collisions + masque €) | en attente (quota) |
 | M1.c-durch | …LG6m6DoJceZyakxnqQ (archivée) | a/rev-{durchfuehrung bca4c7ca2e, abschluss be812ca0f5, verlauf f8dad9fd57, ketten 8a7c859063, pflichten 3457393dda}-1111 | voir branche | 5 wagons RENDUS à A par la fenêtre (avant l'arrêt), aucun VERDICT ; verlauf : 3 bancs pglite rouges (h2 ×2, w4-reihenfolge) — correction 2 lignes hors poste demandée à A ; revue profonde non commencée | P021-F6 (b) PraesenzKontrolle.jsx:683-687 derrière AUS, (c) kontrolle.js:54-56 | SENSIBLE | en attente (quota) |
 | M1.c-stat | …LJ137QCYMVsuU4JoUK | a/rev-statistik-1111 | 347b404703 | — | 5 | MOINS SENSIBLE | à sauvegarder |
 | M1.c-projekte | …LExtYE6onUMCi3v7rR | a/rev-projekte-1111, a/rev-dokumentation-1111 | 9f392592fa, c4415be2c0 | — | 8 | MOINS SENSIBLE | à sauvegarder |
@@ -32,7 +32,8 @@ Quota : 3 fenêtres vivantes à la fois (plafond du compte M1 : 15). Battement :
 - Les 9 wagons verts de c-divers2 sont rendus à A par le chef (pas par la fenêtre).
 
 ## Wagons rendus à A par ce chef
-- 08:56Z 9 wagons c-divers2 (…wrwk) · 08:57Z c-lohn2 lot 1 e82186615f (…lkq4) · 09:00Z c-antraege wagon 2 c2f5b6f124 (…zkjp) · 09:00Z c-divers2 (fenêtre) WAGON boot-wache 80d913c1b4 (…r0ae) · 09:01Z t-serveur point 1 8c3f446bb9 (…vt9m).
+- 08:56Z 9 wagons c-divers2 (…wrwk) · 08:57Z c-lohn2 lot 1 e82186615f (…lkq4) · 09:00Z c-antraege wagon 2 c2f5b6f124 (…zkjp) · 09:00Z c-divers2 (fenêtre) WAGON boot-wache 80d913c1b4 (…r0ae) · 09:01Z t-serveur point 1 8c3f446bb9 (…vt9m) · 09:03Z anforderungen n°2 41b1ab62ce (…piou) · 09:04Z phasec n°2 607cc04e65 (…6mvb).
+- 09:05Z : M1 sauvegarde et archive lui-même t-mateam, t-notif, t-chat, c-ma2, c-ma1, c-einsatz, c-stat, c-projekte et me passe les têtes.
 - Quota porté à 4 par M1 (08:49Z).
 
 ## Wagons rendus à A (avant l'arrêt, par l'ancien chef — suivre leur VERDICT)
