@@ -25,3 +25,13 @@ Base : claude/coord-trains-27-28-pamhni ; audit fusionné : a/mod-dispoteam-1111
 - KommTeam.jsx:1184 : une fois rev-chat 6 (6ec991eb58, gruppenServer.senden 6ᵉ argument) fusionné, remettre `dringendOk` pour gId (Verwalter) et passer `!!dringend` en 6ᵉ argument à KommTeam.jsx:836. Pas fait ici : sans rev-chat 6 le bouton enverrait un message ordinaire en silence.
 - Reste de lenteur à la frappe (ancienne fenêtre, 1000 msgs) : React réécrit le nœud texte du textarea à chaque touche (defaultValue) → ~67 ms de recalcul de style ; aucune règle :has() seule n'en est la cause (mesuré en les coupant une à une). À regarder côté styles globaux.
 - App.jsx doit passer `brettProps` à TeamChat pour que la ligne « Schwarzes Brett » s'ouvre dans Team (mod-dispoteam 13) ; sans lui, comportement d'avant.
+
+## Second envoi (chefs de groupe 2 et 7) — rev-dispoteam 10 et 11
+- a/rev-chat-1111 @61524bbb84 fusionné (conflit du garde audio : version rev-chat, sur-ensemble).
+- F20-H3 : Dringend du Verwalter dans un groupe Team (0a7da4798d) ; 2 bancs de câblage réécrits aussi stricts.
+- Parcours 067/085/087 (d57a246b18) : P067-1, P067-2 (part Team), P067-3 (part Team), P067-4, P067-5 = P085-4 = P087-F5,
+  P085-5, P087-F2 (+ maxLength retiré), P085-1 = P087-F1 derrière `komm:antraege_ansicht` (AUS, POUR WILFRID).
+  Banc p027-6 ② de l'audit réécrit (il épinglait le cul-de-sac go("msgs")).
+- Reste chez Lot C (App.jsx) : passer `fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}` à TeamChat (App.jsx:6139) ;
+  la Lage (App.jsx:4335) ajoute `usePostfachUngelesen(drole, lesId)` de src/modules/dispoteam/komm/postfachZahl.js ; startTag.js:134 (Revue smart).
+- dist/assets : 133 fichiers (inchangé).
