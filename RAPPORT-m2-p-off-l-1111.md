@@ -66,3 +66,9 @@ Aucun banc existant modifié, aucune borne montée, aucun fichier de l'app touch
 - `off-l-01-file-quadratique.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
 - `off-l-04-coquille-boot-wache.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `off-l-03-reseau-mort.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANK KAPUTT (montage): browserType.launch: Target page, context or browser has been closed ; 
+
+## Rejeu au TRAIN 31 en prod — sondes navigateur rejouées (TMPDIR court : le 1er passage cassait Chromium) (@e7cd763130) — par le chef M2.chef-profils, 12:09Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 0, bancs cassés : 0.
+- `off-l-01-file-quadratique.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
+- `off-l-04-coquille-boot-wache.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `off-l-03-reseau-mort.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; 
