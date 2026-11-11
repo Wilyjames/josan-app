@@ -24,10 +24,10 @@ export function praesenzAbonnieren(f) { hoerer.add(f); return () => { hoerer.del
 /** Neuer Stand aus dem Kanal (oder der Demo). Wer vorher da war und jetzt
  *  fehlt, bekommt « zuletzt » = jetzt. */
 export function praesenzSetzen(personen, jetzt = Date.now()) {
-  const neu = Array.isArray(personen) ? personen.filter((p) => p && em(p.email)) : [];
-  const da = new Set(neu.map((p) => em(p.email)));
+  const neu = Array.isArray(personen) ? personen.filter((p) => p && (em(p.email) || p.kontoId)) : [];   // 11.11 (Audit D4) : im Kanal ohne Register-Eintrag — sichtbar, ohne Adresse (logic.js teamListe)
+  const da = new Set(neu.map((p) => em(p.email)).filter(Boolean));
   const zuletzt = { ...stand.zuletzt };
-  for (const p of stand.personen) if (!da.has(em(p.email))) zuletzt[em(p.email)] = jetzt;
+  for (const p of stand.personen) if (em(p.email) && !da.has(em(p.email))) zuletzt[em(p.email)] = jetzt;
   for (const m of da) delete zuletzt[m];
   stand = { personen: neu, zuletzt };
   for (const f of [...hoerer]) { try { f(); } catch { /* ein Schirm bricht nie den Speicher */ } }

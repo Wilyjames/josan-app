@@ -124,7 +124,7 @@ export async function schlankRufen(rpc, neu, alt, args, jetzt = Date.now()) {
   }
   return rpc(alt, args);
 }
-const mitBild = (o, bild) => { const { bild_v: _v, ...rest } = o; return { ...rest, bild: bild || null }; };
+const mitBild = (o, bild) => { const rest = { ...o }; delete rest.bild_v; return { ...rest, bild: bild || null }; };
 
 /** team_gruppen_meine, dans sa forme d'avant (chaque groupe avec `bild`). */
 export async function gruppenMeineSchlank(rpc, jetzt) {
