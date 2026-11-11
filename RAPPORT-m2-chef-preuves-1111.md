@@ -36,8 +36,52 @@ M2.v01 (001–005) : tenue par le coordinateur M2, branche m2/v01-1111.
 | 009 | 7 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | v02 |
 | 010 | 5 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | v02 |
 | total 006–010 | 28 | 27 | 2 | 0 | 25 | 0 | 0 | 1 | |
-À suivre : P010-1 BLOQUANT sur a/rev-lib-1111 (50c7f2a8f7), branche SANS wagon ; P009-03 = P010-2 sur le lot L (AUS, retiré du train 30).
-Les autres parcours (011–100) : en cours.
+| 016 | 5 | 5 | 1 | 0 | 4 | 0 | 0 | 0 | v04 |
+| 017 | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | v04 |
+| 018 | 2 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | v04 |
+| 019 | 8 | 8 | 0 | 0 | 8 | 0 | 0 | 0 | v04 |
+| 020 | 14 | 12 | 0 | 0 | 12 | 0 | 0 | 2 | v04 |
+| 021 | 7 | 3 | 1 | 0 | 2 | 0 | 4 | 0 | v05 |
+| 022 | 3 | 1 | 0 | 0 | 1 | 0 | 2 | 0 | v05 |
+| 023 | 4 | 2 | 0 | 0 | 2 | 0 | 2 | 0 | v05 |
+| 024 | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 | v05 |
+| 025 | 7 | 5 | 1 | 0 | 4 | 0 | 2 | 0 | v05 |
+| 036 | 3 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | v08 |
+| 037 | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | v08 |
+| 038 | 5 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | v08 |
+| 039 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 | v08 |
+| 040 | 6 | 0 | 0 | 0 | 0 | 0 | 6 | 0 | v08 |
+| 041 | 7 | 1 | 0 | 0 | 1 | 0 | 6 | 0 | v09 |
+| 042 | 5 | 5 | 1 | 0 | 4 | 0 | 0 | 0 | v09 |
+| 043 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | v09 |
+| 044 | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | v09 |
+| 045 | 2 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | v09 |
+| 056 | 5 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | v12 |
+| 057 | 5 | 5 | 0 | 0 | 5 | 0 | 0 | 0 | v12 |
+| 058 | 5 | 4 | 0 | 0 | 4 | 0 | 1 | 0 | v12 |
+| 059 | 6 | 5 | 0 | 0 | 5 | 0 | 0 | 1 | v12 |
+| 060 | 6 | 3 | 0 | 0 | 3 | 0 | 2 | 1 | v12 |
+| 061 | 5 | 4 | 2 | 0 | 2 | 0 | 0 | 1 | v13 |
+| 062 | 8 | 8 | 2 | 0 | 6 | 0 | 0 (+1 part) | 0 | v13 |
+| 063 | 7 | 6 | 0 | 0 | 6 | 0 | 1 | 0 | v13 |
+| 064 | 8 | 8 | 0 | 0 | 8 | 0 | 0 | 0 | v13 |
+| 065 | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | v13 |
+| 071 | 5 | 4 | 0 | 0 | 4 | 0 | 0 | 1 | v15 |
+| 072 | 4 | 3 | 0 | 0 | 3 | 0 | 1 | 0 | v15 |
+| 073 | 7 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | v15 |
+| 074 | 2 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | v15 |
+| 075 | 5 | 3 | 1 | 0 | 2 | 0 | 2 | 0 | v15 |
+| **total à 04:08Z (40 parcours, 8 fenêtres)** | 219 | 153 | 11 | 0 | 142 | 0 | 59 | 7 | |
+
+## Bloquantes (verdicts, train 30 @2a8b95bc09)
+- P010-1 = P020-F4 (startWache) : PAS DANS CE TRAIN, bloquant encore présent sur la candidate (banc code 1). Correctif 50c7f2a8f7 (a/rev-lib-1111, sans wagon) et son double f0d9616f06 sur a/l-horsligne-1111 @854eb12723 (banc code 0) → wagon = a/l-horsligne-1111.
+- P047-F1 (= P027-6) : PAS DANS CE TRAIN. Correctifs f453399977 + 010502ae8d sur a/u-app1-1111 (Lot C) ; banc code 1 sur la candidate ; sur u-app1 : ① ② verts, ③ (F3) rouge.
+- 046-1 : PAS DANS CE TRAIN. Correctif 31d2471302 sur a/l-supakv-1111 (banc code 0 là, code 1 sur la candidate) ; pas encore de wagon rendu.
+- P070-01 = P100-06 : part onLine===false PROUVÉE au train 30 ; part « sans preuve du réseau » rouge sur l'arbre fondu (7d72ceb85a pas fondu) → RENDU de v14 à A.l-horsligne (id …678f).
+- En attente : P027-7, P029-3 (v06), P096-04 (v20).
+
+## Signalé aux propriétaires (corrections sans wagon ou dans une tête WIP)
+P072-2 → A.l-f19 · P075-1 → M1.r29a · P042-1/3/4/5, P044-2/3/4 → M1.r29a · P064-01…08 (tête WIP corr-g3 9c11f1a1a) → M1.r25 et M1.c-material · P036-F1 : banc vert mais écran rouge sur l'assemblage du train 31 (App.jsx:10992), vu par v08 · 021-F5 : part lib non couverte par le Lot C (déjà routée par M1.r15a à A.l-revue-a).
 
 ## POINT D'ARRÊT
-03:59Z — 19 fenêtres vivantes ; AVENANT 1 passé à toutes ; v02 a fini son passage train 30 (attend le train suivant). Prochain pas : battement.
+04:08Z — 19 fenêtres vivantes ; 8 ont rendu leur compte train 30 (v02, v04, v05, v08, v09, v12, v13, v15) et attendent le train suivant ; 0 faute rouverte ; reste 11 fenêtres en cours (v03, v06, v07, v10, v11, v14, v16–v20). Prochain pas : battement.
