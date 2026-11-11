@@ -5,8 +5,7 @@
 //  Wochenprognose (onglet Verbrauch), ici on la lit avec son statut.
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
