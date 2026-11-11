@@ -1,0 +1,6 @@
+base k (prod 789 + POSE 1 du 32b) : b0215c6e8136486623c8c36cd0d01a55 acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres} com=cf4fe705e0e205ddc224985438505d85
+après 423220 rc=0 : a8883d8807ec33c130b7b308d4d1f804 acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres} com=cf4fe705e0e205ddc224985438505d85
+après 423210 rc=0 : b0215c6e8136486623c8c36cd0d01a55 acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres} com=cf4fe705e0e205ddc224985438505d85
+après 423230 rc=0 : a8883d8807ec33c130b7b308d4d1f804 acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres} com=cf4fe705e0e205ddc224985438505d85
+rejeu 423230 rc=0 : a8883d8807ec33c130b7b308d4d1f804 acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres} com=cf4fe705e0e205ddc224985438505d85
+ligne autor_id :              and n.autor_id <> auth.uid()
