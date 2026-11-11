@@ -45,6 +45,7 @@ import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
 // FIX-TEAM · inventaire n°5 : « Anträge & Belege » ouvre la FEUILLE palette (C2Menu), plus la grille emoji legacy de l'onglet antr
 import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
+import GesendetBlatt from "./GesendetBlatt.jsx"; import { fuerDichPastille } from "./fuerDichPalette.js";   // t-mateam V-08, V-07
 import { blattZiel } from "./antraegeBlatt.js";
 import { schichtZumOeffnen, bauAktiv } from "./schichtOeffnen.js";
 import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx"; import { useTeamZurueckGeste } from "./teamZurueckGeste.js";   // rev-mateam P007-1
@@ -144,7 +145,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
 
   // B1-r3 : l'onglet Anträge de l'app s'appelle « antr » (App.jsx L20023) — « antraege » menait à un écran vide.
   // FIX-TEAM n°5 : le geste de l'en-tête ouvre la feuille palette ; « Meine Anträge » (Gesendet) garde l'onglet antr.
-  const meineAntraege = useCallback(() => einreichen && einreichen({ tab: "antr" }), [einreichen]);
+  const [gesendetDetail, setGesendetDetail] = useState(null);   // t-mateam V-08 : le détail de CET Antrag, dans Team (plus l'onglet « antr » sans retour)
   const antraege = useCallback(() => { if (!nurLesen) setBlatt(true); }, [nurLesen]);
   // FIX-TEAM 09.11 (Wilfrid, prod : « c'est ça ici pour écrire un nouveau message ? ») : « Neue Nachricht » ouvre la feuille
   // des destinataires de la maquette (Baustellen, Disposition, Abteilungen, Gruppen) ; un choix ouvre le fil par `oeffne`.
@@ -211,14 +212,13 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;   // 09.11 Wilfrid : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
-  const fdZahl = fd.daten && !fd.daten.laedt && !fd.daten.fehler ? fd.daten.n : offen.n;   // mod-mateam 2 : pas « 0 » tant que rien n'est lu
-  const kopf = { vb, zahlen: { ...zahlen, fuerDich: pz ? pz.zahlen.fuerDich : fdZahl, mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
+  const kopf = { vb, zahlen: { ...zahlen, fuerDich: fuerDichPastille({ daten: fd.daten, seed: pz ? pz.zahlen.fuerDich : null, offen: offen.n }),   /* t-mateam V-07 ; mod-mateam 2 : pas « 0 » tant que rien n'est lu */ mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : Für dich et Gesendet restent dans la colonne liste, le volet droit garde le fil
   // ouvert (le chantier du jour d'office), sinon un mot sur ce qu'on trouve à gauche — plus de page pleine largeur.
   const dk = (links) => (breit ? <div className="mx-tdk mx-team-dk" data-anker="ma-team-b1.dk"><div className="mx-tl">{links}</div>
     <div className="mx-tc">{fil || unterEl || <FuerDichRechts />}</div></div> : links);
-  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten && !fd.daten.laedt ? fd.daten.n : null} {...kopf} onOeffne={meineAntraege} />)}{blattEl}</>;
+  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten && !fd.daten.laedt ? fd.daten.n : null} {...kopf} onOeffne={setGesendetDetail} />)}{blattEl}<GesendetBlatt eintrag={gesendetDetail} tt={tt} onClose={() => setGesendetDetail(null)} /></>;
   if (ansicht === "todo") {
     return <>{dk(<TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
       status={<MeinStatus tt={tt} nurLesen={nurLesen} />}
