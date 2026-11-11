@@ -98,3 +98,7 @@ Une règle de styles.js, d'App.jsx ou de src/lib est GLOBALE. Avant tout RENDU v
 ## Rejeu au EXPRESS 31d en prod (@eadc4e6a19) — par le chef M2.chef-profils, 12:50Z
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 1, bancs cassés : 0.
 - `verw-f-01-champs-sous-16px-telephone.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 9 passed (9)
+
+## Rejeu au TRAIN 32a en prod (@3ec56f5625) — par le chef M2.chef-profils, 14:27Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 1, bancs cassés : 0.
+- `verw-f-01-champs-sous-16px-telephone.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 9 passed (9)
