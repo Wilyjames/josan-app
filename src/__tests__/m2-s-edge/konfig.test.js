@@ -73,6 +73,32 @@ describe("S-EDGE-14 · rollen_setzen écrit par rôle, pas par compte", () => {
   });
 });
 
+describe("S-EDGE-16 (PR-gf-c-04) · setzen passe par la RPC atomique, repli si elle manque", () => {
+  it("RPC présente : un seul appel, aucune réécriture de la carte par la fonction, la carte RELUE est rendue", async () => {
+    const w = welt();
+    w.rpc.konfig_read_from_setzen = async (a) => ({ data: { planung: "tables", chat: "kv", verlauf: "dual", [a.p_domain]: a.p_wert } });
+    const r = await ruf(w, { action: "setzen", domain: "chat", wert: "tables" });
+    expect(r.status).toBe(200);
+    expect((await r.json()).read_from).toEqual({ planung: "tables", chat: "tables", verlauf: "dual" });
+    expect(w.log.filter((l) => l.art === "rpc" && l.name === "konfig_read_from_setzen")[0].args).toEqual({ p_domain: "chat", p_wert: "tables", p_uid: GF });
+    expect(schreibt(w)).toBe(0);
+  });
+  it("RPC absente (migration pas posée) : l'ancien chemin, comme hier", async () => {
+    const w = welt();
+    const r = await ruf(w, { action: "setzen", domain: "chat", wert: "tables" });
+    expect(r.status).toBe(200);
+    expect(w.log.filter((l) => l.art === "from" && l.op === "upsert")).toHaveLength(1);
+  });
+  it("RPC en panne (autre erreur) : 500 neutre, pas de repli qui écraserait la carte", async () => {
+    const w = welt();
+    w.rpc.konfig_read_from_setzen = async () => ({ error: { message: "deadlock detected geheim" } });
+    const r = await ruf(w, { action: "setzen", domain: "chat", wert: "tables" });
+    expect(r.status).toBe(500);
+    expect(await r.text()).not.toMatch(/geheim/);
+    expect(schreibt(w)).toBe(0);
+  });
+});
+
 describe("ce qui reste vrai · la porte de konfig", () => {
   it("sans jeton 401 ; sans vollzugriff ou désactivé 403 — sur chaque action, zéro écriture", async () => {
     for (const body of [{}, { action: "pruefen" }, { action: "rollen_setzen" }, { action: "setzen", domain: "chat", wert: "tables" }]) {

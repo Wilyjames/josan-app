@@ -165,7 +165,7 @@ export function kontoSpurEintrag({ action, id, ts, userId, vorher, nachher, deta
 //  porte-t-elle master ? ») lisaient cet échec comme « non ». `aktiv` était
 //  lu par `!!aktiv` : le texte "false" ACTIVAIT le compte, un champ oublié le
 //  DÉSACTIVAIT. Le mot de passe temporaire n'avait ni type ni borne.
-export const FUNKTION_VERSION = "admin-accounts v15 (2026-11-11)";
+export const FUNKTION_VERSION = "admin-accounts v15 (2026-11-11.2)";
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const KONTO_ROLLEN: string[] = ["mitarbeiter", "disposition"];
 /** Rend null (tout va bien) ou { error, grund } pour un 400. */
@@ -187,6 +187,12 @@ export function eingabeFehler(action: string, body: Record<string, unknown>): { 
       && !((typeof b.mitarbeiter_id === "string" || typeof b.mitarbeiter_id === "number") && String(b.mitarbeiter_id).length <= 120))
       return { error: "Ungültige mitarbeiter_id.", grund: "eingabe_mitarbeiter_id" };
   }
+  // S-EDGE-17 (PR-gf-c-03) : l'état d'avant, quand l'écran l'envoie, est une
+  // liste de profils (texte court), rien d'autre.
+  if (action === "setDroles" && b.vorher_droles !== undefined && b.vorher_droles !== null
+    && !(Array.isArray(b.vorher_droles) && b.vorher_droles.length <= 30
+      && b.vorher_droles.every((d) => typeof d === "string" && d.length <= 60)))
+    return { error: "vorher_droles muss eine Liste von Profilen sein.", grund: "eingabe_vorher_droles" };
   if ((action === "invite" || action === "reinvite" || action === "resetPassword")
     && b.redirectTo !== undefined && b.redirectTo !== null && !(typeof b.redirectTo === "string" && b.redirectTo.length <= 300))
     return { error: "Ungültige Rücksprung-Adresse.", grund: "eingabe_redirect" };
@@ -823,6 +829,22 @@ const behandeln = async (req: Request): Promise<Response> => {
       if (vorZiel.role !== "disposition")
         return json({ error: "Dieses Konto ist kein Dispositions-Zugang: Rollen werden hier geändert, nicht vergeben.",
           grund: "kein_dispo_konto" }, 409);
+      // M2.s-edge · 11.11.2026 · S-EDGE-17 (= PR-gf-c-03, M2.p-gf-c) — UN PROFIL
+      // AJOUTÉ PAR UN AUTRE ADMIN N'EST PLUS EFFACÉ SANS LE SAVOIR. L'écran
+      // envoie la liste ENTIÈRE ; écrite sans regarder l'état d'avant, elle
+      // effaçait un profil posé entre-temps par un collègue. Quand l'appel
+      // porte `vorher_droles` (la liste que l'écran a montrée), elle est
+      // comparée EN ENSEMBLE à l'état lu ; différente → 409 « veraltet »
+      // (modèle kontoUmhaengen). Sans `vorher_droles` (l'écran d'aujourd'hui) :
+      // rien ne change.
+      if (Array.isArray(body.vorher_droles)) {
+        const ist = new Set((Array.isArray(vorZiel.droles) && vorZiel.droles.length ? vorZiel.droles : [vorZiel.drole])
+          .filter(Boolean).map(String));
+        const gesehen = new Set((body.vorher_droles as string[]).filter(Boolean).map(String));
+        if (ist.size !== gesehen.size || [...ist].some((d) => !gesehen.has(d)))
+          return json({ error: "Die Rollen dieses Kontos wurden inzwischen geändert — bitte die Liste neu laden.",
+            grund: "veraltet" }, 409);
+      }
       const { error } = await admin.from("profiles")
         .update({ role: "disposition", drole: primary, droles: uniq }).eq("id", userId);
       if (error) return json(dbFehlerAntwort("setDroles", error), 500);

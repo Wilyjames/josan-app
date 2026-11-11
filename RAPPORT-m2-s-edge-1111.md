@@ -43,7 +43,8 @@ Chaque fonction a été jouée sans jeton, avec un jeton inconnu, avec un Mitarb
 | S-EDGE-13 | backfill | backfill/index.ts:133, 186, 737 | DELETE de Schichten (`loeschen`) et écriture de `ma_konto_bewegungen` par ce chemin | corrigée DERRIÈRE interrupteur AUS | backfill.test.js (4) |
 | S-EDGE-14 | konfig | konfig/index.ts:188 | `rollen_setzen` : une écriture par compte | corrigée | konfig.test.js (1) |
 | S-EDGE-15 | backfill | backfill/index.ts:251, puis les trois `frei(…)` des phases 2, 5, 6 | phases 2, 5, 6 réécrivent les tables depuis le KV sans regarder si le domaine lit déjà les tables (la garde de la phase 1 leur manquait) : un LN accepté redevient « angefordert », un Tankbeleg clos se rouvre | corrigée DERRIÈRE le même interrupteur AUS | backfill.test.js (4) |
-| S-EDGE-R1 | konfig | konfig/index.ts:96, 217 | `setzen` lit la carte puis la réécrit entière : deux bascules en même temps, l'une se perd | RESTANTE (geste rare d'admin ; demande une RPC atomique, schéma partagé) | — |
+| S-EDGE-16 (= PR-gf-c-04, ex-R1) | konfig | konfig/index.ts `setzen` + migration 20261111427100 | `setzen` réécrivait la carte read_from entière : deux bascules simultanées, l'une perdue | corrigée : RPC atomique `konfig_read_from_setzen` ; RPC absente → ancien chemin ; autre erreur → 500 sans repli | konfig.test.js (3), konfig-read-from-atomar-pglite.test.js (5), banc rouge de m2/p-gf-c-1111 gf-c-04 → vert |
+| S-EDGE-17 (= PR-gf-c-03, part edge) | admin-accounts | admin-accounts/index.ts `setDroles` | la liste entière écrasait un profil ajouté entre-temps par un autre admin | corrigée : si l'appel porte `vorher_droles`, comparaison en ensemble, sinon 409 `veraltet` ; sans `vorher_droles` rien ne change (pas d'interrupteur). Lignes hors du diff du lot L | admin-accounts.test.js (3) |
 | S-EDGE-R2 | admin-accounts | index.ts `delete` et `ersetzt` (invite) | suppression réelle d'un compte (Auth + profil) | RESTANTE, non touchée : c'est le bouton « Löschen » décidé par le propriétaire ; le retirer = retirer un droit → décision de A | — |
 | S-EDGE-R3 | notify | index.ts:440 | un avis SANS `id` n'a pas de clé : rejoué, il s'écrit deux fois | RESTANTE côté fonction (inventer une clé changerait le sens) ; l'app envoie toujours `id` (notifyKoerper) | notify.test.js « même clé » |
 | S-EDGE-R4 | backfill | phases 3 et 4 | un appel par destinataire / message (N+1) | RESTANTE : outil d'admin joué une fois, pas un chemin d'utilisateur | — |
@@ -137,7 +138,20 @@ entier » n'était vraie pour backfill qu'à partir d'ici).
   seulement sous `read_from.ln = "kv"` ; sinon sautées et nommées dans `stats.gesperrt`.
 - **Retour arrière** : interrupteur sur « aus », ou redéployer backfill depuis @2a8b95bc09.
 
+## RENDU n°3 (wagon, à envoyer par la session qui reprend)
+- Merge de `origin/coord/train-ecrans-5` (tête 7e8b6d789) dans la branche (merge, pas rebase), puis S-EDGE-16 et S-EDGE-17.
+- Fonctions : konfig → **2026-11-11.2** ; admin-accounts → **v15 (2026-11-11.2)** (toujours v15 : pas encore déployée).
+- Migration : **20261111427100** (konfig_read_from_setzen, service_role seul). Ordre : libre (konfig retombe sur l'ancien chemin si la RPC manque).
+- Bancs : 95 fichiers / 1449 tests, un lancement, code 0 ; eslint 0. Rouge avant : konfig.test.js 3 / 9, admin-accounts.test.js 11 / 19.
+- Variables d'environnement nouvelles : aucune. Interrupteur nouveau : aucun.
+- Bus : PR-gf-c-04 (id 20261111T040437Z-M2_p-gf-c-M2_chef-serveur-ji1m) et PR-gf-c-03 (id 20261111T040724Z-M2_p-gf-c-M2_chef-serveur-x1i2) corrigées ici ; le chef les ack.
+
+## Écarts à signaler
+- **Lignes Co-Authored-By** : mes commits poussés avant la consigne de 03:52Z (relayée par le chef) portent une ligne `Co-Authored-By` avec un nom de modèle. Ils ne sont PAS réécrits (pas de force-push, règle §7). Les commits suivants n'en portent plus.
+- **Lot L** (a/lot-l-sicherheit-1111, retiré du train 30 par ca9c91d7b) : ses lignes dans notify (`fremde.has(p.id)` dans la boucle des destinataires, `fremder_absender` dans la réponse) visent la boucle que S-EDGE-05 a remplacée par des vagues (`einer` + `welle`). Au retour du lot L, le saut `fremde` doit aller en tête de `einer` (avant l'appel RPC). Message à envoyer à M1.lot-l1 par la session qui reprend (pas encore envoyé).
+
 ## POINT D'ARRÊT
+Relève (§8) demandée par le nouveau M2.chef-serveur : arrêt ici, une session reprend à la tête poussée. À faire ensuite : envoyer le RENDU n°3 au chef (contenu ci-dessus), l'INFO lot L à M1.lot-l1 ; puis R2–R4.
 RENDU n°1 et n°2 envoyés au chef. Les 7 fonctions sont relues en entier, 15 fautes corrigées et prouvées, 4
 restantes nommées (R1–R4), 1 INFO à M2.s-komm. Suite : attendre le VERDICT / l'INFO « TRAIN n en prod » (merge de la tête,
 jamais rebase, puis refaire le delta) ; traiter les « FAUTE … » qui arrivent sur supabase/functions ; R1 (konfig)

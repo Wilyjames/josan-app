@@ -178,6 +178,30 @@ describe("S-EDGE-10 · une panne ne rend pas son texte brut", () => {
   });
 });
 
+describe("S-EDGE-17 (PR-gf-c-03) · setDroles ne efface pas un profil posé entre-temps", () => {
+  it("l'écran a vu [verwaltung], un collègue a ajouté kraftstoff : 409 « veraltet », rien n'est écrit", async () => {
+    const w = welt();
+    w.profiles.find((p) => p.id === VERW).droles = ["verwaltung", "kraftstoff"];
+    const r = await ruf(w, { action: "setDroles", userId: VERW, droles: ["verwaltung", "lohn"], vorher_droles: ["verwaltung"] }, "J-ADMIN");
+    expect(r.status).toBe(409);
+    expect((await r.json()).grund).toBe("veraltet");
+    expect(w.profiles.find((p) => p.id === VERW).droles).toEqual(["verwaltung", "kraftstoff"]);
+    expect(schreibungen(w)).toBe(0);
+  });
+  it("l'état vu est l'état lu (ordre indifférent) : écrit", async () => {
+    const w = welt();
+    w.profiles.find((p) => p.id === VERW).droles = ["verwaltung", "kraftstoff"];
+    const r = await ruf(w, { action: "setDroles", userId: VERW, droles: ["verwaltung", "kraftstoff", "lohn"], vorher_droles: ["kraftstoff", "verwaltung"] }, "J-ADMIN");
+    expect(r.status).toBe(200);
+    expect(w.profiles.find((p) => p.id === VERW).droles).toEqual(["verwaltung", "kraftstoff", "lohn"]);
+  });
+  it("sans vorher_droles (l'écran d'aujourd'hui) : comme hier ; vorher_droles mal formé : 400", async () => {
+    const w = welt();
+    expect((await ruf(w, { action: "setDroles", userId: VERW, droles: ["lohn"] }, "J-ADMIN")).status).toBe(200);
+    expect((await ruf(welt(), { action: "setDroles", userId: VERW, droles: ["lohn"], vorher_droles: "verwaltung" }, "J-ADMIN")).status).toBe(400);
+  });
+});
+
 describe("ce qui reste vrai · qui atteint quoi", () => {
   it("sans jeton / jeton inconnu : 401 sur chaque action, la base n'est pas lue", async () => {
     for (const action of ALLE_AKTIONEN) {

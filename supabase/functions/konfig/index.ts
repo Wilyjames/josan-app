@@ -63,7 +63,7 @@ const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn"
 // EXT-28 (28.10.2026) : un schalter par famille de fichiers, prime sur « dateien »
 // pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
 const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
-const FUNKTION_VERSION = "konfig 2026-11-11.1";   // S-EDGE-14
+const FUNKTION_VERSION = "konfig 2026-11-11.2";   // S-EDGE-14, S-EDGE-16
 
 // ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
 function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
@@ -212,15 +212,32 @@ const behandeln = async (req: Request): Promise<Response> => {
         : domain === "dateien" ? ["kv", "dual", "storage"]
         : DATEI_SCHALTER.includes(domain) ? ["kv", "dual", "storage"] : ["kv", "tables"];
       if (!erlaubt.includes(wert)) return json({ error: `wert muss ${erlaubt.join("|")} sein` }, 400);
-      const neu = { ...karte, [domain]: wert };
+      // M2.s-edge · 11.11.2026 · S-EDGE-16 (= PR-gf-c-04) — EINE BASCULE LÖSCHT
+      // NICHT DIE EINES KOLLEGEN. Vorher : die GANZE Karte (oben gelesen) mit der
+      // eigenen Domäne zurückgeschrieben ; zwei Bascules im selben Moment, die
+      // zweite löschte die erste, beide sahen « ✓ Gespeichert ». Jetzt setzt die
+      // Base EINEN Schlüssel (konfig_read_from_setzen, Migration 20261111427100)
+      // und gibt die Karte zurück, wie sie danach IST. Fehlt die RPC (Migration
+      // noch nicht gesetzt) : der alte Weg, unverändert.
+      const atomar = await admin.rpc("konfig_read_from_setzen", { p_domain: domain, p_wert: wert, p_uid: u.user.id });
+      if (!atomar.error && atomar.data && typeof atomar.data === "object") {
+        return json({ ok: true, read_from: atomar.data });
+      }
+      const fehlt = /could not find the function|does not exist|PGRST202/i.test(String(atomar.error?.message || atomar.error?.code || ""));
+      if (atomar.error && !fehlt) {
+        console.error("konfig read_from (atomar):", atomar.error.message);
+        return json({ error: "Schalter konnte nicht gespeichert werden (Details im Server-Protokoll)." }, 500);
+      }
+      const altKarte = { ...karte };
+      altKarte[domain] = wert;
       const { error } = await admin.from("app_config")
-        .upsert({ key: "read_from", value: neu, geaendert_von: u.user.id, geaendert_am: new Date().toISOString() },
+        .upsert({ key: "read_from", value: altKarte, geaendert_von: u.user.id, geaendert_am: new Date().toISOString() },
           { onConflict: "key" });
       if (error) {   // AUD-BACK-G6-026
         console.error("konfig app_config:", error.message);
         return json({ error: "Schalter konnte nicht gespeichert werden (Details im Server-Protokoll)." }, 500);
       }
-      return json({ ok: true, read_from: neu });
+      return json({ ok: true, read_from: altKarte });
     }
     return json({ ok: true, read_from: karte });
   } catch (e) {
