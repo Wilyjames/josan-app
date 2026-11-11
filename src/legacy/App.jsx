@@ -11214,7 +11214,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     <DispoFalte k="frage" telefon={telefon} titel={tt("Frage an Josan")}><AssistentFrage ki={kiUmschreiben} sprache={LANG} beispiele={["tageslage","wer_kann","ln_vorbereiten"]}
       kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}}
       welt={()=>({data,ctxFuer:assistCtx,verfuegbarGelesen:verf!=null,lnState,verfuegbarkeit:verf!=null?verf:null,qualis:Array.isArray(qualis)?qualis:null,maFunktionen:(vw&&vw.maFunktionen)||null,antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
-      tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{if(oeffneZiel)oeffneZiel(z);}}}/></DispoFalte>
+      tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>oeffneZiel?oeffneZiel(z):false}}/></DispoFalte>
     {/* U1.4 — PLANUNGSQUALITAET, EN NOMBRES. Chaque ligne dit combien de
         SCHICHTEN reparer et lesquelles ; un clic ouvre la premiere. Jamais
         de pourcentage : « 92 % de qualite » ne dit a personne quelle Schicht
