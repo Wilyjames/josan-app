@@ -13,14 +13,13 @@ App.jsx n'est PAS touché sur cette branche. Bancs : `src/__tests__/u-prep2-1111
 
 ## En cours / à instruire
 
-| faute | lignes | état |
-|---|---|---|
-| VIDEO-8 (Team › Für dich › Gesendet ouvre l'ancien écran Anträge sans retour) | hôte App.jsx:20012 (`einreichen` → `setTab("antr")`) + `src/modules/maTeamB1/TeamFuerDich.jsx` | à instruire : la cible exacte envoyée par « Gesendet » doit être lue au navigateur avant d'écrire un remplacement |
+Rien.
 
 ## Écartées (une ligne par faute dont la cause nomme App.jsx)
 
 | faute | lignes | raison |
 |---|---|---|
+| VIDEO-8 (Team › Für dich › Gesendet ouvre l'ancien écran Anträge) | hôte 20012 | la cause est `src/modules/maTeamB1/TeamMaB1.jsx:147` (`einreichen({ tab: "antr" })` : le module demande lui-même l'onglet Anträge ; l'hôte App.jsx:20012 fait ce qu'on lui demande) — module maTeamB1 (M1.t-mateam), Vidéo routée par M1.r17b |
 | P060-F4 | 17774-17776 | couverte par le Lot C bc80105a44 (050-F1 / P020-F8 : « Gespeichert » attend le verdict) — lu sur app1 l.17776 |
 | P060-F5 | 17775 | = F-080-6, file du Lot C (mineurs, :17774) → A.u-app1 ; part « tel » déjà corrigée bc80105a44 (P070-08) |
 | P060-F6, P071 « Link kopieren », F-080-5, P091-5, P100-01, P070-02 | 4961 | décision n°31 : INCHANGÉ |
@@ -57,6 +56,6 @@ App.jsx n'est PAS touché sur cette branche. Bancs : `src/__tests__/u-prep2-1111
 
 ## Vidéo — défauts dont la cause n'est PAS dans App.jsx (rien à préparer ici)
 
-n°1 (`chat/components/MaChatSchichten.jsx`) · n°7, 9 (`maTeamB1/TeamFuerDich.jsx`) · n°11 (`kraftstoff/components/KraftstoffAnfrage.jsx`) · n°12 (`kraftstoff/logic.js`) · n°14 (`material/baustellenQrLogik.js`, `material/logic.js`) · n°16 (`material/components/MaterialMaBereich.jsx`) · n°18, 19 (`maHeute/aufgabenQuellen.js`) · n°20 (`ma-design/heuteBasis.js`) · n°24 (`lib/aktionen.js` « fällig in … Tag(en) ») · n°27 (`projekte/components/Checkliste.jsx`, `dateien/components/DokumentAnsicht.jsx`) · n°3, 6, 10, 13, 21, 25 : monde de démo. Non localisés (demandent un passage navigateur) : n°2, 4, 5, 15, 17, 22, 23, 26, 29, 30.
+n°1 (`chat/components/MaChatSchichten.jsx`) · n°7, 9 (`maTeamB1/TeamFuerDich.jsx`) · n°11 (`kraftstoff/components/KraftstoffAnfrage.jsx`) · n°12 (`kraftstoff/logic.js`) · n°14 (`material/baustellenQrLogik.js`, `material/logic.js`) · n°16 (`material/components/MaterialMaBereich.jsx`) · n°18, 19 (`maHeute/aufgabenQuellen.js`) · n°20 (`ma-design/heuteBasis.js`) · n°24 (`lib/aktionen.js` « fällig in … Tag(en) ») · n°27 (`projekte/components/Checkliste.jsx`, `dateien/components/DokumentAnsicht.jsx`) · n°2 (nouveau Team `maTeamB1` ; le montage App.jsx:21430 ne sert que l'ancien écran, derrière `teamAlt()`) · n°26 (`ma-einreichen/MaC2Antrag.jsx`, `MQ_EINR.antrag` = true) · n°30 (`src/AuthGate.jsx:1172`) · n°29 (chargement paresseux de l'écran, pas une ligne fautive) · n°3, 6, 10, 13, 21, 25 : monde de démo. Mise en page (n°4, 5, 15, 17, 22, 23) : écrans des modules MA / Material et CSS, aucune ligne d'App.jsx nommée — routés par M1.r17b.
 
 Parcours sans aucune faute dans App.jsx : 052, 058, 062–066, 069, 072, 084, 085, 088, 089, 092, 093, 096, 097.

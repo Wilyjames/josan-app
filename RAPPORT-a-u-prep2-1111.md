@@ -27,4 +27,4 @@ Non joué : la passe complète des bancs du dépôt sur une App.jsx corrigée (e
 - P081-D1 écartée : ouvrirait un droit que le serveur ne donne pas.
 
 ## POINT D'ARRÊT
-Lot 1 rendu (3 patchs). Reste : VIDEO-8 à instruire (cible de « Gesendet » à lire au navigateur) ; défauts Vidéo non localisés n°2, 4, 5, 15, 17, 22, 23, 26, 29, 30 (passage navigateur nécessaire pour dire s'ils sont dans App.jsx) ; puis toute faute que le chef distribuera.
+fini pour 051–100 + Vidéo : plus aucune faute App.jsx non préparée (lot 1 = 3 patchs, tête be6bd4552). VIDEO-8 instruit : la cause est dans maTeamB1 (TeamMaB1.jsx:147), pas dans App.jsx. Les autres défauts Vidéo sont dans des modules ou du CSS (INDEX). Je reste à l'écoute des fautes distribuées par le chef ; à chaque « TRAIN n en prod » : merge + re-vérification des lignes des patchs non appliqués.
