@@ -9,11 +9,11 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 
 | Migration | Was | Sofort wirksam | Rückweg |
 |---|---|---|---|
-| `20261111111000` | RLS `sakra_kanal_nachrichten_select`, `ln_anfrage_mahnungen_select`: die beurteilte Zeile wird benannt; Richter `sakra_kanal_hat_empfaenger` | ja | die zwei Policies aus `20260912160000` neu anlegen |
-| `20261111111100` | Trigger `trg_03_aenderung_schutz` auf `nachrichten`: direkte Client-Änderung nur an der eigenen Nachricht | ja | `drop trigger trg_03_aenderung_schutz on public.nachrichten;` |
-| `20261111111200` | `ln_einreichen`, `tankbeleg_einreichen`: „der Server“ = kein Nutzer (`auth.uid()` null) | ja | die Körper aus `20260724250000` neu anlegen |
-| `20261111111300` | `state:monatsabschluss`: Teil „ma“ = nur der Status | ja | `update public.app_state_eigen_spec set spec = spec - 'ma' where grundschluessel = 'state:monatsabschluss';` |
-| `20261111111400` | `med_maske()`, `med_stueck_verdeckt()`: kein EXECUTE mehr für `authenticated` (nur die DEFINER-Richter rufen sie) | ja | `grant execute on function public.med_maske(), public.med_stueck_verdeckt(text, text, text, text, boolean) to authenticated;` |
+| `20261111111000` | RLS `sakra_kanal_nachrichten_select`, `ln_anfrage_mahnungen_select`: die beurteilte Zeile wird benannt; Richter `sakra_kanal_hat_empfaenger` — hinter Schalter `rls_namensfang_fest` (AUS: die alte Regel gilt per ODER weiter) | nein — Schalter | Schalter entfernen (AUS = Regel von vorher) |
+| `20261111111100` | Trigger `trg_03_aenderung_schutz` auf `nachrichten`: direkte Client-Änderung nur an der eigenen Nachricht — hinter Schalter `nachrichten_nur_eigene` (AUS: der Trigger prüft nichts) | nein — Schalter | Schalter entfernen; zuletzt `drop trigger trg_03_aenderung_schutz on public.nachrichten;` |
+| `20261111111200` | `ln_einreichen`, `tankbeleg_einreichen`: „der Server“ = kein Nutzer (`auth.uid()` null) — hinter Schalter `einreichen_garde_ohne_claim` (AUS: „der Server“ = `jwt_rolle()` null, wie bisher) | nein — Schalter | Schalter entfernen; zuletzt die Körper aus `20260724250000` neu anlegen |
+| `20261111111300` | `state:monatsabschluss`: Teil „ma“ = nur der Status — hinter Schalter `monatsabschluss_ma_nur_status` (Spec-Schlüssel `ma_schalter`; `app_state_eigen_spec_fuer` liefert den Teil „ma“ nur bei EIN, Specs ohne `ma_schalter` unverändert) | nein — Schalter | Schalter entfernen; zuletzt `update public.app_state_eigen_spec set spec = spec - 'ma' - 'ma_schalter' where grundschluessel = 'state:monatsabschluss';` |
+| `20261111111400` | `med_maske()`, `med_stueck_verdeckt()`: kein EXECUTE mehr für `authenticated` (nur die DEFINER-Richter rufen sie) — hinter Schalter `med_maske_nicht_direkt`: Trigger `trg_95_lot_l_med_maske_schalter` (AFTER auf `app_config`, Schlüssel `read_from`) entzieht bei EIN, gibt beim Verlassen von EIN `authenticated` zurück | nein — Schalter | Schalter entfernen (gibt EXECUTE an `authenticated` zurück) |
 | `20261111111500` | Trigger `trg_16_dispoprofile_fremd_fest` auf `app_state` (nur `state:dispoprofiles`) | nein — Schalter | `drop trigger trg_16_dispoprofile_fremd_fest on public.app_state;` danach `select public.dokumente_probe_wachen_angleichen();` (die Migration gleicht die Sonde `dokumente_wache_probe` selbst an: `probe_trg_16_dispoprofile_fremd_fest`) |
 | `20261111111600` | `eigene_mitarbeiter_id()`, `app_state_drole()`: nichts mehr für ein deaktiviertes Profil | nein — Schalter | die Körper aus `20260717000000` / dem letzten Stand neu anlegen |
 | `20261111111700` | Projektor `zeitbefunde` (`app_state_ma_zeitbefunde_sicht`, ein Zweig mehr in `app_state_ma_projektion`) | nein — unscharf | Teil „ma“ der Spec entfernen (unten) |
@@ -27,6 +27,27 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 | `20261111111960` | Folge zu `…1950` (Entscheid Nr. 18): bei EIN behält der LN-Manager das Schreiben von `state:wa` (`plan.write` zählt dort weiter mit `schreiben.ln`) — derselbe Schalter `stunden_ohne_plan_write` | ja | `…1960` bekräftigt den Entscheid nur; die Reihenfolge zwischen `…1950` und `…1960` hat keine Wirkung mehr. Rückweg wie `…1950` |
 | `20261111111970` | `state:antraege`: `antraege.daten_lesen` zählt nur noch zusammen mit `schreiben.antraege` (P085-3) — hinter Schalter `antraege_daten_nur_ansicht` | ja | `app_state_eigen_ohne` / `app_state_eigen_lesen_ohne` aus ihrem vorigen Stand neu einspielen, `app_state_spec_recht` löschen |
 | `20261111419500` | `state:antraege`, Mitarbeiter-Sicht (`app_state_ma_antraege_sicht`): ein Antrag OHNE `maId` gehört nicht mehr dem, der den gleichen Namen trägt (F-L2-2, Namensvetter) — hinter Schalter `antraege_eigen_strikt`. Garde: ersetzt nur den Produktions-Körper (Manifest `fa943865…`), sonst bricht die Migration ab | nein — Schalter | den Block `app_state_ma_antraege_sicht` aus `20261103172100` neu einspielen (oder Schalter entfernen: AUS = Körper von vorher) |
+
+## Die fünf Schalter von 111000–111400 (AUS = Standard) — Auftrag von A, 11.11: kein Recht ohne AUS-Schalter entzogen
+
+Alle fünf: AUS (kein Eintrag) = Verhalten von heute, Wort für Wort. EIN = die Korrektur. Bank je Schalter:
+`l1`…`l5` (⓪ AUS = wie vorher, ①… EIN, letzte Probe: zurück auf AUS).
+
+| Schalter | Migration | EIN bewirkt | Messung vor EIN |
+|---|---|---|---|
+| `rls_namensfang_fest` | `111000` | ein Mitarbeiter liest keine Sakra-Kanal-Nachricht mehr, die namentlich an andere geht, und nur die Mahnungen SEINER LN-Anfrage | kein `.from` auf `sakra_kanal_*` / `ln_anfrage_mahnungen` in `src` (grep) |
+| `nachrichten_nur_eigene` | `111100` | direktes UPDATE auf `nachrichten` nur an der eigenen Nachricht, Identität fest, archivierter Faden nur lesbar | die zwei Schreibwege des Chats (`chat/repository.js`) gehen auf die eigene Nachricht |
+| `einreichen_garde_ohne_claim` | `111200` | ein angemeldetes Konto ohne Claim `user_role` gilt nicht mehr als „der Server“ | Konten ohne `profiles.rolle` zählen: `select count(*) from public.profiles where rolle is null;` |
+| `monatsabschluss_ma_nur_status` | `111300` | eine Mitarbeiter-Sitzung bekommt von `state:monatsabschluss` nur den Status je Monat (ohne `schnappschuss`) | Mitarbeiter-Bildschirme lesen nur `status` (`bestaetigung/repository.js`) |
+| `med_maske_nicht_direkt` | `111400` | `med_maske()`, `med_stueck_verdeckt(…)` nicht mehr direkt aufrufbar (EXECUTE entzogen) | kein `rpc` darauf in `src` |
+
+```sql
+-- EIN (Name einsetzen):
+insert into public.app_config (key, value) values ('read_from', jsonb_build_object('<schalter>', 'ein'))
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- zurück (AUS):
+update public.app_config set value = value - '<schalter>' where key = 'read_from';
+```
 
 ## Schalter `ln_einreichen_streng` (AUS = Standard, kein Eintrag)
 
