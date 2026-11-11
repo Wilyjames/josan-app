@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 19:43Z — prod 145305cc56 (32b+32c) rejouée (DELTA-32c.md) : 291 PROUVÉES / 2 ROUVERTES (P100-10, part chunkFehler de P100-06) / 130 pas dans ce train / 17 non tranchables / 97 ouvertes (dont 7 PRÊTE-AUS) / 16 décisions. Seul vivant : le chef. Prochain pas : tête suivante → delta ; wagons ouv jugés à la fonte ; banc p073-4 (m1/zero-p073-f4) à voir entrer. Un BANK_TMP neuf PAR banc ; lire test par test un banc à plusieurs fautes.
+11.11 20:22Z — prod 5e8e53fdf1 (32d) rejouée (DELTA-32d.md) : 315 PROUVÉES / 0 ROUVERTE / 113 pas dans ce train / 17 non tranchables / 92 ouvertes (dont 7 PRÊTE-AUS) / 16 décisions. Seul vivant : le chef. Prochain pas : tête suivante → delta (même méthode, 355 bancs + bancs entrés) ; wagons ouv jugés à la fonte. Un BANK_TMP neuf PAR banc ; lire test par test un banc à plusieurs fautes.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -282,3 +282,10 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - PRÊTE-AUS (règle M2) : 5 « pas dans ce train » passent en ouvertes.
 - Compte : **291 PROUVÉES / 2 ROUVERTES / 130 pas dans ce train / 17 non tranchables / 97 ouvertes (dont 7 PRÊTE-AUS) / 16 décisions**.
 - Wagons des fenêtres ouv (P034-02, P068-F3, P099-07, P047-F4, P037-F3, P010-3, P009-01/02/05, P094-03/04/05, P097-1/2/5, P098-3, bancs 001–025 et 026–050) : jugés à leur fonte.
+
+## Train 32d EN PROD (5e8e53fdf1) — 20:22Z
+
+- 355 bancs rejoués sur la prod (DELTA-32d.md). Aucun passage vert → rouge. 0 régression sur les 291 PROUVÉES.
+- +24 PROUVÉES : P100-06 et P100-10 (plus aucune ROUVERTE), 17 depuis « pas dans ce train », 5 depuis « ouvertes » (dont P034-02 et 068-F3, wagons ouv).
+- Le banc P073-F4 au contrat décidé est entré en prod, vert.
+- Compte : **315 PROUVÉES / 0 ROUVERTE / 113 pas dans ce train / 17 non tranchables / 92 ouvertes (dont 7 PRÊTE-AUS) / 16 décisions**.
