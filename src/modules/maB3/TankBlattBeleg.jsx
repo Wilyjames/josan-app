@@ -40,7 +40,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
   const [tickets, setTickets] = useState([]);
   const [ungelesen, setUngelesen] = useState([]);
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const [nullFrage, setNullFrage] = useState(false);   // n° 12 tranché : premier Beleg à 0 € → une confirmation nommée
   const ref = useRef(null);
   const ocrLauf = useRef(0);
   const dateiIdsRef = useRef(null);
@@ -82,7 +82,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
   const senden = async () => {
     if (grund) { toast && toast(grund, "warn"); return; }
     const b = parseFloat(String(betrag).replace(",", "."));
-    if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; }
+    if (!(b >= 0)) { toast && toast(tt("Betrag angeben"), "warn"); return; } if (!nach && b === 0 && !nullFrage) { setNullFrage(true); return; }
     setBusy(true);
     let quittiert = false;
     const fertig = (r) => {
@@ -157,8 +157,8 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
           {!nach && <label className="mx-fld">{tt("km-Stand (Tacho)")}
             <ZahlFeld nachkomma={0} value={kmStand} placeholder={tt("z. B. 84 210")} onChange={(e) => setKmStand(e.target.value)} onGueltig={(ok) => setUngueltig((u) => ({ ...u, km: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, km: false }))} /></label>}
           <label className="mx-fld">{nach ? tt("Betrag des Nachtrags €") : tt("Betrag €")}
-            <ZahlFeld min="0" geld value={betrag} placeholder="0,00" onChange={(e) => setBetrag(e.target.value)} onGueltig={(ok) => setUngueltig((u) => ({ ...u, betrag: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, betrag: false }))} /></label>
-          {ocrLaeuft && <p className="mx-nk-h" data-ocr="laeuft">{tt("Beleg wird gelesen …")}</p>}
+            <ZahlFeld min="0" geld value={betrag} placeholder="0,00" onChange={(e) => { setBetrag(e.target.value); setNullFrage(false); }} onGueltig={(ok) => setUngueltig((u) => ({ ...u, betrag: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, betrag: false }))} /></label>
+          {nullFrage && <div className="mx-sd-warn sm" role="alert" data-a="nullFrage"><span>{tt("Wirklich 0 € ? Der ganze Betrag wird deinem Konto belastet.")}</span></div>}{ocrLaeuft && <p className="mx-nk-h" data-ocr="laeuft">{tt("Beleg wird gelesen …")}</p>}
           {!ocrLaeuft && ocr != null && <p className="mx-nk-h" data-ocr="erkannt">{tt("Erkannt:")} <b>{euro(ocr)}</b>{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""} — {tt("nur ein Vorschlag, deine Eingabe zählt.")}</p>}
           {!ocrLaeuft && ungelesen.length > 0 && <div className="mx-sd-warn sm"><Ic d="M12 3 2 21h20zM12 10v5M12 18h.01" /><span>{ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span></div>}
           {!ocrLaeuft && tickets.length > 0 && <div className="mx-nk-sum">
@@ -175,7 +175,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
         <button type="button" className="mx-btn line" onClick={onClose}>{tt("Abbrechen")}</button>
         {modus && <button type="button" className="mx-btn gold" data-a="belegSenden" disabled={busy || !!grund} title={grund || undefined} onClick={senden}>
           <Ic d={BELEG} />
-          {busy ? (nach ? tt("Wird nachgereicht …") : tt("Wird gesendet …")) : (nach ? tt("Nachreichen") : tt("Beleg senden"))}
+          {busy ? (nach ? tt("Wird nachgereicht …") : tt("Wird gesendet …")) : (nach ? tt("Nachreichen") : nullFrage ? tt("Ja, 0 € senden") : tt("Beleg senden"))}
         </button>}
       </div>
     </>
