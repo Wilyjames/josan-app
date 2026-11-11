@@ -891,7 +891,7 @@ export function befund(kontext, entwurf) {
     // ---- A : LA PORTE. Le Befund ne rejuge rien, il rapporte. --------
     const tuer = darfEingeplantWerden(ma, { datum: e.datum, funktion: p.funktion, zweitfunktion: p.zweitfunktion || (p.zelle && p.zelle.zweitfunktion) || null }, k);   // 11.11 (audit F3) : la seconde fonction passe la même porte
     for (const g of tuer.gruende) {
-      a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema }));
+      a.push(item(EBENE.A, g.code, wer, g.text, { von: g.von, bis: g.bis, thema: g.thema, grund: g }));   // P036-F1 : le motif complet de la porte (état, date) voyage
     }
     const dop = doppelt && doppelt.get(doppelSchluessel(pers));
     if (dop && dop.anzahl > 1) {
@@ -1225,7 +1225,7 @@ export function befundAnsicht(b) {
           // `zahl` : un constat agrege porte son COMPTE, et le compte est un
           // nombre — donc il traverse `tt` sans se faire traduire. C'est ce
           // qui permet a un libelle allemand de rester une chaine FIXE.
-          code: i.code, text: i.text, fix: i.fix, zahl: i.zahl,
+          code: i.code, text: i.text, fix: i.fix, zahl: i.zahl, grund: i.grund,
         })),
       })),
     }));

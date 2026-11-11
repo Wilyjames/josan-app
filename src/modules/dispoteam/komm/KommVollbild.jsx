@@ -76,6 +76,11 @@ function useKommVollbild() {
     if (typeof document === "undefined") return;
     for (const e of document.querySelectorAll(".shell, .shell>.main, .shell .content, #komm-maquette, #komm-maquette .app")) if (e.scrollLeft) e.scrollLeft = 0;
     if (typeof window !== "undefined" && window.scrollX) window.scrollTo(0, window.scrollY);
+    // HOTFIX Team CSS 11.11 (Wilfrid : « hotfix css Team dispo (computer et tel) c est une catastrophe » ; faute 6hw7) : la hauteur
+    // de Team (useResthoehe, KommTeam.jsx) ne se remesurait qu'au montage et au resize — après « Zurück » elle gardait celle du plein
+    // écran (1440×900 : 900 px posés à 57 px, la page défilait de 57 px, la bande sombre sortait, boutons du haut blanc sur blanc).
+    // L'attribut est déjà posé/retiré (effet déclaré plus haut) : on demande la remesure sur la coque à jour.
+    if (typeof window !== "undefined" && typeof Event === "function") window.dispatchEvent(new Event("resize"));
   }, [an]);
   // 09.11 · KOMM-12 (Wilfrid : « quand on met le Vollbild, à un moment ça bugue » — la page glisse à gauche, la liste coupée) :
   // un focus ou un scrollIntoView faisait défiler EN TRAVERS un cadre qui ne doit jamais l'être. Tant que le plein écran est là,

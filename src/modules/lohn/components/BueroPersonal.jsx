@@ -37,6 +37,8 @@ import {
   bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, bueroStundenlohnAnzeige, bueroMitFrist, BUERO_FICHE_FRIST, BUERO_LOHNSATZ_FRIST, istAusgetreten, bueroPersonalListe, darfGeloeschteSehen,
   DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
 } from "../bueroPersonal.js";
+// 11.11.2026 · revue complète lohn (P-1, P-2) — les règles pures de cet écran.
+import { konfigStand, konditionenSperre, fehlerText, KONDITIONEN_LESEFEHLER } from "./bueroPersonalSchirm.js";
 
 const LEER = { name: "", tel: "", bueroFunktion: "", email: "", geburtstag: "", start: "", eintritt: "", austritt: "",
   datevPersonalnr: "", urlaubTage: "", nichtAbrechnen: false,
@@ -60,11 +62,16 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const [start, setStart] = useState(LEER);         // was beim Öffnen galt : nur Geändertes wird geschrieben
   const [fehler, setFehler] = useState("");
   const [laeuft, setLaeuft] = useState(false);
+  const [kGelesenBeimOeffnen, setKGelesenBeimOeffnen] = useState(false);   // P-1 : les Konditionen étaient-elles LUES quand ce formulaire s'est ouvert ?
   const [umWer, setUmWer] = useState(""); const [ehemalige, setEhemalige] = useState(false); const [loeschGrund, setLoeschGrund] = useState(null); useEffect(() => aufFelderVerworfen((funde) => { for (const f of funde || []) toast && toast(`${tt("Nicht übernommen")} · ${f.name || f.ref}: ${(f.felder || []).join(", ")} — ${tt("nur Verwaltung/Administrator")}`, "warn"); }), [toast]);   // R353 (b) : « Gelöschte anzeigen » ; null = keine Lösch-Frage offen
 
   if (!sieht) return null;
   const anlegen = darfBueroAnlegen(drole) && !!mutiere;
-  const konditionen = darfBueroKonditionen(drole, schreibRechte);
+  const kStand = konfigStand(q);
+  // P-1 : le DROIT (`kRecht`) et l'ÉTAT (`kSperre`) sont deux questions ; `konditionen` reste « peut éditer maintenant ».
+  const kRecht = darfBueroKonditionen(drole, schreibRechte);
+  const kSperre = offen ? konditionenSperre({ neu: offen === "neu", gelesenBeimOeffnen: kGelesenBeimOeffnen, stand: kStand }) : "";
+  const konditionen = kRecht && !kSperre;
   const pnr = darfDatevPnr(drole);
   const mail = darfFicheEmail(drole, schreibRechte);
   const wer = akteurPerson(verlaufAkteur()) || tt("Lohnbüro");
@@ -78,7 +85,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   const umMa = baustelle.find((m) => String(m.id) === String(umWer)) || null;
 
   const oeffnen = (z) => {
-    setFehler(""); setLoeschGrund(null);
+    setFehler(""); setLoeschGrund(null); setKGelesenBeimOeffnen(kStand === "gelesen");
     if (!z) { setForm(LEER); setStart(LEER); setOffen("neu"); return; }
     const m = z.fiche || {};
     const k = (m.id && konfig[m.id]) || {};
@@ -139,11 +146,12 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
     const datum = form.austritt || heute;
     setLaeuft(true); setFehler("");
     try {
-      const r = await bueroFicheAendern({ sd, maId: fiche.id, felder: { austritt: datum }, mutiere, drole, schreibRechte });
-      if (!r.ok) { setFehler(r.fehler); return; }
+      const r = await bueroMitFrist(bueroFicheAendern({ sd, maId: fiche.id, felder: { austritt: datum }, mutiere, drole, schreibRechte }), tt(BUERO_FICHE_FRIST));
+      if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
       toast && toast(`✓ ${fiche.name} · ${tt("Austritt")} ${tag(datum)}`);
       setOffen(null);
-    } finally { setLaeuft(false); }
+    } catch (e) { const t = fehlerText(e); setFehler(t); toast && toast(t, "warn"); }   // P-2 : un rejet de la porte ne se tait plus
+    finally { setLaeuft(false); try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ } }
   };
 
   const ficheGesperrt = fiche ? !(darfFicheAendern(drole, fiche) && mutiere) : !anlegen;
@@ -167,7 +175,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
       if (!r.ok) { setFehler(r.fehler); toast && toast(r.fehler, "warn"); return; }
       toast && toast(`✓ ${z.name} · ${tt("wiederhergestellt")}`);
       try { qc.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }
-    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }
+    } catch (e) { const t = fehlerText(e); setFehler(t); toast && toast(t, "warn"); }   // P-2 : ce bouton vit dans la LISTE — `fehler` ne s'y rend pas, le toast si
     finally { setLaeuft(false); }
   };
 
@@ -181,7 +189,8 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
       <div className="sec-b">
         <div className="hint">{tt("Büro-Personal = jedes Profil mit Dispositions-Rolle (automatisch, aus den Konten gelesen) und Büro-Mitarbeiter ohne Konto. Es erscheint in keinem Baustellen-Ablauf — sein Lohn läuft über Lohn › Büro.")}</div>
         {!anlegen && <div className="hint" role="note">🔒 {tt(FICHE_RECHT_FEHLT)}</div>}
-        {!konditionen && <div className="hint" role="note">🔒 {tt(KONDITION_RECHT_FEHLT)}</div>}
+        {!kRecht && <div className="hint" role="note">🔒 {tt(KONDITION_RECHT_FEHLT)}</div>}
+        {kStand === "fehler" && <div className="hint rot" role="alert" data-testid="buero-personal-konfig-lesefehler">{tt(KONDITIONEN_LESEFEHLER)}</div>}
         {qv.isError && <div className="hint" role="alert">{tt("Die Dispositions-Konten konnten nicht gelesen werden — die Liste zeigt nur die Büro-Fiches.")}</div>}
         <label className="lbl no-print"><input type="checkbox" checked={ehemalige} onChange={(e) => setEhemalige(e.target.checked)} /> {tt("Ausgetretene zeigen")}</label>
         {darfGeloeschteSehen(drole) && <label className="lbl no-print"><input type="checkbox" checked={geloeschte} onChange={(e) => setGeloeschte(e.target.checked)} /> {tt("Gelöschte anzeigen")}</label>}
@@ -224,7 +233,8 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
                 <td className="no-print">{z.geloescht
                   ? <button className="btn-ghost sm" disabled={laeuft || !darfBueroWiederherstellen(drole, z.fiche) || !mutiere}
                     title={darfBueroWiederherstellen(drole, z.fiche) ? "" : tt(WIEDERHERSTELLEN_RECHT_FEHLT)} onClick={() => wiederherstellen(z)}>{tt("Wiederherstellen")}</button>
-                  : <button className="btn-ghost sm" onClick={() => oeffnen(z)}>{tt("Bearbeiten")}</button>}</td>
+                  : <button className="btn-ghost sm" data-testid="buero-personal-bearbeiten" disabled={kStand === "liest"}
+                    title={kStand === "liest" ? tt(konditionenSperre({ stand: kStand })) : ""} onClick={() => oeffnen(z)}>{tt("Bearbeiten")}</button>}</td>
               </tr>);
             })}</tbody></table></div>}
 
@@ -248,6 +258,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
           </div>
           {fiche && umstellen && <div style={{ marginTop: 8 }}><span className="fns">{tt("Einsatzbereich")} </span><EinsatzbereichFeld key={fiche.id} ma={fiche} sd={sd} drole={drole} mutiere={mutiere} toast={toast} className="inp" nachher={() => setOffen(null)} /></div>}
           <label className="lbl" style={{ marginTop: 8 }}><input type="checkbox" checked={!!form.nichtAbrechnen} disabled={ficheGesperrt} onChange={set("nichtAbrechnen")} /> {tt("nicht über die App abrechnen (z. B. Test-, System- oder Inhaber-Konto)")}</label>
+          {kRecht && !!kSperre && <div className="hint rot" role="alert" data-anker="lohn.buero-personal.konditionen-sperre">🔒 {tt(kSperre)}</div>}
           <div className="fgrid" style={{ marginTop: 8 }}>
             <label>{tt("Modus")}
               <JosanWahl className="inp" value={form.modus} disabled={!konditionen} onChange={set("modus")}>

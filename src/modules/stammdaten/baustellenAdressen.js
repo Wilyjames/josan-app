@@ -15,7 +15,7 @@
 import { hatRecht } from "../../lib/rechte.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { clean } from "../../lib/format.js";
-import { baustellenAdresseFelder } from "../../lib/baustellen-adresse.js";
+import { baustellenAdresseFelder, adresseZusammensetzen, mitBaustellenAdresse } from "../../lib/baustellen-adresse.js";
 
 export const BAUSTELLEN_ADRESSE_RECHT = "baustellen.adresse_bearbeiten";
 
@@ -29,7 +29,7 @@ const norm = (v) => String(v ?? "").replace(/\s+/g, " ").trim().toLowerCase()
 /** L'état d'une adresse : « vollstaendig » (Straße, PLZ, Ort), « unvollstaendig », « fehlt ». */
 export function adressStatus(f) {
   if (!f || !clean(f.text)) return "fehlt";
-  return clean(f.strasse) && clean(f.plz) && clean(f.ort) ? "vollstaendig" : "unvollstaendig";
+  const de = !clean(f.land) || /^(de|deu|d|deutschland|germany|allemagne)$/i.test(clean(f.land)); return clean(f.strasse) && clean(f.plz) && clean(f.ort) && (!de || /^\d{5}$/.test(clean(f.plz))) ? "vollstaendig" : "unvollstaendig";   // parcours 069 P069-08 : une PLZ allemande = 5 chiffres ; hors d'Allemagne on ne juge pas
 }
 
 /** Les lignes du panneau : chaque chantier du plan (avec son nombre d'Einsätze)
@@ -59,3 +59,18 @@ export function adressStand(zeilen = []) {
   for (const z of zeilen) s[z.status] = (s[z.status] || 0) + 1;
   return s;
 }
+
+// ---- Audit Modul Stammdaten · 11.11.2026 ----
+/** Der Nutzer hat die GEZEIGTE Adresse geändert ? Verglichen wird die Eingabe
+ *  mit den gezeigten Feldern, nicht mit dem gespeicherten Text : eine alte
+ *  Adresse (Text ohne Komma, mit « Deutschland ») wurde sonst beim bloßen
+ *  Durchtabben der Zeile neu geschrieben. */
+export const adresseGeaendert = (eingabe, gezeigt) =>
+  adresseZusammensetzen(eingabe) !== adresseZusammensetzen(gezeigt);
+
+/** Die Koordinaten einer Prüfung landen nur bei der Adresse, die sie messen :
+ *  wurde die Adresse geändert, während die Prüfung lief, bleibt alles, wie es
+ *  ist (die alte Adresse überschreibt die neue nicht). Rein, für `mutiereStammdaten`. */
+export const mitKoordinaten = (sd, name, gemessen, punkt) =>
+  (baustellenAdresseFelder(sd, name).text === ((gemessen && gemessen.text) || "") && gemessen && gemessen.text
+    ? mitBaustellenAdresse(sd, name, { ...gemessen, ...punkt }) : sd);
