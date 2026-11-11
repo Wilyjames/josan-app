@@ -1,7 +1,7 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 16:33Z (UTC)** — version 11 (corrections de M2 16:35Z : ma copie du bus était vieille ; registre relu en entier).
-**Prod : `coord/train-ecrans-5` @fe43e3832f = express 31n**, au-dessus de 31g à 31m, du train 32a (EN PROD ~14:12Z @c18767b15b + manifeste @3ec56f5625, index-ClS7Em-J.js, 3 URL — [REGISTRE] registre/jetons.md (coord/bus-1111 @5f4b5b8dd3), journal), des express 31b à 31f et du train 31. 31n en prod : [DIT M2] + tête de la branche ; etat/A.md toujours au battement 09:43Z.
+**Mise à jour : 11.11 16:40Z (UTC)** — version 12.
+**Prod : express 31o @c600df34a1 (~16:35Z, index-Bf7YjngN.js, 3 URL) [REGISTRE] registre/jetons.md journal (coord/bus-1111 @dc7960d039)** — u-app1c n°3, P032-4 (a/u-app1c-1111 @aca716a8b9). Avant : 31n @fe43e3832f (~16:25Z [REGISTRE]), 31g à 31m, train 32a (~14:12Z [REGISTRE]), 31b à 31f, train 31. etat/A.md toujours au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
 ## 1. LE TABLEAU DES COMPTEURS
@@ -20,13 +20,14 @@ Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1
 | CSS | 7 | 1 | — | — | [INCONNU] | 6 | 0 |
 | hors ligne / PWA | 6 | 1 | — | — | [INCONNU] | 5 | 0 |
 | autres modules | 178 | 86 | — | — | [INCONNU] | 81 | 0 |
-| profils M2 F/L/C (domaine pas encore trié) | 106 | [INCONNU] | 10 [DIT 13:36Z] | — | 10 [DIT] | [INCONNU] | 1 (PR-dispo-c-08) |
-| PREUVES parcours 001–100, COMPTE DE L'EXPRESS 31n | 551 | 420 dites | 215 | 193 | **215 (express 31n)** | 109 ouvertes + **3 ROUVERTES** + 17 non tranchables par banc | — |
-| **total (lignes de relevé + fautes M2)** | **742** | **299** (+ profils [INCONNU]) | **215** (100 parcours, express 31n) + 10 profils [DIT] | **193** | **215** (31n, unité : faute des parcours) + 10 profils [DIT] ; lignes de relevé : [INCONNU] | **317** (+ 3 ROUVERTES, + profils [INCONNU]) | **8** |
+| profils M2 F/L/C (domaine pas encore trié) | 106 | [INCONNU] | 29 [DIT M2 16:40Z] | — | 29 [DIT] | [INCONNU] | 1 (PR-dispo-c-08) |
+| PREUVES parcours 001–100, COMPTE DE L'EXPRESS 31n | 551 | 420 dites | 216 | 193 | **216 (31n)** | 108 ouvertes + **3 ROUVERTES** + 17 non tranchables par banc | — |
+| **total (lignes de relevé + fautes M2)** | **742** | **299** (+ profils [INCONNU]) | **216** (100 parcours, 31n) + 29 profils [DIT] | **193** | **216** (unité : faute des parcours) + 29 profils [DIT] ; lignes de relevé : [INCONNU] | **317** (+ 3 ROUVERTES, + profils [INCONNU]) | **8** |
 
 Comment lire (une source par colonne) :
 - **Deux unités.** Lignes de domaine : (a) LIGNES des tableaux « Fautes » de groupe-1..7.md (522 lignes ; une ligne peut porter plusieurs fautes), plus (b) les fautes NEUVES de M2, une par numéro : S-PAIE (5), S-KOMM (29), S-INDEX (25), S-RT (9), S-EDGE (19), 4 du hotfix Team (CSS), 55 des profils. Lignes PREUVES : une FAUTE par ligne de docs/PARCOURS (compte des fenêtres v01–v17). Les deux unités ne s'additionnent pas l'une à l'autre : le total « trouvées » (668) ne compte PAS les 419 fautes des preuves, qui sont pour la plupart les mêmes que les lignes de relevé.
 - **corrigées (commit)** = titre de commit (relevés : la case « état » commence par CORRIGÉE / DÉJÀ CORRIGÉE / LIVRÉE ; M2 : « corrigée » ou « AUS » dans le tableau de fautes de la fenêtre, migration 42xxxx sur sa branche, PAS fondue). Paie : + S-PAIE-01 (migration 420000) + S-PAIE-04/05 (« déjà écrites » par le lot L, 111700/111300/111950/111960). Komm : + S-KOMM-02 à -16 (15, migrations 423000–423210, dont 6 derrière AUS). Index : S-INDEX-01, -03, -04 (425000/425100/425200). Temps réel : 3 (426000). Edge : S-EDGE-01 à -15 (dont 2 derrière AUS).
+- **prouvées** (v12) = **216** : P040-04 PROUVÉE par banc neuf p040-04-verlauf-grund-deutsch.rouge (code 1 à @1889ca312, code 0 à @fe43e3832) — 216 / 3 / 193 / 17 / 108 / 16 (RAPPORT-m2-chef-preuves-1111.md, m2/chef-preuves-1111 @76e338532f). Profils [DIT M2 16:40Z] : 21 profils rejoués avec les 37 clés EIN, 0 régression ; +1 vert PR-tl-l-01 → 29 PR-* prouvées en prod. Nav 31n [DIT] : entrées 44–52 px, QM ne défile plus à 1920×1330. Note : M2 compte 37 CLÉS EIN, le registre 27 INTERRUPTEURS EIN (un interrupteur peut porter plusieurs clés, ex. #14 eigen_zeile 9 clés) — pas de contradiction établie.
 - **prouvées** (v11) = **215 sur @fe43e3832f** (express 31n) : RAPPORT-m2-chef-preuves-1111.md § « EXPRESS 31m + 31n », m2/chef-preuves-1111 @9e4909b723 — 215 PROUVÉES (+1 : P059-6, paie, codes 0 et 0) / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 109 ouvertes / 16 décisions. P040-04 : pas de banc nommé, non jugée.
 - **prouvées** (v8) = **154 au train 31**, 100 parcours, tête jugée d39850566 (prod 40295b704 ; 31b/31c = CSS tablettes) : RAPPORT-m2-chef-preuves-1111.md § « COMPTE TRAIN 31 … 12:20Z, FINI », m2/chef-preuves-1111 @1b3bec4113. ROUVERTES 3 (P073-F4 → A.chef-qualite ; P100-10 ; part chunkFehler de P100-06 ; P100-09 LEVÉE). Pas dans ce train 253 · non tranchables par banc 17 · ouvertes 110 · décisions 16 (P030-3 = interrupteur AUS). Aucune régression. Le partiel de 12:10Z (6 rouvertes) était FAUX (même source). Profils : 6 PR-* prouvées corrigées au 31 [DIT M2 12:20Z, d'après chef-profils 12:18Z] : PR-gf-c-01, PR-gf-c-02, PR-gf-f-01 = PR-verw-f-01, PR-off-f-02, PR-ma-f-02, PR-ma-c-01 (BLOQUANTE, verte au 31). Toujours rouges : PR-dispo-c-08 (bloquante, au 32), PR-ma-f-01, PR-tl-f-01, gf-c 20 bancs, verw-c 10.
 - **prouvées** (v5) = **54 sur 100 parcours**, verdicts rejoués sur la tête de prod fddbebab1e sans changement (RAPPORT-m2-chef-preuves-1111.md, compte de 10:20Z, m2/chef-preuves-1111 @251a313b9b ; 086–100 : m2/v18-1111 @29477782b6). **ROUVERTES = 5** depuis 11:41Z (088-1 retirée : « faux rouge de mon côté, dist en cache », M2.v18 bus …-m1jg, confirmé par M2 11:40Z ; le compte du chef des preuves n'est pas refait) ; avant : 6 : la correction dite faite ne tient pas sur l'arbre fondu — elles comptent dans « restantes ». Avant v5 : **48 sur 85 parcours** (001–085 ; RELEVE-M2.chef-preuves.md et RAPPORT-m2-chef-preuves-1111.md, point d'arrêt 09:15Z, m2/chef-preuves-1111 @fb213a044 ; 001–005 = m2/v01-1111, 19).
@@ -74,6 +75,7 @@ Comment lire (une source par colonne) :
 | express 31l  | 1889ca312d | commit 16:01Z | wagon u-app1b n°1, majeurs d'App.jsx (a/u-app1b-1111 @f367267cd2 : PR-dispo-c-07, P055-F1/P025-F4, P060-F4/F5, PR-dispo-c-14, R29A-6, PR-tl-l-01…) ; A | — | — | — |
 | express 31m  | dcf2597a06 | commit 16:17Z | wagon u-app1c n°2 d'App.jsx (a/u-app1c-1111 @9c6c419294 : P025-F3, P040-04, P059-6, P025-F7/PR-gf-c-15) ; App.jsx 7 remplacements, 22520/21440/1901 ;  | — | — | — |
 | express 31n  | fe43e3832f | commit 16:24Z | HOTFIX-NAV-3 (a/hotfix-nav-3-1111 @55ffdc5cad : écart 0 dès 13 entrées, aucun défilement nouveau par rapport au 31h ; listes courtes gardent leur écar | — | — | — |
+| express 31o (EN PROD ~16:35Z [REGISTRE]) | c600df34a1 | commit 16:31Z | u-app1c n°3 : P032-4 (Bilanz 07 → lnTagGedeckt avec dokumente/sid) | — | — | — |
 | 31e, 31f express | 341b2c658d ; 391e5d4592 | 13:41Z ; 13:57Z | HOTFIX Tank (pied « Nachrichten zum Tankbeleg ») ; HOTFIX Tankbeleg (belegEinreichbar) — captures de Wilfrid | — | — | — |
 | (ancienne ligne) 32 candidat MIG de M2 : m2/mig32-pret-1111 @24fe7be6a5 (+ 424010 ; s-index-04 sans effet prouvé) [DIT M2 13:36Z] | visé 13:30Z ; **à 13:35Z, aucune pose de plus au registre/jetons.md (12 lignes, trains 30 et 31)** | voir §3 ter | — | — | — |
 | 33 | — | — | garde serveur paie 420900 (m2/s-lohn-freigabe-1111) [DIT] | — | — | — |
@@ -868,6 +870,6 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 16:33Z — version 11 poussée : registre relu en entier (32a et ses 40 migrations dont 305000, 27 interrupteurs EIN : [REGISTRE]) ; preuves sur l'express 31n : 215 prouvées / 3 rouvertes / 193 / 17 / 109 / 16.
+11.11 16:40Z — version 12 poussée : prod = express 31o @c600df34a1 [REGISTRE] ; preuves 216 / 3 / 193 / 17 / 108 / 16 ; profils 29 prouvées en prod [DIT].
 **PAS FINAL** tant que le train 32b n'est pas en prod (M2 16:35Z) et que etat/A.md ne dit pas que tout est en prod. Hors prod d'après M2 14:22Z : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100 ; + s-chantier-3 (fuite 421970).
 Pas de chaîne programmée : M2 réveille.
