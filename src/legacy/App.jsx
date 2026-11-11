@@ -6349,8 +6349,8 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
     </div>
     <div className="kpis big">
       <Kpi l="Einsätze heute" v={heute.length} c={C.prim} ic={I.clock} onOpen={week?()=>goto("plan",twi):undefined}/>
-      <Kpi l="Schichten Woche" v={S?S.schichten:0} onOpen={week?()=>goto("plan",twi):undefined}/>
-      <Kpi l="Netto-h Woche" v={S?fmtH(S.net):"0:00"} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l={`${tt("Schichten Woche")} (${tt("zählend")})`} v={S?S.schichten:0} onOpen={week?()=>goto("plan",twi):undefined}/>
+      <Kpi l={`${tt("Netto-h Woche")} (${tt("zählend")})`} v={S?fmtH(S.net):"0:00"} c={C.prim} onOpen={week?()=>goto("plan",twi):undefined}/>
       {/* C-2 : les deux `goto` existaient déjà quinze lignes plus bas — ce n'est
           pas une invention, c'est le même geste posé sur la tuile qui l'annonce. */}
       <Kpi l="Offene Anträge" v={openA.length} c={openA.length?C.amber:C.slate} ic={I.inbox} onOpen={()=>goto("antr")}/>
