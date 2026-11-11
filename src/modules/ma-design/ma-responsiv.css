@@ -20,3 +20,7 @@
   .maapp .mx-team-voll{position:relative}
   .maapp .mx-team-voll::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--mx-ziel));height:max(100%,var(--mx-ziel));transform:translate(-50%,-50%)}
 }
+/* MA-G4 · clavier ouvert (iPad paysage : la fenêtre fond de 40 %), le champ touché d'un formulaire (Urlaub & Abwesenheit) passait
+   SOUS la barre d'envoi collée en bas (.m-actions, sticky : styles/maPremium.js) — on tapait à l'aveugle. Le défilement d'un
+   formulaire réserve en bas la hauteur de cette barre : le navigateur remonte le champ au-dessus d'elle (scroll-padding). */
+.maapp .modal:has(.m-actions),.maapp .modal:has(.m-actions) *{scroll-padding-bottom:calc(var(--mx-ziel) + var(--sp-2) + var(--sp-5) + var(--sp-3) + env(safe-area-inset-bottom, 0px))}
