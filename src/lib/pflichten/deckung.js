@@ -226,7 +226,8 @@ function passt(p, n, teil) {
     case PFLICHT_ART.LEISTUNGSNACHWEIS: {
       const deckt = n.deckt && typeof n.deckt === "object" ? n.deckt : null;
       const sids = deckt && Array.isArray(deckt.sids) ? deckt.sids.map(txt) : [];
-      const sid = Array.isArray(p.umfang.sids) ? txt(p.umfang.sids[0]) : "";
+      const um = p.umfang || {};   // 11.11.2026 (candidate 5) : une obligation venue d'ailleurs, sans umfang, ne fait pas lever
+      const sid = Array.isArray(um.sids) ? txt(um.sids[0]) : "";
       if (sid && sids.includes(sid)) return true;
       const tage = deckt && Array.isArray(deckt.tage) ? deckt.tage.map(iso) : [];
       return !!v.baustelleKey && txt(n.baustelleKey) === txt(v.baustelleKey)
@@ -252,7 +253,8 @@ function geltungDeckt(n, p, teil) {
   // posée sur l'obligation (`umfang.stichtag`). Sans aucune des deux, on ne
   // juge pas — mais le registre en pose toujours une, et c'est pour cela qu'un
   // « Non évalué » ici signale une obligation venue d'ailleurs.
-  const ziel = teil.tag || iso(p.umfang.stichtag) || iso(p.umfang.von) || iso(p.umfang.bis);
+  const um = p.umfang || {};   // 11.11.2026 (candidate 5) : sans umfang → « Non évalué » (null), pas une exception
+  const ziel = teil.tag || iso(um.stichtag) || iso(um.von) || iso(um.bis);
   if (!ziel) return null;          // rien à comparer : on ne juge pas
   if (von && ziel < von) return false;
   if (bis && ziel > bis) return false;
