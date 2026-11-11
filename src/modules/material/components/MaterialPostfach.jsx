@@ -43,7 +43,7 @@ export default function MaterialPostfach({ mat = {}, engpass = null, weeks = [],
                 {x.betrag != null && <span className="kf-item-d">{euro(x.betrag)}</span>}
               </div>
               <div className="kf-lt-akt no-print">
-                <span className="hint">{tt("Herkunft")}: {tt(x.herkunft)}</span>
+                <span className="fns">{tt("Herkunft")}: {tt(x.herkunft)}</span>
                 <button type="button" className="btn-ghost sm" data-anker="material.postfach-oeffnen" data-wert={x.geste}
                   onClick={() => onOeffnen && onOeffnen(x.geste)}>→ {tt(MAT_REITER_LABEL[x.geste] || "Öffnen")}</button>
               </div>
