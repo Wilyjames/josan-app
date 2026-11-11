@@ -66,7 +66,7 @@ describe("③ Stand-Filter : alle drei Stellungen × beide Spalten, Demodaten KW
   for (const s of ["offen", "zurueck", "erledigt"]) {
     it(`« ${s} » : ein Paar mit Beleg zurück steht links GENAU DANN, wenn sein Beleg rechts steht`, () => {
       const z = zelle(s);
-      const links = new Set(z.a.filter((e) => e.marke.text === "Beleg zurück").map((e) => e.anfrage.id));
+      const links = new Set(z.a.filter((e) => String(e.marke.text).startsWith("Beleg zurück")).map((e) => e.anfrage.id));
       const rechts = new Set(z.r.filter((e) => e.typ === "beleg").map((e) => e.anfrage.id));
       expect([...links].sort()).toEqual([...rechts].sort());
       // die Marke der Zeile widerspricht ihrem Stand nie
@@ -96,7 +96,7 @@ describe("④ der Leertext behauptet unter einem Filter keine Wochen-Tatsache", 
       expect(w.leerAusgabe, JSON.stringify(f)).not.toMatch(/Woche/);
     }
     const q = fs.readFileSync(path.resolve(process.cwd(), "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"), "utf8");
-    expect(q).toContain("worte={kraftstoffArWorte(arNav.filter)}");
+    expect(q).toContain("worteVon={kraftstoffArWorte}");   // HOTFIX bureau ③ : la vue du module passe SON filtre actif aux mots
   });
 });
 
