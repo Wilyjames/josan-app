@@ -20,7 +20,7 @@ import { KONTEN } from "../r33/boot-bank/welt.mjs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const MIN = 44, MAX = 66, VIDE_MAX = 64;
 const VOLL = ["master", "chefin"];
-const GROESSEN = [[1440, 900], [1280, 720]];
+const GROESSEN = arg("groessen") ? arg("groessen").split(",").map((g) => g.split("x").map(Number)) : [[1440, 900], [1280, 720]];
 const ROLLEN = KONTEN.map((k) => k.drole).filter((d) => d !== "mitarbeiter");
 let h; try { h = await starten({ dist: arg("dist") }); } catch (e) { console.error("BANK KAPUTT " + String(e.message || e)); process.exit(2); }
 const messen = () => {

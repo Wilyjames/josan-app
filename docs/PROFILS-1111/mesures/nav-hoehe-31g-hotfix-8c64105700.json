@@ -1,0 +1,716 @@
+{
+ "master@1440x900": {
+  "n": 17,
+  "hoehen": [
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40
+  ],
+  "min": 40,
+  "max": 40,
+  "vide_unter_liste": -425,
+  "scroll": true,
+  "liste_bis": 1157,
+  "vh": 900,
+  "rot": []
+ },
+ "master@1280x720": {
+  "n": 17,
+  "hoehen": [
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40
+  ],
+  "min": 40,
+  "max": 40,
+  "vide_unter_liste": -585,
+  "scroll": true,
+  "liste_bis": 1137,
+  "vh": 720,
+  "rot": []
+ },
+ "chefin@1440x900": {
+  "n": 17,
+  "hoehen": [
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40
+  ],
+  "min": 40,
+  "max": 40,
+  "vide_unter_liste": -425,
+  "scroll": true,
+  "liste_bis": 1157,
+  "vh": 900,
+  "rot": []
+ },
+ "chefin@1280x720": {
+  "n": 17,
+  "hoehen": [
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40,
+   40
+  ],
+  "min": 40,
+  "max": 40,
+  "vide_unter_liste": -605,
+  "scroll": true,
+  "liste_bis": 1157,
+  "vh": 720,
+  "rot": []
+ },
+ "teamleiter@1440x900": {
+  "n": 13,
+  "hoehen": [
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31,
+   31
+  ],
+  "min": 31,
+  "max": 31,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 652,
+  "vh": 900,
+  "rot": [
+   "Eintrag 31px < 44"
+  ]
+ },
+ "teamleiter@1280x720": {
+  "n": 13,
+  "hoehen": [
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28
+  ],
+  "min": 28,
+  "max": 28,
+  "vide_unter_liste": 1,
+  "scroll": true,
+  "liste_bis": 534,
+  "vh": 720,
+  "rot": [
+   "Eintrag 28px < 44"
+  ]
+ },
+ "einsatzleiter@1440x900": {
+  "n": 12,
+  "hoehen": [
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35
+  ],
+  "min": 35,
+  "max": 35,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 648,
+  "vh": 900,
+  "rot": [
+   "Eintrag 35px < 44"
+  ]
+ },
+ "einsatzleiter@1280x720": {
+  "n": 12,
+  "hoehen": [
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30
+  ],
+  "min": 30,
+  "max": 30,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 505,
+  "vh": 720,
+  "rot": [
+   "Eintrag 30px < 44"
+  ]
+ },
+ "statistiker@1440x900": {
+  "n": 8,
+  "hoehen": [
+   54,
+   54,
+   54,
+   54,
+   54,
+   54,
+   54,
+   54
+  ],
+  "min": 54,
+  "max": 54,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 629,
+  "vh": 900,
+  "rot": []
+ },
+ "statistiker@1280x720": {
+  "n": 8,
+  "hoehen": [
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47
+  ],
+  "min": 47,
+  "max": 47,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 488,
+  "vh": 720,
+  "rot": []
+ },
+ "kraftstoff@1440x900": {
+  "n": 9,
+  "hoehen": [
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49
+  ],
+  "min": 49,
+  "max": 49,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 634,
+  "vh": 900,
+  "rot": []
+ },
+ "kraftstoff@1280x720": {
+  "n": 9,
+  "hoehen": [
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42
+  ],
+  "min": 42,
+  "max": 42,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 493,
+  "vh": 720,
+  "rot": [
+   "Eintrag 42px < 44"
+  ]
+ },
+ "fuhrpark@1440x900": {
+  "n": 9,
+  "hoehen": [
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49
+  ],
+  "min": 49,
+  "max": 49,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 634,
+  "vh": 900,
+  "rot": []
+ },
+ "fuhrpark@1280x720": {
+  "n": 9,
+  "hoehen": [
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42
+  ],
+  "min": 42,
+  "max": 42,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 493,
+  "vh": 720,
+  "rot": [
+   "Eintrag 42px < 44"
+  ]
+ },
+ "verwaltung@1440x900": {
+  "n": 11,
+  "hoehen": [
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41,
+   41
+  ],
+  "min": 41,
+  "max": 41,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 642,
+  "vh": 900,
+  "rot": [
+   "Eintrag 41px < 44"
+  ]
+ },
+ "verwaltung@1280x720": {
+  "n": 11,
+  "hoehen": [
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35,
+   35
+  ],
+  "min": 35,
+  "max": 35,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 500,
+  "vh": 720,
+  "rot": [
+   "Eintrag 35px < 44"
+  ]
+ },
+ "lohn@1440x900": {
+  "n": 10,
+  "hoehen": [
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44
+  ],
+  "min": 44,
+  "max": 44,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 639,
+  "vh": 900,
+  "rot": []
+ },
+ "lohn@1280x720": {
+  "n": 10,
+  "hoehen": [
+   38,
+   38,
+   38,
+   38,
+   38,
+   38,
+   38,
+   38,
+   38,
+   38
+  ],
+  "min": 38,
+  "max": 38,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 497,
+  "vh": 720,
+  "rot": [
+   "Eintrag 38px < 44"
+  ]
+ },
+ "material@1440x900": {
+  "n": 8,
+  "hoehen": [
+   54,
+   54,
+   54,
+   54,
+   54,
+   54,
+   54,
+   54
+  ],
+  "min": 54,
+  "max": 54,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 629,
+  "vh": 900,
+  "rot": []
+ },
+ "material@1280x720": {
+  "n": 8,
+  "hoehen": [
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47
+  ],
+  "min": 47,
+  "max": 47,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 488,
+  "vh": 720,
+  "rot": []
+ },
+ "lnb@1440x900": {
+  "n": 8,
+  "hoehen": [
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49
+  ],
+  "min": 49,
+  "max": 49,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 634,
+  "vh": 900,
+  "rot": []
+ },
+ "lnb@1280x720": {
+  "n": 8,
+  "hoehen": [
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42
+  ],
+  "min": 42,
+  "max": 42,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 493,
+  "vh": 720,
+  "rot": [
+   "Eintrag 42px < 44"
+  ]
+ },
+ "projektmanager@1440x900": {
+  "n": 8,
+  "hoehen": [
+   54,
+   54,
+   54,
+   54,
+   54,
+   54,
+   54,
+   54
+  ],
+  "min": 54,
+  "max": 54,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 629,
+  "vh": 900,
+  "rot": []
+ },
+ "projektmanager@1280x720": {
+  "n": 8,
+  "hoehen": [
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47
+  ],
+  "min": 47,
+  "max": 47,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 488,
+  "vh": 720,
+  "rot": []
+ },
+ "unterkunft@1440x900": {
+  "n": 8,
+  "hoehen": [
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49,
+   49
+  ],
+  "min": 49,
+  "max": 49,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 634,
+  "vh": 900,
+  "rot": []
+ },
+ "unterkunft@1280x720": {
+  "n": 8,
+  "hoehen": [
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42,
+   42
+  ],
+  "min": 42,
+  "max": 42,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 493,
+  "vh": 720,
+  "rot": [
+   "Eintrag 42px < 44"
+  ]
+ },
+ "fahrgemeinschaft@1440x900": {
+  "n": 9,
+  "hoehen": [
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44,
+   44
+  ],
+  "min": 44,
+  "max": 44,
+  "vide_unter_liste": 24,
+  "scroll": false,
+  "liste_bis": 639,
+  "vh": 900,
+  "rot": []
+ },
+ "fahrgemeinschaft@1280x720": {
+  "n": 9,
+  "hoehen": [
+   38,
+   38,
+   38,
+   38,
+   38,
+   38,
+   38,
+   38,
+   38
+  ],
+  "min": 38,
+  "max": 38,
+  "vide_unter_liste": 14,
+  "scroll": false,
+  "liste_bis": 497,
+  "vh": 720,
+  "rot": [
+   "Eintrag 38px < 44"
+  ]
+ },
+ "qm@1440x900": {
+  "n": 16,
+  "hoehen": [
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28
+  ],
+  "min": 28,
+  "max": 28,
+  "vide_unter_liste": 1,
+  "scroll": true,
+  "liste_bis": 698,
+  "vh": 900,
+  "rot": [
+   "Eintrag 28px < 44"
+  ]
+ },
+ "qm@1280x720": {
+  "n": 16,
+  "hoehen": [
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28,
+   28
+  ],
+  "min": 28,
+  "max": 28,
+  "vide_unter_liste": 0,
+  "scroll": true,
+  "liste_bis": 618,
+  "vh": 720,
+  "rot": [
+   "Eintrag 28px < 44"
+  ]
+ }
+}
