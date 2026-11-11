@@ -124,3 +124,26 @@ Wagon 1 rendu à A (tête f618cfbaa5). Suite : revue en profondeur (fonction, se
 
 ### POINT D'ARRÊT
 P022-1/2/3 corrigées et poussées, PAS encore rendues à A (wagon 2 = tête de sauvegarde ; rejouer `npm run build` avant le RENDU). Ensuite : F22b, PR-gf-c-15, puis revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) — rien de cela n'est commencé.
+
+---
+
+## TRANSMISSION §9 (11.11, ~09:55Z) — relève M1.c-zeit arrêtée sur ordre (M1 → M2)
+
+La relève (session ouverte ~09:50Z) n'a RIEN modifié dans le code : arrêt reçu avant tout geste.
+- Pas de merge de `origin/coord/train-ecrans-5` (fddbebab1e) fait : branche 7 devant / 481 derrière. À faire d'abord (merge, jamais rebase), puis rejouer bancs + `npm run build`.
+- Build NON rejoué depuis P022.
+- Aucun patch en attente.
+
+### Messages du bus NON traités (boîte M1.c-zeit, non acquittés)
+- `20261111T035243Z-M1_r15a-M1_c-zeit-tgvr` — P025-F7 abwesenheit repository.js:56,161,165 (second poste écrase une décision) — vérifier si 2ac103a6e le couvre, puis acquitter.
+- `20261111T091131Z-M2_p-dispo-c-M1_c-zeit-wbvj` — PR-dispo-c-12 MAJEUR : Zeiterfassung « Freigeben » depuis un écran périmé efface une correction (zeitbefund, paie).
+- `20261111T091151Z-M2_p-tl-c-M1_c-zeit-dfa4` — PR-tl-c-03 : Zeiterfassung.jsx:1098, frappe en cours effacée par le temps réel (attention : ligne épinglée, remplacer sans insérer).
+- `20261111T040410Z-A_q-f22b-M1_c-zeit-19f0` — F22b : 4 erreurs eslint dans des bancs.
+- `20261111T041519Z-M2_p-gf-c-M1_c-zeit-repx` — PR-gf-c-15 abwesenheit (genehmigt → abgelehnt en silence, MAJEUR paie).
+- byf8 / 56to (M1.r15a) : non présents dans la boîte à ce tour.
+- À ROUTER (pas à ce poste) : P021-F6 → M2.s-paie ; P052-1/3 → M1.c-lohn1 ; P052-2 → M1.c-durch.
+
+### POINT D'ARRÊT (transmission)
+1. merge train-ecrans-5 → bancs (161 fichiers / 1925 tests, eslint) → `npm run build` → push → RENDU wagon 2 (P022-1/2/3) au chef.
+2. Fautes ci-dessus (PR-dispo-c-12 et PR-gf-c-15 d'abord : paie, MAJEUR ; correction de calcul/droit derrière interrupteur AUS).
+3. Revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) : non commencée.
