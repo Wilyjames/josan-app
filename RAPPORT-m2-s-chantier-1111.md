@@ -56,4 +56,4 @@ Arrêt sur ordre du chef (relève). Tout est commité et poussé.
 2. Commit WIP suivant : 421100 (S-CHANTIER-06, vert) + bancs ln/spiegel + notes. Les bancs des autres fichiers pd/uk « avant » pointent sur le monde SANS 421100.
 3. Ensuite : écrire 421200 (ln-06, le plus lourd), puis les SQL AUS (dat-01/02/03, dat-04, pd-01/02, uk-05, uk-08) ; envoyer les FAUTES JS par le bus (pd-03, pd-07/08 → M1.c-projekte ; uk-06/07 → M1.r28 ; ln-11/12 → M1.r26 ; uk-01 schrumpfRefus.js → fenêtre A de annuaire/A.md).
 4. Avant tout banc global : vérifier qu'aucun banc existant ne lit le texte de sakra_kanal_nachrichten_select ni le nombre de migrations (grep non fait : l'outil a échoué juste avant l'arrêt).
-5. Bus : un message traité non acquitté : 20261111T041705Z-M2_s-komm-M2_s-chantier-iale (S-KOMM-01) → ack « fait : b0102d51b ».
+5. Bus : S-KOMM-01 acquitté (fait : b0102d51b). Boîte vide.
