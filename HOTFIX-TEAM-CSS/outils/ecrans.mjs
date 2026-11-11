@@ -160,6 +160,28 @@ async function eineTaille({ w, h }) {
         voll: mess(voll), voll_knopf: mess(vollKnopf), voll_text: vollKnopf ? vollKnopf.innerText.trim() : null,
         titel: mess(titel), titel_text: titel ? titel.innerText.trim() : null,
         zeilen: alle("#komm-maquette #left .row").length, uebern,
+        // Ce que le TÉLÉPHONE sanctionne : ce qui sort du cadre pour de bon, ce qui est coupé SANS ellipse,
+        // et les cibles sous 44 px (la règle du doigt, déjà tenue ailleurs dans la maison : --tap).
+        ueberlauf: (() => {
+          const cadre = document.querySelector("#komm-maquette"); if (!cadre) return null;
+          const c = cadre.getBoundingClientRect();
+          const nom = (e) => e.tagName.toLowerCase() + (typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/).slice(0, 3).join(".") : "");
+          const beschnitten = (e) => { for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) {
+            const o = getComputedStyle(n).overflowX; if (o !== "visible") return true; } return false; };
+          const raus = []; const abgeschnitten = []; const ziele = [];
+          for (const e of cadre.querySelectorAll("*")) {
+            const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
+            const g = getComputedStyle(e); const txt = (e.textContent || "").trim();
+            if (b.right > c.right + 1 && txt && !beschnitten(e)) raus.push({ wo: nom(e), r: Math.round(b.right), cadre: Math.round(c.right), t: txt.slice(0, 40) });
+            if (e.scrollWidth > e.clientWidth + 1 && txt && g.textOverflow === "clip" && (g.overflowX === "hidden" || g.overflowX === "clip"))
+              abgeschnitten.push({ wo: nom(e), s: e.scrollWidth, c: e.clientWidth, t: txt.slice(0, 40) });
+            if (e.matches('button,a[href],input,select,textarea,[role="button"],[role="tab"]') && !e.closest("[hidden]") && (b.width < 44 || b.height < 44))
+              ziele.push({ wo: nom(e), w: Math.round(b.width), h: Math.round(b.height), t: (e.getAttribute("aria-label") || txt).slice(0, 30) });
+          }
+          return { raus: raus.slice(0, 10), raus_n: raus.length, abgeschnitten: abgeschnitten.slice(0, 10), abgeschnitten_n: abgeschnitten.length,
+            ziele: ziele.slice(0, 14), ziele_n: ziele.length,
+            quer: Math.round(document.documentElement.scrollWidth) > Math.round(document.documentElement.clientWidth) };
+        })(),
       };
     }, { MESSS: MESS, kk: k });
     je[stand + ":" + k] = { gefunden: ok, stand, ...m };
