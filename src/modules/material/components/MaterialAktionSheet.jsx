@@ -14,7 +14,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, stueckGanzFehler } from "../logic.js";
+/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, stueckGanzFehler } from "../logic.js"; import { artikelEinheit, einheitZusatz } from "../materialName.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null, darfSchreiben = true }) {   // P074-F1 : en lecture seule la fiche se lit, sortie et retour sont inertes et le disent
@@ -104,6 +104,19 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   // Le refus d'UNITÉ passe devant celui de MENGE — même ordre qu'à la sortie.
   const einheitBsFehler = einheitRueckgabeFehler || (modus === "rueckgabe" ? einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "rueckgabe", baustelle }, bewegungen) : null); const rueckgabeWarnung = einheitBsFehler // 27.10.2026 · audit n°8 ① — le chantier CHOISI est jugé aussi
     ? tt(einheitBsFehler)
+    // 11.11.2026 · revue c-material §17.27 — SANS CHANTIER, L'ÉCRAN NOMMAIT UNE
+    // FAUSSE CAUSE. Mesuré : `startModus="rueckgabe"` ouvre ce formulaire sans
+    // passer par le bouton (un Vorschlag, dont le radar écrit lui-même
+    // `baustelle || "—"`). Avec `baustelle` vide le plafond du chantier vaut 0,
+    // et la serrure disait « Rückgabemenge ist höher als die ausgegebene Menge:
+    // gewählt 2, möglich 0, zu viel 2. » — rien n'était « plus haut que ce qui
+    // est sorti » : on n'avait simplement RIEN choisi. Un motif faux coûte plus
+    // que le silence (le magasinier va recompter son Lager). La cause se nomme
+    // donc, avec le LIBELLÉ DU CHAMP lui-même, et à la place de la Baustelle
+    // dans le formulaire — comme à la sortie (`!baustelleGueltig` en tête).
+    // Ici on exige un CHOIX, pas une Baustelle « valide » : un chantier fermé
+    // depuis peut encore détenir du matériel, et il doit pouvoir rentrer.
+    : !clean(baustelle) ? `${tt("Fehlt")}: ${tt("Von welcher Baustelle zurück?")}`
     // §17.22 : la pièce entière se dit NUE — « gewählt 0,5, möglich 4, zu viel
     // -3,5 » serait un calcul de plafond sur un refus qui ne parle pas de plafond.
     : stueckFehler ? tt(stueckFehler)
@@ -206,7 +219,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
           && onPlanMengeAendern && Number(menge) !== Number(vorgabe.menge))
         onPlanMengeAendern(vorgabe, einheitNr ? 1 : Number(menge));
       if (onGebucht) await onGebucht({ typ, baustelle, menge: einheitNr ? 1 : Number(menge) });
-      toast && toast("✓ " + (typ === "ausgabe" ? tt("Ausgegeben an") + " " + baustelle : tt("Zurück ins Lager")) + " · " + zahlAnzeige(menge));
+      toast && toast("✓ " + (typ === "ausgabe" ? tt("Ausgegeben an") + " " + baustelle : tt("Zurück ins Lager")) + " · " + zahlAnzeige(menge) + einheitZusatz(artikel));
       // Buchung fertig → le sheet SE FERME (Wortlaut 23.07 : un écran resté
       // ouvert après une Ausgabe/Rückgabe terminée provoque des double-saisies).
       if (onClose) { onClose(); return; }
@@ -228,7 +241,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
           <div className="mat-sheet-kopf">
             <QrCode value={link} size={130} label={code} badge={matKategorieIcon(artikel.kategorie)} />
             <div>
-              <div className="fns">{matKategorieLabel(artikel.kategorie)} · {tt("Einheit")}: {artikel.einheit || tt("Stück")}</div>
+              <div className="fns">{matKategorieLabel(artikel.kategorie)} · {tt("Einheit")}: {artikelEinheit(artikel)}</div>
               <div style={{ marginTop: 6 }}>
                 <div><b>{stand.imLager}</b> <span className="fns">{tt("im Lager")}</span></div>
                 <div><b className={stand.draussen ? "neg" : ""}>{stand.draussen}</b> <span className="fns">{tt("draußen (auf Baustellen)")}</span></div>
@@ -244,7 +257,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               </button>
             </div>
           </div>
-          <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · <b>{stand.imLager}</b> {tt("im Lager")} · <b className={stand.draussen?"neg":""}>{stand.draussen}</b> {tt("draußen (auf Baustellen)")}</div>
+          <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · <b>{stand.imLager}</b>{einheitZusatz(artikel)} {tt("im Lager")} · <b className={stand.draussen?"neg":""}>{stand.draussen}</b>{einheitZusatz(artikel)} {tt("draußen (auf Baustellen)")}</div>
 
           {draussenListe.length > 0 && (
             <div className="kf-item" style={{ marginTop: 10 }}>
@@ -255,7 +268,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                       modal a `overflow-x:hidden` — un nom de chantier en un
                       seul mot y était coupé SANS un signe. `.drow > .grow`
                       porte désormais le repli (04.09, ronde responsive). */}
-                  <span className="grow">🚧 {b}</span><b className="tnum">{m}</b>
+                  <span className="grow">🚧 {b}</span><b className="tnum">{m}</b>{einheitZusatz(artikel) && <span className="fns">{einheitZusatz(artikel)}</span>}
                 </div>
               ))}
             </div>
@@ -291,7 +304,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
 
           {modus === "ausgabe" && (
             <div className="fp-form" style={{ marginTop: 10 }}>
-              {vorgabe && <div className="okrow" style={{gridColumn:"1 / -1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge} {artikel.einheit || tt("Stück")}</span></div>}
+              {vorgabe && <div className="okrow" style={{gridColumn:"1 / -1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge} {artikelEinheit(artikel)}</span></div>}
               <label className="lbl">{tt("Baustelle (aus der Einsatzplanung)")} *
                 <JosanWahl className="inp" data-anker="material.ausgabe.baustelle" value={baustelleGueltig ? baustelle : ""} onChange={(e) => setBaustelle(e.target.value)}>
                   <option value="">{tt("Baustelle wählen")}</option>
@@ -300,7 +313,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               </label>
               <label className="lbl">{tt("Menge")} *
                 <ZahlFeld className="inp" data-anker="material.ausgabe.menge" min="0" value={menge} readOnly={!!einheitNr}
-                  placeholder={"max " + stand.imLager} onChange={(e) => setMenge(e.target.value)} /></label>
+                  placeholder={"max " + stand.imLager + einheitZusatz(artikel)} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Übergabeart")}
                 <JosanWahl className="inp" value={uebergabeArt} onChange={(e)=>setUebergabeArt(e.target.value)}>
                   <option value="direkt">{tt("Direkt an Mitarbeiter / Baustelle")}</option>
@@ -373,11 +386,11 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
             <div className="fp-form" style={{ marginTop: 10 }}>
               <label className="lbl">{tt("Von welcher Baustelle zurück?")} *
                 <JosanWahl className="inp" value={baustelle} onChange={(e) => setBaustelle(e.target.value)}>
-                  {draussenListe.map(([b, m]) => <option key={b} value={b}>{b} ({m})</option>)}
+                  {draussenListe.map(([b, m]) => <option key={b} value={b}>{b} ({m}{einheitZusatz(artikel)})</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Menge")} *
                 <ZahlFeld className="inp" min="0" value={menge} readOnly={!!einheitNr}
-                  placeholder={"max " + rueckgabeMoeglich} onChange={(e) => setMenge(e.target.value)} /></label>
+                  placeholder={"max " + rueckgabeMoeglich + einheitZusatz(artikel)} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Zustand bei Rückgabe")} *
                 <JosanWahl className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>
                   <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option>

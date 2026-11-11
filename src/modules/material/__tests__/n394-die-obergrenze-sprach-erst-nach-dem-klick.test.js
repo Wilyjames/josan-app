@@ -160,7 +160,12 @@ describe("n394 ÉCRAN — le refus du retour se voit AVANT le clic, comme celui 
   it("⑫ le « max » du champ dit le VRAI plafond, réservations déduites", () => {
     expect(SHEET, "le placeholder lisait stand.jeBaustelle[baustelle] en accès direct")
       .not.toMatch(/placeholder=\{"max " \+ \(stand\.jeBaustelle\[baustelle\] \|\| 0\)\}/);
-    expect(SHEET).toMatch(/placeholder=\{"max " \+ rueckgabeMoeglich\}/);
+    // 11.11.2026 · revue c-material §17.27 — le « max » porte DÉSORMAIS son
+    // unité (« max 50 Meter ») : un plafond nu ne dit pas de quoi il est le
+    // plafond. Ce que ce témoin tient — que le nombre vient de
+    // `rueckgabeMoeglich` et non d'un accès direct à `jeBaustelle` — est
+    // intact ; l'ancre suit la forme neuve et reste ancrée sur ce nom-là.
+    expect(SHEET).toMatch(/placeholder=\{"max " \+ rueckgabeMoeglich \+ einheitZusatz\(artikel\)\}/);
   });
 });
 

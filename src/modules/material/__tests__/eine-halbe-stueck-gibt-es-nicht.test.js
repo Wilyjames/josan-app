@@ -185,7 +185,10 @@ describe("§17.22 ⑥ la feuille du comptoir dit la pièce entière AVANT le cli
   it("au RETOUR, la phrase se dit NUE — pas de calcul de plafond sur un refus qui n'en parle pas", () => {
     expect(SHEET).toContain(": stueckFehler ? tt(stueckFehler)");
     const i = SHEET.indexOf("const rueckgabeWarnung");
-    const bloc = SHEET.slice(i, i + 600);
+    // La fenêtre couvre la chaîne ENTIÈRE jusqu'au destinataire qui la suit —
+    // §17.27 y a intercalé la cause « aucune Baustelle choisie » et son motif
+    // écrit ; une fenêtre comptée en caractères se serait tue en silence.
+    const bloc = SHEET.slice(i, SHEET.indexOf("const geplant ="));
     expect(bloc.indexOf("stueckFehler")).toBeLessThan(bloc.indexOf('${tt("gewählt")}'));
   });
 });
