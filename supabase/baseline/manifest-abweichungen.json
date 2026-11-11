@@ -147,6 +147,19 @@
       "index:ln_zeitraum_freigaben_ln_id_idx",
       "index:rechnungen_register_zeile_id_idx"
     ],
+    "20261111422100": [
+      "funktion:kraftstoff_geld_einsatzleitung_maske_an()",
+      "koerper:app_state_eigen_spec_von(p_gk text)",
+      "koerper:kraftstoff_geld_einsatzleitung_maske_an()"
+    ],
+    "20261111422300": [
+      "funktion:kraftstoff_anfrage_server_zeit(p_key text, p_wert text)",
+      "koerper:kraftstoff_anfrage_server_zeit(p_key text, p_wert text)",
+      "koerper:tankbeleg_doppel_pruefen()"
+    ],
+    "20261111422400": [
+      "koerper:geld_sicht_abgleichen()"
+    ],
     "20261111423210": [
       "funktion:nachricht_aenderung_schutz()",
       "funktion:post_empfaenger_aenderung_schutz()",
