@@ -14,6 +14,7 @@
 //    ⑧ div[data-anker="team.online"] … > span  contraste 3,59:1 en clair      (G3 3.9)
 //    ⑨ div.m.me > div.bub > span.meta          contraste 3,48:1 en sombre     (G3 3.15)
 //    ⑩ span.body > span.l > span.pv            contraste 4,23:1 en clair      (G3 3.16)
+//    ⑪ #rail .rb > span.c                      contraste 3,03:1 en clair      (G3 3.10-3.14)
 //
 //  ④ est un FAUX POSITIF, et le banc le fige : les +4 px ne sont pas du texte mais la ZONE DE DOIGT du lien
 //  (kommRahmen.css:1609, `.km-sender-link::after{inset:-10px -4px}`), qui dépasse de 4 px à droite et compte donc
@@ -21,10 +22,14 @@
 //  caractère n'est coupé et la bulle ne défile pas (scrollWidth = clientWidth). Rien à corriger : on ne rétrécit
 //  pas une cible du doigt pour faire taire une sonde. Le banc vérifie ici ce qui compte : le texte tient.
 //
-//  HORS BANC, et c'est voulu : les six défauts du RAIL (team.rail.me « DU », et les cinq compteurs
-//  `.rb > span.c` de team.rail.chats/bell/post/aufg/antr) portent sur LA BARRE DE RUBRIQUES de Team
-//  (#rail), exclue de ce wagon (hotfix A a/hotfix-team-rubriken-1111, fondu en prod) : mesure seule,
-//  pas de correction. Les chiffres sont dans RAPPORT-m3-css-team-1111.md.
+//  ⑪ est LA BARRE DE RUBRIQUES (#rail). Elle était exclue de ce wagon tant que le hotfix A
+//  a/hotfix-team-rubriken-1111 n'était pas en prod ; il y est, et M3.chef-css l'a rouverte à la correction
+//  le 11.11. Depuis ce hotfix la barre est REPLIÉE à chaque ouverture de Team : le banc la déplie par le
+//  geste nommé de la maison, le chevron près de « Chats » (data-anker team.kopf.umschalten.liste).
+//
+//  HORS BANC, et c'est voulu : team.rail.me « DU » (G2 2.10), relevé à 1,02:1 par le balayage, n'est plus
+//  reproductible — l'avatar a un fond (--km-av-0) et tient 4,61:1 en clair, 6,59:1 en sombre. Il a été réglé
+//  entre la base du balayage (a1d194224d) et la prod. Les chiffres sont dans RAPPORT-m3-css-team-1111.md.
 //
 //  La règle du contraste est celle de la sonde (scripts/m3-css/messen.js) : WCAG 2.x, fond composé
 //  des couches peintes, seuil 4,5 (3 au-delà de 24 px, ou 18,66 px en gras).
@@ -155,6 +160,8 @@ const SELECTEURS = {
   online: 'div[data-anker="team.online"].km-online > span.km-online-t > span',
   meta: 'div.m.me > div.bub > span.meta',
   pv: 'span.body > span.l > span.pv',
+  railc: '#rail .rb > span.c:not([data-r])',
+  railrot: '#rail .rb > span.c[data-r]',
 };
 const mesurer = (page) => page.evaluate("const SELECTEURS=" + JSON.stringify(SELECTEURS) + ";" + MESURE);
 
@@ -220,6 +227,28 @@ describe("W1-team · rien ne déborde de sa boîte dans Team", () => {
         if (pin.deborde > 0) expect(pin.ell, `⑥ barre d'épingle coupée sans ellipse : ${ditD(pin)}`).toBe("ellipsis");
         if (pin.chatDroite !== null) expect(pin.droite, `⑥ barre d'épingle hors de la colonne du fil (${pin.droite} > ${pin.chatDroite})`).toBeLessThanOrEqual(pin.chatDroite);
       }
+      await page.context().close();
+    }, 240000);
+  }
+});
+
+describe("W1-team · les compteurs de la barre de rubriques, barre dépliée", () => {
+  for (const [breite, theme, seuilAttendu] of [[1280, "hell", 4.5], [1280, "dunkel", 4.5]]) {
+    it(`dispo ${breite}px ${theme} : les compteurs du rail tiennent 4,5:1, « Ausgang » garde son rouge`, async () => {
+      const page = await team("dispo", breite, theme);
+      // Depuis le hotfix A des rubriques, la barre s'ouvre REPLIÉE au bureau : on la déplie par le geste nommé
+      // de la maison — le chevron près de « Chats » —, jamais en forçant un style.
+      await page.click('[data-anker="team.kopf.umschalten.liste"]');
+      await page.waitForSelector("#komm-maquette.teamapp #rail .rb", { state: "visible", timeout: 60000 });
+      await page.waitForTimeout(600);
+      const m = await mesurer(page);
+      const rc = pireRatio(m.railc);
+      expect(rc, "⑪ un compteur du rail mesuré, barre dépliée").toBeTruthy();
+      expect(m.railc.length, "⑪ les compteurs du rail sont bien là").toBeGreaterThanOrEqual(3);
+      expect(rc.ratio, `⑪ compteur du rail : ${dit(rc)}`).toBeGreaterThanOrEqual(seuilAttendu);
+      // « Ausgang » (data-r) n'est pas touché : son rouge reste celui de la maison, et il tenait déjà le seuil.
+      const rr = pireRatio(m.railrot);
+      if (rr) expect(rr.ratio, `⑪ compteur rouge d'« Ausgang », inchangé : ${dit(rr)}`).toBeGreaterThanOrEqual(rr.seuil);
       await page.context().close();
     }, 240000);
   }

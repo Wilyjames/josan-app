@@ -1,6 +1,6 @@
 # RAPPORT — M3.css-team · wagon W1-team (balayage CSS)
 
-- **Branche** : `m3/css-team-1111`, née de `origin/coord/train-ecrans-5` @ `f2390e145f`.
+- **Branche** : `m3/css-team-1111`, née de `origin/coord/train-ecrans-5` @ `f2390e145f`, **fondue** (merge, jamais rebase) avec la prod @ `a6d314d568` (express 32p).
 - **Écran** : Team / Kommunikation (`view showroom`), profils dispo / gf / admin / buero, clair et sombre.
 - **Source des défauts** : `origin/m3/css-balayage-1111:m3-css-balayage/defauts.json`, filtre `wagon = W1-team` → **16 défauts** (7 G2, 9 G3).
 - **Fichier touché** : `src/modules/dispoteam/komm/kommRahmen.css` (§60 ajouté en fin de fichier). Rien d'autre.
@@ -22,6 +22,7 @@ des couches peintes, seuil 4,5 — 3 au-delà de 24 px ou 18,66 px en gras). Pro
 | ⑧ | G3 3.9 contraste | `div[data-anker="team.online"] .km-online-t > span` | **3,59:1** clair | **4,87:1** |
 | ⑨ | G3 3.15 contraste | `div.m.me > div.bub > span.meta` (heure de ma bulle) | **3,48:1** sombre · 4,04:1 clair | **4,95:1** · 4,88:1 |
 | ⑩ | G3 3.16 contraste | `span.body > span.l > span.pv` (aperçu de la ligne) | **4,23:1** clair | **5,10:1** |
+| ⑪ | G3 3.10-3.14 contraste | `#rail .rb > span.c` (les cinq compteurs de la barre de rubriques) | **3,03:1** clair · 5,77:1 sombre | **4,99:1** · 5,77:1 (inchangé) |
 
 **Comment.** Aucune couleur neuve, aucune règle d'un genre nouveau : la même teinte mûrie vers la nuit en clair et
 éclaircie vers l'encre claire en sombre — le geste que KOMM-10 fait déjà dans ce fichier aux l. 257-272 pour la liste,
@@ -43,40 +44,39 @@ peint (`<small>Geschäftsführung</small>`) s'arrête **sur** le bord droit du b
 bulle ne défile pas (`scrollWidth = clientWidth = 476`). On ne rétrécit pas une cible du doigt pour faire taire une
 sonde. Le banc fige le constat (il vérifie que le texte tient et que les 4 px sont bien ceux du `::after`).
 
-## 3. Hors wagon — la barre de rubriques (mesure seule)
+## 3. La barre de rubriques — rouverte à la correction
 
-Six défauts du wagon portent sur `#rail`, qui **est** la barre de rubriques de Team — le hotfix A
-`a/hotfix-team-rubriken-1111` l'écrit noir sur blanc (commit `88504a86bd` : « CE MENU, c'est le rail des rubriques
-(#rail) : Chats, Meldungen, Postfach, Aufgaben, Anträge, Anforderung, Anfragen »). Cette barre est **exclue de ce
-wagon** : mesure seule, pas de correction. Chaque règle du §60 est bornée à `#clist` / `#left` / `#msgs` / `#pinned` :
-aucune ne peut atteindre le rail, et la mesure ci-dessous, faite sur ma branche, le confirme.
+L'exclusion de la barre de rubriques (`#rail`) valait **tant que le hotfix A `a/hotfix-team-rubriken-1111`
+n'était pas en prod** — c'est le hotfix qui écrit noir sur blanc ce qu'est cette barre (commit `88504a86bd` :
+« CE MENU, c'est le rail des rubriques (#rail) : Chats, Meldungen, Postfach, Aufgaben, Anträge, Anforderung,
+Anfragen »). Il **est** en prod (ancêtre de `origin/coord/train-ecrans-5`), et **M3.chef-css a rouvert la barre
+à la correction le 11.11**. D'où ⑪ ci-dessus — et lui seul.
 
-À noter d'abord : depuis ce hotfix (fondu en prod, `origin/coord/train-ecrans-5` le contient), **le rail est replié à
-chaque ouverture de Team** au bureau et sur tablette (`display:none`). Aucun de ces six défauts n'est donc visible à
-l'ouverture ; ils ne le deviennent qu'après le chevron près de « Chats ». Les chiffres ci-dessous sont pris **barre
-ouverte**, profil dispo, 1280 px.
+À noter : depuis ce hotfix, la barre est **repliée à chaque ouverture de Team** au bureau et sur tablette. Les
+défauts du rail ne sont donc visibles qu'après le chevron près de « Chats » ; le banc la déplie par ce geste
+nommé de la maison (`data-anker="team.kopf.umschalten.liste"`), jamais en forçant un style.
 
-| # | sélecteur | relevé du balayage | mesuré aujourd'hui (barre ouverte) |
-|---|---|---|---|
-| G2 2.10 | `button[data-anker="team.rail.me"].rb.sm > span.av.xs` (« DU ») | 1,02:1 clair (blanc sur blanc) | **4,61:1** clair · 6,59:1 sombre — **plus reproductible** : l'avatar a désormais un fond (`--km-av-0`, oklch 0.562). Défaut déjà réglé entre la base du balayage (`a1d194224d`) et la prod. |
-| G3 3.10 | `button[data-anker="team.rail.chats"].rb > span.c` | 3,03:1 clair | **3,03:1** clair (blanc sur `#00a884`) · 5,40:1 sombre — **réel, non corrigé (barre exclue)** |
-| G3 3.11 | `…"team.rail.bell"].rb > span.c` | 3,03:1 clair | idem |
-| G3 3.12 | `…"team.rail.post"].rb > span.c` | 3,03:1 clair | idem |
-| G3 3.13 | `…"team.rail.aufg"].rb > span.c.k` | 3,03:1 clair | idem |
-| G3 3.14 | `…"team.rail.antr"].rb > span.c.k` | 3,03:1 clair | idem |
+| # | sélecteur | relevé du balayage | mesuré sur la prod (barre dépliée) | après |
+|---|---|---|---|---|
+| G3 3.10 | `…"team.rail.chats"].rb > span.c` | 3,03:1 clair | **3,03:1** clair · 5,77:1 sombre | **4,99:1** · 5,77:1 |
+| G3 3.11 | `…"team.rail.bell"].rb > span.c` | 3,03:1 clair | idem | idem |
+| G3 3.12 | `…"team.rail.post"].rb > span.c` | 3,03:1 clair | idem | idem |
+| G3 3.13 | `…"team.rail.aufg"].rb > span.c.k` | 3,03:1 clair | idem | idem |
+| G3 3.14 | `…"team.rail.antr"].rb > span.c.k` | 3,03:1 clair | idem | idem |
+| G2 2.10 | `…"team.rail.me"].rb.sm > span.av.xs` (« DU ») | 1,02:1 clair (blanc sur blanc) | **4,61:1** clair · 6,59:1 sombre — **plus reproductible** : l'avatar a désormais un fond (`--km-av-0`, oklch 0.562). Réglé entre la base du balayage (`a1d194224d`) et la prod. | inchangé, rien à corriger |
 
-**Constat pour le chef** : les cinq compteurs du rail sont le même défaut que ⑦ (blanc sur `#00a884`), et le §60 le
-corrige déjà pour les pastilles de la liste. Une ligne suffirait pour le rail — `#rail .rb .c` prend le même
-`color-mix(in srgb,var(--wa-knopf) 68%,var(--tm-nacht))` — mais elle est **dans la barre exclue** : elle attend le
-feu vert du chef ou de A. Ce n'est pas un changement de comportement, seulement une couleur.
+**Ce que ⑪ ne touche pas**, et c'est voulu : en **sombre** les cinq compteurs tiennent déjà 5,77:1 (la l. 1499
+met le chiffre à l'encre de nuit) — la règle est donc bornée au clair. Et le compteur d'« Ausgang », rouge, est
+exclu par `:not([data-r])` : il tenait déjà 8,35:1 le jour et 5,40:1 la nuit, et garde le rouge de la maison.
+Le banc le vérifie dans les deux thèmes.
 
 ## 4. Bancs joués (codes nus)
 
 | banc | code |
 |---|---|
-| `src/modules/dispoteam/__tests__/css-team-1111-browser.test.js` — **ROUGE** sur la tête de prod `f2390e145f` (CSS de prod, banc d'ici) | 6 échecs / 7 |
-| le même — **VERT** sur `7ef907b256` | 7 / 7 |
-| `src/modules/dispoteam` (suite du module, 75 fichiers) | 589 passés, 1 ignoré |
+| `src/modules/dispoteam/__tests__/css-team-1111-browser.test.js` — **ROUGE** sur la tête de prod `a6d314d568` (CSS de prod, banc d'ici) | 7 échecs / 9 |
+| le même — **VERT** sur l'arbre fondu | 9 / 9 |
+| `src/modules/dispoteam` (suite du module, 75 fichiers), sur l'arbre fondu | 591 passés, 1 ignoré |
 | `ERZEUGEN=1 npx vitest run src/__tests__/gate-sweep.test.js` | 40 / 40 |
 | `node scripts/v10/lauf4/kontrollen.mjs` | code 0 |
 | `src/modules/diagnose` + `src/__tests__/wortlaut-*` + `src/__tests__/design.klassen-existieren.test.js` (50 fichiers) | 602 / 602 |
@@ -90,7 +90,7 @@ nouveau à voir ; il est joué quand même et reste vert.
 
 ## 5. État de la branche
 
-- Tête : `7ef907b256`.
+- Tête : voir le dernier commit ; fondue avec `origin/coord/train-ecrans-5` @ `a6d314d568`.
 - `git rev-list --left-right --count origin/coord/train-ecrans-5...HEAD` → **0 derrière / 1 devant**.
 - `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` → **propre** (`d4cb04959b…`, aucun conflit).
 - Fichiers du compte A **inchangés** : `src/legacy/App.jsx` 22520, `src/styles.js` 21440, `src/lib/roles.js` 1901.
@@ -103,10 +103,13 @@ nouveau à voir ; il est joué quand même et reste vert.
 
 ## POINT D'ARRÊT
 
-Wagon W1-team **rendu** : 9 défauts corrigés et prouvés, 1 faux positif documenté, 6 renvoyés à la barre de rubriques
-(exclue), dont 1 (`team.rail.me`) qui n'est plus reproductible en prod. Branche poussée, banc vert, merge-tree propre.
+Wagon W1-team **rendu** : **14 défauts corrigés** et prouvés (dont les cinq compteurs du rail, la barre de rubriques
+ayant été rouverte par le chef une fois son hotfix en prod), **1 faux positif** documenté et figé par le banc, **1
+défaut plus reproductible** en prod (`team.rail.me`). Branche fondue avec la prod, poussée, banc vert.
 
-À faire si le chef le demande :
-1. la ligne pour les cinq compteurs du rail (§3 ci-dessus), si la barre de rubriques est rouverte à la correction ;
-2. fondre la prochaine tête de train (`merge`, jamais `rebase`) à l'INFO « TRAIN n en prod » ;
-3. wagon suivant.
+Ni `KommTeam.jsx` ni `src/modules/dispoteam/logic.js` ne sont touchés : le hotfix A `a/hotfix-team-glocke-1111`
+les tient et n'est pas fondu.
+
+À faire :
+1. fondre la prochaine tête de train (`merge`, jamais `rebase`) à l'INFO « TRAIN n en prod » ;
+2. wagon suivant, si le chef en donne un.

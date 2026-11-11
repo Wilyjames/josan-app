@@ -1862,11 +1862,15 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
      ⑨ .bub .meta          heure de ma bulle        3,48:1 sombre / 4,04 clair  → ≥ 4,5   (G3 3.15)
      ⑩ .row .pv            aperçu de la ligne       4,23:1 clair                → ≥ 4,5   (G3 3.16)
 
-   PAS TOUCHÉ, et c'est voulu — le RAIL (#rail) : team.rail.me « DU » (G2 2.10) et les cinq compteurs
-   `.rb > span.c` (G3 3.10-3.14, blanc sur #00a884, 3,03:1). Le rail EST la barre de rubriques de Team
-   (hotfix A a/hotfix-team-rubriken-1111, commit 88504a86bd : « CE MENU, c'est le rail des rubriques (#rail) »),
-   exclue de ce wagon : mesure seule, pas de correction. Les chiffres sont dans RAPPORT-m3-css-team-1111.md.
-   Chaque règle ci-dessous est donc bornée à #clist / #left / #msgs / #pinned : aucune ne peut atteindre le rail.
+     ⑪ #rail .rb .c       compteurs de la barre     3,03:1 clair                → ≥ 4,5   (G3 3.10-3.14)
+
+   LA BARRE DE RUBRIQUES (#rail) était exclue de ce wagon tant que le hotfix A a/hotfix-team-rubriken-1111
+   n'était pas en prod (commit 88504a86bd : « CE MENU, c'est le rail des rubriques (#rail) »). Il y est
+   (ancêtre de origin/coord/train-ecrans-5), et M3.chef-css a rouvert la barre à la correction le 11.11 :
+   d'où ⑪, et lui seul. Le reste du §60 demeure borné à #clist / #left / #msgs / #pinned.
+   PAS TOUCHÉ, en revanche : team.rail.me « DU » (G2 2.10, relevé à 1,02:1). Il n'est plus reproductible —
+   l'avatar a désormais un fond (--km-av-0, oklch 0.562) et tient 4,61:1 en clair, 6,59:1 en sombre. Réglé
+   entre la base du balayage (a1d194224d) et la prod : rien à corriger. Chiffres dans RAPPORT-m3-css-team-1111.md.
    ============================================================================================================ */
 #komm-maquette.teamapp{--w1-leise:#5a6a74}                                                         /* #667781 (--wa-meta) descendu juste assez : 4,23 → ≥ 4,5 sur le fond de la liste */
 [data-theme=dark] #komm-maquette.teamapp{--w1-leise:color-mix(in srgb,#e9edef 80%,transparent)}    /* la nuit : la même encre claire, un peu moins effacée (60 % → 80 %) */
@@ -1882,6 +1886,12 @@ html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp :
 html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row .badge:not(.urg):not(:empty){background:color-mix(in srgb,var(--wa-knopf) 68%,var(--tm-nacht))}
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row .badge.urg{background:color-mix(in srgb,var(--st-gefahr,var(--crit)) 45%,var(--tm-nacht))}
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row .badge:not(.urg):not(:empty){color:var(--tm-nacht)}   /* la nuit le vert reste celui de la maison : c'est le chiffre qui passe à l'encre de nuit, comme l. 269 l'écrit déjà */
+
+/* ⑪ · les compteurs de la barre de rubriques (l. 1380-1381) : le MÊME défaut que ⑦, le MÊME remède — blanc sur
+   #00a884 ne tient que 3,03:1. En CLAIR seulement : la nuit, l. 1499 met déjà le chiffre à l'encre de nuit et les
+   cinq compteurs tiennent 5,77:1 (mesuré, barre dépliée). Le compteur d'« Ausgang » garde son rouge : `[data-r]`
+   l'exclut, et il tient déjà 8,35:1 le jour, 5,40:1 la nuit. */
+html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp #rail .rb .c:not([data-r]){background:color-mix(in srgb,var(--wa-knopf) 68%,var(--tm-nacht))}
 
 /* ③ · la ligne d'anniversaire (l. 1649) : l'or de la palette mûri vers la nuit, même teinte (2,32 → ≥ 4,5). */
 html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv .km-geb-pv{color:color-mix(in srgb,var(--akzent,var(--km-prim)) 55%,var(--tm-nacht))}
