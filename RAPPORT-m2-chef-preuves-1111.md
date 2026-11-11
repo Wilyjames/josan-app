@@ -206,5 +206,15 @@ Non-régression des fautes qui touchent kraftstoff/logic.js, rejouées sur 391e5
 | total | **209** | **3** | **198** | 17 | 110 | 16 |
 (30 : 54 · 31 : 154 · 32a : 199 → 197 après correction P087 · 31g : 209)
 
+## EXPRESS 31h (prod @5f5420910, HOTFIX barre de navigation + Material) — 15:20Z
+17 bancs des fautes Material / navigation rejoués sur 5f5420910 (TMPDIR/BANK_TMP=/tmp/bh neuf) :
+- Non-régression : 8 PROUVÉES restent vertes (P014-1, P034-01, P074-F1, P074-F2, P084-02/03/04 ; code 0).
+- +1 PROUVÉE : P019-F6 (unbekannte-adresse-gibt-es-nicht.test.js, code 0 ; src/lib/baustellenOrt.js entré au 31g).
+- Restent PAS DANS CE TRAIN (rouges, correctif hors) : P064-01/02/03/07 (corr-g3 WIP), P081-1, P094-03/04/05 (corr-g3-divers b4ce052e16), P100-01.
+- 3 bancs introuvables (P019-F6 d'origine, P074-F2 d'origine, P081-1 d'origine : remplacés par les bancs repris quand ils existent).
+| 100 parcours, express 31h | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes | décisions |
+|---|---|---|---|---|---|---|
+| total | **210** | **3** | **197** | 17 | 110 | 16 |
+
 ## POINT D'ARRÊT
-11.11 15:10Z — compte de l'EXPRESS 31g FINI : 209 PROUVÉES / 3 ROUVERTES / 198 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
+11.11 15:10Z — compte de l'EXPRESS 31h FINI (15:20Z) : 210 PROUVÉES / 3 ROUVERTES / 197 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
