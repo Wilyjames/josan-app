@@ -68,14 +68,73 @@ statut « bestätigt » vers « geaendert » (`modules/bestaetigung/logic.js`), 
 depuis S-071 le Lohn ne lit plus ce statut — le passé protégé s'y décide au
 Stichtag.
 
+## Les quatre fautes ajoutées par A.chef-lib (11 à 14)
+
+| # | Commit | Faute | Fichier source |
+|---|--------|-------|----------------|
+| 11 | `b067ba4b5` | aup-pj-01 — le renommage perdait les coordonnées vérifiées, et ne trouvait pas une clé d'une autre casse | `src/lib/adresseUmbenennen.js`, `src/lib/baustellen-adresse.js` |
+| 12 | `4932a2c94` | aup-pj-02 — la ville prise pour le pays | `src/lib/baustellen-adresse.js` |
+| 13 | `b6545093a` | T-01 (suite) — copies privées d'`isoJahr` | `src/lib/lnw.js`, `src/lib/bedarfsprognose.js` |
+| 14 | `d34c31498` | F-01 / F-02 — `calcFuelWeek` ne rejoignait pas l'écran FuelSec | `src/lib/geld.js` + `docs/schalter/flotte-fuelwk-treffpunkt.md` |
+
+Trois choses à savoir sur ces quatre-là :
+
+1. **Faute 13, `lnw.js` : je n'ai pas trouvé de dégât, et je le dis.** La copie
+   privée de `bedarfsprognose.js`, elle, rendait **kw 1 / isoJahr 2025** pour la
+   semaine du 29.12.2025 (mesuré à l'ouest de UTC) : l'année contredisait son
+   propre numéro et deux semaines distinctes se rangeaient sous une seule clé.
+   Dans `lnw.js`, `lnwPerioden` normalise sa date avant de la lire, si bien que
+   les deux écritures ne se contredisaient pas à travers cette porte : les trois
+   écritures mesurées rendent la même chose avant et après. La copie part quand
+   même — une règle, un fabricant — et le banc fixe le comportement.
+
+2. **Faute 14 : interrupteur `flotte:fuelwk_treffpunkt`, livré AUS.** Les deux
+   corrections changent un montant déjà visible (euros de `state:fuelwk`, lus par
+   la Statistik et le Cockpit). Fiche : `docs/schalter/flotte-fuelwk-treffpunkt.md`.
+   Mon banc mesure LES DEUX positions : AUS = la prod d'aujourd'hui mot pour mot,
+   EIN = ce que le banc d'audit attend.
+
+3. **Faute 11 : une part reste à l'appelant.** Déplacer l'entrée de
+   `baustellenAdrFelder` au renommage appartient à App.jsx:8772 (A.chef-uniques,
+   comme le dit le rapport). Avec mon commit, l'entrée reste écrite sous l'ancien
+   nom — mais elle n'est plus PERDUE : les coordonnées vérifiées appartiennent à
+   l'adresse, et `baustellenAdresseFelder` les retrouve tant que le texte est
+   identique.
+
+## Deux bancs d'audit ne sont pas entrés dans la branche, et pourquoi
+
+Règle appliquée, donnée par A.chef-lib : **aucun banc rouge n'entre en prod.**
+Dans les deux cas, le fichier part entier vers son wagon, aucune assertion
+retirée ni affaiblie, et ma part est prouvée par un banc à moi.
+
+1. `src/__tests__/audit-plan-1111/alt-retest216-vt15.rouge.test.js` — son cas
+   « fahrerKandidaten » exige App.jsx. Il partira avec le wagon App.jsx. Ma part
+   lib est prouvée par
+   `src/__tests__/a-l-audit-mix-1111/vt2609-15-kasten-adresse-folgt-umbenennung.test.js`
+   (5 cas + le témoin de l'autre moitié).
+
+2. `src/__tests__/audit-flotte-1111/calcfuelweek-treffpunkt-und-verbrauch.rouge.test.js`
+   — il décrit la position EIN de l'interrupteur, qui est livré AUS. **Et il a un
+   second empêchement, que j'ai mesuré** : son `vi.mock` de `lib/geo.js` ne rend
+   que `distanceKm`, ce qui prive la règle du Treffpunkt de `plzVon`, dont elle a
+   besoin pour reconnaître une adresse. Interrupteur forcé sur EIN, son cas F-01
+   reste rouge et son cas F-02 passe. Il suffira que son mock laisse passer le
+   reste de `geo.js` :
+   `vi.mock("../../lib/geo.js", async (echt) => ({ ...(await echt()), distanceKm }))`.
+   Aucune assertion à retirer.
+
 ## Migrations
 
 **Aucune.** Aucune migration posée n'a été touchée, aucune n'a été écrite.
 
 ## Interrupteurs
 
-**Aucun.** Aucune des dix fautes ne touche un droit ni une paie. Le seul cas qui
-le frôlait (F-PLAN-12) est tranché ci-dessus, mesure à l'appui.
+**Un seul**, pour la faute 14 : `flotte:fuelwk_treffpunkt`, **livré AUS**, fiche
+`docs/schalter/flotte-fuelwk-treffpunkt.md`. C'est le seul endroit où un montant
+visible change.
+
+Aucune des treize autres fautes ne touche un droit ni une paie. Le cas qui le
+frôlait (F-PLAN-12) est tranché plus haut, mesure à l'appui.
 
 ## Fichiers interdits
 
