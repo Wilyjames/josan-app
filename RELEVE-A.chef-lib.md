@@ -287,3 +287,7 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Prod = 32e @3b3815f013.
 - l-zero RENDU 2 @77c1491f3b relu, PROPRE, relayé (A …v9mb, chef-train …lw01). AUS suche:rechnungen_nur_recht à allumer par A.
 - l-zero lot 3 donné : a/l-zero-3-1111 (P083, P098-5, P008-3, P037-F6).
+
+## 20:23Z
+- l-refus lot 4 @2045cbb687 (019-F1b) relu, PROPRE, relayé. l-refus libre.
+- Décisions Lohn du propriétaire : mise en œuvre à M2 (m2/lohn-entscheide-1111), pas d objection, derrière AUS.
