@@ -29,7 +29,7 @@ import { dispoKontenLesen } from "../kontenLeser.js";
 import { teamListe, teamGruppen, anzeigeName, faden, zuMarkieren, ungelesenJeAbsender, em, FRAGE_STANDARD, ANTWORTEN_MAX, baustellenKandidaten, offeneAufgabeMit, dtAusstehendNehmen, OEFFNEN_EREIGNIS } from "../logic.js";
 import { hakenStand, reaktionenListe, zitatBauen, tagUndZeit } from "../modern.js";
 import { teamZitatVon, zitateEinmischen } from "../../chat/teamZitate.js";   // 09.11 KOMM-12 · lot ② : répondre à un message d'Alle ou d'un groupe
-import { useSichtbar, useMinute } from "../hooks.js";
+import { useSichtbar, useMinute, feldHoehe } from "../hooks.js";
 import { dispoGruppeRepository, gruppeInfo, gruppeHaken, gruppeUngelesen, gruppeZuLesen, stabileId, GRUPPE_ARTEN } from "../gruppe.js";
 import { useDispoGruppe, gruppeAnkuendigen, gruppeLaden } from "../gruppeSpeicher.js"; import { josanVomKopf } from "./josanKopf.js"; import { JosanMarke } from "../../smart/components/JosanBand.jsx";
 import { teamServer } from "../../chat/teamRechte.js";
@@ -144,7 +144,7 @@ function Gespraech({ oben = null, onProfil = null, fotoVon = null, onBearbeiten 
   if (!neuStand && stand) setNeuStand(stand);   // l'état figé au premier rendu du fil chargé (motif « état d'un rendu précédent »)
   const erstNeu = stand && stand.id ? eintraege.findIndex((e) => !e.tag && e.m && e.m.id === stand.id) : -1;
   const nNeu = stand ? stand.n : 0;
-  const grow = () => { const t = taRef.current; if (!t) return; t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight) + "px"; };
+  const grow = () => feldHoehe(taRef.current, 120);   // rev : die Höhe nur, wenn sie sich ändert (kein Layout des Fadens je Taste)
   const kandidaten = useMemo(() => (typ === "ver" ? baustellenKandidaten(quellen || {}) : []), [typ, quellen]);
   const hat = !!(text.trim() || datei || (typ === "ver" && ref));
   const bearbMax = bearb ? text.trim().length > bearbeitenMax : false;

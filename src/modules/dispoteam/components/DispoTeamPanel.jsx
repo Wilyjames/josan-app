@@ -26,7 +26,7 @@ import {
 } from "../logic.js";
 import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade, textTeile, TEAM_FILTER, teamFiltern } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
-import { useSchreibt, useSichtbar, useLangDruck, useMinute, leisteOeffnen, leisteTippen, zurueckgenommenIds, useAusstehend } from "../hooks.js";
+import { useSchreibt, useSichtbar, useLangDruck, useMinute, leisteOeffnen, leisteTippen, zurueckgenommenIds, useAusstehend, feldHoehe } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import AudioBlase from "../audio/AudioBlase.jsx";
 import { audioSpeichern } from "../audio/audioSpeichern.js";
@@ -354,7 +354,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   const verweisMoeglich = !!(quellen && (quellen.data || (quellen.fahrzeuge && quellen.fahrzeuge.length) || (quellen.dokumente && quellen.dokumente.length)));
   const arten = useMemo(() => composerArten(ich.drole).filter((a) => a !== "verweis" || verweisMoeglich), [ich.drole, verweisMoeglich]);
   // Das Feld wächst mit dem Text (eine Zeile bis höchstens sechs) — nie ein Rollbalken für drei Wörter.
-  useEffect(() => { const ta = taRef.current; if (!ta) return; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 144) + "px"; }, [text]);
+  useEffect(() => { feldHoehe(taRef.current, 144); }, [text]);   // rev : die Höhe nur, wenn sie sich ändert (kein Layout des Fadens je Taste)
   const markiert = useRef(new Set());
 
   // Gelesen beim Öffnen — und für jede Nachricht, die ankommt, solange offen. 06.11 : auch die Antworten auf meine Fragen.
