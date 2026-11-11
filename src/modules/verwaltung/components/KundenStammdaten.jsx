@@ -33,7 +33,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
 // Les champs libres gardent le texte tapé : le magasin RENVOIE sa valeur, et
 // sans cette garde l'écho différé du temps réel ramènerait une version
 // antérieure aux dernières lettres — c'est le défaut du 24.07 (« les ecriture
@@ -261,7 +261,7 @@ export default function KundenStammdaten({
 
       {fiche &&
         <div className="kst-fiche" data-testid="kst-fiche" data-anker="kunden.fiche">
-          <h4>{fiche.name}</h4>
+          <h4>{fiche.name}</h4><BearbeitetGerade art="kunde" id={fiche.name} ich={darfSchreiben} />
 
           {/* 29.09.2026 · P2 — UN CHAMP QUI REFUSE DIT POURQUOI. Les six
               contrôles de cette fiche se grisent quand le lecteur n'a pas le
