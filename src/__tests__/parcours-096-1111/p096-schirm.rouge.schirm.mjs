@@ -6,6 +6,8 @@
 //    exige ce mot pour ce cas exact ; la sonde le journalise sans le juger. Voir docs/PARCOURS-1111/096.md, « décisions ».)
 //   ⑧ dates ISO à l'écran (« Frist: 2026-11-10 », « 📅 2027-09-07 ») — PflichtenDeckung.jsx:240, src/modules/verwaltung/BefaehigungFelder.jsx:49
 //   ⑨ téléphone : la carte « Nachweise, die vor einer geplanten Schicht ablaufen » défile DANS la page (lucarne) — VerwaltungBereich.jsx:436
+//   ⑩ hors ligne : « ✓ Dokument gespeichert » alors que la pièce n'est ni montrée ni envoyée — VerwaltungBereich.jsx:1148
+//   ⑪ les boutons de contrôle d'une carte se collent (« ✓ geprüft? unklar✕ ungültig📨 … ») — VerwaltungBereich.jsx:1396
 // ============================================================
 //  PARCOURS 096 · Administrator (master) · Dokumente, Pflichten, Sperre.
 //  Build de prod local (vite), monde de banc PGlite (scripts/r33/boot-bank),
@@ -92,6 +94,25 @@ try {
     const isoEin = (ein.match(/📅 \d{4}-\d{2}-\d{2}/) || [])[0];
     console.log(`⑧ Eingereichte Nachweise : ${isoEin || ein.replace(/\n/g, " ")}`);
     if (isoEin) fehler.push(`⑧ date ISO à l'écran : « ${isoEin} » (Eingereichte Nachweise)`);
+    // ⑪ l'écart entre les boutons de contrôle de la carte
+    await s.ma("Bertil Bornemann");
+    const luecken = await p.locator("[data-anker='verwaltung-dokument-pruefen']").first().evaluate((z) => {
+      const b = [...z.querySelectorAll(".no-print > button")].filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect());
+      return b.slice(1).map((r, i) => Math.round(r.left - b[i].right)); });
+    console.log(`⑪ écarts entre boutons (px) : ${JSON.stringify(luecken)}`);
+    if (luecken.some((g) => g < 4 && g > -200)) fehler.push(`⑪ boutons de contrôle collés (écarts ${JSON.stringify(luecken)} px)`);
+
+    // ⑩ hors ligne
+    await s.ma("Milan Alder");
+    await p.evaluate(() => { window.__p096 = []; });
+    await s.ctx.setOffline(true);
+    await s.dok("Milan Alder", "Prüfungsschein 250", "", "2027-06-06");
+    const tOff = await s.toasts();
+    const kasten = await p.locator("main").innerText();
+    const sichtbar = /Prüfungsschein 250 BAE[\s\S]*bis: 06\.06\.27/.test(kasten.slice(kasten.indexOf("UNTERLAGENKASTEN")));
+    console.log(`⑩ hors ligne : pièce visible=${sichtbar} ; toasts=${tOff.replace(/\n/g, " ")}`);
+    await s.ctx.setOffline(false);
+    if (/✓ Dokument gespeichert/.test(tOff) && !sichtbar) fehler.push("⑩ hors ligne : « ✓ Dokument gespeichert » alors que la pièce n'est pas à l'écran et pas encore envoyée");
     if (s.fremd.length) kaputt("réseau", s.fremd.slice(0, 3).join(" "));
     await s.ende(); }
 
