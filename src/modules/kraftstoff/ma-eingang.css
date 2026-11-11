@@ -37,8 +37,15 @@
 
 /* ① UNE seule disposition de carte : titre, pastille, méta — en colonne. */
 .kme .kme-zeile>.lnp-kopf{flex-direction:column;align-items:flex-start;gap:var(--sp-1);width:100%}
-.kme .kme-zeile>.lnp-kopf>.lnp-titel{display:block;width:100%;max-width:100%;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kme .kme-zeile>.lnp-kopf>.lnp-titel{display:flex;width:100%;max-width:100%;min-width:0;
+ white-space:nowrap;overflow:hidden}
+/* HOTFIX-KRAFT-CSS ② : sur un nom long, c'était la PLAQUE qui se faisait couper
+   (« … · DA-AB… »). Elle compte plus que le nom de famille : c'est le NOM qui se
+   coupe par ellipsis, la plaque reste entière, sur la même ligne. */
+.kme .kme-titel>.kme-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* L'espace avant le « · » vient de la marge, pas du texte : nom et plaque sont deux
+   éléments d'une rangée flex, et une espace en tête d'élément y est avalée. */
+.kme .kme-titel>.kme-kz{flex:none;white-space:nowrap;margin-left:.33em}
 .kme .kme-zeile>.lnp-kopf>.wchip{align-self:flex-start;flex:none;white-space:nowrap;overflow-wrap:normal}
 
 /* ② l'air entre les jours, et sous l'en-tête du jour. Le padding (et non une

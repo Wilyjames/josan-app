@@ -18,6 +18,18 @@ import "../ma-eingang.css";   // HOTFIX-KRAFT-CSS (11.11.2026) : la feuille du p
 /** La hauteur bornée de la liste : défile dedans, la page reste lisible. */
 export const MA_EINGANG_HOEHE = "min(55vh, 560px)";
 
+/** HOTFIX-KRAFT-CSS ② (11.11.2026) — le titre d'une ligne est « Person · Kennzeichen »
+ *  (kraftstoff/ausgabeRueckgabe.js, `grundzeile`). Sur un nom long, c'est la PLAQUE qui
+ *  se faisait couper (« … · DA-AB… »), alors qu'elle compte plus que le nom de famille.
+ *  On sépare au DERNIER « · » : le nom se coupe par ellipsis, la plaque reste entière.
+ *  Sans séparateur (titre d'une seule pièce), tout part dans le nom — rien ne change.
+ *  Gardée LOCALE : ce fichier n'exporte que son écran (règle react-refresh de la maison). */
+function titelTeile(titel) {
+  const t = String(titel == null ? "" : titel);
+  const i = t.lastIndexOf(" · ");
+  return i < 0 ? { name: t, kennzeichen: "" } : { name: t.slice(0, i), kennzeichen: t.slice(i + 3) };
+}
+
 export default function KraftstoffMaEingang({ eintraege = [], titel, baustelle = "", leer }) {
   const [ordnung, setOrdnung] = useZeitOrdnung("ma-eingang", "tag");
   const [auf, setAuf] = useState(true);
@@ -45,7 +57,11 @@ export default function KraftstoffMaEingang({ eintraege = [], titel, baustelle =
                 {g.eintraege.map((e) => (
                   <li key={e.id} className="lnp-zeile kme-zeile" data-ordnung="zeile" data-id={e.id} style={{ gap: "var(--sp-1)" }}>
                     <div className="lnp-kopf">
-                      <span className="lnp-titel" style={{ minHeight: 0 }}>{e.titel}</span>
+                      <span className="lnp-titel kme-titel" style={{ minHeight: 0 }}>
+                        <span className="kme-name">{titelTeile(e.titel).name}</span>
+                        {titelTeile(e.titel).kennzeichen
+                          ? <span className="kme-kz">{"· " + titelTeile(e.titel).kennzeichen}</span> : null}
+                      </span>
                       {e.marke && e.marke.text ? <span className={"wchip " + (e.marke.ton || "gold")}>{tt(e.marke.text)}</span> : null}
                     </div>
                     <div className="lnp-meta" style={{ color: "var(--tx-muted)", fontSize: "var(--fs-xs)" }}>

@@ -55,9 +55,14 @@ async function messen(width, height, mobile) {
         zeilen: q(".lnp-zeile", g).map((z) => {
           const t = z.querySelector(".lnp-titel"), chip = z.querySelector(".wchip"), meta = z.querySelector(".lnp-meta");
           const ct = getComputedStyle(t);
+          const nm = t.querySelector(".kme-name"), kz = t.querySelector(".kme-kz");
+          const cn = nm ? getComputedStyle(nm) : ct;
           return { id: z.dataset.id, zeile: box(z), metaFarbe: meta ? getComputedStyle(meta).color : "",
             titel: { ...box(t), fs: parseFloat(ct.fontSize), fw: +ct.fontWeight, ws: ct.whiteSpace, ov: ct.textOverflow,
               lh: parseFloat(ct.lineHeight) || parseFloat(ct.fontSize) * 1.3, rollW: t.scrollWidth, sichtW: t.clientWidth },
+            // ② le NOM se coupe, la PLAQUE reste entière : les deux morceaux sont mesurés à part.
+            name: nm ? { ...box(nm), ws: cn.whiteSpace, ov: cn.textOverflow, rollW: nm.scrollWidth, sichtW: nm.clientWidth } : null,
+            kz: kz ? { ...box(kz), rollW: kz.scrollWidth, sichtW: kz.clientWidth, text: kz.textContent } : null,
             chip: chip ? box(chip) : null, meta: meta ? box(meta) : null,
             kopfRichtung: getComputedStyle(z.querySelector(".lnp-kopf")).flexDirection };
         }),
@@ -89,7 +94,11 @@ describe("HOTFIX-KRAFT-CSS · « Neu von Mitarbeitern » (Leitstand Kraftstoff)"
     expect(m.gruppen.map((g) => g.schluessel)).toEqual(["2026-11-09", "2026-11-10", "2026-11-11"]);
     expect(m.gruppen.reduce((s, g) => s + g.zeilen.length, 0)).toBe(5);
     // Le titre LONG de la capture est bien plus large que sa carte : c'est lui qui passait sur deux lignes.
-    expect(m.gruppen[0].zeilen[0].titel.rollW).toBeGreaterThan(m.gruppen[0].zeilen[0].titel.sichtW);
+    const lang = m.gruppen[0].zeilen[0];
+    expect(lang.name.rollW, "le nom long est bien coupé").toBeGreaterThan(lang.name.sichtW);
+    // …et c'est le NOM qui paie la coupe : la plaque, elle, est écrite en entier.
+    expect(lang.kz.text.trim()).toBe("· DA-AB 7010");
+    expect(lang.kz.rollW).toBeLessThanOrEqual(lang.kz.sichtW + 1);
   }, 180000);
 
   for (const [nom, taille] of BREITEN) {
@@ -102,8 +111,14 @@ describe("HOTFIX-KRAFT-CSS · « Neu von Mitarbeitern » (Leitstand Kraftstoff)"
         // le titre tient sur UNE ligne, coupé par ellipsis
         expect(z.kopfRichtung, wo).toBe("column");
         expect(z.titel.ws, wo).toBe("nowrap");
-        expect(z.titel.ov, wo).toBe("ellipsis");
+        expect(z.name, wo).toBeTruthy();
+        expect(z.name.ws, wo).toBe("nowrap");
+        expect(z.name.ov, wo).toBe("ellipsis");
         expect(z.titel.h, wo).toBeLessThanOrEqual(z.titel.lh * 1.35);
+        // la PLAQUE n'est jamais rognée : elle tient entière, dans la boîte du titre.
+        expect(z.kz, wo).toBeTruthy();
+        expect(z.kz.rollW, `${wo} · plaque entière`).toBeLessThanOrEqual(z.kz.sichtW + 1);
+        expect(z.kz.rechts, `${wo} · plaque dans le titre`).toBeLessThanOrEqual(z.titel.rechts + 1);
         // la pastille TOUJOURS sous le titre, alignée à gauche sur lui
         expect(z.chip, wo).toBeTruthy();
         expect(z.chip.y, wo).toBeGreaterThanOrEqual(z.titel.unten - 1);
