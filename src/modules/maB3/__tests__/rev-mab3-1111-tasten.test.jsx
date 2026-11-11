@@ -1,7 +1,7 @@
 // rev-mab3 11.11 · Tastatur (Verhalten, ohne DOM : der Baum des Rendus wird gelaufen, die Handler werden aufgerufen) :
 //  ① « Tankbeleg fehlt »-Zeile (role=button) und « Kraftstoff » im Text (role=button) : Enter / Leertaste taten nichts.
 //     Ein Enter auf dem inneren Knopf « Senden » öffnet NICHT zusätzlich das Detail.
-//  ② Feuille (Blatt) : Escape schließt sie wie der Schleier.
+//  (② Escape der Feuille : vom Audit gleich korrigiert, Banc src/__tests__/mod-mab3-1111/blatt-escape-fokus.test.jsx.)
 import { describe, it, expect, vi } from "vitest";
 import { Children, isValidElement } from "react";
 
@@ -21,7 +21,6 @@ vi.mock("../../kraftstoff/components/VerbrauchMeineWoche.jsx", () => ({
 }));
 import TankMa from "../TankMa.jsx";
 import TankBlattKonto from "../TankBlattKonto.jsx";
-import Blatt from "../Blatt.jsx";
 
 const alle = (el, out = []) => { if (Array.isArray(el)) { el.forEach((x) => alle(x, out)); return out; }
   if (!isValidElement(el)) return out; out.push(el); Children.forEach(el.props.children, (c) => alle(c, out)); return out; };
@@ -58,22 +57,5 @@ describe("rev-mab3 · Tastatur", () => {
     b.props.onKeyDown(taste("Enter")); b.props.onKeyDown(taste("x"));
     expect(onTeam).toHaveBeenCalledTimes(1);
     expect(onTeam).toHaveBeenCalledWith("kraftstoff");
-  });
-  it("② Blatt : Escape schließt, eine andere Taste nicht, und der Hörer wird wieder abgemeldet", () => {
-    const fenster = new EventTarget();
-    vi.stubGlobal("window", fenster);
-    effekte = [];
-    const zu = vi.fn();
-    Blatt({ onClose: zu, children: null });
-    const aufraeumen = effekte.map((f) => f()).find(Boolean);
-    const ev = (key) => Object.assign(new Event("keydown"), { key });
-    fenster.dispatchEvent(ev("Enter"));
-    expect(zu).not.toHaveBeenCalled();
-    fenster.dispatchEvent(ev("Escape"));
-    expect(zu).toHaveBeenCalledTimes(1);
-    aufraeumen();
-    fenster.dispatchEvent(ev("Escape"));
-    expect(zu).toHaveBeenCalledTimes(1);
-    vi.unstubAllGlobals();
   });
 });

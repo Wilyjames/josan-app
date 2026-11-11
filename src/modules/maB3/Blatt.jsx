@@ -1,17 +1,12 @@
 // Fenêtre palette : .mx-scrim.on + .mx-sheet.on (fixées par A1 ; fenêtre de 520 px centrée ≥ 1024 px).
-// rev-mab3 11.11 : « Échap » ferme la feuille comme le voile (clavier, bureau ≥ 1024 px).
-import { useEffect } from "react";
+import { useEffect, useRef } from "react"; import { blattEinrichten } from "./blattHilfe.js";
 export default function Blatt({ onClose, children }) {
-  useEffect(() => {
-    if (typeof window === "undefined" || !onClose) return undefined;
-    const taste = (e) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", taste);
-    return () => window.removeEventListener("keydown", taste);
-  }, [onClose]);
+  const ref = useRef(null); const zu = useRef(onClose); useEffect(() => { zu.current = onClose; });   // Échap, focus, nom accessible : blattHilfe.js
+  useEffect(() => blattEinrichten(ref.current, typeof document !== "undefined" ? document : null, () => zu.current && zu.current()), []);
   return (
     <>
       <div className="mx-scrim on" onClick={onClose} />
-      <div className="mx-sheet on" role="dialog" aria-modal="true">
+      <div className="mx-sheet on" role="dialog" aria-modal="true" tabIndex={-1} ref={ref}>
         {children}
       </div>
     </>
