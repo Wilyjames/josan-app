@@ -196,5 +196,15 @@ Non-régression des fautes qui touchent kraftstoff/logic.js, rejouées sur 391e5
 | total | **199** | **3** | **208** | 17 | 110 | 16 |
 (train 30 : 54 · train 31 : 154 · train 32a : 199)
 
+## COMPTE EXPRESS 31g (prod @90577fdbdc, HOTFIX-FLOTTE, migrations 308000 + 400500) — 15:10Z (détail docs/PREUVES-1111/DELTA-31g.md)
+- 78 bancs des modules Fuhrpark / Kraftstoff / Unterkunft / Material / Team rejoués.
+- +12 PROUVÉES : P009-07, 023-F1 (= P083-F3), P029-4, 033-F5, P053-1, 063-F3 (= P013-F5), P069-01, P069-02 (308000 GF Führerschein pflegen), P069-09, P099-02, P099-05, P099-08.
+- Non-régression : 37 PROUVÉES des mêmes modules restent vertes.
+- CORRECTION : P087-F1 et P087-F5 n'étaient PAS prouvées au 31 (correctif d57a246b18 rev-dispoteam jamais en prod ; rouges sur 31, 32a et 31g) → PAS DANS CE TRAIN. Pas une régression.
+| 100 parcours, express 31g | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes | décisions |
+|---|---|---|---|---|---|---|
+| total | **209** | **3** | **198** | 17 | 110 | 16 |
+(30 : 54 · 31 : 154 · 32a : 199 → 197 après correction P087 · 31g : 209)
+
 ## POINT D'ARRÊT
-11.11 14:45Z — compte du TRAIN 32a FINI : 199 PROUVÉES / 3 ROUVERTES / 208 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train suivant (32b…) → même méthode (DELTA-32.md : liste des fautes non prouvées + règle), en partant des 208 « pas dans ce train ».
+11.11 15:10Z — compte de l'EXPRESS 31g FINI : 209 PROUVÉES / 3 ROUVERTES / 198 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
