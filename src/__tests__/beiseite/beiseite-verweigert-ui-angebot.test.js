@@ -66,7 +66,7 @@ describe("① app:stammdaten — das Écran bietet je Feldgruppe genau, was der 
     expect(SERVER.funktionen).not.toContain("teamleiter");
   });
   it("das Écran fragt die Feldgruppe : Funktionen, Doppelfunktionen, Kombinationen", () => {
-    expect(STAMM).toMatch(/const stammDarf=stammGruppeDarf\("stamm",drole,schreibRechte\),maDarf=stammGruppeDarf\("mitarbeiter",drole,schreibRechte\),emailDarf=stammGruppeDarf\("email",drole,schreibRechte\),funktionenDarf=stammGruppeDarf\("funktionen",drole,schreibRechte\);/);
+    expect(STAMM).toMatch(/const stammDarf=stammGruppeDarf\("stamm",drole,schreibRechte\),maDarf=stammGruppeDarf\("mitarbeiter",drole,schreibRechte\),emailDarf=stammGruppeDarf\("email",drole,schreibRechte\),funktionenDarf=stammGruppeDarf\("funktionen",drole,schreibRechte\),personalaktenDarf=darfPersonalakte\(drole\);/);   // transposé (u-app3, 019-F1/F2) : + le juge Personalakte
     for (const t of ["FUNKTIONEN — EIGENE ERGÄNZEN", "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ", "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR"])
       expect(STAMM, t).toContain(`{darfRegelnAendern&&funktionenDarf&&<Sec n="${t.startsWith("KOMB") ? "🔢" : "🧩"}" t="${t}"`);
   });
@@ -76,14 +76,15 @@ describe("① app:stammdaten — das Écran bietet je Feldgruppe genau, was der 
     expect((STAMM.match(/<fieldset disabled=\{!stammDarf\} className="nur-lesen param-grid">/g) || []).length).toBe(2);
   });
   it("die Mitarbeiter-Tabelle : Felder, × und + nur mit « mitarbeiter », die E-Mail nur mit « email »", () => {
-    for (const f of ["name", "start", "tel", "urlaubTage"]) expect(STAMM, f).toMatch(new RegExp(`disabled=\\{!maDarf\\}[^\\n]*(?:\\n[^\\n]*)?upd\\(m\\.id,"${f}"`));
+    expect(STAMM, "name").toMatch(/disabled=\{!personalaktenDarf\}[^\n]*(?:\n[^\n]*)?upd\(m\.id,"name"/);   // transposé (u-app3, 019-F1) : renommer = geste Personalakte (serveur : schreiben.verwaltung)
+    for (const f of ["start", "tel", "urlaubTage"]) expect(STAMM, f).toMatch(new RegExp(`disabled=\\{!maDarf\\}[^\\n]*(?:\\n[^\\n]*)?upd\\(m\\.id,"${f}"`));
     expect(STAMM).toContain('<DatumFeld className="inp cell" disabled={!maDarf} value={m.geburtstag||""}');
     expect(STAMM).toMatch(/type="email" disabled=\{!emailDarf\}[^\n]*upd\(m\.id,"email"/);
-    expect(STAMM).toContain('<button className="edp-del" onClick={()=>del(i)} disabled={!maDarf} title={!maDarf?tt(');   // + Grund im title (audit-knopf-ohne-grund, Koordinator 6494868053)
+    expect(STAMM).toContain('<button className="edp-del" onClick={()=>del(i)} disabled={!personalaktenDarf} title={!personalaktenDarf?tt(');   // transposé (u-app3, 019-F2) : retirer = geste Personalakte (porte verwaltung)   // + Grund im title (audit-knopf-ohne-grund, Koordinator 6494868053)
     expect(STAMM).toContain('{maDarf?<button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>:null}');
   });
   it("die Tür hinter dem Feld : `upd` schreibt nichts, was die Gruppe nicht hält", () => {
-    expect(STAMM).toMatch(/const upd=async\(id,f,v\)=>\{if\(!\(f==="email"\?emailDarf:maDarf\)\)return;/);
+    expect(STAMM).toMatch(/const upd=async\(id,f,v\)=>\{if\(!\(f==="email"\?emailDarf:f==="name"\?personalaktenDarf:maDarf\)\)return;/);   // transposé (u-app3, 019-F1)
   });
 });
 
