@@ -70,7 +70,7 @@ describe("A1-36 · ⏹ beenden ne dissout plus un équipage en silence", () => {
   });
 
   it("la boîte NOMME l'équipage : chantier, jour, conducteur, passagers", () => {
-    expect(BEENDEN).toMatch(/text: `🚗 \$\{f\.baustelle\} · \$\{f\.datum\}/);
+    expect(BEENDEN).toMatch(/text: `🚗 \$\{f\.baustelle\} · \$\{tagDe\(f\.datum\)\}/);   // rev 11.11 · R3 : le jour, lu en allemand (07.09.2026)
     expect(BEENDEN).toMatch(/f\.fahrer && f\.fahrer\.name/);
     expect(BEENDEN).toMatch(/\(f\.mitfahrer \|\| \[\]\)\.length/);
   });

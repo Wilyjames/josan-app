@@ -79,7 +79,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
         <>
           <p className="jab-sub">{tt(lauf.ok ? "Ausgeführt. Was geschehen ist:" : "Nicht vollständig ausgeführt. Was geschehen ist:")}</p>
           <Bericht bericht={lauf.bericht || []} anker="assistent.befehl.bericht" />
-          {lauf.spur === false ? <p className="ja-hinweis">{tt("Die Spur im Verlauf konnte nicht geschrieben werden.")}</p> : null}
+          {lauf.refus && lauf.refus.text ? <p className="ja-hinweis">{tt(lauf.refus.text)}</p> : lauf.spur === false ? <p className="ja-hinweis">{tt("Die Spur im Verlauf konnte nicht geschrieben werden.")}</p> : null}
         </>
       ) : null}
       {lauf && widerrufbar && stand === "lauf" ? (

@@ -5,9 +5,9 @@
 //  MUTANT : retirer position:sticky → ① ROUGE ; tuile sans dégradé → ② ROUGE.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
+import path from "node:path"; import { fileURLToPath } from "node:url";
 
-const CSS = fs.readFileSync(path.resolve(__dirname, "../ma-c2-host.css"), "utf8");
+const CSS = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../ma-c2-host.css"), "utf8");
 const regel = (css, sel) => { const i = css.lastIndexOf(sel + "{"); return i < 0 ? "" : css.slice(i, css.indexOf("}", i) + 1); };
 const kopf = (css) => /position:sticky/.test(regel(css, ".maapp .ma-c2-hote .mx-sh-b>.mx-sh-h")) && /background:inherit/.test(regel(css, ".maapp .ma-c2-hote .mx-sh-b>.mx-sh-h"));
 const kachel = (css) => /background:linear-gradient\(155deg,color-mix\(in srgb,var\(--c\) 15%,var\(--flaeche\)\)/.test(regel(css, ".maapp .ma-c2-hote .mx-qt button"))

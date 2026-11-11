@@ -112,7 +112,7 @@ export function krankImUrlaubWirkung(a, { antraege = [], sage = stumm } = {}) {
   if (!tage) return { tage: 0 };
   const von = tag(a.von), bis = tag(a.bis || a.von);
   const au = krankMitAU(a);
-  const txt = `${a.name}: ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung")} (${von} – ${bis}). `
+  const txt = `${a.name}: ${tage} ${tt("Urlaubstag(e) fallen in eine Krankmeldung")} (${tagDe(von)} – ${tagDe(bis)}). `
     + (au ? tt("AU liegt vor — die Tage gehen aufs Urlaubskonto zurück.")
       : tt("Ohne AU zählen sie weiter als Urlaub — sobald die AU vorliegt, gehen sie aufs Konto zurück."));
   for (const rolle of KRANK_IM_URLAUB_EMPFAENGER)

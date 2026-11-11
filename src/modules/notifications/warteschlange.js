@@ -61,7 +61,7 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
     let r;
     try { r = await senden(e.liste); }
     catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
-    if (!r || !r.error) { aus.gesendet++; continue; }
+    if (!r || !r.error) { aus.gesendet++; for (const n of e.liste) if (ohneKennung(n)) nachgespieltMerk.set(inhalt(n), { am: Date.now(), n }); continue; }   // audit 11.11 (D2) : voir `nachgespielt`, en bas
     if (istVorlaeufig(r.error)) { aus.offen++; bleibt.push(e); continue; }
     aus.verworfen++;
     console.warn("[notifications] nachgeholte Glocke abgewiesen", r.error.message || r.error);
@@ -84,3 +84,58 @@ export function vergessen(ids) {
     .filter((e) => e.liste.length);
   if (neu.length !== alle.length || neu.some((e, i) => e.liste.length !== alle[i].liste.length)) schreiben(neu);
 }
+
+// ------------------------------------------------------------
+//  Audit 11.11.2026 · mod-notifications — OHNE EIGENE KENNUNG ZÄHLT DER INHALT.
+//  `vergessen(ids)` räumt nur, was eine FESTE Kennung trägt. Eine Glocke ohne
+//  Kennung — oder mit der erfundenen `nx-<zeit>-<zufall>` (repository.js,
+//  ohneKvMeldung : bei JEDEM Versuch eine neue) — blieb nach dem Funkloch in
+//  der Warteschlange, auch wenn der Mensch denselben Tipp im Netz wiederholt
+//  hatte : das Nachspielen schickte sie ein zweites Mal, und der Empfänger las
+//  sie doppelt. Was eben mit GLEICHEM Inhalt gesendet wurde (ohne `id`, ohne
+//  `created_at` verglichen), verlässt deshalb die Warteschlange DIESES Kontos.
+//  Dieselbe Regel wie am Server für eine Glocke ohne Schlüssel (glocke_senden,
+//  BLANC-O4-NOTIF-02 : « sans clef, l'idempotence porte sur le sens »).
+// ------------------------------------------------------------
+const ERFUNDEN = /^nx-\d+-[a-z0-9]+$/;
+const ohneKennung = (n) => !!n && (n.id == null || n.id === "" || ERFUNDEN.test(String(n.id)));
+const inhalt = (n) => JSON.stringify(Object.keys(n).filter((k) => k !== "id" && k !== "created_at").sort().map((k) => [k, n[k]]));
+export function vergessenGleiche(uid, liste) {
+  const gesendet = new Set((Array.isArray(liste) ? liste : []).filter(ohneKennung).map(inhalt));
+  if (!uid || !gesendet.size) return;
+  const alle = lesen();
+  if (!alle.length) return;
+  let geaendert = false;
+  const neu = alle.map((e) => {
+    if (e.uid !== uid) return e;
+    const l = e.liste.filter((n) => !(ohneKennung(n) && gesendet.has(inhalt(n))));
+    if (l.length !== e.liste.length) geaendert = true;
+    return { ...e, liste: l };
+  }).filter((e) => e.liste.length);
+  if (geaendert) schreiben(neu);
+}
+
+// ------------------------------------------------------------
+//  Audit 11.11.2026 · mod-notifications (D2) — L'AUTRE ORDRE : REJOUÉ D'ABORD,
+//  RETAPÉ ENSUITE. Le rejeu a remis la cloche ; la personne, qui n'a vu que
+//  l'erreur, refait le geste. Sous « table seule », chaque essai reçoit un
+//  nouvel identifiant inventé : le serveur écrivait une seconde ligne. Le
+//  poste retient donc, 15 minutes, ce qu'il vient de REJOUER sans identifiant
+//  propre ; le même contenu redemandé dans ce délai rend la cloche déjà
+//  partie au lieu de la renvoyer. Passé le délai, c'est une cloche neuve.
+//  ÉCARTÉ : dériver l'identifiant du contenu — le serveur tiendrait alors pour
+//  « inchangée » toute cloche identique envoyée plus tard et ne la remettrait
+//  plus jamais (un avis perdu à la place d'un doublon).
+// ------------------------------------------------------------
+export const NACHGESPIELT_MS = 15 * 60_000;
+const nachgespieltMerk = new Map();   // contenu → { am, n }
+export function nachgespielt(n, jetzt = Date.now()) {
+  if (!ohneKennung(n)) return null;
+  const k = inhalt(n);
+  const e = nachgespieltMerk.get(k);
+  if (!e) return null;
+  if (jetzt - e.am >= NACHGESPIELT_MS) { nachgespieltMerk.delete(k); return null; }
+  return e.n;
+}
+/** Pour les bancs. */
+export function _nachgespieltVergessen() { nachgespieltMerk.clear(); }
