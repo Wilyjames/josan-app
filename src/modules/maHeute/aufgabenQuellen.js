@@ -11,7 +11,7 @@ import { fgOffen, verfuegbarkeitOffen } from "./logic.js";
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
-import { isoDay, berlinTag } from "../../lib/dates.js";
+import { isoDay, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/anforderungen.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
@@ -148,7 +148,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     // comme FgVorschlaege qui préremplit abfahrtZeit par abfahrtEmpfohlen ; FIX-HEUTE A 18:02Z).
     if (fg.length) L.push({ id: "fg", g: 1, ic: "auto", ton: "gelb", verb: "Fahrgemeinschaft: Ich komme?", zahl: fg.length > 1 ? fg.length : null,
       sub: [tagKurz(fg[0].datum), fg[0].fahrer && fg[0].fahrer.name ? `${fg[0].fahrer.name} ${tt("fährt")}` : null, (fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen) ? `${tt("Abfahrt")} ${fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen}` : null].filter(Boolean).join(" · "),
-      due: "bis heute Abend", heute: true, tuer: onProfil ? () => onProfil("mitarbeiter-fahrgemeinschaft") : null });
+      ...(String(fg[0].datum || "").slice(0, 10) > berlinTagPlus(isoDay(zeit), 1) ? { due: `${tt("bis")} ${tagKurz(berlinTagPlus(String(fg[0].datum).slice(0, 10), -1))}`, heute: false } : { due: "bis heute Abend", heute: true }), tuer: onProfil ? () => onProfil("mitarbeiter-fahrgemeinschaft") : null });
     L.push(...hinten.filter((z) => (z.g ?? 1) === 0));
     const tank = tankUebersicht({ anfragen: kf.anfragen, jetzt: zeit });
     if (tank.fehlt.length) {
