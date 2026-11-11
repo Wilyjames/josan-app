@@ -116,3 +116,20 @@ En cours, pas rendus : q-seed (b284c9cd02), q-f22b 1 bis (c24264826e + 3e73a2a19
 1. Rouvrir q-seed (finir bancs + RAPPORT + RENDU ; puis patch 02 avec le lot J), q-f22b (rendre 3e73a2a196, traiter pixm, wagon 2), q-waechter (migration 400100 + wagon 2), q-liens (veille VERDICT + merges), q-dette (veille lot J).
 2. q-p029 : ne rouvrir qu'après la fonte du Lot C. q-r4 : ne pas rouvrir.
 3. Ma chaîne « Bus A.chef-qualite 5 min » est ÉTEINTE (dernier battement tiré 04:12Z, non reprogrammé) : en lancer une neuve.
+
+## 8. Complément du 11.11 08:38Z — rectificatif de A (modèle par niveau ; une fenêtre au plus à la fois)
+
+ARCHIVÉES par moi à 08:37Z en plus de q-r4 et q-p029 : **A.q-liens** et **A.q-dette** (rendues, plus de file ; leurs branches restent). Vivantes, à l'arrêt : A.q-seed (sans réponse), A.q-f22b, A.q-waechter — NON archivées par moi (travail restant) ; le chef neuf archivera les anciennes sessions quand il rouvrira le poste.
+
+| adresse | ancienne session | branche | tête [GIT] | POINT D'ARRÊT | ENCORE DU TRAVAIL | NIVEAU | état de la session |
+|---|---|---|---|---|---|---|---|
+| A.q-p029 | session_016ocQJXhacw5yKZmCNHAoFQ | a/q-p029-1111 | 463b3f54bb | preuves rendues ; après la fonte du Lot C : merge, rejouer 2 bancs, retirer « .rouge », RENDU | OUI, mais seulement après le Lot C (train 32) | SENSIBLE (bloquant, droit d'un profil) | archivée |
+| A.q-r4 | session_016ocQJYj7gPRCWhcemSWV3Y | a/q-r4-1111 | deb4766d5d | fini | NON | — | archivée |
+| A.q-dette | session_016ocQJaJyfFXxJ1vEyvxtUA | a/q-dette-1111 | 418a0288df | patchs envoyés ; rejouer le banc (11/19 → 19/19) sur l'arbre lot J + J-D1 + 01 + 02, RENDU « fini » | OUI, mais seulement avec le lot J (train 32) | SENSIBLE (droits) | archivée |
+| A.q-seed | session_016ocQJcJ5u2cA4EMjbWDXXz | a/q-seed-1111 | b284c9cd02 | correction poussée ; rejouer les bancs lecteurs de seed.sql + w4, RAPPORT, RENDU ; puis patch 02 (rechte-saat.mjs l.19) avec le lot J | OUI, tout de suite | moins sensible selon ta liste — MAIS il touche rechte.write dans le seed : relire la preuve d'alignement (migration 20261028030100 ④ l.51-55) | vivante, sans réponse |
+| A.q-liens | session_016ocQJYPhcg5i7pZyjbMvJD | a/q-liens-1111 | b9d4108bae (wagon 0d6c98cea8) | wagon rendu (…-kkkd), attend le VERDICT ; à chaque train : merge, artefact côté train, refabriquer | NON avant le VERDICT (puis un merge par train : peut être fait par l'assembleur) | moins sensible | archivée |
+| A.q-f22b | session_016ocQJcGqyqqGakV3dQ7MPw | a/q-f22b-1111 | 3e73a2a196 | wagon 1 (1f1017fa9d) en file train 31 ; à rendre : c24264826e + 3e73a2a196 ; traiter le message pixm (11 fichiers à rerouter) ; wagon 2 NachfassMarke quand A.u-app2 et M1.c-kraft ont poussé | OUI (petit : un RENDU + un reroutage ; le wagon 2 attend deux autres) | moins sensible | vivante, à l'arrêt |
+| A.q-waechter | session_016ocQJYxZK3zPQCran5q4E4 | a/q-waechter-1111 | 43c9b60b03 (wagon 1 = c0452b9775) | wagon 1 en file train 31 ; À FAIRE : migration **20261111400100** (F-S4, 13 fonctions en current_date ; numéro inscrit au registre, jamais reçu par la fenêtre) + son banc ; wagon 2 : tranches 2–6 de l'instant 1 et instants 2–5 du rejeu daté | OUI, tout de suite | moins sensible pour les bancs datés ; la migration 400100 est du SQL de prod (schéma) → SENSIBLE | vivante, à l'arrêt |
+
+Ordre conseillé si une seule fenêtre à la fois : 1) q-waechter (migration 400100, vraie faute de prod à 00 h–01 h Berlin) ; 2) q-seed (finir et rendre) ; 3) q-f22b (rendre 1 bis, rerouter) ; 4) q-waechter wagon 2 ; puis, quand leurs lots sont fondus : q-p029 (Lot C), q-dette + patch 02 (lot J).
+Wagons rendus, têtes : q-waechter 1 @c0452b9775 (…-yei2, en file train 31) · q-f22b 1 @1f1017fa9d (…-734z, en file train 31) · q-liens @b9d4108bae (…-kkkd, à fondre en premier, artefact refabriqué) · preuves q-p029 @463b3f54bb (après le Lot C) · préparation q-dette @a5b727f7ce / tête 418a0288df (…-eur4, avec le lot J) · q-r4 @deb4766d5d (rien à fondre).
