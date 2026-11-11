@@ -9,14 +9,14 @@
 //  Lu : state:rechnreg (Rechnungsausgang importé) et state:rechnungzuordnung
 //  (validation du LN-Management). Calcul : ../lvLose.js.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { fokusMerken, feldGeaendert } from "../feldWert.js";   // m1/ba-04 (11.11, revue F6) : le champ n'écrit que si on l'a changé
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { sGet } from "../../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
-import { NACHTRAG_KEY } from "../logic.js";
+import { NACHTRAG_KEY } from "../logic.js"; import { laufenderLosNachtragFrisch } from "../lvNachtragTuer.js";
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
 import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 
@@ -139,8 +139,8 @@ function LosBlock({ s, los, darf, darfNachtrag, onLos, onNachtrag }) {
       {darf && (
         <div className="fgrid no-print pj-abstand">
           <label className="f2"><span className="lbl">{tt("Rechnungen erkennen an (Objekt / Baustelle, zusätzlich zur Projekt-Nr.)")}</span>
-            <input className="inp" value={schl} onChange={(e) => setSchl(e.target.value)}
-              onBlur={() => onLos((l) => ({ ...l, rechnungsSchluessel: schl.split(",").map(clean).filter(Boolean) }))} /></label>
+            <input className="inp" value={schl} onChange={(e) => setSchl(e.target.value)} onFocus={fokusMerken("lv.schluessel:" + s.id)}
+              onBlur={(e) => feldGeaendert("lv.schluessel:" + s.id, e) && onLos((l) => ({ ...l, rechnungsSchluessel: schl.split(",").map(clean).filter(Boolean) }))} /></label>
         </div>
       )}
       {darf && <LnErfassen los={s} onSpeichern={(abruf) => onLos((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />}
@@ -176,7 +176,7 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
     } catch (e) { melde(String((e && e.message) || e), "err"); }
   };
   const nachtrag = async (s) => {
-    const v = nachtragVorschlagAusLos(s);
+    const laeuft = await laufenderLosNachtragFrisch(projekt.id, s.id); if (laeuft) { melde(`${tt("Für dieses Los läuft schon ein Nachtrag")}${laeuft.nr ? ` (${laeuft.nr})` : ""} — ${tt("erst prüfen, entscheiden oder stornieren; er steht unten in der Liste.")}`, "err"); return; } const v = nachtragVorschlagAusLos(s);   // m1/ba-04 (revue F3) : un seul Nachtrag en cours par Los — sinon la Menge-NT partait deux fois
     // Audit 10.11.2026 (baustelle-ln M1) : le Nachtrag part CHIFFRÉ — Menge-NT proposée × Preis du LV, position par
     // position (lvLose.js, nachtragVorschlagAusLos) ; les positions voyagent avec lui (M2 : la Menge accordée compte).
     const fehlt = v.positionen.map((p) => `${p.nr} ${p.kurztext}: ${tt("Rest")} ${de(p.rest)} ${p.einheit} / ${de(p.soll)} → ${tt("NT")} ${de(p.menge)} ${p.einheit} × ${euro(p.preis)} = ${euro(p.betrag)}`).join("; ");

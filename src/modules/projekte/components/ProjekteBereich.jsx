@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx";
-import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
+import { fokusMerken, feldGeaendert, nurGeaendert } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -835,19 +835,19 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       </section>
 
       {/* ---- LE SOLL, einstellbar en détail ---- */}
-      <section className="sec">
+      <section className="sec" key={"soll:" + projekt.id}>
         <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span><span className="sec-t" data-anker="projekte.soll">{tt("SOLL — WAS DER KUNDE BESTELLT HAT")}</span></div>
         <div className="sec-b">
           <div className="fgrid no-print">
             <label>{tt("Budget (€, vom Kunden)")}
-              <ZahlFeld className="inp" geld defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfProjekt}
-                onBlur={(e) => { const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
+              <ZahlFeld className="inp" geld defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.budget")}
+                onBlur={(e) => { if (!feldGeaendert("soll.budget", e)) return; const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
             <label>{tt("Personal (Soll, frei)")}
-              <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfProjekt}
-                onBlur={(e) => { if (e.target.value !== e.target.defaultValue) sollSetzen({ sollPersonal: e.target.value }); }} /></label>
+              <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.personal")}
+                onBlur={(e) => { if (feldGeaendert("soll.personal", e)) sollSetzen({ sollPersonal: e.target.value }); }} /></label>
             <label className="f2">{tt("Anforderungen der Maßnahme (frei)")}
-              <input className="inp" defaultValue={projekt.anforderungen || ""} disabled={!darfProjekt}
-                onBlur={(e) => { if (e.target.value !== e.target.defaultValue) sollSetzen({ anforderungen: e.target.value }); }} /></label>
+              <input className="inp" defaultValue={projekt.anforderungen || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.anforderungen")}
+                onBlur={(e) => { if (feldGeaendert("soll.anforderungen", e)) sollSetzen({ anforderungen: e.target.value }); }} /></label>
             {/* ============================================================
                 12.08 · n°92 (suite) — LA PÉRIODE NE SE SAISISSAIT QU'À LA
                 CRÉATION.
@@ -863,11 +863,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 juste, et inutilisable.
                ============================================================ */}
             <label>{tt("Zeitraum von")}
-              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfProjekt}
-                onBlur={(e) => { const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), von: v } })); }} /></label>
+              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.von")}
+                onBlur={(e) => { if (!feldGeaendert("soll.von", e)) return; const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), von: v } })); }} /></label>
             <label>{tt("bis")}
-              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfProjekt}
-                onBlur={(e) => { const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
+              <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.bis")}
+                onBlur={(e) => { if (!feldGeaendert("soll.bis", e)) return; const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
           </div>
           <div className="hint">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
           <div className="table-scroll tarif-matrix">
@@ -908,10 +908,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           </div>
           <div className="fgrid no-print pj-abstand">
             <label className="f2">{tt("Material (Soll) — Name: Menge, Komma-getrennt (z. B. ATWS: 4, Funkgerät: 8)")}
-              <input className="inp" disabled={!darfProjekt}
+              <input className="inp" disabled={!darfProjekt} onFocus={fokusMerken("soll.material")}
                 defaultValue={sollMaterialText(projekt.sollMaterial)}
                 /* audit 11.11 : « Kabel: 1,5 » — la virgule décimale n'est pas un séparateur (eingabe.js) */
-                onBlur={(e) => { if (e.target.value !== e.target.defaultValue) sollSetzen({ sollMaterial: sollMaterialAusText(e.target.value)
+                onBlur={(e) => { if (feldGeaendert("soll.material", e)) sollSetzen({ sollMaterial: sollMaterialAusText(e.target.value)
                   .map((m) => ({ name: m.name, menge: m.menge == null ? 0 : m.menge })) }); }} /></label>
           </div>
         </div>
@@ -1167,8 +1167,8 @@ function NachtragBearbeiten({ n, akteur, toast }) {
   if (!offen || !f) return (
     <div className="kf-lt-akt no-print">
       <button className="btn-ghost sm" data-anker="projekte.nachtrag-aendern" onClick={() => {
-        setF({ betreff: n.betreff || "", menge: n.menge ? String(n.menge) : "", einheit: n.einheit || "",
-          betrag: n.betrag != null ? String(n.betrag) : "", begruendung: n.begruendung || "" });   // ZahlFeld : la valeur en forme JavaScript (« 7.5 »)
+        const werte = { betreff: n.betreff || "", menge: n.menge ? String(n.menge) : "", einheit: n.einheit || "",
+          betrag: n.betrag != null ? String(n.betrag) : "", begruendung: n.begruendung || "" }; setF({ ...werte, _start: werte });   // ZahlFeld : la valeur en forme JavaScript (« 7.5 ») ; m1/ba-04 (revue F5) : `_start` = ce qu'on a vu à l'ouverture — seul ce qui a changé depuis part
         setOffen(true);
       }}>✎ {tt("Bearbeiten")}</button>
     </div>);
@@ -1190,8 +1190,8 @@ function NachtragBearbeiten({ n, akteur, toast }) {
         <button className="btn-dark" disabled={busy} onClick={async () => {
           setBusy(true);
           try {
-            const r = await projekteRepository.nachtragAendern(n.id, { betreff: f.betreff, menge: zahl(f.menge), einheit: f.einheit,
-              betrag: zahl(f.betrag), begruendung: f.begruendung }, akteur);
+            const form = (x) => ({ betreff: x.betreff, menge: zahl(x.menge), einheit: x.einheit, betrag: zahl(x.betrag), begruendung: x.begruendung });
+            const r = await projekteRepository.nachtragAendern(n.id, nurGeaendert(form(f._start || f), form(f)), akteur);   // m1/ba-04 (revue F5) : un champ resté tel quel n'écrase pas la correction d'un collègue
             setOffen(false);
             toast && toast(r && r.unveraendert ? tt("Keine Änderung") : tt("Gespeichert ✓"));
           } catch (e) { toast && toast(e.message, "err"); }
