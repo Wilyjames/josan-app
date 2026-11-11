@@ -195,6 +195,29 @@ NOTE : `mieteGeldSicht` est la SEULE garde de vue du module ; `mieteKautionSetze
 - **Autres `type="number"` du module** (point 3 du point d'arrêt : `MaterialBaustellen.jsx:217, 327, 329, 334`, `MaterialVerfolgung.jsx:245, 947`) : **FAIT PAR M1.r25**, pas par moi. `a/corr-g3-divers-1111` @db65b1d47 (P094-03+05) les convertit tous ; sur sa tête, `grep 'type="number"'` ne rend plus rien dans ces deux fichiers. Son wagon @17aab2113b est déjà fondu au train 31 (`1c1026a49`) ; db65b1d47 est dans les 7 commits encore hors prod, à rendre par r25. JE N'Y TOUCHE PAS (deux fenêtres ne font jamais le même travail) — dit à A.
 - **Voisinage de ma garde `_fp`** : `a/corr-g3-divers-1111` @b4ce052e1 (P094-04) ajoute, sur `repository.js` l.789, un refus « Artikel wurde inzwischen gelöscht » quand une fiche LUE porte un `createdAt` dont l'article a disparu. Même famille que ma garde (onglet périmé), AUTRE ligne que la mienne (l.804) : pas de conflit de texte, et les deux se composent (un geste de QR sur un article supprimé est refusé au lieu de le recréer). Signalé à A pour l'ordre de fonte.
 
+## 15. RÉCAPITULATIF DE LA SEMAINE — MATERIAL (HOTFIX-FLOTTE point 4, ordre de Wilfrid 12:15Z)
+AJOUT À MON POSTE, reçu de A. Le message est arrivé avec ~1 h de retard dans la boîte de la session (envoyé 12:23Z, lu 13:23Z), donc le jalon « écran de base à 13:30Z » a été tenu à la minute où j'ai pu le lire, pas une heure plus tôt — je le dis pour que la chronologie du hotfix soit juste.
+SPEC (bus `20261111T121257Z-M2-A-o6ki`, point 4) : « par semaine, par Baustelle : matériel sorti, rendu, manquant, loué (Mietmaterial) et coût ; pour la semaine suivante, le besoin anticipé si le plan le dit ». Lecture et analyse seulement, données fictives en banc.
+
+LIVRÉ, et ça marche sans rien attendre de personne :
+- `src/modules/material/materialWoche.js` (neuf) — la logique, pure, qui n'écrit rien ;
+- `src/modules/material/components/MaterialWocheRecap.jsx` (neuf) — l'écran, lecture seule ;
+- deux bancs : `material-woche-recap.test.js` (16 cas) et `material-woche-schirm.test.jsx` (10 cas), données fictives, horloge figée.
+
+COMPOSE CE QUI EXISTE au lieu de le refaire : `materialWochenBericht` (logic.js) donnait DÉJÀ par Baustelle `ausgegeben` / `zurueck` / `verloren` / `offen` et le détail par article, avec sa règle S175-7 (une perte n'est ni une sortie ni un retour ; le `verbrauch` a sa propre autorité) ; `planBedarfJeArtikelBaustelle` donne le besoin du plan avec la hiérarchie `taeglich` (somme) / Vorhaltung (le plus gros jour) ; `mietTage` / `nebenKosten` / `mieteMengeFaktor` (miete.js, GELÉ : lu, jamais touché) donnent le loyer.
+
+LES QUATRE DÉCISIONS QUE J'AI PRISES, ET POURQUOI (Wilfrid absent) :
+1. **Le jour de Berlin, pas le `slice` sur UTC.** Un mouvement saisi lundi 00:30 à Berlin porte le `ts` « dimanche 22:30Z » : borner la semaine sur le texte de l'instant l'aurait mis dans la semaine d'avant (c'est la leçon de `monatVonBerlin`). Chaque mouvement est donc rangé par son JOUR de Berlin, et `materialWochenBericht` est appelé sur la liste déjà triée — sans ses bornes `vonIso`/`bisIso`, qui restent inutilisées (son seul autre appelant, `MaterialVerfolgung.jsx:396`, ne les passe pas non plus : pas de faute dormante là-bas). Deux cas du banc le prouvent dans les deux sens.
+2. **« Manquant » est DEUX choses, et je refuse de les confondre** : `verloren` (déclaré perdu ou cassé dans la semaine) et `nochDraussen` (sorti et pas revenu à la FIN de la semaine, en CUMUL depuis le début — une sortie de la semaine 44 manque aussi en 45). L'écran montre les deux, nommées. Un seul nombre « manquant » aurait menti dans un sens ou dans l'autre.
+3. **Les deux jambes d'un transfert sont comptées pour chaque chantier, ET montrées à part.** `transferBuchen` écrit deux mouvements (`rueckgabe` au départ, `ausgabe` à l'arrivée), tous deux marqués `quelle: "transfer"`. Du point de vue du chantier le matériel est bien arrivé ou bien reparti : les compter est juste. Mais le TOTAL les additionnerait comme des sorties du Lager, ce qui est faux — d'où la ligne « darin enthalten … kein Materialgang aus dem Lager ».
+4. **La Kaution a sa colonne et n'entre pas dans le coût** (décision n°34 : hors coûts), et **le loyer ne facture pas l'avenir** : une location ouverte s'arrête à aujourd'hui (`mietTage`) — la semaine en cours montre 3 × 45 € un mercredi, pas 7 × 45 €. Un cas du banc tient cette borne, horloge figée.
+
+OÙ VIT L'ÉCRAN, ET POURQUOI LÀ. Il mériterait son propre Reiter, mais un Reiter neuf demande DEUX lignes hors de mes jetons, exigées toutes deux par `material-bereiche.test.js` : le bouton du bandeau dans `src/legacy/App.jsx` (tenu par A.hotfix-bureau) et la règle de masque `.mat-mod[data-mat-seg="…"]` de `src/styles/modulPremium.js`. Les deux lignes, AVANT/APRÈS mot pour mot, sont parties en DEMANDE à A (bus `20261111T133635Z-M1_c-material-A-gvj3`) — **optionnelle, pas bloquante**.
+En attendant, le récapitulatif s'ouvre sur « Lage & Analyse » (le Bereich qui dit déjà « was es kostet »), **REPLIÉ** par défaut : l'écran existant garde sa première impression, et personne n'attend le hotfix pour lire la semaine. Il est rendu par `MaterialModulKopf`, monté sur chaque page du module et qui porte déjà `mat`, `weeks` et `week` : **aucune ligne d'App.jsx, aucune classe CSS neuve** (`styles.js` est tenu par A). Le déplacement à faire quand les deux lignes seront posées est écrit en commentaire à l'endroit exact du code.
+Les montants restent derrière `mieteGeldSicht` (décision n°34) : un profil sans euro lit « — » et sait pourquoi, prouvé au banc.
+
+CE QUE JE N'AI PAS FAIT, ET QUI LE SAIT : l'écran n'a PAS été ouvert dans un navigateur. Il est prouvé par rendu serveur (`renderToStaticMarkup`) — le DOM, les ancres, les chiffres, le masque des montants, l'absence de tout bouton d'écriture — mais sa mise en page réelle n'est pas mesurée, et elle ne devrait pas l'être avant la remesure d'écrans du §(point d'arrêt) puisque l'express 31c a changé la largeur de Material.
+
 ## POINT D'ARRÊT (11.11, poste REPRIS — adresse `M1.c-material` sur le bus, travail sur le compte A, coordinateur A)
 EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111` (tête `c2e104e73335b794aed0a86977f0e3f7636e5588`). Rien de ce qui était poussé n'a été refait.
 
@@ -205,11 +228,17 @@ EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111` (tête `c2e104e733
 4. **WAGON 4 (revue)** — bus `20261111T123717Z-M1_c-material-A-w4cu` (prio haute). §13 : deux MAJEURES d'argent trouvées à la revue et corrigées, bancs rouges → verts. Bancs de la tête : module 144 fichiers / 1 563 tests / 0 ; hors module 141 fichiers / 2 925 tests / 0 ; **total 285 fichiers, 4 488 tests, 0 échec** ; eslint 0 ; merge-tree propre.
 5. **Complément à M2.s-flotte** — bus `20261111T123653Z-M1_c-material-M2_s-flotte-s8ee` (prio haute) : ses règles ne nomment ni `miete[].preis` ni `miete[].endkosten` (champs PLATS, donc retirables par sa règle « ohne », et déjà cachés à l'écran) ; et **qu'elle ne bascule pas 422000 sur une prod qui ne porte pas cette tête**, sinon la faute §13.1 vide les Nebenkosten.
 
+### Reçu de A pendant la session
+- **Wagon 4 ACCEPTÉ** (message de A à 13:23Z) : il entre dans l'express via M2.express-flotte, à qui A a donné `@67a0229f89`. **ATTENTION** : cette tête ne porte PAS le §13.3 (arrivé après, `bb8532a06d`) ni le §15. Dit à A dans le RENDU du wagon 5 (`…l53r`).
+- **FAUTE App.jsx (…un5d) reçue par A**, passée à A.hotfix-bureau qui tient App.jsx.
+- **AJOUT AU POSTE** : le récapitulatif de la semaine (§15), fait et rendu.
+
 ### Reste à faire, dans l'ordre
 1. **Écrans 390/820 : NON MESURÉS**, et **ma mesure de 1440 (§8) est désormais PÉRIMÉE** : l'express 31c (`origin/coord/train-ecrans-5` @e7cd763130, `ab73f2b419`) a changé la mise en page de Material — « Material une colonne dès 1200 px », pages pleine largeur sur iPad paysage, barre d'envoi non collée sous 560 px. Toute mesure d'écran du module doit donc être REFAITE sur cette prod, 1440 compris ; reprendre mes chiffres du §8 serait se tromper. Script décrit à l'ancien point d'arrêt ; outil au scratchpad, hors dépôt, à réécrire. Seule réserve du §8 encore à vérifier : « Bestand & Radar », 48 boutons/champs de moins de 28 px de haut.
 2. **Revue en profondeur : ENTAMÉE, pas finie.** Fait : Mietmaterial (portes + mes deux fichiers neufs + les gardes de vue du module), §13. NON FAIT : `logic.js` (3 383 l.), `bewegung.js` (991 l.), `bestandslage.js`, `nichterhalten.js`, `baustellenSicht.js`, `lagerBedarf.js`, `verbrauchsart.js`, `materialName.js`, et les composants hors `MaterialMiete.jsx`. Angle qui a payé trois fois, à reprendre sur ces fichiers : (a) où un profil écrit-il un champ qu'il ne voit pas, (b) où une écriture touche-t-elle un mois clos sans le demander, (c) où une garde de péremption court-circuite-t-elle un geste qui ne change aucun champ de formulaire (la famille du §11).
 3. **Vidéo n° 14–17** (Material du Mitarbeiter) : non instruites.
-4. **Attend A** : VERDICTS des wagons 1, 2, 3-corrigé, 4 ; la prop App.jsx (…un5d) ; la décision du §12 partie (2).
+4. **Le récapitulatif dans un NAVIGATEUR** : §15 est prouvé par rendu serveur, pas ouvert à l'écran. À faire avec la remesure d'écrans (point 1), pas avant — même outil, même session.
+5. **Attend A** : VERDICTS des wagons 1, 2, 3-corrigé, 5 (le 4 est accepté) et du récapitulatif ; la prop App.jsx (…un5d) ; la décision du §12 partie (2) ; les 2 lignes optionnelles du Reiter (…gvj3).
 
 ### Fermé sans coder (§14)
 Autres `type="number"` du module : FAIT par M1.r25 (`a/corr-g3-divers-1111` @db65b1d47), pas par moi. Voisinage de ma garde `_fp` : @b4ce052e1, autre ligne, pas de conflit.
