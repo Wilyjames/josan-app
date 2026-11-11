@@ -66,5 +66,11 @@ ARRÊT ordonné par M1.chef-modules (SAUVEGARDE §8, relève inscrite dans annua
 - `npm run build` → **0**. App.jsx 22520, styles.js 21440 : inchangés. Migration : aucune.
 - Option **(a)** : pas de fusion du train ici ; à l'assemblage, **revert du revert 5eb26ef303** puis fusion de cette tête.
 
+## Fautes traitées après le RENDU n°3 (même wagon, tête neuve)
+- **P055-F1** (9827913faa) : `antraegeZuEntscheiden({antraege, sonstige, drole})` dans antraege/logic.js (state:antraege `abwesenheitUnentschieden` + sonstige `antragWartetAufEntscheidung`, filtrés par `kannBearbeiten`, sans `deletedAt`). Banc `src/__tests__/parcours-055-1111/p055-01-vorschuss-nicht-gezaehlt.rouge.test.js` repris TEL QUEL de a/parcours-055-1111 → 0 (4/4). Part App.jsx (l. 4334/5683/4624 : lire state:sonstige_antraege, passer ce nombre) → A.u-app1 (FAUTE envoyée).
+- **V-21** (efb6497789) : checkinStatus.js, en démo `statusMelden` rend `{ ok: true, demo: true }` (prod inchangé). Banc écrit : `antraege/__tests__/c1111-v21-demo-checkin-ohne-demo-toast.rouge.test.js` → rouge avant (2/2), vert après.
+- **PR-lohn-c-01 : NON CORRIGÉ — contradiction de bancs.** Le banc rouge `profils-1111/lohn-c-vorschuss-schon-abgezogen.rouge.test.js` veut « bereits … abgezogen » et PAS « nicht genehmigt » ; or `src/__tests__/lauf500.familie10.test.js:311` (hors module) exige `/nicht genehmigt/` pour la 2e coupe d'un Vorschuss « abgezogen », et 3 bancs du module (repository.test.js:197, agenten-axe-r03…:130, agenten-axe-r18-a2…:232) exigent l'ancien texte. Correctif essayé puis retiré (4 rouges). Décision demandée à M2 (qui tranche entre les deux bancs).
+- Bancs (TMPDIR neuf) : module + maHeute + abwesenheit + verwaltung + parcours-055 + voisins (403 fichiers) → 0 hors les 4 de PR-lohn-c-01 retiré ; eslint 0 ; build 0.
+
 ## POINT D'ARRÊT
-Wagon 2 rendu à A.chef-train (train 32). Suite : fautes de la boîte — P055-F1 (antraegeZuEntscheiden, logic.js ; Lot J déjà fondu), PR-dispo-c-06, PR-dispo-f-02, PR-lohn-c-01, V-21 ; bestaetigung sur a/rev-bestaetigung-1111.
+Wagon 2 rendu à A.chef-train (train 32), tête à jour = celle de ce commit. Suite : bestaetigung sur a/rev-bestaetigung-1111 (PR-dispo-c-06, PR-dispo-f-02, puis P051-F1, PR-gf-c-14, F22b) ; antraege restants : PR-gf-c-10, PR-gf-c-16.
