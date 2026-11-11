@@ -1,7 +1,7 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 16:55Z (UTC)** — version 12.1 : fonction edge backfill v14 en prod, interrupteur #52 EIN (28 EIN).
-**Prod : express 31o @c600df34a1 (~16:35Z, index-Bf7YjngN.js, 3 URL) [REGISTRE] registre/jetons.md journal (coord/bus-1111 @dc7960d039)** — u-app1c n°3, P032-4 (a/u-app1c-1111 @aca716a8b9). Avant : 31n @fe43e3832f (~16:25Z [REGISTRE]), 31g à 31m, train 32a (~14:12Z [REGISTRE]), 31b à 31f, train 31. etat/A.md toujours au battement 09:43Z.
+**Mise à jour : 11.11 17:11Z (UTC)** — version 12.2 : train 31p ; 6 fonctions edge de M2.s-edge en prod.
+**Prod : `coord/train-ecrans-5` @c074bf6fbd = train 31p (~16:55Z, SANS déploiement, bundle inchangé index-Bf7YjngN.js) [REGISTRE] registre/jetons.md journal (bus @e93f60539a)** — HOTFIX-MSGS-MATRIX (a/hotfix-msgs-matrix-1111 @2e577e9301). Bundle servi = celui de l'express 31o @c600df34a1 (~16:35Z [REGISTRE]). etat/A.md toujours au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
 ## 1. LE TABLEAU DES COMPTEURS
@@ -75,6 +75,7 @@ Comment lire (une source par colonne) :
 | express 31l  | 1889ca312d | commit 16:01Z | wagon u-app1b n°1, majeurs d'App.jsx (a/u-app1b-1111 @f367267cd2 : PR-dispo-c-07, P055-F1/P025-F4, P060-F4/F5, PR-dispo-c-14, R29A-6, PR-tl-l-01…) ; A | — | — | — |
 | express 31m  | dcf2597a06 | commit 16:17Z | wagon u-app1c n°2 d'App.jsx (a/u-app1c-1111 @9c6c419294 : P025-F3, P040-04, P059-6, P025-F7/PR-gf-c-15) ; App.jsx 7 remplacements, 22520/21440/1901 ;  | — | — | — |
 | express 31n  | fe43e3832f | commit 16:24Z | HOTFIX-NAV-3 (a/hotfix-nav-3-1111 @55ffdc5cad : écart 0 dès 13 entrées, aucun défilement nouveau par rapport au 31h ; listes courtes gardent leur écar | — | — | — |
+| train 31p ([REGISTRE] ~16:55Z, sans déploiement) | c074bf6fbd | commit 16:57Z | HOTFIX-MSGS-MATRIX : state:msgs jugée par la branche S1 ; rouge connu restant r355 « PGlite is closed » | — | — | **6 fonctions edge déployées ~17:03Z depuis @c074bf6fbd** (voir §3 septies) |
 | express 31o (EN PROD ~16:35Z [REGISTRE]) | c600df34a1 | commit 16:31Z | u-app1c n°3 : P032-4 (Bilanz 07 → lnTagGedeckt avec dokumente/sid) | — | — | — |
 | 31e, 31f express | 341b2c658d ; 391e5d4592 | 13:41Z ; 13:57Z | HOTFIX Tank (pied « Nachrichten zum Tankbeleg ») ; HOTFIX Tankbeleg (belegEinreichbar) — captures de Wilfrid | — | — | — |
 | (ancienne ligne) 32 candidat MIG de M2 : m2/mig32-pret-1111 @24fe7be6a5 (+ 424010 ; s-index-04 sans effet prouvé) [DIT M2 13:36Z] | visé 13:30Z ; **à 13:35Z, aucune pose de plus au registre/jetons.md (12 lignes, trains 30 et 31)** | voir §3 ter | — | — | — |
@@ -140,7 +141,8 @@ Fenêtres [DIT M2 12:20Z] : M2.v18 FINIE et archivée ; c-antraege en pause ; lo
 | Expresses 31g à 31n | prod @fe43e3832f | 9 commits « express 31g … 31n » sur coord/train-ecrans-5 entre @3ec56f5625 et @fe43e3832f (table des trains) |
 | Interrupteurs | **27 EIN à 15:45Z, 28 avec #52 à ~16:50Z [REGISTRE]** : berliner_tag (~14:50Z, preuve server_heute() = jour de Berlin) · lot PRÊT, 9 (~15:30Z, preuve avant/après par interrupteur) · #4 glocke:dm_zurueckziehen (~15:40Z) · lot PRÊT-DROITS, 16 (~15:45Z) — 1 + 9 + 1 + 16 = 27 ; « 0 régression sur 21 profils » [DIT M2] | registre/jetons.md (coord/bus-1111 @5f4b5b8dd3), journal |
 | #52 / edge backfill | FAIT : backfill v14 déployée depuis @c600df34a1 (staging version 15, prod version 30 ; avant : v13 du 04.11 des deux côtés ; verify_jwt inchangé) ; #52 edge_backfill_streng EIN staging et prod → **28 interrupteurs EIN** | [REGISTRE] registre/jetons.md, journal ~16:50Z (bus @4302e256e0) |
-| Autres fonctions edge de M2.s-edge | admin-accounts, notify, push-dispatch, assistent-ki, konfig : vérification par A en cours ; état de déploiement [INCONNU] à 16:55Z | M2 16:55Z [DIT] |
+| Autres fonctions edge de M2.s-edge | **DÉPLOYÉES staging puis prod ~17:03Z** depuis @c074bf6fbd (code edge identique à @c600df34a1), verify_jwt conservé : konfig 2026-11-11.4 (prod v15) · assistent-ki 2026-11-11.1 (prod v3) · admin-accounts v15 (prod v24) · notify v11 (prod v15) · push-dispatch 2026-11-11.1 (prod v11). Avant : versions du 04.11 (push-dispatch du 07.11). Avec backfill v14 : **6 fonctions edge de M2 en prod** | [REGISTRE] journal ~17:03Z (bus @e93f60539a) |
+| Wagon 32b edge | m2/edge-version-32b-1111 @dab8506e86 : admin-accounts v16, notify v12 ; à redéployer après la pose du 32b | M2 17:11Z [DIT] ; tête vue sur origin |
 | c-components | rendu @e12c3c0f4d | a/rev-components-1111 @e12c3c0f4d sur origin |
 | s-chantier-3 | @a3ce89e24d : FUITE 421970 fermée | m2/s-chantier-3-1111 @a3ce89e24d sur origin ; en prod : [INCONNU] |
 
@@ -871,6 +873,6 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 16:40Z — version 12 poussée : prod = express 31o @c600df34a1 [REGISTRE] ; preuves 216 / 3 / 193 / 17 / 108 / 16 ; profils 29 prouvées en prod [DIT].
+11.11 17:11Z — version 12.2 poussée : prod = train 31p @c074bf6fbd (sans déploiement ; bundle du 31o) ; 6 fonctions edge de M2 en prod [REGISTRE] ; 28 interrupteurs EIN ; preuves 216 / 3 / 193 / 17 / 108 / 16.
 **PAS FINAL** tant que le train 32b n'est pas en prod (M2 16:35Z) et que etat/A.md ne dit pas que tout est en prod. Hors prod d'après M2 14:22Z : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100 ; + s-chantier-3 (fuite 421970).
 Pas de chaîne programmée : M2 réveille.
