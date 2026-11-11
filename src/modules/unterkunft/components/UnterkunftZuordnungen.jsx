@@ -7,7 +7,7 @@
 //  Dépasser la capacité ALERTE, ne bloque pas (règle 15) — le repository
 //  s'en charge.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js"; import { datumDe } from "../logic.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
@@ -60,8 +60,8 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
    *  ATTENTE, reposée à null quand l'acte a réussi — deux actes délibérés
    *  gardent donc deux clefs (clause ⑬ de `gs1-rejeu-garde`). */
   const neuRufRef = useRef(null);
-  const neuRuf = () => (neuRufRef.current = neuRufRef.current
-    || ("ukz-neu-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // MOD-1111 : la clef est liée au CONTENU (schirmRegeln.js#rufFuerInhalt) — « geplant 3 » corrigé après un échec n'est plus avalé par « 2 ».
+  const neuRuf = () => rufFuerInhalt(neuRufRef, "ukz-neu-", form); const [neuZeichnen, setNeuZeichnen] = useState(0);
 
   const anlegen = async () => {
     try {
@@ -86,13 +86,13 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
     const roh = String(wert == null ? "" : wert).trim();
     const n = roh === "" ? NaN : Number(roh);
     if (!Number.isFinite(n) || n < 0) {
-      toast && toast(tt("Bitte eine Zahl eintragen — ein leeres Feld ändert nichts."), "err");
+      toast && toast(tt("Bitte eine Zahl eintragen — ein leeres Feld ändert nichts."), "err"); setNeuZeichnen((x) => x + 1);   // MOD-1111 : la cellule reprend la valeur gardée
       return;
     }
     try {
       await unterkunftZuordnungRepository.aendern(z.id, { [feld]: n }, akteur);
       toast && toast(tt("Zuordnung angepasst ✓"));
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(e.message, "err"); setNeuZeichnen((x) => x + 1); }
   };
   const beenden = async (z) => {
     // n°328, balayage de famille : une Zuordnung n'a pas de champ `name` non
@@ -244,7 +244,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                               sur la capacité — dit, au lieu d'être caché. */}
                           {lage(z) === "bevorstehend" && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bevorstehend")}</span>}
                           {lage(z) === "abgelaufen" && <span className="wchip slate" style={{ marginLeft: 6 }}>{tt("abgelaufen")}</span>}</td>
-                        <td className="tnum" data-label={tt("von")}>{z.von}</td><td className="tnum" data-label={tt("bis")}>{z.bis || tt("offen")}</td>
+                        <td className="tnum" data-label={tt("von")}>{datumDe(z.von)}</td><td className="tnum" data-label={tt("bis")}>{datumDe(z.bis) || tt("offen")}</td>
                         {/* 04.09.2026, règle (3) · audit des champs : la
                             largeur nommée de la maison (`w-menge`, 6 ch)
                             remplace le 64 px réinventé ici. `.r` garde
@@ -265,12 +265,12 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                               va comme son frère.
                             ============================================================ */}
                         <td className="r" data-label={tt("geplant")}>{darfIchSchreiben
-                          ? <input className="inp cell r w-menge" type="number" min="0"
+                          ? <input className="inp cell r w-menge" type="number" min="0" key={`g:${z.geplant}:${neuZeichnen}`}
                             defaultValue={z.geplant}
                             onBlur={(e) => +e.target.value !== +z.geplant && zahlSetzen(z, "geplant", e.target.value)} />
                           : <span className="tnum">{z.geplant}</span>}</td>
                         <td className="r" data-label={tt("tatsächlich")}>{darfIchSchreiben
-                          ? <input className="inp cell r w-menge" type="number" min="0"
+                          ? <input className="inp cell r w-menge" type="number" min="0" key={`t:${z.tatsaechlich}:${neuZeichnen}`}
                             defaultValue={z.tatsaechlich}
                             onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} />
                           : <span className="tnum">{z.tatsaechlich}</span>}</td>
@@ -304,8 +304,8 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                       <tr key={z.id} data-such-key={"zuordnung:" + z.id}>
                         <td className="b" data-label={tt("Unterkunft")}>🏠 {(haus && haus.name) || "—"}</td>
                         <td data-label={tt("Baustelle")}>{z.baustelle}</td>
-                        <td className="tnum" data-label={tt("von")}>{z.von}</td>
-                        <td className="tnum" data-label={tt("beendet zum")}>{z.bis || "—"}</td>
+                        <td className="tnum" data-label={tt("von")}>{datumDe(z.von)}</td>
+                        <td className="tnum" data-label={tt("beendet zum")}>{datumDe(z.bis) || "—"}</td>
                         <td className="r tnum" data-label={tt("geplant")}>{z.geplant}</td>
                         <td className="no-print uk-zplan-akt">
                           {darfIchSchreiben && (
@@ -322,7 +322,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
             </details>)}
 
           {/* ---- Neue Zuordnung ---- */}
-          <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+          {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
             <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Zuordnung")}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
               <label>{tt("Unterkunft")}
@@ -349,7 +349,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                 <button className="btn-prim fp-einst-btn" data-anker="unterkunft-zuordnung-anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
               </div>
             </div>
-          </div>
+          </div>}
         </div>
       </section>
     </>
