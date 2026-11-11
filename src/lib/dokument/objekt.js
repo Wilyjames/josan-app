@@ -836,6 +836,33 @@ export function feldSetzen(dok, name, wert, schicht, herkunft = null, stempel = 
 //  gabarit, et elle ne se remplit jamais.
 // ------------------------------------------------------------
 
+/**
+ *  l-revue-b (11.11.2026) · n°48 — L'INDICE D'UNE LIGNE, jugé en UN endroit.
+ *
+ *  Une ligne est un INDICE, ou elle n'est pas : un entier ≥ 0, ou son écriture
+ *  en chiffres (l'écran envoie parfois `"1"`). Rend `null` pour tout le reste.
+ *
+ *  POURQUOI CE CORPS EXISTE. Les deux lectures de la maison faisaient
+ *  `Number(zeile)` — et `Number("")`, `Number(null)`, `Number(false)`,
+ *  `Number([])` valent **0**. Une demande qui ne nommait PAS sa ligne
+ *  désignait donc la PREMIÈRE ligne de la feuille. `korrekturPruefenAlle` en
+ *  faisait un ordre d'écriture silencieux sur les heures d'un salarié nommé
+ *  (mesuré sur un vrai FWD) ; ici, un `0` au lieu d'un refus.
+ *
+ *  La BORNE de la table n'est pas jugée ici : `zeilenIndex` dit la FORME, et
+ *  l'appelant dit l'EXISTENCE (`i >= roh.length`), parce qu'il est le seul à
+ *  savoir combien de lignes il a. Mais la forme, elle, n'a qu'un corps : deux
+ *  copies d'une règle finissent par différer.
+ */
+export function zeilenIndex(v) {
+  if (typeof v === "number") return Number.isInteger(v) && v >= 0 ? v : null;
+  if (typeof v !== "string") return null;
+  const s = v.trim();
+  if (!/^\d+$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isSafeInteger(n) ? n : null;
+}
+
 /** Ce que la maison sait d'une CELLULE. Même promesse que `dokumentFeld` :
  *  `bekannt` dit la vérité, et `frei` distingue « rien à écrire ici, par
  *  règle » de « on ne sait pas ». */
@@ -847,8 +874,8 @@ export function dokumentZelle(dok, tabelle, zeile, feld) {
   const T = dok.tabellen;
   const roh = T && typeof T === "object" ? T[t] : undefined;
   if (!Array.isArray(roh)) return inconnu;
-  const i = Number(zeile);
-  if (!Number.isInteger(i) || i < 0 || i >= roh.length) return inconnu;
+  const i = zeilenIndex(zeile);
+  if (i === null || i >= roh.length) return inconnu;
   const r = roh[i];
   if (!r || typeof r !== "object") return inconnu;
   const leer = r.leer === true;
@@ -887,8 +914,8 @@ export function zelleSetzen(dok, tabelle, zeile, feld, wert, schicht, herkunft =
   if (!Array.isArray(roh)) {
     return { refus: refus("unbekannte_tabelle", { tabelle: t, gelesen: roh === undefined ? null : "keine Liste" }) };
   }
-  const i = Number(zeile);
-  if (!Number.isInteger(i) || i < 0 || i >= roh.length) {
+  const i = zeilenIndex(zeile);
+  if (i === null || i >= roh.length) {
     return { refus: refus("unbekannte_zeile", { tabelle: t, zeile: zeile == null ? null : String(zeile), zeilen: roh.length }) };
   }
   const alt = roh[i] && typeof roh[i] === "object" ? roh[i] : null;
