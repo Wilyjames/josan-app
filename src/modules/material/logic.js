@@ -3381,3 +3381,32 @@ export function matQrWunschFehler(wunsch, artikel, inventar = []) {
 export function matQrVerlauf(artikel) {
   return ((artikel && artikel.qrKennungAlt) || []).map((x) => "M-" + String(x).toUpperCase());
 }
+
+// ============================================================
+//  11.11.2026 · CORRECTIFS G3 (parcours 004) — DEUX RÈGLES DU MITARBEITER, UNE SEULE FOIS.
+//  P004-06 : « Noch bei mir » se comptait deux fois — l'ancien écran (MaterialMaBereich) prenait `meinMaterial` brut
+//  (4 Positionen · 11 Teile), le nouveau (maB3/MaterialMa) retranchait les remises pas encore confirmées (3 · 9). TRANCHÉ :
+//  la règle du nouvel écran. Une remise sans réponse a sa propre carte « Übergabe » ; elle n'est pas encore « bei mir ».
+//  P004-03 : une Übergabe REFUSÉE se lisait « mitgenommen » + « zurückgebracht » ; il n'a rien pris ni rapporté.
+// ============================================================
+/** `meinMaterial`, moins ce qui lui est remis sans qu'il ait encore répondu ; les positions vidées tombent. */
+export function meinMaterialOhneUnterwegs(inventar, bewegungen, maName, maId) {
+  const id = clean(maId), name = clean(maName).toLowerCase();
+  const mir = (zId, zName) => (!!id && clean(zId) === id) || (!!name && clean(zName).toLowerCase() === name);
+  return meinMaterial(inventar, bewegungen, maName).map((m) => {
+    const unterwegs = (bewegungen || []).filter((b) => b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle
+      && mir(b.empfaengerId, b.empfaenger) && uebergabeNochUnterwegs(b, bewegungen)).reduce((sum, b) => sum + uebergabeUnterwegsMenge(b, bewegungen), 0);
+    return unterwegs > 0 ? { ...m, menge: Math.max(0, Math.round((m.menge - unterwegs) * 100) / 100) } : m;
+  }).filter((m) => m.menge > 0);
+}
+
+/** La contre-écriture d'une Übergabe refusée (repository : `quelle: "annahme_abgelehnt"`) : elle rend la marchandise au
+ *  Lager, ce n'est pas une ligne du registre personnel — la sortie refusée le dit déjà (« Übergabe abgelehnt »). */
+export const istAblehnungsGegenbuchung = (x) => !!x && x.typ === "rueckgabe" && x.quelle === "annahme_abgelehnt";
+
+/** Le mot d'une ligne de « Mein Verlauf » pour une sortie ou un retour (les Prüfungen gardent leurs mots à l'écran). */
+export function maVerlaufWort(x) {
+  if (!x) return "";
+  if (x.typ === "rueckgabe") return x.quelle === "storno" ? "Ausgabe storniert" : x.quelle === "fehlschlag" ? "Ausgabe fehlgeschlagen" : x.quelle === "teilannahme" ? "nicht angenommen" : "zurückgebracht";
+  return x.annahme === "abgelehnt" ? "Übergabe abgelehnt" : "mitgenommen";
+}
