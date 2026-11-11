@@ -50,7 +50,7 @@ Le classement est AUTOMATIQUE (expressions régulières sur le source) : c'est u
 | verdict sur les 145 RPC ouvertes | nombre | preuve |
 |---|---|---|
 | idempotentes par construction (pas d'insertion nue, ou CAS) | 106 | lecture automatique |
-| insertion nue, idempotence À PROUVER | 39 | 34 dans les domaines voisins (komm 26, flotte 4, chantier 4… voir le fichier), 5 chez moi |
+| insertion nue, idempotence À PROUVER | 39 | 34 dans les domaines voisins (komm 25, flotte 4, chantier 4, paie 1), 5 chez moi |
 | lisent puis écrivent sans verrou ni CAS (heuristique) | 56 | la plupart : `select … into` d'un droit, pas de la ligne écrite ; à juger par domaine |
 | prouvées par banc chez moi | 9 | `app_state` REST (insert, update, upsert), `app_state_eigen_schreiben`, `app_state_setzen_mit_entfernen`, `verlauf_anhaengen`, `eventlog_kv_anfuegen` (+ `_tranche_anhaengen`), `read_from_schalter_setzen` |
 | jugées par lecture du source chez moi | 21 | tableau (2) |
