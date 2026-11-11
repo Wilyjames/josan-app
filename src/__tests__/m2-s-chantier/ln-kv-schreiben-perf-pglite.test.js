@@ -84,7 +84,7 @@ const M = {};   // mesures nues
 const KLEIN = 1000, GROSS = 4000;
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261111421200_s_chantier_feldprojektion_karte_linear.sql"] })   // monde d'AVANT S-CHANTIER-02 (le vert d'après : ln-kv-schreiben-linear-perf-pglite);
   // échauffement (plans, caches) sur une petite carte
   await setzen("state:ln", lnKarte(50));
   await schreibe("lnb", "state:ln", geste(lnKarte(50)));
@@ -111,7 +111,7 @@ describe("ln-06 · écrire state:ln coûte quadratiquement pour un profil Dispo 
     expect(ln4000.lnb[0] / Math.max(ln1000.lnb[0], 1)).toBeGreaterThan(8);
     expect(ln4000.lnb[0] / Math.max(ln4000.master[0], 1)).toBeGreaterThan(8);   // même écriture, sans la projection
   });
-  it.fails("S-CHANTIER ln-06 : écrire state:ln croît à peu près comme sa taille (×4 de lignes → moins de ×8 de temps)", () => {
+  it.fails("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:ln croîtrait à peu près comme sa taille (×4 de lignes → moins de ×8 de temps)", () => {
     expect(M.ln4000.lnb[0] / Math.max(M.ln1000.lnb[0], 1)).toBeLessThan(8);
   });
 
@@ -119,7 +119,7 @@ describe("ln-06 · écrire state:ln coûte quadratiquement pour un profil Dispo 
     expect(M.rz2000.lnb[1]).toMatch(/^[0-9a-f]{32}$/);
     expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeGreaterThan(8);
   });
-  it.fails("S-CHANTIER ln-06 : écrire state:rechnungzuordnung croît à peu près comme sa taille", () => {
+  it.fails("S-CHANTIER-02 (ln-06), monde SANS 421200 : écrire state:rechnungzuordnung croîtrait à peu près comme sa taille", () => {
     expect(M.rz2000.lnb[0] / Math.max(M.rz500.lnb[0], 1)).toBeLessThan(8);
   });
 
