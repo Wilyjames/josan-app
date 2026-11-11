@@ -1,0 +1,4 @@
+/* M3.css-divers (11.11.2026, wagon W4-divers) — l'icône d'une liste vide (Bestätigungen,
+   Medizinisch) était voilée à 45 % (1,94:1) : voile réduit, elle reste
+   discrète mais lisible (≥ 3:1, seuil des graphismes). */
+.sec-b .vw-leer .empty-ic{opacity:.85}
