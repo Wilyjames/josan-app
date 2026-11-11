@@ -175,8 +175,11 @@ describe("SMART · J ② — ce qui entre dans la liste, et ce qui n'entre pas",
         days: [{ kunde: "Musterbahn" }, { kunde: "Musterbahn" }, {}, {}, {}, {}, {}] },
       { titles: ["Musterstadt Nord", "", "", "", "", "", ""],
         days: [{ kunde: "Musterbahn" }, {}, {}, {}, {}, {}, {}] },
-      { titles: ["Beispielstadt", "", "", "", "", "", ""], days: [{}, {}, {}, {}, {}, {}, {}] },
+      { titles: ["Beispielstadt", "", "", "", "", "", ""], days: [{ uhrzeit: "07:00-15:00" }, {}, {}, {}, {}, {}, {}] },
       { titles: ["", "", "", "", "", "", ""], days: [{}] },
+      // rev-erfahrung F17 : un Kasten sans Einsatz et un Kasten tout storniert ne sont pas des chantiers de la semaine.
+      { titles: ["Leerstadt", "", "", "", "", "", ""], days: [{}, {}, {}, {}, {}, {}, {}] },
+      { titles: ["Stornostadt", "", "", "", "", "", ""], days: [{ uhrzeit: "08:00-16:00", kunde: "Musterbahn", status: "Storniert" }, {}, {}, {}, {}, {}, {}] },
     ] };
     expect(baustellenDerWoche(week)).toEqual([
       { name: "Musterstadt Nord", kunde: "Musterbahn" },

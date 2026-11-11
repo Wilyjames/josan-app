@@ -173,7 +173,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
     };
     const aktion = (fn) => async (args) => {
-      const r = await fn({ bearbeiter, ...args });
+      let r; try { r = await fn({ bearbeiter, ...args }); } catch (e) { refresh(); throw e; }   // P063-F1 : après un refus (« bereits bearbeitet »), l'écran relit l'état réel
       refresh();
       return r;
     };
@@ -182,7 +182,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     // profil. Un écran qui cacherait le bouton ne suffit pas : le magasin doit
     // refuser (leçon de S050), et il ne peut refuser que ce qu'il reçoit.
     const revision = (fn) => async (args) => {
-      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
+      let r; try { r = await fn({ bearbeiter, rolle, schreibRechte, ...args }); } catch (e) { refresh(); throw e; }
       refresh();
       return r;
     };
@@ -193,7 +193,7 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
     // quoi décider. Le tableau SCHREIBRECHTE des Stammdaten voyage désormais
     // jusqu'à la porte : le retrait mord sur la session vivante, sans reload.
     const entscheidung = (fn) => async (args) => {
-      const r = await fn({ bearbeiter, rolle, schreibRechte, ...args });
+      let r; try { r = await fn({ bearbeiter, rolle, schreibRechte, ...args }); } catch (e) { refresh(); throw e; }
       refresh();
       return r;
     };
@@ -287,7 +287,7 @@ export function useLeitstandBadge(enabled) {
     queryFn: () => kraftstoffRepository.leitstand(),
     enabled: !!enabled,
   });
-  const A = (q.data && q.data.anfragen) || [];
+  const A = (enabled && q.data && q.data.anfragen) || [];
   return A.filter((a) => a.status === "eingereicht"
     || (a.beleg && a.beleg.status === "eingereicht")).length;
 }
