@@ -7,7 +7,33 @@ Pas de PR, pas de force-push, aucune migration, aucun déploiement.
 
 Tenue par M1.r29a (tiers 1) ; M1.r29b (tiers 2, `m1/r29b-1111`) et M1.r29c (tiers 3, `m1/r29c-1111`) y sont fusionnés chaque heure (merge, jamais rebase). Le texte d'avant (fenêtre « Correctifs verwaltung ») reste plus bas, inchangé.
 
-### POINT D'ARRÊT (r29a) — SAUVEGARDE §8 du 11.11 08:50Z (relève du chef, fenêtre arrêtée)
+### POINT D'ARRÊT (r29a, reprise du 11.11 ~10:40Z) — WAGON 2 rendu à `c95ce2b8b0`
+- M1.r29a est SEUL propriétaire des trois tiers de verwaltung (r29b, r29c non rouvertes).
+- Fusionnés (merge) : `origin/m1/r29b-1111` @`037a878232`, `origin/m1/r29c-1111` @`ba7b96a4a5` (leurs RAPPORT : `RAPPORT-m1-r29b-1111.md`, `RAPPORT-m1-r29c-1111.md`).
+- Gel lot C respecté : aucun fichier de `git diff --name-only origin/coord/train-ecrans-5 origin/a/lot-c-sid-1111` touché ; `radarSchale.js` non écrit.
+- Reste (étape 4) : revue de `components/VerwaltungBereich.jsx`, CSS 390/820/1440, lenteur ; r29b signale `App.jsx:18752` (toLowerCase au lieu de `mailGleich`) → à confirmer puis FAUTE à A.u-app1 ; six pistes de r29c (RAPPORT-m1-r29c-1111.md) ; `repository.js` l.1–1790 et 3030–3946 non relues.
+
+#### Corrigé dans le wagon 2 (bancs rouges avant, verts après)
+| id | fichier | obtenu → attendu | commit | banc |
+|---|---|---|---|---|
+| R29A-4 (porte) | `funktionenRepository.js` | deux bureaux : la 2ᵉ écriture effaçait l'ajout de la 1ʳᵉ → avec `basis`, seul l'ajout de l'écran s'ajoute à la fiche | `729712697` | `corr-verwaltung-1111/r29a-funktionen-zwei-schreiber.test.js` (1 rouge → 2 verts) |
+| F22b | `repository.js:489`, bancs s83:57 et n217:24 | 3 `no-unused-vars` → 0 (lignes remplacées) | `08183f911` | `r29a-f22b-eslint-drei-fehler.test.js` (3 rouges → 3 verts) |
+| PR-verw-c-07 (haute) | `repository.js` (`dokumentSpeichern`) | Schein neuf + collision sur le registre : 2 entrées Personalakte → 1 (id dérivé de `clientRequestId`) | `290cccd73` | `r29a-verw-c-07-schein-kollision-eine-akte.test.js` (1 rouge → 1 vert) |
+| P096-03 | `repository.js` (`dokumentAnfordern`) | la cloche ne disait pas QUEL document → la pièce NON médicale est nommée, le médical reste tu | `0fc35729b` | `r29a-p096-03-anforderung-nennt-dokument.test.js` (2 rouges → 3 verts) ; `anforderung-glocke-nennt-keinen-typ.test.js` réécrit ligne pour ligne |
+| P041-V5 | `components/BestaetigungenTab.jsx` | canaux « manuell »/« tausch » lus « 📱 App » → « ✍ Manuell erfasst » / « ⇄ Schichttausch » | `ba22cc43e` | `r29a-p041-v5-kanal-manuell-tausch.test.jsx` (② rouge → 4 verts ; monde du banc remis à la forme réelle `perDay`) |
+| r29b (insertion) | `funktionenRepository.js` | +4 lignes insérées par r29b décalaient les citations du Gate Sweep (`lauf4/kontrollen.test.js` ① ⑦ rouges) → repliées sur la l.65, fichier à 246 lignes | `c95ce2b8b` | `src/__tests__/lauf4/kontrollen.test.js` (2 rouges → 10 verts) |
+| P096-09 (banc) | `src/components/__tests__/band-nennt-was-wartet-n404-suite.test.js:88` | l'ancre littérale `toast && toast("✓ "` ne trouvait plus le succès enveloppé par P096-09 → ancre sur `toast("✓ "` (le fait gardé ne change pas) | `c95ce2b8b` | le même (1 rouge → 3 verts) |
+
+**P096-03 TRANCHÉE « acceptée » (r29a, 11.11)** — pourquoi : Wortlaut l.10 « tout les anfrage doit donner la possibilite d upload un document..meme la reception des document dans l app doit etre repenser » et l.1338 « ni des fonctions qui n existe que dans le code mais non visible sur l app » : une demande qui ne dit pas quelle pièce téléverser ne remplit pas sa fonction (l'écran ma-profil n'affiche que `n.text`). Aucune clause du Wortlaut n'interdit le nom d'une pièce non médicale dans une cloche ; par analogie avec `datencenter/repository.js:327` (`unterlageAnfordern`), où le même geste nomme déjà la pièce. L'Art. 9 (n°483) ne protège que le médical : il reste tu (témoin vert). Le refus précédent (`51cfeddfa3`) était une « voie prudente » sans clause.
+
+#### Bancs du wagon 2 (codes nus, tête `c95ce2b8b0`)
+- `npx vitest run src/modules/verwaltung src/__tests__/corr-verwaltung-1111 src/__tests__/bugs947/l12/S201-6.test.js` + les 45 bancs lecteurs hors dossier (`git grep -l -E 'funktionenRepository|BestaetigungenTab|FunktionsListe|dokumentAnfordern|dokument_angefordert|dokumentSpeichern'`) → **0** (185 fichiers, 2335 tests).
+- `npm run build` → **0**. `npx eslint src/modules/verwaltung src/__tests__/corr-verwaltung-1111 --quiet` → **0**.
+- Note : `corr-verwaltung-1111/dokumente-schirm-browser.test.js` ⑦ (navigateur) est tombé une fois sous charge, vert 13/13 isolé deux fois et dans le rejeu complet.
+- Migrations : aucune. Interrupteur : aucun. `App.jsx`, `styles.js`, `roles.js`, `src/lib` : non touchés.
+- Décalages de lignes restants vs train (insertions héritées, aucun banc ne les cite — lecteurs verts) : `ablaufBestand.js` +20, `BestaetigungenTab.jsx` +11, `FunktionsListe.jsx` +2, `hooks.js` +1, `nachweisUebernahme.js` +4, `schulungPose.js` +25, `sichereLesung.js` +16.
+
+### (ancien) POINT D'ARRÊT (r29a) — SAUVEGARDE §8 du 11.11 08:50Z (relève du chef, fenêtre arrêtée)
 - Tête de code : `a6cfe695a` (poussée). Arbre propre, aucun WIP, pas de stash. Le commit de ce rapport vient par-dessus et ne touche aucun code.
 - WAGON 1 rendu à `d62946627` (03:49Z, bus `20261111T034923Z-M1_r29a-M1_chef-revues-tlj7`) : train 29 fusionné, aucune ligne de code neuve.
 - Depuis le wagon 1, trois commits de code du tiers 1 (PAS encore rendus en wagon) : `31a111af6` R29A-1, `567f0856c` R29A-2, `a6cfe695a` R29A-4 (écran) + R29A-5.
