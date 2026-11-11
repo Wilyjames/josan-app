@@ -15727,7 +15727,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
                     menge:String(v.menge),status:"",standort:""});},0)}>+ {tt("übernehmen")}</button>}
               </div>))}
           </div>);})()}
-        <MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>
+        {((kastenKarte()||{}).material_tagesnachricht_schreibrecht!=="ein"||kannMaterial)&&<MatTeamMsg week={week} bi={bi} title={title} data={data} msgs={msgs} setMsgs={setMsgs} toast={toast}/>}{/* P074 : interrupteur AUS material_tagesnachricht_schreibrecht (EIN = la Tages-Nachricht seulement avec le droit Material) */}
       </Sec>);})}
     {!planBloecke.length&&<Empty>{tt("Diese Woche hat keine Baustellen.")}</Empty>}
     <div className="hint">{tt("Änderungen werden sofort gespeichert und beim Excel-Export in die M-Zeilen geschrieben. Die Tages-Nachricht geht an alle MA, die an dem Tag auf der Baustelle eingeplant sind.")}</div>
