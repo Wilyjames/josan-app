@@ -11689,7 +11689,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für den zweiten Beleg fehlt",
-    "quelle": "src/modules/kraftstoff/repository.js:3542"
+    "quelle": "src/modules/kraftstoff/repository.js:3550"
    },
    "lesen": [
     {
@@ -11711,7 +11711,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für den zweiten Beleg fehlt",
-     "quelle": "src/modules/kraftstoff/repository.js:3542"
+     "quelle": "src/modules/kraftstoff/repository.js:3550"
     }
    ],
    "deckt": [
@@ -11817,7 +11817,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3533"
+      "quelle": "src/modules/kraftstoff/repository.js:3541"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule libération, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_freigegeben"
     },
@@ -11982,7 +11982,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3533",
+    "quelle": "src/modules/kraftstoff/repository.js:3541",
     "werte": [
      {
       "was": "collision du magasin",
@@ -12022,7 +12022,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3533",
+     "quelle": "src/modules/kraftstoff/repository.js:3541",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -13649,7 +13649,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "schon_angenommen",
-      "quelle": "src/lib/dokument/ablage.js:1577"
+      "quelle": "src/lib/dokument/ablage.js:1625"
      },
      "gelesen": "une seule décision angenommen pour la version courante et une seule ligne ausgangsdokument_angenommen"
     },
@@ -13822,7 +13822,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "schon_angenommen",
-    "quelle": "src/lib/dokument/ablage.js:1577",
+    "quelle": "src/lib/dokument/ablage.js:1625",
     "werte": [
      {
       "was": "collision du magasin",
@@ -13862,7 +13862,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "schon_angenommen",
-     "quelle": "src/lib/dokument/ablage.js:1577",
+     "quelle": "src/lib/dokument/ablage.js:1625",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -14606,7 +14606,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "revision_kollision",
-    "quelle": "src/lib/dokument/ablage.js:1374",
+    "quelle": "src/lib/dokument/ablage.js:1422",
     "werte": [
      {
       "was": "collision du magasin",
@@ -14646,7 +14646,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "revision_kollision",
-     "quelle": "src/lib/dokument/ablage.js:1374",
+     "quelle": "src/lib/dokument/ablage.js:1422",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -34934,7 +34934,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/bestaetigung/repository.js:569"
+    "quelle": "src/modules/bestaetigung/repository.js:574"
    },
    "lesen": [
     {
@@ -34956,7 +34956,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/bestaetigung/repository.js:569"
+     "quelle": "src/modules/bestaetigung/repository.js:574"
     }
    ],
    "deckt": [
@@ -35183,7 +35183,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/bestaetigung/repository.js:438"
+    "quelle": "src/modules/bestaetigung/repository.js:443"
    },
    "lesen": [
     {
@@ -35205,7 +35205,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/bestaetigung/repository.js:438"
+     "quelle": "src/modules/bestaetigung/repository.js:443"
     }
    ],
    "deckt": [
@@ -41466,7 +41466,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund für das Verwerfen fehlt",
-    "quelle": "src/modules/kraftstoff/repository.js:3571"
+    "quelle": "src/modules/kraftstoff/repository.js:3579"
    },
    "lesen": [
     {
@@ -41488,7 +41488,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund für das Verwerfen fehlt",
-     "quelle": "src/modules/kraftstoff/repository.js:3571"
+     "quelle": "src/modules/kraftstoff/repository.js:3579"
     }
    ],
    "deckt": [
@@ -41595,7 +41595,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Über diesen Tankbeleg ist bereits entschieden",
-      "quelle": "src/modules/kraftstoff/repository.js:3570"
+      "quelle": "src/modules/kraftstoff/repository.js:3578"
      },
      "gelesen": "une seule décision : le second clic relit l'essai, qui n'est plus « offen », et refuse avant toute écriture, une seule cloche au Mitarbeiter, une seule ligne doppelbeleg_verworfen"
     },
@@ -41786,7 +41786,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Über diesen Tankbeleg ist bereits entschieden",
-    "quelle": "src/modules/kraftstoff/repository.js:3570",
+    "quelle": "src/modules/kraftstoff/repository.js:3578",
     "werte": [
      {
       "was": "collision du magasin",
@@ -41826,7 +41826,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Über diesen Tankbeleg ist bereits entschieden",
-     "quelle": "src/modules/kraftstoff/repository.js:3570",
+     "quelle": "src/modules/kraftstoff/repository.js:3578",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -50420,7 +50420,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_genannten_mangel",
-    "quelle": "src/lib/dokument/ablage.js:1614"
+    "quelle": "src/lib/dokument/ablage.js:1662"
    },
    "lesen": [
     {
@@ -50442,7 +50442,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_genannten_mangel",
-     "quelle": "src/lib/dokument/ablage.js:1614"
+     "quelle": "src/lib/dokument/ablage.js:1662"
     }
    ],
    "deckt": [
