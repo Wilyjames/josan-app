@@ -61,7 +61,7 @@ export function neueAlleId(zufall = Math.random, jetzt = Date.now) {
 export async function alleSendenSchritt({ server, zustand, text, id }) {
   if (!zustand || !zustand.darfSchreiben) return { gesendet: false, grund: zustand && zustand.mitglied ? "nur_lesen" : "kein_mitglied" };
   const t = alleKanalText(text);
-  if (!t) return { gesendet: false, grund: "text" };
+  if (!t) return { gesendet: false, grund: String(text == null ? "" : text).trim().length > 2000 ? "zu_lang" : "text" };   // P087-F3 : trop long ≠ vide
   const r = await server.alleSenden(id, t);
   return { gesendet: true, antwort: r || null };
 }

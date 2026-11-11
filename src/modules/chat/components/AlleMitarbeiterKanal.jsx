@@ -73,14 +73,14 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
   const senden = async () => {
     if (!z.darfSchreiben) { if (nurLesen && toast) toast(tt(MA_ANSICHT_SPERRWORT), "warn"); return; }
     const t = alleKanalText(txt);
-    if (!t || laeuft) return;
+    if (!t || laeuft) { if (!t && String(txt || "").trim().length > 2000 && toast) toast(tt("Nachricht zu lang (höchstens 2000 Zeichen)"), "warn"); return; }   // P087-F3 : trop long se dit, le texte reste
     if (!entwurfId.current) entwurfId.current = neueAlleId();
     setLaeuft(true);
     try {
       const z0 = zitat && zitat.id ? zitat.id : null;
       const weg = z0 ? { ...server, alleSenden: (id, tx) => server.alleZitatSenden(id, tx, z0) } : server;
       const r = await alleSendenSchritt({ server: weg, zustand: z, text: t, id: entwurfId.current });
-      if (!r.gesendet) return;
+      if (!r.gesendet) { if (r.grund === "zu_lang" && toast) toast(tt("Nachricht zu lang (höchstens 2000 Zeichen)"), "warn"); return; }   // P087-F3 : le texte reste, la raison se dit
       entwurfId.current = null;
       setTxt(""); setZitat(null);
       await laden();
