@@ -95,3 +95,32 @@ Aucune (plage M1.c-zeit 20261111413000–413399 non utilisée).
 
 ### POINT D'ARRÊT
 Wagon 1 rendu à A (tête f618cfbaa5). Suite : revue en profondeur (fonction, serveur, lenteur, collisions, CSS 390/820/1440) de ce qui n'a pas été fait ; fautes routées non envoyées avant l'arrêt de l'autre compte : P022-1, P022-3, P021-F6 (part module), P052-1…3.
+
+---
+
+## SAUVEGARDE §8 (11.11, ~09:00Z) — M1.c-zeit s'arrête ici
+
+### Fait depuis le wagon 1 (87a72c5384)
+- **rev-zeitbefund 10 (609b7bfd6) + WIP** — P022-1 : `qualifizieren` refuse « anwesend » et `durchfuehrungSetzen` refuse « durchgeführt » pour une Schicht à venir (`BEFUND_IN_DER_ZUKUNFT`, `tagInDerZukunft` dans logic.js) ; `kastenAnwesendAuftrag` / `kastenDurchfuehrungAuftrag` sautent la ligne future en la nommant ; l'écran dit le motif quand tout le Kasten est à venir. Constats négatifs d'avance (abwesend avec motif, nicht durchgeführt) : permis (TRANCHÉ, recommandation du parcours 022). Pas d'interrupteur (TRANCHÉ, par analogie avec P092-1 / P032-6).
+- P022-2 : « Klärung » fermé avec son motif pour un profil sans la vue « ln » (matrice vivante `ansichtenVon`).
+- P022-3 : déjà corrigé par c4492d487d ; banc du parcours repris.
+- Bancs : `src/modules/zeitbefund/__tests__/p022-1…`, `p022-2…`, `p022-3…` (rouges avant : 4 ; verts après : 13).
+- **Contrainte découverte** : `src/__tests__/lauf4/kontrollen.test.js` ① épingle des numéros de ligne de `Zeiterfassung.jsx` et `repository.js` (fichiers de jour du gate-sweep, que l'on ne prend pas). Toute correction dans ces deux fichiers garde le NOMBRE DE LIGNES (on remplace, on n'insère pas). Le commit WIP replie les lignes ajoutées par 609b7bfd6 : 1759 et 1467 lignes, comme avant.
+
+### Bancs (tête de sauvegarde)
+- Bancs lisant `modules/zeitbefund`, `zeitbefundRepository` ou `Zeiterfassung` + `src/modules/abwesenheit` → **0** (161 fichiers, 1925 tests).
+- `npx eslint src/modules/zeitbefund` → **0**.
+- Build NON rejoué après P022 (dernier build 0 à f618cfbaa5).
+
+### À signaler
+- Les commits 87a72c5384 et 609b7bfd6 (et a9e0905ca9 sur a/rev-abwesenheit-1111) portent une ligne « Co-Authored-By » avec un nom de modèle (posée par défaut par le harnais). Laissés tels quels (aucun force-push) ; plus aucun commit ne la porte.
+
+### Fautes reçues NON traitées (boîte M1.c-zeit, non acquittées)
+- `20261111T040410Z-A_q-f22b-M1_c-zeit-19f0` — F22b : 4 erreurs eslint dans des bancs (lib/storage.js, lib/lohn.js, zeitbefund) — non lue en détail.
+- `20261111T041519Z-M2_p-gf-c-M1_c-zeit-repx` — PR-gf-c-15 (abwesenheit) : décider depuis une liste périmée renverse une décision en silence (genehmigt → abgelehnt, ok:true) — à comparer avec rev-abwesenheit 13 (2ac103a6e, P025-F7).
+- `20261111T035243Z-M1_r15a-M1_c-zeit-tgvr` — P025-F7 abwesenheit : part module déjà corrigée par 2ac103a6e (autre compte) ; à vérifier puis acquitter.
+- P021-F6 (403 RLS sur l'upsert `state:zeitbefunde`, « à confirmer ») : serveur → M2.s-paie ; non routée.
+- P052-1/3 (lohn/buero) et P052-2 (durchfuehrung/kontrolle.js) : pas à moi ; non routées par moi.
+
+### POINT D'ARRÊT
+P022-1/2/3 corrigées et poussées, PAS encore rendues à A (wagon 2 = tête de sauvegarde ; rejouer `npm run build` avant le RENDU). Ensuite : F22b, PR-gf-c-15, puis revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) — rien de cela n'est commencé.

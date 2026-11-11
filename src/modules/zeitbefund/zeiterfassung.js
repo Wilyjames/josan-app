@@ -406,8 +406,7 @@ export function kastenAnwesendAuftrag(kasten, { akteur = null, rolle = null,
   kanal = "einsatzleiter", heute = null } = {}) {
   const auftraege = [], uebersprungen = [];
   for (const z of (kasten && kasten.zeilen) || []) {
-    if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; }
-    if (tagInDerZukunft(z.tag, heute)) { uebersprungen.push({ name: z.person.name, grund: BEFUND_IN_DER_ZUKUNFT }); continue; }   // P022-1 : le geste de masse NOMME la ligne future au lieu de buter sur la porte
+    if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; } if (tagInDerZukunft(z.tag, heute)) { uebersprungen.push({ name: z.person.name, grund: BEFUND_IN_DER_ZUKUNFT }); continue; }   // P022-1 : le geste de masse NOMME la ligne future au lieu de buter sur la porte
     if (z.praesenz.status !== "offen") {
       uebersprungen.push({ name: z.person.name, grund: SPRUNG_SCHON_QUALIFIZIERT }); continue;
     }
@@ -462,8 +461,7 @@ export function kastenDurchfuehrungAuftrag(kasten, { status = "durchgefuehrt",
   kanal = "einsatzleiter", baustelle = null, datumLabel = null, heute = null } = {}) {
   const auftraege = [], uebersprungen = [];
   for (const z of (kasten && kasten.zeilen) || []) {
-    if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; }
-    if (status === "durchgefuehrt" && tagInDerZukunft(z.tag, heute)) { uebersprungen.push({ name: z.person.name, grund: BEFUND_IN_DER_ZUKUNFT }); continue; }   // P022-1
+    if (!z.ort) { uebersprungen.push({ name: z.person.name, grund: SPRUNG_OHNE_SCHICHT }); continue; } if (status === "durchgefuehrt" && tagInDerZukunft(z.tag, heute)) { uebersprungen.push({ name: z.person.name, grund: BEFUND_IN_DER_ZUKUNFT }); continue; }   // P022-1
     if (z.durchfuehrung.status !== "offen") {
       uebersprungen.push({ name: z.person.name, grund: SPRUNG_SCHON_BEFUNDET }); continue;
     }

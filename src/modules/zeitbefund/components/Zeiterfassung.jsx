@@ -47,7 +47,7 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import Zeit
 import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { verlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
-import { siehtLohnJePerson, ansichtenVon } from "../../../lib/roles.js";
+import { siehtLohnJePerson, ansichtenVon } from "../../../lib/roles.js"; const KLAERUNG_OHNE_LN = "Klärungen führt das LN-Management — von diesem Profil aus nicht erreichbar.";   // P022-2
 import { AUSFALL_GRUENDE, DURCH_STATUS, durchMeta } from "../../durchfuehrung/logic.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import { zeitbefundAus } from "../adapter.js";
@@ -131,7 +131,6 @@ function festeGesten(onHistorie) {
     onAbrechnungZurueck: g("abrechnungZurueck"), onGesehen: g("alsGesehen"), onNachtrag: g("nachtragen") };
 }
 
-const KLAERUNG_OHNE_LN = "Klärungen führt das LN-Management — von diesem Profil aus nicht erreichbar.";
 export default function Zeiterfassung({
   // La semaine, ou le mois : l'une des deux, jamais les deux à vide.
   week = null, wochen = null, monat = "",
@@ -158,8 +157,7 @@ export default function Zeiterfassung({
   // joue le compte et les avis, sans message.
   data = null, setMsgs = null,
 }) {
-  const regel = sichtRegel(sicht);
-  const klaerungErreichbar = ansichtenVon(drole).includes("ln");   // P022-2 : « Klärung » saute vers le LN-Management — fermé, avec son motif, pour un profil qui n'a pas cette vue (matrice vivante)
+  const regel = sichtRegel(sicht); const klaerungErreichbar = ansichtenVon(drole).includes("ln");   // P022-2 : « Klärung » saute vers le LN-Management — fermé, avec son motif, pour un profil qui n'a pas cette vue (matrice vivante)
   const maSitzung = istMaRolle(drole); const darf = !maSitzung && rechteDienst.darf("zeitbefund", drole, schreibRechte);   // EXT-20 (ordre de Wilfrid, 28.10.2026) : le Mitarbeiter n'est pas dans la matrice — la lui demander à chaque rendu écrivait un « Zugriff verweigert » par rendu (l'Ereignis du Screenshot) ; sa règle est celle de la case (maRecht.js, `istSperreVon`), la même que la porte
   const refus = darf ? "" : maSitzung ? tt(ZEIT_MA_NUR_IST) : (rechteDienst.fehler("zeitbefund", drole, schreibRechte,
     "Zeiterfassung") || tt("Dieses Profil darf hier nicht schreiben"));
@@ -551,8 +549,7 @@ export default function Zeiterfassung({
     return frage({ titel, text, details, okLabel: tatLabel });
   };
 
-  const nurZukunft = (u) => u.length > 0 && u.every((x) => x.grund === BEFUND_IN_DER_ZUKUNFT);   // P022-1 : un Kasten entier à venir dit POURQUOI rien n'est posé
-  const kastenAnwesend = (k) => mitLauf(async () => {
+  const nurZukunft = (u) => u.length > 0 && u.every((x) => x.grund === BEFUND_IN_DER_ZUKUNFT); const kastenAnwesend = (k) => mitLauf(async () => {   // P022-1 : un Kasten entier à venir dit POURQUOI rien n'est posé
     const { auftraege, uebersprungen } = kastenAnwesendAuftrag(k,
       { akteur, rolle: drole, kanal: regel.kanal, heute: heuteIso });
     if (!auftraege.length) {

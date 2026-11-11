@@ -400,8 +400,7 @@ const _roh = {
   async qualifizieren({ sid, tag, person, ort, status, grund, akteur, rolle,
     kanal = "einsatzleiter" } = {}) {
     const stFehler = praesenzStatusFehler(status);
-    if (stFehler) throw new Error(stFehler);
-    if (clean(status) === "anwesend" && tagInDerZukunft(tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : pas de présence constatée avant le jour de la Schicht
+    if (stFehler) throw new Error(stFehler); if (clean(status) === "anwesend" && tagInDerZukunft(tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : pas de présence constatée avant le jour de la Schicht
     const gFehler = praesenzGrundFehler(status, grund);
     if (gFehler) throw new Error(gFehler);
     const kFehler = quelleFehler(kanal);
@@ -626,8 +625,7 @@ const _roh = {
     grundId, notiz, akteur, rolle, baustelle, datumLabel, maId,
     kanal = "einsatzleiter" } = {}) {
     const kFehler = quelleFehler(kanal);
-    if (kFehler) throw new Error(kFehler);
-    if (status === "durchgefuehrt" && tagInDerZukunft(schichtDatum || tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : « durchgeführt » ouvre la paie — jamais avant le jour de la Schicht
+    if (kFehler) throw new Error(kFehler); if (status === "durchgefuehrt" && tagInDerZukunft(schichtDatum || tag, heuteIso())) throw new Error(tt(BEFUND_IN_DER_ZUKUNFT));   // P022-1 : « durchgeführt » ouvre la paie — jamais avant le jour de la Schicht
     const id = zeitbefundId({ sid, tag, person });
     if (!id) throw new Error(ZEITBEFUND_OHNE_IDENTITAET);
     if (!ort || ort.weekTag == null || ort.bi == null || ort.d == null || ort.pi == null)
