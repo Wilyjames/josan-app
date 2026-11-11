@@ -21,10 +21,31 @@ Méthode : `curl -sS -o <fichier> -w '%{http_code}' <url>/` puis le nom `index-*
 
 Choix tranché seul (PROTOCOLE §5) : « écrans principaux par profil » = toutes les entrées du menu de chaque profil, par analogie avec le Wortlaut « Tout doit être vu dans l'application en profondeur » (UEBERGABE §1) ; le coût reste de quelques minutes par tête.
 
-## 3. Résultats de la fumée
+## 3. Résultats de la fumée (premier passage, 11.11 03:57–04:09Z, les deux têtes EN PARALLÈLE)
 
-(à compléter : référence ac82d59cc9, candidate train 30 @2a8b95bc09)
+| Tête | Relevés | Écrans blancs | pageerror | Erreurs console | Barrière d'erreur réelle | Hôtes externes demandés |
+|---|---|---|---|---|---|---|
+| référence ac82d59cc9 (arbre de la branche, mêmes fichiers d'app) | 1309 (15 profils sur 16) | 0 | 0 | 0 de l'app | 0 | aucun |
+| candidate train 30 @2a8b95bc09 | 1513 (16 profils) | 0 | 0 | 0 | 0 | aucun |
 
-## POINT D'ARRÊT
+- **Aucun écran cassé vu sur la candidate.** Pas d'URGENT.
+- Référence, profil master : NON relevé (3 « démarrage » rouges). Cause : MON banc — deux vite en parallèle sur le même `node_modules/.vite` → 504 « Outdated Optimize Dep ». Pas une faute de l'app. Les 15 autres profils sont verts.
+- Les 65 « barrière » de la candidate et les 3 de la référence (qm · diagnose) étaient un FAUX rouge de mon détecteur : la phrase « Dieser Bereich konnte nicht geladen werden. (HTTP 400) » est (a) sur la candidate, le toast d'avertissement des comptes sans serveur sur Stammdaten (master, chefin, verwaltung), qui reste quelques secondes et se retrouvait sur les écrans suivants ; (b) le texte ordinaire de l'écran Diagnose (admin-accounts, HTTP 400). C'est le refus local du harnais de démo (aucune session, `lib/demoWeltNetz.js`).
+- **Seule différence établie entre les deux têtes** : ce toast dit maintenant la phrase de la maison au lieu de la phrase anglaise de supabase-js (P070-04, `src/lib/kontenFehler.js:116`). Voulu.
+- Menus : hors master (non relevé en référence), aucune entrée de menu disparue ni ajoutée, dans aucun profil.
+- **Non confirmé, à rejouer** : 10 relevés isolés où le texte de l'écran est bien plus court sur la candidate (chacun à UNE seule taille, les deux autres tailles normales) : einsatzleiter·820·assistent, unterkunft·820·showroom, fahrgemeinschaft·390·showroom, lohn·1440·postfach, lnb·1440·postfach, lnb·1440·datencenter, lnb·820·ln, fuhrpark·1440·showroom, material·390·postfach, material·390·showroom. Lecture la plus probable : relevé pris avant la fin du chargement (deux fumées en parallèle sur 4 cœurs) ; pas prouvé.
+- Détecteur corrigé depuis (commit suivant) : la barrière se reconnaît à son bloc `.hint` + bouton « Neu laden » ; les toasts d'avertissement sont notés à part (`avis`) et comparés.
+- Constat annexe (identique sur la référence, pas une régression) : app Mitarbeiter en 1440, après l'onglet Team, les onglets de la barre latérale sont « hors de l'écran » pour un clic Playwright ; le banc repasse par l'accueil.
 
-Relevé de référence fait ; fumée en cours sur les deux têtes.
+## Écart avoué
+Le commit 4067b5e347 (poussé avant la consigne du chef) porte une ligne Co-Authored-By. Non réécrit (aucun force-push). Les suivants n'en portent pas.
+
+## POINT D'ARRÊT (11.11 ~08:40Z, relève demandée par A.chef-train)
+
+Fait : relevé de référence des 3 URL (§1) ; script de fumée ; premier passage sur les deux têtes (§3).
+Interrompu : le second passage (têtes l'une APRÈS l'autre, détecteur corrigé), coupé par l'arrêt du compte puis arrêté à la relève — aucun résultat.
+Reste, pour la session qui reprend :
+1. Rejouer, l'une après l'autre (jamais deux vite en parallèle sur le même node_modules) :
+   `node outils/fumee-prod.mjs --arbre <arbre ac82d59cc9> --json ref.json` puis `--arbre <worktree 2a8b95bc09, node_modules en lien> --json cand.json`, puis `--comparer ref.json cand.json` (≈ 12 min par tête). Vérifier le profil master en référence et les 10 relevés « non confirmés ».
+2. Rendre le comparatif à A.chef-train ; écran cassé sur la candidate = URGENT.
+3. À chaque « TRAIN n en prod @<tête> » : curl des 3 URL (200, même index-*.js), ligne dans le tableau du §1, fumée sur la nouvelle tête, rendu.
