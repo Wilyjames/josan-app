@@ -36,12 +36,6 @@ import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER,
 
 export const ANTRAEGE_NUR_ANTR_SCHALTER = "suche:antraege_nur_antr";
 const antraegeNurAntrAn = () => { try { return schalterAn(ANTRAEGE_NUR_ANTR_SCHALTER); } catch { return false; } };
-// P040-02 · 11.11.2026 (A.l-zero, PARCOURS 040) : les FACTURES (registre `rechnreg` et saisie manuelle `fin.rechnungen` :
-// numéro, client, chantier, A-Nr, montant) ne se lisent que pour un profil qui porte « finanzen » ou « ln » — derrière
-// read_from["suche:rechnungen_nur_recht"] = "an" ; absent = AUS = la loupe d'avant (entrée grisée, n281 ④).
-// On RETIRE un affichage : AUS livré, A allume après preuve. Fiche : docs/schalter/suche-rechnungen_nur_recht.md.
-export const RECHNUNGEN_NUR_RECHT_SCHALTER = "suche:rechnungen_nur_recht";
-const rechnungenNurRechtAn = () => { try { return schalterAn(RECHNUNGEN_NUR_RECHT_SCHALTER); } catch { return false; } };
 export const MIN_ZEICHEN = 2;
 export const MAX_TREFFER = 50;
 
@@ -136,15 +130,6 @@ export function materialIndex(material) {
   if (inventar.length || bewegungen.length) materialCache.set(inventar, { bewegungen, index });
   return index;
 }
-
-// P100-10 (parcours 100, 11.11.2026 · A.l-zero) — CE QUE L'ÉCRAN CONTIENT SANS L'ANNONCER DANS SON LIBELLÉ.
-// Le Papierkorb n'a pas d'entrée de menu : il vit sous Personal › Dokumente. « Mein Konto » se présente
-// comme « Dein Konto, Passwort und Einstellungen ». La loupe ne lisait que libellé et groupe : « Nichts gefunden ».
-// Le verrou `allow` reste juge : un profil sans l'écran ne le trouve pas par ces mots.
-export const SCHIRM_STICHWORTE = Object.freeze({
-  dokumente: Object.freeze(["Papierkorb", "gelöscht", "wiederherstellen"]),
-  konto: Object.freeze(["Profil", "Einstellungen", "Passwort", "Benachrichtigungen"]),
-});
 
 export function sucheAlles(q, quellen = {}) {
   const query = norm(q).trim();
@@ -374,3 +359,20 @@ export function sucheAlles(q, quellen = {}) {
   }
   return out.slice(0, MAX_TREFFER);
 }
+
+// A.l-zero (11.11.2026) : posés en fin de module pour ne décaler aucune ligne citée par le registre des liens (lauf4/liens).
+// P040-02 · 11.11.2026 (A.l-zero, PARCOURS 040) : les FACTURES (registre `rechnreg` et saisie manuelle `fin.rechnungen` :
+// numéro, client, chantier, A-Nr, montant) ne se lisent que pour un profil qui porte « finanzen » ou « ln » — derrière
+// read_from["suche:rechnungen_nur_recht"] = "an" ; absent = AUS = la loupe d'avant (entrée grisée, n281 ④).
+// On RETIRE un affichage : AUS livré, A allume après preuve. Fiche : docs/schalter/suche-rechnungen_nur_recht.md.
+export const RECHNUNGEN_NUR_RECHT_SCHALTER = "suche:rechnungen_nur_recht";
+const rechnungenNurRechtAn = () => { try { return schalterAn(RECHNUNGEN_NUR_RECHT_SCHALTER); } catch { return false; } };
+
+// P100-10 (parcours 100, 11.11.2026 · A.l-zero) — CE QUE L'ÉCRAN CONTIENT SANS L'ANNONCER DANS SON LIBELLÉ.
+// Le Papierkorb n'a pas d'entrée de menu : il vit sous Personal › Dokumente. « Mein Konto » se présente
+// comme « Dein Konto, Passwort und Einstellungen ». La loupe ne lisait que libellé et groupe : « Nichts gefunden ».
+// Le verrou `allow` reste juge : un profil sans l'écran ne le trouve pas par ces mots.
+export const SCHIRM_STICHWORTE = Object.freeze({
+  dokumente: Object.freeze(["Papierkorb", "gelöscht", "wiederherstellen"]),
+  konto: Object.freeze(["Profil", "Einstellungen", "Passwort", "Benachrichtigungen"]),
+});
