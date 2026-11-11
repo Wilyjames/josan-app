@@ -263,9 +263,9 @@ const kv = {
       adacNummer: clean(fahrzeug.adacNummer) || null,
       adacBis: fahrzeug.adacBis || null,
     };
-    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); if (alt && JSON.stringify({ ...alt, ...felder }) === JSON.stringify(alt)) return alt;   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein
+    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); const vor = alt && fahrzeug.vorher; const geaendert = vor ? Object.fromEntries(Object.entries(felder).filter(([k]) => String(fahrzeug[k] ?? "") !== String(vor[k] ?? ""))) : felder; if (alt && JSON.stringify({ ...alt, ...geaendert }) === JSON.stringify(alt)) return alt;   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein   // REV-FUHRPARK 11 (P069-09) : avec `vorher` (la fiche telle qu ouverte), seuls les champs TOUCHÉS s écrivent — deux onglets ne s effacent plus ; sans `vorher`, comme avant
     const neu = alt
-      ? { ...alt, ...felder }
+      ? { ...alt, ...geaendert }
       : { id: fahrzeug.id || uid(), ...felder, mitarbeiterId: null,
           createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, {

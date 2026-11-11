@@ -320,7 +320,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
         // BUGS-947 S136-7 : la MEME lecture que partout ailleurs dans cet
         // ecran — une consommation tapee « 8,5 » ou « 8.5 » se lit pareil.
         verbrauch: zahl(f.verbrauch),
-        tuevBis: f.tuevBis || null, notiz: clean(f.notiz) || null,
+        tuevBis: f.tuevBis || null, notiz: clean(f.notiz) || null, vorher: start,   // REV-FUHRPARK 11 (P069-09) : la fiche telle qu'ouverte — seuls les champs touchés s'écrivent
       });
       // BUGS-947 S136-1 : l homme a ferme — on ne touche plus a l ecran.
       if (verlassen.current) return;
@@ -1426,7 +1426,7 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
   const mit = (fp.fahrzeuge || []).filter((f) => f.adac).length;
   const speichern = async () => {
     const f = fp.fahrzeuge.find((x) => x.id === edit.id);
-    try { await fp.speichern({ ...f, ...edit }); toast && toast("✓ " + tt("ADAC gespeichert")); setEdit(null); }
+    try { await fp.speichern({ ...f, ...edit, vorher: { ...f, ...(edit.vorher || {}) } }); toast && toast("✓ " + tt("ADAC gespeichert")); setEdit(null); }   // REV-FUHRPARK 11 (P069-09) : seuls les champs ADAC touchés s'écrivent
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (<>
@@ -1459,7 +1459,7 @@ function AdacTab({ fp, toast, drole = "", akteur = "" }) {
                       <button className="btn-ghost sm" onClick={() => setEdit(null)}>{tt("Abbrechen")}</button></div>
                   </div>
                 : <div className="kf-lt-akt no-print" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
-                    <button className="btn-ghost sm" data-anker="fuhrpark-adac-bearbeiten" data-id={f.id} onClick={() => setEdit({ id: f.id, adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "" })}>✎ {tt("Bearbeiten")}</button>
+                    <button className="btn-ghost sm" data-anker="fuhrpark-adac-bearbeiten" data-id={f.id} onClick={() => setEdit({ id: f.id, adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "", vorher: { adac: !!f.adac, adacNummer: f.adacNummer || "", adacBis: f.adacBis || "" } })}>✎ {tt("Bearbeiten")}</button>
                     <button className="btn-ghost sm" data-anker="fuhrpark-adac-postfach" data-id={f.id} onClick={() => setPostfach(f)}>📮 {tt("ADAC-Ausweis hochladen")}</button>
                   </div>}
             </div>
