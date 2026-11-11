@@ -97,3 +97,10 @@ La suite complète du dépôt n'a PAS été jouée (83 min) : seuls les bancs ci
 ## POINT D'ARRÊT
 
 Lot 1 rendu ; vues et 30 RPC de lecture mesurées (REQUETES §5). Suite : ① les RPC d'écriture (plan_woche_schreiben, kv_zeilen_setzen, glocke_senden…) : lignes lues par geste, sur le jeu gonflé avec les tables de réglage à leur vraie taille ; ② réponse de A sur les tailles → décider S-INDEX-24 ; ③ à chaque « TRAIN n en prod » : merge puis rejouer `src/__tests__/m2-s-index`.
+
+## ÉTAT 04:21Z (après relecture du chef)
+
+- Wagon 1 relu et rejoué par M2.chef-serveur, RENDU à A (bus 20261111T041803Z-M2_chef-serveur-A-b4om).
+- Réserve du chef sur 425100 (elle parcourt `pg_policies` au lieu de nommer les policies) : staging d'abord ; le `NOTICE` de la migration doit dire **22 policies réécrites** (17 tables) — tout autre compte = s'arrêter et me le dire. Règle retenue pour la suite : réécritures de policy NOMMÉES et gardées, comme 425200.
+- Ordre de M2 (jauge en alerte jusqu'à 20:00Z) : pas de gros banc rejoué en boucle. Le jeu gonflé complet (3 min par chargement) n'est plus relancé sans besoin précis.
+- **POINT D'ARRÊT** : en attente du VERDICT de A et de sa réponse sur les tailles (DEMANDE 20261111T035320Z-M2_s-index-A-b8mv). Prochain pas, à la reprise : RPC d'écriture (`plan_woche_schreiben` d'abord, une mesure, sur base légère), puis S-INDEX-24 selon `idx_scan` de la prod. À chaque « TRAIN n en prod » : merge, puis `npx vitest run src/__tests__/m2-s-index` (15 s).
