@@ -1,0 +1,162 @@
+// ============================================================
+//  11.11.2026 · RÉCAPITULATIF DE LA SEMAINE — MATERIAL, l'écran.
+//  HOTFIX-FLOTTE, complément 2 de Wilfrid (12:15Z), point 4 : « par semaine,
+//  par Baustelle : matériel sorti, rendu, manquant, loué (Mietmaterial) et
+//  coût ; pour la semaine suivante, le besoin anticipé si le plan le dit ».
+//
+//  LECTURE SEULEMENT : aucun bouton n'écrit, aucune porte n'est appelée.
+//  Les montants sont derrière `mieteGeldSicht` (décision n°34), comme partout
+//  dans Mietmaterial : qui ne voit pas les euros lit « — » et sait pourquoi.
+//
+//  AUCUNE CLASSE CSS NEUVE — `src/styles.js` est tenu par A.hotfix-bureau :
+//  on n'emploie que les classes que le module utilise déjà (`sec`, `kf-zahl`,
+//  `tbl`, `tbl-wrap`, `lbl`, `inp`, `hint`, `tnum`, `kf-chip`).
+//  Et AUCUNE ligne dans App.jsx : `MaterialModulKopf` est monté sur chaque
+//  page du module et porte déjà `mat`, `weeks` et `week` — c'est lui qui
+//  affiche cet écran quand son Reiter est actif.
+// ============================================================
+import { useMemo, useState } from "react";
+import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { tt } from "../../../i18n.js";
+import { euro } from "../../../lib/format.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { mieteGeldSicht, mieteHeute, mieteTag } from "../miete.js";
+import { materialWocheRecap, bekannteWochen, zeileLeer, wochenEnde } from "../materialWoche.js";
+
+const GELD_HINWEIS = "Beträge sieht nur, wer die Mietkosten sehen darf.";
+const deTag = (t) => (mieteTag(t) ? `${t.slice(8, 10)}.${t.slice(5, 7)}.${t.slice(0, 4)}` : "—");
+/** Le lundi de la semaine d'un jour de Berlin. */
+function montagVon(tag) {
+  const t = mieteTag(tag);
+  if (!t) return "";
+  const d = new Date(`${t}T12:00:00Z`);
+  if (isNaN(d)) return "";
+  const vor = (d.getUTCDay() || 7) - 1;
+  d.setUTCDate(d.getUTCDate() - vor);
+  return d.toISOString().slice(0, 10);
+}
+
+export default function MaterialWocheRecap({ mat = {}, weeks = [], week = null, drole = "", klappbar = false }) {
+  const geld = mieteGeldSicht(drole);
+  const heute = mieteHeute();
+  const montagHeute = montagVon(heute);
+  const planMontag = (week && mieteTag(week.monday)) || "";
+  const [montag, setMontag] = useState(planMontag || montagHeute);
+  const [alleZeigen, setAlleZeigen] = useState(false);
+  // `klappbar` : tant que le récapitulatif est invité sur « Lage & Analyse »
+  // (voir MaterialModulKopf), il s'ouvre REPLIÉ pour ne pas pousser l'écran
+  // existant vers le bas. Avec son propre Reiter, il s'affiche d'emblée.
+  const [offen, setOffen] = useState(!klappbar);
+
+  const wochen = useMemo(() => bekannteWochen(weeks, mat.bewegungen, montagHeute), [weeks, mat.bewegungen, montagHeute]);
+  const r = useMemo(() => materialWocheRecap({ inventar: mat.inventar || [], bewegungen: mat.bewegungen || [],
+    miete: mat.miete || [], weeks, montag, heute }), [mat.inventar, mat.bewegungen, mat.miete, weeks, montag, heute]);
+  const zeilen = alleZeigen ? r.zeilen : r.zeilen.filter((z) => !zeileLeer(z));
+  const betrag = (n) => (geld ? euro(n) : "—");
+
+  return (
+    <section className="sec" data-anker="material-woche-recap">
+      <div className="sec-h"><span className="sec-n">{secIkone("📅")}</span>
+        <span className="sec-t">{tt("WOCHENRÜCKBLICK MATERIAL")}</span>
+        <span className="sec-act fns">{deTag(r.montag)} – {deTag(r.bis || wochenEnde(montag))} · {zeilen.length} {tt(zeilen.length === 1 ? "Baustelle" : "Baustellen")}</span></div>
+      <div className="sec-b">
+        {klappbar && (
+          <button type="button" className="btn-ghost sm no-print" aria-expanded={offen} data-anker="material-woche-klappe"
+            onClick={() => setOffen((x) => !x)}>
+            {tt(offen ? "Wochenrückblick ausblenden" : "Wochenrückblick anzeigen")}</button>
+        )}
+        {!offen ? null : <>
+        {!geld && <div className="hint" data-anker="material-woche-ohne-betraege">🔒 {tt(GELD_HINWEIS)}</div>}
+
+        <div className="no-print">
+          <label className="lbl">{tt("Woche (Montag)")}
+            <JosanWahl lesen className="inp" value={montag} data-anker="material-woche-wahl"
+              onChange={(e) => setMontag(e.target.value)}>
+              {!wochen.includes(montag) && <option value={montag}>{deTag(montag)}</option>}
+              {wochen.map((m) => <option key={m} value={m}>{deTag(m)}{m === montagHeute ? ` · ${tt("diese Woche")}` : ""}</option>)}
+            </JosanWahl></label>
+        </div>
+
+        <div className="kf-zahlen" data-anker="material-woche-zahlen">
+          <div className="kf-zahl"><b className="tnum">{r.summe.ausgegeben}</b><span>{tt("ausgegeben")}</span></div>
+          <div className="kf-zahl"><b className="tnum">{r.summe.zurueck}</b><span>{tt("zurückgegeben")}</span></div>
+          <div className="kf-zahl"><b className={"tnum" + (r.summe.verloren ? " red" : "")}>{r.summe.verloren}</b><span>{tt("als Verlust gemeldet")}</span></div>
+          <div className="kf-zahl"><b className={"tnum" + (r.summe.nochDraussen ? " amber" : "")}>{r.summe.nochDraussen}</b><span>{tt("noch draußen (Ende der Woche)")}</span></div>
+          <div className="kf-zahl"><b className="tnum">{r.summe.mieten}</b><span>{tt("gemietete Positionen")}</span></div>
+          <div className="kf-zahl" title={geld ? undefined : tt(GELD_HINWEIS)}><b className="tnum">{betrag(r.summe.mietKosten)}</b><span>{tt("Mietkosten der Woche")}</span></div>
+        </div>
+        {(r.summe.transferEin > 0 || r.summe.transferAus > 0) && (
+          <div className="hint" data-anker="material-woche-transfer">
+            {tt("Darin enthalten")}: {r.summe.transferEin} {tt("per Transfer angekommen")} · {r.summe.transferAus} {tt("per Transfer weitergegeben")} — {tt("kein Materialgang aus dem Lager.")}
+          </div>
+        )}
+        {r.mieteOhneBaustelle > 0 && (
+          <div className="hint" data-anker="material-woche-miete-ohne-baustelle">
+            {r.mieteOhneBaustelle} {tt("gemietete Position ohne Baustelle — unter „—“ geführt.")}
+          </div>
+        )}
+
+        {!zeilen.length
+          ? <div className="hint" data-anker="material-woche-leer">{tt("In dieser Woche wurde kein Material bewegt und nichts gemietet.")}</div>
+          : (<div className="tbl-wrap"><table className="tbl" data-anker="material-woche-tbl">
+            <thead><tr>
+              <th>{tt("Baustelle")}</th>
+              <th className="r">{tt("ausgegeben")}</th>
+              <th className="r">{tt("zurück")}</th>
+              <th className="r">{tt("Verlust")}</th>
+              <th className="r">{tt("noch draußen")}</th>
+              <th className="r">{tt("gemietet")}</th>
+              <th className="r">{tt("Mietkosten")}</th>
+              <th className="r">{tt("Kaution")}</th>
+              <th>{tt("nächste Woche (Plan)")}</th>
+            </tr></thead>
+            <tbody>
+              {zeilen.map((z) => (
+                <tr key={z.baustelle} data-anker="material-woche-zeile" data-baustelle={z.baustelle}>
+                  <td>{z.baustelle}</td>
+                  <td className="r tnum" data-l={tt("ausgegeben")}>{z.ausgegeben || "—"}</td>
+                  <td className="r tnum" data-l={tt("zurück")}>{z.zurueck || "—"}</td>
+                  <td className={"r tnum" + (z.verloren ? " red" : "")} data-l={tt("Verlust")}>{z.verloren || "—"}</td>
+                  <td className={"r tnum" + (z.nochDraussen ? " amber" : "")} data-l={tt("noch draußen")}>{z.nochDraussen || "—"}</td>
+                  <td className="r tnum" data-l={tt("gemietet")}>{z.mieten || "—"}</td>
+                  <td className="r tnum" data-l={tt("Mietkosten")} title={geld ? undefined : tt(GELD_HINWEIS)}>{z.mieten ? betrag(z.mietKosten) : "—"}</td>
+                  <td className="r tnum" data-l={tt("Kaution")} title={geld ? undefined : tt(GELD_HINWEIS)}>{z.kaution ? betrag(z.kaution) : "—"}</td>
+                  <td data-l={tt("nächste Woche (Plan)")}>{z.planNaechste
+                    ? <span className="kf-chip">{z.planNaechste.positionen} {tt(z.planNaechste.positionen === 1 ? "Position" : "Positionen")} · {z.planNaechste.menge}</span>
+                    : <span className="fns">{tt("nichts geplant")}</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>)}
+
+        {r.zeilen.length > zeilen.length && (
+          <button type="button" className="btn-ghost sm no-print" aria-expanded={alleZeigen} data-anker="material-woche-alle"
+            onClick={() => setAlleZeigen((x) => !x)}>
+            {tt(alleZeigen ? "Baustellen ohne Bewegung ausblenden" : "Baustellen ohne Bewegung anzeigen")} ({r.zeilen.length - zeilen.length})</button>
+        )}
+
+        <div className="sec-h" style={{ marginTop: 12 }}><span className="sec-n">{secIkone("→")}</span>
+          <span className="sec-t">{tt("NÄCHSTE WOCHE — ERWARTETER BEDARF")}</span>
+          <span className="sec-act fns">{deTag(r.naechste.montag)} · {r.naechste.zeilen.length} {tt(r.naechste.zeilen.length === 1 ? "Baustelle" : "Baustellen")}</span></div>
+        {!r.naechste.zeilen.length
+          ? <div className="hint" data-anker="material-woche-naechste-leer">{tt("Der Plan sagt für die nächste Woche noch keinen Materialbedarf.")}</div>
+          : (<div className="tbl-wrap"><table className="tbl" data-anker="material-woche-naechste-tbl">
+            <thead><tr><th>{tt("Baustelle")}</th><th className="r">{tt("Positionen")}</th><th className="r">{tt("Menge")}</th><th>{tt("Material")}</th></tr></thead>
+            <tbody>
+              {r.naechste.zeilen.map((p) => (
+                <tr key={p.baustelle} data-anker="material-woche-naechste-zeile" data-baustelle={p.baustelle}>
+                  <td>{p.baustelle}</td>
+                  <td className="r tnum" data-l={tt("Positionen")}>{p.positionen}</td>
+                  <td className="r tnum" data-l={tt("Menge")}>{p.menge}</td>
+                  <td data-l={tt("Material")}>{p.artikel.slice(0, 6).map((a) => (
+                    <span key={`${p.baustelle}-${a.name}`} className="kf-chip">{a.name} · {a.menge}{a.taeglich ? ` · ${tt("täglich")}` : ""}</span>
+                  ))}{p.artikel.length > 6 ? <span className="fns"> +{p.artikel.length - 6}</span> : null}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>)}
+        </>}
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,110 @@
+// ============================================================
+//  11.11.2026 · RÉCAPITULATIF DE LA SEMAINE — MATERIAL, l'écran.
+//  HOTFIX-FLOTTE, complément 2 de Wilfrid, point 4. Lecture seule.
+//  TOUTES LES DONNÉES SONT FICTIVES.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import MaterialWocheRecap from "../components/MaterialWocheRecap.jsx";
+import MaterialModulKopf from "../components/MaterialModulKopf.jsx";
+
+const MONTAG = "2026-11-09";
+// L'HEURE EST FIXÉE : le loyer d'une location ouverte s'arrête à AUJOURD'HUI
+// (`mietTage`), donc sans horloge figée ce banc dirait autre chose demain.
+const HEUTE = "2026-11-11T10:00:00+01:00";   // mercredi de la semaine affichée
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date(HEUTE)); });
+afterEach(() => { vi.useRealTimers(); });
+const inventar = [{ id: "a1", name: "Leitkegel", einheit: "Stück" }];
+const bew = (tag, uhr, x) => ({ id: `${tag}-${uhr}-${x.typ}`, ts: new Date(`${tag}T${uhr}:00+01:00`).toISOString(), ...x });
+const bewegungen = [
+  bew("2026-11-09", "07:00", { artikelId: "a1", typ: "ausgabe", menge: 20, baustelle: "Bahnhof Nord" }),
+  bew("2026-11-12", "16:00", { artikelId: "a1", typ: "rueckgabe", menge: 8, baustelle: "Bahnhof Nord" }),
+];
+const miete = [{ id: "m1", bezeichnung: "Minibagger", menge: 1, vermieter: { name: "Muster-Verleih" },
+  baustelle: "Bahnhof Nord", beginn: "2026-11-09", rueckgabeGeplant: "2026-12-10", preisArt: "tag", preis: 45,
+  nebenkosten: [{ art: "kaution", betrag: 500 }], status: "im_einsatz" }];
+const mat = { inventar, bewegungen, miete, rueckgaben: [] };
+const ecran = (drole, extra = {}) => renderToStaticMarkup(createElement(MaterialWocheRecap,
+  { mat, weeks: [{ monday: MONTAG, blocks: [] }], week: { monday: MONTAG }, drole, ...extra }));
+
+describe("l'écran du récapitulatif", () => {
+  it("montre la semaine, les chiffres et la ligne de la Baustelle", () => {
+    const h = ecran("material");
+    expect(h).toContain('data-anker="material-woche-recap"');
+    expect(h).toContain("WOCHENRÜCKBLICK MATERIAL");
+    expect(h).toContain("09.11.2026");
+    expect(h).toContain("15.11.2026");
+    expect(h).toContain('data-baustelle="Bahnhof Nord"');
+    expect(h).toContain("ausgegeben");
+  });
+
+  it("les montants sont derrière mieteGeldSicht — la Materialwirtschaft les voit", () => {
+    const h = ecran("material");
+    expect(h).not.toContain('data-anker="material-woche-ohne-betraege"');
+    expect(h).toContain("Mietkosten der Woche");
+    expect(h).toMatch(/\d+,\d\d\s*€/);
+  });
+
+  it("LE LOYER NE FACTURE PAS L'AVENIR : la semaine en cours ne compte que jusqu'à aujourd'hui", () => {
+    // Minibagger à 45 €/jour, Beginn le lundi 09.11, location encore ouverte.
+    // La semaine affichée est celle du 09 au 15.11, mais `mietTage` s'arrête à
+    // AUJOURD'HUI (mercredi 11.11) : 3 jours = 135 €, pas 7 × 45 = 315 €.
+    // C'est la règle de `mietKosten`/`kostenImMonat` (miete.js), reprise telle
+    // quelle — une location ouverte ne doit jamais présenter de loyer à venir.
+    const h = ecran("material");
+    expect(h).toContain("135,00 €");
+    expect(h).not.toContain("315,00 €");
+  });
+
+  it("un profil sans vue des montants lit « — » et sait pourquoi", () => {
+    const h = ecran("teamleiter");
+    expect(h).toContain('data-anker="material-woche-ohne-betraege"');
+    expect(h).toContain("Beträge sieht nur");
+    // La Kaution de 500 € n'apparaît nulle part.
+    expect(h).not.toContain("500");
+  });
+
+  it("le besoin de la semaine suivante le dit quand le plan ne dit rien — il ne l'invente pas", () => {
+    const h = ecran("material");
+    expect(h).toContain('data-anker="material-woche-naechste-leer"');
+    expect(h).toContain("NÄCHSTE WOCHE");
+  });
+
+  it("une semaine sans rien le dit au lieu de montrer un tableau de zéros", () => {
+    const h = renderToStaticMarkup(createElement(MaterialWocheRecap,
+      { mat: { inventar, bewegungen: [], miete: [], rueckgaben: [] }, weeks: [], week: { monday: MONTAG }, drole: "material" }));
+    expect(h).toContain('data-anker="material-woche-leer"');
+  });
+
+  it("l'écran n'offre AUCUN bouton d'écriture (lecture et analyse seulement)", () => {
+    const h = ecran("material");
+    expect(h).not.toMatch(/btn-dark|type="submit"/);
+    for (const mot of ["speichern", "Speichern", "erfassen", "bestätigen", "löschen", "stornieren"]) expect(h).not.toContain(mot);
+  });
+});
+
+describe("son hôte : « Lage & Analyse », replié, sans une ligne d'App.jsx", () => {
+  const kopf = (seg) => renderToStaticMarkup(createElement(MaterialModulKopf,
+    { seg, setSeg: () => {}, mat, weeks: [{ monday: MONTAG, blocks: [] }], week: { monday: MONTAG }, drole: "material", total: 1 }));
+
+  it("sur « lage » il est là, REPLIÉ (le titre et la poignée, pas le tableau)", () => {
+    const h = kopf("lage");
+    expect(h).toContain('data-anker="material-woche-recap"');
+    expect(h).toContain('data-anker="material-woche-klappe"');
+    expect(h).toContain('aria-expanded="false"');
+    expect(h).not.toContain('data-anker="material-woche-tbl"');
+  });
+
+  it("sur les autres Reiter il n'est pas monté du tout", () => {
+    for (const seg of ["woche", "ar", "bestand", "abgleich", "verbrauch", "verfolgung", "verlauf", "miete"]) {
+      expect(kopf(seg), seg).not.toContain('data-anker="material-woche-recap"');
+    }
+  });
+
+  it("avec son propre Reiter (sans pli) il s'affiche d'emblée", () => {
+    const h = ecran("material");
+    expect(h).not.toContain('data-anker="material-woche-klappe"');
+    expect(h).toContain('data-anker="material-woche-tbl"');
+  });
+});
