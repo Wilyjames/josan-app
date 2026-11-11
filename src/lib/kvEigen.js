@@ -48,7 +48,7 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   "state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung",
   // doku-mineurs D-3 07.11.2026 — l'archive de la Dokumentation sans les entrées avec montants (20261107115200)
   "state:dokumentationen"]);
-
+import { basisMerken, basisNehmen, basisGeschrieben, eigenZeileNachfassen } from "./kvEigenZeile.js";   // SANS COLLISION 1 (10.11.2026)
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 export const eigenSchluessel = (key) => { const g = grund(key);
   return EIGEN_SCHLUESSEL.some((k) => (k.endsWith("*") ? g.startsWith(k.slice(0, -1)) : g === k)); };
@@ -59,12 +59,12 @@ const ZU_SCHWER = (error, status) => !!error && (error.code === "57014" || [500,
 
 /** La mémoire « lu en part » d'un magasin : `merken`, `hat`, `vergessen`. */
 export function eigenGedaechtnis() {
-  const gelesen = new Set();
+  const gelesen = new Set(); const basis = new Map();   // SANS COLLISION 1 : + la part LUE (texte, version) — la base du rappel (lib/kvEigenZeile.js)
   const k = (konto, key) => String(konto || "") + "|" + key;
   return {
-    merken: (konto, key) => { gelesen.add(k(konto, key)); },
-    hat: (konto, key) => gelesen.has(k(konto, key)),
-    vergessen: (konto, key) => { gelesen.delete(k(konto, key)); },
+    merken: (konto, key, teil) => { gelesen.add(k(konto, key)); basisMerken(basis, k(konto, key), teil); },
+    hat: (konto, key) => gelesen.has(k(konto, key)), basis: (konto, key, v) => basisNehmen(basis, k(konto, key), v), geschrieben: (konto, key, json, v) => basisGeschrieben(basis, k(konto, key), json, v),
+    vergessen: (konto, key) => { gelesen.delete(k(konto, key)); basis.delete(k(konto, key)); },
   };
 }
 
@@ -158,14 +158,14 @@ export function eigenVieleRohAuswerten(keys, data) {
 /** Écrit sur la part. `json` = la valeur sérialisée que l'écran a construite.
  *  Version périmée (PT409) → l'erreur porte `kollision` (la file relit et rejoue) ;
  *  toucher ce qui n'est pas à soi → 42501, avec son statut. */
-export async function eigenSchreiben(client, key, json, erwartung, { mitStatus = (e) => e } = {}) {
-  const v = erwartung && erwartung.v != null ? erwartung.v : null;
+export async function eigenSchreiben(client, key, json, erwartung, { mitStatus = (e) => e, merk = null, konto = null } = {}) {
+  const v = erwartung && erwartung.v != null ? erwartung.v : null; const fertig = (r) => { if (merk) merk.geschrieben(konto, key, json, r.version); return r; };
   const { data, error, status } = await client.rpc("app_state_eigen_schreiben", { p_key: key, p_wert: json, p_version: v });
-  if (error) {
-    if (error.code === "PT409" || error.status === 409 || status === 409) { const f = new Error("Kollision: " + key); f.kollision = true; throw f; }
+  if (error) {   // SANS COLLISION 1 (10.11.2026) : la CLÉ a bougé, SA part peut-être pas — le rappel avec la part lue (lib/kvEigenZeile.js) ; refus maintenu, porte absente ou AUS → la collision d'avant
+    if (error.code === "PT409" || error.status === 409 || status === 409) { const z = merk ? await eigenZeileNachfassen(client, key, json, v, merk.basis(konto, key, v), { mitStatus }) : null; if (z) return fertig(z); const f = new Error("Kollision: " + key); f.kollision = true; throw f; }
     throw mitStatus(error, status);
   }
-  return { version: data && data.version != null ? Number(data.version) : null };
+  return fertig({ version: data && data.version != null ? Number(data.version) : null });
 }
 
 // ============================================================

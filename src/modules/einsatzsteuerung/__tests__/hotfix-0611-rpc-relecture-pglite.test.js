@@ -80,6 +80,11 @@ const urteil = async (db, d, heute = HEUTE) => (await db.query("select public.sc
   [`plan:${TAG}:b0:t${d}`, MA, heute])).rows[0].ok;
 const direkt = (db, d, s) => alsMa(db, async () => db.query("update public.zuweisungen set status = $2 where id = $1", [await zw(db, d), s]));
 const gesendet = { [wKey(TAG, "Anna Muster")]: ENVOI };
+//  Banc daté : mardi 10.11 (ajouté après l'envoi) est refusé tant qu'il est à
+//  venir ; une fois passé, le juge l'ouvre comme le client. L'attendu suit le
+//  juge AU JOUR RÉEL (sa parité avec le client est tenue à HEUTE fixe plus haut).
+const mardiOffenHeute = async (db) => (await db.query("select public.schicht_bestaetigbar_fuer_ma($1, $2) ok",
+  [`plan:${TAG}:b0:t1`, MA])).rows[0].ok === true;
 const T = 120000;
 
 describe("R-M1 · l'UPDATE direct de zuweisungen.status par le MA", () => {
@@ -95,8 +100,8 @@ describe("R-M1 · l'UPDATE direct de zuweisungen.status par le MA", () => {
     await expect(direkt(db, 0, "bestaetigt")).rejects.toMatchObject({ code: "42501" });
     expect(await status(db, 0)).toBe("offen");
     await setzeWa(db, gesendet);
-    await expect(direkt(db, 1, "bestaetigt")).rejects.toMatchObject({ code: "42501" });
-    expect(await status(db, 1)).toBe("offen");
+    if (await mardiOffenHeute(db)) { await direkt(db, 1, "bestaetigt"); expect(await status(db, 1)).toBe("bestaetigt"); }
+    else { await expect(direkt(db, 1, "bestaetigt")).rejects.toMatchObject({ code: "42501" }); expect(await status(db, 1)).toBe("offen"); }
     await direkt(db, 0, "bestaetigt");
     expect(await status(db, 0)).toBe("bestaetigt");
   }, T);
@@ -150,7 +155,8 @@ describe("décision · rpc_schicht_antwort (schicht_pendeln / schicht_ablehnen)"
     expect(await status(db, 1)).toBe("pendeln");
     await rpc(db, "schicht_ablehnen", 1, "krank");
     expect(await status(db, 1)).toBe("abgelehnt");
-    await expect(rpc(db, "schicht_bestaetigen", 1)).rejects.toMatchObject({ code: "42501" });
+    if (await mardiOffenHeute(db)) await rpc(db, "schicht_bestaetigen", 1);
+    else await expect(rpc(db, "schicht_bestaetigen", 1)).rejects.toMatchObject({ code: "42501" });
   }, T);
 });
 

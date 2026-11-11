@@ -53,7 +53,7 @@ import { zeigerBeweisend } from "./register.js";
 // alors « ne s'applique pas » à un homme inscrit « SIPO » : un faux vert, et
 // le banc `k2-ein-richter-nicht-drei` l'a mesuré. La clef vient donc de
 // `funktionsSchluessel`, la seule de la maison, jamais d'une seconde.
-import { funktionsSchluessel } from "../../modules/verwaltung/logic.js"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME } from "../../modules/verwaltung/pflichtAusnahme.js";   // Hotfix Sperre 10.11.2026
+import { funktionsSchluessel } from "../../modules/verwaltung/logic.js"; import { mitStandardFunktion } from "../funktionen.js"; import { istPflichtAusnahmeTyp, PFLICHT_AUSNAHME } from "../../modules/verwaltung/pflichtAusnahme.js";   // Hotfix Sperre 10.11.2026
 
 /** Les huit résultats. Les cinq premiers sont ceux de `vollstaendigkeit`,
  *  repris tels quels pour qu'un écran n'ait pas deux vocabulaires. */
@@ -350,11 +350,11 @@ export function deckeAnforderung(anforderung, eintraege, { ziel = null, stichtag
   //    et le dire est plus juste que de la compter verte. Les fonctions se
   //    comparent par la clef de la maison (« SIPO » et « 100 SI » sont une).
   if (a.funktionen && a.funktionen.length && funktionen != null) {
-    const hat = new Set(funktionsSchluessel(liste(funktionen) || []));
+    const hat = new Set(funktionsSchluessel(liste(funktionen) || []));   // LOT I (11.11.2026) : un homme sans fonction ne doit AUCUNE exigence à fonctions
     const trifft = funktionsSchluessel(a.funktionen).some((f) => hat.has(f));
     if (!trifft) return ergebnis(DECKUNG.GEDECKT, { anforderung: a, nichtAnwendbar: true,
       erklaerung: "Diese Anforderung gilt für diese Funktionen nicht." });
-  } else if (a.ausser && a.ausser.length && funktionen != null) { const hat = funktionsSchluessel(liste(funktionen) || []); if (hat.length && hat.every((f) => a.ausser.includes(f))) return ergebnis(DECKUNG.GEDECKT, { anforderung: a, nichtAnwendbar: true, erklaerung: "Diese Anforderung gilt für diese Funktionen nicht." }); }   // Hotfix Sperre 10.11.2026 : même règle que istVoraussetzung — toutes les fonctions exemptées, le Pflicht ne s'applique pas
+  } else if (a.ausser && a.ausser.length && funktionen != null) { const hat = funktionsSchluessel(mitStandardFunktion(liste(funktionen) || [])); if (hat.length && hat.every((f) => a.ausser.includes(f))) return ergebnis(DECKUNG.GEDECKT, { anforderung: a, nichtAnwendbar: true, erklaerung: "Diese Anforderung gilt für diese Funktionen nicht." }); }   // Hotfix Sperre 10.11.2026 : même règle que istVoraussetzung — toutes les fonctions exemptées, le Pflicht ne s'applique pas ; LOT I (11.11.2026) : une liste VIDE se lit Helfer ICI SEULEMENT, pour l'exemption (mitStandardFunktion)
 
   // ③ L'exigence est-elle en vigueur au jour demandé ?
   const t = tag(stichtag);
