@@ -43,6 +43,13 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111429400": [
+      "funktion:kraftstoff_beleg_geldfelder_fest_an()",
+      "funktion:kraftstoff_beleg_geldfelder_pruefen(p_alt jsonb, p_neu jsonb)",
+      "koerper:kraftstoff_beleg_geldfelder_fest_an()",
+      "koerper:kraftstoff_beleg_geldfelder_pruefen(p_alt jsonb, p_neu jsonb)",
+      "koerper:lohndroits_kraftstoff_konto_garde()"
     ]
   }
 }
