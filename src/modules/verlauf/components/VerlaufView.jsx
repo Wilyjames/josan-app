@@ -53,7 +53,7 @@ import { aktionLabel as aktionText } from "../aktionen.js";
 // Wilfrid, 03 h 40). Hors de l'écran, comme `csv.js` : une règle enfermée
 // dans un composant qui ne montre ses lignes qu'après deux effets
 // asynchrones n'a pour preuve possible que « code lu ».
-import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon } from "../bereiche.js";
+import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon, bereichsAuswahl, bereichFiltern } from "../bereiche.js";
 
 // Le nom lisible d'un domaine — un code inconnu se lit quand même
 // (« Kaskade journal »), aucun domaine ne « disparaît » faute d'étiquette.
@@ -343,7 +343,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
 
   // Les domaines viennent des DONNÉES — un nouveau module apparaît tout seul.
   const domaenen = useMemo(
-    () => [...new Set(quelle.map((e) => e.domaene).filter(Boolean))].sort(),
+    () => bereichsAuswahl(quelle.map((e) => e.domaene)),   // P100-05 : un Bereich = une entrée (plan et planung ensemble)
     [quelle]);
 
   // §12.3 — UNE SEULE RECHERCHE, celle de konsequenzen.js. L'écran tenait la
@@ -353,8 +353,8 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     // S69 — deux bornes de CALENDRIER, jamais une fenêtre glissante.
     const { von = "", bis = "" } = verlaufSpanne(fPeriode,
       { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr });
-    return verlaufSuchen(quelle, { bereich: fDomaene, akteur: fAkteur.trim(),
-      von, bis, text: q.trim() });
+    return bereichFiltern(verlaufSuchen(quelle, { bereich: "", akteur: fAkteur.trim(),
+      von, bis, text: q.trim() }), fDomaene);   // P100-05 : le Bereich filtre par code canonique (plan et planung ensemble)
   }, [quelle, fDomaene, fAkteur, fPeriode, fTag, fWoche, fMonat, fJahr, q]);
 
   const heute = useMemo(() => {

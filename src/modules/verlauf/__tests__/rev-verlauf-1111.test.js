@@ -18,7 +18,7 @@ import { verlaufSpanne, mitKorrekturenDerSpanne } from "../zeitraum.js";
 
 describe("V1 · le Bereich d'une ligne se dit en allemand", () => {
   it("les domaines réellement écrits par l'app ont un nom", () => {
-    expect(bereichName("plan")).toBe("Wochenplan");
+    expect(bereichName("plan")).toBe("Einsatzplanung");   // P100-05 : un seul Bereich avec planung
     expect(bereichName("stammdaten")).toBe("Stammdaten");
     expect(bereichName("zeitbefund")).toBe("Zeiterfassung");
     expect(bereichName("smart")).toBe("Aufgaben (Smart)");
@@ -37,7 +37,7 @@ describe("V1 · le Bereich d'une ligne se dit en allemand", () => {
     expect(bereichName(null)).toBe("—");
     expect(bereichName("toString")).toBe("ToString");
     expect(bereichIcon("toString")).toBe("•");
-    expect(bereichName("plan", (x) => "[" + x + "]")).toBe("[Wochenplan]");
+    expect(bereichName("plan", (x) => "[" + x + "]")).toBe("[Einsatzplanung]");
   });
 });
 

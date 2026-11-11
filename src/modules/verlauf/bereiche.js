@@ -3,7 +3,7 @@
 //
 //  Le filtre « Bereich » et chaque ligne du Verlauf montraient le CODE brut
 //  pour les domaines que l'écran ne connaissait pas. Or le plus écrit de tous,
-//  `plan` (Wochenplan, baustellenName.js et ~35 appels), n'y était pas, ni
+//  `plan` (Einsatzplan, baustellenName.js et ~35 appels), n'y était pas, ni
 //  `stammdaten`, `zeitbefund`, `projekte`, `einsatzsteuerung`… : le menu
 //  proposait « plan » et « stammdaten » en minuscules entre « Lohn » et
 //  « Material ». Les deux tables vivent ici (et plus dans VerlaufView.jsx)
@@ -11,7 +11,7 @@
 // ============================================================
 
 export const DOMAENE_LABEL = Object.freeze({
-  planung: "Einsatzplanung", plan: "Wochenplan", material: "Material", lohn: "Lohn",
+  planung: "Einsatzplanung", plan: "Einsatzplanung", material: "Material", lohn: "Lohn",
   ln: "Leistungsnachweise", antraege: "Anträge", system: "System", verwaltung: "Verwaltung",
   kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", statistik: "Statistik", koordination: "Koordination",
   unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", chat: "Chat",
@@ -30,6 +30,7 @@ export const DOMAENE_IC = Object.freeze({
   bestaetigung: "🟢", durchfuehrung: "✓", dateien: "📎", anschlaege: "📌", app: "•",
   stammdaten: "🗃", zeitbefund: "⏱", projekte: "📁", einsatzsteuerung: "🧭",
   notifications: "🔔", kette: "🔗", ketten: "🔗", dispoteam: "👥", smart: "🧠",
+  audit: "🔍", assistent: "🤖", erfahrung: "🎓", datencenter: "🗄",   // P100-05 : chaque domaine écrit a son icône
 });
 
 /** Le nom lisible d'un domaine. Un code inconnu (journal append-only : de
@@ -48,4 +49,33 @@ export function bereichName(d, uebersetzen) {
 export function bereichIcon(d) {
   const c = String(d == null ? "" : d).trim();
   return Object.prototype.hasOwnProperty.call(DOMAENE_IC, c) ? DOMAENE_IC[c] : "•";
+}
+
+// ============================================================
+//  11.11.2026 · P100-05 (parcours 100) — UN BEREICH, PAS DEUX CODES.
+//
+//  `plan` (Wochenplan, ~30 appels) et `planung` sont le même Bereich : le
+//  filtre proposait « Einsatzplanung » ET « plan », et choisir l'un cachait les
+//  lignes de l'autre. Les codes se ramènent à un code CANONIQUE (stable quand
+//  la période change, donc le choix du filtre ne saute pas) : la liste n'offre
+//  qu'une entrée par Bereich, et le filtre garde toutes les lignes du Bereich.
+// ============================================================
+const KANON = Object.freeze({ plan: "planung", kette: "ketten" });
+
+/** Le code canonique d'un domaine (`plan` → `planung`) ; les autres inchangés. */
+export function bereichKanon(d) {
+  const c = String(d == null ? "" : d).trim();
+  return Object.prototype.hasOwnProperty.call(KANON, c) ? KANON[c] : c;
+}
+
+/** Les Bereiche à offrir au filtre : un code canonique par Bereich, triés. */
+export function bereichsAuswahl(codes) {
+  return [...new Set((Array.isArray(codes) ? codes : []).map(bereichKanon).filter(Boolean))].sort();
+}
+
+/** Les lignes du Bereich choisi (vide = toutes) — `plan` et `planung` ensemble. */
+export function bereichFiltern(liste, gewaehlt) {
+  const g = bereichKanon(gewaehlt);
+  const l = Array.isArray(liste) ? liste : [];
+  return g ? l.filter((e) => e && bereichKanon(e.domaene) === g) : l;
 }

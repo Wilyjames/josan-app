@@ -12,7 +12,8 @@ const dLabel = (d) => bereichName(d);   // = VerlaufView.jsx (tt est l'identité
 
 const GESCHRIEBEN = ["plan", "stammdaten", "zeitbefund", "projekte", "einsatzsteuerung", "audit", "notifications",
   "erfahrung", "dispoteam", "datencenter", "kette", BILANZ_DOMAENE];
-const ERWARTET = { plan: "Wochenplan", stammdaten: "Stammdaten", zeitbefund: "Zeiterfassung", projekte: "Projekte",
+const ERWARTET = { plan: "Einsatzplanung",   // P100-05 : plan et planung = un seul Bereich (le parcours 070 proposait « Wochenplan »)
+   stammdaten: "Stammdaten", zeitbefund: "Zeiterfassung", projekte: "Projekte",
   einsatzsteuerung: "Einsatzsteuerung", audit: "Audit", notifications: "Mitteilungen", erfahrung: "Erfahrung",
   dispoteam: "Dispo-Team", datencenter: "Datencenter", kette: "Ketten", smart: "Aufgaben (Smart)" };
 
