@@ -15,7 +15,7 @@ import { tt } from "../../i18n.js";
 import { uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
-import { UEB_ARTEN, ZUSTAENDE, mitMaengeln, teilMax, uebGrund } from "./materialUebergabe.js";
+import { UEB_ARTEN, ZUSTAENDE, mitMaengeln, teilMax, teilMenge, teilRest, uebGrund } from "./materialUebergabe.js";
 
 const Ic = ({ d }) => <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 const KISTE = "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8";
@@ -36,11 +36,11 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
   const [maengel, setMaengel] = useState("");
   const [foto, setFoto] = useState(null);
   const [busy, setBusy] = useState(false);
-  const fotoRef = useRef(null);
+  const fotoRef = useRef(null); const fotoIdRef = useRef(null);   // rev-mab3 : même fichier → même id d'un essai à l'autre (pas d'orphelin au nouvel essai)
   const t = TEXT[art] || TEXT.voll;
   const menge = Number(b && b.menge) || 0;
   const max = teilMax(menge, draussen);
-  const n = Number(erhalten) || 0;
+  const n = teilMenge(erhalten);
   const fehlt = uebGrund({ art, menge, draussen, erhalten, grund, zustand, maengel });
   const name = (artikel && artikel.name) || (b && b.artikelId) || "";
 
@@ -54,7 +54,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
     setBusy(true);
     try {
       let fotoId = null;
-      if (foto) { fotoId = "matan-" + uid(); await saveFile(fotoId, foto); }
+      if (foto) { const g = fotoIdRef.current; fotoId = g && g.foto === foto ? g.id : "matan-" + uid(); fotoIdRef.current = { foto, id: fotoId }; await saveFile(fotoId, foto); }
       await onBestaetigen(b.id, maName, { zustand, notiz: grund.trim(), maengel: maengel.trim(), fotoId, fotoName: foto ? foto.name : null,
         annahme: UEB_ARTEN[art], ...(art === "teil" ? { mengeErhalten: n } : {}) });
       toast && toast(art === "voll" ? tt("Empfang bestätigt — alles angenommen ✓")
@@ -82,7 +82,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
           <label className="mx-fld">{tt("Angenommen (Stück)")}
             <input type="number" inputMode="numeric" min="1" max={max} value={erhalten} data-a="teilMenge" autoFocus
               onChange={(e) => setErhalten(e.target.value)} placeholder={"1 – " + max} /></label>
-          <div className="hint" data-a="teilRest">{tt("Abgelehnt (geht zurück)")}: <b>{Math.max(0, draussen - n)}</b></div>
+          <div className="hint" data-a="teilRest">{tt("Abgelehnt (geht zurück)")}: <b>{teilRest(erhalten, menge, draussen)}</b></div>
         </>}
         {art === "ab" && <div className="hint" data-a="abZiel">
           {strittigAuf ? <><Ic d={WARN} /> {`${tt("Transfer")}: ${strittigAuf} → ${(b && b.baustelle) || "—"} · ${tt("Ausgabe in Prüfung")}`}</> : tt("Es geht zurück ins Lager.")}

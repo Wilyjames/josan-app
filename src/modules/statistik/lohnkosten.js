@@ -63,7 +63,7 @@ import { sGet, sSet, DEMO, istTeamModus, istVerweigert } from "../../lib/storage
 import { rechteGeladen, rechteAbonnieren, liveRollen } from "../../lib/rechteSpeicher.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
-import { sortiereRentabilitaet } from "./logic.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
+import { sortiereRentabilitaet } from "./logic.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js"; import { nachLadefenster } from "../../lib/sentinelle.js";   // AUD-D19-G1-004
 
 export const LOHNKOSTEN_KEY = "state:lohnkosten";
 export const LOHNKOSTEN_QK = ["lohnkosten"];
@@ -303,7 +303,7 @@ export function mitLohnkosten(res, agregat) {
     return { ...z,
       lohn: eur2(lohnCt), kosten: eur2(kostenCt), gewinn: eur2(gewinnCt),
       marge: c.erloes > 0 ? Math.round((gewinnCt / c.erloes) * 1000) / 10 : null,
-      defizit: c.erloes > 0 && gewinnCt < 0,
+      defizit: c.erloes > 0 && gewinnCt < 0, kleineGruppe: istKleineGruppe(z.personen, lohnCt),   // mod-statistik 6 (11.11.2026) : C7 — l'avertissement « Kleine Gruppe » se recalcule avec le Lohn posé (il était jugé sur un Lohn à 0)
       // ============================================================
       //  BUGS-947 · S192-1 — `erloesFehlt` SURVIVAIT À SON PROPRE CALCUL.
       //

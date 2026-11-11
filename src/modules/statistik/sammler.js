@@ -802,9 +802,9 @@ export function unterkunftBelegungenAufloesen(positionen = [], einsaetze = []) {
  *  déjà chargés par le hook — aucune I/O ici. */
 export function abgeleiteteKosten({ material, fuelreq, verwaltung, fuhrpark,
   unterkunft, bisMonat = null, unterkunftZuordnungen = [], unterkunftVertraege = [],
-  unterkunftZahlungen = [], tankbelegZuordnung = {}, mitarbeiter = [] } = {}) {
+  unterkunftZahlungen = [], tankbelegZuordnung = {}, mitarbeiter = [], heute = null } = {}) {
   return [
-    ...kostenAusMaterial(material || {}),
+    ...kostenAusMaterial(material || {}), ...kostenAusMietmaterial(material || {}, { heute }),   // LOT A (11.11.2026, Audit D2) : die Mietkosten je (Mietvorgang, Monat) — Ende der Datei
     ...kostenAusKraftstoff(fuelreq || {}, { tankbelegZuordnung }),
     ...kostenAusSchulungen(verwaltung || {}, { mitarbeiter }),
     ...kostenAusEreignissen(fuhrpark || {}),
@@ -935,4 +935,69 @@ function aufZieleTeilen(p, namen = []) {
     baustelle: name, zuordnung: "automatisch",
     anteilVonZielen: n,
   }));
+}
+
+// ============================================================
+//  LOT A · 11.11.2026 · AUDIT STATISTIK D2 — DAS MIETMATERIAL KOMMT IN
+//  KOSTEN & ERLÖSE AN.
+//
+//  BEFUND. 3 Stück × 45 €/Tag × 10 Tage = 1 350 € standen in Material → Miete
+//  und 0 € in der Rentabilität der Baustelle : `kostenAusMaterial` liest
+//  inventar/bewegungen, den Teil `miete` von state:material las niemand.
+//
+//  ENTSCHEID DES KOORDINATORS. Die Mietkosten gehen in Kosten & Erlöse ein —
+//  als ABGELEITETE Position je (Mietvorgang, Monat), gerechnet von DEMSELBEN
+//  Richter wie der Schirm Material → Miete (`kostenImMonat`, material/miete.js :
+//  Tagesmiete am Tag, angefangene Woche im Monat ihres ersten Tags, Pauschale
+//  und Nebenkosten im Monat des Beginns ; Menge × Preis je Stück) :
+//    · Kategorie « material », an der Baustelle des Mietvorgangs ;
+//    · OHNE die Kaution (hinterlegt, nicht ausgegeben) ;
+//    · OHNE stornierte / archivierte Mietvorgänge ;
+//    · ein Monat ohne Kosten gibt keine Position (lieber nichts als 0,00 €).
+//  Die Summe der Monatspositionen eines Mietvorgangs ist sein « Kosten gesamt »
+//  im Schirm Material → Miete, am Cent (Bank lot-a-d2-mietmaterial-…).
+//
+//  DOPPELZÄHLUNG. Hat jemand dieselbe Mietrechnung AUCH von Hand als Kosten
+//  erfasst, kann die Anwendung das nicht wissen — hier wird nichts erraten und
+//  nichts abgeglichen. Die Position SAGT, woher sie kommt (« aus Mietmaterial »
+//  im Namen, `hinweis`, Quelle `material_miete`) ; trifft sie im selben Monat
+//  auf derselben Baustelle denselben Betrag einer anderen Quelle, meldet der
+//  vorhandene Verdacht « doppelt? » (wirtschaft.js#doppelVerdacht) das wie immer.
+//
+//  `heute` : der Berliner Tag, bis zu dem eine offene Miete zählt (Standard :
+//  jetzt). Die id ist stabil (`material:miete:<id>:<JJJJ-MM>`), das Datum auch
+//  (erster Kostentag des Mietvorgangs in diesem Monat) : die Position wächst
+//  mit den Tagen, sie wandert nicht.
+//  AM ENDE DER DATEI, der `import` auch (das Sprachmittel hebt ihn an) :
+//  nichts darüber verschiebt sich.
+// ============================================================
+import { kostenImMonat, mieteMonateVon, mieteHeute, mieteTag, istArchiviert } from "../material/miete.js";
+
+export const MIETE_KOSTEN_HINWEIS = "aus Mietmaterial";
+export function kostenAusMietmaterial(material = {}, { heute = null } = {}) {
+  const liste = Array.isArray(material && material.miete) ? material.miete : [];
+  const stichtag = mieteTag(heute) || (heute ? berlinTag(heute) : "") || mieteHeute();
+  const out = [];
+  for (const m of liste) {
+    if (!m || !m.id || istArchiviert(m)) continue;
+    const beginn = mieteTag(m.beginn);
+    if (!beginn) continue;
+    const name = clean(m.bezeichnung) || "Mietmaterial";
+    for (const monat of mieteMonateVon(m, stichtag).sort()) {
+      const betrag = kostenImMonat(m, monat, stichtag);
+      if (!(betrag > 0)) continue;
+      out.push({
+        id: `material:miete:${m.id}:${monat}`,
+        kategorie: "material",
+        bezeichnung: `Mietmaterial: ${name} (${monat.slice(5, 7)}/${monat.slice(0, 4)}) — ${MIETE_KOSTEN_HINWEIS}`,
+        betrag: r2(betrag),
+        datum: beginn.slice(0, 7) === monat ? beginn : `${monat}-01`,
+        baustelle: clean(m.baustelle) || null,
+        quelle: "material_miete", quelleId: `${m.id}:${monat}`,
+        hinweis: MIETE_KOSTEN_HINWEIS,
+        erstelltRolle: "material", eigen: false, abgeleitet: true,
+      });
+    }
+  }
+  return out;
 }

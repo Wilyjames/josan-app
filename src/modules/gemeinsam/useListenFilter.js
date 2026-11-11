@@ -12,11 +12,11 @@
 //  que la ligne ne sait pas d'elle-même (la liste des Mitarbeiter, …).
 // ============================================================
 import { useCallback, useMemo, useState } from "react";
-import { listePasst, suchKompakt } from "./modulSuche.js";
+import { listePasst, listeAktiv } from "./modulSuche.js";
 
 export function useListenFilter(liste, felder, kontext) {
   const [q, setQ] = useState("");
-  const aktiv = !!suchKompakt(q);
+  const aktiv = listeAktiv(q);
   const passt = useCallback((o) => !aktiv || (o != null && listePasst(felder(o, kontext), q)), [aktiv, felder, kontext, q]);
   const alle = useMemo(() => (Array.isArray(liste) ? liste : []), [liste]);
   const gefiltert = useMemo(() => (aktiv ? alle.filter(passt) : alle), [aktiv, alle, passt]);

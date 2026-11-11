@@ -100,7 +100,7 @@ describe("C · même compteur, sans table de transition", () => {
     expect(b).toEqual(vorher);   // le rattrapage incrémental, non simulé ici, aurait tenu le compteur
   });
 
-  it("⑤ structure : 0 table de transition, 71 déclencheurs ; une autre clé ne pose aucune marque", async () => {
+  it("⑤ structure : 0 table de transition, 72 déclencheurs ; une autre clé ne pose aucune marque", async () => {
     const t = (await neu.query(`select count(*)::int n, count(*) filter (where tgnewtable is not null or tgoldtable is not null)::int tr,
       count(*) filter (where tgtype & 1 = 0)::int instr from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal`)).rows[0];
     // B · 09.11.2026 (audit-decisions, décisions de Wilfrid) : 69 → 71, deux gardes nommées et vérifiées par leur nom :
@@ -115,7 +115,7 @@ describe("C · même compteur, sans table de transition", () => {
     // trg_13_notifv2_ohne_stueck (droits-fuites 20261106120500), trg_16_d4_datei_autor et
     // trg_16_d4_datei_fremd (doku-d123 20261107115100), trg_14n_notation_ma_vorschlag (notation-brett
     // 20261107132500), trg_15y_conf_v1 (ps01 20261107180000), trg_15w_app_state_ln_ma_inhalt (ln-l123 20261107192500).
-    expect(t).toEqual({ n: 71, tr: 0, instr: 1 });
+    expect(t).toEqual({ n: 72, tr: 0, instr: 1 }); expect((await neu.query(`select tgname from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal and tgname = 'trg_98_datei_kopf'`)).rows.length).toBe(1);   // Lot F · 11.11.2026 : 71 → 72, un déclencheur nommé et vérifié par son nom : trg_98_datei_kopf (20261111106100, AFTER, ligne, WHEN key like 'file:%', sans table de transition — tient la tête des pièces, ne bloque jamais une écriture)
     expect((await neu.query(`select tgname from pg_trigger where tgrelid = 'public.app_state'::regclass and not tgisinternal
       and tgname in ('trg_05_journal_nur_anhaengen', 'trg_18b_app_state_nachtrag_archiv') order by tgname`)).rows.map((r) => r.tgname))
       .toEqual(["trg_05_journal_nur_anhaengen", "trg_18b_app_state_nachtrag_archiv"]);

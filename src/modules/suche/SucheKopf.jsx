@@ -22,7 +22,7 @@ export default function SucheKopf({ modulId, quellen, views, view, beimZiel = nu
     let uhr = null;
     const anwenden = () => {
       const z = zielNehmen(view);
-      if (!z) return;
+      if (!z) return;   if (uhr) { clearTimeout(uhr); uhr = null; }   // rev-suche 1 : une nouvelle cible arrête la poursuite de l'ancienne (sinon elle courait encore, démontage compris)
       if (beim.current) { try { beim.current(z); } catch { /* l'écran reste tel quel */ } }
       let n = 0;
       const versuch = () => {

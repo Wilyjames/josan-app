@@ -18,3 +18,28 @@ export function monatsBereich(jetzt, keys = [], { zurueck = 11, vor = 1, hoechst
   if (bis - von + 1 > hoechstens) { von = Math.max(von, n0 - (hoechstens - 1 - vor)); bis = Math.min(bis, von + hoechstens - 1); }
   const out = []; for (let n = von; n <= bis; n++) out.push(zuKey(n)); return out;
 }
+
+// ============================================================
+//  11.11.2026 · AUDIT MOD-MA-DESIGN — les huit semaines de « Netto je Woche » (six passées, celle-ci, la suivante).
+//  Une semaine va de SON lundi 00:00 au lundi suivant 00:00, par date calendaire — jamais « + 7 × 24 h » : la semaine
+//  du passage à l'heure d'été n'a que 167 h, et le lundi d'après (29.03.2027) tombait dans la barre de la semaine d'avant.
+//  Banc : __tests__/audit1111-wochenbalken-zeitumstellung.test.js.
+// ============================================================
+import { isoDay, isoWeek } from "../../../lib/dates.js";
+
+export function wochenRaster(jetzt) {
+  const mo = new Date(jetzt); mo.setHours(0, 0, 0, 0); mo.setDate(mo.getDate() - ((mo.getDay() + 6) % 7));
+  const f = [];
+  for (let k = -6; k <= 1; k++) {
+    const d = new Date(mo); d.setDate(d.getDate() + k * 7);
+    const e = new Date(d); e.setDate(e.getDate() + 7);
+    f.push({ key: isoDay(d), kw: String(isoWeek(d)), von: d.getTime(), bis: e.getTime(), v: 0, plan: 0, cur: k === 0 });
+  }
+  return f;
+}
+
+/** La semaine du graphique où tombe `date` ; null hors des huit semaines ou sans date. */
+export function wocheFuer(f, date) {
+  const t = date instanceof Date ? date.getTime() : NaN;
+  return (f || []).find((x) => t >= x.von && t < x.bis) || null;
+}

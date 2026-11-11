@@ -12,9 +12,9 @@ import React from "react";
 /** Les `<option>` passés en enfants, lus comme des données. Exportée pour
  *  que le banc juge la lecture elle-même : c'est elle qui porte la promesse
  *  « exactement ce que prend un select ». */
-export function optionenVon(children) {
-  const aus = [];
+export function optionenVon(children, aus = []) {
   React.Children.forEach(children, (k) => {
+    if (k && typeof k === "object" && k.type === React.Fragment) { optionenVon(k.props.children, aus); return; }   // revue 11.11 : un Fragment est descendu, comme le fait un <select>
     if (!k || typeof k !== "object" || k.type !== "option") return;
     const p = k.props;   // un élément React porte toujours ses props
     const text = typeof p.children === "string" ? p.children
@@ -114,4 +114,18 @@ export function blattBreite(knopfBreite, inhaltBreite, fensterBreite) {
   const inhalt = inhaltBreite > 0 ? inhaltBreite + ZEILE_ZUGABE : 0;
   const wunsch = Math.max(knopfBreite || 0, inhalt);
   return Math.round(Math.min(wunsch, hoechstens));
+}
+
+// ============================================================
+//  AUDIT gemeinsam 11.11.2026 — LA LIGNE DANS LA VUE. Une longue liste (40 Baustellen) s ouvrait
+//  en haut : la ligne choisie et le curseur du clavier vivaient sous le bord de la feuille. Cette
+//  fonction amene la ligne `z` dans la partie visible de la feuille `n` — elle ne touche QUE le
+//  defilement de la feuille, jamais celui de la page (scrollIntoView ferait bouger l ecran derriere).
+// ============================================================
+export function zeileZeigen(n, z) {
+  if (!n || !z || typeof n.getBoundingClientRect !== "function" || typeof z.getBoundingClientRect !== "function") return;
+  const rn = n.getBoundingClientRect(), rz = z.getBoundingClientRect();
+  const oben = rn.top + (n.clientTop || 0), unten = oben + (n.clientHeight || rn.height);
+  if (rz.top < oben) n.scrollTop -= oben - rz.top;
+  else if (rz.bottom > unten) n.scrollTop += rz.bottom - unten;
 }

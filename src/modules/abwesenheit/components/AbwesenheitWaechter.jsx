@@ -73,7 +73,7 @@ export default function AbwesenheitWaechter({ antraege = [], mitarbeiter = [], a
       }
       await notificationsRepository.raeumeAuf({ praefix: "au-fehlt:", typen: ["au_fehlt"], sollIds: soll });
     }).catch((e) => console.warn("[abwesenheit] AU-Mahnungen", e));
-  }, [aktiv, antraege, mitarbeiter]);
+  }, [aktiv, antraege, mitarbeiter, tor]);   // rev 1111 : `tor` vient d'un useState sans setter — stable, la dépendance ne relance rien
 
   return null;
 }

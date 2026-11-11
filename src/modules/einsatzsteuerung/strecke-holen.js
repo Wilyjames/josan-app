@@ -76,7 +76,7 @@ export async function holenMitQuelle(strecke) {
     const r = await fetch("https://router.project-osrm.org/route/v1/driving/"
       + `${A.lon},${A.lat};${B.lon},${B.lat}?overview=false`);
     const j = await r.json();
-    if (j && j.routes && j.routes[0]) {
+    if (j && j.routes && j.routes[0] && Number.isFinite(j.routes[0].distance)) {
       return { km: Math.round(j.routes[0].distance / 100) / 10,
         quelle: DISTANZ_QUELLE.ROUTE, lage: DISTANZ_LAGE[DISTANZ_QUELLE.ROUTE] };
     }

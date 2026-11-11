@@ -85,7 +85,7 @@ describe("④ l'écran : combobox nommé, sans couleur en dur", () => {
     const html = renderToStaticMarkup(<ModulSuche modulId="fuhrpark" quellen={[]} label="Fuhrpark durchsuchen" platzhalter="Kennzeichen …" />);
     expect(html).toMatch(/role="combobox"/);
     expect(html).toMatch(/aria-label="Fuhrpark durchsuchen"/);
-    expect(html).toMatch(/aria-controls="msuche-fuhrpark-[^"]+-liste"/);
+    expect(html).not.toMatch(/aria-controls=/);   // revue 11.11 (R2) : fermée, la liste n'existe pas — ouverte, rev-gemeinsam-1111/aria-controls-zeigt-auf-etwas
     expect(html).toMatch(/aria-expanded="false"/);
     expect(html).toMatch(/role="status"/);
     expect(html).toMatch(/data-modulsuche="fuhrpark"/);

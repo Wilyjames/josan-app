@@ -26,6 +26,71 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
+    "20261111101000": [
+      "funktion:material_miete_zeilen_an()",
+      "funktion:material_miete_zeilen_schalten(p_ein boolean)",
+      "funktion:material_spiegel_spec()",
+      "koerper:kvs_material_voll(p_alt text, p_neu text, p_version bigint, p_key text)",
+      "koerper:material_miete_zeilen_an()",
+      "koerper:material_miete_zeilen_schalten(p_ein boolean)",
+      "koerper:material_spiegel_spec()"
+    ],
+    "20261111102000": [
+      "funktion:app_state_eigen_eintrag_an(p_key text)",
+      "funktion:app_state_eigen_eintrag_bereiche(p_gk text, p_vor jsonb, p_nach jsonb)",
+      "funktion:app_state_eigen_eintrag_fuegen(p_basis jsonb, p_wert jsonb, p_jetzt jsonb, p_ids text[], p_name text)",
+      "funktion:app_state_eigen_eintrag_nz(p text)",
+      "funktion:app_state_eigen_schreiben_eintrag(p_key text, p_wert text, p_version bigint, p_basis text)",
+      "koerper:app_state_eigen_eintrag_an(p_key text)",
+      "koerper:app_state_eigen_eintrag_bereiche(p_gk text, p_vor jsonb, p_nach jsonb)",
+      "koerper:app_state_eigen_eintrag_fuegen(p_basis jsonb, p_wert jsonb, p_jetzt jsonb, p_ids text[], p_name text)",
+      "koerper:app_state_eigen_eintrag_nz(p text)",
+      "koerper:app_state_eigen_schreiben_eintrag(p_key text, p_wert text, p_version bigint, p_basis text)"
+    ],
+    "20261111106000": [
+      "funktion:dokumente_ma_koepfe_seit(p_marke text)",
+      "funktion:dokumente_wahlkoepfe_seit(p_marke text)",
+      "koerper:dokumente_ma_koepfe_seit(p_marke text)",
+      "koerper:dokumente_wahlkoepfe_seit(p_marke text)"
+    ],
+    "20261111106100": [
+      "constraint:app_state_datei_kopf.app_state_datei_kopf_pkey",
+      "funktion:app_state_datei_kopf_an()",
+      "funktion:app_state_datei_kopf_folgen()",
+      "funktion:app_state_datei_kopf_holen(p_key text, p_version bigint, p_am timestamp with time zone, p_laenge bigint)",
+      "funktion:app_state_datei_kopf_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)",
+      "funktion:app_state_datei_meta_kopf(p_keys text[])",
+      "index:app_state_datei_kopf_pkey",
+      "koerper:app_state_datei_kopf_an()",
+      "koerper:app_state_datei_kopf_folgen()",
+      "koerper:app_state_datei_kopf_holen(p_key text, p_version bigint, p_am timestamp with time zone, p_laenge bigint)",
+      "koerper:app_state_datei_kopf_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)",
+      "koerper:app_state_datei_meta_kopf(p_keys text[])",
+      "recht:app_state_datei_kopf anon",
+      "recht:app_state_datei_kopf authenticated",
+      "recht:app_state_datei_kopf service_role",
+      "spalte:app_state_datei_kopf.am",
+      "spalte:app_state_datei_kopf.groesse",
+      "spalte:app_state_datei_kopf.key",
+      "spalte:app_state_datei_kopf.laenge",
+      "spalte:app_state_datei_kopf.name",
+      "spalte:app_state_datei_kopf.objekt",
+      "spalte:app_state_datei_kopf.sha256",
+      "spalte:app_state_datei_kopf.typ",
+      "spalte:app_state_datei_kopf.version",
+      "tabelle:app_state_datei_kopf",
+      "trigger:app_state.trg_98_datei_kopf"
+    ],
+    "20261111106200": [
+      "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
+      "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    ],
+    "20261111106300": [
+      "funktion:app_state_eigen_lesen_viele(p_wert jsonb)",
+      "koerper:app_state_eigen_lesen_pfade(p_neu jsonb, p_pfade jsonb, p_ids text[], p_regel jsonb)",
+      "koerper:app_state_eigen_lesen_projektion(p_spec jsonb, p_wert jsonb, p_ids text[], p_name text)",
+      "koerper:app_state_eigen_lesen_viele(p_wert jsonb)"
+    ],
     "20261111208000": [
       "funktion:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
       "funktion:chat_nebendaten_an()",

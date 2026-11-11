@@ -136,7 +136,7 @@ describe("S124-4 · le selecteur suit sa ligne, pas son rang", () => {
 
 describe("S124-6 · le refus de la lettre arrive a l'ecran", () => {
   it("le geste est garde, et le motif part dans le champ d'erreur", () => {
-    expect(SRC).toMatch(/try \{\s*\n\s*onPersonAendern\(schreibPlatz, lnwBuchstabeSetzen\(p, e\.target\.value\)\);\s*\n\s*\} catch \(err\) \{\s*\n\s*setFehler\(tt\(err && err\.message \? err\.message : "Unbekannter Fehler"\)\);/);
+    expect(SRC).toMatch(/try \{\s*\n\s*onPersonAendern\(schreibPlatz, \{ lnwBuchstabe: lnwBuchstabeSetzen\(p, e\.target\.value\)\.lnwBuchstabe \|\| "" \}\);\s*\n\s*\} catch \(err\) \{\s*\n\s*setFehler\(tt\(err && err\.message \? err\.message : "Unbekannter Fehler"\)\);/);
   });
 
   it("le harnais montre ce que l'ancienne forme perdait", () => {

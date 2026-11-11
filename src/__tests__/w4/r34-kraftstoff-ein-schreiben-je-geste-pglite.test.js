@@ -27,6 +27,15 @@
 //   ④ la garde du serveur : deux PATCH sur la même version → le second
 //     touche 0 ligne et le client le dit « Kollision » (pas d'écrasement) ;
 //     deux eigen_schreiben sur la même version → le second PT409.
+//
+//  LOT B (11.11.2026) : pour state:fuelreq, base connue, le client appelle
+//  D'ABORD app_state_eigen_schreiben_eintrag (lib/kvEigenEintrag.js) ; ce monde
+//  n'a AUCUN interrupteur (eigen_eintrag AUS, eigen_zeile AUS — exigé en ①) :
+//  la porte neuve y EST l'ancienne, appelée dans la même transaction. Le banc
+//  compte donc TOUT appel non lecteur qui porte la clé (ancienne porte, porte
+//  par entrée, rappel …_zeile du lot 1, PATCH) — aucun n'est ignoré — et les
+//  deux portes du geste sous un seul nom, « teil ». Exigence inchangée :
+//  exactement UNE écriture, réussie.
 //  DONNÉES INVENTÉES.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
@@ -35,6 +44,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, SEED, migrationsListe, spielen, supabaseTischrechte } from "../bugs947/l15/_pglite-dekor.js";
 import { G } from "./_pglite-rest.js";
+import { istLeseRpc } from "../../lib/leseAufrufe.js";
 
 vi.mock("@supabase/supabase-js", async () => (await import("./_pglite-rest.js")).supabaseModul());
 
@@ -47,8 +57,11 @@ const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); 
 const zeile = async () => { const r = await admin("select value, version from public.app_state where key = $1", [KEY]); return { wert: JSON.parse(r[0].value), v: Number(r[0].version) }; };
 const FUEL = { anfragen: [{ id: "alt-1", maId: "ma-1", name: "Anna Muster", status: "angenommen", betragVorschlag: 20, betragFreigegeben: 20 }],
   transaktionen: [], belege: [], chats: [], konten: {}, bewegungen: [], lohnabzuege: [], rueckzahlungen: [] };
-// les écritures de la clé, telles que le réseau les voit
-const schreibungen = () => G.protokoll.filter((p) => p.key === KEY && (p.rpc === "app_state_eigen_schreiben" || (p.tabelle === "app_state" && p.op !== "select")));
+// les écritures de la clé, telles que le réseau les voit : tout appel qui porte la clé et ne lit pas
+const schreibungen = () => G.protokoll.filter((p) => p.key === KEY && (p.rpc ? !istLeseRpc(p.rpc) : p.tabelle === "app_state" && p.op !== "select"));
+// LOT B : les deux portes du GESTE en part comptent sous un seul nom ; tout autre appel garde le sien
+const TEIL_TUEREN = ["app_state_eigen_schreiben", "app_state_eigen_schreiben_eintrag"];
+const ruf = (p) => (TEIL_TUEREN.includes(p.rpc) ? "teil" : p.rpc || p.op);
 const nullZeilen = () => G.protokoll.filter((p) => p.tabelle === "app_state" && p.op === "update" && p.zeilen === 0);
 const refuse = () => G.protokoll.filter((p) => p.key === KEY && p.status >= 400);
 
@@ -98,13 +111,15 @@ afterAll(async () => { vi.unstubAllGlobals(); vi.restoreAllMocks(); if (G.db) aw
 describe("R3.4 · Kraftstoff — un geste, une écriture, même quand le rejeu tombe pendant", () => {
   it("① MA « Anfrage senden » (part) : UNE écriture, aucun 409, la demande est au serveur", async () => {
     G.sub = MA;
+    expect((await admin("select public.app_state_eigen_eintrag_an($1) as eintrag, public.app_state_eigen_zeile_an($1) as zeile", [KEY]))[0],
+      "ce monde : toutes migrations, aucun interrupteur — la porte par entrée EST l'ancienne").toEqual({ eintrag: false, zeile: false });
     const lu = await S.sGet(KEY, null);
     expect(lu.anfragen.map((a) => a.id)).toEqual(["alt-1"]);
     const vor = (await zeile()).v;
     G.protokoll.length = 0;
     const neu = { id: "neu-ma", maId: "ma-1", name: "Anna Muster", status: "eingereicht", betragVorschlag: 31.5 };
     await rejeuPendantLEcriture(() => S.sSet(KEY, { ...lu, anfragen: [...lu.anfragen, neu] }));
-    expect(schreibungen().map((p) => `${p.rpc || p.op}:${p.status}`), JSON.stringify(G.protokoll)).toEqual(["app_state_eigen_schreiben:200"]);
+    expect(schreibungen().map((p) => `${ruf(p)}:${p.status}`), JSON.stringify(G.protokoll)).toEqual(["teil:200"]);
     expect(refuse()).toEqual([]);
     const z = await zeile();
     expect(z.v).toBe(vor + 1);

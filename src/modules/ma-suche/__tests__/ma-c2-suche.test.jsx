@@ -53,7 +53,7 @@ describe("MA-C2 · Suche sur la palette", () => {
   it("④ les gestes de MaSearch sont repris : choisir navigue puis ferme ; Escape ; ↑/↓ + Enter", () => {
     const c2 = lies(join(MODUL, "MaC2Suche.jsx"));
     expect(c2).toContain("const waehle = (r) => { if (!r) return; onNavigate && onNavigate(r.tab, r.ziel); onClose && onClose(); };");
-    expect(c2).toContain('if (e.key === "Escape") onClose && onClose();');
+    expect(c2).toContain('if (e.key === "Escape" && !e.defaultPrevented) onClose && onClose();');   // rev-suche 3 : comme MaSearch (rev-components 4), Échap déjà pris en dessus ne ferme pas
     for (const k of ["ArrowDown", "ArrowUp", "Enter"]) expect(c2).toContain('e.key === "' + k + '"');
   });
   it("⑤ repli : le Tor monte MaSearch quand MQ_SUCHE.blatt est faux ; MaSearch reste entier", () => {

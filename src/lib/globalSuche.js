@@ -146,7 +146,7 @@ export function sucheAlles(q, quellen = {}) {
   for (const s of (Array.isArray(q0.schirme) ? q0.schirme : [])) {
     if (!s || !s.view || !allow.includes(s.view)) continue;
     const name = ohneKlammer(s.label).name;
-    const hay = norm([name, tt(name), s.label, s.gruppe, tt(s.gruppe || "")].filter(Boolean).join(" "));
+    const hay = norm([name, tt(name), s.label, s.gruppe, tt(s.gruppe || ""), s.unter, tt(s.unter || "")].filter(Boolean).join(" "));
     if (hay.includes(query)) add(tt("Bildschirm"), "🧭", tt(name), tt(s.gruppe || ""), s.view, null);
   }
 
