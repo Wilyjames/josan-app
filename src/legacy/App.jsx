@@ -1662,7 +1662,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // (`{tout, keys}`, lib/echtzeitAbgleich.js) ; l'ancienne forme `{key}`
     // reste lue, la relecture ciblée (n°460 ③) l'emploie.
     const refresh=einzelLauf(async(change={})=>{   // W2 P03 (26.10.2026) : une passe à la fois, les demandes pendant une passe fusionnées en une
-      const auftrag=relesenAuftrag(change);const tout=auftrag.tout;const keys=new Set(auftrag.keys);if(tout||auftrag.keys.some(k=>k.startsWith(EVENTLOG_TAG_PRAEFIX)))verlaufScheibenVergessen(); // 26.10.2026 · PERF WP3 : les tranches vives gardées par `verlaufListe` tombent quand un AUTRE poste en écrit une.
+      const auftrag=relesenAuftrag(change);const tout=auftrag.tout;const keys=new Set(auftrag.keys.map(k=>k.replace(/^demo:(?=state:|plan:|app:stammdaten$|chat:|file:|foto:|backup:|geo:|route:)/,"")));if(tout||[...keys].some(k=>k.startsWith(EVENTLOG_TAG_PRAEFIX)))verlaufScheibenVergessen(); // 11.11 (App.jsx:1748, voisin de R24-05) : en démo globale le temps réel annonce demo:<clé> — relue comme <clé> (même liste que storage.js inDemoWelt) · 26.10.2026 · PERF WP3 : les tranches vives gardées par `verlaufListe` tombent quand un AUTRE poste en écrit une.
       // Les semaines font partie du même graphe de données que Material/QR :
       // une modification distante du planning doit donc remplacer la copie
       // React locale, pas seulement invalider un badge.
