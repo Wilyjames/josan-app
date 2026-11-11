@@ -29,8 +29,11 @@ const EXPORTE = [
   { id: "x-2026-09", typ: "DATEV", monat: "2026-09", datei: "DATEV-2026-09.csv", ts: "2026-10-02T08:00:00Z", akteur: "Banc Lohn", status: "aktuell" },
   { id: "x-2026-10", typ: "DATEV", monat: "2026-10", datei: "DATEV-2026-10.csv", ts: "2026-11-02T08:00:00Z", akteur: "Banc Lohn", status: "aktuell" },
 ];
-// Une entrée de la paie qui DEVRAIT avoir son fichier et ne l'a pas : la règle d'avant.
-const OHNE_DATEI = { id: "re:2026-KW40|0", dateiId: null, name: "Rechnung R-77", kategorie: "rechnung", bezug: "Banc-Baustelle", bearbStatus: "bearbeitet" };
+// Une entrée qui DEVRAIT avoir son fichier et ne l'a pas : la règle d'avant.
+// 11.11 rev-datencenter (R2, TRANCHÉ) : la Rechnung confirmée par son seul numéro a un fichier
+// FACULTATIF — elle ne sert plus d'exemple ; une pièce de Personalakte nommée « scan » dont le
+// fichier manque, si (même exigence : une seule reprochée, et c'est elle).
+const OHNE_DATEI = { id: "md:banc-scan-1", dateiId: null, name: "Scan R-77.pdf", kategorie: "ma_dokument", bezug: "Banc-Person", bearbStatus: "bearbeitet" };
 
 describe("PRÜFUNG · Qualität", () => {
   it("les pièces de la décision 28 n'ont pas de fichier (le monde du banc est bien celui de la faute)", () => {
@@ -53,7 +56,7 @@ describe("PRÜFUNG · Qualität", () => {
     reiter.el.props.onClick();
     k = rendern(DokumentPruefung, { dokumente, baustellen: [] });
     const text = k.map((n) => (n.tag === "b" ? textVon(n.el) : "")).join("|");
-    expect(text).toContain("Rechnung R-77");
+    expect(text).toContain("Scan R-77.pdf");
     expect(text).not.toContain("DATEV-2026-09.csv");
     expect(krochen.zustaende[0]).toBe("qualitaet");
   });
