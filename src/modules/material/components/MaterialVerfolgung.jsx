@@ -158,6 +158,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // (retour documenté, l'Ausgabe reste visible). Une seule fois par id.
   const fehlschlagGebucht = useRef(new Set()); const qrRufe = useRef(new Map()); // 27.10.2026 · audit n°7 — les envois en vol du réglage QR (`qrKategorieRuf`)
   useEffect(() => {
+    // BA-05 · E2 : la veille écrit au nom du « System » — seul un rôle qui a le droit d'écrire le Material la déclenche (un Teamleiter en lecture seule n'écrit pas le Fehlschlag)
+    if (!darfIchSchreiben) return;
     for (const b of fehlgeschlageneKandidaten(bewegungen, new Date(), 14)) {
       if (fehlschlagGebucht.current.has(b.id)) continue;
       fehlschlagGebucht.current.add(b.id);
