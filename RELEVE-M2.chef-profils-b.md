@@ -8,7 +8,7 @@ TRAIN 30 EN PROD @b8f4157fed (origin/coord/train-ecrans-5, INFO de A 09:16Z). A.
 |---|---|---|---|---|
 | M2.chef-profils-b | session_01CJuqppcBBg9dJAfBZ2nF4p | Opus 5.5 | m2/chef-profils-b-1111 | chef |
 | M2.p-off-f | session_01CJuqpm2XHfS8WjBXk1UXmv | Opus 5.5 | m2/p-off-f-1111 | merge train 30, rejeu de ses bancs + sondes à l'écran des bloquantes P010-1, P100-06, 046-1 |
-| M2.p-gf-f (puis M2.p-verw-f) | à rouvrir en Opus 5 après la sauvegarde de 01CJuqpmeyXfMtdducMLx3B7 | Opus 5 | m2/p-gf-f-1111 puis m2/p-verw-f-1111 | merge train 30, fin de l'axe F GF, puis axe F Verwaltung |
+| M2.p-gf-f (puis M2.p-verw-f) | session_01CJuqpkuJDVARRMdnpqTZ2k (09:23Z ; ancienne 01CJuqpmeyXfMtdducMLx3B7 archivée, tête 85eb18d60b) | Opus 5 | m2/p-gf-f-1111 puis m2/p-verw-f-1111 | merge train 30, fin de l'axe F GF, puis axe F Verwaltung |
 
 ## Adresses SANS session (archivées ; branche poussée + POINT D'ARRÊT dans le RAPPORT)
 | adresse | tête | point d'arrêt |
