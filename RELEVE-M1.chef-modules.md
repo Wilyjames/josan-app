@@ -4,6 +4,16 @@ Prod à l'écriture : origin/coord/train-ecrans-5 @fddbebab1e (train 30 + expres
 Têtes ci-dessous lues par `git ls-remote origin` à ~10:00Z (les fenêtres vivantes poussent leur WIP final : la tête « sauvé » est dans la colonne état, sinon relire ls-remote).
 Niveau : SENSIBLE = claude-opus-5-5 ; MOINS SENSIBLE = claude-opus-5. Plages de migrations par poste dans la colonne mig.
 
+## 0. SAUVEGARDES REÇUES (09:55–09:57Z ; têtes vérifiées par git ls-remote 09:57Z)
+| adresse | session | sauvé |
+|---|---|---|
+| M1.t-dispoteam | session_013TyqLESZR3YmNmdTD6kKdK | m1/t-dispoteam-hotfix-1111 @d620dbcf30 · a/rev-dispoteam-1111 @ebd16172cc (POINTS D'ARRÊT seuls depuis abaa8e0c9 / 55cf4cfeb ; P037-F3 avec son remplacement exact au RAPPORT ; bus non traités xk2d, 6jiz, iqho, e8tj, 5xhj, 3r0q) |
+| M1.c-lohn1 | session_013TyqLF2ZZMu7qiYqP9W44p | m1/c-lohn1-1111 @c831b03764 — wagon 3 (MAJEURES S1, S3, Z1, N1, N2, chacune derrière un interrupteur AUS) NON rendu : buero.js recompacté sur place, module et bancs hors module NON rejoués (dernier jeu complet 305 / 2911 verts, avant recompactage). À faire d'abord : banc-doublon + sim5-verlauf-spanne-appelants, puis merge fddbebab1e. 7 interrupteurs AUS listés au RAPPORT. P052-4 ouverte |
+| M1.c-material | session_013TyqLEBmRPwdfHkhDpcVj3 | m1/c-material-1111 @4ce178a361 — le WIP CORRIGE une régression du wagon 3 (repository.js:804 : la garde PR-verw-c-01 court-circuitait « QR-Code neu/ändern ») ; banc manquant décrit au RAPPORT ; à rendre AVEC ou AVANT le wagon 3 (9146b55df2) |
+| M1.c-zeit | session_013TyqLGPa8x7ySKVomygU88 | a/rev-zeitbefund-1111 @8d112aa721 · a/rev-abwesenheit-1111 @c23e0c9195 — aucun code changé par la relève ; merge prod NON fait, build NON rejoué ; section « TRANSMISSION §9 » de chaque RAPPORT |
+| M1.t-chat | session_013TyqLJPwmJt6K3UedV224H | a/rev-chat-1111 @0d9b037753 — puis Wilfrid a écrit « Contimu » dans la session : ELLE CONTINUE (ne pas rouvrir t-chat chez M2 tant qu'elle tourne ; collision sinon). À faire d'abord : RENDU n°3 (rev-chat 24-28 + assemblage 31 @32ea67301a, migration 208000 seule) ; contrat pièces jointes de t-serveur non traité |
+| M1.c-einsatz | session_013TyqLGFSUprZvSiM1SjyMZ | sauvegarde demandée par M1 09:56Z ; tête origin a/rev-einsatzsteuerung-1111 @76816d8c6c |
+
 ## 1. Fenêtres VIVANTES à 10:00Z (ordre de sauvegarde envoyé 10:00Z ; délai 10:10Z)
 | adresse | session | branche @tête | point d'arrêt / reste | encore du travail | niveau | bus non traité |
 |---|---|---|---|---|---|---|
