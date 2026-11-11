@@ -39,3 +39,13 @@ Corps : n°, fichier:ligne, texte exact, correction proposée, banc `.rouge` + s
 
 ## 7. Fin d'un passage
 Quand tes 5 parcours sont jugés sur la tête courante : pousse, écris le POINT D'ARRÊT « passage train <n> fini, attend le train suivant », et envoie à ton chef par le bus UN message INFO (`--a M2.chef-preuves`, sujet « COMPTE vNN train <n> ») qui porte seulement le tableau de compte et la tête de ta branche. Ne t'arrête pas avant.
+
+## AVENANT 1 (03:57Z, de M2 et de A)
+1. Aucun commit NEUF avec une ligne `Co-Authored-By` ni un nom de modèle. Rien de poussé n'est réécrit (pas de force-push, pas d'amend d'un commit poussé).
+2. Adresses des RENDU « FAUTE … » : `git show origin/coord/bus-1111:annuaire/A.md` donne, fichier par fichier, la SEULE fenêtre A qui écrit chaque fichier partagé (src/lib, App.jsx, styles.js, roles.js, seed.sql…). Le RENDU va directement à cette adresse.
+3. Leçon de M2.v01 (`origin/m2/v01-1111` @0a7254fa5c : `docs/PREUVES-1111/` et `v01-rejouer.sh`, réutilisable) : sur la candidate, AUCUNE correction fondue n'était fausse ; les rouges sont des corrections sur des branches pas encore fondues. Donc, pour chaque faute, D'ABORD `git merge-base --is-ancestor <hash dit dans groupe-N.md> 2a8b95bc09` :
+   - DANS → le banc doit être vert, sinon ROUVERTE ;
+   - HORS → « PAS DANS CE TRAIN » : note le wagon qui la porte (REPRISE §4) et SIGNALE TOUT DE SUITE au propriétaire (bus) toute correction qui est sur une branche SANS WAGON ou seulement dans une tête WIP « +n » (exemples : P001-4/P001-5 sur a/rev-lib-1111 ; P004-01 part serveur d0d5d7d277 hors du hash vert de corr-g3).
+   - Quand le propriétaire a repris le banc sans « .rouge » dans l'arbre, c'est la REPRISE qui juge ; explique pourquoi le .rouge d'origine reste rouge (exemple P005-05).
+4. Faits de A : R4 n'est pas un rouge du train (fc5acb7ea) ; P029-3 part avec le Lot C ; P061-5 est déjà corrigée (ccd7c8945).
+5. Un train express 30b « hotfix Team CSS » suit juste après le train 30 : deux deltas à rejouer de suite (ton chef te donne les têtes).
