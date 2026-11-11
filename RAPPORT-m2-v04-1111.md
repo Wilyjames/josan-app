@@ -94,3 +94,7 @@ Leçon : chercher aussi par titre (`git log <branche> --grep='P0NN-Fx'`), pas se
 - **P020-F2** : le double c754265266 est sur a/l-revue-b-1111. Wagon porteur = a/l-revue-b-1111. Rectificatif envoyé à A.l-revue-b.
 - P016-F1 (a/fix-lib-3-1111) et P020-F5 (a/l-storage-1111) : aucun double trouvé par titre ; les signalements tiennent.
 Le tableau « AVENANT 1 » ci-dessus se lit avec ces deux corrections.
+
+## AVENANT 2 (04:13Z, de A)
+Les 10 fichiers de banc rouges que A corrige avant le deploy ne touchent aucune faute des parcours 016–020 : aucun n'est dans mes tableaux, rien n'est compté ni routé de ce fait. La tête du train 30 ne sera plus 2a8b95bc09.
+**POINT D'ARRÊT (inchangé)** : passage sur la candidate 2a8b95bc09 fini. À l'INFO « TRAIN 30 en prod @<tête> » : `git merge <tête>` (jamais rebase), `git diff --name-only 2a8b95bc09 <tête>`, rejouer seulement les bancs des fautes dont les fichiers ont changé et les 30 « PAS DANS CE TRAIN » dont le correctif (hash d'origine OU double de même titre) devient ancêtre.
