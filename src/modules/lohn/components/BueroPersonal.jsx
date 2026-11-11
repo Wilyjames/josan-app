@@ -23,7 +23,7 @@ import { useEffect, useMemo, useState } from "react"; import { aufFelderVerworfe
 import EinsatzbereichFeld from "./EinsatzbereichFeld.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // R355 (RETEST R1, #25 6481659420) : lohn stellt Baustelle ↔ Büro HIER um — lohn hat keine Ansicht `stamm`
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import DatumFeld from "../../../components/DatumFeld.jsx";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // paie G6 : « 5,5 » Urlaubstage ne devient plus « 55 »
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro, uid } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
 import { berlinDatum, heuteIso } from "../../../lib/dates.js";
@@ -244,7 +244,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
             <label>{tt("Austritt")}<DatumFeld className="inp" value={form.austritt} disabled={ficheGesperrt} onChange={set("austritt")} /></label>
             <label>{tt("DATEV-PNr.")}<input className="inp" inputMode="numeric" maxLength={5} value={form.datevPersonalnr}
               disabled={ficheGesperrt || !pnr} title={pnr ? tt("DATEV-Personalnummer: 1–5 Ziffern, eindeutig") : tt(DATEV_PNR_RECHT_FEHLT)} onChange={set("datevPersonalnr")} /></label>
-            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<input className="inp" type="number" min="0" max="60" value={form.urlaubTage} disabled={ficheGesperrt} onChange={set("urlaubTage")} /></label>
+            <label>{tt("Urlaubsanspruch (Tage/Jahr)")}<ZahlFeld className="inp" nachkomma={1} min="0" max="60" value={form.urlaubTage} disabled={ficheGesperrt} onChange={set("urlaubTage")} /></label>
           </div>
           {fiche && umstellen && <div style={{ marginTop: 8 }}><span className="fns">{tt("Einsatzbereich")} </span><EinsatzbereichFeld key={fiche.id} ma={fiche} sd={sd} drole={drole} mutiere={mutiere} toast={toast} className="inp" nachher={() => setOffen(null)} /></div>}
           <label className="lbl" style={{ marginTop: 8 }}><input type="checkbox" checked={!!form.nichtAbrechnen} disabled={ficheGesperrt} onChange={set("nichtAbrechnen")} /> {tt("nicht über die App abrechnen (z. B. Test-, System- oder Inhaber-Konto)")}</label>

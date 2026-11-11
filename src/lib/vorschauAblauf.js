@@ -97,10 +97,10 @@
 import { isoDay, dayDate, isoWeek, revDate } from "./dates.js";
 import { weekEinsaetze, geplanteSchicht } from "./woche.js";
 import { clean, slug, namensSchluessel } from "./format.js";
-import { funktionsCode, funktionsKuerzel } from "./funktionen.js";
+import { funktionsCode, funktionsKuerzel, mitStandardFunktion } from "./funktionen.js";
 import { maByName } from "./lohn.js";
 import { qualifikationFuer, scheineFuer } from "./planungsAssistent.js";
-import { maPlanbar } from "../modules/verwaltung/logic.js";
+import { maPlanbar, funktionenVon } from "../modules/verwaltung/logic.js";
 
 const text = (v) => String(v == null ? "" : v).trim();
 
@@ -321,10 +321,10 @@ function tagIso(v) {
  *  chaque vacation. On ne garde que les motifs qui portent une ÉCHÉANCE
  *  (`ablaufAm`) : un `fehlt` et un `pruef` ne sont pas des pièces qui arrivent
  *  à échéance, et leurs règles existent ailleurs. */
-function dokumenteJeStueck(docs, typen, einstellungen, schichten, maId = null) {
+function dokumenteJeStueck(docs, typen, einstellungen, schichten, maId = null, eigene = []) {
   const stuecke = new Map();
   for (const s of schichten) {
-    const lage = maPlanbar(docs, typen, s.funktion ? [s.funktion] : [], s.datum, einstellungen, { maId });   // DROITS-FUITES B2 : la personne
+    const lage = maPlanbar(docs, typen, s.funktion ? [s.funktion] : mitStandardFunktion(eigene), s.datum, einstellungen, { maId });   // DROITS-FUITES B2 : la personne · LOT I (11.11.2026) : Schicht sans fonction = les fonctions inscrites de l'homme, Helfer à défaut — comme la porte (darfEingeplantWerden)
     for (const g of lage.gruende) {
       if (!g || !g.ablaufAm) continue;             // ni « fehlt », ni « pruef »
       const key = `${STUECK_QUELLE.DOKUMENT}|${text(g.dokumentId) || text(g.typName)}`;
@@ -506,7 +506,7 @@ function dossierBauen({ person, stueck, horizont, zweifel }) {
 export function ablaufVorschau({
   weeks = null, sd = null, maDokumente = null, dokumentTypen = null,
   qualis = null, dokumente = null, pflichten = null,
-  jetzt = null, horizontTage = null,
+  jetzt = null, horizontTage = null, maFunktionen = null,
 } = {}) {
   // `Number(null)` VAUT ZÉRO, ET C'EST UN PIÈGE MESURÉ : un appelant qui ne
   // passe pas d'horizon recevait une fenêtre de zéro jour, donc « rien
@@ -636,7 +636,7 @@ export function ablaufVorschau({
     if (Array.isArray(maDokumente) && Array.isArray(dokumentTypen)) {
       const meine = maDokumente.filter((d) => d && !d.deletedAt
         && text(d.mitarbeiterId) === person.maId);
-      stuecke.push(...dokumenteJeStueck(meine, dokumentTypen, sd, person.schichten, person.maId));
+      stuecke.push(...dokumenteJeStueck(meine, dokumentTypen, sd, person.schichten, person.maId, funktionenVon({ id: person.maId, funktionen: person.ma && person.ma.funktionen }, maFunktionen)));
     } else {
       // La source n'a pas répondu : on ne dit pas « aucune pièce n'expire »,
       // et on ne le dit qu'UNE fois pour tout le monde.
