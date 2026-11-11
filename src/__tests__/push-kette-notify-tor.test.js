@@ -36,7 +36,7 @@
 //    depot et rejoue le code qu elles contiennent.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { koerperAb } from "./_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
+// (F22b, 11.11.2026 : `koerperAb` de ./_fenster.js n etait jamais lu ici — import retire.) TRAIN 3 : la borne d une fenetre se derive
 import { readFileSync } from "node:fs";
 
 /** Chemins RELATIFS A CE FICHIER (n°313 : `process.cwd()` dependrait du

@@ -132,7 +132,7 @@ function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {
 
 // ---- sedge:streng — S-EDGE-13 : la valeur de l'interrupteur, lue en TEXTE
 //  (une valeur inattendue vaut AUS, jamais une exception). Pur.
-export function backfillStreng(wert: unknown): boolean {
+function backfillStreng(wert: unknown): boolean {
   const t = typeof wert === "string" ? wert : wert === true ? "true" : "";
   return ["true", "an", "ein", "on", "1"].includes(t.trim().toLowerCase());
 }

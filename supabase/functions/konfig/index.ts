@@ -63,6 +63,7 @@ const DOMAENEN = ["planung", "notifications", "chat", "kraftstoff", "ln", "lohn"
 // EXT-28 (28.10.2026) : un schalter par famille de fichiers, prime sur « dateien »
 // pour sa famille (lib/dateienSpeicher.js dateienModusAus ; #36, Variante a).
 const DATEI_SCHALTER = ["dateien_file", "dateien_foto"];
+const FUNKTION_VERSION = "konfig 2026-11-11.1";   // S-EDGE-14
 
 // ---- s2:rechtUrteil — ein Fehler der Prüfung ist ein NEIN, nie ein Repli.
 function rechtUrteil(antwort: { data?: unknown; error?: unknown }): boolean {

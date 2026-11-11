@@ -9,6 +9,7 @@
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
+import process from "node:process";
 import { transformWithOxc } from "vite";
 
 export const WURZEL = process.env.S_EDGE_WURZEL || path.join(process.cwd(), "supabase", "functions");
