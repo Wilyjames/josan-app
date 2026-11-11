@@ -51,7 +51,7 @@ import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 import UnterkunftUebersicht from "./UnterkunftUebersicht.jsx";
 import UnterkunftHaeuser from "./UnterkunftHaeuser.jsx";
 import UnterkunftZuordnungen from "./UnterkunftZuordnungen.jsx";
-import UnterkunftVertraege from "./UnterkunftVertraege.jsx";
+import UnterkunftVertraege from "./UnterkunftVertraege.jsx"; import UnterkunftBuchhaltung, { WochenBedarfTafel } from "./UnterkunftBuchhaltung.jsx";
 import UnterkunftEntscheidung from "./UnterkunftEntscheidung.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js"; import UnterkunftWoche from "./UnterkunftWoche.jsx"; import BaustellenAdressenPanel from "../../stammdaten/BaustellenAdressenPanel.jsx"; import UnterkunftBedarf, { NeueAnfragen } from "./UnterkunftBedarf.jsx"; /* r363.6 K1-UNTERKUNFT-NAVI : Arbeitssicht Bedarf + Block « Neue Anfragen » */   /* K1 30.10 : KW für KW + zentrales Adressen-Panel */   // EXT-15 : Büro-Personal wohnt nicht auf Montage
 
 export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
@@ -356,7 +356,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           /* 04.09.2026, R7 : les gestes d'argent de cet écran (correction du
              versé, suppression d'une échéance, réouverture d'un contrat)
              consultent la même matrice que l'écran des maisons. */
-          drole={drole} />} {alleGeladen && seg === "woche" && <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{seg === "adressen" && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}{alleGeladen && seg === "bedarf" && <UnterkunftBedarf unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} drole={drole} akteur={akteur} toast={toast} onHaus={oeffneHaus} onNeu={() => { setFokusHaus(null); setSeg("haeuser"); }} onAdressen={() => setSeg("adressen")} />}
+          drole={drole} />}{alleGeladen && seg === "vertraege" && <UnterkunftBuchhaltung unterkuenfte={unterkuenfte} vertraege={vertraege} zahlungen={zahlungen} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />} {alleGeladen && seg === "woche" && <UnterkunftWoche unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{seg === "adressen" && <BaustellenAdressenPanel weeks={weeks} stammdaten={stammdaten || { baustellenAdr }} mutiereStammdaten={mutiereStammdaten} drole={drole} toast={toast} />}{alleGeladen && seg === "bedarf" && <WochenBedarfTafel weeks={weeks} unterkuenfte={unterkuenfte} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} />}{alleGeladen && seg === "bedarf" && <UnterkunftBedarf unterkuenfte={unterkuenfte} zuordnungen={qZ.isSuccess ? zuordnungen : []} weeks={weeks} mitarbeiter={baustellenPersonal(mitarbeiter || [])} baustellenAdr={baustellenAdr} regeln={regeln} drole={drole} akteur={akteur} toast={toast} onHaus={oeffneHaus} onNeu={() => { setFokusHaus(null); setSeg("haeuser"); }} onAdressen={() => setSeg("adressen")} />}
     </div>
   );
 }

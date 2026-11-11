@@ -12,7 +12,7 @@ import { dateLabel } from "../../../lib/dates.js";
 // Kraftstoff-Konto ET se lit ici. Cas DÉRIVÉS, jamais écrits (voir l'en-tête
 // de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
 // fois le même argent sur le salaire).
-import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen } from "../logic.js";
+import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen, anfrageZeitpunkt } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
@@ -159,7 +159,7 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                   <span className="kf-chip orange">{tt(f.grundLabel)}</span>
                 </div>
                 <div className="kf-item-z"><span>🚧 {f.anfrage.zielAdresse || f.anfrage.baustelle || "—"}</span>
-                  <span>📅 {f.anfrage.createdAt ? dateLabel(new Date(f.anfrage.createdAt)) : "—"}</span></div>
+                  <span>📅 {anfrageZeitpunkt(f.anfrage) ? dateLabel(new Date(anfrageZeitpunkt(f.anfrage))) : "—"}</span></div>
                 <div className="kf-lt-akt no-print">
                   {darfRevidieren && <button className="btn-prim fp-einst-btn" data-anker="kraftstoff-rueckzahlung-anfordern" data-id={f.anfrage.id} disabled={!!busy}
                     onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>}

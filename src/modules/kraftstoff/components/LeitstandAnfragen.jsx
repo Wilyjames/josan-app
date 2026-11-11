@@ -12,7 +12,7 @@ import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { fahrerHinweise, hinweisNotiz } from "../fahrerHinweise.js";
 import { tt } from "../../../i18n.js";
-import { euro, clean, tsLabel } from "../../../lib/format.js";
+import { euro, clean, tsLabel } from "../../../lib/format.js"; import { geraeteZeitHinweis } from "../geraeteZeit.js"; import { freigabeQuittung, istOffline } from "../freigabeQuittung.js"; // S-FLOTTE-10b · P063-F5
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
   genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben, anfrageZeitpunkt, freigabeStand, fahrtenDerAnfrage, fahrtenText, fahrtenFreigabeAbweichung } from "../logic.js";
@@ -38,7 +38,7 @@ import { gleicherName } from "../../../lib/format.js";
 // (`state:nachfassen`, domaine `nachfassen`) : ce fichier ne l ecrit jamais
 // dans la demande, il le LIT pour le decideur et l OFFRE a qui pointe.
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
-import NachfassMarke, { useNachfassRegarde } from "../../audit/components/NachfassMarke.jsx";
+import NachfassMarke from "../../audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../../audit/nachfassRegarde.js";
 import { antwortLage } from "../../../lib/antwortzeit.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
 
@@ -184,15 +184,15 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     const fertig = (r) => {
       if (quittiert) return;
       quittiert = true;
-      toast && toast(`✓ ${tt("Angenommen")} — ${euro(r.betragFreigegeben)}`
-        + (r.aufrechnung > 0 ? ` · ${tt("Aufrechnung")} ${euro(r.aufrechnung)} → ${tt("gesendet")} ${euro(r.auszahlung)}` : ""));
-      setModus(null); setBusy(false);
+      const q = freigabeQuittung(r, { offline: istOffline(), tt }); // P063-F5 : hors ligne, rien n'est encore parti
+      toast && toast(q.text);
+      if (q.schliessen) { setModus(null); setBusy(false); }
     };
     try {
       fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung, doppelGrund,
         freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, fahrtenFreigegeben: a.fahrten && a.fahrten.length ? Object.entries(fahrtWahl).filter(([, w]) => +w > 0).map(([schichtId, wege]) => ({ schichtId, wege: +wege })) : null, geschrieben: fertig }));
     } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Freigabe", e); else toast && toast(e.message, "err"); }
-    if (!quittiert) setBusy(false); } finally { laeuftRef.current = false; }
+    if (quittiert) setModus(null); setBusy(false); } finally { laeuftRef.current = false; }
   };
 
   const tuAblehnen = async () => { if (laeuftRef.current) return; laeuftRef.current = true; try {
@@ -308,7 +308,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             : plausi.stufe === "ungewoehnlich" ? "orange" : "grau")}
           title={plausi.punkte.map((p) => "• " + tt(p.grund)).join(String.fromCharCode(10))}>
             {tt(PLAUSI_WORT[plausi.stufe])}</span>}
-        <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
+        <span className="kf-item-d">{tsLabel(a.createdAt)}{geraeteZeitHinweis(a, tt) && <em className="kf-klein" data-anker="kraftstoff.anfrage-geraetezeit">{` · ${geraeteZeitHinweis(a, tt)}`}</em>}</span>
       </div>
       {offen && plausi.punkte.length > 0 &&
         <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
