@@ -38,3 +38,10 @@ Mise à jour de version : le nouveau worker reste en attente de 40 s à plus de 
 
 ## À chaque « TRAIN n en prod »
 `git merge` de la tête (jamais rebase) ; rejouer : vitest des 4 bancs .rouge ; `node scripts/profils-1111/off-f-sonde.mjs --neu-bauen` ; les 3 `off-f-bloq-*.mjs` ; `off-f-passage.mjs`. Vert = faute prouvée corrigée → message au chef.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:47Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 1, bancs cassés : 0.
+- `off-f-01-rechtsseite-ueberschreibt-schale.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
+- `off-f-02-kein-netz-band-safe-area.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `off-f-03-boot-wache-neu-laden-offline.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+- `off-f-04-neue-schale-ohne-ihre-dateien.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
