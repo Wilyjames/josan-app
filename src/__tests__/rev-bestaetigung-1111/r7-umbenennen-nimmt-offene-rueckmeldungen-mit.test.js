@@ -10,7 +10,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
 import { emptyBlock } from "../../lib/woche.js";
-import { rueckRepository, RUECK_KEY } from "../../modules/bestaetigung/repository.js";
+import { rueckRepository, RUECK_KEY, FAELLE_KEY, ERINNER_KEY } from "../../modules/bestaetigung/repository.js";
 import { bestaetigungNamenRepository } from "../../modules/bestaetigung/namenUmhaengen.js";
 import { neueRueckmeldung } from "../../modules/bestaetigung/rueck.js";
 
@@ -36,5 +36,15 @@ describe("A1 · le renommage emporte les retours en attente", () => {
     expect(MEM[RUECK_KEY][1].name).toBe("Ana Alt");                  // un dossier décidé ne se réécrit pas
     const v = await rueckRepository.validieren({ id: r.id, week: woche("Ana Neu"), entschiedenVon: "Dispo" });
     expect(v.angewendet).toEqual(["b0:t2:p0"]);
+  });
+
+  it("F30 · le cas ouvert prend le nom neuf (le clos non) ; la relance est recopiée sous le nom neuf", async () => {
+    MEM[FAELLE_KEY] = [{ id: "f1", tag: TAG, name: "Ana Alt", status: "offen" }, { id: "f2", tag: TAG, name: "Ana Alt", status: "entschieden" }];
+    MEM[ERINNER_KEY] = { [`${TAG}_ana alt`]: ["2026-10-12T08:00:00.000Z"] };
+    await bestaetigungNamenRepository.umhaengen("Ana Alt", "Ana Neu");
+    expect(MEM[FAELLE_KEY].map((f) => f.name)).toEqual(["Ana Neu", "Ana Alt"]);
+    expect(MEM[FAELLE_KEY][0].name_vorher).toBe("Ana Alt");
+    expect(MEM[ERINNER_KEY][`${TAG}_ana neu`]).toEqual(["2026-10-12T08:00:00.000Z"]);
+    expect(MEM[ERINNER_KEY][`${TAG}_ana alt`]).toEqual(["2026-10-12T08:00:00.000Z"]);
   });
 });

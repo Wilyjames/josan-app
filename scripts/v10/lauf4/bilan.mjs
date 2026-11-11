@@ -42,6 +42,7 @@ import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liesDrehbuch, FENSTER, WINTERTAGE, PROFILE, QUELLEN, RACINE } from "./geste-schema.mjs";
+import { dekodieren } from "./liens-format.mjs";
 
 export const LAUF4_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
 export const GATE_SWEEP = join(RACINE, "src", "diagnose", "gate-sweep.json");
@@ -214,6 +215,12 @@ export function liesQuellen({ dir = LAUF4_DIR, drehbuchDir, tage = tageMitWinter
   const { gesten, fehler } = liesDrehbuch(drehbuchDir || join(dir, "drehbuch"));
   const parJour = (muster, leser) => Object.fromEntries(tage.map((t) => [t, leser(join(dir, muster.replace("<jour>", t)))]));
   const registre = (nom) => liesJsonErste([join(dir, nom), join(dirname(dir), nom)]);
+  // Le registre des liens est écrit en forme compacte (liens-format.mjs) : on rend la forme de toujours.
+  const registreLiens = (nom) => {
+    const q = registre(nom);
+    if (!q.inhalt) return q;
+    try { return { ...q, inhalt: dekodieren(q.inhalt) }; } catch (e) { return { fehler: e.message, datei: q.datei }; }
+  };
   return {
     dir,
     tage,
@@ -224,7 +231,7 @@ export function liesQuellen({ dir = LAUF4_DIR, drehbuchDir, tage = tageMitWinter
     vergleich: parJour("VERGLEICH-<jour>.json", liesJson),
     volumen: parJour("VOLUMEN-<jour>.json", liesJson),
     deckung: registre("DECKUNG-PLAN-LAUF-4.json"),
-    liens: registre("LIENS-LAUF-4.json"),
+    liens: registreLiens("LIENS-LAUF-4.json"),
     profile: registre("PROFILE-LAUF-4.json"),
     torModul: torModulKarte(liesJson(gateSweep)),
   };
