@@ -4,7 +4,7 @@
 //  Anhang, Empfehlung (mit Bezug auf den aktuellen Bildschirm), Lesebestätigung.
 //  Das Muster der Maison : `.modal-bg` / `.modal` (Tastenblatt, Datencenter).
 // ============================================================
-import { memo, Profiler, useEffect, useMemo, useRef, useState } from "react";
+import { memo, Profiler, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import ZeitFeld from "../../../components/ZeitFeld.jsx"; // même ligne : les ancres du relevé citent des numéros de ligne
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -26,7 +26,7 @@ import {
 } from "../logic.js";
 import { anwesenheit, statusVon, statusBauen, meinStatusSpeichern, meinStatusAufruf, offeneReaktionen, reaktionsMarken, nurEmojis, zitatBauen, zitatName, mitTagen, schreibtGerade, textTeile, TEAM_FILTER, teamFiltern } from "../modern.js";
 import { schreibtMelden } from "../praesenzSpeicher.js";
-import { useSchreibt, useSichtbar, useLangDruck, useMinute } from "../hooks.js";
+import { useSchreibt, useSichtbar, useLangDruck, useMinute, leisteOeffnen, leisteTippen, zurueckgenommenIds, useAusstehend, feldHoehe } from "../hooks.js";
 import AudioAufnahme from "../audio/AudioAufnahme.jsx";
 import AudioBlase from "../audio/AudioBlase.jsx";
 import { audioSpeichern } from "../audio/audioSpeichern.js";
@@ -44,7 +44,7 @@ const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID ? crypt
 const profilLabel = (d) => (d ? tt(DROLE_LABEL[d] || d) : tt("Disposition"));
 const wer = (k) => tt(anzeigeName(k, (d) => (d ? DROLE_LABEL[d] || d : "")));   // 06.11 : nie die Adresse
 
-const vorschauText = (v) => (v.mein ? tt("Du") + ": " : "") + (v.art ? tt(v.art) + ": " : "") + (v.inhalt || "");
+const vorschauText = (v) => (v.mein ? tt("Du") + ": " : "") + (v.art ? tt(v.art) + ": " : "") + (v.inhalt || (v.art ? "" : tt("Nachricht zurückgenommen")));   // 11.11 (Audit B10) : nie « Du: » ohne etwas dahinter
 
 function KollegeZeile({ k, an, onWahl, status = null, reaktion = null }) {
   const v = k.letzte;
@@ -102,7 +102,7 @@ function GruppeZeile({ an, onWahl, info, tab = false }) {
       <span className="dt-zeile-text">
         {/* 07.11 · Team : le même fil (gruppe:dispo, mêmes membres, mêmes droits), sous le nom voulu par Wilfrid. */}
         <b className="dt-zeile-name">{tab ? tt("Ganzes Team") : tt("Dispo")} <span className="dt-gruppe-marke">{tt("Gruppe")}</span></b>
-        <span className={"dt-zeile-profil dt-vorschau" + (info.ungelesen > 0 ? " dt-neu" : "")}>{v ? (v.fromName ? v.fromName.split(" ")[0] + ": " : "") + (v.text || "") : tab ? tt("Alle in der Disposition sehen alles") : tt("Die ganze Disposition")}</span>
+        <span className={"dt-zeile-profil dt-vorschau" + (info.ungelesen > 0 ? " dt-neu" : "")}>{v ? (v.fromName ? v.fromName.split(" ")[0] + ": " : "") + (v.text || v.titel || "") : tab ? tt("Alle in der Disposition sehen alles") : tt("Die ganze Disposition")}</span>
       </span>
       <span className="dt-zeile-rechts">
         {info.ungelesen > 0 && <span className="dt-zahl" aria-label={info.ungelesen + " " + tt("ungelesen")}>{info.ungelesen > 99 ? "99+" : info.ungelesen}</span>}
@@ -205,7 +205,7 @@ export function TextMitFormat({ text }) {
   });
 }
 
-export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h, quellen, busy, jetzt, mitglieder = null }) {
+export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = null, h, quellen, busy, jetzt, mitglieder = null, zitatWeg = false }) {
   const { onVorschau, onAufgabe, onBezug, onAntwort, onErledigt, onAbsagen, onVerweis } = h;
   const empf = art === "empfehlung";
   const plan = geplant(m, jetzt);
@@ -213,7 +213,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
   // 06.11 · Teil 4.4 : Hover (Desktop) oder Appui long (Telefon) → die Schnellwahl der Reaktionen.
   const [leiste, setLeiste] = useState(false);
   const [mehr, setMehr] = useState(false);
-  const druck = useLangDruck(() => setLeiste(true));
+  const zu = useCallback(() => setLeiste(false), []); const druck = useLangDruck(() => { leisteOeffnen(zu); setLeiste(true); });   // rev B8 : eine neue Leiste schließt die alte
   const reagierbar = !lokal && !plan;
   const reagieren = (e) => { setLeiste(false); setMehr(false); h.onReagieren(m, e); };
   // h2-bis : zurückgenommen — die Blase bleibt, ohne Inhalt, ohne Reaktionen.
@@ -231,7 +231,7 @@ export const Blase = memo(function Blase({ m, mein, kollege, art, ich, lokal = n
       <div className={"dt-blase" + (empf || art === "aufgabe" ? " dt-empf" : "") + (m.dringend ? " dt-dringend" : "") + (plan ? " dt-geplant" : "") + (gross ? " dt-gross" : "")} data-art={art}
         {...(reagierbar ? druck : {})}>
         {mitglieder && !mein && <b className="dt-autor" data-anker="dispoteam.gruppe.autor">{m.fromName || tt("Kollege")}</b>}
-        {m.zitat && <ZitatKarte z={m.zitat} ich={ich} onZiel={h.onZitat} />}
+        {m.zitat && <ZitatKarte z={m.zitat} ich={ich} onZiel={h.onZitat} weg={zitatWeg} />}
         {m.dringend && <span className="dt-dringend-marke">{tt("Dringend")}</span>}
         {art !== "nachricht" && art !== "empfehlung" && art !== "audio" && <div className="dt-art-kopf"><DtIcon name={ART_ICON[art]} groesse={13} />{tt(ART_WORT[art])}
           {art === "erinnerung" && m.sichtbarAb && <span className="dt-art-zeit">{plan ? tt("geplant für") + " " : ""}{datumZeit(m.sichtbarAb)}</span>}</div>}
@@ -300,11 +300,11 @@ const fadenGemessen = (id, phase, dauer) => { try { if (typeof window !== "undef
 const GRIFFE = ["onVorschau", "onAufgabe", "onBezug", "onAntwort", "onErledigt", "onAbsagen", "onVerweis", "onReagieren", "onAntworten", "onZitat", "onNochmal", "onZuruecknehmen"];
 const griffeBauen = (ref) => Object.fromEntries(GRIFFE.map((k) => [k, (...a) => ref.current[k](...a)]));
 
-const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kollege, dispoProfiles, quellen, busy, jetzt, h, konten = null }) {
+const FadenListe = memo(function FadenListe({ eintraege, ausstehend, ich, kollege, dispoProfiles, quellen, busy, jetzt, h, konten = null }) { const weg = zurueckgenommenIds(eintraege);
   return <Profiler id="dispoteam.faden" onRender={fadenGemessen}>
     {eintraege.map(({ tag, m }) => [
       tag && <div key={"t:" + m.id} className="dt-tag" role="separator" data-anker="dispoteam.tag"><span>{tt(tag)}</span></div>,
-      <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege} art={anzeigeArt(m, dispoProfiles, konten)} jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} />,
+      <Blase key={m.id} m={m} mein={istVon(m, ich)} kollege={kollege} art={anzeigeArt(m, dispoProfiles, konten)} jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} zitatWeg={!!(m.zitat && weg.has(m.zitat.id))} />,
     ])}
     {ausstehend.map((a) => <Blase key={a.m.id} m={a.m} mein kollege={kollege} art="nachricht" jetzt={jetzt} ich={ich} h={h} quellen={quellen} busy={busy} lokal={a.zustand} />)}
   </Profiler>;
@@ -322,7 +322,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   useEffect(() => { if (marken) onReaktionenGesehen(marken.split("\n")); }, [marken]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [zitat, setZitat] = useState(null);
   const [emojiOffen, setEmojiOffen] = useState(false);
-  const [ausstehend, setAusstehend] = useState([]);   // 4.1 : die lokale Warteschlange { m, zustand, eingabe }
+  const [ausstehend, setAusstehend] = useAusstehend(kollege.email || kollege.kennung || "");   // 4.1 : die lokale Warteschlange { m, zustand, eingabe } — rev B2 : je Faden, über den Fadenwechsel hinaus
   const [neuUnten, setNeuUnten] = useState(false);
   const fadenRef = useRef(null);
   const untenRef = useRef(true);
@@ -354,7 +354,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
   const verweisMoeglich = !!(quellen && (quellen.data || (quellen.fahrzeuge && quellen.fahrzeuge.length) || (quellen.dokumente && quellen.dokumente.length)));
   const arten = useMemo(() => composerArten(ich.drole).filter((a) => a !== "verweis" || verweisMoeglich), [ich.drole, verweisMoeglich]);
   // Das Feld wächst mit dem Text (eine Zeile bis höchstens sechs) — nie ein Rollbalken für drei Wörter.
-  useEffect(() => { const ta = taRef.current; if (!ta) return; ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 144) + "px"; }, [text]);
+  useEffect(() => { feldHoehe(taRef.current, 144); }, [text]);   // rev : die Höhe nur, wenn sie sich ändert (kein Layout des Fadens je Taste)
   const markiert = useRef(new Set());
 
   // Gelesen beim Öffnen — und für jede Nachricht, die ankommt, solange offen. 06.11 : auch die Antworten auf meine Fragen.
@@ -415,7 +415,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
     const meta = await audioSpeichern(aufnahme.blob, aufnahme);
     const a = audioNachricht(meta);
     const r = await dispoNachrichtenRepository.senden({
-      id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name,
+      id: aufnahme.sendeId || (aufnahme.sendeId = neueId()), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name,   // 11.11 (Audit B4) : dieselbe Aufnahme = dieselbe Id
       an: [{ email: kollege.email, id: kollege.id }], text: a.text, art: a.art, audio: a.audio, dringend, zitat,
     });
     if (r && r.liste) onListe(r.liste);
@@ -427,9 +427,9 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
     if (busy) return;
     const t = text.trim();
     if (art === "verweis" && !verweis) { toast && toast(tt("Verweis wählen"), "warn"); return; }
-    if (!t && !datei && art !== "aufgabe" && art !== "verweis") { toast && toast(tt(art === "frage" ? "Frage eingeben" : "Nachricht eingeben"), "warn"); return; }
+    if (!t && (art === "frage" || !(datei && DATEI_ARTEN.includes(art))) && art !== "aufgabe" && art !== "verweis") { toast && toast(tt(art === "frage" ? "Frage eingeben" : "Nachricht eingeben"), "warn"); return; }
     if ((art === "empfehlung" || art === "aufgabe") && !titel.trim()) { toast && toast(tt(art === "aufgabe" ? "Titel der Aufgabe fehlt" : "Titel der Empfehlung fehlt"), "warn"); return; }
-    if (art === "erinnerung" && !erinTag) { toast && toast(tt("Zeitpunkt der Erinnerung fehlt"), "warn"); return; }
+    if (art === "frage" && new Set(antworten.map((x) => String(x || "").trim()).filter(Boolean)).size < 2) { toast && toast(tt("Zwei bis vier Antworten"), "warn"); return; }   /* 11.11 (Audit B9) : nie still « Ja / Nein » an Stelle der getippten Antworten */ if (art === "erinnerung" && !erinTag) { toast && toast(tt("Zeitpunkt der Erinnerung fehlt"), "warn"); return; }
     setBusy(true);
     try {
       const an = art === "erinnerung" && fuerMich ? [{ email: ich.email, id: ich.kontoId }] : [{ email: kollege.email, id: kollege.id }];
@@ -539,7 +539,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           <StatusText status={kStatus} klasse="dt-g-statustext" />
         </div>
       </header>
-      <div className="dt-faden" aria-live="polite" ref={fadenRef} onScroll={onScroll}>
+      <div className="dt-faden" aria-live="polite" ref={fadenRef} onScroll={onScroll} onPointerDownCapture={leisteTippen}>
         {msgs.length === 0 && <div className="dt-faden-leer">
           <TeamAvatar email={kollege.email} name={name} online={kollege.online} groesse="xl" />
           <b className="dt-leer-t">{tt("Euer Gespräch beginnt hier")}</b>
@@ -552,7 +552,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
       {kollege.ehemalig ? <p className="dt-composer dt-nur-lesen" data-anker="dispoteam.nur-lesen">{tt("Nicht mehr in der Disposition — dieses Gespräch ist nur noch zu lesen.")}</p> : <div className="dt-composer">
         <div className="dt-arten" role="tablist" aria-label={tt("Art")} data-anker="dispoteam.arten">
           {arten.map((a) => <button key={a} type="button" role="tab" aria-selected={art === a} className={"dt-art" + (art === a ? " an" : "")}
-            onClick={() => setArt(a)} data-anker={"dispoteam.art." + a}><DtIcon name={ART_ICON[a]} groesse={15} />{tt(ART_WORT[a])}</button>)}
+            onClick={() => { setArt(a); if (a !== art) setAudioPhase("bereit"); }} data-anker={"dispoteam.art." + a}><DtIcon name={ART_ICON[a]} groesse={15} />{tt(ART_WORT[a])}</button>)}
         </div>
         {(art === "empfehlung" || art === "aufgabe") && <input className="inp dt-titel" maxLength={TITEL_MAX} placeholder={tt(art === "aufgabe" ? "Titel der Aufgabe" : "Titel der Empfehlung")} value={titel} onChange={(e) => setTitel(e.target.value)} />}
         {art === "empfehlung" && bezug && bezug.view && <label className="dt-bezug-wahl"><input type="checkbox" checked={mitBezug} onChange={(e) => setMitBezug(e.target.checked)} /><span>{tt("Bezug auf diesen Bildschirm")}: <b>{tt(bezug.titel || bezug.view)}</b></span></label>}
@@ -562,7 +562,7 @@ function Gespraech({ ich, kollege, dispoMsgs, dispoProfiles, onListe, toast, bez
           {antworten.map((a, i) => <input key={i} className="inp" maxLength={40} value={a} aria-label={tt("Antwort") + " " + (i + 1)}
             onChange={(e) => setAntworten(antworten.map((x, j) => (j === i ? e.target.value : x)))} />)}
           {antworten.length < ANTWORTEN_MAX && <button type="button" className="dt-art" onClick={() => setAntworten([...antworten, ""])}><DtIcon name="plus" groesse={14} />{tt("Antwort")}</button>}
-          {antworten.length > 2 && <button type="button" className="dt-art" onClick={() => setAntworten(antworten.slice(0, -1))}>−</button>}
+          {antworten.length > 2 && <button type="button" className="dt-art" onClick={() => setAntworten(antworten.slice(0, -1))} aria-label={tt("Antwort entfernen")}>−</button>}
         </div>}
         {art === "erinnerung" && <div className="dt-felder"><label>{tt("Am")}<DatumFeld className="inp" value={erinTag} onChange={(e) => setErinTag(e.target.value)} /></label>
           <label>{tt("Um")}<ZeitFeld className="inp" value={erinZeit} onChange={(e) => setErinZeit(e.target.value)} /></label>
@@ -660,7 +660,7 @@ export default function DispoTeamPanel({ ich = NIEMAND, dispoProfiles, dispoMsgs
   if (start !== startAlt) { setStartAlt(start); if (start) setGewaehlt(em(start)); }
   useEffect(() => {
     if (modus === "tab") return undefined;   // 07.11 · Team : un onglet ne se ferme pas
-    const f = (e) => { if (e.key === "Escape" && !e.defaultPrevented) onClose(); };
+    const f = (e) => { if (e.target && e.target.closest && e.target.closest("textarea,.dt-composer input")) return; if (e.key === "Escape" && !e.defaultPrevented) onClose(); };   // 11.11 (Audit B12) : Escape im Entwurf schließt das Fenster nicht
     window.addEventListener("keydown", f);
     return () => window.removeEventListener("keydown", f);
   }, [onClose, modus]);

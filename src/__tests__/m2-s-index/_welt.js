@@ -24,10 +24,10 @@ export const KONTEN = Object.freeze({
 export const eigeneMigrationen = () => migrationsListe().filter((f) => f.startsWith(PLAGE));
 
 /** La base « avant » : tout le dépôt sauf la plage, seed, trois comptes. */
-export async function basisOhnePlage() {
+export async function basisOhnePlage({ ohne = [] } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
   await db.exec(DECOR);
-  for (const f of migrationsListe()) if (!f.startsWith(PLAGE)) await spielen(db, f);
+  for (const f of migrationsListe()) if (!f.startsWith(PLAGE) && !ohne.some((p) => f.startsWith(p))) await spielen(db, f);
   await db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(db);
   await db.query("insert into public.mitarbeiter (name, source_key) values ($1, $2)", [KONTEN.ma.name, KONTEN.ma.maId]);

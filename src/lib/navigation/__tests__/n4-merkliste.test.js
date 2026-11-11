@@ -101,7 +101,7 @@ describe("N4 · étage 2 : la coque, le menu, la loupe", () => {
   it("ouvrir un favori ou un récent relit son adresse (donc `go`)", () => {
     expect(APP).toMatch(/const ortOeffnen=\(pfad\)=>\{const a=adresseLesen\(pfad\);/);
     expect(APP).toMatch(/onClick=\{\(\)=>\{ortOeffnen\(f\.pfad\);setMenuOpen\(false\);\}\}/);
-    expect(LUPE).toMatch(/onClick=\{\(\) => \{ onOrt\(e\.pfad\); onClose && onClose\(\); \}\}/);
+    expect(LUPE).toMatch(/data-pfad=\{e\.pfad\} onClick=\{zumOrt\}/); expect(LUPE).toMatch(/const zumOrt = \(ev\) => \{ const pfad = ev\.currentTarget\.dataset\.pfad; einmal\(\(\) => onOrt\(pfad\)\); \};/); expect(LUPE).toMatch(/if \(gewaehltRef\.current\) return; gewaehltRef\.current = true; los\(\); setTimeout\(\(\) => onClose && onClose\(\), 350\);/);   // P030-5 : une seule fois, puis la loupe se ferme
   });
 
   it("l'étoile dit son état et porte son ancre", () => {
