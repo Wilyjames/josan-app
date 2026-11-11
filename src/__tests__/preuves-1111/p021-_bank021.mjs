@@ -1,0 +1,97 @@
+// ============================================================
+//  PARCOURS 021 (11.11.2026) — LE HARNAIS DES BANCS D'ÉCRAN.
+//  Build de prod RÉEL (vite, URL Supabase factice), monde de banc local
+//  (scripts/r33/boot-bank : PGlite + toutes les migrations + PgRest),
+//  Chromium avec tout réseau coupé hors 127.0.0.1, compte « einsatzleiter ».
+//  Lancé en processus fils par les bancs *.rouge.test.js de ce dossier :
+//    TZ=UTC node src/__tests__/parcours-021-1111/_bank021.mjs <szenario>
+//  (TZ=UTC : welt.mjs compte ses lundis en millisecondes ; sous Europe/Berlin
+//  les semaines d'après le 25.10 tombent un dimanche. Le NAVIGATEUR, lui,
+//  vit en Europe/Berlin.) Dernière ligne : `ERGEBNIS <json>`. Code 2 = banc cassé.
+// ============================================================
+import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import os from "node:os";
+import { chromium } from "playwright";
+import { weltBauen, KONTEN, PASSWORT } from "../../../scripts/r33/boot-bank/welt.mjs";
+import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
+
+const SZENARIO = process.argv[2];
+const ROOT = process.cwd();
+const DIST = path.join(process.env.BANK_TMP || os.tmpdir(), "parcours021-dist");
+const FAKE = "https://bank.supabase.co"; const HOST = "bank.staging.localhost";
+const kaputt = (w, e) => { console.error(`BANK KAPUTT (${w}): ${e && e.message ? e.message : e}`); process.exit(2); };
+const warten = (ms) => new Promise((r) => setTimeout(r, ms));
+
+try {
+  if (!fs.existsSync(path.join(DIST, "index.html"))) {
+    Object.assign(process.env, { VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" });
+    const { build } = await import("vite");
+    const base = (await import(path.join(ROOT, "vite.config.js"))).default;
+    const cfg = typeof base === "function" ? base({ command: "build", mode: "production" }) : base;
+    await build({ ...cfg, configFile: false, root: ROOT, logLevel: "error", build: { ...cfg.build, outDir: DIST, emptyOutDir: true } });
+  }
+} catch (e) { kaputt("build", e); }
+
+const MIME = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webmanifest": "application/manifest+json", ".wasm": "application/wasm", ".pdf": "application/pdf" };
+const server = http.createServer((req, res) => {
+  const p = decodeURIComponent(new URL(req.url, "http://x").pathname); let f = path.join(DIST, p);
+  if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
+  res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream", "cache-control": "no-store" }); res.end(fs.readFileSync(f));
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const APP = `http://${HOST}:${server.address().port}/`;
+let db; try { ({ db } = await weltBauen({})); } catch (e) { kaputt("welt", e); }
+const konto = KONTEN.find((k) => k.drole === "einsatzleiter");
+const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
+const browser = await chromium.launch({ args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] }).catch((e) => kaputt("chromium", e));
+const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, serviceWorkers: "block", locale: "de-DE", timezoneId: "Europe/Berlin" });
+await ctx.routeWebSocket(/.*/, (ws) => { ws.onMessage((roh) => { let m; try { m = JSON.parse(String(roh)); } catch { return; }
+  const arr = Array.isArray(m); const [jr, ref, topic, event, payload] = arr ? m : [m.join_ref, m.ref, m.topic, m.event, m.payload];
+  const antwort = (resp) => ws.send(JSON.stringify(arr ? [jr, ref, topic, "phx_reply", { status: "ok", response: resp }] : { join_ref: jr, ref, topic, event: "phx_reply", payload: { status: "ok", response: resp } }));
+  if (event === "phx_join") antwort({ postgres_changes: ((payload && payload.config && payload.config.postgres_changes) || []).map((c, i) => ({ ...c, id: i + 1 })) });
+  else if (event === "heartbeat" || event === "access_token" || event === "phx_leave") antwort({}); }); });
+const fremd = [];
+await ctx.route("**/*", async (route) => { const r = route.request(); const url = r.url();
+  if (url.startsWith(APP.slice(0, -1))) return route.continue();
+  if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 80)); return route.abort(); }
+  let a; try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
+  return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body }); });
+const page = await ctx.newPage();
+const fehler = []; page.on("pageerror", (e) => fehler.push(String(e.message).slice(0, 200)));
+
+const anmelden = async () => {
+  await page.goto(APP, { waitUntil: "load" }); await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  await page.getByText("Disposition", { exact: true }).first().click();
+  await page.fill("input[type=email]", konto.email); await page.fill("input[type=password]", PASSWORT);
+  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  await page.waitForSelector("nav.side-nav", { timeout: 120000 }); await warten(3000);
+};
+const menue = async (name) => { const ok = await page.evaluate((n) => { const el = [...document.querySelectorAll("nav.side-nav *")].find((e) => e.children.length === 0 && e.textContent.trim() === n);
+  if (!el) return false; (el.closest("button,a,[role=button],li") || el).click(); return true; }, name); if (!ok) throw new Error("menu: " + name); await warten(2500); };
+const reiter = async (name) => { await page.locator(`:text-is("${name}"):visible`).first().click(); await warten(3500); };
+const kpis = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll(".dispo-cockpit .kpis > *")].map((k) => {
+  const t = k.innerText.split("\n").map((s) => s.trim()).filter(Boolean); return [t.find((s) => /[A-Za-zÄÖÜäöü]{3}/.test(s)) || "?", t.find((s) => /^[\d:]+$/.test(s)) || "?"]; })));
+
+const SZENARIEN = {
+  // Cockpit ⇄ Lage ⇄ Wochenbilanz, la même semaine, le même jour.
+  async cockpit() {
+    await anmelden();
+    const lage = await page.evaluate(() => { const h = document.querySelector('[data-anker="start.heute"]'); return h ? h.innerText.replace(/\s+/g, " ") : null; });
+    await menue("Disposition"); await reiter("Wochenbilanz");
+    const bilanz = await page.evaluate(() => { const t = document.body.innerText; const g = (w) => (new RegExp("([\\d:]+)\\s*\\n\\s*" + w).exec(t) || [])[1] || null;
+      return { schichten: g("SCHICHTEN"), netto: g("NETTO-STUNDEN"), mittwochImPlan: /\nMITTWOCH\n/.test(t) }; });
+    await reiter("Cockpit");
+    const k = await kpis();
+    const heuteListe = await page.evaluate(() => { const t = document.querySelector(".dispo-cockpit").innerText; const a = t.search(/HEUTE IM EINSATZ/i), b = t.search(/WARNUNGEN & KONFLIKTE/i);
+      return a < 0 ? null : t.slice(a, b > a ? b : a + 300).replace(/\s+/g, " ").trim(); });
+    const roheIds = await page.evaluate(() => (document.querySelector(".dispo-cockpit").innerText.match(/\d\d\.\d\d-\d\d\.\d\d\.\d\d_\d+_\d+_\d+/g) || []));
+    return { lage, bilanz, kpis: k, heuteListe, roheIds };
+  },
+};
+
+let ergebnis;
+try { if (!SZENARIEN[SZENARIO]) throw new Error("szenario inconnu: " + SZENARIO); ergebnis = await SZENARIEN[SZENARIO](); }
+catch (e) { await browser.close(); server.close(); await db.close(); kaputt("szenario", e); }
+await browser.close(); server.close(); await db.close();
+if (fremd.length) kaputt("réseau", "requêtes vers l'extérieur : " + fremd.slice(0, 3).join(" "));
+console.log("ERGEBNIS " + JSON.stringify({ ...ergebnis, pageerror: fehler }));
+process.exit(0);
