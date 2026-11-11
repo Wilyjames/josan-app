@@ -15055,8 +15055,8 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .wm-linien .wm-card.wm-storniert .wm-zeit{text-decoration:line-through}
 .wm-k1{display:flex;align-items:center;gap:6px;padding:6px 8px 3px;min-width:0}
 .wm-linien .wm-k1 .wm-spur{flex:0 0 auto;width:18px;height:18px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;font-size:var(--fs-3xs);font-weight:800}
-.wm-zeit{font-size:var(--fs-sm);font-weight:700;color:${C.ink};white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.wm-marke{margin-left:auto;flex:0 0 auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:${C.red};color:${C.card};font-size:var(--fs-3xs);font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.wm-zeit{font-size:var(--fs-sm);font-weight:700;color:${C.ink};white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 0 auto}
+.wm-marke{margin-left:auto;flex:0 1 auto;overflow:hidden;white-space:nowrap;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:${C.red};color:${C.card};font-size:var(--fs-3xs);font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .wm-k1 .wm-dup{margin-left:auto}
 .wm-linien .wm-k1 .wm-dup,.wm-linien .wm-k1 .wm-del{display:none}
 .wm-linien .wm-card:hover .wm-k1 .wm-dup,.wm-linien .wm-card:hover .wm-k1 .wm-del,.wm-linien .wm-card:focus-within .wm-k1 .wm-dup,.wm-linien .wm-card:focus-within .wm-k1 .wm-del{display:inline-flex}
