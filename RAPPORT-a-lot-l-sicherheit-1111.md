@@ -11,7 +11,7 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
 - Relecture de ma moitié (111000 … 111700) FAITE : 8 verdicts « bon », aucune correction de migration.
 - EN COURS : banc entier (6 tranches) + `npm run build` sur la tête ; puis fusion des corrections de M1.lot-l2
   (`git merge origin/m1/lot-l2-1111` après relecture) ; puis RENDU.
-- Aucune migration posée (registre/jetons.md du bus : tableau « Poses en prod » vide à 04:40Z). Aucun
+- Aucune migration posée (registre/jetons.md du bus : tableau « Poses en prod » vide à 03:50Z). Aucun
   interrupteur basculé. Aucun geste prod/staging.
 
 ## Ce qui est fait dans cette session (M1.lot-l1)
