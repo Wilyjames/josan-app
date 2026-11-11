@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T11:00:25.141Z",
+ "erzeugtAm": "2026-11-11T12:17:28.709Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -13359,7 +13359,7 @@
   "bestaetigungNamenRepository.umhaengen": {
    "modul": "bestaetigung",
    "datei": "src/modules/bestaetigung/namenUmhaengen.js",
-   "zeile": 46,
+   "zeile": 54,
    "art": "rpc",
    "tablesParRpc": {
     "verlauf_anhaengen": [
@@ -13415,15 +13415,12 @@
    ],
    "kv": [
     "state:conf2",
-    "state:erinner"
+    "state:warueck"
    ],
    "kvDeService": [
     "state:eventlog",
     "state:eventlog_archiv_stand",
     "state:eventlog_stand"
-   ],
-   "kvNonResolu": [
-    "src/modules/bestaetigung/namenUmhaengen.js:37"
    ],
    "navigateur": [
     "verlauf:offen"
@@ -13431,18 +13428,18 @@
    "ambigu": [
     "plusieurs tables",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "une écriture dont le relevé ne résout pas la clef : src/modules/bestaetigung/namenUmhaengen.js:37"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ],
    "preuves": {
     "kv:?": {
-     "ecrit": "src/modules/bestaetigung/namenUmhaengen.js:37"
+     "ecrit": "src/lib/verlauf.js:578",
+     "par": [
+      "src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/namenUmhaengen.js:15",
+      "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437"
+     ]
     },
     "kv:state:conf2": {
-     "ecrit": "src/modules/bestaetigung/namenUmhaengen.js:51"
-    },
-    "kv:state:erinner": {
-     "ecrit": "src/modules/bestaetigung/namenUmhaengen.js:42"
+     "ecrit": "src/modules/bestaetigung/namenUmhaengen.js:58"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:709",
@@ -13465,6 +13462,9 @@
       "src/lib/verlauf.js#logEreignisKv@src/lib/verlauf.js:437",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:710"
      ]
+    },
+    "kv:state:warueck": {
+     "ecrit": "src/modules/bestaetigung/namenUmhaengen.js:50"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:1251",
@@ -196483,8 +196483,7 @@
    "ambigu": [
     "plusieurs tables",
     "rpc composite : verlauf_anhaengen écrit app_state, app_state_bereich_override, app_state_datei_kopf, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen",
-    "une écriture dont le relevé ne résout pas la clef : src/modules/bestaetigung/namenUmhaengen.js:37"
+    "table atteinte seulement par un trigger : app_state, app_state_bereich_override, app_state_datei_kopf, app_state_ma_dateiautor, app_state_signal, dokumente_blob_stand, dokumente_kopf_stand, dokumente_kopf_weg, dokumente_kopf_zeile, dokumente_zeilen_stand, eventlog_archiv_marken, kraftstoff_anfrage_nummern, kv_dateien_stand, kv_zeilen, kv_zeilen_form, kv_zeilen_fremd, papierkorb, plan_week_kopie_ersetzt, rechte_katalog, role_permissions, schreib_quittungen"
    ]
   },
   {

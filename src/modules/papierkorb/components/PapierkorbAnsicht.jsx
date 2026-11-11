@@ -29,7 +29,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
   const darfLesen = darfPapierkorbLesen(drole);
   const darfZurueck = darfPapierkorbWiederherstellen(drole); const darfEndgueltig = darfPapierkorbEndgueltigLoeschen(drole);   // QCM K12.8b (Inhaber 30.10.2026) : « bouton « Supprimer définitivement » réservé à l'administrateur », Spiegel der Porte papierkorb_leeren. Auf der bestehenden Zeile, weil LIENS-LAUF-4 vier liens an Zeile 46 dieser Datei ankert (die Verlaufszeile in `zurueck`) — diese Datei bleibt oberhalb davon zeilenneutral
   const qc = useQueryClient();
-  const [grenze, setGrenze] = useState(PAPIERKORB_LIMIT); const q = useQuery({ queryKey: grenze === PAPIERKORB_LIMIT ? PAPIERKORB_QK : [...PAPIERKORB_QK, grenze], queryFn: () => lesen(grenze), enabled: darfLesen, placeholderData: keepPreviousData });   // AUDIT 11.11 ④ : die Liste endete stumm bei 200 — die Tiefe wächst auf Wunsch (derselbe Schlüssel-Anfang : invalidateQueries trifft beide)
+  const [grenze, setGrenze] = useState(PAPIERKORB_LIMIT); const papierkorbQk = [...PAPIERKORB_QK, ...(grenze === PAPIERKORB_LIMIT ? [] : [grenze])]; const q = useQuery({ queryKey: papierkorbQk, queryFn: () => lesen(grenze), enabled: darfLesen, placeholderData: keepPreviousData });   // AUDIT 11.11 ④ : die Liste endete stumm bei 200 — die Tiefe wächst auf Wunsch (derselbe Schlüssel-Anfang : invalidateQueries trifft beide)
   const [laeuft, setLaeuft] = useState(() => new Set()); const imFlug = useRef(new Set()); const sperren = (id) => { if (imFlug.current.has(id)) return false; imFlug.current.add(id); setLaeuft(new Set(imFlug.current)); return true; }; const frei = (id) => { imFlug.current.delete(id); setLaeuft(new Set(imFlug.current)); };   // AUDIT 11.11 ①② : JE ZEILE gesperrt (ein einziger Wert gab A frei, sobald B gedrückt war)
   const zeilen = q.data ? q.data.map(papierkorbZeile) : (q.isError ? [] : null); const gekuerzt = !!q.data && (q.isPlaceholderData || q.data.length >= grenze);   // REVUE R2 : pendant la lecture plus profonde, l'indication reste (le bouton grisé dit « ça charge »)
   const fehler = q.isError ? fehlerKlartext(q.error) : "";   // AUDIT 11.11 ③ : ein deutscher Satz, kein « Failed to fetch »
@@ -102,7 +102,7 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
           läuft und eine Sicherung schreibt — und dass der ausdrückliche Griff
           des Administrators das NICHT tut. Beides gehört zur Zusage. */}
       <p className="muted">{tt("Gelöschte Einträge liegen hier zuerst. Nach 30 Tagen holt sie ein täglicher Lauf heraus und legt sie vorher in eine Sicherung. Der Administrator kann einen Eintrag ausdrücklich endgültig löschen — dieser Griff schreibt keine Sicherung.")}</p>
-      {fehler && <div className="hint orange" role="alert" data-testid="papierkorb-fehler">{fehler} <button type="button" className="btn-ghost sm" data-testid="papierkorb-erneut" disabled={q.isFetching} onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>}
+      {fehler && <div className="hint orange" role="alert" data-testid="papierkorb-fehler">{fehler} <button type="button" className="btn-ghost sm" data-testid="papierkorb-erneut" disabled={q.isFetching} title={q.isFetching ? tt("Lädt …") : ""} onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>}
       {zeilen === null ? <div className="muted">{tt("Lädt …")}</div>
         : zeilen.length === 0 ? (fehler ? null : <div className="muted" data-testid="papierkorb-leer">{tt("Der Papierkorb ist leer.")}</div>)
         : (
@@ -120,16 +120,16 @@ export default function PapierkorbAnsicht({ drole = "", toast = () => {}, lesen 
                   {z.zurueck ? <span className="muted" data-testid="papierkorb-zurueck">{tt("wiederhergestellt")} {wannText(z.zurueck)}</span>
                     : darfZurueck && (
                       <button type="button" className="btn-ghost sm" data-testid="papierkorb-wiederherstellen"
-                        disabled={laeuft.has(z.id)} onClick={() => zurueck(z)}><LinienIcon name="zurueck" size={15} />{tt("Wiederherstellen")}</button>)}
+                        disabled={laeuft.has(z.id)} title={laeuft.has(z.id) ? tt("Wird gespeichert …") : ""} onClick={() => zurueck(z)}><LinienIcon name="zurueck" size={15} />{tt("Wiederherstellen")}</button>)}
                   {/* QCM K12.8b : auch neben einer schon wiederhergestellten
                       Zeile — sie liegt weiter im Papierkorb und zählt für die
                       Frist. Nur der Administrator sieht den Knopf. */}
                   {darfEndgueltig && (
                     <button type="button" className="btn-danger sm" data-testid="papierkorb-endgueltig"
-                      disabled={laeuft.has(z.id)} onClick={() => endgueltigLoeschen(z)}><LinienIcon name="kreuz" size={15} />{tt("Endgültig löschen")}</button>)}
+                      disabled={laeuft.has(z.id)} title={laeuft.has(z.id) ? tt("Wird gespeichert …") : ""} onClick={() => endgueltigLoeschen(z)}><LinienIcon name="kreuz" size={15} />{tt("Endgültig löschen")}</button>)}
                 </div></td>
               </tr>))}
-          </tbody></table></div>)}{gekuerzt && zeilen.length > 0 && <div className="hint" role="status" data-testid="papierkorb-mehr">{tt("Es werden die")} {zeilen.length} {tt("neuesten Einträge gezeigt — ältere liegen noch im Papierkorb.")} <button type="button" className="btn-ghost sm" data-testid="papierkorb-aeltere" disabled={q.isFetching} onClick={() => setGrenze((g) => g + PAPIERKORB_LIMIT)}>{tt("Ältere Einträge laden")}</button></div>}
+          </tbody></table></div>)}{gekuerzt && zeilen.length > 0 && <div className="hint" role="status" data-testid="papierkorb-mehr">{tt("Es werden die")} {zeilen.length} {tt("neuesten Einträge gezeigt — ältere liegen noch im Papierkorb.")} <button type="button" className="btn-ghost sm" data-testid="papierkorb-aeltere" disabled={q.isFetching} title={q.isFetching ? tt("Lädt …") : ""} onClick={() => setGrenze((g) => g + PAPIERKORB_LIMIT)}>{tt("Ältere Einträge laden")}</button></div>}
     </section>
   );
 }
