@@ -21,7 +21,7 @@
 //  compte plus nulle part. Les deux sens sont gelés ici.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
-import { koerperAb } from "../../../__tests__/_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive
+// F22b : `koerperAb` n'était jamais lu (TRAIN 3 : la borne d une fenetre se derive)
 import { readFileSync } from "node:fs";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verwaltungRepository } from "../repository.js";

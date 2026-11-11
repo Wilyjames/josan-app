@@ -486,7 +486,7 @@ export const DOKUMENT_TYPEN_STANDARD = [...DOKUMENT_TYPEN_BASIS, ...PRUEFUNGSSCH
 // ---------- n°403 : la Personalakte, à part ----------
 /** Ce qui, d'un document, ne sert PAS à planifier : le fichier, son nom, la note. */
 const SENSIBEL = ["dateiId", "fname", "notiz"];
-const LEERE_AKTE = () => ({ dokumente: {}, medizinischZugriffe: [] });
+// F22b : l'ancienne LEERE_AKTE n'était plus lue — `akteLesen` rend null hors de portée.
 /** Rend la Personalakte, ou null quand elle est hors de portée (RLS : la ligne
  *  n'est simplement pas rendue — pas un 401, pas une session morte). */
 async function akteLesen() {
