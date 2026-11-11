@@ -21,5 +21,13 @@
 - `scripts/profils-1111/gf-l-sonde.mjs` : la sonde (commande exacte dans chaque JSON, champ `commande`).
 - `scripts/profils-1111/gf-l-lib.mjs` : banc commun des sondes rouges. `gf-l-tableau.mjs` : JSON court + tableau.
 
-## POINT D'ARRÊT
-Série « avant » (2 rôles × 2 tailles × 5 passages) en cours ; ensuite : volume GF (`--ma 300`), tableau complet, routage des 3 fautes sur le bus.
+## POINT D'ARRÊT (11.11 09:15Z, fenêtre archivée sur ordre du chef — quota M2)
+- FAIT : 01–04 routées (ids dans le tableau) ; banc 04 rejoué ROUGE (code 1, 6 550 / 8 478 nœuds) sur le build de banc.
+- MESURÉ : rien de neuf à committer ; la série « avant » (86 MA) était en cours (master 1440 : 3/3 passages, menu 889–1 186 ms, 67 écrans, 6 requêtes « étranger » à expliquer — il en faut 0). Les 3 pires lenteurs ci-dessus restent celles d'un passage.
+- RESTE : série « avant » complète, puis volume GF, tableau dans docs/PROFILS-1111/gf-l.md (fichier pas encore créé), JSON court docs/PROFILS-1111/mesures/gf-l-avant.json, INFO « avant fini » au chef. Limite connue : le monde de banc a 25 semaines, pas 2 ans (welt.mjs fixe les semaines ; à écrire dans gf-l.md).
+- REPRENDRE (local, TZ=UTC) :
+  1. build de banc : `VITE_SUPABASE_URL_STAGING=https://bank.supabase.co VITE_SUPABASE_KEY_STAGING=sb_publishable_bank VITE_MA_SCHLANK=aus npx vite build --outDir $S/dist --emptyOutDir` (le `dist/` du dépôt NE convient PAS : banc cassé, timeout).
+  2. `TZ=UTC node scripts/profils-1111/gf-l-sonde.mjs --dist $S/dist --rollen master,chefin --geraete 1440,390 --laeufe 3 --cpu 4 --ma 86 --json $S/avant-ma86.json` (≈ 4 min par passage, ≈ 50 min).
+  3. `TZ=UTC node scripts/profils-1111/gf-l-sonde.mjs --dist $S/dist --rollen chefin --geraete 1440,390 --laeufe 3 --cpu 4 --ma 300 --json $S/avant-ma300.json`.
+  4. `node scripts/profils-1111/gf-l-tableau.mjs --in $S/avant-ma86.json,$S/avant-ma300.json --json docs/PROFILS-1111/mesures/gf-l-avant.json --md docs/PROFILS-1111/gf-l.md`.
+  5. Au train : merge, rejouer les 4 bancs .rouge et la sonde (`--apres`).
