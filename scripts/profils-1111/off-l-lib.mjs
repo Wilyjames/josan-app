@@ -127,6 +127,8 @@ export async function anmelden(page, rolle) {
   const konto = KONTEN.find((k) => k.drole === rolle);
   if (!konto) throw new Error("rolle " + rolle);
   await page.waitForSelector("input[type=email]", { timeout: 120000 });
+  // l'écran de connexion ouvre l'onglet « Mitarbeiter » : un compte Dispo/bureau y est refusé (« mit keiner Mitarbeiter-Akte verknüpft »)
+  if (konto.drole !== "mitarbeiter") await page.evaluate(() => { const b = [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === "Disposition"); if (b) b.click(); });
   await page.fill("input[type=email]", konto.email);
   await page.fill("input[type=password]", PASSWORT);
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
