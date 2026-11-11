@@ -565,12 +565,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       <td data-label={tt("von")}>{darfIchSchreiben
                         ? <DatumFeld key={`${b.id}:von:${b.von}:${neuZeichnen}`} className="inp cell" defaultValue={b.von}
                           onBlur={(e) => e.target.value !== b.von && periodeSetzen(u, b, "von", e.target.value)} />
-                        : <span className="tnum">{b.von || "—"}</span>}</td>
+                        : <span className="tnum">{datumDe(b.von) || "—"}</span>}</td>
                       <td data-label={tt("bis")}>{darfIchSchreiben
                         ? <DatumFeld key={`${b.id}:bis:${b.bis || ""}:${neuZeichnen}`} className="inp cell" defaultValue={b.bis || ""}
                           title={b.bis ? "" : tt("offen — Ende setzen = Auszug")}
                           onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
-                        : <span className="tnum">{b.bis || tt("offen")}</span>}</td>
+                        : <span className="tnum">{datumDe(b.bis) || tt("offen")}</span>}</td>
                       <td className="no-print">{b.vorlaeufig ? <span className="dim" data-anker="unterkunft.haeuser.karte.belegung-vorlaeufig">⏳ {tt("Wird gespeichert …")}</span> : darfIchSchreiben && (!b.bis && !aufenthaltKuenftig(b, heute())
                         ? <button className="linkbtn" onClick={async () => {
                           try {
@@ -583,7 +583,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                           title={tt("Der Aufenthalt hat noch nicht begonnen — er wird entfernt")}
                           onClick={async () => {
                             const a = await frage({ titel: tt("Aufenthalt entfernen — warum? (Pflicht)"),
-                              text: `${b.name || ""} · ${b.von} → ${b.bis || tt("offen")}`,
+                              text: `${b.name || ""} · ${datumDe(b.von)} → ${datumDe(b.bis) || tt("offen")}`,
                               eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Aufenthalt entfernen") });
                             if (!a || !a.ok || !String(a.text).trim()) return;
                             try {
@@ -619,7 +619,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   </tr></thead><tbody>
                     {stand.zeilen.map((z) => (
                       <tr key={z.monat}>
-                        <td className="tnum" data-label={tt("Monat")}>{z.monat}</td><td className="r tnum" data-label={tt("Soll")}>{euro(z.soll)}</td>
+                        <td className="tnum" data-label={tt("Monat")}>{datumDe(z.monat)}</td><td className="r tnum" data-label={tt("Soll")}>{euro(z.soll)}</td>
                         <td className="r tnum" data-label={tt("Bezahlt")}>{z.ist ? euro(z.ist) : "—"}</td>
                         <td data-label={tt("Stand")}><span className={"wchip " + (z.status === "bezahlt" ? "green" : z.status === "teilweise" ? "amber" : "red")}>
                           {tt(z.status)}</span></td>
@@ -630,7 +630,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 <div className="uk-zahlungen">
                   {u.zahlungen.map((z) => (
                     <span key={z.id} className="wchip slate">
-                      {z.monat}: {euro(z.betrag)} ({z.bezahltAm})
+                      {datumDe(z.monat)}: {euro(z.betrag)} ({datumDe(z.bezahltAm) || "—"})
                       {/* 04.09.2026, R6 : de l'ARGENT ENCAISSÉ. Le rôle décide,
                           le motif est Pflicht, le mois clos refuse. */}
                       {darfIchSchreiben &&
