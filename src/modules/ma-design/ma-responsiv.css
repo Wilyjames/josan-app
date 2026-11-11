@@ -1,0 +1,16 @@
+/* ============================================================
+   HOTFIX-ECRANS-MA (11.11.2026) — ordre de Wilfrid : « vérifie que l'application s'adapte bien à tous les écrans et est
+   responsive, notamment même pour les tablettes et les iPad ». Ce que l'instrument a mesuré rouge côté Mitarbeiter et qui
+   n'appartient à aucun module en propre (banc : HOTFIX-ECRANS-MA/outils/ecrans-ma.mjs). Importé par ma-stil.js.
+   ============================================================ */
+/* PR-ma-f-01 · une saisie sous 16 px fait zoomer Safari (iPhone ET iPad, qui se dit « Macintosh ») au moment où le doigt la
+   touche : la page saute et reste agrandie. Sur un écran tactile, chaque saisie de l'espace Mitarbeiter a au moins 16 px ;
+   à la souris (pointer:fine), rien ne change. Spécificité (0,4,1) : bat .maapp .mx-fld input (0,2,1) et .mam-inp (0,1,0). */
+@media (pointer:coarse){
+  .maapp :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),textarea,select){font-size:max(16px,1em)}
+}
+/* MA-G3 · la recherche de Team (label.mx-team-suche) tombait à 40 px de haut au téléphone : sous la cible tactile de la palette
+   (--mx-ziel, 44 px). Au doigt seulement. */
+@media (pointer:coarse){
+  .maapp .mx-team-suche{min-height:var(--mx-ziel)}
+}

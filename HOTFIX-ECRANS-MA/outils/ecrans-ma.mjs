@@ -141,10 +141,17 @@ const MESSEN = String(function messen(opt) {
   // 2) cibles tactiles < 44 px (écran tactile), la cible = l'élément ou son label/bouton englobant
   if (touch) for (const el of inter) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > se.scrollHeight) continue;
     const h = el.closest("label, button, [role=button]"); const rr = h && h !== el ? h.getBoundingClientRect() : r;
-    const w = Math.max(r.width, rr.width), hh = Math.max(r.height, rr.height);
+    // la zone de toucher élargie par un ::after/::before absolu (palette : width:max(100%,var(--mx-ziel))) compte comme cible
+    const ps = [el, h].filter(Boolean).flatMap((n) => ["::after", "::before"].map((pe) => getComputedStyle(n, pe))).filter((p) => p.content !== "none" && p.position === "absolute" && p.pointerEvents !== "none");
+    const pw = Math.max(0, ...ps.map((p) => parseFloat(p.width) || 0)), ph = Math.max(0, ...ps.map((p) => parseFloat(p.height) || 0));
+    const w = Math.max(r.width, rr.width, pw), hh = Math.max(r.height, rr.height, ph);
     if (w < 43.5 || hh < 43.5) out.klein.push({ el: pfad(el), t: txt(el), w: Math.round(w), h: Math.round(hh) }); }
+  // 2b) saisies sous 16 px sur écran tactile : Safari (iPhone, iPad) zoome la page au toucher
+  out.zoom = touch ? [...root.querySelectorAll("input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]), textarea, select")].filter(sichtbar)
+    .map((el) => ({ el: pfad(el), fs: parseFloat(getComputedStyle(el).fontSize) })).filter((x) => x.fs < 15.5) : [];
   // 3) textes tronqués sans « … » (dépassent leur boîte qui coupe) et textes coupés par un ancêtre qui coupe
   for (const el of blätter) { const cs = getComputedStyle(el);
+    if (el.clientWidth <= 2 || el.clientHeight <= 2) continue;   // masqué pour l'œil, gardé pour le lecteur d'écran (sr-only) : pas une troncature
     if (el.scrollWidth > el.clientWidth + 1 && /(hidden|clip)/.test(cs.overflowX) && cs.textOverflow !== "ellipsis" && !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
       out.gekappt.push({ el: pfad(el), t: txt(el), art: "eigen", sw: el.scrollWidth, cw: el.clientWidth });
     else { const r = el.getBoundingClientRect();

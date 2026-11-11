@@ -39,3 +39,12 @@
   .maapp:has(.mx-team-dk) > .mx-side:not([data-ruhig]):is(:hover,:has(:focus-visible)){transform:none;box-shadow:var(--sp-2) 0 var(--sp-6) color-mix(in srgb,var(--mx-nacht) 35%,transparent)}
   .maapp:has(> .mx-side):has(.mx-team-dk){padding-left:var(--sp-1)}
 }
+/* HOTFIX-ECRANS-MA 11.11 (Wilfrid : « vérifie que l'application s'adapte bien à tous les écrans… notamment les tablettes et les iPad »).
+   Sur un écran TACTILE de 1024 px et plus (iPad et tablette Android en paysage, iPad Pro 12,9" en portrait), le menu retiré de Team
+   ne revenait qu'au SURVOL de son liseré de --sp-1 : au doigt, il n'y a pas de survol, et le Mitarbeiter restait enfermé dans Team
+   (banc : HOTFIX-ECRANS-MA/outils/ecrans-ma.mjs, nav.sichtbarBreit = 4 px sur l'écran chat). Sans survol, le menu reste posé et la
+   colonne lui garde sa largeur, comme sur les autres onglets. La souris (hover:hover) garde le retrait du 09.11. */
+@media (min-width:1024px) and (hover:none){
+  .maapp:has(.mx-team-dk) > .mx-side{transform:none;box-shadow:none}
+  .maapp:has(> .mx-side):has(.mx-team-dk){padding-left:calc(232px + env(safe-area-inset-left, 0px))}
+}
