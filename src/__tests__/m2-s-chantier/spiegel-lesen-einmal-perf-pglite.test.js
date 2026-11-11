@@ -64,10 +64,10 @@ describe("S-CHANTIER-06 · policy de lecture des miroirs : une fois par requête
   }, 240000);
   it("avant : Filter app_state_lesbar(quelle) ligne par ligne ; après : InitPlan, sur les 8 tables", async () => {
     for (const t of Object.keys(TAFELN)) {
-      expect(await plan(alt, "master", t), t).toMatch(/Filter: app_state_lesbar\(quelle\)/);
+      expect(await plan(alt, "master", t), t).toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
       const p = await plan(neu, "master", t);
       expect(p, t).toMatch(/InitPlan/);
-      expect(p, t).not.toMatch(/Filter: app_state_lesbar\(quelle\)/);
+      expect(p, t).not.toMatch(/Filter: (?:\(\(InitPlan \d+\)\.col1 AND )?app_state_lesbar\(quelle\)/);
     }
   }, 120000);
   it("mesure avant/après (master, count(*) sur chaque table) : rapport, sans borne en ms", async () => {

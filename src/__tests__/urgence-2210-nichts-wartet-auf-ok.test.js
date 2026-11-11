@@ -229,7 +229,12 @@ describe("urgence 22.10 · la file règle seule ce qu'elle retenait derrière un
 
 describe("urgence 22.10 · le bandeau", () => {
   it("⑦ en ligne, il ne se lève plus jamais ; hors ligne, une ligne grise sans bouton", () => {
-    expect(LEISTE).toContain("  if (online) return null;");
+    // PR-off-c-01 (11.11) : la garde reste SANS autre condition que le Schalter Standard AUS — absent, en ligne : null.
+    expect(LEISTE).toContain("  if (online && !haltOnline) return null;");
+    expect(LEISTE).toContain("const haltOnline = online && halt.length > 0 && haltOnlineAn();");
+    expect(LEISTE).toContain('const HALT_ONLINE_SCHALTER = "offline_leiste:halt_online";');
+    expect(LEISTE).toContain("return schalterAn(HALT_ONLINE_SCHALTER); } catch { return false; }");
+    expect(LEISTE.match(/haltOnlineAn\(\)/g), "le Schalter n'est lu qu'à un seul endroit").toHaveLength(1);
     expect(LEISTE).not.toContain("if (online && !wartend && !nichtGesendet && !fremd.length) return null;");
     expect(LEISTE).toContain("background: online ? C.amber : C.slate");
     expect(LEISTE, "le bouton n'existe qu'en ligne, donc plus jamais").toContain("{online && wartend > 0 &&");
