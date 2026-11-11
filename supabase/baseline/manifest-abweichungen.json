@@ -504,7 +504,9 @@
       "policy:zuweisungen.konto_gueltig_sperre"
     ],
     "20261111424100": [
+      "funktion:konto_gueltig()",
       "funktion:konto_vor_anfrage()",
+      "koerper:konto_gueltig()",
       "koerper:konto_vor_anfrage()"
     ],
     "20261111424200": [
