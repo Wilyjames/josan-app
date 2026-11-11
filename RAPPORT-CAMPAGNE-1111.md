@@ -1,6 +1,6 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 10:56Z (UTC)** — version 5.1 : aucun compteur n'a bougé ; train 31 pas encore en prod.
+**Mise à jour : 11.11 11:29Z (UTC)** — version 6 : candidate du train 31 PRÊTE (pas déployée) ; postes de M1 repris par M2.
 **Tête de train en prod : `coord/train-ecrans-5` @fddbebab1e = TRAIN 30 (09:06Z) + EXPRESS 30b hotfix Team CSS (09:26Z), index-CpRxIrCa.js, 3 URL à 200** — source : etat/A.md battement 09:43Z (bus @53ca073c3f) ; git origin/coord/train-ecrans-5 @fddbebab1e. Train 30 seul : @b8f4157fed (INFO de A 20261111T091614Z-A-M2-vkla).
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
@@ -58,13 +58,36 @@ Comment lire (une source par colonne) :
 | 30 (EN PROD) | b8f4157fed (push 7e8b6d789 09:05Z « rouges du banc entier levés, matrice state:warueck, registre des sources » ; manifeste b8f4157fed 09:15Z) | EN PROD 09:06Z (INFO de A …-vkla) ; interrupteurs des lots A, B, F restent AUS | candidate 2a8b95bc09 + corrections de A | PROD posées 11.11 09:08Z, code 0 : 20261111101000, 102000, 106000, 106100, 106300, 400000 (400000 en staging 09:07Z). **106200 PAS POSÉE** : « relit toutes les pièces file:% → ce soir hors heures de travail (rappel 19:00Z) » (registre/jetons.md) | aucun inscrit au registre | aucune inscrite au registre |
 | 30b express (EN PROD) | fddbebab1e | 09:26Z (etat/A.md 09:43Z) | hotfix Team CSS a/u-styles-hotfix-1111 @1ec0d6070a | aucune | aucun | aucune |
 | 29 | ac82d59cc9 | déployé le 11.11 vers 00:40Z (REPRISE §1) | [INCONNU] | prod : manifeste à 735 (REPRISE §3) | aucun, tous AUS (REPRISE §7) | admin-accounts v14, notify v10 en staging seulement (REPRISE §7) |
-| 31 | a/train-31-assemblage-1111 | visé 10:30Z (etat/A.md 09:43Z) | montent : u-styles n°3 c53760efc2, u-app2 (créneaux 1 et 2), u-roles n°3 545f9c16bd + rev-koordination d3e00dd524, bloc de 13 wagons sans migration, wagons lib, serveur M2 (s-realtime, s-index, s-komm), rev-unterkunft, t-serveur. Exclus : lot-g, … | dossier A.mig avant toute pose | — | — |
+| 31 (CANDIDATE PRÊTE, PAS EN PROD) | 9c454eceb (rapport @40295b7045, commit 11:25Z), poussée sur origin/coord/train-ecrans-5 | « ~11:20Z » ; aucune INFO « TRAIN 31 en prod » sur le bus ; etat/A.md (battement 09:43Z) : prod = fddbebab1e | 55 fontes + 1 cherry-pick. RETIRÉS (revert -m 1, repartent au 32) : lot-h, rev-fuhrpark, l-woche, rev-unterkunft (r28), s-realtime, c-antraege, rev-rechte, s-komm, s-index, u-app2, rev-notifications, rev-todo, rev-verlauf, rev-ln, lot-d, rev-ma-design. Jamais fondus : lot-g, rev-dispoteam, rev-mateam | apportées, aucune posée : 309000, 310000, 400200 (AUS), 410000, 421000 (S-KOMM-01, AUS) | — | — |
 | 32 | — | — | J, L, C ; lot L : migrations 111000–111400 « réduisent un accès sans interrupteur → pas de prod en l'état » ; lot J 109100 : banc d'écriture AUS exigé | — | — | — |
 
 Wagons rendus par M1 à A avant l'arrêt (10) : etat/M1.md 09:04Z §« Wagons rendus ». INFO « TRAIN 30 en prod @b8f4157fed » : A 09:16Z, relayée par M2.chef-serveur 09:23Z.
 Wagons serveur M2 rendus à A (M2.chef-serveur 09:23Z ; bus …-4sf4, …-0qkx vus dans suivi) : 5 — s-realtime (426000) · s-index (425000, 425100, 425200) · s-paie (420000, tête 12a74a9a2a) · s-edge wagons 1+2 (427000) · s-edge wagon 3 @6deb662096 (427100, remplace la tête). 426100 (s-realtime) écartée, doublon de 427100. s-komm : wagon 1 tête 7e3a266ba1 (INFO au chef, bus …-lev1). Depuis : s-paie wagon 2 (420100, tête 8ff5cb9761, bus …-djep) et wagon 3 (420200 derrière AUS, tête 0b8e3675b4, bus …-yd5i). Aucun wagon M2 en prod.
 VERDICT de A sur le train 31 : 3 wagons M2 ROUGES (s-realtime, s-index, s-komm) — le VERDICT lui-même n'est pas lu ici ; corrigés et rendus de nouveau à A par M2.chef-serveur 10:34Z (bus …-fdmp, …-pbcu) : s-realtime 426200 · s-index banc sim5 ② réécrit @73b251375 · s-komm 423220 @e0ea2b1c4, S-KOMM-16 retirée du wagon et remise en file [DIT, attend le prochain VERDICT].
 À 10:14Z, M2.chef-serveur annonce **12 wagons serveur chez A** (ids bus …-nyle, …-b4om, …-zp8r, …-cefg, …-0qkx, …-v657 URGENT S-KOMM-01, …-8kj7, …-poso, …-lqiv, …-bogm, …-kgwt, …-2hh8) [DIT, ids non relus un à un].
+
+## 3 bis. POSTES DE M1 REPRIS PAR M2 DEPUIS 09:57Z (ordres de Wilfrid 09:50Z « M1 doit transmettre toutes ses fenêtres à M2 », 09:57Z « M2 doit continuer où M1 s'est arrêté », 10:00Z « tout doit être poussé »)
+Sources : etat/M1.md (battements 10:31Z, 10:56Z, 11:27Z) et annuaire/M1.md (11:00Z), tous deux TENUS PAR M2, bus @70fdcf50bf ; relève m1/releve-m1-1111 @b98e0eb1c9 (93 branches, 0 absente, vérifié par M1 10:03Z et A 10:00Z).
+
+**Wagons rendus à A depuis la reprise** (etat/M1.md) :
+| wagon | tête | contenu | état |
+|---|---|---|---|
+| F-L2-2 (lot L, URGENT) | m1/lot-l-f-l2-2-1111 @06c33dbabb → @25771cb124 → @fa80291019 | migration 419500 derrière AUS | rendu 10:01Z ; banc entier en cours, tranche 4/6 code 1 (2 rouges dits hors wagon : r332-spiegel, rollen-inventar-wache ①) |
+| c-lohn1 wagons 3 et 4 | m1/c-lohn1-1111 @20e4055544 | S5, Z2 derrière AUS neufs ; 3866 verts, build 0 | RENDUS (10:56Z) ; reste N4, P052-4 |
+| c-zeit wagon 2 | a/rev-zeitbefund-1111 @042d078f0d | P022-1/2/3 | RENDU (11:27Z) |
+| c-zeit wagon 3 | a/rev-abwesenheit-1111 @4e038fa73b | PR-dispo-c-12, PR-tl-c-03, F22b, PR-gf-c-15 | RENDU (11:27Z) |
+| t-chat | a/rev-chat-1111 @9e86c70f99 | RENDU n°4 | FINI 10:57Z (annuaire/M1.md) |
+| lot L | a/lot-l-sicherheit-1111 @728d0339ff | 111000–111400 derrière 5 AUS ; bancs 36/36, voisins 220/220 | étape 1 finie ; RENDU 17/17 À VENIR |
+Total rendus depuis 09:57Z : **6 wagons** (F-L2-2, c-lohn1 ×2, c-zeit ×2, t-chat), + lot L à venir.
+
+**Postes ouverts chez M2 (7, annuaire/M1.md 11:00Z)** : lot-l1 · lot-j (@6d36d90ffd ; banc AUS 109100 vert 62/62) · lot-k + lot G (K @108f895113, G @d6d52f3e08) · c-lohn1 · lot-c (@5363255fdf ; train 32, en dernier) · c-zeit · c-projekte + c-durch (une session ; ROUVERTES 088-1 et P100-05). Hotfix Team : M2.hotfix-team-css (m1/t-dispoteam-hotfix-1111 @d620dbcf30).
+**Repris par A après le train 31** : c-material, r30a, r28.
+**En attente** (vague 4 de M2 après 20:00Z, ou une place chez A) : c-einsatz, t-mateam, t-dispoteam (suite), c-divers2, r24, r25, r23, r30b, r32, file des modules.
+**Finis (VERDICT seul)** : r29a, r27, lot-h, c-lohn2, r26, r31, c-stat, c-projekte (annuaire/M1.md).
+
+**Règle « tout doit être poussé » (Wilfrid, 10:00Z)** : M2 dit (message 10:58Z) : chef-preuves 2/2 poussées, chef-profils 22/22, chef-serveur 9/10 + s-chantier [DIT]. M2.rapport : HEAD = origin, arbre propre, à chaque mise à jour. Relève de M1 : 93 branches poussées (m1/releve-m1-1111).
+
+**Rouvertes, fait neuf [DIT, bus 20261111T112653Z-…-m1jg]** : M2.v18 RETIRE 088-1 (« faux rouge de mon côté, dist en cache ») et dit P100-05 corrigée (7 verts) ; 086-1 corrigée pareil. Le compte du chef des preuves (10:20Z : 6 ROUVERTES) n'est pas encore refait : je garde 6 jusqu'à son prochain compte.
 
 ## 4. PAR DOMAINE
 
@@ -728,6 +751,7 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 5. CE QUI MANQUE
 
+- **Contradiction (11:28Z)** : RAPPORT-a-train-31-assemblage-1111.md dit « Rien posé, rien déployé, pas de push sur coord/train-ecrans-5 » ; or `git log fddbebab1e..origin/coord/train-ecrans-5` montre les commits du train 31 jusqu'à 40295b7045 sur cette branche. Aucune source ne dit le train 31 déployé : je garde prod = fddbebab1e.
 - **Silence (10:56Z)** : etat/A.md n'a pas bougé depuis le battement 09:43Z (plus de 70 min) ; train 31 « visé 10:30Z », pas d'INFO « TRAIN 31 en prod » sur le bus.
 - **Silence (04:16Z)** : M2 (coordinateur) muet depuis 04:16Z (etat/M2.md, battement 04:16Z ; etat/M1.md 09:04Z le dit aussi). A et M1 ont été arrêtés 04:09–08:24Z et 03:56–08:41Z (limite d'usage de 5 h) ; ils ont repris. Toutes les têtes M2 relevées ici sont antérieures à ~04:22Z.
 - **Branches M2 sans RAPPORT** : m2/s-droits-1111 (@5d65c16154), m2/s-flotte-1111 (encore à la base 2a8b95bc09), m2/p-tl-c, m2/p-lohn-f, m2/p-verw-l ; m2/v18, v19, v20 : aucune branche sur origin. Chef sans branche : M2.chef-serveur.
@@ -749,4 +773,4 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 10:56Z — version 5.1 poussée (compteurs inchangés ; VERDICT train 31 : 3 wagons M2 rouges, corrigés [DIT] ; A sans battement depuis 09:43Z). Prochain pas : INFO « TRAIN 31 en prod » ; 106200 ce soir ; états des profils ; RAPPORT m1/* et a/*. Rapport PAS final.
+11.11 11:29Z — version 6 poussée : candidate du train 31 prête @9c454eceb (rapport @40295b7045), PAS déployée ; section 3 bis (postes M1 repris par M2 : 6 wagons rendus, 7 postes ouverts) ; compteurs inchangés. Prochain pas : INFO « TRAIN 31 en prod » ; nouveau compte des preuves (088-1 retirée ?) ; 106200 ce soir ; états des profils ; RAPPORT m1/* et a/*. Rapport PAS final.
