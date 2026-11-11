@@ -610,6 +610,29 @@ export function unterschreiben(dokument, zonen, {
   const neu = normDokument({ ...d, unterschriften: [...d.unterschriften, eintrag], geaendertAm: txt(zeit) });
   const stand = unterschriftenStand(neu, zonen, { papier });
   if (!stand.vollstaendig) return { dokument: neu, vollstaendig: false, stand };
+  // ------------------------------------------------------------
+  //  l-revue-b (11.11.2026) — ON NE FIGE PAS DEUX FOIS.
+  //
+  //  S057-5 a rouvert, exprès, les zones de LIGNE d'un document déjà figé :
+  //  « un document signé n'est fermé QUE pour les zones du total », et le
+  //  Mitarbeiter arrivé après signe sa ligne dans l'app. Mais le total digital
+  //  est alors ENCORE atteint (`imApp` n'a jamais compté les lignes), et ce
+  //  chemin-ci reprenait son cours : il écrivait une SECONDE étape
+  //  « unterschrieben → unterschrieben · <le nom de la ligne> · In der App von
+  //  allen Zonen unterschrieben », au jour de cette signature-là, et une de
+  //  plus à chaque ligne signée ensuite.
+  //
+  //  Deux raisons de ne pas l'écrire. `DOKUMENT_UEBERGAENGE[Z_UNTERSCHRIEBEN]`
+  //  ne mène qu'à Z_ARCHIVIERT : aucune porte n'accorderait ce pas
+  //  (`zustandPruefen` → `kein_uebergang`). Et le Verlauf est ce que la maison
+  //  lit pour savoir QUI a figé la feuille et QUAND : l'étape de trop le dit
+  //  faux, en nommant le salarié de la ligne à la place de qui a fermé.
+  //
+  //  Le geste, lui, ne se perd pas : la signature de la ligne est dans
+  //  `neu`, et `vollstaendig` reste vrai — le total digital l'est, et le
+  //  dire autrement mentirait dans l'autre sens.
+  // ------------------------------------------------------------
+  if (neu.zustand === Z_UNTERSCHRIEBEN) return { dokument: neu, vollstaendig: true, stand };
   const schritt = { von: neu.zustand, nach: Z_UNTERSCHRIEBEN, am: txt(zeit), wer: eintrag.name,
     grund: "In der App von allen Zonen unterschrieben" };
   return {
