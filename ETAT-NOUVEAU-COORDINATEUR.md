@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:43Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:45Z
 
 **a. Prod** : coord/train-ecrans-5 = `ac82d59cc9`. index-CWKZGTeb.js, 133 fichiers, staging + prod (3 URL à 200), déployé le 11.11 vers 00:40Z = TRAIN 29 (tête ac82d59cc9).
 
@@ -564,7 +564,7 @@ Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 50/50 · parco
 - Dette de banc : bancs DATÉS (dépendent du jour réel) — hotfix-0611 ×2 corrigés le 10.11 ; s1-waechter-uhr-ticken-t23 à confirmer ; scripts/r33/boot-bank/welt.mjs:99-106 compte la semaine en 7×86 400 000 ms (lundis faux après le 25.10 sous TZ Berlin, lot H).
 - **11.11 00:25Z — ordre de Wilfrid : « Sur chaque décision ouverte, tu dois trancher. »** Les 35 points sont tranchés dans `CHEFS-1111/DECISIONS-1111.md` (remplace la liste « POUR WILFRID » ci-dessus). Restent des GESTES de Wilfrid : migrations en prod (sa phrase), interrupteurs en prod, suppression/réécriture de données.
 
-**RENDU À A — 11.11 01:43Z UTC** (signal de Wilfrid : « donne tout à A »). Le coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd est arrêté : aucun train, déploiement, migration ni message après cette ligne. Tout est dans CHEFS-1111/REPRISE-PAR-A-1111.md.
+**RENDU À A — 11.11 01:45Z UTC** (signal de Wilfrid : « donne tout à A »). Le coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd est arrêté : aucun train, déploiement, migration ni message après cette ligne. Tout est dans CHEFS-1111/REPRISE-PAR-A-1111.md (§10 : réponse à l'EXIGENCE DE A) et CHEFS-1111/SAUVEGARDE.md (une ligne par fenêtre).
 <!-- STATUT-FIN -->
 
 ## TRAIN 27+28 DÉPLOYÉ — 10.11.2026, 23:27 (coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd)

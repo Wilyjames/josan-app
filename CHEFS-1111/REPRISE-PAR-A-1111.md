@@ -78,5 +78,12 @@ Pas de secret ni de jeton dans un commit ou un message ; pas d'identifiant de mo
 - Si les fenêtres resteront arrêtées : elles ont dit « je m'arrête » ; relis la tête d'une branche avant de la fondre.
 
 ## 10. REMISE
-Signal de Wilfrid reçu le 11.11 à 01:43Z : « donne tout à A ». Le coordinateur s'arrête : plus de train, plus de déploiement, plus de migration, plus de message aux fenêtres. Outils du coordinateur et des chefs : CHEFS-1111/outils/ (aucun secret ; les scripts des chefs appellent mes sessions et ne servent à A que de modèle).
-RENDU À A — 11.11 01:43Z UTC
+Signal de Wilfrid reçu le 11.11 à 01:43Z : « donne tout à A ». Le coordinateur s'arrête : plus de train, plus de déploiement, plus de migration, plus de message aux fenêtres.
+Ta demande de ~01:35Z (EXIGENCE DE A, 6 points) — réponse honnête :
+1. Sauvegarde continue : sans objet, tout est arrêté ; chaque fenêtre vivante a poussé (TETES-1111.md).
+2. Point d'arrêt normalisé par fenêtre : NON FAIT. L'ordre d'arrêt de Wilfrid (01:22Z, plus d'usage) est tombé avant ta demande ; réveiller 220 fenêtres pour réécrire un fichier aurait désobéi à cet ordre. Les RAPPORT existants ont la forme libre de chaque fenêtre.
+3. Fenêtres archivées : pas rouvertes ; leur point d'arrêt est la ligne du chef dans groupe-N.md. Aucun travail perdu connu.
+4. SAUVEGARDE.md : FAIT (221 fenêtres, une ligne chacune, relu dans git) — avec le bilan franc des branches SANS RAPPORT.
+5. Mes outils et mon état : CHEFS-1111/outils/ (aucun secret). Aucune tranche du banc entier n'était finie : pas de résultat JSON à donner. Mon arbre du train 30 = la branche `claude/coord-trains-27-28-pamhni` @2a8b95bc09, arbre propre.
+6. Condition « RENDU À A » : remplie dans la forme que tu acceptes (RAPPORT, ou « sans rapport » nommé avec sa raison), pas dans la forme idéale du point 2.
+RENDU À A — 11.11 01:45Z UTC
