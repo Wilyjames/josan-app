@@ -55,22 +55,22 @@ const GESTE_BILD = { tippen: "👆", schreiben: "✍️", wischen: "👆", unter
 /** Le parcours vit ici ; l'état d'UNE étape vit dans `Buehne`, remontée à
  *  chaque étape : tout y repart de zéro sans qu'un effet ait à le remettre. */
 export default function TutorialSpieler(props) {
-  const [lauf, setLauf] = useState(() => laufStart(props.kapitel));
+  const [lauf, setLauf] = useState(() => laufStart(props.kapitel)); const [stimme, setStimme] = useState(false); // la voix vaut pour le chapitre, pas pour une étape
   const schluessel = !lauf || lauf.refus ? "refus" : lauf.fertig ? "ende" : "s" + lauf.index;
   // Sur le CORPS de la page : aucun ancêtre transformé ne recadre le voile.
   // C est le défaut du n°301 : un `position: fixed` posé sous un ancêtre à
   // `transform` ou à `backdrop-filter` (la barre haute en porte un) se cadre
   // sur cet ancêtre et non sur l écran. Le halo et la carte doivent couvrir
   // tout l écran, barres comprises (Wortlaut 360).
-  return createPortal(<Buehne key={schluessel} {...props} lauf={lauf} setLauf={setLauf} />, document.body);
+  return createPortal(<Buehne key={schluessel} {...props} lauf={lauf} setLauf={setLauf} stimme={stimme} setStimme={setStimme} />, document.body);
 }
 
-function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
+export function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf, stimme = false, setStimme = () => {} }) {
   const [rahmen, setRahmen] = useState(null);       // le rectangle de l'élément, ou null
   const [fehlt, setFehlt] = useState(false);        // cherché, et pas trouvé à temps
   const [modus, setModus] = useState("ruhe");       // ruhe | zeigt | probiert
   const [erledigt, setErledigt] = useState(false);  // le geste de l'étape est fait
-  const [stimme, setStimme] = useState(false);
+  // rev-tutorial 1 : « Vorlesen » vit chez le parent : la Buehne se remonte à chaque étape.
   const klickRef = useRef(null);
   const seitRef = useRef(0);
   const gerolltRef = useRef(null);
