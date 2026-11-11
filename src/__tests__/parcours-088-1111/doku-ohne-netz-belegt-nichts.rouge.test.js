@@ -37,13 +37,18 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { chromium } from "playwright";
 import { weltBauen, KONTEN, PASSWORT } from "../../../scripts/r33/boot-bank/welt.mjs";
 import { PgRest } from "../../../scripts/r33/boot-bank/pgrest.mjs";
 
 const WURZEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const TMP = process.env.BANK_TMP || os.tmpdir();
-const DIST = path.join(TMP, "josan-parcours-088-dist");
+// Un dossier de build PAR FICHIER et PAR ARBRE (zéro-rouge 11.11.2026) : les deux jumeaux
+// (.rouge et témoin) construisaient en même temps dans le même dossier (--emptyOutDir) et
+// l'un vidait le dist de l'autre ; un dist laissé par un autre arbre était réutilisé tel quel.
+const ICI = fileURLToPath(import.meta.url);
+const DIST = path.join(TMP, `josan-parcours-088-dist-${path.basename(ICI, ".test.js")}-${createHash("sha1").update(WURZEL).digest("hex").slice(0, 10)}`);
 const FAKE = "https://bank.supabase.co";
 const BELEGT_NICHTS = "es belegt, dass keine Vorgänge vorliegen";
 
@@ -67,10 +72,9 @@ async function anzeigen(max) {
 }
 
 beforeAll(async () => {
-  if (!fs.existsSync(path.join(DIST, "index.html"))) {
-    execFileSync("npx", ["vite", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
-      env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
-  }
+  // toujours reconstruit : jamais un dist d'avant le code joué
+  execFileSync("npx", ["vite", "build", "--outDir", DIST, "--emptyOutDir"], { cwd: WURZEL, stdio: ["ignore", "ignore", "inherit"],
+    env: { ...process.env, NODE_ENV: "production", VITE_SUPABASE_URL_STAGING: FAKE, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
   ({ db } = await weltBauen({ log: () => {} }));
   server = http.createServer((req, res) => {
     const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
