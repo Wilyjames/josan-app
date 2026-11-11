@@ -37,6 +37,7 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 | S-KOMM-32 (de M2.s-komm) | dispo_nachricht_senden : taille, ts du client, listes de destinataires sans borne | logique | Dispo | dispo-senden-reagieren-pglite (7/7) | M2 | **corrigée** 423420 derrière read_from["dispo:nachricht_grenze"] AUS ; existence des destinataires = décision |
 | S-KOMM-33 (de M2.s-komm) | dispo_gruppe_reagieren : rejouer retire la réaction ; 23503 brut | idempotence | Dispo | dispo-senden-reagieren-pglite | M2 + M1.t-dispoteam | **corrigée** 423420 : surcharge neuve (p_id, p_emoji, p_an), l'ancienne inchangée ; FAUTE au client |
 | S-CHANTIER-20 (mon RENDU 2) | 421100 rougit ext-domaenen/f2-dateien ① : le banc exige le texte « app_state_lesbar(quelle) » | banc d'autrui | — | f2-dateien 26/26 | chef | **réécrit** sur décision du chef (10:55Z), précédent sim5 ② : texte exact et complet de la nouvelle policy ; prouvé rouge pour using (true), l'ancienne forme et une autre forme ; commit à part f1001e2bc. Le banc est d'autrui (K4-F2) |
+| S-CHANTIER-21 (dat-05, dat-06) | juges app_state_datei_urteil / _gesundheit : un blob d'état entier relu par clé file: | lenteur | Dispo (lectures groupées, dateien_select) | datei-vorkommen-pglite (5/5) | M2 | **corrigée** 421910 sans interrupteur : table des segments entre guillemets, tenue par déclencheur AFTER ; verdicts identiques (16 rôles + MA, état périmé, effacement, demo:). COÛT : +~130 ms par écriture d'un blob de 2,7 Mo (pglite) → DEMANDE au chef. Reste : app_state_ma_lese_datei (Mitarbeiter) décode les blobs sans pré-filtre |
 | ln-02, ln-08 | droits ln.bearbeiten (chefin) / schreiben.ln (einsatzleiter) | droit à trancher | — | ln-rpc / ln-rls | décision | soupçon / décision |
 | uk-04, ln-14 | notifications.quelle_id like … | index selon collation prod | — | — | M2 | soupçon (DEMANDE collation) |
 
@@ -44,13 +45,14 @@ Déjà couvert ailleurs (non refait) : lot L 111000 (même faute que S-CHANTIER-
 
 ## 3. Chiffres avant / après
 - S-CHANTIER-01 : Ben (Mitarbeiter) lit 4 messages dont 2 adressés à Anna → AN : 2 (le sien + canal). AUS = aujourd'hui, 16 rôles identiques. Qualifier la seule colonne laisse la fuite (prouvé).
+- S-CHANTIER-21 : 60 empreintes, blobs 2,7 Mo : Teamleiter 220 → 31 ms ; Mitarbeiter 991 → 739 ms ; écriture de state:lohn 10 → 143 ms (variante tableau : lecture 196 → 101, écriture 10 → 32).
 - S-KOMM-30 : 3 000 entrées, ancienne lecture → page de 200 : team_gruppe 87 → 8 ms, team_alle 92 → 8, dispo_gruppe 70 → 8, team_tausch 209 → 18, team_anforderungen 296 → 22.
 - S-KOMM-36 : 30 000 messages, MA : 221 ms → 5,9 ms (×37) ; mêmes lignes pour chaque rôle.
 - S-CHANTIER-19 : 3 000 fiches, lohn, chemin de calcul : 290 ms → 54 ms (×5,4) ; résultat identique à « r - 'liste' » pour chaque rôle.
 - S-CHANTIER-06 : qm_kv_eintraege 4 000 lignes 1 616 ms → 4 ms ; somme 8 tables : rapport > ×5 (banc), visibilité 8 × 16 identique.
 
 ## 4. Migrations (numéros pris)
-- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
+- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; 20261111421910 (S-CHANTIER-21, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
 - 20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql (wagon, commit b0102d51b)
 - 20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql (WIP, renumérotée depuis 421000 avant tout push)
 
@@ -226,21 +228,11 @@ POINT D'ARRÊT : wagon 3 prêt. Je continue avec uk-08 (garde serveur du mois cl
 - Interrupteurs : tous AUS ; aucun basculé par moi.
 - POINT D'ARRÊT : wagon 4 prêt. Suite : dat-05/06, ln-03/04 ; glocke_meldungen_seite quand 423000–423300 de s-komm seront dans le train.
 
-## POINT D'ARRÊT (MAJ 10:45Z ; avant : 10:23Z)
-- Les RENDU 1, 2 et 3 sont envoyés. Depuis le RENDU 3 (@3ded52671), commitées et poussées :
-  - 421600 (S-CHANTIER-08, AUS) ; 421700 (S-CHANTIER-09) ; 421800 (S-CHANTIER-18, AUS) ;
-  - 421900 (S-CHANTIER-19 = PR-lohn-l-03 partie 1, sans interrupteur) ;
-  - plage komm : 423400 (S-KOMM-36), 423410 (S-KOMM-30), 423420 (S-KOMM-32 AUS, S-KOMM-33).
-- Rouges à la tête, aucun n'est dans mes fichiers :
-  - hygiene-base/c-eventlog ⑤ : 73 déclencheurs au lieu de 72. Réponse du chef : je ne touche pas ce banc. **421600 ajoute 1 déclencheur sur app_state : trg_17_unterkunft_monat_garde, BEFORE INSERT OR UPDATE, FOR EACH ROW, actif pour les clés state:unterkunft_zahlungen et state:unterkunft_entscheidungen (et demo:), contrôle seulement avec l'interrupteur unterkunft:monat_garde = an.** L'assembleur met le compte à jour au fondu ;
-  - ext-domaenen/f2-dateien ① : réécrit sur décision du chef (f1001e2bc), vert ;
-  - w2/m02 manifeste : écarts « ausstehend » pour A (liste dans le RENDU 4).
-- RENDU 4 envoyé (10:58Z).
-- Suite :
-  - glocke_meldungen_seite, quand 423000–423300 de s-komm seront dans le train ;
-  - FAUTES client S-KOMM-30/33 envoyées par le bus ;
-  - puis dat-05/06 (conception), ln-03/04.
-- Restent pour décision : ln-02, ln-08, Nachträge de l'einsatzleiter, uk-02, pd-05 ; existence des destinataires Dispo (S-KOMM-32).
+## POINT D'ARRÊT (MAJ 11:35Z ; avant : 10:45Z)
+- RENDU 4 envoyé (@4073656a68). Depuis : 421910 (S-CHANTIER-21, dat-05/06), sans interrupteur.
+- Pour l'assembleur (c-eventlog ⑤) : 421910 ajoute 1 déclencheur sur app_state, trg_99_app_state_datei_vorkommen, AFTER INSERT OR UPDATE OR DELETE, FOR EACH ROW (filtre dans la fonction : state:lohn, state:dokumentationen, state:antraege, state:personalakte et demo:). Avec 421600 : 74 dans ma branche.
+- DEMANDE au chef : coût d'écriture de 421910 (+~130 ms par écriture d'un blob de 2,7 Mo au banc) contre la lecture ×7 pour les Dispo.
+- Suite : ln-03/04 (dormantes : conception de la clé) ; glocke_meldungen_seite quand s-komm sera dans le train ; reste Mitarbeiter de dat-05 (app_state_ma_lese_datei).
 
 ## POINT D'ARRÊT (ancien, 09:1xZ)
  (09:12Z)
