@@ -36,3 +36,17 @@ describe("REV-TODO 2 · zones de « Meine Aufgaben » — une tâche ancienne sa
     expect(alle).toHaveLength(4);
   });
 });
+
+import { beforeEach } from "vitest";
+import { MEM, setDemo } from "../../../lib/storage.js";
+import { todoRepository } from "../repository.js";
+describe("REV-TODO 3 · « Übernehmen » d'une proposition — un double tap ne crée qu'UNE tâche", () => {
+  beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); });
+  it("deux appels simultanés : une tâche, le second rend null", async () => {
+    const [draft] = autoTodos({ belegeFehlen: [{ id: "kf-1", mitarbeiter: "Muster", datum: "2026-11-10" }] }, NOW);
+    const [a, b] = await Promise.all([todoRepository.vorschlagUebernehmen(draft), todoRepository.vorschlagUebernehmen(draft)]);
+    const { todos } = await todoRepository.uebersicht();
+    expect(todos.filter((t) => t.vorschlagKey === draft.vorschlagKey)).toHaveLength(1);
+    expect([a, b].filter(Boolean)).toHaveLength(1);
+  });
+});
