@@ -30,6 +30,7 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 | S-CHANTIER-16/17 (uk-06/07) | unterkunft/repository.js:61 boucles ; :1700 planErzeugen | N+1 | écrivains | uk-n1-lectures-ecritures | M1.r28 | FAUTE envoyée |
 | S-CHANTIER-08 (uk-08) | mois clos du logement non gardé côté serveur | garde absente | 6 écrivains | unterkunft-monat-garde-pglite (6/6) + uk-droits-16 (avant) | M2 | **corrigée** 421600 derrière read_from["unterkunft:monat_garde"] AUS ; hygiene-base/c-eventlog ⑤ 72→73 : DEMANDE au chef (bus 095634Z) |
 | ln-03/04/05/07/09/10/12/13 | RPC ln_* (idempotence), policies ln_* / sakra_* | divers (détail notes-ln.md) | voir notes | ln-rpc-garde-idempotenz, ln-rls-16, ln-appelants, ln-policies-perf | M2 / M1.r26 (JS : ln-11, ln-12) | prouvées |
+| S-CHANTIER-18 (ln-09, ln-09bis) | sakra_kanal_nachrichten_insert (épinglé à la création), sakra_kanal_lesungen_eigene (« lu » sur l'invisible) | écriture hors règle | ma ; material… | sakra-schreiben-fest-pglite (4/4) + ln-rls-16 (avant) | M2 | **corrigée** 421800 derrière read_from["sakra:schreiben_fest"] AUS ; ln-10 couvert par 421300 |
 | ln-02, ln-08 | droits ln.bearbeiten (chefin) / schreiben.ln (einsatzleiter) | droit à trancher | — | ln-rpc / ln-rls | décision | soupçon / décision |
 | uk-04, ln-14 | notifications.quelle_id like … | index selon collation prod | — | — | M2 | soupçon (DEMANDE collation) |
 
@@ -40,7 +41,7 @@ Déjà couvert ailleurs (non refait) : lot L 111000 (même faute que S-CHANTIER-
 - S-CHANTIER-06 : qm_kv_eintraege 4 000 lignes 1 616 ms → 4 ms ; somme 8 tables : rapport > ×5 (banc), visibilité 8 × 16 identique.
 
 ## 4. Migrations (numéros pris)
-- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 421800 : NON pris (essai abandonné, jamais commité).
+- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) — le numéro avait d'abord servi à un essai uk-01, abandonné et jamais commité.
 - 20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql (wagon, commit b0102d51b)
 - 20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql (WIP, renumérotée depuis 421000 avant tout push)
 
@@ -194,16 +195,16 @@ Interrupteurs : 3, tous AUS par défaut, aucune ligne écrite dans app_config.
 FAUTES JS envoyées par le bus : à M1.c-projekte (S-CHANTIER-11/12/13), M1.r26 (14/15), M1.r28 (16/17).
 POINT D'ARRÊT : wagon 3 prêt. Je continue avec uk-08 (garde serveur du mois clos pour le logement, AUS), dat-04 (portraits, AUS), ln-09/09bis/04/03 (sakra et idempotence des RPC ln).
 
-## POINT D'ARRÊT (MAJ 10:04Z)
-- Les RENDU 1, 2 et 3 sont envoyés. Depuis le RENDU 3 (@3ded52671), deux migrations sont commitées et poussées :
+## POINT D'ARRÊT (MAJ 10:06Z ; avant : 10:04Z)
+- Les RENDU 1, 2 et 3 sont envoyés. Depuis le RENDU 3 (@3ded52671), trois migrations sont commitées et poussées :
   - 421600 (S-CHANTIER-08, AUS) ;
-  - 421700 (S-CHANTIER-09).
+  - 421700 (S-CHANTIER-09) ;
+  - 421800 (S-CHANTIER-18, AUS).
 - Un seul rouge à la tête : hygiene-base/c-eventlog ⑤, qui compte 73 déclencheurs au lieu de 72 à cause de 421600. Ce n'est pas mon fichier. DEMANDE au chef (bus 095634Z) : je le mets à jour moi-même, comme Lot F, ou c'est A ? Le RENDU 4 attend sa réponse.
 - uk-01 : la correction prévue est abandonnée (voir le tableau), elle est à concevoir avec le propriétaire du Papierkorb.
 - Suite :
   1. dat-05/06 : conception d'un index par fichier pour les juges, sans aucun verdict changé ;
-  2. ln-09/09bis : sakra insert/lesungen, AUS ;
-  3. ln-03/04 : idempotence des RPC ln.
+    3. ln-03/04 : idempotence des RPC ln.
 - Restent pour décision : ln-02, ln-08, Nachträge de l'einsatzleiter, uk-02, pd-05 (élargirait un droit).
 
 ## POINT D'ARRÊT (ancien, 09:1xZ)
