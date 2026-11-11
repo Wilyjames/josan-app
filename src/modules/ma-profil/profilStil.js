@@ -32,7 +32,7 @@ export const PROFIL_STIL = `
 .maapp .mx-prof-fg{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--r-s) var(--sp-3);border-radius:var(--sp-3);box-shadow:inset 0 0 0 calc(var(--sp-1)/4) var(--linie)}
 .maapp .mx-prof-fgh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-1) var(--sp-2);align-items:center}
 .maapp .mx-prof-fgh>:first-child{flex:1 1 calc(var(--sp-7)*3 + var(--sp-1)*1.5);min-width:0}
-.maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm)}
+.maapp .mx-prof-fg small{color:var(--tx-muted);font-size:var(--fs-sm);overflow-wrap:anywhere}
 .maapp .mx-prof-foot{display:flex;flex-direction:column;gap:var(--r-s);align-items:center;padding:var(--sp-3) var(--sp-4) var(--sp-4);font-size:var(--fs-md);color:var(--tx-muted)}
 
 /* Responsive (Wilfrid, 14 tailles) : deux boutons côte à côte dans .mx-fg-a ne
