@@ -460,14 +460,14 @@ function gleichGeschrieben(key,json,ent,teil){
   return !!(g&&g.raw===json&&bekannt&&bekannt.v===g.v&&!ausstandHat(key)&&!nachKollision.has(key)&&!memUnsicher.has(key));}
 const ohneNetzJetzt=()=>typeof navigator!=="undefined"&&navigator.onLine===false;   /* revue 11.11 (P020-F5) : hors ligne, la lecture ne part pas — le catch sert le miroir, comme après un « Failed to fetch » */export async function sGet(rohKey,fb,aus){const key=echteKey(rohKey);spiegelAltlastenEntfernen();werteKontoAngleichen();const gen=kontoGen;
   if(DEMO)return withFallback(MEM[key],fb);
-  if(istTeamModus()){
+  if(istTeamModus()){const fremdImGeste=gesteFremd(key);   // PR-dispo-c-08 (11.11) : un geste `sSeriell` est ouvert sur la clé et sa lecture est déjà partie — CETTE lecture (relecture d'écran) ne touche pas sa version
     if(VERSIONS_GEPRUEFT.has(key)&&!ohneNetzJetzt()){const g=await gleicheVersion(key);if(g!==undefined)return zeileHerkunft(key,withFallback(g,fb));}   // EGRESS-WEITERE (29.10.2026) : version inchangée → la valeur gardée, pas de lecture pleine
     if(abwesendGilt(key))return repliKopie(fb);   // LOT H : absente, attestée par la Echtzeit — aucun aller-retour
     const losAm=Date.now(),losZ=zeileUhr();   // n°460 ② — l'instant où CETTE lecture est partie (losZ : le même en ordre strict, pour la porte de la ligne)
     try{if(ohneNetzJetzt())throw new TypeError("Failed to fetch (offline)");const r=await (lesenGebuendelt&&typeof window.storage.getViele==="function"?mitLeseFrist(()=>rohBuendel().lies(key),key):mitLeseFrist((signal)=>window.storage.get(key,true,{signal}),key));if(gen!==kontoGen||kontoJetzt()!==werteKonto)return sGet(rohKey,fb,aus);   // ABW-PERSISTANCE (25.10) : une lecture qui ne répond JAMAIS garait toute la clef — la borne est en fin de fichier
       sitzungWiederDa();leseFehlerFrei(key);leseOhneVersion.delete(key);       // la lecture est passée : la session est vivante (G6 : le Lesefehler aussi)
       const {stand,frisch}=versionAusLesung(key,r,losAm,losZ);
-      const basisWeg=wartendBasisVerloren(key,stand);if(basisWeg)versionen.delete(key);else if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
+      const basisWeg=wartendBasisVerloren(key,stand);if(fremdImGeste){if(!basisWeg&&stand)fremdImGeste.park=stand;}else if(basisWeg)versionen.delete(key);else if(stand)versionen.set(key,stand);memUnsicher.delete(key);   // EXT-19 : valeur et version viennent ensemble du serveur
       if(stand&&!basisWeg)spiegelStandMerken(key,stand);   // S50 : le miroir est daté
       // n°428 : l'état est frais, l'écriture rouvre. n°460 ② : une réponse
       // que l'on vient d'écarter comme périmée ne déclare RIEN de frais —
@@ -489,7 +489,7 @@ const ohneNetzJetzt=()=>typeof navigator!=="undefined"&&navigator.onLine===false
       // repartait sans avoir été lu : l'app servait alors son MIROIR périmé
       // avec l'aplomb d'une donnée fraîche, et la personne décidait dessus.
       if(istSitzungTot(e)){sitzungTotMelden();if(aus&&typeof aus==="object")aus.gefallen="sitzung";}else{leseFehlerMelden(key,e);leseOhneVersion.add(key);if(aus&&typeof aus==="object")aus.gefallen="netz";}   // F27 (11.11.2026) : la chute se dit AUSSI à l'appelant qui la demande (`sGetStand`) · G6 (30.10) : la lecture tombée se DIT (lib/leseFehler.js), l'écran ne montre plus « rien » · H2 · 492 : et elle est notée sans version (un seul `istSitzungTot` par attrapeur, n339 ⑲)
-      versionen.parken=key;versionen.delete(key);   // version inconnue → pas de CAS au prochain write
+      if(!fremdImGeste){versionen.parken=key;versionen.delete(key);}   // PR-dispo-c-08 : la chute d'une relecture d'écran n'efface pas la version du geste en cours · version inconnue → pas de CAS au prochain write
       // S085-5 — LE REPLI HORS LIGNE RENDAIT LE MAGASIN LUI-MEME. Tous les
       // autres chemins de `sGet` rendent une valeur FRAICHE (`JSON.parse`,
       // `repliKopie`) ; celui-ci rendait `MEM[key]` par reference. Un appelant
@@ -539,13 +539,13 @@ export const EINZELN_PARALLEL=6;export async function sGetViele(rohKeys,fb){
   for(let i=0;i<liste.length;i+=max){
     const teil=liste.slice(i,i+max);
     const echt=teil.map(echteKey);
-    const losAm=Date.now(),losZ=zeileUhr();
+    const losAm=Date.now(),losZ=zeileUhr();const fremde=echt.map(key=>gesteFremd(key));   // PR-dispo-c-08 : le rôle (geste / relecture) se décide au DÉPART de la lecture, comme dans `sGet`
     let r;
-    try{r=await mitLeseFrist((signal)=>window.storage.getViele(echt,{signal}),echt[0]+"…");if(gen!==kontoGen||kontoJetzt()!==werteKonto){await einzeln(teil);continue;}sitzungWiederDa();}
-    catch(e){if(istSitzungTot(e))sitzungTotMelden();await einzeln(teil);continue;}
-    teil.forEach((k,j)=>{const key=echt[j];leseFehlerFrei(key);const z=(r&&r[key])||null;   /* HOTFIX 10.11 (Quelle fehlt) : la lecture groupée passée efface le Lesefehler, comme `sGet` — l'actualisation (leseBuendel) passe par ici */
+    try{r=await mitLeseFrist((signal)=>window.storage.getViele(echt,{signal}),echt[0]+"…");if(gen!==kontoGen||kontoJetzt()!==werteKonto){gesteZurueck(echt,fremde);await einzeln(teil);continue;}sitzungWiederDa();}
+    catch(e){if(istSitzungTot(e))sitzungTotMelden();gesteZurueck(echt,fremde);await einzeln(teil);continue;}
+    teil.forEach((k,j)=>{const key=echt[j];leseFehlerFrei(key);const z=(r&&r[key])||null;const fremdImGeste=fremde[j];   /* HOTFIX 10.11 (Quelle fehlt) : la lecture groupée passée efface le Lesefehler, comme `sGet` — l'actualisation (leseBuendel) passe par ici */
       const {stand,frisch}=versionAusLesung(key,z,losAm,losZ);
-      const basisWeg=wartendBasisVerloren(key,stand);if(basisWeg)versionen.delete(key);else if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
+      const basisWeg=wartendBasisVerloren(key,stand);if(fremdImGeste){if(!basisWeg&&stand)fremdImGeste.park=stand;}else if(basisWeg)versionen.delete(key);else if(stand){versionen.set(key,stand);spiegelStandMerken(key,stand);}
       if(frisch&&!basisWeg)nachKollision.delete(key);
       const wartend=basisWeg?ausstandLesen()[key].json:ausstandWert(key);   // H2 · storage.js:484 : même règle que `sGet`
       if(wartend!=null){aus[k]=zeileHerkunft(key,withFallback(JSON.parse(wartend),fb),null,null,true);return;}
@@ -680,12 +680,23 @@ function meldeSchreiben(key){
 //  le cycle temps réel d'App consulte kuerzlichGeschrieben() et NE recharge
 //  PAS une clé que CE client vient d'écrire — l'écho du serveur arrivait
 //  pendant la frappe et écrasait les caractères suivants. Une écriture
-//  distante réelle est rattrapée au tick suivant (broadcast ou filet 15 s).
+//  distante réelle n'est PAS rattrapée d'elle-même : le signal ne dit que la
+//  clé, pas qui a écrit, et un signal jeté ne revient pas (PR-ma-c-01, 11.11 :
+//  la Dispo lit le message < 1,6 s après l'envoi du Mitarbeiter → signal jeté,
+//  version de l'onglet périmée, message suivant refusé et perdu, 2/6). Qui
+//  consulte la fenêtre doit REPORTER la relecture à sa fin, pas la jeter :
+//  `echoFensterRest(key)` dit combien de ms il reste (0 = hors fenêtre).
 // ============================================================
 const LETZTE_LOKALE_SCHREIBUNG={};
 export function kuerzlichGeschrieben(rohKey,fensterMs=1600){
+  return echoFensterRest(rohKey,fensterMs)>0;
+}
+/** PR-ma-c-01 (part storage) — le reste de la fenêtre anti-écho de la clé, en ms (0 : hors fenêtre ou jamais
+ *  écrite ici). Le planificateur temps réel reporte la relecture de ce délai au lieu de jeter le signal.
+ *  Banc : src/__tests__/l-storage-1111/pr-ma-c-01-echo-fenster-rest.test.js */
+export function echoFensterRest(rohKey,fensterMs=1600){
   const t=LETZTE_LOKALE_SCHREIBUNG[echteKey(rohKey)];
-  return !!t&&(Date.now()-t)<fensterMs;
+  if(!t)return 0;const rest=fensterMs-(Date.now()-t);return rest>0?rest:0;
 }
 // ============================================================
 //  28.09 · DÉFAUT n°460 ③ — UNE COLLISION EN FABRIQUAIT D'AUTRES PENDANT
@@ -1712,7 +1723,8 @@ export async function ausstandBeimStart(){
 const KOLLISION_VERSUCHE=10;
 async function mitWiederholung(key,fn,versuche=KOLLISION_VERSUCHE){   // R3.4 : `versuche` par magasin (Kraftstoff : 2 = relire une fois, rejouer une fois, jamais de boucle)
   for(let i=0;i<versuche;i++){
-    try{return await fn();}
+    const geste=gesteAuf(key);
+    try{try{return await fn();}finally{gesteZu(key,geste);}}
     catch(e){
       if(istKollision(e))kollisionMerken(key);if(!istKollision(e)||i===versuche-1)throw e;   // 29.10 Kollisions-Spur (lib/kollisionSpur.js) : le NOM de la clé seul, Schalter AUS = rien
       versionen.delete(key);
@@ -1722,6 +1734,24 @@ async function mitWiederholung(key,fn,versuche=KOLLISION_VERSUCHE){   // R3.4 : 
     }
   }
 }
+// PR-dispo-c-08 (11.11.2026, M2.p-dispo-c, BLOQUANT) — LA VERSION EST CELLE DE LA LECTURE DU GESTE.
+// `sSet` envoie `versionen.get(key)` ; toute lecture de l'onglet la reposait. Une relecture d'écran
+// (signal temps réel → refetch) glissée entre le `sGet` d'un geste et son `sSet` (un `await` lent au
+// milieu : Monatsabschluss) avançait la version attendue jusqu'à celle du collègue : le CAS passait avec
+// une liste lue AVANT lui, sa ligne disparaissait, deux « ✓ ». Ici : pendant un geste `sSeriell`, la
+// PREMIÈRE lecture de la clé PARTIE après l'ouverture du geste est celle du geste (elle pose la version) ;
+// toute autre lecture qui revient pendant le geste range sa version à part (`park`), sans toucher celle
+// du geste, et ne l'efface pas en tombant. À la fermeture, la version rangée n'est reprise que si elle est
+// plus récente que celle qui reste. Une relecture partie AVANT le geste ne peut donc plus avancer sa
+// version ; une lecture d'écran qui partirait avant celle du geste poserait au pire une version PLUS
+// ANCIENNE : le CAS refuse, `mitWiederholung` relit et rejoue — jamais d'écrasement.
+// Banc : src/__tests__/l-storage-1111/pr-dispo-c-08-version-der-gesten-lesung.test.js
+const gesten=new Map();
+function gesteAuf(key){const g={gelesen:false,park:null};gesten.set(key,g);return g;}
+function gesteFremd(key){const g=gesten.get(key);if(!g)return null;if(!g.gelesen){g.gelesen=true;return null;}return g;}
+function gesteZurueck(keys,fremde){keys.forEach((k,j)=>{const g=gesten.get(k);if(g&&fremde[j]===null)g.gelesen=false;});}   // la lecture groupée retombe sur `sGet` clé par clé : le geste rend sa place de lecteur
+function standNeuer(a,b){const x=Number(a&&a.v),y=Number(b&&b.v);return Number.isFinite(x)&&Number.isFinite(y)&&x>y;}
+function gesteZu(key,g){if(gesten.get(key)!==g)return;gesten.delete(key);const p=g.park;if(!p)return;const jetzt=versionen.get(key);if(!jetzt||standNeuer(p,jetzt))versionen.set(key,p);}
 const schlangen=new Map();
 export function sSeriell(key,fn){const versuche=arguments[2];   // R3.4 : 3e argument facultatif, le nombre d'essais du magasin (seriellesRepository `versuche`)
   const lauf1=()=>mitKvSperre("josan-kv-geste:"+key,()=>mitWiederholung(key,fn,versuche));   // PERF-0311 Zusatz ② : le geste entier, un onglet à la fois
