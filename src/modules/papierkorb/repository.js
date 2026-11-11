@@ -92,8 +92,8 @@ export async function papierkorbEndgueltigVerlaufNachziehen(roh, was) {
     ref: roh.id, vorher: "im Papierkorb", nachher: "endgültig gelöscht" + (was ? `: ${was}` : ""),
     grund: roh.grund || null, details: { papierkorb_id: roh.id, domaene: roh.domaene, eintrag_id: roh.eintrag_id || null, verlauf_modus: modus } });
 }
-/** PK-7 : après le geste, la ligne du Verlauf — sauf si la porte neuve l'a déjà écrite (jamais deux lignes). */
+/** PK-7/PK-12 : après le geste, la ligne du Verlauf — sauf si la porte neuve l'a écrite LÀ où ce poste lit. */ const verlaufLiestTabelle = async () => { const v = await import("../../lib/verlaufTabelle.js"); return v.verlaufModus() === "tables" || v.verlaufNurEinfuegen(); };
 export async function papierkorbEndgueltigNachziehenWennNoetig(antwort, roh, was) {
-  if (!antwort || !antwort.ok || antwort.protokolliert) return null;
+  if (!antwort || !antwort.ok || (antwort.protokolliert && await verlaufLiestTabelle())) return null;   // PK-12 : en « kv »/« dual » le poste lit le KV, la ligne serveur y est invisible (même règle que R5)
   return papierkorbEndgueltigVerlaufNachziehen(roh, was);
 }
