@@ -35,6 +35,14 @@ geste, écriture plusieurs allers-retours plus tard, aucune garde au moment d'é
 | 16 | Kommunikation › Anträge › « ☎ Abwesenheit erfassen » (Lohnbüro) | double clic « ☎ Erfassen » | 1 absence (n5→6), 1 ligne de Verlauf ; le 2e clic est refusé par la garde S36 (« bereits beantragt ») | SAIN (donnée) — l'écran montre un toast vert ET un toast rouge, pas routé |
 | 17 | Lohn › Büro › Büro-Stunden « Erfassen » | double clic (et double clic sur la Rückfrage) | 1 écriture `state:buero` (clé d'idempotence D-IDEM) | SAIN |
 | 18 | Lohn › Monatsabschluss « Monat wieder öffnen » | double clic / deux Lohnbüro | lu dans le code : `nurEinmal` + `disabled={busy \|\| !grund}` ; second geste → « Monat ist nicht geschlossen » (abschluss/repository.js:307) | SAIN (lu, non mesuré) |
+| 19 | Kommunikation › Durchführung | double clic « ✓ Durchgeführt » | 1 écriture `state:durchfuehrung`, 1 ligne `durchfuehrung_durchgefuehrt` (3 toasts verts, sans effet) | SAIN |
+| 20 | idem, DEUX Lohnbüro | B (écran périmé) clique « ✗ Nicht durchgeführt » sur la même Schicht après A | 0 écriture de B | SAIN sur la donnée (rien d'écrasé) |
+| 21 | Kommunikation › Bestätigungen | « 💬 Rückmeldung erfassen » | bouton fermé pour le Lohnbüro (« Nachträglich bestätigt nur die Einsatzleitung ») | pas d'écriture possible — rien à jouer |
+
+## Train 30 en prod @b8f4157fed (fusionné dans la branche, jamais rebase)
+Le train ne touche aucun fichier de lohn, abschluss, antraege, storage.js ni App.jsx. Les 3 bancs ont été rejoués sur un build de la nouvelle tête :
+vitest PR-lohn-c-01 → 1 rouge / 2 · course clôture × Freigabe → code 1 · Klärung → code 5. Les 4 fautes restent ouvertes (non corrigées, pas encore de VERDICT).
+Relevés : `mesures/lohn-c-abschluss-freigabe-course-t30.json`, `mesures/lohn-c-klaerung-t30.json`.
 
 ### Non joué, et pourquoi
 - Export (CSV / DATEV / PDF) lancé pendant une écriture : l'export ne fait que LIRE ; le risque (export d'un état d'avant) est la même famille que PR-lohn-c-02 côté clôture (le Schnappschuss) — non mesuré à part.
