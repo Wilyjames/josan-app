@@ -638,7 +638,7 @@ const _kettenRoh = {
     const basisVon = (x) => (ende ? null : basisSignatur(x));
     const alt = nurListe(await sGet(KETTEN_KEY, null));
     const id = ketteId(def.code, ktx);
-    const da = findeK(alt, id);
+    const da = findeK(alt, id); if (da && da.abgebrochen) return kRefus("schon_abgebrochen");   // revue 11.11 (revue ketten) : une chaîne interrompue ne se réécrit pas
     const { person, rolle } = handelnde(von, drole);
     const am = txt(jetzt) || new Date().toISOString();
     // Le contexte ne se réécrit que tant que RIEN n'est parti. Changer le
