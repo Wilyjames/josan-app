@@ -52,14 +52,16 @@ Les rouges de base que mon chef m'a dit de ne pas compter ni router (k1676, v10.
 | 093 | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 0 |
 | 094 | 6 | 3 | 0 | 0 | 3 | 1 (non dû) | 3 | 0 |
 | 095 | 6 | 6 | **1** (F5) | **1** (F4, ne couvre pas le cas) | 5 | 0 | 0 | 0 (+2 questions) |
-| 096 | 10 | 8 | 0 | 0 | 8 | **1 banc neuf écrit** (P096-04) | 2 | 0 |
+| 096 | 10 | 9 | 0 | 0 | 9 | **2 bancs écrits** (P096-04 : comportement + texte) | 1 | 0 |
 | 097 | 5 | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | 098 | 8 | 5 | 0 | 0 | 5 | 0 | 2 | 1 (P098-5) |
 | 099 | 8 | 6 | **1** (P099-01) | 0 | 5 | 0 | 2 | 0 |
 | 100 | 11 | 8 | **1** (P100-02) **+ 1 moitié** (P100-06) | **2** (P100-09, P100-10) **+ 1 moitié** (P100-06) **+ 1** (P100-05, ne couvre pas le cas) | 4 | 0 | 2 | 1 (n° 31) |
-| **TOTAL** | **80** | **60** | **6 + 1 moitié** | **3 au sens strict + 3 « ne couvre pas le cas »** | **51** | **1 banc neuf** | **17 (+2 parts)** | **3** |
+| **TOTAL** | **80** | **61** | **6 + 1 moitié** | **3 au sens strict + 3 « ne couvre pas le cas »** | **52** | **2 bancs écrits** | **16 (+2 parts)** | **3** |
 
-Lecture du total : 60 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouvée (P100-06) + 2 ROUVERTES + 51 PAS DANS CE TRAIN. Les 20 autres fautes sont 17 ouvertes et 3 décisions.
+Lecture du total : 61 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouvée (P100-06) + 2 ROUVERTES + 52 PAS DANS CE TRAIN. Les 19 autres fautes sont 16 ouvertes et 3 décisions.
+
+> **Une ligne a bougé après coup, et c'est la bloquante.** Au premier passage, P096-04 était « ouverte, prouvée présente » : rien ne la corrigeait. Son propriétaire A.l-supakv l'a corrigée dans l'heure (`8310ecf95`, train visé 32) et me l'a rendue sur le bus. Elle passe en « dite corrigée » et, son hash étant hors de la tête de prod, en **PAS DANS CE TRAIN** — d'où 61 / 52 / 16 au lieu de 60 / 51 / 17. Le détail, et la leçon sur mon banc, sont dans `docs/PREUVES-1111/096.md`.
 
 - **Les 6 PROUVÉES** : P091-1 (BLOQUANT, `planMerge`), P092-1, P092-2, P095-F5, P099-01, P100-02. Plus la part bloquante de P100-06.
 - **Les 3 ROUVERTES au sens strict** (correctif DANS l'arbre fondu, banc rouge) : P100-09, P100-10, et la seconde moitié de P100-06 — toutes trois issues de `a/fix-lib-1111`.
@@ -83,6 +85,10 @@ Lecture du total : 60 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouv
 1. **`REPRISE §6` est à corriger sur P100-06.** La note dit : « P100-06 = P070-01 … mon ancienne note *corrigé au train 30* était FAUSSE ». Mesuré : `ebcdcf446` (P070-01, `fix-lib`) **est** ancêtre de 2a8b95bc09, et les deux tests du banc qui portent la part BLOQUANTE sont **verts** (« HORS LIGNE : aucun cache du service worker n'est supprimé » ; « EN LIGNE : la règle du 03.11 tient »). Seule la seconde moitié (`src/lib/chunkFehler.js#chunkFehlerArt`, le texte qui doit nommer le réseau) reste rouge. La bloquante du train 30 est donc à moitié réglée, pas pas-réglée.
 2. **`src/lib/globalSuche.js:208-214` porte quatre fautes de la même règle** : P082-3, P085-2, P085-6 (toutes « REPRISE COORDINATEUR, a/fix-lib-3-1111 ») et **P090-01**, qui n'est inscrite nulle part parce que le parcours 090 a poussé après le relevé. Une seule garde (`ersteErlaubte(allow, "antr")`) les ferme toutes les quatre.
 
+## Une leçon de méthode, à verser au dossier
+
+Mon premier banc de P096-04 affirmait le comportement juste **en lisant `src/supabase.js`**, faute d'une fonction exportée à piloter, et par analogie avec deux bancs du même sujet déjà dans l'arbre. Le propriétaire a corrigé la faute en **déplaçant la règle** dans `src/lib/kvEigen.js` (`ganzStattTeil`, `ganzNachRefus`) : mes assertions cherchaient des chaînes qui n'étaient plus à cet endroit, et **le banc est resté rouge alors que la faute était réparée**. Un banc de preuve doit juger le comportement du rapport, pas le texte du code — sinon il fabrique de fausses rouvertes. Je garde le banc de texte inchangé (on ne change jamais un banc pour le verdir ; il documente où la règle se trouvait) et je juge désormais P096-04 sur le banc de comportement. Vaut pour toute fenêtre de preuves qui doit écrire un banc neuf sur un fichier sans surface exportée.
+
 ## Bancs joués (liste + codes nus)
 
 | passage | arbre / branche | fichiers | code nu |
@@ -90,6 +96,8 @@ Lecture du total : 60 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouv
 | **arbre jugé (prod)**, les 15 parcours + mon banc neuf, un passage | **fddbebab1e** | 71 fichiers, 199 tests → 64 rouges / 7 verts | **1** |
 | arbre jugé (candidate), les 15 parcours en un passage | 2a8b95bc09 | 70 fichiers, 196 tests → 63 rouges / 7 verts | **1** |
 | banc neuf P096-04 | 2a8b95bc09 **puis fddbebab1e** | `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` | **1** et **1** (rouge voulu des deux côtés : 2 rouges, témoin ③ vert) |
+| **banc de COMPORTEMENT de P096-04** | **fddbebab1e** | `src/__tests__/preuves-1111/p096-04-teil-wettlauf-verwaltung-verhalten.rouge.test.js` (PGlite, toutes les migrations, vraie RLS) | **1** — 2 tests, 1 rouge : `app_state_eigen_schreiben 403 app_state_eigen : « maDokumente » ne reçoit pas d'entrée ici` (le toast du rapport, reproduit en banc) |
+| **banc de COMPORTEMENT de P096-04** | **8310ecf95** (a/l-supakv-1111) | idem | **0** — 2 tests verts ; la branche ayant déjà fusionné `fddbebab1e`, les deux essais ne diffèrent que par la correction |
 | a/corr-verwaltung-1111 | @ba22cc43e | 3 fichiers (096), 6 tests | **0** |
 | a/rev-datencenter-1111 | @76348b186 | 2 fichiers (086), 5 tests → 1 vert / 1 rouge | **1** |
 | a/rev-dispoteam-1111 | @9101e07cd | 5 fichiers (087, 097), 16 tests → 4 verts / 1 rouge (AUS) | **1** |
@@ -121,6 +129,7 @@ Les 10 rouges NEUFS du banc entier du train 30 (avenant 2) ne sont pas comptés 
 
 ## Bancs neufs écrits (mes fichiers)
 
+- `src/__tests__/preuves-1111/p096-04-teil-wettlauf-verwaltung-verhalten.rouge.test.js` — **le banc qui juge P096-04**. C'est le banc PGlite de A.l-supakv (`046-1-teil-wettlauf-verwaltung-pglite.test.js` @8310ecf95) **pris tel quel**, sans changer une ligne ni même un chemin d'import. Il couvre les deux voies du rapport en une fois : la course de `getViele` et la conséquence sur `set`. Rouge sur la tête de prod, vert sur la branche du correctif.
 - `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` — P096-04, BLOQUANT sur un monde neuf. Affirme le comportement juste (donc rouge tant que la faute est ouverte) : ① `getViele` relit la ligne avant de marquer une clé `eigen` ; ② un refus 42501/403 de la porte des parts n'est pas le dernier mot quand la ligne est écrivable ; ③ témoin vert — le repli symétrique LIGNE → PART (`kvEigen.js#teilRueckfall`, K08.3b) existe et est câblé. Écrit par analogie avec les deux bancs voisins du même sujet déjà dans l'arbre (`cockpit-k08/k08-3b-…-client.test.js`, `w4/r355-eigen-viele-client.test.js` ⑤), parce que la faute vit dans une orchestration qu'aucune fonction exportée ne couvre.
 
 ## Messages envoyés sur le bus (13)
@@ -140,6 +149,8 @@ Les 10 rouges NEUFS du banc entier du train 30 (avenant 2) ne sont pas comptés 
 | `20261111T095213Z-M2_v18-M1_lot-k-l7q9` | M1.lot-k | P098-1/6 hors du wagon 9d7684a035 |
 | `20261111T095215Z-M2_v18-A_u-app2-6and` | A.u-app2 | FAUTE P095-F4, banc rouge sur lot-c @95bb9d46d |
 | `20261111T095522Z-M2_v18-M2_chef-preuves-ab9h` | M2.chef-preuves | COMPTE v18 train 30 (tableau complet, 6 écarts de wagon) |
+| `20261111T100236Z-M2_v18-M2_chef-preuves-y1w8` | M2.chef-preuves | COMPTE v18 train 30 + express 30b (delta rejoué, aucun verdict ne change) |
+| reçu : `20261111T100302Z-A_l-supakv-M2_v18-1bpo` | **de** A.l-supakv | P096-04 corrigée @8310ecf95 — **accusé** avec ma décision sur le banc |
 
 ## Tête jugée
 
@@ -147,6 +158,8 @@ Les 10 rouges NEUFS du banc entier du train 30 (avenant 2) ne sont pas comptés 
 
 ## POINT D'ARRÊT
 
-**Passage du train 30 ET de l'express 30b fini ; j'attends le train 31.** Les 15 parcours (086–100) sont jugés sur la tête de prod `fddbebab1e` ; les 15 fiches `docs/PREUVES-1111/086..100.md` sont écrites ; les 13 messages sont partis. Le delta des deux trains a été rejoué en entier et ne change aucun verdict.
-Au réveil sur l'INFO « TRAIN 31 en prod @<tête> » : `git merge <tête>` (jamais rebase), puis rejeu du **delta seulement** — les 51 « PAS DANS CE TRAIN », les 3 ROUVERTES (P100-09, P100-10, part chunkFehler de P100-06), les 3 « ne couvre pas le cas » (088-1, P100-05, P095-F4), P096-04, et les fautes dont les fichiers ont changé (`git diff --name-only fddbebab1e <nouvelle tête>`). Le train 31 est visé à 10:30Z : il doit porter les wagons de `rev-dispoteam`, `rev-notifications`, `rev-fuhrpark`, `rev-verlauf`, `rev-smart`, `rev-ln`, `rev-components`, `corr-g3-divers`, `rev-datencenter`, `rev-dokumentation`, `fix-styles` — c'est là que les 51 tomberont, et c'est là qu'il faut que les 6 écarts de wagon ci-dessus aient été réglés.
+**Passage du train 30 et de l'express 30b fini ; j'attends le train 31.** Les 15 parcours (086–100) sont jugés sur la tête de prod `fddbebab1e` ; les 15 fiches `docs/PREUVES-1111/086..100.md`, les relevés bruts `v18-codes-nus.md` et le script `v18-rejouer.sh` sont poussés ; 13 messages envoyés, 1 reçu et accusé.
+**Dernier fait**, 10:25Z : P096-04 (la bloquante) a été corrigée par A.l-supakv (`8310ecf95`, train visé 32) ; j'ai pris son banc PGlite tel quel comme banc de comportement, mesuré **1 sur `fddbebab1e`** et **0 sur `8310ecf95`**, et la faute passe de « ouverte » à **PAS DANS CE TRAIN**. Mon banc de texte reste inchangé et rouge, avec la raison écrite dans `096.md`.
+Au réveil sur l'INFO « TRAIN 31 en prod @<tête> » : `git merge <tête>` (jamais rebase), puis rejeu du **delta seulement** — les 52 « PAS DANS CE TRAIN », les 3 ROUVERTES (P100-09, P100-10, part `chunkFehler` de P100-06), les 3 « ne couvre pas le cas » (088-1, P100-05, P095-F4), les deux bancs de P096-04, et les fautes dont les fichiers ont changé (`git diff --name-only fddbebab1e <nouvelle tête>`). `./docs/PREUVES-1111/v18-rejouer.sh arbre <tête>` et `… ancetre <tête>` font les deux passages d'un coup.
+Le train 31 doit porter les wagons de `rev-dispoteam`, `rev-notifications`, `rev-fuhrpark`, `rev-verlauf`, `rev-smart`, `rev-ln`, `rev-components`, `corr-g3-divers`, `rev-datencenter`, `rev-dokumentation`, `fix-styles` — c'est là que les 52 tomberont, et c'est là qu'il faut que les 6 écarts de wagon signalés aient été réglés ; `a/l-supakv-1111` (P096-04) est annoncée pour le train 32.
 Rien n'est en cours hors de git. Pas de chaîne de battement.
