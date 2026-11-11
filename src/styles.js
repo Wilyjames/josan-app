@@ -866,9 +866,9 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .antr-btns button:hover{transform:translateY(-1px);border-color:${C.prim}}
 .antr-btns span{font-size:var(--fs-xs);font-weight:800;color:${C.ink}}
 .antr-list{background:#fff;border:1px solid ${C.line};border-radius:var(--r2);padding:6px 14px;box-shadow:var(--sh)}
-.antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}
+.antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}
 .antr-item:last-child{border-bottom:none}
-.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px}
+.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px;overflow-wrap:anywhere}
 .st-chip{font-size:var(--fs-3xs);font-weight:900;padding:4px 9px;border-radius:10px;text-transform:uppercase}
 .st-chip.eingereicht{background:${C.amberSoft};color:${C.amber}}
 .st-chip.genehmigt{background:${C.greenSoft};color:${C.green}}
