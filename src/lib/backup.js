@@ -451,13 +451,13 @@ async function vorWiederherstellungAblegen(bk) {
  *  Un filet de l ANCIENNE forme (une seule ligne portant `keys`) se lit tel
  *  quel : une maison déjà en service ne perd pas son chemin de retour parce
  *  que la forme a changé. */
-export async function vorWiederherstellungVoll() {
-  const b = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null);
+export async function vorWiederherstellungVoll(unsicher = null) {   // l-f12 : `unsicher` (Set) reçoit les clés dont le morceau n'a pas été lu frais — le retour arrière les juge
+  const b = await sGet(VOR_WIEDERHERSTELLUNG_KEY, null); if (unsicher && !frischGelesen(VOR_WIEDERHERSTELLUNG_KEY)) unsicher.add(VOR_WIEDERHERSTELLUNG_KEY);
   if (!b || typeof b !== "object") return null;
   if (b.keys) return b;                                  // ancienne forme
   if (!Array.isArray(b.teile)) return null;
   const keys = {};
-  { const werte = await inWellen(b.teile, 12, (k) => sGet(b.gen ? h3FiletTeil(b.gen, k) : VOR_WH_TEIL(k), null)); b.teile.forEach((k, i) => { keys[k] = werte[i]; }); }   // l-f12 : par vagues, même ordre   // H3 · tour 2 : un filet par génération (fin du fichier)
+  { const werte = await inWellen(b.teile, 12, (k) => { const tk = b.gen ? h3FiletTeil(b.gen, k) : VOR_WH_TEIL(k); return sGet(tk, null).then((v) => { if (unsicher && !frischGelesen(tk)) unsicher.add(k); return v; }); }); b.teile.forEach((k, i) => { keys[k] = werte[i]; }); }   // l-f12 : par vagues, même ordre   // H3 · tour 2 : un filet par génération (fin du fichier)
   const kopf = { ...b }; delete kopf.teile;           // le tout rendu porte `keys`, pas la liste
   return { ...kopf, keys };
 }
@@ -1280,7 +1280,7 @@ export async function letzteWiederherstellungRueckgaengig({ wer, grund, rolle = 
   if (!g) throw new Error("Grund ist Pflicht");
   // Le RETOUR prend le filet ENTIER (index plus morceaux), là où la carte se
   // contente de l index : c est ici, et ici seulement, qu on paie la maison.
-  const backup = await vorWiederherstellungVoll();
+  const unsicher = new Set(), backup = await vorWiederherstellungVoll(unsicher); if (unsicher.size) { const l = [...unsicher]; throw new Error(`Stand vor der Wiederherstellung nicht vollständig lesbar (${l.slice(0, 5).join(", ")}${l.length > 5 ? " …" : ""}) — es wurde nichts zurückgespielt.`); }   // l-f12 (11.11) : un morceau du filet dont la lecture tombe revenait null = « magasin vide » ; le retour le vidait
   if (!backup) throw new Error("Kein Stand vor einer Wiederherstellung vorhanden — es gibt nichts rückgängig zu machen.");
   // S041-4 — LE RETOUR ETAIT ANONYME. `backupWiederherstellen` prend `wer` et
   // s en sert pour le journal, pour la memoire du chemin de retour perdu
