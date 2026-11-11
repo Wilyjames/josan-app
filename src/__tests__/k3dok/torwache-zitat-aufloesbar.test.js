@@ -44,6 +44,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { torWacheBereich } from "../../../scripts/v10/gardes/ohne-kommentare.mjs";
 
 const RACINE = new URL("../../../", import.meta.url);
 const lies = (p) => readFileSync(new URL(p, RACINE), "utf8");
@@ -56,20 +57,10 @@ const txtVon = (f) => (cache[f] ??= lies(f));
  *  qu'on mesure ici : le domaine qu'un refus nommera. `null` = la porte est
  *  dans `ohneWache`, donc aucun domaine n'est attendu. */
 function bereichVon(porte, datei, zeile) {
-  const txt = txtVon(datei);
+  // 11.11.2026 (M2.balayage, FAUTE …553w) : le CODE seul, jamais un
+  // commentaire ni une chaîne — scripts/v10/gardes/ohne-kommentare.mjs.
   const methode = porte.split(".").slice(1).join(".");
-  const toutes = [...txt.matchAll(/torWache\(/g)].map((m) => m.index);
-  if (!toutes.length) return undefined;
-  const depart = txt.split("\n").slice(0, Math.max(0, zeile - 1)).join("\n").length;
-  const i = toutes.reduce((a, b) => (Math.abs(b - depart) < Math.abs(a - depart) ? b : a));
-  let p = 0, j = i + 8;
-  for (; j < txt.length; j++) { if (txt[j] === "(") p += 1; else if (txt[j] === ")" && --p === 0) break; }
-  const call = txt.slice(i, j + 1);
-  const ohne = (call.match(/ohneWache:\s*\[([^\]]*)\]/) || [null, ""])[1];
-  if ([...ohne.matchAll(/"([A-Za-z0-9_]+)"/g)].some((x) => x[1] === methode)) return null;
-  const je = Object.fromEntries([...((call.match(/je:\s*\{([^}]*)\}/) || [null, ""])[1])
-    .matchAll(/"?([A-Za-z0-9_]+)"?\s*:\s*"([a-z_]+)"/g)].map((x) => [x[1], x[2]]));
-  return je[methode] || (call.match(/torWache\(\s*"([a-z_]+)"/) || [])[1];
+  return torWacheBereich(txtVon(datei), zeile, methode);
 }
 
 /** Les portes écrivantes dont la preuve « WRONG ACTOR » cite `torWache(`. */
