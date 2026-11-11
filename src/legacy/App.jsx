@@ -13499,7 +13499,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   // de travail, pas une archive : il se lit avant les décisions finies.
   const groups=[["eingereicht","Offen"],["in_pruefung","In Prüfung"],["rueckfrage","Rückfrage"],["genehmigt","Genehmigt"],["abgelehnt","Abgelehnt"],["storniert","Storniert"]];
   return(<div data-anker="antr" className="rf-komm rf-komm-antr">
-    {limited&&darfEntscheiden("krank")&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
+    {limited&&darfEntscheiden("krank")&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleitung: Krankmeldungen (inkl. AU-Download) und Schicht-Tausch entscheidest du. Urlaub siehst du — entscheiden Geschäftsführung, Verwaltung oder Lohnbuchhaltung. Vorschüsse entscheiden Geschäftsführung und Lohnbuchhaltung, Gespräche Geschäftsführung oder Teamleiter.")/* P025-F1 · P035-3 (11.11) : le texte C1 du parcours 025 — ce que ce profil décide, les autres nommés par leur libellé */}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
     <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
       sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei Geschäftsführung, Verwaltung oder Lohnbuchhaltung — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>
