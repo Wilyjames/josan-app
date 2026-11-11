@@ -427,7 +427,8 @@ export default function DiagnoseView(props) {
       try {
         if (!supabase || !supabase.from) return;
         const { data, error } = await supabase.from("divergenz_marken")
-          .select("gesetzt_am, geste, wer, grund, aufgehoben_am");
+          .select("gesetzt_am, geste, wer, grund, aufgehoben_am").is("aufgehoben_am", null)
+          .order("gesetzt_am", { ascending: true }).limit(200);   // S-INDEX-18 : seules les ouvertes, la plus ancienne d'abord (« seit » juste au-delà de 200)
         if (lebt) setDivergenzRoh(!error && Array.isArray(data) ? data : null);
       } catch { if (lebt) setDivergenzRoh(null); }
     })();
