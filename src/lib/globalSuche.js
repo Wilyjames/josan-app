@@ -27,9 +27,15 @@ import { normAktenRegister, akteSchluessel } from "./akte.js";
 import { ohneKlammer } from "./menue.js";
 import { ANTRAG_TYP } from "../modules/dispoteam/komm/kommRubriken.js";
 import { detailZumZeigen } from "../modules/antraege/logic.js";
+// F95 = P082-3 · 11.11.2026 (décision n° 20) : les Anträge ne se lisent que pour un profil qui porte la vue
+// « antr » — derrière le Schalter read_from["suche:antraege_nur_antr"] = "an" (app_config) ; absent = AUS,
+// la loupe reste celle d'avant (entrée grisée). Fiche : docs/schalter/suche-antraege_nur_antr.md.
+import { schalterAn } from "../data/backendFlag.js";
 import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER,
   EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL } from "../modules/einsatzsteuerung/zusatz.js";
 
+export const ANTRAEGE_NUR_ANTR_SCHALTER = "suche:antraege_nur_antr";
+const antraegeNurAntrAn = () => { try { return schalterAn(ANTRAEGE_NUR_ANTR_SCHALTER); } catch { return false; } };
 export const MIN_ZEICHEN = 2;
 export const MAX_TREFFER = 50;
 
@@ -133,7 +139,10 @@ export function sucheAlles(q, quellen = {}) {
   // recherche — elle cherche simplement dans ce qui existe.
   const q0 = quellen || {};
   const sd = q0.sd || {}, weeks = q0.weeks || [], material = q0.material || {};
-  const antraege = q0.antraege || [], rechnreg = q0.rechnreg || null;
+  const rechnreg = q0.rechnreg || null;
+  // F95 : `antraegeNurAntr` (booléen) passe devant l'interrupteur — pour le banc et pour un appelant qui sait.
+  const nurAntr = typeof q0.antraegeNurAntr === "boolean" ? q0.antraegeNurAntr : antraegeNurAntrAn();
+  const antraege = (nurAntr && !(q0.allow || []).includes("antr")) ? [] : (q0.antraege || []);
   const fin = q0.fin || null;
   const allow = q0.allow || [], uebersetze = q0.uebersetze || ((s) => s);
   const tt = uebersetze;
@@ -156,7 +165,7 @@ export function sucheAlles(q, quellen = {}) {
   }
 
   // Mitarbeiter — nom, téléphone, e-mail, fonction, adresse de départ
-  for (const m of (sd.mitarbeiter || [])) {
+  for (const m of (sd.mitarbeiter || []).filter(Boolean)) {   // T12 (mod-lib, 11.11) : un trou dans l'état ne blanchit pas la recherche
     const hay = norm([m.name, m.tel, m.email, m.funktion, m.start].filter(Boolean).join(" "));
     if (hay.includes(query))
       // N3 : la personne s'ouvre sur sa Personalakte quand le profil l'a ;
@@ -211,7 +220,7 @@ export function sucheAlles(q, quellen = {}) {
   for (const k of (sd.kunden || [])) if (norm(k).includes(query))
     add(tt("Kunde"), "🏢", k, tt("Kunden-Stammdaten"), ersteErlaubte(allow, "stamm", "plan"));
   // Anträge
-  for (const a of (antraege || [])) {
+  for (const a of (antraege || []).filter(Boolean)) {
     const hay = norm([a.name, a.typ, a.detail, a.grund].filter(Boolean).join(" "));
     if (hay.includes(query))
       // P030-2 : le libellé du type (pas sa clé) et les dates à l'allemande — les mêmes portes que l'écran des Anträge.
@@ -298,9 +307,9 @@ export function sucheAlles(q, quellen = {}) {
   //    ciblage plus fin n'existe aujourd'hui (le promettre serait un saut qui
   //    n'a pas lieu, n°300).
   const gesehenZusatz = new Set();
-  weeks.forEach((w) => (w.blocks || []).forEach((b, bi) => {
-    const titel = (b.titles || []).find(Boolean) || "";
-    (b.days || []).forEach((tag) => {
+  weeks.forEach((w) => ((w && w.blocks) || []).forEach((b, bi) => {   // T12 : semaine ou Kasten null
+    const titel = ((b && b.titles) || []).find(Boolean) || "";
+    ((b && b.days) || []).forEach((tag) => {
       const z = tag ? zusatzNormalisieren(tag.z) : null;
       if (!z) return;
       const ort = [titel, b.addr].filter(Boolean).join(" · ");

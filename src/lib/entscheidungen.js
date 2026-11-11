@@ -238,6 +238,9 @@ export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
  *  seul écran où il peut prendre le fait, et il n ordonne pas, il propose
  *  (clause 287). */
 export const QM_ZIEL = Object.freeze({ qm: "plan" });
+// P016-F1 (revue lib 11.11, TRANCHÉ par délégation — même choix que `nachweis_laeuft_ab`) : la Sperre d'un
+// planifié arrive aussi chez le Teamleiter et l'Einsatzleiter, sur `plan` (ils n'ont pas `dokumente`).
+export const SPERRE_ZIEL = Object.freeze({ ...QM_ZIEL, teamleiter: "plan", einsatzleiter: "plan" });
 export const QM_ZIEL_FILE = Object.freeze({ qm: "entscheidungen" });
 
 export const ENTSCHEIDUNG_REGELN = Object.freeze([
@@ -306,7 +309,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "ma_nicht_planbar", herkunft: "eskalationen",
     quellen: ["maNichtPlanbar"],
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
-    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
     ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
   },
@@ -606,7 +609,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "pflicht_vor_einsatz", herkunft: "wortlaut-274",
     quellen: ["pflichtVorEinsatz"],
     schwere: "rot", ic: "🛡", impakt: "sicherheit", schicht: "plan",
-    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Pflicht nicht gedeckt vor dem Einsatz",
     ursache: "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.",
   },
@@ -1095,7 +1098,7 @@ export function entscheidungRang(e, jetzt) {
   // ③ LE RETARD sur la date limite.
   const frist = alsZeit(x.frist);
   if (now != null && frist != null && frist < now) {
-    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist) / TAG_MS) + 1);
+    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist + berlinVersatz(now) - berlinVersatz(frist)) / TAG_MS) + 1);   // N3 (mod-lib, 11.11) : des JOURS de Berlin, pas des tranches de 24 h — sinon ±1 jour une heure par jour après un changement d'heure
     rang += tage * RANG_VERZUG_JE_TAG;
   }
 
