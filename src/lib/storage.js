@@ -3406,7 +3406,8 @@ async function teilFusion(key){
   return zusammenfuehrenUndSenden(key,e,stand);
 }
 
-// =====================================================//  PR-verw-c-09 (11.11.2026, M2.p-verw-c) — LA RÈGLE DU MÉTIER REJUGE LA FUSION DU REJEU.
+// ============================================================
+//  PR-verw-c-09 (11.11.2026, M2.p-verw-c) — LA RÈGLE DU MÉTIER REJUGE LA FUSION DU REJEU.
 //  Le rejeu de la file fusionne à trois voies (listes unies par `id`) ; il ne connaît aucune règle d'unicité
 //  (« une personne, une Fahrgemeinschaft confirmée par jour », « un véhicule, une période ouverte », « une
 //  Anfrage, une transaction »). En ligne, le module la vérifie au geste ; hors ligne, la saisie de A et celle
