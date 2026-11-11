@@ -442,8 +442,8 @@ export function arbzgDurchschnitt({ historie = null, fenster = null } = {}) {
       minutenJeWerktag: null, werktageImFenster: null, fenster });
   }
   let werktage = 0;
-  const von = new Date(fenster.von);
-  const bis = new Date(fenster.bis);
+  const mittag = (t) => new Date(/^\d{4}-\d{2}-\d{2}$/.test(String(t)) ? t + "T12:00:00" : t);   // audit 11.11 (mod-lib F2) : un JOUR se lit à midi local — minuit UTC + pas locaux perdaient le dernier jour (été→hiver, 29.03)
+  const von = mittag(fenster.von), bis = mittag(fenster.bis);
   for (const d = new Date(von); d <= bis; d.setDate(d.getDate() + 1)) {
     if (d.getDay() !== 0) werktage += 1;
   }

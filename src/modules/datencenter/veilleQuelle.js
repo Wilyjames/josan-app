@@ -58,10 +58,10 @@ export function veilleAusLesung({ eintraege = null, stand = null, quellen = null
 }
 
 /** Le crochet du cockpit. */
-export function useDokumentAuffaelligkeiten(weeks = []) {
-  const q = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen() });
-  const r = useQuery({ queryKey: ["dokumentregister"], queryFn: () => registerRepository.liste() });
-  const z = useQuery({ queryKey: ["dokumentregister", "zeiger"], queryFn: () => registerRepository.zeiger() });
+export function useDokumentAuffaelligkeiten(weeks = [], { aktiv = true } = {}) {   // 11.11 rev (086 P086-1, TRANCHÉ voie 1) : la coque peut la MESURER pour les profils qui en ont besoin (`aktiv`) ; sans eux, aucune lecture
+  const q = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen(), enabled: !!aktiv });
+  const r = useQuery({ queryKey: ["dokumentregister"], queryFn: () => registerRepository.liste(), enabled: !!aktiv });
+  const z = useQuery({ queryKey: ["dokumentregister", "zeiger"], queryFn: () => registerRepository.zeiger(), enabled: !!aktiv });
   return useMemo(() => auffaelligkeitenAusQuellen({ quellen: q.data, register: r.data, zeiger: z.data, weeks }),
     [q.data, r.data, z.data, weeks]);
 }

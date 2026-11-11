@@ -41,8 +41,8 @@ export function obenAngekommen(ziel, dokument = typeof document === "undefined" 
 }
 
 /** Ce que le geste fera au relâcher (pur, pour le banc). */
-export function ziehenUrteil({ weg, online = true, eingabe = false }) {
-  if (!(weg >= SEUIL_PX)) return { tun: "nichts", text: "Zum Aktualisieren ziehen" };
+export function ziehenUrteil({ weg, online = true, eingabe = false, quer = 0 }) {
+  if (!(weg >= SEUIL_PX) || Math.abs(quer) > weg) return { tun: "nichts", text: "Zum Aktualisieren ziehen" };
   if (eingabe) return { tun: "nichts", text: "Eingabe läuft — erst speichern" };
   if (!online) return { tun: "nichts", text: "Offline — Aktualisieren nicht möglich" };
   return { tun: "neuladen", text: "Loslassen zum Aktualisieren" };
@@ -55,7 +55,7 @@ export function ziehenZumAktualisierenInstallieren({ w = typeof window === "unde
   if (installiert || !w || !w.document || !istInstalliert(w)) return () => {};
   installiert = true;
   const d = w.document;
-  let start = null, weg = 0, pille = null;
+  let start = null, weg = 0, pille = null, startX = 0, quer = 0;
   const zeigen = (text, anteil) => {
     if (!pille) {
       pille = d.createElement("div");
@@ -64,23 +64,23 @@ export function ziehenZumAktualisierenInstallieren({ w = typeof window === "unde
       Object.assign(pille.style, { position: "fixed", left: "50%", top: "calc(env(safe-area-inset-top, 0px) + 8px)",
         transform: "translateX(-50%)", zIndex: "2147483000", padding: "8px 14px", borderRadius: "999px",
         background: "#0A1523", color: "#EFE6CE", font: "600 13px/1.2 var(--jf, system-ui)",
-        boxShadow: "0 6px 20px rgba(0,0,0,.25)", pointerEvents: "none", transition: "opacity .15s" });
+        boxShadow: "0 6px 20px rgba(0,0,0,.25)", pointerEvents: "none", transition: "opacity .15s", width: "max-content", maxWidth: "calc(100vw - 24px)", boxSizing: "border-box", textAlign: "center" });
       d.body.appendChild(pille);
     }
     pille.textContent = "↻ " + text;
     pille.style.opacity = String(Math.min(1, 0.35 + anteil));
   };
   const verbergen = () => { if (pille) { pille.remove(); pille = null; } };
-  const urteil = () => ziehenUrteil({ weg, online: w.navigator ? w.navigator.onLine !== false : true,
+  const urteil = () => ziehenUrteil({ weg, quer, online: w.navigator ? w.navigator.onLine !== false : true,
     eingabe: eingabeLaeuft() || eingabeImDom(d) });
   const an = (e) => {
     if (!e.touches || e.touches.length !== 1) { start = null; return; }
     start = obenAngekommen(e.target, d) ? e.touches[0].clientY : null;
-    weg = 0;
+    weg = 0; quer = 0; startX = e.touches[0].clientX;
   };
   const bewegt = (e) => {
     if (start == null || !e.touches || !e.touches.length) return;
-    weg = Math.min(MAX_PX, Math.max(0, e.touches[0].clientY - start));
+    weg = Math.min(MAX_PX, Math.max(0, e.touches[0].clientY - start)); quer = e.touches[0].clientX - startX;   // rev-pwa 5 : diagonale ≠ tirage
     if (weg < 12) { verbergen(); return; }
     zeigen(urteil().text, weg / SEUIL_PX);
   };
