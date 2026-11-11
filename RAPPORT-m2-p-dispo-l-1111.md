@@ -59,6 +59,13 @@ Wochenplan ouverture froide 795 / 840 ms bureau.
 - `TZ=UTC node scripts/profils-1111/dispo-l-03-wochen-n1.rouge.mjs --dist <build>` → 1 (rouge voulu, 62 lectures une par une)
 - `npx vitest run src/__tests__/profils-1111/dispo-l-04-cockpit-recalcul.rouge.test.js` → 1 (1 rouge voulu, 1 témoin vert)
 
+## Train 30 en prod (@b8f4157fed, origin/coord/train-ecrans-5 @fddbebab1e)
+Fusionné dans ma branche (merge b0dc7181eb, sans conflit). Delta de l'app depuis la candidate : 20 fichiers, dont aucun des
+fichiers fautifs (planung.js, supabase.js, eigenVorab.js, useFirmenErgebnisse.js, App.jsx) ; firmenkosten.js : 1 ligne, sans
+effet sur la cause de PR-dispo-l-04. Bancs vitest rejoués sur la tête fusionnée : PR-dispo-l-02 et -04 toujours ROUGES (code 1).
+Bancs 01 et 03 (sondes) : fichiers inchangés → état inchangé, non rejoués. Mesures « avant » de la candidate tenues pour
+valables (ordre du chef) ; les « après » viendront au train qui touchera ces fichiers.
+
 ## POINT D'ARRÊT
 « avant fait, en attente du prochain train ». Petit monde (5 passages) et jeu gonflé (3 passages), 3 tailles ; 4 fautes prouvées
 et routées (une par message) ; chef prévenu sur le bus.
