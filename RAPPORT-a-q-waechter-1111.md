@@ -80,4 +80,4 @@ Méthode : la suite ENTIÈRE (`src/__tests__ src/lib src/components src/modules`
 
 ## POINT D'ARRÊT
 
-11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Suite : wagon 2, instant 1 tranches 2–6 (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
+11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Wagon 2 en cours : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
