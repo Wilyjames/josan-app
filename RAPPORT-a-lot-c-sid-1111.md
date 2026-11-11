@@ -7,7 +7,24 @@
   - u-app1-1111 (prod) : p025-f7-pr-gf-c-15-vorher (cherche « const tor=await abwesenheitTor.entscheiden( » ; ma ligne garde le try/catch P015-F1 : « let tor;try{tor=await… »), p055-f1-vorschuss-gezaehlt (`antragEntscheidetWirklich` absent du jeu de noms du banc, à cause d'`openAEnt` rejoué sur la ligne de sonstigeOffen), p060-f4-f5-mein-konto (`normTel` absent du jeu de noms, à cause du contrôle 6–15 chiffres rejoué).
   - lot-c-app-1111 (lot C) : p015-antraege-entscheiden (cherche l'ancienne ligne entscheiden), p050-f1 (`stableJson` de la prod absent du jeu de noms), p095-f3 (verdict), p060-f4-konto-toast (syntaxe du bloc extrait) — bancs du lot C écrits pour les anciennes lignes, que la prod a remplacées.
   - p019-f6-unbekannte-adresse : refus « zugriff_verweigert » attendu, à examiner.
-  Décision demandée à M2 : (a) prendre les lignes de la prod TELLES QUELLES (entscheiden, sonstigeOffen, saveInfo) en abandonnant les rejeux P015-F1 / openAEnt / P070-08, et adapter les bancs lot-c-app-1111 à la prod ; ou (b) garder les rejeux et passer les FAUTES aux bancs u-app1 chez A.
+  DÉCISION M2 (a) appliquée (fa18662126 et suivant) : lignes de la prod reprises telles quelles — entscheiden, sonstigeOffen, saveInfo, gesendet (13024), message de refus (3 l.), date du refus (13362) ; `antraegeEntscheidbar:openAEnt` retiré de la Lage ; imports devenus inutiles retirés. App.jsx 22520. Bancs u-app1 de la prod : 13/13 verts.
+  Rejeux abandonnés, faute par faute :
+  | faute | la prod corrige ? | banc |
+  |---|---|---|
+  | P060-F4 / 050-F1 | oui (saveInfo de la prod) | p050-f1, parcours-060 p060-f4 : visent la prod, verts |
+  | P070-08 (3 chiffres) | NON | p070-08-telefon-ziffern.rouge → FAUTE A.u-app1 |
+  | P015-F1 (refus de la porte dit) | NON | p015-f1-p095-f2-entscheiden.rouge → FAUTE |
+  | P095-F2 (message de refus, clef dérivée) | NON | même banc → FAUTE |
+  | P015-F3 (Lage « entscheidbar ») | NON | p015-f3-lage-antraege-entscheidbar.rouge → FAUTE |
+  | P077-1 (gesendet sans droit) | NON | p077-1-wa-gesendet-nur-mit-recht.rouge → FAUTE |
+  | P095-F3 (genehmigen sans gefahr:false) | NON | p095-f3-genehmigen-ohne-papierkorb.rouge → FAUTE |
+  | P019-F6 | oui (ligne `go` = prod) | p019-f6 : texte du témoin = prod, vert |
+  FAUTE envoyée : 20261111T170457Z-M1_lot-c-A_u-app1-siku (copies A.chef-train …7r8r, M2 …qpak).
+  Anciens .rouge (ordre M2 17:05Z) :
+  - P025-F7 → bancs d'A u-app1/p025-f7-pr-gf-c-15-vorher (la ligne passe `vorher` et dit `ueberholt`) + parcours-025/p025-zweites-geraet-ueberschreibt-entscheidung (la porte : rien n'est écrit si décidé ailleurs ; qui a VU l'accord peut le retirer) → même comportement : OUI. RETIRÉ. (Écart de conception noté : chez A, « in Prüfung » vu « eingereicht » est aussi refusé ; ce n'est pas la faute.)
+  - P025-F4 → u-app1/p055-f1-vorschuss-gezaehlt (Tausch beantragt / genehmigt non inscrit compte, umgesetzt non ; Vorschuss chez qui le décide) → même comportement : OUI pour la pastille. RETIRÉ. La part Lage est P015-F3 (.rouge ci-dessus).
+  - P032-4 → u-app1/p032-4-bilanz-ln-abgeleitet couvre la section 07 seulement → même comportement : NON pour la TUILE « ohne LN » (S.oLN). Banc réécrit sur la prod, GARDÉ en .rouge (tuile rouge, section verte) → FAUTE P032-4 (tuile) à A.u-app1.
+  Ancienne question à M2 : (a) prendre les lignes de la prod TELLES QUELLES (entscheiden, sonstigeOffen, saveInfo) en abandonnant les rejeux P015-F1 / openAEnt / P070-08, et adapter les bancs lot-c-app-1111 à la prod ; ou (b) garder les rejeux et passer les FAUTES aux bancs u-app1 chez A.
 
 ## FIN D'ÉTAPE (11.11 ~16:00Z) — tête dbee836852, base 31g @90577fdbdc — POINT D'ARRÊT
 - Base FIXÉE par M2 : origin/coord/train-ecrans-5 @90577fdbdc (express 31g) ; `git merge-tree` propre ; vite build 0 (133 assets) ; db-manifest vergleich 0 ; App.jsx 22520.

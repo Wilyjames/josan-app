@@ -1,4 +1,4 @@
-// ROUGE VOULU jusqu'à l'application de la fiche P032-4 dans src/legacy/App.jsx.
+// 11.11 — vise la prod c600df34a1 : la section 07 de la prod est verte (u-app1 p032-4-bilanz-ln-abgeleitet) ; la TUILE « ohne LN » (S.oLN) ne compte pas le LN dérivé → ROUGE, FAUTE P032-4 (tuile) à A.u-app1.
 // P032-4 (MAJEUR) — même semaine : l'écran Leistungsnachweise dit « 0 ohne LN » (le Leistungsnachweis dérivé du
 // plan compte, Wortlaut 516), la Wochenbilanz dit « 1 ohne LN » et liste le jour en « 07 OHNE LEISTUNGSNACHWEIS ».
 // Le banc EXÉCUTE les vraies lignes de la Wochenbilanz (tuile et section 07) trouvées par leur contenu.
@@ -29,7 +29,7 @@ function bilanz(dok) {
   const S = computeWeek(week, (e) => e.ab || e.gm, { basis: "geplant" });
   const bdZ = APP[zeileNr('const BD=useMemo(()=>blockDays(week).filter(x=>clean(x.status)!=="Storniert"),[week]);')];
   const namen = { week, lnState, S, blockDays, clean, lnTagGedeckt, abgeleiteteLnIndex, abgeleiteterLn, sidFuer, tagZaehltAlsBaustellentag,
-    useMemo: (f) => f(), useQuery: () => ({ data: dok }), dokumenteListeAbfrage: () => ({}) };
+    useMemo: (f) => f(), useQuery: () => ({ data: dok }), dokumenteListeAbfrage: () => ({}), showSec: () => true };
   // la ligne « const BD=… » entière (ce qu'elle déclare d'autre vaut pour la tuile et la section)
   const erklaert = [...bdZ.matchAll(/(?:^|;)\s*const (\w+)=/g)].map((m) => m[1]);
   const welt = ausfuehren(`${bdZ}\nreturn {${erklaert.join(",")}};`, namen);
