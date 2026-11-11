@@ -1,4 +1,4 @@
-// ROUGE VOULU : la loupe montre à la Lohnbuchhaltung un article Material non ouvrable, sans dire pourquoi au doigt, et avec un motif faux (« keine eigene Ansicht ») — à verdir par la correction dans src/components/GlobalSearch.jsx (l. 141-146 et 171)
+// ROUGE VOULU : la loupe montre à la Lohnbuchhaltung un article Material non ouvrable, sans dire pourquoi au doigt, et avec un motif faux (« keine eigene Ansicht ») — à verdir par la correction dans src/components/GlobalSearch.jsx (l. 141-146 et 168)
 //
 // PARCOURS 054 (11.11.2026) — profil Lohnbuchhaltung (drole « lohn »), zone
 // Material / Mietmaterial. Joué au navigateur (vite + PGlite local, 390×844 et
