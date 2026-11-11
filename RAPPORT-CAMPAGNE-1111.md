@@ -1,6 +1,6 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 09:51Z (UTC)** — version 4.
+**Mise à jour : 11.11 10:24Z (UTC)** — version 5 : preuves COMPLÈTES (100 parcours), 6 premières fautes ROUVERTES.
 **Tête de train en prod : `coord/train-ecrans-5` @fddbebab1e = TRAIN 30 (09:06Z) + EXPRESS 30b hotfix Team CSS (09:26Z), index-CpRxIrCa.js, 3 URL à 200** — source : etat/A.md battement 09:43Z (bus @53ca073c3f) ; git origin/coord/train-ecrans-5 @fddbebab1e. Train 30 seul : @b8f4157fed (INFO de A 20261111T091614Z-A-M2-vkla).
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
@@ -21,13 +21,13 @@ Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1
 | hors ligne / PWA | 6 | 1 | — | — | [INCONNU] | 5 | 0 |
 | autres modules | 178 | 86 | — | — | [INCONNU] | 81 | 0 |
 | profils M2 F/L/C (domaine pas encore trié) | 106 | [INCONNU] | — | — | [INCONNU] | [INCONNU] | 2 (PR-ma-c-01, PR-dispo-c-08) |
-| PREUVES parcours 001–085 (85 parcours, M2.v01–v17) | 471 | 359 dites | 48 | 312 | **48 (train 30)** | 101 ouvertes | — |
-| **total (lignes de relevé + fautes M2)** | **742** | **299** (+ profils [INCONNU]) | **48** (sur 85 parcours) | **312** | **48** (train 30, unité : faute des parcours) ; lignes de relevé : [INCONNU] | **317** (+ profils [INCONNU]) | **8** |
+| PREUVES parcours 001–100 (100 parcours, COMPLET) | 551 | 420 dites | 54 | 364 | **54 (train 30 + 30b)** | 117 ouvertes + **6 ROUVERTES** | — |
+| **total (lignes de relevé + fautes M2)** | **742** | **299** (+ profils [INCONNU]) | **54** (sur 100 parcours) | **364** | **54** (train 30 + 30b, unité : faute des parcours) ; lignes de relevé : [INCONNU] | **317** (+ 6 ROUVERTES des preuves, + profils [INCONNU]) | **9** |
 
 Comment lire (une source par colonne) :
 - **Deux unités.** Lignes de domaine : (a) LIGNES des tableaux « Fautes » de groupe-1..7.md (522 lignes ; une ligne peut porter plusieurs fautes), plus (b) les fautes NEUVES de M2, une par numéro : S-PAIE (5), S-KOMM (29), S-INDEX (25), S-RT (9), S-EDGE (19), 4 du hotfix Team (CSS), 55 des profils. Lignes PREUVES : une FAUTE par ligne de docs/PARCOURS (compte des fenêtres v01–v17). Les deux unités ne s'additionnent pas l'une à l'autre : le total « trouvées » (668) ne compte PAS les 419 fautes des preuves, qui sont pour la plupart les mêmes que les lignes de relevé.
 - **corrigées (commit)** = titre de commit (relevés : la case « état » commence par CORRIGÉE / DÉJÀ CORRIGÉE / LIVRÉE ; M2 : « corrigée » ou « AUS » dans le tableau de fautes de la fenêtre, migration 42xxxx sur sa branche, PAS fondue). Paie : + S-PAIE-01 (migration 420000) + S-PAIE-04/05 (« déjà écrites » par le lot L, 111700/111300/111950/111960). Komm : + S-KOMM-02 à -16 (15, migrations 423000–423210, dont 6 derrière AUS). Index : S-INDEX-01, -03, -04 (425000/425100/425200). Temps réel : 3 (426000). Edge : S-EDGE-01 à -15 (dont 2 derrière AUS).
-- **prouvées** = banc `.rouge` rejoué vert par une fenêtre M2.v sur la candidate du train 30 @2a8b95bc09 : **48 sur 85 parcours** (001–085 ; RELEVE-M2.chef-preuves.md et RAPPORT-m2-chef-preuves-1111.md, point d'arrêt 09:15Z, m2/chef-preuves-1111 @fb213a044 ; 001–005 = m2/v01-1111, 19).
+- **prouvées** (v5) = **54 sur 100 parcours**, verdicts rejoués sur la tête de prod fddbebab1e sans changement (RAPPORT-m2-chef-preuves-1111.md, compte de 10:20Z, m2/chef-preuves-1111 @251a313b9b ; 086–100 : m2/v18-1111 @29477782b6). **ROUVERTES = 6** : la correction dite faite ne tient pas sur l'arbre fondu — elles comptent dans « restantes ». Avant v5 : **48 sur 85 parcours** (001–085 ; RELEVE-M2.chef-preuves.md et RAPPORT-m2-chef-preuves-1111.md, point d'arrêt 09:15Z, m2/chef-preuves-1111 @fb213a044 ; 001–005 = m2/v01-1111, 19).
 - **en prod** : la candidate 2a8b95bc09 est ancêtre de la tête prod b8f4157fed (git merge-base) → les **48 fautes prouvées sont en prod au train 30**. Pour les lignes de relevé et les fautes M2, ce qui est dans le train 30, par domaine : [INCONNU] (aucune source ne le compte). Aucune migration M2 (42xxxx) en prod. Les corrections propres de M2 (serveur) ont leurs bancs sur leurs branches, pas sur un arbre fondu : elles sont « corrigées », PAS « prouvées ».
 - **pas dans ce train** = correction dite faite mais sur une branche non fondue, banc rouge sur la candidate : **312** (85 parcours). Elles ne sont PAS dans « restantes ».
 - **restantes** = trouvées − corrigées (commit) − lignes closes sans correction (refusée, décision, doublon, levée ; M2 : « retirée », « fausse alerte », « classée saine »). Index : 2 retirées (S-INDEX-02, -25). Temps réel : 1 retirée (S-RT-04).
@@ -44,6 +44,7 @@ Comment lire (une source par colonne) :
 | PR-dispo-c-08 (NEUVE, profil Dispo collisions) | `storage.js` | OUVERTE ; routée à A.l-storage | même source |
 | P010-1 = P020-F4 (startWache) | src/lib (startWache) | PAS DANS CE TRAIN : wagon a/l-horsligne-1111 @854eb12723 (train 31) | RELEVE-M2.chef-preuves.md ; M2 09:25Z |
 | P027-7 | (correctif b8291863dc) | PAS DANS CE TRAIN : b8291863dc sur a/rev-lib-1111, SANS WAGON (vu par v06) | RELEVE-M2.chef-preuves.md ; M2 09:25Z |
+| P096-04 | supabase.js / kvEigen.js | PRÉSENTE en prod ; correctif a/l-supakv-1111 @8310ecf95, wagon visé train 32 | RAPPORT-m2-chef-preuves-1111.md @251a313b9b |
 | P029-3 | dite couverte par le Lot C 477154e540 [DIT] | EN ATTENTE de preuve (M2.v06, parcours 026–030, pas de compte à 04:16Z) | chef-preuves @408018d990 |
 
 Également nommées « bloquant » dans les sources :
@@ -62,6 +63,7 @@ Comment lire (une source par colonne) :
 
 Wagons rendus par M1 à A avant l'arrêt (10) : etat/M1.md 09:04Z §« Wagons rendus ». INFO « TRAIN 30 en prod @b8f4157fed » : A 09:16Z, relayée par M2.chef-serveur 09:23Z.
 Wagons serveur M2 rendus à A (M2.chef-serveur 09:23Z ; bus …-4sf4, …-0qkx vus dans suivi) : 5 — s-realtime (426000) · s-index (425000, 425100, 425200) · s-paie (420000, tête 12a74a9a2a) · s-edge wagons 1+2 (427000) · s-edge wagon 3 @6deb662096 (427100, remplace la tête). 426100 (s-realtime) écartée, doublon de 427100. s-komm : wagon 1 tête 7e3a266ba1 (INFO au chef, bus …-lev1). Depuis : s-paie wagon 2 (420100, tête 8ff5cb9761, bus …-djep) et wagon 3 (420200 derrière AUS, tête 0b8e3675b4, bus …-yd5i). Aucun wagon M2 en prod.
+À 10:14Z, M2.chef-serveur annonce **12 wagons serveur chez A** (ids bus …-nyle, …-b4om, …-zp8r, …-cefg, …-0qkx, …-v657 URGENT S-KOMM-01, …-8kj7, …-poso, …-lqiv, …-bogm, …-kgwt, …-2hh8) [DIT, ids non relus un à un].
 
 ## 4. PAR DOMAINE
 
@@ -98,7 +100,13 @@ Fautes vues par deux fenêtres, déjà fondues par les sources elles-mêmes (com
 | 076–080 (v16 @6fefe89411) | 27 | 25 | 2 | 0 | 23 | 2 (F5, P080-7) | 1 | 1 | même source |
 | 001–005 rejoué sur le train 30 en prod | — | — | 0 changement | | | | | | M2 09:25Z ; m2/v01-1111 @60bc48c2e6 |
 | **total 85 parcours, 001–085 (09:15Z)** | **471** | **359** | **48** | **0** | **312** | 4 | **101** | **12** | RELEVE-M2.chef-preuves.md, m2/chef-preuves-1111 @fb213a044 |
-| 086–100 | [INCONNU] | | | | | | | | M2.v18 neuve sur 086–100 puis P096-04 |
+| 086–100 (v18 @29477782b6) | 80 | 60 | 6 (+1 moitié) | **6** | 51 | 1 (P096-04) | 17 (+2 parts) | 3 | RAPPORT-m2-chef-preuves-1111.md @251a313b9b |
+| **TOTAL 100 parcours, tête de prod fddbebab1e (10:20Z)** | **551** | **420** | **54** | **6** | **364** | — | **117** | **15** | même source (10:10Z : 551/419/54/6/363/118/15 ; P096-04 passée de « ouverte » à « pas dans ce train » à 10:13Z) |
+
+**Les 6 ROUVERTES** (086–100, M2.v18) : strictes — P100-09, P100-10, part chunkFehler de P100-06 ; « la correction ne couvre pas le cas » — 088-1 (dokumentation hors ligne, 108ccd7360 ; FAUTE à M1.c-projekte, bus …-4pgw), P100-05, P095-F4.
+Prouvées de 086–100 : P091-1 (BLOQUANT), P092-1, P092-2, P095-F5, P099-01, P100-02, + part bloquante de P100-06.
+P096-04 (BLOQUANTE) : présente en prod (fddbebab1e) ; corrigée par A.l-supakv sur a/l-supakv-1111 @8310ecf95 (banc de comportement vert là), wagon visé train 32 → « pas dans ce train ».
+**6 écarts de wagon** (correction hors du wagon déclaré, ou branche sans wagon) : corr-g3-divers b4ce052e16 hors 17aab2113b (P094-03/04/05) · rev-statistik 970706d35 hors b566f39087 (P098-8, P098-4/07) · lot-k 762f61378 + 0fe48b43f hors 9d7684a035 (P098-1 PAIE, P098-6) · corr-verwaltung SANS WAGON, 0fc35729b au-delà de sa tête (8 fautes du 096) · rev-lib SANS WAGON, 50c7f2a8f7 (P100-07 BLOQUANT) · (6e : texte coupé dans la source, [INCONNU]).
 
 Parcours sans AUCUNE correction dite (toutes ouvertes) : 024 (8), 037 (6), 038 (5), 039 (7), 040 (6), 043 (2), 045 (2), 052 (6), 068 (5) — chef-preuves @408018d990.
 Alertes des fenêtres de preuve (chef-preuves, etat/M2.md 04:16Z) : P055-F1 n'est PAS couverte par 9ac12b3fd2 → ouverte · P085-6 restera rouge après fix-lib-3 e787c03a98 · P083-F1 demande Lot C ET a/l-p083 · P053-1 en deux moitiés (m1/c-kraft + lot K) · P036-F1 banc vert mais écran rouge (App.jsx:10992).
@@ -739,4 +747,4 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 09:51Z — version 4 poussée : EXPRESS 30b en prod (@fddbebab1e, 09:26Z) ; serveur recompté depuis les RAPPORT m2/s-* (s-chantier, s-droits, s-flotte neufs) ; profils recomptés (106 sans doublon) ; train 31 visé 10:30Z. Prochain pas : INFO « TRAIN 31 en prod » ; 106200 ce soir ; rejeu des preuves sur le train 30 ; états des fautes des profils ; RAPPORT m1/* et a/*. Rapport PAS final.
+11.11 10:24Z — version 5 poussée : preuves COMPLÈTES 100 parcours (551 / 420 / 54 prouvées / 6 ROUVERTES / 364 pas dans ce train / 117 ouvertes), P096-04 ajoutée aux bloquantes (9), 12 wagons serveur chez A [DIT]. Train 31 visé 10:30Z : pas encore d'INFO. Prochain pas : INFO « TRAIN 31 en prod » ; 106200 ce soir ; états des profils ; RAPPORT m1/* et a/*. Rapport PAS final.
