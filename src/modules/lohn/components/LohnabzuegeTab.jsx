@@ -36,7 +36,7 @@ import { darfLohn, rechtEntzogenText } from "../rechte.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js";
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -89,8 +89,8 @@ function AbzugZeile({ l, bestaetigen, ablehnen, stornieren, darfZurueck, darfAbz
     if (!ja) return;
     setBusy(true);
     try {
-      const r = await bestaetigen({ id: l.id });
-      toast && toast(`✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}` + (r.verschobenVon ? ` · ${tt("Lohn")} ${r.verschobenVon} ${tt("ist schon freigegeben — Abzug mit Lohn")} ${r.lohnabzug.monat}` : ""), r.verschobenVon ? "warn" : undefined);   // décision Wilfrid 10.11 (tank M4) : le report se dit
+      const r = await abzugBestaetigenMitAusweg({ l, bestaetigen, fragen: ({ zu, folge }) => frage({ titel: `${tt("Abzug auf")} ${anzeigeDatum(folge)} ${tt("buchen?")}`, text: `${l.maName || l.maId} · ${euro(l.betrag)} · ${l.grund || "—"}`, details: `${anzeigeDatum(zu)} ${tt("ist abgeschlossen und bleibt unverändert. Der Betrag wird mit dem Lohn")} ${anzeigeDatum(folge)} ${tt("abgezogen; das Kraftstoff-Konto des Mitarbeiters steht danach auf null.")}`, gefahr: true, okLabel: `${tt("Auf")} ${anzeigeDatum(folge)} ${tt("buchen")}` }) }); if (!r) { setBusy(false); return; }   // P053-1 : un mois clos n'oblige plus à rouvrir une clôture
+      toast && toast((r.geschlossenVon ? `${anzeigeDatum(r.geschlossenVon)} ${tt("ist abgeschlossen — Abzug mit Lohn")} ${anzeigeDatum(r.lohnabzug.monat)} · ` : "") + `✓ ${tt("Abgezogen")} ${euro(r.lohnabzug.betrag)} — ${tt("Kraftstoff-Konto steht wieder auf")} ${euro(r.saldo)}` + (r.verschobenVon ? ` · ${tt("Lohn")} ${r.verschobenVon} ${tt("ist schon freigegeben — Abzug mit Lohn")} ${r.lohnabzug.monat}` : ""), (r.verschobenVon || r.geschlossenVon) ? "warn" : undefined);   // décision Wilfrid 10.11 (tank M4) : le report se dit
     } catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };
