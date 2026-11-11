@@ -165,6 +165,14 @@ describe("K1-RECHTE-27 · Zugänge wie am 27.10. nach den Entscheiden des Inhabe
     const NACH_STICHTAG_ENGER = ["state:notation", ...LOT_L_1111];   // lot L (20261111111300) : state:monatsabschluss, la part MA = le statut seul
     for (const [k, v] of Object.entries(W.S27.schalter["C1.b"])) if (!NACH_STICHTAG_ENGER.includes(k)) expect([k, ohneDispo(sch["C1.b"][k])]).toEqual([k, v]);
     for (const k of NACH_STICHTAG_ENGER) expect(String(sch["C1.b"][k] && sch["C1.b"][k].notiz), k).toContain(k === "state:notation" ? "de ses propositions" : "LOT L 11.11.2026");
+    // A.mig (train 32) : la note ne suffit pas — lot L n'ajoute QUE la part « ma » (statut seul) et sa clé d'interrupteur ;
+    // ôtées ces deux clés et la phrase « LOT L », state:monatsabschluss est le Stichtag (à L-D1 près), à l'identique.
+    { const ist = sch["C1.b"]["state:monatsabschluss"];
+      expect(ist.spec.ma).toEqual({ ohne: [{ pfade: [["*", "schnappschuss"]], recht: "lohn.betraege_lesen" }], schreiben: "nein" });
+      expect(ist.spec.ma_schalter).toBe("monatsabschluss_ma_nur_status");
+      const s = { ...ist.spec }; delete s.ma; delete s.ma_schalter;
+      const ohneLotL = { ...ist, spec: s, notiz: String(ist.notiz).replace(/ · LOT L 11\.11\.2026 : .*$/, "") };
+      expect(["state:monatsabschluss", ohneDispo(ohneLotL)]).toEqual(["state:monatsabschluss", W.S27.schalter["C1.b"]["state:monatsabschluss"]]); }
     // K4-RECHTE-ZURUECK-2 : QCM C3 b (20261031138200) legt nach dem Stichtag zwei Zeilen an.
     // Ihre Spec hat kein « ma », der Rückweg fasst sie nicht an — und darf sie nicht löschen :
     // ohne sie zeigte state:buerokonfig den Fixgehalt je Person wieder (Entscheid nach dem 27.10.).
