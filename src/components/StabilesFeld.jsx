@@ -106,8 +106,8 @@ export default function StabilesFeld({ value, onChange, onFocus, onBlur, mehrzei
   };
   const el = mehrzeilig ? <textarea ref={feld} {...rest} {...handlers} /> : <input ref={feld} {...rest} {...handlers} />;
   if (!kollision) return el;
-  return (<>{el}<span className="feld-fremd" role="status" data-anker="feld.fremd" style={{ display: "block", fontSize: 12, lineHeight: 1.35, marginTop: 4, fontWeight: 600 }}>
+  return (<>{el}<span className="feld-fremd" role="status" data-anker="feld.fremd" style={{ display: "block", fontSize: "var(--fs-xs)", lineHeight: 1.35, marginTop: 4, fontWeight: 600 }}>
     {tt("Inzwischen von jemand anderem geändert.")} {tt("Dein Text")}: „{kollision.mein}“{" "}
-    {!rest.readOnly && !rest.disabled && <button type="button" onClick={meinenBehalten} style={{ marginLeft: 6, fontSize: 12, padding: "2px 8px", minHeight: 28, cursor: "pointer" }}>{tt("Meinen Text behalten")}</button>}
+    {!rest.readOnly && !rest.disabled && <button type="button" onClick={meinenBehalten} style={{ marginLeft: 6, fontSize: "var(--fs-xs)", padding: "2px 8px", minHeight: 28, cursor: "pointer" }}>{tt("Meinen Text behalten")}</button>}
   </span></>);
 }
