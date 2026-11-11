@@ -120,5 +120,9 @@ P072-2 → A.l-f19 · P075-1 → M1.r29a · P042-1/3/4/5, P044-2/3/4 → M1.r29a
 - Compte inchangé : 471 / 359 / 48 PROUVÉES / 0 ROUVERTE / 312 pas dans ce train / 101 ouvertes / 12 décisions.
 - M2.v18 réveillée : merge de b8f4157fed avant 086–100.
 
+## Delta EXPRESS 30b en prod @fddbebab1 (09:26Z) — rejoué par le chef pour 001–085, 09:35Z
+- Delta depuis b8f4157fe : hotfix Team CSS 6d5f61e32 (styles/team.js:1161) + 1ec0d6070 (styles.js:12680) + artefacts. Recherche dans docs/PREUVES-1111/ de v01–v17 (hash, u-styles-hotfix, styles/team.js, styles.js:126xx) : AUCUNE faute concernée → aucun rejeu, compte inchangé (471 / 359 / 48 / 0 / 312 / 101 / 12).
+- M2.v18 : merge de fddbebab1 demandé.
+
 ## POINT D'ARRÊT
-11.11 09:15Z — chef neuf (relève : RELEVE-M2.chef-preuves.md). 85 parcours jugés sur 2a8b95bc09 : 471 fautes / 359 dites corrigées / 48 PROUVÉES / 0 ROUVERTE / 312 pas dans ce train / 101 ouvertes / 12 décisions. Anciennes fenêtres v02–v20 : 12 archivées, 7 (v02, v03, v06, v08, v09, v11, v16) à archiver par M2 (refus du garde-fou). Vivante : M2.v18 neuve (Opus 5, session_01CJuqpkQJSgG4UPKHuTiwN6, m2/v18-1111) sur 086–100 puis P096-04. Train 30 (b8f4157fed) : delta fait 09:23Z, rien ne change. Prochain pas : express 30b, puis 31 (rejeu du delta).
+11.11 09:15Z — chef neuf (relève : RELEVE-M2.chef-preuves.md). 85 parcours jugés sur 2a8b95bc09 : 471 fautes / 359 dites corrigées / 48 PROUVÉES / 0 ROUVERTE / 312 pas dans ce train / 101 ouvertes / 12 décisions. Anciennes fenêtres v02–v20 : 12 archivées, 7 (v02, v03, v06, v08, v09, v11, v16) à archiver par M2 (refus du garde-fou). Vivante : M2.v18 neuve (Opus 5, session_01CJuqpkQJSgG4UPKHuTiwN6, m2/v18-1111) sur 086–100 puis P096-04. Train 30 (b8f4157fed) : delta fait 09:23Z, rien ne change. Express 30b (fddbebab1) : delta fait 09:35Z, rien ne change. Prochain pas : train 31 (visé 10:30Z), rejeu du delta.
