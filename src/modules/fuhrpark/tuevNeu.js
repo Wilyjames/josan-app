@@ -23,6 +23,18 @@ export async function tuevNeuEintragen(fp, f, text, toast, now = new Date()) {
     toast && toast(tt("Datum nicht erkannt — bitte als TT.MM.JJJJ eingeben, z. B. 15.03.2027."), "err");
     return null;
   }
+  // BA-05 F-02 (NON COUVERT n°6 de M2.audit-flotte) : un NOUVEAU TÜV n'est ni passé (« 2017 » pour
+  // « 2027 » interdisait aussitôt le véhicule), ni au-delà de 3 ans (36 mois, l'échéance la plus longue).
+  const heute = berlinTag(now);
+  const grenze = `${+heute.slice(0, 4) + 3}${heute.slice(4)}`;
+  if (iso < heute) {
+    toast && toast(tt("Das Datum liegt in der Vergangenheit — ein neuer TÜV gilt ab heute. Bitte das Jahr prüfen."), "err");
+    return null;
+  }
+  if (iso > grenze) {
+    toast && toast(tt("Ein TÜV gilt höchstens 3 Jahre — bitte das Datum prüfen."), "err");
+    return null;
+  }
   try {
     await fp.speichern({ ...f, tuevBis: iso });
     await fp.ereignisSpeichern({ fahrzeugId: f.id, typ: "tuev", datum: berlinTag(now),
