@@ -1,5 +1,5 @@
 # État de A
-battement: 11.11 09:29Z (A, session_016ocQJbH7Ku9QmZL6sSaMP1)
+battement: 11.11 09:43Z (A, session_016ocQJbH7Ku9QmZL6sSaMP1)
 modele: PROTOCOLE §8 — 3 chefs Opus 5.5 rouverts 08:40–08:43Z ; fenêtres rouvertes par vagues (sensible Opus 5.5, moins sensible Opus 5), plafond 15 sessions vivantes ; anciennes sessions archivées à mesure. Le coordinateur A : modèle à changer par Wilfrid dans l'app.
 - Prod : coord/train-ecrans-5 = fddbebab1e (TRAIN 30 à 09:06Z + EXPRESS 30b à 09:26Z, index-CpRxIrCa.js, 3 URL à 200).
 - ARRÊT du compte A 04:09–08:24Z (limite d'usage de 5 h, 45 fenêtres). Le compte est en alerte sur sa limite de la semaine : peu de fenêtres, pas de fenêtre qui tourne à vide.
