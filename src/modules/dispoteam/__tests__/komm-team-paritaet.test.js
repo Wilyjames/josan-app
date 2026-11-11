@@ -16,7 +16,7 @@ describe("KOMM-11 · parité KommTeam", () => {
     expect(teile).not.toContain("export function DokAnhang");
   });
   it("Lesebestätigung : le drapeau part au serveur des groupes, seulement si le groupe le permet", () => {
-    expect(t).toContain("gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(");   // audit2 F1 : l'id suit la rédaction (rejeu), le drapeau reste le 4e argument
+    expect(t).toContain("gruppenServer.senden(gId, stabileId(gSendeId.current, [gId, t, !!best, zitat && zitat.id, !!dringend], neueGruppenNachrichtId), t, !!best && darfBestaetigungVerlangen(");   // audit2 F1 : l'id suit la rédaction (rejeu), le drapeau reste le 4e argument
     expect(t).not.toMatch(/gruppenServer\.senden\(gId, [^;]*?, t, false\)/);
   });
   it("répondre en citant, retirer avec motif, « Als Aufgabe übernehmen »", () => {
@@ -29,7 +29,7 @@ describe("KOMM-11 · parité KommTeam", () => {
   });
   it("GÊNES : heure choisie (Aufgabe, Erinnerung), Erinnerung « für mich » (comme DispoTeamPanel), Verweis ouvrable", () => {
     expect(t).toContain('faellig: art === "aufgabe" ? faelligAus(due, jetzt) + "T" + (zeit || "23:59") : ""');
-    expect(t).toContain('sichtbarAb: art === "erinnerung" ? faelligAus(due, jetzt) + "T" + (zeit || "08:00") : ""');
+    expect(t).toContain('sichtbarAb: art === "erinnerung" ? erinnerungAb(due, zeit, jetzt) : ""');   // 11.11 (audit C6) : même heure par défaut (08:00, d9-erinnern-aufgaben-freitag), « Freitag » déjà passé = le vendredi suivant
     expect(t).toContain('an: art === "erinnerung" && fuerMich ? [{ email: ich.email, id: ich.kontoId }] : [{ email: kollege.email, id: kollege.id }]');
     expect(t).toContain('kontext: art === "erinnerung" && fuerMich ? kollege.email : ""');
     expect(teile).toContain("const r = verweisAufloesen(v, quellen || {}) || {};");

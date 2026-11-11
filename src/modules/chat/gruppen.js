@@ -8,7 +8,7 @@
 // ============================================================
 import { DEMO } from "../../lib/storage.js";
 import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // B1-r5 : import DYNAMIQUE sous DEV (le seed n'entre pas dans le bundle de prod)
-import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank, gruppeLesenSchlank } from "./bilderSchlank.js"; import { gruppeAnlegenEinmal } from "./gruppeAnlegen.js";
+import { kommWelt } from "../../lib/demo/kommWelt.js"; import { gruppenMeineSchlank, gruppeLesenSchlank } from "./bilderSchlank.js"; import { gruppeAnlegenEinmal } from "./gruppeAnlegen.js"; import { erstesZeichen } from "./zeichen.js";
 
 export const GRUPPEN_TYPEN = Object.freeze([
   { id: "allgemein", label: "Allgemein", hinweis: "Austausch im Team" },
@@ -30,7 +30,7 @@ export function gruppenText(roh) {
 }
 export const neueGruppenNachrichtId = () => "g_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
 /** Les initiales d'un groupe sans image (deux lettres au plus). */
-export const gruppenKuerzel = (name) => String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "?";
+export const gruppenKuerzel = (name) => String(name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(erstesZeichen).join("").toUpperCase() || "?";
 
 /** Ce que l'écran montre d'une Nachricht à confirmer. */
 export function bestaetigungZustand(n) {
@@ -64,9 +64,9 @@ const server = {
   bildSetzen: (g, bild) => rpc("team_gruppe_bild_setzen", { p_gruppe: g, p_bild: bild }),
   mitgliederSetzen: (g, hinzu, weg, verwalter = null) => rpc("team_gruppe_mitglieder_setzen", { p_gruppe: g, p_hinzu: hinzu, p_weg: weg, p_verwalter: verwalter }),
   // 09.11 KOMM-12 · lot ② (20261109111000) : avec une citation (l'id du message cité), la nouvelle RPC ; sans, celle d'avant.
-  senden: (g, id, text, bestaetigung, zitat = null) => (zitat
-    ? rpc("team_gruppe_zitat_senden", { p_gruppe: g, p_id: id, p_text: text, p_zitat: zitat, p_bestaetigung: !!bestaetigung })
-    : rpc("team_gruppe_senden", { p_gruppe: g, p_id: id, p_text: text, p_bestaetigung: !!bestaetigung })),
+  senden: (g, id, text, bestaetigung, zitat = null, dringend = false) => (dringend   // rev-chat F20-H3 : « Dringend » (Verwalter, 20261108270300) — sans citation ni Bestätigung au serveur : refus dit, jamais un message ordinaire
+    ? (zitat || bestaetigung ? Promise.reject(Object.assign(new Error("Dringend geht nicht mit Zitat oder Bestätigung"), { code: "22023" })) : rpc("team_gruppe_dringend_senden", { p_gruppe: g, p_id: id, p_text: text }))
+    : zitat ? rpc("team_gruppe_zitat_senden", { p_gruppe: g, p_id: id, p_text: text, p_zitat: zitat, p_bestaetigung: !!bestaetigung }) : rpc("team_gruppe_senden", { p_gruppe: g, p_id: id, p_text: text, p_bestaetigung: !!bestaetigung })),
   /** { id : citation } du groupe ; null si la RPC manque ou refuse (l'écran montre alors les messages sans citation). */
   zitate: async (g) => { try { return await rpc("team_gruppe_zitate", { p_gruppe: g }); } catch { return null; } },
   zurueckziehen: (id) => rpc("team_gruppe_zurueckziehen", { p_id: id }),
@@ -135,7 +135,7 @@ const demo = {
       mitglieder: g.mitglieder.map((m) => ({ id: m.id, name: nameVon(m.id), verwalter: m.verwalter, ich: m.id === ICH })),
       nachrichten: s.nachrichten.filter((n) => n.gruppe === id).map((n) => {
         const bs = s.bestaetigungen.filter((b) => b.nachricht === n.id);
-        return { id: n.id, am: n.am, mein: n.von === ICH, wer: nameVon(n.von), text: n.zurueckgezogen ? null : n.text, zurueckgezogen: n.zurueckgezogen,
+        return { id: n.id, am: n.am, mein: n.von === ICH, dringend: !!n.dringend, wer: nameVon(n.von), text: n.zurueckgezogen ? null : n.text, zurueckgezogen: n.zurueckgezogen,
           bestaetigung: n.bestaetigung, bestaetigt: bs.some((b) => b.profil === ICH), bestaetigt_zahl: bs.length,
           bestaetigt_von: v || n.von === ICH ? bs.map((b) => nameVon(b.profil)) : null };
       }) };
@@ -175,12 +175,12 @@ const demo = {
     if (!m.some((x) => x.verwalter)) { const e = new Error("Eine Gruppe braucht mindestens einen Verwalter"); e.code = "22023"; throw e; }
     g.mitglieder = m;
   },
-  async senden(id, nid, text, bestaetigung, zitat = null) {
-    const g = gruppe(id); if (bestaetigung && !(verwalter(g) && g.typ === "unterweisung")) throw verweigert();
+  async senden(id, nid, text, bestaetigung, zitat = null, dringend = false) {
+    const g = gruppe(id); if (bestaetigung && !(verwalter(g) && g.typ === "unterweisung")) throw verweigert(); if (dringend && (!verwalter(g) || zitat || bestaetigung)) throw verweigert();   // F20-H3 : comme team_gruppe_dringend_senden
     // 09.11 KOMM-12 : la citation, comme au serveur — depuis le message cité du MÊME groupe, vivant
     const c = zitat ? st().nachrichten.find((n) => n.id === zitat && n.gruppe === id && !n.zurueckgezogen) : null;
     if (zitat && !c) { const e = new Error("Zitierte Nachricht unbekannt"); e.code = "22023"; throw e; }
-    if (!st().nachrichten.some((n) => n.id === nid)) st().nachrichten.push({ id: nid, gruppe: id, von: ICH, text, bestaetigung: !!bestaetigung, am: new Date().toISOString(), zurueckgezogen: false,
+    if (!st().nachrichten.some((n) => n.id === nid)) st().nachrichten.push({ id: nid, gruppe: id, von: ICH, text, bestaetigung: !!bestaetigung, dringend: !!dringend, am: new Date().toISOString(), zurueckgezogen: false,
       ...(c ? { zitat: { id: c.id, name: nameVon(c.von), text: String(c.text).replace(/\s+/g, " ").trim().slice(0, 140) } } : {}) });
   },
   async zitate(id) {

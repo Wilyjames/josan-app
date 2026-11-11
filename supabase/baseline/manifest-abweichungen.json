@@ -147,6 +147,12 @@
       "tabelle:nummern_domaenen",
       "tabelle:nummern_vergaben",
       "tabelle:nummern_zaehler"
+    ],
+    "20261111208000": [
+      "funktion:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
+      "funktion:chat_nebendaten_an()",
+      "koerper:chat_faeden_nebendaten_verschieben(p_paare jsonb)",
+      "koerper:chat_nebendaten_an()"
     ]
   }
 }

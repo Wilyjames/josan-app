@@ -31,7 +31,7 @@ import { kommWelt } from "../../../lib/demo/kommWelt.js";
 //  Alle Mitarbeiter, Aufgaben, Anforderungen ; Anträge/Mitteilungen ouvrent leurs écrans).
 //  L'ancien « Showroom » (sa clé de stockage) n'y est plus qu'en lecture : « Archiv Showroom » (décision #48).
 
-export default function TeamChat({ nurLesen = false, account, drole: droleKonto, dispoProfiles, setDispoProfiles = null, dispoMsgs, onListe, toast, go, data = null, showroom = null, glockeWer = null, antraege = null, week = null, ziel = null, postIch = null, anfr = null, anfrAuf = 0, msgs = null, setMsgs = null, themen = undefined, ansichten = null, lnState = null }) {
+export default function TeamChat({ nurLesen = false, account, drole: droleKonto, dispoProfiles, setDispoProfiles = null, dispoMsgs, onListe, toast, go, data = null, showroom = null, glockeWer = null, antraege = null, week = null, ziel = null, postIch = null, anfr = null, anfrAuf = 0, msgs = null, setMsgs = null, themen = undefined, ansichten = null, lnState = null, brettProps = null }) {
   const email = em(account && account.email);
   // 08.11 KOMM-DESIGN-6 (décision de A) : dans le monde komm (DEV, ?welt=komm), le dev est « Geschäftsführung » dans Team ; ailleurs, le profil réel.
   const welt = kommWelt();
@@ -46,6 +46,6 @@ export default function TeamChat({ nurLesen = false, account, drole: droleKonto,
   const mitarbeiter = (data && data.stammdaten && Array.isArray(data.stammdaten.mitarbeiter)) ? data.stammdaten.mitarbeiter : [];
   return (
     <KommTeam ich={ich} nurLesen={!!nurLesen} dispoProfiles={dispoProfiles} setDispoProfiles={setDispoProfiles} dispoMsgs={dispoMsgs} praesenz={praesenz} onListe={onListe}
-      toast={toast} go={go} data={data} showroom={showroom} darfTodos={darfTodos} aufgabenIch={aufgabenIch} mitarbeiter={mitarbeiter} glockeWer={glockeWer} antraege={antraege} week={week} ziel={ziel} postIch={postIch} anfr={anfr} anfrAuf={anfrAuf} msgs={msgs} setMsgs={setMsgs} themen={themen} ansichten={ansichten} lnState={lnState} />
+      toast={toast} go={go} data={data} showroom={showroom} darfTodos={darfTodos} aufgabenIch={aufgabenIch} mitarbeiter={mitarbeiter} glockeWer={glockeWer} antraege={antraege} week={week} ziel={ziel} postIch={postIch} anfr={anfr} anfrAuf={anfrAuf} msgs={msgs} setMsgs={setMsgs} themen={themen} ansichten={ansichten} lnState={lnState} brettProps={brettProps} />
   );
 }

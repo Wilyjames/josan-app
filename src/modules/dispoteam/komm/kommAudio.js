@@ -9,21 +9,21 @@
 // ============================================================
 import { audioSpeichern } from "../audio/audioSpeichern.js";
 import { audioNachricht } from "../audio/vertrag.js";
-
+const VERSUCH = new WeakMap(); const versuchVon = (aufnahme) => { if (!aufnahme || typeof aufnahme !== "object") return {}; if (!VERSUCH.has(aufnahme)) VERSUCH.set(aufnahme, {}); return VERSUCH.get(aufnahme); };   // 11.11 (Audit D5) : dieselbe Aufnahme = dieselbe Id, EIN Hochladen — ein zweiter Versuch doppelt nichts
 /** → async (aufnahme) => …, ou null quand le fil n'accepte pas de Sprachnachricht. Une erreur remonte : AudioAufnahme l'affiche. */
 export function kommAudioSender({ ziel, ich, kollege = null, meinIch = null, neueId, repo, speichern = audioSpeichern, nach = async () => {} }) {
   if (ziel !== "team" && ziel !== "dm") return null;
   if (ziel === "dm" && !(kollege && kollege.email)) return null;
   return async (aufnahme) => {
-    const meta = await speichern(aufnahme.blob, aufnahme);
+    const v = versuchVon(aufnahme), meta = v.meta || (v.meta = await speichern(aufnahme.blob, aufnahme)), id = v.id || (v.id = neueId());
     const a = audioNachricht(meta);
     if (ziel === "team") {
-      await repo.gruppe.senden(meinIch, neueId(), { text: a.text, art: a.art, audio: a.audio, zitat: null });
+      await repo.gruppe.senden(meinIch, id, { text: a.text, art: a.art, audio: a.audio, zitat: null });
       await nach(null);
       return;
     }
     const r = await repo.dm.senden({
-      id: neueId(), von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name,
+      id, von: { email: ich.email, kontoId: ich.kontoId }, vonName: ich.name,
       an: [{ email: kollege.email, id: kollege.id }], text: a.text, art: a.art, audio: a.audio, dringend: false, zitat: null,
     });
     await nach(r);

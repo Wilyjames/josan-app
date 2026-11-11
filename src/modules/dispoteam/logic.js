@@ -516,7 +516,7 @@ export function antwortenGesehen(msgs, ich, kollege, jetzt = new Date().toISOStr
   return liste(msgs).map((m) => (m && ids.has(m.id) ? { ...m, antwort: { ...m.antwort, gesehen: jetzt } } : m));
 }
 /** Der Stand einer Aufgabe in der Blase. */
-export function aufgabeErledigtSetzen(msgs, id, jetzt = new Date().toISOString()) {
+/** 11.11 (Audit K14) : gibt es in meinem Faden mit dem Kollegen eine Aufgabe, die noch offen ist ? (die Puce « Aufgaben » der Liste) */ export const offeneAufgabeMit = (msgs, ich, kollege, jetzt = Date.now()) => faden(msgs, ich, kollege, jetzt).some((m) => m.art === "aufgabe" && !m.zurueckgezogen && !(m.aufgabe && m.aufgabe.status === "erledigt")); export function aufgabeErledigtSetzen(msgs, id, jetzt = new Date().toISOString()) {
   return liste(msgs).map((m) => (m && m.id === id && m.aufgabe && m.aufgabe.id ? { ...m, aufgabe: { ...m.aufgabe, status: "erledigt", erledigtAm: jetzt } } : m));
 }
 
@@ -713,10 +713,10 @@ export function zeitLabel(ts, jetzt = Date.now()) {
   if (Number.isNaN(t)) return "";
   const diff = Math.max(0, jetzt - t);
   if (diff < 60000) return "gerade eben";
-  if (diff < 3600000) return "vor " + Math.round(diff / 60000) + " Min.";
+  if (diff < 3600000) return "vor " + Math.floor(diff / 60000) + " Min.";   // 11.11 (Audit D2) : volle Minuten — nie « vor 60 Min. »
   const tag = (x) => x.getFullYear() * 10000 + x.getMonth() * 100 + x.getDate();
   if (tag(d) === tag(new Date(jetzt))) return "heute " + uhrzeit(t);
-  if (tag(d) === tag(new Date(jetzt - 86400000))) return "gestern " + uhrzeit(t);
+  const h = new Date(jetzt); if (tag(d) === tag(new Date(h.getFullYear(), h.getMonth(), h.getDate() - 1))) return "gestern " + uhrzeit(t);   // 11.11 (Audit D1) : der KALENDERTAG davor — « jetzt − 24 h » fiel nach dem 23-Stunden-Sonntag auf den Samstag
   return zwei(d.getDate()) + "." + zwei(d.getMonth() + 1) + ". " + uhrzeit(t);
 }
 
@@ -776,7 +776,7 @@ export function verweisAufloesen(v, { data = null, fahrzeuge = null, dokumente =
 }
 
 /** Der Pfad des Ziels ("/" ohne Ziel). */
-export const verweisPfad = (ziel) => (ziel ? adresseBauen(ziel) : "/");
+export const verweisPfad = (ziel) => (ziel ? adresseBauen(ziel) : "/"); /** 11.11 (Audit K5) : NUR die Baustellen — erst filtern, dann kürzen (vorher : 60 Kandidaten samt Schichten, dann gefiltert → nur die ersten Wochen wählbar). */ export const baustellenKandidaten = (quellen, max = 200) => verweisKandidaten(quellen || {}, "", Infinity).filter((k) => k.typ === "baustelle").slice(0, max);
 
 /** Das Ziel öffnen : dieselbe Adresse wie Retour (popstate), ohne App.jsx. */
 export function verweisOeffnen(ziel) {

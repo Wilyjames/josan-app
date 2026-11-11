@@ -120,15 +120,15 @@ export function protokollZeile(z) {
   return { ref: z && z.ref, titel: [z && z.baustelle, tag(z && (z.startAm || z.vorOrtAm || z.unterwegsAm))].filter(Boolean).join(" · "),
     werte, korrigiert: !!(z && z.korrigiert), vorschlag: offen.length ? "Vorschlag zur Prüfung: " + offen.join(", ") : "" };
 }
-/** La valeur ISO de « p_neu » : le jour du check-in, à l'heure « HH:MM » saisie. */
-export function neuAm(z, hhmm) {
+/** La valeur ISO de « p_neu » : l'heure « HH:MM » saisie, au jour le plus proche de la valeur actuelle du champ corrigé (11.11, audit D7 : une équipe de nuit finit le lendemain) ; sans champ : le jour du check-in. */
+export function neuAm(z, hhmm, feld = "") {
   const basis = new Date((z && (z.startAm || z.vorOrtAm || z.unterwegsAm)) || "");
   const m = /^(\d{2}):(\d{2})$/.exec(String(hhmm || ""));
   if (Number.isNaN(basis.getTime()) || !m) return null;
-  basis.setHours(Number(m[1]), Number(m[2]), 0, 0);
-  return basis.toISOString();
+  const ref = new Date((z && FELD_SPALTE[feld] && z[FELD_SPALTE[feld]]) || basis).getTime(), am = (n) => { const x = new Date(basis); x.setDate(x.getDate() + n); x.setHours(Number(m[1]), Number(m[2]), 0, 0); return x; };
+  return (FELD_SPALTE[feld] && !Number.isNaN(ref) ? [-1, 0, 1] : [0]).map(am).sort((a, b) => Math.abs(a - ref) - Math.abs(b - ref))[0].toISOString();
 }
-export { uhrzeit as aktionUhr };
+export { uhrzeit as aktionUhr }; /** 11.11 (audit D8) : l'heure actuelle du champ choisi, pour préremplir le formulaire ; vide si le champ n'a pas de valeur (jamais « – »). */ export const korrekturVorgabe = (z, feld) => uhrzeit(z && z[FELD_SPALTE[feld]]).replace("–", "");
 
 /** KOMM-11 · inventaire 38 : la date d'une Schulung se lit « Do., 12.11.2026 » (comme DatumFeld), jamais en ISO brut.
  *  ISO lue à midi local (pas de recul d'un jour à l'ouest) ; illisible → la valeur telle quelle. */
