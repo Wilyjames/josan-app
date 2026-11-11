@@ -33,11 +33,11 @@ function Horizont({ h }) {
 
 const SPEICHER = "ma.heute.lage";
 const KURZ = { heute: "Heute", woche: "7 Tage", monat: "30 Tage" };
-export function lageOffenGemerkt() { try { return globalThis.localStorage && globalThis.localStorage.getItem(SPEICHER) === "auf"; } catch { return false; } }
+export function lageOffenGemerkt() { try { return globalThis.localStorage && globalThis.localStorage.getItem(SPEICHER) === "auf"; } catch { return false; } } // eslint-disable-line react-refresh/only-export-components
 function merke(auf) { try { if (globalThis.localStorage) { if (auf) globalThis.localStorage.setItem(SPEICHER, "auf"); else globalThis.localStorage.removeItem(SPEICHER); } } catch { /* rien */ } }
 
 /** Le résumé d'une ligne de l'en-tête replié : « Heute: nichts offen · 7 Tage: 2 offen · 30 Tage: nicht gemessen ». */
-export function lageKurz(lage) {
+export function lageKurz(lage) { // eslint-disable-line react-refresh/only-export-components
   return ((lage && lage.horizonte) || []).map((h) => {
     const offen = h.stand === LAGE_STAND.OFFEN;
     const n = offen ? (h.offen ?? (h.kompass && h.kompass.gelesen ? h.kompass.punkte.length : 0)) : 0;

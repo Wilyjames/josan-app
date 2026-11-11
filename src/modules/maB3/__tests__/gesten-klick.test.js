@@ -13,7 +13,7 @@ const MAT = lies("MaterialMa.jsx"), TANK = lies("TankMa.jsx");
 // Geste → [Quelle, was der onClick tun muss]
 const GESTEN = {
   chatOpen: [MAT, /onClick=\{\(\) => onTeam && onTeam\("mat"\)\}/],
-  mtScan: [MAT, /onClick=\{\(\) => setAlt\(\{ id: null \}\)\}/],
+  mtScan: [MAT, /onClick=\{\(\) => setScan\(true\)\}/],   // PARCOURS 004-06 (11.11) : le scanner au premier tap ; avant : setAlt({ id: null }), l'ancien écran où il fallait retaper
   // FIX-TANK 08.11 : les trois issues d'une Übergabe (data-v …|all, …|teil, …|ab) ouvrent chacune SA feuille palette en un clic.
   mtUeb: [MAT, (z) => { const v = (/data-v=\{b\.id \+ "\|(all|teil|ab)"\}/.exec(z) || [])[1]; const art = { all: "voll", teil: "teil", ab: "ab" }[v] || "∅";
     return new RegExp('onClick=\\{\\(\\) => setBlatt\\(\\{ art: "' + art + '", id: b\\.id \\}\\)\\}'); }],

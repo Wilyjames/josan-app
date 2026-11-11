@@ -12,7 +12,7 @@ export function meinMaterialNetto(inventar, bewegungen, maName, maId = null) {
   const id = clean(maId); const name = clean(maName).toLowerCase();
   const mir = (zId, zName) => (!!id && clean(zId) === id) || (!!name && clean(zName).toLowerCase() === name);
   return meinMaterial(inventar, bw, maName).map((m) => {
-    const offen = bw.filter((b) => b.artikelId === m.artikelId && b.baustelle === m.baustelle && uebergabeNochUnterwegs(b, bw) && mir(b.empfaengerId, b.empfaenger))
+    const offen = bw.filter((b) => b.artikelId === m.artikelId && (clean(b.baustelle) || "—") === m.baustelle && uebergabeNochUnterwegs(b, bw) && mir(b.empfaengerId, b.empfaenger))
       .reduce((s, b) => s + uebergabeUnterwegsMenge(b, bw), 0);
     return offen > 0 ? { ...m, menge: Math.max(0, m.menge - offen) } : m;
   }).filter((m) => m.menge > 0);

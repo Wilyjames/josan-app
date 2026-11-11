@@ -18,7 +18,7 @@ import { RECHNUNG_ZUORDNUNG_KEY } from "../../ln/rechnungRepository.js";
 import { projekteRepository } from "../repository.js";
 import { NACHTRAG_KEY } from "../logic.js";
 import { projektLvStand, nachtragVorschlagAusLos } from "../lvLose.js";
-import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx";
+import { lvAusWorkbook, loseZusammenfuehren } from "../lvImport.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { lnMengenAusEingabe, schreibGeste } from "../eingabe.js";   // audit 11.11
 
 const LV_QK = ["projekte", "lv-rechnungen"];
 const BALKEN = { ok: "ok", ohne_lv: "ok", nachtrag: "warnung", erschoepft: "ueber", ueber: "ueber" };
@@ -47,7 +47,7 @@ function Balken({ label, wert, soll, stufe, testid }) {
 function LnErfassen({ los, onSpeichern }) {
   const [ln, setLn] = useState(""), [nr, setNr] = useState(""), [datum, setDatum] = useState("");
   const [mengen, setMengen] = useState({});
-  const summe = Object.values(mengen).filter((m) => +m).length;
+  const gelesen = lnMengenAusEingabe(mengen), summe = Object.keys(gelesen.mengen).length; const [laeuft, setLaeuft] = useState(false);   // audit 11.11 : « 5,5 » est une quantité (`+"5,5"` valait NaN : bouton gris)
   return (
     <details data-testid="lv-ln-erfassen">
       <summary className="linkbtn" style={{ minHeight: 44, display: "flex", alignItems: "center" }}>{tt("Leistungsnachweis erfassen")}</summary>
@@ -68,11 +68,11 @@ function LnErfassen({ los, onSpeichern }) {
           ))}
         </tbody></table>
       </div>
-      <button type="button" className="btn-dark" disabled={!clean(ln) || !summe} title={!clean(ln) ? tt("LN-Nummer fehlt") : !summe ? tt("Keine Menge erfasst") : ""} style={{ minHeight: 44 }}
-        onClick={() => {
-          const m = {};
-          Object.entries(mengen).forEach(([k, v]) => { const z = +String(v).replace(",", "."); if (z) m[k] = z; });
-          onSpeichern({ ln: clean(ln), rechnungNr: clean(nr), datum: datum || null, mengen: m });
+      <button type="button" className="btn-dark" disabled={!clean(ln) || !summe || gelesen.ungueltig.length > 0 || laeuft} title={!clean(ln) ? tt("LN-Nummer fehlt") : gelesen.ungueltig.length ? `${tt("Menge ist keine Zahl")}: ${gelesen.ungueltig.join(", ")}` : !summe ? tt("Keine Menge erfasst") : laeuft ? tt("Wird gespeichert …") : ""} style={{ minHeight: 44 }}
+        onClick={async () => {
+          setLaeuft(true);   // audit 11.11 : un seul envoi à la fois, et la saisie RESTE si l'écriture échoue (elle était vidée avant la réponse)
+          const ok = await onSpeichern({ ln: clean(ln), rechnungNr: clean(nr), datum: datum || null, mengen: gelesen.mengen });
+          setLaeuft(false); if (ok === false) return;
           setLn(""); setNr(""); setDatum(""); setMengen({});
         }}>{tt("LN speichern")}</button>
     </details>
@@ -159,10 +159,10 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
     return { reg: (reg && reg.rows) || [], zuordnung: zuordnung || {}, nachtraege: Array.isArray(nachtraege) ? nachtraege : [] };
   } });
   const stand = useMemo(() => projektLvStand(projekt, q.data || { reg: [], zuordnung: {} }), [projekt, q.data]);
-  const melde = (t) => { if (toast) toast(t); };
+  const melde = (t, art) => { if (toast) toast(t, art); };
   const speichern = async (patch) => {
-    if (!projekt.id) return;
-    try { await projekteRepository.aendern(projekt.id, patch, akteur); } catch (e) { melde(String((e && e.message) || e)); }
+    if (!projekt.id) return false;
+    return schreibGeste(() => projekteRepository.aendern(projekt.id, patch, akteur), toast);   // audit 11.11 : true = écrit ; un refus parle en « err » et rend false
   };
   const losAendern = (id) => (fn) => speichern((p) => ({ lose: (p.lose || []).map((l) => (l.id === id ? fn(l) : l)) }));
   const importieren = async (file) => {
@@ -170,10 +170,10 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
     try {
       const { leseWorkbook } = await import("../../../lib/excel.js");   // chunk existant (chargé à la demande) ; lvImport est pur, sans xlsx
       const r = lvAusWorkbook(leseWorkbook(new Uint8Array(await file.arrayBuffer())));
-      if (!r.lose.length) { melde(tt("Keine LV-Tabelle gefunden (Spalten Positionen · Kurztext · Preis · Menge - LV).")); return; }
-      await speichern((p) => ({ vertrag: { ...(p.vertrag || {}), ...r.vertrag }, lose: loseZusammenfuehren(p.lose || [], r.lose) }));
+      if (!r.lose.length) { melde(tt("Keine LV-Tabelle gefunden (Spalten Positionen · Kurztext · Preis · Menge - LV)."), "err"); return; }
+      if (!(await speichern((p) => ({ vertrag: { ...(p.vertrag || {}), ...r.vertrag }, lose: loseZusammenfuehren(p.lose || [], r.lose) })))) return;   // audit 11.11 : pas de « importiert » après un refus
       melde(`${r.lose.length} ${tt(r.lose.length === 1 ? "Los importiert" : "Lose importiert")}`);
-    } catch (e) { melde(String((e && e.message) || e)); }
+    } catch (e) { melde(String((e && e.message) || e), "err"); }
   };
   const nachtrag = async (s) => {
     const v = nachtragVorschlagAusLos(s);
@@ -187,7 +187,7 @@ export default function LvLosePanel({ projekt = {}, darf = false, darfNachtrag =
         positionen: v.positionen.map((p) => ({ nr: p.nr, kurztext: p.kurztext, einheit: p.einheit, preis: p.preis, menge: p.menge })),
         begruendung: fehlt || `${tt("Budget")}: ${tt("Rest")} ${euro(s.budget.rest)} — ${tt("Betrag bitte unter „Bearbeiten“ eintragen")}` }, akteur);
       melde(tt("Nachtrag erfasst — er steht unten in der Liste zur Prüfung."));
-    } catch (e) { melde(String((e && e.message) || e)); }
+    } catch (e) { melde(String((e && e.message) || e), "err"); }
   };
   const v = projekt.vertrag || {};
   return (

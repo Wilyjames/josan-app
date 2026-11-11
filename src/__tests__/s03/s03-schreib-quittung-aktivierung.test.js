@@ -60,7 +60,7 @@ function rpcAufruf(nom, args) {
   const h = {};
   const lauf = async () => {
     if (nom === "app_state_eigen_lesen") return { data: { value: DB.teil.value, version: DB.teil.version }, error: null, status: 200 };
-    if (nom === "app_state_eigen_schreiben") {
+    if (nom === "app_state_eigen_schreiben" || nom === "app_state_eigen_schreiben_eintrag") {   // LOT B (11.11.2026) : state:fuelreq part d'abord par la porte « une demande = une ligne » — la même exigence, sur la porte réellement appelée
       DB.rpcKopfe.push({ key: args.p_key, ...h });
       DB.teil = { value: args.p_wert, version: DB.teil.version + 1 };
       return { data: { version: DB.teil.version }, error: null, status: 200 };

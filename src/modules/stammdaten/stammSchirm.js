@@ -46,7 +46,7 @@ export function zielStundenNormal(alt) {
     if (!s) return bisher;
     const n = Number(s);
     if (!Number.isFinite(n) || n <= 0 || n > 168) return bisher;
-    return Math.round(n * 2) / 2;
+    const r = Math.round(n * 2) / 2; return r >= 1 ? r : bisher;   // audit 11.11 : « 0,2 » wurde 0
   };
 }
 
