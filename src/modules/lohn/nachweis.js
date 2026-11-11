@@ -1164,8 +1164,8 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
   }
   const jeTag = (von, bis, f) => {
     if (!von) return;
-    const ende = String(bis || von);
-    for (let d = new Date(von + "T00:00:00"); !isNaN(d) && isoDay(d) <= ende; d.setDate(d.getDate() + 1)) {
+    const ende = [String(bis || von), `${monat}-31`].sort()[0], start = [String(von), `${monat}-01`].sort()[1];   // N3 (c-lohn1, 11.11) : borné au mois (un Antrag « bis 9999 » coûtait 18 s), mêmes jours rendus
+    for (let d = new Date(start + "T00:00:00"); !isNaN(d) && isoDay(d) <= ende; d.setDate(d.getDate() + 1)) {
       const wd = d.getDay();
       if (wd === 0 || wd === 6) continue;           // Werktage
       const iso = isoDay(d);

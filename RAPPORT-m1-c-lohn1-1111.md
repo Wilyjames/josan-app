@@ -146,3 +146,20 @@ Bus M1.c-lohn1 : tout message reçu jusqu'à 09:25Z est acquitté. Envoyés : M1
 - Banc large : `src/modules/lohn` + 136 bancs voisins (citent mes fichiers) → 442 fichiers / 5000 tests verts (5 sautés), code 0 ; `npm run build` → 0 ; eslint lohn → 0 erreur.
 - Interrupteurs du wagon 3, TOUS AUS : `lohn:vma_regel_geschlossen` (S1), `lohn:azk_lesefehler_sperre` (S3), `lohn:azk_vormonat_grund_folgemonat` (Z1), `lohn:nachweis_feiertag_vertrag_am` (N1), `lohn:nachweis_verlauf_feiertage_berechnet` (N2).
 - RESTE : S5, S6, S7, S8, N3, N4, Z2, Z3, Z5, Z6, Z8, P052-4, soupçons, relecture des 7 fichiers gelés.
+
+## Wagon 4 (11.11, ~11:15Z) — fautes « NON ENCORE CORRIGÉES », par gravité
+| # | Fichier | Correction | Interrupteur | Banc (rouge avant → vert) |
+|---|---|---|---|---|
+| S5 | repository.js `freigabeSperre` | Freigaben illisibles (`leseFehlerFuer`) → verrou fermé, phrase « nicht lesbar » | `lohn:freigabe_sperre_lesefehler` AUS (retire un geste) | lohn1-s5-s6-s7-repository |
+| S6 | repository.js `konditionenSetzen` | reposer le même jour garde la reprise au journal (adresse `…~zurueck~<am>`) | non (une reprise ne paie personne) | idem |
+| S7 | repository.js `freigeben` `zeileJetzt` | `lohnZeilenVon(...)[0]` : l'identité d'abord | non (même règle que S2 / Freigabe à l'unité) | idem (3 rouges avant) |
+| S8 | monatsende.js, monatsgrenze.js, datevPnrUebernahme.js | « 1 Schicht … ist » ; fin à 00:00 ne déborde pas ; 1re ligne sans PNr gardée sauf vrai en-tête | non (texte / avis) | lohn1-w4-s8-z2-z8 |
+| Z2 | pruefassistent.js:159 | ⑨ lit `vertragMitVolumen(ma, sd).stunden` | `lohn:pruef_vertrag_volumen` AUS (sans lui, vt-lns-lohn-klaerung-freigabe « zéro anomalie » rougit) | idem |
+| Z3 | pruefassistent.js | heures à la virgule (`R2d`) | non | idem |
+| Z5 | vertragsWochen.js | saisie hors bornes ne retire rien (le vide retire) | non | idem |
+| Z6 | lohnAusgleich.js:108 | « vor Monatsende » au jour de Berlin | non (texte) | pas de banc direct (fonction interne) |
+| Z8 | azkEinstellungen.js | WAHL_TEXT dans les traces/cloches ; reprise de Monatsentscheid : mois + mots | non | idem (8 rouges avant) |
+| N3 | nachweis.js `jeTag` | borné au mois, sur place (1373 lignes, inchangé) | non (mêmes jours) | lohn1-n3-jetag-borne-au-mois (avant : bloque > 5 min) |
+Bancs : src/modules/lohn + 48 voisins → 356 fichiers / 3866 (3 sautés) verts ; 165 bancs qui citent nachweis → verts ; banc-doublon + sim5 verts ; eslint 0 erreur.
+Pour c-lohn2 : VertragsWochenstunden.jsx:40 journalise même quand Z5 refuse (soupçon, à router).
+RESTE : N4 (lenteur, préfiltre), P052-4, soupçons, relecture des 7 fichiers gelés.
