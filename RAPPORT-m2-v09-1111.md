@@ -59,3 +59,9 @@ Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais re
 1. les 9 « PAS DANS CE TRAIN » si leur hash est ancêtre de la nouvelle tête (bancs déjà sur la branche ; pour P044-4 le banc du correctif arrive avec lui ; pour V7 il faut un build factice + `PARCOURS_DIST`) ;
 2. P042-2 si `src/modules/bestaetigung/repository.js`, `src/lib/woche.js`, `src/lib/format.js` ou `src/lib/storage.js` ont changé ;
 3. 041-V6 (banc `bestaetigungen-akte-tag-kanal` ③ sur a/parcours-041-1111) quand ed06d6fd21 est fondu.
+
+## AVENANT 1 (reçu 04:03Z) — appliqué
+- Plus de ligne `Co-Authored-By` ni de nom de modèle dans mes commits (le commit 7bc8882709, déjà poussé, en porte une : il n'est pas réécrit).
+- Wagons des 9 « PAS DANS CE TRAIN » (REPRISE §4, annuaires) : `a/corr-verwaltung-1111` = **PAS DE WAGON** (tenue par M1.r29a) → signalé par le bus, INFO `20261111T040322Z-M2_v09-M1_r29a-c4ns` (7 corrections prouvées sur @d629466273, RENDU wagon demandé) ; `a/l-supakv-1111` = branche vivante de A.l-supakv (P044-1 à son poste, tête = train 30 + 1 commit) → rien à signaler ; `a/lot-c-sid-1111` / `a/u-app1-1111` = Lot C, prévu au train 32 (A.t32) → rien à signaler.
+- Compte envoyé au chef : INFO `20261111T040212Z-M2_v09-M2_chef-preuves-8s30`.
+- Train 30b annoncé : à sa tête, `git merge` puis rejouer selon le POINT D'ARRÊT.
