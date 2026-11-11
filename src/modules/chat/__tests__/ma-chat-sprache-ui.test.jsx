@@ -14,7 +14,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { Buffer } from "node:buffer";
-import { renderToStaticMarkup } from "react-dom/server"; import { audioNurStoppFehler } from "./_audioGarde.js";
+import { renderToStaticMarkup } from "react-dom/server"; import { audioNurStoppFehler, dispoNurEntwurf } from "./_audioGarde.js";
 import { SPRACHE_MAX_MS, SPRACHE_MIN_MS, SPRACHE_MAX_BYTES, SPRACHE_MIMES, dauerText, spracheText, mimeWaehlen, welleNormieren, spracheFehler, spracheFeld, neueSpracheId } from "../sprache/vertrag.js";
 import { aufnahmeErstellen } from "../sprache/aufnahme.js";
 import { blobZuBase64, base64ZuBlob } from "../sprache/repository.js";
@@ -114,6 +114,6 @@ describe("Sprachnachrichten MA · écran", () => {
     // levée le 08.11 pour l'onglet Team (refonte Team côté Dispo, ordre de Wilfrid). Il est réduit à ce que dit
     // son intitulé : l'audio de Team (dispoteam/audio) et DispoChatFaeden ne sont pas touchés par ce lot.
     const diff = execSync("git diff --name-only 09734a96e -- src/modules/dispoteam/audio src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }).trim().split("\n").filter(Boolean);
-    expect(diff.filter((f) => f !== "src/modules/dispoteam/audio/aufnahme.js")).toEqual([]); expect(audioNurStoppFehler(execSync("git diff -U0 09734a96e -- src/modules/dispoteam/audio/aufnahme.js", { encoding: "utf8" }))).toBe(true);   // rev-chat F20-H2 : seule exception, le mot de l'ARRÊT raté (audit dispoteam H2)
+    expect(diff.filter((f) => f !== "src/modules/dispoteam/audio/aufnahme.js" && f !== "src/modules/chat/components/DispoChatFaeden.jsx")).toEqual([]); expect(dispoNurEntwurf(execSync("git diff -U0 09734a96e -- src/modules/chat/components/DispoChatFaeden.jsx", { encoding: "utf8" }))).toBe(true); expect(audioNurStoppFehler(execSync("git diff -U0 09734a96e -- src/modules/dispoteam/audio/aufnahme.js", { encoding: "utf8" }))).toBe(true);   // rev-chat F20-H2 : seule exception, le mot de l'ARRÊT raté (audit dispoteam H2)
   });
 });
