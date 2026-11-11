@@ -10,6 +10,7 @@ import { torWache } from "../../lib/torwache.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { queryClient } from "../../data/queryClient.js";
 import { clean, euro } from "../../lib/format.js";
+import { demoSonstigeAntraege } from "./demoSonstige.js";   // P067-6 : une seule source pour la démo
 // S092-1 : le verrou du mois de paie doit lire le mois BERLINOIS d'un
 // horodatage UTC. `berlinTag` est l'autorite de la maison sur cette lecture.
 import { berlinTag, berlinDatum } from "../../lib/dates.js";
@@ -1824,40 +1825,8 @@ export const sonstigeAntraegeRepository = seriellesRepository(SONSTIGE_KEY, _son
 //  ont déjà alimenté la note (voir seedeDemoNotation pour la Pünktlichkeit).
 // ============================================================
 export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
-  const j = jetzt();
-  const vor = (t) => new Date(Date.now() - t * 86400000).toISOString();
-  const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
-  const nm = (n) => (mitarbeiter[n] && mitarbeiter[n].name) || null;
-  const fabian = id(2) || "fabian-nack";
-  const bertil = id(4) || "bertil-bornemann";
-  const timon = id(1) || "timon-neuber";
-
-  const antraege = [
-    { id: "sa-tausch-demo", mitarbeiterId: fabian, name: nm(2) || "Fabian Nack",
-      typ: "tausch", betrag: null, schichtRef: null, zielMitarbeiterId: bertil,
-      grund: "Familientermin — Tausch mit Bertil gewünscht", status: "beantragt",
-      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(1), updatedAt: vor(1) },
-    { id: "sa-vorschuss-demo", mitarbeiterId: bertil, name: nm(4) || "Bertil Bornemann",
-      typ: "vorschuss", betrag: 300, schichtRef: null, zielMitarbeiterId: null,
-      grund: "Vorschuss auf den nächsten Lohn", status: "beantragt",
-      bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(2), updatedAt: vor(2) },
-  ];
-
-  // Check-ins de démo (documentation) — la Pünktlichkeit est déjà reflétée
-  // dans les événements de note seedés par seedeDemoNotation.
-  // 08.10.2026 · Lot H4 (473, 517) : le champ `baustelle` d'un check-in porte un NOM de chantier
-  // (checkinBuchen). Le semis y écrivait le code de fonction (« 100 SI », « 300 SAS ») ; le
-  // ramassage des chantiers orphelins les lisait comme deux chantiers sans plan, et le nettoyage
-  // ne pouvait jamais les faire taire. Les noms viennent maintenant du plan de la semaine.
-  const titel = (week && Array.isArray(week.blocks) ? week.blocks : [])
-    .map((b) => clean((b && b.titles && b.titles.find((t) => clean(t))) || "")).filter(Boolean);
-  const checkins = [
-    { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "dorian-hellmann",
-      am: j, startIso: j, baustelle: titel[0] || null, minuten: -4, stufe: "puenktlich" },
-    { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: timon,
-      am: j, startIso: j, baustelle: titel[1] || titel[0] || null, minuten: 18, stufe: "spaet" },
-  ];
-
+  // P067-6 (11.11.2026) : le contenu vit dans demoSonstige.js, que demoData lit aussi (monde de banc).
+  const { antraege, checkins } = demoSonstigeAntraege(mitarbeiter, week, jetzt());
   sSet(SONSTIGE_KEY, { antraege, checkins });
   try { queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] }); } catch { /* hors React */ }
 }
