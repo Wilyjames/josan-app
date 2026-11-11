@@ -93,7 +93,18 @@ Rejeu des 26 bancs de origin/m1/r24-1111 sur ma tête : 4 rouges dans ma part, p
 `src/__tests__/audit-schirm-rendu.test.js` : 3 rouges (mock @tanstack/react-query sans `keepPreviousData` — papierkorb,
 verwaltung) — **identiques sur la tête nue du train 31** (worktree : 3 failed / 308).
 
+## HOTFIX-FLOTTE (branche à part a/hotfix-flotte-rechte-1111 @ca89046c48 — FIGÉE, candidat M2.express-flotte)
+plan_mit_auto pour les rôles du plan ; migration 20261111400500 ; preuve PGlite. Détail : RENDU bus …-by8m.
+
+## Lot 4 (revue en profondeur, suite) — après train 31d (merge eadf26b39)
+15. **lnwMaterial.js:708 `mengeUnterschreitung`** : l'écart « fehlt » s'arrondissait au centième alors que les quantités
+    sont au millième (5,625 − 5,5 → 0,13). Corrigé au millième. Banc `rv-lnwmaterial-fehlt-tausendstel.test.js` rouge→vert ;
+    17 lecteurs → 0.
+- Relu sans faute trouvée : arrondis et dates de nachweis.js, lnw.js, lnwStand.js, lnwVordruck.js, lnOptimierung.js
+  (jours fériés en UTC, `tagePlus` correct en Europe/Berlin, `nachweis.js:942` en UTC) ; recht-gedaechtnis.js (mémoire
+  liée au compte). `audit-schirm-rendu` : vert depuis le train 31d.
+
 ## POINT D'ARRÊT
-Lots 1, 2, 3 faits et poussés. Toutes les fautes routées sont traitées. Reste de la revue en profondeur (non commencé) :
-relecture des autres fichiers l–r de la part C (ma*.js, rechte*.js hors PR-ma-l-05, nachweis.js, lnw*.js) par angle
-fonction / serveur / lenteur / collisions ; et toute faute R24-12…26 encore routée vers moi.
+Lots 1–4 faits et poussés ; toutes les fautes routées traitées ; hotfix flotte livré (branche figée). Revue en profondeur :
+fichiers de paie et LN relus (arrondis, dates). Reste non relu en profondeur : planungs*.js, planNachricht.js, menue.js,
+ma*.js (hors maSuche), rechteModule*.js (hors L2) — angle collisions / serveur.
