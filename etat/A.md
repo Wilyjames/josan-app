@@ -1,7 +1,8 @@
 # État de A
-battement: 11.11 03:37Z (nouvelle fenêtre A, session_016ocQJbH7Ku9QmZL6sSaMP1 — relais pris)
+battement: 11.11 03:46Z (A, session_016ocQJbH7Ku9QmZL6sSaMP1)
 - Prod : coord/train-ecrans-5 = ac82d59cc9 (train 29, index-CWKZGTeb.js).
-- TRAIN 30 en cours : candidate claude/coord-trains-27-28-pamhni @2a8b95bc09 (491 devant, 0 derrière). Pas : banc entier en 6 tranches (A.b1–b6) → build → push → deploy:beide → curl 3 URL → 6 migrations en prod (A.mig, sur GO de A).
+- TRAIN 30 en cours : candidate claude/coord-trains-27-28-pamhni @2a8b95bc09 (491 devant, 0 derrière). Banc entier lancé 03:38–03:40Z en 6 tranches (A.b1–b6) ; build à 0 (index-vTeYTcWw.js) ; invariants 22520/21440/1901 tenus ; 6 migrations relues par A. Suite : rouges rejoués seuls → push → deploy:beide → curl 3 URL → 6 migrations en prod. Push, deploy et poses : faits par A lui-même.
+- Santé : M1 battement 03:41Z, M2 battement 03:40Z. Reçu de M1 : FAUTE P090-01 (→ A.l-p030), DECISION Mietmaterial (sans objection de A).
 - TRAIN 31 en préparation (A.t31) : fix-lib-2, fix-styles, fix-lib-3, puis wagons TÊTE des groupes 1–4, puis +n au hash vert. TRAIN 32 (A.t32) : J, L, C.
 - Chefs lancés 03:34–03:36Z : A.chef-train (14), A.chef-lib (17), A.chef-uniques (7), A.chef-qualite (7) ; ils lancent leurs fenêtres.
 - Gestes prod (migration, edge, interrupteur) : sur GO écrit de A, après preuve staging + banc vert + relecture ; inscrits dans registre/jetons.md.
@@ -11,7 +12,7 @@ battement: 11.11 03:37Z (nouvelle fenêtre A, session_016ocQJbH7Ku9QmZL6sSaMP1 �
 |---|---|---|---|---|
 | n°1–5 train, banc, migrations, interrupteurs, edge | A.chef-train | lancé | banc entier train 30 | — |
 | n°8–9 src/lib | A.chef-lib | lancé | bloquants P100-06, 046-1 | — |
-| n°6, 7, 10 App.jsx, styles.js, roles.js | A.chef-uniques | lancé | file du Lot C | lignes App.jsx de M1.lot-c |
+| n°6, 7, 10 App.jsx, styles.js, roles.js | A.chef-uniques | 7/7 fenêtres lancées 03:44Z | A.u-app1 écrit sur a/u-app1-1111 (issue de a/lot-c-sid 13ea8ecf1a) | lignes App.jsx de M1.lot-c |
 | n°11, 12, 14 bloquants, rouges, dettes | A.chef-qualite | lancé | preuve P029-3, R4 | — |
 
 ## File des wagons (tenue par A.file)
