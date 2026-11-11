@@ -246,3 +246,10 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 
 ## POINT D'ARRÊT
 11.11 15:10Z — compte de l'EXPRESS 31n FINI (16:33Z) : 216 PROUVÉES / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
+
+## Express 31o (c600df34a1) — 16:56Z
+
+- Delta depuis fe43e3832 : 4 commits, seul `src/legacy/App.jsx`, faute nommée P032-4 (u-app1c n°3).
+- Rejoué sur la tête : 20 bancs (P032-4 + non-régression des PROUVÉES qui touchent App.jsx). **20/20 verts.**
+- P032-4 reste PROUVÉE. Aucune ROUVERTE nouvelle.
+- Compte inchangé : 216 PROUVÉES / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions.
