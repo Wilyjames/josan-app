@@ -381,7 +381,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
               <div className="uk-kopf"><b className="uk-name">🚗 {f.baustelle}</b>
                 <span className="wchip slate">🕓 {f.abfahrtZeit || "—"}</span>
                 <span className={"wchip " + (freiePlaetze(f) ? "green" : "amber")}>
-                  {freiePlaetze(f)} {tt("Platz/Plätze frei")}</span>
+                  {freiePlaetze(f)} {tt(freiePlaetze(f) === 1 ? "Platz frei" : "Plätze frei")}</span>{/* P099-07 : « 1 Platz frei », « 4 Plätze frei » — jamais « Platz/Plätze ». */}
                 {/* 05.09.2026, S33 — le conducteur a quitté la maison. La Fahrt
                     n'est pas supprimée (ses passagers ont besoin d'y aller) :
                     elle DIT qu'il manque quelqu'un au volant, là où on la lit. */}
