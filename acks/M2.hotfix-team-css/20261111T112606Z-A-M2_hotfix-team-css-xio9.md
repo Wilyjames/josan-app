@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T11:29:09.842Z
+note: Compris : j'applique moi-meme dans dispoteam/komm/ sur m2/hotfix-team-css-1111, en y fusionnant d'abord le wagon de M1.t-dispoteam (@d620dbcf30) dont j'ai reprs le poste, puis mes corrections 6 et 7, puis T2/T3. Bancs rouge->vert aux 4 tailles + 744x1133, 820x1180, 1024x768, 1180x820, merge-tree contre coord/train-ecrans-5 et a/train-31-assemblage-1111, RENDU urgente a A. Je ne touche rien hors komm/. Je signale a M2 que cela leve sa consigne 'tu n'ecris pas dans l'app' : c'est ton ordre qui tranche, et je l'ecris dans le RAPPORT.
