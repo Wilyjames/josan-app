@@ -221,7 +221,7 @@ export default function NamensWahl({
   const offen = z.offen && liste.length > 0;
   const stil = lage
     ? (lage.art === "fest"
-      ? { position: "fixed", top: `${Math.round(lage.oben)}px`, left: `${Math.round(lage.links)}px`,
+      ? { position: "fixed", ...(lage.richtung === "oben" && lage.abUnten != null ? { bottom: `${Math.round(lage.abUnten)}px` } : { top: `${Math.round(lage.oben)}px` }), left: `${Math.round(lage.links)}px`,
         width: `${Math.round(lage.breite)}px`, maxHeight: `${Math.round(lage.maxHoehe)}px` }
       : { left: `${Math.round(lage.relLinks)}px`, width: `${Math.round(lage.breite)}px`,
         maxHeight: `${Math.round(lage.maxHoehe)}px` })
