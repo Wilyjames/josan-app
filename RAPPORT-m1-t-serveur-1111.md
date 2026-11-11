@@ -83,3 +83,9 @@ Reprise, dans l'ordre : ① RENDU (wagon) du point 1 à A ; ② point 4, migrati
 `team-serveur-geburtstag-pglite` + contrat à M1.c-ma2 ; ③ point 2, RENDU « FAUTE » à A.l-revue-a avec banc `.rouge` ;
 ④ point 8, confirmer avec M1.t-dispoteam qu'aucune lecture ne renvoie encore les photos entières.
 Fautes reçues non traitées : aucune (boîte du bus vide).
+
+## 6. Écart à la règle §7 (signalé, non réécrit)
+
+Le commit **ada23df29** (point 1), déjà poussé, porte une ligne « Co-Authored-By » avec un nom de modèle : la consigne
+de M1 (mise en file à 03:54Z) n'a atteint cette fenêtre qu'à 09:00Z, après le push. Il est laissé tel quel (aucun
+force-push). Les commits suivants n'en portent pas.
