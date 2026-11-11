@@ -27,9 +27,9 @@ const STATUS_KLASSE = { eingereicht: "o", angenommen: "g", ausgezahlt: "g", bele
 const tagKurz = (a) => {
   const t = anfrageZeitpunkt(a);
   const d = t ? new Date(t) : null;
-  return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" }) : "";
+  return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", weekday: "short", day: "2-digit", month: "2-digit" }) : "";
 };
-const kmText = (a) => (a.kmBerechnet != null ? "≈ " + String(a.kmBerechnet).replace(".", ",") + " km" + (a.hinRueck ? " ⇄" : "") : "");
+const kmText = (a) => (a.kmBerechnet != null && Number.isFinite(+a.kmBerechnet) ? "≈ " + (+a.kmBerechnet).toLocaleString("de-DE", { maximumFractionDigits: 1 }) + " km" + (a.hinRueck ? " ⇄" : "") : "");
 
 // palette : das echte Minuszeichen (U+2212), nicht der Bindestrich von euro()
 const minus = (t) => String(t).replace(/^-/, "\u2212");
@@ -136,7 +136,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </p>
           <div className="mx-rows">
             {u.fehlt.map(({ anfrage: a, stufe }) => (
-              <div key={a.id} className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => setBlatt({ art: "det", id: a.id })}>
+              <div key={a.id} className="mx-tkm" role="button" tabIndex="0" data-a="tkDet" data-v={a.id} onClick={() => setBlatt({ art: "det", id: a.id })} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setBlatt({ art: "det", id: a.id }); } }}>
                 <span className="mx-ri r">
                   <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 2.5v19l2.5-1.6 2.5 1.6 2-1.6 2 1.6 2.5-1.6 2.5 1.6v-19l-2.5 1.6L14 2.5l-2 1.6-2-1.6-2.5 1.6z" />
@@ -266,7 +266,7 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
           </div>
           <p className="mx-lead" style={{ paddingBottom: "12px" }}>
             {"Neueste zuerst. Eine gesendete Anfrage kann man nicht ändern. Fragen dazu im Chat "}
-            <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")}>
+            <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (onTeam) onTeam("kraftstoff"); } }}>
               {"Kraftstoff"}
             </b>
             {" in Team."}
