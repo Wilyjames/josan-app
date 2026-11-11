@@ -78,3 +78,6 @@ POINT D'ARRÊT M1.r24 : inventaire rendu ; revue de src/lib en cours (lots 1–6
 - Relus en entier : aucun fichier encore (lots 1–6 en cours : storage ; sauvegarde/fichiers ; session/sync ; paie ; cascade ; verlauf/plan).
 - Restants : tout src/lib (501 fichiers hors bancs, 7,1 Mo) — premier niveau 252 fichiers, puis sous-dossiers assistent, audit, bugs947, demo, dispo, dokument, erfahrung, export, fitElba, ketten, ki, navigation, pflichten, planung, reparatur, smart, tutorial, umzug, vorschau, zwilling.
 - Le RAPPORT de a/rev-lib-1111 ne liste pas les fichiers relus, seulement les fichiers corrigés : je tiens donc TOUT src/lib pour non relu, et j'écarte seulement les fautes déjà corrigées sur les deux branches ou déjà attribuées (AGENTS §1).
+
+## 4. ÉCART SIGNALÉ
+- Le commit 289ed54db (poussé) porte la ligne « Co-Authored-By » proposée par le harnais, qui nomme le modèle : contraire au §7. Laissé tel quel (aucun force-push, aucune réécriture). Aucun commit suivant ne la porte.
