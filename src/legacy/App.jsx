@@ -13845,34 +13845,34 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
 }
 
 // ---------- LOHNABRECHNUNGEN (Dispo lädt hoch, MA lädt herunter) ----------
-function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");   /* P078-F1 : ni formulaire ni « × » pour un profil sans écriture lohn (le serveur refusait déjà) */
+function LohnView({data,lohn,setLohn:setLohnRoh,toast}){const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");const lohnVerdikt=useRef(null);const setLohn=(v)=>{const r=setLohnRoh(v);lohnVerdikt.current=r;return r;};   /* P078-F1 : ni formulaire ni « × » pour un profil sans écriture lohn (le serveur refusait déjà) ; la cloche attend le verdict de l'écriture */
   const mas=data.stammdaten.mitarbeiter;
   const[sel,setSel]=useState(mas[0]?.id||"");
   const[monat,setMonat]=useState(monthKey(new Date()));
   const fRef=useRef();
   const[fname,setFname]=useState("");
-  const up=async()=>{const f=fRef.current?.files?.[0];if(lohnWache)return toast(lohnWache,"warn");
+  const up=async()=>{const f=fRef.current?.files?.[0];
     if(!f)return toast(tt("Bitte Datei wählen (PDF oder Foto)"),"warn");
     if(!sel||!wahlIstSichtbar(mas,q,sel))return toast(tt("Kein Mitarbeiter gefunden"),"warn");
     try{const pf=await prepFile(f,1600);
       const fid=uid();await saveFile(fid,pf);
       const ma=mas.find(m=>m.id===sel);
-      if(await setLohn([...lohn,{id:uid(),maId:sel,name:ma?.name||"",monat,fileId:fid,fname:pf.name,ts:new Date().toISOString()}])===false)return;   /* P078-F1 : la cloche « Deine Lohnabrechnung ist da » ne part pas pour une écriture refusée */
+      setLohn([...lohn,{id:uid(),maId:sel,name:ma?.name||"",monat,fileId:fid,fname:pf.name,ts:new Date().toISOString()}]);
       fRef.current.value="";setFname("");
       // CORRECTION 25.07 : le toast disait « für X sichtbar » — mais X n'en
       // savait rien. Sa fiche de paie l'attendait sans que personne le lui
       // dise ; il devait penser à aller regarder. Une paie, ça se signale.
-      notificationsRepository.sende({an:"ma:"+sel,typ:"lohn_abrechnung",prioritaet:"wichtig",
+      Promise.resolve(lohnVerdikt.current).then(ok=>ok===false?null:notificationsRepository.sende({an:"ma:"+sel,typ:"lohn_abrechnung",prioritaet:"wichtig",   /* P078-F1 : pas de « Deine Lohnabrechnung ist da » pour une écriture refusée */
         id:"lohn:"+sel+":"+monat+":"+fid,
         titel:tt("Deine Lohnabrechnung ist da"),
         text:`${monthLabel(monat)} — ${pf.name}`,
-        ziel:{tab:"profil"}}).catch(e=>console.warn("[lohn] Notif",e));
+        ziel:{tab:"profil"}})).catch(e=>console.warn("[lohn] Notif",e));
       toast("Lohnabrechnung hochgeladen — "+(ma?.name||"")+" wurde benachrichtigt");}
     catch(err){toast(err.message,"err");}};
   const down=async(l)=>{const f=await getFile(l.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||`Lohn_${l.monat}.pdf`,f.data);};
-  const del=async(l)=>{if(lohnWache)return toast(lohnWache,"warn");if(!await frage({titel:tt("Diese Lohnabrechnung löschen?"),
+  const del=async(l)=>{if(!await frage({titel:tt("Diese Lohnabrechnung löschen?"),
     text:[l&&l.name,l&&l.monat].filter(Boolean).join(" · ")||undefined,
     // 04.09.2026, règle (1) : un bulletin de paie stocké part pour de bon.
     details:tt("Die Datei wird endgültig gelöscht und kann nur über ein Backup zurückgeholt werden.")}))return;
@@ -13911,12 +13911,12 @@ function LohnView({data,lohn,setLohn,toast}){const lohnWache=useSchreibWache("lo
           <span className="lbl">{tt("Monat")}</span>
           <input className="inp w-monat" type="month" value={monat} onChange={e=>setMonat(e.target.value)}/>
         </div>
-        <div className="lohn-feld lohn-feld-datei">
+        {!lohnWache&&<div className="lohn-feld lohn-feld-datei">{/* P078-F1 : sans écriture lohn, pas de fichier à choisir — fRef reste vide et up() s'arrête avant tout dépôt */}
           <span className="lbl">{tt("Datei")}</span>
           <label className="btn-ghost filebtn">{I.doc}<span>{fname||tt("Datei wählen")}</span>
             <input ref={fRef} type="file" accept="application/pdf,image/*" style={{display:"none"}}
               onChange={e=>setFname(e.target.files?.[0]?.name||"")}/></label>
-        </div>
+        </div>}
         {lohnWache?<div className="hint">🔒 {lohnWache}</div>:<div className="kf-lt-akt lohn-akt">
           {fname&&<button type="button" className="linkbtn del" onClick={()=>{if(fRef.current)fRef.current.value="";setFname("");}}>✕ {tt("Entfernen")}</button>}
           <button className="btn-prim lohn-up" onClick={up}>{tt("Hochladen")}</button>

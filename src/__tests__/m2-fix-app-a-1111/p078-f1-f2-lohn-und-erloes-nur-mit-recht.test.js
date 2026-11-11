@@ -10,18 +10,39 @@ import { darfSchreiben } from "../../lib/roles.js";
 
 describe("LOT C · P078-F1 — un bulletin ne se dépose (et ne s'annonce) qu'avec le droit, et après l'écriture", () => {
   const code = block("const up=async()=>{", "wurde benachrichtigt\");}");
+  // M2.fix-app-a (recalage sur la prod 32c, compatible a/u-app1-d-1111) : la garde n'est plus DANS up() — toutes ses
+  // lignes sont réécrites par u-app1-d —, elle est STRUCTURELLE : sans écriture lohn, le champ « Datei » n'est pas
+  // monté, fRef reste vide et up() s'arrête avant tout dépôt. La cloche attend le verdict que l'enveloppe `setLohn`
+  // de LohnView range dans `lohnVerdikt`.
   async function up({ lohnWache = null, urteil = true }) {
-    const dateien = []; const glocken = []; const toasts = []; const listen = [];
-    const fn = ausfuehren(`${code}\ncatch(e){toast("FEHLER "+e.message,"err");}};\nreturn up;`, { lohnWache, toast: (t, k) => toasts.push([t, k]), tt: (x) => x,
-      fRef: { current: { files: [{ name: "abrechnung.pdf" }], value: "x" } }, sel: "m1", q: "", mas: [{ id: "m1", name: "Test Person" }], wahlIstSichtbar: () => true,
+    const dateien = []; const glocken = []; const toasts = []; const listen = []; const lohnVerdikt = { current: null };
+    const fn = ausfuehren(`${code}\ncatch(e){toast("FEHLER "+e.message,"err");}};\nreturn up;`, { lohnWache, lohnVerdikt, toast: (t, k) => toasts.push([t, k]), tt: (x) => x,
+      fRef: { current: lohnWache ? null : { files: [{ name: "abrechnung.pdf" }], value: "x" } }, sel: "m1", q: "", mas: [{ id: "m1", name: "Test Person" }], wahlIstSichtbar: () => true,
       prepFile: async (f) => f, uid: () => "id" + (dateien.length + listen.length), saveFile: async (id) => { dateien.push(id); }, lohn: [], monat: "2026-11",
-      setLohn: async (l) => { listen.push(l); return urteil; }, setFname: () => {}, monthLabel: (m) => m, logEreignis: async () => {}, akteurPerson: () => "", verlaufAkteur: () => null,
+      setLohn: (l) => { listen.push(l); lohnVerdikt.current = Promise.resolve(urteil); return lohnVerdikt.current; }, setFname: () => {}, monthLabel: (m) => m, logEreignis: async () => {}, akteurPerson: () => "", verlaufAkteur: () => null,
       notificationsRepository: { sende: async (n) => { glocken.push(n.titel); } } });
-    await fn();
+    await fn(); await new Promise((r) => setTimeout(r, 0));
     return { dateien: dateien.length, glocken, listen: listen.length, toasts };
   }
   it("profil sans écriture lohn : rien n'est déposé, aucune cloche, le motif est dit", async () => {
-    expect(await up({ lohnWache: "Keine Berechtigung — Lohn" })).toEqual({ dateien: 0, glocken: [], listen: 0, toasts: [["Keine Berechtigung — Lohn", "warn"]] });
+    const r = await up({ lohnWache: "Keine Berechtigung — Lohn" });
+    expect(r).toMatchObject({ dateien: 0, glocken: [], listen: 0 });
+    expect(r.toasts).toHaveLength(1);
+    // le motif est dit à l'écran, à la place du formulaire et du champ « Datei »
+    const i = APP.findIndex((l) => l.includes('<div className="lohn-feld lohn-feld-datei">'));
+    expect(APP[i].trim().startsWith('{!lohnWache&&<div className="lohn-feld lohn-feld-datei">')).toBe(true);
+    const feld = (lohnWache) => jsxAusfuehren(APP.slice(i, i + 6).join("\n").trim().slice(1, -1), { lohnWache, tt: (x) => x, I: {}, fname: "", fRef: {}, setFname: () => {} });
+    expect(await feld("Keine Berechtigung — Lohn")).toBe(false);
+    expect((await feld(null)).props.className).toBe("lohn-feld lohn-feld-datei");
+  });
+  it("l'enveloppe `setLohn` de LohnView range le verdict que la cloche attend, et la garde se calcule une fois", () => {
+    const z = zeile("function LohnView({data,lohn,setLohn:setLohnRoh,toast}){");
+    expect(z).toContain('const lohnWache=useSchreibWache("lohn","lohnAbrechnungAblegen");');
+    const def = z.slice(z.indexOf("const setLohn="), z.indexOf("};", z.indexOf("const setLohn=")) + 2);
+    const lohnVerdikt = { current: null };
+    const setLohn = ausfuehren(`${def}\nreturn setLohn;`, { lohnVerdikt, setLohnRoh: () => "VERDIKT" });
+    expect(setLohn([])).toBe("VERDIKT");
+    expect(lohnVerdikt.current).toBe("VERDIKT");
   });
   it("écriture refusée par le magasin : pas de cloche « Deine Lohnabrechnung ist da »", async () => {
     const r = await up({ urteil: false });
@@ -49,8 +70,9 @@ describe("LOT C · P078-F1 — un bulletin ne se dépose (et ne s'annonce) qu'av
     const el = (lohnWache) => jsxAusfuehren(APP.slice(ab, ab + 4).join("\n").trim().slice(1, -1), { lohnWache, tt: (x) => x, fname: "", up: () => {}, fRef: {}, setFname: () => {} });
     expect((await el("Keine Berechtigung")).props.className).toBe("hint");
     expect((await el(null)).props.className).toBe("kf-lt-akt lohn-akt");
-    const del = block("const del=async(l)=>{", "frage({titel:tt(\"Diese Lohnabrechnung löschen?\")");
-    expect(del).toContain('if(lohnWache)return toast(lohnWache,"warn");');
+    // del() n'a qu'une entrée : ce « × », absent sans le droit
+    const a0 = APP.findIndex((l) => l.startsWith("function LohnView(")); const a1 = APP.findIndex((l, k) => k > a0 && l.startsWith("function "));
+    expect(APP.slice(a0, a1).filter((l) => /\bdel\(/.test(l) && !l.includes("const del="))).toEqual([z]);
   });
 });
 
