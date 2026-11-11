@@ -29,6 +29,7 @@ import { useEffect, useInsertionEffect, useRef, useState } from "react"; import 
 import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
 import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
+import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
 import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
@@ -343,16 +344,6 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
       ) : null}
     </article>
   );
-}
-
-/** BA-07 F2 (11.11.2026) — l'exemple du champ. La première question permise,
- *  sauf `was_fehlt` (la Schicht du Mitarbeiter, Sakra-Mappe) pour un profil
- *  qui n'a pas de Schicht : vu au banc, le Statistiker lisait « Was fehlt für
- *  meine Schicht? ». Seule question permise → elle reste l'exemple. */
-export function platzhalterFrageId(liste, drole) {
-  const bekannt = (liste || []).filter((id) => FRAGEN[id]);
-  const ohneSchicht = drole === "mitarbeiter" ? bekannt : bekannt.filter((id) => id !== "was_fehlt");
-  return ohneSchicht[0] || bekannt[0] || null;
 }
 
 export default function AssistentFrage({
