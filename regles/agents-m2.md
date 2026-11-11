@@ -1,0 +1,19 @@
+RÈGLES PERMANENTES (sans exception) :
+- Pas de secret ni de jeton dans un commit ou un message.
+- Pas d'identifiant de modèle ni de ligne Co-Authored-By dans un commit.
+- Pas de nom de personne réelle ni de donnée de paie dans le dépôt : noms fictifs seulement.
+- Pas de PR, pas de git stash, aucun force-push. On ne touche pas à main. Pas de commentaire GitHub.
+- Fusion seulement, jamais de rebase.
+- Aucun geste en staging ni en prod : ni pose, ni déploiement, ni appel. Ces gestes sont à A seul. Local seulement (vite + vitest + Playwright, réseau bloqué hors 127.0.0.1).
+- Jamais de DELETE en prod. Aucun droit retiré sans interrupteur AUS (clé app_config + fiche docs/schalter).
+- Ne réécris jamais une migration posée, ni ORAKEL-*.json, ni WELT-DUMP.json.
+- Ne prends jamais les fichiers BEWEIS, drehbuch, JOURS-BANC ou JOUBAR de gate-sweep. Seule exception : la fenêtre « sceaux morts », pour ses 3 cellules.
+- On ne monte jamais une borne de banc. Aucun skip, aucun it.fails, aucune assertion retirée pour faire vert.
+- rm avec un chemin variable s'écrit "${S:?}/…".
+- src/legacy/App.jsx fait 22520 lignes, styles.js 21440, roles.js 1901. Tu n'y touches pas : la faute va à A.chef-uniques. Pour src/lib, la faute va à A.chef-lib.
+- Pousse ta branche au moins toutes les 15 min (git push -u origin <branche>). En cas d'erreur réseau, réessaie après 2 s, 4 s, 8 s puis 16 s.
+- BUS : branche origin/coord/bus-1111 ; outil node bus.mjs (lis son README). Clone-le à part : git worktree add <dossier> origin/coord/bus-1111. Pour l'utiliser : BUS_DIR=<dossier> node <dossier>/bus.mjs lire --moi <toi> | ecrire --de <toi> --a <dest> --type RENDU|INFO|BLOQUE --lot zero-rouge --prio haute --sujet "…" --corps <fichier>.
+- Toujours mettre M2 en copie. Coordinateur M2 = session session_01CJuqpnx8RQr5NYYLra4xsN : à la fin, envoie-lui un message (send_message) avec ta tête de branche et « fini », ou « BLOQUÉ : raison ».
+- Contexte : ordre du propriétaire, « zéro erreur en prod, même ancienne ». La prod est origin/coord/train-ecrans-5 (@ce9a01c266 ou plus récente). La tête du train 32b (figé) est origin/a/train-32b-assemblage-1111 (@7f159bdbf9). L'inventaire est docs/inventaire-zero/32b-banc-entier.md sur origin/a/inventaire-zero-32b-1111.
+- Deux fenêtres ne font jamais le même travail. Avant de commencer, lis le bus (git log origin/coord/bus-1111 depuis 17:45Z). Si une fenêtre A fait déjà ta tâche, arrête-toi et dis-le à M2.
+- Réponds en français court.
