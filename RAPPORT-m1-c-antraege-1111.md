@@ -22,5 +22,32 @@ Reste hors de mes fichiers : `src/modules/antraege/__tests__/CORR-ANTRAEGE-1111-
 ## Migrations
 Aucune.
 
+## Wagon 2 (écrit, vert, PAS encore rendu à A) — revue en profondeur de repository.js
+| id | ce qui change | fichiers |
+|---|---|---|
+| L1 (lenteur / serveur) | Hors démo, les cloches d'un Antrag se retirent en UN appel serveur (`zurueckziehenAlle`) au lieu d'une boucle clef par clef. Appels `glocke_zurueckziehen` par geste, avant → après : décision 15 → 1 ; « im Plan eintragen » 15 → 1 ; réponse du collègue reprise 15 → 1 ; accord repris 30 → 1 ; demande tombée 63 → 1 ; suppression 64 → 1. Mêmes clefs, best-effort comme avant. | repository.js (`glockenZurueck`, 1870 lignes inchangé) |
+| F1 (fonction) | La coupe complète d'un Vorschuss retire la cloche « vom Lohn abziehen » chez TOUS ses lecteurs (Lohn, Geschäftsführung, Administrator) ; avant, seule la clef historique du Lohn tombait. | repository.js `vorschussAbziehen` |
+
+- Bancs neufs, rouges avant (4 tests), verts après : `__tests__/c1111-l1-glocken-rueckzug-ein-ruf.test.js`, `__tests__/c1111-f1-abzug-glocke-bei-allen-abzugslesern.test.js`.
+- Deux bancs existants (hors démo) : seule la maquette de la cloche reçoit `zurueckziehenAlle` (mêmes clefs versées dans le même tableau), aucune assertion changée : `agenten-axe-r18-a7-panne-orphelins-transversal`, `agenten-reparatur-r18-entfallen-und-idempotenz`.
+- Tranché : en démo (magasin en mémoire, aucun réseau) le retrait reste clef par clef — c'est ce que lisent ~12 bancs du module et `src/__tests__/qcm-los-n2/abw6-antrags-glocken-nach-rechten.test.js` (hors de mes fichiers). Pour retirer cette couture : ajouter `zurueckziehenAlle` à leurs maquettes, puis supprimer `DEMO ||` dans `glockenZurueck`.
+- Bancs : `npx vitest run src/modules/antraege` → **0** (81 fichiers, 758 tests) ; `npx eslint src/modules/antraege` → **0** ; 107 voisins → **0** (1777 tests).
+
+## Relevé de la revue (lu, non corrigé)
+- `uebersicht()` (lecture, hors file) peut ÉCRIRE par `schichtenAbgleichen` : sous un compte Mitarbeiter l'écriture est refusée (Lot B), d'où une écriture ratée + une 2e lecture à chaque ouverture tant qu'une Schicht annulée porte une demande ouverte. Non mesuré.
+- `antragStellen` envoie ses cloches une par une (4 à 6 `sende` à la suite) ; `sendeAlle` existe. Même sujet de maquettes que L1.
+- Non relus : timeline.js, les deux composants (CSS 390/820/1440 non joué), logic.js (gelé, Lot J).
+
+## Fautes reçues sur le bus, NON traitées (non acquittées)
+- 20261111T035315Z-M1_r16b…2w1s — P051-F1 bestaetigung UnbestaetigtBoard.jsx:679 (lien WhatsApp actif sans droit d'écriture)
+- 20261111T041458Z-M2_p-gf-c…dfai — PR-gf-c-14 PORTE DE PAIE : « Rückgängig » ne défait plus rien après collision (bestaetigung)
+- 20261111T041821Z-M2_v11…rwpd, 20261111T084314Z-M1_r16b…9hnl, 20261111T040504Z-A_u-app1…f98w — P055-F1 / P025-F4 : `antraegeZuEntscheiden` à écrire dans antraege/logic.js (fichier GELÉ par le Lot J → à porter par M1.lot-j ou après son VERDICT)
+- 20261111T040308Z-A_q-f22b…rnxe — F22b : 3 erreurs eslint dans les bancs bestaetigung
+- 20261111T040706Z-M2_p-gf-c…6fwb — PR-gf-c-10 : « In Prüfung nehmen » depuis un écran périmé ressuscite une demande refusée
+- 20261111T041644Z-M2_p-gf-c…mpu5 — PR-gf-c-16 : Tausch accordé rejoué après collision, la demande concurrente ne tombe pas « entfallen »
+- 20261111T041750Z-M2_v16…rwxe (INFO) — P080-8 = P075-5, sans wagon : rien à faire
+
+## Gel (consigne du chef, 03:54Z) : antraege/logic.js (Lot J) ; bancs écrits par le Lot C (ext09, t2a-e3 ; w3-bestaetigung-plan-durchfuehrung). Le wagon 1 @1a7c31dcf5 ne porte sur logic.js que les commits de a/corr-antraege-1111.
+
 ## POINT D'ARRÊT
-Wagon 1 rendu à A. Suite : revue en profondeur (fonction, serveur, lenteur, collisions, CSS 390/820/1440) de repository.js, timeline.js, aktionen.js, hooks.js, checkinStatus.js et des deux composants ; logic.js relu seulement (Lot J).
+ARRÊT ordonné par M1.chef-modules (SAUVEGARDE §8, relève inscrite dans annuaire/M1.md). Tout est commité et poussé, rien d'inachevé dans l'arbre. Reprendre ici : (1) RENDU du wagon 2 à A (L1 + F1, verts) ; (2) lire et traiter les 8 fautes ci-dessus (`bus.mjs voir --id …`), bestaetigung sur a/rev-bestaetigung-1111 ; (3) suite de la revue : timeline.js, composants, CSS dans les 3 tailles.
