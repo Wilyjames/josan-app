@@ -86,7 +86,7 @@ export function glockeZeilenSpeicher({ jetzt = () => Date.now(), vollAlleMs = VO
     /** La prochaine lecture sera complète (ouverture de la cloche). */
     vollFaellig() { vollGewuenscht = true; },
     vergessen(uid) { if (uid == null) konten.clear(); else konten.delete(uid); },
-    _konto: (uid) => konten.get(uid),
+    _konto: (uid) => konten.get(uid), /* audit 11.11 (D1, tranché) : ce que le COMPTE a encore de non lu, tous profils confondus — la barre du téléphone ne ferme pas l'avis d'un autre profil */ offeneIds() { const aus = []; for (const k of konten.values()) for (const z of k.zeilen.values()) if (z && !z.gelesen_am && !z.zurueckgezogen_am) aus.push(String(z.quelle_id || z.id)); return aus; }, fremdOffen(id) { return this.offeneIds().includes(String(id)); },
   };
 }
 
