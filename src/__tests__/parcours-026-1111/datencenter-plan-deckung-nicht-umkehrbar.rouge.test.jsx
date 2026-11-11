@@ -1,4 +1,4 @@
-// ROUGE VOULU : « Plan ansehen » d'une Pflicht non couverte dit « Nicht umkehrbar. » pour un recalcul qui ne change rien, et ne dit jamais qui peut fournir la pièce — à verdir par la correction dans src/modules/datencenter/components/DatencenterPlan.jsx (l.9, l.20, l.32)
+// ROUGE VOULU : « Plan ansehen » d'une Pflicht non couverte dit « Nicht umkehrbar. » (au plan ET dans la confirmation) pour un recalcul qui ne change rien, et ne dit jamais qui peut fournir la pièce — à verdir par la correction dans src/modules/datencenter/components/DatencenterPlan.jsx (l.9, l.20, l.32) et src/modules/datencenter/planSchritt.js (l.56)
 // ============================================================
 //  PARCOURS 026 (11.11.2026) — Einsatzleiter · Pflichten · Datencenter.
 //
@@ -19,6 +19,9 @@
 //     le range dans `anlass.loesbarDurch` (l.80) — mais AUCUN écran ne le
 //     lit (grep : `loesbarDurch` n'a aucun lecteur hors aktionsplan.js et
 //     impakt.js). Le plan montré ne dit donc rien d'utile.
+//   ①bis La question « Schritt ausführen? » répète « Nicht umkehrbar. »
+//     dans ses détails (`planSchritt.js:56`) : confirmer un geste anodin
+//     présenté comme irréversible.
 //  ATTENDU : pas de « Nicht umkehrbar. » sur un recalcul ; le plan nomme le
 //  profil qui peut fournir la pièce (« Verantwortlich: Verwaltung »).
 //  Données inventées.
@@ -27,6 +30,7 @@ import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { planFuerFehlendeDeckung } from "../../lib/dokument/aktionsplan.js";
+import { planSchrittAusfuehren } from "../../modules/datencenter/planSchritt.js";
 import DatencenterPlan from "../../modules/datencenter/components/DatencenterPlan.jsx";
 
 const FEHLT = { id: "p026-fall", person: "Bank Person", bezeichnung: "Testschein Pflicht", ergebnis: "fehlt", autoritaet: "verwaltung", belege: [] };
@@ -50,5 +54,16 @@ describe("Parcours 026 · Datencenter › Plan ansehen (Pflicht nicht gedeckt)",
     const html = zeigen(FEHLT);
     expect(html).toContain("Verantwortlich");
     expect(html).toContain("Verwaltung");
+  });
+
+  it("ROUGE ①bis : la question « Schritt ausführen? » du recalcul ne dit pas « Nicht umkehrbar. »", async () => {
+    const plan = planFuerFehlendeDeckung(FEHLT);
+    let gefragt = null;
+    const r = await planSchrittAusfuehren({ plan, schritt: plan.schritte[0], drole: "einsatzleiter",
+      neuBerechnen: async () => "neu", fragen: async (q) => { gefragt = q; return true; },
+      ausfuehren: async () => ({ stand: "fertig", erledigt: [{ gemessen: true }] }) });
+    expect(gefragt && gefragt.text).toBe("Deckung neu berechnen");
+    expect(r.ausgefuehrt).toBe(true);
+    expect(gefragt.details, "la confirmation d'un recalcul ne parle pas d'irréversible").not.toContain("Nicht umkehrbar.");
   });
 });
