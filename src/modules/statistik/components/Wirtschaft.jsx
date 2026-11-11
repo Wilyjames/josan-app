@@ -43,7 +43,7 @@ import { berlinTag } from "../../../lib/dates.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { befundRepository } from "../befunde.js";
-import { BefundRueckwege } from "./BefundRueckwege.jsx";
+import { BefundRueckwege } from "./BefundRueckwege.jsx"; import { befundMonateZu } from "../befundRueckwege.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import {
   erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil,
@@ -302,11 +302,8 @@ function WirtschaftInhalt({ ctx }) {
   // boutons de retour se grisent là où la porte refuserait. Inconnu = ouvert.
   const befundMonate = useMemo(() => [...new Set(befunde.map((b) => clean(b.monat)).filter((m) => /^\d{4}-\d{2}$/.test(m)))].sort(), [befunde]);
   const qZu = useQuery({ queryKey: ["abschluss", "befundMonateZu", befundMonate.join(",")], enabled: befundMonate.length > 0,
-    queryFn: async () => {
-      const zu = {};
-      for (const m of befundMonate) { try { zu[m] = !!(await abschlussRepository.istGeschlossen(m)); } catch { zu[m] = false; } }
-      return zu;
-    } });
+    queryFn: () => befundMonateZu(befundMonate, abschlussRepository),   // c-stat 03 (S-INDEX-15) : UNE lecture de state:abschluss, plus une par mois affiché
+    });
   const [form, setForm] = useState({ titel: "", besitzerRolle: "verwaltung", frist: "",
     nachweis: "", ausVergleich: false, belege: [], betrag: null });
   const [nachher, setNachher] = useState({});

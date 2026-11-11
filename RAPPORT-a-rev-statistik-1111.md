@@ -40,8 +40,22 @@ Bancs après : `npx vitest run src/modules/statistik` → 117 fichiers, 956 test
 Fichiers gelés : entscheidungen.js / sammler.js (Lot J) pas touchés ; le wagon n'y apporte que 2bfe3a527, déjà dans le Lot J. Lot C : aucun de mes fichiers.
 Commits : aucune ligne Co-Authored-By sur cette branche (vérifié).
 
+### VERDICT train 31 (A, 09:03Z) — traité
+34e8c84881 (a/train-31-assemblage-1111) fusionné ; buecher.test.js : côté TRAIN tel quel (rev-dokumentation,
+propriétaire, le plus strict — mêmes montants). Mes deux contrôles au centime ne sont PAS ajoutés : le côté train
+ferme déjà la somme des chantiers, les 45.055,22 € et le nombre de blocs. Merge-tree propre contre 34e8c84881 et 97c0acc68.
+
+### Fautes routées vers statistik — traitées
+| faute | de | verdict | banc |
+|---|---|---|---|
+| P068-F1 (Kostenmodell « 1.234,50 » → 1,23 €) | M1.r16c | déjà corrigée (ca9c91d7b4, train 30) ; banc repris de a/parcours-068-1111 @7e2708bc3d, renommé sans .rouge. **Défaut du banc corrigé** : lancé depuis vitest (NODE_ENV=test), le build de la sonde faisait 274 assets et k4-asset-grenze (max 140) le refusait — le banc ne passait que si le dist existait déjà ; `_lauf.js` lance maintenant la sonde en NODE_ENV=production | `src/__tests__/parcours-068-1111/kosten-tausender.test.js` vert depuis un dist vide |
+| S-INDEX-15 (Wirtschaft.jsx:307, une lecture de state:abschluss par mois) | M2.s-index | corrigée : `befundMonateZu` (befundRueckwege.js), UNE lecture `list()`, même règle que istGeschlossen | `c-stat-03-befundmonate-eine-lesung` 4/4 rouges → vert ; `fn-befund-rueckwege-am-schirm` réécrit aussi strict (il exigeait le texte `istGeschlossen`) |
+| PR-gf-f-02 (‹ › « Heute » bruts sur la carte Lohnkosten, 20×22 px) | M2.p-gf-f | corrigée dans le module : règles `.lka .st-nav …` au STIL de LohnkostenAblage.jsx, jetons seulement ; styles.js non touché | `c-stat-04-lohnkosten-periode-knoepfe` (Chromium, 390/820/1440) 3/3 rouges → vert |
+| P048-1 (banc parcours-048 exigeant l'issue A) | A.u-app2 | TRANCHÉ : le banc n'est ni sur cette branche ni sur aucun train → rien à retirer ; on ne le reprend pas, parce que l'issue (B), « le libellé le dit », est livrée par le Lot C (9d12d2f52) avec son banc, et que (A) par-dessus compterait deux fois. Les autres tuiles (Netto-Stunden, aktive MA…) sont dans App.jsx (compte A) : laissées telles quelles, par analogie avec n°188 (« le mois compte ce qui compte ») | — |
+
+Bancs : `npx vitest run src/modules/statistik src/__tests__/parcours-068-1111 src/modules/dokumentation/__tests__/buecher.test.js` → 122 fichiers, 1007 tests, exit 0 ; `npx eslint src/modules/statistik src/__tests__/parcours-068-1111` → 0 erreur, exit 0.
+
 ### POINT D'ARRÊT
-Tête 98f87b106 + ce rapport, poussés. Reste à faire (seconde passe) : collisions (double envoi
-des gestes Kostenmodell / Papierkorb, deux onglets), serveur (RPC kosten_zuordnung_* : RLS, index,
-N+1 des boucles zuordnungenEntscheiden / Zuruecksetzen, une RPC par position), CSS 390/820/1440
-au Playwright local. Mesure suivante : mitFirmenSeaue (45 ms par période × 12 au Cockpit).
+Fautes routées : toutes traitées. Reste de la seconde passe : collisions (double envoi Kostenmodell /
+Papierkorb, deux onglets), serveur (boucles RPC kosten_zuordnung_* position par position : N+1 ; RLS/index
+à lire dans les migrations), CSS 390/820/1440 des écrans Statistik au Playwright local, mitFirmenSeaue (45 ms × 12 au Cockpit).

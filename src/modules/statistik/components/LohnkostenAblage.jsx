@@ -23,6 +23,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useRentabilitaet, PeriodSwitch } from "./StatistikBereich.jsx";
 import StartIcon from "../../smart/components/StartIcon.jsx";
 
+// c-stat 04 (11.11.2026, PR-gf-f-02) : `PeriodSwitch` est monté ici HORS de `.stk`, où vivent ses règles (styles.js:3349-3355) — ‹ › « Heute » sortaient bruts (20×22 px). Ses règles, jetons seulement, sous `.lka`.
 const STIL = `.lka{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-3) 0;padding:var(--sp-3);background:var(--flaeche);border:1px solid var(--linie-weich,var(--linie));border-radius:var(--r-m);color:var(--tinte);min-width:0}
 .lka-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2)}
 .lka-kopf b{overflow-wrap:anywhere}
@@ -33,8 +34,17 @@ const STIL = `.lka{display:flex;flex-direction:column;gap:var(--sp-2);margin:var
 .lka-knopf:disabled{opacity:.55;cursor:not-allowed}
 .lka-knopf[aria-invalid=true]{border-color:var(--st-gefahr);box-shadow:0 0 0 1px var(--st-gefahr)}
 .lka-fehler{color:var(--st-gefahr)}
+.lka .st-period{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3);flex-wrap:wrap;min-width:0}
+.lka .st-period .seg{margin-bottom:0;flex:0 1 auto}
+.lka .st-nav{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.lka .st-nav>b{min-width:118px;text-align:center;font-variant-numeric:tabular-nums}
+.lka .st-nav button{display:inline-flex;align-items:center;justify-content:center;min-width:var(--mx-ziel,44px);height:var(--mx-ziel,44px);padding:0;border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);font:inherit;font-weight:700;cursor:pointer}
+.lka .st-nav button:hover{border-color:var(--akzent);color:var(--akzent)}
+.lka .st-nav button:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.lka .st-nav .st-heute{padding:0 var(--sp-3)}
 .lka-ok{color:var(--st-ok)}
 [data-theme=dark] .lka{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .lka .st-nav button{background:var(--flaeche);border-color:var(--linie);color:var(--tinte)}
 [data-theme=dark] .lka-knopf:hover{background:color-mix(in srgb,var(--akzent) 88%,white)}`;
 
 /** Der Satz zum Ergebnis — `lohnkostenAblegen` rendert, was geschah ; das
