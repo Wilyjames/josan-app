@@ -307,11 +307,12 @@ export function kwJahrAusWochen(weeks, kw) {
  *  L'assistant répondait donc sur une autre semaine que celle de la question.
  *  Le 28 décembre appartient TOUJOURS à la dernière semaine ISO de son année :
  *  son numéro dit combien l'année en compte (52 ou 53). */
-export const wochenImJahr = (jahr) => isoWeek(new Date(jahr, 11, 28, 12));
-
-/** La KW existe-t-elle dans cette année ? Sans année, on ne tranche pas. */
-export const kwGibtEs = (kw, jahr) => !(kw == null || jahr == null)
-  && kw >= 1 && kw <= wochenImJahr(jahr);
+//  T-07 : la règle est descendue dans `lib/dates.js`, à côté d'`isoWeek` —
+//  `fachfragen` en a besoin et ne peut pas l'importer d'ici (faktenraum
+//  importe fachfragen : le cercle casse le chargement). Elle est redonnée
+//  sous ses noms d'ici ; les lecteurs de ce module ne changent pas.
+import { wochenImJahr, kwGibtEs } from "../dates.js";
+export { wochenImJahr, kwGibtEs };
 
 /** Le lundi et le dimanche d'une KW ISO, en jours ISO. */
 export function kwSpanne(kw, jahr) {
