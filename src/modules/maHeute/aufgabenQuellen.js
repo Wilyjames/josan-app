@@ -11,7 +11,7 @@ import { fgOffen, verfuegbarkeitOffen } from "./logic.js";
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, berlinTag } from "../../lib/dates.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/anforderungen.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
@@ -26,7 +26,7 @@ const EINWEISUNG_ART = { einweisung_sas: "SAS", einweisung_flapo: "FLAPO" };
 
 /** « Di., 10.11. » : le jour court de la palette (jamais l'ISO). */
 export function tagKurz(iso) {
-  const d = new Date(`${String(iso || "").slice(0, 10)}T12:00:00`);
+  const roh = String(iso || ""); const d = new Date(`${(roh.length > 10 && berlinTag(roh)) || roh.slice(0, 10)}T12:00:00`);   // H2 : un instant se lit au jour de Berlin, pas d'UTC
   if (Number.isNaN(d.getTime())) return String(iso || "");
   return `${d.toLocaleDateString("de-DE", { weekday: "short" }).replace(/\.?$/, ".")}, ${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }).replace(/\.?$/, ".")}`;
 }
@@ -98,7 +98,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     const vorne = basis.filter((z) => z && z.id === "unterschreiben");
     const hinten = basis.filter((z) => z && z.id !== "unterschreiben");
     const L = [...vorne]; let done = basisErledigt;
-    const vorBeginn = (s) => { const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
+    const vorBeginn = (s) => { if (s.vortag) return false; const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
     const schicht = [], einweisungen = [];
     for (const ms of (mappe && Array.isArray(mappe.schichten) ? mappe.schichten : [])) {
       const e = ms && ms.einweisung && ms.einweisung.einweisung;

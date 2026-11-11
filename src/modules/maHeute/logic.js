@@ -24,6 +24,25 @@ export function aktuelleWoche(data, jetzt = new Date()) {
 /** Ses Schichten d'aujourd'hui (qui ont lieu), avec l'équipe et la clé du check-in
  *  — la même clé que MaSonstigeAntraege (`<KW>:<block>:<tag>:<maId>`). */
 export function heuteSchichten(data, name, maId = "", jetzt = new Date()) {
+  // 11.11.2026 · audit maHeute (H1) : une Schicht de NUIT commencée hier (22:00–06:00) court encore après minuit.
+  // Elle disparaissait à 00:00 (« Heute frei » en plein service). Tant qu'elle n'est pas finie, elle reste, marquée `vortag`.
+  const j = new Date(jetzt), gestern = new Date(j); gestern.setDate(gestern.getDate() - 1);
+  const jm = j.getHours() * 60 + j.getMinutes();
+  const nacht = tagesSchichten(data, name, maId, gestern).filter((s) => { const e = schichtEndeMin(s); return e != null && e > 1440 && jm < e - 1440; });
+  return [...nacht.map((s) => ({ ...s, vortag: true })), ...tagesSchichten(data, name, maId, j)];
+}
+
+const hmMin = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
+/** La fin de la Schicht, en minutes depuis le début de SON jour (> 1440 : elle finit le lendemain) — la règle de schichtPhase. */
+function schichtEndeMin(s) {
+  const v = hmMin(s && s.von), b = hmMin(s && s.bis);
+  if (v == null) return null;
+  const ende = b == null ? v + 8 * 60 : b;
+  return ende <= v ? ende + 24 * 60 : ende;
+}
+
+/** Ses Schichten du jour de `jetzt` (celles qui y COMMENCENT). */
+function tagesSchichten(data, name, maId, jetzt) {
   const week = aktuelleWoche(data, jetzt);
   if (!week || !name) return [];
   const heute = isoDay(jetzt);
@@ -50,7 +69,7 @@ export function schichtPhase(s, jetzt = new Date()) {
   const hm = (t) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(t || "")); return m ? +m[1] * 60 + +m[2] : null; };
   const v = hm(s.von), b = hm(s.bis);
   if (v == null) return { phase: "vor", prozent: 0 };
-  const jetztMin = jetzt.getHours() * 60 + jetzt.getMinutes();
+  const jetztMin = jetzt.getHours() * 60 + jetzt.getMinutes() + (s.vortag ? 24 * 60 : 0);   // H1 : commencée hier
   let ende = b == null ? v + 8 * 60 : b; if (ende <= v) ende += 24 * 60;
   if (jetztMin < v) return { phase: "vor", prozent: 0, minuten: v - jetztMin };
   if (jetztMin >= ende) return { phase: "nach", prozent: 100 };
