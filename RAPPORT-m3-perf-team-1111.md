@@ -33,7 +33,7 @@ Constats :
    message et statut PostgREST). Un seul appel : part tel quel. Requête groupée refusée / réseau / illisible : chaque appel
    repart seul. RPC absente (404, PGRST202, 42883) : plus de regroupement dans la page.
    **Interrupteur `read_from["lesen:team_buendel"]` = "an", AUS par défaut** : éteint, rien ne change (prouvé par le banc ③).
-2. **Migration `team_buendel_lesen(p_aufrufe jsonb) returns json`** — NUMÉRO PROVISOIRE `20261111990000` (DEMANDE à A,
+2. **Migration `team_buendel_lesen(p_aufrufe jsonb) returns json`** — numéro `20261111431000` (accordé par A, bus 20261111T231218Z-A-M3_perf-team-gs80 ; DEMANDE
    bus 20261111T224924Z-M3_perf-team-A-l1ve). SECURITY INVOKER (chaque porte garde ses droits), un `IF` par porte (une porte
    absente d'une base ne fait tomber que son appel), un bloc BEGIN/EXCEPTION par appel, 40 appels au plus, grant authenticated.
    Lecture seule : n'appelle que des portes de lecture déjà posées.
@@ -87,13 +87,13 @@ Codes nus (arbre @7e055e43a1 + fusion 32o) :
 ## Fichiers
 
 - neufs : `src/modules/dispoteam/teamBuendel.js`, `src/modules/dispoteam/__tests__/perf-team-buendel-1111.test.js`,
-  `supabase/migrations/20261111990000_team_buendel_lesen.sql` (numéro provisoire)
+  `supabase/migrations/20261111431000_team_buendel_lesen.sql`
 - modifiés : `src/modules/dispoteam/kommServer.js` (+5 lignes), `src/modules/chat/repository.js` (abteilungPosteingang, 7 lignes)
 - non touchés : KommTeam.jsx, KommRubriken.jsx, DispoTeamKopf.jsx, src/lib/**, App.jsx, styles.js, roles.js
 
 ## POINT D'ARRÊT
 
-Fait : correctif client + migration (numéro PROVISOIRE) + banc ; mesures avant/après ; suites vertes ; fusion prod 32p (@a6d314d568) propre.
-Attend : numéro de migration de A (renommer `20261111990000_team_buendel_lesen.sql`, contenu inchangé) ; pose staging puis prod par A ;
+Fait : correctif client + migration 20261111431000 + banc ; mesures avant/après ; suites vertes ; fusion prod 32p (@a6d314d568) propre.
+Attend : relecture A.mig ; pose staging puis prod par A ;
 puis A allume read_from["lesen:team_buendel"] après preuve. Le parallèle chatindex/stammdaten agit sans interrupteur.
 Suite possible (à trancher par M3.chef-perf) : préchargement au clic (DispoTeamKopf, avec ses porteurs) et lecture tête+valeur (storage.js, A).

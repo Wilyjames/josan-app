@@ -1,6 +1,6 @@
 -- ============================================================
---  11.11.2026 · M3.perf-team · NUMÉRO PROVISOIRE (demandé à A, bus
---  20261111T224924Z-M3_perf-team-A-l1ve) — à renommer avant pose.
+--  11.11.2026 · M3.perf-team · numéro 20261111431000 accordé par A (bus
+--  20261111T231218Z-A-M3_perf-team-gs80). Non posé : A pose staging puis prod.
 --
 --  team_buendel_lesen(p_aufrufe jsonb) : UNE requête pour les lectures que
 --  l'ouverture de Kommunikation › Team lance ensemble (18 portes de
