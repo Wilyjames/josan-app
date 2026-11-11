@@ -129,12 +129,12 @@ export function ausDerZeile(b) {
   return c;
 }
 
-const minuten = (hm) => { const m = /^(\d{1,2})[:.](\d{2})$/.exec(clean(hm)); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+const minuten = (hm) => { const m = /^(\d{1,2})[:.](\d{2})$/.exec(clean(hm)); return m && +m[2] <= 59 && (+m[1]) * 60 + (+m[2]) <= 1440 ? (+m[1]) * 60 + (+m[2]) : null; };   // audit 11.11 (mod-lib P091-4) : « 25:00 », « 07:60 » ne sont pas des heures
 function intervall(uhrzeit) {
   const m = /^\s*(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(uhrzeit));
   if (!m) return null;
   const a = minuten(m[1]); let b = minuten(m[2]);
-  if (a == null || b == null) return null;
+  if (a == null || b == null || a === b || (a === 1440 && b === 0)) return null;   // audit 11.11 (mod-lib P091-4) : durée nulle = aucune plage (la paie compte 0), pas 24 h
   if (b <= a) b += 1440; // passe minuit (Nacht)
   return [a, b];
 }

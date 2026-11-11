@@ -124,6 +124,8 @@ export async function seedMaterial() {
     const M = await lies(MATERIAL_KEY, null);
     if (M && Array.isArray(M.bewegungen)) await schreibe(MATERIAL_KEY, { ...M, bewegungen: M.bewegungen.map((b) => (b.artikelId === gitter.id && b.typ === "ausgabe" ? { ...b, rueckgabeBis: "2026-11-13T12:00:00Z" } : b)) });
   }
+  await sSet("file:foto-ablage-lkw7", { name: "Ablage-LKW7.svg", type: "image/svg+xml",   // V-16 (Vidéo MA, 11.11) : le fotoId semé n'avait AUCUN fichier — « Foto ansehen » à l'aperçu, « ⚠ Foto nicht verfügbar » au détail
+    data: "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="900" height="600" fill="#d9dde2"/><rect x="90" y="190" width="720" height="250" rx="18" fill="#263646"/><rect x="150" y="150" width="70" height="40" fill="#c43c2c"/><rect x="250" y="150" width="70" height="40" fill="#eef2f5"/><rect x="350" y="150" width="70" height="40" fill="#c43c2c"/><circle cx="230" cy="460" r="48" fill="#111"/><circle cx="670" cy="460" r="48" fill="#111"/><text x="450" y="560" text-anchor="middle" font-family="Arial" font-size="32" fill="#263646">LKW 7 · Ladefläche hinten · Demo</text></svg>') });
   await materialRepository.bewegungBuchen({ artikelId: bake.id, typ: "ausgabe", menge: 6, baustelle: "BS-014", wer: "Lager Süd · MA-5", empfaenger: NAME, empfaengerId: MA,
     uebergabeArt: "depot", zustand: "einsatzbereit", fotoId: "foto-ablage-lkw7", notiz: "Liegen auf LKW 7, Ladefläche hinten." });
   { // Ids de position STABLES : l'id aléatoire (uuid) entre dans le lien profond du QR (matDeepLink(a.id, …)) — la matrice changeait à chaque chargement.
@@ -174,8 +176,10 @@ export async function seedWoche() {
 }
 
 
-// Les adresses telles que le plan KW 46 du monde palette les porte (maDesign2/seedPalette.plan.js).
-const WELT_START = "Depot Nord, Halle 2", WELT_BAU = "Hafenstraße 3";
+// Les adresses telles que le plan KW 46 du monde palette les porte (maDesign2/seedPalette.plan.js) — paire de REPLI seulement :
+// avec un monde, seedAlles reçoit les paires lues dans le plan (weltPaare). V-12 (Vidéo MA, 11.11) : exactes (rue + numéro + ville,
+// adresseGenau n°76), fictives ; les mêmes chaînes sont proposées à M1.c-ma2 pour le plan et le profil.
+export const WELT_START = "Depotweg 2, 76131 Karlsruhe", WELT_BAU = "Hafenstraße 3, 67059 Ludwigshafen";
 export const BAU_PALETTE = "Hafenblock 3, 67059 Ludwigshafen";
 export const MA_PALETTE = MA;
 

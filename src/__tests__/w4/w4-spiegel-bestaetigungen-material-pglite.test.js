@@ -110,8 +110,13 @@ describe("W4 · miroirs bestaetigungen et material en forme commune", () => {
 
   it("les tables : RLS de la clé d'origine, aucune écriture par l'API", async () => {
     for (const t of ["bestaetigung_kv_eintraege", "material_kv_eintraege"]) {
-      const pol = await q("select cmd, qual from pg_policies where tablename = $1", [t]);
+      // fix32a (11.11.2026) : 20261111424000 (S-DROITS-01) pose sur chaque table atteignable la policy RESTRICTIVE
+      // « konto_gueltig_sperre » (ET avec les autres, n'ouvre rien). Aussi strict : UNE permissive, la lecture de la
+      // clé d'origine ; aucune restrictive hormis konto_gueltig_sperre.
+      const alle = await q("select policyname, permissive, cmd, qual from pg_policies where tablename = $1", [t]);
+      const pol = alle.filter((x) => x.permissive === "PERMISSIVE").map(({ cmd, qual }) => ({ cmd, qual }));
       expect(pol, t).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+      expect(alle.filter((x) => x.permissive !== "PERMISSIVE").map((x) => x.policyname).filter((n) => n !== "konto_gueltig_sperre"), t).toEqual([]);
       // écrire : refusé par la RLS (aucune policy d'écriture), même avec les droits de table de Supabase
       await db.exec("set role authenticated");
       try {

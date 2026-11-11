@@ -26,7 +26,7 @@ describe("MA-DESIGN-2c · la feuille Urlaub se ferme à Échap", () => {
     for (const w of ["390", "1440"]) expect([j.tailles[w].offen, j.tailles[w].nachEsc, j.tailles[w].datumSichtbar]).toEqual([1, 0, 0]);
   });
   it("③ mutants → rouge", () => {
-    expect(imModal(APP.replace(ESC, ""))).toBe(false);
+    const a = APP.indexOf("function AntragModal("); expect(imModal(APP.slice(0, a) + APP.slice(a).replace(ESC, ""))).toBe(false);
     const mu = json("ma-urlaub-escape-mutant.json");
     expect(mu.mutant).toBe(true); expect(mu.tailles["1440"].fehler).toContain("feuille encore ouverte après Échap");
   });

@@ -55,7 +55,7 @@ import {
   bereichZaehler, meinArbeitstag, offeneFristen,
   autoTodos, neueVorschlaege, vorschlaegeFuer, todosKalender, monatVerschieben,
   // deadlineTag : la seule autorite du module sur « ce jour est-il lisible ».
-  deadlineTag,
+  deadlineTag, aufgabenZonen, organisationMoeglich, kostenAnomalieTitel,
 } from "../logic.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
@@ -357,7 +357,7 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
     // Anomalie de coût : Tankbeleg deutlich unter dem gesendeten Betrag.
     const kostenAnomalie = anfragen.filter((a) => a.beleg && a.beleg.belegBetrag != null
       && a.beleg.betragGesendet != null && (a.beleg.belegBetrag - a.beleg.betragGesendet) <= -20)
-      .map((a) => ({ id: a.beleg.id, titel: `Tankbeleg-Differenz auffällig${a.mitarbeiter ? ": " + (a.mitarbeiter || a.name) : ""}`,
+      .map((a) => ({ id: a.beleg.id, titel: kostenAnomalieTitel(a),
         datum: a.beleg.datum || a.beleg.createdAt || a.createdAt || null,
         beschreibung: "Beleg deutlich unter dem gesendeten Betrag — prüfen." }));
     // n154 : deplie les Schichten non confirmees en liste DATEE. Une seule
@@ -412,7 +412,7 @@ function Nachrichten({ t, wer, onSend }) {
         </div>
       ))}
       <div className="td-msg-in no-print">
-        <input className="inp" data-anker="todo.koordination.todo-nachricht" data-koordination-key={t.id} placeholder={tt("Nachricht an den/die Auftraggeber:in …")}
+        <input className="inp" data-anker="todo.koordination.todo-nachricht" data-koordination-key={t.id} placeholder={tt("Nachricht an den/die Auftraggeber:in …")} aria-label={tt("Nachricht an den/die Auftraggeber:in …")}
           value={text} onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") send(); }} />
         <button className="btn-ghost sm" onClick={send} data-anker="todo.koordination.todo-nachricht-senden" data-koordination-key={t.id}>{tt("Senden")}</button>
@@ -594,7 +594,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
   return (
     <div className={"kf-item " + st.farbe}>
       <div className="kf-item-h td-karte-h" role="button" tabIndex={0}
-        aria-expanded={detailOffen} aria-label={tt("Details")}
+        aria-expanded={detailOffen} aria-label={(t.titel || "") + " — " + tt("Details")}
         onClick={() => setDetailOffen((o) => !o)}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDetailOffen((o) => !o); } }}>
         <b className="kf-item-t">{q.ic} {t.titel}</b>
@@ -627,13 +627,13 @@ export function AufgabeKarte({ t, td, wer, toast }) {
         <div className="hint orange">⛔ {tt("Blockiert weil")}: {t.blockGrund}</div>}
 
       {/* Consigne explicite au profil destinataire (Wortlaut 18.07) */}
-      {zugewiesen && !t.organisationStatus && (t.status === "offen" || t.status === "in_arbeit") &&
+      {organisationMoeglich(t) && !t.organisationStatus &&
         <div className="hint" style={{ margin: "6px 0", borderLeft: "3px solid #B45A1B", background: "rgba(180,90,27,.08)" }}>
           📌 {tt("Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein.")}
         </div>}
 
       {/* Réponse à une tâche assignée : proposer une organisation (Deadline) */}
-      {zugewiesen && t.organisationStatus !== "akzeptiert" && (t.status === "offen" || t.status === "in_arbeit") &&
+      {organisationMoeglich(t) &&
         <div className="td-org no-print">
           <span className="fns">{t.organisationStatus === "vorgeschlagen" ? tt("Organisation aktualisieren") : tt("Organisation vorschlagen")}:</span>
           <DatumFeld className="inp" value={orgDeadline} onChange={(e) => setOrgDeadline(e.target.value)} data-anker="todo.koordination.todo-organisation-frist" data-koordination-key={t.id} />
@@ -667,7 +667,7 @@ export function AufgabeKarte({ t, td, wer, toast }) {
             boîte de la maison ; sans un OUI, `td.todoLoeschen` n'est jamais
             appelé — et aucun toast ne ment sur une suppression. */}
         {t.quelle === "selbst" &&
-          <button className="linkbtn" data-anker="todo.koordination.todo-loeschen" data-koordination-key={t.id} onClick={() => aufgabeLoeschenMitFrage(t, (grund) => wrap(() => td.todoLoeschen(t.id, grund), "Aufgabe gelöscht"))}>🗑</button>}
+          <button className="linkbtn" title={tt("Aufgabe löschen")} aria-label={tt("Aufgabe löschen")} data-anker="todo.koordination.todo-loeschen" data-koordination-key={t.id} onClick={() => aufgabeLoeschenMitFrage(t, (grund) => wrap(() => td.todoLoeschen(t.id, grund), "Aufgabe gelöscht"))}>🗑</button>}
       </div>
       {/* Le fil seul, pour qui n'ouvre pas le détail — jamais deux fois. */}
       {threadOpen && !detailOffen && <Nachrichten t={t} wer={wer.rolle} onSend={(a) => wrap(() => td.todoNachricht(a), "Nachricht gesendet")} />}
@@ -771,7 +771,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
   const zaehler = bereichZaehler(td.meine, new Date());
   const tagPlan = meinArbeitstag(td.meine, new Date());
   const fristen = offeneFristen(td.meine, new Date());
-  const kal = useMemo(() => todosKalender(td.meine, monat), [td.meine, monat]);
+  const kal = todosKalender(td.meine, monat);   // MOD-TODO 8 : jamais mémorisé — sinon la case « heute » reste celle de l'ouverture de l'onglet (même tort que F19)
   const liste = useMemo(() => {
     if (bereich === "tag")
       return [...tagPlan.ueberfaellig, ...tagPlan.heute, ...tagPlan.ohneFrist];
@@ -936,8 +936,8 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
       {(() => {
         const gefiltert = ansicht === "kalender" && selIso;
         const heuteIso = isoDay(new Date());
-        const offen = liste.filter((t) => t.status !== "erledigt");
-        const erledigt = liste.filter((t) => t.status === "erledigt");
+        // MOD-TODO 3 — une tâche close (geprüft, storniert, verworfen) n'est plus
+        // « à faire aujourd'hui » : les bacs viennent de `aufgabenZonen` (logic.js).
         // BUGS-947 JOSAN-V2-F21 / S194-5 — les trois zones triaient sur
         // `t.deadline`, la date du DEMANDEUR, alors que tout le reste de
         // l'ecran (la grille, les compteurs, le retard) lit la Frist
@@ -946,9 +946,9 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
         // « MIT FRIST » le 21 pendant que la pastille la disait deja du jour.
         // Meme correction que pour le calendrier : une seule autorite du jour,
         // `deadlineTag`, qui rend le jour LOCAL de la Frist opposable.
-        const heute = offen.filter((t) => deadlineTag(t) && deadlineTag(t) <= heuteIso);
-        const mitFrist = offen.filter((t) => deadlineTag(t) && deadlineTag(t) > heuteIso);
-        const ohneFrist = offen.filter((t) => !deadlineTag(t));
+        // Les états OUVERTS seulement dans les trois premières zones ; ce qui est
+        // fini et ce qui est abandonné ont chacun leur bac, nommé pour ce qu'il porte.
+        const { heute, mitFrist, ohneFrist, erledigt, abgebrochen } = aufgabenZonen(liste, heuteIso);
         const zone = (n, titel, items, hint) => (
           <section className="sec">
             <div className="sec-h"><span className="sec-n">{n}</span>
@@ -966,7 +966,7 @@ export default function TodoEcke({ drole, kontoId, toast, week, lnState, mitarbe
           {zone("☀️", tt("HEUTE ZU ERLEDIGEN (inkl. überfällig)"), heute, tt("Heute ist nichts fällig."))}
           {zone("⏳", tt("MIT FRIST — BIS ZUM ERLEDIGEN"), mitFrist, tt("Keine Aufgabe mit kommender Frist."))}
           {zone("•", tt("OHNE FRIST / SONSTIGE"), ohneFrist, tt("Nichts Offenes ohne Frist."))}
-          {erledigt.length > 0 && zone("✓", tt("ERLEDIGT"), erledigt, "")}
+          {erledigt.length > 0 && zone("✓", tt("ERLEDIGT"), erledigt, "")}{abgebrochen.length > 0 && zone("✕", tt("STORNIERT / VERWORFEN"), abgebrochen, "")}
         </>);
       })()}
     </div>

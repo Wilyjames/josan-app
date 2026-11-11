@@ -25,7 +25,7 @@ export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuP
   const schritt = laedt ? null : zuPruefen > 0
     ? { seg: "ar", text: `${zuPruefen} ${tt(zuPruefen === 1 ? "Rückgabe prüfen" : "Rückgaben prüfen")}` }
     : ohneLn > 0
-      ? { seg: "zeitraum", text: `${boxBilanz.ohneLn || ohneLn} ${tt("Baustellen ohne LN bearbeiten")}` }
+      ? { seg: "zeitraum", text: `${boxBilanz.ohneLn || ohneLn} ${tt((boxBilanz.ohneLn || ohneLn) === 1 ? "Baustelle ohne LN bearbeiten" : "Baustellen ohne LN bearbeiten")}` }
       : null;
   return (
     <header className="ln-kopf" data-anker="ln.kopf">
@@ -34,7 +34,7 @@ export default function LnKopf({ wocheTag = "", bilanz = {}, boxBilanz = {}, zuP
         <h2 className="ln-kopf-titel">{tt("Leistungsnachweise")}</h2>
         <p className="ln-kopf-satz">
           {laedt ? tt("Stand wird geladen …") : ohneLn || zuPruefen
-            ? [ohneLn ? `${ohneLn} ${tt("Schichten ohne LN")}` : "", zuPruefen ? `${zuPruefen} ${tt("Rückgaben zu prüfen")}` : "",
+            ? [ohneLn ? `${ohneLn} ${tt(ohneLn === 1 ? "Schicht ohne LN" : "Schichten ohne LN")}` : "", zuPruefen ? `${zuPruefen} ${tt(zuPruefen === 1 ? "Rückgabe zu prüfen" : "Rückgaben zu prüfen")}` : "",   /* REV-LN 1111 · D4 : le singulier */
               `${komplett}/${gesamt} ${tt("Tage komplett")}`].filter(Boolean).join(" · ")
             : tt("Alles erledigt in dieser Woche.")}
         </p>

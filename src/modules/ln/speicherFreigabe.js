@@ -35,7 +35,7 @@ export function lnFreigabeDateien(lnState, freiKeys) {
   const beansprucht = new Set();
   for (const [k, rec] of Object.entries(st)) {
     if (!rec || typeof rec !== "object") continue;
-    if (!frei.has(k) && rec.fileId) beansprucht.add(rec.fileId);
+    if (!frei.has(k)) for (const id of [rec.fileId, ...(Array.isArray(rec.dateien) ? rec.dateien.map((d) => d && d.fileId) : [])]) if (id) beansprucht.add(id);   // MOD-LN 1111 · 8 : les PDF 2..n d'un LN vivant réclament aussi leur binaire
     if (rec.dateiPapierkorb && rec.dateiPapierkorb.fileId) beansprucht.add(rec.dateiPapierkorb.fileId);
   }
   const entfernen = [], behalten = [];

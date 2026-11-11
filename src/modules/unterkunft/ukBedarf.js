@@ -23,9 +23,9 @@
 //  einer URL, die der Mensch selbst öffnet : kein Schlüssel, kein Aufruf.
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
-import { adresseZerlegen, baustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { adresseZerlegen } from "../../lib/baustellen-adresse.js";
 import { kwAus, kwVon, kwSchluessel, kwVerschieben, kwLabel, zahlDe, datumDe, einheitFuer } from "../gemeinsam/modulNavigation.js";
-import { planImKw, kwTage } from "./kwBelegung.js";
+import { planImKw, kwTage, einsatzAdresse } from "./kwBelegung.js";
 import { maHausStatus, maUnterkunftAm, koepfeAm, belegungAm, hausKonfliktSatz, bettKonfliktSatz } from "./logic.js";
 import { tt } from "../../i18n.js";
 
@@ -124,7 +124,7 @@ export function ukBedarf({ kw, weeks = [], unterkuenfte = [], mitarbeiter = [], 
   const maVon = (n) => (mitarbeiter || []).find((x) => x && gleicherName(x.name, n)) || null;
   const personen = planImKw(weeks, k).map((p) => {
     const ma = maVon(p.name);
-    const bAdr = adresseLage(p.kastenAdr || baustellenAdresse(baustellenAdr || {}, p.baustelle));
+    const bAdr = adresseLage(einsatzAdresse(p.kastenAdr, baustellenAdr, p.baustelle));
     const st = new Set(); const haeuser = new Map(); let andere = false;
     for (const t of p.tage) {
       const r = maHausStatus({ maStart: (ma && ma.start) || "", baustellenAdr: bAdr.adresse, unterkuenfte, maIdOderName: p.name,
@@ -301,4 +301,15 @@ export function sammelMeldungen(haus, erg) {
     + `${zahlDe(n.koepfe)} ${tt("Köpfe auf")} ${zahlDe(n.plaetze)} ${tt(einheitFuer(n.plaetze, ["Bett", "Betten"]))} — ${zahlDe(n.ohne)} ${tt("ohne Bett")}`).join(" · "), "warn"]);
   if (erg.fehler.length) m.push([erg.fehler.join(" · "), "err"]);
   return m;
+}
+
+/** P069 (parcours 069) — LA PASTILLE COURTE D'UNE ANFRAGE. « Adresse fehlt »
+ *  sortait aussi quand la Baustelle a son adresse et que c'est la Startadresse
+ *  du Mitarbeiter qui manque ; le panneau Entscheidung dit alors « Startadresse
+ *  ergänzen ». Même mot ici : on nomme l'adresse à compléter. */
+export function bedarfStatusKurz(p, kurz = {}) {
+  const s = p && p.status;
+  const fehlt = (p && Array.isArray(p.fehlt)) ? p.fehlt : [];
+  if (s === "pruefen" && fehlt.length === 1 && fehlt[0] === "Startadresse") return "Startadresse ergänzen";
+  return kurz[s] || s;
 }

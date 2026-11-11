@@ -102,9 +102,9 @@ describe("K4-PLUS ③ « ＋ Bestellung » (PSA, VerwaltungBereich.jsx bestSpeic
     const st = { form: { artikelId: "", artikelName: "Helm Probe", menge: "2", lieferant: "Lieferant Probe", betrag: "40", datum: "2026-10-20", status: "offen", notiz: "" } };
     const ruf = { current: null };
     let n = 0;
-    const bauen = () => new Function("vw", "bestForm", "zahl", "toast", "tt", "setBestForm", "bestRufRef", "neuerRuf", "useRef",
+    const bauen = () => new Function("vw", "bestForm", "zahl", "toast", "tt", "setBestForm", "bestRufRef", "neuerRuf", "useRef", "stempelNehmen", "ehrlichMelden",   // r29a 11.11 (R29A-12) : la garde ⛔/⚠ du succès
       `${koerper};\nreturn bestSpeichern;`)(verwaltungRepository, st.form, (v) => Number(String(v).replace(",", ".")) || null,
-      () => {}, (s) => s, (f) => { if (f === null) st.form = { ...st.form, artikelName: "Handschuh Probe" }; }, ruf, () => "r-k4p-" + (++n), (v) => ({ current: v }));
+      () => {}, (s) => s, (f) => { if (f === null) st.form = { ...st.form, artikelName: "Handschuh Probe" }; }, ruf, () => "r-k4p-" + (++n), (v) => ({ current: v }), () => null, (v, t, e) => { if (t) t(e); return true; });
     const bestellungen = async () => ((await sGet("state:verwaltung", null)) || {}).psaBestellungen || [];
     return { bauen, bestellungen, st };
   }
