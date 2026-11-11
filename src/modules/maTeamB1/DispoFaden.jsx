@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline } from "./dispoFaden.js";
+import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden } from "./dispoFaden.js";
 import { frage } from "../../lib/frage.js";
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 
@@ -41,15 +41,18 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
   }, [msgs, maId, quittiert, setMsgs]);
   const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
   const abt = themaAbteilung(topic);
-  const senden = () => {
+  const sendet = useRef(false);   // t-mateam PR-ma-c-02 : verrou pendant l'attente du verdict
+  const senden = async () => {
     if (nurLesen) return toast(tt(MA_ANSICHT_SPERRWORT), "warn");
     // CH-03 : le Thema a son Abteilung → son fil, brouillon prérempli (rien n'est écrit ici)
     if (abt && onAbteilung) { onAbteilung({ abteilungId: abt, label: TOPICS[topic], text: txt.trim() }); setTxt(""); return; }
     const n = dispoNachricht({ me, name, topic, text: txt, zitat });
     if (!n || !setMsgs) return;
-    setMsgs((p) => [...(p || []), n]);
-    setTxt(""); setZitat(null);
-    toast(themenSatz(offline() ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4
+    // t-mateam PR-ma-c-02 : le verdict d'abord — sur refus le texte reste, et un seul « NICHT gespeichert »
+    await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {
+      setTxt(""); setZitat(null);
+      toast(themenSatz(offline() ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4
+    } });
   };
   const antworten = (m) => { const z = msgZitat(m, name); if (!z) return; setZitat(z); setGewaehlt(null); if (!themaAbteilung(msgTopic(m)) && TOPICS[msgTopic(m)]) setTopic(msgTopic(m)); if (eingabe.current) eingabe.current.focus(); };
   // G1 : même règle que l'ancien MaChat — OK enregistre (ou refuse au-delà de 30 min, texte gardé), 🗑 demande d'abord
