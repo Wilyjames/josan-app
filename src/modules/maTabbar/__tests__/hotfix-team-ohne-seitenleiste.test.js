@@ -12,7 +12,8 @@ const block = css.slice(css.indexOf("HOTFIX 09.11"));
 
 describe("HOTFIX 09.11 · Team au bureau sans le menu de gauche", () => {
   it("dans Team (≥ 1024 px) : le menu glisse hors de l'écran, la colonne ne garde que le liseré", () => {
-    expect(block).toContain("@media (min-width:1024px){\n  .maapp:has(.mx-team-dk) > .mx-side{transform:translateX(calc(-100% + var(--sp-1)))}");
+    // 11.11 (revue, T3) : seulement avec un pointeur qui survole — au tactile le menu ne revenait jamais (banc rev-team-tactile)
+    expect(block).toContain("@media (min-width:1024px) and (hover:hover){\n  .maapp:has(.mx-team-dk) > .mx-side{transform:translateX(calc(-100% + var(--sp-1)))}");
     // 09.11 (Wilfrid : « ausblenden n'est pas normal » — capture du menu à moitié sorti) : AUCUNE animation, jamais d'état intermédiaire
     expect(block).not.toMatch(/transition/);
     expect(block).toContain(".maapp:has(> .mx-side):has(.mx-team-dk){padding-left:var(--sp-1)}");

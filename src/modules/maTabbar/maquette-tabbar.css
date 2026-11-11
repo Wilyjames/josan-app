@@ -33,8 +33,8 @@
 /* HOTFIX 09.11 (Wilfrid, capture du bureau : « la barre verticale de nav bleue doit se ausblenden quand on est dans Team »).
    Au bureau, dans Team (.mx-team-dk, la liste + le fil), le menu de gauche se RETIRE : il se RETIRE d'un coup hors de l'écran (sans animation : jamais à moitié sortie) et ne laisse
    qu'un liseré de --sp-1 ; il revient PAR-DESSUS le contenu au survol de ce liseré, ou au clavier (focus visible ; le clic sur « Team » ne le retient pas) — on change
-   d'onglet sans lui réserver 232 px. La colonne ne lui garde que le liseré. Le Vollbild (data-ma-team-voll) reste tel quel. */
-@media (min-width:1024px){
+   d'onglet sans lui réserver 232 px. La colonne ne lui garde que le liseré. Le Vollbild (data-ma-team-voll) reste tel quel. 11.11 : seulement avec un pointeur qui survole (hover:hover) — au tactile il ne revenait jamais. */
+@media (min-width:1024px) and (hover:hover){
   .maapp:has(.mx-team-dk) > .mx-side{transform:translateX(calc(-100% + var(--sp-1)))}   /* 09.11 (Wilfrid : « pas normal ») : plus d'animation — jamais à moitié sortie */
   .maapp:has(.mx-team-dk) > .mx-side:not([data-ruhig]):is(:hover,:has(:focus-visible)){transform:none;box-shadow:var(--sp-2) 0 var(--sp-6) color-mix(in srgb,var(--mx-nacht) 35%,transparent)}
   .maapp:has(> .mx-side):has(.mx-team-dk){padding-left:var(--sp-1)}
