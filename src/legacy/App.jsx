@@ -13501,7 +13501,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   return(<div data-anker="antr" className="rf-komm rf-komm-antr">
     {limited&&darfEntscheiden("krank")&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleitung: Krankmeldungen (inkl. AU-Download) und Schicht-Tausch entscheidest du. Urlaub siehst du — entscheiden Geschäftsführung, Verwaltung oder Lohnbuchhaltung. Vorschüsse entscheiden Geschäftsführung und Lohnbuchhaltung, Gespräche Geschäftsführung oder Teamleiter.")/* P025-F1 · P035-3 (11.11) : le texte C1 du parcours 025 — ce que ce profil décide, les autres nommés par leur libellé */}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
-    <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
+    {darfSchreiben("abwesenheit",drole,schreibRechteAktuell())&&<Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
       sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis.")+" "+tt(darfEntscheiden("krank")?"Krankmeldungen gelten sofort (auch Einsatzleitung);":"Eine Krankmeldung wartet auf die Einsatzleitung oder Geschäftsführung;")+" "+tt("Urlaub gilt sofort bei Geschäftsführung, Verwaltung oder Lohnbuchhaltung — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>{/* P055-F6 : le texte dit ce qui arrive à CE profil */}
       {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>☎ {tt("Abwesenheit erfassen")}</button>
       :<div className="tel-form">
@@ -13527,7 +13527,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
           <button className="btn-dark" onClick={telErfassen}>☎ {tt("Erfassen")}</button>
         </div>
       </div>}
-    </Sec>
+    </Sec>}
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
       return(<Sec key={st} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);
