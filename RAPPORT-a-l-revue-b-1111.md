@@ -873,6 +873,8 @@ exit 0** ; **13 bancs lecteurs** de `suche.js` **97 cas, exit 0** ; `eslint`
 (`l-revue-b-ein-kennzeichen-ist-nicht-der-anfang-eines-anderen`), aucune borne
 montée, aucun fixture touché.
 
+**RENDU 18 bis envoyé** : bus `20261111T182923Z-A_l-revue-b-A_chef-lib-4oeo`.
+
 **Le POINT D'ARRÊT ci-dessus change sur un point** : il ne reste plus que
 **n°56** (`fileindex.js`, un Kopf sans taille lu comme une absence) écrit et non
 posé. Head : **`b1064bd11a`**. Tout le reste de la pause tient.
