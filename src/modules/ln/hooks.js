@@ -29,7 +29,7 @@ import {
   boxenGleicherBaustelle, boxenNachWoche, verantwortlicheDerBox,
   kaestenImZeitraum, kaestenNachAnr,
   tageImZeitraum, hakenTageZurueck,
-} from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js"; import { torWache } from "../../lib/torwache.js"; import { LN_AKZEPTIERT_ST } from "./logic.js";   // REV-LN 1111 · P062
+} from "./management.js"; import { planHakenTage, ohneHakenVorher } from "./hakenVorher.js"; import { vorabUrteil } from "./vorabUrteil.js"; import { LN_AKZEPTIERT_ST } from "./logic.js";   // REV-LN 1111 · P062
 import { lnManagementRepository, logEreignis, TANKBELEG_ZUORDNUNG_QK } from "./managementRepository.js";
 import { lnMonatVerriegeltFuer } from "./managementRepository.js"; import { lnLohnWirkungText, lnNachAbschlussText } from "./lnMonatSperre.js"; // R3.3 (c) : die Monatssperre von « RE setzen ✓ »
 import { lnAnfrageRepository, LNANFRAGE_QK } from "./anfrageRepository.js";
@@ -798,7 +798,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
-      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = torWache("dateien")("lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
+      const key = `${week.tag}|${box.bi}|${d0}`; const vorab = vorabUrteil("dateien", "lnHochladen"); if (vorab) { toast && toast(vorab, "err"); return null; }   /* REV-LN 1111 · P072-1 : le refus AVANT tout binaire écrit (plus de fichier orphelin) */ const altRec = ((await sGet("state:ln", {})) || {})[key] || null, ersetzt = !!altRec && LN_AKZEPTIERT_ST.includes(altRec.st); if (ersetzt && !await frage({ titel: tt("Geprüften Leistungsnachweis ersetzen?"), text: box.title, details: tt("Der bisherige Nachweis kommt in den Papierkorb, seine Prüfung bleibt im Verlauf. Der neue muss wieder geprüft werden."), gefahr: true, okLabel: tt("Ja, ersetzen") })) return null;   /* REV-LN 1111 · P092-3 */ await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
       const pf = await prepFile(file, 1600);
       const fileId = await saveFile(uid(), pf, { einmal: true, nurIn: "state:ln" });   // perf-0311 : même contenu, même clé
       // n°251 — même règle qu'à la l. 283, restée inappliquée ici : LOCAL.
@@ -1158,7 +1158,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // et la porte le réclame depuis le 17.09 : ce refus partait d'un clic nu.
     // La proposition refusée reste visible ; celui qui la reprendra lit POURQUOI.
     const rechnungVorschlagAblehnen = async (e) => {
-      const vorab = torWache("ln")("ablehnen"); if (vorab) { toast && toast(vorab, "err"); return; } const a = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : sans droit, le refus vient au clic — pas après la saisie du Grund
+      const vorab = vorabUrteil("ln", "ablehnen"); if (vorab) { toast && toast(vorab, "err"); return; } const a = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : sans droit, le refus vient au clic — pas après la saisie du Grund
         titel: tt("Vorschlag ablehnen?"),
         text: [e.title || "—", e.vorschlag && e.vorschlag.nr ? tt("Rechnung") + " " + e.vorschlag.nr : ""]
           .filter(Boolean).join(" · "),
@@ -1211,7 +1211,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
     // à une Baustelle est nommée par la doctrine — et le geste efface aussi
     // les coches RE des jours (`setRechnung(e,"",false)`, juste en dessous).
     const rechnungAufheben = async (e) => {
-      const vorab = torWache("dateien")("aufheben"); if (vorab) { toast && toast(vorab, "err"); return; } const ja = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : même porte que rechnungRepository.aufheben (domaine « dateien »)
+      const vorab = vorabUrteil("dateien", "aufheben"); if (vorab) { toast && toast(vorab, "err"); return; } const ja = await frage({   // REV-LN 1111 · P072-D2 (TRANCHÉ) : même porte que rechnungRepository.aufheben (domaine « dateien »)
         titel: tt("Rechnungs-Zuordnung aufheben?"),
         text: [e.title || "—", e.rechnr ? tt("Rechnung") + " " + e.rechnr : ""]
           .filter(Boolean).join(" · "),
