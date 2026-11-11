@@ -14,7 +14,15 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
 - Bancs PGlite sur 730ac9c265 (BANK_TMP neuf) : lot-l-sicherheit, lot-l-f-l2-2, hygiene-base, m02, w4-reihenfolge, wache-sonden-t26,
   lot-b, rechte/zurueck-auf-27-10 → 36 fichiers, 315 tests, code 0.
 - 18 migrations, ordre de pose numérique (111960 AVEC 111950 ; 1900 avant 1940), puis 419500. Tous les interrupteurs AUS ;
-  c'est A qui pose et bascule. Banc entier 6 tranches + build sur cette tête : à suivre (relancé).
+  c'est A qui pose et bascule.
+- COMPLÉMENT 12:05Z (tête 23f2bab1f6) : banc entier tranche 1/6 → rouge `m2-s-chantier/sakra-kanal-empfaenger-pglite` : 20261111421000
+  (S-CHANTIER-01, DÉJÀ EN PROD) met la même politique `sakra_kanal_nachrichten_select` derrière `read_from["sakra:empfaenger_nur"]`
+  et s'efface si 111000 est là. 111000 CORRIGÉE en place (non posée) : la politique honore les DEUX interrupteurs (l'un ou l'autre
+  allumé = correction ; les deux éteints = avant), quel que soit l'ordre de pose ; banc l1 ⑧. Rejoué : 37 fichiers, 324 tests, code 0 ;
+  vergleich 0 ; merge-tree propre.
+- Autres rouges de la tranche 1/6, hors lot : `v10.oeil-sol-propre-port-libre` (build concurrent pendant la tranche ; vert seul,
+  `npm run build` 0) ; `maB3/rev-mab3-1111-tasten` (ROUGE AUSSI sur le train 31 @d39850566f seul : préexistant).
+- Banc entier tranches 2–6 + build : en cours.
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
