@@ -1,0 +1,6 @@
+/* M3.css-cibles (12.11.2026, wagon W5-cibles ③) — le « ⓘ » du titre du registre (13 × 14 px)
+   est une cible (tabindex, title) : zone de toucher de 44 px, ::after transparent,
+   le signe ne change pas. Même en tactile il restait à 13 px (le hotfix bureau ①
+   ne le couvre pas). */
+.nk-kopf .nk-h3 .nk-info{position:relative}
+.nk-kopf .nk-h3 .nk-info::after{content:"";position:absolute;left:50%;top:50%;width:var(--tap,44px);height:var(--tap,44px);transform:translate(-50%,-50%)}
