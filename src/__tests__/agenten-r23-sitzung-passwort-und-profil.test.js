@@ -207,8 +207,10 @@ describe("R23 · A7 — la panne accuse la personne", () => {
     // dans `src/lib/sessionMeldungen.js` (voir l en-tete). L ecran, lui, doit
     // toujours l APPELER — les deux moities sont epinglees ensemble.
     expect(REGEL).toMatch(/return tt\("E-Mail oder Passwort falsch\."\);/);
+    // M1.ba-08 11.11 : cette attente trouvait la ligne de « Passwort vergessen? » (qui ne doit PAS accuser un
+    // mot de passe) ; elle épingle désormais la branche d'échec de la CONNEXION elle-même, son vrai sujet.
     expect(GATE, "l ecran appelle bien la regle sur la branche d echec")
-      .toMatch(/if \(error\) setErr\(anmeldeFehlerText\(/);
+      .toMatch(/if \(anmeldeFehler\) setErr\(anmeldeFehlerText\(\{ status: anmeldeFehler\.status/);
   });
 
   it("② DÉFAUT — la connexion ne regarde jamais POURQUOI elle a échoué", () => {
