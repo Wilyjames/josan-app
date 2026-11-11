@@ -1750,7 +1750,7 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 }
 /* Point 2 : la barre du haut (loupe, cloche, sortie) est posée SANS fond sur la bande bleu nuit ; si la bande n'est plus derrière,
    ses boutons ivoire tombaient sur du blanc. La barre porte son propre fond sombre, celui de la bande (#1a2436, mesuré) ; les
-   boutons restent sans fond (styles.js les veut transparents, !important). */
+   boutons restent sans fond (styles.js les veut transparents, en force). */
 @media (min-width:761px) and (min-height:600px){
   .main:has(#komm-maquette.teamapp)>.mainbar{background:#1a2436;border-bottom-left-radius:var(--sp-4)}
 }
