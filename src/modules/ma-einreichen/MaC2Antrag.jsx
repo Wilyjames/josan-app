@@ -49,7 +49,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
       try { fileAtt = await prepFile(datei, 1400); }
       catch (err) { sendetRef.current = false; setBusy(false); return setFehler(err.message); }
     }
-    await onSubmit(typ, {
+    try { await onSubmit(typ, {   // revue 25 H4 : un envoi qui échoue ne laisse plus le bouton verrouillé
       entwurfId, erstellt,
       von: von || undefined, bis: bis || von || undefined,
       art: undefined,
@@ -57,7 +57,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
       grund: typ === "sonstige" ? (String(detail || "").trim() || undefined) : undefined,
       detail: typ === "krank" ? `Krank ${von}${bis && bis !== von ? " – " + bis : ""}${detail ? " · " + detail : ""}`
         : detail || ANTRAG_LABEL[typ],
-    });
+    }); } catch (err) { setFehler(String((err && err.message) || tt("Senden fehlgeschlagen. Bitte erneut versuchen."))); }
     sendetRef.current = false; setBusy(false);
   };
   const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} /></div>;
