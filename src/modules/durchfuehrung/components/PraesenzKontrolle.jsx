@@ -68,7 +68,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
   // ecrasaient l'une l'autre. Ce ref porte la prop, ET ce que cet ecran vient
   // d'ecrire : deux gestes de suite se composent au lieu de se perdre.
   const istRef = useRef(ist); const laeuft = useRef(new Set()); const einmal = async (schl, fn) => { if (laeuft.current.has(schl)) return; laeuft.current.add(schl); try { return await fn(); } finally { laeuft.current.delete(schl); } };   // MOD-DF-1111 ⑧ : un geste en route — le second tap n'écrit pas une seconde ligne de Verlauf · REV-DF-1111 R4 : par personne / par carte, une autre ligne reste tapable
-  useEffect(() => { istRef.current = ist; }, [ist]);
+  useEffect(() => { istRef.current = ist; }, [ist]); const anwesenRef = useRef(anwesen); useEffect(() => { anwesenRef.current = anwesen; }, [anwesen]);   // PR-tl-c-02 : la présence relue APRÈS la boîte
   // §14.2 — meme matrice que la Durchfuehrung : une seule liste de profils.
   // ============================================================
   //  06.09.2026 · ORDRE DE WILFRID (03 h 15) — « ce module doit egalement
@@ -471,7 +471,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
           // refusée — le champ est non contrôlé, sans quoi il afficherait une
           // heure que personne n'a enregistrée.
           const istSetzen = async (feld, eingabe, el) => {
-            const basis = istRef.current || ist || {};
+            if (el && el.dataset && String(eingabe == null ? "" : eingabe).trim() === (el.dataset.srv || "")) return; const basis = istRef.current || ist || {};   // PR-tl-c-01 : rien tapé depuis le dernier état serveur → rien à écrire
             const alt = (basis[pk] && basis[pk][feld]) || (p.real && p.real[feld]) || "";
             // 16.10.2026 · BUGS-947 S119-4 — UNE HEURE, OU RIEN. Le champ est
             // libre : « abc », « 7 », ou une case videe partaient tels quels
@@ -546,7 +546,7 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                   platzhalter: vorherGrund || "unentschuldigt · nicht erschienen" },
                 okLabel: tt(neuerFall ? "Abwesenheit speichern" : "Grund korrigieren"),
               });
-              if (!a.ok) return;
+              if (!a.ok) return; { const jetzt = (anwesenRef.current || {})[pk]; const jetztSt = (jetzt && typeof jetzt === "object" ? jetzt.st : jetzt) || ""; if (jetztSt !== ((alt && alt.st) || (typeof (anwesen || {})[pk] === "string" ? anwesen[pk] : ""))) { toast && toast(`${tt("Inzwischen geändert")}: ${p.name || "—"} → ${tt(jetztSt || "—")} — ${tt("bitte erneut entscheiden")}`, "warn"); return; } }   // PR-tl-c-02 : changé pendant la boîte → on le dit, on n’écrase pas
               grund = a.text.trim();
             }
             // ============================================================
@@ -652,10 +652,10 @@ export default function PraesenzKontrolle({ week, drole, ist = {}, anwesen = {},
                   frappe, et l'étiquette avec lui. */}
               <input className="inp mini" placeholder={tt("Ist von")} aria-label={tt("Ist von")}
                 defaultValue={(p.real && p.real.von) || (ist && ist[pk] && ist[pk].von) || "" /* MOD-DF-1111 ⑨ : une Ist-Zeit à moitié saisie se relit */}
-                onBlur={(ev) => istSetzen("von", ev.target.value, ev.target)}/>
+                onBlur={(ev) => istSetzen("von", ev.target.value, ev.target)} ref={(el) => { const v = (p.real && p.real.von) || (ist && ist[pk] && ist[pk].von) || ""; if (el && document.activeElement !== el && el.dataset.srv !== v) { el.value = v; el.dataset.srv = v; } }}   /* PR-tl-c-01 : hors focus, le champ suit le serveur *//>
               <input className="inp mini" placeholder={tt("Ist bis")} aria-label={tt("Ist bis")}
                 defaultValue={(p.real && p.real.bis) || (ist && ist[pk] && ist[pk].bis) || ""}
-                onBlur={(ev) => istSetzen("bis", ev.target.value, ev.target)}/>
+                onBlur={(ev) => istSetzen("bis", ev.target.value, ev.target)} ref={(el) => { const v = (p.real && p.real.bis) || (ist && ist[pk] && ist[pk].bis) || ""; if (el && document.activeElement !== el && el.dataset.srv !== v) { el.value = v; el.dataset.srv = v; } }}   /* PR-tl-c-01 : hors focus, le champ suit le serveur *//>
             </span>) : (p.real ? <span className="pkx-ist fns">{p.real.von}–{p.real.bis}</span>
               : <span className="fns pk-leer">—</span>)}</span>
             {/* Le mot « Differenz » existe déjà dans les six langues : la
