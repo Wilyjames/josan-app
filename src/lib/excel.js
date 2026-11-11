@@ -2,7 +2,7 @@ import { tagGeplant } from "./tagMarken.js";
 import * as XLSX from "xlsx";
 import { tt } from "../i18n.js";
 import { clean, isX, normTel, slug, fmtH } from "./format.js";
-import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso } from "./dates.js";
+import { DAYS, DAYS_S, excelDate, isoDay, isoWeek, revDate, heuteIso, montagVonWeekTag } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { emptyBlock, weekEinsaetze, zusatzNormalisieren } from "./woche.js";
 // S1 (29.09.2026, clause 231) : la porte unique du niveau Kasten et la lettre
@@ -45,7 +45,7 @@ export function zahlAusZelle(v){
 }
 /** Le meme lecteur, avec zero pour « illisible » — la forme que les colonnes
  *  d'argent du registre employaient deja (`+g(...)||0`). */
-const geldAusZelle=(v)=>{const x=zahlAusZelle(v);return Number.isFinite(x)?x:0;};
+const geldAusZelle=(v)=>{const x=zahlAusZelle(v);return Number.isFinite(x)?x:0;};   // eslint-disable-line no-unused-vars
 
 // ------------------------------------------------------------
 //  S062-8 — « 0000 » ETAIT UN MOT DE PASSE PUBLIC.
@@ -97,7 +97,7 @@ export function parseWorkbook(wb){
   if(sd){const sdMax=Math.max(220,sheetMaxRow(sd));for(let r=4;r<=sdMax;r++){const name=clean(cellV(sd,`H${r}`));
     if(name){const tel=normTel(cellV(sd,`J${r}`));
       const gebRaw=cellV(sd,`T${r}`);
-      const geb=gebRaw instanceof Date?isoDay(gebRaw):(typeof gebRaw==="number"?isoDay(excelDate(gebRaw)):clean(gebRaw));
+      const geb=gebRaw instanceof Date?isoDay(gebRaw):(typeof gebRaw==="number"?isoDay(excelDate(gebRaw)):clean(gebRaw).replace(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/,(m,t,mo,j)=>`${j}-${mo.padStart(2,"0")}-${t.padStart(2,"0")}`));   // audit 11.11 (mod-lib T3) : un Geburtstag en texte allemand se range en ISO, comme les autres
       stammdaten.mitarbeiter.push({id:slug(name),name,start:clean(cellV(sd,`I${r}`)),tel,
         // 16.09.2026 : la langue reste VIDE quand la cellule l'est. Le « de » par
         // défaut se pose à la fusion, et seulement pour une fiche NOUVELLE —
@@ -111,7 +111,7 @@ export function parseWorkbook(wb){
   const names=wb.SheetNames.filter(n=>/^\d\d\.\d\d-\d\d\.\d\d\.\d\d$/.test(n));
   for(const wn of names){const ws=wb.Sheets[wn];
     let monday=cellV(ws,"C4");if(typeof monday==="number")monday=excelDate(monday);
-    if(!(monday instanceof Date)||isNaN(monday)){const m=/^(\d\d)\.(\d\d)-\d\d\.\d\d\.(\d\d)$/.exec(wn);monday=m?new Date(2000+ +m[3],+m[2]-1,+m[1]):null;}
+    if(!(monday instanceof Date)||isNaN(monday)){monday=montagVonWeekTag(wn);}   // audit 11.11 (mod-lib T4) : « 28.12-03.01.27 » commence en 2026 — l'année écrite est celle du dimanche (n°191)
     const blocks=[];let cur=null;const maxRow=Math.max(520,sheetMaxRow(ws));
     for(let r=1;r<=maxRow;r++){const mk=clean(cellV(ws,`A${r}`));
       if(mk==="T"){if(cur)blocks.push(cur);cur=emptyBlock();
@@ -227,9 +227,9 @@ export function stammdatenZusammenfuehren(alt,neu,{blatt={},dateiName="Import",w
   const n=neu&&typeof neu==="object"?neu:{mitarbeiter:[]};
   const eintrag={name:dateiName,ts:jetzt.toISOString(),n:wochen};
   // 27.10.2026 (R3.2) : un PIN venu du fichier n'entre pas (connexion PIN éteinte) ; celui d'une fiche connue reste jusqu'au script de retrait.
-  const ohnePin=(m)=>{const{pin,...r}=m||{};return r;};
+  const ohnePin=(m)=>{const{pin,...r}=m||{};return r;};   // eslint-disable-line no-unused-vars
   const neueFiche=(m)=>({...ohnePin(m),sprache:clean(m&&m.sprache)||"de"});
-  if(!alt||typeof alt!=="object"){const{dispoPin,...nOhne}=n;return{...nOhne,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};}
+  if(!alt||typeof alt!=="object"){const{dispoPin,...nOhne}=n;return{...nOhne,mitarbeiter:(n.mitarbeiter||[]).map(neueFiche),imports:[eintrag]};}   // eslint-disable-line no-unused-vars
   const byId=new Map((alt.mitarbeiter||[]).map(m=>[m.id,m]));
   (n.mitarbeiter||[]).forEach(m=>{const o=byId.get(m.id);
     byId.set(m.id,o?{...o,...ohneLeere(ohnePin(m))}:neueFiche(m));});
@@ -338,17 +338,17 @@ export function parseZeitraum(v){
   // donc ILLISIBLES : tronquer « 206 » en 2006 ou « 20226 » en 2022 serait
   // fabriquer une periode, et une periode fausse se croit quand une periode
   // vide se voit (c'est la lecon du 1er janvier, deux paragraphes plus bas).
-  const an=(y)=>y==null?null:(String(y).length===2?2000+Number(y):Number(y));
+  const an=(y)=>y==null?null:(String(y).length===2?2000+Number(y):Number(y));const tagD=(y,m,d)=>{const x=new Date(y,m-1,d);return m>=1&&d>=1&&x.getMonth()===m-1&&x.getDate()===d?x:null;};   // audit 11.11 (mod-lib T2) : « 31.02. » n'est pas le 3 mars — une date impossible n'est pas lue
   const PLAGE=/^(\d{1,2})(?:\.(\d{1,2}))?(?:\.(\d{2}|\d{4}))?\.?[-–](\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\.?$/;
   const SEUL=/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})\.?$/;
   const p=PLAGE.exec(s);
   if(p){
     const anFin=an(p[6]),moFin=Number(p[5]);
-    const anDeb=an(p[3])??anFin,moDeb=p[2]?Number(p[2]):moFin;
-    return{von:new Date(anDeb,moDeb-1,Number(p[1])),bis:new Date(anFin,moFin-1,Number(p[4]))};
+    const moDeb=p[2]?Number(p[2]):moFin,anDeb=an(p[3])??(moDeb>moFin?anFin-1:anFin);   // audit 11.11 (mod-lib T1) : « 22.12.-04.01.2026 » commence en 2025 (règle de montagVonWeekTag, n°191)
+    const von=tagD(anDeb,moDeb,Number(p[1])),bis=tagD(anFin,moFin,Number(p[4]));if(von&&bis)return{von,bis};
   }
   const u=SEUL.exec(s);
-  if(u){const d=new Date(an(u[3]),Number(u[2])-1,Number(u[1]));return{von:d,bis:d};}
+  if(u){const d=tagD(an(u[3]),Number(u[2]),Number(u[1]));if(d)return{von:d,bis:d};}
   // SIM5 · A18 — UNE PERIODE FAUSSE EST PIRE QU'UNE PERIODE ABSENTE.
   // `revDate` fait `new Date(<chaine>)`, et V8 est indulgent : « Mai 2026 » n'y
   // lit que l'annee et rendait le 1er JANVIER 2026. Mesure : toute forme
@@ -395,7 +395,7 @@ function registerGeld(v){
   if(typeof v==="number")return Number.isFinite(v)?{wert:v,roh:null}:{wert:0,roh:String(v)};
   const roh=clean(String(v));
   if(!roh)return{wert:0,roh:null};
-  const x=zahlAusZelle(roh.replace(/eur/gi,""));
+  const x=zahlAusZelle(roh.replace(/euro?/gi,""));
   return Number.isFinite(x)?{wert:x,roh:null}:{wert:0,roh};
 }
 // SIM5 · ABW-RECHNUNGSAUSGANG-V3-IMPORT-01 — DEUX FAÇONS D'ENTRER UN FANTÔME.
@@ -477,7 +477,7 @@ export function parseRegister(wb){
       const zrFlagge=(zrRoh&&!z.von)
         ?{zelle:zrC==null?null:XLSX.utils.encode_cell({r,c:zrC}),zeile:r+1,roh:zrRoh}
         :null;
-      const dd=(v)=>{const d=v instanceof Date?v:revDate(v);return d&&!isNaN(d)?d.toISOString():null;};
+      const dd=(v)=>{const d=v instanceof Date?v:(typeof v==="string"&&/^\s*\d{1,2}\.\d{1,2}\.(\d{2}|\d{4})\.?\s*$/.test(v)?parseZeitraum(v).von:revDate(v));return d&&!isNaN(d)?d.toISOString():null;};   // audit 11.11 (mod-lib T3) : « 03.04.2026 » en texte est le 3 avril (new Date le lisait 4 mars)
       seen.add(vu);
       rows.push({nr,anr:clean(String(g("objekt")??"")),von:z.von?z.von.toISOString():null,bis:z.bis?z.bis.toISOString():null,
         netto,brutto,eingB,eingNetto,offen:geld("offen"),status,
