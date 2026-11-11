@@ -92,3 +92,16 @@ Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ
 - `verw-c-08-fahrzeug-fiche-letzter-gewinnt.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
 - `verw-c-09-offline-rejeu-doppelte-bestaetigung.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
 - `verw-c-10-fg-fahrzeug-veraltete-liste.rouge.test.js` : code 1, rouge ; Tests 1 failed | 1 passed (2)
+
+## Rejeu au TRAIN 31 en prod (@d39850566f) — par le chef M2.chef-profils, 11:45Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 9, verts : 0, bancs cassés : 1.
+- `verw-c-01-inventar-bestand-letzter-gewinnt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-02-baustellen-ausgabe-wiederholt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-03-foto-loeschen-kreuzt-verschieben.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-04-foto-wiederherstellen-kollision.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-05-miete-zweimal-kassiert.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-06-07-kollision-zweite-taste.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+- `verw-c-08-fahrzeug-fiche-letzter-gewinnt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-09-offline-rejeu-doppelte-bestaetigung.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-10-fg-fahrzeug-veraltete-liste.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `verw-c-08-fahrzeug-fiche.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
