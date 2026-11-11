@@ -220,6 +220,14 @@
       "spalte:app_state_datei_segmente.echappements",
       "spalte:app_state_datei_segmente.json_ok"
     ],
+    "20261111421950": [
+      "index:leistungsnachweise_datei_id_idx",
+      "index:ln_zeitraum_freigaben_ln_id_idx",
+      "index:rechnungen_register_zeile_id_idx"
+    ],
+    "20261111421960": [
+      "koerper:app_state_ma_datei(p_key text, p_neu_zeile boolean, p_id text, p_name text)"
+    ],
     "20261111423000": [
       "koerper:team_namen_lesen(p_quelle text, p_gruppe uuid)"
     ],
