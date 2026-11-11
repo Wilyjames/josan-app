@@ -66,15 +66,15 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
     const erg = await tuer.zurueckstellen({ id: a.id, bis, fakt });
     if (!erg.ok) { toast && toast(tt(erg.text), "warn"); return; }
     setModus(erg.modus);
-    setRep({ ...rep, [a.id]: { bis, fakt } });
+    setRep((r) => ({ ...r, [a.id]: { bis, fakt } }));   // 11.11 rev : l'état du moment, pas celui du clic (deux gestes rapides ne s'écrasent plus)
     toast && toast(tt("Zurückstellen gespeichert") + (erg.modus === "geteilt" ? " (" + tt("für alle Geräte geteilt") + ")" : " (" + tt("nur auf diesem Gerät") + ")")
       + " — " + tt("sie kommt zurück, wenn der Tag da ist oder sich etwas ändert."), "ok");
   };
   const zurueckholen = async (a) => {
     const erg = await tuer.zurueckholen(a.id);
     if (!erg.ok) { toast && toast(tt(erg.text), "warn"); return; }
-    const neu = { ...rep }; delete neu[a.id];
-    setRep(neu);
+    setRep((r) => { const neu = { ...r }; delete neu[a.id];   // 11.11 rev : deux « Zurückholen » rapides — la première ne revient plus à l'écran
+      return neu; });
   };
 
   return (
