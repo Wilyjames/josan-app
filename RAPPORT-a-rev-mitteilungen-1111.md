@@ -15,3 +15,9 @@ Aucune.
 
 ## POINT D'ARRÊT
 Wagon rendu à A ; suite = deuxième revue (collisions, lenteur, serveur, CSS 390/820/1440), sans toucher `warteschlange.js`.
+
+## SAUVEGARDE §8 (11.11 ~09:05Z) — POINT D'ARRÊT pour la session qui reprend
+- Rien en cours non commité ; aucun code changé depuis le RENDU du wagon (bus 20261111T035516Z-M1_t-notif-A-e6ah, tête 787f0a1060, 78 tests verts, eslint 0). VERDICT de A pas encore reçu.
+- Cette branche ne modifie PAS `src/modules/mitteilungen/warteschlange.js` par rapport au train (gelé, lot J) ; une faute sur ce fichier va à M1.lot-j par le bus.
+- 2e revue de mitteilungen (collisions, lenteur, serveur, CSS 390/820/1440) : non commencée.
+- La boîte M1.t-notif porte 6 FAUTE non traitées, toutes sur notifications (liste dans RAPPORT-a-rev-notifications-1111.md).
