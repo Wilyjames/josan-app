@@ -127,3 +127,43 @@ CONTRÔLE PROD : origin/a/prod-controle-1111 @0ba06ffb07 — aucun rendu reçu ;
 - Le RENDU à A de l-horsligne 854eb12723 et l-woche 66fcb54adf.
 - Les RENDU de M1 pour J, L, C.
 - La décision sur fix-styles déjà fondu (§2 point 3) et l'inscription des décisions du lot L / lot J (§5 doutes 1–3).
+
+## 8. TÊTES FINALES après l'ordre de sauvegarde (réponses reçues 08:33Z–08:35Z ; têtes relues par git ls-remote à 08:36Z)
+
+| adresse | branche | tête finale | POINT D'ARRÊT rendu |
+|---|---|---|---|
+| A.t31 | a/train-31-assemblage-1111 | fa8b2118d7 | arbre propre, aucune fusion ni revert en cours. RAPPORT-a-train-31-assemblage-1111.md. 34 fondus, 3 exclus (lot-g, rev-dispoteam, rev-mateam). Des 7 points RIEN n'est commencé. Chaîne et deux portes à 0 sur 8429f3f0c2. Banc ciblé code 1 : lot 1 = 5 rouges / 4508 ; lot 2 = 6 rouges / 24194, origine de 5 d'entre eux NON cherchée. Build JAMAIS joué. Correction NACH_32 de w4-reihenfolge committée (dans fa8b2118d7) mais NON rejouée. |
+| A.t32 | a/train-32-assemblage-1111 | ef6aa6c86a | = candidate 2a8b95bc09 + RAPPORT-a-train-32-assemblage-1111.md seul, rien fondu. Têtes relevées 08:35Z : J 7dec30073c (registre seul) ; L 639dcda014 (a bougé ; revert ca9c91d7b4 propre, puis registre + NACH_32 en union ; banc ⑤ à 73 nommé : tenu) ; C ec52168554 (a bougé ; App.jsx 155/155 ; SchichtDetail résolu par le lot ; RESTE le conflit de code styles.js `.wm-zeit` → M1.lot-c ; P029-3 à prouver) ; parcours-090 e0a944f530 (WIP, 3 fichiers, banc .rouge sans correction). Mesures à rejouer contre la tête du train 31. |
+| A.file | a/file-1111 | 5bdb2a5a76 | RAPPORT-a-file-1111.md, FILE-WAGONS.md §9–§10. File mesurée contre 8429f3f0c2 (fa8b2118d7 non mesuré). 39 prêts hors assemblage + 4 restes du §1. 9 VERDICTS ÉCRITS sur le bus (lot-g → M1 ; lot-h → M1.lot-h ; lot-c → M1.lot-c ; lot-l → M1.lot-l1, M1.lot-l2 ; rev-dispoteam ; rev-mateam ; copies M1.chef-lots) ; 3 NON écrits (rev-chat, rev-statistik, rev-verlauf : raison dans l'accusé seulement). 43 accusés au nom de A. 7 wagons arrivés NON mesurés — d'abord a/u-styles-hotfix-1111 n°2 @1ec0d6070a (express 30b) et q-liens @b9d4108bae. |
+| A.inter | a/inter-1111 | aab721cdef | RAPPORT-a-inter-1111.md ; 5 sous-agents arrêtés. AUCUN dossier « prêt pour demande de GO » (tableau ci-dessous). |
+| A.mig | a/mig-1111 | voir ls-remote ci-dessous | pas de réponse à 08:36Z |
+| A.prod | a/prod-controle-1111 | voir ls-remote ci-dessous | pas de réponse à 08:36Z |
+
+Arrivées notées par A.file après la v1 (toutes mesurées PRÊT contre 8429f3f0c2 sauf mention) :
+- RENDUS à A, donc bons pour le train 31 : l-horsligne 854eb12723 ; l-woche v2 0fe9295e0b (remplace 66fcb54adf) ; l-p028 v2 a44c494be4 ; l-pdf v2 fe8a63c28e ; u-styles 1777a975dd (remplace 54810daad0 — mais A dit d'attendre le wagon u-styles n°3).
+- Neufs : l-f19 4fcd7b2b18, q-waechter c0452b9775, q-f22b 1f1017fa9d, m1/c-material 156b79e9c8, rev-ma-profil dee425c598, rev-durchfuehrung ff9b1d5d3d, rev-ma-einreichen e5814ebb6b, rev-abschluss be812ca0f5, rev-ketten 8a7c859063, rev-pflichten 3457393dda, u-roles-2 86fd6acd54 (roles.js 1+/1−, à fondre AVEC rev-koordination 70719f19d1).
+- CONFLIT : rev-mateam 52c897589 (TeamMaB1.jsx contre lot-m).
+- ROUGE dit par l'auteur : rev-verlauf f8dad9fd57 (3 bancs de harnais rouges tant que 2 lignes du lot L ne sont pas posées ; migrations 304000–304300) → proposé au train 32, avec le lot L.
+- Aucun wagon en file ne touche LIENS-LAUF-4.json ni liens.mjs.
+
+INTERRUPTEURS — tableau d'A.inter [DIT], tous AUS, rien basculé :
+1. eigen_zeile — code en prod (train 29), 20261110120000 posée ; dossier pas écrit, bancs sans-collision non joués.
+2. bestaetigung:woche_ablehnung_kommend (n° 12, CHANGE des heures de paie) — code dans la candidate du train 30 ; dossier à faire, banc r6 non joué.
+3. entscheidungen:nur_recht (P030-3, RÉDUIT un profil) — fix-lib-3 e787c03a98 ; fiche à créer, 32 bancs non rejoués.
+4. komm:antraege_ansicht (RÉDUIT) — rev-dispoteam a8927acd0e (hors train 31) ; dossier à faire.
+5–6. pflichten:medizin_unbewertet, pflichten:umfang0_ohne_plakette — rev-pflichten ; dossier, bancs non joués.
+7. verlauf:lohnsatz_maske (n° 26, RÉDUIT) — seule fiche avec dossier écrit (banc pglite 8/8) ; ses 4 migrations 304000–304300 ne sont que sur une tête WIP.
+8. cloche Befund statistik (n° 28) — c'est un drapeau localStorage PAR APPAREIL, pas app_config : NE SE BASCULE PAS par A → FAUTE à router au propriétaire de statistik (non routée par moi).
+9. lot L (P082-1, P085-3, P009-03) — bancs du lot joués à 20df75e5fa : 25 tests ROUGES dans les pglite EIN (l11 ②③, l14 ②), cause NON instruite → à rejouer avant de fondre le lot.
+10. fermeture auto Tankbeleg/LN (n° 15) = ln:anforderung_schliessen — code sur a/rev-ln-1111 @26d9fa1e88 ; tout le dossier à faire.
+
+Têtes sur origin à 08:36Z [GIT ls-remote] :
+    6a5978ae85	refs/heads/a/edge-1111
+    5bdb2a5a76	refs/heads/a/file-1111
+    aab721cdef	refs/heads/a/inter-1111
+    59c0389420	refs/heads/a/mig-1111
+    b75c68a856	refs/heads/a/prod-controle-1111
+    fa8b2118d7	refs/heads/a/train-31-assemblage-1111
+    ef6aa6c86a	refs/heads/a/train-32-assemblage-1111
+    2a8b95bc09	refs/heads/claude/coord-trains-27-28-pamhni
+    ac82d59cc9	refs/heads/coord/train-ecrans-5
