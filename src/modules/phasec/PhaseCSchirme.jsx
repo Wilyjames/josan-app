@@ -675,7 +675,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     // porte : elle porte sa garde de droit, sa trace et sa cloche. Le gabarit
     // reste celui DU document envoyé, pour que la Kontrolle et le LNW
     // envoient le leur et non celui de la branche DOKUMENT.
-    const r = await dokumentAblage.versenden(id, gab, { empfaenger, von: akteur });
+    const r = await dokumentAblage.versenden(id, gab, { empfaenger, von: akteur, pruefungen: pruefungenFuer(dok) });   // REV-PHASEC 3 (L4) : les coches de SA Checkliste sur la pièce envoyée — option facultative de la porte (a/corr-lib-sous-dossiers-1111) ; l'ancienne porte l'ignore
     frisch();
     return r;
   };
@@ -735,7 +735,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     const dok = dokVon(id);
     const gab = gabaritVon(dok);
     if (!dok || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-    const r = await dokumentAblage.exportieren(id, gab, { von: akteur });
+    const r = await dokumentAblage.exportieren(id, gab, { von: akteur, pruefungen: pruefungenFuer(dok) });   // REV-PHASEC 3 (L4) : la pièce exportée = la pièce vue
     frisch();
     return r;
   };
@@ -864,7 +864,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         /* Un clic sur une version l'OUVRE. Il appelait `versionAnlegen` :
            ouvrir une version en créait une nouvelle, à chaque clic. */
         onVersion={(id) => phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: id })}
-        onExport={async (id) => { const r = await dokumentAblage.exportieren(id, dokGabarit, { von: akteur }); frisch(); return r; }}
+        onExport={async (id) => { const r = await dokumentAblage.exportieren(id, dokGabarit, { von: akteur, pruefungen: pruefungenFuer(dokVon(id)) }); frisch(); return r; }}
         /* Wortlaut 258 : on VOIT le PDF avant de le descendre — la feuille
            vue EST la feuille téléchargée, octet pour octet. */
         onAnsehen={ansehenGeste}
