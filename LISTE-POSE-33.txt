@@ -17,6 +17,7 @@ supabase/migrations/20261111428400_m2_zero_eigen_lesen_trifft_inline.sql | candi
 supabase/migrations/20261111428500_lot_l_antraege_zeitbefund_liste_ganz.sql | MANQUE au candidat : m2/zero-ein-fix-antraege-1111 @2068321b35 (A.mig : OUI §11.33 ; A décide) | antraege_daten_nur_ansicht AUS
 supabase/migrations/20261111428510_lot_l_antraege_kurz_mit_archiv.sql | MANQUE au candidat : idem | antraege_daten_nur_ansicht AUS
 supabase/migrations/20261111428600_lot_l_stunden_eigene_fiche_wie_mitarbeiter.sql | MANQUE au candidat : m2/zero-ein-fix-stunden-1111 @896909da4b (A.mig : OUI §11.34) | stunden_ohne_plan_write AUS — APRÈS 111950/111960 (posées)
+supabase/migrations/20261111428700_m2_material_uebergabe_beantworten.sql | MANQUE au candidat : m2/zero-p004-02-1111 @eb86ea2a41 (A.mig : OUI §11.35) | material:uebergabe_tuer AUS (lu par le client seul ; porte étroite, pas d’élargissement)
 supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | MANQUE au candidat : a/mig-1111 (+ PATCH-a-mig-430000-bancs.patch) | schicht:nach_versand_streng AUS, puis AN (décision d'A)
 # ===== EN ATTENTE =====
 # lot_d 104000-104200 : correction de lot D d'abord (classes DANS 104000), puis reprouve d'A.mig.

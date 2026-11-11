@@ -813,6 +813,17 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - Bancs de la branche : ma-welt-dispo-konto, l14, l14b, l9-l15 → 141/141.
 - Garde d'ordre : aucune migration de la liste du 33 ne redéfinit `app_state_schreibbar` ni `app_state_ma_eigene_garde` (sinon la greffe serait effacée sans bruit). À vérifier pour 428700.
 
+## §11.35 (11.11 ~20:50Z) — 428700 (P004-02) pour le 33 : OUI
+- Source : m2/zero-p004-02-1111 @eb86ea2a41. Base PG16 : prod 32e reconstruite + liste du 33 + 428600 (la prod 32f/32g n'a pas de migration). Pose rc=0, rejeu identique.
+- Effet mesuré : UNE fonction neuve, `material_uebergabe_beantworten`, SECURITY DEFINER, EXECUTE pour authenticated (revoke public/anon). Rien d'autre : ni table, ni déclencheur, ni policy, ni role_permissions, ni donnée.
+- L'interrupteur `material:uebergabe_tuer` n'est lu que par le CLIENT : la porte est appelable dès la pose. Ce n'est PAS un élargissement :
+  - elle exige `app_state_schreibbar('state:material')` (la même règle que la RLS `app_state_aendern`), ou une session MA ;
+  - une session MA passe DÉJÀ la RLS d'écriture de state:material aujourd'hui (mesuré PG16 : `app_state_schreibbar('state:material')` = true pour un compte MA) ;
+  - la porte est plus étroite que l'écriture du blob : une seule remise, la sienne pour un MA, encore ouverte ; une liste blanche de champs, des bornes de quantité, au plus 2 mouvements ;
+  - son UPDATE passe par les déclencheurs d'app_state (trg_15…), comme avant.
+- Bancs de la branche (p004-02 pglite + client) : 22/22.
+- Garde d'ordre : fonction neuve ; aucune migration de la liste du 33 ne la touche, et elle ne redéfinit rien.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
