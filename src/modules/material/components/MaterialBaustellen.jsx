@@ -21,7 +21,7 @@
 //  `filter` ersetzt den Zustand der Leiste (Bänke).
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { useBerlinJetzt } from "../hooks.js";
 import { tt } from "../../../i18n.js";

@@ -22,7 +22,7 @@ import { berlinDatum, berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import ContactActions from "../../../components/ContactActions.jsx";
-import DateiVorschau from "../../../components/DateiVorschau.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 // §6.4 — le retour par exception : la logique est pure et testée.
 import { rueckgabeAusnahme, AUSNAHME_ARTEN, AUSNAHME_WORT } from "../bestandslage.js"; import { sammelTransferFehlt } from "../baustellenSicht.js";   // 11.11 · revue §17.16 : la lacune du transfert se nomme là où la maison garde ses planificateurs purs
