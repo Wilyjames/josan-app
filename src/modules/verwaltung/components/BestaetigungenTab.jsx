@@ -78,7 +78,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
   const zeilen = ma ? bestaetigungenVon(conf2, ma.name, { weeks }) : [];
   const ungeprueft = zeilen.filter((z) => !z.geprueft).length;
   const rueckZeilen = ma ? rueckmeldungenVon(rueck, ma.name) : [];
-  const vertreten = zeilen.filter((z) => z.stellvertretend);
+  const vertreten = zeilen.filter((z) => z.stellvertretend && z.rohStand === "bestaetigt");   // P042-3 : un refus saisi par procuration n'est pas une confirmation
 
   return (
     <section className="sec">
