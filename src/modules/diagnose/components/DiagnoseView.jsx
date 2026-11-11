@@ -1290,13 +1290,13 @@ export default function DiagnoseView(props) {
           </div>}
           {rfMap && ["planung", "notifications", "chat", "kraftstoff"].map((d) => (
             <div key={d} className="fns dg-bereit">
-              <span className="dg-mono-k">{d}{!["kv", "tables"].includes((rfMap[d] || (d === "planung" ? "tables" : "kv"))) ? " · " + (rfMap[d] || (d === "planung" ? "tables" : "kv")) : ""}</span>{/* T-13 (audit transverse 11.11) : l'état RÉEL — absent = le défaut du domaine (planung : « tables », planung.js TEAM_STANDARD), « dual » se nomme et ne coche ni KV ni Tables */}
-              <button className={"btn-ghost sm" + ((rfMap[d] || (d === "planung" ? "tables" : "kv")) === "kv" ? " dg-an" : "")}
+              <span className="dg-mono-k">{d}</span>
+              <button className={"btn-ghost sm" + ((rfMap[d] || "kv") !== "tables" ? " dg-an" : "")}
                 disabled={rfBusy}
-                onClick={() => rfSetzen(d, "kv")}>{(rfMap[d] || (d === "planung" ? "tables" : "kv")) === "kv" ? "✓ " : ""}{tt("KV")}</button>
-              <button className={"btn-ghost sm" + ((rfMap[d] || (d === "planung" ? "tables" : "kv")) === "tables" ? " dg-an" : "")}
+                onClick={() => rfSetzen(d, "kv")}>{(rfMap[d] || "kv") !== "tables" ? "✓ " : ""}{tt("KV")}</button>
+              <button className={"btn-ghost sm" + (rfMap[d] === "tables" ? " dg-an" : "")}
                 disabled={rfBusy || rfVeraltet(d)} title={rfVeraltet(d) ? tt("Veraltet — würde leer lesen") : undefined}
-                onClick={() => rfSetzen(d, "tables")}>{(rfMap[d] || (d === "planung" ? "tables" : "kv")) === "tables" ? "✓ " : ""}{tt("Tables")}</button>
+                onClick={() => rfSetzen(d, "tables")}>{rfMap[d] === "tables" ? "✓ " : ""}{tt("Tables")}</button>
               {rfVeraltet(d) && <span className="dg-mono-z leise">{tt("veraltet — würde leer lesen")}</span>}
             </div>
           ))}
