@@ -25,12 +25,12 @@ Aucune.
 ## Wagon 2 (écrit, vert, PAS encore rendu à A) — revue en profondeur de repository.js
 | id | ce qui change | fichiers |
 |---|---|---|
-| L1 (lenteur / serveur) | Hors démo, les cloches d'un Antrag se retirent en UN appel serveur (`zurueckziehenAlle`) au lieu d'une boucle clef par clef. Appels `glocke_zurueckziehen` par geste, avant → après : décision 15 → 1 ; « im Plan eintragen » 15 → 1 ; réponse du collègue reprise 15 → 1 ; accord repris 30 → 1 ; demande tombée 63 → 1 ; suppression 64 → 1. Mêmes clefs, best-effort comme avant. | repository.js (`glockenZurueck`, 1870 lignes inchangé) |
+| L1 (lenteur / serveur) | Hors démo, les cloches d'un Antrag se retirent en UN appel serveur (`zurueckziehenAlle`) au lieu d'une boucle clef par clef. Appels `glocke_zurueckziehen` par geste, avant → après : décision 15 → 1 ; « im Plan eintragen » 15 → 1 ; réponse du collègue reprise 15 → 1 ; accord repris 30 → 1 ; demande tombée 63 → 1 ; suppression 64 → 1. Mêmes clefs, best-effort comme avant. | repository.js (`zieheGlockenZurueck`, ex-`glockenZurueck`, 1870 lignes inchangé) |
 | F1 (fonction) | La coupe complète d'un Vorschuss retire la cloche « vom Lohn abziehen » chez TOUS ses lecteurs (Lohn, Geschäftsführung, Administrator) ; avant, seule la clef historique du Lohn tombait. | repository.js `vorschussAbziehen` |
 
 - Bancs neufs, rouges avant (4 tests), verts après : `__tests__/c1111-l1-glocken-rueckzug-ein-ruf.test.js`, `__tests__/c1111-f1-abzug-glocke-bei-allen-abzugslesern.test.js`.
 - Deux bancs existants (hors démo) : seule la maquette de la cloche reçoit `zurueckziehenAlle` (mêmes clefs versées dans le même tableau), aucune assertion changée : `agenten-axe-r18-a7-panne-orphelins-transversal`, `agenten-reparatur-r18-entfallen-und-idempotenz`.
-- Tranché : en démo (magasin en mémoire, aucun réseau) le retrait reste clef par clef — c'est ce que lisent ~12 bancs du module et `src/__tests__/qcm-los-n2/abw6-antrags-glocken-nach-rechten.test.js` (hors de mes fichiers). Pour retirer cette couture : ajouter `zurueckziehenAlle` à leurs maquettes, puis supprimer `DEMO ||` dans `glockenZurueck`.
+- Tranché : en démo (magasin en mémoire, aucun réseau) le retrait reste clef par clef — c'est ce que lisent ~12 bancs du module et `src/__tests__/qcm-los-n2/abw6-antrags-glocken-nach-rechten.test.js` (hors de mes fichiers). Pour retirer cette couture : ajouter `zurueckziehenAlle` à leurs maquettes, puis supprimer `DEMO ||` dans `zieheGlockenZurueck`.
 - Bancs : `npx vitest run src/modules/antraege` → **0** (81 fichiers, 758 tests) ; `npx eslint src/modules/antraege` → **0** ; 107 voisins → **0** (1777 tests).
 
 ## Relevé de la revue (lu, non corrigé)
@@ -51,3 +51,14 @@ Aucune.
 
 ## POINT D'ARRÊT
 ARRÊT ordonné par M1.chef-modules (SAUVEGARDE §8, relève inscrite dans annuaire/M1.md). Tout est commité et poussé, rien d'inachevé dans l'arbre. Reprendre ici : (1) RENDU du wagon 2 à A (L1 + F1, verts) ; (2) lire et traiter les 8 fautes ci-dessus (`bus.mjs voir --id …`), bestaetigung sur a/rev-bestaetigung-1111 ; (3) suite de la revue : timeline.js, composants, CSS dans les 3 tailles.
+
+## Reprise par M2 (11.11, ~12:00Z) — befunde-03 ⑤
+- Cause du rouge (mesurée, commit par commit, premier parent du train 31) : vert à la fonte 8e1ffd470d, ROUGE dès 1bacf0e296 (gate-sweep.json refabriqué avec mon repository.js). Le balayage (`scripts/v10/gardes/gate-sweep.mjs`, IDIOM.meldung contient `\bglocke` insensible à la casse) prenait l'appel `glockenZurueck(` (P065-G1, même ligne que `sSet`, l. 592) comme preuve NOTIFICATION d'antragBearbeiten, avant le vrai `melde(` de la l. 600.
+- Correctif : renommage `glockenZurueck` → `zieheGlockenZurueck` dans repository.js (8 appels, aucune logique changée, 1870 lignes). Le nom est lu par IDIOM.glockeZurueck (retrait de cloche), plus par IDIOM.meldung.
+- Mesuré (`gate-sweep.mjs --tor …`) : antragStellen AUDIT 417 / NOTIFICATION 437 ; antragBearbeiten 593 / 600 ; vorschussAbziehen 917 / 924 — toutes `spure(` / `melde(`, comme l'exige befunde-03 ⑤. Aussi vérifié : tauschUmsetzen 745/750, genehmigungZuruecknehmen 990/1004, antragLoeschen 1260/1284.
+- gate-sweep.json NON commité (artefact de la chaîne d'A).
+- Piège du revert : option **(a)** — pas de fusion du train dans cette branche ; A.t32 fait le revert de 5eb26ef303. Essai local (branche jetable, non poussée) : merge du train @e7cd763130 + `git revert 5eb26ef303` → diff antraege vide contre ma tête, befunde-03 11/11 (avec l'ancien gate-sweep.json).
+
+## POINT D'ARRÊT (PAUSE demandée par M2 12:09Z)
+Fait : diagnostic + correctif befunde-03 ⑤ (commit WIP ci-dessus). Pas de migration dans mes wagons (étape 1 : rien).
+Reste, dans l'ordre : (1) balayage complet du module contre le JSON du train (rien de pire) + régénérer gate-sweep.json en local pour rejouer befunde-03 avec ; (2) bancs `src/modules/antraege`, voisins (107), les 3 bancs `notifications/__tests__`, eslint, build ; retirer le WIP ; RENDU du wagon 2 (n°3) à A pour le train 32, option (a) ; (3) fautes : P055-F1 (antraegeZuEntscheiden, logic.js — vérifier si le gel Lot J est levé), PR-dispo-c-06, PR-dispo-f-02, PR-lohn-c-01, V-21, puis les autres de la boîte (bestaetigung sur a/rev-bestaetigung-1111 @931156d66d, pas encore regardée cette reprise). Boîte bus non acquittée.
