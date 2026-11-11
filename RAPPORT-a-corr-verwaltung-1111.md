@@ -7,9 +7,36 @@ Pas de PR, pas de force-push, aucune migration, aucun déploiement.
 
 Tenue par M1.r29a (tiers 1) ; M1.r29b (tiers 2, `m1/r29b-1111`) et M1.r29c (tiers 3, `m1/r29c-1111`) y sont fusionnés chaque heure (merge, jamais rebase). Le texte d'avant (fenêtre « Correctifs verwaltung ») reste plus bas, inchangé.
 
-### POINT D'ARRÊT (r29a)
-- WAGON 1 rendu à la tête de ce commit : tête d'avant `bf91b449df` + fusion du train `origin/coord/train-ecrans-5` @`ac82d59cc9` (merge `fabcfba96`, sans conflit). Aucune ligne de code neuve dans ce wagon.
-- Suite : revue du tiers 1 (fonction, serveur, lenteur, collisions, CSS) ; file ouverte ci-dessous ; fusion horaire de r29b / r29c.
+### POINT D'ARRÊT (r29a) — SAUVEGARDE §8 du 11.11 08:50Z (relève du chef, fenêtre arrêtée)
+- Tête de code : `a6cfe695a` (poussée). Arbre propre, aucun WIP, pas de stash. Le commit de ce rapport vient par-dessus et ne touche aucun code.
+- WAGON 1 rendu à `d62946627` (03:49Z, bus `20261111T034923Z-M1_r29a-M1_chef-revues-tlj7`) : train 29 fusionné, aucune ligne de code neuve.
+- Depuis le wagon 1, trois commits de code du tiers 1 (PAS encore rendus en wagon) : `31a111af6` R29A-1, `567f0856c` R29A-2, `a6cfe695a` R29A-4 (écran) + R29A-5.
+- NON FAIT (à reprendre dans cet ordre) :
+  1. Fusion horaire : `git merge origin/m1/r29b-1111` (@`ae0d57ee59`) puis `git merge origin/m1/r29c-1111` (@`761efeacd3`) — jamais rebase ; rejouer `npx vitest run src/modules/verwaltung src/__tests__/corr-verwaltung-1111 src/__tests__/bugs947/l12/S201-6.test.js`, les lecteurs de FunktionsListe et de BestaetigungenTab, `npm run build` ; puis RENDU WAGON 2.
+  2. Fautes reçues, non traitées (boîte M1.r29a, non acquittées) : tableau « Fautes reçues » ci-dessous.
+  3. Revue du tiers 1 : restent `components/VerwaltungBereich.jsx` (3113 lignes, non relu au-delà des lignes touchées), `RueckwegKnopf.jsx` (double clic avant l'ouverture de la question : non éprouvé), CSS 390/820/1440 et mesures de lenteur (rien de fait). `KundenStammdaten.jsx` et les petits fichiers du tiers : relus, rien de prouvé.
+- Attention §7 : les commits `31a111af6`, `567f0856c`, `a6cfe695a` portent une ligne « Co-Authored-By » avec un nom de modèle (écrits avant de lire la consigne du chef ; déjà poussés : laissés tels quels, aucun force-push). Les commits suivants n'en portent plus.
+
+### Corrigé par r29a (bancs rouges avant, verts après)
+| id | gravité | fichier | obtenu → attendu | commit | banc (`src/__tests__/corr-verwaltung-1111/`) |
+|---|---|---|---|---|---|
+| R29A-1 | majeur | `ablaufBestand.js` ; `components/VerwaltungBereich.jsx:28, 3068` | passe d'échéance trébuchée jamais rejouée dans l'onglet → rejouée au prochain rafraîchissement après 60 s, sans boucle | `31a111af6` | `r29a-ablauf-passe-gestolpert.test.js` (4 rouges → 4 verts) |
+| R29A-2 | majeur | `components/BestaetigungenTab.jsx` | lecture tombée de `state:conf2` / `state:warueck` dite « Keine erfasste Bestätigung / Rückmeldung », tuile à 0 → `LeseFehlerHinweis` + « Erneut laden », tuile « — » | `567f0856c` | `r29a-bestaetigungen-lesefehler.test.jsx` (3 rouges → 4 verts) |
+| R29A-4 (écran) | majeur | `components/FunktionsListe.jsx` | deux postes classent le même homme : le second efface l'ajout du premier → l'écran envoie `basis` | `a6cfe695a` | `r29a-funktionsliste-basis-und-refus.test.js` (navigateur 390×844, 3 rouges → 4 verts) |
+| R29A-5 | mineur | `components/FunktionsListe.jsx` | refus de la porte mesuré 8640 px au-dessus du bouton (30 fiches) → dans la carte cliquée | `a6cfe695a` | le même |
+| R29A-3 | — | `components/BestaetigungenTab.jsx` | RETIRÉE : `r.tag` est déjà la semaine lisible (« 09.11-15.11.2026 ») | — | — |
+
+R29A-4 n'est EFFECTIVE qu'avec la moitié porte (tiers 2) : FAUTE envoyée à M1.r29b (bus `20261111T035659Z-M1_r29a-M1_r29b-lf0f`, banc rouge joint, `funktionenRepository.js:110`). Sans elle, `basis` est ignoré : aucun effet.
+
+Bancs depuis le wagon 1 (codes nus) : verwaltung + corr-verwaltung-1111 + S201-6 + 4 lecteurs de BestaetigungenTab à `567f0856c` → **0** (131 fichiers, 1411 tests) ; les 4 bancs lecteurs de FunktionsListe à `a6cfe695a` → **0** (86 tests) ; eslint des fichiers touchés → **0**. Build NON rejoué depuis `fabcfba96`.
+
+### Fautes reçues (bus), non traitées
+| de | id bus | faute | pour qui |
+|---|---|---|---|
+| M2.p-verw-c | `20261111T041621Z-M2_p-verw-c-M1_r29a-zy28` | PR-verw-c-07 (prio haute) : Schein neuf en collision = 2 entrées Personalakte ; `repository.js:823-854` ; banc sur `m2/p-verw-c-1111` @a785372c31 | tiers 3 (r29c) — à lui passer |
+| A.q-f22b | `20261111T040418Z-A_q-f22b-M1_r29a-yiu8` | F22b eslint : 3 erreurs dans 3 fichiers de verwaltung (dont `__tests__/agenten-szenario-s83-…test.js:57`) | à répartir par tiers (message à lire en entier) |
+| M1.r17b | `20261111T035649Z-M1_r17b-M1_r29a-2dom` | P096-03 : la cloche « Dokument angefordert » ne nomme pas le document ; `repository.js:1364-1366` | tiers 3 (r29c) ; déjà tranchée « refusée » plus bas — r17b la rouvre : au chef de trancher |
+| M2.v09, v10, v11, v14, v15, v16 | 6 INFO « SANS WAGON » | P042, P044, 046, P055-F2, P069-11, P075-1, P076, P079-01 prouvées sur la branche, hors train | couvert par le WAGON 1 |
 
 ### Bancs rejoués (codes nus)
 | quoi | tête | code | chiffres |
@@ -23,16 +50,9 @@ Les « 4977 verts sur 341 fichiers » dits à `ad3cf8a341` n'ont PAS été rejou
 ### Commits de la branche hors `src/modules/verwaltung` (non étendus)
 - `3a0a67f43` — `src/__tests__/bugs947/l12/S201-6.test.js` (2 lignes : le banc épinglait l'ancienne ligne du crayon). Rien dans `src/lib`, `App.jsx`, `styles.js`, `roles.js`, ni dans un autre module.
 
-### File ouverte du tiers 1 (trouvé à la relecture, pas encore corrigé)
-| id | gravité | fichier:ligne | obtenu → attendu |
-|---|---|---|---|
-| R29A-1 | majeur | `ablaufBestand.js:119-126` + `components/VerwaltungBereich.jsx:3067-3068` | une passe d'échéance qui trébuche (lecture, envoi) n'est jamais rejouée dans l'onglet : l'écran retient la signature AVANT la passe → la retenir seulement si la passe est jouée |
-| R29A-2 | majeur | `components/BestaetigungenTab.jsx:44-48, 125-126, 145` | `sGet` ne jette pas : lecture tombée de `state:conf2` / `state:warueck` → « Keine erfasste Bestätigung » affirmé → la forme d'erreur de la maison (`LeseFehlerHinweis`) |
-| R29A-3 | mineur | `components/BestaetigungenTab.jsx:137` | Rückmeldung : « 2026-W45 » brut en titre → jour lisible |
-
-### Tiers 2 et 3
-- M1.r29b : `m1/r29b-1111` @`bf91b449df` (rien de neuf à cette heure). POINT D'ARRÊT : voir `RAPPORT-m1-r29b-1111.md` dès qu'il existe.
-- M1.r29c : `m1/r29c-1111` @`bf91b449df` (rien de neuf à cette heure). POINT D'ARRÊT : voir `RAPPORT-m1-r29c-1111.md` dès qu'il existe.
+### Tiers 2 et 3 (têtes relevées à 08:48Z, NON fusionnées)
+- M1.r29b : `m1/r29b-1111` @`ae0d57ee59` — `7f6aa22c1` (le hook relit après un refus ; fiche de fonctions refusée par le serveur plus dite « bestätigt »), `ae0d57ee5` (« übernehmen » refuse un Nachweis dont le type est au Papierkorb). Aucun `RAPPORT-m1-r29b-1111.md` à cette tête.
+- M1.r29c : `m1/r29c-1111` @`761efeacd3` — porte les deux commits de r29b + `761efeacd` (r29c-01..03 : `repository.js`, `schulungAvis.js`, `schulungPose.js`, 3 bancs). Aucun `RAPPORT-m1-r29c-1111.md` à cette tête.
 
 ---
 
