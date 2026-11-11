@@ -1465,7 +1465,7 @@ export function kraftstoffProBaustelle(fuelreq, {
   }
 
   const passt = (a) => { if (kastenKey && freigabeZieleAusserhalb(a, [{ baustelleKey: kastenKey }]).length) return false;   // 27.10.2026 (Inhaber 3) : libérée pour d'autres chantiers, la demande ne pèse pas sur celui-ci
-    if (schichtPrefix && String(a.schichtId || "").startsWith(schichtPrefix)) return true;
+    if (schichtPrefix && String(a.schichtId || "").startsWith(schichtPrefix)) return true; if (weekTag != null && a.schichtId && !String(a.schichtId).startsWith(`${weekTag}_`)) return belegAnfrageIds.has(a.id);   // P083-F3 : une Anfrage de Schicht ne pèse que sur le Kasten de SA semaine (le canal Tankbeleg reste)
     if (namenSet.size) {
       if (namenSet.has(normName(a.schichtInfo && a.schichtInfo.baustelle))) return true;
       const ziel = normName(a.zielAdresse);
