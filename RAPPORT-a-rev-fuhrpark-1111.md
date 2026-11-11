@@ -50,3 +50,12 @@
 - Bancs après fusion : `npx vitest run src/modules/fuhrpark src/__tests__/rev-fuhrpark-1111 src/__tests__/mod-fuhrpark-1111` → 102 fichiers, 862 tests → 0 ; `npx eslint` mêmes dossiers → 0 (0 erreur, 1 avertissement ancien FuhrparkWaechter.jsx:104).
 - Verrou de lot : `FuhrparkBereich.jsx` figure dans `a/lot-c-sid-1111` et `a/lot-j-geld-sicht-1111` (3 lignes, `BearbeitetGerade`) → non touché avant leur VERDICT.
 - **POINT D'ARRÊT** : wagon rendu à A. Suite : seconde revue — lenteur mesurée, collisions, serveur (RLS, index, N+1), CSS 390/820/1440.
+
+## SAUVEGARDE §8 (11.11, 09:05Z) — arrêt sur ordre de M1.chef-modules (relève inscrite dans annuaire/M1.md)
+- Aucun code modifié depuis le RENDU (@0d1e9b4dda) : rien d'inachevé dans l'arbre.
+- Seconde revue, fait : CSS aux 3 tailles (390×844, 820×1180, 1440×900), profil Administrator, monde local PGlite + vite, 14 véhicules inventés à noms longs — les 11 écrans (fzliste, fzzuord, fzprotokoll, fzpostfach, fzfuehrerschein, fzadac, fzwartung, fzereignis, fzfahrten, fzversicherung, fzkosten) : 0 débordement horizontal, 0 date ISO à l'écran, 0 erreur de page, 0 bouton < 28 px au téléphone. Réserve : à la première passe le clic menu « fzliste » a rendu l'écran TÜV & Wartung (même texte que fzwartung) ; une seconde sonde donne bien « Fahrzeugliste » — l'écran fzliste lui-même n'a donc PAS été mesuré, à refaire.
+- Seconde revue, NON faite : lenteur mesurée, collisions, serveur (RLS, index, N+1) — la lecture a été coupée par la limite d'usage avant tout résultat.
+- Fautes reçues sur le bus, NON traitées, NON acquittées (boîte M1.c-flotte) : PR-verw-c-08 (fiche périmée annule TÜV et statut de l'autre ; dit doublon de P069-09 par …-o362, à vérifier) ; P023-D1 (FuhrparkBereich.jsx:1959/1970/1992/2035, € Kraftstoff lisibles par l'Einsatzleitung, derrière AUS) ; P039-1, 2, 6, 7 (pastille de suppression, Versicherung à rebours, hors ligne, Fahrer sans permis — part fuhrpark).
+- Consigne du chef reçue : lots C et J ne gèlent pas le module ; avant d'écrire un fichier, `git log --oneline <merge-base>..origin/a/lot-c-sid-1111 -- <fichier>` (idem lot J).
+- Commits fa9756f67 et 0d1e9b4dda portent une ligne Co-Authored-By (règle §7) : laissés tels quels, aucun force-push.
+- **POINT D'ARRÊT** : wagon rendu à A (@0d1e9b4dda, VERDICT non reçu). Reprendre par les fautes du bus ci-dessus, puis collisions / serveur / lenteur, puis fzliste aux 3 tailles.
