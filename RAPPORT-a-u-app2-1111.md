@@ -136,8 +136,22 @@ Rouge trouvé hors de mes lignes, déjà rouge sur la base 100b82b46e : src/__te
 
 Preuves du rendu 2 : merge-tree propre sur origin/coord/train-ecrans-5 @ac82d59cc ET origin/a/u-app1-1111 @2d45e5123 ; passe des 4 dossiers : 77 verts, 7 rouges = bancs .rouge voulus non posés (P025-F3, P021-F4 ③, 026-1 ×3, P037-F3, P040-04) ; eslint App.jsx + u-app2-1111 : 0 erreur (1 avertissement l.4492, préexistant) ; build 0 ; Co-Authored-By 0 ; 22520 / 21440 / 1901.
 
-## POINT D'ARRÊT (11.11, après le créneau 2)
+## 8. Créneau 3, 11.11
 
-Créneaux 1 et 2 posés et RENDUS. Jeton App.jsx gardé par A.u-app2.
-Reste dans ma file : P060-F6 (lien ?ort=, 4961 + lecture au montage) · 026-4 (mesurer le coût puis poser) · 026-1 (à la part porte de M1.c-einsatz) · V-19/V-20 (aux parts MA) · P074 part App (15361, AUS + fiche ; alias kastenKarte l.601 posé) · P059-6 (zone Lot C) · S-INDEX-08 (variante de wochenLesen qui lève).
+| Faute | Lignes App.jsx | Banc / preuve |
+|---|---|---|
+| PR-ma-c-05 (M2.p-ma-c) | 20515 (lnLaeuft ref + lnSendet), 20524 (verrou avant le 1er await, levé si l'await échoue), 20530 (levé en fin), 21204 (bouton disabled) | u-app2-1111/pr-ma-c-05-ln-ein-upload (banc de M2 + 2 cas) ; 11 voisins verts. Part Plan.jsx (palette) → propriétaire du module, via M2.p-ma-c |
+| P060-F6 (tranché M1.r16c) | 4948 (?ort= lu une fois au montage, chemin interne seulement, retiré par replaceState), 4961 (lien /?ort=) | u-app2-1111/p060-f6-link-ort ; Playwright local master : /?ort=/plan → /plan/kw45-2026, query retirée ; rechargement → /lage |
+| P074 part App | 15730 (MatTeamMsg derrière interrupteur AUS `material_tagesnachricht_schreibrecht` → kannMaterial) + fiche docs/schalter/material-tagesnachricht-schreibrecht.md | u-app2-1111/p074-tagesnachricht-schalter (AUS inchangé, EIN = droit Material) |
+
+NON posées : 026-4 (casse unterkunft/__tests__/t7-unterkunft-sichtbar-am-plan.test.js ③, motif `{(t.auto||t.uk)&&<span className="wm-zusatz">` ; banc rouge repris) ; 026-1 (épingle einsatzsteuerung, voir §7).
+Preuves : merge-tree propre sur origin/coord/train-ecrans-5 @fddbebab1e (express 30b) ET origin/a/u-app1-1111 @2d45e5123 ; passe des 4 dossiers : 88 verts, 10 rouges = .rouge voulus (P025-F3, P021-F4 ③, 026-1 ×3, 026-4 ×3, P037-F3, P040-04) ; eslint 0 erreur ; build 0 ; Co-Authored-By 0 ; 22520 / 21440 / 1901.
+
+## POINT D'ARRÊT (11.11, après le créneau 3) — file vide côté App.jsx
+
+Créneaux 1, 2, 3 posés et RENDUS. Jeton App.jsx gardé par A.u-app2 (à rendre au chef s'il le demande).
+En attente d'autres propriétaires (je pose la ligne App quand leur part est poussée) : 026-1 (M1.c-einsatz : part porte + épingle l.184) · V-19/V-20 (M1.c-ma1/ma2) · S-INDEX-08 (variante de wochenLesen qui lève, planung.js) · P032-3 (fonte de a/fix-lib-3-1111 ; 6140 zone u-app1) · part serveur PR-gf-c-03 (A).
+À réécrire (fiches qui cassent une épingle d'un autre module) : 026-4, P040-03, P021-F4 ③, P002-8.
+Zone Lot C, laissées à A.u-app1 : P055-F1, P057-2, P025-F1/F2/F4/F7, PR-gf-c-15, P083-F1 reste, P060-F4/F5, P059-6.
+Rouge préexistant hors de mes lignes : bugs947/l15/josan-v2-001 ⑥.
 Écart connu : le commit b145930af (lot 1) porte une ligne Co-Authored-By (poussé, pas de force-push).
