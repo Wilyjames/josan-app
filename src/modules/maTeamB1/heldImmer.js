@@ -51,3 +51,15 @@ export function heldMitFuerDich(held, daten) {
   if (daten.laedt || (daten.fehler && !(daten.n > 0))) return { ...held, offen: 0, ueberfaellig: 0, unbekannt: daten.laedt ? "laedt" : "fehler" };
   return { ...held, offen: daten.n, ueberfaellig: Math.min(Number(daten.ue) || 0, daten.n), unbekannt: null };
 }
+
+// rev-mateam (X3, correctifs antraege 7a7de5daf2) : une Schicht de nuit commencée la VEILLE (22:00-06:00) et pas finie pointe encore
+// après minuit — la carte la prend AVANT celle du jour (avant : à 00:05, « Heute kein Einsatz » ou la Schicht de 07:00, et
+// « Check-in nur am Tag der Schicht »). L'horaire { von, bis } se lit dans `uhrzeit` (« 22:00-06:00 », tiret ou demi-cadratin).
+export function schichtZeit(s) {
+  const m = /(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})/.exec(String((s && s.uhrzeit) || ""));
+  return m ? { von: m[1].padStart(2, "0") + ":" + m[2], bis: m[3].padStart(2, "0") + ":" + m[4] } : null;
+}
+export function laufendeSchicht(schichten, heute = new Date(), { tagFehler, findetStatt, heutige }) {
+  const nacht = (schichten || []).find((s) => s && s.datum && findetStatt(s) && tagFehler(s.datum, heute) !== "" && tagFehler(s.datum, heute, schichtZeit(s)) === "");
+  return nacht || heutige(schichten, heute);
+}

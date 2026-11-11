@@ -9,7 +9,7 @@ import { useMaBaustellen, useMaSchichten, useSchichtUnread, useMeineAbteilungsFa
 import { chatRepository, chatQK } from "../chat/repository.js";
 import { heutigeSchicht } from "../chat/teamHeld.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
-import { schichtStartIso, schonEingecheckt, checkinRef, checkinTagFehler } from "../antraege/logic.js";
+import { schichtStartIso, schonEingecheckt, checkinRef, checkinTagFehler, schichtFindetStatt } from "../antraege/logic.js";
 import { checkinAusfuehren } from "../maHeute/checkin.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
 import { useSakraKanal } from "../ln/hooks.js";
@@ -58,7 +58,7 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
 }
 
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */
-import { heldOhneEinsatz, naechsteSchicht } from "./heldImmer.js";
+import { heldOhneEinsatz, naechsteSchicht, laufendeSchicht, schichtZeit } from "./heldImmer.js";
 
 export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, eigeneLesung = true }) {
   const alleSchichten = useMaSchichten(data, name);
@@ -66,7 +66,7 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, 
   const sa = useSonstigeAntraege();
   const [offen, setOffen] = useState({ n: 0, ue: 0 });
   const [busy, setBusy] = useState(false);
-  const s = useMemo(() => heutigeSchicht(alleSchichten), [alleSchichten]);
+  const s = useMemo(() => laufendeSchicht(alleSchichten, new Date(), { tagFehler: checkinTagFehler, findetStatt: schichtFindetStatt, heutige: heutigeSchicht }), [alleSchichten]);   // rev-mateam X3
   useEffect(() => {
     let tot = false; if (!eigeneLesung) return undefined;   // rev-mateam : Team passe le chiffre de Für dich (heldMitFuerDich) — pas une 2e lecture
     teamLeser(nurLesen).fuerDich()   // M3 : null en Nur-Ansicht → pas de chiffre
@@ -82,7 +82,7 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, 
     if (nurLesen || !ref || busy || !s) return;
     setBusy(true);
     try {
-      await checkinAusfuehren({ sa, me, nurLesen, toast, tagFehler: checkinTagFehler(s.datum),
+      await checkinAusfuehren({ sa, me, nurLesen, toast, tagFehler: checkinTagFehler(s.datum, new Date(), schichtZeit(s)),
         schicht: { ref, startIso: schichtStartIso(s.datum, s.uhrzeit), baustelle: s.baustelle } });
     } finally { setBusy(false); }
   }, [nurLesen, ref, busy, s, sa, me, toast]);
