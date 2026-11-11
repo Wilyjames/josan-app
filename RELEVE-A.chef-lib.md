@@ -235,3 +235,7 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Aucune erreur en prod, même ancienne. Pas de préexistant accepté ; ni borne, ni skip, ni it.fails, ni assertion retirée.
 - Ma part : src/lib + agenten-responsive-planung (modules/datencenter). Fenêtre A.l-zero à ouvrir dès l inventaire d A.t32/chef-train, à la place de revue-b (en pause après son RENDU).
 - perf @c96aae8678 (C4).
+
+## 18:09Z — ZÉRO
+- Ouvertes (sur la prod @ce9a01c266, express) : A.l-refus session_016ocQJXzkyvqtEdeDps9tgd (55 refus permission denied) ; A.l-zero session_016ocQJZmGSRA2VWVNS3oFo3 (n339 ⑮bis, s-index-16, responsive-planung). Prompts : prompts-1111/p-refus.txt, p-zero.txt.
+- En pause : revue-b (RENDU lot 18 attendu), perf (RENDU partiel attendu). Active aussi : q-waechter.
