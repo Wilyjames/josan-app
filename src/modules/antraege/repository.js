@@ -23,7 +23,7 @@ import { betragZahl,
   // nicht mehr hier, sondern im Rechte-Schirm — `logic.js` stellt dieselbe
   // Frage wie der Knopf am Schirm, und sie allein nennt die Schlüssel.
   antragEntscheider, antragGlockenEmpfaenger, antragGlockenId, antragGlockenIds,
-  kreisGlockenId, kreisGlockenIds } from "./logic.js";
+  kreisGlockenId, kreisGlockenIds, checkinPlanName, checkinWort, altTauschVorschuss } from "./logic.js";
 // 04.09.2026 — les portes de RETOUR (voir plus bas). Le droit se lit dans la
 // matrice de la maison, jamais dans une liste recopiée ; le verrou du mois de
 // paie refuse de défaire une coupe dans un mois arrêté.
@@ -49,7 +49,7 @@ import { schichtTorFehler, schichtOrt, schichtLage } from "../../data/schichtTor
 import { deckendeAbwesenheit, einsatzIso } from "../abwesenheit/deckung.js";
 export const CHECKIN_ABWESEND = "Für diesen Tag ist eine Abwesenheit genehmigt — kein Check-in";
 /** AUD-D07-G2-009 — le refus « absence accordée ce jour », ou null. */
-export async function checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId) {
+export async function checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId, name = "") {   // F15 (11.11.2026) : l'Antrag réel ne porte que `name` — on compare aussi le nom (donné par l'écran, sinon lu au plan)
   if (!zuweisungRef || !mitarbeiterId) return null;
   try {
     const lage = await schichtLage(zuweisungRef);
@@ -59,7 +59,7 @@ export async function checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId) {
     let freigaben = null;
     try { const v = await sGet("state:verwaltung", null); freigaben = (v && v.urlaubFreigaben) || null; } catch { freigaben = null; }
     return deckendeAbwesenheit({ antraege: Array.isArray(antraege) ? antraege : [], freigaben,
-      maId: mitarbeiterId, iso: tag }) ? CHECKIN_ABWESEND : null;
+      maId: mitarbeiterId, name: clean(name) || checkinPlanName(lage.week, lage.ort, mitarbeiterId), iso: tag }) ? CHECKIN_ABWESEND : null;
   } catch { return null; }
 }
 
@@ -1556,7 +1556,7 @@ const kv = {
   // ---------- Check-ins ----------
   /** MA « ich bin vor Ort » : am = maintenant (jamais antidaté, comme le
    *  serveur) ; l'écart au début planifié alimente la note (Pünktlichkeit). */
-  async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle }) {
+  async checkinBuchen({ zuweisungRef, mitarbeiterId, startIso, baustelle, mitarbeiterName = "" }) {
     // n°245 — un check-in écrit une PRÉSENCE, et la présence est « die
     // Grundlage der LN-Prüfung » (n°95) : elle entre dans la chaîne qui finit
     // en euros. Sa seule serrure ne peut pas être une condition d'affichage.
@@ -1566,7 +1566,7 @@ const kv = {
     // un Urlaub genehmigt et freigegeben, et le « vor Ort » s'écrivait quand
     // même (présence = base du LN). La porte relit les absences accordées ;
     // le doute ne refuse jamais (lecture ratée → on laisse passer).
-    const abwFehler = await checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId);
+    const abwFehler = await checkinAbwesenheitFehler(zuweisungRef, mitarbeiterId, mitarbeiterName);
     if (abwFehler) throw new Error(abwFehler);
     const S = norm(await sGet(SONSTIGE_KEY, null));
     // « Le check-in n'est pas idempotent, et la note double avec lui » —
@@ -1587,7 +1587,7 @@ const kv = {
       ? S.checkins.find((c) => c.zuweisungRef === zuweisungRef) : null;
     if (schon) return schon;
     const am = jetzt();                                    // horodaté serveur-like
-    const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "puenktlich" };
+    const p = startIso ? puenktlichkeit(am, startIso) : { minuten: 0, stufe: "unbekannt" };   // H1 (11.11.2026) : sans heure de début planifiée, rien n'est mesuré — ni « pünktlich », ni proposition de note
     const neu = {
       id: uid(), zuweisungRef: zuweisungRef || null, mitarbeiterId: mitarbeiterId || null,
       am, startIso: startIso || null, baustelle: clean(baustelle) || null,
@@ -1614,7 +1614,7 @@ const kv = {
     // tard, doit lire de QUEL pointage il s'agit — un « −5, à décider » sans
     // chantier ni date ne se tranche pas, il se reporte. Best-effort inchangé :
     // une note muette n'annule pas un pointage déjà écrit.
-    if (mitarbeiterId && p.stufe !== "zu_frueh" && p.stufe !== "andere_schicht") {   // AUD-D07-G2-009 : trop tôt n'est pas « pünktlich +1 » ; AUD-D15-006 : un pointage d'un autre jour ne propose aucun Notenpunkt
+    if (mitarbeiterId && p.stufe !== "zu_frueh" && p.stufe !== "andere_schicht" && p.stufe !== "unbekannt") {   // AUD-D07-G2-009 : trop tôt n'est pas « pünktlich +1 » ; AUD-D15-006 : un pointage d'un autre jour ne propose aucun Notenpunkt
       try {
         await notationRepository.puenktlichkeitBuchen({
           mitarbeiterId, minutenVerspaetung: p.minuten, refId: neu.id,
@@ -1685,7 +1685,7 @@ const kv = {
       catch { zu = false; }
       if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
     }
-    const p = c.startIso ? puenktlichkeit(neuIso, c.startIso) : { minuten: 0, stufe: "puenktlich" };
+    const p = c.startIso ? puenktlichkeit(neuIso, c.startIso) : { minuten: 0, stufe: "unbekannt" };   // H1
     // Un no-op ne se journalise pas et ne sonne pas (doctrine `durchfuehrung`) :
     // la même heure re-signée n'est pas une décision.
     if (neuIso === c.am) return c;
@@ -1713,7 +1713,7 @@ const kv = {
       try {
         const r = await notationRepository.puenktlichkeitStornieren(checkinId);
         punkteZurueck = (r && r.punkte) || 0;
-        if (p.stufe !== "andere_schicht" && p.stufe !== "zu_frueh") await notationRepository.puenktlichkeitBuchen({   // AUD-D15-006 (+ AUD-D07-G2-009 à la correction)
+        if (p.stufe !== "andere_schicht" && p.stufe !== "zu_frueh" && p.stufe !== "unbekannt") await notationRepository.puenktlichkeitBuchen({   // AUD-D15-006 (+ AUD-D07-G2-009 à la correction)
           mitarbeiterId: c.mitarbeiterId, minutenVerspaetung: p.minuten, refId: checkinId,
           baustelle: c.baustelle, am: neuIso,
         });
@@ -1729,8 +1729,8 @@ const kv = {
       await melde({ an: "ma:" + c.mitarbeiterId, typ: "checkin_korrigiert", prioritaet: "wichtig",
         id: "checkin-korrektur:" + checkinId,
         titel: "Dein Check-in wurde korrigiert",
-        text: `${c.baustelle || "Schicht"}: ${c.minuten > 0 ? `+${c.minuten}′` : "pünktlich"}`
-          + ` → ${p.minuten > 0 ? `+${p.minuten}′` : "pünktlich"} — ${clean(grund)}.`,
+        text: `${c.baustelle || "Schicht"}: ${checkinWort(c.minuten, c.startIso ? c.stufe : "unbekannt")}`
+          + ` → ${checkinWort(p.minuten, p.stufe)} — ${clean(grund)}.`,
         ziel: { tab: "antr" } });
     return neu;
   },
@@ -1860,4 +1860,11 @@ export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
 
   sSet(SONSTIGE_KEY, { antraege, checkins });
   try { queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] }); } catch { /* hors React */ }
+}
+
+/** P095-Q1 (11.11.2026) — lit les anciens Tausch/Vorschuss de state:antraege pour ce profil. N'écrit RIEN ;
+ *  une lecture ratée ou une clef illisible rend une liste vide (la section reste simplement absente). */
+export async function altTauschVorschussLesen(drole) {
+  try { return altTauschVorschuss(await sGet("state:antraege", []), drole); }
+  catch { return []; }
 }

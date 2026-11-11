@@ -13,7 +13,7 @@
 //  l'état frais, et une Krankmeldung déjà posée sur ce jour (ouverte ou
 //  accordée) ne se double pas.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../lib/dates.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import { abwesenheitTor } from "./repository.js";
 
@@ -39,7 +39,7 @@ export async function krankAusDurchfuehrung({ name, maId = null, tag, akteur = n
   await notificationsRepository.sende({ an: "dispo:verwaltung", typ: "krank_aus_durchfuehrung",
     prioritaet: "wichtig", id: "krank-aus-durchfuehrung:" + (angelegt ? neu.id : `${wer}:${t}`),
     titel: "Krank gemeldet (Durchführung) — Krankmeldung klären",
-    text: `${wer}: ${t} — die Schicht ist als „Krank gemeldet“ nicht durchgeführt. `
+    text: `${wer}: ${berlinDatum(t)} — die Schicht ist als „Krank gemeldet“ nicht durchgeführt. `
       + (angelegt ? "Die Krankmeldung wartet auf Bestätigung (erst dann Lohnfortzahlung, AU anfordern)."
         : "Bitte die Krankmeldung erfassen (sie konnte nicht automatisch angelegt werden)."),
     ziel: { view: "antr" } }).catch(() => {});

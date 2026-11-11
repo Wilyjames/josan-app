@@ -21,7 +21,7 @@
 //  Schirm des Moduls schon gelesen hat, wird hier nicht noch einmal geholt,
 //  und jede Entscheidung dort frischt diese Schlange von selbst auf.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { queryClient } from "../../../data/queryClient.js";
 import ModulKopf from "../../gemeinsam/ModulKopf.jsx";
@@ -34,19 +34,20 @@ import {
 } from "../warteschlange.js";
 import { BEREICH_SPEICHER, leseBereich, mzBereichMelden } from "../bereichSignal.js"; import { useQuellen } from "../useAnfragen.js";   // AUD-D05-G2-006 : le Chat se lit à l'ouverture des Nachrichten
 
-export const MZ_BEREICHE = [
+const MZ_BEREICHE = [   // 11.11 (revue) : plus exporté (personne ne l'importe ; react-refresh)
   { id: "anfragen", icon: "inbox", titel: "Anfragen der Mitarbeiter", unter: "Was ein Mitarbeiter von dir erwartet — nach Dringlichkeit, mit einem Klick erledigt.", segs: ["anfragen"] },
   { id: "nachrichten", icon: "chat", titel: "Nachrichten", unter: "Baustellen-Chat, Posteingang der Abteilung, Mitteilungen und Schwarzes Brett.", segs: ["nachrichten"] },
 ];
 const QUELLE_LABEL = { posteingang: "Posteingang", mitteilungen: "Mitteilungen", antraege: "Anträge", sonstige: "Tausch und Vorschuss", kraftstoff: "Kraftstoff", material: "Material", ln: "Leistungsnachweise", unterkunft: "Unterkunft", stellungnahmen: "Stellungnahmen" };
 const REITER_LABEL = { anfragen: "Eine Schlange für alles", nachrichten: "Chat · Posteingang · Brett" };
 
+const KEINE = Object.freeze([]);
 const merkeBereich = (v) => { try { globalThis.localStorage && globalThis.localStorage.setItem(BEREICH_SPEICHER, v); } catch { /* gerätelokal */ } };
 
 // 09.11 · KOMM-12 : les lectures de la file (useQuellen) vivent dans ../useAnfragen.js — Team › Anfragen les lit aussi, sans cet écran.
 
-function kopfSatz(zahlen) {
-  if (!zahlen.gesamt) return tt("Alles beantwortet — niemand wartet.");
+function kopfSatz(zahlen, ungelesen = 0) {   // 11.11 (revue) : n°450 — « Alles beantwortet » seulement quand tout est lu
+  if (!zahlen.gesamt) return ungelesen ? tt("Noch nicht alles gelesen.") : tt("Alles beantwortet — niemand wartet.");
   const teile = [];
   if (zahlen.ungeleseneNachrichten) teile.push(`${zahlen.ungeleseneNachrichten} ${tt(zahlen.ungeleseneNachrichten === 1 ? "ungelesene Nachricht" : "ungelesene Nachrichten")}`);
   if (zahlen.anfragen) teile.push(`${zahlen.anfragen} ${tt(zahlen.anfragen === 1 ? "offene Anfrage" : "offene Anfragen")}`);
@@ -110,30 +111,35 @@ export function Band({ g, onAktion, busy }) {
 export default function MitteilungenZentrale({ data = null, drole = null, ansichten = [], msgs, topics = null, antraege, lnState = null,
   go = null, michId = null, michName = "", schreibRechte = null, toast = null, nurLesen = false, imTeam = false }) {   // imTeam : rendu dans Team › Anfragen (KOMM-11, audit de parité A 09.11) — sans le tableau « N warten »
   const [bereich, setBereichS] = useState(leseBereich);
-  const setBereich = (v) => { setBereichS(v); merkeBereich(v); };
+  const setBereich = (v) => { setBereichS(v); merkeBereich(v); if (v !== "anfragen") setOffen(null); };
   const [art, setArt] = useState("alle");
   const [suche, setSuche] = useState("");
   const [offen, setOffen] = useState(null);   // der beantwortete Faden
   const [marke, setMarke] = useState(0);
   const [busy, setBusy] = useState(false);
-  const mitarbeiter = (data && data.stammdaten && data.stammdaten.mitarbeiter) || [];
-
-  // Die Arten dieses Profils zuerst — die Quellen lesen nur, was gezeigt wird.
-  const artenVorab = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte }).arten, [drole, ansichten, schreibRechte]);
+  const mitarbeiter = (data && data.stammdaten && data.stammdaten.mitarbeiter) || KEINE;
+  const archiviert = useRef(false);   // 11.11 (revue) : un double tap n'archive pas deux fois (le 2e appel finissait en « fehlgeschlagen »)
+  // Die Arten dieses Profils zuerst — die Quellen lesen nur, was gezeigt wird. 11.11 (revue) : le CONTENU de `ansichten`/`topics`
+  //  (`allow` est une liste neuve à chaque rendu de App.jsx) — la file n'est plus refaite à chaque rendu ni à chaque frappe.
+  const ansichtenKey = (ansichten || KEINE).join("|"), topicsKey = Array.isArray(topics) ? topics.join("|") : topics;
+  const artenVorab = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte }).arten, [drole, ansichtenKey, schreibRechte]);   // eslint-disable-line react-hooks/exhaustive-deps
   const quellen = useQuellen({ arten: artenVorab, drole, michId, marke, data, msgs, antraege, lnState });
   const schlange = useMemo(() => anfragenWarteschlange({ drole, ansichten, schreibRechte, quellen, mitarbeiter, topics }),
-    [drole, ansichten, schreibRechte, quellen, mitarbeiter, topics]);   // eslint-disable-line react-hooks/exhaustive-deps
+    [drole, ansichtenKey, schreibRechte, quellen, mitarbeiter, topicsKey]);   // eslint-disable-line react-hooks/exhaustive-deps
   const zahlen = useMemo(() => warteschlangeZahlen(schlange.zeilen), [schlange.zeilen]);
   const artGueltig = art === "alle" || schlange.arten.includes(art) ? art : "alle";
   const sichtbar = useMemo(() => filtereWarteschlange(schlange.zeilen, { art: artGueltig, suche }), [schlange.zeilen, artGueltig, suche]);
   const baender = useMemo(() => gruppiereWarteschlange(sichtbar), [sichtbar]);   // ANFR-1 : « mieux sortiert » — Dringend, Diese Woche, Neu
-  const laedt = schlange.ungelesen.length > 0 && schlange.zeilen.length === 0;
+  // 11.11 (revue) : une lecture EN ÉCHEC n'est pas « en cours » — avant, le squelette restait pour toujours.
+  const kaputt = useMemo(() => schlange.ungelesen.filter((u) => (quellen.fehler || KEINE).includes(u)), [schlange.ungelesen, quellen.fehler]);
+  const laedt = schlange.ungelesen.length > kaputt.length && schlange.zeilen.length === 0;
 
-  useEffect(() => { if (bereich !== "anfragen") setOffen(null); }, [bereich]);
+  // 11.11 (revue) : le Faden se referme dans setBereich (seule voie qui change le Bereich), plus par un effet.
   useEffect(() => { mzBereichMelden(bereich); }, [bereich]);   // AUD-D05-G2-006 (04.11.2026) : voir bereichSignal.js
   useEffect(() => () => mzBereichMelden(null), []);
 
   const auffrischen = () => { setMarke((m) => m + 1); queryClient.invalidateQueries({ queryKey: ["chat-abt-buero"] }); };
+  const erneut = () => { auffrischen(); queryClient.refetchQueries({ type: "active", predicate: (q) => q.state.status === "error" }); };
   const zuNachrichten = () => {
     setBereich("nachrichten");
     try { globalThis.requestAnimationFrame && globalThis.requestAnimationFrame(() => {
@@ -146,24 +152,25 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
     if (a.id === "nachrichten") { zuNachrichten(); return; }
     if (a.id === "archivieren" && z.faden) {
       // derselbe Ruf wie der Posteingang (DispoPosteingang#archiviere)
-      setBusy(true);
+      if (archiviert.current) return;
+      archiviert.current = true; setBusy(true);
       try {
         await chatRepository.archivieren(z.faden.konvId, { akteur: michName, drole });
         auffrischen();
         if (toast) toast(tt("Unterhaltung archiviert"));
       } catch (e) { console.warn("[mitteilungen] archivieren", e); if (toast) toast(tt("Archivieren fehlgeschlagen"), "err"); }
-      finally { setBusy(false); }
+      finally { archiviert.current = false; setBusy(false); }
       return;
     }
     const ziel = a.ziel || (z.ziel && z.ziel.view);
     if (ziel === "msgs") { zuNachrichten(); return; }
     if (ziel && typeof go === "function") {
-      const ok = go(ziel, z.ziel && z.ziel.anker ? { anker: z.ziel.anker } : undefined);
-      if (!ok && toast) toast(tt("Dieser Schirm ist für dein Profil nicht freigegeben."), "warn");
+      go(ziel, z.ziel && z.ziel.anker ? { anker: z.ziel.anker } : undefined);
+      // 11.11 (revue) : go() nomme lui-même un refus (toast + Verlauf, App.jsx) — plus de second toast.
     }
   };
 
-  const satz = kopfSatz(zahlen);
+  const satz = kopfSatz(zahlen, schlange.ungelesen.length);
   // ANFR-1 : eine Reihe statt zweier — eine Art ohne Anfrage steht nicht im Weg
   // (sie kommt zurück, sobald sie wieder etwas hat) ; die gewählte bleibt immer sichtbar.
   const chips = [{ id: "alle", label: "Alle", n: zahlen.gesamt }, ...schlange.arten.map((a) => ({ id: a, label: ARTEN[a].label, n: zahlen.jeArt[a] || 0, ic: ARTEN[a].ic }))]
@@ -221,6 +228,12 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
             <div className="mz-baender">
               {baender.map((g) => <Band key={g.id} g={g} onAktion={onAktion} busy={busy} />)}
             </div>
+          ) : kaputt.length && !suche && artGueltig === "alle" ? (
+            <div className="mz-leer" role="status" data-anker="mitteilungen.nicht-geladen">
+              <b>{tt("Nicht geladen")}: {kaputt.map((u) => tt(QUELLE_LABEL[u] || u)).join(", ")}</b>
+              <span>{tt("Ohne diese Quellen lässt sich nicht sagen, ob jemand wartet.")}</span>
+              <button type="button" className="mz-btn mz-btn-leise" onClick={erneut}>{tt("Erneut laden")}</button>
+            </div>
           ) : (
             <div className="mz-leer" role="status">
               <span className="mz-leer-zeichen" aria-hidden="true">✓</span>
@@ -229,8 +242,10 @@ export default function MitteilungenZentrale({ data = null, drole = null, ansich
               {(suche || artGueltig !== "alle") && <button type="button" className="mz-btn mz-btn-leise" onClick={() => { setSuche(""); setArt("alle"); }}>{tt("Alle zeigen")}</button>}
             </div>
           )}
-          {schlange.ungelesen.length > 0 && !laedt && (
-            <p className="mz-hinweis" role="status">{tt("Noch nicht gelesen")}: {schlange.ungelesen.map((u) => tt(QUELLE_LABEL[u] || u)).join(", ")}</p>)}
+          {schlange.ungelesen.length > kaputt.length && !laedt && (
+            <p className="mz-hinweis" role="status">{tt("Noch nicht gelesen")}: {schlange.ungelesen.filter((u) => !kaputt.includes(u)).map((u) => tt(QUELLE_LABEL[u] || u)).join(", ")}</p>)}
+          {kaputt.length > 0 && (baender.length > 0 || suche || artGueltig !== "alle") && (
+            <p className="mz-hinweis" role="status">{tt("Nicht geladen")}: {kaputt.map((u) => tt(QUELLE_LABEL[u] || u)).join(", ")} · <button type="button" className="mz-btn mz-btn-leise" onClick={erneut}>{tt("Erneut laden")}</button></p>)}
           {!schlange.arten.length && <p className="mz-hinweis">{tt("Für dieses Profil ist keine Anfrage-Quelle freigegeben.")}</p>}
         </div>
       ))}
