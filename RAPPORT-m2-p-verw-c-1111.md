@@ -131,3 +131,16 @@ Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ
 - `verw-c-09-offline-rejeu-doppelte-bestaetigung.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
 - `verw-c-10-fg-fahrzeug-veraltete-liste.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `verw-c-08-fahrzeug-fiche.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {"faute":"PR-verw-c-08","ecran":"Fuhrpark › Fahrzeugliste","double_clic_vehicules":1,"tuev_final":null,"tuev_attendu":"2028-12-01","toast_A":"","hors_127":0}
+
+## Rejeu au EXPRESS 31e en prod (@391e5d4592) — par le chef M2.chef-profils, 13:58Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 10, verts : 0, bancs cassés : 0.
+- `verw-c-01-inventar-bestand-letzter-gewinnt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-02-baustellen-ausgabe-wiederholt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-03-foto-loeschen-kreuzt-verschieben.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-04-foto-wiederherstellen-kollision.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-05-miete-zweimal-kassiert.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-06-07-kollision-zweite-taste.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed (2)
+- `verw-c-08-fahrzeug-fiche-letzter-gewinnt.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-09-offline-rejeu-doppelte-bestaetigung.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-10-fg-fahrzeug-veraltete-liste.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `verw-c-08-fahrzeug-fiche.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"faute":"PR-verw-c-08","ecran":"Fuhrpark › Fahrzeugliste","double_clic_vehicules":1,"tuev_final":null,"tuev_attendu":"2028-12-01","toast_A":"","hors_127":0}
