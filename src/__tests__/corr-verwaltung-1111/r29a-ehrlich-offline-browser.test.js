@@ -131,3 +131,41 @@ describe("R29A-11 · Schulungen, Kosten, Medizin, PSA : non lu ≠ vide", () => 
     }
   }, 240000);
 });
+
+//  R29A-12 — n°7 de la revue : Dokumenttyp (enregistrer, retirer), Urlaubskonto, PSA (article,
+//  commande, livraison, retraits) disaient leur succès sans la garde ; et un double tap sur
+//  « Speichern » d'un type NEUF disait « ✓ gespeichert » puis « Dokumenttyp bereits vorhanden ».
+describe("R29A-12 · Dokumenttyp, Urlaubskonto, PSA", () => {
+  it("source : les huit mots de succès passent par la garde", () => {
+    const zeilen = readFileSync(path.join(WURZEL, "src/modules/verwaltung/components/VerwaltungBereich.jsx"), "utf8").split("\n");
+    for (const w of ['"Dokumenttyp gespeichert"', '"Dokumenttyp entfernt — im Papierkorb"', '"Urlaubskonto gespeichert"', '"PSA-Artikel gespeichert"',
+      '"PSA-Artikel entfernt — im Papierkorb"', '"Bestellung gespeichert"', '"Geliefert — Bestand & Kosten gebucht"', '"Bestellung entfernt — im Papierkorb"']) {
+      const z = zeilen.filter((l) => l.includes(w));
+      expect(z.length, w).toBeGreaterThan(0);
+      for (const l of z) expect(/sagErfolg|ehrlichMelden/.test(l), w + " : " + l.trim().slice(0, 120)).toBe(true);
+    }
+  });
+  it("double tap sur « Speichern » d'un type neuf : un seul message, aucun « bereits vorhanden »", async () => {
+    const { page, fehler } = await oeffnen("dokumente");
+    await page.getByRole("button", { name: "＋ Typ" }).first().click();
+    await page.locator("label", { hasText: "Name" }).locator("input.inp").first().fill("Probeschein Doppeltipp");
+    const knopf = page.locator("button.btn-prim.fp-einst-btn", { hasText: "Speichern" }).first();
+    await knopf.evaluate((b) => { b.click(); b.click(); });
+    await page.waitForTimeout(1500);
+    const t = (await toasts(page)).map((x) => x.t);
+    expect(t.join("|")).not.toContain("bereits vorhanden");
+    expect(t.filter((x) => x.includes("Dokumenttyp gespeichert")).length).toBe(1);
+    expect(fehler).toEqual([]);
+    await page.close();
+  }, 180000);
+});
+
+//  R29A-13 — le journal des accès médicaux datait chaque ouverture dans le fuseau de l'APPAREIL
+//  (`toLocaleString(activeLocale())`) : un poste réglé ailleurs décalait l'heure d'un accès Art. 9.
+describe("R29A-13 · Zugriffe médicaux à l'heure de Berlin", () => {
+  it("source : la cellule « Zeitpunkt » passe par berlinZeit", () => {
+    const zeile = readFileSync(path.join(WURZEL, "src/modules/verwaltung/components/VerwaltungBereich.jsx"), "utf8").split("\n").find((l) => l.includes('data-lbl={tt("Zeitpunkt")}'));
+    expect(zeile).toContain("berlinZeit(z.ts)");
+    expect(zeile).not.toContain("toLocaleString");
+  });
+});

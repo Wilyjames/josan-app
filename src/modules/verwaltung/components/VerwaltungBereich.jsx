@@ -12,7 +12,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
-import { tt, activeLocale } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js";   // H3 : un abandon du montage se dit
+import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js";
 import { dateLabel, berlinZeit, isoDay, heuteIso } from "../../../lib/dates.js"; import { FS_TYP_ID } from "../../../lib/befaehigungen.js"; import { FuehrerscheinFelder, EingereichteNachweise } from "../BefaehigungFelder.jsx";
 import { clean, euro, prozent } from "../../../lib/format.js";
@@ -672,15 +672,15 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId, einstellung
 // ============================================================
 export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle = "", darfRueckweg = false }) {
   const regel = dokumentRegel(einstellungen), wacheFehler = useSchreibWache("verwaltung", "dokumentTypSpeichern");
-  const [form, setForm] = useState(null); // null | {id?,name,kategorie,pflicht}
+  const [form, setForm] = useState(null); const typLaeuft = useRef(false); // null | {id?,name,kategorie,pflicht}
   const korb = vw.dokumentTypenPapierkorb || [];
 
-  const speichern = async () => {
-    try {
+  const speichern = async () => { if (typLaeuft.current) return; typLaeuft.current = true;   // R29A-12 : le second tap ne repart pas (« bereits vorhanden » après « ✓ »)
+    const vorher = stempelNehmen(); try {
       await vw.dokumentTypSpeichern(form);
-      toast && toast("✓ " + tt("Dokumenttyp gespeichert"));
+      if (!ehrlichMelden(vorher, toast, "✓ " + tt("Dokumenttyp gespeichert"))) return;
       setForm(null);
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+    } catch (e) { toast && toast(tt(e.message), "err"); } finally { typLaeuft.current = false; }
   };
 
   // n°402 (K-0151) : deux clics coup sur coup lisaient le même `t` capturé
@@ -736,9 +736,9 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("In den Papierkorb") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
-    try {
+    const vorher = stempelNehmen(); try {
       await vw.dokumentTypLoeschen(t.id, akteur || tt("Verwaltung"), String(a.text).trim());
-      toast && toast("🗑 " + tt("Dokumenttyp entfernt — im Papierkorb"));
+      ehrlichMelden(vorher, toast, "🗑 " + tt("Dokumenttyp entfernt — im Papierkorb"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -1892,7 +1892,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   // `verlaufAkteur()` quelques lignes plus haut pour le Verfall.
   const speichern = async (maId) => {
     const akteur = (verlaufAkteur() && verlaufAkteur().name) || null;
-    try {
+    const vorher = stempelNehmen(); try {
       await vw.urlaubSpeichern(maId, {
         anspruch: anspruchZumSpeichern(entwurf.anspruch, entwurf.std), genommen: zahl(entwurf.genommen) ?? 0,
         uebertrag: zahl(entwurf.uebertrag) ?? 0, jahr: +entwurf.jahr || now.getFullYear(),
@@ -1900,7 +1900,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         // différence, et n'écrase donc pas ce qui a bougé entre-temps.
         basis: entwurf.basis || null,
       }, akteur);
-      toast && toast("✓ " + tt("Urlaubskonto gespeichert"));
+      if (!ehrlichMelden(vorher, toast, "✓ " + tt("Urlaubskonto gespeichert"))) return;
       setEdit(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -2671,7 +2671,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
               <tbody>
                 {vw.medizinischZugriffe.map((z) => (
                   <tr key={z.id}>
-                    <td data-lbl={tt("Zeitpunkt")}>{new Date(z.ts).toLocaleString(activeLocale())}</td>
+                    <td data-lbl={tt("Zeitpunkt")}>{berlinZeit(z.ts)}</td>{/* R29A-13 : l'heure de la maison (Berlin), pas celle de l'appareil */}
                     <td data-lbl={tt("Mitarbeiter")}>{medById.get(z.mitarbeiterId) || (z.mitarbeiterId + " · " + tt("nicht mehr vorhanden"))}</td>
                     <td data-lbl={tt("Zugriff durch")}>{werWort(z.akteur)}</td>
                   </tr>
@@ -2710,9 +2710,9 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
   const psaRuf = () => (psaRufRef.current = psaRufRef.current
     || neuerRuf());
   const artSpeichern = async () => {
-    try { await vw.psaArtikelSpeichern({ ...artForm, clientRequestId: psaRuf() });
+    const vorher = stempelNehmen(); try { await vw.psaArtikelSpeichern({ ...artForm, clientRequestId: psaRuf() });
       psaRufRef.current = null;
-      toast && toast("✓ " + tt("PSA-Artikel gespeichert")); setArtForm(null); }
+      if (ehrlichMelden(vorher, toast, "✓ " + tt("PSA-Artikel gespeichert"))) setArtForm(null); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const artLoeschen = async (id) => {
@@ -2727,20 +2727,20 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("In den Papierkorb") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
-    try {
+    const vorher = stempelNehmen(); try {
       await vw.psaArtikelLoeschen(id, { grund: String(a.text).trim(), akteur });
-      toast && toast(tt("PSA-Artikel entfernt — im Papierkorb"));
+      ehrlichMelden(vorher, toast, tt("PSA-Artikel entfernt — im Papierkorb"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestRufRef = useRef(null); const bestSpeichern = async () => {   // 29.10.2026 · K4-PLUS — la clef de cet envoi (D-IDEM, forme (a), comme `psaRuf`) : frappée au premier clic, gardée jusqu'au succès ; un double clic ou un nouvel essai repart avec la MÊME clef
-    try { await vw.psaBestellungSpeichern({ ...bestForm, betrag: zahl(bestForm.betrag), clientRequestId: bestForm.id ? null : (bestRufRef.current = bestRufRef.current || neuerRuf()) }); bestRufRef.current = null; toast && toast("✓ " + tt("Bestellung gespeichert")); setBestForm(null); }
+    const vorher = stempelNehmen(); try { await vw.psaBestellungSpeichern({ ...bestForm, betrag: zahl(bestForm.betrag), clientRequestId: bestForm.id ? null : (bestRufRef.current = bestRufRef.current || neuerRuf()) }); bestRufRef.current = null; if (ehrlichMelden(vorher, toast, "✓ " + tt("Bestellung gespeichert"))) setBestForm(null); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestLiefern = async (b) => {
     if (!await frage({ titel: tt("Bestellung als geliefert buchen?"), gefahr: false,
       details: tt("Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung)."),
       okLabel: tt("Buchen") })) return;
-    try { await vw.psaBestellungLiefern(b.id); toast && toast("✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
+    const vorher = stempelNehmen(); try { await vw.psaBestellungLiefern(b.id); ehrlichMelden(vorher, toast, "✓ " + tt("Geliefert — Bestand & Kosten gebucht")); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const bestLoeschen = async (id) => {
@@ -2756,9 +2756,9 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
       okLabel: tt("In den Papierkorb") });
     if (!a || !a.ok || !String(a.text || "").trim()) return;
-    try {
+    const vorher = stempelNehmen(); try {
       await vw.psaBestellungLoeschen(id, { grund: String(a.text).trim(), akteur });
-      toast && toast(tt("Bestellung entfernt — im Papierkorb"));
+      ehrlichMelden(vorher, toast, tt("Bestellung entfernt — im Papierkorb"));
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
