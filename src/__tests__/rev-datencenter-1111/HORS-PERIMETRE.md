@@ -32,3 +32,13 @@ Le banc appelle `zusammenstellen({ …, art: "jahr", datum: "2026", jetzt: new D
 (au 11.11.2026 l'année contient 45 055,22 € de coûts de plus que lors de l'écriture du banc).
 Correction à trancher par la fenêtre dokumentation : soit `jetzt` fixé à la fin de la campagne dans le banc (si les coûts
 courants jusqu'à « aujourd'hui » sont voulus), soit la somme Kosten bornée aux Schichten/Belege de la période (si non).
+
+## H5 — `src/legacy/App.jsx` `menueWeltBau` (l.4524-4574) — part App.jsx de 086 P086-1 (lot C)
+La coque ne pose jamais la source `dokumentAuffaelligkeiten` : la Lage de tout profil autre que la GF dit
+« Auffälligkeit in den Dokumenten des Datencenters — nicht gemessen » pour toujours.
+Part datencenter livrée (rev-datencenter 17) : `useDokumentAuffaelligkeiten(weeks, { aktiv })`.
+Correction App.jsx (remplacement ligne pour ligne) : près de `pflichtMenue` (l.4493), ajouter sur la même ligne
+`const dokVeilleMenue = useDokumentAuffaelligkeiten(data.weeks || [], { aktiv: brauchtQuelle(drole, ["dokumentAuffaelligkeiten"]) });`
+(+ son import sur la ligne d'import l.431), et dans l'objet du monde (l.4559) `dokumentAuffaelligkeiten: dokVeilleMenue,`.
+Le banc navigateur `src/__tests__/parcours-086-1111/lage-dokument-auffaelligkeit-browser.rouge.test.js` ne verdit qu'avec cette part :
+il n'est pas repris ici (il resterait rouge).
