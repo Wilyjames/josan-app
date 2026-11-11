@@ -80,3 +80,15 @@ Fenêtre archivée (quota de sessions du compte M2) ; rejeu fait par le chef sur
 Train 30 rejoué (9/9 fichiers vitest rouges). Attend le train suivant (31).
 
 Passage 2 fini, attend le train suivant. À chaque INFO « TRAIN n en prod » : `git merge` (jamais rebase), rejouer les 9 bancs + la sonde 08, repasser les écrans touchés.
+
+## Rejeu au TRAIN 31 (candidate @40295b7045) (prod @d39850566f) — par le chef M2.chef-profils, 11:39Z
+Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC. Rouges : 9, verts : 0.
+- `verw-c-01-inventar-bestand-letzter-gewinnt.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-02-baustellen-ausgabe-wiederholt.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-03-foto-loeschen-kreuzt-verschieben.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-04-foto-wiederherstellen-kollision.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-05-miete-zweimal-kassiert.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-06-07-kollision-zweite-taste.rouge.test.js` : code 1, rouge ; Tests 2 failed (2)
+- `verw-c-08-fahrzeug-fiche-letzter-gewinnt.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-09-offline-rejeu-doppelte-bestaetigung.rouge.test.js` : code 1, rouge ; Tests 1 failed (1)
+- `verw-c-10-fg-fahrzeug-veraltete-liste.rouge.test.js` : code 1, rouge ; Tests 1 failed | 1 passed (2)
