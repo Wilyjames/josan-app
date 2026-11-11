@@ -1,0 +1,52 @@
+{
+ "rolle": "material",
+ "breite": 390,
+ "wann": "2026-11-11T09:11:13.415Z",
+ "funde": [
+  {
+   "wo": "material",
+   "oeffner": "Neue Rückgaben von Mitarbeitern (0) ▾",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "material",
+   "oeffner": "+ Material",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "material",
+   "oeffner": "+ Material",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "todos",
+   "oeffner": "＋ Aufgabe",
+   "dialog": "",
+   "speichern": "Hinzufügen",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Titel ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "todos",
+   "oeffner": "＋ Bericht",
+   "dialog": "",
+   "speichern": "Senden",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Titel ist Pflicht",
+    "Titel ist Pflicht"
+   ],
+   "dialogDanach": ""
+  }
+ ],
+ "konsole": [],
+ "fehler": []
+}

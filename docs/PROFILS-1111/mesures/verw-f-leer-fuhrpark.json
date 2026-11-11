@@ -1,0 +1,46 @@
+{
+ "rolle": "fuhrpark",
+ "breite": 390,
+ "wann": "2026-11-11T09:10:37.811Z",
+ "funde": [
+  {
+   "wo": "fzereignis",
+   "oeffner": "＋ Ereignis",
+   "dialog": "",
+   "speichern": "Speichern",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Beschreibung ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "fzversicherung",
+   "oeffner": "＋ Versicherung",
+   "dialog": "",
+   "speichern": "Speichern",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Versicherungsnummer ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "fzkosten",
+   "oeffner": "＋ Kfz-Kosten",
+   "dialog": "",
+   "speichern": "Speichern",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Versicherungsnummer ist Pflicht",
+    "Betrag ist Pflicht"
+   ],
+   "dialogDanach": ""
+  }
+ ],
+ "konsole": [],
+ "fehler": []
+}

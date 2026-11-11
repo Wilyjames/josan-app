@@ -6,7 +6,9 @@ Branche `m2/p-verw-f-1111`, partie de `2a8b95bc09` (arbre fondu du train 30). Lo
 - Outils neufs (`scripts/profils-1111/verw-f-*.mjs`) : démon du monde local, session par rôle, mesure CSS, tour, résumé, scénario.
 - Tour 1 — ouverture de chaque entrée de menu : 3 rôles × 3 tailles (390 / 820 / 1440) = 9 passes, 66 écrans × 3 tailles. Relevés : `docs/PROFILS-1111/mesures/verw-f-tour-*.json`.
   Résultat : aucun débordement horizontal, aucun élément hors écran, aucune erreur d'app (les seuls 4xx sont des limites du banc : papierkorb `daten->>vorlage`, fonction edge admin-accounts absente).
-- Jeu en profondeur (formulaires, onglets internes, droits) : EN COURS, un rôle par monde local.
+- Jeu en profondeur (reprise 11.11, fenêtre relancée) : FINI. Argent/paie par rôle et par onglet (verw-f-geld), formulaires vides de tous les écrans (verw-f-leer), scénarios Mietmaterial (390/820/1440) et Fuhrpark (verw-f-miete, verw-f-fz). Aucune faute neuve ; détail et raisons : docs/PROFILS-1111/verw-f.md.
+- Mietmaterial vs DECISION M1 : point 1 tenu ; points 2 (Kaution offen/erstattet) et 3 (fin = plan/archive, « nicht mehr im Plan ») pas encore dans l'arbre du train 30 (constat, livraison chez M1.c-material).
+- Observation serveur (non prouvée hors banc) : la projection de lecture de app:stammdaten ne retire pas `loehne` ; en prod le blob n'en porte plus (n°370). Dite au chef.
 
 ## Écrans joués (ouverture ✔ ; profondeur : voir docs/PROFILS-1111/verw-f.md quand il sera écrit)
 | rôle | écrans du menu | 390 | 820 | 1440 |
@@ -28,7 +30,7 @@ Branche `m2/p-verw-f-1111`, partie de `2a8b95bc09` (arbre fondu du train 30). Lo
 - Le premier commit de la branche porte une ligne « Co-Authored-By » avec un nom de modèle (ajout automatique) ; retirée dès le commit 2 (PROTOCOLE §7), pas de réécriture d'historique (pas de force-push).
 
 ## POINT D'ARRÊT
-Tour d'ouverture fini, PR-verw-f-01 routée. En cours : jeu en profondeur des trois rôles ; puis bancs `.rouge` et routage des fautes trouvées, puis `docs/PROFILS-1111/verw-f.md`.
+Passage 1 fini, attend le train suivant. Pas de passage 3 (jauge d'usage). Au prochain « TRAIN n en prod » : git merge, rejouer le banc .rouge PR-verw-f-01 et les sondes miete/fz/leer.
 
 ## Règle anti-doublon (chef, 04:12Z)
 Une règle de styles.js, d'App.jsx ou de src/lib est GLOBALE. Avant tout RENDU vers un fichier partagé : `bus.mjs suivi --moi M2 --n 200 | grep <mot>` ; déjà signalée par une fenêtre M2 → pas de fiche, je note « = n° existant ». Déjà connues : champs < 16 px = PR-tl-f-01 ; texte en slate2 (dont « Datum wählen », contraste 2,64) = PR-tl-f-02.

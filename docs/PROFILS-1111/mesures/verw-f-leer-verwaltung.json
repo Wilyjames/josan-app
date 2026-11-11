@@ -1,0 +1,155 @@
+{
+ "rolle": "verwaltung",
+ "breite": 1440,
+ "wann": "2026-11-11T09:04:42.930Z",
+ "funde": [
+  {
+   "wo": "antr",
+   "oeffner": "☎ Abwesenheit erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "dokumente",
+   "oeffner": "＋ Typ",
+   "dialog": "",
+   "speichern": "Speichern",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Name ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "schulungen",
+   "oeffner": "＋ Schulung",
+   "dialog": "",
+   "speichern": "Speichern",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Name ist Pflicht",
+    "Thema ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "kosten",
+   "oeffner": "＋ Kostenposition",
+   "dialog": "",
+   "speichern": "Speichern",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Betrag ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "psakleidung",
+   "oeffner": "＋ PSA-Artikel",
+   "dialog": "",
+   "speichern": "Speichern",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Betrag ist Pflicht",
+    "Bezeichnung ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "psakleidung",
+   "oeffner": "＋ Bestellung",
+   "dialog": "",
+   "speichern": "Speichern",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Bezeichnung ist Pflicht",
+    "Bezeichnung ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "medizinisch",
+   "oeffner": "＋ Hochladen",
+   "dialog": "",
+   "speichern": "Speichern",
+   "knopf": "grau",
+   "schreib": [],
+   "meldung": [
+    "Bezeichnung ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "stamm",
+   "oeffner": "＋ Stufe hinzufügen",
+   "dialog": "",
+   "speichern": "Übernehmen",
+   "knopf": "ok",
+   "schreib": [
+    "200 PATCH app_state?key=eq.state%3Averwaltung&version=eq.2&select=vers",
+    "200 PATCH app_state?key=eq.state%3Anotifv2&version=eq.1&select=version",
+    "200 POST rpc/push_kette_bereit"
+   ],
+   "meldung": [
+    "Dieser Bereich konnte nicht geladen werden. (HTTP 404)",
+    "✓ Funktion übernommen"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "stamm",
+   "oeffner": "+ Mitarbeiter",
+   "dialog": "",
+   "speichern": "Übernehmen",
+   "knopf": "ok",
+   "schreib": [
+    "200 PATCH app_state?key=eq.state%3Averwaltung&version=eq.3&select=vers",
+    "200 PATCH app_state?key=eq.state%3Anotifv2&version=eq.2&select=version"
+   ],
+   "meldung": [
+    "Keine Berechtigung — diese Änderung an app:stammdaten gehört nicht zum eigenen Schreibbereich",
+    "✓ Funktion übernommen"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "stamm",
+   "oeffner": "+ Büro-Mitarbeiter",
+   "dialog": "",
+   "speichern": "Anlegen",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Name ist Pflicht",
+    "Keine Berechtigung — diese Änderung an app:stammdaten gehört nicht zum eigenen Schreibbereich",
+    "Name ist Pflicht"
+   ],
+   "dialogDanach": ""
+  },
+  {
+   "wo": "stamm",
+   "oeffner": "+ Mitarbeiter",
+   "dialog": "",
+   "speichern": "Anlegen",
+   "knopf": "ok",
+   "schreib": [],
+   "meldung": [
+    "Name ist Pflicht",
+    "Name ist Pflicht",
+    "Name ist Pflicht"
+   ],
+   "dialogDanach": ""
+  }
+ ],
+ "konsole": [
+  "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+ ],
+ "fehler": []
+}
