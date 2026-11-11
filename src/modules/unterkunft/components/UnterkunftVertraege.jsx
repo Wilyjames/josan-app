@@ -159,7 +159,17 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
       toast && toast(fehler, "err");
     }
     try {
-      await unterkunftZahlungRepository.erfassen(z.id, { betrag: +betrag }, akteur);
+      // PR-verw-c-05 : l'Ist AFFICHÉ part avec le geste ; une échéance soldée
+      // demande une confirmation nommée au lieu d'encaisser en silence.
+      const basis = { betrag: +betrag, erwartetIst: +z.betragIst || 0 };
+      try { await unterkunftZahlungRepository.erfassen(z.id, basis, akteur); }
+      catch (e) {
+        if (!e || e.code !== "bereits_bezahlt") throw e;
+        const b = await frage({ titel: tt("Bereits bezahlt — trotzdem erfassen?"), text: `${z.monat || ""} · ${tt("Überzahlung")}`,
+          okLabel: tt("Trotzdem erfassen") });
+        if (!b || !b.ok) return;
+        await unterkunftZahlungRepository.erfassen(z.id, { ...basis, ueberzahlungBestaetigt: true }, akteur);
+      }
       toast && toast(tt("Zahlung erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };

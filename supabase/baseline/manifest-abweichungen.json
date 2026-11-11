@@ -26,6 +26,10 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
+    "20261111106200": [
+      "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
+      "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    ],
     "20261111109000": [],
     "20261111109100": [
       "funktion:geld_sicht_abgleich_trg()",

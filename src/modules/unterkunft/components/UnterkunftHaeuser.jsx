@@ -383,8 +383,20 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       const haus = unterkuenfte.find((x) => x.id === zahlung.unterkunftId);
       const faellig = faelligkeitFuerMonat(haus, zahlung.monat, zahlungen);
       if (!zahlungRufRef.current) zahlungRufRef.current = neuerZahlungsRuf(); const ruf = zahlungRufRef.current; const verteilt = zahlungTeileFuer(zahlungTeileRef.current, ruf, zahlungen, zahlung.unterkunftId, zahlung.monat, +zahlung.betrag); zahlungTeileRef.current = verteilt.cache; const teile = verteilt.teile;   // MOD-1111 ; REV-1111 : le montant corrigé refait la répartition
-      if (faellig && teile.some((t) => t.id !== faellig.id)) for (const t of teile) await unterkunftZahlungRepository.erfassen(t.id, { betrag: t.betrag, clientRequestId: ruf + ":" + t.id }, akteur); else if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id,
-        { betrag: +zahlung.betrag, clientRequestId: zahlungRufRef.current }, akteur);
+      // PR-verw-c-05 : l'Ist AFFICHÉ part avec chaque versement ; une échéance
+      // soldée demande une confirmation nommée au lieu d'encaisser en silence.
+      const einzahlen = async (zid, betrag, rufKey) => {
+        const basis = { betrag, clientRequestId: rufKey, erwartetIst: +((zahlungen || []).find((x) => x && x.id === zid) || {}).betragIst || 0 };
+        try { await unterkunftZahlungRepository.erfassen(zid, basis, akteur); }
+        catch (e) {
+          if (!e || e.code !== "bereits_bezahlt") throw e;
+          const b = await frage({ titel: tt("Bereits bezahlt — trotzdem erfassen?"), text: `${datumDe(zahlung.monat)} · ${tt("Überzahlung")}`,
+            okLabel: tt("Trotzdem erfassen") });
+          if (!b || !b.ok) { const s = new Error(tt("Nicht erfasst.")); s.still = true; throw s; }
+          await unterkunftZahlungRepository.erfassen(zid, { ...basis, ueberzahlungBestaetigt: true }, akteur);
+        }
+      };
+      if (faellig && teile.some((t) => t.id !== faellig.id)) for (const t of teile) await einzahlen(t.id, t.betrag, ruf + ":" + t.id); else if (faellig) await einzahlen(faellig.id, +zahlung.betrag, zahlungRufRef.current);
       else await unterkunftRepository.zahlungErfassen(zahlung.unterkunftId,
         { monat: zahlung.monat, betrag: zahlung.betrag,
           clientRequestId: zahlungRufRef.current }, akteur);
@@ -565,12 +577,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       <td data-label={tt("von")}>{darfIchSchreiben
                         ? <DatumFeld key={`${b.id}:von:${b.von}:${neuZeichnen}`} className="inp cell" defaultValue={b.von}
                           onBlur={(e) => e.target.value !== b.von && periodeSetzen(u, b, "von", e.target.value)} />
-                        : <span className="tnum">{b.von || "—"}</span>}</td>
+                        : <span className="tnum">{datumDe(b.von) || "—"}</span>}</td>
                       <td data-label={tt("bis")}>{darfIchSchreiben
                         ? <DatumFeld key={`${b.id}:bis:${b.bis || ""}:${neuZeichnen}`} className="inp cell" defaultValue={b.bis || ""}
                           title={b.bis ? "" : tt("offen — Ende setzen = Auszug")}
                           onBlur={(e) => (e.target.value || "") !== (b.bis || "") && periodeSetzen(u, b, "bis", e.target.value)} />
-                        : <span className="tnum">{b.bis || tt("offen")}</span>}</td>
+                        : <span className="tnum">{datumDe(b.bis) || tt("offen")}</span>}</td>
                       <td className="no-print">{b.vorlaeufig ? <span className="dim" data-anker="unterkunft.haeuser.karte.belegung-vorlaeufig">⏳ {tt("Wird gespeichert …")}</span> : darfIchSchreiben && (!b.bis && !aufenthaltKuenftig(b, heute())
                         ? <button className="linkbtn" onClick={async () => {
                           try {
@@ -583,7 +595,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                           title={tt("Der Aufenthalt hat noch nicht begonnen — er wird entfernt")}
                           onClick={async () => {
                             const a = await frage({ titel: tt("Aufenthalt entfernen — warum? (Pflicht)"),
-                              text: `${b.name || ""} · ${b.von} → ${b.bis || tt("offen")}`,
+                              text: `${b.name || ""} · ${datumDe(b.von)} → ${datumDe(b.bis) || tt("offen")}`,
                               eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Aufenthalt entfernen") });
                             if (!a || !a.ok || !String(a.text).trim()) return;
                             try {
@@ -619,7 +631,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   </tr></thead><tbody>
                     {stand.zeilen.map((z) => (
                       <tr key={z.monat}>
-                        <td className="tnum" data-label={tt("Monat")}>{z.monat}</td><td className="r tnum" data-label={tt("Soll")}>{euro(z.soll)}</td>
+                        <td className="tnum" data-label={tt("Monat")}>{datumDe(z.monat)}</td><td className="r tnum" data-label={tt("Soll")}>{euro(z.soll)}</td>
                         <td className="r tnum" data-label={tt("Bezahlt")}>{z.ist ? euro(z.ist) : "—"}</td>
                         <td data-label={tt("Stand")}><span className={"wchip " + (z.status === "bezahlt" ? "green" : z.status === "teilweise" ? "amber" : "red")}>
                           {tt(z.status)}</span></td>
@@ -630,7 +642,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 <div className="uk-zahlungen">
                   {u.zahlungen.map((z) => (
                     <span key={z.id} className="wchip slate">
-                      {z.monat}: {euro(z.betrag)} ({z.bezahltAm})
+                      {datumDe(z.monat)}: {euro(z.betrag)} ({datumDe(z.bezahltAm) || "—"})
                       {/* 04.09.2026, R6 : de l'ARGENT ENCAISSÉ. Le rôle décide,
                           le motif est Pflicht, le mois clos refuse. */}
                       {darfIchSchreiben &&
