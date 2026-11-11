@@ -46,7 +46,7 @@ const FESTE_SCHLUESSEL = {
   "app:stammdaten": "Stammdaten",
   "app:ui": "Anzeige-Einstellungen",
   "state:conf2": "Bestätigungen",
-  "state:eventlog": "Verlauf",
+  "state:eventlog": "Verlauf", "state:notifv2": "Benachrichtigungen",   // L-P028-K1 : la clé de la cloche avait pour nom « state:notifv2 » dans le bandeau
   "state:lohn": "Lohn",
   "state:lohnsaetze": "Stundenlöhne",
   "state:verwaltung": "Verwaltung",
@@ -217,17 +217,24 @@ const KONTO_URSACHE = {
 // rechargement. Phrases sur le modèle de H2-ter (« … — bitte prüfen »).
 const H2_URSACHE = {
   vorab_ohne_ausgangsstand: "Beim Schließen der Seite gesichert, noch nicht gesendet — bitte prüfen",
-  ohne_ausgangsstand: "Der Stand auf dem Server ist inzwischen ein anderer — bitte prüfen",
+  ohne_ausgangsstand: "Auf dem Server steht inzwischen etwas anderes — bitte prüfen",
   positionell: "Die Reihenfolge wurde inzwischen geändert — bitte prüfen",
   liste_ohne_id: "Dieselbe Liste wurde inzwischen geändert — bitte prüfen",
 };
-const GEPARKT_SONST = "Wird nicht automatisch gesendet — bitte prüfen";
+const GEPARKT_SONST = "Wartet auf deine Entscheidung — bitte prüfen";
+/** La phrase d'une saisie GARÉE, par cause (`eintrag.geparkt.ursache`) — la même
+ *  pour le tiroir du bureau et pour la Leiste (P094-01 = P091-3). Vide sans cause. */
+export function geparktSatz(ursache) {
+  const u = String(ursache || "");
+  if (!u) return "";
+  return tt(Object.hasOwn(KONTO_URSACHE, u) ? KONTO_URSACHE[u] : Object.hasOwn(H2_URSACHE, u) ? H2_URSACHE[u] : GEPARKT_SONST);
+}
 export function haltZeile(eintrag) {
   const e = eintrag || {};
   const s = schluesselText(e.key);
   const zuGross = haltGesten(e).zuGross;   // H2-bis tour 6 : le motif d'une entrée garée spur_zu_gross (les autres ne changent pas)
-  const konto = e.geparkt && (Object.hasOwn(KONTO_URSACHE, e.geparkt.ursache) ? KONTO_URSACHE[e.geparkt.ursache] : Object.hasOwn(H2_URSACHE, e.geparkt.ursache) ? H2_URSACHE[e.geparkt.ursache] : e.geparkt.ursache ? GEPARKT_SONST : "");   // P094-01 : garée = jamais envoyée seule, même pour une cause que ce fichier ne connaît pas encore   // H2-ter : la cause d'une entrée garée pour son compte ou sa portée (phrases accordées par le coordinateur, RAPPORTS/H2-TER/PHRASES.md)
-  return { was: s.text, roh: s.roh, warum: zuGross ? tt("zu groß, um die Kollegen-Version zu sichern") : konto ? tt(konto) : haltGrundSatz(e.grund), wann: zeitText(e.ts), zuGross };
+  const konto = e.geparkt ? geparktSatz(e.geparkt.ursache) : "";   // H2-ter : la cause d'une entrée garée pour son compte ou sa portée (RAPPORTS/H2-TER/PHRASES.md) · P094-01 : et les causes de fusion H2 — garée = jamais envoyée seule
+  return { was: s.text, roh: s.roh, warum: zuGross ? tt("zu groß, um die Kollegen-Version zu sichern") : konto ? konto : haltGrundSatz(e.grund), wann: zeitText(e.ts), zuGross };
 }
 
 // ------------------------------------------------------------

@@ -14,7 +14,10 @@ export async function compressImage(file,max=1600,q=0.82){const url=await readDa
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);
   return c.toDataURL("image/jpeg",q);}
 export { DATEI_DATA_URL_MAX };   // la borne de prepFile (module feuille, 06.11 : partagée avec les Sprachnachrichten)
-export async function prepFile(file,max=1600){
+// l-revue-b (11.11.2026) · P098-2 : `erlaubt` (facultatif) — la liste des types admis (« application/pdf », ou un préfixe « image/ »). Un type hors liste est refusé AVANT toute lecture ; sans `erlaubt`, rien ne change pour les autres appelants.
+export const DATEI_TYP_TEXT="Nur PDF oder Foto";
+export async function prepFile(file,max=1600,{erlaubt=null,erlaubtText=DATEI_TYP_TEXT}={}){
+  if(Array.isArray(erlaubt)){const typ=String((file&&file.type)||"");if(!erlaubt.some((t)=>typeof t==="string"&&t&&(t.endsWith("/")?typ.startsWith(t):typ===t)))throw new Error(erlaubtText);}
   let data=file.type&&file.type.startsWith("image/")?await compressImage(file,max):await readDataUrl(file);
   if(data.length>DATEI_DATA_URL_MAX)throw new Error("Datei zu groß (max. ~2,5 MB)");
   return{name:file.name,type:file.type||"application/octet-stream",data};}
