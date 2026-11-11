@@ -775,6 +775,21 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 | 422400 | **VERT** | réduit seulement à EIN | geld_sicht.material (lot J) AUS | greffe sur 109100 ; banc 08 vert. À EIN, le droit `material.miete_geld` vient de 109000, REFUSÉE : seuls les profils `schreiben.material` verraient |
 | 426100 | **VERT technique** | non (config.write = RLS app_config_schreiben, ou service_role) | — (rien ne l'appelle) | sortie du 32 par le chef : A décide |
 
+## §11.32 (11.11 ~19:55Z) — faute d'ordre au 32b : 423210 posée après 423220 ; correctif 423230 ; recherche des autres cas
+- **423230** (`20261111423230_s_komm_ungelesen_paritaet_wieder.sql`) = un en-tête, puis le bloc fonction + revoke/grant + comment de 423220, à l'octet (le diff est vide). md5(pg_get_functiondef) sur PG16 :
+  - base prod + 32b : b0215c6e ;
+  - après 423220 : a8883d88 ;
+  - après 423210 : b0215c6e (la faute reproduite) ;
+  - après 423230 : a8883d88 ;
+  - rejeu : a8883d88.
+  ACL et commentaire sont identiques à chaque étape. La base « prod sans POSE 1 » (k0) donne aussi a8883d88. Preuve : `docs/a-mig-preuve-423230/md5.txt`.
+- **Recherche des autres cas.** Pour chaque migration de la liste du 32b, du 33 et des candidates VERTES, je cherche une migration de prod de numéro PLUS GRAND qui crée la même fonction, policy, trigger ou vue, ou qui touche ses grants. Puis je compare l'objet entre k0 (prod 789) et k (prod + POSE 1) :
+  - 423210 → chat_ungelesen_tabellen : **la faute**, corrigée par 423230 ;
+  - 111000 → `sakra_kanal_hat_empfaenger` : md5 identique en k0 et k (même corps, mêmes grants) ;
+  - 111000 → policy `sakra_kanal_nachrichten_select` : texte DIFFÉRENT, mais même lecture tant que `rls_namensfang_fest` n'est pas EIN. Avec sakra:empfaenger_nur AUS, tout Mitarbeiter lit, comme 421000 AUS ; avec AN, il lit ce qui lui est destiné ou les messages sans destinataire, comme 421000 AN (c'est déjà le §11.22). Remarque : dans sa dernière branche, 111000 écrit `e.nachricht_id = id`, ce qui se lit `e.id` ; l'effet est le même (cette branche vaut « tout Mitarbeiter »), mais c'est à signaler au lot L ;
+  - 111910 → dokumente_ablauf_pruefen : md5 identique (= 301000).
+  Aucun autre cas.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
