@@ -421,7 +421,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       {!online && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}{online && planGeraet.length > 0 && <span className="off-alt">{tt("Du siehst zuletzt geladene Daten.")}</span>}{planRejeuZeile}
       {wartend > 0 &&
         <span className="off-wartend">
-          <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {gruende.map((g) => haltGrundSatz(g)).join(" ")}
+          <b>{wartend} {wartend === 1 ? tt("wartet auf dein OK") : tt("warten auf dein OK")}</b> {halt.length ? [...new Set(halt.map((x) => haltZeile(x).warum))].join(" ") : gruende.map((g) => haltGrundSatz(g)).join(" ")}{/* P091-3 : une saisie garée dit SA phrase (« … — bitte prüfen »), jamais « automatisch … gesendet » */}
         </span>}
       {/* S41 : le geste a échoué, et il le dit ici — le même mot que le
           module Verwaltung emploie pour le même fait (n°410-suite). La classe
