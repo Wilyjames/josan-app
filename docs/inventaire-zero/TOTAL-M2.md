@@ -1,6 +1,6 @@
 # INVENTAIRE ZÉRO — TOTAL FINAL sur la prod actuelle (M2.inv-chef)
 
-Version 4 (TOTAL v3 FINAL demandé par M2) — 11.11, 19:00Z. Tenu par M2.inv-chef. Ce fichier ne corrige rien.
+Version 5 (TOTAL v3 FINAL, avec m02) — 11.11, 19:05Z. Tenu par M2.inv-chef. Ce fichier ne corrige rien.
 
 **La prod est coord/train-ecrans-5 @59df7dbdb8**, soit le 32b (a/train-32b-assemblage-1111 @40765e9346) plus HOTFIX-LOHN-PA, qui ne touche que l'affichage. Aucune branche de correctif citée ici n'est dans cette prod : je l'ai vérifié branche par branche avec `merge-base --is-ancestor`.
 
@@ -32,9 +32,9 @@ Version 4 (TOTAL v3 FINAL demandé par M2) — 11.11, 19:00Z. Tenu par M2.inv-ch
 
 | total | corrigés sur branche | pris | LIBRES |
 |---|---|---|---|
-| **36** | 23 | 5 | 8 |
+| **37** | 23 | 6 | 8 |
 
-Aucun des 36 n'est encore corrigé en prod.
+Aucun des 37 n'est encore corrigé en prod.
 
 ## Doublons
 
@@ -48,7 +48,8 @@ Aucun des 36 n'est encore corrigé en prod.
    | praefixliste | M1.c-divers2 (…dy3q) |
 
    Il faut dire à ces trois fenêtres que c'est déjà fait.
-3. **glocke-paritaet** : M2 l'avait routé à M2.chef-serveur-2, mais M2.fix-s11-12 l'a fait. chef-serveur-2 a relu sans refaire, donc pas de doublon.
+3. **m02 chat_ungelesen_tabellen** : M2 dit qu'il est pris par M2.chef-serveur-2. Mais A.mig a déjà le correctif 423230 sur a/mig-1111 @44b9c8b1ea. Il faut que chef-serveur-2 relise, sans refaire.
+4. **glocke-paritaet** : M2 l'avait routé à M2.chef-serveur-2, mais M2.fix-s11-12 l'a fait. chef-serveur-2 a relu sans refaire, donc pas de doublon.
 
 ## Alertes
 - **n339** : la correction fait passer le compte attendu de 26 à 27. A.chef-lib a donné un avis favorable ; A doit trancher.
@@ -69,7 +70,7 @@ Aucun des 36 n'est encore corrigé en prod.
 | `src/__tests__/lot-f-lesen-1111/dokumente-seit-pglite.test.js` | ① Temps : 21,5 ms contre une borne de 19,4. Vert seul pour s10, rouge seul pour A. | A.t32 (routé par M2, pas pris) |
 | `src/__tests__/ext21/papierkorb-pglite.test.js` | ⑧ Temps sous charge : 243 ms contre une borne de 150. Vert seul. A dit « décision à prendre ». | A.t32 |
 
-## Pris (5)
+## Pris (6)
 
 | fichier | par | branche @tête | note |
 |---|---|---|---|
@@ -77,6 +78,7 @@ Aucun des 36 n'est encore corrigé en prod.
 | `src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js` | M2.sceaux | — | **BLOQUÉ** |
 | `src/modules/lohn/__tests__/agenten-r02-schirm-panne-und-tastenschlag.test.js` | A.l-zero (18:53Z, express) | — | citation de storage.js:545 à transposer |
 | `src/lib/__tests__/verwaltung-persistenz-die-lesung-die-nie-antwortete.test.js` | A.l-zero (18:53Z, express) | — | reprend la proposition de M2.fix-s11-12 (…y4al) |
+| `src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js` | M2.chef-serveur-2 (selon M2, 19:02Z) | — | « aucun écart » : koerper:chat_ungelesen_tabellen(p_konv uuid[]). Il est rouge sur la prod nue @59df7dbdb8 seulement, il n'est pas dans la liste du 32b. Cause : l'ordre 423210/423220. ⚠ Doublon possible : le correctif 423230 est déjà sur a/mig-1111 @44b9c8b1ea (A.mig §11.32). |
 | `src/__tests__/lot-c/eigen-lesen-schnell-pglite.test.js` | M2.fix-s13-14 (18:54Z) | m2/zero-eigen-lesen-el-1111 (à venir) | vrai rouge, déterministe : des migrations de droits ont changé le chemin de l'EL |
 
 ## Corrigés sur branche (23) : pas encore en prod
