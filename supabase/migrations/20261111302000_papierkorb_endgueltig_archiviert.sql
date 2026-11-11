@@ -14,7 +14,8 @@
 --      seulement la retire du Papierkorb. Le contenu n'est plus jamais perdu :
 --      même geste, même transaction, même modèle que la purge. Les PWA en
 --      cache, qui appellent encore cette fonction, archivent donc aussi.
---   ② `papierkorb_endgueltig_archivieren(p_id)` — fonction NEUVE, même garde :
+--   ② `papierkorb_endgueltig_archivieren(p_id)` — fonction NEUVE, même garde (celle de ①,
+--      appelée en premier — fix32a : aucun nom de rôle répété) :
 --      le même archivage (elle appelle ①) ET la ligne `event_log`
 --      (aktion papierkorb_endgueltig_geloescht). Elle répond
 --      { ok, gefunden, archiviert, protokolliert } ; le client la préfère et
@@ -84,14 +85,14 @@ declare
   v_name  text;
   v_rolle text;
 begin
-  if not ('administrator' = any (coalesce(public.aktuelle_rollen(), '{}'::text[]))) then
-    raise exception 'Papierkorb: endgültig leeren nur durch den Administrator' using errcode = '42501';
-  end if;
+  -- fix32a : la garde est celle de ① (papierkorb_leeren, appelée AVANT tout retour) — aucun nom de
+  -- rôle ici, aucun droit inventé (la règle du propriétaire nomme le rôle : papierkorb/logic.js).
+  -- ① refuse (42501) tout autre compte en premier, que la ligne existe ou non.
   select * into p from public.papierkorb where id = p_id for update;
-  if not found then
+  perform public.papierkorb_leeren(p_id);
+  if p.id is null then
     return jsonb_build_object('ok', false, 'gefunden', false, 'archiviert', false, 'protokolliert', true);
   end if;
-  perform public.papierkorb_leeren(p_id);
   select coalesce(nullif(btrim(m.name), ''), nullif(btrim(pr.name), ''), pr.email) into v_name
     from public.profiles pr left join public.mitarbeiter m on m.id = pr.mitarbeiter_uuid
    where pr.id = auth.uid();

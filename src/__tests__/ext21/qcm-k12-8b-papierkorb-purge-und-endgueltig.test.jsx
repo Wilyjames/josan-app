@@ -110,10 +110,16 @@ describe("① Die Sicherung gibt es, und nur wer den Papierkorb liest, liest sie
   });
 
   it("RLS: lesen nur über dasselbe Urteil wie der Papierkorb", async () => {
-    const p = await q(`select polname, pg_get_expr(polqual, polrelid) ausdruck from pg_policy
+    // fix32a (11.11.2026) : 20261111424000 (S-DROITS-01) pose sur CHAQUE table atteignable une policy
+    // RESTRICTIVE « konto_gueltig_sperre » (ET avec les autres, ne donne rien). Le banc comptait toutes
+    // les policies ; il juge maintenant : UNE seule permissive (la lecture du Papierkorb), et aucune
+    // restrictive hormis konto_gueltig_sperre.
+    const alle = await q(`select polname, polpermissive, pg_get_expr(polqual, polrelid) ausdruck from pg_policy
                         where polrelid = 'public.papierkorb_verfallen'::regclass`);
+    const p = alle.filter((x) => x.polpermissive);
     expect(p).toHaveLength(1);
     expect(p[0].ausdruck).toContain("papierkorb_darf_lesen");
+    expect(alle.filter((x) => !x.polpermissive).map((x) => x.polname).filter((n) => n !== "konto_gueltig_sperre")).toEqual([]);
     const r = await q(`select relrowsecurity from pg_class where oid = 'public.papierkorb_verfallen'::regclass`);
     expect(r[0].relrowsecurity).toBe(true);
   });
