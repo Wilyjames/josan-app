@@ -359,3 +359,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus-7 fautes 1-2 @5e47447889 : RÉSERVE idb-keyval (transitive de tesseract) → porte IndexedDB native demandée ; relais après.
 - wortlaut-477 ⑦ aligné P097-4 par moi : a/wortlaut-477-p097-1111 @a147435c83.
 - M1 : F-PLAN-11 reste à l-audit-mix (accord).
+
+## 23:55Z
+- Prod = 32p @a6d314d568.
+- ba-07 F7 posé par moi : a/ba07-05-lohn-vorlaeufig-1111 @81c6360475 (jamais Grün sur Lohn vorläufig), RENDU A/chef-train/M1.ba-07. Dette 34 : deux juges bestätigt.
+- l-audit-lohn lot 1 @e902337549 relu, relayé (AUS lohn:netminutes_24h_null). L20 → AUS lohn:vertragwechsel_rueckwirkend. L25 → FAUTE M1 (patch). Lot 2 feu : 10 (GF≠paie Zuschlag, terrain) d'abord, puis 7-9.
+- l-refus-7 1-5/6 @9474078327 relu, relayé (inclut ba06-t2 ; idb natif).
+- À router : lot-c eigen-lesen-schnell-pglite ④ (chrono, ancien).
