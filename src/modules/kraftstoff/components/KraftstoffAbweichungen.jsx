@@ -27,7 +27,7 @@ export default function KraftstoffAbweichungen() {
         <span className="sec-t">{tt("KRAFTSTOFF — ABWEICHUNGEN (Vorschlag ≠ gesendet)")} ({abw.length})</span></div>
       <div className="sec-b">
         <div className="hint">
-          {tt("Der ins Kosten fließende Betrag ist immer der GESENDETE (freigegebene), nie der Vorschlag. Weicht er ab, begründet der Kraftstoff-Manager dies per Notiz — hier für Teamleitung, Geschäftsführung & Administrator einsehbar.")}
+          {tt("Der in die Kosten fließende Betrag ist immer der GESENDETE (freigegebene), nie der Vorschlag. Weicht er ab, begründet der Kraftstoff-Manager dies per Notiz — hier für Teamleitung, Geschäftsführung & Administrator einsehbar.")}
         </div>
         {/* 05.09.2026, vague PREMIUM — la liste a une forme connue : elle
             arrive en squelette, jamais derriere une phrase seule. */}

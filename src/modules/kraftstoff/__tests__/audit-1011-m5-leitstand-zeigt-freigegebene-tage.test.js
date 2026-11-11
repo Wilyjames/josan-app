@@ -2,10 +2,10 @@
 // montrait encore « Mo 09.11., Di 10.11. ×2, Mi 11.11. · 4 Fahrten » (la demande) et pas les jours accordés.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import * as logic from "../logic.js";
 
-const quelle = readFileSync(resolve(__dirname, "../components/LeitstandAnfragen.jsx"), "utf8");
+const quelle = readFileSync(fileURLToPath(new URL("../components/LeitstandAnfragen.jsx", import.meta.url)), "utf8");
 const anfrage = (extra) => ({ id: "a1", status: "angenommen", schichtId: "s1",
   fahrten: [{ schichtId: "s1", datumIso: "2026-11-09", wege: 1 }, { schichtId: "s2", datumIso: "2026-11-10", wege: 2 }, { schichtId: "s3", datumIso: "2026-11-11", wege: 1 }],
   ...extra });

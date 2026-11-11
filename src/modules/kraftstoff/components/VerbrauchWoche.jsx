@@ -122,7 +122,7 @@ function ToleranzInfo({ regeln, onEinstellungenOeffnen }) {
 //  LE VOLET DU LEITSTAND : une table par semaine.
 // ------------------------------------------------------------
 export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preisEurL = null,
-  drole = null, schreibRechte = null, wer = "", toast = null, onEinstellungenOeffnen = null }) {
+  onEinstellungenOeffnen = null }) {
   const sortiert = useMemo(() => sortiertNachLundi(weeks), [weeks]);
   const [wahl, setWahl] = useState(() => {
     const j = aktuelleWoche(sortiert, heuteIso()) || sortiert[sortiert.length - 1];
@@ -249,7 +249,7 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
         await notificationsRepository.raeumeAuf({ praefix: w.praefix,
           typen: [VERBRAUCH_PRUEF_TYP], sollIds: w.sollIds });
     }).catch((e) => console.warn("[kraftstoff] Wochenschätzung Cloche", e));
-  }, [wochen]);
+  }, [wochen, tor]);
   if (!alarme.length) return null;
   return (
     <div className="kfv-alarm" role="status" data-anker="kraftstoff.verbrauch-alarm">

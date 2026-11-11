@@ -1883,7 +1883,10 @@ const kv = {
     // ------------------------------------------------------------
     const gewuenscht = String(monat || alt.monat || "").slice(0, 7);
     const zielMonat = await lohnabzugZielMonat(gewuenscht, alt.maId);
-    await monatsTor(zielMonat);
+    // 11.11.2026 (P053-1) : le refus nomme le mois SUIVANT, comme la proposition (S52) — une retenue proposée avant la
+    // clôture n'oblige plus à rouvrir une paie ; rien n'est écrit dans le mois clos, le verrou reste.
+    const weiterMonat = folgeMonat(zielMonat);
+    await monatsTor(zielMonat, weiterMonat ? `den Abzug auf ${weiterMonat} buchen` : "");
     const verschobenVon = zielMonat !== gewuenscht ? gewuenscht : null;
     const jetzt = new Date().toISOString();
     const schuld = schuldVon(S.bewegungen, alt.maId);
