@@ -202,3 +202,13 @@ Wagon 4 (REV-ZB-17) rendu à A. Revue suite : statuts sans « vu » (ci-dessus),
 
 ### POINT D'ARRÊT
 Wagon 5 (REV-ZB-19) rendu à A. Passes 3 (serveur), 4 (lenteur), 5 (CSS 390/820/1440) : non faites. Noté pour la passe 3/4 : chaque geste relit puis réécrit la clé ENTIÈRE `state:zeitbefunde` (zusatzSchreiben, repository.js:213-221) — à mesurer contre la porte de ligne de lib/storage.js avant toute conclusion.
+
+## REVUE — passes 3/4 (11.11, ~14:00Z) : serveur et lenteur
+- Constat : chaque geste relit puis réécrit la clé ENTIÈRE `state:zeitbefunde` (zusatzSchreiben l.213-221) ; `state:ist`/`state:anwesen` passent par `spiegelEintrag` (même forme). Ce n'est PAS une faute à router : ces trois clés sont déjà dans le déménagement vers des tables par ligne (lib/umzug/d6Ziele.js:20-22 → `ist_zeiten`, `durchfuehrung_kv_eintraege`, `zeitbefunde` ; `state:zeitbefunde` sous la Listen-Wache trg_19, d6Anmelden.js:29-36), propriété de lib/umzug. Rien de neuf pour le serveur côté module ; P021-F6 (RLS upsert) est chez s-droits.
+- Aucun SQL écrit (aucune migration neuve nécessaire pour mes modules à ce stade).
+
+## REVUE — passe 5 (CSS 390/820/1440) : NON lancée
+L'ordre de départ du poste dit « Hotfix tablettes : porté par A.hotfix-bureau et A.hotfix-ma ; ne lance aucun tour responsive », alors que M2 (11:32Z) demande la passe 5. Question posée à M2. Seul ajout visuel de ce poste : la ligne `ze-ist-inzwischen` (classe existante `ze-funktion`, PR-tl-c-03), affichée seulement en cas de collision.
+
+### POINT D'ARRÊT
+Passes 1–4 faites (wagons 4 et 5 rendus). Passe 5 suspendue à la réponse de M2. Boîte vide.
