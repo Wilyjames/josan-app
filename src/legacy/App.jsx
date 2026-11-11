@@ -13695,10 +13695,10 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
   // tombée.
   const laeute=(liste)=>{const n=(liste||[]).filter(Boolean);
     if(n.length)notificationsRepository.sendeAlle(n).catch(e=>console.warn("[msgs] notification",e));};
-  const send=()=>{const t=clean(txt);const ziel=pultAntwortZiel({pultFaden,sel,mitarbeiter:mas});if(t&&ziel.weg==="faden"){pultAntwortSenden({ziel,text:t,vonId:michId,vonName:michName,drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null,chat:chatRepository}).then(r=>{if(r&&!r.verboten&&!r.leer){setTxt("");}else toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");}).catch(e=>{console.warn("[msgs] pult-antwort",e);toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");});return;}   // r363.8 : fil d'Abteilung ouvert → la réponse va dans CE fil (chat:konv), à son propriétaire ; rien dans state:msgs
+  const send=async()=>{const t=clean(txt);const ziel=pultAntwortZiel({pultFaden,sel,mitarbeiter:mas});if(t&&ziel.weg==="faden"){pultAntwortSenden({ziel,text:t,vonId:michId,vonName:michName,drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null,chat:chatRepository}).then(r=>{if(r&&!r.verboten&&!r.leer){setTxt("");}else toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");}).catch(e=>{console.warn("[msgs] pult-antwort",e);toast&&toast(tt("Die Nachricht konnte nicht gesendet werden."),"err");});return;}   // r363.8 : fil d'Abteilung ouvert → la réponse va dans CE fil (chat:konv), à son propriétaire ; rien dans state:msgs
     if(!t)return;if(!sel){toast&&toast(tt("Bitte MA wählen"),"warn");return;}const ma=mas.find(m=>m.id===sel);
     const mid=uid();
-    setMsgs([...msgs,{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
+    const ok=await setMsgs(p=>[...(p||[]),{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);if(ok===false)return;   // PR-gf-c-11 : sur la valeur fraîche ; refus → ni cloche ni champ vidé
     laeute([mitteilungNotif(sel,{msgId:mid,text:t,von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",thema:TOPICS[topic]||""})]);
     setTxt("");};
   const broadcast=async()=>{const t=clean(txt);
@@ -13711,7 +13711,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles,pultFaden=
       wort:tt("SENDEN"),okLabel:tt("Senden")}))return;
     const now=new Date().toISOString();
     const neue=mas.map(m=>({id:uid(),maId:m.id,name:m.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:now,rd:true,rm:false}));
-    setMsgs([...msgs,...neue]);
+    const ok=await setMsgs(p=>[...(p||[]),...neue]);if(ok===false)return;   // PR-gf-c-11 : un message arrivé pendant la question reste ; cloche et toast après le verdict
     // Une diffusion à TOUTE la maison sans cloche n'atteignait activement
     // personne : chacun devait ouvrir l'onglet pour la découvrir.
     laeute(neue.map(m=>mitteilungNotif(m.maId,{msgId:m.id,text:t,von:m.von,thema:TOPICS[topic]||""})));
