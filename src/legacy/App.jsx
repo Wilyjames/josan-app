@@ -4728,11 +4728,11 @@ function Dispo(props){
   //  la cloche et le Prüfassistent ouvrent EXACTEMENT la même porte, avec
   //  les mêmes gardes (`go` refuse une vue hors du profil courant).
   // ============================================================
-  const oeffneZiel=(z)=>{if(!z)return;if(z.dispoTeam!=null&&!z.view){dispoTeamOeffnen(z.dispoTeam);return;}
+  const oeffneZiel=(z)=>{if(!z)return false;if(z.dispoTeam!=null&&!z.view){dispoTeamOeffnen(z.dispoTeam);return;}if(!z.view&&typeof z.ziel==="string")z={...z,view:z.ziel};   /* P083-F1 : { ziel } vaut { view } ; un refus se rend (false) */
     // Le refus et son motif vivent dans `go` — un seul juge. Ici on se
     // contente de ne pas poser de deep-link vers un écran qui ne s'est pas
     // ouvert : un Kasten agrandi sur une vue restée fermée est un fantôme.
-    if(z.view&&!go(z.view))return;
+    if(z.view&&!go(z.view))return false;
     // résout la semaine par weekTag (clé stable) sinon wi
     // 06.09.2026 · S61 — TROISIÈME CLÉ : `chatNachrichtNotifs` ne porte pas de
     // `weekTag` (sa forme est vérifiée au banc : `{view:"msgs",konvId}`), et la
@@ -5974,7 +5974,7 @@ function Dispo(props){
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
-          tueren={{empfaengerFuer:(n)=>{const m=maByName(data.stammdaten,n);return m&&m.id?"ma:"+m.id:null;},sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{oeffneZiel(z);},
+          tueren={{empfaengerFuer:(n)=>{const m=maByName(data.stammdaten,n);return m&&m.id?"ma:"+m.id:null;},sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>oeffneZiel(z),
             // 07.10.2026 · SMART v2, lot D partie 1 (clauses 380, 385 ; concept V2 §7) — LES PORTES
             // QUE L ASSISTANT OUVRE SUR ORDRE, aux noms et arguments que lib/assistent/auftragKatalog.js
             // attend. veilleSetzen pose une Wache sur l appareil (lib/assistent/veille.js) ;
@@ -6169,7 +6169,7 @@ function Dispo(props){
               maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
               antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
             tueren={{empfaengerFuer:(n)=>{const m=maByName(data.stammdaten,n);return m&&m.id?"ma:"+m.id:null;},sende:(n)=>notificationsRepository.sende(n),logEreignis,
-              gehZu:(z)=>{setJosanTiroir(false);oeffneZiel(z);},
+              gehZu:(z)=>{setJosanTiroir(false);return oeffneZiel(z);},
               planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
                 darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,istGeschlossen:mk=>abschlussRepository.istGeschlossen(mk),sende:(n)=>notificationsRepository.sende(n)}),
               planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
