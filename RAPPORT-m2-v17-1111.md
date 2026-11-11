@@ -8,7 +8,7 @@ Branche : `m2/v17-1111`. Fiches : `docs/PREUVES-1111/081.md` … `085.md`. Aucun
 - Pour chaque correctif : `git merge-base --is-ancestor <hash> 2a8b95bc09`. **Aucun correctif des parcours 081–085 n'est dans le train 30.** Seul 5ef6cf1730 (lot L, P082-1) est ancêtre, mais le lot a été retiré par ca9c91d7b4 (ses migrations 2026111111* ne sont pas dans l'arbre).
 - Les 22 bancs `.rouge` des parcours sont copiés sans changement dans `src/__tests__/preuves-1111/` (+ 2 harnais navigateur `p081-app-im-browser.mjs`, `p084-harnisch.mjs`, copiés tels quels ; seul le chemin d'import du harnais est corrigé dans 3 bancs).
 - Chaque banc est joué SEUL sur le train 30 (tous rouges, code 1 : la faute est encore là) ET sur la tête de la branche qui porte le correctif (worktree détaché, vert).
-- Aucune faute ROUVERTE : aucun RENDU « FAUTE » envoyé.
+- Aucune faute ROUVERTE. Un RENDU « FAUTE P085-6 » (banc à reprendre) et trois INFO P083-F1 envoyés à la demande du chef.
 
 ## Compte par parcours (train 30)
 | parcours | fautes | dites corrigées | PROUVÉES | ROUVERTES | PAS DANS CE TRAIN | SANS BANC (banc écrit) | ouvertes | décisions |
@@ -17,8 +17,8 @@ Branche : `m2/v17-1111`. Fiches : `docs/PREUVES-1111/081.md` … `085.md`. Aucun
 | 082 | 3 | 2 | 0 | 0 | 2 | 0 | 1 (P082-3) | 1 (n°19) |
 | 083 | 7 | 7 | 0 | 0 | 7 | 0 | 0 | 0 |
 | 084 | 5 | 5 | 0 | 0 | 5 | 0 | 0 | 0 |
-| 085 | 6 | 4 | 0 | 0 | 4 | 0 | 2 (P085-2, P085-6) | 0 |
-| **total** | **23** | **20** | **0** | **0** | **20** | **0** | **3** | **2** |
+| 085 | 6 | 5 | 0 | 0 | 5 | 0 | 1 (P085-2) | 0 |
+| **total** | **23** | **21** | **0** | **0** | **21** | **0** | **2** | **2** |
 
 ## À rejouer au train qui porte la branche (delta)
 | branche (tête jugée) | fautes | bancs `src/__tests__/preuves-1111/` |
@@ -29,6 +29,7 @@ Branche : `m2/v17-1111`. Fiches : `docs/PREUVES-1111/081.md` … `085.md`. Aucun
 | a/corr-g3-divers-1111 @ab3622c046 (WIP) | P083-F3, P084-02, P084-03, P084-04 | p083-3, p084-02, p084-03, p084-04 |
 | a/rev-dateien-1111 @188a4bbf69 | P083-F4, P083-F7 | p083-4, p083-7 |
 | a/rev-components-1111 @7ac855778d | P083-F6, P084-01 | p083-6, p084-01 (navigateur) |
+| a/fix-lib-3-1111 @e787c03a98 | P085-6 | p085-globalsuche-antrag-titel-deutsch (restera rouge : la reprise de A.l-p030 juge) |
 | a/rev-dispoteam-1111 @a8927acd0e | P085-1 (AUS), P085-4, P085-5 | p085-komm-* ; pour P085-1 la reprise deux positions de la branche |
 | a/lot-l-sicherheit-1111 @20df75e5fa | P082-1 (AUS), P085-3 (AUS) | bancs du lot : l14, l15 (le banc du parcours 082 reste rouge tant que l'interrupteur est AUS) |
 
@@ -114,7 +115,8 @@ l-revue-d | src/__tests__/preuves-1111/p084-05-offline-miete-browser.rouge.test.
 Rouges voulus sur les branches : `p082-material-schreibt…` sur lotl et `p085-komm-antraege-ohne-recht.rouge` sur dteam (correctif derrière interrupteur AUS, le banc du parcours ne le bascule pas) ; `p083-1` sur lotc (la part lib est sur a/l-p083).
 
 ## Remarques
-- P085-6 : a/fix-lib-3-1111 @e787c03a98 (P030-2) écrit « Urlaub / Abwesenheit » ; le banc du parcours 085 attend « Urlaub ». Le banc restera rouge au train qui fond fix-lib-3 : à trancher par le propriétaire (A.l-p030). Faute « ouverte », pas rouverte.
+- P085-6 (= P030-2) : comptée « dite corrigée » par a/fix-lib-3-1111 @e787c03a98, qui écrit « Urlaub / Abwesenheit » ; le banc du parcours 085 attend « Urlaub » et restera rouge. Tranché : le texte de fix-lib-3 est le juste (même nom que l'écran des Anträge ; le Wortlaut n'impose rien). RENDU « FAUTE P085-6 » à A.l-p030 (id 20261111T041834Z-M2_v17-A_l-p030-1bia) : reprise du banc demandée, pas de changement de code.
+- P083-F1 : INFO à A.l-p083, M1.lot-c, A.u-app1 (ids dans docs/PREUVES-1111/083.md) : verdict seulement au train qui fond les deux branches.
 - Harnais navigateur 081 : son build interne dépasse la borne `MAX_ASSETS 140` (274 fichiers). Borne et harnais non touchés ; build fait à part et passé par `PARCOURS_DIST`.
 - Mon premier commit (2ed7f7a06) porte par erreur une ligne « Co-Authored-By » avec un nom de modèle. Pas de force-push : il reste ; les commits suivants n'en portent plus.
 
