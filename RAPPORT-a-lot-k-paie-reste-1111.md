@@ -101,3 +101,8 @@ src/legacy/App.jsx (22520), src/styles.js (21440), src/lib/roles.js (1901), src/
 ### MISE À JOUR du wagon K (11:55Z) — train 31 et express 31b fusionnés
 - `git merge origin/coord/train-ecrans-5` @d39850566f (train 31) puis @05b3aff10f (express 31b) : sans conflit. Tête = `git log -1` de ce rapport ; 0 derrière.
 - `npm run build` → exit 0. Bancs ciblés (lohn, dokumentation, parcours 048/052/053/058/059/098, w2-datenschicht, lauf4/liens, v10.loi, rollen-inventar-wache, wache1 ; 351 fichiers, 3377 tests) → exit 1, 8 rouges, tous attendus : p059-6 App.jsx (4, voulu) ; w2-datenschicht (1), liens ⑦⑨ (2), v10.loi ③c (1) = artefacts générés (FAUTE pour A, inchangée). rollen-inventar-wache : vert depuis le train 31.
+
+## POINT D'ARRÊT FINAL (M1.lot-k, 11:55Z — poste clos, demandé par M2)
+- Tête finale : `git log -1` de ce rapport (wagon rendu à A @6d91663a32, bus …555o ; ce commit n'ajoute que le rapport).
+- Pour A : rouges attendus = p059-6 App.jsx (voulu, part chez A.u-app1) + 4 artefacts à refabriquer au train (`node scripts/echtzeit-karte.mjs`, `node scripts/v10/lauf4/liens.mjs`, `--plan`, `node scripts/v10/loi/wortlaut-abdeckung.mjs`). P053-1 demande aussi le wagon m1/c-kraft-1111 @70847ab99a.
+- Reste ouvert (future fenêtre) : P052-1 appoint écran (facultatif) ; part App.jsx de P059-6 (A.u-app1). Boîte bus M1.lot-k : vide (tout accusé). Patch non commité : aucun.
