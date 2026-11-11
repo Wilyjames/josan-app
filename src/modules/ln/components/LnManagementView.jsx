@@ -1512,7 +1512,7 @@ export default function LnManagementView(props) {
                   onClick={() => ansicht.oeffnen(b.dateiId, tt("Tankbeleg"))}>👁 {tt("öffnen")}</button>
                 <button className="linkbtn del" onClick={() => mgmt.tankbelegDateiLoeschen(b)} data-anker="ln.ln-management.tankbeleg-datei-loeschen" data-ln-management-key={b.belegId}>🗑 {tt("löschen")}</button>
               </div>))
-            : <div className="empty">{tt("Keine Tankbelege mit Datei.")}</div>}
+            : <div className="empty">{tt("Keine Tankbelege mit Datei.")}</div>}{(mgmt.tankbelegeImKorb || []).map((b) => (<div key={"korb-" + b.id} className="drow" data-anker="ln.ln-management.tankbeleg-im-papierkorb"><span className="b w150">{b.maName || b.name || ""}</span><span className="grow fns">📎 {b.dateiPapierkorb.fname || tt("Datei")}{b.dateiPapierkorb.grund ? ` · „${b.dateiPapierkorb.grund}“` : ""}{b.dateiPapierkorb.von ? ` · ${b.dateiPapierkorb.von}` : ""} · {tt("im Papierkorb")}</span><button className="linkbtn" data-anker="ln.ln-management.tankbeleg-datei-wiederherstellen" onClick={() => mgmt.tankbelegDateiWiederherstellen(b)}>↩ {tt("Wiederherstellen")}</button></div>))}{/* AB-122 (M1.ba-03) : le retour de la pièce retirée */}
         </Sec>}
 
       {/* ---------- Verlauf « qui a fait quoi » ---------- */}
