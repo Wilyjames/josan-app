@@ -4,8 +4,8 @@ Poste : serveur du chantier (ln, projekte, dokumentation, dateien + stockage, un
 Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 30). Plage de migrations : 20261111421000–421999.
 
 ## 1. Fait
-- 11.11 03:50Z — Inventaire tiré d'un monde pglite local (742 migrations + seed + droits de prod) : 399 tables/vues, 570 policies, 1196 index, 1359 fonctions. Domaines chantier : ~75 tables, 191 fonctions (151 SECURITY DEFINER). Le schéma `storage` n'existe pas en pglite : les policies de bucket (kv-dateien, sicherung-privat) se prouvent par un schéma storage minimal rejoué dans le banc.
-- 11.11 04:00Z — Audit en profondeur lancé par domaine (ln · projekte+dokumentation · dateien+stockage · unterkunft).
+- 11.11 03:48Z — Inventaire tiré d'un monde pglite local (742 migrations + seed + droits de prod) : 399 tables/vues, 570 policies, 1196 index, 1359 fonctions. Domaines chantier : ~75 tables, 191 fonctions (151 SECURITY DEFINER). Le schéma `storage` n'existe pas en pglite : les policies de bucket (kv-dateien, sicherung-privat) se prouvent par un schéma storage minimal rejoué dans le banc.
+- 11.11 03:53Z — Audit en profondeur lancé par domaine (ln · projekte+dokumentation · dateien+stockage · unterkunft).
 
 ## 2. Fautes (une ligne par faute)
 | n° | objet | nature | rôle(s) | preuve (banc) | propriétaire | état |
