@@ -199,6 +199,13 @@ const DYNAMISCHE_STELLEN = [
   //  valeur { lat, lon } — préfixe « geolink: » inscrit le même jour dans
   //  ERLAUBTE_PREFIXE (sammler.js) — lu, sain.
   "lib/kartenlink.js  key",
+  // 11.11.2026 (hotfix neu-laden) : `zuletztNeuGeladen` lit `lager.getItem(k)`
+  //  où `k` parcourt SEULEMENT NEULADEN_MARKEN du même fichier
+  //  (« diag:neuladen », « josan-chunk-neuladung »), deux marques de session
+  //  déjà posées par FaulerBildschirm.jsx et lib/neuladung.js, préfixes admis
+  //  « diag: » et « josan-chunk-neuladung » (sammler.js). Il lit, n'écrit rien,
+  //  n'invente aucun nom — lu, sain (et vérifié plus bas).
+  "lib/neuLadenNachDeploy.js  k",
   // 28.10.2026 (EXT-31, Audit P06, Schalter `v2:outbox_idb`) : `hooks.key` vaut
   //  AUSSTAND_KEY (« ausstand:schreiben »), `ziel` sa sauvegarde
   //  « ausstand:schreiben:migriert[:<ms>] » — préfixe admis « ausstand: » — lu, sain.
@@ -293,6 +300,16 @@ describe("Le contrôle des clés suit le code, pas une photo", () => {
     // nouveau. Les confondre enverrait migrer un réglage tout neuf.
     expect(LEGACY_PREFIXE.some((p) => UI_LOKAL_KEY.startsWith(p))).toBe(false);
     expect(diagnoseDaten({ schluessel: [UI_LOKAL_KEY] }).legacySchluessel).toEqual([]);
+  });
+
+  it("les marques du rechargement après déploiement tombent sous un préfixe admis (11.11)", async () => {
+    // hotfix neu-laden : `zuletztNeuGeladen` lit ses clés par une boucle sur
+    // NEULADEN_MARKEN ; c'est la liste elle-même, importée, qui dit les clés.
+    const { NEULADEN_MARKEN } = await import("../../../lib/neuLadenNachDeploy.js");
+    expect(NEULADEN_MARKEN.length).toBeGreaterThan(0);
+    for (const k of NEULADEN_MARKEN) expect(ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)), k).toBe(true);
+    const b = (diagnose(diagnoseDaten({ schluessel: [...NEULADEN_MARKEN] })).befunde || []).find((x) => x.pruefung === "schluessel");
+    expect(b.schwere, `il criait « ${b.text} : ${(b.betroffen || []).join(", ")} »`).toBe("hinweis");
   });
 
   it("les clés calculées des retours de matériel tombent elles aussi sous un préfixe admis (31.10)", () => {
