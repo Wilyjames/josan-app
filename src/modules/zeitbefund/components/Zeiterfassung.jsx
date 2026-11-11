@@ -1096,11 +1096,11 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
   // effet : schéma « état dérivé du rendu précédent » (doc React), le même que
   // PraesenzKontrolle emploie depuis le 10.09.
   const marke = `${z.id}|${(z.ist && z.ist.von) || ""}|${(z.ist && z.ist.bis) || ""}|${z.praesenz.grund || ""}`;
-  const [letzte, setLetzte] = useState(marke);
-  if (letzte !== marke) {
-    setLetzte(marke);
-    setVon((z.ist && z.ist.von) || "");
-    setBis((z.ist && z.ist.bis) || "");
+  const [letzte, setLetzte] = useState(marke); const [gesehen, setGesehen] = useState({ id: z.id, von, bis }); const [fremd, setFremd] = useState(false);   // PR-tl-c-03 : `gesehen` = la valeur du magasin que le champ montrait
+  if (letzte !== marke) { const nVon = (z.ist && z.ist.von) || "", nBis = (z.ist && z.ist.bis) || "", neueZeile = gesehen.id !== z.id;
+    setLetzte(marke); setGesehen({ id: z.id, von: nVon, bis: nBis });   // PR-tl-c-03 : seul un champ NON modifié suit le magasin ; une frappe en cours reste, et l'écran dit que la valeur a changé
+    const vonBleibt = !neueZeile && von !== gesehen.von && von !== nVon, bisBleibt = !neueZeile && bis !== gesehen.bis && bis !== nBis; if (!vonBleibt) setVon(nVon);
+    if (!bisBleibt) setBis(nBis); setFremd(vonBleibt || bisBleibt);
     setGrund(z.praesenz.grund || "");
   }
 
@@ -1155,7 +1155,7 @@ export const ZeiterfassungZeile = memo(function ZeiterfassungZeile({ z, darf, re
             title={sperrIst} onChange={(e) => setVon(e.target.value)} />
           <IstFeld className={istKlasse} type="time" value={bis} aria-label={tt("Ist bis")}
             data-anker="ze-ist-bis" disabled={!!sperrIst || laeuft}
-            title={sperrIst} onChange={(e) => setBis(e.target.value)} />
+            title={sperrIst} onChange={(e) => setBis(e.target.value)} />{fremd && (von !== ((z.ist && z.ist.von) || "") || bis !== ((z.ist && z.ist.bis) || "")) ? <span className="ze-funktion" role="status" data-anker="ze-ist-inzwischen">{tt("Inzwischen gespeichert:")} {(z.ist && z.ist.von) || "—"}–{(z.ist && z.ist.bis) || "—"} · {tt("Ihre Eingabe ist noch nicht gespeichert.")}</span> : null}
           <button type="button" className="btn-ghost ze-mini" data-anker="ze-ist-speichern"
             disabled={!!sperrIst || laeuft || (!!von && von === bis) || (von === ((z.ist && z.ist.von) || "")
               && bis === ((z.ist && z.ist.bis) || ""))}
