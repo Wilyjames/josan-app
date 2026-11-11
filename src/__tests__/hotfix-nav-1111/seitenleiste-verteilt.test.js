@@ -59,6 +59,13 @@ describe("HOTFIX-NAV · la barre latérale occupe sa hauteur (profils sans Mitar
     expect(m.zeile, `ligne de ${m.zeile} px`).toBeGreaterThan(40);
     expect(m.vide, `vide de ${m.vide} px sous la liste`).toBeLessThanOrEqual(m.zeile);
   }, 30000);
+  it("capture de Wilfrid : 12 entrées sur une barre de 1330 px — lignes de 44 à 64 px, vide ≤ une ligne", async (ctx) => {
+    if (!page) { ctx.skip(); return; }
+    await page.setViewportSize({ width: 1920, height: 1330 }); await page.setContent(seite(12, false));
+    const m = await page.evaluate(MESS);
+    expect(m.zeile).toBeGreaterThanOrEqual(44); expect(m.zeile).toBeLessThanOrEqual(64);
+    expect(m.vide, `vide de ${m.vide} px sous la liste`).toBeLessThanOrEqual(m.zeile);
+  }, 30000);
   it("Administrator / Geschäftsführung (.mvs-grp) : lignes à 40 px, rien ne change", async (ctx) => {
     if (!page) { ctx.skip(); return; }
     await page.setViewportSize({ width: 1920, height: 1080 }); await page.setContent(seite(9, true));

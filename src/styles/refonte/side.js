@@ -135,7 +135,9 @@ export const REFONTE_SIDE_CSS = `
 /* -- 11.11.2026 · HOTFIX-NAV (ordre de Wilfrid) : la barre des profils SANS « Mitarbeiter-Ansicht » (tous sauf
    Administrator et Geschäftsführung) occupe sa hauteur. Admin / GF (.mvs-grp présent) : AUCUNE règle ici ne les touche.
    Au bureau (≥ 1021 px) seulement ; le tiroir ☰ (≤ 1020 px) ne change pas.
-   ① les lignes sont souples : de 28-32 px (écran bas : la liste tient sans défiler) à 56 px (grand écran : plus de vide mort) —
+   ① les lignes sont souples : de 44 px (dès 1200 px de haut ; 32 px en dessous, 28 sous 940) à 64 px au plus (complément de Wilfrid : pas de boutons
+      géants) ; au-delà du plafond, l'espace restant se RÉPARTIT entre les lignes (« espacement réparti »), et « Nach Nutzung
+      ordnen » reste la dernière ligne de la liste, sans vide mort sous elle —
       les groupes du menu (une entrée visible, ses sous-vues cachées) s'effacent (display:contents) : chaque entrée VISIBLE est
       une ligne de la liste ; police 14 → 15 px quand la hauteur le permet ;
    ② jusqu'à 940 px de haut les lignes descendent à 28 px (souris) ; sous 820 px le logo, la recherche, les
@@ -145,7 +147,7 @@ export const REFONTE_SIDE_CSS = `
  .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:space-between}
  .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav),.side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav)>.side-grp-items{display:contents}
  .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{flex-shrink:0}
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{flex:1 1 32px;min-height:32px;max-height:56px;margin:0 0 2px;font-size:14px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{flex:1 1 32px;min-height:32px;max-height:64px;margin:0 0 2px;font-size:14px}
 }
 @media (min-width:1021px) and (min-height:860px){
  .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:14.5px}
@@ -153,6 +155,11 @@ export const REFONTE_SIDE_CSS = `
 @media (min-width:1021px) and (min-height:1000px){
  .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:12px}
  .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button>svg,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor>svg{width:20px;height:20px;flex-basis:20px}
+}
+@media (min-width:1021px) and (min-height:1200px){
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{min-height:44px;flex-basis:44px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:15px;gap:14px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button>svg,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor>svg{width:22px;height:22px;flex-basis:22px}
 }
 @media (min-width:1021px) and (max-height:940px){
  .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{min-height:28px;flex-basis:28px;margin:0}

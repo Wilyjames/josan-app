@@ -5,43 +5,39 @@ est mal répartie (grand vide entre la liste et le pied) ; elle doit occuper sa 
 inutile, sans toucher au rendu Admin/GF.
 Branche : a/hotfix-nav-1111 depuis origin/coord/train-ecrans-5 @eadc4e6a19.
 
-## Correction (un seul fichier d'app)
-`src/styles/refonte/side.js` (+45 lignes en fin de REFONTE_SIDE_CSS). Portée : `.side.no-print:not(:has(.mvs-grp))` —
-Admin et GF sont les seuls à porter le groupe « Mitarbeiter-Ansicht » (`.mvs-grp`, App.jsx MaViewSwitch) : aucune règle
-neuve ne les atteint. Au bureau seulement (≥ 1021 px) ; le tiroir ☰ (≤ 1020 px) ne change pas.
-- les groupes du menu (une entrée visible + sous-vues cachées) passent en `display:contents` : chaque entrée VISIBLE est
-  une ligne souple de la liste (flex 1, de 28-32 px à 56 px), répartie sur toute la hauteur ;
-- police 14 px, 14,5 px dès 860 px de haut, 15 px (icônes 20 px) dès 1000 px ;
-- jusqu'à 940 px de haut, lignes à 28 px mini (souris) ; sous 820 px logo, recherche, espacements et pied resserrés ;
-- au doigt (pointer:coarse, ≥ 1021 px : iPad paysage) : lignes, recherche, réglages du pied, Schriftart, Abmelden à 44 px.
-App.jsx (22520) et styles.js (21440) : non touchés.
+## Correction (un seul fichier d'app) — avec le complément de Wilfrid (2e capture, 13:23Z)
+`src/styles/refonte/side.js` (fin de REFONTE_SIDE_CSS). Portée : `.side.no-print:not(:has(.mvs-grp))` — Admin et GF sont
+les seuls à porter « Mitarbeiter-Ansicht » (`.mvs-grp`) : aucune règle neuve ne les atteint. Bureau seulement (≥ 1021 px) ;
+le tiroir ☰ (≤ 1020 px) ne change pas. App.jsx (22520) et styles.js (21440) non touchés.
+- les groupes du menu (une entrée visible + sous-vues cachées) passent en `display:contents` : chaque entrée VISIBLE est une
+  ligne souple de la liste (flex colonne) ; hauteur de ligne = place disponible ÷ nombre d'entrées, bornée :
+  plafond 64 px (pas de boutons géants) ; minimum 44 px dès 1200 px de haut, 32 px en dessous, 28 px sous 940 px (sinon
+  14-16 entrées défileraient à 768/900/1080) ;
+- au-delà du plafond, l'espace restant se RÉPARTIT entre les lignes ; « Nach Nutzung ordnen » reste la dernière ligne de la
+  liste ; le pied ne bouge pas ;
+- police 13,5 → 14 px, 14,5 px dès 860 px de haut, 15 px (icônes 20) dès 1000, icônes 22 px dès 1200 (16 px coupait
+  « Verwaltung & System » : resté à 15) ; aucun libellé coupé (sonde) ;
+- sous 820 px de haut, logo, recherche, espacements et pied se resserrent ;
+- au doigt (pointer:coarse, iPad paysage) : lignes, recherche, réglages du pied, Schriftart, Abmelden à 44 px.
 
-## Mesures (HOTFIX-NAV/outils/nav.mjs : app bâtie, PGlite, comptes p-rolle-*, réseau hors 127.0.0.1 coupé — 0 appel)
-9 rôles × 1366×768, 1440×900, 1920×1080, 1024×768 et 1180×820 au doigt (UA Mac + tactile). JSON : HOTFIX-NAV/mesures/.
-| rôle (entrées) | 1366×768 avant → après | 1440×900 | 1920×1080 |
-|---|---|---|---|
-| Einsatzleitung (14) | défile 255 px → 0, lignes 34 px | défile 123 → 0, 35 px | vide 81 → 24, 44 px |
-| Teamleiter (16) | défile 339 → 0, 29 px | défile 207 → 0, 31 px | défile 27 → 0, 38 px |
-| Verwaltung (12) | défile 171 → 0, 39 px | défile 39 → 0, 41 px | vide 165 → 24, 52 px |
-| Kraftstoff (10) | défile 87 → 0, 47 px | vide 69 → 24, 49 px | vide 249 → 24, 56 px |
-| Material (9) | défile 45 → 0, 52 px | vide 111 → 24, 54 px | vide 291 → 24, 56 px |
-| Lohn (11) / Unterkunft (10) | défile 129 / 87 → 0 | vide 27 / 69 → 24 | vide 207 / 249 → 24 |
-| Administrator, GF (19) | identiques | identiques | identiques |
-Vide sous la liste après : 14-24 px partout (< une ligne). Police avant 13,5 px ; après 14 / 14,5 / 15 px.
-Au doigt (1024×768, 1180×820) : 0 cible < 44 px pour ces profils (avant : 17 à 24). Limite physique : 14-16 lignes de
-44 px ne tiennent pas dans 768/820 px ; Einsatzleitung, Teamleiter, Verwaltung, Lohn (et Kraftstoff/Unterkunft à 1024×768)
-y DÉFILENT encore (comme avant, mais moins : 255 → 209 px pour Einsatzleitung). Kraftstoff/Material/Unterkunft tiennent à 1180×820.
-Admin / GF au doigt : 32 cibles < 44 px, INCHANGÉ volontairement (ordre : leur rendu reste identique).
+## Mesures — tableau complet : HOTFIX-NAV/mesures/tableau-avant-apres.md (9 rôles × 7 tailles)
+Outil HOTFIX-NAV/outils/nav.mjs : app bâtie, PGlite, comptes p-rolle-*, réseau hors 127.0.0.1 coupé (0 appel).
+Cas de la capture (12 entrées, barre de 1330 px, Verwaltung) : vide sous la liste 415 → 24 px, lignes 40 → 64 px, police 13,5 → 15.
+Bureau, tous profils hors Admin/GF, à 1366×768, 1440×900, 1920×1080, 1920×1330, 2560×1440 : la liste ne défile plus
+(avant : jusqu'à 339 px), vide sous la liste 14-24 px partout (avant : jusqu'à 651 px).
+Au doigt (1024×768, 1180×820) : 0 cible < 44 px pour ces profils (avant 17-24). Limite physique : 14-16 lignes de 44 px ne
+tiennent pas dans 768/820 px — Einsatzleitung, Teamleiter, Verwaltung, Lohn y défilent encore (moins qu'avant).
 
 ## Admin / GF au pixel près
-Capture PNG de la barre avant (eadc4e6a19) et après, master et chefin, aux 5 tailles : 10/10 fichiers IDENTIQUES à l'octet (cmp).
+Captures PNG de la barre, master et chefin, 7 tailles : 13/14 identiques à l'octet dans le passage complet ; la 14e (master
+1920×1330) différait par l'état partagé du monde de banc au fil du passage (vide 65 vs 85 px, données) — rejouée isolément
+deux fois sur chaque build : 4/4 identiques (md5 27be56c4…), captures « -isole » jointes. Aucune règle neuve ne cible .mvs-grp.
+Au doigt, Admin/GF gardent 32 cibles < 44 px dans la barre : INCHANGÉ volontairement (ordre : rendu identique).
 
 ## Bancs (codes nus)
-- `npx vitest run src/__tests__/hotfix-nav-1111` → 0 (4/4) ; sur la feuille d'avant : 2/4 rouges (« la liste défile de 292 px »,
-  « ligne de 40 px »).
-- 272 fichiers de bancs qui lisent la feuille → 0 (3822/3822). eslint des fichiers touchés → 0.
-Captures avant/après : HOTFIX-NAV/captures/ (Einsatzleitung, Teamleiter, Verwaltung, Kraftstoff, Material, Admin, GF à
-1366×768, 1920×1080, 1024×768 doigt).
+- `npx vitest run src/__tests__/hotfix-nav-1111` → 0 (5/5) ; sur la feuille d'avant : 3/5 rouges (« la liste défile de 292 px »,
+  « ligne de 40 px », « expected 40 ≥ 44 » pour le cas 12 entrées / 1330 px).
+- 272 fichiers de bancs qui lisent la feuille → 0 (3823/3823). eslint fichiers touchés → 0.
 
 ## POINT D'ARRÊT
-Vert, poussé, RENDU envoyé. Ouvert (décision d'A/Wilfrid) : au doigt, Admin/GF gardent des cibles < 44 px dans la barre.
+Vert, poussé, RENDU envoyé. Ouvert (décision d'A/Wilfrid) : Admin/GF au doigt.
