@@ -35,7 +35,7 @@
 //  écrire des chemins ; l'écran passe toujours par `go`, qui juge.
 // ============================================================
 import { MA_START_REITER } from "../maStartPlan.js";
-import { isoWeek, revDate } from "../dates.js";
+import { isoWeek, isoJahr, revDate } from "../dates.js";
 
 /** Les écrans qui portent une semaine (le sélecteur de semaine de la coque). */
 export const WOCHEN_SICHTEN = Object.freeze(["plan", "bilanz", "wa", "unbest", "fuel", "material", "ln", "durchfuehrung", "msgs"]);
@@ -43,12 +43,15 @@ export const WOCHEN_SICHTEN = Object.freeze(["plan", "bilanz", "wa", "unbest", "
 const SICHT_RE = /^[a-z][a-z0-9_]{0,40}$/;
 const KW_RE = /^kw(\d{1,2})-(\d{4})$/;
 
-/** L'année ISO d'un lundi : celle de son jeudi. Le 29.12.2025 est en KW 1 de 2026. */
-function isoJahr(montag) {
-  const d = new Date(montag.getTime());
-  d.setDate(d.getDate() + 3);
-  return d.getFullYear();
-}
+//  T-01 (audit transverse 11.11, ancien constat RAPPORT-L04 « A ROUTER » n°15)
+//  — L'ANNÉE ISO SE LIT SUR LE MÊME CALENDRIER QUE LE NUMÉRO. Ce module avait
+//  sa copie privée d'`isoJahr`, écrite sur les champs LOCAUX (setDate puis
+//  getFullYear), alors que son voisin `isoWeek` lit déjà le calendrier de
+//  Berlin. À l'ouest de UTC, le lundi 29.12.2025 — KW 1 de 2026 — donnait
+//  l'adresse « kw1-2025 » : le lien ouvrait une semaine d'un an trop tôt.
+//  La copie est retirée ; c'est la jumelle de `isoWeek` dans `dates.js`
+//  (BUGS-947, 16.10.2026) qui répond, par la même autorité et le même
+//  calendrier. Une règle, un fabricant.
 
 /** « kw41-2026 » pour le lundi donné ; "" pour une date illisible. */
 export function kwSegment(montag) {
