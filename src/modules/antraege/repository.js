@@ -32,9 +32,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { schalterAn } from "../../data/backendFlag.js";   // E1 (M1.ba-09)
-export const STORNO_GLEICHER_MONAT = "antraege:vorschuss_storno_gleicher_monat";
-const stornoGleicherMonat = () => { try { return schalterAn(STORNO_GLEICHER_MONAT); } catch { return false; } };
+import { stornoGleicherMonat } from "./schalter.js";   // E1 (M1.ba-09)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,

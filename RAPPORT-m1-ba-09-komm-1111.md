@@ -70,7 +70,7 @@ Base : prod ba579f7185 (express 32j) fusionnée.
 | G10a la Dispo écrit une Mitteilung au MA | MARCHE | Team › Neuer Chat › Dorian Hellmann › Senden → `state:msgs` | — |
 | G10b le MA la reçoit, la lit | MARCHE | liste Team ×1, fil Disposition ×1, `rm: true` écrit | — |
 | G10c la Dispo voit l'accusé de lecture | PARTIEL | la bulle ne montre que l'heure | FAUTE G10c à A.hotfix-team-rubriken (dispoteam/komm/MaFaden.jsx:63), patch une ligne |
-| F2 (203) Teamleiter et fil Disposition du MA | tranché par M1 | règle + Mitteilungen-Zentrale derrière `chat:tl_ohne_dispo_faden` AUS (`docs/schalter/chat-tl-ohne-dispo-faden.md`) | branchements KommTeam.jsx:604 et App.jsx:13661 routés avec patch |
+| F2 (203) Teamleiter et fil Disposition du MA | tranché par M1 | règle + Mitteilungen-Zentrale derrière `komm:tl_ohne_dispo_faden` AUS (`docs/schalter/komm-tl-ohne-dispo-faden.md`) | branchements KommTeam.jsx:604 et App.jsx:13661 routés avec patch |
 
 Bancs ajoutés (rouge avant, vert après) : `chat/__tests__/ba09-reaktionen-leerer-faden.test.jsx`,
 `anschlaege/__tests__/ba09-g7c-zaehler-erster-render.test.jsx`, `mitteilungen/__tests__/ba09-f2-tl-ohne-dispo-faden.test.js`.
