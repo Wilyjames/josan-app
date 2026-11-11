@@ -7,7 +7,7 @@
 //  Les taux horaires (grundlohn_geaendert…) ne sont PAS concernés : décision
 //  séparée, inchangée.
 // ============================================================
-import { siehtLohnJePerson } from "../../lib/roles.js";
+import { siehtLohnJePerson } from "../../lib/roles.js"; import { schalterAn } from "../../data/backendFlag.js";
 
 export const GEHALT_AKTIONEN = Object.freeze(["buero_kondition", "buero_kondition_entfernt"]);
 
@@ -32,10 +32,14 @@ export const betragVerdeckt = ohneBetrag;   // mod-verlauf 11.11 : la porte de l
 
 /** L'entrée telle que CE profil peut la lire. `drole` vide (banc, hors
  *  session) : montant masqué — liste blanche (K4-QCM-LUECKEN, Lücke 3). */
-export function gehaltMaskieren(e, drole) {
+export function gehaltMaskieren(e, drole, lohnsatz = lohnsatzMaskeAn()) {   // n° 26 : `lohnsatz` = l'interrupteur, lu par l'écran (dépendance du useMemo) ou ici
   if (!e || siehtLohnJePerson(drole)) return e;   // W4 → hatRecht('sonder.verdienst_je_person')
   if (GEHALT_AKTIONEN.includes(e.aktion)) return { ...e, vorher: ohneBetrag(e.vorher), nachher: ohneBetrag(e.nachher), ...(Array.isArray(e.korrigiertDurch) ? { korrigiertDurch: e.korrigiertDurch.map((k) => (k && typeof k === "object" ? korrekturOhneBetrag(k) : k)) } : {}) };   // mod-verlauf 11.11 : le renvoi « später korrigiert » (mitKorrekturen) porte la correction ENTIÈRE — elle se tait avec sa ligne
   if (korrigiertGehalt(e)) return korrekturOhneBetrag(e);
+  if (lohnsatz) {   // n° 26 (11.11.2026) : les taux horaires PAR PERSONNE — derrière l'interrupteur, AUS par défaut
+    if (STUNDENSATZ_AKTIONEN.includes(e.aktion)) return { ...satzOhneBetrag(e), ...(Array.isArray(e.korrigiertDurch) ? { korrigiertDurch: e.korrigiertDurch.map((k) => (k && typeof k === "object" ? satzOhneBetrag(k) : k)) } : {}) };
+    if (korrigiertStundensatz(e)) return satzOhneBetrag(e);
+  }
   return e;
 }
 
@@ -70,4 +74,55 @@ function korrekturOhneBetrag(e) {
   if (!istObjekt(details)) return { ...e, vorher: ohneBetrag(e.vorher), nachher: e.nachher == null ? e.nachher : "—" };
   if (details.richtig != null) details.richtig = "—";
   return { ...e, vorher: ohneBetrag(e.vorher), nachher: e.nachher == null ? e.nachher : "—", details };
+}
+
+// ============================================================
+//  11.11.2026 · n° 26 (décision du coordinateur sur ordre de Wilfrid) — LES
+//  TAUX HORAIRES PAR PERSONNE SE TAISENT AUSSI, DERRIÈRE UN INTERRUPTEUR.
+//
+//  Le journal global (Teamleiter, QM…) montrait le Grundlohn, le fester
+//  Stundensatz, le Funktions-Zusatz d'un Mitarbeiter nommé, ses Konditionen
+//  (lohn/repository.js) et le Stundenlohn d'une fiche orpheline (App.jsx), en
+//  clair, avant → après. La décision du 27.10 les avait laissés à part ; ils
+//  ferment maintenant comme le Fixgehalt : l'entrée reste (qui, quand, sur
+//  qui, l'acte), le montant devient « — » à l'écran, dans la recherche et
+//  dans le CSV ; Master, Geschäftsführung et Lohn lisent tout comme avant.
+//
+//  INTERRUPTEUR `read_from["verlauf:lohnsatz_maske"] = "an"`, ABSENT = AUS :
+//  rien ne change en production tant qu'il n'est pas posé (runbook :
+//  docs/schalter/verlauf-lohnsatz-maske.md). Le même interrupteur arme la
+//  part serveur (brouillon SQL « NUMÉRO À VENIR »), qui doit être posée AVANT.
+//  Les taux d'une FONCTION ou d'une règle (Funktions-Zusatz Ausgangswert,
+//  Zuschläge, Vertragsvolumen) ne nomment personne : ils restent lisibles.
+// ============================================================
+export const LOHNSATZ_SCHALTER = "verlauf:lohnsatz_maske";
+export const STUNDENSATZ_AKTIONEN = Object.freeze([
+  "grundlohn_geaendert", "grundlohn geaendert",
+  "fester_stundensatz_geaendert", "fester stundensatz geaendert",
+  "funktions_zusatz_geaendert", "funktions-zusatz geaendert",
+  "verwaister_stundenlohn_entfernt", "verwaister stundenlohn entfernt",
+  "lohn_kondition_gesetzt", "lohn_kondition_zurueckgenommen",
+]);
+/** Les clés de `details` qui portent un taux (lohn/repository.js, App.jsx) ou la valeur juste d'une correction. */
+const SATZ_DETAILS = ["wert", "std", "feste", "zusaetze", "richtig"];
+
+/** L'interrupteur, tel que ce poste le lit (`app_config.read_from`, relu toutes les 5 min). */
+export function lohnsatzMaskeAn() {
+  try { return schalterAn(LOHNSATZ_SCHALTER); } catch { return false; }
+}
+/** Cette entrée corrige-t-elle une ligne de taux horaire par personne ? */
+export function korrigiertStundensatz(e) {
+  if (!e || e.aktion !== KORREKTUR_AKTION || !istObjekt(e.details)) return false;
+  const v = istObjekt(e.details.vorher) ? e.details.vorher.aktion : null;
+  return STUNDENSATZ_AKTIONEN.includes(v) || STUNDENSATZ_AKTIONEN.includes(e.details.korrigierteAktion);
+}
+function satzOhneBetrag(e) {
+  const verdeckt = (v) => (v == null ? v : "—");
+  const out = { ...e, vorher: verdeckt(e.vorher), nachher: verdeckt(e.nachher) };
+  if (istObjekt(e.details)) {
+    const d = { ...e.details };
+    for (const k of SATZ_DETAILS) if (d[k] != null) d[k] = "—";
+    out.details = d;
+  }
+  return out;
 }

@@ -1,0 +1,41 @@
+# Schalter `verlauf:lohnsatz_maske` — Runbook
+
+Stand 11.11.2026, rev-verlauf-1111, Entscheidung n° 26 (Koordinator, auf Anweisung von Wilfrid).
+**Nur der Deploy-Agent schaltet.** Erst Staging `S`, dann Prod `P`. Standard: **AUS** (Schlüssel fehlt).
+
+## Was der Schalter schließt
+
+Für jedes Profil **ohne** `lohn.betraege_lesen` / `sonder.verdienst_je_person` (also nicht Administrator, Geschäftsführung, Lohn):
+
+| | Vorher (AUS) | Mit `an` |
+|---|---|---|
+| n° 26 — Stundensätze je Person im Verlauf (`grundlohn_geaendert`, `fester_stundensatz_geaendert`, `funktions_zusatz_geaendert`, `verwaister_stundenlohn_entfernt`, `lohn_kondition_gesetzt/_zurueckgenommen`, auch die Formen mit Leerzeichen) | Betrag lesbar (Bildschirm, Suche, CSV, Server) | vorher/nachher „—“, `details.wert/std/feste/zusaetze` „—“; Zeile, Person, Zeit, Akt bleiben |
+| H1 — Richtigstellung einer Fixgehalt- oder Stundensatz-Zeile (Server) | `nachher` und `details.richtig` im Klartext über das Netz | „—“; `vorher` wie die Originalzeile maskiert |
+| H2 — Richtigstellung einer `dokument_*`/`medizinisch*`-Zeile ohne Kategorie-Marke | nie geprüft | folgt der Sichtbarkeit der Originalzeile |
+| H5 — direkte Lesung `event_log` (Policy `event_log_select`, Recht `verlauf.select`: Teamleiter, QM) | rohe vorher/nachher, auch Fixgehalt: die Masken der RPC sind umgehbar | diese Zeilen (Fixgehalt, Stundensatz, ihre Korrekturen) nicht mehr direkt lesbar; die RPC liefern sie maskiert |
+
+Regeln ohne Person (Zuschläge, Funktions-Zusatz-Ausgangswert, Vertragsvolumen) bleiben lesbar. Kein Recht wird geändert (`role_permissions` unberührt), keine Daten werden geschrieben.
+
+## Reihenfolge
+
+1. **Code** (Zweig `a/rev-verlauf-1111`) geht in den Train. Der Schalter fehlt → keine Änderung.
+2. **Migration**: `supabase/entwuerfe/NUMERO-A-VENIR_rev_verlauf_lohnsatz_maske.sql` erhält vom Koordinator eine Nummer, wird nach `supabase/migrations/<nummer>_rev_verlauf_lohnsatz_maske.sql` verschoben und unter `ausstehend` in `supabase/baseline/manifest-abweichungen.json` eingetragen. Danach `node scripts/db-manifest.mjs vergleich` → 0. Bank: `src/modules/verlauf/__tests__/n26-lohnsatz-maske-entwurf-pglite.test.js` (dort den Pfad anpassen).
+3. **Staging**: Migration einspielen. Ohne Schalter ist jede Lesung byte-gleich (Bank ①).
+4. **Staging, Schalter an**:
+   ```sql
+   update public.app_config set value = value || '{"verlauf:lohnsatz_maske":"an"}'::jsonb where key = 'read_from';
+   ```
+   Prüfen: als Teamleiter Verlauf öffnen, eine `grundlohn_geaendert`-Zeile zeigt „— → —“; als Lohn den Betrag. Direkte Lesung als Teamleiter: `select count(*) from event_log where aktion = 'buero_kondition'` → 0.
+5. **Prod**: Schritt 3 (Migration), dann mit dem OK des Inhabers Schritt 4.
+
+## Zurück
+
+```sql
+update public.app_config set value = value - 'verlauf:lohnsatz_maske' where key = 'read_from';
+```
+Die Clients lesen `read_from` alle 5 Minuten neu, der Server sofort. Die Migration selbst muss dafür nicht zurückgenommen werden (ohne Schalter = vorher).
+
+## Hinweise
+
+- **Der Server zuerst.** Die Bildschirmmaske allein schützt nichts, solange der Server die Werte liefert (H1/H5). Den Schalter nie vor der Migration setzen.
+- **H2-Kosten**: nur Zeilen `eintrag_richtiggestellt` einer `dokument_*`/`medizinisch*`-Zeile suchen ihre Originalzeile (über `event_log_aktion_idx` + `payload->>'id'`). Bei sehr vielen solchen Korrekturen: Ausdrucksindex auf `(payload->>'id')` erwägen (nicht Teil dieses Entwurfs).

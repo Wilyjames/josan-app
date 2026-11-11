@@ -7,7 +7,7 @@
 //  ici, chacune avec la faute qu'elle ferme (banc :
 //  src/__tests__/mod-verlauf-1111/).
 // ============================================================
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag, berlinTagPlus, berlinInstant } from "../../lib/dates.js";
 
 const jour = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -73,4 +73,23 @@ export function ohneDoppelte(liste) {
 export function zeilenSchluessel(e, i, j) {
   const id = e && e.id != null ? String(e.id) : "";
   return id || `ohne-id-${i}-${j}`;
+}
+
+/** ⑤ P020-F12 (parcours 020) — LA TUILE « heute » CHANGE DE JOUR À MINUIT.
+ *
+ *  `jetzt` est posé à la lecture (le rendu reste pur) : un écran laissé
+ *  ouvert pendant que minuit passe gardait le compte de la VEILLE. L'écran
+ *  arme une minuterie jusqu'au prochain minuit de BERLIN (23 ou 25 heures
+ *  les jours de changement d'heure : on part du calendrier, pas de 24 h) et
+ *  y repose `jetzt`. Rend des millisecondes ≥ 1 000, ou `null` si l'instant
+ *  est illisible (alors rien n'est armé). */
+export function msBisBerlinMitternacht(jetzt) {
+  const t = Number(jetzt);
+  if (!Number.isFinite(t) || t <= 0) return null;
+  const morgen = berlinTagPlus(berlinTag(new Date(t)), 1);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(morgen);
+  if (!m) return null;
+  const mitternacht = berlinInstant(+m[1], +m[2], +m[3]);
+  const ms = mitternacht ? mitternacht.getTime() - t : NaN;
+  return Number.isFinite(ms) ? Math.max(1000, ms + 50) : null;
 }
