@@ -57,7 +57,7 @@ export const ECHTZEIT_KARTE = {
   "state:dateien_archiv": [["anschlaege"],["dateien"],["datencenter"]],
   "state:dateien_status": [["anschlaege"],["dateien"],["datencenter"]],
   "state:datencenter": [["dateien"],["datencenter"]],
-  "state:dispomsgs": [["abschluss"],["chat"],["durchfuehrung"]],
+  "state:dispomsgs": [["abschluss"],["durchfuehrung"]],
   "state:dispoprofiles": [["fuhrpark"],["lohn"],["verwaltung"]],
   "state:distanzmatrix": [["einsatzsteuerung"],["kraftstoff"],["sonstige_antraege"]],
   "state:dokumentation_regeln": [["abschluss"],["durchfuehrung"]],

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T16:26:16.360Z",
+ "erzeugtAm": "2026-11-11T16:36:37.300Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3717,
+  "ancresDansLeCode": 3722,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -3869,6 +3869,16 @@
     "zeile": 3207
    },
    {
+    "anker": "pm-aushang-suivi",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 383
+   },
+   {
+    "anker": "pm-aushang-veroeffentlichen",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 294
+   },
+   {
     "anker": "pw-eigene-akte",
     "datei": "src/legacy/App.jsx",
     "zeile": 3564
@@ -4634,24 +4644,9 @@
     "zeile": 123
    },
    {
-    "anker": "team.anfragen.",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 37
-   },
-   {
     "anker": "team.anfragen.archivieren",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 71
-   },
-   {
-    "anker": "team.anfragen.art.",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 29
-   },
-   {
-    "anker": "team.anfragen.band.",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 34
    },
    {
     "anker": "team.anfragen.detail",
@@ -4659,29 +4654,14 @@
     "zeile": 54
    },
    {
-    "anker": "team.anfragen.dringend",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 27
-   },
-   {
     "anker": "team.anfragen.geste",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 70
    },
    {
-    "anker": "team.anfragen.liste",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 30
-   },
-   {
     "anker": "team.anfragen.schreiben",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 72
-   },
-   {
-    "anker": "team.anfragen.suche",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 28
    },
    {
     "anker": "team.anhang",
@@ -4802,6 +4782,16 @@
     "anker": "team.blase.menu",
     "datei": "src/modules/dispoteam/komm/BlasenMenue.jsx",
     "zeile": 47
+   },
+   {
+    "anker": "team.brett",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1183
+   },
+   {
+    "anker": "team.brett.kopf",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1183
    },
    {
     "anker": "team.chat",
@@ -5482,6 +5472,11 @@
     "anker": "team.zuruecknehmen.grund",
     "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
     "zeile": 58
+   },
+   {
+    "anker": "teamleiter-schwarzes-brett",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 377
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -7786,6 +7781,16 @@
     "zeile": 3207
    },
    {
+    "anker": "pm-aushang-suivi",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 383
+   },
+   {
+    "anker": "pm-aushang-veroeffentlichen",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 294
+   },
+   {
     "anker": "profil.gruppen-nachweise",
     "datei": "src/modules/chat/components/TeamGruppen.jsx",
     "zeile": 219
@@ -8521,24 +8526,9 @@
     "zeile": 123
    },
    {
-    "anker": "team.anfragen.",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 37
-   },
-   {
     "anker": "team.anfragen.archivieren",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 71
-   },
-   {
-    "anker": "team.anfragen.art.",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 29
-   },
-   {
-    "anker": "team.anfragen.band.",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 34
    },
    {
     "anker": "team.anfragen.detail",
@@ -8546,29 +8536,14 @@
     "zeile": 54
    },
    {
-    "anker": "team.anfragen.dringend",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 27
-   },
-   {
     "anker": "team.anfragen.geste",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 70
    },
    {
-    "anker": "team.anfragen.liste",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 30
-   },
-   {
     "anker": "team.anfragen.schreiben",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 72
-   },
-   {
-    "anker": "team.anfragen.suche",
-    "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
-    "zeile": 28
    },
    {
     "anker": "team.anhang",
@@ -8689,6 +8664,16 @@
     "anker": "team.blase.menu",
     "datei": "src/modules/dispoteam/komm/BlasenMenue.jsx",
     "zeile": 47
+   },
+   {
+    "anker": "team.brett",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1183
+   },
+   {
+    "anker": "team.brett.kopf",
+    "datei": "src/modules/dispoteam/komm/KommTeam.jsx",
+    "zeile": 1183
    },
    {
     "anker": "team.chat",
@@ -9429,6 +9414,11 @@
     "anker": "team.zuruecknehmen.grund",
     "datei": "src/modules/dispoteam/komm/kommTeile.jsx",
     "zeile": 58
+   },
+   {
+    "anker": "teamleiter-schwarzes-brett",
+    "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "zeile": 377
    },
    {
     "anker": "tutorial.alle-gesehen",
@@ -25428,6 +25418,11 @@
     "anker": "fuer-dich-tausch",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
     "zeile": 109
+   },
+   {
+    "anker": "gesendet-grund",
+    "datei": "src/modules/chat/components/MaGesendet.jsx",
+    "zeile": 33
    },
    {
     "anker": "gesendet-karte",
@@ -45811,7 +45806,7 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 223,
+    "ancresDeLaVue": 224,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
@@ -45882,7 +45877,7 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 223,
+    "ancresDeLaVue": 224,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
