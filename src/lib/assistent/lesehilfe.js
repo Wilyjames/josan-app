@@ -116,7 +116,7 @@ export const monatVon = (wort) => {
 
 const gueltigerTag = (j, m, t) => {
   if (!(m >= 1 && m <= 12 && t >= 1 && t <= 31)) return false;
-  if (j == null) return true;
+  if (j == null) j = 2024;   // revue 11.11 (P081-2) : sans année, une année bissextile juge — le 31.02 n'existe dans aucune, le 29.02 dans certaines
   const d = new Date(j, m - 1, t, 12);
   return d.getMonth() === m - 1 && d.getDate() === t;
 };
