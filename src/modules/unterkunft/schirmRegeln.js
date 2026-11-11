@@ -203,3 +203,14 @@ export function fallFuerEntscheidung(d, e) {
   const laenge = Math.round((new Date((block.bis || block.von) + "T12:00:00") - new Date(block.von + "T12:00:00")) / 86400000) + 1;
   return { ...d, tageInFolge: { ...folge, von: block.von, bis: block.bis || block.von, laenge } };
 }
+
+/** REV-1111 — LA RÉPARTITION RETENUE APPARTIENT AU GESTE ENTIER : clef d'envoi,
+ *  maison, mois ET montant. Retenue par la seule clef, un montant corrigé après
+ *  un échec (900 → 950) repartait avec l'ancienne répartition (900 encaissés).
+ *  Le même geste rejoué à l'identique garde, lui, la même répartition (et les
+ *  mêmes sous-clefs `ruf:id`) : pas de second versement. Rend { cache, teile }. */
+export function zahlungTeileFuer(cache, ruf, zahlungen, unterkunftId, monat, betrag) {
+  const sig = `${ruf}|${unterkunftId}|${monat}|${R2(betrag)}`;
+  const c = cache && cache.sig === sig ? cache : { sig, ruf, teile: zahlungVerteilen(zahlungen, unterkunftId, monat, betrag) };
+  return { cache: c, teile: c.teile };
+}

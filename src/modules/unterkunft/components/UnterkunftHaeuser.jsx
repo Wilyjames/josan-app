@@ -76,7 +76,7 @@ import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   hausKonflikte, hausKonfliktSatz,
   // 05.09.2026 · S54 — le RESTE du mois et l'échéance qui le tient : la
   // boîte d'encaissement de la carte ne fait plus d'arithmétique à elle.
-  restMieteFuerMonat, faelligkeitFuerMonat } from "../logic.js"; import { zahlungVerteilen, einmal, zahlDe } from "../schirmRegeln.js";
+  restMieteFuerMonat, faelligkeitFuerMonat } from "../logic.js"; import { zahlungTeileFuer, einmal, zahlDe } from "../schirmRegeln.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
@@ -382,7 +382,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     try {
       const haus = unterkuenfte.find((x) => x.id === zahlung.unterkunftId);
       const faellig = faelligkeitFuerMonat(haus, zahlung.monat, zahlungen);
-      if (!zahlungRufRef.current) zahlungRufRef.current = neuerZahlungsRuf(); const ruf = zahlungRufRef.current; if (zahlungTeileRef.current.ruf !== ruf) zahlungTeileRef.current = { ruf, teile: zahlungVerteilen(zahlungen, zahlung.unterkunftId, zahlung.monat, +zahlung.betrag) }; const teile = zahlungTeileRef.current.teile;   // MOD-1111
+      if (!zahlungRufRef.current) zahlungRufRef.current = neuerZahlungsRuf(); const ruf = zahlungRufRef.current; const verteilt = zahlungTeileFuer(zahlungTeileRef.current, ruf, zahlungen, zahlung.unterkunftId, zahlung.monat, +zahlung.betrag); zahlungTeileRef.current = verteilt.cache; const teile = verteilt.teile;   // MOD-1111 ; REV-1111 : le montant corrigé refait la répartition
       if (faellig && teile.some((t) => t.id !== faellig.id)) for (const t of teile) await unterkunftZahlungRepository.erfassen(t.id, { betrag: t.betrag, clientRequestId: ruf + ":" + t.id }, akteur); else if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id,
         { betrag: +zahlung.betrag, clientRequestId: zahlungRufRef.current }, akteur);
       else await unterkunftRepository.zahlungErfassen(zahlung.unterkunftId,
