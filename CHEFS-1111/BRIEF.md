@@ -84,3 +84,12 @@ Le chef 5 a rempli son contexte à 60–90 s. Cadence des chefs : UN passage tou
 
 ## AVENANT 11 (23:33Z) — UN SEUL relanceur, plus de création
 Mesuré : le refus « rate_limited » est un quota PARTAGÉ par tout le compte (~19 machines par 4 min). Plusieurs émetteurs en même temps = tout le monde refusé. Donc : (1) les chefs N'ENVOIENT PLUS de message de démarrage aux fenêtres PENDING — un agent « relanceur unique » le fait pour tous, par rafales ; (2) AUCUNE création de fenêtre (wagon, correctifs) tant que les PENDING ne sont pas résorbés : une faute sans propriétaire vivant se note « EN ATTENTE DE MACHINE » dans le relevé ; (3) un wagon se prépare seulement dans une fenêtre qui tourne déjà. Les messages aux fenêtres qui TRAVAILLENT restent permis.
+
+## AVENANT 12 (00:20Z) — ordre de Wilfrid : répondre, donner la suite, archiver, aller vite
+1. AUCUNE fenêtre ne reste arrêtée sans réponse. À chaque passage, pour chaque fenêtre IDLE de ton groupe : (a) elle pose une question → tu RÉPONDS tout de suite (tranche selon sa recommandation ; cas réservés à Wilfrid : tu lui dis « livre derrière interrupteur AUS / ne fais pas, inscrit POUR WILFRID, passe au point suivant ») ; (b) elle a fini et des fautes de son domaine l'attendent au tableau → tu lui donnes la prochaine faute ; (c) elle a fini, tout est poussé et plus rien ne l'attend → tu l'ARCHIVES (archive_session) et tu le notes.
+2. Tu réponds aussi aux questions des AUTRES chefs écrites dans leurs relevés sous « QUESTION AU GROUPE n : » (grep à chaque passage) et tu écris la réponse dans ton relevé sous « RÉPONSE AU GROUPE n : ».
+3. WAGONS PLUS VITE : dès qu'UNE revue est finie sans rouge, elle forme un wagon à elle seule dans sa propre fenêtre (sa branche a/rev-<nom>-1111 EST le wagon : écris « WAGON PRÊT : a/rev-<nom>-1111 @tête »). Ne plus attendre d'en grouper plusieurs.
+4. Une revue dont le wagon est dans un train DÉPLOYÉ et qui n'a plus de faute en attente s'archive.
+
+## AVENANT 13 (00:25Z) — TOUT EST TRANCHÉ
+Ordre de Wilfrid : le coordinateur tranche chaque décision ouverte. Lis chefs/DECISIONS-1111.md (35 points). Plus AUCUNE fenêtre n'attend une décision : relaie à chaque fenêtre concernée la ligne qui la concerne, et pour toute question nouvelle applique la RÈGLE GÉNÉRALE du haut de ce fichier (recommandation la plus prudente de la fenêtre ; ce qui réduit ou touche la paie = derrière AUS). La section « POUR WILFRID » de ton relevé ne garde que les GESTES : migration à poser en prod, interrupteur à basculer en prod, données à supprimer/réécrire.

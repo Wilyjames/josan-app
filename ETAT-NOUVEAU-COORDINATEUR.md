@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 00:15Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 00:20Z
 
 **a. Prod** : coord/train-ecrans-5 = `de4da92466`. Train 27+28 déployé le 10.11 à 22:27Z, staging + prod, `index-C05JbMFv.js` sur les 3 URL (josan-cockpit.de, www, staging workers.dev), 133 fichiers. Rien d'autre déployé depuis le 26c.
 
@@ -510,11 +510,11 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 |---|---|---|---|---|---|
 | a/lot-a-miete-zeilen-1111 | 947f3ba2b9 | 3 | 20261111101000  | 10.11 22:42 |  |
 | a/lot-b-tank-antraege-1111 | c8c1a29204 | 5 | 20261110120000 20261111102000  | 10.11 22:45 |  |
-| a/lot-c-sid-1111 | 3f4366eedc | 139 | 20261110112000 20261110120000 20261110121000 20261111104000 20261111104100 20261111107000  | 11.11 01:13 | 67+/67− |
-| a/lot-d-feld-merge-1111 | 5764ed447b | 4 | 20261111104000 20261111104100  | 10.11 22:50 |  |
+| a/lot-c-sid-1111 | 1047152a89 | 140 | 20261110112000 20261110120000 20261110121000 20261111104000 20261111104100 20261111107000  | 11.11 01:18 | 67+/67− |
+| a/lot-d-feld-merge-1111 | ae368f2b0b | 6 | 20261111104000 20261111104100 20261111104200  | 11.11 01:19 |  |
 | a/lot-e-praesenz-1111 | 6104db17cd | 3 |  | 10.11 22:40 |  |
 | a/lot-f-lesen-schnell-1111 | b8b6222a83 | 7 | 20261111106000 20261111106100 20261111106200 20261111106300  | 11.11 00:09 |  |
-| a/lot-g-offline-nummern-1111 | 10baa24ff3 | 8 | 20261111107000 20261111107100  | 11.11 01:12 |  |
+| a/lot-g-offline-nummern-1111 | eb8976231b | 9 | 20261111107000 20261111107100  | 11.11 01:19 |  |
 | a/lot-h-banc-rapide-1111 | f6177f269c | 8 |  | 11.11 00:55 |  |
 | a/lot-i-sperre-strikt-1111 | 2bae150903 | 4 | 20261110112000  | 10.11 23:28 |  |
 | a/lot-j-geld-sicht-1111 | 9f751555d3 | 8 | 20261111109000 20261111109100  | 11.11 00:55 |  |
@@ -552,7 +552,7 @@ But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaill
 - Autres BLOQUANTS ouverts : P010-1 (PWA hors ligne déconnecte le Mitarbeiter vers 10 s, src/lib/startWache.js) ; 046-1 (src/supabase.js + src/lib/kvEigen.js : dépôt de pièce refusé 42501 toute la session).
 - Les sous-coordinateurs remplissent leur contexte en 15 à 60 min : chacun rend un « rapport de relève » et le coordinateur en relance un neuf sur le même relevé (déjà fait pour les groupes 2, 5 ×2, 6, 7).
 
-Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 46/50 · parcours `a/parcours-*-1111` : 51/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 48/50 · parcours `a/parcours-*-1111` : 52/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
 
 **e. Numéros**
 - Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).
@@ -566,6 +566,7 @@ Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 46/50 · parco
 - **Délégation de Wilfrid (10.11 ~23:20Z) : « Quand il faut trancher, tranche selon ton Vorschlag ».** Les décisions ouvertes des lots, audits, revues et parcours sont tranchées selon la recommandation la plus prudente de la fenêtre, notées « TRANCHÉ » dans les commits et rapports. Restent chez Wilfrid : retirer un droit ou cacher une donnée à un profil, supprimer des données, changer un montant ou une règle de paie, basculer un interrupteur en prod, poser une migration en prod.
 - **POUR WILFRID, relevé au 10.11 23:58Z (rien n'est basculé ni posé)** : (1) Wirtschaftsbuch = Kosten de l'écran (train 29, renversable) ; (2) seuil de vraisemblance des heures Ist, 14 h proposées (P092-2) ; (3) fuite P009-03 = P010-2 : notes ★ (taux ?) des collègues dans la part serveur du Mitarbeiter — migration + interrupteur (lot L) ; (4) interrupteur e16_01 (Mitarbeiter lit tout state:dokumente) ; (5) statut LN « digital » (P002-4) ; (6) le Teamleiter décide-t-il Gespräche / « sonstige » (S30 contre ordre du 24.10) ; (7) Urlaub/Krank accordé posé par la Zeiterfassung sans urlaubkonto (P015-F4) ; (8) règle de paie « 15:75 » (P031-F2, livrée AUS) ; (9) migrations material (P004) ; (10) schreiben.verwaltung pour le Teamleiter (P019) ; (11) abschluss : le dépôt refuse-t-il le mois courant (revient sur Q15) ; (12) « Ganze Woche abgelehnt/bestätigt » change des Schichten déjà travaillées ; (13) datencenter R3 : voiler « Pflicht offen » = cacher à un profil ; (14) fahrgemeinschaft F5 : nettoyer des adresses enregistrées ; (15) anforderungen D2 : fermeture automatique, derrière AUS ; (16) einsatzsteuerung F12 : lecture seule en prod (la session du coordinateur ne peut pas lire la prod) ; (17) chat D3 : fonction serveur 20261111208000-208300 ; (18) P082-1 : retirer à Material/Kraftstoff/Fuhrpark l'écriture de state:ist/wa/conf/conf2/durchfuehrung/anwesen (ln_manager perdrait state:wa) ; (19) P082 : lecture de state:ln/state:wa par tous les profils Dispo ; (20) P082-3 : Anträge d'autrui dans la recherche, derrière AUS ; (21) audit 44 todo D1 : borner « Meine Aufgaben » par Abteilung cacherait à un profil. « Link kopieren » : décision du 05.11, ne pas rouvrir.
 - Dette de banc : bancs DATÉS (dépendent du jour réel) — hotfix-0611 ×2 corrigés le 10.11 ; s1-waechter-uhr-ticken-t23 à confirmer ; scripts/r33/boot-bank/welt.mjs:99-106 compte la semaine en 7×86 400 000 ms (lundis faux après le 25.10 sous TZ Berlin, lot H).
+- **11.11 00:25Z — ordre de Wilfrid : « Sur chaque décision ouverte, tu dois trancher. »** Les 35 points sont tranchés dans `CHEFS-1111/DECISIONS-1111.md` (remplace la liste « POUR WILFRID » ci-dessus). Restent des GESTES de Wilfrid : migrations en prod (sa phrase), interrupteurs en prod, suppression/réécriture de données.
 <!-- STATUT-FIN -->
 
 ## TRAIN 27+28 DÉPLOYÉ — 10.11.2026, 23:27 (coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd)
