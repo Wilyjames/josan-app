@@ -22,13 +22,13 @@ import * as zurueckTuer from "../zurueckRepository.js";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const DE = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/;
-const zuIso = (t) => {
+const zuIso = (t) => {   // 11.11 : un jour qui n'existe pas (31.02., 32.13.) n'est pas un jour — la FORME seule ne suffit pas
   const s = String(t || "").trim();
-  if (ISO.test(s)) return s;
   const m = DE.exec(s);
-  return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : null;
+  const iso = ISO.test(s) ? s : (m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : null);
+  const d = iso ? new Date(iso + "T12:00:00Z") : null; return d && !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === iso ? iso : null;
 };
-const plusTage = (heute, n) => { const d = new Date(heute + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const plusTage = (heute, n) => { const d = new Date(heute + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }; const zuDe = (iso) => { const s = String(iso || ""); return ISO.test(s) ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(0, 4)}` : s; };   // 11.11 : le jour se dit TT.MM.JJJJ, comme le libellé le demande
 
 export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschlaege = [], darfSchreiben = false,
   onPlan, onZuordnen = null, toast, heute, zurueckgestellt = null, tuer = zurueckTuer, modus: modusStart = "unbekannt" }) {
@@ -56,7 +56,7 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
       details: geteilt
         ? tt("Für alle Geräte: sie kommt zurück am gewählten Tag oder sobald sich der Befund ändert. Geschlossen wird nichts.")
         : tt("Nur auf diesem Gerät: sie kommt zurück am gewählten Tag oder sobald sich der Befund ändert. Geschlossen wird nichts."),
-      eingabe: { label: tt("Zurückstellen bis (TT.MM.JJJJ)"), pflicht: true, vorgabe: plusTage(heute, 7) },
+      eingabe: { label: tt("Zurückstellen bis (TT.MM.JJJJ)"), pflicht: true, vorgabe: zuDe(plusTage(heute, 7)) },
       gefahr: false, okLabel: tt("Zurückstellen"),
     });
     if (!antwort || !antwort.ok) return;
@@ -66,15 +66,15 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
     const erg = await tuer.zurueckstellen({ id: a.id, bis, fakt });
     if (!erg.ok) { toast && toast(tt(erg.text), "warn"); return; }
     setModus(erg.modus);
-    setRep({ ...rep, [a.id]: { bis, fakt } });
+    setRep((r) => ({ ...r, [a.id]: { bis, fakt } }));   // 11.11 rev : l'état du moment, pas celui du clic (deux gestes rapides ne s'écrasent plus)
     toast && toast(tt("Zurückstellen gespeichert") + (erg.modus === "geteilt" ? " (" + tt("für alle Geräte geteilt") + ")" : " (" + tt("nur auf diesem Gerät") + ")")
       + " — " + tt("sie kommt zurück, wenn der Tag da ist oder sich etwas ändert."), "ok");
   };
   const zurueckholen = async (a) => {
     const erg = await tuer.zurueckholen(a.id);
     if (!erg.ok) { toast && toast(tt(erg.text), "warn"); return; }
-    const neu = { ...rep }; delete neu[a.id];
-    setRep(neu);
+    setRep((r) => { const neu = { ...r }; delete neu[a.id];   // 11.11 rev : deux « Zurückholen » rapides — la première ne revient plus à l'écran
+      return neu; });
   };
 
   return (
@@ -108,7 +108,7 @@ export default function DatencenterAuffaelligkeiten({ auffaelligkeiten, vorschla
       {geparkt.length > 0 && <ul className="dc-liste">
         {geparkt.map((a) => (
           <li key={a.id} className="dc-zeile" data-anker="datencenter.auffaelligkeit.geparkt">
-            <div className="fns">{tt(a.text)} · {tt("zurückgestellt bis")} {rep[a.id].bis} · <span data-anker="datencenter.auffaelligkeit.geparkt-geraet" data-modus={modus}>{ortWort}</span></div>
+            <div className="fns">{tt(a.text)} · {tt("zurückgestellt bis")} {zuDe(rep[a.id].bis)} · <span data-anker="datencenter.auffaelligkeit.geparkt-geraet" data-modus={modus}>{ortWort}</span></div>
             {darfSchreiben && <div className="dc-akt">
               <button type="button" className="btn-ghost sm dc-tap" data-anker="datencenter.auffaelligkeit.zurueckholen"
                 onClick={() => zurueckholen(a)}>{tt("Zurückholen")}</button>
