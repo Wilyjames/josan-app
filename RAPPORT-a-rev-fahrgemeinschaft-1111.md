@@ -34,3 +34,12 @@ Aucune.
 
 ## POINT D'ARRÊT
 Wagon rendu à A (tête de ce commit). Suite : seconde revue — lenteur mesurée, collisions, serveur (RLS, index, N+1), CSS 390/820/1440.
+
+## SAUVEGARDE §8 (11.11, 09:05Z) — arrêt sur ordre de M1.chef-modules (relève inscrite dans annuaire/M1.md)
+- Aucun code modifié depuis le RENDU (@0fad43a98e) : rien d'inachevé dans l'arbre.
+- Le « verrou de lot » ci-dessus est LEVÉ (chef, 03:55Z) : les 22 fichiers du diff brut du lot J sont cette branche fusionnée dans J, pas un gel ; règle : `git log --oneline <merge-base>..origin/a/lot-j-geld-sicht-1111 -- <fichier>`, on n'écrit pas si un commit « Lot J » le touche.
+- Seconde revue, fait : une seule sonde CSS de l'écran d'entrée (Vorschläge), Administrator, 390/820/1440, jouée sur l'arbre de a/rev-fuhrpark-1111 (code fahrgemeinschaft du train, pas celui de cette branche) : 0 débordement, 0 ISO, 0 erreur de page. Les onglets Fahrten, Nicht optimiert, Probleme, Statistik ne sont PAS passés.
+- Seconde revue, NON faite : lenteur mesurée, collisions, serveur — lecture coupée par la limite d'usage avant tout résultat.
+- Fautes reçues sur le bus, NON traitées, NON acquittées (boîte M1.c-flotte) : P099-01, P099-07 (repository.js:287 Mitfahrer sans nom ; FahrgemeinschaftBereich.jsx:384 « 1 Platz/Plätze frei ») ; audit-knopf-ohne-grund (1 bouton refuse sans motif, banc rouge sur la candidate) ; PR-dispo-c-01 MAJEUR (même véhicule dans deux Fahrten à la même heure) ; PR-dispo-c-02 MAJEUR (même conducteur, deux Fahrten) ; PR-dispo-c-03 MAJEUR (« Fahrt bearbeiten » écrase le champ de l'autre Disponent) ; PR-dispo-c-04 (double clic Speichern, deux lignes au Verlauf) ; P069-05 (heure de départ impossible dans « Neue Fahrt ») ; PR-verw-c-09 part repository.js:1670 (annoncer pruefeKollision à la porte nachPruefungSetzen, de A.l-storage) ; PR-verw-c-10 (véhicule validé sur liste périmée) ; P039-1, 2, 6, 7 (part fahrgemeinschaft).
+- Commit 0fad43a98e porte une ligne Co-Authored-By (règle §7) : laissé tel quel, aucun force-push.
+- **POINT D'ARRÊT** : wagon rendu à A (@0fad43a98e, VERDICT non reçu). Reprendre par les trois MAJEURS PR-dispo-c-01/02/03, puis le reste de la liste, puis collisions / serveur / lenteur et les 5 onglets aux 3 tailles.
