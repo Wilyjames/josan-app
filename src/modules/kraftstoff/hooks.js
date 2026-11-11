@@ -16,7 +16,7 @@ import { kraftstoffRepository } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
-import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, offeneTreffpunktLinks, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
+import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // Clauses 416 et 419 : l estimation de la semaine lit la matrice des
@@ -447,16 +447,21 @@ export function useWochenBuch({ enabled = true } = {}) {
   return useQuery({ queryKey: WOCHEN_BUCH_QK, queryFn: () => kraftstoffRepository.wochenBuch(), enabled: !!enabled });
 }
 
-async function linksAufloesen(links) {
+/** Chaque (semaine, bloc, jour) qui porte un trajet : son lieu par LA fonction
+ *  centrale `baustellenOrt` (src/lib/baustellenOrt.js). En démo, aucun chemin
+ *  réseau n'est passé : un Treffpunkt en texte se lit, un lien reste
+ *  « ohne_wege » et le repli (base, puis geschätzt) le dit. */
+async function orteAufloesen(ziele) {
   const out = {};
-  if (DEMO || !links.length) return out;
-  const [{ treffpunktZielAufloesen }, geo, kl] = await Promise.all([
-    import("./treffpunkt.js"), import("../../lib/geo.js"), import("../../lib/kartenlink.js")]);
-  for (const tp of links) {
-    try {
-      const r = await treffpunktZielAufloesen(tp, { adresseAusPunkt: geo.adresseAusPunkt, kurzLinkPunkt: kl.kurzLinkPunkt });
-      if (r && r.adresse) out[clean(tp)] = { adresse: r.adresse, punkt: r.punkt || null };
-    } catch { /* repli honnête : non résolu */ }
+  if (!ziele.length) return out;
+  const { baustellenOrt } = await import("../../lib/baustellenOrt.js");
+  let deps = {};
+  if (!DEMO) {
+    const [geo, kl] = await Promise.all([import("../../lib/geo.js"), import("../../lib/kartenlink.js")]);
+    deps = { adresseAusPunkt: geo.adresseAusPunkt, kurzLinkPunkt: kl.kurzLinkPunkt };
+  }
+  for (const z of ziele) {
+    try { out[z.schluessel] = await baustellenOrt(z.block, z.tag, deps); } catch { /* repli local */ }
   }
   return out;
 }
@@ -474,7 +479,7 @@ async function distanzenErgaenzen(paare) {
 function prognosenRechnen(b, zusatzKm) {
   const out = {};
   for (const week of b.liste) out[week.tag] = wochenPrognose({ week, mitarbeiter: b.mitarbeiter, unterkuenfte: b.unterkuenfte,
-    matrix: b.matrix || {}, zusatzKm, fahrzeuge: b.fahrzeuge, preisEurL: b.preisEurL, wegToleranzProzent: b.wegToleranzProzent, aufgeloest: b.aufgeloest });
+    matrix: b.matrix || {}, zusatzKm, fahrzeuge: b.fahrzeuge, preisEurL: b.preisEurL, wegToleranzProzent: b.wegToleranzProzent, orte: b.orte });
   return out;
 }
 
@@ -488,16 +493,17 @@ export function useWochenPrognosen({ weeks = [], mitarbeiter = [], preisEurL = n
   const distQ = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen(), enabled: an });
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: an });
   const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln(), enabled: !!enabled });
-  const links = useMemo(() => [...new Set(liste.flatMap((w) => offeneTreffpunktLinks(w)))].sort(), [liste]);
-  const linkQ = useQuery({ queryKey: ["kraftstoff", "treffpunktLinks", links], queryFn: () => linksAufloesen(links),
+  const ziele = useMemo(() => liste.flatMap((w) => zuLoesendeOrte(w)), [liste]);
+  const zielSig = useMemo(() => ziele.map((z) => z.sig).sort(), [ziele]);
+  const linkQ = useQuery({ queryKey: ["kraftstoff", "baustellenOrte", zielSig], queryFn: () => orteAufloesen(ziele),
     enabled: an, staleTime: 6 * 3600 * 1000, retry: false });
   const ukFertig = ukQ.isSuccess || ukQ.isError;
   const basisBereit = an && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && (linkQ.isSuccess || linkQ.isError);
   const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
-  const aufgeloest = linkQ.data || KEIN_LINK;
+  const orte = linkQ.data || null;
   const wegToleranzProzent = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
-  const basis = useMemo(() => ({ liste, mitarbeiter, unterkuenfte, matrix: distQ.data, fahrzeuge: fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest }),
-  [liste, mitarbeiter, unterkuenfte, distQ.data, fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest]);
+  const basis = useMemo(() => ({ liste, mitarbeiter, unterkuenfte, matrix: distQ.data, fahrzeuge: fz.fahrzeuge, preisEurL, wegToleranzProzent, orte }),
+  [liste, mitarbeiter, unterkuenfte, distQ.data, fz.fahrzeuge, preisEurL, wegToleranzProzent, orte]);
   const fehlendePaare = useMemo(() => {
     if (!basisBereit) return [];
     const s = new Map();

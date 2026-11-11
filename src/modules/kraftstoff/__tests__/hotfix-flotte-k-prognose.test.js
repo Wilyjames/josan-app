@@ -161,3 +161,35 @@ describe("K-PROGNOSE · le cadre des semaines de la vue", () => {
     expect(wochenRahmen(weeks, "2026-11-20").naechste).toBe(null);
   });
 });
+
+describe("K-PROGNOSE · branché sur src/lib/baustellenOrt.js (la fonction centrale)", () => {
+  it("chaque (bloc, jour) prévu est résolu par baustellenOrt ; un lien court suit kartenlink + adresseAusPunkt simulés", async () => {
+    const { zuLoesendeOrte, prognoseFahrten: pf } = await import("../wochenPrognose.js");
+    const { baustellenOrt, ortCacheLeeren } = await import("../../../lib/baustellenOrt.js");
+    ortCacheLeeren();
+    const w = woche({ tp0: TP_LINK });
+    const ziele = zuLoesendeOrte(w);
+    expect(ziele.map((z) => z.schluessel)).toEqual(["KW47-2026|0|0", "KW47-2026|0|1"]);
+    const deps = {
+      kurzLinkPunkt: async () => ({ punkt: { lat: 49.0, lon: 8.4 } }),
+      adresseAusPunkt: async () => ({ adresse: { anzeige: "Linkweg 3, 76137 Karlsruhe" } }),
+    };
+    const orte = {};
+    for (const z of ziele) orte[z.schluessel] = await baustellenOrt(z.block, z.tag, deps);
+    const f = pf({ week: w, mitarbeiter: MA, orte });
+    const lundi = f.find((x) => x.maId === "ma-1" && x.tag === 0);
+    expect(lundi.nach).toBe("Linkweg 3, 76137 Karlsruhe");
+    expect(lundi.ort).toMatchObject({ quelle: "treffpunkt", ebene: "baustellenOrt" });
+  });
+  it("sans chemin réseau (démo) : le lien n'est pas suivi, repli marqué « basis »", async () => {
+    const { zuLoesendeOrte, prognoseFahrten: pf } = await import("../wochenPrognose.js");
+    const { baustellenOrt, ortCacheLeeren } = await import("../../../lib/baustellenOrt.js");
+    ortCacheLeeren();
+    const w = woche({ tp0: TP_LINK });
+    const orte = {};
+    for (const z of zuLoesendeOrte(w)) orte[z.schluessel] = await baustellenOrt(z.block, z.tag, {});
+    const f = pf({ week: w, mitarbeiter: MA, orte });
+    expect(f[0].ort.quelle).toBe("basis");
+    expect(f[0].nach).toBe(BASIS);
+  });
+});

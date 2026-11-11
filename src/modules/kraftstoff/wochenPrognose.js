@@ -39,13 +39,18 @@ import {
   VERBRAUCH_SCHWELLE_STANDARD, SCHAETZ_WORT,
 } from "./verbrauchSchaetzung.js";
 import { treffpunktZiel, treffpunktFuerBaustelle } from "./treffpunkt.js";
+import { ORT_QUELLE } from "../../lib/baustellenOrt.js";
 
 const r1 = (x) => Math.round(x * 10) / 10;
 const r2 = (x) => Math.round(x * 100) / 100;
 const summe = (xs, f) => xs.reduce((s, x) => s + (f(x) || 0), 0);
 
-/** D ou vient la destination d un trajet prevu (forme de `baustellenOrt`). */
-export const ORT_QUELLE = Object.freeze({ TREFFPUNKT: "treffpunkt", BASIS: "basis", GESCHAETZT: "geschätzt" });
+// La destination d un trajet prevu vient de LA fonction centrale
+// `src/lib/baustellenOrt.js` (A.chef-lib, 11.11) : le hook la resout par
+// (semaine, bloc, jour) et la passe ici dans `orte`. `ORT_QUELLE` est la sienne.
+export { ORT_QUELLE };
+/** La clef d un lieu resolu : semaine, bloc, jour. */
+export const ortSchluessel = (weekTag, bi, d) => `${weekTag}|${bi}|${d}`;
 
 /** La clef d une distance resolue hors du fichier (aller simple, km). */
 export const kmSchluessel = (von, nach) => `${clean(von).toLowerCase()}→${clean(nach).toLowerCase()}`;
@@ -71,16 +76,37 @@ export function zielDerFahrt({ tp = "", baustelle = "", basis = "", eintraege = 
   return { adresse: "", quelle: ORT_QUELLE.GESCHAETZT, lien: tpRoh, ebene: "" };
 }
 
-/** Les trajets prevus d une semaine, destination = Treffpunkt resolu. */
-export function prognoseFahrten({ week, mitarbeiter = [], unterkuenfte = null, aufgeloest = {} } = {}) {
+/** Les trajets prevus d une semaine, destination = Treffpunkt resolu.
+ *  `orte` : { [ortSchluessel(semaine, bloc, jour)] : sortie de `baustellenOrt` }
+ *  — quand elle y est, c est ELLE qui decide ; sinon (banc pur, lecture pas
+ *  encore rendue) le repli local `zielDerFahrt`, meme ordre, meme marque. */
+export function prognoseFahrten({ week, mitarbeiter = [], unterkuenfte = null, aufgeloest = {}, orte = null } = {}) {
   if (!week) return [];
   const eintraege = weekEinsaetze(week);
   const jeId = new Map(eintraege.map((e) => [e.id, e]));
   return planFahrten({ week, mitarbeiter, unterkuenfte }).map((f) => {
     const e = jeId.get(f.schichtId) || {};
-    const ort = zielDerFahrt({ tp: e.tp, baustelle: f.baustelle, basis: f.nach, eintraege, aufgeloest });
+    const zentral = orte && e.block != null ? orte[ortSchluessel(week.tag, e.block, e.tag)] : null;
+    const ort = zentral
+      ? { adresse: clean(zentral.adresse), quelle: zentral.quelle, lien: zentral.lien || "", ebene: "baustellenOrt",
+        grund: zentral.grund || null, lat: zentral.lat ?? null, lon: zentral.lon ?? null }
+      : zielDerFahrt({ tp: e.tp, baustelle: f.baustelle, basis: f.nach, eintraege, aufgeloest });
     return { ...f, nach: ort.adresse, basis: f.nach, ort };
   });
+}
+
+/** Les (bloc, jour) d une semaine qui portent un trajet prevu : ce que le hook
+ *  doit resoudre par `baustellenOrt`. */
+export function zuLoesendeOrte(week) {
+  const out = new Map();
+  for (const e of weekEinsaetze(week)) {
+    if (!e || !e.auto) continue;
+    const b = ((week && week.blocks) || [])[e.block];
+    if (!b) continue;
+    const k = ortSchluessel(week.tag, e.block, e.tag);
+    if (!out.has(k)) out.set(k, { schluessel: k, block: b, tag: e.tag, sig: `${k}|${clean(e.tp)}|${clean(b.addr)}` });
+  }
+  return [...out.values()];
 }
 
 /** Les liens de carte a resoudre pour une semaine (le hook les passe a
@@ -111,9 +137,9 @@ const median = (xs) => {
  * ouvert avec son motif. On ne cache jamais un repli.
  */
 export function wochenPrognose({ week, mitarbeiter = [], unterkuenfte = null, matrix = {}, zusatzKm = {},
-  fahrzeuge = [], preisEurL = null, wegToleranzProzent = 0, aufgeloest = {} } = {}) {
+  fahrzeuge = [], preisEurL = null, wegToleranzProzent = 0, aufgeloest = {}, orte = null } = {}) {
   const tage = wochenTage(week);
-  const roh = prognoseFahrten({ week, mitarbeiter, unterkuenfte, aufgeloest });
+  const roh = prognoseFahrten({ week, mitarbeiter, unterkuenfte, aufgeloest, orte });
   let fahrten = roh.map((f) => {
     const verbrauch = verbrauchDesMitarbeiters(fahrzeuge, f.maId);
     let s = fahrtSchaetzen(f, { matrix, verbrauch, preisEurL, wegToleranzProzent });
