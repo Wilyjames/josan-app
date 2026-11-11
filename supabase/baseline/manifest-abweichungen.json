@@ -98,6 +98,9 @@
       "koerper:papierkorb_leeren(p_id uuid)",
       "spalte:papierkorb_verfallen.art",
       "spalte:papierkorb_verfallen.verfallen_von"
+    ],
+    "20261111419120": [
+      "policy:papierkorb.papierkorb_lesen"
     ]
   }
 }
