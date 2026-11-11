@@ -339,3 +339,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Jeton geld.js accordé à M2 (marge AUS), relecture par moi.
 - Verdict A : rechnungen_nur_recht voulu ; W3 et HOTFIX W2 à chef-uniques ; Fahrgemeinschaft à M1.ba-05.
 - Vivantes : l-refus, l-audit-lohn, l-audit-mix (3/3).
+
+## 22:55Z
+- W4 (l-refus-6 @8f57d3b1f5) relu, relayé.
+- BA06-T2 (LN hors ligne, terrain) posé par moi : a/ba06-t2-offline-index-1111 @4b03f676c2, 4 rouges → 5/5, + lint files.js:218 ancien.
+- l-refus-5-33 @0e9ade85e3 (fachfragen résolu côté l-p083), RENDU chef-train.
+- Synthèse audits : prises par numéro envoyées ; ajouts à l-audit-mix (aup-pj-01/02, isoJahr, F-01/F-02) et l-audit-lohn (lohn.js:752 ; lot 2 dates/lnOptimierung/lohn.js).
+- FILE : E03 umbenennen.js → l-refus lot 7 ; staffelstab, ladeplan ; outil rejeu page.clock (p029) ; H3 après 308000 ; G13 à vérifier ; audit/ non montés → question A.
