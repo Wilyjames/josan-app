@@ -17,16 +17,25 @@ P041-V1 (5732) · P041-V2 (12724) · P040-04 (4716) · P037-F3 part App (4713) �
 Bancs, codes nus (avant train / avant u-app1 / après u-app1 / après train) : 1 / 1 / 0 / 0 pour chacun des 7.
 Les 7 ensemble sur la copie d'u-app1 : `appliquer` 0, syntaxe 0, `npx vitest run src/__tests__/u-prep1-1111/` → 0 (7 fichiers, 27 tests) ; sur l'App.jsx actuelle → 1. `npx eslint src/__tests__/u-prep1-1111/ PATCHS-APPJSX/appliquer.mjs` → 0.
 
+### Lot 2 (5 patchs prêts)
+P040-03 (4820, 4830, 4953) · P038-5 part App (12642) · P040-01 part App (5003, 5282, 5284, 5606) · P024-05 part App (15898, couplé material) · 026-1 part App (7870, 9661-9662, 9709-9710, 10105, couplé einsatzsteuerung).
+Bancs, codes nus : 1 / 1 / 0 / 0 pour chacun des 5 ; copies corrigées : syntaxe 0, 22520 lignes.
+
 ## Tranché (PROTOCOLE §5)
 - P041-V1, P023-F2 : fermer un bouton qui finissait en refus n'ôte aucun droit (le geste échouait déjà) → pas d'interrupteur. Wortlaut l.7880 par analogie ; décision n° 10 (« l'écran s'aligne sur le serveur »).
 - P021-F4 ③ : « bestätigen ✓ » fermé pour une Ist-Zeit dont la Schicht n'est plus au plan — aucune paie changée (une Ist-Zeit orpheline n'entre pas dans le Lohn), « ablehnen » reste. Règle (1) du 04.09 citée dans le code. Le banc sépare ①② de ③ si le chef veut poser sans ③.
+- P040-03 : seul le Retour / Avance du navigateur (popstate) vers une vue refusée devient muet ; une adresse tapée, un lien, un favori passent toujours par `go` (la trace S83 du 04.09 reste) — plus étroit que la proposition du rapport.
+- P040-01 : filtre écrit dans App.jsx avec ce qu'elle importe déjà (pas de fonction neuve dans src/lib) ; rien n'est effacé des listes.
+- 026-1 : la part App ne change aucun verdict seule ; la part « porte » change qui est planifiable → interrupteur AUS proposé dans logic.js (analogie décision n° 22).
+- P021-F3 : écartée, le Lot C a pris l'option « libellé ».
 - P040-04 / P037-F3 : textes allemands à la place d'identifiants du code ; `details.profil` garde l'identifiant brut.
 
 ## Écartées : voir INDEX.md (table « Écartées »).
 
 ## Reste à faire (dans l'ordre)
-1. Non répartis, encore à préparer : P021-F3 (6234, base du Cockpit), P038-5 (pluriel Monat), P040-03 (4830 retour silencieux), P040-01 part App (5282/5284/5606, dépend de `merkSichtbar` dans src/lib → A.l-revue), P026-4 (6484/6545/6723, + CSS chez A.u-styles), P026-1 part App (7870/9662/9710, dépend de logic.js:435/532 einsatzsteuerung), P024-05 part App (15898, dépend de material/repository.js:805).
-2. Relire les rapports des parcours déjà répartis (001–020, 025, 027–036, 042, 044, 046, 049, 050) : fautes App.jsx qui ne sont ni dans le Lot C (§2 + file), ni chez A.u-app2.
+1. Relire les rapports des parcours déjà répartis (001–020, 025, 027–036, 042, 044, 046, 049, 050) : fautes App.jsx qui ne sont ni dans le Lot C (§2 + file), ni chez A.u-app2.
+2. 026-4 (⛔ sur la carte du Wochenplan) : mesurer le coût du calcul par cellule avant de l'écrire ; classe CSS à demander à A.u-styles.
+3. Envoyer par le bus les parts hors App.jsx des fautes non réparties que j'ai ouvertes (P024-05 → material, 026-1 → einsatzsteuerung, P037-F3 → dispoteam, P022-2 → zeitbefund).
 
 ## POINT D'ARRÊT
-Lot 1 poussé (7 patchs prêts). Prochain geste : point 1 ci-dessus, en commençant par P040-03 et P038-5.
+Lots 1 et 2 poussés (12 patchs prêts). Prochain geste : point 1 ci-dessus.

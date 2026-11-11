@@ -138,3 +138,11 @@ export function elemente(el, praedikat, aus = []) {
   else if (el && typeof el === "object" && "kinder" in el) { if (praedikat(el)) aus.push(el); elemente(el.kinder, praedikat, aus); }
   return aus;
 }
+
+/** Comme `ausfuehren`, mais les noms que le banc ne fournit pas sont muets (au lieu de ReferenceError). */
+export function ausfuehrenStumm(code, namen = {}) {
+  const eigen = { ...namen };
+  const leise = stumm();
+  const welt = new Proxy(eigen, { has: () => true, get: (t, k) => (k === Symbol.unscopables ? undefined : k in t ? t[k] : k in globalThis ? globalThis[k] : leise), set: (t, k, v) => { t[k] = v; return true; } });
+  return new Function("__welt", `with(__welt){return (function(){${code}\n})();}`)(welt);
+}

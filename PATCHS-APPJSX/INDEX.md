@@ -19,6 +19,16 @@ Lignes : relevées sur `origin/a/u-app1-1111` @7db290422 (Lot C + candidate du t
 | P023-F2 | 18970 | = train | non | prêt | p023-f2.rouge.test.js · 1 / 1 / 0 / 0 |
 | P045-2 (part 13337) | 13337 + import 593 (substitution) | 13337 = train ; 593 différente (substitution valable des deux côtés) | 13337 non ; 593 OUI | prêt | p045-2.rouge.test.js · 1 / 1 / 0 / 0 |
 | P021-F4 | 6425, 6426, 6436 | = train | non | prêt | p021-f4.rouge.test.js · 1 / 1 / 0 / 0 |
+| P040-03 | 4820, 4830, 4953 | = train | non | prêt | p040-03.rouge.test.js · 1 / 1 / 0 / 0 |
+| P038-5 (part App) | 12642 | = train | non (voisine 12616 oui) | prêt | p038-5.rouge.test.js · 1 / 1 / 0 / 0 |
+| P040-01 (part App, sans dépendance lib) | 5003, 5282, 5284, 5606 | = train | non (voisine 5603 oui) | prêt | p040-01.rouge.test.js · 1 / 1 / 0 / 0 |
+| P024-05 (part App) | 15898 | = train | non | prêt — COUPLÉ : sans effet seul, la faute se ferme avec `material/repository.js:805` (M1.c-material) | p024-05.rouge.test.js · 1 / 1 / 0 / 0 |
+| 026-1 (part App) | 7870, 9661-9662, 9709-9710, 10105 | = train | non | prêt — COUPLÉ : sans effet seul, le refus naît dans `einsatzsteuerung/logic.js:435/532` (M1.c-einsatz ; interrupteur AUS proposé dans la porte) | p026-1.rouge.test.js · 1 / 1 / 0 / 0 |
+
+## Pas encore préparées
+| Faute | Raison |
+|---|---|
+| 026-4 (6484, 6545, 6723, 11955 : ⛔ sur la carte du Wochenplan) | à faire : la porte serait jugée pour chaque personne × jour à chaque rendu de la grille (coût à mesurer, la lenteur est un axe de la campagne) et il faut une classe CSS `.wm-sperre` (A.u-styles) |
 
 ## Écartées (avec la raison)
 | Faute | Raison |
@@ -34,4 +44,5 @@ Lignes : relevées sur `origin/a/u-app1-1111` @7db290422 (Lot C + candidate du t
 | P047-F1, P047-F2 | KommTeam.jsx (M1.t-dispoteam), BLOQUANT déjà attribué |
 | P043-1, P048-1 | fautes d'A.u-app2 |
 | P041-V7 | = P011-1, CORRIGÉE par le Lot C (76939c4b0e) |
+| P021-F3 (6234 Cockpit ≠ Wochenbilanz) | traitée par le Lot C par le LIBELLÉ : les tuiles disent « Schichten Woche (zählend) » / « Netto-h Woche (zählend) » (P061-3, b9b92af9f9, lignes 6352-6353 d'u-app1) — l'option « renommer la tuile » du rapport |
 | P039 | aucune faute dans App.jsx |
