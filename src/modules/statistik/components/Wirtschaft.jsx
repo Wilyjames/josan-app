@@ -35,7 +35,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { eingangsZeile } from "../../../lib/geld.js";   // M2 hotfix marge : les trois niveaux partent de l'encaissé de la ligne
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
 // par Intl (l'heure d'été se déplace, un décalage écrit à la main mentirait).
@@ -174,7 +174,7 @@ function WirtschaftInhalt({ ctx }) {
   /* ---------- ③ LES TROIS NIVEAUX ---------- */
   const stufen = useMemo(
     // 27.10.2026 R3.3 E2 (6) : « fakturiert » de la PÉRIODE ; les Forderungen à part.
-    () => erloesStufenJeBaustelle({ zeile, forderungen, periode: ctx.periode, anker: ctx.anker }),
+    () => erloesStufenJeBaustelle({ zeile: eingangsZeile(zeile), forderungen, periode: ctx.periode, anker: ctx.anker }),
     [zeile, forderungen, ctx.periode, ctx.anker]);
 
   /* ---------- ⑤ LA RÉFÉRENCE COMPARABLE ---------- */
@@ -432,7 +432,7 @@ function WirtschaftInhalt({ ctx }) {
           <span>{tt("Ergebnis")}</span>
           <b className={zeile.gewinn < 0 ? "wis-rot-t" : "wis-gruen-t"}>{euro(zeile.gewinn)}</b>
           <span>{tt("Marge")}</span>
-          <b>{zeile.marge == null ? tt("nicht berechenbar") : prozent(zeile.marge)}</b>
+          <b>{zeile.marge == null ? tt("nicht berechenbar") : prozent(zeile.marge)}</b>{zeile.zuKassieren != null && <><span>{tt("Noch zu kassieren")}</span><b data-anker="wirtschaft.zu-kassieren">{euro(zeile.zuKassieren)}</b></>}
         </div>
       </div></section>
 
