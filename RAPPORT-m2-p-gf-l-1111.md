@@ -108,3 +108,10 @@
 - `gf-l-03-app-state-updated-at-index.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
 - `gf-l-02-faul-300ms.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"ecran":"koord","rolle":"chefin","fichiers_arrives":["assets/TeamleiterBereich-DRiur7vi.js"],"horloge_gelee":{"gabarit":true,"noeuds":143},"apres_400ms_d_horloge":{"gabarit":false,"noeuds":152}}
 - `gf-l-04-stamm-rechte-matrix.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"admin":{"total":8502,"cases":1611,"je":{"stammdaten.schreibrechte":2975,"stammdaten.alle_rechte":3020,"stammdaten.module_je_profil":579},"rechte_katalog":2,"matrices":6574},"geschaeftsfuehrung":{"total":1911,"cases":34
+
+## Rejeu au EXPRESS 32h EN PROD + interrupteurs EXACTS du dossier (26/26) — interrupteurs EIN au banc : dossier A.schalter exact (SCHALTER_SQL) (@c15b37dde7) — par le chef M2.chef-profils, 21:22Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 1, bancs cassés : 0.
+- `gf-l-01-auditmappe-wochen-einzeln.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-l-03-app-state-updated-at-index.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 2 passed (2)
+- `gf-l-02-faul-300ms.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"ecran":"koord","rolle":"chefin","fichiers_arrives":["assets/TeamleiterBereich-C66fvo1f.js"],"horloge_gelee":{"gabarit":true,"noeuds":143},"apres_400ms_d_horloge":{"gabarit":false,"noeuds":152}}
+- `gf-l-04-stamm-rechte-matrix.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {"admin":{"total":8502,"cases":1611,"je":{"stammdaten.schreibrechte":2975,"stammdaten.alle_rechte":3020,"stammdaten.module_je_profil":579},"rechte_katalog":2,"matrices":6574},"geschaeftsfuehrung":{"total":1911,"cases":34
