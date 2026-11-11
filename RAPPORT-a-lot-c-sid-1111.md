@@ -1,5 +1,25 @@
 # LOT C — rapport d'avancement (branche a/lot-c-sid-1111)
 
+## FIN D'ÉTAPE (11.11 ~16:00Z) — tête dbee836852, base 31g @90577fdbdc — POINT D'ARRÊT
+- Base FIXÉE par M2 : origin/coord/train-ecrans-5 @90577fdbdc (express 31g) ; `git merge-tree` propre ; vite build 0 (133 assets) ; db-manifest vergleich 0 ; App.jsx 22520.
+- Lot C ne porte AUCUNE migration à lui ; il contient 107000 (lot G) et 208000 (rev-chat) → à fondre APRÈS lot G et rev-chat, et AVEC m1/c-lohn1-1111 @735d19d661 (part écran de PR-lohn-c-04 : KlaerungTab passe le statut vu en 6e argument).
+- Après le banc : 7fb0c2690d — Treffpunkt garde l'épingle du train (`readOnly={!treffpunktDarf(drole)}`, nurLesen par spread) ; `fallVerwerfen` garde sa signature à 5 (le statut vu se lit en 6e argument : le Wächter lauf4 des portes est vert). dbee836852 — p077-2 sans `/* global process */` redondant.
+- Banc entier sur d33fcddfee (BANK_TMP neuf, 4 cœurs) : 1/1/1/1/1/1 ; 72 fichiers rouges ; rejoués SEULS : tête 70, prod 90577fdbdc 58. Rouges sur la tête SEULEMENT :
+  | banc | cause | à qui |
+  |---|---|---|
+  | hotfix-flotte treffpunkt-schalter, lauf4 waechter-bank-parameter | mes résolutions | CORRIGÉ 7fb0c2690d (verts) |
+  | lot-c-app-1111 p025-f4, p025-f7, p032-4 (.rouge) | patches chez A | A (attendus) |
+  | design-0311/lage-real, rechte/rollen-inventar-wache, abwesenheit/audit-0911 | lignes App.jsx du lot C d'avant la règle | A (FAUTES …7u1s) |
+  | lib/wache1 | 107000 sans classe | lot G (levé par lot G) |
+  | lauf4 leser-anker-poser, liens | fichiers générés | non pris |
+  | rev-dispoteam p085-komm-push-hinweis | bandeau `team.push` absent du rendu | rev-dispoteam |
+  Tous les autres rouges (58) sont rouges aussi en prod 90577fdbdc.
+- eslint : 101 problèmes sur la tête, 104 sur la prod ; aucun neuf après dbee836852.
+- klaerung.js (PR-gf-c-09, PR-lohn-c-03, PR-lohn-c-04 part dépôt) : banc `lot-c-lohn-1111` vert ; src/modules/lohn vert (r02 rouge aussi en prod).
+
+### POINT D'ARRÊT
+Tout est poussé ; arbre propre. Aucune migration écrite. Interrupteur `lohn_grundlage_ausgleich` : AUS. Plus de re-fusion du train sans ordre de M2 (A fond à l'assemblage). Attendus : VERDICTS de A (hdup, …7u1s).
+
 ## REPRISE M2 — 2e étape (11.11, ~11:45Z →) : train 31 en prod, re-fusion — en cours
 - b82a31e4f5 : fusion de origin/coord/train-ecrans-5 @05b3aff10f (merge). Conflits : AlleMitarbeiterKanal.jsx (setGelesen du lot M + `stehen` de rev-chat), projekte/repository.js (garde `betrag < 0` du train + `nachtragAnfrage` du lot G), manifeste (train + versions du wagon), WORTLAUT-ABDECKUNG régénéré.
 - Le train a EXCLU lot D (104000/104100) et retiré 306000/306100 : la fusion les retire aussi ici. « ausstehend » 104000, 306000, 306100 retirés du manifeste ; `vergleich` 0 (66 acceptés).
