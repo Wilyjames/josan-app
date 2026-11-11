@@ -160,7 +160,7 @@ const ORDNUNG = [
     stufe: STUFE.VORBEREITEN,
     titel: "Leistungsnachweise vorbereiten",
     schritte: (l) => [
-      S(TUER.GEH_ZU, { ziel: "ln", kw: l.zeit && l.zeit.kw != null ? l.zeit.kw : null, kunde: l.kunde || null },
+      S(TUER.GEH_ZU, { ziel: "ln", view: "ln", kw: l.zeit && l.zeit.kw != null ? l.zeit.kw : null, kunde: l.kunde || null },
         "Das LN-Management mit der Woche und dem Kunden öffnen"),
     ],
   },
@@ -171,7 +171,7 @@ const ORDNUNG = [
     stufe: STUFE.ZEIGEN,
     titel: "Den Monat prüfen",
     schritte: () => [
-      S(TUER.GEH_ZU, { ziel: "lohnmonat" }, "Den Lohn-Monat öffnen und den Prüfassistenten lesen"),
+      S(TUER.GEH_ZU, { ziel: "lohnmonat", view: "lohnmonat" }, "Den Lohn-Monat öffnen und den Prüfassistenten lesen"),
     ],
   },
   {
@@ -203,7 +203,7 @@ const ORDNUNG = [
     stufe: STUFE.ZEIGEN,
     titel: "Öffnen und zeigen",
     schritte: (l) => [
-      S(TUER.GEH_ZU, { ziel: zielVon(l) }, "Den Schirm öffnen, der das zeigt"),
+      S(TUER.GEH_ZU, { ziel: zielVon(l), view: zielVon(l) }, "Den Schirm öffnen, der das zeigt"),
     ],
   },
 ];
