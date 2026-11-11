@@ -4386,7 +4386,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* -- Téléphone : iOS ZOOME tout champ sous 16px au focus — on l'en
       empêche ; et chaque bouton offre une cible tactile de 44px. -- */
 @media(max-width:640px){
-  .inp{font-size:var(--fs-xl)}:is(.inp,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea):not(#ios-zoom){font-size:var(--fs-xl)}
+  .inp{font-size:var(--fs-xl)}}@media(max-width:1024px),(pointer:coarse){:is(.inp,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea):not(#ios-zoom){font-size:var(--fs-xl)}}@media(max-width:640px){
   .btn,.btn-ghost,.btn-dark,.stk .btn{min-height:44px}
   .linkbtn{min-height:32px;padding:4px 2px}
   .sec-b{padding:13px 12px}
@@ -8129,7 +8129,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* ===== LES BARRES ET LES LISTES DU LOHN AU POUCE (loi L2, 44 px) ===== */
 @media(max-width:820px){
- .lohn-bar .seg2 button{min-height:var(--tap);display:inline-flex;align-items:center}
+ .lohn-bar .seg2 button{min-height:var(--tap);min-width:var(--tap);justify-content:center;display:inline-flex;align-items:center}
  .lohn-klr .btn-mini,.lohn-klr .linkbtn,
  .lohn-pruef .kf-item-z-klick,.lohn-pruef .linkbtn{min-height:var(--tap);
   display:inline-flex;align-items:center}
@@ -12267,7 +12267,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
  .aufg-d-kopf{flex-direction:column;align-items:stretch}
  .aufg-d-zu{width:100%}
  .aufg-d-befehle{flex-direction:column;align-items:stretch;
-  position:sticky;bottom:0;background:var(--grund);
+  position:static;background:var(--grund);
   padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
  .aufg-d-befehle button,.aufg-d-form-akt button{width:100%}
  .aufg-v-zeit{min-width:0}
@@ -18862,8 +18862,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .suche-merk{display:flex;flex-direction:column;gap:6px;margin-top:var(--sp-3)}
 .suche-merk-kopf{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:1px;text-transform:uppercase;color:var(--tx-muted)}
 .suche-merk-titel{flex:1 1 auto;min-width:0;text-align:left;overflow-wrap:break-word}
-@media screen and (max-width:640px){
- .nav-faden-stern{min-height:var(--tap);min-width:var(--tap)}
+@media screen and (max-width:1024px),screen and (pointer:coarse){
+ .nav-faden-stern,td.no-print>.linkbtn{min-height:var(--tap);min-width:var(--tap)}
 }
 /* ---- fin LES FAVORIS ET LES RECENTS ---- */
 /* ---- LA FEUILLE DES RACCOURCIS (clause 407, lot N5 ; clause 417, 7A) ---- */
