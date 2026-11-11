@@ -22,7 +22,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
-import { herkunftFelder } from "../../lib/herkunft.js";
+import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
 import { queryClient } from "../../data/queryClient.js";
 import { isoDay, heuteIso, berlinTag, berlinDatum } from "../../lib/dates.js";
 import { clean, euro } from "../../lib/format.js";
@@ -41,7 +41,7 @@ import {
   protokollFehler, fuehrerscheinSperrText, fuehrerscheinSperrTextFuerZeitraum, fahrzeugWarnung, fahrzeugNutzungssperre, PANNE_STATUS,
   fahrzeugKaskadeUmfang, fahrzeugKostenBleibt, offeneFahrzeugAnfragen, fahrzeugAndersBesetzt, fahrzeugeVon, zweitesFahrzeugText, uebernahmeStatusSperre,
   protokollZuordnungsPlan, protokollZuordnungMeldung,
-} from "./logic.js";
+} from "./logic.js"; import { FS_PFLEGE_REFUS } from "./logic.js";
 
 /** S46 (05.09.2026) — le motif de fermeture d'une demande dont la voiture
  *  n'existe plus. Un seul littéral pour la ligne, la trace et la cloche : le
@@ -263,9 +263,9 @@ const kv = {
       adacNummer: clean(fahrzeug.adacNummer) || null,
       adacBis: fahrzeug.adacBis || null,
     };
-    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id);
+    const alt = fahrzeug.id && S.fahrzeuge.find((f) => f.id === fahrzeug.id); const vor = alt && fahrzeug.vorher; const geaendert = vor ? Object.fromEntries(Object.entries(felder).filter(([k]) => String(fahrzeug[k] ?? "") !== String(vor[k] ?? ""))) : felder; if (alt && JSON.stringify({ ...alt, ...geaendert }) === JSON.stringify(alt)) return alt;   // MOD-FUHRPARK 8 (11.11.2026) : rien de changé (second tap sur « Speichern » de l'ADAC, formulaire rouvert et validé tel quel) → ni écriture ni seconde ligne au Verlauf — même garde que ereignis/kfzKosten/fuehrerschein   // REV-FUHRPARK 11 (P069-09) : avec `vorher` (la fiche telle qu ouverte), seuls les champs TOUCHÉS s écrivent — deux onglets ne s effacent plus ; sans `vorher`, comme avant
     const neu = alt
-      ? { ...alt, ...felder }
+      ? { ...alt, ...geaendert }
       : { id: fahrzeug.id || uid(), ...felder, mitarbeiterId: null,
           createdAt: new Date().toISOString() };
     await sSet(FUHRPARK_KEY, {
@@ -495,7 +495,7 @@ const kv = {
     // Zuordnungen sur le même créneau — `id` exclut la période éditée d'elle-même.
     const fehler = zuordnungPeriodeFehler({ mitarbeiterId: alt.mitarbeiterId, von: vonIso, bis: bisIso,
       fahrzeugId: alt.fahrzeugId, id, zuordnungen: S.zuordnungen });
-    if (fehler) throw new Error(fehler);
+    if (fehler) throw new Error(fehler); if (alt.bis && !bisIso && alt.mitarbeiterId) { const fzR = S.fahrzeuge.find((x) => x.id === alt.fahrzeugId); const tuevR = fzR && fahrzeugNutzungssperre(fzR); if (tuevR) throw new Error(tuevR); }   // MOD-FUHRPARK 2 : rouvrir = remettre quelqu'un au volant — la serrure du TÜV (REP.1) vaut ici aussi
     // n°408 : déplacer ou prolonger une période ne contourne pas le permis.
     if (alt.mitarbeiterId) {
       const txt = fuehrerscheinSperrTextFuerZeitraum((await fuehrerscheineLesen(S))[alt.mitarbeiterId], alt.mitarbeiterName, vonIso, bisIso);
@@ -505,7 +505,7 @@ const kv = {
     // Une période ouverte à laquelle on ajoute un bis libère le conducteur courant.
     let fahrzeuge = S.fahrzeuge;
     if (!alt.bis && bisIso)
-      fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x);
+      fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && x.mitarbeiterId === alt.mitarbeiterId ? { ...x, mitarbeiterId: null } : x); else if (alt.bis && !bisIso && alt.mitarbeiterId) fahrzeuge = S.fahrzeuge.map((x) => x.id === alt.fahrzeugId && !x.mitarbeiterId ? { ...x, mitarbeiterId: alt.mitarbeiterId } : x);   // MOD-FUHRPARK 2 (11.11.2026) : une période ROUVERTE rend son conducteur courant — le miroir restait vide (« niemand zugeordnet » à côté d'une période « aktiv »)
     await sSet(FUHRPARK_KEY, { ...S, fahrzeuge, zuordnungen });
     // 03.09.2026 — dette des écritures muettes (n°158) : déplacer une borne
     // RÉÉCRIT le passé du véhicule (qui roulait du … au …). Les deux bornes
@@ -1075,7 +1075,7 @@ const kv = {
     // portes à qui n'a plus le droit d'en ouvrir aucune. `neu` (juste dessous)
     // recopie champ par champ — le droit n'entre pas dans le dossier.
     const rf = fuhrparkRechtFehler(daten && daten.rolle, daten && daten.schreibRechte);
-    if (rf) throw new Error(rf);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') (le serveur le juge déjà, migration 20261028010000)
+    if (rf) throw new Error(rf); if (daten && daten.rolle && !hatRecht("sonder.fuehrerschein_pflegen", daten.rolle)) throw new Error(FS_PFLEGE_REFUS);   // W4 → hatRecht('sonder.fuehrerschein_pflegen') — REV-FUHRPARK 12 (P069-02) : posé, comme le serveur (migration 20261028010000) ; sans rôle transmis (démo SaatPanel), comme avant
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(FUHRPARK_KEY, null));
     const alt = (S.fuehrerscheine || {})[maId] || {}; const altSicht = (await fuehrerscheineLesen(S))[maId] || alt;   // 27.10 : le permis vit AU LIEU (Dokumente & Befähigungen) — la garde juge ce qui y est
