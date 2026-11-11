@@ -14,7 +14,7 @@ import path from "node:path";
 import process from "node:process";
 import { gezeigteSicht, sichtGewechselt } from "../../modules/tutorial/hostGesten.js";
 import { element, dokument } from "./taschen-dom.js";
-import { verborgen } from "../../modules/tutorial/hostGesten.js";
+import { verborgen, ausserSicht } from "../../modules/tutorial/hostGesten.js";
 import { kompassKapitel, assistentKapitel } from "../../lib/tutorial/kapitel/gemeinsam.js";
 import { kapitelPruefen } from "../../lib/tutorial/lauf.js";
 import { KOMPASS_HEIMAT } from "../../lib/kompass.js";
@@ -119,5 +119,27 @@ describe("F7 · le chapitre du Kompass se joue là où le Kompass est", () => {
     expect(kapitelPruefen(k)).toBeNull();
     expect(k.schritte.map((s) => s.anker)).not.toContain("assistent.ergebnis");
     expect(k.schritte[2].anker).toBe("assistent.satz");
+  });
+});
+
+// ============================================================
+//  F8 — L'ÉLÉMENT MONTRÉ EST RAMENÉ À L'ÉCRAN QUAND LA PAGE L'EN A SORTI.
+//  MESURÉ le 11.11.2026 à 360 px : première étape de « Mein Material vor der
+//  Schicht », une fois sur deux sans halo et sans un mot (l'écran Heute
+//  finissait de se construire après le premier défilement).
+// ============================================================
+describe("F8 · hors de l'écran ou non", () => {
+  const r = (left, top, b, h) => ({ left, top, right: left + b, bottom: top + h });
+  it("entièrement sous l'écran, au-dessus, à gauche, à droite : sorti", () => {
+    expect(ausserSicht(r(10, 800, 300, 200), 360, 740)).toBe(true);
+    expect(ausserSicht(r(10, -250, 300, 200), 360, 740)).toBe(true);
+    expect(ausserSicht(r(-400, 100, 300, 200), 360, 740)).toBe(true);
+    expect(ausserSicht(r(360, 100, 300, 200), 360, 740)).toBe(true);
+  });
+  it("visible, même d'un pixel ou plus grand que l'écran : pas sorti (on ne tire pas la page sans raison)", () => {
+    expect(ausserSicht(r(10, 100, 300, 200), 360, 740)).toBe(false);
+    expect(ausserSicht(r(10, 739, 300, 200), 360, 740)).toBe(false);
+    expect(ausserSicht(r(0, -500, 360, 2000), 360, 740)).toBe(false);
+    expect(ausserSicht(null, 360, 740)).toBe(false);
   });
 });

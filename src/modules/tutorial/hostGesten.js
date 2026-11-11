@@ -165,3 +165,15 @@ export function verborgen(el) {
     return !(sum && sum.parentElement === zu);
   } catch { return false; }
 }
+
+/**
+ *  ⑤ L'ÉLÉMENT MONTRÉ EST-IL SORTI DE L'ÉCRAN ? MESURÉ le 11.11 au téléphone :
+ *  le lecteur amenait l'élément à l'écran UNE fois ; si la page finissait de se
+ *  construire ensuite (un bloc qui arrive au-dessus), l'élément repartait hors
+ *  de l'écran et l'étape restait sans halo, sans un mot. Hors de l'écran, on le
+ *  ramène de nouveau. `r` est son rectangle, `b` et `h` la taille de l'écran.
+ */
+export function ausserSicht(r, b, h) {
+  if (!r) return false;
+  return r.bottom <= 0 || r.top >= h || r.right <= 0 || r.left >= b;
+}

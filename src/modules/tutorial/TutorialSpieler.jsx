@@ -19,7 +19,7 @@ import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
 import { laufStart, laufSchritt, laufStand, laufWeiter, laufZurueck, beweisErbracht } from "../../lib/tutorial/lauf.js";
-import { escapeVerlaesst, fokusAuf } from "./tasten.js"; import { verborgen } from "./hostGesten.js";
+import { escapeVerlaesst, fokusAuf } from "./tasten.js"; import { verborgen, ausserSicht } from "./hostGesten.js";
 
 const RAND = 6;            // l'air entre l'élément et le halo, en px
 const WARTEN_MS = 6000;    // au-delà, l'élément est dit absent, pas attendu sans fin
@@ -99,6 +99,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
         try { el.scrollIntoView({ block: gross ? "start" : "center", inline: gross ? "start" : "center", behavior: "instant" }); } catch { el.scrollIntoView(); }
       }
       const r = el.getBoundingClientRect();
+      if (ausserSicht(r, window.innerWidth, window.innerHeight)) gerolltRef.current = null;   // la page a bougé : on le ramène au prochain battement
       setFehlt(false);
       setRahmen((alt) => (alt && Math.abs(alt.x - r.left) < 1 && Math.abs(alt.y - r.top) < 1 && Math.abs(alt.b - r.width) < 1 && Math.abs(alt.h - r.height) < 1
         ? alt : { x: r.left, y: r.top, b: r.width, h: r.height }));
@@ -153,8 +154,7 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
   //  il fait defiler) sans garder leurs identifiants, et aucun nettoyage ne les coupait. Apres le ✕, ils
   //  continuaient : ils CLIQUAIENT sur l element de l ecran reel, ils ECRIVAIENT dans le champ reel, et
   //  ils appelaient `setLauf` sur un composant parti : un geste de l application fait par un Tutorial ferme.
-  //  Les identifiants vivent donc dans un ref, et une seule fonction les coupe :
-  //  elle est appelee au demontage, et par le ✕ avant de rendre la main.
+  //  Les identifiants vivent donc dans un ref, et une seule fonction les coupe : au demontage, et par le ✕.
   // ------------------------------------------------------------
   const uhrenRef = useRef([]);
   const merkeUhr = useCallback((id) => { uhrenRef.current.push(id); return id; }, []);

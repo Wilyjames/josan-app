@@ -39,7 +39,7 @@ import { seitenTour, artVon, ankerZaehlt, gueltigerSchritt } from "../../lib/tut
 import { besuchMerken, besuchVergessen, fortsetzenNehmen } from "../../lib/tutorial/fortsetzen.js";
 import { eingabeBeginnt } from "../pwa/neue-version.js";
 import { laufendesBuendel } from "../../lib/versionsWache.js";
-import { zonenLabel, ersteZeile } from "./zonenWort.js"; import { gezeigteSicht, sichtGewechselt } from "../tutorial/hostGesten.js";
+import { zonenLabel, ersteZeile } from "./zonenWort.js"; import { gezeigteSicht, sichtGewechselt, ausserSicht } from "../tutorial/hostGesten.js";
 const RAND = 6;            // l'air entre la zone et le halo, en px
 const TAKT_MS = 200;
 const SUCHEN_MS = 2400;    // le temps laissé à l'écran pour se construire
@@ -281,7 +281,7 @@ function Fuehrung({ profil, sicht, kapitel = [], onSchliessen, onFertig, onUeben
         const gross = el.getBoundingClientRect().height > window.innerHeight * 0.55;
         try { el.scrollIntoView({ block: gross ? "start" : "center", inline: "nearest", behavior: "instant" }); } catch { el.scrollIntoView(); }
       }
-      const r = el.getBoundingClientRect();
+      const r = el.getBoundingClientRect(); if (ausserSicht(r, window.innerWidth, window.innerHeight)) gerolltRef.current = null;
       setRahmen((alt) => (alt && alt.anker === schritt.anker && Math.abs(alt.x - r.left) < 1 && Math.abs(alt.y - r.top) < 1 && Math.abs(alt.b - r.width) < 1 && Math.abs(alt.h - r.height) < 1
         ? alt : { anker: schritt.anker, x: r.left, y: r.top, b: r.width, h: r.height }));
     };
