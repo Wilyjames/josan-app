@@ -23,7 +23,7 @@ export function konstatRueckfrage(name, n) {
   if (z <= 0) return null;
   return {
     titel: `${tt("Trotzdem freigeben?")} ${name}`,
-    text: `${z} ${z === 1 ? tt("Schicht wartet") : tt("Schichten warten")} ${tt("auf das Konstat der Durchführung und sind in dieser Summe NICHT enthalten.")}`,
+    text: `${z} ${z === 1 ? tt("Schicht wartet") : tt("Schichten warten")} ${z === 1 ? tt("auf das Konstat der Durchführung und ist in dieser Summe NICHT enthalten.") : tt("auf das Konstat der Durchführung und sind in dieser Summe NICHT enthalten.")}`,
     details: tt("Wird jetzt freigegeben, kommen diese Stunden später als Nachtrag. Besser zuerst die Durchführung klären."),
     gefahr: true,
     okLabel: tt("Ohne diese Schichten freigeben"),

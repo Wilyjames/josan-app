@@ -342,7 +342,7 @@ export function bewegungLesen(roh) {
     beleg,
     schicht: schichtVon(roh),
     ereignisId: txt(roh.ereignisId) || null,
-    storniert: roh.storniert === true,
+    storniert: roh.storniert === true, stornoVon: txt(roh.stornoVon) || null, vorgang: txt(roh.transferId) ? "transfer:" + txt(roh.transferId) : (txt(roh.stornoVon) ? "storno:" + txt(roh.stornoVon) : null),   // P024-06/07 : la jambe d'un transfert et le retour d'un storno se nomment
     notiz: txt(roh.notiz) || null,
   };
 }
@@ -406,7 +406,7 @@ export function ereignisSchluessel(b) {
   // faits opposes ne sont pas le meme evenement : le drapeau les separe.
   return ["f", b.typ, b.schluessel, b.einheitNr == null ? "" : b.einheitNr,
     schichtSchluessel(b.schicht) || "", b.menge == null ? "" : b.menge,
-    norm(b.einheit), norm(b.akteur), b.storniert ? "s" : ""].join("|");
+    norm(b.einheit), norm(b.akteur), b.storniert ? "s" : "", b.vorgang || ""].join("|");   // P024-06 : un retour et la jambe d'un transfert ne sont pas deux scans du même geste
 }
 
 /**
@@ -642,7 +642,7 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
   // le défaut (durable), et la ligne le DIT (`verbrauchsart: null`).
   const fiche = new Map((Array.isArray(inventar) ? inventar : [])
     .filter((a) => a && a.id != null).map((a) => [String(a.id), a]));
-  const { bewegungen: eindeutig, zusammengefasst } = bewegungenEntdoppeln(bewegungen);
+  const { bewegungen: eindeutig, zusammengefasst } = bewegungenEntdoppeln(bewegungen); const annulliert = new Set((Array.isArray(bewegungen) ? bewegungen : []).filter((b) => b && b.storniert && b.id).map((b) => b.id));   // P024-07 : lu sur la liste ENTIÈRE — une sortie annulée fusionnée garde son retour de compensation hors du compte
 
   const zeilen = new Map();
   const nimm = (schluessel, artikelId, name) => {
@@ -675,7 +675,7 @@ export function schichtBilanz({ bedarf = [], bewegungen = [], schicht = null,
     if (b.einheit) z.einheiten.add(b.einheit);
     z.ereignisse += 1;
     z.scans += b.scans || 1;
-    if (b.storniert) {
+    if (b.storniert || (b.stornoVon && annulliert.has(b.stornoVon))) {   // P024-07 : la sortie annulée ET son retour de compensation ne comptent pas
       z.herkunft.push({ feld: b.zustand, quelle: "storno", wer: b.akteur, wann: b.zeit,
         text: "storniert — der Vorgang bleibt sichtbar, er zählt nicht" });
       continue;

@@ -39,8 +39,8 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from 
 // (et de toaster) à chaque touche, et la porte pure qu'il appelle au commit.
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
-import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js"; import { datevOhnePnrListe, datevOhnePnrFragen } from "../datevOhnePnr.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js";   // LOT K 2 : la collision se nomme
-import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
+import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js"; import { datevOhnePnrListe, datevOhnePnrFragen } from "../datevOhnePnr.js"; import { istOhneNetz, FREIGABE_OHNE_NETZ_TEXT, freigabeKnopfText } from "../freigabeNetz.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js";   // LOT K 2 : la collision se nomme
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { abzugBearbeiter } from "../abzugBearbeiter.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
 // branche UNE SEULE FOIS, dans `exportSpur` — voir le bloc de cette fonction.
@@ -328,7 +328,7 @@ const KEINE_WOCHEN = Object.freeze([]);
 // de l'App la lit aussi) ; ré-exportée ici pour ses lecteurs.
 export { kategorienJeMaBauer }; export { MonatTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
 
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined,
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined, wer = null,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
   // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
@@ -486,7 +486,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     .filter((a) => a.typ === "vorschuss" && a.status === "genehmigt"), [vorQ.data]);
   // Les retenues carburant passent par leur propre hook — même source que
   // l'onglet Abzüge, jamais un second calcul.
-  const az = useLohnabzuege({ monat: mk, bearbeiter: tt("Lohnbuchhaltung") });
+  const az = useLohnabzuege({ monat: mk, bearbeiter: abzugBearbeiter(wer) });   // P053-5 : le nom du compte, le mot en repli seulement
   const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
   // Clause 419 ④ : les semaines estimees, lues seulement sur l onglet du mois.
   // R3.4 Lohn-Perf : et seulement CELLES DU MOIS — `verbrauchPruefPunkte` ne
@@ -706,7 +706,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // 04.11.2026 · AUD-D16-G5-001 — staging : octobre « geschlossen am 08.10.2026 (erzwungen) », photo 9.897,60 €, tableau 35.203,92 € ; l'écart ne se disait que sous le tableau. Règle tenue (UEBERGABE §7 (1) : après un Nachtrag, le chiffre nouveau ET « ⚠ Der Monat hat sich seit dem Abschluss verändert ») : le tableau reste vivant (décision 40, le Nachtrag s'y voit), la PHOTO est nommée comme référence au-dessus, et un export de ce mois demande d'abord (le fichier porte déjà photo et écart, VERMERK_SPALTEN).
   const abwZu = (abschlussSatz && abschlussSatz.status === "geschlossen" && abschlussSatz.schnappschuss) ? abweichungZumSchnappschuss(abschlussSatz.schnappschuss, resA) : null;
   const abwZuSichtbar = !!(abwZu && ((abwZu.damals != null && Math.abs(abwZu.differenz) >= 1) || (abwZu.auszahlungDifferenz != null && Math.abs(abwZu.auszahlungDifferenz) >= 1)));
-  const abweichungFreigeben = async () => !abwZuSichtbar || !!(await frage({ titel: tt("Der Monat hat sich seit dem Abschluss verändert"), text: `${tt("Abschluss-Stand")}: ${euro(abwZu.damals)} · ${tt("aktuell")}: ${euro(abwZu.jetzt)} (${abwZu.differenz > 0 ? "+" : ""}${euro(abwZu.differenz)})`, details: tt("Die Datei zeigt den aktuellen Stand; Abschluss-Brutto und Abweichung stehen in den letzten Spalten."), okLabel: tt("Datei jetzt erstellen") }));
+  const abweichungFreigeben = async () => !abwZuSichtbar || !!(await frage({ titel: tt("Der Monat hat sich seit dem Abschluss verändert"), text: `${tt("Abschluss-Stand")}: ${euro(abwZu.damals)} · ${tt("aktuell")}: ${euro(abwZu.jetzt)} (${abwZu.differenz > 0 ? "+" : ""}${euro(abwZu.differenz)})`, details: tt("Die Datei zeigt den aktuellen Stand; Abschluss-Brutto und Abweichung stehen in den letzten Spalten."), okLabel: tt("Datei jetzt erstellen"), gefahr: false }));
 
   // ============================================================
   //  07.10.2026 · SMART v2, LOT J (§7.5.6) — LA VORSCHAU DU MOIS VERS LA FILE.
@@ -783,7 +783,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Nachweis (`NachweisTab`) : le nom de session passe devant, et le nom du
   // service reste le dernier recours quand aucune personne n'est nommée.
   const freigabeAkteur = () => akteurPerson(verlaufAkteur()) || tt("Lohnbuchhaltung");
-  const freigeben = async (name, auszahlung = null) => {
+  const [freigabeWartet, setFreigabeWartet] = useState({}); const freigeben = async (name, auszahlung = null) => {
     // 05.09.2026 · S24 — LE CADENAS PARLE AVANT LA QUESTION. La porte refuse
     // de toute façon (`lohnRepository.dokumentSperre`, seule autorité) ; on ne
     // pose pas une question dont la réponse « oui » ne peut que se cogner.
@@ -809,10 +809,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       // déjà (`res`, celui-là même que `lohnBlockerVon` lit pour la clôture),
       // la porte ne les recalcule pas. `res` et non `resA` : les Abzüge
       // n'entrent pas dans la question « cette ligne dit-elle un euro vrai ».
-      await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,
+      if (istOhneNetz()) { setFreigabeWartet((w) => ({ ...w, [name]: true })); toast && toast(tt(FREIGABE_OHNE_NETZ_TEXT), "warn"); } await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,   // P058-5 : hors ligne, le geste est DIT avant l'attente, et la ligne montre « ⏳ wird gesendet »
         akteur: freigabeAkteur(), drole, schreibRechte, stammdaten: sd, lohnRes: res });
-      toast && toast(tt("Lohn freigegeben"));
-    } catch (e) { freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
+      setFreigabeWartet((w) => (w[name] ? { ...w, [name]: false } : w)); toast && toast(tt("Lohn freigegeben"));
+    } catch (e) { setFreigabeWartet((w) => (w[name] ? { ...w, [name]: false } : w)); freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
   };
   const freigabeZurueck = async (name) => {
     const a = await frage({ titel: tt("Lohn-Freigabe zurücknehmen"), text: name,
@@ -891,7 +891,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         titel: tt("DATEV-Export"),
         text: tt("Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl."),
         details: `${auswahl.ohneFreigabe.length} / ${resA.rows.length} — ${auswahl.ohneFreigabe.join(", ")}`,
-        okLabel: tt("Datei jetzt erstellen"),
+        okLabel: tt("Datei jetzt erstellen"), gefahr: false,
       });
       if (!ja) return;
     }
@@ -1229,7 +1229,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name), A)}
                       dokSperre={sperrGruende(A.name)}
                       darfFreigeben={darfFreigeben}
-                      onFreigeben={() => freigeben(A.name, A.auszahlung)}
+                      onFreigeben={() => freigeben(A.name, A.auszahlung)} wartet={!!freigabeWartet[A.name]}
                       onFreigabeZurueck={() => freigabeZurueck(A.name)}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
@@ -1312,7 +1312,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 }
 
 function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, frei = false, darfFreigeben = false,
-  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null }) {
+  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false }) {
   return (
     <>
       <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle}>
@@ -1391,10 +1391,10 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
             const gesperrt = !!(dokSperre && dokSperre.length > 0);
             return (
               <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben"
-                disabled={gesperrt} aria-disabled={gesperrt || undefined}
-                title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}
-                onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}>
-                💶 {tt("Lohn freigeben")}</button>);
+                onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}
+                disabled={gesperrt || wartet} aria-disabled={gesperrt || wartet || undefined}
+                title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}>
+                {freigabeKnopfText(wartet, tt)}</button>);
           })()}
           {/* 14.10.2026, ANC3 — `chefin-lohn-freigabe-zurueck` (1 cit., V3) nomme
               CE geste, qui porte déjà `lohn-freigabe-zurueck` — une ancre que le
@@ -2618,7 +2618,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   // W3f · 27.10.2026 — n°60 « Raccourcis » : une cible d'onglet venue de
   // l'hôte (`{ tab, t }`, voir lib/navigation/kurzwege.js). Le lien
   // « In Konditionen bearbeiten » des écrans en lecture seule y mène.
-  tabZiel = null }) {
+  tabZiel = null, wer = null }) {
   const sd = data.stammdaten;
   // R3.4 Lohn-Perf : la Lohn-Konfig part la PREMIÈRE. Elle garde le squelette ;
   // mesurée, elle partait 7e, derrière les lectures du mois, et attendait une
@@ -2756,7 +2756,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   };
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau, wer };
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
@@ -2796,7 +2796,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
           la paie du mois : il reçoit les mêmes entrées que Lohn-Monat et
           appelle la MÊME fonction — deux calculs pour un même chiffre
           finissent toujours par ne plus dire pareil. */}
-      {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
+      {seg === "abzuege" && <LohnabzuegeTab bearbeiter={abzugBearbeiter(wer)} toast={toast} suche={suche}
         einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} kategorienJeMaFuer={kategorienJeMaFuer} sonderfaelle={sonderfaelle} />}
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet

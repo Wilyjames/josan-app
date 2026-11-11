@@ -45,3 +45,31 @@ export function loeschen(msgs, id, jetzt = new Date()) {
   if (!darfAendern(m, jetzt)) return { ok: false, grund: ZU_ALT, msgs };
   return { ok: true, msgs: (msgs || []).filter((x) => !(x && x.id === id)) };
 }
+
+// mod-mateam 3 : le verdict d'un geste (modifier, supprimer) se lit sur les messages AFFICHÉS, tout de suite ; l'écriture
+// repart de l'état du moment (updater). Avant, le verdict était lu dans l'updater, que React n'exécute pas toujours aussitôt.
+export function aendernGeste(msgs, setMsgs, fn) {
+  const r = fn(msgs || []);
+  if (r.ok) setMsgs((p) => fn(p || []).msgs);
+  return r;
+}
+
+// rev-mateam (P007-4) : hors ligne, le message est GARDÉ et partira plus tard — le toast ne promet pas « sieht es sofort »
+// (texte TRANCHÉ selon la recommandation du parcours 007, délégation de Wilfrid du 10.11). Même forme que GESENDET_AN_STELLE.
+export const GESPEICHERT_OFFLINE = "Gespeichert ({thema}) — wird gesendet, sobald wieder Netz da ist";
+export const offline = (nav = typeof navigator !== "undefined" ? navigator : null) => !!nav && nav.onLine === false;
+// t-mateam · PR-ma-c-02 (11.11) : setMsgs de l'hôte rend le verdict de state:msgs (App.jsx, W1-f).
+// Champ vidé et « Gesendet » SEULEMENT après un verdict favorable ; un refus (false) ou une écriture
+// qui lève garde le texte (l'hôte a déjà dit « NICHT gespeichert »). `undefined` (palette, banc, hôte
+// sans verdict) vaut accepté, comme avant. `sperre` (une ref) : un double toucher n'envoie qu'une fois.
+export async function dispoSenden({ n, setMsgs, sperre, nachher }) {
+  if (!n || !setMsgs || (sperre && sperre.current)) return false;
+  if (sperre) sperre.current = true;
+  try {
+    let urteil;
+    try { urteil = await setMsgs((p) => [...(p || []), n]); } catch { return false; }
+    if (urteil === false) return false;
+    nachher();
+    return true;
+  } finally { if (sperre) sperre.current = false; }
+}
