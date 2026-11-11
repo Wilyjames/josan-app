@@ -20,10 +20,10 @@ const aktiv = () => page.evaluate(() => { const a = document.querySelector("nav.
 const suspekt = () => page.evaluate((re) => { const t = (document.querySelector("main") || document.body).innerText.replace(/\s+/g, " "); const m = new RegExp(re).exec(t); return m ? t.slice(Math.max(0, m.index - 50), m.index + 50) : null; }, SUSPEKT.source);
 const views = await page.evaluate(() => [...new Set([...document.querySelectorAll("nav.side-nav [data-view]")].map((e) => e.getAttribute("data-view")))]);
 const aus = { rolle, taille, quand: new Date().toISOString(), ecrans: {} };
-let vorher = null;
+let vorher = null;          // { v, seg } : la vue d'avant ET le 1er segment de SON chemin (plusieurs entrées de menu ouvrent un autre chemin : plan → /plan/kwNN, showroom → /unbest/kwNN, lohnauto → /lohnmonat)
 for (const v of views) { if (nur && !nur.includes(v)) continue;
   errs = []; const n0 = h.antworten.length; const r = { tabs: [] };
-  await h.menue(page, v); await warten(1800);
+  await h.menue(page, v); await warten(3200);   // 11.11 : 1800 ms ne suffisait pas à la Disposition (le chemin d'avant tenait encore) — artefact de l'outil, pas de l'app
   r.offen = await aktiv(); r.suspekt = await suspekt();
   // onglets
   const tabs = await page.evaluate(() => [...document.querySelectorAll("main [role=tab]")].map((e, i) => ({ i, t: e.innerText.trim().replace(/\s+/g, " ").slice(0, 30), dis: e.disabled || e.getAttribute("aria-disabled") === "true" })));
@@ -32,13 +32,14 @@ for (const v of views) { if (nur && !nur.includes(v)) continue;
     const sel = await page.evaluate((i) => { const e = document.querySelectorAll("main [role=tab]")[i]; return e ? e.getAttribute("aria-selected") : "weg"; }, t.i);
     r.tabs.push({ t: t.t, ok, sel, err: errs.slice(e0).slice(0, 2), s: await suspekt(), bad: h.antworten.slice(a0).filter((a) => a.status >= 400).map((a) => `${a.m} ${a.pfad.slice(0, 90)} ${a.status}`).slice(0, 2) }); }
   // retour arrière
-  if (vorher) { await page.goBack(); await warten(1500); r.zurueck = await aktiv(); await page.goForward(); await warten(1500); r.vor = await aktiv(); }
+  // les onglets poussent eux aussi des entrées d'historique : retour/avant ne sont jugés que sur un écran SANS onglet
+  if (vorher && !r.tabs.length) { await page.goBack(); await warten(1500); r.zurueck = await aktiv(); await page.goForward(); await warten(1500); r.vor = await aktiv(); }
   r.errs = [...new Set(errs)].slice(0, 5); r.bad = h.antworten.slice(n0).filter((a) => a.status >= 400).map((a) => `${a.m} ${a.pfad.slice(0, 100)} ${a.status}`).filter((x, i, a) => a.indexOf(x) === i).slice(0, 6);
   aus.ecrans[v] = r;
-  const f = []; if (r.zurueck && r.zurueck.pfad.split("/")[1] !== vorher) f.push(`ZURÜCK ${r.zurueck.pfad} (soll /${vorher})`); if (r.vor && r.vor.pfad !== r.offen.pfad) f.push(`VOR ${r.vor.pfad} (soll ${r.offen.pfad})`); if (r.errs.length) f.push(`err ${r.errs.length}: ${r.errs[0]}`); if (r.bad.length) f.push(`≥400 ${r.bad.join(" | ")}`); if (r.suspekt) f.push(`TEXTE « ${r.suspekt} »`);
+  const f = []; if (r.zurueck && r.zurueck.pfad.split("/")[1] !== vorher.seg) f.push(`ZURÜCK ${r.zurueck.pfad} (soll /${vorher.seg} = ${vorher.v})`); if (r.vor && r.vor.pfad !== r.offen.pfad) f.push(`VOR ${r.vor.pfad} (soll ${r.offen.pfad})`); if (r.errs.length) f.push(`err ${r.errs.length}: ${r.errs[0]}`); if (r.bad.length) f.push(`≥400 ${r.bad.join(" | ")}`); if (r.suspekt) f.push(`TEXTE « ${r.suspekt} »`);
   for (const t of r.tabs) { if (t.err.length || t.s || t.bad.length || t.sel === "false") f.push(`onglet «${t.t}» ${t.sel === "false" ? "pas sélectionné " : ""}${t.err[0] || ""} ${t.s || ""} ${t.bad[0] || ""}`); }
   console.log(`${v.padEnd(18)} ${r.offen.pfad.padEnd(22)} onglets ${String(r.tabs.length).padStart(2)} ${f.join(" · ")}`);
-  vorher = v;
+  vorher = { v, seg: r.offen.pfad.split("/")[1] };
 }
 const datei = arg("aus", ""); if (datei) fs.writeFileSync(datei, JSON.stringify(aus, null, 1));
 await h.schluss(); process.exit(0);
