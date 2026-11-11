@@ -114,3 +114,9 @@ Aucun banc existant modifié, aucune borne montée, aucun fichier de l'app touch
 - `off-l-01-file-quadratique.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
 - `off-l-04-coquille-boot-wache.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `off-l-03-reseau-mort.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; 
+
+## Rejeu au TRAIN 32c EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@145305cc56) — par le chef M2.chef-profils, 19:26Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 0, bancs cassés : 0.
+- `off-l-01-file-quadratique.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed | 1 passed (4)
+- `off-l-04-coquille-boot-wache.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `off-l-03-reseau-mort.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; 
