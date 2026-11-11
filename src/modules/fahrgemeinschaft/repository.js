@@ -1860,6 +1860,7 @@ export function fgNachPruefung({ wert } = {}) {
   }
   return null;
 }
-if (typeof storageModul.nachPruefungSetzen === "function") {
-  storageModul.nachPruefungSetzen({ name: "fahrgemeinschaft", passt: (k) => String(k || "").replace(/^demo:/, "") === FAHRGN_KEY, pruefe: fgNachPruefung });
+const nachPruefungTor = "nachPruefungSetzen" in storageModul ? storageModul["nachPruefungSetzen"] : null;   // `in` : un module simulé (vi.mock) n'est pas sondé par `get`
+if (typeof nachPruefungTor === "function") {
+  nachPruefungTor({ name: "fahrgemeinschaft", passt: (k) => String(k || "").replace(/^demo:/, "") === FAHRGN_KEY, pruefe: fgNachPruefung });
 }

@@ -23,7 +23,7 @@ describe("PR-verw-c-09 — rejeu hors ligne : deux FG confirmées avec le même 
   });
   it("l'annonce vise state:fahrgemeinschaften et n'agit que si la porte existe", () => {
     const src = readFileSync(new URL("../../modules/fahrgemeinschaft/repository.js", import.meta.url), "utf8");
-    expect(src).toContain('if (typeof storageModul.nachPruefungSetzen === "function") {');
+    expect(src).toContain('const nachPruefungTor = "nachPruefungSetzen" in storageModul ? storageModul["nachPruefungSetzen"] : null;');
     expect(src).toContain('passt: (k) => String(k || "").replace(/^demo:/, "") === FAHRGN_KEY, pruefe: fgNachPruefung');
   });
 });
