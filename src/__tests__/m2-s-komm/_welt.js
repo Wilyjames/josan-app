@@ -59,3 +59,28 @@ export async function code(p) { try { await p; return "ok"; } catch (e) { return
 export const eins = async (db, sql, p) => (await db.query(sql, p)).rows[0];
 /** Le plan d'une requête, en une chaîne (pour lire « Seq Scan » / « Index »). */
 export const plan = async (db, sql, p) => (await db.query("explain " + sql, p)).rows.map((r) => r["QUERY PLAN"]).join("\n");
+
+/** Comme `als`, mais avec le JWT que produit custom_access_token_hook (claim user_role) :
+ *  les triggers *_schutz ne jugent que les sessions qui le portent (jwt_rolle()). */
+export async function alsJwt(db, name, fn) {
+  const sub = KONTEN[name].sub;
+  const r = (await db.query("select public.custom_access_token_hook($1::jsonb) e", [JSON.stringify({ user_id: sub, claims: { sub, role: "authenticated" } })])).rows[0].e;
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify(r.claims)]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claims', '', false)");
+  }
+}
+/** Pose / retire des interrupteurs dans app_config.read_from (les autres clés sont gardées). */
+export async function schalter(db, obj) {
+  await db.query(`insert into public.app_config (key, value) values ('read_from', $1::jsonb)
+    on conflict (key) do update set value = jsonb_strip_nulls(coalesce(public.app_config.value, '{}'::jsonb) || excluded.value)`, [JSON.stringify(obj)]);
+}
+/** Rattache un compte Mitarbeiter à une fiche de la table mitarbeiter (source_key = maId). */
+export async function fiche(db, name) {
+  const k = KONTEN[name];
+  const id = (await db.query("insert into public.mitarbeiter (name, source_key) values ($1, $2) returning id", [k.name, k.maId])).rows[0].id;
+  await db.query("update public.profiles set mitarbeiter_uuid = $1 where id = $2", [id, k.sub]);
+  return id;
+}
