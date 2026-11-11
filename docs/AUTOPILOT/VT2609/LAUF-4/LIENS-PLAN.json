@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-10T19:52:32.262Z",
+ "erzeugtAm": "2026-11-10T22:41:07.191Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,13 +24,13 @@
   ]
  },
  "summe": {
-  "liens": 5086,
+  "liens": 5087,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7883,
   "gestesPorteurs": 5851,
-  "liensOuverts": 5086,
-  "liensFermes": 920,
+  "liensOuverts": 5087,
+  "liensFermes": 921,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 581,
@@ -28028,6 +28028,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:app_state",
       "lien:lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -30008,6 +30009,7 @@
      "akteur": "master",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:app_state",
       "lien:lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -30319,6 +30321,7 @@
      "akteur": "master",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:app_state",
       "lien:lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -31272,6 +31275,7 @@
      "akteur": "projektmanager",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:app_state",
       "lien:lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -37528,6 +37532,7 @@
     "lohnRepository.freigeben>tabelle:rechte_katalog",
     "lohnRepository.freigeben>tabelle:role_permissions",
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
+    "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
     "lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
     "lohnkostenRepository.hinterlegen>tabelle:app_state",
     "lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -55243,6 +55248,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:app_state",
       "lien:lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -60454,6 +60460,7 @@
     "lohnRepository.vmaRegelSetzen>tabelle:rechte_katalog",
     "lohnRepository.vmaRegelSetzen>tabelle:role_permissions",
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
+    "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
     "lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
     "lohnkostenRepository.hinterlegen>tabelle:app_state",
     "lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -66720,7 +66727,8 @@
      "tor": "lohnkostenRepository.liste",
      "akteur": "master",
      "relit": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnkosten"
+      "lien:backup.dashboardsZuruecksetzen>kv:state:lohnkosten",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten"
      ]
     },
     {
@@ -70635,6 +70643,7 @@
     "lohnRepository.vmaRegelSetzen>kv:state:notifv2",
     "lohnSammelRepository.sammelFreigeben>kv:state:lohnfreigabe",
     "lohnSammelRepository.sammelFreigeben>kv:state:notifv2",
+    "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
     "materialRepository.annahmeKorrigieren>kv:state:material",
     "materialRepository.annahmeKorrigieren>kv:state:notifv2",
     "materialRepository.ausgabeStornieren>kv:state:material",
@@ -85399,6 +85408,7 @@
      "akteur": "master",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:app_state",
       "lien:lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -90921,6 +90931,7 @@
     "lohnRepository.nachweisErzeugt>tabelle:rechte_katalog",
     "lohnRepository.nachweisErzeugt>tabelle:role_permissions",
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
+    "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
     "lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
     "lohnkostenRepository.hinterlegen>tabelle:app_state",
     "lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -97707,6 +97718,7 @@
      "akteur": "master",
      "deckt": [
       "lien:lohnkostenRepository.hinterlegen>kv:state:eventlog",
+      "lien:lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
       "lien:lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
       "lien:lohnkostenRepository.hinterlegen>tabelle:app_state",
       "lien:lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",
@@ -99045,6 +99057,7 @@
     "lohnRepository.nachweisErzeugt>tabelle:rechte_katalog",
     "lohnRepository.nachweisErzeugt>tabelle:role_permissions",
     "lohnkostenRepository.hinterlegen>kv:state:eventlog",
+    "lohnkostenRepository.hinterlegen>kv:state:lohnkosten",
     "lohnkostenRepository.hinterlegen>lokal:verlauf:offen",
     "lohnkostenRepository.hinterlegen>tabelle:app_state",
     "lohnkostenRepository.hinterlegen>tabelle:kv_dateien_stand",

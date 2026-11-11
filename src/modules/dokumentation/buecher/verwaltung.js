@@ -11,7 +11,7 @@
 //  RIEN NE SE RECALCULE : les absences viennent de `abwesenheit/logic.js`
 //  (`abwesenheitsListe`, `krankOhneAU`), les documents de `state:verwaltung`.
 // ============================================================
-import { abwesenheitsListe, krankOhneAU, tageMitKonto } from "../../abwesenheit/logic.js"; import { urlaubstage, urlaubstageListe } from "../../verwaltung/logic.js";   // audit2 métier D2 : les jours ouvrés d'un Krank (lu–ve, la règle de la colonne « Tage »)
+import { abwesenheitsListe, krankOhneAU, tageMitKonto, NICHT_VOM_KONTO } from "../../abwesenheit/logic.js"; import { urlaubstage, urlaubstageListe } from "../../verwaltung/logic.js";   // audit2 métier D2 : les jours ouvrés d'un Krank (lu–ve, la règle de la colonne « Tage »)
 import { typenMaskiert } from "../../verwaltung/medizinSicht.js";
 import { MEDIZIN_MASKE_TEXT } from "../../verwaltung/medizinmaske.js";
 import {
@@ -85,7 +85,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   const auff = [];
   const offen = [];
   const anlagen = [];
-  let abgelaufenN = 0, faelligN = 0, pflichtFehltN = 0, urlaubTage = 0, krankTage = 0;
+  let abgelaufenN = 0, faelligN = 0, pflichtFehltN = 0, urlaubTage = 0, krankTage = 0, freiTage = 0;   // paie G5 : les jours « nicht vom Konto » à part
 
   for (const name of [...namen].filter((n) => fokusPasst(fokus, n)).sort((a, b) => a.localeCompare(b, "de"))) {
     const ma = mitarbeiter.find((m) => clean(m.name).toLowerCase() === name.toLowerCase()) || null;
@@ -114,7 +114,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     if (meineAbw.length) {
       const zeilen = meineAbw.map((a) => { const au = ohneAU.find((x) => x.id === (a.antragId || a.id)); return { ...a, tage: a.tage != null ? a.tage : (a.art === "Krank" || a.art === "Abwesend" ? urlaubstage(a.von, a.bis || a.von) : a.tage), _au: a.art === "Krank" ? (au ? `AU fehlt (${au.stufe ? "Mahnstufe " + stufeWort(au.stufe) : au.tage + " Tage"})` : "AU vorhanden") : "" }; });   // audit2 métier D2 : la ligne de `abwesenheitsListe` porte `antragId` (pas `id`) — tout Krank se lisait « AU vorhanden » ; un Krank n'avait pas de jours
       bloecke.push(tabelle(buch, { titel: "Abwesenheiten", spalten: [["Art", "art"], ["Von", "von", "datum"], ["Bis", "bis", "datum"], zeilen.some((a) => a.nichtVomKonto) ? ["Tage", "_tage"] : ["Tage", "tage", "zahl"], ["Status", "status"], ...(mitGesundheit ? [["AU", "_au"]] : [])], objekte: zeilen.map((a) => ({ ...a, _tage: tageMitKonto(a) })) }));   // audit2 restes R3 : « 3 · nicht vom Konto » pour l'absence qui ne débite pas le compte (la colonne reste un nombre tant qu'aucune ligne n'en a besoin)
-      for (const a of zeilen) { if (a.art === "Urlaub") urlaubTage += tageImBuch(a, spanne, welt.feiertage); if (a.art === "Krank") krankTage += tageImBuch(a, spanne); }   // audit2 restes R2 : les Kennzahlen comptaient la demande ENTIÈRE, même ses jours hors de la période du livre
+      for (const a of zeilen) { if (a.art === "Urlaub") { if (a.nichtVomKonto) freiTage += tageImBuch(a, spanne, welt.feiertage); else urlaubTage += tageImBuch(a, spanne, welt.feiertage); } if (a.art === "Krank") krankTage += tageImBuch(a, spanne); }   // audit2 restes R2 : les Kennzahlen comptaient la demande ENTIÈRE, même ses jours hors de la période du livre
     }
     for (const x of (mitGesundheit ? ohneAU : []).filter((x) => clean(x.name).toLowerCase() === name.toLowerCase() && ueberlappt(x.von, x.bis, spanne))) {
       if (x.abgeschlossen) continue;
@@ -154,7 +154,7 @@ export function personalbuch(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     { label: "Dokumente abgelaufen", wert: abgelaufenN },
     { label: "Dokumente fällig", wert: faelligN, sub: `binnen ${dokTage} Tagen` },
     { label: "Pflichtdokumente fehlend", wert: pflichtFehltN },
-    { label: "Urlaubstage", wert: urlaubTage },
+    { label: "Urlaubstage", wert: urlaubTage, ...(freiTage ? { sub: `+ ${freiTage} ${NICHT_VOM_KONTO}` } : {}) },   // paie G5 : la Kennzahl ne compte que ce que le compte débite (hier : « Unbezahlt frei », « Fortbildung », « Sonstiges » en plus)
     ...(mitGesundheit ? [{ label: "Kranktage", wert: krankTage }] : []),
     // 16.10.2026 · BUGS-947 S114-8 — DEUX KENNZAHLEN COMPTAIENT TOUTE LA
     // MAISON ET TOUS LES TEMPS. « AU fehlend » balayait `ohneAU` entier et

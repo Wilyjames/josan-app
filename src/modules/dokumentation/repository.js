@@ -60,7 +60,7 @@ import { mitarbeiterChronik, CHRONIK_REIHENFOLGE } from "./buecher/mitarbeiter.j
 import { ABTEILUNGEN } from "./logic.js";
 import { montagVonWeekTag } from "../../lib/dates.js";
 import { DROLE_LABEL as ROLLEN_LABEL, LOHN_JE_PERSON, siehtLohnJePerson } from "../../lib/roles.js"; import { hatRecht } from "../../lib/rechte.js";
-import { liestGesundheit } from "../verwaltung/medizinSicht.js"; import { baustellenPersonal } from "../../lib/einsatzbereich.js";   // EXT-15
+import { liestGesundheit } from "../verwaltung/medizinSicht.js";   // EXT-15
 
 export const DOKU_DOMAENE = "dokumentation";
 
@@ -708,23 +708,23 @@ async function stammdatenNorm() {
 /** Le Lohn-Monat de chaque mois de la période, calculé EXACTEMENT comme
  *  l'écran Lohn-Monat (berechneLohnMonat + mitAbzuegen), jamais autrement. */
 async function lohnMonateLesen(spanne, weeks, sd) {
-  const [{ berechneLohnMonat, mitAbzuegen, abzuegeJeMitarbeiter, statusMapAlle }, { kategorienAusDaten }, { kraftstoffRepository }, { verwaltungRepository }, { bueroRepository }, { sonstigeAntraegeRepository }, { lohnMonatKonfig, lohnZaehltMarkiert }] = await Promise.all([
-    import("../lohn/logic.js"), import("../lohn/nachweis.js"), import("../kraftstoff/repository.js"), import("../verwaltung/repository.js"), import("../lohn/buero.js"), import("../antraege/repository.js"), import("../lohn/lohnMonatQuelle.js")]);
-  const [konfigRoh, ist, antraege, u, buero, sonstigeU, conf, conf2] = await Promise.all([
-    sGet("state:lohnkonfig", {}), sGet("state:ist", {}), sGet("state:antraege", []), verwaltungRepository.uebersicht(), bueroRepository.liste(), sonstigeAntraegeRepository.uebersicht(), sGet("state:conf", {}), sGet("state:conf2", {})]);
+  const [{ mitAbzuegen, abzuegeJeMitarbeiter, statusMapAlle }, { lohnMonatRechner, LOHN_MONAT_LAGER }, { kraftstoffRepository }, { verwaltungRepository }, { bueroRepository }, { sonstigeAntraegeRepository }, { lohnMonatKonfig, lohnZaehltMarkiert }, { sonderfallRepository }] = await Promise.all([
+    import("../lohn/logic.js"), import("../lohn/lohnMonatRezept.js"), import("../kraftstoff/repository.js"), import("../verwaltung/repository.js"), import("../lohn/buero.js"), import("../antraege/repository.js"), import("../lohn/lohnMonatQuelle.js"), import("../lohn/sonderfall.js")]);
+  const [konfigRoh, ist, antraege, u, buero, sonstigeU, conf, conf2, anwesen, durchfuehrung, zeitbefunde, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle] = await Promise.all([
+    sGet("state:lohnkonfig", {}), sGet("state:ist", {}), sGet("state:antraege", []), verwaltungRepository.uebersicht(), bueroRepository.liste(), sonstigeAntraegeRepository.uebersicht(), sGet("state:conf", {}), sGet("state:conf2", {}), sGet(LOHN_MONAT_LAGER.anwesen, {}), sGet(LOHN_MONAT_LAGER.durchfuehrung, {}), sGet(LOHN_MONAT_LAGER.zeitbefunde, null), sGet(LOHN_MONAT_LAGER.azkEinstellungen, []), sGet(LOHN_MONAT_LAGER.merk, {}), sGet(LOHN_MONAT_LAGER.azkKorrekturen, []), sGet(LOHN_MONAT_LAGER.abschluesse, {}), sonderfallRepository.alle()]);
   const konfig = lohnMonatKonfig(konfigRoh || {}); const statusMap = konfig.nurBestaetigt ? statusMapAlle({ weeks }, conf || {}, conf2 || {}) : null; const einsaetze = lohnZaehltMarkiert(allEinsaetze({ weeks, stammdaten: sd }).map((e) => ({ ...e, date: dayDate(e.monday, e.tag) })).filter((e) => e.date), konfig, statusMap);   // audit 10.11 (lot « reste », suite de Lohn M1) : la porte du Lohn-Monat — « nur bestätigt », bisTag/bisJetzt — et la marque lohnZaehltNicht, comme l'écran
   const sonstige = (sonstigeU && sonstigeU.antraege) || [];
-  const monate = {};
+  const monate = {}; const rechne = lohnMonatRechner({ einsaetze, sd, konfig, statusMap, lager: { ist: ist || {}, anwesen, durchfuehrung, antraege: antraege || [], conf2: conf2 || {}, zeitbefunde, verwaltung: u, azkEinstellungen, merk, azkKorrekturen, abschluesse, sonderfaelle } });
   let m = spanne.von.slice(0, 7); let schutz = 0;
   while (m <= spanne.bis.slice(0, 7) && schutz++ < 400) {
-    const kats = new Map();
-    for (const ma of baustellenPersonal(sd.mitarbeiter || [])) {   // EXT-15 : das Büro-Personal gehört nicht in den Baustellen-Lohn
-      if (!ma || !ma.name) continue;
-      try { kats.set(ma.name, kategorienAusDaten({ monat: m, ma, antraege: antraege || [], schulungen: (u && u.schulungen) || [], einsaetze, sd, feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], buero: buero || [] })); } catch { /* sans catégories */ }
-    }
+    // paie A1 (10.11.2026) : LA RECETTE DE L'ÉCRAN, entière (lohn/lohnMonatRezept.js). Hier ce livre refaisait la carte des
+    // catégories à sa façon (avec les jours Büro, que l'écran ne paie pas ici — n°143) et appelait berechneLohnMonat sans
+    // AZK-Geld, sans Sonderfälle du plancher 8 h, sans carte des Zeitbefunde (Konstat, décompte du Lohn-Manager), sans
+    // Ausgleich : Teilzeit 80 h, 88 h en octobre → écran 1 120,00 €, livre 1 232,00 € ; novembre 672,00 € contre 560,00 €.
+    // EXT-15 tient : `kategorienJeMaBauer` et `azkAuszahlungBauer` ne prennent que le personnel de chantier.
     let res = null;
     try {
-      res = berechneLohnMonat({ einsaetze, sd, konfig, statusMap, ist: ist || {}, monat: m, kategorienJeMa: kats });
+      res = rechne(m);
       let ks = [];
       try { ks = await kraftstoffRepository.lohnabzuege(m); } catch { ks = []; }
       res = mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: sonstige, kraftstoff: ks || [], monat: m }));
@@ -791,8 +791,10 @@ LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
       // l'autorite : un mois deja chiffre n'en recoit aucune position de plus.
       mitarbeiter: sd.mitarbeiter || [], unterkunftZuordnungen: leer(ukZu && ukZu.zuordnungen), unterkunftVertraege: leer(ukVer && ukVer.vertraege), unterkunftZahlungen: leer(ukZahl && ukZahl.zahlungen), tankbelegZuordnung: tbZu || {} }),
     ...kostenAusFuhrpark(fp || {}), ...leer(u && u.kostenPositionen), ...leer(stat && stat.eigeneKosten)];
-  const [{ fahrzeugKostenAnteilig }, { wirkungFuer, kostenmodell }] = await Promise.all([import("../fuhrpark/kostenAnteil.js"), import("../statistik/logic.js")]); const rent = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, echterKraftstoff: baustellenMitEchtemKraftstoff(kostenPositionen), erloes: geld.erloes, lohnTeile: geld.lohnTeileBy,   // 06.11.2026 (AUDIT-KOSTEN K04) : « payé, sinon estimation » (décision du 26.10), comme l'écran (firmenkosten.js) — `fuelBy: {}` datait du 12.09, d'avant la règle ; EXT-01 (28.10.2026) : la même répartition des coûts de véhicule que l'écran (firmenkosten.js)
-    kostenPositionen: fahrzeugKostenAnteilig(unterkunftBelegungenAufloesen(kostenPositionen, geld.all), { fahrzeuge: leer(fp && fp.fahrzeuge), zuordnungen: leer(fp && fp.zuordnungen), anfragen: leer(fuelreq && fuelreq.anfragen), mitarbeiter: sd.mitarbeiter || [], einsaetze: geld.all }, { decisions: (stat && stat.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(stat && stat.einstellungen)) === "nicht_umlegen" }), decisions: (stat && stat.zuordnungen) || {}, periode: spanne.art === "woche" ? "woche" : spanne.art, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });
+  const [{ fahrzeugKostenAnteilig }, { wirkungFuer, kostenmodell, expandRecurring, kostenHorizont }] = await Promise.all([import("../fuhrpark/kostenAnteil.js"), import("../statistik/logic.js")]); const stPeriode = spanne.art === "woche" ? "woche" : spanne.art; let rent = rentabilitaetJeBaustelle({ einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, echterKraftstoff: baustellenMitEchtemKraftstoff(kostenPositionen), erloes: geld.erloes, lohnTeile: geld.lohnTeileBy,   // 06.11.2026 (AUDIT-KOSTEN K04) : « payé, sinon estimation » (décision du 26.10), comme l'écran (firmenkosten.js) — `fuelBy: {}` datait du 12.09, d'avant la règle ; EXT-01 (28.10.2026) : la même répartition des coûts de véhicule que l'écran (firmenkosten.js)
+    kostenPositionen: fahrzeugKostenAnteilig(unterkunftBelegungenAufloesen(expandRecurring(kostenPositionen, { bis: kostenHorizont(stPeriode, spanne.von) }) /* statistik W6 (10.11.2026) : les coûts récurrents dépliés jusqu'à l'horizon, comme l'écran (firmenkosten.js#kostenPositionenFuer) — un Leasing mensuel ne pesait que sur le mois de sa saisie */, geld.all), { fahrzeuge: leer(fp && fp.fahrzeuge), zuordnungen: leer(fp && fp.zuordnungen), anfragen: leer(fuelreq && fuelreq.anfragen), mitarbeiter: sd.mitarbeiter || [], einsaetze: geld.all }, { decisions: (stat && stat.zuordnungen) || {}, ausnehmen: (kp) => wirkungFuer(kp, kostenmodell(stat && stat.einstellungen)) === "nicht_umlegen" }), decisions: (stat && stat.zuordnungen) || {}, periode: stPeriode, ankerIso: spanne.von, einstellungen: stat && stat.einstellungen });
+  try { const [{ mitFirmenSeaue, mitLohnAgregat, lohnDatenFehlenIn }, { firmenQuellenLesen }, { lohnkostenRepository }] = await Promise.all([import("../statistik/firmenkosten.js"), import("../statistik/firmenQuellen.js"), import("../statistik/lohnkosten.js")]);   // statistik W7 (10.11.2026) : le total du livre = celui de l'écran — Lohn-Agregat sans taux, puis les seaux « ohne Baustelle » (Abwesenheiten, Büro, Mindestlohn, Gemeinkosten, nicht zugeordnet), par les fonctions de l'écran (firmenkosten.js#ergebnisAusGeld)
+    const fehlt = lohnDatenFehlenIn(geld, rent), lk = mitLohnAgregat({ geld, res: rent, lohnDatenFehlen: fehlt }, await lohnkostenRepository.liste().catch(() => null)); rent = mitFirmenSeaue(lk.res, { geld, sd, quellen: await firmenQuellenLesen(), lohnDatenFehlen: fehlt, periode: stPeriode, anker: spanne.von, ist: ist || {}, befund: lq.befund }).res || rent; } catch (e) { console.warn("[dokumentation] statistik · seaux", e); }
   let kostenListe;
   try { kostenListe = kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(kostenPositionen, geld.all), decisions: (stat && stat.zuordnungen) || {}, einstellungen: stat && stat.einstellungen, baustellen: (rent.zeilen || []).map((z) => z.baustelle) }); } catch { kostenListe = []; }
   let entscheidungen, regeln;
