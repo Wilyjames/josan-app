@@ -54,7 +54,7 @@
 //  donnée réelle. Banc : src/modules/lohn/__tests__/z5-buero-kalender.test.js
 // ============================================================
 import { tt } from "../../i18n.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay } from "../../lib/dates.js"; import { feiertageFuerJahr } from "../../lib/lohn.js";
 import { gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js";
 // L'autorité des heures prévues du bureau est `bueroSoll`, et elle est
 // UNIQUE : ce fichier la lit, il ne la recopie pas (Bloc 15).
@@ -174,12 +174,15 @@ export function antragTage(antraege, ma, monat) {
  *  @param vorhandene les écritures `state:buero` VIVANTES déjà en place
  */
 export function kalenderVorschlag({ ma, konfigMa = null, monat, feiertage = [],
-  antraege = [], vorhandene = [] } = {}) {
+  antraege = [], vorhandene = [], sd = null } = {}) {
   if (!ma || !ma.id) throw new Error(tt("Mitarbeiter wählen"));
   if (!MONAT_RE.test(String(monat || ""))) throw new Error(tt("Monat fehlt (JJJJ-MM)"));
 
   const { proTag, quelle: sollQuelle, soll } = sollProTag(konfigMa);
-  const feierSet = new Set((feiertage || []).map((f) => String(f || "")));
+  // c-lohn1 (11.11.2026) : la liste 🎌 de la maison ne porte que les années qu'on y a saisies ; le Nachweis
+  // la complète par `feiertageFuerJahr` (nachweis.js). Le calendrier lisait la liste brute : le 01.01.2027
+  // sortait « nach Vertrag » ici et « Feiertag » sur le bulletin. Même lecture des deux côtés (règle ① de l'en-tête).
+  const feierSet = new Set(feiertageFuerJahr(feiertage, Number(String(monat).slice(0, 4)), sd).map((f) => String(f || "")));
   const antrag = antragTage(antraege, ma, monat);
 
   // Les écritures déjà posées sur ce mois, par date. Plusieurs le même jour

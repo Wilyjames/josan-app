@@ -50,7 +50,7 @@ const bloc = (src, decl, acte) => {
 //  A · LN-Management — accepter
 // ============================================================
 describe("§F · « ✓ Akzeptieren » — la question avant le haken", () => {
-  const b = () => bloc(MGMT, "const akzeptieren = async (e) => {", "await mgmt.akzeptieren(e);");
+  const b = () => bloc(MGMT, "const akzeptieren = async (e) => {", "await lauf(e, () => mgmt.akzeptieren(e));");
 
   it("`frage` est importée dans l'écran", () => {
     expect(MGMT).toContain('import { frage } from "../../../lib/frage.js";');
@@ -77,7 +77,7 @@ describe("§F · « ✓ Akzeptieren » — la question avant le haken", () => {
   it("③ un « non » arrête tout — la boîte précède `mgmt.akzeptieren`", () => {
     expect(b()).toMatch(/if \(!await frage\(\{[\s\S]*?\}\)\) return;/);
     const i = MGMT.indexOf("const akzeptieren = async (e) => {");
-    expect(MGMT.indexOf("await frage({", i)).toBeLessThan(MGMT.indexOf("await mgmt.akzeptieren(e);", i));
+    expect(MGMT.indexOf("await frage({", i)).toBeLessThan(MGMT.indexOf("await lauf(e, () => mgmt.akzeptieren(e));", i));
   });
 
   it("④ l'okLabel nomme l'acte (n°145), et la boîte porte la gravité", () => {
@@ -90,7 +90,7 @@ describe("§F · « ✓ Akzeptieren » — la question avant le haken", () => {
       .not.toMatch(IRREVERSIBLE);
     expect(b()).toContain('tt("Die Entscheidung kann später mit einem Grund zurückgenommen werden.")');
     expect(MGMT, "`akzeptanzZurueck` justifie la phrase ci-dessus")
-      .toContain("await mgmt.akzeptanzZurueck(e, zurueckGrund");
+      .toContain("await lauf(e, () => mgmt.akzeptanzZurueck(e, zurueckGrund");
   });
 });
 
@@ -98,7 +98,7 @@ describe("§F · « ✓ Akzeptieren » — la question avant le haken", () => {
 //  B · LN-Management — refuser
 // ============================================================
 describe("§F · « ✕ Ablehnen & benachrichtigen » — la question avant le refus", () => {
-  const b = () => bloc(MGMT, "const ablehnenSenden = async (e) => {", "await mgmt.ablehnen(e,");
+  const b = () => bloc(MGMT, "const ablehnenSenden = async (e) => {", "await lauf(e, () => mgmt.ablehnen(e,");
 
   it("① la boîte NOMME l'objet et le motif standardisé choisi", () => {
     expect(b()).toContain('titel: tt("Nachweis ablehnen?")');
@@ -125,7 +125,7 @@ describe("§F · « ✕ Ablehnen & benachrichtigen » — la question avant le r
     // Sans `eingabe`, `frage` rend un booléen ; avec, un `{ok,text}`. Lire la
     // mauvaise forme prendrait une annulation pour un « oui ».
     expect(b()).toContain("if (schon ? !antwort : !(antwort && antwort.ok)) return;");
-    expect(MGMT).toContain('await mgmt.ablehnen(e, grundId, schon || String((antwort && antwort.text) || "").trim());');
+    expect(MGMT).toContain('await lauf(e, () => mgmt.ablehnen(e, grundId, schon || String((antwort && antwort.text) || "").trim()));');   // REV-LN 1111 · P062-4 : l'acte passe par la marque « läuft » (réécrit aussi strict)
   });
 
   it("④ l'okLabel nomme l'acte (n°145)", () => {
@@ -166,8 +166,9 @@ describe("§F · LN-Management — aucun chemin direct ne reste ouvert", () => {
   // d'un signe. Il mesure désormais le couple `disabled` / `onClick` quelle
   // que soit la coupure de ligne, et exige EN PLUS le motif.
   it("le verrou « zuerst öffnen » n'est pas retiré des boutons", () => {
-    expect(MGMT).toMatch(/<button className="btn-mini green" disabled=\{mussOeffnen\(e\)\}[\s\S]{0,160}?onClick=\{\(\) => akzeptieren\(e\)\}>/);
-    expect(MGMT).toMatch(/<button className="btn-mini red" disabled=\{mussOeffnen\(e\)\}[\s\S]{0,160}?onClick=\{\(\) => ablehnenStart\(e\)\}>/);
+    // REV-LN 1111 · P062-4 : le verrou reste EN TÊTE de `disabled` ; s'y ajoute seulement la marque « läuft » (réécrit aussi strict)
+    expect(MGMT).toMatch(/<button className="btn-mini green" disabled=\{mussOeffnen\(e\) \|\| entschLaeuft === e\.key\}[\s\S]{0,220}?onClick=\{\(\) => akzeptieren\(e\)\}>/);
+    expect(MGMT).toMatch(/<button className="btn-mini red" disabled=\{mussOeffnen\(e\) \|\| entschLaeuft === e\.key\}[\s\S]{0,220}?onClick=\{\(\) => ablehnenStart\(e\)\}>/);
   });
 
   it("et les deux boutons disent le motif du verrou", () => {

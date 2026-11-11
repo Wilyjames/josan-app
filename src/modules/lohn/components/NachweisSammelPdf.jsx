@@ -34,7 +34,7 @@ export default function NachweisSammelPdf({ monat, sd, einsaetze, ist = {}, befu
   };
   return (
     <button className="btn-ghost sm no-print" data-testid="nachweis-sammel-pdf" disabled={!anzahl || laeuft}
-      title={anzahl ? `${tt("Alle freigegebenen Nachweise (Baustelle)")} · ${monthLabel(monat)}` : tt("In diesem Monat ist noch kein Lohn freigegeben")}
+      title={anzahl ? `${tt("Alle freigegebenen Nachweise (Baustelle)")} · ${monthLabel(monat)}` : fq.data === undefined ? tt(fq.isError ? "Freigaben nicht lesbar — erneut versuchen" : "Freigaben werden gelesen …") : tt("In diesem Monat ist noch kein Lohn freigegeben")}
       onClick={los}>⬇ {tt("Alle freigegebenen")} ({anzahl})</button>
   );
 }

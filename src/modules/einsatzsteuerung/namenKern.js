@@ -286,9 +286,32 @@ export function aufloesenAus(eintraege, text) {
 /** L'entrée que la cellule porte déjà, ou `null`. */
 export function eintragDerZelle(eintraege, wert) {
   const t = falten(wert);
-  if (!t) return null;
-  const liste = (Array.isArray(eintraege) ? eintraege : []).filter((e) => e && falten(e.wert) === t);
-  return liste.length === 1 ? liste[0] : null;
+  if (!t || !Array.isArray(eintraege)) return null;
+  return gefalteteWerte(eintraege).get(t) || null;
+}
+
+// 11.11.2026 · Revue M1 — LA LISTE SE PLIE UNE FOIS, PAS UNE FOIS PAR CELLULE.
+// Toutes les cellules d'une fonction reçoivent le MÊME tableau (App.jsx
+// `maEintraegeFuer`) ; chacune le repliait en entier pour y chercher son nom :
+// 1 680 cellules × 300 noms = 504 000 pliages au montage du grand plan
+// (~700 ms mesurées), autant à chaque changement d'identité de la liste. La
+// table « valeur pliée → entrée » se range contre le tableau lui-même
+// (WeakMap : elle part avec lui) ; une valeur portée par DEUX entrées y vaut
+// `null` — la règle d'au-dessus, « la marque se tait ». Un tableau allongé ou
+// raccourci après coup se replie (la longueur est relue à chaque appel).
+const GEFALTET = new WeakMap();
+function gefalteteWerte(eintraege) {
+  const da = GEFALTET.get(eintraege);
+  if (da && da.laenge === eintraege.length) return da.tabelle;
+  const tabelle = new Map();
+  for (const e of eintraege) {
+    if (!e) continue;
+    const k = falten(e.wert);
+    if (!k) continue;
+    tabelle.set(k, tabelle.has(k) ? null : e);
+  }
+  GEFALTET.set(eintraege, { laenge: eintraege.length, tabelle });
+  return tabelle;
 }
 
 /** Le nom posé dans la cellule est-il planifié dans une fonction qui ne lui
@@ -391,6 +414,20 @@ export function refusNeuBewerten(z, abgelehnt, ctx) {
  *  Une seule implémentation — trois auraient trois comportements. */
 function abschliessen(z, ctx) {
   const c = ctx || {};
+  // 11.11.2026 · Revue M1 — CE QUE PERSONNE N'A TOUCHÉ N'ÉCRASE PAS UN COLLÈGUE
+  // (Wortlaut 241 ② : « sans qu il y ai collision »). Le champ a le focus,
+  // un autre Disponent enregistre un nom dans la même cellule : le temps réel
+  // change `aktuell`, le texte du champ, lui, ne bouge pas (S01). En sortant
+  // sans avoir rien tapé, ce texte ancien passait pour une saisie — il
+  // réécrivait l'ancien nom, ou RETIRAIT l'homme du collègue quand la cellule
+  // était vide. `gesehen` est ce que le champ a adopté ou émis en dernier
+  // (la `letzteEmission` du composant) : un texte encore égal à ce repère
+  // n'est pas une saisie. Rien ne s'écrit ; le composant adopte le magasin au
+  // blur. Le même repère éteint la seconde pose d'Entrée puis blur avant le
+  // retour de l'écho. Sans repère (appelant ancien), rien ne change.
+  if (c.gesehen != null && clean(z.text) === clean(c.gesehen) && clean(c.gesehen) !== clean(c.aktuell)) {
+    return { zustand: { text: z.text, offen: false, markiert: -1, refus: "", refusGrund: "" }, wirkung: KEINE };
+  }
   const r = aufloesenAus(c.eintraege, z.text);
   if (r.leer) {
     // Vider un champ qui portait quelqu'un est un GESTE, pas un silence.

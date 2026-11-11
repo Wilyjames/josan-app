@@ -186,7 +186,7 @@ let angezeigtKonto = null;   // à qui appartient ce que <html> montre (null : �
 let anzeigeAnwender = null;  // `applyUi` de l'app, déclaré à son chargement
 
 function angezeigtVermerken() {
-  let konto = null;
+  let konto;
   try { konto = kontoAktuell(); } catch { konto = null; }
   if (typeof konto === "string" && konto) angezeigtKonto = konto;   // ① « personne » n'efface pas
 }

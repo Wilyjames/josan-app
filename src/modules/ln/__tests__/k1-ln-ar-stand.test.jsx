@@ -89,8 +89,12 @@ describe("② Leertext und Zahl am Reiter", () => {
     expect(q).toContain("status={LN_AR_STAND}");
   });
   it("die Zahl am Reiter zählt die Rückgaben « zu prüfen » — genau die eingereichten", () => {
-    expect(q).toContain('ar.rueckgabe.filter((e) => e.status === "zurueck").length');
+    // REV-LN 1111 · P062-7 (réécrit aussi strict) : la Zahl compte les « zu prüfen » de la semaine AFFICHÉE ;
+    // celles des autres semaines se disent à part (« +N in anderen Wochen »).
+    expect(q).toContain("rueckgabeZuPruefen(ar.rueckgabe, week && week.monday)");
     const zuPruefen = L.rueckgabe.filter((e) => e.status === "zurueck");
+    const zp = AR.rueckgabeZuPruefen(L.rueckgabe, null);
+    expect(zp.hier + zp.andere).toBe(zuPruefen.length);
     expect(zuPruefen.map((e) => e.marke.text)).toEqual(["zu prüfen"]);
   });
 });

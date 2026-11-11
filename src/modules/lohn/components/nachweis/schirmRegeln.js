@@ -54,3 +54,13 @@ export const journalDatum = (d) => {
   if (/^\d{4}-\d{2}$/.test(s)) return monthLabel(s);
   return s || "—";
 };
+
+// P068-F2 · UNE FRAPPE ILLISIBLE NE SE BUCHE PAS. `ZahlFeld` n'émet que la
+// dernière valeur LISIBLE : « 7:30 » laisse `stunden` à « 7 » et crie « Keine
+// gültige Zahl » — le bouton restait armé et buchait +7 h (compte, Verlauf,
+// cloche du Mitarbeiter). La règle : il faut des Stunden, une frappe lisible
+// (`onGueltig`) et un Grund ; sinon le bouton est grisé avec son motif.
+export const AZK_KORREKTUR_UNGUELTIG = "Stunden nicht lesbar — erst korrigieren, dann buchen";
+export const AZK_KORREKTUR_PFLICHT = "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht";
+export const azkKorrekturSperre = ({ stunden, gueltig, grund }) =>
+  gueltig === false ? AZK_KORREKTUR_UNGUELTIG : (!stunden || !String(grund ?? "").trim()) ? AZK_KORREKTUR_PFLICHT : "";

@@ -17,7 +17,7 @@ import { dispoNachrichtenRepository } from "../repository.js";
 import { zuzustellen, zustellerBauen } from "../modern.js";
 import { gruppeLaden, gruppeLeeren, useDispoGruppe } from "../gruppeSpeicher.js";
 import { gruppeUngelesen } from "../gruppe.js";
-import { istTestkonto } from "../logic.js"; import "./BearbeitetGerade.jsx";   // 11.11 · Lot E : der Hinweis wohnt im Start-Bündel (kein neuer Chunk für die faulen Schirme)
+import { istBureau, vollbildVerlangen, rueckwegVergessen } from "../komm/vollbildWunsch.js"; import { istTestkonto } from "../logic.js"; import "./BearbeitetGerade.jsx";   // 11.11 · Lot E : der Hinweis wohnt im Start-Bündel (kein neuer Chunk für die faulen Schirme)
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
 const DispoTeamPanel = faul(() => import("./DispoTeamPanel.jsx"), { still: true });   // audit2 F2 : la Kopfleiste vit dans la coquille — un chunk manquant n'y fait plus tomber toute l'app
 
@@ -29,6 +29,14 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
   useDispoPraesenzKanal(email ? ich : null, { ansicht: view || "", dispoProfiles });
   const praesenz = useDispoPraesenz();
   const [offen, setOffen] = useState(null);   // null = zu ; "" = Team ; "<email>" = Gespräch
+  // HOTFIX 11.11 (Wilfrid) : le bouton de la barre du haut ouvre Team DIRECTEMENT EN VOLLBILD au bureau ; « Zurück » ramène à
+  // l'écran d'où l'on vient. Téléphone : inchangé (Team y est déjà plein écran). Les autres entrées (menu, bande, cloche) : inchangées.
+  const kopfKlick = () => {
+    if (typeof go !== "function") { setOffen(""); return; }
+    if (istBureau()) { const von = view; vollbildVerlangen(von && von !== TEAM_KOPF ? () => go(von) : null); }
+    go(TEAM_KOPF);
+  };
+  useEffect(() => { if (view !== TEAM_KOPF) rueckwegVergessen(); }, [view]);   // Team quitté autrement : plus de retour en attente
   useEffect(() => {
     const f = (e) => { if (typeof go === "function") { go(TEAM_KOPF); return; } setOffen(em(e && e.detail && e.detail.email)); };   // 09.11 Wilfrid : « c'est l'écran Team qu'on doit avoir », plus la fenêtre
     window.addEventListener(OEFFNEN_EREIGNIS, f);
@@ -77,7 +85,7 @@ export default function DispoTeamKopf({ account, drole, dispoProfiles, dispoMsgs
     : tt("Dispo-Team") + (summe ? " · " + summe + " " + tt("ungelesen") : "");
   return (
     <>
-      <button type="button" className="mbt dt-kopf dt-kopf-leer" title={titel} aria-label={titel} onClick={() => (typeof go === "function" ? go(TEAM_KOPF) : setOffen(""))} data-anker="dispoteam.kopf">
+      <button type="button" className="mbt dt-kopf dt-kopf-leer" title={titel} aria-label={titel} onClick={kopfKlick} data-anker="dispoteam.kopf">
         <span className="dt-stapel"><DtIcon name="team" groesse={20} /></span>
         {team.online.length > 0 && <span className="dt-kopf-online" aria-hidden="true">{team.online.length > 9 ? "9+" : team.online.length}</span>}
         {summe > 0 && <span className="nbell-badge" aria-hidden="true">{summe > 99 ? "99+" : summe}</span>}

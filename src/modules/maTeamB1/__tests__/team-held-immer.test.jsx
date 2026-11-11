@@ -38,7 +38,7 @@ describe("Team MA · carte verte toujours", () => {
     expect(h.indexOf("mx-team-push")).toBeGreaterThan(h.indexOf("mx-team-held"));
   });
   it("④ useTeamMaHeld ne rend plus null", () => {
-    const src = fs.readFileSync(path.resolve(__dirname, "../useTeamMaChats.js"), "utf8");
+    const src = fs.readFileSync(path.resolve(import.meta.dirname, "../useTeamMaChats.js"), "utf8");
     expect(src).not.toMatch(/const held = !s && !offen\.n \? null/);
     expect(src).toMatch(/: \{ \.\.\.heldOhneEinsatz\(naechsteSchicht\(alleSchichten\)\)/);
   });
