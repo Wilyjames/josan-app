@@ -102,15 +102,27 @@ async function aufraeumen() {
 
 beforeAll(async () => {
   db = new PGlite({ extensions: { pgcrypto } });
-  await db.exec(DECOR);
   const dateien = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()
     .filter((f) => !Object.values(VORHER).includes(f))
     .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
-  for (const f of dateien) {
-    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
-    catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
-  }
-  await db.exec("set timezone to 'UTC'");
+  //  LOT H · F-S5 (A.q-waechter, 11.11.2026) — LE SCHÉMA SE BÂTIT COMME LA PROD L'A VÉCU. 20260717000003 pose les
+  //  partitions d'event_log en dur (07.2026 → 06.2027). Bâti après le 30.06.2027 au jour réel, le banc écrivait ses
+  //  lignes d'audit dans event_log_default, event_log_partitionen_vorbereiten jetait, le tick rendait « teilweise » :
+  //  7 rouges pour toujours. En prod les migrations ont été posées À LEUR DATE et le cron a tenu les partitions prêtes
+  //  depuis. Le banc fait de même : l'horloge est tenue au jour de la dernière migration pendant le rejeu (joué en
+  //  vrai, sans l'image modèle), puis rendue, et les partitions du jour réel sont préparées AVANT la première ligne
+  //  du décor — la partition par défaut reste vide. L'assertion « event_log_partitionen = ok » de chaque tick reste.
+  const letzte = dateien[dateien.length - 1].slice(0, 8);
+  vi.useFakeTimers({ now: new Date(`${letzte.slice(0, 4)}-${letzte.slice(4, 6)}-${letzte.slice(6, 8)}T12:00:00.000Z`), toFake: ["Date"] });
+  try {
+    await db.exec(DECOR);
+    for (const f of dateien) {
+      try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+      catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
+    }
+    await db.exec("set timezone to 'UTC'");
+  } finally { vi.useRealTimers(); }
+  await db.exec("select public.event_log_partitionen_vorbereiten(3)");
   await db.exec(`
     insert into auth.users (id, email) values
       ('${VERW}', 'verwaltung@beispiel.de'), ('${EL}', 'el@beispiel.de'), ('${PLAN}', 'plan@beispiel.de'),
