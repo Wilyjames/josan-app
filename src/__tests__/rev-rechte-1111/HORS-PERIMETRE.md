@@ -11,8 +11,21 @@
    Contourné dans le composant par l'audit (mod-rechte 4, filtre « netto »). Correction à la source, ligne 147 :
    `return { aenderungen: aenderungen.filter((a, i, l) => hat.has(a.recht) !== a.an && l.slice(i + 1).every((b) => b.recht !== a.recht)), hinweise, danach: stand };`
 
-3. SQL `rechte_setzen` (supabase/migrations/20261028030000_w4_rechte_einheit.sql) — le refus « Dieses Recht kann der Rolle „%“ nicht
-   entzogen werden » affiche le code interne (`chefin`) au lieu du libellé (« Geschäftsführung »). Noté pour le coordinateur ; pas de migration.
+3. SQL `rechte_setzen` — le refus « Dieses Recht kann der Rolle „%“ nicht entzogen werden » affichait le code interne (`chefin`).
+   FAIT (décision n° 29) : migration NEUVE `supabase/migrations/20261111303000_rechte_setzen_rollenname.sql` (texte seulement,
+   corps repris de 20261028030000, jamais réécrite) ; banc `rechte-setzen-rollenname-pglite.test.js` ; manifeste `ausstehend`.
 
-4. DÉCISION POUR WILFRID (D1, non tranchée : ce serait retirer une possibilité) — « Module je Profil », profil Mitarbeiter,
-   module « Mein Konto » : le choix « Lesen » reste proposé (il pose `ansicht.konto` pour le Mitarbeiter). Le retirer = retirer un droit.
+4. D1 — TRANCHÉ par Wilfrid (décision n° 24) : NON. « Lesen » de « Mein Konto » reste proposé au Mitarbeiter ; rien ne change.
+
+5. `supabase/seed.sql:158-163` (P019-F7, monde de banc seulement, hors périmètre) — le seed redonne `rechte.write` à
+   `geschaeftsfuehrung` et `teamleiter` ; en production seul l'Administrator l'a (Inhaber 27.10.2026, rechte_setzen le refuse
+   à tout autre). Obtenu → les bancs PGlite jouent un GF/Teamleiter qui peut changer les droits ; attendu → seul l'Administrator.
+   Correction proposée : lignes 158-163 →
+   `-- Matrices de droits : Administrator seul (Inhaber 27.10.2026, W4).`
+   `insert into public.role_permissions (rolle, permission) values ('administrator', 'rechte.write') on conflict do nothing;`
+   (en gardant le nombre de lignes : deux lignes de commentaire). ATTENTION : `src/__tests__/w4/w4-rechte-einheit-pglite.test.js:153-161`
+   appelle `rechte_setzen` en Teamleiter (TL) et s'appuie sur ce droit du seed : à réécrire aussi strict (appel en Administrator)
+   dans le même commit. Aucun droit de PROD touché, aucune migration.
+
+Points 1 et 2 : décision « recommandation la plus prudente » → ils restent à la fenêtre src/lib (y écrire d'ici créerait une
+collision) ; le point 2 est déjà neutralisé dans le composant (filtre « netto », mod-rechte 4).
