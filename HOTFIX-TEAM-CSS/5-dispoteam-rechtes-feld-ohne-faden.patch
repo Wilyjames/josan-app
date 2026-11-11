@@ -1,0 +1,34 @@
+diff --git a/src/modules/dispoteam/komm/kommRahmen.css b/src/modules/dispoteam/komm/kommRahmen.css
+index f617597b5..599338981 100644
+--- a/src/modules/dispoteam/komm/kommRahmen.css
++++ b/src/modules/dispoteam/komm/kommRahmen.css
+@@ -1290,6 +1290,29 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
+   #komm-maquette#komm-maquette#komm-maquette.teamapp #right{border:0;border-left:1px solid var(--km-linie);border-radius:0}
+   #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs,#komm-maquette#komm-maquette#komm-maquette.teamapp .comp{padding-inline:0}
+   #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs{padding:12px max(16px,min(63px,6%)) 8px}
++  /* HOTFIX-TEAM-CSS-5 (Wilfrid, 11.11 : « volet droit Team — Wähle einen Chat aus, vide et trop large sur un onglet sans fil ») :
++     sur Meldungen, Aufgaben, Anträge et Anforderung, le volet droit ne peut RIEN montrer de l'onglet (KommTeam.jsx:1186-1187 : il ne
++     connaît que les fils de Chats, le fil du Postfach et le détail d'une Anfrage) — il gardait donc le carton « Wähle einen Chat aus »,
++     ou pire le fil des Chats resté ouvert, sur 57 à 59 % du cadre, pendant que la liste de l'onglet coupait ses titres dans 41 %.
++     Postfach : même chose TANT QU'AUCUN fil n'y est ouvert ; dès qu'il l'est, le volet revient. Chats et Anfragen gardent le leur :
++     là, le carton d'attente a un sens, la liste est faite pour y choisir. La liste prend alors tout le cadre, et son contenu est borné
++     à 1240 px comme la maison borne déjà le fil large (l. 617) : au-delà, l'air reste à droite, et aucune marge ni aucun
++     retrait existant n'est touché (une largeur maximale, pas un padding réécrit). */
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.bell"][aria-current="true"])>#chat,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.aufg"][aria-current="true"])>#chat,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.antr"][aria-current="true"])>#chat,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.outbox"][aria-current="true"])>#chat,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.post"][aria-current="true"]):not(:has(>#chat>[data-anker="team.postfach.faden"]))>#chat{display:none}
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.bell"][aria-current="true"])>#left,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.aufg"][aria-current="true"])>#left,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.antr"][aria-current="true"])>#left,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.outbox"][aria-current="true"])>#left,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.post"][aria-current="true"]):not(:has(>#chat>[data-anker="team.postfach.faden"]))>#left{grid-column:1 / -1;border-right:0}
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.bell"][aria-current="true"])>#left>*,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.aufg"][aria-current="true"])>#left>*,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.antr"][aria-current="true"])>#left>*,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.outbox"][aria-current="true"])>#left>*,
++  #komm-maquette#komm-maquette#komm-maquette.teamapp .app:has(#rail [data-anker="team.rail.post"][aria-current="true"]):not(:has(>#chat>[data-anker="team.postfach.faden"]))>#left>*{max-width:1240px}
+ }
+ /* — la liste — */
+ #komm-maquette#komm-maquette#komm-maquette.teamapp #left>.lh{min-height:60px;border:0}
