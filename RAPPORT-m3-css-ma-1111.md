@@ -25,6 +25,13 @@ Rouge d'abord (9 rouges, 1 vert), vert après le correctif (10 verts).
 
 ④⑤⑥ reprennent le vert d'état de la maison : de jour fond `--st-ok` + blanc, de nuit fond `--st-ok` (pâle) + encre `--auf-akzent` — exactement ce que `team-b1.css:148` fait déjà pour `.mx-ub.mx-team-dringend`, et que `src/lib/komm12-ma-premium.css` (`.maapp`×6) écrasait en blanc sur `--wa-knopf` (#00A884).
 
+## Largeurs
+
+Le banc juge 1440 / 1280 / 390. La bulle « moi » (②③) n'existe qu'une fois un fil OUVERT : vérifiée en plus
+à 1440 → 820 → 390 → 320 sans re-navigation (comme la sonde du balayage, qui ne change que la fenêtre) :
+`.mx-tm2` 7,25:1 (clair) et 4,82:1 (sombre) · `.mx-mini` 13,14:1 et 7,98:1 — **identiques aux 4 largeurs**.
+Aucune de mes règles n'est sous media query. Marge la plus mince : `.mx-tm2` en sombre, 4,82 contre 4,50 ; le banc la garde.
+
 ## FAUX POSITIFS de la sonde — relevés, NON corrigés
 
 `scripts/m3-css/messen.js:158-167` mesure `getBoundingClientRect()` de l'élément. Il ne lit PAS la zone `::after` que la maison pose déjà (`ma-app.js:1412-1413`, `:184`, `:531` « jeton A 13:27Z » ; `team-b1.css:101`). Mesurée dans l'app, la zone fait bien 44×44 :
