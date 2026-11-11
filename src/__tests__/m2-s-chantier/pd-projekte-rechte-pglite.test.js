@@ -34,7 +34,7 @@ const AKTEN = { eintraege: [A("AK-2026-0001"), A("AK-2026-0002")] };
 const SAAT = { "state:projekte": PROJEKTE, "state:nachtraege": NACHTRAEGE, "state:kundenkataloge": { "Kunde X": { preise: { A1: 10 } } }, "state:qm_freigaben": { v1: { status: "frei" } }, "state:akten": AKTEN };
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261111421700_s_chantier_zeilen_setzen_wiederholung_schon.sql"] })   // monde d'AVANT S-CHANTIER-09 (le vert d'après : zeilen-setzen-schon-pglite);
   for (const [k, v] of Object.entries(SAAT)) await q("insert into public.app_state (key, value, version) values ($1, $2, 1)", [k, JSON.stringify(v)]);
 }, 120000);
 afterAll(async () => { if (db) await db.close(); });
@@ -150,7 +150,7 @@ describe("akten_zeilen_setzen (SECURITY INVOKER, interrupteur schreib_zeile.akte
     console.log("[pd-04] 1er, rejeu, création, rejeu, version finale :", JSON.stringify(r));
     expect(r).toEqual(["ok v2", "konflikt", "ok v3", "konflikt", 3]);
   });
-  it.fails("S-CHANTIER pd-04 : rejouer la même écriture (l'entrée EST déjà `neu`) est un succès sans écriture (« schon »), comme kv_zeilen_setzen", async () => {
+  it.fails("S-CHANTIER-09 (pd-04), monde SANS 421700 : rejouer la même écriture (l'entrée EST déjà `neu`) est un succès sans écriture (« schon »), comme kv_zeilen_setzen", async () => {
     const r = await probe(async () => {
       await ein();
       const a = [{ teil: "", id: alt.nummer, alt, neu: JSON.stringify({ ...alt, baustelle: "UMBENANNT" }) }];
