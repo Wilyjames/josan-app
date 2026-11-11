@@ -1841,3 +1841,65 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
 /* Téléphone, fil ouvert à ≤ 430 px : INCHANGÉ — le chevron y redevient le rond de 40 px voulu par la faute 8j8c D (l. 1801–1803),
    la pastille y est déjà masquée, et sa hauteur de 44 lui vient de la règle (pointer:coarse) l. 1818. */
 @media (max-width:430px){#komm-maquette#komm-maquette#komm-maquette.teamapp #chead .ib.km-kopfknopf{min-width:40px}}
+
+/* ============================================================================================================
+   §60 · 11.11.2026 · M3.css-team — WAGON W1-team du BALAYAGE CSS (m3-css-balayage/DEFAUTS.md, defauts.json).
+   Ordre du propriétaire du 11.11 : « corriger le CSS de toute l'app, tout défaut visible » — ici les défauts de
+   l'écran Team (view showroom) mesurés par la sonde, revus à l'œil (photos), et prouvés par le banc
+   src/modules/dispoteam/__tests__/css-team-1111-browser.test.js (Chromium + vite local).
+
+   Rien ici n'est une couleur neuve : c'est la MÊME teinte, assombrie vers la nuit en clair et éclaircie vers
+   l'encre claire en sombre, exactement comme KOMM-10 le fait déjà l. 257-272 pour la liste, le rail et le fil.
+   Les jetons --wa-* (l. 1167-1172) ne bougent pas : le banc komm-12-blasen-messenger les épingle au caractère près.
+
+     ① .row .tm            heure de la liste        2,76:1 clair / 4,44:1 sombre → ≥ 4,5   (G2 2.3)
+     ② .row .badge.urg     pastille « Dringend »    2,25:1 sombre               → ≥ 4,5   (G2 2.6)
+     ③ .km-geb-pv          ligne d'anniversaire     2,32:1 clair                → ≥ 4,5   (G2 2.20)
+     ⑤ .km-sender-link     nom d'expéditeur         2,26:1 sombre / 4,17 clair  → ≥ 4,5   (G2 2.26)
+     ⑥ #pinned .pinbar>span barre d'épingle         coupée de +259 px sans « … » → ellipse (G2 2.37)
+     ⑦ .row .badge         pastille de la ligne     3,03:1 clair                → ≥ 4,5   (G3 3.8)
+     ⑧ .km-online-t span   « Gerade niemand online » 3,59:1 clair               → ≥ 4,5   (G3 3.9)
+     ⑨ .bub .meta          heure de ma bulle        3,48:1 sombre / 4,04 clair  → ≥ 4,5   (G3 3.15)
+     ⑩ .row .pv            aperçu de la ligne       4,23:1 clair                → ≥ 4,5   (G3 3.16)
+
+   PAS TOUCHÉ, et c'est voulu — le RAIL (#rail) : team.rail.me « DU » (G2 2.10) et les cinq compteurs
+   `.rb > span.c` (G3 3.10-3.14, blanc sur #00a884, 3,03:1). Le rail EST la barre de rubriques de Team
+   (hotfix A a/hotfix-team-rubriken-1111, commit 88504a86bd : « CE MENU, c'est le rail des rubriques (#rail) »),
+   exclue de ce wagon : mesure seule, pas de correction. Les chiffres sont dans RAPPORT-m3-css-team-1111.md.
+   Chaque règle ci-dessous est donc bornée à #clist / #left / #msgs / #pinned : aucune ne peut atteindre le rail.
+   ============================================================================================================ */
+#komm-maquette.teamapp{--w1-leise:#5a6a74}                                                         /* #667781 (--wa-meta) descendu juste assez : 4,23 → ≥ 4,5 sur le fond de la liste */
+[data-theme=dark] #komm-maquette.teamapp{--w1-leise:color-mix(in srgb,#e9edef 80%,transparent)}    /* la nuit : la même encre claire, un peu moins effacée (60 % → 80 %) */
+
+/* ① + ⑩ · l'heure et l'aperçu des lignes de la liste (l. 1350-1352, 1384-1385, 1431-1433) */
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover):not(.unread) :is(.tm,.pv){color:var(--w1-leise)}
+#komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover).unread .pv{color:var(--w1-leise)}   /* l'aperçu garde le gris du redessin (l. 1350) : seule l'heure porte l'accent des non-lus */
+html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover).unread .tm{color:color-mix(in srgb,var(--wa-knopf) 68%,var(--tm-nacht))}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row:is(.row,[aria-current="true"],:hover).unread .tm{color:color-mix(in srgb,var(--wa-knopf) 86%,var(--tm-auf-nacht))}
+
+/* ② + ⑦ · les pastilles de la ligne (l. 1353-1354, 1434-1435). Le 45 % de « Dringend » la nuit est celui que la
+   maison applique déjà à la même pastille l. 268 ; le vert passe de blanc-sur-#00a884 à blanc sur le même vert mûri. */
+html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row .badge:not(.urg):not(:empty){background:color-mix(in srgb,var(--wa-knopf) 68%,var(--tm-nacht))}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row .badge.urg{background:color-mix(in srgb,var(--st-gefahr,var(--crit)) 45%,var(--tm-nacht))}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp :is(#clist,#left) .row .badge:not(.urg):not(:empty){color:var(--tm-nacht)}   /* la nuit le vert reste celui de la maison : c'est le chiffre qui passe à l'encre de nuit, comme l. 269 l'écrit déjà */
+
+/* ③ · la ligne d'anniversaire (l. 1649) : l'or de la palette mûri vers la nuit, même teinte (2,32 → ≥ 4,5). */
+html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp #clist .row .pv .km-geb-pv{color:color-mix(in srgb,var(--akzent,var(--km-prim)) 55%,var(--tm-nacht))}
+
+/* ⑤ · le nom d'expéditeur dans la bulle (l. 1187) : la couleur de la personne (--nc, nameFarbe) y était posée NUE,
+   alors que KOMM-10 la mêle déjà l. 262 et 271 pour le même `.sender`. On applique ce mélange là où il manquait. */
+html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .bub .sender{color:color-mix(in srgb,var(--nc,var(--wa-zitat-b)) 78%,var(--tm-nacht))}
+[data-theme=dark] #komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .bub .sender{color:color-mix(in srgb,var(--nc,var(--wa-zitat-b)) 45%,var(--tm-auf-nacht))}
+
+/* ⑥ · la barre du message épinglé : à 768 et 820 px (deux colonnes), le texte sortait de la colonne du fil de 259 px,
+   coupé net au bord. La maison écrit DÉJÀ l'ellipse pour cette barre, deux fois (l. 40-41, fil ouvert ; l. 114-115,
+   bande du haut) — elle manquait seulement entre les deux. Aucune valeur neuve : la même règle, à toutes les largeurs. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #pinned .pinbar{min-width:0;overflow:hidden}
+#komm-maquette#komm-maquette#komm-maquette.teamapp #pinned .pinbar>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ⑨ · l'heure sous ma bulle (l. 1193) : sur le vert de ma bulle (#dcf8c6 le jour, #005c4b la nuit) elle tombait à
+   4,04 et 3,48. Le crochet de lecture (.read, --wa-lu) garde sa couleur : il est repris l. 1195, plus précis. */
+#komm-maquette#komm-maquette#komm-maquette.teamapp #msgs .m .bub .meta{color:var(--w1-leise)}
+
+/* ⑧ · « Gerade niemand online » (l. 935) : 55 % de la nuit ne tenait que 3,59:1 sur le fond de la tête de liste. */
+html:not([data-theme=dark]) #komm-maquette#komm-maquette#komm-maquette.teamapp .km-online-t span{color:color-mix(in srgb,var(--tm-nacht) 65%,transparent)}
