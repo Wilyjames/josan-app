@@ -120,3 +120,17 @@ describe("⑤ une décision vivante par homme, chantier et début — dans les d
     expect((await K.liste()).length).toBe(2);
   });
 });
+
+describe("⑥ le bail de la fiche lit le loyer comme la maison l'écrit", () => {
+  it("« 1.150,50 » fait un bail de 1150,50 € — plus 0, donc plus « aucun bail »", async () => {
+    const { vertragAusFiche } = await import("../anlegenMitVertrag.js");
+    const f = (kostenMonat) => vertragAusFiche({ name: "Haus", kostenMonat, vertragsBeginn: "2099-11-01" });
+    expect(f("1.150,50").betrag).toBe(1150.5);
+    expect(f("900,50").betrag).toBe(900.5);
+    expect(f("900.50").betrag).toBe(900.5);
+    expect(f(600).betrag).toBe(600);
+    expect(f("")).toBe(null);
+    expect(f("abc")).toBe(null);
+    expect(f(0)).toBe(null);
+  });
+});

@@ -12,7 +12,7 @@
 //  Verlauf) — seulement quand la fiche le décrit : un montant ET un début.
 //  Sans début, rien n'est inventé : la fiche garde son repli.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, zahlAusDe } from "../../lib/format.js";
 import { unterkunftRepository, unterkunftVertragRepository } from "./repository.js";
 
 /** Une date de fiche en ISO : `2026-11-01`, ou `01.11.2026` tapé à la main. */
@@ -26,7 +26,7 @@ const isoTag = (x) => {
 /** Le contrat que la fiche décrit, ou `null`. */
 export function vertragAusFiche(form) {
   const f = form || {};
-  const betrag = +String(f.kostenMonat ?? "").replace(",", ".") || 0;
+  const betrag = zahlAusDe(f.kostenMonat) || 0;   // MOD-1111 : « 1.150,50 » valait 0 — donc aucun bail posé, sans un mot
   const von = isoTag(f.vertragsBeginn);
   if (!(betrag > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(von)) return null;
   const bis = isoTag(f.vertragsEnde);
