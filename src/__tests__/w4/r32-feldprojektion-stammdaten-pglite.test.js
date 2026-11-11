@@ -52,7 +52,7 @@ const HALTEN = {
   vertrag: ["master", "chefin", "lohn"], konditionen: ["master", "chefin", "lohn"],   // E1 : lohn.write
   fuelParameter: ["master", "chefin", "kraftstoff"], fuelBudget: ["master", "chefin", "kraftstoff"],
   funktionenKatalog: ["master", "chefin", "verwaltung"], maFunktionen: ["master", "chefin", "verwaltung"],
-  schreibrechte: ["master", "chefin"], dispoPin: ["master", "chefin"], loehne: ["master", "chefin"],
+  schreibrechte: ["master"], dispoPin: ["master", "chefin"], loehne: ["master", "chefin"],   // P019-F7 (11.11.2026) : `rechte.write` = Administrator seul (Inhaber 27.10, 20261028030100 ④) — le seed ne le redonne plus à la Geschäftsführung, la garde (20261028030000:1442) la refuse comme en production
   baustellenAdr: [...PLAN_VW, "unterkunft"],   // K1 30.10.2026 : groupe baustellen_adresse = Bereiche de stamm + baustellen.adresse_bearbeiten
   zurueck: [...PLAN_VW, "lohn", "kraftstoff", "unterkunft"],   // K1 30.10.2026 : la clé s'ouvre aussi à unterkunft (sa part) ; une écriture identique n'écrit rien
 };
@@ -68,9 +68,9 @@ describe("app:stammdaten — chaque écran, chaque profil", () => {
       it(`${p} · ${geste} → ${soll ? "passe" : "refusé"}`, async () => {
         await setzen(db, "app:stammdaten", SD());
         const r = await aendern(db, p, "app:stammdaten", G[geste]);
-        // r35 : la clé ouverte, la projection garde la base pour la part que le Teamleiter ne
-        // tient pas (schreibrechte → config.write) : le geste passe, RIEN n'est écrit.
-        if (!soll && p === "teamleiter" && geste === "schreibrechte") { ok(r, p); expect((await lesen(db, "app:stammdaten")).value).toEqual(SD()); return; }
+        // P019-F7 (11.11.2026) : le Teamleiter n'a plus `rechte.write` du seed — la garde le refuse
+        // (42501) comme en production, comme tout autre profil ; RIEN n'est écrit (cas général ci-dessous).
+        if (!soll && ["teamleiter", "chefin"].includes(p) && geste === "schreibrechte") expect(r.code, `${p} : ${r.message}`).toBe("42501");
         if (!soll) { abgewiesen(r, p); expect((await lesen(db, "app:stammdaten")).value).toEqual(SD()); return; }
         ok(r, p);
         expect((await lesen(db, "app:stammdaten")).value).toEqual(G[geste](SD()));
@@ -113,7 +113,7 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
     abgewiesen(await aendern(db, "anna", "app:stammdaten", (s) => ma(s, "bert-b", (m) => ({ ...m, tel: "7" }))), "anna");
     abgewiesen(await aendern(db, "anna", "app:stammdaten", (s) => ma(s, "anna-a", (m) => ({ ...m, vertrag: "x" }))), "anna");
   });
-  it("Ganz-Ersetzen : la Lohnbuchhaltung n'efface que SA part, le Teamleiter rien ; la Geschäftsführung restaure", async () => {
+  it("Ganz-Ersetzen : la Lohnbuchhaltung n'efface que SA part, le Teamleiter rien ; la Geschäftsführung est refusée (Schreibrechte), l'Administrator remplace", async () => {
     await setzen(db, "app:stammdaten", SD());
     ok(await upsert(db, "lohn", "app:stammdaten", { firma: "X" }), "lohn");
     const { vertragStunden, pausenregel, absenzRegeln, nachweisSaetze, ...rest } = SD();
@@ -125,7 +125,10 @@ describe("la projection : la part tenue passe, le reste garde la base", () => {
     const tl = (await lesen(db, "app:stammdaten")).value;
     for (const f of ["vertragStunden", "pausenregel", "verbrauch", "fuelBudget", "funktionen", "schreibrechte", "dispoPin", "loehne"]) expect(tl[f], f).toEqual(SD()[f]);
     await setzen(db, "app:stammdaten", SD());
-    ok(await upsert(db, "chefin", "app:stammdaten", { firma: "Y" }), "chefin");
+    // P019-F7 (11.11.2026) : la Geschäftsführung n'efface pas les Schreibrechte (Administrator seul) — rien n'est écrit ; l'Administrator, lui, remplace tout.
+    abgewiesen(await upsert(db, "chefin", "app:stammdaten", { firma: "Y" }), "chefin");
+    expect((await lesen(db, "app:stammdaten")).value).toEqual(SD());
+    ok(await upsert(db, "master", "app:stammdaten", { firma: "Y" }), "master");
     expect((await lesen(db, "app:stammdaten")).value).toEqual({ firma: "Y" });
   });
 });
