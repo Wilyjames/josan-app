@@ -102,3 +102,4 @@ Tête = ce commit WIP. Prochain pas : finir les tranches 1–6, rejouer 027 seul
 - 10:55Z : premier essai du banc entier (tranches 1–3 en parallèle) arrêté à la limite de 30 min, mémoire saturée → rouges de délai, sans valeur, non comptés. Relance à 10:35Z : 6 tranches l'une après l'autre ; tranche 1 en cours, aucun code encore.
 - 11:10Z : tranche 1/6 toujours en cours (pas de code encore).
 - Tranche 1/6 : 959 fichiers verts, code 0. Tranche 2 en cours.
+- Tranche 2/6 : 957 verts + 1 sauté (958), code 0. Tranche 3 en cours.
