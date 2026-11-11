@@ -13,5 +13,29 @@ Base : origin/coord/train-ecrans-5 @ c15b37dde7.
 ## À vérifier
 - Le bouton « ⏰ Fehlende anmahnen » (LnManagementView.jsx:1249) s'affiche « Fehlendeanmahnen » à 390 px. Le texte source porte bien l'espace ; la cause est à chercher (inline-flex de .btn-dark, styles.js = A).
 
+## Corrections (sur ordre de M1, 22:17Z puis 22:40Z)
+| N° | Fichier | Correction | Interrupteur | Banc (rouge avant / vert après) | Commit |
+|---|---|---|---|---|---|
+| AV-06 | src/modules/verwaltung/repository.js (carte je) | urlaubVerbuchen/urlaubStornieren jugés sur `antraege`, le domaine du décideur (Wortlaut n°96) ; urlaubSpeichern/urlaubJahrUebernehmen restent sur `urlaubkonto` | aucun (ajout de droit) | abwesenheit/__tests__/ba03-av06-teamleiter-urlaub-verbuchen.test.js : 1 échec / 3 verts | dcdc44c19a ; réattribué à M1.ba-06 |
+| L14 | src/modules/lohn/nachweis.js:274, :307 | Zuschläge du Nachweis au contrat du JOUR | `lohn:nachweis_zuschlag_vertrag_tag` AUS | lohn/__tests__/ba03-l14-l15-nachweis-schalter.test.js : 3 échecs / 8 verts | 3bf73aef33 |
+| L15 | src/modules/lohn/nachweis.js:1225 | une Schicht `lohnZaehltNicht` n'est pas un jour travaillé : le férié payé reste | `lohn:nachweis_feiertag_unbezahlte_schicht` AUS | idem | 3bf73aef33 |
+
+Fiche : docs/schalter/lohn-ba03-l14-l15.md. WAGON à A : 20261111T224627Z-M1_ba-03-A-78c5 (@887e85f85a).
+
+Rouges déjà présents sur la base, sans lien avec ces corrections :
+- r33-lohn-betraege ⑥ sous TZ=UTC (banc du changement d'heure de Berlin) ;
+- verwaltung sim5-t6u ⑨, qui fige le nombre de lignes d'unterkunft/repository.js (2507 contre 2480) ; signalé à ba-06.
+
+## Essai : signer un LN au téléphone (390 px, banc local, build avec m1/ba-06-postfach-ln-1111 fusionné en local)
+Verdict : **BLOQUÉ, non prouvé de bout en bout.**
+- Teamleiter : Leistungsnachweise › LNW-Vorbereitung, Baustelle « Karlsruhe Gbf · InfraGo », puis Akte anlegen (ok), Öffnen, Zur Unterschrift freigeben, Jetzt freigeben. Le document passe « Bereit zur Unterschrift » : MARCHE.
+- FAUTE vue (hors de mes modules : projekte/repository.js:96-108 + RLS serveur) : pendant « Akte anlegen » du Teamleiter, `POST app_state[state:dokumentationen]` est refusé en 403 (42501, RLS). Le compteur des Akten ne s'écrit pas, le registre `state:akten` si. À router vers le propriétaire de projekte et M2.s-paie/serveur.
+- Le Teamleiter n'a pas de zone à signer : « Diese Zone unterschreibt nur die Person, die sie betrifft (Fabian Nack) », c'est-à-dire le Sakra. Le compte MA du banc est une autre personne (Dorian H.).
+- « 📨 In der App senden (3) » : mon pilote n'a pas trouvé de bouton de confirmation. Côté MA, Heute n'affiche aucune « Zur Unterschrift ». Signature du MA et du client, puis PDF signé au Büro : NON JOUÉ.
+- Pour finir l'essai : un compte MA = le Sakra de la Schicht dans le monde du banc (welt.mjs relie le compte MA à mitarbeiter[0]), puis le dialogue d'envoi en lecture manuelle.
+
+## Note sur le banc d'essai
+Le serveur statique de mon pilote servait les `.mjs` en octet-stream (corrigé dans le pilote). Ce n'est pas une faute de l'app.
+
 ## POINT D'ARRÊT
-Tour d'écrans arrêté sur ordre de M1 (22:17Z), après le parcours des segments de « Lohn (automatisch) » pour les profils lohn et chefin. Suite : AV-06 (Urlaub approuvé par le TL, Urlaubskonto non débité), puis l'essai de signature d'un LN au téléphone, puis L14/L15 derrière un interrupteur AUS.
+12.11 ~00:00Z : L14/L15 livrés derrière AUS (WAGON envoyé). Essai de signature arrêté au point d'envoi (voir ci-dessus). Suite : les majeures dans l'ordre de M1 — L11 abzugVerfuegbar.js:34, AF-15 LohnabzuegeTab.jsx:242, L04, L12, L16, L17, L18, L19, L23, AB-122, L21 (écran) ; puis les mineures.
