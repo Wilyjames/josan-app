@@ -245,6 +245,13 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
   }
 })()));
 
+// 11.11.2026 · PR-off-f-01 — LES VRAIES PAGES DE public/ NE SONT PAS LA COQUILLE.
+// `ablegen` range toute page fraîche AUSSI sous « /index.html » (la copie unique, 03.11). Or « Datenschutz »,
+// « Impressum » et « App installieren » (liens du pied de l'écran de connexion, même onglet) sont des fichiers
+// HTML à eux : copiés là, ils remplaçaient l'app hors ligne jusqu'au retour du réseau. Liste = les .html de
+// public/ (banc src/__tests__/zero-pr-off-f-01/eigene-seiten-liste.test.js : elle suit le dossier).
+const EIGENE_SEITEN = new Set(["/datenschutz", "/datenschutz.html", "/impressum", "/impressum.html", "/download", "/download/", "/download/index.html"]);
+
 // Savoir de quel build vient le Service Worker actif — utile le jour où un
 // poste se comporte autrement que les autres. `postMessage("build?")`.
 self.addEventListener("message", (e) => {
@@ -456,7 +463,7 @@ self.addEventListener("fetch", (e) => {
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         // 03.11.2026 (Inhaber, Safari) : jede frische Seite wird AUCH die eine Kopie /index.html, aus der
         // ausCache Seiten liefert — nie mehr die alte Seite einer Adresse (/ma/plan …) nach einem Deploy.
-        if (!istDatei && /text\/html/i.test(typ) && url.pathname !== "/index.html") { const seite = res.clone(); caches.open(CACHE).then((c) => c.put("/index.html", seite)).catch(() => {}); }
+        if (!istDatei && /text\/html/i.test(typ) && url.pathname !== "/index.html" && !EIGENE_SEITEN.has(url.pathname)) { const seite = res.clone(); caches.open(CACHE).then((c) => c.put("/index.html", seite)).catch(() => {}); }   // 11.11.2026 PR-off-f-01 : une vraie page de public/ (Datenschutz…) n'est pas la coquille
         // Le cache reste borné même sans nouvelle activation (un onglet
         // resté ouvert des semaines télécharge, lui aussi, sans fin).
         if (++seitLetztemSchnitt >= 25) { seitLetztemSchnitt = 0; beschneideCache(); }
