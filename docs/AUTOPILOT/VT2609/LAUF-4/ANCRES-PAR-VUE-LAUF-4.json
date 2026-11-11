@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T16:04:21.131Z",
+ "erzeugtAm": "2026-11-11T16:15:28.292Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3717,
+  "ancresDansLeCode": 3718,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -3736,7 +3736,7 @@
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 391
+    "zeile": 399
    },
    {
     "anker": "mitarbeiter-sans-fiche",
@@ -7728,7 +7728,7 @@
    {
     "anker": "mitarbeiter-hors-ligne",
     "datei": "src/components/OfflineLeiste.jsx",
-    "zeile": 391
+    "zeile": 399
    },
    {
     "anker": "mitarbeiter-kraftstoff-anfrage",
@@ -14294,6 +14294,11 @@
     "anker": "einsatzleiter-plan-semaine-naviguer",
     "datei": "src/legacy/App.jsx",
     "zeile": 3409
+   },
+   {
+    "anker": "feld.fremd",
+    "datei": "src/components/StabilesFeld.jsx",
+    "zeile": 109
    },
    {
     "anker": "lade.wache",
@@ -32579,6 +32584,11 @@
     "zeile": 27
    },
    {
+    "anker": "feld.fremd",
+    "datei": "src/components/StabilesFeld.jsx",
+    "zeile": 109
+   },
+   {
     "anker": "herkunft.blatt",
     "datei": "src/modules/smart/components/Herkunft.jsx",
     "zeile": 47
@@ -44190,7 +44200,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 603,
+    "ancresDeLaVue": 604,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -44473,7 +44483,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 115,
+    "ancresDeLaVue": 116,
     "candidates": [
      {
       "anker": "einsatzleiter-durch-klaerung-ln",
@@ -45282,7 +45292,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 603,
+    "ancresDeLaVue": 604,
     "candidates": [
      {
       "anker": "kette.kandidaten",
