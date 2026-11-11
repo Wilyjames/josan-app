@@ -1350,7 +1350,7 @@ export function urlaubFehler(k) {
     if (!Number.isFinite(+v)) return "Bitte eine Zahl eingeben — Dezimalpunkt statt Komma";
     if (!(+v >= 0)) return "Werte dürfen nicht negativ sein";
   }
-  return null;
+  const j = k && k.jahr; if (j != null && String(j) !== "" && +j !== 0 && !(Number.isInteger(+j) && +j >= 2000 && +j <= 2100)) return "Jahr ungültig — bitte vierstellig, z. B. 2026"; return null;   // P055-F2 : « 20266 » rangeait les jours pris dans une année invisible
 }
 
 // ============================================================
