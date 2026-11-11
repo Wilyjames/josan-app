@@ -156,7 +156,16 @@ L'app envoie toujours l'`id` de l'avis (src/modules/notifications/notifyForm.js 
 - **Lignes Co-Authored-By** : mes commits poussés avant la consigne de 03:52Z (relayée par le chef) portent une ligne `Co-Authored-By` avec un nom de modèle. Ils ne sont PAS réécrits (pas de force-push, règle §7). Les commits suivants n'en portent plus.
 - **Lot L** (a/lot-l-sicherheit-1111, retiré du train 30 par ca9c91d7b) : ses lignes dans notify (`fremde.has(p.id)` dans la boucle des destinataires, `fremder_absender` dans la réponse) visent la boucle que S-EDGE-05 a remplacée par des vagues (`einer` + `welle`). Au retour du lot L, le saut `fremde` doit aller en tête de `einer` (avant l'appel RPC). Message à envoyer à M1.lot-l1 par la session qui reprend (pas encore envoyé).
 
-## POINT D'ARRÊT
+## R4 (backfill phases 3 et 4 en N+1) — laissée, avec la raison
+Outil d'administration (sonder.vollzugriff) joué une fois par reprise, pas un chemin d'utilisateur. La phase 3 s'arrête au premier refus de notification_upsert (migration manquante) : la paralléliser changerait cet arrêt et écrirait des lignes après l'erreur. Gain faible, risque réel : non touchée.
+
+## Train 30 en prod (@b8f4157fed)
+Fusionné (merge, pas rebase). Le train n'a rien changé dans supabase/functions ni supabase/migrations depuis 7e8b6d789. `npx vitest run src/__tests__/m2-s-edge` : code 0 (8 fichiers, 77 tests).
+
+## POINT D'ARRÊT — attente VERDICT
+Wagons 1, 2, 3 rendus à A par le chef. 17 fautes corrigées et prouvées (S-EDGE-01 à 17), R2 (décision de A), R3 et R4 laissées avec leur raison. J'attends VERDICT / « TRAIN n en prod » / FAUTE sur supabase/functions.
+
+## Historique des points d'arrêt
 L'ordre de relève (session 01CJuqpoQbtBFCfMyMhGtHNd) a été annulé par M2 : je continue. RENDU n°3 envoyé au chef (…rur2), INFO envoyée à M1.lot-l1 (…xjmz). konfig .4 : seulement 427100 (décision du chef). Restent R2 (décision de A), R3, R4. J'attends VERDICT / « TRAIN n en prod » / FAUTE.
 RENDU n°1 et n°2 envoyés au chef. Les 7 fonctions sont relues en entier, 15 fautes corrigées et prouvées, 4
 restantes nommées (R1–R4), 1 INFO à M2.s-komm. Suite : attendre le VERDICT / l'INFO « TRAIN n en prod » (merge de la tête,
