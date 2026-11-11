@@ -1,5 +1,10 @@
 # LOT C — rapport d'avancement (branche a/lot-c-sid-1111)
 
+## DELTA (11.11 ~16:45Z) — fusion de la prod @c600df34a1 (express 31o), ordre de M2
+- 087614932c : merge de origin/coord/train-ecrans-5 @c600df34a1. App.jsx : 7 conflits, part de la prod puis correction du lot rejouée (remplacements, 22520 lignes) : setLohn rend le verdict ; `openAEnt` (P015-F3) posé à côté de `sonstigeOffen` (prod) ; `berlinDatum` (C3) et `msgA` à clef dérivée (P095-F2) gardés ; porte `abwesenheitTor.entscheiden` avec `vorher` (P025-F7, prod) + try/catch (P015-F1) ; boîte krank = prod ; `saveInfo` = prod (P060-F4/F5) + contrôle 6–15 chiffres (P070-08). WORTLAUT (version prod) et echtzeitKarte régénérés.
+- merge-tree propre ; vite build 0 (133) ; vergleich 0 ; styles.js 21440 ; roles.js 1901 ; eslint App.jsx : 0 erreur.
+- Rejeu seul (rouges précédents + bancs des lignes résolues) tête vs prod c600df34a1 : en cours.
+
 ## FIN D'ÉTAPE (11.11 ~16:00Z) — tête dbee836852, base 31g @90577fdbdc — POINT D'ARRÊT
 - Base FIXÉE par M2 : origin/coord/train-ecrans-5 @90577fdbdc (express 31g) ; `git merge-tree` propre ; vite build 0 (133 assets) ; db-manifest vergleich 0 ; App.jsx 22520.
 - Lot C ne porte AUCUNE migration à lui ; il contient 107000 (lot G) et 208000 (rev-chat) → à fondre APRÈS lot G et rev-chat, et AVEC m1/c-lohn1-1111 @735d19d661 (part écran de PR-lohn-c-04 : KlaerungTab passe le statut vu en 6e argument).
