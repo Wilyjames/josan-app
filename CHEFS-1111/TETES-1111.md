@@ -1,7 +1,7 @@
-# TÊTES DE TOUTES LES BRANCHES a/* — relevé git du 11.11 01:34Z
+# TÊTES DE TOUTES LES BRANCHES a/* — relevé git du 11.11 01:35Z
 branche | tête | heure UTC du commit | RAPPORT racine | sujet
 ---|---|---|---|---
-a/parcours-068-1111 | 333ef7dfe8 | 11.11 01:32 | non | PARCOURS 068 2 : WIP — fait : 5 fautes avec bancs rouges et rapport ; reste : Bücher, C
+a/parcours-068-1111 | 7e2708bc3d | 11.11 01:33 | oui | parcours 068 RAPPORT FINAL : 5 fautes
 a/rev-statistik-1111 | 29f481f1db | 11.11 01:28 | oui | WIP rev-statistik : tout est fait (revue, corrections, P058-2, P098) / rien ne reste dans 
 a/parcours-040-1111 | 4bd0d51302 | 11.11 01:27 | oui | parcours 040 WIP : rapport de passation (fait : 6 fautes et leurs bancs ; reste : minuit, 
 a/video-ma-1111 | b98fbfd602 | 11.11 01:27 | non | Vidéo MA : scripts de capture et de montage, légendes, défauts vus
