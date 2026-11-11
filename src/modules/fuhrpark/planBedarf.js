@@ -228,7 +228,7 @@ const inWoche = (tag, montag) => !!tag && tag >= montag && tag <= plusTage(monta
  *  véhicules utilisés avec km et coûts (Kraftstoff-Anfragen genehmigt + Kfz-Kosten datées de la semaine),
  *  échéances TÜV (≤ 30 jours après la fin de semaine ou dépassé) et permis des MA du besoin, véhicules libres.
  *  Pur ; `anfragen` = Kraftstoff-Anfragen (Leitstand), `kfzKosten` = fp.kfzKosten. */
-export function wochenRueckblick({ montag, bedarf = [], data = null, fahrzeuge = [], zuordnungen = [], mitarbeiter = [], fuehrerscheine = {}, anfragen = [], kfzKosten = [] } = {}) {
+export function wochenRueckblick({ montag, bedarf = [], data = null, fahrzeuge = [], zuordnungen = [], mitarbeiter = [], fuehrerscheine = {}, anfragen = [], kfzKosten = [], jetzt = new Date() } = {}) {
   const sonntag = plusTage(montag, 6);
   const w = bedarf.filter((b) => b.montag === montag);
   const einsaetze = data && Array.isArray(data.weeks) ? allEinsaetze(data).filter((e) => e.auto).map((e) => {
@@ -244,13 +244,18 @@ export function wochenRueckblick({ montag, bedarf = [], data = null, fahrzeuge =
     fahrzeugId: x.fahrzeug.id, kennzeichen: clean(x.fahrzeug.kennzeichen), fahrten: x.summe.anzahl, km: Math.round(x.summe.km * 10) / 10,
     kraftstoff: x.summe.betrag || 0, kfzKosten: kostenFz.get(x.fahrzeug.id) || 0 }));
   const ende = new Date(`${sonntag}T12:00:00`), grenze = new Date(`${plusTage(sonntag, 30)}T12:00:00`);
-  const tuevFaellig = (fahrzeuge || []).filter((f) => f && f.status !== "stillgelegt" && f.tuevBis).map((f) => ({ f, t: tuevInfo(f.tuevBis, ende) }))
+  // BA-05 / R-05 (M2.audit-flotte) : la semaine EN COURS se juge à aujourd'hui, pas au dimanche — un TÜV
+  // encore valable mercredi n'est pas « abgelaufen » ; le permis compte ses jours depuis aujourd'hui.
+  // Semaine passée ou à venir : au dimanche, comme avant. La liste « frei » (planifier la semaine) reste au dimanche.
+  const jt = jetzt instanceof Date && !isNaN(jetzt) ? isoDay(jetzt) : "";
+  const stichtag = jt && jt >= montag && jt <= sonntag ? new Date(`${jt}T12:00:00`) : ende;
+  const tuevFaellig = (fahrzeuge || []).filter((f) => f && f.status !== "stillgelegt" && f.tuevBis).map((f) => ({ f, t: tuevInfo(f.tuevBis, stichtag) }))
     .filter(({ f, t }) => t && (t.stufe === "abgelaufen" || clean(f.tuevBis).slice(0, 10) <= isoDay(grenze)))
     .map(({ f, t }) => ({ fahrzeugId: f.id, kennzeichen: clean(f.kennzeichen), tuevBis: clean(f.tuevBis).slice(0, 10), abgelaufen: t.stufe === "abgelaufen" }));
   const fsFaellig = [];
   for (const b of w) {
     if (!b.maId) continue;
-    const st = fuehrerscheinStatus((fuehrerscheine || {})[b.maId] || null, ende);
+    const st = fuehrerscheinStatus((fuehrerscheine || {})[b.maId] || null, stichtag);
     if (st.status !== "gueltig") fsFaellig.push({ maId: b.maId, name: b.name, status: st.status, label: st.label });
   }
   const frei = (fahrzeuge || []).filter((f) => f && f.status !== "werkstatt" && f.status !== "stillgelegt"
