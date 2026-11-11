@@ -114,7 +114,55 @@ Bancs rejoués sur 32i, tous verts : `src/__tests__/bugs947/l07/` (16 fichiers, 
 Hors Flotte (réfs envoyées à M2) : L08 S110-7, S111-3/5/6/7/8, S112-2/3/5/6/7 ; L13 S199-8, S200-1 ; S030-1, S099-2, S107-2, S117-1, S130-6, R2-28, R2-29 ; **REVUE-1111 H1 encore présent** (App.jsx:6310 « läuft in ${dl} Tagen ab »), H2 corrigé.
 
 ### 5b. Autres sources (AUDIT-*, TEST-ULTIME, TEST-FINAL, SIM5, VT2609, BUSINESS, PREUVES, inventaire)
-VOIR_5B
+61 constats Flotte relevés (AUDIT-FINDINGS, SICHERHEITSAUDIT, W4-SCHREIBMATRIX, TEST-ULTIME REGISTRE/RETEST/FRAGEN/INVARIANTS, TEST-FINAL, VT2609 app-befunde(-2)/offene-anker, GESAMT-K4, E3–E9, PREUVES-1111, inventaire-zero). Aucun constat Flotte ouvert dans BLOC27B, AUDIT-TRACEABILITY, ARCHITEKTUR-AUDIT, AUDIT-STATE, SIM5 (CONCORDE), E4, E5, E6, revue-1111, 03-AUTH-DROITS.
+Bancs existants rejoués sur 32i, tous verts : 52 fichiers, 608 tests.
+
+| Réf | État 32i | Banc ou preuve |
+|---|---|---|
+| AUDIT-FINDINGS P1-004, P1-010, P1-012 ; SICHERHEITSAUDIT §4.2 | CORRIGÉE-PROUVÉE | interaktion.invalidation-clefs, interaktion.fahrgemeinschaft-fahrzeug, fahrgemeinschaft/erkennung, kraftstoff/ocr-moteur-local |
+| REGISTRE n53, n247, n470, n477, n478 ; RESULTATS n°108 ; RETEST n°237, 243, 245, 246, 249, 267, 333, 390, 332 ; Q13, Q15 (+INVARIANTS SINGLE_SOURCE), Q16 | CORRIGÉE-PROUVÉE | bancs n53, n247, n470, n477, n478, n108, n237, n243, n245, n246, n249, n267, n333, n390, n332, n344, n345, n347, n151 |
+| VT2609 AB-28, AB-91, AB-99, AB-101 (magasin), AB-102, AB-105, AB-121 + OA-23, AB2-4 | CORRIGÉE-PROUVÉE | S145-S150-ecrans-kraftstoff-low, lot-g-455, audit-2710-8-zuordnung-eine-schlange, S151-S153-kraftstoff, agenten-axe-r15-a5…, ln/tankbeleg-vorschlag-freigeben-verwerfen, audit-fg-12/14 |
+| GESAMT-K4 décision 22 ; E3 AUD-D10-306 ; E7 ; E8 ; E9 ; inventaire-zero 32d kf-ordnung | CORRIGÉE-PROUVÉE | c15-e23-bilanz04-hinweis (interrupteur AUS par défaut, état prod non lu), e3-fahrzeuge-aktueller-ma-pglite, e7-g6-013, e8-status-check-12-pglite, e9-g6-013 + e9-status-check-4-pglite, praefixliste |
+| W4 « Default lesbar » state:fuelwk | CORRIGÉE-SANS-BANC | mesure MATRICE-RLS-1111.md:530 ; risque : l'écriture de fuelwk par un simple lecteur reviendrait sans banc rouge |
+| AB-90 (FahrzeugVorschlag sans sperreFn) | CORRIGÉE-SANS-BANC | FuhrparkBereich.jsx:659 ; risque : écran non couvert (seule la fonction pure l'est) |
+| AB-92, AB-93, AB2-2 | CORRIGÉE-SANS-BANC | fuhrpark/repository.js:1060, 645, 802 (preuve faite en scratch, banc non versé) ; risque : Verlauf vide ou cycle de panne non ouvert sans alerte |
+| AB-94 (verrou mois clos schichtInfo « 07.10.26 ») | CORRIGÉE-SANS-BANC | kraftstoff/repository.js:296-332 `monatAus` ; risque : la même lecture fausse vit encore ailleurs (voir K-01) |
+| AB-95, AB-96, AB-100, AB-104 (atténuée), AB2-1, AB2-8 ; PREUVES S-INDEX-12 | CORRIGÉE-SANS-BANC | LeitstandBelege.jsx:47/376/390, App.jsx:15044, LeitstandBelege.jsx:36, BaustellenPostfach.jsx:455, FuhrparkBereich.jsx:2132, FahrgemeinschaftBereich.jsx:586, kraftstoff/repository.js:422 ; risque : retour silencieux |
+| **AB-60** lohnabzugVorschlagen sans garde de droit | **ENCORE PRÉSENTE** · MAJEURE (argent sur salaire) | kraftstoff/repository.js:1866 ; banc anciens-vt2609-flotte-rouges (AB-60) ; porteur M1.c-kraft (module) |
+| **AB-98** « Materialbewegung storniert » pour une dette carburant | **ENCORE PRÉSENTE** · MINEURE | verlauf/aktionen.js:1202 ; banc idem |
+| **AB-124** Beleg direct du Postfach sans nom | **ENCORE PRÉSENTE** · MINEURE | dateien/logic.js:309 ; banc idem |
+| **AB-122** fichier Tankbeleg retiré au LN sans retour | **ENCORE PRÉSENTE** · MAJEURE (pièce d'argent perdue de vue) | ln/managementRepository.js:1063-1093 ; banc source (esquisse) idem |
+| **AB2-3** registre §23b FG sans garde de droit au magasin | **ENCORE PRÉSENTE** · MAJEURE | fahrgemeinschaft/repository.js:778, 874, 1186… ; banc anciens-vt2609-flotte-rouges-fg |
+| **AB2-6** cas FG clarifié hors des 8 derniers non réouvrable | **ENCORE PRÉSENTE** · MINEURE | FgProbleme.jsx:101 ; banc source (esquisse) |
+| **AB-97** Map des pertes : la dernière l'emporte | **ENCORE PRÉSENTE** (latente) · MINEURE | LeitstandBelege.jsx:451 ; NON COUVERT (banc de rendu à écrire) |
+| **AB-106** double lecture du Leitstand | **ENCORE PRÉSENTE** (classe D) · MINEURE | KraftstoffAbweichungen.jsx:18 ; sans enjeu chiffré, pas de banc |
+| **AB-11 (part FG)** le MA ne voit pas son signalement | **ENCORE PRÉSENTE** · MINEURE | App.jsx:20199-20216 ; NON COUVERT (banc de rendu) ; porteur A.chef-uniques |
+| **AB2-0** le MA ne relit ni sa panne ni sa demande de véhicule | **ENCORE PRÉSENTE** · MINEURE | App.jsx:20339 MaFahrzeugPanel ; NON COUVERT ; porteur A.chef-uniques |
+| **AB2-5** cloche « conflit carburant » automatique au lieu d'un bouton | **ENCORE PRÉSENTE** (écart fiche ↔ écran, à trancher) | FgNichtOptimiert.jsx:17-26 |
+| W4 state:fahrgemeinschaften ; GESAMT-K4 §6a ; AB-103 ; TF-086 | VOULUE | W4-SCHREIBMATRIX-LUECKEN.md:63 ; K1E-03 (b) ; défaut du document ; deux registres voulus |
+| RETEST l.237 (TÜV expiré muet sur les écrans comptables) | VOULUE (réserve) | motif n°331, attend le propriétaire |
+| RETEST l.60 ; RETEST l.7 ⓐ ; AB2-7 | REJETÉE | RETEST-QUEUE l.60 « prémisse réfutée » ; texte de démo (repository.js:1829) ; « sans conséquence » |
+| RETEST l.238 (TÜV expiré FG/Kraftstoff à l'écran) | NON VÉRIFIABLE ICI | preuve d'écran en prod demandée |
+| inventaire-zero 32d datumfeld KraftstoffBuchhaltung | CONNUE | @96b068e607, agenten-datumfeld vert |
+
+Compte 5b : CORRIGÉE-PROUVÉE 36 · CORRIGÉE-SANS-BANC 13 · ENCORE PRÉSENTE 11 · REJETÉE/VOULUE 8 · NON VÉRIFIABLE 1 · CONNUE 1 (total 70 lignes de constat ; 61 réfs distinctes, certaines comptent plusieurs constats).
+Point d'attention : AB-101, le magasin refuse, mais LeitstandRueckzahlungen.jsx:242-245 montre « Zurückgezahlt » / « Mit Lohn » à des profils qui seront refusés.
+Hors Flotte (réfs envoyées à M2) : AUDIT-FINDINGS JOSAN-P1-001, P0-003 ; REGISTRE n92, n89, n251, n244 ; FRAGEN Q7 ; RETEST l.18, 19, 23, 49, 86, 88, 96, 153, 173, 186, 189, 200, 209, 216, 217, 231, 250, 251 ; VT2609 AB-9, AB-11 (part Unterkunft), AB-22, AB-30, AB-70, OA-9, OA-24 ; W4 « Demo laden » (App.jsx:3393) ; GESAMT-K4 G39, G41, G45 ; PREUVES S-INDEX-05 à 11, 13, 14.
+
+### Compte total des anciens audits (5a + 5b)
+CORRIGÉE-PROUVÉE 138 · CORRIGÉE-SANS-BANC 16 · ENCORE PRÉSENTE 13 · REJETÉE/VOULUE 9 · NON VÉRIFIABLE 1 · CONNUE 1 — **178 constats lus**.
 
 ## 6. Point d'arrêt
-VOIR_PA
+Fini. Tous les bancs du dossier `src/__tests__/audit-flotte-1111/` sont rouges sur 32i : 38 cas rouges, plus 3 témoins verts dans les bancs FG (15 fichiers).
+FAUTES envoyées au bus pendant l'audit : K-01, W-04, G-01 + G-02, BLOQUANT TERRAIN W-03 et R-01. Le reste est envoyé au bus à la fin, porteur par porteur (section 7).
+Rien n'a été corrigé, aucun fichier unique (App.jsx, styles.js, roles.js), aucune migration et aucun fichier BEWEIS/drehbuch n'ont été touchés.
+
+## 7. Envois au bus (RENDU « FAUTE », copie A et M2)
+| Porteur | Fautes |
+|---|---|
+| M1.c-kraft (module kraftstoff) | K-01 (envoyé tôt), K-02..K-07, AB-60 ; AB-98 (verlauf), AB-124 (dateien), AB-122 (ln) pour routage |
+| M2.chef-serveur-2 | W-04 (envoyé tôt), W-03 et R-01 (BLOQUANT TERRAIN, envoyés tôt), W-01, W-02 |
+| M1.c-flotte (fuhrpark, fahrgemeinschaft, rev-fahrgemeinschaft) | G-01/G-02 (envoyés tôt, copie A.chef-train), G-04..G-07, R-02..R-06, AB2-3, AB2-6 |
+| A.chef-lib | F-01, F-02, H3 |
+| A.chef-uniques | A#41-bis, AB-11 (part FG), AB2-0 |
+| M2 | réfs hors Flotte (5a, 5b) ; REVUE-1111 H1 encore présent |
