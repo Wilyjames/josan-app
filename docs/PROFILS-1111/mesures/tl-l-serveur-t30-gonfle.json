@@ -1,0 +1,1510 @@
+{
+ "poste": "M2.p-tl-l",
+ "etiquette": "t30-gonfle",
+ "train": "train 30 candidate @2a8b95bc09",
+ "tete": "cb052e5a6f48bfc9b5ae227bb02c569e875fb8f9",
+ "monde": {
+  "gonfle": "86 MA, 2 ans (INVENTÉ, taille réelle inconnue)",
+  "semaines": 104,
+  "listes": 6,
+  "cles": 238,
+  "mo": 10
+ },
+ "compte": "p-rolle-teamleiter@bank.test",
+ "date": "2026-11-11T09:37:32.013Z",
+ "resume": {
+  "gestes": 58,
+  "appels": 468,
+  "formes_sql_table": 12,
+  "sans_index": 3,
+  "select_etoile": 0
+ },
+ "explain": [
+  {
+   "table": "rechte_katalog",
+   "lignes_table": 321,
+   "forme": "select \"recht\" from public.\"rechte_katalog\" order by \"recht\" asc limit N offset N",
+   "fois": 2,
+   "gestes": [
+    "connexion",
+    "rechargement"
+   ],
+   "ms_analyse": 2.22,
+   "lignes_rendues": 321,
+   "index": [
+    "rechte_katalog_pkey"
+   ],
+   "seq_scan_sans_index": [],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": false
+  },
+  {
+   "table": "role_permissions",
+   "lignes_table": 1845,
+   "forme": "select \"rolle\", \"permission\" from public.\"role_permissions\" order by \"rolle\" asc, \"permission\" asc limit N offset N",
+   "fois": 4,
+   "gestes": [
+    "connexion",
+    "rechargement"
+   ],
+   "ms_analyse": 5.26,
+   "lignes_rendues": 1000,
+   "index": [
+    "role_permissions_pkey"
+   ],
+   "seq_scan_sans_index": [],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": false
+  },
+  {
+   "table": "profiles",
+   "lignes_table": 16,
+   "forme": "select \"role\", \"drole\", \"mitarbeiter_id\", \"email\", \"aktiv\", \"droles\" from public.\"profiles\" where \"id\"::text = $::text",
+   "fois": 2,
+   "gestes": [
+    "connexion",
+    "rechargement"
+   ],
+   "ms_analyse": 0.08,
+   "lignes_rendues": 1,
+   "index": [
+    "profiles_pkey"
+   ],
+   "seq_scan_sans_index": [],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  },
+  {
+   "table": "app_state",
+   "lignes_table": 245,
+   "forme": "select \"key\", \"value\", \"version\", \"updated_at\" from public.\"app_state\" where \"key\"::text = any($::text[])",
+   "fois": 66,
+   "gestes": [
+    "connexion",
+    "kopf›glocke",
+    "kopf›dispo-team",
+    "cockpit",
+    "rentab",
+    "plan"
+   ],
+   "ms_analyse": 1.54,
+   "lignes_rendues": 1,
+   "index": [
+    "app_state_key_prefix_idx"
+   ],
+   "seq_scan_sans_index": [],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  },
+  {
+   "table": "plan_wochen",
+   "lignes_table": 129,
+   "forme": "select \"tag\", \"monday\" from public.\"plan_wochen\" where not (\"kopf\" is null) and \"deleted_at\" is null order by \"monday\" asc",
+   "fois": 2,
+   "gestes": [
+    "connexion",
+    "rechargement"
+   ],
+   "ms_analyse": 0.75,
+   "lignes_rendues": 129,
+   "index": [
+    "plan_wochen_monday_idx"
+   ],
+   "seq_scan_sans_index": [],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  },
+  {
+   "table": "app_config",
+   "lignes_table": 17,
+   "forme": "select \"key\", \"value\" from public.\"app_config\" where \"key\"::text = any($::text[])",
+   "fois": 2,
+   "gestes": [
+    "connexion",
+    "rechargement"
+   ],
+   "ms_analyse": 0.2,
+   "lignes_rendues": 1,
+   "index": [
+    "app_config_pkey"
+   ],
+   "seq_scan_sans_index": [],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  },
+  {
+   "table": "app_state",
+   "lignes_table": 245,
+   "forme": "select \"version\", \"updated_at\" from public.\"app_state\" where \"key\"::text = $::text and not (\"value\" is null)",
+   "fois": 18,
+   "gestes": [
+    "connexion",
+    "datencenter",
+    "fuel",
+    "durchfuehrung",
+    "kopf›glocke",
+    "kopf›suche"
+   ],
+   "ms_analyse": 1.29,
+   "lignes_rendues": 1,
+   "index": [
+    "app_state_key_prefix_idx"
+   ],
+   "seq_scan_sans_index": [],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  },
+  {
+   "table": "app_state",
+   "lignes_table": 245,
+   "forme": "select \"value\", \"version\", \"updated_at\" from public.\"app_state\" where \"key\"::text = $::text",
+   "fois": 33,
+   "gestes": [
+    "connexion",
+    "kopf›glocke",
+    "kopf›dispo-team",
+    "kopf›suche",
+    "koord",
+    "cockpit"
+   ],
+   "ms_analyse": 1.44,
+   "lignes_rendues": 1,
+   "index": [
+    "app_state_key_prefix_idx"
+   ],
+   "seq_scan_sans_index": [],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  },
+  {
+   "table": "datencenter_zurueckstellungen",
+   "lignes_table": 0,
+   "forme": "select \"anomalie_id\", \"bis\", \"fakt\", \"zustand\" from public.\"datencenter_zurueckstellungen\" where \"zustand\"::text = $::text",
+   "fois": 2,
+   "gestes": [
+    "datencenter›zuklaeren"
+   ],
+   "ms_analyse": 0.02,
+   "lignes_rendues": 0,
+   "index": [],
+   "seq_scan_sans_index": [
+    "datencenter_zurueckstellungen filtre ((zustand = 'aktiv'::text) AND authorize('ansicht.datencenter'::text))"
+   ],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  },
+  {
+   "table": "app_state",
+   "lignes_table": 245,
+   "forme": "select \"value\", \"version\", \"updated_at\" from public.\"app_state\" where \"key\"::text = $::text and \"version\"::text <> $::text",
+   "fois": 6,
+   "gestes": [
+    "notation",
+    "unterkunft",
+    "kopf›dispo-team",
+    "ln",
+    "verlauf"
+   ],
+   "ms_analyse": 0.15,
+   "lignes_rendues": 0,
+   "index": [
+    "app_state_key_prefix_idx"
+   ],
+   "seq_scan_sans_index": [],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  },
+  {
+   "table": "rechte_katalog",
+   "lignes_table": 321,
+   "forme": "select \"recht\", \"art\", \"gruppe\", \"label\", \"erklaerung\", \"standard\", \"unentziehbar\" from public.\"rechte_katalog\"",
+   "fois": 2,
+   "gestes": [
+    "stamm"
+   ],
+   "ms_analyse": 0.21,
+   "lignes_rendues": 321,
+   "index": [],
+   "seq_scan_sans_index": [
+    "rechte_katalog"
+   ],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  },
+  {
+   "table": "rechte_katalog",
+   "lignes_table": 321,
+   "forme": "select \"recht\", \"unentziehbar\" from public.\"rechte_katalog\"",
+   "fois": 2,
+   "gestes": [
+    "stamm"
+   ],
+   "ms_analyse": 0.25,
+   "lignes_rendues": 321,
+   "index": [],
+   "seq_scan_sans_index": [
+    "rechte_katalog"
+   ],
+   "tri_sans_index": false,
+   "select_etoile": false,
+   "sans_limit": true
+  }
+ ],
+ "rpc": [
+  {
+   "porte": "plan_woche_lesen",
+   "appels": 174,
+   "db_ms_total": 675,
+   "db_ms_max": 17,
+   "ko_total": 486
+  },
+  {
+   "porte": "app_state_eigen_viele_lesen",
+   "appels": 38,
+   "db_ms_total": 312,
+   "db_ms_max": 36,
+   "ko_total": 329
+  },
+  {
+   "porte": "plan_wochen_lesen",
+   "appels": 2,
+   "db_ms_total": 285,
+   "db_ms_max": 143,
+   "ko_total": 236
+  },
+  {
+   "porte": "dokumente_koepfe_stand_seit",
+   "appels": 2,
+   "db_ms_total": 169,
+   "db_ms_max": 103,
+   "ko_total": 16084
+  },
+  {
+   "porte": "app_state_eigen_lesen",
+   "appels": 19,
+   "db_ms_total": 109,
+   "db_ms_max": 29,
+   "ko_total": 38
+  },
+  {
+   "porte": "dispo_gruppe_seit_lesen",
+   "appels": 6,
+   "db_ms_total": 39,
+   "db_ms_max": 13,
+   "ko_total": 11
+  },
+  {
+   "porte": "kv_tabellen_lesen",
+   "appels": 6,
+   "db_ms_total": 37,
+   "db_ms_max": 10,
+   "ko_total": 1
+  },
+  {
+   "porte": "team_anforderungen_lesen",
+   "appels": 4,
+   "db_ms_total": 23,
+   "db_ms_max": 7,
+   "ko_total": 0
+  },
+  {
+   "porte": "team_gruppen_meine_schlank",
+   "appels": 4,
+   "db_ms_total": 20,
+   "db_ms_max": 8,
+   "ko_total": 0
+  },
+  {
+   "porte": "team_namen_lesen",
+   "appels": 4,
+   "db_ms_total": 17,
+   "db_ms_max": 5,
+   "ko_total": 4
+  },
+  {
+   "porte": "team_eingaenge_lesen",
+   "appels": 4,
+   "db_ms_total": 16,
+   "db_ms_max": 5,
+   "ko_total": 0
+  },
+  {
+   "porte": "dispo_chat_angeheftet_lesen",
+   "appels": 4,
+   "db_ms_total": 16,
+   "db_ms_max": 5,
+   "ko_total": 0
+  },
+  {
+   "porte": "team_alle_lesen",
+   "appels": 4,
+   "db_ms_total": 15,
+   "db_ms_max": 6,
+   "ko_total": 0
+  },
+  {
+   "porte": "team_alle_geburtstage_heute",
+   "appels": 4,
+   "db_ms_total": 15,
+   "db_ms_max": 6,
+   "ko_total": 0
+  },
+  {
+   "porte": "alle_kanal_profil_lesen_schlank",
+   "appels": 4,
+   "db_ms_total": 14,
+   "db_ms_max": 4,
+   "ko_total": 0
+  },
+  {
+   "porte": "dispo_chat_termine_lesen",
+   "appels": 4,
+   "db_ms_total": 14,
+   "db_ms_max": 5,
+   "ko_total": 0
+  },
+  {
+   "porte": "push_abdeckung",
+   "appels": 2,
+   "db_ms_total": 12,
+   "db_ms_max": 9,
+   "ko_total": 0
+  },
+  {
+   "porte": "team_alle_zitate",
+   "appels": 4,
+   "db_ms_total": 11,
+   "db_ms_max": 3,
+   "ko_total": 0
+  },
+  {
+   "porte": "planbar_medizinisch",
+   "appels": 1,
+   "db_ms_total": 11,
+   "db_ms_max": 11,
+   "ko_total": 1
+  },
+  {
+   "porte": "team_reaktionen_lesen",
+   "appels": 4,
+   "db_ms_total": 10,
+   "db_ms_max": 4,
+   "ko_total": 0
+  },
+  {
+   "porte": "dispo_chat_umfragen_lesen",
+   "appels": 4,
+   "db_ms_total": 10,
+   "db_ms_max": 3,
+   "ko_total": 0
+  },
+  {
+   "porte": "dispo_team_konten",
+   "appels": 4,
+   "db_ms_total": 9,
+   "db_ms_max": 3,
+   "ko_total": 7
+  },
+  {
+   "porte": "team_chat_archiv_lesen",
+   "appels": 4,
+   "db_ms_total": 9,
+   "db_ms_max": 3,
+   "ko_total": 0
+  },
+  {
+   "porte": "team_chat_merker_lesen",
+   "appels": 4,
+   "db_ms_total": 8,
+   "db_ms_max": 3,
+   "ko_total": 0
+  },
+  {
+   "porte": "dispo_dm_stumm_lesen",
+   "appels": 4,
+   "db_ms_total": 8,
+   "db_ms_max": 3,
+   "ko_total": 0
+  }
+ ],
+ "gestes": [
+  {
+   "geste": "connexion",
+   "appels": 126,
+   "ko": 10614,
+   "db_ms": 897,
+   "doublons": [
+    "5× GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null",
+    "2× GET rest:app_state?select=key,value,version,updated_at&key=in.(state:anwesen,state:antraege)",
+    "2× POST rest:rpc/app_state_eigen_viele_lesen [state:antraege]"
+   ],
+   "n_plus_1": [
+    "15× GET rest:app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.… (14 arguments différents)",
+    "6× POST rest:rpc/app_state_eigen_viele_lesen (5 arguments différents)",
+    "87× POST rest:rpc/plan_woche_lesen (87 arguments différents)"
+   ],
+   "journal": [
+    "POST auth:token?grant_type=password · 631 o · 0 ms · 200",
+    "GET rest:rechte_katalog?select=recht&order=recht.asc&offset=0&limit=1000 · 10259 o · 10 ms · 200",
+    "GET rest:role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=0&limit=1000 · 61492 o · 10 ms · 200",
+    "GET rest:role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000 · 50191 o · 9 ms · 200",
+    "GET rest:profiles?select=role,drole,mitarbeiter_id,email,aktiv,droles&id=eq.00000000-0000-4000-8000-000000045058 · 131 o · 5 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(app:demoglobal,plan:index) · 2538 o · 6 ms · 200",
+    "GET rest:plan_wochen?select=tag,monday&kopf=not.is.null&deleted_at=is.null&order=monday.asc · 7870 o · 5 ms · 200",
+    "GET rest:app_config?select=key,value&key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung) · 406 o · 3 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,sta · 1531557 o · 21 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:16.03-22.03.26,plan:week:23.03-29.03.26,plan:week:30.03 · 158021 o · 33 ms · 200",
+    "POST rest:rpc/plan_wochen_lesen · 120877 o · 142 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,stat · 2 o · 5 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:antraege+state:conf2+state:dispoprofiles+state:durchfuehrung+…(5)] · 25662 o · 36 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [app:stammdaten] · 16282 o · 17 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:15.07-21.07.24,plan:week:22.07-28.07.24,plan:week:29.07 · 75241 o · 17 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 4 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:notation,state:nichtkonformitaeten,state:lnklaerung,state:w · 3833 o · 9 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(foto:d:p-rolle-teamleiter@bank.test) · 2 o · 2 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:brett,state:brettack,state:anschlaege,state:anschlag_lesung · 10617 o · 8 ms · 200",
+    "POST rest:rpc/dispo_gruppe_seit_lesen · 1950 o · 5 ms · 200",
+    "POST rest:rpc/dokumente_koepfe_stand_seit · 8234822 o · 103 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:ketten,state:projekte,plan:week:02.12-08.12.24,plan:week:09 · 75241 o · 18 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:notation+state:nichtkonformitaeten+state:lnklaerung+state:dokumentregister_zeiger+…(13)] · 4137 o · 10 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 6 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:eventlog · 3318 o · 4 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:anwesen,state:antraege) · 200 o · 4 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:hinweise · 138 o · 3 ms · 200",
+    "POST rest:rpc/app_state_praefix_lesen [state:eventlog_tag_] · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:antraege] · 23359 o · 10 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:21.04-27.04.25,plan:week:28.04-04.05.25,plan:week:05.05 · 75241 o · 19 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 6 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 3 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:08.09-14.09.25,plan:week:15.09-21.09.25,plan:week:22.09 · 75241 o · 18 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 4 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:26.01-01.02.26,plan:week:02.02-08.02.26,plan:week:09.02 · 26335 o · 9 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 9 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:warueck,state:planungsfaelle,state:erinner,state:conf2) · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:conf2] · 20 o · 7 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:anwesen,state:antraege) · 200 o · 5 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:antraege] · 23359 o · 9 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 3 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 5 ms · 200"
+   ]
+  },
+  {
+   "geste": "kopf›glocke",
+   "appels": 4,
+   "ko": 3,
+   "db_ms": 15,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:notifstatus,state:eventlog) · 3341 o · 6 ms · 200",
+    "POST rest:rpc/push_erreichbarkeit · 58 o · 4 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:notifstatus] · 26 o · 2 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:hinweise · 138 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "kopf›dispo-team",
+   "appels": 22,
+   "ko": 14,
+   "db_ms": 84,
+   "doublons": [],
+   "n_plus_1": [
+    "3× GET rest:app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.… (3 arguments différents)"
+   ],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:anschlaege,state:anschlag_lesungen,state:koordination) · 6531 o · 4 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(foto:d:annie@josan.app,foto:d:leo.fuel@josan.app,foto:d:leo.ln@jo · 2 o · 2 ms · 200",
+    "POST rest:rpc/alle_kanal_profil_lesen_schlank · 83 o · 3 ms · 200",
+    "POST rest:rpc/team_anforderungen_lesen · 60 o · 6 ms · 200",
+    "POST rest:rpc/team_eingaenge_lesen · 2 o · 4 ms · 200",
+    "POST rest:rpc/dispo_team_konten · 1748 o · 2 ms · 200",
+    "POST rest:rpc/team_namen_lesen · 914 o · 5 ms · 200",
+    "POST rest:rpc/dispo_gruppe_seit_lesen · 1949 o · 6 ms · 200",
+    "POST rest:rpc/dispo_chat_angeheftet_lesen · 2 o · 4 ms · 200",
+    "POST rest:rpc/dispo_chat_termine_lesen · 2 o · 5 ms · 200",
+    "POST rest:rpc/team_alle_zitate · 2 o · 3 ms · 200",
+    "POST rest:rpc/team_alle_lesen · 55 o · 6 ms · 200",
+    "POST rest:rpc/team_alle_geburtstage_heute · 70 o · 6 ms · 200",
+    "POST rest:rpc/team_reaktionen_lesen · 2 o · 4 ms · 200",
+    "POST rest:rpc/team_chat_merker_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/team_chat_archiv_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/dispo_dm_stumm_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/dispo_chat_umfragen_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/team_bearbeitet_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_gruppen_meine_schlank · 34 o · 5 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.plan:index · 2519 o · 3 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(chat:konv:b_09-11-15-11-26_b0,chat:konv:b_09-11-15-11-26_b1) · 2 o · 2 ms · 200"
+   ]
+  },
+  {
+   "geste": "kopf›suche",
+   "appels": 3,
+   "ko": 0,
+   "db_ms": 6,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:akten · 2 o · 2 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:dokumentationen · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:dokumentationen] · 4 o · 2 ms · 200"
+   ]
+  },
+  {
+   "geste": "koord",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 2,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:koordination · 2 o · 2 ms · 200"
+   ]
+  },
+  {
+   "geste": "cockpit",
+   "appels": 3,
+   "ko": 23,
+   "db_ms": 23,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:statistik,state:tankbelegzuordnung,state:unterkunft,state:u · 2 o · 5 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:lohnkonfig · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:tankbelegzuordnung+state:unterkunft+state:antraege+state:buerokonfig+…(7)] · 23506 o · 16 ms · 200"
+   ]
+  },
+  {
+   "geste": "monat",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 4,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:monatsabschluss · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:monatsabschluss] · 4 o · 2 ms · 200"
+   ]
+  },
+  {
+   "geste": "rentab",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 6,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:statistik_entscheidungen,state:statistik_wirtschaftregeln,s · 2 o · 3 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:nachtraege · 2 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "plan",
+   "appels": 8,
+   "ko": 5,
+   "db_ms": 40,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:ln_postfach,state:tankbelegzuordnung,state:dateien_status,s · 810 o · 4 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:rechnungzuordnung · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:tankbelegzuordnung+state:notation+state:fahrgemeinschaft+state:sakrakanal+…(5)] · 130 o · 5 ms · 200",
+    "POST rest:rpc/app_state_praefix_marken [state:eventlog_archiv] · 2 o · 4 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:eventlog,state:unterkunft_vertraege,state:bareme,state:steu · 3853 o · 6 ms · 200",
+    "POST rest:rpc/planbar_medizinisch · 595 o · 11 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:fahrgemeinschaft_vorschlaege+state:monatsabschluss] · 72 o · 3 ms · 200",
+    "POST rest:rpc/kv_tabellen_lesen [state:fuelreq] · 104 o · 5 ms · 200"
+   ]
+  },
+  {
+   "geste": "bilanz",
+   "appels": 1,
+   "ko": 4,
+   "db_ms": 9,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "POST rest:rpc/app_state_eigen_lesen [state:verwaltung] · 3809 o · 9 ms · 200"
+   ]
+  },
+  {
+   "geste": "postfach",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 10,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:baustellenfotos_papierkorb · 2 o · 10 ms · 200"
+   ]
+  },
+  {
+   "geste": "datencenter",
+   "appels": 3,
+   "ko": 50,
+   "db_ms": 33,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:datencenter,state:baustelle_delete_audit,state:dokumentregi · 11386 o · 7 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:dokumentregister+state:dokumentregister_zeiger+state:monatsabschluss+state:antraege+…(9)] · 39834 o · 23 ms · 200"
+   ]
+  },
+  {
+   "geste": "datencenter›zuklaeren",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 7,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:datencenter_zurueckstellungen?select=anomalie_id,bis,fakt,zustand&zustand=eq.aktiv · 2 o · 7 ms · 200"
+   ]
+  },
+  {
+   "geste": "notation",
+   "appels": 3,
+   "ko": 1,
+   "db_ms": 12,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:lnanfragen,state:monatsabschluss,state:ln,state:dokumentati · 954 o · 4 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:eventlog&version=neq.8 · 2 o · 4 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:lnanfragen+state:monatsabschluss+state:dokumentationen] · 83 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "material",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 10,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:monatsabschluss · 2 o · 4 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:monatsabschluss] · 4 o · 6 ms · 200"
+   ]
+  },
+  {
+   "geste": "fuel",
+   "appels": 5,
+   "ko": 0,
+   "db_ms": 19,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:nachfassen,state:durchfuehrung,state:fuelreq) · 2 o · 4 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:fuhrpark · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:durchfuehrung+state:fuelreq] · 49 o · 5 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:fuhrpark] · 4 o · 3 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:notifv2&value=not.is.null · 55 o · 5 ms · 200"
+   ]
+  },
+  {
+   "geste": "showroom",
+   "appels": 18,
+   "ko": 5,
+   "db_ms": 61,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "POST rest:rpc/alle_kanal_profil_lesen_schlank · 83 o · 4 ms · 200",
+    "POST rest:rpc/team_anforderungen_lesen · 60 o · 5 ms · 200",
+    "POST rest:rpc/team_eingaenge_lesen · 2 o · 5 ms · 200",
+    "POST rest:rpc/dispo_team_konten · 1748 o · 3 ms · 200",
+    "POST rest:rpc/team_namen_lesen · 914 o · 5 ms · 200",
+    "POST rest:rpc/dispo_gruppe_seit_lesen · 1949 o · 6 ms · 200",
+    "POST rest:rpc/dispo_chat_angeheftet_lesen · 2 o · 4 ms · 200",
+    "POST rest:rpc/dispo_chat_termine_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/team_alle_zitate · 2 o · 3 ms · 200",
+    "POST rest:rpc/dispo_dm_stumm_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_alle_lesen · 55 o · 3 ms · 200",
+    "POST rest:rpc/team_alle_geburtstage_heute · 70 o · 3 ms · 200",
+    "POST rest:rpc/team_reaktionen_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_chat_merker_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_chat_archiv_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/dispo_chat_umfragen_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/team_bearbeitet_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_gruppen_meine_schlank · 34 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "durchfuehrung",
+   "appels": 3,
+   "ko": 0,
+   "db_ms": 13,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=version,updated_at&key=eq.state:conf&value=not.is.null · 56 o · 6 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:lnklaerung,state:elkontrolle,state:monatsabschluss,state:lo · 2 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:lnklaerung+state:monatsabschluss+state:conf2] · 73 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "durchfuehrung›zeiterfassung",
+   "appels": 2,
+   "ko": 1,
+   "db_ms": 10,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:zeitbefunde,state:anwesen,state:ist,state:durchfuehrung) · 540 o · 7 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:zeitbefunde+state:durchfuehrung] · 53 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "antr",
+   "appels": 4,
+   "ko": 0,
+   "db_ms": 17,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:buero,state:nachfassen,state:personalakte) · 2 o · 8 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:sonstige_antraege · 2 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:personalakte] · 27 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:sonstige_antraege] · 4 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "abwesenheiten",
+   "appels": 1,
+   "ko": 23,
+   "db_ms": 15,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "POST rest:rpc/app_state_eigen_lesen [state:antraege] · 23340 o · 15 ms · 200"
+   ]
+  },
+  {
+   "geste": "todos",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 10,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:warueck,state:planungsfaelle,state:erinner,state:koordinati · 2 o · 7 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:fuelreq] · 22 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "unterkunft",
+   "appels": 6,
+   "ko": 1,
+   "db_ms": 40,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:unterkunft,state:unterkunft_zahlungen,state:distanzmatrix,s · 513 o · 13 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:fuhrpark · 2 o · 5 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:unterkunft+state:fahrgemeinschaften] · 57 o · 11 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:fuhrpark] · 4 o · 3 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:lehren · 2 o · 3 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:eventlog&version=neq.8 · 2 o · 5 ms · 200"
+   ]
+  },
+  {
+   "geste": "fahrgemeinschaft",
+   "appels": 3,
+   "ko": 4,
+   "db_ms": 18,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:fahrgemeinschaft_papierkorb,state:fahrgemeinschaft_regeln,s · 2 o · 6 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:fahrgemeinschaft_probleme+state:fuhrpark+state:fuelreq] · 83 o · 6 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:verwaltung] · 3809 o · 6 ms · 200"
+   ]
+  },
+  {
+   "geste": "stamm",
+   "appels": 5,
+   "ko": 106,
+   "db_ms": 18,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "POST rest:rpc/c15_tuer_zu · 5 o · 2 ms · 200",
+    "GET rest:rechte_katalog?select=recht,art,gruppe,label,erklaerung,standard,unentziehbar · 89997 o · 8 ms · 200",
+    "POST rest:rpc/c15_tuer_zu · 5 o · 1 ms · 200",
+    "GET rest:rechte_katalog?select=recht,unentziehbar · 18542 o · 3 ms · 200",
+    "POST rest:rpc/kv_tabellen_lesen [state:fuelreq] · 104 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "abweichungen",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 4,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:nichtkonformitaeten · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:nichtkonformitaeten] · 4 o · 2 ms · 200"
+   ]
+  },
+  {
+   "geste": "dokumentation",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 7,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:dokumentationen · 2 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:dokumentationen] · 4 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "verlauf",
+   "appels": 1,
+   "ko": 3,
+   "db_ms": 10,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:eventlog,state:eventlog_archiv_stand) · 3341 o · 10 ms · 200"
+   ]
+  },
+  {
+   "geste": "konto",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 9,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "POST rest:rpc/push_abdeckung · 49 o · 9 ms · 200"
+   ]
+  },
+  {
+   "geste": "lage (2e fois)",
+   "appels": 2,
+   "ko": 7,
+   "db_ms": 13,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:smart-bilanz,state:eventlog) · 6714 o · 7 ms · 200",
+    "POST rest:rpc/kv_tabellen_lesen [state:ketten+state:projekte] · 191 o · 6 ms · 200"
+   ]
+  },
+  {
+   "geste": "kopf›glocke (2e fois)",
+   "appels": 4,
+   "ko": 3,
+   "db_ms": 11,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=version,updated_at&key=eq.state:notifv2&value=not.is.null · 55 o · 3 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:notifstatus,state:eventlog) · 3341 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:notifstatus] · 26 o · 2 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:hinweise · 138 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "kopf›dispo-team (2e fois)",
+   "appels": 21,
+   "ko": 11,
+   "db_ms": 77,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:anschlaege,state:anschlag_lesungen,state:koordination) · 6531 o · 4 ms · 200",
+    "POST rest:rpc/alle_kanal_profil_lesen_schlank · 83 o · 4 ms · 200",
+    "POST rest:rpc/team_anforderungen_lesen · 60 o · 5 ms · 200",
+    "POST rest:rpc/team_eingaenge_lesen · 2 o · 4 ms · 200",
+    "POST rest:rpc/dispo_team_konten · 1748 o · 2 ms · 200",
+    "POST rest:rpc/team_namen_lesen · 914 o · 4 ms · 200",
+    "POST rest:rpc/dispo_gruppe_seit_lesen · 1949 o · 13 ms · 200",
+    "POST rest:rpc/dispo_chat_angeheftet_lesen · 2 o · 5 ms · 200",
+    "POST rest:rpc/dispo_chat_termine_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/team_alle_zitate · 2 o · 3 ms · 200",
+    "POST rest:rpc/team_alle_lesen · 55 o · 3 ms · 200",
+    "POST rest:rpc/team_alle_geburtstage_heute · 70 o · 3 ms · 200",
+    "POST rest:rpc/team_reaktionen_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_chat_merker_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_chat_archiv_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/dispo_dm_stumm_lesen · 2 o · 1 ms · 200",
+    "POST rest:rpc/dispo_chat_umfragen_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_bearbeitet_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_gruppen_meine_schlank · 34 o · 3 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.plan:index&version=neq.27 · 2 o · 3 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(chat:konv:b_09-11-15-11-26_b0,chat:konv:b_09-11-15-11-26_b1) · 2 o · 7 ms · 200"
+   ]
+  },
+  {
+   "geste": "kopf›suche (2e fois)",
+   "appels": 3,
+   "ko": 0,
+   "db_ms": 15,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 8 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:material,state:dokumentationen) · 2 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:material+state:dokumentationen] · 52 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "koord (2e fois)",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 4,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:koordination · 2 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "cockpit (2e fois)",
+   "appels": 4,
+   "ko": 39,
+   "db_ms": 47,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=version,updated_at&key=eq.state:conf&value=not.is.null · 56 o · 16 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:statistik,state:tankbelegzuordnung,state:unterkunft,state:u · 2 o · 10 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:lohnkonfig · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:tankbelegzuordnung+state:unterkunft+state:antraege+state:buerokonfig+…(8)] · 39787 o · 19 ms · 200"
+   ]
+  },
+  {
+   "geste": "monat (2e fois)",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 5,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:monatsabschluss · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:monatsabschluss] · 4 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "rentab (2e fois)",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 13,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:statistik_entscheidungen,state:projekte) · 2 o · 11 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:nachtraege · 2 o · 2 ms · 200"
+   ]
+  },
+  {
+   "geste": "plan (2e fois)",
+   "appels": 6,
+   "ko": 5,
+   "db_ms": 28,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:ln_postfach,state:dokumentregister_zeiger,state:tankbelegzu · 810 o · 4 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:rechnungzuordnung · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:dokumentregister_zeiger+state:tankbelegzuordnung+state:notation+state:fahrgemeinschaft+…(6)] · 167 o · 4 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:eventlog,state:notation,state:unterkunft_vertraege,state:ba · 3853 o · 8 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:notation+state:fahrgemeinschaft_vorschlaege+state:monatsabschluss] · 94 o · 3 ms · 200",
+    "POST rest:rpc/kv_tabellen_lesen [state:fuelreq] · 104 o · 7 ms · 200"
+   ]
+  },
+  {
+   "geste": "bilanz (2e fois)",
+   "appels": 1,
+   "ko": 4,
+   "db_ms": 29,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "POST rest:rpc/app_state_eigen_lesen [state:verwaltung] · 3809 o · 29 ms · 200"
+   ]
+  },
+  {
+   "geste": "postfach (2e fois)",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 3,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:baustellenfotos_papierkorb · 2 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "datencenter (2e fois)",
+   "appels": 3,
+   "ko": 34,
+   "db_ms": 26,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:datencenter,state:baustelle_delete_audit,state:dokumentregi · 11386 o · 8 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 5 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:dokumentregister+state:dokumentregister_zeiger+state:monatsabschluss+state:antraege+…(8)] · 23553 o · 13 ms · 200"
+   ]
+  },
+  {
+   "geste": "datencenter›zuklaeren (2e fois)",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 5,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:datencenter_zurueckstellungen?select=anomalie_id,bis,fakt,zustand&zustand=eq.aktiv · 2 o · 5 ms · 200"
+   ]
+  },
+  {
+   "geste": "ln (2e fois)",
+   "appels": 3,
+   "ko": 1,
+   "db_ms": 15,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:lnanfragen,state:monatsabschluss,state:lnklaerung,state:ln, · 954 o · 8 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:eventlog&version=neq.8 · 2 o · 4 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:lnanfragen+state:monatsabschluss+state:lnklaerung+state:dokumentationen] · 107 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "notation (2e fois)",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 5,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "POST rest:rpc/kv_tabellen_lesen [state:conf2] · 94 o · 5 ms · 200"
+   ]
+  },
+  {
+   "geste": "material (2e fois)",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 5,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:monatsabschluss · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:monatsabschluss] · 4 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "fuel (2e fois)",
+   "appels": 5,
+   "ko": 0,
+   "db_ms": 35,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=version,updated_at&key=eq.state:notifv2&value=not.is.null · 55 o · 22 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:nachfassen,state:durchfuehrung,state:fuelreq) · 2 o · 2 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:fuhrpark · 2 o · 2 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:durchfuehrung+state:fuelreq] · 49 o · 4 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:fuhrpark] · 4 o · 5 ms · 200"
+   ]
+  },
+  {
+   "geste": "showroom (2e fois)",
+   "appels": 19,
+   "ko": 5,
+   "db_ms": 58,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:warueck,state:planungsfaelle,state:erinner) · 2 o · 3 ms · 200",
+    "POST rest:rpc/alle_kanal_profil_lesen_schlank · 83 o · 3 ms · 200",
+    "POST rest:rpc/team_anforderungen_lesen · 60 o · 7 ms · 200",
+    "POST rest:rpc/team_eingaenge_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/dispo_team_konten · 1748 o · 2 ms · 200",
+    "POST rest:rpc/team_namen_lesen · 914 o · 3 ms · 200",
+    "POST rest:rpc/dispo_gruppe_seit_lesen · 1949 o · 4 ms · 200",
+    "POST rest:rpc/dispo_chat_termine_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/dispo_chat_angeheftet_lesen · 2 o · 3 ms · 200",
+    "POST rest:rpc/team_alle_zitate · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_alle_lesen · 55 o · 3 ms · 200",
+    "POST rest:rpc/team_alle_geburtstage_heute · 70 o · 3 ms · 200",
+    "POST rest:rpc/team_reaktionen_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_chat_merker_lesen · 2 o · 1 ms · 200",
+    "POST rest:rpc/team_chat_archiv_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/dispo_dm_stumm_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_bearbeitet_lesen · 2 o · 2 ms · 200",
+    "POST rest:rpc/team_gruppen_meine_schlank · 34 o · 8 ms · 200",
+    "POST rest:rpc/dispo_chat_umfragen_lesen · 2 o · 2 ms · 200"
+   ]
+  },
+  {
+   "geste": "durchfuehrung (2e fois)",
+   "appels": 2,
+   "ko": 1,
+   "db_ms": 8,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:zeitbefunde,state:anwesen,state:ist,state:durchfuehrung) · 540 o · 4 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:zeitbefunde+state:durchfuehrung] · 53 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "antr (2e fois)",
+   "appels": 2,
+   "ko": 23,
+   "db_ms": 13,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:buero,state:nachfassen,state:antraege,state:sonstige_antrae · 2 o · 4 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:antraege+state:sonstige_antraege+state:personalakte] · 23416 o · 9 ms · 200"
+   ]
+  },
+  {
+   "geste": "todos (2e fois)",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 6,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:koordination,state:fuelreq) · 2 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:fuelreq] · 22 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "unterkunft (2e fois)",
+   "appels": 5,
+   "ko": 1,
+   "db_ms": 23,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:lehren,state:unterkunft,state:unterkunft_zahlungen,state:di · 513 o · 7 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:fuhrpark · 2 o · 7 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:unterkunft+state:fahrgemeinschaften] · 57 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:fuhrpark] · 4 o · 2 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:eventlog&version=neq.8 · 2 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "fahrgemeinschaft (2e fois)",
+   "appels": 3,
+   "ko": 4,
+   "db_ms": 12,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:fahrgemeinschaft_papierkorb,state:fahrgemeinschaft_regeln,s · 2 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:fahrgemeinschaft_probleme+state:fuhrpark+state:fuelreq] · 83 o · 4 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:verwaltung] · 3809 o · 5 ms · 200"
+   ]
+  },
+  {
+   "geste": "stamm (2e fois)",
+   "appels": 5,
+   "ko": 106,
+   "db_ms": 22,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:rechte_katalog?select=recht,art,gruppe,label,erklaerung,standard,unentziehbar · 89997 o · 6 ms · 200",
+    "POST rest:rpc/c15_tuer_zu · 5 o · 2 ms · 200",
+    "POST rest:rpc/c15_tuer_zu · 5 o · 1 ms · 200",
+    "GET rest:rechte_katalog?select=recht,unentziehbar · 18542 o · 3 ms · 200",
+    "POST rest:rpc/kv_tabellen_lesen [state:fuelreq] · 104 o · 10 ms · 200"
+   ]
+  },
+  {
+   "geste": "abweichungen (2e fois)",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 6,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:nichtkonformitaeten · 2 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:nichtkonformitaeten] · 4 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "dokumentation (2e fois)",
+   "appels": 2,
+   "ko": 0,
+   "db_ms": 9,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:dokumentationen · 2 o · 5 ms · 200",
+    "POST rest:rpc/app_state_eigen_lesen [state:dokumentationen] · 4 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "verlauf (2e fois)",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 4,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:eventlog&version=neq.8 · 2 o · 4 ms · 200"
+   ]
+  },
+  {
+   "geste": "konto (2e fois)",
+   "appels": 1,
+   "ko": 0,
+   "db_ms": 3,
+   "doublons": [],
+   "n_plus_1": [],
+   "journal": [
+    "POST rest:rpc/push_abdeckung · 49 o · 3 ms · 200"
+   ]
+  },
+  {
+   "geste": "rechargement",
+   "appels": 125,
+   "ko": 10613,
+   "db_ms": 906,
+   "doublons": [
+    "5× GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null",
+    "2× GET rest:app_state?select=key,value,version,updated_at&key=in.(state:anwesen,state:antraege)",
+    "2× POST rest:rpc/app_state_eigen_viele_lesen [state:antraege]"
+   ],
+   "n_plus_1": [
+    "15× GET rest:app_state?select=key%2Cvalue%2Cversion%2Cupdated_at&key=in.… (14 arguments différents)",
+    "6× POST rest:rpc/app_state_eigen_viele_lesen (5 arguments différents)",
+    "87× POST rest:rpc/plan_woche_lesen (87 arguments différents)"
+   ],
+   "journal": [
+    "GET rest:rechte_katalog?select=recht&order=recht.asc&offset=0&limit=1000 · 10259 o · 5 ms · 200",
+    "GET rest:role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=0&limit=1000 · 61492 o · 8 ms · 200",
+    "GET rest:role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000 · 50191 o · 9 ms · 200",
+    "GET rest:profiles?select=role,drole,mitarbeiter_id,email,aktiv,droles&id=eq.00000000-0000-4000-8000-000000045058 · 131 o · 3 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(app:demoglobal,plan:index) · 2538 o · 3 ms · 200",
+    "GET rest:plan_wochen?select=tag,monday&kopf=not.is.null&deleted_at=is.null&order=monday.asc · 7870 o · 3 ms · 200",
+    "GET rest:app_config?select=key,value&key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung) · 406 o · 2 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,sta · 1531557 o · 34 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:16.03-22.03.26,plan:week:23.03-29.03.26,plan:week:30.03 · 158021 o · 47 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,stat · 2 o · 4 ms · 200",
+    "POST rest:rpc/plan_wochen_lesen · 120877 o · 143 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:antraege+state:conf2+state:dispoprofiles+state:durchfuehrung+…(5)] · 25662 o · 14 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [app:stammdaten] · 16282 o · 11 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:15.07-21.07.24,plan:week:22.07-28.07.24,plan:week:29.07 · 75241 o · 25 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 17 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 12 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 9 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 16 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 16 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 9 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 4 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:notation,state:nichtkonformitaeten,state:lnklaerung,state:w · 3833 o · 5 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(foto:d:p-rolle-teamleiter@bank.test) · 2 o · 2 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:brett,state:brettack,state:anschlaege,state:anschlag_lesung · 10617 o · 6 ms · 200",
+    "POST rest:rpc/dispo_gruppe_seit_lesen · 1949 o · 5 ms · 200",
+    "POST rest:rpc/dokumente_koepfe_stand_seit · 8234822 o · 66 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:ketten,state:projekte,plan:week:02.12-08.12.24,plan:week:09 · 75241 o · 19 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:notation+state:nichtkonformitaeten+state:lnklaerung+state:dokumentregister_zeiger+…(13)] · 4137 o · 12 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:eventlog · 3318 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "GET rest:app_state?select=value,version,updated_at&key=eq.state:hinweise · 138 o · 4 ms · 200",
+    "POST rest:rpc/app_state_praefix_lesen [state:eventlog_tag_] · 2 o · 2 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:21.04-27.04.25,plan:week:28.04-04.05.25,plan:week:05.05 · 75241 o · 27 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 6 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 5 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:anwesen,state:antraege) · 200 o · 4 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:08.09-14.09.25,plan:week:15.09-21.09.25,plan:week:22.09 · 75241 o · 18 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 4 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:antraege] · 23359 o · 8 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 3 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(plan:week:26.01-01.02.26,plan:week:02.02-08.02.26,plan:week:09.02 · 26335 o · 9 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 3 ms · 200",
+    "POST rest:rpc/plan_woche_lesen · 2860 o · 6 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:warueck,state:planungsfaelle,state:erinner,state:conf2) · 2 o · 1 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 5 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:conf2] · 20 o · 3 ms · 200",
+    "GET rest:app_state?select=key,value,version,updated_at&key=in.(state:anwesen,state:antraege) · 200 o · 6 ms · 200",
+    "POST rest:rpc/app_state_eigen_viele_lesen [state:antraege] · 23359 o · 12 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 4 ms · 200",
+    "GET rest:app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null · 56 o · 3 ms · 200"
+   ]
+  }
+ ],
+ "double_inconnu": []
+}

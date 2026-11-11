@@ -29,7 +29,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { bancStarten, appelBilanz, arg, mediane, pire, ohneHash, PASSWORT } from "./tl-l-banc.mjs";
 
-const PASSES = Number(arg("passes", 5));
+const PASSES = Number(arg("passes", 3));   // avenant 3 de la consigne : 3 passages
 const TAILLES = String(arg("tailles", "390x844@4,820x1180@1,1440x900@1")).split(",").map((s) => { const m = /^(\d+)x(\d+)@(\d+)$/.exec(s.trim()); return { breite: +m[1], hoehe: +m[2], cpu: +m[3], telefon: +m[1] < 600, nom: s.trim() }; });
 const FILTRE = arg("ecrans") ? new RegExp(arg("ecrans"), "i") : null;
 const ETIQUETTE = arg("etiquette", "lauf");
@@ -125,7 +125,7 @@ const menue = (page) => page.evaluate(() => [...document.querySelectorAll('nav.s
   log(`[tl-l] avant-passage fait (${b.appels.length} appels, non mesurés)`);
 }
 
-const aus = { poste: "M2.p-tl-l", etiquette: ETIQUETTE, train: arg("train", ""), tete: b.kopf, compte: KONTO, date: new Date().toISOString(), reseau: { rtt_ms: b.netz.rtt, octets_s: b.netz.bw, connexions: "6 par hôte (Chromium, HTTP/1.1)" },
+const aus = { poste: "M2.p-tl-l", etiquette: ETIQUETTE, train: arg("train", ""), tete: b.kopf, monde: b.monde ? { gonfle: "86 MA, 2 ans (INVENTÉ, taille réelle inconnue)", ...b.monde } : "petit monde de banc (welt.mjs)", compte: KONTO, date: new Date().toISOString(), reseau: { rtt_ms: b.netz.rtt, octets_s: b.netz.bw, connexions: "6 par hôte (Chromium, HTTP/1.1)" },
   passes: PASSES, methode: "médiane et pire de N passages ; utilisable = clic → dernière mutation du DOM avant 600 ms de calme", tailles: {} };
 
 for (const T of TAILLES) {

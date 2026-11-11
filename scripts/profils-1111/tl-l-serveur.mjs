@@ -137,7 +137,7 @@ const jeRpc = new Map();
 for (const g of gesten) for (const a of g.appels) if (a.pfad.startsWith("rest:rpc/")) { const e = jeRpc.get(a.pfad) || { n: 0, db: 0, max: 0, octets: 0 }; e.n++; e.db += a.db; e.max = Math.max(e.max, a.db); e.octets += a.octets; jeRpc.set(a.pfad, e); }
 const rpc = [...jeRpc.entries()].map(([p, e]) => ({ porte: p.slice(9), appels: e.n, db_ms_total: e.db, db_ms_max: e.max, ko_total: Math.round(e.octets / 1024) })).sort((x, y) => y.db_ms_total - x.db_ms_total);
 
-const aus = { poste: "M2.p-tl-l", etiquette: ETIQUETTE, train: arg("train", ""), tete: b.kopf, compte: KONTO, date: new Date().toISOString(),
+const aus = { poste: "M2.p-tl-l", etiquette: ETIQUETTE, train: arg("train", ""), tete: b.kopf, monde: b.monde ? { gonfle: "86 MA, 2 ans (INVENTÉ, taille réelle inconnue)", ...b.monde } : "petit monde de banc", compte: KONTO, date: new Date().toISOString(),
   resume: { gestes: parGeste.length, appels: parGeste.reduce((x, g) => x + g.appels, 0), formes_sql_table: explain.length,
     sans_index: explain.filter((e) => e.seq_scan_sans_index.length).length, select_etoile: explain.filter((e) => e.select_etoile).length },
   explain, rpc: rpc.slice(0, 25), gestes: parGeste, double_inconnu: b.rest.fremd.slice(0, 12) };

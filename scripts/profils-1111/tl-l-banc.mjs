@@ -56,11 +56,12 @@ export function bauen(dist = path.resolve(arg("dist", process.env.TL_L_DIST || p
   // Le build se refait quand les SOURCES de l'app changent (pas à chaque commit de rapport).
   const quelle = execSync("git rev-parse HEAD:src HEAD:public HEAD:index.html HEAD:vite.config.js HEAD:package-lock.json", { cwd: ROOT, encoding: "utf8" }).trim().split("\n").join("+");
   const da = fs.existsSync(marke) ? JSON.parse(fs.readFileSync(marke, "utf8")) : null;
-  if (!flag("neu-bauen") && da && da.quelle === quelle && da.api === API && fs.existsSync(path.join(dist, "index.html"))) return { dist, kopf };
+  const extra = process.env.TL_L_BUILD_ARGS || "";   // ex. « --minify false » pour un profil CPU lisible (sonde tl-l-profil.mjs)
+  if (!flag("neu-bauen") && da && da.quelle === quelle && da.api === API && (da.extra || "") === extra && fs.existsSync(path.join(dist, "index.html"))) return { dist, kopf };
   console.error(`[tl-l] vite build → ${dist} (@${kopf.slice(0, 10)})`);
-  execSync(`npx vite build --outDir ${JSON.stringify(dist)} --emptyOutDir --logLevel error`, { cwd: ROOT, stdio: ["ignore", "ignore", "ignore"],
+  execSync(`npx vite build --outDir ${JSON.stringify(dist)} --emptyOutDir --logLevel error ${extra}`, { cwd: ROOT, stdio: ["ignore", "ignore", "ignore"],
     env: { ...process.env, VITE_SUPABASE_URL_STAGING: API, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
-  fs.writeFileSync(marke, JSON.stringify({ kopf, quelle, api: API }));
+  fs.writeFileSync(marke, JSON.stringify({ kopf, quelle, api: API, extra }));
   return { dist, kopf };
 }
 
@@ -77,14 +78,58 @@ export const ohneHash = (f) => f.replace(/-[A-Za-z0-9_-]{8}(\.[a-z0-9.]+)$/, "$1
 const schlaf = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Monde + deux serveurs locaux + Chromium. */
-export async function bancStarten({ rtt = Number(arg("rtt", 250)), bw = Number(arg("bw", 2e6)), log = () => {} } = {}) {
+// Repris tel quel de scripts/profils-1111/ma-l-banc.mjs (M2.p-ma-l, branche m2/p-ma-l-1111) : même jeu gonflé pour tous les profils.
+/**
+ * LE JEU GONFLÉ (avenant 2 de la consigne, 11.11) : 86 Mitarbeiter, 2 ans de données. INVENTÉ — la taille réelle de la
+ * prod est INCONNUE (elle ne se lit pas). Fait ici, pas dans welt.mjs :
+ *   · 86 MA : `weltBauen({ ma: 86 })` (option existante du monde) ;
+ *   · semaines : une par lundi depuis 2 ans jusqu'à la dernière du monde (copie de la semaine modèle), en KV et en
+ *     tables par la vraie RPC `plan_woche_schreiben` (compte master), `plan:index` complété ;
+ *   · chaque état `state:*` qui est une LISTE d'objets à `id` est répété `facteur` fois (ids suffixés) : demandes,
+ *     messages, confirmations… grossissent comme après deux ans d'usage.
+ */
+export async function gonfler(db, KONTEN_, { ans = 2, facteur = 20, log = () => {} } = {}) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const wTag = (m) => { const so = new Date(m.getTime() + 6 * 86400000); return `${pad(m.getUTCDate())}.${pad(m.getUTCMonth() + 1)}-${pad(so.getUTCDate())}.${pad(so.getUTCMonth() + 1)}.${String(so.getUTCFullYear()).slice(2)}`; };
+  const idx = JSON.parse((await db.query("select value from public.app_state where key = 'plan:index'")).rows[0].value);
+  const vorlage = JSON.parse((await db.query("select value from public.app_state where key = $1", ["plan:week:" + idx[idx.length - 1]])).rows[0].value);
+  const erste = new Date(JSON.parse((await db.query("select value from public.app_state where key = $1", ["plan:week:" + idx[0]])).rows[0].value).monday);
+  const master = KONTEN_.find((k) => k.drole === "master");
+  const neu = [];
+  for (let i = ans * 52; i >= 1; i--) {
+    const m = new Date(erste.getTime() - i * 7 * 86400000); const tag = wTag(m); if (idx.includes(tag)) continue; neu.push(tag);
+    const w = { ...vorlage, tag, monday: m.toISOString() };
+    await db.query("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", ["plan:week:" + tag, JSON.stringify(w)]);
+    await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: master.id, role: "authenticated" })]);
+    await db.exec("set role authenticated");
+    try { await db.query("select public.plan_woche_schreiben($1, $2::jsonb, null)", [tag, JSON.stringify(w)]); } catch { /* la copie KV suffit à la lecture du MA */ }
+    finally { await db.exec("reset role"); await db.query("select set_config('request.jwt.claims', '', false)"); }
+  }
+  await db.query("update public.app_state set value = $1, version = version + 1 where key = 'plan:index'", [JSON.stringify([...neu, ...idx])]);
+  let listen = 0;
+  await db.exec("set session_replication_role = replica");   // monde du banc seulement : pas de garde ni de miroir pendant le gonflage
+  try {
+    for (const z of (await db.query("select key, value from public.app_state where key like 'state:%' and key <> 'state:dokumente'")).rows) {
+      let v; try { v = typeof z.value === "string" ? JSON.parse(z.value) : z.value; } catch { continue; }
+      if (!Array.isArray(v) || !v.length || v.length > 2000 || !v.every((x) => x && typeof x === "object" && "id" in x)) continue;
+      const gross = []; for (let f = 0; f < facteur; f++) for (const x of v) gross.push(f ? { ...x, id: `${x.id}-g${f}` } : x);
+      await db.query("update public.app_state set value = $1, version = version + 1 where key = $2", [JSON.stringify(gross), z.key]); listen++;
+    }
+  } finally { await db.exec("set session_replication_role = origin"); }
+  const n = (await db.query("select count(*)::int n, sum(octet_length(value))::bigint b from public.app_state")).rows[0];
+  log(`gonflé : +${neu.length} semaines (${neu[0]} … ), ${listen} listes ×${facteur} — app_state ${n.n} clés, ${(Number(n.b) / 1e6).toFixed(1)} Mo (INVENTÉ, taille réelle inconnue)`);
+  return { semaines: neu.length, listes: listen, cles: n.n, mo: +(Number(n.b) / 1e6).toFixed(1) };
+}
+
+export async function bancStarten({ rtt = Number(arg("rtt", 250)), bw = Number(arg("bw", 2e6)), gonfle = flag("gonfle"), log = () => {} } = {}) {
   process.env.TZ = "UTC";   // welt.mjs pose ses semaines en heure locale (remarque des parcours 001/012)
   const { dist, kopf } = bauen();
   const { weltBauen, KONTEN } = await import(path.join(ROOT, "scripts/r33/boot-bank/welt.mjs"));
   const { PgRest } = await import(path.join(ROOT, "scripts/r33/boot-bank/pgrest.mjs"));
   const { chromium } = require("playwright");
   const { WebSocketServer } = require("ws");
-  const { db } = await weltBauen({ log: (s) => log("[welt] " + s) });
+  const { db } = await weltBauen({ log: (s) => log("[welt] " + s), ma: gonfle ? 86 : 0 });
+  const monde = gonfle ? await gonfler(db, KONTEN, { log: (s) => log("[welt] " + s) }) : null;
   const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
   const rest = new PgRest(db, nutzer);
   const netz = { rtt, bw };
@@ -92,6 +137,8 @@ export async function bancStarten({ rtt = Number(arg("rtt", 250)), bw = Number(a
   // --- les fichiers de l'app, gzip en mémoire, en-têtes de cache comme public/_headers ---
   const cache = new Map();
   const lies = (f) => { if (!cache.has(f)) { const roh = fs.readFileSync(f); cache.set(f, { roh, gz: GZIP.has(path.extname(f)) ? zlib.gzipSync(roh) : null }); } return cache.get(f); };
+  // précompression au départ : sinon le 1er passage « à froid » paie le gzip du serveur de banc (≈ 1,5 s mesurées le 11.11)
+  for (const d of [dist, path.join(dist, "assets"), path.join(dist, "fonts")]) if (fs.existsSync(d)) for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isFile()) lies(p); }
   const statik = [];   // { t, pfad, octets }
   let offen = 0;       // requêtes en vol (fichiers + API)
   const appServer = http.createServer(async (req, res) => {
@@ -215,7 +262,7 @@ export async function bancStarten({ rtt = Number(arg("rtt", 250)), bw = Number(a
 
   async function schliessen() { await browser.close().catch(() => {}); wss.close(); await new Promise((r) => appServer.close(r)); apiServer.closeAllConnections?.(); await new Promise((r) => apiServer.close(r)); await db.close().catch(() => {}); }
 
-  return { APP, API, dist, kopf, db, rest, KONTEN, netz, appels, statik, kontext, ruhe, ressourcen, zustand, schliessen, chunks: chunkTafel(dist) };
+  return { APP, API, dist, kopf, db, monde, rest, KONTEN, netz, appels, statik, kontext, ruhe, ressourcen, zustand, schliessen, chunks: chunkTafel(dist) };
 }
 
 /** Résume un lot d'appels du journal : nombre, octets, doublons exacts, vagues en cascade. */
