@@ -43,7 +43,7 @@ import { verlaufRepository } from "../repository.js";
 // 05.09.2026 (KONF2) · S18 — le fichier CSV : l'en-tête, l'ORDRE DU TEMPS et
 // la colonne « Richtigstellung ». Sorti de l'écran pour qu'un banc puisse
 // enfin le RECOMPTER, et non le lire dans le code source.
-import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk } from "../csv.js"; import { csvMitBom } from "../../../lib/export/brand.js"; import { heuteZahl, bereichsWahl, ohneDoppelte, zeilenSchluessel, msBisBerlinMitternacht } from "../sicht.js";
+import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk, verlaufCsvDatei } from "../csv.js"; import { heuteZahl, bereichsWahl, ohneDoppelte, zeilenSchluessel, msBisBerlinMitternacht } from "../sicht.js";
 // 06.09.2026 · DÉCISION 42 — le grand chiffre de la tuile, et le drapeau de
 // la fenêtre pleine : « 500+ », jamais un nombre figé qui se lit comme un total.
 import { eintraegeZahl, nullVermerk, fensterVoll } from "../zaehler.js";
@@ -391,14 +391,14 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // et dans son NOM, et sans filtre il ne bouge pas d'un octet.
   const csvExport = () => {
     const vmk = teilweiseVermerk(gefiltert.length, quelle.length, tt);
-    downloadText(verlaufCsvDateiname(heuteIso(), gefiltert.length, quelle.length),
-      csvMitBom("Verlauf.csv", verlaufCsvText(gefiltert, (e) => [
+    const datei = verlaufCsvDatei(verlaufCsvDateiname(heuteIso(), gefiltert.length, quelle.length),
+      verlaufCsvText(gefiltert, (e) => [
         berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
         [werName(personText(e.akteur)), werMail(personText(e.akteur))].filter(Boolean).join(" · "), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",   // 050-F6 : le NOM comme à l'écran (wer.js), l'adresse seule suit en second
         personText(e.vorher), personText(e.nachher), personText(e.grund),
         // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
         bezugText(e),
-      ], quelle.length)), "text/csv;charset=utf-8");   // mod-verlauf 11.11 : Excel ne lit l'UTF-8 qu'avec BOM (règle R34, brand.js#csvMitBom) — sans lui « Einträge » sortait « EintrÃ¤ge »
+      ], quelle.length)); downloadText(datei.name, datei.inhalt, datei.typ);   // P100-03 : csv.js#verlaufCsvDatei (BOM + text/csv) · mod-verlauf 11.11 : Excel ne lit l'UTF-8 qu'avec BOM (règle R34, brand.js#csvMitBom) — sans lui « Einträge » sortait « EintrÃ¤ge »
     // L'homme qui vient de cliquer l'apprend AVANT d'envoyer le fichier —
     // dans SA langue, elle (le fichier, lui, est une pièce d'archive).
     toast && toast("✓ " + tt("Verlauf exportiert") + (vmk ? " · " + vmk : ""));
