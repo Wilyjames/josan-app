@@ -11,7 +11,7 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { STEUER_WORT, SCHRITT_WORT, STAND_WORT, fehlerText, SCHIRM_WORT, ZURUECK_WORT } from "../wortlaut.js";
+import { STEUER_WORT, SCHRITT_WORT, STAND_WORT, fehlerText, SCHIRM_WORT, ZURUECK_WORT, ABGEBROCHEN_WEITER } from "../wortlaut.js";
 import { darfKetteSteuern, ketteAbbrechbar, schrittWiederholbarAnzeige } from "../steuerung.js";
 import { definitionVon } from "../../../lib/ketten/repository.js";
 
@@ -27,6 +27,7 @@ export function KetteAbbrechen({ kette = null, drole = null, laeuft = false, onA
         <div className="kf-item-g">{tt(STEUER_WORT.abgebrochen)}</div>
         {!!a.von && <div className="kf-item-g">{tt(STEUER_WORT.abgebrochenVon)}: {a.von}</div>}
         {!!a.grund && <div className="kf-item-g">{tt(STEUER_WORT.abgebrochenGrund)}: {a.grund}</div>}
+        <div className="kf-item-g" data-anker="kette.abgebrochen-weiter">{tt(ABGEBROCHEN_WEITER)}</div>
       </div>);
   }
   if (typeof onAbbrechen !== "function" || !darfKetteSteuern(drole) || !ketteAbbrechbar(kette)) return null;

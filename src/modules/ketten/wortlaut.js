@@ -282,3 +282,8 @@ export const ZURUECK_WORT = Object.freeze({
   grundFehlt: "Ohne Grund wird nichts zurückgenommen.",
   ja: "Ja, zurückziehen",
 });
+
+// 11.11.2026 · revue (D-1, TRANCHÉ) : une chaîne interrompue le reste (son
+// identifiant est celui de sa Schicht ou de son Akte) ; l'écran le DIT, et
+// dit où finir le travail, au lieu de laisser croire à un oubli de bouton.
+export const ABGEBROCHEN_WEITER = "Eine abgebrochene Kette wird nicht wieder geöffnet. Was noch fehlt, bitte direkt im zuständigen Bereich erledigen, zum Beispiel im Wochenplan.";

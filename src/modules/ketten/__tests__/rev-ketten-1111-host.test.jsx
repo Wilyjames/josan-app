@@ -199,3 +199,27 @@ describe("rev-ketten ② D-2 TRANCHÉ : « Zurückziehen » demande son oui et s
     expect(schirm(t).kette.schritte.find((s) => s.code === "plan_ersetzen").stand).toBe("erledigt");
   });
 });
+
+describe("rev-ketten ③ D-1 TRANCHÉ : la chaîne interrompue dit qu'elle ne se rouvre pas", () => {
+  it("après « Kette abbrechen » par l'hôte : la mention, la phrase « nicht wieder geöffnet », et aucun geste", async () => {
+    const { ABGEBROCHEN_WEITER } = await import("../wortlaut.js");
+    const { KetteAbbrechen } = await import("../components/KetteSteuerung.jsx");
+    const { KETTEN_ABGEBROCHEN_WEITER_ANKER } = await import("../anker.js");
+    rendre(props()); await ruhe();
+    await schirm(rendre(props())).onErsatzWaehlen("Adel Muster"); await ruhe();
+    await schirm(rendre(props())).onJa("plan_ersetzen"); await ruhe();
+    const ab = trouve(rendre(props()), (n) => n.type === KetteAbbrechen).props;
+    expect(await ab.onAbbrechen("Schicht entfällt")).toBe(true); await ruhe();
+    const t = rendre(props());
+    const kette = schirm(t).kette;
+    expect(kette.abgebrochen && kette.abgebrochen.grund).toBe("Schicht entfällt");
+    H.st = [];
+    const bloc = klein(KetteAbbrechen, { kette, drole: DROLE, onAbbrechen: () => true });
+    const w = anker(bloc, KETTEN_ABGEBROCHEN_WEITER_ANKER);
+    expect(w, "la phrase est posée").toBeTruthy();
+    expect(kinder(w).join("")).toBe(ABGEBROCHEN_WEITER);
+    expect(/[0-9]/.test(ABGEBROCHEN_WEITER), "aucun chiffre dans la phrase").toBe(false);
+    for (const g of ["onJa", "onStart", "onSchrittAusfuehren", "onSchrittZurueckziehen", "onErsatzWaehlen"])
+      expect(schirm(t)[g], g).toBeFalsy();
+  });
+});

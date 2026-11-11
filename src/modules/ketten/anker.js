@@ -114,4 +114,6 @@ export const KETTEN_WIEDERHOLEN_ANKER = "kette.wiederholen-";
 export const KETTEN_ZURUECK_ANKER = Object.freeze([
   "kette.zurueckziehen-grund", "kette.zurueckziehen-bestaetigen", "kette.zurueckziehen-abbrechen",
 ]);
+// 11.11.2026 · revue (D-1) : la phrase « ne se rouvre pas » sous une chaîne interrompue.
+export const KETTEN_ABGEBROCHEN_WEITER_ANKER = "kette.abgebrochen-weiter";
 export const KETTEN_ZURUECK_KNOPF_ANKER = "kette.zurueckziehen-";
