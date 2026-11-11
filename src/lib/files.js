@@ -200,7 +200,7 @@ export async function dateiEntfernen(id){
     // objets `{id,name}` selon les époques, les deux formes s'effacent.
     const bleibt=idx.filter((z)=>fileindexIds([z])[0]!==dateiId);
     if(bleibt.length===idx.length)return false;
-    await sSet(FILEINDEX_KEY,bleibt);
+    try{await sSet(FILEINDEX_KEY,bleibt);}catch(err){console.warn("[files] Dateiindex-Zeile bleibt (Schreibrecht/Netz):",dateiId,err&&(err.code||err.status),err&&err.message);return false;}   // L-REFUS-2 · P002-5 (11.11) : le serveur n'autorise au Mitarbeiter que l'AJOUT à state:fileindex (forme « anhaengen » de app_state_eigen_schreiben → 42501 « bestehende Einträge werden nicht entfernt ») ; le binaire est déjà parti : la ligne restée seule se voit (fileindexZeilenPruefen) et se répare — l'effacement n'échoue pas pour elle (zeile:false), sinon l'entrée LN restait « hochgeladen ✓ » sur un fichier vide
     return true;
   });
   return{datei:kopf?kopf.da:!!(vorher&&vorher.data),zeile};
