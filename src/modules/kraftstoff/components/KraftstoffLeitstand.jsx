@@ -15,6 +15,7 @@ import { tt } from "../../../i18n.js"; import { euro as euroText } from "../../.
 import { sGet } from "../../../lib/storage.js";
 import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js";
 import { useLeitstand, useFahrzeuge, VERBRAUCH_REGELN_QK } from "../hooks.js";
+import KraftstoffPostfach from "./KraftstoffPostfach.jsx";   // BA-05 E-01 : Wortlaut 523 ③
 import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
 import LeitstandBelege from "./LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
@@ -88,16 +89,17 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
     return !!(rec && rec.status === "nicht_durchgefuehrt");
   };
   // Wortlaut 23.07 (8) : cas de remboursement détectés + offene
-  const rueckOffen = rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht }).length
+  const rueckFaelle = rueckzahlungsFaelle({ anfragen: lt.anfragen, weeks, rueckzahlungen: lt.rueckzahlungen, durchfuehrungNicht });   // BA-05 E-01 : lu une fois, pour le compteur et le Postfach
+  const rueckOffen = rueckFaelle.length
     + (lt.rueckzahlungen || []).filter((r) => r.status === "offen").length;
   const offen = lt.anfragen.filter((a) => a.status === "eingereicht").length;
   const zuPruefen = lt.anfragen.filter((a) => a.beleg && a.beleg.status === "eingereicht").length;
   const fehlt = lt.anfragen.filter((a) => a.beleg && a.beleg.status === "fehlt").length;
   // Badge Zuordnung : Tankbelege qui attendent une décision (offen ou auto-Vorschlag).
-  const offeneZuordnung = kannZuordnen
+  const zuordnungListe = kannZuordnen
     ? tankbelegeLeitstand({ anfragen: lt.anfragen, zuordnung: zuordnung || {}, kaesten: kaesten || [] })
-        .filter((t) => t.status === "offen" || t.status === "auto").length
-    : 0;
+    : null;   // BA-05 E-01 : sans le droit de Zuordnung, le Postfach dit « nicht geladen »
+  const offeneZuordnung = zuordnungListe ? zuordnungListe.filter((t) => t.status === "offen" || t.status === "auto").length : 0;
 
   return (
     <div className="kf-lt" data-kf-zentrale="ja" data-kf-gruppe={bereichVonSeg(KF_BEREICHE, seg, "eingang")}><ModulKopf anker="kraftstoff" ueber={tt("Kraftstoff")} titel="Kraftstoff" satz={leitstandKopfSatz({ offen, belege: zuPruefen + fehlt, zuordnung: offeneZuordnung, rueck: rueckOffen }, tt)} kennzahl={{ wert: offen + zuPruefen + fehlt + offeneZuordnung + rueckOffen, label: "offen" }} aktionen={[offen > 0 && { text: `${offen} ${tt(offen === 1 ? "Anfrage prüfen" : "Anfragen prüfen")} →`, onClick: () => setSeg("anfragen"), anker: "kraftstoff.kopf-anfragen" }, (zuPruefen + fehlt) > 0 && { text: tt("Belege prüfen"), art: "ghost", onClick: () => setSeg("belege"), anker: "kraftstoff.kopf-belege" }, rueckOffen > 0 && { text: tt("Rückzahlungen"), art: "ghost", onClick: () => setSeg("rueck"), anker: "kraftstoff.kopf-rueck" }]} /><ModulBereiche anker="kraftstoff" bereiche={KF_BEREICHE} aktiv={bereichVonSeg(KF_BEREICHE, seg, "eingang")} zahlen={{ eingang: offen, belege: zuPruefen + fehlt + offeneZuordnung + rueckOffen }} da={(x) => x !== "zuordnung" || kannZuordnen} onWahl={setSeg} reiterLabel={KF_REITER_LABEL} /><SucheKopf modulId="kraftstoff" quellen={suchQuellen} views={["fuel"]} view="fuel" beimZiel={(z) => { if (z && z.extra && z.extra.seg) setSeg(z.extra.seg); }} label={tt("Kraftstoff durchsuchen")} platzhalter={tt("Mitarbeiter, Baustelle, Kennzeichen oder Status suchen")} kurz={tt("Kraftstoff durchsuchen")} />
@@ -135,7 +137,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           en tete, sans ouvrir le volet. Rien n est bloque. */}
       <VerbrauchAlarm lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL}
         onOeffnen={() => setSeg("verbrauch")} /><LeitstandDoppelbelege wer={wer} drole={drole} schreibRechte={schreibRechte} toast={toast} />{/* 27.10.2026 (R3.2) : les Belege refusés comme doublons, et la décision du Kraftstoff-Manager */} {ar && <KraftstoffMaEingang eintraege={ar.maAnfragen} titel={maEingangTitel(ar.maAnfragen)} leer="Keine neue Kraftstoff-Anfrage und kein neuer Beleg von Mitarbeitern." />}
-      <div className="seg2 wide no-print kf-reiter" role="tablist"> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-ausgabe-rueckgabe" aria-selected={seg === "ar"} onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>
+      <div className="seg2 wide no-print kf-reiter" role="tablist"> <button className={seg === "postfach" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-postfach" aria-selected={seg === "postfach"} onClick={() => setSeg("postfach")}>📥 {tt("Postfach")}</button> <button className={seg === "ar" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-ausgabe-rueckgabe" aria-selected={seg === "ar"} onClick={() => setSeg("ar")}>⇄ {tt("Ausgabe · Rückgabe")}</button>
         <button className={seg === "anfragen" ? "on" : ""} data-gruppe="eingang" role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>
         <button className={seg === "belege" ? "on" : ""} data-gruppe="belege" role="tab" data-anker="kraftstoff.reiter-belege" aria-selected={seg === "belege"}
@@ -152,6 +154,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         <button className={seg === "bericht" ? "on" : ""} data-gruppe="analyse" role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button><button className={seg === "einstellungen" ? "on" : ""} data-gruppe="einstellungen" role="tab" data-anker="kraftstoff.reiter-einstellungen" aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>⚙ {tt("Einstellungen")}</button>
       </div>
+      {seg === "postfach" && <KraftstoffPostfach anfragen={lt.anfragen} laedt={lt.laedt} zuordnungListe={zuordnungListe} rueckFaelle={rueckFaelle} rueckzahlungen={lt.rueckzahlungen || []} onOeffnen={setSeg} />}
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
         schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} schwelleProzent={qRegeln.data ? qRegeln.data.schwelleProzent : null} schwelleBereit={qRegeln.isSuccess} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
