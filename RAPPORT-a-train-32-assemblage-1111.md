@@ -101,3 +101,27 @@ Aucun numéro en double dans supabase/migrations.
 ## 6. Contrôles sur la tête 9a4321af1d
 Chaîne 0 partout · porte liens --plan --controle 0 · porte refus-motif-leer 0 · build 0 · imports relatifs vers un fichier absent : 0 de plus que la base prod (les 7 écarts relevés sont des chemins node_modules ou des chaînes dans des tests).
 Banc : le bloc 1 touche `src/lib/storage.js`, importé par 4840 fichiers de test : le banc ciblé + voisins = la suite entière. Je la joue sur la tête finale, puis j'attribue chaque rouge en rejouant son fichier sur la base prod et sur les têtes de bloc.
+
+---
+# 32a — LE TRAIN DES MIGRATIONS (ordres du chef 11:37Z–12:21Z) — état à 12:32Z
+
+Base : express 31b @05b3aff10f puis express 31c @e7cd763130 fusionnés (registre en union ; artefacts de chaîne refabriqués). PapierkorbAnsicht.jsx et namenUmhaengen.js : non touchés.
+
+## Fondus en plus du §1
+lot-h c7a39fe284 (par-dessus e6b35ddcbc) · lot J 6694c0ac46 (109000/109100 ; banc d'écriture AUS geld-sicht-schreiben-aus présent) · q-waechter a371baaf53 puis cfb29a46e1 (400100) · F-L2-2 d4932a3198 · s-paie 11a953dc31 ENTIÈRE (420000–420500 ; **420400 dans l'arbre, NON POSÉE, ausstehend**) · lot K 6d91663a32 · c-lohn1 2d705de621 · c-zeit zeitbefund 8493f36788 + abwesenheit 08da35be8b · u-styles cee1838476 · u-app2 542ef679b8 (contenu vérifié : 79 fichiers = sa tête, sauf les artefacts de chaîne et ma-responsiv.css, auquel l'express 31b ajoute ses règles ; App.jsx 48+/48−) · l-supakv 184d69874f (400300). Aucun conflit sur App.jsx ou styles.js.
+
+## Sortis (un wagon qui rougit un banc sort ; bisect sur les têtes de bloc, codes nus)
+- **s-flotte** 58d0048529 : rechte/zurueck-auf-27-10 ③ (spec de state:fuelreq changée par 422100 ; b4b5a51002 vert → 6139a31c10 rouge). Et 422000 refuse de s'installer quand lot J 109000 a déjà posé state:material dans la lesematrix (« relire avant de poser ») : 25 bancs rouges, collision à trancher par les deux auteurs.
+- **rev-fuhrpark** 24cf919747 (308000) : zurueck-auf-27-10 ①–⑨ « Gegenprobe nicht leer » (99847a764e vert-③ → c55e52498b).
+- **s-realtime** 75f173ee5a (426000/426200) : 426000 pose trg_99z_app_state_stempel ; c-eventlog ⑤ ne le nomme pas. trg_99 n'est à nommer que si la tête neuve de s-chantier a85c68e0b7 entre (ordre du chef).
+- **lot L** 730ac9c265 : sorti par décision du chef (12:13Z ; A.mig : 111000 retire un droit sans interrupteur). Avant cela, il rougissait aussi w4 (catalogue), l2 ①②④⑥ et l9-l15 ② sur l'arbre fusionné. Sa sortie a remis notify/index.ts à la version s-edge seule (le filtre glocke_fremde_fest part avec lui).
+- **lot-d** ae368f2b0b : 104000 ne porte pas la classe de kv_feld_merge_regeln / _hinweise dans tabellen_klassen (règle du chef).
+- **rev-verlauf** : w4 rouge sans lot L (304200 → verlauf_med_verdeckt). Il part au 32b.
+- **lot G** f7edf0aeb5 : conflits de code (src/lib/storage.js, src/supabase.js) contre la tête. Il n'est pas propre à 12:35Z, donc pas de 32a.
+- Pas reçu ou non fondu : s-chantier a85c68e0b7 (en attente du vert d'A.mig), r28 neuf, les têtes M2 du bus …yurr (non lu : j'ai gardé les têtes A.file §34 pour s-droits, s-edge, s-komm, s-index, s-chantier).
+
+## Acte de registre
+hygiene-base/c-eventlog ⑤ : trg_17_unterkunft_monat_garde nommé, 72 → 73 (ordre du chef 12:21Z ; 421600 entre, A.mig vert). 187 lignes avant comme après.
+
+## Migrations NEUVES dans l'arbre (contre e7cd763130) — aucune posée par moi
+109000, 109100 (lot J) · 301000 (lot-h) · 302000, 419120 (r27) · 303000 (rev-rechte) · 305000 (r28) · 306000, 306100 (rev-ln) · 400100 (q-waechter) · 400300 (l-supakv) · 419500 (F-L2-2) · 420000, 420100, 420200, 420300, **420400 (NON POSÉE)**, 420500 (s-paie) · 421100–421600 (s-chantier) · 423000, 423010, 423020, 423021, 423030, 423100, 423110, 423120, 423130, 423200, **423210 (ne pas poser : renommage porteur)**, 423220, 423300 (s-komm) · 424000–424300 (s-droits) · 425000–425300 (s-index) · 427000, 427100 (s-edge). 47 au total, aucun numéro en double. 308000, 422*, 426*, 104*, 111*, 304* : hors de l'arbre.
