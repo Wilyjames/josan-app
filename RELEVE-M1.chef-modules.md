@@ -1,0 +1,35 @@
+# RELÈVE M1.chef-modules (PROTOCOLE §8) — 11.11
+Chef : session_013TyqLHN5rozDH8MhEVjt4J (Opus 5.5), remplace session_013TyqLJGuMDLy2HRZYdCnDe (échoué pendant l'arrêt de 03:58–08:30Z, sans relève écrite).
+Quota : 3 fenêtres vivantes à la fois (plafond du compte M1 : 15). Battement : send_later 10 min « Bus M1.chef-modules 10 min ».
+
+## Fenêtres (fenêtre → ancienne session → branche(s) → tête origin → point d'arrêt → fautes non traitées → niveau → état)
+| fenêtre | ancienne session | branche(s) | tête | point d'arrêt | fautes non traitées | niveau | état |
+|---|---|---|---|---|---|---|---|
+| M1.t-dispoteam | …LFEWQT8LozSkZhpfF9 (archivée) | m1/t-dispoteam-hotfix-1111 ; a/rev-dispoteam-1111 | b8531bcfd9 ; 9101e07cdc | hotfix : rien corrigé, outil de captures prêt ; suite points 1→4 + TeamAufgaben.jsx:52 | 12 (05oy, 49lr, mcvh, 9yqi, e8tj, 6hw7, 8j8c, ed8j, 5xhj, 3r0q, n2g0, 0bgk) | SENSIBLE | ROUVERTE 08:53Z session_013TyqLESZR3YmNmdTD6kKdK (Opus 5.5) |
+| M1.c-divers2 | …LGgLw8ekgXtn6oHh92 (archivée) | a/rev-{pwa 95de7f3adf, diagnose-demo 9a1a029c01, phasec 791699374e, navigation 69359e10e1, gemeinsam d26b065875, erfahrung 89779c0193, anforderungen 642abf7c94, anschlaege 5c00910040, notation e178855386}-1111 | voir colonne branche | 9 branches vertes, 0 derrière le train, aucun RENDU envoyé | 5 (h8gd boot-wache, u62l, dur6, j2yt, x26l) | SENSIBLE (boot-wache hors ligne) | ROUVERTE 08:55Z session_013TyqLHMg47wEo8HEBgGG4s (Opus 5.5) ; 9 wagons rendus par le chef |
+| M1.c-lohn1 | …LJb7yJnVdDJBZRzyww | m1/c-lohn1-1111 | 00553d4287 | sauvegarde demandée 08:45Z | 8 | SENSIBLE | en attente |
+| M1.c-lohn2 | …LFr6npNUWhgw8i72fx | m1/c-lohn2-1111 | e82186615f | sauvegarde demandée 08:45Z | 2 | SENSIBLE | en attente |
+| M1.c-material | …LECAEPKxTdGjJ8udA3 | m1/c-material-1111 | 27c628f38c | sauvegarde demandée 08:45Z | 5 | SENSIBLE | en attente |
+| M1.c-kraft | …LEXECp6tBoPRzm58Ja | m1/c-kraft-1111 | fb8943d069 (wagon 70847ab99 rendu) | — | 9 | SENSIBLE | à sauvegarder |
+| M1.c-zeit | …LGtVBQGtixVfyJr1sB | a/rev-zeitbefund-1111, a/rev-abwesenheit-1111 | 609b7bfd69, a9e0905ca9 | — | 5 (+ P025-F7 o6tj à la boîte du chef) | SENSIBLE | à sauvegarder |
+| M1.c-antraege | …LH6zWWRgkeyyMmRiBz | m1/c-antraege-1111, a/rev-bestaetigung-1111 | 1a7c31dcf5, 931156d66d | — | 9 | SENSIBLE | à sauvegarder |
+| M1.t-serveur | …LGpECmg1tYHEjgVguG | m1/t-serveur-1111 | ada23df29e | — | 0 | SENSIBLE | à sauvegarder |
+| M1.c-components | …LEa7qcU2kUgkHBRZPp | a/rev-components-1111 | 3a6ab7a8ea | — | 11 | SENSIBLE (P060-F1) | à sauvegarder |
+| M1.c-flotte | …LENrRGnpGKC6RUisru | a/rev-fuhrpark-1111, a/rev-fahrgemeinschaft-1111 | 0d1e9b4dda, 0fad43a98e | — | 13 | MOINS SENSIBLE (masque € derrière AUS : SENSIBLE) | à sauvegarder |
+| M1.c-durch | …LG6m6DoJceZyakxnqQ | a/rev-{durchfuehrung ff9b1d5d3d, abschluss be812ca0f5, verlauf f8dad9fd57, ketten 8a7c859063, pflichten 3457393dda}-1111 | — | — | 10 | SENSIBLE (verlauf lohnsatz) | à sauvegarder |
+| M1.c-stat | …LJ137QCYMVsuU4JoUK | a/rev-statistik-1111 | 347b404703 | — | 5 | MOINS SENSIBLE | à sauvegarder |
+| M1.c-projekte | …LExtYE6onUMCi3v7rR | a/rev-projekte-1111, a/rev-dokumentation-1111 | 9f392592fa, c4415be2c0 | — | 8 | MOINS SENSIBLE | à sauvegarder |
+| M1.c-einsatz | …LGFSUprZvSiM1SjyMZ | a/rev-einsatzsteuerung-1111 | c517120a08 | — | 3 | MOINS SENSIBLE | à sauvegarder |
+| M1.c-ma1 | …LGFQzwH6A4wx744HUD | a/rev-maheute 4f… , matabbar 8ea868ba3b, mab3 4f7e72ad9d | — | — | 1 | MOINS SENSIBLE | à sauvegarder |
+| M1.c-ma2 | …LH6k8TgzhDZ7vRk3Uo | a/rev-ma-design a1d601ee4c, ma-profil dee425c598, ma-einreichen e5814ebb6b | — | — | 2 | MOINS SENSIBLE | à sauvegarder |
+| M1.c-divers1 | …LG8JNJTAxdG7vVa29e | a/rev-{stammdaten 43246066d8, rechte ca7709ef22, audit 2f5b3a6dcc, suche 8430358de2, smart 3c27200dc3, assistent 2732fc0b2d, todo 25e755ef63}-1111 | — | — | 8 | SENSIBLE (rechte) | à sauvegarder |
+| M1.t-chat | …LJPwmJt6K3UedV224H | a/rev-chat-1111 | 164fb234c4 | — | 3 | MOINS SENSIBLE | à sauvegarder |
+| M1.t-notif | …LJEwGrGxQzx3eXL1Gx | a/rev-notifications-1111, a/rev-mitteilungen-1111 | ae0164ec6a, 787f0a1060 | — | 4 | MOINS SENSIBLE | à sauvegarder |
+| M1.t-mateam | …LHHqsbYRdo642V68eX | a/rev-mateam-1111 | c240e93636 | — | 4 | MOINS SENSIBLE | après train 31 (contre lot-m) |
+
+## Décisions du chef
+- 08:55Z : public/boot-wache.js (FAUTE h8gd de A.l-horsligne) est confié à M1.c-divers2 (démarrage/pwa ; A l'a adressée là), wagon seul m1/c-divers2-bootwache-1111.
+- Les 9 wagons verts de c-divers2 sont rendus à A par le chef (pas par la fenêtre).
+
+## Wagons rendus à A (avant l'arrêt, par l'ancien chef — suivre leur VERDICT)
+a/rev-zeitbefund-1111 87a72c5384 · a/rev-abwesenheit-1111 a9e0905ca9 · a/rev-projekte-1111 9f392592fa · a/rev-dokumentation-1111 c4415be2c0 · a/rev-statistik-1111 347b40470 · m1/c-kraft-1111 70847ab99 · m1/c-antraege-1111 1a7c31dcf5 · a/rev-bestaetigung-1111 931156d66d.
