@@ -9,7 +9,7 @@
 //    · kosten_positionen / schulungen / urlaub_konto
 //  Aucune I/O ici — le repository (kv/tables) branche ces fonctions.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
+import { clean } from "../../lib/format.js"; import { bestandsschutzBleibt } from "./bestandsschutzErneuerung.js"; import { antragGehoertZu } from "./antragZuordnung.js"; import { pflichtRestFunktionen } from "./pflichtAusnahme.js"; import { strengFuer, hinweiseBerechnen } from "./plansperreFunktion.js";   // Hotfix Sperre 10.11.2026 : Bahnarzt / Psycho ne ferment pas Helfer, BAE, SAS   // HOTFIX PLANSPERRE 11.11.2026 : réglage par Funktion (interrupteur plansperre.je_funktion, AUS = comme avant)
 import { isoDay, berlinDatum, berlinTag } from "../../lib/dates.js";
 // 11.09.2026 — le blocage est PRO FUNKTION : la comparaison des fonctions
 // passe par le catalogue officiel, jamais par une égalité de chaînes (« 375 »,
@@ -158,7 +158,7 @@ export const PRUEF_LABEL = { geprueft: "geprüft", unklar: "unklar", ungueltig: 
   ungeprueft: "noch nicht kontrolliert" };
 export function dokumentPruefung(d) {
   if (d && d.pruefung && PRUEF_STATUS.includes(d.pruefung.status)) return d.pruefung.status;
-  if (d && String(d.createdAt || "").slice(0, 10) < PRUEF_STICHTAG) return "geprueft"; // Bestand
+  if (d && String(d.createdAt || "").slice(0, 10) < PRUEF_STICHTAG && bestandsschutzBleibt(d)) return "geprueft"; // Bestand · AV-02 (interrupteur verwaltung:av02_bestandsschutz_erneuerung, AUS = comme avant) : EIN, une pièce renouvelée sans contrôle ou un createdAt vide n'est plus du Bestand
   return "ungeprueft";
 }
 
