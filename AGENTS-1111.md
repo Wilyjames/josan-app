@@ -1,4 +1,4 @@
-# AGENTS 1111 (v3, 11.11 ~03:40Z) — la liste nominative : ~50 agents par compte
+# AGENTS 1111 (v3, 11.11 03:24Z) — la liste nominative : ~50 agents par compte
 
 Wilfrid : « On doit lancer minimum 50 agents par compte, jusqu'à 60. Tout doit se faire le plus rapidement possible. Le but, c'est que tous les trains soient remplis. La suite complète des trains doit aller très rapidement, et les corrections aussi. »
 Ce fichier FAIT FOI pour qui lance qui. Le QUOI vient de `PLAN-1111.md` (bâti sur `coord/uebergabe:CHEFS-1111/LES-50-AGENTS-1111.md`, numéros n°1–50) ; le COMMENT de `PROTOCOLE.md`.
