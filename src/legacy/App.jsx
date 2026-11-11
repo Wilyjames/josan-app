@@ -10989,7 +10989,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                                 donc il ne traverse pas `tt` — c'est ce qui permet
                                 au libelle allemand de rester une chaine FIXE et
                                 traduisible (I6). */}
-                            <span className={"wchip "+chip[sek.ebene]}>{tt(pt.text)}{pt.zahl?` (${pt.zahl})`:""}</span>
+                            <span className={"wchip "+chip[sek.ebene]}>{pt.grund?sperrText([pt.grund],tt,dateLabel):<>{tt(pt.text)}</>}{pt.zahl?` (${pt.zahl})`:""}</span>
                             {pt.fix&&<em style={{fontStyle:"normal",marginLeft:4}}>→ {tt(pt.fix)}</em>}
                           </span>))}
                       </div>))}
