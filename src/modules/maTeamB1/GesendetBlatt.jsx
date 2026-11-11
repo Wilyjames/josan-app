@@ -3,10 +3,9 @@
 //  Avant : toucher une entrée ouvrait l'ancien onglet Anträge (grille emoji, sans retour vers Team).
 //  TRANCHÉ (voie 1 du rapport M1.r17b ; la voie 2 passait par App.jsx, compte A) : une feuille, même
 //  cadre que « Neue Nachricht » (.ma-c2-hote, .mx-sheet) ; « Zurück », ✕, et le fond referment → Gesendet.
+//  Sans icône dans la carte (le titre est dans l'en-tête ; hors de .mx-team l'icône restait invisible, sonde gesendet-blatt).
 //  Rien n'est écrit ici ; l'entrée est celle de gesendetGruppen (titel, zeile, tage, am, an, grund, schritte, st).
 // ============================================================
-import I from "./Ikon.jsx";
-import { P } from "./teamIkonen.js";
 import "../ma-einreichen/ma-c2-host.css";
 import { tt as tt0 } from "../../i18n.js";
 
@@ -26,7 +25,6 @@ export default function GesendetBlatt({ eintrag: k = null, onClose = () => {}, t
           </div>
           <div className="mx-card mx-rows">
             <div className="mx-sub" data-v={k.id}>
-              <span className="mx-cav mx-team-c-info"><I d={P.antrag} /></span>
               <span className="mx-tx">
                 {(k.zeile || tage) && <small className="mx-team-zeitraum">{[k.zeile, tage].filter(Boolean).join(" · ")}</small>}
                 {k.an && <small>{k.an}</small>}
