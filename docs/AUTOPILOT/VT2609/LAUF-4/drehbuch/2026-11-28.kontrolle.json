@@ -12,9 +12,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungNamenRepository.umhaengen (src/modules/bestaetigung/namenUmhaengen.js:46)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungNamenRepository.umhaengen (src/modules/bestaetigung/namenUmhaengen.js:54)",
    "tor": "bestaetigungNamenRepository.umhaengen",
-   "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:46",
+   "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:54",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
@@ -63,7 +63,7 @@
      "porte": "bestaetigungNamenRepository.umhaengen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:60",
+     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:70",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -71,7 +71,7 @@
      "porte": "bestaetigungNamenRepository.umhaengen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:50",
+     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:57",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -81,7 +81,7 @@
      "porte": "bestaetigungNamenRepository.umhaengen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:52",
+     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:59",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bestaetigungen_umbenannt",
@@ -142,9 +142,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungNamenRepository.umhaengen (src/modules/bestaetigung/namenUmhaengen.js:46)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungNamenRepository.umhaengen (src/modules/bestaetigung/namenUmhaengen.js:54)",
    "tor": "bestaetigungNamenRepository.umhaengen",
-   "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:46",
+   "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:54",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
@@ -171,7 +171,7 @@
      "porte": "bestaetigungNamenRepository.umhaengen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:60",
+     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:70",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -212,9 +212,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungNamenRepository.umhaengen (src/modules/bestaetigung/namenUmhaengen.js:46)",
+   "herkunft": "src/diagnose/gate-sweep.json#bestaetigungNamenRepository.umhaengen (src/modules/bestaetigung/namenUmhaengen.js:54)",
    "tor": "bestaetigungNamenRepository.umhaengen",
-   "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:46",
+   "torOrt": "src/modules/bestaetigung/namenUmhaengen.js:54",
    "eingabe": {
     "alt": "Camille Perrin",
     "neu": "Camille Perrin-Roth",
@@ -229,7 +229,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:conf2",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/bestaetigung/namenUmhaengen.js:51"
+      "clefQuelle": "src/modules/bestaetigung/namenUmhaengen.js:58"
      },
      {
       "was": "état final",
@@ -246,14 +246,14 @@
      "porte": "bestaetigungNamenRepository.umhaengen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:51",
+     "zeile": "src/modules/bestaetigung/namenUmhaengen.js:58",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:conf2",
-      "clefQuelle": "src/modules/bestaetigung/namenUmhaengen.js:51"
+      "clefQuelle": "src/modules/bestaetigung/namenUmhaengen.js:58"
      },
      "endzustand": "conf2 porte les entrées sous les deux noms ; la seconde mutation, rejouée dans la file sur l'état frais, ne trouve plus rien à recopier"
     }
