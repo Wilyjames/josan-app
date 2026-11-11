@@ -28,7 +28,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
+import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js";
 
 /** La couleur de la pastille, par résultat. `nicht_bewertet` est BLEU — ni vert
  *  (ce serait un faux vert) ni rouge (ce serait un reproche). */
@@ -79,7 +79,7 @@ const GRENZE_WORT = Object.freeze({
 
 const DATUM_DE = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? m[3] + "." + m[2] + "." + m[1] : String(s || ""); };   // 11.11.2026 : un jour se lit « 31.12.2026 » sur un écran allemand, pas « 2026-12-31 »
 const ZEITRAUM_WORT = (z) => (z && (z.von || z.bis) ? [z.von, z.bis].filter(Boolean).map(DATUM_DE).join(" → ") : "");   // D1 ↓ : une pièce que ce profil ne peut pas lire (médicale, ou sans catégorie — `serverTyp`) n'est ni présente ni absente
-const VERDECKT = (p) => !!p && p.art === PFLICHT_ART.DOKUMENT && !!p.nachweisVerlangt && serverTyp({ kategorie: p.nachweisVerlangt.kategorie }) && medizinVerdeckt();
+const VERDECKT = (p) => !!p && p.art === PFLICHT_ART.DOKUMENT && !!p.nachweisVerlangt && serverTyp({ kategorie: p.nachweisVerlangt.kategorie }) && medizinVerdeckt() && schalterAn("pflichten:medizin_unbewertet");   // INTERRUPTEUR, AUS par défaut : docs/schalter/pflichten-medizin-unbewertet.md
 /**
  *  @param {object}   p
  *  @param {object}   p.objekt     `{ art, id, name }` — l'objet métier.

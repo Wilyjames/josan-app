@@ -7,6 +7,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { medizinProfilSetzen, medizinZuruecksetzen as medizinReset } from "../../modules/verwaltung/medizinUrteil.js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { _readFromFuerBank } from "../../data/backendFlag.js";
 import PflichtenDeckung from "../../modules/pflichten/components/PflichtenDeckung.jsx";
 
 const PERSON = { art: "person", id: "ma-1", name: "Theo Muster" };
@@ -53,12 +54,19 @@ describe("D2 · Umfang 0 : aucune pastille « gedeckt »", () => {
   });
 });
 
-describe("D1 · pièce médicale pour un profil sans droit médical : « nicht bewertet », rien de plus", () => {
+describe("D1 · pièce médicale pour un profil sans droit médical : « nicht bewertet », rien de plus (interrupteur `pflichten:medizin_unbewertet`)", () => {
   const MED = { id: "typ-med", name: "Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true };
   const SCHEIN = { id: "typ-a", name: "Schein Beispiel A", kategorie: "schein", pflicht: true };
-  afterEach(() => { medizinReset(); });
+  afterEach(() => { medizinReset(); _readFromFuerBank(null); });
 
-  it("profil sans droit : la ligne médicale est « nicht bewertet », pas « Nachweis fehlt » ni « sperrend »", () => {
+  it("interrupteur AUS (défaut, prod) : rien ne change — la ligne dit « Nachweis fehlt » comme avant", () => {
+    medizinProfilSetzen("disponent");
+    const html = peindre({ dokumentTypen: [MED, SCHEIN], maDokumente: [DOK_A], funktionen: [] }, suche([DOK_A]));
+    expect(html).toContain("Nachweis fehlt");
+  });
+
+  it("interrupteur AN, profil sans droit : la ligne médicale est « nicht bewertet », pas « Nachweis fehlt » ni « sperrend »", () => {
+    _readFromFuerBank({ "pflichten:medizin_unbewertet": "an" });
     medizinProfilSetzen("disponent");
     const html = peindre({ dokumentTypen: [MED, SCHEIN], maDokumente: [DOK_A], funktionen: [] }, suche([DOK_A]));
     const k = kopf(html);
@@ -67,7 +75,8 @@ describe("D1 · pièce médicale pour un profil sans droit médical : « nicht b
     expect(html).toContain("Umfang: 2 · nicht bewertet: 1");
     expect(html).not.toContain("Nachweis fehlt");
   });
-  it("TÉMOIN : la Verwaltung (droit médical) voit le manque comme avant", () => {
+  it("TÉMOIN : interrupteur AN, la Verwaltung (droit médical) voit le manque comme avant", () => {
+    _readFromFuerBank({ "pflichten:medizin_unbewertet": "an" });
     medizinProfilSetzen("verwaltung");
     const html = peindre({ dokumentTypen: [MED, SCHEIN], maDokumente: [DOK_A], funktionen: [] }, suche([DOK_A]));
     expect(html).toContain("Nachweis fehlt");
@@ -78,8 +87,9 @@ describe("D3 · un rouge non bloquant à côté d'un « nicht bewertet » (statu
   // TRANCHÉ (délégation de Wilfrid du 10.11) : la tête garde l'ordre de
   // dominance du §5 écrit en tête de deckung.js (« Non évalué » d'abord) ;
   // le rouge n'est pas caché pour autant : la ligne reste rouge et visible.
-  afterEach(() => { medizinReset(); });
+  afterEach(() => { medizinReset(); _readFromFuerBank(null); });
   it("tête bleue « nicht bewertet », ligne « Nachweis fehlt » rouge visible juste dessous", () => {
+    _readFromFuerBank({ "pflichten:medizin_unbewertet": "an" });
     medizinProfilSetzen("disponent");
     const MED = { id: "typ-med", name: "Untersuchung Beispiel", kategorie: "medizinisch", pflicht: true };
     const html = peindre({ dokumentTypen: [MED, A], maDokumente: [], funktionen: [] }, () => []);
