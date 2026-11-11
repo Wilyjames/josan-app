@@ -71,7 +71,7 @@ export default function BildZuschnitt({ datei, onFertig, onAbbrechen, tt = (s) =
     }
     setzen({ dx: z.dx + (e.clientX - z.x), dy: z.dy + (e.clientY - z.y) });
   };
-  const hoch = (e) => { zeiger.delete(e.pointerId); zug.current = null; };
+  const hoch = (e) => { zeiger.delete(e.pointerId); const rest = [...zeiger.values()][0]; zug.current = rest ? { x: rest.x, y: rest.y, dx: b.dx, dy: b.dy, z: b.zoom, abst: null } : null; };   // revue 11.11 : après le pincement, le doigt resté posé cadre encore
   const taste = (e) => {
     const k = { ArrowLeft: [10, 0], ArrowRight: [-10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10] }[e.key];
     if (k) { e.preventDefault(); setzen({ dx: b.dx + k[0], dy: b.dy + k[1] }); }
