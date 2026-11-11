@@ -286,7 +286,7 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
               </p>
               {typeof onRelais === "function" ? (
                 <button type="button" className="ja-btn" data-anker="assistent.relais-ja"
-                  disabled={laeuft || !!eintrag.relaisGesendet} onClick={() => onRelais(eintrag, relais)}>
+                  disabled={laeuft || !!eintrag.relaisGesendet} title={eintrag.relaisGesendet ? tt("Die Anfrage ist schon gesendet.") : ""} onClick={() => onRelais(eintrag, relais)}>
                   {tt("Ja, fragen")}
                 </button>
               ) : null}
