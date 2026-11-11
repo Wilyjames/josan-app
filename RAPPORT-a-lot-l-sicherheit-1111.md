@@ -3,6 +3,19 @@
 Branche `a/lot-l-sicherheit-1111`. Tenue par **M1.lot-l1** (poste n°21, première moitié ; seule fenêtre qui écrit
 sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. Chef : M1.chef-lots.
 
+## RENDU « MIG lot L » (11.11 11:46Z) — train 32 = train des migrations (ordre de Wilfrid, bus a8dg)
+
+- Merge (pas de rebase) de origin/coord/train-ecrans-5 @d39850566f (train 31, prod) → 730ac9c265 : 0 derrière, 29 devant ;
+  `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` code 0 (propre). Le train avait retiré L (ca9c91d7b4) :
+  à la fusion, les 35 fichiers retirés et les 6 fichiers retouchés par ce retrait sont repris côté L (DateiVorschau.jsx en 3 voies : les
+  3 changements du train restent). Le revert de ca9c91d7b4 n'est donc PLUS à faire par l'assembleur.
+- `w4-reihenfolge-31-32` : liste NACH_32 du train + préfixe `20261111111` (lot L). Manifeste : celui du train + `ausstehend`
+  111000…111970 et 419500 ; `db-manifest vergleich` 0.
+- Bancs PGlite sur 730ac9c265 (BANK_TMP neuf) : lot-l-sicherheit, lot-l-f-l2-2, hygiene-base, m02, w4-reihenfolge, wache-sonden-t26,
+  lot-b, rechte/zurueck-auf-27-10 → 36 fichiers, 315 tests, code 0.
+- 18 migrations, ordre de pose numérique (111960 AVEC 111950 ; 1900 avant 1940), puis 419500. Tous les interrupteurs AUS ;
+  c'est A qui pose et bascule. Banc entier 6 tranches + build sur cette tête : à suivre (relancé).
+
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
 FAIT
