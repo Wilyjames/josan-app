@@ -8,66 +8,126 @@ Tête mesurée : `0bb0728906` · 3 passages · médiane / pire · ms sauf mentio
 
 ### Démarrage et connexion
 
-| mesure | 1440x900 |
-|---|---:|
-| FROID : navigation → formulaire de connexion | 321 / 342 |
-| FROID : first-contentful-paint | 132 / 144 |
-| JS + CSS avant le formulaire, brut / gzip (Ko) | 7656 / 2096 (12 fichiers) |
-| connexion → menu debout | 1192 / 1250 |
-| connexion → calme (dernière requête finie) | 2930 / 2954 |
-| JS + CSS de plus à la connexion, brut / gzip (Ko) | 1381 / 406 |
-| requêtes à la connexion (nombre) | 98 / 98 |
-| poids des réponses (Ko) | 9977.7 / 9977.7 |
-| requêtes en double | 2 / 2 |
-| vagues (requêtes en cascade) | 26 / 28 |
-| commits React | 24 / 24 |
-| tâches longues : la plus longue | 230 / 277 |
-| tâches longues : somme | 970 / 985 |
-| CHAUD : rechargement → menu (cache HTTP plein) | 1029 / 1029 |
-| CHAUD : rechargement → calme | 2613 / 2613 |
-| CHAUD : requêtes / Ko / doubles | 96 / 96 · 9977.2 / 9977.2 · 2 / 2 |
+| mesure | 1440x900 | 820x1180 | 390x844 (CPU ×4) |
+|---|---:|---:|---:|
+| FROID : navigation → formulaire de connexion | 321 / 342 | 267 / 283 | 682 / 723 |
+| FROID : first-contentful-paint | 132 / 144 | 120 / 140 | 436 / 480 |
+| JS + CSS avant le formulaire, brut / gzip (Ko) | 7656 / 2096 (12 fichiers) | 7656 / 2096 (12 fichiers) | 7659 / 2097 (13 fichiers) |
+| connexion → menu debout | 1192 / 1250 | 1077 / 1324 | 1587 / 1805 |
+| connexion → calme (dernière requête finie) | 2930 / 2954 | 2553 / 3027 | 4351 / 4829 |
+| JS + CSS de plus à la connexion, brut / gzip (Ko) | 1381 / 406 | 1381 / 406 | 1381 / 406 |
+| requêtes à la connexion (nombre) | 98 / 98 | 96 / 99 | 98 / 98 |
+| poids des réponses (Ko) | 9977.7 / 9977.7 | 9977.7 / 9977.9 | 9977.7 / 9977.7 |
+| requêtes en double | 2 / 2 | 2 / 2 | 2 / 2 |
+| vagues (requêtes en cascade) | 26 / 28 | 28 / 28 | 30 / 32 |
+| commits React | 24 / 24 | 22 / 22 | 21 / 22 |
+| tâches longues : la plus longue | 230 / 277 | 196 / 331 | 919 / 1028 |
+| tâches longues : somme | 970 / 985 | 795 / 1039 | 3518 / 4206 |
+| CHAUD : rechargement → menu (cache HTTP plein) | 1029 / 1029 | 1061 / 1101 | 1840 / 2003 |
+| CHAUD : rechargement → calme | 2613 / 2613 | 2306 / 2788 | 4031 / 4056 |
+| CHAUD : requêtes / Ko / doubles | 96 / 96 · 9977.2 / 9977.2 · 2 / 2 | 96 / 98 · 9977.2 / 9977.2 · 2 / 2 | 93 / 93 · 1878.1 / 1878.1 · 1 / 1 |
 
 ### Écrans (clic dans le menu → écran utilisable)
 
 froid = 1re ouverture de la session (le chunk vient du réseau) · chaud = 2e ouverture. Colonnes ms : médiane / pire.
 
-| écran | 1440x900 froid | 1440x900 chaud | req froid (n · Ko · doubles · vagues) | commits froid | tâche longue max froid (1440) | chunk brut / gzip Ko |
-|---|---:|---:|---|---:|---|---:|
-| Assistenz | 0 / 0 | 20 / 24 | 3 · 1.4 · 0 · 3 | 0 | 0 | 0 / 0 |
-| Josan-Assistent | 339 / 354 | 77 / 113 | 1 · 0.1 · 0 · 1 | 8 | 50 | 304 / 70 |
-| Koordination | 323 / 327 | 29 / 40 | 1 · 0 · 0 · 1 | 5 | 0 | 51 / 13 |
-| Cockpit | 519 / 762 | 706 / 755 | 3 · 1.3 · 0 · 2 | 5 | 385 | 350 / 108 |
-| Controlling | 199 / 202 | 34 / 35 | 2 · 0 · 0 · 2 | 3 | 0 | 0 / 0 |
-| Disposition | 528 / 544 | 122 / 155 | 4 · 1.4 · 0 · 2 | 11 | 88 | 52 / 15 |
-| Wochen-Übersicht | 35 / 47 | 38 / 44 | 0 · 0 · 0 · 0 | 3 | 0 | 0 / 0 |
-| Wochenbilanz | 25 / 33 | 15 / 15 | 2 · 0 · 0 · 2 | 3 | 0 | 0 / 0 |
-| Baustellen-Postfach | 89 / 129 | 94 / 97 | 1 · 0 · 0 · 1 | 4 | 129 | 0 / 0 |
-| Datencenter | 384 / 396 | 51 / 53 | 3 · 3 · 0 · 2 | 7 | 0 | 100 / 28 |
-| Notation & Stellungnahme | 304 / 305 | 21 / 22 | 0 · 0 · 0 · 0 | 6 | 0 | 29 / 7 |
-| Material | 59 / 62 | 25 / 25 | 2 · 0 · 0 · 2 | 6 | 0 | 31 / 9 |
-| Material-QR | 441 / 573 | 28 / 28 | 0 · 0 · 0 · 0 | 6 | 217 | 112 / 30 |
-| Kommunikation | 48 / 54 | 31 / 36 | 0 · 0 · 0 · 0 | 4 | 54 | 0 / 0 |
-| WhatsApp | 207 / 223 | 194 / 215 | 0 · 0 · 0 · 0 | 3 | 0 | 0 / 0 |
-| Bestätigungen | 27 / 31 | 30 / 35 | 0 · 0 · 0 · 0 | 5 | 0 | 0 / 0 |
-| Durchführung | 531 / 559 | 40 / 55 | 2 · 0 · 0 · 2 | 8 | 197 | 0 / 0 |
-| Anträge | 462 / 521 | 470 / 506 | 5 · 1 · 0 · 4 | 10 | 154 | 20 / 6 |
-| Abwesenheiten | 317 / 317 | 32 / 33 | 0 · 0 · 0 · 0 | 6 | 0 | 17 / 6 |
-| Meine Aufgaben | 341 / 352 | 30 / 33 | 2 · 0 · 1 · 2 | 8 | 0 | 17 / 5 |
-| Unterkunft | 587 / 618 | 116 / 126 | 2 · 0 · 0 · 2 | 9 | 60 | 154 / 39 |
-| Fahrgemeinschaften | 341 / 342 | 63 / 71 | 2 · 0 · 0 · 2 | 5 | 60 | 65 / 17 |
-| Fuhrpark | 308 / 309 | 16 / 17 | 0 · 0 · 0 · 0 | 6 | 0 | 102 / 25 |
-| Auto ↔ Mitarbeiter | 50 / 52 | 30 / 33 | 0 · 0 · 0 · 0 | 3 | 52 | 0 / 0 |
-| Übergabe-Protokolle | 22 / 28 | 19 / 26 | 0 · 0 · 0 · 0 | 3 | 0 | 0 / 0 |
-| Fahrzeugpostfach | 16 / 18 | 12 / 13 | 0 · 0 · 0 · 0 | 4 | 0 | 0 / 0 |
-| Führerscheine | 85 / 102 | 37 / 39 | 0 · 0 · 0 · 0 | 3 | 103 | 0 / 0 |
-| ADAC | 16 / 17 | 16 / 18 | 0 · 0 · 0 · 0 | 4 | 0 | 0 / 0 |
-| TÜV & Wartung | 37 / 56 | 18 / 18 | 0 · 0 · 0 · 0 | 3 | 58 | 0 / 0 |
-| Ereignisse | 21 / 22 | 12 / 12 | 0 · 0 · 0 · 0 | 4 | 0 | 0 / 0 |
-| Fahrten je Fahrzeug | 38 / 41 | 54 / 54 | 1 · 0 · 0 · 1 | 3 | 0 | 0 / 0 |
-| Verwaltung & System | 717 / 837 | 408 / 408 | 2 · 0 · 0 · 2 | 5 | 221 | 22 / 7 |
-| Qualitätsmanagement | 319 / 321 | 24 / 24 | 2 · 0 · 0 · 2 | 3 | 0 | 25 / 6 |
-| Protokoll & Archiv | 307 / 308 | 11 / 11 | 2 · 0 · 0 · 2 | 5 | 0 | 0 / 0 |
-| Mein Konto | 33 / 40 | 29 / 29 | 1 · 0 · 0 · 1 | 4 | 0 | 0 / 0 |
+| écran | 1440x900 froid | 1440x900 chaud | 820x1180 froid | 820x1180 chaud | 390x844 froid | 390x844 chaud | req froid (n · Ko · doubles · vagues) | commits froid | tâche longue max froid (1440 · 820 · 390) | chunk brut / gzip Ko |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---|---:|
+| Assistenz | 0 / 0 | 20 / 24 | 0 / 0 | 23 / 23 | 0 / 0 | 67 / 153 | 3 · 1.4 · 0 · 3 | 0 | 0 · 0 · 0 | 0 / 0 |
+| Josan-Assistent | 339 / 354 | 77 / 113 | 342 / 354 | 60 / 81 | 522 / 858 | 317 / 346 | 1 · 0.1 · 0 · 1 | 8 | 50 · 0 · 177 | 304 / 70 |
+| Koordination | 323 / 327 | 29 / 40 | 322 / 323 | 24 / 32 | 537 / 541 | 131 / 180 | 1 · 0 · 0 · 1 | 5 | 0 · 0 · 112 | 51 / 13 |
+| Cockpit | 519 / 762 | 706 / 755 | 512 / 546 | 673 / 735 | 1844 / 2135 | 2639 / 2855 | 3 · 1.3 · 0 · 2 | 5 | 385 · 333 · 1476 | 350 / 108 |
+| Controlling | 199 / 202 | 34 / 35 | 87 / 120 | 32 / 45 | 339 / 348 | 193 / 264 | 2 · 0 · 0 · 2 | 3 | 0 · 59 · 195 | 0 / 0 |
+| Disposition | 528 / 544 | 122 / 155 | 549 / 565 | 125 / 130 | 1654 / 1715 | 500 / 548 | 4 · 1.4 · 0 · 2 | 11 | 88 · 98 · 330 | 52 / 15 |
+| Wochen-Übersicht | 35 / 47 | 38 / 44 | 30 / 44 | 31 / 34 | 179 / 194 | 155 / 157 | 0 · 0 · 0 · 0 | 3 | 0 · 0 · 196 | 0 / 0 |
+| Wochenbilanz | 25 / 33 | 15 / 15 | 26 / 30 | 16 / 23 | 97 / 118 | 78 / 93 | 2 · 0 · 0 · 2 | 3 | 0 · 0 · 119 | 0 / 0 |
+| Baustellen-Postfach | 89 / 129 | 94 / 97 | 103 / 107 | 87 / 132 | 378 / 421 | 507 / 557 | 1 · 0 · 0 · 1 | 4 | 129 · 107 · 423 | 0 / 0 |
+| Datencenter | 384 / 396 | 51 / 53 | 371 / 381 | 35 / 60 | 713 / 766 | 373 / 437 | 3 · 3 · 0 · 2 | 7 | 0 · 0 · 143 | 100 / 28 |
+| Notation & Stellungnahme | 304 / 305 | 21 / 22 | 306 / 307 | 27 / 33 | 321 / 385 | 121 / 127 | 0 · 0 · 0 · 0 | 6 | 0 · 0 · 61 | 29 / 7 |
+| Material | 59 / 62 | 25 / 25 | 80 / 84 | 21 / 23 | 351 / 357 | 96 / 107 | 2 · 0 · 0 · 2 | 6 | 0 · 0 · 136 | 31 / 9 |
+| Material-QR | 441 / 573 | 28 / 28 | 306 / 309 | 44 / 58 | 465 / 472 | 150 / 220 | 0 · 0 · 0 · 0 | 6 | 217 · 0 · 137 | 112 / 30 |
+| Kommunikation | 48 / 54 | 31 / 36 | 63 / 63 | 39 / 70 | 216 / 234 | 145 / 149 | 0 · 0 · 0 · 0 | 4 | 54 · 63 · 236 | 0 / 0 |
+| WhatsApp | 207 / 223 | 194 / 215 | 90 / 164 | 86 / 94 | 301 / 344 | 325 / 339 | 0 · 0 · 0 · 0 | 3 | 0 · 83 · 235 | 0 / 0 |
+| Bestätigungen | 27 / 31 | 30 / 35 | 24 / 28 | 25 / 26 | 105 / 109 | 115 / 136 | 0 · 0 · 0 · 0 | 5 | 0 · 0 · 110 | 0 / 0 |
+| Durchführung | 531 / 559 | 40 / 55 | 458 / 513 | 33 / 39 | 623 / 659 | 158 / 158 | 2 · 0 · 0 · 2 | 8 | 197 · 59 · 106 | 0 / 0 |
+| Anträge | 462 / 521 | 470 / 506 | 375 / 394 | 438 / 488 | 840 / 856 | 625 / 877 | 5 · 1 · 0 · 4 | 10 | 154 · 101 · 458 | 20 / 6 |
+| Abwesenheiten | 317 / 317 | 32 / 33 | 307 / 315 | 32 / 40 | 391 / 392 | 164 / 189 | 0 · 0 · 0 · 0 | 6 | 0 · 0 · 97 | 17 / 6 |
+| Meine Aufgaben | 341 / 352 | 30 / 33 | 323 / 328 | 25 / 31 | 508 / 512 | 118 / 218 | 2 · 0 · 1 · 2 | 8 | 0 · 0 · 151 | 17 / 5 |
+| Unterkunft | 587 / 618 | 116 / 126 | 489 / 489 | 98 / 138 | 675 / 760 | 466 / 557 | 2 · 0 · 0 · 2 | 9 | 60 · 51 · 154 | 154 / 39 |
+| Fahrgemeinschaften | 341 / 342 | 63 / 71 | 387 / 398 | 56 / 58 | 551 / 566 | 277 / 283 | 2 · 0 · 0 · 2 | 5 | 60 · 0 · 157 | 65 / 17 |
+| Fuhrpark | 308 / 309 | 16 / 17 | 306 / 309 | 18 / 23 | 378 / 398 | 77 / 117 | 0 · 0 · 0 · 0 | 6 | 0 · 0 · 66 | 102 / 25 |
+| Auto ↔ Mitarbeiter | 50 / 52 | 30 / 33 | 49 / 52 | 38 / 43 | 233 / 243 | 192 / 273 | 0 · 0 · 0 · 0 | 3 | 52 · 53 · 244 | 0 / 0 |
+| Übergabe-Protokolle | 22 / 28 | 19 / 26 | 17 / 22 | 14 / 14 | 81 / 82 | 66 / 105 | 0 · 0 · 0 · 0 | 3 | 0 · 0 · 83 | 0 / 0 |
+| Fahrzeugpostfach | 16 / 18 | 12 / 13 | 14 / 16 | 13 / 15 | 64 / 128 | 62 / 66 | 0 · 0 · 0 · 0 | 4 | 0 · 0 · 129 | 0 / 0 |
+| Führerscheine | 85 / 102 | 37 / 39 | 35 / 56 | 38 / 45 | 211 / 214 | 189 / 194 | 0 · 0 · 0 · 0 | 3 | 103 · 57 · 216 | 0 / 0 |
+| ADAC | 16 / 17 | 16 / 18 | 15 / 15 | 15 / 15 | 87 / 118 | 85 / 107 | 0 · 0 · 0 · 0 | 4 | 0 · 0 · 120 | 0 / 0 |
+| TÜV & Wartung | 37 / 56 | 18 / 18 | 17 / 18 | 14 / 17 | 115 / 119 | 69 / 83 | 0 · 0 · 0 · 0 | 3 | 58 · 0 · 122 | 0 / 0 |
+| Ereignisse | 21 / 22 | 12 / 12 | 18 / 21 | 14 / 18 | 70 / 116 | 69 / 75 | 0 · 0 · 0 · 0 | 4 | 0 · 0 · 118 | 0 / 0 |
+| Fahrten je Fahrzeug | 38 / 41 | 54 / 54 | 27 / 42 | 29 / 39 | 185 / 185 | 125 / 155 | 1 · 0 · 0 · 1 | 3 | 0 · 0 · 189 | 0 / 0 |
+| Verwaltung & System | 717 / 837 | 408 / 408 | 755 / 778 | 277 / 392 | 1711 / 1732 | 1711 / 2034 | 2 · 0 · 0 · 2 | 5 | 221 · 168 · 799 | 22 / 7 |
+| Qualitätsmanagement | 319 / 321 | 24 / 24 | 316 / 319 | 22 / 25 | 380 / 386 | 120 / 123 | 2 · 0 · 0 · 2 | 3 | 0 · 0 · 124 | 25 / 6 |
+| Protokoll & Archiv | 307 / 308 | 11 / 11 | 305 / 306 | 7 / 8 | 385 / 387 | 82 / 91 | 2 · 0 · 0 · 2 | 5 | 0 · 0 · 60 | 0 / 0 |
+| Mein Konto | 33 / 40 | 29 / 29 | 29 / 30 | 27 / 30 | 108 / 140 | 107 / 127 | 1 · 0 · 0 · 1 | 4 | 0 · 0 · 104 | 0 / 0 |
+
+### Wochenplan / Einsatzsteuerung, geste par geste
+
+Tête : `0bb0728906` · 3 passages · médiane / pire.
+
+| geste | 1440x900 ms | 820x1180 ms | 390x844 ms | commits | composants rendus | tâche longue max (1440 · 820 · 390) | req (n · Ko · doubles) |
+|---|---:|---:|---:|---:|---:|---|---|
+| ouverture froid | 559 / 561 | 460 / 473 | 834 / 934 | 8 / 8 | 840 / 853 | 197 · 150 · 436 | 9 · 0.5 · 0 |
+| ouverture chaud | 59 / 60 | 53 / 53 | 233 / 331 | 5 / 6 | 571 / 667 | 60 · 54 · 243 | 8 · 0 · 3 |
+| semaine suivante › | 17 / 21 | 24 / 24 | 227 / 378 | 6 / 6 | 674 / 675 | 0 · 0 · 192 | 9 · 0.1 · 1 |
+| semaine précédente ‹ | 20 / 21 | 17 / 23 | 106 / 196 | 4 / 6 | 461 / 676 | 0 · 0 · 124 | 7 · 0.8 · 0 |
+| vue Übersicht | 3 / 3 | 3 / 4 | 13 / 14 | 2 / 2 | 215 / 217 | 0 · 0 · 0 | 0 · 0 · 0 |
+| vue Normal | 2 / 3 | 3 / 4 | 12 / 14 | 1 / 1 | 108 / 109 | 0 · 0 · 0 | 0 · 0 · 0 |
+| vue Detail | 2 / 3 | 4 / 4 | 10 / 11 | 2 / 2 | 216 / 218 | 0 · 0 · 0 | 0 · 0 · 0 |
+| clic jour (2e) | 3 / 3 | 3 / 3 | 11 / 14 | 1 / 1 | 108 / 109 | 0 · 0 · 0 | 0 · 0 · 0 |
+| clic jour (1er) | 2 / 3 | 3 / 3 | 16 / 20 | 2 / 2 | 216 / 218 | 0 · 0 · 0 | 0 · 0 · 0 |
+| frappe recherche du plan (par frappe : frappe → image suivante) | 11 / 23 | 10 / 35 | 42 / 99 | 1 / 4 | 107 / 428 | 0 · 0 · 77 | 0 · 0 · 0 |
+| frappe Planungsassistent (par frappe : frappe → image suivante) | 6 / 11 | 5 / 7 | 58 / 118 | 1 / 2 | 95 / 192 | 0 · 0 · 98 | 0 · 0 · 0 |
+| frappe Frage an Josan (par frappe : frappe → image suivante) | 5 / 18 | 5 / 16 | 33 / 61 | 1 / 3 | 93 / 282 | 0 · 0 · 0 | 0 · 0 · 0 |
+| ouvrir une Schicht | 768 / 774 | 291 / 335 | – | 10 / 11 | 1354 / 1478 | 258 · 0 · – | 6 · 1.1 · 1 |
+| planifier (＋ jour) | 546 / 572 | 567 / 574 | – | 4 / 5 | 582 / 717 | 154 · 133 · – | 5 · 15.5 · 0 |
+| publier (Plan an alle senden) | 48 / 50 | 39 / 42 | – | 3 / 3 | 421 / 424 | 0 · 0 · – | 5 · 1.3 · 0 |
+| publier : confirmer | 2781 / 2799 | 1093 / 1156 | – | 15 / 15 | 2075 / 2103 | 248 · 334 · – | 20 · 9580.3 · 3 |
+
+### Serveur derrière l'écran (PGlite du banc)
+
+Tête : `0bb0728906` · 205 requêtes HTTP, 204 requêtes SQL captées, 28 formes.
+
+| lecture REST (forme) | fois | octets max | index utilisé (parcours séquentiel interdit) | reste séquentiel |
+|---|---:|---:|---|---|
+| rechte_katalog · filtres:  · tri: "recht" · limit | 1 | 10259 | rechte_katalog_pkey | non |
+| role_permissions · filtres:  · tri: "rolle", "permission" · limit | 2 | 61492 | role_permissions_pkey | non |
+| profiles · filtres: id.eq | 1 | 137 | profiles_pkey | non |
+| app_state · filtres: key.in | 26 | 279911 | app_state_key_prefix_idx | non |
+| plan_wochen · filtres: kopf.not, deleted_at.is · tri: "monday" | 1 | 6345 | plan_wochen_monday_idx | non |
+| app_config · filtres: key.in | 1 | 406 | app_config_pkey | non |
+| app_state · filtres: key.eq | 27 | 8325758 | app_state_key_prefix_idx | non |
+| app_state · filtres: key.eq, value.not | 6 | 56 | app_state_key_prefix_idx | non |
+| app_state · filtres: key.eq, version.neq | 7 | 2 | app_state_key_prefix_idx | non |
+
+| RPC | appels | lecture ? | médiane ms | pire ms | octets max |
+|---|---:|---|---:|---:|---:|
+| dokument_setzen | 4 | écrit (ms captées) | 237 | 276.5 | – |
+| plan_wochen_lesen | 1 | oui (rejouée 5×) | 228.8 | 262.7 | 212203 |
+| dokumente_offene_pflicht_zaehlen | 2 | oui (rejouée 5×) | 89.2 | 109.6 | 65 |
+| dokumente_koepfe_stand_seit | 1 | écrit (ms captées) | 49.2 | 49.2 | – |
+| app_state_eigen_viele_lesen | 17 | oui (rejouée 5×) | 19.2 | 23.4 | 16106 |
+| dokumente_kopf_stand_fiche | 4 | écrit (ms captées) | 8 | 15 | – |
+| verlauf_anhaengen | 13 | écrit (ms captées) | 1.7 | 7.2 | – |
+| ma_status_lesen | 1 | oui (rejouée 5×) | 2.6 | 7 | 10 |
+| plan_woche_lesen | 62 | oui (rejouée 5×) | 4.8 | 5.5 | 8247 |
+| app_state_eigen_lesen | 10 | oui (rejouée 5×) | 2.9 | 5.4 | 12 |
+| kv_tabellen_lesen | 2 | oui (rejouée 5×) | 3.1 | 4.2 | 191 |
+| app_state_schreibbar | 1 | écrit (ms captées) | 3.8 | 3.8 | – |
+| push_abdeckung | 1 | écrit (ms captées) | 3.3 | 3.3 | – |
+| dispo_gruppe_seit_lesen | 1 | oui (rejouée 5×) | 2.9 | 3.1 | 1958 |
+| push_kette_bereit | 1 | oui (rejouée 5×) | 2.1 | 2.5 | 156 |
+| app_state_praefix_lesen | 1 | oui (rejouée 5×) | 1.9 | 2.4 | 2 |
+
+select * : aucun · même SQL ≥ 3 fois dans un geste : 62× (connexion), 18× (connexion), 14× (connexion), 13× (connexion), 11× (connexion), 7× (connexion), 6× (connexion), 4× (connexion), 4× (connexion), 4× (connexion), 3× (connexion), 3× (connexion).
 
 ## Relevé « avant-train30 »
 
