@@ -1,4 +1,4 @@
-/* global process */
+// process : global de node (eslint le connaît déjà hors .rouge)
 // VERT (M2.fix-app-a, 11.11.2026, correctif m2/zero-p076-086-1111) — était ROUGE : la QM-Übersicht dit « Mitarbeiter nicht planbar — nicht gemessen » pendant que le radar Dokumente en compte, et les gestes de la Vorschau perdent leur contexte — à verdir par la correction dans src/legacy/App.jsx (menueWeltBau l.4565, onVorschauAktion l.6072) et src/modules/verwaltung/components/VerwaltungBereich.jsx (l.489)
 // ============================================================
 //  PARCOURS 076 (11.11.2026) — QM · Dokumente, Pflichten, Sperre — AU NAVIGATEUR.

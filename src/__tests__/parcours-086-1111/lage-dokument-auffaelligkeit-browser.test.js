@@ -1,4 +1,4 @@
-/* global process */
+// process : global de node (eslint le connaît déjà hors .rouge)
 // VERT (M2.fix-app-a, 11.11.2026, correctif m2/zero-p076-086-1111) — était ROUGE : la Lage (écran d'arrivée) du profil Materialwirtschaft dit pour toujours « Auffälligkeit in den Dokumenten des Datencenters — nicht gemessen », alors que le même compte ouvre le Datencenter et sa veille — à verdir par la correction dans src/legacy/App.jsx (menueWeltBau l.4524-4574 : la source `dokumentAuffaelligkeiten` n'y est jamais posée) et src/modules/datencenter/veilleQuelle.js (crochet `useDokumentAuffaelligkeiten`)
 // ============================================================
 //  PARCOURS 086 (11.11.2026) — Material / Lager · Dokumente, Pflichten,
