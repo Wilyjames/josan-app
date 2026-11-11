@@ -76,7 +76,7 @@ export function useAktivitaet(grenze = AKTIV_GRENZE_MS) {
 }
 
 /** Wartezeit vor dem n-ten neuen Versuch nach einer Abweisung (n ab 0). */
-export const neuVersuchMs = (n) => Math.min(20000 * 2 ** Math.max(0, n), 300000);
+export const neuVersuchMs = (n) => Math.min(20000 * 2 ** Math.max(0, n), 300000);   /** 11.11 (P020-F14) : jeder Kanal, der NOCH auf diesem Namen liegt (Abbau unterwegs), wird entfernt und abgewartet — realtime-js gibt sonst den alten, schon abonnierten Kanal zurück. */ export async function kanalResteEntfernen(supabase, name = PRAESENZ_KANAL) { const reste = typeof supabase.getChannels === "function" ? supabase.getChannels().filter((c) => c && c.topic === "realtime:" + name) : []; for (const c of reste) { try { await supabase.removeChannel(c); } catch { /* schon weg */ } } }
 
 /** Der Kanal : nur in der Dispo-Schale montiert, nur für eine Dispo-Sitzung.
  *  `ich` = { email, name, kontoId } ; `ansicht` = der Schirm, auf dem ich bin. */
@@ -106,8 +106,8 @@ export function useDispoPraesenzKanal(ich, { ansicht = "", dispoProfiles = {} } 
     const oeffnen = () => {
       uhr = null;
       // Wie data/broadcast.js : src/supabase.js erst laden, wenn wirklich ein Kanal aufgeht.
-      import("../../supabase.js").then(({ supabase }) => {
-        if (zu) return;
+      import("../../supabase.js").then(async ({ supabase }) => {
+        if (zu) return; await kanalResteEntfernen(supabase); if (zu) return;
         const kanal = supabase.channel(PRAESENZ_KANAL, { config: { private: true, presence: { key: kontoId } } });
         const k = { kanal, bereit: false, supabase };
         k.sync = () => praesenzSetzen(praesenzAusKanal(kanal.presenceState(), profileRef.current, ichRef.current));
