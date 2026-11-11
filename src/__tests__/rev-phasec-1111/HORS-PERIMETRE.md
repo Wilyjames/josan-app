@@ -27,7 +27,17 @@ Décrites seulement (règle des 50 fenêtres) : chacune appartient à une autre 
 Les lundis du monde de banc dérivent d'un jour après le passage à l'heure d'hiver (7×86 400 000 ms
 ajoutés à un minuit local). Artefact du banc, pas de l'app.
 
-## Décision nommée, pas une faute
+## Décisions tranchées (ordre de Wilfrid du 11.11 : la recommandation la plus prudente)
+
+- **Double tap sur une coche — TRANCHÉ selon la recommandation : on garde R35 C2** (chaque clic compte,
+  le toast dit les deux gestes) ; alternative écartée : un verrou anti-double-tap, qui avalerait un clic
+  voulu et défairait une décision du propriétaire. Aucun code changé ; R35 C2 reste épinglé par ses bancs.
+- **Pad de signature et Échap** : tranché en rev-phasec 2 (le pad garde la priorité), prouvé par
+  `escape-schliesst-das-panel-der-pad-hat-vorrang.test.js`.
+- **Ordre de mise en service** : un geste de Wilfrid, écrit au rapport (la branche porte déjà
+  a/corr-lib-sous-dossiers-1111 ; aucune migration).
+
+## Rappel
 
 - **Double tap sur une coche** (parcours 089) : le second tap reprend la coche. C'est la décision
   R35 C2 du propriétaire (`punktFolge` : « aucun clic n'est avalé — chaque coche attend son tour ») ;
