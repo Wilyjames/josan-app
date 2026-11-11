@@ -280,6 +280,13 @@ Banc posé : `bestandslage-kein-status-wird-still-frei.test.js` (41 cas). Aucun 
 **Ajouts purs** : `uebergabenFuer` (les remises qui comptent, ordre conservé de l'ancien juge) et `erhalteneMenge` → `{ erhalten, offen, gemeldet }`, pour que la file et la Sakra-Mappe puissent écrire « noch 5 von 6 » quand quelqu'un les y câblera. La forme de `meldungLesen` n'a PAS changé (aucun lecteur existant ne bouge).
 **Bancs** : `nicht-erhalten-eine-weste-ne-ferme-pas-six.test.js` (8 cas) — ROUGE 6/8 → VERT 8/8 ; `S176-5` et `menue-305` (les deux bancs qui vivent sur ce juge) restent verts, 19/19.
 
+### 17.4 Deux lecteurs du besoin comparaient les unités avec le juge le plus étroit — CORRIGÉ
+**Fichiers** : `radarPlan.js` (`planListeJeBaustelle`), `materialWoche.js` (`einheitVon`, mon §17.1).
+**La règle écrite** : la maison a deux tables et dit laquelle élargit l'autre — `materialName.js:168` : « MÊMES NOMS DE FAMILLE que `logic.js#normEinheit`, QUE CETTE TABLE ÉLARGIT SANS LA CONTREDIRE ». `normEinheit` ne connaît que meter et stück ; `einheitFamilie` ajoute « metern », « pcs », « stck », « Boxen », « Rollen », « Sets », « Satz »… C'est elle que l'alerte du Lager emploie (`lagerBedarf.js`, ordre de Wilfrid du 21.10, Wortlaut 555 : « que le lagariste sache exactement ce qui manque »).
+**La faute** : deux autres lecteurs du MÊME besoin comparaient par `normEinheit`. Un plan qui écrit « Rollen » pour un article dont la fiche dit « Rolle » était déclaré **en conflit** : la carte du radar affichait « rollen » **à la place** de l'unité de la fiche, et mon récapitulatif retirait l'unité du total d'une Baustelle qui n'en avait qu'une. Un faux désaccord use la confiance aussi sûrement qu'un faux chiffre : au troisième « conflit » inventé, plus personne ne lit l'avertissement du vrai. *(Le second défaut, trouvé en écrivant le banc : en conflit RÉEL, la carte du radar n'écrivait que les unités du PLAN — « Meter » seul là où la fiche dit « Stück ». Le lecteur voyait une unité fausse, pas un désaccord. Elle écrit maintenant les deux, « Stück/Meter ».)*
+**Le correctif** : les deux lisent `einheitFamilie`, et nomment les familles avec `einheitWort` quand elles diffèrent. Mon §17.1 est corrigé du même coup — il était né avec le juge étroit.
+**Banc** : `einheit-familie-rolle-et-rollen-sont-une-unite.test.js` (8 cas) — ROUGE 6/8 → VERT 8/8 ; `r3638-matux-p3-radar-planliste` (le banc du radar) et `material-woche-recap` restent verts, 45/45 ensemble.
+
 ## POINT D'ARRÊT (11.11, poste REPRIS — adresse `M1.c-material` sur le bus, travail sur le compte A, coordinateur A)
 EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111` (tête `c2e104e73335b794aed0a86977f0e3f7636e5588`). Rien de ce qui était poussé n'a été refait.
 

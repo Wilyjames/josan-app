@@ -35,8 +35,8 @@
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { csvFeld } from "../../lib/export/datev.js";
-import { materialWochenBericht, planBedarfJeArtikelBaustelle, mengeZahl, normEinheit } from "./logic.js";
-import { artikelFuerName } from "./materialName.js";
+import { materialWochenBericht, planBedarfJeArtikelBaustelle, mengeZahl } from "./logic.js";
+import { artikelFuerName, einheitFamilie, einheitWort } from "./materialName.js";
 import { mieteTag, mietTage, mieteMengeFaktor, nebenKosten, kaution, istArchiviert, mieteHeute, csvText, tageZwischen } from "./miete.js";
 import { mieteEndeLeser, mieteHinweiseVoll } from "./mieteEnde.js";
 
@@ -109,13 +109,18 @@ function einheitVon(p, inventar) {
   // `einheitenRoh` porte l'orthographe du plan (« Rolle », « m² ») ;
   // `einheiten` ne sert qu'à COMPARER (il est normalisé).
   const imPlan = [...(p.einheitenRoh && p.einheitenRoh.size ? p.einheitenRoh : (p.einheiten || []))].filter(Boolean);
-  const konflikt = imPlan.length > 1
-    || (!!fiche && imPlan.some((e) => normEinheit(e) !== normEinheit(fiche)));
+  //  L'unité se compare par sa FAMILLE (`einheitFamilie`, la table que la
+  //  maison a nommée comme l'élargissement de `normEinheit` et que l'alerte
+  //  du Lager emploie) : « Rollen » et « Rolle » sont UNE unité, « pcs » et
+  //  « Stück » aussi. Comparer les lettres inventait des conflits.
+  const familien = [...new Set(imPlan.map((e) => einheitFamilie(e)))];
+  const ref = einheitFamilie(fiche);
+  const konflikt = familien.length > 1 || (!!fiche && familien.some((f) => f !== ref));
   if (fiche && !konflikt) return { einheit: fiche, einheitKonflikt: false };
-  return { einheit: konflikt && fiche
-    ? [...new Set([fiche, ...imPlan.filter((e) => normEinheit(e) !== normEinheit(fiche))])].join("/")
-    : imPlan.join("/"),
-  einheitKonflikt: konflikt };
+  if (!konflikt) return { einheit: imPlan[0] || "", einheitKonflikt: false };
+  return { einheit: [...new Set([...(fiche ? [fiche] : []),
+    ...familien.filter((f) => f !== ref).map((f) => einheitWort(f))])].join("/"),
+  einheitKonflikt: true };
 }
 
 /** La Baustelle ne revendique une unité que si TOUS ses articles la
@@ -124,6 +129,8 @@ function einheitVon(p, inventar) {
  *  l'écran ne lui colle alors aucune unité. */
 function einheitDerBaustelle(artikel) {
   const e = [...new Set((artikel || []).map((a) => clean(a.einheit)))];
+  // (une seule famille écrite de deux façons n'existe plus ici : `einheitVon`
+  //  rend déjà l'unité de la fiche quand les familles s'accordent.)
   const konflikt = (artikel || []).some((a) => a.einheitKonflikt) || e.filter(Boolean).length > 1;
   return { einheit: !konflikt && e.length === 1 ? e[0] : "", einheitenGemischt: konflikt };
 }
