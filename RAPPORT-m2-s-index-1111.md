@@ -148,3 +148,10 @@ File vide : wagon 2 rendu, fautes routées. Reste en attente (rien à faire de m
 - TRAIN 30 en prod @b8f4157fed : déjà fusionné (729588c841) ; `npx vitest run src/__tests__/m2-s-index/` → 0 (21 tests) ; 425100 compte toujours 22 policies (banc s-index-03 vert après le train).
 - S-PAIE-03 étudiée : pas de migration (voir tableau, S-INDEX-27). Réponse au chef et à M2.s-paie par le bus.
 - **POINT D'ARRÊT** : file vide (même attentes qu'à 10:30Z).
+
+## VERDICT train 31 et correction (M2.chef-serveur, 11.11)
+
+- A : banc sim5-abw-notifications-rls-je-zeile ② ROUGE — il figeait « seule la cloche porte l'InitPlan casté », or 425100 réécrit les 22 policies (parité prouvée).
+- Correction : clause ② réécrite, aussi stricte. Liste EXACTE des 9 policies à InitPlan casté ; chaque appel de eigene_meldungs_kanaele() dans ces 9 passe par la forme castée (aucun appel nu) ; « aucune enveloppe scalaire nue » gardé ; compte des occurrences gardé (15).
+- Sans 425100 la clause rougit (une seule policy castée au lieu de 9) ; avec 425100 : sim5 + m2-s-index = 5 fichiers, 30 tests, code 0.
+- Aucune migration touchée. Train fddbebab1 fusionné.
