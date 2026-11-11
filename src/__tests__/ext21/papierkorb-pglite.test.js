@@ -19,7 +19,6 @@
 //  ⑥ Frist 30 jours (constante) ; ⑦ rejouable.
 //  ROUGE SANS LE FIX : EXT21_OHNE=1 (la base sans la migration).
 // ============================================================
-/* global process */
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { readFileSync } from "node:fs";
 import { r32Base } from "../w4/_r32.js";
