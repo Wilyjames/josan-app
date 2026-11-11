@@ -55,3 +55,26 @@ VERDICTS des wagons rendus (≈40, liste dans etat/M1.md et les RELEVE des chefs
 - ETAT-M1.md : dernier état publié, avec l'historique des battements.
 - ANNUAIRE-M1.md : adresse → session → branche.
 - TETES-0955Z.txt : têtes ls-remote des branches m1/*, a/rev-*, a/lot-*, a/corr-*.
+
+## 8. MISE À JOUR 10:03Z — TOUTES LES FENÊTRES ONT POUSSÉ ET SONT ARRÊTÉES (sauf t-chat). Ces têtes REMPLACENT celles du §1.
+Vérifié par M1 sur origin (git ls-remote / fetch) :
+| adresse | branche @tête finale | point d'arrêt (détail dans le RAPPORT de la branche) |
+|---|---|---|
+| M1.lot-l1 | m1/lot-l-f-l2-2-1111 @06c33dbabb | WAGON urgent F-L2-2 RENDU à A par M1 à 10:01Z (bus …M1-A-ypmv) : migration 419500 derrière AUS read_from.antraege_eigen_strikt, 1 devant / 0 derrière fddbebab1e, merge-tree propre ; banc du wagon 7/7, 47 bancs voisins verts ; banc entier 6 tranches et build NON faits |
+| M1.lot-l1 | a/lot-l-sicherheit-1111 @8215c513bc | dans l'ordre : (1) 111000–111400 derrière des AUS (rien commencé) ; (2) rejouer les rouges des tranches 1–3, puis tranches 4–6 et build ; (3) RENDU L 17/17 sans fusionner le train 30 |
+| M1.lot-k | a/lot-k-paie-reste-1111 @c7ae00aab6 | tranches 1–2 vertes sur la tête fusionnée, 3–6 à jouer, puis RENDU (wagon doit porter P098-1 et P098-6) |
+| M1.lot-k (lot G) | a/lot-g-offline-nummern-1111 @febf62e907 | fusion du train 30 faite, registre 0 écart, bancs à finir |
+| M1.lot-j | a/lot-j-geld-sicht-1111 @b0a1c359f1 | banc d'écriture AUS de 109100 : ROUGE (règle schreiben/ohne de state:material) — voir RAPPORT |
+| M1.t-dispoteam | m1/t-dispoteam-hotfix-1111 @d620dbcf30 ; a/rev-dispoteam-1111 @ebd16172cc | reste : train 31, P037-F3, F22b, Team 1/8/10, HOTFIX-TEAM-CSS-4, contrastes, PR-tl-l-02 |
+| M1.c-lohn1 | m1/c-lohn1-1111 @c831b03764 | wagon 3 (MAJEURES) NON rendu : rejouer les bancs après le recompactage de buero.js, fusionner fddbebab1e, RENDU |
+| M1.c-material | m1/c-material-1111 @4ce178a361 | ce WIP corrige une régression du wagon 3 (QR-Code neu/ändern) : le rendre avec ou avant le wagon 3 ; demande App.jsx à passer à A |
+| M1.c-zeit | a/rev-zeitbefund-1111 @8d112aa721 ; a/rev-abwesenheit-1111 @c23e0c9195 | fusion du train, build, bancs, wagon 2 (P022-1/2/3) : tout reste à faire |
+| M1.r29a | a/corr-verwaltung-1111 @0444ff6f9f | WAGON FINAL relayé à A (bus …na0d), train 30 fusionné, 2853 verts — poste fini sauf VERDICT |
+| M1.r27 | a/rev-papierkorb-1111 @cb3edd8c2c | wagon @5095b4489b relayé à A (migration 419120) ; patch F22b à poser après la fonte de a/q-f22b-1111 |
+| M1.r30a | a/rev-datencenter-1111 @666f8dd46c | banc entier : tranche 1/6 verte ; tranches 2–6 puis wagon |
+| M1.r28 | a/rev-unterkunft-1111 @504ea60e85 | P039-3/4, PR-verw-c-05/06, mock k341 faits ; 4 rouges liens.test.js à vérifier ; banc + WAGON r28-2 |
+| M1.c-einsatz | a/rev-einsatzsteuerung-1111 @76816d8c6c | attend des tiers (F12d : le mock k341 de r28 est maintenant fait) |
+| M1.t-chat | a/rev-chat-1111 @0d9b037753 (à 09:55Z) | ENCORE VIVANTE chez M1 : session_013TyqLJPwmJt6K3UedV224H, sur ordre direct de Wilfrid (« Continu »). M2 NE LA ROUVRE PAS tant qu'elle pousse ; si sa branche ne bouge plus depuis 15 min, la reprendre à sa tête |
+Relèves des chefs : m1/chef-modules-1111 @fe1b33d2ea · m1/chef-revues-1111 @06d8dd4fd0 · m1/chef-lots-1111 @b149e61ab9 (lot-l1 : voir les lignes ci-dessus, plus récentes).
+Sessions de M1 archivées : toutes sauf le coordinateur, M1.chef-lots (en cours d'archivage) et M1.t-chat.
+Règle pour M2 : on CONTINUE chaque poste à la tête ci-dessus et au POINT D'ARRÊT de son RAPPORT ; rien n'est repris à zéro.
