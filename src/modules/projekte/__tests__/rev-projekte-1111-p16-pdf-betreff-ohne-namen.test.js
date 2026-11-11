@@ -5,14 +5,19 @@
 //  salarié — … » : ce Betreff partait tel quel dans le PDF remis au Kunde.
 //  Au Kunde : « 03.11.2026 · Baustelle — … », sans le nom. Le Betreff
 //  ENREGISTRÉ ne change pas (la reconnaissance des anciens Nachträge s'y
-//  appuie : logic.js, altBetreffe). Monde inventé.
+//  appuie : logic.js, altBetreffe). Derrière l'interrupteur
+//  `read_from["projekte:pdf-ohne-namen"] = "an"` (AUS par défaut : le PDF d'avant). Monde inventé.
 // ============================================================
-import { describe, it, expect } from "vitest";
-import { nachtragDokument } from "../export.js";
+import { describe, it, expect, afterEach } from "vitest";
+import { nachtragDokument, P16_SCHALTER } from "../export.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+
+afterEach(() => { _readFromFuerBank(null); });
 import { nachtragKandidaten } from "../logic.js";
 
 const projekt = { id: "p16", titel: "P16-Strecke (erfunden)", kunde: "P16-Kunde AG" };
-const zeilen = (n) => {
+const zeilen = (n, an = true) => {
+  _readFromFuerBank(an ? { [P16_SCHALTER]: "an" } : {});
   const d = nachtragDokument({ projekt, nachtrag: n });
   const t = d.bloecke.find((b) => b && Array.isArray(b.zeilen));
   return JSON.stringify(t.zeilen);
@@ -29,6 +34,10 @@ describe("P-16 — le PDF client ne nomme pas le salarié", () => {
     const z = zeilen({ nr: "N-017", typ: "ausfall", betreff: "2026-11-04 · P16-Süd · Max Erfunden — Ausfallschicht bezahlt", menge: 8, einheit: "h", betrag: 0 });
     expect(z).toContain("04.11.2026 · P16-Süd — Ausfallschicht bezahlt");
     expect(z).not.toContain("Max Erfunden");
+  });
+  it("interrupteur AUS (défaut) : le PDF d'avant, tel quel", () => {
+    const z = zeilen({ nr: "N-019", typ: "zeitraum", betreff: "2026-11-03 · P16-Nord · Erika Erfunden — außerhalb des vereinbarten Zeitraums", betrag: 1 }, false);
+    expect(z).toContain("2026-11-03 · P16-Nord · Erika Erfunden — außerhalb");
   });
   it("un Nachtrag libre garde son Betreff tel quel", () => {
     expect(zeilen({ nr: "N-018", typ: "frei", betreff: "Zusatzleistung · Sicherung · Abend", betrag: 10 })).toContain("Zusatzleistung · Sicherung · Abend");

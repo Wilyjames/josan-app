@@ -22,7 +22,7 @@ import { projekteRepository, PROJEKTE_QK, NACHTRAG_AENDERBAR } from "../reposito
 import {
   projektIst, budgetStand, budgetHinweis, nachtragKandidaten, unbekannteNummern, fnCode, mitIstKorrektur,
   baustellenRegister, baustellenVorschlaegeFuerProjekt,
-} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js";   // audit 11.11
+} from "../logic.js"; import { zahlDe, projektIstRand, projektIstGemerkt } from "../logic.js"; import { sollMaterialAusText, sollMaterialText, schreibGeste } from "../eingabe.js"; import { projektForecast } from "../nachtrag.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { P15_SCHALTER } from "../nachtrag.js";   // audit 11.11 ; revue 11.11 (P-15) : l'interrupteur
 // §9.3 : le chemin des statuts et la vue d'ensemble vivent ici — une seule
 // source pour l'écran et le repository.
 import { NACHTRAG_UEBERGANG, NACHTRAG_STATUS_WORT, nachtragUebersicht, nachtragErkennen } from "../nachtrag.js";
@@ -749,7 +749,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             // 2 500 € consommés : la barre disait « überschritten », le jeton
             // se taisait (il comparait à 3 500 €). Une seule règle, dans
             // nachtrag.js (`projektForecast`) : la COMMANDE entre, le cadre sort.
-            const f = projektForecast({ projekt, stand, nachtraege: projektNachtraege });
+            const f = projektForecast({ projekt, stand, nachtraege: projektNachtraege, ohneErloesNichtMessbar: schalterAn(P15_SCHALTER) })   /* revue 11.11 (P-15) : derrière l'interrupteur, AUS par défaut */;
             return (
               /* `.kf-item-z` replie déjà ses jetons (flex-wrap dans la feuille) —
                  le `style` ne faisait que le redire, avec une marge en pixels. */

@@ -7,7 +7,7 @@
 import { tt } from "../../i18n.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { exEuro, exZahl, dateiName } from "../../lib/export/brand.js";
-import { NACHTRAG_STATUS_WORT } from "./nachtrag.js";
+import { NACHTRAG_STATUS_WORT } from "./nachtrag.js"; import { schalterAn } from "../../data/backendFlag.js"; export const P16_SCHALTER = "projekte:pdf-ohne-namen";   // revue 11.11 (P-16) : read_from[...] = "an" ; absent = AUS (le PDF d'avant)
 
 const oder = (x) => (x && String(x).trim()) || "—"; const clean = (x) => (x == null ? "" : String(x).trim()); const nameVon = (p) => [p && p.pnr, p && p.titel, p && (p.anrs || [])[0]].map(clean).find(Boolean) || "";   // revue 11.11 (P079-06) : le NOM du fichier dit quel projet — jamais « — »
 // R34 (27.10.2026) : un document remis au Kunde parle allemand — « 01.10.2026 »
@@ -16,7 +16,7 @@ const tagDe = (x) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(x || "")
 const mengeDe = (x) => (Number(x) || 0).toLocaleString("de-DE", { maximumFractionDigits: 2 }); const betreffKunde = (n) => { const b = clean(n && n.betreff); if (!b || (n.typ !== "zeitraum" && n.typ !== "ausfall")) return b || "—"; const [kopf, ...rest] = b.split(" — "); const teile = kopf.split(" · "); if (teile.length >= 3) teile.splice(2, 1); if (/^\d{4}-\d{2}-\d{2}$/.test(teile[0])) teile[0] = tagDe(teile[0]); return [teile.join(" · "), ...rest].join(" — "); };   // revue 11.11 (P-16, TRANCHÉ) : au Kunde, le jour en allemand et PAS le nom du salarié — le Betreff enregistré (clé anti-doublon) ne change pas
 
 /** Le PDF d'UN Nachtrag — prêt à envoyer au Kunde. */
-export function nachtragDokument({ projekt, nachtrag }) {
+export function nachtragDokument({ projekt, nachtrag, ohneNamen = schalterAn(P16_SCHALTER) }) {
   const p = projekt || {}, n = nachtrag || {};
   return neuesDokument({
     titel: tt("Nachtrag") + " " + (n.nr || ""),
@@ -42,7 +42,7 @@ export function nachtragDokument({ projekt, nachtrag }) {
         titel: tt("POSITION"),
         kopf: [tt("Art"), tt("Betreff"), tt("Menge"), tt("Betrag")],
         ausrichtung: ["l", "l", "r", "r"],
-        zeilen: [[n.typLabel || n.typ || "—", betreffKunde(n),
+        zeilen: [[n.typLabel || n.typ || "—", ohneNamen ? betreffKunde(n) : (n.betreff || "—"),
           `${mengeDe(n.menge)} ${n.einheit || ""}`.trim(), exEuro(n.betrag || 0)]],
         summe: [tt("Summe"), "", "", exEuro(n.betrag || 0)],
       }),

@@ -69,7 +69,7 @@ describe("les écrans appellent la règle (ce que le rendu sans DOM ne peut pas 
     expect(src).toMatch(/const ok = await sollSetzen\(patch\);\n\s+if \(ok\) toast && toast\(tt\("Zuordnung entfernt ✓"\)\);/);
     expect(src).toMatch(/if \(ok\) \{ setBstNeu\(""\); toast && toast\(tt\("Baustelle zugeordnet ✓"\)\); \}/);
     expect(src).toContain("sollMaterial: sollMaterialAusText(e.target.value)");
-    expect(src).toContain("const f = projektForecast({ projekt, stand, nachtraege: projektNachtraege });");
+    expect(src).toContain("const f = projektForecast({ projekt, stand, nachtraege: projektNachtraege, ohneErloesNichtMessbar: schalterAn(P15_SCHALTER) })");   // revue 11.11 : même appel, plus l'interrupteur P-15 (AUS par défaut)
     expect(src).not.toMatch(/budgetCt: Math\.round\(\(stand\.gesamt/);
   });
   it("LvLosePanel : la saisie d'un LN reste si l'écriture échoue ; l'import ne dit « importiert » qu'écrit", () => {

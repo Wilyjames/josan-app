@@ -12,7 +12,12 @@ Branche `a/rev-projekte-1111` = audit `a/mod-projekte-1111 @dbdd7e9cf9` fusionn�
 | P-16 | basse (TRANCHÉ) | export.js:16, 46 | PDF client d'un Nachtrag Zeitraum/Ausfall : « 2026-11-03 · Baustelle · Nom » → « 03.11.2026 · Baustelle » ; Betreff enregistré inchangé | 68f206803d |
 | P-15 | moyenne (TRANCHÉ) | nachtrag.js projektForecast ; ProjekteBereich.jsx:763 | 500 € accordés, 10 000 € consommés, pas d'Erlös → « Marge gesichert −9 500 € » → « Marge nicht messbar », sans « möglich bis » | 11d862f83c |
 | P-17 | basse (TRANCHÉ) | lvImport.js:37 | cellule texte « 1.150 » → 1,15 ; « 1.234.567 » → 0 → 1150 et 1234567 (règle zahlAusDe) | ea328d9c37 |
+| P069-06/07 | majeure | repository.js anlegen, katalogSetzen | période « bis » avant « von » acceptée, A-Nummern en double, prix de vente −10 €/h accepté → refusés / dédoublonnées | da5e59f2a3 |
+| L6b | moyenne | components/AkteAnsicht.jsx:453 | l'équipe de l'Audit-Probe sans `maId` → un titre rangé sous l'identifiant de la personne n'était pas retrouvé → `maId` résolu par les Stammdaten | 659e56200b |
 | P-18 | basse (TRANCHÉ) | ProjekteBereich.jsx:428-432 | Nachträge ouverts des projets archivés comptés sans explication → « 1 Nachtrag offen (+1 im Archiv) » | 8ee1f569ff |
+
+## Interrupteurs (règle du 11.11 00:25Z)
+P-15 et P-16 réduisent ce que l'on voit : livrés derrière `read_from["projekte:marge-ohne-erloes"]` et `read_from["projekte:pdf-ohne-namen"]`, AUS par défaut ; runbook docs/schalter/projekte-revue-1111.md.
 
 ## Verdict sur l'audit
 9aff564174 BON · 3d69cd845c BON · 608ef3e7a4 BON · 0fa8e7db94 BON · dbdd7e9cf9 BON.

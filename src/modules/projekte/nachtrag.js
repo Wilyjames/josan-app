@@ -322,12 +322,14 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
 //  Nachträge du magasin (euros) vont tels quels — `betragCtVon` lit les deux
 //  formes. En fin de fichier : nachtrag.js est cité par numéro de ligne.
 // ============================================================
-export function projektForecast({ projekt = null, stand = null, nachtraege = [] } = {}) {
+export const P15_SCHALTER = "projekte:marge-ohne-erloes";   // read_from[...] = "an" : P-15 actif ; absent = AUS (comportement d'avant)
+export function projektForecast({ projekt = null, stand = null, nachtraege = [], ohneErloesNichtMessbar = false } = {}) {
   const s = stand || {};
   // Revue 11.11 (P-15, TRANCHÉ) : aucun écran ne saisit `projekt.erloes` — sans lui, « Marge gesichert » valait
   // Nachträge accordés − TOUTE la consommation (500 € accordés, 10 000 € consommés → « −9 500 € » en rouge).
   // Tant que l'Erlös du projet n'est pas saisi, la marge n'est PAS mesurable (`erloesFehlt`) ; rien d'autre ne change.
-  const ohneErloes = !(+((projekt && projekt.erloes) || 0) > 0);
+  // Livré derrière l'interrupteur `P15_SCHALTER` (règle du 11.11 : ce qui RÉDUIT ce qu'un profil voit part AUS).
+  const ohneErloes = !!ohneErloesNichtMessbar && !(+((projekt && projekt.erloes) || 0) > 0);
   const f = forecast({
     budgetCt: Math.round((+s.basis || 0) * 100),
     istKostenCt: Math.round((+s.verbraucht || 0) * 100),
