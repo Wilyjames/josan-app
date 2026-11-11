@@ -243,3 +243,5 @@ todoRepository.aufgabeErinnerungenVorschau = async function ({ now = new Date() 
   const neu = faellig.filter((n) => buch[n.aufgabeId] !== n.tag && zurueck[n.aufgabeId] !== n.tag);
   return { faellig: faellig.length, neu: neu.length };
 };
+// REV-TODO 3 (11.11.2026) — « Übernehmen » d'une proposition, sérialisé : au double tap, le second appel relit le magasin APRÈS le premier et rend null (no-op), au lieu d'un second « übernommen ».
+let VORSCHLAG_SCHLOSS = Promise.resolve(); const vorschlagRoh = todoRepository.vorschlagUebernehmen; todoRepository.vorschlagUebernehmen = function (d) { const lauf = VORSCHLAG_SCHLOSS.then(() => vorschlagRoh.call(todoRepository, d)); VORSCHLAG_SCHLOSS = lauf.then(() => {}, () => {}); return lauf; };

@@ -48,7 +48,7 @@ export const EIGEN_SCHLUESSEL = Object.freeze(["state:fuelreq", "state:notation"
   "state:ist", "state:conf", "state:conf2", "state:verf", "state:wa", "state:qualis", "state:durchfuehrung",
   // doku-mineurs D-3 07.11.2026 — l'archive de la Dokumentation sans les entrées avec montants (20261107115200)
   "state:dokumentationen"]);
-import { basisMerken, basisNehmen, basisGeschrieben, eigenZeileNachfassen } from "./kvEigenZeile.js";   // SANS COLLISION 1 (10.11.2026)
+import { basisMerken, basisNehmen, basisGeschrieben, eigenZeileNachfassen } from "./kvEigenZeile.js"; import { eigenEintragRuf, eigenEintragRefus } from "./kvEigenEintrag.js";   // SANS COLLISION 1 (10.11.2026) · LOT B (11.11.2026)
 const grund = (key) => String(key || "").replace(/^demo:/, "");
 export const eigenSchluessel = (key) => { const g = grund(key);
   return EIGEN_SCHLUESSEL.some((k) => (k.endsWith("*") ? g.startsWith(k.slice(0, -1)) : g === k)); };
@@ -160,12 +160,12 @@ export function eigenVieleRohAuswerten(keys, data) {
  *  toucher ce qui n'est pas à soi → 42501, avec son statut. */
 export async function eigenSchreiben(client, key, json, erwartung, { mitStatus = (e) => e, merk = null, konto = null } = {}) {
   const v = erwartung && erwartung.v != null ? erwartung.v : null; const fertig = (r) => { if (merk) merk.geschrieben(konto, key, json, r.version); return r; };
-  const { data, error, status } = await client.rpc("app_state_eigen_schreiben", { p_key: key, p_wert: json, p_version: v });
+  const { data, error, status } = await eigenEintragRuf(client, key, json, v, merk ? merk.basis(konto, key, v) : null);   // LOT B (11.11.2026) : fuelreq / antraege / sonstige_antraege, base connue → la porte « une demande = une ligne » d'abord (lib/kvEigenEintrag.js) ; sinon, ou porte absente : l'ancienne, comme avant
   if (error) {   // SANS COLLISION 1 (10.11.2026) : la CLÉ a bougé, SA part peut-être pas — le rappel avec la part lue (lib/kvEigenZeile.js) ; refus maintenu, porte absente ou AUS → la collision d'avant
-    if (error.code === "PT409" || error.status === 409 || status === 409) { const z = merk ? await eigenZeileNachfassen(client, key, json, v, merk.basis(konto, key, v), { mitStatus }) : null; if (z) return fertig(z); const f = new Error("Kollision: " + key); f.kollision = true; throw f; }
+    if (error.code === "PT409" || error.status === 409 || status === 409) { const z = merk && !eigenEintragRefus(error) ? await eigenZeileNachfassen(client, key, json, v, merk.basis(konto, key, v), { mitStatus }) : null; if (z) return fertig(z); const f = new Error("Kollision: " + key); f.kollision = true; throw f; }
     throw mitStatus(error, status);
   }
-  return fertig({ version: data && data.version != null ? Number(data.version) : null });
+  return fertig({ version: data && data.eintrag === true ? v : data && data.version != null ? Number(data.version) : null });   // LOT B : « eintrag » = écrit dans la part de MAINTENANT (autre chose que l'envoi) → l'écran reste daté de SA version lue : le geste suivant repasse par la fusion par ligne, et une ancienne porte le refuserait (PT409) au lieu de prendre un envoi périmé
 }
 
 // ============================================================

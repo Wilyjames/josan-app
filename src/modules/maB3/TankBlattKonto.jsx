@@ -1,12 +1,12 @@
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
 // feuille « tkKonto » (onglet tank), 390×844, par scripts/maquette/blatt-zu-jsx.cjs.
 // NE PAS ÉDITER À LA MAIN : relancer le script. Les données réelles se branchent ailleurs.
-import { euro } from "../../lib/format.js";
+import { euro } from "../../lib/format.js"; import { tasteKlick } from "./tasteKlick.js";
 
 // Das echte Minuszeichen (U+2212), nicht der Bindestrich von euro() — wie TankMa.
 const minus = (t) => String(t).replace(/^-/, "\u2212");
 const GRUND_TITEL = { lohnabzug: "Vom Lohn abgezogen", tankbeleg_differenz: "Tankbeleg-Differenz", storno_vorschuss: "Fehlendes Geld" };
-const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) : ""; };
+const kurzTag = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d.getTime()) ? d.toLocaleDateString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit" }) : ""; };
 
 export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege = [], onClose, onTeam }) {
   const vorschlag = (lohnabzuege || []).find((l) => l.status === "vorgeschlagen") || null;
@@ -68,15 +68,12 @@ export default function TankBlattKonto({ saldo = 0, bewegungen = [], lohnabzuege
               <b className={"mx-amt " + (b.betrag < 0 ? "neg" : "pos")}>
                 {minus(euro(b.betrag))}
               </b>
-              <svg className="mx-i mx-chev" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
             </div>
           ))}
         </div>
         <p className="mx-nk-h">
           {"Ist der Beleg kleiner als das gesendete Geld, entsteht eine Differenz auf deinem Konto. Fragen dazu im Chat "}
-          <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")}>
+          <b role="button" tabIndex={0} onClick={() => onTeam && onTeam("kraftstoff")} onKeyDown={tasteKlick(() => onTeam && onTeam("kraftstoff"))}>
             {"Kraftstoff"}
           </b>
           {" in Team."}

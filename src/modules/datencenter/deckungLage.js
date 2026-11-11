@@ -70,7 +70,7 @@ export const OEFFNET_VOR_EINSATZ = Object.freeze([DECKUNG.FEHLT, DECKUNG.ABGELAU
 /** Le cas vers lequel renvoie une pièce non contrôlée (voir au-dessus). */
 export const PRUEFUNG_OFFEN_REGEL = "ma_nicht_planbar";
 
-const txt = (v) => String(v == null ? "" : v).trim();
+const txt = (v) => String(v == null ? "" : v).trim(); export const mitPlanPieces = (vw) => ({ ...vw, maDokumente: vw.maDokumente.map((d) => (d && !d.dateiId && !d.fname ? { ...d, fname: "(ohne Datei)" } : d)) });   // 11.11 (parcours 066 F1) : la pièce que « ＋ Dokument hinzufügen » range n'a jamais de fichier (verwaltung/repository.js SENSIBEL) — la couverture la lit quand même, comme le juge du plan `nichtPlanbar` ; la liste du centre, elle, ne change pas
 
 /** La fenêtre : d'aujourd'hui (inclus) à l'horizon (inclus). L'horizon par
  *  défaut est celui de la Vorschau (décision 54 : trente jours, réglable). */
@@ -170,7 +170,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   const regime = dokumentRegel(stammdaten);
   const katalog = katalogAusHaus({ dokumentTypen: verwaltung.dokumentTypen, einstellungen: { ...(stammdaten && typeof stammdaten === "object" ? stammdaten : {}), dokumentRegel: regime } });
   const lesung = leseDatencenter({
-    quellen: { verwaltung, mitarbeiter, _stand: { gelesenAm: stand.jetzt, fehlendeQuellen: [] } },
+    quellen: { verwaltung: mitPlanPieces(verwaltung), mitarbeiter, _stand: { gelesenAm: stand.jetzt, fehlendeQuellen: [] } },
     weeks, register: Array.isArray(register) ? register : [], zeiger: Array.isArray(zeiger) ? zeiger : [],
   });
   const einsaetze = einsaetzeImFenster(weeks, fenster);
@@ -271,7 +271,7 @@ export function pflichtVorEinsatzAusLage(lage) {
   if (!lage || !Array.isArray(lage.faelle)) return undefined;
   return lage.faelle.map((f) => ({
     id: f.id,
-    name: f.person,
+    title: f.bezeichnung || f.person,   // 11.11 (parcours 066 F2) : la carte nomme SA pièce — `objektLesen` prend le premier de title·baustelle·name·titel ; la personne reste dans `person`
     person: f.person,
     titel: f.bezeichnung,
     baustelle: f.ersteSchicht.baustelle,

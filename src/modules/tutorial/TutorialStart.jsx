@@ -14,8 +14,8 @@ import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { kapitelStand, profilStand } from "../../lib/tutorial/lauf.js";
 import { DROLE_IC } from "../../lib/roles.js";
-
-const STAND_WORT = { offen: "Neu", gesehen: "Gesehen", wiederholt: "Wiederholt" };
+import { escapeVerlaesst, fokusAuf } from "./tasten.js";
+const STAND_WORT = { offen: "Neu", gesehen: "Gesehen", wiederholt: "Wiederholt" };   const fokusBeimOeffnen = (el) => { fokusAuf(el); };   // le ✕ prend le focus à l'ouverture (tasten.js)
 
 // 02.10.2026 · Wortlaut 373 — « trop monotone ». Chaque module a son signe,
 // et les cartes alternent cinq teintes de la maison : une page de quinze
@@ -91,12 +91,12 @@ export default function TutorialStart({ profil = "", profilText, kapitel, weiter
   // C est le défaut du n°301 : un ancêtre à `transform` ou à `backdrop-filter`
   // devient le cadre d un `position: fixed` (Wortlaut 360).
   return createPortal(
-    <div className="tut-blatt rf-verwaltung-tutorial" data-anker="tutorial.start" role="dialog" aria-modal="true" aria-label={tt("Tutorial")}>
+    <div className="tut-blatt rf-verwaltung-tutorial" data-anker="tutorial.start" role="dialog" aria-modal="true" aria-label={tt("Tutorial")}
+      onKeyDown={(e) => { if (escapeVerlaesst(e) && typeof onSchliessen === "function") { e.preventDefault(); onSchliessen(); } }}>
       <header className="tut-blatt-kopf">
         <div className="tut-blatt-zeile">
           <h2 className="tut-blatt-t">{tt("Tutorial")}</h2>
-          <button type="button" className="tut-zu" data-anker="tutorial.start-schliessen" aria-label={tt("Schließen")} title={tt("Schließen")}
-            onClick={onSchliessen}>✕</button>
+          <button type="button" className="tut-zu" data-anker="tutorial.start-schliessen" aria-label={tt("Schließen")} title={tt("Schließen")} ref={fokusBeimOeffnen} onClick={onSchliessen}>✕</button>
         </div>
         <div className="tut-held">
           <span className="tut-medaille" aria-hidden="true">{DROLE_IC[profil] || "🧑‍🔧"}</span>

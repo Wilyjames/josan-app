@@ -386,7 +386,7 @@ export function offenerVorschussAmTag(antraege, neu, jetzt = new Date().toISOStr
  *  premier Vorschuss (montant, heure) se pose à côté par
  *  `vorschussHeuteSchonText` : un gabarit ne se traduit pas. */
 export const VORSCHUSS_HEUTE_SCHON =
-  "Heute läuft schon ein Vorschuss-Antrag — bitte diesen ändern statt einen zweiten zu stellen";
+  "Heute läuft schon ein Vorschuss-Antrag — warte auf die Entscheidung oder schreib der Lohnbuchhaltung";
 
 /** Le refus complet : le mot fixe, puis le premier Vorschuss nommé entre
  *  parenthèses — son montant et son heure de Berlin. La parenthèse survit à

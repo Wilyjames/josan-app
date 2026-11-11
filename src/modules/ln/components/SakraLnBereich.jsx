@@ -65,7 +65,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
   // n°61 (04.08) : « le sakra upload un LN met le zeitraum » — la période
   // couverte par le Nachweis, par défaut le jour de la Schicht. À
   // l'acceptation, le LN-Management pose le haken sur TOUT ce Zeitraum.
-  const [zr, setZr] = useState({}); // { key: { von, bis } }
+  const [zr, setZr] = useState({}); // { key: { von, bis } } — MOD-LN 1111 · 1 : rangée DÉJÀ retournée (sakraZeitraum), les champs montrent ce qui part
   const zeitraumVon = (e) => sakraZeitraum(e, zr[e.key]);
 
   const dateiWaehlen = async (ev) => {
@@ -140,7 +140,7 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
       eingabe: { label: tt("Grund"), pflicht: true, platzhalter: tt("z. B. falsche Datei hochgeladen") },
     });
     if (!antwort || !antwort.ok) return;
-    const r = await entfernen(eintrag, String(antwort.text || "").trim());
+    let r; try { r = await entfernen(eintrag, String(antwort.text || "").trim()); } catch (err) { return toast && toast(tt((err && err.message) || "Aktion fehlgeschlagen"), "err"); }   // MOD-LN 1111 · 2 : la porte JETTE son refus — il se dit, la boîte ne se ferme plus sur un silence
     if (r && r.verweigert) toast && toast(tt("Bereits geprüft — kann nicht entfernt werden"), "warn");
     else toast && toast(tt("Upload entfernt"));
   };
@@ -207,11 +207,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
                   <span className="fns">{tt("Zeitraum des Nachweises")}:</span>
                   <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                     value={(zr[e.key] && zr[e.key].von) || (zeitraumVon(e) || {}).von || ""}
-                    onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), von: ev.target.value } }))}/>
+                    onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: sakraZeitraum(e, { ...(s2[e.key] || {}), von: ev.target.value }) || {} }))}/>
                   <span className="fns">→</span>
                   <DatumFeld className="inp mini" readOnly={nurLesen} disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
                     value={(zr[e.key] && zr[e.key].bis) || (zeitraumVon(e) || {}).bis || ""}
-                    onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: { ...(s2[e.key] || {}), bis: ev.target.value } }))}/>
+                    onChange={(ev) => setZr((s2) => ({ ...s2, [e.key]: sakraZeitraum(e, { ...(s2[e.key] || {}), bis: ev.target.value }) || {} }))}/>
                   {e.rec && e.rec.zeitraum && <span className="fns">({tt("eingereicht")}: {e.rec.zeitraum.von} → {e.rec.zeitraum.bis})</span>}
                 </div>}
 

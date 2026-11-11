@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-10T22:41:07.191Z",
+ "erzeugtAm": "2026-11-11T03:53:56.636Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7883
+   "gestes": 7882
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 5087,
+  "liens": 5100,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7883,
-  "gestesPorteurs": 5851,
-  "liensOuverts": 5087,
-  "liensFermes": 921,
+  "gestes": 7882,
+  "gestesPorteurs": 5850,
+  "liensOuverts": 5100,
+  "liensFermes": 934,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 581,
   "chaines": 17,
   "portesCiteesInconnues": 53,
-  "lectures": 13867,
+  "lectures": 13866,
   "ancresIntrouvables": 216
  },
  "parJour": {
@@ -838,6 +838,8 @@
      "deckt": [
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:conf2",
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:warueck",
       "lien:bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:app_state",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -1434,6 +1436,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -9475,21 +9478,6 @@
      ]
     },
     {
-     "id": "2026-11-26|teamleiter|ohne-r2|kanalRepository.senden#kontrolle",
-     "tor": "kanalRepository.senden",
-     "akteur": "teamleiter",
-     "deckt": [
-      "lien:kanalRepository.senden>kv:state:eventlog",
-      "lien:kanalRepository.senden>kv:state:sakrakanal",
-      "lien:kanalRepository.senden>lokal:verlauf:offen",
-      "lien:kanalRepository.senden>tabelle:app_state",
-      "lien:kanalRepository.senden>tabelle:kv_dateien_stand",
-      "lien:kanalRepository.senden>tabelle:papierkorb",
-      "lien:kanalRepository.senden>tabelle:rechte_katalog",
-      "lien:kanalRepository.senden>tabelle:role_permissions"
-     ]
-    },
-    {
      "id": "2026-11-26|teamleiter|ohne-r2|kontrolleRepository.setzen#kontrolle",
      "tor": "kontrolleRepository.setzen",
      "akteur": "teamleiter",
@@ -10205,6 +10193,7 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -14538,6 +14527,7 @@
     "befundRepository.aufgabeTrennen>tabelle:rechte_katalog",
     "befundRepository.aufgabeTrennen>tabelle:role_permissions",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
     "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
     "bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -14571,6 +14561,8 @@
     "bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
     "bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+    "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+    "bestaetigungRepository.zeileEntfernt>kv:state:warueck",
     "bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
     "bestaetigungRepository.zeileEntfernt>tabelle:app_state",
     "bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -14813,6 +14805,7 @@
     "fahrgemeinschaftenRepository.ablehnen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.ablehnen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
     "fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -18640,6 +18633,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -18656,6 +18650,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -18703,6 +18698,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -18798,6 +18794,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -18815,6 +18812,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -18831,6 +18829,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -19060,6 +19059,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -19077,6 +19077,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -19093,6 +19094,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -19877,6 +19879,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -19894,6 +19897,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -19910,6 +19914,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -22589,6 +22594,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -24167,6 +24173,7 @@
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -24177,6 +24184,7 @@
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -24186,6 +24194,7 @@
     "fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -25180,6 +25189,8 @@
      "deckt": [
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:conf2",
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:warueck",
       "lien:bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:app_state",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -25269,6 +25280,8 @@
      "deckt": [
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
       "lien:bestaetigungRepository.bloeckeVerschieben>lokal:verlauf:offen",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:app_state",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
@@ -25457,6 +25470,8 @@
      "deckt": [
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
       "lien:bestaetigungRepository.bloeckeVerschieben>lokal:verlauf:offen",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:app_state",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
@@ -26990,6 +27005,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -27006,6 +27022,8 @@
      "deckt": [
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
       "lien:bestaetigungRepository.bloeckeVerschieben>lokal:verlauf:offen",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:app_state",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
@@ -27021,6 +27039,8 @@
      "deckt": [
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:conf2",
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:warueck",
       "lien:bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:app_state",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -32467,6 +32487,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -32483,6 +32504,8 @@
      "deckt": [
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
       "lien:bestaetigungRepository.bloeckeVerschieben>lokal:verlauf:offen",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:app_state",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
@@ -32498,6 +32521,8 @@
      "deckt": [
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:conf2",
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:warueck",
       "lien:bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:app_state",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -33453,6 +33478,7 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -36536,6 +36562,7 @@
     "baremRepository.wechseln>tabelle:rechte_katalog",
     "baremRepository.wechseln>tabelle:role_permissions",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
     "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
     "bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -36557,6 +36584,8 @@
     "bestaetigungRepository.antwort>tabelle:tankbelege",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
     "bestaetigungRepository.bloeckeVerschieben>lokal:verlauf:offen",
     "bestaetigungRepository.bloeckeVerschieben>tabelle:app_state",
     "bestaetigungRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
@@ -36565,6 +36594,8 @@
     "bestaetigungRepository.bloeckeVerschieben>tabelle:role_permissions",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
     "bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+    "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+    "bestaetigungRepository.zeileEntfernt>kv:state:warueck",
     "bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
     "bestaetigungRepository.zeileEntfernt>tabelle:app_state",
     "bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -38258,6 +38289,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -39710,6 +39742,8 @@
      "deckt": [
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
       "lien:bestaetigungRepository.bloeckeVerschieben>lokal:verlauf:offen",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:app_state",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
@@ -39744,6 +39778,8 @@
      "deckt": [
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:conf2",
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:warueck",
       "lien:bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:app_state",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -48213,6 +48249,8 @@
     "bestaetigungRepository.antwort>tabelle:tankbelege",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
     "bestaetigungRepository.bloeckeVerschieben>lokal:verlauf:offen",
     "bestaetigungRepository.bloeckeVerschieben>tabelle:app_state",
     "bestaetigungRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
@@ -48233,6 +48271,8 @@
     "bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
     "bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+    "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+    "bestaetigungRepository.zeileEntfernt>kv:state:warueck",
     "bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
     "bestaetigungRepository.zeileEntfernt>tabelle:app_state",
     "bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -48627,6 +48667,7 @@
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -49822,6 +49863,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -50316,6 +50358,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -50350,6 +50393,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -50383,6 +50427,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -50401,6 +50446,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.aendern>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.aendern>tabelle:app_state",
@@ -50416,6 +50462,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -50434,6 +50481,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -50449,6 +50497,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.aendern>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.aendern>tabelle:app_state",
@@ -50464,6 +50513,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -50482,6 +50532,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -50644,6 +50695,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -50662,6 +50714,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.aendern>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.aendern>tabelle:app_state",
@@ -50745,6 +50798,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -50762,6 +50816,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -50796,6 +50851,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -50834,6 +50890,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -50852,6 +50909,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -51489,6 +51547,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -51507,6 +51566,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.aendern>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.aendern>tabelle:app_state",
@@ -51537,6 +51597,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -51555,6 +51616,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -54131,6 +54193,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -54149,6 +54212,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.aendern>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.aendern>tabelle:app_state",
@@ -54179,6 +54243,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -54197,6 +54262,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -57106,6 +57172,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -57176,6 +57243,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -57222,6 +57290,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.aendern>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.aendern>tabelle:app_state",
@@ -59764,6 +59833,7 @@
     "fahrgemeinschaftenRepository.ablehnen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.ablehnen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
     "fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -59775,6 +59845,7 @@
     "fahrgemeinschaftenRepository.ablehnungAufheben>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.ablehnungAufheben>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.aendern>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.aendern>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.aendern>tabelle:app_state",
@@ -59823,6 +59894,7 @@
     "fahrgemeinschaftenRepository.durchgefuehrtSetzen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.durchgefuehrtSetzen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -59833,6 +59905,7 @@
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -59853,6 +59926,7 @@
     "fahrgemeinschaftenRepository.fahrerAusgefallen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.fahrerAusgefallen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
     "fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -59877,6 +59951,7 @@
     "fahrgemeinschaftenRepository.fahrerZurueck>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -59888,6 +59963,7 @@
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -61809,6 +61885,7 @@
      "akteur": "gf",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -61959,6 +62036,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -61973,6 +62051,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -61987,6 +62066,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -62001,6 +62081,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -62015,6 +62096,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -62029,6 +62111,7 @@
      "akteur": "statistiker",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -64095,6 +64178,7 @@
     "materialRepository.bewegungBuchen>tabelle:rechte_katalog",
     "materialRepository.bewegungBuchen>tabelle:role_permissions",
     "nachfassenRepository.nachfassen>kv:state:eventlog",
+    "nachfassenRepository.nachfassen>kv:state:nachfassen",
     "nachfassenRepository.nachfassen>lokal:verlauf:offen",
     "nachfassenRepository.nachfassen>tabelle:app_state",
     "nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -65969,7 +66053,14 @@
      "akteur": "master",
      "relit": [
       "lien:fahrgemeinschaftenRepository.ablehnen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.bestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fgVorschlagRepository.entfernen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fgVorschlagRepository.speichern>kv:state:fahrgemeinschaft_vorschlaege"
      ]
@@ -65980,7 +66071,14 @@
      "akteur": "master",
      "relit": [
       "lien:fahrgemeinschaftenRepository.ablehnen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.bestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fgVorschlagRepository.entfernen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fgVorschlagRepository.speichern>kv:state:fahrgemeinschaft_vorschlaege"
      ]
@@ -66774,7 +66872,8 @@
      "tor": "nachfassenRepository.letzterRegard",
      "akteur": "master",
      "relit": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen"
+      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen"
      ]
     },
     {
@@ -66782,7 +66881,8 @@
      "tor": "nachfassenRepository.liste",
      "akteur": "master",
      "relit": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen"
+      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen"
      ]
     },
     {
@@ -66790,7 +66890,8 @@
      "tor": "nachfassenRepository.regardJe",
      "akteur": "master",
      "relit": [
-      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen"
+      "lien:backup.dashboardsZuruecksetzen>kv:state:nachfassen",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen"
      ]
     },
     {
@@ -67575,6 +67676,11 @@
       "lien:backup.dashboardsZuruecksetzen>kv:state:erinner",
       "lien:backup.dashboardsZuruecksetzen>kv:state:planungsfaelle",
       "lien:backup.dashboardsZuruecksetzen>kv:state:warueck",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:warueck",
       "lien:rueckRepository.abwesenheitAbgleichen>kv:state:planungsfaelle",
       "lien:rueckRepository.erfassen>kv:state:warueck",
       "lien:rueckRepository.erinnern>kv:state:erinner",
@@ -70196,12 +70302,17 @@
     "befundRepository.befundWiedereroeffnen>kv:state:notifv2",
     "befundRepository.befundZuruecknehmen>kv:state:notifv2",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungRepository.antwort>kv:state:conf2",
     "bestaetigungRepository.antwort>kv:state:notifv2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
     "bestaetigungRepository.wocheBestaetigen>kv:state:conf2",
     "bestaetigungRepository.wocheBestaetigen>kv:state:notifv2",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
+    "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+    "bestaetigungRepository.zeileEntfernt>kv:state:warueck",
     "bestaetigungRepository.zuruecknehmen>kv:state:conf2",
     "bilanzRepository.wochenbildVormerken>kv:state:smart-bilanz",
     "bueroRepository.bearbeiten>kv:state:buero",
@@ -70341,8 +70452,10 @@
     "fahrgemeinschaftenRepository.ablehnen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.ablehnen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.ablehnen>kv:state:notifv2",
+    "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
+    "fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.aktualitaetPruefen>kv:state:fahrgemeinschaft_probleme",
     "fahrgemeinschaftenRepository.aktualitaetPruefen>kv:state:fahrgemeinschaften",
@@ -70352,12 +70465,15 @@
     "fahrgemeinschaftenRepository.bestaetigen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.bestaetigungAufheben>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.durchgefuehrtSetzen>kv:state:fahrgemeinschaften",
+    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
+    "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.fahrerAusgefallen>kv:state:fahrgemeinschaft",
     "fahrgemeinschaftenRepository.fahrerAusgefallen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.fahrerAusgefallen>kv:state:notifv2",
+    "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
     "fahrgemeinschaftenRepository.fahrerZurueck>kv:state:fahrgemeinschaft",
@@ -70366,8 +70482,10 @@
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.stornoKaskade>kv:state:fahrgemeinschaft_probleme",
     "fahrgemeinschaftenRepository.stornoKaskade>kv:state:fahrgemeinschaften",
@@ -70691,6 +70809,7 @@
     "materialRepository.verlustBuchen>kv:state:notifv2",
     "materialRepository.vorschlagEntscheiden>kv:state:material",
     "materialRepository.vorschlagEntscheiden>kv:state:notifv2",
+    "nachfassenRepository.nachfassen>kv:state:nachfassen",
     "nichtkonformitaetenRepository.bewerten>kv:state:nichtkonformitaeten",
     "nichtkonformitaetenRepository.bewerten>kv:state:notifv2",
     "nichtkonformitaetenRepository.erfassen>kv:state:nichtkonformitaeten",
@@ -71783,6 +71902,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -71801,6 +71921,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.aendern>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.aendern>tabelle:app_state",
@@ -71884,6 +72005,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -71902,6 +72024,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -72096,6 +72219,24 @@
       "lien:notationRepository.stellungnahmeLoeschen>tabelle:papierkorb",
       "lien:notationRepository.stellungnahmeLoeschen>tabelle:rechte_katalog",
       "lien:notationRepository.stellungnahmeLoeschen>tabelle:role_permissions"
+     ]
+    },
+    {
+     "id": "2026-12-03|gf|monat-zu|notationRepository.stellungnahmeSpeichern#kontrolle",
+     "tor": "notationRepository.stellungnahmeSpeichern",
+     "akteur": "gf",
+     "deckt": [
+      "lien:notationRepository.stellungnahmeSpeichern>kv:state:eventlog",
+      "lien:notationRepository.stellungnahmeSpeichern>kv:state:notation",
+      "lien:notationRepository.stellungnahmeSpeichern>kv:state:notifv2",
+      "lien:notationRepository.stellungnahmeSpeichern>lokal:josan.glocke.warteschlange",
+      "lien:notationRepository.stellungnahmeSpeichern>lokal:verlauf:offen",
+      "lien:notationRepository.stellungnahmeSpeichern>tabelle:app_state",
+      "lien:notationRepository.stellungnahmeSpeichern>tabelle:kv_dateien_stand",
+      "lien:notationRepository.stellungnahmeSpeichern>tabelle:notifications",
+      "lien:notationRepository.stellungnahmeSpeichern>tabelle:papierkorb",
+      "lien:notationRepository.stellungnahmeSpeichern>tabelle:rechte_katalog",
+      "lien:notationRepository.stellungnahmeSpeichern>tabelle:role_permissions"
      ]
     },
     {
@@ -74731,6 +74872,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -74748,6 +74890,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -74764,6 +74907,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -77822,6 +77966,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -77839,6 +77984,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -77856,6 +78002,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -77873,6 +78020,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -77890,6 +78038,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -77907,6 +78056,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -77924,6 +78074,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -77941,6 +78092,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -77958,6 +78110,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -77976,6 +78129,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -78838,6 +78992,7 @@
     "fahrgemeinschaftenRepository.ablehnen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.ablehnen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.ablehnungAufheben>kv:state:notifv2",
     "fahrgemeinschaftenRepository.ablehnungAufheben>lokal:josan.glocke.warteschlange",
@@ -78849,6 +79004,7 @@
     "fahrgemeinschaftenRepository.ablehnungAufheben>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.ablehnungAufheben>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.aendern>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.aendern>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.aendern>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.aendern>tabelle:app_state",
@@ -78897,6 +79053,7 @@
     "fahrgemeinschaftenRepository.durchgefuehrtSetzen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.durchgefuehrtSetzen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -78907,6 +79064,7 @@
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.empfangZurueckziehen>tabelle:app_state",
@@ -78927,6 +79085,7 @@
     "fahrgemeinschaftenRepository.fahrerAusgefallen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.fahrerAusgefallen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.fahrerWechseln>kv:state:notifv2",
     "fahrgemeinschaftenRepository.fahrerWechseln>lokal:josan.glocke.warteschlange",
@@ -78951,6 +79110,7 @@
     "fahrgemeinschaftenRepository.fahrerZurueck>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -78962,6 +79122,7 @@
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -79960,6 +80121,17 @@
     "notationRepository.stellungnahmeLoeschen>tabelle:papierkorb",
     "notationRepository.stellungnahmeLoeschen>tabelle:rechte_katalog",
     "notationRepository.stellungnahmeLoeschen>tabelle:role_permissions",
+    "notationRepository.stellungnahmeSpeichern>kv:state:eventlog",
+    "notationRepository.stellungnahmeSpeichern>kv:state:notation",
+    "notationRepository.stellungnahmeSpeichern>kv:state:notifv2",
+    "notationRepository.stellungnahmeSpeichern>lokal:josan.glocke.warteschlange",
+    "notationRepository.stellungnahmeSpeichern>lokal:verlauf:offen",
+    "notationRepository.stellungnahmeSpeichern>tabelle:app_state",
+    "notationRepository.stellungnahmeSpeichern>tabelle:kv_dateien_stand",
+    "notationRepository.stellungnahmeSpeichern>tabelle:notifications",
+    "notationRepository.stellungnahmeSpeichern>tabelle:papierkorb",
+    "notationRepository.stellungnahmeSpeichern>tabelle:rechte_katalog",
+    "notationRepository.stellungnahmeSpeichern>tabelle:role_permissions",
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog",
     "planungRepository.planKonfliktWahlSetzen>lokal:verlauf:offen",
     "planungRepository.planKonfliktWahlSetzen>tabelle:app_state",
@@ -81095,6 +81267,8 @@
      "deckt": [
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
       "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
       "lien:bestaetigungRepository.bloeckeVerschieben>lokal:verlauf:offen",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:app_state",
       "lien:bestaetigungRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
@@ -81110,6 +81284,8 @@
      "deckt": [
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:conf2",
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:warueck",
       "lien:bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:app_state",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -82996,24 +83172,6 @@
       "lien:notationRepository.stellungnahmeAntworten>tabelle:papierkorb",
       "lien:notationRepository.stellungnahmeAntworten>tabelle:rechte_katalog",
       "lien:notationRepository.stellungnahmeAntworten>tabelle:role_permissions"
-     ]
-    },
-    {
-     "id": "2026-12-04|gf|ohne-m2|notationRepository.stellungnahmeSpeichern#kontrolle",
-     "tor": "notationRepository.stellungnahmeSpeichern",
-     "akteur": "gf",
-     "deckt": [
-      "lien:notationRepository.stellungnahmeSpeichern>kv:state:eventlog",
-      "lien:notationRepository.stellungnahmeSpeichern>kv:state:notation",
-      "lien:notationRepository.stellungnahmeSpeichern>kv:state:notifv2",
-      "lien:notationRepository.stellungnahmeSpeichern>lokal:josan.glocke.warteschlange",
-      "lien:notationRepository.stellungnahmeSpeichern>lokal:verlauf:offen",
-      "lien:notationRepository.stellungnahmeSpeichern>tabelle:app_state",
-      "lien:notationRepository.stellungnahmeSpeichern>tabelle:kv_dateien_stand",
-      "lien:notationRepository.stellungnahmeSpeichern>tabelle:notifications",
-      "lien:notationRepository.stellungnahmeSpeichern>tabelle:papierkorb",
-      "lien:notationRepository.stellungnahmeSpeichern>tabelle:rechte_katalog",
-      "lien:notationRepository.stellungnahmeSpeichern>tabelle:role_permissions"
      ]
     },
     {
@@ -86630,6 +86788,7 @@
      "akteur": "qm",
      "deckt": [
       "lien:nachfassenRepository.nachfassen>kv:state:eventlog",
+      "lien:nachfassenRepository.nachfassen>kv:state:nachfassen",
       "lien:nachfassenRepository.nachfassen>lokal:verlauf:offen",
       "lien:nachfassenRepository.nachfassen>tabelle:app_state",
       "lien:nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -87482,6 +87641,7 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -89296,6 +89456,7 @@
     "befundRepository.aufgabeTrennen>tabelle:rechte_katalog",
     "befundRepository.aufgabeTrennen>tabelle:role_permissions",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
     "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
     "bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -89317,6 +89478,8 @@
     "bestaetigungRepository.antwort>tabelle:tankbelege",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:planungsfaelle",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:warueck",
     "bestaetigungRepository.bloeckeVerschieben>lokal:verlauf:offen",
     "bestaetigungRepository.bloeckeVerschieben>tabelle:app_state",
     "bestaetigungRepository.bloeckeVerschieben>tabelle:kv_dateien_stand",
@@ -89337,6 +89500,8 @@
     "bestaetigungRepository.wocheBestaetigen>tabelle:tankbelege",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
     "bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+    "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+    "bestaetigungRepository.zeileEntfernt>kv:state:warueck",
     "bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
     "bestaetigungRepository.zeileEntfernt>tabelle:app_state",
     "bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -91077,6 +91242,7 @@
     "materialRepository.vorschlagEntscheiden>tabelle:rechte_katalog",
     "materialRepository.vorschlagEntscheiden>tabelle:role_permissions",
     "nachfassenRepository.nachfassen>kv:state:eventlog",
+    "nachfassenRepository.nachfassen>kv:state:nachfassen",
     "nachfassenRepository.nachfassen>lokal:verlauf:offen",
     "nachfassenRepository.nachfassen>tabelle:app_state",
     "nachfassenRepository.nachfassen>tabelle:kv_dateien_stand",
@@ -91207,17 +91373,6 @@
     "notationRepository.stellungnahmeAntworten>tabelle:papierkorb",
     "notationRepository.stellungnahmeAntworten>tabelle:rechte_katalog",
     "notationRepository.stellungnahmeAntworten>tabelle:role_permissions",
-    "notationRepository.stellungnahmeSpeichern>kv:state:eventlog",
-    "notationRepository.stellungnahmeSpeichern>kv:state:notation",
-    "notationRepository.stellungnahmeSpeichern>kv:state:notifv2",
-    "notationRepository.stellungnahmeSpeichern>lokal:josan.glocke.warteschlange",
-    "notationRepository.stellungnahmeSpeichern>lokal:verlauf:offen",
-    "notationRepository.stellungnahmeSpeichern>tabelle:app_state",
-    "notationRepository.stellungnahmeSpeichern>tabelle:kv_dateien_stand",
-    "notationRepository.stellungnahmeSpeichern>tabelle:notifications",
-    "notationRepository.stellungnahmeSpeichern>tabelle:papierkorb",
-    "notationRepository.stellungnahmeSpeichern>tabelle:rechte_katalog",
-    "notationRepository.stellungnahmeSpeichern>tabelle:role_permissions",
     "notationRepository.stellungnahmeStatus>kv:state:eventlog",
     "notationRepository.stellungnahmeStatus>kv:state:notation",
     "notationRepository.stellungnahmeStatus>lokal:verlauf:offen",
@@ -94368,6 +94523,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94385,6 +94541,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94402,6 +94559,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94419,6 +94577,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94436,6 +94595,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94453,6 +94613,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94470,6 +94631,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94487,6 +94649,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94504,6 +94667,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94521,6 +94685,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -94539,6 +94704,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -95135,6 +95301,7 @@
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -95146,6 +95313,7 @@
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -96719,6 +96887,7 @@
      "akteur": "fahrgemeinschaft",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -96735,6 +96904,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -96754,6 +96924,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -98056,6 +98227,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98073,6 +98245,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98090,6 +98263,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98107,6 +98281,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98124,6 +98299,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98141,6 +98317,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98158,6 +98335,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98175,6 +98353,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98192,6 +98371,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98210,6 +98390,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -98871,6 +99052,7 @@
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -98882,6 +99064,7 @@
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -98893,6 +99076,7 @@
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -100882,6 +101066,7 @@
      "akteur": "verwaltung",
      "deckt": [
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+      "lien:bestaetigungNamenRepository.umhaengen>kv:state:erinner",
       "lien:bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
       "lien:bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
       "lien:bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -102504,6 +102689,7 @@
     "aufenthaltRepository.aufenthaltEntfernen>tabelle:role_permissions",
     "backup.dashboardsZuruecksetzen>kv:state:antraege",
     "bestaetigungNamenRepository.umhaengen>kv:state:conf2",
+    "bestaetigungNamenRepository.umhaengen>kv:state:erinner",
     "bestaetigungNamenRepository.umhaengen>kv:state:eventlog",
     "bestaetigungNamenRepository.umhaengen>lokal:verlauf:offen",
     "bestaetigungNamenRepository.umhaengen>tabelle:app_state",
@@ -108826,6 +109012,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -108843,6 +109030,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -108860,6 +109048,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -108877,6 +109066,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -108894,6 +109084,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -108911,6 +109102,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -108929,6 +109121,7 @@
      "deckt": [
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+      "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -108947,6 +109140,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -108964,6 +109158,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -108981,6 +109176,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -108998,6 +109194,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -109015,6 +109212,7 @@
      "akteur": "mitarbeiter",
      "deckt": [
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
       "lien:fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -109497,6 +109695,7 @@
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:rechte_katalog",
     "fahrgemeinschaftenRepository.bestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.empfangBestaetigen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.empfangBestaetigen>lokal:josan.glocke.warteschlange",
@@ -109508,6 +109707,7 @@
     "fahrgemeinschaftenRepository.empfangBestaetigen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_probleme",
+    "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>kv:state:notifv2",
     "fahrgemeinschaftenRepository.mitfahrtAbsagen>lokal:josan.glocke.warteschlange",
@@ -110005,6 +110205,8 @@
      "deckt": [
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:conf2",
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:warueck",
       "lien:bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:app_state",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -110020,6 +110222,8 @@
      "deckt": [
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:conf2",
       "lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+      "lien:bestaetigungRepository.zeileEntfernt>kv:state:warueck",
       "lien:bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:app_state",
       "lien:bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -110077,6 +110281,7 @@
      "glied": 6,
      "deckt": [
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+      "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
       "lien:fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
       "lien:fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
       "lien:fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -110821,6 +111026,8 @@
     "bestaetigungRepository.antwort>tabelle:tankbelege",
     "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
     "bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
+    "bestaetigungRepository.zeileEntfernt>kv:state:planungsfaelle",
+    "bestaetigungRepository.zeileEntfernt>kv:state:warueck",
     "bestaetigungRepository.zeileEntfernt>lokal:verlauf:offen",
     "bestaetigungRepository.zeileEntfernt>tabelle:app_state",
     "bestaetigungRepository.zeileEntfernt>tabelle:kv_dateien_stand",
@@ -110864,6 +111071,7 @@
     "dokumentAblage.papierLnAnlegen>tabelle:rechte_katalog",
     "dokumentAblage.papierLnAnlegen>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",
@@ -118843,6 +119051,7 @@
     "dokumentAblage.unterschreiben>tabelle:rechte_katalog",
     "dokumentAblage.unterschreiben>tabelle:role_permissions",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:eventlog",
+    "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaft_vorschlaege",
     "fahrgemeinschaftenRepository.statusSetzen>kv:state:fahrgemeinschaften",
     "fahrgemeinschaftenRepository.statusSetzen>lokal:verlauf:offen",
     "fahrgemeinschaftenRepository.statusSetzen>tabelle:app_state",

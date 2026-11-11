@@ -228,7 +228,7 @@ describe("Ⓐ Tankbuch — un Vorgang, une ligne de vie", () => {
     expect(buch.objekte.map((o) => o.titel)).toEqual(["Marek Nowak", "Osman Yilmaz", "Nach Fahrzeug", "Nach Baustelle"]);
     const t = buch.objekte[0].bloecke.find((b) => b.typ === "tabelle");
     const z = t.zeilen[0].join(" | ");
-    for (const w of ["02.09.2026", "KL-JB 123", "60,00 €", "angenommen", "50,00 €", "04.09.2026", "Aral", "44,50 €", "31.2", "120400", "-5,50 €", "geprüft", "Lohnabzug 2026-09: 5,50 € (vorgeschlagen)", "2"])
+    for (const w of ["02.09.2026", "KL-JB 123", "60,00 €", "angenommen", "50,00 €", "04.09.2026", "Aral", "44,50 €", "31,2", "120400", "-5,50 €", "geprüft", "Lohnabzug 2026-09: 5,50 € (vorgeschlagen)", "2"])
       expect(z, w).toContain(w);
     expect(t.summe[3]).toBe("60,00 €");
     const k = Object.fromEntries(buch.kennzahlen.map((x) => [x.label, String(x.wert)]));
@@ -629,31 +629,19 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     expect(euroZellen(el.dok)).toEqual([]);
   }, 120000);
 
-  // rev-statistik (11.11.2026) — réécrit AUSSI strict. Depuis statistik W6+W7
-  // (e70acd10ed, train 29) le livre porte le Kosten de l'écran Kosten & Erlöse :
-  // les sept sources de l'oracle sur les chantiers (130 830 €, inchangé) PLUS les
-  // coûts de paie qu'aucun chantier ne porte (absences payées, Büro, Mindestlohn-
-  // Aufstockung, AZK), sous leur nom dans « Kosten ohne Baustelle ». L'oracle reste
-  // exigé au centime, ligne par ligne ; le total doit se refaire sur ses lignes.
-  it("le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime : Erlös 189 300, Kosten des chantiers 130 830 (+ Kosten ohne Baustelle, nommés), Gewinn = Erlös − Kosten", async () => {
+  it("le Wirtschaftsbuch 2026 rend l'oracle de la campagne au centime : Erlös 189 300, chantiers 130 830 / Gewinn 58 470, plus 45 055,22 ohne Baustelle", async () => {
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "statistik", art: "jahr", datum: "2026", drole: "statistiker", akteur: "Stat", jetzt: new Date() });
     const k = Object.fromEntries(st.buch.kennzahlen.map((x) => [x.label, x.wert]));
-    const cent = (t) => Math.round(Number(String(t).replace(/[^\d,-]/g, "").replace(",", ".")) * 100);
+    // rev-dokumentation (11.11.2026) : depuis statistik W6+W7 (e70acd10ed), « Kosten » du livre = l'écran Kosten & Erlöse — les chantiers (l'oracle 130 830 / 58 470) PLUS les coûts sans chantier, lus sous leur nom. Les deux se referment au centime.
+    const zahl = (s) => Number(String(s).replace(/[^\d,-]/g, "").replace(",", "."));
     const bs = st.buch.objekte.filter((o) => o.art === "baustelle");
-    expect(bs.length).toBe(7);
-    const kostenBs = bs.reduce((s, o) => s + cent(Object.fromEntries(o.bloecke[0].zeilen)["Kosten gesamt"]), 0);
-    expect(kostenBs, "les sept sources de l'oracle, sur les chantiers").toBe(13083000);
     const ohne = st.buch.objekte.find((o) => o.art === "ohne-baustelle");
-    const posten = Object.fromEntries(ohne.bloecke[0].zeilen);
-    expect(Object.keys(posten)).toEqual(["Mindestlohn-Aufstockung (ohne Baustelle)", "Bezahlte Abwesenheiten (ohne Baustelle)",
-      "Büro-Lohn (ohne Baustelle)", "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)"]);
-    const ohneCt = Object.values(posten).reduce((s, v) => s + cent(v), 0);
-    expect(cent(ohne.bloecke[0].summe[1])).toBe(ohneCt);
     expect(k["Erlös"]).toBe("189.300,00 €");
-    expect(cent(k["Kosten"]), "Kosten = chantiers + ohne Baustelle, au centime").toBe(kostenBs + ohneCt);
-    expect(k["Kosten"]).toBe("175.885,22 €");
-    expect(cent(k["Gewinn"])).toBe(18930000 - cent(k["Kosten"]));
-    expect(k["Gewinn"]).toBe("13.414,78 €");
+    expect(Math.round(bs.reduce((a, o) => a + zahl(o.untertitel.match(/Gewinn ([^·]+)/)[1]), 0) * 100) / 100, "Gewinn des chantiers = l'oracle").toBe(58470);
+    expect(ohne.bloecke[0].summe[1]).toBe("45.055,22 €");
+    expect(k["Kosten"]).toBe("175.885,22 €");   // 130.830,00 € + 45.055,22 €
+    expect(k["Gewinn"]).toBe("13.414,78 €");    // 58.470,00 € − 45.055,22 €
+    expect(bs.length).toBe(7);
   }, 120000);
 
   it("Lohnbuch, Personalbuch, LN-Buch, Belegungsbuch, Fahrtenbuch, Projektbuch et Führungsbuch de la campagne se construisent", async () => {

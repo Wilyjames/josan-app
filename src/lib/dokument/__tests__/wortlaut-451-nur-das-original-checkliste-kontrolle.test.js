@@ -109,7 +109,7 @@ describe("451 ③ sans original, rien ne sort", () => {
 describe("451 ④ la porte note le papier de la pièce", () => {
   it("pdfAblegen range `original` et `beiblattSeiten` dans `ausgabe`", () => {
     const s = quelle("../ablage.js");
-    expect(s).toContain("const { datei, seiten, original, beiblattSeiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass });");
+    expect(s).toContain("const { datei, seiten, original, beiblattSeiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass, pruefungen: pruefungen && typeof pruefungen === \"object\" ? pruefungen : null });");   // CORR-LIB 1 (11.11.2026) : même épingle, la ligne porte en plus les coches (L4)
     expect(s).toContain("original: original || null, beiblattSeiten: Number(beiblattSeiten || 0),");
   });
 });

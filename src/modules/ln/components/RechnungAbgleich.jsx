@@ -39,7 +39,7 @@ const eur = euroOderStrich;
 // `onWoche(wi, weekTag)` — 05.09.2026 · S66 : la porte vers la semaine qui
 // porte le Vorschlag. Facultative : sans elle l'écran NOMME encore les autres
 // semaines, il n'y mène simplement pas.
-export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche = null }) {
+export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche = null, darfSchreiben = true }) {   // REV-LN 1111 · P012-1 : sans droit « ln », aucun geste d'écriture offert (la porte le refuserait)
   const { rechnung, rechnungFremdeWochen, rechnungBestaetigen, rechnungManuellZuordnen, rechnungAufheben,
     rechnungZeitraumZuordnen, rechnungAnrZuordnen, rechnungVorschlagAblehnen, rechnungVorschlagWiederherstellen, rechnungSchonAuf, rechnungReNachsetzen } = mgmt;
   const { eintraege, bilanz } = rechnung || { eintraege: [], bilanz: {} };
@@ -195,7 +195,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
           Leistungszeitraum §133), par A-NUMMER (clé universelle du chantier,
           éventuellement ∩ Einsatzzeitraum §139), ou par LEISTUNGSZEITRAUM
           (toutes les Baustellen de la période §88). */}
-      <Sec n="🎯" t="RECHNUNG ZUORDNEN — MANUELL · A-NUMMER · LEISTUNGSZEITRAUM"
+      {darfSchreiben && <Sec n="🎯" t="RECHNUNG ZUORDNEN — MANUELL · A-NUMMER · LEISTUNGSZEITRAUM"
         sub="Rechnung immer aus der Ausgangstabelle. Drei Modi: MANUELL = eine Baustelle, OHNE Leistungszeitraum (direkt 1:1) · A-NUMMER = alle Baustellen mit dieser Auftragsnummer (optional nur im Zeitraum) · LEISTUNGSZEITRAUM = alle Baustellen der Periode. Zuordnen setzt Nr. + RE-Haken.">
         <div className="ln-panel" style={{ borderColor: C.prim }}>
           {/* (1) Rechnung — immer aus dem Ausgang */}
@@ -337,7 +337,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             </div>
           </>}
         </div>
-      </Sec>
+      </Sec>}
 
       {/* KPI kompakt UNTER dem Steuerpanel (Übersicht, nicht mehr im Weg). */}
       <div className="kpis">
@@ -368,9 +368,9 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {/* EXT-05b — vor dem Bestätigen : was der Kasten neben dieser Rechnung trägt. */}
             {erloesZeile(e.erloes, e.vorschlag.nr) && <div className="fns">{erloesZeile(e.erloes, e.vorschlag.nr)}</div>}
             <div className="rg-actions no-print">
-              <button className="btn-mini green" onClick={() => rechnungBestaetigen(e)}>✓ {tt("Bestätigen & RE setzen")}</button>
-              <button className="linkbtn" onClick={() => startPick(e)}>↔ {tt("Andere Rechnung wählen")}</button>
-              <button className="linkbtn del" onClick={() => rechnungVorschlagAblehnen(e)}>✕ {tt("Vorschlag ablehnen")}</button>
+              {darfSchreiben && <button className="btn-mini green" onClick={() => rechnungBestaetigen(e)}>✓ {tt("Bestätigen & RE setzen")}</button>}
+              {darfSchreiben && <button className="linkbtn" onClick={() => startPick(e)}>↔ {tt("Andere Rechnung wählen")}</button>}
+              {darfSchreiben && <button className="linkbtn del" onClick={() => rechnungVorschlagAblehnen(e)}>✕ {tt("Vorschlag ablehnen")}</button>}
             </div>
             {pickFor === e.key && renderPick(e)}
           </div>
@@ -421,8 +421,8 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                 ✕ {tt("Vorschlag abgelehnt")}{e.abgelehntVon ? ` · ${e.abgelehntVon}` : ""}
               </div>
               <div className="rg-actions no-print">
-                <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>
-                <button className="linkbtn" onClick={() => rechnungVorschlagWiederherstellen(e)}>↩ {tt("Wieder als Vorschlag")}</button>
+                {darfSchreiben && <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>}
+                {darfSchreiben && <button className="linkbtn" onClick={() => rechnungVorschlagWiederherstellen(e)}>↩ {tt("Wieder als Vorschlag")}</button>}
               </div>
               {pickFor === e.key && renderPick(e)}
             </div>
@@ -446,8 +446,8 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {e.erloes && e.erloes.quellen.length > 0 &&
               <div className="rg-g">{`Erlös dieses Kastens (Woche): ${eur(e.erloes.betrag)} — ${e.erloes.quellen.map((q) => `${q.nr} ${eur(q.betrag)}`).join(" · ")}`}</div>}
             <div className="rg-actions no-print">
-              <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>
-              {e.rechnr && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("Zuordnung aufheben")}</button>}
+              {darfSchreiben && <button className="btn-mini" onClick={() => startPick(e)}>€ {tt("Rechnung zuordnen …")}</button>}
+              {darfSchreiben && e.rechnr && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("Zuordnung aufheben")}</button>}
             </div>
             {pickFor === e.key && renderPick(e)}
           </div>
@@ -482,9 +482,9 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {e.reGesetzt ? <span className="wchip green">{tt("RE ✓")}</span>
               : <span className="wchip amber">{tt("RE fehlt")}</span>}
             {/* Audit 10.11.2026 (baustelle-ln M5) : le geste que le sous-titre promet (« Hier nachsetzen »). */}
-            {!e.reGesetzt && rechnungReNachsetzen &&
+            {darfSchreiben && !e.reGesetzt && rechnungReNachsetzen &&
               <button className="btn-mini green no-print" data-a="reNachsetzen" onClick={() => rechnungReNachsetzen(e)}>✓ {tt("RE setzen")}</button>}
-            <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>
+            {darfSchreiben && <button className="linkbtn del" onClick={() => rechnungAufheben(e)}>✕ {tt("aufheben")}</button>}
           </div>
         )) : <div className="empty">{tt("Noch keine bestätigten Rechnungen.")}</div>}
       </Sec>
@@ -497,7 +497,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             <div key={e.key} className="drow">
               <span className="b w150">{e.title}</span>
               <span className="grow fns">{e.anrs.join(", ") || tt("ohne A-Nr.")}{e.kunden.length ? " · " + e.kunden.join(", ") : ""}</span>
-              <button className="linkbtn" onClick={() => startPick(e)}>€ {tt("manuell zuordnen …")}</button>
+              {darfSchreiben && <button className="linkbtn" onClick={() => startPick(e)}>€ {tt("manuell zuordnen …")}</button>}
             </div>
           ))}
           {offen.map((e) => pickFor === e.key && <div key={e.key + "-p"} className="rg-card offen">{renderPick(e)}</div>)}
@@ -516,7 +516,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             {kand.length > 0 && <optgroup label={tt("Vorschläge (passt zur Baustelle)")}>{kand.map(RowOpt)}</optgroup>}
             {rest.length > 0 && <optgroup label={tt("Alle Rechnungen")}>{rest.map(RowOpt)}</optgroup>}
           </select>
-          <button className="btn-mini" onClick={() => sendPick(e)}>{tt("Zuordnen & RE setzen")}</button>
+          {darfSchreiben && <button className="btn-mini" onClick={() => sendPick(e)}>{tt("Zuordnen & RE setzen")}</button>}
           <button className="linkbtn" onClick={() => { setPickFor(null); setPickNr(""); }}>{tt("Abbrechen")}</button>
         </div>
       </div>);

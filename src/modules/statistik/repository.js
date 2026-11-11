@@ -131,7 +131,21 @@ export async function monatsWache(datum, kosten = null) {
   catch { return; }
   if (zu) throw new Error("Monat " + monat + " ist abgeschlossen — dieser Betrag ist bezahlt "
     + "und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).");
-} /** mod-statistik 26 (11.11.2026) — TOUS les mois d'un Leistungszeitraum, pas seulement ceux de ses deux bornes : du 15.08 au 15.10 avec septembre CLOS, la porte laissait passer, et l'Erlös de la facture entrait dans le mois payé (lib/geld.js répartit sur tous les Einsätze de [von, bis]). Bornes illisibles ou une seule borne : les bornes seules, comme avant. */ export async function zeitraumWache(von, bis) { await monatsWache(von); await monatsWache(bis); const a = String(von || "").slice(0, 7), e = String(bis || "").slice(0, 7); if (!/^\d{4}-\d{2}$/.test(a) || !/^\d{4}-\d{2}$/.test(e) || a >= e) return; let [j, m] = a.split("-").map(Number); for (let i = 0; i < 240; i++) { m++; if (m > 12) { m = 1; j++; } const mm = `${j}-${String(m).padStart(2, "0")}`; if (mm >= e) break; await monatsWache(mm + "-01"); } }
+}
+
+/** mod-statistik 26 (11.11.2026) — TOUS les mois d'un Leistungszeitraum, pas seulement ceux de ses deux bornes : du 15.08 au 15.10 avec septembre CLOS, la porte laissait passer, et l'Erlös de la facture entrait dans le mois payé (lib/geld.js répartit sur tous les Einsätze de [von, bis]). Bornes illisibles ou une seule borne : les bornes seules, comme avant. */
+export async function zeitraumWache(von, bis) {
+  await monatsWache(von); await monatsWache(bis);
+  const a = String(von || "").slice(0, 7), e = String(bis || "").slice(0, 7);
+  if (!/^\d{4}-\d{2}$/.test(a) || !/^\d{4}-\d{2}$/.test(e) || a >= e) return;
+  let [j, m] = a.split("-").map(Number);
+  for (let i = 0; i < 240; i++) {
+    m++; if (m > 12) { m = 1; j++; }
+    const mm = `${j}-${String(m).padStart(2, "0")}`;
+    if (mm >= e) break;
+    await monatsWache(mm + "-01");
+  }
+}
 
 export function statistikBackend() {
   if (DEMO) return "kv";

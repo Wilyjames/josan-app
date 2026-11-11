@@ -9915,9 +9915,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.zuordnungenEntscheiden",
-   "torOrt": "src/modules/statistik/repository.js:943",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03",
@@ -9961,7 +9961,7 @@
      "porte": "statistikRepository.zuordnungenEntscheiden",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:387",
+     "zeile": "src/modules/statistik/repository.js:401",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -10000,9 +10000,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.zuordnungenEntscheiden",
-   "torOrt": "src/modules/statistik/repository.js:943",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03",
@@ -10070,7 +10070,7 @@
      "porte": "statistikRepository.zuordnungenEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10078,7 +10078,7 @@
      "porte": "statistikRepository.zuordnungenEntscheiden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:945",
+     "zeile": "src/modules/statistik/repository.js:959",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10088,27 +10088,27 @@
      "porte": "statistikRepository.zuordnungenEntscheiden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:402",
+     "zeile": "src/modules/statistik/repository.js:416",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même décision en masse sur des kostenIds déjà décidés au même statut : ils tombent dans « unveraendert » (ligne 398), aucune ligne de Verlauf par position, mais le récapitulatif « kosten_zuordnungen_entschieden » se réécrit à chaque appel (ligne 411)",
-     "quelle": "src/modules/statistik/repository.js:398"
+     "quelle": "src/modules/statistik/repository.js:412"
     },
     {
      "porte": "statistikRepository.zuordnungenEntscheiden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:407",
+     "zeile": "src/modules/statistik/repository.js:421",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kosten_zuordnung",
-     "quelle": "src/modules/statistik/repository.js:407"
+     "quelle": "src/modules/statistik/repository.js:421"
     },
     {
      "porte": "statistikRepository.zuordnungenEntscheiden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:422",
+     "zeile": "src/modules/statistik/repository.js:436",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10155,9 +10155,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.zuordnungenEntscheiden",
-   "torOrt": "src/modules/statistik/repository.js:943",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03",
@@ -10201,7 +10201,7 @@
      "porte": "statistikRepository.zuordnungenEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -10252,9 +10252,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.zuordnungenEntscheiden",
-   "torOrt": "src/modules/statistik/repository.js:943",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03",
@@ -10282,7 +10282,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/repository.js:405"
+      "clefQuelle": "src/modules/statistik/repository.js:419"
      },
      {
       "was": "état final",
@@ -10312,14 +10312,14 @@
      "porte": "statistikRepository.zuordnungenEntscheiden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:405",
+     "zeile": "src/modules/statistik/repository.js:419",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik",
-      "clefQuelle": "src/modules/statistik/repository.js:405"
+      "clefQuelle": "src/modules/statistik/repository.js:419"
      },
      "endzustand": "kp-kfz-steuer-fz03 finit « bestaetigt » (la décision la plus récente, de Bettina, l'emporte sur « abgelehnt » posé par Jonas ; alt.status ≠ status donc la porte réécrit avec sa propre ligne de Verlauf) ; kp-kfz-steuer-fz07 reste « abgelehnt » (Jonas) ; kp-kfz-steuer-fz09 devient « bestaetigt » (Bettina), chaque position décidée garde sa ligne, rien n'est perdu en silence"
     }
@@ -10359,9 +10359,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:857)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:871)",
    "tor": "statistikRepository.zuordnungSetzen",
-   "torOrt": "src/modules/statistik/repository.js:857",
+   "torOrt": "src/modules/statistik/repository.js:871",
    "eingabe": {
     "kostenId": "kp-kfz-steuer-fz01",
     "status": "manuell",
@@ -10421,7 +10421,7 @@
      "porte": "statistikRepository.zuordnungSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10429,7 +10429,7 @@
      "porte": "statistikRepository.zuordnungSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:859",
+     "zeile": "src/modules/statistik/repository.js:873",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -10439,21 +10439,21 @@
      "porte": "statistikRepository.zuordnungSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:267",
+     "zeile": "src/modules/statistik/repository.js:281",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer la même décision remplace l'entrée zuordnungen[kostenId] par la même valeur (ts renouvelé) ; l'état final ne change pas, mais une nouvelle ligne de Verlauf s'ajoute à chaque répétition, aucune accumulation de montant, une seule décision active par kostenId",
-     "quelle": "src/modules/statistik/repository.js:267"
+     "quelle": "src/modules/statistik/repository.js:281"
     },
     {
      "porte": "statistikRepository.zuordnungSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:279",
+     "zeile": "src/modules/statistik/repository.js:293",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kosten_zuordnung",
-     "quelle": "src/modules/statistik/repository.js:279"
+     "quelle": "src/modules/statistik/repository.js:293"
     },
     {
      "porte": "statistikRepository.zuordnungSetzen",
@@ -10510,9 +10510,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:857)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:871)",
    "tor": "statistikRepository.zuordnungSetzen",
-   "torOrt": "src/modules/statistik/repository.js:857",
+   "torOrt": "src/modules/statistik/repository.js:871",
    "eingabe": {
     "kostenId": "kp-kfz-steuer-fz01",
     "status": "manuell",
@@ -10547,7 +10547,7 @@
      "porte": "statistikRepository.zuordnungSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -10597,9 +10597,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:857)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:871)",
    "tor": "statistikRepository.zuordnungSetzen",
-   "torOrt": "src/modules/statistik/repository.js:857",
+   "torOrt": "src/modules/statistik/repository.js:871",
    "eingabe": {
     "kostenId": "kp-kfz-steuer-fz01",
     "status": "bestaetigt",
@@ -10618,7 +10618,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/repository.js:274"
+      "clefQuelle": "src/modules/statistik/repository.js:288"
      },
      {
       "was": "état final",
@@ -10648,14 +10648,14 @@
      "porte": "statistikRepository.zuordnungSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:274",
+     "zeile": "src/modules/statistik/repository.js:288",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik",
-      "clefQuelle": "src/modules/statistik/repository.js:274"
+      "clefQuelle": "src/modules/statistik/repository.js:288"
      },
      "endzustand": "la décision finale est celle du second onglet (Bettina, « bestaetigt »), rejouée par sSeriell sur l'état frais ; la ligne de Verlauf du premier onglet (Jonas, vorschlag→manuell→Frankfurt) reste visible juste avant celle de Bettina (manuell→bestaetigt), rien n'est perdu en silence"
     }
@@ -23164,9 +23164,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:960)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:974)",
    "tor": "statistikRepository.eigeneKostenLoeschen",
-   "torOrt": "src/modules/statistik/repository.js:960",
+   "torOrt": "src/modules/statistik/repository.js:974",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Jonas Reuter",
@@ -23202,7 +23202,7 @@
      "porte": "statistikRepository.eigeneKostenLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23250,9 +23250,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:912)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:926)",
    "tor": "statistikRepository.eigeneKostenSpeichern",
-   "torOrt": "src/modules/statistik/repository.js:912",
+   "torOrt": "src/modules/statistik/repository.js:926",
    "eingabe": {
     "kategorie": "fremdleistung",
     "bezeichnung": "Fremdleistung Gleissicherung B03",
@@ -23294,7 +23294,7 @@
      "porte": "statistikRepository.eigeneKostenSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23343,9 +23343,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:961)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:975)",
    "tor": "statistikRepository.eigeneKostenWiederherstellen",
-   "torOrt": "src/modules/statistik/repository.js:961",
+   "torOrt": "src/modules/statistik/repository.js:975",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Jonas Reuter",
@@ -23381,7 +23381,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23429,9 +23429,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:963)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:977)",
    "tor": "statistikRepository.kostenmodellSetzen",
-   "torOrt": "src/modules/statistik/repository.js:963",
+   "torOrt": "src/modules/statistik/repository.js:977",
    "eingabe": {
     "kategorie": "leasing",
     "wirkung": "aufteilen",
@@ -23468,7 +23468,7 @@
      "porte": "statistikRepository.kostenmodellSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23516,9 +23516,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:964)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:978)",
    "tor": "statistikRepository.kostenmodellZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:964",
+   "torOrt": "src/modules/statistik/repository.js:978",
    "eingabe": {
     "kategorie": "leasing",
     "grund": "LAUF 4, essai : retour au standard de répartition du leasing",
@@ -23555,7 +23555,7 @@
      "porte": "statistikRepository.kostenmodellZuruecksetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23603,9 +23603,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:957)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:971)",
    "tor": "statistikRepository.rechnungZeitraumSetzen",
-   "torOrt": "src/modules/statistik/repository.js:957",
+   "torOrt": "src/modules/statistik/repository.js:971",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "von": "2026-11-01",
@@ -23636,7 +23636,7 @@
      "porte": "statistikRepository.rechnungZeitraumSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23684,9 +23684,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:958)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:972)",
    "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:958",
+   "torOrt": "src/modules/statistik/repository.js:972",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "vorher": {
@@ -23719,7 +23719,7 @@
      "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23767,9 +23767,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:943)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenEntscheiden (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.zuordnungenEntscheiden",
-   "torOrt": "src/modules/statistik/repository.js:943",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03",
@@ -23813,7 +23813,7 @@
      "porte": "statistikRepository.zuordnungenEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23862,9 +23862,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:940)",
    "tor": "statistikRepository.zuordnungenZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:940",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03"
@@ -23904,7 +23904,7 @@
      "porte": "statistikRepository.zuordnungenZuruecksetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -23952,9 +23952,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:857)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:871)",
    "tor": "statistikRepository.zuordnungSetzen",
-   "torOrt": "src/modules/statistik/repository.js:857",
+   "torOrt": "src/modules/statistik/repository.js:871",
    "eingabe": {
     "kostenId": "kp-kfz-steuer-fz01",
     "status": "manuell",
@@ -23989,7 +23989,7 @@
      "porte": "statistikRepository.zuordnungSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -26016,9 +26016,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:295)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.einreichen (src/modules/ln/repository.js:296)",
    "tor": "lnRepository.einreichen",
-   "torOrt": "src/modules/ln/repository.js:295",
+   "torOrt": "src/modules/ln/repository.js:296",
    "eingabe": {
     "key": "23.11-29.11.26|0|3",
     "fileId": "ln-vt2609-b01-2026-11-26",
@@ -26063,7 +26063,7 @@
      "porte": "lnRepository.einreichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:413",
+     "zeile": "src/modules/ln/repository.js:414",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -26111,9 +26111,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:327)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:328)",
    "tor": "lnRepository.entfernen",
-   "torOrt": "src/modules/ln/repository.js:327",
+   "torOrt": "src/modules/ln/repository.js:328",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "grund": "LAUF 4, essai : mauvais fichier déposé",
@@ -26124,7 +26124,7 @@
      "filter": {
       "key": "eq.state:ln"
      },
-     "quelle": "src/modules/ln/repository.js:197"
+     "quelle": "src/modules/ln/repository.js:198"
     }
    },
    "erwartet": {
@@ -26148,7 +26148,7 @@
      "porte": "lnRepository.entfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/repository.js:413",
+     "zeile": "src/modules/ln/repository.js:414",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -34672,9 +34672,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:940)",
    "tor": "statistikRepository.zuordnungenZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:940",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03"
@@ -34696,7 +34696,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Zurücksetzen braucht einen Grund — er bleibt im Verlauf.",
-    "quelle": "src/modules/statistik/repository.js:303"
+    "quelle": "src/modules/statistik/repository.js:317"
    },
    "lesen": [
     {
@@ -34714,11 +34714,11 @@
      "porte": "statistikRepository.zuordnungenZuruecksetzen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:302",
+     "zeile": "src/modules/statistik/repository.js:316",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Zurücksetzen braucht einen Grund — er bleibt im Verlauf.",
-     "quelle": "src/modules/statistik/repository.js:303"
+     "quelle": "src/modules/statistik/repository.js:317"
     }
    ],
    "deckt": [
@@ -34752,9 +34752,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:940)",
    "tor": "statistikRepository.zuordnungenZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:940",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03"
@@ -34815,7 +34815,7 @@
      "porte": "statistikRepository.zuordnungenZuruecksetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34823,7 +34823,7 @@
      "porte": "statistikRepository.zuordnungenZuruecksetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:928",
+     "zeile": "src/modules/statistik/repository.js:942",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34833,17 +34833,17 @@
      "porte": "statistikRepository.zuordnungenZuruecksetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:327",
+     "zeile": "src/modules/statistik/repository.js:341",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "kosten_zuordnung",
-     "quelle": "src/modules/statistik/repository.js:327"
+     "quelle": "src/modules/statistik/repository.js:341"
     },
     {
      "porte": "statistikRepository.zuordnungenZuruecksetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:346",
+     "zeile": "src/modules/statistik/repository.js:360",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -34924,9 +34924,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:940)",
    "tor": "statistikRepository.zuordnungenZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:940",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03"
@@ -34966,7 +34966,7 @@
      "porte": "statistikRepository.zuordnungenZuruecksetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:973",
+     "zeile": "src/modules/statistik/repository.js:987",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -35016,9 +35016,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungenZuruecksetzen (src/modules/statistik/repository.js:940)",
    "tor": "statistikRepository.zuordnungenZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:940",
    "eingabe": {
     "kostenIds": [
      "kp-kfz-steuer-fz03",
@@ -35046,7 +35046,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/statistik/repository.js:325"
+      "clefQuelle": "src/modules/statistik/repository.js:339"
      },
      {
       "was": "état final",
@@ -35076,14 +35076,14 @@
      "porte": "statistikRepository.zuordnungenZuruecksetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:325",
+     "zeile": "src/modules/statistik/repository.js:339",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:statistik",
-      "clefQuelle": "src/modules/statistik/repository.js:325"
+      "clefQuelle": "src/modules/statistik/repository.js:339"
      },
      "endzustand": "kp-kfz-steuer-fz03 reste « vorschlag » (remis par le premier onglet, Jonas ; le second, rejoué par sSeriell sur l'état frais, trouve alt=null et classe l'id dans ohneEntscheidung sans écrire de seconde ligne) ; kp-kfz-steuer-fz11 devient « vorschlag » (Bettina), chaque reset réel garde sa ligne, aucune perte silencieuse"
     }
@@ -40329,9 +40329,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:857)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.zuordnungSetzen (src/modules/statistik/repository.js:871)",
    "tor": "statistikRepository.zuordnungSetzen",
-   "torOrt": "src/modules/statistik/repository.js:857",
+   "torOrt": "src/modules/statistik/repository.js:871",
    "eingabe": {
     "kostenId": "kp-kfz-steuer-fz01",
     "status": "manuell",

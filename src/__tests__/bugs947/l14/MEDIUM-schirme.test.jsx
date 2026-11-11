@@ -139,11 +139,15 @@ describe("S182-3 — une ligne non couverte ne laisse plus un vert au-dessus", (
     return html.slice(i, i + 500);
   };
 
-  it("FEHLT non bloquant : la pastille passe a l'orange « teilweise gedeckt »", () => {
+  // 11.11.2026 (revue pflichten, 046-5) : 0 obligation couverte sur 1 n'est pas
+  // « teilweise » — la pastille dit le pire résultat non couvert, ici « Nachweis
+  // fehlt » en rouge, comme la ligne. Aussi strict qu'avant : jamais de vert.
+  it("FEHLT non bloquant : la pastille ne reste pas verte, elle dit « Nachweis fehlt » (0 couverte n'est pas « teilweise »)", () => {
     const chip = pastille(peindre({ dokumentTypen: [TYP], maDokumente: [], funktionen: [] }, []));
     expect(chip, "plus de vert au-dessus d une ligne rouge").not.toMatch(/kf-chip gruen/);
-    expect(chip).toMatch(/kf-chip orange/);
-    expect(chip).toContain("teilweise gedeckt");
+    expect(chip).toMatch(/kf-chip rot/);
+    expect(chip).toContain("Nachweis fehlt");
+    expect(chip).not.toContain("teilweise gedeckt");
   });
 
   it("le detail, lui, disait deja rouge — les deux etages s'accordent enfin", () => {

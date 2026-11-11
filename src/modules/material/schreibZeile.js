@@ -84,7 +84,7 @@ export function regelTeilGeaendert(basis, wert) {
 function materialSchreiben(key, wert, basis, ent) {
   const b = materialBasis(basis);
   if (b === undefined || regelTeilGeaendert(b, wert)) return ZEILE_BLOB;
-  return zeileSchreiben(key, wert, b, SPEC, ent);
+  return mieteZeilenAn() ? mieteZeilenSchreiben(key, wert, b, ent) : zeileSchreiben(key, wert, b, SPEC, ent);   // LOT A (11.11.) : eine Zeile je Mietvorgang, nur bei Schalter material:miete_zeilen (Ende der Datei)
 }
 
 /** KERN v2 (#43 6542276989, D9 b) : ein Konto mit Teilsicht (MA liest state:material « en part ») bleibt beim
@@ -106,3 +106,85 @@ zeilenTuerSetzen({
     return materialSchreiben(key, wert, basis, null);
   },
 });
+
+// ============================================================
+//  LOT A · 11.11.2026 — MIETMATERIAL : EINE ZEILE JE MIETVORGANG.
+//  Inhaber : « Tout doit être ligne par ligne […]. Il ne doit plus y avoir
+//  de collision dans le serveur. »
+//
+//  AM ENDE DER DATEI (der `import` auch : das Sprachmittel hebt ihn an) —
+//  nichts darüber verschiebt sich.
+//
+//  BEFUND. Der Teil `miete` von state:material stand in keiner Spezifikation :
+//  « außerhalb der Teile » → jede Miet-Geste ging als GANZER Wert mit dem CAS
+//  des Schlüssels. Zwei Personen an zwei verschiedenen Mietvorgängen
+//  kollidierten ; jede andere Schreibung von state:material warf sie zurück.
+//
+//  SCHALTER read_from["material:miete_zeilen"] = "an", STANDARD AUS (der Wert
+//  fehlt) : `materialSchreiben` läuft Zeichen für Zeichen wie vorher. Umgelegt
+//  wird er NUR über public.material_miete_zeilen_schalten(true|false)
+//  (Migration 20261111101000) — die Funktion setzt Schalter, Tür-Anmeldung und
+//  Spiegel in einer Transaktion ; Runbook docs/schalter/material-miete-zeilen.md.
+//
+//  AN : eine Geste, die `miete` ändert, schickt NUR den geänderten Mietvorgang
+//  (und ihre Journal-Zeile `audit`) an kv_zeilen_setzen, CAS je Zeile (`alt`).
+//   · zwei Personen, zwei Mietvorgänge : beide bleiben, keine Kollision ;
+//   · DERSELBE Mietvorgang : benannte Kollision, nichts wird überschrieben ;
+//   · der Server kennt den Teil (noch) nicht — Schalter im Cache noch « an »
+//     nach einem Rückweg, oder Client vor der Migration : 22023 « Teil miete
+//     unbekannt » → der heutige Weg (ganzer Wert, CAS des Schlüssels) ;
+//   · der Teil verschwindet aus dem Wert, doppelte ids, mehr als 200
+//     Änderungen : der heutige Weg, unverändert.
+//  KEINE REGEL ÜBER MEHRERE MIETVORGÄNGE : jede Prüfung der Tür (mieteFehler,
+//  mieteAenderungFehler, rueckgabeFehlerMiete, Monat geschlossen) liest EINEN
+//  Mietvorgang ; die id ist frisch (uid) ; der Doppelklick (clientRequestId)
+//  läuft im selben Browser durch die serielle Schlange. Deshalb braucht `miete`
+//  keine Wächter-Zeile und steht NICHT in MATERIAL_REGEL_TEILE.
+//  MATERIAL_ZEILEN_TEILE bleibt, wie es ist (die Bank r3637-u4 rechnet die
+//  Server-Anmeldung bei Schalter AUS daraus nach).
+// ============================================================
+import { schalterAn } from "../../data/backendFlag.js";
+
+export const MIETE_ZEILEN_SCHALTER = "material:miete_zeilen";
+export const MATERIAL_MIETE_TEIL = Object.freeze({ teil: "miete", pfad: "miete", form: "liste" });
+const SPEC_MIT_MIETE = { domaene: "material", teile: [...MATERIAL_ZEILEN_TEILE, MATERIAL_MIETE_TEIL] };
+
+/** Der Schalter, für DIESEN Browser. Genau "an" ; alles andere ist AUS. */
+export function mieteZeilenAn() {
+  try { return schalterAn(MIETE_ZEILEN_SCHALTER); } catch { return false; }
+}
+
+const hatTeil = (o, k) => !!o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k);
+/** Ändert die Geste den Teil `miete` ? (fehlt er auf beiden Seiten : nein) */
+export function mieteTeilGeaendert(basis, wert) {
+  const b = hatTeil(basis, "miete"), w = hatTeil(wert, "miete");
+  if (!b && !w) return false;
+  return b !== w || JSON.stringify(basis.miete) !== JSON.stringify(wert.miete);
+}
+/** Der Server kennt den Teil nicht (Anmeldung ohne `miete`) : kv_zeilen_setzen wirft 22023 « Teil miete unbekannt ». */
+export function mieteTeilUnbekannt(e) {
+  const c = String((e && e.code) || (e && e.cause && e.cause.code) || "");
+  return c === "22023" && /Teil miete unbekannt/.test(String((e && e.message) || ""));
+}
+/** Die benannte Kollision : welcher Mietvorgang, und dass nichts überschrieben wurde. */
+function mieteKollisionBenennen(k, wert, basis) {
+  const id = k.zeilenKonflikt && k.zeilenKonflikt.id;
+  const finde = (o) => (Array.isArray(o && o.miete) ? o.miete : []).find((m) => m && m.id === id);
+  const m = finde(wert) || finde(basis);
+  const name = m && typeof m.bezeichnung === "string" && m.bezeichnung.trim() ? `„${m.bezeichnung.trim()}“` : id || "?";
+  k.message = `Kollision: Mietvorgang ${name} wurde inzwischen von jemand anderem geändert — nichts wurde überschrieben. Bitte den aktuellen Stand ansehen und die Änderung wiederholen.`;
+  return k;
+}
+
+/** Die Tür bei Schalter AN. `b` = die Basis nach materialBasis ; kein Regel-Teil ist geändert (materialSchreiben). */
+function mieteZeilenSchreiben(key, wert, b, ent) {
+  if (!mieteTeilGeaendert(b, wert)) return zeileSchreiben(key, wert, b, SPEC, ent);   // keine Miet-Geste : genau wie bisher
+  if (!hatTeil(wert, "miete")) return ZEILE_BLOB;                                        // der Teil verschwindet : der heutige Weg
+  const basis = hatTeil(b, "miete") ? b : { ...b, miete: [] };                           // erster Mietvorgang : der Teil gilt als leer (wie der Server ihn liest)
+  // zeileSchreiben liest Geste und Basis-Version VOR jedem await : hier synchron gerufen
+  return zeileSchreiben(key, wert, basis, SPEC_MIT_MIETE, ent).catch((e) => {
+    if (mieteTeilUnbekannt(e)) { console.warn("[material] Teil miete am Server nicht angemeldet — der heutige Weg", key); return ZEILE_BLOB; }
+    if (e && e.kollision && e.zeilenKonflikt && e.zeilenKonflikt.teil === "miete") throw mieteKollisionBenennen(e, wert, basis);
+    throw e;
+  });
+}

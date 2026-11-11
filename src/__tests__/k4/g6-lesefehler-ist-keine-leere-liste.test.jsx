@@ -121,7 +121,8 @@ describe("G6 ④ die Schirme sind verdrahtet", () => {
   });
   it("Dokumentationsarchiv und Projekte : der Fehler ist kein leeres Archiv / keine leere Liste", () => {
     const d = lies("../../modules/dokumentation/components/DokumentationBereich.jsx");
-    expect(d).toMatch(/\.catch\(\(\) => \{ setArchiv\(\[\]\); setArchivFehler\(true\); \}\)/);
+    // rev-dokumentation 3 (11.11.2026) : la lecture tombée garde son drapeau ; seule la DERNIÈRE lecture (l'Abteilung choisie) l'écrit.
+    expect(d).toMatch(/\.catch\(\(\) => \{ if \(!lauf\.archiv\.gilt\(meinLauf\)\) return; setArchiv\(\[\]\); setArchivFehler\(true\); \}\)/);
     expect(d).toMatch(/archivFehler \? <LeseFehlerHinweis/);
     const p = lies("../../modules/projekte/components/ProjekteBereich.jsx");
     expect(p).toMatch(/q\.isError \? <LeseFehlerHinweis/);

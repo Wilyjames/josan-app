@@ -217,7 +217,7 @@ export function dossierStatusVonRec(rec, { planX = false } = {}) {
   // d'AVANT l'acceptation cedent donc devant un `st` accepte ; `archiviert`,
   // qui vient APRES, garde la main.
   const rohPhase = txt(r && r.phase);
-  const angenommen = !!r && LN_AKZEPTIERT_ST.includes(r.st);
+  const angenommen = !!r && (LN_AKZEPTIERT_ST.includes(r.st) || (r.st === "abgelehnt" && rohPhase !== "in_korrektur"));   // MOD-LN 1111 · 21 : un REFUS postérieur cède aussi devant la phase d'avant (« Rückgabe erhalten » masquait le refus)
   const phase = angenommen && PHASE_VOR_ANNAHME.includes(rohPhase) ? "" : rohPhase;
   if (phase && statusBekannt(phase)) return phase;
   if (phase) return phase; // inconnu : rendu tel quel, `dossierMeta` le nomme
@@ -308,7 +308,7 @@ export function lnTagGedeckt(lnState, weekTag, bi, d, { planX = false } = {}) {
   if (box && box.bestaetigt && (!Array.isArray(box.tage) || box.tage.includes(d))) return true;
   const rec = st[lnKey(weekTag, bi, d)] || null;
   return !!rec && ["akzeptiert", "archiviert"].includes(dossierStatusVonRec(rec));
-}
+} /** MOD-LN 1111 · 22 — le statut d'un jour, acceptation du Leistungszeitraum (box) comprise : la MÊME règle que `lnTagGedeckt` et que la liste du LN-Management (la dernière décision fait foi ; un refus plus récent que la box n'est jamais masqué). */ export function dossierStatusMitBox(rec, boxRec, d, opt = {}) { const s0 = dossierStatusVonRec(rec, opt); if (!(boxRec && boxRec.bestaetigt && (!Array.isArray(boxRec.tage) || boxRec.tage.includes(d))) || s0 === "archiviert") return s0; if (["abgelehnt", "in_korrektur"].includes(s0) && String((rec && (rec.pruefTs || rec.ts)) || "") >= String(boxRec.ts || "")) return s0; return "akzeptiert"; }
 
 export function lnDossier(week, bi, lnState = {}, opt = {}) {
   if (!week || !week.blocks || !week.blocks[bi]) return null;
@@ -334,7 +334,7 @@ export function lnDossier(week, bi, lnState = {}, opt = {}) {
     const pflichtig = clean(t.D.status) !== "Storniert";
     return {
       d: t.d, datum: t.datum, key, rec, planX, pflichtig,
-      status: dossierStatusVonRec(rec, { planX }),
+      status: dossierStatusMitBox(rec, boxRec, t.d, { planX }),
       // La règle du concept, dite ici comme donnée : la croix du plan est
       // une TRACE, pas une décision. L'écran la montre, il ne la compte pas.
       planXOhneEntscheidung: planX && !rec,

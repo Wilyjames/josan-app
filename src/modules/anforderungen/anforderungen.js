@@ -43,7 +43,7 @@ export function neueAnforderungId(jetzt = Date.now(), zufall = Math.random) {
   return "anf-" + jetzt.toString(36) + "-" + Math.floor(zufall() * 36 ** 6).toString(36).padStart(6, "0");
 }
 
-import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
+import { geteiltLesen } from "../../data/leseGeteilt.js"; import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 async function rpc(name, args) {
   const { supabase } = await import("../../supabase.js");
   const { data, error } = await supabase.rpc(name, args);
@@ -64,5 +64,5 @@ export const anforderungenRepository = Object.freeze({
   /** Mitarbeiter : répondre ({ beleg, text, ja, punkte }). */
   antworten: (id, antwort) => rpc("team_anforderung_antworten", { p_id: id, p_antwort: antwort || {} }),
   /** Mitarbeiter : « Für dich » (offen / erledigt / ueberfaellig), échéances du serveur. */
-  fuerDich: () => rpc("team_fuer_dich_lesen", {}),
+  fuerDich: () => geteiltLesen(["team", "fuer-dich"], () => rpc("team_fuer_dich_lesen", {})),   // LOT M (11.11) : deux appels de la même vague (héros + liste de Team) = UNE requête ; rien n'est gardé après la réponse
 });

@@ -77,7 +77,7 @@ import { clean } from "../../lib/format.js";
 // UTC, « entre 00:00 et 02:00 UTC est encore la veille ».
 import { isoDay } from "../../lib/dates.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
-import { istProfil } from "../../lib/roles.js";
+import { istProfil, DROLE_LABEL } from "../../lib/roles.js";
 import {
   TODO_STATUS, massgeblicheFrist, aufgabePoseur, istUeberfaellig,
   darfAufgabeMelden, darfAufgabePruefen,
@@ -417,7 +417,7 @@ export function aufgabenErinnerungen(todos, now = new Date()) {
       // Le TEXTE porte le jour : c'est lui qui change quand le jour change,
       // et c'est ce qui fait qu'un rappel de la veille ne repart pas muet.
       text: spaet
-        ? `Aufgabe überfällig seit ${fristTag}: ${text(t.titel)}`
+        ? `Aufgabe überfällig seit ${fristTag.split("-").reverse().join(".")}: ${text(t.titel)}`
         : `Aufgabe heute fällig: ${text(t.titel)}`,
       ziel: { view: "todos" },
       aufgabeId: t.id,
@@ -570,12 +570,41 @@ export function aufgabenFiltern(todos, wahl = {}, { rolle = "", id = "", now = n
     if (wahl.zu_pruefen && t.status !== "erledigt") return false;
     if (bau && !text(t.baustelle).toLowerCase().includes(bau)) return false;
     if (verant && !(text(t.besitzerName).toLowerCase().includes(verant)
-      || text(t.besitzerRolle).toLowerCase().includes(verant))) return false;
+      || text(t.besitzerRolle).toLowerCase().includes(verant) || text(DROLE_LABEL[t.besitzerRolle]).toLowerCase().includes(verant))) return false;
     if (suche) {
       const heu = [t.titel, t.beschreibung, t.baustelle, t.besitzerName, t.sid,
-        t.blockGrund, t.nachweis].map((v) => text(v).toLowerCase()).join(" ");
+        t.blockGrund, t.nachweis, DROLE_LABEL[t.besitzerRolle]].map((v) => text(v).toLowerCase()).join(" ");
       if (!heu.includes(suche)) return false;
     }
     return true;
   });
+}
+
+// ------------------------------------------------------------
+//  MOD-TODO 1 (11.11.2026) — « ZUWEISEN » DU PANNEAU ÉTAIT TOUJOURS REFUSÉ.
+//
+//  Le panneau envoyait à `todoSpeichern` un patch SANS titre
+//  (`{ id, besitzerRolle, quelle, gesetztVon, status }`). La porte juge tout
+//  ce qu'elle reçoit par `todoFehler`, dont la première règle est « Titel ist
+//  Pflicht » : chaque attribution depuis le panneau finissait en toast rouge,
+//  pour tous les profils. Et un patch qui n'aurait porté que le titre aurait
+//  EFFACÉ la description (`beschreibung: clean(t.beschreibung) || null`).
+//
+//  Ce que le geste envoie est donc bâti ICI, une fois, et le banc le joue par
+//  la vraie porte : le titre et la description de la tâche voyagent avec
+//  l'attribution. Et quand l'Abteilung CHANGE, la personne nommée de
+//  l'ancienne ne reste pas porteuse d'une tâche qui n'est plus chez elle —
+//  sinon le panneau continuerait d'afficher son nom sous « Verantwortlich »,
+//  et l'attribution ne se verrait nulle part.
+// ------------------------------------------------------------
+export function zuweisungsNutzlast(t, rolle, profil = "") {
+  const x = t || {};
+  const ziel = text(rolle);
+  const wechsel = ziel !== text(x.besitzerRolle);
+  return {
+    id: x.id, titel: x.titel, beschreibung: x.beschreibung || null,
+    besitzerRolle: ziel, quelle: "zugewiesen", gesetztVon: text(profil) || null,
+    status: x.status === "offen" ? "zugewiesen" : x.status,
+    ...(wechsel ? { besitzerId: null, besitzerName: null } : {}),
+  };
 }

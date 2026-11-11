@@ -32,9 +32,9 @@ export default function Bestaetigen({
   titel, text, details = null,
   okLabel = null, abbrechenLabel = null,
   gefahr = true, wort = null, eingabe = null, geheimnis = null,
-  onOk, onAbbrechen,
+  onOk, onAbbrechen, ic = null,   // P062-5 : l'icône peut être nommée par l'appelant ; sinon 🗑 pour une suppression seulement, ⚠ pour un autre acte grave
 }) {
-  const okRef = useRef();
+  const okRef = useRef(); const offenSeit = useRef(0);   // P084-01 / 093-F2 : l'instant d'ouverture — le clic du voile qui arrive avec elle (2e tap d'un double tap) n'est pas un « Abbrechen »
   const [wortEingabe, setWortEingabe] = useState("");
   // n°124 : `prompt(message, défaut)` savait pré-remplir. En remplaçant les
   // fenêtres système, on aurait fait retaper le Treffpunkt actuel ou le
@@ -53,13 +53,13 @@ export default function Bestaetigen({
   // le danger. Le mot de passe temporaire vient d'être posé sur le serveur —
   // s'il disparaît d'un geste, personne ne peut plus le retrouver et la
   // personne concernée reste dehors. Ni Échap, ni le clic à côté ne ferment.
-  useEffect(() => {
-    if (geheimnis) { okRef.current && okRef.current.focus(); return undefined; }
-    const onKey = (e) => { if (e.key === "Escape") onAbbrechen && onAbbrechen(); };
-    window.addEventListener("keydown", onKey);
+  const abbrechenRef = useRef(onAbbrechen); useEffect(() => { abbrechenRef.current = onAbbrechen; }); useEffect(() => { offenSeit.current = Date.now(); }, []); const geheim = !!geheimnis; useEffect(() => {   // REV-COMPONENTS 7 = mod-components 2 : le focus se pose UNE fois, à l'ouverture — un parent qui se redessine ne l'arrache plus au champ
+    // REV-COMPONENTS 4 : Échap fermait AUSSI la fenêtre d'en dessous (aperçu, loupe, lecteur) ; la question écoute en CAPTURE, avant elles, et le marque par preventDefault — devant un secret, Échap ne ferme rien, ni elle ni celle d'en dessous.
+    const onKey = (e) => { if (e.key !== "Escape" || e.defaultPrevented) return; e.preventDefault(); if (!geheim && abbrechenRef.current) abbrechenRef.current(); };
+    window.addEventListener("keydown", onKey, true);
     okRef.current && okRef.current.focus();
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onAbbrechen, geheimnis]);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [geheim]);
 
   const kopieren = async () => {
     try { await navigator.clipboard.writeText(geheimnis.wert); setKopiert(true); }
@@ -74,11 +74,11 @@ export default function Bestaetigen({
   // Wortlaut 270 ④). `frage-bg` la pose au-dessus de tout voile de contenu.
   return (
     <div className="modal-bg frage-bg" role="dialog" aria-modal="true"
-      onClick={(e) => !geheimnis && e.target === e.currentTarget && onAbbrechen && onAbbrechen()}>
+      onClick={(e) => !geheimnis && e.target === e.currentTarget && offenSeit.current > 0 && Date.now() - offenSeit.current > 400 && onAbbrechen && onAbbrechen()}>
       <div className="modal frage-box">
         <div className="modal-h">
           <span className="antrag-ic" style={{ background: gefahr ? C.red : C.prim }}>
-            {gefahr ? "🗑" : "?"}</span>
+            {ic || (gefahr ? (!titel || /l(ö|oe|o)sch|entfern|papierkorb|verwerf|supprim|delete|remove|\bsil\b/i.test(`${titel} ${okLabel || ""}`) ? "🗑" : "⚠") : "?")}</span>
           <b>{titel || tt("Wirklich löschen?")}</b>
           {!geheimnis && <button className="m-x" onClick={onAbbrechen}>{tt("×")}</button>}
         </div>

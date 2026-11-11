@@ -61,7 +61,7 @@ import {
   AUFGABE_FILTER, FILTER_SCHALTER, BEFEHLE, WIEDEROEFFNEN_BEFEHL, befehleFuer, befehlsNutzlast,
   filterLesen, filterSchreiben,
   aufgabenFiltern, aufgabeStatusFehler, aufgabeQuelle,
-  aufgabeAnlagen, abhaengigkeit, nachweisPflichtig, urteilRolle,
+  aufgabeAnlagen, abhaengigkeit, nachweisPflichtig, urteilRolle, zuweisungsNutzlast,
 } from "../aufgabe.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r || "—");
@@ -99,7 +99,7 @@ function Zeile({ t, gewaehlt, now, onWaehlen }) {
           <StatusChip status={t.status} />
         </span>
         <span className="aufg-z-meta">
-          <span title={tt("Quelle der Aufgabe")}>{q.ic} {rolleLabel(t.besitzerRolle)}</span>
+          <span title={tt("Quelle der Aufgabe")}>{q.ic} {clean(t.besitzerName) || rolleLabel(t.besitzerRolle)}</span>
           <span className={`aufg-z-frist${spaet ? " spaet" : ""}`}>
             {spaet ? tt("überfällig") : ""} {fristText(t)}
           </span>
@@ -492,8 +492,8 @@ export default function AufgabePanel({
     }
     setBusy(true);
     try {
-      await onSpeichern({ id: aktuell.id, besitzerRolle: rolle, quelle: "zugewiesen",
-        gesetztVon: profil || null, status: aktuell.status === "offen" ? "zugewiesen" : aktuell.status });
+      // MOD-TODO 1 — le patch sans titre était refusé par la porte (« Titel ist Pflicht »).
+      await onSpeichern(zuweisungsNutzlast(aktuell, rolle, profil));
       setFehler("");
       return true;
     } catch (err) {

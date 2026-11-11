@@ -568,12 +568,12 @@ export function listenLage({ feld, fenster, hoehe = 280, rand = 8 } = {}) {
   // tiennent pas dans une cellule de tableau sur un téléphone.
   if (fb > 0 && fb < SCHMAL) {
     return { richtung: nachOben ? "oben" : "unten", links: rand, breite: Math.max(0, fb - 2 * rand),
-      oben: nachOben ? Math.max(rand, oben - maxHoehe) : unten, maxHoehe, schmal: true };
+      oben: nachOben ? Math.max(rand, oben - maxHoehe) : unten, maxHoehe, schmal: true, abUnten: nachOben ? Math.max(0, fh - oben) : null };   // P036-F3
   }
   const breiteRoh = Math.max(Number(f.breite) || 0, MIN_BREITE);
   const breite = fb > 0 ? Math.min(breiteRoh, Math.max(0, fb - 2 * rand)) : breiteRoh;
   const linksRoh = Number(f.links) || 0;
   const links = fb > 0 ? Math.max(rand, Math.min(linksRoh, fb - breite - rand)) : linksRoh;
   return { richtung: nachOben ? "oben" : "unten", links, breite,
-    oben: nachOben ? Math.max(rand, oben - maxHoehe) : unten, maxHoehe, schmal: false };
+    oben: nachOben ? Math.max(rand, oben - maxHoehe) : unten, maxHoehe, schmal: false, abUnten: nachOben ? Math.max(0, fh - oben) : null };   // P036-F3
 }

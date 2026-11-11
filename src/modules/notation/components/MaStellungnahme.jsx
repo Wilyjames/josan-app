@@ -40,14 +40,14 @@ import { useMeineStellungnahmen } from "../hooks.js";
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
 function Karte({ s, onAntwort, nurLesen }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(""); const zu = !s.beantwortet && s.status === "erledigt";   // mod-notation 1111 ⑧ : affaire close sans réponse — la carte ne réclame plus, le champ reste
   return (
-    <div className={"kf-item " + (s.beantwortet ? "gruen" : "orange")}>
+    <div className={"kf-item " + (s.beantwortet ? "gruen" : zu ? "grau" : "orange")}>
       <div className="kf-item-h">
         <b className="kf-item-t">{s.betreff}</b>
         <span className="grow" />
-        <span className={"kf-chip " + (s.beantwortet ? "gruen" : "orange")}>
-          {s.beantwortet ? "💬 " + tt("beantwortet") : "💬 " + tt("Antwort steht aus")}</span>
+        <span className={"kf-chip " + (s.beantwortet ? "gruen" : zu ? "grau" : "orange")}>
+          {s.beantwortet ? "💬 " + tt("beantwortet") : zu ? "✓ " + tt("erledigt") : "💬 " + tt("Antwort steht aus")}</span>
       </div>
       <div className="kf-item-z">
         {s.baustelle && <span className="kf-chip grau">{s.baustelle}</span>}

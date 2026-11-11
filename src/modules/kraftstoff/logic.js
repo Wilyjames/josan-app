@@ -9,7 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -616,7 +616,7 @@ export function ersteOffeneStufe(entwurf) {
 // ---------- Saldo (dérivé des bewegungen — jamais stocké côté KV) ----------
 export function saldoAus(bewegungen) {
   return rund2((bewegungen || []).reduce((s, b) => s + (+b.betrag || 0), 0));
-}
+} /** P073-F1 : le serveur retire `betrag` des écritures d'autrui pour certains profils (QM) — un montant ABSENT n'est pas 0 : le solde est inconnu. */ export const betragVerborgen = (bewegungen) => (bewegungen || []).some((b) => b && b.betrag == null);
 
 /** Différence Tankbeleg (sens serveur : beleg − gesendet ; négatif = dette MA). */
 export function belegDifferenz(belegBetrag, betragGesendet) {
@@ -994,11 +994,11 @@ export function saldenListe({ anfragen, bewegungen, konten } = {}) {
     return {
       maId,
       name: namen.get(maId) || maId,
-      saldo: saldoAus(bew),
+      saldo: betragVerborgen(bew) ? null : saldoAus(bew), verborgen: betragVerborgen(bew),
       aufrechnung: !!((konten || {})[maId] || {}).aufrechnungFreigeschaltet,
       bewegungen: bew,
     };
-  }).sort((a, b) => a.saldo - b.saldo || a.name.localeCompare(b.name));
+  }).sort((a, b) => (a.saldo || 0) - (b.saldo || 0) || a.name.localeCompare(b.name));
 }
 
 // ---------- Bericht : volets Baustellen vs Besonderheiten ----------
@@ -1415,8 +1415,8 @@ export function freigabeAbweichungen(anfragen) {
       vorschlag: +a.betragVorschlag || 0,
       freigegeben: +a.betragFreigegeben || 0,
       differenz: diff, ohneVorschlag,
-      notiz: a.bearbeitungNotiz || "",
-      bearbeiter: a.bearbeiter || "",
+      notiz: (() => { const k = (a.revisionen || []).filter((r) => r && r.aktion === "freigabe_korrigiert").pop(); return k ? (a.bearbeitungNotiz ? a.bearbeitungNotiz + " · " : "") + "Korrektur " + euro(k.betragAlt) + " → " + euro(k.betragNeu) + ": " + (k.grund || "") : (a.bearbeitungNotiz || ""); })(),   // P063-F2 : le motif de la DERNIÈRE correction, pas seulement la note de l'ancienne Freigabe
+      bearbeiter: ((a.revisionen || []).filter((r) => r && r.aktion === "freigabe_korrigiert").pop() || {}).akteur || a.bearbeiter || "",
       datum: (a.transaktion && a.transaktion.gesendetAm) || a.updatedAt || a.createdAt || null,
     });
   }
@@ -1465,7 +1465,7 @@ export function kraftstoffProBaustelle(fuelreq, {
   }
 
   const passt = (a) => { if (kastenKey && freigabeZieleAusserhalb(a, [{ baustelleKey: kastenKey }]).length) return false;   // 27.10.2026 (Inhaber 3) : libérée pour d'autres chantiers, la demande ne pèse pas sur celui-ci
-    if (schichtPrefix && String(a.schichtId || "").startsWith(schichtPrefix)) return true;
+    if (schichtPrefix && String(a.schichtId || "").startsWith(schichtPrefix)) return true; if (weekTag != null && a.schichtId && !String(a.schichtId).startsWith(`${weekTag}_`)) return belegAnfrageIds.has(a.id);   // P083-F3 : une Anfrage de Schicht ne pèse que sur le Kasten de SA semaine (le canal Tankbeleg reste)
     if (namenSet.size) {
       if (namenSet.has(normName(a.schichtInfo && a.schichtInfo.baustelle))) return true;
       const ziel = normName(a.zielAdresse);
@@ -1911,7 +1911,7 @@ export function belegdifferenzFaelle({ anfragen = [], bewegungen = [], lohnabzue
       gesendet: b.betragGesendet == null ? null : rund2(b.betragGesendet),
       belegBetrag: b.belegBetrag == null ? null : rund2(b.belegBetrag),
       geprueft: b.status === "geprueft",
-      status: schuld > 0 ? "offen" : "ausgeglichen",
+      status: betragVerborgen((bewegungen || []).filter((x) => x && x.maId === a.maId)) ? "verborgen" : schuld > 0 ? "offen" : "ausgeglichen",
       kontoSchuld: schuld,
       lohnabzugStatus: abzug ? abzug.status : null,
     });

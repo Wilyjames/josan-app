@@ -49,3 +49,18 @@ export function akteDokumenteOrdnen(dokumente, nach = "kw", { typLabel = (v) => 
     ? gruppen.sort((a, b) => ohne(a) - ohne(b) || DE.compare(a.label, b.label))
     : gruppen.sort((a, b) => ohne(a) - ohne(b) || b.schluessel.localeCompare(a.schluessel));
 }
+
+// ============================================================
+//  11.11.2026 · AUDIT MODUL PROJEKTE — « Schichten (140) », et 60 lignes.
+//  Les tableaux « Schichten » et « Material » de l'Akte s'arrêtent à 60 lignes
+//  (une Akte porte une ligne par personne et par jour : dix personnes, une
+//  semaine, et la borne est passée). Le titre annonçait le total, le tableau
+//  en montrait 60, et RIEN ne disait que la suite manquait — une liste coupée
+//  qui se lit comme entière. La borne reste (le panneau est étroit) ; elle se
+//  DIT. `null` tant que tout est montré.
+// ============================================================
+export const AKTE_ZEILEN_MAX = 60;
+export function akteGekuerztText(liste, max = AKTE_ZEILEN_MAX) {
+  const n = Array.isArray(liste) ? liste.length : 0;
+  return n > max ? `${max} von ${n} — die übrigen ${n - max} stehen im Wochenplan` : null;
+}

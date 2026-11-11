@@ -397,7 +397,7 @@ export function schichtVergangen(n, now = new Date()) {
     out.push({ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel });
   if (n.prioritaet === "kritisch" && !n.bestaetigt_am && !out.some((a) => a.kind === "bestaetigen"))
     out.unshift({ key: "ack", label: "Zur Kenntnis genommen", kind: "bestaetigen", prim: true });
-  if ((istOffen(n) || !n.gelesen_am) && !n.nichtErinnerbar && !out.some((a) => a.kind === "snooze"))   // K3-FIX-BEISEITE 29.10 : `nichtErinnerbar` (erinnerungMarkieren, unten) — keine Frist auf einem fremden Eintrag
+  if ((istOffen(n) || !n.gelesen_am) && !n.nichtErinnerbar && !String(n.id || "").startsWith("hinweis:") && !out.some((a) => a.kind === "snooze"))   // K3-FIX-BEISEITE 29.10 : `nichtErinnerbar` (erinnerungMarkieren, unten) — keine Frist auf einem fremden Eintrag
     out.push({ key: "snooze", label: "Erinnerung", kind: "snooze" });
   // ------------------------------------------------------------
   //  24.10.2026 — CONSULTATION PURE : ON N'OFFRE PAS CE QU'ON INTERDIT.
@@ -648,4 +648,14 @@ const MA_REGISTER = { tankbeleg_fehlt: "beleg_fehlt" };
 function registerTyp(n) {
   const an = String((n && n.an) || "");
   return (an.startsWith("ma:") && MA_REGISTER[n.typ]) || n.typ;
+}
+/** Parcours 087 (F6) : un Baustellen-Hinweis lu sans les semaines (« #1 — … ») nommé à l'affichage par sa Baustelle. */
+export function hinweisMitBaustelle(n, wochen) {
+  if (!n || n.typ !== "baustellen_hinweis" || !Array.isArray(wochen)) return n;
+  const [wi, block] = String(n.id || "").split(":").pop().split("_").map(Number);
+  const b = Number.isInteger(wi) && Number.isInteger(block) && wochen[wi] && wochen[wi].blocks && wochen[wi].blocks[block];
+  const name = b ? ((b.titles || []).find(Boolean) || b.addr) : null;
+  const praefix = `#${block + 1} — `;
+  if (!name || !String(n.text || "").startsWith(praefix)) return n;
+  return { ...n, text: `${name} — ${String(n.text).slice(praefix.length)}` };
 }

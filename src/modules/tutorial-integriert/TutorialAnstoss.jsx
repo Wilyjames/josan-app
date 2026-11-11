@@ -41,9 +41,9 @@ import { tt } from "../../i18n.js";
 import { integriertAktiv, sichtKapitel, seiteId } from "../../lib/tutorial/sichtRegister.js";
 import { fortschrittLesen, profilStand, kapitelStand } from "../../lib/tutorial/lauf.js";
 import { seiteAngeboten, seiteAngebotenMerken } from "../../lib/tutorial/seiten.js";
-import { fortsetzenAngebot, fortsetzenVormerken } from "../../lib/tutorial/fortsetzen.js";
-import { laufendesBuendel } from "../../lib/versionsWache.js";
-import LinienIcon from "../gemeinsam/LinienIcon.jsx";
+import { fortsetzenVormerken } from "../../lib/tutorial/fortsetzen.js";
+// (le paquet qui tourne, laufendesBuendel, se lit dans reprise.js)
+import LinienIcon from "../gemeinsam/LinienIcon.jsx"; import { angebotHolen, angebotNachKlick } from "./reprise.js";
 
 const geraet = () => { try { return window.localStorage; } catch { return null; } };
 
@@ -53,17 +53,17 @@ const geraet = () => { try { return window.localStorage; } catch { return null; 
 // une petite pastille « Weiter », jamais un modal, rien ne s'ouvre seul. La
 // trace est lue UNE fois par chargement et effacée aussitôt (fortsetzen.js) :
 // pas de boucle. Elle vaut pour l'écran et le profil où la visite a été coupée.
-let angebot;
-function angebotHolen() {
-  if (angebot === undefined) {
-    let lager, b;
-    try { lager = window.sessionStorage; } catch { lager = null; }
-    try { b = laufendesBuendel(document); } catch { b = null; }
-    angebot = fortsetzenAngebot(lager, { buendel: b });
-  }
-  return angebot;
-}
-const angebotWeg = () => { angebot = null; };
+// rev-tutorial 3 : l'offre vit dans reprise.js (lue une fois par chargement,
+// effacée aussitôt) ; elle ne se CONSOMME que par le toucher qui la prend,
+// sur l'écran où la visite a été coupée. Avant, toucher l'aide d'un autre
+// écran la jetait : l'écran coupé ne proposait plus rien.
+//
+//
+//
+//
+//
+//
+//
 const pulsAus = () => { try { return /[?&]tutorial=aus\b/.test(window.location.search); } catch { return true; } };
 
 export default function TutorialAnstoss({ profil, sicht, onOeffnen, speicher }) {
@@ -97,7 +97,7 @@ export default function TutorialAnstoss({ profil, sicht, onOeffnen, speicher }) 
       onClick={() => {
         setPuls({ id, an: false });
         if (weiterHier) fortsetzenVormerken(profil, sicht, reprise.index);
-        angebotWeg();
+        angebotNachKlick(weiterHier);
         if (onOeffnen) onOeffnen(sicht);
       }}>
       <LinienIcon name="hut" size={20} />

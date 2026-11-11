@@ -85,7 +85,7 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
           {d ? <p className="jd-warum-dim">{tt(d.satz)}</p> : null}
           {s.verantwortlichLabel
             ? <p><span className="jd-k">{tt("Verantwortlich")}:</span> {tt(s.verantwortlichLabel)}</p> : null}
-          {s.frist ? <p><span className="jd-k">{tt("Frist")}:</span> <span className="jd-wert">{s.frist}</span></p> : null}
+          {s.frist ? <p><span className="jd-k">{tt("Frist")}:</span> <span className="jd-wert">{anzeigeTag(s.frist)}</span></p> : null}
           {s.abschluss
             ? <p><span className="jd-k">{tt("Abgeschlossen, wenn")}:</span> {tt(s.abschluss)}</p> : null}
           {/* 07.10.2026 · lot F (concept V2 §8) — LA PAGE DU DOSSIER : l'événement

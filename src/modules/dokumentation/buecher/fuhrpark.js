@@ -17,7 +17,7 @@ import {
   neuesBuch, objekt, tabelle, postenTabelle, auffaelligkeit, tageZwischen,
   stichtagVon, fokusPasst, tagVon, tagLabel, imZeitraum, euro, clean, summe,
   korrekturenAus, anlage, anlagenSammeln, monatLabelDe, nachMonat, personName, monatVon, schwelle,
-} from "./_gemeinsam.js";
+ tagen, dez } from "./_gemeinsam.js";
 
 export const FP_DOMAENEN = ["fuhrpark"];
 
@@ -115,12 +115,12 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
       if (dok.length) bloecke.push(tabelle(buch, { titel: "Dokumente im Fahrzeugpostfach", spalten: [["Datum", "ts", "datum"], ["Art", "art"], ["Titel", "titel"], ["Hinterlegt von", "wer"]], objekte: dok }));
     }
     const termine = [];
-    if (fz.tuevBis) termine.push(`TÜV bis ${tagLabel(tagVon(fz.tuevBis))}${tuevTageBis != null ? (tuevTageBis < 0 ? " — überfällig" : tuevTageBis <= tuevTage ? ` — fällig in ${tuevTageBis} Tagen` : "") : ""}`);
+    if (fz.tuevBis) termine.push(`TÜV bis ${tagLabel(tagVon(fz.tuevBis))}${tuevTageBis != null ? (tuevTageBis < 0 ? " — überfällig" : tuevTageBis <= tuevTage ? ` — fällig in ${tagen(tuevTageBis)}` : "") : ""}`);
     if (fz.adacBis) termine.push(`ADAC bis ${tagLabel(tagVon(fz.adacBis))}${adacTageBis != null && adacTageBis < 0 ? " — abgelaufen" : ""}`);
     bloecke.push(postenTabelle("Zusammenfassung " + bez, [
       ["Typ · Status", `${fz.typ || "—"} · ${fz.status || "—"}`],
       ["Zugeordnet am Ende", (() => { const z = zuordnungen.filter((x) => x.fahrzeugId === fz.id && tagVon(x.von) <= spanne.bis && (!x.bis || tagVon(x.bis) >= spanne.bis)); return z.length ? z.map((x) => personName(x) || x.mitarbeiterId).join(", ") : "niemand"; })()],
-      ["Kilometer im Zeitraum (aus Protokollen)", km != null ? `${km} km` : pr.length ? "nur ein Protokoll" : "keine Protokolle"],
+      ["Kilometer im Zeitraum (aus Protokollen)", km != null ? `${dez(km)} km` : pr.length ? "nur ein Protokoll" : "keine Protokolle"],
       ["Protokolle", pr.length], ["Ereignisse", er.length], ["Kosten Ereignisse", euro(erK)], ["Kfz-Kosten", euro(kfz)], ["Kraftstoff freigegeben", euro(tankBetrag)],
       ["Kosten je km", km ? euro((kfz + erK + tankBetrag) / km) : "—"],
       ["Termine", termine.join(" · ") || "—"],
@@ -129,10 +129,10 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
 
     // Règles nommées
     if (fz.status !== "stillgelegt") {
-      if (tuevTageBis != null && tuevTageBis < 0) { auff.push(auffaelligkeit({ regel: "TÜV überfällig", objekt: bez, tag: tagVon(fz.tuevBis), seit: tagVon(fz.tuevBis), text: `TÜV seit ${-tuevTageBis} Tagen abgelaufen (${tuev.label || tagLabel(tagVon(fz.tuevBis))}).` })); termineN += 1; offen.push({ was: "TÜV überfällig", objekt: bez, seit: tagVon(fz.tuevBis), wer: "Fuhrpark" }); }
-      else if (tuevTageBis != null && tuevTageBis <= tuevTage) { auff.push(auffaelligkeit({ regel: "TÜV fällig", objekt: bez, tag: stichtag, seit: stichtag, text: `TÜV fällig in ${tuevTageBis} Tagen (Schwelle ${tuevTage}).` })); termineN += 1; offen.push({ was: "TÜV fällig", objekt: bez, seit: stichtag, wer: "Fuhrpark" }); }
-      if (adacTageBis != null && adacTageBis < 0) { auff.push(auffaelligkeit({ regel: "ADAC abgelaufen", objekt: bez, tag: tagVon(fz.adacBis), seit: tagVon(fz.adacBis), text: `ADAC seit ${-adacTageBis} Tagen abgelaufen.` })); termineN += 1; }
-      else if (adacTageBis != null && adacTageBis <= adacTage) { auff.push(auffaelligkeit({ regel: "ADAC fällig", objekt: bez, tag: stichtag, seit: stichtag, text: `ADAC fällig in ${adacTageBis} Tagen (Schwelle ${adacTage}).` })); termineN += 1; }
+      if (tuevTageBis != null && tuevTageBis < 0) { auff.push(auffaelligkeit({ regel: "TÜV überfällig", objekt: bez, tag: tagVon(fz.tuevBis), seit: tagVon(fz.tuevBis), text: `TÜV seit ${tagen(-tuevTageBis)} abgelaufen (${tuev.label || tagLabel(tagVon(fz.tuevBis))}).` })); termineN += 1; offen.push({ was: "TÜV überfällig", objekt: bez, seit: tagVon(fz.tuevBis), wer: "Fuhrpark" }); }
+      else if (tuevTageBis != null && tuevTageBis <= tuevTage) { auff.push(auffaelligkeit({ regel: "TÜV fällig", objekt: bez, tag: stichtag, seit: stichtag, text: `TÜV fällig in ${tagen(tuevTageBis)} (Schwelle ${tuevTage}).` })); termineN += 1; offen.push({ was: "TÜV fällig", objekt: bez, seit: stichtag, wer: "Fuhrpark" }); }
+      if (adacTageBis != null && adacTageBis < 0) { auff.push(auffaelligkeit({ regel: "ADAC abgelaufen", objekt: bez, tag: tagVon(fz.adacBis), seit: tagVon(fz.adacBis), text: `ADAC seit ${tagen(-adacTageBis)} abgelaufen.` })); termineN += 1; }
+      else if (adacTageBis != null && adacTageBis <= adacTage) { auff.push(auffaelligkeit({ regel: "ADAC fällig", objekt: bez, tag: stichtag, seit: stichtag, text: `ADAC fällig in ${tagen(adacTageBis)} (Schwelle ${adacTage}).` })); termineN += 1; }
     }
     for (const z of zu) {
       const von = tagVon(z.von);
@@ -151,7 +151,7 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
     for (const e of er) {
       if (String(e.typ) === "panne" && !(Number(e.kosten) > 0)) {
         const t = tageZwischen(dat(e, "datum", "ts"), stichtag);
-        if (t != null && t > panneTage) auff.push(auffaelligkeit({ regel: "Panne ohne Kostenschätzung", objekt: bez, tag: dat(e, "datum", "ts"), seit: dat(e, "datum", "ts"), text: `Panne seit ${t} Tagen ohne Kostenschätzung (Schwelle ${panneTage}).` }));
+        if (t != null && t > panneTage) auff.push(auffaelligkeit({ regel: "Panne ohne Kostenschätzung", objekt: bez, tag: dat(e, "datum", "ts"), seit: dat(e, "datum", "ts"), text: `Panne seit ${tagen(t)} ohne Kostenschätzung (Schwelle ${panneTage}).` }));
         offen.push({ was: "Panne ohne Kostenschätzung", objekt: bez, seit: dat(e, "datum", "ts"), wer: "Fuhrpark" });
       }
       if (e.dateiId) anlagen.push(anlage({ name: e.fname || `${ereignisTypLabel(e.typ) || e.typ} ${tagLabel(dat(e, "datum"))}`, art: "Ereignis", datum: dat(e, "datum", "ts"), wer: e.wer || "", dateiId: e.dateiId, objekt: bez }));
@@ -170,7 +170,7 @@ export function fahrzeugakte(welt, { spanne, schwellen = {}, fokus = "", jetzt =
   buch.leer = !objekte.length;
   buch.kennzahlen = [
     { label: "Fahrzeuge", wert: aktiv },
-    { label: "Kilometer (aus Protokollen)", wert: `${kmGesamt} km` },
+    { label: "Kilometer (aus Protokollen)", wert: `${dez(kmGesamt)} km` },
     { label: "Kfz-Kosten", wert: euro(kfzSumme) },
     { label: "Kosten Ereignisse", wert: euro(ereignisSumme) },
     { label: "Kraftstoff freigegeben", wert: euro(kraftstoffSumme) },

@@ -11,11 +11,11 @@ export const PAPIERKORB_LIMIT = 200;
 export const PAPIERKORB_QK = ["papierkorb"];
 
 // `daten` peut peser (tabellen) : seuls les deux mots de « was » montent.
-const SPALTEN = "id, domaene, teil, eintrag_id, vorlage:daten->>vorlage, akte:daten->>akte, titel:daten->>titel, name:daten->>name, nummer:daten->>nummer, bezeichnung, entfernt_am, rolle, grund, quelle, wiederhergestellt_am";
+const SPALTEN = "id, domaene, teil, eintrag_id, vorlage:daten->>vorlage, akte:daten->>akte, titel:daten->>titel, name:daten->>name, nummer:daten->>nummer, betreff:daten->>betreff, nr:daten->>nr, pnr:daten->>pnr, projektId:daten->>projektId, bezeichnung, entfernt_am, rolle, grund, quelle, wiederhergestellt_am";
 
-export async function papierkorbLesen() {
-  const { data, error } = await (await client()).from("papierkorb").select(SPALTEN)
-    .order("entfernt_am", { ascending: false }).limit(PAPIERKORB_LIMIT);
+export async function papierkorbLesen(grenze = PAPIERKORB_LIMIT) {
+  const { data, error } = await (await client()).from("papierkorb").select(SPALTEN)   // AUDIT 11.11 : la profondeur demandée par l'écran (« Ältere Einträge laden »), bornée ; l'id départage deux lignes de la même seconde (ordre stable d'une lecture à l'autre)
+    .order("entfernt_am", { ascending: false }).order("id", { ascending: true }).limit(Math.min(Math.max(Math.trunc(+grenze) || PAPIERKORB_LIMIT, 1), 5000));
   if (error) throw error;
   return data || [];
 }
@@ -69,16 +69,16 @@ export async function papierkorbEndgueltigLoeschen(id) {
   return { ok: data === true, gefunden: data === true };
 }
 
-/** Dieselbe Regel wie `papierkorbVerlaufNachziehen`: in « tables » hat der
- *  Server die Zeile schon geschrieben, sonst legt sie der Posten nach. Das
+/** AUDIT 11.11.2026 : NICHT dieselbe Regel wie `papierkorbVerlaufNachziehen` — `papierkorb_leeren`
+ *  (20261030270000) schreibt KEINE Zeile ins event_log ; der Posten legt sie in JEDEM Modus nach. Das
  *  Literal `papierkorb_endgueltig_geloescht` steht AN DER TÜR (Wache k1676),
  *  und sein deutsches Label in modules/verlauf/aktionen.js. */
 export async function papierkorbEndgueltigVerlaufNachziehen(roh, was) {
   if (!roh) return null;
-  const { verlaufModus } = await import("../../lib/verlaufTabelle.js");
-  if (verlaufModus() === "tables") return null;
+  const { verlaufModus } = await import("../../lib/verlaufTabelle.js");   // AUDIT 11.11 : in « tables » — Prod — kehrte die Funktion HIER leer zurück, und die endgültige Löschung stand in KEINEM Verlauf.
+  const modus = verlaufModus();   // nur noch für die Diagnose (details.verlauf_modus) ; `logEreignis` wählt den Weg selbst : KV, dual oder die Tür der Tabelle
   const { logEreignis } = await import("../../lib/verlauf.js");
   return logEreignis({ domaene: PAPIERKORB_VERLAUF_DOMAENE(roh.domaene), aktion: "papierkorb_endgueltig_geloescht",
     ref: roh.id, vorher: "im Papierkorb", nachher: "endgültig gelöscht" + (was ? `: ${was}` : ""),
-    grund: roh.grund || null, details: { papierkorb_id: roh.id, domaene: roh.domaene, eintrag_id: roh.eintrag_id || null } });
+    grund: roh.grund || null, details: { papierkorb_id: roh.id, domaene: roh.domaene, eintrag_id: roh.eintrag_id || null, verlauf_modus: modus } });
 }

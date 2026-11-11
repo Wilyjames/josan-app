@@ -48,7 +48,7 @@
 //  einsätze et les décisions arrivent de l'appelant ; `null` y veut dire
 //  « pas lu », jamais « vide ».
 // ============================================================
-import { dayDate, isoDay } from "../../lib/dates.js";
+import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 import { sidFuer } from "../../lib/schichtId.js";
 import { kwVonIso, isoVonTag, NICHT_GEMESSEN } from "./postfach.js";
 
@@ -259,7 +259,7 @@ export function kwNachpruefung(abschluss, { dossiers = null, deckungsStand = nul
   const tage = new Set(tageDerKw(abschluss.kw));
   const nach = (am) => !!txt(am) && String(am) > String(abschluss.am);
   const betrifft = (d) => (Array.isArray(d.tage) && d.tage.some((t) => tage.has(t)))
-    || (!d.zeitraumBestaetigt && tage.has(txt(d.empfangAm).slice(0, 10)));
+    || (!d.zeitraumBestaetigt && tage.has(berlinTag(d.empfangAm)));
 
   const gruende = [];
   const spaet = dossiers.filter((d) => betrifft(d) && nach(d.empfangAm)).map((d) => d.id);

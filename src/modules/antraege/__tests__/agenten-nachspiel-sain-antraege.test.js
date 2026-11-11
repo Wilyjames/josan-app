@@ -259,8 +259,9 @@ describe("NACHSPIEL R18/A10 — la porte est tenue là où l'acte entre dans la 
 describe("NACHSPIEL R18/A6 — la garde du pointage, sur des check-ins réels", () => {
   it("④ le magasin rend le même pointage, et la règle reconnaît sa propre écriture", async () => {
     await planungRepository.writeWeek(TAG, woche(""));
-    const c1 = await repo.checkinBuchen({ zuweisungRef: checkinRef, mitarbeiterId: ANNA });
-    const c2 = await repo.checkinBuchen({ zuweisungRef: checkinRef, mitarbeiterId: ANNA });
+    const startIso = new Date().toISOString();   // 11.11.2026 (H1) : sans heure de début, plus aucune proposition — le banc pointe donc une Schicht qui en a une ; sa clause (UN delta, une fois) est intacte
+    const c1 = await repo.checkinBuchen({ zuweisungRef: checkinRef, mitarbeiterId: ANNA, startIso });
+    const c2 = await repo.checkinBuchen({ zuweisungRef: checkinRef, mitarbeiterId: ANNA, startIso });
     expect(c2.id).toBe(c1.id);
     const { checkins } = await repo.uebersicht();
     expect(checkins).toHaveLength(1);

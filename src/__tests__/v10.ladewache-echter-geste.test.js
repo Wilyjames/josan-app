@@ -549,6 +549,11 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // 05.11.2026 · AUD-E5 : tirer pour actualiser, seulement dans l app installée ; écouteurs { passive: true },
       // aucun preventDefault, aucun stopPropagation : il LIT le toucher et n en arrête aucun. Fond neutre relu.
       "modules/pwa/ziehenZumAktualisieren.js": ["touchend", "touchstart"],
+      // 11.11.2026 · MOD-PWA 3 : la garde d activité (`aktivitaetBewachen`, posée une fois au démarrage) LIT aussi le
+      // `click` sur un champ `type=file` — la prise de photo retient le rechargement d une nouvelle version. Capture
+      // passive sur window ; elle ne lit que `tagName`/`type` de la cible : aucun preventDefault, aucun stopPropagation.
+      // Fond neutre relu : src/__tests__/mod-pwa-1111/mod-pwa-3-kamera-ist-arbeit.test.js (dernier it).
+      "modules/pwa/neue-version.js": ["click"],
       // Pose seulement cloche ouverte ; le geste refuse quand `.nbell-panel` est la.
       "modules/notifications/components/NotificationBell.jsx": ["pointerdown"],
       // Poses seulement pendant le glisser de la poignee de la mosaique.

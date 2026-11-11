@@ -91,8 +91,8 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
     const k = wKey(week.tag, z.name);
     const gesendetAm = waState[k] || null;           // envoi du plan (state:wa, v1)
     const erinnert = erinnerungen[k] || [];
-    const deadline = gesendetAm
-      ? new Date(new Date(gesendetAm).getTime() + BESTAETIGUNG_FRIST_H * 3600000).toISOString()
+    const gesendetMs = gesendetAm ? new Date(gesendetAm).getTime() : NaN;   // audit 11.11 (M3) : un tampon illisible ne lève plus (toISOString d'une date invalide blanchissait la Dispo)
+    const deadline = Number.isFinite(gesendetMs) ? new Date(gesendetMs + BESTAETIGUNG_FRIST_H * 3600000).toISOString()
       : null;
     zeilen.push({
       ...z, wartend, gesendetAm, deadline,
@@ -107,7 +107,7 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
 /** « vor 5 min / vor 3 h / vor 2 T » — ancienneté compacte (Dispo). */
 export function vorZeit(iso, jetzt = new Date()) {
   if (!iso) return "";
-  const min = Math.max(0, Math.round((jetzt - new Date(iso)) / 60000));
+  const min = Math.max(0, Math.round((jetzt - new Date(iso)) / 60000)); if (!Number.isFinite(min)) return "";   // M3 : pas de « vor NaN T »
   if (min < 60) return "vor " + min + " min";
   const h = Math.round(min / 60);
   if (h < 48) return "vor " + h + " h";

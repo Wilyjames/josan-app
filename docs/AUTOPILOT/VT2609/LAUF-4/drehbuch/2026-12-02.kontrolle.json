@@ -1210,7 +1210,7 @@
     "anker": [
      "kette.start"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:304 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:305 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
    }
   },
   {
@@ -1284,7 +1284,7 @@
     "anker": [
      "kette.start"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:304 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:305 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
@@ -1382,7 +1382,7 @@
     "anker": [
      "kette.start"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:304 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:305 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
@@ -3214,7 +3214,7 @@
     "anker": [
      "kette.start"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:304 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:305 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
    },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
@@ -4875,7 +4875,7 @@
     "anker": [
      "kette.start"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:304 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
+    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:305 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
    },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
@@ -5419,9 +5419,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bestaetigungRepository.list, src/modules/bestaetigung/repository.js:340)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#bestaetigungRepository.list, src/modules/bestaetigung/repository.js:345)",
    "tor": "bestaetigungRepository.list",
-   "torOrt": "src/modules/bestaetigung/repository.js:340",
+   "torOrt": "src/modules/bestaetigung/repository.js:345",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8301,9 +8301,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnRepository.list, src/modules/ln/repository.js:286)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#lnRepository.list, src/modules/ln/repository.js:287)",
    "tor": "lnRepository.list",
-   "torOrt": "src/modules/ln/repository.js:286",
+   "torOrt": "src/modules/ln/repository.js:287",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -8947,9 +8947,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.meineStellungnahmen, src/modules/notation/repository.js:1120)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.meineStellungnahmen, src/modules/notation/repository.js:1129)",
    "tor": "notationRepository.meineStellungnahmen",
-   "torOrt": "src/modules/notation/repository.js:1120",
+   "torOrt": "src/modules/notation/repository.js:1129",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -8983,9 +8983,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.regelnVerlauf, src/modules/notation/repository.js:1094)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.regelnVerlauf, src/modules/notation/repository.js:1103)",
    "tor": "notationRepository.regelnVerlauf",
-   "torOrt": "src/modules/notation/repository.js:1094",
+   "torOrt": "src/modules/notation/repository.js:1103",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9019,9 +9019,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.uebersicht, src/modules/notation/repository.js:1091)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#notationRepository.uebersicht, src/modules/notation/repository.js:1100)",
    "tor": "notationRepository.uebersicht",
-   "torOrt": "src/modules/notation/repository.js:1091",
+   "torOrt": "src/modules/notation/repository.js:1100",
    "lesung": true,
    "eingabe": {
     "lesung": []
@@ -9510,9 +9510,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rueckRepository.uebersicht, src/modules/bestaetigung/repository.js:611)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#rueckRepository.uebersicht, src/modules/bestaetigung/repository.js:618)",
    "tor": "rueckRepository.uebersicht",
-   "torOrt": "src/modules/bestaetigung/repository.js:611",
+   "torOrt": "src/modules/bestaetigung/repository.js:618",
    "lesung": true,
    "eingabe": {
     "lesung": [
@@ -9648,9 +9648,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#statistikRepository.uebersicht, src/modules/statistik/repository.js:855)",
+   "herkunft": "scripts/v10/lauf4/lesungen.mjs (porte « L » de src/diagnose/gate-sweep.json#statistikRepository.uebersicht, src/modules/statistik/repository.js:869)",
    "tor": "statistikRepository.uebersicht",
-   "torOrt": "src/modules/statistik/repository.js:855",
+   "torOrt": "src/modules/statistik/repository.js:869",
    "lesung": true,
    "eingabe": {
     "lesung": []

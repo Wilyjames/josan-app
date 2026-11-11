@@ -9,3 +9,13 @@ export function schichtZumOeffnen(z, zeilen = []) {
   const zeile = (zeilen || []).find((x) => x && x.art === "bau" && x.konvId === konvId) || {};
   return { schicht: { ...zeile, id: konvId }, titel: (z && z.titel) || zeile.titel || "", archiviert: !!zeile.archiviert };
 }
+
+// LOT M (11.11.2026) — LE FIL DE BAUSTELLE OUVERT (`aktiv`), pour TeamFil ET pour ChatFil (« Alle Funktionen »).
+// Défaut vu par la fenêtre vidéo, reproduit en local : la Schicht ne portait que { id, baustelle, team: [noms] } ; ChatFil
+// (chat/components/MaChatSchichten.jsx:663) lit `schicht.teamOhneMich.length` → TypeError, écran blanc. Les collègues de la
+// ligne (chatsZeilen : `team` = noms de teamOhneMich) repartent sous la forme que ChatFil attend ({ name }).
+// Banc : __tests__/lot-m-alle-funktionen-bau.test.jsx
+export function bauAktiv(z, o, konvId) {
+  const team = ((o && o.schicht && o.schicht.team) || []).filter(Boolean);
+  return { art: "gruppe", konvId, schicht: { id: z && z.konvId, baustelle: o ? o.titel : "", team, teamOhneMich: team.map((name) => ({ name: String(name) })) }, archiviert: o ? o.archiviert : false };
+}

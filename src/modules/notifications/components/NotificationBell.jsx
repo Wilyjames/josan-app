@@ -13,13 +13,13 @@ import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
 import { zaehleUngelesen, tieflinkLesen, tieflinkMeldung } from "../logic.js";import { usePostfach } from "../postfach.js";
 import NotificationCenter from "./NotificationCenter.jsx"; import PushErreichbarkeit from "./PushErreichbarkeit.jsx";   /* notif-bout-en-bout D1 */ import { AnrufStammdaten } from "../anrufKontext.js";import PostfachWahl from "../../../components/PostfachWahl.jsx";
-import { notificationsRepository } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
+import { notificationsRepository, notifKey } from "../repository.js"; import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { gruppeEntscheiden } from "../schichtGruppe.js";   /* notif-bout-en-bout A12 */ import { telefonAufraeumen } from "../telefonAufraeumen.js";   /* A10 */
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js"; import { glockeVollFaellig } from "../glockeZeilen.js";   // W2 P14 — la cloche ouverte se relit en entier
 
 // Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
-const RUF_MS = 9000;
+const RUF_MS = 9000; /* audit 11.11 : la marque « lu » d'un clic qui OUVRE échoue sans bruit (l'écran s'ouvre quand même), mais plus jamais en rejet non attrapé */ const leise = (p) => { Promise.resolve(p).catch((e) => console.warn("[glocke] Lesemarke", e)); };
 
 const GLOCKE = (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -39,7 +39,7 @@ const GLOCKE = (
 const darfAufraeumen = (who) => !!who && who.art === "dispo" && istProfil(who.drole)
   && darfSchreiben("meldungen", who.drole, schreibRechteAktuell());
 
-export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true, stammdaten = null }) {   /* 06.11.2026 · anrufen-glocke (B) : les Stammdaten de la Dispo, pour « 📞 <Name> anrufen » ; jamais pour un MA */
+export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true, stammdaten = null, wochen = null }) {   /* 06.11.2026 · anrufen-glocke (B) : les Stammdaten de la Dispo, pour « 📞 <Name> anrufen » ; jamais pour un MA */
   //  24.09.2026 (chaîne push) — LA CLOCHE S'OUVRE DÈS LE PREMIER RENDU quand
   //  le doigt vient du téléphone. L'état est DÉRIVÉ de l'adresse, il n'est pas
   //  posé après coup : ouvrir dans un effet ferait un rendu fermé, puis un
@@ -57,10 +57,10 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  une fois par identité de liste, jamais dans la vue empruntée.
   const aufgeraeumtFuer = useRef(null);
   const wrapRef = useRef(null);const rufRef = useAnkerUnterkante(wrapRef);const pf = usePostfach(who, { offen: open }); /* EXT-04 : fermée = la sienne */const quittiert = quittProp && !pf.fremd;
-  const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
+  const { list, laedt, bereit, markGelesen: gelesenRoh, markAlleGelesen: alleGelesenRoh, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
     ablehnungGrundKorrigieren, lesemarkierungOffen } =
-    useNotifications(who, { userId, lesemarkierung: open && quittiert });
+    useNotifications(who, { userId, lesemarkierung: open && quittiert }); const markGelesen = (id) => leise(gelesenRoh(id));   // audit 11.11 : la marque « lu » d'un clic qui ouvre ne devient jamais un rejet non attrapé
   const anzahl = zaehleUngelesen(list);
 
   // ------------------------------------------------------------
@@ -79,8 +79,8 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  qu'avec les données.
   // ------------------------------------------------------------
   const [vorListe, setVorListe] = useState(null);
-  const [gesehen, setGesehen] = useState(null);
-  const [ruf, setRuf] = useState(null);
+  const [gemerkt, setGemerkt] = useState(null); const glKey = notifKey(who); const gesehen = gemerkt && gemerkt.schluessel === glKey ? gemerkt.gesehen : null; const setGesehen = (g) => setGemerkt({ schluessel: glKey, gesehen: g });   // audit 11.11 : la mémoire des arrivées appartient à UN destinataire — après un changement de profil, la première liste lue n'est pas une arrivée (comme au chargement)
+  const [ruf, setRuf] = useState(null); if (ruf && gemerkt && gemerkt.schluessel !== glKey) setRuf(null);   // … et la carte du profil d'avant s'en va
   if (bereit && list !== vorListe) {
     setVorListe(list);
     const r = neueAnkuenfte(gesehen, list);
@@ -171,14 +171,14 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //                 l'action, sinon celui de la notif) ;
   //  - bestaetigen/ablehnen/snooze → s'exécutent INLINE, la cloche reste ouverte
   //    et la liste se rafraîchit (la notif passe erledigt ou est repoussée).
-  const handleAktion = async (n, aktion, opt) => {
+  /* audit 11.11 : UN geste d'écriture à la fois par cloche (double tap), et un échec se DIT (toast) au lieu de défaire l'affichage en silence */ const schreibt = useRef(null); const laufende = () => (schreibt.current || (schreibt.current = new Set())); const einmal = async (id, tun) => { const k = String(id); if (laufende().has(k)) return false; laufende().add(k); try { return await tun(); } catch (e) { console.warn("[glocke] Geste", e); if (toast) toast(tt("Speichern fehlgeschlagen") + " — " + tt(String((e && e.message) || e)), "err"); return false; } finally { laufende().delete(k); } }; const markAlleGelesen = () => einmal("\u0000alle", () => alleGelesenRoh()); const handleAktion = async (n, aktion, opt) => {
     if (!aktion) return;
     if (aktion.kind === "nav") {
       if (quittiert && !n.gelesen_am) markGelesen(n.id);
       setOpen(false);
       if (onOpen) onOpen(aktion.ziel ? { ...n, ziel: aktion.ziel } : n);
       return;
-    }if (!quittiert) return; // 24.10 : consulter n'est pas muter. `nav` est passé au-dessus — ouvrir un écran est une LECTURE ; tout ce qui suit ÉCRIT (bestaetigen, ablehnen, erinnern, antworten), et aucune de ces portes ne vérifie le destinataire : `erinnern` déplace la Frist par id SEUL et trace une ligne au nom du lecteur. Vue empruntée (n°302) et boîte étrangère : rien.
+    }if (!quittiert) return; return einmal(n.id, () => schreibe(n, aktion, opt)); }; const schreibe = async (n, aktion, opt) => { // 24.10 : consulter n'est pas muter. `nav` est passé au-dessus — ouvrir un écran est une LECTURE ; tout ce qui suit ÉCRIT (bestaetigen, ablehnen, erinnern, antworten), et aucune de ces portes ne vérifie le destinataire : `erinnern` déplace la Frist par id SEUL et trace une ligne au nom du lecteur. Vue empruntée (n°302) et boîte étrangère : rien.
     // Audit 23.07 : Bestätigen/Ablehnen d'une notif de SCHICHT doit écrire la
     // VRAIE Bestätigung (tri-état) — pas seulement l'accusé de la notification.
     // L'hôte (profil MA) fournit onEntscheidung(n, kind) ; s'il renvoie false
@@ -191,14 +191,14 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       const ok = await gruppeEntscheiden(n, aktion.kind, onEntscheidung);   /* A12 (paie) : toutes les Schichten de l'avis, pas la 1re seule */
       if (!ok) return;
     }
-    if (aktion.kind === "bestaetigen") { if (!n.bestaetigt_am) bestaetigen(n.id); return; }
+    if (aktion.kind === "bestaetigen") { if (!n.bestaetigt_am) await bestaetigen(n.id); return; }
     // 04.09.2026 — R7 : le MOTIF saisi dans le panneau descend enfin jusqu'à
     // la porte. `ablehnen(who, id, grund)` l'attendait depuis toujours ;
     // l'écran appelait `ablehnen(n.id)` et le troisième argument restait
     // `undefined` (audit l.300). Et le snooze porte SES heures : 3 h par
     // défaut, 24 h quand le bouton voisin le dit (SZENARIEN S73).
-    if (aktion.kind === "ablehnen") { ablehnen(n.id, (opt && opt.grund) || null); return; }
-    if (aktion.kind === "snooze") { erinnern(n.id, aktion.stunden || 3); return; }
+    if (aktion.kind === "ablehnen") { await ablehnen(n.id, (opt && opt.grund) || null); return; }
+    if (aktion.kind === "snooze") { await erinnern(n.id, aktion.stunden || 3); return; }
     // ------------------------------------------------------------
     //  08.10.2026 · Wortlaut 477 — LE RELAIS DE L'ASSISTANT AVAIT UN ALLER
     //  ET PAS DE RETOUR. `relaisAntworten` (staffelstab.js) préparait la
@@ -234,7 +234,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  Les trois portes de correction du 04.09 (G8 : elles étaient nées la
   //  veille sans un bouton). `quittiert === false` = vue empruntée : on ne
   //  défait pas plus la lecture de quelqu'un qu'on ne la pose.
-  const korrigieren = quittiert ? async (n, art, grund) => {
+  const korrigieren = quittiert ? async (n, art, grund) => { const k = n.id + "|rueck"; if (laufende().has(k)) return false; laufende().add(k);   // audit 11.11 : un retour à la fois par cloche, et il rend vrai/faux — le champ du motif ne se vide que s'il a réussi
     try {
       if (art === "ungelesen") await markUngelesen(n.id, grund);
       // Le motif corrigé EST le texte saisi ; la porte demande en plus
@@ -242,8 +242,8 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
       else if (art === "ablehnungGrund")
         await ablehnungGrundKorrigieren(n.id, grund, tt("Grund der Ablehnung korrigieren"));
       else await quittungZuruecknehmen(n.id, grund);
-      toast && toast("↩ " + tt("Entscheidung ändern") + " — " + tt("Erledigt"));
-    } catch (e) { toast && toast(tt(e.message), "err"); }
+      toast && toast("↩ " + tt("Entscheidung ändern") + " — " + tt("Erledigt")); return true;
+    } catch (e) { toast && toast(tt(e.message), "err"); return false; } finally { laufende().delete(k); }
   } : null;
 
   const lesemarkierungZurueck = quittiert ? async () => {
@@ -320,7 +320,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               onAlleGelesen={quittiert ? markAlleGelesen : null}
               onKorrigieren={korrigieren}
               onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
-              onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast}
+              onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast} wochen={wochen}
               onClose={() => setOpen(false)} /></AnrufStammdaten.Provider>
           </div>
         </>

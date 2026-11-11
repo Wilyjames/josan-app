@@ -42,7 +42,7 @@
 import { logEreignis, verlaufListeGezielt, verlaufAkteur } from "../../lib/verlauf.js";
 import { korrekturEintrag, istKorrektur } from "../../lib/konsequenzen.js";
 import { notificationsRepository } from "../notifications/repository.js";
-import { istAdmin, ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
+import { istAdmin, ansichtenVon, darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { GEHALT_AKTIONEN, betragVerdeckt, STUNDENSATZ_AKTIONEN, lohnsatzMaskeAn } from "./lohnMaske.js"; import { aktionLabel } from "./aktionen.js";
 
 const clean = (s) => String(s == null ? "" : s).trim();
 
@@ -202,7 +202,7 @@ async function eintragen({ o, k, wer, grund, richtig }) {
 
   // ① avant → après. `vorher` est ce que la ligne affirmait ; `nachher`,
   // ce que la maison tient désormais pour juste.
-  const vorherWert = korrigierterWert(o);
+  const heikel = heikleZeile(o), vorherWert = (heikel.gehalt || heikel.satz) && korrigierterWert(o) ? betragVerdeckt(korrigierterWert(o)) : korrigierterWert(o);   // mod-verlauf 11.11 : la correction d'une ligne de Fixgehalt ne RECOPIE pas le montant (il reste sur la ligne d'origine, masquée par profil)
   const eintrag = await logEreignis({
     domaene: o.domaene || "app",
     aktion: "eintrag_richtiggestellt",
@@ -212,7 +212,7 @@ async function eintragen({ o, k, wer, grund, richtig }) {
     vorher: vorherWert || null,
     nachher: clean(richtig) || null,
     details: { art: "korrektur", korrigiert: o.id, vorher: k.eintrag.vorher,
-      ...(clean(richtig) ? { richtig: clean(richtig) } : {}) },
+      ...(clean(richtig) ? { richtig: clean(richtig) } : {}), ...heikel.erbe },
   });
 
   // ② les cloches — best effort : une cloche muette ne doit pas faire
@@ -226,7 +226,7 @@ async function eintragen({ o, k, wer, grund, richtig }) {
         prioritaet: "info",
         id: RICHTIGSTELLUNG_PRAEFIX + o.id + ":" + box,
         titel: "Verlauf-Eintrag richtiggestellt",
-        text: [clean(o.aktion), vorherWert ? vorherWert + " → " + (clean(richtig) || "—") : "",
+        text: [aktionLabel(clean(o.aktion)), vorherWert && !heikel.still ? vorherWert + " → " + (clean(richtig) || "—") : "",
           clean(grund), wer ? "(" + wer + ")" : ""].filter(Boolean).join(" · "),
         ziel: { view: "verlauf" },
       });
@@ -234,4 +234,52 @@ async function eintragen({ o, k, wer, grund, richtig }) {
     } catch (e) { console.warn("[verlauf] Glocke nicht zugestellt", e); }
   }
   return { ok: true, doppelt: false, eintrag, glocken };
+}
+
+// ============================================================
+//  11.11.2026 · mod-verlauf — UNE RICHTIGSTELLUNG HÉRITE LA CONFIDENTIALITÉ
+//  DE LA LIGNE QU'ELLE DÉMENT.
+//
+//  La correction recopie ce que la ligne affirmait (`vorher`) et le dit dans
+//  une cloche à deux boîtes de profil. Pour deux familles de lignes, c'était
+//  sortir la donnée de sa garde :
+//   · le FIXGEHALT (`buero_kondition*`) : masqué par action, à l'écran
+//     (lohnMaske.js) comme au serveur (verlauf_seite) — la correction porte
+//     une AUTRE action, donc le montant recopié se lisait en clair ;
+//   · une pièce MÉDICALE : le serveur cache la ligne d'origine à qui n'a pas
+//     dokumente.medizinisch.select (verlauf_med_verdeckt, 20261106120500),
+//     en lisant `details.kategorie`/`details.medizinisch` — que la correction
+//     ne portait pas.
+//  Rien n'est retiré à personne : le montant et la pièce restent sur leur
+//  ligne d'origine, lisibles par qui en a le droit, et la correction la
+//  désigne (`ref.korrigiert`).
+//
+//  `gehalt` — le « avant » passe par la règle du masque avant d'être écrit.
+//  `erbe`   — les marques que le serveur lit déjà, recopiées telles quelles
+//             quand la ligne d'origine se DIT médicale (sinon rien : nommer
+//             la personne et le type sur une ligne que rien ne cache serait
+//             la fuite inverse).
+//  `still`  — la cloche dit l'acte et le motif, pas la valeur.
+// ============================================================
+export function heikleZeile(original) {
+  const o = original || {};
+  const a = clean(o.aktion);
+  const d = o.details && typeof o.details === "object" && !Array.isArray(o.details) ? o.details : {};
+  const r = o.ref && typeof o.ref === "object" && !Array.isArray(o.ref) ? o.ref : {};
+  const gehalt = GEHALT_AKTIONEN.includes(a);
+  const satz = STUNDENSATZ_AKTIONEN.includes(a) && lohnsatzMaskeAn();   // n° 26 : derrière l'interrupteur verlauf:lohnsatz_maske (AUS par défaut)
+  const stueck = a.startsWith("dokument_") || a.startsWith("medizinisch");
+  const medizin = a.startsWith("medizinisch") || d.medizinisch === true || d.medizinisch === "true"
+    || clean(d.kategorie) === "medizinisch";
+  const erbe = {};
+  if (medizin) {
+    erbe.kategorie = "medizinisch";
+    const dok = clean(d.dokumentId) || clean(r.dokumentId) || (stueck && typeof o.ref === "string" ? clean(o.ref) : "");
+    const typ = clean(d.typId) || clean(r.typId);
+    const ma = clean(d.mitarbeiterId) || clean(d.maId) || clean(r.mitarbeiterId);
+    if (dok) erbe.dokumentId = dok;
+    if (typ) erbe.typId = typ;
+    if (ma) erbe.mitarbeiterId = ma;
+  }
+  return { gehalt, satz, medizin, still: gehalt || satz || stueck || medizin, erbe };
 }

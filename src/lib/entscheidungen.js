@@ -87,6 +87,14 @@ import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
 import { DAYS } from "./dates.js";
+// P030-3 · 11.11.2026 : une règle `nurRecht` ne va qu'aux profils qui portent
+// ce droit (la matrice existante, LUE seulement) — derrière le Schalter
+// read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
+// la file reste celle d'avant.
+import { rechtOderStandard } from "./rechteSpeicher.js";
+import { schalterAn } from "../data/backendFlag.js";
+export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
+const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
 const text = (v) => String(v == null ? "" : v).trim();
 /** Une date, et pas un nombre qui lui ressemble (01.10.2026, clause 311).
@@ -495,6 +503,8 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     quellen: ["lohnAbrechnungUngesehen"],
     schwere: "orange", ic: "💶", impakt: "geld", schicht: "befund",
     ziel: "durchfuehrung", besitzer: "chefin",
+    // P030-3 : les trois regards de `gesehenFehler` (zeitbefund/logic.js) — même droit, même repli.
+    nurRecht: "sonder.korrektur_gesehen", nurFuer: ["chefin", "teamleiter", "master"],
     text: "Stunden vom Lohn-Manager abgerechnet — noch nicht angesehen",
     ursache: "Der Lohn-Manager ist von der Systemvorgabe abgewichen; Geschäftsführung, Teamleiter und Administrator haben die Abweichung noch nicht alle gesehen.",
   },
@@ -1310,7 +1320,14 @@ export function zielFuer(regel, profil) {
   return r.ziel;
 }
 
-export function entscheidungenFuer(profil, welt) {
+/** P030-3 — ce profil porte-t-il le droit que la règle exige ? Sans `nurRecht`,
+ *  ou Schalter AUS : oui, comme avant. */
+function regelDarf(r, p, ein) {
+  if (!ein || !r || !r.nurRecht) return true;
+  return rechtOderStandard(r.nurRecht, p, r.nurFuer);
+}
+
+export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
   const p = text(profil);
   const alle = entscheidungen(welt);
   if (!istProfil(p)) return [];
@@ -1320,7 +1337,7 @@ export function entscheidungenFuer(profil, welt) {
       const ziel = zielFuer(e.regel, p);
       return ziel === e.ziel ? e : { ...e, ziel };
     })
-    .filter((e) => erreichbar.has(e.ziel));
+    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin));
 }
 
 /** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
@@ -1328,12 +1345,12 @@ export function entscheidungenFuer(profil, welt) {
  *  (la même porte que `entscheidungenFuer`). Sert à ne pas tirer au
  *  démarrage une source que la file de ce profil jetterait (le catalogue des
  *  documents pour le Postfach LN : 8 Mo au boot-bank). */
-export function brauchtQuelle(profil, quellen) {
+export function brauchtQuelle(profil, quellen, nurRechtEin = nurRechtAn()) {
   const p = text(profil);
   if (!istProfil(p)) return false;
   const gesucht = new Set(Array.isArray(quellen) ? quellen : []);
   const erreichbar = new Set(ansichtenVon(p));
-  return ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && erreichbar.has(zielFuer(r.regel, p)));
+  return ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && erreichbar.has(zielFuer(r.regel, p)) && regelDarf(r, p, nurRechtEin));
 }
 
 // ------------------------------------------------------------

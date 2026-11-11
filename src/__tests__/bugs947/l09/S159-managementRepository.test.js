@@ -152,11 +152,20 @@ describe("S159-2 · le compteur de refus se lit au magasin", () => {
     MEM[LN_KEY] = { [KEY]: { st: "abgelehnt", grundId: "unleserlich", note: "",
       anzahlAblehnungen: 2, fileId: "f1" } };
     // L'écran, lui, parle encore de l'état d'AVANT le premier refus.
-    const r = await lnManagementRepository.ablehnen({ key: KEY,
+    // REV-LN 1111 · P062-1 (réécrit aussi strict) : un écran périmé ne juge plus
+    // du tout — « Inzwischen entschieden » — et le compte stocké reste 2 (avant
+    // le S159-2 : 1 ; entre S159-2 et P062-1 : un 3ᵉ refus fondé sur un écran
+    // qui n'avait pas vu les deux premiers).
+    await expect(lnManagementRepository.ablehnen({ key: KEY,
       rec: { st: "hochgeladen", fileId: "f1" },
       grundId: "falsche_baustelle", note: "", akteur: "Wilfrid",
+      baustelle: "KL", wer: "Sakra", maId: null, sprache: "de" })).rejects.toThrow(/Inzwischen entschieden/);
+    expect(MEM[LN_KEY][KEY].anzahlAblehnungen).toBe(2);
+    expect(MEM[LN_KEY][KEY].grundId).toBe("unleserlich");
+    // L'écran RAFRAÎCHI, lui, compte bien le 3ᵉ refus et escalade.
+    const r = await lnManagementRepository.ablehnen({ key: KEY, rec: { ...MEM[LN_KEY][KEY] },
+      grundId: "falsche_baustelle", note: "", akteur: "Wilfrid",
       baustelle: "KL", wer: "Sakra", maId: null, sprache: "de" });
-    // MESURE : avant, 1 — et le seuil d'escalade repartait de zéro.
     expect(r.rec.anzahlAblehnungen).toBe(3);
     expect(r.eskalation).toBe(true);
     expect(LN_ESKALATION_SCHWELLE).toBe(2);

@@ -16,6 +16,7 @@
 // ============================================================
 import { clean, euro } from "../lib/format.js";
 import { berlinTag, isoTageLesbar, DAYS } from "../lib/dates.js";
+import { DROLE_LABEL } from "../lib/roles.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 
@@ -120,12 +121,17 @@ export function mitKorrekturen(eintraege = []) {
 /** Le texte lisible d'une référence — `{ tag, name, schichtKey }` devient
  *  « tag: … · name: … ». La recherche libre doit pouvoir l'atteindre :
  *  c'est là que vivent les noms de chantier et les clés de Schicht. */
-export function refText(ref) {
+export function refText(ref) { return refTextRoh(ref, false); }
+// P020-F7 (11.11.2026) : à l'AFFICHAGE (`bezugText`, `kurz`), une valeur UUID (« korrigiert: <36 signes> »)
+// se montre courte, « #8 signes », comme pour un `ref` chaîne (n°136). `refText` lui-même garde
+// l'identifiant entier : la recherche libre (`verlaufSuchen`) doit toujours l'atteindre.
+const UUID_WERT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function refTextRoh(ref, kurz) {
   if (!ref) return "";
   if (typeof ref === "string") return ref;
   return Object.entries(ref)
     .filter(([, v]) => v != null && v !== "")
-    .map(([k, v]) => paarLesbar(k, v, ref))
+    .map(([k, v]) => (kurz && typeof v === "string" && UUID_WERT.test(v) ? `${k}: #${v.slice(0, 8)}` : paarLesbar(k, v, ref)))
     .join(" · ");
 }
 
@@ -144,6 +150,14 @@ const ZELLE_WORT = Object.freeze({ bi: "Kasten", datum: "Datum", weekTag: "Woche
 function paarLesbar(k, v, alle) {
   if (v !== null && typeof v === "object") return `${k}: ${JSON.stringify(v)}`;
   const s = String(v);
+  // P020-F15 (11.11.2026) : la ligne « Mitteilung gesendet » (details { typ, an, prioritaet },
+  // notifications/repository.js) se lisait en codes internes. Seulement sur CETTE forme
+  // (`an` ET `prioritaet` présents) : ailleurs, `typ` et `an` gardent leur écriture.
+  if (alle && "an" in alle && "prioritaet" in alle) {
+    if (k === "typ") { const w = s.replace(/[_-]+/g, " ").trim(); return `Art: ${w.charAt(0).toUpperCase()}${w.slice(1)}`; }
+    if (k === "an" && /^dispo:[a-z_]+$/.test(s)) return `an: ${DROLE_LABEL[s.slice(6)] || s.slice(6)}`;
+    if (k === "prioritaet") return `Priorität: ${s.charAt(0).toUpperCase()}${s.slice(1)}`;
+  }
   if (k === "bi" && /^\d+$/.test(s)) return `${ZELLE_WORT.bi} ${Number(s) + 1}`;
   if (k === "tag" && /^[0-6]$/.test(s) && alle && ("bi" in alle || "datum" in alle || "weekTag" in alle)) return DAYS[Number(s)];
   if (ZELLE_WORT[k]) return `${ZELLE_WORT[k]} ${isoTageLesbar(s)}`;
@@ -151,7 +165,8 @@ function paarLesbar(k, v, alle) {
 }
 /** Une clé technique « art:id:…:… » (zuweisung:m04:23,
  *  material-rg-faellig:…:2026-09-24:ma:m03) : un identifiant, pas un sujet. */
-const TECHNISCHER_SCHLUESSEL = /^[a-z][a-z0-9_-]*:[^\s·]+:[^\s·]+$/i;
+// P070-09 : la clé peut porter un nom (espaces) et des segments en « | » (uk-pruefung:nom|lieu|date).
+const TECHNISCHER_SCHLUESSEL = /^[a-z][a-z0-9_-]*:[^\s·][^·]*[:|][^·]+$/i;
 
 // ============================================================
 //  14.08 · DÉFAUT n°136 — LE JOURNAL DISAIT « b5df3f5b-b1f3-4ab9… ».
@@ -188,7 +203,7 @@ export function bezugText(ereignis) {
   // sujet se lit dans `details` quand il y est ; sans `details`, la clé reste
   // (rien n'est caché sans remplaçant).
   const technisch = typeof e.ref === "string" && TECHNISCHER_SCHLUESSEL.test(e.ref);
-  if (typeof e.ref !== "string" || (!NUR_ID.test(e.ref) && !technisch)) return refText(e.ref);
+  if (typeof e.ref !== "string" || (!NUR_ID.test(e.ref) && !technisch)) return refTextRoh(e.ref, true);
   const d = e.details && typeof e.details === "object" && !Array.isArray(e.details)
     ? Object.entries(e.details)
         .filter(([k, v]) => v != null && v !== "" && typeof v !== "object" && k !== "wirkung")

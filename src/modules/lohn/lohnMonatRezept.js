@@ -24,7 +24,7 @@
 import { schluesselKarteNormalisieren, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { befundKarte } from "../zeitbefund/leser.js";
 import { berechneLohnMonat } from "./logic.js";
-import { kategorienJeMaBauer, lohnMonatArgumente, lohnAusgleichBauer } from "./lohnMonatQuelle.js";
+import { kategorienJeMaBauer, lohnMonatArgumente, lohnAusgleichBauer, ausgleichArgument } from "./lohnMonatQuelle.js";
 import { azkAuszahlungBauer, azkAuszahlungJeMa } from "./azkAuszahlungMonat.js";
 import { kategorienAusDaten } from "./nachweis.js";
 import { istBuero } from "../../lib/einsatzbereich.js";
@@ -69,7 +69,7 @@ export function lohnMonatRechner({ einsaetze = [], sd, konfig, statusMap = null,
 // ============================================================
 /** `(monat) => A | null` — la ligne de `berechneLohnMonat` de `ma` pour ce mois. Mêmes lectures que l'écran. */
 export function lohnMonatZeileRechner({ ma, einsaetze = [], sd, konfig, statusMap = null, ist = {}, befund = null, sonderfaelle = undefined,
-  antraege = null, verwaltung = null, azkEinstellungen = [], merk = {}, azkKorrekturen = [] } = {}) {
+  antraege = null, verwaltung = null, azkEinstellungen = [], merk = {}, azkKorrekturen = [], ausgleichFuer = null } = {}) {   // LOT K 5 : `ausgleichFuer` = le bâtisseur de la MAISON (useLohnAusgleich / lohnAusgleichBauer) — l'homme y lit SA ligne
   if (!ma || !ma.name) return () => null;
   const eigen = (einsaetze || []).filter((e) => e && gleicherName(e.name, ma.name));
   const key = namensSchluessel(ma.name);
@@ -87,7 +87,7 @@ export function lohnMonatZeileRechner({ ma, einsaetze = [], sd, konfig, statusMa
     if (!/^\d{4}-\d{2}$/.test(String(monat || ""))) return null;
     if (!zeileJe.has(monat)) {
       const azk = azkAuszahlungJeMa({ monat, sd, einsaetze: eigen, kategorienJeMaFuer, ist, befund, azkEinstellungen, azkKorrekturen, merk, personal: buero ? [] : [ma] });
-      const res = berechneLohnMonat({ einsaetze: eigen, sd, konfig, ist, monat, statusMap, kategorienJeMa: kategorienJeMaFuer(monat), befund, sonderfaelle, azkAuszahlungJeMa: azk });
+      const res = berechneLohnMonat({ einsaetze: eigen, sd, konfig, ist, monat, statusMap, kategorienJeMa: kategorienJeMaFuer(monat), befund, sonderfaelle, azkAuszahlungJeMa: azk, ...ausgleichArgument(ausgleichFuer, monat) });
       zeileJe.set(monat, res.rows.find((A) => namensSchluessel(A.name) === key) || null);
     }
     return zeileJe.get(monat);

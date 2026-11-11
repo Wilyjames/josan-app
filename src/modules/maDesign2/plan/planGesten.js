@@ -144,3 +144,20 @@ export async function fgProblem({ f, name, toast }) {
   try { await fgProblemRepository.melden({ fgId: f.fg.id, typ: "sonstiges", text: `${name} (${f.fg.baustelle} ${f.fg.datum}): ${a.text}` }, name); toast && toast("✓ " + tt("Gemeldet")); }
   catch (e) { toast && toast(tt(e.message), "err"); }
 }
+
+/** « kopieren » (SAP-Nr., Share-ID, A-Nr. de la feuille de la Schicht) — audit 11.11 : « Kopiert » seulement une fois
+ *  le texte PRIS par le presse-papiers ; refusé ou absent, l'avis de la maison. Rend true / false, ne lève jamais. */
+export async function kopieren(v, toast) {
+  try {
+    await navigator.clipboard.writeText(String(v));
+    toast(tt("Kopiert"));
+    return true;
+  } catch {
+    toast(tt("Kopieren nicht möglich — bitte markieren und kopieren."), "warn");
+    return false;
+  }
+}
+
+/** « Jetzt melden » (feuille Problem melden) — audit 11.11 : sans texte, sendProblem ne fait rien ; le bouton est donc
+ *  désactivé et dit pourquoi. Rend le MOTIF (title), vide quand il y a quelque chose à envoyer. */
+export const problemGrund = (ptxt) => (String(ptxt == null ? "" : ptxt).trim() ? "" : tt("Bitte beschreibe kurz, was los ist."));

@@ -28,7 +28,8 @@ export function hartNeuLaden({ fenster = (typeof window === "undefined" ? null :
   const nav = fenster.navigator || null;
   const sw = nav && nav.serviceWorker && typeof nav.serviceWorker.getRegistrations === "function" ? nav.serviceWorker : null;
   const cs = fenster.caches && typeof fenster.caches.keys === "function" ? fenster.caches : null;
-  if (!sw && !cs) { los(); return true; }
+  // P070-01 : hors ligne, le cache est la seule copie de l app sur l appareil : on ne le vide pas.
+  if ((!sw && !cs) || (nav && nav.onLine === false)) { los(); return true; }
   let fertig = false;
   const einmal = () => { if (fertig) return; fertig = true; los(); };
   try { fenster.setTimeout(einmal, FRIST_MS); } catch { /* ohne Uhr : unten */ }

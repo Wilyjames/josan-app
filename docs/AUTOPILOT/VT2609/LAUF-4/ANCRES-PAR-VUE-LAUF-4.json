@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-10T22:41:45.666Z",
+ "erzeugtAm": "2026-11-11T03:54:28.407Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3616,
+  "ancresDansLeCode": 3640,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
   "sansCandidate": 167,
   "lecturesConcernees": 509,
-  "lecturesTotales": 13867
+  "lecturesTotales": 13866
  },
  "parVue": {
   "*dispo": [
@@ -164,6 +164,11 @@
     "zeile": 692
    },
    {
+    "anker": "akte.material-gekuerzt",
+    "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+    "zeile": 712
+   },
+   {
     "anker": "akte.neuer-auftrag-schirm",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
     "zeile": 899
@@ -172,6 +177,11 @@
     "anker": "akte.schichten",
     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
     "zeile": 601
+   },
+   {
+    "anker": "akte.schichten-gekuerzt",
+    "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+    "zeile": 625
    },
    {
     "anker": "akte.schirm",
@@ -1674,6 +1684,16 @@
     "zeile": 458
    },
    {
+    "anker": "frage.schild",
+    "datei": "src/components/FrageHost.jsx",
+    "zeile": 39
+   },
+   {
+    "anker": "fuer-dich-gesehen",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 126
+   },
+   {
     "anker": "fuer-dich-karte",
     "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
     "zeile": 122
@@ -2241,22 +2261,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -2264,14 +2284,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -2281,7 +2306,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -2291,17 +2316,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -2341,12 +2366,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -2361,17 +2386,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kfv-rest-beleg-fehlt",
@@ -4464,6 +4509,11 @@
     "zeile": 132
    },
    {
+    "anker": "team.anforderungen.nochmal",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 123
+   },
+   {
     "anker": "team.anfragen.",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 37
@@ -5326,7 +5376,7 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 62
+    "zeile": 63
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
@@ -5401,17 +5451,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 51
+    "zeile": 52
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 50
+    "zeile": 51
    },
    {
     "anker": "tutorial.leitsatz",
@@ -5551,7 +5601,7 @@
    {
     "anker": "tutorial.start-schliessen",
     "datei": "src/modules/tutorial/TutorialStart.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "tutorial.stimme",
@@ -6164,6 +6214,16 @@
     "anker": "einsatzleiter-msgs-envoyer",
     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
     "zeile": 458
+   },
+   {
+    "anker": "frage.schild",
+    "datei": "src/components/FrageHost.jsx",
+    "zeile": 39
+   },
+   {
+    "anker": "fuer-dich-gesehen",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 126
    },
    {
     "anker": "fuer-dich-karte",
@@ -8331,6 +8391,11 @@
     "zeile": 132
    },
    {
+    "anker": "team.anforderungen.nochmal",
+    "datei": "src/modules/anforderungen/components/DispoAnforderungen.jsx",
+    "zeile": 123
+   },
+   {
     "anker": "team.anfragen.",
     "datei": "src/modules/dispoteam/komm/AnfragenTeam.jsx",
     "zeile": 37
@@ -9253,7 +9318,7 @@
    {
     "anker": "tutorial.anstoss",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 62
+    "zeile": 63
    },
    {
     "anker": "tutorial.anstoss-fortsetzen",
@@ -9328,17 +9393,17 @@
    {
     "anker": "tutorial.leiste",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 48
+    "zeile": 49
    },
    {
     "anker": "tutorial.leiste-beenden",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 51
+    "zeile": 52
    },
    {
     "anker": "tutorial.leiste-kapitel",
     "datei": "src/modules/tutorial/TutorialHost.jsx",
-    "zeile": 50
+    "zeile": 51
    },
    {
     "anker": "tutorial.leitsatz",
@@ -9478,7 +9543,7 @@
    {
     "anker": "tutorial.start-schliessen",
     "datei": "src/modules/tutorial/TutorialStart.jsx",
-    "zeile": 98
+    "zeile": 99
    },
    {
     "anker": "tutorial.stimme",
@@ -10437,6 +10502,11 @@
     "zeile": 13541
    },
    {
+    "anker": "antraege-alt-tausch-vorschuss",
+    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+    "zeile": 608
+   },
+   {
     "anker": "antrag.",
     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
     "zeile": 169
@@ -11066,6 +11136,11 @@
     "zeile": 168
    },
    {
+    "anker": "auditmappe.gleis.fremd",
+    "datei": "src/modules/audit/components/AuditMappe.jsx",
+    "zeile": 171
+   },
+   {
     "anker": "auditmappe.gleis.hinzufuegen",
     "datei": "src/modules/audit/components/AuditMappe.jsx",
     "zeile": 218
@@ -11084,6 +11159,11 @@
     "anker": "auditmappe.gleis.speichern",
     "datei": "src/modules/audit/components/AuditMappe.jsx",
     "zeile": 222
+   },
+   {
+    "anker": "auditmappe.gleis.uebernehmen",
+    "datei": "src/modules/audit/components/AuditMappe.jsx",
+    "zeile": 171
    },
    {
     "anker": "auditmappe.gleis.urteil",
@@ -11700,6 +11780,11 @@
   ],
   "bestaetigungen": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -11732,22 +11817,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -11755,14 +11840,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -11772,7 +11862,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -11782,17 +11872,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -11832,12 +11922,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -11852,17 +11942,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -13389,6 +13499,11 @@
   ],
   "dokumente": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -13421,22 +13536,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -13444,14 +13559,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -13461,7 +13581,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -13471,17 +13591,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -13521,12 +13641,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -13541,17 +13661,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -15586,6 +15726,11 @@
   ],
   "fzadac": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -15644,6 +15789,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -15903,6 +16053,11 @@
   ],
   "fzereignis": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -15961,6 +16116,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16220,6 +16380,11 @@
   ],
   "fzfahrten": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -16278,6 +16443,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16537,6 +16707,11 @@
   ],
   "fzfuehrerschein": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -16595,6 +16770,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16854,6 +17034,11 @@
   ],
   "fzkosten": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -16912,6 +17097,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17171,6 +17361,11 @@
   ],
   "fzliste": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -17229,6 +17424,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17488,6 +17688,11 @@
   ],
   "fzpostfach": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -17546,6 +17751,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17805,6 +18015,11 @@
   ],
   "fzprotokoll": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -17863,6 +18078,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18122,6 +18342,11 @@
   ],
   "fzversicherung": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -18180,6 +18405,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18439,6 +18669,11 @@
   ],
   "fzwartung": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -18497,6 +18732,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18756,6 +18996,11 @@
   ],
   "fzzuord": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -18814,6 +19059,11 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
+   },
+   {
+    "anker": "fp.protokolle-weitere",
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -19777,6 +20027,11 @@
     "zeile": 402
    },
    {
+    "anker": "koord-anfragen-ungelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 450
+   },
+   {
     "anker": "koordination.koordination.bericht-als-gelesen",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 333
@@ -19889,6 +20144,11 @@
   ],
   "kosten": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -19921,22 +20181,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -19944,14 +20204,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -19961,7 +20226,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -19971,17 +20236,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -20021,12 +20286,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -20041,17 +20306,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -20951,6 +21236,11 @@
     "zeile": 109
    },
    {
+    "anker": "start.heute.nacht",
+    "datei": "src/modules/smart/components/Lage.jsx",
+    "zeile": 119
+   },
+   {
     "anker": "start.heute.ohne-plan",
     "datei": "src/modules/smart/components/Lage.jsx",
     "zeile": 104
@@ -21221,6 +21511,11 @@
     "anker": "ln",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
     "zeile": 1147
+   },
+   {
+    "anker": "ln-ar-andere-wochen",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 1200
    },
    {
     "anker": "ln-klassisch-dossier",
@@ -21936,6 +22231,11 @@
     "anker": "lnb-box-neu-zuordnen",
     "datei": "src/modules/ln/components/LnManagementView.jsx",
     "zeile": 630
+   },
+   {
+    "anker": "lnb-box-warte-text",
+    "datei": "src/modules/ln/components/LnManagementView.jsx",
+    "zeile": 930
    },
    {
     "anker": "lnb-box-zuordnung-aufheben",
@@ -23226,7 +23526,7 @@
    {
     "anker": "lohn-abschluss-oeffnen-sicherung",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 473
+    "zeile": 584
    },
    {
     "anker": "lohn-abschluss-schliessen",
@@ -24212,7 +24512,7 @@
    {
     "anker": "alle-antworten",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 137
+    "zeile": 131
    },
    {
     "anker": "alle-geburtstag",
@@ -24227,52 +24527,57 @@
    {
     "anker": "alle-kopf-bild",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 119
+    "zeile": 157
    },
    {
     "anker": "alle-kopf-name",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 121
+    "zeile": 149
    },
    {
     "anker": "alle-leer",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 141
+    "zeile": 135
    },
    {
     "anker": "alle-mitarbeiter",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 116
+    "zeile": 145
    },
    {
     "anker": "alle-nachricht",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 128
+    "zeile": 122
    },
    {
     "anker": "alle-senden",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 153
+    "zeile": 173
+   },
+   {
+    "anker": "alle-stand",
+    "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
+    "zeile": 151
    },
    {
     "anker": "alle-text",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 150
+    "zeile": 170
    },
    {
     "anker": "alle-zitat",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 131
+    "zeile": 125
    },
    {
     "anker": "alle-zitat-band",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 146
+    "zeile": 166
    },
    {
     "anker": "alle-zurueckziehen",
     "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-    "zeile": 135
+    "zeile": 129
    },
    {
     "anker": "bild.zuschnitt",
@@ -24338,6 +24643,11 @@
     "anker": "datei-vorschau-teilen",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 116
+   },
+   {
+    "anker": "fuer-dich-gesehen",
+    "datei": "src/modules/anforderungen/components/MaFuerDich.jsx",
+    "zeile": 126
    },
    {
     "anker": "fuer-dich-karte",
@@ -24807,42 +25117,42 @@
    {
     "anker": "ma-team-b1.dispo-abteilung",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 109
+    "zeile": 114
    },
    {
     "anker": "ma-team-b1.dispo-aendern",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 99
+    "zeile": 102
    },
    {
     "anker": "ma-team-b1.dispo-antworten",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 97
+    "zeile": 100
    },
    {
     "anker": "ma-team-b1.dispo-ed",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 88
+    "zeile": 91
    },
    {
     "anker": "ma-team-b1.dispo-frist",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 108
+    "zeile": 113
    },
    {
     "anker": "ma-team-b1.dispo-tag",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 82
+    "zeile": 85
    },
    {
     "anker": "ma-team-b1.dispo-zitat",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 86
+    "zeile": 89
    },
    {
     "anker": "ma-team-b1.dispo-zitat-band",
     "datei": "src/modules/maTeamB1/DispoFaden.jsx",
-    "zeile": 111
+    "zeile": 116
    },
    {
     "anker": "ma-team-b1.dk",
@@ -24852,12 +25162,12 @@
    {
     "anker": "ma-team-b1.fil",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 93
+    "zeile": 118
    },
    {
     "anker": "ma-team-b1.fil-leer",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 127
+    "zeile": 140
    },
    {
     "anker": "ma-team-b1.fuer-dich",
@@ -24887,7 +25197,7 @@
    {
     "anker": "ma-team-b1.kollegen",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 104
+    "zeile": 129
    },
    {
     "anker": "ma-team-b1.mehr",
@@ -24902,7 +25212,7 @@
    {
     "anker": "ma-team-b1.nachricht.",
     "datei": "src/modules/maTeamB1/TeamFil.jsx",
-    "zeile": 115
+    "zeile": 49
    },
    {
     "anker": "ma-team-b1.neu-blatt",
@@ -27573,22 +27883,22 @@
    {
     "anker": "bestaetigung.ja",
     "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 138
+    "zeile": 139
    },
    {
     "anker": "bestaetigung.nein",
     "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 151
+    "zeile": 152
    },
    {
     "anker": "bestaetigung.uhrzeit-geaendert",
     "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "bestaetigung.zeile",
     "datei": "src/modules/bestaetigung/components/SchichtBestaetigung.jsx",
-    "zeile": 72
+    "zeile": 73
    },
    {
     "anker": "einsatzleiter-plan-semaine-naviguer",
@@ -27633,7 +27943,7 @@
    {
     "anker": "ma-plan-detail",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 296
+    "zeile": 295
    },
    {
     "anker": "ma-plan-erinnerungen",
@@ -27643,7 +27953,7 @@
    {
     "anker": "ma-plan-fahrgemeinschaft",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 499
+    "zeile": 498
    },
    {
     "anker": "ma-plan-fahrzeug",
@@ -27653,17 +27963,17 @@
    {
     "anker": "ma-plan-fg-absage",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 515
+    "zeile": 514
    },
    {
     "anker": "ma-plan-fg-komme",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 514
+    "zeile": 513
    },
    {
     "anker": "ma-plan-fg-problem",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 518
+    "zeile": 517
    },
    {
     "anker": "ma-plan-freie-tage",
@@ -27673,7 +27983,7 @@
    {
     "anker": "ma-plan-karte",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 392
+    "zeile": 391
    },
    {
     "anker": "ma-plan-karte-details",
@@ -27688,12 +27998,12 @@
    {
     "anker": "ma-plan-leer",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 345
+    "zeile": 344
    },
    {
     "anker": "ma-plan-leerwoche",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 196
+    "zeile": 195
    },
    {
     "anker": "ma-plan-ln-zeile",
@@ -27718,7 +28028,7 @@
    {
     "anker": "ma-plan-team-chat",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 487
+    "zeile": 486
    },
    {
     "anker": "ma-plan-treffpunkt",
@@ -27728,7 +28038,7 @@
    {
     "anker": "ma-plan-verfuegbarkeit",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 318
+    "zeile": 317
    },
    {
     "anker": "ma-plan.push",
@@ -27738,7 +28048,7 @@
    {
     "anker": "ma-plan.wecker",
     "datei": "src/modules/maDesign2/plan/Plan.jsx",
-    "zeile": 287
+    "zeile": 286
    },
    {
     "anker": "ma-sakra-zeit",
@@ -29189,27 +29499,32 @@
    {
     "anker": "mitteilungen.faden",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 181
+    "zeile": 188
+   },
+   {
+    "anker": "mitteilungen.nicht-geladen",
+    "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+    "zeile": 232
    },
    {
     "anker": "mitteilungen.schlange",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 195
+    "zeile": 202
    },
    {
     "anker": "mitteilungen.suche",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 212
+    "zeile": 219
    },
    {
     "anker": "mitteilungen.suche-feld",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 208
+    "zeile": 215
    },
    {
     "anker": "mitteilungen.zentrale",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 174
+    "zeile": 181
    },
    {
     "anker": "mlv",
@@ -29876,27 +30191,32 @@
    {
     "anker": "mitteilungen.faden",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 181
+    "zeile": 188
+   },
+   {
+    "anker": "mitteilungen.nicht-geladen",
+    "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
+    "zeile": 232
    },
    {
     "anker": "mitteilungen.schlange",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 195
+    "zeile": 202
    },
    {
     "anker": "mitteilungen.suche",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 212
+    "zeile": 219
    },
    {
     "anker": "mitteilungen.suche-feld",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 208
+    "zeile": 215
    },
    {
     "anker": "mitteilungen.zentrale",
     "datei": "src/modules/mitteilungen/components/MitteilungenZentrale.jsx",
-    "zeile": 174
+    "zeile": 181
    },
    {
     "anker": "modul",
@@ -29920,6 +30240,11 @@
    }
   ],
   "medizinisch": [
+   {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
    {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
@@ -29953,22 +30278,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -29976,14 +30301,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -29993,7 +30323,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -30003,17 +30333,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -30053,12 +30383,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -30073,17 +30403,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -30480,7 +30830,7 @@
    {
     "anker": "lohn-abschluss-oeffnen-sicherung",
     "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx",
-    "zeile": 473
+    "zeile": 584
    },
    {
     "anker": "lohn-abschluss-schliessen",
@@ -31551,22 +31901,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -31574,14 +31924,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -31591,7 +31946,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.fenster",
@@ -31606,17 +31961,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -31661,12 +32016,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -31681,17 +32036,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kraftstoff-postfach-entfernen",
@@ -34390,6 +34765,11 @@
   ],
   "psakleidung": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -34422,22 +34802,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -34445,14 +34825,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -34462,7 +34847,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -34472,17 +34857,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -34522,12 +34907,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -34542,17 +34927,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -35748,6 +36153,11 @@
   ],
   "schulungen": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -35780,22 +36190,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -35803,14 +36213,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -35820,7 +36235,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -35830,17 +36245,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -35880,12 +36295,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -35900,17 +36315,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -36414,6 +36849,11 @@
   ],
   "stamm": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "datei-vorschau-ersatz",
     "datei": "src/components/DateiVorschau.jsx",
     "zeile": 144
@@ -36697,6 +37137,11 @@
     "anker": "module.admin",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
     "zeile": 72
+   },
+   {
+    "anker": "module.bleibt.",
+    "datei": "src/modules/rechte/ModuleJeProfil.jsx",
+    "zeile": 104
    },
    {
     "anker": "module.profil",
@@ -38310,6 +38755,11 @@
     "zeile": 85
    },
    {
+    "anker": "todo.erinnerungen-prueft",
+    "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
+    "zeile": 79
+   },
+   {
     "anker": "todo.erinnerungen-schon",
     "datei": "src/modules/todo/components/ErinnerungenSenden.jsx",
     "zeile": 64
@@ -38560,6 +39010,11 @@
     "anker": "koord",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 402
+   },
+   {
+    "anker": "koord-anfragen-ungelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 450
    },
    {
     "anker": "koordination.koordination.bericht-als-gelesen",
@@ -38884,6 +39339,11 @@
     "zeile": 402
    },
    {
+    "anker": "koord-anfragen-ungelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 450
+   },
+   {
     "anker": "koordination.koordination.bericht-als-gelesen",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 333
@@ -39076,6 +39536,11 @@
     "anker": "baustellen-adressen.koordinaten",
     "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
     "zeile": 58
+   },
+   {
+    "anker": "baustellen-adressen.nicht-gespeichert",
+    "datei": "src/modules/stammdaten/BaustellenAdressenPanel.jsx",
+    "zeile": 101
    },
    {
     "anker": "baustellen-adressen.nur-lesen",
@@ -40100,6 +40565,11 @@
   ],
   "urlaubverw": [
    {
+    "anker": "bearbeitet-gerade",
+    "datei": "src/modules/dispoteam/components/BearbeitetGerade.jsx",
+    "zeile": 31
+   },
+   {
     "anker": "bestaetigungen",
     "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
     "zeile": 3108
@@ -40132,22 +40602,22 @@
    {
     "anker": "kette.abbrechen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 38
+    "zeile": 39
    },
    {
     "anker": "kette.abbrechen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 49
+    "zeile": 50
    },
    {
     "anker": "kette.abbrechen-grund",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 44
+    "zeile": 45
    },
    {
     "anker": "kette.abbrechen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 54
+    "zeile": 55
    },
    {
     "anker": "kette.abgebrochen",
@@ -40155,14 +40625,19 @@
     "zeile": 26
    },
    {
+    "anker": "kette.abgebrochen-weiter",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 30
+   },
+   {
     "anker": "kette.dossier",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 330
+    "zeile": 331
    },
    {
     "anker": "kette.dossier-oeffnen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 171
+    "zeile": 224
    },
    {
     "anker": "kette.eigenes-ja",
@@ -40172,7 +40647,7 @@
    {
     "anker": "kette.fehlgeschlagen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 93
+    "zeile": 94
    },
    {
     "anker": "kette.gesperrt",
@@ -40182,17 +40657,17 @@
    {
     "anker": "kette.host",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 160
+    "zeile": 213
    },
    {
     "anker": "kette.host-refus",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 167
+    "zeile": 220
    },
    {
     "anker": "kette.host-schliessen",
     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
-    "zeile": 164
+    "zeile": 217
    },
    {
     "anker": "kette.kandidaten",
@@ -40232,12 +40707,12 @@
    {
     "anker": "kette.stand",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 316
+    "zeile": 317
    },
    {
     "anker": "kette.start",
     "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-    "zeile": 304
+    "zeile": 305
    },
    {
     "anker": "kette.unumkehrbar",
@@ -40252,17 +40727,37 @@
    {
     "anker": "kette.wiederholen-",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 67
+    "zeile": 68
    },
    {
     "anker": "kette.wiederholen-bestaetigen",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 74
+    "zeile": 75
    },
    {
     "anker": "kette.wiederholen-zurueck",
     "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-    "zeile": 77
+    "zeile": 78
+   },
+   {
+    "anker": "kette.zurueckziehen-",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 122
+   },
+   {
+    "anker": "kette.zurueckziehen-abbrechen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 138
+   },
+   {
+    "anker": "kette.zurueckziehen-bestaetigen",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 134
+   },
+   {
+    "anker": "kette.zurueckziehen-grund",
+    "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+    "zeile": 129
    },
    {
     "anker": "kosten",
@@ -40924,6 +41419,11 @@
     "anker": "koord",
     "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
     "zeile": 402
+   },
+   {
+    "anker": "koord-anfragen-ungelesen",
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "zeile": 450
    },
    {
     "anker": "koordination.koordination.bericht-als-gelesen",
@@ -42455,7 +42955,7 @@
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle",
      "2026-11-26|gf|veraltet|verwaltungRepository.dokumentTypSpeichern#kontrolle"
     ],
-    "ancresDeLaVue": 106,
+    "ancresDeLaVue": 112,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -42585,7 +43085,7 @@
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 598,
+    "ancresDeLaVue": 603,
     "candidates": [
      {
       "anker": "einsatzleiter-plan-kasten-poser",
@@ -42638,7 +43138,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 63,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -42666,6 +43166,11 @@
       "zeile": 1236
      },
      {
+      "anker": "fp.protokolle-weitere",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1258
+     },
+     {
       "anker": "fuhrpark-adac-bearbeiten",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1462
@@ -42674,11 +43179,6 @@
       "anker": "fuhrpark-adac-postfach",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1463
-     },
-     {
-      "anker": "fuhrpark-anfrage-beantworten",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1312
      }
     ]
    }
@@ -42688,12 +43188,12 @@
     "gestes": [
      "2026-11-29|verwaltung|pruefungsschein-lesen|M10#v3"
     ],
-    "ancresDeLaVue": 106,
+    "ancresDeLaVue": 112,
     "candidates": [
      {
       "anker": "kette.fehlgeschlagen",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 93
+      "zeile": 94
      },
      {
       "anker": "verwaltung-urlaub-vorlage",
@@ -43052,12 +43552,17 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "koord",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 402
+     },
+     {
+      "anker": "koord-anfragen-ungelesen",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 450
      },
      {
       "anker": "koordination.koordination.bericht-als-gelesen",
@@ -43350,7 +43855,7 @@
      "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
      "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3"
     ],
-    "ancresDeLaVue": 106,
+    "ancresDeLaVue": 112,
     "candidates": [
      {
       "anker": "schulungen",
@@ -43466,7 +43971,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "koordination.koordination.todo-nachricht",
@@ -43548,7 +44053,7 @@
      "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
      "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3"
     ],
-    "ancresDeLaVue": 205,
+    "ancresDeLaVue": 206,
     "candidates": [
      {
       "anker": "unterkunft",
@@ -43625,7 +44130,7 @@
      "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
      "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "chefin-ziel-pruefen",
@@ -43672,7 +44177,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 598,
+    "ancresDeLaVue": 603,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -43687,22 +44192,22 @@
      {
       "anker": "kette.abbrechen",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 38
+      "zeile": 39
      },
      {
       "anker": "kette.abbrechen-bestaetigen",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 49
+      "zeile": 50
      },
      {
       "anker": "kette.abbrechen-grund",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 44
+      "zeile": 45
      },
      {
       "anker": "kette.abbrechen-zurueck",
       "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
-      "zeile": 54
+      "zeile": 55
      },
      {
       "anker": "kette.abgebrochen",
@@ -43710,9 +44215,9 @@
       "zeile": 26
      },
      {
-      "anker": "kette.dossier",
-      "datei": "src/modules/ketten/components/ErsatzVorbereiten.jsx",
-      "zeile": 330
+      "anker": "kette.abgebrochen-weiter",
+      "datei": "src/modules/ketten/components/KetteSteuerung.jsx",
+      "zeile": 30
      }
     ]
    }
@@ -44132,7 +44637,7 @@
      "2026-12-10|gf|ziel-dezember|B08#woche3",
      "2026-12-10|gf|ziel-dezember|M16#woche3"
     ],
-    "ancresDeLaVue": 44,
+    "ancresDeLaVue": 45,
     "candidates": [
      {
       "anker": "bericht-anlage-entfernen",
@@ -44201,12 +44706,12 @@
      "2026-12-11|mitarbeiter|chat-lesen|material-B08-M06#woche3",
      "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3"
     ],
-    "ancresDeLaVue": 218,
+    "ancresDeLaVue": 220,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 116
+      "zeile": 145
      },
      {
       "anker": "chat.reaktion.chip",
@@ -44272,12 +44777,12 @@
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle",
      "2026-11-26|mitarbeiter|veraltet|chatRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 218,
+    "ancresDeLaVue": 220,
     "candidates": [
      {
       "anker": "alle-mitarbeiter",
       "datei": "src/modules/chat/components/AlleMitarbeiterKanal.jsx",
-      "zeile": 116
+      "zeile": 145
      },
      {
       "anker": "chat.reaktion.chip",
@@ -44541,7 +45046,7 @@
     "gestes": [
      "2026-11-29|teamleiter|funktion|teamleiter-ueberwachung-zugewiesen#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -44594,12 +45099,17 @@
      "2026-11-29|lnb|funktion|lnb-als-erhalten#v3",
      "2026-11-29|teamleiter|funktion|teamleiter-koord-cockpit#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "koord",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 402
+     },
+     {
+      "anker": "koord-anfragen-ungelesen",
+      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+      "zeile": 450
      },
      {
       "anker": "koordination.koordination.bericht-als-gelesen",
@@ -44630,11 +45140,6 @@
       "anker": "teamleiter-aufgabe-loeschen",
       "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
       "zeile": 900
-     },
-     {
-      "anker": "teamleiter-aufgabe-organisation",
-      "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-      "zeile": 1731
      }
     ]
    }
@@ -44647,7 +45152,7 @@
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
      "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle"
     ],
-    "ancresDeLaVue": 365,
+    "ancresDeLaVue": 367,
     "candidates": [
      {
       "anker": "lnb-sakra-anschreiben",
@@ -44692,7 +45197,7 @@
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-verdict-manuel#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-ziel-loeschen#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -44742,7 +45247,7 @@
     "gestes": [
      "2026-12-15|teamleiter|cockpit|M16-onboarding#woche3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -44793,7 +45298,7 @@
      "2026-11-26|teamleiter|aufgaben-lesen|16-konten#v3",
      "2026-11-27|teamleiter|funktion|teamleiter-eskalation-aufgabe-fallige#v3"
     ],
-    "ancresDeLaVue": 64,
+    "ancresDeLaVue": 65,
     "candidates": [
      {
       "anker": "teamleiter-aufgabe-kommentare",
@@ -44856,7 +45361,7 @@
      "2026-11-29|k10-teamleiter-ueberwachung#deckung",
      "2026-12-04|k10-gf-ueberwachung#deckung"
     ],
-    "ancresDeLaVue": 64
+    "ancresDeLaVue": 65
    }
   },
   "unbest": {
@@ -44900,7 +45405,7 @@
      "2026-11-27|qm|falscher-akteur|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "2026-11-27|gf|veraltet|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle"
     ],
-    "ancresDeLaVue": 106,
+    "ancresDeLaVue": 112,
     "candidates": [
      {
       "anker": "verwaltung-dokument-entfernen-retour",
@@ -44951,8 +45456,13 @@
      "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
      "2026-12-14|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 20,
+    "ancresDeLaVue": 21,
     "candidates": [
+     {
+      "anker": "antraege-alt-tausch-vorschuss",
+      "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+      "zeile": 608
+     },
      {
       "anker": "chefin-vorschuss",
       "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",

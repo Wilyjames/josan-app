@@ -61,7 +61,7 @@ describe("décision 42 ① la tuile ne fige plus un nombre qui ment", () => {
 
   it("un chiffre illisible ne fabrique ni NaN ni décimale à l'écran", () => {
     expect(eintraegeAnzeige(undefined, false)).toBe("0");
-    expect(eintraegeAnzeige(null, true)).toBe("0+");
+    expect(eintraegeAnzeige(null, true)).toBe("0 · Archiv nicht durchsucht");   // P070-11 : « 0+ » ne se lit pas — zéro reste exact, la réserve en mots
     expect(eintraegeAnzeige("abc", false)).toBe("0");
     expect(eintraegeAnzeige(12.7, false)).toBe("12");
     expect(eintraegeAnzeige(-3, false)).toBe("0");
@@ -159,8 +159,8 @@ const VUE = readFileSync(new URL("../components/VerlaufView.jsx", import.meta.ur
 
 describe("décision 42 ④ la tuile passe par cette porte", () => {
   it("le grand chiffre n'est plus `alle.length` nu", () => {
-    expect(VUE).toMatch(/import \{[^}]*eintraegeAnzeige[^}]*\} from "\.\.\/zaehler\.js"/);
-    expect(VUE).toContain('<div className="kv">{eintraegeAnzeige(alle.length, voll)}</div>');
+    expect(VUE).toMatch(/import \{[^}]*eintraegeZahl[^}]*\} from "\.\.\/zaehler\.js"/);   // P070-11 : le chiffre (eintraegeZahl) et la réserve (nullVermerk) de la même porte
+    expect(VUE).toContain('<div className="kv">{eintraegeZahl(alle.length, voll)}</div>');
     expect(VUE, "le nombre brut est revenu dans la tuile")
       .not.toContain('<div className="kv">{alle.length}</div>');
   });
@@ -180,7 +180,7 @@ describe("décision 42 ④ la tuile passe par cette porte", () => {
     // §12.3 — la correction n'efface rien, elle AJOUTE. La fenêtre peut donc
     // atteindre son plafond sans rechargement de page.
     const bloc = VUE.slice(VUE.indexOf("const korrigieren"), VUE.indexOf("// Les domaines viennent"));
-    expect(bloc).toContain("const frisch = await verlaufListe();");
+    expect(bloc).toContain("const [frisch, korrN] = await Promise.all([verlaufListe(null, spN), ");   // rev-verlauf V4 : relue dans la période montrée, avec ses corrections
     expect(bloc, "la tuile repasserait à « 500 » nu après une correction")
       .toContain("setVoll(fensterVoll(frisch, undefined, archiv.length > 0));");
   });
@@ -191,7 +191,7 @@ describe("décision 42 ④ la tuile passe par cette porte", () => {
     // écran. Ce compte-là sort de `quelle` : plancher tant que l'archive
     // n'est pas dépliée, exact dès qu'elle l'est.
     expect(VUE).toContain(
-      "<b>{eintraegeAnzeige(gefiltert.length, voll && !mitArchiv)}</b>");
+      "<b>{eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b>");
     expect(VUE, "le nombre brut est resté sous la barre de filtres")
       .not.toContain("<b>{gefiltert.length}</b>");
   });
