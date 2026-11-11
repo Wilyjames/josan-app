@@ -131,6 +131,15 @@ export function materialIndex(material) {
   return index;
 }
 
+// P100-10 (parcours 100, 11.11.2026 · A.l-zero) — CE QUE L'ÉCRAN CONTIENT SANS L'ANNONCER DANS SON LIBELLÉ.
+// Le Papierkorb n'a pas d'entrée de menu : il vit sous Personal › Dokumente. « Mein Konto » se présente
+// comme « Dein Konto, Passwort und Einstellungen ». La loupe ne lisait que libellé et groupe : « Nichts gefunden ».
+// Le verrou `allow` reste juge : un profil sans l'écran ne le trouve pas par ces mots.
+export const SCHIRM_STICHWORTE = Object.freeze({
+  dokumente: Object.freeze(["Papierkorb", "gelöscht", "wiederherstellen"]),
+  konto: Object.freeze(["Profil", "Einstellungen", "Passwort", "Benachrichtigungen"]),
+});
+
 export function sucheAlles(q, quellen = {}) {
   const query = norm(q).trim();
   if (query.length < MIN_ZEICHEN) return [];
@@ -373,12 +382,3 @@ export function sucheAlles(q, quellen = {}) {
 // On RETIRE un affichage : AUS livré, A allume après preuve. Fiche : docs/schalter/suche-rechnungen_nur_recht.md.
 export const RECHNUNGEN_NUR_RECHT_SCHALTER = "suche:rechnungen_nur_recht";
 const rechnungenNurRechtAn = () => { try { return schalterAn(RECHNUNGEN_NUR_RECHT_SCHALTER); } catch { return false; } };
-
-// P100-10 (parcours 100, 11.11.2026 · A.l-zero) — CE QUE L'ÉCRAN CONTIENT SANS L'ANNONCER DANS SON LIBELLÉ.
-// Le Papierkorb n'a pas d'entrée de menu : il vit sous Personal › Dokumente. « Mein Konto » se présente
-// comme « Dein Konto, Passwort und Einstellungen ». La loupe ne lisait que libellé et groupe : « Nichts gefunden ».
-// Le verrou `allow` reste juge : un profil sans l'écran ne le trouve pas par ces mots.
-export const SCHIRM_STICHWORTE = Object.freeze({
-  dokumente: Object.freeze(["Papierkorb", "gelöscht", "wiederherstellen"]),
-  konto: Object.freeze(["Profil", "Einstellungen", "Passwort", "Benachrichtigungen"]),
-});
