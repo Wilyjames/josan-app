@@ -32,7 +32,7 @@ describe("V1 · le Bereich d'une ligne se dit en allemand", () => {
     expect(bereichIcon("lohn")).toBe("💶");
   });
   it("un code inconnu reste lisible, un vide dit « — », rien ne lève", () => {
-    expect(bereichName("kaskade_journal")).toBe("Kaskade journal");
+    expect(bereichName("alte_sache_xy")).toBe("Alte sache xy");   // kaskade_journal a maintenant son nom (F-080-2)
     expect(bereichName("")).toBe("—");
     expect(bereichName(null)).toBe("—");
     expect(bereichName("toString")).toBe("ToString");
