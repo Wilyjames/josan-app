@@ -28,7 +28,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js";
+import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js"; import { DROLE_LABEL } from "../../../lib/roles.js";
 
 /** La couleur de la pastille, par résultat. `nicht_bewertet` est BLEU — ni vert
  *  (ce serait un faux vert) ni rouge (ce serait un reproche). */
@@ -241,7 +241,7 @@ export default function PflichtenDeckung({
                     : tt(GRENZE_WORT[GRENZE.KEINE_FRIST_IM_DOMAENE])}
                   {" · "}
                   {p.freigabeAutoritaet
-                    ? tt("Freigabe") + ": " + p.freigabeAutoritaet
+                    ? tt("Freigabe") + ": " + String(p.freigabeAutoritaet).replace(/[a-z]+/g, (k) => DROLE_LABEL[k] || k)   // P076-F6 : le NOM du profil, pas sa clé
                     : tt(GRENZE_WORT[GRENZE.AUTORITAET_OFFEN])}
                   {p.blockierend === null
                     ? " · " + tt(GRENZE_WORT[GRENZE.BLOCKIEREND_OFFEN]) : ""}
