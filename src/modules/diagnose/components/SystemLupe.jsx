@@ -252,7 +252,7 @@ export function Warteschlange({ wartend = null, fremd = null, verworfen = null }
             <div key={e.key} className="kf-item">
               <div className="kf-item-h">
                 <b className="kf-item-t" title={z.roh}>{z.was}</b>
-                <span className="fns">{ts(e.ts ? new Date(e.ts).toISOString() : null)}</span>
+                <span className="fns">{ts(e.ts || null)}</span>{/* 11.11.2026 : `new Date(e.ts).toISOString()` levait (RangeError) sur un ts illisible et blanchissait la Diagnose ; tsLabel lit le nombre tel quel */}
               </div>
               <div className="kf-item-z">
                 <span>{z.warum}</span>

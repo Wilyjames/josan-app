@@ -33,6 +33,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liensBerechnen, planBerechnen, planEcart, abdeckungCouple, drehbuchLesen, sentinelleEcarts, ZIEL_REL, PLAN_REL } from "../../../scripts/v10/lauf4/liens.mjs";
 import { balayen } from "../../../scripts/v10/gardes/gate-sweep.mjs";
+import { registreLesen } from "../../../scripts/v10/lauf4/liens-format.mjs";
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const ZIEL = join(RACINE, ZIEL_REL);
@@ -94,7 +95,7 @@ let erste, zweite, registre, plan, planGeschrieben;
 beforeAll(async () => {
   erste = await liensBerechnen(RACINE);
   zweite = await liensBerechnen(RACINE);
-  registre = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
+  registre = existsSync(ZIEL) ? registreLesen(ZIEL) : null;
   plan = registre ? planBerechnen(RACINE, registre) : null;
   planGeschrieben = existsSync(PLAN) ? JSON.parse(readFileSync(PLAN, "utf8")) : null;
 }, 600000);

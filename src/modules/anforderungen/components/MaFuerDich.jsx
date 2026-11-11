@@ -123,14 +123,14 @@ export default function MaFuerDich({ onZiel, toast, nurLesen = false, repo = anf
                 aria-expanded={k.punkte.length ? offen === k.id : undefined} onClick={() => tippen(k)}>
                 <span className="fd-text"><b>{tt(k.titel)}</b><small>{tt(k.von)}{k.text ? " · " + k.text : ""}</small></span>
                 {k.etikett && <span className={"fd-frist" + (k.ueberfaellig || k.dringend ? " u" : "")}>{tt(k.etikett)}</span>}
-              </button>{k.gesehen && <div className="fd-liste"><button type="button" className="btn fd-senden" data-anker="fuer-dich-gesehen" disabled={nurLesen || !!sendet[k.id]} aria-busy={!!sendet[k.id]} onClick={() => gesehen(k)}>{tt("Gesehen")}</button></div>}
+              </button>{k.gesehen && <div className="fd-liste"><button type="button" className="btn fd-senden" data-anker="fuer-dich-gesehen" disabled={nurLesen || !!sendet[k.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : sendet[k.id] ? tt("Wird gesendet …") : ""} aria-busy={!!sendet[k.id]} onClick={() => gesehen(k)}>{tt("Gesehen")}</button></div>}
               {k.punkte.length > 0 && offen === k.id && (
                 <ul className="fd-liste">
                   {k.punkte.map((p, i) => (
                     <li key={i}><label className="fd-punkt"><input type="checkbox" disabled={nurLesen}
                       checked={(haken[k.id] || new Set()).has(i)} onChange={() => umschalten(k.id, i)} /><span>{p}</span></label></li>
                   ))}
-                  <li><button type="button" className="btn fd-senden" disabled={nurLesen || !!sendet[k.id]} aria-busy={!!sendet[k.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => senden(k)}>{tt("Senden")}</button></li>
+                  <li><button type="button" className="btn fd-senden" disabled={nurLesen || !!sendet[k.id]} aria-busy={!!sendet[k.id]} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : sendet[k.id] ? tt("Wird gesendet …") : undefined} onClick={() => senden(k)}>{tt("Senden")}</button></li>
                 </ul>
               )}
             </div>
