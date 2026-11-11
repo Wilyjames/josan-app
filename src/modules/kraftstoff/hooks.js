@@ -474,35 +474,53 @@ async function distanzenErgaenzen(paare) {
   return out;
 }
 
-/** La prévision d'une semaine du plan, Treffpunkt résolu. */
-export function useWochenPrognose({ week = null, mitarbeiter = [], preisEurL = null, enabled = true } = {}) {
+function prognosenRechnen(b, zusatzKm) {
+  const out = {};
+  for (const week of b.liste) out[week.tag] = wochenPrognose({ week, mitarbeiter: b.mitarbeiter, unterkuenfte: b.unterkuenfte,
+    matrix: b.matrix || {}, zusatzKm, fahrzeuge: b.fahrzeuge, preisEurL: b.preisEurL, wegToleranzProzent: b.wegToleranzProzent, aufgeloest: b.aufgeloest });
+  return out;
+}
+
+/** Les prévisions de PLUSIEURS semaines du plan (Treffpunkt résolu) — une
+ *  seule lecture des sources, une seule résolution des liens. Rend
+ *  `{ prognosen: { [weekTag]: prognose } | null, laedt, regeln, fehler }`. */
+export function useWochenPrognosen({ weeks = [], mitarbeiter = [], preisEurL = null, enabled = true } = {}) {
+  const liste = useMemo(() => (weeks || []).filter(Boolean), [weeks]);
+  const an = !!enabled && liste.length > 0;
   const fz = useFahrzeuge();
-  const distQ = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen(), enabled: !!enabled });
-  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: !!enabled });
+  const distQ = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen(), enabled: an });
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: an });
   const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln(), enabled: !!enabled });
-  const links = useMemo(() => (week ? offeneTreffpunktLinks(week) : []), [week]);
+  const links = useMemo(() => [...new Set(liste.flatMap((w) => offeneTreffpunktLinks(w)))].sort(), [liste]);
   const linkQ = useQuery({ queryKey: ["kraftstoff", "treffpunktLinks", links], queryFn: () => linksAufloesen(links),
-    enabled: !!enabled && !!week, staleTime: 6 * 3600 * 1000, retry: false });
+    enabled: an, staleTime: 6 * 3600 * 1000, retry: false });
   const ukFertig = ukQ.isSuccess || ukQ.isError;
-  const basisBereit = !!enabled && !!week && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && (linkQ.isSuccess || linkQ.isError);
+  const basisBereit = an && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && (linkQ.isSuccess || linkQ.isError);
   const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
   const aufgeloest = linkQ.data || KEIN_LINK;
   const wegToleranzProzent = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
+  const basis = useMemo(() => ({ liste, mitarbeiter, unterkuenfte, matrix: distQ.data, fahrzeuge: fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest }),
+  [liste, mitarbeiter, unterkuenfte, distQ.data, fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest]);
   const fehlendePaare = useMemo(() => {
     if (!basisBereit) return [];
-    const p = wochenPrognose({ week, mitarbeiter, unterkuenfte, matrix: distQ.data || {}, fahrzeuge: fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest });
     const s = new Map();
-    for (const f of p.fahrten) if ((f.geschaetzt || f.km == null) && f.ort.quelle !== "geschätzt" && clean(f.von) && clean(f.nach)) s.set(kmSchluessel(f.von, f.nach), [f.von, f.nach]);
-    return [...s.values()];
-  }, [basisBereit, week, mitarbeiter, unterkuenfte, distQ.data, fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest]);
+    for (const p of Object.values(prognosenRechnen(basis, KEIN_LINK)))
+      for (const f of p.fahrten) if ((f.geschaetzt || f.km == null) && f.ort.quelle !== "geschätzt" && clean(f.von) && clean(f.nach)) s.set(kmSchluessel(f.von, f.nach), [f.von, f.nach]);
+    return [...s.entries()].sort((x, y) => x[0].localeCompare(y[0])).map((e) => e[1]);
+  }, [basisBereit, basis]);
   const kmQ = useQuery({ queryKey: ["kraftstoff", "prognoseKm", fehlendePaare], queryFn: () => distanzenErgaenzen(fehlendePaare),
     enabled: basisBereit && fehlendePaare.length > 0, staleTime: 6 * 3600 * 1000, retry: false });
   const kmFertig = !fehlendePaare.length || kmQ.isSuccess || kmQ.isError;
-  const prognose = useMemo(() => {
-    if (!basisBereit || !kmFertig) return null;
-    return wochenPrognose({ week, mitarbeiter, unterkuenfte, matrix: distQ.data || {}, zusatzKm: kmQ.data || {},
-      fahrzeuge: fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest });
-  }, [basisBereit, kmFertig, week, mitarbeiter, unterkuenfte, distQ.data, kmQ.data, fz.fahrzeuge, preisEurL, wegToleranzProzent, aufgeloest]);
-  return { prognose, laedt: !!week && !prognose, regeln: regelnQ.data || null,
+  const prognosen = useMemo(() => (basisBereit && kmFertig ? prognosenRechnen(basis, kmQ.data || KEIN_LINK) : null),
+    [basisBereit, kmFertig, basis, kmQ.data]);
+  return { prognosen, laedt: an && !prognosen, regeln: regelnQ.data || null,
     fehler: distQ.isError || regelnQ.isError || fz.fehler };
+}
+
+/** La prévision d'une semaine du plan, Treffpunkt résolu. */
+export function useWochenPrognose({ week = null, mitarbeiter = [], preisEurL = null, enabled = true } = {}) {
+  const weeks = useMemo(() => (week ? [week] : []), [week]);
+  const r = useWochenPrognosen({ weeks, mitarbeiter, preisEurL, enabled });
+  return { prognose: week && r.prognosen ? r.prognosen[week.tag] || null : null, laedt: r.laedt,
+    regeln: r.regeln, fehler: r.fehler };
 }
