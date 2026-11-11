@@ -287,10 +287,49 @@ J'avais d'abord écrit la condition « TOUS les jours fremd » — et cela **cas
 ### `lib/kontrolle.js` — LU EN ENTIER
 `kontrolleVorbereiten` (l.506–802) compris. Lus et sans défaut : l'en-tête de la maison (`akteNr` qui ne redevient plus « [object Object] », AUD-D15-010), le nom de Baustelle pris des SEULS jours retenus (S069-1/2/3), la Sakra (une seule → proposée ; plusieurs → manque ; aucune → manque), les annexes toujours rendues en listes (`[]`, jamais `null`), `qualiVon` qui rend `null` quand personne n'a lu le registre (« inconnu », pas « aucune »), le filtre du matériel (`Number("")` n'est plus lundi, S069-5), la déduplication du contact de la Sakra (S069-6), et le retour (`entwurf` / `gabarit` / `umfang` / `konflikt` / `offiziell`). Les contacts par JOUR ne sont pas dédupliqués, et c'est juste : chaque entrée porte son `datum` — c'est une liste par jour, pas un doublon ; celle de la Sakra porte `datum: null`, d'où sa déduplication.
 
-## POINT D'ARRÊT (lot 10 poussé, 11.11 ~15:2xZ)
-- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo**. Le RENDU du lot 10 n'est pas encore parti (il partira avec le suivant).
-- Branche `a/l-revue-b-1111` @`0127e6a22`, train @`341b2c658` fusionné : **0 derrière / 39 devant**, merge-tree propre. Corrections de cette fenêtre : **n°37 à n°42** (6), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc existante montée**.
-- Derniers rejeux : après la fusion, 546 fichiers / 5774 cas, code 0 ; les 34 lecteurs de `lib/kontrolle.js` → 425 cas, code 0 (dont les 4 de `bugs947/l03/S069-4`) ; `npm run build` → 0 ; eslint 0.
-- **CE QUI RESTE SUR MA PART** : l'inventaire du lot 7 moins `geld.js`, `kontrolleErfassung.js`, `dokument/kontrolleErfassenTuer.js` et `kontrolle.js` (tous finis) — soit **66 fichiers**. Ordre inchangé : ③ `dokument/unterschrift.js` + `unterschriftKennung.js` + `unterschriftSpeichern.js` ; ④ les `kv*.js` ; ⑤ `dokument/nachweisPaket.js` + `dokumentKetten.js` + `zeitraumKette.js` ; ⑥ le reste.
-- Constats ouverts : `anrOffen` (Sammelrechnung) · `kostenmodellRechnen` (la clé de répartition d'un coût au jour) · le contrat de la porte `kontrolleErfassen` · l'id de Mangel comme clé d'idempotence · `pdf.js` et le `s.geraet` du bloc des signatures. **Deux questions au chef** : l'interrupteur AUS pour n°39/n°41, et la sémantique d'`anrOffen`.
-- En attente d'un tiers : `src/diagnose/gate-sweep.json` (DEMANDE …lbhw — **3 rouges, une seule cause, seul rouge de ma branche**) ; la borne vidéo de `src/lib/files.js` (M1.t-serveur) ; `StabilesFeld.jsx` chez M1.c-components ; les deux questions du RENDU HOTFIX-FLOTTE.
+## LOT 11 — la signature : `dokument/unterschrift.js` et ses deux voisins (n°43, n°44)
+
+| # | Défaut | Fichier | Commit | Banc |
+|---|---|---|---|---|
+| 43 | S057-5 a rouvert, exprès, les zones de LIGNE d'un document déjà figé. Mais le total digital est alors ENCORE atteint (`imApp` n'a jamais compté les lignes) : `unterschreiben` reprenait son cours et écrivait une SECONDE étape de Verlauf « unterschrieben → unterschrieben · *le nom de la ligne* · In der App von allen Zonen unterschrieben », au jour de CETTE signature — et une de plus à chaque ligne signée ensuite. | `src/lib/dokument/unterschrift.js` | 8d5b24d28 | `l-revue-b-eine-zeile-nach-dem-gel-friert-nicht-zweimal` (rouge avant 1/5, vert après 5/5) |
+| 44 | `papierPflichten` gardait sa propre règle (« quand toutes les lignes sont signées, l'obligation est servie ») derrière `roh.length` : une table LUE et VIDE passait par le trou et rendait une obligation manuscrite que personne ne pouvait jamais servir. | `src/lib/dokument/unterschrift.js` | 25ae6c0c7 | `l-revue-b-eine-feuille-sans-ligne-schuldet-keine-handschrift` (rouge avant 2/6, vert après 6/6) |
+
+### n°43 — les chiffres, et pourquoi ce n'est pas un détail
+Sonde pure sur un LNW « zurück erhalten » (une zone de total, deux zones de ligne) :
+
+| geste | `vollstaendig` | zustand | étapes `nach: unterschrieben` |
+|---|---|---|---|
+| le chef signe (11.11 10:00) | `true` | unterschrieben | 1 — « zurück erhalten → unterschrieben · Chef C · 11.11 » |
+| **Anna signe SA LIGNE (12.11 08:30)** | `true` | unterschrieben | **2** — la seconde : « unterschrieben → unterschrieben · **Anna Muster** · 12.11 · In der App von allen Zonen unterschrieben » |
+
+Deux raisons de ne pas l'écrire. `DOKUMENT_UEBERGAENGE[Z_UNTERSCHRIEBEN]` ne mène QU'À `Z_ARCHIVIERT` : `zustandPruefen` refuserait ce pas (`kein_uebergang`) — la fonction pure l'écrivait sans passer par là. Et le Verlauf est ce que la maison lit pour savoir QUI a figé la feuille et QUAND : l'étape de trop le dit faux. Le geste, lui, ne se perd pas (banc ②) et `vollstaendig` reste vrai — le total digital l'est, et le dire autrement mentirait dans l'autre sens. Le banc ③ épingle la règle elle-même (`unterschrieben` ne mène qu'à `archiviert`), le banc ⑤ garde la route du PAPIER : un document figé par la feuille revenue signée à la main n'a aucune signature dans l'app, donc une ligne signée ensuite ne se dit toujours pas complète.
+
+### n°44 — le même fait, deux réponses opposées
+`papierPflichten(GAB, …)`, table `personal` d'une colonne `papierpflicht: "mitarbeiter"` :
+
+| table lue | avant | après |
+|---|---|---|
+| `[{ leer: true }]` (une ligne vide) | obligation **servie** | servie (inchangé) |
+| `[]` (aucune ligne) | obligation **OUVERTE**, `zeilen: 0`, pour toujours | **servie** |
+| absente (jamais lue) | ouverte, `zeilen: null` | ouverte, `zeilen: null` (inchangé) |
+| une ligne, non signée | ouverte, `zeilen: 1` | inchangé |
+
+Ce qui l'atteint, **mesuré par le vrai constructeur** (`lnwEntwurf` + `lnwGabarit`, pas une maquette) : `lnwBlaetter` répond à un plan sans ligne par UNE feuille vide (`leer()`, lnwVordruck.js:420). Un FWD sans Einsatz porte donc `tabellen.blatt1 = []` avec la section `blatt1` au gabarit, et `papierPflichten` y voyait `blatt1.unterschrift · zeilen: 0` : l'écran annonçait « Von Hand noch offen : Meine Angaben sind vollständig und richtig · Unterschrift Mitarbeiter » pour une feuille qui ne porte AUCUN salarié, le retour au LN-Manager le déclarait aussi (§3.6 : « le retour déclare les obligations papier encore ouvertes »), et `dossierVollstaendig` ne pouvait plus jamais devenir vrai. `papierOffen` passait de 2 à 1 sur ce FWD — ce qui reste est la vraie case du Bauüberwacher (`papier-1`), que le banc ① garde explicitement.
+La règle `null` ≠ `[]` de la maison tient : une table ABSENTE garde son obligation. « On n'a pas lu la table » n'est pas « la table est vide ».
+
+### Les trois fichiers de l'étape ③ — LUS EN ENTIER, et ce que je n'ai pas touché
+`dokument/unterschrift.js` (619 l.), `dokument/unterschriftKennung.js` (79 l.), `dokument/unterschriftSpeichern.js` (61 l.).
+Lus et sans défaut démontrable : l'ordre de `unterschriftMaId` (il suit celui du serveur, Profil-Id dans les Stammdaten → E-Mail → Id brute → nom) ; `kontoOhneAkte`, qui ne dit « sans Akte » que quand il en est sûr (R60 B1) ; `unterschriftRefusText` et `unterschriftSpeichernAusfuehren`, où une signature non enregistrée ne se tait jamais ; `zonenVon` et sa contradiction qui ne se tait pas (`artWiderspruch`) ; `kundenModusGesteFehler` et l'ordre de ses refus ; l'idempotence par `ereignisId` AVANT tout jugement de droit ; et le fait que ce fichier ne fabrique aucune des trois preuves.
+Trois constats que je n'ai PAS corrigés, et pourquoi :
+- **`rueckmeldung.von` après une signature de ligne tardive** (lu dans `ablage.js`, pas mesuré) : la garde d'unicité du retour est `version` + `unterschriften.length` ; une ligne signée après le gel fait grandir le compte, donc le retour se REFAIT avec `von: u.von || u.name` — la fiche dira que c'est le salarié de la ligne qui a rendu le document au manager. Le §3.6 veut bien qu'« une preuve supplémentaire mette à jour le dossier commun » (et les cloches, d'id déterministe, REMPLACENT), mais il ne dit rien de l'attribution. Qui la maison nomme comme auteur du retour est une décision, pas une mécanique : **question au chef**, et je n'y touche pas seul.
+- **`kennungen.erklaert` pour la Blockschrift de la maison** ne regarde que `k.firma` et ignore `k.felder` : c'est écrit noir sur blanc trois lignes au-dessus (« la firme inscrite d'avance par le gabarit suffit à la Blockschrift de la maison »). Décision de la maison, pas un défaut.
+- **`unterschriftPerson`** peut garder un `ohneAkte: true` périmé si on l'applique à son propre résultat. Aucun appelant ne le fait aujourd'hui ; je ne durcis pas une fonction pure sur un cas que personne ne joue.
+
+## POINT D'ARRÊT (lot 11 poussé, 11.11 ~15:3xZ)
+- RENDU envoyés : lots 1 à 5 · **HOTFIX-FLOTTE …85bp** · **lots 6 à 9 …lauo** · **lots 10 et 11** (ce RENDU-ci).
+- Branche `a/l-revue-b-1111` @`ebd89b00c`, **train 32a `3ec56f562` fusionné** (jamais rebasé) : **0 derrière / 28 devant**, `merge-tree --write-tree` propre. Le train n'a touché AUCUN de mes fichiers (diff vide sur `src/lib/dokument`, `src/lib/vorschau`, `geld.js`, `kontrolle.js`) ; mes wagons précédents y sont entrés.
+- Corrections de cette fenêtre : **n°37 à n°44** (8), chacune avec son banc rouge-avant / vert-après ; **aucune borne de banc existante montée**.
+- Derniers rejeux : série ciblée des **193 lecteurs** de la signature et du dossier → 2652 cas, **192 fichiers verts / 1 rouge** (le seul rouge de ma branche : `gate-sweep.json` périmé, 3 cas, une seule cause) ; série large relancée après la fusion (chiffres dans le RENDU) ; `npm run build` → 0 ; eslint 0.
+- **CE QUI RESTE SUR MA PART** : l'inventaire du lot 7 moins `geld.js`, `kontrolleErfassung.js`, `dokument/kontrolleErfassenTuer.js`, `kontrolle.js` et les trois fichiers de la signature — soit **63 fichiers**. Ordre inchangé : ④ les `kv*.js` (`kvEintraege.js`, `kvSperre.js`, `kvLeseRecht.js`, `kvEigenEintrag.js`, `kvEigenZeile.js`) ; ⑤ `dokument/nachweisPaket.js` + `dokumentKetten.js` + `zeitraumKette.js` ; ⑥ le reste.
+- Constats ouverts : `anrOffen` (Sammelrechnung) · `kostenmodellRechnen` (la clé de répartition d'un coût au jour) · le contrat de la porte `kontrolleErfassen` · l'id de Mangel comme clé d'idempotence · `pdf.js` et le `s.geraet` du bloc des signatures · **`rueckmeldung.von` après une signature de ligne tardive** (n°43, lu et non mesuré). **Trois questions au chef** : l'interrupteur AUS pour n°39/n°41, la sémantique d'`anrOffen`, et l'attribution du retour au manager.
+- En attente d'un tiers : `src/diagnose/gate-sweep.json` (DEMANDE …lbhw) ; la borne vidéo de `src/lib/files.js` (M1.t-serveur) ; `StabilesFeld.jsx` chez M1.c-components ; les deux questions du RENDU HOTFIX-FLOTTE.
