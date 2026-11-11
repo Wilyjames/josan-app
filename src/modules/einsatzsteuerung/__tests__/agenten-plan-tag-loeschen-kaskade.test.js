@@ -181,6 +181,6 @@ describe("PLAN · U0.2 — l'ecran et l'ecriture jugent bien sur le meme context
     expect(SRC).toContain("const tuerKontext=planKontext;");
     // 17.09.2026 : la seconde fonction (Zweitfunktion) part avec la première —
     // même porte, même contexte figé, un argument de plus.
-    expect(SRC).toContain("darfEingeplantWerden(ma,{datum:dd,funktion,name,zweitfunktion},tuerKontext)");
+    expect(SRC).toMatch(/darfEingeplantWerden\(ma,\{datum:dd,funktion,name,zweitfunktion(,bis)?\},tuerKontext\)/);   // 11.11 P026-1 : la fin de la Nacht (`bis`) part avec elle — même porte, même contexte, un argument de plus (part App : A.u-app2)
   });
 });

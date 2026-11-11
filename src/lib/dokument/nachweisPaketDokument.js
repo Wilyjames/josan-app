@@ -111,6 +111,15 @@ const EMPREINTE_WORT = {
   nicht_gewogen: "nicht gewogen",
 };
 
+// l-revue-b (11.11.2026) : le manifeste porte TOUJOURS un code de Deckung
+// (`nicht_bewertet`, `pruefung`…) — le repli « nicht bewertet » ne servait donc
+// jamais, et le PDF remis au client imprimait le code. Un mot par code.
+const DECKUNG_WORT = {
+  gedeckt: "gedeckt", teilweise: "teilweise gedeckt", fehlt: "fehlt", abgelaufen: "abgelaufen",
+  pruefung: "in Prüfung", abgelehnt: "abgelehnt", konflikt: "Konflikt", nicht_bewertet: "nicht bewertet",
+};
+const deckungWort = (v) => { const k = txt(v); return k ? (Object.hasOwn(DECKUNG_WORT, k) ? DECKUNG_WORT[k] : k.replace(/_/g, " ")) : "nicht bewertet"; };
+
 /** Le document d'export du paquet — fonction PURE, aucun I/O.
  *  `manifest` est ce que rend `nachweisPaketManifest` / `nachweisPaketErstellen`. */
 export function nachweisPaketDokument(manifest, { erstelltVon = null } = {}) {
@@ -126,7 +135,7 @@ export function nachweisPaketDokument(manifest, { erstelltVon = null } = {}) {
   bloecke.push(kpiBlock([
     { label: "Dokumente", wert: String(manifest.anzahl != null ? manifest.anzahl : manifest.stueckliste.length) },
     { label: "Erklärte Lücken", wert: String(luecken.length) },
-    { label: "Anforderungsdeckung", wert: oder(manifest.bewertung, "nicht bewertet") },
+    { label: "Anforderungsdeckung", wert: deckungWort(manifest.bewertung) },
     { label: "Vollständig", wert: manifest.vollstaendig === true ? "ja" : "nein" },
   ]));
 
@@ -230,7 +239,7 @@ export function nachweisPaketDokument(manifest, { erstelltVon = null } = {}) {
     bloecke.push(absatzBlock("Nicht bewertet. Solange die Deckung nicht bewertet ist, belegt dieses Paket keine Vollständigkeit."));
   } else {
     const d = manifest.deckung;
-    bloecke.push(absatzBlock(`Ergebnis: ${oder(d.ergebnis, "nicht bewertet")}${d.anteil ? ` · Anteil: ${txt(d.anteil)}` : ""}.`));
+    bloecke.push(absatzBlock(`Ergebnis: ${deckungWort(d.ergebnis)}${d.anteil ? ` · Anteil: ${txt(d.anteil)}` : ""}.`));
     if (Array.isArray(d.blockierend) && d.blockierend.length)
       bloecke.push(absatzBlock(`Blockierend: ${d.blockierend.map(txt).filter(Boolean).join(", ")}.`));
     if (manifest.regeln && typeof manifest.regeln === "object")

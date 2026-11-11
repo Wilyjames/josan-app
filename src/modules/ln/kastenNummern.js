@@ -77,7 +77,7 @@ export function lnUmnummerierungText(treffer) {
     treffer.some((t) => t.art !== "checkliste") ? "Leistungsnachweise" : null,
     treffer.some((t) => t.art === "checkliste") ? "Checklisten" : null,
   ].filter(Boolean).join(" und ");
-  return `Löschen abgebrochen: ${treffer.length} ${was} hängen an nachfolgenden Baustellenkästen (${kaesten.join(", ")}) und würden sonst einem anderen Kasten zugeordnet. Es wurde nichts gelöscht. Ausweg: den Kasten leeren statt löschen (Personen, Zeiten und Namen entfernen) — er behält seine Nummer, und die Dokumente der nachfolgenden Kästen bleiben richtig zugeordnet.`;
+  const n = new Set(treffer.map((t) => t.key + "|" + t.bezeichnung)).size; if (n === 1) return `Löschen abgebrochen: 1 ${treffer[0].art === "checkliste" ? "Checkliste" : "Leistungsnachweis"} hängt an einem nachfolgenden Baustellenkasten (${kaesten.join(", ")}) und würde sonst einem anderen Kasten zugeordnet. Es wurde nichts gelöscht. Ausweg: den Kasten leeren statt löschen (Personen, Zeiten und Namen entfernen) — er behält seine Nummer, und die Dokumente der nachfolgenden Kästen bleiben richtig zugeordnet.`; /* MOD-LN 1111 · 32 : on compte les DOCUMENTS, pas leurs versions */ return `Löschen abgebrochen: ${n} ${was} hängen an nachfolgenden Baustellenkästen (${kaesten.join(", ")}) und würden sonst einem anderen Kasten zugeordnet. Es wurde nichts gelöscht. Ausweg: den Kasten leeren statt löschen (Personen, Zeiten und Namen entfernen) — er behält seine Nummer, und die Dokumente der nachfolgenden Kästen bleiben richtig zugeordnet.`;
 }
 
 /**
