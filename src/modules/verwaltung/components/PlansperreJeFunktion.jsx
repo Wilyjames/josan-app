@@ -73,7 +73,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
         text: `${f.code} ${f.kuerzel} · ${t.name} → ${tt(STUFE_LABEL[stufe])}`,
         details: `${neuGesperrt.length} ${tt("Person(en) werden für diese Funktion gesperrt")}: ${neuGesperrt.slice(0, 12).join(", ")}${neuGesperrt.length > 12 ? " …" : ""}`,
         gefahr: true, okLabel: tt("Sperre setzen") });
-      if (!a || !a.ok) return;
+      if (a !== true) return;   // `frage` sans saisie rend un booléen (lib/frage.js)
     }
     laeuft.current = true;
     try {
@@ -100,6 +100,7 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
             return (
               <button key={x.code} type="button" role="tab" aria-selected={x.code === code}
                 className={"btn-ghost sm" + (x.code === code ? " fp-typ-on" : "")}
+                style={x.code === code ? { fontWeight: 700, borderColor: "currentColor", borderWidth: 2 } : undefined}
                 data-testid={"plansperre-fn-" + x.code} onClick={() => setCode(x.code)}>
                 {x.code} {x.kuerzel}{" "}
                 <span className={"kf-chip " + (z.sperrt ? "orange" : "rot")} title={tt("sperrende Dokumente")}>{z.sperrt ? "🔒" + z.sperrt : "⚠ 0"}</span>

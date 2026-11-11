@@ -57,6 +57,9 @@ const pruefe = (name, ok, info = "") => { befund.push({ name, ok: !!ok, info });
       if (await conf.count()) { await conf.first().click(); await p.waitForTimeout(1500); }
       const wert = await zeile.locator("select").inputValue().catch(() => "?");
       pruefe(`${w} : EIN — Prüfungsschein 200 auf « streng » gesetzt`, wert === "streng", `${chipVor.replace(/\s+/g, " ")} → ${wert}`);
+      const lageEin = await p.locator('[data-testid="plansperre-lage"]').innerText();
+      pruefe(`${w} : EIN — die Lage zählt die neu Gesperrten`, /: [1-9]\d* gesperrt/.test(lageEin), lageEin);
+      await sec.screenshot({ path: path.join(OUT, `ein-streng-${w}.png`) });
       await zeile.locator("select").selectOption("sperrt"); await p.waitForTimeout(1200);
     } else pruefe(`${w} : Zeile Prüfungsschein 200`, false, "absente");
     await sec.screenshot({ path: path.join(OUT, `ein-${w}.png`) });
