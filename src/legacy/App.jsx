@@ -400,7 +400,7 @@ const datumFehlerWort=(f)=>f&&f.grund==="bis_vor_von"?tt("Bis-Datum liegt vor Vo
 // secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit
 // dans la porte : elle relit l'état des absences JUSTE AVANT d'écrire.
 // L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
-import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum, nachrichtEinfuegen } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
+import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import NachfassMarke from "../modules/audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../modules/audit/nachfassRegarde.js"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
@@ -590,7 +590,7 @@ import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBan
   // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
 const MaStellungnahme=faul(()=>import("../modules/notation/components/MaStellungnahme.jsx")); // K3-MA-SCHRITT : nur im Reiter « antr », nicht beim Start
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/errorLog.js";
-import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { antragGlockenEmpfaenger, antragGlockenId, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js"; import { detailZumZeigen, antragEntscheidetWirklich } from "../modules/antraege/logic.js";   // audit 10.11 Urlaub m4
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { antragGlockenEmpfaenger, antragGlockenId, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js"; import { detailZumZeigen } from "../modules/antraege/logic.js";   // audit 10.11 Urlaub m4
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
@@ -4331,7 +4331,7 @@ function Dispo(props){
   //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
   //  nommées dans « offen » de cette ronde.
   const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);   // W4 · 27.10.2026 : `lesen.thema.<t>` (role_permissions)
-  const sonstigeOffen=(useSonstigeAntraege().antraege||[]).filter(x=>x&&!x.deletedAt&&antragOffen(x.status)&&kannBearbeiten(drole,x.typ)&&!vorStichtag(x.createdAt)).length;const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)).length; const openAEnt=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)&&antragEntscheidetWirklich(drole,a.typ)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement · P055-F1 + P025-F4 (11.11) : sonstigeOffen = Vorschuss/Tausch que CE profil décide et qui attend un geste (antragOffen, n°69) — ajouté à la pastille « Anträge » (altZaehler) ; openA reste inchangé (épingles r32, menue-pastillen ; droit « voir » tranché M1.chef-routeurs …lo28) ; la Lage (l.5683) suit avec le Lot C (openAEnt) · P015-F3 (rev-smart H7) : openAEnt = ce que CE profil peut vraiment décider
+  const sonstigeOffen=(useSonstigeAntraege().antraege||[]).filter(x=>x&&!x.deletedAt&&antragOffen(x.status)&&kannBearbeiten(drole,x.typ)&&!vorStichtag(x.createdAt)).length;const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement · P055-F1 + P025-F4 (11.11) : sonstigeOffen = Vorschuss/Tausch que CE profil décide et qui attend un geste (antragOffen, n°69) — ajouté à la pastille « Anträge » (altZaehler) ; openA reste inchangé (épingles r32, menue-pastillen ; droit « voir » tranché M1.chef-routeurs …lo28) ; la Lage (l.5683) suit avec le Lot C (openAEnt)
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))&&!vorStichtag(m.ts)).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
   // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les
@@ -5680,7 +5680,7 @@ function Dispo(props){
           livre des ordres. Les sources que la coque ne lit pas encore (chaînes,
           variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
           gemessen » et le mot de ce qui manque, jamais zéro. */}
-      <ZentraleBand view={view} nav={NAV} go={go}/>{view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,erlaubt:allow,handeln:allow.filter(v=>v==="unbest"?darfSchreiben("bestaetigung",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v==="antr"?darfSchreiben("antraege",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}
+      <ZentraleBand view={view} nav={NAV} go={go}/>{view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,ungelesen:unread,erlaubt:allow,handeln:allow.filter(v=>v==="unbest"?darfSchreiben("bestaetigung",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v==="antr"?darfSchreiben("antraege",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}
         lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,
             // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.
@@ -13021,7 +13021,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
   const[kopiertHinweis,setKopiertHinweis]=useState(null); // { fuer, text }
-  const gesendet=()=>{const sr=(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null;if(!(darfConf||["bestaetigung","plan","verwaltung"].some(b=>darfSchreiben(b,drole||"",sr))))return;setWaState({...waState,[curKey]:new Date().toISOString()});};   /* P077-1 : un profil sans ce droit ne tente plus d écrire la marque « gesendet » (le serveur la refusait, avec un message) ; copier reste permis */
+  const gesendet=()=>setWaState({...waState,[curKey]:new Date().toISOString()});
   const amTelefon=()=>typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
   // le chat du BON numéro, sans texte : ce qui part est collé (Strg+V)
   const chatOeffnen=()=>window.open(waLink(curTel,""),"_blank","noopener");
@@ -13359,7 +13359,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   const antragAblehnen=async(a)=>{
     if(!a)return;
     const r=await frage({titel:tt("Antrag ablehnen?"),
-      text:`${a.name||"—"}${a.von?" · "+berlinDatum(a.von):""}${a.bis&&a.bis!==a.von?" → "+berlinDatum(a.bis):""}`,
+      text:`${a.name||"—"}${a.von?" · "+String(a.von).slice(0,10).split("-").reverse().join("."):""}${a.bis&&a.bis!==a.von?" → "+String(a.bis).slice(0,10).split("-").reverse().join("."):""}`,
       eingabe:{label:tt("Grund der Ablehnung (geht an den Antragsteller)"),
         pflicht:true,mehrzeilig:true,platzhalter:tt("z. B. Besetzung zu knapp in dieser Woche …")},
       okLabel:tt("Ablehnen")});
@@ -13406,7 +13406,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // verdict pur (`ueberschneidungVerdikt`, décision 15) et écrit la liste
     // FRAÎCHE. Ce que l'écran ne pouvait pas savoir, elle le sait.
     if(a&&(a.typ==="urlaub"||a.typ==="krank")&&((status==="genehmigt")!==(a.status==="genehmigt"))){try{await abwesenheitMonatsWache({von:a.von,bis:a.bis||a.von,rolle:drole,grund});}catch(e){if(!clean(grund)){const g=await frage({titel:tt("Monat abgeschlossen — Korrektur mit Grund"),text:tt(e.message),eingabe:{label:tt("Grund der Korrektur (wirkt auf Lohn und Urlaubskonto)"),pflicht:true,mehrzeilig:true},okLabel:tt("Korrigieren")});if(g&&g.ok&&clean(g.text))return setStatus(id,status,clean(g.text));return;}toast(tt(e.message),"err");return;}}   // 27.10.2026 · R3.2 : accorder ou retirer une absence d'un mois clos est une Korrektur — avec motif, comme les Ist-Zeiten
-      let tor;try{tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege},{vorher:a?a.status:null});}catch(e){toast(tt(fehlerKlartext(e)),"err");return;}if(tor.ueberholt){toast(tt(tor.meldung),"err");return;}   // P025-F7 · PR-gf-c-15 (11.11) : la porte reçoit le statut que CE poste voyait ; décidé ailleurs entre-temps → rien n'est écrit (`ueberholt`) · P015-F1 : un refus de la porte se dit
+    const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege},{vorher:a?a.status:null});if(tor.ueberholt){toast(tt(tor.meldung),"err");return;}   // P025-F7 · PR-gf-c-15 (11.11) : la porte reçoit le statut que CE poste voyait ; décidé ailleurs entre-temps → rien n'est écrit (`ueberholt`)
     if(tor.rueckfrage){
       const frage=ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt))
         +" · "+tt(RUECKFRAGE_UEBERSCHNEIDUNG);
@@ -13453,9 +13453,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // meme doctrine que lnNotify pour le LN refuse.
     if(status==="abgelehnt"&&a){const m=maByName(data&&data.stammdaten,a.name);
       if(m){const L=m.sprache||"de";
-        const msgA={id:"abw:"+a.id+":abgelehnt:"+(((tor.antraege||[]).find(x=>x&&x.id===a.id)||{}).entschieden||""),maId:m.id,name:a.name,from:"dispo",topic:"antrag",   /* P095-F2 : clef dérivée — le même refus ne se pose qu une fois, et se repose sur la liste fraîche après une collision */
-          text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von?berlinDatum(a.von):""}${a.bis&&a.bis!==a.von?" → "+berlinDatum(a.bis):""}${grund?`: ${grund}`:""}`,
-          ts:new Date().toISOString(),rd:true,rm:false};Promise.resolve(setMsgs(alt=>nachrichtEinfuegen(alt||msgs||[],msgA))).then(ok=>ok===false?setMsgs(alt=>nachrichtEinfuegen(alt||[],msgA)):ok).catch(()=>{});}}
+        setMsgs(alt=>[...(alt||msgs||[]),{id:uid(),maId:m.id,name:a.name,from:"dispo",topic:"antrag",
+          text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von?String(a.von).slice(0,10).split("-").reverse().join("."):""}${a.bis&&a.bis!==a.von?" → "+String(a.bis).slice(0,10).split("-").reverse().join("."):""}${grund?`: ${grund}`:""}`,
+          ts:new Date().toISOString(),rd:true,rm:false}]);}}
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
     // jours pris (Verwaltung → Urlaubskonto) restait figé jusqu'à ce que
     // quelqu'un le corrige à la main — et personne ne le corrigeait. Le solde
@@ -17771,7 +17771,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[bump,setBump]=useState(0);
   useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
      },[em,dispoProfiles&&dispoProfiles[em]]);
-  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const zf=normTel(pTel).replace(/\D/g,"").length;if(pTel.trim()&&(zf<6||zf>15)){toast&&toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"),"warn");return;}const kFehler=!kName?"Name fehlt":kName.length>80?"Name zu lang (höchstens 80 Zeichen)":!/^[+0-9 /()-]*$/.test(kTel)?"Telefon: nur Ziffern, Leerzeichen und + / ( ) -":(pGeb&&String(pGeb)>new Date().toISOString().slice(0,10))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit
+  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const kFehler=!kName?"Name fehlt":kName.length>80?"Name zu lang (höchstens 80 Zeichen)":!/^[+0-9 /()-]*$/.test(kTel)?"Telefon: nur Ziffern, Leerzeichen und + / ( ) -":(pGeb&&String(pGeb)>new Date().toISOString().slice(0,10))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit
     const kNeu={...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}};const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);
     Promise.resolve(kW).then(ok=>{if(ok!==false||kGleich)toast&&toast(tt("Gespeichert"));});};   // P060-F4 (11.11) : « Gespeichert » seulement au verdict — un refus (409) a déjà son toast, plus deux messages contraires
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;

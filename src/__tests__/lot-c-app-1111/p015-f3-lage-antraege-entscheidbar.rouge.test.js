@@ -1,3 +1,4 @@
+// 11.11 — ROUGE sur la prod c600df34a1 (App.jsx du wagon u-app d'A, correction du lot C non rejouée) : FAUTE à A.u-app1.
 // P015-F3 (rev-smart H7) — Lage : « Anträge entscheiden N » comptait ce que le profil VOIT, pas ce qu'il
 // peut décider (Teamleiter : N demandes, aucune à lui). Attendu : la coque compte aussi les demandes
 // décidables (`openAEnt`) et les passe à la Lage (`antraegeEntscheidbar`).

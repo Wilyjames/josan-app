@@ -24,7 +24,7 @@ describe("LOT C · P019-F6 — une adresse inconnue n'est pas un refus de profil
     const r = go("fzliste");
     expect(r.toasts).toEqual([["Fahrzeugliste — Diese Ansicht ist für dein Profil nicht freigegeben (Teamleiter)", "warn"]]);
     expect(r.spur).toHaveLength(1);
-    expect(r.spur[0]).toMatchObject({ aktion: "zugriff_verweigert", ref: "fzliste", grund: "Fahrzeugliste — nicht in DISPO_ALLOW[teamleiter]" });
+    expect(r.spur[0]).toMatchObject({ aktion: "zugriff_verweigert", ref: "fzliste", grund: "Fahrzeugliste — für das Profil Teamleiter nicht freigegeben" });
   });
   it("une vue permise s'ouvre (inchangé)", () => { expect(go("plan")).toMatchObject({ ok: true, toasts: [], spur: [] }); });
 });

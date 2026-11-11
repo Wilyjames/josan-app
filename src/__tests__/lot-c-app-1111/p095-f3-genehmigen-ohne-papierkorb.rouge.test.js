@@ -1,3 +1,4 @@
+// 11.11 — ROUGE sur la prod c600df34a1 (App.jsx du wagon u-app d'A, correction du lot C non rejouée) : FAUTE à A.u-app1.
 // P095-F3 / P015-F9 — la boîte « Antrag genehmigen? » portait l'icône 🗑 et un bouton rouge (une boîte
 // sans `gefahr` est rouge par défaut, FrageHost). Attendu : un accord n'est pas une suppression.
 import { describe, it, expect } from "vitest";
