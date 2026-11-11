@@ -76,3 +76,9 @@ Serveur : inventaire, mouvements, pleins, véhicules sont des blobs app_state (s
   (≈ 1 min 30 par passage à 390, 40 s à 820/1440 pour material ; verwaltung a 16 écrans : compter ×3.)
 - Reste à creuser : la frappe à 1,7 s dans le filtre Material (390) — trace CDP (Tracing) autour d'UNE frappe pour départager style/rendu/script, puis faute PR-verw-l-06 si la cause tient (propriétaire M1.c-material ou M1.c-components pour ModulNavigation).
 - Ensuite : POINT D'ARRÊT « avant fini, attend le train suivant » + INFO bus à M2.chef-profils-b. À chaque INFO « TRAIN n en prod » : git merge, rejouer la même commande (colonne « après ») et les bancs .rouge.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:47Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 0, bancs cassés : 0.
+- `verw-l-01-app-state-updated-at-index.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
+- `verw-l-02-dokumentation-wochen-einzeln.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `verw-l-05-material-traeger-je-position.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
