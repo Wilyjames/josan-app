@@ -42,6 +42,16 @@ cibles à 34–40 px agrandies à 44 px par un `::after` (`--mx-ziel`) ; contras
 - PR-ma-f-01 : corrigée chez A.u-styles @8f516434de, pour le train 31. Le banc statique 01 reste rouge à tort (le résolveur
   ne lit pas `:is()`) : je jugerai au Chromium (`ma-f-css.mjs`).
 
+## Teamleiter, axe F (repris de m2/p-tl-f-1111 @50d669b315, ordre du chef 09:20Z) — delta du train 30 / 30b
+Bancs de p-tl-f joués tels quels sur ma tête (sans les committer ici ; ils vivent sur m2/p-tl-f-1111), build de prod du 30b.
+- `npx vitest run src/__tests__/profils-1111/tl-f-css.rouge.test.js` → **1** (13 rouges, 1 témoin vert : comme sur la candidate).
+- `TZ=UTC node scripts/profils-1111/tl-f-css-rouge.mjs --dist <30b>` → **1** : PR-tl-f-01 38 champs, PR-tl-f-02 12 textes,
+  PR-tl-f-03 3 boutons de 40×40 : chiffres INCHANGÉS (leurs corrections sont chez A.u-styles @8f516434de, pour le train 31).
+- `TZ=UTC node scripts/profils-1111/tl-f-rundgang.mjs --dist <30b>` → **0** : 36 écrans × 3 tailles, 0 débordement, 0 réponse
+  ≥ 400, 0 erreur console ; champs < 16 px 136 / 236 / 246 et cibles < 44 px 8 / 351 / 1935 (avant : 8 / 351 / 1933 — +2 à
+  1440, souris, non compté). Aucune faute neuve : le 30b ne touche que styles.js et team.js, que la tournée a relus.
+- État : PR-tl-f-01, 02, 03 routées, non prouvées ; à rejouer au train 31.
+
 ## Bancs (codes nus, candidate @2a8b95bc09)
 - `npx vitest run src/__tests__/profils-1111/` → 1 (rouges voulus : 01 ×10, 02 ×1, 04 ×1, 05 ×1 ; garde-fous verts)
 - `node scripts/profils-1111/ma-f-06-suche-kommende.mjs` → 1
@@ -49,7 +59,9 @@ cibles à 34–40 px agrandies à 44 px par un `::after` (`--mx-ziel`) ; contras
 - `npx eslint src/__tests__/profils-1111 scripts/profils-1111` → 0
 
 ## POINT D'ARRÊT
-fini, en attente du prochain train. Tous les écrans du profil joués sur la candidate @2a8b95bc09, 6 fautes routées.
-Au prochain INFO « TRAIN n en prod @<tête> » : `git merge` de la tête, `git diff --name-only 2a8b95bc09 <tête>`, rejouer les
-bancs `.rouge` et sondes des fautes touchées (vert = prouvée), et les écrans dont les fichiers ont bougé.
-Non conclu : double tap sur « Melden » d'Abweichung (geste de banc raté) ; cibles < 44 px au bureau 1440 (relevées, non routées).
+fini sur le train 30 / express 30b @fddbebab1e, en attente du train 31. Mitarbeiter : tous les écrans joués, 6 fautes routées ;
+les fautes CSS de Team rejouées au 30b (rouges, réponse à M2.hotfix-team-css). Teamleiter : delta du 30b joué, rien de neuf.
+Au train 31 : `git merge` de sa tête, nouveau build ; au Chromium : `ma-f-css.mjs` (PR-ma-f-01 : 0 champ < 16 px = prouvée),
+`ma-f-team.mjs` (04/05), `ma-f-02…`, `ma-f-03…`, `ma-f-06…` ; Teamleiter : `tl-f-css-rouge.mjs` et `tl-f-rundgang.mjs` de
+m2/p-tl-f-1111 (PR-tl-f-01/02/03). Vert → « prouvée au train 31 » ; rouge → réponse au destinataire avec `--reponse-a`.
+Non conclu : double tap sur « Melden » d'Abweichung ; cibles < 44 px au bureau 1440 (relevées, non routées).
