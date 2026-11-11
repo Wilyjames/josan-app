@@ -29,6 +29,22 @@ Règle nouvelle : SEUL le compte A écrit dans src/legacy/App.jsx, src/styles.js
 | 075-3, 075-4 / F-080-7, P030-1, P036-F1, P053-5, P028-3 | NON préparées ici : annoncées comme prochain pas de A.u-app1 (son POINT D'ARRÊT) ; proposé à A de les préparer s'il le veut | idem hdup | — |
 | F1 lot K (:16438) | livrée 7c9b7ca836 derrière `lohn_grundlage_ausgleich` AUS ; banc f1-grundlage-ausgleich-schalter | — | — |
 
+### Bancs joués (codes nus) — tête 37ceba7d0, avant ec52168554
+- `npx vitest run src/__tests__ src/lib src/components src/modules --shard=i/6 --maxWorkers=4` : tranche 1 → 1 (9337 tests, 6 rouges) ; tranche 2 → 1 (10135 tests, 2 rouges) ; tranche 3 → 1 (9583 tests, 4 rouges). Trois tranches jouées ensemble sur 4 cœurs : rouges NON encore rejoués seuls, donc non jugés :
+  ext21/papierkorb-stufe2-pglite, lauf4/harmonie-auf-akzent, lauf4/konversion-1-7, parcours-015-1111/tl-antraege-schirm, modules/chat/__tests__/komm-12-team-zitate ; lauf4/leser-anker-poser, lauf4/register-spalten, rechte/c15-anon-tuer-zu-pglite (hook 20 s) ; srv-app-state-declencheurs/ausloeser-nur-wenn-noetig-pglite, w4/r34-ma-dokumente-linear-pglite, lib/tutorial/__tests__/tutorial-moteur-monde-chapitres, modules/projekte/__tests__/r35-akte-anlegen-server-pglite.
+- Tranches 4–6 : lancées à 08:48Z, INTERROMPUES à 08:52Z par l'ordre de sauvegarde — pas de code.
+- Trois bancs `.rouge` : 1 (tête) · 0 (LOTC_APP corrigé) · 1 (App.jsx de u-app1 @2d45e51239). `db-manifest vergleich` → 0.
+- eslint, `npm run build` : PAS joués.
+
+### POINT D'ARRÊT (08:52Z, ordre « SAUVEGARDE §8 » du chef-lots de relève)
+Tout est poussé ; rien en cours dans l'arbre. Migrations : aucune. Interrupteur `lohn_grundlage_ausgleich` : AUS. À faire par qui reprend, dans l'ordre :
+1. Rejouer SEULS les 12 rouges ci-dessus ; jouer les tranches 4–6 (3 par commande) ; rejouer leurs rouges seuls. Rouges dans mes modules → corriger avec banc ; ailleurs → RENDU « FAUTE … » au propriétaire. (A.u-app1 signale sur la base Lot C : lauf4/kontrollen ①, lauf4/liens ⑦⑧⑨ — fichiers générés du lauf4, à ne pas prendre.)
+2. `npx eslint .`, `npm run build` (≤ 140 assets), `node scripts/db-manifest.mjs vergleich`.
+3. Bancs demandés par les routeurs, à rejouer sur la tête et citer au RENDU (messages bus acquittés) : parcours-021 cockpit-zahlen.rouge (P021-F2), parcours-022 p022-3-nach-plan-zukunft.rouge, parcours-023 f1-kraftstoff-kasten-jede-woche.rouge, parcours-025 p025-ablehnen-iso-datum.rouge (P025-F6), parcours-028 einsatzleitung-assistent-doku-browser.rouge (P028-1, vert seulement avec la part lib), preuves-1111/p083-1 (vert seulement avec a/l-p083) ; ÉCRIRE src/__tests__/parcours-060-1111/p060-f4-konto-toast.rouge.test.js (P060-F4, demandé par M1.r16c) ; bancs de u-app1 pour P094-02 / P098-2 / P098-3 / P099-04 (ils arrivent avec ses lignes).
+4. Lire la boîte M1.lot-c : VERDICT de A sur le paquet 20261111T084953Z-M1_lot-c-A-hdup (P025-F7, P032-4, P025-F4) ; réponse de M1.r26 sur P032-3. Reporter dans le tableau.
+5. Quand le train bouge (train 30, puis J et L) : `git merge origin/coord/train-ecrans-5` ; conflits attendus : `src/styles.js` `.wm-zeit` → ligne du train ; `manifest-abweichungen.json` → côté train + versions en attente du lot, puis `vergleich` = 0 ; après lot-m : `src/modules/chat/components/AlleMitarbeiterKanal.jsx`. Ne JAMAIS fusionner a/u-app1-1111 ni la candidate. Rejouer, puis RENDU (wagon) au chef et sur le bus avec `git diff --numstat origin/coord/train-ecrans-5 HEAD -- src/legacy/App.jsx src/styles.js src/styles src/lib`.
+6. Brouillons non poussés (bancs en double de fautes déjà posées par A.u-app1, fiches P025-F2/P032-3) : scratchpad de cette session seulement, sans valeur à reprendre.
+
 ## ARRÊT précédent (ordre relayé, 11.11 ~01:50Z)
 - FAIT depuis la passation : P029-3 BLOQUANT **couvert par 477154e540** — son banc navigateur (`src/__tests__/parcours-029-1111/stamm-umbenennen-ohne-recht.test.js`, repris sans .rouge) est VERT sur cette branche. Fusions faites : a/rev-dispoteam-1111 (76320885f4), a/rev-zeitbefund-1111 (c4492d487d), a/rev-ln-1111 (26d9fa1e88) ; manifeste fusionné par union, `db-manifest vergleich` : 0 écart ; `echtzeitKarte.js` régénéré.
 - NON VÉRIFIÉ après ces trois fusions : la passe complète des bancs, eslint, build. À faire en premier par qui reprend.
