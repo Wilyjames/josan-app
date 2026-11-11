@@ -46,7 +46,7 @@ export { unterweisungStand };
  *  pas ». */
 export async function eigeneUnterweisungen(maId) {
   let ablage;
-  try { ablage = await sGet(UNTERWEISUNG_QUELLE, null); }
+  try { ablage = await sGet(UNTERWEISUNG_QUELLE, null); if (ablage == null && !leseFehlerFuer(UNTERWEISUNG_QUELLE)) ablage = {}; }   // revue 11.11 (P006-F1) : clé ABSENTE (la Verwaltung n'a rien écrit) ≠ lecture TOMBÉE (inscrite par storage.js)
   catch { ablage = null; }
   const r = unterweisungenAusAblage(ablage, maId);
   if (demoOhneNetz(DEMO)) return r; if (!r.ok || !supabase || demoWeltOhneNetz()) return r;   // FIX-TANK 08.11 : monde palette (DEV) — le magasin seul, jamais la table
@@ -62,4 +62,4 @@ export async function eigeneUnterweisungen(maId) {
     return tabellenZeilenErgaenzen(r, data || []);
   } catch { return r; }
 }
-import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js";   // 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé
+import { leseFehlerFuer } from "./leseFehler.js"; import { DEMO } from "./storage.js"; import { demoOhneNetz } from "./demoWeltNetz.js";   // 09.11 APRÈS-A : DEMO / harnais muets aussi (table schulungen) — import en bas, hissé
