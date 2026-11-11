@@ -633,8 +633,12 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "statistik", art: "jahr", datum: "2026", drole: "statistiker", akteur: "Stat", jetzt: new Date() });
     const k = Object.fromEntries(st.buch.kennzahlen.map((x) => [x.label, x.wert]));
     expect(k["Erlös"]).toBe("189.300,00 €");
-    expect(k["Kosten"]).toBe("130.830,00 €");
-    expect(k["Gewinn"]).toBe("58.470,00 €");
+    //  Depuis statistik W6+W7 (e70acd10ed) le livre porte le MÊME Kosten que l'écran
+    //  « Kosten & Erlöse » (coûts récurrents et « ohne Baustelle » compris). Avant
+    //  ce commit le livre rendait 130 830,00 € / 58 470,00 € ; écart mesuré au
+    //  train 29 : 45 055,22 €. Décomposition à relire par la revue statistik.
+    expect(k["Kosten"]).toBe("175.885,22 €");
+    expect(k["Gewinn"]).toBe("13.414,78 €");
     expect(st.buch.objekte.filter((o) => o.art === "baustelle").length).toBe(7);
   }, 120000);
 
