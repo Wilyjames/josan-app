@@ -33,5 +33,5 @@ F. Second passage sur l'app fondue, EN LOCAL, par profil (7)
 43. Mitarbeiter (téléphone 360 px). 44. Teamleiter. 45. Einsatzleitung / Dispo. 46. Lohn / Büro. 47. Geschäftsführung / Admin. 48. Verwaltung / Lagerist / Fuhrpark. 49. Hors ligne et PWA, tous profils.
 G. 50. Rapport final de campagne : compte des fautes trouvées / corrigées / prouvées / restantes, par domaine, pour Wilfrid.
 
-Hors des 50 : la fenêtre Vidéo (sur le compte du coordinateur ; seul Wilfrid peut lui dire d'enregistrer).
+Hors des 50 : la Vidéo est poussée (a/video-ma-1111 @52bc451b7a, 85 Mo, à ne pas fondre sans décision) ; ses défauts vus (video-ma/Defauts-vus-dans-l-app.md) vont au routeur n° 17.
 Ordre : 1–3 et 15–17 d'abord ; B et D ensuite ; E et F seulement quand le train 31 est déployé.
