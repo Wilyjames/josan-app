@@ -308,7 +308,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
         // dossier sans écrire les documents ne fait pas naître la pièce, et
         // on le lui DIT — c'est la différence entre « rien à faire » et
         // « je n'ai pas le droit », que la maison refuse de confondre.
-        if (r.eintrag) return checklisteMitAkte(g, r.eintrag.nummer, sag);
+        if (r.eintrag && !kannSchreiben) { sag(tt("Die Checkliste legt ein Profil mit dem Recht „Dateien & Postfach“ im Baustellen-Postfach ab."), "warn"); return null; } if (r.eintrag) return checklisteMitAkte(g, r.eintrag.nummer, sag);   // REV-PHASEC 1 (= parcours 089-1) : sans « dateien », le refus nomme le droit — pas un « dieses Dokument » invisible
         return null;
       })
       .catch((e) => sag(tt(schreibFehlerText(e)), "err"))
