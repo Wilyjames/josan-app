@@ -15,12 +15,14 @@ import { describe, it, expect } from "vitest";
 import { ladeFunktion, anfrage, ENV, zaehle, quelle } from "./_welt.js";
 
 const GF = "eeeeeeee-eeee-4eee-8eee-000000000001", LOHN = "eeeeeeee-eeee-4eee-8eee-000000000002";
-function welt({ streng = undefined, planung = "kv" } = {}) {
+function welt({ streng = undefined, planung = "kv", quellen = { kraftstoff: "kv", ln: "kv" } } = {}) {
   const w = { env: ENV, jwts: { "J-GF": GF, "J-LOHN": LOHN } };
   const kv = {
     "app:stammdaten": { mitarbeiter: [{ id: "m1", name: "Banc Eins" }] },
     "state:fuelreq": { bewegungen: [{ id: "bw1", maId: "m1", betrag: -25.5, grund: "aufrechnung", notiz: "Banc" }, { id: "bw2", maId: "m1", betrag: 10, grund: "korrektur" }] },
     "state:planindex": [],
+    "state:ln": { "KW46|0|1": { st: "angefordert", ts: "2026-11-01T08:00:00Z" } },
+    "state:fuhrpark": { fahrzeuge: [{ id: "f1", kennzeichen: "B-AN 1", name: "Banc" }] },
   };
   w.tabellen = {
     profiles: async (a) => (a.einzel ? { data: [{ role: "disposition", drole: "chefin", droles: ["chefin"], aktiv: true }] } : { data: [] }),
@@ -28,9 +30,10 @@ function welt({ streng = undefined, planung = "kv" } = {}) {
     app_config: async (a) => {
       const k = (a.filter.find((f) => f.startsWith("eq key ")) || "").slice(7);
       if (k === "edge_backfill_streng") return streng === "fehler" ? { error: { message: "x" } } : { data: streng === undefined ? [] : [{ value: streng }] };
-      if (k === "read_from") return { data: [{ value: { planung } }] };
+      if (k === "read_from") return { data: [{ value: { planung, ...quellen } }] };
       return { data: [] };
     },
+    schichten: async () => ({ data: [{ id: "uuid-s1", baustelle_id: "uuid-b1" }] }),
     mitarbeiter: async (a) => (a.op === "select" ? { data: [{ id: "uuid-m1", source_key: "m1", name: "Banc Eins" }] } : { data: null }),
   };
   w.rpc = { hat_recht_fuer: async (a) => ({ data: a.p_uid === GF }) };
@@ -82,6 +85,41 @@ describe("S-EDGE-13 · interrupteur edge_backfill_streng", () => {
       expect(r.status).toBe(200);
       expect((await r.json()).stats.streng).toBe(false);
     }
+  });
+});
+
+describe("S-EDGE-15 · sous l'interrupteur, une phase ne réécrit pas un domaine qui lit déjà les tables", () => {
+  const ln = (w) => w.log.filter((l) => l.art === "from" && l.tabelle === "leistungsnachweise" && l.op === "upsert");
+  it("AUS : comme hier — la phase 6 réécrit le LN depuis le KV même si read_from.ln = tables", async () => {
+    const w = welt({ quellen: { ln: "tables" } });
+    const k = await (await ruf(w, { phase: 6 })).json();
+    expect(ln(w)).toHaveLength(1);
+    expect(ln(w)[0].daten.status).toBe("angefordert");
+    expect(k.stats.gesperrt).toBeUndefined();
+  });
+  it("EIN + read_from.ln = tables (ou absent) : la phase 6 est sautée et nommée, aucune écriture", async () => {
+    for (const quellen of [{ ln: "tables" }, {}, { ln: "dual" }]) {
+      const w = welt({ streng: "ein", quellen });
+      const r = await ruf(w, { phase: 6 });
+      const k = await r.json();
+      expect(r.status).toBe(200);
+      expect(ln(w)).toHaveLength(0);
+      expect(k.stats.gesperrt.p6).toMatch(/read_from\.ln/);
+      expect(zaehle(w, (l) => l.art === "from" && l.tabelle === "leistungsnachweise")).toBe(0);
+    }
+  });
+  it("EIN + read_from.ln = kv : la phase 6 tourne", async () => {
+    const w = welt({ streng: "ein", quellen: { ln: "kv" } });
+    const k = await (await ruf(w, { phase: 6 })).json();
+    expect(ln(w)).toHaveLength(1);
+    expect(k.stats.gesperrt).toBeUndefined();
+  });
+  it("EIN + read_from.kraftstoff = tables : les phases 2 et 5 sont sautées (aucun fahrzeuge, aucun tankbeleg écrit)", async () => {
+    const w = welt({ streng: "ein", quellen: { kraftstoff: "tables", ln: "kv" } });
+    const k = await (await ruf(w, { phase: "alle" }, "J-GF")).json().catch(() => ({}));
+    const geschrieben = w.log.filter((l) => l.art === "from" && l.op !== "select").map((l) => l.tabelle);
+    expect(geschrieben.filter((t) => /^(fahrzeug|kraftstoff|tankbeleg|ma_konto|fuehrerschein)/.test(t))).toEqual([]);
+    expect(Object.keys((k.stats || {}).gesperrt || {}).sort()).toEqual(["p2", "p5"]);
   });
 });
 

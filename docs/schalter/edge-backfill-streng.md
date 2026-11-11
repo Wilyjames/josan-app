@@ -11,7 +11,11 @@ widersprechen den Regeln der Kampagne (PROTOCOLE §7: kein DELETE, jede Lohn-Kor
 - Phase 2 schreibt Zeilen in `ma_konto_bewegungen` (Konto des Mitarbeiters: Aufrechnung, Korrektur, Auszahlung) aus
   `state:fuelreq.bewegungen`.
 
-Beides ist heute erlaubt. Es zu verbieten nimmt der Geschäftsführung / dem Administrator eine Geste: deshalb ein
+- Die Phasen 2, 5 und 6 überschreiben Tabellenzeilen per Upsert aus dem KV (Kraftstoff-Anfragen, Tankbelege mit
+  `verbucht_differenz`, Fahrzeuge, `leistungsnachweise.status`), ohne zu prüfen, ob die Domäne schon die Tabellen
+  liest (S-EDGE-15). Phase 1 hat diese Prüfung seit K4-BACKFILL-SICHER; diese drei nicht.
+
+Alles ist heute erlaubt. Es zu verbieten nimmt der Geschäftsführung / dem Administrator eine Geste: deshalb ein
 Schalter, Standard **AUS**.
 
 ## Was der Schalter tut
@@ -19,7 +23,9 @@ Schalter, Standard **AUS**.
 |---|---|---|
 | `{"loeschen": true}` | wie bisher (Sicherung, dann Löschen) | **409** `grund: "streng_kein_loeschen"`, vor jeder Schreibung |
 | Phase 2, Konto-Bewegungen | wie bisher (Insert, Marke `[kv:<id>]`) | **nicht gelesen, nicht geschrieben**; gezählt in `stats.ksBewegungenGesperrt` |
-| alles andere (Phasen 1–6, `trocken`) | unverändert | unverändert |
+| Phasen 2 und 5 (Fuhrpark, Kraftstoff) | laufen immer | laufen **nur** unter `read_from.kraftstoff = "kv"`; sonst übersprungen, genannt in `stats.gesperrt.p2` / `.p5` |
+| Phase 6 (Leistungsnachweise) | läuft immer | läuft **nur** unter `read_from.ln = "kv"`; sonst übersprungen, `stats.gesperrt.p6` |
+| alles andere (Phasen 1, 3, 4, `trocken`) | unverändert | unverändert |
 | Antwort | `stats.streng: false` | `stats.streng: true` |
 
 Wert unlesbar oder unerwartet = AUS (nie ein Fehler). EIN-Wörter: `true`, `"true"`, `"ein"`, `"an"`, `"on"`, `"1"`.

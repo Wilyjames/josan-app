@@ -42,6 +42,7 @@ Chaque fonction a été jouée sans jeton, avec un jeton inconnu, avec un Mitarb
 | S-EDGE-12 | assistent-ki | index.ts:195, 233 | délai ne couvrait pas le corps ; délai dépassé = 500 ; exception avalée | corrigée | assistent-ki.test.js (3) |
 | S-EDGE-13 | backfill | backfill/index.ts:133, 186, 737 | DELETE de Schichten (`loeschen`) et écriture de `ma_konto_bewegungen` par ce chemin | corrigée DERRIÈRE interrupteur AUS | backfill.test.js (4) |
 | S-EDGE-14 | konfig | konfig/index.ts:188 | `rollen_setzen` : une écriture par compte | corrigée | konfig.test.js (1) |
+| S-EDGE-15 | backfill | backfill/index.ts:251, puis les trois `frei(…)` des phases 2, 5, 6 | phases 2, 5, 6 réécrivent les tables depuis le KV sans regarder si le domaine lit déjà les tables (la garde de la phase 1 leur manquait) : un LN accepté redevient « angefordert », un Tankbeleg clos se rouvre | corrigée DERRIÈRE le même interrupteur AUS | backfill.test.js (4) |
 | S-EDGE-R1 | konfig | konfig/index.ts:96, 217 | `setzen` lit la carte puis la réécrit entière : deux bascules en même temps, l'une se perd | RESTANTE (geste rare d'admin ; demande une RPC atomique, schéma partagé) | — |
 | S-EDGE-R2 | admin-accounts | index.ts `delete` et `ersetzt` (invite) | suppression réelle d'un compte (Auth + profil) | RESTANTE, non touchée : c'est le bouton « Löschen » décidé par le propriétaire ; le retirer = retirer un droit → décision de A | — |
 | S-EDGE-R3 | notify | index.ts:440 | un avis SANS `id` n'a pas de clé : rejoué, il s'écrit deux fois | RESTANTE côté fonction (inventer une clé changerait le sens) ; l'app envoie toujours `id` (notifyKoerper) | notify.test.js « même clé » |
@@ -87,13 +88,13 @@ taille bornée, hôtes en liste fermée à chaque saut, délai 4 s, aucun conten
 | src/__tests__/m2-s-edge/notify.test.js | 0 | 9 |
 | src/__tests__/m2-s-edge/admin-accounts.test.js | 0 | 16 |
 | src/__tests__/m2-s-edge/assistent-ki.test.js | 0 | 10 |
-| src/__tests__/m2-s-edge/backfill.test.js | 0 | 7 |
+| src/__tests__/m2-s-edge/backfill.test.js | 0 | 11 (RENDU n°2 ; 7 au RENDU n°1) |
 | src/__tests__/m2-s-edge/konfig.test.js | 0 | 6 |
 | les 87 bancs existants qui lisent une fonction edge ou les migrations (dont 26 PGlite) + les miens | 0 | 94 fichiers, 1434 tests |
 | `npx eslint` sur mes bancs et les 2 bancs touchés | 0 | — |
 
 Rouge avant (mêmes bancs joués contre le code @2a8b95bc09, variable `S_EDGE_WURZEL`) : push-dispatch 7 rouges / 10,
-notify 3 / 9, admin-accounts 9 / 16, assistent-ki 6 / 10, backfill 4 / 7, konfig 1 / 6 — code 1 pour chacun.
+notify 3 / 9, admin-accounts 9 / 16, assistent-ki 6 / 10, backfill 4 / 7 (6 / 11 après S-EDGE-15), konfig 1 / 6 — code 1 pour chacun.
 Les tests verts des deux côtés sont ceux de « ce qui reste vrai » (portes, droits) : ils doivent l'être.
 
 ## RENDU n°1 (wagon)
@@ -121,8 +122,23 @@ Les tests verts des deux côtés sont ceux de « ce qui reste vrai » (portes, d
   admin-accounts 500 `grund: "datenbank"` sur panne de base (avant : 400 avec le texte brut). L'app lit déjà ces
   cas comme des échecs (repository.js notifyAntwortLesen, ki.js, kontenFehler.js).
 
+## RENDU n°2 (wagon) — S-EDGE-15, backfill seul
+Après le RENDU n°1 j'ai fini de lire backfill (au RENDU n°1 je n'en avais lu qu'une partie : la phrase « relues en
+entier » n'était vraie pour backfill qu'à partir d'ici).
+- **Branche** `m2/s-edge-1111`, **tête** : commit de ce rapport (dans le message du bus). Derrière 0 sur
+  `origin/coord/train-ecrans-5`. `git merge-tree --write-tree` : propre.
+- **Changé** : `supabase/functions/backfill/index.ts` (toujours **v14**, pas encore déployée : même version),
+  `docs/schalter/edge-backfill-streng.md`, `src/__tests__/m2-s-edge/backfill.test.js`.
+- **Bancs** : backfill.test.js code 0 (11) ; rouge avant 6 / 11 ; les 3 bancs existants du backfill
+  (g6-backfill-funktionen-pglite, backfill-phase1-sicher-pglite, backfill-phase3-kv-aus) code 0 (39 tests) ;
+  eslint 0. Les 94 fichiers du RENDU n°1 n'ont PAS été rejoués en entier après ce changement (backfill seul touché).
+- **Migration** : aucune. **Variable d'environnement** : aucune. **Interrupteur** : le même, `edge_backfill_streng`, AUS.
+- **Effet AUS** : aucun. **Effet EIN** : phases 2 et 5 seulement sous `read_from.kraftstoff = "kv"`, phase 6
+  seulement sous `read_from.ln = "kv"` ; sinon sautées et nommées dans `stats.gesperrt`.
+- **Retour arrière** : interrupteur sur « aus », ou redéployer backfill depuis @2a8b95bc09.
+
 ## POINT D'ARRÊT
-RENDU n°1 envoyé au chef. Les 7 fonctions sont relues en entier, 14 fautes corrigées et prouvées, 4 restantes
-nommées (R1–R4), 1 INFO à M2.s-komm. Suite : attendre le VERDICT / l'INFO « TRAIN n en prod » (merge de la tête,
+RENDU n°1 et n°2 envoyés au chef. Les 7 fonctions sont relues en entier, 15 fautes corrigées et prouvées, 4
+restantes nommées (R1–R4), 1 INFO à M2.s-komm. Suite : attendre le VERDICT / l'INFO « TRAIN n en prod » (merge de la tête,
 jamais rebase, puis refaire le delta) ; traiter les « FAUTE … » qui arrivent sur supabase/functions ; R1 (konfig)
 si le chef veut la RPC atomique.

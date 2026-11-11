@@ -247,6 +247,35 @@ const behandeln = async (req: Request): Promise<Response> => {
     // Une phase qui casse ne doit pas anéantir les autres ni les compteurs
     // déjà atteints : on isole, on note le motif, on continue.
     const fehler: Record<string, string> = {};
+    // ============================================================
+    //  M2.s-edge · 11.11.2026 · S-EDGE-15 — LES PHASES 2, 5 ET 6 N'AVAIENT PAS
+    //  LA GARDE DE LA PHASE 1. Elles réécrivent des lignes par upsert
+    //  (kraftstoff_anfragen, tankbelege et leur `verbucht_differenz`,
+    //  fahrzeuge, leistungsnachweise.status…) depuis le KV, sans regarder si
+    //  le domaine lit déjà les TABLES : le KV est alors une copie gelée, et
+    //  la rejouer remet l'état du jour de l'arrêt par-dessus le travail fait
+    //  depuis (un LN accepté redevient « angefordert », un Tankbeleg clos
+    //  redevient ouvert). C'est la panne de la phase 1 (K4-BACKFILL-SICHER),
+    //  par une autre porte. Sous `edge_backfill_streng` (AUS par défaut), une
+    //  phase ne tourne que si SON domaine lit encore le KV :
+    //    phases 2 et 5 → read_from.kraftstoff = "kv" ; phase 6 → read_from.ln = "kv".
+    //  Absent ou illisible = « tables » (la même lecture que la phase 1) :
+    //  la phase est sautée et NOMMÉE dans stats.gesperrt.
+    // ============================================================
+    let quellen: Record<string, unknown> | null = null;
+    if (streng && (p2 || p5 || p6)) {
+      const { data: rfS, error: rfSFehler } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
+      const k = !rfSFehler && rfS ? rfS.value : null;
+      quellen = k && typeof k === "object" && !Array.isArray(k) ? k as Record<string, unknown> : {};
+    }
+    const gesperrt: Record<string, string> = {};
+    const frei = (name: string, domaene: string): boolean => {
+      if (!streng) return true;
+      if ((quellen || {})[domaene] === "kv") return true;
+      gesperrt[name] = `read_from.${domaene} ist nicht "kv" — die Tabellen sind die Quelle, der KV-Stand überschreibt sie nicht.`;
+      stats.gesperrt = gesperrt;
+      return false;
+    };
     const phaseLauf = async (name: string, fn: () => Promise<void>) => {
       try { await fn(); }
       catch (e) { fehler[name] = String((e as Error)?.message || e).slice(0, 300); }
@@ -548,7 +577,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     //  von), historique fermé inséré à la main (dédup fahrzeug|ma|von),
     //  ereignisse + kfz-kosten dédupliqués par clé naturelle.
     // =========================================================================
-    if (p2) await phaseLauf("p2", async () => {
+    if (p2 && frei("p2", "kraftstoff")) await phaseLauf("p2", async () => {
       const fp = (await kv("state:fuhrpark")) || {};
       const fpN = Array.isArray(fp) ? { fahrzeuge: fp } : fp; // compat seed P3 (tableau nu)
       const fahrzeuge: any[] = Array.isArray(fpN.fahrzeuge) ? fpN.fahrzeuge : [];
@@ -1021,7 +1050,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     //  Protokolle signés (immuables → insert unique par source_key),
     //  Fahrzeugpostfach, Fahrzeug-Anfragen.
     // =========================================================================
-    if (p5) await phaseLauf("p5", async () => {
+    if (p5 && frei("p5", "kraftstoff")) await phaseLauf("p5", async () => {
       Object.assign(stats, { fsScheine: 0, fzProtokolle: 0, fzDokumente: 0, fzAnfragen: 0,
         p5OhneFahrzeug: 0, p5OhneMa: 0 });
       const fp5 = (await kv("state:fuhrpark")) || {};
@@ -1100,7 +1129,7 @@ const behandeln = async (req: Request): Promise<Response> => {
     //  canal d'arrivée (hochgeladen/geprueft/whatsapp/excel) n'existe pas dans
     //  l'enum v2 et serait perdu par un simple mapping de statut.
     // =========================================================================
-    if (p6) await phaseLauf("p6", async () => {
+    if (p6 && frei("p6", "ln")) await phaseLauf("p6", async () => {
       Object.assign(stats, { lnGesamt: 0, lnUebertragen: 0, lnOhneSchicht: 0,
         // Diagnostic : QUELLE clé n'a pas trouvé sa Schicht, et la Schicht
         // existe-t-elle encore dans le KV ? (orphelin légitime d'un planning
