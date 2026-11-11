@@ -36,5 +36,8 @@ Faux positifs : aucun (chaque défaut vu à la photo).
 - diagnose + wortlaut-* + v10.loi + design.klassen-existieren + hotfix-* + src/modules/einsatzsteuerung : 226 fichiers, 2166/2166 verts
   (dont harmonie-m3-jeton-au-lieu-du-hex, mod-1111-geolauf-abbau, w2-plan-konflikte-und-praesenz-schirm).
 
+## Merge du train
+origin/coord/train-ecrans-5 @a6d314d568 (express 32p, contient a2556406b4 / 32o) fusionné (merge 73c409f478). Rejoué sur l'arbre fusionné : banc css-planung-1111 4/4 vert (mêmes chiffres), build 0, eslint 0, kontrollen 0, gate-sweep 40/40 (drehbuch régénérés NON pris, remis), diagnose+wortlaut-*+v10.loi+klassen+hotfix-*+einsatzsteuerung 2166/2166.
+
 ## POINT D'ARRÊT
 Correctif, banc, contrôles faits et poussés ; RENDU envoyé à M3.chef-css. Rien d'autre en cours.
