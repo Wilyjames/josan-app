@@ -15,7 +15,7 @@
 //  Bureau ≥ 1024 px : deux colonnes .mx-col dans .mx-page ; téléphone : une seule colonne,
 //  dans l'ordre de la maquette.
 // ============================================================
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"; import { sheetOeffnen } from "./sheetFokus.js";
 import * as RQ from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { IC } from "./icons.jsx";
@@ -40,7 +40,7 @@ import MaAbweichungMelden from "../audit/components/MaAbweichungMelden.jsx";
 import WeitereSchichtenKarte, { weitereSchichten } from "./WeitereSchichten.jsx";
 import { neuZeit, neuAvatar } from "./neuInTeamAnzeige.js";
 import NachrichtText from "../maTeamB1/NachrichtText.jsx";   // MA-13 (a) : le MÊME rendu que dans les fils de Team
-import { buendeln, vorschau } from "./neuInTeamVorschau.js";
+import { buendeln, vorschau } from "./neuInTeamVorschau.js"; import { mappeSchichtVon } from "./mappeSchicht.js";
 
 export function Ic({ n, k = "mx-i" }) {
   return <svg className={k} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -315,20 +315,20 @@ function PanelInhalt({ k, ms, onDokument, onNichtErhalten = null, name = "", nur
 /** Le sheet de la palette (.mx-scrim + .mx-sheet.on) : monté seulement ouvert (fermé, un élément fixe
  *  par l'appelant ; fermé, un élément fixe traînerait sous l'écran), « on » posé à l'image suivante pour garder l'entrée animée ; Échap et le fond ferment. */
 export function Sheet({ titel, unter = "", onZu, children }) {
-  const [an, setAn] = useState(false);
+  const [an, setAn] = useState(false); const zuRef = useRef(onZu); const xRef = useRef(null);
+  // revue 11.11 : Échap appelle le onZu du moment (zuRef), sans se réabonner à chaque rendu.
+  useLayoutEffect(() => { zuRef.current = onZu; }, [onZu]);
   useEffect(() => {
     const raf = typeof requestAnimationFrame === "function" ? requestAnimationFrame : (f) => setTimeout(f, 0);
     raf(() => setAn(true));
-    if (typeof document === "undefined") return undefined;
-    const esc = (ev) => { if (ev.key === "Escape") onZu(); };
-    document.addEventListener("keydown", esc);
-    return () => document.removeEventListener("keydown", esc);
-  }, [onZu]);
+    // revue 11.11 (sheetFokus.js) : une seule écoute d'Échap ; focus sur « Schließen », rendu à l'élément d'avant.
+    return sheetOeffnen({ doc: typeof document === "undefined" ? null : document, zuRef, knopf: xRef.current });
+  }, []);
   return (<>
     <div className={"mx-scrim" + (an ? " on" : "")} role="presentation" onClick={onZu} />
     <div className={"mx-sheet" + (an ? " on" : "")} role="dialog" aria-modal="true" aria-label={titel} data-anker="heute.panel">
       <div className="mx-sh-h"><h3>{titel}</h3>{unter ? <small>{unter}</small> : null}
-        <button type="button" className="mx-x" data-anker="heute.panel.schliessen" aria-label={tt("Schließen")} onClick={onZu}><Ic n="x" /></button></div>
+        <button type="button" className="mx-x" data-anker="heute.panel.schliessen" ref={xRef} aria-label={tt("Schließen")} onClick={onZu}><Ic n="x" /></button></div>
       <div className="mx-sh-b">{children}</div>
     </div></>);
 }
@@ -464,11 +464,11 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const aushangKarte = Array.isArray(aushaengeListe) && aushaengeListe.length > 0;
   const liste = s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && ((z.id === "unterschreiben" && zuKarte) || (z.id === "unterweisung" && aushangKarte))));
   const fgQ = RQ.useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
-  const fgS = s0 ? fgDerSchicht(fgQ.data, { maId: meId, name, datum: isoDay(zeit), baustelle: s0.baustelle }) : null;
+  const fgS = s0 ? fgDerSchicht(fgQ.data, { maId: meId, name, datum: isoDay(s0.dd instanceof Date && !isNaN(s0.dd) ? s0.dd : zeit), baustelle: s0.baustelle }) : null;
   const fgText = V.fgText || (fgS ? (fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : "");
   const zuListe = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.liste.filter((d) => d.art === ZU_ART.UNTERSCHREIBEN) : [];
-  const ms = s0 && q && q.mappe && Array.isArray(q.mappe.schichten)
-    ? q.mappe.schichten.find((x) => x && x.einsatz && (x.einsatz.id === s0.id || x.einsatz.baustelle === s0.baustelle)) || null : null;
+  // audit 11.11 : l'id d'abord, la Baustelle en repli (mappeSchicht.js) — deux Schichten du jour sur la même Baustelle.
+  const ms = mappeSchichtVon(q && q.mappe, s0);
   // Schicht-Chat (heute-*.png « 3 ») : les non-lus du fil de CETTE Schicht, comme la pastille Team les compte
   // (useMaBaustellen + useSchichtUnread) ; en vue empruntée (nurLesen), rien n'est lu.
   const baustellenFaeden = useMaBaustellen(daten, name);

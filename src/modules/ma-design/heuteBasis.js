@@ -48,8 +48,8 @@ export function heuteBasis({ lage = null, n = null, zurUnterschrift = null, lnFe
       // `seit` : la date que la ligne montre (A 08:54Z, « le plus ancien d'abord » dans aufgabenQuellen).
       sub: [bsKurz(l0.baustelle), wann, l.length > 1 ? `+${l.length - 1} ${tt("weitere")}` : null].filter(Boolean).join(" · "), seit: l0.datum || null, tuer: onPlan });
   }
-  if (hHeute && hHeute.kompass && hHeute.kompass.gelesen) for (const p of hHeute.kompass.punkte.slice(0, 3)) tun.push({ id: "k-" + p.id, verb: p.text || "", sub: p.baustelle || "", tuer: onPlan });
-  if (hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && hMonat.nachweise.liste.length) {
+  if (hHeute && hHeute.kompass && hHeute.kompass.gelesen && Array.isArray(hHeute.kompass.punkte)) for (const p of hHeute.kompass.punkte.slice(0, 3)) tun.push({ id: "k-" + p.id, verb: p.text || "", sub: p.baustelle || "", tuer: onPlan });
+  if (hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && Array.isArray(hMonat.nachweise.liste) && hMonat.nachweise.liste.length) {   // revue 11.11 : lu sans liste → pas de ligne, pas d'exception
     const l = hMonat.nachweise.liste; const d0 = l[0] && l[0].stueck ? l[0].stueck : {};
     tun.push({ id: "nachweise", verb: l.length === 1 ? "Nachweis erneuern" : "Nachweise erneuern", zahl: l.length > 1 ? l.length : null,
       sub: [d0.name, d0.gueltigBis ? `${tt("gültig bis")} ${/^\d{4}-\d{2}-\d{2}/.test(d0.gueltigBis) ? `${d0.gueltigBis.slice(8, 10)}.${d0.gueltigBis.slice(5, 7)}.${d0.gueltigBis.slice(0, 4)}` : d0.gueltigBis}` : null].filter(Boolean).join(" · "), tuer: typeof onDimension === "function" ? () => onDimension("vorschau") : null });
