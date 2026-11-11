@@ -175,6 +175,51 @@
       "trigger:app_state.trg_17_unterkunft_monat_garde",
       "trigger:dokumente_wache_probe.probe_trg_17_unterkunft_monat_garde"
     ],
+    "20261111421700": [
+      "koerper:akten_zeilen_setzen(p_key text, p_aenderungen jsonb)",
+      "koerper:dossiers_zeilen_setzen(p_key text, p_aenderungen jsonb)"
+    ],
+    "20261111421800": [
+      "funktion:sakra_schreiben_fest_an()",
+      "koerper:sakra_schreiben_fest_an()",
+      "policy:sakra_kanal_lesungen.sakra_kanal_lesungen_eigene",
+      "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_insert"
+    ],
+    "20261111421900": [
+      "koerper:dokumente_offene_pflicht_zaehlen()"
+    ],
+    "20261111421910": [
+      "koerper:app_state_datei_gesundheit(p_key text)",
+      "koerper:app_state_datei_urteil(p_key text)"
+    ],
+    "20261111421920": [
+      "constraint:app_state_datei_segmente.app_state_datei_segmente_pkey",
+      "funktion:app_state_datei_kommt_vor(p_quelle text, p_id text)",
+      "funktion:app_state_datei_segmente_trg()",
+      "funktion:app_state_datei_vorkommen_bauen(p_key text)",
+      "index:app_state_datei_segmente_pkey",
+      "koerper:app_state_datei_kommt_vor(p_quelle text, p_id text)",
+      "koerper:app_state_datei_segmente_trg()",
+      "koerper:app_state_datei_vorkommen_bauen(p_key text)",
+      "recht:app_state_datei_segmente anon",
+      "recht:app_state_datei_segmente authenticated",
+      "recht:app_state_datei_segmente service_role",
+      "spalte:app_state_datei_segmente.laenge",
+      "spalte:app_state_datei_segmente.segmente",
+      "spalte:app_state_datei_segmente.version",
+      "tabelle:app_state_datei_segmente",
+      "trigger:app_state.trg_99_app_state_datei_vorkommen"
+    ],
+    "20261111421930": [
+      "koerper:ln_erfassen(p_quelle ln_quelle, p_datei_id uuid, p_mitarbeiter_id uuid, p_request_id text)"
+    ],
+    "20261111421940": [
+      "funktion:app_state_datei_kommt_vor_wert(p_quelle text, p_id text)",
+      "koerper:app_state_datei_kommt_vor_wert(p_quelle text, p_id text)",
+      "koerper:app_state_ma_lese_datei(p_key text)",
+      "spalte:app_state_datei_segmente.echappements",
+      "spalte:app_state_datei_segmente.json_ok"
+    ],
     "20261111423000": [
       "koerper:team_namen_lesen(p_quelle text, p_gruppe uuid)"
     ],
@@ -234,6 +279,35 @@
     ],
     "20261111423300": [
       "koerper:dispo_gruppe_seit_lesen(p_seit timestamp with time zone)"
+    ],
+    "20261111423400": [
+      "funktion:nachrichten_teilnahme_ids()",
+      "koerper:nachrichten_teilnahme_ids()",
+      "policy:nachrichten.nachrichten_select"
+    ],
+    "20261111423410": [
+      "funktion:dispo_gruppe_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "funktion:team_alle_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "funktion:team_anforderungen_lesen_seite(p_mit_zurueckgezogenen boolean, p_nach timestamp with time zone, p_nach_id text, p_anzahl integer)",
+      "funktion:team_gruppe_lesen_seite(p_gruppe uuid, p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "funktion:team_tausch_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "index:team_tausch_erstellt",
+      "koerper:dispo_gruppe_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "koerper:team_alle_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "koerper:team_anforderungen_lesen_seite(p_mit_zurueckgezogenen boolean, p_nach timestamp with time zone, p_nach_id text, p_anzahl integer)",
+      "koerper:team_gruppe_lesen_seite(p_gruppe uuid, p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+      "koerper:team_tausch_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)"
+    ],
+    "20261111423420": [
+      "funktion:dispo_gruppe_reagieren(p_id text, p_emoji text, p_an boolean)",
+      "funktion:dispo_nachricht_grenze_an()",
+      "funktion:dispo_nachricht_grenze_pruefen(p_msg jsonb)",
+      "koerper:dispo_gruppe_reagieren(p_id text, p_emoji text, p_an boolean)",
+      "koerper:dispo_nachricht_grenze_an()",
+      "koerper:dispo_nachricht_grenze_pruefen(p_msg jsonb)",
+      "koerper:dispo_nachricht_senden(p_msg jsonb)",
+      "spalte:app_state_datei_segmente.am",
+      "spalte:app_state_datei_segmente.quelle"
     ],
     "20261111424000": [
       "funktion:konto_gueltig()",
