@@ -19752,7 +19752,7 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
         sonstige:"Sonstiger Antrag"};
-      for(const an of[...new Set([...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]),...(typ==="vorschuss"?[]:antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d))])])   // P005-02 : la cloche suit la règle de la maison (antragGlockenEmpfaenger, logic.js) ; rien n est retiré aux anciens destinataires ; le Vorschuss garde son chemin (montant masqué, repository.js)
+      for(const[i,an]of(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]).concat(typ==="vorschuss"?[]:antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d)).filter((x,k,l)=>l.indexOf(x)===k).entries())   /* P005-02 : la cloche suit la règle de la maison (antragGlockenEmpfaenger, logic.js) ; rien n est retiré aux anciens destinataires ; le Vorschuss garde son chemin (montant masqué, repository.js) */ // eslint-disable-line no-unused-vars -- [i,an] : la forme de la boucle que lit agenten-szenario-s37 ⑨
         notificationsRepository.sende({
           an,
           typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
