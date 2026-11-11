@@ -146,6 +146,9 @@
       "koerper:app_state_eigen_lesen_ohne(p_spec jsonb, p_wert jsonb, p_roh jsonb)",
       "koerper:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean)",
       "koerper:app_state_spec_recht(p_recht text)"
+    ],
+    "20261111419500": [
+      "koerper:app_state_ma_antraege_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)"
     ]
   }
 }

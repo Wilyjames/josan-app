@@ -78,10 +78,12 @@ POUR WILFRID : la bascule de chaque interrupteur et la pose des migrations.
 
 ## Relecture du 11.11 (M1.lot-l1 / M1.lot-l2)
 
-- F-L2-2 (NON corrigé, à décider — détail dans `docs/LOT-L-RELECTURE-L2-1111.md`) : `app_state_eigen_lesen('state:antraege')`
-  rend à un Mitarbeiter homonyme le `detail` des demandes de l'autre (AU comprise), interrupteur `datei_name_eindeutig`
-  AUS comme EIN ; `…1940` ferme le fichier, pas la ligne. Correction = fichier NEUF (plage 20261111410000–419999),
-  derrière le même interrupteur ; par analogie avec la décision n°5 (repli par nom) : à faire.
+- F-L2-2 — CORRIGÉ par `20261111419500` (fichier neuf), derrière `read_from.antraege_eigen_strikt` (AUS). Tranché par
+  M1.chef-lots (PROTOCOLE §5, par analogie avec la décision n°18) : à EIN, « la mienne » = `maId` seul, plus le nom.
+  Le lieu exact : le projecteur MA `app_state_ma_antraege_sicht` (branche « maId vide et même nom ») — pas
+  `app_state_eigen_lesen_ohne` : les demandes qui portent un `maId` étaient déjà fermées à l'homonyme. Interrupteur
+  propre (et non `datei_name_eindeutig`) : EIN retire aussi à l'auteur sa propre demande ancienne sans `maId` ;
+  décision du propriétaire, requête « avant EIN » au runbook. Banc l16 : rouge avant 3/6, vert après 7/7.
 - `…1500` : la sonde `dokumente_wache_probe` est réalignée par la migration elle-même (défaut trouvé au banc entier,
   `lauf4/wache-sonden-t26` ③, corrigé en place avant toute pose).
 - Hors périmètre, constaté par M1.lot-l2 : `dokument_status_wert` compte encore depuis `current_date` (UTC).

@@ -26,6 +26,7 @@ Staging → Migrationen Produktion, in Nummernfolge. Der Client ändert sich nic
 | `20261111111950` | Stunden-Schlüssel (`state:ist`, `wa`, `conf`, `conf2`, `durchfuehrung`, `anwesen`): `plan.write` zählt nur noch mit `plan.anlegen` (P082-1) — hinter Schalter `stunden_ohne_plan_write` | ja | `app_state_dispo_schreib_urteil` aus `20261103180000` neu einspielen. `…1950` trägt den Entscheid Nr. 18 selbst (gleiche Funktion wie `…1960`, Byte für Byte) |
 | `20261111111960` | Folge zu `…1950` (Entscheid Nr. 18): bei EIN behält der LN-Manager das Schreiben von `state:wa` (`plan.write` zählt dort weiter mit `schreiben.ln`) — derselbe Schalter `stunden_ohne_plan_write` | ja | `…1960` bekräftigt den Entscheid nur; die Reihenfolge zwischen `…1950` und `…1960` hat keine Wirkung mehr. Rückweg wie `…1950` |
 | `20261111111970` | `state:antraege`: `antraege.daten_lesen` zählt nur noch zusammen mit `schreiben.antraege` (P085-3) — hinter Schalter `antraege_daten_nur_ansicht` | ja | `app_state_eigen_ohne` / `app_state_eigen_lesen_ohne` aus ihrem vorigen Stand neu einspielen, `app_state_spec_recht` löschen |
+| `20261111419500` | `state:antraege`, Mitarbeiter-Sicht (`app_state_ma_antraege_sicht`): ein Antrag OHNE `maId` gehört nicht mehr dem, der den gleichen Namen trägt (F-L2-2, Namensvetter) — hinter Schalter `antraege_eigen_strikt`. Garde: ersetzt nur den Produktions-Körper (Manifest `fa943865…`), sonst bricht die Migration ab | nein — Schalter | den Block `app_state_ma_antraege_sicht` aus `20261103172100` neu einspielen (oder Schalter entfernen: AUS = Körper von vorher) |
 
 ## Schalter `ln_einreichen_streng` (AUS = Standard, kein Eintrag)
 
@@ -231,4 +232,27 @@ Vor EIN prüfen (lesend): wer verliert die volle Liste?
 ```sql
 select rolle from public.role_permissions where permission = 'antraege.daten_lesen'
 except select rolle from public.role_permissions where permission = 'schreiben.antraege';
+```
+
+## Schalter `antraege_eigen_strikt` (AUS = Standard) — F-L2-2
+
+Vom Chef des Loses entschieden als « lot_l.antraege_eigen_strikt » ; abgelegt wie die übrigen Schalter des Loses unter `app_config` `read_from`.
+
+AUS: wie heute — ein Antrag ohne `maId` gehört in der Mitarbeiter-Sicht jedem, der den gleichen Namen trägt: ein Namensvetter liest `detail`, `grund`, die AU-Datei des anderen (Bank l16 ①).
+EIN: « mein Antrag » = `maId` gleich der eigenen Akte (`app_state_ma_akte`), nicht mehr der Name. Die Team-Sicht (Abwesenheit: id, name, maId, von, bis, status, `typ: abwesend`) bleibt unverändert.
+Wirkung bei EIN (Einschränkung, Entscheid des Inhabers): ein Mitarbeiter liest seinen EIGENEN alten Antrag ohne `maId` nicht mehr ganz (höchstens die Abwesenheit, wenn er im Team des Tages steht), bis die `maId` nachgetragen ist (Bank l16 ④). `datei_name_eindeutig` allein schließt die Zeile nicht (nur die Datei; Bank l16 ⑤).
+
+```sql
+insert into public.app_config (key, value) values ('read_from', '{"antraege_eigen_strikt": "ein"}')
+on conflict (key) do update set value = public.app_config.value || excluded.value;
+-- zurück:
+update public.app_config set value = value - 'antraege_eigen_strikt' where key = 'read_from';
+```
+
+Vor EIN prüfen (lesend, nur Zahlen): wie viele Anträge tragen keine `maId`?
+
+```sql
+select count(*) ohne_maid, count(*) filter (where e ? 'typ' and e ->> 'typ' = 'krank') davon_krank
+  from public.app_state a, jsonb_array_elements(case when jsonb_typeof(a.value::jsonb) = 'array' then a.value::jsonb else '[]' end) e
+ where a.key = 'state:antraege' and btrim(coalesce(e ->> 'maId', '')) = '';
 ```
