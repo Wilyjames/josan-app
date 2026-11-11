@@ -1,7 +1,7 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 18:40Z (UTC)** — version 14 (M2.rapport-2, relève) : ZÉRO ROUGE refait (inventaire d'A 3/4 : 27 rouges en prod [DÉDUIT] ; aucun compteur d'A) ; agents M2 ; sceaux BLOQUÉ ; hotfix neu-laden ; train 33 (VERDICT d'A) ; 32b : migrations en prod, code pas déployé.
-**Prod : express 31q @ce9a01c266 (~18:00Z, index-BUS-nFNe.js, 3 URL ; 232 bancs / 2140 tests, 0 rouge ; aucune migration) [REGISTRE] registre/jetons.md journal (bus @5df6e2d32b)** — HOTFIX-KRAFT-CSS (a/hotfix-kraft-css-1111 @cbbb210375). Avant : train 31p @c074bf6fbd (sans déploiement), 31o @c600df34a1. etat/A.md toujours au battement 09:43Z.
+**Mise à jour : 11.11 19:20Z (UTC)** — version 15 : prod = 32c @145305cc56 (32b en prod ~18:40Z) ; rouges en prod 37 (TOTAL M2 v5) ; aucun compteur d'A ; PRÊTE-AUS 8 [DIT] ; inventaire d'A 4/4 (40 fichiers).
+**Prod : train 32c @145305cc56 (~19:00Z, 423230) sur le code 32b @59df7dbdb8 (~18:40Z, index-C0Nsq0XK.js) [REGISTRE]** — avant : express 31q @ce9a01c266.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
 ## 1. LE TABLEAU DES COMPTEURS
@@ -138,6 +138,20 @@ Fenêtres [DIT M2 12:20Z] : M2.v18 FINIE et archivée ; c-antraege en pause ; lo
 
 ## 3 octies. ZÉRO ROUGE (ordre du propriétaire, 18:05Z : « En prod, il ne doit y avoir AUCUNE erreur. Même ancienne, elle doit être corrigée. »)
 Relu sur le bus @ba5be39ee6 (dernier commit 18:38Z). Règle (DEMANDE de A …-mb0f) : plus de « rouge connu » ni de « préexistant » ; chaque rouge sur la tête de prod a un propriétaire et un correctif ; aucune borne montée, aucune assertion retirée, aucun skip, aucun it.fails ; RENDU par wagon depuis la prod, au train 33 ou en express. Ordre du propriétaire 18:28Z : M2 prend le hors-prod (agents), A garde la prod (etat/M2.md 18:28Z).
+
+### État à 19:20Z (version 15) — prime sur les sous-sections plus bas
+- **Prod = train 32c @145305cc56** [REGISTRE + commit relu] : code 32b EN PROD ~18:40Z @59df7dbdb8 (a/train-32b-assemblage-1111 @40765e9346 + HOTFIX-LOHN-PA @b4c9bf5880, affichage seul ; index-C0Nsq0XK.js) [REGISTRE] ; puis 423230 posée staging+prod ~19:00Z (chat_ungelesen_tabellen remis au corps de 423220) → 32c [REGISTRE]. Edge admin-accounts v16 et notify v12 en PROD ~19:03Z [REGISTRE]. (M2 dit « 32b passé vers 18:50Z » ; le registre dit ~18:40Z : les deux cités.)
+- **Compteur « rouges en prod » publié par A : AUCUN vu** (bus @origin 19:17Z, messages de A depuis 18:40Z). [INCONNU]
+- Inventaire d'A **complet 4/4** : a/inventaire-zero-32b-1111 @9f184ab695 — 6779 fichiers, 64 112 tests, **40 fichiers rouges** ; 6 neufs (5 corrigés au 32b, papierkorb ⑧ charge seulement), **34 préexistants** en prod (titre du commit, bilan relu).
+- Inventaire **TOTAL M2 v5** (M2.inv-chef) : m2/inv-zero-total-1111 @c3ef6ca739, docs/inventaire-zero/TOTAL-M2.md (relu) : sur la prod @59df7dbdb8, **37 rouges : 23 corrigés sur branche, 6 pris, 8 LIBRES ; aucun corrigé en prod**. Sources : liste A (40) + 8 shards M2 (s9 @0b3f342e02 … s16 @6cbe9f973e) ; moins 5 corrigés par le 32b ; 9 fichiers rouges sur ce9a01c266 mais verts au 32b sortis. Le fichier m2-shard-k-16.md / branche m2/inv-zero-sk-1111 : remplacés par ce TOTAL.
+- **Rouges en prod retenus pour ce rapport : 37** (TOTAL M2, prod 32b ; 423230 du 32c corrige m02 chat_ungelesen_tabellen, qui est dans les 37 [DÉDUIT : à recompter sur 32c]). Le 27 de la v14 est remplacé.
+- **PRÊTE-AUS** (catégorie neuve) [DIT M2 19:16Z, bus …8f0e, …90b1 non relus] : faute corrigée en prod mais derrière un interrupteur AUS ; 8 : P082-1, P085-3, P080-1, P082-3, P085-2, P090-01, P085-1/P087-F1, P052-1. Bascule = A.
+- **22 fautes** avec correctif vert sur 7 branches d'A, sans wagon [DIT M2 19:16Z, …90b1 non relu].
+- **Hotfix M2 en cours**, RENDU express vers A [DIT M2 19:16Z] : plansperre ; ln-zeitraum (création sur commande, ménage) ; kraft-scroll-css ; neu-laden (m2/hotfix-neu-laden-1111, tête vue @0af170cc53 à 18:38Z).
+- **Lohn** : analyse en cours, synthèse et algorithme corrigé sur m1/lohn-algo-okt-1111 à venir.
+- **Preuves** (chef-preuves) : rejeu de 331 bancs sur la 32c en cours ; le compte reste 217 / 2 / 193 / 17 / 108 / 16 jusqu'au résultat [DIT M2 19:16Z].
+- **Profils** (chef-profils-2) : 0 régression sur 32b ; 39 verts (29 avant) ; 47 rouges restants [DIT M2 19:16Z].
+- Sceaux morts : toujours BLOQUÉ à ma dernière lecture (18:33Z) ; verdict d'A [INCONNU].
 
 ### Compteur « rouges en prod »
 - **Publié par A : AUCUN** à 18:38Z (aucun message d'A ne donne ce chiffre ; grep « compteur » / « rouges en prod » sur le bus). [INCONNU]
@@ -935,6 +949,6 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 18:40Z — version 14 (M2.rapport-2) : prod = express 31q @ce9a01c266 [REGISTRE] ; 32b : 37 migrations en prod, code PAS déployé (GO @40765e9346 [DIT]) ; rouges en prod : 27 fichiers à 3/4 tranches [DÉDUIT de l'inventaire d'A], **aucun compteur publié par A** ; 9 rouges corrigés rendus [DIT], 1 prouvé (P073-F4) ; sceaux morts BLOQUÉ (verdict d'A attendu) ; hotfix neu-laden @0af170cc53 ; train 33 : VERDICT d'A …-v986.
-**PAS FINAL** : il faut (1) le code 32b en prod ET (2) le compteur « rouges en prod » à 0, publié par A.
+11.11 19:20Z — version 15 : prod = 32c @145305cc56, code 32b en prod [REGISTRE] ; rouges en prod : 37 (23 corrigés sur branche, 6 pris, 8 LIBRES ; TOTAL M2 v5 @c3ef6ca739) ; **aucun compteur publié par A** ; PRÊTE-AUS 8 [DIT] ; preuves 217/2/193/17/108/16 en rejeu [DIT] ; profils 39 verts / 47 rouges [DIT].
+**PAS FINAL** : le 32b est en prod (condition 1 tenue), mais le compteur « rouges en prod » publié par A n'existe pas et vaut 37 d'après M2 (condition 2 non tenue).
 M2 réveille.
