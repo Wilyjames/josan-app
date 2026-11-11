@@ -91,7 +91,7 @@ describe("④ une seule nuit se dit « 1 Nacht »", () => {
   });
 });
 
-describe("⑤ la cloche du besoin : un seul se dit au singulier (le serveur suit : migration 20261111246000)", () => {
+describe("⑤ la cloche du besoin : un seul se dit au singulier (le serveur suit : migration 20261111305000)", () => {
   it("« 1 Person mit Bedarf », « 2 Personen mit Bedarf »", async () => {
     const { bedarfGlocken } = await import("../glocken.js");
     const text = (n) => bedarfGlocken({ planEintraege: { "Mannheim Hbf": Array.from({ length: n }, (_, i) => ({ name: "P" + i, start: "10115 Berlin" })) },

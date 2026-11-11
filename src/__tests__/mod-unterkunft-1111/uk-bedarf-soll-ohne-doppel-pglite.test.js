@@ -1,6 +1,6 @@
 // ============================================================
 //  11.11.2026 · MOD-UNTERKUNFT-1111 — la règle serveur « Unterkunft-Bedarf offen »
-//  (migration 20261111246000_uk_bedarf_soll_ohne_doppel.sql) suit le navigateur
+//  (migration 20261111305000_uk_bedarf_soll_ohne_doppel.sql) suit le navigateur
 //  sur les deux fautes corrigées par l'audit. PGlite, TOUTES les migrations,
 //  DONNÉES INVENTÉES, aucune base réelle.
 //   ① AVANT (la règle de 20261108250800 seule) : deux copies identiques d'une
@@ -26,7 +26,7 @@ import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { unpackWeek } from "../../lib/woche.js";
 import { isoDay } from "../../lib/dates.js";
 
-const NEU = "20261111246000_uk_bedarf_soll_ohne_doppel.sql";
+const NEU = "20261111305000_uk_bedarf_soll_ohne_doppel.sql";
 const HEUTE = isoDay(new Date());
 const tagPlus = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return isoDay(d); };
 const montagVon = (iso) => { const d = new Date(iso + "T12:00:00"); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return isoDay(d); };
