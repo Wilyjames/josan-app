@@ -28,13 +28,12 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
 import { siehtAltAntrag, kannBearbeiten, antragWartetAufEntscheidung, antragOffen } from "../../modules/antraege/logic.js";
 import { abwesenheitUnentschieden } from "../../modules/abwesenheit/logic.js";
 import { vorStichtag } from "../../modules/notifications/stichtag.js";
 import { dispoErledigen } from "../../lib/smart/startTag.js";
 
-const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
+const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
 const ZEILE = APP.find((l) => /^\s*(const sonstige\w*=[^;]*;\s*)?const openA=/.test(l) || /^\s*const openA=/.test(l));
 
 /** Joue la ligne de la coque qui calcule `openA`, pour ce profil et ce monde. */

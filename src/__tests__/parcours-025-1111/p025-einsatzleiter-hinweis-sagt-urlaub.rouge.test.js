@@ -17,11 +17,10 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
-import path from "node:path";
 import { kannBearbeiten, nurUrlaubKrank } from "../../modules/antraege/logic.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 
-const APP = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8").split("\n");
+const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8").split("\n");
 /** La phrase rendue sous `limited&&darfEntscheiden("krank")` dans l'écran Anträge. */
 function hinweis() {
   const z = APP.find((l) => l.includes('limited&&darfEntscheiden("krank")&&<div className="hint"'));
