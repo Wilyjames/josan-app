@@ -87,3 +87,19 @@ export function merkLesen(speicher = (typeof localStorage !== "undefined" ? loca
 export function merkSchreiben(stand, speicher = (typeof localStorage !== "undefined" ? localStorage : null)) {
   try { if (speicher) speicher.setItem(MERK_KEY, JSON.stringify(merkNormal(stand))); } catch { /* navigation privée */ }
 }
+
+/**
+ *  P040-01 (11.11.2026, l-revue-d) — CE QUE LE PROFIL CHOISI PEUT VOIR. Les listes sont rangées par
+ *  COMPTE (geraete-konto.js `merkSpeicher`), pas par profil : après « Profil wechseln », un favori de
+ *  l'autre profil restait au menu et à la loupe, et le tap était refusé et tracé (règle du 27.10 :
+ *  « kein sichtbarer Menüpunkt ohne Recht »). Ici on CACHE sans effacer : la liste rangée ne change
+ *  pas, le favori revient avec le profil qui l'a posé. L'écran se juge par le PREMIER segment de
+ *  l'adresse (celui d'`adresseLesen`, relu ici : ce fichier ne dépend d'aucun module, banc N4).
+ *  Ce n'est pas un droit : `go` reste le seul juge.
+ */
+export function merkSichtbar(stand, allow) {
+  const s = merkNormal(stand);
+  const a = new Set(Array.isArray(allow) ? allow.map(String) : []);
+  const darf = (x) => a.has(String(x.pfad).split(/[?#]/)[0].split("/").filter(Boolean)[0] || "");
+  return { zuletzt: s.zuletzt.filter(darf), favoriten: s.favoriten.filter(darf) };
+}

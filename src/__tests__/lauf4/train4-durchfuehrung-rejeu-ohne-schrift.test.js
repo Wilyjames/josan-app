@@ -24,7 +24,7 @@
 //  (korrekturKontext) juge donc AVANT la reconnaissance du no-op : refus ou
 //  porte de service motivée, même pour une répétition.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect } from "vitest";
 import { durchfuehrungRepository } from "../../modules/durchfuehrung/repository.js";
 import { abschlussRepository } from "../../modules/abschluss/repository.js";
 import { verlaufListe } from "../../lib/verlauf.js";
