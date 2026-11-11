@@ -28,7 +28,7 @@ export default function FahrtenWahl({ tage = [], bisSchichtId, wegeJe = {}, betr
           <div key={s.schichtId} className={"kfs-schicht" + (on ? " on" : "")}>
             <button type="button" className="kfs-sm" style={{ flex: 1, textAlign: "left", background: "none", border: 0, padding: 0 }}
               aria-pressed={on} onClick={() => onChange({ bisSchichtId: s.schichtId })}>
-              <b>{DAYS[s.tag] || ""}</b><span>{dateLabel(s.datum)}{s.uhrzeit ? ` · ${s.uhrzeit}` : ""}</span>
+              <b>{DAYS[s.tag] ? tt(DAYS[s.tag]) : ""}</b><span>{dateLabel(s.datum)}{s.uhrzeit ? ` · ${s.uhrzeit}` : ""}</span>
             </button>
             {on && (
               <span role="group" aria-label={tt("Fahrten an diesem Tag")} style={{ display: "flex", gap: 6, alignItems: "center" }}>

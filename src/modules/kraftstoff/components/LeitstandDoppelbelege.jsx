@@ -47,7 +47,7 @@ export default function LeitstandDoppelbelege({ wer = "", drole, schreibRechte =
         bearbeiter: wer, rolle: drole, schreibRechte });
       toast && toast(tt("Zweitbeleg freigegeben — der Absender kann erneut senden"));
       fertig();
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(e.message, "err"); fertig(); }
     finally { setBusy((b) => (b === v.id ? null : b)); }
   };
   const verwerfen = async (v) => {
@@ -63,7 +63,7 @@ export default function LeitstandDoppelbelege({ wer = "", drole, schreibRechte =
         bearbeiter: wer, rolle: drole, schreibRechte });
       toast && toast(tt("Doppelter Beleg verworfen"));
       fertig();
-    } catch (e) { toast && toast(e.message, "err"); }
+    } catch (e) { toast && toast(e.message, "err"); fertig(); }
     finally { setBusy((b) => (b === v.id ? null : b)); }
   };
   return (
