@@ -20,4 +20,4 @@
 Aucun (poste sans code).
 
 ## POINT D'ARRÊT
-File v1 envoyée au chef et à A.t31. Suite : mesurer a/l-pdf-1111 et a/l-p098-1111, guetter les RENDU de M1.t-dispoteam et de A.u-styles (express 30b, en tête), remesurer tout dès que la tête de `coord/train-ecrans-5` change.
+File envoyée au chef et à A.t31 ; depuis 04:10Z je relève aussi la boîte de A (délégation relayée par le chef) : mesure contre a/train-31-assemblage-1111, accusé au nom de A pour les seuls wagons, état publié. Suite : chaque nouveau RENDU wagon de la boîte de A ; wagon de A.q-liens (LIENS-LAUF-4.json compact) à fondre en premier dans son train, avec la liste des wagons qui touchent LIENS-LAUF-4.json ou liens.mjs ; remesure à chaque nouvelle tête d'assemblage.

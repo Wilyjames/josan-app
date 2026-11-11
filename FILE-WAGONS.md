@@ -110,3 +110,41 @@ a/l-pdf-1111 @afd6929f8 (P048-3) · a/l-p098-1111 @f77f00f1d7 (P098-5) — au pr
 | 04:05Z | a/l-woche-1111 (P032-4) | 66fcb54adf, hash rendu (tête +1 non rendue) | 0/3 | 0 | 3 (2) | — | — | **PRÊT au hash rendu** |
 | 04:05Z | a/l-horsligne-1111 | 854eb12723 TÊTE | 0/7 | 0 | 9 (8) | — | — | **PRÊT** |
 a/l-p083-1111 @8a9a77bd6f (wagon 2) contient le wagon 1 412fc9b7d8 ; a/l-horsligne-1111 @854eb12723 (wagon 2) contient le wagon 1 8cdf54e2f6 : fondre le wagon 2 seul, à la place du 1 dans l'ordre du §1.2. Ces RENDU sont adressés à A.chef-lib ; ils entrent au train quand il les rend à A.
+
+## 8. BOÎTE DE A (délégation de A, 03:53Z) — mesuré à 04:10Z contre la tête d'assemblage du train 31 `a/train-31-assemblage-1111` @8429f3f0c2
+
+L'assemblage a déjà fondu 34 wagons du §1 (03:49Z) : les trois correctifs (fix-styles 8886bbb4b0, pas u-styles), lot-d, lot-m, lot-k, **lot-h**, et les revues TÊTE et « +n » sauf suche, matabbar, koordination, mab3, maheute, ma-profil. **À vérifier par A.t31** : lot-h e6b35ddcbc était classé CONFLIT (banc `einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js`) ; dans la fonte 82abeeead9 ce fichier vaut le côté de lot-h (blob 0f5a4091b3), donc les corrections du train 29 sur ce banc (7aedd11d5c, cfe42ddb4d) n'y sont plus — rejouer ce banc seul.
+
+Vérifié pour chaque ligne : hash ancêtre de la branche (25/25), aucune migration déjà posée modifiée (0), aucun fichier interdit (ORAKEL, WELT-DUMP, BEWEIS, drehbuch, JOURS-BANC, JOUBAR : 0), `wc -l` de l'arbre fusionné = 22520 / 21440 / 1901 (25/25), aucun des trois fichiers sensibles touché. Chaîne : les 23 prêts fondus l'un sur l'autre sur l'assemblage = 21 propres + 2 registre, 0 conflit de code.
+
+| message bus | wagon | hash rendu | auteur | +n | derrière/devant | merge-tree | conflits | fichiers (code) | migrations neuves | train | état |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| …cbpe | a/u-styles-hotfix-1111 | 6d5f61e32d | A.chef-uniques | 0 | 459/1 | 0 | — | 2 (2) | — | 30b EXPRESS | **PRÊT — EN TÊTE** |
+| …dbtm | a/rev-projekte-1111 | 9f392592fa | M1.c-projekte | 0 | 927/2 | 0 | — | 1 (0) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …3m0n | a/corr-verwaltung-1111 | d629466273 | M1.chef-revues | 2 | 950/31 | 0 | — | 29 (28) | — | 31 (ou 33 si fermé) | **PRÊT** au hash rendu |
+| …c8on | a/rev-dokumentation-1111 | c4415be2c0 | M1.c-projekte | 0 | 922/3 | 0 | — | 4 (2) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …7vhq | a/rev-dateien-1111 | 188a4bbf69 | M1.chef-revues | 0 | 943/3 | 0 | — | 7 (6) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …zksv | a/l-horsligne-1111 | 8cdf54e2f6 | A.chef-lib | 2 | 459/5 | 0 | — | 7 (6) | — | 31 (ou 33 si fermé) | **PRÊT** au hash rendu |
+| …cigo | a/l-p083-1111 | 8a9a77bd6f | A.chef-lib | 0 | 459/4 | 0 | — | 6 (5) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …akud | a/l-p028-1111 | d6c2ad9162 | A.chef-lib | 0 | 459/1 | 0 | — | 4 (3) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …mxmn | a/l-pdf-1111 | afd6929f85 | A.chef-lib | 0 | 459/1 | 0 | — | 3 (2) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …yu4b | a/l-p098-1111 | f77f00f1d7 | A.chef-lib | 0 | 459/2 | 0 | — | 3 (2) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …ms7l | a/rev-chat-1111 | 164fb234c4 | M1.t-chat | 0 | 950/26 | 1 | REGISTRE[CONTENU] src/modules/chat/components/AlleMitarbeiterKanal.jsx[CONTENU] | 55 (53) | 20261111208000 | exclu | **CONFLIT** |
+| …qj27 | a/rev-zeitbefund-1111 | 87a72c5384 | M1.c-zeit | 1 | 933/4 | 0 | — | 3 (2) | — | 31 (ou 33 si fermé) | **PRÊT** au hash rendu |
+| …p0sc | a/rev-statistik-1111 | 347b40470 | M1.c-stat | 0 | 914/7 | 1 | src/modules/dokumentation/__tests__/buecher.test.js[CONTENU] | 13 (12) | — | exclu | **CONFLIT** |
+| …99om | a/rev-abwesenheit-1111 | a9e0905ca9 | M1.c-zeit | 0 | 936/7 | 0 | — | 11 (10) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …vvqs | m1/c-kraft-1111 | 70847ab99a | M1.c-kraft | 0 | 950/1 | 0 | — | 11 (10) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …d7qg | m1/c-antraege-1111 | 1a7c31dcf5 | M1.c-antraege | 0 | 937/11 | 0 | — | 23 (22) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …d7qg | a/rev-bestaetigung-1111 | 931156d66d | M1.c-antraege | 0 | 932/1 | 0 | — | 1 (0) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …i0n6 | a/rev-fuhrpark-1111 | 0d1e9b4dda | M1.c-flotte | 0 | 921/2 | 1 | REGISTRE[CONTENU] | 2 (1) | — | 31 (ou 33 si fermé) | **PRÊT·R** |
+| …fca7 | a/rev-fahrgemeinschaft-1111 | 0fad43a98e | M1.c-flotte | 0 | 935/2 | 0 | — | 1 (0) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …81u2 | a/rev-components-1111 | b7218f2917 | M1.c-components | 1 | 904/8 | 0 | — | 12 (11) | — | 31 (ou 33 si fermé) | **PRÊT** au hash rendu |
+| …rbqk | a/rev-einsatzsteuerung-1111 | c517120a08 | M1.c-einsatz | 0 | 918/2 | 0 | — | 1 (0) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …o14g | a/rev-matabbar-1111 | 8ea868ba3b | M1.c-ma1 | 0 | 946/3 | 0 | — | 4 (3) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …n806 | a/rev-notifications-1111 | ae0164ec6a | M1.t-notif | 0 | 932/2 | 0 | — | 1 (0) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …e6ah | a/rev-mitteilungen-1111 | 787f0a1060 | M1.t-notif | 0 | 947/2 | 0 | — | 1 (0) | — | 31 (ou 33 si fermé) | **PRÊT** |
+| …bows | a/rev-ma-design-1111 | a1d601ee4c | M1.c-ma2 | 0 | 879/2 | 1 | REGISTRE[CONTENU] | 2 (1) | — | 31 (ou 33 si fermé) | **PRÊT·R** |
+
+Exclus, raison rendue à l'auteur par l'accusé : **rev-chat 164fb234c4** — `chat/components/AlleMitarbeiterKanal.jsx` (contenu) contre lot-m déjà fondu, + registre ; apporte la migration 20261111208000 (la même que rev-dispoteam). **rev-statistik 347b40470** — `dokumentation/__tests__/buecher.test.js` (contenu) contre rev-dokumentation 47a0441166 déjà fondu.
+Restent hors assemblage du §1 : u-styles 54810daad0 (fix-styles a été fondu à sa place ; u-styles le contient, se fond par-dessus), rev-suche 8430358de2, rev-koordination 70719f19d1 (R6), rev-mab3 e92fa6ee0a, rev-maheute 3de0eeec8b, rev-ma-profil c511ee53f5, rev-matabbar (rendu neuf 8ea868ba3b ci-dessus), lot-j, lot-l, lot-c, lot-g, rev-dispoteam, rev-mateam.
+Migrations à donner à A.mig : aucune NEUVE dans les 23 prêts de cette boîte (308000 de rev-fuhrpark et 306000/306100 de rev-ma-design sont déjà dans l'assemblage). Déjà dans l'assemblage par les fontes de 03:49Z : 104000, 104100, 104200 (lot-d), 301000 (lot-h), 310000 (rev-bestaetigung), 306000, 306100 (rev-ln), 309000 (rev-notation), 308000 (rev-fuhrpark), 303000 (rev-rechte) (relu par `git diff --diff-filter=A` candidate..assemblage : exactement ces 10).
