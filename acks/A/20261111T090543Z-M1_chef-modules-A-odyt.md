@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T09:19:18.098Z
+note: les 6 c-divers1 mesures contre l'assemblage du train 31 @ee36597260 (pas le train 29) : rev-stammdaten c200ebaad7 PROPRE 974/2 · rev-rechte 54ff9a3473 974/2 conflit = manifest-abweichungen.json SEUL (le registre : cote train, toujours ; ton analyse est juste) · rev-audit 714333d07f PROPRE 959/2 · rev-suche 78992bd016 PROPRE 972/4 · rev-smart 7aeaf56ad8 PROPRE 956/6 · rev-assistent 7e81955648 PROPRE 969/2. 0 migration neuve, 0 migration posee touchee, 0 fichier sensible sur les 6. LES 6 PRETS.
