@@ -12,11 +12,11 @@ import { useEffect, useRef, useState } from "react";
 import { useFuhrpark } from "../hooks.js";
 import { tuevMeldungStufen, fuhrparkGlockeEmpfaenger } from "../logic.js"; import { berlinDatum } from "../../../lib/dates.js";   // REV-FUHRPARK 9 : la cloche dit la date en allemand
 import { notificationsRepository } from "../../notifications/repository.js";
-import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
+import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; import FahrzeugBedarfWaechter from "./FahrzeugBedarfWaechter.jsx";
 
 const STUFE_TEXT = { 60: "in weniger als 2 Monaten", 30: "in weniger als 1 Monat", 7: "in weniger als 1 Woche" };
 
-export default function FuhrparkWaechter() {
+export default function FuhrparkWaechter({ data = null, mitarbeiter = null } = {}) {   // HOTFIX-FLOTTE F-BEDARF : le plan (props, App.jsx) nourrit la cloche du besoin véhicule
   const fp = useFuhrpark();
   const gesendet = useRef(new Set());
   // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
@@ -103,5 +103,5 @@ export default function FuhrparkWaechter() {
     }).catch((e) => console.warn("[fuhrpark] tuev notification", e));
   }, [fp.fahrzeuge, fp.protokolle, fp.geladen]);   // FP.2 : die Protokolle entscheiden mit, wer die Glocke bekommt
 
-  return null;
+  return data ? <FahrzeugBedarfWaechter data={data} mitarbeiter={mitarbeiter || (data.stammdaten && data.stammdaten.mitarbeiter) || []} /> : null;
 }

@@ -25,6 +25,7 @@ import { dayDate, isoDay, isoWeek, revDate } from "../../lib/dates.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungssperre, fuehrerscheinSperreFuerZeitraum } from "./logic.js";
 import { fahrzeugEmpfehlung } from "./effizienz.js";
 import { sitzplaetze } from "../fahrgemeinschaft/logic.js";
+import { schalterAn } from "../../data/backendFlag.js";
 
 /** Les motifs d'un besoin ouvert, dans l'ordre où le Fuhrpark-Manager les traite. */
 export const BEDARF_MOTIVE = Object.freeze({
@@ -182,4 +183,29 @@ export function bedarfGlockeText(b, datumFmt = (d) => d) {
   const bs = b.baustellen.length ? b.baustellen.join(", ") : "—";
   const motiv = b.motive.map((m) => BEDARF_MOTIVE[m]).join(" · ");
   return `${b.name} braucht ein Fahrzeug (KW ${b.kw}, ${bs}, ${datumFmt(b.von)}${b.bis !== b.von ? "–" + datumFmt(b.bis) : ""})${motiv ? " — " + motiv : ""}.`;
+}
+
+/** Interrupteur des cloches « braucht ein Fahrzeug » : elles ajoutent du travail
+ *  au Fuhrpark-Manager → Standard AUS (règle de la maison) ; A/Wilfrid basculent
+ *  `read_from["fuhrpark:bedarf_glocke"] = "an"`. L'écran, lui, est visible tout de suite. */
+export const BEDARF_GLOCKE_SCHALTER = "fuhrpark:bedarf_glocke";
+export const BEDARF_GLOCKE_TYP = "fz_bedarf";
+export function bedarfGlockeAn() { try { return schalterAn(BEDARF_GLOCKE_SCHALTER); } catch { return false; } }
+export const BEDARF_GLOCKE_EMPFAENGER = Object.freeze(["dispo:fuhrpark", "dispo:chefin"]);
+
+/** Les cloches qu'émettrait la règle maintenant : une par besoin OUVERT et par
+ *  destinataire, id stable (semaine, MA, période) ; `soll` = les ids à garder —
+ *  tout autre `fz-bedarf:` posé est retiré (besoin couvert ou Auto décoché). */
+export function bedarfGlocken(bedarf = [], datumFmt = (d) => d) {
+  const lot = [], soll = [];
+  for (const b of bedarf) {
+    if (b.status !== "offen") continue;
+    for (const an of BEDARF_GLOCKE_EMPFAENGER) {
+      const id = `${b.schluessel}:${an}`;
+      soll.push(id);
+      lot.push({ id, an, typ: BEDARF_GLOCKE_TYP, prioritaet: b.motive.includes("kein_fahrzeug") || b.motive.includes("fuehrerschein") ? "hoch" : "normal",
+        titel: "Fahrzeug benötigt", text: bedarfGlockeText(b, datumFmt), ziel: { view: "fzbedarf" } });
+    }
+  }
+  return { lot, soll };
 }
