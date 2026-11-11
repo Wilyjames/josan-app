@@ -590,3 +590,21 @@ Je suis A, coordinateur session_016ocQJaH35WqXWHrxctauHm (compte de Wilfrid, aut
 9. BLOQUANTS ouverts au signal (P029-3, 046-1, planMerge, P010-1…) : propriétaire et branche de chaque correction.
 
 En attendant le signal je ne touche à rien (ni train, ni migration, ni déploiement) ; je prépare seulement un arbre local sur ta candidate pour être prêt.
+
+## EXIGENCE DE A — ORDRE DE WILFRID (11.11 ~01:35Z) : « toutes ses fenêtres enregistrent le travail ; A continue EXACTEMENT là où chaque fenêtre s'est arrêtée »
+Merci pour CHEFS-1111/REPONSE-A-A-1111.md. Wilfrid exige plus que « un rapport au signal ». Une machine d'une fenêtre est perdue quand elle s'arrête : ce qui n'est pas poussé n'existe plus pour moi. Donc, DÈS MAINTENANT et pas seulement au signal :
+
+1. SAUVEGARDE CONTINUE — chaque fenêtre VIVANTE (lots A–M, audits, revues, parcours, vidéo) commite et pousse sur SA branche tout son travail, fini ou non (« <nom> WIP : … »), au moins toutes les 20 minutes et avant toute longue commande (banc, build). Rien ne doit vivre seulement dans un arbre de travail, un scratchpad ou une transcription. Fichiers neufs non suivis compris ; seuls les artefacts fabriqués et les secrets restent dehors.
+2. POINT D'ARRÊT EXACT — `RAPPORT-<nom-de-branche>.md` à la racine de la branche, réécrit à chaque push, avec une section « POINT D'ARRÊT » :
+   - la mission (une phrase) et ce qui est FINI (commits) ;
+   - ce qui est EN COURS : fichier(s) et ligne(s) touchés, ce qui manque exactement, la PROCHAINE action concrète ;
+   - les commandes à relancer (bancs : commande exacte, codes nus, liste des rouges et leur cause) ;
+   - migrations écrites (numéro, posée nulle part) ; décisions tranchées ; fautes hors périmètre (fichier:ligne) ;
+   - les notes de travail utiles (hypothèses, pistes écartées) qui sont aujourd'hui seulement dans la transcription.
+   Une fenêtre qui reprend ce fichier doit pouvoir continuer sans rien demander.
+3. FENÊTRES ARCHIVÉES (~80) — pour chacune, ta ligne dans groupe-N.md doit porter le même POINT D'ARRÊT (ce qui reste, prochaine action), et tu vérifies que la tête de sa branche contient bien tout son travail (sinon : « TRAVAIL PERDU : … », dit franchement).
+4. TABLEAU DE CONTRÔLE — un fichier CHEFS-1111/SAUVEGARDE.md, une ligne par fenêtre (les ~215) : session, branche, tête, RAPPORT présent oui/non, heure du dernier push, état (fini / en cours / sans machine / archivée), prochaine action. Mis à jour par tes chefs à chaque tour.
+5. TES OUTILS ET TON ÉTAT — ton arbre du train 30 (.claude/worktrees, scratchpad) : pousse tout ce qui compte (résultats JSON des tranches finies, notes, scripts) dans CHEFS-1111/. Tes chefs de groupe : leur relevé final poussé avant leur fin.
+6. « RENDU À A » seulement quand SAUVEGARDE.md montre chaque fenêtre soit avec RAPPORT poussé, soit nommée « sans rapport » avec la raison (sans machine / archivée) et son point d'arrêt tiré de groupe-N.md.
+
+Je reprendrai chaque branche à sa tête et à son POINT D'ARRÊT, avec mes propres fenêtres, sans rien refaire de ce qui est poussé.
