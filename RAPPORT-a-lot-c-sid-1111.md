@@ -1,18 +1,39 @@
 # LOT C — rapport d'avancement (branche a/lot-c-sid-1111)
 
-## REPRISE M2 (11.11, à partir de ~10:05Z) — en cours
-- 6262bd56d9 : fusion de origin/coord/train-ecrans-5 @fddbebab1e. Conflits : `src/styles.js` `.wm-zeit` → ligne du train (styles.js = train, 0 écart) ; manifeste → côté train + versions en attente du lot (104000, 107000, 208000, 306000, 306100) ; `db-manifest vergleich` → 0 écart (119 acceptés). SchichtDetail : les deux imports gardés (fusion auto). App.jsx 22520 · roles.js 1901 · styles.js 21440.
-- Les 12 rouges des tranches 1–3 rejoués SEULS sur 6262bd56d9 → code 1, 3 fichiers rouges :
-  - parcours-015-1111/tl-antraege-schirm (F5, F6) : rouge AUSSI sur la prod fddbebab1e → pas à moi.
-  - modules/chat/__tests__/komm-12-team-zitate ④ : vert sur la prod ; épingle de texte cassée par rev-dispoteam 10 (0a7da4798d, « Dringend » après l'id citée) fusionné ici → épingle suivie, commit suivant ; vert (6/6).
-  - lauf4/leser-anker-poser ⑬ : vert sur la prod ; artefact lauf4 généré (compte `data-anker` 3729 → 3725) : fichier généré du lauf4, NON pris ici → à régénérer par son propriétaire au train.
-  - les 9 autres : verts seuls.
+## REPRISE M2 (11.11, ~10:05Z → 12:45Z) — POINT D'ARRÊT en fin de section
+### Fait
+- 6262bd56d9 : fusion de origin/coord/train-ecrans-5 @fddbebab1e (merge). Conflits : `src/styles.js` `.wm-zeit` → ligne du train (styles.js identique au train) ; manifeste → côté train + versions en attente du lot (104000, 107000, 208000, 306000, 306100) ; `db-manifest vergleich` → 0 écart (119 acceptés). SchichtDetail : les deux imports gardés. App.jsx 22520 · roles.js 1901 · styles.js 21440. Lot C n'a rien écrit dans App.jsx, styles, lib.
+- komm-12 ④ : épingle suivie après rev-dispoteam 10 (0a7da4798d) — vert.
 - Banc P060-F4 écrit : `src/__tests__/parcours-060-1111/p060-f4-konto-toast.rouge.test.js` → tête 0 · App.jsx du train 1.
-- Tranche 4 (sur 4 cœurs) → 1 (9570 tests, 7 rouges, 5 fichiers) : audit-knopf-ohne-grund (App.jsx:15291, :19303), lauf4/heritage ⑤ (rev-ln-1111/n15), lauf4/liens ⑦⑧⑨, rechte/rollen-inventar-wache (App.jsx:9858), lib/wache1-jede-tabelle-sagt-ihre-klasse. Comparaison à la prod : À FAIRE.
-- Tranche 5 → 1 (10131 tests, 6 rouges, 5 fichiers) : design-0311/lage-real, lot-c-app-1111/p032-4-ohne-ln-eine-zahl.rouge (ATTENDU : patch chez A), mod-rev-ma-design-1111/p002-ist-formular-schliesst (navigateur : import dynamique), v10.loi (document calculé dérivé), modules/abwesenheit/audit-0911-entscheiden-fehlt-wird-gesagt. Comparaison à la prod : À FAIRE.
-- Tranche 6 : en cours. eslint, build : pas encore joués.
-- Reçu non traité (fichier gelé Lot C, src/modules/lohn/klaerung.js) : PR-gf-c-09 (:524/:598), PR-lohn-c-04 MAJEUR (:702), PR-lohn-c-03 (:593) de M1.c-lohn1.
-- Note M2 10:54Z : un rouge dû seulement à la migration 420400 (chez A) se note « rouge dû à 420400, chez A » ; jugement sur la prod fddbebab1e.
+- `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` régénéré (`node scripts/v10/loi/wortlaut-abdeckung.mjs`) → v10.loi vert.
+- `_app.js` : deux directives eslint inutiles retirées.
+
+### Bancs joués (codes nus) — tête de cette section
+- Tranches 1–3 (avant) : 1/1/1 ; leurs 12 rouges rejoués seuls → 9 verts ; komm-12 corrigé ; restent tl-antraege-schirm (rouge AUSSI en prod → pas à moi) et lauf4/leser-anker-poser ⑬ (artefact lauf4 généré, non pris).
+- Tranches 4 / 5 / 6 (`--shard=i/6 --maxWorkers=4`) : 1 / 1 / 1. Rouges rejoués seuls, tête vs prod fddbebab1e (prod : seul rollen-inventar-wache rouge, pour koordination/logic.js:1575) :
+  | banc | tête | cause | à qui |
+  |---|---|---|---|
+  | audit-knopf-ohne-grund | rouge | App.jsx:15291 (5f85edb699), :19303 (9a26aa6b33) sans `title` | A (App.jsx) |
+  | design-0311/lage-real ⑤ | rouge | `<LageSchirm` : `erledigen={dispoErledigen(…)}` attendu | A (App.jsx) |
+  | abwesenheit/audit-0911 ② | rouge | ligne `const tor=await abwesenheitTor.entscheiden(` absente/changée | A (App.jsx) |
+  | rechte/rollen-inventar-wache | rouge (prod aussi) | en plus ici : App.jsx:9858 `drole!=="material"` (d63e61ac0c, P081-1) | A (App.jsx) |
+  | lib/wache1-jede-tabelle | rouge | tables sans classe : 104000 (lot D : kv_feld_merge_*), 107000 (lot G : nummern_*) | lots D et G (migrations non réécrites ici) |
+  | w4/w4-reihenfolge-31-32 | rouge | `koerper:app_state_ln_ma_inhalt_garde()` diffère selon l'ordre (306000/306100) | propriétaire de 306000 (P002-4, ln) |
+  | lauf4/kontrollen ①, liens ⑦⑧⑨, heritage ⑤ | rouge | fichiers générés du lauf4 / ligne d'héritage rev-ln n15 | non pris (règle) |
+  | v10.loi ③c | vert après régénération | — | — |
+  | mod-rev-ma-design p002-ist-formular, droits-fuites b1-kosten-perf | verts seuls | charge (4 cœurs) | — |
+  | lot-c-app-1111 p032-4 .rouge | rouge ATTENDU | patch chez A | A |
+- eslint : 1 sur la tête (216 problèmes) comme sur la prod (228) ; aucun problème neuf face à la prod après retrait des deux directives.
+- `npm run build` → 0, 133 assets (≤ 140). `db-manifest vergleich` → 0.
+- Bancs .rouge en attente, joués sur la tête (copiés le temps du jeu, non commités) : P022-3 → 0 ; P023-F1 → 0 ; P025-F6 → 0 ; P021-F2 cockpit-zahlen → 1, MAIS rouge aussi sur la prod pour la même raison (son build de banc : « assets/ hat 273 Dateien > MAX_ASSETS 140 ») → banc à réparer chez parcours-021 ; P028-1 → 1 (2/4, attend la part lib) ; p083-1 → 1 (3/4, attend a/l-p083) ; P060-F4 → 0.
+- Bancs u-app1 (P094-02, P098-2/3, P099-04 : p075-2-p035-1-p094-02, p056-lohnabrechnungen, p059-p099-04-eingaben) : sur a/u-app1-1111 @2d45e51239 → 0 (31 tests) ; contre l'App.jsx du lot C → 1 (lignes chez A, normal).
+- Trois .rouge lot-c-app-1111 (P025-F4, P025-F7, P032-4) : rouges sur la tête, comme prévu (patches chez A).
+
+### Reçu, non traité
+- src/modules/lohn/klaerung.js (gelé Lot C) : PR-gf-c-09 (:524/:598), PR-lohn-c-04 MAJEUR (:702), PR-lohn-c-03 (:593), de M1.c-lohn1 — paie, à faire avec banc au prochain passage si M2 le confirme.
+
+### POINT D'ARRÊT
+Tout est poussé ; arbre propre. Migrations écrites : aucune. Interrupteur `lohn_grundlage_ausgleich` : AUS. Suite : (1) VERDICT de A sur hdup (P025-F7, P032-4, P025-F4) et sur les 4 rouges App.jsx ci-dessus ; (2) klaerung.js si confirmé ; (3) au train 32 : re-fusionner la tête du train si elle a bougé, rejouer les rouges ci-dessus.
 
 ## REPRISE (M1.lot-c, 11.11 à partir de 03:43Z) — POINT D'ARRÊT en fin de section
 Règle nouvelle : SEUL le compte A écrit dans src/legacy/App.jsx, src/styles.js, src/styles/, src/lib/**. Depuis 13ea8ecf1a, plus aucune ligne de ces fichiers n'est écrite ici ; les lignes d'App.jsx partent en RENDU « FAUTE … » vers A (porteur : A.u-app1, branche a/u-app1-1111, issue de 13ea8ecf1a). a/u-app1-1111 n'est PAS fusionnée ici (ordre du chef : seules les têtes du train se fusionnent).
