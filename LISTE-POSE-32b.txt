@@ -1,38 +1,48 @@
-20261111111000_lot_l_rls_namensfang_sakra_kanal_ln_mahnungen.sql
-20261111111100_lot_l_nachrichten_nur_eigene_aendern.sql
-20261111111200_lot_l_einreichen_garde_ohne_claim.sql
-20261111111300_lot_l_monatsabschluss_ma_nur_status.sql
-20261111111400_lot_l_med_maske_nicht_direkt.sql
-20261111111500_lot_l_dispoprofile_fremde_eintraege_fest.sql
-20261111111600_lot_l_inaktives_konto_ohne_identitaet.sql
-20261111111700_lot_l_zeitbefunde_ma_nur_eigene.sql
-20261111111800_lot_l_glocke_server_fest_notify_drossel.sql
-20261111111900_lot_l_personalakte_datei_folgt_der_zeile.sql
-20261111111910_lot_l_dokument_ablauf_berliner_tag.sql
-20261111111920_lot_l_stammdaten_ma_ohne_fremde_noten.sql
-20261111111930_lot_l_verlauf_richtigstellung_nur_wer_alles_liest.sql
-20261111111940_lot_l_datei_namensrueckfall_nur_eindeutig.sql
-20261111111950_lot_l_stunden_schreiben_nicht_mit_plan_write_allein.sql
-20261111111960_lot_l_stunden_wa_bleibt_dem_ln_manager.sql
-20261111111970_lot_l_antraege_daten_nur_mit_ansicht.sql
-20261111208000_chat_faeden_nebendaten_verschieben.sql
-20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql
-20261111304100_rev_verlauf_h2_korrektur_medizin.sql
-20261111304200_rev_verlauf_h5_direkt_lesen.sql
-20261111304300_rev_verlauf_seite_maske.sql
-20261111421700_s_chantier_zeilen_setzen_wiederholung_schon.sql
-20261111421800_s_chantier_sakra_schreiben_fest_schalter.sql
-20261111421900_s_chantier_offene_pflicht_zaehlen_ohne_liste.sql
-20261111421930_s_chantier_ln_erfassen_einmal.sql
-20261111421950_s_chantier_fk_indizes_ln.sql
-20261111421970_s_chantier_datei_segmente.sql
-20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql
-20261111423210_s_komm_chat_tabellen_schutz.sql
-20261111423400_s_chantier_nachrichten_teilnahme_einmal_je_abfrage.sql
-20261111423410_s_chantier_komm_lesen_seite.sql
-20261111423420_s_chantier_dispo_senden_grenze_reagieren_an.sql
-20261111424000_m2_droits_konto_gueltig.sql
-20261111424010_m2_droits_konto_sperre_erst_bei_ein.sql
-20261111426000_s_rt_app_state_stempel_server.sql
-20261111426200_s_rt_stempel_sonde_angleichen.sql
-20261111424100_m2_droits_konto_vor_anfrage.sql
+# LISTE DE POSE 32b — tête a/train-32b-assemblage-1111 @b8eca9a895 (migrations FIGÉES ; identiques à bf9fc2d869)
+# Base : les 789 de supabase/baseline/manifest-produktion.json (32a comprise). Preuve PGlite de CETTE liste dans CET ordre : 38/38 posées, 38/38 rejouées identiques, 0 erreur.
+# Colonne 2 : l'interrupteur de chaque migration et son état à la pose (toujours AUS ; « aucun » = rien n'est retiré, l'effet est sans changement de droit).
+# ===== POSE 1 (n° 1 à 37, dans l'ordre) =====
+supabase/migrations/20261111111000_lot_l_rls_namensfang_sakra_kanal_ln_mahnungen.sql | read_from.rls_namensfang_fest AUS (sakra:empfaenger_nur déjà EIN en prod : même lecture que 421000)
+supabase/migrations/20261111111100_lot_l_nachrichten_nur_eigene_aendern.sql | read_from.nachrichten_nur_eigene AUS
+supabase/migrations/20261111111200_lot_l_einreichen_garde_ohne_claim.sql | read_from.einreichen_garde_ohne_claim AUS
+supabase/migrations/20261111111300_lot_l_monatsabschluss_ma_nur_status.sql | read_from.monatsabschluss_ma_nur_status AUS
+supabase/migrations/20261111111400_lot_l_med_maske_nicht_direkt.sql | read_from.med_maske_nicht_direkt AUS
+supabase/migrations/20261111111500_lot_l_dispoprofile_fremde_eintraege_fest.sql | read_from.dispoprofile_fremd_fest AUS
+supabase/migrations/20261111111600_lot_l_inaktives_konto_ohne_identitaet.sql | read_from.inaktiv_ohne_identitaet AUS
+supabase/migrations/20261111111700_lot_l_zeitbefunde_ma_nur_eigene.sql | projecteur désarmé (app_state_eigen_spec state:zeitbefunde sans part « ma ») = AUS
+supabase/migrations/20261111111800_lot_l_glocke_server_fest_notify_drossel.sql | read_from.glocke_fremde_fest AUS
+supabase/migrations/20261111111900_lot_l_personalakte_datei_folgt_der_zeile.sql | read_from.personalakte_datei_folgt AUS — AVANT 111940
+supabase/migrations/20261111111910_lot_l_dokument_ablauf_berliner_tag.sql | aucun : garde, sans effet si 301000 (posée) — catalogue inchangé
+supabase/migrations/20261111111920_lot_l_stammdaten_ma_ohne_fremde_noten.sql | read_from.stammdaten_ma_fremd_ohne AUS
+supabase/migrations/20261111111930_lot_l_verlauf_richtigstellung_nur_wer_alles_liest.sql | read_from.verlauf_richtigstellung_recht AUS
+supabase/migrations/20261111111940_lot_l_datei_namensrueckfall_nur_eindeutig.sql | read_from.datei_name_eindeutig AUS — APRÈS 111900
+supabase/migrations/20261111111950_lot_l_stunden_schreiben_nicht_mit_plan_write_allein.sql | read_from.stunden_ohne_plan_write AUS — GROUPE : 111950 + 111960 dans la même pose
+supabase/migrations/20261111111960_lot_l_stunden_wa_bleibt_dem_ln_manager.sql | read_from.stunden_ohne_plan_write AUS — GROUPE : 111950 + 111960 dans la même pose
+supabase/migrations/20261111111970_lot_l_antraege_daten_nur_mit_ansicht.sql | read_from.antraege_daten_nur_ansicht AUS
+supabase/migrations/20261111208000_chat_faeden_nebendaten_verschieben.sql | read_from.chat_nebendaten AUS
+supabase/migrations/20261111304000_rev_verlauf_h1_lohnsatz_maske_helfer.sql | read_from.verlauf:lohnsatz_maske AUS — ordre 304000→304100→304200→304300
+supabase/migrations/20261111304100_rev_verlauf_h2_korrektur_medizin.sql | read_from.verlauf:lohnsatz_maske AUS
+supabase/migrations/20261111304200_rev_verlauf_h5_direkt_lesen.sql | read_from.verlauf:lohnsatz_maske AUS
+supabase/migrations/20261111304300_rev_verlauf_seite_maske.sql | read_from.verlauf:lohnsatz_maske AUS
+supabase/migrations/20261111421700_s_chantier_zeilen_setzen_wiederholung_schon.sql | aucun : une répétition rend « schon », aucun droit changé
+supabase/migrations/20261111421800_s_chantier_sakra_schreiben_fest_schalter.sql | read_from.sakra:schreiben_fest AUS
+supabase/migrations/20261111421900_s_chantier_offene_pflicht_zaehlen_ohne_liste.sql | aucun : même compte, sans la liste
+supabase/migrations/20261111421930_s_chantier_ln_erfassen_einmal.sql | aucun : idempotence de ln_erfassen, droits inchangés
+supabase/migrations/20261111421950_s_chantier_fk_indizes_ln.sql | aucun : 3 index (CONCURRENTLY possible hors transaction)
+supabase/migrations/20261111421970_s_chantier_datei_segmente.sql | aucun : aucun jugement ne change ; fonctions réservées à service_role (fuite fermée) — APRÈS lot L, AVANT 421980
+supabase/migrations/20261111421980_s_chantier_datei_richter_vorfilter_greffe.sql | aucun : préfiltre greffé, aucun jugement ne change — APRÈS 421970
+supabase/migrations/20261111423210_s_komm_chat_tabellen_schutz.sql | read_from chat:tabellen_schutz AUS (le compteur S-KOMM-16 sans interrupteur, neutralisé par 423220 posée)
+supabase/migrations/20261111423400_s_chantier_nachrichten_teilnahme_einmal_je_abfrage.sql | aucun : nachrichten_select réécrite à visibilité égale
+supabase/migrations/20261111423410_s_chantier_komm_lesen_seite.sql | aucun : 5 RPC additives « _seite », anciennes inchangées
+supabase/migrations/20261111423420_s_chantier_dispo_senden_grenze_reagieren_an.sql | read_from.dispo:nachricht_grenze AUS
+supabase/migrations/20261111424000_m2_droits_konto_gueltig.sql | porte e42_40 (app_state_c15_schalter) AUS — GROUPE : 424000 + 424010 dans la MÊME pose, 424010 juste après
+supabase/migrations/20261111424010_m2_droits_konto_sperre_erst_bei_ein.sql | porte e42_40 AUS : retire les 394 RESTRICTIVE de 424000 → catalogue = avant — GROUPE avec 424000
+supabase/migrations/20261111426000_s_rt_app_state_stempel_server.sql | read_from.app_state:stempel AUS (≠ "server") — AVANT 426200
+supabase/migrations/20261111426200_s_rt_stempel_sonde_angleichen.sql | app_state:stempel AUS (sonde seulement)
+# ===== POSE 2, SÉPARÉE (après la pose 1) =====
+supabase/migrations/20261111424100_m2_droits_konto_vor_anfrage.sql | porte e42_40 AUS — SÉPARÉE ; rolconfig lu par A : aucun pgrst.db_pre_request (les 3 réglages restent)
+# ===== EXCLUES (présentes dans l'arbre) =====
+# supabase/migrations/20261105030100_audit_e4_verlauf_am_begrenzt.sql | NE PAS POSER (hors prod)
+# supabase/migrations/20261111109000_geld_sicht_rechte.sql | NON (A, 16:33Z) — reste en ausstehend
+# supabase/migrations/20261111420400_s_paie_09_pfad_ohne_linear.sql | NE PAS POSER (réserve A : lot-c ④ et lot-f ② rouges)
+# supabase/migrations/20261111421500_s_chantier_spiegel_lesen_wie_kv_schalter.sql | NE PAS POSER (A : NON, ②b sans interrupteur)

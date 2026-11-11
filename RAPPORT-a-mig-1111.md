@@ -699,6 +699,11 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 37. `20261111426200_s_rt_stempel_sonde_angleichen.sql`
 38. `20261111424100_m2_droits_konto_vor_anfrage.sql`
 
+### 11.27 Tête FIGÉE @b8eca9a895 : reprouve
+- Les migrations sont identiques à bf9fc2d869 (aucune différence sous `supabase/migrations` ni dans `manifest-produktion`, 789). Chaque fichier est identique à `npL38`.
+- Preuve PGlite de la liste, dans son ordre, sur les 789 : **38/38 posées, 38/38 rejouées identiques, 0 erreur.**
+- La liste définitive, avec l'interrupteur de chaque migration et les groupes, est dans `LISTE-POSE-32b.txt` (chemins complets).
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
