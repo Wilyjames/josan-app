@@ -71,9 +71,14 @@ Au moment de la relève : `origin/coord/train-ecrans-5` ne contient pas encore 2
 - Premier passage (09:38–10:02Z) arrêté et non compté : le code changeait pendant qu'il tournait.
 - `npm run build` : 0.
 
-## POINT D'ARRÊT (11.11 ~10:31Z)
-- RENDU 046-1 + relève 2 envoyé à A.chef-lib, train visé 32 (le 31 est parti sans lui).
-- Reste dans la boîte : P045-1 (chemin client à rejouer dans boot-bank), P021-F6 (cas `erwartung.da` vrai à vérifier), S-INDEX-16 (RPC neuve, numéro de migration à demander à A).
+### Après le RENDU (10:31Z →)
+- **P045-1** : NON reproduite côté client. Banc témoin `p045-1-p021-f6-prod-rechte-pglite.test.js`, monté sur le harnais de 046-1 avec les droits de PROD (baseline) et la matrice scharf : la Verwaltung crée `state:verwaltung` par REST avec `urlaubKonto`, sans refus. Vert sur le train ET ici. Le ③ de M1.r16a est un banc serveur. J'ai demandé à M1.r16a la 1re requête réseau de l'écran.
+- **P021-F6** : NON reproduite côté client, même banc. Einsatzleitung × `state:zeitbefunde` cachée, écriture sans lecture : 1 refus REST 403, puis le repli K08.3b écrit en part, sans erreur, file vide. Identique sur le train. **Tranché** : je ne route pas toute clé eigen vers la part. Un profil qui lit la ligne entière écrirait alors par la porte des parts ; la RLS seule sait qui lit quoi. Coût : 1 aller-retour refusé, une fois par clé et par session.
+- **S-INDEX-16** (part supabase.js) : `window.storage.schluesselPraefix` par une RPC neuve `app_state_praefix_schluessel` (clés seules), avec repli `getPraefix` tant qu'elle manque. Banc `s-index-16-schluessel-praefix.test.js` (3/3 rouges avant, verts après). Migration ÉCRITE et vérifiée sous PGlite (résultat juste, Bitmap Index Scan sur app_state_key_prefix_idx, anon sans droit), PAS committée : numéro demandé à A.chef-lib (bus 20261111T103521Z-A_l-supakv-A_chef-lib-40kk).
+
+## POINT D'ARRÊT (11.11 ~10:40Z)
+- RENDU 046-1 + relève 2 envoyé (train 32). Complément envoyé pour l-supakv 8-10.
+- Boîte : vide. En attente : (1) numéro de migration pour S-INDEX-16 (brouillon prêt : fonction ci-dessus, copie de app_state_praefix_lesen qui rend `key` seule) ; (2) la 1re requête de l'écran P045-1 (M1.r16a) ; (3) la réponse de M2.v18 sur son banc texte p096-04.
 
 ## POINT D'ARRÊT précédent (relève demandée par A.chef-lib, 11.11 ~08:40Z, traité)
 - FAIT et poussé : 046-1 = P096-04, P044-1, 046-7 (code + bancs). **Le RENDU de 046-1 n'est PAS encore envoyé** : il manque le verdict de la série large sur la tête actuelle (seuls les 7 fichiers concernés ont été rejoués, verts).
