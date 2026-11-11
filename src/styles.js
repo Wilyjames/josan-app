@@ -868,7 +868,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .antr-list{background:#fff;border:1px solid ${C.line};border-radius:var(--r2);padding:6px 14px;box-shadow:var(--sh)}
 .antr-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-sm)}.antr-item>.grow{min-width:0}
 .antr-item:last-child{border-bottom:none}
-.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px;overflow-wrap:anywhere}
+.antr-detail{display:block;color:var(--tx-muted);font-size:var(--fs-xs);margin-top:2px;overflow-wrap:break-word}
 .st-chip{font-size:var(--fs-3xs);font-weight:900;padding:4px 9px;border-radius:10px;text-transform:uppercase}
 .st-chip.eingereicht{background:${C.amberSoft};color:${C.amber}}
 .st-chip.genehmigt{background:${C.greenSoft};color:${C.green}}
@@ -2802,7 +2802,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .esk-liste .kf-item-t{flex:1 1 auto;min-width:0}
 .esk-liste .kf-item-h .btn-ghost.sm{flex:0 0 auto;min-width:5.5em;text-align:center;white-space:nowrap}
 .kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
-.kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic;overflow-wrap:anywhere}
+.kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic;overflow-wrap:break-word}
 .kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body)}
 /* 11.08 — un constat du Prüfassistent qui MENE quelque part. Il garde
    exactement la mine de la ligne de texte (même police, même couleur, même
