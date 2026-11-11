@@ -2802,7 +2802,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .esk-liste .kf-item-t{flex:1 1 auto;min-width:0}
 .esk-liste .kf-item-h .btn-ghost.sm{flex:0 0 auto;min-width:5.5em;text-align:center;white-space:nowrap}
 .kf-item-d{margin-left:auto;font-size:var(--fs-xxs);color:${C.slate2}}
-.kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic}
+.kf-item-g{font-size:var(--fs-sm);color:var(--tx-muted);font-style:italic;overflow-wrap:anywhere}
 .kf-item-z{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--fs-sm);color:var(--tx-body)}
 /* 11.08 — un constat du Prüfassistent qui MENE quelque part. Il garde
    exactement la mine de la ligne de texte (même police, même couleur, même
