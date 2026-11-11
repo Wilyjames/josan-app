@@ -10,7 +10,8 @@ Fait à la reprise :
 - FAUTE à A.l-p030 : la table lib `ENTSCHEIDUNG_REITER` n'a PAS `ln_korrektur_angefordert` (règle du registre, ziel « ln », src/lib/entscheidungen.js:633) → `reiterFuer` rend null → « Erledigen » sur cette tâche ne bouge rien. Correction proposée : `ln_korrektur_angefordert: "postfach",`.
 - F22b : les 5 erreurs sont déjà corrigées (ad7c589cd6 et ce poste) ; `eslint -c <config a/q-f22b-1111> src/modules/ln --quiet` : code 0.
 - S-INDEX-23 (basse, M2.s-index) : ln/repository.js `listeAusTabellen` lisait `leistungsnachweise` d'un seul select (PostgREST coupe à 1000 sans erreur) → pages de 1000 sur `order(id)` + `.range`. Banc rev-ln-1111/s-index-23-ln-tabellen-seitenweise.test.js : avant 1000/2345 lignes (code 1), après 2345, 3 pages (code 0). Mock de bugs947/l09/R1-9 étendu (order/range), aucune borne touchée.
-- Banc large + bancs qui lisent `leistungsnachweise` : 354 fichiers, 5324 tests, **code 0**.
+- 22-ln.md (b) « à décider » TRANCHÉ : `neuZuordnen` sur un jour cible **abgelehnt** écrasait sa pièce sans corbeille → le déplacement reste permis, la pièce refusée va au `dateiPapierkorb` du rec déplacé (si celui-ci n'en porte pas déjà un) et le Verlauf `ln_neu_zugeordnet` la nomme (`details.zielErsetzt`). Pourquoi : PROTOCOLE §7 « on archive » et doctrine de `dateiLoeschen` (« une pièce qui porte une preuve va à la CORBEILLE »). Ne réduit aucun droit, ne touche aucun calcul de paie : pas d'interrupteur. Banc rev-ln-1111/neu-zuordnen-abgelehnt-zur-corbeille.test.js : avant code 1 (1 rouge / 1 vert), après code 0.
+- Banc large + bancs qui lisent `leistungsnachweise` : 355 fichiers, 5326 tests, **code 0**.
 - Banc large rejoué EN ENTIER : 341 fichiers, 5137 tests, **code 0**. eslint ln + rev-ln-1111 : code 0. db-manifest vergleich : 0 écart.
 
 ## Fait à ce poste
