@@ -180,7 +180,8 @@ describe("⑤ Feuille und Hôte", () => {
     const app = fs.readFileSync(path.join(SRC, "legacy", "App.jsx"), "utf8");
     const zeile = app.split("\n").find((z) => z.includes("<LageSchirm drole={drole}"));
     expect(zeile).toContain('heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null}');
-    expect(zeile).toContain("erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,erlaubt:allow})}");
+    // u-app1-h : P067-3 — la Lage reçoit aussi `ungelesenView` (la porte suit la source du compte), entre `ungelesen` et `erlaubt` ; le reste est figé tel quel
+    expect(zeile.replace(/ungelesenView:postUngelesen\?"showroom":null,\/\* P067-3 : la porte suit la source du compte \*\//, "")).toContain("erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,erlaubt:allow})}");
     expect(app.split("\n").length - 1).toBe(22520);
   });
 });
