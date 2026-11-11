@@ -46,3 +46,8 @@ Aucun (M2 trouve et prouve ; pas de wagon de code).
 - Finies, en attente du train 31 : p-ma-c @253942c244 (7 fautes routées ; PR-ma-c-01 relayée à A.l-revue-a et A.l-storage 09:14Z), p-dispo-f @407d076bf1, p-lohn-f @1710fda79b (au repos), p-lohn-c @bce3841197 (4 fautes, 2 MAJEUR paie → M1.c-lohn1). Archivage demandé à M2.
 - Au travail : p-ma-f (puis axe F TL), p-ma-l (puis axe L Lohn), p-tl-c, p-tl-l, p-dispo-c (PR-dispo-c-13 → A.l-revue-b, -14 → A.u-app2), p-dispo-l.
 - Bloquantes sans ack à 09:27Z : PR-ma-c-01, PR-dispo-c-08.
+
+## 09:36Z
+- M2 a archivé p-lohn-f @1710fda79b, p-ma-c @253942c244, p-dispo-f @407d076bf1 ; p-dispo-c @e724685854 (fini, 14 fautes) et p-lohn-c à archiver au repos. Leurs rejeux au train 31 : par le chef ou une fenêtre vivante, jamais une session neuve.
+- EXPRESS 30b EN PROD @fddbebab1e (CSS Team seul) : rejeu des fautes CSS Team/Komm confié à p-ma-f (les siennes + PR-dispo-f-05 + contraste showroom de p-lohn-f).
+- Bloquantes prises par A : PR-ma-c-01 → A.l-revue-a, PR-dispo-c-08 → A.l-storage (train 32, ou 31 si rendues avant 10:00Z). Train 31 visé 10:30Z.
