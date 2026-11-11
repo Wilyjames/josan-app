@@ -1,11 +1,11 @@
 {
- "erzeugtAm": "2026-11-11T08:56:54.517Z",
+ "erzeugtAm": "2026-11-11T09:07:15.431Z",
  "lots": [
   "woche3",
   "stoerung"
  ],
  "gesten": 7882,
- "releve": 4204,
+ "releve": 4203,
  "noms": 6,
  "citations": 17,
  "dossier": [
@@ -3276,7 +3276,6 @@
       "fp.fahrzeug@src/modules/fuhrpark/components/FuhrparkBereich.jsx:210",
       "fp.fahrzeuge@src/modules/fuhrpark/components/FuhrparkBereich.jsx:522",
       "fp.protokoll-unterschrift@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1254",
-      "fp.protokolle-weitere@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1258",
       "fp.protokolle@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1236",
       "fp.tuev-alle@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1601",
       "fp.tuev-faellig@src/modules/fuhrpark/components/FuhrparkBereich.jsx:1573",

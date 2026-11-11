@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T08:56:50.927Z",
+ "erzeugtAm": "2026-11-11T09:07:11.878Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3640,
+  "ancresDansLeCode": 3639,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -15791,11 +15791,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16116,11 +16111,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -16445,11 +16435,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -16770,11 +16755,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17099,11 +17079,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -17424,11 +17399,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -17753,11 +17723,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18078,11 +18043,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -18407,11 +18367,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -18734,11 +18689,6 @@
     "zeile": 1236
    },
    {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
-   },
-   {
     "anker": "fp.tuev-alle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1601
@@ -19059,11 +19009,6 @@
     "anker": "fp.protokolle",
     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
     "zeile": 1236
-   },
-   {
-    "anker": "fp.protokolle-weitere",
-    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-    "zeile": 1258
    },
    {
     "anker": "fp.tuev-alle",
@@ -43138,7 +43083,7 @@
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle",
      "2026-11-28|gf|veraltet|fuhrparkRepository.protokollWiderrufen#kontrolle"
     ],
-    "ancresDeLaVue": 65,
+    "ancresDeLaVue": 64,
     "candidates": [
      {
       "anker": "fuhrpark.fuhrpark.protokoll-widerrufen",
@@ -43166,11 +43111,6 @@
       "zeile": 1236
      },
      {
-      "anker": "fp.protokolle-weitere",
-      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-      "zeile": 1258
-     },
-     {
       "anker": "fuhrpark-adac-bearbeiten",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1462
@@ -43179,6 +43119,11 @@
       "anker": "fuhrpark-adac-postfach",
       "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
       "zeile": 1463
+     },
+     {
+      "anker": "fuhrpark-anfrage-beantworten",
+      "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+      "zeile": 1312
      }
     ]
    }
