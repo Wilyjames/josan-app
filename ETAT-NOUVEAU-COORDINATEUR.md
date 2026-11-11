@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:32Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:34Z
 
 **a. Prod** : coord/train-ecrans-5 = `ac82d59cc9`. index-CWKZGTeb.js, 133 fichiers, staging + prod (3 URL à 200), déployé le 11.11 vers 00:40Z = TRAIN 29 (tête ac82d59cc9).
 

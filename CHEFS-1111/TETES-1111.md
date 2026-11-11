@@ -1,6 +1,7 @@
-# TÊTES DE TOUTES LES BRANCHES a/* — relevé git du 11.11 01:28Z
+# TÊTES DE TOUTES LES BRANCHES a/* — relevé git du 11.11 01:34Z
 branche | tête | heure UTC du commit | RAPPORT racine | sujet
 ---|---|---|---|---
+a/parcours-068-1111 | 333ef7dfe8 | 11.11 01:32 | non | PARCOURS 068 2 : WIP — fait : 5 fautes avec bancs rouges et rapport ; reste : Bücher, C
 a/rev-statistik-1111 | 29f481f1db | 11.11 01:28 | oui | WIP rev-statistik : tout est fait (revue, corrections, P058-2, P098) / rien ne reste dans 
 a/parcours-040-1111 | 4bd0d51302 | 11.11 01:27 | oui | parcours 040 WIP : rapport de passation (fait : 6 fautes et leurs bancs ; reste : minuit, 
 a/video-ma-1111 | b98fbfd602 | 11.11 01:27 | non | Vidéo MA : scripts de capture et de montage, légendes, défauts vus
@@ -70,7 +71,6 @@ a/parcours-056-1111 | 2e58218a09 | 11.11 01:07 | non | parcours 056 RAPPORT FINA
 a/parcours-035-1111 | 5828f62ff0 | 11.11 01:06 | non | parcours 035 RAPPORT FINAL : 3 fautes
 a/parcours-064-1111 | a374a34bef | 11.11 01:03 | non | parcours 064 RAPPORT FINAL : 8 fautes
 a/parcours-030-1111 | 8b386c1cfc | 11.11 01:02 | non | parcours 030 : rapport — Einsatzleitung, recherche, navigation, profil, hors ligne, Papi
-a/parcours-068-1111 | 7f5ecdb4ed | 11.11 01:02 | non | PARCOURS 068 1 : bancs rouges Lohn/Statistik (Betrag allemand, AZK illisible, auteur « Lo
 a/rev-koordination-1111 | 70719f19d1 | 11.11 01:00 | non | rev-koordination 7 : la cloche d'une pièce nachgereicht prévient exactement les mêmes p
 a/rev-mab3-1111 | e92fa6ee0a | 11.11 01:00 | non | rev-mab3 12 : rapport mis à jour (P004-06 via la règle unique, fusion Correctifs G3)
 a/parcours-057-1111 | 37f0e36e0e | 11.11 00:56 | non | Parcours 057 2 : rapport Lohnbuchhaltung · Team, Chat, Mitteilungen, cloche

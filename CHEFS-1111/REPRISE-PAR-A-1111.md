@@ -123,3 +123,5 @@ Mesuré par git : TOUTES les fenêtres prévues ont été lancées et ont une br
 8. FINIR LES INACHEVÉS — Lot C (pas fini), Lot H (banc « après » tranches 2–6), Audit 45 tutorial (13 chapitres), Revue 50 lib (file longue), Correctifs G3 (migration 307100 non écrite), Revue 22 ln (parcours 032 non commencé), Lot K (P059-6, P053-5, P053-1).
 9. VIDÉO — rien dans git ; seul Wilfrid peut lui dire d'enregistrer (elle est sur mon compte).
 Conseil de cadence : le quota de machines refuse environ un démarrage sur deux → un seul émetteur, un envoi toutes les 20–25 s, pas plus d'une quinzaine de fenêtres à la fois.
+
+CORRECTION 01:33Z : Parcours 068 a répondu — a/parcours-068-1111 @333ef7dfe8, rapport docs/PARCOURS-1111/068.md, 5 bancs rouges. Il n'est donc PAS à refaire (seul 090 l'est) ; ses fautes sont à router. Seule la Vidéo n'a rien dans git.
