@@ -110,3 +110,16 @@ URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtre
 - Interrupteurs AUS : pflichten:medizin_unbewertet, pflichten:umfang0_ohne_plakette, verlauf:lohnsatz_maske, cloche Befund statistik.
 
 ## ÉTAT À 01:29Z : les 7 chefs ont rendu leur relevé final et sont arrêtés. Toutes les fenêtres actives ont reçu l'ordre d'arrêt ; toutes ont poussé sauf Parcours 068 (tête 7f5ecdb4ed de 01:02Z, pas de réponse) et Vidéo (rien poussé, attend Wilfrid). Plus aucun banc, agent ni tâche programmée ne tourne chez le coordinateur.
+
+## FENÊTRES À LANCER PAR A (01:32Z) — ce que le coordinateur n'a PAS pu lancer avant l'arrêt
+Mesuré par git : TOUTES les fenêtres prévues ont été lancées et ont une branche (100 parcours, 50 audits a/mod-*, 50 revues a/rev-*, 13 lots, 4 correctifs). Aucune fenêtre prévue n'est restée sans démarrer. Ce qui manque, ce sont les fenêtres de la SUITE, que l'arrêt a empêchées. À créer sur ton compte (les miennes ne t'obéissent pas), base = tête du train 30, une branche neuve chacune :
+1. ASSEMBLEUR DU TRAIN 31 — fondre dans l'ordre de REPONSE-A-A-1111.md §4 ; ne prendre que les têtes « vertes confirmées » des groupe-N.md ; rejouer d'abord le banc entier du train 30 (6 tranches, aucune finie chez moi).
+2. ROUTEUR DES FAUTES NON RÉPARTIES — lire docs/PARCOURS-1111/NNN.md des parcours 021, 022, 023, 024, 026, 039, 041, 043, 045, 047, 048, 051, 052, 060, 037, 038, 040, 090 (≈60 fautes) et les donner à leur propriétaire. Deux BLOQUANTES dedans : P047-F1 (KommTeam.jsx:933/444) et P029-3 (à prouver par banc).
+3. CORRECTIFS LIB 4 (un seul auteur pour src/lib) — P044-1 (kvEigen.js:168), P100-06 = P070-01 (hartNeuLaden.js:26-38, BLOQUANT), P096-04 (supabase.js:288), P083-F1 (auftragKatalog.js), P083-F2 (fachfragen.js), P091-2 (storage.js:255), P028-3, P032-4 (woche.js:969), P032-3 (entscheidungen.js:879), P048-3 (export/pdf.js:86-99), P098-5.
+4. CORRECTIFS App.jsx (un seul auteur, remplacements purs, 22520 lignes) — reprendre la file du Lot C (liste dans RAPPORT-a-lot-c-sid-1111.md) + P030-1 (App.jsx:4986), P043-1, P048-1, P025-F3 (App.jsx:13595), P087-F6, F39.
+5. CORRECTIFS styles.js — P061-5 (seule faute styles restante ; 21440 lignes).
+6. BANC/SEED — P019-F7 (supabase/seed.sql:158-163 + w4-rechte-einheit-pglite.test.js:153-161) : personne ne possède ce fichier.
+7. PARCOURS À REFAIRE — 090 (arrêté presque au début, WIP @e0a944f530) et 068 (pas de rapport, tête 7f5ecdb4ed de 01:02Z, n'a pas répondu à l'arrêt). Parcours 060, 037, 038, 040 : WIP, à finir si utile.
+8. FINIR LES INACHEVÉS — Lot C (pas fini), Lot H (banc « après » tranches 2–6), Audit 45 tutorial (13 chapitres), Revue 50 lib (file longue), Correctifs G3 (migration 307100 non écrite), Revue 22 ln (parcours 032 non commencé), Lot K (P059-6, P053-5, P053-1).
+9. VIDÉO — rien dans git ; seul Wilfrid peut lui dire d'enregistrer (elle est sur mon compte).
+Conseil de cadence : le quota de machines refuse environ un démarrage sur deux → un seul émetteur, un envoi toutes les 20–25 s, pas plus d'une quinzaine de fenêtres à la fois.
