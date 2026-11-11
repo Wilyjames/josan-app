@@ -59,6 +59,19 @@ Sur les branches non fondues (arbre détaché à la tête) :
 
 Notes de harnais (pas des fautes de l'app) : (1) Chromium refuse de démarrer si `TMPDIR` est long (« Socket path too long ») → jouer les bancs navigateur avec un `TMPDIR` court ; (2) le banc 011 construit l'app DANS vitest et casse sur la garde MAX_ASSETS (273 > 140) → lui donner `PARCOURS_DIST=<build fait par npx vite build avec l'adresse factice et VITE_MA_SCHLANK=aus>` ; (3) un banc navigateur garde son build dans `TMPDIR` : un `TMPDIR` par arbre, sinon on juge le build d'un autre arbre.
 
+## AVENANT 1 (lu à 04:09Z) — wagons des 21 « PAS DANS CE TRAIN »
+Vérifié par `git merge-base --is-ancestor <correctif> <hash vert du wagon>` (REPRISE-PAR-A §4) : code 0 pour TOUS. Aucune correction n'est sur une branche sans wagon ni seulement dans une tête WIP « +n » → rien à signaler à un propriétaire.
+| wagon (hash vert, REPRISE §4) | fautes portées |
+|---|---|
+| lot-c 13ea8ecf1a (TÊTE dite, se fond en dernier, train 32) | P011-1, -2, -3, -4 ; P015-F1 (bouton), F2, F3 (part App.jsx), F9 (boîte « genehmigen ») |
+| corr-g3-divers 17aab2113b (+5 WIP, tête ab3622c046 : ne pas fondre la tête) | P013-F1…F5 ; P014-1…4 — tous DANS 17aab2113b |
+| rev-smart 8d2b17a694 (+4) | P011-5 ; P015-F3 (part startTag.js) |
+| rev-ln 26d9fa1e88 (TÊTE) | P012-1 |
+| rev-components c1b1312db7 (+7) | P014-5 |
+| lot-h e6b35ddcbc (TÊTE, inachevé) | P013-F6 |
+Mes bancs « branche » ont été joués à la TÊTE de chaque branche ; pour corr-g3, rev-smart et rev-components la tête dépasse le hash vert : verdict final au train, sur l'arbre fondu.
+Commits : à partir d'ici, plus de ligne Co-Authored-By ni de nom de modèle ; les deux commits déjà poussés ne sont pas réécrits.
+
 ## POINT D'ARRÊT
 Passage train 30 fini (tête jugée 2a8b95bc09), attend le train suivant.
 Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), puis rejouer SEULEMENT les 21 « PAS DANS CE TRAIN » dès que leur branche est fondue (`git merge-base --is-ancestor <hash> <tête>`) — bancs `src/__tests__/preuves-1111/p011-*`, `p012-1-*`, `p013-*`, `p014-*`, `p015-f1-f2-f3-f9-ecran-apres-lot-c` — et les fautes prouvées dont les fichiers ont changé (`git diff --name-only 2a8b95bc09 <tête>`). Un banc resté rouge alors que son correctif est fondu = ROUVERTE → RENDU « FAUTE … » au propriétaire (App.jsx → A.u-app2 ; kraftstoff → M1.c-kraft ; material → M1.c-material ; ln → M1.r26 ; smart → M1.c-divers1 ; components → M1.c-components ; welt.mjs → M1.lot-h).
