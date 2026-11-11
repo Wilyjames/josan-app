@@ -1,0 +1,81 @@
+{
+ "tete": "2a8b95bc09",
+ "PR-tl-f-01": {
+  "felder_unter_16px": 38,
+  "je": {
+   "Durchführung": [
+    "input 15px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px",
+    "input.inp.mini 14px"
+   ],
+   "Alle Aufgaben": [
+    "input.inp.sm.w-kurz 14px",
+    "input 15px"
+   ],
+   "Kosten & Erlöse": [
+    "input 15px",
+    "input.inp.cell 14px",
+    "input.inp.cell 14px",
+    "input.inp.cell 14px",
+    "input 14px",
+    "input 14px",
+    "input.inp.cell 14px",
+    "input.inp.cell 14px"
+   ],
+   "Josan-Assistent": [
+    "input.inp.ja-inp 14px",
+    "input.kat-suche 14px"
+   ],
+   "Abwesenheiten": [
+    "input 15px",
+    "input 14px"
+   ],
+   "Unterkunft": [
+    "input 15px",
+    "textarea.inp 13px",
+    "input 12px",
+    "textarea.inp 13px",
+    "input 12px",
+    "textarea.inp 13px",
+    "input 12px",
+    "textarea.inp 13px",
+    "input 12px"
+   ]
+  }
+ },
+ "PR-tl-f-02": {
+  "texte_unter_4_5": 12,
+  "je": {
+   "Controlling": [
+    "td.muted 2.16:1 ×1",
+    "td.r.tnum.muted 2.16:1 ×2",
+    "td.r.tnum.muted 2.34:1 ×1",
+    "td.muted 2.52:1 ×1",
+    "td.r.tnum.muted 2.52:1 ×2"
+   ],
+   "Leistungsnachweise": [
+    "span.ln-card-tag 2.64:1 ×2"
+   ],
+   "Alle Aufgaben": [
+    "span.datum-anzeige 2.64:1 ×3"
+   ]
+  }
+ },
+ "PR-tl-f-03": {
+  "ziele_unter_44": 3,
+  "liste": [
+   "button.mbt.dt-kopf.dt-kopf-leer 40×40",
+   "button.nbell.has 40×40",
+   "button.mbt 40×40"
+  ]
+ }
+}
