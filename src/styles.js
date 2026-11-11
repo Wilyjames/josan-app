@@ -2731,7 +2731,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs-upok{font-size:var(--fs-sm);font-weight:700;color:${C.ink};display:inline-flex;align-items:center;gap:7px;background:${C.lineSoft};border-radius:10px;padding:7px 11px}
 .kfs-recap{display:flex;flex-direction:column;gap:8px;border:1px solid ${C.lineSoft};border-radius:13px;padding:11px 12px;background:${C.skyPale}}
 .kf-row{display:flex;gap:10px;font-size:var(--fs-sm);align-items:baseline}
-.kf-k{font-weight:900;color:var(--tx-muted);white-space:nowrap;font-size:var(--fs-xs)}
+.kf-k{font-weight:900;color:var(--tx-muted);white-space:nowrap;font-size:var(--fs-xs)}/* P051-F6 (11.11) : dans un formulaire, le libelle d un champ se lit entier (le motif obligatoire de la Durchfuehrung sortait de sa carte a 390 px). */.kf-lt-form .kf-k{white-space:normal}
 .kf-v{color:${C.ink};font-weight:600}
 .kf-route{display:flex;flex-direction:column;gap:3px;padding:4px 0 4px 3px;border-left:2px solid ${C.primSoft};margin-left:4px}
 .kf-route.sm{margin:5px 0 5px 4px}
@@ -4386,7 +4386,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* -- Téléphone : iOS ZOOME tout champ sous 16px au focus — on l'en
       empêche ; et chaque bouton offre une cible tactile de 44px. -- */
 @media(max-width:640px){
-  .inp{font-size:var(--fs-xl)}:is(.inp,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea):not(#ios-zoom){font-size:var(--fs-xl)}
+  .inp{font-size:var(--fs-xl)}}@media(max-width:1024px),(pointer:coarse){:is(.inp,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea):not(#ios-zoom){font-size:var(--fs-xl)}}@media(max-width:640px){
   .btn,.btn-ghost,.btn-dark,.stk .btn{min-height:44px}
   .linkbtn{min-height:32px;padding:4px 2px}
   .sec-b{padding:13px 12px}
@@ -8129,7 +8129,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* ===== LES BARRES ET LES LISTES DU LOHN AU POUCE (loi L2, 44 px) ===== */
 @media(max-width:820px){
- .lohn-bar .seg2 button{min-height:var(--tap);display:inline-flex;align-items:center}
+ .lohn-bar .seg2 button{min-height:var(--tap);min-width:var(--tap);justify-content:center;display:inline-flex;align-items:center}
  .lohn-klr .btn-mini,.lohn-klr .linkbtn,
  .lohn-pruef .kf-item-z-klick,.lohn-pruef .linkbtn{min-height:var(--tap);
   display:inline-flex;align-items:center}
@@ -12038,7 +12038,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    sans la chercher. Les parts sont en POUR CENT et non en pixels — une
    largeur fixe fabriquerait le defilement horizontal que la charte interdit.
    Sous 430 px, la media query de fin de bloc les remet toutes a auto. */
-.ze-tbl-wrap{min-width:0}
+.ze-tbl-wrap{min-width:0}@container ze-tbl (max-width:1279px){.ze-tbl tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));gap:0 var(--sp-4);align-items:start}.ze-tbl tr>.ze-person{grid-column:1/-1}}/* PASSE5-ZB-01 (11.11) : fiches EN GRILLE tant que le tableau ne tient pas dans son cadre (suite l. 15436-15438) ; posee AVANT la media query du telephone, qui garde la carte en bloc sous 430 px. */
 .ze-tbl{width:100%;table-layout:auto}
 .ze-tbl th,.ze-tbl td{vertical-align:top}
 .ze-zeile{transition:background var(--tr-fix)}
@@ -15433,9 +15433,9 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    MESURE a 375 px : table de 369 a 330 px, les SEIZE cadres passent de
    39 px de debordement a zero, aucun texte vertical, la page ne deborde
    pas. */
-@media screen and (max-width:620px){
+.ze-tbl-wrap{container:ze-tbl/inline-size}@media screen and (max-width:620px){
  .ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}
-}
+}@container ze-tbl (max-width:1279px){.ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}.ze-tbl,.ze-tbl tbody,.ze-tbl th,.ze-tbl td{display:block;width:auto}.ze-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ze-tbl tr{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-2);padding:var(--sp-3);margin-bottom:var(--sp-3)}.ze-tbl td,.ze-tbl th{border:0;padding:var(--sp-2) 0;text-align:left}.ze-tbl td[data-label]::before{content:attr(data-label);display:block;font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted);margin-bottom:var(--sp-1)}.ze-tbl td.num{text-align:left}}
 /* ---- fin LA ZEITERFASSUNG EN FICHES ---- */
 
 /* 16 · LE PANNEAU DE LA QM-FREIGABE : L OR AU GESTE QUI LIBERE, LE PALE AU
@@ -18862,8 +18862,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .suche-merk{display:flex;flex-direction:column;gap:6px;margin-top:var(--sp-3)}
 .suche-merk-kopf{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:1px;text-transform:uppercase;color:var(--tx-muted)}
 .suche-merk-titel{flex:1 1 auto;min-width:0;text-align:left;overflow-wrap:break-word}
-@media screen and (max-width:640px){
- .nav-faden-stern{min-height:var(--tap);min-width:var(--tap)}
+@media screen and (max-width:1024px),screen and (pointer:coarse){
+ .nav-faden-stern,td.no-print>.linkbtn{min-height:var(--tap);min-width:var(--tap)}
 }
 /* ---- fin LES FAVORIS ET LES RECENTS ---- */
 /* ---- LA FEUILLE DES RACCOURCIS (clause 407, lot N5 ; clause 417, 7A) ---- */

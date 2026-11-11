@@ -13,7 +13,8 @@
 //  Mesure du banc (aud-d16-nachweis-quellen.test.js) : 7 lectures → 3.
 // ============================================================
 import { sGetViele } from "../../lib/storage.js";
-import { bueroRepository } from "./buero.js";
+import { leseFehlerFuer } from "../../lib/leseFehler.js";
+import { bueroRepository, BUERO_KEY, BUERO_KONFIG_KEY } from "./buero.js";
 import { AZK_KORREKTUR_KEY } from "./azk.js";
 import { AZK_EINSTELLUNGEN_KEY } from "./azkEinstellungenRegel.js";
 
@@ -30,7 +31,13 @@ export async function nachweisQuellenLesen() {
     bueroRepository.konfigListe(),
   ]);
   const r = roh || {};
+  // c-lohn1 (11.11.2026, relevé par c-lohn2) : une lecture TOMBÉE sans miroir rendait le repli ([] / {})
+  // comme une source « lue et vide » — le Stundenzettel s'imprimait sans le dire. La forme ne change pas ;
+  // `unlesbar` NOMME les sources tombées (vide = toutes lues), pour que l'écran le dise.
+  const unlesbar = ["state:antraege", "state:verwaltung", NACHWEIS_QUELLEN_KEY, AZK_KORREKTUR_KEY,
+    AZK_EINSTELLUNGEN_KEY, BUERO_KEY, BUERO_KONFIG_KEY].filter((k) => leseFehlerFuer(k));
   return {
+    unlesbar,
     antraege: liste(r["state:antraege"]), verwaltung: karte(r["state:verwaltung"]),
     merk: karte(r[NACHWEIS_QUELLEN_KEY]), azkKorrekturen: liste(r[AZK_KORREKTUR_KEY]),
     buero, bkonfig, azkEinstellungen: liste(r[AZK_EINSTELLUNGEN_KEY]),

@@ -90,7 +90,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
   // Baustelle, Kolleg:in ou Abteilung ; elle filtre les fils ET l'annuaire, l'état vide le dit.
   const [suche, setSuche] = useState("");
   const verzeichnis = verzeichnisZeilen(zeilen).filter((r) => sucheTrifft(suche, r));
-  const fuss = held ? heldFuss({ offen: held.offen, ueberfaellig: held.ueberfaellig, antraegeOffen }) : null;
+  const fuss = held ? heldFuss({ offen: held.offen, ueberfaellig: held.ueberfaellig, antraegeOffen, unbekannt: held.unbekannt }) : null;
   const IK = { list: P.chat, todo: P.stern, bell: P.glocke };
   const seg = [["list", "Chats", z.chats], ["todo", "Für dich", z.fuerDich]];   // FIX-TEAM 09.11 (Wilfrid : « Mitteilungen löschen partout, Team le remplace ») : plus de pilule Mitteilungen ; ses lignes sont dans Für dich (Hinweise)
   const liste = (

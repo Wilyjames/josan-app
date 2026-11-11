@@ -38,7 +38,7 @@ const A = {
   "beleg-frei": { baustelleKey: "02.11-08.11.26|0", baustelle: "ECRAN-TEST", automatisch: true, status: "freigegeben",
     freigegebenVon: "Kraftstoff", freigegebenAm: "2026-10-28T09:00:00.000Z" },
 };
-const { "beleg-hand": _weg, ...B } = A;
+const B = { ...A }; delete B["beleg-hand"];
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;

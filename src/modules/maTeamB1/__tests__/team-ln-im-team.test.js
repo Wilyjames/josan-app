@@ -9,7 +9,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 
-const APP = fs.readFileSync(path.resolve(__dirname, "../../../legacy/App.jsx"), "utf8");
+const APP = fs.readFileSync(path.resolve(import.meta.dirname, "../../../legacy/App.jsx"), "utf8");
 const teamZeile = APP.split("\n").find((l) => l.includes("<TeamMaB1 data={data}")) || "";
 const teamTeil = teamZeile.slice(teamZeile.indexOf(":antrOeffne&&antrOeffne.team?"));
 

@@ -66,7 +66,7 @@ describe("REPARE ⑥ — l'alerte d'echeance part sans que personne n'ouvre l'on
     expect(g[0].prioritaet).toBe("wichtig");
     expect(g[0].text, "le texte NOMME l'homme, le type et la DATE").toContain("P-REP7, Max");
     expect(g[0].text).toContain("P-REP7-Bahnarzt");
-    expect(g[0].text).toContain("2026-11-01");
+    expect(g[0].text).toContain("01.11.2026");   // r29c-04 (11.11.2026) : la date se lit en allemand ; l'ISO reste dans l'identifiant (ligne du dessus)
     expect(g[0].text, "jamais un compte a rebours : il rajeunirait l'alerte")
       .not.toMatch(/\d+ Tage/);
   });

@@ -275,6 +275,15 @@ export function belegNochNichtFaellig(anfrage, now = new Date()) {
   const heute = berlinTag(now);
   return !!t && !!heute && t > heute;
 }
+/** HOTFIX 11.11 (Wilfrid, capture 14:42) : « joindre le Tankbeleg n est plus accessible ». Une Anfrage angenommen et payée pour
+ *  une Schicht À VENIR (on fait le plein la veille) : belegNochNichtFaellig rend belegFehlt faux — juste pour les relances et le badge
+ *  (le Beleg n est pas encore EN RETARD), mais l envoi disparaissait avec. Ici : le Beleg peut être ENVOYÉ dès que l argent est parti,
+ *  avant la Schicht, avec exactement les autres règles de belegFehlt (montant 0, Belegverlust, Rückzahlung, Beleg déjà là). */
+export function belegEinreichbar(anfrage, now = new Date()) {
+  if (belegFehlt(anfrage, now)) return true;
+  if (!belegNochNichtFaellig(anfrage, now)) return false;
+  return belegFehlt(anfrage, new Date(schichtTagDerAnfrage(anfrage) + "T12:00:00Z"));
+}
 export function belegFehlt(anfrage, now = new Date()) {
   if (!anfrage || !anfrage.transaktion) return false;
   if (belegNochNichtFaellig(anfrage, now)) return false;
@@ -1695,7 +1704,7 @@ export function fuelPrognose(data, fuelwk, weekTag) {
 export const RUECKZAHLUNG_GRUND = {
   storniert: "Schicht storniert",
   ausfall: "Ausfallschicht",
-  nicht_erschienen: "nicht zum Schicht erschienen / aus dem Plan entfernt",
+  nicht_erschienen: "nicht zur Schicht erschienen / aus dem Plan entfernt",
   // Bloc 17 : les CINQ cas de la mission — gelöscht et « non exécutée »
   // déclenchent aussi le remboursement.
   geloescht: "Schicht gelöscht",

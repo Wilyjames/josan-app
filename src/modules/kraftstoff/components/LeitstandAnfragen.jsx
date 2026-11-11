@@ -6,13 +6,13 @@
 //  ÉDITABLE, pièce jointe — actions Annehmen (notiz Pflicht) /
 //  Ablehnen (grund Pflicht).
 // ============================================================
-import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useState, useRef } from "react"; import FreigabeFahrten from "./FreigabeFahrten.jsx"; import ZeitOrdnungWahl from "./ZeitOrdnungWahl.jsx"; import { useZeitOrdnung } from "../ordnungMerken.js"; import { anfragenNachZeit } from "../zeitOrdnung.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { fuhrparkRepository } from "../../fuhrpark/repository.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { fahrerHinweise, hinweisNotiz } from "../fahrerHinweise.js";
 import { tt } from "../../../i18n.js";
-import { euro, clean, tsLabel } from "../../../lib/format.js";
+import { euro, clean, tsLabel } from "../../../lib/format.js"; import { geraeteZeitHinweis } from "../geraeteZeit.js"; import { freigabeQuittung, istOffline } from "../freigabeQuittung.js"; // S-FLOTTE-10b · P063-F5
 import { monthKey, berlinTag } from "../../../lib/dates.js";
 import { statusInfo, leitstandSortiert, routenPunkte, gegenstandslosIndex,
   genehmigteDesMonats, korrekturBrauchtHand, schichtBereitsFreigegeben, anfrageZeitpunkt, freigabeStand, fahrtenDerAnfrage, fahrtenText, fahrtenFreigabeAbweichung } from "../logic.js";
@@ -38,7 +38,7 @@ import { gleicherName } from "../../../lib/format.js";
 // (`state:nachfassen`, domaine `nachfassen`) : ce fichier ne l ecrit jamais
 // dans la demande, il le LIT pour le decideur et l OFFRE a qui pointe.
 import { nachfassenRepository, nachfassGlockeLaeuten } from "../../audit/nachfassenRepository.js";
-import NachfassMarke, { useNachfassRegarde } from "../../audit/components/NachfassMarke.jsx";
+import NachfassMarke from "../../audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../../audit/nachfassRegarde.js";
 import { antwortLage } from "../../../lib/antwortzeit.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; // AUD-D10-301 (04.11.2026)
 
@@ -184,15 +184,15 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
     const fertig = (r) => {
       if (quittiert) return;
       quittiert = true;
-      toast && toast(`✓ ${tt("Angenommen")} — ${euro(r.betragFreigegeben)}`
-        + (r.aufrechnung > 0 ? ` · ${tt("Aufrechnung")} ${euro(r.aufrechnung)} → ${tt("gesendet")} ${euro(r.auszahlung)}` : ""));
-      setModus(null); setBusy(false);
+      const q = freigabeQuittung(r, { offline: istOffline(), tt }); // P063-F5 : hors ligne, rien n'est encore parti
+      toast && toast(q.text);
+      if (q.schliessen) { setModus(null); setBusy(false); }
     };
     try {
       fertig(await annehmen({ anfrageId: a.id, betragFreigegeben: b, notiz: notizMitPruefung, doppelGrund,
         freigegebenFuer: (a.baustellen && a.baustellen.length) ? [...nurFuer] : null, fahrtenFreigegeben: a.fahrten && a.fahrten.length ? Object.entries(fahrtWahl).filter(([, w]) => +w > 0).map(([schichtId, wege]) => ({ schichtId, wege: +wege })) : null, geschrieben: fertig }));
     } catch (e) { if (quittiert) console.warn("[kraftstoff] nach der Freigabe", e); else toast && toast(e.message, "err"); }
-    if (!quittiert) setBusy(false); } finally { laeuftRef.current = false; }
+    if (quittiert) setModus(null); setBusy(false); } finally { laeuftRef.current = false; }
   };
 
   const tuAblehnen = async () => { if (laeuftRef.current) return; laeuftRef.current = true; try {
@@ -308,7 +308,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
             : plausi.stufe === "ungewoehnlich" ? "orange" : "grau")}
           title={plausi.punkte.map((p) => "• " + tt(p.grund)).join(String.fromCharCode(10))}>
             {tt(PLAUSI_WORT[plausi.stufe])}</span>}
-        <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
+        <span className="kf-item-d">{tsLabel(a.createdAt)}{geraeteZeitHinweis(a, tt) && <em className="kf-klein" data-anker="kraftstoff.anfrage-geraetezeit">{` · ${geraeteZeitHinweis(a, tt)}`}</em>}</span>
       </div>
       {offen && plausi.punkte.length > 0 &&
         <div className="kf-item-z" style={{ flexWrap: "wrap", gap: 4 }}>
@@ -651,7 +651,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
     setNachfassStand((n) => n + 1);
     return { ...r, gelaeutet };
   };
-  const sortiert = leitstandSortiert(lt.anfragen);
+  const sortiert = leitstandSortiert(lt.anfragen); const [ordnung, setOrdnung] = useZeitOrdnung("anfragen", "tag");   // HOTFIX bureau (Wilfrid 11.11) : Tag / KW / Monat, le jour de la Schicht
   const offen = sortiert.filter((a) => a.status === "eingereicht").length;
   const offeneListe = sortiert.filter((a) => a.status === "eingereicht");
   // S-078 : le plan d'AUJOURD'HUI, contre l'instantané figé au dépôt.
@@ -821,6 +821,13 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
         </div>}
         {!lt.laedt && !sortiert.length && <div className="empty">
           <span className="empty-ic">⛽</span>{tt("Keine Kraftstoff-Anfragen.")}</div>}
+        {!lt.laedt && sortiert.length > 0 && <ZeitOrdnungWahl wert={ordnung} onWahl={setOrdnung} anker="kraftstoff.anfragen-ordnung" />}
+        {anfragenNachZeit(sortiert, ordnung, anfrageZeitpunkt).map((ab) => ab.gruppen.map((g) => (
+        <div key={ab.abschnitt + ":" + g.schluessel} data-anker="kraftstoff.anfragen-gruppe" data-abschnitt={ab.abschnitt} data-gruppe={g.schluessel}>
+        <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-3) 0 var(--sp-2)" }}>
+          <b>{g.label}{ab.abschnitt === "offen" ? "" : ` · ${tt("entschieden")}`}</b>
+          <span className="lnp-zahl"><b>{g.anzahl}</b> {tt(g.anzahl === 1 ? "Anfrage" : "Anfragen")}</span>
+        </div>
         <div className="kf-liste">
           {/* BUGS-947 S146-8 — LA CARTE NE SE REMONTAIT JAMAIS. Sa clef etait
               `a.id` seul : `betrag`, `revBetrag`, `notiz` et `ukErgebnis` sont
@@ -829,7 +836,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               decision, le formulaire de revision s ouvrait sur l ancien
               montant PROPOSE au lieu du montant LIBERE. La clef porte donc ce
               qui change ces valeurs : le statut et le montant libere. */}
-          {sortiert.map((a) => (
+          {g.eintraege.map((a) => (
             <AnfrageKarte key={`${a.id}:${a.status}:${a.betragFreigegeben == null ? "-" : a.betragFreigegeben}`}
               a={a} fahrzeuge={fahrzeuge} alleAnfragen={sortiert} fahrzeugPlan={a.status === "eingereicht" ? fahrzeugGeplant(a, weeks) : null}
               entfaellt={entfallen.get(a.id) || null}
@@ -842,6 +849,7 @@ export default function LeitstandAnfragen({ lt, fahrzeuge, toast, weeks = [], dr
               pruefung={pruefungVon(a)} schwelleProzent={schwelleProzent} schwelleBereit={schwelleBereit} />
           ))}
         </div>
+        </div>)))}
         <div className="hint">{tt("Reihenfolge: älteste offene Anfrage zuerst. Beide Beträge bleiben dauerhaft gespeichert — der Vorschlag ist eine Rechenhilfe, freigegeben wird, was du einträgst.")}</div>
       </div>
     </section>

@@ -17,6 +17,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { monatDe, statusInfo, belegFehlt, belegDifferenz, routenPunkte, belegBasis, anfrageZeitpunkt, fahrtenDerAnfrage, fahrtenFreigegebenDer, fahrtenText } from "../logic.js";
+import { belegTuerOffen, sendeKnopfGesperrt } from "../belegTuer.js";
 // Bloc 16 : l'analyse complète — plusieurs PDF, plusieurs pages, Multitank.
 import { erkenneDateien } from "../ocr.js";
 import { useKraftstoff } from "../hooks.js";
@@ -39,7 +40,7 @@ const BEWEGUNG_LABEL = {
   auszahlung: "Auszahlung",
 };
 
-export function BelegUpload({ anfrage, onEinreichen, toast }) {
+export function BelegUpload({ anfrage, onEinreichen, toast, faellig = true }) {
   // Wortlaut 47.2 : PLUSIEURS tickets par demande (Multitank) — chaque
   // photo est lue par l'OCR, la somme fait le Vorschlag.
   const [fotos, setFotos] = useState([]);      // [{ name, type, data }]
@@ -49,6 +50,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
   const [ungelesen, setUngelesen] = useState([]); // fichiers dont AUCUN montant n'a pu être lu
   const [ocrLaeuft, setOcrLaeuft] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [gesendet, setGesendet] = useState(false);
   const ref = useRef();
   // BUGS-947 S148-3 / S148-7 : le numero de la derniere lecture OCR lancee.
   const ocrLauf = useRef(0);
@@ -84,6 +86,19 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
   const [trajekt, setTrajekt] = useState("");
   const [kmStand, setKmStand] = useState("");
 
+  // 11.11.2026 (M1.c-kraft, K2) : UNE lecture OCR, pour l'ajout COMME pour la suppression. La suppression relançait
+  // une lecture sans compteur : celle des trois tickets, plus lente, écrasait celle des deux restants.
+  // OCR en arrière-plan (tesseract.js + pdfjs lazy) — chaque fichier, chaque page, chaque ticket est lu (Bloc 16) ;
+  // la SOMME fait le Vorschlag, JAMAIS substituée à la saisie du MA. Seule la dernière lancée a le droit d'écrire.
+  const lesen = (liste) => {
+    const n = ++ocrLauf.current;
+    if (!liste.length) { setOcrLaeuft(false); return; }
+    setOcrLaeuft(true);
+    erkenneDateien(liste).then((r) => {
+      if (n !== ocrLauf.current) return;
+      setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
+  };
+
   const fotoWaehlen = async (ev) => {
     const files = [...(ev.target.files || [])];
     ev.target.value = "";
@@ -94,7 +109,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
       const alle = [...fotos, ...neue];
       // BUGS-947 S149-1 : d autres fichiers sont un autre envoi.
       dateiIdsRef.current = null;
-      setFotos(alle); setOcr(null); setTickets([]); setUngelesen([]); setOcrLaeuft(true);
+      setFotos(alle); setOcr(null); setTickets([]); setUngelesen([]);
       // ============================================================
       //  BUGS-947 S148-7 — LA LECTURE QUI REVIENT EN DERNIER GAGNAIT.
       //
@@ -107,13 +122,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
       //
       //  Un compteur de course : seule la derniere lancee a le droit d ecrire.
       // ============================================================
-      const n = ++ocrLauf.current;
-      // OCR en arrière-plan (tesseract.js + pdfjs lazy) — chaque fichier,
-      // chaque page, chaque ticket est lu (Bloc 16) ; la SOMME fait le
-      // Vorschlag, JAMAIS substituée à la saisie du MA.
-      erkenneDateien(alle).then((r) => {
-        if (n !== ocrLauf.current) return;
-        setOcr(r.summe); setTickets(r.tickets); setUngelesen(r.nichtGelesen || []); setOcrLaeuft(false); });
+      lesen(alle);
     } catch (err) { toast && toast(err.message, "err"); }
   };
 
@@ -128,6 +137,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
     const fertig = (r) => {
       if (quittiert) return;
       quittiert = true;
+      setGesendet(true);   // 11.11.2026 (K3) : le formulaire reste plein jusqu'à la relecture — le bouton ne se réarme pas
       dateiIdsRef.current = null;
       const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : anfrage.transaktion.betrag);
       toast && toast(diff < 0
@@ -160,16 +170,15 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
 
   return (
     <div className="kf-beleg no-print">
-      <div className="kf-beleg-h">🧾 <b>{tt("Tankbeleg fehlt")}</b> — {tt("bitte Foto + Betrag einreichen")}</div>
+      <div className="kf-beleg-h">🧾 <b>{faellig ? tt("Tankbeleg fehlt") : tt("Tankbeleg einreichen")}</b> — {tt("bitte Foto + Betrag einreichen")}</div>
       <div className="kf-beleg-row">
         {fotos.map((f, i) => (
           <span key={i} className="kfs-upok">📷 {f.name}
             <button className="linkbtn del" onClick={() => {
               const rest = fotos.filter((_, j) => j !== i);
+              dateiIdsRef.current = null;   // d'autres fichiers sont un autre envoi (S149-1)
               setFotos(rest); setOcr(null); setTickets([]); setUngelesen([]);
-              if (rest.length) { setOcrLaeuft(true);
-                erkenneDateien(rest).then((r2) => {
-                  setOcr(r2.summe); setTickets(r2.tickets); setUngelesen(r2.nichtGelesen || []); setOcrLaeuft(false); }); }
+              lesen(rest);
             }}>✕</button></span>))}
         <button className="btn-ghost sm" onClick={() => ref.current && ref.current.click()}>
           📷 {fotos.length ? tt("weiteren Beleg hinzufügen") : tt("Beleg oder PDF hinzufügen")}</button>
@@ -211,7 +220,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
              illisible se dit ici, sinon la somme passe pour complète. */}
         {!ocrLaeuft && ungelesen.length > 0 && (
           <span className="kf-ocr warn">⚠️ {ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span>)}
-        <button className="btn-prim kf-beleg-send" disabled={busy || !fotos.length || !String(betrag).trim()}
+        <button className="btn-prim kf-beleg-send" disabled={sendeKnopfGesperrt({ busy, gesendet, fotos, betrag })}
           title={!fotos.length ? tt("Zuerst den Beleg anhängen") : !String(betrag).trim() ? tt("Zuerst den Betrag eintragen") : undefined} onClick={senden}>
           {busy ? tt("Wird gesendet …") : tt("Beleg senden")}
         </button>
@@ -231,7 +240,7 @@ export function BelegUpload({ anfrage, onEinreichen, toast }) {
               {t.betraege && t.betraege.length > 1 &&
                 <span> · {tt("mehrere Beträge")}: {t.betraege.map((x) => euro(x)).join(" / ")}</span>}
               {t.unsicher.length > 0 &&
-                <span style={{ color: "#B4530A" }}> · ⚠ {tt("unsicher — bitte manuell prüfen")}: {t.unsicher.join(", ")}</span>}
+                <span style={{ color: "var(--st-warn)" }}> · ⚠ {tt("unsicher — bitte manuell prüfen")}: {t.unsicher.join(", ")}</span>}
             </div>))}
         </div>
       )}
@@ -469,6 +478,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
       {anfragen.map((a) => {
         const st = statusInfo(a.status);
         const fehlt = belegFehlt(a);
+        const tuer = belegTuerOffen(a);   // 11.11.2026 (K1) : la porte du dépôt n'est pas la relance (belegTuer.js)
         return (
           <div key={a.id} className={"kf-item " + st.farbe} data-anker="mitarbeiter-kraftstoff-beleg" data-id={a.id} data-baustelle={(a.schichtInfo && a.schichtInfo.baustelle) || ""} data-datum={String(anfrageZeitpunkt(a) || "").slice(0, 10)}>
             <div className="kf-item-h">
@@ -508,7 +518,7 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
             </div>
             {a.status === "abgelehnt" && a.ablehnungsgrund &&
               <div className="kf-abl">✕ {tt("Ablehnungsgrund")}: {a.ablehnungsgrund}</div>}
-            {fehlt && !nurLesen && <BelegUpload anfrage={a} onEinreichen={belegEinreichen} toast={toast} />}
+            {tuer && !nurLesen && <BelegUpload anfrage={a} faellig={fehlt} onEinreichen={belegEinreichen} toast={toast} />}
             {fehlt && nurLesen && <div className="hint">🧾 {tt("Beleg fehlt")} — {tt(MA_ANSICHT_SPERRWORT)}</div>}
             {/* Le fil du Tankbeleg — il n'existait que chez le gestionnaire.
                 Il s'ouvre tout seul quand il y a un message non lu de sa part. */}
