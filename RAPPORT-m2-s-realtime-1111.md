@@ -16,10 +16,10 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 | S-RT-01 | version | `public.app_state` (porte REST) | Aucun CAS au serveur : un `update` de `value` sans `version` passe ; la version peut reculer. Un poste qui avait lu avant écrit `where version = n` et écrase l'autre sans refus. | CORRIGÉE derrière AUS (426000), banc rouge → vert |
 | S-RT-02 | updated_at | `public.app_state` | Aucun déclencheur : `updated_at` = horloge du navigateur. Horloge en retard → la ligne échappe à `updated_at > seit` (`aenderungenSeit`). | CORRIGÉE derrière AUS (426000), banc rouge → vert |
 | S-RT-03 | publication | `public.app_state_signal` | Le signal recopie la version : valeur changée, même version → le temps réel annonce « rien de neuf ». | CORRIGÉE par 426000 (la version monte), banc |
-| S-RT-04 | idempotence | `public.schreib_quittungen` | Une ligne par intention d'écriture, jamais purgée (aucune fonction ne la vide). Pas de perte, mais la table grossit sans fin. | TROUVÉE, non corrigée (une purge = suppression de données : décision à prendre) |
-| S-RT-05 | version | `public.app_state` | Clé supprimée puis recréée : la version repart de 1 (pas de mémoire). Un poste qui tient l'ancienne version 1 peut écrire dessus. Cas rare. | TROUVÉE, restante (notée dans la fiche) |
+| S-RT-04 | idempotence | `public.schreib_quittungen` | Une ligne par intention d'écriture, jamais purgée (aucune fonction ne la vide). Pas de perte de saisie. Elle ne se remplit que si l'interrupteur client `schreib_quittung` est allumé. | TROUVÉE, NON corrigée : une purge est un DELETE → décision de Wilfrid. Proposition : garder 30 jours (un rejeu de file plus vieux n'existe pas), purge par tâche, derrière AUS. Taille en prod demandée à A. |
+| S-RT-05 | version | `public.app_state` | Clé supprimée puis recréée : la version repart de 1. | CLASSÉE sans correction : `app_state` n'a aucune policy DELETE, un compte connecté ne peut pas supprimer (banc : 0 ligne). Seul un geste du serveur (reset, migration) le fait. Un déclencheur de plus pour ce cas ne se justifie pas. |
 | S-RT-06 | idempotence | `public.ansprechpartner` + `src/data/repositories/stammdatenTabellen.js:561` | Lecture puis insertion, aucune contrainte unique sur (baustelle_id, name) : un double envoi ferait deux lignes. MAIS `ansprechpartnerZeileSchreiben` n'a aucun appelant : chemin mort aujourd'hui. | TROUVÉE, pas de correction (rien à corriger tant que le chemin dort ; à l'activation : index unique derrière AUS) |
-| S-RT-07 | version | 25 tables miroir (`kv_version`) | Policy d'écriture pour `authenticated` sur des tables que seuls les déclencheurs devraient écrire ; une écriture REST directe ferait diverger le miroir du blob. Non prouvé par banc. | INFO envoyée à M2.s-droits (copie chef), domaine RLS |
+| S-RT-07 | version | 25 tables miroir (`kv_version`) | Policy d'écriture pour `authenticated` sur des tables que seuls les déclencheurs devraient écrire ; une écriture REST directe ferait diverger le miroir du blob. Non prouvé par banc. | INFO envoyée à M2.s-droits (copie chef), domaine RLS. Essai local : les miroirs sont vides tant que `kv_spiegel` est éteint, donc rien à écrire dessus ici ; reste non prouvé. |
 
 ## Vérifié sans faute
 - (b) Tables en lignes : 176 ont `updated_at`, 120 un déclencheur `BEFORE UPDATE` qui le pose ; les 56 autres ne sont écrites que par RPC ou déclencheur (`now()` dans le SQL), sauf `app_state` (S-RT-02) et les miroirs (S-RT-07).
@@ -38,7 +38,7 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 - `read_from["app_state:stempel"] = "server"` — AUS. Fiche : `docs/schalter/app-state-stempel.md`.
 
 ## Bancs (codes nus)
-- `npx vitest run src/__tests__/m2-s-realtime src/__tests__/w4/migrationen-versionen-eindeutig.test.js` → 2 fichiers, 17 tests, code 0.
+- `npx vitest run src/__tests__/m2-s-realtime src/__tests__/w4/migrationen-versionen-eindeutig.test.js` → 2 fichiers, 18 tests, code 0.
 - `npx vitest run src/__tests__/hygiene-base/c-eventlog-stand-ohne-transition-pglite.test.js src/__tests__/srv-app-state-declencheurs src/__tests__/w4/rls-schreiben-eigene-eintraege-pglite.test.js src/__tests__/sans-collision` → 8 fichiers, 136 verts, 1 rouge, code 1.
   Le rouge est attendu : `hygiene-base/c-eventlog` ⑤ compte 72 déclencheurs, il y en a 73. Je n'ai pas touché ce banc (règle : le lot L le met à jour avec sa migration).
 
@@ -57,7 +57,5 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 3. Prod : `select count(*) from schreib_quittungen` (S-RT-04).
 
 ## POINT D'ARRÊT
-Wagon 1 rendu au chef par le bus (message 20261111T040912Z-…-r9dt), tête f90ddedbc3 puis ce commit (rapport seul).
-Fait depuis : tables en lignes et miroirs relus (S-RT-06, S-RT-07).
-Plan, todos, corbeille relus : idempotents par contrainte unique.
-Reste : VERDICT du wagon 1 ; réponses de A aux 3 comptages ; à chaque « TRAIN n en prod » : merge de la tête puis rejeu du banc. Pas fini.
+Wagon 1 relu par le chef et rendu à A (bus 20261111T041355Z-M2_chef-serveur-A-nyle). Depuis : S-RT-04 (proposition, décision à prendre), S-RT-05 (classée, banc), miroirs (non prouvable en local).
+Reste : VERDICT de A ; réponses aux 3 comptages ; à chaque « TRAIN n en prod » : merge de la tête puis rejeu de `src/__tests__/m2-s-realtime`. Pas d'autre faute ouverte dans mon poste.
