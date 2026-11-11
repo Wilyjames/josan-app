@@ -965,7 +965,7 @@ const kv = {
   //     même pièce ne trouve plus rien à détruire (« Dokument nicht gefunden »),
   //     donc il ne peut pas emporter la voisine.
   // ------------------------------------------------------------
-  async dokumentEndgueltigLoeschen({ id, grund, akteur, drole } = {}) {
+  async dokumentEndgueltigLoeschen(ruf = {}) { const { id, grund, akteur, drole } = ruf;   // AV-04 : `ruf` garde la première lecture de l'Akte d'un rejeu à l'autre
     rueckwegRolleWache(drole);
     const g = rueckwegGrundWache(grund);
     const S = norm(await sGet(VERWALTUNG_KEY, null)); h3RegisterGeprueft();
@@ -981,8 +981,8 @@ const kv = {
     // contrôle. C'est là que vivait `g25-frei-2025.pdf` (n°403).
     const A = await h3AkteFuerGeste();   // H3 · tour 2 (relecture) : une Personalakte lue en ÉCHEC n'est pas une Akte vide — le geste est refusé, rien n'est écrit (verwaltung/sichereLesung.js)
     const dokumente = { ...(A.dokumente || {}) };
-    const sensibelWeg = !!dokumente[id];
-    const dateiId = clean((dokumente[id] || {}).dateiId) || null;
+    const ersteAkte = ersterPassage(ruf, () => dokumente[id] || null);   // AV-04 (RGPD art. 17) : au rejeu après Kollision, l'entrée d'Akte est déjà partie — on juge sur celle du premier passage, et le binaire est détruit
+    const sensibelWeg = !!ersteAkte; const dateiId = clean((ersteAkte || {}).dateiId) || null;
     delete dokumente[id];
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente });
     await sSet(VERWALTUNG_KEY, { ...S,
@@ -1017,9 +1017,9 @@ const kv = {
       titel: tt("Dokument endgültig gelöscht"), text: g,
       ziel: { view: "dokumente" } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return { id, endgueltig: true, dateiEntfernt: sensibelWeg,
+    return gesteFertig(ruf, { id, endgueltig: true, dateiEntfernt: sensibelWeg,
       binaerEntfernt: !!(dateiWeg && dateiWeg.datei),
-      indexzeileEntfernt: !!(dateiWeg && dateiWeg.zeile) };
+      indexzeileEntfernt: !!(dateiWeg && dateiWeg.zeile) });
   },
 
   // ------------------------------------------------------------
