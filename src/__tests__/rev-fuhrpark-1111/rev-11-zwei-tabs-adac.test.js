@@ -9,8 +9,8 @@ import { _resetDemo } from "../../modules/notifications/repository.js";
 beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
 const lies = async (id) => (await sGet(FUHRPARK_KEY, null)).fahrzeuge.find((x) => x.id === id);
 // la forme exacte de `bearbeiten` (FahrzeugListe) puis de `tuSpeichern` (FahrzeugFormular)
-const formular = (x) => ({ kennzeichen: "", name: "", typ: "auto", verbrauch: "", tuevBis: "", status: "verfuegbar", notiz: "", adac: false, adacNummer: "", adacBis: "",
-  ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" });
+const LEER = { kennzeichen: "", name: "", typ: "auto", verbrauch: "", tuevBis: "", status: "verfuegbar", notiz: "", adac: false, adacNummer: "", adacBis: "" };
+const formular = (x) => ({ ...LEER, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" });
 
 describe("REV-FUHRPARK 11 · ADAC dans un onglet, fiche dans l'autre", () => {
   it("l'ADAC posé dans l'onglet 1 survit au « Fahrzeug speichern » de l'onglet 2 ouvert avant", async () => {
