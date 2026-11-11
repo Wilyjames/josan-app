@@ -811,6 +811,7 @@
   "20261111423200",
   "20261111423210",
   "20261111423220",
+  "20261111423230",
   "20261111423300",
   "20261111423400",
   "20261111423410",
@@ -5190,7 +5191,7 @@
    "chat_faden_bilanz(p_gruppen jsonb, p_mich text, p_dedup boolean)": "a5b98ef29f2e079503c468674705bef8",
    "chat_faeden_nebendaten_verschieben(p_paare jsonb)": "c9f55e49b95c6e6b75df11e701847add",
    "chat_nebendaten_an()": "8542771ceb0e89414ed04306d19869df",
-   "chat_ungelesen_tabellen(p_konv uuid[])": "6655c221d65d7f6eda7fddc7b7693a40",
+   "chat_ungelesen_tabellen(p_konv uuid[])": "fe7e72c9ea1e9fea5bbbb37653dd8115",
    "chatindex_folgen()": "987706e0b4c8de2468ac3d6ddb8f1a65",
    "checkin_basis()": "76b8d0ee48eb20e516a24ff2c03c9e44",
    "conf2_schicht_ende(p_snap jsonb)": "db4b0a764f62c8b350752590ac0748aa",
@@ -13137,5 +13138,5 @@
    "urlaub_stand": "2e76d51221e80d39f01dce416ba06bd0"
   }
  },
- "gelesen_am": "2026-11-11T18:38:30.457Z"
+ "gelesen_am": "2026-11-11T18:59:20.571Z"
 }
