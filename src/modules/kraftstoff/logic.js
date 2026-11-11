@@ -9,7 +9,7 @@
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean } from "../../lib/format.js";
+import { clean, euro } from "../../lib/format.js";
 import { darfSchreiben, istProfil } from "../../lib/roles.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -1415,8 +1415,8 @@ export function freigabeAbweichungen(anfragen) {
       vorschlag: +a.betragVorschlag || 0,
       freigegeben: +a.betragFreigegeben || 0,
       differenz: diff, ohneVorschlag,
-      notiz: a.bearbeitungNotiz || "",
-      bearbeiter: a.bearbeiter || "",
+      notiz: (() => { const k = (a.revisionen || []).filter((r) => r && r.aktion === "freigabe_korrigiert").pop(); return k ? (a.bearbeitungNotiz ? a.bearbeitungNotiz + " · " : "") + "Korrektur " + euro(k.betragAlt) + " → " + euro(k.betragNeu) + ": " + (k.grund || "") : (a.bearbeitungNotiz || ""); })(),   // P063-F2 : le motif de la DERNIÈRE correction, pas seulement la note de l'ancienne Freigabe
+      bearbeiter: ((a.revisionen || []).filter((r) => r && r.aktion === "freigabe_korrigiert").pop() || {}).akteur || a.bearbeiter || "",
       datum: (a.transaktion && a.transaktion.gesendetAm) || a.updatedAt || a.createdAt || null,
     });
   }
