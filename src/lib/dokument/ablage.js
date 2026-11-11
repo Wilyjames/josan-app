@@ -83,7 +83,7 @@ import { korrekturPruefenAlle, korrekturHerkunft, KORREKTUR_ART } from "./korrek
 // ici : l'écran, le Postfach et la Mappe lisent le même fichier.
 import {
   freigabePruefen, freigabeStand, freigabeZuruecknehmen,
-  verteiltEintrag, istVerteilt, umlaufHinzufuegen, UMLAUF_ART, VERTEIL_WEG,
+  verteiltEintrag, istVerteilt, istUnterwegs, umlaufHinzufuegen, UMLAUF_ART, VERTEIL_WEG,
   korrekturAnfrageAusEntscheidung, KORREKTUR_ANFRAGE_ART, BEREIT_ZUR_UNTERSCHRIFT,
   sammelKandidaten, sammelverantwortlicherPruefen,
 } from "./vertrauen.js";
@@ -862,15 +862,16 @@ const _ablageRoh = {
     //
     //  Les trois états qui SUIVENT l'envoi (`DOKUMENT_UEBERGAENGE` : zurück,
     //  unterschrieben, abgelehnt) ne s'atteignent que depuis « gesendet » : ils
-    //  disent la même chose, et la liste est celle que `versenden` emploie
-    //  déjà (`schonUnterwegs`, plus bas) — un seul nom pour un seul fait.
+    //  disent la même chose. La question n'a plus qu'UN corps —
+    //  `vertrauen.js#istUnterwegs` — parce qu'elle était écrite deux fois et
+    //  que les deux copies avaient déjà divergé. Les lectures de l.1830 et
+    //  l.1981 restent les leurs : elles demandent autre chose (« faut-il
+    //  garder la feuille rangée ? »), et `archiviert` y compte aussi.
     //
     //  CE QUI NE CHANGE PAS : un BROUILLON se corrige toujours en place, avec
     //  le retrait de la libération. Ce qui n'est pas parti n'est pas figé.
     // ------------------------------------------------------------
-    const schonUnterwegs = istVerteilt(dok)
-      || [Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT].includes(dok.zustand);
-    if (schonUnterwegs) {
+    if (istUnterwegs(dok)) {
       //  BUGS-947/S051-2 — UNE FASSUNG N'A QU'UNE SUITE, ICI AUSSI. La garde
       //  `schon_nachfolger` ne vivait que dans `versionAnlegen` (l.1429) ;
       //  cette branche appelle `neueVersion` en direct, et ni l'une ni l'autre
