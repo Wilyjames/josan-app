@@ -186,3 +186,8 @@ RESTE : N4 (lenteur, préfiltre), P052-4, soupçons, relecture des 7 fichiers ge
 - Reste côté serveur (garde complète : refuser l'écriture d'un mois clos) chez M2.s-paie / s-realtime, comme le notait p-lohn-c.
 - PR-lohn-c-04 : pas à moi (klaerung.js = Lot C, fait sur a/lot-c-sid-1111 @4b6df4f8a1 hors train ; KlaerungTab.jsx = c-lohn2, routé).
 - Bancs : module + 265 voisins + banc-doublon + sim5 → 481 / 5754 verts ; eslint 0 erreur.
+
+## Wagon 6 bis — PR-lohn-c-04, moitié ÉCRAN (boîte M1.c-lohn2 reprise, ordre M2 13:09Z)
+- components/KlaerungTab.jsx : à l'ouverture de « Verwerfen », le statut VU est figé (état React) et passé en 6e argument `erwartet` de `fallVerwerfen` (moitié dépôt : M1.lot-c, a/lot-c-sid-1111). Figé à l'ouverture, pas lu au clic : la liste rafraîchie montrerait déjà « geklärt ». Commits 8921550194 + 116d996553 (le 1er avec useRef rougissait eslint react-hooks/refs, corrigé par un état). Sans interrupteur : aucun montant, refus d'un geste périmé seulement.
+- Sonde de chef-profils lohn-c-klaerung.rouge.mjs (m2/p-lohn-c-1111, prise telle quelle), worktree temporaire = ma tête + a/lot-c-sid-1111 @6e3fa0f000 : ② ROUGE (verworfen=true, code 4) sans ma moitié → ② VERT (code 0) avec. ① vert.
+- Bancs : src/modules/lohn + bancs citant KlaerungTab → 322 / 3119 verts ; build 0 ; eslint 0 erreur.
