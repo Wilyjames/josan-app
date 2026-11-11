@@ -32,8 +32,8 @@ const QUELLE_TEXT = { [ORT_QUELLE.TREFFPUNKT]: "Treffpunkt", [ORT_QUELLE.BASIS]:
 
 function OrtZelle({ ort, r }) {
   if (!ort) return null;
-  if (!r) return <span className="fp-bedarf-ort" data-quelle="">{ort.baustelle} <span className="hint">…</span></span>;
-  return (<span className="fp-bedarf-ort" data-quelle={r.quelle}>
+  if (!r) return <span data-quelle="">{ort.baustelle} <span className="hint">…</span></span>;
+  return (<span data-quelle={r.quelle}>
     {ort.baustelle}{r.adresse ? ` · ${r.adresse}` : ""} <span className={`kf-chip ${r.quelle === ORT_QUELLE.GESCHAETZT ? "orange" : "grau"}`}>{tt(QUELLE_TEXT[r.quelle] || r.quelle)}</span>
     {r.lien ? <> <a href={r.lien} target="_blank" rel="noopener noreferrer">🗺 {tt("Karte")}</a></> : null}
     {!r.adresse && r.grund ? <> <span className="hint" data-grund={r.grund}>{tt("Adresse nicht gefunden")}</span></> : null}
@@ -86,7 +86,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
         <div className="sec-h"><span className="sec-n">{secIkone("🚗")}</span>
           <span className="sec-t">{tt("Fahrzeugbedarf aus dem Wochenplan")}</span>
           <span className="grow" />
-          <span className="fp-bedarf-tabs" role="tablist">
+          <span role="tablist">
             <button type="button" role="tab" aria-selected={tab === "bedarf"} className={`btn-ghost sm${tab === "bedarf" ? " aktiv" : ""}`} onClick={() => setTab("bedarf")}>{tt("Bedarf")}</button>{" "}
             <button type="button" role="tab" aria-selected={tab === "rueckblick"} className={`btn-ghost sm${tab === "rueckblick" ? " aktiv" : ""}`} onClick={() => setTab("rueckblick")}>{tt("Wochenrückblick")}</button>
           </span>
@@ -130,7 +130,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
                           <td data-label={tt("Vorschlag")}>
                             {b.status === "offen" && !b.vorschlaege.length && (b.motive.some((x) => x !== "fuehrerschein" && x !== "unbekannt")) && <span className="hint">{tt("Kein freies Fahrzeug im Zeitraum")}</span>}
                             {b.vorschlaege.map((v) => (
-                              <div key={v.fahrzeugId} className="fp-bedarf-vorschlag" data-fahrzeug={v.fahrzeugId}>
+                              <div key={v.fahrzeugId} data-fahrzeug={v.fahrzeugId}>
                                 <span title={v.gruende.map((g) => tt(g)).join(" · ")}>{v.kennzeichen} <small>({v.gruende.map((g) => tt(g)).join(" · ")})</small></span>{" "}
                                 {!nurLesen && <button type="button" className="btn-ghost sm" disabled={!!busy || fsGesperrt(b)}
                                   title={fsGesperrt(b) ? tt("Erst den Führerschein eintragen") : undefined}
