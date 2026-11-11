@@ -14,7 +14,7 @@ import { prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { matDeepLink } from "../../../lib/qr.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung } from "../logic.js";
+/* AUD-D09-301 (04.11.2026) : « 7,5 » restait 75 dans un champ numérique — ZahlFeld lit la virgule. */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAnzeige } from "../../../lib/zahlEingabe.js"; import { artikelStand, matEinheitCode, matKategorieLabel, matKategorieIcon, einheitFehler, rueckgabeFehler, rueckgabeStand, einheitHalter, matQrKennung, stueckGanzFehler } from "../logic.js";
 
 export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = [], mitarbeiter = [], wer, mat, onClose, toast,
   vorgabe = null, einheitNr = null, startModus = null, onPlanMengeAendern, onGebucht, geplanteAuf = null, darfSchreiben = true }) {   // P074-F1 : en lecture seule la fiche se lit, sortie et retour sont inertes et le disent
@@ -97,6 +97,9 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   // Le refus d'UNITÉ passe devant celui de MENGE — même ordre qu'à la sortie.
   const einheitBsFehler = einheitRueckgabeFehler || (modus === "rueckgabe" ? einheitFehler({ artikel, artikelId: artikel.id, einheitNr, typ: "rueckgabe", baustelle }, bewegungen) : null); const rueckgabeWarnung = einheitBsFehler // 27.10.2026 · audit n°8 ① — le chantier CHOISI est jugé aussi
     ? tt(einheitBsFehler)
+    // §17.22 : la pièce entière se dit NUE — « gewählt 0,5, möglich 4, zu viel
+    // -3,5 » serait un calcul de plafond sur un refus qui ne parle pas de plafond.
+    : stueckFehler ? tt(stueckFehler)
     : (rueckgabeSperre
       ? `${tt(rueckgabeSperre)}: ${tt("gewählt")} ${mengeNum}, ${tt("möglich")} ${rueckgabeMoeglich}, ${tt("zu viel")} ${Math.round((mengeNum - rueckgabeFrei.frei) * 100) / 100}.`
       : null);
@@ -110,6 +113,13 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const istGeplant = !geplanteAuf || !clean(baustelle) ? null
     : geplant.some((g) => clean(g).toLowerCase() === clean(empfaenger).toLowerCase());
   const grundFehlt = istGeplant === false && !!clean(empfaenger) && !clean(abwGrund);
+  // 11.11.2026 · revue c-material §17.22 — P004-01 (« une pièce est entière »)
+  // est une règle des QUATRE portes depuis aujourd'hui. L'écran doit donc la
+  // dire AVANT le clic, sinon il rouvre le silence que S41, le n°288 et le
+  // n°394 ont fermé : « l'écran ne découvre plus le refus au dernier clic ».
+  // Même juge que la porte (`stueckGanzFehler`, logic.js) et même PLACE dans
+  // l'ordre : juste après « une Menge > 0 », avant le plafond du Lager.
+  const stueckFehler = stueckGanzFehler(artikel, mengeNum);
   // ------------------------------------------------------------------
   //  05.09.2026 · S41 — LA SERRURE DE L'AUSGABE ÉTAIT MUETTE (famille n°310).
   //
@@ -144,6 +154,8 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
     ? `${tt("Fehlt")}: ${tt("Baustelle (aus der Einsatzplanung)")}`
     : !(mengeNum > 0)
       ? `${tt("Fehlt")}: ${tt("Menge")}`
+      : stueckFehler
+        ? tt(stueckFehler)
       : ausgabeWarnung
         ? ausgabeWarnung
         : !clean(empfaenger)
@@ -351,7 +363,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               {/* S41 : le motif de la serrure — les six causes, plus seulement une. */}
               {ausgabeSperrgrund && <div className="warnrow" style={{gridColumn:"1 / -1"}}>⚠️ <b>{ausgabeSperrgrund}</b></div>}
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
-                <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} title={ausgabeSperrgrund || ""} data-anker="material.ausgabe-buchen" onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
+                <button className="btn-prim" disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!stueckFehler || !!ausgabeWarnung || !clean(empfaenger) || grundFehlt || (uebergabeArt==="depot"&&!foto)} title={ausgabeSperrgrund || ""} data-anker="material.ausgabe-buchen" onClick={() => buchen("ausgabe")}>✓ {tt("Ausgabe verbindlich buchen")}</button>
                 <button className="btn-ghost sm" disabled={busy} onClick={() => setModus(null)}>{tt("Abbrechen")}</button>
               </div>
             </div>

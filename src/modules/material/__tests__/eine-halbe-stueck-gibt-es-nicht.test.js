@@ -150,3 +150,39 @@ describe("§17.22 ⑤ LES QUATRE PORTES refusent la demi-pièce — et n'écrive
     expect(a.menge).toBe(3);
   });
 });
+
+// ============================================================
+//  §17.22 (suite, même jour) — ET L'ÉCRAN LE DIT AVANT LE CLIC.
+//  Étendre la règle aux quatre portes rouvrait, au comptoir, le silence que
+//  S41 / n°288 / n°394 ont fermé : « l'écran ne découvre plus le refus au
+//  dernier clic ». La feuille d'action porte donc la cause, à sa PLACE dans
+//  l'ordre (juste après « une Menge > 0 », avant le plafond du Lager), et le
+//  banc S41 l'exige lui-même — il compte les causes de la serrure et du motif
+//  et les tient terme pour terme.
+// ============================================================
+describe("§17.22 ⑥ la feuille du comptoir dit la pièce entière AVANT le clic", () => {
+  const SHEET = fs.readFileSync(path.join(process.cwd(),
+    "src/modules/material/components/MaterialAktionSheet.jsx"), "utf8");
+
+  it("elle lit le juge de la porte, pas une copie", () => {
+    expect(SHEET).toContain("const stueckFehler = stueckGanzFehler(artikel, mengeNum);");
+  });
+
+  it("la serrure de l'Ausgabe la porte, à sa place dans l'ordre", () => {
+    expect(SHEET).toContain("disabled={busy || !baustelleGueltig || !(mengeNum > 0) || !!stueckFehler || !!ausgabeWarnung");
+  });
+
+  it("le motif de l'Ausgabe la nomme, au même rang", () => {
+    const i = SHEET.indexOf("const ausgabeSperrgrund =");
+    const bloc = SHEET.slice(i, i + 700);
+    expect(bloc.indexOf("stueckFehler")).toBeGreaterThan(bloc.indexOf('${tt("Menge")}'));
+    expect(bloc.indexOf("stueckFehler")).toBeLessThan(bloc.indexOf("ausgabeWarnung"));
+  });
+
+  it("au RETOUR, la phrase se dit NUE — pas de calcul de plafond sur un refus qui n'en parle pas", () => {
+    expect(SHEET).toContain(": stueckFehler ? tt(stueckFehler)");
+    const i = SHEET.indexOf("const rueckgabeWarnung");
+    const bloc = SHEET.slice(i, i + 600);
+    expect(bloc.indexOf("stueckFehler")).toBeLessThan(bloc.indexOf('${tt("gewählt")}'));
+  });
+});
