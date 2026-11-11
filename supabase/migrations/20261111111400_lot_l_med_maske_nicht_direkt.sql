@@ -17,5 +17,14 @@
 -- Idempotente. Aucune donnée touchée.
 -- ROLLBACK : grant execute on function public.med_maske(), public.med_stueck_verdeckt(text, text, text, text, boolean) to authenticated;
 -- =============================================================================
-revoke all on function public.med_maske() from public, anon, authenticated;
-revoke all on function public.med_stueck_verdeckt(text, text, text, text, boolean) from public, anon, authenticated;
+-- Gardé par to_regprocedure : un banc qui rejoue les migrations SANS celle qui crée le masque
+-- (h2/verlauf-*-perf) ne doit pas tomber ici.
+do $lotl$
+begin
+  if to_regprocedure('public.med_maske()') is not null then
+    revoke all on function public.med_maske() from public, anon, authenticated;
+  end if;
+  if to_regprocedure('public.med_stueck_verdeckt(text, text, text, text, boolean)') is not null then
+    revoke all on function public.med_stueck_verdeckt(text, text, text, text, boolean) from public, anon, authenticated;
+  end if;
+end $lotl$;
