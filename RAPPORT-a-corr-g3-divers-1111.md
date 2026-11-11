@@ -1,4 +1,48 @@
-# RAPPORT a/corr-g3-divers-1111 — passation (arrêt ordonné, 11.11.2026 ~01:26Z)
+# RAPPORT a/corr-g3-divers-1111 — poste M1.r25 (SAUVEGARDE §8, 11.11.2026 09:02Z)
+
+## POINT D'ARRÊT (M1.r25, 09:02Z) — arrêt ordonné par M1.chef-revues (relève §8)
+Tout ce qui est commité est vert. Rien en cours dans l'arbre de travail.
+- FAIT dans cette session : bancs des 5 commits WIP rejoués (verts, voir BANCS) ; **P034-02 corrigée** (ce commit).
+- RESTE, dans cet ordre :
+  1. **Migration 20261111307100 (P004-02)** : NON ÉCRITE, rien de commencé. Fonction serveur material_uebergabe_beantworten derrière
+     interrupteur AUS ; la porte refait elle-même le calcul de material/repository.js uebergabeBeantworten (~l.1228-1380 : Teilannahme,
+     retour « strittig », audit) sous verrou de ligne ; ne pas accepter de mouvements calculés par le client ; repli client 42883/PGRST202.
+     Fichier NEUF supabase/migrations/20261111307100_….sql + ligne « ausstehend » au manifeste + runbook docs/schalter/.
+  2. **Décision n° 15 (anforderungen D2)** : NON ÉCRITE. Spécification : origin/a/rev-anforderungen-1111:src/modules/anforderungen/ENTSCHEIDUNGEN-1111.md §3.
+     Proposition envoyée à M1.c-kraft (bus 20261111T034909Z-M1_r25-M1_c-kraft-f2mi, copie chef) : l'écrire dans kraftstoff/hooks.js l.66-70
+     (geste belegEinreichen du hook, par où passent MeineAnfragen et maB3/TankMa) + une fonction pure en fin de kraftstoff/logic.js —
+     deux fichiers déjà modifiés par cette branche, repository.js intouché. AUCUNE réponse reçue ; rien écrit dans kraftstoff.
+     Après un dépôt réussi (pas « schon »), best-effort : team_fuer_dich_lesen().offen, typ « tankbeleg_anfordern », Frist la plus ancienne,
+     anforderungenRepository.antworten(id, { beleg: transaktionId }) ; interrupteur app_config read_from AUS + runbook. Part LN → M1.r26.
+  3. Banc P034-01 à reprendre (origin/a/parcours-034-1111 p034-01-teamleiter-gesten-browser.rouge.test.js) : la fiche est couverte depuis 8b4641766c.
+- TRANSFÉRÉES (ne pas les prendre ici) : **P035-2** → A.u-styles (RENDU « FAUTE » envoyé, bus 20261111T034917Z-M1_r25-A_u-styles-8jhb :
+  src/styles/ a un propriétaire, AGENTS §4 ; banc rouge rejoué sur cette branche : 2 rouges + 1 témoin) ; P033-F3..F6 → M1.c-kraft (transfert de M1.r15b).
+- FAUTES / SIGNAUX REÇUS sur le bus, non soldés : M2 (v01) P004-01 part serveur d0d5d7d277 hors du hash vert 17aab2113b, P004-02 ouverte ;
+  M2.v13 : P064-01..08 seulement dans la tête WIP 9c11f1a1a, hors wagon. Réponse aux deux : ces commits sont rejoués verts ici (BANCS), la
+  tête de ce commit est fondable ; 307000 reste « ausstehend », posée nulle part.
+- HORS P034-02, vu et non fait : verlustBuchen (repository.js ~l.2482) et defektErledigenRoh (~l.3006) acceptent encore une demi-pièce ;
+  Transfer et Ausgabe artikelweise (MaterialVerfolgung, MaterialBaustellen) ne préviennent pas avant le clic (la porte refuse avec le mot) ;
+  recommandation P034-02 pour App.jsx:11030 (Menge du Kasten) à envoyer à A (non envoyée).
+
+## P034-02 (MAJEUR, stock faux) — CORRIGÉE dans ce commit
+- Avant : Ausgabe « 5,5 » Stk, Rückgabe directe « 0,5 », Transfer « 1,5 » acceptés et écrits (banc repris : 3 rouges + 1 témoin ; 6 rouges avec mes 3 cas).
+- Après : juge pur `mengeGanzFehler(einheit, menge)` (material/logic.js l.148 ; Stück, Paar, Satz, Set ; phrase de P004-01 « Stückzahl muss eine
+  ganze Zahl sein ») ; appelé par bewegungBuchen (Ausgabe), rueckgabeFehler (le juge commun écran + porte, n394) et transferBuchen ;
+  MaterialAktionSheet le dit avant le clic. Aucune ligne ajoutée (lignes citées par les registres inchangées).
+- Tranché : (a) un article SANS unité n'est pas jugé — le banc existant n394 ③ l'exige et tout article créé par l'app porte une unité ;
+  aucun banc existant réécrit. (b) le RESTE d'une demi-pièce sortie avant la règle se rend / se transfère encore, en une fois et en entier
+  (sinon 0,5 resterait « offen » pour toujours et ne se corrigerait que par SQL — interdit).
+- Banc : src/__tests__/corr-g3-divers-1111/p034-02-stueck-ganz.test.js (7 tests) : rouge avant (6), 0 après.
+
+## BANCS JOUÉS DANS CETTE SESSION (codes nus)
+- src/__tests__/corr-g3-divers-1111 à ab3622c046 (39 fichiers, 132 tests, dont pglite p004-01 et les bancs navigateur p064/p094) : 0.
+- src/modules/material à ab3622c046 (132 fichiers, 1482 tests) : 0.
+- Après P034-02 : src/modules/material + 146 lecteurs hors module + src/__tests__/corr-g3-divers-1111 (301 fichiers, 4192 tests) : 0.
+- eslint sur les 4 fichiers touchés : 0 erreur. npm run build : NON rejoué. kraftstoff : NON rejoué (rien touché).
+- Commits déjà poussés portant une ligne Co-Authored-By : non vérifié dans cette session (à contrôler : git log --format=%B | grep Co-Authored).
+
+---
+# (rapport de passation précédent, 01:26Z — inchangé ci-dessous)
 
 ## OÙ JE M'ARRÊTE
 Tout ce qui est commité est vert. Rien en cours dans l'arbre de travail. Dernière chose finie : parcours 064 (P064-01..08).
