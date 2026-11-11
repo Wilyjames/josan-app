@@ -140,10 +140,23 @@ describe("dat-05/06 · juges des fichiers : même verdict, blob lu seulement si 
     for (const w of ["teamleiter", "ma"]) m[w] = [await t(alt, w), await t(neu, w)];
     const schreib = async (db) => { const v = (await db.query("select value from public.app_state where key = 'state:lohn'")).rows[0].value;
       const a = performance.now(); await db.query("update public.app_state set value = $1, version = version + 1 where key = 'state:lohn'", [v]); return performance.now() - a; };
+    // INVENTAIRE ZÉRO (11.11.2026, A.t32) : les trois rapports de temps tombaient sous la charge de la suite
+    // (1,31 au lieu de > 1,5 : la machine, pas le juge). La PROPRIÉTÉ se juge maintenant en COMPTES, sans
+    // horloge ; les temps restent mesurés et écrits au rapport, aucun n'est une borne.
+    //  · lecture : un juge greffé (421980) ne relit un blob que si kommt_vor / kommt_vor_wert ne disent pas
+    //    false. Pour les 60 empreintes × les 6 sources : 0 relecture possible ; témoin : un id présent est vu.
+    const QUELLEN = ["state:lohn", "state:dokumentationen", "state:antraege", "state:personalakte", "state:ln", "state:qualis"];
+    const IDS60 = KEYS60.map((k) => k.slice(5));
+    const relus = async (fn) => (await neu.query(`select count(*)::int n from unnest($1::text[]) q, unnest($2::text[]) i where coalesce(public.${fn}(q, i), true)`, [QUELLEN, IDS60])).rows[0].n;
+    expect(await relus("app_state_datei_kommt_vor"), "60 empreintes : aucun blob relu (kommt_vor)").toBe(0);
+    expect(await relus("app_state_datei_kommt_vor_wert"), "60 empreintes : aucun blob relu (kommt_vor_wert)").toBe(0);
+    expect((await neu.query("select public.app_state_datei_kommt_vor('state:lohn', 'lf7') v")).rows[0].v, "témoin : un id présent est vu").toBe(true);
+    //  · écriture : une écriture de state:lohn ne réécrit QUE sa ligne de segments (xmin), pas les autres blobs.
+    const seg = async () => new Map((await neu.query("select quelle, xmin::text x from public.app_state_datei_segmente")).rows.map((r) => [r.quelle, r.x]));
+    const s0 = await seg();
     const w2 = [await schreib(alt), await schreib(neu)];
-    console.log(`[S-CHANTIER-21] 60 empreintes, blobs 2,7 Mo : Teamleiter ${m.teamleiter[0].toFixed(0)} → ${m.teamleiter[1].toFixed(0)} ms ; Mitarbeiter ${m.ma[0].toFixed(0)} → ${m.ma[1].toFixed(0)} ms ; écriture state:lohn (master) ${w2[0].toFixed(0)} → ${w2[1].toFixed(0)} ms`);
-    expect(m.teamleiter[0] / m.teamleiter[1]).toBeGreaterThan(1.5);
-    expect(m.ma[1]).toBeLessThanOrEqual(m.ma[0] * 1.1);   // Mitarbeiter : pas plus lent (son juge propre décode les blobs : reste, voir RAPPORT)
-    expect(w2[1] / w2[0]).toBeLessThan(6);   // garde-fou d'écriture : rapport, pas une borne en ms
+    const s1 = await seg();
+    expect([...s1].filter(([k, x]) => s0.get(k) !== x).map(([k]) => k), "écriture de state:lohn : une seule ligne de segments réécrite").toEqual(["state:lohn"]);
+    console.log(`[S-CHANTIER-21] 60 empreintes, blobs 2,7 Mo : Teamleiter ${m.teamleiter[0].toFixed(0)} → ${m.teamleiter[1].toFixed(0)} ms ; Mitarbeiter ${m.ma[0].toFixed(0)} → ${m.ma[1].toFixed(0)} ms ; écriture state:lohn (master) ${w2[0].toFixed(0)} → ${w2[1].toFixed(0)} ms (rapport, sans borne)`);
   }, 300000);
 });
