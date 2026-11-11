@@ -789,7 +789,7 @@ const kv = {
       lager: artikel.lager === "buero" ? "buero" : (artikel.lager === "baustelle" ? "baustelle" : null),
       qrAnzahl: zahl(artikel.qrAnzahl),
     };
-    const alt = artikel.id && S.inventar.find((a) => a.id === artikel.id);
+    const alt = artikel.id && S.inventar.find((a) => a.id === artikel.id); if (artikel.id && !alt && artikel.createdAt) throw new Error("Artikel wurde inzwischen gelöscht — bitte neu laden");   // P094-04 : une fiche LUE au magasin (createdAt) dont l'article a été supprimé entre-temps ne le recrée pas en silence
     // 14.10.2026 (LAUF 4, D-IDEM — forme (a), tranchee par Wilfrid) — UN DOUBLE
     // ENVOI N'EST PAS DEUX ARTICLES. La garde du dessus est armee par l'id : elle
     // tient sur une MODIFICATION rejouee et reste inerte sur une CREATION, le
