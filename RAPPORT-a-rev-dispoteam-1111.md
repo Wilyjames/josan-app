@@ -1,3 +1,43 @@
+# RAPPORT — a/rev-dispoteam-1111 — reprise M1.t-dispoteam (campagne 1111, 11.11.2026)
+
+## POINT D'ARRÊT (M1.t-dispoteam)
+- FAIT, wagon 1 rendu : P047-F1 (①) et P047-F2 (②) verts ; train fusionné.
+- EN COURS : Team points 1, 8, 10 (RAPPORT-claude-komm-12-b §4), puis revue en profondeur.
+- ATTEND D'AUTRES : P047-F3 (③, App.jsx:4335) → A ; ancre du banc chat komm-12-team-zitate.test.js:43 → M1.t-chat.
+
+## Wagon 1 — P047 (parcours 047, origin/a/parcours-047-1111)
+| faute | état | ce qui change | où |
+|---|---|---|---|
+| P047-F1 BLOQUANT (① Schwarzes Brett) | VERT sans rien changer : déjà corrigée sur cette branche par P067-1 (d57a246b18, volet natif du Brett dans Team) ; le train ne l'avait pas parce que le wagon n'était pas fondu | — | KommTeam.jsx (cur === FIX.brett) |
+| P047-F2 MAJEUR (② « Nachrichten beantworten ») | CORRIGÉE | une cible {view:"msgs"} ouvre Team › Chats › « Ungelesen » dès qu'un fil de Mitarbeiter a un non-lu (thèmes du profil, messages humains) ; sinon, comme avant (KOMM-11), Team › Anfragen | KommTeam.jsx (après `const maFaeden`), komm/maFaeden.js `msgsZielInChats` |
+| P047-F3 MAJEUR (③ Lage) | PAS À MOI : App.jsx:4335 → FAUTE envoyée à A | — | — |
+
+TRANCHÉ (PROTOCOLE §5) — F2 : le parcours proposait « toujours Chats ». J'ouvre Chats seulement s'il y a un non-lu de Mitarbeiter, sinon Anfragen :
+la cible msgs vient aussi de la cloche, des liens et de l'URL (ordre du 08.11 23:52Z « toute cible msgs ouvre Team »), et l'ancien écran
+« Mitteilungen » portait les deux contenus ; sans non-lu, le filtre « Ungelesen » montrerait une liste vide. Aucun droit ni calcul touché.
+
+TRANCHÉ — règle des LOTS : `git diff origin/coord/train-ecrans-5...origin/a/lot-c-sid-1111` nomme presque tout src/modules/dispoteam parce que
+le lot C a fusionné cette branche (son contenu y est identique au mien, sauf 9 fichiers). Je ne touche pas les fichiers que les lots C et J
+changent EUX-MÊMES : bearbeitung.js, components/BearbeitetGerade.jsx, components/DispoTeamKopf.jsx, hooks.js, bancs lot-e-bearbeitet-*.
+
+Fusion du train (ac82d59cc9) : un conflit, supabase/baseline/manifest-abweichungen.json → version du train 29 (112000/120000/121000 retirées
+de l'attente) + 20261111208000 (chat, non posée) gardée.
+
+### Bancs du wagon 1 (codes nus)
+- AVANT (source d'avant) : banc du parcours `p047-team-schirm.rouge.test.js` → 1 (① vert, ② rouge, ③ rouge) ; `p047-f2-msgs-ziel.test.js` → 1 (5 rouges).
+- APRÈS : `npx vitest run src/modules/dispoteam --maxWorkers=4` → 0 (70 fichiers ; avec gemeinsam/komm-team-ersetzt : 71 fichiers, 573 verts, 1 sauté) ;
+  `npx eslint src/modules/dispoteam` → 0 ; banc du parcours rejoué tel quel (copie non commitée) → ① ② verts, ③ rouge (App.jsx, compte A).
+- Bancs neufs : `src/modules/dispoteam/__tests__/p047-team-schirm-browser.test.js` (① ② du banc du parcours, mot pour mot, vrai Chromium + build + PGlite),
+  `src/modules/dispoteam/__tests__/p047-f2-msgs-ziel.test.js`.
+- Les 32 bancs hors module qui lisent KommTeam.jsx : 31 verts, 1 ROUGE DÉJÀ AVANT MOI : `src/modules/chat/__tests__/komm-12-team-zitate.test.js:43`
+  ancre `zitat && zitat.id ? zitat.id : null);` ; depuis rev-dispoteam 10 (0a7da4798d, « Dringend » en groupe) la ligne continue par
+  `, gruppeDringendOk(…) && !!dringend);`. Le code est juste, l'ancre est vieille → FAUTE à M1.t-chat.
+- Le dossier entier n'a pas été rejoué AVANT la correction sur la tête fusionnée (seulement après).
+
+Migrations : aucune. Interrupteur : aucun de plus.
+
+---
+
 # RAPPORT — a/rev-dispoteam-1111 (revue 12, domaine dispoteam) — 11.11.2026
 
 Détail complet : `src/__tests__/rev-dispoteam-1111/RAPPORT.md`. Base : claude/coord-trains-27-28-pamhni.
