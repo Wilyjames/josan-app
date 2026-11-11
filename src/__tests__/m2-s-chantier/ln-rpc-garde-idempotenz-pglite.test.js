@@ -190,7 +190,9 @@ describe("ln-05 · le miroir client de leistungsnachweise (src/modules/ln/reposi
       });
     }
     expect(Object.values(out)).toEqual(new Array(16).fill(0));
-    expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL')")).toBe(0);
+    // train 32 (A.mig) : aucune policy qui OUVRE l'UPDATE ; la seule RESTRICTIVE admise est konto_gueltig_sperre (424000), qui ne peut que fermer
+    expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL') and permissive = 'PERMISSIVE'")).toBe(0);
+    expect(await w("select count(*)::int from pg_policies where schemaname = 'public' and tablename = 'leistungsnachweise' and cmd in ('UPDATE','ALL') and permissive <> 'PERMISSIVE' and policyname <> 'konto_gueltig_sperre'")).toBe(0);
   });
   it.fails("S-CHANTIER ln-05 : le LN-Manager (lnb), qui écrit le miroir v2kv depuis l'app, touche bien 1 ligne", async () => {
     const n = await als(db, "lnb", async () => {
