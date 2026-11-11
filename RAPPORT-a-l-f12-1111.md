@@ -23,6 +23,7 @@ Aucune migration (aucun numéro utilisé). Aucun geste prod/staging. Aucune PR. 
 | lenteur du filet d'avant restauration | backup.js `vorWiederherstellungAblegen`, `vorWiederherstellungVoll`, `h3AlteTeileLeeren` | trouvé en revue | le filet (un morceau par clé, ≈ 200) se pose, se relit et se vide par vagues de 12 ; l'index bascule toujours en dernier, le vidage vient après | 730483582 | `l-f12-1111/filet-schreibwellen.test.js` (2 rouges → verts) |
 | retour arrière non jugé | backup.js `letzteWiederherstellungRueckgaengig` | trouvé en revue (même racine que R24-01) | un morceau du filet dont la lecture tombe revenait `null` = « magasin vide » : le retour le vidait. Le retour juge la lecture de son filet et s'arrête AVANT la première écriture (« Stand vor der Wiederherstellung nicht vollständig lesbar (clé) — es wurde nichts zurückgespielt. ») | 70869c24d | `l-f12-1111/rueckweg-liest-geurteilt.test.js` (1 rouge → 2 verts) |
 | vagues JUGÉES | backup.js `inWellen` | conséquence des vagues | le juge H3 regarde l'état de la clé à la fin de SA lecture ; en vague, une relecture réussie par un autre écran pouvait passer entre la chute et ce regard. Dès qu'une lecture tombe pendant une vague (compteur collant `lib/lesungGefallen.js`), la vague est relue une clé après l'autre et toute valeur qui diffère est notée non sûre | c1337807b | `src/__tests__/h3-module` : 14 fichiers / 208 tests verts (X1, R2 compris) |
+| photo automatique : la mauvaise restaurée | backup.js `letztesResetBackupWiederherstellen` | trouvé en revue (RENDU 2) | « la plus récente des deux fait foi » : si la lecture de la plus récente tombait, l'ANCIENNE était restaurée à sa place sans un mot ; si les deux tombaient, « Keine automatische Sicherung vorhanden » (faux). Le geste juge ses deux lectures et refuse avant d'écrire | 6bc4f0fd7 | `l-f12-1111/reset-backup-juengste-oder-nichts.test.js` (2 rouges → 4 verts) |
 | geo.js : estimation mise en cache | geo.js `routeKm` | trouvé en revue | la distance ESTIMÉE (vol d'oiseau × 1,3, quand OSRM ne répond pas) se rend mais ne se garde plus (ni mémoire, ni magasin `route:`) — « un refus ne se met pas en cache » (S128-6) ; une distance répondue se garde comme avant | f5ca3788a | `l-f12-1111/route-schaetzung-nicht-gemerkt.test.js` (2 rouges → 3 verts) |
 | S-INDEX-06 (M2.s-index) | backup.js `sammleBackup` N+1 | PRÉSENTE | = « lenteur de la sauvegarde » ci-dessus (vagues) | 5b211b05f | `sicherung-lesewellen` |
 | S-INDEX-16 (M2.s-index) | backup.js:2203 | PRÉSENTE, NON CORRIGÉE | il faut une lecture par préfixe « clés seules » dans storage.js (pas mon fichier) : demandée à A.l-storage | — | — |
@@ -79,7 +80,12 @@ Aucune migration (aucun numéro utilisé). Aucun geste prod/staging. Aucune PR. 
 - Invariants : App.jsx 22520, styles.js 21440, roles.js 1901 (non touchés) ; backup.js 2271, format.js 402, geo.js 458, datev.js 385, datevBuchungsstapel.js 300.
 - La suite ENTIÈRE (5 748 fichiers) n'a pas été jouée jusqu'au bout : deux tentatives, interrompues (redémarrage de la machine, puis durée > 1 h) ; 132 660 tests étaient passés sans un rouge à la première interruption (état : F12a–c, F12f, format.js). C'est au train de la rejouer.
 
+## RENDU 2 (complément, même branche)
+
+- Un défaut de plus (ligne « photo automatique » du tableau). Bancs rejoués sur la tête : `l-f12-1111` 12 fichiers / 47 tests **0** ; liste complète (366 fichiers, 3 commandes) part 1 **1** (136 verts / 1 rouge = `lauf4/liens` ⑨, la table à refabriquer, inchangé), part 2 **0** (128), part 3 **0** (101) ; build **0** ; backup.js 2271 lignes.
+- S-INDEX-16 : la porte `sSchluesselPraefix` existe sur a/l-storage-1111 (A.l-storage) ; je remplace backup.js:2203 quand cette branche est dans un train (elle n'est pas dans ma base).
+
 ## POINT D'ARRÊT
 
-RENDU 1 envoyé (tête : voir `git log -1`). Rien d'inachevé, rien de non poussé.
-Suite (wagon suivant) : restauration — écritures du plan par classes (lenteur), `letztesResetBackupWiederherstellen` (message trompeur quand la lecture du filet tombe), S-INDEX-16 dès que A.l-storage livre la porte « clés seules », fautes routées par M1/M2.
+RENDU 1 et RENDU 2 envoyés (bus). Rien d'inachevé, rien de non poussé.
+Reste, quand la base le permet : S-INDEX-16 (une ligne + banc, après la fonte de a/l-storage-1111) ; lenteur des ÉCRITURES de la restauration (elles restent une par une, exprès : l'ordre blobs → index → semaines et le compte « N von M Schlüssel geschrieben » en dépendent — à ne paralléliser que par classe d'écriture, avec banc) ; fautes que M1/M2 routeront vers mes fichiers.
