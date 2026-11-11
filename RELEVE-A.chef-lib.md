@@ -174,3 +174,7 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Train 32a @3ec56f5625.
 - Ouverte : A.l-revue-d session_016ocQJbuEiS9RbJz5BMyYLA (opus-5-5), prompt prompts-1111/p-revued.txt, copie a35r = y0tj.
 - Vivantes : revue-b, q-waechter, revue-d.
+
+## 14:30Z
+- Bus calme. Train @d9e9e62d4a (express 31g). revue-c tête finale 12bede8ec7 (RAPPORT seul), À ARCHIVER envoyé.
+- revue-b lot 11 @aaad8d5f11 ; revue-d démarre ; q-waechter relancée (inactive depuis 13:32Z).
