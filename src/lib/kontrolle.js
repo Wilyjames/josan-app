@@ -587,10 +587,6 @@ export function kontrolleVorbereiten({
   fehlt("strecke_nach", "strecke");
 
   // La propriété de la mesure décide de la firme, et JAMAIS un défaut.
-  const eigentuemer = eindeutig(tg.map((d) => {
-    const z = zusatzVon(b, d);
-    return z && z.eigentum ? z.eigentum.massnahme : "";
-  }));
   const fremdFirmen = eindeutig(tg.map((d) => {
     const z = zusatzVon(b, d);
     return z && z.eigentum ? z.eigentum.firma : "";
@@ -604,10 +600,39 @@ export function kontrolleVorbereiten({
     const z = zusatzVon(b, d);
     return !!(z && z.eigentum && clean(z.eigentum.massnahme) === "josan");
   });
+  // ------------------------------------------------------------
+  //  l-revue-b (11.11.2026) — UN JOUR MUET N'EST PAS UN JOUR « fremd » NON PLUS.
+  //
+  //  S069-4 a été réparé pour `josan` (`alleTageJosan`, qui exige bien chaque
+  //  jour) et la branche d'à côté est restée sur « au moins un jour »
+  //  (`eigentuemer.includes("fremd")`). Un seul jour marqué « fremd » parmi des
+  //  jours SANS Zusatz imprimait donc « Fremdfirma » ET LE NOM DE LA FIRME dans
+  //  la section 1 d'un formulaire QM qui part chez un tiers, alors que la
+  //  propriété des autres jours est INCONNUE. MESURÉ : jour 0 « fremd » +
+  //  jour 1 sans Zusatz → `ausfuehrende_firma` et `massnahme_eigentum` remplis
+  //  à l'identique du cas unanime. C'est la même faute dans l'autre sens : la
+  //  maison ne s'impute pas une mesure (« JOSAN wird nicht unterstellt »), et
+  //  elle n'en impute pas davantage une à autrui.
+  //
+  //  CE QUI N'EST PAS LA MÊME CHOSE, et le banc S069-4 l'épingle comme une
+  //  DÉCISION : « un jour fremd parmi des jours josan reste Fremdfirma ». Là,
+  //  aucun jour n'est muet — ils se CONTREDISENT, et la maison a tranché pour
+  //  le plus prudent : ne pas s'attribuer la mesure. Cette décision ne bouge
+  //  pas. Le discriminant n'est donc pas « tous fremd », c'est « aucun jour
+  //  muet » : un silence est un inconnu, un désaccord est un fait.
+  // ------------------------------------------------------------
+  const jederTagSagtEigentum = tg.length > 0 && tg.every((d) => {
+    const z = zusatzVon(b, d);
+    return !!(z && z.eigentum && clean(z.eigentum.massnahme));
+  });
+  const einTagSagtFremd = tg.some((d) => {
+    const z = zusatzVon(b, d);
+    return !!(z && z.eigentum && clean(z.eigentum.massnahme) === "fremd");
+  });
   if (alleTageJosan) {
     felder.ausfuehrende_firma = feldWert("Josan GmbH", "plan", "Zusatz der Schicht");
     felder.massnahme_eigentum = feldWert("JOSAN", "plan", "Zusatz der Schicht");
-  } else if (eigentuemer.includes("fremd")) {
+  } else if (jederTagSagtEigentum && einTagSagtFremd) {
     felder.massnahme_eigentum = feldWert("Fremdfirma", "plan", "Zusatz der Schicht");
     if (fremdFirmen.length === 1) {
       felder.ausfuehrende_firma = feldWert(fremdFirmen[0], "plan", "Zusatz der Schicht");
