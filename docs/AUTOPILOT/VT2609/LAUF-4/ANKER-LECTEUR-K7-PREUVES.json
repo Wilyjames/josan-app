@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T15:58:23.081Z",
+ "erzeugtAm": "2026-11-11T16:14:31.692Z",
  "lots": [
   "woche3",
   "stoerung"
@@ -2031,6 +2031,7 @@
       "src/modules/lohn/components/VertragsWochenstunden.jsx",
       "src/components/SichtbarBlock.jsx",
       "src/modules/lohn/components/DatevPnrFeld.jsx",
+      "src/modules/lohn/stundenlohnFeld.js",
       "src/modules/lohn/components/KonditionenGueltigAb.jsx",
       "src/modules/ln/components/LnDossier.jsx",
       "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
