@@ -1,4 +1,4 @@
-// ROUGE VOULU : Team (Administrator) — ① le texte tapé dans un chat est perdu sans un mot quand on ouvre un autre chat puis revient ; ② au téléphone, le bouton Retour du navigateur quitte tout l'écran Team au lieu de fermer le chat — à verdir par la correction dans src/modules/dispoteam/komm/KommTeam.jsx (l.74 et l.1181 pour ①, l.441/931 pour ②)
+// ROUGE VOULU : Team (Administrator) — ① le texte tapé dans un chat est perdu sans un mot quand on ouvre un autre chat puis revient ; ② au téléphone, le bouton Retour du navigateur quitte tout l'écran Team au lieu de fermer le chat ; ③ Entrée sur une saisie vide empile des toasts « Nachricht eingeben » alors que le bouton d'envoi est désactivé — à verdir par la correction dans src/modules/dispoteam/komm/KommTeam.jsx (l.74 et l.1181 pour ①, l.441/931 pour ②, l.236 pour ③)
 // ============================================================
 //  PARCOURS 097 (11.11.2026) · Administrator (master) · Team / Chat.
 //  L'app réelle, en local : Vite + le harnais `?dev=dispo` (compte Administrator, données
@@ -76,6 +76,19 @@ describe("parcours 097 · Team, gestes d'un Administrator", () => {
         const r = e.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= window.innerWidth + 1;
       }).catch(() => false);
       expect(listeSichtbar, "la liste des chats est de retour").toBe(true);
+    } finally { await page.close(); }
+  }, 240000);
+
+  it("③ Entrée sur une saisie vide fait comme le bouton d'envoi (désactivé) : rien, pas de toast « Nachricht eingeben » empilé", async () => {
+    const page = await teamOeffnen(1366, 768);
+    try {
+      await page.click('[data-anker="team.zeile.dm:annie@josan.app"]');
+      expect(await page.$eval("#go", (b) => b.disabled || b.getAttribute("aria-label") !== "Senden"), "saisie vide : le bouton n'envoie pas").toBe(true);
+      await page.click(SAISIE);
+      for (let i = 0; i < 3; i++) await page.keyboard.press("Enter");
+      await page.waitForTimeout(300);
+      const toasts = await page.$$eval(".toast", (es) => es.map((e) => e.textContent.trim()).filter((t) => /eingeben/.test(t)));
+      expect(toasts).toEqual([]);
     } finally { await page.close(); }
   }, 240000);
 
