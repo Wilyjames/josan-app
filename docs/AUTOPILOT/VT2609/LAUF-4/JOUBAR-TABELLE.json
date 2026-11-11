@@ -7,8 +7,8 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-11-11T12:39:18.160Z",
- "kopf": "de7f5f5c93bae47198a17b135b83dbc9e6f33e70",
+ "gemessenAm": "2026-11-11T14:00:42.237Z",
+ "kopf": "688bdb529ba88bfd8fab29894fd05ca4f05b0160",
  "sockel": "71d168f346bc7d7fcc036f99ee8a46e85d37535b",
  "ligneEtat": "5421 des 7882 gestes jouables, 68,8 %, socle 71d168f346bc7d7fcc036f99ee8a46e85d37535b",
  "synthese": {
@@ -1380,8 +1380,8 @@
  "tage": [
   {
    "tag": "2026-11-26",
-   "gesamt": 1047,
-   "spielbar": 645,
+   "gesamt": 1046,
+   "spielbar": 644,
    "ausgeschlossen": 176,
    "fehlerhaft": 226,
    "nurTrocken": 106,
@@ -1418,8 +1418,8 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 674,
-     "spielbar": 394,
+     "gesamt": 673,
+     "spielbar": 393,
      "ausgeschlossen": 61,
      "fehlerhaft": 219,
      "nurTrocken": 106,
@@ -1826,8 +1826,8 @@
   },
   {
    "tag": "2026-12-03",
-   "gesamt": 505,
-   "spielbar": 447,
+   "gesamt": 506,
+   "spielbar": 448,
    "ausgeschlossen": 10,
    "fehlerhaft": 48,
    "nurTrocken": 3,
@@ -1858,8 +1858,8 @@
      "ursachen": {}
     },
     "kontrolle": {
-     "gesamt": 291,
-     "spielbar": 233,
+     "gesamt": 292,
+     "spielbar": 234,
      "ausgeschlossen": 10,
      "fehlerhaft": 48,
      "nurTrocken": 3,

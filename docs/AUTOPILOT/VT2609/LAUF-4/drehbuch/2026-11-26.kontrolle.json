@@ -1825,7 +1825,7 @@
      "porte": "sonstigeAntraegeRepository.antragBearbeiten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:600",
+     "zeile": "src/modules/antraege/repository.js:592",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -17487,7 +17487,8 @@
     "IDEMPOTENCE",
     "AUDIT",
     "MISSING REASON",
-    "NOTIFICATION"
+    "NOTIFICATION",
+    "RÜCKWEG"
    ],
    "pruefungen": [
     {
@@ -17545,6 +17546,15 @@
      "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "N0 : aucun avis ne part ; les cloches des membres du canal (LN-Management Carla Ihde, GF Bettina Rau, Einsatzleitung Marek Wolf, Master Wilfrid Nya) restent sans avis de ce message, seul le badge de non lus du fil le compte"
+    },
+    {
+     "porte": "kanalRepository.senden",
+     "kontrolle": "RÜCKWEG",
+     "stand": "rot",
+     "grund": "R1",
+     "bedeutung": "Kein symmetrisches Tor in diesem Repository: was das Tor setzt, lässt sich nicht zurücknehmen",
+     "ergebnis": "ok",
+     "erwartung": "R2 selon le code, mais le fil est append-only : aucune porte ne retire un message ; ce qui reste après le geste est le message dans state:sakrakanal et sa ligne sakra_nachricht, seule la correction passe par un nouveau message"
     }
    ],
    "deckt": [
@@ -17554,6 +17564,7 @@
     "kontrolle:kanalRepository.senden|AUDIT",
     "kontrolle:kanalRepository.senden|MISSING REASON",
     "kontrolle:kanalRepository.senden|NOTIFICATION",
+    "kontrolle:kanalRepository.senden|RÜCKWEG",
     "tor:kanalRepository.senden"
    ],
    "banc": {
@@ -17797,6 +17808,10 @@
     "ergebnis": "ok",
     "werte": [
      {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
       "was": "écritures après la répétition du geste",
       "wert": 1
      }
@@ -17824,11 +17839,11 @@
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
     "NOTIFICATION",
-    "MISSING REASON",
-    "DOUBLE CLICK"
+    "MISSING REASON"
    ],
    "pruefungen": [
     {
@@ -17838,6 +17853,16 @@
      "zeile": "src/modules/ln/klaerung.js:177",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
+    },
+    {
+     "porte": "klaerungRepository.abschliessen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/ln/klaerung.js:150",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "une seule Klärung abgeschlossen dans state:lnklaerung et une seule cloche à l'Einsatzleitung (id déterministe ln-klaerung-zu:{id}, la réémission identique ne touche rien) ; la porte ne retient pourtant pas le second clic : elle réécrit abschlussTs et laisse une seconde ligne klaerung_abgeschlossen"
     },
     {
      "porte": "klaerungRepository.abschliessen",
@@ -17878,24 +17903,15 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : abschliessen ne défait rien et n'a aucun champ grund ; la décision elle-même est le contenu obligatoire (« Die Entscheidung ist Pflicht », klaerung.js:130), pas un Grund"
-    },
-    {
-     "porte": "klaerungRepository.abschliessen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "ohne",
-     "grund": "D4",
-     "bedeutung": "Das Tor ersetzt einen GANZEN Schlüssel durch den übergebenen Wert (ohne Verschmelzung mit dem vorigen Zustand, ohne Anhäufung): ein zweiter Klick setzt denselben Wert an dieselbe Stelle — nichts verdoppelt sich, und es gibt keinen Vorzustand zu vergleichen",
-     "ergebnis": "ok",
-     "erwartung": "ohne D4 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
     "kontrolle:klaerungRepository.abschliessen|GOOD ACTOR",
+    "kontrolle:klaerungRepository.abschliessen|DOUBLE CLICK",
     "kontrolle:klaerungRepository.abschliessen|IDEMPOTENCE",
     "kontrolle:klaerungRepository.abschliessen|AUDIT",
     "kontrolle:klaerungRepository.abschliessen|NOTIFICATION",
     "kontrolle:klaerungRepository.abschliessen|MISSING REASON",
-    "kontrolle:klaerungRepository.abschliessen|DOUBLE CLICK",
     "tor:klaerungRepository.abschliessen"
    ],
    "banc": {
@@ -22846,9 +22862,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigeben (src/modules/lohn/repository.js:570)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigeben (src/modules/lohn/repository.js:577)",
    "tor": "lohnRepository.freigeben",
-   "torOrt": "src/modules/lohn/repository.js:570",
+   "torOrt": "src/modules/lohn/repository.js:577",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -22914,7 +22930,7 @@
      "porte": "lohnRepository.freigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1022",
+     "zeile": "src/modules/lohn/repository.js:1046",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22922,7 +22938,7 @@
      "porte": "lohnRepository.freigeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:585",
+     "zeile": "src/modules/lohn/repository.js:592",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -22937,7 +22953,7 @@
      "porte": "lohnRepository.freigeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:615",
+     "zeile": "src/modules/lohn/repository.js:622",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le même homme et le même mois, la porte relit la ligne, la voit déjà freigegeben et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -22947,7 +22963,7 @@
      "porte": "lohnRepository.freigeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:616",
+     "zeile": "src/modules/lohn/repository.js:623",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_freigegeben",
@@ -23011,9 +23027,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigeben (src/modules/lohn/repository.js:570)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigeben (src/modules/lohn/repository.js:577)",
    "tor": "lohnRepository.freigeben",
-   "torOrt": "src/modules/lohn/repository.js:570",
+   "torOrt": "src/modules/lohn/repository.js:577",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -23050,7 +23066,7 @@
      "porte": "lohnRepository.freigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1022",
+     "zeile": "src/modules/lohn/repository.js:1046",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -23101,9 +23117,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigeben (src/modules/lohn/repository.js:570)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigeben (src/modules/lohn/repository.js:577)",
    "tor": "lohnRepository.freigeben",
-   "torOrt": "src/modules/lohn/repository.js:570",
+   "torOrt": "src/modules/lohn/repository.js:577",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -23153,7 +23169,7 @@
      "porte": "lohnRepository.freigeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:615",
+     "zeile": "src/modules/lohn/repository.js:622",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Lohn ist bereits freigegeben",
@@ -23202,9 +23218,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:155)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:160)",
    "tor": "lohnSammelRepository.sammelFreigeben",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:155",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:160",
    "eingabe": {
     "monat": "2026-11",
     "kandidaten": [
@@ -23282,7 +23298,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:324",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:340",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -23290,7 +23306,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:128",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:129",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -23300,7 +23316,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:186",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:192",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le même mois, la porte relit la carte, voit chaque homme déjà freigegeben (« schon ») et n'écrit rien : aucun sSet, aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -23310,7 +23326,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:190",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:196",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_freigegeben",
@@ -23320,7 +23336,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:194",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:209",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -23373,9 +23389,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:155)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:160)",
    "tor": "lohnSammelRepository.sammelFreigeben",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:155",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:160",
    "eingabe": {
     "monat": "2026-11",
     "kandidaten": [
@@ -23424,7 +23440,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:324",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:340",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -23474,9 +23490,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:155)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:160)",
    "tor": "lohnSammelRepository.sammelFreigeben",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:155",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:160",
    "eingabe": {
     "monat": "2026-11",
     "kandidaten": [
@@ -23528,7 +23544,7 @@
      "porte": "lohnSammelRepository.sammelFreigeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sammelfreigabe.js:189",
+     "zeile": "src/modules/lohn/sammelfreigabe.js:195",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -31279,9 +31295,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:529)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:537)",
    "tor": "unterkunftRepository.tagSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:529",
+   "torOrt": "src/modules/unterkunft/repository.js:537",
    "eingabe": {
     "maId": null,
     "name": "Tobias Reim",
@@ -31355,7 +31371,7 @@
      "porte": "unterkunftRepository.tagSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:879",
+     "zeile": "src/modules/unterkunft/repository.js:887",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -31363,7 +31379,7 @@
      "porte": "unterkunftRepository.tagSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:545",
+     "zeile": "src/modules/unterkunft/repository.js:553",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -31373,7 +31389,7 @@
      "porte": "unterkunftRepository.tagSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:578",
+     "zeile": "src/modules/unterkunft/repository.js:586",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, le jour est déjà couvert (deckt) : aucune Belegung de plus, la porte rend [] ; la cloche « ohne Konto » garde son id déterministe",
@@ -31383,7 +31399,7 @@
      "porte": "unterkunftRepository.tagSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:590",
+     "zeile": "src/modules/unterkunft/repository.js:598",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tag_gesetzt",
@@ -31393,7 +31409,7 @@
      "porte": "unterkunftRepository.tagSetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:950",
+     "zeile": "src/modules/unterkunft/repository.js:958",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -31442,9 +31458,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:529)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:537)",
    "tor": "unterkunftRepository.tagSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:529",
+   "torOrt": "src/modules/unterkunft/repository.js:537",
    "eingabe": {
     "maId": null,
     "name": "Tobias Reim",
@@ -31481,7 +31497,7 @@
      "porte": "unterkunftRepository.tagSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:879",
+     "zeile": "src/modules/unterkunft/repository.js:887",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -31525,9 +31541,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:529)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:537)",
    "tor": "unterkunftRepository.tagSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:529",
+   "torOrt": "src/modules/unterkunft/repository.js:537",
    "eingabe": {
     "maId": null,
     "name": "Léa Martin",
@@ -31575,7 +31591,7 @@
      "porte": "unterkunftRepository.tagSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:586",
+     "zeile": "src/modules/unterkunft/repository.js:594",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -36346,7 +36362,7 @@
      "porte": "zeitbefundRepository.durchfuehrungSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/zeitbefund/repository.js:220",
+     "zeile": "src/modules/zeitbefund/repository.js:638",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer le même constat relit l'ancien sidecar (`alt`) et réécrit une provenance équivalente (même canal, nouveau ts) ; le constat délégué a sa propre idempotence, qui n'est pas celle de cette porte",
@@ -41332,7 +41348,7 @@
      "porte": "sonstigeAntraegeRepository.antragLoeschen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1284",
+     "zeile": "src/modules/antraege/repository.js:1279",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -42154,7 +42170,7 @@
      "porte": "sonstigeAntraegeRepository.genehmigungZuruecknehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/antraege/repository.js:1004",
+     "zeile": "src/modules/antraege/repository.js:996",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -51568,9 +51584,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:642)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:649)",
    "tor": "lohnRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:642",
+   "torOrt": "src/modules/lohn/repository.js:649",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -51607,7 +51623,7 @@
      "porte": "lohnRepository.freigabeZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:645",
+     "zeile": "src/modules/lohn/repository.js:652",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -51646,9 +51662,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:642)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:649)",
    "tor": "lohnRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:642",
+   "torOrt": "src/modules/lohn/repository.js:649",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -51714,7 +51730,7 @@
      "porte": "lohnRepository.freigabeZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1022",
+     "zeile": "src/modules/lohn/repository.js:1046",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -51722,7 +51738,7 @@
      "porte": "lohnRepository.freigabeZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:649",
+     "zeile": "src/modules/lohn/repository.js:656",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -51737,7 +51753,7 @@
      "porte": "lohnRepository.freigabeZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:656",
+     "zeile": "src/modules/lohn/repository.js:663",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une ligne déjà reprise, la porte relit son statut (« zurückgenommen ») et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -51747,7 +51763,7 @@
      "porte": "lohnRepository.freigabeZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:657",
+     "zeile": "src/modules/lohn/repository.js:664",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_freigabe_zurueckgenommen",
@@ -51829,9 +51845,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:642)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:649)",
    "tor": "lohnRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:642",
+   "torOrt": "src/modules/lohn/repository.js:649",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -51868,7 +51884,7 @@
      "porte": "lohnRepository.freigabeZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:1022",
+     "zeile": "src/modules/lohn/repository.js:1046",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -51919,9 +51935,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:642)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:649)",
    "tor": "lohnRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/repository.js:642",
+   "torOrt": "src/modules/lohn/repository.js:649",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -51971,7 +51987,7 @@
      "porte": "lohnRepository.freigabeZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/repository.js:656",
+     "zeile": "src/modules/lohn/repository.js:663",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Lohn ist nicht freigegeben",
@@ -67323,92 +67339,6 @@
    }
   },
   {
-   "id": "2026-11-26|teamleiter|ohne-r2|kanalRepository.senden#kontrolle",
-   "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:07",
-   "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
-   },
-   "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.senden (src/modules/ln/kanalRepository.js:49)",
-   "tor": "kanalRepository.senden",
-   "torOrt": "src/modules/ln/kanalRepository.js:49",
-   "eingabe": {
-    "text": "Bitte alle Leistungsnachweise der Woche bis Freitag 12:00 Uhr hochladen (VT2609-B01 bis B07).",
-    "vonName": "Marco Lenz",
-    "vonRolle": "teamleiter",
-    "vonId": "drole:teamleiter",
-    "an": null,
-    "dateien": [],
-    "schichtRef": null,
-    "baustelleRef": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:sakrakanal"
-     }
-    }
-   },
-   "erwartet": {
-    "ergebnis": "ok"
-   },
-   "lesen": [
-    {
-     "profil": "teamleiter",
-     "schirm": "ln",
-     "anker": "teamleiter-sakra-kanal",
-     "ort": "Leistungsnachweise › Sakra-Kanal"
-    }
-   ],
-   "kontrollen": [
-    "RÜCKWEG"
-   ],
-   "pruefungen": [
-    {
-     "porte": "kanalRepository.senden",
-     "kontrolle": "RÜCKWEG",
-     "stand": "ohne",
-     "grund": "R2",
-     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
-     "ergebnis": "ok",
-     "erwartung": "R2 selon le code, mais le fil est append-only : aucune porte ne retire un message ; ce qui reste après le geste est le message dans state:sakrakanal et sa ligne sakra_nachricht, seule la correction passe par un nouveau message"
-    }
-   ],
-   "deckt": [
-    "kontrolle:kanalRepository.senden|RÜCKWEG",
-    "tor:kanalRepository.senden"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "RÜCKWEG (R2) de kanalRepository.senden : R2 selon le code, mais le fil est append-only : aucune porte ne retire un message ; ce qui reste après le geste est le message dans state:sakrakanal et sa ligne sakra_nachricht, seule la correction passe par un nouveau message",
-   "rezept": {
-    "schirm": "ln",
-    "anker": [
-     "teamleiter-sakra-kanal"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1417 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kanalRepository.senden : ansicht « ln », chemin « Leistungsnachweise › Sakra-Kanal »"
-   },
-   "funktion": [
-    "BE|teamleiter|teamleiter-sakra-kanal",
-    "BE|lnb|lnb-sakra-kanal"
-   ],
-   "nach": [
-    "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "kanalRepository.senden"
-    }
-   }
-  },
-  {
    "id": "2026-11-26|lnb|ohne-r2|klaerungRepository.abschliessen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T23:07",
@@ -67497,7 +67427,7 @@
   {
    "id": "2026-11-26|lnb|ohne-r2|lnDossierRepository.phaseSetzen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:08",
+   "uhr": "2026-11-26T23:07",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -67665,7 +67595,7 @@
   {
    "id": "2026-11-26|gf|ohne-r2|bueroRepository.monatPruefen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:09",
+   "uhr": "2026-11-26T23:08",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -67838,7 +67768,7 @@
   {
    "id": "2026-11-26|master|ohne-r2|sonderfallNamenRepository.umhaengen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:10",
+   "uhr": "2026-11-26T23:09",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -68000,7 +67930,7 @@
   {
    "id": "2026-11-26|master|ohne-r2|bilanzRepository.wochenbildVormerken#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:11",
+   "uhr": "2026-11-26T23:10",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -68182,7 +68112,7 @@
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|todoRepository.todoOrganisation#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:12",
+   "uhr": "2026-11-26T23:11",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -68267,9 +68197,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:529)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.tagSetzen (src/modules/unterkunft/repository.js:537)",
    "tor": "unterkunftRepository.tagSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:529",
+   "torOrt": "src/modules/unterkunft/repository.js:537",
    "eingabe": {
     "maId": null,
     "name": "Tobias Reim",
@@ -68336,7 +68266,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.dokumentPruefen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:13",
+   "uhr": "2026-11-26T23:12",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -68500,7 +68430,7 @@
   {
    "id": "2026-11-26|teamleiter|ohne-r2|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:14",
+   "uhr": "2026-11-26T23:13",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -68685,7 +68615,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-r2|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:15",
+   "uhr": "2026-11-26T23:14",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -68828,7 +68758,7 @@
   {
    "id": "2026-11-26|einsatzleiter|ohne-r2|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:16",
+   "uhr": "2026-11-26T23:15",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -69022,7 +68952,7 @@
   {
    "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.ablehnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:17",
+   "uhr": "2026-11-26T23:16",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -69178,7 +69108,7 @@
   {
    "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.freigabeKorrigieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:18",
+   "uhr": "2026-11-26T23:17",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -69321,7 +69251,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaArtikelLoeschen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:19",
+   "uhr": "2026-11-26T23:18",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -69483,7 +69413,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaLieferungStornieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:20",
+   "uhr": "2026-11-26T23:19",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -69636,7 +69566,7 @@
   {
    "id": "2026-11-26|kraftstoff|ohne-r0|kraftstoffRepository.anfrageWiederOeffnen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:21",
+   "uhr": "2026-11-26T23:20",
    "akteur": {
     "profil": "kraftstoff",
     "konto": "p-rolle-kraftstoff"
@@ -69801,7 +69731,7 @@
   {
    "id": "2026-11-26|verwaltung|ohne-r0|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:22",
+   "uhr": "2026-11-26T23:21",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -69954,7 +69884,7 @@
   {
    "id": "2026-11-26|master|rueckweg|global.globalDemoAktivieren#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:23",
+   "uhr": "2026-11-26T23:22",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -70090,7 +70020,7 @@
   {
    "id": "2026-11-26|teamleiter|rueckweg|koordinationRepository.berichtAlsGelesen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:24",
+   "uhr": "2026-11-26T23:23",
    "akteur": {
     "profil": "teamleiter",
     "konto": "p-rolle-teamleiter"
@@ -70228,7 +70158,7 @@
   {
    "id": "2026-11-26|lnb|rueckweg|klaerungRepository.fragen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:25",
+   "uhr": "2026-11-26T23:24",
    "akteur": {
     "profil": "lnb",
     "konto": "p-rolle-lnb"
@@ -70365,7 +70295,7 @@
   {
    "id": "2026-11-26|lohn|rueckweg|azkEinstellungenRepository.entscheiden#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:26",
+   "uhr": "2026-11-26T23:25",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
@@ -70503,15 +70433,15 @@
   {
    "id": "2026-11-26|lohn|rueckweg|lohnSammelRepository.sammelFreigeben#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:27",
+   "uhr": "2026-11-26T23:26",
    "akteur": {
     "profil": "lohn",
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:155)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnSammelRepository.sammelFreigeben (src/modules/lohn/sammelfreigabe.js:160)",
    "tor": "lohnRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/sammelfreigabe.js:155",
+   "torOrt": "src/modules/lohn/sammelfreigabe.js:160",
    "eingabe": {
     "monat": "2026-11",
     "mitarbeiterId": "m01",
@@ -70639,7 +70569,7 @@
   {
    "id": "2026-11-26|material|rueckweg|baustellenQrRepository.baustellenQrErzeugen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:28",
+   "uhr": "2026-11-26T23:27",
    "akteur": {
     "profil": "material",
     "konto": "p-rolle-material"
@@ -70774,7 +70704,7 @@
   {
    "id": "2026-11-26|projektmanager|rueckweg|projekteRepository.nachtragErfassen#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:29",
+   "uhr": "2026-11-26T23:28",
    "akteur": {
     "profil": "projektmanager",
     "konto": "p-rolle-projektmanager"
@@ -70909,7 +70839,7 @@
   {
    "id": "2026-11-26|verwaltung|rueckweg|verwaltungRepository.psaBestellungLiefern#kontrolle",
    "tag": "2026-11-26",
-   "uhr": "2026-11-26T23:30",
+   "uhr": "2026-11-26T23:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
