@@ -19751,13 +19751,13 @@ function MA({data:weltRoh,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise
         sonstige:["dispo:teamleiter"]};
       const ANTRAG_WORT={krank:"Krankmeldung",urlaub:"Urlaubsantrag",
         vorschuss:"Vorschuss-Antrag",tausch:"Schichttausch-Antrag",
-        sonstige:"Sonstiger Antrag",gespraech:"Mitarbeitergespräch"};
+        sonstige:"Sonstiger Antrag"};
       for(const an of[...new Set([...(ANTRAG_ZIELE[typ]||["dispo:verwaltung"]),...(typ==="vorschuss"?[]:antragGlockenEmpfaenger(typ).map(d=>"dispo:"+d))])])   // P005-02 : la cloche suit la règle de la maison (antragGlockenEmpfaenger, logic.js) ; rien n est retiré aux anciens destinataires ; le Vorschuss garde son chemin (montant masqué, repository.js)
         notificationsRepository.sende({
           an,
           typ:"antrag_neu",prioritaet:typ==="krank"?"kritisch":"wichtig",
           id:antragGlockenId(antragId,an.split(":")[1]),   // P005-02 : une clé par lecteur, celle que le retrait connaît (antragGlockenIds)
-          titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
+          titel:"Neu: "+(ANTRAG_WORT[typ]||(typ==="gespraech"?"Mitarbeitergespräch":"Antrag")),   /* P005-02 : le Gespräch se nomme */
           text:name+(payload.von?` · ab ${payload.von}`:"")+(payload.bis?` bis ${payload.bis}`:"")
             +(payload.grund?` — ${payload.grund}`:"")+(auOhneNetz?KRANK_AU_OHNE_NETZ_GLOCKE:""),
           ziel:{view:"antr"}}).catch(e=>console.warn("[antrag] notification",e));if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn");
