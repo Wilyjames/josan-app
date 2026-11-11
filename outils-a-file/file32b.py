@@ -17,8 +17,13 @@ Deux mesures, pour une base donnee :
 """
 import subprocess, sys, re, itertools
 
+# Artefacts refabriques par la chaine : ils collisionnent toujours et le train gagne.
+# Le dossier docs/AUTOPILOT/<campagne>/<lauf>/ en est plein (ANCRES-PAR-VUE, ANKER-LECTEUR-*,
+# LESEPLAN-*, LIENS-*, PORTES-TABLES, PROFIL-TAGE, JOUBAR-TABELLE) : 13 des 14 conflits de
+# lot-j-doku-n1 contre mig32-pret etaient la, et aucun n'etait du code (regle 21).
 ART = re.compile(r'(^|/)(LIENS-LAUF-4\.json|gate-sweep\.json|JOUBAR-TABELLE\.json|'
                  r'manifest-abweichungen\.json|PORTE-LETZTER-LAUF\.json)$|(^|/)drehbuch/|'
+                 r'^docs/AUTOPILOT/.*\.json$|'
                  r'\.kontrolle\.json$|^RAPPORT-|^RENDU-')
 
 def g(*a):
@@ -84,9 +89,21 @@ for (a, b) in itertools.combinations([n for n, _ in wag], 2):
                       capture_output=True).returncode == 0:
         verdict = "propre"
     else:
-        cf = [l for l in g("merge-tree", "--write-tree", hs[a], hs[b]).splitlines()
-              if l.startswith("CONFLICT")]
-        verdict = "CONFLIT x%d" % len(cf)
+        # On ne compte QUE les conflits hors artefacts de chaine : le train les gagne.
+        # Sans ce filtre, lot-j-doku-n1 contre mig32-pret annonce 14 conflits dont 13 sont
+        # des docs/AUTOPILOT/*.json et aucun n'est du code (regle 21).
+        cf, art = [], 0
+        for l in g("merge-tree", "--write-tree", hs[a], hs[b]).splitlines():
+            if not l.startswith("CONFLICT"):
+                continue
+            m = re.search(r'(?:Merge conflict in |\): )([^ ]+?)(?: deleted in|$)', l)
+            (art := art) if False else None
+            if m and ART.search(m.group(1)):
+                art += 1
+            else:
+                cf.append(l)
+        verdict = ("propre/%dart" % art) if not cf else "CONFLIT x%d%s" % (
+            len(cf), ("+%dart" % art) if art else "")
     vu = True
     print("  %-18s %-18s %2d fichier(s) %-10s %s" %
           (a, b, len(com), verdict, " ".join(sorted(com)[:4])))

@@ -136,3 +136,26 @@ en silence.
 ajoutent, et dire laquelle gagne.** Le tableau des migrations ajoutées le montre gratuitement : un
 même numéro sur deux lignes est le signal. Vérifier aussi qu'elle n'est pas posée (absente de la
 prod et de la base) avant de parler de §7 : une copie périmée n'est pas une réécriture.
+
+## 21. Le filtre d'artefacts doit couvrir docs/AUTOPILOT/<campagne>/<lauf>/*.json, et le COMPTEUR aussi
+`lot-j-doku-n1` contre mig32-pret annonçait **14 conflits**. Treize étaient
+`ANCRES-PAR-VUE-LAUF-4.json`, `ANKER-LECTEUR-*`, `LESEPLAN-P5`, `LIENS-PLAN`, `PORTES-TABLES`,
+`PROFIL-TAGE`, `JOUBAR-TABELLE` — des artefacts que la chaîne refabrique, où le train gagne — et le
+quatorzième le registre. **Aucun n'était du code.** Deux fautes dans l'outil, pas une : le motif ne
+couvrait pas ce dossier, **et** le compteur de conflits lisait la sortie brute de `merge-tree` sans
+passer par le motif. Un verdict « CONFLIT x14 » sur un wagon propre, c'est un wagon arrêté pour rien.
+**Filtrer la liste ET le compte ; dire `propre/14art` plutôt que taire les artefacts.**
+
+## 22. Un banc de wagon ne doit jamais clouer un total : le total dépend de la file
+J'ai écrit trois chiffres pour le même banc en une heure — `74`, puis `76`, puis « garde `73` » —
+parce que la base passait de 32a à fix32a puis à la prod 31f, et que le compte de déclencheurs de
+`c-eventlog ⑤` vaut 72 en prod, 73 à la 32a, 75 avec mig32-pret. Aucun des trois n'était faux au
+moment où je l'écrivais ; tous les trois étaient faux dix minutes après.
+**Le remède n'est pas de mieux calculer, c'est de changer la forme du banc** — et le dépôt se l'est
+donné tout seul : mig32-pret, commit `aed5fbe75b`, a remplacé `expect([v, n]).toEqual([72, 73])` par
+`expect(n).toBe(v + 1)` plus un contrôle qu'en l'absence de sa migration le déclencheur est à zéro,
+en laissant le TOTAL au banc d'hygiène, qui le tient **par les noms**.
+Donc : devant un banc de wagon qui pose un total absolu, ne pas rendre le bon chiffre — **demander
+le compte relatif, et citer ce précédent.** Et ne jamais demander un chiffre sans avoir lu l'état
+aux trois endroits (base, wagons qui précèdent, wagon demandeur) : règle 19, dont celle-ci est la
+sortie par le haut.

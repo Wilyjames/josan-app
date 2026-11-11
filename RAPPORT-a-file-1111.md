@@ -252,3 +252,25 @@ prêt, ordre retenu. Tête finale `3b98db8ee9` mesurée : §47 de `FILE-WAGONS.m
 · Reste en attente d'un porteur : lot G (fenêtre archivée), lot-c-sid (rebase + copie de 107000),
   lot L (`n: 76`), lot D (faute non corrigée).
 · Aucun geste staging ni prod, rien poussé hors `a/file-1111`.
+
+## POINT D'ARRÊT — delta prod 31f rendu (A.file)
+
+Base : **prod 31f `391e5d4592`** (= prod 31d + 2 commits ; l'assemblage du 32 n'y est PAS, ni
+`4d5b4ea993` ni `6a865cb45e` ne sont ancêtres). §48 de `FILE-WAGONS.md`, corps
+`rendus-a-file/delta-31f-391e5d4592.md`.
+
+· Trois wagons neufs, tous **PROPRES** : lot L `70fcdfe599`, c-zeit w6 `1840d4e856`, lot-j doku N+1
+  `e37da43c46`. c-zeit w6 n'a aucune collision avec rev-durchfuehrung `74b50e79c4`. lot-j doku N+1
+  **contient déjà le lot J** (`0a641a8baa` ancêtre) et l'ancienne collision `109000` × `422000` ne
+  peut pas revenir (422000 absente partout ici).
+· **mig32-pret `3b98db8ee9` porte le revert du lot L** : dans les deux ordres de fonte, `111500`
+  finit absente — et dans l'ordre « lot L puis mig32-pret », **sans aucun conflit pour le
+  signaler**. Recommandé de le faire rebâtir sans ce revert. `419500` est le même blob chez les deux.
+· **Lot L : garder `n: 73`** (juste sur cette base : prod à 72 + le sien), et passer au **compte
+  relatif** comme mig32-pret l'a fait pour son propre banc (`aed5fbe75b`). Rectification assumée,
+  envoyée en URGENT au porteur ; aucun chiffre neuf demandé.
+· À faire lire : `lot-j-doku-n1` et le lot L fusionnent **sans conflit**
+  `src/__tests__/rechte/zurueck-auf-27-10-entscheide-pglite.test.js` (trois blobs distincts).
+· Outil : filtre d'artefacts élargi à `docs/AUTOPILOT/**.json` **et** compteur de conflits filtré.
+  Règles 21 et 22 ajoutées.
+· Toujours sans porteur : lot G, lot-c-sid, lot D. Aucun geste staging ni prod.

@@ -1300,3 +1300,62 @@ inchangés.
 disait « hors 32 », elle ne touche pas `app_state` et n'entre dans aucun compte de déclencheur ;
 `426200` réaligne le jumeau `probe_*` du tampon. Aucune des trois n'est en collision avec un autre
 wagon de la file.
+
+## §48 — trois wagons neufs contre la prod 31f `@391e5d4592` (corps : rendus-a-file/delta-31f-391e5d4592.md)
+
+**La base change de lignée, pas seulement de hash.** `391e5d4592` (31f) = prod 31d `eadc4e6a19` +
+2 commits ; l'assemblage du 32 (683 commits) n'y est **pas** — ni `4d5b4ea993` ni `6a865cb45e` ne
+sont ancêtres. Tout ce qui dépendait de l'assemblage change ici : le banc c-eventlog ⑤ dit
+**`n: 72`** dans la prod 31f, contre 73 à la 32a et 75 dans mig32-pret.
+
+**Les trois wagons neufs sont tous PROPRES** : lot L `70fcdfe599` (9/39, 56 fich, 17 migrations +
+419500) · c-zeit w6 `1840d4e856` (2/28, 18 fich, zéro migration) · lot-j doku N+1 `e37da43c46`
+(1/37, 19 fich, 109000 + 109100).
+· lot L `70fcdfe599` est **surensemble** de `d593353820` (+2). `111700` (`c6eda8f2` → `58487395`) et
+  `111920` (`11a93b1e` → `7e8facb8`) ont bien changé. `111700` **greffe** désormais sa branche sur
+  l'ancre « `else null end;` » de `app_state_ma_projektion` au lieu de recopier le corps entier —
+  son commentaire dit « remplace la copie entière du corps, **qui recopiait aussi les branches du
+  lot C** » : une contamination par recopie supprimée, avec `raise exception … P0001` si l'ancre
+  n'est pas unique (fermé au doute).
+· c-zeit w6 : **aucune collision avec rev-durchfuehrung `74b50e79c4`** — l'appariement du chef est sûr.
+· lot-j doku N+1 **contient déjà le lot J** (`a/lot-j-geld-sicht-1111 @0a641a8baa` en est ancêtre,
+  et n'est ni dans la prod ni dans mig32-pret) : « après lot J » est automatique. **L'ancienne
+  collision `109000` × s-flotte `422000` ne peut pas revenir** : 422000 est absente de la prod, de
+  mig32-pret et du wagon.
+
+**LE POINT DU JOUR : mig32-pret PORTE LE REVERT DU LOT L.** Mesuré dans les deux ordres, en arbre
+détaché, rien poussé.
+· *mig32-pret puis lot L* : 6 conflits dont **4 réels**, tous `modify/delete` sur les fichiers du
+  lot L (`l1-rls-namensfang-pglite.test.js`, migrations `111000`, `111700`, `111920`). Arbre final :
+  banc `n: 75`, `trg_16_dispoprofile_fremd_fest` **plus vérifié par son nom**, `111500` **absente**.
+· *lot L puis mig32-pret* : le lot L seul entre à **0 conflit**, banc `n: 73`, `111500` présente.
+  Puis mig32-pret : 19 conflits dont 5 sur les fichiers du lot L — et **`111500` disparaît SANS
+  qu'aucun conflit ne la signale.** Les conflits n'en nomment que trois ; les autres migrations du
+  lot L s'en vont en silence, parce que mig32-pret ne les a pas et que leur base de fusion les avait.
+· Cause : mig32-pret a été assemblé sur la lignée 32a, **où le lot L était reverté** (`c17c9097a4`).
+  Tant que le revert était dans la base (§46, §47) cela ne se voyait pas ; sur une base qui ne l'a
+  pas, la suppression redevient l'apport d'un wagon, et elle gagne.
+· **Recommandé au chef (décision à lui et à M2) : faire rebâtir mig32-pret sans le revert du lot L**,
+  puisqu'il l'a réadmis. Fondre dans un ordre ou l'autre perd le lot L ; résoudre à la main quatre
+  `modify/delete` ne garantit rien pour les treize autres migrations qui ne conflictent pas.
+  `419500` (`lot_l_antraege_eigen_nur_mit_id.sql`) est le **même blob** chez les deux : rien là.
+
+**Le compte du lot L : NE RIEN CHANGER, et le rendre relatif.** Son banc dit `n: 73` et **c'est
+juste sur cette base** : la prod 31f est à 72 et il ajoute le sien (`trg_16`, `111500`). Des
+migrations à déclencheur, seule `106100` (lot F) est dans la prod ; `421600`, `421910`, `421920`,
+`426000` en sont absentes. `n: 76` était juste contre fix32a, où mig32-pret le précédait. Troisième
+base, troisième chiffre : **le problème n'est pas le chiffre, c'est la forme du banc.** Proposé au
+porteur la forme que mig32-pret s'est donnée (`aed5fbe75b`) : `expect(n).toBe(v + 1)` + un contrôle
+à zéro sans sa migration, le total tenu par c-eventlog ⑤ **par les noms**. Aucun chiffre neuf
+demandé ; rectification assumée comme mienne. Règle 22.
+
+**À faire lire, sans être un conflit** : `lot-j-doku-n1` et le lot L touchent tous deux
+`src/__tests__/rechte/zurueck-auf-27-10-entscheide-pglite.test.js` — trois blobs distincts (prod
+`9afd31c288`, lot-j `708ce261e8`, lot L `338acada71`) — et **git les fusionne sans conflit** (leur
+seule marque commune est le registre). Banc de décisions de droits fusionné automatiquement entre
+deux wagons : quelqu'un doit lire le résultat, ce n'est ni au train ni à moi de le valider.
+
+**Outil corrigé** : `docs/AUTOPILOT/<campagne>/<lauf>/*.json` n'était pas dans le filtre
+d'artefacts, et le compteur de conflits lisait la sortie brute de `merge-tree` — `lot-j-doku-n1`
+contre mig32-pret annonçait **14 conflits dont 13 étaient ces artefacts et aucun du code**. Filtre
+élargi, compteur filtré : le verdict dit `propre/14art`. Règle 21.
