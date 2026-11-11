@@ -139,6 +139,7 @@ const REGELN = [
   [/Invalid login credentials/i, () => "E-Mail oder Passwort falsch."],
   [/should be different from the old password|same_password/i, () => "Das neue Passwort muss sich vom alten unterscheiden."],
   [/Password should be at least (\d+)/i, (m) => `Das Passwort ist zu kurz — mindestens ${m[1]} Zeichen.`],
+  [/Password should contain at least one character of each:/i, (m) => passwortZusammensetzung(m.input)],   // L-REFUS-3 · P100-11 : aussi quand l'appelant ne passe que `error.message`
   [/weak[_ ]password|password is known to be weak|pwned/i, () => "Dieses Passwort ist zu leicht zu erraten — bitte ein anderes wählen."],
   [/Email not confirmed|email_not_confirmed/i, () => "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen."],
   [/User already registered|email_exists|user_already_exists/i, () => "Für diese E-Mail gibt es schon ein Konto."],
@@ -154,6 +155,65 @@ const REGELN = [
   // Ein `toast(e.message)` ohne Nachricht.
   [/^\s*(?:undefined|null|NaN|\[object Object\])\s*$/, () => ALLGEMEIN],
 ];
+
+// L-REFUS-3 · P100-11 (11.11.2026) — DER CODE ZUERST, DER TEXT DANACH.
+// `@supabase/auth-js` gibt jedem Fehler einen stabilen `code` (weak_password,
+// over_email_send_rate_limit, same_password …) ; der englische Text wechselt
+// mit der Einstellung des Projekts. Beim « weak_password » der Zusammensetzung
+// (« Password should contain at least one character of each: … ») fand keine
+// Textregel etwas, und der Satz kam englisch auf den Bildschirm. Ein Fehler-
+// objekt mit `code` wird darum zuerst am Code gelesen ; Postgres/PostgREST-
+// Codes (42501, 23505, PGRST116 …) laufen durch dieselben Regeln wie im Text.
+const ZEICHENARTEN = [
+  [/[a-z]{5,}/, "Kleinbuchstaben"], [/[A-Z]{5,}/, "Großbuchstaben"], [/[0-9]{5,}/, "Ziffern"],
+];
+function passwortZusammensetzung(text) {
+  const m = String(text || "").match(/at least one character of each:\s*(.+)$/is);
+  if (!m) return null;
+  const teile = m[1].split(/,\s+/).map((t) => t.trim()).filter(Boolean);
+  const arten = teile.map((t) => { for (const [muster, name] of ZEICHENARTEN) if (muster.test(t)) return name; return "Sonderzeichen"; });
+  const liste = [...new Set(arten)];
+  const satz = liste.length > 1 ? `${liste.slice(0, -1).join(", ")} und ${liste[liste.length - 1]}` : (liste[0] || "verschiedene Zeichenarten");
+  return `Das Passwort muss ${satz} enthalten.`;
+}
+const SCHWACH = "Dieses Passwort ist zu leicht zu erraten — bitte ein anderes wählen.";
+function passwortSchwach(e) {
+  const zusammen = passwortZusammensetzung(e && e.message);
+  if (zusammen) return zusammen;
+  const gruende = Array.isArray(e && e.reasons) ? e.reasons : [];
+  const laenge = String((e && e.message) || "").match(/at least (\d+)/i);
+  if (gruende.includes("length") || laenge) return laenge ? `Das Passwort ist zu kurz — mindestens ${laenge[1]} Zeichen.` : "Das Passwort ist zu kurz.";
+  if (gruende.includes("characters")) return "Das Passwort muss Buchstaben, Ziffern und Sonderzeichen mischen.";
+  return SCHWACH;
+}
+const AUTH_CODE = Object.freeze({
+  weak_password: passwortSchwach,
+  same_password: () => "Das neue Passwort muss sich vom alten unterscheiden.",
+  invalid_credentials: () => "E-Mail oder Passwort falsch.",
+  email_not_confirmed: () => "Dieses Konto ist noch nicht aktiviert — bitte den Einladungslink öffnen.",
+  email_exists: () => "Für diese E-Mail gibt es schon ein Konto.",
+  user_already_exists: () => "Für diese E-Mail gibt es schon ein Konto.",
+  email_address_invalid: () => "Die E-Mail-Adresse ist ungültig.",
+  user_not_found: () => "Dieses Konto wurde nicht gefunden.",
+  reauthentication_needed: () => "Bitte zuerst neu anmelden und dann das Passwort ändern.",
+  otp_expired: () => LINK_ALT,
+  user_banned: () => KONTO_GESPERRT,
+  session_not_found: () => SITZUNG,
+  session_expired: () => SITZUNG,
+  refresh_token_not_found: () => SITZUNG,
+  refresh_token_already_used: () => SITZUNG,
+  over_email_send_rate_limit: () => ZU_VIELE,
+  over_sms_send_rate_limit: () => ZU_VIELE,
+  over_request_rate_limit: () => ZU_VIELE,
+});
+/** Satz aus `e.code` (Auth-Code oder SQLSTATE/PGRST), sonst `null`. */
+function codeSatz(e) {
+  const c = e && typeof e === "object" && typeof e.code === "string" ? e.code.trim() : "";
+  if (!c) return null;
+  if (Object.prototype.hasOwnProperty.call(AUTH_CODE, c)) return AUTH_CODE[c](e);
+  if (/^(?:[0-9A-Z]{5}|PGRST\d{3})$/.test(c)) return satzFuer(`code ${c}`);
+  return null;
+}
 
 // Gerät und Browser — am ROHTEXT geprüft, weil `ohnePraefix` den Fehlernamen
 // abschneidet : « NotAllowedError: Permission denied » ist der Browser, nicht
@@ -224,7 +284,7 @@ export function fehlerKlartext(e) {
   if (typeof e !== "string" && roh === "[object Object]") return roh;
   const kopf = deutscherKopf(roh);
   const rest = ohnePraefix(kopf ? roh.slice(roh.indexOf(": ") + 2) : roh);
-  const satz = vorabSatz(roh) || satzFuer(rest);
+  const satz = vorabSatz(roh) || codeSatz(e) || satzFuer(rest);   // L-REFUS-3 · P100-11 : le code de l'erreur d'abord
   if (!satz) {
     // Nur ein Funktionspräfix vor einem deutschen Satz : das Präfix fällt weg.
     if (!kopf && rest !== roh && DEUTSCH.test(rest)) return merken(roh, ohneSchluessel(rest));

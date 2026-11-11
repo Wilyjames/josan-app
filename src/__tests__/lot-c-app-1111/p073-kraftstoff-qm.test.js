@@ -19,7 +19,7 @@ describe("LOT C · P073-F5 — « berechnen » n'est offert qu'à qui écrit le 
   });
 });
 describe("LOT C · P073-F6 — l'adresse d'une Baustelle est verrouillée sans le droit", () => {
-  const feld = (canParam, schalter = "ein") => jsxAusfuehren(jsxElement("input", "defaultValue={(sd.baustellenAdr||{})[b.name]||\"\"}", { nurKopf: true }), { sd: { baustellenAdr: { Teststelle: "Teststr. 1" } }, b: { name: "Teststelle" }, canParam, kastenKarte: () => ({ baustelle_adresse_nur_param: schalter }) });
+  const feld = (canParam, schalter = "ein") => jsxAusfuehren(jsxElement("input", "defaultValue={(sd.baustellenAdr||{})[b.name]||\"\"}", { nurKopf: true }), { sd: { baustellenAdr: { Teststelle: "Teststr. 1" } }, b: { name: "Teststelle" }, canParam, kastenKarte: () => ({ baustelle_adresse_nur_param: schalter }), darfBaustellenAdresseBearbeiten: () => true, drole: "master", tt: (x) => x });   // u-app1 × hotfix 32k : ce banc juge canParam ; le droit d adresse (hotfix) est posé vrai ici, il a son propre banc
   it("sans kraftstoff.bearbeiten : champ fermé ; avec : ouvert", async () => {
     expect((await feld(false)).props.disabled).toBe(true);
     expect((await feld(true)).props.disabled).toBe(false);

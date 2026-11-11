@@ -166,7 +166,7 @@ import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleE
 //  Les portes ne faiblissent pas : elles refusent exactement ce qu'elles
 //  refusaient, seulement plus tard et une fois.
 import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf from "../modules/stammdaten/StammKopf.jsx";import { STAMM_ORDNUNG, sprungId, zielStundenNormal } from "../modules/stammdaten/stammSchirm.js";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */ import KontoUmhaengen from "../modules/stammdaten/KontoUmhaengen.jsx";   /* D9 (04.11.2026, décision n°9) : « Konto umhängen » */
-import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js"; import { treffpunktDarf } from "../lib/treffpunktRecht.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
+import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js"; import { treffpunktDarf } from "../lib/treffpunktRecht.js"; import { darfBaustellenAdresseBearbeiten } from "../modules/stammdaten/baustellenAdressen.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
   from "../lib/planungsVorschlaege.js";
@@ -13611,7 +13611,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                       /* 30.10.2026 · W1-e (02-K3, 18-H2) : der Text folgt der Art
                          (`istUrlaubAnrechenbar`) und nennt den Rest vorher → nachher. */
                       details:tt(genehmigungDetails(a,urlaubVorschau(a))),
-                      gefahr:true,okLabel:tt("Ja, genehmigen"),gefahr:false}))return;
+                      okLabel:tt("Ja, genehmigen"),gefahr:false}))return;   /* P095-F3 : une seule clé gefahr (no-dupe-keys) — un accord n est pas une suppression */
                     setStatus(a.id,"genehmigt");}}>{tt("→ genehmigen")}</button>}
                   {st!=="abgelehnt"&&st!=="storniert"&&<button className="linkbtn" style={{color:"var(--st-gefahr)"}} onClick={()=>antragAblehnen(a)}>{tt("→ ablehnen")}</button>}
                   {/* Bloc 10 : storniert — un genehmigt annulé rend ses jours. */}
@@ -15321,12 +15321,12 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
         <thead><tr><th>{tt("Baustelle")}</th><th>{tt("Vollständige Adresse (Straße Nr., PLZ Ort)")}</th><th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th></tr></thead>
         <tbody>{baustellen.map(b=>(<tr key={b.name}>
           <td className="b">{b.name}</td>
-          <td><input className="inp cell" disabled={(kastenKarte()||{}).baustelle_adresse_nur_param==="ein"&&!canParam} defaultValue={(sd.baustellenAdr||{})[b.name]||""} placeholder="z. B. Bahnhofstr. 1, 67655 Kaiserslautern"
-            onBlur={e=>{if(clean(e.target.value)!==clean((sd.baustellenAdr||{})[b.name]))setAdr(b.name,e.target.value);}}/></td>
+          <td><input className="inp cell" disabled={(kastenKarte()||{}).baustelle_adresse_nur_param==="ein"&&!canParam} {...(darfBaustellenAdresseBearbeiten(drole)?{}:{readOnly:true,disabled:true,title:tt("🔒 Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")})} defaultValue={(sd.baustellenAdr||{})[b.name]||""} placeholder="z. B. Bahnhofstr. 1, 67655 Kaiserslautern"
+            onBlur={e=>{if(clean(e.target.value)!==clean((sd.baustellenAdr||{})[b.name]))setAdr(b.name,e.target.value);}} {...(darfBaustellenAdresseBearbeiten(drole)?{}:{onBlur:undefined})}/></td>   {/* HOTFIX 11.11 (M2.chef-serveur-2) : sans baustellen.adresse_bearbeiten, le serveur refuse (42501) — champ verrouillé avec son motif, et aucun onBlur → setAdr, comme le verrou W1 */}
           <td><AdressePruefChip adresse={(sd.baustellenAdr||{})[b.name]||""}/></td>
           <td className="r fns">{b.count}</td></tr>))}</tbody></table></div>
         :<Empty>{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</Empty>}
-      <div className="hint" style={{marginTop:8}}>{tt("Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.")}</div>
+      {!darfBaustellenAdresseBearbeiten(drole)&&<div className="hint" role="note" data-anker="kraftstoff-adressen.nur-lesen">{tt("🔒 Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div>}<div className="hint" style={{marginTop:8}}>{tt("Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.")}</div>
     </Sec>}
   </div>);
 }
