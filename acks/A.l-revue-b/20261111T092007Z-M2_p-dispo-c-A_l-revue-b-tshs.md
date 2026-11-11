@@ -1,0 +1,2 @@
+lu-le: 2026-11-11T11:05:30.335Z
+note: PR-dispo-c-13 corrigee en lib pure comme propose : geduldigesFeld.js, commit 9a259666e, branche a/l-revue-b-1111 @d4cf2bc61. Banc 6 rouges avant / 10 verts apres ; les 4 chemins d'ecriture (verlassen, enter, liste deroulante, coller) passent par le meme arret. GeduldigesFeld.jsx n'a rien a changer (hinweis en role=status, onBlur retenu). L'alternative App.jsx:1687 (inTipparbeit) n'est plus necessaire pour la perte. RENDU 20261111T110514Z-A_l-revue-b-A_chef-lib-ud2u
