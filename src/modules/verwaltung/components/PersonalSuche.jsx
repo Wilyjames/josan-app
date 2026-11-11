@@ -16,7 +16,7 @@ import { personalSuchQuellen, PERSONAL_VIEWS } from "../sucheQuellen.js";
 export default function PersonalSuche({ vw, mitarbeiter, view, rolle, beimZiel }) {
   const quellen = useMemo(() => {
     return personalSuchQuellen({
-      vw, mitarbeiter, menu: rolle ? ansichtenVon(rolle) : PERSONAL_VIEWS,
+      vw, mitarbeiter, menu: ansichtenVon(rolle || ""),   // corr-g3 7 : sans rôle, fermé (plus « tout ouvert »)
       oeffnen: (ziel, schluessel) => zuSchirm(ziel.view, schluessel, { extra: ziel, aktuelleView: view }),
     });
   }, [vw, mitarbeiter, view, rolle]);

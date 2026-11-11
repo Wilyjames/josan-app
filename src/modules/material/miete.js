@@ -29,7 +29,7 @@ import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { istProfil } from "../../lib/roles.js";
 import { csvFeld } from "../../lib/export/datev.js";
-import { mengeZahl, baustelleEnden } from "./logic.js";
+import { baustelleEnden, zahlStreng } from "./logic.js";
 
 /** Les quatre états d'une location (stockés), dans l'ordre de sa vie. */
 export const MIETE_STATUS = Object.freeze(["unterwegs", "im_einsatz", "rueckgabe_faellig", "zurueckgegeben"]);
@@ -243,7 +243,7 @@ export function mieteStatusAuto(beginn, heute) {
 // ------------------------------------------------------------
 const zahlOderNull = (v) => {
   if (v == null || v === "") return null;
-  const n = mengeZahl(v);
+  const n = zahlStreng(v);
   return Number.isFinite(n) ? n : NaN;
 };
 /** La saisie mise en forme : textes nettoyés, nombres lus à la virgule

@@ -90,7 +90,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
   const doppelSig = doppel ? doppelSignal(doppel, { tt }) : null;
   const [korrektur, setKorrektur] = useState("");
   const [korrOffen, setKorrOffen] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const [geoeffnet, setGeoeffnet] = useState(() => new Set()); const belegDateien = a.beleg ? (a.beleg.dateien && a.beleg.dateien.length ? a.beleg.dateien : [a.beleg.dateiId].filter(Boolean)) : []; const dateiGeprueft = belegDateien.every((id) => geoeffnet.has(id));   // P063-F4 : comme l'Anfrage — on décide pièce ouverte (sans pièce : la puce « Kein Beleg-Foto » suffit)
 
   const pruefe = async (args, meldung) => {
     setBusy(true);
@@ -167,7 +167,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
           if (!dateien.length)
             return <span className="kf-chip orange">⚠ {tt("Kein Beleg-Foto — nur die Angabe des Mitarbeiters")}</span>;
           return dateien.map((id, i) => <DateiLink key={id} dateiId={id}
-            name={`${tt("Beleg")} ${i + 1}`} />);
+            name={`${tt("Beleg")} ${i + 1}`} onOpened={() => setGeoeffnet((g) => new Set([...g, id]))} />);
         })()}
       </div>
       {/* Bloc 16 : les champs lus par l'OCR, ticket par ticket — Vorschläge
@@ -194,15 +194,15 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
             </div>))}
         </div>}
       <div className="kf-lt-akt no-print">
-        <button className="bst-ok" data-anker="kraftstoff.beleg-uebernehmen" disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
+        {darf && !dateiGeprueft && <span className="hint" style={{ margin: 0 }}>{tt("Vor der Entscheidung den Beleg öffnen")}</span>}<button className="bst-ok" data-anker="kraftstoff.beleg-uebernehmen" disabled={busy || !darf || !dateiGeprueft} title={!darf ? tt("Keine Berechtigung") : ""} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
           ✓ {tt("Eingabe behalten")} ({euro(b.belegBetrag)})
         </button>
         {b.ocrBetrag != null &&
-          <button className="btn-ghost sm" data-anker="kraftstoff-tankbeleg-pruefen" data-wert="ocr" data-id={b.id} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
+          <button className="btn-ghost sm" data-anker="kraftstoff-tankbeleg-pruefen" data-wert="ocr" data-id={b.id} disabled={busy || !darf || !dateiGeprueft} title={!darf ? tt("Keine Berechtigung") : ""}
             onClick={() => pruefe({ ocrUebernommen: true }, tt("OCR übernommen"))}>
             🔍 {tt("OCR übernehmen")} ({euro(b.ocrBetrag)})
           </button>}
-        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} data-anker="kraftstoff-tankbeleg-pruefen" data-wert="korrigieren" data-id={b.id} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
+        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} data-anker="kraftstoff-tankbeleg-pruefen" data-wert="korrigieren" data-id={b.id} disabled={busy || !darf || !dateiGeprueft} title={!darf ? tt("Keine Berechtigung") : ""}
           onClick={() => setKorrOffen((o) => !o)}>✎ {tt("Korrigieren")}</button>
         {korrOffen && <>
           <ZahlFeld className="inp kf-betrag" min="0" geld
@@ -296,7 +296,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
                 + (schichtAngabe.grund && schichtAngabe.grund !== schichtAngabe.motivWort ? " („" + schichtAngabe.grund + "“)" : "")}
         </span>
         {phase === "freigegeben" && tage != null &&
-          <span className="kf-chip rot">🧾 {tt("Beleg fehlt seit")} {tage} {tage === 1 ? tt("Tag") : tt("Tagen")}</span>}
+          <span className="kf-chip rot">🧾 {tage === 0 ? tt("Beleg fehlt seit heute") : <>{tt("Beleg fehlt seit")} {tage} {tage === 1 ? tt("Tag") : tt("Tagen")}</>}</span>}
         <span className="kf-item-d">{a.transaktion ? tsLabel(a.transaktion.gesendetAm) : ""}</span>
       </div>
       <div className="kf-item-z">
@@ -350,9 +350,9 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         </div>
       </div>}
       {phase === "freigegeben" && !a.belegVerlust && <div className="kf-lt-akt no-print">
-        <button className="btn-ghost sm" data-anker="kraftstoff.beleg-erinnern" disabled={busy} onClick={erinnere}>
+        {darfRevidieren && <button className="btn-ghost sm" data-anker="kraftstoff.beleg-erinnern" disabled={busy} onClick={erinnere}>
           🔔 {tt("Erinnern")}{a.beleg && a.beleg.erinnerungsStufe > 1 ? ` (${a.beleg.erinnerungsStufe - 1}× ${tt("erinnert")})` : ""}
-        </button>
+        </button>}
         {darfVerlust && !verlustAn &&
           <button className="btn-ghost sm" data-anker="kraftstoff-belegverlust" data-wert="melden" data-id={a.beleg && a.beleg.id} disabled={busy} onClick={() => setVerlustAn(true)}
             title={tt("§4.3: einmal pro Monat und Mitarbeiter, nur durch den Kraftstoff-Manager, mit Grund")}>
@@ -400,7 +400,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       )}
       {a.transaktion &&
         <TransaktionsChat transaktionId={a.transaktion.id} chats={lt.chats}
-          chatSenden={lt.chatSenden} wer={wer} toast={toast} />}
+          chatSenden={lt.chatSenden} wer={wer} name={wer} nurLesen={!darfRevidieren} toast={toast} />}
     </div>
   );
 }
@@ -569,7 +569,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
       {salden.length ? salden.map((s) => (
         <div key={s.maId} className="kf-saldozeile" data-anker="kraftstoff.saldo">
           <b className="kf-saldozeile-n">{s.name}</b>
-          <b className={"kf-bew-b " + (s.saldo < 0 ? "neg" : "pos")}>{euro(s.saldo)}</b>
+          <b className={"kf-bew-b " + (s.verborgen ? "" : s.saldo < 0 ? "neg" : "pos")}>{s.verborgen ? tt("verborgen") : euro(s.saldo)}</b>
           <button className="linkbtn" onClick={() => setVerlaufVon(verlaufVon === s.maId ? null : s.maId)}>
             {tt("Verlauf")} ({s.bewegungen.length}) {verlaufVon === s.maId ? "▴" : "▾"}
           </button>
@@ -622,7 +622,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
                 <span className="kf-bew-g">{tt(BEWEGUNG_LABEL[b.grund] || b.grund)}</span>
                 <span className="kf-bew-n">{b.notiz || ""}</span>
                 <span className="kf-bew-d">{tsLabel(b.createdAt)}</span>
-                <b className={"kf-bew-b" + (b.betrag < 0 ? " neg" : " pos")}>{b.betrag > 0 ? "+" : ""}{euro(b.betrag)}</b>
+                <b className={"kf-bew-b" + (b.betrag == null ? "" : b.betrag < 0 ? " neg" : " pos")}>{b.betrag > 0 ? "+" : ""}{b.betrag == null ? tt("verborgen") : euro(b.betrag)}</b>
               </div>
             ))}
             {!s.bewegungen.length && <div className="hint">{tt("Keine Bewegungen.")}</div>}

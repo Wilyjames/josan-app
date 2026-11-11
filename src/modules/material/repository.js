@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, normEinheit, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -1819,7 +1819,7 @@ const kv = {
     if (!artikel) throw new Error("Artikel nicht gefunden");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (normEinheit(artikel.einheit || "Stück") === "stück" && !Number.isInteger(m)) throw new Error("Stückzahl muss eine ganze Zahl sein");   // P004-01 : une pièce se rend entière (une longueur garde ses décimales)
     if (!clean(baustelle)) throw new Error("Baustelle wählen");
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
     if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
@@ -1877,7 +1877,7 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.rueckgaben.find((r) => r.id === id);
     if (!alt) throw new Error("Rückgabe nicht gefunden");
-    if (alt.status !== "pruefung") return alt; // idempotent
+    if (alt.status !== "pruefung") { if (alt.status === status) return alt; throw new Error(alt.status === "akzeptiert" ? "Rückgabe wurde bereits freigegeben — Entscheidung unter „Zuletzt entschieden“ ändern" : "Rückgabe wurde bereits abgelehnt — Entscheidung unter „Zuletzt entschieden“ ändern"); } // idempotent pour le MÊME geste ; P084-03 : la décision contraire d'un onglet périmé se refuse, elle ne se tait plus
     // BUGS-947 · S177-1 — LE MOIS CLOS. Freigeber une Rueckgabe ECRIT un
     // mouvement de stock, donc de la valeur : c'est exactement ce que les
     // quatre portes de l'ARGENT refusent dans un mois deja paye. Le mois est
@@ -3286,7 +3286,7 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     if (!clean(grund)) throw new Error(MIETE_FEHLER.grund);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = mieteFinden(S, id);
-    if (istArchiviert(alt)) return alt;   // le double clic rend l'existant
+    if (istArchiviert(alt)) return alt; if (art === "storniert" && mieteTag(alt.rueckgabeIst)) throw new Error(MIETE_FEHLER.schonZurueck);   // le double clic rend l'existant ; P084-02 : « storniert » seulement pour une location encore ouverte
     // C1 : l'archive sort la location de la Buchhaltung de chaque mois qu'elle couvre.
     await mieteMonateOffen(alt, null, mieteHeute(), art === "storniert" ? "Mietvorgang stornieren" : "Mietvorgang archivieren");
     const ts = new Date().toISOString();

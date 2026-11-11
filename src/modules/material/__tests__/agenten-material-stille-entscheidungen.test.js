@@ -168,7 +168,8 @@ describe("MATERIAL · A13 — la decision sur une Rueckgabe", () => {
     // regle, sinon le journal compterait deux decharges pour une.
     const { r } = await eingereicht();
     await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Anna" });
-    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "abgelehnt", wer: "Anna" });
+    await materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "akzeptiert", wer: "Anna" });   // corr-g3 P084-03 : le MÊME geste rejoué reste muet ; la décision CONTRAIRE se refuse à voix haute (elle se taisait), et ne trace toujours rien
+    await expect(materialRepository.rueckgabeEntscheiden({ rolle: "material", id: r.id, status: "abgelehnt", grund: "Gitter verbogen", wer: "Anna" })).rejects.toThrow(/bereits freigegeben/);
     expect((await eintraege("rueckgabe_freigegeben")).length).toBe(1);
     expect((await eintraege("rueckgabe_abgelehnt")).length).toBe(0);
   });
