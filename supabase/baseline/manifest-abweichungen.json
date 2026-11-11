@@ -85,10 +85,15 @@
       "koerper:ln_einreichen(p_ln_id uuid, p_datei_id uuid, p_request_id text)",
       "koerper:tankbeleg_einreichen(p_transaktion_id uuid, p_datei_id uuid, p_beleg_betrag numeric, p_ocr_betrag numeric, p_request_id text)"
     ],
-    "20261111111300": [],
+    "20261111111300": [
+      "koerper:app_state_eigen_spec_fuer(p_spec jsonb)"
+    ],
     "20261111111400": [
-      "funktion:med_maske()",
-      "funktion:med_stueck_verdeckt(p_dok text, p_typ text, p_wer text, p_kategorie text, p_medizinisch boolean)"
+      "funktion:lot_l_med_maske_schalten(p_ein boolean)",
+      "funktion:lot_l_med_maske_schalter_folgen()",
+      "koerper:lot_l_med_maske_schalten(p_ein boolean)",
+      "koerper:lot_l_med_maske_schalter_folgen()",
+      "trigger:app_config.trg_95_lot_l_med_maske_schalter"
     ],
     "20261111111500": [
       "funktion:app_state_dispoprofile_fremd_fest()",
