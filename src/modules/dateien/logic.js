@@ -80,8 +80,8 @@ export function zielBefund(weeks, { name, anr, vonISO, bisISO }) {
   const out = [], storniert = [];
   (weeks || []).forEach((w, wi) => {
     const monday = w && w.monday ? new Date(w.monday) : null;
-    (w.blocks || []).forEach((b, bi) => {
-      const bTitle = (b.titles || []).find(Boolean) || "";
+    ((w && w.blocks) || []).forEach((b, bi) => {
+      if (!b) return; const bTitle = (b.titles || []).find(Boolean) || "";
       const bAnrs = new Set((b.days || []).map((D) => clean(D && D.anr)).filter(Boolean));
       if (nName && normTitle(bTitle) !== nName) return;
       if (nAnr && !bAnrs.has(nAnr)) return;
@@ -186,7 +186,7 @@ export function postfachBaustellen(weeks) {
   for (const week of weeks || []) {
     if (!week || !week.blocks) continue;
     week.blocks.forEach((b, bi) => {
-      const tage = [];
+      const tage = []; if (!b) return;
       const anrs = new Set();
       // n°107 : les numéros de FACTURATION du Kasten — Projekt-Nr (tous les
       // clients), Share-ID + SAP-Nr (Projekte Fahrwegdienst/FWD).
@@ -447,4 +447,64 @@ export function postfachNks(alle, { titel = "", drole = "", person = null, schre
   const sichtbar = nkSichtbarFuer(Array.isArray(alle) ? alle : [], { drole, person, schreibRechte });
   const ids = new Set(nkFuerBaustellen(sichtbar, { namen: [titel] }).map((x) => x.id));
   return sichtbar.filter((n) => n && ids.has(n.id));
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · MOD-DATEIEN 5 — LA CORBEILLE DES PHOTOS EST CELLE DU KASTEN
+//  OUVERT. L'écran la charge par un effet, sans annulation : en passant vite
+//  du Kasten A au Kasten B, la réponse lente de A arrivait après celle de B et
+//  la corbeille de A s'affichait sous B — « Wiederherstellen » répondait alors
+//  « Foto nicht im Papierkorb ». Chaque pièce de corbeille porte son Kasten
+//  (`baustelleKey`, écrit par `fotoLoeschen`) : l'écran ne montre que celles
+//  du Kasten ouvert, quelle que soit la réponse arrivée en dernier.
+// ------------------------------------------------------------
+export function fotoKorbVon(korb, kastenKey) {
+  if (!kastenKey) return [];
+  return (Array.isArray(korb) ? korb : []).filter((f) => f && f.baustelleKey === kastenKey);
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV-DATEIEN 1 — LA CORBEILLE D'UN KASTEN NE S'EFFACE PAS PAR
+//  CELLE D'UN AUTRE. `fotoKorbVon` (MOD-DATEIEN 5) filtre au rendu, mais l'état
+//  gardait la DERNIÈRE réponse arrivée : la réponse lente de A, arrivée après
+//  celle de B, remplaçait la liste de B — filtrée sous B, elle rendait une
+//  corbeille VIDE alors que B en a une. Chaque réponse ne remplace donc que les
+//  pièces de SON Kasten ; `fotoKorbVon` choisit ensuite celles du Kasten ouvert.
+// ------------------------------------------------------------
+export function fotoKorbMischen(alt, kastenKey, neu) {
+  const rest = (Array.isArray(alt) ? alt : []).filter((f) => f && f.baustelleKey !== kastenKey);
+  return [...rest, ...(Array.isArray(neu) ? neu : []).filter((f) => f && f.baustelleKey === kastenKey)];
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV-DATEIEN 2 — TRANCHÉ (D7 de l'audit) : UN ZEITRAUM SANS
+//  BORNE NE VISE PAS TOUT LE PASSÉ. Le panneau « Dokument hinzufügen » remet
+//  les dates du Kasten ouvert ; vider « von » (ou « bis ») laissait la borne
+//  ouverte, et `zielBefund` (qui la tolère, S101-5) visait alors TOUTES les
+//  semaines antérieures du chantier : un LN, une Rechnung ou un Tankbeleg
+//  partait sur des dizaines de Kästen. Le DÉPÔT exige les deux bornes ; la
+//  règle de `zielBefund` elle-même ne change pas pour ses autres appelants.
+// ------------------------------------------------------------
+export const ZEITRAUM_FEHLT = "Einsatzzeitraum unvollständig — „von“ und „bis“ angeben";
+export function ablageZiele(weeks, { name, anr, vonISO, bisISO } = {}) {
+  if (!clean(vonISO) || !clean(bisISO)) return { ziele: [], storniert: [], ohneZeitraum: true };
+  return zielBefund(weeks, { name, anr, vonISO, bisISO });
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · REV-DATEIEN 3 — TRANCHÉ (D8 de l'audit) : OUVRIR UNE PIÈCE NE
+//  JETTE PAS, ET HORS LIGNE NE DIT PAS « GELÖSCHT ». `getFile` pouvait rejeter
+//  (promesse sans `catch` dans la vignette et dans « öffnen ») ; et hors ligne
+//  la lecture rend `null`, que l'écran traduisait « Datei nicht gefunden (evtl.
+//  gelöscht) » — une pièce bien là, annoncée détruite. On distingue : hors
+//  ligne → le dire ; sinon le mot d'avant. Ne rejette jamais.
+// ------------------------------------------------------------
+export const DATEI_OFFLINE = "Offline — die Datei lässt sich gerade nicht laden. Mit Netz erneut öffnen.";
+export const DATEI_FEHLT = "Datei nicht gefunden (evtl. gelöscht)";
+export const DATEI_NICHT_LADBAR = "Die Datei lässt sich gerade nicht laden — bitte erneut öffnen.";
+export async function dateiLaden(laden, fileId, online = true) {
+  let datei = null, geworfen = false;
+  try { datei = await laden(fileId); } catch { geworfen = true; }
+  if (datei) return { datei, fehler: "" };
+  return { datei: null, fehler: online === false ? DATEI_OFFLINE : geworfen ? DATEI_NICHT_LADBAR : DATEI_FEHLT };
 }

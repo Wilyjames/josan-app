@@ -20,7 +20,7 @@ import { frage } from "../../../lib/frage.js";
 import { buildGeld } from "../../../lib/geld.js"; import { useLohnPforte } from "../lohnPforte.js";   // LAUF 4 · R2
 // n°108 : les Nachträge GENEHMIGT remontent chez le Statistiker — le pont.
 import { projekteRepository, PROJEKTE_QK } from "../../projekte/repository.js";
-import { clean, euro, prozent } from "../../../lib/format.js";
+import { clean, euro, prozent, zahlAusDe } from "../../../lib/format.js";
 import { kostenZuordnen } from "../../../lib/befehle.metier.js";
 import { isoDay, dateLabel, berlinZeit } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js"; import { unterkunftBelegungenAufloesen } from "../sammler.js";
@@ -34,7 +34,7 @@ import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, lohnkostenAblegen } fr
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
 import { monatsWache, statistikRepository } from "../repository.js";
 import {
-  PERIODEN, datevLohnZiel, periodeLabel, periodenKey, periodenTitel, inPeriode,
+  PERIODEN, OHNE_LOHN_WORT, datevLohnZiel, periodeLabel, periodenKey, periodenTitel, inPeriode,
   // S76, bord (3) : la periode choisie se souvient (sessionStorage).
   periodeLesen, periodeSchreiben,
   zuordnungStatusInfo, kostenZuordnungListe, kostenPositionLabel,
@@ -85,9 +85,9 @@ function erstelltVonZeile(drole) {
   return [tt("Erstellt von"), (DROLE_LABEL[drole] || tt("Statistiker")) + " · " + new Date().toLocaleString(activeLocale())];
 }
 
-const zahl = (s) => (clean(String(s)) === "" ? null : parseFloat(String(s).replace(",", ".")));
-const eur = (x) => euro(Math.round((+x || 0) * 100) / 100);
-const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
+export const zahl = (s) => zahlAusDe(s); /** rev-statistik 1b (11.11.2026) : « ✏ » rouvrait 1,234 € en « 1.234 », que `zahl` relit 1234 (point des milliers) — la valeur retourne au formulaire avec la virgule. */ export const formZahl = (v) => (v == null || v === "" ? "" : String(v).replace(".", ",")); /** mod-statistik 14 (11.11.2026) : « 1.234,56 » valait 1,23 € (parseFloat s'arrêtait au 2e point) et le Satz « 5,5 » était refusé (jamais lu) — la lecture de la maison (`zahlAusDe`), pour le Betrag ET le Satz. */ export const kostenFormWerte = (form) => ({ ...form, betrag: zahl(form && form.betrag), ...(form && form.satzModus === "satz" ? { satz: zahl(form.satz) } : {}) });
+const eur = (x) => euro(Math.round((+x || 0) * 100) / 100); /** mod-statistik 22 : un Satz ne connaît ni « direkt » ni « aufteilen » (l'option est retirée du choix) — l'état retombe sur la clé par défaut au lieu de garder une valeur que le champ ne montre plus. */ export const satzVerteilung = (regel) => (["direkt", "aufteilen"].includes(regel) ? "pro_kopf_tag" : regel);
+const tag = (iso) => (iso ? dateLabel(new Date(iso)) : "—"); /** mod-statistik 20 : seules les positions qui portent une DÉCISION se remettent en Vorschlag — une position « automatisch zugeordnet » (R3.4 S3) n'en a pas, la porte la saute ; la boîte l'annonçait pourtant dans son compte et dans sa somme. */ export const zuruecksetzbar = (liste) => (liste || []).filter((x) => x && x.decision && x.decision.status && x.decision.status !== "vorschlag");
 // 27.10.2026 : DEFIZIT_SEL — une seule clé, celle que l'écran Wirtschaft lit, importée telle quelle de ../wirtschaft.js (l. 30)
 
 // 04.09.2026 · S76, bord (3) — la periode choisie SURVIT au rechargement.
@@ -191,7 +191,7 @@ function schluesselText(p) {
   // jours. On le dit plutôt que de laisser une parenthèse vide.
   return teile.length ? teile.join(" · ") : tt("pro Kopf & Tag");
 }
-
+ /** mod-statistik 17 (11.11.2026) — DEUX « ÜBERNEHMEN » RAPPROCHÉS NE S'ÉCRASENT PLUS. Chaque geste attend sa porte (plusieurs `await`, parfois la boîte du motif) puis écrivait `setFin({ ...F, … })` avec le `F` du rendu où il était PARTI : le second effaçait la période du premier — tracée « übernommen » au Verlauf, absente de `state:finanzen`. On lit et on avance l'état courant (`finRef`). `patch` null : la période quitte la facture. */ export function regZeitSchreiben(finRef, setFin, nr, patch) { const F = (finRef && finRef.current) || {}; const regZeit = { ...(F.regZeit || {}) }; if (patch == null) delete regZeit[nr]; else regZeit[nr] = { ...(regZeit[nr] || {}), ...patch }; const neu = { ...F, regZeit }; if (finRef) finRef.current = neu; setFin(neu); return neu; } /** mod-statistik 18 — un Leistungszeitraum « von » après « bis » ne garde AUCUN Einsatz (lib/geld.js) : l'Erlös de la facture n'atterrissait sur aucune Baustelle, sans un mot. */ export const zeitraumVerkehrt = (von, bis) => /^\d{4}-\d{2}-\d{2}/.test(String(von || "")) && /^\d{4}-\d{2}-\d{2}/.test(String(bis || "")) && String(von).slice(0, 10) > String(bis).slice(0, 10);
 // Décale l'ancre d'une période (‹ / ›).
 function verschiebe(anker, periode, richtung) {
   const d = new Date(anker);
@@ -238,9 +238,9 @@ export function PeriodSwitch({ periode, setPeriode, anker, setAnker }) {
         ))}
       </div>
       <div className="st-nav">
-        <button onClick={() => setAnker(verschiebe(anker, periode, -1))}>‹</button>
+        <button aria-label={tt("Vorherige Periode")} onClick={() => setAnker(verschiebe(anker, periode, -1))}>‹</button>
         <b className="tnum">{periodenTitel(periodenKey(anker, periode), periode)}</b>
-        <button onClick={() => setAnker(verschiebe(anker, periode, 1))}>›</button>
+        <button aria-label={tt("Nächste Periode")} onClick={() => setAnker(verschiebe(anker, periode, 1))}>›</button>
         <button className="st-heute" onClick={() => setAnker(new Date())}>{tt("Heute")}</button>
       </div>
     </div>
@@ -357,7 +357,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
   //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
   //  qu'on ouvre dix fois n'ecrit pas dix fois.
   const ankerKey = roh.res && roh.res.ankerKey;
-  const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null);   // B.r33 : le Lohn-Monat dit ce que son geste a donné
+  const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null); const [ablageFuer, setAblageFuer] = useState(null);   // mod-statistik 16b : la période que ce résultat concerne   // B.r33 : le Lohn-Monat dit ce que son geste a donné
   useEffect(() => {
     if (!ablegen || roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
     // Audit 10.11.2026 (écrans M4) : le dépôt ne se TENTE que pour un profil qui a le droit `lohnkosten_ablage` (le même
@@ -369,15 +369,15 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
     lohnkostenAblegen(ankerKey, agregatVon(roh.res.zeilen, fertig.lohnSeaue))   // les seaux de paie voyagent avec : le Statistiker les lit sans les taux
       .then((r) => {
         if (!vivant) return;
-        setAblageFehler(r.fehler || null); setAblageStand(r);
+        if (ablageNurWiederholung(r)) return; setAblageFehler(r.fehler || null); setAblageStand(r); setAblageFuer(ankerKey);   // mod-statistik 16 : « schon versucht » n'est pas un résultat — il n'efface ni l'erreur ni le « abgelegt » du vrai essai
         if (r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK });
       });
     return () => { vivant = false; };
   }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
 
-  return useMemo(() => ({ ...fertig, ablageFehler, ablageStand }), [fertig, ablageFehler, ablageStand]);
+  return useMemo(() => ({ ...fertig, ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey]);
 }
-
+ /** mod-statistik 16 — le dépôt n'a rien tenté de neuf (même contenu, déjà essayé sur cette page). */ /** mod-statistik 16b — le résultat d'un dépôt ne se montre que sous SA période : l'erreur du dépôt d'octobre restait affichée sous novembre (les sorties anticipées de l'effet ne remettaient rien à zéro). */ export const ablageDerPeriode = (stand, fuer, ankerKey) => (fuer != null && fuer === ankerKey ? { ablageFehler: stand.ablageFehler || null, ablageStand: stand.ablageStand || null } : { ablageFehler: null, ablageStand: null }); export const ablageNurWiederholung = (r) => !!r && !r.geschrieben && !r.fehler && r.grund === "auf dieser Seite schon versucht";
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
 function baustellenNamen(data) {
   const s = new Set();
@@ -417,7 +417,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     einstellungen: st.einstellungen, baustellen,
   }), [st.alleKosten, st.zuordnungen, st.einstellungen, baustellen, data]);
   const offen = liste.filter((x) => x.status === "vorschlag");
-  const erledigt = liste.filter((x) => x.status !== "vorschlag");
+  const erledigt = liste.filter((x) => x.status !== "vorschlag"); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
 
   const [busy, setBusy] = useState(false);
   /* 04.09.2026, ronde ABC — LA SÉLECTION PARTIELLE (liste B, bloc « Argent »).
@@ -516,7 +516,7 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
      (la porte saute les bloquées et les NOMME), et en plus le MOTIF, parce
      que défaire N imputations d'argent est une décision. */
   const alleZuruecksetzen = async () => {
-    if (!erledigt.length) return;
+    const erledigt = rueckbar; if (!erledigt.length) return;   // mod-statistik 20 : ici, « erledigt » = ce qui porte une décision (le reste, la porte le saute)
     const a = await frage({
       titel: tt("Alle Zuordnungen zurücksetzen?"), gefahr: true,
       text: `${erledigt.length} ${tt("Entscheidung(en) kehren in die Vorschlagsliste zurück.")}`,
@@ -639,9 +639,9 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
         <div className="sec-h"><span className="sec-n">{secIkone("✅")}</span>
           <span className="sec-t">{tt("BEREITS ZUGEORDNET")} ({erledigt.length})</span></div>
         <div className="sec-b">
-          {erledigt.length > 0 && darf &&
+          {rueckbar.length > 0 && darf &&
             <button data-anker="statistiker-alle-zuruecksetzen" className="btn ghost" style={{ marginBottom: 8 }} disabled={busy} onClick={alleZuruecksetzen}>
-              ↩ {busy ? tt("…") : tt("Alle Zuordnungen zurücksetzen")} ({erledigt.length})
+              ↩ {busy ? tt("…") : tt("Alle Zuordnungen zurücksetzen")} ({rueckbar.length})
             </button>}
           {!erledigt.length && <div className="empty">
             <span className="empty-ic" aria-hidden="true">✅</span>
@@ -767,7 +767,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
      `return null` qui suit : un hook posé après une sortie anticipée change
      d'ordre le jour où la première Rechnung arrive. */
   const [entwurf, setEntwurf] = useState({});
-  const F = fin || {};
+  const F = fin || {}; const finRef = useRef(F); useEffect(() => { finRef.current = F; });   // mod-statistik 17 : l'état COURANT, pas celui du rendu où le geste est parti
   const rows = useMemo(() => ausgangNummern(rechnreg), [rechnreg]);
   // 04.09.2026, ronde 7 — LE DROIT SE DEMANDE ICI AUSSI. Ce panneau
   // redistribue l'Erlös d'une facture sur d'autres Baustellen
@@ -777,7 +777,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
   const darf = darfSchreiben("kosten", drole, schreibRechte);
   if (!setFin || !rows.length) return null;
   const regZeit = F.regZeit || {};
-  const setZ = (nr, patch) => setFin({ ...F, regZeit: { ...regZeit, [nr]: { ...(regZeit[nr] || {}), ...patch } } });
+  const setZ = (nr, patch) => regZeitSchreiben(finRef, setFin, nr, patch);
   const setE = (nr, patch) => setEntwurf((e) => ({ ...e, [nr]: { ...(e[nr] || {}), ...patch } }));
   const entwurfWeg = (nr) => setEntwurf((e) => { const n = { ...e }; delete n[nr]; return n; });
   /* 04.09.2026, ronde 7 (ronde-6-offen, rang 3) — CE GESTE NE LAISSAIT AUCUNE
@@ -792,7 +792,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
   const uebernehmen = async (r) => {
     // Ce qui est SOUS LES YEUX de l'homme, pas ce que la facture proposait :
     // s'il a frappé une borne, c'est celle-là qu'il confirme.
-    const ent = entwurf[r.nr] || {};
+    const ent = entwurf[r.nr] || {}; if (zeitraumVerkehrt(ent.von != null ? ent.von : isoTag(r.von), ent.bis != null ? ent.bis : isoTag(r.bis))) { toast && toast(tt("„von“ liegt nach „bis“ — bitte den Leistungszeitraum prüfen."), "err"); return; }   // mod-statistik 18
     try {
       const neu = await statistikRepository.rechnungZeitraumSetzen({
         nr: r.nr, von: ent.von != null ? ent.von : isoTag(r.von),
@@ -806,7 +806,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
    *  un motif dès qu'elle en remplace une déjà acceptée. */
   const aenderungUebernehmen = async (r) => {
     const ov = regZeit[r.nr] || {};
-    const ent = entwurf[r.nr] || {};
+    const ent = entwurf[r.nr] || {}; if (zeitraumVerkehrt(ent.von != null ? ent.von : (ov.von || isoTag(r.von)), ent.bis != null ? ent.bis : (ov.bis || isoTag(r.bis)))) { toast && toast(tt("„von“ liegt nach „bis“ — bitte den Leistungszeitraum prüfen."), "err"); return; }   // mod-statistik 18
     let grund = null;
     if (ov.akzeptiert) {
       const a = await frage({ titel: tt("Grund der Änderung? (Pflicht)"),
@@ -840,7 +840,7 @@ export function RechnungZeitraumVorschlag({ fin, setFin, rechnreg, toast, drole 
     try {
       await statistikRepository.rechnungZeitraumZuruecksetzen({
         nr, akteur: akteurName(drole), drole, grund: a.text, vorher: regZeit[nr] || null });
-      const n = { ...regZeit }; delete n[nr]; setFin({ ...F, regZeit: n }); entwurfWeg(nr);
+      regZeitSchreiben(finRef, setFin, nr, null); entwurfWeg(nr);
       toast && toast(tt("Leistungszeitraum zurückgesetzt"));
     } catch (e) { toast && toast(String(e.message || e), "err"); }
   };
@@ -953,7 +953,7 @@ function NachtragErloesStreifen() {
           <span className="tnum">{euro(z.summe)}</span>
         </div>
       ))}
-      <div className="fns">{tt("zusätzlicher Erlös der Maßnahmen (Modul Projekte)")}</div>
+      <div className="fns">{tt("zusätzlicher Erlös der Maßnahmen (Modul Projekte)")} — {tt("alle Zeiträume, nicht auf die gewählte Periode begrenzt")}</div>
     </div>
   );
 }
@@ -992,7 +992,7 @@ export function RentabilitaetTab({ ctx, goto }) {
   // n°88 : le fichier passe par le MÊME chemin que le DATEV — BOM UTF-8
   // compris. Deux exports du même module ne peuvent pas avoir deux formats.
   const csv = () => {
-    csvDownload(rentabilitaetCsv(res), `Josan_Rentabilitaet_${res.ankerKey}.csv`);
+    csvDownload(rentabilitaetCsv(res, { ohneLohn: lohnUnbekannt }), `Josan_Rentabilitaet_${res.ankerKey}.csv`);   // mod-statistik 15 : sans Lohn, les en-têtes le disent
     ctx.toast && ctx.toast(tt("CSV exportiert"));
   };
 
@@ -1009,8 +1009,8 @@ export function RentabilitaetTab({ ctx, goto }) {
   // (logic.js : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal).
   // Un lecteur qui additionnait les colonnes ne retombait pas sur les Kosten.
   // La colonne porte désormais le nom du poste, celui de l'aide juste au-dessus.
-  const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), tt("Lohn"), tt("Kraftstoff"),
-    tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten"), tt("Gewinn"), tt("Marge %")];
+  const ol = lohnUnbekannt ? " " + tt(OHNE_LOHN_WORT) : "";   // mod-statistik 15 (11.11.2026) : PDF et Excel sortaient « Lohn 0,00 », Gewinn et Marge comme des faits pour le profil sans Lohn
+  const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), lohnUnbekannt === true ? tt(LOHN_NICHT_SICHTBAR) : tt("Lohn"), tt("Kraftstoff"), tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten") + ol, tt("Gewinn") + ol, tt("Marge %") + ol];
   const summeRow = res.summe;
   // R3.3 : les seaux « ohne Baustelle » sont dans la Summe — PDF et Excel les portent en lignes, comme le CSV.
   const exportZeilen = [...res.zeilen, ...seauExportZeilen(res)];
@@ -1136,7 +1136,7 @@ export function RentabilitaetTab({ ctx, goto }) {
               exEuro(summeRow.kosten), exEuro(summeRow.gewinn),
               prozent(summeRow.marge)],
           }),
-          pauschalHinweis ? textBlock(pauschalHinweis, "hinweis") : null,
+          pauschalHinweis ? textBlock(pauschalHinweis, "hinweis") : null, lohnUnbekannt ? textBlock(tt("Ohne Lohnkosten — die Marge ist unvollständig."), "hinweis") : null,
         ],
       });
       await erzeugePremiumPdf(dok);
@@ -1147,7 +1147,7 @@ export function RentabilitaetTab({ ctx, goto }) {
   const excel = async () => {
     const res = resExport;   // R3.3 : lignes = chantiers + seaux
     try {
-      const untertitelEx = untertitel + " · " + erstelltVonZeile(ctx.drole).join(": ");
+      const untertitelEx = untertitel + " · " + erstelltVonZeile(ctx.drole).join(": ") + (lohnUnbekannt ? " · " + tt("Ohne Lohnkosten — die Marge ist unvollständig.") : "");
       await erzeugePremiumExcel({
         titel: tt("Rentabilität je Baustelle"), untertitel: untertitelEx,
         dateiname: dateiName("Rentabilitaet", "xlsx", res.ankerKey),
@@ -1381,8 +1381,8 @@ export function RentabilitaetTab({ ctx, goto }) {
                       <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
                       <td className="r tnum" data-lbl={tt("Kosten")}>{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}</td>
                       <td data-lbl={tt("Gewinn")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "st-gruen")}>
-                        <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}</b></td>
-                      <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}</td>
+                        <b>{r.gewinn >= 0 ? "▲ " : "▼ "}{eur(r.gewinn)}{lohnUnbekannt ? " *" : ""}</b></td>
+                      <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{lohnUnbekannt && r.marge != null ? " *" : ""}</td>
                       <td className="r">
                         <button data-anker="statistiker-rentab-analysieren" className="btn ghost sm" onClick={() => analyse(r)}>
                           {r.defizit ? tt("Analysieren") : tt("Details")}
@@ -1406,8 +1406,8 @@ export function RentabilitaetTab({ ctx, goto }) {
                   <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(res.summe.pauschalUmlage)}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}><b>{eur(res.summe.kosten)}{lohnUnbekannt ? " *" : ""}</b></td>
                   <td data-lbl={tt("Gewinn")} className={"r tnum " + (res.summe.gewinn < 0 ? "st-rot" : "st-gruen")}>
-                    <b>{eur(res.summe.gewinn)}</b></td>
-                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(res.summe.marge)}</td>
+                    <b>{eur(res.summe.gewinn)}{lohnUnbekannt ? " *" : ""}</b></td>
+                  <td className="r tnum" data-lbl={tt("Marge")}>{prozent(res.summe.marge)}{lohnUnbekannt && res.summe.marge != null ? " *" : ""}</td>
                   <td />
                 </tr></tfoot>
               </table>
@@ -1463,7 +1463,7 @@ export function RentabilitaetTab({ ctx, goto }) {
             <div className="hint st-warnhint" role="alert">⚠️ {tt("Lohnkosten konnten nicht für die Statistik abgelegt werden — Profile ohne Lohnsätze sehen für diesen Zeitraum keinen Lohn.")} ({ctx.rentab.ablageFehler})</div>
           )}
           {!!res.summe.defizitaer && (
-            <div className="hint st-warnhint">⚠️ {res.summe.defizitaer} {tt("Baustelle(n) im Minus — im Reiter Defizit-Analyse prüfen.")}</div>
+            <div className="hint st-warnhint">⚠️ {res.summe.defizitaer} {tt("Baustelle(n) im Minus — im Reiter „Wirtschaft“ prüfen.")}</div>
           )}
           {/* n°46 : ce qui manque n'est pas ce qui est perdu. Deux phrases
               distinctes, deux gestes distincts — chercher une facture n'est
@@ -1512,8 +1512,8 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
   const speichern = async () => {
-    const fehler = eigeneKostenFehler({ ...form, betrag: zahl(form.betrag) });
-    if (fehler) { toast && toast(tt(fehler)); return; }
+    const fehler = eigeneKostenFehler(kostenFormWerte(form));
+    if (fehler) { toast && toast(tt(fehler), "err"); return; }   // mod-statistik 23 : un refus se peint en refus (n°437)
     // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
     // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
     let grund = null;
@@ -1527,7 +1527,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
       grund = a.text;
     }
     try {
-      await st.eigeneKostenSpeichern({ ...form, betrag: zahl(form.betrag),
+      await st.eigeneKostenSpeichern({ ...kostenFormWerte(form),
         akteur: akteurName(drole), drole, grund, clientRequestId: ruf() });
       rufRef.current = null;
       setForm(leer);
@@ -1541,8 +1541,8 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
   const bearbeiten = (k) => {
     setForm({
       ...leer, ...k, id: k.id,
-      betrag: k.betrag == null ? "" : String(k.betrag),
-      satz: k.satz == null ? "" : String(k.satz),
+      betrag: formZahl(k.betrag),   // rev-statistik 1b : relu par `zahl` à l'identique
+      satz: formZahl(k.satz),   // rev-statistik 1b : relu par `zahl` à l'identique
       kategorieFrei: k.kategorieFrei || "", bezeichnung: k.bezeichnung || "",
       baustelle: k.baustelle || "", guelltigBis: k.guelltigBis || "",
       von: k.von || "", bis: k.bis || "", aufteilung: k.aufteilung || [],
@@ -1606,7 +1606,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
             <label>{tt("Kostenart")}
               <JosanWahl className="inp" value={form.satzModus}
                 onChange={(e) => setForm({ ...form, satzModus: e.target.value,
-                  ...(e.target.value === "satz" ? { baustelle: "", verteilungsregel: form.verteilungsregel === "direkt" ? "pro_kopf_tag" : form.verteilungsregel } : {}) })}>
+                  ...(e.target.value === "satz" ? { baustelle: "", verteilungsregel: satzVerteilung(form.verteilungsregel) } : {}) })}>
                 <option value="betrag">{tt("Fester Betrag")}</option>
                 <option value="satz">{tt("Satz (auto berechnet)")}</option>
               </JosanWahl>
@@ -1812,7 +1812,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                   </div>
                   <div className="kf-item-g fns">
                     {k.geloeschtVon ? `👤 ${k.geloeschtVon}` : ""}
-                    {k.geloeschtAm ? ` · ${tag(String(k.geloeschtAm).slice(0, 10))}` : ""}
+                    {k.geloeschtAm ? ` · ${tag(k.geloeschtAm)}` : ""}
                     {k.geloeschtGrund ? ` · ${k.geloeschtGrund}` : ""}
                   </div>
                   {darf && <div className="st-actions">
@@ -2067,7 +2067,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st };
   // SUCHE-MODULE L4 : la MÊME liste de Zuordnung que l'écran (ZuordnungTab), et la recherche des quatre écrans du Controlling.
   const suchZuordnung = useMemo(() => { const ein = allEinsaetze(data); const bs = [...new Set(ein.map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))].map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; }).filter((b) => b.baustelle && b.baustelle !== "—"); return kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, ein), decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen: bs }); }, [st.alleKosten, st.zuordnungen, st.einstellungen, data]);
-  const suchQuellen = useMemo(() => controllingSuchQuellen({ zeilen: rentab.res && rentab.res.zeilen, zuordnung: suchZuordnung, eigeneKosten: st.eigeneKosten, label: { kosten: kostenPositionLabel, kategorie: kostenKategorieLabel, status: (x) => tt(zuordnungStatusInfo(x).label) }, oeffnen: (zielView, k) => zuSchirm(zielView, k, { aktuelleView: view }) }), [rentab.res, suchZuordnung, st.eigeneKosten, view]);
+  const suchQuellen = useMemo(() => controllingSuchQuellen({ zeilen: rentab.res && rentab.res.zeilen, zuordnung: suchZuordnung, eigeneKosten: st.eigeneKosten, label: { kosten: kostenPositionLabel, kategorie: kostenKategorieLabel, status: (x) => tt(zuordnungStatusInfo(x).label) }, oeffnen: (zielView, k) => zuSchirm(zielView, k, { aktuelleView: view }), ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) }), [rentab.res, rentab.lohnDatenFehlen, rentab.ausAgregat, suchZuordnung, st.eigeneKosten, view]);
   const suchKopf = <SucheKopf modulId="controlling" quellen={suchQuellen} views={["statzuord", "rentab", "statkosten", "defizit"]} view={view} label={tt("Controlling durchsuchen")} platzhalter={tt("Baustelle, Kunde, Kostenposition oder Vorschlag suchen")} kurz={tt("Controlling durchsuchen")} />;
 
   // 05.09.2026, langue de design §7 — UN CONTENU DE FORME CONNUE CHARGE EN

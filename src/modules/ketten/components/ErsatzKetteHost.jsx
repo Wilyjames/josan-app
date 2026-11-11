@@ -23,11 +23,36 @@ import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
 import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
+import { sidVon } from "../../../lib/ketten/planErsatz.js";
+import { sGet } from "../../../lib/storage.js";
+import { gleicherName } from "../../../lib/format.js";
+import { FEHLER_WORT, fehlerText } from "../wortlaut.js";
 
-const refusText = (r) => (r && r.refus && (r.refus.text || r.refus.code)) || "";
+// 11.11.2026 (audit du domaine) — UN ÉCHEC SE DIT AUSSI. La porte rend deux
+//  formes de « non » : `{ refus }`, et `{ art: "fehlgeschlagen", fehler }` quand
+//  l étape a buté sur SA porte (ou que le retour a été refusé). La seconde
+//  passait pour un succès : « Zurückziehen » refusé ne peignait rien du tout.
+const refusText = (r) => {
+  if (r && r.refus) return r.refus.text || r.refus.code || "";
+  if (r && r.art === "fehlgeschlagen") return fehlerText(r.fehler) || FEHLER_WORT.unbekannt;
+  return "";
+};
+
+/** L identifiant du remplaçant choisi. L appelant qui le connaît le nomme
+ *  (`maIdVon`) ; sinon il se lit aux Stammdaten, par le nom, comme le
+ *  Wochenplan le fait (`maByName`). Introuvable : vide, jamais inventé. */
+async function ersatzKennung(name, maIdVon) {
+  const genannt = typeof maIdVon === "function" ? maIdVon(name) : null;
+  if (genannt) return String(genannt);
+  try {
+    const sd = await sGet("app:stammdaten", null);
+    const ids = [...new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && m.id && gleicherName(m.name, name)).map((m) => String(m.id)))];
+    return ids.length === 1 ? ids[0] : "";   // revue : deux homonymes = « nicht eindeutig », jamais le premier venu
+  } catch (e) { console.warn("[kette] Stammdaten nicht gelesen", e); return ""; }
+}
 
 export default function ErsatzKetteHost({
-  kontext, woche = null, befund = null, drole = null, von = null,
+  kontext: kontextVomAufrufer, woche = null, befund = null, drole = null, von = null,
   // 02.10.2026 · la MÊME porte sert la fin de chantier : seul le code change.
   ketteCode = KETTE_ABWESENHEIT, titel = null,
   // 07.10.2026 · clause 385 : le geste qui ouvre le dossier d une chaîne à
@@ -38,15 +63,33 @@ export default function ErsatzKetteHost({
   // AUD-D06-G2-006 (04.11.2026) : les déclarations de disponibilité que le Planungsassistent lit
   // déjà (state:verf) — sans elles chaque candidat restait « nicht bewertet · Quelle nicht gelesen ».
   verfuegbarGelesen = false, meldung = null,
+  // 11.11.2026 : l identifiant du remplaçant, quand l appelant le connaît.
+  maIdVon = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
-  const [kette, setKette] = useState(null);
-  const [dossier, setDossier] = useState(null);
+  const [ketteRoh, setKette] = useState(null);
+  const [dossierRoh, setDossier] = useState(null);
   const [fehler, setFehler] = useState("");
   // Les candidats sont ceux du Planungsassistent (`kandidatenBefund`), mis en
   // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
   // La disponibilité déclarée vient de l hôte (AUD-D06-G2-006) ; sans elle, elle se dit non évaluée.
   const ende = ketteCode !== KETTE_ABWESENHEIT;
+  // ------------------------------------------------------------
+  //  11.11.2026 (audit du domaine) — LE CONTEXTE PORTE LE `sid` DE SA SCHICHT.
+  //
+  //  Le Wochenplan nomme la cellule par sa PLACE (semaine, bloc, jour, ligne),
+  //  sans `sid`. Or la base du oui (`basisSignatur`) se bâtit sur le contexte à
+  //  l ouverture, et se relit à l exécution sur le PLAN (`planLage`), qui, lui,
+  //  porte le `sid` du jour. Les deux signatures différaient donc TOUJOURS d un
+  //  champ, et l étape 1 était refusée à chaque essai : « Die Lage hat sich seit
+  //  der Zustimmung geändert », alors que rien n avait bougé. La chaîne ouverte
+  //  depuis le Wochenplan ne pouvait pas poser son remplaçant.
+  //  Le `sid` se lit là où le plan le range (`sidVon`), jamais deviné ; un
+  //  contexte qui le porte déjà, ou une semaine non lue, restent tels quels.
+  // ------------------------------------------------------------
+  const sid = ende || !woche || !kontextVomAufrufer || kontextVomAufrufer.sid ? "" : (sidVon(woche, kontextVomAufrufer) || "");
+  const kontextSchluessel = JSON.stringify(sid ? { ...kontextVomAufrufer, sid } : (kontextVomAufrufer || {}));
+  const kontext = useMemo(() => JSON.parse(kontextSchluessel), [kontextSchluessel]);
   // La fin de chantier n a pas de candidat : elle n en cherche aucun.
   const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund, { verfuegbarGelesen, meldung })), [ende, befund, verfuegbarGelesen, meldung]);
 
@@ -64,8 +107,8 @@ export default function ErsatzKetteHost({
   }, []);
 
   // Le contexte arrive comme un objet NEUF à chaque rendu de l hôte : l effet
-  // dépend de sa forme, sinon il relirait la porte sans fin.
-  const kontextSchluessel = JSON.stringify(kontext || {});
+  // dépend de sa forme (`kontextSchluessel`, plus haut), sinon il relirait la
+  // porte sans fin.
   // ------------------------------------------------------------
   //  S139-2 (BUGS-947) — LE DOSSIER DE LA SCHICHT D AVANT RESTAIT A L ECRAN,
   //  ET SON IDENTIFIANT PILOTAIT LES GESTES DE LA NOUVELLE.
@@ -105,6 +148,13 @@ export default function ErsatzKetteHost({
     setLageGesehen(dossierBereich);
     setKette(null); setDossier(null); setFehler("");
   }
+  // 11.11.2026 (audit du domaine) — ET LA RÉPONSE TARDIVE D UN AUTRE DOSSIER.
+  //  L oubli ci-dessus vide l écran AU changement de portée ; un geste ou une
+  //  lecture partis AVANT répondent APRÈS, et reposaient le dossier de l Akte
+  //  d avant sous la nouvelle (dont l id pilotait alors les gestes). Ce qui est
+  //  en main ne se montre et ne pilote que s il appartient à la portée courante.
+  const kette = ketteRoh && (ende ? ketteRoh.id === dossierBereich : String(ketteRoh.id).startsWith(dossierBereich)) ? ketteRoh : null;
+  const dossier = kette && dossierRoh && dossierRoh.kette && dossierRoh.kette.id === kette.id ? dossierRoh : null;
   // À l ouverture : la prévisualisation (le §10 en fait la condition du oui),
   // et le dossier déjà ouvert pour CETTE Schicht et CETTE personne absente.
   useEffect(() => {
@@ -136,14 +186,14 @@ export default function ErsatzKetteHost({
   //  second (les clefs d execution sont idempotentes), mais l ecran ne le
   //  retenait pas, et l utilisateur voyait passer un refus pour un geste qu il
   //  croyait unique. Un seul geste a la fois, et le bouton le dit par `busy`.
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const [verrou] = useState(() => ({ an: false })); // rev-ketten : `laeuft` ne change qu'au rendu SUIVANT ; deux taps du même rendu passaient tous deux
   const mitVerrou = (fn) => (fn ? async (...a) => {
-    if (laeuft) return false;
-    setLaeuft(true);
+    if (laeuft || verrou.an) return false;
+    verrou.an = true; setLaeuft(true);
     // Une exception de la porte se DIT (refus nommé) : jamais un `finally` muet.
     try { return await fn(...a); }
     catch (e) { return sag({ refus: { code: "tor_fehler", text: String((e && e.message) || e) } }); }
-    finally { setLaeuft(false); }
+    finally { verrou.an = false; setLaeuft(false); }
   } : null);
 
   // Rend `true` si le geste est passé, `false` sur un refus (la boîte du geste
@@ -155,7 +205,10 @@ export default function ErsatzKetteHost({
     return true;
   };
 
-  const id = kette ? kette.id : null;
+  // 11.11.2026 : une chaîne INTERROMPUE ne reçoit plus aucun geste (la porte
+  //  les refuse tous, `kette_abgebrochen`) : on ne pose pas de bouton sans effet.
+  const beendet = !!(kette && kette.abgebrochen);
+  const id = kette && !beendet ? kette.id : null;
   return (
     <div className="kf-host" data-anker="kette.host">
       <div className="kf-item-h">
@@ -183,14 +236,14 @@ export default function ErsatzKetteHost({
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
-        onErsatzWaehlen={ende ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({
-          kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name }, von, drole })))}
+        onErsatzWaehlen={ende || beendet ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({
+          kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name, ersatzMaId: await ersatzKennung(name, maIdVon) }, von, drole })))}
         onStart={id && !ende ? mitVerrou(async () => nachGeste(await kettenRepository.starten({ ketteId: id, von, drole }))) : null}
         onJa={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole }))) : null}
         onSchrittAusfuehren={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
           ketteId: id, schritt: code, von, drole, woche, darfEingeplant }))) : null}
-        onSchrittZurueckziehen={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittZurueckziehen({
-          ketteId: id, schritt: code, grund: tt("Zurückgezogen"), von, drole, woche }))) : null}
+        onSchrittZurueckziehen={id ? mitVerrou(async (code, grund) => nachGeste(await kettenRepository.schrittZurueckziehen({
+          ketteId: id, schritt: code, grund: String(grund == null ? "" : grund).trim(), von, drole, woche }))) : null}
       />
     </div>
   );

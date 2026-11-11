@@ -22,7 +22,7 @@ export function antragWerte(typ, form) {
   const v = (id) => { const e = form.querySelector("#" + id); return e ? String(e.value || "") : ""; };
   const f = form.querySelector("#wf-file");
   const detail = typ === "krank" ? v("wf-bem") : typ === "gespraech" ? v("wf-thema") : typ === "sonstige" ? v("wf-anl") : typ === "vorschuss" ? v("wf-grund") : "";
-  const roh = v("wf-betrag").replace(/\s|€/g, "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".");
+  const roh = betragText(v("wf-betrag"));   // revue 11.11 : « 12,345 », « 1e5 », « Infinity » ne passent plus ; « 300,- » oui
   return { von: v("wf-von"), bis: v("wf-bis"), detail, betrag: roh, datei: (f && f.files && f.files[0]) || null };
 }
 
@@ -73,3 +73,13 @@ export const EINGANG_ART = Object.freeze({ sonstige: "sonstiges", tausch: "schic
 // Règle viewAs de A (08.11, C aztw / k4 ti4p) : sous nurLesen la feuille Einreichen (si un lien direct l'ouvre) n'affiche QUE cette ligne :
 // ni intro, ni titre de section, ni liste vide.
 export const NUR_ANSICHT_EINREICHEN = "In der Nur-Ansicht kann nichts eingereicht werden";
+
+// Revue 11.11 (ma-einreichen R1) : le montant du Vorschuss tel qu'on l'écrit en allemand → texte « 1200.50 » ; "" si ce n'est pas un montant
+// en euros et centimes. Acceptés : « 300 », « 300,5 », « 300,50 », « 300.50 », « 1.200 », « 1.200,50 », « 300,- », « € 300 ».
+// Refusés (avant : 12,345 € ; 100,999 € sans arrondi ; 1e5 → 100 000 € ; Infinity) : plus de deux décimales, exposant, signe, texte.
+export function betragText(eingabe) {
+  const t = String(eingabe == null ? "" : eingabe).replace(/[\s\u00a0\u202f€]/g, "").replace(/[.,][-\u2013\u2014]$/, "");
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(t)) return t.replace(/\./g, "").replace(",", ".");
+  if (/^\d+([.,]\d{1,2})?$/.test(t)) return t.replace(",", ".");
+  return "";
+}
