@@ -16,6 +16,7 @@ Domaines : lohn, zeitbefund, abwesenheit, antraege, bestaetigung. Tout est prouv
 | S-PAIE-03 | `app_state_listen_wache` (trg_19) et `app_state_feldprojektion_garde` (trg_17) sur `state:antraege` | LENTEUR : 43 ms + 31 ms sur 97 ms pour UNE demande changée parmi 6 000 (≈ 1 Mo) | TROUVÉE, pas à moi : machinerie générale d'`app_state` → M2.s-index (via le chef) | banc `.rouge` `s-paie-03-antraege-schreiben-waechter.rouge.test.js` (S_PAIE_ROUGE=1 → code 1 : 94 ms, dont 72 pour les deux gardiens) |
 | S-PAIE-04 | `state:zeitbefunde`, `state:monatsabschluss` lus en entier par un Mitarbeiter via `app_state_eigen_lesen` | FUITE retrouvée par mon balayage | DÉJÀ ÉCRITE : lot L, 20261111111700 et 111300 (branche a/lot-l-sicherheit-1111). Rien refait | — |
 | S-PAIE-05 | `state:ist`, `conf`, `conf2`, `durchfuehrung`, `anwesen` écrits par Kraftstoff / Fuhrpark / Material / LN | droit d'écriture trop large | DÉJÀ ÉCRITE : lot L, 20261111111950 / 111960 (décision 18). Rien refait | — |
+| S-PAIE-06 | `app_state_ma_einblenden` (part du Mitarbeiter remise dans la valeur entière, par `app_state_eigen_schreiben`) | LENTEUR QUADRATIQUE : liste à id refondue élément par élément (`aus := aus || …` recopie tout le tableau à chaque tour). Un Mitarbeiter qui dépose UNE demande dans `state:antraege` : 1 000 demandes 0,4 s · 2 000 → 1,6 s · 4 000 → 6,4 s · 6 000 → 15,7 s. Au-delà de quelques milliers, le dépôt dépasse le délai d'une requête | **CORRIGÉE** — migration 20261111420100 (greffe, même résultat) | banc `s-paie-06-ma-einblenden-pglite.test.js` : 3 000 triplets identiques à l'octet, vraie porte identique ; rouge sans (code 1), vert avec (code 0) |
 
 Pas une faute (vérifié, laissé) :
 - `state:zeitbefunde` et le statut de `state:monatsabschluss` lus par tous les profils Dispo : c'est la décision W4 du 27.10 (« heures et sources pour tous »), et par analogie avec les décisions 13 et 19 (« on ne cache rien »).
@@ -43,6 +44,7 @@ Même jugement : 400 écritures tirées au hasard (graine fixe ; Mitarbeiter, Di
 | numéro | sujet | interrupteur |
 |---|---|---|
 | 20261111420000 | S-PAIE-01 : la garde de `state:ist` ne parcourt que les cases changées (greffe) | aucun : rien n'est réduit, aucun calcul changé (prouvé par le banc) |
+| 20261111420100 | S-PAIE-06 : `app_state_ma_einblenden`, la liste à id en une requête (greffe) | aucun : même résultat à l'octet (prouvé par le banc) |
 Posée nulle part. C'est A.mig qui pose.
 
 ## 6. Bancs
@@ -89,5 +91,16 @@ L'ordre « sauvegarde et arrête-toi » venait d'un chef serveur en doublon ; M2
 ## 9. Reçu d'autres fenêtres
 - M2.s-realtime (INFO, 09:11Z) : `src/modules/lohn/repository.js:103` (tUpsertConfig) écrit `app_config.lohn_konfig` en entier ; deux postes Lohn qui changent deux réglages en même temps, et le second efface le premier dans le miroir `app_config`. C'est du JS du module lohn : propriétaire M1.c-lohn1/2, pas moi. Côté serveur, le modèle de lecture reste le KV versionné (`state:lohnkonfig`, compare-and-swap) : rien à corriger en SQL.
 
-## POINT D'ARRÊT (09:20Z)
+## RENDU — wagon 2 (S-PAIE-06)
+- Migration : 20261111420100 (greffe du bloc « ids » de `app_state_ma_einblenden`, idempotente, aucune donnée touchée, droits inchangés ; motif absent → P0001, rien changé).
+- Effet : même résultat à l'octet ; aucun droit, aucun calcul de paie → aucun interrupteur.
+- Gain (PGlite) : un dépôt de demande par un Mitarbeiter, la fonction seule à 6 000 demandes 15,7 s ; le banc ③ (3 000 demandes, vraie porte) exige après ≤ 1/5 d'avant : vert.
+- Bancs, codes nus :
+  `npx vitest run src/__tests__/m2-s-paie` → 0 (6 verts, 4 sautés = `.rouge`)
+  `S_PAIE_ROT=1 npx vitest run src/__tests__/m2-s-paie/s-paie-06-ma-einblenden-pglite.test.js` → 1 (voulu)
+  voisins du chemin d'écriture Mitarbeiter (droits-fuites, k1, k4/material-rueckgabe, miet-material, sans-collision, lot-b-1111, umzug-u6/d6-ma-eigen, ma-heute-srv, umzug/kern-eigen-wache, qcm/los-r1b-urlaubkonto, lot-c : 57 fichiers, 631 tests) → 1, seul rouge `droits-fuites/b1-kosten-perf-pglite` (banc de TEMPS de la lecture, sous charge parallèle) ; rejoué seul deux fois → 0 et 0.
+
+## POINT D'ARRÊT (après wagon 2)
+Wagons 1 (420000) et 2 (420100) rendus à A. Ensuite, toujours sans gros banc en boucle : `state:sonstige_antraege` déposé par un Mitarbeiter = 2,9 s à 2 000 entrées (dont ≈ 1,2 s pour `trg_15_app_state_ma_tausch` + `trg_17_app_state_vorschuss`) — à mesurer après 420100 ; `state:lohnklaerung` écrit par l'Einsatzleitung (réponse) : une erreur 25P02 vue dans ma mesure, à reproduire proprement ; miroirs `kvs_*`. Numéros libres : 20261111420200 à 420999.
+### (ancien point d'arrêt, 09:20Z)
 Wagon 1 rendu à A. Ensuite (sans gros banc en boucle tant que la jauge est en alerte) : gardes `app_state_antraege_ma_garde`, `app_state_vorschuss_garde`, `lohnklaerung_nur_die_antwort` à volume ; miroirs `kvs_*` de la paie. Numéros libres : 20261111420100 à 420999.
