@@ -1,27 +1,27 @@
 # État de A
-battement: 11.11 08:34Z (A, session_016ocQJbH7Ku9QmZL6sSaMP1)
+battement: 11.11 08:44Z (A, session_016ocQJbH7Ku9QmZL6sSaMP1)
+modele: PROTOCOLE §8 — 3 chefs Opus 5.5 rouverts 08:40–08:43Z ; fenêtres rouvertes par vagues (sensible Opus 5.5, moins sensible Opus 5), plafond 15 sessions vivantes ; anciennes sessions archivées à mesure. Le coordinateur A : modèle à changer par Wilfrid dans l'app.
 - Prod : coord/train-ecrans-5 = ac82d59cc9 (train 29, index-CWKZGTeb.js).
-- TRAIN 30 en cours : candidate claude/coord-trains-27-28-pamhni @2a8b95bc09 (491 devant, 0 derrière). Banc entier lancé 03:38–03:40Z en 6 tranches (A.b1–b6) ; build à 0 (index-vTeYTcWw.js) ; invariants 22520/21440/1901 tenus ; 6 migrations relues par A. Suite : rouges rejoués seuls → push → deploy:beide → curl 3 URL → 6 migrations en prod. Push, deploy et poses : faits par A lui-même.
-- R4 levé (21/21 sur la candidate ; fc5acb7ea manque au lot K → dit à M1.lot-k). P061-5 déjà corrigée (ccd7c8945), banc de preuve rendu.
-- Santé : M1 battement 03:41Z, M2 battement 03:40Z. Reçu de M1 : FAUTE P090-01 (→ A.l-p030), DECISION Mietmaterial (sans objection de A).
-- TRAIN 31 en préparation (A.t31) : fix-lib-2, fix-styles, fix-lib-3, puis wagons TÊTE des groupes 1–4, puis +n au hash vert. TRAIN 32 (A.t32) : J, L, C.
-- Chefs lancés 03:34–03:36Z : A.chef-train (14), A.chef-lib (17), A.chef-uniques (7), A.chef-qualite (7) ; ils lancent leurs fenêtres.
-- Gestes prod (migration, edge, interrupteur) : sur GO écrit de A, après preuve staging + banc vert + relecture ; inscrits dans registre/jetons.md.
-- Jeton App.jsx : A.u-app1 (file du Lot C). styles.js : A.u-styles. roles.js : A.u-roles.
+- ARRÊT du compte A 04:09–08:24Z (limite d'usage de 5 h, 45 fenêtres). Le compte est en alerte sur sa limite de la semaine : peu de fenêtres, pas de fenêtre qui tourne à vide.
+- TRAIN 30 : candidate 2a8b95bc09 + corrections de A (11 rouges du banc entier levés, 1 migration neuve 20261111400000, s01 quellenRegister) ; chaîne, deux portes, gate-sweep à 0 ; dernier banc (475 fichiers) en cours ; puis build, push, deploy, 3 URL, migrations (101000, 102000, 106000, 106100, 106200, 106300, 400000). Départ visé avant 09:30Z.
+- EXPRESS 30b juste après : hotfix Team CSS a/u-styles-hotfix-1111 @1ec0d6070a (A le fait partir lui-même).
+- TRAIN 31 : A.chef-train (neuf) → A.t31 sur a/train-31-assemblage-1111 @fa8b2118d7. Bloqué par le wagon u-styles n°3 (A.u-styles). fix-styles reste fondu, n°3 par-dessus. Exclus : lot-g, lot-c, lot-h (revert de 82abeeead9).
+- TRAIN 32 : J, L, C. Lot L : ses migrations 111000–111400 réduisent un accès sans interrupteur → pas de prod en l'état. Lot J 109100 : banc d'écriture AUS exigé de M1.
+- FUITE S-KOMM-01 (M2) : correctif attendu de M2 (plage 42xxxx, AUS) ; part au premier train dès qu'il est rendu.
+- Lectures de PROD : impossibles depuis la session de A (garde de session). Mesurer en staging.
+- Santé : M1 dernier battement 03:56Z, M2 04:16Z (jauge M2 en alerte, remise à zéro 20:00Z).
+- Jetons : App.jsx → A.u-app2 ; styles.js → A.u-styles ; roles.js → A.u-roles. Numéros : 400000 (train 30), 400100 (A.q-waechter), 400200 (A.u-roles).
 
-| poste | chef | état | prochain pas | attente de |
-|---|---|---|---|---|
-| n°1–5 train, banc, migrations, interrupteurs, edge | A.chef-train | lancé | banc entier train 30 | — |
-| n°8–9 src/lib | A.chef-lib | lancé | bloquants P100-06, 046-1 | — |
-| n°6, 7, 10 App.jsx, styles.js, roles.js | A.chef-uniques | 7/7 fenêtres lancées 03:44Z | A.u-app1 écrit sur a/u-app1-1111 (issue de a/lot-c-sid 13ea8ecf1a) | lignes App.jsx de M1.lot-c |
-| n°11, 12, 14 bloquants, rouges, dettes | A.chef-qualite | lancé | preuve P029-3, R4 | — |
+| chef | session | fenêtres (3 au plus à la fois) |
+|---|---|---|
+| A.chef-train | session_016ocQJabyNK7VJgjiDwn7Wz | A.t31, A.file ; A.t32 après le 31 ; A.b1–b6 seulement pour un banc entier |
+| A.chef-lib (+ bloc qualité) | session_016ocQJb7jWixiJbn1AGmK8s | vague 1 : A.l-supakv, A.l-storage, A.l-revue-a |
+| A.chef-uniques | session_016ocQJbAK3xyVBTf2pLvKnF | A.u-styles, A.u-app2, A.u-roles |
 
-## File des wagons (tenue par A.file)
+## File des wagons (tenue par A.file, branche a/file-1111)
 | wagon | tête | train | état |
 |---|---|---|---|
-| HOTFIX Team CSS (URGENT M2) : M1.t-dispoteam + A.u-styles | à venir | 30b express | attendu, passe devant tout |
-| a/fix-lib-2-1111 | 6d31bbf364 | 31 | à fondre |
-| a/u-styles-1111 (contient a/fix-styles-1111 8886bbb4b0) | 54810daad0 | 31 | prêt, merge-tree propre |
-| a/fix-lib-3-1111 | e787c03a98 | 31 | à fondre |
-| wagons TÊTE groupes 1–4 (REPRISE §4) | — | 31 | têtes à relire par A.t31 |
+| hotfix Team CSS a/u-styles-hotfix-1111 | 1ec0d6070a | 30b express | prêt, merge-tree propre |
+| a/train-31-assemblage-1111 | fa8b2118d7 | 31 | 34 fondus ; à fondre en plus : q-liens b9d4108bae (en premier), l-horsligne 854eb12723, l-woche 0fe9295e0b, l-p028 a44c494be4, l-pdf cfd587c36, l-f47 d886b7a49e, l-revue-b 4f79a88806, fix-lib-3 e1312d895, u-roles-2 86fd6acd54 + rev-koordination 70719f19d1, u-styles n°3 (attendu) |
+| M2 s-realtime 0f0abbcc77, s-index c73efe93d0, s-komm | — | 31 ou 32 | migrations à relire par A avant toute fonte |
 | lot J, lot L (revert ca9c91d7b4 d'abord), lot C | — | 32 | attend M1 |
