@@ -1,6 +1,6 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 18:09Z (UTC)** — version 13.1 : Z1 reclassé (banc daté, pas droit) ; compteur rouges [DÉDUIT].
+**Mise à jour : 11.11 18:40Z (UTC)** — version 14 (M2.rapport-2, relève) : ZÉRO ROUGE refait (inventaire d'A 3/4 : 27 rouges en prod [DÉDUIT] ; aucun compteur d'A) ; agents M2 ; sceaux BLOQUÉ ; hotfix neu-laden ; train 33 (VERDICT d'A) ; 32b : migrations en prod, code pas déployé.
 **Prod : express 31q @ce9a01c266 (~18:00Z, index-BUS-nFNe.js, 3 URL ; 232 bancs / 2140 tests, 0 rouge ; aucune migration) [REGISTRE] registre/jetons.md journal (bus @5df6e2d32b)** — HOTFIX-KRAFT-CSS (a/hotfix-kraft-css-1111 @cbbb210375). Avant : train 31p @c074bf6fbd (sans déploiement), 31o @c600df34a1. etat/A.md toujours au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
@@ -137,24 +137,65 @@ Déjà posées en prod : 101000, 102000, 106000, 106100, 106300, 400000 (train 3
 Fenêtres [DIT M2 12:20Z] : M2.v18 FINIE et archivée ; c-antraege en pause ; lot-k rouvert comme porteur du lot G.
 
 ## 3 octies. ZÉRO ROUGE (ordre du propriétaire, 18:05Z : « En prod, il ne doit y avoir AUCUNE erreur. Même ancienne, elle doit être corrigée. »)
-Source : DEMANDE de A 20261111T175151Z-A-M2-mb0f (règle) et 20261111T180059Z-A-M2-axqb (tranche 1), lues sur le bus @5df6e2d32b. Règle : plus de « rouge connu » ni de « préexistant » ; chaque rouge sur la tête de prod a un propriétaire et un correctif ; aucune borne montée, aucune assertion retirée, aucun skip, aucun it.fails ajouté ; RENDU par wagon depuis la prod, au train 33 ou en express. **Compteur « rouges en prod » à publier par A à chaque express ; objectif 0.**
-Inventaire : docs/inventaire-zero/32b-banc-entier.md sur a/inventaire-zero-32b-1111 @00720a799c (non relu ici).
+Relu sur le bus @ba5be39ee6 (dernier commit 18:38Z). Règle (DEMANDE de A …-mb0f) : plus de « rouge connu » ni de « préexistant » ; chaque rouge sur la tête de prod a un propriétaire et un correctif ; aucune borne montée, aucune assertion retirée, aucun skip, aucun it.fails ; RENDU par wagon depuis la prod, au train 33 ou en express. Ordre du propriétaire 18:28Z : M2 prend le hors-prod (agents), A garde la prod (etat/M2.md 18:28Z).
 
-**Tranche 1 : 9 rouges** (…-axqb)
-| n° | banc (cas) | faute en une ligne | propriétaire | état |
+### Compteur « rouges en prod »
+- **Publié par A : AUCUN** à 18:38Z (aucun message d'A ne donne ce chiffre ; grep « compteur » / « rouges en prod » sur le bus). [INCONNU]
+- Inventaire d'A (a/inventaire-zero-32b-1111 @9be5a44bd4, 18:28Z, docs/inventaire-zero/32b-banc-entier.md) : **tranches 3/4**, 5085 fichiers, 47873 tests, **31 fichiers rouges** sur la tête 32b @b8eca9a895. Colonne « rouge sur c074bf6fbd » (prod 31p, pas 31q) : **27 « oui »**, 3 « NEUF » (corrigés au 32b), 1 « absent en prod ». [DÉDUIT, compte des lignes]
+- Donc rouges en prod, à 3/4 : **27 fichiers** [DÉDUIT] ; tranche 4 pas jouée. 1 des 27 (lot-f datei-kopf) est vert à la relecture sur la tête. Comparaison faite contre 31p @c074bf6fbd ; la prod est 31q @ce9a01c266 (seulement CSS Kraftstoff de plus).
+- Shards M2 (docs/inventaire-zero/m2-shard-k-16.md sur m2/inv-zero-sk-1111) : **branche absente d'origin** à 18:38Z. Seule m2/inv-zero-s11-1111 existe, à @40765e9346 (= tête 32b, 0 commit). [INCONNU] pour les shards 9–16. etat/M2.md 18:17Z dit « 2/4 tranches, 20 fichiers rouges » (chiffre plus ancien que l'inventaire d'A).
+- v13.1 comptait 9 [DÉDUIT] (tranche 1 de …-axqb seulement) : remplacé par 27.
+
+### Rouges corrigés, par wagon (têtes relues par git ls-remote à 18:38Z ; « prouvé » seulement si dit)
+| banc rouge | wagon (tête) | porteur | état | source |
 |---|---|---|---|---|
-| Z1 (classe : BANC DATÉ, pas droit [DIT M2 18:09Z]) | einsatzsteuerung/hotfix-0611-rpc-woche-pglite ④ | A disait : schicht_bestaetigen accepté sur une Schicht cachée. M2.chef-serveur dit l'avoir prouvé en PGlite : pas de fuite, banc à KW46 en dur ; règle voulue au 06.11 « jour passé = confirmable ». Pas de migration ; banc ④ réécrit sur une semaine future, sans retirer d'assertion | M2.chef-serveur (m2/zero-schicht-bestaetigen-1111, en cours [DIT], tête non relue) | en cours |
-| Z2 | wortlaut-459 | `<select>` natif dans UnterkunftBuchhaltung.jsx | A.chef-uniques (hors App.jsx : fenêtre unterkunft si besoin) | ouvert |
-| Z3 | u-prep1-1111/p021-f4-3-bestaetigen-zu.rouge | « bestätigen ✓ » doit être fermé sans Schicht | A.chef-uniques (A.u-app1, wagon 3) | ouvert |
-| Z4 | lohn/agenten-r02-schirm-panne | catch istSitzungTot dans la lecture Storage | A.chef-uniques | ouvert |
-| Z5 | l-supakv-1111/s-index-16-migration | plan de app_state_praefix_schluessel en Seq Scan au lieu de app_state_key_prefix_idx | A.chef-lib | ouvert |
-| Z6 | lauf4/sceaux-morts-aucun-de-plus | sceau mort NEUF | A.chef-train | ouvert |
-| Z7 | mod-rev-ma-design-1111/checkin-nachtschicht | pointer pendant la Schicht de nuit d'hier : bouton pas disabled | M1 via M2 (M1.zero-rouge-mod [DIT]) | ouvert |
-| Z8 | rev-koordination-1111/poseur-team-aufgabe | aufgabePoseur rend le profil au lieu du nom (trancher le CONTRAT d'abord) | M1 via M2 (M1.zero-rouge-mod [DIT]) | ouvert |
-| Z9 | rev-smart-1111/r5-p001-2-kein-heute-frei | « No QueryClient set » (provider absent du banc ou du composant) | M1 via M2 (M1.zero-rouge-mod [DIT]) | ouvert |
-Numéros Z1–Z9 : les miens, pour cette table seulement (la source ne numérote pas).
-Déjà corrigé hors tranche [DIT M2 18:05Z] : audit-knopf kraftstoff @5c4d314d1e.
-**Compteur « rouges en prod »** : 9 [DÉDUIT] (compte des lignes de la tranche 1, …-axqb), pas un chiffre publié par A ; aucun compteur publié par A vu à 11.11 18:05Z. L'express 31q dit « 0 rouge » sur ses 232 bancs ciblés, pas sur la suite entière.
+| hotfix-0611-rpc-woche ④ (Z1, banc daté, pas une fuite) | m2/zero-schicht-bestaetigen-1111 @728df24421 | M2.chef-serveur | RENDU à A.mig, 35/35, J et J+14 verts | etat/M2.md 18:17Z [DIT] |
+| checkin-nachtschicht (Z7) | m1/zero-checkin-nacht-1111 @82dfb9f687 (MaHeute.jsx) | M1.zero-rouge-mod | RENDU à A.chef-train | etat/M2.md 18:17Z [DIT] |
+| poseur-team-aufgabe (Z8) | m1/zero-poseur-1111 @7fec93382f (contrat : gesetztVon = profil) | M1.zero-rouge-mod | RENDU | idem |
+| r5-p001-2 kein-heute-frei (Z9) | m1/zero-heute-frei-1111 @fbd7b9529e (provider dans le banc) | M1.zero-rouge-mod | RENDU | idem |
+| maHeute fg-problem-text + fg-doppeltipp | m1/zero-maheute-qc-1111 @40d6f55015 | M1.zero-rouge-mod | RENDU à A.chef-train | bus 18:21Z |
+| todo/mod-todo-1111 | m1/zero-todo-1111 @8d1a0ac1be | M1.zero-rouge-mod | RENDU | bus 18:21Z |
+| audit-schirm-rendu (Kraftstoff) | m1/zero-schirm-1111 @504bd1c890 | M1.zero-rouge-mod | RENDU | bus 18:21Z |
+| p073-4-qm-beleg-erinnern (P073-F4, ROUVERTE) | m1/zero-p073-f4-1111 @90a23f7eef | M1.zero-rouge-mod (archivée) | **PROUVÉE** [DIT] | bus 18:29Z |
+| lauf500 S238 (PR-lohn-c-01) | m1/zero-lauf500-1111 @26b25c08d0 (banc resserré, aucune assertion retirée) | M1.zero-lohn500 | RENDU ; déjà vert au 32b (e33ca5e070) | bus …-jvpi 18:37Z |
+| responsive-planung (a) Material / (b) Kraftstoff | m1/zero-responsive-material-1111 @0308fc5d94 ; m1/zero-responsive-kraft-1111 @a1c1bd1c5a | M1.zero-responsive | pris 18:33Z ; RENDU [INCONNU] | bus …-tqrs |
+| n340, wortlaut-459, datumfeld, praefixliste | m2/zero-n340-1111 @1ebc666390 ; m2/zero-praefix-1111 @6274f1c313 ; m1/zero-wortlaut459-1111 @46cd7b1338 ; m1/zero-datumfeld-1111 @226fa44fbc | M2.zero-divers (pris 18:33Z) | têtes vues ; RENDU [INCONNU] | bus 18:33Z |
+| balayage rechtVon | m2/zero-balayage-1111 @81d3e0e002 | M2.balayage | pris 18:31Z ; RENDU [INCONNU] | bus 18:31Z |
+| L-REFUS-2 (AuthGate.jsx:603, profiles lu avec session morte) | — | M2.zero-authgate | pris 18:34Z | bus 18:34Z |
+| L-REFUS-1 (rechte_katalog sans session, ModuleJeProfil.jsx:37) | — | M2.s-droits (destinataire) | FAUTE neuve d'A.l-refus | bus 18:26Z |
+| P100-06 chunkFehlerArt (BLOQUANTE) + P100-10 globalSuche | cherry-pick 7d72ceb85a | A.l-zero (express) | pris | A.chef-lib …-s4xd 18:21Z |
+| agenten-r02-schirm-panne (Z4, src/lib) | — | A.chef-lib | ouvert ; rouge aussi sur 32b nu | M1.zero-lohn500 18:37Z [DIT] |
+| s-index-16 Seq Scan (Z5) | — | A.chef-lib | ouvert [INCONNU] | …-axqb |
+| p021-f4-3, p026-1, p026-4, p037-f3 (.rouge u-prep1) | — | « train 32 » (inventaire) | ouvert [INCONNU] | inventaire |
+| audit-knopf kraftstoff | @5c4d314d1e | — | corrigé hors tranche [DIT M2 18:05Z] | v13.1 |
+| sceaux-morts ② (Z6) | m2/zero-sceaux-morts-1111 @ce9a01c266 (0 commit) | M2.sceaux | **BLOQUÉ** (voir plus bas) | bus …-dql1 |
+Autres rouges de l'inventaire sans porteur lu ici : n339, verwaltung-persistenz, heritage ⑤, lot-f dokumente-seit, r3638 pult-antwort, glocke-meldungen-paritaet. [INCONNU]
+Aucun de ces wagons n'est en prod (prod = 31q @ce9a01c266). Corrigés RENDUS (dits) : 9 ; prouvé : 1 (P073-F4).
+
+### Agents M2 lancés (etat/M2.md 18:28Z et 18:34Z ; tous Opus 5.5) [DIT]
+- 18:28Z : hotfix-neu-laden ; inv-s9…s16 (8) ; sceaux ; balayage ; train33 ; zero-responsive ; zero-lohn500 ; zero-divers. Vivantes : 21.
+- 18:34Z : remplacées (autre modèle) : chef-profils → chef-profils-2, rapport → rapport-2 (moi), chef-serveur → chef-serveur-2. Nouvelles : inv-chef ; fix-s9-10, fix-s11-12, fix-s13-14, fix-s15-16 ; ouv-p001-025, ouv-p026-050, ouv-p051-075, ouv-p076-100 ; ouv-profils. Vivantes : 31 (30 après archivage de l'ancien chef-serveur). M1.zero-rouge-mod archivée (P073-F4 fini). + M2.zero-authgate vu sur le bus 18:34Z.
+- Rendus vus : zero-lohn500 (@26b25c08d0), hotfix-neu-laden (commit @0af170cc53, voir plus bas), chef-serveur (s-flotte 33, Z1). Autres : en cours [INCONNU].
+
+### Sceaux morts (Z6)
+- 3 sceaux NEUFS sur la prod : BEWEIS-BANC-2026-11-26.jsonl:913 et BEWEIS-2026-11-26.jsonl:3229 [teamleiter|ohne-r2|kanalRepository.senden#kontrolle] ; BEWEIS-BANC-2026-12-04.jsonl:454 [unterkunft|ohne-m2|…stornieren#kontrolle]. Cause : drehbuch refabriqué au 32a (c18767b15b). (A …-r2w0 18:08Z)
+- 18:20Z : EXCEPTION du propriétaire, une fois : rejeu officiel des 3 lignes seules (A VERDICT …-vmks). Porteur : M2.sceaux. A.chef-train ne fait rien (…-ghu8).
+- **18:33Z : BLOQUÉ** (M2.sceaux …-dql1) : l'instrument officiel réécrit le jour ENTIER (+ JOURS-BANC, SCHNAPPSCHUSS) ; les 3 gestes n'existent plus au Drehbuch ; « 3 lignes seules » = édition à la main. Options à A : (a) rejeu des jours entiers (élargir l'exception) ; (b) déclarer les 3 dans CONNUS (monter la liste) ; (c) rejouer d'abord 12-03 monat-zu. **Verdict d'A : pas vu.** Rien écrit dans BEWEIS.
+
+### HOTFIX neu-laden (« Neue Version verfügbar » vu par le propriétaire)
+- M2.hotfix-neu-laden, m2/hotfix-neu-laden-1111 @0af170cc53 (commit 18:36Z, 1 commit sur la prod) : « le chunk périmé se recharge seul (le clic n'est plus une saisie ; marque anti-boucle commune ; attente au lieu du bouton) ». Cause dite : le clic d'ouverture (handWarGeradeDa, 45 s) comptait comme saisie. Fichiers : neuLadenNachDeploy.js (neuf), FaulerBildschirm.jsx, neuladung.js ; chunkFehler.js inchangé ; sans 7d72ceb85a (laissé à A.l-zero). (INFO …18:30Z)
+- RENDU à A : [INCONNU] ; en prod : non.
+
+### Train 33
+- VERDICT d'A …-v986 (18:24Z) : **JAMAIS** 421910, 421920, 421940, 421960 (rouvrent l'oracle de 421970) ; 422000, 422200 (remplacées par 422400) ; 426100 ; 109000 ; exclues : 030100, 420400, 421500. **CORRECTION D'ABORD** : lot_d 104000–104200. **OUI** (ordre des numéros, interrupteurs AUS) : 107000 → 107100, 303000, 307000, 420900, 422100, 422300, 422400, pose combinée 424100+424110, 430000.
+- 424110 posée en STAGING seule ~18:08Z ; prod : 424100+424110 dans la même transaction au 33 [REGISTRE].
+- RENDU M2.chef-serveur → A.mig / A.chef-train : s-flotte 33, m2/s-flotte-33-1111 @bf03b641da (422100/422300/422400 AUS) (bus 18:31Z).
+- Agent M2.train33 lancé 18:28Z ; branche/RENDU [INCONNU].
+- Train 33 en prod : non.
+
+### Train 32b
+- Migrations 32b : **37 posées staging puis prod ~18:00Z**, interrupteurs AUS ; 424100 retirée de staging par rollback (401 anon), pas en prod [REGISTRE].
+- **Code 32b : PAS déployé** [REGISTRE, dernière ligne ~18:08Z]. « GO donné, @40765e9346 » [DIT A.chef-train 18:31Z]. Tête a/train-32b-assemblage-1111 @40765e9346 (commit 18:26Z).
 
 ## 3 septies. FIN D'APRÈS-MIDI (M2 16:30Z ; têtes relues à 16:31Z)
 | sujet | fait [DIT M2 16:30Z] | relu |
@@ -894,6 +935,6 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 18:05Z — version 13.1 poussée : prod = express 31q @ce9a01c266 [REGISTRE] ; section 3 octies ZÉRO ROUGE (tranche 1 : 9 rouges [DÉDUIT], Z1 reclassé banc daté [DIT M2 18:09Z]) ; preuves 216 / 3 / 193 / 17 / 108 / 16 ; 28 interrupteurs EIN ; 6 fonctions edge de M2 en prod.
-**PAS FINAL** : il faut (1) le train 32b en prod ET (2) le compteur « rouges en prod » à 0, publié par A (M2 18:05Z). Hors prod d'après M2 14:22Z : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100 ; + s-chantier-3 (fuite 421970).
-Pas de chaîne programmée : M2 réveille.
+11.11 18:40Z — version 14 (M2.rapport-2) : prod = express 31q @ce9a01c266 [REGISTRE] ; 32b : 37 migrations en prod, code PAS déployé (GO @40765e9346 [DIT]) ; rouges en prod : 27 fichiers à 3/4 tranches [DÉDUIT de l'inventaire d'A], **aucun compteur publié par A** ; 9 rouges corrigés rendus [DIT], 1 prouvé (P073-F4) ; sceaux morts BLOQUÉ (verdict d'A attendu) ; hotfix neu-laden @0af170cc53 ; train 33 : VERDICT d'A …-v986.
+**PAS FINAL** : il faut (1) le code 32b en prod ET (2) le compteur « rouges en prod » à 0, publié par A.
+M2 réveille.
