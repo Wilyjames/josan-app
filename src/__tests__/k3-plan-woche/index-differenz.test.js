@@ -23,6 +23,8 @@ const bis = (a, b) => { const i = APP.indexOf(a); expect(i, a).toBeGreaterThan(-
 // Le bloc de l'index, et la ligne qui choisit les semaines relues par leur clé.
 const BLOC = bis('      if(tout||keys.has("plan:index")){', "      // n°283 : la garde se juge DEUX fois");
 const TAGS = bis("      const wochenTags=", "\n");
+// S-INDEX-08 (32b) : la vague passe par wochenLesen(welle,{basis:false,werfen:true}) ; doublure = son chemin `einzeln` (readWeek par tag, la première erreur remonte).
+const wl = (repo) => (w, { basis, werfen } = {}) => Promise.all(w.map((t) => repo.readWeek(t, { basis }).catch((e) => { if (werfen) throw e; return null; })));
 const inBloecken = (xs, n) => { const r = []; for (let i = 0; i < xs.length; i += n) r.push(xs.slice(i, i + n)); return r; };
 
 const tagVon = (i) => `T${String(i).padStart(3, "0")}`;
@@ -38,7 +40,7 @@ async function lauf({ start, index, tout = false, keys = ["plan:index"], tipp = 
   };
   const ks = new Set(keys);
   const inTipparbeit = (t) => tipp.includes(t);
-  const deps = { tout, keys: ks, indexStand, planungRepository, inBloecken, inTipparbeit, planBasisUebernehmen: () => {},
+  const deps = { tout, keys: ks, indexStand, planungRepository, wochenLesen: wl(planungRepository), inBloecken, inTipparbeit, planBasisUebernehmen: () => {},
     indexDifferenz, indexMischen, wochenBehalten, verankerRef: { current: null }, setWi: () => {}, wocheNeuVerankern: (a, b, i) => i,
     setData: (fn) => { d = fn(d); } };
   const n = Object.keys(deps);
@@ -85,7 +87,7 @@ describe("05-M3 · plan:index liest nur die Differenz", () => {
     let wirft = true; const gelesen = [];
     const planungRepository = { listWeeks: async () => range(0, 4).map(tagVon),
       readWeek: async (t) => { gelesen.push(t); if (wirft) throw new Error("Netz"); return woche(Number(t.slice(1)), 1); } };
-    const deps = { tout: false, keys: new Set(["plan:index"]), indexStand, planungRepository, inBloecken, inTipparbeit: () => false,
+    const deps = { tout: false, keys: new Set(["plan:index"]), indexStand, planungRepository, wochenLesen: wl(planungRepository), inBloecken, inTipparbeit: () => false,
       planBasisUebernehmen: () => {}, indexDifferenz, indexMischen, wochenBehalten, verankerRef: { current: null }, setWi: () => {},
       wocheNeuVerankern: (a, b, i) => i, setData: (fn) => { d = fn(d); } };
     const n = Object.keys(deps);

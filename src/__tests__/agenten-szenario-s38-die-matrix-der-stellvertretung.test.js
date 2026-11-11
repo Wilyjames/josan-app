@@ -39,7 +39,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import {
-  SCHREIB_BEREICHE, DARF_RECHTE_AENDERN,
+  SCHREIB_BEREICHE,
   schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, BETRIEBSREGELN_ROLLEN } from "../lib/roles.js";
 import { rechteDienst } from "../lib/dienste.js";
 import { befehlDefinition } from "../lib/befehle.js";
