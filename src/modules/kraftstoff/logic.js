@@ -287,15 +287,23 @@ export function belegEinreichbar(anfrage, now = new Date()) {
 export function belegFehlt(anfrage, now = new Date()) {
   if (!anfrage || !anfrage.transaktion) return false;
   if (belegNochNichtFaellig(anfrage, now)) return false;
-  // AUD-D11-404 (04.11.2026) : « BELEG FEHLT SEIT 27 TAGEN » pour un versement de 0,00 € —
-  // sans argent parti (Freigabe à zéro voulue, n°108 Fahrgemeinschaft), aucun plein à justifier.
-  const gezahlt = anfrage.transaktion.betrag != null ? +anfrage.transaktion.betrag : anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : null;
-  if (gezahlt === 0) return false;   // un montant INCONNU n'est pas zéro : la chasse continue
-  // Cahier §7 (Bloc 4.2) : un Belegverlust ENREGISTRÉ par le Tank-Manager
-  // clôt la chasse au Beleg — plus de badge, plus de Mahnungen.
-  if (anfrage.belegVerlust || anfrage.fehlendesGeld || anfrage.rueckzahlungStatus === "offen" || anfrage.rueckzahlungStatus === "erledigt") return false; // 27.10.2026 (audit, défaut 4) : l'argent réclamé (Rückzahlung ouverte ou soldée) ou posé en fehlendes Geld clôt la chasse de la même façon
+  if (belegJagdGeschlossen(anfrage)) return false;
   const b = anfrage.beleg;
   return !b || b.status === "fehlt";
+}
+
+/** BA-05 / K-03 (M2.audit-flotte) : les gardes qui CLOSENT la chasse au Beleg, sorties de
+ *  `belegFehlt` pour que le récap « mit Auto » (`mitAutoRecap`) juge comme lui. */
+export function belegJagdGeschlossen(anfrage) {
+  if (!anfrage) return true;
+  // AUD-D11-404 (04.11.2026) : « BELEG FEHLT SEIT 27 TAGEN » pour un versement de 0,00 € —
+  // sans argent parti (Freigabe à zéro voulue, n°108 Fahrgemeinschaft), aucun plein à justifier.
+  const t = anfrage.transaktion;
+  const gezahlt = t && t.betrag != null ? +t.betrag : anfrage.betragFreigegeben != null ? +anfrage.betragFreigegeben : null;
+  if (gezahlt === 0) return true;   // un montant INCONNU n'est pas zéro : la chasse continue
+  // Cahier §7 (Bloc 4.2) : un Belegverlust ENREGISTRÉ par le Tank-Manager
+  // clôt la chasse au Beleg — plus de badge, plus de Mahnungen.
+  return !!(anfrage.belegVerlust || anfrage.fehlendesGeld || anfrage.rueckzahlungStatus === "offen" || anfrage.rueckzahlungStatus === "erledigt"); // 27.10.2026 (audit, défaut 4) : l'argent réclamé (Rückzahlung ouverte ou soldée) ou posé en fehlendes Geld clôt la chasse de la même façon
 }
 
 // ============================================================
@@ -653,6 +661,7 @@ export function belegDifferenz(belegBetrag, betragGesendet) {
 // ============================================================
 const BETRAG_RE = /(?<![\d.,])(\d{1,3}(?:\.\d{3})*|\d{1,4})[.,](\d{2})(?!\d)/g;
 const KEYWORD_RE = /(summe|gesamt|total|betrag|zu zahlen|brutto|zahlen|eur|€)/i;
+const ZAHLUNG_RE = /\b(bar|gegeben|r(?:ü|ue)ckgeld|wechselgeld|zur(?:ü|ue)ck)\b/i;   // BA-05 / K-07
 
 // ============================================================
 //  BUGS-947 S151-4 — UNE DATE N EST PAS UN MONTANT.
@@ -694,7 +703,9 @@ export function ocrBetragAusText(text) {
   const zeilen = String(text || "").split(/\r?\n/);
   const plausibel = (x) => x >= 0.5 && x <= 500;
   // 1) lignes à mot-clé — on prend le plus grand montant de ces lignes.
-  const kandidaten = zeilen.filter((z) => KEYWORD_RE.test(z)).flatMap(betraegeAus);
+  // BA-05 / K-07 (M2.audit-flotte) : les lignes du PAIEMENT (« BAR 100,00 », « RÜCKGELD 30,55 »,
+  // « GEGEBEN ») ne sont pas le montant du plein ; elles ne concourent plus, même si elles portent « EUR ».
+  const kandidaten = zeilen.filter((z) => KEYWORD_RE.test(z) && !ZAHLUNG_RE.test(z)).flatMap(betraegeAus);
   if (ausserhalbGrenze(kandidaten)) return null;   // Q27 : rien plutôt qu'un faux
   const mitKeyword = kandidaten.filter(plausibel);
   if (mitKeyword.length) return rund2(Math.max(...mitKeyword));
@@ -846,8 +857,9 @@ export const MAHN_STUFEN = [
 //  garde exactement son comportement — même signature, mêmes gardes, même
 //  résultat : c'est le témoin de non-régression de cette réparation.
 // ------------------------------------------------------------
-export function belegFehltSeit(anfrage) {
-  if (!belegFehlt(anfrage)) return null;
+// BA-05 / K-06 : `now` descend jusqu'à `belegFehlt` (n°453 : un `jetzt` rejouable).
+export function belegFehltSeit(anfrage, now = new Date()) {
+  if (!belegFehlt(anfrage, now)) return null;
   const ab = (anfrage.transaktion && anfrage.transaktion.gesendetAm)
     || (anfrage.beleg && anfrage.beleg.createdAt) || null;
   if (!ab) return null;
@@ -856,7 +868,7 @@ export function belegFehltSeit(anfrage) {
 }
 
 export function belegFehltSeitTagen(anfrage, now = new Date()) {
-  const d = belegFehltSeit(anfrage);
+  const d = belegFehltSeit(anfrage, now);
   if (!d) return null;
   return Math.max(0, Math.floor((now - d) / 86400000));
 }
@@ -915,7 +927,7 @@ export function tankbelegMahnungen(anfragen = [], jetzt = new Date()) {
     const key = `ks-beleg-mahnung:${belegId}:${stufe.tage}`;
     // n°453 — `tage` CHOISIT l'étage, donc l'identifiant ; il n'entre PLUS
     // dans le message. Le fait, lui, a UN jour, et ce jour ne bouge jamais.
-    const seit = belegFehltSeit(a);
+    const seit = belegFehltSeit(a, jetzt);
     const seitWort = seit ? berlinDatum(seit) : null;
     if (a.maId) {
       soll.push(key);
@@ -1351,6 +1363,7 @@ export function mitAutoRecap({ fahrten, anfragen, periode = "woche", ankerIso, j
         // le Beleg y est attendu, pas manquant (« BELEG FEHLT » rouge le 04.11 pour le 06.11).
         belegFehlt: !!(anfrage && istGenehmigt(anfrage.status)
           && (!anfrage.beleg || anfrage.beleg.status === "fehlt")
+          && !belegJagdGeschlossen(anfrage)   // BA-05 / K-03 : 0 €, Belegverlust, fehlendes Geld, Rückzahlung — comme belegFehlt()
           && !(f && f.datumIso && heuteBerlin && String(f.datumIso).slice(0, 10) > heuteBerlin)) };
     })
     .filter((f) => f && (f.auto || f.ausAnfrage) && f.zaehlt !== false && f.datumIso
