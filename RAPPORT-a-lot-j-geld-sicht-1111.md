@@ -99,3 +99,4 @@ Tête = ce commit WIP sur `a/lot-j-geld-sicht-1111` (au-dessus de `3497aac92`). 
 
 ## POINT D'ARRÊT
 Tête = ce commit WIP. Prochain pas : finir les tranches 1–6, rejouer 027 seul et 068, build, RENDU à A (train 32).
+- 10:55Z : premier essai du banc entier (tranches 1–3 en parallèle) arrêté à la limite de 30 min, mémoire saturée → rouges de délai, sans valeur, non comptés. Relance à 10:35Z : 6 tranches l'une après l'autre ; tranche 1 en cours, aucun code encore.
