@@ -143,7 +143,19 @@ describe("maVorratListe / plugin — scripts/lib/ma-vorrat.mjs", () => {
   });
   it("un écran sans chunk est signalé (le build échoue)", () => {
     const r = maVorratListe([ch("assets/a.js", ["/r/src/a.jsx"])], MA_FAUL);
-    expect(r.ohne.length).toBe(13);
+    expect(r.ohne.length).toBe(14);
+    // restes 2 B (10.11.2026) : la liste EXACTE — les 13 écrans du 06.11, plus l'onglet Team du MA (TeamMaB1), jamais précaché jusque-là.
+    expect(MA_FAUL).toEqual(["src/modules/audit/components/MaNkErklaerungen.jsx", "src/modules/notation/components/MaStellungnahme.jsx",
+      "src/modules/kraftstoff/components/KraftstoffBereich.jsx", "src/modules/ln/components/SakraLnBereich.jsx", "src/components/MaDokument.jsx",
+      "src/components/SakraMappe.jsx", "src/modules/chat/components/MaChatSchichten.jsx", "src/modules/audit/components/MaAbweichungMelden.jsx",
+      "src/modules/assistent/components/AssistentFrage.jsx", "src/modules/ma/MeineUnterschriften.jsx", "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+      "src/modules/anschlaege/components/MaAnschlaege.jsx", "src/modules/material/components/MaterialMaBereich.jsx", "src/modules/maTeamB1/TeamMaB1.jsx"]);
+    // chaque écran de la liste existe, et App.jsx le charge bien par `faul(() => import(…))` (un écran statique n'aurait pas de chunk à lui)
+    const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
+    for (const q of MA_FAUL) {
+      expect(fs.existsSync(q), q).toBe(true);
+      expect(app.includes(`faul(()=>import("../${q.slice(4)}"))`) || app.includes(`faul(() => import("../${q.slice(4)}"))`), q).toBe(true);
+    }
     const p = maVorrat(["src/nirgends.jsx"]);
     const ctx = { error: (m) => { throw new Error(m); } };
     expect(() => p.generateBundle.call(ctx, {}, { a: ch("assets/a.js", ["/r/src/a.jsx"]) })).toThrow(/sans chunk/);
