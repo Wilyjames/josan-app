@@ -178,3 +178,14 @@ WAGON 2 (P022-1/2/3) rendu à A. Suite : PR-dispo-c-12 et PR-gf-c-15 (MAJEUR pai
 
 ### POINT D'ARRÊT
 Wagon 3 (PR-dispo-c-12, PR-tl-c-03, F22b ; abwesenheit PR-gf-c-15) rendu à A. Boîte vide. Reste : revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) — non commencée.
+
+## REVUE EN PROFONDEUR (11.11, ~13:15Z, demande de M2) — passe 1 : collisions sur les portes de la paie
+| hash | id | quoi |
+|---|---|---|
+| 6318d3a155 | REV-ZB-17 | Deux Lohn-Manager sur la même journée : B (écran sans décompte) posait 420 min par-dessus les 480 de A, en silence — la ligne de B devenait la paie. L'écran passe `erwartetAbrechnung` (id vu, ou null) ; la porte refuse « Für diesen Tag wurde inzwischen anders abgerechnet … » (ABRECHNUNG_INZWISCHEN). Sans le paramètre : inchangé. Banc `rev-zb-17-abrechnung-veraltet.test.js` : rouge 1 avant, vert 3 après. |
+- Sondé, PAS une faute : deux reprises simultanées du même décompte (`abrechnungZuruecknehmen`) — la porte est sérialisée (`seriellesRepository`), la seconde est déjà refusée ; banc vert avant toute correction → rien changé.
+- Vu, non corrigé (à instruire) : `qualifizieren` / `durchfuehrungSetzen` / `korrigieren` posent un statut sans savoir ce que l'écran voyait (dernier écrit gagne, Verlauf garde la trace) — même famille que PR-tl-c-02 (Präsenz-Kontrolle, M1.c-durch) ; abwesenheit `entscheiden`/`erfassen` passent la liste ENTIÈRE à l'écrivain d'App.jsx (fenêtre courte, `zurueckziehen` a déjà son `zeilenSchreiber`).
+- Bancs : 224 fichiers / 2602 verts ; eslint 0. Lignes : repository.js 1467, Zeiterfassung.jsx 1759.
+
+### POINT D'ARRÊT
+Wagon 4 (REV-ZB-17) rendu à A. Revue suite : statuts sans « vu » (ci-dessus), serveur (RLS state:zeitbefunde, P021-F6 chez s-droits), lenteur, CSS 390/820/1440 — non faits.
