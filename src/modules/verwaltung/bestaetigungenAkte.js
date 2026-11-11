@@ -26,7 +26,7 @@ function karteDerWoche(week, conf2) {
   const nach = new Map();
   for (const e of weekEinsaetze(week)) {
     const st = statusMap.get(e.id);
-    if (st && st.st) nach.set(sKey(e), st.st);
+    if (st && st.st) nach.set(sKey(e), { st: st.st, baustelle: e.baustelle && e.baustelle !== "—" ? e.baustelle : "", datum: (() => { try { const d = dayDate(week.monday, e.tag); return d ? isoDay(d) : ""; } catch { return ""; } })() });   // P042-4 : le jour et la Baustelle de la Schicht, lus du plan
   }
   return nach;
 }
@@ -62,13 +62,13 @@ export function bestaetigungenVon(conf2, name, { weeks = null } = {}) {
       // plus) : l'ecran montre alors la reponse TELLE QU'ELLE A ETE DONNEE et
       // annonce qu'elle n'est pas verifiee, au lieu d'affirmer un etat.
       const kw = karte(tag);
-      const geurteilt = kw ? kw.get(schichtKey) : null;
+      const plan = kw ? kw.get(schichtKey) : null; const geurteilt = plan ? plan.st : null;
       zeilen.push({ tag, schichtKey, st: geurteilt || e.st || "offen",
         geprueft: !!geurteilt, rohStand: e.st || "offen",
         ts: e.ts || eintrag.ts || null,
         quelle: e.quelle || "app", stellvertretend: !!e.stellvertretend,
         erfasstVon: e.erfasst_von || "", grund: e.grund || "",
-        baustelle: (e.snap && (e.snap.b || e.snap.baustelle)) || "" });
+        baustelle: (e.snap && (e.snap.b || e.snap.baustelle)) || (plan && plan.baustelle) || "", datum: plan ? plan.datum : "" });
     }
   }
   return zeilen.sort((a, b) => String(b.ts || "").localeCompare(String(a.ts || "")));

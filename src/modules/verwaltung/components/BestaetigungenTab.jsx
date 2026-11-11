@@ -131,7 +131,7 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
               </tr></thead><tbody>
                 {zeilen.map((z) => (
                   <tr key={z.tag + "/" + z.schichtKey}>
-                    <td className="tnum" data-lbl={tt("Tag")}>{z.tag}</td>
+                    <td className="tnum" data-lbl={tt("Tag")}>{z.datum ? dateLabel(new Date(z.datum + "T12:00:00")) : z.tag}</td>
                     <td data-lbl={tt("Baustelle")}>{z.baustelle || "—"}</td>
                     <td data-lbl={tt("Stand")}><span className={"kf-chip " + farbeFuer(z.st)}>
                       {tt(STAND_WORT[z.st] || z.st)}</span>
