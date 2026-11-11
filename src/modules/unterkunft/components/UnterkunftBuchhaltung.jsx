@@ -5,8 +5,7 @@
 //  prévision contre réel, export CSV).
 // ============================================================
 import { useMemo, useState } from "react";
-import { tt } from "../../../i18n.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
+import { tt } from "../../../i18n.js"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif
 import { heuteIso } from "../../../lib/dates.js";
 import { csvDownload } from "../../../lib/export/datev.js";
 import { unterkunftNaechte, gruppieren, prognoseGegenIst, wochenBedarf, buchhaltungCsv, prognoseCsv, BUCHHALTUNG_ACHSEN, radiusSuchLink } from "../buchhaltung.js";
