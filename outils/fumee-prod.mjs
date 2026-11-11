@@ -43,6 +43,10 @@ if (process.argv.includes("--comparer")) {
     if (!neuves.length && r.texte >= 200 && e.texte < r.texte * 0.3) lignes.push(`APPAUVRI  ${k} : texte ${r.texte} → ${e.texte} signes`);
   }
   for (const [k] of A) if (!B.has(k)) lignes.push(`DISPARU   ${k}`);
+  const avis = (x) => { const m = new Map(); for (const e of x.ecrans) for (const t of e.avis || []) m.set(t, (m.get(t) || 0) + 1); return m; };
+  const aa = avis(a), ab = avis(b);
+  for (const [t, n] of ab) if (!aa.has(t)) lignes.push(`AVIS NEUF (toast, ${n} relevés) : ${t}`);
+  for (const [t, n] of aa) if (!ab.has(t)) lignes.push(`AVIS PARTI (toast, ${n} relevés) : ${t}`);
   console.log(`référence ${a.tete} : ${a.ecrans.length} écrans, ${a.ecrans.filter((e) => !e.ok).length} rouges`);
   console.log(`candidate ${b.tete} : ${b.ecrans.length} écrans, ${b.ecrans.filter((e) => !e.ok).length} rouges`);
   console.log(lignes.length ? lignes.join("\n") : "aucune différence");
@@ -62,6 +66,8 @@ const TUILES = { master: "Administrator", chefin: "Geschäftsführung", teamleit
   fahrgemeinschaft: "Fahrgemeinschaft", lohn: "Lohnbuchhaltung", verwaltung: "Verwaltung", lnb: "LN-Management", statistiker: "Statistiker",
   projektmanager: "Projektmanager", kraftstoff: "Kraftstoff", fuhrpark: "Fuhrpark", material: "Materialwirtschaft", qm: "Qualitätsmanagement" };
 const PROFILS = String(arg("profils", [...Object.keys(TUILES), "ma"].join(","))).split(",").filter(Boolean);
+// La barrière d'erreur (components/FaulerBildschirm.jsx) : un bloc .hint avec la phrase ET le bouton « Neu laden ».
+// La même phrase sert aussi à des messages ordinaires (toast des comptes sans serveur, Diagnose) : ceux-là ne comptent pas.
 const BARRIERE = /Dieser Bereich konnte nicht geladen werden|dieser Bereich muss neu geladen werden/;
 
 const { execSync } = await import("node:child_process");
@@ -94,13 +100,15 @@ async function contexte(browser, w, mobile) {
 }
 async function calme(page) { await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(ATTENTE); }
 async function releve(page, erreurs, profil, taille, vue, contenu) {
-  const m = await page.evaluate((sel) => { const e = document.querySelector(sel); const racine = document.getElementById("root");
-    return { la: !!e, texte: e ? e.innerText.replace(/\s+/g, " ").trim().length : 0, tout: racine ? racine.innerText.replace(/\s+/g, " ").trim() : "" }; }, contenu).catch((e) => ({ la: false, texte: 0, tout: "", casse: String(e).slice(0, 120) }));
+  const m = await page.evaluate((sel) => { const e = document.querySelector(sel);
+    const barrieres = [...document.querySelectorAll("#root .hint")].filter((h) => !h.closest(".toasts") && h.querySelector("button.btn-prim")).map((h) => h.innerText.replace(/\s+/g, " ").trim());
+    const toasts = [...document.querySelectorAll("#root .toasts .toast.warn, #root .toasts .toast.err, #root .toasts .toast.error")].map((t) => t.innerText.replace(/\s+/g, " ").trim().slice(0, 160));
+    return { la: !!e, texte: e ? e.innerText.replace(/\s+/g, " ").trim().length : 0, tout: barrieres.join(" ¦ "), toasts }; }, contenu).catch((e) => ({ la: false, texte: 0, tout: "", casse: String(e).slice(0, 120) }));
   const fautes = [...new Set(erreurs.splice(0))];
   if (m.casse) fautes.push("page morte : " + m.casse);
-  if (BARRIERE.test(m.tout)) fautes.push("barrière : " + (m.tout.match(/Dieser Bereich konnte nicht geladen werden\.?.{0,160}|dieser Bereich muss neu geladen werden/) || [""])[0]);
+  if (BARRIERE.test(m.tout)) fautes.push("barrière : " + m.tout.slice(0, 220));
   if (!m.la || m.texte < 40) fautes.push(`écran blanc : ${m.la ? "texte " + m.texte + " signes" : "pas de " + contenu}`);
-  ecrans.push({ profil, taille, vue, ok: fautes.length === 0, fautes, texte: m.texte });
+  ecrans.push({ profil, taille, vue, ok: fautes.length === 0, fautes, texte: m.texte, avis: m.toasts || [] });   // avis = toasts d'avertissement vus (notés, pas rouges)
   if (fautes.length) console.error(`ROUGE ${profil} · ${taille} · ${vue} : ${fautes.join(" | ")}`);
 }
 
