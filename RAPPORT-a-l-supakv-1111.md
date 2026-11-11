@@ -84,3 +84,38 @@ Au moment de la relève : `origin/coord/train-ecrans-5` ne contient pas encore 2
 - FAIT et poussé : 046-1 = P096-04, P044-1, 046-7 (code + bancs). **Le RENDU de 046-1 n'est PAS encore envoyé** : il manque le verdict de la série large sur la tête actuelle (seuls les 7 fichiers concernés ont été rejoués, verts).
 - PROCHAIN PAS : 1) rejouer la série large + build ; 2) écrire le RENDU 046-1 à A.chef-lib (bus + send_message) ; 3) fautes reçues NON traitées, dans `src/supabase.js` : bus `20261111T041551Z-M2_s-index-A_l-supakv-d1u0` — S-INDEX-13 (`setMitEntfernen` l.~837 : `get(key, true)` lit la valeur entière pour la version → `kopf(key)`, l.569) et S-INDEX-20 (repli `like` l.336-339 et `seiteLesenLike` l.~716 : Seq Scan sous RLS, 13 s mesurés → bornes `gte`/`lte` ou retrait du repli) ; banc `.rouge` : `src/__tests__/m2-s-index/fautes-js.rouge.mjs` sur `m2/s-index-1111`. Message non accusé.
 - Traité : bus `…A_q-f22b-A_l-supakv-cohj` (renvoyé à A.q-f22b : le banc ne teste pas mes fichiers), `…M2_s-index-A_l-supakv-t0e2` (lu).
+
+## Annexe — brouillon de migration S-INDEX-16 (pas de fichier sans numéro de A ; vérifié sous PGlite : résultat juste, Bitmap Index Scan sur app_state_key_prefix_idx, anon sans droit)
+
+```sql
+-- ============================================================
+--  S-INDEX-16 (11.11.2026, A.l-supakv) — LES CLÉS D'UNE FAMILLE, SANS LEURS VALEURS.
+--  backup.js#h3AlteTeileLeeren lisait toutes les VALEURS du filet « backup:vor_wiederherstellung:g: »
+--  (une photo entière de la maison) pour n'en garder que les clés. Fonction NEUVE, à côté de
+--  app_state_praefix_lesen (20261026200300) : mêmes bornes leakproof ~>=~ / ~<~ (index
+--  app_state_key_prefix_idx), SECURITY INVOKER (la RLS de app_state juge, comme pour toute lecture),
+--  la colonne key SEULE. Aucun droit retiré, aucune table touchée, aucun calcul de paie : pas d'interrupteur.
+--  Client : src/supabase.js#schluesselPraefix (repli getPraefix tant que la fonction manque).
+-- ============================================================
+create or replace function public.app_state_praefix_schluessel(p_praefix text, p_limit integer default 20000)
+returns table (key text)
+language sql
+stable
+security invoker
+set search_path = public, pg_temp
+as $$
+  select a.key
+    from public.app_state a
+   where p_praefix is not null and p_praefix <> ''
+     and a.key ~>=~ p_praefix
+     and a.key ~<~ (p_praefix || chr(1114111))
+   order by a.key
+   limit greatest(coalesce(p_limit, 20000), 0)
+$$;
+
+revoke all on function public.app_state_praefix_schluessel(text, integer) from public, anon;
+grant execute on function public.app_state_praefix_schluessel(text, integer) to authenticated, service_role;
+
+comment on function public.app_state_praefix_schluessel(text, integer) is
+  'S-INDEX-16 : clés seules d''une famille, sous RLS, par app_state_key_prefix_idx (opérateurs de motif leakproof).';
+```
