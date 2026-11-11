@@ -526,7 +526,7 @@ const kv = {
       .filter((a) => a.maId === maId)
       .map((a) => {
         const transaktion = txVon.get(a.id) || null;
-        return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id) }; // 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
+        return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id), rueckzahlungAm: rueckzahlungAmVon(S, a.id) }; // HOTFIX bureau ③ : le jour du remboursement range la Rückgabe · 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
       })
       .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
     const bewegungen = S.bewegungen
@@ -1233,7 +1233,7 @@ const kv = {
     const belegVon = new Map(S.belege.filter((b) => !b.geloescht).map((b) => [b.transaktionId, b]));
     const anfragen = S.anfragen.map((a) => {
       const transaktion = txVon.get(a.id) || null;
-      return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id) }; // 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
+      return { ...a, transaktion, beleg: transaktion ? belegVon.get(transaktion.id) || null : null, rueckzahlungStatus: rueckzahlungStatusVon(S, a.id), rueckzahlungAm: rueckzahlungAmVon(S, a.id) }; // HOTFIX bureau ③ : le jour du remboursement range la Rückgabe · 27.10.2026 (défaut 4) : la réclamation voyage avec la carte — `belegFehlt` la lit
     });
     // DEFAUT n248 — §4.3 exige un VERLAUF de la perte (« qui, quand, pourquoi »).
     // Le Belegverlust s'ecrivait dans `belegverluste`, mais le modele de lecture
@@ -3250,6 +3250,14 @@ function freigabeKorrekturBewegung(S, tx, auszahlungNeu, maId, notiz, jetzt) {
 //  `beleg-fehlt:` de la relance et les étages des Mahnungen (le Wächter les
 //  balaierait aussi, mais seulement au prochain passage d'un écran ouvert).
 // ------------------------------------------------------------
+/** HOTFIX bureau ③ (11.11) — le jour où l'argent est REVENU (la réclamation
+ *  « erledigt » la plus récente), pour ranger la Rückgabe ; `null` sinon. */
+function rueckzahlungAmVon(S, anfrageId) {
+  const am = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId && r.status === "erledigt" && r.erledigtAm)
+    .map((r) => String(r.erledigtAm)).sort();
+  return am.length ? am[am.length - 1] : null;
+}
+
 function rueckzahlungStatusVon(S, anfrageId) {
   const rz = ((S && S.rueckzahlungen) || []).filter((r) => r && r.anfrageId === anfrageId);
   if (rz.some((r) => r.status === "offen")) return "offen";
