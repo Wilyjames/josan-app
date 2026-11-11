@@ -47,3 +47,8 @@ tap → 1 seule) ; Fuhrpark lecture seule ; P047-F1 ENCORE LÀ. Le reste des ges
 fini, en attente du prochain train. Tous les écrans du profil joués sur la candidate du train 30 (CSS 3 tailles, visibilité,
 gestes non couverts par les parcours) ; 5 fautes : 2 routées, 2 doublons notés, 1 signalée à M2.hotfix-team-css.
 Au prochain INFO « TRAIN n en prod » : merge de la tête, rejouer les 3 bancs rouges + les 2 tournées, prouver P023-D1 AUS/AN.
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:52Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 0.
+- `dispo-f-felder-16px-telefon.rouge.test.js` (vitest) : code 1, rouge ; Tests 7 skipped (7)
+- `dispo-f-ziele-44px-tablet.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 skipped (3)
