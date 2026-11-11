@@ -2,7 +2,7 @@
 // avec « ⏳ Entscheidung: » VIDE ; (b) « ☎ Abwesenheit erfassen » est offert et « Erfassen » ne dit RIEN (exception
 // non rattrapée « Keine Berechtigung … Abwesenheiten ») ; (c) la Lage lui demande « Anträge entscheiden » alors qu'il
 // ne décide rien ; (d) l'ouverture d'Anträge tire un 403 (ma_status_lesen) — à verdir par la correction dans
-// src/legacy/App.jsx (ANTRAG_META l.13146, Sec telefonisch l.13504 / telErfassen l.13313, Lage l.5683)
+// src/legacy/App.jsx (ANTRAG_META l.13146, Sec telefonisch l.13504 / telErfassen l.13314, Lage l.5683)
 // et src/modules/antraege/components/SonstigeAntraegeBereich.jsx (StatusHeute l.448).
 //
 // PARCOURS 075 (QM · Anträge et Abwesenheit), 11.11.2026. Banc de COMPORTEMENT : l'app bâtie, dans Chromium,
