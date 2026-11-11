@@ -13,7 +13,7 @@ import { tt } from "../../../i18n.js";
 import { dateLabel } from "../../../lib/dates.js"; import { feiertageZeitraum } from "../wirkung.js";
 import { abwesenheitsListe, heuteAbwesend, krankOhneAU, abwesenheitenFiltern, abwesenheitsNamen, monatsRaster, abwesenheitenCsv,
   auNachreichenFehler, mitAuNachgereicht, AU_ABSCHLUSS_GRUND,
-  FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO } from "../logic.js";
+  FREIGABE_WORT, FREIGABE_ZEICHEN, NICHT_VOM_KONTO, monatNormalisiert, tageWort } from "../logic.js"; import { useBerlinTag } from "../useBerlinTag.js";
 import { verwaltungRepository, darfEinsatzFreigabe } from "../../verwaltung/repository.js";
 import { frage } from "../../../lib/frage.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -60,7 +60,7 @@ function Familie({ icon, titel, zeilen, mitQuelle, nurAktuelle, fam }) {
               <tr key={z.antragId || z.name + z.von + i} data-such-key={fam ? abwSchluessel(fam, z) : undefined}>
                 <td className="b" data-lbl={tt("Mitarbeiter")}>{z.name}</td>
                 <td className="tnum" data-lbl={tt("von")}>{tagLabel(z.von)}</td>
-                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt("Tage")}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
+                <td className="tnum" data-lbl={tt("bis")}>{tagLabel(z.bis)}{mitQuelle && z.tage != null && <span className="abw-quelle"> · {z.tage} {tt(tageWort(z.tage))}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</span>}</td>{/* Audit 18-K2 : « Quelle » prend la colonne « Tage » — les jours vont ici. */}
                 {mitQuelle ? <td className="abw-quelle abw-md" data-lbl={tt("Quelle")}>{tt(z.quelle)}</td>
                   : <td className="r tnum" data-lbl={tt("Tage")}>{z.tage}{z.nichtVomKonto ? ` · ${tt(NICHT_VOM_KONTO)}` : ""}</td>}
                 <td className="c" data-lbl={tt("Status")}><StatusPille status={z.status} /></td>
@@ -177,7 +177,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
     setBusy(null);
   };
 
-  if (!offen.length && !entschieden.length) return null;
+  if (q.isError) return <div className="hint warn" role="status" data-testid="einsatzfreigaben-nicht-geladen">⚠ {tt("Einsatz-Freigaben nicht geladen — offene Konflikte werden hier nicht angezeigt.")} <button type="button" className="btn-ghost sm" onClick={() => q.refetch()}>{tt("Erneut laden")}</button></div>;   /* rev 1111 D3 : une lecture ratée ne se lit pas comme « rien à trancher » */ if (!offen.length && !entschieden.length) return null;
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
@@ -316,8 +316,8 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
 //  cesse pas d'exister parce que la date est passée — c'est même là qu'il
 //  devient un problème.
 // ============================================================
-function AuFehlt({ antraege, setAntraege, toast, akteur }) {
-  const offen = useMemo(() => krankOhneAU(antraege), [antraege]);
+function AuFehlt({ antraege, setAntraege, toast, akteur, heuteTag = "" }) {
+  const offen = useMemo(() => krankOhneAU(antraege, heuteTag || new Date()), [antraege, heuteTag]);   // rev 1111 D4 : le compte de jours suit le jour de Berlin
   const [busy, setBusy] = useState("");
   // 02.09.2026, agents — « un second dépôt écrase l'AU déjà déposée » (A6, la
   // répétition). `mitAuNachgereicht` relit désormais sa porte, mais elle ne
@@ -418,7 +418,7 @@ function AuFehlt({ antraege, setAntraege, toast, akteur }) {
         {offen.map((f) => (
           <div key={f.id} className="kf-item" style={{ marginTop: 6 }}>
             <b>🤒 {f.name || "—"}</b> · {tagLabel(f.von)} – {tagLabel(f.bis)}
-            {" · "}<b>{f.tage}</b> {tt("Tage ohne AU")}
+            {" · "}<b>{f.tage}</b> {tt(tageWort(f.tage))} {tt("ohne AU")}
             {f.stufe && !f.abgeschlossen && <span className="wchip" style={{ marginLeft: 6 }}>
               {tt("erinnert")} · {f.stufe.tage} {tt("Tage")}</span>}
             {/* Q12 (02.09.2026, agents) — RÈGLE DE WILFRID : passé un mois
@@ -471,9 +471,9 @@ function MonatsRaster({ raster }) {
 }
 
 export default function AbwesenheitenView({ antraege, verf, data, drole, akteur, setAntraege, toast }) {
-  const [nurAktuelle, setNurAktuelle] = useState(true);
+  const [nurAktuelle, setNurAktuelle] = useState(true); const heuteTag = useBerlinTag();   // rev 1111 D4 : écran ouvert à minuit → « heute », statuts et AU suivent le nouveau jour
   const [filterName, setFilterName] = useState("");
-  const [filterMonat, setFilterMonat] = useState("");
+  const [monatRoh, setFilterMonat] = useState(""); const filterMonat = monatNormalisiert(monatRoh);   // 11.11.2026 (audit module, A2) : la SAISIE reste dans le champ (texte sur Firefox / Safari de bureau) ; seul un mois lisible filtre
   // Wortlaut n°33 : c'est l'EINSATZLEITUNG qui libère. Admin et GF gardent leur
   // droit de regard total ; les autres profils voient le conflit sans trancher.
   // 04.09.2026 — la liste vit maintenant A COTE DE LA PORTE qu elle garde
@@ -492,8 +492,8 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
     // 16.10.2026 · BUGS-947 JOSAN-V2-R19 — l'instant part tel quel ; c'est
     // `abwesenheitsListe` qui en nomme le jour de Berlin. Une chaîne ISO
     // coupée à dix caractères aurait été le jour UTC.
-    heute: new Date(), feiertage: (von, bis) => feiertageZeitraum(data && data.stammdaten, von, bis),   // audit2 métier A1 : les jours que le compte débite (sans les jours fériés)
-  }), [antraege, verf, data]);
+    heute: heuteTag || new Date(), feiertage: (von, bis) => feiertageZeitraum(data && data.stammdaten, von, bis),   // audit2 métier A1 : les jours que le compte débite (sans les jours fériés)
+  }), [antraege, verf, data, heuteTag]);
   const heute = useMemo(() => heuteAbwesend(liste), [liste]);
   // Audit 18-M3 : le bandeau « heute » lit la liste entière ; les familles,
   // la grille et l'export lisent la liste filtrée. Un mois choisi montre tout
@@ -535,8 +535,8 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
               <option value="">{tt("Alle Mitarbeiter")}</option>
               {namen.map((n) => <option key={n} value={n}>{n}</option>)}
             </JosanWahl>
-            <input type="month" value={filterMonat} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt("Monat")} />
-            {(filterName || filterMonat) && <button type="button" className="btn-ghost sm"
+            <input type="month" value={monatRoh} onChange={(e) => setFilterMonat(e.target.value)} aria-label={tt("Monat")} />
+            {(filterName || monatRoh) && <button type="button" className="btn-ghost sm"
               onClick={() => { setFilterName(""); setFilterMonat(""); }}>{tt("Filter zurücksetzen")}</button>}
             <span className="grow" />
             <button type="button" className="btn-ghost sm" onClick={exportieren}>⬇ {tt("CSV-Export")}</button>
@@ -551,7 +551,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
       </section>}
       <UrlaubArbeitHinweis antraege={antraege} data={data} /><EinsatzFreigaben darfEntscheiden={darfEntscheiden} akteur={akteur} drole={drole}
         schreibRechte={schreibRechte} toast={toast} />
-      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} />
+      <AuFehlt antraege={antraege || []} setAntraege={setAntraege} toast={toast} akteur={akteur} heuteTag={heuteTag} />
       <Familie icon="🏖" titel={tt("URLAUB (GENEHMIGT)")} zeilen={gefiltert.urlaub} fam="urlaub" mitQuelle nurAktuelle={nurAkt} />
       <Familie icon="🤒" titel={tt("KRANK (BESTÄTIGT)")} zeilen={gefiltert.krank} fam="krank" mitQuelle nurAktuelle={nurAkt} />
       {/* 27.10.2026 (W4) : l'absence d'un autre sans motif, pour qui ne lit pas la santé */}

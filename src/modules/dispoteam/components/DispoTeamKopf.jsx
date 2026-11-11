@@ -17,7 +17,7 @@ import { dispoNachrichtenRepository } from "../repository.js";
 import { zuzustellen, zustellerBauen } from "../modern.js";
 import { gruppeLaden, gruppeLeeren, useDispoGruppe } from "../gruppeSpeicher.js";
 import { gruppeUngelesen } from "../gruppe.js";
-import { istTestkonto } from "../logic.js";
+import { istTestkonto } from "../logic.js"; import "./BearbeitetGerade.jsx";   // 11.11 · Lot E : der Hinweis wohnt im Start-Bündel (kein neuer Chunk für die faulen Schirme)
 // Das Fenster (Gespräch, Anhang, Aufgabe) lädt erst beim ersten Klick : die Kopfleiste bleibt leicht.
 const DispoTeamPanel = faul(() => import("./DispoTeamPanel.jsx"), { still: true });   // audit2 F2 : la Kopfleiste vit dans la coquille — un chunk manquant n'y fait plus tomber toute l'app
 

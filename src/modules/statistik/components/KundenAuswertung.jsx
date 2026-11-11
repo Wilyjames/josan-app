@@ -60,8 +60,8 @@ export default function KundenAuswertung({ zeilen = [], sortBy = "gewinn", lohnU
                 <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(g.pauschalUmlage)}</td>
                 <td className="r tnum" data-lbl={tt("Kosten")}>{eur(g.kosten)}{lohnUnbekannt ? " *" : ""}</td>
                 <td data-lbl={tt("Gewinn")} className={"r tnum " + (g.gewinn < 0 ? "st-rot" : "st-gruen")}>
-                  <b>{g.gewinn >= 0 ? "▲ " : "▼ "}{eur(g.gewinn)}</b></td>
-                <td className="r tnum" data-lbl={tt("Marge")}>{prozent(g.marge)}</td>
+                  <b>{g.gewinn >= 0 ? "▲ " : "▼ "}{eur(g.gewinn)}{lohnUnbekannt ? " *" : ""}</b></td>
+                <td className="r tnum" data-lbl={tt("Marge")}>{prozent(g.marge)}{lohnUnbekannt && g.marge != null ? " *" : ""}</td>
               </tr>
             ))}
           </tbody>

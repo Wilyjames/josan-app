@@ -109,7 +109,7 @@ describe("① la ligne se lit dans UNE structure fixe, et toujours la même", ()
   });
 
   it("suite : qui · cible · avant → après — dans cet ordre", () => {
-    const meta = LIGNE.slice(LIGNE.indexOf('className="vlf-e-m'), LIGNE.indexOf("{e.grund &&"));
+    const meta = LIGNE.slice(LIGNE.indexOf('className="vlf-e-m'), LIGNE.indexOf("{personText(e.grund) &&"));
     const i = (s) => meta.indexOf(s);
     expect(i("personText(e.akteur)"), "QUI ouvre la seconde ligne").toBeGreaterThan(-1);
     expect(i("vlf-ref"), "la CIBLE vient juste après QUI").toBeGreaterThan(i("personText(e.akteur)"));
@@ -120,7 +120,7 @@ describe("① la ligne se lit dans UNE structure fixe, et toujours la même", ()
     expect((LIGNE.match(/className="fns vlf-ref"/g) || []).length,
       "un seul afficheur de bezugText par entrée").toBe(1);
     // …et elle est DANS la seconde ligne, pas après le motif ni les renvois.
-    expect(LIGNE.indexOf("vlf-ref")).toBeLessThan(LIGNE.indexOf("{e.grund &&"));
+    expect(LIGNE.indexOf("vlf-ref")).toBeLessThan(LIGNE.indexOf("{personText(e.grund) &&"));
   });
 });
 

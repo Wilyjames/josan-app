@@ -92,7 +92,7 @@ function Ruecknahme({ n, onKorrigieren }) {
       {n.gelesen_am && (
         <button className="nc-akt nc-rueck-b" disabled={leer}
           title={leer ? tt("Grund ist Pflicht") : ""}
-          onClick={(e) => { stop(e); onKorrigieren(n, "ungelesen", grund); setOffen(false); setGrund(""); }}>
+          onClick={async (e) => { stop(e); if (await onKorrigieren(n, "ungelesen", grund) === false) return; /* audit 11.11 : échec → le motif saisi reste */ setOffen(false); setGrund(""); }}>
           ↩ {tt("Als ungelesen markieren")}</button>
       )}
       {/* 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-19). Ce bouton DÉFAIT une
@@ -113,7 +113,7 @@ function Ruecknahme({ n, onKorrigieren }) {
               gefahr: true,
               okLabel: tt("Ja, Quittung zurücknehmen"),
             })) return;
-            onKorrigieren(n, "quittung", grund); setOffen(false); setGrund("");
+            if (await onKorrigieren(n, "quittung", grund) === false) return; setOffen(false); setGrund("");
           }}>
           ↩ {tt("Quittung zurücknehmen")}</button>
       )}
@@ -124,7 +124,7 @@ function Ruecknahme({ n, onKorrigieren }) {
       {n.ablehnung_grund && (
         <button className="nc-akt nc-rueck-b nc-grund-korr" data-anker="glocke.ablehnung-grund-korrigieren" data-id={n.id} disabled={leer}
           title={leer ? tt("Grund ist Pflicht") : ""}
-          onClick={(e) => { stop(e); onKorrigieren(n, "ablehnungGrund", grund); setOffen(false); setGrund(""); }}>
+          onClick={async (e) => { stop(e); if (await onKorrigieren(n, "ablehnungGrund", grund) === false) return; setOffen(false); setGrund(""); }}>
           ✎ {tt("Grund der Ablehnung korrigieren")}</button>
       )}
       <button className="nc-akt" onClick={(e) => { stop(e); setOffen(false); setGrund(""); }}>
