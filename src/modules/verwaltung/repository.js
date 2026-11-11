@@ -2637,7 +2637,7 @@ const kv = {
     // 09.10.2026 : l'avis dont le document a changé de date (ou a disparu) part
     // de la cloche, chez le bureau et chez le porteur. Sans cela, un Schein
     // prolongé gardait « bis <ancienne date> » à la cloche pour toujours.
-    const veraltet = veralteteAblaufMeldungen(schonDa, S.maDokumente, { unbekanntBleibt: medizinVerdeckt() });   // B2 tour 2 : pièce invisible = état inconnu, la cloche reste
+    const lesungSicher = h3SicherGelesen(VERWALTUNG_KEY); if (!lesungSicher) gestolpert = true; const veraltet = lesungSicher && S.maDokumente.length > 0 ? veralteteAblaufMeldungen(schonDa, S.maDokumente, { unbekanntBleibt: medizinVerdeckt() }) : [];   // B2 tour 2 : pièce invisible = état inconnu, la cloche reste · AV-07 : un registre lu en ÉCHEC (ou vide : hors équipe, c'est le seul signe d'une lecture tombée) n'est pas « toutes les pièces ont disparu » — aucune cloche n'est retirée, et une lecture non sûre laisse la passe à rejouer
     // `zurueckziehenAlle` prend au plus 50 identifiants par appel : on découpe.
     const inPaketen = async (ids, was) => {
       for (let i = 0; i < ids.length; i += 50) {
