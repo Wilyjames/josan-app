@@ -1,0 +1,468 @@
+{
+ "sonde": "dispo-l-serveur",
+ "etiquette": "avant-train30",
+ "tete": "2a8b95bc09",
+ "compte": "p-rolle-einsatzleiter@bank.test",
+ "sql_captures": 101,
+ "formes": 26,
+ "sql_par_geste": {
+  "connexion": 66,
+  "ecran:Koordination": 1,
+  "ecran:Cockpit": 3,
+  "ecran:Controlling": 2,
+  "ecran:Disposition": 4,
+  "ecran:Wochenbilanz": 2,
+  "ecran:Baustellen-Postfach3": 1,
+  "ecran:Datencenter": 3,
+  "ecran:Material": 2,
+  "ecran:Durchführung": 2,
+  "ecran:Anträge2": 5,
+  "ecran:Meine Aufgaben": 2,
+  "ecran:Unterkunft": 2,
+  "ecran:Fahrgemeinschaften": 2,
+  "ecran:Verwaltung & System": 1,
+  "ecran:Protokoll & Archiv": 2,
+  "ecran:Mein Konto": 1
+ },
+ "requetes_http": 102,
+ "http": [
+  {
+   "table": "app_state",
+   "select": "value,version,updated_at",
+   "limit": false,
+   "n": 23,
+   "octets_max": 8325758,
+   "gestes": [
+    "connexion",
+    "ecran:Koordination",
+    "ecran:Cockpit",
+    "ecran:Controlling"
+   ],
+   "select_etoile": false
+  },
+  {
+   "table": "app_state",
+   "select": "key,value,version,updated_at",
+   "limit": false,
+   "n": 17,
+   "octets_max": 94067,
+   "gestes": [
+    "connexion",
+    "ecran:Cockpit",
+    "ecran:Disposition",
+    "ecran:Datencenter"
+   ],
+   "select_etoile": false
+  },
+  {
+   "table": "role_permissions",
+   "select": "rolle,permission",
+   "limit": true,
+   "n": 2,
+   "octets_max": 61492,
+   "gestes": [
+    "connexion"
+   ],
+   "select_etoile": false
+  },
+  {
+   "table": "rechte_katalog",
+   "select": "recht",
+   "limit": true,
+   "n": 1,
+   "octets_max": 10259,
+   "gestes": [
+    "connexion"
+   ],
+   "select_etoile": false
+  },
+  {
+   "table": "plan_wochen",
+   "select": "tag,monday",
+   "limit": false,
+   "n": 1,
+   "octets_max": 1526,
+   "gestes": [
+    "connexion"
+   ],
+   "select_etoile": false
+  },
+  {
+   "table": "app_config",
+   "select": "key,value",
+   "limit": false,
+   "n": 1,
+   "octets_max": 406,
+   "gestes": [
+    "connexion"
+   ],
+   "select_etoile": false
+  },
+  {
+   "table": "profiles",
+   "select": "role,drole,mitarbeiter_id,email,aktiv,droles",
+   "limit": false,
+   "n": 1,
+   "octets_max": 137,
+   "gestes": [
+    "connexion"
+   ],
+   "select_etoile": false
+  },
+  {
+   "table": "app_state",
+   "select": "version,updated_at",
+   "limit": false,
+   "n": 5,
+   "octets_max": 56,
+   "gestes": [
+    "connexion",
+    "ecran:Disposition",
+    "ecran:Datencenter"
+   ],
+   "select_etoile": false
+  }
+ ],
+ "select_etoile": [],
+ "sans_limit": [
+  "app_state (8325758 o max, ×23)",
+  "app_state (94067 o max, ×17)",
+  "plan_wochen (1526 o max, ×1)",
+  "app_config (406 o max, ×1)",
+  "profiles (137 o max, ×1)",
+  "app_state (56 o max, ×5)"
+ ],
+ "seq_scan_force": [],
+ "plans": [
+  {
+   "forme": "rechte_katalog | filtres:  | tri: \"recht\" | limit",
+   "n": 1,
+   "octets_max": 10259,
+   "seq_scan_force": [],
+   "index": [
+    "rechte_katalog_pkey"
+   ],
+   "tri_sans_index": false,
+   "sql": "select \"recht\" from public.\"rechte_katalog\" order by \"recht\" limit 1000"
+  },
+  {
+   "forme": "role_permissions | filtres:  | tri: \"rolle\", \"permission\" | limit",
+   "n": 2,
+   "octets_max": 61492,
+   "seq_scan_force": [],
+   "index": [
+    "role_permissions_pkey"
+   ],
+   "tri_sans_index": false,
+   "sql": "select \"rolle\", \"permission\" from public.\"role_permissions\" order by \"rolle\", \"permission\" limit 1000"
+  },
+  {
+   "forme": "profiles | filtres: id.eq",
+   "n": 1,
+   "octets_max": 137,
+   "seq_scan_force": [],
+   "index": [
+    "profiles_pkey"
+   ],
+   "tri_sans_index": false,
+   "sql": "select \"role\", \"drole\", \"mitarbeiter_id\", \"email\", \"aktiv\", \"droles\" from public.\"profiles\" where \"id\" = '00000000-0000-4000-8000-000000045059'"
+  },
+  {
+   "forme": "app_state | filtres: key.in",
+   "n": 17,
+   "octets_max": 94067,
+   "seq_scan_force": [],
+   "index": [
+    "app_state_key_prefix_idx"
+   ],
+   "tri_sans_index": false,
+   "sql": "select \"key\", \"value\", \"version\", \"updated_at\" from public.\"app_state\" where \"key\" in ('plan:week:13.07-19.07.26', 'plan:week:20.07-26.07.26', 'plan:week:27.07-02.08.26', 'plan:week:03.08-09.08.26', '"
+  },
+  {
+   "forme": "plan_wochen | filtres: kopf.not, deleted_at.is | tri: \"monday\"",
+   "n": 1,
+   "octets_max": 1526,
+   "seq_scan_force": [],
+   "index": [
+    "plan_wochen_monday_idx"
+   ],
+   "tri_sans_index": false,
+   "sql": "select \"tag\", \"monday\" from public.\"plan_wochen\" where not (\"kopf\" is null) and \"deleted_at\" is null order by \"monday\""
+  },
+  {
+   "forme": "app_config | filtres: key.in",
+   "n": 1,
+   "octets_max": 406,
+   "seq_scan_force": [],
+   "index": [
+    "app_config_pkey"
+   ],
+   "tri_sans_index": false,
+   "sql": "select \"key\", \"value\" from public.\"app_config\" where \"key\" in ('read_from', 'kv_spiegel', 'kollision_spur', 'schreib_quittung')"
+  },
+  {
+   "forme": "app_state | filtres: key.eq",
+   "n": 22,
+   "octets_max": 8325758,
+   "seq_scan_force": [],
+   "index": [
+    "app_state_key_prefix_idx"
+   ],
+   "tri_sans_index": false,
+   "sql": "select \"value\", \"version\", \"updated_at\" from public.\"app_state\" where \"key\" = 'state:dokumente'"
+  },
+  {
+   "forme": "app_state | filtres: key.eq, value.not",
+   "n": 5,
+   "octets_max": 56,
+   "seq_scan_force": [],
+   "index": [
+    "app_state_key_prefix_idx"
+   ],
+   "tri_sans_index": false,
+   "sql": "select \"version\", \"updated_at\" from public.\"app_state\" where \"key\" = 'state:dokumente' and not (\"value\" is null)"
+  },
+  {
+   "forme": "app_state | filtres: key.eq, version.neq",
+   "n": 1,
+   "octets_max": 2,
+   "seq_scan_force": [],
+   "index": [
+    "app_state_key_prefix_idx"
+   ],
+   "tri_sans_index": false,
+   "sql": "select \"value\", \"version\", \"updated_at\" from public.\"app_state\" where \"key\" = 'state:unterkunft_entscheidungen' and \"version\" <> '1'"
+  }
+ ],
+ "rpc": [
+  {
+   "rpc": "plan_wochen_lesen",
+   "lecture": true,
+   "appels": 1,
+   "formes": 1,
+   "pire_ms": 271.5,
+   "med_ms": 199.8,
+   "octets_max": 71834,
+   "gestes": [
+    "connexion"
+   ]
+  },
+  {
+   "rpc": "dokument_setzen",
+   "lecture": false,
+   "appels": 4,
+   "formes": 1,
+   "pire_ms": 215.4,
+   "med_ms": 208,
+   "octets_max": 0,
+   "gestes": [
+    "connexion"
+   ]
+  },
+  {
+   "rpc": "dokumente_offene_pflicht_zaehlen",
+   "lecture": true,
+   "appels": 2,
+   "formes": 1,
+   "pire_ms": 92.8,
+   "med_ms": 79.1,
+   "octets_max": 65,
+   "gestes": [
+    "connexion"
+   ]
+  },
+  {
+   "rpc": "dokumente_koepfe_stand_seit",
+   "lecture": false,
+   "appels": 1,
+   "formes": 1,
+   "pire_ms": 50.3,
+   "med_ms": 50.3,
+   "octets_max": 0,
+   "gestes": [
+    "connexion"
+   ]
+  },
+  {
+   "rpc": "ma_status_lesen",
+   "lecture": true,
+   "appels": 1,
+   "formes": 1,
+   "pire_ms": 16.4,
+   "med_ms": 1.9,
+   "octets_max": 10,
+   "gestes": [
+    "ecran:Anträge2"
+   ]
+  },
+  {
+   "rpc": "app_state_eigen_viele_lesen",
+   "lecture": true,
+   "appels": 12,
+   "formes": 1,
+   "pire_ms": 14.2,
+   "med_ms": 8.2,
+   "octets_max": 2751,
+   "gestes": [
+    "connexion",
+    "ecran:Cockpit",
+    "ecran:Disposition",
+    "ecran:Datencenter"
+   ]
+  },
+  {
+   "rpc": "dokumente_kopf_stand_fiche",
+   "lecture": false,
+   "appels": 4,
+   "formes": 1,
+   "pire_ms": 9.2,
+   "med_ms": 6,
+   "octets_max": 0,
+   "gestes": [
+    "connexion"
+   ]
+  },
+  {
+   "rpc": "dispo_gruppe_seit_lesen",
+   "lecture": true,
+   "appels": 1,
+   "formes": 1,
+   "pire_ms": 6.4,
+   "med_ms": 4.5,
+   "octets_max": 1959,
+   "gestes": [
+    "connexion"
+   ]
+  },
+  {
+   "rpc": "verlauf_anhaengen",
+   "lecture": false,
+   "appels": 7,
+   "formes": 1,
+   "pire_ms": 6.4,
+   "med_ms": 2.8,
+   "octets_max": 0,
+   "gestes": [
+    "connexion"
+   ]
+  },
+  {
+   "rpc": "kv_tabellen_lesen",
+   "lecture": true,
+   "appels": 2,
+   "formes": 1,
+   "pire_ms": 5.3,
+   "med_ms": 4.4,
+   "octets_max": 191,
+   "gestes": [
+    "connexion",
+    "ecran:Verwaltung & System"
+   ]
+  },
+  {
+   "rpc": "app_state_eigen_lesen",
+   "lecture": true,
+   "appels": 7,
+   "formes": 1,
+   "pire_ms": 4.5,
+   "med_ms": 3.2,
+   "octets_max": 12,
+   "gestes": [
+    "connexion",
+    "ecran:Controlling",
+    "ecran:Wochenbilanz",
+    "ecran:Material"
+   ]
+  },
+  {
+   "rpc": "push_abdeckung",
+   "lecture": false,
+   "appels": 1,
+   "formes": 1,
+   "pire_ms": 4.2,
+   "med_ms": 4.2,
+   "octets_max": 0,
+   "gestes": [
+    "ecran:Mein Konto"
+   ]
+  },
+  {
+   "rpc": "app_state_schreibbar",
+   "lecture": false,
+   "appels": 1,
+   "formes": 1,
+   "pire_ms": 3.9,
+   "med_ms": 3.9,
+   "octets_max": 0,
+   "gestes": [
+    "connexion"
+   ]
+  },
+  {
+   "rpc": "app_state_praefix_lesen",
+   "lecture": true,
+   "appels": 1,
+   "formes": 1,
+   "pire_ms": 2.2,
+   "med_ms": 1.8,
+   "octets_max": 2,
+   "gestes": [
+    "connexion"
+   ]
+  },
+  {
+   "rpc": "push_kette_bereit",
+   "lecture": true,
+   "appels": 1,
+   "formes": 1,
+   "pire_ms": 1.9,
+   "med_ms": 1.7,
+   "octets_max": 156,
+   "gestes": [
+    "connexion"
+   ]
+  }
+ ],
+ "n_plus_1": [
+  {
+   "geste": "connexion",
+   "n": 10,
+   "sql": "select \"key\", \"value\", \"version\", \"updated_at\" from public.\"app_state\" where \"key\"::text = any($1::text[])"
+  },
+  {
+   "geste": "connexion",
+   "n": 10,
+   "sql": "select \"value\", \"version\", \"updated_at\" from public.\"app_state\" where \"key\"::text = $1::text"
+  },
+  {
+   "geste": "connexion",
+   "n": 7,
+   "sql": "select public.\"app_state_eigen_viele_lesen\"(\"p_keys\" => $1) as v"
+  },
+  {
+   "geste": "connexion",
+   "n": 7,
+   "sql": "select public.\"verlauf_anhaengen\"(\"p_eintraege\" => $1) as v"
+  },
+  {
+   "geste": "connexion",
+   "n": 4,
+   "sql": "insert into public.\"app_state\" (\"key\", \"value\", \"version\", \"updated_at\") select \"key\", \"value\", \"version\", \"updated_at\" from json_populate_recordset(null::public.\"app_state\", $1::json) returning \"vers"
+  },
+  {
+   "geste": "connexion",
+   "n": 4,
+   "sql": "select public.\"dokument_setzen\"(\"p_key\" => $1, \"p_dok\" => $2, \"p_version\" => $3) as v"
+  },
+  {
+   "geste": "connexion",
+   "n": 4,
+   "sql": "select public.\"dokumente_kopf_stand_fiche\"(\"p_id\" => $1) as v"
+  },
+  {
+   "geste": "connexion",
+   "n": 3,
+   "sql": "select \"version\", \"updated_at\" from public.\"app_state\" where \"key\"::text = $1::text and not (\"value\" is null)"
+  }
+ ]
+}
