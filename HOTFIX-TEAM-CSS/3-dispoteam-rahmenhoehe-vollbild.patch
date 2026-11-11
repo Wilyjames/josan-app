@@ -1,0 +1,16 @@
+diff --git a/src/modules/dispoteam/komm/KommTeam.jsx b/src/modules/dispoteam/komm/KommTeam.jsx
+index 6218a3c24..6fb794f7b 100644
+--- a/src/modules/dispoteam/komm/KommTeam.jsx
++++ b/src/modules/dispoteam/komm/KommTeam.jsx
+@@ -409,7 +409,10 @@ function useResthoehe(ref, ansicht = "list") {   // KOMM-DESIGN-4 : `ansicht` 
+     };
+     mess();
+     window.addEventListener("resize", mess);
+-    return () => window.removeEventListener("resize", mess);
++    // HOTFIX-TEAM-CSS-3 : entrer dans le Vollbild ou en sortir déplace le cadre sans redimensionner la fenêtre ; on remesure, sinon la hauteur du mode quitté reste (57 px de trop : la saisie sort de l'écran).
++    const mo = typeof MutationObserver === "function" ? new MutationObserver(mess) : null;
++    if (mo) mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-komm-voll"] });
++    return () => { window.removeEventListener("resize", mess); if (mo) mo.disconnect(); };
+   }, [ref, ansicht]);
+   return mobil;
+ }

@@ -1,0 +1,25 @@
+diff --git a/src/modules/dispoteam/komm/kommRahmen.css b/src/modules/dispoteam/komm/kommRahmen.css
+index f617597b5..e0fcfcfcb 100644
+--- a/src/modules/dispoteam/komm/kommRahmen.css
++++ b/src/modules/dispoteam/komm/kommRahmen.css
+@@ -67,13 +67,13 @@
+    écrans. Bureau seul : au téléphone (≤ 760 px de large, ou couché, < 600 px de haut : le bouton Josan couvrirait l'envoi, banc team-taps) la coque ne change pas. */
+ @media (min-width:761px) and (min-height:600px){
+   .main:has(#komm-maquette.teamapp){position:relative}
+-  .main:has(#komm-maquette.teamapp)>.mainbar{position:absolute;top:0;right:0;left:auto;z-index:22;background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;height:57px;padding-top:0;padding-bottom:0;box-sizing:border-box;box-shadow:none}
+-  .main:has(#komm-maquette.teamapp)>.mainbar>.mainbar-t{display:none}
+-  .main:has(#komm-maquette.teamapp)>.mainbar .tut-anstoss,
+-  .main:has(#komm-maquette.teamapp)>.mainbar .dt-kopf,
+-  .main:has(#komm-maquette.teamapp)>.mainbar .m-dup{display:none}
+-  .main:has(#komm-maquette.teamapp)>.mainbar :is(.mbt,.nbell){background:transparent;border-color:color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent);color:var(--nacht-elfenbein)}
+-  .main:has(#komm-maquette.teamapp)>.mainbar .mbt[data-anker="schale-suche-oeffnen"]{order:-1;width:auto;padding:0 var(--sp-3);border-radius:var(--sp-7);border-color:color-mix(in srgb,var(--nacht-gold) 55%,transparent)}
++  .main:has(.content>.zentrale):has(#komm-maquette.teamapp)>.mainbar{position:absolute;top:0;right:0;left:auto;z-index:22;background:transparent;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;height:57px;padding-top:0;padding-bottom:0;box-sizing:border-box;box-shadow:none}
++  .main:has(.content>.zentrale):has(#komm-maquette.teamapp)>.mainbar>.mainbar-t{display:none}
++  .main:has(.content>.zentrale):has(#komm-maquette.teamapp)>.mainbar .tut-anstoss,
++  .main:has(.content>.zentrale):has(#komm-maquette.teamapp)>.mainbar .dt-kopf,
++  .main:has(.content>.zentrale):has(#komm-maquette.teamapp)>.mainbar .m-dup{display:none}
++  .main:has(.content>.zentrale):has(#komm-maquette.teamapp)>.mainbar :is(.mbt,.nbell){background:transparent;border-color:color-mix(in srgb,var(--nacht-elfenbein) 22%,transparent);color:var(--nacht-elfenbein)}
++  .main:has(.content>.zentrale):has(#komm-maquette.teamapp)>.mainbar .mbt[data-anker="schale-suche-oeffnen"]{order:-1;width:auto;padding:0 var(--sp-3);border-radius:var(--sp-7);border-color:color-mix(in srgb,var(--nacht-gold) 55%,transparent)}
+   .content:has(#komm-maquette.teamapp)>.zentrale{height:57px;box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
+   /* KOMM-11 · inventaire 30 : à 768 « Abwesenheiten » passait SOUS la recherche, la cloche et la sortie (la barre est posée en absolu,
+      ~164 px à droite). La bande réserve cette place et défile avec fondu (ZentraleBand, data-ueberlauf) ; à 1440 rien ne bouge. */
