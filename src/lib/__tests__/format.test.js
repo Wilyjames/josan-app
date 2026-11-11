@@ -40,7 +40,7 @@ describe("splitUhrzeit — plage horaire", () => {
     expect(splitUhrzeit("07:00 - 15:30")).toEqual(["07:00", "15:30"]);
   });
   it("points convertis en deux-points", () => {
-    expect(splitUhrzeit("7.00-15.00")).toEqual(["7:00", "15:00"]);
+    expect(splitUhrzeit("7.00-15.00")).toEqual(["07:00", "15:00"]);   // revue 11.11 : l'heure se complète à deux chiffres (durchfuehrung H2)
   });
   it("tiret demi-cadratin (–) accepté", () => {
     expect(splitUhrzeit("22:00 – 06:00")).toEqual(["22:00", "06:00"]);
