@@ -239,3 +239,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 18:09Z — ZÉRO
 - Ouvertes (sur la prod @ce9a01c266, express) : A.l-refus session_016ocQJXzkyvqtEdeDps9tgd (55 refus permission denied) ; A.l-zero session_016ocQJZmGSRA2VWVNS3oFo3 (n339 ⑮bis, s-index-16, responsive-planung). Prompts : prompts-1111/p-refus.txt, p-zero.txt.
 - En pause : revue-b (RENDU lot 18 attendu), perf (RENDU partiel attendu). Active aussi : q-waechter.
+- 18:14Z : revue-b EN PAUSE @3eec646335 (lots 17-18 relayés). À LA REPRISE : fusionner ce9a01c266 ; POSER n°58 (suche.js : « B-MU 12 » montre les papiers de « B-MU 123 », autre véhicule) et n°56 (fileindex.js) ; umlaufStand reste une question en constat ; FAUTE passwortFehlerText routée à chef-uniques (retrait de la copie dans le même train). 43 fichiers restent.
