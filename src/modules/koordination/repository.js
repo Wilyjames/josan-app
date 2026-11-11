@@ -317,7 +317,7 @@ const kv = {
         ? (clean(t.besitzerName) || null)
         : ((bisher && bisher.besitzerName) || null),
       titel: clean(t.titel),
-      beschreibung: clean(t.beschreibung) || null,
+      beschreibung: t.beschreibung !== undefined ? (clean(t.beschreibung) || null) : ((bisher && bisher.beschreibung) || null),   // H1 (rev-koordination 1111) : une édition partielle garde la description
       prioritaet: uebernehmen("prioritaet", "wichtig"),
       deadline: uebernehmen("deadline", null),
       status: uebernehmen("status", "offen"),
@@ -369,7 +369,7 @@ const kv = {
       dateien: Array.isArray(t.dateien) ? t.dateien.filter((d) => d && d.dateiId)
         : ((bisher && bisher.dateien) || []),
     };
-    const alt = t.id && S.todos.find((x) => x.id === t.id);
+    const alt = t.id && S.todos.find((x) => x.id === t.id); if (alt && clean(alt.besitzerId) && clean(t.besitzerId) && clean(t.besitzerId) !== clean(alt.besitzerId) && felder.status === "in_arbeit" && t.status !== undefined) throw new Error("Schon übernommen");   // H3 (rev-koordination 1111) : deux « übernehmen » simultanés — le second ne remplace pas en silence le porteur déjà posé (une réattribution passe par « zugewiesen »)
     // 23.09.2026 (Gate Sweep ⑦) — UN DOUBLE CLIC N'EST PAS DEUX TÂCHES. Une
     // tâche NEUVE n'a pas d'id : un second envoi du même formulaire (réseau
     // lent, doigt qui insiste) fabriquait une seconde tâche identique, et la
@@ -382,7 +382,7 @@ const kv = {
       && S.todos.find((x) => x && x.clientRequestId === clientRequestId);
     if (gleicherRuf) return gleicherRuf;
     const neu = alt
-      ? { ...alt, ...felder, updatedAt: jetzt() }
+      ? { ...alt, ...felder, ...(alt.status !== felder.status ? { statusVerlauf: [...(alt.statusVerlauf || []), { von: alt.status || "offen", nach: felder.status, wer: (verlaufAkteur() && verlaufAkteur().name) || null, rolle: (verlaufAkteur() && verlaufAkteur().drole) || null, ts: jetzt() }] } : {}), updatedAt: jetzt() }   // H2 (rev-koordination 1111) : un statut changé ici laisse aussi sa ligne au Verlauf
       : { id: t.id || uid(), ...felder, clientRequestId,
           erledigtAm: null, createdAt: jetzt(), updatedAt: jetzt() };
     await sSet(KOORD_KEY, {
