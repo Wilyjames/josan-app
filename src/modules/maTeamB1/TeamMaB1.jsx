@@ -47,7 +47,7 @@ import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
 import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
 import { blattZiel } from "./antraegeBlatt.js";
 import { schichtZumOeffnen } from "./schichtOeffnen.js";
-import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx";
+import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx"; import { useTeamZurueckGeste } from "./teamZurueckGeste.js";   // rev-mateam P007-1
 import { offeneAntraege } from "../../lib/smart/beifahrerMitarbeiter.js";
 
 function Zurueck({ onZurueck, tt }) {
@@ -94,7 +94,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const vb = useTeamVollbild();
   const qc = useQueryClient();
   // B1-r8 : le retour à la liste invalide CIBLÉ les deux lectures de l'écran (Alle Mitarbeiter, groupes) — la clé change aussi (marke), mais Heute lit « team-gruppen-meine » sous une autre clé
-  const zurueck = useCallback(() => { setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]);
+  const zurueck = useCallback(() => { setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]); useTeamZurueckGeste(ansicht !== "list" && !breit && !nurLesen, zurueck);   // rev-mateam P007-1 : Retour ferme le sous-écran
 
   const oeffne = useCallback(async (z) => {
     setFehler("");
