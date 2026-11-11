@@ -13285,7 +13285,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // la garde ci-dessous la laisserait passer, et le compteur ne la verrait
     // jamais. La règle vit dans modules/abwesenheit/logic.js, pas ici.
     const teDatum=abwesenheitDatumFehler({typ:teTyp,von:teVon,bis:teBis||teVon});
-    if(teDatum){toast(datumFehlerWort(teDatum),"err");return;}
+    if(teDatum){toast(datumFehlerWort(teDatum),"err");return;}if(teTyp==="urlaub"&&urlaubImVergangenen(teVon,isoDay(new Date()))&&!await frage({titel:tt("Urlaub in der Vergangenheit?"),text:tt(URLAUB_VERGANGEN_TEXT),okLabel:tt("Trotzdem erfassen"),abbrechenLabel:tt("Zurück")}))return;   /* P095-Q2 : la même question qu au formulaire du Mitarbeiter */
     // 05.09.2026 · S36 — UN JOUR NE COMPTE JAMAIS DEUX FOIS. La saisie bureau
     // écrivait sans regarder ce qui est déjà posé : le même congé, déjà
     // approuvé, se saisissait une seconde fois à la main et l'écran montrait
