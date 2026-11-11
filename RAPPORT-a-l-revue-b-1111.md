@@ -35,6 +35,47 @@ Des 43 commits devant la candidate, UN seul touche la part B : 6d12f7208 (mod-li
 - 20261111T035251Z…ekhe (M1.r15a, P028-1 `assistent/auftragKatalog.js`) : hors part B → transféré à A.l-revue-a (id …zp6y) ; `auftragLauf.js` est à A.l-f19.
 - 20261111T035249Z…ujaj (M1.r15a, P027-2 `audit/nichtkonformitaeten.js`) : hors part B → transféré à A.l-revue-c (id …4hkk) ; déjà corrigée sur corr-lib-sous-dossiers 29f49f8d4.
 
+## LOT 2 — FAIT (revue en profondeur + fautes routées après le lot 1)
+
+Trois relectures de la part (dokument/** en deux moitiés, racine f–k) ont rendu 20 constats ; chacun a été revérifié, puis corrigé avec un banc rouge avant / vert après, ou écarté (liste plus bas). Bancs : `src/__tests__/l-revue-b-1111/`.
+
+| n° | défaut (ce que la personne voyait) | fichier | commit | banc |
+|---|---|---|---|---|
+| 10 | PERTE DE DONNÉES — une lecture tombée de l'index des fichiers (503, trou de réseau, appareil sans miroir) rendait `[]` ; le dépôt suivant REMPLAÇAIT l'index du serveur par son seul id : les autres binaires sortaient de la sauvegarde. Le dépôt se dit maintenant non indexé. | `src/lib/files.js` (`dateiIndexieren`) | l-revue-b 6 | `dateiindex-lesung-gefallen` ① |
+| 11 | Déposer, retirer, redéposer le même PDF dans le quart d'heure rendait l'id du binaire EFFACÉ (pièce qui ne s'ouvre plus) | `src/lib/files.js` (`dateiEntfernen`) | l-revue-b 6 | `dateiindex-lesung-gefallen` ② |
+| 12 | Même mécanisme : le journal des cascades réécrit sur une lecture tombée — l'intention ouverte d'une suppression interrompue disparaissait | `src/lib/kaskade-journal.js` | l-revue-b 6 | `fileindex-kaskade-lesung-gefallen` ② |
+| 13 | Datei-Integrität (SystemLupe) : « Zeile ohne Datei » pour un fichier bien là, ou « 0 Dateien, Index stimmt » pour un index non lu ; + S-INDEX-14 (M2.s-index) : chaque binaire entier lu pour un booléen → reçu `sKopf`, lectures par 6 | `src/lib/fileindex.js` | l-revue-b 6, 13 | `fileindex-kaskade-lesung-gefallen` ①③ |
+| 14 | Un portrait lu dans un trou de réseau restait « absent » toute la session (avatars vides, « Foto entfernen » disparu) | `src/lib/fotoLader.js` | l-revue-b 6 | `fotolader-lesung-gefallen` |
+| 15 | La Leiste montrait « state:fuelreq », « state:sonstige_antraege »… → 7 noms de la maison | `src/lib/kollisionsText.js` | l-revue-b 7 | `schluessel-namen-des-hauses` |
+| 16 | « Versionen anzeigen » ouvert hors ligne : l'archive illisible était retenue comme « pas d'archive » jusqu'au rechargement | `src/lib/dokument/versionenArchiv.js`, `useVersionenArchiv.js` | l-revue-b 8 | `archiv-panne-nicht-gemerkt` (+ `k3-dok-kette-ansicht` : motif de lecture du source élargi à `archivKetteStand`) |
+| 17 | Vorschau Material : une Rückgabe « überfällig » portait une Frist dans le futur (fin du plan) ; Frist lue en UTC (la veille entre 00:00 et 02:00) | `src/lib/vorschau/material.js` | l-revue-b 9 | `vorschau-material-frist` |
+| 18 | Recherche de documents : « prüfung » ne trouvait pas un nom décomposé (macOS/iOS), « strasse » pas « Straße » ; « KW 41 » pas une période KW 40–42 sans liste de jours | `src/lib/dokument/suche.js` | l-revue-b 10 | `dokument-suche-nfd-ss-kw` |
+| 19 | Veille : deux anomalies au même id pour une même paire (ligne doublée) | `src/lib/dokument/veille.js` | l-revue-b 11 | `veille-paket-worte` ① |
+| 20 | PDF du Nachweis-Paket (remis au client) : « nicht_bewertet », « pruefung » imprimés | `src/lib/dokument/nachweisPaketDokument.js` | l-revue-b 11 | `veille-paket-worte` ② |
+| 21 | LENTEUR — propositions de rattachement : boucle n² + RegExp recompilée par fiche × Kasten | `src/lib/dokument/vorschlaege.js` | l-revue-b 12 | `vorschlaege-linear` (comptage) |
+| 22 | P100-11 (part lib) — refus de « Passwort ändern » en anglais brut → `passwortFehlerText(error)` (appelant App.jsx:3606 → A.u-app2) | `src/lib/kontenFehler.js` (fin de fichier) | l-revue-b 13 | `p100-11-passwort-fehler-auf-deutsch` (banc .rouge de a/parcours-100-1111 repris) |
+| 23 | F27, session morte : `getFileStand` prend `sGetStand` dès que storage.js l'exporte (a/l-storage-1111), sans dépendre de l'ordre des wagons | `src/lib/files.js` | l-revue-b 13, 13b | `f27-getfile-hors-ligne` |
+| 24 | Quittance d'une Pflichtangabe : appliquée à la copie de l'écran — la quittance d'un collègue effacée ; une pièce partie remise « zu ergänzen » | `src/lib/dokument/quittung.js` | l-revue-b 14 | `quittung-auf-dem-abgelegten-stand` |
+| 25 | Sœur de P020-F2 : une VERSION née sans geste (planFolger) signée de la personne connectée au Verlauf | `src/lib/dokument/ablage.js` (`nachfuehren`) | l-revue-b 14 | idem |
+| 26 | Une signature de LIGNE prise hors ligne n'était jamais transmise si le total avait été signé entre-temps (la porte l'accepte, la file la refusait) | `src/lib/dokument/unterwegs-sync.js` | l-revue-b 14 | `unterwegs-zeile-nach-unterschrieben` |
+
+### Chiffres avant / après (lenteur)
+- `vorschlaegeFuer`, 1000 fiches × 300 Kästen : 446 ms → 29 ms ; 4000 fiches : 2946 ms → 84 ms (même machine, `node`, fil unique). Lectures du nom pour 500 fiches : 749 000 → moins de 10 000.
+- `fileindexZeilenPruefen` : n binaires entiers (jusqu'à 3,4 Mo chacun) → n reçus de quelques octets quand l'hôte a `kopf` ; lectures simultanées : toutes → 6.
+
+### Constats NON corrigés (à trancher par un propriétaire de la chaîne de signature — je ne change pas ces flux à l'aveugle)
+- `dokument/ablage.js:2157` — à la DERNIÈRE signature, le PDF de retour est rangé et la cloche du manager part AVANT l'écriture et `uebernahmePruefen` : sur refus serveur, la cloche « Unterschrieben von … » est déjà partie ; sur collision rejouée, PDF orphelins. Correction : écrire, vérifier, puis sonner. Lu, non exécuté.
+- `dokument/ablage.js:1919` — un SECOND envoi (`versenden`) remplace `ausgabe` d'une pièce déjà partie ou signée (`exportieren` a été corrigé pour ce motif, S050-6 ; pas `versenden`). Effet visible : les gestes hors ligne en attente partent en réexamen « freigabe_geaendert ».
+- `dokument/ablage.js:826` + `:1665` — « Als gesendet markieren » ne fige pas le contenu (`korrigieren` réécrit en place, sans version neuve). Intention à trancher.
+- `dokument/unterschriftNachpruefen.js:81` — « clé sans valeur » lue comme liste vide (fausse alerte « NICHT gespeichert ») ; seulement avec l'interrupteur e16_01 EIN (AUS aujourd'hui).
+- `dokument/ablage.js:2157` — `{ von: u.name }` : le nom tapé du client devient l'auteur du retour (`u.von || u.name` proposé). Mineur.
+- `komm12-ma-premium.css:101` (`margin:0 -8px; width:calc(100% + 16px)`) et `:159` (`.rk-zeile { width:max-content }`) : débordement possible à 390 px — non rendu à l'écran (le composant rend `null` sans session serveur en local).
+- `vorschlaege.js:48`, `veille.js:62` : leurs `klein` ne plient pas l'Unicode décomposé ni ß/ss (fait dans `suche.js` seulement).
+- Non lus ligne à ligne : `dokument/pdf.js`, `vertrauen.js`, `register.js`, `geraet.js`, `korrektur.js`, `empreinte.js`, `fassungInhalt.js`, `fassungStand.js`, `kopfWache.js` ; racine : `geraete-konto.js`, `geraete-schluessel.js`, `feldPassung.js`, `feldEcho.js`, `huelle.js`, `farbeLesbar.js`, `kastenTexte.js`.
+
+### Écartés après vérification
+`deckung.js:290` / `schichtDeckung.js:132` (aucun appelant de production ne passe `bekanntAm`) ; `messung.js:67` (`byteBedarf` sans appelant) ; `teilen.js:269` (voulu, épinglé par wortlaut-526) ; P098-2 côté App fait autrement par A.u-app1 (garde avant `prepFile`) : mon paramètre `erlaubt` reste, additif et sans appelant.
+
 ## BANCS (codes nus)
 - `npx vitest run src/__tests__/l-revue-b-1111` (4 fichiers, 19 cas) : 0
 - P020-F2 `src/__tests__/corr-lib-sous-dossiers-1111/p020-f2-…test.js` : 0
