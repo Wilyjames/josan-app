@@ -41,3 +41,12 @@ Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ
 - `lohn-c-vorschuss-schon-abgezogen.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `lohn-c-abschluss-freigabe-course.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANC CASSÉ : page.waitForSelector: Timeout 120000ms exceeded. ; 
 - `lohn-c-klaerung.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANC CASSÉ : page.waitForSelector: Timeout 120000ms exceeded. ; 
+
+## Sondes navigateur lohn-c rejouées avec le bon build — par le chef M2.chef-profils, 13:07Z
+Les sections « BANC CASSÉ » ci-dessus (31 et 31d) venaient du rejeu du chef : il ne faisait pas le build de banc (VITE_*_STAGING factices + LOHN_C_DIST) → l'écran de connexion n'apparaissait jamais. Aucun verdict n'en a été tiré. Rejoué avec le build décrit plus haut, TMPDIR/BANK_TMP neuf (/tmp/bk-*) par tête :
+| tête | abschluss-freigabe-course (PR-lohn-c-02) | klaerung ① double Speichern (PR-lohn-c-03) | klaerung ② Verwerfen périmé (PR-lohn-c-04) |
+|---|---|---|---|
+| 750038c094 (train 30 + 30b) | — | ROUGE (2 écritures) | ROUGE |
+| c9c699311c (train 31c) | — | **VERT** (1 écriture) | ROUGE |
+| 87bbe790de (express 31d) | ROUGE (1 Freigabe écrite après la clôture) | **VERT** (1 écriture) | ROUGE |
+→ **PR-lohn-c-03 prouvée corrigée au train 31.** PR-lohn-c-02 et PR-lohn-c-04 (MAJEUR paie) restent rouges. PR-lohn-c-01 sans banc.
