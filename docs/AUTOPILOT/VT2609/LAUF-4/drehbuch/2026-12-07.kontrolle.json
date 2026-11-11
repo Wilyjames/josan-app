@@ -1304,7 +1304,7 @@
      "porte": "aufenthaltRepository.aufenthaltEntfernen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:54",
+     "zeile": "src/modules/unterkunft/aufenthaltEntfernen.js:57",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Unterkunft“ nicht schreiben",

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T09:14:58.604Z",
+ "erzeugtAm": "2026-11-11T09:32:23.540Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3639,
+  "ancresDansLeCode": 3640,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
   "sansCandidate": 167,
   "lecturesConcernees": 509,
-  "lecturesTotales": 13866
+  "lecturesTotales": 13865
  },
  "parVue": {
   "*dispo": [
@@ -3221,52 +3221,57 @@
    {
     "anker": "lohn.buero-personal",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 175
+    "zeile": 183
    },
    {
     "anker": "lohn.buero-personal.form",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 231
+    "zeile": 241
    },
    {
     "anker": "lohn.buero-personal.geloescht",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 216
+    "zeile": 225
+   },
+   {
+    "anker": "lohn.buero-personal.konditionen-sperre",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 261
    },
    {
     "anker": "lohn.buero-personal.leer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 200
+    "zeile": 209
    },
    {
     "anker": "lohn.buero-personal.loeschen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 276
+    "zeile": 287
    },
    {
     "anker": "lohn.buero-personal.nur-verwaltung",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 233
+    "zeile": 243
    },
    {
     "anker": "lohn.buero-personal.satz-ab",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 259
+    "zeile": 270
    },
    {
     "anker": "lohn.buero-personal.umstellen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 188
+    "zeile": 197
    },
    {
     "anker": "lohn.buero-personal.umstellen.feldsperre",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 197
+    "zeile": 206
    },
    {
     "anker": "lohn.buero-personal.umstellen.wer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 191
+    "zeile": 200
    },
    {
     "anker": "ma-antrag-zurueckgezogen",
@@ -7208,52 +7213,57 @@
    {
     "anker": "lohn.buero-personal",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 175
+    "zeile": 183
    },
    {
     "anker": "lohn.buero-personal.form",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 231
+    "zeile": 241
    },
    {
     "anker": "lohn.buero-personal.geloescht",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 216
+    "zeile": 225
+   },
+   {
+    "anker": "lohn.buero-personal.konditionen-sperre",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 261
    },
    {
     "anker": "lohn.buero-personal.leer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 200
+    "zeile": 209
    },
    {
     "anker": "lohn.buero-personal.loeschen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 276
+    "zeile": 287
    },
    {
     "anker": "lohn.buero-personal.nur-verwaltung",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 233
+    "zeile": 243
    },
    {
     "anker": "lohn.buero-personal.satz-ab",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 259
+    "zeile": 270
    },
    {
     "anker": "lohn.buero-personal.umstellen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 188
+    "zeile": 197
    },
    {
     "anker": "lohn.buero-personal.umstellen.feldsperre",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 197
+    "zeile": 206
    },
    {
     "anker": "lohn.buero-personal.umstellen.wer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 191
+    "zeile": 200
    },
    {
     "anker": "ma-antr",
@@ -23591,27 +23601,27 @@
    {
     "anker": "lohn-klaerung-anlegen",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 238
+    "zeile": 256
    },
    {
     "anker": "lohn-klaerung-fragen",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 402
+    "zeile": 435
    },
    {
     "anker": "lohn-klaerung-freigeben",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 448
+    "zeile": 482
    },
    {
     "anker": "lohn-klaerung-geklaert",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 424
+    "zeile": 458
    },
    {
     "anker": "lohn-klaerung-verwerfen",
     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-    "zeile": 471
+    "zeile": 505
    },
    {
     "anker": "lohn-konfig-auto",
@@ -23766,57 +23776,62 @@
    {
     "anker": "lohn.buero-hinweis",
     "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
-    "zeile": 71
+    "zeile": 72
    },
    {
     "anker": "lohn.buero-personal",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 175
+    "zeile": 183
    },
    {
     "anker": "lohn.buero-personal.form",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 231
+    "zeile": 241
    },
    {
     "anker": "lohn.buero-personal.geloescht",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 216
+    "zeile": 225
+   },
+   {
+    "anker": "lohn.buero-personal.konditionen-sperre",
+    "datei": "src/modules/lohn/components/BueroPersonal.jsx",
+    "zeile": 261
    },
    {
     "anker": "lohn.buero-personal.leer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 200
+    "zeile": 209
    },
    {
     "anker": "lohn.buero-personal.loeschen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 276
+    "zeile": 287
    },
    {
     "anker": "lohn.buero-personal.nur-verwaltung",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 233
+    "zeile": 243
    },
    {
     "anker": "lohn.buero-personal.satz-ab",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 259
+    "zeile": 270
    },
    {
     "anker": "lohn.buero-personal.umstellen",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 188
+    "zeile": 197
    },
    {
     "anker": "lohn.buero-personal.umstellen.feldsperre",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 197
+    "zeile": 206
    },
    {
     "anker": "lohn.buero-personal.umstellen.wer",
     "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-    "zeile": 191
+    "zeile": 200
    },
    {
     "anker": "lohn.buero.bearbeiten",
@@ -42706,7 +42721,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -42953,12 +42968,12 @@
      "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
      "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "lohn.buero-personal.satz-ab",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 259
+      "zeile": 270
      },
      {
       "anker": "lohn.vma.satz",
@@ -44212,7 +44227,7 @@
      "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "2026-11-27|gf|vorschuss-entscheiden|M07#v3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "lohn-abzuege.vorschuss.",
@@ -44272,7 +44287,7 @@
      "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
      "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "lohn-buero-abschluss",
@@ -44302,17 +44317,17 @@
      {
       "anker": "lohn.buero-hinweis",
       "datei": "src/modules/lohn/components/EinsatzbereichFeld.jsx",
-      "zeile": 71
+      "zeile": 72
      },
      {
       "anker": "lohn.buero-personal",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 175
+      "zeile": 183
      },
      {
       "anker": "lohn.buero-personal.form",
       "datei": "src/modules/lohn/components/BueroPersonal.jsx",
-      "zeile": 231
+      "zeile": 241
      }
     ]
    }
@@ -45430,7 +45445,7 @@
      "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
      "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 134,
+    "ancresDeLaVue": 135,
     "candidates": [
      {
       "anker": "bk-summe",
