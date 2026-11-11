@@ -1,0 +1,8 @@
+F=S['fautes']; N=S['notes']
+F['P092-2'][3]='CORRIGÉE (a/rev-zeitbefund-1111 @57b0ae46c0) ; TRANCHÉ n° 2 : seuil 14 h, question sans blocage — relayé à Revue 48 00:27Z'
+F['P082-1'][3]='CORRIGÉE 5ef6cf1730 (Lot L, AUS) ; TRANCHÉ n° 18 : state:wa reste à ln_manager — relayé au Lot L 00:27Z'
+F['P085-3'][2]='Lot L sécurité serveur'; F['P085-3'][3]='ENVOYÉE 00:27Z (migration neuve derrière AUS, règle générale de DECISIONS-1111)'
+N['tete'][1]='POUR WILFRID (gestes seulement) : (1) bascule en prod des interrupteurs AUS : P082-1 (Lot L), P082-3 = P085-2 (Revue 50 lib), P087-F1 = P085-1 (Revue 12), P085-3 (Lot L, à venir) ; (2) pose en prod des migrations du Lot L (P082-1, P085-3) ; (3) P095-Q1 — reprendre les anciens Tausch/Vorschuss dans state:sonstige_antraege = réécriture de données ; (4) rien d’autre : tout le reste est tranché (DECISIONS-1111)'
+N['decisions'].append('DECISIONS-1111 relayées 00:27Z : n° 2 (P092-2, 14 h, question sans blocage) → Revue 48 ; n° 18 (P082-1, state:wa reste à ln_manager) → Lot L ; n° 20 (P082-3 derrière AUS) → Revue 50 lib (déjà dit 00:11Z) ; n° 19 (lecture state:ln / wa) INCHANGÉ ; n° 31 (Link kopieren) INCHANGÉ, bancs rouges voulus hors train ; n° 33 (078, propagation à 25 Kästen) : le parcours ne recommande rien → INCHANGÉ.')
+N['decisions'].append('Questions des parcours tranchées par la règle générale (recommandation la plus prudente = ne rien changer) : 077 boutons copie / WhatsApp du QM et libellé « An ALLE » ; 081 P081-D1 « Kein Material nötig » ; 089 double tap, Échap ; 074 libellé « Woche (bearbeiten) » ; 079 remarques d’UX ; 085 congé d’un compte Dispo (aucun geste de code).')
+N['wilfrid']=['Voir la ligne POUR WILFRID en tête (gestes seulement).']

@@ -1,0 +1,16 @@
+F=S['fautes']; N=S['notes']; R=S['rows']; H='ENVOYÉE 00:39Z'
+def a(k,dom,dest,desc,e=H): F[k]=['parcours 100',dom,dest,e,desc]
+a('P100-01','navigation (Link kopieren)','—','MAJEUR selon le parcours : le lien copié ouvre la Lage','DÉCISION n° 31 (05.11) — INCHANGÉ, banc rouge voulu hors train')
+a('P100-02','lib kontenFehler.js:137-138','Revue 50 lib','MAJEUR : « Edge Function returned a non-2xx status code » affiché tel quel')
+a('P100-03','verlauf VerlaufView.jsx:394-401','Revue 47 verlauf','mineur : CSV sans BOM')
+a('P100-04','papierkorb PapierkorbAnsicht.jsx:34, 106','Revue 35 papierkorb','MAJEUR : erreur de lecture ET « Der Papierkorb ist leer »')
+a('P100-05','verlauf VerlaufView.jsx:60-75','Revue 47 verlauf','MAJEUR : 11 domaines du Verlauf affichés en clé brute, filtre en double')
+a('P100-06','lib hartNeuLaden.js:26-38 (+ components FaulerBildschirm.jsx, déjà corrigé)','Revue 50 lib','BLOQUANT : hors ligne, « Neu laden » vide les caches, l’app ne se rouvre plus',H+' (priorité)')
+a('P100-07','lib startWache.js:43 (= P010-1 ?)','Revue 50 lib','BLOQUANT : hors ligne, la session est effacée au bout de 8 s à la réouverture',H+' (priorité)')
+a('P100-08','lib profil-laden.js:143-147 + src/AuthGate.jsx:891, 980','Revue 50 lib','mineur : Abmelden dans un onglet = « Sitzung abgelaufen » dans l’autre')
+a('P100-09','lib konsequenzen.js:144-151','Revue 50 lib','mineur : UUID entier dans le Verlauf')
+a('P100-10','lib globalSuche.js:146-151','Revue 50 lib','mineur : Ctrl K ne trouve ni Papierkorb ni Passwort')
+a('P100-11','App.jsx:3606','Lot C','mineur : refus du mot de passe en anglais brut')
+R['100'].update(etat='FINI',tete='c76cecc127',res='11 points dont 2 BLOQUANTS hors ligne (session effacée ; « Neu laden » vide les caches) ; 27 rouges voulus ; rapport docs/PARCOURS-1111/100.md',etape='routées 00:39Z ; ARCHIVÉE 00:39Z (avenant 12)')
+N['tete'].append('BLOQUANTS OUVERTS : P100-07 (src/lib/startWache.js:43, session effacée hors ligne) et P100-06 (src/lib/hartNeuLaden.js:26-38, caches vidés hors ligne) → Revue 50 lib, priorité, 00:39Z')
+N['divers'].append('CHARGE : Revue 50 lib porte maintenant 16 fautes du groupe 7 (P072-2, P078-F3 planung, P081-2, P082-3 = P085-2, P085-6, P083-F1/F2/F5, P084-05, P091-2, P100-02/06/07/08/09/10) en plus de celles des autres groupes — une fenêtre « Correctifs lib 2 » serait utile dès que les machines le permettent (je n’en crée pas : avenant 11).')

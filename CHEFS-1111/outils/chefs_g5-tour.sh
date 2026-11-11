@@ -1,0 +1,8 @@
+#!/bin/bash
+# un passage économe : attend $1 s, rescane les branches propriétaires, montre les commits NEUFS qui citent une faute P0xx
+cd "$(dirname "$0")"; S=$(date +%s); until [ $(date +%s) -ge $((S+$1)) ]; do sleep 20; done
+./g5-git.sh | sort > g5-git.new; comm -13 g5-git.old g5-git.new | cut -c1-190 | head -40; cp g5-git.new g5-git.old
+cd /home/user/josan-app; echo "-- rev-lib (tête) :"; git log --format="%h %s" -2 origin/a/rev-lib-1111 | cut -c1-150; echo "-- startWache/storage touchés par rev-lib :"; git log --format="%h %s" origin/claude/coord-trains-27-28-pamhni..origin/a/rev-lib-1111 -- src/lib/startWache.js src/lib/storage.js | cut -c1-150; date -u +%H:%MZ
+echo "-- parcours 021-070 vivants (branche, tête, rapport présent 1/0) :"; for n in $(git ls-remote --heads origin 'refs/heads/a/parcours-0*' | sed 's#.*a/parcours-##; s#-1111##' | awk '$1>=21 && $1<=70' | grep -v -E "^(027|029|030|033|036|056|059|031|035|028|032|034|042|044|049|054|055|057|064|046|050|058|061|062|063|065|066|067|069|070|053)$"); do git fetch -q origin a/parcours-$n-1111 2>/dev/null; echo "$n $(git log --format='%h %s' -1 origin/a/parcours-$n-1111 | cut -c1-110) | rapport=$(git ls-tree --name-only origin/a/parcours-$n-1111 docs/PARCOURS-1111/ 2>/dev/null | grep -c $n.md)"; done
+echo "-- questions des autres chefs :"; grep -n -E "QUESTION AU GROUPE [56]" "$OLDPWD"/groupe-[12347].md | cut -c1-300
+echo "-- fix-lib / fix-planmerge :"; git fetch -q origin a/fix-lib-1111 a/fix-planmerge-1111 2>/dev/null; git log --format="%h %s" -8 origin/a/fix-lib-1111 | grep -E "P0[0-9]{2}" 2>/dev/null | cut -c1-160

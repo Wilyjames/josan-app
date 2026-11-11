@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:42Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:43Z
 
 **a. Prod** : coord/train-ecrans-5 = `ac82d59cc9`. index-CWKZGTeb.js, 133 fichiers, staging + prod (3 URL à 200), déployé le 11.11 vers 00:40Z = TRAIN 29 (tête ac82d59cc9).
 
@@ -563,6 +563,8 @@ Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 50/50 · parco
 - **POUR WILFRID, relevé au 10.11 23:58Z (rien n'est basculé ni posé)** : (1) Wirtschaftsbuch = Kosten de l'écran (train 29, renversable) ; (2) seuil de vraisemblance des heures Ist, 14 h proposées (P092-2) ; (3) fuite P009-03 = P010-2 : notes ★ (taux ?) des collègues dans la part serveur du Mitarbeiter — migration + interrupteur (lot L) ; (4) interrupteur e16_01 (Mitarbeiter lit tout state:dokumente) ; (5) statut LN « digital » (P002-4) ; (6) le Teamleiter décide-t-il Gespräche / « sonstige » (S30 contre ordre du 24.10) ; (7) Urlaub/Krank accordé posé par la Zeiterfassung sans urlaubkonto (P015-F4) ; (8) règle de paie « 15:75 » (P031-F2, livrée AUS) ; (9) migrations material (P004) ; (10) schreiben.verwaltung pour le Teamleiter (P019) ; (11) abschluss : le dépôt refuse-t-il le mois courant (revient sur Q15) ; (12) « Ganze Woche abgelehnt/bestätigt » change des Schichten déjà travaillées ; (13) datencenter R3 : voiler « Pflicht offen » = cacher à un profil ; (14) fahrgemeinschaft F5 : nettoyer des adresses enregistrées ; (15) anforderungen D2 : fermeture automatique, derrière AUS ; (16) einsatzsteuerung F12 : lecture seule en prod (la session du coordinateur ne peut pas lire la prod) ; (17) chat D3 : fonction serveur 20261111208000-208300 ; (18) P082-1 : retirer à Material/Kraftstoff/Fuhrpark l'écriture de state:ist/wa/conf/conf2/durchfuehrung/anwesen (ln_manager perdrait state:wa) ; (19) P082 : lecture de state:ln/state:wa par tous les profils Dispo ; (20) P082-3 : Anträge d'autrui dans la recherche, derrière AUS ; (21) audit 44 todo D1 : borner « Meine Aufgaben » par Abteilung cacherait à un profil. « Link kopieren » : décision du 05.11, ne pas rouvrir.
 - Dette de banc : bancs DATÉS (dépendent du jour réel) — hotfix-0611 ×2 corrigés le 10.11 ; s1-waechter-uhr-ticken-t23 à confirmer ; scripts/r33/boot-bank/welt.mjs:99-106 compte la semaine en 7×86 400 000 ms (lundis faux après le 25.10 sous TZ Berlin, lot H).
 - **11.11 00:25Z — ordre de Wilfrid : « Sur chaque décision ouverte, tu dois trancher. »** Les 35 points sont tranchés dans `CHEFS-1111/DECISIONS-1111.md` (remplace la liste « POUR WILFRID » ci-dessus). Restent des GESTES de Wilfrid : migrations en prod (sa phrase), interrupteurs en prod, suppression/réécriture de données.
+
+**RENDU À A — 11.11 01:43Z UTC** (signal de Wilfrid : « donne tout à A »). Le coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd est arrêté : aucun train, déploiement, migration ni message après cette ligne. Tout est dans CHEFS-1111/REPRISE-PAR-A-1111.md.
 <!-- STATUT-FIN -->
 
 ## TRAIN 27+28 DÉPLOYÉ — 10.11.2026, 23:27 (coordinateur session_01UVC4SsMGAjbDYWFiz6cwMd)

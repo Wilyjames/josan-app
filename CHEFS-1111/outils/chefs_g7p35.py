@@ -1,0 +1,27 @@
+F=S['fautes']; N=S['notes']; R=S['rows']; H='ENVOYÉE 00:59Z'
+def a(k,par,dom,dest,desc,e=H): F[k]=['parcours '+par,dom,dest,e,desc]
+a('P075-1','075','verwaltung VerwaltungBereich.jsx:1934, 1781-1790','Correctifs verwaltung','MAJEUR : Vorlage envoyée au serveur avant le refus (fichier orphelin)')
+a('P075-2','075','App.jsx:13146, 13599 + antraege logic.js:945','Lot C + Correctifs antraege','MAJEUR : Krankmeldung masquée affichée « Urlaub », décision vide')
+a('P075-3','075','App.jsx:13504, 13314','Lot C','MAJEUR : « Abwesenheit erfassen » par le QM : rien à l’écran, exception non rattrapée')
+a('P075-4','075 (= P071-3, vu aussi par 080)','App.jsx:5683 + smart startTag.js:132','Lot C','mineur : Lage « Anträge entscheiden » pour un profil qui ne décide rien',H+' — sans doute couverte par 103f4a6a71 ; TRANCHÉ sinon : « Anträge offen » sans verbe')
+a('P075-5','075','antraege SonstigeAntraegeBereich.jsx:448-451','Correctifs antraege','mineur : 403 ma_status_lesen à chaque ouverture',H+' — sans doute couverte par 7aff8b7675')
+a('P088-1','088','dokumentation repository.js:994-1111 (+ lib storage.js:491)','Revue 13 dokumentation','MAJEUR : hors ligne, 35 s sans un mot puis une pièce « gültig »')
+a('P097-1','097','dispoteam KommTeam.jsx:1181, 74','Revue 12 dispoteam','MAJEUR : brouillon perdu en changeant de chat (TRANCHÉ : gardé en mémoire)')
+a('P097-2','097 (= P077-2)','dispoteam KommTeam.jsx:931, 441','Revue 12 dispoteam','MAJEUR : Retour quitte Team au téléphone','déjà corrigée (rev-dispoteam 9 @11c9a7ccc3) — banc 097 à reprendre, demandé 00:59Z')
+a('P097-3','097','lib aktionen.js:185','Revue 50 lib','mineur : « fällig in 0 Tag(en) »')
+a('P097-4','097','notifications repository.js:2303-2309','Revue 34 notifications','MAJEUR : le même fait compté deux fois dans la cloche (TRANCHÉ : correction centrale faecherBasis)')
+a('P097-5','097','dispoteam KommTeam.jsx:236','Revue 12 dispoteam','mineur : trois toasts « Nachricht eingeben » sur Entrée vide')
+a('P099-01','099','fahrgemeinschaft repository.js:287, FahrgemeinschaftBereich.jsx:421','Revue 17 fahrgemeinschaft','MAJEUR : Mitfahrer sans nom inscrit, une place en moins')
+a('P099-02','099','fuhrpark FuhrparkBereich.jsx:951, 977','Revue 18 fuhrpark','MAJEUR : formulaire du permis hors écran au téléphone')
+a('P099-03','099','fuhrpark FuhrparkBereich.jsx:956','Revue 18 fuhrpark','MAJEUR : permis enregistré sans numéro, « gespeichert »')
+a('P099-04','099','lib funktionen.js:164, 136 + App.jsx:19021','Revue 50 lib + Lot C','MAJEUR : deux Funktionen de même code, la première perdue')
+a('P099-05','099','fuhrpark logic.js:315','Revue 18 fuhrpark','mineur : même Kennzeichen accepté deux fois')
+a('P099-06','099','unterkunft UnterkunftEntscheidung.jsx:1455','Revue 46 unterkunft','mineur : « 5.5 l/100 km »')
+a('P099-07','099','fahrgemeinschaft FahrgemeinschaftBereich.jsx:384','Revue 17 fahrgemeinschaft','mineur : « 1 Platz/Plätze frei »')
+a('P099-08','099','fuhrpark FuhrparkBereich.jsx:956','Revue 18 fuhrpark','mineur : permis écrit sans contrôleur')
+for k,t,r in (('075','889dee2ddc','5 fautes QM Anträge/Abwesenheit (3 majeures)'),('088','51dbb188fb','1 majeure dokumentation (hors ligne)'),('097','29df71616c','5 fautes Team/cloche (3 majeures) ; 2 questions tranchées'),('099','085608be65','8 fautes Fuhrpark/Fahrgemeinschaft/Stammdaten (4 majeures)')):
+    R[k].update(etat='FINI',tete=t,res=r+f' ; rapport docs/PARCOURS-1111/{k}.md',etape='routées 00:59Z ; ARCHIVÉE 00:59Z (avenant 12)')
+R['080'].update(etat='TRAVAILLE',res='WIP ab15bb7969 : Lage ordonne « Anträge entscheiden » en lecture seule ; 403 ma_status_lesen')
+R['094'].update(res='WIP c5eacc2ff4 : Rückgabe « 2,5 » m rentre 25')
+R['098'].update(res='WIP : chercher le nom complet cache la Lohnabrechnung')
+N['divers'][3]='Sans machine (relanceur unique) : 090 seule. Encore au travail : 080, 094, 098.'

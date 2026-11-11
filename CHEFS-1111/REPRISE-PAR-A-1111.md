@@ -76,3 +76,7 @@ Pas de secret ni de jeton dans un commit ou un message ; pas d'identifiant de mo
 - Si les têtes « +n » sont vertes.
 - Si chaque faute « CORRIGÉE » l'est vraiment.
 - Si les fenêtres resteront arrêtées : elles ont dit « je m'arrête » ; relis la tête d'une branche avant de la fondre.
+
+## 10. REMISE
+Signal de Wilfrid reçu le 11.11 à 01:43Z : « donne tout à A ». Le coordinateur s'arrête : plus de train, plus de déploiement, plus de migration, plus de message aux fenêtres. Outils du coordinateur et des chefs : CHEFS-1111/outils/ (aucun secret ; les scripts des chefs appellent mes sessions et ne servent à A que de modèle).
+RENDU À A — 11.11 01:43Z UTC
