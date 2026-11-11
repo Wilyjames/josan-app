@@ -153,7 +153,7 @@ La relève (session ouverte ~09:50Z) n'a RIEN modifié dans le code : arrêt re�
 ## REPRISE M2 (11.11, ~12:00Z) — M1.c-zeit continue au point d'arrêt §9
 
 ### Fait
-- `git merge origin/coord/train-ecrans-5` (fddbebab1e, train 30 + 30b) : zeitbefund → 0e840a0 (merge propre), abwesenheit → 12fb484bd1 (merge propre). Aucun rebase.
+- `git merge origin/coord/train-ecrans-5` (fddbebab1e, train 30 + 30b) : zeitbefund → 43b8301ad0 (merge propre), abwesenheit → 12fb484bd1 (merge propre). Aucun rebase.
 - P022-1/2/3 : corrections déjà posées (609b7bfd6 + WIP 58a8a92199). Bancs `.rouge` du parcours 022 (origin/a/parcours-022-1111) joués TELS QUELS sur la tête fusionnée (copie temporaire, non commitée) + copies du module : 6 fichiers / 22 tests verts.
 - Nombre de lignes épinglé intact : Zeiterfassung.jsx 1759, repository.js 1467.
 
