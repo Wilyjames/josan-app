@@ -4983,7 +4983,7 @@ function Dispo(props){
     sache:fadenSache});
   // N3 : les décisions de la file du profil, telles que la loupe les lit.
   const sucheEntscheidungen=useMemo(()=>{if(!sucheOpen||!menueWelt)return null;
-    try{return entscheidungenFuer(drole,menueWelt).filter(Boolean).map(e=>({id:e.id,titel:tt(e.text),
+    try{return entscheidungenFuer(drole,menueWelt).filter(Boolean).map(e=>({id:e.id,nichtGemessen:!!e.nichtGemessen,titel:tt(e.text),
       sub:[e.baustelle,e.tag||(e.wochentag?tt(e.wochentag):"")].filter(Boolean).join(" · ")}));}
     catch{return null;}},[sucheOpen,menueWelt,drole]);
   const fadenGeste=(t)=>{if(!t)return;
