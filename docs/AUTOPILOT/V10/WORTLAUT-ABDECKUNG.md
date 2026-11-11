@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-11-11 16:50.
+Compile le 2026-11-11 16:58.
 
 ## Le compte
 
@@ -296,7 +296,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 124 | LE TRANSFERT DANS LE RETOUR GROUPÉ, ET LA CASCADE QUI AGIT. | code+dossier | R11 | 1 | R11 |
 | 125 | LE CONCEPT D'OPTIMISATION EST COUVERT — §7, §9.4, §12. | Revier seul | R20 | 0 | — |
 | 126 | §12 EST À L'ÉCRAN — ET LE VERLAUF DIT ENFIN LES CONSÉQUENCES. | Revier seul | R22 | 0 | — |
-| 127 | §14.3 — LE CONFLIT DE VERSION SE DIT EN CLAIR, ET NE SE PERD | code | R26 | 1 | — |
+| 127 | §14.3 — LE CONFLIT DE VERSION SE DIT EN CLAIR, ET NE SE PERD | code | R26 | 2 | — |
 | 128 | LA REVUE QUE JE DEVAIS ET QUE J'AVAIS OUBLIÉE. | Revier seul | METHODE-v10 | 0 | — |
 | 129 | LES DOUZE POINTS SANS ÉCRAN SONT BRANCHÉS. | code | R20 | 1 | — |
 | 130 | CE QUI EST OUVERT DOIT S'OUVRIR. | Revier seul | R17 | 0 | — |
