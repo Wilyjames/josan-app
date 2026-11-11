@@ -63,3 +63,17 @@ describe("REV-ZB-19 · Durchführung", () => {
     expect((await durch()).st).toBe("durchgefuehrt");
   });
 });
+
+describe("REV-ZB-19 · Ist « Speichern »", () => {
+  const ist = async () => Object.values((await sGet("state:ist", {})) || {}).filter(Boolean)[0] || null;
+  it("case vide à l'écran, un autre a saisi 07:00–17:00 entre-temps : refus, sa saisie reste", async () => {
+    await zeitbefundRepository.istSetzen({ ...BASIS, von: "07:00", bis: "17:00", akteur: "A (erfunden)" });
+    await expect(zeitbefundRepository.istSetzen({ ...BASIS, von: "07:00", bis: "15:00", akteur: "B (erfunden)", erwartet: { von: "", bis: "", pause: null } }))
+      .rejects.toThrow(/inzwischen geändert/);
+    expect((await ist()).bis).toBe("17:00");
+  });
+  it("témoin : case vide vue, case vide en magasin — la saisie passe", async () => {
+    await zeitbefundRepository.istSetzen({ ...BASIS, von: "07:00", bis: "15:00", akteur: "B (erfunden)", erwartet: { von: "", bis: "", pause: null } });
+    expect((await ist()).bis).toBe("15:00");
+  });
+});

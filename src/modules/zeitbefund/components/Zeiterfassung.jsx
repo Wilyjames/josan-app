@@ -372,7 +372,7 @@ export default function Zeiterfassung({
       ort: z.ort, von, bis, pause: z.ist ? z.ist.pause : null,
       abgleich: abgleichBeimSpeichern(z.ist, von, bis, z.plan),   // ZF-04 : le plan dit s'il y a quelque chose à trancher
       planNetto: z.plan ? z.plan.netto : null,
-      akteur, rolle: drole, kanal: regel.kanal, langBestaetigt: !!rueckfrage, grund: spaet.grund });
+      akteur, rolle: drole, kanal: regel.kanal, langBestaetigt: !!rueckfrage, erwartet: { von: (z.ist && z.ist.von) || "", bis: (z.ist && z.ist.bis) || "", pause: (z.ist && z.ist.pause) ?? null }, grund: spaet.grund });   // REV-ZB-19 : la case que l'écran voyait — un autre a écrit depuis : refus dit
     sage(tt("Gespeichert."));
   });
 
