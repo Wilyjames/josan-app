@@ -25,7 +25,8 @@ const APP = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "u
 function hinweis() {
   const z = APP.find((l) => l.includes('limited&&darfEntscheiden("krank")&&<div className="hint"'));
   expect(z, "la ligne du Hinweis de l'Einsatzleitung existe").toBeTruthy();
-  return /tt\("([^"]+)"\)/.exec(z)[1];
+  const m = /tt\("([^"]+)"\)/.exec(z) || /className="hint"[^>]*>([^<{]+)</.exec(z);   // avec ou sans tt()
+  return m[1];
 }
 
 describe("P025-F1 · le Hinweis de l'Einsatzleitung dit ce qu'elle décide", () => {
