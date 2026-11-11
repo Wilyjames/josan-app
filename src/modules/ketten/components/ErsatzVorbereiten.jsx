@@ -49,7 +49,7 @@ import { KETTEN_KANDIDAT_ANKER } from "../anker.js";
 import {
   SCHRITT_WORT, WIRKUNG_WORT, UNUMKEHRBAR_WORT, STAND_WORT, STAND_FARBE,
   SICHTBAR_WORT, SICHTBAR_FARBE, VERFUEGBAR_WORT, VERFUEGBAR_FARBE,
-  QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, fehlerText,
+  QUELLE_WORT, QUELLE_UNGELESEN, SCHIRM_WORT, fehlerText, TUER_WORT, BEREICH_WORT, GESPERRT_WORT, VORBEDINGUNG_WORT,
 } from "../wortlaut.js";
 
 /** Le mot d'un code, ou le code lui-même quand la table ne le connaît pas. Un
@@ -175,7 +175,7 @@ export default function ErsatzVorbereiten({
             <span className="kf-chip blau">{kandidaten.gesperrt.anzahl}</span>
           </div>
           {Object.entries(kandidaten.gesperrt.nachCode || {}).map(([code, n]) => (
-            <div key={code} className="kf-item-g">{code} · {n}</div>))}
+            <div key={code} className="kf-item-g">{wort(GESPERRT_WORT, code)} · {n}</div>))}
         </div>)}
 
       {/* ── LA PRÉVISUALISATION : LES ÉTAPES, LEURS EFFETS, LES DROITS, LES
@@ -201,7 +201,7 @@ export default function ErsatzVorbereiten({
                 <div className="kf-item-g">{wort(WIRKUNG_WORT, s.wirkung)}</div>
                 {/* LA PORTE ET LE DOMAINE : l'autorisation nécessaire, nommée. */}
                 <div className="kf-item-g">
-                  {tt(SCHIRM_WORT.tor)}: {s.tor} · {s.bereich}
+                  {tt(SCHIRM_WORT.tor)}: {wort(TUER_WORT, s.tor)} · {wort(BEREICH_WORT, s.bereich)}
                   {s.darf === false ? " · " + tt(SCHIRM_WORT.ohneRecht) : ""}
                 </div>
                 {!!s.zielTor && (
@@ -210,7 +210,7 @@ export default function ErsatzVorbereiten({
                         traduite et marquée, jamais confondue avec une porte. */}
                     {tt(SCHIRM_WORT.zielTor)}: {s.zielTor === OHNE_TUER
                       ? <span className="kf-chip orange" data-anker="kette.ohne-tuer">{tt(OHNE_TUER)}</span>
-                      : s.zielTor}
+                      : wort(TUER_WORT, s.zielTor)}
                     {/* 02.10.2026 · le NOM du profil, pas son code (« unterkunft »
                         s affichait tel quel), et chacun des porteurs. */}
                     {s.traeger ? " · " + tt(SCHIRM_WORT.traeger) + ": "
@@ -236,7 +236,7 @@ export default function ErsatzVorbereiten({
                   <div className="kf-item-g">{tt(fehlerText(st.refus))}</div>)}
                 {!!(st && st.refus && Array.isArray(st.refus.ungelesen) && st.refus.ungelesen.length) && (
                   <div className="kf-item-g">
-                    {tt(SCHIRM_WORT.vorbedingung)}: {st.refus.ungelesen.join(" · ")}
+                    {tt(SCHIRM_WORT.vorbedingung)}: {st.refus.ungelesen.map((c) => wort(VORBEDINGUNG_WORT, c)).join(" · ")}
                   </div>)}
                 {/* LES GESTES. Aucun n'est posé sans son effet (S38), et
                     « Zurückziehen » n'apparaît que là où la porte est
