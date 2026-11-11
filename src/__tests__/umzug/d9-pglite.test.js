@@ -581,7 +581,10 @@ describe("UMZUG D9 · jede Domäne ihre Zeile (KERN kv_zeilen_setzen + d9_index_
       await q("insert into auth.users (id, email) values ($1, 'd9-ma@umzug.test')", [MA_UID]);
       await q("insert into public.profiles (id, email, role, mitarbeiter_id, name) values ($1, 'd9-ma@umzug.test', 'mitarbeiter', 'd9-ma-1', 'D9 Leser')", [MA_UID]);
     }
-    expect(await q("select cmd, qual from pg_policies where tablename = 'rest_kv_eintraege'")).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+    // train 32b (A.mig) : une seule policy qui OUVRE, la lecture par app_state_lesbar ; une RESTRICTIVE ne peut que fermer —
+    // seule admise : konto_gueltig_sperre (S-DROITS-01, 20261111424000 ; retirée par 424010 tant que la porte e42_40 est AUS).
+    expect(await q("select cmd, qual from pg_policies where tablename = 'rest_kv_eintraege' and permissive = 'PERMISSIVE'")).toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+    expect((await q("select policyname from pg_policies where tablename = 'rest_kv_eintraege' and permissive <> 'PERMISSIVE'")).map((r) => r.policyname).filter((n) => n !== "konto_gueltig_sperre")).toEqual([]);
     const sicht = await maSicht();
     for (const d of Object.keys(SIEBEN)) expect(sicht[d].alle, d + " : Zeilen da (NEUE SPIEGEL)").toBeGreaterThan(0);
     // Die Policy erfindet kein eigenes Recht : sie folgt app_state_lesbar(quelle),

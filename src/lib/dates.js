@@ -468,9 +468,27 @@ export function berlinInstant(jahr,monat,tag,stunde=0,minute=0,sekunde=0,ms=0){
 export function berlinTageDiff(von,bis){const a=berlinTag(von),b=berlinTag(bis);
   if(!a||!b)return null;
   return Math.round((Date.parse(`${b}T00:00:00Z`)-Date.parse(`${a}T00:00:00Z`))/86400000);}
-export function berlinDatum(iso){const de=/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(iso==null?"":iso).trim());if(de){const t=+de[1],m=+de[2],x=new Date(+de[3],m-1,t,12);return x.getMonth()===m-1&&x.getDate()===t?`${de[1].padStart(2,"0")}.${de[2].padStart(2,"0")}.${de[3]}`:"—";}const d=revDate(iso);   // revue 11.11 (F34) : « 05.10.2026 » est le 5 octobre, jamais lu MM.JJ
+// revue 11.11 (F34 + suite l-f19) — UNE DATE ÉCRITE À L'ALLEMANDE SE LIT JOUR.MOIS.
+// `new Date("05.10.2026")` lit MM.JJ (le 10 mai) et rend Invalid Date dès que le
+// jour dépasse 12. `berlinDatum` et `berlinZeit` AFFICHENT : elles lisent donc
+// « JJ.MM.AAAA », « J.M.AA » et « JJ.MM.AAAA HH:MM » comme la maison les écrit.
+// Une date impossible (31.02.) rend « — ». Un jour écrit seul n'a pas d'heure :
+// `berlinZeit` ne lui en invente pas (avant : « 02:00 », le décalage de Berlin).
+// Banc : src/__tests__/rev-lib-1111/berlin-datum-de.test.js
+const DE_DATUM_RE=/^(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})(?:[ ,T]+(\d{1,2}):(\d{2})(?::\d{2})?(?:\s*Uhr)?)?$/;
+const ISO_NUR_TAG_RE=/^(\d{4})-(\d{2})-(\d{2})$/;
+/** `{tag,zeit}` (textes prêts à afficher) pour une date allemande ; `false` si
+ *  elle en a la forme mais n'existe pas ; `null` si ce n'est pas une date allemande. */
+function deDatumText(x){if(typeof x!=="string")return null;const de=DE_DATUM_RE.exec(x.trim());if(!de)return null;
+  const t=+de[1],m=+de[2],j=de[3].length===2?2000+(+de[3]):+de[3],pruef=new Date(Date.UTC(j,m-1,t));
+  if(pruef.getUTCFullYear()!==j||pruef.getUTCMonth()!==m-1||pruef.getUTCDate()!==t)return false;
+  const hatZeit=de[4]!==undefined,h=hatZeit?+de[4]:0,mi=hatZeit?+de[5]:0;if(h>23||mi>59)return false;
+  return {tag:`${ZWEI[t]}.${ZWEI[m]}.${j}`,zeit:hatZeit?`${ZWEI[h]}:${ZWEI[mi]}`:""};}
+export function berlinDatum(iso){const de=deDatumText(iso);if(de!==null)return de?de.tag:"—";const d=revDate(iso);
   return d?datumsFormat("de-DE","berlinDatum",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}).format(d):"—";}
-export function berlinZeit(iso){const d=revDate(iso);
+export function berlinZeit(iso){const de=deDatumText(iso);if(de!==null)return de?(de.zeit?`${de.tag}, ${de.zeit}`:de.tag):"—";
+  if(typeof iso==="string"&&ISO_NUR_TAG_RE.test(iso.trim()))return berlinDatum(iso.trim());
+  const d=revDate(iso);
   return d?datumsFormat("de-DE","berlinZeit",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}).format(d):"—";}
 // 03.09 (banc zeit-datumsautoritaet ④) — la clé du mois n'avait aucune serrure. Une
 // Date invalide rendait « NaN-NaN » : App.jsx l.4906 en fait une ENTRÉE DE MENU,

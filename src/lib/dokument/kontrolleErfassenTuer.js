@@ -20,7 +20,7 @@
 //  mit derselben Refus-Form und derselben Spur (`zugriffVerweigert`).
 // ============================================================
 import { normDokument, refus, Z_UNTERSCHRIEBEN, Z_ARCHIVIERT } from "./objekt.js";
-import { freigabeZuruecknehmen } from "./vertrauen.js";
+import { freigabeZuruecknehmen, istUnterwegs } from "./vertrauen.js";
 import { darfSchreiben, schreibRechteAktuell, istProfil, DROLE_LABEL, SCHREIB_BEREICHE } from "../roles.js";
 import { verlaufAkteur, zugriffVerweigert, akteurPerson } from "../verlauf.js";
 import { tt } from "../../i18n.js";
@@ -56,6 +56,29 @@ export async function kontrolleErfassenTuer(dokument, { von = null } = {}, { lie
     return { refus: refus("keine_kontrolle", { text: "Diese Erfassung gilt nur für die Baustellenkontrolle." }) };
   }
   if (alt.zustand === Z_UNTERSCHRIEBEN || alt.zustand === Z_ARCHIVIERT) return { refus: refus("eingefroren", { zustand: alt.zustand }) };
+  // ------------------------------------------------------------
+  //  l-revue-b (11.11.2026) — ET LE BOGEN DÉJÀ PARTI.
+  //
+  //  Cette porte refusait le Bogen SIGNÉ et le Bogen CLOS, et son en-tête
+  //  promet : « es braucht eine neue Version ». Elle ne regardait pas le Bogen
+  //  PARTI — ni la marque de distribution (`versenden`, `teilen`), ni l'état
+  //  `gesendet`, que « Als gesendet markieren » pose pour « ein Dokument, das
+  //  außerhalb der App verschickt wurde (E-Mail, Papier) ». La saisie d'un
+  //  Bogen envoyé au client et pas encore signé se réécrivait donc EN PLACE,
+  //  sous le même numéro de version : la feuille que le client a en main et
+  //  celle que la maison garde divergeaient. §6.1 l'interdit mot pour mot, et
+  //  c'est la même faute que n°39 corrige dans `korrigieren` — par une AUTRE
+  //  porte, d'où la règle à UN corps (`vertrauen.js#istUnterwegs`).
+  //
+  //  POURQUOI UN REFUS ET PAS UNE VERSION. `korrigieren` sait tirer la version
+  //  suivante ; cette porte-ci n'a aucun chemin de version, et lui en
+  //  inventer un ferait une porte neuve — ce n'est pas une correction. Elle
+  //  refuse donc NOMMÉE, avec la phrase que son en-tête donne déjà aux deux
+  //  autres cas, et sous son propre code : le Bogen n'est pas CLOS, il est
+  //  PARTI, et l'écran doit envoyer vers une version neuve, pas vers une
+  //  autorisation.
+  // ------------------------------------------------------------
+  if (istUnterwegs(alt)) return { refus: refus("schon_unterwegs", { zustand: alt.zustand, verteilt: !!alt.verteilt }) };
   const altNorm = normDokument(alt);
   if (altNorm && altNorm.unterschriften.length) {
     return { refus: refus("inhalt_unterschrieben", { unterschriften: altNorm.unterschriften.length }) };
