@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 
 vi.mock("../../../lib/woche.js", async (orig) => {
   const m = await orig();
-  const aus = (data) => (data && data.__einsaetze) || []; return { ...m, allEinsaetze: aus, allEinsaetzeGemerkt: aus };   // PR-lohn-l-01 : lohnEinsaetzeAus lit par allEinsaetzeGemerkt (même contrat, cache du 03.11)
+  return { ...m, allEinsaetze: (data) => (data && data.__einsaetze) || [] };
 });
 
 import { berechneLohnMonat } from "../logic.js";
