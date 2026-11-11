@@ -1,5 +1,29 @@
 # RELANCEUR UNIQUE — relevé (en tête, le plus récent)
 
+## 00:26Z — 2e relanceur
+Compte : démarrées 7 (Parcours ; + lots D et M) / encore PENDING 34 / refusées 12
+- Lots : B FINI ; G RUNNING ; D et M relancés et DÉMARRÉS (00:15Z).
+- Parcours démarrés depuis 00:15Z : 098, 075, 065, 058, 057, 055, 049.
+- Refusés (à renvoyer) : 068, 064, 060, 059, 056, 054, 053, 052, 051, 048, 047, 045.
+- Envoyés, non vérifiés : 044, 043, 042, 041, 040.
+- Pas encore tentés : 039,038,037,036,035,034,033,032,030,029,028,026,025,024,023,022,021.
+- Débit : 7 Parcours + 2 lots en 12 min, en baisse (1 sur 4 au dernier lot).
+
+---
+
+
+## 00:22Z — relève (2e relanceur)
+Compte : démarrées 5 (Parcours, + lots D et M relancés) / encore PENDING 36 / refusées 5
+- Lots : B travaillait à 00:14Z (FINI selon la coordinatrice, rien envoyé) ; G RUNNING, rien envoyé ; D et M étaient arrêtés sans machine (rate_limited 23:26Z) -> message « Reprends » envoyé 00:14:30 / 00:15:00Z, tous deux DÉMARRÉS (env log vide à 00:18Z).
+- Parcours démarrés depuis 00:15Z : 098, 075, 065, 058, 057.
+- Refusés (à renvoyer en fin de tour) : 068, 064, 060, 059, 056.
+- Envoyés, pas encore vérifiés : 055, 054, 053, 052, 051.
+- Pas encore tentés : 049,048,047,045,044,043,042,041,040,039,038,037,036,035,034,033,032,030,029,028,026,025,024,023,022,021.
+- Débit : ~1 acceptée sur 2 à 21-28 s d écart.
+
+---
+
+
 ## 00:13Z — FIN DU RELANCEUR (contexte presque plein)
 Compte : démarrées 28 / encore PENDING 41 / refusées à la dernière rafale 5
 - Démarrées 23:38-00:13Z : Correctifs G3, Wagon 3.1, les 20 Revues (09,12,16,18,19,20,21,22,25,26,27,28,29,30,36,37,38,39,44,45), Parcours 063, 080, 088, 094, 097, 099.
