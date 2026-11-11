@@ -8,6 +8,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { fuhrparkRepository, fuhrparkBackend, seedeDemoFuhrpark, FUHRPARK_KEY } from "../repository.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { tuevInfo } from "../logic.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";   // BA-05 : la fenêtre de minuit
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -110,7 +111,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
     await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
     await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "M1" });
     await fuhrparkRepository.fuehrerscheinSetzen("m2", { nummer: "B-" + String("m2"), klassen: "B", gueltigBis: "2030-12-31" });
-    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: new Date().toISOString().slice(0, 10), bis: null });
+    await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "M2", von: berlinTag(new Date()), bis: null });
     const u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge[0].mitarbeiterId).toBe("m2");        // nouveau courant
     expect(u.zuordnungen.filter((z) => !z.bis)).toHaveLength(1);
@@ -142,7 +143,7 @@ describe("zuordnungPeriode — Zuordnung par période précise (Wortlaut §126)"
     // Le bis se CALCULE : ecrit en dur ("2026-09-01"), il est passe DERRIERE le von
     // (= aujourd hui) le 2 septembre, et la regle « Bis muss nach Von liegen » a
     // refuse a juste titre. Le test etait faux, pas la regle.
-    const morgen = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+    const morgen = berlinTagPlus(berlinTag(new Date()), 1);
     await fuhrparkRepository.zuordnungPeriodeBearbeiten({ id: offen.id, bis: morgen });
     u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen.find((z) => z.id === offen.id).bis).toBeTruthy();

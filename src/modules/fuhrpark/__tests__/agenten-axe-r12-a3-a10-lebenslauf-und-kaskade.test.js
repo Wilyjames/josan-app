@@ -28,8 +28,9 @@ import { MEM, setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { fuhrparkRepository, FUHRPARK_KEY } from "../repository.js";
 import { historieVon, mitarbeiterFuerFahrzeugAm, PANNE_STATUS } from "../logic.js";
+import { berlinTag, berlinTagPlus } from "../../../lib/dates.js";   // BA-05 : la fenêtre de minuit
 
-const tag = (t) => new Date(Date.now() + t * 86400000).toISOString().slice(0, 10);
+const tag = (t) => berlinTagPlus(berlinTag(new Date()), t);   // BA-05 : jour BERLINOIS, comme le dépôt (rouge chaque nuit 23–24 Z en UTC)
 
 const basis = () => ({
   fahrzeuge: [], zuordnungen: [], ereignisse: [], kfzKosten: [], versicherungen: [],
