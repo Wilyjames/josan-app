@@ -23,7 +23,7 @@ Base : prod @3b3815f013 (32e). J'y ai fusionné a/l-zero-1111 @ecf454f730, mon l
 ### 4 · P098-5 = 068-F4 — 85cd730212 (a/l-p098), relu
 - datevPnrVerweigern : `gefahr: false` (pas de 🗑 ni de bouton rouge) ; une liste vide ne plante pas ; « Zur Akte » seulement avec une cible.
 - bueroPlausi.js portait déjà `gefahr: false` en prod : le banc parcours-098/datev-dialog-ohne-muelleimer entre entier, vert. Ancien datevPersonalnr.js : 4 rouges.
-- p068-datev-pnr-kein-loeschdialog : introuvable sur les branches m2/ lues. Le banc p098-5-datev-verweigern-lib (de 85cd730212) couvre la part lib.
+- p068-datev-pnr-kein-loeschdialog (m2/v14-1111) : entré en preuves-1111/…test.js, vert, assertions inchangées.
 
 ### 5 · P008-3 — demoData.js:274
 - `conf:{[wKey(w1.tag,"Dorian Hellmann")]:…}` : la clé que lit la porte (minuscules). Banc preuves-1111/p008-demo-bestaetigung-schluessel : vert ; rouge sur l'ancien demoData.js.
