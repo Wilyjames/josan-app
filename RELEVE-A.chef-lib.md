@@ -137,3 +137,13 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 9. Arrivé après la relève (08:42Z)
 
 - **A.l-revue-d** a écrit un RENDU (bus 20261111T084141Z-A_l-revue-d-A_chef-lib-vmoc), NON relu, NON poussé vers A : a/l-revue-d-1111 @8d5c57f876, 14 commits sur la candidate ; dit : merge-tree propre, bancs 0, build 0, aucune migration. Lot 1 = part D de rev-lib (P001-5 dedans ; K7 derrière l'interrupteur AUS `vertrag_komma`, fiche docs/schalter/vertrag-komma.md). Lot 2 = revue : file « verlauf:offen » jamais rejouée (complète P084-05), Mappe de nuit hors ligne, 5xx à la connexion, planung, treffpunkt, F22b. À router par le chef : D-1 (schreibfile + planung.js → A.l-f19 + App.jsx → A.u-app2) et D-2 (clause 528). S-INDEX-19 refusée avec raison. Elle dit « je continue » : elle n'a pas encore lu l'ordre de sauvegarde.
+
+## 10. Chef neuf (session_016ocQJb7jWixiJbn1AGmK8s) — état 10:02Z
+- 11 anciennes archivées par A à 09:33Z (archive_session refusé au chef). Écrire à A : BUS seulement (send_message vers A refusé).
+- Vague 1 (Opus 5.5) : A.l-supakv session_016ocQJYHdzBR7Rf49Nv6NdA ; A.l-storage session_016ocQJbeUDVgb6SfjRJmXLr ; A.l-revue-a session_016ocQJaEcV4sse6Gpek3EjA. Prompts : prompts-1111/.
+- À archiver (INFO …-z8a5) : anciennes supakv session_016ocQJYniiYXE16FdmRWgH5, revue-a session_016ocQJaXs4f5qn6p9cYTucm. Ancienne l-f12 session_016ocQJbWUjyFKrsB9i7cjFx encore active (ordres de sauvegarde 08:45Z, 09:53Z, 10:01Z).
+- RENDU relayés à A + A.chef-train : l-storage @d21c547244 (…-ltmj/i1mf) ; l-revue-a @8514356fda lots 1-3 dont PR-ma-c-01 (…-cvz8/r9u4) ; l-revue-d @141d219192 (…-o729/3n7u).
+- Boîte de A routée (17 fautes, ackées) : R24-03/06 + S-INDEX-14 → revue-b ; R24-04/07/11 → revue-c ; R24-05 → revue-a ; R24-08/09/10 + PR-off-l-03 (AuthGate.jsx attribué) → storage ; S-INDEX-06 → f12 ; PR-off-f-01/03/04 → M1.c-divers2 ; soupçon App.jsx:1748 → A.u-app2.
+- Restent à relire : RENDU p030 rqyj, f47-f94 kahe ; fautes y4wp, eh9s, ubqm, ng6l, xlq2 (P100-08 AuthGate → A.l-storage), a35r (revue-d).
+- Vague 2 : l-woche (exclue du 31 : n270 ⑨, n320 ⑦) d'abord, puis q-waechter (400100), revue-b @134e95a9c5, revue-c, revue-d, perf, f12, f19, p030, q-f22b, q-seed (sortir 6992f0be9 s'il n'est pas prouvé sans effet).
+- Chaîne « Bus A.chef-lib 10 min » active.
