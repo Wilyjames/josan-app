@@ -211,8 +211,8 @@ export function beifahrerFuer(profil, view, welt, opt = {}) {
   }
   const alle = gleicheZusammen(einzeln);
   const saetze = alle.slice(0, BEIFAHRER_MAX);
-  const grund = saetze.length ? null
-    : (anderswo > 0 ? BEIFAHRER_GRUND.ANDERSWO : BEIFAHRER_GRUND.NICHTS);
+  const grund = saetze.length ? null   // P095-F6 : l'écran montre lui-même `hierOffen` décisions ouvertes ⇒ la bande se tait (le compte « anderswo » reste)
+    : (Number(o.hierOffen) > 0 ? BEIFAHRER_GRUND.KOMPASS_HIER : anderswo > 0 ? BEIFAHRER_GRUND.ANDERSWO : BEIFAHRER_GRUND.NICHTS);
   return { gelesen: true, grund, saetze, weitere: alle.length - saetze.length,
     anderswo, dringend, stumm, kompassAnsicht: ziel };
 }
