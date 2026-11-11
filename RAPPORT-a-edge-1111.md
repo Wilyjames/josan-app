@@ -30,7 +30,7 @@ Les trois points communs du doute sont au §3. Aucun contrôle de droit n'est re
 
 ### 1.4 Droits
 - AJOUTÉ : le refus ci-dessus. RETIRÉ : rien.
-- Tranché (PROTOCOLE §5) : pas d'interrupteur AUS pour ce refus. Raison : Wortlaut du 27.10.2026 (Inhaber, W4, cité dans le fichier : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin ») et par analogie avec `setRole` (BUGS-947 n°24, même refus, déjà en ligne) ; c'est la fermeture d'une élévation de droit, aucun profil ne perd un geste que l'écran lui donne.
+- Tranché (PROTOCOLE §5) : pas d'interrupteur AUS pour ce refus. Raison : par analogie avec la décision de l'Inhaber du 27.10.2026 (W4 : « La modification des droits dans l'app doit être EXCLUSIVEMENT réservée à l'admin ») — elle est citée dans `admin-accounts/index.ts` l.295–297 ; je ne l'ai PAS trouvée mot pour mot dans `docs/ANFORDERUNGEN-WORTLAUT.md` (cherchée le 11.11) — et avec `setRole` (BUGS-947 n°24, même refus, déjà en ligne) ; c'est la fermeture d'une élévation de droit, aucun profil ne perd un geste que l'écran lui donne.
 
 ### 1.5 Variables d'environnement (noms), tables, RPC, migrations
 - Variables : `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_ANON_KEY`, `JOSAN_EINLADUNG_OHNE_MAIL`. Aucune nouvelle dans le diff.
@@ -174,6 +174,9 @@ Fautes vues dans l'outil (décrites, non corrigées — le fichier n'est pas à 
 ## 6. Fautes vues dans `supabase/functions/` (à M2.s-edge, non corrigées)
 - `admin-accounts/index.ts` l.23 : le commentaire « verify_jwt=false (déployée ainsi) » peut être périmé depuis la décision du 05.11 (voir §3 point 3). À confirmer par la lecture d'état, puis à corriger par le propriétaire.
 - Aucune faute de code trouvée dans les deux diffs.
+
+## 6 bis. Ce qui revient au train 32 (relecture entière de REPRISE-PAR-A-1111.md §4 et de AGENTS, ligne A.t32)
+Le lot L (`a/lot-l-sicherheit-1111`) doit être refondu au train 32 après `git revert ca9c91d7b4`. Il change de nouveau les deux fonctions (contre la candidate : admin-accounts +3/−3, notify +30/−1 ; interrupteur `glocke_fremde_fest`, débit de notify, resetPassword, champ leurre) et dépend de ses 17 migrations 111000…111970, posées nulle part. Un passage en prod maintenant sera donc suivi d'un second dossier et d'un second geste pour ces deux mêmes fonctions.
 
 ## 7. Migrations
 Aucune écrite, aucune posée. Dépendance neuve : 20261110110400 (notify), dans le manifeste prod.
