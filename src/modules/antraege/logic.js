@@ -1030,3 +1030,13 @@ export function checkinPlanName(week, ort, maId) {
 
 /** H1 — le mot d'un pointage dans la cloche de correction : « +12′ », « pünktlich », ou « ohne Startzeit » quand rien n'a pu être mesuré. */
 export const checkinWort = (minuten, stufe) => (stufe === "unbekannt" ? "ohne Startzeit" : minuten > 0 ? `+${minuten}′` : "pünktlich");
+
+/** P095-Q1 (11.11.2026) — les ANCIENS « tausch » / « vorschuss » restés dans state:antraege (le formulaire les y
+ *  écrivait avant le module Tausch/Vorschuss ; la liste héritée les exclut, `siehtAltAntrag`). Ceux que ce profil a
+ *  le droit de voir (`sichtbarTyp`, comme les cartes vivantes), non archivés, le plus récent d'abord. Lecture seule. */
+export function altTauschVorschuss(antraege, drole) {
+  if (!drole) return [];
+  return (Array.isArray(antraege) ? antraege : [])
+    .filter((a) => a && a.id && !a.deletedAt && (a.typ === "tausch" || a.typ === "vorschuss") && sichtbarTyp(drole, a.typ))
+    .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
+}
