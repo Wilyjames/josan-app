@@ -660,7 +660,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
           ou appelé directement (tel:/WhatsApp, §16). */}
       {art === "gruppe" && (
         <div className="chat-team-liste">
-          {schicht.teamOhneMich.length
+          {(schicht.teamOhneMich || []).length   /* LOT M (11.11) : une Schicht sans teamOhneMich ne plante plus l'écran (elle dit « Du bist allein … » / la liste vide) */
             ? schicht.teamOhneMich.map((mmb) => {
                 const p = partnerAus(data, mmb.name);
                 return (
