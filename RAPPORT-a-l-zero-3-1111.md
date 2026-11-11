@@ -43,6 +43,12 @@ Base : prod @3b3815f013 (32e). J'y ai fusionné a/l-zero-1111 @ecf454f730, mon l
 Coupée à 58 min (code 124, la suite dépasse la borne de la machine). Build 0.
 Les 15 fichiers rouges vus sont comparés à la prod 32e dans un worktree : rouges IDENTIQUES, test par test. liens ⑦ : liste complète identique (après le point 7).
 
+### 8 · Avant d'allumer suche:rechnungen_nur_recht (demande d'A, …hd2y)
+- (a) La fiche docs/schalter/suche-rechnungen_nur_recht.md est à jour : 060-F3, chemins client, « qui perd quoi ».
+- (b) Requête LECTURE SEULE « qui perd quoi » écrite dans la fiche : rôle, nombre de comptes, menu finanzen/ln (vue + droit couplé, comme ansichtOffen + ANSICHT_BRAUCHT), lecture de state:finanzen, `verliert`, et si les vues sont semées. Aucun geste en staging ni en prod. Syntaxe et résultat vérifiés sur un Postgres 16 local, avec la baseline des droits du dépôt.
+  Liste préalable (baseline 03.11) : einsatzleiter, fahrgemeinschaft, fuhrpark, kraftstoff, lohn, materialwirtschaft, projektmanager, unterkunft, verwaltung ; lohn et projektmanager lisent aujourd'hui les factures manuelles, montant compris.
+- (c) Banc src/__tests__/parcours-040-1111/p040-02-chemins-client.test.js (9 tests). ① Inventaire lu dans la source : un seul appelant (GlobalSearch), monté une fois par App.jsx avec allow = sitzung.menu, MaSearch sans facture, exactement deux portes « Rechnung », chacune gardée. ② Chaque porte, AUS et EIN, pour chaque profil. Garde d'une porte retirée → 2 rouges.
+
 ## Non fait ici
 - P028-1 ② (App.jsx, gehZu muet sur un refus) : chez A.u-app2 (FAUTE …-yizh) / A.chef-uniques (07ed8e405a).
 - P097-3, 020-F1 : questions ouvertes chez M2, je n'y touche pas.
