@@ -327,7 +327,7 @@ function teilVerdikt(p, teil, liste) {
 
   // Puis le contrôle. `geprueft` établit ; `unklar` et `ungeprueft` ouvrent
   // « À vérifier » ; une pièce sans champ de contrôle ne se juge pas dessus.
-  const geprueft = imZeitraum.filter((n) => n.pruefung === undefined || n.pruefung === null
+  const geprueft = imZeitraum.filter((n) => n.pruefung === undefined   // `null` = acceptation INCONNUE (lib/dokument/leser.js) : « À vérifier », jamais un vert
     || txt(n.pruefung) === "geprueft");
   if (!geprueft.length) {
     for (const n of imZeitraum) gruende.push({ id: txt(n.id), grund: NICHT_ZULAESSIG.NICHT_GEPRUEFT });

@@ -15,13 +15,17 @@ const PERSON = { art: "person", id: "ma-muster", name: "Anna Muster" };
 
 afterEach(() => { vi.restoreAllMocks(); });
 
-describe("A4 · une preuve dont le champ de contrôle vaut `null` se juge comme sans champ", () => {
+// REVUE 11.11.2026 : A4 de l'audit ANNULÉ. `pruefung: null` est, dans la maison,
+// l'acceptation INCONNUE (lib/dokument/leser.js : « Le moteur de couverture ne
+// compte JAMAIS une pièce sans acceptation connue ») ; le lire comme « sans
+// champ » faisait un vert. Le banc est réécrit dans l'autre sens, aussi strict.
+describe("A4 (revu) · une preuve dont le champ de contrôle vaut `null` reste « À vérifier »", () => {
   const p = { id: "dokument:person-ma-muster:typ", art: PFLICHT_ART.DOKUMENT, objekt: PERSON,
     umfang: { stichtag: "2026-10-01" }, blockierend: true, nachweisVerlangt: { typId: "typ" } };
 
-  it("`pruefung: null` (colonne absente relue en JSON) couvre comme `pruefung` absent", () => {
+  it("`pruefung: null` (acceptation inconnue) ne couvre pas ; `pruefung` absent couvre comme avant", () => {
     expect(deckungVon(p, [{ id: "d", typId: "typ" }]).ergebnis).toBe(DECKUNG.GEDECKT);
-    expect(deckungVon(p, [{ id: "d", typId: "typ", pruefung: null }]).ergebnis).toBe(DECKUNG.GEDECKT);
+    expect(deckungVon(p, [{ id: "d", typId: "typ", pruefung: null }]).ergebnis).toBe(DECKUNG.ZU_PRUEFEN);
   });
 
   it("TÉMOIN : « ungeprueft » reste « À vérifier »", () => {
