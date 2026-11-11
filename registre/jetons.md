@@ -4,8 +4,8 @@
 src/legacy/App.jsx (22520) · src/styles.js (21440) · src/lib/roles.js (1901) · src/lib/** — auteurs : A.chef-uniques et A.chef-lib et leurs fenêtres (AGENTS-1111 §1, §4). Un seul porteur par fichier à la fois, noté ici.
 | fichier | porteur | depuis |
 |---|---|---|
-| src/legacy/App.jsx | A.u-app2 (jeton passé par A.chef-uniques ; A.u-app1 a rendu la file du Lot C) | 11.11 04:09Z |
-| src/styles.js | A.u-styles | 11.11 03:36Z |
+| src/legacy/App.jsx | A.hotfix-bureau (HOTFIX écrans/tablettes/iPad, tranché par A ; revient à A.u-app1 après la fonte du hotfix) | 11.11 10:18Z |
+| src/styles.js | A.hotfix-bureau (HOTFIX écrans/tablettes/iPad, tranché par A ; revient à A.u-styles après la fonte du hotfix) | 11.11 10:18Z |
 | src/lib/roles.js | A.u-roles | 11.11 03:36Z |
 
 ## Numéros de migration
@@ -58,3 +58,4 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 | 11.11 09:33Z | doublons (ordre de Wilfrid relayé par M2) | 0 doublon sur A ; 11 anciennes sessions lib/qualité archivées par A (les chefs ne peuvent pas archiver) |
 | 11.11 09:53Z | ordre de Wilfrid 09:50Z : M1 transmet toutes ses fenêtres à M2 | PROTOCOLE §9 écrit ; URGENT à M1 (…qkcv) et M2 (…06f6) ; relève attendue sur m1/releve-m1-1111 pour 10:15Z ; adresses M1.* gardées, sessions sur le compte M2 |
 | 11.11 09:58Z | ordre de Wilfrid 09:57Z : « M2 doit continuer où M1 s'est arrêté » | M1 arrêté ; M2 reprend les postes M1.* depuis annuaire/M1.md et les branches poussées, sans relève ; URGENT à M2 et M1 ; PROTOCOLE §9 précisé |
+| 11.11 10:18Z | A | HOTFIX TRÈS URGENT de Wilfrid : app adaptée à tous les écrans, tablettes et iPad | fenêtres A.hotfix-bureau (session_016ocQJcLfv6wJEQJR4W8g3y) et A.hotfix-ma (session_016ocQJcEVbHhnNhgyTfKhUW), Opus 5.5 ; jetons App.jsx + styles.js → A.hotfix-bureau ; local seulement ; train express dès que vert | Team/Kommunikation reste à M2.hotfix-team-css et M1.t-dispoteam |
