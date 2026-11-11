@@ -31,3 +31,10 @@ describe("AB-60 · lohnabzugVorschlagen demande le droit Kraftstoff", () => {
     expect(v).toMatch(/lohnabzugVorschlagen\(\{[^}]*rolle: drole, schreibRechte:/);
   });
 });
+
+describe("AB-60 · le relais du hook porte le droit", () => {
+  it("lohnabzugVorschlagen passe par `entscheidung`", () => {
+    const h = fs.readFileSync(new URL("../hooks.js", import.meta.url), "utf8");
+    expect(h).toMatch(/\n {6}lohnabzugVorschlagen: entscheidung\(/);
+  });
+});

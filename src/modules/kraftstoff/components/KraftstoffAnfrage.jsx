@@ -47,6 +47,8 @@ import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../ve
 import { heuteIso } from "../../../lib/dates.js";
 import { bestaetigungsZiel, NICHT_BESTAETIGT_FEHLER } from "../bestaetigungsZiel.js";
 import { kmOffenText } from "../kmOffen.js";
+import { anfrageQuittung } from "../offlineWartend.js";
+import { istOffline } from "../freigabeQuittung.js";
 import { IC } from "../../ma-design/icons.jsx";
 // Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
 const KfIc = ({ n }) => <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: "var(--mx-ic-m, 1.125em)", height: "var(--mx-ic-m, 1.125em)", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", flex: "none", verticalAlign: "middle", marginRight: "var(--sp-1)" }} dangerouslySetInnerHTML={{ __html: IC[n] || "" }} />;
@@ -600,7 +602,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // est une AUTRE intention et reçoit la sienne.
       setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: startVorschlag(me) }));
       setDateien([]); setSchritt(1);
-      toast && toast(tt("Anfrage gesendet — die Disposition prüft"));
+      toast && toast(tt(anfrageQuittung(istOffline())));   // BA-05 : hors ligne, la demande est EN FILE, pas « gesendet »
       setBusy(false);
       onFertig && onFertig();
     };
