@@ -3823,7 +3823,7 @@ export const dispoSitzung=({drole,droleList=null,ansicht=null,schreibRechte=null
 // c'est la liste des tiroirs dont ce profil est le tenancier.
 // eslint-disable-next-line react-refresh/only-export-components
 export const EIGENE_VERLAUF_DOMAENEN={
-  verwaltung:["verwaltung","antraege","dateien"],
+  verwaltung:["verwaltung","antraege","dateien","stammdaten"],   // AV-18 : le journal montre aussi les gestes Stammdaten (lecture déjà permise au serveur)
 };
 
 function WarteschlangeFuss({onHome,toast}){
