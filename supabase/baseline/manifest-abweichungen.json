@@ -29,6 +29,41 @@
     "20261111106200": [
       "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
       "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    ],
+    "20261111425000": [
+      "index:app_state_updated_at_idx"
+    ],
+    "20261111425100": [
+      "policy:ansicht_rechte.c15_e22_14_nur_dispo",
+      "policy:anzeige_standard.c15_e22_14_nur_dispo",
+      "policy:app_config.audit_e4_app_config_weissliste",
+      "policy:dateien.dateien_select_eigenes_portrait",
+      "policy:datencenter_zurueckstellungen.dc_zurueck_aendern",
+      "policy:datencenter_zurueckstellungen.dc_zurueck_anlegen",
+      "policy:datencenter_zurueckstellungen.dc_zurueck_lesen",
+      "policy:divergenz_marken.audit_b_nur_dispo",
+      "policy:dokumente_wache_probe.dokumente_wache_probe_eigen",
+      "policy:interne_post.interne_post_select",
+      "policy:interne_post_empfaenger.interne_post_empfaenger_insert",
+      "policy:interne_post_empfaenger.interne_post_empfaenger_lesung",
+      "policy:interne_post_empfaenger.interne_post_empfaenger_select",
+      "policy:ln_ablehnungsgruende.audit_b_nur_dispo",
+      "policy:nachricht_lesungen.nachricht_lesungen_eigene",
+      "policy:notification_quittungen.notification_quittungen_eigene",
+      "policy:plan_spalten_rechte.c15_e22_14_nur_dispo",
+      "policy:profilbilder.c15_e22_14_nur_dispo",
+      "policy:profilbilder.profilbilder_schreiben",
+      "policy:schulungen.schulungen_eigene_select",
+      "policy:statistik_wirtschaftsregeln.c15_e22_14_nur_dispo",
+      "policy:verlauf_domaene_recht.c15_e22_14_nur_dispo"
+    ],
+    "20261111425200": [
+      "policy:papierkorb.papierkorb_lesen"
+    ],
+    "20261111425300": [
+      "koerper:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
+      "koerper:plan_woche_lesen(p_tag text)",
+      "koerper:plan_wochen_lesen(p_tags text[])"
     ]
   }
 }
