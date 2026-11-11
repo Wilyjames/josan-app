@@ -181,7 +181,7 @@ export const MODUL_PREMIUM_CSS = `
 .pk-akt-zelle{width:1%;white-space:nowrap}
 .pk-akt{display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-1);min-width:max-content}
 .pk-akt>button{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);white-space:nowrap;width:100%}
-.pk-akt>.muted{white-space:normal}
+.pk-akt>.muted{white-space:normal}@media (max-width:620px){.tbl.tbl-karten.pk-tbl td.pk-akt-zelle{display:block;white-space:normal}.pk-tbl .pk-akt{min-width:0;width:100%}.pk-tbl .pk-akt>button{min-height:44px}}   /* PK-8 (revue 11.11) : au téléphone la table du Papierkorb suit le motif tbl-karten (une carte étiquetée par ligne, plus 600 px dans 315) ; ses gestes prennent la largeur de la carte, 44 px de haut */
 /* — 10.11.2026 · Mietmaterial (MaterialMiete.jsx) : Karten im Raster, Formular in Spalten, Tabelle als Karten am Telefon — */
 .mat-miete{display:flex;flex-direction:column;gap:14px;min-width:0}
 .mat-miete-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}

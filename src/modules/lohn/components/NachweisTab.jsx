@@ -10,7 +10,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
-import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js";
+import { monthKey, monthLabel, isoDay } from "../../../lib/dates.js"; import { nachweisQuellenStand, NACHWEIS_QUELLEN_TEXT, journalArtText, journalDatum } from "./nachweis/schirmRegeln.js";   // 11.11.2026 · revue lohn2 (N-1..N-3) — EN FIN DE LIGNE : ce fichier est cité par numéro de ligne, rien ne se décale
 import { sGet, sSet } from "../../../lib/storage.js";
 import { maByName } from "../../../lib/lohn.js";
 import { FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, kombiLohnHinweis } from "../../../lib/funktionen.js";
@@ -220,7 +220,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) });
   }, [ma, monat, sd, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen, aktiv, azkGuthaben]);
 
-  const n = aktiv === "buero" ? nBuero : nBaustelle;
+  const quellenStand = nachweisQuellenStand(q); const n = quellenStand !== "gelesen" ? null : aktiv === "buero" ? nBuero : nBaustelle;   // 11.11.2026 · N-1 : aucun document (ni PDF, ni impression) avant la première lecture RÉUSSIE des sources — schirmRegeln.js
   // n°63 : le compte n'a AUCUNE référence — ni contrat, ni Soll propre au
   // document. Ce qui suit ne se mesure pas ; l'écran ne doit pas le chiffrer.
   const ohneBezug = !!(n && n.azk && (n.azk.ohneVertrag || n.azk.ohneBueroSoll));
@@ -277,7 +277,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
               }
               catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); }
             }}>⬇ {tt("PDF (Vorlage)")}</button>}
-          {n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-excel" title={tt("Abrechnung Büro (Code 999, 08:00–16:30, Pause 0:30) auf der Excel-Vorlage « Stundenzettel - Zusammenstellung » — ohne Zuschläge und ohne VMA")} onClick={async () => { try { const { bueroNachweisExcelHerunterladen } = await import("../bueroNachweisExcel.js"); await bueroNachweisExcelHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("Excel erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "Excel fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (Excel)")}</button>}{n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-pdf" title={tt("Abrechnung Büro als PDF, auf der Seite der Excel-Vorlage « Stundenzettel - Zusammenstellung » (A4, eine Seite je Monat)")} onClick={async () => { try { const { bueroNachweisPdfHerunterladen } = await import("../bueroNachweisPdf.js"); await bueroNachweisPdfHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("PDF erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (PDF)")}</button>}{n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}<NachweisSammelPdf monat={monat} sd={sd} einsaetze={einsaetze} ist={ist} befund={befund} quellen={quellen} toast={toast} />{/* 15-M4 (W2-e) : alle freigegebenen Nachweise des Monats in einem PDF */}
+          {n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-excel" title={tt("Abrechnung Büro (Code 999, 08:00–16:30, Pause 0:30) auf der Excel-Vorlage « Stundenzettel - Zusammenstellung » — ohne Zuschläge und ohne VMA")} onClick={async () => { try { const { bueroNachweisExcelHerunterladen } = await import("../bueroNachweisExcel.js"); await bueroNachweisExcelHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("Excel erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "Excel fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (Excel)")}</button>}{n && aktiv === "buero" && <button className="btn-ghost sm no-print" data-testid="nachweis-buero-pdf" title={tt("Abrechnung Büro als PDF, auf der Seite der Excel-Vorlage « Stundenzettel - Zusammenstellung » (A4, eine Seite je Monat)")} onClick={async () => { try { const { bueroNachweisPdfHerunterladen } = await import("../bueroNachweisPdf.js"); await bueroNachweisPdfHerunterladen([n], `Nachweis Büro ${monat} - ${(ma && ma.name) || ""}`); toast && toast(tt("PDF erzeugt ✓")); } catch (e) { toast && toast(tt(e.message || "PDF fehlgeschlagen"), "err"); } }}>⬇ {tt("Nachweis Büro (PDF)")}</button>}{n && <button className="btn-ghost sm no-print" onClick={() => window.print()}>🖨 {tt("Drucken")}</button>}{quellenStand === "gelesen" && <NachweisSammelPdf monat={monat} sd={sd} einsaetze={einsaetze} ist={ist} befund={befund} quellen={quellen} toast={toast} />}{/* 15-M4 (W2-e) : alle freigegebenen Nachweise des Monats in einem PDF */}
           {/* Wortlaut 229 (29.09.2026) : le gabarit VIERGE se télécharge ici,
               avec une case et une ligne pour chaque fonction active — les
               treize officielles et celles que la maison a ajoutées. */}
@@ -310,7 +310,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                 value={vormTipp != null ? vormTipp : azkVormonat}
                 onChange={(e) => setVormTipp(e.target.value)}
                 onBlur={vormonatUebernehmen}
-                disabled={!ma} />
+                disabled={!ma || quellenStand !== "gelesen"} />
               {handWert == null && ma && <span className="wchip blue" style={{ marginLeft: 4 }}>{tt("automatisch")}</span>}</label>
             {/* n°143 : deux Nachweise indépendants. Le choix n'apparaît que
                 pour qui fait RÉELLEMENT les deux — sinon il n'y a rien à
@@ -328,7 +328,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
             {tt("Zwei getrennte Nachweise: Baustelle und Büro werden nie zusammengerechnet. Abwesenheiten (Urlaub · Krank · UP · Feiertag) stehen im Nachweis Baustelle — ein Urlaubstag ist EIN Tag, er darf nicht in beiden Dokumenten zählen.")}
           </div>}
 
-          {!ma && <div className="hint lohn-leer" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}
+          {!ma && <div className="hint lohn-leer" style={{ marginTop: 10 }}>{tt("Bitte einen Mitarbeiter wählen.")}</div>}{quellenStand !== "gelesen" && <div className={"hint" + (quellenStand === "fehler" ? " rot" : " lohn-leer")} role={quellenStand === "fehler" ? "alert" : "status"} data-testid={"nachweis-quellen-" + quellenStand} style={{ marginTop: 10 }}>{tt(NACHWEIS_QUELLEN_TEXT[quellenStand])}</div>}{/* N-1 */}
 
           {n && <>
             {/* ---------- En-tête du template ---------- */}
@@ -526,8 +526,8 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                   </tr></thead><tbody>
                     {journal.map((b, i) => (
                       <tr key={i}>
-                        <td className="tnum" data-lbl={tt("Datum")}>{b.datum}</td>
-                        <td className="b" data-lbl={tt("Bewegung")}>{b.art === "aufbau" ? tt("AZK Aufbau") : b.art === "abbau" ? tt("AZK Abbau") : b.art === "startsaldo" ? tt("AZK-Startsaldo") : tt("Korrektur (Hand)")}</td>
+                        <td className="tnum" data-lbl={tt("Datum")}>{journalDatum(b.datum)}</td>
+                        <td className="b" data-lbl={tt("Bewegung")}>{tt(journalArtText(b.art))}</td>
                         <td className="r tnum b" data-lbl={tt("Std.")}>{b.richtung}{fs(b.stunden)}</td>
                         <td className="fns" data-lbl={tt("Grund")}>{b.grund}</td>
                         <td data-lbl={tt("Schicht")}>{b.schicht || "—"}</td><td data-lbl={tt("Autor")}>{b.autor}</td>
@@ -563,7 +563,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                 {fs(n.azk.vormonat)} + {fs(n.azk.aufbau)} − {fs(n.azk.abbau)} ≠ {fs(n.azk.neu)} {tt("Std.")}
               </div>}
           </>}
-          {q.isError && toast ? null : null}
+          {/* 11.11.2026 · N-1 : la lecture tombée se dit plus haut (`nachweis-quellen-fehler`) — cette ligne portait un test mort. */}
         </div>
       </section>
     </div>
@@ -626,7 +626,7 @@ function AzkKorrekturPanel({ ma, monat, bereich, korrekturen, toast }) {
         </tr></thead><tbody>
           {desMonats.map((k) => (
             <tr key={k.id} style={k.zurueckgenommen ? { opacity: 0.6 } : undefined}>
-              <td className="tnum">{String(k.ts || "").slice(0, 10)}</td>
+              <td className="tnum">{journalDatum(String(k.ts || "").slice(0, 10))}</td>
               <td className="r tnum b">{(k.stunden > 0 ? "+" : "")}{fs(k.stunden)}</td>
               <td className="fns">{k.grund}</td>
               <td>{k.akteur}</td>

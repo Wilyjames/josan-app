@@ -28,7 +28,7 @@
 // ============================================================
 import { useMemo } from "react";
 import { tt } from "../../../i18n.js";
-import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js";
+import { pflichtenFuer, offeneEntscheidungen, PFLICHT_ART, GRENZE } from "../../../lib/pflichten/registre.js"; import { deckungenVon, deckungsScore, DECKUNG, DECKUNG_ERGEBNISSE, DECKUNG_SATZ } from "../../../lib/pflichten/deckung.js"; import { medizinVerdeckt, medizinStand, serverTyp } from "../../verwaltung/medizinUrteil.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { schalterAn } from "../../../data/backendFlag.js";
 
 /** La couleur de la pastille, par résultat. `nicht_bewertet` est BLEU — ni vert
  *  (ce serait un faux vert) ni rouge (ce serait un reproche). */
@@ -77,9 +77,9 @@ const GRENZE_WORT = Object.freeze({
   [GRENZE.BLOCKIEREND_OFFEN]: "Sperrwirkung noch nicht entschieden.",
 });
 
-const ZEITRAUM_WORT = (z) => (z && (z.von || z.bis)
-  ? [z.von, z.bis].filter(Boolean).join(" → ") : "");
-
+const DATUM_DE = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? m[3] + "." + m[2] + "." + m[1] : String(s || ""); };   // 11.11.2026 : un jour se lit « 31.12.2026 » sur un écran allemand, pas « 2026-12-31 »
+const ZEITRAUM_WORT = (z) => (z && (z.von || z.bis) ? [z.von, z.bis].filter(Boolean).map(DATUM_DE).join(" → ") : "");   // D1 ↓ : une pièce que ce profil ne peut pas lire (médicale, ou sans catégorie — `serverTyp`) n'est ni présente ni absente
+const VERDECKT = (p) => !!p && p.art === PFLICHT_ART.DOKUMENT && !!p.nachweisVerlangt && serverTyp({ kategorie: p.nachweisVerlangt.kategorie }) && medizinVerdeckt() && schalterAn("pflichten:medizin_unbewertet");   // INTERRUPTEUR, AUS par défaut : docs/schalter/pflichten-medizin-unbewertet.md
 /**
  *  @param {object}   p
  *  @param {object}   p.objekt     `{ art, id, name }` — l'objet métier.
@@ -126,8 +126,8 @@ export default function PflichtenDeckung({
     };
   }, [objekt, taetigkeit, zeitraum, quellen, jetzt]);
 
-  const deckungen = useMemo(() => deckungenVon(ergebnis.pflichten, nachweiseFuer),
-    [ergebnis, nachweiseFuer]);
+  const medT = medizinStand(); const deckungen = useMemo(() => { void medT; const r = deckungenVon(ergebnis.pflichten, (p) => { if (VERDECKT(p)) return null; try { return typeof nachweiseFuer === "function" ? nachweiseFuer(p) : null; } catch (e) { console.warn("[pflichten] nachweiseFuer", e); return null; } });
+    return r.liste ? { ...r, liste: r.liste.map((x) => (VERDECKT(x.pflicht) ? { ...x, deckung: { ...x.deckung, blockierend: null } } : x)) } : r; }, [ergebnis, nachweiseFuer, medT]);   // D1 : « nicht bewertet », et aucun blocage affirmé sur une pièce invisible   // 11.11.2026 : une recherche absente ou qui jette rend « nicht bewertet » ligne par ligne — elle ne blanchit plus l'écran
 
   const score = useMemo(() => deckungsScore(deckungen), [deckungen]);
   // ------------------------------------------------------------
@@ -146,10 +146,10 @@ export default function PflichtenDeckung({
   //  n est invente ici, et aucune cle de langue n est ajoutee.
   //  `je` vient de `deckungsScore` : aucun compte n est refait a l ecran.
   // ------------------------------------------------------------
-  const teilweise = useMemo(() => {
-    if (!score.gemessen || !score.je) return false;
-    return DECKUNG_ERGEBNISSE.some((e) => e !== DECKUNG.GEDECKT
-      && e !== DECKUNG.NICHT_BEWERTET && score.je[e] > 0);
+  const teilweise = useMemo(() => {   // 11.11.2026 (046-5) : le RÉSULTAT du haut ; 0 couverte n'est pas « teilweise » mais le pire non couvert
+    if (!score.gemessen || !score.je) return false; if (score.je[DECKUNG.GEDECKT] > 0) return DECKUNG_ERGEBNISSE.some((e) => e !== DECKUNG.GEDECKT && e !== DECKUNG.NICHT_BEWERTET && score.je[e] > 0) && DECKUNG.TEILWEISE;
+    return [DECKUNG.ABGELEHNT, DECKUNG.ABGELAUFEN, DECKUNG.FEHLT, DECKUNG.ZU_PRUEFEN, DECKUNG.TEILWEISE]
+      .find((e) => score.je[e] > 0) || false;
   }, [score]);
   const offen = useMemo(() => offeneEntscheidungen(ergebnis), [ergebnis]);
 
@@ -179,14 +179,14 @@ export default function PflichtenDeckung({
       <div className="kf-item blau" data-anker="pflichten.kopf">
         <div className="kf-item-h">
           <b className="kf-item-t">🛡 {tt("Pflichten und Deckung")}{zr ? " · " + zr : ""}</b>
-          {score.gemessen
+          {score.gemessen && !score.umfang.pflichten && schalterAn("pflichten:umfang0_ohne_plakette") ? null /* D2, INTERRUPTEUR AUS par défaut (docs/schalter/pflichten-umfang0-ohne-plakette.md) : aucune obligation, aucune pastille */ : score.gemessen
             ? (
               <span className={"kf-chip " + (score.blockierend.anzahl ? "rot"
-                : score.unbekannt ? "blau" : teilweise ? "orange" : "gruen")}>
+                : score.unbekannt ? "blau" : teilweise ? FARBE[teilweise] : "gruen")}>
                 {score.blockierend.anzahl
                   ? tt("sperrende Pflicht offen")
                   : score.unbekannt ? tt("nicht bewertet")
-                    : teilweise ? tt(PASTILLE[DECKUNG.TEILWEISE]) : tt("gedeckt")}
+                    : teilweise ? tt(PASTILLE[teilweise]) : tt("gedeckt")}
               </span>)
             : <span className="kf-chip blau">{tt("nicht gemessen")}</span>}
         </div>
@@ -237,11 +237,11 @@ export default function PflichtenDeckung({
                     tu se lirait comme « pas d'échéance ». */}
                 <div className="kf-item-g">
                   {p.frist
-                    ? tt("Frist") + ": " + p.frist.am
+                    ? tt("Frist") + ": " + DATUM_DE(p.frist.am)
                     : tt(GRENZE_WORT[GRENZE.KEINE_FRIST_IM_DOMAENE])}
                   {" · "}
                   {p.freigabeAutoritaet
-                    ? tt("Freigabe") + ": " + p.freigabeAutoritaet
+                    ? tt("Freigabe") + ": " + String(p.freigabeAutoritaet).replace(/[a-z]+/g, (k) => DROLE_LABEL[k] || k)   // P076-F6 : le NOM du profil, pas sa clé
                     : tt(GRENZE_WORT[GRENZE.AUTORITAET_OFFEN])}
                   {p.blockierend === null
                     ? " · " + tt(GRENZE_WORT[GRENZE.BLOCKIEREND_OFFEN]) : ""}
@@ -250,7 +250,7 @@ export default function PflichtenDeckung({
                     plusieurs : une pièce unique n'a rien à détailler. */}
                 {d.teile.length > 1 && (
                   <div className="kf-item-g">
-                    {d.teile.map((t) => t.schluessel + " " + t.wortlaut).join(" · ")}
+                    {d.teile.map((t) => DATUM_DE(t.schluessel) + " " + tt(PASTILLE[t.ergebnis])).join(" · ")}
                   </div>)}
                 {/* L'EXCEPTION AUTORISÉE : ses quatre champs, et la phrase qui
                     empêche de la lire comme une preuve (§5). */}
