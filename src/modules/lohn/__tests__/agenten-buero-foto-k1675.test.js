@@ -319,7 +319,7 @@ describe("K-1675 ④ la trace et l'écran", () => {
     // s'affiche pas plus qu'un euro du chantier sans passer par `betragZeigen`.
     expect(vue).toMatch(/const bueroOk = betragZeigen\(z\.v\.buero\.betrag, z\.v\.buero\.stunden\);/);
     expect(vue).toMatch(/const bueroFoto = bueroOk \? null : bueroFotoBetrag\(z\);/);
-    expect(vue).toMatch(/<td className="r">\{bueroOk/);
+    expect(vue).toMatch(/<td className="r" data-lbl=\{tt\("Büro \(€\)"\)\}>\{!euroJePerson \? STRICH : bueroOk\n\s*\? \(z\.v\.buero\.betrag \? euro\(z\.v\.buero\.betrag\)/);   // P052-5 : épinglé sur la balise elle-même (rôle puis betragZeigen), plus sur un commentaire
     // Le pictogramme distingue l'euro FIGÉ de l'euro d'aujourd'hui — jamais
     // confondus, c'est la règle posée par Q15 pour la colonne d'à côté.
     expect(vue).toMatch(/bueroFoto != null[\s\S]{0,160}📷/);

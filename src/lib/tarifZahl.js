@@ -6,7 +6,7 @@ import { deZahl } from "./eingabeUrteil.js";
 /** 19.5 → « 19,5 » ; vide reste vide. Aucun arrondi, aucun séparateur de milliers. */
 export function kommaText(v) {
   if (v == null || v === "") return "";
-  const n = typeof v === "number" ? v : deZahl(v);
+  const n = typeof v === "number" ? v : (/^[+-]?\d+(\.\d+)?$/.test(String(v).trim()) ? Number(v) : deZahl(v));   // audit 11.11 (mod-lib G7) : « 19.125 » émis par punktText est 19,125, pas 19125
   return Number.isFinite(n) ? String(n).replace(".", ",") : String(v);
 }
 

@@ -53,11 +53,11 @@ describe("Team MA · même service que l'ancien écran (espion sur einreichen)",
     expect(team(c2Eintrag("material", EINREICHEN), vi.fn())).toBe("fil");
   });
   it("les deux écrans appellent la MÊME fonction einreichen d'App.jsx, même dispatch", () => {
-    const app = fs.readFileSync(path.resolve(__dirname, "../../../legacy/App.jsx"), "utf8");
+    const app = fs.readFileSync(path.resolve(import.meta.dirname, "../../../legacy/App.jsx"), "utf8");
     const z = app.split("\n").find((l) => l.includes("<TeamMaB1 data={data}"));
     expect((z.match(/einreichen=\{\(z\)=>\{if\(!z\)return;if\(z\.tab\)return setTab\(z\.tab\);if\(nurLesen\)return;if\(z\.modal\)return setModal\(z\.modal\);/g) || []).length).toBe(2);   // MaChat ET TeamMaB1
-    expect(fs.readFileSync(path.resolve(__dirname, "../TeamMaB1.jsx"), "utf8")).toMatch(/if \(z\.art === "formular"\) \{ if \(einreichen\) einreichen\(z\.formular\); return; \}/);
-    expect(fs.readFileSync(path.resolve(__dirname, "../../chat/components/MaChatSchichten.jsx"), "utf8")).toMatch(/if \(einreichen && eintrag && eintrag\.formular\) \{ einreichen\(eintrag\.formular\); return; \}/);
+    expect(fs.readFileSync(path.resolve(import.meta.dirname, "../TeamMaB1.jsx"), "utf8")).toMatch(/if \(z\.art === "formular"\) \{ if \(einreichen\) einreichen\(z\.formular\); return; \}/);
+    expect(fs.readFileSync(path.resolve(import.meta.dirname, "../../chat/components/MaChatSchichten.jsx"), "utf8")).toMatch(/if \(einreichen && eintrag && eintrag\.formular\) \{ einreichen\(eintrag\.formular\); return; \}/);
   });
   it("MUTANT : krank branché sur urlaub → ROUGE", () => {
     const m = vergleiche({ ...C2_ZU_PROD, krank: "krank" }, (e) => (e.id === "krank" ? { art: "formular", formular: { modal: "urlaub" } } : blattZiel(e)));

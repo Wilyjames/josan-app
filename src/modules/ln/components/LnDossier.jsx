@@ -51,7 +51,7 @@ import { tt } from "../../../i18n.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { pdfAnsehen } from "../../../lib/dokument/geraet.js";
-import { datumDeutsch } from "../../../lib/lnw.js";
+import { datumDeutsch } from "../../../lib/lnw.js"; import { phaseAufAlleTage } from "../dossierPhase.js";   // REV-LN 1111 · D1
 import {
   lnWarteschlange, warteschlangeBilanz, dossierMeta, dossierDarfRaus,
   SCHRITT_STATUS, schritteOhneTor, LN_DOSSIER_STATUS, statusBekannt,
@@ -121,7 +121,7 @@ export default function LnDossier({
     if (nichtGemessen) return null;
     return lnWarteschlange(weeks, lnState, {
       rechnungen, kunden, stammdaten,
-      ...(Number.isFinite(Number(fristTage)) ? { fristTage: Number(fristTage) } : {}),
+      ...(fristTage != null && fristTage !== "" && Number.isFinite(Number(fristTage)) ? { fristTage: Number(fristTage) } : {}),   // MOD-LN 1111 · 20 : `Number(null)` vaut 0 — un délai inconnu devenait une échéance au dernier jour du chantier
     });
   }, [nichtGemessen, weeks, lnState, rechnungen, kunden, stammdaten, fristTage]);
 
@@ -182,9 +182,9 @@ export default function LnDossier({
     const ziel = dossier.tage.find((t) => t.pflichtig) || dossier.tage[0];
     if (!ziel) return;
     try {
-      await onPhaseSetzen({ key: ziel.key, phase: phaseWahl, grund: clean(grund) });
+      const r = await phaseAufAlleTage(dossier, ziel, (t) => onPhaseSetzen({ key: t.key, phase: phaseWahl, grund: clean(grund) }));   // REV-LN 1111 · D1 : TOUS les jours dus du dossier
       setGrund("");
-      if (typeof toast === "function") toast(tt("Phase gesetzt"));
+      if (typeof toast === "function") toast(r.gesamt > 1 ? `${tt("Phase gesetzt")} (${r.gesetzt} ${tt("Tage")})` : tt("Phase gesetzt"));
     } catch (e) {
       if (typeof toast === "function") toast(String((e && e.message) || e), "warn");
     }
@@ -201,7 +201,7 @@ export default function LnDossier({
     const ziel = dossier.tage.find((t) => t.pflichtig) || dossier.tage[0];
     if (!ziel || !clean(ziel.rec && ziel.rec.phase)) return;
     try {
-      await onPhaseZuruecknehmen({ key: ziel.key, grund: clean(grund) });
+      await phaseAufAlleTage(dossier, ziel, (t) => onPhaseZuruecknehmen({ key: t.key, grund: clean(grund) }), (t) => !!clean(t.rec && t.rec.phase));   // REV-LN 1111 · D1 : les mêmes jours que la pose
       setGrund("");
       if (typeof toast === "function") toast(tt("Phase zurückgenommen"));
     } catch (e) {

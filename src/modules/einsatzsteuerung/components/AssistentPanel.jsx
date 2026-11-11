@@ -36,7 +36,8 @@
 //  sont STABLES et se composent du jour et du Kasten quand il en faut un,
 //  pour qu'une recette puisse viser une carte precise.
 // ============================================================
-import { useState } from "react"; import { useNachDemZeichnen } from "../../../lib/nachDemZeichnen.js";
+import { useRef, useState } from "react"; import { useNachDemZeichnen } from "../../../lib/nachDemZeichnen.js";
+import { tapSperre } from "../tapSperre.js";   // Revue M1 11.11 : double tap = une seule écriture
 import { tt } from "../../../i18n.js";
 import { kandidatErklaerung, erklaerungSumme, gewichtsUebersicht, RICHTUNG } from "../../../lib/planungsErklaerung.js";
 import { VORSCHLAG_ART, HINDERNIS } from "../../../lib/planungsVorschlaege.js";
@@ -215,7 +216,9 @@ export default function AssistentPanel({
     ctx, tt, { dateLabel: erklaerungOpt && erklaerungOpt.dateLabel },
   );
 
-  const uebernehmen = (v) => { if (!lesen && typeof onUebernehmen === "function") onUebernehmen(v); };
+  // Revue M1 (11.11) : un double tap planifiait la personne visée ET la suivante, glissée sous le doigt.
+  const darfTippen = useRef(tapSperre()).current;
+  const uebernehmen = (v) => { if (!lesen && typeof onUebernehmen === "function" && darfTippen()) onUebernehmen(v); };
   const ablehnen = (v) => { if (typeof onAblehnen === "function") onAblehnen(v); };
 
   const vorschlagSperrText = (v) => {
@@ -462,7 +465,7 @@ export default function AssistentPanel({
                       title={kann
                         ? tt("Direkt einplanen — Zeile wird angelegt, Name gesetzt, Benachrichtigung geht raus")
                         : ((verdikt && verdikt.grund) || tt("Nur lesen"))}
-                      onClick={() => typeof onEinplanen === "function" && onEinplanen(n)}>
+                      onClick={() => typeof onEinplanen === "function" && darfTippen() && onEinplanen(n)}>
                       ＋ {tt("einplanen")}</button>
                   )}
                 </div>

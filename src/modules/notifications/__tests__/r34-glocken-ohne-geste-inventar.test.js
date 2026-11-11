@@ -48,6 +48,7 @@ const INVENTAR = {
   "src/modules/abwesenheit/components/AbwesenheitWaechter.jsx": 1,
   "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx": 1,
   "src/modules/fuhrpark/components/FuhrparkWaechter.jsx": 1,
+  "src/modules/fuhrpark/bedarfGlocke.js": 1,   // HOTFIX-FLOTTE F-BEDARF (11.11) : besoin véhicule du plan, par lot, derrière l'interrupteur AUS fuhrpark:bedarf_glocke
   "src/modules/koordination/components/KoordinationWaechter.jsx": 1,
   "src/modules/kraftstoff/components/KraftstoffWaechter.jsx": 1,
   "src/modules/kraftstoff/components/VerbrauchWoche.jsx": 1,

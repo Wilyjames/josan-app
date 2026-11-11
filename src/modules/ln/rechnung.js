@@ -297,7 +297,7 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
     //     trace (abgelehnt_am/von) et on affiche le candidat refusé pour permettre
     //     une ré-attribution/re-proposition ultérieure (ne bloque pas définitivement).
     if (zrec && zrec.abgelehnt) {
-      const kand = valide.length === 1 ? valide[0] : null;
+      const kand = valide.length === 1 && (!clean(zrec.nr) || clean(valide[0].nr) === clean(zrec.nr)) ? valide[0] : null;   // MOD-LN 1111 · 16 : la carte nomme la facture REFUSÉE, pas une autre arrivée depuis
       return { ...base, klasse: "abgelehnt",
         abgelehntAm: zrec.abgelehnt_am || zrec.ts || null,
         abgelehntVon: zrec.abgelehnt_von || zrec.von || null,
@@ -309,7 +309,7 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
     }
 
     // 2) Non attribué → chercher un rapprochement 1:1.
-    if (o.anrs.length > 1 && valide.length !== 1)
+    if (o.anrs.length > 1 && valide.length !== 1 && alle.length > 0)   // REV-LN 1111 · D2 : sans AUCUNE facture au registre, le Kasten est « ohne Rechnung », pas « zu bestätigen »
       // Bloc à plusieurs A-Nr sans candidat unique → prudence, file manuelle.
       return { ...base, klasse: "manuell", manuellGrund: "mehr_anr" };
 
@@ -379,13 +379,13 @@ export function rechnungAbgleich(week, rechnreg, zuordnung = {}, data = null, fi
  *  Lecture SEULE, sans `data`/`fin` : ni la double affectation ni les recettes
  *  saisies à la main ne changent le NOMBRE de Vorschläge, et les recalculer
  *  pour chaque semaine coûterait un balayage complet par semaine. */
-export function vorschlaegeAndereWochen(weeks, aktuellTag, rechnreg, zuordnung = {}) {
+export function vorschlaegeAndereWochen(weeks, aktuellTag, rechnreg, zuordnung = {}, fin = null) {
   const rows = (rechnreg && rechnreg.rows) || [];
   if (!rows.length) return [];
   const out = [];
   (weeks || []).forEach((w, wi) => {
     if (!w || w.tag === aktuellTag) return;
-    const vs = vorschlagListe(rechnungAbgleich(w, rechnreg, zuordnung).eintraege);
+    const vs = vorschlagListe(rechnungAbgleich(w, rechnreg, zuordnung, null, fin).eintraege);   // MOD-LN 1111 · 17 : même période saisie à la main (fin.regZeit) que la semaine elle-même
     if (vs.length) out.push({ weekTag: w.tag, wi, anzahl: vs.length, titel: vs.map((e) => e.title) });
   });
   return out;
