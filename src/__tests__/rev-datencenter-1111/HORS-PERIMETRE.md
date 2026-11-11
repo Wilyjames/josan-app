@@ -55,3 +55,32 @@ Correction proposée (mesurée par `addStyleTag` : ligne 171 / 121 px, 4,6 pièc
 `@media(min-width:621px){[data-anker=datencenter] .dz-tabelle td:last-child>.kf-lt-akt{min-width:232px}}` — ou, au choix de A.u-styles, les cartes `tbl-karten` jusqu'à 1100 px.
 Banc rouge : `src/__tests__/rev-datencenter-1111/fautes/h7-tablette-aktionen-spalte.rouge.js` (sans suffixe .test.js ; joué copié en .test.js : 2 rouges « ligne de 335 px », EXIT=1).
 Sans faute : 390×844 (pas de défilement en largeur, 0 cible < 44 px ; la liste défile dans sa boîte de 62vh, voulu), 1440×900 (pas de défilement en largeur).
+
+### H7 — FERMÉE 11.11 (hotfix écrans, express 31b, EN PROD)
+A a pris la correction mot pour mot dans `src/styles/bueroEcrans.js` l.60-61 :
+`@media (min-width:621px){ [data-anker=datencenter] .dz-tabelle td:last-child>.kf-lt-akt{min-width:232px} }`.
+Banc de A : `src/__tests__/hotfix-ecrans-bureau-1111/h7-datencenter-tablette.test.js` (joué dans le banc entier).
+`fautes/h7-tablette-aktionen-spalte.rouge.js` est donc PÉRIMÉ : gardé comme trace du relevé, toujours sans suffixe
+`.test.js`, et il ne doit PAS être repris — la faute n'existe plus. Rien à refaire ici.
+
+## H6 — `src/lib/dokument/leser.js:249-258` `rohEintrag` (lib, jeton A) — PAS une faute : AUCUNE fuite vivante, NON envoyée à A
+Constat : `leseDatencenter` (l.530-536) applique bien `wendeOverlayAn`, donc les documents portent `kategorie` (la
+catégorie RE-CLASSÉE) ET `quellKategorie` (celle de la SOURCE, posée par `logic.js:882`, P056-2) ; mais `rohEintrag`
+ne recopie que `kategorie: dok.kategorie` (l.258) et laisse tomber `quellKategorie`. Les ENTRÉES du lecteur ne
+portent donc pas la catégorie de la source.
+Pourquoi ce n'est pas une faute à corriger dans `lib` aujourd'hui — les deux seuls chemins qui voilent par catégorie
+sont couverts :
+1. `DatencenterView.jsx:129` : contourné dans la vue par `mitQuellKategorie(…, dz.quellKategorien)` (logic.js:994,
+   hooks.js:214), et ce contournement est BANQUÉ ligne pour ligne par
+   `src/modules/datencenter/__tests__/r33-regards-tragen-den-schleier.test.js:24`.
+2. `nachweisPaketVorbereiten.js:73` `kastenDeckungLesen` appelle `leseDatencenter({ quellen, weeks, register, zeiger })`
+   SANS `einstellungen` : l'overlay n'est donc pas appliqué du tout sur ce chemin, les entrées portent déjà la
+   catégorie d'origine, et `zugriff` (l.83) juge la couverture LN, pas les entrées une à une. Pas de Lohnabrechnung
+   re-classée « Sonstiges » qui sortirait dans un Nachweis-Paket préparé par un profil Material.
+Aucun autre lecteur de `leseDatencenter` (`lesungHook`, `vorschlagLauf`, `veilleQuelle`, `blicke`, `deckungLage`,
+`registerSaat`) ne filtre par `sichtbareKategorien`.
+Donc : aucun banc `.rouge` ne peut prouver un défaut VU par quelqu'un ; le §3 du protocole demande pour un RENDU
+« FAUTE » un banc rouge qui la prouve. TRANCHÉ par la fenêtre (§5) : rien n'est envoyé à A, pour ne pas lui faire
+porter un jeton sur une dette de forme. Si A touche un jour `rohEintrag`, la dette tient en une ligne :
+l.258 ajouter `...(dok.quellKategorie ? { quellKategorie: dok.quellKategorie } : {}),` — et le contournement de la
+vue devient alors inutile (mais `mitQuellKategorie` reste sans effet, il ne pose que si le champ manque, l.1000).
