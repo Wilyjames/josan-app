@@ -623,7 +623,7 @@ export function fuelProTag(roh,ziel,verbrauch,preis,recoller){
   tage.forEach(t=>{out[t]={km:ganz[t].km/10,l:ganz[t].l/10,eur:ganz[t].eur/100,n:((roh[t]||{}).n)|0};});
   return out;}
 
-export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
+export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast,schalterEin=schalterAn(FLOTTE_FUELWK_SCHALTER)){
   const week=data.weeks.find(x=>x.tag===wt);if(!week)return null;
   const autos=weekEinsaetze(week).filter(e=>e.auto&&e.wirk.fuel);
   let km2=0,fails=0;
@@ -642,13 +642,13 @@ export async function calcFuelWeek(data,sd,wt,fuelwk,setFuelwk,toast){
     // state:fuelwk — et `fails` restait à 0, donc rien ne le disait. La porte
     // de baustellen-adresse.js l'interdit nommément ; ce chemin-ci, celui de
     // l'argent, ne l'importait pas. Sans adresse : "" → fails++ → « ohne Route ».
-    const zl=clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle);
+    const basis=clean(week.blocks[e.block]?.addr)||baustellenAdresse(sd.baustellenAdr,e.baustelle),zl=schalterEin?await fuelZielMitTreffpunkt(week,e,basis):basis;   // F-01 (AUS = la base, comme aujourd'hui ; EIN = le Treffpunkt, comme l'écran FuelSec)
     if(!st||!zl){fails++;continue;}
     const km=await distanceKm(st,zl);
     if(km==null){fails++;continue;}
     km2+=km*2;
     if(iso)roh[iso].km+=km*2;}
-  const l=km2*sd.verbrauch/100;
+  const l=km2*fuelVerbrauch(sd,schalterEin)/100;   // F-02 (AUS = tel quel ; EIN = le défaut 8 l/100 de l'écran quand le champ est vide)
   // Q23 : les totaux d'abord en unités ENTIÈRES — ce sont EUX que la
   // répartition doit retrouver, pas une seconde version arrondie autrement.
   const zKm=Math.round(km2*10),zL=Math.round(l*10),zEur=Math.round(l*sd.preis*100);
@@ -694,3 +694,58 @@ export function einsatzIndex(valid,rnOf){
   const mitAnr=(set)=>{const teile=[];set.forEach(a=>{const l=anr.get(a);if(l)teile.push(l);});
     return teile.length===1?teile[0]:teile.flat().sort((a,b)=>pos.get(a)-pos.get(b));};
   return{nr,anr,bst,bstN,mitAnr};}
+
+// ============================================================
+//  AUDIT-1111 FLOTTE · F-01 et F-02 — `calcFuelWeek` ÉCRIT DES EUROS, ET ILS
+//  NE DISAIENT PAS LA MÊME CHOSE QUE L'ÉCRAN.
+//
+//  F-01 · l'ordre HOTFIX-FLOTTE (11.11, Wilfrid §3) dit « partout, l'adresse
+//  du chantier est celle du Treffpunkt » (`lib/baustellenOrt.js`). L'écran
+//  FuelSec le suit (App.jsx `zielVon`) ; ce calcul-ci, qui écrit les euros de
+//  la semaine dans `state:fuelwk` — ceux que lisent la Statistik et le Cockpit
+//  — prenait encore l'adresse de base du bloc. Les deux chiffres divergeaient.
+//
+//  F-02 · le Verbrauch vidé dans les paramètres (App.jsx écrit "") donnait
+//  0 l et 0 € ici, pendant que l'écran affichait avec son défaut de 8 l/100.
+//
+//  POURQUOI UN INTERRUPTEUR, ET LIVRÉ ÉTEINT. Les deux corrections changent un
+//  MONTANT DÉJÀ VISIBLE : les euros carburant d'une semaine déjà calculée
+//  bougent au prochain calcul. Un montant ne change pas sans que quelqu'un
+//  l'ait décidé. L'interrupteur est donc livré AUS — la prod garde exactement
+//  son comportement d'aujourd'hui — et sa fiche est dans `docs/schalter`.
+//
+//  ÉCRIT EN FIN DE MODULE à dessein : M2 travaille au même moment sur la marge
+//  de ce fichier (`FIN_DEF`, en tête), et rien ne doit décaler ses lignes.
+// ============================================================
+export const FLOTTE_FUELWK_SCHALTER = "flotte:fuelwk_treffpunkt";
+
+/** F-02 · le Verbrauch que PREND L'ÉCRAN. `normSd` pose 8 avec `??`, qui ne
+ *  rattrape pas la chaîne vide ; l'écran, lui, lit `verbrauch||8`. On lit donc
+ *  comme l'écran. (Conséquence nommée : un 0 saisi vaut 8, exactement comme à
+ *  l'écran — aucun véhicule ne consomme 0 l/100, et les deux chiffres doivent
+ *  d'abord se rejoindre.) */
+export function fuelVerbrauch(sd, schalterEin) {
+  const v = sd && sd.verbrauch;
+  if (!schalterEin) return v;
+  return (+v) || 8;
+}
+
+/** F-01 · la destination d'un Einsatz, Treffpunkt d'abord, comme `zielVon` de
+ *  l'écran FuelSec. Le repli est la `basis` déjà calculée — jamais le NOM du
+ *  chantier (R08) — et toute panne de résolution retombe dessus en silence,
+ *  comme à l'écran : un calcul d'euros ne s'arrête pas sur un Treffpunkt
+ *  illisible, il garde l'adresse de base.
+ *  Les deux chemins de résolution (`kurzLinkPunkt`, `adresseAusPunkt`) ne sont
+ *  pas injectés ici : un Treffpunkt écrit en clair se lit sans eux, un lien
+ *  court ne se suit pas depuis ce calcul et retombe sur la base. */
+export async function fuelZielMitTreffpunkt(week, e, basis) {
+  try {
+    const b = week && week.blocks && week.blocks[e.block];
+    const o = await baustellenOrt({ days: b && b.days, addr: basis }, e.tag, {});
+    if (o && o.quelle === "treffpunkt" && clean(o.adresse)) return clean(o.adresse);
+  } catch { /* repli : l'adresse de base */ }
+  return basis;
+}
+
+import { schalterAn } from "../data/backendFlag.js";
+import { baustellenOrt } from "./baustellenOrt.js";
