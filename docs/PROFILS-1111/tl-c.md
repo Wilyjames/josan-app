@@ -30,8 +30,31 @@ lesequittung. PAS : plan, material, bestaetigung, fahrgemeinschaft, unterkunft, 
 | Präsenz-Kontrolle | TL ↔ EL, deux personnes, bases périmées | 1 + 2 PATCH | OK, les deux heures tiennent |
 | Präsenz-Kontrolle | Entrée ×2 puis Tab | 1 × state:ist | OK |
 | Präsenz-Kontrolle | double clic « 🟢 anwesend » | 1 × state:anwesen | OK (le blur du champ voisin a réécrit une Ist périmée = PR-tl-c-01) |
-| Präsenz-Kontrolle | TL 🟢 anwesend, puis EL (périmé) 🔴 abwesend + Grund | 1 PATCH 200 côté EL, aucun message | voir PR-tl-c-02 (en cours) |
+| Präsenz-Kontrolle | EL ouvre « 🔴 abwesend », tape le motif ; pendant ce temps TL pose « 🟢 anwesend » (temps réel reçu) ; EL valide | 1 PATCH 200, aucun message | **PR-tl-c-02** MAJEUR : présence écrasée en silence |
 | Zeiterfassung | double clic « Speichern » | 1 jeu d'écritures, 1 « Gespeichert. » | OK (bouton fermé pendant l'écriture, = P012/P022) |
-| Zeiterfassung | TL tape 16:00 sans enregistrer ; EL enregistre 15:45 ; temps réel | — | la frappe du TL est remplacée par 15:45, « Speichern » grisé, aucun mot : voir PR-tl-c-03 (en cours) |
+| Zeiterfassung | TL tape 16:00 sans enregistrer ; EL enregistre 15:45 ; temps réel | 0 | **PR-tl-c-03** MAJEUR : la frappe du TL est remplacée par 15:45, « Speichern » grisé, aucun mot |
+| Alle Aufgaben | « Zuweisen » double clic / réponse lente + 2e clic / TL et GF créent en même temps | 1 / 1 / 2 Aufgaben | OK (Entrée dans le titre n'envoie pas : voulu) |
+| Alle Aufgaben | même Aufgabe : TL ajoute une Unteraufgabe, GF (périmé) « In Bearbeitung » | 2 + 2 PATCH | OK, les deux tiennent (fusion par champ) |
+| Alle Aufgaben | même Aufgabe : TL « Blockiert » + motif, GF (périmé) « Stornieren » | 1 + 1 PATCH | OK tranché : `todoStatus` relit l'état frais, la transition est permise, `statusVerlauf` garde « blockiert » et son motif (koordination/repository.js:437-500) |
+| Alle Aufgaben | GF supprime, TL (périmé) « Blockiert » | 1 PATCH refusé | OK : « Aufgabe nicht gefunden », pas de résurrection |
+| Alle Aufgaben | double clic « In Bearbeitung » | 2 PATCH, 1 état | OK (idempotent) |
+| Alle Aufgaben | « ✓ Erledigt » d'une Aufgabe d'une autre Abteilung | 0 | refus clair « Nur die zuständige Abteilung … » (axe F, pas une collision) |
+| Ziele | double clic « Speichern » | 1 Ziel | OK |
+| Team (Ganzes Team) | Entrée ×2 | 1 message | OK |
+| Team (Ganzes Team) | réponse lente : A, puis B + Entrée pendant l'envoi de A | 1 message | **PR-tl-c-04** MAJEUR : B effacé du champ au retour de A, jamais envoyé, aucun mot |
+| Team (Ganzes Team) | réponse perdue après écriture | 1 message | OK (id stable, pas de doublon) |
+| Team (Ganzes Team) | hors ligne puis retour | 0 | OK : texte gardé dans le champ, « Keine Verbindung … erneut versuchen » |
+| Team (Ganzes Team) | deux onglets, même texte envoyé depuis chacun | 2 messages | OK (deux gestes voulus) |
+| Präsenz-Kontrolle | hors ligne 30 s : Ist von 07:20, puis retour du réseau (60 s observées) | 0 au retour | ni doublon ni rafale ; rien n'est envoyé : garde H3 du mois illisible (comme la Durchführung hors ligne, = P012-3). Le bandeau « Deine Eingaben werden gespeichert und später gesendet » promet le contraire : déjà observé en P015 (non compté, décision H3) |
+| Abweichungen & Maßnahmen | « Erfassen » double clic / réponse lente / réponse perdue + nouvel essai | 1 / 1 / 1 | OK |
+
+Pas joués, et pourquoi :
+- Material, Fahrgemeinschaft, Bestätigungen, Unterkunft, Einsatztabelle : lecture seule pour le Teamleiter (ordre du 24.10, décisions 6 et 10) — aucune écriture, donc aucune collision.
+- LN anfordern (double tap) = **P032-5** ; Dokumentation « Senden » deux onglets = **P028-3** ; Mein Konto deux onglets = **P020-F8 / P050-F1** ; Anträge (décisions d'autrui) = **P025-F7 / P095-F2** : déjà routées, non refaites (anti-répétition) ; leur preuve au train est le poste des fenêtres M2.v*.
+- « Ses propres Anträge » : le profil Disposition n'a pas d'écran de dépôt d'Antrag pour lui-même (les Anträge sont ceux des Mitarbeiter) — rien à jouer.
+- Team : CSS tenu par M2.hotfix-team-css ; ici seulement les collisions d'écriture.
 
 Relevés : `docs/PROFILS-1111/mesures/tl-c-durchfuehrung.json`, `tl-c-praesenz.json`.
+
+Observé une fois, non reproduit, non routé : après 26 s hors ligne sur la Durchführung (la déduction « Aus dem Wochenplan abgeleitet : 2 Leistungsnachweis(e) · 2 Checkliste(n) » tombée pendant la coupure), plusieurs dizaines de `rpc/dokument_setzen` au retour du réseau ; rejoué à 20 s et à 31 s : 0. Domaine de M2.p-off-c.
+Relevés : `mesures/tl-c-durchfuehrung.json`, `tl-c-praesenz.json`, `tl-c-koordination.json`, `tl-c-aufgaben.json`, `tl-c-team.json`, `tl-c-abweichungen.json`, `tl-c-offline.json`.
