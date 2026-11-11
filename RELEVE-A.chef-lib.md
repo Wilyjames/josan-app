@@ -147,3 +147,10 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Restent à relire : RENDU p030 rqyj, f47-f94 kahe ; fautes y4wp, eh9s, ubqm, ng6l, xlq2 (P100-08 AuthGate → A.l-storage), a35r (revue-d).
 - Vague 2 : l-woche (exclue du 31 : n270 ⑨, n320 ⑦) d'abord, puis q-waechter (400100), revue-b @134e95a9c5, revue-c, revue-d, perf, f12, f19, p030, q-f22b, q-seed (sortir 6992f0be9 s'il n'est pas prouvé sans effet).
 - Chaîne « Bus A.chef-lib 10 min » active.
+
+## 11. État 11:36Z (chef neuf)
+- TRAIN 31 en prod @40295b7045 / manifeste d39850566f (l-woche retirée → 32). Merge demandé aux 3 vivantes.
+- Vivantes : A.l-revue-b session_016ocQJb7hnYD6DPwiJpqBCT (Opus 5, lots 1-4 rendus, dernier @20c49fb43 ; gate-sweep.json à refabriquer à la fonte) ; A.q-waechter session_016ocQJZD2i6LSYhfnKVFYFo (F-S4 400100 rendu @a371baaf53, AUS berliner_tag ; wagon 2 en cours) ; A.l-revue-c session_016ocQJbYv6Pbv5ArcEGUtPk (lot 1 @b225fdefa2, AUS unique lohn_revue_lib — DÉCISION du chef …-wy3b).
+- Finies et à archiver/archivées : supakv neuve (@161e2ee6e, migration 400300 accordée), storage neuve (@d5986d3422), revue-a neuve (@b1fdf6de5f, attend fonte l-f12 et lot C), woche neuve (@c57aaf068, pause), ancienne f12 (@b8898dc843).
+- RENDU relayés (A + A.chef-train) : storage 1-3, revue-a 1-3, revue-d 1-2, f12 (b8898dc843), supakv (161e2ee6e), woche v3+5-7 (défaire revert bbf82f64d), revue-b 2-4, q-waechter F-S4, revue-c lot 1.
+- Prochaines : revue-d, perf, f12, f19, p030, q-f22b, q-seed. À relire : p030 rqyj, f47-f94 kahe, y4wp/eh9s/ubqm/ng6l/xlq2/a35r.
