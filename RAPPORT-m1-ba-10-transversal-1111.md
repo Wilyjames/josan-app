@@ -51,6 +51,9 @@ Observations routées (pas dans mes modules) :
 | n° | faute | où | état |
 |---|---|---|---|
 | F-1 | Hors ligne, onglets Tank et Material du MA ne s'ouvrent pas ; 6 écrans faul rendus par le MA absents du vorrat du SW (`KraftstoffEinstieg`, `MaterialMaEinstieg`, `MaTeamKanaele`, `AlleMitarbeiterKanal`, `ProfilMaquette`, `LageMitarbeiter`) | `scripts/lib/ma-vorrat.mjs` (PWA / hors ligne, mon domaine) | **corrigé** db9d64262d — banc `src/modules/pwa/__tests__/ba10-ma-vorrat-vollstaendig.test.js` rouge (2 ×) → vert ; inventaire figé de `src/__tests__/faul-hors-ligne/sw-ma-vorrat.test.js` étendu de 14 à 20 (la liste est l'objet du changement, aucune borne relâchée) ; navigateur : 6/6 onglets MA hors ligne, 0 erreur |
+| T-09 (M2) | Deux onglets du même compte : l'onglet sans geste se ferme à 25 min et la sortie (signOut local) ferme aussi l'onglet actif | `src/components/SitzungsWache.jsx` (battement) | **corrigé** — le battement relit le tampon partagé du compte et reprend un geste plus récent (jamais au-delà de « maintenant ») ; banc M2 `T-09-sitzungswache-zwei-tabs.rouge.test.jsx` rouge → vert ; témoins `ba10-t09-sitzungswache-geteilt.test.jsx` (onglet seul se ferme toujours ; tampon d'un autre compte sans effet ; tampon futur ramené) verts avant et après |
+| T-10 (M2) | Le bandeau hors ligne promet « nichts geht verloren » quand la file n'est qu'en mémoire (quota plein, `nurImSpeicher`) | `src/components/OfflineLeiste.jsx` | **corrigé** — `wartetText(n, nurImSpeicher)` : « … nur in diesem Fenster gespeichert: bitte nicht neu laden, bis das Netz zurück ist. » ; banc M2 `T-10-…rouge` rouge → vert ; `ba10-t10-offlineleiste-nur-im-speicher.test.js` 4 × → vert ; texte d'avant inchangé mot pour mot quand la file est sur le disque |
+| T-11 (M2) | La Grenze d'un écran faul affiche le message JS brut anglais | `src/components/FaulerBildschirm.jsx:150` | **corrigé** — `grenzFehlerText(fehler)` passe par `lib/fehlerKlartext.js` ; non allemand → « Ein unerwarteter Fehler ist aufgetreten. » ; original en console ; banc M2 `T-11-…rouge` rouge → vert ; `ba10-t11-fauler-bildschirm-klartext.test.jsx` 5 × → vert |
 | F-2 | La loupe ouvre une Baustelle dans sa plus ancienne semaine (KW 29) au lieu de la semaine courante (KW 46) | `src/lib/globalSuche.js:182-190` (compte A) | **routé** à A, RENDU « FAUTE … », patch collé ; banc `src/modules/suche/__tests__/ba10-baustelle-woche.rouge.mjs` rouge aujourd'hui, vert avec le patch (vérifié sur copie locale, fichier remis intact) |
 
 ## 5. Bancs joués
@@ -60,6 +63,8 @@ Observations routées (pas dans mes modules) :
 - `node src/modules/suche/__tests__/ba10-baustelle-woche.rouge.mjs` : 1 (rouge voulu) ; 0 avec le patch.
 
 Migrations : aucune.
+
+Les trois bancs rouges de M2 (`src/__tests__/audit-transverse-1111/T-09/T-10/T-11`) sont repris tels quels (contenu identique à `m2/audit-transverse-1111` @5dfc9a1499 : la fusion ne peut pas entrer en conflit) et sont verts sur cette branche.
 
 ## POINT D'ARRÊT
 F-1 livré et poussé ; F-2 routé à A. Prochain pas : (a) fusionner la prochaine tête « TRAIN n en prod » ; (b) passe « textes faux ou anglais » et « double envoi » sur les écrans de mes modules (non commencée) ; (c) verdict de A sur F-2.
