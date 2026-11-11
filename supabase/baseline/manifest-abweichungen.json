@@ -26,10 +26,6 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
-    "20261111106200": [
-      "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
-      "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
-    ],
     "20261111424000": [
       "funktion:konto_gueltig_sperre_setzen(p_an boolean)",
       "koerper:konto_gueltig_sperre_setzen(p_an boolean)",
