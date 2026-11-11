@@ -372,3 +372,18 @@ function mitPlanEintraegen(eintraege, verwaltung) {
   const da = new Set(liste.map((e) => e && e.wurzel));
   return liste.concat(plan.filter((e) => e && !da.has(e.wurzel)));
 }
+
+// ------------------------------------------------------------
+//  11.11.2026 · rev-datencenter (parcours 086 P086-2) — UNE BAUSTELLE NE SE
+//  DIT JAMAIS PAR SA CLÉ. L'identifiant d'un Kasten est `<semaine>|<index>` ;
+//  quand sa semaine n'est pas chargée (pièce ancienne), `zielNamen` ne
+//  connaît pas son titre et l'écran écrivait « 02.11-08.11.26|1 ». Il dit
+//  alors la semaine et le Kasten en mots : « 02.11-08.11.26 · Kasten 2 ».
+// ------------------------------------------------------------
+export function zielWort(ziel, zielName) {
+  const n = typeof zielName === "function" ? zielName(ziel) : null;
+  if (n) return n;
+  const id = txt(ziel && ziel.id);
+  const m = txt(ziel && ziel.art) === "kasten" ? /^(.+)\|(\d+)$/.exec(id) : null;
+  return m ? `${m[1]} · Kasten ${Number(m[2]) + 1}` : id;
+}
