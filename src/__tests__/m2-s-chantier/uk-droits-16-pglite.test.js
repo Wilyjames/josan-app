@@ -38,7 +38,7 @@ const setzen = (key, value, version = 1) => db.query(
 const lies = async (key) => { const r = (await q("select value, version from public.app_state where key = $1", [key]))[0]; return r ? { value: JSON.parse(r.value), version: Number(r.version) } : null; };
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261111421600_s_chantier_unterkunft_monat_garde_schalter.sql"] })   // monde d'AVANT S-CHANTIER-08 (le vert d'après : unterkunft-monat-garde-pglite);
   // le miroir du domaine, allumé (en prod c'est un levier d'exploitation : app_config.kv_spiegel)
   await db.query(`insert into public.app_config (key, value) values ('kv_spiegel', $1::jsonb)
                   on conflict (key) do update set value = public.app_config.value || excluded.value`,
@@ -311,7 +311,7 @@ describe("uk-08 · mois clos : aucune garde serveur sur state:unterkunft_entsche
     expect(garden).toEqual([]);
   });
 
-  it.fails("S-CHANTIER uk-08 : le serveur refuse de changer une Entscheidung dont le mois est clos", async () => {
+  it.fails("S-CHANTIER-08 (uk-08), monde SANS 421600 : le serveur refuserait de changer une Entscheidung dont le mois est clos", async () => {
     expect(await umschreiben()).not.toBe("ok");
   });
 });
