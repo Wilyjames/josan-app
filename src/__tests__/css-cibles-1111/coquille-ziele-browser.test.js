@@ -1,6 +1,6 @@
 // ============================================================
 //  12.11.2026 · M3.css-cibles — wagon W5-cibles ① ② : cibles tactiles ≥ 44 px de la coquille
-//  (menu latéral, pied du menu, tête). Banc NAVIGATEUR (Chromium + vite, ?dev=dispo&welt=komm ; aucun réseau hors 127.0.0.1).
+//  (menu latéral, pied du menu, tête, navigation de semaine ‹ KW ›). Banc NAVIGATEUR (Chromium + vite, ?dev=dispo&welt=komm ; aucun réseau hors 127.0.0.1).
 //  VRAI TOUCHER : pour chaque cible visible, les 8 points du bord d'un carré de 44 × 44 px centré sur elle
 //  (à 0,5 px dedans) doivent toucher la cible (document.elementFromPoint → elle ou un descendant), ou la zone d'une
 //  AUTRE cible de la liste (l'écart de 2 px entre deux entrées de menu est partagé) — jamais le vide ni un élément étranger.
@@ -42,6 +42,10 @@ async function schirm(profil, view, breite, hoehe = 900) {
 
 const ZIELE = {
   "menu : entrées": '.side [data-anker^="menue-eintrag-"]',
+  "menu : entrées groupées": ".side .side-grp-items>button",
+  "tête : outils": ".mainbar-tools>.mbt",
+  "semaine : ‹ ›": ".wp>button",
+  "semaine : KW": ".wp>.jw>.jw-knopf",
   "menu : recherche": '.side [data-anker="menue-suche"]',
   "menu : tutorial": '.side [data-anker="menue-tutorial"]',
   "menu : « Nach Nutzung ordnen »": '.side [data-anker="menue-ordnung-schalter"]',
@@ -60,7 +64,9 @@ const tasten = (page) => page.evaluate((ziele) => {
   const vh = innerHeight, vw = innerWidth, out = {}; const alle = Object.values(ziele).join(",");
   for (const [name, sel] of Object.entries(ziele)) {
     const L = [...document.querySelectorAll(sel)].filter((e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e);
-      return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw; });
+      // un groupe de menu REPLIÉ (hauteur 0, overflow:hidden) cache ses entrées : ce ne sont pas des cibles (faux positif de la sonde)
+      for (let a = e.parentElement; a; a = a.parentElement) { if (getComputedStyle(a).overflow !== "visible" && a.getBoundingClientRect().height < 1) return false; }
+      return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && r.bottom > 0 && r.top < vh * 3 && r.right > 0 && r.left < vw; });
     const fehl = [];
     for (const e of L) {
       e.scrollIntoView({ block: "center" });   // au milieu de sa liste qui défile : le bord du défilement n'est pas la cible
@@ -81,6 +87,7 @@ const tasten = (page) => page.evaluate((ziele) => {
 const FAELLE = [
   ["admin", "lage", 1440], ["gf", "lage", 1280], ["dispo", "lage", 1180], ["buero", "lage", 1920],
   ["dispo", "lage", 820], ["admin", "lage", 768],
+  ["admin", "plan", 1440], ["dispo", "plan", 1180], ["gf", "plan", 820],
 ];
 
 describe("W5-cibles · coquille : zone de toucher ≥ 44 px", () => {
