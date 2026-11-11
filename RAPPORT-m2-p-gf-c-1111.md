@@ -68,6 +68,16 @@ Les bancs 03, 04, 11 (en partie) et 13 sont des contrats de source : les fonctio
 - Total : 16 fautes trouvées, 16 routées, 2 déjà corrigées ailleurs (01, 02 — à prouver quand le wagon sera fondu), 0 VERDICT reçu.
 - Règle reçue à 03:57Z : plus de ligne Co-Authored-By dans les commits (les 4 premiers la portent, non réécrits).
 
+
+## Rejeu au TRAIN 30 (prod @b8f4157fed) — fait par le chef M2.chef-profils-b, 11.11 ~09:35Z
+Fenêtre archivée (quota de sessions du compte M2) ; rejeu fait par le chef sur cette branche après `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC.
+- 14 bancs vitest `src/__tests__/profils-1111/gf-c-*.rouge.test.*` : **14/14 encore ROUGES** (code 1 chacun ; aucune erreur d'import : ce sont les vraies assertions qui tombent ; les témoins restent verts).
+- Sondes navigateur : `gf-c-01` code 1 (1 écriture pour 0 frappe, lieu final « Speyer » au lieu de « Mainz ») ; `gf-c-12` code 1 (droit retiré, écriture acceptée 200). 0 requête hors 127.0.0.1.
+- Verdict : **aucune des 16 fautes n'est corrigée par le train 30** (aucun VERDICT reçu non plus). Fautes toujours ouvertes chez leurs propriétaires.
+- Non rejouées cette fois (même faute déjà rouge en vitest) : sondes 05, 06, 07, 09, 10, 13.
+
 ## POINT D'ARRÊT
+Train 30 rejoué (14/14 vitest + 2 sondes : tout rouge). Attend le train suivant (31).
+
 **Passage 2 fini, attend le train suivant.** Pas de 3ᵉ passage (jauge d'usage du compte en alerte).
 À chaque INFO « TRAIN n en prod @<tête> » : `git merge` de la tête (jamais rebase), rejouer les 16 bancs vitest + les sondes navigateur (`gf-c-01, 05, 06, 07, 09, 10, 12, 13`, `gf-c-sonde-papierkorb-doppelt`) ; vert = faute prouvée corrigée ; repasser les écrans touchés.
