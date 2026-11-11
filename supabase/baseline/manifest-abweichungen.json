@@ -40,6 +40,9 @@
     ],
     "20261111419120": [
       "policy:papierkorb.papierkorb_lesen"
+    ],
+    "20261111419500": [
+      "koerper:app_state_ma_antraege_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)"
     ]
   }
 }
