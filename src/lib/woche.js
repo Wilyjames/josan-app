@@ -1194,7 +1194,7 @@ export function ruheVerstoesse(data,fromD,toD){
 //  `clean` des deux côtés, comme `gleicherName` (n°319). Rien de plus large :
 //  ni casse, ni accents.
 // ============================================================
-const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`;
+const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`,absKeyNorm=(name,d)=>`${namensSchluessel(name)}|${isoDay(d)}`;
 // JOSAN-V2-L03 — L'HEURE D'HIVER MANGEAIT LE DERNIER JOUR DE L'ABSENCE.
 // `new Date("2026-10-27")` rend minuit UTC, soit 02:00 locale ; la boucle
 // avance ensuite en heure LOCALE, en gardant 02:00. Au passage a l'heure
@@ -1204,12 +1204,13 @@ const absKey=(name,d)=>`${clean(name)}|${isoDay(d)}`;
 // partout ailleurs dans la maison, et la boucle marche de minuit a minuit.
 export function buildAbsences(antraege){const map=new Map();
   // 27.10.2026 — « abwesend » : le Krank d'un collègue tel que le serveur le montre sans personal.gesundheit_lesen (W4 RLS-Lesen 040770).
-  antraege.filter(a=>(a.typ==="urlaub"||a.typ==="krank"||a.typ==="abwesend")&&abwesenheitInKraft(a)&&a.von).forEach(a=>{
+  // l-woche 4 (11.11.2026) : la clé normalisée (n°321, `namensSchluessel`) est posée À CÔTÉ de la clé exacte — « max muster » à l'Antrag retire « Max Muster » du plan ; un lecteur direct de la Map lit ce qu'il lisait. Liste absente ou entrée nulle : pas de chute.
+  (Array.isArray(antraege)?antraege:[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank"||a.typ==="abwesend")&&abwesenheitInKraft(a)&&a.von).forEach(a=>{
     const s=tagStart(a.von),e=tagStart(a.bis||a.von);
     if(!s||!e)return;
-    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1))map.set(absKey(a.name,d),a.typ==="krank"?"Krank":(a.art||"Abwesend"));});
+    for(let d=new Date(s);d<=e;d.setDate(d.getDate()+1)){const v=a.typ==="krank"?"Krank":(a.art||"Abwesend");map.set(absKey(a.name,d),v);map.set(absKeyNorm(a.name,d),v);}});
   return map;}
-export const isAbsent=(abs,name,date)=>date?abs.get(absKey(name,date)):null;
+export const isAbsent=(abs,name,date)=>date?(abs.get(absKey(name,date))||abs.get(absKeyNorm(name,date))):null;
 
 // ============================================================
 //  13.08 · DÉFAUT n°341 — LE SAKRA MALADE COMPTAIT ENCORE.
