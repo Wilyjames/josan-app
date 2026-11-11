@@ -78,6 +78,32 @@ describe("PR-lohn-c-02 · une Freigabe écrite après la clôture du mois", () =
       expect((await lesen(neu))["2026-11|anna-a"]).toBeTruthy();
     } finally { await schalter(neu, false); }
   });
+  it("AN : la voie par lignes (kv_zeilen_setzen) met app_state à jour → même refus sur le mois clos", async () => {
+    const zeile = (an) => neu.exec(an
+      ? `update public.app_config set value = value || '{"schreib_zeile.lohnfreigabe": "ein"}'::jsonb where key = 'read_from'`
+      : "update public.app_config set value = value - 'schreib_zeile.lohnfreigabe' where key = 'read_from'");
+    await schalter(neu, true);
+    try {
+      await setzeStart(neu); await oeffnen(neu); await schliessen(neu, "2026-10");
+      const z = (aend) => als(neu, "lohn", async () => { await neu.exec("begin");
+        try { const r = (await neu.query("select public.kv_zeilen_setzen($1, $2::jsonb) r", [K, JSON.stringify(Object.entries(aend).map(([id, v]) => ({ id, neu: JSON.stringify(v) })))])).rows[0].r; await neu.exec("commit"); return r; }
+        catch (e) { await neu.exec("rollback"); return e.code + " " + e.message; } });
+      // domaine lignes AUS (état livré) : le serveur répond « aus », rien n'est écrit
+      const aus = await z({ "2026-10|carl-c": rec("2026-10", "carl-c") });
+      expect(aus).toMatchObject({ ok: false, grund: "aus", domaene: "lohnfreigabe" });
+      expect((await lesen(neu))["2026-10|carl-c"]).toBeUndefined();
+      // domaine lignes AN : la mise à jour de app_state passe par la garde
+      await zeile(true);
+      const zu = await z({ "2026-10|carl-c": rec("2026-10", "carl-c") });
+      console.log("[PR-lohn-c-02] kv_zeilen_setzen, mois clos :", typeof zu === "string" ? zu : JSON.stringify(zu));
+      expect(zu).toBe("42501 Lohnfreigabe: Monat 2026-10 ist abgeschlossen");
+      expect((await lesen(neu))["2026-10|carl-c"]).toBeUndefined();
+      const offen = await z({ "2026-11|dora-d": rec("2026-11", "dora-d") });
+      console.log("[PR-lohn-c-02] kv_zeilen_setzen, mois ouvert :", typeof offen === "string" ? offen : JSON.stringify({ ok: offen.ok }));
+      expect(offen).toMatchObject({ ok: true });
+      expect((await lesen(neu))["2026-11|dora-d"]).toBeTruthy();
+    } finally { await zeile(false); await schalter(neu, false); }
+  });
   it("16 rôles + MA : AUS = monde sans migration (codes, valeur) ; hors mois clos AN = AUS", async () => {
     const lauf = async (db, monatZu) => {
       const out = {};
