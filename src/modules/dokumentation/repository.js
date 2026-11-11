@@ -20,7 +20,7 @@
 //  ③ CE MODULE NE MODIFIE RIEN DU MÉTIER. Il lit, il assemble, il dépose un
 //     fichier et il journalise. Un document ne change jamais ce qu'il décrit.
 // ============================================================
-import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, KOLLISION_MELDUNG } from "../../lib/storage.js"; import { leseFehlerListe } from "../../lib/leseFehler.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { clean, uid } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
@@ -1000,7 +1000,7 @@ const _dokumentationRepositoryRoh = {
       ? (!teilDef || !teilDef.zusammengesetzt || (teilDef.teile && !teilDef.teile.includes(abteilungId))
         ? "Kein Teilbuch dieses Buches" : dokuFehler(drole, teilVon, schreibRechte))
       : dokuFehler(drole, abteilungId, schreibRechte);
-    if (fehler) throw new Error(fehler);
+    if (fehler) throw new Error(fehler); const losAm = Date.now();   // parcours 088-1 : l'instant où les lectures de CETTE pièce commencent
     const abteilung = abteilungVon(abteilungId);
     const spanne = periodeSpanne({ art, datum }, jetzt);
     const buchDef = BUECHER[abteilungId] || null;
@@ -1106,7 +1106,7 @@ const _dokumentationRepositoryRoh = {
       dok.bloecke.push(bilder);
       for (const v of Object.values(varianten)) if (v && Array.isArray(v.bloecke)) v.bloecke.push(bilder);
     }
-    return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, buchOhneBetraege, varianten, stand, datenstand,
+    const gefallen = leseFehlerListe().filter((f) => f.am >= losAm); if (gefallen.length) throw new Error(`Nicht gelesen: ${gefallen.map((f) => f.key).join(", ")} — ohne diese Daten wird keine Dokumentation erstellt.`);   /* parcours 088-1 (11.11.2026) : une lecture tombée pendant la fabrication (réseau qui répond mal, navigateur « en ligne ») ne devient plus une pièce vide « keine Vorgänge » — refus nommé */ return { dok, abteilung, spanne, eintraege, ausArchiv, abschnitte, maskieren, buch, buchOhneBetraege, varianten, stand, datenstand,
       bilder: bilder ? bilder.bilder.length : 0, bildQuellen: bildbareAnlagen(buch.anlagen).length,
       schwellen: regeln.schwellen, hatBuch: !!buchDef, hatKundenVariante: !!(buchDef && buchDef.varianten.includes("kunde")) };
   },
