@@ -64,6 +64,17 @@ describe("HOTFIX-NAV · la barre latérale occupe sa hauteur (profils sans Mitar
     expect(m.scroll, `la liste défile de ${m.scroll} px`).toBeLessThanOrEqual(0);
     expect(m.zeileMin).toBeGreaterThanOrEqual(44); expect(m.zeileMax - m.zeileMin).toBeLessThanOrEqual(1);
   }, 30000);
+  it("HOTFIX-NAV-3 · 1920×1080, 16 entrées (Teamleiter) : la liste ne tient pas → écart 0, aucun défilement ajouté par l'écart", async (ctx) => {
+    if (!page) { ctx.skip(); return; }
+    await page.setViewportSize({ width: 1920, height: 1080 }); await page.setContent(seite(16, false));
+    const m = await page.evaluate(MESS);
+    expect(m.ecart, `écart de ${m.ecart} px entre deux entrées`).toBe(0);
+    expect(m.zeileMin).toBeGreaterThanOrEqual(44);
+    // 12 entrées à 1080 tiennent : l'écart régulier y reste
+    await page.setContent(seite(11, false));
+    const k = await page.evaluate(MESS);
+    expect(k.scroll).toBeLessThanOrEqual(0); expect(k.ecart).toBeGreaterThan(0);
+  }, 30000);
   it("1366×768, 9 entrées : la liste ne défile pas, groupée en haut", async (ctx) => {
     if (!page) { ctx.skip(); return; }
     await page.setViewportSize({ width: 1366, height: 768 }); await page.setContent(seite(9, false));
