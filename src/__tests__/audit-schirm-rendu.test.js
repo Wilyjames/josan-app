@@ -99,7 +99,9 @@ vi.mock("@tanstack/react-query", () => {
   };
   // 08.11.2026 (décision B) : NeuInTeamQuellen lit plusieurs requêtes d'un coup ; chacune passe par useQuery (le registre les note).
   const useQueries = (a) => ((a && a.queries) || (Array.isArray(a) ? a : [])).map((o) => lesen(o));
-  return { useQuery, useQueries, useMutation, useQueryClient, QueryClient, QueryClientProvider };
+  // 11.11.2026 (fix31) : PapierkorbAnsicht garde la page précédente pendant la lecture plus profonde ; la vraie lib exporte keepPreviousData (query-core), le double rend l'identité.
+  const keepPreviousData = (prev) => prev;
+  return { useQuery, useQueries, useMutation, useQueryClient, QueryClient, QueryClientProvider, keepPreviousData };
 });
 
 // ------------------------------------------------------------
