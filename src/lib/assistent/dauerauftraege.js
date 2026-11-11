@@ -256,8 +256,17 @@ export function faellig(liste, jetzt = null) {
     //  plus une échéance entière. (Le jour de Berlin lui-même appartient à
     //  `naechsterTermin`, qui pose l'heure murale ; ici on ne compte que des
     //  périodes écoulées.)
+    //  T-05 (audit transverse 11.11) — MAIS ARRONDIR AU PLUS PROCHE COMPTE UNE
+    //  ÉCHÉANCE DÈS LA MOITIÉ DE LA PÉRIODE. Un ordre hebdomadaire dû le
+    //  vendredi, lu le mardi suivant, affichait « verpasst 1 » : quatre jours
+    //  après la seule échéance due, aucune autre n'était pourtant passée, et
+    //  l'écran de l'homme (HeuteReiter) lui montrait un retard qui n'existait
+    //  pas. On compte donc VERS LE BAS — seules les échéances réellement
+    //  passées comptent — avec une tolérance d'UNE HEURE qui garde intact
+    //  S034-2 : la nuit courte de 23 h (floor(47 h / 24 h) valait 1 pour deux
+    //  échéances) rend bien 2, la nuit longue de 25 h aussi.
     const schritt = a.rhythmus && a.rhythmus.taeglich ? 86400000 : 7 * 86400000;
-    const verpasst = Math.max(0, Math.round((nun.getTime() - faelligAb) / schritt));
+    const verpasst = Math.max(0, Math.floor((nun.getTime() - faelligAb + 3600000) / schritt));
     out.push({ auftrag: a, faelligSeit: new Date(faelligAb).toISOString(), verpasst });
   }
   return out;
