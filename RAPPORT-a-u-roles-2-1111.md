@@ -42,17 +42,45 @@ Lu : origin/a/lot-j-geld-sicht-1111 @ 9287a29b8c (RAPPORT, geldSicht.js, migrati
 - Lignes roles.js de A.q-dette : aucune reçue (boîte vide à 04:55Z). Dès réception : écrites SUR une ligne
   existante (1901 inchangé), banc rouge→vert dans src/__tests__/u-roles-1111/.
 
-## 3. Fautes routées vers roles.js
+## 3. Fautes ouvertes dont la correction est dans roles.js
 
-Aucune sur le bus (inbox A.u-roles vide ; aucune FAUTE roles.js dans inbox/ ni cc/ à 04:55Z).
+Relu : les 100 rapports docs/PARCOURS-1111/NNN.md (origin/a/parcours-NNN-1111), RAPPORT-a-rev-lib-1111.md @1af4f418fd,
+src/__tests__/rev-rechte-1111/HORS-PERIMETRE.md @ca7709ef22. Boîte bus : vide.
+
+- **P040-05 — CORRIGÉE** (commit 8e112f7439). roles.js l.903, remplacée une pour une :
+  avant `"Kein Profil hinterlegt — bitte bei der Disposition melden."`,
+  après `"Kein Profil hinterlegt — bitte bei Administrator oder Geschäftsführung melden."`.
+  Un texte ; aucun droit, aucune vue ne change. Banc src/__tests__/u-roles-1111/p040-05-kein-profil-text.test.js :
+  2 failed | 3 passed avant, 5 passed après. Les 21 bancs qui lisent KEIN_PROFIL : 290 passed.
+- Aucune autre faute ouverte ne se corrige dans roles.js. Celles qui CITENT roles.js sont des décisions du
+  propriétaire, laissées telles quelles (aucun droit retiré ni donné sans lui) :
+  - P029/P030 : `stammGruppeDarf` (roles.js:966) laisse l'Einsatzleitung écrire Parameter/Mitarbeiter alors que
+    la l.279 dit « LECTURE ». Fermer = retirer un droit que le serveur accorde → décision + interrupteur + migration.
+  - P015 question 1 : le Teamleiter décide-t-il Gespräche / « sonstige » (S30 du 06.09 contre l'ordre du 24.10).
+  - P074 : le QM envoie la Tages-Nachricht Material (`nachrichten` = tous les profils, roles.js:1556) ; conforme à la matrice.
+- Hors de mon fichier, signalé : FAUTE U-ROLES-L1 → A.chef-lib (bus 20261111T035326Z-A_u-roles-A_chef-lib-hlji) :
+  rechteKatalog.js sans les deux droits du lot J ; sondes scripts/v10/oeil/r07-*.mjs et r11-mitarbeiter-prealable.mjs
+  qui recopient l'ancien KEIN_PROFIL_TEXT.
+
+## Banc de garde R6
+
+src/__tests__/u-roles-1111/r6-koordination-ein-rollenname-je-entscheid.test.js : 1 failed | 2 passed sur la base
+(voulu : deux `r !== "qm"`), 3 passed avec logic.js de 70719f19d1. Il reste ROUGE sur cette branche tant que
+a/rev-koordination-1111 n'est pas fondue : fondre rev-koordination AVANT ou AVEC ce wagon.
 
 ## Bancs joués (codes nus)
 
-- src/__tests__/rechte/rollen-inventar-wache.test.js sur la base : 1 failed | 12 passed
-- idem avec koordination de 70719f19d1 : 13 passed
+- rechte/rollen-inventar-wache sur la base : 1 failed | 12 passed ; avec koordination de 70719f19d1 : 13 passed
 - d3-ein-einziger-bericht-leser + mod-koordination-1111-10 avec 70719f19d1 : 41 passed
+- u-roles-1111/ (2 fichiers) sur la tête : 1 failed | 7 passed (le rouge = garde R6, voulu)
+- 21 bancs KEIN_PROFIL + p040-05 : 290 passed ; eslint src/lib/roles.js src/__tests__/u-roles-1111 : 0
+
+## Lignes
+
+App.jsx 22520 · styles.js 21440 · roles.js 1901 — avant et après chaque commit (roles.js numstat 1/1).
 
 ## POINT D'ARRÊT
 
-R6 instruit : se verdit par la fonte de a/rev-koordination-1111 @ 70719f19d1 (rien chez moi).
-En attente : lignes roles.js de A.q-dette (lot J) et fautes routées. Aucun fichier de code modifié sur cette branche.
+R6 : se ferme par la fonte de a/rev-koordination-1111 @70719f19d1. P040-05 corrigée. Lot J : aucune ligne roles.js
+requise ; en attente des lignes de A.q-dette s'il en a. Prochain pas : merge de origin/coord/train-ecrans-5 après le
+deploy du train 30, re-vérifier les trois wc -l ; traiter toute FAUTE roles.js routée.
