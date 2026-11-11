@@ -101,7 +101,46 @@ rajouté les 4 lignes de 20261111208000 (rev-chat 22). Sans elles, M02 est rouge
 Bancs : la même liste qu'au §8 → 0 (226 fichiers, 1425 tests, 1 sauté), y compris `lot-m-alle-frappe` et
 `lot-m-alle-nie-leer` ; eslint → 0.
 
-## POINT D'ARRÊT
+## 10. Fautes reçues sur le bus et traitées (11.11, rev-chat 24 à 28)
 
-Wagon n°2 rendu après le VERDICT. Prochain pas : les FAUTES reçues sur le bus (S-KOMM-20/22, V-01/02/04/09,
-F22b, V-03), puis la lenteur des longs fils Schicht.
+| Faute | De | Résultat | Banc |
+|---|---|---|---|
+| S-KOMM-20 (tables : les 300 plus anciens) | M2.s-komm | déjà corrigée par rev-chat 8 (D2) | `rev-chat-1111/d2-kein-verlust-ueber-300` |
+| S-KOMM-22 (un message sans auteur jamais non lu) | M2.s-komm | corrigée rev-chat 24 : `.or(autor_id.is.null,autor_id.neq.<uid>)` | `chat/__tests__/rev2-k4-ungelesen-ohne-autor` (rouge 1≠2 avant) ; faux RPC et décor de `ext38-p11-tables-badge` alignés sur la migration serveur 20261111423210 de M2 |
+| F22b eslint | A.q-f22b | `komm-12/chat-archiv-pglite.test.js:13` (`code` retiré) ; `bilderSchlank.js:127` et `team-confort-1:140` déjà à 0 ici | eslint --quiet → 0 |
+| V-01 « Alle Funktionen » planté | M1.r17b | déjà corrigée par LOT M (`MaChatSchichten.jsx:663`) | LOT M |
+| V-02 Alle Mitarbeiter vide | M1.r17b | déjà corrigée par LOT M (l.156-163) | `lot-m-alle-nie-leer` |
+| V-09 « Erledigt » trop tôt | M1.r17b | rev-chat 25 : la 3e étape dit « Ergebnis » sans résultat (tranché par analogie avec la tête de `gesendetAnsicht.js`) | `chat/__tests__/rev2-v09-gesendet-ohne-ergebnis` |
+| V-04 en-tête à 390 px | M1.r17b | part chat rev-chat 26 (sous-titre en 2 lignes, mot Zurück masquable) ; part CSS envoyée à A (bus 20261111T094421Z-M1_t-chat-A-jc1x, `styles.js:1052`) | `chat/__tests__/rev2-v04-fil-kopf-390` ; captures 390/1440 faites au Playwright local |
+| V-03 palette : fils vides | M1.t-mateam | rev-chat 27 : `kv.nachrichten` sert `SEED_MA_TEAM_B1.faeden[konvId]` en monde palette (import dynamique, build vérifié sans le seed) ; visible quand a/rev-mateam-1111 sera fondue | `chat/__tests__/rev2-v03-palette-faeden` |
+| ancre komm-12-team-zitate:43 | M1.t-dispoteam | rev-chat 28 : accepte les deux formes de KommTeam | vert ici et sur a/rev-dispoteam-1111 |
+
+Prévisualisation DEV ajoutée : `src/modules/chat/__vorschau__/VAbteilungFilKopf.jsx` (harnais `maTeamB1/werkzeug/fil-premium.cjs`).
+
+## 11. Merge de l'assemblage 31 @32ea67301a (d1be423bdc) et état des bancs
+
+Conflit unique : le manifeste, résolu avec le côté train + les 4 lignes de 208000. Le merge de `coord/train-ecrans-5` @fddbebab1e
+(express 30b) a été ANNULÉ : 14 conflits, tous dans des artefacts de chaîne `docs/AUTOPILOT/**`, dont JOUBAR-TABELLE.json
+(interdit). Ils opposent le train 30 express à l'assemblage 31 : c'est à A de les refabriquer.
+
+Bancs sur d1be423bdc : `npx vitest run src/modules/chat src/__tests__/rev-chat-1111 src/__tests__/mod-chat-1111 src/__tests__/komm-12 src/modules/maTeamB1 src/modules/maTeamB2 src/modules/dispoteam src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js --maxWorkers=4` → 1 :
+237 fichiers verts, 2 rouges, et les mêmes 2 rouges sur la tête NUE de l'assemblage 31 (rejoués dans un worktree séparé) :
+`komm-12/zitat-alle-gruppen-pglite` (« rejeu de la même id », 'ok' au lieu de '22023') et M02 (63 écarts, aucun du chat).
+Aucun des deux ne vient de cette branche. `npx eslint src/modules/chat src/__tests__/rev-chat-1111 src/__tests__/komm-12/chat-archiv-pglite.test.js --quiet` → 0.
+
+## POINT D'ARRÊT (passation à M2, ordre du 11.11 09:50Z)
+
+Tête poussée : voir `git log -1 origin/a/rev-chat-1111` (commit « rev-chat 29 »). Aucun WIP en dehors de ce commit, aucun patch en attente.
+
+RENDU à faire en premier : wagon n°3 vers A (le dernier rendu est le n°2 @167ea85e36). Il contient rev-chat 24 à 28, le merge
+de l'assemblage 31 @32ea67301a, la migration 20261111208000 seule (non posée, interrupteur AUS) et les 2 rouges de
+l'assemblage nommés ci-dessus.
+
+Messages du bus NON traités :
+- 20261111T035716Z-M1_t-serveur-M1_t-chat-ze1m (CONTRAT pièces jointes dans les groupes, migration 20261111410000 non posée) :
+  le côté chat reste à écrire (TeamGruppen / AlleMitarbeiterKanal : `team_anhang_senden`, `team_anhaenge_lesen`,
+  `team_anhang_lesen`, avec repli « kommen bald » sur PGRST202/42883). `GRUPPE_ANHANG_SERVER` vit dans dispoteam (M1.t-dispoteam).
+
+Reste à faire (revue en profondeur) : la lenteur des longs fils Schicht (`repository.js`, CHAT_MAX 300, pagination,
+mesure avant/après) ; la file hors ligne et l'ordre des messages du fil Schicht ; les points faibles Team 2, 8, 10 côté chat ;
+V-04 côté CSS chez A. Mon chef M1.chef-modules (ancienne session session_013TyqLJGuMDLy2HRZYdCnDe) était inactif à 09:25.
