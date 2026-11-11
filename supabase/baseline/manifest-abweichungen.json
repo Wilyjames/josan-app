@@ -20,7 +20,6 @@
     "tabelle:audit_g6_nz_sicherung_20261104": "Sauvegarde ponctuelle du rattrapage AUD-BACK-G6-003 (04.11.2026, décision du propriétaire) créée en production hors migration ; aucun droit client (seuls postgres/service_role). À supprimer par décision du propriétaire une fois le Lohn de septembre/octobre validé."
   },
   "ausstehend": {
-    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit.",
     "20261105030100": [
       "koerper:eventlog_kv_eintrag(l event_log)",
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
@@ -71,6 +70,50 @@
       "koerper:ma_gesperrte_funktionen(p_ma uuid)",
       "koerper:ma_voraussetzung_offen(p_ma uuid)",
       "koerper:planbar_medizinisch(p_fragen jsonb)"
+    ],
+    "20261111106000": [
+      "funktion:dokumente_ma_koepfe_seit(p_marke text)",
+      "funktion:dokumente_wahlkoepfe_seit(p_marke text)",
+      "koerper:dokumente_ma_koepfe_seit(p_marke text)",
+      "koerper:dokumente_wahlkoepfe_seit(p_marke text)"
+    ],
+    "20261111106100": [
+      "constraint:app_state_datei_kopf.app_state_datei_kopf_pkey",
+      "funktion:app_state_datei_kopf_an()",
+      "funktion:app_state_datei_kopf_folgen()",
+      "funktion:app_state_datei_kopf_holen(p_key text, p_version bigint, p_am timestamp with time zone, p_laenge bigint)",
+      "funktion:app_state_datei_kopf_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)",
+      "funktion:app_state_datei_meta_kopf(p_keys text[])",
+      "index:app_state_datei_kopf_pkey",
+      "koerper:app_state_datei_kopf_an()",
+      "koerper:app_state_datei_kopf_folgen()",
+      "koerper:app_state_datei_kopf_holen(p_key text, p_version bigint, p_am timestamp with time zone, p_laenge bigint)",
+      "koerper:app_state_datei_kopf_setzen(p_key text, p_value text, p_version bigint, p_am timestamp with time zone)",
+      "koerper:app_state_datei_meta_kopf(p_keys text[])",
+      "recht:app_state_datei_kopf anon",
+      "recht:app_state_datei_kopf authenticated",
+      "recht:app_state_datei_kopf service_role",
+      "spalte:app_state_datei_kopf.am",
+      "spalte:app_state_datei_kopf.groesse",
+      "spalte:app_state_datei_kopf.key",
+      "spalte:app_state_datei_kopf.laenge",
+      "spalte:app_state_datei_kopf.name",
+      "spalte:app_state_datei_kopf.objekt",
+      "spalte:app_state_datei_kopf.sha256",
+      "spalte:app_state_datei_kopf.typ",
+      "spalte:app_state_datei_kopf.version",
+      "tabelle:app_state_datei_kopf",
+      "trigger:app_state.trg_98_datei_kopf"
+    ],
+    "20261111106200": [
+      "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
+      "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
+    ],
+    "20261111106300": [
+      "funktion:app_state_eigen_lesen_viele(p_wert jsonb)",
+      "koerper:app_state_eigen_lesen_pfade(p_neu jsonb, p_pfade jsonb, p_ids text[], p_regel jsonb)",
+      "koerper:app_state_eigen_lesen_projektion(p_spec jsonb, p_wert jsonb, p_ids text[], p_name text)",
+      "koerper:app_state_eigen_lesen_viele(p_wert jsonb)"
     ],
     "20261111111000": [
       "funktion:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
@@ -147,6 +190,7 @@
       "koerper:app_state_eigen_lesen_ohne(p_spec jsonb, p_wert jsonb, p_roh jsonb)",
       "koerper:app_state_eigen_ohne(p_spec jsonb, p_wert jsonb, p_alt jsonb, p_lesen boolean)",
       "koerper:app_state_spec_recht(p_recht text)"
-    ]
+    ],
+    "_zweck": "version de migration → écarts qu'elle produit tant qu'elle n'est pas posée sur la référence (Production). Retirer la ligne après application + manifeste re-écrit."
   }
 }
