@@ -6069,7 +6069,7 @@ function Dispo(props){
                ne signe jamais, et `akteur` juste au-dessus en est un. */
             unterzeichner={unterzeichnerName(props.account?.email,props.dispoProfiles)}
             weeks={data.weeks} qualis={props.qualis}
-            onVorschauAktion={(a)=>go(a.ziel)} personZiel={personZiel}/>}
+            onVorschauAktion={(a)=>oeffneZiel({view:a.ziel,weekTag:(a.kontext&&a.kontext.weekTag)||undefined})} personZiel={personZiel}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
             zuweisen, Ziele, Überwachung, Eskalationen). goto guardé par allow. */}
         {["koord","todosall","ziele","ueberwachung"].includes(view)&&
