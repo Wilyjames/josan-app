@@ -47,6 +47,7 @@ import { readFileSync, readdirSync, statSync, writeFileSync, existsSync, unlinkS
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { RACINE } from "./geste-schema.mjs";
+import { registreLesen } from "./liens-format.mjs";
 
 const SRC = join(RACINE, "src");
 const LAUF4 = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
@@ -598,7 +599,7 @@ const GATE_SWEEP = r(join(SRC, "diagnose", "gate-sweep.json"));
 const PORTES_REGISTRE_SCHREIBEND = new Set((GATE_SWEEP.tore || []).filter((x) => x.schreibend).map((x) => x.porte));
 const SEITEN = r(join(SRC, "diagnose", "seiten-abdeckung.json"));
 const LIENS_CHEMIN = [join(LAUF4, "LIENS-LAUF-4.json"), join(RACINE, "docs", "AUTOPILOT", "VT2609", "LIENS-LAUF-4.json")];
-const LIENS = (LIENS_CHEMIN.find(existsSync) && r(LIENS_CHEMIN.find(existsSync))) || { liens: [] };
+const LIENS = (LIENS_CHEMIN.find(existsSync) && registreLesen(LIENS_CHEMIN.find(existsSync))) || { liens: [] };
 
 /** L'ancre déclarée d'une porte : FAKTEN (K4, schirm+anker relevés porte par porte) en
  *  priorité, sinon le premier lien dont elle est l'écrivain (LIENS-LAUF-4.json, K1). */

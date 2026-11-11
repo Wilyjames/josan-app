@@ -47,6 +47,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { RACINE } from "./geste-schema.mjs";
 import { pruefeFenster } from "./ecran/pruefen.mjs";
+import { registreLesen } from "./liens-format.mjs";
 
 const REGISTRE = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "LIENS-LAUF-4.json");
 const ZIEL = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "BASIS-KANDIDATEN.json");
@@ -111,7 +112,7 @@ export function gestesSansBasis(r) {
 }
 
 export function bauen() {
-  const reg = JSON.parse(readFileSync(REGISTRE, "utf8"));
+  const reg = registreLesen(REGISTRE);
   const gestes = gestesSansBasis(pruefeFenster());
   const portes = {};
   for (const g of gestes) {
