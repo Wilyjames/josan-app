@@ -65,7 +65,15 @@ Dans les fichiers GELÉS (à envoyer à M1.lot-j / M1.lot-k, pas encore envoyé)
 - Fichier gelé (Lots J/K) : le Lot K porte déjà la même correction serveur ; mes trois lignes sont alignées MOT POUR MOT sur les siennes → `git merge-tree` contre a/lot-j-geld-sicht-1111 et a/lot-k-paie-reste-1111 : code 0, aucun conflit.
 - Reste au domaine : la phrase allemande neuve (« Nicht gelesen: … ») est dynamique, pas au dictionnaire (règle n°232) — à faire.
 
+## S-CHANTIER-11/12/13 (M2.s-chantier) — reprise M2 11.11 ~13:25Z
+- S-CHANTIER-11 corrigée : erstellen range la Chronik d'un lecteur sans montants sur la lignée « ohneBetraege » (comme senden). Banc neuf rouge→vert. Le banc pglite de M2 (pd-03, it.fails) simule l'archivage avec `variante: ""` écrit en dur : il ne basculera PAS avec cette correction (à revoir par son auteur). Aucun conflit Lot J/K (merge-tree code 0).
+- S-CHANTIER-12 (N+1 semaines) et S-CHANTIER-13 (archive sans borne) : NON FAITES. Chantiers de performance ; la borne de 12 est à valider avec le domaine statistik, et 13 est un « lot à part » selon l'envoi (porte des lignes kv_zeilen).
+- Train : coord/train-ecrans-5 fusionné (c5aa80dc35), bancs dokumentation + voisins 55 fichiers / 622 verts.
+
 ## POINT D'ARRÊT
+M2, 11.11 ~13:25Z : tête poussée = ce commit. Rien en cours. Reste : S-CHANTIER-12, -13 ; constats 1–15 ci-dessous.
+
+## POINT D'ARRÊT précédent (11:20Z)
 M2 (reprise de M1.c-projekte), 11.11 ~11:20Z : 088-1 corrigée et poussée (ce commit), RENDU à A. Rien en cours non poussé. Suite : messages sans accusé de inbox/M1.c-projekte, puis constats 1–15 ci-dessus.
 
 ## POINT D'ARRÊT précédent
