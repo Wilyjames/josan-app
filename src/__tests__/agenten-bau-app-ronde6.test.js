@@ -163,7 +163,7 @@ describe("② S86 — la file hors ligne se DIT, et « Abmelden » ne part plus 
 describe("③ S83 — un refus de navigation dit le profil ET laisse une ligne", () => {
   it("le code du refus est émis, nommé, et traduisible", () => {
     expect(APP).toContain('aktion:"zugriff_verweigert"');
-    expect(APP, "le profil refusé est nommé").toContain("(${tt(DROLE_LABEL[drole]||drole)})");
+    expect(APP, "le profil refusé est nommé").toContain("(${tt(DROLE_LABEL[drole]||(drole===KEIN_PROFIL?\"Kein Profil\":drole))})");   // u-app1-e : P037-F3 nomme aussi le compte sans profil
     expect(AKTION_LABEL.zugriff_verweigert).toBe("Zugriff verweigert");
     expect(aktionLabel("zugriff_verweigert", (s) => `[xx]${s}`)).toBe("[xx]Zugriff verweigert");
   });

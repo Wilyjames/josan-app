@@ -37,6 +37,7 @@ function pastille({ drole, antraege = ANTRAEGE, sonstige = SONSTIGE }) {
     abwesenheitUnentschieden,
     useSonstigeAntraege: () => ({ antraege: sonstige, checkins: [], papierkorb: [], laedt: false }),
     kannBearbeiten: antr_.kannBearbeiten, antragOffen: antr_.antragOffen,
+    antragEntscheidetWirklich: antr_.antragEntscheidetWirklich,   // u-app1-d : la ligne déclare aussi openAEnt (P015-F3)
   };
   return ausfuehren(`${quelle}\nreturn ${antr};`, namen);
 }
