@@ -92,7 +92,16 @@ demandent une migration : M1.t-serveur) ; CSS 390/820/1440.
 ajoutée à la fin de `ausstehend`. Aucune autre ligne changée.
 Bancs après merge : `npx vitest run src/modules/chat src/__tests__/rev-chat-1111 src/__tests__/mod-chat-1111 src/modules/maTeamB1 src/modules/maTeamB2 src/modules/dispoteam src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js --maxWorkers=4` → 0 (221 fichiers, 1407 tests, 1 sauté) ; `npx eslint src/modules/chat src/__tests__/rev-chat-1111` → 0.
 
+## 9. VERDICT de A (train 31) et merge de l'assemblage
+
+A a exclu @164fb234c4 du train 31 : un bloc d'`AlleMitarbeiterKanal.jsx` entrait en conflit avec LOT M 5, déjà fondu.
+J'ai fusionné `origin/a/train-31-assemblage-1111` @8f3aed2243 et résolu le bloc par l'union écrite au VERDICT :
+`setGelesen` (LOT M) et `stehen` (F20-H1) sont gardés tous les deux. Pour le manifeste, j'ai pris le côté train et
+rajouté les 4 lignes de 20261111208000 (rev-chat 22). Sans elles, M02 est rouge sur ces 4 lignes et sur elles seules.
+Bancs : la même liste qu'au §8 → 0 (226 fichiers, 1425 tests, 1 sauté), y compris `lot-m-alle-frappe` et
+`lot-m-alle-nie-leer` ; eslint → 0.
+
 ## POINT D'ARRÊT
 
-Lot 1 « collisions » vert, fusionné avec le train 30, rendu à A. Prochain pas : la lenteur des longs fils Schicht
-dans `repository.js` (nachrichten, CHAT_MAX 300), mesurée avant et après.
+Wagon n°2 rendu après le VERDICT. Prochain pas : les FAUTES reçues sur le bus (S-KOMM-20/22, V-01/02/04/09,
+F22b, V-03), puis la lenteur des longs fils Schicht.
