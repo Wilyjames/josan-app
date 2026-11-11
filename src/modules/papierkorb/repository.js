@@ -63,10 +63,20 @@ export async function papierkorbVerlaufNachziehen(roh, was) {
 //  Zeile, die später niemand erklären kann.
 // ============================================================
 
+// REVUE PK-7 (décision n° 23) : la porte neuve ARCHIVE et écrit le journal (20261111302000) ;
+// tant qu'elle manque au serveur (PGRST202 / 42883 / 404), l'ancienne porte, et le poste écrit le journal.
+const porteFehlt = (e, status) => !!e && (e.code === "PGRST202" || e.code === "42883" || status === 404);
 export async function papierkorbEndgueltigLoeschen(id) {
-  const { data, error } = await (await client()).rpc("papierkorb_leeren", { p_id: id });
+  const sb = await client();
+  const neu = await sb.rpc("papierkorb_endgueltig_archivieren", { p_id: id });
+  if (!neu.error && neu.data && typeof neu.data === "object") {
+    const d = neu.data;
+    return { ok: d.ok === true, gefunden: d.gefunden === true, archiviert: d.archiviert === true, protokolliert: d.protokolliert === true };
+  }
+  if (neu.error && !porteFehlt(neu.error, neu.status)) throw neu.error;
+  const { data, error } = await sb.rpc("papierkorb_leeren", { p_id: id });
   if (error) throw error;
-  return { ok: data === true, gefunden: data === true };
+  return { ok: data === true, gefunden: data === true, archiviert: false, protokolliert: false };
 }
 
 /** AUDIT 11.11.2026 : NICHT dieselbe Regel wie `papierkorbVerlaufNachziehen` — `papierkorb_leeren`
@@ -81,4 +91,9 @@ export async function papierkorbEndgueltigVerlaufNachziehen(roh, was) {
   return logEreignis({ domaene: PAPIERKORB_VERLAUF_DOMAENE(roh.domaene), aktion: "papierkorb_endgueltig_geloescht",
     ref: roh.id, vorher: "im Papierkorb", nachher: "endgültig gelöscht" + (was ? `: ${was}` : ""),
     grund: roh.grund || null, details: { papierkorb_id: roh.id, domaene: roh.domaene, eintrag_id: roh.eintrag_id || null, verlauf_modus: modus } });
+}
+/** PK-7 : après le geste, la ligne du Verlauf — sauf si la porte neuve l'a déjà écrite (jamais deux lignes). */
+export async function papierkorbEndgueltigNachziehenWennNoetig(antwort, roh, was) {
+  if (!antwort || !antwort.ok || antwort.protokolliert) return null;
+  return papierkorbEndgueltigVerlaufNachziehen(roh, was);
 }
