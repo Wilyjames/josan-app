@@ -580,7 +580,15 @@ const _dateienRepositoryRoh = {
     if (!weg) throw new Error("Foto nicht im Papierkorb");
     const S = await sGet(BAUSTELLENFOTOS_KEY, {});
     const alte = S[baustelleKey] || [];
-    if (alte.some((f) => f && f.id === fotoId)) throw new Error("Foto ist bereits im Dossier");
+    // PR-verw-c-04 (11.11) : la photo est déjà revenue dans CE Kasten et sa
+    // ligne de corbeille est restée (écriture de la corbeille en collision,
+    // geste rejoué, ou retrait à moitié fait) — on FINIT le geste au lieu de
+    // lever : la ligne de corbeille part, le dossier ne change pas.
+    if (alte.some((f) => f && f.id === fotoId)) {
+      await sSet(FOTOS_PAPIERKORB_KEY, liste.filter((f) => !(f && f.id === fotoId && f.baustelleKey === baustelleKey)));
+      invalidateFotos();
+      return alte.find((f) => f && f.id === fotoId);
+    }
     // PR-verw-c-03 (11.11) : la même pièce (même id) vit dans un AUTRE Kasten
     // (déplacée pendant le retrait) — la remettre ici la compterait deux fois.
     const ailleurs = fotoKastenVon(S, fotoId);
