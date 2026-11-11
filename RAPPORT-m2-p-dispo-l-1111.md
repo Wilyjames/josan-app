@@ -136,3 +136,10 @@ Au prochain train : `git merge` de la tête (jamais rebase) ; `TZ=UTC node scrip
 - `dispo-l-04-cockpit-recalcul.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `dispo-l-01-praesenz.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"lectures_plan_praesenz":{"plan:praesenz:09.11-15.11.26":1},"ecritures":0}
 - `dispo-l-03-wochen-n1.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"requetes_connexion":108,"plan_woche_lesen":0,"plan_wochen_lesen":5}
+
+## Rejeu au TRAIN 32c EN PROD + 37 EIN — contre-rejeu des verts neufs — interrupteurs EIN au banc : 37 clés (@145305cc56) — par le chef M2.chef-profils, 19:13Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 2, bancs cassés : 0.
+- `dispo-l-02-part-deux-vagues.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `dispo-l-04-cockpit-recalcul.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `dispo-l-01-praesenz.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"lectures_plan_praesenz":{"plan:praesenz:09.11-15.11.26":1},"ecritures":0}
+- `dispo-l-03-wochen-n1.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {"requetes_connexion":104,"plan_woche_lesen":0,"plan_wochen_lesen":5}
