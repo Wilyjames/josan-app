@@ -73,3 +73,20 @@ Non vérifié : le banc entier ; eslint ; l'écran des parcours 071–074 (leurs
 
 ## POINT D'ARRÊT
 Passage train 30 fini, attend le train suivant. Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase) ; `git diff --name-only 2a8b95bc09 <tête>` ; rejouer les 18 « PAS DANS CE TRAIN » dont la branche est ancêtre de la nouvelle tête (commande : `TZ=Europe/Berlin npx vitest run src/__tests__/preuves-1111/<banc>`, un à la fois ; banc navigateur 075 avec `PARCOURS_DIST` propre). Pour P073-F4 : juger par le banc repris de corr-g3. Pour P071-1/-3/-4, P073-F6, P074-F2 : il faut les deux branches. P075-2, P075-3, P072-3 : ouvertes, à regarder si le relevé les dit corrigées.
+
+## AVENANT 1 (reçu 04:03Z) — wagons des 18 « PAS DANS CE TRAIN » (REPRISE §4)
+`git merge-base --is-ancestor <hash> 2a8b95bc09` : seul 7aff8b7675 (P075-5) rend 0. Pour les autres, hash du correctif contre le hash VERT de son wagon :
+
+| branche | wagon (hash vert) | fautes | correctifs dans le hash vert ? |
+|---|---|---|---|
+| a/rev-smart-1111 | 8d2b17a694 (+4) | P071-1, -2, -3, -4 (parts smart) | oui (b69531c0cd, 62a74f9e07, bc87344edb, 22f3608dd2) |
+| a/lot-c-sid-1111 | 13ea8ecf1a (PAS FINI, fondu en dernier ; suite sur a/u-app1-1111) | P071-1, -3, -4 (App.jsx), P073-F5/F6/F7, P074-F2 (App.jsx), P075-4 | oui (d335c6b8e4, 103f4a6a71, d2a4ee2d95, 5f187e8ae6, 5f85edb699, ce1f6fef6e, 9ac12b3fd2) |
+| a/rev-ln-1111 | 26d9fa1e88 TÊTE | P072-1, P072-D2 | oui |
+| a/corr-g3-divers-1111 | 17aab2113b (+5 WIP, ne pas fondre la tête) | P073-F1, -F2, -F3, -F4, P074-F1, -F2 | oui (105160ba19, bbe6d46ee8, ed856919e, 8b4641766c) — aucun dans le « +5 » |
+| a/lot-k-paie-reste-1111 | 9d7684a035 (+5) | P073-F6 (part lohnsaetze) | oui (eac53f2357) |
+| a/rev-lib-1111 | **PAS DE WAGON** | P072-2 (4a06a6cdc1) | signalé à A.l-f19, qui tient planung.js : bus 20261111T040433Z-M2_v15-A_l-f19-twqa |
+| a/corr-verwaltung-1111 | **PAS DE WAGON** | P075-1 (fa688a697f) | signalé à M1.r29a, qui tient la branche : bus 20261111T040447Z-M2_v15-M1_r29a-tj96 |
+
+Mes bancs ont été joués aux TÊTES des branches (plus loin que les hashes verts) : au train, c'est l'arbre fondu qui jugera.
+P073-F4 : selon l'avenant (point 3), c'est la REPRISE de corr-g3 qui juge ; le .rouge d'origine reste rouge parce qu'il exige « disabled » et que la correction retire le bouton.
+Depuis l'avenant : commits sans ligne Co-Authored-By. Les 3 premiers commits poussés en portent une ; ils ne sont pas réécrits (règle : rien de poussé n'est réécrit).
