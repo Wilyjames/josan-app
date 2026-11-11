@@ -33,7 +33,7 @@ export async function saveFile(id,f,{einmal=false,nurIn=null}={}){
   if(!id||!f||!f.data)throw new Error("Datei ist leer");
   const roh={...f};delete roh.sha256;
   const sha256=await sha256VonDatenUrl(roh.data);
-  await sSet("file:"+id,sha256?{...roh,sha256}:roh);
+  if(dateiOhneNetz()){await dateiWartet(id,sha256?{...roh,sha256}:roh);await dateiIndexieren(id);return id;} await sSet("file:"+id,sha256?{...roh,sha256}:roh);   // L-REFUS-7 · ba04-6 : HORS LIGNE, le binaire attend dans la file IndexedDB (même id, rejoué au retour du réseau) — fin du fichier
   // window.storage masque historiquement certaines erreurs réseau. Ne jamais
   // créer ensuite une pièce jointe dont le binaire n'a pas été enregistré.
   const kopf=await sKopf("file:"+id),gespeichert=kopf?(kopf.da?kopf:null):await sGet("file:"+id,null);   // W2 P09 (26.10.2026) : le serveur confirme une valeur NON NULLE sous cette clef (quelques octets) au lieu de rendre le binaire entier (jusqu'à 3,4 Mo) ; sans ce reçu (démo, poste seul, hôte ancien, lecture tombée), relecture entière comme avant
@@ -205,7 +205,7 @@ export async function dateiEntfernen(id){
   });
   return{datei:kopf?kopf.da:!!(vorher&&vorher.data),zeile};
 }
-export async function getFile(id){return await sGet("file:"+id,null);}
+export async function getFile(id){const w=await dateiAusWarteschlange(id);if(w)return w;return await sGet("file:"+id,null);}   // L-REFUS-7 · ba04-6 : un fichier déposé hors ligne se lit sur l'appareil avant l'envoi
 // l-revue-b (11.11.2026) · F27, côté lecteur — UNE LECTURE TOMBÉE N'EST PAS UN
 // FICHIER QUI MANQUE. Hors ligne (503, timeout), `sGet` rend son repli `null`
 // sans lever : `getFile` ne pouvait pas le savoir, et qui lisait « null »
@@ -215,7 +215,7 @@ export async function getFile(id){return await sGet("file:"+id,null);}
 // `getFile` garde sa forme pour ses appelants.
 export async function getFileStand(id){
   const key="file:"+String(id||"");
-  let datei;   // lint no-useless-assignment (11.11.2026) : chaque chemin l'affecte avant de le lire
+  let datei;{const w=await dateiAusWarteschlange(id);if(w)return{datei:w,stand:"da"};}   // lint no-useless-assignment (11.11.2026) : chaque chemin l'affecte avant de le lire · L-REFUS-7 · ba04-6 : la file hors ligne d'abord
   // Quand storage.js offre `sGetStand` (a/l-storage-1111 : la réponse de CETTE
   // lecture, session morte comprise), c'est lui qui fait foi ; d'ici là, le
   // registre des lectures tombées (réseau).
@@ -359,4 +359,74 @@ export function dateiIndexNachholen(){
 if(typeof window!=="undefined"&&typeof window.addEventListener==="function"){
   window.addEventListener("online",()=>{dateiIndexNachholen();});
   if(!ohneNetzJetzt()&&nachholenLesen().length)setTimeout(()=>{dateiIndexNachholen();},0);
+}
+
+// ============================================================
+//  L-REFUS-7 · ba04-6 (11.11.2026, TERRAIN) — UNE PHOTO OU UNE PIÈCE DÉPOSÉE HORS LIGNE.
+//  `saveFile` posait `file:<id>` puis demandait le reçu `sKopf` : hors ligne, le binaire n'avait nulle part où
+//  attendre (les clés file: sont exclues du miroir local, storage.js SPIEGEL_AUS — quota ~5 Mo) et le reçu
+//  manquait → « Datei konnte nicht gespeichert werden ». BA06-T2 avait différé la ligne d'index ; le binaire
+//  restait le trou.
+//  Ici : en équipe et hors ligne, le binaire entre dans une file IndexedDB (une entrée par id, { wert, am }) ;
+//  `saveFile` rend l'id, la ligne d'index suit BA06-T2. `getFile`/`getFileStand` lisent d'abord la file (la
+//  photo se voit sur l'appareil). Au retour du réseau (« online », et au démarrage en ligne) : `sSet(file:<id>)`
+//  sous la MÊME id, puis le reçu ; l'entrée ne quitte la file qu'après le reçu — aucun doublon, rien de perdu
+//  si le réseau retombe. Sans IndexedDB (navigation privée, vieux navigateur) : le refus honnête, en clair.
+//  Démo / poste seul : rien ne change. Ajouté en fin de module : les lignes du haut sont citées par numéro.
+// ============================================================
+export const DATEI_OHNE_NETZ_TEXT = "Kein Netz — die Datei wird nicht gespeichert, bitte mit Netz erneut hochladen.";
+let warteLager = null;   // { get, set, del, keys } — idb-keyval, ou une doublure (bancs)
+/** Pour les bancs : une file en mémoire. `null` = retour à IndexedDB. */
+export function _dateiWarteschlangeSetzen(lager) { warteLager = lager; }
+function dateiOhneNetz() {
+  try { return !Speicher.DEMO && typeof Speicher.istTeamModus === "function" && Speicher.istTeamModus() && typeof navigator !== "undefined" && navigator && navigator.onLine === false; }
+  catch { return false; }
+}
+async function lager() {
+  if (warteLager) return warteLager;
+  if (typeof indexedDB === "undefined" || !indexedDB) return null;
+  try {
+    const k = await import("idb-keyval");
+    const store = k.createStore("josan-dateien", "warten");
+    warteLager = { get: (id) => k.get(id, store), set: (id, v) => k.set(id, v, store), del: (id) => k.del(id, store), keys: () => k.keys(store) };
+    return warteLager;
+  } catch { return null; }
+}
+async function dateiWartet(id, wert) {
+  const l = await lager();
+  if (!l) throw Object.assign(new Error(DATEI_OHNE_NETZ_TEXT), { code: "datei_ohne_netz" });
+  try { await l.set(String(id), { wert, am: new Date().toISOString() }); }
+  catch { throw Object.assign(new Error(DATEI_OHNE_NETZ_TEXT), { code: "datei_ohne_netz" }); }
+}
+async function dateiAusWarteschlange(id) {
+  if (!id) return null;
+  try { const l = await lager(); if (!l) return null; const e = await l.get(String(id)); return e && e.wert ? e.wert : null; }
+  catch { return null; }
+}
+let warteLauf = null;
+/** Envoie les binaires en attente. Rend la liste des ids encore en attente. */
+export function dateiWarteschlangeNachholen() {
+  if (warteLauf) return warteLauf;
+  const lauf = (async () => {
+    const l = await lager(); if (!l) return [];
+    for (const id of (await l.keys().catch(() => [])) || []) {
+      if (dateiOhneNetz()) break;
+      const e = await l.get(id).catch(() => null);
+      if (!e || !e.wert) { await l.del(id).catch(() => {}); continue; }
+      try {
+        await sSet("file:" + id, e.wert);
+        const kopf = await sKopf("file:" + id), da = kopf ? kopf.da : !!((await sGet("file:" + id, null)) || {}).data;
+        if (!da) break;   // pas de reçu : on garde, on repassera
+        await l.del(id);
+      } catch { break; }
+    }
+    return ((await l.keys().catch(() => [])) || []).map(String);
+  })();
+  warteLauf = lauf;
+  lauf.finally(() => { if (warteLauf === lauf) warteLauf = null; }).catch(() => {});
+  return lauf;
+}
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("online", () => { dateiWarteschlangeNachholen(); });
+  if (typeof navigator !== "undefined" && navigator && navigator.onLine !== false && typeof indexedDB !== "undefined") setTimeout(() => { dateiWarteschlangeNachholen(); }, 0);
 }
