@@ -1,7 +1,7 @@
 # RAPPORT m3/perf-stamm-1111 — M3.perf-stamm (wagon Stammdaten Büro / GF)
 
 Poste : ouverture des Stammdaten (`view:stamm`) pour Büro (verwaltung) et GF (chefin). Niveau SENSIBLE.
-Base : origin/coord/train-ecrans-5 @a8a8357607 (prod 32l).
+Base : origin/coord/train-ecrans-5 @a8a8357607 (prod 32l), fusionnée avec @a6d314d568. Mesures faites sur a8a8357607.
 
 ## Ce qui est fait
 1. **`state:fuelreq` lu seulement au tiroir 🔗** (Büro et GF, sans interrupteur : rien ne change à l'ouverture de l'écran).
@@ -69,8 +69,10 @@ Tâche longue max GF ≈ 500–530 ms : rendu (M3.perf-rendu, `zeigeAktiv`).
   lohn k1-stundenlohn-vorrang + agenten-r03, kraftstoff agenten-bauD : **127 fichiers, 1124 tests, 0 échec**.
   (k1-uka ④ épingle `<Sec …BAUSTELLEN-ADRESSEN…><BaustellenAdressenPanel` : le report de ce bloc a été RETIRÉ du patch, pas le banc.)
 - `node scripts/v10/lauf4/kontrollen.mjs` : EXIT 0. design.klassen-existieren + v10.loi : 12/12. gate-sweep (ERZEUGEN=1) : 40/40 (aucun fichier pris).
-- `vite build` : 0 (build du banc). eslint src/modules/stammdaten : 0. eslint App.jsx avec patch : 1 erreur, DÉJÀ en prod
-  (`no-dupe-keys` « gefahr », l. 13614), nommée, pas de moi.
+- `vite build` : 0 (build du banc). eslint src/modules/stammdaten : 0. eslint App.jsx avec patch : sur a8a8357607, 1 erreur DÉJÀ en prod
+  (`no-dupe-keys` « gefahr », l. 13614) ; sur a6d314d568 (fusionnée) : 0.
+- Après fusion de la prod a6d314d568 (merge) : `git apply --check` du patch OK ; lot-c-app-1111 (dont p079-stammdaten-nur-lesen), k1-uka,
+  src/modules/stammdaten avec le patch : 26 fichiers, 118 tests, 0 échec.
 
 ## POINT D'ARRÊT
 Wagon rendu à M3.chef-perf ; FAUTE App.jsx (9 lignes remplacées) rendue à A avec banc rouge.
