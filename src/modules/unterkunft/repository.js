@@ -136,7 +136,7 @@ const _roh = {
     const u = alt.find((x) => x.id === id);
     if (!u) throw new Error("Unterkunft nicht gefunden.");
     const neu = { ...u, ...patch, id: u.id, belegungen: u.belegungen, zahlungen: u.zahlungen || [] };
-    const fehler = unterkunftFehler(neu); if (!fehler) { let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of kostenPatchMonate({ alt: u, neu, vertraege: await _vertraege.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft ändern"); } // TRAIN 5 · porte ⑭ : un mois clos qui RELIRAIT la fiche (repli kostenMonat de monatsKostenAm, aucun contrat ne couvre) est demandé — calcul : monatsTore.js ; la forme d'abord, pour que chaque refus nomme sa faute ; un magasin illisible vaut ouvert
+    const fehler = unterkunftFehler(("vertragsBeginn" in (patch || {}) || "vertragsEnde" in (patch || {})) ? neu : { ...neu, vertragsEnde: "" }); if (!fehler) { let bekannt; try { bekannt = (await abschlussRepository.list()) || {}; } catch { bekannt = {}; } for (const m of kostenPatchMonate({ alt: u, neu, vertraege: await _vertraege.liste(), monate: Object.keys(bekannt) })) await monatSperrePruefen(m, "Unterkunft ändern"); } // TRAIN 5 · porte ⑭ : un mois clos qui RELIRAIT la fiche (repli kostenMonat de monatsKostenAm, aucun contrat ne couvre) est demandé — calcul : monatsTore.js ; la forme d'abord, pour que chaque refus nomme sa faute ; un magasin illisible vaut ouvert
     if (fehler) throw new Error(fehler);
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "geaendert", akteur, ref: id,

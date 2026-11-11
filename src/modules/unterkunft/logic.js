@@ -1007,7 +1007,7 @@ export function unterkunftFehler(u) {
   if (!clean(u && u.name)) return "Name ist Pflicht";
   if (u.plaetze != null && String(u.plaetze) !== "" && !(+u.plaetze > 0)) return "Plätze: positive Zahl";
   if (u.kostenMonat != null && String(u.kostenMonat) !== "" && !(+u.kostenMonat >= 0)) return "Kosten dürfen nicht negativ sein";
-  return null;
+  const vb = String(u.vertragsBeginn || "").slice(0, 10), ve = String(u.vertragsEnde || "").slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(vb) && /^\d{4}-\d{2}-\d{2}$/.test(ve) && ve < vb) return "Vertragsende liegt vor dem Beginn"; return null;   // P049-F1
 }
 
 
