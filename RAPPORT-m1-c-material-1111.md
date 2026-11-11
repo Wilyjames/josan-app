@@ -108,6 +108,22 @@ Relève (§8) de l'ancienne session ; merge `origin/coord/train-ecrans-5` (train
 - Inventaire des portes `k1-material-baustelle-basis.json` : + `mieteKautionSetzen` (même précédent que le 10.11 ; la liste des droits est inchangée).
 - Bancs : `miete-entscheidung-ende-kaution.test.js` (18, rouge avant : modules absents), `miete-entscheidung-schirm.test.jsx` (6). `vitest src/modules/material` + `lot-a/miete-zeilen-pglite` : 137 fichiers, 1548 tests, 0. eslint material : 0.
 
+## 10. WAGON 3 — fautes de la boîte (11.11)
+| Faute | Fichier | Correction | Banc (rouge avant → vert) |
+|---|---|---|---|
+| P094-06 (zey6), part MaBereich | `MaterialMaBereich.jsx:259` | « Angenommen » : `type="number"` → `ZahlFeld` (« 2,5 » = 2.5) | `p094-06-v15-ma-bereich-felder.test.js` |
+| V-15 (zmju) | `MaterialMaBereich.jsx:655` | champ fichier natif caché, bouton « Foto aufnehmen oder wählen » + nom du fichier ; NEUTRE EN LIGNES (l'ancre l.665 des fichiers de jour du Gate Sweep ne bouge pas) | même banc |
+| PR-verw-c-01 (0bvp) = P024-05 | `repository.js` l.334, l.804 (neutres) + fin de fichier | empreinte de LECTURE `_fp` (posée par `uebersicht`, jamais persistée, ôtée par `sSet`) ; `inventarSpeichern` refuse « Der Artikel wurde inzwischen geändert — bitte neu öffnen » si un champ du formulaire a changé au magasin depuis ; double clic = existant ; fiche sans `_fp` = comme avant. Sans toucher App.jsx | `pr-verw-c-01-artikel-veraltet.test.js` (6) |
+| PR-verw-c-02 (ap23) | `baustellenQr.js`, `BaustellenQr.jsx:128` | ① déjà au wagon 1 (clef `ruf` par envoi, `${ruf}:${artikelId}`, M1C-01) — prouvé ; ② la feuille ôte de `mengen` les lignes déjà écrites (`ohneGebuchteZeilen`) | `pr-verw-c-02-ausgabe-lot-wiederholt.test.js` (3) |
+| PR-verw-l-05 (ssum) | `baustellenSicht.js`, `logic.js:2416-2423` (neutres) | index des mouvements bâti une fois (article × Baustelle trié, article, id), passé à `traegerAnteile` (paramètres facultatifs, résultat identique) et à `einheitenAufBaustelle` | `pr-verw-l-05-traeger-je-position.test.js` (banc de M2 repris, borne 12 inchangée) |
+| P024-08 (ltd6) | `MaterialAktionSheet.jsx:9, :32` (neutres) | Échap ferme la fiche (pas pendant un envoi, pas si une boîte au-dessus a pris la touche) | `p024-08-aktionsheet-escape.test.js` |
+
+CHIFFRES PR-verw-l-05 : lectures de `artikelId` 87 960 = 244,3 par mouvement → ≤ 12 (banc vert) ; temps (Node, 400 articles / 1 200 mouvements, moyenne de 5 rendus) 168,6 ms → 46,3 ms.
+NON TOUCHÉ (lignes modifiées par a/corr-g3-divers-1111, M1.r25, non fondu) : les autres `type="number"` du module — `MaterialBaustellen.jsx:217, 327, 329, 334`, `MaterialVerfolgung.jsx:245, 947` (même classe que P094-06, côté Lager) ; à reprendre après le VERDICT de corr-g3.
+Le banc de M2 pour PR-verw-c-01 (`verw-c-01…rouge`) bâtit la fiche depuis `MEM` et non par `uebersicht` (le chemin réel de l'écran) : il reste rouge par construction ; mon banc joue le chemin de l'écran. Le banc `verw-c-02…rouge` appelle `baustellenAusgabeBuchen` sans `ruf` (l'écran le passe depuis le wagon 1).
+ltd6 (P024) : P024-05 et P024-08 faites ici ; le reste fait au wagon 1 ou sur corr-g3.
+BANCS JOUÉS : `vitest src/modules/material` + `src/__tests__/lauf4/kontrollen.test.js` + les 136 bancs hors module qui importent `modules/material` : 277 fichiers, 4 382 tests, code 0 ; eslint `src/modules/material` : 0. Migrations : aucune.
+
 ## POINT D'ARRÊT (SAUVEGARDE §8, ordre de M1.chef-modules relève, 11.11 ~08:45Z)
 ARRÊTÉ. Arbre propre, tout poussé. Tête : voir le dernier commit de `m1/c-material-1111`.
 

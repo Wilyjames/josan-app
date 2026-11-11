@@ -2413,14 +2413,14 @@ function verteilungRejeu(aufBs, { bewegungen = [], jeId = new Map(), istAusgesch
   return { saldo, letzteJe, entlastetJe };
 }
 
-export function traegerAnteile(bewegungen, { artikelId, baustelle, menge } = {},
+export function traegerAnteile(bewegungen, { artikelId, baustelle, menge, aufBs: vorAufBs = null, jeId: vorJeId = null } = {},   // PR-verw-l-05 : index préparé une fois par l'appelant (facultatif)
   istAusgeschlossen = () => false) {
   // n°295 : la lecture est désormais CHRONOLOGIQUE (du plus ancien au plus
   // récent) — un retour ne peut décharger que des porteurs déjà servis.
-  const aufBs = [...(bewegungen || [])]
+  const aufBs = vorAufBs || [...(bewegungen || [])]
     .filter((x) => x && x.artikelId === artikelId && normName(x.baustelle) === normName(baustelle))
     .sort((x, y) => String(x.ts || "").localeCompare(String(y.ts || "")));
-  const jeId = new Map((bewegungen || []).map((b) => [b && b.id, b]));
+  const jeId = vorJeId || new Map((bewegungen || []).map((b) => [b && b.id, b]));
   const { saldo, letzteJe } = verteilungRejeu(aufBs, { bewegungen, jeId, istAusgeschlossen });
   const traeger = [...letzteJe.keys()].filter((k) => (saldo.get(k) || 0) > 0)
     .sort((x, y) => String(letzteJe.get(y).ts || "").localeCompare(String(letzteJe.get(x).ts || "")));

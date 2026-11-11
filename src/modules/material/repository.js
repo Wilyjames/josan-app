@@ -331,7 +331,7 @@ const kv = {
     // écrans qui n'ont que les `bewegungen` comptent « draußen » comme la
     // porte (`verbrauchsart.js#inventarMitVerbrauch`). Le magasin n'en garde
     // rien.
-    return { ...neu, inventar: inventarMitVerbrauch(neu.inventar, neu.verbrauch) };
+    return { ...neu, inventar: inventarMitVerbrauch(mitLeseStand(neu.inventar), neu.verbrauch) };   // PR-verw-c-01 (11.11, fin du fichier) : l'empreinte de lecture `_fp`, jamais persistée
   },
 
   /** ============================================================
@@ -801,7 +801,7 @@ const kv = {
     const clientRequestId = !artikel.id ? (clean(artikel.clientRequestId) || null) : null;
     const gleicherRuf = clientRequestId
       && S.inventar.find((x) => x && x.clientRequestId === clientRequestId);
-    if (gleicherRuf) return gleicherRuf; if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
+    if (gleicherRuf) return gleicherRuf; if (alt && artikel._fp && artikelLeseStandPruefen(alt, artikel._fp, felder) === "gleich") return alt;   /* PR-verw-c-01 / P024-05 (11.11, fin du fichier) : une fiche périmée est refusée */ if (alt && artikel.qrNeu === true) return qrNeuErzeugen(alt, artikel, S, rolle);   // K4-QR-NEU (fin du fichier)
     const neu = alt ? { ...alt, ...felder } : { id: artikelIdMitEindeutigemCode(artikel, S.inventar, !!(_o.altbestand || _a.altbestand)), ...felder, clientRequestId, createdAt: new Date().toISOString() };   // r35 M1 : le code de l'étiquette est unique (fin du fichier)
     await sSet(MATERIAL_KEY, {
       ...S, ...(alt ? preisEinfrieren(S, alt, neu.preis) : {}),   // AUDIT-KOSTEN K05 (fin du fichier)
@@ -3058,7 +3058,7 @@ function ohneUnberuehrtenKatalog(v) {
   return { ...v, inventar: v.inventar.filter((a) => !ABGELEITET.has(a) || benutzt.has(a.id)) };
 }
 function sSet(key, wert, ...rest) {
-  return sSetRoh(key, key === MATERIAL_KEY ? ohneUnberuehrtenKatalog(wert) : wert, ...rest);
+  return sSetRoh(key, key === MATERIAL_KEY ? ohneLeseStand(ohneUnberuehrtenKatalog(wert)) : wert, ...rest);   // PR-verw-c-01 : `_fp` ne se persiste jamais
 }
 
 // ============================================================
@@ -3365,3 +3365,37 @@ const _kautionTor = seriellesRepository(MATERIAL_KEY, {
   },
 }, { wache: torWache("material") });
 materialRepository.mieteKautionSetzen = _kautionTor.mieteKautionSetzen;
+
+// ============================================================
+//  11.11.2026 · PR-verw-c-01 (bus …p-verw-c…0bvp) et P024-05 — UNE FICHE
+//  D'ARTICLE PÉRIMÉE ÉCRASAIT LE STOCK. Le formulaire recopie la fiche entière
+//  (App.jsx `setInvForm({...a})`) et la porte réécrivait ses 11 champs : la
+//  livraison enregistrée entre-temps par un autre poste disparaissait
+//  (10 au lieu de 25), « ✓ Artikel gespeichert ».
+//  LA RÈGLE, sans toucher l'écran : la LECTURE (`uebersicht`, le chemin de
+//  `mat.inventar`) pose sur chaque fiche `_fp`, l'empreinte des champs que le
+//  formulaire écrit, telle qu'au magasin à cet instant. La porte compare : le
+//  magasin a changé un de ces champs depuis → refus nommé ; le magasin porte
+//  déjà exactement la saisie (double clic, même geste ailleurs) → l'existant.
+//  `_fp` n'est jamais persisté (`felder` ne le prend pas ; `sSet` l'ôte au
+//  besoin). Une fiche sans `_fp` (import, ancien client) passe comme avant.
+// ============================================================
+const ARTIKEL_FORM_FELDER = ["name", "kategorie", "gruppe", "einheit", "bestand", "mindest", "preis", "standort", "notiz", "lager", "qrAnzahl"];
+const ARTIKEL_VERALTET = "Der Artikel wurde inzwischen geändert — bitte neu öffnen";
+function artikelFp(a) {
+  return JSON.stringify(ARTIKEL_FORM_FELDER.map((k) => { const v = a ? a[k] : null; return v === undefined || v === "" ? null : v; }));
+}
+function mitLeseStand(inventar) {
+  return (inventar || []).map((a) => (a && typeof a === "object" ? { ...a, _fp: artikelFp(a) } : a));
+}
+/** "gleich" (le magasin porte déjà la saisie), "ok", ou jette le refus. */
+function artikelLeseStandPruefen(alt, fp, felder) {
+  const jetzt = artikelFp(alt);
+  if (jetzt === artikelFp({ ...alt, ...felder })) return "gleich";
+  if (jetzt !== fp) throw new Error(ARTIKEL_VERALTET);
+  return "ok";
+}
+function ohneLeseStand(v) {
+  if (!v || !Array.isArray(v.inventar) || !v.inventar.some((a) => a && a._fp !== undefined)) return v;
+  return { ...v, inventar: v.inventar.map((a) => { if (!a || a._fp === undefined) return a; const { _fp, ...rest } = a; void _fp; return rest; }) };
+}

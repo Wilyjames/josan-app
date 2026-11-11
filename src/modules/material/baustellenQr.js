@@ -107,6 +107,15 @@ export async function baustellenAusgabeBuchen({ buchen = (a) => materialReposito
   return gebucht;
 }
 
+/** PR-verw-c-02 (11.11) — après un lot à moitié refusé, la feuille ne garde
+ *  que le reste à sortir : les lignes déjà écrites (`e.gebucht`) s'ôtent de
+ *  `mengen`. Pur. */
+export function ohneGebuchteZeilen(mengen, gebucht) {
+  const weg = new Set((Array.isArray(gebucht) ? gebucht : []).map((b) => b && b.artikelId).filter(Boolean));
+  if (!weg.size) return mengen;
+  return Object.fromEntries(Object.entries(mengen || {}).filter(([id]) => !weg.has(id)));
+}
+
 // ============================================================
 //  HOTFIX material-ux · K1-BAU-MATUX — DIE FEHLENDEN TOKENS, SERVERSEITIG.
 //  `bsQrAutoVersuch` : jede Baustelle höchstens EINMAL je Sitzung (auch wenn

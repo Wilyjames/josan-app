@@ -6,7 +6,7 @@
 //    · Zurücknehmen : Baustelle → Lager (retour)
 //  Chaque mouvement est tracé (qui/quand). Objectif : que tout revienne au Lager.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -29,7 +29,7 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
   const [notiz, setNotiz] = useState("");
   // 04.09.2026, constructeur B — la date à laquelle cette Ausgabe est destinée.
   const [geplantFuer, setGeplantFuer] = useState("");
-  const [busy, setBusy] = useState(false); const fondGeste = useRef(false);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.199
+  const [busy, setBusy] = useState(false); const fondGeste = useRef(false); useEffect(() => { const k = (e) => { if (e.key === "Escape" && !e.defaultPrevented && !busy && onClose) onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, [busy, onClose]);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.199 ; P024-08 (11.11) : Échap ferme la fiche (pas pendant un envoi, pas si une boîte au-dessus l'a déjà prise)
 
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
   const mengeNum = +String(menge).replace(",", ".");

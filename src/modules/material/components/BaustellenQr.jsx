@@ -16,7 +16,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 import { QrCode, druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { artikelStand, matKategorieIcon } from "../logic.js";
 import { bsQrLink, bsQrSchluessel, bsQrFehlend } from "../baustellenQrLogik.js";
-import { useBaustellenQr, baustellenAusgabeBuchen, bsQrAutoVersuch } from "../baustellenQr.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx";
+import { useBaustellenQr, baustellenAusgabeBuchen, ohneGebuchteZeilen, bsQrAutoVersuch } from "../baustellenQr.js"; import ZahlFeld from "../../../components/ZahlFeld.jsx";
 
 export function BaustellenQrVerwaltung({ baustellen = [], drole = "material", wer = null, toast = null }) {
   const { baustellenQr, erzeugen, entziehen, geladen, ergaenzen } = useBaustellenQr();
@@ -125,6 +125,7 @@ export function BaustellenAusgabeSheet({ baustelle, inventar = [], bewegungen = 
       onClose && onClose();
     } catch (e) {
       const n = (e && e.gebucht && e.gebucht.length) || 0;
+      if (n) setMengen((m) => ohneGebuchteZeilen(m, e && e.gebucht));   // PR-verw-c-02 : la feuille ne garde que le reste à sortir
       toast && toast((n ? `${n} ${tt("Positionen gebucht")} · ` : "") + tt(String((e && e.message) || "Fehler")), "err");
     }
     finally { sperre.current = false; setBusy(false); }
