@@ -109,5 +109,10 @@ describe("§17.23 une seule autorité pour le mot d'unité", () => {
       expect(lies(f), f).not.toMatch(/st\(ü\|u\)ck/);
     }
     expect(lies("components/BaustellenQr.jsx")).toContain('{tt("im Lager")}: {frei}{einheitZusatz(a)}');
+    // la feuille du Mitarbeiter : les cinq nombres qui parlent d'UN article
+    // connu portent son unité (im Lager, du hast draußen ×2, le plan, le
+    // choix de la Baustelle du retour).
+    const MA = lies("components/MaterialMaBereich.jsx");
+    expect((MA.match(/einheitZusatz\(artikel\)/g) || []).length).toBeGreaterThanOrEqual(6);
   });
 });

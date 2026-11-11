@@ -573,11 +573,11 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
             <QrCode value={matDeepLink(artikel.id,undefined,einheitNr,matQrKennung(artikel))} size={110} label={matEinheitCode(artikel,einheitNr)} badge={matKategorieIcon(artikel.kategorie)} />
             <div>
               <div className="fns">{matKategorieLabel(artikel.kategorie)}</div>
-              <div className="fns" style={{ marginTop: 4 }}>{tt("Im Lager")}: <b>{stand.imLager}</b></div>
-              {meineDavon.length > 0 && <div className="fns">{tt("Du hast draußen")}: <b>{meineDavon.reduce((s, m) => s + m.menge, 0)}</b></div>}
+              <div className="fns" style={{ marginTop: 4 }}>{tt("Im Lager")}: <b>{stand.imLager}</b>{einheitZusatz(artikel)}</div>
+              {meineDavon.length > 0 && <div className="fns">{tt("Du hast draußen")}: <b>{meineDavon.reduce((s, m) => s + m.menge, 0)}</b>{einheitZusatz(artikel)}</div>}
             </div>
           </div>
-          <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · {tt("Im Lager")}: <b>{stand.imLager}</b>{meineDavon.length>0&&<> · {tt("Du hast draußen")}: <b>{meineDavon.reduce((s,m)=>s+m.menge,0)}</b></>}</div>
+          <div className="fns mat-sheet-kompakt">{matKategorieLabel(artikel.kategorie)} · {tt("Im Lager")}: <b>{stand.imLager}</b>{einheitZusatz(artikel)}{meineDavon.length>0&&<> · {tt("Du hast draußen")}: <b>{meineDavon.reduce((s,m)=>s+m.menge,0)}</b>{einheitZusatz(artikel)}</>}</div>
 
           {!modus && (einheitNehmenFehler || einheitZurueckFehler) && (
             <div className="fns" style={{ marginTop: 10 }}>
@@ -620,7 +620,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
 
           {modus === "nehmen" && (
             <div className="fp-form" style={{ marginTop: 10 }}>
-              {vorgabe&&<div className="okrow" style={{gridColumn:"1/-1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge}</span></div>}
+              {vorgabe&&<div className="okrow" style={{gridColumn:"1/-1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge}{einheitZusatz(artikel)}</span></div>}
               <label className="lbl">{tt("Für welche Baustelle?")} *
                 <input className="inp" list="ma-mat-baustellen" value={baustelle} onChange={(e) => setBaustelle(e.target.value)} />
                 <datalist id="ma-mat-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist></label>
@@ -647,7 +647,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
             <div className="fp-form" style={{ marginTop: 10 }}>
               <label className="lbl">{tt("Von welcher Baustelle?")} *
                 <JosanWahl className="inp" value={baustelle} onChange={(e) => setBaustelle(e.target.value)}>
-                  {meineDavon.map((m) => <option key={m.baustelle} value={m.baustelle}>{m.baustelle} ({m.menge})</option>)}
+                  {meineDavon.map((m) => <option key={m.baustelle} value={m.baustelle}>{m.baustelle} ({m.menge}{einheitZusatz(artikel)})</option>)}
                 </JosanWahl></label>
               <label className="lbl">{tt("Menge")} *
                 <ZahlFeld className="inp" min="0" value={menge} onChange={(e) => setMenge(e.target.value)} /></label>
