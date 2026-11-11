@@ -125,19 +125,20 @@ export function istBestandGeschuetzt(monday,e){
   if(!TOR)return false;
   const dd=monday?dayDate(monday,e.tag):null;
   return !!dd&&isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB);}
-function torBestaetigt(weekTag,e,monday){
+function torBestaetigt(weekTag,e,monday,tagPflichtig){   // l-woche 3 : `tagPflichtig===true` = l'appelant (weekEinsaetze) a déjà jugé la date du jour — on ne la relit pas pour chaque personne
   if(!TOR)return true;
-  const dd=monday?dayDate(monday,e.tag):null;
-  if(!dd||isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB))return true; // Bestand geschützt
+  if(tagPflichtig!==true){const dd=monday?dayDate(monday,e.tag):null;
+    if(!dd||isoDay(dd)<(TOR.ab||BESTAETIGUNG_PFLICHT_AB))return true;} // Bestand geschützt
+  const nk=`${weekTag}_${namensSchluessel(e.name)}`;
   // n°323 : la porte de la paie lit `conf`/`conf2` sous la MÊME clé que
   // `wKey` (bestaetigung/logic.js) les écrit. Ici `e.name` arrive déjà `clean`
   // de `weekEinsaetze`, donc rien ne change aujourd'hui — mais la clé cesse
   // d'avoir deux fabricants, et c'est la porte qui décide si une Schicht
   // produit de l'argent.
-  const wk=(TOR.conf2||{})[`${weekTag}_${namensSchluessel(e.name)}`];
+  const wk=(TOR.conf2||{})[nk];
   const proSchicht=(wk&&wk.schichten)||{};
   const per=proSchicht[`b${e.block}:t${e.tag}:p${e.pi}`]||proSchicht[`b${e.block}:t${e.tag}`]||null;
-  const legacyVal=(TOR.conf||{})[`${weekTag}_${namensSchluessel(e.name)}`];
+  const legacyVal=(TOR.conf||{})[nk];
   const legacyTs=typeof legacyVal==="string"&&legacyVal?legacyVal.split("|")[0]:"";
   let E=per;
   // Cahier §2 : « Une ancienne confirmation ne doit jamais confirmer
@@ -807,6 +808,8 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
   (week.blocks||[]).forEach((b,bi)=>{if(!b)return;for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
     if(!(tagGeplant(D)||(b.titles&&b.titles[d])))continue;
     const[von,bis]=splitUhrzeit(D.uhrzeit);
+    // l-woche 3 (11.11.2026) · LENTEUR : le net, le titre et la protection du Bestand ne dépendent que du JOUR du Kasten — calculés une fois par jour (à la première personne), plus une fois par personne. Mesuré sur 1 260 Einsätze : la moitié du temps partait dans `netMinutes`.
+    let netTag=-1,bstTag=null,geschuetztTag=null,pflichtTag=null;
     (b.pers||[]).forEach((p,pi)=>{const pd=(p&&p.perDay&&p.perDay[d])||{};
       const gm=clean(pd.gemeldet),ab=clean(pd.abgerechnet);
       // W1 (29.09.2026) : la regle « abgerechnet prime » n'est plus ecrite
@@ -832,10 +835,10 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
         // 17.09.2026 : la seconde fonction voyage avec l'Einsatz pour l'ÉCRAN et
         // le Nachweis ; la paie (`rateFor`, compteurs par code) ne lit que `funktion`.
         zweitfunktion:normFunktion(pd.zweitfunktion),von,bis,
-        net:(von&&bis)?netMinutes(von,bis,dayDate(week.monday,d),D.uhrzeit):0,   // LN-OPTIMIERUNG ③ : die Pause des Plans (« … P45 »)
+        net:netTag>=0?netTag:(netTag=(von&&bis)?netMinutes(von,bis,dayDate(week.monday,d),D.uhrzeit):0),   // LN-OPTIMIERUNG ③ : die Pause des Plans (« … P45 »)
         // même garde qu'au-dessus : un bloc peut porter des jours SANS titres
         // (le titre se saisit après l'horaire) — le chantier s'appelle alors « — ».
-        baustelle:((b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—"),
+        baustelle:bstTag!=null?bstTag:(bstTag=((b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—")),
         kunde:D.kunde,anr:clean(D.anr),tp:D.tp||"",ap:D.ap||"",
         // n°107 : les numéros de facturation voyagent avec l'Einsatz.
         pnr:clean(D.pnr),shareId:clean(D.shareId),sap:clean(D.sap),
@@ -865,7 +868,7 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       e.durchgefuehrt=dst==="durchgefuehrt"; if(DURCHFUEHRUNG_GELADEN&&dst==="offen")e.konstatOffen=true; // D2 : lu par lib/lohn.js#konstatOffen — posée seulement quand vraie, la forme de l'Einsatz ne change pas ailleurs
       const basis=nd?NICHT_DURCHGEFUEHRT:statusWirkung(D.status);
       // …et elle voyage avec l'Einsatz, pour que le Lohn n'ait pas à la refaire.
-      e.bestandGeschuetzt=istBestandGeschuetzt(week.monday,e);
+      e.bestandGeschuetzt=geschuetztTag!=null?geschuetztTag:(geschuetztTag=istBestandGeschuetzt(week.monday,e));
       // La porte ne juge que ce qui compterait : un Storniert reste Storniert.
       // `unbestaetigt` garde la Schicht VISIBLE pour être confirmée — sans ce
       // drapeau, exclue des listes de Bestätigung, elle ne pourrait plus
@@ -893,7 +896,8 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
       // NON confirmées — l'écran d'arbitrage n'affichait alors que la mauvaise
       // nouvelle, et taisait la bonne.
       e.zusagePflicht=!nd&&!ausfallBezahlt&&basis.zaehlt;
-      if(e.zusagePflicht&&!torBestaetigt(week.tag,e,week.monday)){e.wirk=NICHT_BESTAETIGT;e.unbestaetigt=true;}
+      if(e.zusagePflicht&&TOR&&pflichtTag==null){const dd=week.monday?dayDate(week.monday,d):null;pflichtTag=!!dd&&isoDay(dd)>=(TOR.ab||BESTAETIGUNG_PFLICHT_AB);}
+      if(e.zusagePflicht&&TOR&&pflichtTag&&!torBestaetigt(week.tag,e,week.monday,true)){e.wirk=NICHT_BESTAETIGT;e.unbestaetigt=true;}
       else e.wirk=basis;
       out.push(e);});}});
   return out;}
@@ -971,7 +975,7 @@ export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=bl
     perMA,perFn,status,kritisch:BD.filter(b=>b.kritisch).length,
     oLN:BN.filter(b=>!b.ln&&clean(b.status)!=="Storniert"&&!abgel(b)).length,
     oRE:BN.filter(b=>!b.re&&clean(b.status)!=="Storniert").length,doppel,pend};}
-export function allEinsaetze(data){return data.weeks.flatMap((w,wi)=>weekEinsaetze(w).map(e=>({...e,wi,monday:w.monday})));}
+export function allEinsaetze(data){const out=[];data.weeks.forEach((w,wi)=>{const l=weekEinsaetze(w);for(let i=0;i<l.length;i++){const e=l[i];e.wi=wi;e.monday=w.monday;out.push(e);}});return out;}   // l-woche 3 : la liste de weekEinsaetze est fraîche — on la complète au lieu de recopier chaque Einsatz
 // ------------------------------------------------------------
 //  ATTENTION : allEinsaetze ne porte PAS de champ `date` — seulement `monday`
 //  et `tag`. La date se construit : dayDate(monday, tag). Cinq appelants le
