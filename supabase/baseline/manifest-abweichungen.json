@@ -26,10 +26,6 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
-    "20261111106200": [
-      "funktion:app_state_datei_kopf_nachziehen(p_max integer)",
-      "koerper:app_state_datei_kopf_nachziehen(p_max integer)"
-    ],
     "20261111427000": [
       "constraint:push_subscriptions_archiv.push_subscriptions_archiv_grund_check",
       "constraint:push_subscriptions_archiv.push_subscriptions_archiv_pkey",
