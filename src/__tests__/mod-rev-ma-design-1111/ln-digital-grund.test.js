@@ -3,7 +3,8 @@
 //  est désactivé mais son infobulle disait encore « digital erfasst ✓ » — un bouton gris qui ne dit pas pourquoi (règle de
 //  la maison, mq2-knopf-grund). Attendu : le motif de lecture seule, comme « hochladen » à côté. Monde palette inventé.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { lnDigitalAnSetzen } from "../../modules/maDesign2/plan/lnDigitalAn.js";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Karte } from "../../modules/maDesign2/plan/Plan.jsx";
@@ -21,6 +22,8 @@ const knoepfe = (nurLesen) => {
 };
 
 describe("revue 11.11 · Plan : « digital ✓ » désactivé dit pourquoi", () => {
+  // la porte serveur admet « digital » (décision ln n° 5) : le bouton est offert ; sinon il est absent (ln-digital-an.test.jsx)
+  beforeAll(() => lnDigitalAnSetzen(true)); afterAll(() => lnDigitalAnSetzen(null));
   it("nurLesen : désactivé, avec le motif de lecture seule (le même que « hochladen »)", () => {
     const { digital, hoch } = knoepfe(true);
     expect(digital).toContain("disabled");
