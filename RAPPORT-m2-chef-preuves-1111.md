@@ -245,7 +245,7 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 | total | **216** | **3** | **193** | 17 | **108** | 16 |
 
 ## POINT D'ARRÊT
-11.11 21:37Z — prod c15b37dde7 (express 32i) rejouée (DELTA-32i.md) : 319 PROUVÉES / 0 ROUVERTE / 109 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Ouvert : relire le diff de M2.sceaux (grille scratchpad/grille-sceaux.md) avant A. Prochain pas : tête suivante → delta (run32h.sh adapté, ou ciblé si l'express est petit). Un BANK_TMP neuf PAR banc.
+11.11 22:03Z — prod ba579f7185 (express 32j) rejouée (DELTA-32j.md) : 320 PROUVÉES / 0 ROUVERTE / 108 pas dans ce train / 17 non tranchables / 93 ouvertes (dont PRÊTE-AUS) / 16 décisions = 554. Seul vivant : le chef. Ouvert : relire le diff banc de M2.sceaux (grille scratchpad/grille-sceaux.md) avant A ; écran 11-26 réservé à A. Prochain pas : tête suivante → delta (ciblé si petit, sinon complet : liste scratchpad/b32j_full.txt). Un BANK_TMP neuf PAR banc.
 
 ## Express 31o (c600df34a1) — 16:56Z
 
@@ -307,3 +307,9 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 
 - Rejeu ciblé de 75 bancs (DELTA-32i.md) : aucun changement de couleur, 0 régression. Compte inchangé : **319 / 0 / 109 / 17 / 93 / 16 = 554**.
 - Tâche ouverte : relire le diff de M2.sceaux (sceaux morts, verdict A …dvsg) avant A.
+
+## Express 32j EN PROD (ba579f7185) — 22:03Z
+
+- Rejeu ciblé de 31 bancs + le banc du parcours P100-11 (DELTA-32j.md) : aucun changement de couleur, 0 régression.
+- +1 PROUVÉE : P100-11 (banc du parcours 2/2 sur la prod).
+- Compte : **320 / 0 / 108 / 17 / 93 / 16 = 554**.
