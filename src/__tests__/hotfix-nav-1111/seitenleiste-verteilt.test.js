@@ -43,7 +43,11 @@ function seite(n, admin) {
 const MESS = () => { const nav = document.querySelector(".side-nav"); const foot = document.querySelector(".side-foot");
   const z = [...nav.querySelectorAll(".side-grp-items>button")].filter((b) => b.getBoundingClientRect().height > 0);
   const letzte = [...nav.children].map((e) => e.getBoundingClientRect().bottom).reduce((a, b) => Math.max(a, b), 0);
-  return { scroll: nav.scrollHeight - nav.clientHeight, vide: Math.round(foot.getBoundingClientRect().top - letzte), zeile: Math.round(z[0].getBoundingClientRect().height), n: z.length }; };
+  const r = z.map((b) => b.getBoundingClientRect()); const hs = r.map((b) => Math.round(b.height));
+  const ord = nav.querySelector(".side-ordnung").getBoundingClientRect();
+  return { scroll: nav.scrollHeight - nav.clientHeight, vide: Math.round(foot.getBoundingClientRect().top - letzte), zeile: Math.round(r[0].height),
+    zeileMin: Math.min(...hs), zeileMax: Math.max(...hs), n: z.length,
+    ecart: Math.round(Math.max(...r.slice(1).map((b, i) => b.top - r[i].bottom))), ordnungAbstand: Math.round(ord.top - Math.max(...[...nav.querySelectorAll(":scope>.tut-tor, .side-grp-items>button")].map((b) => b.getBoundingClientRect().bottom))) }; };
 
 describe("HOTFIX-NAV · la barre latérale occupe sa hauteur (profils sans Mitarbeiter-Ansicht)", () => {
   it("1366×768, 14 entrées : jamais plus petit que 44 px (la liste défile comme en prod si 44 px ne tiennent pas)", async (ctx) => {
@@ -53,27 +57,57 @@ describe("HOTFIX-NAV · la barre latérale occupe sa hauteur (profils sans Mitar
     expect(m.n).toBe(14);
     expect(m.zeile, `ligne de ${m.zeile} px`).toBeGreaterThanOrEqual(44);
   }, 30000);
-  it("1366×768, 9 entrées : la liste ne défile pas et ne laisse pas de vide mort", async (ctx) => {
+  it("HOTFIX-NAV-2 · 1440×900, 9 entrées + Tutorial (Kraftstoff, Lohn, Unterkunft) : pas de défilement que la prod n'avait pas — les lignes se resserrent ensemble (≥ 44 px)", async (ctx) => {
+    if (!page) { ctx.skip(); return; }
+    await page.setViewportSize({ width: 1440, height: 900 }); await page.setContent(seite(9, false));
+    const m = await page.evaluate(MESS);
+    expect(m.scroll, `la liste défile de ${m.scroll} px`).toBeLessThanOrEqual(0);
+    expect(m.zeileMin).toBeGreaterThanOrEqual(44); expect(m.zeileMax - m.zeileMin).toBeLessThanOrEqual(1);
+  }, 30000);
+  it("HOTFIX-NAV-3 · 1920×1080, 16 entrées (Teamleiter) : la liste ne tient pas → écart 0, aucun défilement ajouté par l'écart", async (ctx) => {
+    if (!page) { ctx.skip(); return; }
+    await page.setViewportSize({ width: 1920, height: 1080 }); await page.setContent(seite(16, false));
+    const m = await page.evaluate(MESS);
+    expect(m.ecart, `écart de ${m.ecart} px entre deux entrées`).toBe(0);
+    expect(m.zeileMin).toBeGreaterThanOrEqual(44);
+    // 12 entrées à 1080 tiennent : l'écart régulier y reste
+    await page.setContent(seite(11, false));
+    const k = await page.evaluate(MESS);
+    expect(k.scroll).toBeLessThanOrEqual(0); expect(k.ecart).toBeGreaterThan(0);
+  }, 30000);
+  it("1366×768, 9 entrées : la liste ne défile pas, groupée en haut", async (ctx) => {
     if (!page) { ctx.skip(); return; }
     await page.setViewportSize({ width: 1366, height: 768 }); await page.setContent(seite(9, false));
     const m = await page.evaluate(MESS);
     expect(m.scroll, `la liste défile de ${m.scroll} px`).toBeLessThanOrEqual(0);
     expect(m.zeile).toBeGreaterThanOrEqual(44);
-    expect(m.vide, `vide de ${m.vide} px sous la liste`).toBeLessThanOrEqual(m.zeile);
+    // HOTFIX-NAV-2 : liste groupée, lignes constantes 44–52 px, petit écart régulier ; la place restante va SOUS « Nach Nutzung ordnen »
+    expect(m.zeileMax - m.zeileMin, `lignes de ${m.zeileMin} à ${m.zeileMax} px`).toBeLessThanOrEqual(1);
+    expect(m.zeileMax, `ligne de ${m.zeileMax} px`).toBeLessThanOrEqual(52);
+    expect(m.ecart, `écart de ${m.ecart} px entre deux entrées`).toBeLessThanOrEqual(8);
+    expect(m.ordnungAbstand, `« Nach Nutzung ordnen » à ${m.ordnungAbstand} px de la dernière entrée`).toBeLessThanOrEqual(24);
   }, 30000);
-  it("1920×1080, 9 entrées : pas de vide mort, des lignes plus généreuses", async (ctx) => {
+  it("1920×1080, 9 entrées : lignes de 52 px, écart ≤ 8 px (≈ 1 cm au plus de pas libre), le reste sous la liste", async (ctx) => {
     if (!page) { ctx.skip(); return; }
     await page.setViewportSize({ width: 1920, height: 1080 }); await page.setContent(seite(9, false));
     const m = await page.evaluate(MESS);
     expect(m.zeile, `ligne de ${m.zeile} px`).toBeGreaterThan(40);
-    expect(m.vide, `vide de ${m.vide} px sous la liste`).toBeLessThanOrEqual(m.zeile);
+    // HOTFIX-NAV-2 : liste groupée, lignes constantes 44–52 px, petit écart régulier ; la place restante va SOUS « Nach Nutzung ordnen »
+    expect(m.zeileMax - m.zeileMin, `lignes de ${m.zeileMin} à ${m.zeileMax} px`).toBeLessThanOrEqual(1);
+    expect(m.zeileMax, `ligne de ${m.zeileMax} px`).toBeLessThanOrEqual(52);
+    expect(m.ecart, `écart de ${m.ecart} px entre deux entrées`).toBeLessThanOrEqual(8);
+    expect(m.ordnungAbstand, `« Nach Nutzung ordnen » à ${m.ordnungAbstand} px de la dernière entrée`).toBeLessThanOrEqual(24);
   }, 30000);
-  it("capture de Wilfrid : 12 entrées sur une barre de 1330 px — lignes de 44 à 64 px, vide ≤ une ligne", async (ctx) => {
+  it("capture de Wilfrid : 12 entrées sur une barre de 1330 px — lignes constantes ≤ 52 px, plus d'espace réparti entre les entrées", async (ctx) => {
     if (!page) { ctx.skip(); return; }
     await page.setViewportSize({ width: 1920, height: 1330 }); await page.setContent(seite(12, false));
     const m = await page.evaluate(MESS);
     expect(m.zeile).toBeGreaterThanOrEqual(44); expect(m.zeile).toBeLessThanOrEqual(64);
-    expect(m.vide, `vide de ${m.vide} px sous la liste`).toBeLessThanOrEqual(m.zeile);
+    // HOTFIX-NAV-2 : liste groupée, lignes constantes 44–52 px, petit écart régulier ; la place restante va SOUS « Nach Nutzung ordnen »
+    expect(m.zeileMax - m.zeileMin, `lignes de ${m.zeileMin} à ${m.zeileMax} px`).toBeLessThanOrEqual(1);
+    expect(m.zeileMax, `ligne de ${m.zeileMax} px`).toBeLessThanOrEqual(52);
+    expect(m.ecart, `écart de ${m.ecart} px entre deux entrées`).toBeLessThanOrEqual(8);
+    expect(m.ordnungAbstand, `« Nach Nutzung ordnen » à ${m.ordnungAbstand} px de la dernière entrée`).toBeLessThanOrEqual(24);
   }, 30000);
   it("Administrator / Geschäftsführung (.mvs-grp) : lignes à 40 px, rien ne change", async (ctx) => {
     if (!page) { ctx.skip(); return; }
