@@ -1640,6 +1640,8 @@ const schreibOrdnung = (k) => {
 const MOTIF_PHOTO_SANS_TABLES = "Die Sicherung enthielt keine Tabellen: Der Speicher steht wieder auf dem Stand der Sicherung, die Tabellen sind auf dem späteren Stand geblieben.";   // F12c : lu à l'écran de la Diagnose — allemand, comme le motif de la cascade (04.11)
 const MOTIF_TABLES_REFUSEES = "Die Wiederherstellung hat die Tabellen nicht erreicht: ";
 
+/** l-f12 : les clés qu'aucune photo ne réécrit (voir `geschuetzt`, plus bas). */
+const nieAusDerPhoto = (k) => k === ADMIN_RESET_AUDIT_KEY || String(k).startsWith("backup:");
 export async function backupWiederherstellen(obj, { schnappschuss = true, wer = null, rolle = null, ohneRueckweg = false } = {}) {   // H3 (06.11.2026) : `ohneRueckweg`, fin du fichier
   // 17.10.2026 (train 4, W1) — le geste le plus lourd du fichier demande le
   // droit a chaque appel, avant meme de juger la photo.
@@ -1712,8 +1714,16 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   const wegfallende = (Array.isArray(alterIndex) ? alterIndex : []).filter((t) => !neuerIndex.includes(t));
 
   const plan = []; const { projiziert, uebersprungen } = projektionUeberspringen(obj, keys);   // r35 : une part ne s'écrit pas (fin du fichier)
+  // l-f12 (11.11.2026) — CE QU'UNE PHOTO NE RÉÉCRIT JAMAIS : l'audit des
+  // remises à zéro (« il survit », Q48 / r363.7) et les filets `backup:*` de
+  // la maison (le filet de CE geste, la coupure, les sauvegardes automatiques).
+  // `sammleBackup` ne les emporte pas ; un fichier d'un ancien état, ou
+  // retouché, qui les porte vidait le journal et remplaçait le chemin de
+  // retour qu'on venait de poser. Rien n'est effacé : la clé est sautée, et
+  // le retour la nomme (`geschuetzt`).
+  const geschuetzt = Object.keys(keys).filter(nieAusDerPhoto).sort();
   for (const [k, v] of Object.entries(keys)) {
-    if (k === "plan:index" || projiziert.has(k)) continue;
+    if (k === "plan:index" || projiziert.has(k) || nieAusDerPhoto(k)) continue;
     if (v == null) {
       // vide dans la photo : les magasins du périmètre repartent à vide, le
       // reste (blobs, semaines non listées) n'existe simplement pas
@@ -2005,7 +2015,7 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
   // l'écran et mesuré par un banc.
   // `rueckwegVerloren` voyage avec le resultat : l ecran qui vient de jouer le
   // geste doit pouvoir le DIRE tout de suite, sans relire le magasin.
-  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, tabellen, rueckwegVerloren, uebersprungen };
+  return { geschrieben: n, wochen: neuerIndex.length, entfernteWochen: wegfallende.length, tabellen, rueckwegVerloren, uebersprungen, geschuetzt };
 }
 
 /** La coupure déposée par la dernière restauration interrompue — `null` quand
