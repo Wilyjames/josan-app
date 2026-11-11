@@ -1,6 +1,6 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 10:24Z (UTC)** — version 5 : preuves COMPLÈTES (100 parcours), 6 premières fautes ROUVERTES.
+**Mise à jour : 11.11 10:56Z (UTC)** — version 5.1 : aucun compteur n'a bougé ; train 31 pas encore en prod.
 **Tête de train en prod : `coord/train-ecrans-5` @fddbebab1e = TRAIN 30 (09:06Z) + EXPRESS 30b hotfix Team CSS (09:26Z), index-CpRxIrCa.js, 3 URL à 200** — source : etat/A.md battement 09:43Z (bus @53ca073c3f) ; git origin/coord/train-ecrans-5 @fddbebab1e. Train 30 seul : @b8f4157fed (INFO de A 20261111T091614Z-A-M2-vkla).
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
@@ -63,6 +63,7 @@ Comment lire (une source par colonne) :
 
 Wagons rendus par M1 à A avant l'arrêt (10) : etat/M1.md 09:04Z §« Wagons rendus ». INFO « TRAIN 30 en prod @b8f4157fed » : A 09:16Z, relayée par M2.chef-serveur 09:23Z.
 Wagons serveur M2 rendus à A (M2.chef-serveur 09:23Z ; bus …-4sf4, …-0qkx vus dans suivi) : 5 — s-realtime (426000) · s-index (425000, 425100, 425200) · s-paie (420000, tête 12a74a9a2a) · s-edge wagons 1+2 (427000) · s-edge wagon 3 @6deb662096 (427100, remplace la tête). 426100 (s-realtime) écartée, doublon de 427100. s-komm : wagon 1 tête 7e3a266ba1 (INFO au chef, bus …-lev1). Depuis : s-paie wagon 2 (420100, tête 8ff5cb9761, bus …-djep) et wagon 3 (420200 derrière AUS, tête 0b8e3675b4, bus …-yd5i). Aucun wagon M2 en prod.
+VERDICT de A sur le train 31 : 3 wagons M2 ROUGES (s-realtime, s-index, s-komm) — le VERDICT lui-même n'est pas lu ici ; corrigés et rendus de nouveau à A par M2.chef-serveur 10:34Z (bus …-fdmp, …-pbcu) : s-realtime 426200 · s-index banc sim5 ② réécrit @73b251375 · s-komm 423220 @e0ea2b1c4, S-KOMM-16 retirée du wagon et remise en file [DIT, attend le prochain VERDICT].
 À 10:14Z, M2.chef-serveur annonce **12 wagons serveur chez A** (ids bus …-nyle, …-b4om, …-zp8r, …-cefg, …-0qkx, …-v657 URGENT S-KOMM-01, …-8kj7, …-poso, …-lqiv, …-bogm, …-kgwt, …-2hh8) [DIT, ids non relus un à un].
 
 ## 4. PAR DOMAINE
@@ -727,7 +728,8 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 5. CE QUI MANQUE
 
-- **Silence** : M2 (coordinateur) muet depuis 04:16Z (etat/M2.md, battement 04:16Z ; etat/M1.md 09:04Z le dit aussi). A et M1 ont été arrêtés 04:09–08:24Z et 03:56–08:41Z (limite d'usage de 5 h) ; ils ont repris. Toutes les têtes M2 relevées ici sont antérieures à ~04:22Z.
+- **Silence (10:56Z)** : etat/A.md n'a pas bougé depuis le battement 09:43Z (plus de 70 min) ; train 31 « visé 10:30Z », pas d'INFO « TRAIN 31 en prod » sur le bus.
+- **Silence (04:16Z)** : M2 (coordinateur) muet depuis 04:16Z (etat/M2.md, battement 04:16Z ; etat/M1.md 09:04Z le dit aussi). A et M1 ont été arrêtés 04:09–08:24Z et 03:56–08:41Z (limite d'usage de 5 h) ; ils ont repris. Toutes les têtes M2 relevées ici sont antérieures à ~04:22Z.
 - **Branches M2 sans RAPPORT** : m2/s-droits-1111 (@5d65c16154), m2/s-flotte-1111 (encore à la base 2a8b95bc09), m2/p-tl-c, m2/p-lohn-f, m2/p-verw-l ; m2/v18, v19, v20 : aucune branche sur origin. Chef sans branche : M2.chef-serveur.
 - **Fenêtres sans compte de preuve** : v06 (026–030), v16 (076–080 : branche @6fefe89411, pas dans le compte du chef), v18–v20.
 - **Ancien compte** : 90 branches SANS RAPPORT dans git (SAUVEGARDE.md).
@@ -747,4 +749,4 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 10:24Z — version 5 poussée : preuves COMPLÈTES 100 parcours (551 / 420 / 54 prouvées / 6 ROUVERTES / 364 pas dans ce train / 117 ouvertes), P096-04 ajoutée aux bloquantes (9), 12 wagons serveur chez A [DIT]. Train 31 visé 10:30Z : pas encore d'INFO. Prochain pas : INFO « TRAIN 31 en prod » ; 106200 ce soir ; états des profils ; RAPPORT m1/* et a/*. Rapport PAS final.
+11.11 10:56Z — version 5.1 poussée (compteurs inchangés ; VERDICT train 31 : 3 wagons M2 rouges, corrigés [DIT] ; A sans battement depuis 09:43Z). Prochain pas : INFO « TRAIN 31 en prod » ; 106200 ce soir ; états des profils ; RAPPORT m1/* et a/*. Rapport PAS final.
