@@ -39,7 +39,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from 
 // (et de toaster) à chaque touche, et la porte pure qu'il appelle au commit.
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx"; import { useKeinAnschnitt } from "../../../lib/feldPassung.js";
 import { zahlUrteil, zahlWert } from "../../../lib/eingabeUrteil.js";
-import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js"; import { datevOhnePnrListe, datevOhnePnrFragen } from "../datevOhnePnr.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js";   // LOT K 2 : la collision se nomme
+import { sGet } from "../../../lib/storage.js"; import { istLohnKollision, lohnKollisionText } from "../kollisionText.js"; import { datevOhnePnrListe, datevOhnePnrFragen } from "../datevOhnePnr.js"; import { istOhneNetz, FREIGABE_OHNE_NETZ_TEXT, freigabeKnopfText } from "../freigabeNetz.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js";   // LOT K 2 : la collision se nomme
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import ZuschlagSaetze from "./ZuschlagSaetze.jsx"; import { darfZuschlaegeBearbeiten, ZS_NUR_LESEN, ZS_FS } from "../zuschlagSaetze.js";
 // 05.09.2026 · DÉCISION 28 — LE DÉPÔT DES FICHIERS DE PAIE SORTIS. La porte
 // vit chez le domaine `dateien` (celui de sa garde de rôle) ; cet écran la
@@ -783,7 +783,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // Nachweis (`NachweisTab`) : le nom de session passe devant, et le nom du
   // service reste le dernier recours quand aucune personne n'est nommée.
   const freigabeAkteur = () => akteurPerson(verlaufAkteur()) || tt("Lohnbuchhaltung");
-  const freigeben = async (name, auszahlung = null) => {
+  const [freigabeWartet, setFreigabeWartet] = useState({}); const freigeben = async (name, auszahlung = null) => {
     // 05.09.2026 · S24 — LE CADENAS PARLE AVANT LA QUESTION. La porte refuse
     // de toute façon (`lohnRepository.dokumentSperre`, seule autorité) ; on ne
     // pose pas une question dont la réponse « oui » ne peut que se cogner.
@@ -809,10 +809,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       // déjà (`res`, celui-là même que `lohnBlockerVon` lit pour la clôture),
       // la porte ne les recalcule pas. `res` et non `resA` : les Abzüge
       // n'entrent pas dans la question « cette ligne dit-elle un euro vrai ».
-      await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,
+      if (istOhneNetz()) { setFreigabeWartet((w) => ({ ...w, [name]: true })); toast && toast(tt(FREIGABE_OHNE_NETZ_TEXT), "warn"); } await lohnRepository.freigeben({ monat: mk, mitarbeiterId: maIdVon(name), name,   // P058-5 : hors ligne, le geste est DIT avant l'attente, et la ligne montre « ⏳ wird gesendet »
         akteur: freigabeAkteur(), drole, schreibRechte, stammdaten: sd, lohnRes: res });
-      toast && toast(tt("Lohn freigegeben"));
-    } catch (e) { freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
+      setFreigabeWartet((w) => (w[name] ? { ...w, [name]: false } : w)); toast && toast(tt("Lohn freigegeben"));
+    } catch (e) { setFreigabeWartet((w) => (w[name] ? { ...w, [name]: false } : w)); freigabeFehler(e); toast && toast((e && e.message) || tt("Freigabe fehlgeschlagen"), "err"); }   // 15-M1 : nach Kollision neu laden
   };
   const freigabeZurueck = async (name) => {
     const a = await frage({ titel: tt("Lohn-Freigabe zurücknehmen"), text: name,
@@ -1229,7 +1229,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                       frei={istFreigegeben(freigaben, mk, maIdVon(A.name), A)}
                       dokSperre={sperrGruende(A.name)}
                       darfFreigeben={darfFreigeben}
-                      onFreigeben={() => freigeben(A.name, A.auszahlung)}
+                      onFreigeben={() => freigeben(A.name, A.auszahlung)} wartet={!!freigabeWartet[A.name]}
                       onFreigabeZurueck={() => freigabeZurueck(A.name)}
                       onToggle={() => setOpen({ ...open, [A.name]: !open[A.name] })} />
                   ))}
@@ -1312,7 +1312,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 }
 
 function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, frei = false, darfFreigeben = false,
-  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null }) {
+  dokSperre = null, onFreigeben = null, onFreigabeZurueck = null, konstatOffen = 0, onKonstat = null, wartet = false }) {
   return (
     <>
       <tr className="lm-row" data-anker="lohn.monat-zeile" data-id={lohnMaId(sd, A.name)} style={{ cursor: "pointer" }} onClick={onToggle}>
@@ -1391,10 +1391,10 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
             const gesperrt = !!(dokSperre && dokSperre.length > 0);
             return (
               <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben"
-                disabled={gesperrt} aria-disabled={gesperrt || undefined}
+                disabled={gesperrt || wartet} aria-disabled={gesperrt || wartet || undefined}
                 title={gesperrt ? lohnDokumentSperrText(A.name, dokSperre) : ""}
                 onClick={onFreigeben} data-id={lohnMaId(sd, A.name)}>
-                💶 {tt("Lohn freigeben")}</button>);
+                {freigabeKnopfText(wartet, tt)}</button>);
           })()}
           {/* 14.10.2026, ANC3 — `chefin-lohn-freigabe-zurueck` (1 cit., V3) nomme
               CE geste, qui porte déjà `lohn-freigabe-zurueck` — une ancre que le
