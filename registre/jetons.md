@@ -19,6 +19,13 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 ## Poses en prod par A (délégation de Wilfrid du 11.11)
 | numéro | staging | prod | train |
 |---|---|---|---|
+| 20261111101000 lot_a_miete_zeilen | déjà posée (avant A) | 11.11 09:08Z, code 0, registre relu | 30 |
+| 20261111102000 lot_b_ma_eigen_schreiben_je_eintrag | déjà posée | 11.11 09:08Z, code 0, registre relu | 30 |
+| 20261111106000 lot_f_dokumente_ma_seit | déjà posée | 11.11 09:08Z, code 0, registre relu | 30 |
+| 20261111106100 lot_f_datei_kopf | déjà posée | 11.11 09:08Z, code 0, registre relu | 30 |
+| 20261111106200 lot_f_datei_kopf_nachziehen | déjà posée | PAS POSÉE : relit toutes les pièces file:% à la pose → ce soir hors heures de travail (rappel 19:00Z) | 30 |
+| 20261111106300 lot_f_eigen_lesen_viele_eintraege | déjà posée | 11.11 09:08Z, code 0, registre relu | 30 |
+| 20261111400000 a_rechte_matrix_warueck | 11.11 09:07Z par A, code 0 | 11.11 09:08Z, code 0, registre relu | 30 |
 
 ## Décisions adoptées (PROTOCOLE §5)
 | heure | porteur | sujet | décision | raison |
@@ -41,3 +48,8 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 | 11.11 08:35Z | ordre de modèle n°2 (fait foi) | deux niveaux : sensible Opus 5.5, moins sensible Opus 5 ; plafond 15 sessions vivantes par compte ; PROTOCOLE §8 réécrit ; rectificatif URGENT à M1, M2 et aux 4 chefs |
 | 11.11 08:37Z | archivage | A.b1–b6 (tranches du banc du train 30) et A.t30 : rendus, plus de file |
 | 11.11 08:38Z | lectures prod | IMPOSSIBLES depuis la session de A (garde de session) : dit à M2, à dire à Wilfrid |
+| 11.11 08:40–08:43Z | 3 chefs neufs (Opus 5.5) | A.chef-train session_016ocQJabyNK7VJgjiDwn7Wz, A.chef-lib (+ qualité) session_016ocQJb7jWixiJbn1AGmK8s, A.chef-uniques session_016ocQJbAK3xyVBTf2pLvKnF ; 4 anciens chefs archivés après relève poussée |
+| 11.11 09:05Z | TRAIN 30 poussé | coord/train-ecrans-5 ac82d59cc9 → 7e8b6d789f ; bancs 475 + 475 fichiers 0 rouge, portes 0/0, build 0 |
+| 11.11 09:06Z | TRAIN 30 déployé (deploy:beide, code 0) | 3 URL à 200, index-BPl4EXpP.js |
+| 11.11 09:07–09:08Z | migrations | 400000 en staging puis 6 en prod (tableau ci-dessus) ; aucune erreur |
+| 11.11 09:12Z | manifeste de production réécrit | vergleich 0 ; ausstehend : reste 030100 (hors prod) et 106200 ; poussé b8f4157fed |
