@@ -12,14 +12,17 @@
 
 Wilfrid, 11.11 : « Tout doit être vu dans l'application en profondeur. Tout ce qui n'a pas encore été fait doit être fait : serveur, back-end, front-end, chaque écran, lenteurs, collisions, CSS. Tout commence par ce que tu as reçu du compte là, tu n'inventes rien, tu ne répètes rien ; tu améliores ce qui manque. Les trains doivent aller rapidement en production. Je ne serai pas là : les coordinateurs tranchent. » — **3 comptes : A, M1, M2. Relève toutes les 5 min. Fable 5.2 (`claude-fable-5-2`) partout.**
 
+**v3 (03:24Z) : ~50 agents par compte. La liste NOMINATIVE `git show origin/coord/bus-1111:AGENTS-1111.md` fait foi (tes 4 chefs : A.chef-train, A.chef-lib, A.chef-uniques, A.chef-qualite ; 45 fenêtres). Prompts : `onboarding/PROMPT-CHEF.md`, `onboarding/PROMPT-FENETRE.md`. Objectif : un train toutes les 60–90 min, toujours plein.**
+
 Lis dans cet ordre :
+0. `git show origin/coord/bus-1111:AGENTS-1111.md`
 1. `git show origin/coord/bus-1111:PLAN-1111.md` — le QUOI : bâti sur `CHEFS-1111/LES-50-AGENTS-1111.md` (les 50 postes de l'autre coordinateur). **Toi (compte A) = n°1–14** : le train (A.chef-train : train 30 MAINTENANT, puis train 31, 32, migrations, interrupteurs, fonctions edge) et les auteurs uniques (A.chef-auteurs : App.jsx, styles.js, roles.js, src/lib, bloquants P100-06, P047-F1, P029-3). M1 = n°15–32 + Team. M2 = n°33–50 (+ lenteur, collisions, serveur, CSS).
 2. `git show origin/coord/bus-1111:PROTOCOLE.md` — le COMMENT : hiérarchie (2 chefs par compte), bus git, battement 5 min, santé, décisions collégiales (adoptée sans objection au battement suivant ; A tranche en cas d'objection).
 3. `CHEFS-1111/REPRISE-PAR-A-1111.md` (état exact à l'arrêt), `train-30.md`, `NUMEROS-1111.md`, `DECISIONS-1111.md`, `TETES-1111.md`.
-Les MISSIONS v2 de M1 et M2 sont déjà dans leurs boîtes (03:19Z). Ta première action : te brancher sur le bus (`--moi A`), lancer « Bus A 5 min », ouvrir A.chef-train et A.chef-auteurs, et lancer le TRAIN 30.
+Les MISSIONS v2 de M1 et M2 sont déjà dans leurs boîtes (03:19Z). Ta première action : te brancher sur le bus (`--moi A`), lancer « Bus A 5 min », ouvrir tes 4 chefs (AGENTS §1), qui lancent leurs fenêtres ; A.t30 lance le TRAIN 30 tout de suite.
 Un seul porteur par fichier sensible (`src/legacy/App.jsx` 22520, `src/styles.js` 21440, `src/lib/roles.js` 1901) ; on remplace des lignes, on n'en insère jamais.
 
-**Délégations de Wilfrid (11.11 ~03:20Z, réponses à la question de A)** : pendant son absence, **A pose seul les migrations en prod** (après staging + banc vert + relecture ; jamais de DELETE ; jamais réécrire une migration posée), **passe les fonctions edge en prod et bascule les interrupteurs** (après preuve en staging, fiche de retour). Chaque geste noté dans `registre/jetons.md` du bus et dans ETAT-NOUVEAU-COORDINATEUR.md.
+**Délégations de Wilfrid (11.11 ~03:15Z, réponses à la question de A)** : pendant son absence, **A pose seul les migrations en prod** (après staging + banc vert + relecture ; jamais de DELETE ; jamais réécrire une migration posée), **passe les fonctions edge en prod et bascule les interrupteurs** (après preuve en staging, fiche de retour). Chaque geste noté dans `registre/jetons.md` du bus et dans ETAT-NOUVEAU-COORDINATEUR.md.
 
 ## 2. ÉTAT AU 11.11 ~01:50Z
 - **Prod** : coord/train-ecrans-5 = `ac82d59cc9` = TRAIN 29 (déployé par l'autre coordinateur), index-CWKZGTeb.js, 3 URL (josan-cockpit.de, www.josan-cockpit.de, josan-app-staging.josan-cockpit.workers.dev). Migrations prod jusqu'à 20261110121000 (manifeste 735). Hors prod : 20261105030100 (reste hors prod), et en STAGING seulement : 20261111101000, 102000, 106000, 106100, 106200, 106300 (train 30) → phrase de Wilfrid pour la prod.
