@@ -1026,3 +1026,23 @@ Ce tableau a été faux **deux fois** avant d'être juste, et les deux erreurs s
 
 ## POINT D'ARRÊT (11.11 11:56Z)
 Branche propre, poussée. **Quatorze règles**, huit outils. Rendus à A.t32 : §34 (…egh2), migrations (…rabv), neufs (…z478), bancs lecteurs (…wrhp). Les quatre contaminés ont reçu la **bonne base** (`d39850566f`, rectificatifs …4r23, …y7ej, …7vfs, …jfgh). Reste : les réponses aux quinze demandes, et les deux runbooks d'interrupteur de c-lohn1.
+
+## 41. La base du 32 est **`05b3aff10f`** — l'express 31b y est entré (11.11 11:56Z)
+
+`d39850566f` → **`05b3aff10f`** : l'**express 31b** (hotfix écrans/tablettes/iPad, `a/hotfix-ecrans-ma-1111 @f35e295b81` + `a/hotfix-ecrans-bureau-1111 @cb4cb6b104`) est dans la base. **79 fichiers, 9772 insertions.** Rendu **…thha** → A.t32, copie **…28ed** → chef.
+
+Le chef m'avait dit que ce hotfix partait en express et n'était **pas dans ma file**. Il n'y est pas — mais il est maintenant **dans la base de tout le monde**, donc je remesure.
+
+**Fichiers partagés touchés** : `src/styles.js`, `src/styles/breiteFein.js`, `src/styles/bueroEcrans.js`, `src/styles/mobilFein.js`. Hors partagés : `src/AuthGate.jsx`, `ma-design/ma-stil.js` et `ma-responsiv.css`, `maHeute/stil.js`, `maTabbar/maquette-tabbar.css`, `maTeamB1/team-b1.css`.
+
+**Remesuré : rien n'a cassé.** Les douze wagons exposés aux styles et aux écrans MA sont **PROPRES** contre `05b3aff10f` — `u-styles neuf 67b35a848d` (20/4), `u-styles n°4 df9a00b525` (803/1), `t-mateam ef70e6e065` (820/39), `rev-maheute a9e086aa59`, `rev-mab3 4f7e72ad9d`, `u-app2 neuf 98ab0b4dcf` (20/3), `l-revue-a`, `l-revue-b lot 4`, `l-revue-c`, `l-revue-d`, `l-f12`. **Même `u-styles`, qui modifie `styles.js` exactement comme l'express, fusionne proprement.** Le seul conflit de la liste est celui que **`rev-mateam 52c897589f`** portait déjà (`maTeamB1/TeamMaB1.jsx`).
+
+### Mais « propre » n'est pas « vert » : **trois bancs neufs**
+L'express ajoute trois bancs à la base (**6268 → 6271**) :
+`src/__tests__/hotfix-ecrans-bureau-1111/lot1.test.js` · `src/__tests__/hotfix-ecrans-bureau-1111/h7-datencenter-tablette.test.js` · `src/modules/maTabbar/__tests__/hotfix-ecrans-ma-tablette.test.js`.
+Et le voisinage de `styles.js` monte de **227 à 229** lecteurs par import (**274 → 276** par chemin).
+
+**Ce sont exactement les bancs que doivent rejouer les wagons touchant `styles.js` ou les styles MA** — u-styles (les deux têtes), t-mateam, rev-mateam, rev-maheute, rev-mab3 — en plus des leurs, sur l'arbre fusionné. **Un hotfix d'écrans se défait sans bruit** : rien dans un `merge-tree` ne dira qu'une règle CSS a été reperdue.
+
+## POINT D'ARRÊT (11.11 11:58Z)
+Branche propre, poussée. **Quatorze règles**, huit outils. Cinq rendus à A.t32 : §34 (…egh2) · migrations (…rabv) · neufs (…z478) · bancs lecteurs (…wrhp) · base 05b3aff10f (…thha). Base suivie à chaque mouvement : `bfb86552d9` → `d99c9d312f` → `9c454eceb4` → `40295b7045` → `d39850566f` → `05b3aff10f`, **six remesures**.
