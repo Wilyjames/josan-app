@@ -25,6 +25,7 @@ const MARQUE = arg("marque", "");
 const NUR = new RegExp(arg("nur", "."));
 const PAR = Number(arg("par", "4"));
 const BILDER = arg("bilder", "1") !== "0";
+const SONDE = arg("sonde", "") ? fs.readFileSync(arg("sonde"), "utf8") : "";   // facultatif : un script de lecture joué sur chaque écran
 const FAKE = "https://bank.supabase.co";
 const ALLE_ECRANS = ["login", "heute", "plan", "stunden", "chat", "tank", "material", "antr", "menu", "profil", "dialoge", "rotation", "tastatur"];
 const ECRANS = String(arg("ecrans", ALLE_ECRANS.join(","))).split(",");
@@ -126,6 +127,10 @@ const MESSEN = String(function messen(opt) {
     nav: (() => { const s = document.querySelector(".mx-side"), t = document.querySelector(".mx-tabbar, nav.tabbar");
       const n = s || t; if (!n) return null; const r = n.getBoundingClientRect(); return { form: s ? "side" : "tabbar", ...R(r),
         sichtbarBreit: Math.round(Math.min(r.right, W) - Math.max(r.left, 0)), transform: getComputedStyle(n).transform }; })(),
+    // largeur UTILE de la page (union des blocs de .mx-page) face à la largeur offerte (.macontent) — tranché par A au RENDU 2
+    breite: (() => { const m = document.querySelector(".macontent"); if (!m) return null; const p = m.querySelector(".mx-page") || m.firstElementChild; if (!p) return null;
+      let l = Infinity, r = -Infinity; for (const c of p.children) { const b = c.getBoundingClientRect(); if (b.width < 20 || b.height < 20) continue; l = Math.min(l, b.left); r = Math.max(r, b.right); }
+      const mb = m.getBoundingClientRect(); return l === Infinity ? null : { verf: Math.round(mb.width), genutzt: Math.round(r - l), links: Math.round(l - mb.left), rechts: Math.round(mb.right - r) }; })(),
     content: (() => { const m = document.querySelector(".macontent"); return m ? R(m.getBoundingClientRect()) : null; })(),
     abgeschnitten: [], klein: [], verdeckt: [], gekappt: [], ueberlapp: [], dialoge: [] };
   const offen = [...document.querySelectorAll(".mx-sheet.on, [role=dialog], [aria-modal=true], dialog[open]")].filter(sichtbar).pop();
@@ -168,7 +173,13 @@ const MESSEN = String(function messen(opt) {
   const textRect = (el) => { let l = Infinity, t = Infinity, ri = -Infinity, b = -Infinity;
     for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(n);
       for (const q of rg.getClientRects()) { l = Math.min(l, q.left); t = Math.min(t, q.top); ri = Math.max(ri, q.right); b = Math.max(b, q.bottom); } }
-    if (l === Infinity) return el.getBoundingClientRect(); return { left: l, top: t, right: ri, bottom: b, width: ri - l, height: b - t }; };
+    if (l === Infinity) return el.getBoundingClientRect();
+    // ce qu'un ancêtre qui coupe (overflow ≠ visible) cache n'est pas vu : on rogne le texte à chaque boîte qui coupe
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) { const cs = getComputedStyle(n);
+      if (cs.overflowX !== "visible" || cs.overflowY !== "visible") { const q = n.getBoundingClientRect();
+        if (cs.overflowX !== "visible") { l = Math.max(l, q.left); ri = Math.min(ri, q.right); }
+        if (cs.overflowY !== "visible") { t = Math.max(t, q.top); b = Math.min(b, q.bottom); } } }
+    return { left: l, top: t, right: ri, bottom: b, width: Math.max(0, ri - l), height: Math.max(0, b - t) }; };
   const bl = blätter.map((el) => ({ el, r: textRect(el) })).filter((b) => b.r.bottom > 0 && b.r.top < H && b.r.right > 0 && b.r.left < W).slice(0, 600);
   for (let i = 0; i < bl.length; i++) for (let j = i + 1; j < bl.length; j++) { const a = bl[i], b = bl[j];
     if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
@@ -243,6 +254,7 @@ async function messe(page, c, extra = {}) {
   await page.evaluate(() => window.scrollTo(0, 1e7)); await page.waitForTimeout(250);
   const unten = await page.evaluate(`(${VERDECKT})("unten")`);
   await page.evaluate(() => window.scrollTo(0, 0));
+  if (SONDE) m.sonde = await page.evaluate(SONDE).catch((e) => String(e));
   m.verdeckt = [...oben.map((x) => ({ ...x, lage: "oben" })), ...unten.map((x) => ({ ...x, lage: "unten" }))];
   return { ...m, ...extra };
 }
