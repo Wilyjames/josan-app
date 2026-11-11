@@ -842,7 +842,7 @@ const kv = {
       && (dateiGewechselt || ablaufGewechselt);
     const neu = alt
       ? { ...ohneSensibles(alt), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}) }
-      : { id: dok.id || uid(), ...felder, ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
+      : { id: dok.id || (clientRequestId ? `dok-${clientRequestId}` : uid()), ...felder,   /* PR-verw-c-07 : un rejeu après collision réécrit la MÊME entrée d'Akte */ ...(pruefungOeffentlich ? { pruefung: pruefungOeffentlich } : {}),
           clientRequestId, deletedAt: null, createdAt: new Date().toISOString() };
     if (pruefungVerfaellt) delete neu.pruefung;
     await sSet(PERSONALAKTE_KEY, { ...A, dokumente: { ...A.dokumente,
