@@ -39,7 +39,7 @@ vi.mock("@supabase/supabase-js", async () => (await import("./_pglite-rest.js"))
 const ADMIN = "00000000-0000-4000-8000-0000e1180001";
 const KEY = "state:dokumente";
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); return p ? (await G.db.query(text, p)).rows : G.db.exec(text); };
 const dok = (i, extra = {}) => ({ id: "dok-" + i, wurzel: "dok-" + i, version: 1, modellVersion: 1, vorlage: "JOS-QM-CL-BAU-001",
   vorlageVersion: "3", zustand: "Entwurf", felder: { a: { wert: "w" + i } }, verlauf: [], ...extra });
