@@ -41,3 +41,31 @@ n'ont pas de `.catch` propre ; c'était déjà le cas avant.
   vague `{basis:false,werfen:true}`, base hors frappe, `indexStand` avance).
 - `src/__tests__/l-f19-1111/s-index-08-wochenlesen-werfen.test.js` : vert.
 - Banc .rouge de M2 (`m2/s-index-1111`, `fautes-js.rouge.mjs 08`) : vert, 0 rouge.
+
+## Trois lecteurs transposés (tranché par la fenêtre)
+Le rejeu a montré que trois bancs FIGEAIENT le texte de la ligne remplacée :
+`w2-datenschicht.test.js` (regex `…const gelesen=await Promise.all`),
+`k3-plan-woche/index-differenz.test.js` (bloc rejoué verbatim, sans `wochenLesen`
+dans ses doublures → ReferenceError), `u-app2-1111/s-index-07-11-lectures-groupees.test.js`
+(« 08 reste telle quelle », mon wagon précédent). Tranché : transposés au minimum
+dans un commit à part (5201b44544, écartable seul), car l'ordre remplace
+précisément cette ligne et un lecteur rouge par construction bloquerait le train.
+Aucune borne montée : w2 vérifie la nouvelle forme (vagues + wochenLesen) ; k3
+reçoit une doublure `wochenLesen` = le chemin `einzeln` réel (readWeek par tag,
+première erreur relancée si `werfen`) — ① 1 lecture au lieu de 41 et ⑥ « readWeek
+lève → indexStand n'avance pas, le tour suivant relit » restent tels quels et verts.
+
+## Merge-tree et rejeu
+- `git merge-tree --write-tree` HEAD × origin/a/train-32b-assemblage-1111 @e97843ebd5 : PROPRE (3b3a62b9e2).
+- Exceptions App.jsx : a/hotfix-dispo-standard-1111, a/hotfix-dispo-vollbild-1111,
+  a/hotfix-nav-2-1111, m1/c-kraft-1111 : merge-tree PROPRE chacune.
+- Rejeu des lecteurs d'App.jsx (`git grep -lE …` = 1170 fichiers) sur l'arbre fusionné,
+  16:54:03Z–17:01:26Z, après 5201b44544 : 1161 verts / 9 rouges ; 12798 / 13 tests (3 sautés).
+  Les 9 rouges (13 tests) sont IDENTIQUES sur la tête du 32b seule (e97843ebd5) — préexistants :
+  audit-gesten-und-gardes (1), audit-schirm-rendu (2), wortlaut-459 (1), wortlaut-477 (1),
+  r3638/pult-antwort-empfaenger (2), u-prep1-1111/p026-1.rouge (3), u-prep1-1111/p037-f3.rouge (1),
+  diagnose/praefixliste (1), verwaltung/sim5-t6u-cascade-16 (1).
+- Ce commit ne touche que ce rapport (.md) : arbre de test inchangé.
+- wc -l : App.jsx 22520, styles.js 21440, roles.js 1901. co-authored-by = 0.
+
+POINT D'ARRÊT : fini (file rendue, boîte vide).
