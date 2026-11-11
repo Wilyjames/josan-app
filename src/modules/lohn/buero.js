@@ -15,7 +15,24 @@
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
 import { sGet, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
-import { torWache } from "../../lib/torwache.js";
+import { torWache } from "../../lib/torwache.js"; import { schalterAn as bwSchalterAn } from "../../data/backendFlag.js";
+// 12.11.2026 · M1.ba-03 · L04 (audit M2 lohn.md, MAJEURE) — interrupteur AUS `lohn:buero_kondition_datiert`.
+// Une Kondition Büro posée « ab 2026-11 » s'appliquait à TOUT mois, octobre encore ouvert compris (160 € → 3 000 €),
+// contre bueroPersonal.js:218 (« ab dem ersten offenen Lohnmonat »). AN : la condition porte `abMonat` ; la
+// précédente est gardée dans `frueher` (avec son `abMonat`) ; le calcul d'un mois lit celle qui vaut CE mois
+// (`bueroKonditionAm`). Les écrans, qui montrent la condition courante, ne changent pas. Fiche docs/schalter/lohn-ba03-l04.md.
+export const BUERO_KONDITION_DATIERT_SCHALTER = "lohn:buero_kondition_datiert";
+const konditionDatiertAn = () => { try { return bwSchalterAn(BUERO_KONDITION_DATIERT_SCHALTER) === true; } catch { return false; } };
+/** La condition Büro en vigueur au mois `monat` (AAAA-MM) ; `null` si aucune ne valait encore. Sans `abMonat`
+ *  (condition d'avant l'interrupteur) : la condition vaut pour tout mois, comme aujourd'hui. */
+export function bueroKonditionAm(k, monat) {
+  const m = String(monat || "").slice(0, 7);
+  if (!k || !k.abMonat || !m || m >= k.abMonat) return k || null;
+  const alt = (Array.isArray(k.frueher) ? k.frueher : []).filter((f) => f && (!f.abMonat || f.abMonat <= m))
+    .sort((a, b) => String(a.abMonat || "").localeCompare(String(b.abMonat || "")));
+  return alt.length ? alt[alt.length - 1] : null;
+}
+const konfigAm = (konfig, monat) => (konditionDatiertAn() ? Object.fromEntries(Object.entries(konfig || {}).map(([id, k]) => [id, bueroKonditionAm(k, monat)]).filter(([, k]) => k)) : konfig);
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
 // dans le même journal que le chantier et par le même compteur, à un canal
@@ -652,6 +669,12 @@ const _roh = {
     const alt = await _roh.konfigListe();
     const vorher = alt[maId] || null;
     const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() };
+    if (konditionDatiertAn()) {   // L04 (AN) : la condition prend effet au mois `m`, la précédente reste pour les mois d'avant
+      const { frueher: f0 = [], ...vorherOhne } = vorher || {};
+      const frueher = (Array.isArray(f0) ? f0 : []).filter((f) => f && String(f.abMonat || "") < m);
+      if (vorher && String(vorher.abMonat || "") < m) frueher.push(vorherOhne);
+      neu.abMonat = m; if (frueher.length) neu.frueher = frueher; else delete neu.frueher;
+    }
     await sSet(BUERO_KONFIG_KEY, { ...alt, [maId]: neu });
     const journal = () => logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
       ref: maId, vorher: vorher ? JSON.stringify({ modus: vorher.modus, fixgehalt: vorher.fixgehalt }) : null,
@@ -931,7 +954,7 @@ export function bueroMonat(eintraege, sd, monat) {
  *  les écritures VALIDÉES (geprueft). Modus « fix » : le salaire mensuel
  *  FIXE tombe tel quel (les heures restent affichées à titre de suivi) ;
  *  sinon : heures validées × Grundlohn individuel. */
-export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa = null) {   // F0 (R354) : `kategorienJeMa` (maId → Tage, `bueroKategorienJeMa`) — die bezahlten Abwesenheiten im Modus Stundenlohn
+export function bueroLohnMonat(eintraege, sd, monat, konfig = {}, kategorienJeMa = null) { konfig = konfigAm(konfig, monat);   // L04 (AN) : la condition du mois   // F0 (R354) : `kategorienJeMa` (maId → Tage, `bueroKategorienJeMa`) — die bezahlten Abwesenheiten im Modus Stundenlohn
   const je = {}; const aus = bueroNichtAbrechnen(sd, monat);   // EXT-15 (9′, Inhaber 09:33Z) : « nicht über die App abrechnen » — keine Büro-Lohnzeile, keine DATEV-Zeile ; ohne Schalter wie bisher. R353 (b) : gelöscht → ab dem Löschmonat nichts mehr, die Monate davor unverändert
   for (const e of eintraege || []) {
     if (String(e.datum || "").slice(0, 7) !== monat || aus.has(e.maId)) continue;
@@ -1230,7 +1253,7 @@ export function bueroKrankInWartezeit(ma, iso) {
 
 /** maId → die Abwesenheitstage des Monats (ohne die Büro-Arbeitstage), für
  *  jede Büro-Fiche im Modus Stundenlohn. Rein. */
-export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [], modus = BUERO_ABWESENHEIT_STUNDEN }) {
+export function bueroKategorienJeMa({ sd, monat, eintraege = [], antraege = [], schulungen = [], konfig: konfigRoh = {}, einsaetze = [], modus = BUERO_ABWESENHEIT_STUNDEN }) { const konfig = konfigAm(konfigRoh, monat);   // L04 (AN)
   const map = new Map();
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   for (const ma of (sd && sd.mitarbeiter) || []) {
