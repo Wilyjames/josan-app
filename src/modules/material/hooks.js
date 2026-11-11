@@ -5,7 +5,7 @@
 //  (lagerInventar/inventarRadar), en croisant l'inventaire avec le Verlauf
 //  de la planification → suivi TEMPS RÉEL.
 // ============================================================
-import { useEffect, useMemo } from "react"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
+import { useEffect, useMemo, useState } from "react"; import { berlinTag } from "../../lib/dates.js"; import { rueckgabenNachholenBeimOeffnen, ausstehendeSenden } from "./rueckgabeTuer.js";   // K1-MATERIAL-FIX 31.10 : les Rückgaben garées, rattrapées (Schalter, Standard AUS)
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository } from "./repository.js";
@@ -147,12 +147,48 @@ export function useMaterialVorschauQuellen(weeks) {
     queryKey: ["material", "inventar"],
     queryFn: () => materialRepository.uebersicht(),
   });
+  const jetzt = useBerlinJetzt();
   return useMemo(() => {
     const d = q.data;
     if (d === undefined || d === null || typeof d !== "object") return { materialRueckgabeUeberfaellig: undefined };
     const quelle = materialRueckgabeQuelle({
-      inventar: d.inventar, bewegungen: d.bewegungen, weeks, rueckgaben: d.rueckgaben || [], jetzt: new Date(),
+      inventar: d.inventar, bewegungen: d.bewegungen, weeks, rueckgaben: d.rueckgaben || [], jetzt,
     });
     return { materialRueckgabeUeberfaellig: quelle === null ? undefined : quelle };
-  }, [q.data, weeks]);
+  }, [q.data, weeks, jetzt]);
+}
+
+// ============================================================
+//  11.11.2026 · REVUE c-material — L'HEURE QUI PASSE DOIT ÊTRE UNE DÉPENDANCE.
+//
+//  BUGS-947 · S174-7 l'a tranché pour le Wächter : « `new Date()` était lu DANS
+//  le useMemo, dont les dépendances ne nomment que les données ; le memo ne se
+//  recalculait donc jamais par le seul effet du temps — dans une session restée
+//  ouverte (le poste du Lager, typiquement) un retour qui devient überfällig à
+//  14 h n'était pas vu. » La REVUE 1111 · D4 a tranché la même chose côté
+//  Abwesenheit (`useBerlinTag`). Les ÉCRANS du module, eux, étaient restés dans
+//  l'ancien état : `MaterialVerfolgung` (les positions ouvertes ET les quatre
+//  Kacheln), `MaterialBaustellen` (überfällig, « seit X Tage »),
+//  `MaterialAusgabeRueckgabe` et la source de la Vorschau ci-dessus.
+//
+//  TOUT CE QUE CE MODULE JUGE AVEC L'HEURE EST CALENDAIRE : `einsatzVorbei`
+//  compare une fin de chantier, `zuLangeDraussen` et `alterTage` comptent des
+//  JOURS de Berlin (`aelterAlsTage`, n°305 ⑤). Il suffit donc de rendre une
+//  date NEUVE quand le jour de Berlin change : au plus un rendu de plus par
+//  jour, et la même référence le reste du temps (aucun rendu). On ne monte pas
+//  une horloge à la seconde pour un radar qui compte en jours.
+// ============================================================
+/** La date suivante à retenir : l'ANCIENNE tant que le jour de Berlin n'a pas
+ *  changé (même référence → aucun rendu), une date neuve sinon. Même forme que
+ *  `tagNachTick` (abwesenheit/useBerlinTag.js) : la règle est pure, le crochet
+ *  ne fait que la battre. */
+export const jetztNachTick = (alt, jetzt = new Date()) => (berlinTag(jetzt) !== berlinTag(alt) ? jetzt : alt);
+
+export function useBerlinJetzt(intervallMs = 60000) {
+  const [jetzt, setJetzt] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setJetzt((alt) => jetztNachTick(alt)), intervallMs);
+    return () => clearInterval(id);
+  }, [intervallMs]);
+  return jetzt;
 }

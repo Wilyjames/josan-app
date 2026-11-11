@@ -360,6 +360,17 @@ Sur un article **au mètre** — le fil de toute cette revue — « 5,5 » parta
 **Banc** : ⑥ dans `dehors-deux-unites-ne-font-pas-un-nombre.test.js` (3 cas de plus, 17 au total) — plus un seul champ natif dans les cinq écrans de saisie du module, les six champs nommés avec leurs bornes, et `zahlEingabeLesen("5,5") === 5.5`.
 **Au passage** : les deux `<select>` natifs de `MaterialVerfolgung.jsx` sont des **exceptions nommées** du Wortlaut 459 (optgroup « eingeplant / Andere ») — vérifié dans le banc, rien à corriger.
 
+### 17.13 LE CORRECTIF S174-7 N'AVAIT ÉTÉ POSÉ QUE SUR LA SENTINELLE — les écrans gelaient encore l'heure (corrigé)
+BUGS-947 · S174-7 a tranché, et la raison est écrite dans `MaterialWaechter.jsx` : « `new Date()` était lu DANS le `useMemo`, dont les dépendances ne nomment que les données ; le memo ne se recalculait donc jamais par le seul effet du temps — dans une session restée ouverte, **le poste du Lager, typiquement**, un retour qui devient überfällig à 14 h n'était pas vu. » La REVUE 1111 · D4 a tranché la même chose côté Abwesenheit (`useBerlinTag`).
+**Le correctif n'avait été posé que sur la sentinelle.** Les ÉCRANS, eux, lisaient encore l'heure dans leur memo :
+- `MaterialVerfolgung.jsx` l. 309-310 — **les positions ouvertes ET les quatre Kacheln** (`offen`, `kz`) : « 1 ÜBERFÄLLIG » gelé ;
+- `MaterialBaustellen.jsx` l. 58 — `ueberfaellig`, `aeltesteTage`, « seit X Tage » par chantier ;
+- `MaterialAusgabeRueckgabe.jsx` l. 25 — la liste Ausgabe · Rückgabe ;
+- `hooks.js` — `useMaterialVorschauQuellen`, la source de la **file de décision** (`materialRueckgabeUeberfaellig`).
+**Ce que j'ai posé** : `useBerlinJetzt()` dans `hooks.js` du module, avec sa règle PURE `jetztNachTick(alt, jetzt)` — même forme que `tagNachTick` de la maison. Tout ce que ce module juge avec l'heure est **calendaire** (`einsatzVorbei`, `RADAR_TAGE`, `alterTage`, jours de Berlin, n°305 ⑤) : la date ne change donc de référence **que lorsque le jour de Berlin change** — au plus un rendu de plus par jour, aucun le reste du temps. **On ne monte pas une horloge à la seconde pour un radar qui compte en jours.**
+**Ce que je n'ai PAS touché** : `MaterialVerfolgung.jsx` l. 161 garde sa propre lecture de l'heure — elle n'est pas dans un memo d'affichage mais dans l'effet qui **VERBUCHE** les Übergaben sans réponse depuis 14 jours. Un geste qui ÉCRIT ne se déclenche pas sur une horloge ; il part quand les données bougent, et la garde « une seule fois par id » tient. C'est écrit dans le banc.
+**Banc** : ⑦ dans `dehors-deux-unites-ne-font-pas-un-nombre.test.js` (2 cas, **19 au total**) — la règle pure (même jour → même référence ; jour suivant, minuit de Berlin inclus → date neuve) et les quatre endroits qui nomment `jetzt` dans leurs dépendances. Zéro dérive de ligne (`MaterialVerfolgung` 1 801 lignes avant et après, `hooks.js:69` intacte, `--pruefen` 0 écart).
+
 ## POINT D'ARRÊT (11.11, poste REPRIS — adresse `M1.c-material` sur le bus, travail sur le compte A, coordinateur A)
 EN COURS. Arbre propre, tout poussé sur `m1/c-material-1111`. Rien de ce qui était poussé n'a été refait.
 

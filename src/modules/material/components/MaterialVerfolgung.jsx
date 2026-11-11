@@ -51,7 +51,7 @@ import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
 import MaterialBaustellen from "./MaterialBaustellen.jsx";
 import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301)
-import { verfolgungKpiKacheln, mengeKachel } from "../verfolgungKpis.js";
+import { verfolgungKpiKacheln, mengeKachel } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
 import { lesbar } from "../../../lib/farbeLesbar.js";
 
 // Bloc 2 (mission 48) : « Dans le scan du matériel, le Verlauf ne doit jamais
@@ -306,8 +306,8 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
       </div>);
   };
 
-  const offen = useMemo(() => offeneRueckgaben(inventar, bewegungen, weeks, new Date(), rueckgaben), [inventar, bewegungen, weeks, rueckgaben]);
-  const kz = useMemo(() => verfolgungKennzahlen(inventar, bewegungen, weeks, new Date(), rueckgaben), [inventar, bewegungen, weeks, rueckgaben]);
+  const jetzt = useBerlinJetzt();   /* 11.11 · revue : l'heure est une dépendance (hooks.js, S174-7) — sans elle « überfällig » gèle dans une session ouverte toute la journée */ const offen = useMemo(() => offeneRueckgaben(inventar, bewegungen, weeks, jetzt, rueckgaben), [inventar, bewegungen, weeks, rueckgaben, jetzt]);
+  const kz = useMemo(() => verfolgungKennzahlen(inventar, bewegungen, weeks, jetzt, rueckgaben), [inventar, bewegungen, weeks, rueckgaben, jetzt]);
   const vorschlaege = useMemo(() => materialVorschlaege(inventar, bewegungen, weeks, { entscheidungen: mat.vorschlagEntscheidungen, rueckgaben }),
     [inventar, bewegungen, weeks, mat.vorschlagEntscheidungen, rueckgaben]);
 

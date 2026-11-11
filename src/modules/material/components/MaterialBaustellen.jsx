@@ -23,7 +23,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import ModulNavigation from "../../gemeinsam/ModulNavigation.jsx";
-import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
+import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; import { useBerlinJetzt } from "../hooks.js";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
@@ -55,8 +55,11 @@ const mengenWort = (g) => {
 export default function MaterialBaustellen({ mat, inventar = [], bewegungen = [], rueckgaben = [], verbrauch = null, weeks = [],
   mitarbeiter = [], wer = null, toast = null, darfSchreiben = false, baustellen = [], geplanteAuf = () => [],
   filter = null, sprung = null }) {
-  const gruppenAlle = useMemo(() => baustellenGruppen({ inventar, bewegungen, rueckgaben, weeks, now: new Date() }),
-    [inventar, bewegungen, rueckgaben, weeks]);
+  // 11.11 · revue : l'heure est une dépendance (useBerlinJetzt, hooks.js, S174-7) —
+  // sans elle « überfällig » et « seit X Tage » gèlent dans une session ouverte toute la journée.
+  const jetzt = useBerlinJetzt();
+  const gruppenAlle = useMemo(() => baustellenGruppen({ inventar, bewegungen, rueckgaben, weeks, now: jetzt }),
+    [inventar, bewegungen, rueckgaben, weeks, jetzt]);
   const nav = useModulNavigation("material", { standard: { gruppe: "baustelle", filter: { baustelle: [], status: "", kategorie: "", zeitraum: "" } } });
   const wirkFilter = useMemo(() => filter || navFilter(nav), [filter, nav]);
   // r3638 · K1-BAU-MATUX — eine KPI-Kachel der QR-Verfolgung springt hierher :

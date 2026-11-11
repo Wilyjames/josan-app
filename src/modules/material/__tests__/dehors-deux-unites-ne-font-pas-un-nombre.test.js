@@ -188,3 +188,43 @@ describe("⑥ les champs de quantité du module lisent la virgule", () => {
     expect(zahlEingabeLesen("5.5").wert).toBe(5.5);
   });
 });
+
+// ⑦ 11.11 (revue) — L'HEURE QUI PASSE DOIT ÊTRE UNE DÉPENDANCE.
+//  BUGS-947 · S174-7 l'a tranché pour le Wächter : « `new Date()` lu DANS le
+//  useMemo, dont les dépendances ne nomment que les données » ne se recalcule
+//  jamais par le seul effet du temps — le poste du Lager, ouvert toute la
+//  journée, ne voit pas un retour devenir überfällig à 14 h. Le correctif
+//  n'avait été posé QUE sur la sentinelle : les trois écrans et la source de
+//  la Vorschau lisaient encore l'heure dans leur memo.
+describe("⑦ les écrans du module ne gèlent plus l'heure", () => {
+  it("la règle est pure : la même date tant que le JOUR de Berlin ne change pas", async () => {
+    const { jetztNachTick } = await import("../hooks.js");
+    const alt = new Date("2026-11-11T09:00:00.000Z");
+    expect(jetztNachTick(alt, new Date("2026-11-11T17:00:00.000Z"))).toBe(alt);        // même jour → même référence
+    const neuf = new Date("2026-11-12T08:00:00.000Z");
+    expect(jetztNachTick(alt, neuf)).toBe(neuf);                                        // jour suivant → date neuve
+    const mitternacht = new Date("2026-11-11T23:30:00.000Z");                           // 00:30 à Berlin, déjà le 12
+    expect(jetztNachTick(alt, mitternacht)).toBe(mitternacht);
+  });
+  it("les quatre endroits qui jugent avec l'heure la nomment dans leurs dépendances", () => {
+    const V = readFileSync(new URL("../components/MaterialVerfolgung.jsx", import.meta.url), "utf8");
+    const B = readFileSync(new URL("../components/MaterialBaustellen.jsx", import.meta.url), "utf8");
+    const A = readFileSync(new URL("../components/MaterialAusgabeRueckgabe.jsx", import.meta.url), "utf8");
+    const H = readFileSync(new URL("../hooks.js", import.meta.url), "utf8");
+    for (const [nom, src] of [["MaterialVerfolgung", V], ["MaterialBaustellen", B], ["MaterialAusgabeRueckgabe", A]])
+      expect(src, nom + " prend l'heure du crochet").toMatch(/useBerlinJetzt\(\)/);
+    expect(B.match(/new Date\(\)/g), "MaterialBaustellen ne lit plus l'heure ailleurs").toBe(null);
+    expect(A.match(/new Date\(\)/g), "MaterialAusgabeRueckgabe non plus").toBe(null);
+    // MaterialVerfolgung garde UNE lecture de l'heure, l. 161 : elle n'est pas dans un
+    // memo d'affichage mais dans l'effet qui VERBUCHE les Übergaben sans réponse depuis
+    // 14 jours. Un geste qui écrit ne se déclenche pas sur une horloge : il part quand
+    // les données bougent, et la garde « une seule fois par id » tient.
+    expect(V.match(/new Date\(\)/g), "une seule, et c'est l'effet du Fehlschlag").toHaveLength(1);
+    expect(V).toMatch(/fehlgeschlageneKandidaten\(bewegungen, new Date\(\), 14\)/);
+    expect(V).toMatch(/offeneRueckgaben\(inventar, bewegungen, weeks, jetzt, rueckgaben\), \[inventar, bewegungen, weeks, rueckgaben, jetzt\]/);
+    expect(V).toMatch(/verfolgungKennzahlen\(inventar, bewegungen, weeks, jetzt, rueckgaben\), \[inventar, bewegungen, weeks, rueckgaben, jetzt\]/);
+    expect(B).toMatch(/now: jetzt \}\),\s*\[inventar, bewegungen, rueckgaben, weeks, jetzt\]/);
+    expect(A).toMatch(/now: jetzt,\s*\}\)\), \[laedt, mat, weeks, jetzt\]/);
+    expect(H, "la source de la Vorschau aussi").toMatch(/rueckgaben: d\.rueckgaben \|\| \[\], jetzt,[\s\S]*\[q\.data, weeks, jetzt\]/);
+  });
+});
