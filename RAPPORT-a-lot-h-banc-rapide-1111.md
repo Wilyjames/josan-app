@@ -1,4 +1,6 @@
-# LOT H — le banc du train doit aller vite · rapport d'étape (11.11.2026, 02:20 Berlin)
+# LOT H — le banc du train doit aller vite · rapport d'étape (11.11.2026, 02:35 Berlin) — ARRÊTÉ SUR ORDRE (chef de groupe 1, ordre de Wilfrid)
+
+**Arrêt à 02:35.** Tout est poussé. La tranche 6 « après » tournait encore au moment de l'arrêt (non mesurée). But : −50 % ; mesuré : −35 % sur les tranches 1–5 (4 056 s → 2 759 s). Le reste à faire est sous « PROCHAINES ÉTAPES ».
 
 Branche `a/lot-h-banc-rapide-1111` (depuis `claude/coord-trains-27-28-pamhni` @d27b867a57). Pas de PR. Rien de posé, rien de déployé.
 
@@ -14,8 +16,8 @@ Branche `a/lot-h-banc-rapide-1111` (depuis `claude/coord-trains-27-28-pamhni` @d
 | 2/6 | 811 | 597 | 9 808 → 9 810 (+2 : banc P013-F6 arrivé dans cette tranche — à recompter au rapport final) |
 | 3/6 | 754 | 531 | 9 361 → 9 371 |
 | 4/6 | 753 | 509 | 8 959 → 8 962 |
-| 5/6 | 743 | en cours | 9 795 → … |
-| 6/6 | 930 | en cours | 10 007 → … |
+| 5/6 | 743 | 432 | 9 795 → 9 803 |
+| 6/6 | 930 | non mesurée (arrêt) | 10 007 → … |
 | total | 4 986 (83 min) | … | 57 019 → … (les tests ajoutés sont les bancs neufs du lot ; aucun retiré, aucun sauté) |
 
 Référence mesurée sur 4 cœurs / 15 Go, `npx vitest run src/__tests__ src/lib src/components src/modules --shard=i/6 --maxWorkers=4`.
