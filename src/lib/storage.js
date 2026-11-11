@@ -1032,7 +1032,7 @@ function kontoAngleichen(){
     for(const [k,e] of Object.entries(meins)){
       const da=aktiv[k];
       // UNE entrée par clé (n°404) : la plus RÉCENTE fait foi, comme partout ici.
-      if(!da||((e&&e.ts)||0)>=((da&&da.ts)||0)){aktiv[k]=kontoRueckkehrParken(e);aktivGeaendert=true;}   // H2-ter · 1 : revenue GARÉE (konto_rueckkehr) — jamais renvoyée seule, sans regard
+      if(!da||((e&&e.ts)||0)>=((da&&da.ts)||0)){aktiv[k]=rueckkehrGeschuetzt(e)?e:kontoRueckkehrParken(e);aktivGeaendert=true;}   // H2-ter · 1 : revenue GARÉE (konto_rueckkehr) — jamais renvoyée seule, sans regard · PR-off-c-01 (11.11.2026) : SAUF celle qui porte sa version attendue (envoi conditionnel + fusion la protègent comme toute saisie hors ligne)
     }
     delete fremd[id];fremdGeaendert=true;
   }
@@ -3318,6 +3318,7 @@ export function ausstandAlsDatei(key){
 function hostKenntKonten(){try{return typeof window!=="undefined"&&!!window.storage&&typeof window.storage.kontoId==="function";}catch{return false;}}
 function kontoUnbekanntParken(e){if(!e||!hostKenntKonten()||h2Geparkt(e))return;e.grund=HALTEGRUENDE.has(e.grund)?e.grund:"kollision";e.geparkt={ursache:"konto_unbekannt",am:Date.now()};}
 function geparktKontoSignieren(e){if(e&&e.konto)return{};const k=kontoJetzt();return k?{konto:k}:{};}
+function rueckkehrGeschuetzt(e){return !!(e&&typeof e==="object"&&!e.vorab&&!h2Geparkt(e)&&!HALTEGRUENDE.has(e.grund)&&e.erw&&typeof e.erw==="object"&&e.erw.da===true&&e.erw.v!=null);}   // PR-off-c-01 (11.11.2026) : la raison de H2-ter · 1 est « sans `erw`, la valeur du collègue est écrasée sans regard » — une entrée du compte qui revient, avec la version qu'elle a lue, ni `vorab` ni déjà retenue, repart seule (Wilfrid 16.10 / 22.10 : « tout doit se faire automatiquement ») ; banc src/__tests__/l-storage-1111/off-c-01-rueckkehr-mit-erwartung-geht-allein.test.js
 function kontoRueckkehrParken(e){if(!e||typeof e!=="object"||h2Geparkt(e))return e;return{...e,grund:HALTEGRUENDE.has(e.grund)?e.grund:"kollision",geparkt:{ursache:"konto_rueckkehr",am:Date.now()}};}   // H2-ter · 1 : sorties existantes (« Prüfen & senden », « Verwerfen »)
 // ------------------------------------------------------------
 //  H2-ter · 4 (supabase.js:353) — UNE PART LUE AVANT UN CHANGEMENT DE DROITS. Une saisie composée sur une PART
