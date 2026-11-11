@@ -311,6 +311,16 @@ function Antwort({ eintrag, laeuft, spricht, kannLesen, onLesen, onVorschlag, on
   );
 }
 
+/** BA-07 F2 (11.11.2026) — l'exemple du champ. La première question permise,
+ *  sauf `was_fehlt` (la Schicht du Mitarbeiter, Sakra-Mappe) pour un profil
+ *  qui n'a pas de Schicht : vu au banc, le Statistiker lisait « Was fehlt für
+ *  meine Schicht? ». Seule question permise → elle reste l'exemple. */
+export function platzhalterFrageId(liste, drole) {
+  const bekannt = (liste || []).filter((id) => FRAGEN[id]);
+  const ohneSchicht = drole === "mitarbeiter" ? bekannt : bekannt.filter((id) => id !== "was_fehlt");
+  return ohneSchicht[0] || bekannt[0] || null;
+}
+
 export default function AssistentFrage({
   kontext = null, welt = null, sprache = "de", tueren = null, ki = null,   // 27.10.2026 : `ki` = kiUmschreiben (modules/assistent/ki.js), posé par l'hôte ; sans lui, l'assistant reste local
   // Les questions que CET hôte propose en exemple : la Disposition n'a pas
@@ -609,7 +619,8 @@ export default function AssistentFrage({
   // a le droit de poser. Un profil sans aucune question le lit en clair.
   const erlaubt = Object.values(FRAGEN).filter((q) => !q.darf(kontext)).map((q) => q.id);
   const liste = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
-  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
+  const phId = platzhalterFrageId(liste, kontext && kontext.drole);   // BA-07 F2
+  const platzhalter = phId ? tt(FRAGEN[phId].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
   const name = vorname(kontext && kontext.person && kontext.person.name);
 
   return (
