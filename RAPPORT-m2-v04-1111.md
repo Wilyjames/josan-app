@@ -87,3 +87,10 @@ Ces 8 messages sont des SIGNALEMENTS (type INFO), pas des fautes rouvertes : le 
 Compte envoyé au chef : 20261111T035944Z-M2_v04-M2_chef-preuves-05ju.
 Commits : les deux premiers (08d23d472b, b332be678a) portent une ligne Co-Authored-By, poussés AVANT l'avenant ; ils ne sont pas réécrits. Les suivants n'en portent plus.
 Train 30b annoncé : j'attends les têtes de mon chef pour rejouer le delta.
+
+## RECTIFICATIFS (04:03Z) — correctifs repris en DOUBLE (même titre, autre hash)
+Leçon : chercher aussi par titre (`git log <branche> --grep='P0NN-Fx'`), pas seulement par le hash du relevé.
+- **P020-F4 BLOQUANT** : le double f0d9616f06 est sur a/l-horsligne-1111 @854eb12723 ; banc du parcours rejoué seul à cette tête : code 0 (2/2). Wagon porteur = a/l-horsligne-1111 (pas rev-lib). Ni f0d9616f06 ni 50c7f2a8f7 n'est dans 2a8b95bc09 (codes 1, 1) : verdict inchangé, PAS DANS CE TRAIN. Verdict demandé en priorité par le chef : 20261111T040232Z-M2_v04-M2_chef-preuves-yg3u, rectifié par 20261111T040302Z-M2_v04-M2_chef-preuves-lgcp ; rectificatif à A.l-horsligne : 20261111T040337Z-M2_v04-A_l-horsligne-btmu.
+- **P020-F2** : le double c754265266 est sur a/l-revue-b-1111. Wagon porteur = a/l-revue-b-1111. Rectificatif envoyé à A.l-revue-b.
+- P016-F1 (a/fix-lib-3-1111) et P020-F5 (a/l-storage-1111) : aucun double trouvé par titre ; les signalements tiennent.
+Le tableau « AVENANT 1 » ci-dessus se lit avec ces deux corrections.
