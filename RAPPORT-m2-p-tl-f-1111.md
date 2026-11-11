@@ -211,3 +211,6 @@ VERT  qm@1920x1330                 n=16 h=45-45px vide=24px scroll=false
 ## Rejeu au EXPRESS 31g en prod (@90577fdbdc) — par le chef M2.chef-profils, 14:53Z
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
 - `tl-f-css.rouge.test.js` (vitest) : code 1, rouge ; Tests 8 failed | 6 passed (14)
+
+## HOTFIX NAV prouvé EN PROD — express 31h @5f5420910f — chef M2.chef-profils, 15:06Z
+Sonde nav-hoehe sur la prod elle-même (branche fusionnée avec le train, /tmp/bk-* neuf) : 1440×900 + 1280×720 code 0 (30/30, Admin/GF = référence) ; 1920×1330 code 0 (15/15).
