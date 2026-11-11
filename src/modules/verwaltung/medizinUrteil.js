@@ -31,7 +31,10 @@ import { gleicherName } from "../../lib/format.js";
  *  pièces visibles. `null` si rien ne la désigne — la question ne part pas, et
  *  le motif dit « Prüfung nicht möglich » (fail-closed). */
 export function maIdVonName(stammdaten, name) {
-  const ma = ((stammdaten && stammdaten.mitarbeiter) || []).find((m) => m && gleicherName(m.name, name));
+  // AV-15 (AUDIT-1111) : la règle de schulungPose.js — un nom porté par DEUX fiches ne désigne
+  // personne. Sinon le oui/non médical du premier homme jugeait son homonyme ; `null` = fail-closed.
+  const gleiche = ((stammdaten && stammdaten.mitarbeiter) || []).filter((m) => m && gleicherName(m.name, name));
+  const ma = gleiche.length === 1 ? gleiche[0] : null;
   return ma && ma.id != null && String(ma.id).trim() ? String(ma.id) : null;
 }
 export const maIdAusDocs = (docs) => {
