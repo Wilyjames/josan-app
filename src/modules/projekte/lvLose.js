@@ -266,7 +266,7 @@ export function lvAlarme(projekte = [], ctx = {}) {
     });
     if (ALARM.includes(s.gesamtStufe)) {
       leg(`${LV_ALARM_PRAEFIX}${p.id}:gesamt:${s.gesamtStufe}`, `${clean(p.titel)}: Gesamtsumme ${STUFE_TEXT[s.gesamtStufe]}`,
-        `Rest ${eur(s.rest)} von ${eur(s.soll)} (${pctTxt(s.rest, s.soll)}) über ${s.lose.length} Lose`, s.gesamtStufe);
+        `Rest ${eur(s.rest)} von ${eur(s.soll)} (${pctTxt(s.rest, s.soll)}) über ${s.lose.length} ${s.lose.length === 1 ? "Los" : "Lose"}`, s.gesamtStufe);
     }
   });
   return { meldungen, soll };

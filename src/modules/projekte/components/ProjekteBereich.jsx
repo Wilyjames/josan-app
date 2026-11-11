@@ -228,7 +228,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
   // « prolongation » et « personnel en plus » resteraient muets.
   // AUD-D14-007 (04.11.2026) : la règle d'appartenance de `projektIst` (logic.js projektIstRand) —
   // un projet sans Baustelle ne ramasse plus TOUT le plan.
-  const istRand = useMemo(() => projektIstRand({ weeks, projekt }), [weeks, projekt]);
+  const istRand = useMemo(() => projektIstRand({ weeks, projekt, heute: berlinTag(new Date()) }), [weeks, projekt]);
   const registerGefiltert = useMemo(() => {
     const s = registerSuche.trim().toLowerCase();
     if (!s) return register;

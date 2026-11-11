@@ -309,7 +309,7 @@ export function nachtragUebersicht(nachtraege = [], { heute = new Date(), altAbT
     liegenGeblieben: liegenGeblieben.sort((a, b) => b.tage - a.tage),
     text: `${euro(R2(genehmigtCt / 100))} genehmigt`
       + (offenCt ? `, ${euro(R2(offenCt / 100))} noch offen` : "")
-      + (liegenGeblieben.length ? ` — ${liegenGeblieben.length} liegen seit über ${altAbTagen} Tagen` : "") };
+      + (liegenGeblieben.length ? ` — ${liegenGeblieben.length} ${liegenGeblieben.length === 1 ? "liegt" : "liegen"} seit mindestens ${Math.min(...liegenGeblieben.map((x) => x.tage))} Tagen` : "") };   // m1/ba-04 (revue F9) : singulier pour un ; la durée réelle la plus courte (un genehmigt se signale dès la moitié du seuil — « über 14 » était faux)
 }
 
 // ============================================================

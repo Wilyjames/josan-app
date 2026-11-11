@@ -161,7 +161,7 @@ describe("S-096 / S-097 · « Erlös seulement si genehmigt »", () => {
       [{ id: "n9", status: "erfasst", betragCt: 95000, createdAt: "2026-07-01" }],
       { heute: new Date("2026-08-10T12:00:00") });
     expect(u.liegenGeblieben, "40 jours en Entwurf").toHaveLength(1);
-    expect(u.text).toContain("liegen seit über");
+    expect(u.text).toContain("1 liegt seit mindestens 40 Tagen");   // m1/ba-04 (revue F9) : le fait gardé (un Nachtrag qui dort est signalé) reste ; le texte dit le singulier et la durée réelle
   });
 });
 
