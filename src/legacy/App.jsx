@@ -17771,7 +17771,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[bump,setBump]=useState(0);
   useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
      },[em,dispoProfiles&&dispoProfiles[em]]);
-  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const zf=normTel(pTel).replace(/\D/g,"").length;if(pTel.trim()&&(zf<6||zf>15)){toast&&toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"),"warn");return;}   /* P070-08 : « abc » n est pas un numéro — rien n est écrit */
+  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const zf=normTel(pTel).replace(/\D/g,"").length;if(pTel.trim()&&(zf<6||zf>15)){toast&&toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"),"warn");return;}if(pGeb&&String(pGeb)>heuteIso()){toast&&toast(tt("Geburtstag liegt in der Zukunft"),"warn");return;}if(pName.trim().length>80){toast&&toast(tt("Name: höchstens 80 Zeichen"),"warn");return;}   /* P070-08 : « abc » n est pas un numéro — rien n est écrit · F-080-6 : ni naissance future, ni nom sans borne */
     const r=setDispoProfiles&&setDispoProfiles({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}});
     if(r===false||!setDispoProfiles){toast&&toast(tt("Gespeichert"));return;}Promise.resolve(r).then(ok=>{if(ok!==false)toast&&toast(tt("Gespeichert"));}).catch(()=>{});};   /* 050-F1 / P020-F8 : « Gespeichert » attend le verdict de l écriture (règle n°119) — un refus ne se dit plus « gespeichert » */
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
@@ -18970,7 +18970,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         /></label><div className="hint" data-anker="stamm.kraftstoff-parameter-lesend">{tt("Verbrauch und Kraftstoffpreis werden im Modul Kraftstoff geändert (Auswertung › Woche).")}{onZiel&&<> <button className="linkbtn" onClick={()=>onZiel({view:"fuel"})}>{tt("→ Kraftstoff")}</button></>}</div>
       <label className="lbl">{tt("Telefon Chefin (WhatsApp-Berichte)")}<StammTextFeld className="inp" wert={sd.chefTel||""} placeholder="+49 …"
         onSpeichern={v=>setStammdaten({...sd,chefTel:v})}/></label>
-      <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<StammTextFeld className="inp" type="number" inputMode="decimal" wert={sd.zielStunden||40} normalisieren={zielStundenNormal(sd.zielStunden)}
+      <label className="lbl">{tt("Ziel-Stunden/Woche (Auslastung)")}<StammTextFeld className="inp" type="text" inputMode="decimal" wert={sd.zielStunden||40} normalisieren={zielStundenNormal(sd.zielStunden)}
         onSpeichern={v=>setStammdaten({...sd,zielStunden:v})}/></label></fieldset></Sec>
     <Sec n="📱" t="JOSAN — SOZIALE MEDIEN" sub="Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet.">
       <fieldset disabled={!stammDarf} className="nur-lesen param-grid">
