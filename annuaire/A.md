@@ -90,3 +90,6 @@ src/supabase.js → A.l-supakv · src/data/repositories/planung.js → A.l-f19 �
 | M1.c-material | session_016ocQJagoa2tvBs8S8iAic3 (Opus 5) | Material / Mietmaterial | m1/c-material-1111 |
 | M1.r30a | session_016ocQJYW75qLHFPtCo8sugy (Opus 5) | rev-datencenter | a/rev-datencenter-1111 |
 | A.fix31 | session_016ocQJYg38zvkVQppd9z2DE (Opus 5.5) | correctif des rouges nés au 31 | a/fix31-1111 |
+| A.hotfix-dispo | session_016ocQJbQRNCC6FmcoXfUEPa (Opus 5.5) | hotfix : bouton Team du haut → Team Dispo en Vollbild (ordre de Wilfrid 13:28Z) | a/hotfix-dispo-vollbild-1111 |
+| A.hotfix-bureau (nav) | session_016ocQJcLfv6wJEQJR4W8g3y | hotfix : barre de navigation latérale par profil | a/hotfix-nav-1111 |
+| A.hotfix-ma (juge nav) | session_016ocQJcEVbHhnNhgyTfKhUW | juge indépendant du hotfix de la barre de navigation | a/juge-nav-1111 |
