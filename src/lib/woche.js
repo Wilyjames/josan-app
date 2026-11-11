@@ -960,8 +960,8 @@ export function computeWeek(week,nameOf,opts){const E0=weekEinsaetze(week),BD=bl
   BD.forEach(b=>{if(b.status)status[b.status]=(status[b.status]||0)+1;});
   // Doppelschicht : se juge sur le PLAN (une double réservation doit se voir
   // avant même la confirmation), pas seulement sur ce qui compte déjà.
-  const dk={};E0.filter(geplanteSchicht).forEach(e=>{if(!e.gm)return;const k=`${e.gm}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});
-  const doppel=Object.entries(dk).filter(([,l])=>l.length>1).map(([k,list])=>({name:k.split("|")[0],tag:+k.split("|")[1],list}));
+  const dk={};E0.filter(geplanteSchicht).forEach(e=>{if(!e.gm)return;const k=`${namensSchluessel(e.gm)}|${e.tag}`;(dk[k]=dk[k]||[]).push(e);});   // audit 11.11 (mod-lib M3) : même autorité que perMA (n°321) — « Max Muster » et « max muster » sont UN homme
+  const doppel=Object.entries(dk).filter(([,l])=>l.length>1).map(([k,list])=>({name:list[0].gm,tag:+k.slice(k.lastIndexOf("|")+1),list}));
   const pend=BD.filter(b=>statusWirkung(b.status).pending);
   // n°321 : « combien de personnes ? » se compte sous la même autorité que la
   // clé de `perMA` — sinon un homme écrit de deux façons compte pour deux.
@@ -1162,10 +1162,10 @@ export function ruheVerstoesse(data,fromD,toD){
   //  l'ampleur du recoupement.
   // ============================================================
   Object.values(byName).forEach((list)=>{list.sort((x,y)=>x.s-y.s);
-    for(let i=1;i<list.length;i++){const gap=(list[i].s-list[i-1].en)/36e5;
+    for(let i=1,vor=list[0];i<list.length;i++){const gap=(list[i].s-vor.en)/36e5;   // audit 11.11 (mod-lib F1) : le repos part de la DERNIÈRE FIN connue, pas du voisin de liste (un poste court dans un long cachait la nuit suivante — DÉFAUT 29 d'arbzg.js)
       if(gap<11&&(!fromD||list[i].s>=fromD)&&(!toD||list[i].s<=toD))
         out.push({name:list[i].e.name,gap,ueberschneidung:gap<0,
-          vonE:list[i-1].e,zuE:list[i].e});}});
+          vonE:vor.e,zuE:list[i].e});if(list[i].en>vor.en)vor=list[i];}});
   return out;}
 
 // ---------- Abwesenheiten (Urlaub + Krankmeldung, genehmigt) ----------
@@ -1301,7 +1301,7 @@ export function teamHatSakra(team,d,{abs=null,datum=null}={}){
 //  Wilfrid (`modules/kraftstoff/hooks.js` l. 167 y répond déjà autrement),
 //  et elle ne se tranche pas ici.
 // ============================================================
-export function nextShifts(data,name,now=new Date()){
+export function nextShifts(data,name,now=new Date(),mitAbgesagten=false){
   // Le MA doit VOIR ses Schichten planifiées même avant de les confirmer —
   // sinon il ne saurait pas quoi confirmer. Seule la PAIE attend la porte.
   // BUGS-947 · A.2 LL657-659 (route par L16) — UN LUNDI ILLISIBLE POSAIT UN
@@ -1312,23 +1312,23 @@ export function nextShifts(data,name,now=new Date()){
   // jour qu'on ne sait pas lire n'est pas le 1er janvier 1970 : il n'est pas
   // une Schicht, et il se tait (meme regle que `dayDate` lui-meme, qui refuse
   // plutot que de fabriquer une Date invalide).
-  return allEinsaetze(data).filter(e=>gleicherName(e.name,name)&&e.monday&&geplanteSchicht(e)).map(e=>{
+  return allEinsaetze(data).filter(e=>gleicherName(e.name,name)&&e.monday&&(geplanteSchicht(e)||(mitAbgesagten&&niemandVorOrt(e.status)))).map(e=>{
     const d=dayDate(e.monday,e.tag);if(!d)return null;
-    const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||"07:00");
+    const[von]=splitUhrzeit(e.uhrzeit);const t=parseHM(von||abZeit(e.uhrzeit)||"07:00");   // audit 11.11 (mod-lib M1) : « ab 09:00 » commence à 09:00, pas à 07:00
     const start=new Date(d);start.setHours(Math.floor(t/60),t%60,0,0);return{...e,start};})
     // Les jours illisibles partent ICI, et pas dans la fenetre des six heures :
     // le banc `agenten-zeit-anzeige-der-zeit.test.js` ① lit cette phrase-la
     // dans le texte du fichier, et effacer une mesure n'est pas reparer.
     .filter(Boolean)
     .filter(e=>e.start>=new Date(now.getTime()-6*36e5)).sort((a,b)=>a.start-b.start);}
-export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
+const abZeit=(u)=>{const m=/^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(clean(u));return m&&+m[1]<=24&&+(m[2]||0)<=59?`${m[1]}:${m[2]||"00"}`:null;};export function icsStamp(d){const p=n=>String(n).padStart(2,"0");return`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;}
 export function buildICS(name,data,hinweise){
-  const items=nextShifts(data,name,new Date(0));
+  const items=nextShifts(data,name,new Date(0),true),uidVon=(e)=>{const D=(((data.weeks[e.wi]||{}).blocks||[])[e.block]||{}).days;return sidFuer(D&&D[e.tag]&&D[e.tag].sid,e.weekTag,e.block,e.tag);};   // revue 11.11 (P001-4) : UID = sid de la Schicht (stable), les stornierte y sont, en CANCELLED sous leur UID
   let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Josan-Bahnbetrieb//Einsatzplanung//DE\r\n";
-  items.forEach((e,i)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
-    const en=new Date(s);const tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
-    en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv)en.setDate(en.getDate()+1);
-    const hw=hinweise[`${e.wi}_${e.block}`]||"";
+  items.forEach((e)=>{const[von,bis]=splitUhrzeit(e.uhrzeit);const s=new Date(e.start);
+    const en=new Date(s);const ab=von?null:abZeit(e.uhrzeit),tb=parseHM(bis||"16:00"),tv=parseHM(von||"07:00");
+    if(ab)en.setMinutes(en.getMinutes()+540);else{en.setHours(Math.floor(tb/60),tb%60,0,0);if(tb<=tv%1440)en.setDate(en.getDate()+1);}   // audit 11.11 (mod-lib M1/M2) : « ab HH:MM » garde les 9 h du défaut depuis SON heure ; « 24:00-06:00 » ne finit plus un jour trop tard
+    const hw=(hinweise||{})[`${e.wi}_${e.block}`]||"";
     // n°270 · 2e occurrence de la meme famille que planNachricht : le fichier
     // calendrier est l autre document qui dit au salarie « sois la ». Il naissait
     // de `nextShifts` -> `geplanteSchicht` -> `wirk.zaehlt`, donc VRAI pour un
@@ -1340,7 +1340,7 @@ export function buildICS(name,data,hinweise){
     const faellt=niemandVorOrt(e.status);
     if(faellt){
       const grund=(e.wirk&&e.wirk.label)||e.status||"Ausfall";
-      ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
+      ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidVon(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSTATUS:CANCELLED\r\nSUMMARY:ENTFÄLLT: ${e.baustelle}\r\nDESCRIPTION:${grund} — bitte nicht anreisen.\r\nEND:VEVENT\r\n`;
       return;}
     // 21.10.2026, Wortlaut 552 : le calendrier est le troisième document que
     // le salarié reçoit de son app. Ansprechpartner, client et Hinweis de la
@@ -1351,6 +1351,6 @@ export function buildICS(name,data,hinweise){
       voll?`Kunde: ${e.kunde||"-"}${e.anr?` · A-Nr. ${e.anr}`:""}`:"",voll&&hw?`HINWEIS: ${hw}`:"","",
       "PSA:",...psaFor(data.stammdaten,e.funktion).map(x=>"• "+x),"","SICHERHEIT:",...safeFor(data.stammdaten,e.funktion).slice(0,4).map(x=>"• "+x)]
       .filter(Boolean).join("\\n");
-    ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;
+    ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${uidVon(e)}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(s)}\r\nDTEND:${icsStamp(en)}\r\nSUMMARY:Schicht ${e.baustelle} (${e.funktion})\r\nLOCATION:${(e.tp||e.baustelle).replace(/[,;]/g," ")}\r\nDESCRIPTION:${desc}\r\n`;
     ics+="BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 3 Tagen\r\nTRIGGER:-P3D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht MORGEN — PSA bereitlegen\r\nTRIGGER:-P1D\r\nEND:VALARM\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Schicht in 2 Stunden\r\nTRIGGER:-PT2H\r\nEND:VALARM\r\nEND:VEVENT\r\n";});
-  return ics+"END:VCALENDAR\r\n";}
+  items.forEach((e,i)=>{ics+=`BEGIN:VEVENT\r\nUID:josan-${slug(name)}-${i}@josan\r\nDTSTAMP:${icsStamp(new Date())}\r\nDTSTART:${icsStamp(new Date(e.start))}\r\nSTATUS:CANCELLED\r\nSUMMARY:Alter Eintrag (ersetzt)\r\nEND:VEVENT\r\n`;});return ics+"END:VCALENDAR\r\n";}   // revue 11.11 (P001-4) : les UID de POSITION des imports d'avant (josan-<name>-<i>) sont annulés — sinon chaque Schicht serait en double avec ses rappels
