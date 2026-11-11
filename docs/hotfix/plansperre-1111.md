@@ -61,4 +61,12 @@ Pflicht : se lit (« Pflicht — sperrt alle Funktionen » / « für diese Funkt
 
 ## 6. Résultats
 
-(complété en fin de travail)
+- banc neuf : 11/11 (code 0) ; n325 + agenten-11-09 + n181 : 114/114 (code 0) ; leser-anker-poser 21/21 après régénération de `docs/AUTOPILOT/VT2609/LAUF-4/ANKER-APP-A-POSER.md` par son générateur (+1 `data-anker`, +4 `data-testid` cuits de l'écran neuf) ;
+- suite entière (`npx vitest run`, longue, jouée en parallèle) : 22 fichiers rouges vus ; chacun rejoué sur la base prod 32c (@145305cc56, worktree propre) : **mêmes rouges, mêmes cas** — aucun rouge neuf (le seul neuf, ⑬ leser-anker-poser, est corrigé ci-dessus ; `audit-schirm-rendu` : l'écran neuf se peint sans magasin, restent les 2 rouges de la base) ;
+- build `npm run build` : code 0 ; eslint des fichiers neufs/touchés : 0 erreur ;
+- gate-sweep (5 fichiers `gate-sweep*.test.js`) : aucun dans la liste des rouges ;
+- sonde Playwright `node scripts/hotfix-plansperre/sonde.cjs <dossier> 5204` (vite local 127.0.0.1, démo, profil Verwaltung) : 20/20 OK au bureau (1440) et au téléphone (390) — AUS lecture seule ; EIN : « sperrt auch wenn fehlt » sur le Prüfungsschein 200 → confirmation nommant la personne, enregistré, la Lage passe à « 1 gesperrt » ; aucun défilement horizontal ; aucune erreur de page. La sonde a trouvé un défaut (la confirmation lisait `{ok}` alors que `frage` rend un booléen) : corrigé.
+
+## 7. POINT D'ARRÊT
+
+Livré. Reste à A : fusion au train ; puis interrupteur EIN quand le propriétaire veut régler (fiche `docs/schalter/plansperre-je-funktion.md`). Aucune migration à poser.
