@@ -1,3 +1,4 @@
+/* global __dirname */
 // ============================================================
 //  audit2 restes R1 (10.11.2026) — LA VIRGULE DES CHAMPS DE LA PAIE.
 //

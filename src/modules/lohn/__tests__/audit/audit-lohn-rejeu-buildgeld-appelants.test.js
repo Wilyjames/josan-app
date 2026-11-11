@@ -1,3 +1,4 @@
+/* global process */
 // AUDIT rejeu (06.11) — L-M7/L-M12 : buildGeld compte encore une Schicht non bestätigt et l'Ist brut
 // quand l'appelant ne passe ni `lohnZaehlt` ni `befund` (défaut = ancien comportement). Donc CHAQUE
 // appelant qui lit le Lohn (`lohnBy`/`lohnTeileBy`) doit passer les deux. Seuls les appelants

@@ -1,3 +1,4 @@
+/* global process */
 // ============================================================
 //  04.11.2026 · LN-ABGLEICH — DER BANC : NUR SEPTEMBER, OKTOBER UND DIE MONATE DANACH BEWEGEN SICH.
 //
