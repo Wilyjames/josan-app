@@ -18,3 +18,23 @@
 
 ## POINT D'ARRÊT
 - Wagon rendu à A (tête de ce commit). Suite : P021-F6, puis revue en profondeur.
+
+---
+# SAUVEGARDE §8 (ordre de M1.chef-modules de relève, 11.11 ~09:00Z) — arrêt
+
+## Rendu depuis la reprise
+- RENDU à A (bus 20261111T035558Z-M1_c-durch-A-0z6g) : wagon @ff9b1d5d3d, 508 verts, eslint 0, aucune migration.
+
+## FAUTE P021-F6 (reçue de M1.r15a, bus …-ycpp, ack « pris ») — INSTRUITE EN LECTURE, RIEN D'ÉCRIT, AUCUN BANC
+- (b) « anwesend » pour une Schicht future : components/PraesenzKontrolle.jsx:683-687 — les boutons 🟢/🔴 ne dépendent que de `gesteSpalte` (:428 : darf && !zu && setAnwesen) ; `anwesenSetzen` (:529-622) ne regarde jamais l'heure. logic.js:201 `istFaellig` ne juge que la FIN de Schicht ; il n'existe pas de « a commencé ». L'appel du matin (S05, 06:02) se fait AU DÉBUT : la garde à écrire est « Schicht commencée » (jour + von), pas « finie ».
+  Refuser le geste RÉDUIT ce qu'un profil peut faire → à livrer derrière un interrupteur AUS (PROTOCOLE §5), avec un mot clair au refus. Même règle que P022-1 (M1.c-zeit) : s'aligner sur son libellé.
+- (c) badge : kontrolle.js:54-56 — `gemeldet` = une personne a `anwesend` ou `real` → « vom SAKRA gemeldet » quel que soit l'auteur. L'auteur est écrit dans state:anwesen[pk].name (PraesenzKontrolle.jsx:602 `name: akteur || drole`). Correction à faire : nommer le rôle de celui qui a saisi (libellé neuf dans STATUS_FARBE :45-49 et la liste kontrolle.js:32-37), banc rouge d'abord.
+- (a) refus muet : l'échec de `anwesenSchreiben` EST dit (:604-606, `schreibFehlerText`). L'upsert `state:zeitbefunde` refusé ne part pas de ce fichier (seul import zeitbefund : `istMarkeNachKorrektur`, :36) — source à chercher côté hôte (App.jsx `mutiereAnwesen`) ou module zeitbefund ; part serveur déjà routée à M2.s-droits.
+- Banc demandé (non écrit) : praesenz-einsatzleiter.rouge (monde scripts/r33/boot-bank ; harnais a/parcours-021-1111 @9dbd1a85ac, src/__tests__/parcours-021-1111/_bank021.mjs).
+
+## Consignes reçues du chef (03:54Z, lues 09:02Z)
+- Aucun commit avec ligne Co-Authored-By / nom de modèle : mes commits de reprise n'en portent pas.
+- Gel lot C = seulement le banc que C a écrit dans ketten ; lots J/C : geler par fichier seulement si un commit « Lot J/C » le touche (git log <merge-base>..origin/<lot> -- <fichier>).
+
+## POINT D'ARRÊT
+- P021-F6 : écrire le banc rouge, puis (c), puis (b) derrière interrupteur AUS. Ensuite revue en profondeur (serveur, lenteur, collisions, CSS 390/820/1440) : PAS COMMENCÉE, pour les cinq modules.
