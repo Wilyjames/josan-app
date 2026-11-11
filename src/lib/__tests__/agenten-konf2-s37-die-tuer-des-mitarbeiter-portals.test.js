@@ -155,7 +155,7 @@ describe("KONF2 · S37 ② — la porte des profils ne fabrique jamais de sessio
 
   it("13.10.2026 — la troisieme porte pose une session REELLE, jamais la vue empruntee", () => {
     expect(APP).toContain('const chooseEigeneAkte=()=>{if(!eigeneFiche)return;');
-    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name});setScreen("ma");');
+    expect(APP).toContain('setViewAsMa(null);setSession({role:"ma",name:eigeneFiche.name,maId:eigeneFiche.id||null});setScreen("ma");');
     // et `chooseDrole`, lui, ne la fabrique toujours pas.
     expect(APP).toContain("const chooseDrole=(d)=>{if(!droleList.includes(d))return;");
   });
@@ -266,7 +266,7 @@ describe("KONF2 · S37 ⑥ — la porte d'ecriture est un COMPTE, et le coffre n
     // Une session Dispo — celle du couloir — n'y entre par aucun chemin.
     expect(maStartZiel({ role: "disposition", mitarbeiterId: "w3a8s42", mitarbeiter }))
       .toEqual({ ziel: "rolle_unbekannt", name: null });
-    expect(APP).toMatch(/setSession\(\{role:"ma",name:ziel\.name\}\);setScreen\("ma"\);routedRef\.current=true;/);
+    expect(APP).toMatch(/setSession\(\{role:"ma",name:ziel\.name,maId:account\.mitarbeiter_id\|\|null\}\);setScreen\("ma"\);routedRef\.current=true;/);
   });
 
   it("le compte existe et pointe le temoin — mais le coffre DPAPI ne choisit aucun compte", () => {

@@ -273,7 +273,7 @@ describe("KONF2 · S17 · SONDE — ce que ce banc élimine pour la main suivant
     expect(APP, "la vue empruntée passe le NOM choisi au menu")
       .toContain("<MA {...shared} name={viewAsMa} viewAs");
     expect(APP, "et la vue MA résout ce nom par maByName, comme la porte")
-      .toContain("const me=maByName(data.stammdaten,name);");
+      .toContain('const me=(authSchalterAn("auth:ma_sitzung_id")&&maId&&((data.stammdaten&&data.stammdaten.mitarbeiter)||[]).find(x=>x.id===maId))||maByName(data.stammdaten,name);');   // T-08 : AUS et vue empruntée (sans maId) = maByName, comme avant
     // 14.10.2026 (n°487 suite) : kontoId s'ajoute à côté, l'id lu reste me.id.
     expect(APP, "la cloche lue est donc celle de CET id")
       .toContain('<NotificationBell who={{art:"ma",id:me.id,kontoId}}');
