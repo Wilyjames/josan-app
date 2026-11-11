@@ -40,8 +40,7 @@ import {
 import {
   auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH,
 } from "../../../data/repositories/auditMappe.js";
-import AuditParcours from "./AuditParcours.jsx"; import { auditParcoursAn } from "../parcours.js";   // 11.11.2026 · M2 : le parcours guidé, derrière `audit:parcours_gefuehrt` (AUS = cet écran, inchangé)
-import { projekteRepository } from "../../projekte/repository.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
+import { projekteRepository } from "../../projekte/repository.js"; import AuditParcours from "./AuditParcours.jsx"; import { auditParcoursAn } from "../parcours.js"; import { baustellenAusWochen, mappeBaustellen, mappeZusammenfuehren, wochenBefunde, mitMessHinweisen, mappeQuellenLaden } from "../mappeQuellen.js";   // R3.4 Q2/Q3
 
 const STAND_WORT = {
   [MAILLON_STAND.DA]: "vorhanden",
@@ -231,20 +230,7 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
   );
 }
 
-// ------------------------------------------------------------
-//  11.11.2026 · M2 — LA PORTE DU PARCOURS GUIDÉ. Interrupteur
-//  `audit:parcours_gefuehrt` (carte `read_from`, valeur "ein") : EIN, l'écran
-//  s'ouvre sur l'assistant en six pas (AuditParcours.jsx), qui garde cet écran
-//  sous « Ausführliche Ansicht ». AUS (par défaut) : l'écran ci-dessous, rendu
-//  avec les mêmes propriétés qu'hier. `parcours` ne sert qu'aux bancs et à la
-//  scène locale, qui n'ont pas de carte.
-// ------------------------------------------------------------
-export default function AuditMappe({ parcours = null, ...props }) {
-  const an = parcours === null ? auditParcoursAn() : !!parcours;
-  return an ? <AuditParcours {...props} Klassisch={AuditMappeKlassisch} /> : <AuditMappeKlassisch {...props} />;
-}
-
-function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null, anfangsId = "" }) {
+function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null, anfangsId = "" }) {   // M2 : l'écran d'hier ; la porte `AuditMappe` est en fin de fichier
   const qc = useQueryClient();
   const mappenQ = useQuery({ queryKey: AUDIT_MAPPE_QK, queryFn: () => MAGASIN.liste() });
   const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() }); const quellenQ = useQuery({ queryKey: ["audit", "mappe-quellen"], queryFn: mappeQuellenLaden }); const quellen = quellenQ.data || null;   // R3.4 Q2/Q3 : le plan et ses magasins (LN, Durchführung, Kontrolle, NK), lecture seule
@@ -531,8 +517,7 @@ function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null,
                 <span className="amp-z amp-z-stumm">{pakete.summe.ungemessen}</span><span>{tt("nicht gemessen")}</span>
               </div>
               : null}
-            {/* T-14 (audit transverse 11.11, ancien G21) : la phrase promettait une remise que le bouton ne fait pas — le Datencenter repart de zéro. Elle dit maintenant ce qui est vrai. */}
-            <p className="amp-satz" data-anker="auditmappe.paket.hinweis">{tt("Das Nachweis-Paket entsteht im Datencenter. Umfang und Lücken dieser Mappe werden dorthin noch nicht mitgegeben: dort wird das Paket neu zusammengestellt, und die Lücken oben gehören dazu.")}</p>
+            {/* T-14 (audit transverse 11.11, ancien G21) : la phrase promettait une remise que le bouton ne fait pas — le Datencenter repart de zéro ; elle dit ce qui est vrai. */}<p className="amp-satz" data-anker="auditmappe.paket.hinweis">{tt("Das Nachweis-Paket entsteht im Datencenter. Umfang und Lücken dieser Mappe werden dorthin noch nicht mitgegeben: dort wird das Paket neu zusammengestellt, und die Lücken oben gehören dazu.")}</p>
             {onGehZu
               ? <button type="button" className="amp-btn" data-anker="auditmappe.paket.datencenter"
                 onClick={() => onGehZu("datencenter")}>{tt("Zum Datencenter")}</button>
@@ -560,4 +545,17 @@ function AuditMappeKlassisch({ drole = "", schreibRechte = null, onGehZu = null,
         </>}
     </div>
   );
+}
+
+// ------------------------------------------------------------
+//  11.11.2026 · M2 — LA PORTE DU PARCOURS GUIDÉ (en fin de fichier : les lignes
+//  au-dessus sont citées par numéro). Interrupteur `audit:parcours_gefuehrt`
+//  (carte `read_from`, valeur "ein") : EIN, l'écran s'ouvre sur l'assistant en
+//  six pas (AuditParcours.jsx), qui garde l'écran d'hier sous « Ausführliche
+//  Ansicht ». AUS (par défaut) : l'écran d'hier, avec les mêmes propriétés.
+//  `parcours` ne sert qu'aux bancs et à la scène locale, qui n'ont pas de carte.
+// ------------------------------------------------------------
+export default function AuditMappe({ parcours = null, ...props }) {
+  const an = parcours === null ? auditParcoursAn() : !!parcours;
+  return an ? <AuditParcours {...props} Klassisch={AuditMappeKlassisch} /> : <AuditMappeKlassisch {...props} />;
 }
