@@ -41,6 +41,7 @@ Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 3
 | S-CHANTIER-23 (ln-03) | ln_erfassen : même p_request_id deux fois → deux LN | idempotence | lnb, master (ln.bearbeiten) ; RPC dormante | ln-erfassen-einmal-pglite (4/4) + ln-rpc (avant) | M2 | **corrigée** 421930 sans interrupteur : client_request_id = 'rpc:ln_erfassen:'‖id + on conflict ; rejeu → bereits_verarbeitet, même ln_id ; rejeu d'un appel d'avant la migration couvert. ln-04 (portée de la clé des 7 autres RPC) : conception seulement — une clé par LN change le sens des clés déjà stockées ; il faudrait d'abord consulter l'ancienne clé et son ref_id |
 | S-CHANTIER-24 (dat-05, partie Mitarbeiter) | app_state_ma_lese_datei décode state:antraege / state:personalakte en jsonb pour chaque clé file: | lenteur | ma | datei-ma-vorkommen-pglite (8/8) | M2 | **corrigée** 421940 (branche m2/s-chantier-2-1111), sans interrupteur : pré-filtre app_state_datei_kommt_vor_wert, drapeaux « échappements » (\u, \/) et « json_ok » ; verdicts identiques (16 rôles + MA ; blobs normaux, \uXXXX, \/, JSON invalide, id avec \) ; le banc mord (drapeau forcé à faux → verdict faux). Noté seulement : app_state_ma_datei (LN, Qualis), ~269 ms au banc |
 | S-CHANTIER-25 (ln-15) | 3 clés étrangères ln sans index : leistungsnachweise.datei_id, rechnungen.register_zeile_id, ln_zeitraum_freigaben.ln_id | index manquant | suppression du parent, recherche par fichier | fk-indizes-ln-perf-pglite (3/3 : Seq Scan → Index Scan) | M2 | **corrigée** 421950 (branche 2), index partiels additifs ; les *_von → profiles restent (comme S-KOMM-39) |
+| S-CHANTIER-26 (dat-05, reste Mitarbeiter) | app_state_ma_datei décode state:ln, state:qualis, state:antraege pour chaque clé file: | lenteur | ma | datei-ma-datei-vorkommen-pglite (7/7) | M2 | **corrigée** 421960 (branche 2), sans interrupteur : même pré-filtre ; le déclencheur couvre aussi state:ln et state:qualis ; verdicts identiques (MA + 16 rôles ; \u, \/, state:ln invalide) ; le banc mord. COÛT : écriture de state:ln (4000 entrées) 11 → 57 ms au banc |
 | S-CHANTIER-21 (dat-05, dat-06) | juges app_state_datei_urteil / _gesundheit : un blob d'état entier relu par clé file: | lenteur | Dispo (lectures groupées, dateien_select) | datei-vorkommen-pglite (6/6) | M2 | **corrigée** 421910 puis 421920 (variante liste, choisie par le chef 11:30Z), sans interrupteur ; verdicts identiques (16 rôles + MA, état périmé, effacement, demo:). 421910 n'a été rendue à personne et ne change pas : 421920 (neuve) remplace sa table, sa fonction et son déclencheur, de façon rejouable. Reste : app_state_ma_lese_datei (Mitarbeiter) décode les blobs sans pré-filtre |
 | ln-02, ln-08 | droits ln.bearbeiten (chefin) / schreiben.ln (einsatzleiter) | droit à trancher | — | ln-rpc / ln-rls | décision | soupçon / décision |
 | uk-04, ln-14 | notifications.quelle_id like … | index selon collation prod | — | — | M2 | soupçon (DEMANDE collation) |
@@ -51,13 +52,14 @@ Déjà couvert ailleurs (non refait) : lot L 111000 (même faute que S-CHANTIER-
 - S-CHANTIER-01 : Ben (Mitarbeiter) lit 4 messages dont 2 adressés à Anna → AN : 2 (le sien + canal). AUS = aujourd'hui, 16 rôles identiques. Qualifier la seule colonne laisse la fuite (prouvé).
 - S-CHANTIER-21 : 60 empreintes, blobs 2,7 Mo. 421910 (une ligne par segment) : Teamleiter 220 → 31 ms, écriture de state:lohn 10 → 143 ms. 421920 (variante liste, retenue) : Teamleiter 191 → 90 ms, écriture 10 → 32 ms. Mitarbeiter : inchangé (~860 ms).
 - S-CHANTIER-24 : 60 clés file:, compte MA, blobs ~1,2 Mo : 804 → 348 ms.
+- S-CHANTIER-26 : 60 clés file:, MA (ln 4000 + qualis 3000) : 523 → 67 ms ; écriture de state:ln 11 → 57 ms.
 - S-KOMM-30 : 3 000 entrées, ancienne lecture → page de 200 : team_gruppe 87 → 8 ms, team_alle 92 → 8, dispo_gruppe 70 → 8, team_tausch 209 → 18, team_anforderungen 296 → 22.
 - S-KOMM-36 : 30 000 messages, MA : 221 ms → 5,9 ms (×37) ; mêmes lignes pour chaque rôle.
 - S-CHANTIER-19 : 3 000 fiches, lohn, chemin de calcul : 290 ms → 54 ms (×5,4) ; résultat identique à « r - 'liste' » pour chaque rôle.
 - S-CHANTIER-06 : qm_kv_eintraege 4 000 lignes 1 616 ms → 4 ms ; somme 8 tables : rapport > ×5 (banc), visibilité 8 × 16 identique.
 
 ## 4. Migrations (numéros pris)
-- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; 20261111421910 et 20261111421920 (S-CHANTIER-21, sans interrupteur) ; 20261111421930 (S-CHANTIER-23, ln-03, sans interrupteur) ; branche 2 : 20261111421940 (S-CHANTIER-24, sans interrupteur), 20261111421950 (S-CHANTIER-25, index) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
+- 20261111421300 · 421400 · 421500 (RENDU 3) ; 20261111421600 (S-CHANTIER-08) ; 20261111421700 (S-CHANTIER-09). 20261111421800 (S-CHANTIER-18, sakra, AUS) ; 20261111421900 (S-CHANTIER-19, sans interrupteur) ; 20261111421910 et 20261111421920 (S-CHANTIER-21, sans interrupteur) ; 20261111421930 (S-CHANTIER-23, ln-03, sans interrupteur) ; branche 2 : 20261111421940 (S-CHANTIER-24, sans interrupteur), 20261111421950 (S-CHANTIER-25, index), 20261111421960 (S-CHANTIER-26, sans interrupteur) ; plage komm : 20261111423400 (S-KOMM-36, sans interrupteur), 423410 (S-KOMM-30, RPC neuves), 423420 (S-KOMM-32 AUS + S-KOMM-33 surcharge neuve) — le numéro 421800 avait d'abord servi à un essai uk-01, abandonné et jamais commité.
 - 20261111421000_s_chantier_sakra_kanal_empfaenger_schalter.sql (wagon, commit b0102d51b)
 - 20261111421100_s_chantier_spiegel_lesen_einmal_je_abfrage.sql (WIP, renumérotée depuis 421000 avant tout push)
 
@@ -250,9 +252,10 @@ POINT D'ARRÊT : wagon 3 prêt. Je continue avec uk-08 (garde serveur du mois cl
 - m2/s-chantier-1111 est FIGÉE à bce70fc267 (tête rendue à A, train 32 ; ordre du chef 12:40Z). Plus rien n'y est poussé.
 - Nouvelle branche : m2/s-chantier-2-1111, partie de bce70fc267.
   - 421940 (S-CHANTIER-24, dat-05 partie Mitarbeiter), sans interrupteur ;
-  - 421950 (S-CHANTIER-25, ln-15, index).
+  - 421950 (S-CHANTIER-25, ln-15, index) ;
+  - 421960 (S-CHANTIER-26, app_state_ma_datei).
   - Écarts m02 : voir le RENDU de la branche 2.
-- Suite (ordre du chef 13:12Z) : app_state_ma_datei (pré-filtre, banc de parité), puis glocke_meldungen_seite quand s-komm sera dans le train ; ln-04 non écrit (accord du chef).
+- Suite : glocke_meldungen_seite quand s-komm sera dans le train ; ln-04 non écrit (accord du chef).
 
 ## POINT D'ARRÊT (ancien, 09:1xZ)
  (09:12Z)
