@@ -64,7 +64,7 @@ export function zeitLabel(schluessel, einheit) {
  *  `datum(e)` lit le jour d'une entrée ; `absteigend` : le plus récent d'abord.
  *  Les entrées sans jour vont dans « Ohne Datum », toujours en dernier.
  *  @returns {Array<{ schluessel, label, anzahl, eintraege }>} */
-export function nachZeit(eintraege, { einheit = "tag", datum = (e) => e && e.datum, absteigend = false } = {}) {
+export function nachZeit(eintraege, { einheit = "tag", datum = (e) => e && e.datum, absteigend = false, ordnungBehalten = false } = {}) {
   const e = zeitEinheit(einheit);
   const m = new Map();
   for (const x of eintraege || []) {
@@ -77,7 +77,7 @@ export function nachZeit(eintraege, { einheit = "tag", datum = (e) => e && e.dat
   if (absteigend) keys.reverse();
   if (m.has(OHNE_DATUM)) keys.push(OHNE_DATUM);
   return keys.map((k) => {
-    const liste = [...m.get(k)].sort((a, b) => {
+    const liste = ordnungBehalten ? [...m.get(k)] : [...m.get(k)].sort((a, b) => {
       const ta = tagVon(datum(a)), tb = tagVon(datum(b));
       return absteigend ? tb.localeCompare(ta) : ta.localeCompare(tb);
     });
@@ -111,3 +111,21 @@ export function periodeVerschieben(schluessel, einheit, n) {
 
 /** Une entrée tombe-t-elle dans la période ? */
 export const inPeriode = (datum, schluessel, einheit) => zeitSchluessel(datum, einheit) === schluessel;
+
+// ------------------------------------------------------------
+//  ① « ANFRAGEN — FREIGABE ». Les offenes d'abord, rangées du plus ancien au
+//  plus récent (la règle écrite « älteste offene Anfrage zuerst » reste) ;
+//  puis les décidées, du plus récent au plus ancien. Le jour est celui de la
+//  SCHICHT (`anfrageZeitpunkt`), sinon celui du dépôt. L'ordre reçu
+//  (`leitstandSortiert`) est gardé DANS chaque groupe.
+// ------------------------------------------------------------
+export function anfragenNachZeit(sortiert, einheit, tagDer) {
+  const liste = Array.isArray(sortiert) ? sortiert : [];
+  const datum = (a) => (tagDer ? tagDer(a) : null) || (a && a.createdAt) || null;
+  const offen = liste.filter((a) => a && a.status === "eingereicht");
+  const rest = liste.filter((a) => a && a.status !== "eingereicht");
+  return [
+    { abschnitt: "offen", gruppen: nachZeit(offen, { einheit, datum, ordnungBehalten: true }) },
+    { abschnitt: "entschieden", gruppen: nachZeit(rest, { einheit, datum, absteigend: true, ordnungBehalten: true }) },
+  ].filter((x) => x.gruppen.length);
+}
