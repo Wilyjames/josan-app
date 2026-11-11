@@ -74,7 +74,7 @@ describe("MA-DESIGN-2b · Plan", () => {
     expect(MQ2_MANQUE_PLAN.length).toBeGreaterThan(0);
     const app = lies("../../../legacy/App.jsx");
     // 2c (ma-weg-direkt) : sans barrel, chaque module importé directement
-    expect(app).toContain('import { MQ2 } from "../modules/maDesign2/mq.js"; import { Stunden } from "../modules/maDesign2/stunden/Stunden.jsx"; import { Plan } from "../modules/maDesign2/plan/Plan.jsx";');
+    expect(app).toContain('import { MQ2 } from "../modules/maDesign2/mq.js"; const Stunden=faul(()=>import("../modules/maDesign2/stunden/Stunden.jsx").then((m)=>({default:m.Stunden})));   /* L-PERF-C2 ② */ const Plan=faul(()=>import("../modules/maDesign2/plan/Plan.jsx").then((m)=>({default:m.Plan})));');   // u-app1-f : L-PERF-C2 ② — mêmes écrans, à la demande
     expect(app).not.toContain("maDesign2/index.js");
     expect(app).toMatch(/\n {2}return\(MQ2\.plan\?<Plan k=\{\{[^\n]*antworte,wocheOk,[^\n]*saveIst,[^\n]*\}\}\/>:\(<>/);
     expect(app).toContain("\n  </>));\n}");
