@@ -40,9 +40,9 @@
 //  à poids égal. Jetons seuls, aucune couleur en dur, aucun !important.
 // ============================================================
 
-import { KOPF_PREMIUM_CSS } from "./kopfPremium.js";   // 05.11 · Modulköpfe éclatants (Zentrale, ModulKopf, LnKopf, Bereiche) — ganz vorn // 05.11 : débranché (le propriétaire ne l’a pas retenu ; refonte front-end en cours)
+// (débranché, import retiré : KOPF_PREMIUM_CSS de ./kopfPremium.js)   // 05.11 · Modulköpfe éclatants (Zentrale, ModulKopf, LnKopf, Bereiche) — ganz vorn // 05.11 : débranché (le propriétaire ne l’a pas retenu ; refonte front-end en cours)
 import { CSS_SWEEP_0411_CSS } from "./cssSweep0411.js";   // 04.11 · CSS-Sweep (Wirtschafts-Alarme, Lucarne, Kopfleiste) — vorn, damit die Bilanz-Regeln unten gewinnen
-import { WOCHENPLAN_PREMIUM_CSS } from "./wochenplanPremium.js";   // 05.11 · Wochenplan premium (Detail/Normal : hauteur naturelle, état lisible, barre allégée) — vorn, eigene Selektoren // 05.11 : débranché, même motif
+// (débranché, import retiré : WOCHENPLAN_PREMIUM_CSS de ./wochenplanPremium.js)   // 05.11 · Wochenplan premium (Detail/Normal : hauteur naturelle, état lisible, barre allégée) — vorn, eigene Selektoren // 05.11 : débranché, même motif
 import { TUTORIAL_SEITE_CSS } from "./tutorialSeite.js";   // 05.11 · Tutorial intégré, phase 2 (amorce + visite sur place), gleich danach
 
 /** Les cadres de Schirm qui posaient leur propre largeur centrée. */
@@ -57,6 +57,9 @@ export const BREITE_FEIN_CSS = `${CSS_SWEEP_0411_CSS}${TUTORIAL_SEITE_CSS}
 /* ① WOCHENBILANZ — chaque bloc de liste defile dans sa carte. */
 .wb-bilanz .sec-b:has(.dayblk),.wb-bilanz .sec-b:has(>.drow),.wb-bilanz .sec-b:has(>.bar),.wb-bilanz .sec-b>.table-scroll{${ROLL}}
 .wb-bilanz .sec-b:has(.dayblk),.wb-bilanz .sec-b:has(>.drow),.wb-bilanz .sec-b:has(>.bar){padding-bottom:var(--sp-3)}
+/* 11.11 HOTFIX-ECRANS (bureau) : le TABLEAU de la Bilanz (Auto · Kraftstoff) défile AUSSI en largeur — avec overflow-x:hidden
+   ses dernières colonnes (km, Liter, Kosten) étaient rognées sans recours sur iPad portrait et téléphone. */
+.wb-bilanz .sec-b>.table-scroll{overflow-x:auto}
 .wb-bilanz .sec-b .dayblk>.dayname{position:sticky;top:0;z-index:1;background:var(--flaeche);padding-top:var(--sp-1)}
 .wb-bilanz .sec-b::-webkit-scrollbar{width:8px}
 .wb-bilanz .sec-b::-webkit-scrollbar-thumb{background:var(--linie-stark);border-radius:var(--r-voll)}
