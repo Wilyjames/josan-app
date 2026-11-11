@@ -225,7 +225,7 @@ export function navReduzieren(z, a = {}) {
     case "kwHeute": return { ...z, kw: kwVon(new Date()) };
     case "sheet": return { ...z, sheetOffen: !!a.offen };
     case "zuruecksetzen": return { ...z, suche: "", filter: navStart(a.standard).filter };
-    default: return z;
+    case "laden": return a.zustand && typeof a.zustand === "object" ? a.zustand : z; default: return z;   // revue 11.11 : « laden » = l'état gardé d'un autre module (useModulNavigation, modulId changé)
   }
 }
 
