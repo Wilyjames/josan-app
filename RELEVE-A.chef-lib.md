@@ -154,3 +154,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Finies et à archiver/archivées : supakv neuve (@161e2ee6e, migration 400300 accordée), storage neuve (@d5986d3422), revue-a neuve (@b1fdf6de5f, attend fonte l-f12 et lot C), woche neuve (@c57aaf068, pause), ancienne f12 (@b8898dc843).
 - RENDU relayés (A + A.chef-train) : storage 1-3, revue-a 1-3, revue-d 1-2, f12 (b8898dc843), supakv (161e2ee6e), woche v3+5-7 (défaire revert bbf82f64d), revue-b 2-4, q-waechter F-S4, revue-c lot 1.
 - Prochaines : revue-d, perf, f12, f19, p030, q-f22b, q-seed. À relire : p030 rqyj, f47-f94 kahe, y4wp/eh9s/ubqm/ng6l/xlq2/a35r.
+
+## 13:35Z
+- revue-c lot 4 @40c55fa8a4 relu, relayé à A et A.chef-train (propre, 372/0 après 31d).
+- À archiver : A.l-woche (déjà demandé).
+- Prochain : revue-d (lecteurs verlauf.js) si place.
