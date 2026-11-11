@@ -1,0 +1,43 @@
+# RAPPORT a/l-storage-1111 — A.l-storage (src/lib/storage.js et ses bancs)
+
+Base : origin/claude/coord-trains-27-28-pamhni @2a8b95bc09 (candidate du train 30 ; le train 30 n'était pas poussé au départ).
+Fichiers touchés : src/lib/storage.js, bancs neufs, 5 bancs existants portant sur storage.js. Aucun autre fichier.
+
+## Fait
+| n° | faute | commit | ce qui change | banc |
+|---|---|---|---|---|
+| 1 | **P091-2** (MAJEUR) storage.js:255 `versionVergessen` | 3f114cfcf, 47f7dc6ab | L'oubli retire AUSSI `spiegelstand:<clé>` (la version datée du miroir), puis relit en fond la version du serveur (valeur et version ensemble, une relecture à la fois par clé). Avant : le dépôt pré-réseau (`schreibungVormerken` :1386, `sSet` :819) reprenait la version périmée du miroir, et la saisie se garait au retour (« Jemand anderes hat inzwischen gespeichert ») sur MA propre écriture. `versionVergessen(key, false)` = l'oubli seul (banc qui tient lui-même le réseau). | src/__tests__/parcours-091-1111/plan-vorab-falsche-kollision.test.js (le .rouge du parcours repris : 2 rouges → 6 verts, 4 cas ajoutés) |
+| 2 | **P020-F5** rejouée de a/rev-lib-1111 (67129d720c), aussi signalée par M2.v04 | 65c65b439 | Hors ligne (`navigator.onLine === false`), `sGet` / `sGetViele` servent tout de suite le miroir, sans attendre les trois réessais du réseau (~7 s par lecture). Jugée bonne : `onLine === false` est sûr (« pas de réseau »), le chemin pris est l'attrapeur existant. C'est la SEULE modification de storage.js sur a/rev-lib-1111. | src/__tests__/rev-lib-1111/offline-lesung-wartet-auf-wiederholungen.test.js (base : 2 rouges / 3 ; ici 3/3) |
+| 3 | **F27** part storage.js (storage.js:487→491, attrapeur de `sGet`) | 127139d9f | `sGetStand(key, fb)` → `{ wert, gefallen }`, `gefallen` = null (lue) · "netz" (lecture tombée) · "sitzung" (session morte, 401). `sGet` inchangé pour ses appelants (3ᵉ argument interne). Couvre le complément du chef (401 : `leseFehlerMelden` n'est pas appelé, `leseFehlerFuer` ne voit rien). | src/__tests__/l-storage-1111/f27-sget-stand-sagt-gefallen.test.js (rouge 7/8 avant, 8/8 après) |
+| 4 | **F22b** eslint (A.q-f22b) | 3d242fea8 | storage.js:437 `let ok;` (affectation morte) ; 3 bancs : noms jamais lus retirés, lignes remplacées. | `npx eslint` des fichiers : 0, sauf `'process' is not defined` (h3-backup-filet-juge:19), qui relève de la config F22b |
+| 5 | **F99** (« vérifier la relecture storage.js pour W1 notation ») | — | VÉRIFIÉ à la lecture, rien à corriger : après un `sSet`, `sGet` rend la COPIE LOCALE tant que la saisie attend en file (storage.js:483 `ausstandWert`, voulu : S10 « ce qui attend de partir est ce que la personne doit revoir »), sinon la valeur du serveur (ou la valeur gardée à version inchangée, :464). La correction, s'il en faut une, est côté notation (relire après l'envoi). | — |
+
+## Rendus « FAUTE » envoyés (fichiers d'autres propriétaires)
+- F27 part src/lib/files.js:195 → A.l-revue-b (qui a déjà `getFileStand` par `leseFehlerFuer` ; accord tenu, trou « session morte » signalé, `sGetStand` offert).
+- F23/F27 signal pour `kv.readWeek` (src/data/repositories/planung.js) → A.l-f19 : `sGetStand().gefallen` (son `leseFehlerFuer` ne voit pas le 401).
+
+## Tranché sans Wilfrid (PROTOCOLE §5)
+- P091-2 : relecture de fond (une lecture `app_state` par clé primaire par écriture du plan par la porte D9) plutôt qu'une fonction SQL neuve qui rendrait la version KV : aucune migration, aucun geste serveur. Par analogie avec EXT-19 (« valeur et version viennent ensemble du serveur »). Reste fermé en cas d'échec : un AUTRE qui écrit après la relecture → la saisie reste garée (cas ⑤) ; relecture tombée → rien ne part à l'aveugle (cas ⑥).
+- Limite connue, dite : si la page s'en va AVANT que la relecture de fond ait répondu, le dépôt part sans attente et se gare encore (fenêtre = un aller-retour réseau au lieu de toute la durée jusqu'à la lecture suivante). La fermer tout à fait demande que `plan_woche_schreiben_zeile` rende la version KV écrite (fonction SQL, schéma : décision de A).
+- F27 : lecture sœur plutôt que `sGet` qui lève (36 appels de `getFile`, la plupart sans `catch`).
+
+## Chiffres avant / après
+- P091-2 : saisies garées à tort au banc 2/2 → 0 ; coût +1 lecture par écriture D9.
+- P020-F5 : lecture hors ligne ~7 s (réessais) → < 1 s ; 25 clefs de démarrage ~35 s → < 1 s (banc, horloge simulée).
+
+## Migrations
+Aucune.
+
+## Bancs (codes nus)
+- Liste complète (`git grep -l "lib/storage"` + noms storage/sget/sset/outbox/offline/kollision/file + h2 + h2bis + bancs neufs), 751 fichiers @127139d9f : **code 1** — 748 verts, 1 sauté, 2 rouges : src/__tests__/w4/r34-kraftstoff-ein-schreiben-je-geste-pglite.test.js (1) et r34-kraftstoff-geste-unter-einer-sekunde-pglite.test.js (4), **rouges à l'identique sur la base 2a8b95bc09** (rejoués dans un arbre de la base : 5 rouges), pas de storage.js. 8909 tests verts, 5 rouges, 5 sautés.
+- Bancs du poste seuls @3d242fea8 : parcours-091-1111 + h2bis-7 + l-storage-1111 + rev-lib-1111 + agenten-speicher-kollision + h3-module + perf-0311/journal-rejeu + lot-h : **code 0**.
+- `npm run build` @127139d9f : **0**.
+
+## Défaut de forme, dit
+Le commit 3f114cfcf (poussé avant la consigne du chef) porte une ligne Co-Authored-By et un lien de session. Non réécrit (aucun force-push). Les suivants n'en portent pas.
+
+## Reçu, à faire (bus)
+- PR-verw-c-09 (M2.p-verw-c), PR-off-c-01 (M2.p-off-c), PR-off-l-01 (M2.p-off-l), S-INDEX-16 part storage.js (A.l-f12).
+
+## POINT D'ARRÊT
+Wagon 1 rendu @ tête de la branche (P091-2, P020-F5, F27, F22b). Suite : les quatre fautes ci-dessus, dans cet ordre de gravité, un banc rouge chacune.
