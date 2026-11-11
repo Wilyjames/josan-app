@@ -97,3 +97,7 @@ src/legacy/App.jsx (22520), src/styles.js (21440), src/lib/roles.js (1901), src/
 - Rouge voulu : `p059-6-stundenlohn-wartet-app.rouge` (part App.jsx, chez A.u-app1). P053-1 demande aussi le wagon m1/c-kraft-1111 @70847ab99a.
 - Non pris : P052-1 appoint écran (facultatif ; porte buero.js chez M1.c-lohn1).
 - POINT D'ARRÊT : RENDU K envoyé ; reste le lot G (voir son RAPPORT).
+
+### MISE À JOUR du wagon K (11:55Z) — train 31 et express 31b fusionnés
+- `git merge origin/coord/train-ecrans-5` @d39850566f (train 31) puis @05b3aff10f (express 31b) : sans conflit. Tête = `git log -1` de ce rapport ; 0 derrière.
+- `npm run build` → exit 0. Bancs ciblés (lohn, dokumentation, parcours 048/052/053/058/059/098, w2-datenschicht, lauf4/liens, v10.loi, rollen-inventar-wache, wache1 ; 351 fichiers, 3377 tests) → exit 1, 8 rouges, tous attendus : p059-6 App.jsx (4, voulu) ; w2-datenschicht (1), liens ⑦⑨ (2), v10.loi ③c (1) = artefacts générés (FAUTE pour A, inchangée). rollen-inventar-wache : vert depuis le train 31.
