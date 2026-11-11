@@ -34,3 +34,8 @@ Doublons vérifiés sur le bus avant envoi : aucun.
 ## POINT D'ARRÊT
 « avant » fait, en attente du prochain train. Au train n : `git merge` de la tête, rejouer les deux vitest `.rouge`, `lohn-l-ecrans.mjs`, `lohn-l-serveur.mjs`
 (et `lohn-l-lohn.mjs`), chiffres « après » dans `docs/PROFILS-1111/lohn-l.md` (`lohn-l-tableau.mjs --avant`).
+
+## Rejeu au TRAIN 31 en prod (@05b3aff10f) — par le chef M2.chef-profils, 11:53Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 0, bancs cassés : 0.
+- `lohn-l-01-alleinsaetze-doppelt.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 2 passed (4)
+- `lohn-l-02-azk-uebersicht-quadratisch.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 1 passed (3)
