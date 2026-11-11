@@ -69,5 +69,14 @@ Diffs relus contre la base 2a8b95bc0 (fonctions de mes fautes) et messages de co
 ## « Pas encore joué » (verw-c.md §9)
 Non joué au passage 2 (jauge d'usage). Reste : PR-verw-c-01 au navigateur, deux onglets au navigateur, DokumentAnsicht.jsx et outboxIdb.js (éteint).
 
+
+## Rejeu au TRAIN 30 (prod @b8f4157fed) — fait par le chef M2.chef-profils-b, 11.11 ~09:40Z
+Fenêtre archivée (quota de sessions du compte M2) ; rejeu fait par le chef sur cette branche après `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC.
+- 9 fichiers de bancs vitest `src/__tests__/profils-1111/verw-c-*.rouge.test.js` (10 fautes PR-verw-c-01…10) : **9/9 encore ROUGES** (code 1 chacun ; 0 erreur d'import : ce sont les vraies assertions ; le témoin de 10 reste vert).
+- Sonde navigateur verw-c-08 non rejouée (la même faute est rouge en vitest).
+- Verdict : **aucune des 10 fautes n'est corrigée par le train 30** (aucun VERDICT reçu). Toujours ouvertes chez leurs propriétaires.
+
 ## POINT D'ARRÊT
+Train 30 rejoué (9/9 fichiers vitest rouges). Attend le train suivant (31).
+
 Passage 2 fini, attend le train suivant. À chaque INFO « TRAIN n en prod » : `git merge` (jamais rebase), rejouer les 9 bancs + la sonde 08, repasser les écrans touchés.
