@@ -76,7 +76,8 @@ const REGELN = [
   [kode("42501", "403"), () => rechtSatz(null)],
   [/row[- ]level security|permission denied|insufficient[_ ]privilege|\bforbidden\b/i, () => rechtSatz(null)],
   // Kollision (Compare-and-swap) und der Haltegrund « verweigert ».
-  [/^\s*kollision\s*$|version (mismatch|conflict)|\bconflict\b/i, () => KOLLISION_MELDUNG],
+  // 11.11. (P028-3) : auch « Kollision: <Schlüssel> » (sSet) und « Kollision (veraltet): <Schlüssel> » — kein Schlüsselname auf dem Bildschirm. Ein deutscher Satz nach « Kollision: » bleibt.
+  [/^\s*kollision(?:\s*\(veraltet\))?(?::\s*\S+)?\s*$|version (mismatch|conflict)|\bconflict\b/i, () => KOLLISION_MELDUNG],
   [kode("409"), () => KOLLISION_MELDUNG],
   [/^\s*verweigert\s*$/i, () => "Der Server hat diese Eingabe abgelehnt — sie wird nicht von allein gesendet."],
   // Postgres-Codes.
@@ -119,7 +120,8 @@ const REGELN = [
 ];
 
 // Französisch (RAISE-Texte) und Englisch, die keine Regel nennt.
-const FRANZOESISCH = /\b(refus[ée]e?s?|pas de session|interdit|introuvable|impossible|lecture|écriture|sauvegarde|clé|déjà|n'existe pas|non autoris[ée]|manquant)\b/i;
+// 11.11. (mod-lib T5) : `\b` sieht einen Akzentbuchstaben nicht als Wortzeichen — « clé non admise », « écriture refusé » kamen französisch heraus.
+const FRANZOESISCH = /(?:^|[^\p{L}\p{N}_])(refus[ée]e?s?|pas de session|interdit|introuvable|impossible|lecture|écriture|sauvegarde|clé|déjà|n'existe pas|non autoris[ée]|manquant)(?![\p{L}\p{N}_])/iu;
 const ENGLISCH_WORT = /\b(the|is|not|failed|error|invalid|unable|cannot|could|denied|unexpected|must|should|does|was|found|missing|required|exception|undefined)\b/gi;
 const DEUTSCH = /[äöüßÄÖÜ]|\b(der|die|das|nicht|bitte|wurde|keine?|ist|und|fehlgeschlagen|Fehler)\b/;
 
