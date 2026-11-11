@@ -20,7 +20,7 @@ import { freiePlaetze, zusammenlegungsVorschlaege, leerfahrten, doppelFahrer,
   planVorschlaege, fahrzeugEinsatzFehler, sitzplaetze, plaetzeVorgabe, kraftstoffKonflikte,
   FG_REGELN_STANDARD, fahrtenOhneSchicht, fgAlsFahrten } from "../logic.js";
 // Géré à DEUX MAINS avec le Fuhrpark (cahier §9) : les véhicules viennent de lui.
-import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
+import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { fahrzeugNutzungssperre, fahrerOptionLabel, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, berlinTag, heuteIso as heute } from "../../../lib/dates.js";
@@ -102,7 +102,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
   /** 04.09.2026, constructeur B — le retour de la Fahrt supprimée. Motif
    *  Pflicht : ressusciter une pièce est un acte, comme la supprimer. */
   const fahrtWiederherstellen = async (f) => {
-    const a = await frage({
+    const a = await frage({ gefahr: false,
       titel: tt("Fahrt wiederherstellen — warum?"),
       text: `${tagDe(f.datum)} · ${f.baustelle} · ${f.fahrerName || "—"}`,
       details: tt("Die Fahrt kehrt genau so zurück, wie sie war — mit Fahrer und Mitfahrern. Der Vorgang steht im Verlauf."),
@@ -572,7 +572,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
               <label>{tt("Fahrer")}
                 <JosanWahl className="inp" value={form.fahrerId} onChange={(e) => setForm({ ...form, fahrerId: e.target.value })}>
                   <option value="">{tt("— Fahrer —")}</option>
-                  {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                  {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{fahrerOptionLabel(m.name, fuehrerscheinStatus((fpk.fuehrerscheine || {})[m.id] || null, datum ? new Date(`${datum}T12:00:00`) : new Date()), tt)}</option>)}{/* P039-7 : le permis se lit AVANT « Anlegen », comme au Fuhrpark */}
                 </JosanWahl></label>
               <label>{tt("Fahrzeug")}
                 <JosanWahl className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
