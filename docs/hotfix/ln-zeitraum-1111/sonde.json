@@ -1,0 +1,75 @@
+{
+  "erzeugtAm": "2026-11-11T19:14:50.738Z",
+  "base": "http://127.0.0.1:5275",
+  "schritte": [
+    {
+      "name": "bureau",
+      "onglet": true,
+      "baustellen": 15,
+      "panel": 1,
+      "vorher": {
+        "anzahl": "Leistungsnachweise für diese Baustelle: 1",
+        "perioden": 1
+      },
+      "nachher": {
+        "anzahl": "Leistungsnachweise für diese Baustelle: 3",
+        "speichernAktiv": true
+      },
+      "nachSpeichern": {
+        "anzahl": "Leistungsnachweise für diese Baustelle: 3",
+        "perioden": 3,
+        "wert": "Je Tag\n▾"
+      },
+      "zurueck": {
+        "anzahl": "Leistungsnachweise für diese Baustelle: 1",
+        "perioden": 1
+      },
+      "overflow": {
+        "scrollW": 1280,
+        "innerW": 1280,
+        "panelRect": [
+          306,
+          637,
+          948,
+          129
+        ]
+      },
+      "fehler": []
+    },
+    {
+      "name": "telephone",
+      "onglet": true,
+      "baustellen": 15,
+      "panel": 1,
+      "vorher": {
+        "anzahl": "Leistungsnachweise für diese Baustelle: 1",
+        "perioden": 1
+      },
+      "nachher": {
+        "anzahl": "Leistungsnachweise für diese Baustelle: 3",
+        "speichernAktiv": true
+      },
+      "nachSpeichern": {
+        "anzahl": "Leistungsnachweise für diese Baustelle: 3",
+        "perioden": 3,
+        "wert": "Je Tag\n▾"
+      },
+      "zurueck": {
+        "anzahl": "Leistungsnachweise für diese Baustelle: 1",
+        "perioden": 1
+      },
+      "overflow": {
+        "scrollW": 390,
+        "innerW": 390,
+        "panelRect": [
+          10,
+          592,
+          370,
+          180
+        ]
+      },
+      "fehler": []
+    }
+  ],
+  "fremdeAnfragen": []
+}
