@@ -195,19 +195,19 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
   /** VISIONNER (Wortlaut 22) : aperçu à l'écran — images en clair, PDF dans
    *  la visionneuse du navigateur ; le téléchargement reste possible. */
-  const ansehen = async (d) => {
+  const ansehenNr = useRef(0); const ansehen = async (d) => { const nr = ++ansehenNr.current;   // 11.11 : deux « Ansehen » rapides — seul le DERNIER clic s'affiche, jamais le fichier le plus lent
     if (!d.dateiId) { toast && toast(tt("Zu diesem Eintrag ist keine Datei hinterlegt."), "warn"); return; }
     try {
-      const f = await getFile(d.dateiId);
+      const f = await getFile(d.dateiId); if (nr !== ansehenNr.current) return;
       if (!f || !f.data) { toast && toast(tt("Datei nicht gefunden."), "err"); return; }
       setAnsicht({ dok: d, datei: f });
-    } catch (e) { toast && toast(tt(e.message || "Öffnen fehlgeschlagen"), "err"); }
+    } catch (e) { if (nr === ansehenNr.current) toast && toast(tt(e.message || "Öffnen fehlgeschlagen"), "err"); }
   };
   const herunterladen = (a) => downloadDataUrl((a.datei && a.datei.name) || a.dok.name, a.datei.data);
 
   // LA FICHE SANS FICHIER (§11) : une pièce sans binaire a quand même une
   // origine, des Zeiger, des exigences. Elle s'ouvre par le même cadre.
-  const details = (d) => setAnsicht({ dok: d, datei: null });
+  const details = (d) => { ansehenNr.current++; setAnsicht({ dok: d, datei: null }); };
   // Depuis un regard (une entrée du lecteur) : la ligne du centre qui la
   // porte, sinon une ligne lue dans l'entrée elle-même.
   const ficheVonEintrag = (e) => {
