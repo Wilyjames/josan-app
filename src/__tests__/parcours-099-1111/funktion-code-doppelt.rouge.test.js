@@ -1,4 +1,4 @@
-// ROUGE VOULU : deux fonctions maison au même code « 450 » sont dites « aktiv » toutes deux, et la SECONDE efface la première du catalogue sans un mot — à verdir par la correction dans src/lib/funktionen.js:164 (et l'affichage src/legacy/App.jsx:19022)
+// ROUGE VOULU : deux fonctions maison au même code « 450 » sont dites « aktiv » toutes deux, et la SECONDE efface la première du catalogue sans un mot — à verdir par la correction dans src/lib/funktionen.js:164 (et l'affichage src/legacy/App.jsx:19021)
 //
 // Parcours 099 (Administrator, bureau 1366×768, 11.11.2026) : Verwaltung & System › Stammdaten ›
 // « FUNKTIONEN — EIGENE ERGÄNZEN » : ligne 1 « 450 · FLAPO · Flaggenposten » (aktiv), puis
