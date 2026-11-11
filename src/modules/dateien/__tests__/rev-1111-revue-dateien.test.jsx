@@ -112,3 +112,16 @@ describe("REV 5b · trois chiffres après la virgule ne sont pas des centimes", 
     expect(betragAus("5,5")).toBe(5.5);
   });
 });
+
+describe("REV 12 · P016-F5, même famille : Rechnung et retraits ne touchent le plan que pour qui peut l'écrire", async () => {
+  const { planSchreiben } = await import("../logic.js");
+  const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");
+  const { setSchreibRechteAktuell } = await import("../../../lib/roles.js");
+  const versuch = (drole) => {
+    setSchreibRechteAktuell(null); setVerlaufAkteur({ name: "Bank " + drole, rolle: drole, drole });
+    const aufrufe = []; planSchreiben((wi) => aufrufe.push(wi), 3, () => {});
+    setVerlaufAkteur(null); return aufrufe;
+  };
+  it("Teamleiter : aucune écriture du plan tentée", () => { expect(versuch("teamleiter")).toEqual([]); });
+  it("Administrator : le plan reçoit la marque", () => { expect(versuch("master")).toEqual([3]); });
+});
