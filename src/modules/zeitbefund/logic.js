@@ -249,7 +249,7 @@ export const GESEHEN_FALSCHE_ROLLE =
 export function korrekturFehler({ kategorie = "", text = "" } = {}) {
   const k = clean(kategorie);
   if (!k) return KORREKTUR_OHNE_KATEGORIE;
-  if (!KORREKTUR_KATEGORIEN.some((x) => x.id === k)) return KORREKTUR_KATEGORIE_UNBEKANNT;
+  if (!korrekturKategorieAus(k)) return KORREKTUR_KATEGORIE_UNBEKANNT;   // P012-4 : id, libellé, casse et espaces — `korrekturKategorieAus`
   if (!clean(text)) return KORREKTUR_OHNE_TEXT;
   return "";
 }
@@ -364,7 +364,7 @@ export function istUnentschieden(zb) {
   if (marke === "ok") return false;
   if (marke === "offen") return true;
   const plan = zb.plan || null;
-  return !plan || clean(plan.von) !== clean(ist.von) || clean(plan.bis) !== clean(ist.bis);
+  return !plan || !gleicheUhrzeit(plan.von, ist.von) || !gleicheUhrzeit(plan.bis, ist.bis);   // F11a : « 7:00 » = « 07:00 »
 }
 
 /** Les personnes encore `offen` d'un lot — ce que la clôture de mois NOMME
@@ -380,4 +380,56 @@ export function offeneNamen(liste = []) {
     }
   }
   return noms.sort((a, b) => a.localeCompare(b));
+}
+
+/** rev-zeitbefund 1111 — CE QUE LA BOÎTE « Korrektur » A REÇU, RAMENÉ À UN
+ *  IDENTIFIANT DU CATALOGUE, ou "" quand rien ne correspond. La boîte est un
+ *  champ libre : « Zeit_falsch », « ZEIT_FALSCH » ou le libellé « Uhrzeit war
+ *  falsch erfasst » désignent le même motif. L'écran le juge AVANT de demander
+ *  le texte — sinon la porte refusait après coup et la Begründung tapée se
+ *  perdait. La porte (`korrekturFehler`) reste le seul juge de l'écriture. */
+export function korrekturKategorieAus(eingabe) {
+  const e = clean(eingabe).toLowerCase().replace(/\s+/g, " ");
+  if (!e) return "";
+  // P062-2 : « Zeit falsch » (l'identifiant tapé en mots) vaut « zeit_falsch ».
+  const alsId = e.replace(/[\s-]+/g, "_");
+  const k = KORREKTUR_KATEGORIEN.find((x) => x.id === e || x.id === alsId || x.label.toLowerCase() === e);
+  return k ? k.id : "";
+}
+
+/** rev-zeitbefund 1111 · F11a — deux heures sont-elles la MÊME heure ? « 7:00 »
+ *  et « 07:00 » oui : on compare en minutes. Une heure illisible se compare
+ *  telle quelle (jamais égale à une heure lisible). */
+export function uhrzeitMinuten(x) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(clean(x));
+  if (!m) return null;
+  const h = Number(m[1]), mi = Number(m[2]);
+  return h < 24 && mi < 60 ? h * 60 + mi : null;
+}
+export function gleicheUhrzeit(a, b) {
+  const x = uhrzeitMinuten(a), y = uhrzeitMinuten(b);
+  return x != null && y != null ? x === y : clean(a) === clean(b);
+}
+
+/** rev-zeitbefund 1111 — LES REFUS DE LA PORTE `istSetzen` (P062-3/P012-2,
+ *  P092-1, P092-2). */
+export const IST_DAUER_NULL =
+  "Beginn und Ende sind gleich — eine Ist-Zeit von 0 Std. ist keine Ist-Zeit. Bitte Beginn und Ende prüfen.";
+export const IST_IN_DER_ZUKUNFT =
+  "Diese Schicht hat noch nicht stattgefunden — eine Ist-Zeit wird erst ab dem Schichttag erfasst.";
+/** P092-2 — LE SEUIL DE VRAISEMBLANCE D'UNE IST-ZEIT, en minutes brutes
+ *  (de « von » à « bis », nuit comprise). VALEUR PROVISOIRE (14 h, celle du
+ *  parcours 092) : la règle définitive — sa valeur, et son extension aux
+ *  saisies du Sakra et du Mitarbeiter — est une DÉCISION DE WILFRID (heures
+ *  payées). Elle ne vaut aujourd'hui que pour les profils du bureau. */
+export const IST_PLAUSIBEL_MAX_MINUTEN = 14 * 60;
+export const IST_UNPLAUSIBEL_LANG =
+  `Mehr als ${IST_PLAUSIBEL_MAX_MINUTEN / 60} Std. Ist-Zeit — bitte Beginn und Ende prüfen und die lange Schicht ausdrücklich bestätigen.`;
+
+/** Les minutes brutes d'une plage (nuit comprise : « bis » ≤ « von » = lendemain),
+ *  `null` si une borne est illisible. */
+export function istBruttoMinuten(von, bis) {
+  const v = uhrzeitMinuten(von), b = uhrzeitMinuten(bis);
+  if (v == null || b == null) return null;
+  return b > v ? b - v : b + 24 * 60 - v;
 }
