@@ -37,10 +37,13 @@ export const KAPITEL_UNTERKUNFT = Object.freeze([
         satz: "Der Stand steht in seiner eigenen Pastille, nie in der Farbe eines Knopfes." },
       { id: "motiv", anker: "unterkunft-entscheidung.fall.motiv", geste: "lesen",
         satz: "Darunter steht, warum die Frage überhaupt gestellt wird: die Tage in Folge, die Kosten, die Ruhezeit." },
+      // 11.11.2026 (audit, mesuré à l'écran) : les faits d'une carte sont repliés sous « Fakten und
+      // Entscheidung » ; sans ce toucher, Entfernung et Nächte n'étaient pas à l'écran.
+      { id: "mehr", anker: "unterkunft-entscheidung.fall.mehr", geste: "tippen",
+        satz: "„Fakten und Entscheidung“ klappt die Zahlen der Karte auf.",
+        beweis: { art: "anker_da", anker: "unterkunft-entscheidung.fall.entfernung" } },
       { id: "entfernung", anker: "unterkunft-entscheidung.fall.entfernung", geste: "lesen",
-        satz: "Die Entfernung sagt auch, woher sie kommt. „Berechnet“ darf entscheiden, „geschätzt“ nicht." },
-      { id: "naechte", anker: "unterkunft-entscheidung.fall.naechte", geste: "lesen",
-        satz: "Die Nächte sind nicht die Tage: Wer am letzten Abend heimfährt, schläft eine Nacht weniger." },
+        satz: "Die Entfernung sagt auch, woher sie kommt: „Berechnet“ darf entscheiden, „geschätzt“ nicht. Daneben die Nächte: Wer am letzten Abend heimfährt, schläft eine Nacht weniger." },
     ],
     merke: [
       "„Angaben fehlen“ ist kein Nein. Es heißt, dass die Entfernung noch niemand gemessen hat.",
@@ -55,19 +58,25 @@ export const KAPITEL_UNTERKUNFT = Object.freeze([
     titel: "Entscheiden und den Grund nennen",
     wozu: "Du hältst fest, was gilt: Unterkunft oder tägliche Fahrt. Der Grund gehört dazu, damit die Entscheidung in drei Monaten noch lesbar ist.",
     schritte: [
-      { id: "angebot", anker: "unterkunft-entscheidung.fall.angebot.name", geste: "lesen",
-        satz: "Das Angebot nennt Haus, Preis und Quelle. Ein Preis ohne Quelle lässt sich später nicht nachprüfen." },
+      // 11.11.2026 (audit, mesuré à l'écran) : ① les faits sont repliés sous « Fakten und Entscheidung » ;
+      // ② la carte en tête du monde d'exercice est un cas DÉJÀ décidé (ni Angebot à saisir, ni « Wahl »,
+      // ni « Festhalten », même sous le filtre « Unterkunft prüfen ») : ces gestes se DISENT, sans halo
+      // sur du vide ; ③ `fall.grund` est le motif d'une RÜCKNAHME, pas celui de la décision.
+      { id: "mehr", anker: "unterkunft-entscheidung.fall.mehr", geste: "tippen",
+        satz: "„Fakten und Entscheidung“ klappt die Karte auf: Zahlen, Angebot und Wahl.",
+        beweis: { art: "anker_da", anker: "unterkunft-entscheidung.fall.ersparnis" } },
       { id: "ersparnis", anker: "unterkunft-entscheidung.fall.ersparnis", geste: "lesen",
         satz: "Die Ersparnis vergleicht Unterkunft und tägliche Fahrt. Die tägliche Fahrt bleibt eine Schätzung, und das steht dabei." },
-      { id: "suche", anker: "unterkunft-entscheidung.fall.suche.fiche", geste: "lesen",
-        satz: "Die Suchfiche fasst zusammen, was du für eine Anfrage brauchst: Ort, Zeitraum, Personen." },
-      { id: "wahl", anker: "unterkunft-entscheidung.fall.wahl.unterkunft", geste: "tippen",
-        satz: "Mit der Wahl sagst du, was gilt. Nichts ist damit gebucht: Die App reserviert nichts.",
-        beweis: { art: "anker_da", anker: "unterkunft-entscheidung.fall.grund" } },
-      { id: "grund", anker: "unterkunft-entscheidung.fall.grund", geste: "schreiben",
-        satz: "Der Grund ist Pflicht. Er erklärt die Entscheidung dem, der sie später liest — auch dir selbst." },
-      { id: "festhalten", anker: "unterkunft-entscheidung.fall.festhalten", geste: "tippen",
-        satz: "Erst „Festhalten“ schreibt die Entscheidung mit deinem Namen und dem Datum." },
+      { id: "suche", anker: "unterkunft-entscheidung.fall.suche", geste: "lesen",
+        satz: "Die externe Suche und die Suchfiche fassen zusammen, was du für eine Anfrage brauchst: Ort, Zeitraum, Personen. Die Privatadresse wird nie mitgegeben." },
+      { id: "angebot", anker: null, geste: "lesen",
+        satz: "Bei einem offenen Fall trägst du darunter das Angebot ein: Haus, Preis und Quelle. Ein Preis ohne Quelle lässt sich später nicht nachprüfen." },
+      { id: "wahl", anker: null, geste: "lesen",
+        satz: "Mit „Unterkunft“, „Fahrt“ oder „offen“ sagst du, was gilt. Nichts ist damit gebucht: Die App reserviert nichts." },
+      { id: "grund", anker: null, geste: "lesen",
+        satz: "Der „Grund der Entscheidung“ erklärt sie dem, der sie später liest — auch dir selbst. Für die tägliche Fahrt trotz starkem Signal ist er Pflicht." },
+      { id: "festhalten", anker: null, geste: "lesen",
+        satz: "Erst „Entscheidung festhalten“ schreibt die Entscheidung mit deinem Namen und dem Datum. Danach zeigt die Karte den nächsten Schritt." },
     ],
     merke: [
       "Die App bucht nichts und ruft niemanden an. Sie hält fest, was du entschieden hast.",
