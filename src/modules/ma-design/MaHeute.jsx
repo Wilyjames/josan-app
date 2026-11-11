@@ -500,7 +500,10 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const morgen = new Date(zeit); morgen.setDate(morgen.getDate() + 1);
   const naechsteWoche = !s0 && zeit.getDay() === 0;
   const wocheKarte = q ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit))}
-    kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={!s0} onPlan={onPlan}
+    // ba-01 (11.11, parcours local 390 px, un mercredi libre) : « Ab morgen · KW 46 · 2 Schichten » avec lundi et mardi PASSÉS
+    // (« vorbei » au Plan) — le titre mentait. « Ab morgen » n'est vrai que lorsque la carte montre la semaine qui commence
+    // demain (dimanche libre) ; sinon elle montre la semaine en cours, passé compris : « Diese Woche ».
+    kw={naechsteWoche ? (startKw(morgen) || kw) : kw} frei={naechsteWoche} onPlan={onPlan}
     onTag={(t, s) => q.onSchicht && q.onSchicht({ ...s, weekTag: t.weekTag })} /> : null;
   const woche = wocheKarte;
   const abwBlatt = abwOffen && q && q.me && !nurLesen ? <Sheet titel={tt("Abweichung melden")} onZu={() => setAbwOffen(false)}>
