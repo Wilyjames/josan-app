@@ -269,7 +269,7 @@ export function arbeitsliste(week, state, jetzt = new Date(), einsaetze = []) {
   }
   const rang = { offen: 0, nicht_durchgefuehrt: 1, durchgefuehrt: 2 };
   return out.sort((a, b) =>
-    (rang[a.status] - rang[b.status]) || (a.tag - b.tag) || String(a.name).localeCompare(String(b.name)));
+    ((rang[a.status] ?? 0) - (rang[b.status] ?? 0)) || (a.tag - b.tag) || String(a.name).localeCompare(String(b.name)));   // REV-DF-1111 F04 ① : un statut inconnu compte « offen » (comme `bilanz`) — plus de NaN qui défait le tri
 }
 
 /** Compteurs pour l'en-tête + le badge de navigation. */
