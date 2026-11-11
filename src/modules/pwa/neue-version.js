@@ -96,9 +96,28 @@ export function aktivitaetBewachen(ziel) {
   for (const ev of ["change", "cancel"])
     w.addEventListener(ev, (e) => { if (istDatei(e)) zurueck(); }, { passive: true, capture: true });
   w.addEventListener("focus", (e) => { if (e && e.target === w) zurueck(); }, { passive: true, capture: true });
+  w.addEventListener("input", (e) => { const t = e && e.target; if (t && e.isTrusted !== false && entwurfText(t) != null) getippt.set(t, Date.now()); }, { passive: true, capture: true });   // rev-pwa 2 (D1)
   const d = w.document;
   if (d && typeof d.addEventListener === "function")
     d.addEventListener("visibilitychange", () => { if (d.visibilityState === "visible") zurueck(); });
+}
+// 11.11.2026 · rev-pwa 2 — D1 TRANCHÉ : ein Feld, in das die HAND getippt hat und das sie dann verließ (Fokus
+// woanders, Wert noch da), hält das Update ENTWURF_MS ab dem letzten Tastendruck — vorher lud die Seite nach
+// 45 s Ruhe neu und der Text war weg. Gedeckelt, damit ein liegengebliebenes Suchfeld das Update nie einfriert.
+export const ENTWURF_MS = 10 * 60_000;
+const getippt = new Map();
+function entwurfText(el) {
+  if (el.isContentEditable) return String(el.textContent || "");
+  const tag = String(el.tagName || "").toUpperCase(), typ = String(el.type || "").toLowerCase();
+  if (tag === "TEXTAREA" || (tag === "INPUT" && ["", "text", "number", "email", "tel", "url", "date", "time", "datetime-local", "month", "week", "password"].includes(typ))) return String(el.value || "");
+  return null;
+}
+export function entwurfLiegt(now = Date.now()) {
+  for (const [el, t] of Array.from(getippt)) {
+    if (el.isConnected === false || !(now - t < ENTWURF_MS)) { getippt.delete(el); continue; }
+    if (String(entwurfText(el) || "").trim() !== "") return true;
+  }
+  return false;
 }
 /** Vrai tant qu'une prise de photo / un choix de fichier est ouvert. */
 export function dateiWahlLaeuft() { return dateiWahlOffen; }
@@ -106,8 +125,8 @@ export function handWarGeradeDa(now = Date.now()) {
   return letzteAktivitaet > 0 && now - letzteAktivitaet < RUHE_MS;
 }
 /** Test-only reset of the activity memory. */
-export function aktivitaetVergessen() { letzteAktivitaet = 0; dateiWahlOffen = false; }
+export function aktivitaetVergessen() { letzteAktivitaet = 0; dateiWahlOffen = false; getippt.clear(); }
 
 export function saisieLaeuftIrgendwo(dokument) {
-  return eingabeLaeuft() || eingabeImDom(dokument) || handWarGeradeDa() || dateiWahlOffen;
+  return eingabeLaeuft() || eingabeImDom(dokument) || handWarGeradeDa() || dateiWahlOffen || entwurfLiegt();
 }
