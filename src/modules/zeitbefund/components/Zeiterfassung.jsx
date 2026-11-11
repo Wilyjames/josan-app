@@ -458,7 +458,7 @@ export default function Zeiterfassung({
     await zeitbefundRepository.abrechnungSetzen({
       sid: z.sid, tag: z.tag, person: z.person, ort: z.ort,
       minuten: minutenAmTag(minuten, z), kategorie, text, beleg, mindestGrund, funktion: (z.plan && z.plan.funktion) || "", andereMinuten: z.andereMinutenTag || 0,   // ⑨ : der Grund unter dem 8-h-Minimum
-      vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null,
+      vorschlagMinuten: d && d.vorschlag ? d.vorschlag.minuten : null, erwartetAbrechnung: (d && d.abrechnung && d.abrechnung.id) || null,   // REV-ZB-17 : le décompte que l'écran voyait
       // `satzFuer` lit la personne de la ligne exactement comme il lit celle
       // d'un Zeitbefund : une seule règle, deux appelants (doctrine S-072).
       satzCentProStunde: satzFuer(saetzeCent, z),

@@ -808,7 +808,7 @@ const _roh = {
   // ============================================================
   async abrechnungSetzen({ sid, tag, person, ort, minuten, kategorie, text,
     beleg = null, vorschlagMinuten = null, satzCentProStunde = null, mindestGrund = null, funktion = "", andereMinuten = 0,   // ⑨ : der Grund unter dem 8-h-Minimum, die Funktion der Schicht (999 = Büro) · audit 10.11 Lohn m2 : les autres Schichten du jour
-    akteur, rolle, clientRequestId = null } = {}) {
+    akteur, rolle, clientRequestId = null, erwartetAbrechnung } = {}) {   // REV-ZB-17 : `erwartetAbrechnung` = l'id du décompte que l'écran VOYAIT (null : aucun ; absent : pas de contrôle)
     const rFehler = abrechnungRolleFehler(rolle);
     if (rFehler) throw new Error(rFehler);
     const aFehler = abrechnungFehler({ kategorie, text, minuten, datum: tag });
@@ -878,7 +878,7 @@ const _roh = {
     // La VERSION est un numéro d'ordre (F2), pas un solde : elle compte TOUTES
     // les entrées de décompte de cette journée, reprises comprises.
     const S = await sGet(ZEITBEFUND_KEY, {});
-    const vorhanden = S[id] && Array.isArray(S[id].korrekturen) ? S[id].korrekturen : [];
+    const vorhanden = S[id] && Array.isArray(S[id].korrekturen) ? S[id].korrekturen : []; if (erwartetAbrechnung !== undefined && ((letzteAbrechnung(vorhanden) || {}).id || null) !== (erwartetAbrechnung || null)) throw new Error(tt(ABRECHNUNG_INZWISCHEN));   // REV-ZB-17 : un autre décompte est arrivé depuis l'écran — rien n'est écrit
     const version = abrechnungsEintraege(vorhanden).length + 1;
 
     const eintrag = { id: rid(), art: ABRECHNUNG_ART,
@@ -1337,7 +1337,7 @@ function tageZwischen(von, bis) {   // rev M2 : les jours du calendrier (berlinT
 export const ZEITBEFUND_OHNE_IDENTITAET =
   "Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund";
 export const IST_OHNE_SCHICHT =
-  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"; export const IST_INZWISCHEN_GEAENDERT = "Die Ist-Zeit wurde inzwischen geändert — bitte neu ansehen.";   // PR-dispo-c-12
+  "Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"; export const IST_INZWISCHEN_GEAENDERT = "Die Ist-Zeit wurde inzwischen geändert — bitte neu ansehen."; export const ABRECHNUNG_INZWISCHEN = "Für diesen Tag wurde inzwischen anders abgerechnet — nichts wurde geändert ; bitte neu ansehen.";   // PR-dispo-c-12
 export const DURCHFUEHRUNG_OHNE_SCHICHT =
   "Ein Durchführungsbefund gehört zu einer Schicht";
 export const ABWESENHEIT_OHNE_ZEITRAUM =
