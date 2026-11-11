@@ -1,4 +1,4 @@
-/* global process */
+import process from "node:process";
 // ============================================================
 //  REVUE anschlaege (11.11.2026) — fautes trouvées au second audit.
 //  Le VRAI hook et les VRAIS écrans sont joués : React et TanStack Query

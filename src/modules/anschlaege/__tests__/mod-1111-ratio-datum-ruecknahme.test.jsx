@@ -1,4 +1,4 @@
-/* global process */
+import process from "node:process";
 // ============================================================
 //  11.11.2026 · audit du domaine (mod-anschlaege) — CE QUE L'ÉCRAN DIT.
 //
