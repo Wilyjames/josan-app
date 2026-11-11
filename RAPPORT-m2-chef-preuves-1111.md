@@ -219,5 +219,14 @@ Non-régression des fautes qui touchent kraftstoff/logic.js, rejouées sur 391e5
 ## EXPRESS 31i (prod @50b269f5a, HOTFIX Leitstand Kraftstoff) — 15:55Z
 Seuls fichiers de l'app : src/modules/kraftstoff/*. Non-régression : les 20 fautes Kraftstoff PROUVÉES ayant un banc, rejouées sur 50b269f5a (TMPDIR/BANK_TMP=/tmp/bi neuf), restent vertes (code 0). P073-F4 reste ROUVERTE (rouge). Compte inchangé : 210 / 3 / 197 / 17 / 110 / 16.
 
+## EXPRESS 31j + 31k + 31l (prod @1889ca312 : Team Dispo menu, HOTFIX-NAV-2, wagon u-app1b n°1 majeures d'App.jsx) — 16:30Z
+29 bancs rejoués sur 1889ca312 (TMPDIR/BANK_TMP=/tmp/bl neuf) : fautes nommées dans les commits du delta + PROUVÉES qui touchent App.jsx / dispoteam / styles.
+- Non-régression : 22 PROUVÉES restent vertes (dont P015-F3 et 026-2, nommées).
+- +4 PROUVÉES : 025-F6 (p025-ablehnen-iso-datum), 025-F7 (p025-zweites-geraet-ueberschreibt-entscheidung), P095-F4 (f6-ablehnen-datum-roh ; « ne couvre pas le cas » au 30, couverte par u-app1b), 051-F6 (p051-grund-label-390 ; était ouverte).
+- Restent : P055-F1 rouge (p055-01-vorschuss-nicht-gezaehlt, code 1) → ouverte, comme l'alerte du 30 l'annonçait ; P059-6 part App.jsx revertée dans le wagon (b7c399dbc3, épingle ext08) → pas dans ce train.
+| 100 parcours, express 31l | PROUVÉES | ROUVERTES | pas dans ce train | non tranchables | ouvertes | décisions |
+|---|---|---|---|---|---|---|
+| total | **214** | **3** | **194** | 17 | 109 | 16 |
+
 ## POINT D'ARRÊT
-11.11 15:10Z — compte de l'EXPRESS 31i FINI (15:55Z) : 210 PROUVÉES / 3 ROUVERTES / 197 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
+11.11 15:10Z — compte de l'EXPRESS 31l FINI (16:30Z) : 214 PROUVÉES / 3 ROUVERTES / 194 pas dans ce train / 17 non tranchables / 109 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
