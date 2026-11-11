@@ -47,7 +47,7 @@
 import { readFromKarte } from "../../data/backendFlag.js";
 import { funktionsCode } from "../../lib/funktionen.js";
 import { istPflichtAusnahmeTyp, istAusgenommeneFunktion } from "./pflichtAusnahme.js";
-import { serverTyp } from "./medizinUrteil.js";
+import { serverTyp } from "./medizinUrteil.js"; import { entmaskiert } from "./medizinOriginal.js";   // AV-08
 
 export const PLANSPERRE_SCHALTER = "plansperre.je_funktion";
 
@@ -101,7 +101,7 @@ export function typMitStufe(typ, fn, stufe) {
   if (stufe === STUFE.SPERRT || stufe === STUFE.STRENG) v.push(c);
   if (stufe === STUFE.STRENG) s.push(c);
   if (stufe === STUFE.HINWEIS) h.push(c);
-  const neu = { ...typ, voraussetzungFuerFunktionen: v };
+  const neu = { ...entmaskiert(typ), voraussetzungFuerFunktionen: v };   // AV-08 : jamais le nom masqué vers le registre
   for (const [feld, l] of [["fehltSperrtFuerFunktionen", s], ["hinweisFuerFunktionen", h]]) {
     if (l.length || Array.isArray(typ[feld])) neu[feld] = l; else delete neu[feld];
   }

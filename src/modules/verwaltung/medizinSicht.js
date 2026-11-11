@@ -28,7 +28,7 @@
 // ============================================================
 import { hatRecht } from "../../lib/rechte.js";
 import { istMedizinisch, DOKUMENT_KATEGORIEN } from "./logic.js";
-import { MEDIZIN_MASKE_TEXT } from "./medizinmaske.js";
+import { MEDIZIN_MASKE_TEXT } from "./medizinmaske.js"; import { merkeOriginal } from "./medizinOriginal.js";   // AV-08
 
 export const GESUNDHEIT_REPLI = Object.freeze(["master", "chefin", "verwaltung"]);
 
@@ -47,7 +47,7 @@ export function typenMaskiert(typen) {
   let aus = CACHE.get(typen);
   if (!aus) {
     aus = typen.map((t) => (t && sensibel(t.kategorie)
-      ? { ...t, name: MEDIZIN_MASKE_TEXT, maskiert: true } : t));
+      ? merkeOriginal({ ...t, name: MEDIZIN_MASKE_TEXT, maskiert: true }, t) : t));
     CACHE.set(typen, aus);
   }
   return aus;

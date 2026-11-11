@@ -239,7 +239,7 @@ import { darfSchreiben, schreibRechteAktuell, SCHREIB_BEREICHE, DOKUMENTREGEL_RO
 // ni sa ligne de `state:fileindex` : le scanné médical restait au magasin et
 // repartait dans chaque sauvegarde. L'effaceur vit chez l'écrivain de l'index
 // (`lib/files.js`), la porte l'appelle — elle ne recopie pas sa discipline.
-import { dateiEntfernen } from "../../lib/files.js"; import { freigabeMeldungen } from "./freigabeMelden.js";
+import { dateiEntfernen } from "../../lib/files.js"; import { freigabeMeldungen } from "./freigabeMelden.js"; import { entmaskiert } from "./medizinOriginal.js"; import { MEDIZIN_MASKE_TEXT as MASKE_NAME_AV08 } from "./medizinmaske.js";
 
 /** 04.09.2026 — QUI REPREND UNE EINSATZ-FREIGABE DÉJÀ TRANCHÉE.
  *  La liste n'est pas un arbitrage : c'est EXACTEMENT celle que l'écran
@@ -569,7 +569,7 @@ const kv = {
     // illisible sur « sonstiges » AVANT de valider — la saisie de l'écran,
     // elle, reste contrôlée, puisqu'un formulaire ne propose que des
     // catégories valables. On répare au passage, on ne bloque plus.
-    const gereinigt = { ...typ, kategorie: kategorieOderSonstiges(typ && typ.kategorie) };
+    typ = entmaskiert(typ); { const altT = typ && typ.id && (S.dokumentTypen || []).find((t) => t && t.id === typ.id); if (altT && clean(typ.name) === MASKE_NAME_AV08 && clean(altT.name) !== MASKE_NAME_AV08) typ = { ...typ, name: altT.name }; }   /* AV-08 : le nom masqué ne remplace jamais le vrai */ const gereinigt = { ...typ, kategorie: kategorieOderSonstiges(typ && typ.kategorie) };
     const fehler = dokumentTypFehler(gereinigt, S.dokumentTypen);
     if (fehler) throw new Error(fehler);
     // S22 (05.09.2026) — LES PALIERS D'ALERTE SE RÈGLENT, ET ILS SE
