@@ -14302,7 +14302,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .nwahl.abgelehnt .nwahl-in:focus{box-shadow:0 0 0 3px var(--st-gefahr-fl)}
 .nwahl-refus{display:block;margin-top:var(--sp-1);font-size:var(--t-klein);
  line-height:var(--lh-text);font-weight:var(--fw-stark);color:var(--st-gefahr);
- overflow-wrap:break-word}
+ overflow-wrap:break-word;max-width:min(22rem,80vw)}
 
 /* LA LISTE NE SE PEINT QU UNE FOIS MESUREE, et sa pose d attente est
    exactement celle de son ancre : left:0, width:100%. Une liste peinte
