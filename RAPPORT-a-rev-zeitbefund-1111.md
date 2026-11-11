@@ -68,3 +68,30 @@ Aucune. La plage réservée 20261111348000–348300 n'est pas utilisée.
 - **`src/legacy/App.jsx:2573` (H1 de l'audit) :** une tolérance réglée à 0 est lue 15 (`istToleranz || 15`).
 - **`src/legacy/App.jsx:20647` (H2 de l'audit) :** après minuit, le Sakra d'une Nachtschicht perd sa carte « mein Team ».
 - **`src/components/Bestaetigen.jsx` :** une vraie liste déroulante pour la catégorie de Korrektur demanderait de changer ce fichier. Pour l'instant, le champ libre accepte l'id, l'id tapé en mots ou le libellé.
+
+---
+
+## Reprise M1.c-zeit (11.11, compte M1) — poste « zeitbefund, abwesenheit »
+
+### Fait
+- Branche reprise à 4852570c28 ; `a/mod-zeitbefund-1111` (edef9f4f1d) déjà contenue (`git merge-base --is-ancestor`) : rien à fusionner.
+- `origin/coord/train-ecrans-5` @ac82d59cc9 fusionnée (merge, sans conflit) → **f618cfbaa5**.
+- Devant le train : 20 commits (le wagon 4.2 @57b0ae46c0 n'est pas encore dans le train déployé ; f18b5f769e et c4492d487d non plus). Derrière : 0.
+
+### Tranché (PROTOCOLE §5) — réserve des LOTS
+`git diff --name-only train...lot` cite presque tous les fichiers de `src/modules/zeitbefund` pour `a/lot-c-sid-1111` et `a/lot-j-geld-sicht-1111`. Vérifié par `git log --no-merges <lot> --not train rev-zeitbefund rev-abwesenheit -- src/modules/{zeitbefund,abwesenheit}` : ces fichiers n'y figurent que parce que les lots ont FUSIONNÉ cette branche (wagon 4.2, fusion 36a09b04f). Les seuls changements propres à un lot dans mes dossiers sont cinq bancs du Lot C (e956ea8ee, 9a26aa6b3) :
+`abwesenheit/__tests__/agenten-szenario-s25-…`, `…s36-die-tuer-liest-vor-dem-schreiben`, `…s36-ein-tag-zaehlt-nie-zweimal`, `audit1011-genehmigen-fragt-mit-rest`, `zeitbefund/__tests__/r33-umbenennen-…`.
+→ Ces cinq bancs ne sont pas touchés avant le VERDICT du Lot C ; les sources du module restent ouvertes au propriétaire (raison : la règle protège le travail du lot, pas la copie de mon propre travail qu'il transporte).
+
+### Bancs (après fusion du train, tête f618cfbaa5)
+- `npx vitest run src/modules/zeitbefund src/modules/abwesenheit src/__tests__/mod-zeitbefund-1111 --maxWorkers=4` → **0** (91 fichiers, 923 tests).
+- Tous les bancs qui lisent `modules/zeitbefund` ou `zeitbefundRepository` (92 fichiers) → **0** (1174 tests).
+- `npx eslint src/modules/zeitbefund src/modules/abwesenheit src/__tests__/mod-zeitbefund-1111` → **0** (0 erreur ; 1 avertissement `exhaustive-deps` dans abwesenheit/AbwesenheitWaechter.jsx:76, suivi sur la branche abwesenheit).
+- `npm run build` → **0**, 133 fichiers dans `dist/assets`.
+- Invariants : App.jsx 22520, styles.js 21440, roles.js 1901.
+
+### Migrations
+Aucune (plage M1.c-zeit 20261111413000–413399 non utilisée).
+
+### POINT D'ARRÊT
+Wagon 1 rendu à A (tête f618cfbaa5). Suite : revue en profondeur (fonction, serveur, lenteur, collisions, CSS 390/820/1440) de ce qui n'a pas été fait ; fautes routées non envoyées avant l'arrêt de l'autre compte : P022-1, P022-3, P021-F6 (part module), P052-1…3.
