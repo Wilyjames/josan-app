@@ -82,3 +82,9 @@ Serveur : inventaire, mouvements, pleins, véhicules sont des blobs app_state (s
 - `verw-l-01-app-state-updated-at-index.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
 - `verw-l-02-dokumentation-wochen-einzeln.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `verw-l-05-material-traeger-je-position.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+
+## Rejeu au EXPRESS 31d en prod (@eadc4e6a19) — par le chef M2.chef-profils, 12:51Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 3, verts : 0, bancs cassés : 0.
+- `verw-l-01-app-state-updated-at-index.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
+- `verw-l-02-dokumentation-wochen-einzeln.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `verw-l-05-material-traeger-je-position.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
