@@ -20,3 +20,13 @@ Aucune.
 
 ## POINT D'ARRÊT
 Wagon rendu à A (train fusionné, vert). Suite : revue en profondeur (collisions : double envoi, hors ligne ; CSS 390/820/1440) — pas encore commencée.
+
+## Écart §7 signalé
+Le commit RAPPORT de la reprise (tête poussée à 03:55Z) porte une ligne Co-Authored-By avec un nom de modèle. Déjà poussé : laissé (aucun force-push). Plus aucun commit neuf ne la porte.
+
+## Fautes reçues par le bus, NON traitées à 09:10Z (11.11)
+- Vidéo V-26 (M1.r17b) : `ma-einreichen/MaC2Einreichen.jsx:244` — Krankmeldung, dernier paragraphe coupé derrière le pied fixe (padding-bottom = hauteur du pied, ma-c2-host.css:29/36).
+- PR-ma-f-03 (M2.p-ma-f, MAJEUR) : le Retour ne ferme pas la feuille `MaC2EinreichenBlatt.jsx` (outil `src/modules/maB3/rueckTaste.js`).
+
+## POINT D'ARRÊT (mis à jour 09:10Z)
+Wagon rendu à A @e5814ebb6b (bus 20261111T035606Z-…-ocm0), pas encore de VERDICT. Suite : V-26, PR-ma-f-03, revue en profondeur.
