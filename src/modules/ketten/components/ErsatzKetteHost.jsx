@@ -46,8 +46,8 @@ async function ersatzKennung(name, maIdVon) {
   if (genannt) return String(genannt);
   try {
     const sd = await sGet("app:stammdaten", null);
-    const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && gleicherName(m.name, name));
-    return (ma && ma.id) || "";
+    const ids = [...new Set(((sd && sd.mitarbeiter) || []).filter((m) => m && m.id && gleicherName(m.name, name)).map((m) => String(m.id)))];
+    return ids.length === 1 ? ids[0] : "";   // revue : deux homonymes = « nicht eindeutig », jamais le premier venu
   } catch (e) { console.warn("[kette] Stammdaten nicht gelesen", e); return ""; }
 }
 
@@ -186,14 +186,14 @@ export default function ErsatzKetteHost({
   //  second (les clefs d execution sont idempotentes), mais l ecran ne le
   //  retenait pas, et l utilisateur voyait passer un refus pour un geste qu il
   //  croyait unique. Un seul geste a la fois, et le bouton le dit par `busy`.
-  const [laeuft, setLaeuft] = useState(false);
+  const [laeuft, setLaeuft] = useState(false); const [verrou] = useState(() => ({ an: false })); // rev-ketten : `laeuft` ne change qu'au rendu SUIVANT ; deux taps du même rendu passaient tous deux
   const mitVerrou = (fn) => (fn ? async (...a) => {
-    if (laeuft) return false;
-    setLaeuft(true);
+    if (laeuft || verrou.an) return false;
+    verrou.an = true; setLaeuft(true);
     // Une exception de la porte se DIT (refus nommé) : jamais un `finally` muet.
     try { return await fn(...a); }
     catch (e) { return sag({ refus: { code: "tor_fehler", text: String((e && e.message) || e) } }); }
-    finally { setLaeuft(false); }
+    finally { verrou.an = false; setLaeuft(false); }
   } : null);
 
   // Rend `true` si le geste est passé, `false` sur un refus (la boîte du geste
@@ -242,8 +242,8 @@ export default function ErsatzKetteHost({
         onJa={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole }))) : null}
         onSchrittAusfuehren={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
           ketteId: id, schritt: code, von, drole, woche, darfEingeplant }))) : null}
-        onSchrittZurueckziehen={id ? mitVerrou(async (code) => nachGeste(await kettenRepository.schrittZurueckziehen({
-          ketteId: id, schritt: code, grund: tt("Zurückgezogen"), von, drole, woche }))) : null}
+        onSchrittZurueckziehen={id ? mitVerrou(async (code, grund) => nachGeste(await kettenRepository.schrittZurueckziehen({
+          ketteId: id, schritt: code, grund: String(grund == null ? "" : grund).trim(), von, drole, woche }))) : null}
       />
     </div>
   );

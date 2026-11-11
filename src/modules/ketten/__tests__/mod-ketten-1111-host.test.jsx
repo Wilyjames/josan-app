@@ -260,7 +260,8 @@ describe("mod-ketten ② un échec de porte se dit", () => {
     w.blocks[0].pers[0].perDay[4].abgerechnet = "Lena Beispiel";
     p.lage.woche = w;
     toasts = [];
-    const ok = await p.geste("onSchrittZurueckziehen", "plan_ersetzen");
+    // Revue 11.11 (D-2) : le retour porte désormais le motif SAISI (obligatoire).
+    const ok = await p.geste("onSchrittZurueckziehen", "plan_ersetzen", "Fehlbuchung im Plan");
     expect(ok, "le geste n'est pas passé").toBe(false);
     const t = p.jetzt();
     expect(refusZeile(t), "aucune ligne de refus : le bouton semblait sans effet").toBeTruthy();

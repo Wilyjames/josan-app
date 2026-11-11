@@ -23,7 +23,7 @@ import { betragZahl,
   // nicht mehr hier, sondern im Rechte-Schirm — `logic.js` stellt dieselbe
   // Frage wie der Knopf am Schirm, und sie allein nennt die Schlüssel.
   antragEntscheider, antragGlockenEmpfaenger, antragGlockenId, antragGlockenIds,
-  kreisGlockenId, kreisGlockenIds, checkinPlanName, checkinWort } from "./logic.js";
+  kreisGlockenId, kreisGlockenIds, checkinPlanName, checkinWort, altTauschVorschuss } from "./logic.js";
 // 04.09.2026 — les portes de RETOUR (voir plus bas). Le droit se lit dans la
 // matrice de la maison, jamais dans une liste recopiée ; le verrou du mois de
 // paie refuse de défaire une coupe dans un mois arrêté.
@@ -1860,4 +1860,11 @@ export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
 
   sSet(SONSTIGE_KEY, { antraege, checkins });
   try { queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] }); } catch { /* hors React */ }
+}
+
+/** P095-Q1 (11.11.2026) — lit les anciens Tausch/Vorschuss de state:antraege pour ce profil. N'écrit RIEN ;
+ *  une lecture ratée ou une clef illisible rend une liste vide (la section reste simplement absente). */
+export async function altTauschVorschussLesen(drole) {
+  try { return altTauschVorschuss(await sGet("state:antraege", []), drole); }
+  catch { return []; }
 }

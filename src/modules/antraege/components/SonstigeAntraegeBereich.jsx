@@ -14,7 +14,7 @@ import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 — décision de la session (audit § F) : Genehmigen / Ablehnen d'un
 // Antrag est une décision prise pour quelqu'un d'autre. Elle se demande.
 import { frage } from "../../../lib/frage.js";
-import { useSonstigeAntraege } from "../hooks.js";
+import { useSonstigeAntraege } from "../hooks.js"; import { altTauschVorschussLesen } from "../repository.js";   // P095-Q1
 import { statusLesenFuer, aktuellerStatus, checkinStatusStufe, CHECKIN_STATUS } from "../checkinStatus.js";   // 07.11. ma-checkin-ns (c)
 import {
   ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,
@@ -557,7 +557,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
         </div>
       </section>}
 
-      <StatusHeute mitarbeiter={mitarbeiter} drole={drole} />
+      <StatusHeute mitarbeiter={mitarbeiter} drole={drole} /><AltTauschVorschuss drole={drole} />
 
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🟢")}</span>
@@ -593,4 +593,43 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
       </section>
     </div>
   );
+}
+
+// ============================================================
+//  11.11.2026 · P095-Q1 — LES ANCIENS TAUSCH / VORSCHUSS DE state:antraege.
+//  Écrits par le formulaire d'avant le module (12.–18.07.2026), exclus de la
+//  liste héritée, absents de state:sonstige_antraege : ils n'apparaissaient
+//  nulle part. On les MONTRE, en lecture seule — aucun bouton, aucune écriture.
+// ============================================================
+/** La liste rendue (pure) : qui, quoi, quand, quel état ; le montant seulement pour qui le lit. */
+export function AltTauschVorschussListe({ liste = [], drole }) {
+  if (!liste.length) return null;
+  return (
+    <section className="sec" data-anker="antraege-alt-tausch-vorschuss">
+      <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
+        <span className="sec-t">{tt("ÄLTERE TAUSCH- UND VORSCHUSS-ANTRÄGE")} ({liste.length})</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Nur zur Ansicht — vor der Umstellung gestellt, hier wird nichts entschieden.")}</div>
+        <div className="kf-liste">
+          {liste.map((a) => (
+            <div key={a.id} className="kf-item" data-id={a.id}>
+              <div className="kf-item-h"><b className="kf-item-t">{typInfo(a.typ).ic} {tt(typInfo(a.typ).label)} · {a.name || "—"}</b>
+                <span className="grow" /><span className={"kf-chip " + statusInfo(a.status).farbe} data-status={statusInfo(a.status).key}>{tt(statusInfo(a.status).label)}</span></div>
+              <div className="fns">{tagLbl(a.erstellt)}{a.typ === "vorschuss" && a.betrag !== "" && vorschussBetragSichtbar(drole) && a.betrag != null ? " · " + euro(a.betrag) : ""}{clean(a.detail || a.grund) ? " · " + clean(a.detail || a.grund) : ""}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+/** Le conteneur : une lecture à l'ouverture, rien si elle échoue ou si la liste est vide. */
+function AltTauschVorschuss({ drole }) {
+  const [liste, setListe] = useState([]);
+  useEffect(() => {
+    let lebt = true;
+    altTauschVorschussLesen(drole).then((l) => { if (lebt) setListe(l || []); }, () => {});
+    return () => { lebt = false; };
+  }, [drole]);
+  return <AltTauschVorschussListe liste={liste} drole={drole} />;
 }

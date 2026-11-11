@@ -221,3 +221,69 @@ export const FEHLER_WORT = Object.freeze({
  *  table le connaît, sinon le texte que la porte a rendu, sinon le code nu
  *  (laid et honnête). Vide quand il n'y a rien à dire. */
 export const fehlerText = (f) => (f && (FEHLER_WORT[f.code] || f.text || f.code)) || "";
+
+// ============================================================
+//  11.11.2026 · REVUE DU DOMAINE (D-3) — PLUS AUCUN NOM TECHNIQUE À L'ÉCRAN.
+//  La porte, le domaine, le motif d'exclusion et la précondition d'une étape
+//  sont des CODES de la logique (`planungRepository.writeWeekZusammengefuehrt`,
+//  `plan`, `dokument`, `plan_geschrieben`). L'écran les peignait tels quels.
+//  Le code reste dans les données ; l'écran dit son mot. Un code que ces
+//  tables ne connaissent pas reste affiché nu (laid et honnête, comme `wort`).
+// ============================================================
+export const TUER_WORT = Object.freeze({
+  "planungRepository.writeWeekZusammengefuehrt": "Wochenplan speichern",
+  "notificationsRepository.sende": "Nachricht an eine Person",
+  "notificationsRepository.sendeAlle": "Nachricht an mehrere Personen",
+  "dokumentAblage.nachfuehren": "Dokumentablage nachführen",
+  "dokumentAblage.versenden": "Dokument versenden",
+  "todoRepository.todoSpeichern": "Aufgabe anlegen",
+  "unterkunftRepository.zuordnen / fahrgemeinschaft": "Unterkunft und Fahrgemeinschaft zuordnen",
+  // Les portes CIBLES des chaînes à tâches (`zielTor`) qui portent un nom de
+  // code ; celles qui nomment déjà un écran (« Akte », « Datencenter »…) passent.
+  "materialRepository.rueckgabe": "Material zurückgeben",
+  unterkunftRepository: "Unterkunft",
+  "unterkunftRepository.kandidatHinzufuegen": "Unterkunft: Person vormerken",
+  verwaltungRepository: "Verwaltung",
+  "verwaltungRepository · Dokumente & Scheine": "Verwaltung · Dokumente & Scheine",
+  "verwaltungRepository.schulungSpeichern": "Verwaltung: Schulung eintragen",
+  "admin-accounts (darfMitarbeiterEinladen)": "Zugänge: Mitarbeiter einladen",
+  "lib/audit/probe.js#auditProbe": "Audit-Probe",
+  "lib/dokument/nachweisPaket.js#nachweisPaketErstellen": "Nachweispaket erstellen",
+  "lib/zwilling/machbarkeit.js#machbarkeit": "Machbarkeit prüfen",
+  "modules/verwaltung/logic.js#maPlanbar": "Planbarkeit der Person prüfen",
+});
+export const BEREICH_WORT = Object.freeze({
+  plan: "Wochenplan", meldungen: "Nachrichten", dateien: "Dateien",
+  koordination: "Koordination", "dokument-senden": "Dokumentversand", kette: "Handlungsketten",
+});
+// Les motifs de la porte de planification : LES MÊMES mots que la ligne
+// « Gesperrt » du Wochenplan (App.jsx, CODE_WORT, S35 — aucun libellé neuf).
+export const GESPERRT_WORT = Object.freeze({
+  dokument: "Dokument", abwesend: "abwesend", schulung: "Schulung",
+  nicht_verfuegbar: "nicht verfügbar", unbekannt: "nicht bekannt", kein_datum: "Bitte Datum wählen.",
+});
+export const VORBEDINGUNG_WORT = Object.freeze({
+  abwesenheit_belegt: "Abwesenheit belegt",
+  ersatz_planbar: "Ersatz planbar",
+  plan_basis_frisch: "Wochenplan seit dem Ja unverändert",
+  plan_geschrieben: "Ersatz im Wochenplan eingetragen",
+  kundenregel_geprueft: "Kundenregel geprüft",
+});
+
+// ============================================================
+//  11.11.2026 · REVUE (D-2, TRANCHÉ) — « ZURÜCKZIEHEN » DEMANDE SON OUI ET SON MOTIF,
+//  comme « Kette abbrechen » : le retour réécrit le Wochenplan ou rappelle
+//  une demande ; un tap égaré ne doit plus le faire, et le Verlauf garde le
+//  vrai motif au lieu du mot fixe « Zurückgezogen ».
+// ============================================================
+export const ZURUECK_WORT = Object.freeze({
+  frage: "Diesen erledigten Schritt wirklich zurückziehen? Was er geschrieben hat, wird zurückgenommen; der Schritt wartet danach wieder auf sein Ja.",
+  grund: "Grund der Rücknahme (Pflicht)",
+  grundFehlt: "Ohne Grund wird nichts zurückgenommen.",
+  ja: "Ja, zurückziehen",
+});
+
+// 11.11.2026 · revue (D-1, TRANCHÉ) : une chaîne interrompue le reste (son
+// identifiant est celui de sa Schicht ou de son Akte) ; l'écran le DIT, et
+// dit où finir le travail, au lieu de laisser croire à un oubli de bouton.
+export const ABGEBROCHEN_WEITER = "Eine abgebrochene Kette wird nicht wieder geöffnet. Was noch fehlt, bitte direkt im zuständigen Bereich erledigen, zum Beispiel im Wochenplan.";

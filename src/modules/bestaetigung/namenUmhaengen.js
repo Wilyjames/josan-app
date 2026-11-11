@@ -6,10 +6,10 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { karteUmhaengen } from "../../lib/bugs947/umbenennen.js";
-import { CONF2_KEY } from "./repository.js";
+import { CONF2_KEY, RUECK_KEY } from "./repository.js";
 
 async function spure(e) {
   try { const lauf = logEreignis({ domaene: "bestaetigung", ...e }); await ohneWarten(lauf); }
@@ -24,8 +24,20 @@ async function spure(e) {
 //  avec elles. Même règle que les trois autres cartes : recopie sous la clef
 //  neuve, l'ancienne reste, rien n'est écrasé. Dans la file de `conf2`.
 // ============================================================
+// revue 11.11 (A1) : les retours EN ATTENTE (st « offen ») nomment l'homme par `name` ; `validieren` l'apparie aux cellules
+// (`gleicherName`) — après un renommage, plus aucune cellule ne porte l'ancien nom et « 0 Schichten übernommen ».
+// Seuls les retours ouverts changent de nom (l'ancien reste dans `name_vorher`) ; un retour décidé est un dossier clos.
+async function offeneRueckUmhaengen(alt, neu) {
+  const n = clean(neu); if (!n || !clean(alt) || gleicherName(alt, neu)) return 0;
+  const liste = await sGet(RUECK_KEY, []); if (!Array.isArray(liste)) return 0;
+  let zahl = 0;
+  const neuListe = liste.map((x) => { if (!x || x.st !== "offen" || !gleicherName(x.name, alt)) return x; zahl++; return { ...x, name: n, name_vorher: x.name }; });
+  if (zahl) await sSet(RUECK_KEY, neuListe);
+  return zahl;
+}
 const _bestaetigungNamenRoh = {
   async umhaengen(alt, neu) {
+    await offeneRueckUmhaengen(alt, neu);   // revue 11.11 (A1) : un retour WhatsApp/téléphone encore « offen » suit le nom — sinon sa validation n'applique aucune Schicht
     const conf2 = await sGet(CONF2_KEY, {});
     const r = karteUmhaengen(conf2, alt, neu);
     if (!r.zahl) return 0;   // rejouée : rien à recopier, rien n'est écrit ni tracé
