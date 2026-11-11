@@ -203,7 +203,7 @@ export function lageMitarbeiter({
     // oben schon gelesen hat (die erste ab heute), für die Begrüßung. Nichts
     // Neues gelesen ; ohne Plan `null` (die Seite sagt dann nichts).
     naechste: (() => {
-      const e = planGelesen ? schichten.find((x) => schichtTag(x) >= heute) : null;
+      const e = planGelesen ? schichten.find((x) => schichtTag(x) >= heute || (schichtZeiten(x).ende && new Date(schichtZeiten(x).ende) > now)) : null;   // P001-2 : la Schicht de nuit d'hier qui court encore reste « la » Schicht jusqu'à sa fin
       return e ? { baustelle: txt(e.baustelle) || null, tag: schichtTag(e), uhrzeit: txt(e.uhrzeit) || null, ...schichtZeiten(e) } : null;
     })(),
     // 03.11.2026 (design/lage-real) : seine Schichten der nächsten sieben Tage,
