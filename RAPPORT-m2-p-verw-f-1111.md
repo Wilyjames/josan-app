@@ -126,3 +126,7 @@ Une règle de styles.js, d'App.jsx ou de src/lib est GLOBALE. Avant tout RENDU v
 ## Rejeu au TRAIN 32b EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@59df7dbdb8) — par le chef M2.chef-profils, 18:58Z
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 1, bancs cassés : 0.
 - `verw-f-01-champs-sous-16px-telephone.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 9 passed (9)
+
+## Rejeu au TRAIN 32c EN PROD + 37 EIN — interrupteurs EIN au banc : 37 clés (@145305cc56) — par le chef M2.chef-profils, 19:23Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 0, verts : 1, bancs cassés : 0.
+- `verw-f-01-champs-sous-16px-telephone.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 9 passed (9)
