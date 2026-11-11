@@ -30,3 +30,9 @@ TRAIN 30 EN PROD @b8f4157fed (origin/coord/train-ecrans-5, INFO de A 09:16Z). A.
 
 ## Fautes routées (n° distincts, 09:25Z)
 gf : F 3 · L 4 · C 16 — verw : F 1 · L 5 · C 10 — off : F 4 · L 4 · C 2 — total 49. Doublons : gf-f-01/03, verw-f-01 = PR-tl-f-01/02 ; verw-l-01 = gf-l-03. VERDICT reçus : 0. Corrections annoncées (train 31) : PR-tl-f-01/02 (donc gf-f-01/03, verw-f-01), PR-off-f-02.
+
+## 10:12Z — M2.chef-profils (fusion des chefs a et b, ordre de M2 sur ordre de Wilfrid du 09:50Z)
+- M2.chef-profils-a archivée (relève : origin/m2/chef-profils-a-1111 @ee96b44def). Ses 12 adresses (p-ma, p-tl, p-dispo, p-lohn × f/l/c) sont rejouées par CE chef à chaque train.
+- Train 30 rejoué : p-gf-c @da72f6c3bc (16 rouges), p-verw-c @e87425c700 (10 rouges), p-off-f @cc8b721fd (tout rouge), p-lohn-c @750038c094 (train 30 + 30b : 1 rouge) — 0 faute corrigée.
+- p-off-f archivée 09:30Z. Seule vivante : M2.p-gf-f / M2.p-verw-f → session_01CJuqpkuJDVARRMdnpqTZ2k (Opus 5).
+- Outil de rejeu : scratchpad du chef, rejeu.sh (merge de la tête du train, vitest .rouge, verdict au RAPPORT, push).
