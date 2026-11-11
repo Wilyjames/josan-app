@@ -132,7 +132,7 @@ Essai local : base du train 30 fusionné (@7e8b6d789), les 25 jouées DEUX fois,
 
 ## POINT D'ARRÊT (11.11 ~09:16Z)
 L'ordre d'arrêt de 09:11Z venait d'un chef en doublon (archivé par M2) : annulé par M2. Je reste au poste.
-- Wagon 1 (426000, AUS) chez A ; wagon 2 (426100) au chef. Pour 426100 : je recommande de ne pas la fondre (doublon de 427100 de s-edge).
+- Wagon 1 (426000, AUS) chez A. Wagon 2 : le chef a tranché (09:16Z) — A prend 427100 (s-edge) et NE fond PAS 426100 ni son banc `read-from-schalter`.
 - Train 30 fusionné, banc `m2-s-realtime` : 23 tests, code 0.
 - Relecture croisée refaite sur 23 fichiers : une faute chez s-flotte (422000 non rejouable), INFO envoyée.
 - File vide. En attente : VERDICT des deux wagons, 3 comptages de A. Ouvert : S-RT-08 (mineure), S-RT-07 (chez s-droits).
