@@ -124,5 +124,18 @@ P072-2 → A.l-f19 · P075-1 → M1.r29a · P042-1/3/4/5, P044-2/3/4 → M1.r29a
 - Delta depuis b8f4157fe : hotfix Team CSS 6d5f61e32 (styles/team.js:1161) + 1ec0d6070 (styles.js:12680) + artefacts. Recherche dans docs/PREUVES-1111/ de v01–v17 (hash, u-styles-hotfix, styles/team.js, styles.js:126xx) : AUCUNE faute concernée → aucun rejeu, compte inchangé (471 / 359 / 48 / 0 / 312 / 101 / 12).
 - M2.v18 : merge de fddbebab1 demandé.
 
+## Parcours 086–100 (M2.v18 neuve, Opus 5, m2/v18-1111 @29477782b6, contient fddbebab1e) — jugés sur 2a8b95bc09 puis delta 30 + 30b rejoué en entier : aucun verdict ne change
+| tranche | fautes | dites corrigées | PROUVÉES | ROUVERTES | pas dans ce train | sans banc (écrit) | ouvertes | décisions |
+|---|---|---|---|---|---|---|---|---|
+| 086–100 (v18) | 80 | 60 | 6 (+1 moitié) | 6 (3 strictes : P100-09, P100-10, part chunkFehler de P100-06 ; 3 « la correction ne couvre pas le cas » : 088-1, P100-05, P095-F4) | 51 | 1 (P096-04) | 17 (+2 parts) | 3 |
+- PROUVÉES : P091-1 (BLOQUANT), P092-1, P092-2, P095-F5, P099-01, P100-02, + part bloquante de P100-06.
+- P096-04 (BLOQUANTE) : OUVERTE, présente sur fddbebab1e (banc neuf p096-04-erstschreiben-part-rueckfall.rouge.test.js, code 1) ; aucun correctif nulle part ; RENDU à A.l-supakv (id 20261111T093502Z-M2_v18-A_l-supakv-3mue).
+- 6 ÉCARTS DE WAGON (correction hors du wagon déclaré ou branche sans wagon) : corr-g3-divers b4ce052e16 hors 17aab2113b (P094-03/04/05) · rev-statistik 970706d35 hors b566f39087 (P098-8, P098-4/07) · lot-k 762f61378 + 0fe48b43f hors 9d7684a035 (P098-1 PAIE, P098-6) · corr-verwaltung SANS WAGON, 0fc35729b au-delà de sa tête (8 fautes du 096) · rev-lib SANS WAGON, 50c7f2a8f7 (P100-07 BLOQUANT, vert sur la branche) · rev-unterkunft SANS WAGON (P099-06). Propriétaires prévenus par v18 ; remonté à A.file par le chef.
+
+## COMPTE TOTAL 100 PARCOURS, tête de prod fddbebab1e (express 30b), 10:10Z
+| fautes | dites corrigées | PROUVÉES | ROUVERTES | pas dans ce train | ouvertes | décisions |
+|---|---|---|---|---|---|---|
+| 551 | 419 | 54 | 6 | 363 | 118 | 15 |
+
 ## POINT D'ARRÊT
-11.11 09:15Z — chef neuf (relève : RELEVE-M2.chef-preuves.md). 85 parcours jugés sur 2a8b95bc09 : 471 fautes / 359 dites corrigées / 48 PROUVÉES / 0 ROUVERTE / 312 pas dans ce train / 101 ouvertes / 12 décisions. Anciennes fenêtres v02–v20 : 12 archivées, 7 (v02, v03, v06, v08, v09, v11, v16) à archiver par M2 (refus du garde-fou). Vivante : M2.v18 neuve (Opus 5, session_01CJuqpkQJSgG4UPKHuTiwN6, m2/v18-1111) sur 086–100 puis P096-04. Train 30 (b8f4157fed) : delta fait 09:23Z, rien ne change. Express 30b (fddbebab1) : delta fait 09:35Z, rien ne change. Prochain pas : train 31 (visé 10:30Z), rejeu du delta.
+11.11 10:10Z — 100 parcours jugés sur la tête de prod fddbebab1e (train 30 + express 30b). Tout poussé (chef @ce commit, v18 @29477782b6). Vivantes : chef + M2.v18 (attend le train 31). Prochain pas : train 31 (visé 10:30Z) → delta 001–085 par le chef, 086–100 par v18 ; suivre les 6 écarts de wagon.
