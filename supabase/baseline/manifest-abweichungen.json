@@ -43,6 +43,14 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111429000": [
+      "funktion:app_state_key_unveraenderlich()",
+      "funktion:app_state_key_unveraenderlich_ein()",
+      "koerper:app_state_key_unveraenderlich()",
+      "koerper:app_state_key_unveraenderlich_ein()",
+      "trigger:app_state.trg_000_app_state_key_unveraenderlich",
+      "trigger:dokumente_wache_probe.probe_trg_000_app_state_key_unveraenderlich"
     ]
   }
 }
