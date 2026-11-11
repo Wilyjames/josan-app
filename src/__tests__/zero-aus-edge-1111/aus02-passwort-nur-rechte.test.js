@@ -3,12 +3,13 @@
 //  mot de passe sur le compte d'une autre GF / du Lohn et se connecte à sa place.
 //  Interrupteur app_config read_from["admin.passwort_nur_rechte"] :
 //   · AUS (ou illisible) : comportement d'aujourd'hui, mot pour mot ;
-//   · EIN : compte Disposition confirmé → rechte.write exigé (403 lisible) ;
-//           Mitarbeiter, compte jamais confirmé, Administrator lui-même : comme avant.
+//   · EIN (décision du propriétaire 11.11, ~22:05Z) : compte GF (chefin) ou Lohn
+//           (lohn), confirmé ou non → rechte.write exigé (403 lisible) ; tout
+//           autre compte (Dispo d'un autre profil, Mitarbeiter) : comme avant.
 //  Joue le code LIVRÉ (harnais m2-s-edge). DATEN ERFUNDEN.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { welt, ruf, passwortGesetzt, ADMIN, GF2, LOHN, MA, NEU_DISPO, zaehle } from "./_konten.js";
+import { welt, ruf, passwortGesetzt, ADMIN, GF2, LOHN, MA, NEU_DISPO, VERW, zaehle } from "./_konten.js";
 
 const EIN = { "admin.passwort_nur_rechte": "ein" };
 const setzen = (userId) => ({ action: "resetPassword", userId, newPassword: "Banc-Temp-Passwort-1" });
@@ -39,7 +40,7 @@ describe("AUS-02 · interrupteur EIN", () => {
       expect(r.status).toBe(403);
       const j = await r.json();
       expect(j.grund).toBe("passwort_nur_rechte");
-      expect(j.error).toBe("Das Passwort eines Dispositions-Kontos setzt nur der Administrator.");
+      expect(j.error).toBe("Das Passwort eines Geschäftsführungs- oder Lohn-Kontos setzt nur der Administrator.");
       expect(passwortGesetzt(w)).toBe(0);
       expect(w.journal.map((x) => x[1]).join("\n")).toMatch(/Passwort verweigert/);
     }
@@ -49,10 +50,27 @@ describe("AUS-02 · interrupteur EIN", () => {
     expect((await ruf(w, setzen(MA), "J-GF")).status).toBe(200);
     expect(passwortGesetzt(w)).toBe(1);
   });
-  it("GF → compte Dispo jamais confirmé (invitation en suspens) : 200 (secours d'invitation)", async () => {
+  it("la GF garde la main sur les autres comptes Dispo (Verwaltung confirmée, Teamleiter en suspens) : 200", async () => {
+    for (const ziel of [VERW, NEU_DISPO]) {
+      const w = welt({ schalter: EIN });
+      expect((await ruf(w, setzen(ziel), "J-GF")).status).toBe(200);
+      expect(passwortGesetzt(w)).toBe(1);
+    }
+  });
+  it("GF → compte GF ou Lohn jamais confirmé (invitation en suspens) : 403 aussi, rien écrit", async () => {
+    for (const ziel of [GF2, LOHN]) {
+      const w = welt({ schalter: EIN });
+      const a = w.auth.find((x) => x.id === ziel); a.email_confirmed_at = null; a.last_sign_in_at = null;
+      const r = await ruf(w, setzen(ziel), "J-GF");
+      expect(r.status).toBe(403);
+      expect(passwortGesetzt(w)).toBe(0);
+    }
+  });
+  it("profil multiple : un compte qui porte lohn dans droles (drole autre) est protégé", async () => {
     const w = welt({ schalter: EIN });
-    expect((await ruf(w, setzen(NEU_DISPO), "J-GF")).status).toBe(200);
-    expect(passwortGesetzt(w)).toBe(1);
+    const v = w.profiles.find((x) => x.id === VERW); v.droles = ["verwaltung", "lohn"];
+    expect((await ruf(w, setzen(VERW), "J-GF")).status).toBe(403);
+    expect(passwortGesetzt(w)).toBe(0);
   });
   it("Administrator (rechte.write) → GF / Lohn : 200", async () => {
     for (const ziel of [GF2, LOHN]) {

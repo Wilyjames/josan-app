@@ -237,22 +237,27 @@ export function rohImProtokoll(wo: string, fehler: unknown): void {
 // ---- zero-aus:passwort — AUS-02 (audit serveur 11.11.2026). Pur : le banc
 //  src/__tests__/zero-aus-edge-1111/ le joue. La garde A1 ne protège que les
 //  comptes master : avec `sonder.vollzugriff` (Geschäftsführung) on posait un
-//  mot de passe de son choix sur le compte d'une autre GF, du Lohn, de la
-//  Verwaltung… et on se connectait à sa place. Derrière l'interrupteur
-//  app_config read_from["admin.passwort_nur_rechte"] = "ein" : le mot de passe
-//  TEMPORAIRE d'un compte Disposition DÉJÀ CONFIRMÉ exige `rechte.write`.
-//  Compte Mitarbeiter, compte jamais confirmé (invitation en suspens), ou
-//  interrupteur AUS / illisible : comme avant, mot pour mot. Le lien par
-//  e-mail (sans newPassword) part à la boîte du titulaire : inchangé.
+//  mot de passe de son choix sur le compte d'une autre GF ou du Lohn, et on se
+//  connectait à sa place. DÉCISION DU PROPRIÉTAIRE (11.11.2026, ~22:05Z) :
+//  seul l'Administrateur pose le mot de passe d'un compte GF (chefin) ou Lohn
+//  (lohn) ; la GF garde la main sur tous les autres comptes.
+//  Derrière l'interrupteur app_config read_from["admin.passwort_nur_rechte"] =
+//  "ein" : un compte qui PORTE chefin ou lohn (drole ou droles), confirmé ou non
+//  (une invitation en suspens se détourne aussi), exige `rechte.write`.
+//  Tout autre compte (Dispo d'un autre profil, Mitarbeiter), ou interrupteur
+//  AUS / illisible : comme avant, mot pour mot. Le lien par e-mail (sans
+//  newPassword) part à la boîte du titulaire : inchangé.
 export const PASSWORT_SCHALTER = "admin.passwort_nur_rechte";
-export function passwortTor({ schalterEin, zielDispo, zielBestaetigt, darfRechte }:
-  { schalterEin: boolean; zielDispo: boolean; zielBestaetigt: boolean; darfRechte: boolean }): "ok" | "403" {
-  if (!schalterEin || !zielDispo || !zielBestaetigt) return "ok";
+export const PASSWORT_NUR_ADMIN_ROLLEN = ["chefin", "lohn"];
+export function passwortTor({ schalterEin, zielGeschuetzt, darfRechte }:
+  { schalterEin: boolean; zielGeschuetzt: boolean; darfRechte: boolean }): "ok" | "403" {
+  if (!schalterEin || !zielGeschuetzt) return "ok";
   return darfRechte ? "ok" : "403";
 }
-export function traegtDispoProfil(z: { role?: unknown; drole?: unknown; droles?: unknown } | null | undefined): boolean {
+export function traegtGeschuetztesProfil(z: { drole?: unknown; droles?: unknown } | null | undefined): boolean {
   if (!z) return false;
-  return z.role === "disposition" || !!z.drole || (Array.isArray(z.droles) && z.droles.some(Boolean));
+  const rollen = [z.drole, ...(Array.isArray(z.droles) ? z.droles : [])];
+  return rollen.some((r) => typeof r === "string" && PASSWORT_NUR_ADMIN_ROLLEN.includes(r));
 }
 // ---- /zero-aus:passwort
 
@@ -921,25 +926,20 @@ const behandeln = async (req: Request): Promise<Response> => {
         // Ce chemin administrateur sert aussi de secours lorsqu'un serveur destinataire
         // bloque l'invitation : le compte devient alors immédiatement utilisable.
         // AUS-02 (zero-aus:passwort) : l'interrupteur est lu à chaque appel ;
-        // une lecture qui échoue = AUS (comme avant). Un compte Auth illisible
-        // compte comme confirmé (refus plutôt que repli ouvert).
+        // une lecture qui échoue = AUS (comme avant).
         let schalterEin = false;
         try {
           const { data: cfg } = await admin.from("app_config").select("value").eq("key", "read_from").maybeSingle();
           schalterEin = (cfg?.value as Record<string, unknown> | null)?.[PASSWORT_SCHALTER] === "ein";
         } catch { /* AUS : wie bisher */ }
         if (schalterEin) {
-          const { data: zp } = await admin.from("profiles").select("role,drole,droles").eq("id", userId).maybeSingle();
-          const zielDispo = traegtDispoProfil(zp);
-          let zielBestaetigt = false;
-          if (zielDispo) {
-            const { data: au } = await admin.auth.admin.getUserById(userId);
-            zielBestaetigt = !au?.user || !!au.user.email_confirmed_at || !!au.user.last_sign_in_at;
-          }
-          const darfRechte = zielDispo && zielBestaetigt ? await rechtFuer("rechte.write", meineRollen.includes("master")) : false;
-          if (passwortTor({ schalterEin, zielDispo, zielBestaetigt, darfRechte }) !== "ok") {
+          // Une fiche illisible compte comme protégée (refus plutôt que repli ouvert).
+          const { data: zp, error: zpErr } = await admin.from("profiles").select("drole,droles").eq("id", userId).maybeSingle();
+          const zielGeschuetzt = !!zpErr || traegtGeschuetztesProfil(zp);
+          const darfRechte = zielGeschuetzt ? await rechtFuer("rechte.write", meineRollen.includes("master")) : false;
+          if (passwortTor({ schalterEin, zielGeschuetzt, darfRechte }) !== "ok") {
             console.warn("admin-accounts: Passwort verweigert", { uid: u.user.id, ziel: userId, grund: "passwort_nur_rechte" });
-            return json({ error: "Das Passwort eines Dispositions-Kontos setzt nur der Administrator.", grund: "passwort_nur_rechte" }, 403);
+            return json({ error: "Das Passwort eines Geschäftsführungs- oder Lohn-Kontos setzt nur der Administrator.", grund: "passwort_nur_rechte" }, 403);
           }
         }
         const { error } = await admin.auth.admin.updateUserById(userId, {
