@@ -31,6 +31,11 @@ const OHNE_GESTE = [
   "/src/modules/gemeinsam/ZentraleBand.jsx",
   "/src/modules/dispoteam/components/DispoTeamLeiste.jsx",
 ];
+/** C1c · ce que le DÉMARRAGE précharge de lui-même (mes fichiers de src/lib). Même règle :
+ *  un module que personne n'a demandé ne doit pas tirer `geteilt-spaet` derrière lui.
+ *  MESURÉ : préchargé, `KraftstoffLeitstand` (34 Ko gz) tirait 400 Ko gz (geteilt-spaet 380
+ *  + vendor 20). Dans la Hülle, son partagé coûte 11 Ko gz à `geteilt`, une fois pour toutes. */
+const VORGELADEN = ["/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"];
 
 // ---------- ① la règle, sur un graphe à la forme de l'app ----------
 //  entrée --dyn--> App --dyn--> ZentraleBand --stat--> partage <--stat-- écran à la demande
@@ -40,6 +45,7 @@ const G = {
   "/src/legacy/App.jsx": { importedIds: [], dynamicallyImportedIds: OHNE_GESTE.concat(["/src/screens/AufGeste.jsx"]) },
   "/src/modules/gemeinsam/ZentraleBand.jsx": { importedIds: ["/src/lib/partage.js"], dynamicallyImportedIds: [] },
   "/src/modules/dispoteam/components/DispoTeamLeiste.jsx": { importedIds: ["/src/lib/partage.js"], dynamicallyImportedIds: [] },
+  "/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": { importedIds: ["/src/lib/partage.js"], dynamicallyImportedIds: [] },
   "/src/screens/AufGeste.jsx": { importedIds: ["/src/lib/partage.js", "/src/lib/nurAufGeste.js"], dynamicallyImportedIds: [] },
   "/src/lib/partage.js": { importedIds: [], dynamicallyImportedIds: [] },
   "/src/lib/nurAufGeste.js": { importedIds: [], dynamicallyImportedIds: [] },
@@ -48,7 +54,7 @@ const G = {
 describe("C1 · la Hülle du démarrage porte les écrans montés sans geste", () => {
   it("① l'enveloppe statique de ZentraleBand et DispoTeamLeiste est dans la Hülle, celle d'un écran sur geste non", () => {
     const { huelle } = bootPlan(Object.keys(G), (id) => G[id]);
-    for (const m of OHNE_GESTE) {
+    for (const m of OHNE_GESTE.concat(VORGELADEN)) {
       expect(HUELLE_DAZU, `HUELLE_DAZU doit nommer ${m} (monté sans geste, App.jsx)`).toContain(m);
       expect(huelle.has(m), `${m} dans la Hülle`).toBe(true);
     }
@@ -72,11 +78,14 @@ console.log(React.version, C, sb); import("./legacy/App.jsx").then((m) => m.defa
 export default function App() { console.log(CSS, "APP");
   import("../modules/gemeinsam/ZentraleBand.jsx").then((m) => m.band());
   import("../modules/dispoteam/components/DispoTeamLeiste.jsx").then((m) => m.leiste());
-  import("../screens/AufGeste.jsx").then((m) => m.auf()); }`,
+  import("../screens/AufGeste.jsx").then((m) => m.auf());
+  import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx").then((m) => m.leit()); }`,
   // les deux écrans de la coque : rendus sans geste, ils partagent `partage.js` avec un écran sur geste
   "src/modules/gemeinsam/ZentraleBand.jsx": `import { partage } from "../../lib/partage.js"; export const band = () => console.log(partage);`,
   "src/modules/dispoteam/components/DispoTeamLeiste.jsx": `import { partage } from "../../../lib/partage.js"; export const leiste = () => console.log(partage);`,
   "src/screens/AufGeste.jsx": `import { partage } from "../lib/partage.js"; import { nur } from "../lib/nurAufGeste.js"; export const auf = () => console.log(partage, nur);`,
+  // le préchargé (C1c) : même forme que le vrai — il partage `partage.js` avec un écran sur geste
+  "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx": `import { partage } from "../../../lib/partage.js"; export const leit = () => console.log(partage);`,
 };
 const schreiben = () => { for (const [f, t] of Object.entries(BAUM)) { fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true }); fs.writeFileSync(path.join(tmp, f), t); } };
 const gruppen = () => config.build.rolldownOptions.output.codeSplitting.groups;
@@ -104,5 +113,28 @@ describe("C1 · au vrai bundler : le démarrage ne porte pas geteilt-spaet", () 
     // le démarrage = entrée + App + les deux écrans de la coque, statiquement
     const demarrage = statisch([entry.fileName, wo("/src/legacy/App.jsx")].concat(OHNE_GESTE.map((m) => wo(m))).filter(Boolean));
     for (const c of demarrage) expect(c, "le démarrage ne porte aucun chunk « geteilt-spaet »").not.toMatch(/^geteilt-spaet-/);
+  });
+});
+
+describe("C1c · ce que le démarrage précharge de lui-même suit la même règle", () => {
+  it("③ le module que kraftstoffVorladen.js précharge est nommé dans HUELLE_DAZU", async () => {
+    const fs2 = await import("node:fs"); const path2 = await import("node:path");
+    const SRC = fs2.readFileSync(path2.join(REPO, "src/lib/kraftstoffVorladen.js"), "utf8");
+    const m = /import\("\.\.(\/modules\/[^"]+)"\)/.exec(SRC);
+    expect(m, "kraftstoffVorladen.js doit précharger un module de src/modules").toBeTruthy();
+    const ziel = "/src" + m[1];
+    expect(VORGELADEN, "le banc et le fichier parlent du même module").toContain(ziel);
+    expect(HUELLE_DAZU, `HUELLE_DAZU doit nommer ${ziel} (préchargé par le démarrage)`).toContain(ziel);
+  });
+
+  it("④ au vrai bundler : le chunk préchargé n'importe pas `geteilt-spaet`", async () => {
+    const r = await build({ input: path.join(tmp, "src/main.jsx"), cwd: tmp, write: false, logLevel: "silent", plugins: plugins(),
+      output: { dir: path.join(tmp, "out"), codeSplitting: { groups: gruppen() } } });
+    const chunks = r.output.filter((c) => c.type === "chunk");
+    const wo = (fin) => { const c = chunks.find((x) => Object.keys(x.modules).some((mm) => mm.split("\\").join("/").endsWith(fin))); return c ? c.fileName : null; };
+    const by = Object.fromEntries(chunks.map((c) => [c.fileName, c]));
+    const k = wo(VORGELADEN[0]);
+    expect(k, "le module préchargé a son chunk").toBeTruthy();
+    for (const i of (by[k] && by[k].imports) || []) expect(i, "le chunk préchargé n'importe pas geteilt-spaet").not.toMatch(/^geteilt-spaet-/);
   });
 });

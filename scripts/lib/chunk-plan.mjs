@@ -46,6 +46,7 @@ export const HUELLE_DAZU = [
   "/src/lib/dokument/planFolger.js",
   "/src/modules/gemeinsam/ZentraleBand.jsx",
   "/src/modules/dispoteam/components/DispoTeamLeiste.jsx",
+  "/src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
 ];
 /** Stil-Tokens : von `main.jsx` UND `styles.js` gebraucht — im stabilen Chunk, damit `stil` nicht `index` importiert. */
 export const STIL_TOKENS = /\/src\/styles\/tokens\.js$/;

@@ -1,0 +1,2645 @@
+{
+ "wann": "2026-11-11T17:52:38.118Z",
+ "kopf": "c96aae8678",
+ "modell": {
+  "rtt": 150,
+  "bw": 1500000,
+  "verbindungen": 6,
+  "cpu390": 4,
+  "laeufe": 3
+ },
+ "build": {
+  "dateien": [
+   {
+    "f": "geteilt-DRdTI14N.js",
+    "roh": 3659612,
+    "gz": 1163138
+   },
+   {
+    "f": "App-1dFIAy2H.js",
+    "roh": 1456367,
+    "gz": 445617
+   },
+   {
+    "f": "pdf.worker.min-CLrFZWeq.mjs",
+    "roh": 1312452,
+    "gz": 389679
+   },
+   {
+    "f": "geteilt-spaet-BxWPbkgM.js",
+    "roh": 1304091,
+    "gz": 377176
+   },
+   {
+    "f": "stil-NMA5c3OC.js",
+    "roh": 1816047,
+    "gz": 303346
+   },
+   {
+    "f": "lnw-infrago-C1TqNTUE.pdf",
+    "roh": 267226,
+    "gz": 258675
+   },
+   {
+    "f": "exceljs.min-BSnPgFSx.js",
+    "roh": 929905,
+    "gz": 254173
+   },
+   {
+    "f": "seiten-abdeckung-DjfnHkaC.js",
+    "roh": 1684773,
+    "gz": 248888
+   },
+   {
+    "f": "gate-sweep-BgQ80J4m.js",
+    "roh": 3642117,
+    "gz": 237800
+   },
+   {
+    "f": "interne-baustellenkontrolle-xh6xu8hD.pdf",
+    "roh": 231139,
+    "gz": 215971
+   },
+   {
+    "f": "original-D9Sl4SOE.js",
+    "roh": 441902,
+    "gz": 182749
+   },
+   {
+    "f": "excel-BCfpsLCH.js",
+    "roh": 503296,
+    "gz": 163367
+   },
+   {
+    "f": "pdf-CtX9DgxM.js",
+    "roh": 482533,
+    "gz": 144243
+   },
+   {
+    "f": "vendor-start-ujxWFchb.js",
+    "roh": 476340,
+    "gz": 136512
+   },
+   {
+    "f": "index-DOx_RvqM.js",
+    "roh": 425557,
+    "gz": 128346
+   },
+   {
+    "f": "jspdf.es.min-r0oDQNQU.js",
+    "roh": 392216,
+    "gz": 124898
+   },
+   {
+    "f": "LohnBereich-DGM_FfG9.js",
+    "roh": 269568,
+    "gz": 73583
+   },
+   {
+    "f": "baustellen-checkliste-XS3Lh0jJ.pdf",
+    "roh": 88369,
+    "gz": 69973
+   },
+   {
+    "f": "AssistentFrage-ByIKwep2.js",
+    "roh": 289753,
+    "gz": 65239
+   },
+   {
+    "f": "TeamChat-DO7rQgel.js",
+    "roh": 198511,
+    "gz": 59253
+   },
+   {
+    "f": "sharepoint-DWQ5-vvx.js",
+    "roh": 233556,
+    "gz": 58418
+   },
+   {
+    "f": "index.es-CNX9_DFk.js",
+    "roh": 151365,
+    "gz": 48398
+   },
+   {
+    "f": "jsQR-c9YJYQxs.js",
+    "roh": 129995,
+    "gz": 46363
+   },
+   {
+    "f": "html2canvas-CNGsUNfu.js",
+    "roh": 199565,
+    "gz": 46340
+   },
+   {
+    "f": "UnterkunftBereich-DtNQVzxJ.js",
+    "roh": 171993,
+    "gz": 43687
+   },
+   {
+    "f": "VerwaltungBereich-CQYwqcZR.js",
+    "roh": 139195,
+    "gz": 34675
+   },
+   {
+    "f": "KraftstoffLeitstand-D5OsVV_k.js",
+    "roh": 127483,
+    "gz": 34346
+   },
+   {
+    "f": "TeamMaB1-BxunS4Z6.js",
+    "roh": 100004,
+    "gz": 30395
+   },
+   {
+    "f": "MaterialVerfolgung-DK6pJwmS.js",
+    "roh": 111838,
+    "gz": 29957
+   },
+   {
+    "f": "DiagnoseView-BAK84N9y.js",
+    "roh": 99664,
+    "gz": 29502
+   },
+   {
+    "f": "DatencenterView-fYRt1kpN.js",
+    "roh": 104091,
+    "gz": 29464
+   },
+   {
+    "f": "LnManagementView-D9RslRtq.js",
+    "roh": 99741,
+    "gz": 27184
+   },
+   {
+    "f": "FuhrparkBereich-CfB9FG1b.js",
+    "roh": 108897,
+    "gz": 25926
+   },
+   {
+    "f": "geteilt-DdOXUcZA.css",
+    "roh": 174162,
+    "gz": 25739
+   },
+   {
+    "f": "PhaseCSchirme-CrDP0w2u.js",
+    "roh": 86320,
+    "gz": 24661
+   },
+   {
+    "f": "ProjekteBereich-C2WDGU0F.js",
+    "roh": 80857,
+    "gz": 21996
+   },
+   {
+    "f": "vendor-CHZwzTl8.js",
+    "roh": 55680,
+    "gz": 20801
+   },
+   {
+    "f": "DispoTeamPanel-BiGqP6Ps.js",
+    "roh": 59301,
+    "gz": 18861
+   },
+   {
+    "f": "ProfilMaquette-BGnsB_Nq.js",
+    "roh": 54543,
+    "gz": 17184
+   },
+   {
+    "f": "FahrgemeinschaftBereich-5RjRU9Ev.js",
+    "roh": 67038,
+    "gz": 17025
+   },
+   {
+    "f": "MaterialModulKopf-DucW1-bk.js",
+    "roh": 64694,
+    "gz": 16840
+   },
+   {
+    "f": "lnw-fwd-DnRDOy4n.pdf",
+    "roh": 30299,
+    "gz": 15451
+   },
+   {
+    "f": "BaustellenPostfach-DVNF0Tjw.js",
+    "roh": 52841,
+    "gz": 15428
+   },
+   {
+    "f": "TeamleiterBereich-Dvfgb03u.js",
+    "roh": 51909,
+    "gz": 13071
+   },
+   {
+    "f": "GfCockpit-CIOyBf5l.js",
+    "roh": 38977,
+    "gz": 11874
+   },
+   {
+    "f": "dispoImport-DbljBhm4.js",
+    "roh": 30598,
+    "gz": 11004
+   },
+   {
+    "f": "purify.es-B9QMXtAM.js",
+    "roh": 26937,
+    "gz": 10651
+   },
+   {
+    "f": "LageMitarbeiter-C1yJBm61.js",
+    "roh": 35253,
+    "gz": 10370
+   },
+   {
+    "f": "PlanungsPanel-DM2PTSzz.js",
+    "roh": 36083,
+    "gz": 9660
+   },
+   {
+    "f": "jspdf.plugin.autotable-GudEMuKW.js",
+    "roh": 29921,
+    "gz": 9458
+   },
+   {
+    "f": "KraftstoffEinstieg-BOhEsWqe.js",
+    "roh": 32739,
+    "gz": 9348
+   },
+   {
+    "f": "AuditMappe-DoAqpx1_.js",
+    "roh": 27200,
+    "gz": 8116
+   },
+   {
+    "f": "VerlaufView-CWJf2azT.js",
+    "roh": 23619,
+    "gz": 7971
+   },
+   {
+    "f": "MaterialMaEinstieg-DqnuurSr.js",
+    "roh": 29496,
+    "gz": 7933
+   },
+   {
+    "f": "StellungnahmeBereich-DmHImCed.js",
+    "roh": 29534,
+    "gz": 7332
+   },
+   {
+    "f": "src-BHyPwket.js",
+    "roh": 17248,
+    "gz": 7266
+   },
+   {
+    "f": "KraftstoffBereich-DkHsvEKj.js",
+    "roh": 22128,
+    "gz": 6668
+   },
+   {
+    "f": "NkRegister-C-SVfvve.js",
+    "roh": 25347,
+    "gz": 6453
+   },
+   {
+    "f": "DurchfuehrungBoard-DDmUhYOe.js",
+    "roh": 20849,
+    "gz": 6278
+   },
+   {
+    "f": "KatalogSchirm-4Owpyj_L.js",
+    "roh": 21491,
+    "gz": 6223
+   },
+   {
+    "f": "AssistentPanel-BUA9XIzQ.js",
+    "roh": 18625,
+    "gz": 6065
+   },
+   {
+    "f": "AbwesenheitenView-BkOouh_t.js",
+    "roh": 17406,
+    "gz": 5949
+   },
+   {
+    "f": "DossierSchirm-CI9RTPG4.js",
+    "roh": 20154,
+    "gz": 5818
+   },
+   {
+    "f": "SonstigeAntraegeBereich-wKN4vsnd.js",
+    "roh": 20557,
+    "gz": 5674
+   },
+   {
+    "f": "App-Nv8P6qy9.css",
+    "roh": 25588,
+    "gz": 5519
+   },
+   {
+    "f": "AufgabeSchirm-B7VJjjiQ.js",
+    "roh": 17844,
+    "gz": 5227
+   },
+   {
+    "f": "QmUebersicht-DZJEbZGL.js",
+    "roh": 16724,
+    "gz": 4901
+   },
+   {
+    "f": "MaDokument-D0KWhSr-.js",
+    "roh": 12294,
+    "gz": 4736
+   },
+   {
+    "f": "LnDossier-6AzN7bys.js",
+    "roh": 15587,
+    "gz": 4544
+   },
+   {
+    "f": "MaSonstigeAntraege-Cy8O25FU.js",
+    "roh": 13554,
+    "gz": 4380
+   },
+   {
+    "f": "demoWeltRest-7gEZBN1V.js",
+    "roh": 10543,
+    "gz": 4274
+   },
+   {
+    "f": "VertragsWochenstunden-BF0OR54B.js",
+    "roh": 12154,
+    "gz": 4252
+   },
+   {
+    "f": "SakraMappe-CNsBeQHK.js",
+    "roh": 17489,
+    "gz": 4144
+   },
+   {
+    "f": "SchwarzesBrett-BxYuWdiq.js",
+    "roh": 11903,
+    "gz": 3918
+   },
+   {
+    "f": "MitteilungenZentrale-Bo72QVjM.js",
+    "roh": 10515,
+    "gz": 3694
+   },
+   {
+    "f": "planFolger-DF3qRZgJ.js",
+    "roh": 9394,
+    "gz": 3685
+   },
+   {
+    "f": "FunktionsListe-BnYbvupQ.js",
+    "roh": 12035,
+    "gz": 3594
+   },
+   {
+    "f": "MaterialLageVerbrauch-Cniy04OJ.js",
+    "roh": 12361,
+    "gz": 3343
+   },
+   {
+    "f": "TeamMaB1-CyE0x0Vw.css",
+    "roh": 15602,
+    "gz": 3339
+   },
+   {
+    "f": "SakraLnBereich-uaDzO4gY.js",
+    "roh": 9418,
+    "gz": 3326
+   },
+   {
+    "f": "KundenStammdaten-CHpoIrwg.js",
+    "roh": 10642,
+    "gz": 3219
+   },
+   {
+    "f": "KonditionenGueltigAb-DRssaBUW.js",
+    "roh": 10042,
+    "gz": 3190
+   },
+   {
+    "f": "SaatPanel-CNWjW0Qw.js",
+    "roh": 7732,
+    "gz": 3010
+   },
+   {
+    "f": "GeoLauf-sO-1hdft.js",
+    "roh": 7598,
+    "gz": 2992
+   },
+   {
+    "f": "DispoAnforderungen-ZtpNQ4ni.js",
+    "roh": 8925,
+    "gz": 2907
+   },
+   {
+    "f": "ImportVorschau-CpD4m4gt.js",
+    "roh": 8597,
+    "gz": 2865
+   },
+   {
+    "f": "LagerAbgleich-HJPyhsgG.js",
+    "roh": 9454,
+    "gz": 2807
+   },
+   {
+    "f": "nachweisPaketDokument-VXJ6t5s2.js",
+    "roh": 6467,
+    "gz": 2734
+   },
+   {
+    "f": "MaterialLage-CgRYnOvL.js",
+    "roh": 7495,
+    "gz": 2331
+   },
+   {
+    "f": "MaTeamKanaele-CcqfTmP9.js",
+    "roh": 4766,
+    "gz": 2141
+   },
+   {
+    "f": "smart.demodata-Cwr-iT3O.js",
+    "roh": 4949,
+    "gz": 2121
+   },
+   {
+    "f": "geteilt-spaet-kvSxfqcC.css",
+    "roh": 9974,
+    "gz": 2041
+   },
+   {
+    "f": "DispoPosteingang-CJOFzHCj.js",
+    "roh": 5349,
+    "gz": 2029
+   },
+   {
+    "f": "bueroNachweisPdf-g0F6zoa0.js",
+    "roh": 3702,
+    "gz": 2021
+   },
+   {
+    "f": "qualitaet.demodata-CVN9ml3Y.js",
+    "roh": 4833,
+    "gz": 1973
+   },
+   {
+    "f": "unterkunftPruefung.demodata-SYQkJiTn.js",
+    "roh": 4020,
+    "gz": 1905
+   },
+   {
+    "f": "maKatalog-BrFrNC8l.js",
+    "roh": 3968,
+    "gz": 1782
+   },
+   {
+    "f": "notfallSakra-DPCk96vW.js",
+    "roh": 3925,
+    "gz": 1720
+   },
+   {
+    "f": "zip-UQ7B7Xws.js",
+    "roh": 3518,
+    "gz": 1683
+   },
+   {
+    "f": "altSchirme.demodata-BvMkhvE7.js",
+    "roh": 3479,
+    "gz": 1636
+   },
+   {
+    "f": "LohnkostenAblage-B9kzcMW3.js",
+    "roh": 3623,
+    "gz": 1634
+   },
+   {
+    "f": "zwillingKette.demodata-DLR8HxPr.js",
+    "roh": 3311,
+    "gz": 1595
+   },
+   {
+    "f": "MeineUnterschriften-hCQzsRCb.js",
+    "roh": 3346,
+    "gz": 1473
+   },
+   {
+    "f": "auditMappe.demodata-eenKGp7N.js",
+    "roh": 3071,
+    "gz": 1413
+   },
+   {
+    "f": "registerNachfuehrung-Dd-zbCEe.js",
+    "roh": 3808,
+    "gz": 1411
+   },
+   {
+    "f": "export-M0LejUDB.js",
+    "roh": 3002,
+    "gz": 1401
+   },
+   {
+    "f": "demoWeltOktober-CvC_zKJn.js",
+    "roh": 3654,
+    "gz": 1394
+   },
+   {
+    "f": "MaSchlank-BR6VfU-_.js",
+    "roh": 2630,
+    "gz": 1345
+   },
+   {
+    "f": "dokumente.demodata-WTW7wC0F.js",
+    "roh": 2535,
+    "gz": 1309
+   },
+   {
+    "f": "MaterialVerbrauchsart-BGKx7bIa.js",
+    "roh": 2606,
+    "gz": 1286
+   },
+   {
+    "f": "ZentraleBand-BbbCNg4-.js",
+    "roh": 2956,
+    "gz": 1256
+   },
+   {
+    "f": "DispoGruppeProfil-DBh6HCVD.js",
+    "roh": 3017,
+    "gz": 1226
+   },
+   {
+    "f": "liesZeile-B-gE1X1X.js",
+    "roh": 2370,
+    "gz": 1222
+   },
+   {
+    "f": "MaNkErklaerungen-CNicpS3c.js",
+    "roh": 2651,
+    "gz": 1134
+   },
+   {
+    "f": "DispoTeamLeiste-BFJG-TEK.js",
+    "roh": 2515,
+    "gz": 1061
+   },
+   {
+    "f": "faulVorladen-CCeFzDrr.js",
+    "roh": 2365,
+    "gz": 1045
+   },
+   {
+    "f": "MaStellungnahme-F_7te6ep.js",
+    "roh": 2463,
+    "gz": 1025
+   },
+   {
+    "f": "schichtDetail.demodata-BSLD_1Uu.js",
+    "roh": 1775,
+    "gz": 932
+   },
+   {
+    "f": "ausDurchfuehrung-CP-ma0H7.js",
+    "roh": 1409,
+    "gz": 849
+   },
+   {
+    "f": "erfahrung.demodata-BmaRQBvH.js",
+    "roh": 1468,
+    "gz": 831
+   },
+   {
+    "f": "kundenmodus-gastgeber-dtQfHI3D.js",
+    "roh": 1826,
+    "gz": 830
+   },
+   {
+    "f": "MaterialAusgabeRueckgabe-Buy_Yt1D.js",
+    "roh": 1594,
+    "gz": 793
+   },
+   {
+    "f": "hostMagazine.demodata-BQXFcYSC.js",
+    "roh": 1702,
+    "gz": 741
+   },
+   {
+    "f": "rolldown-runtime-DAXXjFlN.js",
+    "roh": 1269,
+    "gz": 704
+   },
+   {
+    "f": "kontrolle.demodata-BUbZLcsl.js",
+    "roh": 1095,
+    "gz": 632
+   },
+   {
+    "f": "datencenter.demodata-Csdgrqgf.js",
+    "roh": 1145,
+    "gz": 608
+   },
+   {
+    "f": "datencenterVorschlaege.demodata-D8eT5FN1.js",
+    "roh": 1033,
+    "gz": 587
+   },
+   {
+    "f": "laden-BwjCxpor.js",
+    "roh": 1014,
+    "gz": 519
+   },
+   {
+    "f": "palette.demodata-CvwEZ9Va.js",
+    "roh": 587,
+    "gz": 386
+   },
+   {
+    "f": "nachweisSammelPdf-B71AFxTg.js",
+    "roh": 503,
+    "gz": 383
+   },
+   {
+    "f": "KraftstoffEinstieg-BbvDHG6s.css",
+    "roh": 557,
+    "gz": 235
+   },
+   {
+    "f": "ZentraleBand-VmuAzEfr.css",
+    "roh": 569,
+    "gz": 165
+   },
+   {
+    "f": "pdf.worker.min-B4zcPW5M.js",
+    "roh": 65,
+    "gz": 85
+   }
+  ],
+  "erst": [
+   "/fonts/inter.css",
+   "/assets/index-DOx_RvqM.js",
+   "/assets/rolldown-runtime-DAXXjFlN.js",
+   "/assets/vendor-start-ujxWFchb.js",
+   "/boot-wache.js"
+  ],
+  "n": 133,
+  "n_js": 123,
+  "n_css": 6,
+  "js_roh": 22527456,
+  "js_gz": 5442834,
+  "css_roh": 226452,
+  "css_gz": 37038,
+  "alle_roh": 23370941,
+  "alle_gz": 6039942,
+  "erst_gz": 265562
+ },
+ "faelle": [
+  {
+   "name": "connexion",
+   "breite": 1440,
+   "maske": 1094,
+   "bedienbar": null,
+   "login_bis_bedienbar": null,
+   "ruhe": 3687,
+   "alle_bedienbar": [
+    null,
+    null,
+    null
+   ],
+   "bis_maske": {
+    "n": 13,
+    "gz": 423233,
+    "dateien": [
+     "index.html",
+     "fonts/inter.css",
+     "assets/rolldown-runtime-DAXXjFlN.js",
+     "boot-wache.js",
+     "fonts/inter-latin.woff2",
+     "assets/index-DOx_RvqM.js",
+     "assets/vendor-start-ujxWFchb.js",
+     "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "assets/liesZeile-B-gE1X1X.js",
+     "favicon.png",
+     "index.html",
+     "rail-bg.jpg",
+     "assets/App-Nv8P6qy9.css"
+    ]
+   },
+   "statisch_n": 18,
+   "js_n": 9,
+   "js_gz": 2188085,
+   "js_roh": 7846010,
+   "statisch_gz": 4177169,
+   "statisch": [
+    {
+     "k": "index.html",
+     "u": "/",
+     "s": 8,
+     "e": 163,
+     "gz": 3648
+    },
+    {
+     "k": "fonts/inter.css",
+     "u": "/fonts/inter.css",
+     "s": 187,
+     "e": 341,
+     "gz": 1221
+    },
+    {
+     "k": "assets/rolldown-runtime-DAXXjFlN.js",
+     "u": "/assets/rolldown-runtime-DAXXjFlN.js",
+     "s": 196,
+     "e": 347,
+     "gz": 704
+    },
+    {
+     "k": "boot-wache.js",
+     "u": "/boot-wache.js",
+     "s": 197,
+     "e": 353,
+     "gz": 2085
+    },
+    {
+     "k": "fonts/inter-latin.woff2",
+     "u": "/fonts/inter-latin.woff2",
+     "s": 187,
+     "e": 440,
+     "gz": 48254
+    },
+    {
+     "k": "assets/index-DOx_RvqM.js",
+     "u": "/assets/index-DOx_RvqM.js",
+     "s": 196,
+     "e": 553,
+     "gz": 128516
+    },
+    {
+     "k": "assets/vendor-start-ujxWFchb.js",
+     "u": "/assets/vendor-start-ujxWFchb.js",
+     "s": 196,
+     "e": 558,
+     "gz": 136840
+    },
+    {
+     "k": "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "u": "/assets/registerNachfuehrung-Dd-zbCEe.js",
+     "s": 651,
+     "e": 810,
+     "gz": 1411
+    },
+    {
+     "k": "assets/liesZeile-B-gE1X1X.js",
+     "u": "/assets/liesZeile-B-gE1X1X.js",
+     "s": 652,
+     "e": 810,
+     "gz": 1222
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 672,
+     "e": 833,
+     "gz": 8603
+    },
+    {
+     "k": "index.html",
+     "u": "/index.html",
+     "s": 698,
+     "e": 857,
+     "gz": 3648
+    },
+    {
+     "k": "rail-bg.jpg",
+     "u": "/rail-bg.jpg",
+     "s": 680,
+     "e": 930,
+     "gz": 81528
+    },
+    {
+     "k": "assets/App-Nv8P6qy9.css",
+     "u": "/assets/App-Nv8P6qy9.css",
+     "s": 815,
+     "e": 976,
+     "gz": 5553
+    },
+    {
+     "k": "assets/geteilt-DdOXUcZA.css",
+     "u": "/assets/geteilt-DdOXUcZA.css",
+     "s": 814,
+     "e": 1013,
+     "gz": 26139
+    },
+    {
+     "k": "assets/stil-NMA5c3OC.js",
+     "u": "/assets/stil-NMA5c3OC.js",
+     "s": 864,
+     "e": 1627,
+     "gz": 306473
+    },
+    {
+     "k": "assets/App-1dFIAy2H.js",
+     "u": "/assets/App-1dFIAy2H.js",
+     "s": 698,
+     "e": 1637,
+     "gz": 446565
+    },
+    {
+     "k": "assets/geteilt-DRdTI14N.js",
+     "u": "/assets/geteilt-DRdTI14N.js",
+     "s": 839,
+     "e": 2195,
+     "gz": 1164269
+    },
+    {
+     "k": "rail-bg.mp4",
+     "u": "/rail-bg.mp4",
+     "s": 2307,
+     "e": 3668,
+     "gz": 1810490
+    }
+   ],
+   "statisch_doppelt": [
+    {
+     "k": "GET index.html",
+     "n": 2
+    }
+   ],
+   "supabase_n": 0,
+   "supabase_gz": 0,
+   "supabase_doppelt": [],
+   "wellen": 0,
+   "supabase": [],
+   "fehler": [],
+   "nachlauf": null,
+   "deckung": [
+    {
+     "f": "geteilt-DRdTI14N.js",
+     "zeichen": 3647345,
+     "genutzt": 547873,
+     "gz": 1164269
+    },
+    {
+     "f": "App-1dFIAy2H.js",
+     "zeichen": 1447596,
+     "genutzt": 169759,
+     "gz": 446565
+    },
+    {
+     "f": "vendor-start-ujxWFchb.js",
+     "zeichen": 476330,
+     "genutzt": 109476,
+     "gz": 136840
+    },
+    {
+     "f": "index-DOx_RvqM.js",
+     "zeichen": 424538,
+     "genutzt": 205132,
+     "gz": 128516
+    },
+    {
+     "f": "liesZeile-B-gE1X1X.js",
+     "zeichen": 2370,
+     "genutzt": 615,
+     "gz": 1222
+    },
+    {
+     "f": "registerNachfuehrung-Dd-zbCEe.js",
+     "zeichen": 3808,
+     "genutzt": 2167,
+     "gz": 1411
+    },
+    {
+     "f": "rolldown-runtime-DAXXjFlN.js",
+     "zeichen": 1269,
+     "genutzt": 740,
+     "gz": 704
+    },
+    {
+     "f": "stil-NMA5c3OC.js",
+     "zeichen": 1814670,
+     "genutzt": 1814597,
+     "gz": 306473
+    }
+   ],
+   "fremd": 0
+  },
+  {
+   "name": "connexion",
+   "breite": 390,
+   "maske": 1110,
+   "bedienbar": null,
+   "login_bis_bedienbar": null,
+   "ruhe": 3994,
+   "alle_bedienbar": [
+    null,
+    null,
+    null
+   ],
+   "bis_maske": {
+    "n": 9,
+    "gz": 323901,
+    "dateien": [
+     "index.html",
+     "fonts/inter.css",
+     "assets/rolldown-runtime-DAXXjFlN.js",
+     "boot-wache.js",
+     "fonts/inter-latin.woff2",
+     "assets/index-DOx_RvqM.js",
+     "assets/vendor-start-ujxWFchb.js",
+     "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "assets/liesZeile-B-gE1X1X.js"
+    ]
+   },
+   "statisch_n": 18,
+   "js_n": 9,
+   "js_gz": 2188085,
+   "js_roh": 7846010,
+   "statisch_gz": 4177169,
+   "statisch": [
+    {
+     "k": "index.html",
+     "u": "/",
+     "s": 9,
+     "e": 164,
+     "gz": 3648
+    },
+    {
+     "k": "fonts/inter.css",
+     "u": "/fonts/inter.css",
+     "s": 216,
+     "e": 373,
+     "gz": 1221
+    },
+    {
+     "k": "assets/rolldown-runtime-DAXXjFlN.js",
+     "u": "/assets/rolldown-runtime-DAXXjFlN.js",
+     "s": 216,
+     "e": 373,
+     "gz": 704
+    },
+    {
+     "k": "boot-wache.js",
+     "u": "/boot-wache.js",
+     "s": 217,
+     "e": 378,
+     "gz": 2085
+    },
+    {
+     "k": "fonts/inter-latin.woff2",
+     "u": "/fonts/inter-latin.woff2",
+     "s": 216,
+     "e": 471,
+     "gz": 48254
+    },
+    {
+     "k": "assets/index-DOx_RvqM.js",
+     "u": "/assets/index-DOx_RvqM.js",
+     "s": 216,
+     "e": 577,
+     "gz": 128516
+    },
+    {
+     "k": "assets/vendor-start-ujxWFchb.js",
+     "u": "/assets/vendor-start-ujxWFchb.js",
+     "s": 217,
+     "e": 582,
+     "gz": 136840
+    },
+    {
+     "k": "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "u": "/assets/registerNachfuehrung-Dd-zbCEe.js",
+     "s": 912,
+     "e": 1067,
+     "gz": 1411
+    },
+    {
+     "k": "assets/liesZeile-B-gE1X1X.js",
+     "u": "/assets/liesZeile-B-gE1X1X.js",
+     "s": 912,
+     "e": 1068,
+     "gz": 1222
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 999,
+     "e": 1159,
+     "gz": 8603
+    },
+    {
+     "k": "index.html",
+     "u": "/index.html",
+     "s": 1080,
+     "e": 1242,
+     "gz": 3648
+    },
+    {
+     "k": "rail-bg.jpg",
+     "u": "/rail-bg.jpg",
+     "s": 1029,
+     "e": 1263,
+     "gz": 81528
+    },
+    {
+     "k": "assets/geteilt-DdOXUcZA.css",
+     "u": "/assets/geteilt-DdOXUcZA.css",
+     "s": 1162,
+     "e": 1380,
+     "gz": 26139
+    },
+    {
+     "k": "assets/App-Nv8P6qy9.css",
+     "u": "/assets/App-Nv8P6qy9.css",
+     "s": 1246,
+     "e": 1415,
+     "gz": 5553
+    },
+    {
+     "k": "assets/stil-NMA5c3OC.js",
+     "u": "/assets/stil-NMA5c3OC.js",
+     "s": 1081,
+     "e": 1875,
+     "gz": 306473
+    },
+    {
+     "k": "assets/App-1dFIAy2H.js",
+     "u": "/assets/App-1dFIAy2H.js",
+     "s": 1081,
+     "e": 2064,
+     "gz": 446565
+    },
+    {
+     "k": "assets/geteilt-DRdTI14N.js",
+     "u": "/assets/geteilt-DRdTI14N.js",
+     "s": 1081,
+     "e": 2544,
+     "gz": 1164269
+    },
+    {
+     "k": "rail-bg.mp4",
+     "u": "/rail-bg.mp4",
+     "s": 2571,
+     "e": 3929,
+     "gz": 1810490
+    }
+   ],
+   "statisch_doppelt": [
+    {
+     "k": "GET index.html",
+     "n": 2
+    }
+   ],
+   "supabase_n": 0,
+   "supabase_gz": 0,
+   "supabase_doppelt": [],
+   "wellen": 0,
+   "supabase": [],
+   "fehler": [],
+   "nachlauf": null,
+   "deckung": [
+    {
+     "f": "geteilt-DRdTI14N.js",
+     "zeichen": 3647345,
+     "genutzt": 547873,
+     "gz": 1164269
+    },
+    {
+     "f": "App-1dFIAy2H.js",
+     "zeichen": 1447596,
+     "genutzt": 169759,
+     "gz": 446565
+    },
+    {
+     "f": "vendor-start-ujxWFchb.js",
+     "zeichen": 476330,
+     "genutzt": 109476,
+     "gz": 136840
+    },
+    {
+     "f": "index-DOx_RvqM.js",
+     "zeichen": 424538,
+     "genutzt": 205132,
+     "gz": 128516
+    },
+    {
+     "f": "liesZeile-B-gE1X1X.js",
+     "zeichen": 2370,
+     "genutzt": 615,
+     "gz": 1222
+    },
+    {
+     "f": "registerNachfuehrung-Dd-zbCEe.js",
+     "zeichen": 3808,
+     "genutzt": 2167,
+     "gz": 1411
+    },
+    {
+     "f": "rolldown-runtime-DAXXjFlN.js",
+     "zeichen": 1269,
+     "genutzt": 740,
+     "gz": 704
+    },
+    {
+     "f": "stil-NMA5c3OC.js",
+     "zeichen": 1814670,
+     "genutzt": 1814597,
+     "gz": 306473
+    }
+   ],
+   "fremd": 0
+  },
+  {
+   "name": "mitarbeiter",
+   "breite": 390,
+   "maske": 1101,
+   "bedienbar": 4895,
+   "login_bis_bedienbar": 3555,
+   "ruhe": null,
+   "alle_bedienbar": [
+    4895,
+    4419,
+    4932
+   ],
+   "bis_maske": {
+    "n": 9,
+    "gz": 323901,
+    "dateien": [
+     "index.html",
+     "assets/rolldown-runtime-DAXXjFlN.js",
+     "fonts/inter.css",
+     "boot-wache.js",
+     "fonts/inter-latin.woff2",
+     "assets/index-DOx_RvqM.js",
+     "assets/vendor-start-ujxWFchb.js",
+     "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "assets/liesZeile-B-gE1X1X.js"
+    ]
+   },
+   "statisch_n": 22,
+   "js_n": 13,
+   "js_gz": 2260585,
+   "js_roh": 8159585,
+   "statisch_gz": 2447782,
+   "statisch": [
+    {
+     "k": "index.html",
+     "u": "/",
+     "s": 7,
+     "e": 161,
+     "gz": 3648
+    },
+    {
+     "k": "assets/rolldown-runtime-DAXXjFlN.js",
+     "u": "/assets/rolldown-runtime-DAXXjFlN.js",
+     "s": 210,
+     "e": 364,
+     "gz": 704
+    },
+    {
+     "k": "fonts/inter.css",
+     "u": "/fonts/inter.css",
+     "s": 209,
+     "e": 369,
+     "gz": 1221
+    },
+    {
+     "k": "boot-wache.js",
+     "u": "/boot-wache.js",
+     "s": 210,
+     "e": 369,
+     "gz": 2085
+    },
+    {
+     "k": "fonts/inter-latin.woff2",
+     "u": "/fonts/inter-latin.woff2",
+     "s": 209,
+     "e": 461,
+     "gz": 48254
+    },
+    {
+     "k": "assets/index-DOx_RvqM.js",
+     "u": "/assets/index-DOx_RvqM.js",
+     "s": 210,
+     "e": 568,
+     "gz": 128516
+    },
+    {
+     "k": "assets/vendor-start-ujxWFchb.js",
+     "u": "/assets/vendor-start-ujxWFchb.js",
+     "s": 210,
+     "e": 578,
+     "gz": 136840
+    },
+    {
+     "k": "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "u": "/assets/registerNachfuehrung-Dd-zbCEe.js",
+     "s": 855,
+     "e": 1011,
+     "gz": 1411
+    },
+    {
+     "k": "assets/liesZeile-B-gE1X1X.js",
+     "u": "/assets/liesZeile-B-gE1X1X.js",
+     "s": 857,
+     "e": 1011,
+     "gz": 1222
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 947,
+     "e": 1108,
+     "gz": 8603
+    },
+    {
+     "k": "rail-bg.jpg",
+     "u": "/rail-bg.jpg",
+     "s": 977,
+     "e": 1184,
+     "gz": 81528
+    },
+    {
+     "k": "index.html",
+     "u": "/index.html",
+     "s": 1074,
+     "e": 1229,
+     "gz": 3648
+    },
+    {
+     "k": "assets/geteilt-DdOXUcZA.css",
+     "u": "/assets/geteilt-DdOXUcZA.css",
+     "s": 1116,
+     "e": 1337,
+     "gz": 26139
+    },
+    {
+     "k": "assets/App-Nv8P6qy9.css",
+     "u": "/assets/App-Nv8P6qy9.css",
+     "s": 1186,
+     "e": 1353,
+     "gz": 5553
+    },
+    {
+     "k": "assets/stil-NMA5c3OC.js",
+     "u": "/assets/stil-NMA5c3OC.js",
+     "s": 1081,
+     "e": 1868,
+     "gz": 306473
+    },
+    {
+     "k": "assets/faulVorladen-CCeFzDrr.js",
+     "u": "/assets/faulVorladen-CCeFzDrr.js",
+     "s": 1777,
+     "e": 1928,
+     "gz": 1047
+    },
+    {
+     "k": "assets/SakraMappe-CNsBeQHK.js",
+     "u": "/assets/SakraMappe-CNsBeQHK.js",
+     "s": 1778,
+     "e": 1938,
+     "gz": 4165
+    },
+    {
+     "k": "assets/maKatalog-BrFrNC8l.js",
+     "u": "/assets/maKatalog-BrFrNC8l.js",
+     "s": 1875,
+     "e": 2033,
+     "gz": 1782
+    },
+    {
+     "k": "assets/AssistentFrage-ByIKwep2.js",
+     "u": "/assets/AssistentFrage-ByIKwep2.js",
+     "s": 1785,
+     "e": 2086,
+     "gz": 65506
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 1930,
+     "e": 2096,
+     "gz": 8603
+    },
+    {
+     "k": "assets/App-1dFIAy2H.js",
+     "u": "/assets/App-1dFIAy2H.js",
+     "s": 1080,
+     "e": 2132,
+     "gz": 446565
+    },
+    {
+     "k": "assets/geteilt-DRdTI14N.js",
+     "u": "/assets/geteilt-DRdTI14N.js",
+     "s": 1080,
+     "e": 2611,
+     "gz": 1164269
+    }
+   ],
+   "statisch_doppelt": [
+    {
+     "k": "GET index.html",
+     "n": 2
+    },
+    {
+     "k": "GET favicon.png",
+     "n": 2
+    }
+   ],
+   "supabase_n": 16,
+   "supabase_gz": 40039,
+   "supabase_doppelt": [],
+   "wellen": 6,
+   "supabase": [
+    {
+     "m": "POST",
+     "id": "token?grant_type=password {\"email\":\"p-rolle-mitarbeiter@bank.test\",\"password\":\"bank\",\"gotrue_meta_security\":{}}",
+     "s": 1322,
+     "e": 1476,
+     "gz": 633,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "profiles?select=role,drole,mitarbeiter_id,email,aktiv,droles&id=eq.00000000-0000-4000-8000-000000045071 ",
+     "s": 1563,
+     "e": 1728,
+     "gz": 137,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "rechte_katalog?select=recht&order=recht.asc&offset=0&limit=1000 ",
+     "s": 1761,
+     "e": 1923,
+     "gz": 2067,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=0&limit=1000 ",
+     "s": 1765,
+     "e": 1964,
+     "gz": 12317,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000 ",
+     "s": 1787,
+     "e": 1978,
+     "gz": 10164,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/dokumente_wahlkoepfe_lesen {}",
+     "s": 3539,
+     "e": 3704,
+     "gz": 3532,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(app:demoglobal,plan:index) ",
+     "s": 3620,
+     "e": 3780,
+     "gz": 562,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "plan_wochen?select=tag,monday&kopf=not.is.null&deleted_at=is.null&order=monday.asc ",
+     "s": 3633,
+     "e": 3792,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_config?select=key,value&key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung) ",
+     "s": 3640,
+     "e": 3796,
+     "gz": 406,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,state:f",
+     "s": 3835,
+     "e": 4199,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.08-09.08.26,plan:w",
+     "s": 3850,
+     "e": 4199,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"state:antraege\",\"state:hinweise\",\"state:conf\",\"state:conf2\",\"state:wa\",\"state:msgs\",\"state:qualis\",\"state:ln\",\"state",
+     "s": 3867,
+     "e": 4199,
+     "gz": 621,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"plan:week:13.07-19.07.26\",\"plan:week:20.07-26.07.26\",\"plan:week:27.07-02.08.26\",\"plan:week:03.08-09.08.26\",\"plan:wee",
+     "s": 3968,
+     "e": 4312,
+     "gz": 8193,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze) ",
+     "s": 4152,
+     "e": 4313,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"app:stammdaten\"]}",
+     "s": 4160,
+     "e": 4348,
+     "gz": 984,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/plan_wochen_lesen {\"p_tags\":[\"13.07-19.07.26\",\"20.07-26.07.26\",\"27.07-02.08.26\",\"03.08-09.08.26\",\"10.08-16.08.26\",\"17.08-23.08.26\",\"24.08-30.08.26\",\"31.08-0",
+     "s": 4193,
+     "e": 4359,
+     "gz": 415,
+     "st": 200
+    }
+   ],
+   "fehler": [],
+   "nachlauf": {
+    "statisch_n": 0,
+    "statisch_gz": 0,
+    "supabase_n": 9,
+    "dateien": [],
+    "supabase_doppelt": []
+   },
+   "deckung": [
+    {
+     "f": "geteilt-DRdTI14N.js",
+     "zeichen": 3647345,
+     "genutzt": 611976,
+     "gz": 1164269
+    },
+    {
+     "f": "App-1dFIAy2H.js",
+     "zeichen": 1447596,
+     "genutzt": 217578,
+     "gz": 446565
+    },
+    {
+     "f": "vendor-start-ujxWFchb.js",
+     "zeichen": 476330,
+     "genutzt": 146945,
+     "gz": 136840
+    },
+    {
+     "f": "index-DOx_RvqM.js",
+     "zeichen": 424538,
+     "genutzt": 238850,
+     "gz": 128516
+    },
+    {
+     "f": "AssistentFrage-ByIKwep2.js",
+     "zeichen": 288728,
+     "genutzt": 227471,
+     "gz": 65506
+    },
+    {
+     "f": "SakraMappe-CNsBeQHK.js",
+     "zeichen": 17427,
+     "genutzt": 538,
+     "gz": 4165
+    },
+    {
+     "f": "maKatalog-BrFrNC8l.js",
+     "zeichen": 3968,
+     "genutzt": 903,
+     "gz": 1782
+    },
+    {
+     "f": "registerNachfuehrung-Dd-zbCEe.js",
+     "zeichen": 3808,
+     "genutzt": 2167,
+     "gz": 1411
+    },
+    {
+     "f": "liesZeile-B-gE1X1X.js",
+     "zeichen": 2370,
+     "genutzt": 1074,
+     "gz": 1222
+    },
+    {
+     "f": "rolldown-runtime-DAXXjFlN.js",
+     "zeichen": 1269,
+     "genutzt": 740,
+     "gz": 704
+    },
+    {
+     "f": "faulVorladen-CCeFzDrr.js",
+     "zeichen": 2365,
+     "genutzt": 1991,
+     "gz": 1047
+    },
+    {
+     "f": "stil-NMA5c3OC.js",
+     "zeichen": 1814670,
+     "genutzt": 1814597,
+     "gz": 306473
+    }
+   ],
+   "fremd": 0
+  },
+  {
+   "name": "einsatzleiter",
+   "breite": 1440,
+   "maske": 1075,
+   "bedienbar": 4482,
+   "login_bis_bedienbar": 2030,
+   "ruhe": null,
+   "alle_bedienbar": [
+    4878,
+    4472,
+    4482
+   ],
+   "bis_maske": {
+    "n": 14,
+    "gz": 449372,
+    "dateien": [
+     "index.html",
+     "fonts/inter.css",
+     "assets/rolldown-runtime-DAXXjFlN.js",
+     "boot-wache.js",
+     "fonts/inter-latin.woff2",
+     "assets/index-DOx_RvqM.js",
+     "assets/vendor-start-ujxWFchb.js",
+     "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "assets/liesZeile-B-gE1X1X.js",
+     "favicon.png",
+     "index.html",
+     "rail-bg.jpg",
+     "assets/App-Nv8P6qy9.css",
+     "assets/geteilt-DdOXUcZA.css"
+    ]
+   },
+   "statisch_n": 24,
+   "js_n": 13,
+   "js_gz": 2195133,
+   "js_roh": 7863240,
+   "statisch_gz": 4192985,
+   "statisch": [
+    {
+     "k": "index.html",
+     "u": "/",
+     "s": 9,
+     "e": 164,
+     "gz": 3648
+    },
+    {
+     "k": "fonts/inter.css",
+     "u": "/fonts/inter.css",
+     "s": 185,
+     "e": 341,
+     "gz": 1221
+    },
+    {
+     "k": "assets/rolldown-runtime-DAXXjFlN.js",
+     "u": "/assets/rolldown-runtime-DAXXjFlN.js",
+     "s": 185,
+     "e": 341,
+     "gz": 704
+    },
+    {
+     "k": "boot-wache.js",
+     "u": "/boot-wache.js",
+     "s": 185,
+     "e": 345,
+     "gz": 2085
+    },
+    {
+     "k": "fonts/inter-latin.woff2",
+     "u": "/fonts/inter-latin.woff2",
+     "s": 185,
+     "e": 437,
+     "gz": 48254
+    },
+    {
+     "k": "assets/index-DOx_RvqM.js",
+     "u": "/assets/index-DOx_RvqM.js",
+     "s": 185,
+     "e": 544,
+     "gz": 128516
+    },
+    {
+     "k": "assets/vendor-start-ujxWFchb.js",
+     "u": "/assets/vendor-start-ujxWFchb.js",
+     "s": 185,
+     "e": 550,
+     "gz": 136840
+    },
+    {
+     "k": "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "u": "/assets/registerNachfuehrung-Dd-zbCEe.js",
+     "s": 632,
+     "e": 790,
+     "gz": 1411
+    },
+    {
+     "k": "assets/liesZeile-B-gE1X1X.js",
+     "u": "/assets/liesZeile-B-gE1X1X.js",
+     "s": 634,
+     "e": 790,
+     "gz": 1222
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 649,
+     "e": 806,
+     "gz": 8603
+    },
+    {
+     "k": "index.html",
+     "u": "/index.html",
+     "s": 666,
+     "e": 817,
+     "gz": 3648
+    },
+    {
+     "k": "rail-bg.jpg",
+     "u": "/rail-bg.jpg",
+     "s": 656,
+     "e": 912,
+     "gz": 81528
+    },
+    {
+     "k": "assets/App-Nv8P6qy9.css",
+     "u": "/assets/App-Nv8P6qy9.css",
+     "s": 793,
+     "e": 956,
+     "gz": 5553
+    },
+    {
+     "k": "assets/geteilt-DdOXUcZA.css",
+     "u": "/assets/geteilt-DdOXUcZA.css",
+     "s": 792,
+     "e": 996,
+     "gz": 26139
+    },
+    {
+     "k": "assets/stil-NMA5c3OC.js",
+     "u": "/assets/stil-NMA5c3OC.js",
+     "s": 818,
+     "e": 1591,
+     "gz": 306473
+    },
+    {
+     "k": "assets/App-1dFIAy2H.js",
+     "u": "/assets/App-1dFIAy2H.js",
+     "s": 671,
+     "e": 1613,
+     "gz": 446565
+    },
+    {
+     "k": "assets/geteilt-DRdTI14N.js",
+     "u": "/assets/geteilt-DRdTI14N.js",
+     "s": 808,
+     "e": 2171,
+     "gz": 1164269
+    },
+    {
+     "k": "assets/faulVorladen-CCeFzDrr.js",
+     "u": "/assets/faulVorladen-CCeFzDrr.js",
+     "s": 3314,
+     "e": 3465,
+     "gz": 1047
+    },
+    {
+     "k": "rail-bg.mp4",
+     "u": "/rail-bg.mp4",
+     "s": 2220,
+     "e": 3608,
+     "gz": 1810490
+    },
+    {
+     "k": "assets/planFolger-DF3qRZgJ.js",
+     "u": "/assets/planFolger-DF3qRZgJ.js",
+     "s": 4418,
+     "e": 4576,
+     "gz": 3685
+    },
+    {
+     "k": "assets/ZentraleBand-VmuAzEfr.css",
+     "u": "/assets/ZentraleBand-VmuAzEfr.css",
+     "s": 4544,
+     "e": 4699,
+     "gz": 165
+    },
+    {
+     "k": "assets/ZentraleBand-BbbCNg4-.js",
+     "u": "/assets/ZentraleBand-BbbCNg4-.js",
+     "s": 4544,
+     "e": 4699,
+     "gz": 1256
+    },
+    {
+     "k": "assets/DispoTeamLeiste-BFJG-TEK.js",
+     "u": "/assets/DispoTeamLeiste-BFJG-TEK.js",
+     "s": 4545,
+     "e": 4699,
+     "gz": 1060
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 4663,
+     "e": 4822,
+     "gz": 8603
+    }
+   ],
+   "statisch_doppelt": [
+    {
+     "k": "GET index.html",
+     "n": 2
+    },
+    {
+     "k": "GET favicon.png",
+     "n": 2
+    }
+   ],
+   "supabase_n": 27,
+   "supabase_gz": 82789,
+   "supabase_doppelt": [],
+   "wellen": 8,
+   "supabase": [
+    {
+     "m": "POST",
+     "id": "token?grant_type=password {\"email\":\"p-rolle-einsatzleiter@bank.test\",\"password\":\"bank\",\"gotrue_meta_security\":{}}",
+     "s": 2847,
+     "e": 3000,
+     "gz": 638,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "rechte_katalog?select=recht&order=recht.asc&offset=0&limit=1000 ",
+     "s": 3095,
+     "e": 3251,
+     "gz": 2067,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=0&limit=1000 ",
+     "s": 3099,
+     "e": 3271,
+     "gz": 12317,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000 ",
+     "s": 3106,
+     "e": 3282,
+     "gz": 10164,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "profiles?select=role,drole,mitarbeiter_id,email,aktiv,droles&id=eq.00000000-0000-4000-8000-000000045059 ",
+     "s": 3152,
+     "e": 3308,
+     "gz": 137,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(app:demoglobal,plan:index) ",
+     "s": 3632,
+     "e": 3792,
+     "gz": 562,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "plan_wochen?select=tag,monday&kopf=not.is.null&deleted_at=is.null&order=monday.asc ",
+     "s": 3637,
+     "e": 3792,
+     "gz": 305,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_config?select=key,value&key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung) ",
+     "s": 3639,
+     "e": 3796,
+     "gz": 406,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze) ",
+     "s": 3842,
+     "e": 4052,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,state:f",
+     "s": 3806,
+     "e": 4072,
+     "gz": 16457,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.08-09.08.26,plan:w",
+     "s": 3823,
+     "e": 4076,
+     "gz": 18813,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/plan_wochen_lesen {\"p_tags\":[\"13.07-19.07.26\",\"20.07-26.07.26\",\"27.07-02.08.26\",\"03.08-09.08.26\",\"10.08-16.08.26\",\"17.08-23.08.26\",\"24.08-30.08.26\",\"31.08-0",
+     "s": 3845,
+     "e": 4208,
+     "gz": 14390,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"app:stammdaten\"]}",
+     "s": 4058,
+     "e": 4222,
+     "gz": 1042,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"state:antraege\",\"state:conf2\",\"state:dispoprofiles\",\"state:durchfuehrung\",\"state:zeitbefunde\"]}",
+     "s": 4082,
+     "e": 4246,
+     "gz": 803,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(app:stammdaten) ",
+     "s": 4227,
+     "e": 4386,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:dispoprofiles) ",
+     "s": 4251,
+     "e": 4418,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:brett,state:brettack,state:anschlaege,state:anschlag_lesungen) ",
+     "s": 4404,
+     "e": 4566,
+     "gz": 1002,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=value,version,updated_at&key=eq.state:verwaltung ",
+     "s": 4414,
+     "e": 4571,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null ",
+     "s": 4638,
+     "e": 4807,
+     "gz": 56,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:unterkunft,state:unterkunft_zuordnungen,state:unterkunft_entscheidungen,state:unterkunft_entscheidun",
+     "s": 4656,
+     "e": 4812,
+     "gz": 972,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(foto:d:p-rolle-einsatzleiter@bank.test) ",
+     "s": 4660,
+     "e": 4813,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/dispo_gruppe_seit_lesen {\"p_seit\":null}",
+     "s": 4835,
+     "e": 4996,
+     "gz": 444,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_lesen {\"p_key\":\"state:verwaltung\"}",
+     "s": 4846,
+     "e": 5162,
+     "gz": 1029,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"state:antraege\"]}",
+     "s": 4855,
+     "e": 5163,
+     "gz": 381,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:anwesen,state:antraege) ",
+     "s": 4861,
+     "e": 5163,
+     "gz": 200,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/kv_tabellen_lesen {\"p_keys\":[\"state:ketten\",\"state:projekte\"]}",
+     "s": 4865,
+     "e": 5163,
+     "gz": 191,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"state:unterkunft\",\"state:fahrgemeinschaften\",\"state:fahrgemeinschaft_vorschlaege\",\"state:notation\",\"state:nichtkonfo",
+     "s": 4870,
+     "e": 5163,
+     "gz": 344,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/dokumente_offene_pflicht_zaehlen {}",
+     "s": 4875,
+     "e": 5313,
+     "gz": 57,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=value,version,updated_at&key=eq.state:eventlog ",
+     "s": 4877,
+     "e": 5318,
+     "gz": 2,
+     "st": 200
+    }
+   ],
+   "fehler": [],
+   "nachlauf": {
+    "statisch_n": 0,
+    "statisch_gz": 0,
+    "supabase_n": 6,
+    "dateien": [],
+    "supabase_doppelt": [
+     {
+      "k": "GET app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null ",
+      "n": 3
+     }
+    ]
+   },
+   "deckung": [
+    {
+     "f": "geteilt-DRdTI14N.js",
+     "zeichen": 3647345,
+     "genutzt": 641038,
+     "gz": 1164269
+    },
+    {
+     "f": "App-1dFIAy2H.js",
+     "zeichen": 1447596,
+     "genutzt": 241936,
+     "gz": 446565
+    },
+    {
+     "f": "vendor-start-ujxWFchb.js",
+     "zeichen": 476330,
+     "genutzt": 152789,
+     "gz": 136840
+    },
+    {
+     "f": "index-DOx_RvqM.js",
+     "zeichen": 424538,
+     "genutzt": 245607,
+     "gz": 128516
+    },
+    {
+     "f": "DispoTeamLeiste-BFJG-TEK.js",
+     "zeichen": 2512,
+     "genutzt": 589,
+     "gz": 1060
+    },
+    {
+     "f": "registerNachfuehrung-Dd-zbCEe.js",
+     "zeichen": 3808,
+     "genutzt": 2167,
+     "gz": 1411
+    },
+    {
+     "f": "liesZeile-B-gE1X1X.js",
+     "zeichen": 2370,
+     "genutzt": 1148,
+     "gz": 1222
+    },
+    {
+     "f": "ZentraleBand-BbbCNg4-.js",
+     "zeichen": 2955,
+     "genutzt": 2104,
+     "gz": 1256
+    },
+    {
+     "f": "rolldown-runtime-DAXXjFlN.js",
+     "zeichen": 1269,
+     "genutzt": 740,
+     "gz": 704
+    },
+    {
+     "f": "faulVorladen-CCeFzDrr.js",
+     "zeichen": 2365,
+     "genutzt": 1991,
+     "gz": 1047
+    },
+    {
+     "f": "stil-NMA5c3OC.js",
+     "zeichen": 1814670,
+     "genutzt": 1814597,
+     "gz": 306473
+    }
+   ],
+   "fremd": 0
+  },
+  {
+   "name": "lohn",
+   "breite": 1440,
+   "maske": 1082,
+   "bedienbar": 4576,
+   "login_bis_bedienbar": 2138,
+   "ruhe": null,
+   "alle_bedienbar": [
+    4576,
+    4824,
+    4479
+   ],
+   "bis_maske": {
+    "n": 14,
+    "gz": 449372,
+    "dateien": [
+     "index.html",
+     "fonts/inter.css",
+     "assets/rolldown-runtime-DAXXjFlN.js",
+     "boot-wache.js",
+     "fonts/inter-latin.woff2",
+     "assets/index-DOx_RvqM.js",
+     "assets/vendor-start-ujxWFchb.js",
+     "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "assets/liesZeile-B-gE1X1X.js",
+     "favicon.png",
+     "index.html",
+     "rail-bg.jpg",
+     "assets/App-Nv8P6qy9.css",
+     "assets/geteilt-DdOXUcZA.css"
+    ]
+   },
+   "statisch_n": 25,
+   "js_n": 14,
+   "js_gz": 2229600,
+   "js_roh": 7990723,
+   "statisch_gz": 4227452,
+   "statisch": [
+    {
+     "k": "index.html",
+     "u": "/",
+     "s": 6,
+     "e": 162,
+     "gz": 3648
+    },
+    {
+     "k": "fonts/inter.css",
+     "u": "/fonts/inter.css",
+     "s": 188,
+     "e": 343,
+     "gz": 1221
+    },
+    {
+     "k": "assets/rolldown-runtime-DAXXjFlN.js",
+     "u": "/assets/rolldown-runtime-DAXXjFlN.js",
+     "s": 188,
+     "e": 343,
+     "gz": 704
+    },
+    {
+     "k": "boot-wache.js",
+     "u": "/boot-wache.js",
+     "s": 188,
+     "e": 347,
+     "gz": 2085
+    },
+    {
+     "k": "fonts/inter-latin.woff2",
+     "u": "/fonts/inter-latin.woff2",
+     "s": 188,
+     "e": 440,
+     "gz": 48254
+    },
+    {
+     "k": "assets/index-DOx_RvqM.js",
+     "u": "/assets/index-DOx_RvqM.js",
+     "s": 188,
+     "e": 548,
+     "gz": 128516
+    },
+    {
+     "k": "assets/vendor-start-ujxWFchb.js",
+     "u": "/assets/vendor-start-ujxWFchb.js",
+     "s": 188,
+     "e": 553,
+     "gz": 136840
+    },
+    {
+     "k": "assets/registerNachfuehrung-Dd-zbCEe.js",
+     "u": "/assets/registerNachfuehrung-Dd-zbCEe.js",
+     "s": 658,
+     "e": 814,
+     "gz": 1411
+    },
+    {
+     "k": "assets/liesZeile-B-gE1X1X.js",
+     "u": "/assets/liesZeile-B-gE1X1X.js",
+     "s": 658,
+     "e": 814,
+     "gz": 1222
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 682,
+     "e": 845,
+     "gz": 8603
+    },
+    {
+     "k": "index.html",
+     "u": "/index.html",
+     "s": 705,
+     "e": 856,
+     "gz": 3648
+    },
+    {
+     "k": "rail-bg.jpg",
+     "u": "/rail-bg.jpg",
+     "s": 690,
+     "e": 943,
+     "gz": 81528
+    },
+    {
+     "k": "assets/App-Nv8P6qy9.css",
+     "u": "/assets/App-Nv8P6qy9.css",
+     "s": 817,
+     "e": 974,
+     "gz": 5553
+    },
+    {
+     "k": "assets/geteilt-DdOXUcZA.css",
+     "u": "/assets/geteilt-DdOXUcZA.css",
+     "s": 817,
+     "e": 1005,
+     "gz": 26139
+    },
+    {
+     "k": "assets/stil-NMA5c3OC.js",
+     "u": "/assets/stil-NMA5c3OC.js",
+     "s": 858,
+     "e": 1622,
+     "gz": 306473
+    },
+    {
+     "k": "assets/App-1dFIAy2H.js",
+     "u": "/assets/App-1dFIAy2H.js",
+     "s": 708,
+     "e": 1648,
+     "gz": 446565
+    },
+    {
+     "k": "assets/geteilt-DRdTI14N.js",
+     "u": "/assets/geteilt-DRdTI14N.js",
+     "s": 847,
+     "e": 2205,
+     "gz": 1164269
+    },
+    {
+     "k": "assets/faulVorladen-CCeFzDrr.js",
+     "u": "/assets/faulVorladen-CCeFzDrr.js",
+     "s": 2897,
+     "e": 3052,
+     "gz": 1047
+    },
+    {
+     "k": "rail-bg.mp4",
+     "u": "/rail-bg.mp4",
+     "s": 2248,
+     "e": 3652,
+     "gz": 1810490
+    },
+    {
+     "k": "assets/planFolger-DF3qRZgJ.js",
+     "u": "/assets/planFolger-DF3qRZgJ.js",
+     "s": 4008,
+     "e": 4162,
+     "gz": 3685
+    },
+    {
+     "k": "assets/ZentraleBand-BbbCNg4-.js",
+     "u": "/assets/ZentraleBand-BbbCNg4-.js",
+     "s": 4081,
+     "e": 4236,
+     "gz": 1256
+    },
+    {
+     "k": "assets/ZentraleBand-VmuAzEfr.css",
+     "u": "/assets/ZentraleBand-VmuAzEfr.css",
+     "s": 4081,
+     "e": 4236,
+     "gz": 165
+    },
+    {
+     "k": "assets/DispoTeamLeiste-BFJG-TEK.js",
+     "u": "/assets/DispoTeamLeiste-BFJG-TEK.js",
+     "s": 4081,
+     "e": 4236,
+     "gz": 1060
+    },
+    {
+     "k": "favicon.png",
+     "u": "/favicon.png",
+     "s": 4162,
+     "e": 4528,
+     "gz": 8603
+    },
+    {
+     "k": "assets/KraftstoffLeitstand-D5OsVV_k.js",
+     "u": "/assets/KraftstoffLeitstand-D5OsVV_k.js",
+     "s": 4313,
+     "e": 4555,
+     "gz": 34467
+    }
+   ],
+   "statisch_doppelt": [
+    {
+     "k": "GET index.html",
+     "n": 2
+    },
+    {
+     "k": "GET favicon.png",
+     "n": 2
+    }
+   ],
+   "supabase_n": 26,
+   "supabase_gz": 80678,
+   "supabase_doppelt": [],
+   "wellen": 8,
+   "supabase": [
+    {
+     "m": "POST",
+     "id": "token?grant_type=password {\"email\":\"p-rolle-lohn@bank.test\",\"password\":\"bank\",\"gotrue_meta_security\":{}}",
+     "s": 2429,
+     "e": 2582,
+     "gz": 617,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "rechte_katalog?select=recht&order=recht.asc&offset=0&limit=1000 ",
+     "s": 2659,
+     "e": 2814,
+     "gz": 2067,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=0&limit=1000 ",
+     "s": 2663,
+     "e": 2845,
+     "gz": 12317,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "role_permissions?select=rolle,permission&order=rolle.asc,permission.asc&offset=1000&limit=1000 ",
+     "s": 2672,
+     "e": 2845,
+     "gz": 10164,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "profiles?select=role,drole,mitarbeiter_id,email,aktiv,droles&id=eq.00000000-0000-4000-8000-000000045064 ",
+     "s": 2731,
+     "e": 2891,
+     "gz": 119,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(app:demoglobal,plan:index) ",
+     "s": 3208,
+     "e": 3364,
+     "gz": 562,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "plan_wochen?select=tag,monday&kopf=not.is.null&deleted_at=is.null&order=monday.asc ",
+     "s": 3215,
+     "e": 3370,
+     "gz": 305,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_config?select=key,value&key=in.(read_from,kv_spiegel,kollision_spur,schreib_quittung) ",
+     "s": 3219,
+     "e": 3374,
+     "gz": 406,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:lohnkonfig,state:lohnkonditionen,app:ui,app:stammdaten,state:lohnsaetze) ",
+     "s": 3429,
+     "e": 3639,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:hinweise,state:conf,state:conf2,state:wa,state:msgs,state:lohn,state:finanzen,state:f",
+     "s": 3385,
+     "e": 3667,
+     "gz": 16543,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(plan:week:13.07-19.07.26,plan:week:20.07-26.07.26,plan:week:27.07-02.08.26,plan:week:03.08-09.08.26,plan:w",
+     "s": 3410,
+     "e": 3667,
+     "gz": 18813,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/plan_wochen_lesen {\"p_tags\":[\"13.07-19.07.26\",\"20.07-26.07.26\",\"27.07-02.08.26\",\"03.08-09.08.26\",\"10.08-16.08.26\",\"17.08-23.08.26\",\"24.08-30.08.26\",\"31.08-0",
+     "s": 3433,
+     "e": 3795,
+     "gz": 14390,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"app:stammdaten\"]}",
+     "s": 3645,
+     "e": 3807,
+     "gz": 1042,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"state:antraege\",\"state:conf2\",\"state:dispoprofiles\",\"state:durchfuehrung\",\"state:zeitbefunde\"]}",
+     "s": 3675,
+     "e": 3838,
+     "gz": 777,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(app:stammdaten) ",
+     "s": 3820,
+     "e": 3981,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:antraege,state:dispoprofiles) ",
+     "s": 3843,
+     "e": 4005,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=value,version,updated_at&key=eq.state:verwaltung ",
+     "s": 3995,
+     "e": 4157,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=version,updated_at&key=eq.state:dokumente&value=not.is.null ",
+     "s": 4142,
+     "e": 4304,
+     "gz": 56,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:notation,state:nichtkonformitaeten,state:lnklaerung,state:sonstige_antraege,state:warueck,state:plan",
+     "s": 4152,
+     "e": 4313,
+     "gz": 460,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(foto:d:p-rolle-lohn@bank.test) ",
+     "s": 4281,
+     "e": 4532,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/dispo_gruppe_seit_lesen {\"p_seit\":null}",
+     "s": 4283,
+     "e": 4533,
+     "gz": 445,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/kv_tabellen_lesen {\"p_keys\":[\"state:ketten\",\"state:projekte\"]}",
+     "s": 4291,
+     "e": 4533,
+     "gz": 191,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_lesen {\"p_key\":\"state:verwaltung\"}",
+     "s": 4298,
+     "e": 4535,
+     "gz": 1029,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=value,version,updated_at&key=eq.state:eventlog ",
+     "s": 4309,
+     "e": 4536,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/dokumente_offene_pflicht_zaehlen {}",
+     "s": 4315,
+     "e": 4682,
+     "gz": 57,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_eigen_viele_lesen {\"p_keys\":[\"state:notation\",\"state:nichtkonformitaeten\",\"state:lnklaerung\",\"state:sonstige_antraege\",\"state:unterkunft\",\"state:f",
+     "s": 4539,
+     "e": 4701,
+     "gz": 302,
+     "st": 200
+    },
+    {
+     "m": "GET",
+     "id": "app_state?select=key,value,version,updated_at&key=in.(state:verwaltung) ",
+     "s": 4560,
+     "e": 4721,
+     "gz": 2,
+     "st": 200
+    },
+    {
+     "m": "POST",
+     "id": "rpc/app_state_praefix_lesen {\"p_praefix\":\"state:eventlog_tag_\",\"p_limit\":20000}",
+     "s": 4566,
+     "e": 4721,
+     "gz": 2,
+     "st": 200
+    }
+   ],
+   "fehler": [],
+   "nachlauf": {
+    "statisch_n": 0,
+    "statisch_gz": 0,
+    "supabase_n": 1,
+    "dateien": [],
+    "supabase_doppelt": []
+   },
+   "deckung": [
+    {
+     "f": "geteilt-DRdTI14N.js",
+     "zeichen": 3647345,
+     "genutzt": 652505,
+     "gz": 1164269
+    },
+    {
+     "f": "App-1dFIAy2H.js",
+     "zeichen": 1447596,
+     "genutzt": 246688,
+     "gz": 446565
+    },
+    {
+     "f": "vendor-start-ujxWFchb.js",
+     "zeichen": 476330,
+     "genutzt": 152182,
+     "gz": 136840
+    },
+    {
+     "f": "index-DOx_RvqM.js",
+     "zeichen": 424538,
+     "genutzt": 245907,
+     "gz": 128516
+    },
+    {
+     "f": "planFolger-DF3qRZgJ.js",
+     "zeichen": 9384,
+     "genutzt": 3014,
+     "gz": 3685
+    },
+    {
+     "f": "DispoTeamLeiste-BFJG-TEK.js",
+     "zeichen": 2512,
+     "genutzt": 589,
+     "gz": 1060
+    },
+    {
+     "f": "registerNachfuehrung-Dd-zbCEe.js",
+     "zeichen": 3808,
+     "genutzt": 2167,
+     "gz": 1411
+    },
+    {
+     "f": "liesZeile-B-gE1X1X.js",
+     "zeichen": 2370,
+     "genutzt": 1148,
+     "gz": 1222
+    },
+    {
+     "f": "ZentraleBand-BbbCNg4-.js",
+     "zeichen": 2955,
+     "genutzt": 2104,
+     "gz": 1256
+    },
+    {
+     "f": "rolldown-runtime-DAXXjFlN.js",
+     "zeichen": 1269,
+     "genutzt": 740,
+     "gz": 704
+    },
+    {
+     "f": "faulVorladen-CCeFzDrr.js",
+     "zeichen": 2365,
+     "genutzt": 1991,
+     "gz": 1047
+    },
+    {
+     "f": "stil-NMA5c3OC.js",
+     "zeichen": 1814670,
+     "genutzt": 1814597,
+     "gz": 306473
+    }
+   ],
+   "fremd": 0
+  }
+ ]
+}

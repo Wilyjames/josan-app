@@ -1,0 +1,222 @@
+
+BUILD : 133 fichiers sous assets/ (123 JS, 6 CSS) · JS 21999 KB brut / 5315 KB gz · CSS 221 / 36 KB gz · tout 22823 / 5898 KB gz
+index.html charge d'office (5, 259 KB gz sous assets/) : /fonts/inter.css /assets/index-DOx_RvqM.js /assets/rolldown-runtime-DAXXjFlN.js /assets/vendor-start-ujxWFchb.js /boot-wache.js
+   brut KB    gz KB  fichier
+      3574     1136  geteilt-DRdTI14N.js
+      1422      435  App-1dFIAy2H.js
+      1282      381  pdf.worker.min-CLrFZWeq.mjs
+      1274      368  geteilt-spaet-BxWPbkgM.js
+      1773      296  stil-NMA5c3OC.js
+       261      253  lnw-infrago-C1TqNTUE.pdf
+       908      248  exceljs.min-BSnPgFSx.js
+      1645      243  seiten-abdeckung-DjfnHkaC.js
+      3557      232  gate-sweep-BgQ80J4m.js
+       226      211  interne-baustellenkontrolle-xh6xu8hD.pdf
+       432      178  original-D9Sl4SOE.js
+       492      160  excel-BCfpsLCH.js
+       471      141  pdf-CtX9DgxM.js
+       465      133  vendor-start-ujxWFchb.js
+       416      125  index-DOx_RvqM.js
+       383      122  jspdf.es.min-r0oDQNQU.js
+       263       72  LohnBereich-DGM_FfG9.js
+        86       68  baustellen-checkliste-XS3Lh0jJ.pdf
+       283       64  AssistentFrage-ByIKwep2.js
+       194       58  TeamChat-DO7rQgel.js
+       228       57  sharepoint-DWQ5-vvx.js
+       148       47  index.es-CNX9_DFk.js
+       127       45  jsQR-c9YJYQxs.js
+       195       45  html2canvas-CNGsUNfu.js
+       168       43  UnterkunftBereich-DtNQVzxJ.js
+       136       34  VerwaltungBereich-CQYwqcZR.js
+       124       34  KraftstoffLeitstand-D5OsVV_k.js
+        98       30  TeamMaB1-BxunS4Z6.js
+       109       29  MaterialVerfolgung-DK6pJwmS.js
+        97       29  DiagnoseView-BAK84N9y.js
+[welt] Migrationen + Seed: 7393 ms
+[welt] Wochen: 25 KV, 25 Tabellen
+[welt] app_state: 134 Schlüssel, 8.3 MB — Welt in 9544 ms
+[échauffement] master : utilisable 4339 ms
+[connexion/1440] masque 1094 ms, repos 3687 ms, 18 statiques, JS 2137 KB gz, Supabase 0
+[connexion/390] masque 1110 ms, repos 3994 ms, 18 statiques, JS 2137 KB gz, Supabase 0
+[mitarbeiter/390] masque 1101 ms, utilisable 4895 ms, 22 statiques, JS 2208 KB gz, Supabase 16
+[einsatzleiter/1440] masque 1075 ms, utilisable 4482 ms, 24 statiques, JS 2144 KB gz, Supabase 27
+[lohn/1440] masque 1082 ms, utilisable 4576 ms, 25 statiques, JS 2177 KB gz, Supabase 26
+
+DÉMARRAGE (médiane de 3, RTT 150 ms, 1.5 Mo/s, 6 connexions, 390 = CPU ×4 ; froid, sans SW)
+cas            larg.  masque  login→  utilis.  stat.  JS n  JS KB gz  SB req  SB KB  vagues  doubles
+connexion       1440    1094       –     3687     18     9      2137       0      0       0        0
+connexion        390    1110       –     3994     18     9      2137       0      0       0        0
+mitarbeiter      390    1101    3555     4895     22    13      2208      16     39       6        0
+einsatzleiter   1440    1075    2030     4482     24    13      2144      27     81       8        0
+lohn            1440    1082    2138     4576     25    14      2177      26     79       8        0
+
+COUVERTURE connexion/1440 à « utilisable » : 36 % du JS chargé est exécuté (4851 KB bruts chargés sans servir)
+   15 % exécuté ·  3562 KB brut ·  1137 KB gz · geteilt-DRdTI14N.js
+   12 % exécuté ·  1414 KB brut ·   436 KB gz · App-1dFIAy2H.js
+   23 % exécuté ·   465 KB brut ·   134 KB gz · vendor-start-ujxWFchb.js
+   48 % exécuté ·   415 KB brut ·   126 KB gz · index-DOx_RvqM.js
+   26 % exécuté ·     2 KB brut ·     1 KB gz · liesZeile-B-gE1X1X.js
+   57 % exécuté ·     4 KB brut ·     1 KB gz · registerNachfuehrung-Dd-zbCEe.js
+   58 % exécuté ·     1 KB brut ·     1 KB gz · rolldown-runtime-DAXXjFlN.js
+  100 % exécuté ·  1772 KB brut ·   299 KB gz · stil-NMA5c3OC.js
+
+STATIQUES connexion/1440 :
+      8-163       4 KB index.html   ← demandé : /
+    187-341       1 KB fonts/inter.css
+    196-347       1 KB assets/rolldown-runtime-DAXXjFlN.js
+    197-353       2 KB boot-wache.js
+    187-440      47 KB fonts/inter-latin.woff2
+    196-553     126 KB assets/index-DOx_RvqM.js
+    196-558     134 KB assets/vendor-start-ujxWFchb.js
+    651-810       1 KB assets/registerNachfuehrung-Dd-zbCEe.js
+    652-810       1 KB assets/liesZeile-B-gE1X1X.js
+    672-833       8 KB favicon.png
+    698-857       4 KB index.html
+    680-930      80 KB rail-bg.jpg
+    815-976       5 KB assets/App-Nv8P6qy9.css
+    814-1013     26 KB assets/geteilt-DdOXUcZA.css
+    864-1627    299 KB assets/stil-NMA5c3OC.js
+    698-1637    436 KB assets/App-1dFIAy2H.js
+    839-2195   1137 KB assets/geteilt-DRdTI14N.js
+   2307-3668   1768 KB rail-bg.mp4
+
+COUVERTURE connexion/390 à « utilisable » : 36 % du JS chargé est exécuté (4851 KB bruts chargés sans servir)
+   15 % exécuté ·  3562 KB brut ·  1137 KB gz · geteilt-DRdTI14N.js
+   12 % exécuté ·  1414 KB brut ·   436 KB gz · App-1dFIAy2H.js
+   23 % exécuté ·   465 KB brut ·   134 KB gz · vendor-start-ujxWFchb.js
+   48 % exécuté ·   415 KB brut ·   126 KB gz · index-DOx_RvqM.js
+   26 % exécuté ·     2 KB brut ·     1 KB gz · liesZeile-B-gE1X1X.js
+   57 % exécuté ·     4 KB brut ·     1 KB gz · registerNachfuehrung-Dd-zbCEe.js
+   58 % exécuté ·     1 KB brut ·     1 KB gz · rolldown-runtime-DAXXjFlN.js
+  100 % exécuté ·  1772 KB brut ·   299 KB gz · stil-NMA5c3OC.js
+
+STATIQUES connexion/390 :
+      9-164       4 KB index.html   ← demandé : /
+    216-373       1 KB fonts/inter.css
+    216-373       1 KB assets/rolldown-runtime-DAXXjFlN.js
+    217-378       2 KB boot-wache.js
+    216-471      47 KB fonts/inter-latin.woff2
+    216-577     126 KB assets/index-DOx_RvqM.js
+    217-582     134 KB assets/vendor-start-ujxWFchb.js
+    912-1067      1 KB assets/registerNachfuehrung-Dd-zbCEe.js
+    912-1068      1 KB assets/liesZeile-B-gE1X1X.js
+    999-1159      8 KB favicon.png
+   1080-1242      4 KB index.html
+   1029-1263     80 KB rail-bg.jpg
+   1162-1380     26 KB assets/geteilt-DdOXUcZA.css
+   1246-1415      5 KB assets/App-Nv8P6qy9.css
+   1081-1875    299 KB assets/stil-NMA5c3OC.js
+   1081-2064    436 KB assets/App-1dFIAy2H.js
+   1081-2544   1137 KB assets/geteilt-DRdTI14N.js
+   2571-3929   1768 KB rail-bg.mp4
+
+COUVERTURE mitarbeiter/390 à « utilisable » : 40 % du JS chargé est exécuté (4752 KB bruts chargés sans servir)
+   17 % exécuté ·  3562 KB brut ·  1137 KB gz · geteilt-DRdTI14N.js
+   15 % exécuté ·  1414 KB brut ·   436 KB gz · App-1dFIAy2H.js
+   31 % exécuté ·   465 KB brut ·   134 KB gz · vendor-start-ujxWFchb.js
+   56 % exécuté ·   415 KB brut ·   126 KB gz · index-DOx_RvqM.js
+   79 % exécuté ·   282 KB brut ·    64 KB gz · AssistentFrage-ByIKwep2.js
+    3 % exécuté ·    17 KB brut ·     4 KB gz · SakraMappe-CNsBeQHK.js
+   23 % exécuté ·     4 KB brut ·     2 KB gz · maKatalog-BrFrNC8l.js
+   57 % exécuté ·     4 KB brut ·     1 KB gz · registerNachfuehrung-Dd-zbCEe.js
+
+STATIQUES mitarbeiter/390 :
+      7-161       4 KB index.html   ← demandé : /
+    210-364       1 KB assets/rolldown-runtime-DAXXjFlN.js
+    209-369       1 KB fonts/inter.css
+    210-369       2 KB boot-wache.js
+    209-461      47 KB fonts/inter-latin.woff2
+    210-568     126 KB assets/index-DOx_RvqM.js
+    210-578     134 KB assets/vendor-start-ujxWFchb.js
+    855-1011      1 KB assets/registerNachfuehrung-Dd-zbCEe.js
+    857-1011      1 KB assets/liesZeile-B-gE1X1X.js
+    947-1108      8 KB favicon.png
+    977-1184     80 KB rail-bg.jpg
+   1074-1229      4 KB index.html
+   1116-1337     26 KB assets/geteilt-DdOXUcZA.css
+   1186-1353      5 KB assets/App-Nv8P6qy9.css
+   1081-1868    299 KB assets/stil-NMA5c3OC.js
+   1777-1928      1 KB assets/faulVorladen-CCeFzDrr.js
+   1778-1938      4 KB assets/SakraMappe-CNsBeQHK.js
+   1875-2033      2 KB assets/maKatalog-BrFrNC8l.js
+   1785-2086     64 KB assets/AssistentFrage-ByIKwep2.js
+   1930-2096      8 KB favicon.png
+   1080-2132    436 KB assets/App-1dFIAy2H.js
+   1080-2611   1137 KB assets/geteilt-DRdTI14N.js
+  — après « utilisable » : 0 fichiers, 0 KB gz, 9 requêtes Supabase
+
+COUVERTURE einsatzleiter/1440 à « utilisable » : 40 % du JS chargé est exécuté (4610 KB bruts chargés sans servir)
+   18 % exécuté ·  3562 KB brut ·  1137 KB gz · geteilt-DRdTI14N.js
+   17 % exécuté ·  1414 KB brut ·   436 KB gz · App-1dFIAy2H.js
+   32 % exécuté ·   465 KB brut ·   134 KB gz · vendor-start-ujxWFchb.js
+   58 % exécuté ·   415 KB brut ·   126 KB gz · index-DOx_RvqM.js
+   23 % exécuté ·     2 KB brut ·     1 KB gz · DispoTeamLeiste-BFJG-TEK.js
+   57 % exécuté ·     4 KB brut ·     1 KB gz · registerNachfuehrung-Dd-zbCEe.js
+   48 % exécuté ·     2 KB brut ·     1 KB gz · liesZeile-B-gE1X1X.js
+   71 % exécuté ·     3 KB brut ·     1 KB gz · ZentraleBand-BbbCNg4-.js
+
+STATIQUES einsatzleiter/1440 :
+      9-164       4 KB index.html   ← demandé : /
+    185-341       1 KB fonts/inter.css
+    185-341       1 KB assets/rolldown-runtime-DAXXjFlN.js
+    185-345       2 KB boot-wache.js
+    185-437      47 KB fonts/inter-latin.woff2
+    185-544     126 KB assets/index-DOx_RvqM.js
+    185-550     134 KB assets/vendor-start-ujxWFchb.js
+    632-790       1 KB assets/registerNachfuehrung-Dd-zbCEe.js
+    634-790       1 KB assets/liesZeile-B-gE1X1X.js
+    649-806       8 KB favicon.png
+    666-817       4 KB index.html
+    656-912      80 KB rail-bg.jpg
+    793-956       5 KB assets/App-Nv8P6qy9.css
+    792-996      26 KB assets/geteilt-DdOXUcZA.css
+    818-1591    299 KB assets/stil-NMA5c3OC.js
+    671-1613    436 KB assets/App-1dFIAy2H.js
+    808-2171   1137 KB assets/geteilt-DRdTI14N.js
+   3314-3465      1 KB assets/faulVorladen-CCeFzDrr.js
+   2220-3608   1768 KB rail-bg.mp4
+   4418-4576      4 KB assets/planFolger-DF3qRZgJ.js
+   4544-4699      0 KB assets/ZentraleBand-VmuAzEfr.css
+   4544-4699      1 KB assets/ZentraleBand-BbbCNg4-.js
+   4545-4699      1 KB assets/DispoTeamLeiste-BFJG-TEK.js
+   4663-4822      8 KB favicon.png
+  — après « utilisable » : 0 fichiers, 0 KB gz, 6 requêtes Supabase
+
+COUVERTURE lohn/1440 à « utilisable » : 40 % du JS chargé est exécuté (4601 KB bruts chargés sans servir)
+   18 % exécuté ·  3562 KB brut ·  1137 KB gz · geteilt-DRdTI14N.js
+   17 % exécuté ·  1414 KB brut ·   436 KB gz · App-1dFIAy2H.js
+   32 % exécuté ·   465 KB brut ·   134 KB gz · vendor-start-ujxWFchb.js
+   58 % exécuté ·   415 KB brut ·   126 KB gz · index-DOx_RvqM.js
+   32 % exécuté ·     9 KB brut ·     4 KB gz · planFolger-DF3qRZgJ.js
+   23 % exécuté ·     2 KB brut ·     1 KB gz · DispoTeamLeiste-BFJG-TEK.js
+   57 % exécuté ·     4 KB brut ·     1 KB gz · registerNachfuehrung-Dd-zbCEe.js
+   48 % exécuté ·     2 KB brut ·     1 KB gz · liesZeile-B-gE1X1X.js
+
+STATIQUES lohn/1440 :
+      6-162       4 KB index.html   ← demandé : /
+    188-343       1 KB fonts/inter.css
+    188-343       1 KB assets/rolldown-runtime-DAXXjFlN.js
+    188-347       2 KB boot-wache.js
+    188-440      47 KB fonts/inter-latin.woff2
+    188-548     126 KB assets/index-DOx_RvqM.js
+    188-553     134 KB assets/vendor-start-ujxWFchb.js
+    658-814       1 KB assets/registerNachfuehrung-Dd-zbCEe.js
+    658-814       1 KB assets/liesZeile-B-gE1X1X.js
+    682-845       8 KB favicon.png
+    705-856       4 KB index.html
+    690-943      80 KB rail-bg.jpg
+    817-974       5 KB assets/App-Nv8P6qy9.css
+    817-1005     26 KB assets/geteilt-DdOXUcZA.css
+    858-1622    299 KB assets/stil-NMA5c3OC.js
+    708-1648    436 KB assets/App-1dFIAy2H.js
+    847-2205   1137 KB assets/geteilt-DRdTI14N.js
+   2897-3052      1 KB assets/faulVorladen-CCeFzDrr.js
+   2248-3652   1768 KB rail-bg.mp4
+   4008-4162      4 KB assets/planFolger-DF3qRZgJ.js
+   4081-4236      1 KB assets/ZentraleBand-BbbCNg4-.js
+   4081-4236      0 KB assets/ZentraleBand-VmuAzEfr.css
+   4081-4236      1 KB assets/DispoTeamLeiste-BFJG-TEK.js
+   4162-4528      8 KB favicon.png
+   4313-4555     34 KB assets/KraftstoffLeitstand-D5OsVV_k.js
+  — après « utilisable » : 0 fichiers, 0 KB gz, 1 requêtes Supabase
+CODE=0
