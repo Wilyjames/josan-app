@@ -1,4 +1,5 @@
 // Gestes communs des sondes off-c (pas un banc). DONNÉES INVENTÉES.
+import fs from "node:fs";
 /** Coupe / rend le réseau d'un contexte : navigator.onLine ET le double Supabase (page.route passe avant setOffline). */
 export function netzSchalter(w) {
   const aus = new Set();
@@ -35,7 +36,7 @@ export async function anfragen(w) {
 }
 export const warteBis = async (fn, { ms = 60000, takt = 500 } = {}) => { const ende = Date.now() + ms; for (;;) { const x = await fn(); if (x) return x; if (Date.now() > ende) return null; await new Promise((r) => setTimeout(r, takt)); } };
 export function urteil(name, ok, mess, datei) {
-  if (datei) { try { import("node:fs").then((fs) => fs.writeFileSync(datei, JSON.stringify(mess, null, 2) + "\n")); } catch { /* relevé facultatif */ } }
+  if (datei) { try { fs.writeFileSync(datei, JSON.stringify(mess, null, 2) + "\n"); } catch { /* relevé facultatif */ } }
   console.log(JSON.stringify({ banc: name, ergebnis: ok ? "VERT" : "ROUGE", ...mess }, null, 2));
   return ok ? 0 : 1;
 }
