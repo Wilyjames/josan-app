@@ -576,3 +576,73 @@ le balayage des droits a appris à le faire le 15.10.
 - **Série large + `npm run build` : en cours sur ce head**, seuls, sans rien à côté (la série porte des bancs de TEMPS). Les deux codes nus partent au chef dès qu'elle rend.
 - **LOT 17 prêt à poser** (n°55 à n°58 — `herkunft.js`, `fileindex.js`, `dokument/register.js`, `dokument/suche.js`), chacun avec son banc rouge-avant / vert-après. Posé dès la série finie : on ne touche pas `src` pendant une série de temps.
 - Reste ensuite **43 fichiers** de l'inventaire du lot 7 : `kontenFehler.js` (172), `gleissicherung.js` (156), `dokument/vertrauen.js` (relu en partie), `dokument/versionenArchiv.js`, la fin de `funktionsliste.js`.
+
+## LOT 18 — `kontenFehler.js` lu en entier (172 l.), sur ordre du chef : les fichiers qui portent un droit ou de l'argent
+
+Ordre d'A.chef-lib (bus, 16:38Z) : « relis seulement les fichiers qui portent un
+droit ou de l'argent : `herkunft.js`, `kontenFehler.js`, `dokument/register.js`,
+`dokument/vertrauen.js` et la fin de `funktionsliste.js` ».
+
+**Aucun défaut à corriger dans la partie « comptes »** : `kontenStatus`,
+`kontenGelesen`, `kontenFehlerText` et `adminAntwortFehler` tiennent leur loi
+(« 401/403 = on n'a RIEN lu ; 200 à zéro ligne = il n'y en a pas »), et les deux
+seuls appels de `adminAntwortFehler` (App.jsx l.17801 et l.18746) lisent le corps
+**une** fois chacun : le `ctx.json()` à un coup n'est pas un défaut ici.
+
+### CONSTAT, et c'est contre MON propre lot — `passwortFehlerText` est une SECONDE copie d'une règle qui existait déjà
+
+J'ai écrit `passwortFehlerText` (P100-11, cette campagne) avec sa table privée
+`PASSWORT_FEHLER`. Or la maison a **un seul corps** pour ce travail, et il est
+plus complet que le mien : `src/lib/fehlerKlartext.js` — qui **n'est pas à moi**
+(exclu de ma part par ta consigne) et que **`App.jsx` importe déjà** (l.35), dont
+il se sert pour tous ses toasts (`toastText`, l.3688).
+
+Les deux copies **diffèrent déjà**, exactement comme la maison l'annonce :
+
+| cas | ma table (`kontenFehler.js`) | le corps de la maison (`fehlerKlartext.js`) |
+|---|---|---|
+| mot de passe identique | « Das neue Passwort muss sich vom alten unterscheiden. » | **la même phrase, mot pour mot** (l.139) — j'ai recopié ce qui existait |
+| mot de passe faible | « Das Passwort ist zu schwach. » | « Dieses Passwort ist zu leicht zu erraten — bitte ein anderes wählen. » (l.141) |
+| mot de passe trop court | *rien* → « bitte erneut versuchen » | « Das Passwort ist zu kurz — **mindestens N Zeichen**. » (l.140) |
+| **limite d'envoi (429)** | *rien* → « bitte erneut **versuchen** » | « Bitte **N Sekunden** warten und dann erneut versuchen. » (l.149) et `ZU_VIELE` (l.132-133) |
+| il faut se reconnecter d'abord | *rien* | « Bitte zuerst neu anmelden und dann das Passwort ändern. » (l.147) |
+| compte banni | *rien* | `KONTO_GESPERRT` (l.150) |
+
+La ligne de la limite est celle qui coûte : un 429 d'Auth rend aujourd'hui
+« bitte erneut versuchen », qui invite à **recommencer tout de suite** — c'est
+mot pour mot le défaut que ce même fichier a déjà payé le 07.10 pour les
+invitations groupées (« un 429 devenait *bitte einen Moment warten*, qui invite à
+RECOMMENCER tout de suite »), et il est revenu par ma porte.
+
+**Je ne le corrige pas, et voici pourquoi.** Les trois chemins possibles sont
+tous fermés de mon côté :
+1. ajouter les arms manquants à ma table = une **troisième** copie, et la
+   divergence garantie ;
+2. importer `fehlerKlartext.js` dans `kontenFehler.js` = ce module tire
+   `storage.js` (donc Supabase), contre la loi que son propre en-tête écrit —
+   « une règle qu'un banc ne peut pas lire sans monter Supabase et un DOM est
+   une règle que personne ne relit » ;
+3. la seule bonne : **retirer** `passwortFehlerText` et faire appeler au
+   `PasswordModal` le corps que `App.jsx` a déjà sous la main. C'est **une
+   ligne**, et elle est dans `App.jsx`, qui n'est pas à moi.
+
+**PROPOSITION au chef** (elle RETIRE une copie, elle n'en ajoute pas) : au
+propriétaire d'`App.jsx`, remplacer `setErr(passwortFehlerText(error))` par le
+corps unique (`fehlerKlartext`, déjà importé l.35) ; je retire `passwortFehlerText`
+et sa table de `kontenFehler.js` **dans le même train**, jamais avant — le retirer
+d'abord laisserait l'écran sans phrase. Mon banc `p100-11-passwort-fehler-auf-deutsch`
+suit le corps unique, cas par cas, et je dirai chaque attente qui change.
+
+### Deux constats bornés, non corrigés (mesurés comme NON atteignables aujourd'hui)
+- `kontenFehlerText` l.106 rend le mot du serveur dès que la porte a nommé un
+  `grund`, **sans vérifier que ce mot est allemand** : la doctrine suppose que la
+  porte n'en pose que sur les refus dont elle a rédigé la phrase. C'est vrai des
+  quatre `grund` d'aujourd'hui (`versand_limit`, `konto_besteht`, `schon_aktiv`,
+  `kein_konto`) ; un `grund` futur posé sur un mot d'Auth passerait en anglais.
+- l.112 et l.114 jugent `wortlaut` **quel que soit le statut**, donc avant le
+  dernier `return` qui garde la phrase du serveur : un 400 dont la phrase
+  contiendrait « quota » ou « too many » perdrait son seul renseignement utile.
+  Mesuré sur `supabase/functions/admin-accounts/index.ts` : **aucune** des
+  phrases 400 du serveur ne porte ces mots (« email und role erforderlich »,
+  « Unbekannte Rolle », « userId erforderlich », …). Pas de correction sur une
+  hypothèse ; le constat reste ici.
