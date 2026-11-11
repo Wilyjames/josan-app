@@ -1,8 +1,8 @@
 // ROUGE VOULU : « Eigene Kosten erfassen » montre « 🎯 Direkt auf EINE Baustelle » alors que la
 // Baustelle est « — Pauschal / global — » ; le coût enregistré part en PAUSCHAL (nach Einsatztagen) —
 // le formulaire annonce une ventilation, le moteur en applique une autre. À verdir par la correction
-// dans src/modules/statistik/components/StatistikBereich.jsx (KostenTab, `leer` l.1494 et la valeur
-// du JosanWahl « Verteilung » l.1652) : afficher la règle EFFECTIVE (`wirkungFuer`, logic.js l.277-292).
+// dans src/modules/statistik/components/StatistikBereich.jsx (KostenTab, `leer` l.1495 et la valeur
+// du JosanWahl « Verteilung » l.1653) : afficher la règle EFFECTIVE (`wirkungFuer`, logic.js l.277-292).
 //
 // Parcours 098 (Administrator · Controlling › Kostenmodell), au navigateur : Freie Kategorie
 // « Testkat », Bezeichnung « Miete Lager », Betrag 1000, Speichern sans toucher Baustelle ni

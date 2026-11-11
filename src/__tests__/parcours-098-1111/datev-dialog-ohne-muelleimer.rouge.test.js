@@ -5,7 +5,7 @@
 //
 // Parcours 098 (Administrator · Lohn & Gehalt), au navigateur : « DATEV » → boîte
 // « 🗑 DATEV-Export — keine Datei … [Zur Akte: …] » en rouge. FrageHost rend
-// `gefahr = aktuelle.gefahr !== false` (src/components/FrageHost.jsx l.68) : sans `gefahr: false`,
+// `gefahr = aktuelle.gefahr !== false` (src/components/FrageHost.jsx l.67) : sans `gefahr: false`,
 // toute question prend l'icône 🗑 de Bestaetigen.jsx l.80-81.
 import { describe, it, expect, vi } from "vitest";
 import { datevPnrVerweigern } from "../../lib/datevPersonalnr.js";
