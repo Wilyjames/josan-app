@@ -12677,7 +12677,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .mobbar-platz{display:none}
 @media(max-width:430px){
  /* La hauteur de la barre plus la zone sure : le contenu s arrete au-dessus. */
- .mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))}
+ .mobbar-platz{display:block;height:calc(64px + var(--sicher-unten))} html[data-komm-voll] .mobbar-platz{display:none}
  /* Sur telephone le cadenas est toujours visible : il n y a pas de survol. */
  .side-grp-pin{opacity:1}
  .side-ordnung{padding-bottom:calc(var(--sp-3) + var(--sicher-unten))}
