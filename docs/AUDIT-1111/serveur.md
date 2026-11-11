@@ -29,6 +29,9 @@ Rôles demandés → colonnes : MA = `MA` ; Dispo = `EL (Dispo)` (einsatzleiter)
 | **AUS-02** | **MAJEURE — à trancher par le propriétaire** | `supabase/functions/admin-accounts/index.ts` l.375-403 (garde A1) et l.860-866 (`updateUserById(userId, { password: newPassword … })`) | La garde A1 ne protège que les comptes **master**. Tout porteur de `sonder.vollzugriff` (Geschäftsführung) pose un mot de passe de son choix sur le compte d'une autre GF, du Lohn, de la Verwaltung… et se connecte à sa place ; le Verlauf signe alors au nom de la victime. Le geste est tracé (`spur("resetPassword")`), pas silencieux. Correction proposée : exiger `rechte.write` dès que la cible porte un profil Dispo (mot de passe temporaire réservé aux comptes MA et aux comptes jamais confirmés), ou décision écrite du propriétaire que c'est voulu. | NON COUVERT par banc (code Deno, aucun harnais edge dans le dépôt pour cette route) — preuve = lecture fichier:ligne | M2.chef-serveur-2 (fonction edge du domaine s-edge) |
 | AUS-03 | MINEURE | admin-accounts l.570, 604, 607, 608, 646, 648, 757, 868, 877, 949, 954 ; backfill l.281 (+ l.893, l.1198) | Le texte brut de Postgres / Auth (`error.message`, `roh`) part encore au client (contraire à S-EDGE-10) : noms de tables et de contraintes visibles. Appelants privilégiés seulement (admin, Verwaltung pour invite/reinvite), aucun secret. | NON COUVERT (Deno) | M2.chef-serveur-2 |
 | AUS-04 | MINEURE | notify l.341 | Tout profil Disposition, même `ohne_recht` (critère déjà calculé l.298-306 pour le retrait), diffuse à `ma:*` ou à n'importe quel `konto:<uuid>` avec `prio: kritisch` → push sur tous les téléphones. | NON COUVERT (Deno) | M2.chef-serveur-2 |
+| AUS-06 | MINEURE | `app_state_lesbar`, 20261103180000 l.450-452 (`coalesce(…, true)`) — ancien constat BUG-HUNTER SIM5 DROITS-ATTENDUS 1.1 | Une clé sans ligne de lecture est lisible par TOUT profil Dispo : FG, UK, KS, Mat lisent state:statistik, state:koordination, state:dossiers. | `src/__tests__/m2-audit-serveur/aus-06-08-anciens-constats.rouge.test.js` (4 cas rouges) | M2.chef-serveur-2 |
+| AUS-07 | MINEURE | `wochen_bestaetigungen` unique (woche_tag, namens_schluessel), 20260912140000 l.369 ; `lohn_ma_uuid` ignore `aktiv` (20260912170000 l.131-134) — ancien constat K4 G43 | Deux salariés actifs de même nom partagent une confirmation de semaine ; la confirmation de l'un vaut pour l'autre. | même fichier (rouge : 23505) | M2.chef-serveur-2 |
+| AUS-08 | MINEURE — à trancher | `werksreset_tabellen`, 20260912370000 l.54 (`authorize('config.write')`) — ancien constat K4 38#7 | Le client exige `sonder.werksreset` (Adm seul), le serveur `config.write` (Adm + GF) : la GF déclenche le Werksreset par appel direct. | même fichier (rouge : trocken accepté) | M2.chef-serveur-2 |
 | AUS-05 | MINEURE (durcissement) | admin-accounts l.196-198 (`redirectTo` borné en longueur seule) ; l.986/1016 (`mitarbeiter_id` de kontoUmhaengen non borné) | Supabase Auth filtre `redirectTo` par sa liste « Redirect URLs » : abus seulement si cette liste a un joker large. `mitarbeiter_id` : admin seulement. | NON COUVERT (Deno) | M2.chef-serveur-2 |
 
 ## 3. Vérifications ligne à ligne sans faute (résumé)
@@ -51,6 +54,42 @@ Rôles demandés → colonnes : MA = `MA` ; Dispo = `EL (Dispo)` (einsatzleiter)
 | Un MA écrase la cloche d'un autre expéditeur par `quelle_id` (notify l.425) | lot L, interrupteur `glocke_fremde_fest` (docs/schalter/lot-l-sicherheit.md) |
 | Feldgruppe « ganz » de gf-c-12 ; P059-1 loehne (Lohn) ; antraege lnb ; stunden Dispo | M2.chef-serveur-2 (428500…428900) |
 | Vues definer ma_dokumente_meta / team_kontakte | DROITS-FUITES 5 et 6 (20261106120300/120400) |
+
+## 4bis. ANCIENS AUDITS — état sur 32i (ordre du propriétaire)
+
+Lus : BUGS-947 (TOUS-LES-BUGS, RAPPORT-CLOTURE : L01 7, L15 3, L16 65 non faits ; TRAIN-3-DETTES), AUDIT-FINDINGS, SICHERHEITSAUDIT-2026-09-12, TEST-FINAL/03-AUTH-DROITS, TEST-ULTIME/REGISTRE-DEFAUTS (part serveur), SIM5 (BUG-REPORT et REJECTIONS : gabarits vides ; DROITS-ATTENDUS, INSTRUMENT-DROITS), AUDIT-SUPABASE-24-10, DROITS-FUITES, audit-w2, D01-FK-INDEX, W4-SCHREIBMATRIX-LUECKEN, VT2609 offene-anker (0 serveur), AUDIT-BUSINESS K4 et E3–E9. 29 bancs anciens rejoués : 29 verts. `node scripts/db-manifest.mjs vergleich` : 0 écart avec le manifeste de prod.
+
+Non faits de BUGS-947 côté serveur : L01 0/7 ; L15 0/3 (instrument) ; L16 8/65, dont 7 corrigés et prouvés, le 8e = X7①(b) `state:finanzen` (porte e20, ci-dessous).
+
+| Réf. | Constat | État 32i | Preuve |
+|---|---|---|---|
+| L15 JOSAN-V2-001 | droits d'écriture d'app_state seulement dans le navigateur | CORRIGÉE-PROUVÉE (reste : renommage → AUS-01) | bugs947/l15/josan-v2-001-… vert 12/12 |
+| L15 T2 / L16 X7①(a) | clés sensibles, app:stammdaten lus par tous | CORRIGÉE-PROUVÉE | bugs947/l15/t2-… vert 6/6 ; s1/s1-rls-fermer-pglite vert 15/15 |
+| L16 2, 22, 23, 24, 39, X6②, A.2 invite ; CLÔTURE §5.1 | admin-accounts : admin désactivée, listUsers 200, delete « ok », setRole MA→Dispo, auto-suppression, drole manquant, compte sans profil, GF crée un master | CORRIGÉE-PROUVÉE | m2-s-edge/admin-accounts 19/19 ; bugs947/l15/routage-l16-admin-accounts-gardes 8/8 ; audit2-serveur/edge-setdroles-kein-ma-wird-dispo 3/3 ; audit-droits/a1-gf-uebernimmt-administrator 10/10 |
+| L16 X7①(b), TF-144, K4 38#8, DROITS-ATTENDUS 1.3 | state:finanzen lu par les 15 Dispo | CORRIGÉE derrière porte **e20 AUS** (décision K1E-03 (b), 20261031160300) | c15-e20 vert ; **à basculer par A** |
+| L16 X1, P1-002, S060-2 | CAS sans version ; updated_at du navigateur | CORRIGÉE derrière `app_state:stempel` AUS (20261111426000) | m2-s-realtime/app-state-stempel-pglite 17/17 |
+| P0-001, TF-145, sondes 34/39 | droits anon | CORRIGÉE-PROUVÉE | rechte/c15-anon-tuer-zu-pglite 6/6 ; matrice §6-9 colonne anon = X |
+| SICHERHEITSAUDIT 3.1, sonde 08 | tables sans RLS | CORRIGÉE-PROUVÉE | 0 table sans RLS (§1) ; manifeste |
+| SICHERHEITSAUDIT 3.2 ; §5 ; 6.5 | grants par défaut ; un compte se promeut par profiles ; policies du bucket non versionnées | CORRIGÉE (3.2 prouvée ; §5 et 6.5 sans banc dédié) | 20260912070000 ; sonde : update profiles.drole → 0 ligne ; 20261027030000 + §8 |
+| TF-107, TF-146 | compte désactivé lit encore | ENCORE PRÉSENTE = CONNUE S-DROITS-01 (porte e42_40) | §4 |
+| TF-139, TF-131, TF-163…170 | master hors domaine ; PM décide un Nachtrag ; MA lit salaires/marges/Verlauf | CORRIGÉE-PROUVÉE | w4/w4-rechte-alle-rollen 13/13 ; m2-s-chantier/pd-projekte-rechte ; droits-fuites/matrix-16 |
+| TF-143 | KS / Mat / LN réécrivent `plan:week:*` par le REST sans garde de colonne | **NON VÉRIFIABLE ICI** : neutralisé si `read_from.planung = tables` (trg_14 plan_week_kopie_wache, 20261103170000 l.127-149) ; FAUTE MAJEURE sinon | demande à A : lire `read_from.planung` en prod |
+| REGISTRE n473 | graphies anciennes (`HIBA`) d'une écriture REST directe non normalisées | ENCORE PRÉSENTE, MINEURE (portes corrigées) | n473 vert 6/6 ; `funktions_code('HIBA')` = 'HIBA' |
+| DROITS-FUITES (12) ; K4 G8a, G8b, G9, G20, G25, G28, G39a, G40, G41 ; W4 A1 ; S04 ; D01-FK-INDEX ; D01-ADVISOR ; E3, E4, E5, E6, E8, E9 | fuites MA, cloches, Nachträge, plan, journaux, FK, index, CHECK… | CORRIGÉE-PROUVÉE | matrix-16, glocke-droits/a1, audit-g4b/g9, w4/luecke-g20, g25-nachtrag-archiv, k4/g28, audit-g4b/g39, qcm/los-r1b-c3, w4/g41, w4/r31, ext33/d01-fk-index, audit-e4/e4-rechte-realtime, audit-e7 (verts) |
+| DROITS-ATTENDUS 1.1 | `else true` d'app_state_lesbar | ENCORE PRÉSENTE → **AUS-06** | banc rouge |
+| K4 G43 | homonymes | ENCORE PRÉSENTE → **AUS-07** | banc rouge |
+| K4 38#7 | Werksreset jugé sur config.write | ENCORE PRÉSENTE → **AUS-08** | banc rouge |
+| K4 G39b | la MA lit `state:notifv2` en entier (cloches `dispo:lohn` comprises) | corrigée derrière **porte e16 AUS** (20261031160100) ; MAJEURE si la clé est remplie en prod | à basculer par A |
+| K4 38#6, 38#9 ; K4 G38 ; K4 G10 | Postfächer d'Abteilung, droits spéciaux ; 2e compte sur une fiche ; montants dans le Verlauf | corrigées derrière portes **e19, e21, c12, `verlauf:lohnsatz_maske` AUS** | état réel en prod NON VÉRIFIABLE ICI |
+| E4 NEU-SRV-01 | `am` du Verlauf dans le futur | ENCORE PRÉSENTE en prod : 20261105030100 n'est **pas posée** (manifest-abweichungen « ausstehend ») | e4-verlauf-am-begrenzt vert sur le dépôt seulement ; **pose = A** |
+| K4 G42 | aucun contrôle de qualité, `kv_spiegel_fehler` sans alarme | ENCORE PRÉSENTE, MINEURE (exploitation) | aucune tâche cron ni edge ne lit `kv_spiegel_fehler` |
+| E3 G6-006 | bascule zuweisungen → schicht_zeilen décidée, pas faite | ENCORE PRÉSENTE, MINEURE (rien ne fuit : aides RLS sur table vide = refus) | 20261105010300 l.5-30 (commentaire seul) |
+| SICHERHEITSAUDIT 3.5, 4.1/4.6/4.7 ; D01-ADVISOR mots de passe fuités ; E3 G6-029 verify_jwt ; sonde 22 ; S0x ; G44 | réglages Auth, réseau, déploiement, données de prod | NON VÉRIFIABLE ICI | hors dépôt |
+| TABLEAU 23/29, 31/36 ; K06.17 ; K4 6a using(true) ; E7/E9 colonnes ouvertes | matériel TL, jumeau, lectures MA laissées, catalogues | VOULUE | ordre 24.10 ; K06.17 ; D03 ; E9 README |
+
+**Compte (≈ 95 constats serveur)** : CORRIGÉE-PROUVÉE 53 · CORRIGÉE derrière une porte AUS 9 (e20, e16, e19, e21, c12, lohnsatz_maske, stempel ×2, e42_40) · CORRIGÉE-SANS-BANC 8 · ENCORE PRÉSENTE 8 (dont 3 → AUS-06/07/08 avec banc, 1 connue S-DROITS-01, NEU-SRV-01 = pose, n473/G42/G6-006 mineures sans banc) · VOULUE 8 · NON VÉRIFIABLE ICI 15 (dont TF-143) · NON VÉRIFIÉ 1 (« abschluss.oeffnen sans trigger », porte E21).
+
+**Attention sur la matrice §6-9** : `supabase/baseline/rollenrechte-produktion.json` date du 03.11, avant G40 (20261109110000 retire la paie à l'Einsatzleitung). Les cases L- de l'EL sur lohnfreigabe / azkkorrektur / lohnkosten sont un reste de ce relevé, pas l'état de la prod. À relever par A.
 
 ## 5. NON COUVERT (trou sans banc, avec le risque)
 
