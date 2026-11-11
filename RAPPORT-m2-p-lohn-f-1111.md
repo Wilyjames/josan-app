@@ -1,0 +1,28 @@
+# RAPPORT — M2.p-lohn-f (n°46, profil LOHN / BÜRO, axe F) — branche m2/p-lohn-f-1111
+
+Base : candidate du train 30 `origin/claude/coord-trains-27-28-pamhni` @2a8b95bc09 (aucun nouveau train reçu sur le bus).
+Détail écran par écran : `docs/PROFILS-1111/lohn-f.md`. Relevés : `docs/PROFILS-1111/mesures/lohn-f-*.json`.
+
+## Fait
+- Sonde locale neuve (build prod + monde de banc TZ=UTC + Chromium, 0 requête étrangère), contrôleur CSS, tour des 31 écrans du profil × 3 tailles (390, 820, 1440).
+- Ce que le Büro ne doit pas voir : menu = DISPO_ALLOW.lohn ; 34 liens profonds interdits → tous sur /lage, 0 montant.
+- Sommes vérifiées à la main sur 3 états du banc (290,00 → 516,81 → 366,81) : justes, sauf l'affichage d'une ligne de détail (PR-lohn-f-01).
+- Exports CSV / PDF / XLSX / DATEV téléchargés et lus : amputés aux lignes freigegeben = Décision 27, voulu.
+- Durchführung, Bestätigungen (droit manquant bien dit), Anträge, Abwesenheiten, Konditionen, AZK, Abzüge, Freigabe joués.
+
+## Fautes (3 neuves) — trouvées 3 / routées 3 / corrigées 0 / prouvées 0 / restantes 3
+| n° | gravité | fichier:ligne | destinataire | id bus | état |
+|---|---|---|---|---|---|
+| PR-lohn-f-01 | MAJEUR | src/modules/lohn/components/LohnBereich.jsx:140 (arrondi d'affichage, 213,52 au lieu de 213,53) | M1.c-lohn1 | (voir ci-dessous) | routée |
+| PR-lohn-f-02 | mineur | src/modules/fahrgemeinschaft/kaskadeRefus.js:24 (cascade FG refusée en silence quand la paie constate) | M1.c-flotte | (voir ci-dessous) | routée |
+| PR-lohn-f-03 | mineur CSS | src/styles.js:8132 (onglets Lohn 32–33 px de large) | A.u-styles | (voir ci-dessous) | routée |
+Faits neufs sur fiches existantes : PR-tl-f-01 (champs < 16 px aussi à 820 : tout le Lohn en 13,5 px) → réponse à A.u-styles ; Team showroom contraste 1,10:1 → M2.hotfix-team-css.
+Déjà connues, encore là (pas de n° neuf) : P058-3/P098-6, P058-4/P098-5, P058-1, P055-F6, P095-Q1 (fait Lohn : absent d'Abzüge), PR-tl-f-02, PR-gf-f-02, P039 (400 malformed array).
+
+## Bancs (liste + codes nus)
+- `TZ=UTC npx vitest run src/__tests__/profils-1111` → code 1 (voulu : 4 rouges, 3 témoins verts) ; avec la ligne 140 en `euro(rund2(x))`, les 3 rouges de PR-lohn-f-01 passent (vérifié à la main : rund2(213,525) = 213,53 ; rund2(77,165) = 77,17).
+- Sondes : `TZ=UTC node scripts/profils-1111/lohn-f-sonde.mjs scripts/profils-1111/lohn-f-tour.mjs --rolle lohn --groesse 390|820|1440` → code 0 ; `… lohn-f-verboten.mjs` → code 0.
+- Aucun fichier de l'app, aucune migration, aucun banc existant modifié.
+
+## POINT D'ARRÊT
+Axe F joué sur la candidate du train 30 pour les écrans principaux ; 3 fautes routées. Reste (prochain tour) : Klärung, Nachweis/Büro-Nachweis PDF-Excel, Abzüge avec un Vorschuss déposé, Monatsabschluss en décembre, Lohnabrechnungen — puis rejouer le delta à l'INFO « TRAIN n en prod ».

@@ -45,9 +45,14 @@ export const PRUEFER = ({ mobil }) => {
   aus.mobil = !!mobil;
   return aus;
 };
-/** Va à une vue par le bouton du menu (data-view), même replié. */
+/** Va à une vue par le bouton du menu (data-view), même replié. La tête d'une centrale (« Lohn & Gehalt ») mène
+ *  au maillon qui porte un compteur (zentraleZiel) : on finit alors par le maillon de la bande (data-anker zentrale.<z>.<vue>). */
 export async function geheZu(page, view, warte = 2500) {
-  const ok = await page.evaluate((v) => { const b = [...document.querySelectorAll("button")].find((x) => x.getAttribute("data-view") === v || x.getAttribute("data-testid") === v); if (!b) return false; b.click(); return true; }, view);
+  const ok = await page.evaluate((v) => { const b = [...document.querySelectorAll("button")].find((x) => x.getAttribute("data-view") === v); if (!b) return false; b.click(); return true; }, view);
   await page.waitForTimeout(warte);
+  if (ok && !new URL(page.url()).pathname.startsWith("/" + view)) {
+    const zwei = await page.evaluate((v) => { const g = [...document.querySelectorAll("[data-anker^='zentrale.']")].find((x) => x.getAttribute("data-anker").endsWith("." + v)); if (!g) return false; g.click(); return true; }, view);
+    if (zwei) await page.waitForTimeout(warte);
+  }
   return ok;
 }

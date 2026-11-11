@@ -1,0 +1,166 @@
+{
+ "menue": [
+  "lage",
+  "assistent",
+  "monat",
+  "plan",
+  "quartal",
+  "bilanz",
+  "postfach",
+  "datencenter",
+  "fuel",
+  "showroom",
+  "unbest",
+  "durchfuehrung",
+  "antr",
+  "abwesenheiten",
+  "todos",
+  "urlaubverw",
+  "lohnauto",
+  "lohn",
+  "lohnmonat",
+  "loehne",
+  "abweichungen",
+  "dokumentation",
+  "konto"
+ ],
+ "menueVerboten": [],
+ "tief": {
+  "stamm": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "kosten": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "finanzen": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "rentab": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "gfcockpit": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "cockpit": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "koord": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "speicher": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "verlauf": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "diagnose": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "medizinisch": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "dokumente": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "schulungen": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "bestaetigungen": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "psakleidung": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "material": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "matverfolgung": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "ln": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "wa": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "statzuord": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "statkosten": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "defizit": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "fzliste": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "fzkosten": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "unterkunft": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "fahrgemeinschaft": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "projekte": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "notation": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "entscheidungen": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "auditmappe": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "qmcockpit": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "ziele": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "ueberwachung": {
+   "pfad": "/lage",
+   "euro": 0
+  },
+  "todosall": {
+   "pfad": "/lage",
+   "euro": 0
+  }
+ }
+}

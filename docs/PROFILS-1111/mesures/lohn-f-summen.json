@@ -1,0 +1,7 @@
+{
+ "quelle": "Lohn (automatisch) › Lohn-Monat, November 2026, monde de banc (MA1–MA5 = comptes fictifs du banc, montants de banc)",
+ "vor_bestaetigung": { "zeilen": 2, "brutto": "290,00", "ma5_ausfall_bezahlt": "7:30 h × 20,00 (325 BÜP fest) = 150,00", "ma2_urlaub": "8 h × 17,50 = 140,00", "hand": "150,00 + 140,00 = 290,00", "gleich": true },
+ "nach_bestaetigung_ma1": { "schicht": "Mo 09.11 07:05–19:02 (Ist), Pause 60 min → 10:57 h", "grundlohn_hand": "657/60 × 19,50 = 213,525 → 213,53 (rund2)", "grundlohn_zeile_ma": "213,53", "grundlohn_detailzeile": "213,52 (FAUX, PR-lohn-f-01)", "uez_hand": "(10,95 − 8) h × 18,00 (Grundlohn, ab 01.11.2026) × 25 % = 13,275 → 13,28", "uez_ecran": "13,28", "vma": "8,00 (≥ 8 h)", "brutto_ma1": "226,81", "auszahlung_ma1": "234,81", "summe_brutto": "516,81 = 150,00 + 226,81 + 140,00", "gleich": true },
+ "nach_nicht_durchgefuehrt_ma5": { "geste": "Durchführung KW 45 › Fr 06.11 › ✗ Nicht durchgeführt (Grund « Einsatz kurzfristig storniert »), par la Lohnbuchhaltung", "summe_brutto": "366,81 = 226,81 + 140,00", "gleich": true, "konsole": "Fahrgemeinschaft-Kaskade verweigert (PR-lohn-f-03)" },
+ "exporte_vor_freigabe": { "csv": "Summe 0 Zeilen", "pdf": "Mitarbeiter 0, Brutto 0,00 €, « teilweise — 0 von 2 freigegeben »", "xlsx": "Summe 0", "datev": "Kopf seul, Dialog « Zeilen ohne Lohn-Freigabe bleiben draußen »", "urteil": "voulu — Décision 27 (05.09.2026, LohnBereich.jsx:968-975 freigabeAuswahl) : pas une faute" }
+}
