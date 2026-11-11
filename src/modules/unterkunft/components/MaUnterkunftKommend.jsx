@@ -9,7 +9,7 @@
 //  Dans un fichier à part : App.jsx est cité par numéro de ligne, il ne
 //  gagne que le montage, posé sur des lignes existantes. Aucun montant.
 // ============================================================
-import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query"; import { telefonLink } from "../schirmRegeln.js"; import { heuteIso } from "../../../lib/dates.js";
 import { tt } from "../../../i18n.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../repository.js";
 import { maUnterkunftAm, kommendeAufenthalte, datumDe } from "../logic.js";   // 04.11.2026 · AUD-D12-012 : TT.MM.JJJJ côté salarié
@@ -30,7 +30,7 @@ export function SchichtUnterkunftAnzeige({ unterkuenfte = [], maId = "", name = 
       <div className="mx-kv2">
         <span>{tt("Haus")}</span><b>{u.name}</b>
         {u.adresse ? <><span><span className="mx-emo" aria-hidden="true">📍</span> {tt("Adresse")}</span><b>{u.adresse}</b></> : null}
-        {u.kontakt ? <><span>{tt("Kontakt")}</span><b><a href={"tel:" + String(u.kontakt).replace(/\s+/g, "")}>{u.kontakt}</a></b></> : null}
+        {u.kontakt ? <><span>{tt("Kontakt")}</span><b>{telefonLink(u.kontakt) ? <a href={telefonLink(u.kontakt)}>{u.kontakt}</a> : u.kontakt}</b></> : null}
       </div>
     </div>
   );
@@ -48,7 +48,7 @@ export function SchichtUnterkunft(props) {
 
 /** La liste « kommend », PURE. Vide = rien n'est rendu (le panneau du dessus
  *  dit déjà « aucune Unterkunft » pour aujourd'hui). */
-export function MaUnterkunftKommendListe({ unterkuenfte = [], maId = "", name = "", heute = new Date() }) {
+export function MaUnterkunftKommendListe({ unterkuenfte = [], maId = "", name = "", heute = heuteIso() }) {   // MOD-1111 : le jour de BERLIN, comme la maison du jour au-dessus
   const liste = kommendeAufenthalte(unterkuenfte, { maId, name }, heute);
   if (!liste.length) return null;
   return (

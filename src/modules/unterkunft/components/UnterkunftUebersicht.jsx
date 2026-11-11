@@ -18,7 +18,7 @@ import { euro, prozent } from "../../../lib/format.js";
 import { C } from "../../../styles.js";
 // 05.09.2026 · S53 — `isoDay` borne la fenêtre du doublon à la fin du mois
 // affiché : la bannière voit ce qui est ÉCRIT, pas seulement ce qui est ce soir.
-import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js";
+import { monthKey, heuteIso as heute, isoDay } from "../../../lib/dates.js"; import { darfSchreiben } from "../../../lib/roles.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js"; const UEBERSICHT_TOR = waechterTor();   // AUD-D12-006 (04.11.2026)
 import { unterkunftRepository,
   UNTERKUNFT_ZAHLUNG_EMPFAENGER, UNTERKUNFT_VERTRAG_EMPFAENGER,
@@ -150,7 +150,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       title: tt("Öffnen — die Unterkunft, ihre Belegung und ihre Zahlungen"),
       ...klickbar(() => oeffneHaus(hausId)) }
     : { className: "drow" });
-  const monat = monthKey(new Date());
+  const monat = monthKey(heute());   // MOD-1111 : le mois de BERLIN
   const tag = heute();
 
   // §8 — la capacité GLOBALE : Kapazität − untergebracht = frei.
@@ -802,10 +802,10 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                     <span className="mono b">{z.faellig
                       ? `${tt("seit")} ${datumDe(z.faelligAm)}`
                       : `${tt("in")} ${z.tageBisFaellig} ${tt("Tagen")}`}</span>
-                    <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
+                    {darfSchreiben("unterkunft", drole) && <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
                       disabled={nachfassLaeuft === z.belegungId}
                       onClick={() => nachfassen(u.id, z)}>
-                      ⏰ {tt("Noch aktuell")}</button>
+                      ⏰ {tt("Noch aktuell")}</button>}
                   </div>))}
                 {lage.stumm.length > 0 &&
                   <div className="drow nachfass">
