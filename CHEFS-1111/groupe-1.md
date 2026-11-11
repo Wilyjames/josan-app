@@ -1,6 +1,6 @@
-# GROUPE 1 — Lots A…M + Vidéo — passage 22 — 11.11.2026 00:05:31 UTC (cadence 3 min)
+# GROUPE 1 — Lots A…M + Vidéo — passage 23 — 11.11.2026 00:08:27 UTC (cadence 3 min)
 
-ÉTAT VU 00:05:31 : Lot B  IDLE/COMPLETED (23:26) · Lot C  RUNNING/WORKING (00:04) · Lot D  IDLE/COMPLETED (23:26) · Lot E  IDLE/COMPLETED (21:41) · Lot F  IDLE/COMPLETED (00:00) · Lot G  RUNNING/WORKING (00:00) · Lot H  IDLE/WORKING (23:55) · Lot J  RUNNING/WORKING (00:00) · Lot K  IDLE/COMPLETED (00:04) · Lot L  RUNNING/WORKING (00:03) · Lot M  IDLE/COMPLETED (23:26) · Vidéo  IDLE/COMPLETED (23:26)
+ÉTAT VU 00:08:27 : Lot B  IDLE/COMPLETED (23:26) · Lot C  RUNNING/WORKING (00:07) · Lot D  IDLE/COMPLETED (23:26) · Lot E  IDLE/COMPLETED (21:41) · Lot F  IDLE/COMPLETED (00:00) · Lot G  RUNNING/WORKING (00:00) · Lot H  IDLE/WORKING (23:55) · Lot J  RUNNING/WORKING (00:00) · Lot K  IDLE/COMPLETED (00:08) · Lot L  IDLE/COMPLETED (00:08) · Lot M  IDLE/COMPLETED (23:26) · Vidéo  IDLE/COMPLETED (23:26)
 
 Rouges ouverts : 1 (R3) — ATTENTION TRAIN : depuis minuit UTC, deux bancs de la BASE sont rouges partout (dépendent de la date réelle) : src/modules/einsatzsteuerung/__tests__/hotfix-0611-rpc-woche-pglite.test.js:208 et hotfix-0611-rpc-relecture-pglite.test.js:92, :146 (semaine fixe du lundi 09.11, le serveur lit la date du jour) ; correction : figer « aujourd'hui » dans le banc ; décrits dans le commit 9f751555d3 du lot J ; confiés au lot J dans le wagon 1.1. · EN ATTENTE DE MACHINE (relanceur unique) : Lots B, D, G, M, Vidéo (consignes dans leur conversation). · Travaillent : C (App.jsx, 21 corrections poussées), H, L, J (prépare le wagon 1.1) · Finies sans rouge : A, E, K, F, J · Lot I : fondu.
 

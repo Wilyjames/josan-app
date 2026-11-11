@@ -1,5 +1,15 @@
 # RELANCEUR UNIQUE — relevé (en tête, le plus récent)
 
+## 00:08Z
+Compte : démarrées 21 / encore PENDING 48 / refusées à la dernière rafale 9
+- Démarrées depuis 23:38 : Correctifs G3, Wagon 3.1, Revues 09, 12, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28, 37, 38, 44, 45, Parcours 094, 097, 099.
+- Refusées à la rafale 00:03-00:08Z : Revues 29, 30, 36, 39 ; Parcours 098, 088, 080, 075, 068.
+- Jamais retentés par moi : Parcours 065,064,063,060,059,058,057,056,055,054,053,052,051,049,048,047,045,044,043,042,041,040,039,038,037,036,035,034,033,032,030,029,028,026,025,024,023,022,021.
+- Débit en baisse : 3 acceptées en 4 min 30 (une toutes les ~90 s).
+
+---
+
+
 ## 00:03Z
 Compte : démarrées 18 / encore PENDING 51 / refusées à la dernière rafale 4
 - Démarrées depuis 23:38 : Correctifs G3, Wagon 3.1, Revues 09, 12, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28, 37, 38, 44, 45.
