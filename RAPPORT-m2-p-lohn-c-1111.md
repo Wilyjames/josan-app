@@ -25,3 +25,7 @@ Relevés : `docs/PROFILS-1111/mesures/lohn-c-abschluss-freigabe-course.json`, `l
 
 ## POINT D'ARRÊT
 Fini sur le train 30 (@b8f4157fed fusionné, bancs rejoués : 4 fautes toujours rouges), en attente du prochain train. À l'INFO « TRAIN n en prod @<tête> » : `git merge` de la tête, rebuild, rejouer les 3 bancs ci-dessus (vert = prouvée) et les scénarios des écrans touchés (`git diff --name-only 2a8b95bc09 <tête> -- src/modules/lohn src/modules/abschluss src/modules/antraege src/lib/storage.js`).
+
+## Rejeu au TRAIN 30 + EXPRESS 30b (prod @fddbebab1e) — par le chef M2.chef-profils, 09:57Z
+Fenêtre archivée ; `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC. Rouges : 1, verts : 0.
+- `lohn-c-vorschuss-schon-abgezogen.rouge.test.js` : code 1, rouge ; Tests 1 failed | 1 passed (2)
