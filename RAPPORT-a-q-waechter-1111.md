@@ -178,3 +178,28 @@ Horloge tenue dès le chargement. Codes nus, avant → après : 25.11 0 → 0 ; 
 ## POINT D'ARRÊT
 
 11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Train 31d fondu. Wagon 2 : instant 1 FAIT (voir plus haut) ; instant 2 tranches 1–3 jugées ; les 15 bancs datés CORRIGÉS (RENDU à A.chef-train pour le 32b, tête 709db930b7) ; instant 2 FINI (2e lot : 17 bancs datés, FAUTE à A.chef-lib) ; instant 3 FAIT (0 banc daté) ; lot 2 (17 bancs) FAIT, RENDU à A.chef-train ; instant 4 (29.02.2028) en cours ; instant 5 à faire ; train 31g/32a fondu. Historique : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
+
+## Instant 4 — 29.02.2028 12:00Z (18:36Z)
+
+- Plein : 62560 tests, 123 rouges, 75 fichiers. Hors déjà jugés : 16 fichiers ; seuls : 14 rouges à l'instant, 0 à l'heure réelle → 14 bancs datés (bombes de date : TÜV, ADAC, échéances, semaines 2026). Aucune trace de partition event_log (pas F-S5).
+- Non cédés : FAUTE à A.chef-lib (bus …-3oc3), liste dans le message. Rien touché.
+
+POINT D'ARRÊT : instant 4 jugé ; instant 5 (14.06.2027 22:30Z) en cours.
+
+## Instant 5 — 14.06.2027 22:30Z (19:30Z)
+
+- Plein : 63113 tests, 78 rouges, 55 fichiers. Hors déjà jugés : 6 ; seuls : 3 rouges à l'instant, 0 à l'heure réelle → 3 bancs datés (droits-fuites b4/b5, fuhrpark repository). Pas F-S5. FAUTE à A.chef-lib. Train 32b fusionné (59df7dbdb8) ; s4 11/11 vert.
+
+POINT D'ARRÊT : en pause, instant 4 en attente de cession (14 bancs, + 3 de l'instant 5). Rejeu daté instants 1–5 FINI.
+
+## Wagon instants 4 et 5 — 17 bancs cédés (branche a/q-waechter-3-1111, partie de coord/train-ecrans-5 @c15b37dde, 21:40Z)
+
+- Branche ouverte depuis la prod (32i), a/q-waechter-1111 fusionnée (merge, sans rebase).
+- Codes nus, avant → après (16 fichiers corrigés) : 29.02.2028 12:00Z 1 (25 rouges, 14 fichiers) → 0 (392/392) ; 14.06.2027 22:30Z (00:30 Berlin l'été) 1 (25 rouges, 11 fichiers) → 0 ; réel 0 → 0 ; suite normale (vite.config) 16/16, 392/392.
+- Horloge figée au 11.11.2026 11:00Z (niveau module), 12 fichiers : interaktion.fahrgemeinschaft-fahrzeug, szenario.15, szenario.27b-P14, szenario.27b-P15, audit-g6/g6-warnlisten-pflege, k4/duplikat-suche, ma-heute-srv/ks-beleg-mahnung, ma-heute-srv/uk-bedarf, einsatzsteuerung/mod-1111-schirme, unterkunft/k17-storniert-stift, verwaltung/repository, et einsatzsteuerung/hotfix-0611-schicht-sichtbarkeit (horloge qui avance, shouldAdvanceTime, car le banc compare deux horodatages à 5 ms).
+- vt10f-g5-c2 : sa propre date (25.09.2026) est posée dès le beforeAll qui construit le monde, et plus seulement au beforeEach.
+- Jour de Berlin, 3 fichiers : droits-fuites/b4 et b5 (échéance J+30 posée au jour de Berlin comme dokumente_ablauf_pruefen de la 301000, au lieu de current_date UTC) ; fuhrpark/repository (von = berlinTag, comme zuordnen).
+- rev-fuhrpark-1111/p029-fz-adac-abgelaufen NON corrigé : faux rouge de l'outil. Le banc pilote un navigateur, et le rejeu ne déplace que l'horloge de Node, pas celle du navigateur. Une horloge figée côté Node casse Playwright (STACK_TRACE_ERROR). Fichier laissé intact.
+- Aucune borne montée, aucune assertion retirée, aucun skip. Code de prod intact. Aucune FAUTE de code.
+
+POINT D'ARRÊT : fini. Rejeu daté instants 1–5 FAIT ; tous les bancs datés cédés sont corrigés (15 + 17 + 16) ; p029 classé comme faux rouge de l'outil. RENDU à A.chef-lib.
