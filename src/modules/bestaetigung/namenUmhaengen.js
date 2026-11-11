@@ -9,7 +9,7 @@ import { torWache } from "../../lib/torwache.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { karteUmhaengen } from "../../lib/bugs947/umbenennen.js";
-import { CONF2_KEY, RUECK_KEY } from "./repository.js";
+import { CONF2_KEY, RUECK_KEY, FAELLE_KEY, ERINNER_KEY } from "./repository.js";
 
 async function spure(e) {
   try { const lauf = logEreignis({ domaene: "bestaetigung", ...e }); await ohneWarten(lauf); }
@@ -29,11 +29,18 @@ async function spure(e) {
 // Seuls les retours ouverts changent de nom (l'ancien reste dans `name_vorher`) ; un retour décidé est un dossier clos.
 async function offeneRueckUmhaengen(alt, neu) {
   const n = clean(neu); if (!n || !clean(alt) || gleicherName(alt, neu)) return 0;
-  const liste = await sGet(RUECK_KEY, []); if (!Array.isArray(liste)) return 0;
   let zahl = 0;
-  const neuListe = liste.map((x) => { if (!x || x.st !== "offen" || !gleicherName(x.name, alt)) return x; zahl++; return { ...x, name: n, name_vorher: x.name }; });
-  if (zahl) await sSet(RUECK_KEY, neuListe);
-  return zahl;
+  for (const [key, feld] of [[RUECK_KEY, "st"], [FAELLE_KEY, "status"]]) {   // F30 : les cas OUVERTS aussi, comme le serveur (20261111310000)
+    const liste = await sGet(key, []); if (!Array.isArray(liste)) continue;
+    let z = 0;
+    const neuListe = liste.map((x) => { if (!x || x[feld] !== "offen" || !gleicherName(x.name, alt)) return x; z++; return { ...x, name: n, name_vorher: x.name }; });
+    if (z) await sSet(key, neuListe);
+    zahl += z;
+  }
+  const erinner = await sGet(ERINNER_KEY, {});   // F30 : les relances <tag>_<nom> recopiées sous le nom neuf (l'ancienne clef reste)
+  const e = karteUmhaengen(erinner, alt, neu);
+  if (e.zahl) await sSet(ERINNER_KEY, e.karte);
+  return zahl + e.zahl;
 }
 const _bestaetigungNamenRoh = {
   async umhaengen(alt, neu) {

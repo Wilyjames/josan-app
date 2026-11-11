@@ -146,6 +146,9 @@
     ],
     "20261111301000": [
       "koerper:dokumente_ablauf_pruefen()"
+    ],
+    "20261111310000": [
+      "koerper:mitarbeiter_umbenennen(p_mitarbeiter_id text, p_alt text, p_neu text)"
     ]
   }
 }
