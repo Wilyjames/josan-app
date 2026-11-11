@@ -22,7 +22,7 @@ import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWo
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
-import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName, nurSichtbareKategorien, mitQuellKategorie, hatManuellenStand, bearbeitungGeaendert } from "../logic.js";
+import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName, nurSichtbareKategorien, mitQuellKategorie, hatManuellenStand, bearbeitungGeaendert, bearbeitungPatch } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
 import DokumentPruefung from "./DokumentPruefung.jsx";
 // 04.09.2026, S68 — la PRÜFUNG d'UNE pièce : stand + note + demande au porteur.
@@ -416,7 +416,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     // « bearbeitet » und « Zugeordnet von <mir> », eine Verlauf-Zeile, und die
     // Kategorie war danach gegen Änderungen der Quelle eingefroren.
     const geaendert = bearbeitungGeaendert(bearbeiten);
-    if (geaendert && !await schichtSetzen(bearbeiten.id, { name: bearbeiten.name, kategorie: bearbeiten.kategorie })) return;
+    if (geaendert && !await schichtSetzen(bearbeiten.id, bearbeitungPatch(bearbeiten))) return;
     setBearbeiten(null);
     if (geaendert) toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   } finally { bearbSpeichert.current = false; } };

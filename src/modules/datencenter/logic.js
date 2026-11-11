@@ -986,7 +986,7 @@ export function bearbeitungGeaendert(b) {
   const u = b.urspruenglich || {};
   return String(b.name == null ? "" : b.name).trim() !== String(u.name == null ? "" : u.name).trim()
     || String(b.kategorie || "") !== String(u.kategorie || "");
-}
+}   export function bearbeitungPatch(b) { if (!bearbeitungGeaendert(b)) return {}; const u = b.urspruenglich || {}; const p = {}; if (String(b.name == null ? "" : b.name).trim() !== String(u.name == null ? "" : u.name).trim()) p.name = b.name; if (String(b.kategorie || "") !== String(u.kategorie || "")) p.kategorie = b.kategorie; return p; }   // PR-gf-c-13 : seuls les champs changés partent — la porte fusionne sur la couche relue, le reclassement d'un collègue n'est plus écrasé par la catégorie d'ouverture
 
 /** P056-2 · la lecture (`leser.js`) ne garde que la catégorie reclassée : une
  *  entrée reçoit la catégorie SOURCE de ses lignes du centre, pour que les
