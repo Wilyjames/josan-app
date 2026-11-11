@@ -20,6 +20,11 @@ Déjà écrits sur les branches a/* : gardés (REPRISE §3, NUMEROS-1111.md). Ne
 |---|---|---|---|---|
 | 11.11 03:15Z | A | Vidéo a/video-ma-1111 (85 Mo) | reste une branche à part, pas fondue ; ses défauts vont au poste n°17 (M1) | la taille alourdirait le dépôt ; le contenu n'est pas du code de l'app |
 | 11.11 03:15Z | A | Points 2, 8, 10 de Team (RAPPORT-claude-komm-12-b) et 1, 3, 4 | tous faits, par M1 (borne vidéo de src/lib/files.js → A) | ordre de Wilfrid : tout ce qui n'est pas fait doit être fait |
+| 11.11 03:52Z | M1 | Mietmaterial | vue Buchhaltung inchangée (n°34) ; Kaution suivie « offen / erstattet » hors coûts ; fin de Baustelle = dernier jour planifié ou clôture du projet | analogie avec les décisions acquises ; module material seul, aucun droit réduit ; sans objection de A ni de M2 |
+| 11.11 03:47Z | A | Hotfix CSS Team Dispo (URGENT de M2) | train express 30b juste après le train 30 ; wagons de M1.t-dispoteam (JSX dispoteam) et de A.u-styles (styles.js) | ne pas retarder le train 30 dont le banc tourne |
+| 11.11 03:50Z | A | Ligne Co-Authored-By / nom de modèle dans les commits | plus aucune dans les commits neufs ; rien de poussé n'est réécrit | règle « pas d'identifiant de modèle » ; règle « aucun force-push » |
+| 11.11 03:53Z | A.chef-lib | Partage de src/lib et fichiers hors src/lib | annuaire/A.md fait foi : F27 → A.l-storage, F95 → A.l-p030 ; src/supabase.js → A.l-supakv ; planung.js → A.l-f19 ; vite.config.js, index.html, main.jsx, router.jsx → A.l-perf | un seul auteur par fichier |
+| 11.11 03:51Z | A.chef-qualite | LIENS-LAUF-4.json en format compact | adopté sous condition : wagon à part, fondu en premier, la chaîne refabrique le même format | 59,8 Mo → 7,9 Mo, décodé identique |
 
 ## Journal des gestes de A (nouvelle fenêtre, session_016ocQJbH7Ku9QmZL6sSaMP1)
 | heure | geste | détail |
