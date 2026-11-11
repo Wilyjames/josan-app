@@ -67,7 +67,22 @@ lecteur d'écran) ; cases à cocher mesurées seules alors que leur `label` fait
 - Anträge › « ☎ Abwesenheit erfassen » : garde « Mitarbeiter und Datum wählen », forme des dates et chevauchement (App.jsx:13281-13296).
 - Wochenplan : écran complet (Planungsqualität, Entfernungs-Matrix, Planungsassistent, Zwilling, « Plan an alle senden (4) »).
 
-## Reste à jouer (prochain tour)
-Wochenplan : Plan senden / update seul confirmé (clause 558), stornieren, tauschen ; congé sur Schicht planifiée (clause 33) ;
-Durchführung / Ist-Zeiten ; Abwesenheit erfassen (vide, inversé, emoji) ; Aufgabe zuweisen (vide, 400 car., emoji) ;
-rechargement et lien profond de chaque écran.
+- Anträge › « ☎ Abwesenheit erfassen » (bureau) : vide → « Mitarbeiter und Datum wählen » ; sans date → idem ; bis < von →
+  « Bis-Datum liegt vor Von-Datum. » ; Krankmeldung sur une Schicht future planifiée (vendredi, nuit) avec note emoji + 300 car. →
+  « ⚠ 1 geplante Schicht(en) betroffen » + « Erfasst — gilt sofort … », `state:antraege` statut genehmigt ; Wochenplan
+  « Planungsqualität · 1 × Krank » ; Cockpit « <Name> ist am Freitag krankgemeldet — aber eingeplant » (flux Krank →
+  Einsatzleitung → Ersatz, Wortlaut 2757) ; même saisie une 2e fois → « 12.11.26 — bereits erfasst — ein Tag zählt nie zweimal ».
+- Koordination › « ＋ Aufgabe zuweisen » (téléphone 390) : vide / titre d'espaces → « Titel ist Pflicht » ; titre emoji +
+  400 caractères et description de 5000 → « ✓ Aufgabe zugewiesen », ligne sans débordement (302 px dans 390) ; double tap sur
+  « Zuweisen » → une seule Aufgabe (un seul POST, 1 ligne) ; 16 Abteilungen offertes.
+- Rechargement d'un écran profond (/todosall, /plan/…) → /lage : décision du 05.11 (020 F1, décision n° 31), pas une faute.
+
+## Couverture déjà faite par les parcours (non rejouée, anti-répétition)
+Wochenplan (021, 031 : Schichten anlegen, Uhrzeit, Plan senden, deux onglets, hors ligne), LN (022), Kraftstoff (023),
+Material (024), Anträge/Abwesenheit (025, 035), Pflichten (026), Team/Chat (027 ; Team tenu par M2.hotfix-team-css),
+Lohn/Statistik/Doku (028), Fuhrpark/Unterkunft/Fahrgemeinschaft/Projekte/Stammdaten (029, 039), recherche/navigation/
+hors ligne (030, 040).
+
+## Reste (au prochain train)
+Delta du train : rejouer les 3 bancs rouges, la tournée CSS et la tournée de visibilité ; prouver P023-D1 AUS puis AN dès
+qu'elle est dans un train (montants Kraftstoff au Wochenplan, App.jsx:11094, et au Fuhrpark).

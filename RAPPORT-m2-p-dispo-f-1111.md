@@ -29,7 +29,13 @@ Bloquant connu P047-F1 : ENCORE LÀ sur la candidate.
 - `scripts/profils-1111/dispo-f-schirm-rouge.mjs --dist <build>` (TZ=UTC) — 3 rouges, 4 verts → code 1
 - Sondes de mesure (code 0) : `dispo-f-css-rundgang.mjs --tief`, `dispo-f-sicht.mjs` ; harnais `dispo-f-bank.mjs`.
 
+## Gestes de fonction joués (sans faute neuve)
+Bestätigungen › Rückmeldung erfassen / Ganze Woche bestätigt ; Abwesenheit erfassen (vide, sans date, bis < von, Krank sur
+Schicht planifiée → Planungsqualität + Cockpit, doublon refusé) ; Aufgabe zuweisen (vide, espaces, 400 car. + emoji, double
+tap → 1 seule) ; Fuhrpark lecture seule ; P047-F1 ENCORE LÀ. Le reste des gestes du profil est couvert par les parcours
+021–030 et 031–040 (liste dans docs/PROFILS-1111/dispo-f.md), non rejoué.
+
 ## POINT D'ARRÊT
-CSS des 3 tailles et visibilité : FINIS sur la candidate du train 30. Fautes routées. Prochain pas : gestes de fonction
-du Wortlaut sur le Wochenplan (clause 558 Plan senden, stornieren, tauschen ; clause 33 congé), Durchführung/Ist-Zeiten,
-saisies limites (vide, long, emoji) d'Aufgabe zuweisen et Abwesenheit erfassen ; puis delta à chaque train.
+fini, en attente du prochain train. Tous les écrans du profil joués sur la candidate du train 30 (CSS 3 tailles, visibilité,
+gestes non couverts par les parcours) ; 5 fautes : 2 routées, 2 doublons notés, 1 signalée à M2.hotfix-team-css.
+Au prochain INFO « TRAIN n en prod » : merge de la tête, rejouer les 3 bancs rouges + les 2 tournées, prouver P023-D1 AUS/AN.
