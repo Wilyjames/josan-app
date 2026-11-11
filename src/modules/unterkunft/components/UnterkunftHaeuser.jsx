@@ -318,7 +318,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       // ============================================================
       const hdbl = auswirkungen.find((a) => a.was === "haus_doppelt");
       if (hdbl) toast && toast(hausKonfliktSatz(hdbl.konflikte), "warn");
-      else if (ergebnis && ergebnis.platzWarnung) toast && toast(tt(ergebnis.platzWarnung), "warn");   // PR-dispo-c-09 : la maison pleine, dite au geste
+      else if (ergebnis && (ergebnis.selbstWarnung || ergebnis.platzWarnung)) toast && toast(tt(ergebnis.selbstWarnung || ergebnis.platzWarnung), "warn");   // PR-dispo-c-09 : le même homme deux fois, la maison pleine — dits au geste (règle 15)
       else if (dbl) toast && toast(bettKonfliktSatz(dbl.bett, dbl.konflikte), "warn");
       else toast && toast(tt("Belegt ✓") + (k ? " · " + tt(k.text) : ""));
     } catch (e) { if (ruf) setVorlaeufige((l) => l.filter((v) => v.belegung.clientRequestId !== ruf)); toast && toast(e.message, "err"); }

@@ -3,8 +3,10 @@
 //  d'hommes que de Plätze, et le même homme deux fois dans la même maison,
 //  sans un mot. Les gestes de la sonde U2 (deux têtes sur 1 Platz), U9 (le
 //  même homme deux fois) et U11 (témoin) rejoués au magasin.
-//  Règle 15 : la maison pleine est une ALERTE (le séjour s'écrit) ; le même
-//  homme deux fois les mêmes nuits est un DOUBLON (refus nommé).
+//  Règle 15 (« alerte, jamais blocage ») : la maison pleine ET le même homme
+//  deux fois les mêmes nuits sont des ALERTES nommées, rendues avec le séjour
+//  (tranché r28 : la faute demandait un refus ; S53 ⑥b et la règle 15 l'ont
+//  déjà jugé autrement — ce qui manquait était le mot, pas la porte fermée).
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
@@ -34,22 +36,24 @@ describe("PR-dispo-c-09 — la maison pleine et le même homme deux fois", () =>
     expect(nach.belegungen).toHaveLength(2);   // règle 15 : alerte, jamais blocage
   });
 
-  it("U9 · le même homme deux fois les mêmes nuits : refus nommé, rien d'écrit", async () => {
+  it("U9 · le même homme deux fois les mêmes nuits : le séjour s'écrit AVEC « Wohnt in diesem Zeitraum schon hier. »", async () => {
     const u = await haus(4);
-    await unterkunftRepository.belegen(u.id, { maId: "ma2", name: "MA Zwei", von: VON, bis: BIS }, AKTEUR);
-    await expect(unterkunftRepository.belegen(u.id, { maId: "ma2", name: "MA Zwei", von: "2099-03-05", bis: "2099-03-09" }, AKTEUR))
-      .rejects.toThrow("Wohnt in diesem Zeitraum schon hier.");
-    await expect(unterkunftRepository.belegen(u.id, { maId: null, name: "ma zwei", von: "2099-03-05", bis: "" }, AKTEUR))
-      .rejects.toThrow("Wohnt in diesem Zeitraum schon hier.");   // sans maId : le nom, sans la casse
-    const nach = (await unterkunftRepository.liste()).find((x) => x.id === u.id);
-    expect(nach.belegungen).toHaveLength(1);
+    const a = await unterkunftRepository.belegen(u.id, { maId: "ma2", name: "MA Zwei", von: VON, bis: BIS }, AKTEUR);
+    expect(a.selbstWarnung).toBe("");
+    const b = await unterkunftRepository.belegen(u.id, { maId: "ma2", name: "MA Zwei", von: "2099-03-05", bis: "2099-03-09" }, AKTEUR);
+    expect(b.selbstWarnung).toBe("Wohnt in diesem Zeitraum schon hier.");
+    expect(b.selbstHier).toEqual([{ id: a.id, von: VON, bis: BIS }]);
+    const c = await unterkunftRepository.belegen(u.id, { maId: null, name: "ma zwei", von: "2099-03-05", bis: "" }, AKTEUR);
+    expect(c.selbstWarnung).toBe("Wohnt in diesem Zeitraum schon hier.");   // sans maId : le nom, sans la casse
+    const d = await unterkunftRepository.belegen(u.id, { maId: "ma2", name: "MA Zwei", von: "2099-02-01", bis: "2099-02-02" }, AKTEUR);
+    expect(d.selbstWarnung).toBe("");   // d'autres nuits : rien à dire
   });
 
   it("U11 · témoins : une autre période, un autre homme, le rejeu de la même clef", async () => {
     const u = await haus(2);
     const a = await unterkunftRepository.belegen(u.id, { maId: "ma2", name: "MA Zwei", von: VON, bis: BIS, clientRequestId: "k1" }, AKTEUR);
     const r = await unterkunftRepository.belegen(u.id, { maId: "ma2", name: "MA Zwei", von: VON, bis: BIS, clientRequestId: "k1" }, AKTEUR);
-    expect(r.id).toBe(a.id); expect(r.doppelt).toBe(true); expect(r.platzWarnung).toBe("");
+    expect(r.id).toBe(a.id); expect(r.doppelt).toBe(true); expect(r.platzWarnung).toBe(""); expect(r.selbstWarnung).toBe("");
     await unterkunftRepository.belegen(u.id, { maId: "ma2", name: "MA Zwei", von: "2099-03-07", bis: "2099-03-09" }, AKTEUR);
     const c = await unterkunftRepository.belegen(u.id, { maId: "ma3", name: "MA Drei", von: VON, bis: BIS }, AKTEUR);
     expect(c.platzWarnung).toBe("");   // 1 déjà là, 2 places : pas pleine

@@ -345,13 +345,13 @@ const _roh = {
       const hSchon = hausKonflikte(alt, schon, { ausserHaus: id, ausser: schon.id });
       const pSchon = platzBelegung(u, schon, { ausser: schon.id });
       return { ...schon, bettKonflikte: kSchon, bettWarnung: bettWarnungText(schon.bett, kSchon),
-        hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), platzBelegt: pSchon, platzWarnung: platzWarnungText(u, pSchon), doppelt: true };
+        hausKonflikte: hSchon, hausWarnung: hausWarnungText(hSchon), platzBelegt: pSchon, platzWarnung: platzWarnungText(u, pSchon),
+        selbstWarnung: (u.belegungen || []).some((x) => x && x.id !== schon.id && selbeKopf(x, schon) && zeitraumUeberlappt(x.von, x.bis, schon.von, schon.bis)) ? "Wohnt in diesem Zeitraum schon hier." : "", doppelt: true };
     }
-    // PR-dispo-c-09 (r28, 11.11) : LE MÊME HOMME DEUX FOIS DANS LA MÊME MAISON, les mêmes nuits, n'est pas un
-    // second séjour, c'est un doublon (deux loyers par tête comptés) — refus nommé. APRÈS le rejeu (un rejeu
-    // rend le séjour déjà écrit), AVANT le verrou du mois (la forme d'abord, chaque refus nomme sa faute).
-    if ((u.belegungen || []).some((x) => x && selbeKopf(x, { maId, name }) && zeitraumUeberlappt(x.von, x.bis, von, bis)))
-      throw new Error("Wohnt in diesem Zeitraum schon hier.");
+    // PR-dispo-c-09 (r28, 11.11) : LE MÊME HOMME DEUX FOIS DANS LA MÊME MAISON, les mêmes nuits. TRANCHÉ :
+    // ALERTE, pas refus — règle 15 (Wilfrid, 04.09, « alerte, jamais blocage ») et la décision déjà jugée
+    // au banc S53 ⑥b (« c'est le LIT qui parle alors ») ; ce qui manquait était LE MOT : il remonte avec le séjour.
+    const selbstHier = (u.belegungen || []).filter((x) => x && selbeKopf(x, { maId, name }) && zeitraumUeberlappt(x.von, x.bis, von, bis));
     for (const m of anlegenMonate({ von, bis })) await monatSperrePruefen(m, "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)
       von, bis, bett: clean(bett) || "" };
     // ============================================================
@@ -449,7 +449,9 @@ const _roh = {
       // S53 : le double loyer remonte AVEC le séjour, comme le double lit.
       hausKonflikte: hausK, hausWarnung: hausWarnung,
       // PR-dispo-c-09 : la maison pleine remonte AVEC le séjour, règle 15 (alerte, jamais blocage).
-      platzBelegt, platzWarnung: platzWarnungText(u, platzBelegt) };
+      platzBelegt, platzWarnung: platzWarnungText(u, platzBelegt),
+      selbstHier: selbstHier.map((x) => ({ id: x.id, von: x.von, bis: x.bis || "" })),
+      selbstWarnung: selbstHier.length ? "Wohnt in diesem Zeitraum schon hier." : "" };
   },
 
   /** EINSTELLEN une période (Wortlaut 45) : von/bis/nom modifiables après
