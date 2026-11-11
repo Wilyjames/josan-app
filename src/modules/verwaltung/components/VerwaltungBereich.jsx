@@ -1227,14 +1227,14 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       <div className="jt-tor" data-anker="verwaltung-funktionen">
       <div className="kf-item-z" style={{ marginBottom: 8 }}>
         <span>🧩 {tt("Funktionen")}: {fn.length ? fn.join(" · ") : tt("keine")}</span>
-        {!fnEdit && <button className="linkbtn no-print" onClick={() => { setFnText(fn.join(", ")); setFnEdit(true); }}>✎ {tt("bearbeiten")}</button>}
+        {!fnEdit && !wacheFehler && <button className="linkbtn no-print" onClick={() => { setFnText(fn.join(", ")); setFnEdit(true); }}>✎ {tt("bearbeiten")}</button>}{/* AV-10 : sous la garde, comme les autres boutons de la Personalakte */}
       </div>
       {fnEdit && (
         <div className="kf-lt-form no-print" style={{ marginBottom: 10 }}>
           <label className="lbl">{tt("Funktionen (Komma-getrennt, z. B. 100 SI, 325 BÜP)")}</label>
           <input className="inp" value={fnText} onChange={(e) => setFnText(e.target.value)} />
           <div className="kf-lt-akt">
-            <button className="btn-prim fp-einst-btn" onClick={speichernFn}>{tt("Speichern")}</button>
+            {!wacheFehler && <button className="btn-prim fp-einst-btn" onClick={speichernFn}>{tt("Speichern")}</button>}
             <button className="btn-ghost sm" onClick={() => setFnEdit(false)}>{tt("Abbrechen")}</button>
           </div>
         </div>
