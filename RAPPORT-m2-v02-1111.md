@@ -58,5 +58,11 @@ Non joué : la sonde navigateur `p010-pwa-offline-neuer-tab.schirm.mjs` (P010-1 
 - P008-3 : « DÉCISION » (refus du coordinateur, REPRISE §6), ni rouverte ni routée.
 - P007-3 (dite partielle) : comptée « dite corrigée » parce que son banc est vert sur a/rev-mateam-1111 ; la part pwa décrite au relevé n'est pas écrite, notée dans 007.md.
 
+## Avenant 1 (03:57Z) — appliqué
+- Chaque hash de correctif vérifié d'abord par `git merge-base --is-ancestor <hash> 2a8b95bc09` (résultats dans docs/PREUVES-1111/).
+- Corrections sur une branche SANS WAGON (a/rev-lib-1111), signalées au propriétaire par le bus : P010-1 → A.l-horsligne (id 20261111T035924Z-M2_v02-A_l-horsligne-7rva) ; P006-F1 → A.l-revue-a (id 20261111T035937Z-M2_v02-A_l-revue-a-llr5).
+- Les autres correctifs hors train sont DANS le hash vert de leur wagon (REPRISE §4) : rev-components c1b1312db7 (P009-06, P010-4, P010-5), lot C 13ea8ecf1a (P008-1, P008-2, parts App.jsx de P007-4 et P010-3), rev-ma-profil c511ee53f5, rev-mateam fb1ba0aaf5, rev-fuhrpark 24cf919747, lot L 99a730dd77. Rien à signaler pour eux.
+- Compte envoyé au chef : id 20261111T035740Z-M2_v02-M2_chef-preuves-2qop.
+
 ## POINT D'ARRÊT
-Passage train 30 fini, attend le train suivant. Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), `git diff --name-only 2a8b95bc09 <tête>`, puis rejouer les 16 bancs rouges de la colonne « cand » ci-dessus (tous ceux qui ne sont pas à 0, sauf la décision P008-3) et passer chaque faute à PROUVÉE ou ROUVERTE.
+Passage train 30 fini, attend le train 30 puis le 30b (têtes données par le chef). Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), `git diff --name-only 2a8b95bc09 <tête>`, puis rejouer les 16 bancs rouges de la colonne « cand » ci-dessus (tous ceux qui ne sont pas à 0, sauf la décision P008-3) et passer chaque faute à PROUVÉE ou ROUVERTE.
