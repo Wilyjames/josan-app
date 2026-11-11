@@ -33,3 +33,22 @@ export async function offlineBestaetigenIst(c) {
   r.nachReload = ((await c.texte(page)).match(/[^\n]*(bestätigt|Wochenplan bestätigen)[^\n]*/g) || []).slice(0, 3);
   r.kons = page.kons.filter((k) => !/ERR_INTERNET_DISCONNECTED/.test(k)); await ctx.close(); return r;
 }
+
+// Einreichen hors ligne : LN (PDF) depuis Plan, puis reconnexion.
+export async function offlineLn(c) {
+  const fs = await import("node:fs");
+  const { page, ctx } = await c.kontext("ma"); c.setSchritt("login"); await c.anmelden(page, "mitarbeiter"); const r = {};
+  const pdf = c.SORTIE + "/ln.pdf"; fs.writeFileSync(pdf, "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 10 10]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF");
+  await page.waitForTimeout(12000); await c.tab(page, "plan");
+  c.setSchritt("offline"); c.setOffline(true); await ctx.setOffline(true);
+  const fc = page.waitForEvent("filechooser", { timeout: 6000 }).catch(() => null);
+  r.klick = await page.evaluate(() => { const b = [...document.querySelectorAll('[data-anker="mitarbeiter-ln"]')].find((x) => x.getBoundingClientRect().width > 0); if (!b) return null; b.click(); return b.innerText.trim(); });
+  const ch = await fc; r.dateiwahl = !!ch; if (ch) await ch.setFiles(pdf);
+  await page.waitForTimeout(3500); r.toastOffline = await c.toasts(page); await c.bild(page, "g10-ln-offline");
+  r.lnOffline = ((await c.texte(page)).match(/LN[^\n]{0,40}/g) || []).slice(0, 4);
+  c.setSchritt("online"); c.setOffline(false); await ctx.setOffline(false);
+  await page.waitForTimeout(10000); r.toastOnline = await c.toasts(page); await c.bild(page, "g10-ln-online");
+  c.setSchritt("reload"); await page.reload(); await page.waitForSelector(".maapp .macontent"); await page.waitForTimeout(2500); await c.tab(page, "plan");
+  r.nachReload = ((await c.texte(page)).match(/LN[^\n]{0,40}/g) || []).slice(0, 4);
+  r.kons = page.kons.filter((k) => !/ERR_INTERNET_DISCONNECTED/.test(k)); await ctx.close(); return r;
+}
