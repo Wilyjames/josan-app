@@ -142,6 +142,9 @@ export const ERLAUBTE_PREFIXE = [
   "josan:plan-satz",         // lib/planung/satzPost.js (SCHLUESSEL)
   "josan-chunk-neuladung",   /* lib/neuladung.js (MARKE) */ "josan:d6:", "material:rueckgaben:", /* 31.10.2026 r363.6 FEHLER 128, localStorage de CET appareil : D6 base de la geste en attente sur plan:index (lib/umzug/d6Anmelden.js BASIS_LS) ; U4/MAT3 retours envoyés / en attente de réseau, par compte (modules/material/rueckgabeTuer.js kontoSchluessel) */
   "josan:zwillingBlase", "josan.push.handy.spaeter", // train 23 (06.11.2026) : localStorage de CET appareil — la bulle du Zwilling (hotfix-schicht, modules/einsatzsteuerung/zwillingBlase.js) et le « plus tard » de l'invitation push (rappels-push, modules/notifications/pushAbdeckung.js)
+  // 11.11.2026 · zéro rouge (banc praefixliste) — deux clés écrites par l'app que la liste ne connaissait pas ; vérifiées avant d'être admises :
+  "kf-ordnung:",   // localStorage de CET appareil : le dernier choix Tag / KW / Monat d'une liste Kraftstoff (modules/kraftstoff/ordnungMerken.js), valeur normalisée par zeitEinheit, aucune donnée de personne
+  "team:entwurf:", // sessionStorage : le brouillon d'un fil de Team (modules/maTeamB1/teamEntwurf.js ENTWURF_PRAEFIX), vit le temps de l'onglet, effacé à l'envoi, rien en Nur-Ansicht — même nature que « josan:entwurf: »
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];
