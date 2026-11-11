@@ -1047,7 +1047,11 @@ const personalAngabe = (fnMax) =>
 /** L'état du LN sur les jours de la Checkliste — un ÉTAT, pas un numéro. */
 function lnStand(ln) {
   if (!ln || !ln.tage.length) return null;
-  return ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${ln.tage.filter((t) => !t.storniert).length} Tagen)` : "vollständig";
+  // F-PLAN-05 · seuls les jours NON stornierts portent un LN. Tous stornierts,
+  // il n'y a aucun LN à attendre : l'état n'est pas « vollständig », il n'est pas.
+  const zuLiefern = ln.tage.filter((t) => !t.storniert).length;
+  if (!zuLiefern) return null;
+  return ln.ohneLn > 0 ? `fehlt (${ln.ohneLn} von ${zuLiefern} Tagen)` : "vollständig";
 }
 
 /** Section A. Ses huit lignes de contrôle existent TOUJOURS, son matériel est
