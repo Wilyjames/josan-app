@@ -43,6 +43,12 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111428600": [
+      "funktion:app_state_stunden_fiche_eigen(p_key text)",
+      "koerper:app_state_ma_eigene_garde()",
+      "koerper:app_state_schreibbar(p_key text)",
+      "koerper:app_state_stunden_fiche_eigen(p_key text)"
     ]
   }
 }
