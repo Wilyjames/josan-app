@@ -17,6 +17,7 @@
 //    · sinon elle est DÉPLACÉE (aucun orphelin, A10).
 // ============================================================
 import { clean } from "./format.js";
+import { adressSchluessel } from "./baustellen-adresse.js";   // aup-pj-01 : la clé du carnet se cherche comme elle se lit
 
 const traegt = (block, name) => ((block && block.titles) || []).some((t) => clean(t) === name);
 
@@ -41,13 +42,20 @@ const kastenAdresse = (weeks, wocheTag, bi) => {
 
 /** @returns {null | {adrBuch: object, kopiert: boolean, alt: string, neu: string, adresse: string}} */
 export function adresseNachUmbenennen({ adrBuch, alt, neu, weeks, wocheTag, bi } = {}) {
-  const a = clean(alt), n = clean(neu);
-  if (!a || !n || a === n) return null;
+  const aName = clean(alt), nName = clean(neu);
+  if (!aName || !nName || aName === nName) return null;
   const buch = { ...(adrBuch || {}) };
+  //  aup-pj-01 · LA CLÉ SE CHERCHE COMME ELLE SE LIT. Le carnet est lu par
+  //  `adressSchluessel`, qui ignore la casse et les espaces ; le renommage,
+  //  lui, exigeait la clé EXACTE. Une adresse rangée sous « bahnhof nord »
+  //  n'était donc pas trouvée au renommage de « Bahnhof Nord » : elle restait
+  //  orpheline sous un nom que plus aucun Kasten ne porte.
+  const a = adressSchluessel({ baustellenAdr: buch }, aName);
+  const n = adressSchluessel({ baustellenAdr: buch }, nName);
   const adresse = clean(buch[a]) || kastenAdresse(weeks, wocheTag, bi);
   if (!adresse || clean(buch[n])) return null;
-  const kopieren = nameNochInGebrauch(weeks, a, { wocheTag, bi });
+  const kopieren = nameNochInGebrauch(weeks, aName, { wocheTag, bi });
   if (!kopieren) delete buch[a];
   buch[n] = adresse;
-  return { adrBuch: buch, kopiert: kopieren, alt: a, neu: n, adresse };
+  return { adrBuch: buch, kopiert: kopieren, alt: aName, neu: nName, adresse };
 }
