@@ -62,11 +62,7 @@ export const funktionenGlockeId = (maId) => `funktionen-bestaetigt:${clean(maId)
 
 /** La ligne d'un homme dans la fiche, par IDENTIFIANT et jamais par nom :
  *  deux homonymes existent, et écrire sur le premier serait le défaut
- *  n°152 remis en place. */
-/** r29b, 11.11.2026 — `sSet` rend `false` quand le serveur refuse la fiche
- *  (403, collision n°428) : la porte le dit, comme `mitarbeiterAnlegen`. */
-const ABGELEHNT = "Funktionen nicht gespeichert — der Server hat die Änderung abgelehnt. Bitte neu laden und erneut versuchen.";
-
+ *  n°152 remis en place. */ const ABGELEHNT = "Funktionen nicht gespeichert — der Server hat die Änderung abgelehnt. Bitte neu laden und erneut versuchen.";   // r29b : `sSet` rend false quand le serveur refuse la fiche (403, collision n°428), comme `mitarbeiterAnlegen`
 const zeileIndex = (liste, maId) =>
   (Array.isArray(liste) ? liste : []).findIndex((m) => m && clean(m.id) === clean(maId));
 
