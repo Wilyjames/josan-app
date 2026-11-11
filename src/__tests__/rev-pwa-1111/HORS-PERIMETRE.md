@@ -14,4 +14,4 @@ Décrites, non corrigées ici (une autre fenêtre tient ces fichiers).
 
 PW3 (audit de ma-vorrat.mjs) : par ailleurs sain — la fermeture des imports (l.61-67) gère les cycles (`gesehen`), les CSS importées sont prises, un écran sans chunk fait échouer le build (l.80).
 
-Note : `ziehenZumAktualisieren.js` n'est plus posé par main.jsx (décision du 08.11, banc e5 « aucun glissé du doigt ne recharge l'app ») ; un glissé en diagonale (|dx| > dy) le déclencherait s'il était reposé — à corriger avant toute remise en service (prendre `clientX` au départ, `tun: "nichts"` si `Math.abs(dx) > weg`).
+Note : le glissé en diagonale de `ziehenZumAktualisieren.js` (dans le périmètre) est CORRIGÉ par rev-pwa 5.
