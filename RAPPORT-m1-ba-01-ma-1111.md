@@ -115,3 +115,23 @@ Note §7 : les commits ba-01 1 à 7 portent une ligne « Claude-Session » (l'or
 
 ## POINT D'ARRÊT (mis à jour)
 Wagon 2 = ba-01 8 (F1, T7) + outils et tableau des gestes. FAUTE Verlauf hors ligne → A.chef-lib. Suite : relancer la faute chaque heure jusqu'à « pris » ; rejouer « pointer » sur une base où `state:zeitbefunde` existe.
+
+## 10. Deux points tranchés (demande de M1, 22:19Z)
+1. **Ist-Zeit → `state:zeitbefunde` 403 : ARTEFACT DU BANC, pas un refus en prod.** La clé fait partie des clés « en part » du Mitarbeiter
+   (`src/lib/kvEigen.js` EIGEN_SCHLUESSEL ; serveur : `app_state_eigen_spec`, lecture/écriture par `app_state_eigen_lesen/_schreiben`, dernière
+   règle posée 20261111111700 lot L, projecteur AUS). Le client n'écrit « en part » qu'une clé lue « en part » ; le monde de banc n'avait PAS de
+   ligne `state:zeitbefunde` → insertion directe → RLS 403. Rejoué avec la ligne présente (comme en prod, `docs/BA01-MA-1111/outils/g9.mjs`) :
+   `app_state_eigen_schreiben state:zeitbefunde` 200, version 1 → 2, l'entrée d'un collègue conservée, `state:ist` porte l'heure saisie, Verlauf
+   « zeitbefund_ist_gesetzt ». **Pointer : MARCHE.**
+2. **Confirmer son planning et F-PLAN-09** (planKopie.js:51, M2.audit-plan ; correctif A.chef-lib `a/f-plan-09-1111` @c0f20ca59f).
+   Mon premier jeu ne passait pas par la copie : le monde de banc n'envoie jamais le plan sous le régime de la copie. Rejoué sur la vraie chaîne
+   (kopieStempeln = Plan senden → packWeek → jsonb PGlite → unpackWeek → weltFuerMa / zellUrteil / zelleBestaetigbar), banc
+   `docs/BA01-MA-1111/bancs/ba01-fplan09-ma-bestaetigen.rouge-bis-f-plan-09.test.mjs.txt` (4 tests) :
+   - sur 32j @ba579f7185 : **2 rouges** — sa case inchangée se juge « kopie » (la Dispo le voit « veraltet », « Plan senden » lui renvoie, et à
+     tous) et l'app la reconstitue depuis la copie ; **2 verts** — la case reste confirmable, et ce qu'il confirme a le même contenu que la case
+     du plan (sa confirmation tient) ;
+   - avec `src/lib/planKopie.js` de a/f-plan-09-1111 (copie locale, non commitée) : **4 verts**.
+   Verdict du geste : le Mitarbeiter PEUT confirmer (le bouton agit et la confirmation tient), mais après chaque relecture la Dispo le croit
+   « veraltet » et renvoie le plan → renvois et cloches en série, et un refus se rouvre (bestaetigung/logic.js:297, M2). Rien à corriger dans
+   les modules MA : le correctif de A suffit ; à fondre au plus tôt.
+
