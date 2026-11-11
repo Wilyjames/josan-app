@@ -806,9 +806,9 @@ export const LOHN_NUR_LESEN_TEXT = "Keine Berechtigung — dein Profil darf die 
  *  Sans aucune lecture, on ne sait rien : on ne refuse pas sur un doute. */
 function lohnTeilGeaendert(sd) {
   if (letzterBlob === null && letzteLohnsaetze === null) return false;
-  const gelesen = lohnTeil(verschmelzen(letzterBlob, letzteLohnsaetze) || {});
-  const jetzt = lohnTeil(sd || {});
-  return LOHN_FELDER.some((f) => JSON.stringify(jetzt[f] ?? null) !== JSON.stringify(gelesen[f] ?? null));
+  const ungleich = (x, y) => LOHN_FELDER.some((f) => stabil(x[f] ?? null) !== stabil(y[f] ?? null)); const gelesen = verschmelzen(letzterBlob, letzteLohnsaetze) || {}; const roh = lohnTeil(sd || {}); if (!ungleich(roh, lohnTeil(gelesen))) return false;
+  const jetzt = lohnTeil(normSd(sd || {})); if (ungleich(jetzt, roh)) return true;   // P079-02 / P073-F6b (11.11.2026) : l'écran porte le sd NORMALISÉ (règles de Zuschläge par défaut…), le magasin la forme brute — comparer brut disait « paie changée » pour tout geste d'un profil qui voit sans écrire (QM : PSA, adresse d'une Baustelle) et le refus nommait les Stundensätze. Comme `lohnTeilWieGelesen` : normalisé contre normalisé, et SEULEMENT si le geste est déjà sous cette forme (sinon `normSd` pourrait effacer un vrai changement : le jugement brut reste)
+  return ungleich(jetzt, lohnTeil(normSd(gelesen)));
 }
 
 /** K3-KOLL-LOHN : `true` quand le Lohnteil du geste dit la MÊME chose que ce que cette
