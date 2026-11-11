@@ -53,3 +53,12 @@ Au VERDICT de PR-tl-f-01/02/03 : même rejeu.
 ## Rejeu au EXPRESS 31d en prod (@eadc4e6a19) — par le chef M2.chef-profils, 12:56Z
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 0.
 - `tl-f-css.rouge.test.js` (vitest) : code 1, rouge ; Tests 8 failed | 6 passed (14)
+
+## PR-tl-f-01/02/03 jugées au Chromium — par le chef M2.chef-profils, 13:32Z
+Sonde `TZ=UTC node scripts/profils-1111/tl-f-css-rouge.mjs --json <f>` (le harnais fait son build de banc), TMPDIR/BANK_TMP neuf /tmp/bk-* par tête :
+| tête | PR-tl-f-01 champs < 16 px (390) | PR-tl-f-02 textes < 4,5:1 (1440) | PR-tl-f-03 cibles < 44 px (820 tactile) | code |
+|---|---|---|---|---|
+| 50d669b315 (candidate du train 30) | 38 | 12 | 3 (40×40) | 1 ROUGE |
+| 3a1bdb52c5 (train 31c) | 0 | 0 | 0 | **0 VERT** |
+| tête actuelle (express 31d) | 0 | 0 | 0 | **0 VERT** |
+→ **PR-tl-f-01, PR-tl-f-02, PR-tl-f-03 prouvées corrigées au train 31.** Le banc statique `tl-f-css.rouge.test.js` reste rouge (8/14) : il ne lit pas `:is()`/`:not(#…)` — faux rouge connu, le verdict est celui du navigateur.
