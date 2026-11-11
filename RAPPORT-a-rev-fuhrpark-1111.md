@@ -42,3 +42,11 @@
 - `npx eslint src/modules/fuhrpark src/__tests__/rev-fuhrpark-1111 src/__tests__/mod-fuhrpark-1111` → 0 (0 erreur, 1 avertissement ancien FuhrparkWaechter.jsx:104)
 - `node scripts/db-manifest.mjs vergleich` → 0 écart
 - Invariants : `git diff --numstat` App.jsx / styles.js / roles.js → vide ; FuhrparkBereich.jsx 2377, logic.js 1765, repository.js 1965 lignes (inchangés).
+
+---
+# Reprise M1.c-flotte (11.11.2026, 04:50Z)
+- Tête reçue : 24cf919747 ; `a/mod-fuhrpark-1111` @8e3995ccb3 déjà contenue (`merge-base --is-ancestor` = 0). 29 commits devant `origin/coord/train-ecrans-5` @ac82d59cc9, rien de fondu.
+- Fusion du train @ac82d59cc9 (fa9756f67) : un conflit, `supabase/baseline/manifest-abweichungen.json` — résolu = version du train (112000, 120000, 121000 retirées de l'attente) + la ligne `"20261111308000": []` de la branche (migration NON POSÉE).
+- Bancs après fusion : `npx vitest run src/modules/fuhrpark src/__tests__/rev-fuhrpark-1111 src/__tests__/mod-fuhrpark-1111` → 102 fichiers, 862 tests → 0 ; `npx eslint` mêmes dossiers → 0 (0 erreur, 1 avertissement ancien FuhrparkWaechter.jsx:104).
+- Verrou de lot : `FuhrparkBereich.jsx` figure dans `a/lot-c-sid-1111` et `a/lot-j-geld-sicht-1111` (3 lignes, `BearbeitetGerade`) → non touché avant leur VERDICT.
+- **POINT D'ARRÊT** : wagon rendu à A. Suite : seconde revue — lenteur mesurée, collisions, serveur (RLS, index, N+1), CSS 390/820/1440.
