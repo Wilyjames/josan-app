@@ -27,6 +27,7 @@
 import { describe, test, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { statusWirkung } from "../../lib/lohn.js";   // revue 11.11 (P083-F5)
 
 import { gleichUeberall, gleichEuro } from
   "../../../scripts/v10/schirm/proben/_vt2609-gleichheit.mjs";
@@ -391,13 +392,17 @@ describe("§7 · ce que les sondes lisent dans le code doit rester vrai", () => 
     expect(corps).toMatch(/const frei = [\s\S]{0,400}!drin\.has/);
   });
 
-  test("le seul statut écarté est « Storniert », et le cahier n'en pose aucun", () => {
-    // Si le cahier posait un Einsatz storné, l'oracle (toutes les Schichten)
+  test("l'Assistant écarte ce que la Lage écarte (geplanteSchicht), et le cahier n'en pose aucun", () => {
+    // Si le cahier posait un Einsatz storné ou une Ausfallschicht, l'oracle (toutes les Schichten)
     // dirait un de plus que l'Assistant, et le rouge serait faux.
+    // revue 11.11 (P083-F5) : la règle n'est plus « Storniert » seul mais `geplanteSchicht` (comme dispoHeute) ;
+    // le cahier ne doit donc poser ni « Storniert » ni aucune « Ausfallschicht », et ses statuts sont ceux qui comptent.
     const src = quelle("../../lib/assistent/faktenraum.js");
-    expect(src).toContain('txt(e.status) !== "Storniert"');
+    expect(src).toContain("txt(e.name) && geplanteSchicht(e))");
     const sol = quelle("./welt/datensatz.json") + quelle("./welt/kalender.js").replace(/\/\/[^\n]*/g, "");
     expect(sol).not.toContain("Storniert");
+    expect(sol).not.toMatch(/Ausfall/i);
+    expect(statusWirkung("Erfolgreich").zaehlt, "le statut que le cahier pose compte").toBe(true);
   });
 
   test("la phrase de tête de la journée porte kopf:true, donc le bloc « eingeplant » n'en perd aucune", () => {
