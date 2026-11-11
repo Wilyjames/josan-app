@@ -1,71 +1,69 @@
-# Groupe 4 (Audit/Revue 35–50) — relevé 00:06:28 UTC (10.11→11.11)
-**WAGON PRÊT : a/wagon-4-2-1111 @e927f577 — branches : a/rev-zeitbefund-1111 @57b0ae46c0 (audit @edef9f4f1d inclus) — migrations : aucune — 1283/1283 verts, build 0 (133 fichiers)** · Rouges ouverts : 1 (sante-prod/s1-waechter-uhr-ticken, hors groupe, routé Lot H) · WAGON 4.1 PAS PRÊT (refonte dans Revue 49 : rev-components ≥ d535b80c4b, rev-papierkorb @7a4d091, rev-rechte @7e58a53cec, rev-stammdaten @fb9cf899e1, rev-smart @4d4edb4564 ; en cours de bancs) · retenues : rev-verlauf @3804f57b8e (rouge SQL existant), rev-statistik @169bc9cabe (base a/statistik-1011), rev-unterkunft @948f75ba94 (audit 46 pas fini) · PENDING : Correctifs verwaltung · CHEF 4 EN RELÈVE (contexte plein)
-<!--LIVE-->
-**État vivant 00:06:28 UTC** — RUNNING 6 · IDLE 14 · PENDING 2 · ARCHIVED 10
+# Groupe 4 (Audit/Revue 35–50 + Correctifs lib-sous-dossiers + verwaltung) — relevé 00:12:22 UTC (11.11)
+**WAGON PRÊT : a/wagon-4-2-1111 @e927f577 (reçu pour le train 30)** · WAGON 4.1 : PAS ENCORE — preuve git OK (`is-ancestor 1411cd0469 origin/a/wagon-4-1-1111` = 0 à la tête @a32e1a4a53 ; contient components d535b80c4b avec l'audit final 0a12ec82c8, papierkorb 7a4d091, rechte 7e58a53cec, stammdaten fb9cf899e1, smart 4d4edb4564) mais le RAPPORT (bancs + build) de Revue 49 n'est pas rendu, la fenêtre travaille encore · WAGON 4.3 : demandé 00:10Z dans la fenêtre Revue 43 (verlauf @3804f57b8e + statistik ; puis 36–39, 44)
+Compte : 12 audits FINIS (35–44, 47, 49) · audits au travail : 45, 46 · audits à l'arrêt en attente : 48 (D1–D3 @edef9f4f1d), 50 (@00b80abd40, D1–D6 confiées à Revue 50), 38 (@dbdd7e9cf9) · revues FINIES : 35, 40, 41, 42, 43, 47, 48 (+49 dans le wagon 4.1) · revues au travail : 37, 38, 46, 49, 50 · revues démarrées sans rapport : 44, 45 · PENDING (laissées au relanceur) : 36, 39 · 0 échec
+Rouges ouverts : 1 — sante-prod/s1-waechter-uhr-ticken (0 h–1 h Berlin), hors groupe, au Lot H
+NUMÉRO DEMANDÉ : 1 numéro de migration NEUVE pour le Lot H (session_01UVC4StFBaXN6EPVrfuhGCG) — remplacer `current_date` (UTC) par le jour de Berlin dans la fonction posée par 20261108120000…:60 ; la migration posée n'est pas réécrite
+POUR WILFRID : liste complète en bas (12 points ; nouveaux : verwaltung F1 Bestandsschutz (migration) ; `verlauf_seite` côté serveur = cacher à un profil ; lib G1 arrondi des absences payées = règle de paie)
+EN ATTENTE : réponse Revue 43 sur le Wirtschaftsbuch VT2609 (45 055,22 € = récurrents + « ohne Baustelle » ?) · Revue 46 à renvoyer quand l'audit 46 rend (audit @e9bae6168a encore au travail) · rev-papierkorb a une tête plus neuve cf0b849d35 (rev 7, 050-F3) que celle du wagon 4.1 (7a4d091) → montera au wagon 4.3 avec PK-8
+PRÊTES À FONDRE (correctifs, fenêtres FINIES, aucune migration) : a/corr-lib-sous-dossiers-1111 @bea05cc586 (L4, L6a, L6b ; 2496 verts) · a/corr-verwaltung-1111 @d813a56b69 (V1 + 9 fautes des parcours 046/076 ; bancs touchés verts, MAIS les 214 bancs lecteurs non rejoués après la dernière retouche d'une ligne ; incident déclaré : un `git stash` lancé par erreur puis restaurés aussitôt, pile vide) → À TOI : les ajouter au wagon 4.3 ? (sans réponse je ne les y mets pas ; corr-lib entrera de toute façon par les revues 37 et 38 qui la fusionnent pour câbler)
 
-| fenêtre | id | état | activité |
+## Fenêtres
+| fenêtre | état 00:08Z | branche @tête | suite |
 |---|---|---|---|
-| Audit 35 — papierkorb | …xPRQ4Q | ARCHIVED/COMPLETED |  |
-| Audit 36 — pflichten | …ZT6BP5 | ARCHIVED/COMPLETED |  |
-| Audit 37 — phasec | …zbvJNs | ARCHIVED/COMPLETED |  |
-| Audit 38 — projekte | …mdDuha | IDLE/BLOCKED |  |
-| Audit 39 — pwa | …zm1UEB | ARCHIVED/COMPLETED |  |
-| Audit 40 — rechte | …mv928P | ARCHIVED/COMPLETED |  |
-| Audit 41 — smart | …ESwgZM | ARCHIVED/COMPLETED |  |
-| Audit 42 — stammdaten | …nncrAX | ARCHIVED/COMPLETED |  |
-| Audit 43 — statistik | …ZJgdnY | IDLE/COMPLETED |  |
-| Audit 44 — todo | …AC6bXL | ARCHIVED/COMPLETED |  |
-| Audit 45 — tutorial | …ahNe5F | RUNNING/WORKING | tutorial audit: fixing keyboard focus/Esc, pushing after tests |
-| Audit 46 — unterkunft | …vXEkq2 | RUNNING/WORKING | unterkunft audit: 5/6 test runs green; reading lauf4/liens |
-| Audit 47 — verlauf | …xUQrtz | ARCHIVED/COMPLETED |  |
-| Audit 48 — zeitbefund | …MNPF54 | IDLE/BLOCKED |  |
-| Audit 49 — src/components | …gpzLvD | ARCHIVED/COMPLETED |  |
-| Audit 50 — src/lib (dates, nom | …FeVeif | IDLE/BLOCKED |  |
-| Revue 35 — papierkorb | …oMbSum | IDLE/COMPLETED |  |
-| Revue 36 — pflichten | …2YXchB | PENDING/WORKING |  |
-| Revue 37 — phasec | …Geowki | IDLE/REVIEW_READY |  |
-| Revue 38 — projekte | …xmcsSE | RUNNING/WORKING | Reading audit diff part 1 |
-| Revue 39 — pwa | …o31WX8 | PENDING/WORKING |  |
-| Revue 40 — rechte | …NzaPfu | IDLE/COMPLETED |  |
-| Revue 41 — smart | …XF4jPP | IDLE/COMPLETED |  |
-| Revue 42 — stammdaten | …jZikBG | IDLE/COMPLETED |  |
-| Revue 43 — statistik | …DyEEoz | IDLE/COMPLETED |  |
-| Revue 44 — todo | …DTpNCp | IDLE/REVIEW_READY |  |
-| Revue 45 — tutorial | …zcJ17c | IDLE/REVIEW_READY |  |
-| Revue 46 — unterkunft | …SGLJZa | RUNNING/WORKING | REVUE 46: new test green; checking it failed before fix |
-| Revue 47 — verlauf | …SWKfnH | IDLE/COMPLETED |  |
-| Revue 48 — zeitbefund | …ZWaVAB | IDLE/COMPLETED |  |
-| Revue 49 — components | …MWeTHw | RUNNING/WORKING | Papierkorb green; replaying smart+components batch on wagon |
-| Revue 50 — lib | …ybshHB | RUNNING/WORKING | revue lib : bancs en cours, enquête hotfix-0611 rouge chez moi |
-<!--/LIVE-->
-Compte : 8 audits FINIS (35–42) · 2 revues rendues sans audit (48, 49 — relancées pour finir) · 22 fenêtres RELANCÉES à 23:05–23:15Z (étaient PENDING) · 0 échec · 1 fenêtre créée (Correctifs verwaltung)
+| Revue 35 papierkorb | IDLE fini | rev-papierkorb @cf0b849d35 | PK-8 envoyée 00:10 ; nouvelle tête → wagon 4.3 |
+| Revue 36 pflichten | PENDING | — | relanceur ; puis wagon 4.3 |
+| Revue 37 phasec | RUNNING | rev-phasec @deb53f2fa8 | audit fusionné ; wagon 4.3 à son rapport |
+| Revue 38 projekte | RUNNING | rev-projekte @e28e757d14 | relit l'audit ; 4 clés i18n envoyées 00:10 ; audit a avancé à dbdd7e9cf9 |
+| Revue 39 pwa | PENDING | — | relanceur ; puis wagon 4.3 |
+| Revue 40 rechte | IDLE fini | rev-rechte @7e58a53cec | dans wagon 4.1 |
+| Revue 41 smart | IDLE fini | rev-smart @4d4edb4564 | dans wagon 4.1 |
+| Revue 42 stammdaten | IDLE fini | rev-stammdaten @fb9cf899e1 | dans wagon 4.1 |
+| Revue 43 statistik | IDLE fini → réveillée 00:10 | rev-statistik @169bc9cabe | relecture Wirtschaftsbuch + prépare WAGON 4.3 |
+| Revue 44 todo | IDLE (démarrée, rien poussé) | — | wagon 4.3 à son rapport |
+| Revue 45 tutorial | IDLE (démarrée, rien poussé) | — | attend l'audit 45 |
+| Revue 46 unterkunft | RUNNING | rev-unterkunft @9264f14364 | à renvoyer quand l'audit 46 rend |
+| Revue 47 verlauf | IDLE fini | rev-verlauf @3804f57b8e | MONTE au wagon 4.3 |
+| Revue 48 zeitbefund | IDLE fini | rev-zeitbefund @57b0ae46c0 | dans wagon 4.2 |
+| Revue 49 components | RUNNING | rev-components @32a2d7ff0c ; wagon-4-1 @a32e1a4a53 | rapport du wagon attendu |
+| Revue 50 lib | RUNNING | rev-lib @fba68b5b4a (audit 00b80abd40 fusionné) | message groupé 00:10 : P001-5, VL-R1, D1–D6 ; planMerge.js interdit |
+| Audit 45 tutorial | RUNNING | mod-tutorial @5ce1d7c527 | rapport final attendu |
+| Audit 46 unterkunft | RUNNING | mod-unterkunft @e9bae6168a | rapport final attendu |
+| Audit 48 zeitbefund | IDLE | mod-zeitbefund @edef9f4f1d | D1–D3 : rien de neuf poussé |
+| Audit 50 lib | IDLE (demande D1–D6, G1) | mod-lib @00b80abd40 | D1–D6 confiées à Revue 50 ; G1 POUR WILFRID |
+| Audit 38 projekte | IDLE | mod-projekte @dbdd7e9cf9 | Revue 38 doit fusionner cette tête |
+| Correctifs lib-sous-dossiers | IDLE FINIE | corr-lib-sous-dossiers @bea05cc586 | câblages envoyés à Revues 37, 38, 06 ; `passt` → Revue 36 en attente de machine |
+| Correctifs verwaltung | IDLE FINIE | corr-verwaltung @d813a56b69 | F1 pour Wilfrid ; C7 → Lot C |
 
-**CAUSE des 22 PENDING** : « Sandbox allocation failed — rate_limited » à la création. Un `send_message` relance la provision (vérifié sur Audit 43 : démarré à 23:03Z). Toutes relancées par message ; à confirmer au passage 3.
-
-| Titre | Session | Branche | Tête | État | Résumé | Prochaine étape donnée |
-|---|---|---|---|---|---|---|
-| Audit 35 papierkorb | …xPRQ4Q | a/mod-papierkorb-1111 | b38d4d219b | FINI | 6 fautes corrigées, 385 verts | — |
-| Audit 36 pflichten | …ZT6BP5 | a/mod-pflichten-1111 | 4e0a869ddf | FINI | 7 corrigées, 322 verts | — |
-| Audit 37 phasec | …zbvJNs | a/mod-phasec-1111 | 45cd7a6348 | FINI | 4 corrigées, 176+486 verts | — |
-| Audit 38 projekte | …mdDuha | a/mod-projekte-1111 | 0fa8e7db94 | FINI | 14 corrigées, 780+1434 verts | — |
-| Audit 39 pwa | …zm1UEB | a/mod-pwa-1111 | a2b11c00a6 | FINI | 3 corrigées, 299 verts | — |
-| Audit 40 rechte | …mv928P | a/mod-rechte-1111 | d021292ad0 | FINI | 6 corrigées, aucun droit touché | — |
-| Audit 41 smart | …ESwgZM | a/mod-smart-1111 | cebef969a0 | FINI | 7 corrigées, 1406 verts | — |
-| Audit 42 stammdaten | …nncrAX | a/mod-stammdaten-1111 | 50483a8a9b | FINI | 5 corrigées, 446 verts | — |
-| Audits 43–50 (statistik, todo, tutorial, unterkunft, verlauf, zeitbefund, components, lib) | voir passage 1 | — | — | RELANCÉES 23:05Z | n'avaient jamais démarré | relance + WIP + avenant 2 ; Audit 50 a reçu 6 fautes lib (L1–L6) |
-| Revues 35–42 | voir passage 1 | — | — | RELANCÉES 23:10Z | n'avaient jamais démarré | « audit fini @tête, fusionne et relis » + avenant 2 + fautes du domaine |
-| Revues 43–47, 50 | voir passage 1 | — | — | RELANCÉES 23:13Z | n'avaient jamais démarré | relance + avenant 2 |
-| Revue 48 zeitbefund | …ZWaVAB | a/rev-zeitbefund-1111 | 4e514a531f | RENDUE SANS AUDIT → renvoyée | 3 corrections (saisies perdues), 906 verts | corriger ses 3 points mineurs ; attendre l'audit 48 |
-| Revue 49 components | …MWeTHw | a/rev-components-1111 | ? | TRAVAILLE | 255 verts ; audit absent | corriger StartWache.jsx:10 ; attendre l'audit 49 |
-| Correctifs verwaltung (NEUVE) | session_01UVC4SrAhu7CSRN6AKaWNLd | a/corr-verwaltung-1111 | — | CRÉÉE 23:07Z | faute V1 VerwaltungBereich.jsx:1019 | — |
-| Lot C (hors groupe) | session_01UVC4Sr5mVCrQ5vEbVtLXtJ | — | — | fautes C1–C3 envoyées | App.jsx | — |
-
-Non fait : l'avenant 2 n'a pas été renvoyé aux audits 35–42 déjà finis (leurs restes sont confiés aux revues du même domaine, pour ne pas réveiller 8 fenêtres).
-
-## Pour le coordinateur
-- Branches d'audit rendues, en attente de revue : mod-papierkorb @b38d4d219b, mod-pflichten @4e0a869ddf, mod-phasec @45cd7a6348, mod-projekte @0fa8e7db94, mod-pwa @a2b11c00a6, mod-rechte @d021292ad0, mod-smart @cebef969a0, mod-stammdaten @50483a8a9b. Aucune migration dans ces 8 branches.
-- Prêtes à fondre : aucune (aucune revue n'a encore relu son audit).
-- Fautes sans fenêtre propriétaire (à toi) : PK8 src/styles/modulPremium.js:179-184 (tableau Papierkorb 656 px sur téléphone 360 px) ; SQL1 message « chefin » dans rechte_setzen ; I18N 4 phrases projekte sans clé ; SQL2/PK-7 papierkorb_leeren sans archive (décision + migration).
+## Têtes (git, lecture seule)
+| branche a/… | tête | heure UTC |
+|---|---|---|
+| wagon-4-1-1111 | a32e1a4a53 | 23:54 |
+| wagon-4-2-1111 | e927f577b6 | 23:54 |
+| wagon-4-3-1111 | - |  |
+| rev-papierkorb-1111 | cf0b849d35 | 23:53 |
+| rev-pflichten-1111 | - |  |
+| rev-phasec-1111 | deb53f2fa8 | 00:08 |
+| rev-projekte-1111 | e28e757d14 | 00:08 |
+| rev-pwa-1111 | - |  |
+| rev-rechte-1111 | 7e58a53cec | 23:35 |
+| rev-smart-1111 | 4d4edb4564 | 23:40 |
+| rev-stammdaten-1111 | fb9cf899e1 | 23:32 |
+| rev-statistik-1111 | 169bc9cabe | 23:54 |
+| rev-todo-1111 | - |  |
+| rev-tutorial-1111 | - |  |
+| rev-unterkunft-1111 | 9264f14364 | 00:10 |
+| rev-verlauf-1111 | 3804f57b8e | 23:39 |
+| rev-zeitbefund-1111 | 57b0ae46c0 | 23:50 |
+| rev-components-1111 | 32a2d7ff0c | 00:10 |
+| rev-lib-1111 | fba68b5b4a | 00:08 |
+| mod-projekte-1111 | dbdd7e9cf9 | 23:39 |
+| mod-tutorial-1111 | 5ce1d7c527 | 00:02 |
+| mod-unterkunft-1111 | e9bae6168a | 00:09 |
+| mod-zeitbefund-1111 | edef9f4f1d | 23:34 |
+| mod-lib-1111 | 00b80abd40 | 00:00 |
+| mod-components-1111 | 0a12ec82c8 | 23:43 |
+| corr-lib-sous-dossiers-1111 | bea05cc586 | 23:36 |
+| corr-verwaltung-1111 | d813a56b69 | 23:46 |
 
 ## Fautes (id · trouvée par · domaine · envoyée à · état)
 | id | trouvée par | domaine / fichier | envoyée à | état |
@@ -73,9 +71,9 @@ Non fait : l'avenant 2 n'a pas été renvoyé aux audits 35–42 déjà finis (l
 | L1 | audit rechte | lib/rechte.js:163 faux échec rechteSetzen | Audit 50 lib | CORRIGÉE (dit par le coordinateur ; hash à relever au rapport) |
 | L2 | audit rechte | lib/rechteModule.js:140-147 paires contradictoires | Audit 50 lib | CORRIGÉE (hash à relever) |
 | L3 | audit pwa | lib/versionsWache.js:71-73 rechargement sans pastille | Audit 50 lib | CORRIGÉE (hash à relever) |
-| L4 | audit phasec | lib/dokument/ablage.js versenden sans coches (+hôte phasec → Revue 37) | Correctifs lib-sous-dossiers (session_01UVC4SsxYTfbxtS63P2CBVB, a/corr-lib-sous-dossiers-1111) ; hôte → Revue 37 | ENVOYÉE 23:19 |
+| L4 | audit phasec | lib/dokument/ablage.js versenden sans coches (+hôte phasec → Revue 37) | Correctifs lib-sous-dossiers ; hôte PhaseCSchirme.jsx:678/738/867 → Revue 37 (00:15) | CORRIGÉE côté lib 69f3c846f7 ; hôte ENVOYÉ |
 | L5 | audit projekte | lib/befehle.metier.js:246 statut écran vs magasin | Audit 50 lib | CORRIGÉE (hash à relever) |
-| L6 | audit pflichten | lib/audit/quellen.js:56-57 fuerFunktionen + id ; lib/pflichten/deckung.js:220 | quellen.js → Correctifs lib-sous-dossiers ; deckung.js → Revue 36 | ENVOYÉE 23:19 |
+| L6 | audit pflichten | lib/audit/quellen.js:56-57 fuerFunktionen + id ; lib/pflichten/deckung.js:220 | quellen.js : CORRIGÉE e3f1246315 + da6c79c469 ; hôtes L6b → Revue 38 (AkteAnsicht.jsx:453) et Revue 06 audit (mappeQuellen.js:274), 00:15 ; deckung.js:220 `passt` → Revue 36 | Revue 36 PENDING = EN ATTENTE DE MACHINE |
 | PJ1 | audit phasec | projekte/KontrolleVorbereiten.jsx:241 faux « vorbereitet » | Revue 38 | ENVOYÉE 23:14 |
 | PJ2 | audit phasec | projekte/logic.js baustellenRegister rebâti (vitesse) | Revue 38 (+C4 lot C) | ENVOYÉE 23:14 |
 | PW1 | audit pwa | main.jsx:131 reg.update hors ligne | Revue 39 | ENVOYÉE 23:14 |
@@ -87,27 +85,34 @@ Non fait : l'avenant 2 n'a pas été renvoyé aux audits 35–42 déjà finis (l
 | C1 | audit stammdaten | App.jsx:18750, :17805 setKonten([]) sur échec | Lot C | ENVOYÉE 23:16 |
 | C2 | audit stammdaten | App.jsx:2458 état optimiste gardé hors ligne | Lot C | ENVOYÉE 23:16 |
 | C3 | audit smart | App.jsx:4516 toISOString au lieu du jour de Berlin | Lot C | ENVOYÉE 23:16 |
-| V1 | audit pflichten | verwaltung/VerwaltungBereich.jsx:1019 `|| []` → faux rouge | Correctifs verwaltung (session_01UVC4SrAhu7CSRN6AKaWNLd, créée 23:07Z, a/corr-verwaltung-1111) | ENVOYÉE |
-| PK8 | audit papierkorb | src/styles/modulPremium.js:179-184 tableau 656 px à 360 px | — pas de fenêtre src/styles | POUR COORDINATEUR |
+| V1 | audit pflichten | verwaltung/VerwaltungBereich.jsx:1019 `|| []` → faux rouge | Correctifs verwaltung | CORRIGÉE db053bd1f6 (a/corr-verwaltung-1111 @d813a56b69) |
+| PK8 | audit papierkorb | src/styles/modulPremium.js:179-184 tableau 656 px à 360 px | Revue 35 papierkorb (décision coord.) | ENVOYÉE 00:10 |
 | SQL1 | audit rechte | migration 20261028030000 rechte_setzen : message « chefin » | — SQL partagé | POUR COORDINATEUR |
 | SQL2 | audit papierkorb | papierkorb_leeren : DELETE sans archive ni event_log (PK-7) | — SQL + décision | DÉCISION |
-| I18N | audit projekte | 4 phrases neuves sans clé dans les 5 langues | — pas de fenêtre i18n | POUR COORDINATEUR |
+| I18N | audit projekte | 4 phrases neuves sans clé dans les 5 langues | Revue 38 projekte (décision coord.) | ENVOYÉE 00:10 |
 | D-lotI | audit pflichten | registre.js:345 pièces médicales, profil sans droit médical | Lot I (non envoyé : décision) | DÉCISION |
 | R-S1 | audit+revue verlauf | banc ROUGE `sante-prod/s1-waechter-uhr-ticken-t23-pglite` entre 0 h et 1 h Berlin : migration 20261108120000…sql:60 utilise `current_date` (UTC) → migration neuve `(now() at time zone 'Europe/Berlin')::date` | Lot H (session_01UVC4StFBaXN6EPVrfuhGCG) | ENVOYÉE 23:41 |
-| VL-H1..H3 | audit verlauf | `verlauf_seite` côté serveur ne masque que par action (Fixgehalt-Richtigstellung masquée à l'écran seulement) — fichier BEFUNDE-AUSSERHALB.md sur a/mod-verlauf-1111 | — SQL/migration | POUR COORDINATEUR + POUR WILFRID |
+| VL-H1..H3 | audit verlauf | `verlauf_seite` côté serveur ne masque que par action (Fixgehalt-Richtigstellung masquée à l'écran seulement) — fichier BEFUNDE-AUSSERHALB.md sur a/mod-verlauf-1111 | — SQL/migration | POUR WILFRID (cacher à un profil) |
 | TD-H1..H4 | audit todo | koordination / styles.js — fichier mod-todo-1111-hors-perimetre.md sur a/mod-todo-1111 | Revue 21 koordination | ENVOYÉE 23:27 |
-| P001-5 | parcours 001 (confirmée par revue verlauf) | src/lib/verlauf.js:525 (`frischGelesen(EVENTLOG_KEY) &&` à retirer) + src/lib/verlaufTabelle.js:51-58 (`kvJournalOffen` garde en cache « ouvert » après erreur réseau → 403 pour un Mitarbeiter démarré hors ligne) — chemin d'écriture du journal | REFUSÉE par Revue 47 (hors périmètre, motif valable) | POUR COORDINATEUR (lot du chemin d'écriture) |
+| P001-5 | parcours 001 (confirmée par revue verlauf) | src/lib/verlauf.js:525 (`frischGelesen(EVENTLOG_KEY) &&` à retirer) + src/lib/verlaufTabelle.js:51-58 (`kvJournalOffen` garde en cache « ouvert » après erreur réseau → 403 pour un Mitarbeiter démarré hors ligne) — chemin d'écriture du journal | Revue 50 lib (décision coord.) | ENVOYÉE 00:10 |
 | SM-H1..H8 | revue smart | App.jsx + maHeute — fichier HORS-PERIMETRE.md sur a/rev-smart-1111 @4d4edb4564 | Lot C + Revue 28 maHeute | ENVOYÉE 23:45 |
-| VL-R1 | revue verlauf | `verlaufListeGezielt` ne lit que 14 jours : une correction plus ancienne perd sa marque (REVUE-HORS-PERIMETRE-1111.md sur a/rev-verlauf-1111) | — lib/verlauf (chemin d'écriture) | POUR COORDINATEUR |
+| VL-R1 | revue verlauf | `verlaufListeGezielt` ne lit que 14 jours : une correction plus ancienne perd sa marque (REVUE-HORS-PERIMETRE-1111.md sur a/rev-verlauf-1111) | Revue 50 lib (décision coord.) | ENVOYÉE 00:10 |
 | P009-06, P010-4, P010-5 | parcours 009/010 | components | Revue 49 | CORRIGÉE (a/rev-components-1111 @d535b80c4b) |
 | Z1-3, P002-3, P062-2/3, P012-2/4, P092-1/2, P015-F4/F9/F10/F11 | parcours + revue | zeitbefund | Revue 48 | CORRIGÉE (a/rev-zeitbefund-1111 @57b0ae46c0, 1281 verts) |
 | ZB-ext1 | revue zeitbefund | abwesenheit/logic.js:91 « telefonisch erfasst » pour une absence posée par le bureau | Revue 02 abwesenheit | ENVOYÉE 23:57 |
 | ZB-ext2 | revue zeitbefund | durchfuehrung Präsenz-Kontrolle : gardes Beginn=Ende et > 14 h manquantes | Revue 14 durchfuehrung | ENVOYÉE 23:57 |
 | C5, C6 | audit zeitbefund | App.jsx:2573 (`istToleranz || 15`), App.jsx:20647 (carte Sakra perdue après minuit) | Lot C | ENVOYÉE 23:57 |
-| P091-1 | parcours 091 (relayée à l'audit lib) | planMerge.js / storage.js (chemin d'écriture) — description à venir dans a/mod-lib-1111 | — lot d'écriture | POUR COORDINATEUR |
+| P091-1 | parcours 091 (relayée à l'audit lib) | planMerge.js / storage.js (chemin d'écriture) — description à venir dans a/mod-lib-1111 | coordinateur (a/fix-planmerge-1111) ; Revue 50 prévenue de ne pas toucher planMerge.js | PRISE PAR LE COORDINATEUR |
 | P018-D1 | parcours 018 / revue statistik | App.jsx:12616 (ligne prête dans docs/REVUE-1111/rev-statistik.md sur a/rev-statistik-1111) | Lot C | ENVOYÉE 00:08 |
+| C7 | parcours 076 / corr-verwaltung | App.jsx:6072 « Betroffene Einsätze öffnen » ouvre la semaine courante | Lot C | ENVOYÉE 00:15 |
+| 046-3..7, P076-F2..F6 | parcours 046, 076 | verwaltung (9 fautes) | Correctifs verwaltung | CORRIGÉES @d813a56b69 |
+| P076-F6b | parcours 076 | pflichten/components/PflichtenDeckung.jsx:240,244 dates ISO | Revue 36 (PENDING) | EN ATTENTE DE MACHINE |
+| 046-7c | parcours 046 | src/supabase.js:60 ~14 s de reprises hors ligne avant le refus (mineur) | — fichier partagé | POUR COORDINATEUR |
+| 046-5b | parcours 046 | ma-profil/ProfilMaquette.jsx:431-439 ne nomme pas la pièce demandée (mineur) | Revue 23 ma-profil (hors groupe, non envoyé) | POUR COORDINATEUR / chef du groupe |
+| C4q | corr-lib | lib/audit/quellen.js `tage:[jour,null]` TypeError | Correctifs lib-sous-dossiers | CORRIGÉE bea05cc586 |
 ## Tranché (pour information de Wilfrid) — délégation envoyée à 23:20Z, résultats à relever dans les rapports des revues
 - papierkorb PK-9, PK-11 (Revue 35) · pflichten D1–D4 (Revue 36) · phasec D1 Échap/pad (Revue 37) · projekte P-15 à P-18 (Revue 38) · pwa D1, D2 (Revue 39) · rechte D2, D3 (Revue 40) · smart D1, D2 (Revue 41) · zeitbefund boîte « Korrektur » (à l'audit 48/components).
+- corr-verwaltung V2 (Papierkorb montée seulement sous Verwaltung → Dokumente) : inchangé, navigation non touchée · cloche « Dokument angefordert » : ne nomme aucun type (51cfeddfa3) · corr-lib Q-B1 ⑥ (un second envoi aux mêmes personnes ne remplace pas la pièce partie) : règle posée, inchangée.
 ## POUR WILFRID (seulement : droit retiré / chose cachée, donnée supprimée, paie, interrupteur ou migration en prod)
 - papierkorb PK-7 : la suppression définitive (`papierkorb_leeren`) est un DELETE sans archive ni trace serveur → archiver dans `papierkorb_verfallen` + event_log demande une migration.
 - rechte D1 : retirer « Lesen » du choix « Mein Konto » du profil Mitarbeiter (aujourd'hui aller simple : une fois donné, aucun écran ne le reprend).
@@ -117,6 +122,10 @@ Non fait : l'avenant 2 n'a pas été renvoyé aux audits 35–42 déjà finis (l
 - zeitbefund : seuil de vraisemblance Ist-Zeit 14 h (provisoire, profils du bureau seulement) — garder ? étendre au Sakra/Mitarbeiter ? ; D1 aligner la porte sur l'écran pour le nom d'équipe sans casse (élargit légèrement une garde de droits) ; D3 empêcher le Sakra d'effacer la qualification de l'Einsatzleitung en reposant « noch offen ».
 - statistik (Revue 43 @169bc9cabe) : interrupteur de la cloche « Befund » (audit point 31) ; position non datée du Sammler (audit H1).
 - SQL1 : message de `rechte_setzen` qui dit « chefin » au lieu de « Geschäftsführung » (migration).
+
+- verlauf `verlauf_seite` côté serveur (VL-H1..H3) : le serveur ne masque que par action ; la Richtigstellung de Fixgehalt n'est masquée qu'à l'écran → la masquer côté serveur = CACHER à un profil + migration (décision du coordinateur 00:08Z : pour Wilfrid).
+- lib G1 (audit lib @00b80abd40) : arrondi des absences payées = règle de paie ; non touché, ni par l'audit ni par la revue.
+- verwaltung F1 « Bestandsschutz » (corr-verwaltung, logic.js:159-163 + miroir SQL 20261110111100…:174) : une pièce d'avant le 04.08.2026 dont on change l'échéance redevient « geprüft » d'office, sans nom ; la faire bloquer jusqu'au contrôle change client ET SQL (migration neuve en prod).
 
 ## Journal des passages
 - p3 23:13 : Audits 43–50 RUNNING. Revue 49 a poussé a/rev-components-1111 @03f867b0ca (H1,H2 corrigés, H3 refusé « pas une faute », 303 verts), attend l'audit 49. Revues 35–38 relancées (2e fois) ; 39–47, 50 à la vague suivante. Correctifs verwaltung : à vérifier.
@@ -133,3 +142,5 @@ Non fait : l'avenant 2 n'a pas été renvoyé aux audits 35–42 déjà finis (l
 - 23:57 : Revue 43 statistik @169bc9cabe (verts ; verdict « Erlös negativ » figé par banc) : 2 décisions POUR WILFRID ; l'audit 43 travaille encore → revue à renvoyer à sa tête finale.
 - 00:00 : WAGON 4.2 poussé @e927f577 par Revue 48 : fusion sans conflit, 1283/1283, build OK (133 fichiers), aucune migration. Audit 43 statistik FINI (H6 POUR WILFRID) → Revue 43 renvoyée pour fusionner sa tête. Audit 50 lib a fini son audit, demandait D1–D6 + P091-1 : répondu (trancher D1–D6 ; P091-1 hors périmètre, chemin d'écriture → coordinateur).
 - 00:07 : Revue 43 statistik FINIE @169bc9cabe (audit final @60f3ba353f déjà fusionné ; 3234 tests verts) — MAIS sa base est a/statistik-1011, pas coord : ne monte dans un wagon que si le lot a/statistik-1011 est attendu dans le train (à toi de dire). Audit 43 ARCHIVÉ 00:08Z. RELÈVE : le chef 4 rend la main (contexte plein) ; reste à faire par son successeur — (1) lire le rapport du WAGON 4.1 dans la fenêtre Revue 49 (…MWeTHw) : contrôle is-ancestor 1411cd0469, têtes, puis écrire WAGON PRÊT ; (2) quand les audits 45, 46, 48 (D1–D3), 50 rendent leur tête finale : prévenir les revues 45, 46, 48, 50 ; (3) revues 36–39, 44, 45 viennent de démarrer : elles ont déjà reçu têtes d'audit, avenant 2 et délégation ; (4) Correctifs verwaltung (session_01UVC4SrAhu7CSRN6AKaWNLd) encore PENDING ; Correctifs lib-sous-dossiers (session_01UVC4SsxYTfbxtS63P2CBVB) démarrée, rapport à lire (L4, L6) ; (5) relever les réponses de Lot C (C1–C6, SM-H, P018-D1), Lot H (R-S1), Revues 02, 14, 21, 28 ; (6) archiver audits 38 (quand Revue 38 a fusionné), 45, 46, 48, 50 et les revues montées dans un wagon accroché. Outils : chefs/g4tools/passe.py <id du fichier list_sessions> (page after_id=session_01UVC4SsNjyWnaHbxvGHpcBB) met à jour l'état vivant.
+- 00:11 : RELÈVE prise. Décisions du coordinateur appliquées : Revue 43 (relecture Wirtschaftsbuch VT2609 + préparation du WAGON 4.3 = coord + rev-verlauf 3804f57b8e + rev-statistik) ; Revue 50 lib, un message groupé (P001-5, VL-R1 verlaufListeGezielt, D1–D6 de l'audit lib ; planMerge.js interdit ; G1 pour Wilfrid) ; PK-8 → Revue 35 ; 4 clés i18n → Revue 38 ; Revue 49 : preuve is-ancestor rappelée. Wagon 4.1 @a32e1a4a53 : preuve git = 0 (1411cd0469 dedans), rapport bancs/build pas encore rendu. Correctifs lib-sous-dossiers @bea05cc586 et verwaltung @d813a56b69 ont poussé.
+- 00:12 : Correctifs lib-sous-dossiers FINIE @bea05cc586 (L4, L6a, L6b + C4q, 2496 verts) et Correctifs verwaltung FINIE @d813a56b69 (V1 + 046-3..7 + P076-F2..F6). Câblages routés : L4 → Revue 37 ; L6b → Revue 38 et Revue 06 audit ; C7 App.jsx:6072 → Lot C ; L6a passt + P076-F6b → Revue 36 (PENDING, en attente de machine). Revue 38 prévenue que l'audit projekte est à dbdd7e9cf9.

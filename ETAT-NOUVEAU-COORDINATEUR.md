@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 00:10Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 00:15Z
 
 **a. Prod** : coord/train-ecrans-5 = `de4da92466`. Train 27+28 déployé le 10.11 à 22:27Z, staging + prod, `index-C05JbMFv.js` sur les 3 URL (josan-cockpit.de, www, staging workers.dev), 133 fichiers. Rien d'autre déployé depuis le 26c.
 
@@ -495,6 +495,7 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 - **Reste avant le deploy** : tranches 5-6 vertes (rejouer seuls les rouges) · waechter rejoué vert · `npm run build` · manifeste prod : retirer 20261110112000/120000/121000 d'`ausstehend` (déjà posées en prod), `db-manifest vergleich` 0 · `git push origin HEAD:coord/train-ecrans-5` · `npm run deploy:beide` · curl des 3 URL · section dans ce fichier. Si A reprend avant : rejouer le banc entier depuis la tête de la candidate.
 - **Train 30 (prévu, rien de fondu)** : wagon `a/wagon-4-1-1111` @09c06ff8be (components, rechte, stammdaten, papierkorb ; mesuré : 0 conflit contre le train 29, 81 fichiers, ni invariant ni migration ; contient l'annulation 1411cd0469 de « rev 15 » ZahlFeld — NE JAMAIS fondre 85c7fd7a5a seul) + wagon `a/wagon-2-1-1111` @8aa466e7f0 (rev abschluss, abwesenheit, anforderungen, anschlaege, assistent, audit ; 0 migration ; pas encore mesuré par le coordinateur). Wagon 1.1 (`a/wagon-1-1-1111`, lots A+E+K+F) en préparation dans la fenêtre du lot F.
 - Invariants : App.jsx 22520, styles.js 21440, roles.js 1901.
+- **Train 30, à fondre EN PREMIER** : `a/fix-planmerge-1111` @d868851dc4 (base 78a8e01ea3) = correction du BLOQUANT planMerge (blockFusion garde zeile/spur/soll ; +13/−1 dans src/lib/planMerge.js ; 3 bancs de parcours 031/061/091 devenus verts ; 45 fichiers / 583 tests voisins à 0 ; eslint 0). Non vérifié : suite entière, app au navigateur, vrai conflit sur spur/soll. Aucune autre branche ne doit toucher planMerge.js (Revue 50, Audit 50, Revue 15 prévenues). Wagon 4.1 : EN REFONTE (ne pas fondre 09c06ff8be ni 85c7fd7a5a ; attendre « WAGON PRÊT » du chef 4 avec preuve is-ancestor 1411cd0469). Wagon 4.2 `a/wagon-4-2-1111` @e927f577 (rev zeitbefund) prêt.
 
 **c. Migrations et fonctions**
 - **En prod ET staging** (phrases de Wilfrid, confirmées « Oui ») : 20261110110100, 110200, 110300, 110400, 110500, 110700, 110900, 111000, 111100 (manifeste de prod à jour pour ces neuf) ; **et depuis le 10.11 à 22:57Z : 20261110112000, 20261110120000, 20261110121000** (staging puis prod, code 0, registre relu). Pour ces trois : le manifeste de prod reste à réécrire dans le train 29 (`node scripts/db-manifest.mjs produktion --schreiben`, puis les retirer d'`ausstehend`, `vergleich` 0) — à faire quand le banc entier a fini de lire l'arbre. L'interrupteur de 120000 (`read_from`, eigen-zeile) est AUS : ne le basculer qu'après le déploiement du train 29, selon docs/schalter/eigen-zeile.md, staging d'abord.
@@ -509,11 +510,11 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 |---|---|---|---|---|---|
 | a/lot-a-miete-zeilen-1111 | 947f3ba2b9 | 3 | 20261111101000  | 10.11 22:42 |  |
 | a/lot-b-tank-antraege-1111 | c8c1a29204 | 5 | 20261110120000 20261111102000  | 10.11 22:45 |  |
-| a/lot-c-sid-1111 | a09e98441c | 138 | 20261110112000 20261110120000 20261110121000 20261111104000 20261111104100 20261111107000  | 11.11 01:09 | 67+/67− |
+| a/lot-c-sid-1111 | 3f4366eedc | 139 | 20261110112000 20261110120000 20261110121000 20261111104000 20261111104100 20261111107000  | 11.11 01:13 | 67+/67− |
 | a/lot-d-feld-merge-1111 | 5764ed447b | 4 | 20261111104000 20261111104100  | 10.11 22:50 |  |
 | a/lot-e-praesenz-1111 | 6104db17cd | 3 |  | 10.11 22:40 |  |
 | a/lot-f-lesen-schnell-1111 | b8b6222a83 | 7 | 20261111106000 20261111106100 20261111106200 20261111106300  | 11.11 00:09 |  |
-| a/lot-g-offline-nummern-1111 | e490b0b54b | 3 | 20261111107000  | 10.11 22:41 |  |
+| a/lot-g-offline-nummern-1111 | 10baa24ff3 | 8 | 20261111107000 20261111107100  | 11.11 01:12 |  |
 | a/lot-h-banc-rapide-1111 | f6177f269c | 8 |  | 11.11 00:55 |  |
 | a/lot-i-sperre-strikt-1111 | 2bae150903 | 4 | 20261110112000  | 10.11 23:28 |  |
 | a/lot-j-geld-sicht-1111 | 9f751555d3 | 8 | 20261111109000 20261111109100  | 11.11 00:55 |  |
@@ -551,7 +552,7 @@ But et état (FINI = rapport final rendu ; sinon INACHEVÉ, la fenêtre travaill
 - Autres BLOQUANTS ouverts : P010-1 (PWA hors ligne déconnecte le Mitarbeiter vers 10 s, src/lib/startWache.js) ; 046-1 (src/supabase.js + src/lib/kvEigen.js : dépôt de pièce refusé 42501 toute la session).
 - Les sous-coordinateurs remplissent leur contexte en 15 à 60 min : chacun rend un « rapport de relève » et le coordinateur en relance un neuf sur le même relevé (déjà fait pour les groupes 2, 5 ×2, 6, 7).
 
-Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 42/50 · parcours `a/parcours-*-1111` : 51/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
+Audits `a/mod-*-1111` poussés : 50/50 · revues `a/rev-*-1111` : 46/50 · parcours `a/parcours-*-1111` : 51/100. Liste : `git for-each-ref --sort=-committerdate refs/remotes/origin/a`.
 
 **e. Numéros**
 - Pris : 20261110110100–111100 (prod), 112000, 120000, 121000 (train 29), 121100–121300 (réservés paie, non utilisés).

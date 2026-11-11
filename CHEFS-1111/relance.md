@@ -1,5 +1,18 @@
 # RELANCEUR UNIQUE — relevé (en tête, le plus récent)
 
+## 00:13Z — FIN DU RELANCEUR (contexte presque plein)
+Compte : démarrées 28 / encore PENDING 41 / refusées à la dernière rafale 5
+- Démarrées 23:38-00:13Z : Correctifs G3, Wagon 3.1, les 20 Revues (09,12,16,18,19,20,21,22,25,26,27,28,29,30,36,37,38,39,44,45), Parcours 063, 080, 088, 094, 097, 099.
+- Plus aucune Revue ni Wagon/Correctif PENDING. Restent 41 Parcours PENDING (ids dans inv3.tsv, inchangés) :
+  refusés à la dernière rafale : 098, 075, 068, 065, 064 ;
+  jamais retentés depuis 23:31 : 060,059,058,057,056,055,054,053,052,051,049,048,047,045,044,043,042,041,040,039,038,037,036,035,034,033,032,030,029,028,026,025,024,023,022,021.
+- ARCHIVÉES par un tiers (non relançables par message) : Wagon 1.1, 2.1, 2.2, Correctifs welt-woche, Correctif planMerge.
+- Lots B, D, G, M : non vérifiés (ids absents de inv3.tsv).
+- Débit réel : 28 démarrages en 35 min ; un envoi toutes les 20-22 s, ~40 % acceptés, par bouffées. Vérification : list_events limit 1 kinds env_manager_log (vide ou clone/setup = démarrée ; rate_limited = à renvoyer).
+
+---
+
+
 ## 00:08Z
 Compte : démarrées 21 / encore PENDING 48 / refusées à la dernière rafale 9
 - Démarrées depuis 23:38 : Correctifs G3, Wagon 3.1, Revues 09, 12, 16, 18, 19, 20, 21, 22, 25, 26, 27, 28, 37, 38, 44, 45, Parcours 094, 097, 099.
