@@ -637,7 +637,41 @@ la boîte mais de plus profond, ou d'une marge. À chercher un jour, **hors hotf
 Mesures : `HOTFIX-TEAM-CSS/mesures/tablettes-{,2-,3-mac-tactile-}APRES-wagon-sur-05b3aff10f.json` ;
 captures : `HOTFIX-TEAM-CSS/captures/tablettes-express{,-2,-3-mac}/` — **252 captures** pour les tablettes seules.
 
-## POINT D'ARRÊT (11.11, ordre tablettes fini)
+---
+
+# FAUTE HOTFIX-TEAM-CSS-12 — le champ de recherche de la colonne de gauche, 40 px au doigt (arbitrage de M2)
+
+J'avais **rendu cette observation à A sans la prendre** : « trois champs de saisie d'Anfragen à 40 px de haut — ce ne sont pas
+des gestes de la barre, je ne les prends pas de ma seule autorité ». **M2 a arbitré le 11.11 à 12:24Z : OUI**, 44 px au doigt
+seulement, comme les fautes 6 et 9. (Et **NON** pour les deux autres : les 5 pastilles de type à 30 px restent — « Wilfrid a dit
+*cette rangée est très grosse*, sa décision reste » — et le résidu du point 4 au bureau reste en observation, Wilfrid ne l'a pas
+demandé.)
+
+**Les « 3 champs » sont le MÊME champ** : le `label.search` d'`AnfragenTeam.jsx:28`, rendu dans `#left` par la rubrique
+Anfragen, mesuré dans trois vues — **232×40, 310×40, 280×40** selon la largeur. Le même champ sert aussi à la liste quand le
+bloc du haut est ouvert (**483×40** et **543×40** au bureau).
+
+**Pourquoi un `min-height` n'aurait pas suffi** : `kommRahmen.css:1331` lui pose une hauteur **fixe**
+(`#left .search{height:40px}`). On remet donc les deux, `height` et `min-height`, sous `pointer:coarse`.
+
+**Aucune règle neuve** : la maison a déjà fait exactement cela pour un champ de recherche, et **pour la même raison** —
+`styles.js:8140` : « La recherche du Lohn prend la ligne : un champ de 280 px coincé entre sept onglets **ne se saisit pas au
+doigt** » → `min-height:var(--tap)`.
+
+**Banc h9** (neuf) : il ouvre l'onglet Anfragen par son ancre du rail et mesure le champ, à **1024×768** et **1180×820** — deux
+des quatre tailles demandées par A, et les deux où le rail est rendu dans cette scène (`kommRahmen.css:203` le masque sous
+1024 px quand le bloc du haut est replié). **Sans la correction : champ 253 × 40, son label 315 × 40, deux rouges. Avec : deux
+verts**, et h6 reste vert aux six tailles (8 verts en tout). La couverture des autres tailles ne vient pas de ce banc mais du
+relevé de l'instrument, qui a trouvé le champ sur l'onglet Anfragen aux 8 profils de tablette — **c'est écrit dans l'en-tête du
+banc plutôt que sous-entendu.**
+
+## Le wagon rejoué sur la tête du 31c
+
+`coord/train-ecrans-5` est passé à **@e7cd763130** (express 31c) sans prendre mon wagon. Le 31c ne change **qu'un** fichier,
+`src/modules/ma-design/ma-responsiv.css` (+23 lignes) : **rien** dans `src/modules/dispoteam/` ni `src/styles/`. Vérifié plutôt
+que raisonné : wagon posé sur @e7cd763130 dans un worktree, **mes 7 bancs → 47 cas, 47 verts**. Et merge-tree **propre**.
+
+## POINT D'ARRÊT (11.11, faute 12 et wagon rejoué sur le 31c)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
@@ -657,7 +691,12 @@ captures : `HOTFIX-TEAM-CSS/captures/tablettes-express{,-2,-3-mac}/` — **252 c
   Mac+tactile, tablette Android), **portrait ET paysage**, les 7 onglets, deux états — 0 hors cadre, 0 travers,
   **0 titre sur plus d'une ligne**, aucune cible sous 44 px hors des décisions déclarées. La sortie du plein écran est à
   **90 × 44 sous l'agent Mac aussi** : `pointer:coarse` répond, ma faute 6 couvre les iPads qui se disent Macintosh.
-- **Reste** : rien de mesuré en attente. J'attends la réaction de A au wagon et le train express 31c.
+- Faute **12** (champ de recherche à 40 px au doigt) : **finie** — arbitrée OUI par M2 ; banc h9 neuf, 2 rouges → 2 verts.
+- **Wagon rejoué sur la tête du 31c** @e7cd763130 : **47 cas, 47 verts**, merge-tree propre. Le 31c ne touche que
+  `ma-design/ma-responsiv.css`.
+- **Arbitrages de M2 à respecter** : les 5 pastilles de type à 30 px **ne bougent pas** (décision de Wilfrid), et le résidu
+  du point 4 au bureau **reste en observation** (Wilfrid ne l'a pas demandé).
+- **Reste** : rien de mesuré en attente. Le wagon attend l'express **31d** ; M2 porte la relance (`…-2vdi`).
 - **LE WAGON EST POSÉ** sur `m2/hotfix-team-css-1111` : wagon de M1 fusionné, puis mes corrections **6, 7, 8, 9** écrites
   dans `src/modules/dispoteam/komm/` (deux fichiers : `kommRahmen.css`, `KommTeam.jsx`). **merge-tree propre** contre
   `origin/coord/train-ecrans-5` @d39850566f **et** `origin/a/train-31-assemblage-1111` @40295b7045.
