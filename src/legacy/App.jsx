@@ -5000,7 +5000,7 @@ function Dispo(props){
   //  récent ou un favori relit son adresse, donc passe par `go`.
   // ============================================================
   const[merk,setMerk]=useState(()=>merkLesen(merkSpeicher()));
-  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n,merkSpeicher());};
+  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n,merkSpeicher());};const merkErlaubt=(x)=>{const a=adresseLesen(x&&x.pfad);return !a||allow.includes(a.view);};const merkSicht={favoriten:merk.favoriten.filter(merkErlaubt),zuletzt:merk.zuletzt.filter(merkErlaubt)};   /* P040-01 : favoris et récents sont par COMPTE — le profil du moment ne voit que ceux dont il a la vue ; rien n est effacé */
   const ortTitel=navFaden.filter(t=>t.art!=="gruppe").map(t=>t.art==="schirm"?tt(t.text):t.text).join(" · ");
   const zuletztNotieren=(pfad,titel)=>{if(!pfad||pfad==="/"||!titel)return;
     setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n,merkSpeicher());return n;});};
@@ -5279,9 +5279,9 @@ function Dispo(props){
           AU-DESSUS DES QUINZE. Un favori est une COPIE : l'entrée d'origine ne
           quitte pas son groupe et ne change pas de nom (n°60). Sans favori, le
           groupe n'existe pas. Ouvrir relit l'adresse, donc passe par `go`. */}
-      {merk.favoriten.length>0&&<div className="side-grp gopen nav-fav" data-anker="menue-favoriten" data-gruppe="FAVORITEN">
+      {merkSicht.favoriten.length>0&&<div className="side-grp gopen nav-fav" data-anker="menue-favoriten" data-gruppe="FAVORITEN">
         <div className="side-grp-h nav-fav-kopf"><span>{tt("FAVORITEN")}</span></div>
-        <div className="side-grp-items">{merk.favoriten.map((f,i)=>(
+        <div className="side-grp-items">{merkSicht.favoriten.map((f,i)=>(
           <div data-anker="nav-fav-zeile" className="nav-fav-zeile" key={f.pfad}>
             <button type="button" data-anker={"menue-favorit-"+i} className={f.pfad===ortPfad?"on":""} title={f.titel}
               onClick={()=>{ortOeffnen(f.pfad);setMenuOpen(false);}}>
@@ -5603,7 +5603,7 @@ function Dispo(props){
         schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp})))}
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
-        favoriten={merk.favoriten} zuletzt={merk.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
+        favoriten={merkSicht.favoriten} zuletzt={merkSicht.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
         onClose={()=>setSucheOpen(false)}
         onNavigate={(v,z)=>{if(!v||!go(v))return;
 
