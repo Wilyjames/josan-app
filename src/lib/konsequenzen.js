@@ -120,12 +120,17 @@ export function mitKorrekturen(eintraege = []) {
 /** Le texte lisible d'une référence — `{ tag, name, schichtKey }` devient
  *  « tag: … · name: … ». La recherche libre doit pouvoir l'atteindre :
  *  c'est là que vivent les noms de chantier et les clés de Schicht. */
-export function refText(ref) {
+export function refText(ref) { return refTextRoh(ref, false); }
+// P020-F7 (11.11.2026) : à l'AFFICHAGE (`bezugText`, `kurz`), une valeur UUID (« korrigiert: <36 signes> »)
+// se montre courte, « #8 signes », comme pour un `ref` chaîne (n°136). `refText` lui-même garde
+// l'identifiant entier : la recherche libre (`verlaufSuchen`) doit toujours l'atteindre.
+const UUID_WERT = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function refTextRoh(ref, kurz) {
   if (!ref) return "";
   if (typeof ref === "string") return ref;
   return Object.entries(ref)
     .filter(([, v]) => v != null && v !== "")
-    .map(([k, v]) => paarLesbar(k, v, ref))
+    .map(([k, v]) => (kurz && typeof v === "string" && UUID_WERT.test(v) ? `${k}: #${v.slice(0, 8)}` : paarLesbar(k, v, ref)))
     .join(" · ");
 }
 
@@ -189,7 +194,7 @@ export function bezugText(ereignis) {
   // sujet se lit dans `details` quand il y est ; sans `details`, la clé reste
   // (rien n'est caché sans remplaçant).
   const technisch = typeof e.ref === "string" && TECHNISCHER_SCHLUESSEL.test(e.ref);
-  if (typeof e.ref !== "string" || (!NUR_ID.test(e.ref) && !technisch)) return refText(e.ref);
+  if (typeof e.ref !== "string" || (!NUR_ID.test(e.ref) && !technisch)) return refTextRoh(e.ref, true);
   const d = e.details && typeof e.details === "object" && !Array.isArray(e.details)
     ? Object.entries(e.details)
         .filter(([k, v]) => v != null && v !== "" && typeof v !== "object" && k !== "wirkung")
