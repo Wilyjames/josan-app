@@ -212,7 +212,7 @@ export const DIALOGE = [
   ["fzkosten", "＋ Kfz-Kosten"], ["schulungen", "＋ Schulung"], ["stamm", "+ Mitarbeiter"], ["projekte", "Neues Projekt →"],
   ["auditmappe", "Neue Audit-Mappe"], ["abweichungen", "Abweichung erfassen"], ["psakleidung", "＋ PSA-Artikel"], ["kosten", "＋ Kostenposition"],
 ];
-const DIALOG_MESSEN = String.raw`((klein) => {
+const DIALOG_MESSEN = String.raw`((klein, oeffner) => {
   const W = innerWidth, H = innerHeight;
   const sichtbar = (e) => { const c = getComputedStyle(e); if (c.display === "none" || c.visibility === "hidden") return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
   const kand = [...document.querySelectorAll("[role=dialog], dialog[open], .modal, .modal-card, [aria-modal=true]")].filter(sichtbar);
@@ -225,7 +225,7 @@ const DIALOG_MESSEN = String.raw`((klein) => {
   const r = { offen: true, inline: !!d.__inline, cls: (d.className || d.tagName) + "", top: Math.round(b.top), bottom: Math.round(b.bottom), left: Math.round(b.left), right: Math.round(b.right), w: Math.round(b.width), h: Math.round(b.height), W, H, scroller: !!scroller };
   if (d.__inline) { r.hoeherAlsSchirm = false; r.ausserhalb = false; } else {
   r.hoeherAlsSchirm = b.height > H + 1; r.ausserhalb = b.top < -1 || b.bottom > H + 1 || b.left < -1 || b.right > W + 1; }
-  const knopf = [...(d.__inline ? (document.activeElement && document.activeElement.closest("form, .sec, .card, section") || d) : d).querySelectorAll("button")].filter(sichtbar).reverse().find((x) => /speichern|anlegen|hinzufügen|übernehmen|sichern|zuweisen|erfassen|hochladen|weiter|erstellen|senden|^ok$/i.test((x.innerText || "").trim()));
+  const knopf = [...(d.__inline ? (document.activeElement && document.activeElement.closest("form, .sec, .card, section") || d) : d).querySelectorAll("button")].filter(sichtbar).filter((x) => (x.innerText || "").trim() !== oeffner).reverse().find((x) => /speichern|anlegen|hinzufügen|übernehmen|sichern|zuweisen|erfassen|hochladen|weiter|erstellen|senden|^ok$/i.test((x.innerText || "").trim()));
   if (knopf) { knopf.scrollIntoView({ block: "nearest", behavior: "instant" }); const kb = knopf.getBoundingClientRect(); const hit = document.elementFromPoint(Math.min(W - 1, kb.left + kb.width / 2), Math.min(H - 1, kb.top + kb.height / 2));
     r.speichern = { text: knopf.innerText.trim().slice(0, 30), top: Math.round(kb.top), bottom: Math.round(kb.bottom), imBild: kb.top >= 0 && kb.bottom <= H + 1 && kb.left >= 0 && kb.right <= W + 1, frei: !!hit && (knopf.contains(hit) || hit.contains(knopf)), h: Math.round(kb.height) }; }
   else r.speichern = null;
@@ -246,14 +246,14 @@ async function dialogeMessen(page, p, drole, vues) {
     const ok = await page.evaluate((t) => { const b = [...document.querySelectorAll("main.main button")].find((x) => (x.innerText || "").trim() === t); if (!b) return false; b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true; }, text);
     if (!ok) { aus[v] = { gefunden: false }; continue; }
     await page.waitForTimeout(900);
-    const m = await page.evaluate(`(${DIALOG_MESSEN})(false)`);
+    const m = await page.evaluate(`(${DIALOG_MESSEN})(false, ${JSON.stringify(text)})`);
     if (m.offen) {
       const nom = `dialog-${drole}-${v}-${p.name}${MARQUE ? "-" + MARQUE : ""}.jpg`;
       m.fehler = [m.hoeherAlsSchirm && !m.scroller && "plus haut que l'écran sans défilement", m.ausserhalb && !m.scroller && "hors écran", m.speichern && !m.speichern.imBild && "Speichern hors écran", m.speichern && m.speichern.imBild && !m.speichern.frei && "Speichern caché"].filter(Boolean);
       if (m.fehler.length || CAPTURES === "alle") { await page.screenshot({ path: path.join(SORTIE, nom), type: "jpeg", quality: 55 }); m.bild = nom; }
       // clavier virtuel : la hauteur visible tombe à 55 %
       await page.setViewportSize({ width: p.w, height: Math.round(p.h * 0.55) }); await page.waitForTimeout(400);
-      const k = await page.evaluate(`(${DIALOG_MESSEN})(true)`);
+      const k = await page.evaluate(`(${DIALOG_MESSEN})(true, ${JSON.stringify(text)})`);
       m.tastatur = k.tastatur || null; m.tastaturSpeichern = k.speichern || null;
       if (k.tastatur && (!k.tastatur.imBild || !k.tastatur.frei)) m.fehler.push("clavier : champ caché");
       if (k.speichern && !k.speichern.imBild) m.fehler.push("clavier : Speichern hors écran");
