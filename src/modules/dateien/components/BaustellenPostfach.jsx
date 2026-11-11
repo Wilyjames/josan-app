@@ -79,7 +79,7 @@ import { PostfachDownload } from "../../dokumentation/components/DokumentationBe
 // dans le graphe de ce fichier (le bouton juste au-dessus en vient) ; on lui
 // emprunte sa règle plutôt que d'en écrire une seconde, qui divergerait.
 import { datumVon } from "../../dokumentation/logic.js";
-import { postfachGeordnet, postfachNachbarn } from "../postfachOrdnung.js"; /* K1-AUSGABE-RUECKGABE (31.10.2026) : Baustelle → KW */ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
+import { postfachGeordnet, postfachNachbarn, postfachStartKey } from "../postfachOrdnung.js"; /* K1-AUSGABE-RUECKGABE (31.10.2026) : Baustelle → KW */ import { rechtOderStandard } from "../../../lib/rechteSpeicher.js"; import { dokumenteListeAbfrage } from "../../../lib/dokument/listenLeser.js";   // W4 · 27.10.2026 : `sonder.postfach_*` (role_permissions)
 
 // Profils autorisés à AJOUTER une pièce depuis le Postfach (Wortlaut 18.07).
 // master = Administrator (« Dieu de l'app »), chefin = GF, teamleiter = coordination.
@@ -707,7 +707,7 @@ export default function BaustellenPostfach(props) {
     return baustellen.filter((b) => [b.title, b.kunde, b.addr, (b.anrs || []).join(" "), b.von ? dateLabel(b.von) : ""]
       .filter(Boolean).join(" ").toLowerCase().includes(q));
   }, [baustellen, suche]);
-  const [sel, setSel] = useState(props.baustelleKey || (baustellen[0] && baustellen[0].key) || "");
+  const [sel, setSel] = useState(() => props.baustelleKey || postfachStartKey(baustellen));   // REV-DATEIEN 8 (parcours 083 F7) : la semaine en cours, pas la plus ancienne
   const [vorschau, setVorschau] = useState(null); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.1592)
   // Recherche active : si la sélection n'est plus dans les résultats, sauter au 1ᵉʳ match.
   useEffect(() => {
@@ -1398,7 +1398,7 @@ export default function BaustellenPostfach(props) {
           sub="Genehmigte Kraftstoff-Anfragen dieser Baustelle (aus den Fahrten „mit Auto“) und die zugeordneten Tankbelege.">
           <div className="kpis">
             <div className="kpi"><div className="ka" style={{ background: C.prim }} /><div className="kpi-row"><div className="kv">{Math.round(kraftstoff.km)} km</div></div><div className="kl">{tt("Strecke")}</div></div>
-            {kraftstoff.hatLiter && <div className="kpi"><div className="ka" style={{ background: C.blue }} /><div className="kpi-row"><div className="kv">{(Math.round(kraftstoff.liter * 10) / 10)} L</div></div><div className="kl">{tt("Verbrauch")}</div></div>}
+            {kraftstoff.hatLiter && <div className="kpi"><div className="ka" style={{ background: C.blue }} /><div className="kpi-row"><div className="kv">{(Math.round(kraftstoff.liter * 10) / 10).toLocaleString(activeLocale())} L</div></div><div className="kl">{tt("Verbrauch")}</div></div>}
             <div className="kpi"><div className="ka" style={{ background: C.amber }} /><div className="kpi-row"><div className="kv">{eurG(kraftstoff.betrag)}</div></div><div className="kl">{tt("Kosten")}</div></div>
             <div className="kpi"><div className="ka" style={{ background: C.slate }} /><div className="kpi-row"><div className="kv">{kraftstoff.belege.length}</div></div><div className="kl">{tt("Tankbelege")}</div></div> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-ausgabe" style={{ marginTop: "var(--sp-3)", justifyContent: "space-between" }}> <h5>{tt("Ausgabe")} ({kraftstoff.anfragenAnzahl || 0})</h5> <span className="lnp-zahl"><b>{eurG(kraftstoff.betrag)}</b>{tt("genehmigte Kraftstoff-Anfragen dieser Baustelle")}</span> </div> <div className="lnp-g-kopf" data-ordnung="postfach-kraftstoff-rueckgabe" style={{ margin: "var(--sp-3) 0 var(--sp-2)", justifyContent: "space-between" }}> <h5>{tt("Rückgabe")} ({kraftstoff.belege.length})</h5> <span className="lnp-zahl">{tt("zugeordnete Tankbelege")}</span>
           </div>

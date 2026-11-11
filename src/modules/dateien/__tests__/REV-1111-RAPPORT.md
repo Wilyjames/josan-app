@@ -21,3 +21,10 @@ Fusionné : a/mod-dateien-1111 @ 0f7db94ca8.
 
 ## Hors périmètre (pour routage)
 - src/lib/storage.js:487 (`sGet`, branche `catch` hors ligne) : rend le repli (`null` pour `file:<id>` non mis en miroir) sans dire qu'il est hors ligne ; `getFile` (src/lib/files.js:195) ne peut donc pas distinguer « absent » de « injoignable ». Proposition : une lecture sœur `sGetStand(key, fb)` → `{ wert, offline }` (ou un drapeau `leseOhneVersion.has(key)` exporté) et `getFile` qui rejette hors ligne au lieu de rendre `null`. Côté dateien, `dateiLaden` gère déjà le rejet.
+
+## Complément — parcours 083 (chef de groupe 7)
+| id | gravité | fichier:ligne | entrée → obtenu → attendu |
+|---|---|---|---|
+| REV 8 (F7) | mineure | BaustellenPostfach.jsx:710 + postfachOrdnung.js `postfachStartKey` | ouverture le 11.11.26 → Kasten KW 29 (le plus ancien) → Kasten de la semaine en cours (à défaut le plus récent commencé) |
+| REV 9 (F4) | mineure | BaustellenPostfach.jsx:1401 | « 9.6 L » → « 9,6 L » |
+Bancs repris : src/__tests__/parcours-083-1111/p083-4-postfach-liter-dezimalkomma.test.jsx, p083-7-postfach-oeffnet-aelteste-woche.test.jsx (verts).

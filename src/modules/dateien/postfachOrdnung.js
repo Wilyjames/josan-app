@@ -45,3 +45,16 @@ export function postfachNachbarn(baustellen = [], key, jetzt = new Date()) {
     dieseKw: reihe.find((b) => b.kw && heute && kwGleich(b.kw, heute)) || null,
   };
 }
+
+// 11.11.2026 · REV-DATEIEN 8 (parcours 083, F7) — LE KASTEN D'OUVERTURE. Le
+// Postfach s'ouvrait sur le premier de la liste triée par date, donc la plus
+// ANCIENNE semaine chargée. On ouvre sur un Kasten de la semaine en cours ;
+// à défaut le plus récent déjà commencé ; à défaut le premier.
+export function postfachStartKey(baustellen = [], jetzt = new Date()) {
+  const alle = (Array.isArray(baustellen) ? baustellen : []).filter(Boolean);
+  const heute = kwVon(jetzt);
+  const dieseKw = heute && alle.find((b) => { const k = kwVon(b.von); return k && kwGleich(k, heute); });
+  if (dieseKw) return dieseKw.key;
+  const vorbei = alle.filter((b) => zeit(b.von) && zeit(b.von) <= zeit(jetzt));
+  return (vorbei.length ? vorbei[vorbei.length - 1].key : (alle[0] && alle[0].key)) || "";
+}
