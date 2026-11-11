@@ -44,7 +44,7 @@ Les rouges de base que mon chef m'a dit de ne pas compter ni router (k1676, v10.
 |---|---|---|---|---|---|---|---|---|
 | 086 | 2 | 2 | 0 | 0 | 2 | 0 | 0 | 0 |
 | 087 | 6 | 6 | 0 | 0 | 6 | 0 | 0 (+1 part : F6 App.jsx) | 0 |
-| 088 | 1 | 1 | 0 | **1** (correction qui ne couvre pas le cas) | 1 | 0 | 0 | 0 |
+| 088 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 |
 | 089 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | 090 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
 | 091 | 6 | 3 | **1** (P091-1, BLOQUANT) | 0 | 2 | 0 | 2 | 1 (n° 31) |
@@ -56,8 +56,8 @@ Les rouges de base que mon chef m'a dit de ne pas compter ni router (k1676, v10.
 | 097 | 5 | 4 | 0 | 0 | 4 | 0 | 1 | 0 |
 | 098 | 8 | 5 | 0 | 0 | 5 | 0 | 2 | 1 (P098-5) |
 | 099 | 8 | 6 | **1** (P099-01) | 0 | 5 | 0 | 2 | 0 |
-| 100 | 11 | 8 | **1** (P100-02) **+ 1 moitié** (P100-06) | **2** (P100-09, P100-10) **+ 1 moitié** (P100-06) **+ 1** (P100-05, ne couvre pas le cas) | 4 | 0 | 2 | 1 (n° 31) |
-| **TOTAL** | **80** | **61** | **6 + 1 moitié** | **3 au sens strict + 3 « ne couvre pas le cas »** | **52** | **2 bancs écrits** | **16 (+2 parts)** | **3** |
+| 100 | 11 | 8 | **1** (P100-02) **+ 1 moitié** (P100-06) | **2** (P100-09, P100-10) **+ 1 moitié** (P100-06) | 4 | 0 | 2 | 1 (n° 31) |
+| **TOTAL** | **80** | **61** | **6 + 1 moitié** | **3 au sens strict + 1 « ne couvre pas le cas »** | **52** | **2 bancs écrits** | **16 (+2 parts)** | **3** |
 
 Lecture du total : 61 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouvée (P100-06) + 2 ROUVERTES + 52 PAS DANS CE TRAIN. Les 19 autres fautes sont 16 ouvertes et 3 décisions.
 
@@ -65,7 +65,7 @@ Lecture du total : 61 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouv
 
 - **Les 6 PROUVÉES** : P091-1 (BLOQUANT, `planMerge`), P092-1, P092-2, P095-F5, P099-01, P100-02. Plus la part bloquante de P100-06.
 - **Les 3 ROUVERTES au sens strict** (correctif DANS l'arbre fondu, banc rouge) : P100-09, P100-10, et la seconde moitié de P100-06 — toutes trois issues de `a/fix-lib-1111`.
-- **Les 3 corrections qui ne couvrent pas le cas du rapport** (hash hors du train, mais banc rouge sur la branche qui le porte — 2ᵉ cas de ROUVERTE, CONSIGNE §4) : 088-1 (MAJEUR, Dokumentation hors ligne), P100-05 (MAJEUR, Verlauf en clés brutes), P095-F4.
+- **Une seule correction qui ne couvre pas le cas du rapport** (hash hors du train, banc rouge sur la branche qui le porte — 2ᵉ cas de ROUVERTE, CONSIGNE §4) : **P095-F4**. J'en avais annoncé trois : **088-1 était un artefact de mesure de ma part** (voir ci-dessous) et **P100-05 a été corrigée depuis** par M1.c-durch (`03ecb615cd`, banc vert sur ce hash et sur la tête actuelle `a1b35206f`).
 - **Deux fautes croyaient être ouvertes et sont en fait PROUVÉES** : P099-01 (corrigée par `c15f9ba24`, mod-fahrgemeinschaft, pas par la revue à qui elle était routée) et P100-02 (corrigée par `d724590fe` sous le n° P070-04). **Cinq fautes du 098** (1, 4, 6, 7, 8) sont corrigées depuis le relevé `groupe-7`, qui les dit toutes « ENVOYÉE ». **P096-03** aussi.
 - **Un banc rouge sur la branche de son correctif n'est pas toujours une faute** : P087-F1 est livrée **derrière l'interrupteur AUS `komm:antraege_ansicht`** (le banc ne peut verdir qu'après la bascule, geste de A) ; 086-1 et P095-F2 ont **deux parts sur deux branches** et ne peuvent verdir sur aucune des deux seule ; P091-5, P100-01 (n° 31) et P098-5 sont **rouges par décision**. Je l'écris pour que personne ne les reroute.
 
@@ -85,7 +85,24 @@ Lecture du total : 61 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouv
 1. **`REPRISE §6` est à corriger sur P100-06.** La note dit : « P100-06 = P070-01 … mon ancienne note *corrigé au train 30* était FAUSSE ». Mesuré : `ebcdcf446` (P070-01, `fix-lib`) **est** ancêtre de 2a8b95bc09, et les deux tests du banc qui portent la part BLOQUANTE sont **verts** (« HORS LIGNE : aucun cache du service worker n'est supprimé » ; « EN LIGNE : la règle du 03.11 tient »). Seule la seconde moitié (`src/lib/chunkFehler.js#chunkFehlerArt`, le texte qui doit nommer le réseau) reste rouge. La bloquante du train 30 est donc à moitié réglée, pas pas-réglée.
 2. **`src/lib/globalSuche.js:208-214` porte quatre fautes de la même règle** : P082-3, P085-2, P085-6 (toutes « REPRISE COORDINATEUR, a/fix-lib-3-1111 ») et **P090-01**, qui n'est inscrite nulle part parce que le parcours 090 a poussé après le relevé. Une seule garde (`ersteErlaubte(allow, "antr")`) les ferme toutes les quatre.
 
-## Une leçon de méthode, à verser au dossier
+## Deux leçons de méthode, à verser au dossier
+
+### 1. Un banc navigateur qui met son `dist` en cache fabrique de faux rouges — et m'en a fait router un
+
+Les bancs navigateur de 088 et de 086 bâtissent l'app une fois et **gardent le bundle dans `$BANK_TMP` (défaut `/tmp`), partagé entre les têtes** :
+```
+const DIST = path.join(process.env.BANK_TMP || os.tmpdir(), "josan-parcours-0NN-dist");
+if (!fs.existsSync(path.join(DIST, "index.html"))) { execFileSync("npx", ["vite", "build", "--outDir", DIST, …]) }
+```
+Mes essais s'enchaînaient arbre jugé → branches de correctif. Le premier a bâti le bundle ; **les suivants ont testé l'ancien code**. Conséquences, toutes deux à mon débit :
+- **088-1** : j'ai envoyé à M1.c-projekte un RENDU « la correction ne couvre pas le cas ». **Faux.** Remesuré avec un `BANK_TMP` neuf par tête : **1** sur la prod, **0** sur `0c9a1c5ec` (la tête même que j'avais jugée), **0** sur `66aea971f6`. La correction `108ccd7360` couvrait le cas depuis le début. **RENDU retiré auprès du propriétaire.**
+- **086-1** : j'avais écrit que le banc « ne peut verdir sur aucune des deux branches seule ». **Faux.** Remesuré : **1** sur la prod, **1** sur `rev-datencenter` seul, **0** (3/3) sur `lot-c` seul — la part `App.jsx` suffit.
+
+Avant de conclure à mon erreur plutôt qu'à la leur, j'ai vérifié que la reprise du banc 088 sur la branche du propriétaire est **rigoureusement identique** à l'original du parcours (`git diff origin/a/parcours-088-1111 66aea971f6 -- <banc>` : vide). Personne n'avait monté de borne.
+
+**Règle pour toute fenêtre de preuves** : pour un banc navigateur à `dist` en cache, **un `BANK_TMP` neuf par tête**, sinon le deuxième essai d'une série mesure le code du premier. Vérifié non concernés : 094 (`harnisch.mjs`, dist unique par processus `-${pid}-${random}`), 099 (`mkdtempSync`), 087 `team-material-gesten` (pas de cache — mon constat « interrupteur AUS » tient), et tous les bancs non navigateur. **Seuls 088 et 086 l'étaient.**
+
+### 2. Un banc de preuve juge le comportement, pas le texte du code
 
 Mon premier banc de P096-04 affirmait le comportement juste **en lisant `src/supabase.js`**, faute d'une fonction exportée à piloter, et par analogie avec deux bancs du même sujet déjà dans l'arbre. Le propriétaire a corrigé la faute en **déplaçant la règle** dans `src/lib/kvEigen.js` (`ganzStattTeil`, `ganzNachRefus`) : mes assertions cherchaient des chaînes qui n'étaient plus à cet endroit, et **le banc est resté rouge alors que la faute était réparée**. Un banc de preuve doit juger le comportement du rapport, pas le texte du code — sinon il fabrique de fausses rouvertes. Je garde le banc de texte inchangé (on ne change jamais un banc pour le verdir ; il documente où la règle se trouvait) et je juge désormais P096-04 sur le banc de comportement. Vaut pour toute fenêtre de preuves qui doit écrire un banc neuf sur un fichier sans surface exportée.
 
