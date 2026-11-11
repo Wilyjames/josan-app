@@ -93,7 +93,7 @@ describe("N3 · étage 2 : l'hôte", () => {
   const VW = lire("modules/verwaltung/components/VerwaltungBereich.jsx");
 
   it("la coque passe le menu DU PROFIL (`NAV`), la file et le passage à Josan", () => {
-    expect(APP).toMatch(/schirme=\{NAV\.flatMap\(/);
+    expect(APP).toMatch(/schirme=\{(\[\.\.\.)?NAV\.flatMap\(/);   // u-app1-g : 050-F8 — le menu reste la source, le Papierkorb s ajoute derrière
     expect(APP).toMatch(/entscheidungen=\{sucheEntscheidungen\}/);
     expect(APP).toMatch(/onFragen=\{\(satz\)=>\{setAssistentStart\(\{text:String\(satz\|\|""\),t:Date\.now\(\)\}\);go\("assistent"\);\}\}/);
   });

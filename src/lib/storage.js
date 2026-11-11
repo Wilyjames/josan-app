@@ -4,7 +4,7 @@
 // était une session morte. Le fait est désormais LU. La règle de
 // reconnaissance vit à côté, sans import, pour rester relisible.
 import { outboxIdbAn, outboxSchreiben, outboxDepot, outboxStarten, outboxBereit } from "./outboxIdb.js"; import { rohLeseBuendel } from "./rohLesung.js";   // AUD-X-003 (04.11.2026)
-import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
+import { elementKennung, elementSchluessel, idsEntkollidieren } from "./elementSid.js"; import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.js"; import { istSchrumpfRefus, schrumpfRefusMelden, SCHRUMPF_SCHLUESSEL, listenFormen, entfernenNehmen } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) : sans import retour
 
 // 02.09.2026, agents — UN REFUS QUE LE TEMPS NE GUÉRIRA PAS. Le serveur a
 // répondu, il a compris, et il a dit NON : RLS qui refuse l'écriture à ce rôle
@@ -2180,9 +2180,9 @@ const kanonisch=(x)=>Array.isArray(x)?x.map(kanonisch)
   :(x&&typeof x==="object")?Object.fromEntries(Object.keys(x).sort().map((k)=>[k,kanonisch(x[k])])):x;
 const gleichwertig=(a,b)=>JSON.stringify(kanonisch(a))===JSON.stringify(kanonisch(b));
 const istObjekt=(x)=>x!==null&&typeof x==="object"&&!Array.isArray(x);
-const kennung=(x)=>istObjekt(x)?(x.id??x.sid??x.tag??null):null;
-const istKennungsListe=(a)=>Array.isArray(a)&&a.length>0&&a.every((e)=>kennung(e)!=null)
-  &&new Set(a.map((e)=>String(kennung(e)))).size===a.length;
+const kennung=elementKennung;   // LOT C (11.11.2026) : `sid` d'élément (e1-…) d'abord, sinon id ?? sid ?? tag comme avant (lib/elementSid.js)
+const istKennungsListe=(a,k=kennung)=>Array.isArray(a)&&a.length>0&&a.every((e)=>k(e)!=null)
+  &&new Set(a.map((e)=>String(k(e)))).size===a.length;
 /** Fusion à trois voies, PURE. `basis` = ta lecture, `meins` = ta saisie,
  *  `server` = ce que le serveur porte maintenant. Rend `{wert, konflikte}` :
  *  `konflikte` liste les chemins changés des deux côtés, avec les deux valeurs
@@ -2199,16 +2199,16 @@ const istKennungsListe=(a)=>Array.isArray(a)&&a.length>0&&a.every((e)=>kennung(e
 // en est une : la rotation du jour la vide). Le prix, nommé : une ligne que l'autre
 // côté a déplacée vers une tranche peut y figurer deux fois — un doublon vaut mieux
 // qu'une perte.
-const zeilenListe=(a)=>Array.isArray(a)&&(a.length===0||istKennungsListe(a));
+const zeilenListe=(a,k=kennung)=>Array.isArray(a)&&(a.length===0||istKennungsListe(a,k));
 export function zeilenVereinigen(meins,server,{meinsGewinnt=true}={}){
-  const konflikte=[];const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
+  const konflikte=[];const kennung=elementSchluessel(meins,server);const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
   const wert=server.map((s)=>{
     const id=String(kennung(s));if(!m.has(id))return s;
     const e=m.get(id);m.delete(id);if(gleichwertig(e,s))return s;
     konflikte.push({pfad:`[${id}]`,server:s,meins:e,gewinner:meinsGewinnt?"meins":"server"});
     return meinsGewinnt?e:s;
   });
-  return{wert:[...wert,...m.values()],konflikte};
+  return{wert:idsEntkollidieren([...wert,...m.values()],((r)=>(e)=>!r.has(e))(new Set(m.values()))),konflikte};   // LOT C : deux naissances, la même id calculée, deux sid → deux éléments
 }
 // Les compteurs de ces listes ({anzahl, stand}) ne se choisissent pas : ils
 // s'ADDITIONNENT. Avec la lecture de départ, le serveur plus ce que ta saisie y
@@ -2247,20 +2247,20 @@ function dreiWege(basis,meins,server,pfad,konflikte,meinsGewinnt){
     }
     return wert;
   }
-  const basisListe=Array.isArray(basis)&&(basis.length===0||istKennungsListe(basis));
+  const kennung=Array.isArray(meins)&&Array.isArray(server)?elementSchluessel(basis,meins,server):elementKennung;const basisListe=Array.isArray(basis)&&(basis.length===0||istKennungsListe(basis,kennung));
   // une liste VIDE est une liste de lignes (la rotation du jour vide state:eventlog) :
   // sinon la clé entière allait au plus récent et la ligne ajoutée se perdait (essai réel ②)
-  if(zeilenListe(meins)&&zeilenListe(server)&&(meins.length||server.length)&&(basis===undefined||basisListe)){
+  if(zeilenListe(meins,kennung)&&zeilenListe(server,kennung)&&(meins.length||server.length)&&(basis===undefined||basisListe)){
     const b=new Map((Array.isArray(basis)?basis:[]).map((e)=>[String(kennung(e)),e]));
     const m=new Map(meins.map((e)=>[String(kennung(e)),e]));
     const s=new Map(server.map((e)=>[String(kennung(e)),e]));
     const folge=[...m.keys(),...[...s.keys()].filter((id)=>!m.has(id))];
-    const wert=[];
+    const wert=[];const srv=new Set();
     for(const id of folge){
       const r=dreiWege(b.get(id),m.get(id),s.get(id),`${pfad}[${id}]`,konflikte,meinsGewinnt);
-      if(r!==undefined)wert.push(r);
+      if(r!==undefined){wert.push(r);if(s.has(id))srv.add(r);}
     }
-    return wert;
+    return idsEntkollidieren(wert,(e)=>srv.has(e));   // LOT C : la naissance en attente garde son élément, sa `id` calculée en double est dérivée de sa sid
   }
   konflikte.push({pfad:pfad||"(ganz)",server,meins,gewinner:meinsGewinnt?"meins":"server"});
   return meinsGewinnt?meins:server;
@@ -3406,33 +3406,6 @@ async function teilFusion(key){
   const stand=g?{value:g.value,version:g.version==null?null:g.version,updated_at:g.updated_at||g.am||null}:{value:null,version:null,updated_at:null};
   return zusammenfuehrenUndSenden(key,e,stand);
 }
-
-// ============================================================
-//  PR-verw-c-09 (11.11.2026, M2.p-verw-c) — LA RÈGLE DU MÉTIER REJUGE LA FUSION DU REJEU.
-//  Le rejeu de la file fusionne à trois voies (listes unies par `id`) ; il ne connaît aucune règle d'unicité
-//  (« une personne, une Fahrgemeinschaft confirmée par jour », « un véhicule, une période ouverte », « une
-//  Anfrage, une transaction »). En ligne, le module la vérifie au geste ; hors ligne, la saisie de A et celle
-//  qu'un autre a enregistrée entre-temps étaient unies sans regard.
-//  LA PORTE : le module annonce `nachPruefungSetzen({ name, passt(key), pruefe({ key, wert, server, meins, basis }) })`.
-//  `pruefe` rend un motif (texte) quand la valeur FUSIONNÉE `wert` viole sa règle, sinon rien. Elle n'est appelée
-//  que si un AUTRE a écrit depuis la lecture (l'envoi conditionnel passé tel quel ne la rejoue pas : le geste
-//  l'a jugée) et que la personne n'a pas déjà décidé (« Prüfen & senden »). Un motif — ou une règle qui jette :
-//  fermé en cas d'échec — GARE l'entrée (`kollision`, `geparkt.ursache` « regel », `geparkt.regel` = le motif) :
-//  conservée, visible, sorties existantes. Sans règle annoncée pour la clé : le chemin d'avant, rien de plus.
-//  À savoir pour le module : la règle doit être annoncée AVANT que la file reparte (fichier chargé au démarrage).
-//  Banc : src/__tests__/l-storage-1111/verw-c-09-nachpruefung-parkt.test.js
-// ============================================================
-const NACH_PRUEFUNGEN=[];
-export function nachPruefungSetzen(t){if(!t||!t.name||typeof t.passt!=="function"||typeof t.pruefe!=="function")return;const i=NACH_PRUEFUNGEN.findIndex((x)=>x.name===t.name);if(i>=0)NACH_PRUEFUNGEN.splice(i,1,t);else NACH_PRUEFUNGEN.push(t);}
-function nachPruefungGrund(key,lage){
-  for(const t of NACH_PRUEFUNGEN){
-    let passt;try{passt=!!t.passt(key);}catch{passt=false;}
-    if(!passt)continue;
-    try{const m=t.pruefe({key,...lage});if(m)return String(m).slice(0,300);}
-    catch(e){console.warn("[storage] Nachprüfung nicht ausführbar — die Eingabe wartet auf Entscheidung:",key,t.name,e);return"Regel „"+t.name+"“ nicht prüfbar";}
-  }
-  return null;
-}
 // ============================================================
 //  11.11.2026 · LOT G 1 — LE SECOND CHOIX D'UNE ENTRÉE GARÉE « sensibel » :
 //  « Gespeicherten Wert behalten ». Sur les champs changés des deux côtés,
@@ -3464,3 +3437,30 @@ export function ausstandServerBehalten(key){
 let offlineSensibelAn=false;
 export function offlineSensibelSetzen(w){offlineSensibelAn=w==="ein";}
 export function offlineSensibelIstAn(){return offlineSensibelAn;}
+
+// ============================================================
+//  PR-verw-c-09 (11.11.2026, M2.p-verw-c) — LA RÈGLE DU MÉTIER REJUGE LA FUSION DU REJEU.
+//  Le rejeu de la file fusionne à trois voies (listes unies par `id`) ; il ne connaît aucune règle d'unicité
+//  (« une personne, une Fahrgemeinschaft confirmée par jour », « un véhicule, une période ouverte », « une
+//  Anfrage, une transaction »). En ligne, le module la vérifie au geste ; hors ligne, la saisie de A et celle
+//  qu'un autre a enregistrée entre-temps étaient unies sans regard.
+//  LA PORTE : le module annonce `nachPruefungSetzen({ name, passt(key), pruefe({ key, wert, server, meins, basis }) })`.
+//  `pruefe` rend un motif (texte) quand la valeur FUSIONNÉE `wert` viole sa règle, sinon rien. Elle n'est appelée
+//  que si un AUTRE a écrit depuis la lecture (l'envoi conditionnel passé tel quel ne la rejoue pas : le geste
+//  l'a jugée) et que la personne n'a pas déjà décidé (« Prüfen & senden »). Un motif — ou une règle qui jette :
+//  fermé en cas d'échec — GARE l'entrée (`kollision`, `geparkt.ursache` « regel », `geparkt.regel` = le motif) :
+//  conservée, visible, sorties existantes. Sans règle annoncée pour la clé : le chemin d'avant, rien de plus.
+//  À savoir pour le module : la règle doit être annoncée AVANT que la file reparte (fichier chargé au démarrage).
+//  Banc : src/__tests__/l-storage-1111/verw-c-09-nachpruefung-parkt.test.js
+// ============================================================
+const NACH_PRUEFUNGEN=[];
+export function nachPruefungSetzen(t){if(!t||!t.name||typeof t.passt!=="function"||typeof t.pruefe!=="function")return;const i=NACH_PRUEFUNGEN.findIndex((x)=>x.name===t.name);if(i>=0)NACH_PRUEFUNGEN.splice(i,1,t);else NACH_PRUEFUNGEN.push(t);}
+function nachPruefungGrund(key,lage){
+  for(const t of NACH_PRUEFUNGEN){
+    let passt;try{passt=!!t.passt(key);}catch{passt=false;}
+    if(!passt)continue;
+    try{const m=t.pruefe({key,...lage});if(m)return String(m).slice(0,300);}
+    catch(e){console.warn("[storage] Nachprüfung nicht ausführbar — die Eingabe wartet auf Entscheidung:",key,t.name,e);return"Regel „"+t.name+"“ nicht prüfbar";}
+  }
+  return null;
+}
