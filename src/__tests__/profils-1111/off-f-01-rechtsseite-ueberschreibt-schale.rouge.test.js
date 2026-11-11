@@ -1,4 +1,4 @@
-// ROUGE VOULU : PR-off-f-01 — ouvrir « Datenschutz », « Impressum » ou « App installieren » (liens de l'écran de connexion, même onglet) remplace la copie hors ligne de l'app par cette page — à verdir par la correction de public/sw.js (ablegen, l. 465) nommée dans docs/PROFILS-1111/off-f.md
+// ROUGE VOULU : PR-off-f-01 — ouvrir « Datenschutz », « Impressum » ou « App installieren » (liens de l'écran de connexion, même onglet) remplace la copie hors ligne de l'app par cette page — à verdir par la correction de public/sw.js (ablegen, l. 459) nommée dans docs/PROFILS-1111/off-f.md
 // ============================================================
 //  PROFILS 1111 · off-f (hors ligne + PWA) — 11.11.2026.
 //
