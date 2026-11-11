@@ -9,8 +9,9 @@
 //  c'est ce qui rend visible un GRANT oublié (refus à tort) ou en trop.
 //  Un schéma `storage` minimal est posé AVANT les migrations pour que le bucket
 //  kv-dateien et ses policies naissent comme sur la plateforme.
-//  18 comptes : 15 profils Dispo, 2 Mitarbeiter (ma, ma2), 1 compte connecté
-//  SANS profil (ohne) ; `anon` est le rôle anonyme. DONNÉES INVENTÉES.
+//  19 comptes : 15 profils Dispo, 2 Mitarbeiter (ma, ma2), 1 compte Dispo
+//  désactivé (inaktiv), 1 compte connecté SANS profil (ohne) ; `anon` est le
+//  rôle anonyme. DONNÉES INVENTÉES.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -46,10 +47,12 @@ export const KONTEN = Object.fromEntries([
   ...DROLES.map((d, i) => [d, { sub: uid(i + 1), role: "disposition", drole: d }]),
   ["ma", { sub: uid(40), role: "mitarbeiter", maId: "anna-a", name: "Anna Arndt" }],
   ["ma2", { sub: uid(41), role: "mitarbeiter", maId: "bernd-b", name: "Bernd Baum" }],
+  ["inaktiv", { sub: uid(45), role: "disposition", drole: "chefin", aktiv: false }],
   ["ohne", { sub: uid(50), ohneProfil: true }],
 ]);
-/** Les colonnes de la matrice, dans l'ordre : 15 Dispo, Mitarbeiter, compte sans profil, anonyme. */
-export const SPALTEN = [...DROLES, "ma", "ohne", "anon"];
+/** Les colonnes de la matrice, dans l'ordre : 15 Dispo, Mitarbeiter, compte Dispo DÉSACTIVÉ (profiles.aktiv = false,
+ *  profil Geschäftsführung), compte connecté sans profil, anonyme. */
+export const SPALTEN = [...DROLES, "ma", "inaktiv", "ohne", "anon"];
 
 export async function weltAufbauen({ ohne = [], bis = null } = {}) {
   const db = new PGlite({ extensions: { pgcrypto } });
@@ -67,8 +70,8 @@ export async function weltAufbauen({ ohne = [], bis = null } = {}) {
   for (const [name, k] of Object.entries(KONTEN)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, `${name}@m2droits.test`]);
     if (k.ohneProfil) continue;
-    await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name) values ($1, $2, $3, $4, $5, $6)",
-      [k.sub, `${name}@m2droits.test`, k.role, k.drole || null, k.maId || null, k.name || null]);
+    await db.query("insert into public.profiles (id, email, role, drole, mitarbeiter_id, name, aktiv) values ($1, $2, $3, $4, $5, $6, $7)",
+      [k.sub, `${name}@m2droits.test`, k.role, k.drole || null, k.maId || null, k.name || null, k.aktiv !== false]);
   }
   await db.exec("delete from public.profiles where id not in (select id from auth.users)").catch(() => {});
   return db;
