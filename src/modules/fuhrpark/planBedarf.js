@@ -204,7 +204,7 @@ export function bedarfGlocken(bedarf = [], datumFmt = (d) => d) {
       const id = `${b.schluessel}:${an}`;
       soll.push(id);
       lot.push({ id, an, typ: BEDARF_GLOCKE_TYP, prioritaet: b.motive.includes("kein_fahrzeug") || b.motive.includes("fuehrerschein") ? "hoch" : "normal",
-        titel: "Fahrzeug benötigt", text: bedarfGlockeText(b, datumFmt), ziel: { view: "fzbedarf" } });
+        titel: "Fahrzeug benötigt", text: bedarfGlockeText(b, datumFmt), ziel: { view: "fzzuord" } });   // « Auto ↔ Mitarbeiter » porte le Fahrzeugbedarf en tête (fzbedarf : quand A ajoute le menu)
     }
   }
   return { lot, soll };

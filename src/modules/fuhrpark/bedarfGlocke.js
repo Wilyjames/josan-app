@@ -3,22 +3,22 @@
 //  Modèle : FuhrparkWaechter (tor + sollSignatur + raeumeAuf) : posée une fois
 //  par besoin ouvert (id stable), RETIRÉE quand le besoin est couvert ou que la
 //  case Auto est décochée. Derrière l'interrupteur AUS `fuhrpark:bedarf_glocke`.
-//  Reçoit le plan en props (`data`, `mitarbeiter`) : monté par FuhrparkWaechter.
+//  Un hook (pas un écran) : appelé par FuhrparkWaechter, qui reçoit le plan.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import { useFuhrpark } from "../hooks.js";
-import { notificationsRepository } from "../../notifications/repository.js";
-import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
-import { berlinDatum } from "../../../lib/dates.js";
-import { fahrzeugBedarf, bedarfWochen, bedarfGlocken, bedarfGlockeAn, BEDARF_GLOCKE_TYP } from "../planBedarf.js";
+import { notificationsRepository } from "../notifications/repository.js";
+import { waechterTor, sollSignatur } from "../notifications/waechterTor.js";
+import { berlinDatum } from "../../lib/dates.js";
+import { fahrzeugBedarf, bedarfWochen, bedarfGlocken, bedarfGlockeAn, BEDARF_GLOCKE_TYP } from "./planBedarf.js";
 
-export default function FahrzeugBedarfWaechter({ data = null, mitarbeiter = [] }) {
-  const fp = useFuhrpark();
+export function useFahrzeugBedarfGlocke({ fp, data = null, mitarbeiter = [] } = {}) {
   const [tor] = useState(() => waechterTor());
   const an = bedarfGlockeAn();
-  const bedarf = useMemo(() => (an && fp.geladen && data ? fahrzeugBedarf({ data, montage: bedarfWochen(), mitarbeiter: mitarbeiter || [],
-    fahrzeuge: fp.fahrzeuge || [], zuordnungen: fp.zuordnungen || [], fuehrerscheine: fp.fuehrerscheine || {}, vorschlagMax: 0 }) : null),
-  [an, fp.geladen, data, mitarbeiter, fp.fahrzeuge, fp.zuordnungen, fp.fuehrerscheine]);
+  const geladen = !!(fp && fp.geladen);
+  const fahrzeuge = fp && fp.fahrzeuge, zuordnungen = fp && fp.zuordnungen, fuehrerscheine = fp && fp.fuehrerscheine;
+  const bedarf = useMemo(() => (an && geladen && data ? fahrzeugBedarf({ data, montage: bedarfWochen(), mitarbeiter: mitarbeiter || [],
+    fahrzeuge: fahrzeuge || [], zuordnungen: zuordnungen || [], fuehrerscheine: fuehrerscheine || {}, vorschlagMax: 0 }) : null),
+  [an, geladen, data, mitarbeiter, fahrzeuge, zuordnungen, fuehrerscheine]);
 
   useEffect(() => {
     if (!bedarf) return;
@@ -28,6 +28,4 @@ export default function FahrzeugBedarfWaechter({ data = null, mitarbeiter = [] }
       await notificationsRepository.raeumeAuf({ praefix: "fz-bedarf:", typen: [BEDARF_GLOCKE_TYP], sollIds: soll });
     }).catch((e) => console.warn("[fuhrpark] bedarf notification", e));
   }, [bedarf, tor]);
-
-  return null;
 }

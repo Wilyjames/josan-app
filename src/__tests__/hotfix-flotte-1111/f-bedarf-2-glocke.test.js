@@ -17,7 +17,7 @@ describe("F-BEDARF ② — la cloche du besoin véhicule", () => {
     const { lot, soll } = bedarfGlocken([offen, gedeckt]);
     expect(soll).toEqual([`${offen.schluessel}:dispo:fuhrpark`, `${offen.schluessel}:dispo:chefin`]);
     expect(lot.map((x) => x.id)).toEqual(soll);
-    expect(lot[0]).toMatchObject({ typ: "fz_bedarf", titel: "Fahrzeug benötigt", ziel: { view: "fzbedarf" }, prioritaet: "hoch" });
+    expect(lot[0]).toMatchObject({ typ: "fz_bedarf", titel: "Fahrzeug benötigt", ziel: { view: "fzzuord" }, prioritaet: "hoch" });
     expect(lot[0].text).toMatch(/^Dora Probe braucht ein Fahrzeug \(KW 46, BS-Nord/);
     // le même monde rend les mêmes ids (déduplication) ; couvert → soll vide → raeumeAuf retire
     expect(bedarfGlocken([offen]).soll).toEqual(soll);
@@ -30,8 +30,8 @@ describe("F-BEDARF ② — la cloche du besoin véhicule", () => {
   });
   it("FuhrparkWaechter monte le veilleur quand le plan arrive ; sans plan, rien ne change", () => {
     const src = readFileSync(new URL("../../modules/fuhrpark/components/FuhrparkWaechter.jsx", import.meta.url), "utf8");
-    expect(src).toContain("return data ? <FahrzeugBedarfWaechter");
-    const w = readFileSync(new URL("../../modules/fuhrpark/components/FahrzeugBedarfWaechter.jsx", import.meta.url), "utf8");
+    expect(src).toContain("useFahrzeugBedarfGlocke({ fp, data,");
+    const w = readFileSync(new URL("../../modules/fuhrpark/bedarfGlocke.js", import.meta.url), "utf8");
     expect(w).toContain('raeumeAuf({ praefix: "fz-bedarf:", typen: [BEDARF_GLOCKE_TYP], sollIds: soll })');
   });
 });
