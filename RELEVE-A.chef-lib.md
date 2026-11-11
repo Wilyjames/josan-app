@@ -220,3 +220,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - f19 relancée, périmètre réduit : D1-D3 dates.js + P083-F1, puis fini.
 - revue-b @f1c278c20d (n°54). Train 31p @c074bf6fbd.
 - Actives : revue-b, q-waechter, f19.
+- 17:08Z : q-waechter bancs datés lot 2 (17, team-senden-p0 rouge dès le 25.11) routé M1/A/chef-train, cession demandée ; bancs lib cédés. 27 rouges à l heure réelle sur c074bf6fbd remontés à chef-train.
