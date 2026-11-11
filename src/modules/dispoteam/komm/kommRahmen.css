@@ -1820,4 +1820,11 @@ html[data-komm-voll] #komm-maquette#komm-maquette#komm-maquette.teamapp #right .
      (Emoji, Anhängen, Kamera, « Art der Nachricht ») sont à 40 px de large (l. 1643, le redessin façon messagerie). La maison
      leur donnait pourtant var(--tap) l. 288 ; le redessin l'a écrasé pour l'allure. Au DOIGT seulement, on revient à 44 : à la
      souris l'allure du redessin est intacte, et 44 au doigt est plus près de la messagerie dont Wilfrid a demandé l'allure. */
-  #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>:is(#emoBtn,#attBtn,#camBtn,.typtog){width:var(--tap);height:var(--tap);min-width:var(--tap)}}
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #form .crow>:is(#emoBtn,#attBtn,#camBtn,.typtog){width:var(--tap);height:var(--tap);min-width:var(--tap)}
+  /* HOTFIX-TEAM-CSS-12 · le champ de recherche de la colonne de gauche (celui d'Anfragen, AnfragenTeam.jsx:28, et celui de la
+     liste quand le bloc du haut est ouvert) fait 40 px : la l. 1331 lui pose une hauteur FIXE, donc un min-height seul ne le
+     relève pas — on remet les deux. La maison a déjà fait exactement cela pour un champ de recherche, et pour la même raison :
+     styles.js:8140, « La recherche du Lohn prend la ligne : un champ de 280 px coincé entre sept onglets ne se saisit pas au
+     doigt » → min-height:var(--tap). Au doigt seulement ; à la souris les 40 px restent. (Observation rendue à A, arbitrée
+     OUI par M2 le 11.11 à 12:24Z : je ne l'avais pas prise de ma seule autorité.) */
+  #komm-maquette#komm-maquette#komm-maquette.teamapp #left .search{height:var(--tap);min-height:var(--tap)}}

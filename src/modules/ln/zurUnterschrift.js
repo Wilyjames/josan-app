@@ -44,7 +44,7 @@ export function zurUnterschriftGlocken(dokument, empfaenger = []) {
   const wurzel = txt(d.wurzel) || txt(d.id);
   const version = Number(d.version) > 0 ? Number(d.version) : 1;
   const felder = d.felder && typeof d.felder === "object" ? d.felder : {};
-  const was = [wortDerVorlage(d.vorlage) || "Leistungsnachweis", txt(felder.baustelle) || txt(d.kunde),
+  const was = [wortDerVorlage(d.vorlage) || "Leistungsnachweis", txt(felder.baustelle && typeof felder.baustelle === "object" ? felder.baustelle.wert : felder.baustelle) || txt(d.kunde),   // MOD-LN 1111 · 31 : la Vorbereitung range { wert, schicht } — la cloche disait « [object Object] »
     txt(d.anr) ? `A-Nr. ${txt(d.anr)}` : "", zeitraumText(d.zeitraum), version > 1 ? `Version ${version}` : ""]
     .filter(Boolean).join(" · ");
   const gesehen = new Set();

@@ -67,7 +67,10 @@ export function postenAus(text) {
       if (!frei(ab, bis)) continue;
       belegt.push([ab, bis]);
       const vor = normalisieren(m[1] || "");
-      const zahl = /^\d+$/.test(vor) ? Number(vor) : ZAHLWORT[vor];
+      // revue 11.11 (l-revue-d PS1) : le chiffre qui FINIT une heure (« von 22 bis 6 SA », « 22-6 SA », « 7:30 SA ») ou un
+      // nombre à virgule (« 1,5 SA ») n'est pas un nombre de postes — le compte est alors SUPPOSÉ (1), et le brouillon le dit.
+      const istUhr = /^\d+$/.test(vor) && /(?:\bbis|\d\s*[-–]|\d[:.,])\s*$/iu.test(t.slice(0, m.index).replace(/\s+$/, " ").replace(/([:.,])\s+$/, "$1 "));
+      const zahl = istUhr ? 0 : /^\d+$/.test(vor) ? Number(vor) : ZAHLWORT[vor];
       treffer.push({ ab, funktion: `${f.code} ${f.k}`, anzahl: zahl > 0 ? zahl : 1, anzahlAngenommen: !(zahl > 0) });
     }
   }

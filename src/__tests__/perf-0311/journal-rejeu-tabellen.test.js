@@ -51,7 +51,7 @@ beforeEach(async () => {
   S.setDemo(false);
   window.storage = {
     async get() { return null; },
-    async set(k, v) { if (offline) throw new TypeError("Failed to fetch"); sets.push(k); return { version: 1 }; },
+    async set(k) { if (offline) throw new TypeError("Failed to fetch"); sets.push(k); return { version: 1 }; },
     subscribe() { return () => {}; }, sitzungBeenden() {},
   };
   // hors ligne, en « kv » : deux écritures du journal partent en file

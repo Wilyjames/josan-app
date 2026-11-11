@@ -18,7 +18,7 @@ import { abteilungKonvId, partnerAus } from "../chat/logic.js";
 import TeamFil from "./TeamFil.jsx";
 import { unterSchirmZiel } from "./teamUnterSchirm.js";
 // MA-13 : le plein écran de Team au bureau (ordre de Wilfrid : « il faut également le vollbild modus »)
-import { useTeamVollbild } from "./TeamVollbild.jsx";
+import { useTeamVollbild } from "./useTeamVollbild.js";
 
 // B1-r4 (consigne 5) : les sous-écrans de B2 (claude/ma-design-b2 eb4c056640, ACCEPTÉ) par import STATIQUE.
 import MaTeamUnterSchirm from "../maTeamB2/MaTeamUnterSchirm.jsx";
@@ -39,15 +39,16 @@ import { useTeamFuerDich } from "./useTeamFuerDich.js";
 import { gesendetZahl } from "./gesendetGruppen.js";
 import { mitteilungsZeilen } from "./chatsZeilen.js";
 import { useTeamMaChats, useTeamMaHeld } from "./useTeamMaChats.js";
-import { standardFaden } from "./heldImmer.js";
+import { standardFaden, heldMitFuerDich } from "./heldImmer.js";
 import { useTeamPush } from "./teamPush.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 import { useTeamMaGesendet } from "./useTeamMaGesendet.js";
 // FIX-TEAM · inventaire n°5 : « Anträge & Belege » ouvre la FEUILLE palette (C2Menu), plus la grille emoji legacy de l'onglet antr
 import MaC2EinreichenBlatt from "../ma-einreichen/MaC2EinreichenBlatt.jsx";
+import GesendetBlatt from "./GesendetBlatt.jsx"; import { fuerDichPastille } from "./fuerDichPalette.js";   // t-mateam V-08, V-07
 import { blattZiel } from "./antraegeBlatt.js";
 import { schichtZumOeffnen, bauAktiv } from "./schichtOeffnen.js";
-import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx";
+import NeuNachrichtBlatt from "./NeuNachrichtBlatt.jsx"; import { useTeamZurueckGeste } from "./teamZurueckGeste.js";   // rev-mateam P007-1
 import { offeneAntraege } from "../../lib/smart/beifahrerMitarbeiter.js";
 
 function Zurueck({ onZurueck, tt }) {
@@ -56,14 +57,14 @@ function Zurueck({ onZurueck, tt }) {
 
 // bureau (≥ 1024 px, comme la palette) : liste | volet ; le fil s'ouvre dans le volet droit
 const BREIT = "(min-width: 1024px)";
-function useBreit() {
-  const mq = typeof window !== "undefined" && window.matchMedia ? window.matchMedia(BREIT) : null;
-  const [b, setB] = useState(() => !!(mq && mq.matches));
-  useEffect(() => { if (!mq) return undefined; const f = (e) => setB(e.matches); mq.addEventListener("change", f); return () => mq.removeEventListener("change", f); }, [mq]);
-  return b;
-}
+import { useBreit } from "./teamBreit.js";   // rev-mateam (N1) : une requête matchMedia par montage (avant : une neuve à chaque rendu)
+//   (le hook vit dans teamBreit.js : un fichier de composant n'exporte que des composants ;
+//    la borne BREIT reste ici, à côté de celle du plein écran,
+//    et TeamMaB1 la passe au hook ;
+//    même borne, même retour : vrai au bureau)
+//
 
-function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, onMitteilungen = null, tt = (s) => s, startAbteilung = null, onStartGenutzt = null }) {
+function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [], setMsgs = null, toast = null, nurLesen = false, viewAs = null, einreichen = null, tt = (s) => s, startAbteilung = null, onStartGenutzt = null }) {
   // M4 : la quittance de lecture (n°303) — fausse en vue empruntée, comme MaChat de prod
   const quittiert = maAnsichtLesequittung(viewAs).quittiert;
   // M4 : le vrai compte des Mitteilungen = la pastille de la cloche du MA (même destinataire que l'en-tête)
@@ -84,17 +85,17 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   const michId = (me && me.id) || null;
   const { zeilen, zahlen } = useTeamMaChats({ data, name, me, msgs, marke, nurLesen, glocke: glocke.list || [] });
 
-  const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast });
+  const { held, checkin, offen } = useTeamMaHeld({ data, name, me, nurLesen, toast, eigeneLesung: false });   // rev-mateam : le chiffre vient de Für dich (fd), une lecture
   const pz = usePaletteTeam();   // monde palette : les compteurs de team.png (Für dich 14, Mitteilungen 20) ; null en production
   const push = useTeamPush({ nurLesen, toast });   // B1-r5 : bandeau « Benachrichtigungen aus » sur la vraie permission
-  const gesendet = useTeamMaGesendet(name, { antraege: hostAntraege, meId: me && me.id });   // FIX-TEAM 09.11 (A, n°6) : la MÊME source que la bande Josan (antraege de l'hôte)
   const fd = useTeamFuerDich({ me, nurLesen, toast, tt });
-  const breit = useBreit();
+  const gesendet = useTeamMaGesendet(name, { antraege: hostAntraege, meId: me && me.id }, fd.sonstige);   // FIX-TEAM 09.11 (A, n°6) : la MÊME source que la bande Josan (antraege de l'hôte)
+  const breit = useBreit(BREIT);
   // MA-13 : UN SEUL état de plein écran pour l'écran Team ; la liste et le fil portent chacun son geste
   const vb = useTeamVollbild();
   const qc = useQueryClient();
   // B1-r8 : le retour à la liste invalide CIBLÉ les deux lectures de l'écran (Alle Mitarbeiter, groupes) — la clé change aussi (marke), mais Heute lit « team-gruppen-meine » sous une autre clé
-  const zurueck = useCallback(() => { setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]);
+  const zurueck = useCallback(() => { setAktiv(null); setVoll(false); setAnsicht("list"); setMarke((m) => m + 1); qc.invalidateQueries({ queryKey: ["team-alle"] }); qc.invalidateQueries({ queryKey: ["team-gruppen-meine"] }); }, [qc]); useTeamZurueckGeste(ansicht !== "list" && !breit && !nurLesen, zurueck);   // rev-mateam P007-1 : Retour ferme le sous-écran
 
   const oeffne = useCallback(async (z) => {
     setFehler("");
@@ -144,7 +145,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
 
   // B1-r3 : l'onglet Anträge de l'app s'appelle « antr » (App.jsx L20023) — « antraege » menait à un écran vide.
   // FIX-TEAM n°5 : le geste de l'en-tête ouvre la feuille palette ; « Meine Anträge » (Gesendet) garde l'onglet antr.
-  const meineAntraege = useCallback(() => einreichen && einreichen({ tab: "antr" }), [einreichen]);
+  const [gesendetDetail, setGesendetDetail] = useState(null);   // t-mateam V-08 : le détail de CET Antrag, dans Team (plus l'onglet « antr » sans retour)
   const antraege = useCallback(() => { if (!nurLesen) setBlatt(true); }, [nurLesen]);
   // FIX-TEAM 09.11 (Wilfrid, prod : « c'est ça ici pour écrire un nouveau message ? ») : « Neue Nachricht » ouvre la feuille
   // des destinataires de la maquette (Baustellen, Disposition, Abteilungen, Gruppen) ; un choix ouvre le fil par `oeffne`.
@@ -156,7 +157,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
     if (v === "todo") return setAnsicht("todo");
     if (v === "sent") return setAnsicht("sent");
     setAnsicht("list");
-  }, [onMitteilungen]);
+  }, []);   // rev-mateam F16 : rien d'autre n'est lu (onMitteilungen ne sert plus depuis FIX-TEAM 09.11)
   // FIX-TEAM 09.11 · AUDIT G4 : un Hinweis touché passe lu (markGelesen, SEULEMENT si quittiert — comme la cloche, NotificationBell l.146)
   // puis ouvre sa cible : un sous-écran de Team, sinon l'onglet / le bereich par einreichen (même dispatch qu'App.jsx).
   const hinweisOeffnen = useCallback((r) => {
@@ -211,23 +212,22 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   if (ansicht === "sakra") return <MaTeamUnterSchirm art="sakra" me={me} istSakra={istSakra(data, name)} baustelle={held && held.titel} nurLesen={nurLesen} onZurueck={zurueck} />;   // 09.11 Wilfrid : le Sakra-Kanal sur la palette (TeamSakra), plus l'ancien écran
   if (ansicht === "brett") return <div className="mx-team mx-team-huelle"><Zurueck onZurueck={zurueck} tt={tt} /><BrettAlsKanal><MaAnschlaege me={me} istSakra={istSakra(data, name)} toast={toast} quittiert={quittiert} /></BrettAlsKanal></div>;
   // B1-r3 (C.rel-css M2) : Für dich · Offen | Gesendet sur la palette, chaque bouton a son geste
-  const fdZahl = fd.daten ? fd.daten.n : offen.n;
-  const kopf = { vb, zahlen: { ...zahlen, fuerDich: pz ? pz.zahlen.fuerDich : fdZahl, mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
+  const kopf = { vb, zahlen: { ...zahlen, fuerDich: fuerDichPastille({ daten: fd.daten, seed: pz ? pz.zahlen.fuerDich : null, offen: offen.n }),   /* t-mateam V-07 ; mod-mateam 2 : pas « 0 » tant que rien n'est lu */ mitteilungen: pz ? pz.zahlen.mitteilungen : mitteilungen }, nurLesen, onZurueck: zurueck, onTab: tab, onAntraege: antraege,
     onSeg: (v) => setAnsicht(v === "sent" ? "sent" : "todo") };
   // FIX-TEAM 09.11 (A 01:32Z, finesse bureau) : Für dich et Gesendet restent dans la colonne liste, le volet droit garde le fil
   // ouvert (le chantier du jour d'office), sinon un mot sur ce qu'on trouve à gauche — plus de page pleine largeur.
   const dk = (links) => (breit ? <div className="mx-tdk mx-team-dk" data-anker="ma-team-b1.dk"><div className="mx-tl">{links}</div>
     <div className="mx-tc">{fil || unterEl || <FuerDichRechts />}</div></div> : links);
-  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten ? fd.daten.n : null} {...kopf} onOeffne={meineAntraege} />)}{blattEl}</>;
+  if (ansicht === "sent") return <>{dk(<TeamGesendet gruppen={gesendet || []} offen={fd.daten && !fd.daten.laedt ? fd.daten.n : null} {...kopf} onOeffne={setGesendetDetail} />)}{blattEl}<GesendetBlatt eintrag={gesendetDetail} tt={tt} onClose={() => setGesendetDetail(null)} /></>;
   if (ansicht === "todo") {
     return <>{dk(<TeamFuerDich daten={fd.daten} sendet={fd.sendet} gesendet={gesendetZahl(gesendet || [])} hinweise={mitteilungsListe} {...kopf}
       status={<MeinStatus tt={tt} nurLesen={nurLesen} />}
       onHinweis={hinweisOeffnen}
-      onZiel={(z) => einreichen && einreichen({ tab: z })} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
+      onZiel={(z) => einreichen && einreichen({ tab: z })} onNeu={fd.neu} onGesehen={fd.gesehen} onTausch={fd.tausch} onTs1={fd.ts1} onCheckliste={fd.checkliste} />)}{blattEl}</>;
   }
   return (<>
     {fehler && <p className="mx-team-fehler" role="alert">{fehler}</p>}
-    <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={held} nurLesen={nurLesen}
+    <TeamChats zeilen={zeilen} mitteilungen={mitteilungsListe} tab={ansicht === "bell" ? "bell" : ansicht === "archiv" ? "archive" : "list"} zahlen={kopf.zahlen} held={pz ? held : heldMitFuerDich(held, fd.daten)} nurLesen={nurLesen}
       pushAus={push.pushAus} onEinschalten={push.onEinschalten} onSpaeter={push.onSpaeter}
       onOeffne={oeffne} onTab={tab} onCheckin={checkin} onNeu={neu} vb={vb}
       onAntraege={antraege} breit={breit} rechts={fil || dispo || unterEl} antraegeOffen={(offeneAntraege(hostAntraege, { id: me && me.id, name }) || []).length} />

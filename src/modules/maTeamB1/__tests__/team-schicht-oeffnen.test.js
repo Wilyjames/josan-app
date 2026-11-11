@@ -27,7 +27,7 @@ describe("Team MA · ouvrir un fil Baustelle", () => {
   it("③ archivé suit la ligne", () => { expect(schichtZumOeffnen({ art: "bau", konvId: "b_x" }, liste).archiviert).toBe(true); });
   it("④ sans konvId : null", () => { expect(schichtZumOeffnen({ art: "bau" }, liste)).toBeNull(); });
   it("⑤ TeamMaB1 passe par schichtZumOeffnen", () => {
-    const src = fs.readFileSync(path.resolve(__dirname, "../TeamMaB1.jsx"), "utf8");
+    const src = fs.readFileSync(path.resolve(import.meta.dirname, "../TeamMaB1.jsx"), "utf8");
     expect(src).toMatch(/schichtZumOeffnen\(z, zeilen\)/);
     expect(src).not.toMatch(/\{ id: z\.konvId, \.\.\.b \}/);
   });

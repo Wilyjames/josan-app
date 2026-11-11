@@ -215,9 +215,17 @@ export async function archivAktiv({ schalter = null } = {}) {
  *  `[]` quand il n'y en a pas, quand le droit manque, ou quand la porte est
  *  absente (base d'avant la migration) — jamais un jet : une chaîne qui ne se
  *  complète pas reste la chaîne de la clé, et l'écran montre ce qu'il a. */
-export async function archivKette(wurzel, { demo = false, rpc = null } = {}) {
+export async function archivKette(wurzel, opts = {}) {
+  return (await archivKetteStand(wurzel, opts)).kette;
+}
+
+/** l-revue-b (11.11.2026) — la même lecture, AVEC son état : `gelesen` vaut
+ *  `false` quand la porte a jeté ou rendu autre chose qu'une chaîne (hors
+ *  ligne, 503, droit, porte absente). L'appelant qui MÉMORISE la réponse
+ *  (`archivNachladen`) ne retient pas une panne comme « pas d'archive ». */
+export async function archivKetteStand(wurzel, { demo = false, rpc = null } = {}) {
   const w = String(wurzel == null ? "" : wurzel).trim();
-  if (!w) return [];
+  if (!w) return { kette: [], gelesen: true };
   try {
     const ruf = rpc || (async (p) => {
       const { supabase } = await import("../../supabase.js");
@@ -226,9 +234,9 @@ export async function archivKette(wurzel, { demo = false, rpc = null } = {}) {
       return data;
     });
     const r = await ruf({ p_wurzel: w, p_demo: !!demo });
-    if (!r || typeof r !== "object" || !Array.isArray(r.kette)) return [];
-    return r.kette.map(normDokument).filter(Boolean);
-  } catch { return []; }
+    if (!r || typeof r !== "object" || !Array.isArray(r.kette)) return { kette: [], gelesen: false };
+    return { kette: r.kette.map(normDokument).filter(Boolean), gelesen: true };
+  } catch { return { kette: [], gelesen: false }; }
 }
 
 /** r3638 · 01.11.2026 — UNE PORTE EN PANNE NE SE TAIT PLUS. Mesuré en

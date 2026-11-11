@@ -23,7 +23,7 @@
 //       la nomme.
 //  Décor : celui de la maison (sim5-abw-notif-fz-tuev-doppelt-pglite).
 // ============================================================
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -255,6 +255,37 @@ describe("S1 (a) · waechter_uhr_ticken() sur le schéma t23, interrupteur levé
       $2, '{"view":"dokumente"}'::jsonb, $3, null, false) as id`, [VERW, `Anna Muster · Sachkunde §34a — bis ${ablauf}`, id]);
     expect((await glocken()).filter((g) => g.e === VERW && g.typ === "dokument_ablauf").length).toBe(1);
   }, 120000);
+
+  //  LOT H · décision n°32 (11.11.2026) — MINUIT À BERLIN. Le 11.11 à 00:35, (b), (d) et (d') étaient rouges : la session
+  //  est en UTC (comme le cron), et dokumente_ablauf_pruefen comptait J-7 par current_date — encore la veille de 00h à
+  //  01h (02h l'été). Corrigé par 20261111301000 (jour de Berlin). Ici l'heure est TENUE (PGlite lit l'horloge du
+  //  banc) : rouge sans la migration à toute heure du jour, vert avec.
+  for (const [nom, instant, berlin] of [
+    ["hiver, 00:30 à Berlin (23:30 UTC la veille)", "2026-11-20T23:30:00.000Z", "2026-11-21"],
+    ["été, 01:30 à Berlin (23:30 UTC la veille)", "2027-06-14T23:30:00.000Z", "2027-06-15"],
+    ["midi (les deux jours coïncident)", "2026-11-21T11:00:00.000Z", "2026-11-21"],
+  ]) {
+    it(`(f) le J-7 du bureau se compte au jour de Berlin — ${nom}`, async () => {
+      await aufraeumen();
+      vi.useFakeTimers({ now: new Date(instant), toFake: ["Date"] });
+      try {
+        expect((await un("select (now() at time zone 'Europe/Berlin')::date::text d")).d).toBe(berlin);
+        const n = berlin.replace(/-/g, "").slice(2) + nom.length;   //  un document par cas : la clé du journal survit à aufraeumen
+        const id = `00000000-0000-4000-8000-0000${n.padStart(8, "0")}`;
+        const kv = `dok-kv-f-${n}`;
+        const ablauf = (await un("select ($1::date + 7)::text d", [berlin])).d;
+        await db.query(`insert into public.ma_dokumente (id, mitarbeiter_id, typ_id, ablauf_am, source_key, daten) values ($1::uuid, $2, $3, $4::date, $6::text, $5)`,
+          [id, MA, TYP, ablauf, JSON.stringify({ id: kv, mitarbeiterId: MA_KV, typId: TYP, ablaufAm: ablauf }), kv]);
+        expect(await ticken()).toBe("gelaufen");
+        const buero = (await glocken()).filter((g) => g.e === VERW && g.typ === "dokument_ablauf").map((g) => g.quelle_id);
+        expect(buero, "à J-7 de Berlin, le bureau est prévenu à ce passage").toEqual([`dok-ablauf:${kv}:${ablauf}:7`]);
+        expect(Number((await un("select count(*) n from public.erinnerungen where typ = 'dokument_ablauf' and ref_id = $1", [id])).n), "et l'escalade est posée").toBe(1);
+        //  la veille de Berlin (J-8) n'avait rien fait partir : un 2e passage ne double rien
+        expect(await ticken()).toBe("gelaufen");
+        expect((await glocken()).filter((g) => g.e === VERW && g.typ === "dokument_ablauf").length).toBe(1);
+      } finally { vi.useRealTimers(); }
+    }, 120000);
+  }
 
   it("(e) une tâche qui jette : les autres tournent, letzte_zahlen la nomme", async () => {
     await aufraeumen();

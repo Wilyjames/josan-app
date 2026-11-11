@@ -27,7 +27,7 @@ import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
 import { kannNicht, standortSenden, ablehnen, praesenz, sakraMelden, lnDigital, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
-import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js";
+import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { useLnDigitalAn } from "./lnDigitalAn.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
@@ -372,7 +372,7 @@ export const mitFunktionsName = (fn, zweit) => {
 
 export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt, onOpen, antworte }) { // exportée pour le banc de comportement (revue 11.11)
   const { week, data, all, name, ist, lnState, setLnState, setLnForm, nurLesen, toast } = k;
-  const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw });
+  const [kl, pc, wort] = kartenStatus(e, bst, { vorbei, heute, abw }); const lnDigitalAn = useLnDigitalAn();   // décision ln n° 5 : « digital » seulement si la porte l'admet
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const storno = kl === "x" && !e.wirk.zaehlt;
   const marke = bst.st === "bestaetigt" ? uhrzeitMarke(bst, e) : null;
@@ -450,8 +450,8 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
                   const dd = dayDate(week.monday, d); const i2 = dd ? isoDay(dd) : isoDay(new Date());
                   setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
                 }}>{tt("hochladen")}</button>
-                <button className="mx-mini" disabled={nurLesen} aria-label={tt("digital erfasst ✓")} title={nurLesen ? lesenGrund(nurLesen) : tt("digital erfasst ✓")}
-                  onClick={() => lnDigital({ key: lnKey(week.tag, e.block, d), dd: dayDate(week.monday, d), name, setLnState, toast })}>{tt("digital ✓")}</button>
+                {lnDigitalAn && <button className="mx-mini" disabled={nurLesen} aria-label={tt("digital erfasst ✓")} title={nurLesen ? lesenGrund(nurLesen) : tt("digital erfasst ✓")}
+                  onClick={() => lnDigital({ key: lnKey(week.tag, e.block, d), dd: dayDate(week.monday, d), name, setLnState, toast })}>{tt("digital ✓")}</button>}
               </>
             )}
             </span>
@@ -533,7 +533,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
   const sak = sakraOf(week, e.block, d, data.stammdaten, all);
   const binSakra = !!(sak && gleicherName(sak.name, name));
   const geplant = geplanteSchicht(e);
-  const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null);   // P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
+  const [istAuf, setIstAuf] = useState(!!istZiel); const istRef = useRef(null); const lnDigitalAn = useLnDigitalAn();   // P002-9 : « Zeiten erfassen » (Stunden) ouvre la saisie et la montre
   useEffect(() => { if (istZiel && istRef.current && typeof istRef.current.scrollIntoView === "function") { setIstAuf(true); istRef.current.scrollIntoView({ block: "center" }); } }, [istZiel]);
   const [von, setVon] = useState(() => hhmm((ist[e.id] && ist[e.id].von) || e.von || ""));
   const [bis, setBis] = useState(() => hhmm((ist[e.id] && ist[e.id].bis) || e.bis || ""));
@@ -724,7 +724,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
                       const i2 = dd ? isoDay(dd) : isoDay(new Date());
                       setLnForm({ block: e.block, baustelle: e.baustelle, anr, von: i2, bis: i2 });
                     }}>{tt("hochladen")}</button>
-                    <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnDigital({ key, dd, name, setLnState, toast })}>{tt("digital erfasst ✓")}</button>
+                    {lnDigitalAn && <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnDigital({ key, dd, name, setLnState, toast })}>{tt("digital erfasst ✓")}</button>}
                   </>
                 )}
               </div>

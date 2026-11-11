@@ -50,7 +50,7 @@ describe("T2-n · la naissance passe par todoFehler", () => {
     const { todo } = teamAufgabeAusNachricht(NACHRICHT, { ...VON, an: { person: { kontoId: "k-eva", name: "Eva Einsatz", drole: "einsatzleiter" } }, ansichten: DISPO_ALLOW.teamleiter });
     expect(todoFehler(todo)).toBeNull();
     expect(todo).toMatchObject({ titel: "Schilder BS-014 prüfen", besitzerRolle: "einsatzleiter", besitzerId: "k-eva", besitzerName: "Eva Einsatz",
-      status: "zugewiesen", quelle: "zugewiesen", prioritaet: "kritisch", zugewiesenVon: "teamleiter", gesetztVon: "Tom Leiter",
+      status: "zugewiesen", quelle: "zugewiesen", prioritaet: "kritisch", zugewiesenVon: "teamleiter", gesetztVon: "teamleiter",   // REV-TODO 5 (11.11) : le poseur est un profil, le nom est dans la description
       refTabelle: "team_nachrichten", refId: "tm-77", clientRequestId: "team-aufg-tm-77", deadline: "2026-11-13T15:00:00.000Z" });
     expect(todo.beschreibung).toContain("Aus Team · Dispo");
   });
