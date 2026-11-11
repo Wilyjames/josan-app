@@ -62,6 +62,11 @@
       "funktion:d5_rf2_archiv_an()",
       "koerper:d5_regeln_pruefen(p_key text, p_alt jsonb, p_neu jsonb)",
       "koerper:d5_rf2_archiv_an()"
+    ],
+    "20261111429430": [
+      "funktion:lohnabzug_folgemonat_ok(p_alt jsonb, p_neu jsonb, p_vor text)",
+      "koerper:lohnabzug_folgemonat_ok(p_alt jsonb, p_neu jsonb, p_vor text)",
+      "koerper:lohndroits_lohnabzug_monat_garde()"
     ]
   }
 }
