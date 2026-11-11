@@ -115,8 +115,17 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
       // et l'acte n'en confirme aucune.
       const liste = wochenplanListe(week, name, statusMap, { ausser, conf2: daten.conf2 });
       if (!liste.faellige.length && !liste.aktualisiert.length) return 0;
+      // M1.ba-10 (11.11.2026) : comme `antworten` (R34 · B4), le clic se voit avant la réponse du magasin —
+      // sans cela l'écran restait « 2 Schichten warten auf deine Antwort » / « offen » jusqu'au rechargement,
+      // en ligne comme hors ligne. Un refus remet l'écran exactement comme il était.
+      const qk = ["bestaetigung", tag || "?"];
+      const vorher = queryClient.getQueryData(qk);
+      //  Hors ligne, une semaine ouverte sans réseau n'a rien en cache : on part du vide (ce que l'écran montre déjà).
+      queryClient.setQueryData(qk, [...liste.faellige, ...liste.aktualisiert]
+        .reduce((d, e) => optimistischeAntwort(d, week, e, "bestaetigt", null), vorher || { conf: {}, conf2: {} }));
       let auswirkungen = null;
-      const n = await wochenplanBestaetigen({ liste,
+      let n;
+      try { n = await wochenplanBestaetigen({ liste,
         woche: async (faellige) => {
           // 477 : l'identifiant effectif voyage, pour solder les cloches.
           ({ auswirkungen } = await wocheBefehl({ week, name, faellige: faellige
@@ -125,6 +134,7 @@ export function useBestaetigung(week, name, { onLegacy, ausser = null } = {}) {
         einzeln: async (e) => {
           ({ auswirkungen } = await schichtBestaetigen({ week, einsatz: e, name: e.name, status: "bestaetigt", grund: null }));
         } });
+      } catch (err) { if (vorher) queryClient.setQueryData(qk, vorher); else queryClient.removeQueries({ queryKey: qk, exact: true }); throw err; }
       const gruen = projektionAus(auswirkungen);
       if (onLegacyRef.current && gruen != null) onLegacyRef.current(gruen);
       refresh();
