@@ -517,7 +517,8 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                 <span className="amp-z amp-z-stumm">{pakete.summe.ungemessen}</span><span>{tt("nicht gemessen")}</span>
               </div>
               : null}
-            <p className="amp-satz">{tt("Das Nachweis-Paket entsteht im Datencenter. Die Mappe übergibt ihren Umfang und ihre Lücken, ohne einen Teil davon zu verschweigen.")}</p>
+            {/* T-14 (audit transverse 11.11, ancien G21) : la phrase promettait une remise que le bouton ne fait pas — le Datencenter repart de zéro. Elle dit maintenant ce qui est vrai. */}
+            <p className="amp-satz" data-anker="auditmappe.paket.hinweis">{tt("Das Nachweis-Paket entsteht im Datencenter. Umfang und Lücken dieser Mappe werden dorthin noch nicht mitgegeben: dort wird das Paket neu zusammengestellt, und die Lücken oben gehören dazu.")}</p>
             {onGehZu
               ? <button type="button" className="amp-btn" data-anker="auditmappe.paket.datencenter"
                 onClick={() => onGehZu("datencenter")}>{tt("Zum Datencenter")}</button>
