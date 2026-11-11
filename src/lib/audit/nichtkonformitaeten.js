@@ -733,7 +733,7 @@ const _nkRoh = {
           id: `nk-massnahme:${n.id}:${m.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
           titel: "Maßnahme eingetragen",
           text: `${n.titel} · ${a === "korrektur" ? "Korrektur" : "Vorbeugung"}`
-            + ` · ${m.verantwortlich} · ${m.frist}`,
+            + ` · ${m.verantwortlich} · ${String(m.frist || "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1")}`,   // P027-2 (11.11.2026) : la Frist se lit « 04.11.2026 » dans l'avis ; la date rangée reste ISO
           ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
