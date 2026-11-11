@@ -4,7 +4,7 @@
 //  solution — chaque cas ouvert jusqu'à une DÉCISION humaine, tracée.
 // ============================================================
 import { tt } from "../../../i18n.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { fgProblemRepository } from "../repository.js";
+import { fgProblemRepository } from "../repository.js"; import { tagDe } from "../fgTueren1111.js";   // rev 11.11 : la date lue en allemand
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
@@ -71,7 +71,7 @@ export default function FgProbleme({ probleme = [], fahrgemeinschaften = [], toa
             <div key={p.id} className="drow" data-anker="einsatzleiter-fg-fahrer-fehlt" data-id={p.id}>
               <span className="w150 dchip"><span className="wchip red">{tt(TYP_WORT[p.typ] || p.typ)}</span></span>
               <span className="grow">{p.text}
-                {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {fg.datum}</span> : null}</span>
+                {fg ? <span className="fns drow-sub">🚗 {fg.baustelle} {tt("am")} {tagDe(fg.datum)}</span> : null}</span>
               {/* BUGS-947 S131-7 : « klären » n avait AUCUN controle de droit,
                   alors que « wieder öffnen » en avait un. Clarifier un cas est
                   une ecriture, et la porte `fgProblemRepository` la refuse deja

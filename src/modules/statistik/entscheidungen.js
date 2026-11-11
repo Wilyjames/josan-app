@@ -158,7 +158,7 @@ const _entscheidungen = {
     // ============================================================
     const ruf = clean(clientRequestId) || null;
     const schon = ruf && (e.verlauf || []).find((x) => x && x.clientRequestId === ruf);
-    if (schon) return e;
+    if (schon || (e.status === status && !clean(notiz))) return e;   // mod-statistik 5 (11.11.2026) : le Cockpit appelle cette porte sans clé — un double tap sur « → In Prüfung » n'écrit plus deux fois le même pas
     const neu = { ...e, status,
       verlauf: [...(e.verlauf || []), { status, ts: new Date().toISOString(),
         von: akteur || null, notiz: clean(notiz) || null, clientRequestId: ruf }] };

@@ -24,7 +24,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fairness, variantenVergleich, wasWaereWenn, stundenText } from "../../../lib/planung/wochenLots.js";
 import { offenText } from "../../../lib/planung/wochenVorschlag.js";
-import { STRATEGIE_LABEL } from "../logic.js";
+import { STRATEGIE_LABEL } from "../logic.js"; import { medizinVorab } from "../../verwaltung/medizinUrteil.js";   // 11.11 (audit F13) : comme PlanungsPanel — on juge APRÈS le oui / non médical du serveur
 
 export default function PlanungsVergleich({ week = null, ctxFuer = null, gewichte = null, vorschlag = null, tagText = (x) => x }) {
   const wochenTag = week ? week.tag : null;
@@ -48,7 +48,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
           <h4 className="pa2-block-t">{tt("Zwei Varianten nebeneinander")}</h4>
           <button type="button" className="pa2-btn" data-anker="planung.varianten-vergleichen" disabled={!lesbar}
             title={lesbar ? tt("Zwei Entwürfe rechnen und vergleichen — nichts wird eingetragen.") : tt("Der Plan ist noch nicht gelesen.")}
-            onClick={() => setVergleich({ tag: wochenTag, r: variantenVergleich({ week, ctxFuer }) })}>
+            onClick={async () => { const r = await medizinVorab(() => variantenVergleich({ week, ctxFuer })); setVergleich({ tag: wochenTag, r }); }}>
             {tt("Varianten vergleichen")}</button>
         </div>
         {!v ? <p className="pa2-stumm">{tt("Noch nicht gerechnet.")}</p>
@@ -126,7 +126,7 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
             </JosanWahl>
             <button type="button" className="pa2-btn" data-anker="planung.wenn-rechnen" disabled={!lesbar || !ohne}
               title={!ohne ? tt("Zuerst eine Person wählen.") : tt("Nichts wird eingetragen: gezeigt wird nur, wer ihre Posten übernehmen könnte.")}
-              onClick={() => setWenn({ tag: wochenTag, r: wasWaereWenn({ week, ctxFuer, gewichte, ohne }) })}>
+              onClick={async () => { const r = await medizinVorab(() => wasWaereWenn({ week, ctxFuer, gewichte, ohne })); setWenn({ tag: wochenTag, r }); }}>
               {tt("Durchrechnen")}</button>
           </div>
         ) : <p className="pa2-stumm">{tt("In dieser Woche ist niemand eingeplant.")}</p>}
