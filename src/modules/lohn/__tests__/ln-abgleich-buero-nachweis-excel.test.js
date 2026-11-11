@@ -1,4 +1,4 @@
-/* global process, Buffer */
+// globals node : déclarés par eslint.config.js (train 31)
 // ============================================================
 //  04.11.2026 · LN-ABGLEICH (Entscheid 6) — DER NACHWEIS BÜRO, EXCEL, AUF DER VORLAGE DER FIRMA.
 //
