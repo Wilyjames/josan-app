@@ -95,7 +95,7 @@ async function schonSo(key, felder) {
     if (a !== b) return null;
   }
   return { ln, rec };
-}
+} /** REV-LN 1111 · P062-1 — deux onglets : la décision stockée (accepté/refusé) que l'écran n'a PAS vue (autre état ou autre Prüfung) arrête le geste, rien n'est écrit. */ const LN_ENTSCHIEDEN_ST = ["geprueft", "whatsapp", "excel", "abgelehnt"]; async function inzwischenEntschieden(key, rec) { const g = ((await sGet(LN_KEY, {})) || {})[key] || null; if (!g || !LN_ENTSCHIEDEN_ST.includes(g.st)) return; if (String(g.st) === String((rec && rec.st) || "") && String(g.pruefTs || "") === String((rec && rec.pruefTs) || "")) return; throw new Error(ttFor("de", "Inzwischen entschieden — bitte die Ansicht neu laden")); }
 
 async function setRec(key, rec) {
   const ln = await sGet(LN_KEY, {});
@@ -330,7 +330,7 @@ const _lnManagementRepositoryRoh = {
     if (schonGeprueft) return { ln: schonGeprueft.ln, rec: schonGeprueft.rec };
     // BUGS-947 S159-1 : accepter pose le haken et rend le chantier facturable.
     // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → noté.
-    const lz = await lnLohnMonatFuer(monat, key); /* keine Lohnwirkung, plus de refus */ const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6 : le Sakra a redéposé pendant la Prüfung — on ne juge pas une pièce que l'écran n'a pas montrée
+    const lz = await lnLohnMonatFuer(monat, key); /* keine Lohnwirkung, plus de refus */ await inzwischenEntschieden(key, rec); const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6 : le Sakra a redéposé pendant la Prüfung — on ne juge pas une pièce que l'écran n'a pas montrée
     if (tablesAktiv())
       await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: true }).catch((e) => console.error("[ln-mgmt] RPC", e));
     const neuRec = {
@@ -509,7 +509,7 @@ const _lnManagementRepositoryRoh = {
     const veraltet = !!schonAbgelehnt
       && (((rec && rec.anzahlAblehnungen) || 0)
         < ((schonAbgelehnt.rec || {}).anzahlAblehnungen || 0));
-    if (veraltet) return { ln: schonAbgelehnt.ln, rec: schonAbgelehnt.rec, eskalation: false }; const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6
+    if (veraltet) return { ln: schonAbgelehnt.ln, rec: schonAbgelehnt.rec, eskalation: false }; await inzwischenEntschieden(key, rec); const jetztDa = (await sGet(LN_KEY, {}))[key]; if (jetztDa && rec && jetztDa.fileId && rec.fileId && jetztDa.fileId !== rec.fileId) throw new Error(ttFor("de", "Der Nachweis wurde inzwischen ersetzt — bitte die Ansicht neu laden"));   // MOD-LN 1111 · 6
     if (tablesAktiv())
       await rpcPruefen({ lnId: await lnIdFuer(key, rec), akzeptiert: false, grundId, note }).catch((e) => console.error("[ln-mgmt] RPC", e));
     // ------------------------------------------------------------

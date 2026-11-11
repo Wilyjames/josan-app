@@ -339,23 +339,31 @@ describe("R02 · A14 — le poids : cent Nachweise dans une semaine", () => {
 //  §IV — LE TRANSVERSAL DU LIEU
 // ============================================================
 describe("R02 · transversal — CONCURRENCE", () => {
-  it("DEUX CONTROLEURS sur le meme Nachweis : la derniere decision fait foi, et les deux sont au journal", async () => {
+  it("DEUX CONTROLEURS sur le meme Nachweis : la PREMIERE decision ecrite fait foi, la seconde est REFUSEE a voix haute", async () => {
+    // REV-LN 1111 · P062-1 (parcours 062, réécrit aussi strict) : avant, la seconde
+    // décision ÉCRASAIT la première en silence (le Sakra recevait un refus pour un
+    // LN accepté). Désormais la seconde main reçoit « Inzwischen entschieden » et
+    // rien n'est écrit pour elle ; la reprise passe par « Entscheidung zurücknehmen ».
     await lnRepository.einreichen({ key: K(0), fileId: "f1", wer: "Ben", baustelle: "Kaiserslautern Hbf" });
     const ln0 = await lnRepository.list();
     // Les deux partent de la MEME photo du magasin — c est la definition du conflit.
-    await Promise.all([
+    const res = await Promise.allSettled([
       lnManagementRepository.akzeptieren({ key: K(0), rec: ln0[K(0)], akteur: "Dora", baustelle: "Kaiserslautern Hbf", wer: "Ben" }),
       lnManagementRepository.ablehnen({ key: K(0), rec: ln0[K(0)], grundId: "unleserlich", akteur: "Emil", baustelle: "Kaiserslautern Hbf", wer: "Ben" }),
     ]);
+    const abgelehnt = res.filter((x) => x.status === "rejected");
+    expect(abgelehnt, "exactement une des deux mains est arretee").toHaveLength(1);
+    expect(String(abgelehnt[0].reason && abgelehnt[0].reason.message)).toMatch(/Inzwischen entschieden/);
     const ln = await lnRepository.list();
     // Un seul enregistrement, coherent : pas de melange des deux decisions.
     expect(Object.keys(ln)).toEqual([K(0)]);
-    expect(["geprueft", "abgelehnt"]).toContain(ln[K(0)].st);
-    if (ln[K(0)].st === "geprueft") expect(ln[K(0)].pruefer).toBe("Dora");
+    const gewinner = res[0].status === "fulfilled" ? "geprueft" : "abgelehnt";
+    expect(ln[K(0)].st).toBe(gewinner);
+    if (gewinner === "geprueft") expect(ln[K(0)].pruefer).toBe("Dora");
     else { expect(ln[K(0)].pruefer).toBe("Emil"); expect(ln[K(0)].motiv).toBeTruthy(); }
-    // Les DEUX mains sont nommees au journal : personne ne disparait.
+    // Le journal ne porte QUE la decision ecrite : il dit ce qui est.
     const v = await verlaufListe("ln");
-    expect(v.filter((x) => ["ln_akzeptiert", "ln_abgelehnt"].includes(x.aktion))).toHaveLength(2);
+    expect(v.filter((x) => ["ln_akzeptiert", "ln_abgelehnt"].includes(x.aktion))).toHaveLength(1);
   });
 
   it("UN UPLOAD PENDANT UN REFUS : les deux ecritures se suivent, aucune n est perdue", async () => {
