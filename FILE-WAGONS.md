@@ -179,3 +179,54 @@ u-roles-2 86fd6acd54 se fond AVEC rev-koordination 70719f19d1 (merge-tree 0 sur 
 
 ## 10. VERDICTS écrits sur le bus (04:01Z–04:06Z, sur décision de A relayée par le chef)
 lot-g → M1 (porteur à désigner) · lot-h → M1.lot-h · lot-c → M1.lot-c · lot-l → M1.lot-l1 et M1.lot-l2 · rev-dispoteam → M1.t-dispoteam · rev-mateam → M1.t-mateam · copies → M1.chef-lots (porteur de lot-m en cas de conflit).
+
+## 11. TROISIÈME RELÈVE (11.11 08:47Z–09:00Z, session neuve A.file) — mesuré contre `a/train-31-assemblage-1111` **@34e8c84881**
+
+La tête d'assemblage a bougé pendant l'arrêt : `fa8b2118d7` **+1 = `34e8c84881`** « train 31 : lot-h EXCLU (revert -m 1 de 82abeeead9) ; migration 301000 sort avec (manifest et NACH_32) ». Tout ce qui suit est mesuré contre `34e8c84881`, pas contre `8429f3f0c2` ni `fa8b2118d7`. Cela règle au passage le point « À VÉRIFIER » du §8 : lot-h n'est plus dans l'assemblage.
+
+| wagon | hash rendu | derrière/devant | merge-tree | conflits nommés | fichiers (hors .md) | migrations neuves | sensibles | état |
+|---|---|---|---|---|---|---|---|---|
+| a/q-liens-1111 | b9d4108bae | 461/2 | 1 | `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json`[CONTENU] | 11 (10) | — | — | **PRÊT** (conflit = artefact fabriqué) |
+| a/u-styles-1111 n°3 | 1e4d7609cf | 455/8 | 0 | — | 13 (12) | — | styles.js 1+/1- | **ROUGE** (2 bancs rouges ; ce n'est pas le correctif `anywhere`) |
+| a/u-styles-hotfix-1111 n°2 | 1ec0d6070a | 461/2 | 0 | — | 5 (5) | — | styles.js 1+/1- | **PRÊT** — EXPRESS 30b |
+| a/l-horsligne-1111 | 854eb12723 | 461/7 | 0 | — | 9 (8) | — | — | **PRÊT** |
+| a/l-woche-1111 v2 | 0fe9295e0b | 461/5 | 0 | — | 6 (5) | — | — | **PRÊT** |
+| a/l-p028-1111 v2 | a44c494be4 | 461/2 | 0 | — | 11 (10) | — | — | **PRÊT** |
+| a/l-pdf-1111 v3 | cfd587c369 | 461/3 | 0 | — | 19 (18) | — | — | **PRÊT** |
+| a/l-f47-1111 | d886b7a49e | 461/4 | 0 | — | 5 (4) | — | — | **PRÊT** |
+| a/l-revue-b-1111 lot 1 | 4f79a88806 | 461/8 | 0 | — | 14 (13) | — | — | **PRÊT** |
+| a/fix-lib-3-1111 | e1312d8957 | 455/4 | 0 | — (voir ci-dessous) | 41 (36) | — | — | **CONFLIT SILENCIEUX** : 12 chemins à forcer côté train |
+| a/u-roles-2-1111 | 86fd6acd54 | 461/3 | 0 | — | 4 (3) | — | roles.js 1+/1- (texte) | **PRÊT**, avec rev-koordination |
+| a/rev-koordination-1111 | 70719f19d1 | 933/2 | 0 | — | 4 (3) | — | — | **PRÊT**, avec u-roles-2 |
+| m2/s-realtime-1111 | 0f0abbcc77 | 461/4 | 0 | — | 5 (3) | 426000 | — | **PROPRE**, attend le mot de A |
+| m2/s-index-1111 | c73efe93d0 | 461/3 | 0 | — | 10 (8) | 425000 425100 425200 | — | **PROPRE**, attend le mot de A |
+| m2/s-komm-1111 | 32b85295b7 | 461/8 | 0 | — | 25 (18) | 423000 423010 423020 423030 423100 423110 423120 423200 423210 423300 | — | **PROPRE**, attend le mot de A |
+
+Contrôles communs : 0 migration posée modifiée ou supprimée · 0 collision de numéro avec le train · 0 `DELETE` dans les 14 fichiers SQL · 0 fichier interdit (filtre resserré, voir plus bas).
+
+### Ce que ces mesures ont trouvé, et qui n'était pas su
+1. **q-liens b9d4108bae — le format compact est bien là.** `liens-format.mjs` pose `FORMAT = "liens-lauf-4/2"` ; le fichier rendu passe de **59 790 286 o à 7 854 449 o (−86,9 %)**. Le conflit ne porte que sur l'artefact fabriqué `LIENS-LAUF-4.json`, que la chaîne refabrique juste après : n'importe quel côté convient pour ce seul fichier, et la chaîne écrira alors la forme 2. Les lecteurs restent compatibles en arrière (`dekodieren` rend l'objet tel quel si la clef `format` manque, liens-format.mjs:104).
+2. **u-styles n°3 n'est PAS le correctif `overflow-wrap:anywhere` ; il en AJOUTE un.** Compte relevé : `src/styles/**` → candidate 7, train 7, u-styles n°2 **8**, n°3 **8**. L'ajout est `src/styles/refonte/maapp.js:197` (`.mx-txt{overflow-wrap:anywhere}`), une règle qui porte des mots — ce que l'ordre du 13.09 interdit et que garde `v10.ein-wort-bricht-nicht-in-der-mitte.test.js`. Son propre rapport le dit : « Correctif « anywhere » NON POSÉ ». Deuxième rouge : `verw-f-01-champs-sous-16px-telephone.test.js` est « ROUGE VOULU » mais **sans le suffixe `.rouge`** → il compte à la porte. Les 2 règles interdites de `styles.js` (:871, :2805) sont à 24 des deux côtés : **déjà dans le train** par a/fix-styles @8886bbb4b0 — dette du train, pas d'u-styles seul. Et le document `PATCHS-STYLES/FIX-STYLES-ANYWHERE.md` que son rapport désigne **n'existe pas** sur origin/a/u-styles-prep-1111 @7e4727c506.
+   → **Correction de ma file : le §9 classait u-styles n°2 @1777a975dd PRÊT. C'est faux** : il porte déjà cet `anywhere`. Ni n°2 ni n°3 ne sont dans l'assemblage (non-ancêtres de 34e8c84881) : rien à éjecter, mais le §9 est erroné sur cette ligne.
+3. **fix-lib-3 e1312d8957 : merge-tree propre, et c'est le danger.** Ses fichiers fabriqués sont restés à l'état de la candidate alors que le train les a refabriqués (8429f3f0c2). Relevé blob par blob :
+
+   | fichier | candidate 2a8b95bc09 | base de fusion e787c03a98 | fix-lib-3 | train 34e8c84881 |
+   |---|---|---|---|---|
+   | LIENS-LAUF-4.json | 1358c278 | c715d70f | **1358c278** | fa674310 |
+   | JOUBAR-TABELLE.json | ac0d9834 | f251ca0e | **ac0d9834** | bf4aeccf |
+   | src/diagnose/gate-sweep.json | adebc2ba | 16b21478 | **adebc2ba** | ab11bb70 |
+   | drehbuch/2026-11-26.kontrolle.json | 75e27ba9 | adb2f4b4 | **75e27ba9** | fdba4fd4 |
+   | drehbuch/2026-12-03.kontrolle.json | c41ea2c6 | ca785f37 | **c41ea2c6** | 680ef481 |
+   | supabase/baseline/manifest-abweichungen.json | c07e02c9 | e0379b5d | **c07e02c9** | b5d84602 |
+
+   Le blob du wagon est chaque fois exactement celui de la candidate : un retour en arrière, pas un travail. Fondu tel quel, le train perd ses artefacts, **sans conflit donc sans alarme**. Et 10 de ces chemins sont ceux que le §7 interdit de prendre (8 `drehbuch/*.kontrolle.json`, `JOUBAR-TABELLE.json`, `src/diagnose/gate-sweep.json`). Son code (entscheidungen.js, globalSuche.js, konsequenzen.js, statistik/repository.js, kontrollen.mjs + 7 bancs + 4 docs) est prêt.
+4. **u-roles-2 + rev-koordination : la raison de « ensemble », trouvée.** Le banc `r6-koordination-ein-rollenname-je-entscheid.test.js` arrive avec **u-roles-2** et importe `src/modules/koordination/logic.js` (`berichtAnlageNachgereichtNotifs`, `berichtGemeldetNotifs`) ; **rev-koordination** est le wagon qui récrit `berichtAnlageNachgereichtNotifs` (logic.js:1572) pour supprimer le nom de rôle. C'est donc le banc d'u-roles-2 qui prouve rev-koordination : u-roles-2 seul ferait rougir r6, rev-koordination seul partirait sans son banc. Paire mesurée : merge-tree propre. Ni l'un ni l'autre ne contient `63286234f1`. `roles.js` 1+/1- = une ligne de texte (`KEIN_PROFIL_TEXT`), aucun droit, aucune paie → pas d'interrupteur requis. rev-koordination, qui RETIRE une possibilité, est bien derrière un interrupteur **AUS par défaut** (runbook `koordination-loeschen-nur-poseur.md`).
+5. **Serveur M2 : 14 migrations, dont 4 à interrupteur.** 423030, 423110, 423120, 423210 retirent de la lecture (§5) → AUS à la pose. 426000 et 425100 touchent `app_config`. 423000 est une mesure de lenteur (3 000 messages 538 ms → 10 ms).
+6. **S-KOMM-01 (fuite) : le correctif n'est pas arrivé.** s-komm ne porte que la preuve et le routage : banc `rouge-s-komm-01-…` en `describe.runIf(ROUGE)` (ne tourne que sous `M2_ROUGE=1`, donc pas de rouge à la porte), rapport « fuite · ROUTÉE · M2.s-chantier ». Vérifié chez le propriétaire : **origin/m2/s-chantier-1111 @07360ea59f n'apporte aucune migration**. La faute : `20260912160000_…:880-885`, policy `sakra_kanal_nachrichten_select`, `e.nachricht_id = id` où `id` est capturé par `e.id` → un message adressé à UN Mitarbeiter est lisible par TOUS. Deux contraintes pour qui la corrigera : le §7 interdit de récrire la migration posée (il faut une migration neuve), et la correction réduit ce qu'un Mitarbeiter lit → §5, interrupteur AUS.
+7. **Express 30b @1ec0d6070a** (remplace 6d5f61e32d) : PROPRE, 2 correctifs (team.js:1161 « Für meine Abteilung übernehmen » aligné ; styles.js:12680 cale `.mobbar-platz` retirée en plein écran). `styles.js` 1+/1-, **0 `anywhere` ajouté**. Chaîne vérifiée : train + hotfix puis u-styles n°3 = propre.
+
+### Correction d'outil
+Mon filtre de fichiers interdits prenait `neu-laden-ohne-netzbeweis.test.js` (l-horsligne) pour un fichier BEWEIS, sur la chaîne « beweis » dans « netzbeweis » (preuve de réseau). Filtre resserré aux chemins réels (`(^|/)BEWEIS-…`, `(^|/)drehbuch`, `(^|/)JOUBAR`, `gate-sweep`, …) ; les trois wagons lib recontrôlés : 0 interdit.
+
+### Ordre proposé, sur la tête @34e8c84881
+`u-styles-hotfix 1ec0d6070a` (express) → `q-liens b9d4108bae` (premier, il porte le format) → `l-horsligne` · `l-woche` · `l-p028` · `l-pdf` · `l-f47` · `l-revue-b` (ordre libre, aucun fichier commun) → `u-roles-2 + rev-koordination` (même fusion). Hors train tant que rien n'est fait : `u-styles n°3` (rouge), `fix-lib-3` (12 chemins à forcer), les 3 serveurs M2 (attendent le mot de A).
