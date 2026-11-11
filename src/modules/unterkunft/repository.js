@@ -1252,7 +1252,7 @@ const _zuordnungen = {
     for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_zuordnung_geaendert", prioritaet: "info",
         titel: `Unterkunft zugeordnet: ${z.baustelle}`,
-        text: `${z.geplant} Mitarbeiter geplant, ${z.von} → ${z.bis || "offen"}.`,
+        text: `${z.geplant} Mitarbeiter geplant, ${String(z.von || "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1")} → ${z.bis ? String(z.bis).replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1") : "offen"}.`,   // P027-2
         ziel: { view: "unterkunft" } });
     return z;
   },
@@ -2203,9 +2203,9 @@ const _entscheidungen = {
       an: "dispo:" + drole, typ: "unterkunft_entscheidung",
         prioritaet: "info", id: "uk-entscheidung:" + e.id + ":" + drole,
         titel: `Unterkunft-Entscheidung: ${e.baustelle}`,
-        text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${e.wahl}`
+        text: `${e.mitarbeiterName || e.mitarbeiterId || "?"} — ${({ unterkunft: "Unterkunft", fahrt: "Fahrt", offen: "offen" })[e.wahl] || e.wahl}`   // P027-2
           + (e.kostenEuro == null ? "" : `, ${euro(e.kostenEuro)}`)
-          + `, ab ${e.von}. Entschieden von ${e.entschiedenVon}.`,
+          + `, ab ${String(e.von || "").replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$3.$2.$1")}. Entschieden von ${e.entschiedenVon}.`,
         ziel: { view: "unterkunft" } })));
     return e;
   },
