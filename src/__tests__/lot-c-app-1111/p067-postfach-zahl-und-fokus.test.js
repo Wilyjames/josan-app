@@ -43,3 +43,16 @@ describe("LOT C · P067-2 — la cible de la cloche arrive à l'écran Team", ()
     expect(gesetzt).toEqual([null]);
   });
 });
+describe("LOT C · P067-3 — la ligne « Nachrichten » de la Lage ouvre là où le compte se lit", () => {
+  it("chaque appel de dispoErledigen passe ungelesenView : Team s'il y a du Postfach non lu, sinon comme avant", async () => {
+    const { dispoErledigen } = await import("../../lib/smart/startTag.js");
+    const stuecke = APP.flatMap((l) => [...l.matchAll(/ungelesen:unread,(ungelesenView:[^,]*),/g)].map((m) => m[1]));
+    expect(stuecke.length).toBe(APP.join("\n").split("dispoErledigen({").length - 1);
+    expect(stuecke.length).toBeGreaterThan(0);
+    for (const st of stuecke) {
+      const tuer = (postUngelesen) => dispoErledigen({ ungelesen: 1, ...ausfuehren(`return ({${st}});`, { postUngelesen }) }).find((r) => r.id === "msgs").view;
+      expect(tuer(1)).toBe("showroom");
+      expect(tuer(0)).toBe("msgs");
+    }
+  });
+});

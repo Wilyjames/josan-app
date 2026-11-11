@@ -5680,7 +5680,7 @@ function Dispo(props){
           livre des ordres. Les sources que la coque ne lit pas encore (chaînes,
           variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
           gemessen » et le mot de ce qui manque, jamais zéro. */}
-      <ZentraleBand view={view} nav={NAV} go={go}/>{view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,erlaubt:allow,handeln:allow.filter(v=>v==="unbest"?darfSchreiben("bestaetigung",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v==="antr"?darfSchreiben("antraege",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}
+      <ZentraleBand view={view} nav={NAV} go={go}/>{view==="lage"&&<MinutenTakt render={()=><div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date()}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,ungelesenView:postUngelesen?"showroom":null,/* P067-3 : la porte suit la source du compte */erlaubt:allow,handeln:allow.filter(v=>v==="unbest"?darfSchreiben("bestaetigung",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v==="antr"?darfSchreiben("antraege",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}
         lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,
             // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.
@@ -14010,7 +14010,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
     l.zusaetze=z;L[id]=l;await setStammdaten({...sd,loehne:L});}});};
   // Cahier §6 + Wortlaut 37 : le Zusatz se règle PAR CODE, dans l'app.
   const setZusatz=(code,v)=>{if(lohnSperre)return;const Z={...(sd.funktionsZusaetze||{})};
-    if(v==="")delete Z[code];else Z[code]=+v;
+    if(v==="")delete Z[code];else{if(!(Number.isFinite(+v)&&+v>=0)){frage({titel:tt("Zusatz nicht gespeichert"),text:tt("Ein Stundensatz ist nie negativ"),okLabel:tt("OK")});return;}Z[code]=+v;}   // P059-3 : même refus que la table des Stundenlöhne (konditionen.js) — rien n est écrit
     setStammdaten({...sd,funktionsZusaetze:Z});};
   // Bloc 2.2/2.5 : Vertragsart et Lohnsteuerklasse — par Mitarbeiter, dans l'app.
   const setMa=(id,patch)=>{if(lohnSperre)return;setStammdaten({...sd,
@@ -14019,7 +14019,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
   // Monatsstunden je Vertragsart sind nur DEFAULTS ; leer = Katalogwert,
   // das AZK-Soll folgt sofort der Einstellung.
   const setVolumen=(id,v)=>{if(lohnSperre)return;const V={...(sd.vertragStunden||{})};
-    if(v==="")delete V[id];else V[id]=+v;
+    if(v==="")delete V[id];else{if(!(+v>0))return;V[id]=+v;}   // P059-4 : le calcul exige > 0 (lib/vertrag.js) — un volume ≤ 0 ne s écrit pas, le champ reprend la valeur du magasin
     setStammdaten({...sd,vertragStunden:V});};
   const volumenVon=(v)=>{const e=+((sd.vertragStunden||{})[v.id]);
     return Number.isFinite(e)&&e>0?e:null;};
@@ -19018,7 +19018,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               <td><span className="fns">{tt("Nachweis (fest)")}</span></td><td/></tr>))}
           {((sd.funktionen)||[]).map((f,i,arr)=>{
             const gueltig=!!eigeneFunktionPruefen(f);
-            const kollision=EINGEBAUTE_CODES.includes(String(f.code||"").trim());
+            const kollision=EINGEBAUTE_CODES.includes(String(f.code||"").trim())||arr.findIndex(x=>String(x.code||"").trim()===String(f.code||"").trim())<i;   // P099-04 : un code déjà pris par une ligne d avant se dit aussi
             const schreib=(nf)=>{const nr=arr.map((x,j)=>j===i?nf:x);
               setStammdaten({...sd,funktionen:nr});setEigeneFunktionen(nr);
               // La trace part UNE fois : quand la ligne devient effective, pas à
