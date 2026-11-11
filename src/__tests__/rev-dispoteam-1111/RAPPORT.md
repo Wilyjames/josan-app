@@ -1,3 +1,14 @@
+# ÉTAT POUR PASSATION (11.11.2026, ~01:20)
+- **Où je m'arrête** : tous les envois traités (audit d0a79ea8ac fusionné et relu ; rev-chat @61524bbb84 fusionné ; H1-H3 ; B2/B5/B8/B13 ;
+  banc de temps ① (cause trouvée, corrigée) ; parcours 077, 067, 085, 087, 097, 057 dans le périmètre). Aucun WIP non poussé.
+- **Prochaine étape** : (1) refaire `git fetch origin a/mod-dispoteam-1111` et relire tout commit après d0a79ea8ac ; (2) Lot C (App.jsx) :
+  App.jsx:6139 passer `fokusKonvId={chatZiel} onFokusVerbraucht={()=>setChatZiel(null)}` à TeamChat ; App.jsx:4335 ajouter
+  `usePostfachUngelesen(drole, lesId)` (src/modules/dispoteam/komm/postfachZahl.js) — puis rejouer les cas P067-2/P067-3/P057-1 des
+  branches de parcours ; (3) Wilfrid : bascule `komm:antraege_ansicht` (docs/schalter/komm-antraege-ansicht.md).
+- **Derniers bancs (codes nus)** : vitest src/modules/dispoteam + src/__tests__/mod-dispoteam-1111 + src/__tests__/rev-dispoteam-1111 +
+  v10.ladewache-echter-geste + ma-chat-sprache-ui + src/__tests__/rev-chat-1111, --maxWorkers=4 → 0 (122 fichiers, 756 tests) ;
+  npx eslint (fichiers touchés) → 0 ; vite build → 0 (dist/assets 133) ; numstat App.jsx/styles.js/roles.js vide.
+
 # Revue dispoteam (11.11.2026) — a/rev-dispoteam-1111
 
 Base : claude/coord-trains-27-28-pamhni ; audit fusionné : a/mod-dispoteam-1111 @d0a79ea8ac (mod-dispoteam 1 à 18).
