@@ -15,6 +15,7 @@ import TeamChat from "../../../modules/dispoteam/components/TeamChat.jsx";
 import { setDemo, sSet, sGet } from "../../../lib/storage.js";
 import { NACHRICHTEN_KEY } from "../../../modules/dispoteam/logic.js";
 import { gruppeLaden } from "../../../modules/dispoteam/gruppeSpeicher.js";
+import { anschlaegeRepository } from "../../../modules/anschlaege/repository.js";
 
 setDemo(true);   // KEIN Netz
 
@@ -27,13 +28,16 @@ const ICH = { email: TL.email, name: TL.name, drole: "teamleiter", kontoId: TL.i
 const dm = (id, von, an, text, ts, extra = {}) => ({ id, from: von.email, fromId: von.id, fromName: von.name, to: [an.email], toIds: [an.id], text, ts, readBy: [von.id, von.email], ...extra });
 const msgs0 = [dm("d1", EL, TL, "Kannst du morgen früher kommen?", vor(30), { readBy: [EL.id, EL.email, TL.id, TL.email] })];
 
-window.__bank = { toasts: [] };
+// P027-6 : ?brett=1 — App reicht brettProps (Leser und Rechte) ; ?brett=0 — App reicht sie (noch) nicht. Beide Male hängt ein Aushang am Brett.
+const BRETT = new URLSearchParams(window.location.search).get("brett");
+const brettProps = BRETT === "1" ? { leser: { istDispo: true, drole: "teamleiter", id: "d:" + TL.email, name: TL.name }, darfVerwalten: false, gesamtMitarbeiter: 0, toast: () => {}, empfaengerQuellen: null } : null;
+window.__bank = { toasts: [], go: [] };
 function Buehne() {
   const [liste, setListe] = useState(msgs0);
   window.__bank.liste = liste;
   window.__bank.elDm = async (id, text) => { const l = [...window.__bank.liste, dm(id, EL, TL, text, new Date().toISOString())]; window.__bank.liste = l; await sSet(NACHRICHTEN_KEY, l); setListe(l); };
   return <TeamChat account={{ email: TL.email, id: TL.id }} drole="teamleiter" dispoProfiles={profile} dispoMsgs={liste} onListe={setListe}
-    toast={(t, art) => window.__bank.toasts.push((art || "") + ":" + t)} go={() => true} data={{ stammdaten: { mitarbeiter: [] } }} antraege={[]} />;
+    toast={(t, art) => window.__bank.toasts.push((art || "") + ":" + t)} go={(v) => { window.__bank.go.push(v); return true; }} data={{ stammdaten: { mitarbeiter: [] } }} antraege={[]} brettProps={brettProps} />;
 }
 const s = document.createElement("style");
 s.textContent = css;
@@ -42,6 +46,7 @@ await sSet(NACHRICHTEN_KEY, msgs0);
 await sSet("demo:dispogruppe", { stumm: {}, reaktionen: [], nachrichten: [{ id: "g1", von: EL.id, ts: vor(20), inhalt: { text: "Morgen 7 Uhr an Tor 3." } }],
   vermerke: [{ n: "g1", p: EL.id, z: vor(20), g: vor(20) }, { n: "g1", p: TL.id, z: vor(19), g: vor(18) }] });
 await gruppeLaden(ICH, profile);
+if (BRETT != null) await anschlaegeRepository.erstellen({ titel: "Betriebsversammlung am Freitag", text: "Um 15:00 Uhr findet unsere Betriebsversammlung in Halle 1 statt.", zielgruppe: "alle", gueltigBis: null, von: "Egon Einsatz", vonRolle: "einsatzleiter" });
 // Un message de l'Einsatzleiter arrive dans « Ganzes Team » (comme gruppeNeu du banc Dispo-Team).
 window.__bank.elGruppe = async (id, text) => {
   const d = await sGet("demo:dispogruppe", null), t = new Date().toISOString();
