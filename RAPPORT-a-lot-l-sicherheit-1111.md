@@ -60,7 +60,16 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
   Bancs PGlite, TOUS (670 fichiers *pglite*) sur 2955375f3d, BANK_TMP neuf : code 1 — 21 fichiers / 28 tests rouges ; rejoués seuls sur le
   lot L : les mêmes 21 ; rejoués sur le train 32a SEUL @3ec56f5625 : les MÊMES 21 fichiers, les MÊMES 28 échecs → 0 rouge propre au lot L
   (préexistants du 32a : comptes de politiques des miroirs *_kv_eintraege, plans de requête, empreintes, bornes de temps).
-  Tranche 6/6 + build : en cours.
+- 15:4xZ — FAUTE DE MA FUSION (signalée par A.chef-train, bus eih8) : 2955375f3d avait repris les versions L ENTIÈRES de
+  supabase/functions/admin-accounts et notify, ce qui écrasait s-edge v15 / v11 (en prod ; m2-s-edge rouge, fuite geheim_detail revenue).
+  Corrigé (f55e4fc5dd) : fichiers EXACTS de la prod + seulement le diff du lot L (admin-accounts : master jugé sur ce que le geste
+  écrit, resetPassword juge le compte de l'e-mail ; notify : drossel par appel + garde glocke_fremde_fest dans la boucle par vagues
+  de v11). Bancs : m2-s-edge/*, tous les bancs lisant functions/notify ou admin-accounts, edge du lot L → 38 fichiers, 435 tests, code 0.
+  Contrôle : hors des fichiers du lot, la branche ne diffère de la prod que par le diff du lot L (DateiVorschau, data-url,
+  zurueck-auf-27-10 + banc, c-eventlog ⑤, w4-reihenfolge, manifeste, les 2 edge).
+- Fusion de l'express 31j (@53678ab554) sans conflit → 9bd6c5fe6f ; merge-tree propre ; vergleich 0. RENDU à A.chef-train (bus bt5a),
+  copie M2 (wuvf).
+  Tranche 6/6 + build : à rejouer sur la tête finale.
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
