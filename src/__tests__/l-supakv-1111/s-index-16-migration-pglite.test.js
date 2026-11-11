@@ -67,7 +67,24 @@ describe("20261111400300 · app_state_praefix_schluessel", () => {
   });
 
   it("le plan prend l'index des motifs (pas de Seq Scan)", async () => {
-    const plan = (await db.query("explain select a.key from public.app_state a where a.key ~>=~ 'backup:' and a.key ~<~ ('backup:' || chr(1114111))")).rows.map((z) => Object.values(z)[0]).join(" ");
-    expect(plan).toMatch(/app_state_key_prefix_idx/);
+    // A.l-zero (11.11.2026) : sur 5 lignes sans statistiques, le Seq Scan EST le bon plan (une page) ; le banc
+    // mesurait l'optimiseur sur une table vide, pas la fonction. Table de taille réelle (20 000 clés hors famille),
+    // ANALYZE, puis le corps de la fonction tel qu'il s'exécute : plan GÉNÉRIQUE, préfixe en paramètre.
+    // Vérifié aussi en vrai Postgres 16 (auto_explain du corps : Bitmap Index Scan on app_state_key_prefix_idx).
+    await db.exec("begin");
+    try {
+      await db.exec(`insert into public.app_state (key, value, version)
+        select 'state:eventlog_tag_s16_' || n, '{}', 1 from generate_series(1, 20000) n on conflict (key) do nothing;
+        analyze public.app_state; set local plan_cache_mode = force_generic_plan`);
+      const plaene = [];
+      plaene.push((await db.query("explain select a.key from public.app_state a where a.key ~>=~ 'backup:' and a.key ~<~ ('backup:' || chr(1114111))")).rows.map((z) => Object.values(z)[0]).join(" "));
+      await db.exec("prepare s16_koerper(text, integer) as select a.key from public.app_state a where $1 is not null and $1 <> '' and a.key ~>=~ $1 and a.key ~<~ ($1 || chr(1114111)) order by a.key limit greatest(coalesce($2, 20000), 0)");
+      plaene.push((await db.query("explain execute s16_koerper('backup:vor_wiederherstellung:g:', 20000)")).rows.map((z) => Object.values(z)[0]).join(" "));
+      await db.exec("deallocate s16_koerper");
+      for (const plan of plaene) {
+        expect(plan).toMatch(/app_state_key_prefix_idx/);
+        expect(plan, "Seq Scan sur app_state").not.toMatch(/Seq Scan on app_state/);
+      }
+    } finally { await db.exec("rollback"); }
   });
 });

@@ -6703,7 +6703,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat {monat} ist geschlossen.",
-    "quelle": "src/modules/lohn/repository.js:469"
+    "quelle": "src/modules/lohn/repository.js:476"
    },
    "lesen": [],
    "kontrollen": [
@@ -6718,7 +6718,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.",
-     "quelle": "src/modules/lohn/repository.js:469"
+     "quelle": "src/modules/lohn/repository.js:476"
     }
    ],
    "deckt": [
@@ -10896,7 +10896,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/lohn/repository.js:469"
+    "quelle": "src/modules/lohn/repository.js:476"
    },
    "lesen": [
     {
@@ -10918,7 +10918,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/lohn/repository.js:469"
+     "quelle": "src/modules/lohn/repository.js:476"
     }
    ],
    "deckt": [
@@ -10970,7 +10970,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/lohn/repository.js:469"
+    "quelle": "src/modules/lohn/repository.js:476"
    },
    "lesen": [
     {
@@ -10992,7 +10992,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/lohn/repository.js:469"
+     "quelle": "src/modules/lohn/repository.js:476"
     }
    ],
    "deckt": [
@@ -11042,7 +11042,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/lohn/repository.js:469"
+    "quelle": "src/modules/lohn/repository.js:476"
    },
    "lesen": [
     {
@@ -11064,7 +11064,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/lohn/repository.js:469"
+     "quelle": "src/modules/lohn/repository.js:476"
     }
    ],
    "deckt": [
@@ -17454,7 +17454,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/lohn/repository.js:469"
+    "quelle": "src/modules/lohn/repository.js:476"
    },
    "lesen": [
     {
@@ -17476,7 +17476,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/lohn/repository.js:469"
+     "quelle": "src/modules/lohn/repository.js:476"
     }
    ],
    "deckt": [
@@ -17523,7 +17523,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-    "quelle": "src/modules/lohn/repository.js:469"
+    "quelle": "src/modules/lohn/repository.js:476"
    },
    "lesen": [
     {
@@ -17545,7 +17545,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Der Monat {monat} ist geschlossen.{} Monat wieder öffnen",
-     "quelle": "src/modules/lohn/repository.js:469"
+     "quelle": "src/modules/lohn/repository.js:476"
     }
    ],
    "deckt": [
@@ -21860,7 +21860,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/repository.js:913"
+    "quelle": "src/modules/lohn/repository.js:937"
    },
    "lesen": [
     {
@@ -21882,7 +21882,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/repository.js:913"
+     "quelle": "src/modules/lohn/repository.js:937"
     }
    ],
    "deckt": [
@@ -21993,7 +21993,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Kondition ist bereits zurückgenommen",
-      "quelle": "src/modules/lohn/repository.js:917"
+      "quelle": "src/modules/lohn/repository.js:941"
      },
      "gelesen": "une seule reprise, une seule ligne lohn_kondition_zurueckgenommen et une seule paire de cloches"
     },
@@ -22180,7 +22180,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Kondition ist bereits zurückgenommen",
-    "quelle": "src/modules/lohn/repository.js:917",
+    "quelle": "src/modules/lohn/repository.js:941",
     "werte": [
      {
       "was": "collision du magasin",
@@ -22220,7 +22220,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Kondition ist bereits zurückgenommen",
-     "quelle": "src/modules/lohn/repository.js:917",
+     "quelle": "src/modules/lohn/repository.js:941",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
