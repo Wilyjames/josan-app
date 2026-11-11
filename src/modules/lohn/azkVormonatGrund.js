@@ -21,6 +21,8 @@
 // ============================================================
 import { azkBrauchtGuthaben } from "./azkAuszahlungRegel.js";
 import { tt } from "../../i18n.js";
+import { lnAbgleichGilt } from "../../lib/lnAbgleich.js";
+import { schalterAn } from "../../data/backendFlag.js";
 
 export const AZK_VORMONAT_GRUND_FEHLT = "Ohne Grund wird der AZK-Vormonat nicht gesetzt (Geldquelle für den bezahlten Abbau).";
 export const AZK_VORMONAT_GRUND_STANDARD = "AZK Vormonat von Hand gesetzt";
@@ -40,7 +42,16 @@ export function azkVormonatAendert(eingabe, handWert = null) {
 
 /** Ist der Hand-Vormonat in diesem Monat eine Geldquelle ? */
 export function azkVormonatIstGeldquelle(sd, monat) {
-  return !!azkBrauchtGuthaben(sd, monat);
+  if (azkBrauchtGuthaben(sd, monat)) return true;
+  // Z1 (c-lohn1, 11.11.2026) : sous la règle Folgemonat (LN-ABGLEICH, défaut 01.09.2026), le Vormonat
+  // posé à la main entre dans le solde dont le Abbau et le Aufbau du Vormonat se PAIENT (nachweis.js,
+  // azkFolgemonat) : c'est une Geldquelle — même porte, même Pflichtgrund. Derrière l'interrupteur
+  // (AUS : comme avant), parce que cela ajoute une question obligatoire à un geste existant.
+  return azkVormonatFolgemonatGrundAn() && !!monat && lnAbgleichGilt(sd, "azkFolgemonatAb", monat);
+}
+export const AZK_VORMONAT_FOLGEMONAT_SCHALTER = "lohn:azk_vormonat_grund_folgemonat";
+function azkVormonatFolgemonatGrundAn() {
+  try { return schalterAn(AZK_VORMONAT_FOLGEMONAT_SCHALTER) === true; } catch { return false; }
 }
 
 /** Braucht diese Eingabe einen Pflichtgrund ? */

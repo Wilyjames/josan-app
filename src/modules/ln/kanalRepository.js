@@ -94,7 +94,7 @@ const _kanalRepositoryRoh = {
       && dateienSchluessel(m) === dateienSchluessel(msg)
       && zielSchluessel(m) === zielSchluessel(msg));
     if (zwilling) return { store, msg: zwilling, doppelt: true };
-    const messages = [...((store && store.messages) || []), msg].slice(-KANAL_MAX);
+    const alle = [...((store && store.messages) || []), msg]; const messages = alle.length > KANAL_MAX ? [...alle.filter((m) => m && m.gepinnt), ...alle.filter((m) => !(m && m.gepinnt)).slice(-KANAL_MAX)] : alle;   // MOD-LN 1111 · 26 : la borne de rétention ne jette jamais une annonce épinglée
     const neu = { ...store, messages };
     await sSet(SAKRA_KANAL_KEY, neu);
     await logEreignis({ domaene: "ln", aktion: msg.typ === "bericht" ? "sakra_bericht" : "sakra_nachricht",

@@ -24,6 +24,8 @@
 /* R5 : « Chat Kraftstoff » (Fuß der Konto-Feuille) bleibt eine Zeile ; die zwei Knöpfe teilen sich die Breite zu gleichen Teilen */
 .maapp .mx-sh-f:has(>.mx-btn[data-a="chatOpen"]){display:grid;grid-template-columns:1fr 1fr}
 .maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]{white-space:nowrap;min-width:0;padding-inline:var(--sp-2)}
+/* HOTFIX 11.11 (Wilfrid, capture 14:33) : seul dans le pied (Anfrage abgelehnt ou sans Beleg ouvert, donc sans « Beleg senden »), « Nachrichten zum Tankbeleg » restait dans UNE des deux colonnes de la grille R5 et son texte sans retour débordait des deux côtés du bouton. Seul, il prend toute la largeur et peut passer à la ligne. */
+.maapp .mx-sh-f>.mx-btn[data-a="chatOpen"]:only-child{grid-column:1/-1;white-space:normal}
 /* FIX-TANK 08.11 : le pied de tkDet (« Nachrichten zum Tankbeleg » + « Beleg senden ») ne tient pas sur deux colonnes sous 1024 px
    (texte de 204 px dans 173 à 390, déborde de 320 à 480) : les deux boutons s'empilent, pleine largeur, l'action d'abord (comme .mx-sh-f.stk) */
 @media (max-width:1023px){.maapp .mx-sh-f:has(>.mx-btn[data-a="tkBeleg"]){display:flex;flex-direction:column-reverse}.maapp .mx-sh-f:has(>.mx-btn[data-a="tkBeleg"])>.mx-btn{width:100%;flex:none}}
