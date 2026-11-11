@@ -29,5 +29,12 @@ registre `supabase/baseline/manifest-abweichungen.json`.
 ## Interrupteurs
 `nummern_server` (lot G 3/4), AUS par défaut — inchangé. Aucun calcul de paie changé.
 
-## POINT D'ARRÊT
-Voir la section « Banc large » ci-dessous quand elle est remplie ; sinon : fusion faite et poussée, RENDU wagon à faire.
+## Seconde fusion
+- `git merge origin/coord/train-ecrans-5` @b8f4157fed (train 30 en prod) → 79abc11cda. Seul conflit : le registre ; union à trois voies refabriquée (le train change 20261111106200, le lot G ajoute 107000/107100) ; `node scripts/db-manifest.mjs vergleich` → exit 0, « 0 écart(s) (64 accepté(s)) ». Migrations 107000/107100 : `git diff` nul.
+
+## POINT D'ARRÊT (M1.lot-k, 09:57Z — transmission à M2, PROTOCOLE §9)
+**Arrêt sur ordre de sauvegarde.** Tête : voir `git log -1`.
+- Fait : 2 fusions du train (ede7988a28, 79abc11cda), klaerung.js résolu, registre refabriqué, banc neuf `klaerung-nummer-zwei-quellen` (rouge avant / 4 verts après), bancs ciblés verts (45 fichiers / 535 tests ; e3 + lot-g 11 / 112), build exit 0 (sur ede7988a28), `echtzeit-karte.mjs --check` → aktuell.
+- Bancs NON joués : banc entier du lot G (rien) ; bancs ciblés et build pas rejoués après la 2e fusion (79abc11cda).
+- RESTE : ① `git merge` de la tête du train (annoncée fddbebab1e), registre à refabriquer si conflit (même méthode : partir du train, appliquer les changements du lot G contre la base, vergleich à 0) ; ② `npm run build` + banc entier (6 tranches) ou au moins `src/__tests__/lot-g-1111 src/modules/lohn src/modules/dokumentation src/modules/projekte src/lib src/components src/data` ; ③ RENDU wagon à A (adresse annuaire/A.md ; sujet « lot-g », signé M1.lot-k), copie au chef.
+- Patchs en attente non commités : **aucun**. Messages du bus du lot G non traités : aucun reçu.
