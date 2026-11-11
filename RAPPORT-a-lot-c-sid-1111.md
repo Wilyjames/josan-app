@@ -5,7 +5,11 @@
 - Le train a EXCLU lot D (104000/104100) et retiré 306000/306100 : la fusion les retire aussi ici. « ausstehend » 104000, 306000, 306100 retirés du manifeste ; `vergleich` 0 (66 acceptés).
 - MIGRATIONS : lot C n'en porte AUCUNE à lui. Le diff contre le train porte 107000 (lot G, corrigée chez M1.lot-k @d287ab577d) et 208000 (rev-chat @c4373b28ac) → lot C se fond APRÈS lot G et rev-chat. wache1 rouge ici = rouge hérité de 107000, levé par lot G. w4-reihenfolge : vert après la fusion.
 - 4b6df4f8a1 : klaerung.js — PR-gf-c-09, PR-lohn-c-03, PR-lohn-c-04 (banc `src/__tests__/lot-c-lohn-1111/klaerung-entschieden-bleibt.test.js` : train 3 rouges / 5 ; tête 0). `fallVerwerfen(…, erwartet)` : la part écran (KlaerungTab passe le statut vu) reste à son propriétaire. src/modules/lohn + bugs947/l12 : verts (k3-sammelfreigabe vert seul, rouge sous charge).
-- Banc entier sur b82a31e4f5 (BANK_TMP neuf, 3 cœurs) : tranches 1 / 2 / 3 → 1 / 1 / 1 ; tranches 4–6 en cours. Train avancé à eadc4e6a19 (seul conflit : WORTLAUT-ABDECKUNG, généré) : re-fusion après le banc. Part écran KlaerungTab.jsx:517 envoyée en FAUTE à M1.c-lohn1 (20261111T125708Z-M1_lot-c-M1_c-lohn1-2lh7). Rouges à rejouer seuls contre la prod (express 31d @eadc4e6a19) à la fin.
+- 08a2360c98 « lot C : retire les restes de lot-d / rev-ln exclus du 31 » : App.jsx:36 (import ../lib/feldMerge.js, readFromKarte) et :1206 (écouteur FELD_MERGE) → lignes du train ; import rechnungDoppelt (lot G) gardé ; banc f5-feld-merge-anzeige retiré. Aucun reste rev-ln trouvé. Cause du build cassé chez chef-profils.
+- 0b10892f97 : fusion du train @eadc4e6a19 (express 31d) ; WORTLAUT-ABDECKUNG régénéré ; merge-tree propre, vite build 0 (133), vergleich 0, App.jsx 22520.
+- RENDU à A 20261111T131352Z-M1_lot-c-A-egxu (remplace 226c0826b2 et 633035304a). chef-profils prévenu (remesure PR-lohn-c-04).
+- Banc entier relancé sur 0b10892f97 (BANK_TMP neuf, 4 cœurs) : en cours. Le banc précédent (sur b82a31e4f5) arrêté après les tranches 1–3 (1/1/1).
+- (ancien) Banc entier sur b82a31e4f5 (BANK_TMP neuf, 3 cœurs) : tranches 1 / 2 / 3 → 1 / 1 / 1 ; tranches 4–6 en cours. Train avancé à eadc4e6a19 (seul conflit : WORTLAUT-ABDECKUNG, généré) : re-fusion après le banc. Part écran KlaerungTab.jsx:517 envoyée en FAUTE à M1.c-lohn1 (20261111T125708Z-M1_lot-c-M1_c-lohn1-2lh7). Rouges à rejouer seuls contre la prod (express 31d @eadc4e6a19) à la fin.
 
 ## REPRISE M2 (11.11, ~10:05Z → 12:45Z) — POINT D'ARRÊT en fin de section
 ### Fait
