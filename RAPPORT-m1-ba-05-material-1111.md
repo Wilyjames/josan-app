@@ -121,8 +121,46 @@ Aucune migration (plage 20261111418400–418499 intacte). Aucun interrupteur.
 | build | `vite build` | exit 0 |
 | eslint | fichiers touchés | exit 0 |
 
-## 7. POINT D'ARRÊT
-- Poussé : `m1/ba-05-material-1111`. WAGON 1 rendu à A (bus …p43m : F-01, E-01, E-02, E-03 + FAUTE App.jsx:15059 et droit). WAGON 2 rendu (…i7qm, copie M2 …cq4z : K-01…K-07, R-02…R-06). WAGON 3 (F-02, F-03, F-04) : rendu après ce push.
-- Messages du bus : aucun pour M1.ba-05 à 23:15Z.
-- Reste ouvert : R-01/R-02/R-03 de §3 chez A ; « Mein Postfach » du MA (ba-01) ; G-01…G-07 chez le porteur de `a/rev-fahrgemeinschaft-1111` ; collisions à deux utilisateurs non jouées au navigateur.
-- Prochaine étape : lire le bus, fondre le prochain TRAIN annoncé, puis les NON COUVERT de M2 qui tombent dans mes fichiers libres (fuhrpark mois clos sur les périodes, FG `einmal` — ce dernier chez rev-fahrgemeinschaft).
+## 7. Cycle 22:40Z → (liste de M1)
+**Abandon (double prise, M1 22:40Z)** : A7 / W-03 / R-01 appartiennent à M2.chef-serveur-2. Travail déplacé sur `m1/ba-05-a7w03r01-abandon-1111` @a2b0d5f2fc (migrations 20261111418400/410/420 et bancs). Revert sur cette branche. Wagon express …td3w annulé. M2.chef-serveur-2, M2 et A prévenus.
+
+### 7.1 Point 1 — la demande de carburant de bout en bout (navigateur local, monde PGlite boot-bank)
+| étape | joué | résultat |
+|---|---|---|
+| MA › Tank › Neue Anfrage, Schicht non confirmée | 390 px | refus voulu (Bloc 17) ; **E2E-1** « Zur Bestätigung » menait à KW 44 « vorbei », sans bouton ; **E2E-2** « Weiter » remplaçait la raison par « Bitte Schicht wählen. » |
+| MA confirme dans le Plan, revient sur Tank | 390 px | **E2E-3** toujours « nicht bestätigt » (cache 30 s de `useMeineSchichten`) |
+| assistant ① → ⑤, envoi | 390 px | KA-1 `eingereicht` dans `state:fuelreq` ; **E2E-4** récap « Berechnung folgt (offline eingereicht) » alors qu'on est en ligne (route non trouvée) |
+| Disposition (kraftstoff) › Leitstand › Anfragen › Annehmen 25,50 € + Notiz | 1440 px | `angenommen`, transaction écrite, question « Anfrage freigeben? » avant l'argent |
+| MA › Beleg senden (photo + 24,90 € + km) | 390 px | `beleg_erhalten`, écart −0,60 € au compte (posé à l'envoi, corrigé à la Prüfung, voulu) |
+| Büro › Belege & Geld › Beleg öffnen › Eingabe behalten | 1440 px | Beleg `geprueft`, Anfrage `abgeschlossen` |
+| MA hors ligne : envoi | 390 px, réseau coupé au harnais | écriture en file, base vide ; **E2E-5** toast « Anfrage gesendet — die Disposition prüft » et « Meine Anfragen 0 » |
+| reconnexion | — | `eingereicht` en base, un seul exemplaire |
+
+Corrigé (banc rouge → vert) : E2E-1/2 `bestaetigungsZiel.js` (ba05-bestaetigungs-ziel 2 → 8/8) ; E2E-3 `refetchOnMount: "always"` (même banc) ; E2E-4 `kmOffen.js` (ba05-km-offen-text 1 → 4/4) ; E2E-5 `offlineWartend.js` (quittance vraie + demande en file visible, `useSyncExternalStore`) (ba05-offline-wartend 3 → 8/8). Commits f494f7eafe, 1e9e00682b.
+Constats non corrigés : la fiche STOCKÉE d'une demande sans km dit « offline eingereicht » au Leitstand et chez le MA (texte figé par `lauf4/banc-leser-antr-kraftstoff`, autre porteur) ; la puce « wartet auf Netz » manque dans `maB3/TankMa.jsx` (porteur rev-mab3) ; la couche KV tente un INSERT direct quand `state:fuelreq` n'existe pas (403 RLS puis RPC) : bruit en monde vierge, signalé à A.
+
+### 7.2 Point 4 — KRAFTSTOFF
+| id | état | banc |
+|---|---|---|
+| AB-60 `lohnabzugVorschlagen` sans garde | **corrigé** : `entscheidungsRechtFehler` + relais `entscheidung` du hook + l'écran passe rôle/surcharge | ba05-ab60 2 → 4/4 ; banc M2 anciens-vt2609 AB-60 vert ; L07-RELAIS (rouge entre d20a54d62b et 1e9e00682b) vert |
+| AB-98 libellé `bewegung_storniert` | **corrigé** : « Kraftstoff-Kontobewegung storniert » | ba05-ab98 2 → 2/2 |
+| periodenKey (fuseau machine) | **déjà corrigé** (logic.js:1063 passe par `berlinTag`) — vérifié sous TZ Los_Angeles / Tokyo / UTC : jour, semaine, mois berlinois | — |
+| INVARIANTS l.173 compte orphelin | **corrigé** : `saldenListe` nomme par les Stammdaten, `verwaist` + puce « nicht in den Stammdaten » | ba05-konto-verwaist 3 → 4/4 |
+
+### 7.3 Hors liste
+- 3 bancs fuhrpark posaient « aujourd'hui » en UTC : rouges chaque nuit 23–24 Z contre le jour berlinois du dépôt. Corrigés (981dbd2433).
+- Reçu de A.chef-uniques : AB-11/AB2-0 (lecture « mes signalements » FG/Fuhrpark côté dépôt, droit serveur prouvé), pris.
+
+### 7.4 Bancs de ce cycle
+| quand | commande | résultat |
+|---|---|---|
+| après E2E-1…4 | kraftstoff + 14 voisins KraftstoffAnfrage | 182 / 2199, 0 |
+| après AB-60/98 + offline | kraftstoff + maB3 + verlauf + 241 voisins | 450 / 5865, 0 |
+| après merge a6d314d568 | kraftstoff + fuhrpark + material + FG | 442 fichiers, 3 rouges (minuit UTC) → corrigés → verts |
+| après l.173 | kraftstoff + 63 voisins | 221 / 2677, 0 |
+| eslint | fichiers touchés | 0 |
+
+## 8. POINT D'ARRÊT
+- Poussé : `m1/ba-05-material-1111` @c82338057b (contient train-ecrans-5 a6d314d568). WAGON …5qxs à A (E2E 1–4, AB-60, AB-98, minuit fuhrpark).
+- À faire, dans l'ordre : WAGON (offline + l.173) ; point 2 MATERIAL (22 fautes de M2, MAJEURES d'abord, bancs `material/__tests__/audit-1111-material-a…e` sur m2/audit-material-1111), puis les 9 anciennes ; point 3 FAHRGEMEINSCHAFT (vérifier d'abord que `a/rev-fahrgemeinschaft-1111` n'a plus de fenêtre vivante) ; AB-11/AB2-0 ; FAUTE TankMa au porteur maB3.
+- Note : le trailer de f494f7eafe porte par erreur l'id de session de M1 (pas réécrit : pas de force-push).
