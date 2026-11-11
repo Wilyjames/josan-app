@@ -9,8 +9,10 @@
 //    state:fuelreq    : anfragen N, transaktionen N/2, belege N/2
 //    state:baustellenfotos : N photos sur un Baustellenkasten + N clés file:<id> (≈ 40 Ko chacune)
 //  Les clés déjà là sont FUSIONNÉES (les lignes de démo restent).
+//  jahre J (> 0) : « jeu gonflé » — les dates des lignes s'étalent sur J ans, et plan:index reçoit les semaines
+//    d'archive manquantes jusqu'à 52·J semaines (copie de la plus ancienne, écrite aussi en tables par la vraie RPC).
 // ============================================================
-const iso = (tageZurueck, h = 8) => new Date(Date.UTC(2026, 10, 10, h) - tageZurueck * 86400000).toISOString();
+const iso = (tageZurueck, h = 8) => new Date(Date.UTC(2026, 10, 10, h) - Math.round(tageZurueck * SPANNE) * 86400000).toISOString();
 const tag = (t) => iso(t).slice(0, 10);
 const KAT = ["atws", "absperrung", "signalmittel", "werkzeug", "verbrauch"];
 const BAU = ["Bank Baustelle Nord", "Bank Baustelle Süd", "Bank Baustelle Ost", "Bank Baustelle West", "Bank Strecke 5", "Bank Bahnhof 6"];
@@ -33,8 +35,36 @@ function bild(i) {
   return "data:image/svg+xml;base64," + Buffer.from(svg).toString("base64");
 }
 
-export async function saeen(db, n) {
+const pad = (x) => String(x).padStart(2, "0");
+function wochenTag(montag) { const so = new Date(montag.getTime() + 6 * 86400000);
+  return `${pad(montag.getDate())}.${pad(montag.getMonth() + 1)}-${pad(so.getDate())}.${pad(so.getMonth() + 1)}.${String(so.getFullYear()).slice(2)}`; }
+
+/** Semaines d'archive jusqu'à `ziel` semaines dans plan:index (KV + tables, comme welt.mjs). */
+async function archivWochen(db, ziel, masterId) {
+  const idx = await lesen(db, "plan:index", []);
+  if (!idx.length || idx.length >= ziel) return 0;
+  const erste = idx[0]; const vorlage = await lesen(db, "plan:week:" + erste, null);
+  if (!vorlage) return 0;
+  const [d, m] = erste.split("-")[0].split("."); const jahr = 2000 + Number(erste.slice(-2));
+  const soMonat = Number(erste.split("-")[1].split(".")[1]);
+  const montag = new Date(Number(m) > soMonat ? jahr - 1 : jahr, Number(m) - 1, Number(d));   // semaine à cheval sur l'an
+  const neu = [];
+  for (let i = 1; idx.length + neu.length < ziel; i++) neu.unshift(wochenTag(new Date(montag.getTime() - i * 7 * 86400000)));
+  for (const tag of neu) await schreiben(db, "plan:week:" + tag, { ...JSON.parse(JSON.stringify(vorlage)), tag });
+  await schreiben(db, "plan:index", [...neu, ...idx]);
+  await db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: masterId, role: "authenticated" })]);
+  await db.exec("set role authenticated");
+  let ok = 0;
+  try { for (const tag of neu) { const p = await lesen(db, "plan:week:" + tag, null);
+    try { const r = await db.query("select public.plan_woche_schreiben($1, $2::jsonb, null) as r", [tag, JSON.stringify(p)]); if (r.rows[0].r && r.rows[0].r.ok) ok++; } catch { /* semaine refusée : reste en KV */ } } }
+  finally { await db.exec("reset role"); }
+  return { neu: neu.length, tabellen: ok };
+}
+
+let SPANNE = 1;   // facteur d'étalement des dates (1 = semence d'origine ≈ 300 jours)
+export async function saeen(db, n, { jahre = 0, masterId = null } = {}) {
   const aus = {};
+  if (jahre > 0) { SPANNE = Math.max(1, (365 * jahre) / 300); aus.archiv = await archivWochen(db, Math.round(52 * jahre), masterId); aus.jahre = jahre; }
   // --- state:dokumente du monde du banc : le poids était dans `positionen` (remplissage), que la TÊTE d'un document
   //     garde (dokument_kopf_aus ne retire que `tabellen` et les gros `felder`, 20261030350100). Les têtes pesaient
   //     donc 8 Mo : un artefact du monde, pas de l'app. Ici le poids passe dans `tabellen`, comme un vrai document.
@@ -74,7 +104,7 @@ export async function saeen(db, n) {
   aus.anfragen = n; aus.belege = belege.length;
   // --- Dateien : photos de chantier ---
   const idx = await lesen(db, "plan:index", []);
-  const key = `${idx[Math.min(idx.length - 1, 15)] || "bank"}|0`;
+  const key = `${idx[Math.max(0, idx.length - 10)] || "bank"}|0`;   // même semaine que sans archive (15 sur 25)
   const fotos = await lesen(db, "state:baustellenfotos", {});
   const liste = Array.from({ length: n }, (_, i) => ({ id: `bank-foto-${i}`, fileId: `bank-foto-${i}`, name: `Bank Foto ${i}`, note: "Bank", von: person(i), ts: iso(i % 60, 6 + (i % 12)) }));
   let fb = 0;

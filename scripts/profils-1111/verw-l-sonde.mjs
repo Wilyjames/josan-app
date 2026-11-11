@@ -112,7 +112,7 @@ const APP = `http://${HOST}:${PORT}/`;
 
 let db; let saat = {};
 try { ({ db } = await weltBauen({ ma: Number(arg("ma", 66)), log: (s) => console.error("[welt] " + s) }));
-  if (SAAT > 0) { saat = await saeen(db, SAAT); console.error("[saat] " + JSON.stringify(saat)); } }
+  if (SAAT > 0) { saat = await saeen(db, SAAT, { jahre: Number(arg("jahre", 0)), masterId: (KONTEN.find((k) => k.drole === "master") || {}).id }); console.error("[saat] " + JSON.stringify(saat)); } }
 catch (e) { console.error("BANC CASSÉ (welt): " + e.message); process.exit(2); }
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 
@@ -345,7 +345,7 @@ if (import.meta.url === new URL(process.argv[1], "file:").href || process.argv[1
   let browser;
   try { browser = await starten(); }
   catch (e) { console.error("BANC CASSÉ (chromium): " + e.message); process.exit(2); }
-  const ergebnis = { werkzeug: "scripts/profils-1111/verw-l-sonde.mjs", kopf: execSync("git rev-parse --short=10 HEAD").toString().trim(), laeufe: LAEUFE, saat: SAAT, saat_zahlen: saat,
+  const ergebnis = { werkzeug: "scripts/profils-1111/verw-l-sonde.mjs", befehl: "TZ=UTC node " + process.argv.slice(1).map((x) => (x === arg("dist") ? "<build>" : x === arg("json") || x === arg("roh") ? path.basename(x) : path.isAbsolute(x) ? path.relative(ROOT, x) : x)).join(" "), ma: Number(arg("ma", 66)), jahre: Number(arg("jahre", 0)), echte_groesse: "inconnue (la prod ne se lit pas)", kopf: execSync("git rev-parse --short=10 HEAD").toString().trim(), laeufe: LAEUFE, saat: SAAT, saat_zahlen: saat,
     leitung: LEITUNG ? { rtt: RTT, bw: BW, verbindungen: VERB } : "aus", messungen: [] };
   const roh = [];
   for (const rolle of ROLLEN) for (const geraet of GERAETE) {
