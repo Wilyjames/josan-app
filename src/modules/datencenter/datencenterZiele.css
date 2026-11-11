@@ -1,0 +1,11 @@
+/* ============================================================
+   M3.css-fuhrpark-kw · 12.11.2026 — Datencenter : cibles ≥ 44 px à 768/820
+   (les règles de la maison ne les donnent qu'au téléphone ≤ 640 ou au doigt).
+   Banc : src/__tests__/css-fuhrpark-kw-1111/ziele-und-kontrast.test.js
+   ============================================================ */
+/* 🗑 de la ligne : 12×44 → 44×44 */
+.rf-dispo-datencenter .kf-lt-akt > button.linkbtn.del {
+  min-width: var(--tap, 44px); display: inline-flex; align-items: center; justify-content: center;
+}
+/* champ « Suche » de la barre : 34 px → 44 px de haut */
+.rf-dispo-datencenter .kf-lt-akt.dz-leiste > .fsearch-bar input { min-height: var(--tap, 44px); }
