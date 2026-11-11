@@ -17771,9 +17771,9 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
   const[bump,setBump]=useState(0);
   useEffect(()=>{const mp=(dispoProfiles||{})[em]||{};setPName(mp.name||"");setPTel(mp.tel||"");setPGeb(mp.geburtstag||"");
      },[em,dispoProfiles&&dispoProfiles[em]]);
-  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}
-    setDispoProfiles&&setDispoProfiles({...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}});
-    toast&&toast(tt("Gespeichert"));};
+  const saveInfo=()=>{if(!em){toast&&toast(tt("Kein Konto"),"warn");return;}const kName=pName.trim(),kTel=pTel.trim();const kFehler=!kName?"Name fehlt":kName.length>80?"Name zu lang (höchstens 80 Zeichen)":!/^[+0-9 /()-]*$/.test(kTel)?"Telefon: nur Ziffern, Leerzeichen und + / ( ) -":(pGeb&&String(pGeb)>new Date().toISOString().slice(0,10))?"Geburtstag liegt in der Zukunft":"";if(kFehler){toast&&toast(tt(kFehler),"warn");return;}   // P060-F5 (11.11) : le champ faux est NOMMÉ, rien n'est écrit
+    const kNeu={...(dispoProfiles||{}),[em]:{...(dispoProfiles||{})[em],email:account?.email,drole,name:pName.trim(),tel:pTel.trim(),geburtstag:pGeb}};const kGleich=stableJson(kNeu)===stableJson(dispoProfiles||{});const kW=setDispoProfiles&&setDispoProfiles(kNeu);
+    Promise.resolve(kW).then(ok=>{if(ok!==false||kGleich)toast&&toast(tt("Gespeichert"));});};   // P060-F4 (11.11) : « Gespeichert » seulement au verdict — un refus (409) a déjà son toast, plus deux messages contraires
   const upFoto=async(e)=>{const f=e.target.files?.[0];if(!f)return;
     try{const d=await compressImage(f,256,0.85);await sSet("foto:"+dpAvatarId(em),d);FOTO[dpAvatarId(em)]=d;setBump(b=>b+1);toast&&toast(tt("Profilfoto gespeichert"));}
     catch{toast&&toast(tt("Foto konnte nicht verarbeitet werden"),"err");}e.target.value="";};
