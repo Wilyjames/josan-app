@@ -52,3 +52,13 @@ URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtre
 - 01:23Z Parcours 022 — a/parcours-022-1111 @e554230a8f, docs/PARCOURS-1111/022.md + RAPPORT. 3 MAJEURES : P022-1 (zeitbefund/repository.js l.403, l.627), P022-2 (Zeiterfassung.jsx l.1029), P022-3 (repository.js l.1129). Non routées.
 - 01:23Z Parcours 023 — a/parcours-023-1111 @4a31683a0c, docs/PARCOURS-1111/023.md. 4 fautes : F1 MAJEURE kraftstoff/logic.js:1468, F2 App.jsx:18970, F3 styles/scrollFein.js:86, F4 dateien/BaustellenPostfach.jsx:516. Non routées.
 - 01:23Z Parcours 021 — a/parcours-021-1111 @28717389d3, docs/PARCOURS-1111/021.md. 5 fautes, 4 bancs rouges ; F6 (Präsenz) sans banc, à vérifier.
+- 01:23Z Revue 46 unterkunft — a/rev-unterkunft-1111 @37d6294bc6, arbre propre, RAPPORT à la racine. Seul rouge : liens ⑧ (vert quand le train refabrique les artefacts). Migration 20261111305000 NON posée.
+
+## GROUPE 7 — RELEVÉ FINAL (01:24Z, détail dans groupe-7.md)
+- Parcours 071–100 : 29/30 finis, routés, archivés, rapports docs/PARCOURS-1111/NNN.md poussés. Parcours 090 : JAMAIS joué, aucune branche, tout reste à faire.
+- a/corr-lib-sous-dossiers-1111 @29f49f8d48 : WIP final NON confirmé — relire la tête avant fonte.
+- ~180 fautes suivies, 48 ouvertes. « CORRIGÉE » = titre de commit, pas banc rejoué.
+- Bloquant ouvert : P100-06 (src/lib/hartNeuLaden.js:26-38) chez Revue 50 lib. P100-07 corrigée par rev-lib 50c7f2a8f7, banc du parcours 100 pas repris.
+- Sans propriétaire : P096-04 (src/supabase.js:288), P083-F1, P083-F2, P091-2 (storage.js:255).
+- Lot C non fait : P075-2/3, P080-6, P087-F6, P094-02, P098-2/3, P099-04, P100-11, banc P082-2. Les 8 fautes du 098 : aucun commit vu. Aussi sans commit : P089-1, P099-01/07, P094-06, P096-03/07, P080-1, P091-3.
+- Gestes de Wilfrid : interrupteurs P082-1, P085-3, komm:antraege_ansicht, P082-3 ; migrations du Lot L en prod ; P095-Q1 (réécriture de données).
