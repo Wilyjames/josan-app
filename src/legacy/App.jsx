@@ -12350,14 +12350,14 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   const EB=useMemo(()=>E.map(e=>({...e,name:e.ab||e.gm})),[E]);
   // Les jours : un Schicht STORNIERT sort des listes (n°55 : l'Ausfall reste
   // dû — il doit son LN et sa Rechnung, il reste donc listé).
-  const BD=useMemo(()=>blockDays(week).filter(x=>clean(x.status)!=="Storniert"),[week]);const lnDokQ=useQuery({...dokumenteListeAbfrage(),enabled:showSec("07")});   // P032-4 (11.11, Wortlaut 516) : la Dokumentenablage, pour qu'un LN né du document couvre son jour
+  const BD=useMemo(()=>blockDays(week).filter(x=>clean(x.status)!=="Storniert"),[week]);const lnDokQ=useQuery({...dokumenteListeAbfrage(),enabled:showSec("07")});const ohneLnTage=BD.filter(x=>!lnTagGedeckt(lnState,week.tag,x.block,x.tag,{planX:x.ln,dokumente:lnDokQ.data||null,sid:sidFuer((((week.blocks||[])[x.block]||{}).days||[])[x.tag]?.sid,week.tag,x.block,x.tag)})).length;   // P032-4 (11.11, Wortlaut 516) : la Dokumentenablage, pour qu'un LN né du document couvre son jour · P032-4 tuile : ohneLnTage = les jours de la section 07, la tuile « ohne LN » dit ce même nombre
   const maxFn=Math.max(1,...Object.values(S.perFn).map(x=>x.net));
   return(<div className="wb-bilanz" data-anker="bilanz.schirm">
     {showSec("01")&&<Sec n="01" t="WOCHENÜBERSICHT"><div className="kpis big">
       <Kpi l="Baustellen-Tage" v={S.bstTage}/><Kpi l="Schichten" v={S.schichten}/>
       <Kpi l="Netto-Stunden" v={fmtH(S.net)} c={C.prim}/><Kpi l="Mitarbeiter" v={S.maCount}/>
       <Kpi l="Erfolgreich" v={S.status["Erfolgreich"]||0} c={C.green}/><Kpi l="Kritisch" v={S.kritisch} c={S.kritisch?C.red:C.slate}/>
-      <Kpi l="ohne LN" v={S.oLN} c={S.oLN?C.amber:C.slate}/><Kpi l="Doppel (Gemeldet)" v={S.doppel.length} c={S.doppel.length?C.amber:C.slate}/>{abgelehntN>0&&<Kpi l="Abgelehnt (nicht gezählt)" v={abgelehntN} c={C.red}/>}</div></Sec>}
+      <Kpi l="ohne LN" v={ohneLnTage} c={ohneLnTage?C.amber:C.slate}/><Kpi l="Doppel (Gemeldet)" v={S.doppel.length} c={S.doppel.length?C.amber:C.slate}/>{abgelehntN>0&&<Kpi l="Abgelehnt (nicht gezählt)" v={abgelehntN} c={C.red}/>}</div></Sec>}
     {showSec("02")&&<Sec n="02" t="STUNDEN PRO FUNKTION">{Object.entries(S.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
       <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
         <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
