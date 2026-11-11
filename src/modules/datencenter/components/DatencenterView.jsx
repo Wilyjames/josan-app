@@ -420,7 +420,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     setBearbeiten(null);
     if (geaendert) toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   } finally { bearbSpeichert.current = false; } };
-  const fondBearbVerlassen = () => { const u = (bearbeiten && bearbeiten.urspruenglich) || {}; if (String(bearbeiten.name) !== String(u.name) || String(bearbeiten.kategorie) !== String(u.kategorie)) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } setBearbeiten(null); };   // n°83 : l'écrit reste, le toast alerte
+  const fondBearbVerlassen = () => { if (bearbeitungGeaendert(bearbeiten)) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } setBearbeiten(null); };   // n°83 : l'écrit reste, le toast alerte — 11.11 rev : « changé » se juge comme Speichern (`bearbeitungGeaendert`, nom rogné)
   // Réordonner les catégories : monter/descendre (persisté).
   const verschieben = (id, delta) => {
     const i = reihenfolge.indexOf(id);
