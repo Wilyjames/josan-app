@@ -48,7 +48,26 @@ Base : `origin/coord/train-ecrans-5` @ac82d59cc (train 29). Chef : M1.chef-modul
 Confirmer ou corriger : (i) 1.2 « état visible à tous, montant aux profils d'argent » ; (ii) 1.3 point 2 (le plan l'emporte s'il porte un jour à venir) contre « la plus ancienne des deux » ; (iii) 1.3 point 3 (Baustelle sortie du plan). Je n'écris pas ce code avant la réponse ; la revue continue.
 
 ## 2. REVUE COMPLÈTE material
-(en cours — bancs d'avant lancés : `npx vitest run src/modules/material`, `npx eslint src/modules/material`)
+
+### 2.1 Fautes routées vers le module (relevé complet, relu dans git)
+- Reçues sur le bus : P024-01, 02, 04, 05, 06, 07, 08 (M1.r15a) ; INFO de M1.r25 (P034-02 + migration 307100 s'écrivent sur `a/corr-g3-divers-1111`).
+- **Déjà corrigées sur `a/corr-g3-divers-1111` (wagon de M1.r25, non fondu) — PAS refaites** : P024-01, 02 (= P094-05) et P024-04 (= P094-03) par db65b1d470 ; P064-01..08 par 9c11f1a1a0 ; P074-F1/F2 par 8b4641766c ; P014-1..4 par b40b304cdf ; P084-02/03 par 4d4244fece ; P084-04 par f6548e101f ; P094-04 par b4ce052e16 ; P004-01/03/06 par 513d498907 + 0a708b8559 ; F63 par 065b8dee1a. F7 (lot J) par b41c851b51.
+- **Corrigées ici (wagon 1)** : P024-06, P024-07, P094-06 part `BaustellenQr.jsx:145`.
+- **Gelées (fichier dans un lot non fondu), à faire après VERDICT** : P024-05 (`repository.js:805`), P024-08 (`MaterialAktionSheet.jsx`), P094-06 part `MaterialMaBereich.jsx:259`. P034-02 et P004-02 : attribuées à M1.r25.
+- **Vidéo n° 14 à 17** (Material du Mitarbeiter, sans ligne citée) : touchent `MaterialMaBereich.jsx` (gelé) ; à instruire après VERDICT.
+
+### 2.2 Défauts trouvés par la revue et corrigés (wagon 1, tête 156b79e9c8)
+| n° | gravité | fichier | défaut | banc |
+|---|---|---|---|---|
+| P024-06 | MAJEUR | bewegung.js:345, 409 | retour et jambe de transfert fusionnés comme double scan → « Noch draußen 6 » au lieu de 2 | p024-06-07… (7 rouges / 8 avant) |
+| P024-07 | MAJEUR | bewegung.js:645, 678 | retour de compensation d'un storno compté en « Zurück » → « Noch draußen 0 » au lieu de 1 | idem |
+| M1C-01 | MAJEUR | baustellenQr.js:91, BaustellenQr.jsx | feuille Ausgabe du Baustellen-QR : le renvoi après un refus partiel reposait la sortie déjà écrite (stock et coût doublés) → clef par envoi et par article | m1c-01… (5 rouges / 8 avant) |
+| M1C-02 | mineur | BaustellenQr.jsx | garde du double clic = état React → ref synchrone | idem |
+| M1C-03 | MAJEUR | BaustellenQr.jsx:145 | `type="number"` : « 5,5 » → 55 → ZahlFeld (= P094-06) | idem |
+| eslint | — | MaterialLageVerbrauch.jsx:485 | react-refresh/only-export-components → `verbrauchEreignis.js` | eslint exit 1 → 0 |
+
+### 2.3 En cours
+Revue en profondeur des fichiers libres (logique et composants), écrans 390/820/1440 au Chromium local (banc de démarrage PGlite, réseau coupé hors localhost).
 
 ## 3. Fichiers gelés par un lot (pas touchés avant VERDICT)
 - Lot J : `miete.js`, `schreibZeile.js`.
@@ -58,8 +77,17 @@ Confirmer ou corriger : (i) 1.2 « état visible à tous, montant aux profils d'
 ## 4. Migrations
 Aucune (plage 20261111412600–412999 intacte).
 
-## 5. Bancs
-(à remplir)
+## 5. Bancs (codes nus)
+| quand | commande | résultat |
+|---|---|---|
+| avant (ac82d59cc) | `npx vitest run src/modules/material` | 132 fichiers, 1482 tests, 0 rouge, exit 0 |
+| avant | `npx eslint src/modules/material` | 1 erreur, exit 1 |
+| wagon 1 (156b79e9c8) | `npx vitest run src/modules/material` | 134 fichiers, 1498 tests, 0 rouge, exit 0 |
+| wagon 1 | + 7 bancs hors module lisant bewegung.js / MaterialLageVerbrauch.jsx | exit 0 |
+| wagon 1 | `npx eslint src/modules/material` | exit 0 |
+
+## 6. RENDU
+- Wagon 1 : bus `20261111T035544Z-M1_c-material-A-lqfv` — 0 derrière / 3 devant, merge-tree propre, aucune migration.
 
 ## POINT D'ARRÊT
-Proposition Mietmaterial écrite et envoyée au chef ; bancs d'avant en cours ; revue des fichiers libres à commencer.
+Wagon 1 rendu. En cours : revue des fichiers libres, écrans 3 tailles. En attente : réponse de M1 sur §1.4 (i)(ii)(iii) avant d'écrire Kaution / fin de Baustelle ; VERDICT des lots C, J et corr-g3 avant P024-05, P024-08 et tout ce qui touche logic.js, repository.js, miete.js.
