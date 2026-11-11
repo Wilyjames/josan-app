@@ -75,8 +75,9 @@ export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [
       <div className="sec-h"><span className="sec-n">{secIkone("🚦")}</span>
         <span className="sec-t">{tt("PLANSPERRE — JE FUNKTION")}</span></div>
       <div className="sec-b">
-        {!an && <div className="hint orange" role="status" data-testid="plansperre-schalter-aus">
-          🔒 {tt("Schalter")} <code>{PLANSPERRE_SCHALTER}</code> {tt("ist AUS: Einstellungen nur lesbar — die Sperre arbeitet wie bisher.")}</div>}
+        {/* BA-06 (11.11.2026) : la phrase ne montre plus la clé de l'interrupteur au lecteur — elle reste dans title/data-schalter (diagnostic). */}
+        {!an && <div className="hint orange" role="status" data-testid="plansperre-schalter-aus" data-schalter={PLANSPERRE_SCHALTER} title={PLANSPERRE_SCHALTER}>
+          🔒 {tt("Diese Einstellung ist noch nicht freigeschaltet: nur lesbar — die Sperre arbeitet wie bisher.")}</div>}
         {an && wacheFehler && <div className="hint orange" role="status">🔒 {wacheFehler}</div>}
         <div className="hint">{tt("Je Funktion: welche Dokumente verlangt werden und ob sie sperren oder nur einen Hinweis geben.")}{" "}
           {regel === "auch_fehlend"
