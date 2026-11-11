@@ -33,3 +33,9 @@ POINT D'ARRÊT : passage 1 fini, attend le train suivant.
 - `off-c-01-retour-compte-file-sans-sortie.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
 - `off-c-01-retour-compte.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {
 - `off-c-02-horloge-fausse.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {
+
+## Rejeu au EXPRESS 31g en prod (@90577fdbdc) — par le chef M2.chef-profils, 14:52Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 2, verts : 1, bancs cassés : 0.
+- `off-c-01-retour-compte-file-sans-sortie.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `off-c-01-retour-compte.rouge.mjs` (navigateur, BANK_TMP neuf) : code 0, VERT (faute prouvée corrigée) ; {
+- `off-c-02-horloge-fausse.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge (code 1 : au moins un rouge) ; {
