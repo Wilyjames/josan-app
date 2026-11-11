@@ -127,3 +127,11 @@ Outils : build `vite build` (VITE_SUPABASE_URL_STAGING=https://bank.supabase.co,
 - `dispo-c-plan-feld-fremd-waehrend-tippen.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
 - `dispo-c-plan-kasten-wettlauf.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
 - `dispo-c-zeit-freigeben-alte-zeit.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+
+## Rejeu au EXPRESS 31q + interrupteurs EIN de la prod (37 cles) — interrupteurs EIN au banc : 37 clés (@ce9a01c266) — par le chef M2.chef-profils, 18:24Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 5, verts : 0, bancs cassés : 0.
+- `dispo-c-objekt-fahrt-doppelt-vergeben.rouge.test.js` (vitest) : code 1, rouge ; Tests 3 failed (3)
+- `dispo-c-objekt-relecture-avance-la-version.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `dispo-c-plan-feld-fremd-waehrend-tippen.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 2 passed (3)
+- `dispo-c-plan-kasten-wettlauf.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `dispo-c-zeit-freigeben-alte-zeit.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
