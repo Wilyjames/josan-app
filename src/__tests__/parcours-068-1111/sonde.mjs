@@ -1,6 +1,6 @@
 // PARCOURS 068 (11.11.2026) — sonde locale : Geschäftsführung (drole chefin), zone Lohn / Statistik / Dokumentation / Bücher.
 // Build de prod local, monde de banc PGlite (scripts/r33/boot-bank), réseau bloqué hors 127.0.0.1. Aucun staging, aucune prod.
-// node src/__tests__/parcours-068-1111/sonde.mjs <skript.mjs> [--rolle chefin] [--mobil]
+// node src/__tests__/parcours-068-1111/sonde.mjs <skript.mjs> [--rolle chefin] [--mobil] [--uhr 2026-12-01T00:30:00+01:00]
 // Un skript rend un objet → imprimé « ERGEBNIS {json} » (lu par les bancs *.rouge.test.js via spawnSync).
 import fs from "node:fs";
 import http from "node:http";
@@ -48,6 +48,7 @@ await ctx.route("**/*", async (route) => {
   const r = route.request(); const url = r.url();
   if (url.startsWith(APP.slice(0, -1))) return route.continue();
   if (!url.startsWith(FAKE)) { fremd.push(url.slice(0, 100)); return route.abort(); }
+  if (globalThis.__p068Offline) return route.abort("internetdisconnected");   // hors ligne : le double PgRest ne répond plus (setOffline seul laisse passer route.fulfill)
   let a; try { a = await rest.behandeln({ method: r.method(), url, headers: r.headers(), body: r.postData() }); } catch (e) { a = { status: 500, body: JSON.stringify({ message: String(e) }) }; }
   if (a.status >= 400) rpc.push(`${a.status} ${r.method()} ${url.replace(FAKE, "").slice(0, 120)} :: ${String(a.body).slice(0, 160)}`);
   return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body });
@@ -55,6 +56,8 @@ await ctx.route("**/*", async (route) => {
 const page = await ctx.newPage();
 page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") log.push(`[${m.type()}] ${m.text().slice(0, 240)}`); });
 page.on("pageerror", (e) => log.push("[pageerror] " + String(e.message).slice(0, 300)));
+const UHR = arg("uhr", null);   // horloge simulée (ISO avec décalage), ex. 2026-12-01T00:30:00+01:00
+if (UHR) await page.clock.install({ time: new Date(UHR) });
 await page.goto(APP, { waitUntil: "load" });
 await page.waitForSelector("input[type=email]", { timeout: 120000 });
 if (ROLLE !== "mitarbeiter") { await page.getByText("Disposition", { exact: true }).first().click().catch(() => {}); await page.waitForTimeout(300); }

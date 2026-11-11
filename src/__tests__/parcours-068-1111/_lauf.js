@@ -1,6 +1,7 @@
 // PARCOURS 068 — joue un scénario de la sonde (build local + monde de banc + Playwright) et rend son ERGEBNIS.
 import { spawnSync } from "node:child_process";
 import path from "node:path";
+import process from "node:process";
 const HIER = path.join(process.cwd(), "src/__tests__/parcours-068-1111");
 export function spielen(szenario, ...flags) {
   const r = spawnSync(process.execPath, [path.join(HIER, "sonde.mjs"), path.join(HIER, szenario), ...flags], { encoding: "utf8", timeout: 540000, env: { ...process.env, TZ: "Europe/Berlin" } });
