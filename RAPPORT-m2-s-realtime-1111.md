@@ -125,7 +125,7 @@ Essai local : les 14 + mes 2, jouées DEUX fois sur la base de la candidate.
 3. Prod : `select count(*) from schreib_quittungen` (S-RT-04).
 
 ## RENDU (wagon 2)
-- Branche `m2/s-realtime-1111`, tête : ce commit (voir le bus). Fusion propre avec `origin/coord/train-ecrans-5`.
+- Branche `m2/s-realtime-1111`, tête : ce commit (voir le bus). `origin/coord/train-ecrans-5` (train 30 @7e8b6d789, avec 20261111400000) FUSIONNÉ dans la branche (merge 1d45f7a56) : 0 derrière. Bancs rejoués après la fusion : 23 tests, code 0.
 - Migration : 20261111426100 (porte `read_from_schalter_setzen`). Aucun déclencheur ajouté. Aucun interrupteur : la porte est additive, même droit que la RLS d'`app_config` (`config.write`) ou `service_role`.
 - Bancs neufs : `read-from-schalter-pglite.test.js` (4), `double-envoi-pglite.test.js` (2). Dossier entier : 23 tests, code 0.
 - Données : `inventaire-1111.json` + `_inventaire.mjs`.
