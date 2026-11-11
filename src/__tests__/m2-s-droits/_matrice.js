@@ -196,14 +196,14 @@ export async function messen(db, r, sp) {
 }
 
 /** Toute la matrice des tables : { relation: { compte: "L/I/M/S" } }. */
-export async function matriceTabellen(db, kat) {
+export async function matriceTabellen(db, kat, spalten = SPALTEN) {
   // PGlite perd un peu de pile à chaque erreur SQL (mesuré : « stack depth limit exceeded » après ~3000 refus) ;
   // la mesure en provoque des milliers, exprès. Réglage de la SESSION de mesure seulement.
   await db.exec("set max_stack_depth = '400MB'");
   const m = {};
   for (const r of kat) {
     m[r.t] = {};
-    for (const sp of SPALTEN) {
+    for (const sp of spalten) {
       let z;
       try { z = await messen(db, r, sp); } catch (e) { await db.exec("rollback").catch(() => {}); throw new Error(`${r.t} × ${sp} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
       m[r.t][sp] = `${z.L}/${z.I}/${z.M}/${z.S}`;
@@ -251,10 +251,10 @@ export async function kvSchluessel(db) {
 
 /** { clé: { compte: "L/E" } } — L : la policy de lecture (app_state_lesbar), E : la porte d'écriture (app_state_schreibbar ;
  *  les gardes de contenu, teilrecht / feldprojektion / eigen, jugent ENSUITE la valeur écrite et ne sont pas mesurées ici). */
-export async function matriceKv(db, keys) {
+export async function matriceKv(db, keys, spalten = SPALTEN) {
   const m = {};
   for (const k of keys) m[k] = {};
-  for (const sp of SPALTEN) {
+  for (const sp of spalten) {
     await db.exec("begin");
     try {
       await rolleSetzen(db, sp);
@@ -273,13 +273,13 @@ export async function matriceKv(db, keys) {
 // ------------------------------------------------------------------ STORAGE (bucket kv-dateien)
 export const STORAGE_NAMEN = ["file:m2x", "foto:m2x", "file:dokp-m2x", "demo:file:m2x", "state:lohn", "m2/unbekannt.json"];
 /** { "bucket/nom": { compte: "L/I/M/S" } } : un objet d'un AUTRE posé par le superutilisateur, puis essayé. */
-export async function matriceStorage(db) {
+export async function matriceStorage(db, spalten = SPALTEN) {
   const m = {};
   await db.exec("delete from storage.objects where name = any ($$" + "{" + STORAGE_NAMEN.map((n) => `"${n}"`).join(",") + "}" + "$$::text[])");
   for (const n of STORAGE_NAMEN) {
     await db.query("insert into storage.objects (bucket_id, name, metadata) values ('kv-dateien', $1, '{}')", [n]);
     m[`kv-dateien/${n}`] = {};
-    for (const sp of SPALTEN) {
+    for (const sp of spalten) {
       const L = await versuch(db, null, sp, async () => (await q(db, "select count(*)::int n from storage.objects where bucket_id = 'kv-dateien' and name = $1", [n]))[0].n);
       const M = await versuch(db, null, sp, async () => (await db.query("update storage.objects set metadata = '{}' where bucket_id = 'kv-dateien' and name = $1", [n])).affectedRows);
       const S = await versuch(db, null, sp, async () => (await db.query("delete from storage.objects where bucket_id = 'kv-dateien' and name = $1", [n])).affectedRows);
