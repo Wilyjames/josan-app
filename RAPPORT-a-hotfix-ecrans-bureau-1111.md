@@ -87,7 +87,15 @@ Captures avant/après : `HOTFIX-ECRANS/captures/avant-apres/` (Wochenbilanz, Fah
   ☆ et ✎ des tableaux) : NON contenues dans coord/train-ecrans-5, non refaites ici ; les bancs M2 PR-dispo-f-04,
   PR-tl-f-01, PR-lohn-f-03 attendent ce wagon.
 
+## Lot 3 (gênant résiduel) — @d88c3f0ac8
+`src/styles/bueroEcrans.js`, sous `(pointer:coarse)` : champs `.inp` / `.inp.cell` / `.w-betrag` (38-40 px) et petits
+gestes de modules (`.ca-btn.ca-sm`, `.qmu-btn`, `.btn-dark.sm`, `.btn-addp`, `.dc-blick-tab`, `.btn-wa.sm`, `.sx-link`,
+`.drow.klickbar`) à 44 px. Instrument : l'ouvreur d'un formulaire en ligne n'est plus pris pour son « Speichern ».
+Tableau : `HOTFIX-ECRANS/mesures/tableau-apres-lot3.md` — 🟢 partout (33 profils × 67 vues, 16 formulaires, rotation),
+cibles < 44 : 12 vues (iPad ≤ 820), 22-25 (≥ 834), bureau 0. Reste volontairement : jours du calendrier de Lohn
+(21×22, grille dense de 31 cases) et quelques puces de l'Assistent.
+Bancs : hotfix-ecrans-bureau-1111 9/9 ; 255 fichiers de style 3724/3724.
+
 ## POINT D'ARRÊT
-Lot 1 + 2 + H7 verts, RENDU 2 envoyé. Suite possible (lot 3, gênant résiduel) : cibles des grilles Lohn, Assistent,
-champs 38-40 px, `.ca-btn.ca-sm`, `.qmu-btn` ; faux positif « ouvreur » de l'instrument à corriger.
-Team/Komm (T1-T3) envoyés en FAUTE à A, non corrigés ici.
+Lots 1-3 + H7 verts et poussés, RENDU 3 envoyé. Team/Komm : T1 réglé par le wagon d620dbcf30, T2/T3 chez M2.
+Reste ouvert (gênant, non bloquant) : calendrier Lohn 21×22 au doigt, puces Assistent 34 px.
