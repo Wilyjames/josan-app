@@ -2,7 +2,7 @@
 // les clés de la maquette en entrées de prod (modules/chat/einreichen.js) et
 // rend le geste à onWahl, comme EinreichenBlatt. Rien n'est écrit ici.
 import { EINREICHEN } from "../chat/einreichen.js";
-import { useState } from "react";
+import { useState } from "react"; import { useRueckTaste } from "../maB3/rueckTaste.js";
 import { C2Menu } from "./MaC2Einreichen.jsx";
 import { C2ProblemWahl } from "./MaC2ProblemWahl.jsx";
 import { c2Eintrag, c2ProblemZiel } from "./ma-c2-verdrahtung.js";
@@ -10,9 +10,9 @@ import "./ma-c2-host.css";
 
 
 export default function MaC2EinreichenBlatt({ nurLesen = false, onWahl, onClose }) {
-  const [ansicht, setAnsicht] = useState("menu");
+  const [ansicht, setAnsicht] = useState("menu"); const zu = useRueckTaste(true, onClose);   // PR-ma-f-03 : le Retour ferme la feuille
   const onAktion = ({ a, v }) => {
-    if (a === "w-sheetx" || a === "hintergrund") { if (onClose) onClose(); return; }
+    if (a === "w-sheetx" || a === "hintergrund") { if (onClose) zu(); return; }
     if (a === "w-sheet") { setAnsicht("menu"); return; }
     if (a === "w-problem" && !nurLesen) { const z = c2ProblemZiel(v, EINREICHEN); if (z && onWahl) onWahl(z); return; }
     if (a === "w-form" && v === "problem" && !nurLesen) { setAnsicht("problem"); return; }

@@ -3,20 +3,21 @@
 //  sheetHtml() : H(i,c,t,s) = .sh-h, Fuß f(a,b) = .sh-f), Klassen der Palette (mx-) wie
 //  die Rohkonvertierung. Als Portal über dem Fenster, im Bereich .mad.
 // ============================================================
-import { useEffect } from "react";
+import { createContext, useContext, useEffect } from "react"; import { useRueckTaste } from "../maB3/rueckTaste.js";   // PR-ma-f-03 : le Retour ferme la feuille
 import { createPortal } from "react-dom";
 import { mq2StilEinsetzen } from "./stil.js";
 
+const BlattZu = createContext(null);   // PR-ma-f-03 : la croix de BlattKopf ferme par la même entrée d'historique que le fond
 const COL = { red: "mx-q-rot", gold: "mx-q-gold", blue: "mx-q-blau", amber: "mx-q-amber", green: "mx-q-ok" };
 
 /** H(i,c,t,s) der Maquette — `icon` ist das <svg> aus der Rohkonvertierung. */
 export function BlattKopf({ icon, c = "gold", t, s, onClose }) {
-  mq2StilEinsetzen();
+  mq2StilEinsetzen(); const blattZu = useContext(BlattZu);
   return (
     <div className="mx-sh-h">
       <span className={"mx-tic " + (COL[c] || COL.gold)}>{icon}</span>
       <span><b>{t}</b><small>{s}</small></span>
-      <button className="mx-x" onClick={onClose} aria-label="Schließen">
+      <button className="mx-x" onClick={blattZu || onClose} aria-label="Schließen">
         <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
       </button>
     </div>
@@ -24,12 +25,13 @@ export function BlattKopf({ icon, c = "gold", t, s, onClose }) {
 }
 
 export function Blatt({ offen, onClose, children, label = "Details" }) {
+  const zu = useRueckTaste(!!offen, onClose);
   useEffect(() => {
     if (!offen) return undefined;
-    const k = (ev) => { if (ev.key === "Escape" && onClose) onClose(); };
+    const k = (ev) => { if (ev.key === "Escape" && onClose) zu(); };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [offen, onClose]);
+  }, [offen, onClose, zu]);
   if (typeof document === "undefined") return null;
   // PORTAIL VERS LA RACINE .maapp, JAMAIS LE CORPS (n°301, « un portail de plus se justifie par écrit ») :
   // la feuille (.mx-sheet, position:fixed, z-index 21) s'ouvre depuis une carte au fond de .macontent ; elle doit
@@ -39,9 +41,9 @@ export function Blatt({ offen, onClose, children, label = "Details" }) {
   // le corps du document (hors .maapp, la feuille perdrait ses styles) : sans racine, la feuille reste en place.
   const blatt = (
     <>
-      <div className={"mx-scrim" + (offen ? " on" : "")} onClick={onClose} />
+      <div className={"mx-scrim" + (offen ? " on" : "")} onClick={zu} />
       <div className={"mx-sheet mx-q-blatt" + (offen ? " on" : "")} role="dialog" aria-modal="true" aria-label={label} aria-hidden={!offen}>
-        {offen ? children : null}
+        {offen ? <BlattZu.Provider value={zu}>{children}</BlattZu.Provider> : null}
       </div>
     </>
   );

@@ -36,7 +36,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   const buero = useBuero();
   const [blatt, setBlatt] = useState(null);   // "bs" | "pr" | { art: "voll" | "teil" | "ab", id } (FIX-TANK : les trois issues d'une Übergabe en un clic)
   const [fotoGesehen, setFotoGesehen] = useState({});   // Übergabe-Id → true : n°310 ⑨ — « Foto zuerst öffnen », bevor die drei Issues freigegeben sind
-  const [alt, setAlt] = useState(null); const [scan, setScan] = useState(false); const altZu = useRueckTaste(!!alt, () => setAlt(null));   // { id } : l'écran existant ; scan : le scanner au premier tap (P004-06) ; retour du navigateur = « ‹ Material » (P004-08)
+  const [alt, setAlt] = useState(null); const [scan, setScan] = useState(false); const altZu = useRueckTaste(!!alt, () => setAlt(null)); const scanZu = useRueckTaste(scan && !nurLesen, () => setScan(false));   // PR-ma-f-03 : le Retour ferme aussi le scanner   // { id } : l'écran existant ; scan : le scanner au premier tap (P004-06) ; retour du navigateur = « ‹ Material » (P004-08)
   const inventar = useMemo(() => mat.inventar || [], [mat.inventar]);
   const bewegungen = useMemo(() => mat.bewegungen || [], [mat.bewegungen]);
   const geparkt = useMemo(() => ausstandEintrag("state:material"), [mat.rueckgaben]); // eslint-disable-line react-hooks/exhaustive-deps -- comme MaterialMaBereich : la file se relit avec le magasin
@@ -413,7 +413,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
             <MaterialBlattUebergabe key={blatt.art + "|" + b.id} art={blatt.art} b={b} artikel={artikelVon(b.artikelId)} draussen={uebergabeUnterwegsMenge(b, bewegungen)} strittigAuf={transferQuelle(b, bewegungen)}
               maName={maName} onBestaetigen={mat.uebergabeBestaetigen} toast={toast} onClose={() => setBlatt(null)} />) : null; })()}
         </Blatt>
-      )}{scan && !nurLesen && <MaterialScan inventar={inventar} toast={toast} onClose={() => setScan(false)} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
+      )}{scan && !nurLesen && <MaterialScan inventar={inventar} toast={toast} onClose={scanZu} onErkannt={(id, einheit) => { setScan(false); setAlt({ id, einheit }); }} onBaustelle={(token) => { setScan(false); setAlt({ id: "bs." + token }); }} />}
     </div>
   );
 }

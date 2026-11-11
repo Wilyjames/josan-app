@@ -7,7 +7,7 @@
 //  l'élément concerné (n.ziel = { view, wi } côté Dispo legacy,
 //  { tab } côté MA, { route } quand le module v2 existera).
 // ============================================================
-import { useState, useRef, useEffect } from "react"; import { useAnkerUnterkante } from "../../../hooks/useAnkerUnterkante.js";
+import { useState, useRef, useEffect } from "react"; import { useAnkerUnterkante } from "../../../hooks/useAnkerUnterkante.js"; import { useRueckTaste } from "../../maB3/rueckTaste.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
@@ -78,7 +78,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  effect) : la liste est mémorisée par le hook, son identité ne change
   //  qu'avec les données.
   // ------------------------------------------------------------
-  const [vorListe, setVorListe] = useState(null);
+  const [vorListe, setVorListe] = useState(null); const panelZu = useRueckTaste(open, () => setOpen(false));   // PR-ma-f-03 : le Retour ferme le panneau (même ligne : les fiches citent ce fichier à la ligne)
   const [gemerkt, setGemerkt] = useState(null); const glKey = notifKey(who); const gesehen = gemerkt && gemerkt.schluessel === glKey ? gemerkt.gesehen : null; const setGesehen = (g) => setGemerkt({ schluessel: glKey, gesehen: g });   // audit 11.11 : la mémoire des arrivées appartient à UN destinataire — après un changement de profil, la première liste lue n'est pas une arrivée (comme au chargement)
   const [ruf, setRuf] = useState(null); if (ruf && gemerkt && gemerkt.schluessel !== glKey) setRuf(null);   // … et la carte du profil d'avant s'en va
   if (bereit && list !== vorListe) {
@@ -321,7 +321,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               onKorrigieren={korrigieren}
               onLesemarkierungZurueck={lesemarkierungOffen ? lesemarkierungZurueck : null}
               onAufgeraeumt={quittiert && darfAufraeumen(who) ? refresh : null} toast={toast} wochen={wochen}
-              onClose={() => setOpen(false)} /></AnrufStammdaten.Provider>
+              onClose={panelZu} /></AnrufStammdaten.Provider>
           </div>
         </>
       )}

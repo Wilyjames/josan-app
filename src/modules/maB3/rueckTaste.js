@@ -2,7 +2,7 @@
 // d'historique : le retour du navigateur / le geste retour quittait Material pour le Plan. À l'ouverture on pose UNE entrée
 // (même adresse) ; le retour la consomme et ferme la vue ; fermer par le bouton consomme la même entrée (history.back),
 // pour qu'il n'en reste aucune derrière. Sans window (serveur, bancs) : la fermeture est directe.
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef } from "react";
 
 const MARKE = "maB3Vue";
 /** Le cœur, sans React : `win` passé. Rend { schliessen, ab }. */
@@ -27,5 +27,7 @@ export function useRueckTaste(offen, zu) {
     h.current = r;
     return () => { r.ab(); h.current = null; };
   }, [offen]);
-  return useCallback(() => { if (h.current) h.current.schliessen(); else if (zuRef.current) zuRef.current(); }, []);
+  // PR-ma-f-03 (11.11) : une fermeture simple (les refs ne se lisent qu'à l'appel), sans useCallback — des bancs appellent
+  // les feuilles comme de simples fonctions, React simulé par useEffect/useRef/useState seulement.
+  return () => { if (h.current) h.current.schliessen(); else if (zuRef.current) zuRef.current(); };
 }
