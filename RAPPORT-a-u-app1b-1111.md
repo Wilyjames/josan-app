@@ -15,7 +15,6 @@ App.jsx = 22520 lignes à chaque commit (on remplace, on n'insère pas).
 | P025-F1 · P035-3 (Hinweis Einsatzleitung) | 13502 | 7088cf1e25 | p025-f1-einsatzleiter-hinweis : 1 → 0 |
 | P060-F4 MAJEUR · P060-F5 (Mein Konto) | 17774-17776 | f91f3a5794 | p060-f4-f5-mein-konto : 1 → 0 |
 | PR-dispo-c-14 (WhatsApp gesendet, collision) | 1964 (13024 rendue intacte) | 003560b3b0 → révisé (gesendet épinglé par plan-als-bild:302) | pr-dispo-c-14-wa-gesendet-kollision (2 cas) : 1 → 0 |
-| P059-6 part App (Stundenlöhne : la saisie en attente reste affichée) | 619, 14141, 14185, 14195 | 4aa80755b2 | p059-6-stundenlohn-feld-app (copie du .rouge du parcours 059) : 1 → 0 |
 | R29A-6 (accOf sans mailGleich) | 18752 | e0a0c9196b | r29a-6-accof-mailgleich : 1 → 0 |
 | PR-tl-l-01 MAJEUR (lenteur Anträge) | 13552-13553 | 9a9ecf4bfa | pr-tl-l-01-antraege-alleinsaetze (copie du .rouge M2) : 1 → 0 |
 
@@ -30,6 +29,7 @@ App.jsx = 22520 lignes à chaque commit (on remplace, on n'insère pas).
 - **P060-F5** : bornes reprises du rapport du parcours 060 (nom 1-80, téléphone `^[+0-9 /()-]*$`, date ≤ aujourd'hui). Refuser une saisie fausse ne retire aucun droit.
 
 ### Non posé, avec raison
+- **P059-6** (619/14141/14185/14195) : posée en 4aa80755b2 puis REVERTÉE en b7c399dbc3. Elle rougit l'épingle du train ext08-tarif-matrix:84 (compte 5 `<TarifFeld className="inp cell lohn"`), alors que StundenlohnFeld enveloppe TarifFeld. Fiche `PATCHS-APPJSX/P059-6.md` ; FAUTE routée pour déplacer l'épingle.
 - **P025-F7 · PR-gf-c-15** (13409/13416) : remplacement prêt dans `PATCHS-APPJSX/P025-F7-PR-gf-c-15.md`. Bloqué par l'épingle abwesenheit/__tests__/fehler71…:205. FAUTE envoyée à M1.c-zeit (bus …msaa).
 - **P055-F3** (objekt:"Antrag") : attend la part texte a/rev-durchfuehrung-1111 @74b50e79c4 (pas au train).
 - **D-1** (2381) : attend la garde planung.js (A.l-f19) et schreibfile.js (A.l-revue-d).
@@ -37,8 +37,13 @@ App.jsx = 22520 lignes à chaque commit (on remplace, on n'insère pas).
 - **S-FLOTTE-03b** : déjà corrigée @67b80674a1 (P043-1 / P023-D1, au train 32).
 - **P025-F2** : déjà corrigée @ef56bbdd55 (au train) ; banc p025-band vert sur la tête.
 
-## Preuves (RENDU)
-Voir le message RENDU (bus) : merge-tree, lecteurs d'App.jsx avant/après sur l'arbre fusionné, eslint, build, wc.
+## Preuves (RENDU 1, tête 6f7f3e67bd)
+- Sur origin/coord/train-ecrans-5 @50b269f5a7 : 17 devant, 11 derrière (le train a pris express 31i ; pas d'INFO reçue, donc pas de merge). `git merge-tree --write-tree` : propre. Propre aussi avec m1/hotfix-kraft-ordnen-1111 et a/hotfix-dispo-standard-1111.
+- Sur origin/a/lot-c-sid-1111 @b7c9c650c9 : conflits nommés, App.jsx l.1964-1966 (setWaState/setMsgs/setLohn voisins), 4334 (openA/openAEnt), 13362 et 13457 (date du refus), 17774-17776 (saveInfo) ; docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md (conflit déjà présent entre le train et lot-c). Résolution : étape 2.
+- Lecteurs d'App.jsx (tous les fichiers de test qui nomment legacy/App.jsx) sur l'ARBRE FUSIONNÉ 9b0cc65e63 (= tête 4aa80755b2 + train 50b269f5a7) : 782 fichiers, 8862 tests, 7 rouges dans 6 fichiers. Avant, sur le train 50b269f5a7 : 777 fichiers, 8848 tests, 10 rouges dans 6 fichiers. Seul neuf : ext08-tarif-matrix (dû à P059-6, revertée depuis). Verdi : parcours-059 p059-6 (idem).
+- Après le revert, sur la fusion 3f0858bbf3 (= tête 6f7f3e67bd + train) : rejeu ciblé (34 fichiers : lecteurs de TarifFeld/LohnSaetze, u-app1-1111, parcours-059, ext08, les 6 rouges du train), code 1 → 10 rouges dans 6 fichiers, tous déjà rouges sur le train ; ext08 vert.
+- Rouges du train (non à moi) : r3638/pult-antwort-empfaenger, wortlaut-459, wortlaut-477, diagnose/praefixliste, verwaltung/sim5-t6u-cascade-16, parcours-059 p059-6 (.rouge).
+- eslint App.jsx + u-app1-1111 : 0 erreur (1 avertissement préexistant, l.4492). `npm run build` : 0. wc : App.jsx 22520 · styles.js 21440 · roles.js 1901. Co-Authored-By : 0.
 
 ## POINT D'ARRÊT
 Étape 1 rendue. Prochain pas : étape 2 (plan de réconciliation du Lot C au chef d'abord), puis P025-F7 dès que M1.c-zeit a déplacé l'épingle.
