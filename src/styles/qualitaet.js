@@ -148,7 +148,7 @@ import { REFONTE_CSS } from "./refonte/index.js"; import { MOBIL_FEIN_CSS } from
  .ln-mgmt>.kpis{display:flex;flex-wrap:wrap}
  .ln-mgmt>.kpis>.kpi{flex:1 1 calc(50% - var(--sp-2));min-width:0}
 }
-.lohn-pruef .kf-zahlen>.kf-zahl:has(>small){order:1;flex-basis:100%}
+/* HOTFIX 11.11 ③ : la Kachel Stunden reste dans la grille à deux colonnes (refonte/lohn.js) — plus de rangée pleine largeur */
 
 /* Q12 · MATERIAL › TEAM-MITTEILUNG (O1) : am Büro nahm die Tagesauswahl
    (.jw, width:max-content) die ganze Reihe (976 px) und ließ dem Textfeld

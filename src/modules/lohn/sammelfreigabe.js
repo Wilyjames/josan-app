@@ -34,7 +34,7 @@ import {
   LOHN_KONFIG_KEY, LOHN_FREIGABE_KEY, LOHN_FREIGABE_QK, FREIGEGEBEN,
   freigabeSchluessel, lohnDokumentSperrText, lohnKlaerungSperrText,
   lohnOhneSatzSperrText, lohnZeilenVon, gearbeiteteFunktionen, freigabeZuruecknehmenRoh,
-  freigabeVeraltet, ZURUECKGENOMMEN,
+  freigabeVeraltet, ZURUECKGENOMMEN, freigabeServerRefus,
 } from "./repository.js";
 import * as klaerung from "./klaerung.js";
 import { lohnBlocker } from "./pruefassistent.js";
@@ -192,10 +192,10 @@ const _roh = {
       neu[k] = rec;
       return { k, rec, vorher: (alt && alt.status) || "offen" };
     });
-    await sSet(LOHN_FREIGABE_KEY, { ...plan.alle, ...neu });
-    await Promise.all(recs.map(({ k, rec, vorher }) => logEreignis({ domaene: "lohn", aktion: "lohn_freigegeben",
+    await sSet(LOHN_FREIGABE_KEY, { ...plan.alle, ...neu }).catch(freigabeServerRefus(monat));   // PR-lohn-c-02 : refus de la garde serveur dit en clair
+    await Promise.all(recs.map(({ k, rec, vorher }) => Promise.resolve().then(() => logEreignis({ domaene: "lohn", aktion: "lohn_freigegeben",
       akteur: von, ref: k, vorher, nachher: rec.status,
-      details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null } })));
+      details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null } })).catch(() => { /* c-lohn1 11.11 : la trace ne défait pas une écriture déjà vraie (comme à l'unité) */ })));
     try {
       // S4 (c-lohn1, 11.11.2026) : comme à l'unité (repository.js:623, 05.11.2026) — une Freigabe APRÈS une
       // reprise est un fait neuf : les deux cloches d'avant se retirent et le texte le dit.

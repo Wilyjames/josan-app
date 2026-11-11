@@ -59,5 +59,29 @@ export function fensterVoll(liste, max = VERLAUF_FENSTER_MAX, archivNichtLeer = 
 export function eintraegeAnzeige(anzahl, voll) {
   const n = Number(anzahl);
   const sauber = Number.isFinite(n) ? Math.max(0, Math.trunc(n)) : 0;
+  if (voll && sauber === 0) return `0 · ${NULL_VERMERK}`;   // P070-11 : « 0+ » ne se lit pas — zéro est exact, la réserve se dit en mots
   return voll ? `${sauber}+` : String(sauber);
+}
+
+// ============================================================
+//  11.11.2026 · P070-11 (parcours 070) — « 0+ Einträge » NE SE LIT PAS.
+//
+//  Derrière ZÉRO résultat, le « + » de la décision 42 se lisait « zéro ou
+//  plus » : ni un nombre, ni une phrase. Ce que l'écran sait, c'est « rien
+//  dans ce qui a été lu ; l'archive n'est pas cherchée ». Le chiffre reste
+//  « 0 » (il est vrai), la réserve se dit en mots. Tout nombre > 0 garde son
+//  « + » (décision 42 inchangée). L'écran pose le chiffre en gras et la
+//  réserve APRÈS le mot « Einträge » : les deux morceaux sortent d'ici.
+// ============================================================
+export const NULL_VERMERK = "Archiv nicht durchsucht";
+
+/** Le chiffre seul (en gras à l'écran) : « 0 » derrière zéro, sinon `eintraegeAnzeige`. */
+export function eintraegeZahl(anzahl, voll) {
+  const t = eintraegeAnzeige(anzahl, voll);
+  return t.startsWith("0 · ") ? "0" : t;
+}
+
+/** La réserve en mots — non vide seulement pour zéro dans une fenêtre qui a un « derrière ». */
+export function nullVermerk(anzahl, voll) {
+  return eintraegeAnzeige(anzahl, voll).startsWith("0 · ") ? NULL_VERMERK : "";
 }
