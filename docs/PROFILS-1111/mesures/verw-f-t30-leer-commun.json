@@ -1,0 +1,79 @@
+{
+ "rolle": "verwaltung",
+ "breite": 1440,
+ "wann": "2026-11-11T10:32:02.345Z",
+ "funde": [
+  {
+   "wo": "plan",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "plan › Zu tun",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "plan › Nach Zeitraum",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "plan › Deckung",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "plan › Eingang",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "postfach",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "postfach › Zu tun",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "postfach › Nach Zeitraum",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "postfach › Deckung",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "postfach › Eingang",
+   "oeffner": "＋ Papier-Leistungsnachweis erfassen",
+   "dialog": "",
+   "speichern": null
+  },
+  {
+   "wo": "abweichungen",
+   "oeffner": "Abweichung erfassen",
+   "dialog": "",
+   "speichern": "Erfassen",
+   "knopf": "grau",
+   "schreib": [],
+   "meldung": [],
+   "dialogDanach": ""
+  }
+ ],
+ "konsole": [],
+ "fehler": []
+}

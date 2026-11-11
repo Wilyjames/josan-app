@@ -44,3 +44,17 @@ Aucun débordement horizontal, aucun élément hors écran, aucun tableau qui so
 ## 6. Bancs
 - `npx vitest run src/__tests__/profils-1111/verw-f-01-champs-sous-16px-telephone.rouge.test.js` → 1 (ROUGE voulu, PR-verw-f-01).
 - Sondes de scénario (monde local nécessaire) : `node scripts/profils-1111/verw-f-welt.mjs --dist <dist>` puis `verw-f-miete.mjs material 390`, `verw-f-fz.mjs 390`, `verw-f-leer.mjs <rolle> <breite> <sortie>`, `verw-f-geld.mjs <rolle> 1440 <sortie>`.
+
+## TRAIN 30 (fondu le 11.11) — rien de neuf
+Banc `verw-f-01-…rouge.test.js` : toujours 8 rouges / 1 témoin vert. **Jugé au Chromium** (les bancs statiques ne lisent pas
+`:is()` / `:not(#…)`) : 3 rôles × 66 écrans à 390 px = **152 champs sous 16 px sur 43 écrans**, 0 débordement, 0 élément hors
+écran, 0 erreur d'app. Les 2 seuls 4xx sont les limites du banc (`papierkorb … daten->>vorlage`, `admin-accounts` absent).
+Scénarios `verw-f-miete` et `verw-f-fz` rejoués : verts.
+
+## Ce qui restait du passage 1 — fait
+- **Formulaires vides des écrans communs** : `abweichungen` → bouton « Erfassen » **gris** sur formulaire vide, rien d'écrit (bon).
+  `plan` / `postfach` → le seul ouvreur mène à un dépôt de fichier, sans bouton d'enregistrement : pas de geste à vide à mesurer.
+  `quartal`, `bilanz`, `datencenter` → aucun formulaire pour ce rôle.
+- **Saisie du Lagerist** (`verw-f-lager.mjs`, outil neuf) : « Lager & Bestand » → vide et invalide refusés avec « Name ist Pflicht »
+  et **0 écriture** ; valide → `PATCH state:material` 200. « QR-Verfolgung & Verlauf » : écran de scan, aucun formulaire.
+- **Aucune faute neuve.** Relevés : `mesures/verw-f-t30-*.json`.
