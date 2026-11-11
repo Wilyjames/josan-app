@@ -2,11 +2,12 @@
 // (« Material wurde vom Einsatzleiter geplant »). Attendu : aucun avis quand elle est l'auteur.
 import { describe, it, expect } from "vitest";
 import { zeile, ausfuehren } from "./_app.js";
+import { materialGeplantNotif } from "../../modules/notifications/ereignisse.js";   // u-app1 : la garde compare le destinataire de l avis au profil (rollen-inventar-wache : pas de nom de rôle)
 
 const code = zeile('&&f==="name"&&clean(v)){const m=week.blocks[bi]&&week.blocks[bi].mat[mi];meldeMaterial(');
 function setMatMeldet({ drole, f = "name", v = "Kegel" }) {
   const rufe = [];
-  ausfuehren(code, { kannMaterial: true, drole, f, v, bi: 0, mi: 0, clean: (s) => String(s || "").trim(),
+  ausfuehren(code, { materialGeplantNotif, kannMaterial: true, drole, f, v, bi: 0, mi: 0, clean: (s) => String(s || "").trim(),
     week: { blocks: [{ mat: [{ tag: 2 }] }] }, meldeMaterial: (bi, d) => rufe.push([bi, d]) });
   return rufe;
 }
