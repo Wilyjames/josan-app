@@ -42,7 +42,8 @@ export function messen(opt = {}) {
     }
     return null;
   };
-  const versteckt = (el) => { for (let e = el; e; e = e.parentElement) { if (e.getAttribute && (e.getAttribute("aria-hidden") === "true" || e.hasAttribute("inert") || (e.classList && e.classList.contains("toasts")))) return true; } return false; };
+  const srOnly = (e) => { const z = getComputedStyle(e); if ((z.clipPath && z.clipPath !== "none") || (z.clip && z.clip !== "auto")) { const r = e.getBoundingClientRect(); return r.width <= 2 || r.height <= 2; } return false; };
+  const versteckt = (el) => { for (let e = el; e; e = e.parentElement) { if (e.nodeType === 1 && e !== document.body && srOnly(e)) return true; if (e.getAttribute && (e.getAttribute("aria-hidden") === "true" || e.hasAttribute("inert") || (e.classList && e.classList.contains("toasts")))) return true; } return false; };
 
   // ---------------------------------------------------------------- hscroll
   const se = document.scrollingElement || document.documentElement;
@@ -60,7 +61,12 @@ export function messen(opt = {}) {
     out.hscroll = { scrollWidth: sw, fautifs: fautifs.slice(0, MAX) };
   }
 
-  const rgba = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
+  const rgba = (c) => {
+    if (!c) return null;
+    let m = c.match(/color\(srgb\s+([\d.e-]+)\s+([\d.e-]+)\s+([\d.e-]+)(?:\s*\/\s*([\d.e-]+%?))?\)/);
+    if (m) return [m[1] * 255, m[2] * 255, m[3] * 255, m[4] == null ? 1 : (m[4].endsWith("%") ? parseFloat(m[4]) / 100 : +m[4])];
+    m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
+  };
   const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
   const misch = (o, u) => [o[0] * o[3] + u[0] * (1 - o[3]), o[1] * o[3] + u[1] * (1 - o[3]), o[2] * o[3] + u[2] * (1 - o[3]), 1];
 
