@@ -24,7 +24,7 @@ describe("Freigabe : un double clic, une seule question", () => {
       const g = geste(name);
       expect(g).toMatch(new RegExp(`const ${name} = async \\(\\) => \\{ if \\(laeuftRef\\.current\\) return; laeuftRef\\.current = true; try \\{`));
       expect(g.indexOf("laeuftRef.current = true")).toBeLessThan(g.indexOf("await frage("));
-      expect(g).toMatch(/setBusy\(false\); \} finally \{ laeuftRef\.current = false; \}\n  \};$/);
+      expect(g).toMatch(/setBusy\(false\); \} finally \{ laeuftRef\.current = false; \}\n {2}\};$/);
     });
   }
 });

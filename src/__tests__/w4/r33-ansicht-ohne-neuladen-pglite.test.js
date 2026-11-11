@@ -30,7 +30,7 @@ const GROSS = "state:p5a-gross";
 const KLEIN = "state:p5a-klein";
 const gross = (i) => Array.from({ length: 200 }, (_, j) => ({ id: "e" + j, text: "Eintrag " + j + " · " + i }));
 const roh = async (text, p) => (await G.db.query(text, p)).rows;
-const ruhe = async () => { for (let i = 0; i < 40; i++) await new Promise((r) => setTimeout(r, 25)); };
+import { ruhe as stilleRuhe } from "../_stille.js"; const ruhe = stilleRuhe;   // LOT H : le silence réel de l'app, au plus la seconde d'avant (40 × 25 ms)
 const admin = async (text, p) => { await ruhe(); await G.db.exec("reset role"); return (await G.db.query(text, p)).rows; };
 
 let S, SB;

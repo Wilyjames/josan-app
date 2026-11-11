@@ -54,7 +54,7 @@ import { materialRepository, MATERIAL_KEY } from "../../material/repository.js";
 import { _resetDemo as glockenZuruecksetzen } from "../../notifications/repository.js";
 import {
   SCHREIB_BEREICHE, MATERIAL_SCHREIBT, DISPO_PLAN_SCHREIBT, FUHRPARK_SCHREIBT,
-  DARF_RECHTE_AENDERN, schreibRollen, darfSchreiben, schreibRechteFehler,
+  schreibRollen, darfSchreiben, schreibRechteFehler,
   unentziehbar, darfFuhrparkSchreiben, BETRIEBSREGELN_ROLLEN } from "../../../lib/roles.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
