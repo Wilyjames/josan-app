@@ -36,7 +36,7 @@ Der Administrator nimmt einer Rolle « Baustellen-Adressen bearbeiten » (`baust
 - Manifest : `supabase/baseline/manifest-abweichungen.json` → `ausstehend["20261111428800"]`.
 
 **NICHT EINSCHALTEN, BEVOR 20261111428800 LIEGT** (Staging, dann Prod).
-Client : das Wagen `m2/zero-pr-gf-c-12-1111` richtet den Bildschirm aus ; er liest diesen Schalter nicht.
+Client : das Wagen `m2/zero-pr-gf-c-12-1111` (@bfc89fbe32, Zug 33 mit 428800) liest diesen Schalter (Wert « ein », readFromKarte) : unter EIN sperrt der Bildschirm das Adressfeld ohne das Recht `baustellen.adresse_bearbeiten` (« 🔒 Nur lesen »). Das deckt beide Server-Fälle : Adresse ALLEIN → 42501 ; Adresse MIT anderen Feldern → die Projektion verwirft die Adresse still. Weitere Schreiber ohne Rechte-Prüfung (Kraftstoff › Adressen, Plan-Umbenennen, Baustellen-Kaskade) : siehe Beweis `src/__tests__/zero-preuve-gf-c-12-1111/profils-adresse-ohne-recht-pglite.test.js` — vor EIN client-seitig zu schließen.
 
 ## Einschalten / Zurück
 - Ein : `update public.app_config set value = jsonb_set(value, '{stammdaten.adresse_nur_recht}', '"ein"', true) where key = 'read_from';`
