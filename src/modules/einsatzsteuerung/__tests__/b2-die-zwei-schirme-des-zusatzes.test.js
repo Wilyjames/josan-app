@@ -144,7 +144,7 @@ describe("① Schicht-Detail montre les six familles du contrat", () => {
     expect(h, "un critique se lit dans une pastille rouge").toContain('class="wchip red"');
     expect(h, "une proposition attend, et le dit en ambre").toContain("Vorgeschlagen");
     expect(h).toContain("Bestätigt");
-    expect(h, "la confirmation porte sa date").toContain("2026-09-29T05:00:00.000Z");
+    expect(h, "la confirmation porte sa date, à l'heure de Berlin (revue 11.11, D1)").toContain("29.09.2026, 07:00"); expect(h, "jamais l'horodatage brut").not.toContain("2026-09-29T05:00:00.000Z");
   });
 
   it("l'ordre est celui de la regle : le critique d'abord", () => {
@@ -166,7 +166,7 @@ describe("① Schicht-Detail montre les six familles du contrat", () => {
     for (const mot of ["zu tun", "geplant", "erfolgt", "Unterschrift ausstehend", "Nachweis erhalten"])
       expect(h, mot).toContain(mot);
     expect(h).toContain("Einweisung ist Pflicht");
-    expect(h).toContain("2026-09-28T18:00:00.000Z");
+    expect(h).toContain("28.09.2026, 20:00"); expect(h).not.toContain("2026-09-28T18:00:00.000Z");   // revue 11.11, D1 : heure de Berlin
     expect(h, "un etat se pose, il ne se lit pas dans une note")
       .toContain("Ein Status wird gesetzt, nie aus einer Notiz gelesen.");
   });
@@ -177,7 +177,7 @@ describe("① Schicht-Detail montre les six familles du contrat", () => {
     expect(h).toContain("4711");
     expect(h).toContain("Ausweis, Nachweis, PSA");
     expect(h).toContain("Nachtschicht, Übergabe am Tor");
-    expect(h).toContain("2026-09-28T19:00:00.000Z");
+    expect(h).toContain("28.09.2026, 21:00"); expect(h).not.toContain("2026-09-28T19:00:00.000Z");   // revue 11.11, D1 : heure de Berlin
   });
 
   it("les pastilles du haut comptent ce qui attend — et aucune n'est nue", () => {

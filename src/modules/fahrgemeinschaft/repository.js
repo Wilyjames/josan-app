@@ -281,7 +281,7 @@ const _roh = {
   async einsteigen(id, { maId, name, rolle = null, schreibRechte = null } = {}, akteur) {
     // VT10F-G4-001 — le droit AVANT le magasin.
     const rfEinsteigen = fahrgemeinschaftRechtFehler(rolle, schreibRechte);
-    if (rfEinsteigen) throw new Error(rfEinsteigen);
+    if (rfEinsteigen) throw new Error(rfEinsteigen); werPruefen(maId, name);   // 11.11.2026 : personne choisi = personne ne monte (fgTueren1111.js ①)
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fahrt nicht gefunden.");
@@ -567,7 +567,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
   fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId } from "./glocken.js";
-import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js";
+import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -622,7 +622,7 @@ const invalidiereAlles = () => {
  *  Le point de rencontre : le Treffpunkt choisi, sinon l'Unterkunft. */
 function mitfahrTextFuer(fg) {
   const treff = clean(fg.treffpunkt) || clean(fg.unterkunftName) || "";
-  return `${fg.baustelle} am ${fg.datum}`
+  return `${fg.baustelle} am ${tagDe(fg.datum)}`
     + (fg.abfahrtZeit ? ` · Abfahrt ${fg.abfahrtZeit}` : fg.uhrzeit ? ` · Beginn ${fg.uhrzeit}` : "")
     + (treff ? ` · Treffpunkt: ${treff}` : "")
     + (fg.kennzeichen ? ` · Fahrzeug ${fg.kennzeichen}` : "");
@@ -734,8 +734,8 @@ const _vorschlaege = {
       titel: neu.length ? `Fahrgemeinschaft möglich: ${clean(baustelle)}`
         : `Fahrgemeinschaft: ${clean(baustelle)} — nichts mehr offen`,
       text: neu.length
-        ? `${neu.length} Vorschlag/Vorschläge am ${datum} — Ersparnis bis ${neu[0].kmErsparnis != null ? neu[0].kmErsparnis + " km" : "unbekannt"}.`
-        : `${datum}: keine offenen Vorschläge mehr.`,
+        ? `${neu.length} Vorschlag/Vorschläge am ${tagDe(datum)} — Ersparnis bis ${neu[0].kmErsparnis != null ? neu[0].kmErsparnis + " km" : "unbekannt"}.`
+        : `${tagDe(datum)}: keine offenen Vorschläge mehr.`,
       ziel: { view: "fahrgemeinschaft" } });
     return neu;
   },
@@ -811,7 +811,7 @@ const _fahrgemeinschaften = {
     const schonBestaetigt = fg.id
       ? alt.find((x) => x && x.quelleVorschlagId === fg.id && x.status === "Bestätigt")
       : null;
-    if (schonBestaetigt) return schonBestaetigt;
+    if (schonBestaetigt && await rejeuErledigt(schonBestaetigt, fg, null, akteur, "bestätigt")) return schonBestaetigt;   // 11.11.2026 : le rejeu se juge sur la file (fgTueren1111.js ④, aide en fin de fichier)
     // Règles 9/10 : personne dans deux FG confirmées de la même journée.
     pruefeKollision(alt, fg, null);
     await monatSperrePruefen(fg.datum, "Fahrgemeinschaft bestätigen");
@@ -848,9 +848,9 @@ const _fahrgemeinschaften = {
     const schonAbgelehnt = daten && daten.id
       ? alt.find((x) => x && x.quelleVorschlagId === daten.id && x.status === "Abgelehnt")
       : null;
-    if (schonAbgelehnt) return schonAbgelehnt;
+    if (schonAbgelehnt && await rejeuErledigt(schonAbgelehnt, daten, grund, akteur, "abgelehnt")) return schonAbgelehnt;   // 11.11.2026 : idem
     await monatSperrePruefen(daten && daten.datum, "Fahrgemeinschaft ablehnen");
-    const neu = { ...daten, id: rid(), status: "Abgelehnt", ablehnGrund: clean(grund),
+    const neu = { ...ohnePrivatadressen(daten), id: rid(), status: "Abgelehnt", ablehnGrund: clean(grund),   // 11.11.2026 : §12, fgTueren1111.js ②
       quelleVorschlagId: daten.id || null, abgelehntVon: akteur || null, ts: new Date().toISOString() };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: [...alt, neu] });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "abgelehnt", akteur,
@@ -864,7 +864,7 @@ const _fahrgemeinschaften = {
       await melde({ id: fgAbgelehntGlockenId(neu.datum, neu.baustelle, drole),
         an: "dispo:" + drole, typ: "fahrgemeinschaft_abgelehnt", prioritaet: "info",
         titel: `Fahrgemeinschaft abgelehnt: ${neu.baustelle}`,
-        text: `${neu.datum} · Grund: ${neu.ablehnGrund} — neue Analyse möglich.`,
+        text: `${tagDe(neu.datum)} · Grund: ${neu.ablehnGrund} — neue Analyse möglich.`,
         ziel: { view: "fahrgemeinschaft" } });
     return neu;
   },
@@ -967,7 +967,7 @@ const _fahrgemeinschaften = {
     if (fg.status !== "Abgelehnt")
       throw new Error(`Diese Fahrgemeinschaft ist nicht abgelehnt (Status: ${fg.status}).`);
     await monatSperrePruefen(fg.datum, "Ablehnung aufheben");
-    const kandidat = { ...fg, status: "Bestätigt" };
+    simulationPruefen(fg); const kandidat = { ...ohnePrivatadressen(fg), status: "Bestätigt" };   // 11.11.2026 : §4 et §12, fgTueren1111.js ②③
     pruefeKollision(alt, kandidat, id);
     const neu = { ...kandidat, ablehnGrund: null, abgelehntVon: null,
       ablehnungAufgehobenVon: akteur || null, ablehnungAufgehobenGrund: clean(grund),
@@ -1091,7 +1091,7 @@ const _fahrgemeinschaften = {
         titel: "Fahrer fehlt — Mitarbeiter entfernt",
         text: `${fgsF.length} Fahrgemeinschaft(en) ohne Fahrer: `
           + fgsF
-            .map((fg) => `${fg.baustelle || "—"} am ${fg.datum || "—"}`).join(" · ")
+            .map((fg) => `${fg.baustelle || "—"} am ${tagDe(fg.datum) || "—"}`).join(" · ")
           + " — Mitfahrer bleiben eingetragen, bitte neuen Fahrer setzen.",
         ziel: { view: "fahrgemeinschaft" } });
     return { fahrten: betroffen.length, alsFahrer, alsMitfahrer };
@@ -1144,7 +1144,7 @@ const _fahrgemeinschaften = {
       typ: "fahrgemeinschaft_fahrer_fehlt", prioritaet: "wichtig",
       titel: "Fahrer fehlt — Schicht nicht durchgeführt",
       text: `${betroffen.length} Fahrgemeinschaft(en) ohne Fahrer: `
-        + betroffen.map((fg) => `${fg.baustelle || "—"} am ${fg.datum || "—"}`).join(" · ")
+        + betroffen.map((fg) => `${fg.baustelle || "—"} am ${tagDe(fg.datum) || "—"}`).join(" · ")
         + " — Mitfahrer bleiben eingetragen, bitte neuen Fahrer setzen.",
       ziel: { view: "fahrgemeinschaft" } });
     return { fahrten: betroffen.length };
@@ -1249,7 +1249,7 @@ const _fahrgemeinschaften = {
     const fg = alt.find((x) => x.id === id);
     if (!fg) throw new Error("Fahrgemeinschaft nicht gefunden.");
     const wer = maId || norm2(name);
-    if (!wer) throw new Error("Wer bestätigt?");
+    if (!wer) throw new Error("Wer bestätigt?"); if (!fgIstDabei(fg, { maId, name })) throw new Error(FG_NICHT_DABEI);   // 11.11.2026 : fgTueren1111.js ⑤
     // 17.09.2026 (Gate Sweep ⑦) — « ich komme » deux fois n'est pas deux
     // réponses : la seconde rend la pièce telle quelle, sans trace de plus.
     if (fg.empfangen && fg.empfangen[wer]) return fg;
@@ -1268,7 +1268,7 @@ const _fahrgemeinschaften = {
       await melde({ id: `fg-empfang:${id}:${wer}`, an: "ma:" + fg.fahrer.maId,
         typ: "fahrgemeinschaft_empfang", prioritaet: "info",
         titel: "Mitfahrer bestätigt", ziel: { view: "fahrgemeinschaft" },
-        text: `${name || maId} kommt mit — ${fg.baustelle || ""} am ${fg.datum || ""}.` });
+        text: `${name || maId} kommt mit — ${fg.baustelle || ""} am ${tagDe(fg.datum)}.` });
     return neu;
   },
 
@@ -1421,7 +1421,7 @@ const _fahrgemeinschaften = {
         for (const drole of FG_STORNO_EMPFAENGER)
           await melde({ id: fgStornoGlockenId(fg.id, drole), an: "dispo:" + drole,
             typ: "fahrgemeinschaft_storno", prioritaet: "wichtig",
-            titel: `Fahrgemeinschaft neu ordnen: ${fg.baustelle} am ${fg.datum}`,
+            titel: `Fahrgemeinschaft neu ordnen: ${fg.baustelle} am ${tagDe(fg.datum)}`,
             text: grund, ziel: { view: "fahrgemeinschaft" } });
       }
     }
@@ -1464,7 +1464,7 @@ const _fahrgemeinschaften = {
           await melde({ id: fgProblemGlockenId(fg.id, p.typ, p.text, drole),
             an: "dispo:" + drole,
             typ: "fahrgemeinschaft_" + p.typ, prioritaet: "wichtig",
-            titel: `Fahrgemeinschaft prüfen: ${fg.baustelle} am ${fg.datum}`,
+            titel: `Fahrgemeinschaft prüfen: ${fg.baustelle} am ${tagDe(fg.datum)}`,
             text: p.text, ziel: { view: "fahrgemeinschaft" } });
         if (p.typ === "fahrzeug_problem")
           await melde({ id: fgFahrzeugGlockenId(fg.id), an: "dispo:fuhrpark",
@@ -1478,7 +1478,7 @@ const _fahrgemeinschaften = {
           if (m.maId) await melde({ id: `fg-ausfall:${fg.id}:${m.maId}`, an: "ma:" + m.maId,
             typ: "fahrgemeinschaft_fahrer_ausgefallen", prioritaet: "wichtig",
             titel: "Deine Fahrgemeinschaft hat ein Problem",
-            text: `${fg.baustelle} am ${fg.datum}: der Fahrer ist ausgefallen — die Einsatzleitung organisiert neu.`,
+            text: `${fg.baustelle} am ${tagDe(fg.datum)}: der Fahrer ist ausgefallen — die Einsatzleitung organisiert neu.`,
             ziel: { view: "plan" } });
     }
     if (geaendert) {
@@ -1662,7 +1662,7 @@ export const fgProblemRepository =
   wache: torWache("fahrgemeinschaft"),
 });
 
-const norm2 = (s) => String(s || "").trim().toLowerCase();
+const norm2 = (s) => String(s || "").trim().toLowerCase(); async function rejeuErledigt(schon, daten, grund, akteur, wort) { const r = entscheidungsRejeu(schon, await _vorschlaege.liste(), daten, grund); if (r === "reste") { await fgVorschlagRepository.entfernen(daten.id, akteur, wort); if (grund != null && clean(grund) !== clean(schon.ablehnGrund)) await logEreignis({ domaene: "fahrgemeinschaft", aktion: "erneut_abgelehnt", akteur, grund: clean(grund), ref: schon.id, details: { datum: schon.datum, baustelle: schon.baustelle } }); } return r !== "neu"; }   // audit 11.11.2026 · fgTueren1111.js ④ ; rev F2 : un second motif va au Verlauf, pas dans une seconde pièce
 
 /** Règles 9/10 — personne dans deux Fahrgemeinschaften CONFIRMÉES le même
  *  jour. `ausserId` : la FG en cours de modification ne se heurte pas à
@@ -1675,7 +1675,7 @@ function pruefeKollision(alle, fg, ausserId) {
     && [x.fahrer, ...(x.mitfahrer || [])].some((p) => p
       && ((p.maId && beteiligte.has(p.maId)) || (norm2(p.name) && beteiligte.has(norm2(p.name))))));
   if (kollision)
-    throw new Error(`Schon in einer bestätigten Fahrgemeinschaft am ${fg.datum} (${kollision.baustelle}) — erst dort austragen.`);
+    throw new Error(`Schon in einer bestätigten Fahrgemeinschaft am ${tagDe(fg.datum)} (${kollision.baustelle}) — erst dort austragen.`);
 }
 
 // ============================================================
@@ -1769,7 +1769,7 @@ async function stornoBesatzungMelden(b) {
         await melde({ id: `fg-ausfall:${fg.id}:${m.maId}`, an: "ma:" + m.maId,
           typ: "fahrgemeinschaft_fahrer_ausgefallen", prioritaet: "wichtig",
           titel: "Deine Fahrgemeinschaft hat ein Problem",
-          text: `${fg.baustelle} am ${fg.datum}: die Schicht des Fahrers ist storniert — die Einsatzleitung organisiert neu.`,
+          text: `${fg.baustelle} am ${tagDe(fg.datum)}: die Schicht des Fahrers ist storniert — die Einsatzleitung organisiert neu.`,
           ziel: { view: "plan" } });
     return;
   }
@@ -1777,7 +1777,7 @@ async function stornoBesatzungMelden(b) {
     await melde({ id: `fg-ausfall:${fg.id}:${fahrer.maId}`, an: "ma:" + fahrer.maId,
       typ: "fahrgemeinschaft_geaendert", prioritaet: "wichtig",
       titel: "Fahrgemeinschaft: Mitfahrer fällt weg",
-      text: `${fg.baustelle} am ${fg.datum}: ${(b.weg || []).map((p) => p.name).join(", ")} fährt nicht mit — Schicht storniert.`,
+      text: `${fg.baustelle} am ${tagDe(fg.datum)}: ${(b.weg || []).map((p) => p.name).join(", ")} fährt nicht mit — Schicht storniert.`,
       ziel: { view: "plan" } });
 }
 
@@ -1812,7 +1812,7 @@ function einsteigenPruefen(alle, f, { maId = null, name = "" } = {}) {
     .map((k) => maFahrtAm(alle, k, f.datum))
     .find((r) => r && r.fahrt && r.fahrt.id !== f.id);
   if (andere)
-    throw new Error(`Fährt am ${f.datum} schon mit: ${andere.fahrt.baustelle || "—"}`
+    throw new Error(`Fährt am ${tagDe(f.datum)} schon mit: ${andere.fahrt.baustelle || "—"}`
       + ` (${andere.rolle === "fahrer" ? "als Fahrer" : "als Mitfahrer"}) — erst dort aussteigen.`);
 }
 

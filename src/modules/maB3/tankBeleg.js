@@ -16,3 +16,10 @@ export function belegOptionen(a) {
   if (mit.length) return mit;
   return a.schichtId ? [{ schichtId: a.schichtId, baustelle: (a.schichtInfo && a.schichtInfo.baustelle) || tt("Schicht") }] : [];
 }
+
+/** PARCOURS 003 F2 — une saisie refusée par ZahlFeld (Betrag ou km-Stand : « 🚗 », « -3 », « 25,555 ») ferme l'envoi : le champ
+ *  garde chez le parent la dernière valeur VALIDE, qui partirait à la place de ce que la personne voit. "" = rien de refusé. */
+export function belegZahlGrund(ungueltig) {
+  const u = ungueltig || {};
+  return u.betrag || u.km ? "Keine gültige Zahl (z. B. 7,5 oder 1.234,56)" : "";
+}

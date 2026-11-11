@@ -2,10 +2,10 @@
 // création) et la Statistik « 5,76 € · 38 km · 3,2 L » (recomposée avec la règle affichée). Un seul chiffre partout.
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { resolve, dirname } from "node:path"; import { fileURLToPath } from "node:url";
 import * as logic from "../logic.js";
 
-const quelle = readFileSync(resolve(__dirname, "../components/FgVorschlaege.jsx"), "utf8");
+const quelle = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), "../components/FgVorschlaege.jsx"), "utf8");
 const regeln = { verbrauchL100: 8.5, kraftstoffPreis: 1.8 };
 
 describe("audit 10.11 tank m6 — l'économie d'une FG a le même chiffre partout", () => {

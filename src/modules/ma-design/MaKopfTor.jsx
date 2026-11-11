@@ -54,7 +54,7 @@ export function KopfGesten({ altEl = null, zu = () => {}, onLage = null, lage = 
     const wort = k.props.title || k.props["aria-label"];
     // css fxwi (A 13:22Z) : aucune ligne sans libellé. L'amorce du tutoriel (TutorialAnstoss : « 🎓 0 / 1 », chapitres vus
     // de cet écran) reçoit son mot ; elle peut ne rien rendre (bascule fermée), la ligne se tait alors (CSS :has).
-    if (istAnstoss(k)) return (<div key={"t" + i} className="mx-row" data-anker="ma-kopf-tutorial-anstoss">
+    if (istAnstoss(k)) return (<div key={"t" + i} className="mx-row" data-anker="ma-kopf-tutorial-anstoss" onClick={(ev) => { const b = ev.currentTarget && ev.currentTarget.querySelector ? ev.currentTarget.querySelector("button") : null; /* revue 11.11 : le libellé ouvre la visite (par le bouton de l'amorce), puis le menu se ferme (la visite vit dans TutorialHost) */ if (b && !b.contains(ev.target)) b.click(); else zu(); }}>
       <span className="mx-ri">{k}</span><span className="mx-tx"><b>{tt("Diese Seite erklären")}</b><small>{tt("Kapitel gesehen")}</small></span></div>);
     if (typeof k.props.onClick !== "function" || !wort) return <div key={"r" + i} className="mx-row">{k}</div>;
     return (<button key={"g" + i} type="button" className="mx-row" data-anker={k.props["data-anker"] || undefined}
@@ -75,7 +75,7 @@ export function KopfGesten({ altEl = null, zu = () => {}, onLage = null, lage = 
 
 // A 04:13Z : la ligne « Deine Lage » ne doit pas attendre Heute (app ouverte sur Plan…). La coque passe `lageQuelle` (MÊMES props que
 // Heute, calculées à l'ouverture du menu) ; Heute déjà rendu → sa source ; sinon la coque. Rien d'autre n'est calculé ici.
-export function lageFuerMenu(lageQuelle) {
+export function lageFuerMenu(lageQuelle) { // eslint-disable-line react-refresh/only-export-components
   const h = deineLageQuelle(); if (h) return h;
   try { const q = typeof lageQuelle === "function" ? lageQuelle() : null; return q && q.lage ? q : null; } catch { return null; }
 }
