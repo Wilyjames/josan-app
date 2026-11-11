@@ -9,6 +9,7 @@
 //  ?ist=halb  une Ist-Zeit dont seul le début est saisi
 //  ?anw=1     les deux présences sont déjà pointées
 //  ?ist=ok    une Ist-Zeit confirmée (st « ok ») pour la première personne
+//  ?ma=1      « Erfundener Eins » a un profil dans les Stammdaten (REV-DF-1111 D4)
 //  ?tagstatus=…  le statut du jour (« Ausfallschicht bezahlt » …) — REV-DF-1111
 // ============================================================
 import { useState } from "react";
@@ -66,7 +67,7 @@ function Buehne() {
   const [anwesen, setAnwesenS] = useState(anwStart);
   const setIst = (neu, opt) => { window.__bank.istRufe.push({ neu, opt: opt || null }); setIstS(neu); return Promise.resolve(true); };
   const mutiereAnwesen = async (pk, wert) => { window.__bank.anwRufe.push({ pk, wert }); setAnwesenS((a) => ({ ...a, [pk]: wert })); return true; };
-  return (<DurchfuehrungBoard week={week} data={{ stammdaten: {} }} drole={rolle}
+  return (<DurchfuehrungBoard week={week} data={{ stammdaten: q.get("ma") ? { mitarbeiter: [{ id: "MA-BANK-1", name: "Erfundener Eins" }] } : {} }} drole={rolle}
     toast={(text, art) => window.__bank.toasts.push({ text: String(text), art: art || "ok" })}
     ist={ist} anwesen={anwesen} setIst={setIst} setAnwesen={setAnwesenS} mutiereAnwesen={mutiereAnwesen} />);
 }

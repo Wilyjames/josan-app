@@ -263,7 +263,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     if (!await frage({
       titel: tt("Schicht als nicht durchgeführt festhalten?"),
       text: zeileText(z),
-      details: tt("Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt.")
+      details: (maIdVon(z.name) ? tt("Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt.") : tt("Die Schicht wird nicht vergütet.") + " " + tt("Kein Mitarbeiterprofil zu diesem Namen gefunden — es geht keine Benachrichtigung raus."))   // REV-DF-1111 D4 (TRANCHÉ) : sans maId, ni cloche ni note — la boîte ne le promet plus
         + "\n" + tt("Grund") + ": " + tt(grundLabel(grundId)),
       gefahr: true,
       okLabel: tt("Nicht durchgeführt festhalten"),

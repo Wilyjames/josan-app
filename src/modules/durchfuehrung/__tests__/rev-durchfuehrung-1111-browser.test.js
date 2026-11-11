@@ -170,3 +170,35 @@ describe("Second tour · le champ Ist de la Präsenz-Kontrolle", () => {
     await page.close();
   }, 120000);
 });
+
+// ============================================================
+//  SECOND TOUR · D4 (TRANCHÉ) — la boîte de « Nicht durchgeführt » ne promet
+//  plus une cloche qui ne partira pas. Sans profil trouvé pour ce nom, le
+//  repository n'envoie ni cloche ni note (il n'a pas de maId) : la boîte le
+//  dit au lieu d'affirmer « Der Mitarbeiter wird benachrichtigt ».
+// ============================================================
+async function ausfallBoxDetails(param) {
+  const page = await oeffnen(param);
+  const z = page.locator('[data-anker="df.zeile"]', { hasText: "Erfundener Eins" });
+  await z.locator('[data-anker="df.nicht-durchgefuehrt"]').click();
+  await z.locator(".jw-knopf").click();
+  await page.locator('[role="option"][data-wert="krank"]').click();
+  await z.locator(".kf-lt-form .bst-ok").click();
+  await page.waitForFunction(() => window.__bank.fragen.length > 0, null, { timeout: 15000 });
+  const d = await page.evaluate(() => window.__bank.fragen[0].details);
+  await page.close();
+  return d;
+}
+
+describe("Second tour · D4 · la boîte dit si le Mitarbeiter sera prévenu", () => {
+  it("sans profil : « keine Benachrichtigung », plus de promesse", async () => {
+    const d = await ausfallBoxDetails("");
+    expect(d).not.toContain("wird benachrichtigt");
+    expect(d).toContain("keine Benachrichtigung");
+    expect(d).toContain("nicht vergütet");
+  }, 120000);
+  it("avec profil : la phrase d'hier, mot pour mot", async () => {
+    const d = await ausfallBoxDetails("ma=1");
+    expect(d).toContain("Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt.");
+  }, 120000);
+});
