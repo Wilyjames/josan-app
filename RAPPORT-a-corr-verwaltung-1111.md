@@ -7,7 +7,13 @@ Pas de PR, pas de force-push, aucune migration, aucun déploiement.
 
 Tenue par M1.r29a (tiers 1) ; M1.r29b (tiers 2, `m1/r29b-1111`) et M1.r29c (tiers 3, `m1/r29c-1111`) y sont fusionnés chaque heure (merge, jamais rebase). Le texte d'avant (fenêtre « Correctifs verwaltung ») reste plus bas, inchangé.
 
-### POINT D'ARRÊT (r29a, 11.11 ~09:45Z) — WAGON 3 rendu à `bdec3e1c5e` (+ ce rapport)
+### POINT D'ARRÊT (r29a, 11.11 ~10:05Z) — FINI. WAGON 4 (dernier) rendu à `b9c393513` (+ ce rapport)
+- Poste 29 fini : fusions r29b/r29c faites, toutes les fautes du bus traitées et acquittées, revue de VerwaltungBereich.jsx faite (12 constats, 9 corrigés ici, 2 envoyés hors dossier), CSS mesuré.
+- Wagon 4 = wagon 3 + `b9c393513` : R29A-12 (Dokumenttyp enregistrer/retirer, Urlaubskonto, PSA article/commande/livraison/retraits : succès sous la garde ⛔/⚠ ; double tap sur « Speichern » d'un type neuf : un seul envoi, plus de « bereits vorhanden » après « ✓ ») ; R29A-13 (journal des accès médicaux à l'heure de Berlin, `berlinZeit`, plus `toLocaleString` de l'appareil). Banc : `r29a-ehrlich-offline-browser.test.js` R29A-12 (2 rouges → verts), R29A-13 (rouge → vert). `src/__tests__/k4/k4-plus-formulare.test.js:105-107` : l'injection des noms libres de `bestSpeichern` reçoit `stempelNehmen`/`ehrlichMelden` (le fait mesuré — une seule Bestellung — ne change pas).
+- Bancs à `b9c393513` : verwaltung + corr-verwaltung-1111 + S201-6 + 90 lecteurs → **0** (231 fichiers, 2853 tests) ; build **0** ; eslint **0** ; aucune migration.
+- NON fait, dit : lenteur — aucune mesure de lenteur de l'app (le banc de dev charge une vue en 1,8–3,5 s, transformation vite comprise : ce n'est pas une mesure) ; `RueckwegKnopf.jsx` double clic avant l'ouverture de la question : non éprouvé ; `repository.js` l.1–1790 et 3030–3946 non relues (r29c) ; les 6 pistes de `RAPPORT-m1-r29c-1111.md` ; téléversements (« Urlaubsantrag-Vorlage hochgeladen », « Datei angehängt ») sans la garde ⛔/⚠ (ce ne sont pas des écritures de `state:verwaltung`, non jugés).
+
+### (ancien) POINT D'ARRÊT (r29a, 11.11 ~09:45Z) — WAGON 3 rendu à `bdec3e1c5e` (+ ce rapport)
 - Reste : n°7 de la revue (Dokumenttyp, Urlaubskonto, PSA : succès sans garde retenu/hors ligne ; Dokumenttyp double tap : « ✓ gespeichert » puis « bereits vorhanden ») ; l.2674 `toLocaleString(activeLocale())` hors fuseau Berlin (bas) ; lenteur non mesurée (chargement d'une vue au serveur vite de banc : 1,8–3,5 s, transformation comprise — ce n'est pas une mesure de lenteur de l'app).
 - Fautes envoyées hors dossier : R29A-6 → A.u-app1 (App.jsx:18752 `accOf` sans `mailGleich`, banc .rouge joint au bus `20261111T092608Z-M1_r29a-A_u-app1-72nk`) ; R29A-10 → A.u-styles (styles.js:139 `.linkbtn` : ✎/🗑 du registre Dokumenttypen 10×44 px à 820, bus `20261111T093718Z-M1_r29a-A_u-styles-vv10`) ; PR-verw-c-06 (unterkunft) → à router vers M1.r28 par le chef.
 
