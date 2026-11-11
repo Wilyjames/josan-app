@@ -190,3 +190,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - FAUTE candidate « storniert » checkliste.js/befehle.metier.js → A.l-revue-a (session non vivante, boîte en attente).
 - À faire : proposer l export de statusSchluessel (lohn.js, part C, poste clos).
 - 14:59Z : A cède aussi ses 4 bancs datés ; lot des 15 bancs donné à q-waechter (RENDU à chef-train pour le 32b).
+
+## 15:11Z
+- revue-d lot 3 @0ae531fd0e relu/relayé (C1 sous-chaîne : couvertures retirées en prod, affichage) ; revue-d en pause jusqu à D-1.
+- Ouverte : A.l-f19 session_016ocQJbe69GGbppptQxN4qW (opus-5-5), prompts-1111/p-f19.txt : D-1 d abord, puis PR-dispo-c-05, S-INDEX-08.
+- q-waechter @0fef63dbd0 (bancs datés famille 1). Vivantes : revue-b, q-waechter, f19 (+ revue-d en pause).
