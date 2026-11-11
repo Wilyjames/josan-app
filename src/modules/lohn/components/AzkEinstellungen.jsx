@@ -15,7 +15,7 @@ import { useMemo, useState } from "react"; import { secIkone } from "../../gemei
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import MonatFeld from "../../../components/MonatFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { tt } from "../../../i18n.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { grundlohnAm } from "../../../lib/lohn.js";
 import { queryClient } from "../../../data/queryClient.js";
@@ -26,7 +26,10 @@ import { vertragMitVolumen } from "../../../lib/vertrag.js";
 
 const zahlDe = (x) => (x == null || x === "" ? "—" : String(x).replace(".", ","));
 const wertDe = (feld, w) => (w == null ? tt("Rückfall") : AZK_FELDER[feld] && AZK_FELDER[feld].art === "wahl" ? tt(WAHL_TEXT[w] || w) : zahlDe(w));
-const jetztMonat = () => new Date().toISOString().slice(0, 7);
+// 11.11.2026 · revue lohn2 (A-1) — LE MOIS DE BERLIN, PAS CELUI D'UTC. `toISOString()` est en UTC : le
+// 1er du mois entre 00:00 et 01:00 (02:00 l'été), « gültig ab » s'ouvrait sur le mois PRÉCÉDENT, et un
+// réglage « ab diesem Monat » partait un mois trop tôt. Même horloge que le reste du Lohn (`heuteIso`).
+const jetztMonat = () => heuteIso().slice(0, 7);
 const LEER = Object.fromEntries(Object.keys(AZK_FELDER).map((f) => [f, ""]));
 
 const FS = Object.freeze({ border: 0, padding: 0, margin: 0, minWidth: 0 });

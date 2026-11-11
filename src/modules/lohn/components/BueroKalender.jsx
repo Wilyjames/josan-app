@@ -136,7 +136,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
     const weg = [];
     for (const [datum, a] of Object.entries(klicks)) {
       try { k = ausnahmeSetzen(k, datum, a.art, { halb: a.halb, grund: a.grund }); }
-      catch (e) { weg.push(`${datum} — ${e.message}`); }
+      catch (e) { weg.push(`${berlinDatum(datum)} — ${e.message}`); }   // 11.11.2026 · revue lohn2 (B-1) : la règle du 30.09 (« 28.09.2026 », jamais la clef ISO) valait partout sauf ici
     }
     return { kalender: k, verworfen: weg, fehler: null };
   }, [ma, antraege, eintraege, bkonfig, monat, feiertage, klicks]);

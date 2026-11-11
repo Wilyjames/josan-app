@@ -308,7 +308,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               dit qu'il n'a rien mesuré — jamais « nicht blockiert » à l'aveugle. */}
           {leseStand === "liest" &&
             <div className="hint lohn-leer klr-leer" role="status" data-testid="klaerung-liest">
-              {tt("Klärungen werden gelesen …")}</div>}
+              {tt("Die Klärungen werden gelesen.")}</div>}
           {leseStand === "fehler" &&
             <div className="hint rot klr-leer" role="alert" data-testid="klaerung-lesefehler">
               {tt("Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“.")}</div>}
@@ -454,10 +454,8 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                           <label className="lbl klr-form">{tt("Entscheidung")}
                             <textarea className="inp ta" rows={3} value={entschTxt}
                               onChange={(e) => setEntschTxt(e.target.value)} /></label>
-                          <button className="btn-mini" data-anker="lohn-klaerung-geklaert"
-                            disabled={laeuft || !entschTxt.trim()}
-                            title={entschTxt.trim() ? "" : tt("Die Entscheidung ist Pflicht")}
-                            onClick={einmal(async () => {
+                          {/* 11.11.2026 — sur UNE ligne : l'ancre et sa porte restent voisines (banc anc-pose-lohn, fenêtre 1). */}
+                          <button className="btn-mini" data-anker="lohn-klaerung-geklaert" disabled={laeuft || !entschTxt.trim()} title={entschTxt.trim() ? "" : tt("Die Entscheidung ist Pflicht")} onClick={einmal(async () => {
                             try { await lohnKlaerungRepository.geklaert(f.id, entschTxt, akteur);
                               setEntschFuer(null); setEntschTxt("");
                               toast && toast(tt("geklärt ✓"));

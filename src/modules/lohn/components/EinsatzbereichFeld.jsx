@@ -65,7 +65,8 @@ export function BueroHinweis({ sd, eintraege, drole, mutiere, toast = null }) {
       const r = await einsatzbereichSetzen({ sd, maId: m.id, ziel: "buero", ab: heuteIso(), mutiere, drole });
       if (!r.ok) { setFehler(r.fehler || ""); return; }
       toast && toast(`✓ ${m.name} · ${tt("als Büro-Personal geführt")}`);
-    } finally { setLaeuft(""); }
+    } catch (e) { setFehler(e && e.message ? e.message : String(e)); }   // 11.11.2026 · revue lohn2 (P-2) : un rejet de la porte restait muet (try sans catch) — même forme que `umstellen` plus haut
+    finally { setLaeuft(""); }
   };
   return (
     <div className="hint" role="note" data-anker="lohn.buero-hinweis">
