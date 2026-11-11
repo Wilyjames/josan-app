@@ -1,4 +1,4 @@
-// REV-LN 1111 (repris du parcours 002) — P002-4, DÉCISION n° 5 (ordre de Wilfrid) : « digital » du Mitarbeiter ADMIS par défaut (migrations 20261111322000 + 20261111322100, à poser) ; read_from["ln_ma_digital"] = "aus" le coupe, et le client ne propose alors pas le bouton. Était rouge : le bouton offert était refusé à chaque tap.
+// REV-LN 1111 (repris du parcours 002) — P002-4, DÉCISION n° 5 (ordre de Wilfrid) : « digital » du Mitarbeiter ADMIS par défaut (migrations 20261111306000 + 20261111306100, à poser) ; read_from["ln_ma_digital"] = "aus" le coupe, et le client ne propose alors pas le bouton. Était rouge : le bouton offert était refusé à chaque tap.
 // ============================================================
 //  PARCOURS 002 (11.11.2026) — Mitarbeiter, Leistungsnachweis, 390×844.
 //

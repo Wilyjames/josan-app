@@ -1,6 +1,6 @@
 # Runbook · Schalter `ln_ma_digital` — « digital erfasst ✓ » des Mitarbeiters (REV-LN 1111 · P002-4)
 
-11.11.2026. Migration `20261111322000_ln_ma_digital_schalter.sql` (NEU, **nicht eingespielt**), Client
+11.11.2026. Migration `20261111306000_ln_ma_digital_schalter.sql` (NEU, **nicht eingespielt**), Client
 `src/modules/ln/maDigital.js` (`lnMaDigitalErlaubt()`). Bank: `src/__tests__/rev-ln-1111/ln-digital-ma-pglite.test.js`.
 
 ## Befund
@@ -12,7 +12,7 @@ und 727 ; altes MaPlan `App.jsx` l. 21082). Der Knopf schreibt `st: "digital"` i
 
 ## Entscheidung Nr. 5 (Koordinator auf Anweisung von Wilfrid, 11.11): « digital » ist ZUGELASSEN
 
-Migration `20261111322100_ln_ma_digital_admis.sql`: ohne Eintrag ist `digital` erlaubt; `read_from["ln_ma_digital"] = "aus"` ist die Notbremse. Der Abschnitt darunter beschreibt den ersten Stand (Schalter AUS), den 322100 ablöst.
+Migration `20261111306100_ln_ma_digital_admis.sql`: ohne Eintrag ist `digital` erlaubt; `read_from["ln_ma_digital"] = "aus"` ist die Notbremse. Der Abschnitt darunter beschreibt den ersten Stand (Schalter AUS), den 306100 ablöst.
 
 ## Erster Stand (TRANCHÉ, Delegation von Wilfrid vom 10.11)
 
@@ -45,7 +45,7 @@ setzt nur das LN-Management ; `anzahlAblehnungen` bleibt Geschichte. Keine Daten
 
 ## Stand nach Entscheidung Nr. 5
 
-Reihenfolge: Code (Plan.jsx / App.jsx lesen `lnMaDigitalErlaubt()`) → 20261111322000 + 20261111322100 auf Staging (Koordinator) → Produktion (Wilfrid). Kein Schalter zu setzen. Notbremse:
+Reihenfolge: Code (Plan.jsx / App.jsx lesen `lnMaDigitalErlaubt()`) → 20261111306000 + 20261111306100 auf Staging (Koordinator) → Produktion (Wilfrid). Kein Schalter zu setzen. Notbremse:
 
 ```sql
 update public.app_config set value = value || '{"ln_ma_digital": "aus"}'::jsonb where key = 'read_from';

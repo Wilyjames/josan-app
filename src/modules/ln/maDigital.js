@@ -3,7 +3,7 @@
 //
 //  DÉCISION n° 5 (ordre de Wilfrid, 11.11) : « digital » est ADMIS. La porte
 //  serveur (app_state_ln_ma_inhalt_garde) l'admet dès que les migrations
-//  20261111322000 + 20261111322100 sont posées, sauf frein
+//  20261111306000 + 20261111306100 sont posées, sauf frein
 //  `read_from["ln_ma_digital"] = "aus"`. Avant la pose (porte absente) ou
 //  sous le frein, le bouton échouerait à chaque tap : il NE DOIT PAS être offert.
 //
