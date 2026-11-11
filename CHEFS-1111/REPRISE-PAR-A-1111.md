@@ -62,3 +62,12 @@ URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtre
 - Sans propriétaire : P096-04 (src/supabase.js:288), P083-F1, P083-F2, P091-2 (storage.js:255).
 - Lot C non fait : P075-2/3, P080-6, P087-F6, P094-02, P098-2/3, P099-04, P100-11, banc P082-2. Les 8 fautes du 098 : aucun commit vu. Aussi sans commit : P089-1, P099-01/07, P094-06, P096-03/07, P080-1, P091-3.
 - Gestes de Wilfrid : interrupteurs P082-1, P085-3, komm:antraege_ansicht, P082-3 ; migrations du Lot L en prod ; P095-Q1 (réécriture de données).
+
+## GROUPE 5 — RELEVÉ FINAL (01:24Z, détail dans groupe-5.md, parcours 001–035)
+- Les 6 parcours vivants ont poussé (têtes relues par git, elles remplacent celles notées plus haut) : 021 @9dbd1a85ac (final), 022 @21d773e6a1 (final), 023 @e35b0ce85f (WIP), 024 @6f6cb13735 (WIP, 8 fautes), 025 @2b093eaf31 (WIP), 026 @9ee16a370c (final). Non archivées.
+- NON ROUTÉES : fautes de 021, 022, 023, 024 (lignes « À ROUTER » de groupe-5.md, non relues) ; les 4 fautes de 026 sont dans docs/PARCOURS-1111/026.md.
+- Routées 01:16–01:21Z, prise en compte non vérifiée : fautes de 028, 032, 034, 025.
+- P029-3 BLOQUANT : le Lot C dit « couvert par 477154e540 » ; le chef 5 ne le confirme pas. À vérifier par banc.
+- Ouvertes sans commit : P005-07, P027-2, P031-F4, P031-F2 (App), P035-1/2/3, P004-02, P029-1/2/4/5, P030-4/5, P033-F3..F6.
+- Sans propriétaire : P028-3 (fehlerKlartext.js:79, storage.js:809, supabase.js:386), P032-4 MAJEUR (woche.js:969), P032-3 (entscheidungen.js:879), P061-5 (styles.js), P019-F7 (supabase/seed.sql:158-163).
+- Migration 20261111307000 écrite (d0d5d7d277, AUS), non posée.
