@@ -5411,7 +5411,7 @@ function Dispo(props){
               onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,1)})}><span className="fs-zeichen plus" aria-hidden="true" /></button>
           </div>
           <button className="ui-ic" title={tt("Passwort ändern")} aria-label={tt("Passwort ändern")}
-            onClick={()=>setPwModal(true)}><LinienIcon name="schloss" size={18}/></button></div>
+            onClick={()=>{setMenuOpen(false);setPwModal(true);}}><LinienIcon name="schloss" size={18}/></button></div>
         {/* 12.09.2026, ordre de Wilfrid : « la langue dans la nav n'est plus
             nécessaire parce que la langue se règle déjà en haut ». Le sélecteur
             de la barre du haut (`mbt-lang`) devient donc le SEUL — et il cesse
