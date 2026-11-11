@@ -233,7 +233,7 @@ const _roh = {
     if (sperre) throw new Error(sperre);
     const net = stunden != null && stunden !== ""
       ? Math.max(0, +stunden || 0)
-      : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
+      : Math.round((netMinutes(von, bis, datum || null) / 60) * 100) / 100;   // LOHN-ALGO-OKT 11.11.2026 : MIT dem Tag — ohne ihn galt die Pausenregel von vor dem 01.09.2026 (5 h → 30 min statt bis 6 h keine Pause)
     if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben."); bueroStundenGrenze(net);   // W1-d (16-H1) : über 12 h bucht die Porte nicht (bueroPlausi.js)
     const ein = { id: rid(), maId, datum, von, bis, stunden: net, notiz, akteur: akteur || "Lohnbüro", ts: new Date().toISOString() };
     // Le champ n'entre que s'il a été DIT : une écriture sans source garde la
@@ -424,7 +424,7 @@ const _roh = {
     const uhr = (x) => String(x || ""), uhrGeaendert = !!(uhr(neuVon) && uhr(neuBis)) && ((von != null && uhr(von) !== uhr(e.von)) || (bis != null && uhr(bis) !== uhr(e.bis))), stundenGetippt = stunden != null && stunden !== "" && !((await korrekturUhrAn()) && +stunden === +e.stunden && uhrGeaendert); const net = stundenGetippt   /* P052-1 (interrupteur lohn:buero_korrektur_uhr, AUS) : l'écran préremplit « Std. » avec l'ancien chiffre ; quand seul l'horaire change, ce chiffre recopié ne prime plus — les heures suivent l'horaire ; une Std. TAPÉE (différente de l'ancienne) reste prioritaire */
       ? Math.max(0, +stunden || 0)
       : (von != null || bis != null)
-        ? Math.round((netMinutes(neuVon, neuBis) / 60) * 100) / 100
+        ? Math.round((netMinutes(neuVon, neuBis, neuDatum || null) / 60) * 100) / 100   // LOHN-ALGO-OKT : der Tag der Korrektur
         : (+e.stunden || 0);
     if (!(net > 0)) throw new Error("Keine Stunden — von/bis oder Stundenzahl angeben."); bueroStundenGrenze(net);   // W1-d (16-H1) : dieselbe Grenze bei der Korrektur
     const jetzt = new Date().toISOString();

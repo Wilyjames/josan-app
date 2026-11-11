@@ -40,10 +40,10 @@ const minuten = (hm) => {
 };
 
 /** Die Nettostunden, genau wie `eintragen` sie bildet. */
-export function bueroNetto({ von = "", bis = "", stunden = null } = {}) {
+export function bueroNetto({ von = "", bis = "", stunden = null, datum = null } = {}) {   // LOHN-ALGO-OKT 11.11.2026 : `datum` — die Pausenregel des Tages, wie die Porte
   return stunden != null && stunden !== ""
     ? Math.max(0, +stunden || 0)
-    : Math.round((netMinutes(von, bis) / 60) * 100) / 100;
+    : Math.round((netMinutes(von, bis, datum || null) / 60) * 100) / 100;
 }
 
 /** Die harte Grenze der Porte — wirft über `BUERO_STUNDEN_MAX`. */
@@ -57,7 +57,7 @@ export function bueroStundenGrenze(net) {
  *  Rend `[{ code, text }]` — leer = nichts zu fragen. */
 export function bueroRueckfragen({ alt = [], maId, datum, von = "", bis = "", stunden = null, ohneId = null } = {}) {
   const fragen = [];
-  const net = bueroNetto({ von, bis, stunden });
+  const net = bueroNetto({ von, bis, stunden, datum });
   // P052-3 : ce que la porte refusera (0 h, au-delà de la borne) ne se demande pas — le refus vient tout de suite.
   if (!(net > 0) || net > BUERO_STUNDEN_MAX) return [];
   const mitUhr = !(stunden != null && stunden !== "");

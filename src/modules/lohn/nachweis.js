@@ -1162,12 +1162,12 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
       von: b.von || "", bis: b.bis || "" });
     bueroImMonat++;
   }
-  const jeTag = (von, bis, f) => {
-    if (!von) return;
+  const jeTag = (von, bis, f, einzelTagGilt = false) => {   // LOHN-ALGO-OKT 11.11.2026 : `einzelTagGilt` — ein EINZELNER, ausdrücklich datierter Tag (Einweisung am Samstag) zählt auch am Wochenende
+    if (!von) return; const einzeln = einzelTagGilt && String(bis || von).slice(0, 10) === String(von).slice(0, 10);
     const ende = [String(bis || von), `${monat}-31`].sort()[0], start = [String(von), `${monat}-01`].sort()[1];   // N3 (c-lohn1, 11.11) : borné au mois (un Antrag « bis 9999 » coûtait 18 s), mêmes jours rendus
     for (let d = new Date(start + "T00:00:00"); !isNaN(d) && isoDay(d) <= ende; d.setDate(d.getDate() + 1)) {
       const wd = d.getDay();
-      if (wd === 0 || wd === 6) continue;           // Werktage
+      if ((wd === 0 || wd === 6) && !einzeln) continue;           // Werktage
       const iso = isoDay(d);
       if (iso.slice(0, 7) === monat) f(iso);
     }
@@ -1180,7 +1180,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
   }
   for (const s of schulungen) {
     if (s.mitarbeiterId !== (ma && ma.id)) continue;
-    jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: s.stundenProTag == null || String(s.stundenProTag).trim() === "" || !Number.isFinite(+s.stundenProTag) ? stundenProTag : +s.stundenProTag })); // 23.10 : `||` avalait un 0 SAISI (paye 8 h) ; le magasin distingue vide de zero (verwaltung/repository.js l.1798) et la porte autorise 0 (verwaltung/logic.js l.700) — ce test est le LEUR, repris tel quel ; `Number.isFinite` garde le repli NaN que l ancien `||` avait par accident
+    jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: s.stundenProTag == null || String(s.stundenProTag).trim() === "" || !Number.isFinite(+s.stundenProTag) ? stundenProTag : +s.stundenProTag }), true); // LOHN-ALGO-OKT : ein einzelner Schulungstag am Wochenende zählt ·  23.10 : `||` avalait un 0 SAISI (paye 8 h) ; le magasin distingue vide de zero (verwaltung/repository.js l.1798) et la porte autorise 0 (verwaltung/logic.js l.700) — ce test est le LEUR, repris tel quel ; `Number.isFinite` garde le repli NaN que l ancien `||` avait par accident
   }
   // ── DÉFAUT n°272 (19.08) — LE FÉRIÉ NE SE PAIE QU'AU TRAVAIL RÉELLEMENT FAIT.
   //  Wortlaut 152, correction de Wilfrid, qui PRIME sur le défaut de la grille
@@ -1221,7 +1221,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
     const iso = String(f || "");
     if (iso.slice(0, 7) !== monat) continue;
     const d = new Date(iso + "T00:00:00");
-    if (isNaN(d) || d.getDay() === 0 || d.getDay() === 6) continue; // Werktage
+    if (isNaN(d) || d.getDay() === 0 || d.getDay() === 6) continue; /* Werktage */ if ((/^\d{4}-\d{2}-\d{2}/.test(String(ma && ma.eintritt || "")) && iso < String(ma.eintritt).slice(0, 10)) || (/^\d{4}-\d{2}-\d{2}/.test(String(ma && ma.austritt || "")) && iso > String(ma.austritt).slice(0, 10))) continue;   // LOHN-ALGO-OKT 11.11.2026 : kein Feiertag vor dem Eintritt / nach dem Austritt
     if (!gearbeitet) gearbeitet = einsatzTageVon(einsaetze, ma && ma.name, monat);
     if (gearbeitet.has(iso)) continue;   // ① travaillé : heures réelles + FZ
     out.push({ datum: iso, kuerzel: "Feiertag", stunden: lnFeiertag && !bueroSeite ? 8 : stundenProTag, ...(bueroSeite ? { buero: true } : {}) }); // LN-ABGLEICH : Baustelle 8 h · ③ (② chantier chômé : RIEN — sans jour Büro la boucle ne tourne pas)
