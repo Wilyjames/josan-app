@@ -2731,7 +2731,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs-upok{font-size:var(--fs-sm);font-weight:700;color:${C.ink};display:inline-flex;align-items:center;gap:7px;background:${C.lineSoft};border-radius:10px;padding:7px 11px}
 .kfs-recap{display:flex;flex-direction:column;gap:8px;border:1px solid ${C.lineSoft};border-radius:13px;padding:11px 12px;background:${C.skyPale}}
 .kf-row{display:flex;gap:10px;font-size:var(--fs-sm);align-items:baseline}
-.kf-k{font-weight:900;color:var(--tx-muted);white-space:nowrap;font-size:var(--fs-xs)}
+.kf-k{font-weight:900;color:var(--tx-muted);white-space:nowrap;font-size:var(--fs-xs)}/* P051-F6 (11.11) : dans un formulaire, le libelle d un champ se lit entier (le motif obligatoire de la Durchfuehrung sortait de sa carte a 390 px). */.kf-lt-form .kf-k{white-space:normal}
 .kf-v{color:${C.ink};font-weight:600}
 .kf-route{display:flex;flex-direction:column;gap:3px;padding:4px 0 4px 3px;border-left:2px solid ${C.primSoft};margin-left:4px}
 .kf-route.sm{margin:5px 0 5px 4px}
@@ -12038,7 +12038,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    sans la chercher. Les parts sont en POUR CENT et non en pixels — une
    largeur fixe fabriquerait le defilement horizontal que la charte interdit.
    Sous 430 px, la media query de fin de bloc les remet toutes a auto. */
-.ze-tbl-wrap{min-width:0}
+.ze-tbl-wrap{min-width:0}@container ze-tbl (max-width:1279px){.ze-tbl tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr));gap:0 var(--sp-4);align-items:start}.ze-tbl tr>.ze-person{grid-column:1/-1}}/* PASSE5-ZB-01 (11.11) : fiches EN GRILLE tant que le tableau ne tient pas dans son cadre (suite l. 15436-15438) ; posee AVANT la media query du telephone, qui garde la carte en bloc sous 430 px. */
 .ze-tbl{width:100%;table-layout:auto}
 .ze-tbl th,.ze-tbl td{vertical-align:top}
 .ze-zeile{transition:background var(--tr-fix)}
@@ -15433,9 +15433,9 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
    MESURE a 375 px : table de 369 a 330 px, les SEIZE cadres passent de
    39 px de debordement a zero, aucun texte vertical, la page ne deborde
    pas. */
-@media screen and (max-width:620px){
+.ze-tbl-wrap{container:ze-tbl/inline-size}@media screen and (max-width:620px){
  .ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}
-}
+}@container ze-tbl (max-width:1279px){.ze-tbl-wrap table.ze-tbl{min-width:0;width:100%}.ze-tbl,.ze-tbl tbody,.ze-tbl th,.ze-tbl td{display:block;width:auto}.ze-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ze-tbl tr{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-2);padding:var(--sp-3);margin-bottom:var(--sp-3)}.ze-tbl td,.ze-tbl th{border:0;padding:var(--sp-2) 0;text-align:left}.ze-tbl td[data-label]::before{content:attr(data-label);display:block;font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted);margin-bottom:var(--sp-1)}.ze-tbl td.num{text-align:left}}
 /* ---- fin LA ZEITERFASSUNG EN FICHES ---- */
 
 /* 16 · LE PANNEAU DE LA QM-FREIGABE : L OR AU GESTE QUI LIBERE, LE PALE AU

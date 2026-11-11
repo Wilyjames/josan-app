@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T15:47:30.178Z",
+ "erzeugtAm": "2026-11-11T16:17:24.948Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -28,9 +28,9 @@
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7895,
-  "gestesPorteurs": 5863,
+  "gestesPorteurs": 5862,
   "liensOuverts": 5117,
-  "liensFermes": 936,
+  "liensFermes": 932,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
   "portesEcriture": 583,
@@ -67784,7 +67784,6 @@
      "akteur": "master",
      "relit": [
       "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>tabelle:plan_wochen",
-      "lien:planungRepository.writeIndex>kv:plan:index",
       "lien:planungRepository.writeWeek>tabelle:plan_wochen"
      ]
     },
@@ -67795,16 +67794,6 @@
      "relit": [
       "lien:planungRepository.praesenzSetzen>kv:plan:praesenz:*",
       "lien:planungRepository.praesenzVerlassen>kv:plan:praesenz:*"
-     ]
-    },
-    {
-     "id": "2026-12-02|master|lesung|planungRepository.readWeek#kontrolle",
-     "tor": "planungRepository.readWeek",
-     "akteur": "master",
-     "relit": [
-      "lien:baustelleCascade.verwaisteBaustellendatenBereinigen>kv:plan:week:*",
-      "lien:planungRepository.vormerkenWeek>kv:plan:week:*",
-      "lien:planungRepository.writeWeek>kv:plan:week:*"
      ]
     },
     {
@@ -70480,7 +70469,6 @@
     "backup.dashboardsZuruecksetzen>kv:state:woerterbuch",
     "baremRepository.wechseln>kv:state:bareme",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:chat:konv:*",
-    "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:plan:week:*",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:dateien_archiv",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:dateien_status",
     "baustelleCascade.verwaisteBaustellendatenBereinigen>kv:state:notifv2",
@@ -71061,9 +71049,6 @@
     "notificationsRepository.zurueckziehenAlle>kv:state:notifv2",
     "planungRepository.praesenzSetzen>kv:plan:praesenz:*",
     "planungRepository.praesenzVerlassen>kv:plan:praesenz:*",
-    "planungRepository.vormerkenWeek>kv:plan:week:*",
-    "planungRepository.writeIndex>kv:plan:index",
-    "planungRepository.writeWeek>kv:plan:week:*",
     "planungRepository.writeWeek>tabelle:plan_wochen",
     "projekteRepository.aendern>kv:state:projekte",
     "projekteRepository.anlegen>kv:state:projekte",

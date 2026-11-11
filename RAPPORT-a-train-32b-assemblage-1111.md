@@ -25,3 +25,15 @@ Chaîne : 0 partout (kontrollen 2 passages) · porte liens --plan --controle 0 �
 
 ## En attente (ordre du chef, non fondus)
 mig32-pret, s-chantier-2, lot L, lot-j doku, rev-verlauf, lot G, lot-c-sid, lot-d.
+
+## Ordre du chef (15:49Z) — exécuté
+1. Trois actes de registre (776b4c5ae9) : 424010 = [] ; 424000 réduit à konto_gueltig (fonction et corps) ; 109100 et 426100 retirés.
+2. Lot L corrigé f55e4fc5dd, fondu par-dessus : m2-s-edge, bancs notify, lot L ×20 et gate-sweep → 39 fichiers / 425 tests, code 0. Aucun rouge s-edge.
+3. Fusion de la prod (980e75c8c5) : origin/coord/train-ecrans-5 était à @430312740c (express 31k, qui contient le 31j 53678ab554). Une seule fusion. Registre en union ; artefacts refabriqués. Interrupteurs (schalter/) + gate-sweep + hotfix-nav + hotfix-team-css + l-revue-c : 38 fichiers / 236 tests, code 0. Chaîne et build à 0.
+4. l-f19 2 @430cf931db, fonte 74411b1f9b : merge-tree propre. Banc du wagon + dispo + gate-sweep : 42 / 370, code 0. Appelants de lib/dates et repositories/planung : 80 / 1398, code 0.
+5. u-styles n°5 @39a640933a : déjà fondu avant cet ordre (styles.js 21440).
+6. reste32 @cc99f8167e refondu (ff8a9689e7). Le diff hors registre n'était pas vide : sur la tête, s-index-04 était ROUGE (1/6, témoin conditionnel AVEC_419120) ; la version reste32 est verte (6/6). c-eventlog ⑤ : rien à prendre, l'union du train est gardée (n 75, mêmes contrôles nommés ; seul le commentaire différait). w4 NACH_32 : version reste32, même liste sans le 424010 doublé. Bancs m2-s-index, c-eventlog, w4, m02, gate-sweep : 105 / 1879 + 1 échec attendu.
+   - Bruit hors 32b : w4/r355-nachfuehren-schnappschuss lève « PGlite is closed » (3/3 verts, mais rc=1). Le même bruit est présent sur la prod 430312740c.
+
+## En attente
+rev-dispoteam a1f60bfb9a (208000) et s-chantier-3 : vert d'A.mig.
