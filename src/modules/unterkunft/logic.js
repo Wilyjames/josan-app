@@ -846,9 +846,9 @@ export function tagVorher(datum) {
 /** Le premier mois de vie du logement : vertragsBeginn s'il est réglé,
  *  sinon la première occupation, sinon le premier paiement. */
 export function aktivAb(u) {
-  const kandidaten = [
+  const vb = tag(u && u.vertragsBeginn); const kandidaten = [   // P029-2 : avec un vertragsBeginn, une occupation antérieure ne fait pas naître de loyer ; un paiement déjà enregistré reste visible
     tag(u && u.vertragsBeginn),
-    ...((u && u.belegungen) || []).map((b) => tag(b.von)),
+    ...(vb ? [] : ((u && u.belegungen) || []).map((b) => tag(b.von))),
     ...((u && u.zahlungen) || []).map((z) => (z.monat ? z.monat + "-01" : null)),
   ].filter(Boolean).sort();
   return kandidaten.length ? kandidaten[0].slice(0, 7) : null;
