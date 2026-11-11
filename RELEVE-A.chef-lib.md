@@ -331,3 +331,11 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 22:07Z
 - q-waechter-3 @2d153d35d relu (contient lots 1+2 ; 34 fichiers bancs ; 25+25 rouges datés → 0), relayé (A …uk8r, chef-train …h3mh). p029 navigateur = faux rouge de l outil, à A. q-waechter ARCHIVÉE.
 - Vivante : l-refus seule (lot 5 + fusion l-zero-3).
+
+## 22:18Z
+- Prod = 32j @ba579f7185.
+- l-refus-5 @ba0be1a7a3 (contient l-zero-3) relu, relayé (A …1ki1, chef-train …1kzx).
+- Fautes audit routées : l-refus lot 6 (W4, T-03, F-PLAN-06/07, F-PLAN-03) ; NOUVELLES A.l-audit-lohn session_016ocQJbgNomV38fbDMg9Dhs (L01 L02-AUS L03 L20 L25) ; A.l-audit-mix session_016ocQJcMqMoqr8jPMyHx5dw (F-PLAN-04/05/10/12, adresseUmbenennen, T-01/05/06/07/12).
+- Jeton geld.js accordé à M2 (marge AUS), relecture par moi.
+- Verdict A : rechnungen_nur_recht voulu ; W3 et HOTFIX W2 à chef-uniques ; Fahrgemeinschaft à M1.ba-05.
+- Vivantes : l-refus, l-audit-lohn, l-audit-mix (3/3).
