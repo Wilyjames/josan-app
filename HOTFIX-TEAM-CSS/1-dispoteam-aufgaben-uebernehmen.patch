@@ -1,0 +1,14 @@
+diff --git a/src/modules/dispoteam/komm/kommRubriken.css b/src/modules/dispoteam/komm/kommRubriken.css
+index 7246280bc..f37c5481e 100644
+--- a/src/modules/dispoteam/komm/kommRubriken.css
++++ b/src/modules/dispoteam/komm/kommRubriken.css
+@@ -94,3 +94,9 @@ html:not([data-theme=dark]) #komm-maquette.teamapp .km-rubrik .row .av.lg{--km-a
+    ligne, ≥ 44) ; la pastille .switch n'est plus qu'un dessin (aria-hidden) qui suit l'état du bouton. */
+ #komm-maquette.teamapp [role=switch][aria-checked="true"]>.switch{background:var(--green)}
+ #komm-maquette.teamapp [role=switch][aria-checked="true"]>.switch::after{translate:var(--sp-4) 0}
++/* HOTFIX-TEAM-CSS-1 (Wilfrid, 11.11 : « hotfix css Team dispo (computer et tel) c'est une catastrophe ») · Aufgaben : « Für meine
++   Abteilung übernehmen » est un frère nu de la ligne (.au-prow) et n'avait aucune règle — collé au bord gauche de la colonne (x = 0,
++   la ligne commence à 8), sans air. Le geste se range sous le TEXTE de sa ligne (même retrait que .body : 92 px), avec air dessous ;
++   jamais plus large que la colonne (téléphone 360 : il passe à la ligne au lieu de déborder) ; au doigt il garde 44 px. */
++#komm-maquette.teamapp .km-rubrik>[data-anker^="team.aufgabe."]>.btn.sm{display:block;box-sizing:border-box;max-width:calc(100% - 92px - var(--sp-4));height:auto;min-height:36px;margin:0 var(--sp-4) var(--sp-3) 92px;padding:var(--sp-2) var(--sp-4);font-size:var(--fs-md);line-height:1.25;text-align:left;white-space:normal}
++@media (max-width:760px),(pointer:coarse){#komm-maquette.teamapp .km-rubrik>[data-anker^="team.aufgabe."]>.btn.sm{min-height:44px}}
