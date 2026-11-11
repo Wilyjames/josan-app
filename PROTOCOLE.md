@@ -105,3 +105,9 @@ CHANGER UNE SESSION DE MODÈLE : une session ne change pas de modèle par outil,
 4. Le coordinateur lui-même : son modèle est changé par Wilfrid dans l'app (sélecteur de modèle), sa conversation est gardée.
 5. Le coordinateur republie `annuaire/<compte>.md` (session, niveau) et écrit dans `etat/<compte>.md` la ligne `modele: n sessions Opus 5.5 (sensible) + m sessions Opus 5 (moins sensible), plafond 15`.
 Aucune branche n'est recréée, aucun travail n'est refait : la relève repart de la tête poussée.
+
+## 9. Transmission d'un compte à un autre (ordre de Wilfrid, 11.11 ~09:50Z, donné dans la session de A)
+« Très urgent... M1 doit transmettre toutes ses fenêtres à M2 ».
+Une session ne change pas de compte : on transmet le TRAVAIL. Le compte qui transmet (M1) : plus aucune fenêtre neuve ; chaque fenêtre committe tout, pousse, écrit son POINT D'ARRÊT et s'arrête ; chaque chef pousse `RELEVE-<chef>.md` ; le coordinateur pousse `RELEVE-M1.md` sur `m1/releve-m1-1111` (table de tous les postes par priorité : adresse, session, branche @tête, point d'arrêt, travail restant, niveau, messages non traités ; numéros de migration pris ; interrupteurs ; décisions en cours) puis écrit URGENT « RELÈVE M1 PRÊTE » à M2 et à A.
+Le compte qui reçoit (M2) : rouvre les postes sur son compte, par vagues, sous le plafond du §8 et au modèle de leur niveau ; les ADRESSES restent `M1.<poste>` (boîtes et branches inchangées) ; M2 lit les boîtes `M1` et `M1.*` et tient `annuaire/M1.md` ; pour chaque poste : INFO « REPRIS M1.<poste> → <session> » à M1 et à A ; M1 archive alors l'ancienne session. Jamais deux sessions pour une adresse. Quand tout est repris, M1 écrit un dernier `etat/M1.md` (« transmis à M2 ») et s'arrête.
+Priorité de reprise : fuites, hotfix, lots du prochain train, paie, puis le reste. Plage de migrations 410000–419999 : elle suit les postes M1.
