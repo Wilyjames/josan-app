@@ -13,12 +13,12 @@
 //  Clés pipe `tag|bi|d` — la cascade Baustelle les réindexe comme
 //  state:ln (remapMap), une entrée ne glisse jamais vers un autre Kasten.
 // ============================================================
-import { tagGeplant } from "../../lib/tagMarken.js";
+import { tagGeplant } from "../../lib/tagMarken.js"; import { heuteIso } from "../../lib/dates.js";
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { zeitAnders } from "./differenz.js";   // MOD-DF-1111 ① : « 7:00 » et « 07:00 » sont la même heure
 import { statusWirkung } from "../../lib/lohn.js";
 import { korrekturKontext } from "./repository.js";
 import { autorAnzeige } from "../anschlaege/autorAnzeige.js";
@@ -41,14 +41,14 @@ export const KONTROLL_STATUS = [
 /** Écart d'une personne entre plan et réalité (fonde « Abweichung gemeldet »). */
 const hatAbweichung = (p) =>
   !!(p.nichtDurchgefuehrt || p.anwesend === "abwesend" || p.ersatz
-    || (p.real && ((p.real.von && p.real.von !== p.geplant.von)
-      || (p.real.bis && p.real.bis !== p.geplant.bis))));
+    || (p.real && ((p.real.von && zeitAnders(p.real.von, (p.geplant || {}).von))
+      || (p.real.bis && zeitAnders(p.real.bis, (p.geplant || {}).bis)))));
 
 /** Le statut de contrôle d'UN groupe (Kasten-jour) de praesenzVergleich.
  *  `klaerungen` : les Klärungen de CE ref ; `elk` : l'entrée state:elkontrolle. */
 export function kontrollStatus(gruppe, { klaerungen = [], elk = null } = {}) {
   if (elk && elk.status === "abgeschlossen") return "abgeschlossen";
-  if (elk && elk.status === "bestaetigt") return "vom Einsatzleiter bestätigt";
+  if (elk && elk.status === "bestaetigt") return elk.rolle && elk.rolle !== "einsatzleiter" ? "bestätigt" : "vom Einsatzleiter bestätigt";   // P051-F2 : le statut ne nomme pas l’Einsatzleiter quand ce n’est pas lui
   if ((klaerungen || []).some((k) => k.status !== "abgeschlossen")) return "in Klärung";
   const personen = (gruppe && gruppe.personen) || [];
   const gemeldet = personen.some((p) => p.anwesend || p.real);
@@ -181,7 +181,7 @@ const _roh = {
    *  l'écran a bien voulu la demander.
    *  ============================================================ */
   async setzen({ tag, bi, d, status, wer, bemerkung, baustelle, schichtDatum, rolle }) {
-    if (!tag || bi == null || d == null) throw new Error("Schicht unvollständig");
+    if (!tag || bi == null || d == null) throw new Error("Schicht unvollständig"); if (status !== "offen" && /^\d{4}-\d{2}-\d{2}$/.test(String(schichtDatum || "")) && String(schichtDatum) > heuteIso()) throw new Error("Die Schicht liegt in der Zukunft — erst nach der Schicht bestätigen oder abschließen.");   // P052-2 (= P021-F6) : personne ne constate l’avenir
     if (!["bestaetigt", "abgeschlossen", "offen"].includes(status))
       throw new Error("Unbekannter Kontroll-Status");
     // §5.2 — `null` tant que le mois est ouvert (ou que la date est inconnue) :
@@ -190,7 +190,7 @@ const _roh = {
     if (korrektur && !korrektur.erlaubt) throw new Error(korrektur.fehler.join(" · "));
     const S = await sGet(KONTROLLE_KEY, {});
     const k = kontrollKey(tag, bi, d);
-    const alt = (S || {})[k] || null;
+    const alt = (S || {})[k] || null; if (status === "offen" && !alt) return null; if (alt && alt.status === status && (alt.bemerkung || null) === (clean(bemerkung) || null)) return alt;   // REV-DF-1111 R1 : reconfirmer la MÊME décision n'écrase pas l'attestation d'origine (qui, quand) et n'écrit pas « bestaetigt → bestaetigt » · MOD-DF-1111 ⑦ : rouvrir ce qui n'est pas décidé n'est pas un acte (second tap sur « ↩ wieder öffnen ») — ni écriture, ni ligne « offen → offen » au Verlauf (Q20)
     const neu = { ...(S || {}) };
     const ts = new Date().toISOString();
     const werName = autorAnzeige(clean(wer), rolle) || null;   // AUD-D07-G2-008 (04.11.2026) : le nom ou le profil, jamais l'adresse de connexion
