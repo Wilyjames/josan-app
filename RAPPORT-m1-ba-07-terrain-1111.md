@@ -13,5 +13,8 @@ Suite de m1/ba-07-gf-1111 (wagon F1 F2 F4, A squashera les anciennes signatures)
 
 F6 (Entscheidungsfeld, clé brute « dokumente ») renvoyée à M1.ba-02 (porteur koordination ; M1.r31 archivée).
 
+## F9 — l'Ist à côté du plan (décision M1 23:27Z)
+`src/modules/statistik/istStunden.js` (pur, affichage seul) + banc `ba07-06-monat-ist-neben-plan.test.js` : rouge (module absent) puis 3 verts. Patch MonatView (App.jsx) testé en local puis retiré, collé dans la FAUTE BA07-F9 à A.u-app1 (bus 20261111T234933Z…). Résultat avec le patch : « Dorian Hellmann 2 15:30 18:57 · 1× Plan » en 1440, 820 et 390, 0 erreur. WAGON EXPRESS à A (bus 20261111T234936Z…).
+
 ## POINT D'ARRÊT
 Fini, sauf un geste : rejouer « coûts d'une Baustelle » quand la branche de A.chef-lib pour F7 sera annoncée, puis rendre MARCHE ou PARTIEL. F8 attend sa prise.
