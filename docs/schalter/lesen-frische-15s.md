@@ -26,7 +26,7 @@ Nur Antworten 2xx werden behalten ; ein Fehler, `null` beim Kopf (« weiß nicht
 | | AUS | AN |
 |---|---|---|
 | PR-tl-l-03 Kopf `state:dokumente` bei der Anmeldung | 3 | 1 |
-| PR-tl-l-02 Team wieder geöffnet (`rpc/*`) | 18 | 1 (`dispo_gruppe_seit_lesen`, nicht in der Liste : liest « seit » und ändert sich) |
+| PR-tl-l-02 Team wieder geöffnet (`rpc/*`) | 18 | 1 (`dispo_gruppe_seit_lesen` : neues Argument « seit », also neuer Schlüssel — richtig so) |
 
 ## Umlegen (zuerst Staging, dann Prod)
 
