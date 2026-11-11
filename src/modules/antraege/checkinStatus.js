@@ -50,7 +50,7 @@ const FEHLER = {
 export async function statusMelden({ ref, status, startIso = null, baustelle = null }) {
   const s = CHECKIN_STATUS.find((x) => x.key === status);
   if (!s) return { ok: false, fehler: "Status unbekannt" };
-  if (DEMO) return { ok: false, fehler: "Demo" };
+  if (DEMO) return { ok: true, demo: true };   // V-21 (11.11.2026) : en démo, la confirmation seule — plus de toast « Demo » sous « Ich bin vor Ort » (chemin prod inchangé)
   try {
     const { supabase } = await import("../../supabase.js");
     const { data, error } = await supabase.rpc("ma_status_melden",
