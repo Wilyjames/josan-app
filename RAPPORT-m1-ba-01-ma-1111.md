@@ -1,0 +1,87 @@
+# RAPPORT — m1/ba-01-ma-1111 · M1.ba-01, audit métier de l'application Mitarbeiter (téléphone)
+
+Ordre de M1 (ordres-ba/ORDRE-M1.ba-01.md, 11.11 ~21:30Z). Branche neuve depuis `origin/coord/train-ecrans-5` @c15b37dde7 (express 32i),
+fusion (merge) de la tête 32j @ba579f7185. Local seulement : aucun geste prod/staging, aucune ouverture de l'app en ligne.
+Domaine : Heute, Tabbar, Einsatz du jour (Plan/Schicht), Einreichen, Profil, Suche, Team MA, Tank, Material.
+
+## 1. Ne rien refaire — ce qui était déjà fait (cité, pas refait)
+- Responsive / 31 tailles téléphone-iPad-bureau : `a/hotfix-ecrans-ma-1111` (RAPPORT-a-hotfix-ecrans-ma-1111.md), fondu : 633 verts / 15 rouges (recherche Team 40 px, laissée par A).
+- Vidéo MA (`a/video-ma-1111:video-ma/Defauts-vus-dans-l-app.md`, 30 défauts V-01…V-30), déjà corrigés au train : V-01 (lot-m, bauAktiv), V-03/V-07/V-08 (t-mateam 5), V-12/V-13 (wagon 32), V-15 (material), V-16 (demo), V-21 (c-antraege), V-25 (l-revue-c 9), V-26 (c2e1af4539 : nom du fichier AU, état, « Datei entfernen » ; texte sous le bouton fixe mesuré vert par le hotfix écrans), V-28 (App.jsx, dae69344b3).
+- Vidéo encore ouverte, hors de mes modules (citée, non touchée) : V-22 part App (liens Problem/Kann nicht/Notfall 2000 px plus bas, App.jsx → A.u-app2, bus 20261111T090054Z), V-24 Glocke (notifications), V-27 écran document (dokumentation), V-29/V-30 (Profil chargé ~1 s ; nom réel au pied de la connexion → AuthGate, compte A).
+- Fautes reçues par les anciens postes M1.c-ma1 / M1.c-ma2 / M1.t-mateam (jamais traitées, sessions archivées) : reprises ici, voir §3.
+- PR-ma-f-03 (retour ferme la feuille) et PR-ma-f-05 : pris par M2.fix-profils-off-ma (bus) — non refaits.
+- S-KOMM-30 (team_tausch_lesen sans borne) : appelant `src/modules/anforderungen/tauschRepository.js:87` (pas à moi), migration 20261111423410 de M2.s-chantier pas encore posée par A — rien à faire côté MA avant la pose.
+- PR-ma-l-06 (team_fuer_dich_lesen lu deux fois) : au parcours local, 1re ouverture de Team = 1 seul appel `team_fuer_dich_lesen` (walk2) — tenu.
+
+## 2. Audit métier — EXIGENCE → écran → verdict
+Profils concernés : Mitarbeiter (tous), Sakra/SAS/BÜP (Mitarbeiter qui portent le LN et l'info complète), vue empruntée (Nur-Ansicht, clause 162). Teamleiter/Dispo/Lohn/GF n'ont pas l'app Mitarbeiter (clause 550 : comptes séparés dès la porte).
+
+| Exigence (Wortlaut) | Écran / fichier | Verdict |
+|---|---|---|
+| l.10 « chez le mitarbeiter … un menu dédié à l'anfrage du carburant … choisir le Schicht, adresse de départ » | onglet Tank, `src/modules/maB3/TankMa.jsx`, `kraftstoff/components/KraftstoffAnfrage.jsx` | OK |
+| l.118/120 Besonderheit : Startadresse, choix libre du véhicule | KraftstoffAnfrage (Startadresse, Fahrzeug) | OK (V-12 : pré-remplissage exact, wagon 32) |
+| l.21 Bestätigung versionnée : changement après confirmation → re-confirmer | Plan, `maDesign2/plan/Plan.jsx:414,572,759` (« Geändert — bitte neu bestätigen ») | OK |
+| (558) ① rien avant « Plan senden » ; ② passé jamais bestätigbar ; ③ « le geste de la semaine dit toujours Wochenplan bestätigen » | Plan.jsx:236 | **FAUX → corrigé** (disait « Ganze Woche bestätigen ») ; ①② tenus par `einsatzsteuerung` (banc hotfix-0611) |
+| l.46 message groupe aux gens de son Schicht, ou privé | Team, fil de Baustelle + « Privat schreiben » (`maTeamB1`), Plan → nom → chat privé (KOMM-12) | OK |
+| (552)(554) la Schicht porte le matériel, l'unité, le statut du jour ; qui a la voiture ; Sakra/SAS/BÜP tout | `maDesign2/plan/Plan.jsx:163` → `schichtModell(…, wochen: data.weeks)` (`lib/planNachricht.js:131,205`) | OK (554 sans citation dans WORTLAUT-ABDECKUNG : la preuve est `src/lib/__tests__/wortlaut-552-die-schicht-des-mitarbeiters.test.js`) |
+| (331) le Mitarbeiter signale un écart | Heute « Abweichung melden » (feuille, `MaAbweichungMelden`) | OK |
+| (209-10) Fahrzeug-Anfrage depuis le profil, le Fuhrpark notifié | Profil, `ma-profil/ProfilMaquette.jsx:284,649` (`fuhrparkRepository.fahrzeugAnfrageStellen`) | OK |
+| (197-5) Fahrzeug-QR self-service (Übernahme/Rücknahme par QR) | `?fz=` → `MaFahrzeugPanel` monté hors onglet (App.jsx:20049), feuille protocole | OK |
+| Material-QR, Übergabe am Einsatzort, « bei mir » | onglet Material, `maB3/MaterialMa.jsx` | **FAUX → corrigé** : V-14 (MAJEUR, prod) un tap d'aperçu disait « QR-Code ersetzt » ; V-17 saut en haut |
+| Heute : portes des tâches (LN, PSA, Unterweisung, Aushang) mènent au geste | `ma-design/heuteBasis.js`, `maHeute/aufgabenQuellen.js`, `ma-design/MaHeuteTor.jsx` | **INCOMPLET → corrigé** côté modules : V-20 (LN → SA Schicht) complet ; V-19 (PSA) et V-18 (Unterweisung/Aushang) prêts, branchement App.jsx routé à A |
+| (557) ③ Heute : salutation, prénom, date, prochaine Schicht comme porte | `ma-design/MaKopfTor.jsx:133`, MaHeute « Nächste Schicht » | OK |
+| Heute : la carte de la semaine dit vrai | `ma-design/MaHeute.jsx:503` | **FAUX → corrigé** : « Ab morgen · 2 Schichten » un mercredi libre, avec lundi/mardi passés |
+| (556) Josan jamais en tête | `JOSAN_IN_DER_REIHE = false` (`lib/planung/dispoReihenfolge.js:102`), bande en fin de page | OK |
+| Notfall : « Meinen Standort senden » une fois ; « Kann nicht » sans cloche fantôme (collisions, PR-ma-c-03/-04 MAJEURS) | `maDesign2/plan/planGesten.js` | **FAUX → corrigé** |
+| (162) la Mitarbeiter-Ansicht regarde, n'agit jamais | `nurLesen` partout (Plan, Team, Einreichen `NUR_ANSICHT_EINREICHEN`) ; Team : le groupe ne s'ouvre pas en vue empruntée (`teamStartUnter`) | OK |
+| (447)(494)(495) barre du bas qui respire, app aérée | Tabbar (`maTabbar`), hotfix écrans MA | OK (validé 498) |
+| Einreichen : Krank (AU), Urlaub, Tausch, Problem, Material, Vorschuss, Gespräch, Sonstiges ; pièce jointe envoyée | `ma-einreichen/MaC2Einreichen.jsx`, `ma-c2-verdrahtung.js` | OK |
+| l.12 « chaque info importante … aperçu pro Tag, pro Woche, pro Monat » | Stunden (`maDesign2/stunden`, `monate.js` : Woche/Monat), Plan (semaine), .ics | OK |
+| Retrouver / exporter : ses Schichten dans son agenda | Plan « .ics » (`Plan.jsx:165`, `buildICS`) | OK |
+| Demandé mais absent côté Mitarbeiter (liste de la vidéo) : « Nachrichteninfo » (qui a lu), réglage de langue dans l'app, aide « installer l'app », LN par photo | — | MANQUANT, non tranché ici : aucune clause du Wortlaut ne les exige au Mitarbeiter (la langue suit la fiche, `spracheVon`) ; listés pour M1 |
+
+## 3. Fautes trouvées / corrigées / routées
+| n° | Faute | Fichier | Statut | Banc (rouge avant → vert après) |
+|---|---|---|---|---|
+| PR-ma-c-03 MAJEUR | 3 taps « Meinen Standort senden » = 3 Notfall + 9 cloches | maDesign2/plan/planGesten.js | corrigé : verrou `standortLaeuft`, GPS borné (timeout 15 s, filet 20 s) | `maDesign2/__tests__/ba01-meldung-verrou-verdict.test.js` 3 rouges → 8 verts |
+| PR-ma-c-04 MAJEUR | cloche envoyée pour un message refusé (setMsgs false) | planGesten.js | corrigé : verdict attendu ; Absage reproposée avec son texte (`eingabe.vorgabe`, « Erneut senden ») | même banc |
+| V-20 | « N Leistungsnachweise offen » → semaine en cours | ma-design/heuteBasis.js, MaHeuteTor.jsx | corrigé (q.onSchicht, déjà câblé par l'hôte) | `ma-design/__tests__/ba01-heute-tueren-v18-v20.test.js` 7 rouges → 8 verts |
+| V-19 | PSA : feuille ouverte en haut, section repliée 2000 px plus bas | maHeute/aufgabenQuellen.js, maDesign2/plan/Plan.jsx | modules prêts (abschnitt « psa » → section ouverte et montrée) ; App.jsx doit transmettre `abschnitt` → RENDU FAUTE à A | même banc |
+| V-18 | Unterweisung / Aushang « Lesen » → liste Team | maTeamB1/teamZiel.js (`teamStartUnter`), TeamMaB1.jsx, ma-design/MaHeute.jsx, MaHeuteTor.jsx | modules prêts (Team s'ouvre sur le groupe / le Brett) ; App.jsx : `onTeamGruppe`, `onBrett` → RENDU FAUTE à A | même banc + `ba01-app-heute-tueren-patch.test.js` (le patch s'applique une fois) |
+| V-14 MAJEUR (prod) | tap d'aperçu Material → « QR-Code ersetzt », rien ne s'ouvre | maB3/MaterialMa.jsx, maB3/materialZiel.js | corrigé : `artOeffnenId` (QR en vigueur) ; scans inchangés | `maB3/__tests__/ba01-material-v14-v17.test.jsx` 4 rouges → 6 verts |
+| V-17 | après « Ja, alles erhalten » saut en haut | maB3/MaterialBlattUebergabe.jsx, MaterialMa.jsx | corrigé : `onFertig` → « bei mir » / carte Übergabe | même banc |
+| BA-01 (neuve) | Heute « Ab morgen · 2 Schichten » un mercredi libre, Schichten passées | ma-design/MaHeute.jsx | corrigé : « Ab morgen » seulement dimanche libre, sinon « Diese Woche » | `ma-design/__tests__/ba01-heute-ab-morgen.test.jsx` 1 rouge → 2 verts |
+| BA-02 (neuve) Wortlaut 558 ③ | « Ganze Woche bestätigen » au lieu de « Wochenplan bestätigen » | maDesign2/plan/Plan.jsx | corrigé (WOCHENPLAN_KNOPF) | `maDesign2/__tests__/ba01-wochenplan-bestaetigen-558.test.js` 1 rouge → 2 verts |
+| F22b | `/* global process */` en doublon (no-redeclare) | maDesign2/__tests__/audit1111-wochenbalken-zeitumstellung.test.js | corrigé (commentaire ordinaire) | eslint des 13 modules MA : 0 erreur |
+| P007-2 | borne de largeur de la bulle du fil Team | `ma-app.js` généré (styles, compte A) + palette-zu-modul.cjs | non touché : fichier de styles → reste chez A.u-styles | — |
+
+## 4. Erreurs vues — parcours local
+Outil : `vite build` (Supabase factice `bank.supabase.co`) + double PGlite `scripts/r33/boot-bank` (monde de banc inventé), Playwright,
+compte `p-rolle-mitarbeiter@bank.test`, tout appel hors 127.0.0.1 abandonné et compté. Tailles 390×844, 820×1180, 1440×900.
+Onglets : Heute, Plan, Stunden, Team (+ pastille), Tank, Material, Profil (bureau ; au téléphone par le menu de tête).
+- Appels hors 127.0.0.1 : **0**. Erreurs console / pageerror : **0** (seul avertissement : « Service Worker registration blocked by Playwright », voulu). Requêtes ≥ 400 : **0**. Défilement horizontal : **0**. Écran blanc / squelette restant : **0**. Textes anglais (Loading, Cancel, Choose File, undefined, NaN, Invalid Date…) : **0**. Dates ISO visibles : **0**.
+- Temps jusqu'à l'app après connexion : 821 ms (390), 1 543 ms (820), 1 513 ms (1440) — banc local, sans latence réseau.
+- Lectures en double : au démarrage 10× GET app_state + 5× rpc app_state_eigen_viele_lesen (clés différentes, regroupées ; repli RLS « GET puis RPC eigen » de `src/lib/storage`, compte A — voulu, pas une faute) ; Tank : 4 + 3 (même motif).
+- Faute vue à l'écran : BA-01 (« Ab morgen »), corrigée.
+
+## 5. Écrans construits
+Aucun écran neuf : toutes les exigences du domaine ont leur écran ; les écarts étaient des portes et des mots (§3).
+
+## 6. Bancs joués (codes nus)
+- `npx vitest run src/modules/maDesign2/__tests__/ba01-meldung-verrou-verdict.test.js` → rouge avant 1, vert après 0
+- `npx vitest run src/modules/ma-design/__tests__/ba01-heute-tueren-v18-v20.test.js` → 1 / 0
+- `npx vitest run src/modules/maB3/__tests__/ba01-material-v14-v17.test.jsx` → 1 / 0
+- `npx vitest run src/modules/ma-design/__tests__/ba01-heute-ab-morgen.test.jsx` → 1 / 0
+- `npx vitest run src/modules/maDesign2/__tests__/ba01-wochenplan-bestaetigen-558.test.js` → 1 / 0
+- `npx vitest run src/modules/ma-design/__tests__/ba01-app-heute-tueren-patch.test.js` → 0
+- Après fusion de 32j : `npx vitest run` des 13 modules MA (+ src/ma) → 286 fichiers, 1 203 tests verts, code 0
+- `npx eslint` des 13 modules MA → 0 erreur
+- `vite build` → 0
+
+## 7. Migrations
+Aucune.
+
+## 8. POINT D'ARRÊT
+Wagon 1 (ba-01 1 → 6) vert sur la tête 32j fusionnée. RENDU FAUTE App.jsx (V-18/V-19 : `abschnitt`, `onTeamGruppe`, `onBrett`, patch dans
+`src/modules/ma-design/patchs/ba01-app-heute-tueren.js`) et RENDU WAGON à A sur le bus. Suite possible : rejouer les gestes d'écriture
+(Einreichen, Tank, Material) au banc local avec deux appareils (collisions) ; V-22/V-24/V-27/V-29 restent à leurs propriétaires.
