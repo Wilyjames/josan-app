@@ -3,7 +3,25 @@
 Branche `a/lot-l-sicherheit-1111`. Tenue par **M1.lot-l1** (poste n°21, première moitié ; seule fenêtre qui écrit
 sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. Chef : M1.chef-lots.
 
-## POINT D'ARRÊT (sauvegarde §8 demandée par la relève de M1.chef-lots, 11.11 ~09:00Z)
+## POINT D'ARRÊT (relève M1.lot-l1, 11.11 ~10:30Z) — EN COURS
+
+FAIT (relève)
+- `git merge origin/m1/lot-l2-1111` @31cfc3221e → **82d15a1a9**, sans conflit (1950 corrigée en place, bancs l14b et
+  l9-l15-rejeu-ordre neufs, l10 ⑤, l13 ⑥, `docs/LOT-L-RELECTURE-L2-1111.md`). Les 4 reports de la relecture étaient déjà
+  dans le runbook et les décisions ouvertes (b20b8ac392).
+- Bancs du lot sur 82d15a1a9 : `src/__tests__/lot-l-sicherheit` + `hygiene-base` + `w2/m02-manifest-rekonstruktion` +
+  `w4/w4-reihenfolge-31-32` + `lauf4/wache-sonden-t26` + `lot-b/lotb-wachen-probe` + `lot-b/lotb-nachzug` → 30 fichiers,
+  207 tests, code 0 ; `db-manifest vergleich` 0 écart, code 0 ; eslint lot-l-sicherheit 0.
+- **F-L2-2 corrigé (wagon 2)** : `20261111419500_lot_l_antraege_eigen_nur_mit_id.sql` (a7cc4dbd9), interrupteur
+  `read_from.antraege_eigen_strikt` (AUS). Lieu : projecteur MA `app_state_ma_antraege_sicht`, branche « maId vide et
+  même nom ». Garde : ne remplace que le corps de production (manifeste `fa943865…`), sinon échoue. Banc
+  `l16-antraege-homonym-eigen-strikt` : rouge avant 3/6 (code 1, `LOTL_OHNE=1`), vert après 7/7 ; manifeste
+  `ausstehend` 419500 → `vergleich` 0 écart.
+
+RESTE : banc entier 6 tranches, build, RENDU wagon L (17/17) et RENDU wagon 2 (419500) à A.
+
+## POINT D'ARRÊT précédent (sauvegarde §8, 11.11 ~09:00Z)
+
 
 Tête poussée : voir `git log -1` (rien de non commité). Train 29 @ac82d59cc9 fusionné, 0 derrière.
 
