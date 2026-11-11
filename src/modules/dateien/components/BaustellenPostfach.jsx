@@ -513,7 +513,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
 
   return (
     <Sec ic="➕" t="DOKUMENT HINZUFÜGEN"
-      sub="Leistungsnachweis, Rechnung, Tankbeleg oder Foto zu dieser Baustelle hinzufügen — mit Einsatzzeitraum.">
+      sub={modi.length === 1 && modi[0][0] === "foto" ? "Foto zu dieser Baustelle hinzufügen." : "Leistungsnachweis, Rechnung, Tankbeleg oder Foto zu dieser Baustelle hinzufügen — mit Einsatzzeitraum."}>{/* 023-F4 : la phrase ne promet que ce qui est offert */}
       {/* Choix du type */}
       <div className="seg" style={{ marginBottom: 10 }}>
         {modi.map(([v, label]) => (
