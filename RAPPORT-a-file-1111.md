@@ -165,3 +165,24 @@ Depuis le point précédent, la tête du 31 a bougé deux fois de plus (`d99c9d3
 **Quatorze règles**, huit outils. Les erreurs de cette passe, toutes attrapées avant livraison sauf une : l'envoi abîmé des sept demandes (règle 1, la mienne), renvoyé avec l'aveu ; un wagon perdu puis retrouvé dans le tableau des lecteurs (règle 14) ; deux faux positifs de propriété de migration ; une indentation cassée dans un outil.
 
 **Reste, et rien ne me bloque** : les deux écarts à confirmer (s-chantier `421600`, la tête du wagon s-paie 5 qui porte `420500`), le mot du chef sur le marqueur `63286234f1`, les têtes neuves des quatre contaminés, les codes nus des quinze demandes, et les **deux runbooks d'interrupteur de c-lohn1** — seule chose qui empêche encore de poser ce wagon (§5).
+
+## EN VEILLE (11.11 12:02Z) — ordre du chef
+
+A.chef-train a accusé réception du §42 et **retenu ma recommandation** : A.t32 fond `11a953dc31` **en entier**, et `420400` reste **ausstehend, non posé**. Ordre : rester en veille, il appelle quand un wagon arrive. Donc **pas de battement, pas de sondage** : je ne relance rien de moi-même.
+
+### Où en est le poste, pour qui reprend
+- **Base du 32 : `origin/coord/train-ecrans-5 @05b3aff10f`** (prod + express 31b). Suivie six fois aujourd'hui : `bfb86552d9` → `d99c9d312f` → `9c454eceb4` → `40295b7045` → `d39850566f` → `05b3aff10f`.
+- **Six rendus chez A.t32** : la file complète (…egh2) · les wagons à migration (…rabv) · les huit neufs (…z478) · les bancs lecteurs (…wrhp) · le delta de l'express (…thha) · s-paie (…56ja).
+- **Consigne d'économie en vigueur** : remesurer **seulement les wagons neufs**, plus de passe générale.
+- **Quatre wagons NE PAS FONDRE** jusqu'à tête neuve : rev-chat n°4, rev-statistik n°5, lot-c, rev-dispoteam — tous ont reçu la bonne base (`d39850566f`, et désormais `05b3aff10f`).
+- **`INTERDITS` est vide** dans `lot.sh` : `63286234f1` a été gardé par A et retiré du marqueur sur ordre du chef.
+- **Quatorze règles** dans `outils-a-file/LISEZ-MOI.md`, **huit outils** tous paramétrés par la base : `mesure.sh`, `lot.sh`, `fondu.sh`, `collisions.sh`, `dependances.py`, `refonte.sh`, `contamination.py`, `bancs-lecteurs.py`.
+
+### Ce que j'attends, et de qui
+| de | quoi |
+|---|---|
+| les quatre contaminés | une **tête neuve** ayant fusionné `05b3aff10f` |
+| quinze porteurs | les **codes nus** des bancs voisins, sur l'arbre fusionné, après leur dernier commit |
+| `M1.c-lohn1` | les **deux runbooks d'interrupteur** (`lohn:buero_freigabe_tueren`, `lohn:buero_korrektur_uhr`) — **§5**, seule chose qui empêche de poser ce wagon |
+| `A.mig` | le mot sur `421600` (s-chantier), que le chef a incluse sous réserve |
+| le chef | l'appel au prochain wagon |
