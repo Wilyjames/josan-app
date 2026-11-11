@@ -2,7 +2,7 @@
 
 ## POINT D'ARRÊT (11.11.2026 ~10:50Z — M1.r26) : **FINI**
 
-Poste n°26 rendu (wagon r26 + compléments, tête = le commit qui porte ce texte ; 0 derrière origin/coord/train-ecrans-5 @ac82d59cc9 ; merge-tree propre). Boîte M1.r26 vide, tout acquitté.
+Poste n°26 rendu (wagon r26 + compléments). Train 30 (origin/coord/train-ecrans-5 @b8f4157fed) FUSIONNÉ par git merge (conflit manifest-abweichungen.json : train 20261111106200 + 306000/306100 gardées) ; tête = le commit qui porte ce texte, 0 derrière ; merge-tree propre. Après fusion : banc large 356 fichiers, 5333 tests, code 0 ; eslint ln code 0 ; db-manifest vergleich 0 écart (25 acceptés). Boîte M1.r26 vide, tout acquitté.
 
 Laissé, avec la raison :
 - P092-3 ③, chemin neuf (« ↩ Zeitraum-Zuordnung aufheben » sur une box dont des jours sont geprüft) : `boxStatus` (ln/management.js:402) retombe à « angefordert » parce que `boxZuordnungAufheben` (hooks.js:593) décoche AUSSI les haken LN des jours acceptés un par un → la box dit « Wartet auf den LN » alors que le LN reste. Corriger, c'est changer quels haken LN du plan restent posés (lu par la paie) : PROTOCOLE §5 → derrière un interrupteur AUS, décision de A. Non livré ; le texte de la box dit déjà « Für einen Teil der Tage liegt schon ein geprüfter LN vor » (P092-3 ③ d'avant).
