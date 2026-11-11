@@ -137,5 +137,9 @@ P072-2 → A.l-f19 · P075-1 → M1.r29a · P042-1/3/4/5, P044-2/3/4 → M1.r29a
 |---|---|---|---|---|---|---|
 | 551 | 419 | 54 | 6 | 363 | 118 | 15 |
 
+## P096-04 (2), 10:13Z (M2.v18 @06c84e83fb)
+A.l-supakv l'a corrigée sur a/l-supakv-1111 @8310ecf95 (wagon visé train 32). Le banc texte de v18 reste rouge (chaînes déplacées dans src/lib/kvEigen.js) : gardé inchangé. Banc de COMPORTEMENT neuf : rouge sur fddbebab1e, vert sur 8310ecf95 → P096-04 = PAS DANS CE TRAIN (n'est plus « ouverte »).
+COMPTE TOTAL 100 parcours sur fddbebab1e (10:20Z) : 551 fautes / 420 dites corrigées / 54 PROUVÉES / 6 ROUVERTES / 364 pas dans ce train / 117 ouvertes / 15 décisions.
+
 ## POINT D'ARRÊT
 11.11 10:10Z — 100 parcours jugés sur la tête de prod fddbebab1e (train 30 + express 30b). Tout poussé (chef @ce commit, v18 @29477782b6). Vivantes : chef + M2.v18 (attend le train 31). Prochain pas : train 31 (visé 10:30Z) → delta 001–085 par le chef, 086–100 par v18 ; suivre les 6 écarts de wagon.
