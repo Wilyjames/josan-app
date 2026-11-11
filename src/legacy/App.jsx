@@ -18575,7 +18575,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // horaire, que plus aucun écran ne montrerait) et LAISSE les faits — plan,
   // Verlauf, Nachweise, paie déjà produite. La boîte le dit maintenant, au
   // lieu de ne parler que des Stammdaten.
-  const del=async(i)=>{const m=sd.mitarbeiter[i];if(!personalaktenDarf)return;   /* 019-F2 */
+  const del=async(i)=>{if(!personalaktenDarf)return;const m=sd.mitarbeiter[i];   /* 019-F2 */
     // ============================================================
     //  05.09.2026 · S33 — LA BRANCHE WOCHENPLAN DE LA CASCADE DE L'AUSTRITT.
     //
