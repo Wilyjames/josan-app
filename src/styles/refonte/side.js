@@ -135,19 +135,23 @@ export const REFONTE_SIDE_CSS = `
 /* -- 11.11.2026 · HOTFIX-NAV (ordre de Wilfrid) : la barre des profils SANS « Mitarbeiter-Ansicht » (tous sauf
    Administrator et Geschäftsführung) occupe sa hauteur. Admin / GF (.mvs-grp présent) : AUCUNE règle ici ne les touche.
    Au bureau (≥ 1021 px) seulement ; le tiroir ☰ (≤ 1020 px) ne change pas.
-   ① les lignes sont souples : de 44 px AU MINIMUM (complément de Wilfrid ; sonde M2 : jamais plus petit qu'en prod) à 64 px au plus (complément de Wilfrid : pas de boutons
-      géants) ; au-delà du plafond, l'espace restant se RÉPARTIT entre les lignes (« espacement réparti »), et « Nach Nutzung
-      ordnen » reste la dernière ligne de la liste, sans vide mort sous elle —
+   ① HOTFIX-NAV-2 (« trop espacé », juste milieu premium) : liste GROUPÉE en haut (flex-start, plus de space-between),
+      lignes de hauteur CONSTANTE clamp(44px,6.2vh,52px) (768 → 47, ≥ 840 → 52), petit espacement régulier
+      gap clamp(2px,0.6vh,8px) (0 sous 940 px de haut : la prod n’y avait pas d’écart et la sonde M2 interdit un défilement nouveau) ;
+      HOTFIX-NAV-3 : écart 0 aussi dès 15 enfants dans la nav (≥ 13 entrées + Tutorial + « ordnen ») — ces listes longues ne tiennent
+      pas à 1080 et l’écart y ajoutait du défilement (Teamleiter 91 → 163 px) ; si la place manque, toutes les lignes se resserrent ENSEMBLE jusqu’à 44 px (jamais de défilement que la prod
+      n’avait pas), puis la liste défile ; la place qui reste va SOUS « Nach Nutzung ordnen », avant le pied, jamais entre les entrées —
       les groupes du menu (une entrée visible, ses sous-vues cachées) s'effacent (display:contents) : chaque entrée VISIBLE est
       une ligne de la liste ; police 14 → 15 px quand la hauteur le permet ;
    ② quand 44 px par entrée ne tiennent pas, la liste DÉFILE comme en prod (on ne comprime pas) ; sous 820 px de haut le
       logo, la recherche, les espacements et le pied se resserrent pour en montrer le plus possible ;
    ③ au doigt (pointer:coarse : iPad paysage 1024 / 1180) chaque cible de la barre garde 44 px. -- */
 @media (min-width:1021px){
- .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:space-between}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{display:flex;flex-direction:column;justify-content:flex-start;gap:clamp(2px,0.6vh,8px)}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav:has(>:nth-child(15)){gap:0}
  .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav),.side.no-print:not(:has(.mvs-grp)) .side-nav>.side-grp:not(.nav-fav)>.side-grp-items{display:contents}
  .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{flex-shrink:0}
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{flex:1 1 44px;min-height:44px;max-height:64px;margin:0 0 2px;font-size:14px}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{flex:0 1 auto;height:clamp(44px,6.2vh,52px);min-height:44px;max-height:52px;margin:0;font-size:14px}
 }
 @media (min-width:1021px) and (min-height:860px){
  .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{font-size:14.5px}
@@ -162,6 +166,7 @@ export const REFONTE_SIDE_CSS = `
 }
 @media (min-width:1021px) and (max-height:940px){
  .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{margin:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav.side-nav{gap:0}
  .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung{margin-top:0;padding:0 10px}
  .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung .side-ordnung-b{min-height:26px}
 }
@@ -175,7 +180,7 @@ export const REFONTE_SIDE_CSS = `
  .side.no-print:not(:has(.mvs-grp)) .side-foot.side-foot{gap:4px;padding-top:6px}
 }
 @media (min-width:1021px) and (pointer:coarse){
- .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{min-height:44px;flex-basis:44px;margin:0}
+ .side.no-print:not(:has(.mvs-grp)) .side-nav .side-grp-items>button,.side.no-print:not(:has(.mvs-grp)) .side-nav>.tut-tor.tut-tor{min-height:44px;flex-basis:auto;margin:0}
  .side.no-print:not(:has(.mvs-grp)) .side-suche{height:44px}
  .side.no-print:not(:has(.mvs-grp)) .side-nav>.side-ordnung .side-ordnung-b{min-height:44px}
  .side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .ui-ic,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-grp,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl button,.side.no-print:not(:has(.mvs-grp)) .side-foot .ui-tgl .fs-btn{min-height:44px;height:44px}
