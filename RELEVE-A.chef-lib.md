@@ -305,3 +305,11 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - l-refus lot 4 en prod ; chef-uniques prévenu pour App.jsx.
 - ACK synchro envoyé à A.
 - M2 lohn-entscheide @f430fb0cae, 7 AUS : copie reçue, PROPRE.
+
+## 21:35Z
+- Prod = 32i @c15b37dde7.
+- VERDICT A (…hd2y) : lohn-l-01 (b), porteur m2/p-lohn-l-1111, relu par moi ; l-refus-3 PROPRE sur 32i, au prochain express ; P100-10 priorité 1 ; q-waechter cédée.
+- q-waechter désarchivée : a/q-waechter-3-1111, 17 bancs.
+- l-zero : fiche + qui perd quoi + chemins client pour suche:rechnungen_nur_recht.
+- M3 (CSS/perf) prévenu : l-perf pris, PR-ma-f-04 fait.
+- Vivantes : l-zero, l-refus, q-waechter (3/3).
