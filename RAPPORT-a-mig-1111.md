@@ -337,6 +337,117 @@ Ordre des numéros, avec ces contraintes dures : **423030 avant 423110, 423120, 
 - Doutes anciens toujours ouverts : §6.
 - Je n'ai lu aucune base, rien posé, lancé ni `migration-anwenden.mjs` ni `db-manifest.mjs` contre une base ; aucun fichier de `supabase/migrations` modifié dans git (le correctif de 426000 n'a été essayé que dans un arbre jetable du scratchpad). Aucun sous-agent.
 
+## 11. Train 32 — dossier des migrations (ordre de Wilfrid 11:36Z : tout se pose, interrupteurs AUS) [GIT]
+**Base** : prod du 31 `origin/coord/train-ecrans-5` @d39850566f (748 migrations). **Assemblage** `origin/a/train-32-assemblage-1111` lu @1adb1ceeae puis @3c7ed2fda1 (12:00Z) : **aucune migration fondue encore** (diff `supabase/` vide). Preuve faite donc sur l'assemblage + les fichiers pris aux têtes des wagons ci-dessous. Local seulement : PGlite, aucune base lue, rien posé.
+Sens des verdicts : **VERT** = le fichier se pose tel quel (les actes d'assemblage — manifeste, listes de bancs — sont en 11.6/11.7 et tiennent la porte du train, pas le fichier) · **DOUTE** = bon, mais une décision de A ou un relevé staging avant · **ROUGE** = ne pas poser tel quel ; le fichier (ou l'ensemble) doit changer.
+
+### 11.1 Têtes lues (12:00Z) et inventaire
+| Wagon | Tête | Fichiers neufs (absents de d39850566f) |
+|---|---|---|
+| rev-ln `a/rev-ln-1111` | 57a0da56da | 306000, 306100 |
+| lot-d `a/lot-d-feld-merge-1111` | ae368f2b0b | 104000, 104100, 104200 — **pas de migration de classes wache1** à cette tête |
+| rev-rechte `a/rev-rechte-1111` | 54ff9a3473 | 303000 |
+| r28 `a/rev-unterkunft-1111` | 504ea60e85 | 305000 |
+| rev-fuhrpark `a/rev-fuhrpark-1111` | 56830d528d | 308000 (blob 8287017249, = §9) |
+| lot-h `a/lot-h-banc-rapide-1111` | 56260f1a24 | 301000 |
+| r27 `a/rev-papierkorb-1111` | cb3edd8c2c | 302000, 419120 |
+| s-komm `m2/s-komm-1111` | e0ea2b1c4c | 423000…423300 (13 : + **423220**) — les 12 de 7e3a266ba1 : blobs identiques |
+| s-index `m2/s-index-1111` | 73b251375f | 425000, 425100, 425200, 425300 (blobs = e61e5746f7) |
+| s-realtime `m2/s-realtime-1111` | 75f173ee5a | 426000, 426100, **426200** (blobs 426000/426100 = a7f4ce1a63) |
+| s-chantier `m2/s-chantier-1111` | 426c7576fc | 421100…421910 (11) + 423400, 423410, 423420 |
+| s-paie `m2/s-paie-1111` | 0d41d2a243 | 420000…420500 (6) |
+| s-droits `m2/s-droits-1111` | 015de2c333 | 424000…424300 |
+| s-flotte `m2/s-flotte-1111` | bafcae85ec | 422000…422300 |
+| lot L `a/lot-l-sicherheit-1111` (M1.lot-l1) | 728d0339ff | 111000…111970 (17) + 419500 |
+| F-L2-2 `m1/lot-l-f-l2-2-1111` | d839b2da2e | 419500 (même blob f1522d4ae5 que lot L) |
+| lot J `a/lot-j-geld-sicht-1111` | 5d623a7fde | 109000, 109100 |
+| q-waechter `a/q-waechter-1111` | b220308fb1 | 400100 |
+| l-supakv `a/l-supakv-1111` | 161e2ee6ec | 400300 |
+**80 fichiers.** Collisions de NUMÉRO : **0** (contre la base et entre eux ; un seul nom et un seul blob par numéro, 419500 identique sur ses deux branches). Toutes ces branches ont un fichier présent à leur tête (piège du revert : rien d'effacé).
+
+### 11.2 Preuve PGlite (annexe A ; tous les 80 dans l'ordre des numéros sur 3c7ed2fda1 = 1adb1ceeae côté `supabase/`)
+- **78/80 posées, 76/78 rejouées à l'identique.** Échecs : **422000 et 422200 refusent la pose** (garde : « app_state_lesematrix porte déjà state:material ») parce que **109100 (lot J) a posé la même ligne** ; **422100 refuse son rejeu** (garde voulue « existe déjà »).
+- Variante sans lot J (78 fichiers) : 422000–422300 se posent ; **422000, 422100, 422200 refusent leur rejeu** (gardes voulues, « déjà posée »). Rien d'autre ne change.
+- Aucun DELETE/TRUNCATE à la pose. `delete` dans des CORPS de fonctions (s'exécutent à l'appel, pas à la pose) : 303000 (rechte_setzen, inchangé §9), 111800 (edge_drossel, existant), 302000 (papierkorb : **archive d'abord** dans papierkorb_verfallen, puis retire — c'est la correction « on archive »), 421910 (table dérivée neuve, cascade), 423420 (retrait de SA réaction, même forme que 20261108203100). 109000/308000 : `delete` en commentaire de ROLLBACK seulement.
+- Policies : 424000 **+393 RESTRICTIVE** (`konto_gueltig_sperre`, une par table atteignable, partitions comprises ; m02 en compte 266), 424200 +27 restrictive, 424300 +1 restrictive, 420200 +9 restrictive ; réécrites : 425100 **22** (même liste qu'au §10.4), 421300 11, 421100 8, 421500 2 + 1 ALL scindée en 3, 421800 2, 111000 2, 423400 1, 419120 1. `role_permissions` : **+9, 0 retirée** (109000 : `material.miete_geld` ×5, `antraege.vorschuss_betrag_sehen` ×3 ; 308000 : `geschaeftsfuehrung sonder.fuehrerschein_pflegen`). Aucun GRANT de table à anon/authenticated.
+
+### 11.3 Collisions de CONTENU (trouvées par la preuve et les bancs) — à trancher avant la fonte
+1. **lot J 109100 ⟂ s-flotte 422000/422200** : même ligne `app_state_lesematrix['state:material']` (montants de la Miete) par deux voies (lot J : droit neuf `material.miete_geld` ; s-flotte : `lohn.select|material.katalog.write`). Les deux ne se posent pas ensemble (422000 refuse). **Tranché (ordre des numéros)** : 109000/109100 entrent, **422000 et 422200 sortent** et repartent à M2.s-flotte (s'aligner sur la ligne de lot J ou y renoncer). 422100 et 422300 n'en dépendent pas.
+2. **lot L 111100 ⟂ s-komm 423210** : deux fonctions DIFFÉRENTES du même nom `public.nachricht_aenderung_schutz()`. 423210 remplace le corps de lot L ; le déclencheur de lot L (`trg_03_aenderung_schutz`) exécute alors le corps de s-komm, l'interrupteur `nachrichten_nur_eigene` de lot L ne commande plus rien, et deux déclencheurs (trg_03, trg_05) jouent la même fonction. Banc `lot-l-sicherheit/l2` EIN : **4 rouges** sur l'assemblage. **Tranché** : 111100 garde le nom (numéro plus bas, déjà jugé par A) ; **423210 sort** jusqu'à ce que s-komm renomme sa fonction (fichier jamais posé : réécriture permise) ; 423220 reste (posée sans 423210 : corps identique à 20261030391000, sans effet).
+3. **s-chantier 421910 écrase lot L 111900 et 111940** : `app_state_datei_gesundheit` redéfinie depuis un corps antérieur au lot L — les lignes de 111900 (interrupteur `personalakte_datei_folgt`) et 111940 (`app_state_ma_name_eindeutig`) disparaissent. AUS : sans effet ; EIN : les deux protections de lot L sont mortes en silence. Bancs `l10` ② EIN et `l9-l15-rejeu-ordre` ② **rouges**. **421910 ROUGE** : à refaire sur le corps de 111940 (et ses deux tables sans classe, 11.5).
+4. **lot L 111000 écrase la prod du 31 (421000)** : `sakra_kanal_nachrichten_select` est réécrite depuis son texte d'AVANT 20261111421000 (posée au 31) — le branchement `sakra_kanal_empfaenger_nur_an()` disparaît. À la pose, interrupteurs AUS : un Mitarbeiter ne lit plus les messages nommés à d'autres, qu'il lit aujourd'hui en prod (`421000` AUS) → **réduction sans interrupteur**, et l'interrupteur de 421000 ne commande plus rien. Banc `m2-s-chantier/sakra-kanal-empfaenger` ②③ **rouges**. Ce n'est PAS une fuite pure : l'accès retiré est celui que la prod donne aujourd'hui. **111000 ROUGE** (retour M1.lot-l1 : repartir du texte de 421000 ; la part `ln_anfrage_mahnungen_select` est saine).
+5. Doublon de contenu sans danger : **301000 (lot-h) et 111910 (lot L)** mettent la même ligne dans `dokumente_ablauf_pruefen` (jour de Berlin) ; seul le commentaire change. **400100** ne touche pas cette fonction (dit et vérifié). Aucune autre migration du lot n'écrase les 12 corps de 400100.
+6. **r27 419120 et s-index 425200** visent la même policy `papierkorb.papierkorb_lesen` : après 419120, 425200 ne fait rien (NOTICE « rien fait » attendue en staging). Banc `s-index-04` (témoin AVANT) rougit : à faire suivre par s-index.
+Recherche systématique « une branche qui n'a pas vu une migration du 31 et réécrit un objet qu'elle a changé » : seuls 111000 (ci-dessus) ; 111600, 111940, 423020/423021 touchent des objets cités par 400200/410000/421000 mais n'ajoutent que des lignes (diff = ajouts seuls), rien de perdu.
+
+### 11.4 Verdicts
+| Migration | Verdict | Agit à la pose | Raison / condition |
+|---|---|---|---|
+| 104000, 104100, 104200 lot-d | **ROUGE** | 2 tables neuves, 8 fonctions ; 5 lignes de règles ; 1 corps + 1 colonne | `wache1` ① rouge : `kv_feld_merge_regeln/_hinweise` sans classe ; le banc exige la ligne **dans 104000 même** (« jamais dans une migration d'après ») — pas encore à la tête ae368f2b0b. Ordre dur 104000→104100→104200 |
+| 109000 lot J | **DOUTE** | +8 `role_permissions` (droits neufs) | élargit sans numéro de décision (§6.8) : A dit oui ou non ; rien de retiré |
+| 109100 lot J | **VERT** (si 109000) | 4 fonctions, 1 déclencheur sur app_config, ligne de matrice `scharf=false` | AUS = avant ; banc d'écriture AUS du lot : `lot-j` 3 fichiers verts sur l'assemblage |
+| 111000 lot L | **ROUGE** | 2 policies | 11.3-4 |
+| 111100 lot L | **VERT** | 1 fonction + trg_03 sur nachrichten | AUS ; à condition que 423210 n'entre pas avec le même nom (11.3-2) |
+| 111200, 111300, 111400 lot L | **VERT** | corps (2/1/2 fn), 1 spec (111300), 1 déclencheur (111400) | derrière AUS (`einreichen_garde_ohne_claim`, `monatsabschluss_ma_nur_status`, `med_maske_nicht_direkt`) ; bancs l3, l4, l5 verts sur l'assemblage |
+| 111500–111800, 111920, 111930, 111950–111970 lot L | **VERT** | corps, déclencheurs bornés par WHEN (111500 ×2, 111800, 111930 ×14 partitions event_log) ; 111800 élargit la contrainte `edge_drossel` à « notify » | tous AUS ; 111700 projecteur posé désarmé ; bancs l6, l7, l8, l9, l12 verts. 1950 puis 1960 dans la même pose |
+| 111900, 111940 lot L | **VERT** | corps de `app_state_datei_gesundheit` (+ 2 autres pour 111940) | AUS ; **ne vivent que si 421910 n'est pas posée telle quelle** (11.3-3) |
+| 111910 lot L | **VERT** | 1 expression (jour de Berlin) | hors sécurité ; = 301000 |
+| 419500 lot L / F-L2-2 | **VERT** | 1 corps (`app_state_ma_antraege_sicht`) | même blob sur les deux branches : la poser UNE fois |
+| 301000 lot-h | **VERT** | 1 expression | = 111910 (11.3-5) |
+| 302000 r27 | **VERT** | 1 fonction neuve, `papierkorb_leeren` archive avant de retirer, 1 colonne + 2 contraintes sur `papierkorb_verfallen` | applique « on archive, jamais de DELETE » |
+| 419120 r27 | **VERT** | 1 policy réécrite (`papierkorb_lesen`, InitPlan) | même règle ; 425200 devient sans effet |
+| 303000 rev-rechte | **VERT** | 1 corps (texte du refus) | §9 |
+| 305000 r28 | **VERT** | 1 corps | §10 ; jamais 246000 |
+| 306000, 306100 rev-ln | **VERT** | 1 fonction + 1 clause ; défaut `true` | 306100 **ÉLARGIT** à la pose (le Mitarbeiter écrit `st="digital"`) — décision n°5 ; ordre 306000→306100 |
+| 308000 rev-fuhrpark | **VERT** | +1 droit (décision n°30) | — |
+| 400100 q-waechter | **VERT** | 1 fonction neuve + 12 corps (`current_date` → `server_heute()`) | AUS (`berliner_tag`) = `current_date` ; aucun corps écrasé ni écrasant (11.3-5) |
+| 400300 l-supakv | **VERT** | 1 fonction neuve (INVOKER, clés seules) | additif |
+| 420000 s-paie (hors de ma liste) | **VERT** | 1 corps (garde trg_15z, perf) | à poser avec s-paie si A la prend |
+| 420100, 420300, 420500 s-paie | **VERT** | corps (perf, même résultat) | — |
+| 420200 s-paie | **VERT** | 1 fonction + 9 policies RESTRICTIVE | AUS (`paie_spiegel_nur_server`) |
+| 420400 s-paie | **VERT, jamais seule** | 1 corps patché par texte (P0001 si la forme attendue manque, rien changé) | avec 420300/420500 dans la même pose |
+| 421100, 423400 s-chantier | **VERT** | 8 + 1 policies réécrites, « mêmes lignes » | parité au banc du wagon ; staging : comparer `pg_policies` avant/après |
+| 421200, 421700, 421900, 423410 | **VERT** | corps / 5 RPC neuves de lecture paginée + 1 index | perf |
+| 421300, 421800 | **VERT** | 11 / 2 policies réécrites AND (AUS ou …) | AUS (`chantier:spiegel_fest`, `sakra:schreiben_fest`) |
+| 421400 | **VERT** | **6 index** sur clés étrangères (CREATE INDEX : écritures bloquées le temps de la construction) | — |
+| 421500 | **DOUTE** | 2 policies AND (AUS ou …) ; **`dokumentationen_schreiben` (FOR ALL) scindée en insert/update/delete : le SELECT qu'elle donnait aux écrivains disparaît SANS interrupteur** | n'est sans effet que si `dokumentation.write ⊆ dokumentation.select` dans la base. Staging, lecture seule : `select count(*) from public.role_permissions w where w.permission='dokumentation.write' and not exists (select 1 from public.role_permissions s where s.rolle=w.rolle and s.permission='dokumentation.select')` → **0 exigé** ; sinon ROUGE |
+| 421600 | **VERT** | 2 fonctions + `trg_17_unterkunft_monat_garde` sur app_state + sonde réalignée | AUS |
+| 421910 | **ROUGE** | 2 tables + 3 fonctions + trg_99 (AFTER) sur app_state ; 2 corps | 11.3-3 + `wache1` ① (2 tables sans classe) |
+| 422000, 422200 s-flotte | **ROUGE** | — | 11.3-1 (sortent du 32a) ; en plus non rejouables (gardes) |
+| 422100 s-flotte | **DOUTE** | 1 fonction, 1 corps, spec `state:fuelreq` | AUS ; **non rejouable** (garde qui lève) : un rejeu échoue sans rien changer. Je l'accepte (le registre de migrations ne rejoue pas) ; A tranche |
+| 422300 s-flotte | **VERT** | 1 fonction + 1 corps | rejouable |
+| 423000…423130, 423200, 423300 s-komm | **VERT** | §10.3 | 423030 avant 423110/423120 ; 423020→423021 ; 423120→423130 |
+| 423210 s-komm | **ROUGE** | — | 11.3-2 (nom de fonction) ; S-KOMM-16 lui-même est neutralisé par 423220 |
+| 423220 s-komm | **VERT** | 1 corps = **mot pour mot 20261030391000** | **S-KOMM-16 retiré : vérifié** — `ext38/chat-ungelesen-tabellen` et `gpt-retest/retest-chat-bilanz` **verts** sur l'assemblage + les 78 |
+| 423420 s-chantier | **VERT** | 3 fonctions + 1 corps (`dispo_nachricht_senden`) | AUS (`grenze`) |
+| 424000 s-droits | **DOUTE** | **393 policies RESTRICTIVE** (1 par table + storage.objects) | AUS : `konto_gueltig()` vrai (1 InitPlan de plus par requête et par table). Staging : relever n avant (tables atteignables par authenticated) ; poser hors heures |
+| 424100 s-droits | **DOUTE — pose séparée** | `alter role authenticator set pgrst.db_pre_request` + `notify pgrst` (non prouvable en PGlite : pas de rôle authenticator) | appelée avant CHAQUE requête REST. Staging, lecture seule AVANT : `select rolconfig from pg_roles where rolname='authenticator'` — s'il y a déjà un `pgrst.db_pre_request`, il serait REMPLACÉ → arrêt |
+| 424200, 424300 s-droits | **VERT** | 27 + 1 policies RESTRICTIVE | AUS (portes e42_42, e42_43) |
+| 425000 s-index | **VERT** | 1 index (app_state bloquée en écriture le temps de la construction) | — |
+| 425100 s-index | **VERT** | 22 policies (liste §10.4, inchangée) | staging : n = 22, sinon arrêt (§10.4) ; à poser APRÈS toutes les autres migrations à policies du train |
+| 425200 s-index | **VERT** | rien après 419120 | NOTICE « S-INDEX-04 : … rien fait » attendue |
+| 425300 s-index | **VERT** | 3 corps (plan_woche_lesen…, perf) | — |
+| 426000 + 426200 s-realtime | **VERT** | 2 fn + trg_99z (AUS) ; sonde réalignée | le ROUGE du §10 est levé : `wache-sonden-t26` **vert** |
+| 426100 s-realtime | **hors 32** | — | écartée par le chef ; **elle est à la tête 75f173ee5a** : l'assembleur doit l'ôter à la fonte |
+
+### 11.5 Bancs (local, PGlite, assemblage 3c7ed2fda1 + 78 fichiers sans 422000/422200)
+- Portes : `ext38/chat-ungelesen-tabellen` ✔, `gpt-retest/retest-chat-bilanz` ✔, `lauf4/wache-sonden-t26` ✔, `sim5-o4-migrationen-zweimal` ✔ (10/10), `sim5-abw-notifications-rls-je-zeile` ✔ avec la version s-index du banc.
+- `wache1-jede-tabelle-sagt-ihre-klasse` ✘ : 104000 (2 tables), 421910 (2 tables).
+- `w2/m02-manifest` ✘ : 495 écarts sans entrée → bloc en annexe D (499 clés, 45 migrations).
+- `w4/w4-reihenfolge-31-32` ✘ (version lot L du banc) : 5 objets redéfinis après la 3.2 manquent à NACH_32 — `app_state_ln_ma_inhalt_garde` (306000), `dokumente_ablauf_pruefen` (301000 ; 111910 est déjà couverte par « 20261111111 »), `glocke_meldungen` (423100), `glocke_zurueckziehen` (423120), `nachricht_aenderung_schutz` (111100/423210). Acte d'assemblage.
+- 104 bancs des wagons copiés sur l'assemblage (38 rejoués seuls, aides `_welt.js` copiées) : **rouges d'INTERACTION** = l2 ×4 (11.3-2), l10 ② et l9-l15 ② (11.3-3), sakra-kanal-empfaenger ×2 (11.3-4). **Bancs à faire suivre** (comptes figés, aucun défaut) : `ext-domaenen/f2-dateien` ×2 et `m2-s-chantier/ln-rpc-garde-idempotenz` ln-05 (policies RESTRICTIVE de 424000 comptées), `hygiene-base/c-eventlog-stand-ohne-transition` ⑤ et `m2-s-realtime/app-state-stempel` (73 → 76 déclencheurs sur app_state : 421600, 421910, 426000), `m2-s-index/s-index-04` (11.3-6). **Hors interaction** : `l-supakv-1111/046-1` rouge avec 400300 SEULE (banc de parcours, attend le client du wagon) ; `s-index-16` plan Seq Scan sur une table d'1 ligne (banc fragile) ; `rev-ln/ln-digital-ma`, `mod-unterkunft/uk-bedarf-soll` importent le client du wagon ; bancs de temps sous charge.
+
+### 11.6 Ordre de pose (ordres durs)
+Ordre des numéros, avec : 104000→104100→104200 · 109000→109100 · 1950 et 1960 dans la même pose · 306000→306100 · 420300, 420400, 420500 ensemble · 423030 avant 423110/423120/423210 · 423020→423021 · 423120→423130 · (423210)→423220 · 426000→426200 · **425100 après toute autre migration à policies du train** (elle lit la base) · **424100 seule, staging d'abord** · 305000 jamais avec 246000 · 426100 jamais.
+
+### 11.7 Manifeste (`ausstehend`)
+Assemblage : 3 entrées. Présentes sur les branches (à reprendre telles quelles) : lot-d 104000/104200, lot J, lot L (18), lot-h, r27, rev-rechte, r28, rev-ln, rev-fuhrpark (`[]`). **Absentes** : 104100 (lignes seules, normal), 400100, 400300 et **tous les s-*** → **annexe D** (généré depuis la preuve, attribué migration par migration ; une clé redéfinie par deux migrations sous les deux). Les 422000/422200 et les migrations écartées n'y sont pas ; retirer les entrées de 423210/426100 si elles ne sont pas fondues.
+
+## POINT D'ARRÊT (11.11 ~12:20Z) — A.mig : §11 paquet 1 rendu
+- §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
+- Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).
+- Aucun sous-agent, aucune base lue, rien posé ; aucun fichier de `supabase/migrations` modifié dans git.
+
 ## ANNEXE A — script de preuve (à lancer depuis un arbre du train, `node preuve.mjs <dossier des .sql à prouver> <sortie.txt>`)
 ```js
 import fs from "node:fs"; import path from "node:path";
@@ -956,5 +1067,600 @@ FIN
     "funktion:read_from_schalter_setzen(p_aenderungen jsonb)",
     "koerper:read_from_schalter_setzen(p_aenderungen jsonb)"
   ]
+}
+```
+
+## ANNEXE D — entrées « ausstehend » manquantes au train 32 (400100, 400300, s-paie, s-chantier, s-flotte 422100/422300, s-komm, s-droits, s-index, s-realtime), générées depuis la preuve §11 ; avec elles `w2/m02-manifest` est VERT sur 3c7ed2fda1 + 78 fichiers (mesuré)
+```json
+{
+ "20261111400100": [
+  "funktion:server_heute()",
+  "koerper:app_state_ma_nahe_sicht(p_praefix text)",
+  "koerper:app_state_ma_nahe_wochen(p_praefix text)",
+  "koerper:d5_schreib_zeile_gleich(p_key text, p_teil text, p_id text, p_neu text)",
+  "koerper:dokument_status_wert(p_ablauf date, p_warnung integer[])",
+  "koerper:dokument_typ_gedeckt(p_ma uuid, p_typ uuid)",
+  "koerper:kosten_zuordnung_verbuchung()",
+  "koerper:kvs_verwaltung(p_alt text, p_neu text, p_version bigint, p_key text)",
+  "koerper:kvs_verwaltung_paritaet()",
+  "koerper:push_erreichbarkeit()",
+  "koerper:rechnung_zuordnung_erloes()",
+  "koerper:server_heute()",
+  "koerper:team_schulung_zuweisen(p_id text, p_profil uuid, p_thema text, p_datum date, p_notiz text)",
+  "koerper:uebernahme_verwaltung()"
+ ],
+ "20261111400300": [
+  "funktion:app_state_praefix_schluessel(p_praefix text, p_limit integer)",
+  "koerper:app_state_praefix_schluessel(p_praefix text, p_limit integer)"
+ ],
+ "20261111420000": [
+  "koerper:app_state_ist_pruefung_garde()"
+ ],
+ "20261111420100": [
+  "koerper:app_state_ma_einblenden(p_voll jsonb, p_sicht jsonb, p_neu jsonb)"
+ ],
+ "20261111420200": [
+  "funktion:s_paie_spiegel_rest_offen()",
+  "koerper:s_paie_spiegel_rest_offen()",
+  "policy:ist_zeiten.s_paie_07_del",
+  "policy:ist_zeiten.s_paie_07_ins",
+  "policy:ist_zeiten.s_paie_07_upd",
+  "policy:lohn_klaerungsfaelle.s_paie_07_del",
+  "policy:lohn_klaerungsfaelle.s_paie_07_ins",
+  "policy:lohn_klaerungsfaelle.s_paie_07_upd",
+  "policy:zeitbefunde.s_paie_07_del",
+  "policy:zeitbefunde.s_paie_07_ins",
+  "policy:zeitbefunde.s_paie_07_upd"
+ ],
+ "20261111420300": [
+  "koerper:app_state_eigen_mischen(p_spec jsonb, p_voll jsonb, p_neu jsonb, p_ids text[], p_name text)"
+ ],
+ "20261111420400": [
+  "koerper:app_state_pfad_ohne(p_neu jsonb, p_alt jsonb, p_pfad text[], p_ids text[], p_regel jsonb)"
+ ],
+ "20261111420500": [
+  "koerper:app_state_ma_tausch_garde()",
+  "koerper:app_state_vorschuss_garde()"
+ ],
+ "20261111421100": [
+  "funktion:kv_spiegel_lesbare_quellen(p_tafel regclass)",
+  "koerper:kv_spiegel_lesbare_quellen(p_tafel regclass)",
+  "policy:dateien_kv_bleibend.dateien_kv_bleibend_lesen",
+  "policy:dateien_kv_eintraege.dateien_kv_eintraege_lesen",
+  "policy:ln_kv_anfragen.ln_kv_anfragen_lesen",
+  "policy:ln_kv_nachweise.ln_kv_nachweise_lesen",
+  "policy:qm_kv_eintraege.qm_kv_eintraege_lesen",
+  "policy:rechnung_kv_eintraege.rechnung_kv_eintraege_lesen",
+  "policy:statistik_kv_eintraege.statistik_kv_eintraege_lesen",
+  "policy:unterkunft_kv_eintraege.unterkunft_kv_eintraege_lesen"
+ ],
+ "20261111421200": [
+  "koerper:app_state_feld_projizieren(p_spec jsonb, p_alt jsonb, p_neu jsonb, p_halt text[])"
+ ],
+ "20261111421300": [
+  "funktion:chantier_spiegel_fest_an()",
+  "koerper:chantier_spiegel_fest_an()",
+  "policy:ausgangsdokumente.ausgangsdokumente_schreiben",
+  "policy:baustellen_fotos.baustellen_fotos_schreiben",
+  "policy:datei_bearbeitung.datei_bearbeitung_schreiben",
+  "policy:dokument_archiv.dokument_archiv_schreiben",
+  "policy:dokumentation_gliederung.dokumentation_gliederung_schreiben",
+  "policy:dokumentationen.dokumentationen_schreiben",
+  "policy:dokumente_versionen.dokumente_versionen_schreiben",
+  "policy:dokumentkatalog.dokumentkatalog_schreiben",
+  "policy:dokumentregister.dokumentregister_schreiben",
+  "policy:dokumentregister_zeiger.dokumentregister_zeiger_schreiben",
+  "policy:ln_postfach_abschluesse.ln_postfach_abschluesse_schreiben"
+ ],
+ "20261111421400": [
+  "index:baustellen_fotos_baustelle_id_idx",
+  "index:baustellen_fotos_datei_id_idx",
+  "index:datei_bearbeitung_datei_id_idx",
+  "index:dokument_archiv_datei_id_idx",
+  "index:ln_dateien_datei_id_idx",
+  "index:profilbilder_datei_id_idx"
+ ],
+ "20261111421500": [
+  "funktion:chantier_spiegel_lesen_wie_kv_an()",
+  "koerper:chantier_spiegel_lesen_wie_kv_an()",
+  "policy:dokumentationen.dokumentationen_schreiben",
+  "policy:dokumentationen.dokumentationen_schreiben_aendern",
+  "policy:dokumentationen.dokumentationen_schreiben_einfuegen",
+  "policy:dokumentationen.dokumentationen_schreiben_loeschen",
+  "policy:dokumentationen.dokumentationen_select",
+  "policy:unterkuenfte.unterkuenfte_select"
+ ],
+ "20261111421600": [
+  "funktion:unterkunft_monat_garde()",
+  "funktion:unterkunft_monat_garde_an()",
+  "koerper:unterkunft_monat_garde()",
+  "koerper:unterkunft_monat_garde_an()",
+  "trigger:app_state.trg_17_unterkunft_monat_garde",
+  "trigger:dokumente_wache_probe.probe_trg_17_unterkunft_monat_garde"
+ ],
+ "20261111421700": [
+  "koerper:akten_zeilen_setzen(p_key text, p_aenderungen jsonb)",
+  "koerper:dossiers_zeilen_setzen(p_key text, p_aenderungen jsonb)"
+ ],
+ "20261111421800": [
+  "funktion:sakra_schreiben_fest_an()",
+  "koerper:sakra_schreiben_fest_an()",
+  "policy:sakra_kanal_lesungen.sakra_kanal_lesungen_eigene",
+  "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_insert"
+ ],
+ "20261111421900": [
+  "koerper:dokumente_offene_pflicht_zaehlen()"
+ ],
+ "20261111421910": [
+  "constraint:app_state_datei_vorkommen.app_state_datei_vorkommen_pkey",
+  "constraint:app_state_datei_vorkommen.app_state_datei_vorkommen_quelle_fkey",
+  "constraint:app_state_datei_vorkommen_stand.app_state_datei_vorkommen_stand_pkey",
+  "funktion:app_state_datei_kommt_vor(p_quelle text, p_id text)",
+  "funktion:app_state_datei_vorkommen_bauen(p_key text)",
+  "funktion:app_state_datei_vorkommen_trg()",
+  "index:app_state_datei_vorkommen_pkey",
+  "index:app_state_datei_vorkommen_stand_pkey",
+  "koerper:app_state_datei_kommt_vor(p_quelle text, p_id text)",
+  "koerper:app_state_datei_urteil(p_key text)",
+  "koerper:app_state_datei_vorkommen_bauen(p_key text)",
+  "koerper:app_state_datei_vorkommen_trg()",
+  "recht:app_state_datei_vorkommen anon",
+  "recht:app_state_datei_vorkommen authenticated",
+  "recht:app_state_datei_vorkommen service_role",
+  "recht:app_state_datei_vorkommen_stand anon",
+  "recht:app_state_datei_vorkommen_stand authenticated",
+  "recht:app_state_datei_vorkommen_stand service_role",
+  "spalte:app_state_datei_vorkommen.quelle",
+  "spalte:app_state_datei_vorkommen.segment",
+  "spalte:app_state_datei_vorkommen_stand.am",
+  "spalte:app_state_datei_vorkommen_stand.laenge",
+  "spalte:app_state_datei_vorkommen_stand.quelle",
+  "spalte:app_state_datei_vorkommen_stand.version",
+  "tabelle:app_state_datei_vorkommen",
+  "tabelle:app_state_datei_vorkommen_stand",
+  "trigger:app_state.trg_99_app_state_datei_vorkommen"
+ ],
+ "20261111422100": [
+  "funktion:kraftstoff_geld_einsatzleitung_maske_an()",
+  "koerper:app_state_eigen_spec_von(p_gk text)",
+  "koerper:kraftstoff_geld_einsatzleitung_maske_an()"
+ ],
+ "20261111422300": [
+  "funktion:kraftstoff_anfrage_server_zeit(p_key text, p_wert text)",
+  "koerper:kraftstoff_anfrage_server_zeit(p_key text, p_wert text)",
+  "koerper:tankbeleg_doppel_pruefen()"
+ ],
+ "20261111423000": [
+  "koerper:team_namen_lesen(p_quelle text, p_gruppe uuid)"
+ ],
+ "20261111423010": [
+  "koerper:team_alle_zitate(p_seit timestamp with time zone)",
+  "koerper:team_gruppe_zitate(p_gruppe uuid)"
+ ],
+ "20261111423020": [
+  "koerper:team_gruppe_nachricht_info(p_nachricht text)",
+  "koerper:team_gruppe_zitat_senden(p_gruppe uuid, p_id text, p_text text, p_zitat text, p_bestaetigung boolean)"
+ ],
+ "20261111423021": [
+  "koerper:team_gruppe_zitat_senden(p_gruppe uuid, p_id text, p_text text, p_zitat text, p_bestaetigung boolean)"
+ ],
+ "20261111423030": [
+  "funktion:komm_schalter_an(p_schluessel text)",
+  "koerper:komm_schalter_an(p_schluessel text)",
+  "koerper:team_gruppe_mitglieder_setzen(p_gruppe uuid, p_hinzu uuid[], p_weg uuid[], p_verwalter uuid[])",
+  "koerper:team_gruppe_verlassen(p_gruppe uuid)"
+ ],
+ "20261111423100": [
+  "koerper:glocke_meldungen(p_typen text[])"
+ ],
+ "20261111423110": [
+  "koerper:mitteilung_schutz()",
+  "koerper:notification_update_schutz()"
+ ],
+ "20261111423120": [
+  "koerper:eigene_meldungs_kanaele()",
+  "koerper:glocke_zurueckziehen(p_ids text[])",
+  "koerper:sieht_anschlag(p_anschlag uuid)"
+ ],
+ "20261111423130": [
+  "funktion:komm_konto_aktiv()",
+  "koerper:eigene_meldungs_kanaele()",
+  "koerper:komm_konto_aktiv()",
+  "koerper:sieht_anschlag(p_anschlag uuid)"
+ ],
+ "20261111423200": [
+  "koerper:dispo_nachricht_feld(p_id text, p_was text, p_wert text)",
+  "koerper:dispo_nachricht_reagieren(p_id text, p_emoji text)",
+  "koerper:dispo_nachricht_vermerken(p_ids text[], p_was text)"
+ ],
+ "20261111423210": [
+  "funktion:post_empfaenger_aenderung_schutz()",
+  "funktion:teilnehmer_aenderung_schutz()",
+  "koerper:post_empfaenger_aenderung_schutz()",
+  "koerper:teilnehmer_aenderung_schutz()",
+  "trigger:interne_post_empfaenger.trg_05_post_empfaenger_aenderung_schutz",
+  "trigger:konversation_teilnehmer.trg_05_teilnehmer_aenderung_schutz",
+  "trigger:nachrichten.trg_05_nachricht_aenderung_schutz"
+ ],
+ "20261111423300": [
+  "koerper:dispo_gruppe_seit_lesen(p_seit timestamp with time zone)"
+ ],
+ "20261111423400": [
+  "funktion:nachrichten_teilnahme_ids()",
+  "koerper:nachrichten_teilnahme_ids()",
+  "policy:nachrichten.nachrichten_select"
+ ],
+ "20261111423410": [
+  "funktion:dispo_gruppe_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+  "funktion:team_alle_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+  "funktion:team_anforderungen_lesen_seite(p_mit_zurueckgezogenen boolean, p_nach timestamp with time zone, p_nach_id text, p_anzahl integer)",
+  "funktion:team_gruppe_lesen_seite(p_gruppe uuid, p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+  "funktion:team_tausch_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+  "index:team_tausch_erstellt",
+  "koerper:dispo_gruppe_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+  "koerper:team_alle_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+  "koerper:team_anforderungen_lesen_seite(p_mit_zurueckgezogenen boolean, p_nach timestamp with time zone, p_nach_id text, p_anzahl integer)",
+  "koerper:team_gruppe_lesen_seite(p_gruppe uuid, p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)",
+  "koerper:team_tausch_lesen_seite(p_vor timestamp with time zone, p_vor_id text, p_anzahl integer)"
+ ],
+ "20261111423420": [
+  "funktion:dispo_gruppe_reagieren(p_id text, p_emoji text, p_an boolean)",
+  "funktion:dispo_nachricht_grenze_an()",
+  "funktion:dispo_nachricht_grenze_pruefen(p_msg jsonb)",
+  "koerper:dispo_gruppe_reagieren(p_id text, p_emoji text, p_an boolean)",
+  "koerper:dispo_nachricht_grenze_an()",
+  "koerper:dispo_nachricht_grenze_pruefen(p_msg jsonb)",
+  "koerper:dispo_nachricht_senden(p_msg jsonb)"
+ ],
+ "20261111424000": [
+  "funktion:konto_gueltig()",
+  "funktion:konto_gueltig_sperre_setzen(p_an boolean)",
+  "koerper:konto_gueltig()",
+  "koerper:konto_gueltig_sperre_setzen(p_an boolean)",
+  "policy:anschlaege.konto_gueltig_sperre",
+  "policy:anschlag_kv_eintraege.konto_gueltig_sperre",
+  "policy:anschlag_lesungen.konto_gueltig_sperre",
+  "policy:ansicht_rechte.konto_gueltig_sperre",
+  "policy:ansprechpartner.konto_gueltig_sperre",
+  "policy:antraege_kv_eintraege.konto_gueltig_sperre",
+  "policy:anwesenheit_befunde.konto_gueltig_sperre",
+  "policy:anwesenheit_selbstmeldungen.konto_gueltig_sperre",
+  "policy:anzeige_standard.konto_gueltig_sperre",
+  "policy:app_config.konto_gueltig_sperre",
+  "policy:app_state.konto_gueltig_sperre",
+  "policy:app_state_signal.konto_gueltig_sperre",
+  "policy:barem_gewichte.konto_gueltig_sperre",
+  "policy:bareme.konto_gueltig_sperre",
+  "policy:baustellen.konto_gueltig_sperre",
+  "policy:baustellen_fotos.konto_gueltig_sperre",
+  "policy:baustellen_hinweise.konto_gueltig_sperre",
+  "policy:baustellen_kv_hinweise.konto_gueltig_sperre",
+  "policy:baustellen_loeschlaeufe.konto_gueltig_sperre",
+  "policy:baustellen_loeschungen.konto_gueltig_sperre",
+  "policy:bericht_anlagen.konto_gueltig_sperre",
+  "policy:bericht_kennzahlen.konto_gueltig_sperre",
+  "policy:berichte.konto_gueltig_sperre",
+  "policy:bestaetigung_erinnerungen.konto_gueltig_sperre",
+  "policy:bestaetigung_kv_eintraege.konto_gueltig_sperre",
+  "policy:bestaetigung_kv_rueckmeldungen.konto_gueltig_sperre",
+  "policy:buero_abschluss_verlauf.konto_gueltig_sperre",
+  "policy:buero_konditionen.konto_gueltig_sperre",
+  "policy:buero_monatsabschluss.konto_gueltig_sperre",
+  "policy:buero_zeiten.konto_gueltig_sperre",
+  "policy:chat_kv_nachrichten.konto_gueltig_sperre",
+  "policy:checkin_korrekturen.konto_gueltig_sperre",
+  "policy:checkins.konto_gueltig_sperre",
+  "policy:datei_bearbeitung.konto_gueltig_sperre",
+  "policy:dateien.konto_gueltig_sperre",
+  "policy:dateien_kv_bleibend.konto_gueltig_sperre",
+  "policy:dateien_kv_eintraege.konto_gueltig_sperre",
+  "policy:datencenter_ansicht.konto_gueltig_sperre",
+  "policy:datencenter_dokument_overlay.konto_gueltig_sperre",
+  "policy:datencenter_zurueckstellungen.konto_gueltig_sperre",
+  "policy:dispo_profile.konto_gueltig_sperre",
+  "policy:distanz_matrix.konto_gueltig_sperre",
+  "policy:divergenz_marken.konto_gueltig_sperre",
+  "policy:dokument_archiv.konto_gueltig_sperre",
+  "policy:dokument_typen.konto_gueltig_sperre",
+  "policy:dokumentation_gliederung.konto_gueltig_sperre",
+  "policy:dokumentation_schwellen.konto_gueltig_sperre",
+  "policy:dokumentationen.konto_gueltig_sperre",
+  "policy:dokumente_kopf_stand.konto_gueltig_sperre",
+  "policy:dokumente_wache_probe.konto_gueltig_sperre",
+  "policy:dossiers.konto_gueltig_sperre",
+  "policy:durchfuehrung_befunde.konto_gueltig_sperre",
+  "policy:durchfuehrung_kv_eintraege.konto_gueltig_sperre",
+  "policy:einsatz_kontrollen.konto_gueltig_sperre",
+  "policy:erinnerungen.konto_gueltig_sperre",
+  "policy:event_log.konto_gueltig_sperre",
+  "policy:event_log_2026_07.konto_gueltig_sperre",
+  "policy:event_log_2026_08.konto_gueltig_sperre",
+  "policy:event_log_2026_09.konto_gueltig_sperre",
+  "policy:event_log_2026_10.konto_gueltig_sperre",
+  "policy:event_log_2026_11.konto_gueltig_sperre",
+  "policy:event_log_2026_12.konto_gueltig_sperre",
+  "policy:event_log_2027_01.konto_gueltig_sperre",
+  "policy:event_log_2027_02.konto_gueltig_sperre",
+  "policy:event_log_2027_03.konto_gueltig_sperre",
+  "policy:event_log_2027_04.konto_gueltig_sperre",
+  "policy:event_log_2027_05.konto_gueltig_sperre",
+  "policy:event_log_2027_06.konto_gueltig_sperre",
+  "policy:event_log_default.konto_gueltig_sperre",
+  "policy:eventlog_archiv_marken.konto_gueltig_sperre",
+  "policy:fahrgemeinschaft_fahrt_mitfahrer.konto_gueltig_sperre",
+  "policy:fahrgemeinschaft_fahrten.konto_gueltig_sperre",
+  "policy:fahrgemeinschaft_kv_eintraege.konto_gueltig_sperre",
+  "policy:fahrgemeinschaft_probleme.konto_gueltig_sperre",
+  "policy:fahrgemeinschaft_regeln.konto_gueltig_sperre",
+  "policy:fahrgemeinschaft_teilnehmer.konto_gueltig_sperre",
+  "policy:fahrgemeinschaft_vorschlaege.konto_gueltig_sperre",
+  "policy:fahrzeug_anfragen.konto_gueltig_sperre",
+  "policy:fahrzeug_dokumente.konto_gueltig_sperre",
+  "policy:fahrzeug_ereignisse.konto_gueltig_sperre",
+  "policy:fahrzeug_kosten.konto_gueltig_sperre",
+  "policy:fahrzeug_protokolle.konto_gueltig_sperre",
+  "policy:fahrzeug_versicherungen.konto_gueltig_sperre",
+  "policy:fahrzeug_zuordnungen.konto_gueltig_sperre",
+  "policy:fahrzeuge.konto_gueltig_sperre",
+  "policy:finanz_ausgaben.konto_gueltig_sperre",
+  "policy:fuehrerscheine.konto_gueltig_sperre",
+  "policy:fuhrpark_kv_eintraege.konto_gueltig_sperre",
+  "policy:interne_post.konto_gueltig_sperre",
+  "policy:interne_post_empfaenger.konto_gueltig_sperre",
+  "policy:ist_zeiten.konto_gueltig_sperre",
+  "policy:kanal_kv_eintraege.konto_gueltig_sperre",
+  "policy:kaskade_kv_eintraege.konto_gueltig_sperre",
+  "policy:kaskade_zweige.konto_gueltig_sperre",
+  "policy:kaskaden.konto_gueltig_sperre",
+  "policy:konversation_teilnehmer.konto_gueltig_sperre",
+  "policy:konversationen.konto_gueltig_sperre",
+  "policy:koordination_kv_eintraege.konto_gueltig_sperre",
+  "policy:kosten_positionen.konto_gueltig_sperre",
+  "policy:kostenmodell_saetze.konto_gueltig_sperre",
+  "policy:kraftstoff_anfragen.konto_gueltig_sperre",
+  "policy:kraftstoff_belegverluste.konto_gueltig_sperre",
+  "policy:kraftstoff_kv_eintraege.konto_gueltig_sperre",
+  "policy:kraftstoff_nachrichten.konto_gueltig_sperre",
+  "policy:kraftstoff_rueckzahlungen.konto_gueltig_sperre",
+  "policy:kraftstoff_tageskosten.konto_gueltig_sperre",
+  "policy:kraftstoff_transaktionen.konto_gueltig_sperre",
+  "policy:kraftstoff_umwege.konto_gueltig_sperre",
+  "policy:kraftstoff_wochen.konto_gueltig_sperre",
+  "policy:kunden_katalog_preise.konto_gueltig_sperre",
+  "policy:kv_dateien_stand.konto_gueltig_sperre",
+  "policy:leistungsnachweise.konto_gueltig_sperre",
+  "policy:ln_ablehnungen.konto_gueltig_sperre",
+  "policy:ln_ablehnungsgruende.konto_gueltig_sperre",
+  "policy:ln_anfrage_empfaenger.konto_gueltig_sperre",
+  "policy:ln_anfrage_mahnungen.konto_gueltig_sperre",
+  "policy:ln_anfragen.konto_gueltig_sperre",
+  "policy:ln_dateien.konto_gueltig_sperre",
+  "policy:ln_klaerung_dateien.konto_gueltig_sperre",
+  "policy:ln_klaerungen.konto_gueltig_sperre",
+  "policy:ln_kv_anfragen.konto_gueltig_sperre",
+  "policy:ln_kv_nachweise.konto_gueltig_sperre",
+  "policy:ln_zeitraum_freigaben.konto_gueltig_sperre",
+  "policy:lohn_abrechnungen.konto_gueltig_sperre",
+  "policy:lohn_abrechnungsstand.konto_gueltig_sperre",
+  "policy:lohn_exporte.konto_gueltig_sperre",
+  "policy:lohn_feiertage.konto_gueltig_sperre",
+  "policy:lohn_freigaben.konto_gueltig_sperre",
+  "policy:lohn_funktionszusaetze.konto_gueltig_sperre",
+  "policy:lohn_klaerungsfaelle.konto_gueltig_sperre",
+  "policy:lohn_konfig.konto_gueltig_sperre",
+  "policy:lohn_kv_eintraege.konto_gueltig_sperre",
+  "policy:lohn_nachweis_azk.konto_gueltig_sperre",
+  "policy:lohn_stundensaetze.konto_gueltig_sperre",
+  "policy:lohn_vma_regeln.konto_gueltig_sperre",
+  "policy:lohn_zuschlagsregeln.konto_gueltig_sperre",
+  "policy:lohnkosten_kv_perioden.konto_gueltig_sperre",
+  "policy:lohnsatz_kv_eintraege.konto_gueltig_sperre",
+  "policy:ma_bewertung_ereignisse.konto_gueltig_sperre",
+  "policy:ma_checkin_status.konto_gueltig_sperre",
+  "policy:ma_dokumente.konto_gueltig_sperre",
+  "policy:ma_funktionen.konto_gueltig_sperre",
+  "policy:ma_konten.konto_gueltig_sperre",
+  "policy:ma_konto_bewegungen.konto_gueltig_sperre",
+  "policy:ma_kv_qualis.konto_gueltig_sperre",
+  "policy:ma_nachweise.konto_gueltig_sperre",
+  "policy:ma_nicht_stoeren.konto_gueltig_sperre",
+  "policy:ma_verfuegbarkeit.konto_gueltig_sperre",
+  "policy:material_bestand.konto_gueltig_sperre",
+  "policy:material_bewegungen.konto_gueltig_sperre",
+  "policy:material_inventar.konto_gueltig_sperre",
+  "policy:material_journal.konto_gueltig_sperre",
+  "policy:material_katalog.konto_gueltig_sperre",
+  "policy:material_kv_eintraege.konto_gueltig_sperre",
+  "policy:material_qr_kategorien.konto_gueltig_sperre",
+  "policy:material_rueckgaben.konto_gueltig_sperre",
+  "policy:material_stammdaten_tombstones.konto_gueltig_sperre",
+  "policy:material_vorschlag_entscheidungen.konto_gueltig_sperre",
+  "policy:medizinisch_zugriffe.konto_gueltig_sperre",
+  "policy:mitarbeiter.konto_gueltig_sperre",
+  "policy:mitteilungen.konto_gueltig_sperre",
+  "policy:monatsabschluesse.konto_gueltig_sperre",
+  "policy:monatsabschluss_kennzahlen.konto_gueltig_sperre",
+  "policy:monatsabschluss_kv_eintraege.konto_gueltig_sperre",
+  "policy:monatsabschluss_verlauf.konto_gueltig_sperre",
+  "policy:nachricht_lesungen.konto_gueltig_sperre",
+  "policy:nachrichten.konto_gueltig_sperre",
+  "policy:nachtraege.konto_gueltig_sperre",
+  "policy:nachtrag_dateien.konto_gueltig_sperre",
+  "policy:nachtrag_verlauf.konto_gueltig_sperre",
+  "policy:notation_kv_eintraege.konto_gueltig_sperre",
+  "policy:notation_regeln.konto_gueltig_sperre",
+  "policy:notification_gelesen.konto_gueltig_sperre",
+  "policy:notification_quittungen.konto_gueltig_sperre",
+  "policy:notifications.konto_gueltig_sperre",
+  "policy:papierkorb.konto_gueltig_sperre",
+  "policy:papierkorb_verfallen.konto_gueltig_sperre",
+  "policy:personalakte_dokumente.konto_gueltig_sperre",
+  "policy:personalakte_kv_dokumente.konto_gueltig_sperre",
+  "policy:plan_bloecke.konto_gueltig_sperre",
+  "policy:plan_kv_index.konto_gueltig_sperre",
+  "policy:plan_praesenz.konto_gueltig_sperre",
+  "policy:plan_spalten_rechte.konto_gueltig_sperre",
+  "policy:plan_wochen.konto_gueltig_sperre",
+  "policy:planung_kv_eintraege.konto_gueltig_sperre",
+  "policy:planungs_faelle.konto_gueltig_sperre",
+  "policy:presence.konto_gueltig_sperre",
+  "policy:profilbilder.konto_gueltig_sperre",
+  "policy:projekt_anummern.konto_gueltig_sperre",
+  "policy:projekt_baustellen.konto_gueltig_sperre",
+  "policy:projekt_preise.konto_gueltig_sperre",
+  "policy:projekt_soll_material.konto_gueltig_sperre",
+  "policy:projekt_soll_stunden.konto_gueltig_sperre",
+  "policy:psa_artikel.konto_gueltig_sperre",
+  "policy:psa_bestellungen.konto_gueltig_sperre",
+  "policy:psa_quittungen.konto_gueltig_sperre",
+  "policy:push_subscriptions.konto_gueltig_sperre",
+  "policy:qm_kv_eintraege.konto_gueltig_sperre",
+  "policy:rechnung_handzuordnungen.konto_gueltig_sperre",
+  "policy:rechnung_kv_eintraege.konto_gueltig_sperre",
+  "policy:rechnung_register_importe.konto_gueltig_sperre",
+  "policy:rechnung_zuordnungen.konto_gueltig_sperre",
+  "policy:rechnungen.konto_gueltig_sperre",
+  "policy:rechte_katalog.konto_gueltig_sperre",
+  "policy:reset_protokolle.konto_gueltig_sperre",
+  "policy:rest_kv_eintraege.konto_gueltig_sperre",
+  "policy:role_permissions.konto_gueltig_sperre",
+  "policy:sakra_kanal_dateien.konto_gueltig_sperre",
+  "policy:sakra_kanal_empfaenger.konto_gueltig_sperre",
+  "policy:sakra_kanal_lesungen.konto_gueltig_sperre",
+  "policy:sakra_kanal_nachrichten.konto_gueltig_sperre",
+  "policy:schicht_bestaetigungen.konto_gueltig_sperre",
+  "policy:schicht_zeilen.konto_gueltig_sperre",
+  "policy:schichten.konto_gueltig_sperre",
+  "policy:schreib_quittungen.konto_gueltig_sperre",
+  "policy:schulungen.konto_gueltig_sperre",
+  "policy:sentinelle_konstate.konto_gueltig_sperre",
+  "policy:sentinelle_kv_eintraege.konto_gueltig_sperre",
+  "policy:showroom_antworten.konto_gueltig_sperre",
+  "policy:showroom_beitraege.konto_gueltig_sperre",
+  "policy:sicherungen.konto_gueltig_sperre",
+  "policy:sonstige_antraege.konto_gueltig_sperre",
+  "policy:statistik_entscheidung_verlauf.konto_gueltig_sperre",
+  "policy:statistik_entscheidungen.konto_gueltig_sperre",
+  "policy:statistik_kosten_aufteilung.konto_gueltig_sperre",
+  "policy:statistik_kostenmodell.konto_gueltig_sperre",
+  "policy:statistik_kv_eintraege.konto_gueltig_sperre",
+  "policy:statistik_wirtschaftsregeln.konto_gueltig_sperre",
+  "policy:stellungnahme_verursacher.konto_gueltig_sperre",
+  "policy:stellungnahmen.konto_gueltig_sperre",
+  "policy:steuerfall_antworten.konto_gueltig_sperre",
+  "policy:tabellen_klassen.konto_gueltig_sperre",
+  "policy:tankbeleg_zuordnungen.konto_gueltig_sperre",
+  "policy:tankbelege.konto_gueltig_sperre",
+  "policy:team_markierungen.konto_gueltig_sperre",
+  "policy:todo_dateien.konto_gueltig_sperre",
+  "policy:todo_mitwirkende.konto_gueltig_sperre",
+  "policy:todo_nachrichten.konto_gueltig_sperre",
+  "policy:todo_status_verlauf.konto_gueltig_sperre",
+  "policy:todo_unteraufgaben.konto_gueltig_sperre",
+  "policy:todos.konto_gueltig_sperre",
+  "policy:unterkunft_belegungen.konto_gueltig_sperre",
+  "policy:unterkunft_betten.konto_gueltig_sperre",
+  "policy:unterkunft_entscheidungen.konto_gueltig_sperre",
+  "policy:unterkunft_kandidaten.konto_gueltig_sperre",
+  "policy:unterkunft_kv_eintraege.konto_gueltig_sperre",
+  "policy:unterkunft_regeln.konto_gueltig_sperre",
+  "policy:unterkunft_zahlungseingaenge.konto_gueltig_sperre",
+  "policy:urlaub_buchungen.konto_gueltig_sperre",
+  "policy:urlaub_freigaben.konto_gueltig_sperre",
+  "policy:urlaub_konto.konto_gueltig_sperre",
+  "policy:verlauf_domaene_recht.konto_gueltig_sperre",
+  "policy:whatsapp_rueckmeldungen.konto_gueltig_sperre",
+  "policy:whatsapp_rueckmeldungen_17_07.konto_gueltig_sperre",
+  "policy:wiederherstellung_abbrueche.konto_gueltig_sperre",
+  "policy:wochen_abschluesse.konto_gueltig_sperre",
+  "policy:wochen_abschluss_verlauf.konto_gueltig_sperre",
+  "policy:wochen_bestaetigungen.konto_gueltig_sperre",
+  "policy:wochenplan_versand.konto_gueltig_sperre",
+  "policy:zeitbefunde.konto_gueltig_sperre",
+  "policy:ziele.konto_gueltig_sperre",
+  "policy:zuweisungen.konto_gueltig_sperre"
+ ],
+ "20261111424100": [
+  "funktion:konto_vor_anfrage()",
+  "koerper:konto_vor_anfrage()"
+ ],
+ "20261111424200": [
+  "policy:bestaetigung_erinnerungen.spiegel_nur_trigger_delete",
+  "policy:bestaetigung_erinnerungen.spiegel_nur_trigger_insert",
+  "policy:bestaetigung_erinnerungen.spiegel_nur_trigger_update",
+  "policy:dokument_typen.spiegel_nur_trigger_delete",
+  "policy:dokument_typen.spiegel_nur_trigger_insert",
+  "policy:dokument_typen.spiegel_nur_trigger_update",
+  "policy:einsatz_kontrollen.spiegel_nur_trigger_delete",
+  "policy:einsatz_kontrollen.spiegel_nur_trigger_insert",
+  "policy:einsatz_kontrollen.spiegel_nur_trigger_update",
+  "policy:ma_dokumente.spiegel_nur_trigger_delete",
+  "policy:ma_dokumente.spiegel_nur_trigger_insert",
+  "policy:ma_dokumente.spiegel_nur_trigger_update",
+  "policy:ma_verfuegbarkeit.spiegel_nur_trigger_delete",
+  "policy:ma_verfuegbarkeit.spiegel_nur_trigger_insert",
+  "policy:ma_verfuegbarkeit.spiegel_nur_trigger_update",
+  "policy:medizinisch_zugriffe.spiegel_nur_trigger_delete",
+  "policy:medizinisch_zugriffe.spiegel_nur_trigger_insert",
+  "policy:medizinisch_zugriffe.spiegel_nur_trigger_update",
+  "policy:psa_quittungen.spiegel_nur_trigger_delete",
+  "policy:psa_quittungen.spiegel_nur_trigger_insert",
+  "policy:psa_quittungen.spiegel_nur_trigger_update",
+  "policy:urlaub_konto.spiegel_nur_trigger_delete",
+  "policy:urlaub_konto.spiegel_nur_trigger_insert",
+  "policy:urlaub_konto.spiegel_nur_trigger_update",
+  "policy:wochenplan_versand.spiegel_nur_trigger_delete",
+  "policy:wochenplan_versand.spiegel_nur_trigger_insert",
+  "policy:wochenplan_versand.spiegel_nur_trigger_update"
+ ],
+ "20261111424300": [
+  "policy:app_state.app_state_einfuegen_nur_lesbar"
+ ],
+ "20261111425000": [
+  "index:app_state_updated_at_idx"
+ ],
+ "20261111425100": [
+  "policy:ansicht_rechte.c15_e22_14_nur_dispo",
+  "policy:anzeige_standard.c15_e22_14_nur_dispo",
+  "policy:app_config.audit_e4_app_config_weissliste",
+  "policy:dateien.dateien_select_eigenes_portrait",
+  "policy:datencenter_zurueckstellungen.dc_zurueck_aendern",
+  "policy:datencenter_zurueckstellungen.dc_zurueck_anlegen",
+  "policy:datencenter_zurueckstellungen.dc_zurueck_lesen",
+  "policy:divergenz_marken.audit_b_nur_dispo",
+  "policy:dokumente_wache_probe.dokumente_wache_probe_eigen",
+  "policy:interne_post.interne_post_select",
+  "policy:interne_post_empfaenger.interne_post_empfaenger_insert",
+  "policy:interne_post_empfaenger.interne_post_empfaenger_lesung",
+  "policy:interne_post_empfaenger.interne_post_empfaenger_select",
+  "policy:ln_ablehnungsgruende.audit_b_nur_dispo",
+  "policy:nachricht_lesungen.nachricht_lesungen_eigene",
+  "policy:notification_quittungen.notification_quittungen_eigene",
+  "policy:plan_spalten_rechte.c15_e22_14_nur_dispo",
+  "policy:profilbilder.c15_e22_14_nur_dispo",
+  "policy:profilbilder.profilbilder_schreiben",
+  "policy:schulungen.schulungen_eigene_select",
+  "policy:statistik_wirtschaftsregeln.c15_e22_14_nur_dispo",
+  "policy:verlauf_domaene_recht.c15_e22_14_nur_dispo"
+ ],
+ "20261111425300": [
+  "koerper:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)",
+  "koerper:plan_woche_lesen(p_tag text)",
+  "koerper:plan_wochen_lesen(p_tags text[])"
+ ],
+ "20261111426000": [
+  "funktion:app_state_stempel()",
+  "funktion:app_state_stempel_modus()",
+  "koerper:app_state_stempel()",
+  "koerper:app_state_stempel_modus()",
+  "trigger:app_state.trg_99z_app_state_stempel"
+ ],
+ "20261111426100": [
+  "funktion:read_from_schalter_setzen(p_aenderungen jsonb)",
+  "koerper:read_from_schalter_setzen(p_aenderungen jsonb)"
+ ],
+ "20261111426200": [
+  "trigger:dokumente_wache_probe.probe_trg_99z_app_state_stempel"
+ ]
 }
 ```
