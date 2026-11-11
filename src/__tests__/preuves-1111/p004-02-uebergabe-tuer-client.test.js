@@ -14,6 +14,11 @@
 //     plus de « Ablehnung dokumentiert » muet ;
 //  ④ EIN, porte absente au serveur (PGRST202) : le chemin d'aujourd'hui ;
 //  ⑤ le seul lecteur de l'interrupteur : seul "an" vaut EIN.
+//  Relecture M2.chef-serveur-2 (2) : sans réponse, jamais le blob entier (il recréerait les mouvements si la
+//  porte avait commis) :
+//  ⑥ réponse perdue puis « bereits beantwortet » avec NOTRE annahme au rejeu : succès, rien d'autre écrit ;
+//  ⑦ pas de réseau du tout : le geste jette NETZ_TEXT, rien n'est écrit ni annoncé ;
+//  ⑧ réponse perdue puis « bereits beantwortet » avec une AUTRE annahme : c'est l'autre onglet → jette.
 // ============================================================
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
@@ -38,7 +43,7 @@ vi.mock("../../modules/notifications/repository.js", async (orig) => {
 });
 
 const { materialRepository, MATERIAL_KEY } = await import("../../modules/material/repository.js");
-const { uebergabeTuerAn, BEREITS_BEANTWORTET_TEXT, UEBERGABE_SCHALTER } = await import("../../modules/material/uebergabeTuer.js");
+const { uebergabeTuerAn, BEREITS_BEANTWORTET_TEXT, UEBERGABE_SCHALTER, NETZ_TEXT } = await import("../../modules/material/uebergabeTuer.js");
 
 const BS = "Musterstadt";
 const START = () => ({
@@ -95,6 +100,39 @@ describe("P004-02 · la réponse à une Übergabe et l'interrupteur material:ueb
     H.rpc = vi.fn(async () => ({ data: null, error: { code: "PGRST202", message: "Could not find the function" }, status: 404 }));
     await ablehnen();
     expect(materialSchreibungen().length).toBe(1);
+  });
+
+  it("⑥ réponse perdue puis « bereits » avec notre annahme au rejeu : succès, le blob n'est pas réécrit", async () => {
+    H.schalter[UEBERGABE_SCHALTER] = "an";
+    let n = 0;
+    H.rpc = vi.fn(async () => {
+      if (++n === 1) throw new TypeError("Failed to fetch");
+      return { data: null, error: { code: "22023", message: "Übergabe bereits beantwortet", details: "annahme abgelehnt" }, status: 400 };
+    });
+    const neu = await ablehnen();
+    expect(neu.annahme).toBe("abgelehnt");
+    expect(H.rpc).toHaveBeenCalledTimes(2);
+    expect(materialSchreibungen().length).toBe(0);
+  });
+
+  it("⑦ pas de réseau du tout : le geste jette, rien n'est écrit ni annoncé", async () => {
+    H.schalter[UEBERGABE_SCHALTER] = "an";
+    H.rpc = vi.fn(async () => { throw new TypeError("Failed to fetch"); });
+    await expect(ablehnen()).rejects.toThrow(NETZ_TEXT);
+    expect(materialSchreibungen().length).toBe(0);
+    expect(H.log).not.toHaveBeenCalled();
+    expect(H.sende).not.toHaveBeenCalled();
+  });
+
+  it("⑧ réponse perdue puis « bereits » avec une autre annahme : l'autre onglet a répondu → jette", async () => {
+    H.schalter[UEBERGABE_SCHALTER] = "an";
+    let n = 0;
+    H.rpc = vi.fn(async () => {
+      if (++n === 1) return { data: null, error: { message: "Failed to fetch" }, status: 0 };
+      return { data: null, error: { code: "22023", message: "Übergabe bereits beantwortet", details: "annahme voll" }, status: 400 };
+    });
+    await expect(ablehnen()).rejects.toThrow(BEREITS_BEANTWORTET_TEXT);
+    expect(materialSchreibungen().length).toBe(0);
   });
 
   it("⑤ seul \"an\" vaut EIN", async () => {

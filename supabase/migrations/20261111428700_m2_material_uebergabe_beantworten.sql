@@ -19,7 +19,15 @@
 --   en litige : au plus 2, `annahmeVon` = p_id, ids neufs) et sa ligne de
 --   journal, en UNE écriture.
 --   Qui : le MA pour une remise qui lui est faite (empfaengerId parmi les
---   siennes, ou son nom) ; toute autre session avec l'écriture de state:material.
+--   siennes, ou son nom ; jugé AVANT le type de l'écriture) ; toute autre session
+--   avec l'écriture de state:material.
+--   Bornes (relecture M2.chef-serveur-2, 11.11) : mengeErhalten dans [0, menge de
+--   la remise] et cohérente avec l'annahme ; au plus un reliquat (rueckgabe,
+--   quelle annahme_abgelehnt|teilannahme) et une contre-sortie (ausgabe,
+--   transfer_strittig, seulement pour une remise venue d'un transfert), chacun
+--   0 < menge ≤ menge − mengeErhalten ; liste blanche des champs ; artikelId,
+--   annahmeVon, einheitNr et Baustelle (source du transfert pour la
+--   contre-sortie, même règle que transferQuelle) viennent du SERVEUR.
 --
 -- INTERRUPTEUR (fiche docs/schalter/material-uebergabe-tuer.md) :
 --   app_config.read_from["material:uebergabe_tuer"] = "an" — STANDARD AUS.
@@ -50,6 +58,12 @@ declare
   v_audit  jsonb;
   v_aid    text;
   v_liste  jsonb;
+  v_menge  numeric;
+  v_erh    numeric;
+  v_m      numeric;
+  v_frei   numeric;
+  v_y      jsonb;
+  v_quelle text;
 begin
   if auth.uid() is null then
     raise exception 'material_uebergabe_beantworten : pas de session' using errcode = '42501';
@@ -79,10 +93,9 @@ begin
   end;
   v_bew := case when jsonb_typeof(v_voll -> 'bewegungen') = 'array' then v_voll -> 'bewegungen' else '[]'::jsonb end;
   select x into v_alt from jsonb_array_elements(v_bew) x where jsonb_typeof(x) = 'object' and x ->> 'id' = v_id limit 1;
-  if v_alt is null or v_alt ->> 'typ' is distinct from 'ausgabe' or v_alt ->> 'uebergabeArt' is distinct from 'depot' then
-    raise exception 'Übergabe nicht gefunden' using errcode = '22023';
-  end if;
+  if v_alt is null then raise exception 'Übergabe nicht gefunden' using errcode = '22023'; end if;
 
+  -- relecture chef-serveur-2 (3) : pour une session MA, l'appartenance d'abord — elle n'apprend rien d'une écriture d'autrui
   if v_ma then
     select a.ma_id, a.ma_name into v_akte from public.app_state_ma_akte() a;
     if not (coalesce(nullif(btrim(coalesce(v_alt ->> 'empfaengerId', '')), '') = any (public.app_state_eigene_ids()), false)
@@ -90,6 +103,9 @@ begin
             or coalesce(public.app_state_ma_namensschluessel(v_alt ->> 'empfaenger') = v_akte.ma_name, false)) then
       raise exception 'Keine Berechtigung — das Mitarbeiterkonto beantwortet nur eigene Übergaben' using errcode = '42501';
     end if;
+  end if;
+  if v_alt ->> 'typ' is distinct from 'ausgabe' or v_alt ->> 'uebergabeArt' is distinct from 'depot' then
+    raise exception 'Übergabe nicht gefunden' using errcode = '22023';
   end if;
 
   -- LE CŒUR DE P004-02 : jugé sous le verrou, sur le stand du serveur, pas sur la lecture de l'onglet.
@@ -103,19 +119,68 @@ begin
     from jsonb_each(p_neu) e
    where e.key in ('annahme', 'mengeErhalten', 'empfangBestaetigt', 'empfangBestaetigtVon', 'empfangZustand',
                    'empfangNotiz', 'empfangMaengel', 'empfangFotoId', 'empfangFotoName', 'empfangBestaetigtTs');
+  -- relecture chef-serveur-2 (1) : les quantités sont bornées par la remise du SERVEUR
+  begin v_menge := (v_alt ->> 'menge')::numeric; exception when others then v_menge := null; end;
+  if v_menge is null or v_menge = 'NaN'::numeric or v_menge <= 0 then
+    raise exception 'Übergabe ohne gültige Menge' using errcode = '22023'; end if;
+  begin v_erh := (v_neu ->> 'mengeErhalten')::numeric; exception when others then v_erh := null; end;
+  if v_erh is null or v_erh = 'NaN'::numeric or v_erh < 0 or v_erh > v_menge then
+    raise exception 'Erhaltene Menge ungültig (0 bis %)', v_menge using errcode = '22023'; end if;
+  if (v_neu ->> 'annahme' = 'voll' and v_erh <> v_menge) or (v_neu ->> 'annahme' = 'abgelehnt' and v_erh <> 0)
+     or (v_neu ->> 'annahme' = 'teilweise' and not (v_erh > 0 and v_erh < v_menge)) then
+    raise exception 'Erhaltene Menge passt nicht zur Annahme' using errcode = '22023'; end if;
+  if jsonb_typeof(v_neu -> 'empfangBestaetigt') is distinct from 'boolean'
+     or (v_neu ->> 'empfangBestaetigt')::boolean is distinct from (v_neu ->> 'annahme' <> 'abgelehnt') then
+    raise exception 'empfangBestaetigt passt nicht zur Annahme' using errcode = '22023'; end if;
+  if length(coalesce(v_neu ->> 'empfangNotiz', '')) > 2000 or length(coalesce(v_neu ->> 'empfangMaengel', '')) > 2000
+     or length(coalesce(v_neu ->> 'empfangBestaetigtVon', '')) > 200 then
+    raise exception 'Text zu lang' using errcode = '22023'; end if;
   v_neu := v_alt || v_neu;
+  v_frei := v_menge - v_erh;
 
+  if v_neu ->> 'annahme' = 'voll' and jsonb_array_length(coalesce(p_dazu, '[]'::jsonb)) > 0 then
+    raise exception 'Eine volle Annahme bucht nichts zurück' using errcode = '22023'; end if;
   for v_x in select x from jsonb_array_elements(coalesce(p_dazu, '[]'::jsonb)) x loop
     if jsonb_typeof(v_x) is distinct from 'object'
-       or nullif(btrim(coalesce(v_x ->> 'id', '')), '') is null
+       or nullif(btrim(coalesce(v_x ->> 'id', '')), '') is null or length(v_x ->> 'id') > 128
        or v_x ->> 'annahmeVon' is distinct from v_id
        or coalesce(v_x ->> 'typ', '') not in ('rueckgabe', 'ausgabe')
-       or v_x ->> 'artikelId' is distinct from v_alt ->> 'artikelId'
        or exists (select 1 from jsonb_array_elements(v_bew) b where jsonb_typeof(b) = 'object' and b ->> 'id' = v_x ->> 'id')
-       or exists (select 1 from jsonb_array_elements(v_dazu) b where b ->> 'id' = v_x ->> 'id') then
+       or exists (select 1 from jsonb_array_elements(v_dazu) b where b ->> 'id' = v_x ->> 'id')
+       or (v_x ->> 'typ' = 'rueckgabe' and exists (select 1 from jsonb_array_elements(v_dazu) b where b ->> 'typ' = 'rueckgabe'))
+       or (v_x ->> 'typ' = 'ausgabe' and exists (select 1 from jsonb_array_elements(v_dazu) b where b ->> 'typ' = 'ausgabe')) then
       raise exception 'Bewegung der Antwort ungültig' using errcode = '22023';
     end if;
-    v_dazu := v_dazu || jsonb_build_array(v_x);
+    begin v_m := (v_x ->> 'menge')::numeric; exception when others then v_m := null; end;
+    if v_m is null or v_m = 'NaN'::numeric or v_m <= 0 or v_m > v_frei then
+      raise exception 'Menge der Bewegung ungültig (höchstens %)', v_frei using errcode = '22023'; end if;
+    if length(coalesce(v_x ->> 'notiz', '')) > 2400 or length(coalesce(v_x ->> 'wer', '')) > 200 then
+      raise exception 'Text zu lang' using errcode = '22023'; end if;
+    -- liste blanche ; artikelId, einheitNr, annahmeVon et (rueckgabe) baustelle viennent de la remise du serveur
+    select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb) into v_y
+      from jsonb_each(v_x) e
+     where e.key in ('id', 'typ', 'wer', 'zustand', 'notiz', 'quelle', 'ts', 'baustelle', 'empfaenger', 'empfaengerId',
+                     'transferId', 'vonBaustelle', 'absender', 'absenderId');
+    v_y := v_y || jsonb_build_object('menge', v_m, 'artikelId', v_alt -> 'artikelId', 'annahmeVon', v_id);
+    if v_x ->> 'typ' = 'rueckgabe' then
+      if coalesce(v_x ->> 'quelle', '') not in ('annahme_abgelehnt', 'teilannahme') then
+        raise exception 'Bewegung der Antwort ungültig' using errcode = '22023'; end if;
+      v_y := v_y || jsonb_build_object('baustelle', v_alt -> 'baustelle', 'einheitNr', coalesce(v_alt -> 'einheitNr', 'null'::jsonb));
+    else
+      -- la contre-sortie d'un transfert en litige : seulement pour une remise venue d'un transfert, vers une autre Baustelle
+      -- la Baustelle source est celle du serveur, même règle que transferQuelle (logic.js) : vonBaustelle, sinon la jumelle
+      v_quelle := nullif(btrim(coalesce(v_alt ->> 'vonBaustelle', '')), '');
+      if v_quelle is null and nullif(btrim(coalesce(v_alt ->> 'transferId', '')), '') is not null then
+        select nullif(btrim(coalesce(b ->> 'baustelle', '')), '') into v_quelle from jsonb_array_elements(v_bew) b
+         where jsonb_typeof(b) = 'object' and b ->> 'transferId' = v_alt ->> 'transferId'
+           and b ->> 'typ' = 'rueckgabe' and b ->> 'quelle' = 'transfer' limit 1;
+      end if;
+      if v_x ->> 'quelle' is distinct from 'transfer_strittig' or v_alt ->> 'quelle' is distinct from 'transfer' or v_quelle is null then
+        raise exception 'Bewegung der Antwort ungültig' using errcode = '22023'; end if;
+      v_y := v_y || jsonb_build_object('baustelle', v_quelle, 'vonBaustelle', v_quelle, 'uebergabeArt', 'depot',
+                                       'einheitNr', 'null'::jsonb, 'transferId', coalesce(v_alt -> 'transferId', 'null'::jsonb));
+    end if;
+    v_dazu := v_dazu || jsonb_build_array(v_y);
   end loop;
 
   select coalesce(jsonb_agg(case when jsonb_typeof(x) = 'object' and x ->> 'id' = v_id then v_neu else x end), '[]'::jsonb)

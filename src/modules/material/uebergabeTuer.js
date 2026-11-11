@@ -11,9 +11,10 @@
 //  Interrupteur `read_from["material:uebergabe_tuer"] = "an"`, STANDARD AUS
 //  (fiche docs/schalter/material-uebergabe-tuer.md) : AUS, `uebergabeTuerAn()`
 //  rend false et repository.js écrit comme aujourd'hui, byte-gleich. EIN : la
-//  réponse part par la porte ; porte absente (42883 / PGRST202 / 404) ou pas de
-//  réseau → le chemin d'aujourd'hui ; un refus du serveur JETTE (rien n'est dit
-//  « dokumentiert »), celui d'une remise déjà répondue avec un texte allemand.
+//  réponse part par la porte ; porte absente (42883 / PGRST202 / 404) → le chemin
+//  d'aujourd'hui ; pas de réponse → la porte est rejouée (jamais le blob entier) ; un refus
+//  du serveur JETTE (rien n'est dit « dokumentiert »), celui d'une remise déjà répondue avec
+//  un texte allemand.
 // ============================================================
 
 export const UEBERGABE_TUER = "material_uebergabe_beantworten";
@@ -30,24 +31,35 @@ export async function uebergabeTuerAn({ an } = {}) {
   catch { return false; }
 }
 
+export const NETZ_TEXT = "Keine Verbindung — die Antwort ist NICHT gesendet. Bitte erneut versuchen.";
+const VERSUCHE = 3;
+
 /** Envoie UNE réponse par la porte.
- *  Rend { gesendet: true, version } · { fehlt: true } (porte absente) · { netz: true } (pas de réponse) ;
- *  un refus du serveur jette une Error (code = celui du serveur). */
-export async function uebergabeTuerSenden({ id, neu, dazu = [], audit = null, client = null } = {}) {
+ *  Rend { gesendet: true, version, wiederholt } · { fehlt: true } (porte absente : seul cas de repli sur le chemin
+ *  d'aujourd'hui) ; un refus du serveur jette une Error (code = celui du serveur) ; sans réseau après VERSUCHE essais,
+ *  jette NETZ_TEXT (jamais le blob entier : il recréerait les mouvements si la porte avait déjà commis).
+ *  Relecture chef-serveur-2 (2) : après une réponse perdue, la porte est REJOUÉE ; si elle dit alors « bereits
+ *  beantwortet » avec NOTRE annahme, c'est notre premier envoi qui a été commis → succès. */
+export async function uebergabeTuerSenden({ id, neu, dazu = [], audit = null, client = null, versuche = VERSUCHE } = {}) {
   let sb = client;
   if (!sb) { try { sb = (await import("../../supabase.js")).supabase; } catch { return { fehlt: true }; } }
   if (!sb || typeof sb.rpc !== "function") return { fehlt: true };
-  let antwort;
-  try { antwort = await sb.rpc(UEBERGABE_TUER, { p_id: id, p_neu: neu, p_dazu: dazu, p_audit: audit }); }
-  catch (e) { return { netz: true, fehler: e }; }
-  const { data, error, status } = antwort || {};
-  if (error) {
-    if (OHNE_RPC(error, status)) return { fehlt: true };
-    if (NETZ(error, status)) return { netz: true, fehler: error };
+  let netzZuvor = false;
+  for (let i = 0; i < Math.max(1, versuche); i++) {
+    let antwort;
+    try { antwort = await sb.rpc(UEBERGABE_TUER, { p_id: id, p_neu: neu, p_dazu: dazu, p_audit: audit }); }
+    catch { netzZuvor = true; continue; }
+    const { data, error, status } = antwort || {};
+    if (!error) return { gesendet: true, wiederholt: netzZuvor, version: data && data.version != null ? Number(data.version) : null };
+    if (OHNE_RPC(error, status)) { if (netzZuvor) break; return { fehlt: true }; }
+    if (NETZ(error, status)) { netzZuvor = true; continue; }
     const bereits = error.code === "22023" && /bereits beantwortet/i.test(String(error.message || ""));
+    const unsere = bereits && neu && new RegExp("annahme\\s+" + String(neu.annahme || "") + "\\b").test(String(error.details || error.detail || ""));
+    if (bereits && netzZuvor && unsere) return { gesendet: true, wiederholt: true, version: null };
     const f = new Error(bereits ? BEREITS_BEANTWORTET_TEXT : (error.message || "Antwort abgelehnt"));
     f.code = error.code; f.status = status; f.bereitsBeantwortet = bereits;
     throw f;
   }
-  return { gesendet: true, version: data && data.version != null ? Number(data.version) : null };
+  const f = new Error(NETZ_TEXT); f.netz = true;
+  throw f;
 }
