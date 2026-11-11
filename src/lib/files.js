@@ -326,3 +326,22 @@ export async function anhangOderOhneNetz(id,f){
   try{await saveFile(id,f);return{gespeichert:true};}
   catch(e){if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}
 }
+// ============================================================
+//  11.11.2026 · P002-5 (parcours 002) — « LN entfernen » LAISSAIT UN NACHWEIS À MOITIÉ EFFACÉ.
+//  VU À L'ÉCRAN : un Mitarbeiter retire le LN qu'il vient de déposer. `dateiEntfernen` vide le binaire
+//  (file:<id> → null, accepté), puis la ligne de state:fileindex est refusée par le serveur (42501 : « das
+//  Mitarbeiterkonto ändert nur eigene Einträge … bestehende Einträge werden nicht entfernt »). L'exception
+//  remontait : le geste s'arrêtait, l'entrée restait « hochgeladen ✓ » sur un fichier vide, et le salarié ne
+//  pouvait plus redéposer.
+//  LA RÈGLE, la même que pour un index illisible (en-tête de `dateiEntfernen`) : ce qui compte est que le
+//  CONTENU disparaisse ; une ligne restée seule se voit (`fileindexZeilenPruefen`) et se répare. Un refus de
+//  DROIT sur la ligne se DIT (`zeile:false`) et ne jette plus : l'appelant retire son entrée, fichier et
+//  entrée partent ENSEMBLE. Toute autre erreur (réseau, collision épuisée) remonte comme avant.
+//  L'ORDRE NE CHANGE PAS (le binaire d'abord, décision DSGVO Art. 17 documentée plus haut) : la correction
+//  proposée « index d'abord, fichier ensuite » aurait laissé le contenu en place dès que l'index refuse —
+//  c'est-à-dire toujours, pour un Mitarbeiter.
+//  Banc : src/__tests__/lot-g-1111/p002-5-ln-entfernen.test.js
+// ============================================================
+function indexRechtRefus(e){
+  return !!e&&(String(e.code||"")==="42501"||Number(e.status)===403||/Keine Berechtigung|row-level security/i.test(String(e.message||"")));
+}
