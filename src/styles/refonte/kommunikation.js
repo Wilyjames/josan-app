@@ -218,7 +218,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-antr .antrag-m{color:var(--tx-muted);font-size:12px}
 .rf-komm-antr .antrag-btns{gap:8px}
 .rf-komm-antr .antrag-btns>button.ok{min-height:32px;padding:0 12px;border-radius:10px;border:0;background:var(--st-ok);color:var(--flaeche);font-size:12px;font-weight:650}
-.rf-komm-antr .antrag-btns>button.no{min-height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--rf-k-rand);background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600}
+.rf-komm-antr .antrag-btns>button.no{min-height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--rf-k-rand);background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600}.rf-komm-antr .antrag-btns>button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .rf-komm-antr .antrag-tl-schritt{border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
 
 /* == 36 Abwesenheiten : la carte « wer fehlt wann », le tableau == */

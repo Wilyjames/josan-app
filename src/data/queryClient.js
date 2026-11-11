@@ -3,7 +3,7 @@
 //  Inoffensif tant qu'aucun composant n'utilise useQuery :
 //  le Provider est monté dans main.jsx, rien d'autre ne change.
 // ============================================================
-import { QueryClient } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query"; import { geteiltVergessen, geteiltAnGlocke } from "./leseGeteilt.js";   // LOT M (11.11) : les lectures partagées suivent le compte et la cloche
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -22,7 +22,7 @@ export const queryClient = new QueryClient({
       retry: 0,
     },
   },
-});
+}); geteiltAnGlocke(queryClient);
 
 // ============================================================
 //  26.10.2026 · W2 A04 — LE CACHE APPARTIENT À UNE IDENTITÉ.
@@ -38,7 +38,7 @@ let identitaetDesCaches;   // undefined = encore aucune identité vue
 export function cacheIdentitaet(neu, client = queryClient) {
   const wer = neu || null;
   const vorher = identitaetDesCaches;
-  identitaetDesCaches = wer;
+  identitaetDesCaches = wer; if (vorher !== wer) geteiltVergessen();   // LOT M : une lecture gardée appartient à SON compte
   if (vorher === wer) return false;
   // Première identité vue ET cache vide : rien à protéger.
   if (vorher === undefined && client.getQueryCache().getAll().length === 0) return false;
