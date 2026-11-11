@@ -43,6 +43,10 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111428700": [
+      "funktion:material_uebergabe_beantworten(p_id text, p_neu jsonb, p_dazu jsonb, p_audit jsonb)",
+      "koerper:material_uebergabe_beantworten(p_id text, p_neu jsonb, p_dazu jsonb, p_audit jsonb)"
     ]
   }
 }
