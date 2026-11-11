@@ -158,3 +158,68 @@ export async function frageWeg(k, knopf = null) {
   (k.fragen = k.fragen || []).push(text);
   return text;
 }
+
+// ---------------- Ist-Zeit : MA (fiche de la Schicht) et Dispo (Durchführung › Zeiterfassung) ----------------
+export const istIst = (e) => e.schreibt && (e.key === "state:ist" || e.key === "state:zeitbefunde") && !/lesen/.test(e.pfad);
+/** MA : ouvre la fiche de la Schicht du jour (carte « DI »…) si elle ne l'est pas. */
+export async function maBlattAuf(m, tagKurz) {
+  if (await m.page.getByRole("button", { name: "Schließen", exact: true }).count()) return;
+  await m.page.evaluate((tk) => { const c = [...document.querySelectorAll(".mx-pd")].find((x) => x.innerText.trim().toUpperCase().startsWith(tk.toUpperCase() + "\n")); if (!c) throw new Error("MA : pas de carte " + tk); c.querySelector("button").click(); }, tagKurz);
+  await m.page.getByRole("button", { name: "Schließen", exact: true }).waitFor({ timeout: 20000 });
+  await m.ruhe(600, 8000);
+}
+/** MA : remplit von/bis dans « Zeiten erfassen » ; `senden` = touche « speichern » (`mal` clics). */
+export async function maIst(m, tagKurz, von, bis, { senden = true, mal = 1 } = {}) {
+  await maBlattAuf(m, tagKurz);
+  if (!(await m.page.locator("input[type=time]").count())) await m.page.getByRole("button", { name: "Zeiten erfassen" }).click();
+  const ti = m.page.locator("input[type=time]"); await ti.first().waitFor({ timeout: 10000 });
+  await ti.nth(0).fill(von); await ti.nth(1).fill(bis);
+  if (senden) await m.page.evaluate((mal) => { const k = [...document.querySelectorAll("button")].find((x) => x.innerText.trim() === "speichern"); for (let i = 0; i < mal; i++) k.click(); }, mal);
+}
+/** MA : ce que la fiche ouverte dit de l'Ist-Zeit (« 20:10 – 04:40 / ✓ bestätigt »), et les champs s'ils sont ouverts. */
+export const maIstStand = (m) => m.page.evaluate(() => {
+  const t = document.body.innerText; const i = t.lastIndexOf("Nach der Schicht"); if (i < 0) return null;
+  const s = t.slice(i, i + 220).split("\n").map((x) => x.trim()).filter(Boolean); const j = s.indexOf("Leistungsnachweis");
+  return { text: s.slice(1, j > 0 ? j : 8).join(" / "), felder: [...document.querySelectorAll("input[type=time]")].map((x) => x.value) };
+});
+/** Dispo : Durchführung › Zeiterfassung, tous les Kästen rendus (ils attendent d'être à l'écran). */
+export async function zeAuf(a) {
+  if (!(await a.page.locator(".ze-gitter").count())) {
+    await menue(a, "Durchführung"); await a.ruhe(800, 10000);
+    await a.page.evaluate(() => { const x = [...document.querySelectorAll("main button")].find((q) => q.innerText.trim() === "🕐 Zeiterfassung"); if (!x) throw new Error("onglet Zeiterfassung"); x.click(); });
+    await a.page.waitForSelector(".ze-gitter", { timeout: 60000 });
+  }
+  await zeSichtbar(a);
+}
+export async function zeSichtbar(a) {
+  for (let i = 0; i < 6; i++) {
+    const n = await a.page.evaluate(async () => { const gs = [...document.querySelectorAll("section.ze-gruppe")]; for (const g of gs) { g.scrollIntoView({ block: "start" }); await new Promise((r) => setTimeout(r, 250)); } return gs.filter((g) => !g.querySelector("tr.ze-zeile")).length; });
+    if (!n) break; await a.ruhe(400, 4000);
+  }
+}
+/** Dispo : la ligne (personne `wer`, horaire de plan `plan` p. ex. « 20:00–04:30 ») : valeurs, puces, boutons. */
+export const zeZeile = (a, wer, plan) => a.page.evaluate(({ wer, plan }) => {
+  const r = [...document.querySelectorAll("tr.ze-zeile")].find((r) => { const t = r.innerText.toUpperCase(); return t.includes(wer.toUpperCase()) && t.includes(plan); });
+  if (!r) return null;
+  const b = (ank) => { const k = r.querySelector(`[data-anker=${ank}]`); return k ? { text: k.innerText.trim(), zu: !!k.disabled, titel: k.title || "" } : null; };
+  return { von: (r.querySelector("[data-anker=ze-ist-von]") || {}).value, bis: (r.querySelector("[data-anker=ze-ist-bis]") || {}).value,
+    gemeldet: (r.querySelector("[data-anker=ze-ist-gemeldet]") || { innerText: "" }).innerText.replace(/\s+/g, " ").trim().slice(0, 60),
+    speichern: b("ze-ist-speichern"), freigeben: b("ze-ist-freigeben"), abweichung: (r.querySelector(".ze-abw") || { innerText: "" }).innerText.trim(),
+    praesenz: (r.querySelector("[data-anker=ze-praesenz-wahl]") || { innerText: "" }).innerText.replace(/\s+/g, " ").trim(), durch: (r.querySelector("[data-anker=ze-durch-wahl]") || { innerText: "" }).innerText.replace(/\s+/g, " ").trim() };
+}, { wer, plan });
+/** Dispo : agit dans la ligne. `was` = { von, bis } (remplit), "speichern" | "freigeben" (clic ×mal). */
+export async function zeTun(a, wer, plan, was, mal = 1) {
+  const r = a.page.locator("tr.ze-zeile").filter({ hasText: new RegExp(wer, "i") }).filter({ hasText: plan }).first();
+  if (typeof was === "object") { await r.locator("[data-anker=ze-ist-von]").fill(was.von); await r.locator("[data-anker=ze-ist-bis]").fill(was.bis); return; }
+  const k = r.locator(`[data-anker=ze-ist-${was}]`);
+  await k.evaluate((x, mal) => { if (x.disabled) throw new Error("bouton fermé : " + x.title); for (let i = 0; i < mal; i++) x.click(); }, mal);
+}
+/** Base : l'Ist-Zeit de l'Einsatz (state:ist, clé <tag>_<bi>_<d>_<pi>) et le Zeitbefund de la même Schicht. */
+export async function istStand(b, bi, d, pi) {
+  const ist = await b.kv("state:ist"); const zb = await b.kv("state:zeitbefunde");
+  const e = ist && ist.value ? ist.value[`${TAG}_${bi}_${d}_${pi}`] : null;
+  const z = Object.values((zb && zb.value) || {}).filter((x) => x && x.ort && x.ort.weekTag === TAG && x.ort.bi === bi && x.ort.d === d && x.ort.pi === pi);
+  return { istVersion: ist ? ist.version : null, ist: e ? { von: e.von, bis: e.bis, st: e.st, meldung: e.meldung ? e.meldung.von + "–" + e.meldung.bis : null } : null,
+    zbVersion: zb ? zb.version : null, zbZeilen: z.length,
+    zb: z.map((x) => ({ ist: x.ist ? { von: x.ist.von, bis: x.ist.bis, abgleich: x.ist.abgleich || null, meldung: x.ist.meldung ? x.ist.meldung.von + "–" + x.ist.meldung.bis : null } : null, korrekturen: (x.korrekturen || []).length, praesenz: x.praesenz ? x.praesenz.status : null, durch: x.durchfuehrung ? x.durchfuehrung.status : null })) };
+}

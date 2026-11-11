@@ -139,12 +139,12 @@ if (will("zwei")) {
 
   if (B) try {   // Z2 · 1:1 croisé
     await fadenAuf(A, "dm", DISPO_B); await fadenAuf(B, "dm", DISPO_A);
-    const t0A = (await toastsGesehen(A)).length;
+    const t0A = (await toastsGesehen(A)).length; const nA = A.anfragen.length, nB = B.anfragen.length;
     const tor = A.porte((e) => e.rpc === "dispo_nachricht_senden", "vor", { einmal: true });
     await tippe(A, "dc-z2-von-A"); await A.page.keyboard.press("Enter"); await Promise.race([tor.gesehenP, warte(15000)]);
     await tippe(B, "dc-z2-von-B"); await B.page.keyboard.press("Enter"); await bis(async () => (await FAEDEN.dm.zahl("dc-z2-von-B")) === 1, 15000);
     tor.auf(); await A.ruhe(2500, 25000); await B.ruhe(1500, 20000);
-    z.Z2 = { A: await FAEDEN.dm.zahl("dc-z2-von-A"), B: await FAEDEN.dm.zahl("dc-z2-von-B"), toasts_A: await neueToasts(A, t0A), saisie_A: await saisie(A),
+    z.Z2 = { A: await FAEDEN.dm.zahl("dc-z2-von-A"), B: await FAEDEN.dm.zahl("dc-z2-von-B"), toasts_A: await neueToasts(A, t0A), saisie_A: await saisie(A), appels_A: A.anfragen.slice(nA).filter((e) => e.schreibt && /dispo_nachricht/.test(e.rpc || "")).map((e) => e.rpc + " " + e.st + " " + String(e.antwort).slice(0, 90)), appels_B: B.anfragen.slice(nB).filter((e) => e.schreibt && /dispo_nachricht/.test(e.rpc || "")).map((e) => e.rpc + " " + e.st + " " + String(e.antwort).slice(0, 90)),
       ecran_A: { von_A: await sichtbar(A, "dc-z2-von-A"), von_B: await sichtbar(A, "dc-z2-von-B") }, ecran_B: { von_A: await sichtbar(B, "dc-z2-von-A"), von_B: await sichtbar(B, "dc-z2-von-B") } };
     if (z.Z2.A !== 1 || z.Z2.B !== 1) fautes.push(`Z2 1:1 croisé au même instant : A=${z.Z2.A}, B=${z.Z2.B} (1/1 attendu) ; toasts A = ${JSON.stringify(z.Z2.toasts_A)}`);
   } catch (e) { nicht.push("Z2 " + String(e).slice(0, 140)); }

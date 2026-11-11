@@ -11,7 +11,7 @@
      "tab": "06:00-14:00",
      "kv": "06:00-14:00"
     },
-    "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Ka",
+    "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Karlsruhe Gbf · Montag DEINE EINGABE 08:30-16:30 Meine behalten EINGABE AUS EINER ANDEREN SITZUNG 06:00-14:00 Die andere behalten Gespeichert ist derzeit: 06:00-14:00 Schließen",
     "toastsB": []
    }
   },
@@ -34,6 +34,27 @@
    }
   },
   {
+   "fall": "Z1",
+   "was": "B choisit « meine Eingabe » : sa valeur est en base, la porte des conflits est vide",
+   "ok": true,
+   "detail": {
+    "base": {
+     "tab": "08:30-16:30",
+     "kv": "08:30-16:30"
+    },
+    "B": [
+     {
+      "st": 200,
+      "verloren": false,
+      "ok": true,
+      "code": null,
+      "kv": "server"
+     }
+    ],
+    "porteApres": null
+   }
+  },
+  {
    "fall": "Z2",
    "was": "la Schicht reste supprimée : B apprend que sa saisie n'est pas partie",
    "ok": true,
@@ -42,8 +63,23 @@
      "tab": null,
      "kv": ""
     },
-    "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Ka",
+    "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Karlsruhe Gbf · Donnerstag DEINE EINGABE 10:00-18:00 Meine behalten EINGABE AUS EINER ANDEREN SITZUNG (leer) Die andere behalten Gespeichert ist derzeit: (leer) Schließen",
     "toastsB": []
+   }
+  },
+  {
+   "fall": "Z4",
+   "was": "deux envois simultanés : 1 Mitteilung par homme, pas 2",
+   "ok": true,
+   "detail": {
+    "mitteilungenNeu": 4,
+    "hommesServis": 4,
+    "maxParHomme": 1,
+    "clochesNeu": 4,
+    "versionMsgs": [
+     50,
+     51
+    ]
    }
   },
   {
@@ -58,11 +94,11 @@
   {
    "fall": "Z3",
    "was": "l'envoi de A est parti (Mitteilungen, state:wa) et sa copie n'est pas refusée en silence",
-   "ok": true,
+   "ok": false,
    "detail": {
-    "mitteilungenNeu": 4,
+    "mitteilungenNeu": 0,
     "wa": [
-     1,
+     5,
      5
     ],
     "A": [
@@ -77,21 +113,6 @@
     "toastsA": [
      "err|Plan gesendet, aber die Sendekopie wurde nicht gespeichert: Dieser Kasten wurde gerade von jemand anderem geändert. ",
      "ok|Plan an N Mitarbeiter gesendet (In-App-Mitteilung)"
-    ]
-   }
-  },
-  {
-   "fall": "Z4",
-   "was": "deux envois simultanés : 1 Mitteilung par homme, pas 2",
-   "ok": true,
-   "detail": {
-    "mitteilungenNeu": 1,
-    "hommesServis": 1,
-    "maxParHomme": 1,
-    "clochesNeu": 0,
-    "versionMsgs": [
-     51,
-     52
     ]
    }
   }
@@ -112,12 +133,28 @@
   ],
   "B": [],
   "toastsB": [],
-  "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Ka",
+  "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Karlsruhe Gbf · Montag DEINE EINGABE 08:30-16:30 Meine behalten EINGABE AUS EINER ANDEREN SITZUNG 06:00-14:00 Die andere behalten Gespeichert ist derzeit: 06:00-14:00 Schließen",
   "ecranB": {
    "champ": "06:00-14:00",
    "carte": "06:00-14:00"
   },
-  "gagnant": "A (premier)"
+  "gagnant": "A (premier)",
+  "choix": {
+   "base": {
+    "tab": "08:30-16:30",
+    "kv": "08:30-16:30"
+   },
+   "B": [
+    {
+     "st": 200,
+     "verloren": false,
+     "ok": true,
+     "code": null,
+     "kv": "server"
+    }
+   ],
+   "porteApres": null
+  }
  },
  "z2": {
   "apresSuppression": {
@@ -144,11 +181,21 @@
   ],
   "B": [],
   "toastsB": [],
-  "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Ka",
+  "porteConflitsB": "Zu entscheiden GLEICHZEITIGE ÄNDERUNGEN IM PLAN 1 Jemand anderes hat dieselbe Stelle geändert. Was zusammengeführt werden konnte, ist bereits gespeichert; hier bleibt nur, was nur eine Person entscheiden kann. Uhrzeit Karlsruhe Gbf · Donnerstag DEINE EINGABE 10:00-18:00 Meine behalten EINGABE AUS EINER ANDEREN SITZUNG (leer) Die andere behalten Gespeichert ist derzeit: (leer) Schließen",
   "toastsA": [
    "ok|🗑 Schicht gelöscht — Karlsruhe Gbf"
   ],
   "schichtRevenue": false
+ },
+ "z4": {
+  "mitteilungenNeu": 4,
+  "hommesServis": 4,
+  "maxParHomme": 1,
+  "clochesNeu": 4,
+  "versionMsgs": [
+   50,
+   51
+  ]
  },
  "z3": {
   "uhrzeitB": {
@@ -173,13 +220,13 @@
     "kv": "server"
    }
   ],
-  "mitteilungenNeu": 4,
+  "mitteilungenNeu": 0,
   "waEintraege": [
-   1,
+   5,
    5
   ],
   "cloches": [
-   1,
+   5,
    5
   ],
   "toastsA": [
@@ -187,16 +234,6 @@
    "ok|Plan an N Mitarbeiter gesendet (In-App-Mitteilung)"
   ]
  },
- "z4": {
-  "mitteilungenNeu": 1,
-  "hommesServis": 1,
-  "maxParHomme": 1,
-  "clochesNeu": 0,
-  "versionMsgs": [
-   51,
-   52
-  ]
- },
  "fremd": 0,
- "verdict": "VERT"
+ "verdict": "ROUGE"
 }

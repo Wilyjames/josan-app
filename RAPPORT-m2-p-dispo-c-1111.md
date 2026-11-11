@@ -31,5 +31,8 @@ Trouvées 4 · routées 4 · corrigées 0 · prouvées 0 · restantes 4. Déjà 
   « le temps réel écrase une saisie en cours » ne peut pas être joué en local.
 
 ## POINT D'ARRÊT
-Pilote poussé ; les cinq groupes d'écrans sont en cours ; prochaine étape : premières fautes prouvées → n° PR-dispo-c-NN,
-bancs `.rouge`, RENDU « FAUTE … » au propriétaire.
+04:21Z — AVENANT 3 (jauge d'usage : pas de sous-agents, pas de capture) : les cinq aides lancées avant l'avenant sont
+arrêtées (elles finissent d'écrire ce qui est prouvé, puis rendent la main) ; je continue SEUL, écran par écran.
+Fait : pilote ; PR-dispo-c-01 à 04 routées ; P091-1 verte à deux Disponenten ; démarrage simultané vert.
+Prochaine étape : vérifier puis router les candidates déjà relevées (Bestätigung Dispo + MA, Wochenplan même Kasten,
+relecture qui avance la version, Unterkunft, Team), puis les écrans non joués — liste dans `docs/PROFILS-1111/dispo-c.md`.
