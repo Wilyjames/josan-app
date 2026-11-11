@@ -259,7 +259,7 @@ export async function lageLesen(kette, {
     const nm = txt(ktx.abwesender).toLowerCase();
     const tagDatum = txt(ktx.datum);
     raus.abwesenheit_belegt = nurListe(antraege).some((a) => {
-      if (txt(a.name).toLowerCase() !== nm) return false;
+      if (txt(a.name).toLowerCase() !== nm || a.deletedAt || ["abgelehnt", "storniert"].includes(txt(a.status))) return false;   // revue 11.11 (ketten H-5) : un Antrag refusé, retiré ou effacé ne « belegt » aucune absence
       if (!tagDatum) return true;
       const von = txt(a.von), bis = txt(a.bis) || txt(a.von);
       return !!von && von <= tagDatum && tagDatum <= bis;
