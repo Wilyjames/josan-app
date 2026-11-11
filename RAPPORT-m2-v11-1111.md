@@ -46,6 +46,24 @@ Pourquoi 0 PROUVÉE : la consigne veut le banc vert SUR L'ARBRE FONDU et le corr
 
 Tranché sans Wilfrid (PROTOCOLE §5) : une faute corrigée sous le numéro d'un doublon (P051-F5 = P071-4 ; P053-2 = P013-F2 = P073-F4) est comptée « dite corrigée », parce que c'est la même ligne de code et que le banc du parcours y passe au vert — par analogie avec la règle des relevés (« doublon corrigé de … »).
 
+## AVENANT 1 (reçu du chef à 04:10Z, appliqué)
+- Plus aucune ligne `Co-Authored-By` ni nom de modèle dans les commits NEUFS. Les deux premiers commits de la branche (7727ab93f3, a103a1149b) la portent : déjà poussés, donc NON réécrits (pas d'amend, pas de force-push).
+- Wagon de chaque correctif (REPRISE §4, `git merge-base --is-ancestor <correctif> <hash vert>`), et signalement au propriétaire quand il est hors wagon :
+
+| faute | correctif | wagon | état | signalé à (id bus) |
+|---|---|---|---|---|
+| P051-F5 | 22f3608dd2 | rev-smart, hash vert 8d2b17a694 | DANS le hash vert (code 0) | — |
+| P053-2 | ed856919e9, 105160ba19 | corr-g3-divers, hash vert 17aab2113b | DANS le hash vert (code 0) | — |
+| P053-3 | b2ae3d9989 | rev-components, hash vert c1b1312db7 | DANS le hash vert (code 0) | — |
+| 054-1, 054-2 | 0db2e38adf | rev-components c1b1312db7 « +7 » | HORS du hash vert (code 1) | M1.c-components, `20261111T041107Z-M2_v11-M1_c-components-safi` |
+| P053-5 ; P053-1 écran | cd562af012 ; a409468211 | lot-k 9d7684a035 « +n » | HORS du hash vert (code 1) | M1.lot-k, `20261111T041200Z-M2_v11-M1_lot-k-l323` |
+| P055-F2 | ad3cf8a341 | corr-verwaltung : PAS DE WAGON | sans wagon | M1.r29a, `20261111T041203Z-M2_v11-M1_r29a-d1f9` |
+| P053-1 porte | 70847ab99a | m1/c-kraft-1111, RENDU à A (…-vvqs) | wagon rendu | — |
+| P055-F4, P055-F5 | 3a9776d902, b38422ec7a | m1/c-antraege-1111 @1a7c31dcf5, RENDU à A (…-d7qg) | wagon rendu | — |
+| P055-F3, P055-F6 | 0d6154d056 | a/u-app1-1111 (porteur du jeton App.jsx, compte A) | chez A | — |
+
+- Reprises des propriétaires : pour mes 12 fautes, le banc `.rouge` D'ORIGINE est vert sur la branche du correctif ; seul cas à part, P053-1, où le banc d'origine (la porte) est rouge sur le lot K parce que la porte est sur m1/c-kraft-1111 — c'est la reprise d'écran du lot K qui juge sa moitié (code 0).
+
 ## Bancs joués (un par un, `TZ=Europe/Berlin npx vitest run src/__tests__/preuves-1111/<banc>`), codes nus
 
 | banc | candidate 2a8b95bc09 | branche du correctif |
@@ -79,7 +97,8 @@ Ces 22 bancs sont des rouges VOULUS sur cette branche : ils ne doivent pas entre
 ## Bus
 - Boîte M2.v11 lue à 03:52Z, 04:07Z, 04:09Z : vide (aucun message à acquitter).
 - Envoyé : INFO à A.l-revue-a, id `20261111T040828Z-M2_v11-A_l-revue-a-gn81` (P051-F5 déjà corrigée par 22f3608dd2 — ne pas recorriger).
+- Envoyés à 04:11–04:12Z : trois INFO « correctif hors wagon » (ids dans la section AVENANT 1).
 - Envoyé en fin de passage : INFO à M2.chef-preuves, sujet « COMPTE v11 train 30 » (tableau de compte + tête de la branche).
 
 ## POINT D'ARRÊT
-**Passage train 30 fini, attend le train suivant.** Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), `git diff --name-only 2a8b95bc09 <tête>`, puis rejouer seuls les 12 bancs « PAS DANS CE TRAIN » (liste ci-dessus) : vert + correctif ancêtre → PROUVÉE ; correctif ancêtre et banc rouge → ROUVERTE, RENDU « FAUTE … » au propriétaire (AGENTS §4). Rejouer aussi p055-01 et les bancs de 051/052/P053-4 si leurs fichiers ont changé (une faute ouverte qui devient « dite corrigée » reçoit alors son verdict).
+**Passage train 30 fini, attend le train suivant.** Au prochain INFO « TRAIN n en prod @<tête> » : `git merge <tête>` (jamais rebase), `git diff --name-only 2a8b95bc09 <tête>`, puis un train 30b (hotfix Team CSS) suit le train 30 : deux deltas à rejouer, têtes données par le chef. Rejouer seuls les 12 bancs « PAS DANS CE TRAIN » (liste ci-dessus) : vert + correctif ancêtre → PROUVÉE ; correctif ancêtre et banc rouge → ROUVERTE, RENDU « FAUTE … » au propriétaire (AGENTS §4). Rejouer aussi p055-01 et les bancs de 051/052/P053-4 si leurs fichiers ont changé (une faute ouverte qui devient « dite corrigée » reçoit alors son verdict).
