@@ -29,23 +29,38 @@ Lots K et C : `BueroTab.jsx`, `KonditionenGueltigAb.jsx`, `LohnBereich.jsx`, `Lo
 - `npx eslint src/modules/lohn/components` → 0 erreur, code 0 (3 avertissements anciens : BueroTab ×2 gelé, NachweisTab l.206 voulu R3.3).
 - Deux épingles existantes avaient rougi sur mon premier jet (anc-pose-lohn fenêtre 1, fiche 06.09 « aucun libellé avec … ») : source alignée, bancs intacts.
 
-## NON FAIT
-- Écrans dans les 3 tailles (390/820/1440) au Playwright : NON joué. Vite local + `?dev=dispo` + profil Lohnbuchhaltung marchent ; l'ouverture d'un écran Lohn par URL retombe sur `/lage` (il faut passer par le menu ☰ `menue-oeffnen` puis `menue-eintrag-lohnmonat`). À reprendre là.
-- Lenteur : aucune mesure avant/après.
-- Revue non finie de : `ZuschlagSaetze`, `ZuschlagRegelZusatz`, `AzkAuszahlungFelder`, `StundensatzMatrix`, `FeiertageListe`, `IstzeitFehltHinweis`, `AzkModusJeMa`, `AbwesenheitHinweise`, `LohnSperrenBaustelle`, `RechnungsausgangImport`, `NachweisSammelPdf`, `DatevPnrFeld`, `VmaAussendienstFeld`, `LohnBetragHinweis`, `nachweis/AussendienstKnopf` (lus en diagonale, rien corrigé). `AzkMonatsentscheid`, `DatevPnrUebernahme`, `Sammel*Knopf` : lus, rien à corriger relevé.
-- RENDU à A : pas encore écrit.
+## Relève (session 013TyqLFDkWD…) — lot 2
+### P068-F2 MAJEUR — `NachweisTab.jsx` AZK-Korrektur (Hand)
+- « 7:30 » : ZahlFeld crie « Keine gültige Zahl » mais garde `stunden` = « 7 » ; le bouton restait armé et buchait +7 h. Correction : le panneau écoute `onGueltig`, règle pure `azkKorrekturSperre` (`components/nachweis/schirmRegeln.js`) → bouton grisé avec motif (« Stunden nicht lesbar — erst korrigieren, dann buchen »), et `buchen` refuse lui-même (Entrée, double clic). Aucune ligne décalée (N-0 : 644 lignes). Pas de calcul de paie changé : pas d'interrupteur.
+- Banc neuf `src/modules/lohn/__tests__/lohn2-azk-korrektur-ungueltig.test.js` : 2 rouges avant → 4 verts après.
+- Banc Playwright du parcours 068 (`azk-ungueltig.szenario.mjs`, a/parcours-068-1111 @7e2708bc3d, joué en local, non commité) : AVANT `{"knopfAus":false},"gebucht":[7]` → APRÈS `{"knopfAus":true},"gebucht":[]}`.
+### Transmis (bus, je ne corrige pas)
+- P098-5 `LohnBereich.jsx:709/894` (gelé lot K) → M1.lot-k, 20261111T091659Z-M1_c-lohn2-M1_lot-k-un4i.
+- P098-5 `bueroPlausi.js:121` → M1.c-lohn1, 20261111T091709Z-M1_c-lohn2-M1_c-lohn1-101q.
+- `nachweisQuellen.js` lecture tombée rendue « lue et vide » (confirmé à la lecture de storage.js:487-501, non mesuré au banc) → M1.c-lohn1, 20261111T091711Z-M1_c-lohn2-M1_c-lohn1-qa4y.
+- Accusés : P098-5 (md4q) ; P068-F2 (m7v9) après push.
 
-## Fautes reçues NON traitées
-1. P068-F2 MAJEUR (bus 20261111T084358Z-M1_r16c-M1_c-lohn2-m7v9) : `NachweisTab.jsx` AZK-Korrektur, « 7:30 » buchée +7 h ; correction proposée `onGueltig` sur le ZahlFeld + bouton grisé ; banc rouge sur a/parcours-068-1111 @7e2708bc3d. Fichier libre, à moi. Attention : sans décaler de ligne.
-2. P098-5 (bus 20261111T035055Z-A_l-p098-M1_c-lohn2-md4q, copie) : `gefahr: false` à `LohnBereich.jsx:709, 894` (GELÉ lot K → à M1.lot-k) et `bueroPlausi.js:121` (racine → M1.c-lohn1). Non transmise.
-Aucun des deux messages n'est acquitté.
+### Fin de revue des 15 petits fichiers (par analogie avec P068-F2)
+- f49e2f5c2 — Z-1 `ZuschlagSaetze.jsx` : taux illisible (« 2:5 ») enregistré comme son préfixe → grisé. Z-2 : mois clos lus en fond avec `.catch(() => {})` → `[]` : un « gültig ab » dans un mois clos passait la garde → `null` (en cours) / `"fehler"` bloquent l'écriture avec motif. Z-3 : une écriture à la fois. Z-4 `AzkEinstellungen`, `AzkMonatsentscheid` (Teil-Stunden), `BueroPersonal` (Urlaubsanspruch) : ZahlFeld `onGueltig` + bouton grisé (`zahlLesbar.js`). Règles pures : `zuschlagSaetzeSchirm.js`, `zahlLesbar.js`.
+- 727a17d07 — Z-5 `ZuschlagRegelZusatz.jsx#UezHinweis` : même catch muet des mois clos. I-1 `RechnungsausgangImport.jsx` : import qui lève → « Wird gelesen … » pour toujours, rien dit → try/catch/finally. S-1 `NachweisSammelPdf.jsx` : « noch kein Lohn freigegeben » dit sans avoir lu les Freigaben → « werden gelesen » / « nicht lesbar ».
+- Épingles existantes gardées mot pour mot (k3 ⑦ : `disabled={!gewaehlt} title=…` conservé, les autres motifs le surchargent par spread). Aucune ligne décalée dans aucun fichier touché.
+- Lus, rien à corriger : `AzkAuszahlungFelder`, `StundensatzMatrix`, `FeiertageListe`, `IstzeitFehltHinweis`, `AzkModusJeMa`, `AbwesenheitHinweise`, `LohnSperrenBaustelle`, `DatevPnrFeld`, `VmaAussendienstFeld`, `LohnBetragHinweis`, `nachweis/AussendienstKnopf`, `ZuschlagRegelZusatz#UezSchwelle` (écriture à la frappe : la valeur écrite est celle affichée).
+- Remarques sans correction : `StundensatzMatrix` montre les Konditionen appliquées en cache pendant la lecture (lecture seule) ; `AzkAuszahlungFelder#OhneGrundAusKette` tait son avis si la chaîne ne se lit pas (avis seulement).
+### Bancs (codes nus) — lot 2
+- Neufs : `lohn2-azk-korrektur-ungueltig` (2 rouges → 4 verts), `lohn2-zuschlag-saetze-schirm` (module absent, puis 2 rouges Z-5 → 7 verts), `lohn2-zahl-unlesbar-schirme` (module absent → 4 verts), `lohn2-import-sammelpdf-schirm` (3 rouges → 4 verts).
+- Après, tête 727a17d071 : `npx vitest run src/modules/lohn` + 74 bancs hors lohn qui citent mes fichiers → 376 fichiers, 4223 tests, 0 rouge, code 0. eslint fichiers touchés : code 0. (La suite complète du dépôt dépasse 15 min : non jouée en entier.)
+- Playwright (vite local, `?dev=dispo`, profil Lohnbuchhaltung, entrée par le menu) : Nachweis, Büro, Klärung, Konditionen, AZK-Einstellungen × 1440/820/390 → aucun débordement horizontal de page (scrollWidth = largeur dans les 15 cas), 0 erreur de page ; prêt (plus de « wird gelesen ») en 39–489 ms (démo locale, sans réseau : mesure d'écran, pas de serveur). Garde Z-1 vérifiée en vrai : « 2:5 » → grisé « Satz nicht lesbar — … », « 25 » → actif.
+- Lenteur : aucune requête ajoutée ni retirée par ce lot (les gardes lisent l'état déjà chargé) ; pas de mesure serveur possible en local.
+- Migrations : aucune.
 
-## Fautes relevées chez d'autres, NON envoyées
-- Pour M1.c-lohn1 : `nachweisQuellen.js#nachweisQuellenLesen` lit par `sGetViele(…, null)` puis remplace chaque `null` par `[]`/`{}` : une lecture tombée ressort « lue et vide », ma garde N-1 ne la voit pas. Non mesuré au banc.
-- Pour M1.lot-k (fichiers gelés) : rien de relevé (non relus en profondeur).
+### Parts écran des portes de M1.c-lohn1 (bus …01tr, …9lo3) — commit L-1..L-3
+- L-1 `NachweisTab.jsx` + `nachweis/schirmRegeln.js` : `nachweisQuellenLesen().unlesbar` non vide → état « fehler » de N-1 (pas de Stundenzettel ni PDF), le bandeau nomme les sources (« Nicht lesbar: AZK-Korrekturen »). Sans la porte (forme d'avant) : rien ne change.
+- L-2 `SammelFreigabeKnopf.jsx:33` : `istFreigegeben(…, lohnZeilenVon(lohnRes, id, name)[0])` — une Freigabe périmée (L-M8) ne compte plus « freigegeben ».
+- L-3 `BueroKalender.jsx:133` : `kalenderVorschlag({ …, sd })` (fériés calculés — l'effet est la porte de c-lohn1 dans bueroKalender.js ; à son interrupteur s'il en faut un).
+- Banc `lohn2-lohn1-schirmteile.test.jsx` : 4 rouges → 4 verts. Bancs touchant ces fichiers : 978 verts. Fusion d'essai avec origin/m1/c-lohn1-1111 @c0761bbed (worktree jetable) : sans conflit, lohn2-* + lohn1-* → 86 verts.
 
 ## À signaler
 - Les deux commits poussés (dcf277383 et la tête) portent une ligne « Co-Authored-By » avec un nom de modèle, écrite avant que je lise la consigne §7 du chef. Laissés tels quels (pas de force-push).
 
 ## POINT D'ARRÊT
-SAUVEGARDE §8 reçue 08:46Z : arrêt. Reprendre par : (1) P068-F2 ; (2) transmettre P098-5 à lot-k et c-lohn1 ; (3) fin de revue des 15 petits fichiers ; (4) Playwright 3 tailles ; (5) RENDU à A.
+FINI (11.11, tête 727a17d071 + ce rapport). Lot 1 rendu par le chef (ne pas le rendre deux fois) ; P068-F2 et lot 2 annoncés au chef (send_message) pour le wagon. Transmis au bus : P098-5 → M1.lot-k (un4i) et M1.c-lohn1 (101q) ; nachweisQuellen.js → M1.c-lohn1 (qa4y). Fautes de M1.c-lohn1 (01tr, 9lo3) traitées (L-1..L-3). Boîte vide, tout acquitté. Rien d'ouvert.
