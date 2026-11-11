@@ -397,7 +397,7 @@ export function schichtVergangen(n, now = new Date()) {
     out.push({ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel });
   if (n.prioritaet === "kritisch" && !n.bestaetigt_am && !out.some((a) => a.kind === "bestaetigen"))
     out.unshift({ key: "ack", label: "Zur Kenntnis genommen", kind: "bestaetigen", prim: true });
-  if ((istOffen(n) || !n.gelesen_am) && !n.nichtErinnerbar && !out.some((a) => a.kind === "snooze"))   // K3-FIX-BEISEITE 29.10 : `nichtErinnerbar` (erinnerungMarkieren, unten) — keine Frist auf einem fremden Eintrag
+  if ((istOffen(n) || !n.gelesen_am) && !n.nichtErinnerbar && !String(n.id || "").startsWith("hinweis:") && !out.some((a) => a.kind === "snooze"))   // K3-FIX-BEISEITE 29.10 : `nichtErinnerbar` (erinnerungMarkieren, unten) — keine Frist auf einem fremden Eintrag
     out.push({ key: "snooze", label: "Erinnerung", kind: "snooze" });
   // ------------------------------------------------------------
   //  24.10.2026 — CONSULTATION PURE : ON N'OFFRE PAS CE QU'ON INTERDIT.
