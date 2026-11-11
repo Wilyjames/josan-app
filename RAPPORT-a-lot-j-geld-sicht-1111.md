@@ -103,3 +103,16 @@ Tête = ce commit WIP. Prochain pas : finir les tranches 1–6, rejouer 027 seul
 - 11:10Z : tranche 1/6 toujours en cours (pas de code encore).
 - Tranche 1/6 : 959 fichiers verts, code 0. Tranche 2 en cours.
 - Tranche 2/6 : 957 verts + 1 sauté (958), code 0. Tranche 3 en cours.
+
+# WAGON MIG (train 32) — 11.11 ~12:05Z
+- Ordre M2 11:40Z : train 31 en prod @40295b7045 ; fusion de origin/coord/train-ecrans-5 @d39850566f : commit 6694c0ac46, sans conflit (merge-tree propre). Devant 22 / derrière 0.
+- Migrations du lot, NON posées : 20261111109000_geld_sicht_rechte, 20261111109100_geld_sicht_schalter (interrupteurs geld_sicht.* AUS à la pose ; sous AUS rien ne change à ce qu'on écrit ni lit). Entrées « ausstehend » 109000/109100 présentes dans manifest-abweichungen.json ; db-manifest vergleich : 0 écart, code 0.
+- ATTENTION ordre : des migrations déjà posées ont des numéros plus hauts (309000, 310000, 400000, 400200, 410000, 421000) → 109000/109100 passent hors ordre (db push avec --include-all).
+- Bancs PGlite (lot-j-geld-sicht/, rechte/, w4-rechte-listen, modules material/antraege/mitteilungen/statistik/dokumentation) : 386 fichiers, 3824/3824, code 0 — dont le banc d'écriture AUS de 109100 (égalité stricte AVANT = AUS).
+- npm run build : code 0.
+- Banc entier : tranches 1/6 (959, code 0) et 2/6 (958, code 0) sur 1323dcd7c5 (avant la fusion du train 31) ; 3–6 arrêtées pour le wagon (urgence 12:30Z), à rejouer.
+- .rouge : 021 + 025 8/8 verts ; 027 et 068 non joués.
+- Artefact ANKER-APP-A-POSER.md à refabriquer par la chaîne (ancres neuves du lot).
+
+## POINT D'ARRÊT
+Tête = ce commit. RENDU « MIG 109000 109100 » envoyé à A. Reste : tranches 3–6 sur la tête, .rouge 027/068, acquitter vw4y/jpge.
