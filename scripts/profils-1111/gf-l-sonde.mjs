@@ -23,7 +23,8 @@
 //             commits, tâches longues, requêtes, ms jusqu'au calme
 //
 //    TZ=UTC node scripts/profils-1111/gf-l-sonde.mjs --dist <dir> [--rollen master,chefin]
-//        [--geraete 1440,390] [--laeufe 5] [--cpu 4] [--ansichten a,b,c] [--json <fichier>] [--neu-bauen]
+//        [--geraete 1440,390] [--laeufe 5] [--cpu 4] [--ansichten a,b,c] [--json <fichier>] [--neu-bauen] [--detail] [--ma N] [--verbose]
+//    --detail : ajoute l'URL entière de chaque requête du 1er passage (lecture du serveur derrière l'écran)
 //  Sortie : JSON (médiane, min, max par écran × rôle × taille) ; code 0 = mesuré, 2 = banc cassé.
 // ============================================================
 import fs from "node:fs";
@@ -78,7 +79,8 @@ const PORT = server.address().port;
 const APP = `http://${HOST}:${PORT}/`;
 
 let db;
-try { ({ db } = await weltBauen({ log: (s) => console.error("[welt] " + s) })); }
+const MA = Number(arg("ma", 0));   // --ma N : N Mitarbeiter inventés (« Bank Person NNN »), le volume que voit la GF ; 0 = monde de banc nu (5)
+try { ({ db } = await weltBauen({ ma: MA, log: (s) => console.error("[welt] " + s) })); }
 catch (e) { console.error("BANC CASSÉ (welt): " + e.message); process.exit(2); }
 const nutzer = new Map(KONTEN.map((k) => [k.email, k]));
 
@@ -150,7 +152,7 @@ async function sitzung(drole, geraet, browser) {
 
 const dubl = (liste) => { const m = new Map(); for (const x of liste) m.set(x.voll, (m.get(x.voll) || 0) + 1); return [...m.values()].reduce((a, n) => a + (n > 1 ? n - 1 : 0), 0); };
 const reqBild = (liste) => ({ n: liste.length, octets: liste.reduce((a, x) => a + x.roh, 0), doublons: dubl(liste), select_etoile: liste.filter((x) => x.stern).length,
-  erreurs: liste.filter((x) => x.st >= 400).length, liste: liste.map((x) => `${x.m} ${x.k} ${x.roh}`) });
+  erreurs: liste.filter((x) => x.st >= 400).length, liste: liste.map((x) => `${x.m} ${x.k} ${x.roh}`), urls: flag("detail") ? liste.map((x) => `${x.st} ${x.voll.slice(0, 700)} → ${x.roh}`) : undefined });
 
 async function lauf(drole, geraet, browser, ansichtenWunsch) {
   const s = await sitzung(drole, geraet, browser);
@@ -224,8 +226,9 @@ async function lauf(drole, geraet, browser, ansichtenWunsch) {
       await page.evaluate(() => { const el = document.querySelector('[data-gfl-feld="1"]'); if (el) el.removeAttribute("data-gfl-feld"); });
     }
     aus.ansichten[v] = m;
+    if (flag("verbose")) console.error(`  ${v} pret ${m.pret} calme ${m.calme} commits ${m.commits} req ${m.req.n} lt ${m.lt_somme} dom ${m.dom.noeuds}${m.frappe ? " frappe " + m.frappe.calme + "/" + m.frappe.commits : ""} (${Math.round(performance.now() - t0)} ms)`);
   }
-  aus.etranger = s.fremd.length;
+  aus.etranger = s.fremd.length; aus.etranger_urls = [...new Set(s.fremd.map((u) => u.split("?")[0]))].slice(0, 12);
   await s.ctx.close();
   return aus;
 }
@@ -246,14 +249,14 @@ function bild(laeufe) {   // laeufe : mesures d'UN écran sur n passages
   if (letzter.dom) { b.dom_noeuds = verdichten(l, ["dom", "noeuds"]); b.dom_max_enfants = verdichten(l, ["dom", "max_enfants"]); b.dom_tr = verdichten(l, ["dom", "tr"]); b.dom_parent = letzter.dom.parent; b.actif = letzter.dom.an; b.chemin = letzter.dom.pfad; }
   if (l.some((x) => x.frappe)) { const f = l.filter((x) => x.frappe); b.frappe = { champ: f[0].frappe.champ }; for (const k of ["calme", "commits", "lt_n", "lt_somme", "lt_max", "req_n"]) b.frappe[k] = verdichten(f, ["frappe", k]); }
   // premier passage = à froid dans la session (les chunks ne se rechargent pas ensuite) : la liste vient du 1er
-  b.req_liste = l[0].req.liste.slice(0, 60); b.chunks = (l[0].chunks || []).slice(0, 40);
+  b.req_liste = l[0].req.liste.slice(0, 60); if (l[0].req.urls) b.req_urls = l[0].req.urls; b.chunks = (l[0].chunks || []).slice(0, 40);
   return b;
 }
 
 const browser = await chromium.launch({ executablePath: CHROME && fs.statSync(CHROME).isFile() ? CHROME : undefined, args: ["--no-sandbox", `--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
 const ergebnis = { quand: new Date().toISOString(), tete: (() => { try { return execSync("git rev-parse --short=10 HEAD").toString().trim(); } catch { return "?"; } })(),
   commande: "TZ=UTC node " + process.argv.slice(1).map((x) => path.relative(process.cwd(), x).startsWith("..") ? x : path.relative(process.cwd(), x) || x).join(" "),
-  passages: LAEUFE, cpu_390: CPU, silence_ms: STILLE, mesures: {} };
+  passages: LAEUFE, cpu_390: CPU, mitarbeiter: MA || 5, silence_ms: STILLE, mesures: {} };
 let kaputt = false;
 for (const drole of ROLLEN) for (const geraet of GERAETE) {
   const laeufe = [];
@@ -264,7 +267,7 @@ for (const drole of ROLLEN) for (const geraet of GERAETE) {
   }
   if (!laeufe.length) continue;
   const namen = [...new Set(laeufe.flatMap((l) => Object.keys(l.ansichten)))];
-  ergebnis.mesures[`${drole}@${geraet}`] = { menu: laeufe[0].menu, etranger: laeufe.reduce((a, l) => a + l.etranger, 0),
+  ergebnis.mesures[`${drole}@${geraet}`] = { menu: laeufe[0].menu, etranger: laeufe.reduce((a, l) => a + l.etranger, 0), etranger_urls: laeufe[0].etranger_urls,
     boot: { ...bild(laeufe.map((l) => ({ ...l.boot, pret: l.boot.menue }))), maske: dreier(laeufe.map((l) => l.boot.maske)), chunks_brut: dreier(laeufe.map((l) => l.boot.chunks_brut)) },
     ecrans: Object.fromEntries(namen.map((v) => [v, bild(laeufe.map((l) => l.ansichten[v]))])) };
 }
