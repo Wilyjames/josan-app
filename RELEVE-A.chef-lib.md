@@ -221,3 +221,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - revue-b @f1c278c20d (n°54). Train 31p @c074bf6fbd.
 - Actives : revue-b, q-waechter, f19.
 - 17:08Z : q-waechter bancs datés lot 2 (17, team-senden-p0 rouge dès le 25.11) routé M1/A/chef-train, cession demandée ; bancs lib cédés. 27 rouges à l heure réelle sur c074bf6fbd remontés à chef-train.
+- 17:14Z : revue-b lots 14-16 @c37184937c relu/relayé ; décision : le train régénère liens ⑦ / kontrollen ① / loi ③c après fusion (avec gate-sweep.json) ; FAUTE rechtVon-commentaire routée à A. 30 autres rouges à l heure réelle (q-waechter) remontés à chef-train.
