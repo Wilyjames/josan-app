@@ -53,12 +53,14 @@ const GZIP = new Set([".js", ".mjs", ".css", ".html", ".json", ".svg", ".webmani
 export function bauen(dist = path.resolve(arg("dist", process.env.TL_L_DIST || path.join(os.tmpdir(), "josan-tl-l-dist")))) {
   const marke = path.join(dist, ".tl-l-build.json");
   const kopf = execSync("git rev-parse HEAD", { cwd: ROOT, encoding: "utf8" }).trim();
+  // Le build se refait quand les SOURCES de l'app changent (pas à chaque commit de rapport).
+  const quelle = execSync("git rev-parse HEAD:src HEAD:public HEAD:index.html HEAD:vite.config.js HEAD:package-lock.json", { cwd: ROOT, encoding: "utf8" }).trim().split("\n").join("+");
   const da = fs.existsSync(marke) ? JSON.parse(fs.readFileSync(marke, "utf8")) : null;
-  if (!flag("neu-bauen") && da && da.kopf === kopf && da.api === API && fs.existsSync(path.join(dist, "index.html"))) return { dist, kopf };
+  if (!flag("neu-bauen") && da && da.quelle === quelle && da.api === API && fs.existsSync(path.join(dist, "index.html"))) return { dist, kopf };
   console.error(`[tl-l] vite build → ${dist} (@${kopf.slice(0, 10)})`);
   execSync(`npx vite build --outDir ${JSON.stringify(dist)} --emptyOutDir --logLevel error`, { cwd: ROOT, stdio: ["ignore", "ignore", "ignore"],
     env: { ...process.env, VITE_SUPABASE_URL_STAGING: API, VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" } });
-  fs.writeFileSync(marke, JSON.stringify({ kopf, api: API }));
+  fs.writeFileSync(marke, JSON.stringify({ kopf, quelle, api: API }));
   return { dist, kopf };
 }
 
@@ -163,12 +165,22 @@ export async function bancStarten({ rtt = Number(arg("rtt", 250)), bw = Number(a
     const fremd = []; const fehler = [];
     page.on("request", (r) => { const h = (() => { try { return new URL(r.url()).hostname; } catch { return ""; } })(); if (h && h !== APP_HOST && h !== API_HOST && !/^(data|blob|about):/.test(r.url())) fremd.push(r.url().slice(0, 120)); });
     page.on("pageerror", (e) => fehler.push(String(e.message).slice(0, 200)));
-    await page.clock.setFixedTime(new Date(JETZT));
+    // Horloge de la page : Date décalée pour que chaque chargement commence à JETZT (le temps coule ; performance.now() reste
+    // celui du navigateur — page.clock le remplacerait et fausserait les durées après un rechargement).
+    await page.addInitScript((ziel) => {
+      const R = Date; const versatz = ziel - R.now();
+      function D(...a) { if (!new.target) return new R(R.now() + versatz).toString(); return a.length ? new R(...a) : new R(R.now() + versatz); }
+      D.prototype = R.prototype; D.now = () => R.now() + versatz; D.parse = R.parse; D.UTC = R.UTC;
+      window.Date = D;
+    }, new Date(JETZT).getTime());
     // Dans la page : tâches longues, dernière mutation du DOM, commits React (crochet DevTools, présent aussi en prod).
     await page.addInitScript(() => {
       const M = (window.__tl = { lt: [], mut: 0, commits: 0, wurzeln: 0 });
       try { new PerformanceObserver((l) => { for (const e of l.getEntries()) M.lt.push({ s: Math.round(e.startTime), d: Math.round(e.duration) }); }).observe({ type: "longtask", buffered: true }); } catch { /* pas de longtask */ }
-      const beob = () => new MutationObserver(() => { M.mut = performance.now(); }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true });
+      const beob = () => new MutationObserver(() => { M.mut = performance.now();
+        if (M.form == null && document.querySelector("input[type=email]")) M.form = M.mut;      // le formulaire de connexion est là
+        if (M.nav == null && document.querySelector("nav.side-nav")) M.nav = M.mut;             // le menu est là
+      }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true });
       if (document.documentElement) beob(); else document.addEventListener("readystatechange", beob, { once: true });
       if (!window.__REACT_DEVTOOLS_GLOBAL_HOOK__) window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = { supportsFiber: true, renderers: new Map(), inject() { M.wurzeln++; return M.wurzeln; },
         onCommitFiberRoot() { M.commits++; }, onCommitFiberUnmount() {}, onPostCommitFiberRoot() {}, checkDCE() {} };
@@ -198,7 +210,7 @@ export async function bancStarten({ rtt = Number(arg("rtt", 250)), bw = Number(a
   const ressourcen = (page, ab) => page.evaluate((ab) => performance.getEntriesByType("resource").filter((e) => e.startTime >= ab - 1).map((e) => ({
     name: e.name, s: Math.round(e.startTime), e: Math.round(e.responseEnd), transfert: e.transferSize, code: e.encodedBodySize, brut: e.decodedBodySize, art: e.initiatorType })), ab).catch(() => []);
 
-  const zustand = (page) => page.evaluate(() => ({ jetzt: performance.now(), commits: window.__tl.commits, lt: window.__tl.lt.slice(), knoten: document.getElementsByTagName("*").length,
+  const zustand = (page) => page.evaluate(() => ({ jetzt: performance.now(), commits: window.__tl.commits, form: window.__tl.form ?? null, nav: window.__tl.nav ?? null, lt: window.__tl.lt.slice(), knoten: document.getElementsByTagName("*").length,
     breit: document.documentElement.scrollWidth, sicht: document.documentElement.clientWidth }));
 
   async function schliessen() { await browser.close().catch(() => {}); wss.close(); await new Promise((r) => appServer.close(r)); apiServer.closeAllConnections?.(); await new Promise((r) => apiServer.close(r)); await db.close().catch(() => {}); }
