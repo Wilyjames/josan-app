@@ -98,11 +98,11 @@ describe("EXT-19 · le client face à la Notbremse", () => {
 
   it("② sEntfernen retire exactement les ids nommés ; la porte passe juste après", async () => {
     await serverSetzen(docs(0, 8));
-    let liste = await S.sGet(KEY, []);
+    await S.sGet(KEY, []);   // la lecture d'avant le retrait (elle pose la base lue), son résultat ne sert pas
     const r = await S.sEntfernen(KEY, ["dok-2", "dok-5", "gibt-es-nicht"]);
     expect(r).toMatchObject({ ok: true });
     expect((await zeile()).liste.map((d) => d.id)).toEqual(docs(0, 8).map((d) => d.id).filter((i) => i !== "dok-2" && i !== "dok-5"));
-    liste = await S.sGet(KEY, []);
+    const liste = await S.sGet(KEY, []);
     const neu = dok(3, { zustand: "gesendet" });
     await S.sSet(KEY, liste.map((d) => (d.id === neu.id ? neu : d)), { dok: neu });
     expect((await zeile()).liste.find((d) => d.id === "dok-3").zustand).toBe("gesendet");

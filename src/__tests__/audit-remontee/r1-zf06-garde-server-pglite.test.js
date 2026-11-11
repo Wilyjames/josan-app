@@ -96,7 +96,7 @@ describe("ZF-06 verdict · l'Einsatzleitung efface une rangée, state:ist suit a
       await serverSetzen({ [K_MA]: { von: "07:00", bis: "19:00", st: "ok", ts: "t" }, [K_ANDERER]: { von: "07:00", bis: "13:00", st: "ok", ts: "t", ...extra } });
       await planSetzen(NACH_LOESCHUNG);   // v3 : le plan d'abord (l'App attend l'écriture de la semaine)
       ls.clear(); online(true);
-      const S = await tab();
+      await tab();
       const { zeileEinsatzSpeicherNachziehen } = await import("../../lib/zeileEinsatzNachziehen.js");
       const r = await zeileEinsatzSpeicherNachziehen(WT, 0, 0, { planWarten: async () => {} });
       const wert = await serverWert();

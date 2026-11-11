@@ -98,7 +98,7 @@ describe("ZF-02 · Ist hors ligne d'un MA, puis rejeu", () => {
 
   it("① une case écrite par l'Einsatzleitung pendant la coupure survit au rejeu", async () => {
     await serverSetzen({});
-    const { r, S2: S2x } = await maOffline(() => serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "2026-11-03T16:00:00Z" } }));
+    const { S2: S2x } = await maOffline(() => serverSetzen({ [K_ANDERER]: { von: "07:00", bis: "15:00", st: "ok", ts: "2026-11-03T16:00:00Z" } }));
     const wert = await serverWert();
     expect(S2x.papierkorbListen()[KEY] || []).toEqual([]);   // avant le train 23 : la saisie du MA partait au Papierkorb, « keine Berechtigung »
     expect(wert[K_ANDERER] && wert[K_ANDERER].von).toBe("07:00");
