@@ -521,7 +521,7 @@ const _roh = {
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
-    if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben");
+    if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben"); if (f.verworfen) throw new Error(tt("Fall verworfen")); if (f.status === "geklärt") throw new Error("Inzwischen entschieden (Status: geklärt) — bitte neu laden");   // PR-gf-c-09 (11.11) : un cas décidé ne retombe pas en « Frage gesendet » depuis un écran périmé
     // ============================================================
     //  24.10.2026 · GATE SWEEP ① — LA MÊME QUESTION REJOUÉE RÉÉCRIVAIT SON
     //  HEURE. L'id déterministe de la cloche (plus bas) empêchait le second
@@ -609,7 +609,7 @@ const _roh = {
     // fichier (« Der Fall ist bereits verworfen », « … ist nicht verworfen »)
     // disent autre chose. Inventer une phrase neuve qui redit ce qu'une clef
     // traduite dit déjà serait une dette inutile.
-    if (f.verworfen) throw new Error(tt("Fall verworfen"));
+    if (f.verworfen) throw new Error(tt("Fall verworfen")); if (f.status === "geklärt" && f.entscheidung === clean(entscheidung)) return f;   // PR-lohn-c-03 / PR-gf-c-09 (11.11) : le même « geklärt » rejoué n'écrit pas deux fois
     const neu = { ...f, entscheidung: clean(entscheidung),
       geklaertVon: akteur || "Lohn", geklaertTs: new Date().toISOString(),
       status: "geklärt" };
@@ -699,7 +699,7 @@ const _roh = {
   //  verrou du mois clos, la même ligne de Verlauf et la même cloche que la
   //  reprise de Freigabe juste au-dessus.
   // ============================================================
-  async fallVerwerfen(id, grund, akteur, rolle = null, schreibRechte = null) {
+  async fallVerwerfen(id, grund, akteur, rolle = null, schreibRechte = null, erwartet = null) {
     const rf = await rolleFehler(rolle, schreibRechte, "lohnklaerung.fallVerwerfen");
     if (rf) throw new Error(rf);
     if (!clean(grund)) throw new Error(tt("Grund ist Pflicht"));
@@ -707,7 +707,7 @@ const _roh = {
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.verworfen) throw new Error(tt("Der Fall ist bereits verworfen"));
-    if (f.status === FREI) throw new Error(tt("Bereits für Lohn freigegeben"));
+    if (f.status === FREI) throw new Error(tt("Bereits für Lohn freigegeben")); if (erwartet != null && f.status !== erwartet) throw new Error("Der Fall wurde inzwischen bearbeitet (Status: " + f.status + ") — bitte neu laden");   // PR-lohn-c-04 (11.11) : l'écran dit le statut qu'il a vu ; écarter un cas « geklärt » reste permis quand on le voit (S166-7)
     const mv = await monatVerriegelt(f.monat);
     if (mv) throw new Error(mv);
     const jetzt = new Date().toISOString();
