@@ -63,7 +63,7 @@ describe("HOTFIX-FLOTTE · besoin de la semaine et de la suivante", () => {
     expect(jetzt.kw).toBe("2026-W46");
     expect(naechste.kw).toBe("2026-W47");
     const b = jetzt.baustellen[0];
-    expect(b).toMatchObject({ baustelle: "BS Süd", personen: 2, naechte: 8, betten: 2 });
+    expect(b).toMatchObject({ baustelle: "BS Süd", adresse: "Hauptstr. 1, 12345 Musterstadt", personen: 2, naechte: 8, betten: 2 });
     expect(b.gedeckt + b.offen + b.pruefen).toBe(2);
     expect(naechste.baustellen).toEqual([]);
   });
@@ -106,6 +106,7 @@ describe("HOTFIX-FLOTTE · les écrans (lecture seule)", () => {
     expect(html).toContain('data-kw="2026-W46"');
     expect(html).toContain('data-kw="2026-W47"');
     expect(html).toContain("<td>BS Süd</td><td>2</td><td>8</td><td>2</td>");
+    expect(html).toContain('data-anker="unterkunft.wochenbedarf.umkreis"');
     expect(html).not.toMatch(/NaN|undefined/);
   });
 });

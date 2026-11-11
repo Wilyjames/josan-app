@@ -8,7 +8,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { csvDownload } from "../../../lib/export/datev.js";
-import { unterkunftNaechte, gruppieren, prognoseGegenIst, wochenBedarf, buchhaltungCsv, prognoseCsv, BUCHHALTUNG_ACHSEN } from "../buchhaltung.js";
+import { unterkunftNaechte, gruppieren, prognoseGegenIst, wochenBedarf, buchhaltungCsv, prognoseCsv, BUCHHALTUNG_ACHSEN, radiusSuchLink } from "../buchhaltung.js";
 
 const euro = (x) => (x == null ? "—" : `${(+x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`);
 const monatsEnde = (m) => { const [j, mo] = m.split("-").map(Number); return `${m}-${String(new Date(Date.UTC(j, mo, 0)).getUTCDate()).padStart(2, "0")}`; };
@@ -24,10 +24,10 @@ export function WochenBedarfTafel({ weeks = [], unterkuenfte = [], mitarbeiter =
           <b>{w.label}</b> · {w.summe.personen} {tt("Personen")} · {w.summe.naechte} {tt("Nächte")} · {w.summe.betten} {tt("Betten")}
           {w.summe.offen > 0 && <> · <span className="warn">{w.summe.offen} {tt("offen")}</span></>}
           {w.baustellen.length === 0 ? <div className="hint">{tt("Kein Bedarf im Plan.")}</div> :
-            <table className="tbl"><thead><tr><th>{tt("Baustelle")}</th><th>{tt("Personen")}</th><th>{tt("Nächte")}</th><th>{tt("Betten")}</th><th>{tt("gedeckt")}</th><th>{tt("offen")}</th><th>{tt("Status")}</th></tr></thead>
+            <table className="tbl"><thead><tr><th>{tt("Baustelle")}</th><th>{tt("Personen")}</th><th>{tt("Nächte")}</th><th>{tt("Betten")}</th><th>{tt("gedeckt")}</th><th>{tt("offen")}</th><th>{tt("Status")}</th><th>{tt("Suche")}</th></tr></thead>
               <tbody>{w.baustellen.map((b) => (
                 <tr key={b.baustelle} data-status={b.status}><td>{b.baustelle}</td><td>{b.personen}</td><td>{b.naechte}</td><td>{b.betten}</td>
-                  <td>{b.gedeckt}</td><td>{b.offen + b.pruefen}</td><td>{b.status === "gedeckt" ? tt("gedeckt") : tt("offen")}</td></tr>))}</tbody></table>}
+                  <td>{b.gedeckt}</td><td>{b.offen + b.pruefen}</td><td>{b.status === "gedeckt" ? tt("gedeckt") : tt("offen")}</td><td>{b.adresse && b.status !== "gedeckt" ? <a href={radiusSuchLink(b.adresse, 30)} target="_blank" rel="noreferrer" data-anker="unterkunft.wochenbedarf.umkreis">{tt("Umkreis 30 km")}</a> : "—"}</td></tr>))}</tbody></table>}
         </div>))}
     </div>
   );

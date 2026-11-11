@@ -154,14 +154,14 @@ export function wochenBedarf({ kw, weeks = [], unterkuenfte = [], mitarbeiter = 
     const je = new Map();
     for (const p of bed.personen) {
       if (p.status === "ohne_bedarf") continue;
-      const b = je.get(p.baustelle) || { baustelle: p.baustelle, personen: 0, naechte: 0, proNacht: new Map(),
+      const b = je.get(p.baustelle) || { baustelle: p.baustelle, adresse: p.baustellenAdresse || "", personen: 0, naechte: 0, proNacht: new Map(),
         gedeckt: 0, offen: 0, pruefen: 0 };
       b.personen += 1; b.naechte += p.naechte;
       for (const t of p.tage) b.proNacht.set(t, (b.proNacht.get(t) || 0) + 1);
       if (p.status === "versorgt") b.gedeckt += 1; else if (p.status === "pruefen") b.pruefen += 1; else b.offen += 1;
       je.set(p.baustelle, b);
     }
-    const baustellen = [...je.values()].map((b) => ({ baustelle: b.baustelle, personen: b.personen, naechte: b.naechte,
+    const baustellen = [...je.values()].map((b) => ({ baustelle: b.baustelle, adresse: b.adresse, personen: b.personen, naechte: b.naechte,
       betten: Math.max(0, ...b.proNacht.values()), gedeckt: b.gedeckt, offen: b.offen, pruefen: b.pruefen,
       status: b.offen ? "offen" : b.pruefen ? "pruefen" : "gedeckt" }))
       .sort((a, b) => a.baustelle.localeCompare(b.baustelle, "de"));
