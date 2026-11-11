@@ -939,3 +939,51 @@ Le bus ne modifie pas un message envoyé : j'ai donc **régénéré les sept cor
 
 ## POINT D'ARRÊT (11.11 11:42Z)
 Branche propre, poussée. **Douze règles**, huit outils. La file du 32 est rendue (§34, …egh2 → A.t32). Les quatre contaminés attendent leur tête neuve ; sept porteurs doivent les codes nus de leurs lecteurs ; c-lohn1 doit ses deux runbooks d'interrupteur.
+
+# 36. LE 31 EST EN PROD — base du 32 = `d39850566f`, et le 32 est le train des MIGRATIONS (11.11 11:46Z)
+
+Ordre du chef (de Wilfrid, via A) : **le 32 est le train des migrations**, et la base n'est plus la candidate mais **`origin/coord/train-ecrans-5 @d39850566f`** = `40295b7045` + « manifeste de prod relu après la pose de 309000, 310000, 400200, 410000, **421000** ». Tout remesuré contre elle. Rendu **…rabv** → A.t32, copie **…nso1** → chef ; corps dans `rendus-a-file/file-32-migrations-contre-d39850566f.md`.
+
+## Les treize wagons à migration
+**PROPRES (dix)** : `s-chantier 8a14bcb133` (421100–**421600**) · `s-paie 470d4b2e21` (420000–**420400**) · `s-droits 6238799d6c` (424000–424300) · `s-flotte 58d0048529` (422000–422300) · `s-edge a68bd715a1` (427000/427100) · **`lot J 6694c0ac46`** (109000/109100, **0 derrière**) · **`lot L 730ac9c265`** (**dix-huit** : 111000–111970 + 419500, **0 derrière**) · `lot K cbbb445b38` (aucune) · `q-waechter a371baaf53` (**400100**, AUS `berliner_tag`) · `l-supakv 161e2ee6ec` (**400300**).
+**Trois avec deux conflits, et c'est le même motif qu'l-woche** : `s-komm e0ea2b1c4c` (treize 423*), `s-index 73b251375f` (425000–**425300**), `s-realtime 75f173ee5a` (426000/**426200**, 426100 écartée) — leurs seuls conflits sont les `modify/delete` de **leur propre `RAPPORT-*.md`**, supprimé par **leur** revert. Voie : défaire le revert, puis fondre.
+
+### Trois écarts avec ce que le chef m'a annoncé, rendus tels quels
+1. **s-chantier** : annoncé `421100–421500`, j'en lis **six** dont **`421600`** (mois fermé du logement, AUS). Oubli ou mise à l'écart : à dire.
+2. **s-paie** : annoncé `420100–420300` **+ 420500**. La tête `470d4b2e21` porte `420000`–`420400` et **pas 420500** : le wagon 5 a une autre tête, qu'on ne m'a pas donnée.
+3. **`420400` ne monte jamais seul** (lot-c ④, lot-f ②, rouges) — et **lot-c est par ailleurs à rebaser**.
+
+## Contamination : test passé sur **61 têtes**, toujours les **mêmes quatre**
+`rev-chat n°4` · `rev-statistik n°5` · `lot-c` · `rev-dispoteam`. **Les quinze wagons neufs sont propres** (lot J, lot L, lot K, q-waechter, l-revue-c, c-zeit w2/w3/w4, compléments rev-verlauf et rev-dokumentation, l-revue-b lots 3 et 4, u-app2 neuf, u-styles neuf). Consigne du chef : chacun des quatre fusionne **`d39850566f`** et rend une tête neuve.
+
+## 37. Treizième règle — **un wagon sorti qui fusionne le train récupère son propre revert**
+
+Le chef a demandé de vérifier, pour chaque tête neuve de wagon sorti, que **son diff est encore présent** : fusionner le 31 ramène le revert, donc le travail peut disparaître **sans un conflit**. Vérifié par le contenu :
+
+| wagon | ancienne tête | tête neuve | fichiers ajoutés retrouvés |
+|---|---|---|---|
+| u-app2 | `4f40f5414e` | `98ab0b4dcf` | **51/51** |
+| l-woche | `0fe9295e0b` | `c57aaf068d` | **5/5** |
+| s-realtime | `0f0abbcc77` | `75f173ee5a` | **5/5** |
+| s-index | `c73efe93d0` | `73b251375f` | **10/10** |
+| s-komm | `32b85295b7` | `e0ea2b1c4c` | **25/25** |
+| rev-ln | `26d9fa1e88` | `57a0da56da` | **37/37** |
+
+**Aucun revert silencieux.** Et comme ce test ne voit que les **ajouts**, je l'ai complété là où le diff est une **modification** : sur `98ab0b4dcf`, `App.jsx` porte bien **deux** occurrences d'`ESC` (l.3601 et l.21935), comme sur `4f40f5414e` — le diff est réappliqué.
+
+### Et u-app2 a corrigé la sonde — exactement comme prescrit
+Son banc `mq2-urlaub-escape.test.js` dit maintenant, à la ligne 29 :
+
+    const a = APP.indexOf("function AntragModal("); expect(imModal(APP.slice(0, a) + APP.slice(a).replace(ESC, ""))).toBe(false);
+
+C'est **mot pour mot** la correction de mon verdict (§22). **Vérifié en lecture statique sur son arbre** : ① vrai, **③ false** comme attendu, `App.jsx` à **22520** lignes, deux occurrences d'`ESC`. Le code n'a pas été touché — c'était bien la sonde qui visait la mauvaise copie. `u-app2 98ab0b4dcf` : **0 derrière / 3 devant, PROPRE**, 53 fichiers. `u-styles neuf 67b35a848d` : **0/4, PROPRE**, 9 fichiers.
+
+## 38. `63286234f1` est **en prod**, et je ne lève pas l'interdiction moi-même
+Mon outil marquait `lot J` d'un `INTERDIT-63286234f1`. **Vérifié : ce commit est ancêtre de `coord/train-ecrans-5`, contenu présent — il est en prod.** lot J ne le porte que parce qu'il a fusionné la base, et le marqueur se déclenche désormais sur **tout** wagon qui le fait (u-app2 neuf et u-styles neuf l'ont déjà).
+
+**Le risque est contenu**, vérifié dans la base de prod : `20261111400200_stammdaten_schreiben_ohne_plan.sql` dit « hinter dem Schalter `read_from["stammdaten.schreiben_ohne_plan"]`, **Standard AUS** » ; `app_state_stammdaten_ohne_plan_an()` est vrai **seulement** pour la valeur « ein » ; « Schalter AUS : dieselben Gruppen wie vorher, **in jeder Stellung** ». **Runbook présent** (`docs/schalter/stammdaten-schreiben-ohne-plan.md`), **banc présent** (`u-roles-1111/stamm-ohne-plan-server-pglite.test.js`, 16 rôles × toutes les clés), et sous **EIN** exactement **un** profil perd de l'écriture — l'Einsatzleitung (`stamm`, `mitarbeiter`), écrit noir sur blanc. **§5 est respecté.**
+
+**Je ne lève pas de moi-même une interdiction que j'ai reçue.** Je constate qu'elle est factuellement dépassée, je l'écris, et je **documente** le marqueur dans `lot.sh` pour qu'il informe au lieu d'alarmer (`INTERDIT-63286234f1-en-prod-depuis-d39850566f`). Au chef de dire s'il doit disparaître.
+
+## POINT D'ARRÊT (11.11 11:48Z)
+Branche propre, poussée. **Treize règles**, huit outils, tous paramétrés par la base. Wagons à migration rendus à A.t32. Reste : les wagons neufs non encore mesurés (l-revue-b lots 3 et 4, l-revue-c, c-zeit w2/w3/w4, compléments rev-verlauf et rev-dokumentation), puis les bancs lecteurs au fil de l'eau vers A.t32.

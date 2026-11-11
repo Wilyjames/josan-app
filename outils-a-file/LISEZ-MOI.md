@@ -70,3 +70,9 @@ Les accents graves en guillemets **doubles** sont une substitution de commande �
 un `printf`. Le premier envoi des sept demandes de bancs lecteurs est parti **illisible, avec des
 chiffres faux**, et il a fallu renvoyer les sept. **Tout texte destiné au bus se génère avec un
 outil qui ne passe pas par le shell** (python, ou un heredoc quoté `<<'FIN'`).
+
+## 13. Un wagon sorti qui fusionne le train récupère SON PROPRE revert
+Son travail peut disparaître de sa branche **sans aucun conflit**. Pour chaque tête neuve d'un
+wagon sorti, vérifier **par le contenu** que son diff est encore là : fichiers ajoutés retrouvés,
+et — là où le diff est une **modification** — une marque caractéristique du diff lui-même
+(pour u-app2 : les **deux** occurrences d'ESC dans App.jsx).

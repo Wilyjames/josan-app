@@ -57,6 +57,20 @@ lot-c:13ea8ecf1a
 lot-g:eb8976231b
 rev-dispoteam:a8927acd0e
 rev-mateam-52:52c897589
+lot-J:6694c0ac46
+lot-L:730ac9c265
+lot-K:cbbb445b38
+q-waechter:a371baaf53
+l-revue-c:b225fdefa2
+c-zeit-w2:6a6d9a55da
+c-zeit-w3:712c704f6a
+c-zeit-w4:4e038fa73b
+rev-verlauf-compl:03ecb615cd
+rev-doku-compl:66aea971f6
+l-revue-b-lot3:d4cf2bc61
+l-revue-b-lot4:20c49fb43
+u-app2-neuf:98ab0b4dcf
+u-styles-neuf:67b35a848d
 """.split()]
 def git(*a):
     r = subprocess.run(["git"]+list(a), capture_output=True, text=True)
