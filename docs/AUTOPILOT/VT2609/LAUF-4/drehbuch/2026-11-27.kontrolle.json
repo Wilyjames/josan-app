@@ -3350,9 +3350,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2662)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2719)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2662",
+   "torOrt": "src/modules/kraftstoff/repository.js:2719",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -3426,7 +3426,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2916",
+     "zeile": "src/modules/kraftstoff/repository.js:2988",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3434,14 +3434,14 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2663",
+     "zeile": "src/modules/kraftstoff/repository.js:2720",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Tankbeleg bereits eingereicht",
-      "quelle": "src/modules/kraftstoff/repository.js:707"
+      "quelle": "src/modules/kraftstoff/repository.js:708"
      },
      "gelesen": "un seul Beleg eingereicht : une seule bewegung tankbeleg_differenz au konto, une seule ligne tankbeleg_eingereicht au Verlauf ; le second appel lit le statut eingereicht"
     },
@@ -3449,27 +3449,27 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:704",
+     "zeile": "src/modules/kraftstoff/repository.js:705",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte relit le Beleg : son statut n'est plus « fehlt », elle refuse ; aucune seconde différence au konto, aucun second avis",
-     "quelle": "src/modules/kraftstoff/repository.js:707"
+     "quelle": "src/modules/kraftstoff/repository.js:708"
     },
     {
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:824",
+     "zeile": "src/modules/kraftstoff/repository.js:825",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "tankbeleg_eingereicht",
-     "quelle": "src/modules/kraftstoff/repository.js:785"
+     "quelle": "src/modules/kraftstoff/repository.js:786"
     },
     {
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:810",
+     "zeile": "src/modules/kraftstoff/repository.js:811",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3508,7 +3508,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:473 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:483 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3523,9 +3523,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2662)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2719)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2662",
+   "torOrt": "src/modules/kraftstoff/repository.js:2719",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -3564,7 +3564,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2916",
+     "zeile": "src/modules/kraftstoff/repository.js:2988",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3589,7 +3589,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:473 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:483 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3614,9 +3614,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2662)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2719)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2662",
+   "torOrt": "src/modules/kraftstoff/repository.js:2719",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3636,13 +3636,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Tankbeleg bereits eingereicht",
-    "quelle": "src/modules/kraftstoff/repository.js:707",
+    "quelle": "src/modules/kraftstoff/repository.js:708",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:886"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:887"
      },
      {
       "was": "état final",
@@ -3672,16 +3672,16 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:765",
+     "zeile": "src/modules/kraftstoff/repository.js:766",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Tankbeleg bereits eingereicht",
-     "quelle": "src/modules/kraftstoff/repository.js:707",
+     "quelle": "src/modules/kraftstoff/repository.js:708",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:886"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:887"
      },
      "endzustand": "le Beleg du premier onglet (250 €) tient seul, la différence de 50 € est portée une fois au konto ; la seconde écriture, rejouée sur l'état frais, voit le statut eingereicht"
     }
@@ -3702,7 +3702,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:473 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:483 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3720,9 +3720,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2675)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2732)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2675",
+   "torOrt": "src/modules/kraftstoff/repository.js:2732",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3796,7 +3796,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2916",
+     "zeile": "src/modules/kraftstoff/repository.js:2988",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3804,7 +3804,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1369",
+     "zeile": "src/modules/kraftstoff/repository.js:1416",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3814,27 +3814,27 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1369",
+     "zeile": "src/modules/kraftstoff/repository.js:1416",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même fichier renvoyé ne duplique pas dateien (Set) ; sans montant, summe et konto restent ; avec un montant, chaque appel l'ajoute de nouveau (l.1206), aucune garde ne retient le doublon",
-     "quelle": "src/modules/kraftstoff/repository.js:1339"
+     "quelle": "src/modules/kraftstoff/repository.js:1386"
     },
     {
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1442",
+     "zeile": "src/modules/kraftstoff/repository.js:1490",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "beleg_ergaenzt",
-     "quelle": "src/modules/kraftstoff/repository.js:1397"
+     "quelle": "src/modules/kraftstoff/repository.js:1445"
     },
     {
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1448",
+     "zeile": "src/modules/kraftstoff/repository.js:1496",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3873,7 +3873,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:473 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:483 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3888,9 +3888,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2675)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2732)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2675",
+   "torOrt": "src/modules/kraftstoff/repository.js:2732",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3929,7 +3929,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2916",
+     "zeile": "src/modules/kraftstoff/repository.js:2988",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3954,7 +3954,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:473 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:483 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -3979,9 +3979,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2675)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2732)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2675",
+   "torOrt": "src/modules/kraftstoff/repository.js:2732",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId3}",
@@ -4001,7 +4001,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1434"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1482"
      },
      {
       "was": "état final",
@@ -4031,14 +4031,14 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1434",
+     "zeile": "src/modules/kraftstoff/repository.js:1482",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1434"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1482"
      },
      "endzustand": "dateien porte les trois fichiers (celui du dépôt et les deux compléments) : la seconde écriture, rejouée sur l'état frais après la collision, s'ajoute au Beleg déjà complété, rien n'est perdu"
     }
@@ -4059,7 +4059,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:473 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:483 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -10486,7 +10486,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Beschreibung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:2428"
+    "quelle": "src/modules/unterkunft/repository.js:2455"
    },
    "lesen": [
     {
@@ -10508,7 +10508,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Beschreibung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:2428",
+     "quelle": "src/modules/unterkunft/repository.js:2455",
      "erwartung": "G1 : le texte EST le motif, et il est exigé. Texte vide ou blanc : la porte JETTE « Beschreibung ist Pflicht. » avant toute écriture, donc ni Verlauf ni cloche ; l'écran demande d'ailleurs le champ en obligatoire (pflicht: true, App.jsx:19633). C'est le seul refus que cette porte sache prononcer."
     }
    ],
@@ -10618,7 +10618,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "defaut : le même problème signalé deux fois est écrit deux fois. Pas de clé déterministe (contrairement à la règle 19 de la maison, suivie par exemple par nichtPlanbarGlockeId chez verwaltung), pas de fenêtre de temps, pas de comparaison de texte. Une pression répétée du bouton remplit la cloche des trois profils.",
-     "quelle": "src/modules/unterkunft/repository.js:2147"
+     "quelle": "src/modules/unterkunft/repository.js:2174"
     },
     {
      "porte": "unterkunft.problemMelden",
@@ -10628,7 +10628,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_gemeldet",
-     "quelle": "src/modules/unterkunft/repository.js:2144"
+     "quelle": "src/modules/unterkunft/repository.js:2171"
     },
     {
      "porte": "unterkunft.problemMelden",
@@ -10915,7 +10915,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée le même jour, nachgefasstAm reprend la même valeur (heuteIso) : aucune Belegung de plus, une ligne nachfass_bestaetigt de plus",
-     "quelle": "src/modules/unterkunft/repository.js:705"
+     "quelle": "src/modules/unterkunft/repository.js:713"
     },
     {
      "porte": "unterkunftRepository.nachfassBestaetigen",
@@ -10925,7 +10925,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachfass_bestaetigt",
-     "quelle": "src/modules/unterkunft/repository.js:711"
+     "quelle": "src/modules/unterkunft/repository.js:719"
     },
     {
      "porte": "unterkunftRepository.nachfassBestaetigen",
@@ -24706,9 +24706,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2662)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2719)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2662",
+   "torOrt": "src/modules/kraftstoff/repository.js:2719",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
@@ -24758,7 +24758,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:473 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:483 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegEinreichen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« Tankbeleg fehlt ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
@@ -24776,9 +24776,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2675)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2732)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2675",
+   "torOrt": "src/modules/kraftstoff/repository.js:2732",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
@@ -24828,7 +24828,7 @@
     "anker": [
      "mitarbeiter-kraftstoff-beleg"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:473 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
+    "quelle": "ancre relevée dans le code : src/modules/kraftstoff/components/MeineAnfragen.jsx:483 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kraftstoffRepository.belegErgaenzen : ansicht « ma », chemin « Anträge › ⛽ Kraftstoff › Meine Anfragen (« ➕ Beleg nachreichen ») »"
    },
    "funktion": [
     "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg"
