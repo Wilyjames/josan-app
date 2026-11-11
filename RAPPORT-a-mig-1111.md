@@ -233,7 +233,25 @@ Ordre : celui des numéros ; durs : 104000→104100→104200, 306000→306100. A
 Tant que ces deux bancs sont rouges, la règle « banc vert avant prod » n'est pas tenue pour 306000 et 308000.
 
 ## 10. Train 31 — migrations des wagons serveur (ordre du chef, reprise 11.11 ~10:00Z) [GIT]
-**Base de la preuve : `origin/a/train-31-assemblage-1111` @8f3aed2243** (751 migrations, dernière tête au moment de la preuve). Local seulement : PGlite, aucune base lue, rien posé.
+**Base de la preuve : `origin/a/train-31-assemblage-1111`**, prouvée deux fois parce qu'elle a bougé pendant le travail : d'abord @8f3aed2243 (751 migrations, aucun des fichiers), puis **@32ea67301a (dernière tête, 11.11 ~11:20Z)**, où l'assembleur a DÉJÀ fondu 17 des fichiers — s-komm à **32b85295b7 (sans 423021 ni 423130)**, s-realtime sans 426100 — plus **421000** (s-chantier, hors de ma liste, vue en passant). Local seulement : PGlite, aucune base lue, rien posé.
+
+### 10.0 Verdicts
+VERT = posable tel quel. DOUTE = la migration est bonne ; il manque un acte d'assemblage (entrée de manifeste, banc à faire suivre). ROUGE = ne pas poser tel quel : le fichier ou l'ensemble doit changer.
+| Migration | Verdict | Raison |
+|---|---|---|
+| 305000 r28 | **VERT** | preuve ok ; manifeste juste ; bancs verts (uk-bedarf-soll 5/5 sur sa tête, uk-bedarf-server vert sur 32ea67301a) ; = 246000 : jamais 246000 |
+| 400200 u-roles n°3 | **VERT** | AUS, à l'octet ; manifeste juste ; banc 3/3 sur sa tête. La BASCULE retire l'écriture stamm/mitarbeiter à l'Einsatzleitung : décision à inscrire avant (§7 « aucun droit retiré sans décision ») |
+| 410000 t-serveur | **VERT** | additif, table fermée, portes = celles du fil ; manifeste juste ; banc vert |
+| 423000, 423010, 423030, 423100, 423110, 423200, 423300 | **DOUTE** | SQL bon, interrupteurs AUS où il faut ; manifeste absent (annexe C) |
+| 423020 + 423120 telles que fondues (s-komm @32b85295b7) | **ROUGE** | sans 423021 et 423130 : `komm-12/zitat-alle-gruppen` ③ et `sim5…` ⑨ rouges (mesuré sur 32ea67301a) ; avec elles : verts → fondre s-komm @7e3a266ba1, puis DOUTE (manifeste) |
+| 423021, 423130 | **DOUTE** | absentes de l'assemblage ; à fondre ; manifeste |
+| 423210 | **ROUGE** | S-KOMM-16 (`chat_ungelesen_tabellen` : `<>` → `is distinct from`) est SANS interrupteur et casse la parité RPC = repli client : `ext38/chat-ungelesen-tabellen` ①③ et `gpt-retest/retest-chat-bilanz` ①②③ rouges (le client `chat/repository.js:880` `.neq("autor_id", uid)` écarte toujours les messages sans auteur ; le script de retest staging dirait ROUGE pour 12 rôles). Les 3 gardes (13–15, AUS) sont bonnes. Correction : retirer le bloc S-KOMM-16 de 423210 (posée nulle part) OU livrer dans le même wagon le client + les deux bancs |
+| 425000 | **DOUTE** | manifeste ; pose = verrou d'écriture d'`app_state` le temps de l'index |
+| 425100 | **DOUTE** | parité prouvée 22/22 ; manifeste ; `sim5…` ② rouge : le banc fige « 1 policy en InitPlan casté », il y en a 9 → à réécrire par s-index, aussi strict ; staging : n = 22 (10.4) |
+| 425200 | **DOUTE** | identique au corps de `papierkorb_darf_lesen` ; manifeste |
+| 426000 | **ROUGE** | déclencheur BEFORE UPDATE neuf sur `app_state` SANS réalignement de la sonde : en prod `dokumente_probe_paritaet()` nommerait `trg_99z_app_state_stempel` dans `fehlt` ; banc `lauf4/wache-sonden-t26` ③ rouge. Correction (prouvée localement : t26, w4, m2-s-realtime 26/26 verts) : ajouter en fin de fichier le bloc `do $probe$ … perform public.dokumente_probe_wachen_angleichen() … $probe$;` de 20261108250600 ; + manifeste (avec `trigger:dokumente_wache_probe.probe_trg_99z_app_state_stempel`). Avant la BASCULE « server » : jouer en staging le chemin direct des dokumente (`dokumente_direkt_bereit` compare `am` à `app_state.updated_at`) |
+| 426100 | **DOUTE** | absente de l'assemblage (s-realtime @a7f4ce1a63) ; manifeste |
+| 421000 s-chantier (hors liste, relue en survol) | **DOUTE** | AUS, preuve ok, idempotente ; manifeste absent (5 entrées, annexe C) |
 
 ### 10.1 Inventaire, têtes, collisions
 | Wagon | Tête demandée | Tête lue à 10:00Z | Fichiers |
@@ -241,16 +259,16 @@ Tant que ces deux bancs sont rouges, la règle « banc vert avant prod » n'est 
 | r28 `a/rev-unterkunft-1111` | 37d6294bc6 | 7340032ea0 (WIP « bancs rouges voulus » : NE PAS prendre) | 305000 |
 | u-roles n°3 `a/u-roles-2-1111` | 2a9a2a0457 | 545f9c16bd (même blob) | 400200 |
 | t-serveur `m1/t-serveur-1111` | 8c3f446bb9 | 8c3f446bb9 | 410000 |
-| s-komm `m2/s-komm-1111` | 32b85295b7 (10) | **7e3a266ba1 (12 : + 423021, + 423130)** | 423000…423300 |
+| s-komm `m2/s-komm-1111` | 32b85295b7 (10) — **fondue telle quelle dans 32ea67301a** | **7e3a266ba1 (12 : + 423021, + 423130)** | 423000…423300 |
 | s-index `m2/s-index-1111` | c73efe93d0 | 28a83961ad, puis e61e5746f7 (+ **425300**, hors de ce dossier) | 425000, 425100, 425200 |
 | s-realtime `m2/s-realtime-1111` | 0f0abbcc77 (1) | a7f4ce1a63 (2 : + **426100**) | 426000 (+ 426100) |
 
 - Fichiers communs aux deux têtes : **blobs identiques** (16/16). Aucun fichier modifié ni retiré dans `supabase/migrations` par ces wagons.
-- **Collisions : 0.** Sur les 2 228 branches de `origin` : chacun des 20 numéros a un seul nom de fichier et un seul blob. Aucun n'est déjà dans l'assemblage.
+- **Collisions : 0.** Sur les 2 228 branches de `origin` : chacun des 20 numéros a un seul nom de fichier et un seul blob. À 8f3aed2243 aucun n'y était ; à 32ea67301a, 17 y sont (mêmes blobs).
 - **246000 = 305000** : `git diff` entre `a/mod-unterkunft-1111:…246000…` et `37d6294bc6:…305000…` est VIDE (même contenu, renuméroté). `a/mod-unterkunft-1111` est ancêtre de `a/rev-unterkunft-1111`, qui a retiré 246000. 246000 n'est ni dans l'assemblage ni dans l'`ausstehend`. Règle : **on pose 305000, jamais 246000 ; jamais `a/mod-unterkunft-1111` seule.**
 
-### 10.2 Preuve PGlite (script : annexe A ; sur 8f3aed2243, dans l'ordre des numéros, 20 fichiers)
-**20/20 posées sans erreur ; 20/20 rejouées à l'identique (idempotentes).** Aucun DELETE, aucun TRUNCATE, aucun DROP de table ou de fonction. Seuls `drop trigger if exists` avant leur `create trigger` (423210 ×3, 426000 ×1). Aucune ligne de `role_permissions` ajoutée ni retirée ; aucun GRANT de table à `authenticated`/`anon`.
+### 10.2 Preuve PGlite (script : annexe A ; dans l'ordre des numéros)
+Sur 8f3aed2243 : **20/20 posées sans erreur, 20/20 rejouées à l'identique.** Sur 32ea67301a (les 18 fondus retirés de la base puis reposés, + 423021, 423130, 426100) : **21/21 posées, 21/21 idempotentes, mêmes diffs** ; 425100 y réécrit toujours 22 policies. Aucun DELETE, aucun TRUNCATE, aucun DROP de table ou de fonction. Seuls `drop trigger if exists` avant leur `create trigger` (423210 ×3, 426000 ×1). Aucune ligne de `role_permissions` ajoutée ni retirée ; aucun GRANT de table à `authenticated`/`anon`.
 
 ### 10.3 Par migration : ce qui AGIT à la pose, droits, interrupteur, retour
 | Migration | Agit à la pose | Droits / réduction | Interrupteur | Retour arrière |
@@ -279,7 +297,7 @@ Tant que ces deux bancs sont rouges, la règle « banc vert avant prod » n'est 
 À savoir pour les fiches d'interrupteur : trois valeurs différentes — `"ein"` (400200), `"an"` (`komm_schalter_an`, 423xxx), `"server"` (426000).
 
 ### 10.4 425100 : les 22 policies, et ce que staging doit relever
-La migration est **dynamique** : elle relit `pg_policies` de la base où on la pose et réécrit tout appel NU (sans `SELECT`) de 5 fonctions STABLE sans argument de ligne — `auth.uid()`, `authorize('…')`, `eigene_mitarbeiter_id()`, `eigene_meldungs_kanaele()`, `c15_e22_14_zu()` (STABLE vérifié dans PGlite) — en sous-select scalaire. Sur 8f3aed2243 + 423xxx : **22 exactement** :
+La migration est **dynamique** : elle relit `pg_policies` de la base où on la pose et réécrit tout appel NU (sans `SELECT`) de 5 fonctions STABLE sans argument de ligne — `auth.uid()`, `authorize('…')`, `eigene_mitarbeiter_id()`, `eigene_meldungs_kanaele()`, `c15_e22_14_zu()` (STABLE vérifié dans PGlite) — en sous-select scalaire. Sur 8f3aed2243 + 423xxx, et sur 32ea67301a : **22 exactement** :
 1–2. `divergenz_marken.audit_b_nur_dispo`, `ln_ablehnungsgruende.audit_b_nur_dispo` (c15_e22_14_zu)
 3–8. `c15_e22_14_nur_dispo` sur `ansicht_rechte`, `anzeige_standard`, `plan_spalten_rechte`, `profilbilder`, `statistik_wirtschaftsregeln`, `verlauf_domaene_recht` (c15_e22_14_zu)
 9. `app_config.audit_e4_app_config_weissliste` (c15_e22_14_zu)
@@ -302,23 +320,22 @@ Ordre des numéros, avec ces contraintes dures : **423030 avant 423110, 423120, 
 
 ### 10.6 Manifeste `supabase/baseline/manifest-abweichungen.json` (`ausstehend`)
 - 305000 (1 clé), 400200 (3), 410000 (35) : **présentes et justes** — `w2/m02-manifest-rekonstruktion-pglite` ne relève aucun écart pour elles.
-- **s-komm, s-index, s-realtime : AUCUNE entrée.** Avec les 20 fichiers, m02 relève **62 écarts** non nommés (s-komm 31, s-index 24 dont 23 policies, s-realtime 7). Le bloc exact (65 lignes : une clé redéfinie par deux migrations est inscrite sous les deux) est en **annexe C** ; avec lui, m02 est **vert**. À ajouter par l'assembleur (ou les propriétaires) avant le banc vert.
+- **s-komm, s-index, s-realtime : AUCUNE entrée.** Avec les 20 fichiers, m02 relève **62 écarts** non nommés (s-komm 31, s-index 24 dont 23 policies, s-realtime 7). Sur 32ea67301a + 423021/423130/426100 : **67 écarts** (les 62 + 5 de 421000). Le bloc exact (70 lignes : une clé redéfinie par deux migrations est inscrite sous les deux) est en **annexe C** ; avec lui, m02 est **vert** (mesuré). Avec le correctif de 426000, ajouter sous 20261111426000 : `trigger:dokumente_wache_probe.probe_trg_99z_app_state_stempel`. À ajouter par l'assembleur (ou les propriétaires) avant le banc vert.
 
 ### 10.7 Bancs (local, PGlite)
 - Sur 8f3aed2243 + 20 fichiers + annexe C : les 15 bancs PGlite des wagons + m02 → **14 fichiers verts** ; 2 rouges qui importent le code CLIENT du wagon (`mod-unterkunft-1111/uk-bedarf-soll-ohne-doppel` : `glocken.js` ; `u-roles-1111/stamm-ohne-plan-server` : `setRollenSchalter` de `roles.js`) → joués sur leurs têtes : **37d6294bc6 5/5 vert, 2a9a2a0457 3/3 vert**.
 - `sim5-abw-notifications-rls-je-zeile-pglite` ② « seule la cloche porte l'InitPlan casté » : **ROUGE par 425100** (vert sans elle). Le banc fige l'ancien texte (1 policy) ; 425100 en met 9 sous la même forme, parité prouvée. Banc à réécrire par le propriétaire (s-index), aussi strict : la liste exacte des 9.
-- Bancs de l'assemblage qui citent un objet touché (98 fichiers), avec / sans les 20 : EN COURS (point intermédiaire).
+- Bancs de l'assemblage qui citent un objet touché (98 fichiers, 1 609 tests) sur 8f3aed2243 : **sans les 20 : 98/98 verts ; avec : 14 rouges, tous neufs** (ext38 ①③, gpt-retest ①②③, wache-sonden-t26 ③, uk-bedarf-server ①④, glocke-meldungen-paritaet ①④⑤, sim5 ②, w4-reihenfolge).
+- Rejoués sur **32ea67301a telle quelle** (9 fichiers : m02, komm-12/zitat-alle-gruppen, sim5, ext38, gpt-retest, wache-t26, uk-bedarf-server, glocke-meldungen-paritaet, w4) : **code 1 — 10 rouges** : m02 (63 écarts), komm-12 ③, sim5 ②⑨, ext38 ①③, gpt-retest ①②③, wache-t26 ③. uk-bedarf-server, glocke-meldungen-paritaet et w4 y sont VERTS (client r28 et NACH_32 fondus).
+- Même tête **+ 423021, 423130, 426100** : 8 rouges ; komm-12 ③ et sim5 ⑨ LEVÉS. Restent : ext38 ①③ + gpt-retest ①②③ (423210), sim5 ② (425100), wache-t26 ③ (426000), m02 (manifeste).
+- + annexe C : m02 **vert**. + correctif sonde de 426000 : wache-t26, w4, m2-s-realtime **26/26 verts**.
 
-## POINT D'ARRÊT (relève, 11.11 ~08:40Z)
-- **Relu et rendu à A.chef-train** : §1–§4 les 6 du train 30 (candidate 2a8b95bc09) ; §5–§8 les 39 des branches `a/*` ; §9 les 10 du train 31 sur l'assemblage 8429f3f0c2 (104000, 104100, 104200, 301000, 303000, 306000, 306100, 308000, 309000, 310000). **Le dossier du train 31 est COMPLET** : verdicts, preuve PGlite, bancs joués.
-- **Ce qui reste** :
-  1. Train 31 : deux bancs ROUGES RÉELS à faire corriger avant « banc vert » — `w2/fuehrerschein-setzen-pglite.test.js` ⑥ (308000 ajoute geschaeftsfuehrung : propriétaire rev-fuhrpark) et `w4/w4-reihenfolge-31-32-pglite.test.js` (inscrire 20261111306000 dans NACH_32 : assembleur). Puis rejouer les bancs du §9.
-  2. La branche `a/train-31-assemblage-1111` bouge : refaire `git diff --name-only --diff-filter=A 2a8b95bc09 <tête> -- supabase/migrations` et rejouer la preuve (annexe A) sur la tête finale ; relire tout fichier neuf.
-  3. Wagons suivants classés prêts par A.file (numéros à recevoir du chef) : même dossier.
-  4. Doutes ouverts du §6 (staging [DIT] des 6 ; durée de 106200 ; lot L 111000–111400 sans interrupteur ; lot J 109100 et 109000 ; 304200 ; doublon 246000/305000).
-  5. Toute migration neuve des plages 400000 / 410000 / 420000 (0 à ce jour).
-- Je n'ai lu aucune base, posé aucune migration, lancé ni `migration-anwenden.mjs` ni `db-manifest.mjs`, modifié aucun fichier de `supabase/migrations`. 030100 : hors prod, non touchée. Aucun sous-agent lancé. Rien en cours hors de git.
-- Pour reprendre : le script de preuve est en annexe A (le scratchpad de cette session est perdu avec elle) ; un arbre du train + `node_modules` suffisent.
+## POINT D'ARRÊT (11.11 ~11:40Z) — A.mig : FINI
+- §10 fait et rendu à A.chef-train : dossier des migrations serveur du train 31, prouvé sur l'assemblage @8f3aed2243 puis @32ea67301a (dernière tête).
+- Verdicts (§10.0) : VERT 305000, 400200, 410000 · DOUTE 423000/010/021/030/100/110/130/200/300, 425000, 425100, 425200, 426100, 421000 (manifeste ; 425100 : sim5 ② à faire suivre) · ROUGE 423210 (S-KOMM-16 sans interrupteur, parité RPC/client cassée), 426000 (sonde `dokumente_wache_probe` non réalignée), s-komm fondue à 32b85295b7 (il faut 7e3a266ba1).
+- Actes qui restent, à d'autres : assembleur — fondre s-komm @7e3a266ba1 et s-realtime @a7f4ce1a63, ajouter l'annexe C ; s-komm — 423210 ; s-realtime — bloc sonde dans 426000 ; s-index — banc sim5 ②. Puis rejouer §10.7.
+- Doutes anciens toujours ouverts : §6.
+- Je n'ai lu aucune base, rien posé, lancé ni `migration-anwenden.mjs` ni `db-manifest.mjs` contre une base ; aucun fichier de `supabase/migrations` modifié dans git (le correctif de 426000 n'a été essayé que dans un arbre jetable du scratchpad). Aucun sous-agent.
 
 ## ANNEXE A — script de preuve (à lancer depuis un arbre du train, `node preuve.mjs <dossier des .sql à prouver> <sortie.txt>`)
 ```js
@@ -830,9 +847,16 @@ base: 742 migrations en 5 s
 FIN
 ```
 
-## ANNEXE C — entrées « ausstehend » manquantes (s-komm, s-index, s-realtime), à fusionner dans 
+## ANNEXE C — entrées « ausstehend » manquantes sur 32ea67301a (s-komm, s-index, s-realtime, s-chantier), à fusionner dans `ausstehend` de `supabase/baseline/manifest-abweichungen.json`
 ```json
 {
+  "20261111421000": [
+    "funktion:sakra_kanal_empfaenger_nur_an()",
+    "funktion:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
+    "koerper:sakra_kanal_empfaenger_nur_an()",
+    "koerper:sakra_kanal_hat_empfaenger(p_nachricht uuid)",
+    "policy:sakra_kanal_nachrichten.sakra_kanal_nachrichten_select"
+  ],
   "20261111423000": [
     "koerper:team_namen_lesen(p_quelle text, p_gruppe uuid)"
   ],
@@ -933,5 +957,4 @@ FIN
     "koerper:read_from_schalter_setzen(p_aenderungen jsonb)"
   ]
 }
-
 ```
