@@ -1,0 +1,390 @@
+{
+  "stand": "A.schalter, 11.11 — base origin/coord/train-ecrans-5 @90577fdbdc ; détail : docs/SCHALTER-DOSSIER-1111.md",
+  "regel_beweis": "beweis_sql rend 1 ligne, 1 colonne « wert » (texte) ; ∅ = clé absente. OK si wert = *_erwartet, sinon STOP.",
+  "entfernt": [
+    "1 berliner_tag (EIN depuis 14:50Z selon A)"
+  ],
+  "PRET": [
+    {
+      "nr": 8,
+      "schluessel": "bestaetigung:woche_ablehnung_kommend",
+      "ein_sql": "update public.app_config set value = value || '{\"bestaetigung:woche_ablehnung_kommend\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'bestaetigung:woche_ablehnung_kommend' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'bestaetigung:woche_ablehnung_kommend' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Interrupteur d'app (client, cache read_from 5 min). Change les heures de paie retenues lors d'un refus de semaine entière (les postes déjà travaillés restent) ; décision propriétaire = ordre 14:05Z. Banc r6-ganze-woche code 0."
+    },
+    {
+      "nr": 13,
+      "schluessel": "eigen_eintrag.state:fuelreq|eigen_eintrag.state:antraege|eigen_eintrag.state:sonstige_antraege",
+      "ein_sql": "update public.app_config set value = value || '{\"eigen_eintrag.state:fuelreq\":\"ein\",\"eigen_eintrag.state:antraege\":\"ein\",\"eigen_eintrag.state:sonstige_antraege\":\"ein\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from jsonb_each(value) e(k, v) where k <> 'eigen_eintrag' and k not like 'eigen_eintrag.%') where key = 'read_from';",
+      "beweis_sql": "select (select count(*) from jsonb_each_text((select value from public.app_config where key = 'read_from')) e(k, v) where k like 'eigen_eintrag.state:%' and v = 'ein')::text as wert",
+      "beweis_vorher_erwartet": "0",
+      "beweis_nachher_erwartet": "3",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche (les 3 clés ; la fiche recommande une clé après l'autre). Aucun droit. Observation 24 h : kv_lese_paritaet = 0. Pour state:antraege, l'effet complet suppose aussi schreib_zeile.antraege. Banc lot-b 75/75."
+    },
+    {
+      "nr": 14,
+      "schluessel": "eigen_zeile.state:{ist,conf2,conf,verf,anwesen,psaq,wa,durchfuehrung,msgs}",
+      "ein_sql": "update public.app_config set value = value || '{\"eigen_zeile.state:ist\":\"ein\",\"eigen_zeile.state:conf2\":\"ein\",\"eigen_zeile.state:conf\":\"ein\",\"eigen_zeile.state:verf\":\"ein\",\"eigen_zeile.state:anwesen\":\"ein\",\"eigen_zeile.state:psaq\":\"ein\",\"eigen_zeile.state:wa\":\"ein\",\"eigen_zeile.state:durchfuehrung\":\"ein\",\"eigen_zeile.state:msgs\":\"ein\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = (select coalesce(jsonb_object_agg(k, v), '{}'::jsonb) from jsonb_each(value) e(k, v) where k <> 'eigen_zeile' and k not like 'eigen_zeile.%') where key = 'read_from';",
+      "beweis_sql": "select (select count(*) from jsonb_each_text((select value from public.app_config where key = 'read_from')) e(k, v) where k like 'eigen_zeile.state:%' and v = 'ein')::text as wert",
+      "beweis_vorher_erwartet": "0",
+      "beweis_nachher_erwartet": "9",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche (les 9 clés couvertes par le banc ; ne pas utiliser la clé globale eigen_zeile). Aucun droit. Observation 24 h : kv_lese_paritaet = 0. Banc sans-collision 73/73."
+    },
+    {
+      "nr": 23,
+      "schluessel": "ln:anforderung_schliessen",
+      "ein_sql": "update public.app_config set value = value || '{\"ln:anforderung_schliessen\":\"ein\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'ln:anforderung_schliessen' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'ln:anforderung_schliessen' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "ein",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche. Interrupteur d'app : après un dépôt LN, le client répond à la plus ancienne demande ln_anfordern ouverte (best-effort). Aucun droit retiré. Banc n15 code 0."
+    },
+    {
+      "nr": 30,
+      "schluessel": "pflichten:medizin_unbewertet",
+      "ein_sql": "update public.app_config set value = value || '{\"pflichten:medizin_unbewertet\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'pflichten:medizin_unbewertet' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'pflichten:medizin_unbewertet' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Interrupteur d'app, affichage seul. Banc rev-pflichten-kopf.test.jsx code 0."
+    },
+    {
+      "nr": 31,
+      "schluessel": "pflichten:umfang0_ohne_plakette",
+      "ein_sql": "update public.app_config set value = value || '{\"pflichten:umfang0_ohne_plakette\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'pflichten:umfang0_ohne_plakette' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'pflichten:umfang0_ohne_plakette' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Interrupteur d'app, affichage seul (plus de pastille « gedeckt » à Umfang 0). Banc rev-pflichten-kopf.test.jsx code 0."
+    },
+    {
+      "nr": 33,
+      "schluessel": "projekte:marge-ohne-erloes|projekte:pdf-ohne-namen",
+      "ein_sql": "update public.app_config set value = value || '{\"projekte:marge-ohne-erloes\":\"an\",\"projekte:pdf-ohne-namen\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'projekte:marge-ohne-erloes' - 'projekte:pdf-ohne-namen' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select (value ->> 'projekte:marge-ohne-erloes') || '/' || (value ->> 'projekte:pdf-ohne-namen') from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an/an",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Deux clés d'app (P-15, P-16). Bancs code 0."
+    },
+    {
+      "nr": 39,
+      "schluessel": "team:verwalter_wirksam",
+      "ein_sql": "update public.app_config set value = value || '{\"team:verwalter_wirksam\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'team:verwalter_wirksam' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'team:verwalter_wirksam' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Serveur (komm_schalter_an). AVANT : jouer le comptage des groupes orphelins (dossier n°39) ; s'il est > 0, prévenir M2.s-komm et ne pas basculer. Banc lot1-gruppen code 0."
+    },
+    {
+      "nr": 50,
+      "schluessel": "datei_kopf",
+      "ein_sql": "update public.app_config set value = value || '{\"datei_kopf\":\"ein\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'datei_kopf' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'datei_kopf' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "ein",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche. Aucun droit. Après EIN, la fiche fait jouer en service_role select public.app_state_datei_kopf_nachziehen(null); — il ÉCRIT (rattrapage des têtes manquantes) ; puis le contrôle d'écart de la fiche (dossier n°50) doit rendre 0 ligne. Banc datei-kopf code 0."
+    }
+  ],
+  "PRET_DROITS": [
+    {
+      "nr": 5,
+      "schluessel": "komm:konto_inaktiv_zu",
+      "ein_sql": "update public.app_config set value = value || '{\"komm:konto_inaktiv_zu\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'komm:konto_inaktiv_zu' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'komm:konto_inaktiv_zu' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Les comptes désactivés perdent les cloches de leur ancien profil et le tableau d'affichage. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°5 (select count(*) from public.profiles where not aktiv)."
+    },
+    {
+      "nr": 6,
+      "schluessel": "mitteilungen:ma_schutz",
+      "ein_sql": "update public.app_config set value = value || '{\"mitteilungen:ma_schutz\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'mitteilungen:ma_schutz' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'mitteilungen:ma_schutz' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Sans mitteilungen.write : plus de modification des communications de la dispo (seul gelesen_ma). konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°6."
+    },
+    {
+      "nr": 9,
+      "schluessel": "chantier:spiegel_fest",
+      "ein_sql": "update public.app_config set value = value || '{\"chantier:spiegel_fest\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'chantier:spiegel_fest' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'chantier:spiegel_fest' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche. Plus d'écriture REST directe sur 11 miroirs du chantier (421300). Après : parcours app staging (document, archive, photo, Dokumentation). konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°9.",
+      "beweis2_sql": "select public.chantier_spiegel_fest_an()::text as wert",
+      "beweis2_nachher_erwartet": "true"
+    },
+    {
+      "nr": 15,
+      "schluessel": "c15:e42_43",
+      "ein_sql": "update public.app_state_c15_schalter set scharf = true where tuer = 'e42_43';",
+      "zurueck_sql": "update public.app_state_c15_schalter set scharf = false where tuer = 'e42_43';",
+      "beweis_sql": "select coalesce((select scharf::text from public.app_state_c15_schalter where tuer = 'e42_43'), '∅') as wert",
+      "beweis_vorher_erwartet": "false",
+      "beweis_nachher_erwartet": "true",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche (table app_state_c15_schalter, pas read_from). On ne crée plus par la table une clé app_state qu'on ne lit pas (abus du Teamleiter sur des clés de paie). konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°15."
+    },
+    {
+      "nr": 16,
+      "schluessel": "entscheidungen:nur_recht",
+      "ein_sql": "update public.app_config set value = value || '{\"entscheidungen:nur_recht\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'entscheidungen:nur_recht' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'entscheidungen:nur_recht' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche. Interrupteur d'app : Einsatzleitung, Lohn et QM ne voient plus une entrée qu'ils ne peuvent pas fermer. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°16."
+    },
+    {
+      "nr": 19,
+      "schluessel": "glocke:empfaenger_schutz",
+      "ein_sql": "update public.app_config set value = value || '{\"glocke:empfaenger_schutz\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'glocke:empfaenger_schutz' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'glocke:empfaenger_schutz' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Le destinataire ne réécrit plus zurueckgezogen_am, sichtbar_ab ni source_id. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°19."
+    },
+    {
+      "nr": 20,
+      "schluessel": "kasten_kraftstoff_betrag",
+      "ein_sql": "update public.app_config set value = value || '{\"kasten_kraftstoff_betrag\":\"ein\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'kasten_kraftstoff_betrag' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'kasten_kraftstoff_betrag' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "ein",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Interrupteur d'app : « ••• » pour les profils sans montants (Verwaltung, Einsatzleitung). konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°20."
+    },
+    {
+      "nr": 21,
+      "schluessel": "koordination:anhang_glocke_wie_bericht",
+      "ein_sql": "update public.app_config set value = value || '{\"koordination:anhang_glocke_wie_bericht\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'koordination:anhang_glocke_wie_bericht' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'koordination:anhang_glocke_wie_bericht' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche. Interrupteur d'app : le QM ne reçoit plus la cloche « Nachgereichter Anhang ». konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°21."
+    },
+    {
+      "nr": 26,
+      "schluessel": "antraege_eigen_strikt",
+      "ein_sql": "update public.app_config set value = value || '{\"antraege_eigen_strikt\":\"ein\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'antraege_eigen_strikt' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'antraege_eigen_strikt' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "ein",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN de la fiche réécrit en update (même effet, la ligne read_from existe) ; forme fiche : insert … on conflict do update. VORBEDINGUNG doit rendre true AVANT, sinon STOP. Effet collatéral : un MA perd la lecture complète de son propre ancien Antrag sans maId. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°26.",
+      "vorbedingung_sql": "select (position('LOT L F-L2-2' in prosrc) > 0)::text as wert from pg_proc where oid = to_regprocedure('public.app_state_ma_antraege_sicht(text, jsonb, text, text)')",
+      "vorbedingung_erwartet": "true"
+    },
+    {
+      "nr": 28,
+      "schluessel": "material_tagesnachricht_schreibrecht",
+      "ein_sql": "update public.app_config set value = value || '{\"material_tagesnachricht_schreibrecht\":\"ein\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'material_tagesnachricht_schreibrecht' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'material_tagesnachricht_schreibrecht' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "ein",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Interrupteur d'app : sans écriture Material (ex. QM), plus de Tages-Nachricht. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°28."
+    },
+    {
+      "nr": 29,
+      "schluessel": "paie_spiegel_nur_server",
+      "ein_sql": "update public.app_config set value = value || '{\"paie_spiegel_nur_server\":\"ein\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'paie_spiegel_nur_server' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'paie_spiegel_nur_server' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "ein",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche. PAIE : plus d'écriture REST directe sur les miroirs de paie (ist_zeiten…). Après : saisir une heure Ist et un Zeitbefund dans l'app en staging, et vérifier que kv_spiegel_fehler n'a pas de ligne 42501 récente. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°29.",
+      "beweis2_sql": "select public.s_paie_spiegel_rest_offen()::text as wert",
+      "beweis2_vorher_erwartet": "true",
+      "beweis2_nachher_erwartet": "false"
+    },
+    {
+      "nr": 34,
+      "schluessel": "sakra:empfaenger_nur",
+      "ein_sql": "update public.app_config set value = value || '{\"sakra:empfaenger_nur\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'sakra:empfaenger_nur' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'sakra:empfaenger_nur' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche. Un MA ne lit plus les messages Sakra adressés à un autre. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°34."
+    },
+    {
+      "nr": 36,
+      "schluessel": "c15:e42_42",
+      "ein_sql": "update public.app_state_c15_schalter set scharf = true where tuer = 'e42_42';",
+      "zurueck_sql": "update public.app_state_c15_schalter set scharf = false where tuer = 'e42_42';",
+      "beweis_sql": "select coalesce((select scharf::text from public.app_state_c15_schalter where tuer = 'e42_42'), '∅') as wert",
+      "beweis_vorher_erwartet": "false",
+      "beweis_nachher_erwartet": "true",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche (app_state_c15_schalter). Plus d'INSERT/UPDATE/DELETE REST sur 9 miroirs du KV (écriture par le déclencheur seulement). Ne dépend pas de e42_40. Contrôle par geste en staging. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°36."
+    },
+    {
+      "nr": 37,
+      "schluessel": "stammdaten.schreiben_ohne_plan",
+      "ein_sql": "update public.app_config set value = value || '{\"stammdaten.schreiben_ohne_plan\":\"ein\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'stammdaten.schreiben_ohne_plan' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'stammdaten.schreiben_ohne_plan' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "ein",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. Valeur \"ein\" (pas \"an\"). L'Einsatzleitung perd l'écriture des groupes stamm et mitarbeiter de app:stammdaten (§0 bis de Wilfrid cité par la fiche). konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°37."
+    },
+    {
+      "nr": 38,
+      "schluessel": "suche:antraege_nur_antr",
+      "ein_sql": "update public.app_config set value = value || '{\"suche:antraege_nur_antr\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'suche:antraege_nur_antr' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'suche:antraege_nur_antr' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche. Interrupteur d'app : sans la vue antr, plus aucune demande à la loupe (décision n° 20). konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°38."
+    },
+    {
+      "nr": 44,
+      "schluessel": "unterkunft:monat_garde",
+      "ein_sql": "update public.app_config set value = value || '{\"unterkunft:monat_garde\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'unterkunft:monat_garde' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'unterkunft:monat_garde' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche. Mois clos fermé aussi côté serveur (Wohnen) : saisie et correction refusées, « In Klärung » passe. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°44.",
+      "beweis2_sql": "select public.unterkunft_monat_garde_an()::text as wert",
+      "beweis2_nachher_erwartet": "true"
+    },
+    {
+      "nr": 52,
+      "schluessel": "app_config.edge_backfill_streng",
+      "ein_sql": "insert into public.app_config (key, value) values ('edge_backfill_streng', '\"ein\"'::jsonb) on conflict (key) do update set value = excluded.value;",
+      "zurueck_sql": "update public.app_config set value = '\"aus\"'::jsonb where key = 'edge_backfill_streng';",
+      "beweis_sql": "select coalesce((select value #>> '{}' from public.app_config where key = 'edge_backfill_streng'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "ein",
+      "konten_betroffen": null,
+      "notiz": "SQL de la fiche ; clé app_config PROPRE, pas read_from. CONDITION : la fonction edge backfill v14 doit être déployée, sinon STOP. Le backfill ne supprime plus et n'écrit plus de mouvement de compte. Preuve HTTP de la fiche : phase 1 à sec → stats.streng true. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°52."
+    },
+    {
+      "nr": 4,
+      "schluessel": "glocke:dm_zurueckziehen",
+      "ein_sql": "update public.app_config set value = value || '{\"glocke:dm_zurueckziehen\":\"an\"}'::jsonb where key = 'read_from';",
+      "zurueck_sql": "update public.app_config set value = value - 'glocke:dm_zurueckziehen' where key = 'read_from';",
+      "beweis_sql": "select coalesce((select value ->> 'glocke:dm_zurueckziehen' from public.app_config where key = 'read_from'), '∅') as wert",
+      "beweis_vorher_erwartet": "∅",
+      "beweis_nachher_erwartet": "an",
+      "konten_betroffen": null,
+      "notiz": "SQL d'EIN/retour proposé (forme standard), la fiche n'en donne pas. EN FIN DE LOT : la réponse de M1.t-notif n'est pas arrivée. La question est dans le message bus 20261111T041703Z-M2_s-komm-M1_t-notif-gwuz, sans ack ni réponse au 15:13Z. Un compte bureau tiers ne peut plus retirer la cloche d'un DM/DG. konten_betroffen = null : lecture prod refusée à A.schalter ; SELECT de comptage dans docs/SCHALTER-DOSSIER-1111.md, section n°4."
+    }
+  ],
+  "SKRIPT": [
+    {
+      "nr": 3,
+      "schluessel": "kvs:<d> (groupe 8 lohn_buero, 10 domaines)",
+      "befehl": "fiche docs/schalter/f2-gruppe8-lohn-buero.md §3 (staging) puis §4 (prod), par domaine : node scripts/w2-kv/kv-spiegel.mjs schalter <d> an --ref <REF> --ja ; kv-spiegel.mjs anwenden <d> --ref <REF> --ja ; node scripts/w4/lese-schalter.mjs form|quittieren --dom <d> --ref <REF> --ja ; lese-schalter.mjs schalten --dom <d> --modus dual puis --modus tables --ref <REF> --ja",
+      "zurueck": "node scripts/w4/lese-schalter.mjs schalten --dom <d> --modus kv --ref <REF> --ja",
+      "beweis": "node scripts/schalter/f2-pruefen.mjs --ref <P> --nur-lesen-prod --gruppe lohn_buero → EXIT 0",
+      "notiz": "RUNBOOK, PAIE, hors heures. Après les groupes 1–7 (24 h sur tables sans écart)."
+    },
+    {
+      "nr": 17,
+      "schluessel": "kvs:<d> (F2 groupes 1–7)",
+      "befehl": "fiche docs/schalter/f2.md, tableau : Spiegel → Form → Lesen dual → tables, mêmes scripts que n°3, --gruppe <g>",
+      "zurueck": "lese-schalter.mjs schalten --dom <d> --modus kv --ref <REF> --ja",
+      "beweis": "f2-pruefen.mjs --ref <P> --nur-lesen-prod --gruppe <g> → EXIT 0 ; lese-schalter.mjs status --dom <d>",
+      "notiz": "RUNBOOK : remplissage des miroirs, 24 h par groupe."
+    },
+    {
+      "nr": 27,
+      "schluessel": "material:miete_zeilen",
+      "befehl": "select public.material_miete_zeilen_schalten(true);",
+      "zurueck": "select public.material_miete_zeilen_schalten(false);",
+      "beweis": "select public.kv_lese_paritaet('material', false); → abweichend 0, form_fehlt 0, unlesbar 0 (voir dossier n°27)",
+      "notiz": "SQL, mais la fonction reprend les lignes sous verrou : RUNBOOK, hors heures. Retrait de droit (dossier n°27)."
+    },
+    {
+      "nr": 48,
+      "schluessel": "kvs:dokumente = tables (D2)",
+      "befehl": "insert into public.app_config (key, value) values ('read_from', jsonb_build_object('kvs:dokumente', 'tables')) on conflict (key) do update set value = coalesce(public.app_config.value, '{}'::jsonb) || excluded.value returning value ->> 'kvs:dokumente' as r;",
+      "zurueck": "update public.app_config set value = value - 'kvs:dokumente' - 'kvs:dokumente:seit' where key = 'read_from' returning value ->> 'kvs:dokumente' as r;",
+      "beweis": "requêtes du KIT LENTEUR-KIT-D2.md §1/§3 (dossier n°48)",
+      "notiz": "Le script de la fiche (lese-schalter.mjs) REFUSE dokumente (verrou sperre, kvLeseQuellen.js:45) : SQL du KIT. RUNBOOK (miroir, dual avant tables). n°49 = même geste."
+    },
+    {
+      "nr": 46,
+      "schluessel": "VITE_VERTRAG_KOMMA",
+      "befehl": "Vercel → Environment Variables → VITE_VERTRAG_KOMMA=an → redéployer",
+      "zurueck": "supprimer la variable (ou aus) → redéployer",
+      "beweis": "compter d'abord les textes à virgule dans urlaubTage / vertragStunden (requête à écrire)",
+      "notiz": "Calcul de PAIE ; pas du SQL."
+    }
+  ],
+  "DEJA_EIN": {
+    "quelle": "photo prod du 03.11, src/__tests__/lot-g2/prod-schalter-0311.json (8 jours)",
+    "nr": [
+      24,
+      40,
+      41,
+      42,
+      43,
+      45,
+      47,
+      51,
+      54,
+      55,
+      56
+    ],
+    "pruefen_sql": "select value from public.app_config where key = 'read_from';",
+    "notiz": "Rien à poser : relire read_from. 24 ln_ma_digital : déjà actif par 306100 (clé absente = digital)."
+  },
+  "BLOQUE": [
+    2,
+    7,
+    10,
+    11,
+    12,
+    18,
+    22,
+    25,
+    32,
+    35,
+    53
+  ]
+}
