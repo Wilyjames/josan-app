@@ -87,7 +87,7 @@ export function Ring({ erledigt = 0, gesamt = 0, prozent = 0 }) {
 }
 
 // ---------- Le héros ----------
-function CheckinKnopf({ me, schicht, nurLesen, toast, phase }) {
+function CheckinKnopf({ me, schicht, nurLesen, toast, phase, jetzt = null }) {
   const sa = useSonstigeAntraege();
   const ci = (sa.checkins || []).find((c) => c.zuweisungRef === schicht.ref) || null;
   if (ci) {
@@ -96,7 +96,7 @@ function CheckinKnopf({ me, schicht, nurLesen, toast, phase }) {
   }
   // viewAs (A 16:11Z) : en lecture seule, le geste est ABSENT, pas grisé (même règle que Team et Profil).
   if (phase === "nach" || nurLesen) return null;
-  const tagFehler = checkinTagFehler(schicht.dd);
+  const tagFehler = checkinTagFehler(schicht.dd, jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date(), { von: schicht.von, bis: schicht.bis });   // X3 (corr-antraege 7a7de5daf2) : la nuit d'hier pointe jusqu'à sa fin
   return <button type="button" className="mx-btn gold" data-anker="heute.checkin" disabled={!!tagFehler || sa.laedt}
     title={tagFehler ? tt(tagFehler) : (sa.laedt ? tt("Wird geladen") : undefined)}
     onClick={() => checkinAusfuehren({ sa, me, schicht, nurLesen, tagFehler, toast })}>📍 {tt("Ich bin vor Ort")}</button>;
@@ -126,7 +126,7 @@ export function HeldSchicht({ schicht, jetzt, me, nurLesen = false, toast = null
         {ph.phase === "nach" && typeof zuUnterschrift === "number" ? (zuUnterschrift > 0
           ? (onUnterschrift ? <button type="button" className="mx-btn gold" data-anker="heute.zur-unterschrift" onClick={onUnterschrift}><Ic n="pen" />{tt("Zur Unterschrift")} · {zuUnterschrift}</button> : null)
           : <span className="mx-btn here" data-anker="heute.zur-unterschrift"><Ic n="check" />{tt("Alles unterschrieben")}</span>) : null}
-        {ph.phase !== "nach" ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} /> : null}
+        {ph.phase !== "nach" ? <CheckinKnopf me={me} schicht={schicht} nurLesen={nurLesen} toast={toast} phase={ph.phase} jetzt={jetzt} /> : null}
         {route && ph.phase !== "nach" ? <a className="mx-btn glass" data-anker="heute.route" href={route} target="_blank" rel="noreferrer"><Ic n="route" />{tt("Route")}</a> : null}
         {/* Téléphone, vor : check-in + Route, puis le Chat seul sur la ligne suivante (heute-vor.png) ;
             läuft : « Vor Ort seit » prend toute la rangée, Route + Chat la suivante — le saut est caché (.here~.mx-brk,
