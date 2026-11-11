@@ -1,5 +1,4 @@
 // VERT depuis la correction u-styles (était ROUGE VOULU) : au téléphone, le motif du refus de la porte du plan sort de l'écran (cellule « Gemeldet als » étirée à 606 px dans un cadre de 344 px) — à verdir par la correction dans src/styles.js (l.14305, règle .nwahl-refus)
-/* global process */
 // ============================================================
 //  PARCOURS 026 (11.11.2026) — Einsatzleiter · Sperre · téléphone 390×844.
 //
