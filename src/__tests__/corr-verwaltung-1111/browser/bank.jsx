@@ -38,7 +38,7 @@ window.__bank = { toasts: [], sGet, rufe: [] };
 const toast = (t, art) => { window.__bank.toasts.push({ t: String(t), art: art || "ok" }); };
 
 await sSet("state:verwaltung", { dokumentTypen: szene === "lang" ? [TYP, LANG] : [TYP], maDokumente: [DOK], schulungen: [], kostenPositionen: [],
-  urlaubKonto: {}, maFunktionen: {}, psaArtikel: [], psaBestellungen: [] });
+  urlaubKonto: szene === "urlaubgefallen" ? { "m-anna": { anspruch: 24, jahr: new Date().getFullYear() } } : {}, maFunktionen: {}, psaArtikel: [], psaBestellungen: [] });   // R29A-9 : un compte de congés lisible
 await sSet("state:personalakte", { dokumente: { "d-anna": { dateiId: null, fname: null, notiz: null } } });
 
 // Un `vw` de scène pour les composants montés seuls : les données sont
@@ -64,7 +64,7 @@ const woche = () => {
 };
 const QUALIS = [{ id: "q-anna", maId: "m-anna", name: "Probeschein Sakra", ablauf: new Date(montag.getTime() - 86400000).toISOString().slice(0, 10) }];
 
-if (szene === "gefallen") leseFehlerMelden("state:verwaltung", { status: 0, message: "Failed to fetch" });
+if (szene === "gefallen") leseFehlerMelden("state:verwaltung", { status: 0, message: "Failed to fetch" }); if (szene === "urlaubgefallen") leseFehlerMelden("state:antraege", { status: 0, message: "Failed to fetch" });   // R29A-9 : les Anträge ne se lisent pas (repli [])
 
 function Bank() {
   let schirm;
@@ -74,7 +74,7 @@ function Bank() {
   else if (szene === "psa")
     schirm = <PsaKleidungTab vw={{ psaArtikel: [], psaBestellungen: [], psaArtikelPapierkorb: [], psaBestellungenPapierkorb: [], psaArtikelSpeichern: ruf("psaArtikelSpeichern") }} toast={toast} akteur="Verwaltung" rolle="verwaltung" />;
   else
-    schirm = <VerwaltungBereich view="dokumente" drole="verwaltung" mitarbeiter={MA} toast={toast}
+    schirm = <VerwaltungBereich view={q.get("view") || "dokumente"} drole="verwaltung" mitarbeiter={MA} toast={toast}
       akteur="Verwaltung" unterzeichner="Vera Probe" einstellungen={{ mitarbeiter: MA }}
       {...(szene === "vorschau" ? { weeks: [woche()], qualis: QUALIS, onVorschauAktion: (a) => { window.__bank.rufe.push({ name: "onVorschauAktion", a: [a.code, a.ziel] }); } } : {})} />;
   return (

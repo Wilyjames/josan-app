@@ -85,7 +85,7 @@ describe("n°410-suite — le formulaire ne dit plus « gespeichert » quand rie
       expect(i).toBeGreaterThan(0);
       const suite = VERW.slice(i, i + 400);
       const check = suite.indexOf("const wort = zurueckgehalten(vorher);");
-      const ok = suite.indexOf('toast("✓ "');   // r29a 11.11 : P096-09 enveloppe le succès (hors ligne → « ⚠ ») ; on ancre sur l'APPEL du succès
+      const ok = suite.search(/toast\("✓ "|sagErfolg\(toast, "✓ "/);   // r29a 11.11 : P096-09 / R29A-7 enveloppent le succès (hors ligne → « ⚠ ») ; on ancre sur l'APPEL du succès
       expect(check, "la vérification précède le toast de succès").toBeGreaterThan(0);
       expect(check).toBeLessThan(ok);
       // L'instantané doit être pris AVANT l'appel, sinon il ne compare rien.

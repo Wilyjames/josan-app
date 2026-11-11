@@ -47,7 +47,7 @@ import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 // `lib/pflichten/` ; ce composant ne fait que le montrer.
 import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
-import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js";
+import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js"; import { angefragteSperrZeile } from "../angefragteSperren.js"; import { useLeseFehler, quelleNeuLaden } from "../../../lib/leseFehlerHook.js"; import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // R29A-8
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
 // clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
 import { normCodes } from "../../../lib/funktionsliste.js"; import { medizinSicht, liestGesundheit, MEDIZIN_GESPERRT_TEXT } from "../medizinSicht.js"; import { antragGehoertZu } from "../antragZuordnung.js"; import { antragGruende } from "../../abwesenheit/regeln.js";
@@ -134,7 +134,7 @@ export function kommendeAnzahl(schulungen, mitarbeiter) {
   return gesehen.size;
 }
 const AUSSTAND_KEYS = [VERWALTUNG_KEY, PERSONALAKTE_KEY];
-const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS);
+const stempelNehmen = () => ausstandStempel(ausstehendeSchreibungen(), AUSSTAND_KEYS); const offlineOderFile = () => (typeof navigator !== "undefined" && navigator.onLine === false) || wartetInSchlange(AUSSTAND_KEYS); const sagErfolg = (toast, erfolg) => toast && (offlineOderFile() ? toast("⚠ " + tt(WARTET_TEXT), "warn") : toast(erfolg)); const ehrlichMelden = (vorher, toast, erfolg) => { const wort = zurueckgehalten(vorher); if (wort) { toast && toast("⛔ " + wort, "err"); return false; } sagErfolg(toast, erfolg); return true; };   // R29A-7 : retenu → ⛔ ; resté sur l'appareil → ⚠ (P096-09) ; sinon le succès
 const NICHT_GESENDET = "Nicht gesendet — die Sitzung war abgelaufen. Die Eingabe geht nach der Anmeldung von allein raus."; // 14.10.2026 : plus d'OK à donner
 /** La phrase à montrer si CE geste a été retenu, sinon "". La session morte
  *  garde SA phrase — elle seule nomme le bandeau où « Prüfen & senden »
@@ -1100,7 +1100,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
     catch (e) { toast && toast(tt(e.message), "err"); return; }
     const wort = zurueckgehalten(vorher);
     if (wort) { toast && toast("⛔ " + wort, "err"); return; }
-    toast && toast("✓ " + tt("Funktionen gespeichert"));
+    sagErfolg(toast, "✓ " + tt("Funktionen gespeichert"));   // R29A-7
     setFnEdit(false);
   };
   // n°401 (K-0151, mesuré en production) : deux clics « Speichern » coup sur
@@ -1178,7 +1178,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
     // pour une écriture que la session morte a gardée.
     const wort = zurueckgehalten(vorher);
     if (wort) { toast && toast("⛔ " + wort, "err"); return; }
-    toast && toast(tt("Dokument entfernt"));
+    sagErfolg(toast, tt("Dokument entfernt"));   // R29A-7
   };
 
   // Bloc 9 : le CONTRÔLE — « personne ayant vérifié ; date de vérification ».
@@ -1212,7 +1212,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
       await vw.dokumentPruefen({ id: d.id, status, akteur: clean(unterzeichner) || null, notiz });
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
-      toast && toast("✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));
+      sagErfolg(toast, "✓ " + tt("Kontrolle gespeichert — im Verlauf dokumentiert"));   // R29A-7
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
 
@@ -1352,7 +1352,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
         </div>
       )}
 
-      <EingereichteNachweise qualis={qualis} maId={maId} toast={toast} gesperrt={!!wacheFehler} />{!docs.length && <div className="empty vw-leer"><span className="empty-ic">📄</span>{tt("Noch keine Dokumente für diesen Mitarbeiter.")}</div>}
+      <EingereichteNachweise qualis={qualis} maId={maId} toast={toast} gesperrt={!!wacheFehler} />{!docs.length && (dokGelesen ? <div className="empty vw-leer"><span className="empty-ic">📄</span>{tt("Noch keine Dokumente für diesen Mitarbeiter.")}</div> : <LeseFehlerHinweis quelle="state:verwaltung" fehler className="empty vw-leer" />)}
       <div className="kf-liste">
         {docs.map((d) => (
           <div key={d.id} data-such-key={"dokument:" + d.id} data-anker="verwaltung.dokument" className={"kf-item " + statusInfo(d.status).farbe}>
@@ -1526,7 +1526,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       schulRufRef.current = null;
-      const weg = avisWeg(gespeichert); toast && toast(weg ? "⚠ " + tt("Schulung gespeichert") + " — " + tt(AVIS_WEG_TEXT) : "✓ " + tt("Schulung gespeichert"), weg ? "warn" : ""); const konfliktSatz = schulungKonfliktSatz(gespeichert && gespeichert.konflikte); if (konfliktSatz) toast && toast("⚠ " + konfliktSatz, "warn"); // T5 #8 : une Schicht DEJA planifiee sur la periode est NOMMEE a qui pose (jour, Schicht, chantier), APRES le mot de succes — la Schulung EST ecrite, rien n'est bloque. 23.10 : l'avis au MA est un SECOND effet — ecrit mais pas previenu, l'ecran le dit ; `warn` et non `err` : la Schulung EST ecrite. Pas d'avis rendu (rappel idempotent) = rien a dire. Le mot vient de `avisWeg`/`AVIS_WEG_TEXT` (lot C ①) : quatre endroits, une seule question.
+      const weg = avisWeg(gespeichert); if (offlineOderFile()) toast && toast("⚠ " + tt(WARTET_TEXT), "warn"); else toast && toast(weg ? "⚠ " + tt("Schulung gespeichert") + " — " + tt(AVIS_WEG_TEXT) : "✓ " + tt("Schulung gespeichert"), weg ? "warn" : ""); const konfliktSatz = schulungKonfliktSatz(gespeichert && gespeichert.konflikte); if (konfliktSatz) toast && toast("⚠ " + konfliktSatz, "warn"); // T5 #8 : une Schicht DEJA planifiee sur la periode est NOMMEE a qui pose (jour, Schicht, chantier), APRES le mot de succes — la Schulung EST ecrite, rien n'est bloque. 23.10 : l'avis au MA est un SECOND effet — ecrit mais pas previenu, l'ecran le dit ; `warn` et non `err` : la Schulung EST ecrite. Pas d'avis rendu (rappel idempotent) = rien a dire. Le mot vient de `avisWeg`/`AVIS_WEG_TEXT` (lot C ①) : quatre endroits, une seule question.
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -1554,7 +1554,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
     catch (e) { toast && toast(tt(e.message), "err"); return; }
     const wort = zurueckgehalten(vorher);
     if (wort) { toast && toast("⛔ " + wort, "err"); return; }
-    toast && toast(tt("Schulung entfernt — im Papierkorb")); if (weg) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); // 23.10 (lot C ①) : apres le mot de succes, pas a sa place — le retrait A EU LIEU, seule la cloche est tombee. Les toasts s'empilent (App.jsx:1210), donc l'avertissement ne masque rien et n'est pas masque.
+    sagErfolg(toast, tt("Schulung entfernt — im Papierkorb")); if (weg) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); // 23.10 (lot C ①) : apres le mot de succes, pas a sa place — le retrait A EU LIEU, seule la cloche est tombee. Les toasts s'empilent (App.jsx:1210), donc l'avertissement ne masque rien et n'est pas masque.
   };
 
   return (
@@ -1680,7 +1680,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                   <td data-lbl={tt("Bezahlt")}>{s.bezahlt === "bezahlt"
                     ? <span className="kf-chip gruen">✓ {tt("bezahlt")}</span> : wacheFehler ? <span className="kf-chip" title={wacheFehler}>⏳ {tt("offen")}</span>
                     : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
-                        onClick={async () => { try { const r = await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); toast && toast(tt("Schulung als bezahlt markiert ✓")); if (avisWeg(r)) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
+                        onClick={async () => { const vorher = stempelNehmen(); try { const r = await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); if (!ehrlichMelden(vorher, toast, tt("Schulung als bezahlt markiert ✓"))) return; if (avisWeg(r)) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
                         ⏳ {tt("offen — bezahlt?")}</button>}</td>
                   <td className="no-print">{!wacheFehler && <><button className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => formSetzen({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></>}</td>
                 </tr>);
@@ -1745,17 +1745,17 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
   // n°73 : le DOSSIER par Mitarbeiter d'abord — son Anfrage, son
   // formulaire, la documentation accepté/refusé.
   const [dossierMa, setDossierMa] = useState((mitarbeiter[0] && mitarbeiter[0].id) || "");
-  const [antraege, setAntraege] = useState([]);
+  const [antraege, setAntraege] = useState([]); const [urlaubQuelleFehlt, setUrlaubQuelleFehlt] = useState({}); const [urlaubTakt, setUrlaubTakt] = useState(0); const leseAntraege = useLeseFehler("state:antraege"); const leseBuero = useLeseFehler("state:buero"); const urlaubQuelleOffen = !!(urlaubQuelleFehlt.a || urlaubQuelleFehlt.b) || !!leseAntraege || !!leseBuero;   // R29A-9 : Anträge/Bürotage non lus → aucun Rest affirmé
   // n°235 : les jours Büro VALIDÉS passent avant l'Urlaub, comme au Nachweis —
   // sans eux le solde ignorerait un homme venu travailler au bureau pendant
   // son congé.
   const [bueroTage, setBueroTage] = useState([]); const [sdU, setSdU] = useState(null);   // 27.10.2026 (R3.2) : les fériés de la maison
   useEffect(() => {
-    let ok = true;
-    sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); }).catch(() => {});
-    sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); }).catch(() => {}); sGet("app:stammdaten", null).then((v) => { if (ok) setSdU(v); }).catch(() => {});
+    let ok = true; const fehlt = (k, v) => { if (ok) setUrlaubQuelleFehlt((f) => ({ ...f, [k]: v })); };
+    sGet("state:antraege", []).then((l) => { if (ok) setAntraege(Array.isArray(l) ? l : []); fehlt("a", false); }).catch(() => fehlt("a", true));
+    sGet("state:buero", []).then((l) => { if (ok) setBueroTage(Array.isArray(l) ? l : []); fehlt("b", false); }).catch(() => fehlt("b", true)); sGet("app:stammdaten", null).then((v) => { if (ok) setSdU(v); }).catch(() => {});
     return () => { ok = false; };
-  }, [vw.urlaubKonto]);
+  }, [vw.urlaubKonto, urlaubTakt]);
   // n°235 — pour CHAQUE Mitarbeiter : qu'est devenu chacun de ses jours ?
   // Construit une fois, avec les mêmes sources et le même barème que le
   // Nachweis, puis lu par la ligne du tableau et par la fiche individuelle.
@@ -1986,7 +1986,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 <span>{tt("Übertrag")}: <b>{k.uebertrag ?? "—"}</b></span>
                 {/* n°215 : même règle qu'au tableau — un solde sans droit
                     connu se dit « — », il ne s'invente pas en négatif. */}
-                <span>{tt("Rest")}: <b>{wartet ? "…" : (() => { const r = urlaubRestAnzeige(k, now, std, belegt);
+                <span>{tt("Rest")}: <b>{wartet ? "…" : urlaubQuelleOffen ? "—" : (() => { const r = urlaubRestAnzeige(k, now, std, belegt);
                   return r.unbekannt ? "—" : r.wert; })()}</b></span>
               </div>
               {/* 03.09.2026, Q22 — le passage d'année est un FAIT, pas un
@@ -2037,7 +2037,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
         {/* 05.09.2026, premium — le compte de conges se lit en CARTES sous
             620 px : sept colonnes de chiffres, chacune nommee par son
             `data-lbl`. Un solde sans son etiquette n est pas un solde. */}
-        <div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
+        {urlaubQuelleOffen && <LeseFehlerHinweis fehler className="hint" onErneut={async () => { await quelleNeuLaden(["state:antraege", "state:buero"]); setUrlaubTakt((t) => t + 1); }} text={tt("Anträge oder Bürotage nicht gelesen — Genommen und Rest sind nicht berechnet.")} />}<div className="table-scroll ts-karten" style={{ marginTop: 10 }}>
           <table className="tbl tbl-karten vw-tbl">
             <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Anspruch")}</th><th className="r">{tt("Genommen")}</th>
               <th className="r">{tt("Übertrag")}</th><th className="r">{tt("Rest")}</th><th>{tt("Übertrag verfällt")}</th><th /></tr></thead>
@@ -2079,7 +2079,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 // n°235 : le solde se calcule sur ce qui a été RÉELLEMENT pris.
                 const belegt = belegtParMa[m.id] || {};
                 const gen = urlaubGenommenEffektiv(k, belegt);
-                const restA = urlaubRestAnzeige(k, now, std, belegt);
+                const restA = urlaubQuelleOffen ? { wert: null, unbekannt: true } : urlaubRestAnzeige(k, now, std, belegt);   // R29A-9
                 const uebGueltig = uebertragGueltig(k, now); const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = (+k.uebertrag > 0 ? +k.uebertrag : 0) - uebWirk;   // audit2 restes R5 : le report qui compte au Rest (la part prise avant le 01.04 reste acquise) et la part tombée
                 const inEdit = edit === m.id;
                 return (
@@ -2203,13 +2203,13 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
   const vpfSpeichern = async (b) => {
     const betrag = zahl(vpf[b]);
     const vpfFehler = verpflegungFehler({ betrag, datum: vpfDatum }); if (vpfFehler) { toast && toast(tt(vpfFehler), "err"); return; }   // AUD-D17-002 : 0 € refusé, jour de la prestation obligatoire
-    try {
+    const vorher = stempelNehmen(); try {
       await vw.kostenSpeichern({ kategorie: "verpflegung", kategorieFrei: "", bezeichnung: "Verpflegung " + b,
         betrag, datum: vpfDatum, baustelle: b, fahrzeugId: "", mitarbeiterId: "",
         verteilungsregel: "direkt", clientRequestId: vpfRuf(b) });
       delete vpfRufRef.current[b];
       setVpf((x) => ({ ...x, [b]: "" }));
-      toast && toast("✓ " + tt("Verpflegung gespeichert"));
+      ehrlichMelden(vorher, toast, "✓ " + tt("Verpflegung gespeichert"));   // R29A-7
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   const summe = kostenSumme(vw.kostenPositionen);
@@ -2220,9 +2220,9 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
   };
 
   const speichern = async () => {
-    try {
+    const vorher = stempelNehmen(); try {
       await vw.kostenSpeichern({ ...form, betrag: zahl(form.betrag), clientRequestId: ruf() });
-      toast && toast("✓ " + tt("Kostenposition gespeichert"));
+      if (!ehrlichMelden(vorher, toast, "✓ " + tt("Kostenposition gespeichert"))) return;   // R29A-7
       rufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -2250,7 +2250,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], akteur, rol
     catch (e) { toast && toast(tt(e.message), "err"); return; }
     const wort = zurueckgehalten(vorher);
     if (wort) { toast && toast("⛔ " + wort, "err"); return; }
-    toast && toast(tt("Kostenposition entfernt"));
+    sagErfolg(toast, tt("Kostenposition entfernt"));   // R29A-7
   };
 
   const rows = [...vw.kostenPositionen].sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
@@ -2549,9 +2549,9 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
       toast && toast(`${tt("Bitte das Pflichtfeld ausfüllen")}: ${tt("Mitarbeiter")} · ${tt("Dokumenttyp")}`, "warn");
       return;
     }
-    try {
+    const vorher = stempelNehmen(); try {
       await vw.dokumentSpeichern({ ...form, clientRequestId: medRuf() });
-      toast && toast("✓ " + tt("Medizinisches Dokument gespeichert"));
+      if (!ehrlichMelden(vorher, toast, "✓ " + tt("Medizinisches Dokument gespeichert"))) return;   // R29A-7
       medRufRef.current = null;
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
@@ -2646,7 +2646,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                         // 05.09.2026, S39 — le retrait d'une pièce MÉDICALE est
                         // le retrait qui doit le plus être signé : `akteur`
                         // part avec lui, et l'homme reçoit sa cloche.
-                        try { await vw.dokumentLoeschen(d.id, { akteur, grund: String(antwortMed.text || "").trim() }); toast && toast("🗑 " + tt("Dokument gelöscht")); }
+                        const vorher = stempelNehmen(); try { await vw.dokumentLoeschen(d.id, { akteur, grund: String(antwortMed.text || "").trim() }); ehrlichMelden(vorher, toast, "🗑 " + tt("Dokument gelöscht")); }
                         catch (e) { toast && toast(tt(e.message), "err"); }
                       }}>🗑</button>
                   </div>
