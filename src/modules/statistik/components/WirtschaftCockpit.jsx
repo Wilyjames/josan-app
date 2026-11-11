@@ -27,7 +27,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
   erloesStufenJeBaustelle,
   // R3.3 : heures et Schichten non confirmées, lues sur la période affichée.
   einsatzKennzahlenJeBaustelle,
-} from "../wirtschaft.js";
+} from "../wirtschaft.js"; import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
 import { defizitAnalyse, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT } from "../logic.js";
@@ -146,8 +146,8 @@ export default function WirtschaftCockpit({ ctx }) {
   // des indicateurs « pro Mitarbeiterstunde ».
   // R3.3 : les deux se comptent sur la PÉRIODE affichée — avant, `geld.all`
   // entier (1.000 € d'octobre / 100 h de toujours = 10 €/h au lieu de 100 €/h).
-  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: geld.all, periode: ctx.periode, anker: ctx.anker }),
-    [geld.all, ctx.periode, ctx.anker]);
+  const kennzahlen = useMemo(() => einsatzKennzahlenJeBaustelle({ einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker }),   // P038-1 : la liste MARQUÉE par la porte de la paie
+    [geld, ctx.periode, ctx.anker]);
   const unbestBy = kennzahlen.unbestaetigt;
   const stundenBy = kennzahlen.stunden;
 

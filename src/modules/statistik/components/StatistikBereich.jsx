@@ -1491,7 +1491,7 @@ function sortLabel(f) {
 // ============================================================
 //  3) KOSTENMODELL — Kosten propres (flexible) + remontées (lecture)
 // ============================================================
-function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) {
+export function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = null }) {   // c-stat 05 : exporté pour son banc (double tap)
   const leer = { id: null, kategorie: "frei", kategorieFrei: "", bezeichnung: "", betrag: "", datum: isoDay(new Date()), baustelle: "", verteilungsregel: "direkt", rhythmus: "einmalig", guelltigBis: "", satzModus: "betrag", satz: "", einheit: "einsatztag", aufteilung: [], von: "", bis: "" };
   const [form, setForm] = useState(leer);
   // 04.09.2026 — le droit d'écrire se DEMANDE (roles.js:755, domaine « kosten »).
@@ -1511,28 +1511,34 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
   const ruf = () => (rufRef.current = rufRef.current
     || ("r-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
 
+  // c-stat 05 (11.11.2026, P038-4) : un envoi à la fois. Le second tap pendant l'envoi (ou pendant la boîte du motif)
+  // ne fait rien : la donnée était déjà protégée (D-IDEM), mais « Kosten erfasst » se disait deux fois. Rouvert à la fin, réussi ou refusé.
+  const laeuftRef = useRef(false);
   const speichern = async () => {
+    if (laeuftRef.current) return;
     const fehler = eigeneKostenFehler(kostenFormWerte(form));
     if (fehler) { toast && toast(tt(fehler), "err"); return; }   // mod-statistik 23 : un refus se peint en refus (n°437)
-    // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
-    // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
-    let grund = null;
-    if (form.id) {
-      const a = await frage({
-        titel: tt("Grund der Korrektur? (Pflicht)"),
-        text: tt("Der Betrag ist bereits in der Rentabilität. Die Korrektur bleibt im Verlauf sichtbar."),
-        eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren"),
-      });
-      if (!a || !a.ok) return;
-      grund = a.text;
-    }
+    laeuftRef.current = true;
     try {
+      // ✏ CORRECTION D'UN MONTANT DÉJÀ ENREGISTRÉ — la règle de la maison :
+      // une décision qu'on révise porte son motif, et le motif entre au Verlauf.
+      let grund = null;
+      if (form.id) {
+        const a = await frage({
+          titel: tt("Grund der Korrektur? (Pflicht)"),
+          text: tt("Der Betrag ist bereits in der Rentabilität. Die Korrektur bleibt im Verlauf sichtbar."),
+          eingabe: { label: tt("Grund"), pflicht: true }, okLabel: tt("Korrigieren"),
+        });
+        if (!a || !a.ok) return;
+        grund = a.text;
+      }
       await st.eigeneKostenSpeichern({ ...kostenFormWerte(form),
         akteur: akteurName(drole), drole, grund, clientRequestId: ruf() });
       rufRef.current = null;
       setForm(leer);
       toast && toast(form.id ? tt("Kosten korrigiert") : tt("Kosten erfasst"));
     } catch (e) { toast && toast(String(e.message || e), "err"); }
+    finally { laeuftRef.current = false; }
   };
   /** ✏ — la porte SAVAIT modifier (repository, champ `id`) ; il manquait ce
    *  bouton. Sans lui, corriger 1 150,00 € frappé pour 1 150,50 € imposait de

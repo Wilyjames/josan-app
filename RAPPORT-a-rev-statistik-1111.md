@@ -55,6 +55,19 @@ ferme déjà la somme des chantiers, les 45.055,22 € et le nombre de blocs. Me
 
 Bancs : `npx vitest run src/modules/statistik src/__tests__/parcours-068-1111 src/modules/dokumentation/__tests__/buecher.test.js` → 122 fichiers, 1007 tests, exit 0 ; `npx eslint src/modules/statistik src/__tests__/parcours-068-1111` → 0 erreur, exit 0.
 
+### P038 (parcours 038, routé par M1.r16a, prio haute) — traité
+| faute | correction | banc (rouge avant → vert) |
+|---|---|---|
+| P038-1 MAJEUR — Controlling : chantier dont la porte de la paie met le Lohn à 0 € (« nur bestätigt ») affiché Marge 100 %, « Grün », sans « Lohn vorläufig » | `einsatzKennzahlenJeBaustelle` compte aussi `lohnZaehltNicht` ; le Cockpit lui passe `lohnPforteMarkiert(geld.all, geld)` (la même marque que les seaux, mod-statistik 1). geld.js non touché | `parcours-038-1111/p038-1-…` (repris sans .rouge) 1/2 rouge → vert ; `c-stat-07` ①③ |
+| P038-2 MAJEUR — Wirtschaft « Defizit bestätigt · 83 % » quand le Controlling dit « 42 Schichten nicht bestätigt » | `lueckenJeBaustelle({ unbestaetigt })` émet `stunden_offen` (LUECKE_ARTEN l'avait, personne ne l'émettait) ; Wirtschaft.jsx compte comme le Cockpit | `parcours-038-1111/p038-2-…` 2/3 rouges → vert ; `c-stat-07` ②④ |
+| P038-4 — double tap « Speichern » au Kostenmodell : « Kosten erfasst » deux fois (la donnée, elle, était protégée par D-IDEM) | garde `laeuftRef` sur `KostenTab.speichern`, rouverte en `finally` | `c-stat-05-kosten-speichern-doppeltipp` 2/3 rouges → vert |
+| P038-5 — « ▸ 1 Belege » | « 1 Beleg » au singulier (StufenKarte) | `c-stat-06-ein-beleg` 1/2 rouge → vert |
+
+Effet visible, à dire : pour un chantier avec des Schichten pas encore payées, le Cockpit dit désormais « N Schichten nicht bestätigt — Lohn vorläufig », et la Wirtschaft baisse la complétude et nomme la lacune. Aucun montant ne change ; aucun droit n'est retiré ; ce n'est pas un calcul de paie, donc pas d'interrupteur.
+Bancs réécrits aussi stricts (ils figeaient l'ancien texte) : `r33-cockpit-stunden-nur-aus-der-periode` (période et ancre toujours exigées, sur la liste marquée).
+Exportés pour leurs bancs : `KostenTab` (StatistikBereich.jsx), `StufenKarte` (Wirtschaft.jsx).
+Bancs : `npx vitest run src/modules/statistik src/modules/dokumentation src/modules/koordination src/__tests__/parcours-0{38,58,68,98}-1111 src/__tests__/mod-statistik-1111` → 258 fichiers, 2229 tests, exit 0 ; eslint 0 erreur.
+
 ### POINT D'ARRÊT
 Fautes routées : toutes traitées. Reste de la seconde passe : collisions (double envoi Kostenmodell /
 Papierkorb, deux onglets), serveur (boucles RPC kosten_zuordnung_* position par position : N+1 ; RLS/index
