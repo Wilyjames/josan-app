@@ -16,8 +16,9 @@ import { useMemo, useRef, useState } from "react";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { FUNKTIONS_KATALOG, funktionsCode } from "../../../lib/funktionen.js";
-import { maPlanbar, funktionenVon, dokumentRegel } from "../logic.js";
+import { FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
+import { dokumentRegel } from "../logic.js";
+import { lageFuerFunktion } from "../plansperreLage.js";
 import { useSchreibWache } from "./schreibWache.js";
 import {
   STUFE, STUFE_LABEL, stufeVon, waehlbareStufen, typMitStufe, plansperreJeFunktionAn, PLANSPERRE_SCHALTER,
@@ -25,27 +26,13 @@ import {
 
 const CHIP = { aus: "grau", hinweis: "blau", sperrt: "orange", streng: "rot", pflicht: "rot", ausgenommen: "grau" };
 
-/** Qui, parmi les hommes qui exercent `code`, est fermé pour elle / porte un
- *  Hinweis — la même question que la porte (`maPlanbar` sur `[code]`). */
-export function lageFuerFunktion({ code, mitarbeiter, maDokumente, dokumentTypen, maFunktionen, einstellungen, jetzt = new Date() }) {
-  const gesperrt = [], hinweis = [];
-  for (const m of mitarbeiter || []) {
-    if (!m || !funktionenVon(m, maFunktionen).some((f) => funktionsCode(f) === code)) continue;
-    const docs = (maDokumente || []).filter((d) => d && d.mitarbeiterId === m.id && !d.deletedAt);
-    const p = maPlanbar(docs, dokumentTypen, [code], jetzt, einstellungen, { maId: m.id });
-    if (!p.planbar) gesperrt.push(m.name);
-    else if (p.hinweise && p.hinweise.length) hinweis.push(m.name);
-  }
-  return { gesperrt, hinweis };
-}
-
 export default function PlansperreJeFunktion({ vw: vwRoh = null, mitarbeiter = [], toast, einstellungen = null, akteur }) {
   const vw = vwRoh && typeof vwRoh === "object" ? vwRoh : {};   // rendu hors ligne (audit-schirm-rendu) : sans magasin, l'écran se peint vide
   const an = plansperreJeFunktionAn();
   const wacheFehler = useSchreibWache("verwaltung", "dokumentTypSpeichern");
   const [code, setCode] = useState("200");
   const laeuft = useRef(false);
-  const typen = Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : [];
+  const typen = useMemo(() => (Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : []), [vw.dokumentTypen]);
   const regel = dokumentRegel(einstellungen);
 
   const zaehler = useMemo(() => Object.fromEntries(FUNKTIONS_KATALOG.map((f) => {

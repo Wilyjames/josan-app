@@ -30,7 +30,7 @@ import { darfEingeplantWerden } from "../../einsatzsteuerung/logic.js";
 import {
   PLANSPERRE_SCHALTER, plansperreJeFunktionAn, STUFE, stufeVon, typMitStufe, waehlbareStufen,
 } from "../plansperreFunktion.js";
-import { lageFuerFunktion } from "../components/PlansperreJeFunktion.jsx";
+import { lageFuerFunktion } from "../plansperreLage.js";
 import { verwaltungRepository } from "../repository.js";
 
 const EIN = () => _readFromFuerBank({ [PLANSPERRE_SCHALTER]: "ein" });
