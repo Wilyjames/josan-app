@@ -17923,7 +17923,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     // après, `rollenSel` est le seul état que l'écran porte encore.
     const altListe=droleListe(rollenEdit);
     const ziel=rollenEdit;   // AUD-D01-G1-009 : l'avant/après est tracé par le serveur (setDroles lit vorZiel)
-    try{await callAdmin({action:"setDroles",userId:ziel.id,droles:rollenSel});
+    try{await callAdmin({action:"setDroles",userId:ziel.id,droles:rollenSel,vorher_droles:altListe});   /* PR-gf-c-03 : l'état d'avant part avec l'écriture (le serveur répond 409 veraltet s'il ne tient plus) */
       // n°169 — changer les rôles de quelqu'un change ce qu'il peut VOIR et
       // ÉCRIRE dans toute l'app. L'ancien et le nouvel état, tous les deux.
       /* AUD-D01-G1-009 (04.11.2026) : tracé côté SERVEUR (admin-accounts → verlauf_anhaengen).
@@ -17970,7 +17970,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           if(n)notificationsRepository.sende(n).catch(e=>console.warn("[rollen] notification",e));});
       }
       toast&&toast(tt("Rollen gespeichert"));setRollenEdit(null);await loadKonten();}
-    catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+    catch(e){toast&&toast(e.message,"warn");if(e&&e.grund==="veraltet"){setRollenEdit(null);await loadKonten();}}setBusyK("");};   // PR-gf-c-03 : liste périmée → on ferme la boîte et on relit, rien n'est écrit
 
   return(<div className="konto-schirm rf-verwaltung-konto" data-anker="konto.schirm"><ZentraleBand konto={{benachrichtigungen:!demoOn,anzeige:rechtOderStandard("anzeige.write",drole,["master"]),team:isAdmin||kontenLesen}}/>
     {/* 03.09.2026 — WILFRID TRANCHE (renvoi (a) · Q06/Q41) : LE COMPTE SANS
