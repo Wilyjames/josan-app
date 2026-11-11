@@ -56,6 +56,17 @@ begin
 end $fn$;
 revoke all on function public.app_state_ma_stammdaten_fremd_ohne(jsonb, text) from public, anon, authenticated;
 
+-- Garde (11.11, 13:5xZ) : ce corps est celui du LOT C (20261103172100 : app_state_ma_nahe_sicht,
+-- app_state_ma_schichten_sicht). Une base qui ne porte pas le lot C (monde « vorher » du banc
+-- lot-c/eigen-lesen-schnell) garde sa Sicht telle quelle : rien n'est remplacé (raise notice).
+-- En Production le lot C est posé : la garde est sans effet.
+do $lotl$
+begin
+  if to_regprocedure('public.app_state_ma_nahe_sicht(text)') is null then
+    raise notice 'LOT L 111920 : app_state_ma_stammdaten_sicht inchangée (cette base ne porte pas le lot C)';
+    return;
+  end if;
+  execute $q$
 create or replace function public.app_state_ma_stammdaten_sicht(p_praefix text, p_wert jsonb, p_id text, p_name text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -95,4 +106,7 @@ begin
       '[]'::jsonb)), p_id);   -- LOT L (11.11.2026) : sans les notes ni les taux des AUTRES (interrupteur)
 end;
 $fn$
-;
+
+  $q$;
+end
+$lotl$;
