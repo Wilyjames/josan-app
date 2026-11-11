@@ -695,7 +695,7 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
         mitarbeiterName: clean(f.mitarbeiterName), baustelle: clean(f.baustelle),
         grund: durchAus ? "kriterium_aus" : uebergangenGrund(f),
       });
-      if (durchAus) durchRegel.add(kandidatSchluessel(periodeVon(f)));
+      if (durchAus) durchRegel.add(kandidatSchluessel(periodeVon(f))); else if (/_unbekannt$/.test(uebergangenGrund(f))) gewaehlt.add(kandidatSchluessel(periodeVon(f))); // MOD-1111 : pas jugeable ≠ disparu (cf. S199-4)
       continue;
     }
     const { von, bis } = periodeVon(f);
@@ -947,6 +947,6 @@ export function erholungGrund(fall) {
   // `gap` tel quel quand deux Schichten du même homme se recouvrent (BUGS-947
   // A.2) ; l'écran écrivait alors « Ruhezeit … nur -8 h ». Le fait se nomme.
   if (e.kleinsteStunden < 0)
-    return `Zwei Schichten überschneiden sich um ${h.replace("-", "")} h (Doppeleinsatz)`;
+    return `Zwei Schichten überschneiden sich um ${h.replace("-", "") === "0" ? "weniger als 0,1" : h.replace("-", "")} h (Doppeleinsatz)`;   // REV-1111 : jamais « um 0 h »
   return `Ruhezeit zwischen zwei Schichten nur ${h} h (ArbZG: 11 h)`;
 }

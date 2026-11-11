@@ -141,7 +141,7 @@ export function sucheAufgabe(eintrag, { tt = (x) => x } = {}) {
   // notification). Une seule autorite de mot pour un seul fait ; aucun second
   // vocabulaire dans la vue.
   const ort = `${clean(e.baustelle)} · ${zeitraum(e)}`;
-  const naechteWort = naechte == null ? "" : ` · ${naechte} ${tt("Nächte")}`;
+  const naechteWort = naechte == null ? "" : ` · ${naechte} ${tt(naechte === 1 ? "Nacht" : "Nächte")}`;
   return {
     id: ukSucheId(ref), ref,
     an: "dispo:" + UK_SUCHE_LESER[0],
@@ -178,7 +178,7 @@ export function freigabeHinweis(eintrag, { tt = (x) => x } = {}) {
     typ: UK_FREIGABE_TYP, prioritaet: "info",
     titel: tt("Unterkunft freigegeben"),
     text: `${zeitraum(e)}`
-      + (naechte == null ? "" : ` · ${naechte} ${tt("Nächte")}`)
+      + (naechte == null ? "" : ` · ${naechte} ${tt(naechte === 1 ? "Nacht" : "Nächte")}`)
       + (haus ? ` · ${haus}` : ""),
     unterkunftName: haus,
     naechte,
