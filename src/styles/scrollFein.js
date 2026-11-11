@@ -83,7 +83,7 @@ export const SCROLL_FEIN_VOILE_CSS = `
 .content .sec-b:empty,.content .sec:not(:has(*)),.content .kf-lt:empty,.content .stk:empty,.content .card:empty,
 .content .sec:has(>.sec-b:empty):not(:has(>.sec-h)){display:none}
 .content .sec-b:has(>.drow){scroll-snap-type:y proximity;scroll-padding-block:var(--sp-4)}
-.content .sec-b:has(>.drow)>.drow{scroll-snap-align:start}
+.content .sec-b:has(>.drow)>.drow,.content .sec-b:has(>.drow)>:first-child{scroll-snap-align:start}
 /* ---- 03.11.2026 · JOSAN-ASSISTENT · LA PAGE DEFILE DIRECTEMENT ----
    Inhaber : « oui la page doit défiler directement ». Le catalogue était un
    cadre borné (.kat-wrap, ~6 900 px dans 480) contenant 17 listes bornées
