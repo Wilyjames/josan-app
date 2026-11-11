@@ -43,6 +43,15 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111429100": [
+      "funktion:vorschuss_ist_eigen(p_x jsonb, p_ids text[], p_name text)",
+      "funktion:vorschuss_nicht_selbst_an()",
+      "funktion:vorschuss_selbst_ids()",
+      "koerper:app_state_vorschuss_garde()",
+      "koerper:vorschuss_ist_eigen(p_x jsonb, p_ids text[], p_name text)",
+      "koerper:vorschuss_nicht_selbst_an()",
+      "koerper:vorschuss_selbst_ids()"
     ]
   }
 }
