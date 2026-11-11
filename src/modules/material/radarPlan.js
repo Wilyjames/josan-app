@@ -16,8 +16,8 @@
 //  Rein (kein Magasin, kein React).
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { normName, normEinheit, planBedarfJeArtikelBaustelle } from "./logic.js";
-import { artikelFuerName } from "./materialName.js";
+import { normName, planBedarfJeArtikelBaustelle } from "./logic.js";
+import { artikelFuerName, einheitFamilie, einheitWort } from "./materialName.js";
 
 const R2 = (x) => Math.round((Number(x) || 0) * 100) / 100;
 
@@ -37,13 +37,29 @@ export function planListeJeBaustelle(weeks = [], inventar = [], bewegungen = [])
     if (!(g.menge > 0)) continue;
     const art = artikelFuerName(g.name, inventar, g.artikelId);
     const artEinheit = (art && clean(art.einheit)) || "Stück";
+    //  11.11.2026 · REVUE (M1.c-material) — L'UNITÉ SE COMPARE PAR SA
+    //  FAMILLE. `normEinheit` ne connaît que « meter » et « stück » ;
+    //  `einheitFamilie` est la table que la maison a nommée comme son
+    //  élargissement (`materialName.js:168`) et c'est celle que l'alerte du
+    //  Lager emploie (`lagerBedarf.js`, ordre de Wilfrid du 21.10). Avec la
+    //  table étroite, un plan qui écrit « Rollen » pour une fiche « Rolle »
+    //  était DÉCLARÉ EN CONFLIT, et la carte affichait « rollen » à la place
+    //  de l'unité de la fiche. Un faux désaccord use la confiance aussi
+    //  sûrement qu'un faux chiffre.
     const planEinheiten = [...(g.einheiten || [])].filter(Boolean);
-    const konflikt = !!art && planEinheiten.length > 0 && !planEinheiten.every((e) => e === normEinheit(artEinheit));
+    const ref = einheitFamilie(artEinheit);
+    const fremd = planEinheiten.filter((e) => einheitFamilie(e) !== ref);
+    const konflikt = !!art && fremd.length > 0;
     const bs = normName(g.baustelle);
     const s = (art && summe.get(`${art.id}|${bs}`)) || { aus: 0, zur: 0 };
     const zeile = {
       artikelId: art ? art.id : null, name: art ? art.name : g.name, menge: R2(g.menge),
-      einheit: art ? (konflikt ? planEinheiten.join("/") : artEinheit) : (planEinheiten.join("/") || "—"),
+      //  ET LE DÉSACCORD SE DIT AVEC LES DEUX UNITÉS. En conflit, la carte
+      //  n'écrivait QUE celles du plan : « Meter » seul, là où la fiche dit
+      //  « Stück » — le lecteur voyait une unité fausse, pas un désaccord.
+      einheit: art
+        ? (konflikt ? [artEinheit, ...new Set(fremd.map((e) => einheitWort(einheitFamilie(e))))].join("/") : artEinheit)
+        : (planEinheiten.map((e) => einheitWort(einheitFamilie(e))).join("/") || "—"),
       regel: g.taeglich ? "taeglich" : "vorhaltung",
       ausgegeben: R2(s.aus), zurueck: R2(s.zur), imBestand: !!art,
     };
