@@ -146,6 +146,10 @@ describe("⑤ l'écran ne compose plus « Stück » sur une somme d'unités", ()
     expect(MA, "« Mein Material » compte aussi par unité").toMatch(/beiDirKacheln\(mein, inventar, gesamt\)/);
     expect(MA).toMatch(/function beiDirKacheln[\s\S]*mengenJeEinheit\(mein, inventar\)/);
     expect(MA, "plus de « {gesamt} Teile bei dir » en dur").not.toMatch(/<strong>\{gesamt\}<\/strong><span>\{tt\("Teile bei dir"\)\}/);
+    // les DEUX cartes du Mitarbeiter (ce qu'il a chez lui, ce qu'on lui remet) disent
+    // l'unité quand ce n'est pas « Stück » : « 50 » d'un câble ne dit pas 50 quoi.
+    expect((MA.match(/ma-mat-qty">\{(m\.menge|draussen)\}\{einheitWortAuf\(a\)\}/g) || []).length).toBe(2);
+    expect(MA).toMatch(/function einheitWortAuf\(artikel\)[\s\S]*st\(ü\|u\)ck[\s\S]*return null/);
     expect(BST, "plus de somme nue derrière « Position(en) offen »").not.toMatch(/Position\(en\) offen"\)\} · \{zahlDe\(g\.mengeOffen\)\}/);
   });
 });
