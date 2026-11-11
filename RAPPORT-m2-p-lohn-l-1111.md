@@ -54,3 +54,8 @@ Doublons vérifiés sur le bus avant envoi : aucun.
 `git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 1, bancs cassés : 0.
 - `lohn-l-01-alleinsaetze-doppelt.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 2 passed (4)
 - `lohn-l-02-azk-uebersicht-quadratisch.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
+
+## Rejeu au EXPRESS 31i + interrupteurs EIN de la prod (PRET + PRET-DROITS sauf n52, n4 compris) — interrupteurs EIN au banc : 37 clés (@430312740c) — par le chef M2.chef-profils, 15:58Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 1, bancs cassés : 0.
+- `lohn-l-01-alleinsaetze-doppelt.rouge.test.js` (vitest) : code 1, rouge ; Tests 2 failed | 2 passed (4)
+- `lohn-l-02-azk-uebersicht-quadratisch.rouge.test.js` (vitest) : code 0, VERT (faute prouvée corrigée) ; Tests 3 passed (3)
