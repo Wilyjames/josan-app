@@ -38,3 +38,7 @@ registre `supabase/baseline/manifest-abweichungen.json`.
 - Bancs NON joués : banc entier du lot G (rien) ; bancs ciblés et build pas rejoués après la 2e fusion (79abc11cda).
 - RESTE : ① `git merge` de la tête du train (annoncée fddbebab1e), registre à refabriquer si conflit (même méthode : partir du train, appliquer les changements du lot G contre la base, vergleich à 0) ; ② `npm run build` + banc entier (6 tranches) ou au moins `src/__tests__/lot-g-1111 src/modules/lohn src/modules/dokumentation src/modules/projekte src/lib src/components src/data` ; ③ RENDU wagon à A (adresse annuaire/A.md ; sujet « lot-g », signé M1.lot-k), copie au chef.
 - Patchs en attente non commités : **aucun**. Messages du bus du lot G non traités : aucun reçu.
+
+## REPRISE M2 (M1.lot-k, 11:00Z) — en cours
+- `git merge origin/coord/train-ecrans-5` @fddbebab1e → sans conflit (registre non touché par 30b). `node scripts/db-manifest.mjs vergleich` → exit 0, 0 écart (64 accepté(s)). Migrations 107000/107100 : `git diff eb8976231b` nul.
+- Bancs ciblés + build : à jouer après le banc entier du lot K (machine 4 cœurs).
