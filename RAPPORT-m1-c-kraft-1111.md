@@ -131,3 +131,18 @@ Base : merge de `origin/coord/train-ecrans-5` @e7cd763130 (propre). Fichiers : `
 
 ## POINT D'ARRÊT HOTFIX
 Étapes 1–4 + Buchhaltung poussées. Rien d'ouvert dans le lot K-PROGNOSE. Prochaine : ce que M2 donne (les 12 fautes de la boîte attendent).
+
+---
+# WAGON TRAIN 32 (ordre de M2 12:36Z) — commits séparés du hotfix, même branche
+Base : express 31d @eadc4e6a19 fondu (merge propre).
+- **P053-1 (porte)** : déjà en place depuis le lot 1 (`monatsTor(zielMonat, "den Abzug auf <mois suivant> buchen")`, repository.js:1943) ; banc parcours-053 `abzug-vorschlag-vor-monatsschluss` vert. L'interrupteur AUS ne concerne que la bascule de mois, qui n'écrit rien (le verrou reste) — à confirmer par A.
+- **P053-2** : déjà en place (bouton Erinnern caché sans droit d'écriture) ; banc `erinnern-ohne-schreibrecht` vert.
+- **P053-4** : `hooks.js` — bestaetigen / ablehnen / stornieren relisent même après un refus (`try … finally refresh()`). Banc parcours-053 `abzug-zweites-fenster-veraltet` ROUGE (3) → VERT. (Bancs parcours-053 joués par copie temporaire depuis a/parcours-053-1111, non commités.)
+- **V-12** : `startVorschlag.js` — le départ n'est pré-rempli que si `adresseGenau` l'accepte (nouveau brouillon, premier passage, bouton « aus dem Profil »). **V-13** : `netzGesperrt()` avant le fetch photon. Banc `v12-v13-startadresse-und-photon` ROUGE → VERT.
+- **F22b** : eslint kraftstoff 1 → 0 sans règle désactivée (LeitstandBelege : porteur de clef par useState ; LeitstandAnfragen : `useNachfassRegarde` importé à sa source ; `src/__tests__/w4/r34-…pglite.test.js:41` : omission sans variable morte). Banc `f22b-eslint-kraftstoff-null` ROUGE → VERT. INFO à A.q-f22b (le ré-export de NachfassMarke peut partir).
+- **S-FLOTTE-10b** : relecture après l'envoi déjà là (`refresh`) ; `geraeteZeit.js` + carte du Leitstand : « Uhrzeit des Geräts » si `createdAtGeraet`. Banc `s-flotte-10b-geraetezeit` ROUGE → VERT. La sonde off-c-02 (Playwright) dépend de l'interrupteur AN côté serveur : non jouée ici.
+- **S-INDEX-12** : fait au lot 3 (M5).
+Chiffres : `src/modules/kraftstoff` + voisins → 0 (162 fichiers / 1993 tests) ; `npx eslint --quiet src/modules/kraftstoff` → 0 ; `vite build` → 0.
+
+## POINT D'ARRÊT
+Hotfix K-PROGNOSE complet ; wagon 32 poussé. Reste dans la boîte (non demandés par M2) : M1.r25 décision n° 15, P063-F5, P033-F3/F4/F6, `belegFehlt`/Aufrechnung, lenteurs. Branchement sur `src/lib/baustellenOrt.js` au réveil de M2.
