@@ -232,11 +232,11 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
   // ------------------------------------------------------------
   const vorschau = useMemo(() => (Array.isArray(weeks)
     ? ablaufVorschau({
-      weeks, sd: einstellungen, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen,
+      weeks, sd: einstellungen, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen,
       qualis: Array.isArray(qualis) ? qualis : null, jetzt: new Date(),
     })
     : null),
-  [weeks, qualis, vw.maDokumente, vw.dokumentTypen, einstellungen]);
+  [weeks, qualis, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, einstellungen]);
   // Les quatre types standard sont semés une seule fois. Le marqueur persistant
   // empêche qu'un type renommé ou supprimé revienne au prochain F5.
   // 10.09.2026 : puis, une fois, les doublons du catalogue se fondent (décision
@@ -982,7 +982,7 @@ export function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichne
   [vw.maDokumente, vw.dokumentTypen, maId]);
   // 11.09.2026 — l'état de CHAQUE fonction de cet homme, à la date du jour.
   // La liste suit son registre : la vider revient à n'avoir aucune fonction,
-  // et le bloc disparaît alors de lui-même.
+  // et le bloc disparaît alors de lui-même (LOT I, 11.11.2026 : pas de ligne « Helfer » présumée).
   const medTaktL = medizinStand(); const lage = useMemo(() => { void medTaktL; return funktionsLage(   // B2 : la réponse du serveur refait le calcul
     (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
     vw.dokumentTypen, fn, new Date(), einstellungen, { maId }); },   // DROITS-FUITES B2 : la personne, pour le oui / non du serveur
