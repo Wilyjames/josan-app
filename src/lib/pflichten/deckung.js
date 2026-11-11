@@ -673,7 +673,7 @@ export function pflichtenQuellen(deckungen, { jetzt = null } = {}) {
     // Une exception autorisée ouvre le geste : elle n'efface pas l'entrée (la
     // preuve manque toujours), mais elle le DIT dans le motif.
     out.push({
-      id: txt(p.id),
+      id: txt(p.id), title: (p.nachweisVerlangt ? (txt(p.nachweisVerlangt.typName) || txt(p.nachweisVerlangt.vorlage) || (Array.isArray(p.nachweisVerlangt.titel) ? p.nachweisVerlangt.titel.join(" / ") : txt(p.nachweisVerlangt.titel))) : "") || (p.objekt ? (txt(p.objekt.name) || txt(p.objekt.id)) : txt(p.art)),   // F35 : la carte nomme sa PIÈCE (`objektLesen` lit `title` d'abord)
       name: p.objekt ? (txt(p.objekt.name) || txt(p.objekt.id)) : txt(p.art),
       titel: p.nachweisVerlangt
         ? (txt(p.nachweisVerlangt.typName) || txt(p.nachweisVerlangt.vorlage)
