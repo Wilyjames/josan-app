@@ -850,6 +850,12 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
   - 428900 : **OUI**, derrière AUS. Elle ne change aucun calcul à AUS. Condition avant EIN (décision d'A) : à EIN, lohn peut supprimer du blob les Stundenlöhne `loehne`. Il faut donc d'abord prouver qu'aucune lecture de paie ne dépend encore de `app:stammdaten.loehne`, c'est-à-dire que chaque taux du blob existe aussi dans state:lohnsaetze. Le client lit encore `sd.loehne` (App.jsx, fusionné par stammdatenTabellen.js) ;
   - 428800 : **OUI**, derrière AUS (retrait de droit avec interrupteur). Avant EIN : l'accord d'A sur le retrait, avec la liste des profils qui perdent l'adresse.
 
+## §11.38 (11.11 ~21:55Z) — 303000 sort de LISTE-POSE-33 ; correction de mon VERT du §11.31
+- Prod 32i @c15b37dde7 : le fichier `20261111303000_rechte_setzen_rollenname.sql` n'est PAS dans l'arbre, ni au manifeste (829). Pour le registre, je n'ai pas d'accès : A le lit (`select version from supabase_migrations.schema_migrations where version = '20261111303000'`, attendu : 0 ligne).
+- Cause : le train 32 a sorti rev-rechte (662479e7c7, 13:35+01) parce que la garde `rollen-inventar-wache` ① est ROUGE sur le corps même de 303000 (`rechte_setzen` nomme les rôles, l.55-56).
+- Mon VERT du §11.31 (« seul le texte d'une erreur change ») était juste sur les droits, mais j'avais manqué ce rouge : je n'avais pas joué cette garde.
+- Tranché (§5, par analogie avec 426100 « revient avec son appelant ») : 303000 SORT de LISTE-POSE-33. Ni pose, ni manifeste. Elle revient avec son wagon, corrigé, et devra passer `rollen-inventar-wache`.
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).

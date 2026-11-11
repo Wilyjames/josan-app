@@ -6,7 +6,6 @@
 # ===== POSE DU 33, un fichier par ligne, dans l'ordre =====
 supabase/migrations/20261111107000_lot_g_nummer_ziehen.sql | candidat (= a/lot-g-offline-nummern-1111, sha 732c914d, avec les 3 classes) | nummern_server AUS
 supabase/migrations/20261111107100_lot_g_nummern_akte_dokumentation.sql | candidat | nummern_server AUS
-supabase/migrations/20261111303000_rechte_setzen_rollenname.sql | MANQUE au candidat : a/rev-statistik-1111 (sha 15a6463a) | aucun (texte d'une erreur)
 supabase/migrations/20261111307000_material_rueckgabe_stueck_ganz.sql | MANQUE au candidat : a/corr-g3-divers-1111 | material_stueck_ganz AUS
 supabase/migrations/20261111420900_s_lohn_freigabe_monat_garde_schalter.sql | MANQUE au candidat : m2/s-lohn-freigabe-1111 | lohn:freigabe_monat_garde AUS
 supabase/migrations/20261111422100_s_flotte_kraftstoff_geld_einsatzleitung_maske.sql | candidat | kraftstoff_geld_einsatzleitung_maske AUS
@@ -22,8 +21,9 @@ supabase/migrations/20261111428900_m2_loehne_entfernen_durch_lohn.sql | MANQUE a
 supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | MANQUE au candidat : a/mig-1111 (+ PATCH-a-mig-430000-bancs.patch) | schicht:nach_versand_streng AUS, puis AN (décision d'A)
 # ===== EN ATTENTE =====
 # lot_d 104000-104200 : correction de lot D d'abord (classes DANS 104000), puis reprouve d'A.mig.
-# ===== SORTIE DU 33 (A, 20:45Z) =====
-# 428600 : un interrupteur ne se rallume jamais par migration ; la preuve (a) des chemins client des rôles touchés manque. 428700 se pose et se rejoue identique SANS elle (PG16, base p33).
+# ===== SORTIES DU 33 =====
+# 303000 (A.mig 21:55Z) : sortie au train 32 avec rev-rechte (662479e7c7) parce que la garde rollen-inventar-wache ① est ROUGE sur SON corps (rechte_setzen nomme des rôles, l.55-56). Absente de l arbre et du manifeste 32i. Ni pose ni manifeste : elle revient avec son wagon, corrigée.
+# 428600 (A, 20:45Z) : un interrupteur ne se rallume jamais par migration ; la preuve (a) des chemins client des rôles touchés manque. 428700 se pose et se rejoue identique SANS elle (PG16, base p33).
 # ===== JAMAIS / EXCLUES (A, x253) =====
 # 421910, 421920, 421940, 421960 · 422000, 422200 · 426100 · 109000 · 030100 · 420400 · 421500
 # ===== AU CANDIDAT, À NE PAS POSER =====
