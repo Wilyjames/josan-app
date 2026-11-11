@@ -57,7 +57,10 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
   Bancs : lot-l-sicherheit, sante-prod, w4-reihenfolge, hygiene-base, m2-s-komm → 36 fichiers, 279 tests, code 0 ;
   m2-s-chantier + lot-c : 8 rouges, LES MÊMES sur le train seul @3ec56f5625 (préexistants : ln-appelants, ln-rpc-garde, 2 perf
   de policy, lot-c ④ temps).
-  En cours : 615 bancs PGlite + tranche 6/6 + build sur 2955375f3d.
+  Bancs PGlite, TOUS (670 fichiers *pglite*) sur 2955375f3d, BANK_TMP neuf : code 1 — 21 fichiers / 28 tests rouges ; rejoués seuls sur le
+  lot L : les mêmes 21 ; rejoués sur le train 32a SEUL @3ec56f5625 : les MÊMES 21 fichiers, les MÊMES 28 échecs → 0 rouge propre au lot L
+  (préexistants du 32a : comptes de politiques des miroirs *_kv_eintraege, plans de requête, empreintes, bornes de temps).
+  Tranche 6/6 + build : en cours.
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
