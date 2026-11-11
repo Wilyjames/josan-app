@@ -491,7 +491,7 @@ export function naechsteNachtragNr(nachtraege, projektId) {
  *  l'A-Nummer → une seule ligne A+B+C). La ligne fusionnée rassemble
  *  TOUS ses numéros, additionne les Schichten, unit les semaines.
  *  Comparaisons insensibles à la casse/espaces. Le plan est la source. */
-export function baustellenRegister({ weeks = [] } = {}) {
+function baustellenRegisterRoh({ weeks = [] } = {}) {   // revue 11.11 (PJ2) : le calcul ; la porte exportée, retenue, est en fin de fichier
   const norm = (x) => clean(x).toLowerCase();
   // AUDIT 06.08 (JOSAN-P1-046) — la fusion etait PARTITIONNEE PAR KUNDE avant
   // meme de commencer : le meme chantier saisi une fois avec le client et une
@@ -624,4 +624,26 @@ export function projektIstGemerkt({ weeks = [], projekt, katalogKunde = {}, heut
   const ist = rechne();
   jeProjekt.set(projekt, { katalog: katalogKunde, heute, ist });
   return ist;
+}
+
+// ============================================================
+//  11.11.2026 · REVUE PROJEKTE — PJ2 : LE REGISTRE REBÂTI À CHAQUE APPEL.
+//  `baustellenRegister` parcourt TOUT le plan (chaque semaine, chaque
+//  Einsatz) ; phasec/gruppe.js l'appelle à chaque recherche d'une grappe,
+//  checkliste.js et `kundenVorschlag` aussi. Le plan ne se modifie jamais en
+//  place (App.jsx : `weeks.slice()` puis remplacement ; `wocheAendern`
+//  clone) : même tableau et mêmes semaines → même registre. On retient donc
+//  le dernier résultat PAR TABLEAU (WeakMap, rien ne survit au plan), avec la
+//  liste des semaines lues : un tableau qu'un appelant aurait allongé ou
+//  dont il aurait remplacé une semaine se recalcule. Le registre rendu se
+//  LIT (aucun appelant ne le modifie).
+// ============================================================
+const registerMerker = new WeakMap();   // weeks -> { wochen: [semaine…], reg }
+export function baustellenRegister({ weeks = [] } = {}) {
+  if (!Array.isArray(weeks)) return baustellenRegisterRoh({ weeks });
+  const da = registerMerker.get(weeks);
+  if (da && da.wochen.length === weeks.length && da.wochen.every((w, i) => w === weeks[i])) return da.reg;
+  const reg = baustellenRegisterRoh({ weeks });
+  registerMerker.set(weeks, { wochen: weeks.slice(), reg });
+  return reg;
 }
