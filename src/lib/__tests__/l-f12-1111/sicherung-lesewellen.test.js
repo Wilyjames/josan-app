@@ -58,7 +58,8 @@ describe("la sauvegarde lit par vagues, et rend la même photo", () => {
     const photo = await sammleBackup();
     const ms = Date.now() - t0;
     const mesure = `[mesure] sammleBackup : ${Z.lectures} lectures, ${Z.vagues} vagues, ${Z.maxVol} en vol au plus, ${ms} ms`;
-    if (process.env.L_F12_MESURE) (await import("node:fs")).writeFileSync(process.env.L_F12_MESURE, mesure + "\n");   // la mesure du RAPPORT, sur demande
+    const ziel = (globalThis.process && globalThis.process.env && globalThis.process.env.L_F12_MESURE) || "";
+    if (ziel) (await import("node:fs")).writeFileSync(ziel, mesure + "\n");   // la mesure du RAPPORT, sur demande
     expect(Z.lectures, "le périmètre est lu en entier").toBeGreaterThanOrEqual(BACKUP_KEYS.length + 30 + 40 + 20);
     expect(Z.maxVol, "les lectures partent ensemble").toBeGreaterThan(1);
     expect(Z.maxVol, "mais jamais une rafale sans borne").toBeLessThanOrEqual(24);

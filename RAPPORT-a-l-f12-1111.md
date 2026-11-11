@@ -65,10 +65,22 @@ Aucune migration (aucun numéro utilisé). Aucun geste prod/staging. Aucune PR. 
 - `a/lot-c-sid-1111` (b620c01cd) modifie backup.js aux lignes 71, ~1058, ~1149, ~1350, ~1420 (sid + `ruf`) : aucune de mes zones ; mon import est sur la ligne de `roles.js`, pas sur la ligne 71.
 - Les bancs `src/__tests__/rev-lib-1111/{datev-csv-formel,split-uhrzeit-null,initials-emoji}.test.js` et les parts format de `mod-lib-1111/{g1-g7,k1-k6}` (a/rev-lib-1111) restent verts avec cette branche (mêmes sorties) ; ils ne sont pas repris ici (pas mes fichiers).
 
-## BANCS (codes nus)
+## BANCS (codes nus) — joués sur la tête du RENDU 1
 
-(voir la section mise à jour en bas, à chaque RENDU)
+- Un banc par faute, `src/lib/__tests__/l-f12-1111` (11 fichiers, 43 tests) : **0**. Chacun vu rouge avant sa correction (détail dans le tableau).
+- `npx vitest run src/lib/export` (4 fichiers, 20 tests) : **0**.
+- Liste complète des bancs qui lisent backup / geo / format / export-datev (`git grep` sur src, élargie aux bancs h3-module, lauf4 et gate-sweep ; 365 fichiers, 3 commandes en parallèle) : part 1 **1** (133 verts / 3 rouges, 1669 tests verts / 3 rouges), part 2 **0** (128 fichiers, 1839 tests), part 3 **0** (101 fichiers, 1359 tests).
+  Les 3 rouges :
+  1. `src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js` ② — **rouge sur la base** 2a8b95bc09 sans cette branche (vérifié dans un worktree de la base).
+  2. `src/__tests__/lauf4/un-trou-de-motif-accepte-n-importe-quel-libelle.test.js` ③ — **rouge sur la base** de même.
+  3. `src/__tests__/lauf4/liens.test.js` ⑨ « table en retard : relancer node scripts/v10/lauf4/liens.mjs --plan » — **dû à cette branche, attendu** : la table des liens est un artefact fabriqué (pas mon fichier) qui recopie, porte par porte, les fonctions appelées ; `backupHerunterladen`, `dashboardsZuruecksetzen`, `adminProtokolleLoeschen`, `monatOeffnenSicherung` appellent maintenant le juge (R24-01). Le registre lui-même est identique (5100 liens, mêmes identifiants, vérifié par diff) ; seul le champ `portesCiteesInconnues` bouge. **À refabriquer au train** avec les autres artefacts.
+- `src/__tests__/h3-module` (14 fichiers, 208 tests) : **0**. `src/__tests__/lauf4/kontrollen.test.js` : **0** (fichiers de jour du Gate Sweep identiques à l'octet près).
+- `npm run build` : **0**.
+- eslint sur mes 5 sources et mes bancs neufs : **0** erreur. (4 erreurs préexistantes dans les deux bancs h3-module, lignes que je n'ai pas touchées : `process`, `__dirname`, variable inutilisée — famille F22b.)
+- Invariants : App.jsx 22520, styles.js 21440, roles.js 1901 (non touchés) ; backup.js 2271, format.js 402, geo.js 458, datev.js 385, datevBuchungsstapel.js 300.
+- La suite ENTIÈRE (5 748 fichiers) n'a pas été jouée jusqu'au bout : deux tentatives, interrompues (redémarrage de la machine, puis durée > 1 h) ; 132 660 tests étaient passés sans un rouge à la première interruption (état : F12a–c, F12f, format.js). C'est au train de la rejouer.
 
 ## POINT D'ARRÊT
 
-En cours — voir la fin du fichier.
+RENDU 1 envoyé (tête : voir `git log -1`). Rien d'inachevé, rien de non poussé.
+Suite (wagon suivant) : restauration — écritures du plan par classes (lenteur), `letztesResetBackupWiederherstellen` (message trompeur quand la lecture du filet tombe), S-INDEX-16 dès que A.l-storage livre la porte « clés seules », fautes routées par M1/M2.
