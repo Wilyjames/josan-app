@@ -177,5 +177,7 @@ En cours : 088-1 et P100-05 rejugés sur les correctifs neufs de M1 (a/rev-dokum
 ## Express 31d @eadc4e6a1 (12:35Z) — delta par le chef
 Correctifs des rouges nés au 31 (a/fix31-1111 @4208ae1b58 : Papierkorb, namenUmhaengen, banc Tank) + hotfix Team Dispo 2d7f16bb1 (KommTeam.jsx, kommRahmen.css). Aucun hash de correctif « pas dans ce train » (v01–v18) ne devient ancêtre ; aucune faute PROUVÉE ne touche ces fichiers (pas de risque de régression). Les fautes Team (P017-*, P027-*, P047-*, P067-*, P085-*, P087-*, P097-*) et Papierkorb (050-F3, P070-07, P100-04) restent PAS DANS CE TRAIN : rejeu de leurs bancs au train 32 (Lot C, rev-dispoteam). Compte inchangé.
 
+## Express 31e @341b2c658 (13:48Z) : HOTFIX Tank, seul fichier de l'app src/modules/maB3/ma-b3.css. Aucune faute PROUVÉE ni correctif « pas dans ce train » ne le touche ; 8310ecf95 (P096-04) toujours hors. Compte inchangé.
+
 ## POINT D'ARRÊT
 11.11 12:20Z — compte du TRAIN 31 FINI pour les 100 parcours : 154 PROUVÉES / 3 ROUVERTES / 253 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. M2.v18 a fini (à archiver par M2). Prochain pas : train 32 (migrations ; lot-c, rev-verlauf, lot-k, l-supakv…) → delta par le chef ou une fenêtre rouverte avec accord de M2, en suivant DELTA-31.md de v18 (jeu exact des commits annulés, BANK_TMP/TMPDIR courts et neufs).
