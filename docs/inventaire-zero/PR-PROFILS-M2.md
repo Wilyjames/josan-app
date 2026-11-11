@@ -1,6 +1,6 @@
 # PR-* des profils — état zéro (M2.ouv-profils)
 
-Prod rejouée : origin/coord/train-ecrans-5 @59df7dbdb8, 37 interrupteurs EIN au banc. Mis à jour : 18:48Z le 11.11.
+Prod rejouée : origin/coord/train-ecrans-5 @59df7dbdb8, 37 interrupteurs EIN au banc. Mis à jour : 19:02Z le 11.11.
 États : PROUVÉE (banc vert dans l'arbre de prod) · WAGON (correctif + banc, branche depuis la prod) · FAUTE (propriétaire hors M2) · PRISE (autre fenêtre) · EN COURS.
 
 | id | état | branche, banc ou FAUTE |
@@ -24,10 +24,10 @@ Prod rejouée : origin/coord/train-ecrans-5 @59df7dbdb8, 37 interrupteurs EIN au
 | PR-dispo-f-03 | EN COURS | rejeu 31q |
 | PR-dispo-f-04 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-dispo-f-05 | EN COURS | rejeu 31q |
-| PR-dispo-l-01 | EN COURS | rejeu 31q |
-| PR-dispo-l-02 | EN COURS | rejeu 31q |
+| PR-dispo-l-01 | PROUVÉE | src/__tests__/l-f19-1111/pr-dispo-l-01-praesenz-einmal-lesen.test.js ; sonde profil verte sur 32b |
+| PR-dispo-l-02 | PROUVÉE | src/__tests__/l-supakv-1111/pr-dispo-l-02-part-mit-zeilen.test.js ; cas profil vert (témoin rouge voulu : relecture 046-1) |
 | PR-dispo-l-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-dispo-l-04 | EN COURS | rejeu 31q |
+| PR-dispo-l-04 | WAGON | m2/zero-pr-dispo-l-04-1111 @93df3adfe7 (statistik/useFirmenErgebnisse.js) |
 | PR-gf-c-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-gf-c-02 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-gf-c-03 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
@@ -110,14 +110,14 @@ Prod rejouée : origin/coord/train-ecrans-5 @59df7dbdb8, 37 interrupteurs EIN au
 | PR-verw-c-06 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-c-07 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-c-08 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-verw-c-09 | EN COURS | rejeu 31q |
+| PR-verw-c-09 | PRISE | M1.c-flotte : a/rev-fahrgemeinschaft-1111 @432e0667d0 (rendu à A 14:15Z, pas encore au train) ; banc profil vert avec ce wagon |
 | PR-verw-c-10 | EN COURS | rejeu 31q |
 | PR-verw-f-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
 | PR-verw-l-01 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-verw-l-02 | EN COURS | rejeu 31q |
-| PR-verw-l-03 | EN COURS | rejeu 31q |
-| PR-verw-l-04 | EN COURS | rejeu 31q |
+| PR-verw-l-02 | PROUVÉE | src/__tests__/m2-s-chantier/pd-doku-wochen-n1.test.js vert ; banc profil vert sur 32b |
+| PR-verw-l-03 | FAUTE | A.chef-train (build, scripts/lib/chunk-plan.mjs) |
+| PR-verw-l-04 | FAUTE | A.chef-lib (src/lib/dokument/ablage.js, planFolger.js) |
 | PR-verw-l-05 | PROUVÉE | déjà prouvée en prod 31m–31o (relève chef-profils) |
-| PR-verw-l-06 | EN COURS | rejeu 31q |
+| PR-verw-l-06 | BLOQUÉ | faute jamais établie (frappe 1,7 s filtre Material, cause à tracer) : ni banc ni sonde |
 
-Compte : EN 77 · PRISE 1 · PROUVÉE 34 · WAGON 2 · 
+Compte : BLOQUÉ 1 · EN 69 · FAUTE 2 · PRISE 2 · PROUVÉE 37 · WAGON 3 · 
