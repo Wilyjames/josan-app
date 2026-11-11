@@ -114,8 +114,73 @@ Rien n'est cassé ailleurs par 30b : aucune autre géométrie ne bouge entre les
   la fenêtre et la page défile : +57 px à 1900 et à 1440, **+121 px au téléphone** (390 et 360 ; la page monte à 1029 px pour
   844 de fenêtre). La saisie du fil sort de l'écran.
 
-## POINT D'ARRÊT
-Point 1 de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi, mon patch 1 retiré.
-Fautes 2 et 3 : patchs et bancs rouges prêts (@9bda37e9db), **à envoyer à M1.t-dispoteam** (les deux fichiers sont dans
-`src/modules/dispoteam/komm/`). Suite : point 4, puis point 3, puis le tour des 7 onglets au téléphone, puis
-PR-dispo-f-05 (aperçu des fils à 4,22:1, signalée par M2.p-dispo-f).
+---
+
+# FAUTE HOTFIX-TEAM-CSS-4 — « + Vollbild » collé au titre (point 4 de l'ordre de Wilfrid) — 11.11.2026
+
+**Ce qu'on voit** : en tête de la colonne de gauche de Team, le geste du plein écran — « ⤢ Vollbild » hors plein écran,
+« ⤡ Zurück » dedans — est posé SUR la rangée du titre de la rubrique, 8 px devant lui, en texte nu (ni cadre, ni fond :
+`kommRahmen.css:1362` lui retire `background` et `border`). On lit **« + Vollbild   Aufgaben »** comme un seul titre.
+Et le titre, poussé par le geste, **perd le bord gauche de sa colonne** : il ne s'aligne plus sur le texte qui le suit.
+
+**Mesuré dans l'app bâtie** (bord droit du geste → bord gauche du titre, les deux états) : 1900 : 423 → 431 ;
+1440 : 413 → 421 ; 390 et 360 : 113 → 121 ; en plein écran : 102 → 110. **8 px partout.**
+Au banc (bord gauche du TEXTE du titre vs bord gauche du texte de la colonne) : **87 à 93 px de décalage** aux 4 tailles.
+
+| taille | état | avant : geste / titre | après : geste / titre |
+|---|---|---|---|
+| 1900×980 | plein écran | 12,88,90,36 / **110**,94 | 12,84,90,36 / **18**,138 |
+| 1900×980 | après Zurück | 328,133,95,36 / **431**,139 | 328,129,95,36 / **334**,183 |
+| 1440×900 | plein écran | 12,88,90,36 / **110**,94 | 12,84,90,36 / **18**,138 |
+| 1440×900 | après Zurück | 318,133,95,36 / **421**,139 | 318,129,95,36 / **324**,183 |
+| 390×844 | plein écran | 8,91,90,36 / **106**,95 | 8,81,90,36 / **18**,139 |
+| 390×844 | après Zurück | 18,211,95,36 / **121**,215 | 18,201,95,36 / **28**,259 |
+| 360×740 | plein écran | 8,91,90,36 / **106**,95 | 8,81,90,36 / **18**,139 |
+| 360×740 | après Zurück | 18,211,95,36 / **121**,215 | 18,201,95,36 / **28**,259 |
+
+Après : le bas du geste est toujours au-dessus du haut du titre, et le titre est à 18 px du bord de sa colonne —
+le même retrait que le texte dessous.
+
+**Propriétaire** : M1.t-dispoteam (`src/modules/dispoteam/komm/kommRahmen.css`).
+**Patch** : `HOTFIX-TEAM-CSS/4-dispoteam-vollbild-am-titel.patch` — CSS seul, aucun JSX, deux endroits :
+- lignes 445–450 : les deux règles sous garde de largeur (≥ 1280 : le titre padde à gauche de la largeur de la sortie ;
+  < 1280 : la sortie prend sa propre rangée) sont remplacées par **la seconde, sans garde** ;
+- lignes 849–852 (téléphone) : la sortie **garde sa pose absolue** — le banc `komm-12-vollbild-premium` l'y épingle
+  (`position:absolute`, décision KOMM-12 de Wilfrid du 09.11) — mais dans une bande de 44 px qui lui est propre
+  (`#left{padding-top:44px}`, `height:44px` au lieu de `var(--km-lh-h,64px)`), et le `padding-left` calculé du titre
+  est retiré. Aucune borne de banc n'est touchée.
+
+**Pourquoi ce choix** (Wilfrid absent, je tranche sur le Wortlaut) : la maison avait DÉJÀ écrit la règle, dans ce
+fichier même, pour les colonnes étroites — « la sortie et ses pastilles prennent leur propre rangée au-dessus du titre
+(le titre garde toute la largeur, rien ne se chevauche) ». Je ne l'invente pas : je lève la garde de largeur qui
+l'empêchait de valoir au-delà de 1280 et au téléphone. Le Wortlaut tranche aussi le fond : §(131), « comme prüf
+assistent les ecritures sont collés » → ce qui est collé n'est pas un réglage d'air, c'est deux choses qui n'ont pas
+leur place ; la maison y répond en leur donnant chacune la sienne, pas en poussant un espace. Même famille que
+`.konto-st` (« ✓ Aktiv » collé à son bouton) cité au même endroit.
+
+**Banc rouge** : `src/__tests__/hotfix-team-css-1111/h4-vollbild-am-titel.rouge.test.js`
+(scène neuve `browser/vollbild.jsx` : la sortie RÉELLE `VollbildLeiste` + la rubrique RÉELLE `AufgabenPanel` dans le
+cadre réel `.teamapp › .shell › .app › #rail + #left + #chat`, feuilles réelles, aucun réseau).
+Il juge : le bord gauche du TEXTE du titre = le bord gauche du texte de sa colonne (± 2 px), et le bas du geste est
+au-dessus du haut du titre. 5 tailles × 2 états.
+→ **sans le patch : 8 rouges** (1900, 1440, 390, 360) **et 2 verts à 1100×900** — le TÉMOIN : là, la règle de la maison
+s'applique déjà, et le banc le voit. → **avec le patch : 10 verts.**
+Rien d'autre ne casse : `src/modules/dispoteam/__tests__` + `team-3css` + `design.klassen-existieren` =
+**71 fichiers, 525 verts, 1 sauté**, patch posé.
+
+**Captures** : `HOTFIX-TEAM-CSS/captures/4-vollbild/` — `team-<état>-aufgaben-<taille>-p4-avant.png` et `-p4-apres.png`
+(et les onglets Chats), mesures dans `mesures-4-apres.json`. 0 appel hors 127.0.0.1.
+
+## POINT D'ARRÊT (11.11, après la faute 4)
+- Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
+  états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
+- Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
+  patchs et bancs rouges prêts (@9bda37e9db), **envoyés à M1.t-dispoteam** le 11.11 à 09:31Z.
+- Point **4** (« + Vollbild » collé au titre) : **fini de mon côté** — patch, banc rouge (8 rouges + 2 verts témoins),
+  captures avant/après, RENDU à M1.t-dispoteam.
+- **Reste** : point **3** (volet droit « Wähle einen Chat aus » vide et trop large sur un onglet sans fil — confirmé au
+  bureau : 918 px sur 1548 à 1900, 632 sur 1108 à 1440), puis le **tour des 7 onglets au téléphone** (390 et 360, les
+  56 captures de `captures/30b/` sont la matière), puis **PR-dispo-f-05** (aperçu des fils à 4,22:1, `kommRahmen.css:496`,
+  signalée par M2.p-dispo-f le 11.11 à 09:11Z).
+- Après le déploiement du 30b (INFO « TRAIN 30b en prod » sur le bus) : tout rejouer sur la nouvelle tête de
+  `origin/coord/train-ecrans-5` (local seulement) et rendre le verdict final à A et à M2.

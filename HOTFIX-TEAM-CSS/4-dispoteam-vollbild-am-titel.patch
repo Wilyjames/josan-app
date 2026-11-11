@@ -1,0 +1,38 @@
+diff --git a/src/modules/dispoteam/komm/kommRahmen.css b/src/modules/dispoteam/komm/kommRahmen.css
+index f617597b5..87ea2ae52 100644
+--- a/src/modules/dispoteam/komm/kommRahmen.css
++++ b/src/modules/dispoteam/komm/kommRahmen.css
+@@ -442,12 +442,11 @@ html[data-komm-voll] #komm-maquette.teamapp{margin:0;height:100dvh;max-width:non
+ [data-theme=dark] #komm-maquette.teamapp .km-voll-pille{background:color-mix(in srgb,var(--akzent) 22%,var(--flaeche));color:var(--tm-auf-nacht)}
+ [data-theme=dark] #komm-maquette.teamapp .km-voll-pille.k{background:color-mix(in srgb,var(--tm-auf-nacht) 14%,var(--flaeche));color:var(--tm-auf-nacht)}
+ [data-theme=dark] #komm-maquette.teamapp .km-voll-knopf{background:color-mix(in srgb,var(--tm-auf-nacht) 12%,transparent);color:var(--tm-auf-nacht)}
+-@media (min-width:1280px){#komm-maquette.teamapp:has(.km-voll) #left>.lh{padding-left:calc(var(--team-voll-breite,180px) + var(--sp-2))}}
+-/* Sous 1280, la colonne de gauche fait 320–440 : la sortie et ses pastilles prennent leur propre rangée au-dessus du titre (le titre garde
+-   toute la largeur, rien ne se chevauche). */
+-@media (max-width:1279px){
+-  #komm-maquette.teamapp .km-voll{position:static;flex:none;padding:var(--sp-2) var(--sp-3) 0}
+-}
++/* HOTFIX-TEAM-CSS-4 (Wilfrid, 11.11 : « + Vollbild collé au titre ») — à 1280 et au-delà, la sortie était POSÉE sur la rangée du titre,
++   8 px devant lui et en texte nu : « + Vollbild   Aufgaben » se lit comme un seul titre, et le titre perdait le bord gauche de sa colonne
++   (87 à 93 px de décalage, mesuré). La règle que la maison avait déjà écrite pour les colonnes étroites — la sortie et ses pastilles
++   prennent leur PROPRE RANGÉE au-dessus du titre, le titre garde toute la largeur, rien ne se chevauche — vaut maintenant à TOUTE largeur. */
++#komm-maquette.teamapp .km-voll{position:static;flex:none;padding:var(--sp-2) var(--sp-3) 0}
+ /* KOMM-11 · team-v39-responsive (A 23:27Z, « tout autre élément coupé = rouge ») : à 320–360, le titre du fil n'a que ~67 px entre l'avatar
+    et les boutons (44 chacun) ; l'avatar de l'en-tête s'efface et le titre passe à la ligne au lieu d'être coupé (team.js le coupait net). */
+ @media (max-width:360px){
+@@ -846,10 +845,12 @@ html[data-komm-voll] .jd-knopf:is(:hover,:focus-visible){opacity:1}
+   html[data-komm-voll] #komm-maquette.teamapp #rail::-webkit-scrollbar{display:none}
+   html[data-komm-voll] #komm-maquette.teamapp #rail .rb{flex:none}
+   html[data-komm-voll] #komm-maquette.teamapp #rail .sp{flex:0 0 var(--sp-3)}
+-  #komm-maquette.teamapp #left:has(>.km-voll[data-telefon]){position:relative}
+-  #komm-maquette.teamapp .km-voll[data-telefon]{position:absolute;z-index:3;top:0;left:var(--sp-2);height:var(--km-lh-h,64px);padding:0;display:flex;align-items:center}
++  /* HOTFIX-TEAM-CSS-4 (téléphone) : la sortie restait POSÉE sur la rangée du titre et poussait le titre de 87 px vers la droite —
++     « ← Zurück  Aufgaben » sur une seule ligne, le titre désaligné du texte dessous. Elle garde sa pose absolue (KOMM-12, banc
++     komm-12-vollbild-premium), mais dans une BANDE DE 44 px qui lui est propre, en tête de la colonne : le titre retrouve son bord. */
++  #komm-maquette.teamapp #left:has(>.km-voll[data-telefon]){position:relative;padding-top:44px}
++  #komm-maquette.teamapp .km-voll[data-telefon]{position:absolute;z-index:3;top:0;left:var(--sp-2);height:44px;padding:0;display:flex;align-items:center}
+   #komm-maquette.teamapp .km-voll[data-telefon] .km-voll-knopf{min-height:36px;padding:0 var(--sp-3) 0 var(--sp-2);font-size:.86rem}
+-  #komm-maquette.teamapp #left:has(>.km-voll[data-telefon])>.lh{padding-left:calc(var(--team-voll-breite,104px) + var(--sp-2))}
+   /* ⑤ fil ouvert : le rail (rubriques) n'a rien à faire au-dessus du fil — il laissait un moignon de 26 px en haut à gauche */
+   html[data-komm-voll] #komm-maquette.teamapp .app[data-view="thread"] #rail{display:none}
+   html[data-komm-voll] #komm-maquette.teamapp .app[data-view="thread"]{row-gap:0}
