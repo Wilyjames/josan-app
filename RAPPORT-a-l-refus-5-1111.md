@@ -16,6 +16,15 @@ Branche partie de la prod 32g, coord/train-ecrans-5 @1627764b56.
   - Appel à poser : `papierkorbLesbar: darfPapierkorbLesen(drole)` dans les quellen de GlobalSearch, ou bien l'entrée « Papierkorb » de sa recommandation.
 - Règle liens ⑦ : globalSuche.js n'y produit aucun écart. ⑦ est déjà rouge sur 32g sans ce changement : ses 20 écarts portent tous sur src/lib/rechte.js:133 et :177. Le registre est à relancer (`node scripts/v10/lauf4/liens.mjs`) par son propriétaire, au train.
 
+## Fusion 32h
+La prod de l'express 32h (@9a67ffc849) est fusionnée par merge. Conflit dans globalSuche.js, résolu ainsi :
+- la disposition de 32h est gardée, avec SCHIRM_STICHWORTE déplacé en fin de fichier ;
+- l'usage de la l. 166 est remplacé une pour une ;
+- schirmStichworte reste en fin de module.
+
+Après la fusion : bancs globalSuche, l-refus-5 et p100 : 22 fichiers verts, 191 tests.
+⑦ reste rouge, uniquement sur rechte.js:133/:177, comme sur 32h seul.
+
 ## Build et migrations
 Build 0. Aucune migration.
 
