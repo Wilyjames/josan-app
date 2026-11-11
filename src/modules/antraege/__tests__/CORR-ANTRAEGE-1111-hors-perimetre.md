@@ -62,3 +62,14 @@ passer la liste de l'écran du dessus (App.jsx:5832, prop neuve) avec sa règle 
 ## P095-Q1 — ce qui reste
 Les anciens Tausch/Vorschuss de `state:antraege` sont maintenant LUS et montrés (lecture seule). Les décider ou les
 reprendre dans `state:sonstige_antraege` serait une migration de données : décision du propriétaire.
+
+## 075-2 — Krankmeldung masquée (typ « abwesend »), suite hors périmètre
+- `src/legacy/App.jsx:13146` (`ANTRAG_META` sans `abwesend`, repli sur `urlaub`) — obtenu : « 🏖 Urlaub / Abwesenheit » →
+  attendu : « Abwesenheit » neutre. Correction du parcours 075 : ajouter `abwesend:{label:"Abwesenheit",ic:"🚫",c:C.slate}`.
+- `src/legacy/App.jsx:13599` : rien à changer pour le décideur — `antragZiel("abwesend").entscheiden` rend maintenant
+  ceux qui décident Urlaub ET Krank (Geschäftsführung · Administrator), sans trahir le motif.
+- Vu en passant, non corrigé (aucun écran vivant ne l'appelle avec ce type) : `typInfo("abwesend")`
+  (`src/modules/antraege/logic.js:262`) retombe sur « Schicht-Tausch ».
+
+## P065-G4 — motif long qui sort de la carte
+- `src/styles.js:2805` (`.kf-item-g` sans coupure) : `overflow-wrap:anywhere` sur la même ligne (rapport 065).
