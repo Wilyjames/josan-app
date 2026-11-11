@@ -25,6 +25,13 @@ Déjà connues, revues ici sans nouveau n° : P002-4 (« digital erfasst ✓ » 
 - `npx eslint src/__tests__/profils-1111/ scripts/profils-1111/` → 0
 - `node scripts/profils-1111/ma-c-chat-dispo-liest.mjs --paare 3` → 1 (ROT 6 envoyés, 4 en base) ; `--dispo-spaet 3000` → 0
 
+## Train 30 en prod @b8f4157fed (merge 09:21Z, jamais rebase)
+- `git diff --name-only 2a8b95bc09 b8f4157fed` : 30 fichiers, dont 7 de l'app hors données/migration. Aucun ne touche les fichiers des 7 fautes
+  (echtzeitAbgleich.js, storage.js, App.jsx, planGesten.js, DispoFaden.jsx, MaTeamUnterSchirm.jsx).
+- Bancs rejoués sur la tête fusionnée : vitest profils-1111 → 1 (7 fichiers rouges, 11 rouges voulus, 6 garde-fous verts) ; eslint → 0.
+  Les 7 fautes restent ouvertes ; aucune n'est « fondue » dans le train 30.
+- Écrans Mitarbeiter touchés par le train : MaFuerDich (anforderungen), FahrgemeinschaftBereich. Je ne les ai pas rejoués en collision dans ce tour.
+
 ## POINT D'ARRÊT
 Passage 1 fini sur la candidate du train 30 : tous les écrans qui écrivent joués, 7 fautes routées.
 **Fini, en attente du prochain train** (merge de la tête, rejouer les écrans touchés, rejouer les bancs .rouge des fautes « fondues »).
