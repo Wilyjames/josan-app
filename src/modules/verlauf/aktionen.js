@@ -1199,7 +1199,7 @@ export const AKTION_LABEL = {
   papierkorb_wiederhergestellt: "Aus dem Papierkorb wiederhergestellt",
   papierkorb_endgueltig_geloescht: "Aus dem Papierkorb endgültig gelöscht",   // QCM K12.8b (Inhaber 30.10.2026) : der ausdrückliche Griff des Administrators
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
-  bewegung_storniert: "Materialbewegung storniert",
+  bewegung_storniert: "Kraftstoff-Kontobewegung storniert",   // BA-05 · AB-98 : émis par le seul Kraftstoff (dette reprise), jamais par le Material
   buero_bearbeitet: "Büro-Eintrag bearbeitet",
   buero_wiederhergestellt: "Büro-Eintrag wiederhergestellt",
   dashboards_zurueckgesetzt: "Dashboards zurückgesetzt",
