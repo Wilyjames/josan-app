@@ -44,7 +44,7 @@ import {
   verbrauchFehler, stornoGrundFehler, IST_UNBEKANNT,
 } from "../bewegung.js";
 // 01.10.2026 · décision 38 — le mot de la règle qui a joué sur « Noch draußen ».
-import { VERBRAUCHSART_WORT } from "../verbrauchsart.js";
+import { VERBRAUCHSART_WORT } from "../verbrauchsart.js"; import { verbrauchEreignisId } from "../verbrauchEreignis.js";   // eslint react-refresh : un fichier de composant n'exporte que des composants
 
 const txt = (v) => String(v == null ? "" : v).trim();
 /** Un nombre tel que la maison l'écrit : la virgule décimale, jamais le
@@ -470,20 +470,4 @@ export default function MaterialLageVerbrauch({
       )}
     </section>
   );
-}
-
-// ============================================================
-//  27.10.2026 · AUDIT MATERIAL n°9 — UNE CLEF D'ÉVÉNEMENT PAR ENVOI.
-//
-//  Sans `ereignisId`, la porte reconnaît un événement à son CONTENU (article,
-//  Schicht, Menge, acteur — `ereignisSchluessel`, bewegung.js) : une vraie
-//  seconde pose identique était rendue comme la première, et le bilan perdait
-//  la moitié de ce qui avait été posé (banc `audit-mat-09-…`). La clef est
-//  frappée par l'ÉMETTEUR, une fois par envoi, et elle voyage avec lui : la
-//  file qui rejoue retrouve l'enregistrement, un second envoi est un fait.
-// ============================================================
-export function verbrauchEreignisId() {
-  return (typeof crypto !== "undefined" && crypto.randomUUID)
-    ? "vb-" + crypto.randomUUID()
-    : "vb-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
 }

@@ -23,7 +23,7 @@ import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { materialRepository } from "../repository.js";
-import { verbrauchEreignisId } from "../components/MaterialLageVerbrauch.jsx";
+import { verbrauchEreignisId } from "../verbrauchEreignis.js";
 import { _resetDemo } from "../../notifications/repository.js";
 
 const SCHIRM = readFileSync(new URL("../components/MaterialLageVerbrauch.jsx", import.meta.url), "utf8");
