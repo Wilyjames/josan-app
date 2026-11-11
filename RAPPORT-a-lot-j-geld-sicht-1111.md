@@ -119,3 +119,4 @@ Tête = ce commit. RENDU « MIG 109000 109100 » envoyé à A. Reste : tranches 
 - Banc entier sur 4ef01c3a88 — tranche 1/6 : 1012 verts, 1 rouge, code 1. Rouge seul : maB3/rev-mab3-1111-tasten (« Belege offen », sélecteur data-a=tkDet) — rouge AUSSI sur la candidate d39850566f (code 1), lot sans diff dans maB3 → pas du lot (rev-mab3 8 vs rev-mab3 6).
 - 12:22Z : tranche 2/6 en cours sur 4ef01c3a88.
 - Tranche 2/6 sur 4ef01c3a88 : 1012 verts + 1 sauté, code 0.
+- 12:38Z : tranche 3/6 en cours.
