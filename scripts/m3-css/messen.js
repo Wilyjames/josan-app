@@ -77,6 +77,7 @@ export function messen(opt = {}) {
     if (!rects.length) continue;
     const r = el.getBoundingClientRect();
     if (!sichtbar(el, r)) continue;
+    if (r.width < 4 || r.height < 4) continue;              // replié exprès (largeur 1 px, clip) : rien de peint
     if (r.bottom < 0 || r.top > vh * 3) continue;          // trois écrans de haut, pas plus
     if (versteckt(el)) continue;
     feuilles.push({ el, rects, r });
