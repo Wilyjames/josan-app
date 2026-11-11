@@ -80,7 +80,28 @@ export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;einsatzWel
 // son travail, sa PSA et sa responsabilité — sans lui redemander un mot.
 export function schnappschuss(e,monday){const dd=monday?dayDate(monday,e.tag):null;
   return{d:dd?isoDay(dd):"",u:e.uhrzeit||"",b:e.baustelle||"",t:e.tp||"",f:e.funktion||""};}
-export const fingerprint=(snap)=>snap?`${snap.d}|${snap.u}|${snap.b}|${snap.t}|${snap.f||""}`:"";
+// F-PLAN-12 · les cinq champs étaient collés par un « | » BRUT. Une Baustelle
+// qui en porte un (« Strecke 6340 | km 12 ») décalait tout : la fonction se
+// comparait au Treffpunkt, et changer un homme de Sicherungsposten à
+// Bahnübergangsposten ne se voyait plus — sa confirmation restait acquise.
+// Le séparateur s'échappe donc, lui et la contre-oblique qui l'échappe.
+// Une empreinte dont aucun champ ne porte « | » ni « \ » s'écrit EXACTEMENT
+// comme avant : tout le parc déjà enregistré reste lisible tel quel.
+const fpEsc=(v)=>String(v??"").replace(/\\/g,"\\\\").replace(/\|/g,"\\|");
+/** Les champs d'une empreinte, « \| » et « \\ » rendus à leur caractère. */
+const fpTeile=(v)=>{const s=String(v??"");const out=[];let cur="";
+  for(let i=0;i<s.length;i++){const c=s[i];
+    if(c==="\\"&&i+1<s.length){cur+=s[++i];continue;}
+    if(c==="|"){out.push(cur);cur="";continue;}
+    cur+=c;}
+  out.push(cur);return out;};
+/** Une empreinte ÉCRITE AVANT l'échappement, dont un champ portait « | », se
+ *  relit en ancrant les positions sûres — date et heure par le début, fonction
+ *  et Treffpunkt par la fin — et en rendant le reste à la Baustelle. La
+ *  confirmation déjà donnée reste ainsi reconnue : on ne redemande pas un mot
+ *  à un homme parce que le format a changé sous lui. */
+const fpAltAnkern=(t)=>{if(t.length<=5)return t;const r=t.slice(2),f=r.pop(),tp=r.pop();return[t[0],t[1],r.join("|"),tp,f];};
+export const fingerprint=(snap)=>snap?[snap.d,snap.u,snap.b,snap.t,snap.f||""].map(fpEsc).join("|"):"";
 
 // ---------- §3.4 : ce qui change VRAIMENT une Schicht ----------
 // « Une correction administrative sans impact n'annule pas la confirmation. »
@@ -106,7 +127,7 @@ export function normFeld(feld,wert){
  *  se comparent sans la fonction : ce qui n'a jamais été enregistré ne peut
  *  pas avoir changé. */
 export function gleicherFingerprint(a,b){
-  const A=String(a??"").split("|"),B=String(b??"").split("|");
+  const A=fpAltAnkern(fpTeile(a)),B=fpAltAnkern(fpTeile(b));
   const gleich=(i,feld)=>normFeld(feld,A[i])===normFeld(feld,B[i]);
   if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Wilfrid (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.
   if(A.length<5||B.length<5)return true; // fonction inconnue d'un côté
