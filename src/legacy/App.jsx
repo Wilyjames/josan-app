@@ -20715,8 +20715,8 @@ function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,wi,setW
           ts:new Date().toISOString(),rd:false,rm:true}]);}
       toast(wartetInSchlange(CONF2_KEY)?tt(WARTET_TEXT):status==="bestaetigt"?tt("Schicht bestätigt ✓")
         :status==="abgelehnt"?tt("Schicht abgelehnt — Einsatzleitung ist informiert")
-        :tt("Als unsicher gespeichert"));}
-    catch(err){toast(err.message,"err");}
+        :tt("Als unsicher gespeichert"));return true;}   /* F29 (rev-bestaetigung H3) : l appelant sait si la réponse est enregistrée */
+    catch(err){toast(err.message,"err");return false;}
     // On relâche la clé : un vrai second geste (changer d'avis, refuser après
     // avoir confirmé) doit rester possible. Ce verrou ferme la rafale, pas la
     // porte.
