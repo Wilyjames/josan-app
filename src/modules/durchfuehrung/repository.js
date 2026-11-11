@@ -149,7 +149,7 @@ const invalidate = () => {
  *  est-elle recevable ? Rend `null` quand la question ne se pose pas : mois
  *  ouvert, ou date inconnue (on ne bloque pas sur ce qu'on ne sait pas —
  *  l'absence de donnée n'est pas une preuve de faute). */
-export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } = {}) {
+export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId, objekt } = {}) {   // P055-F3 : `objekt` passe à korrekturPruefen
   // 16.10.2026 · BUGS-947 S120-1 — LE MEME LECTEUR DE JOUR QUE SES VOISINS.
   // Cette porte coupait aux dix premiers caractères, alors que `tagIso`, dix
   // lignes plus haut dans CE fichier, existe justement pour les deux formes
@@ -173,7 +173,7 @@ export async function korrekturKontext({ schichtDatum, rolle, notiz, grundId } =
   return alsGeschlossenUnlesbar(unlesbar, korrekturPruefen({
     rolle: clean(rolle).toLowerCase(),
     grund: clean(notiz) || grundLabel(grundId) || "",
-    schichtDatum: tag, monatsabschlussBis: bis,
+    schichtDatum: tag, monatsabschlussBis: bis, ...(objekt ? { objekt } : {}),
     betrifftGeld: true, // un constat de Durchführung commande toujours la paie
   }));
 }
