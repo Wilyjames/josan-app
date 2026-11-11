@@ -48,7 +48,7 @@ Il **contient** 347b404703 (vérifié : ancêtre), et le conflit sur `src/module
 | **rev-anforderungen n°2** | **41b1ab62ce** | 961/3 | **CONFLIT NEUF** — voir ci-dessous |
 
 ### rev-anforderungen n°2 41b1ab62ce — conflit NÉ de la fusion du train 30, résolution écrite
-`src/modules/anforderungen/components/MaFuerDich.jsx`, **un seul endroit**. L'adversaire est la base du train 30 (`7e8b6d789f`), précisément `d1bca1719e` « TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11) : "Erinnerung" reçoit un bouton "Gesehen" ».
+`src/modules/anforderungen/components/MaFuerDich.jsx`, **un seul endroit**. L'adversaire est la base du train 30 (`7e8b6d789f`), précisément `d1bca1719e` « TRANCHÉ selon la recommandation (délégation du propriétaire du 10.11) : "Erinnerung" reçoit un bouton "Gesehen" ».
 J'ai sorti les trois états du conflit et comparé : les deux côtés **ajoutent le même `title=` à la ligne 126**, avec une seule différence de valeur, et le wagon change en plus la ligne 133 (que le train ne touche pas) :
 - côté train, ligne 126 : `… title={… undefined}`
 - côté wagon, ligne 126 : `… title={… sendet[k.id] ? tt("Wird gesendet …") : ""}`

@@ -74,7 +74,7 @@ ROUGE : aucun wagon n'est classé ROUGE par moi — je ne joue pas les bancs ; u
 | G3 | rev-maheute-1111 | 3de0eeec8b | 3de0eeec8b · Claude · 00:21 · rev-maheute 8 : rapport de revue complété (fusion corr-antraege,  | 0 | 480/15 | 0 | — | 21 (21) | — | — | **PRÊT** |
 | G3 | rev-ma-profil-1111 | c511ee53f5 | c511ee53f5 · Claude · 00:26 · rev-ma-profil 9 : D2 (Stammdaten) — le Profil sait rejouer SA lig | 0 | 497/18 | 0 | — | 10 (10) | — | — | **PRÊT** |
 | G4 | rev-pflichten-1111 | fb82635cf3 | 9d4d0de86c · Claude · 03:49 · Merge remote-tracking branch 'origin/coord/train-ecrans-5' into a | 2 | 488/18 | 0 | — | 19 (17) | — | — | **PRÊT au hash vert (tête +2 non rejouée)** |
-| G4 | rev-rechte-1111 | ca7709ef22 | ca7709ef22 · Claude · 01:12 · rev-rechte 7 : D1 tranché NON par Wilfrid (n° 24), seed.sql:158-1 | 0 | 496/14 | 1 | REGISTRE[CONTENU] | 18 (18) | 303000 | — | **PRÊT·R** |
+| G4 | rev-rechte-1111 | ca7709ef22 | ca7709ef22 · Claude · 01:12 · rev-rechte 7 : D1 tranché NON par le propriétaire (n° 24), seed.sql:158-1 | 0 | 496/14 | 1 | REGISTRE[CONTENU] | 18 (18) | 303000 | — | **PRÊT·R** |
 | G4 | rev-stammdaten-1111 | 43246066d8 | 43246066d8 · Claude · 01:10 · rev-stammdaten 4 : TRANCHÉ selon la recommandation (décision n°25 | 0 | 497/7 | 0 | — | 12 (12) | — | — | **PRÊT** |
 | G4 | rev-projekte-1111 | 03801bf5ff | 9f392592fa · Claude · 03:48 · rev-projekte 13 : reprise M1.c-projekte — train fusionné, bancs r | 4 | 489/19 | 0 | — | 34 (33) | — | — | **PRÊT au hash vert (tête +4 non rejouée)** |
 | G4 | rev-phasec-1111 | 166c5a9c10 | 166c5a9c10 · Claude · 00:33 · rev-phasec 6 : TRANCHÉ selon la recommandation (délégation de Wil | 0 | 488/12 | 0 | — | 11 (11) | — | — | **PRÊT** |
@@ -582,3 +582,8 @@ Branche propre, tout poussé. **Outils dans le scratchpad, à réécrire à chaq
 4. un wagon posé par **cherry-pick** n'est pas un ancêtre : le voir par **patch-id** ;
 5. un commit de **fusion** se juge par l'**arbre** — son patch-id est dégénéré et deux merges se ressemblent.
 **Prochain pas** : attendre la tête finale du 31, puis remesurer la file du §20 contre elle et la rendre à A.t32.
+
+### Note de forme (11.11 10:03Z, demandée par le chef)
+Règle du §7 « aucun nom de personne dans le dépôt », appliquée à **mes** fichiers : le nom du propriétaire a été remplacé par « le propriétaire » dans `FILE-WAGONS.md` (§5, ligne G4), `rendus-a-file/vd-anf.md`, `rendus-a-file/v-ee36.md` et `rendus-a-file/v-ustyles.md`. Commit neuf, **aucune réécriture d'historique**.
+**À savoir pour ne pas se tromper en relisant** : trois de ces quatre endroits étaient des **citations de messages de commit** (`d1bca1719e` « TRANCHÉ selon la recommandation (délégation de … du 10.11) » et `ca7709ef22` « D1 tranché NON par … (n° 24) »). Les messages de commit d'origine portent toujours le nom ; c'est ma citation qui est adaptée, pas la source. Le quatrième (`v-ustyles.md`, « l'ordre du … du 13.09 ») est ma propre prose.
+Je ne touche à aucun fichier qui n'est pas de moi : `PROTOCOLE.md` (branche du bus) et les `docs/**` du dépôt gardent leur texte.

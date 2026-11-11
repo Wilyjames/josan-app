@@ -21,7 +21,7 @@ Compte de `overflow-wrap:anywhere`, releve dans git :
 
 Donc le wagon n'enleve AUCUN `anywhere` et en **AJOUTE UN** : `src/styles/refonte/maapp.js:197`
 `.maapp.maapp :is(.mx-team-fil,.mx-team-dispo,.mx-team-sakra,.mx-team-gruppe,.mx-team-alle) .mx-txt{overflow-wrap:anywhere}` (faute P007-2, bulle d'un mot long).
-C'est une regle qui porte des MOTS (texte de message) → exactement ce que l'ordre de Wilfrid du 13.09 interdit, et ce que garde le banc `src/__tests__/v10.ein-wort-bricht-nicht-in-der-mitte.test.js` (« Aucune regle portant des MOTS n'emploie anywhere », il lit toute la feuille).
+C'est une regle qui porte des MOTS (texte de message) → exactement ce que l'ordre du propriétaire du 13.09 interdit, et ce que garde le banc `src/__tests__/v10.ein-wort-bricht-nicht-in-der-mitte.test.js` (« Aucune regle portant des MOTS n'emploie anywhere », il lit toute la feuille).
 Son PROPRE rapport le dit, en tete de son point d'arret : « **Correctif « anywhere » NON POSE** (alerte train 31 …) ; v10.ein-wort-bricht-nicht-in-der-mitte.test.js est ROUGE sur cette branche ». Les 2 commits du n°2 au n°3 sont : un correctif eslint F22b (breiteFein.js) et un commit WIP qui ajoute un banc rouge. Rien sur `anywhere`.
 Les 2 regles interdites de styles.js (`:871 .antr-detail`, `:2805 .kf-item-g`) sont a 24 des DEUX cotes : elles sont **deja dans le train** par a/fix-styles @8886bbb4b0. C'est une dette du train, pas seulement d'u-styles.
 

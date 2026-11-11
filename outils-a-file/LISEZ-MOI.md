@@ -16,6 +16,13 @@ Ils vivaient dans le scratchpad, qui ne survit pas à une relève — d'où ce d
 4. **Un wagon posé par cherry-pick n'est pas un ancêtre** : `is-ancestor` le rate, le patch-id le voit.
 5. **Un commit de fusion se juge par l'ARBRE, jamais par patch-id** : `git show` sur un merge rend un diff combiné, souvent vide, et deux merges quelconques tombent sur le même id dégénéré (vu : `167ea85e36` et `87f4120497` partagent `2072e50a78…`). Pour un wagon très en retard, c'est aussi l'arbre qui dit l'apport réel, pas le `numstat`.
 
+## Un contrôle à passer avant chaque commit (§7)
+Rien de tout cela ne doit entrer au dépôt : jeton ou clé, identifiant de modèle, ligne `Co-Authored-By`, nom de personne, donnée de paie personnelle.
+```
+grep -rinE 'ghp_|github_pat|sk-|eyJ[A-Za-z0-9]|SUPABASE_ACCESS_TOKEN=|service_role_key|Bearer [A-Za-z0-9]{12}|Co-Authored-By|claude-(opus|sonnet|haiku|fable)' <mes fichiers>
+```
+Pour les **noms de personne**, le dépôt écrit « le propriétaire », jamais le prénom — y compris quand on cite un message de commit qui, lui, le porte : on adapte la citation et on le dit (fait le 11.11, voir `FILE-WAGONS.md`, note de forme). Les chiffres d'un oracle de banc (totaux d'entreprise déjà au dépôt) ne sont pas de la donnée de paie ; un montant rattaché à une personne, si.
+
 ## Ce qui n'est pas ici, et pourquoi
 - L'index de patch-id de la tête (`pid-<tête>.txt`, ~770 lignes) : **dérivé**, et il périme à chaque mouvement de la tête. `fondu.sh` le reconstruit tout seul s'il manque.
 - `bus.mjs` : il vit déjà au dépôt, sur `origin/coord/bus-1111:outils/bus.mjs`.

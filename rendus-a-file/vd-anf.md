@@ -5,7 +5,7 @@ derrière/devant 961/3 · 13 fichiers · 0 migration · 0 fichier sensible.
 À 09:08Z ce wagon était **PROPRE** contre `97c0acc68a`. Il ne l'est plus : entre-temps l'assemblage a fusionné la base `origin/coord/train-ecrans-5` **@7e8b6d789f (train 30)** (commit `2a7840f014`). Le wagon n'a pas bougé ; c'est le train qui est passé sous lui.
 
 ## Le conflit, à un seul endroit
-`src/modules/anforderungen/components/MaFuerDich.jsx`. L'adversaire est, dans la base du train 30, le commit `d1bca1719e` « TRANCHÉ selon la recommandation (délégation de Wilfrid du 10.11) : "Erinnerung" reçoit un bouton "Gesehen" (team_anforderung_antworten(id, {}), règle de 260100) ».
+`src/modules/anforderungen/components/MaFuerDich.jsx`. L'adversaire est, dans la base du train 30, le commit `d1bca1719e` « TRANCHÉ selon la recommandation (délégation du propriétaire du 10.11) : "Erinnerung" reçoit un bouton "Gesehen" (team_anforderung_antworten(id, {}), règle de 260100) ».
 
 J'ai sorti les trois états du conflit (`git merge-tree --write-tree`, stages 1/2/3) et comparé ligne à ligne. Les deux côtés font **la même correction à la ligne 126** — ajouter un `title=` au bouton `fd-senden` — avec **une seule différence, la valeur** ; et le wagon change en plus la **ligne 133**, que le train ne touche pas :
 
