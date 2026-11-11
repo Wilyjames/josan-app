@@ -438,12 +438,17 @@ export function vmaRegelAm(sd,datum=null){
   // gespeicherte Version « ab 01.09.2026 ». Eine eigene Version oder ein eigener Modus des Lohnmanagers, SPÄTER
   // datiert, gewinnt weiter ; ein Monat davor behält seinen Regime.
   const lnAb=lnAbgleichAb(sd,"vmaAb");
-  if(lnAbgleichGilt(sd,"vmaAb",datum==null?new Date():datum)&&!(ver&&gueltigAbVon(ver)>lnAb)&&!(gueltigAb&&gueltigAb>lnAb)){
+  // l-revue-c 11.11 (R24 lot 4, interrupteur `lohn_revue_lib`, AUS) : AN, un Modus daté plus tard ne gouverne qu'À
+  // PARTIR de sa date (les mois d'avant gardent le régime LN), et une version (Satz/Schwelle) ne change pas le régime.
+  const lnGilt=lnAbgleichGilt(sd,"vmaAb",datum==null?new Date():datum);
+  if(lnGilt&&!(ver&&gueltigAbVon(ver)>lnAb)&&!(gueltigAb&&gueltigAb>lnAb&&(!REVUE_LIB||inKraft))){
     return {modus:"auszahlung",satz:LN_VMA.satz,schwelle:LN_VMA.schwelle,abStunden:LN_VMA.schwelle,
       gueltigAb:lnAb,modusGewuenscht:"auszahlung",inKraft:true,versionAb:lnAb,lnAbgleich:true,
       lohnart:(+((sd&&sd.vma&&sd.vma.lohnart)??NaN)>0)?Math.trunc(+sd.vma.lohnart):VMA_LOHNART};}
   if(ver){const vs=+ver.satz,vw=+ver.schwelle;
-    return {modus:inKraft?gewuenscht:VMA_DEF.modus,
+    // AN : sans Modus propre EN VIGUEUR, le régime reste celui qui valait (LN : versé) — une version porte un Satz et une Schwelle, pas un régime
+    const eigenerModus=VMA_MODI.includes(clean(roh.modus))&&inKraft;
+    return {modus:REVUE_LIB&&!eigenerModus&&lnGilt?"auszahlung":(inKraft?gewuenscht:VMA_DEF.modus),
       satz:Number.isFinite(vs)&&vs>=0?vs:(Number.isFinite(satz)?satz:VMA_DEF.satz),
       schwelle:Number.isFinite(vw)&&vw>0?vw:(Number.isFinite(schwelle)&&schwelle>0?schwelle:VMA_DEF.schwelle),
       abStunden:Number.isFinite(vw)&&vw>0?vw:(Number.isFinite(schwelle)&&schwelle>0?schwelle:VMA_DEF.schwelle),
@@ -1065,7 +1070,7 @@ export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitf
 // nuit de 25 h du 24 au 25.10.2026 se payait 450 min nettes au lieu de 495 (fin mars, 23 h,
 // l'inverse). `datum` est FACULTATIF — le jour du DÉBUT du poste : avec lui les bornes sont de
 // vrais instants ; sans lui la lecture d'avant tient. Le JOUR des majorations ne bouge pas (455).
-const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;let REVUE_LIB=String(import.meta.env?.VITE_LOHN_REVUE_LIB||"").toLowerCase()==="an";export const lohnRevueLibSetzen=(an)=>{REVUE_LIB=!!an;};export const lohnRevueLib=()=>REVUE_LIB;   /* l-revue-c 11.11 (décision A.chef-lib) : G5 (minute > 59), G1 (absence en rund2) et G6 (Zuschlag % négatif) changent chacun un montant payé → UN SEUL interrupteur `lohn_revue_lib`, AUS par défaut (docs/schalter/lohn-revue-lib.md, PROTOCOLE §5) */
+const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;let REVUE_LIB=String(import.meta.env?.VITE_LOHN_REVUE_LIB||"").toLowerCase()==="an";export const lohnRevueLibSetzen=(an)=>{REVUE_LIB=!!an;};export const lohnRevueLib=()=>REVUE_LIB;   /* l-revue-c 11.11 (décision A.chef-lib) : G5 (minute > 59), G1 (absence en rund2), G6 (Zuschlag % négatif) et R24-VMA (vmaRegelAm) changent chacun un montant payé → UN SEUL interrupteur `lohn_revue_lib`, AUS par défaut (docs/schalter/lohn-revue-lib.md, PROTOCOLE §5) */
 const minOk=(s)=>!REVUE_LIB||+((/^\d{1,2}[:.](\d{2})/.exec(clean(s))||[])[1]||0)<=59;   /* revue 11.11 (P031-F2) : RÈGLE DE PAIE → derrière l'interrupteur `lohn_revue_lib` (AUS par défaut, docs/schalter/lohn-revue-lib.md) */   // audit 11.11 (mod-lib G5) : `min%60<=59` est toujours vrai — « 07:60 » se lisait 08:00 et se payait ; les MINUTES se jugent sur le texte
 
 export function netMinutes(von,bis,datum,pauseQuelle){const a=parseHM(von),b=parseHM(bis);   // LN-OPTIMIERUNG ③ : `pauseQuelle` — die Pause des Plans (Minuten oder Uhrzeit-Zelle « … P45 »)

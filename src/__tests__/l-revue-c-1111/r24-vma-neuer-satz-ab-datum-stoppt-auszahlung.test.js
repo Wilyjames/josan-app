@@ -12,7 +12,12 @@
 //  À partir du 01.12 le VMA n'est donc plus VERSÉ du tout : la hausse du taux coupe le
 //  versement. Une version porte un Satz et une Schwelle, pas un régime.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { lohnRevueLibSetzen } from "../../lib/lohn.js";
+// l-revue-c : c'est un calcul de PAIE → derrière `lohn_revue_lib` (AUS). Ce banc juge la position AN ;
+// la position AUS (calcul d'aujourd'hui) est gardée par r24-vma-aus.test.js.
+beforeAll(() => lohnRevueLibSetzen(true));
+afterAll(() => lohnRevueLibSetzen(false));
 import { vmaRegelAm, vmaTagesSatz } from "../../lib/lohn.js";
 import { satzAbDatum, ART_VMA } from "../../modules/lohn/zuschlagSaetze.js";
 

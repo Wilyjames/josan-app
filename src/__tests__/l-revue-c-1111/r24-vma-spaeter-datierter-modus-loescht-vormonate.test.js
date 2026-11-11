@@ -13,7 +13,12 @@
 //  TOUS les jours — septembre, octobre et novembre retombent sur « hinweis » et leur
 //  VMA n'est plus versé à la relecture (un mois payé se recalcule à la lecture).
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { lohnRevueLibSetzen } from "../../lib/lohn.js";
+// l-revue-c : c'est un calcul de PAIE → derrière `lohn_revue_lib` (AUS). Ce banc juge la position AN ;
+// la position AUS (calcul d'aujourd'hui) est gardée par r24-vma-aus.test.js.
+beforeAll(() => lohnRevueLibSetzen(true));
+afterAll(() => lohnRevueLibSetzen(false));
 import { vmaRegelAm, vmaTagesSatz } from "../../lib/lohn.js";
 
 describe("vmaRegelAm — un Modus daté dans le futur ne change pas les mois d'avant", () => {
