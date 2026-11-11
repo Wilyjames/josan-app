@@ -29,7 +29,18 @@ sur la branche). Seconde moitié relue par **M1.lot-l2** sur `m1/lot-l2-1111`. C
   - tranche 2/6 : code 0 (1015 passed | 1 skipped (1016) ; 10409 passed | 2 skipped (10411)).
   - tranche 3/6 : code 1 — 1 fichier rouge sur 1016 (9982 tests verts) : `perf-0311/lesen-und-schreiben` (instable sous charge, déjà vu) — rejoué seul : 10/10, code 0.
   - tranche 4/6 : code 1 — 2 fichiers rouges sur 1016 (9764 tests verts) : `audit-knopf-ohne-grund` (S38) et `w2-datenschicht` (P04, carte des clés) — ROUGES AUSSI sur le train seul @e7cd763130 (rejoués : mêmes 2 échecs) : préexistants, hors lot.
-  - tranches 5–6 + build : en cours.
+  - tranche 5/6 : code 1 — 3 fichiers rouges sur 1016 :
+    · `lot-c/eigen-lesen-schnell-pglite` (22 échecs) : DÛ AU LOT L (vert sur le train seul). Son monde « vorher » rejoue tout SAUF le
+      lot C (20261103172xxx) ; 111700 recopiait le corps entier d'`app_state_ma_projektion` (avec les branches du lot C →
+      `app_state_ma_karte_sicht` absente) et 111920 celui d'`app_state_ma_stammdaten_sicht` (→ `app_state_ma_nahe_sicht` absente).
+      CORRIGÉES en place (non posées) : 111700 GREFFE sa branche `zeitbefunde` sur le corps en place (ancre « else null end; », motif
+      de 20261106120000 / 20261108100300) ; 111920 ne remplace la Sicht que si le lot C est là (garde to_regprocedure, raise notice).
+      Vérifié : aucune migration après 111700 ne redéfinit `app_state_ma_projektion` (la greffe = l'ancienne copie en Production).
+      Rejoué : lot-c/eigen-lesen-schnell + l8 + l11 36/36 ; voisins (lot-l-sicherheit, lot-l-f-l2-2, m2-s-chantier, lot-c, hygiene-base,
+      m02, w4-reihenfolge, wache-sonden-t26, lot-b, zurueck-auf-27-10) 40 fichiers, 355 tests, code 0 ; vergleich 0. Tête 70fcdfe599.
+    · `audit-schirm-rendu` (3) et `bugs947/l15/josan-v2-001` ⑥ (1) : ROUGES AUSSI sur le train seul @e7cd763130 — préexistants.
+  - tranche 6/6 + build : en cours (la tranche 6 a démarré avant la correction de 111700/111920).
+  - À suivre : les 615 bancs PGlite rejoués sur la tête finale (les migrations ont changé après les tranches 1–5).
 
 ## POINT D'ARRÊT (M1.lot-l1 repris par M2, 11.11 10:18Z, avancement 10:43Z)
 
