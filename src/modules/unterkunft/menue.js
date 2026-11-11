@@ -40,7 +40,7 @@
 import { clean } from "../../lib/format.js";
 import { isoDay, dayDate } from "../../lib/dates.js";
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { maHausStatus } from "./logic.js";
+import { maHausStatus, maUnterkunftAm } from "./logic.js"; import { niemandVorOrt } from "../../lib/woche.js";
 
 /** Les verdicts de `maHausStatus` qui FONT un cas pour le menu. Jumeaux du
  *  seau « fall » de `hausStufeSeau` (App.jsx) : un banc les confronte. */
@@ -84,7 +84,7 @@ export function unterkunftFehltListe({ week, einsaetze, unterkuenfte,
   for (const e of einsaetze) {
     if (!e) continue;
     // Une Schicht annulée n'a besoin de personne : le même mot que partout.
-    if (clean(e.status) === "Storniert") continue;
+    if (niemandVorOrt(clean(e.status))) continue;   // MOD-1111 : Storniert OU Ausfallschicht — l'autorité de la maison
     const nmw = clean(e.name);
     if (!nmw) continue;
     // Le jour d'un Einsatz se DÉRIVE du lundi et de son index : l'Einsatz ne
@@ -94,9 +94,9 @@ export function unterkunftFehltListe({ week, einsaetze, unterkuenfte,
     if (!tag) { unklar += 1; continue; }
     const datum = isoDay(tag);
     const bName = clean(e.baustelle);
-    const wer = clean(e.maId) || nmw;
+    const wer = clean(e.maId) && maUnterkunftAm(unterkuenfte, clean(e.maId), datum) ? clean(e.maId) : nmw;   // MOD-1111 : le lit par l'id s'il y est, sinon par le NOM
     const stand = maHausStatus({
-      maStart: startVon(wer), baustellenAdr: adresseDesEinsatzes(week, e, baustellenAdr),
+      maStart: startVon(nmw), baustellenAdr: adresseDesEinsatzes(week, e, baustellenAdr),
       unterkuenfte, maIdOderName: wer, datum, baustelle: bName, regeln,
     });
     const stufe = stand && stand.stufe;

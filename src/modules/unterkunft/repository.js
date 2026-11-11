@@ -31,7 +31,7 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // 05.09.2026 · S98 — la relance 168 h : la règle vit dans logic.js, cette
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN, vertragStornoFehler, vertragStorniert, VERTRAG_STORNIERT, zuordnungDoppel, vertraegeImZeitraum, monatsEnde } from "./logic.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { raeumeBettDoppelt } from "./bettGlocke.js";
 // Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
 // Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
 // une seule valeur, une seule autorité (voir _entscheidungRegeln.lesen).
@@ -514,7 +514,7 @@ const _roh = {
     // qui fut saisi en second) — raccourcir ICI l'éteint là-bas aussi.
     await raeumeHausDoppelt(alleNeu, id, nb.id,
       hausKonflikte(alt, b, { ausserHaus: u.id, ausser: b.id }));
-    invalidiere();
+    await raeumeBettDoppelt(u, neu, nb.id); invalidiere();
     // S98 : même remontée que `belegen` — déplacer un séjour sur un lit déjà
     // pris doit se LIRE au geste, pas seulement au Verlauf. S53 : et le
     // double loyer de même.
@@ -719,7 +719,7 @@ const _roh = {
     // cloche survit à son problème selon la porte empruntée.
     await raeumeHausDoppelt(alt.map((x) => (x.id === u.id ? neu : x)), id, belegungId,
       hausKonflikte(alt, b, { ausserHaus: u.id, ausser: b.id }));
-    invalidiere();
+    await raeumeBettDoppelt(u, neu, belegungId); invalidiere();
     return true;
   },
 
@@ -1602,7 +1602,7 @@ const _vertraege = {
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_storniert", akteur,
       grund: clean(grund), ref: id, vorher: `${v.status || "Aktiv"} · ab ${v.von}`, nachher: VERTRAG_STORNIERT });
-    invalidiere();
+    await _zahlungenNeu.planAbgleichen(nv, akteur); invalidiere();   // MOD-1111 : ses échéances ouvertes partent avec lui, comme à `beenden`
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
     for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
       await melde({ an: "dispo:" + drole, typ: "unterkunft_vertrag_storniert", prioritaet: "info",
@@ -1661,7 +1661,7 @@ const _zahlungenNeu = {
     if (!v || !v.id) return;
     const alt = await _zahlungenNeu.liste();
     const von = String(v.von || "").slice(0, 7); const bis = String(v.bis || "").slice(0, 7);
-    const imTerm = { has: (m) => !!m && (!von || m >= von) && (!bis || m <= bis) };
+    const imTerm = { has: (m) => !vertragStorniert(v) && !!m && (!von || m >= von) && (!bis || m <= bis) };   // MOD-1111 : un bail storniert n'a plus de terme
     const soll = (+v.betrag || 0) + (+v.nebenkosten || 0);
     const neu = []; const weg = []; const geaendert = [];
     for (const z of alt) {
@@ -1824,7 +1824,7 @@ const _zahlungenNeu = {
       const quelle = { ...z, betragIst: 0, bezahltAm: "", korrigiertVon: nz.korrigiertVon,
         korrigiertGrund: nz.korrigiertGrund, korrigiertTs: nz.korrigiertTs };
       const rest = alt.filter((x) => x.id !== zielId).map((x) => (x.id === id ? quelle : x));
-      await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: ziel ? [...rest, nziel] : rest.filter((x) => x.id !== id).concat(nziel) });
+      await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: ziel ? [...rest, nziel] : rest.concat(nziel) });   // MOD-1111 : l'échéance d'origine reste due, cible présente ou non
       Object.assign(nz, nziel);
     } else
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
@@ -2106,7 +2106,7 @@ const _entscheidungen = {
     const alle = await _entscheidungen.liste();
     const vorhanden = alle.find((x) => x && !x.zurueckgenommen
       && gleicherName(x.baustelle, daten.baustelle)
-      && (clean(daten.mitarbeiterId)
+      && (clean(daten.mitarbeiterId) && clean(x.mitarbeiterId)   // MOD-1111 : l'id ne tranche que si les DEUX le portent
         ? clean(x.mitarbeiterId) === clean(daten.mitarbeiterId)
         : gleicherName(x.mitarbeiterName, daten.mitarbeiterName))
       && clean(x.von).slice(0, 10) === clean(daten.von).slice(0, 10));

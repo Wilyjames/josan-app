@@ -36,7 +36,7 @@
 //  SESSION (ce que cet onglet a déjà tenté ne se retente pas), et le refus de
 //  doublon de la PORTE (le dernier mot, même entre deux onglets).
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { offeneSignatur } from "../schirmRegeln.js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import {
@@ -154,7 +154,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     const signatur = [
       lauf.anlegen.map((a) => kandidatSchluessel(a)).sort().join(";"),
       lauf.entfernen.map((e) => e.id).sort().join(";"),
-      lauf.bericht.map((b) => `${b.grund}:${b.anzahl}`).join(";"),
+      lauf.bericht.map((b) => `${b.grund}:${b.anzahl}`).join(";"), offeneSignatur(kandidatenAlle, kandidatSchluessel),   // MOD-1111 : et ce qui SONNE — un candidat écarté à la main relance le balayage de sa cloche
     ].join("#");
     if (signatur === zuletzt.current) return;
     zuletzt.current = signatur;
@@ -229,11 +229,11 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     const unterkuenfte = qU.isSuccess && Array.isArray(qU.data) ? qU.data : null;
     const zuordnungen = qZ.isSuccess && Array.isArray(qZ.data) ? qZ.data : null;
     const vertraege = qVt.isSuccess && Array.isArray(qVt.data) ? qVt.data : null;
-    const regeln = qRg.isSuccess && qRg.data ? qRg.data : REGELN_STANDARD;
+    const regeln = qRg.isSuccess ? (qRg.data || REGELN_STANDARD) : null;   // MOD-1111 : pas de tour avant la lecture des règles — sinon le standard RETIRE des cloches que les vraies règles renvoient une seconde après
     const heute = heuteIso();
     (async () => {
       const uhr = await waechterUhrLesen();
-      if (unterkuenfte && zuordnungen && vertraege
+      if (regeln && unterkuenfte && zuordnungen && vertraege
         && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_LEERSTAND)) {
         const l = leerstandGlocken({ unterkuenfte, zuordnungen, vertraege, heute,
           warnAuslastung: regeln.warnAuslastung, tt });
@@ -243,7 +243,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
             typen: [UK_LEERSTAND_TYP], sollIds: l.sollIds });
         });
       }
-      if (unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)
+      if (regeln && unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)
         && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_BEDARF)) {
         const b = bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
           baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,

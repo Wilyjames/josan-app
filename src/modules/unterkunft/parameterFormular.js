@@ -27,7 +27,7 @@
 //  nuit vide veut dire « pas de plafond », un taux vide veut dire « pas de
 //  taux », jamais 0.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, zahlAusDe } from "../../lib/format.js";
 import { parameterMitStandard, auswahlGruendeVon, nieKandidatVon, AUSWAHL_GRUENDE,
   KANDIDAT_VERKNUEPFUNGEN, FAHRT_REGELN } from "./entscheidung.js";
 import { tankParameter, TANK_PRUEFUNG_FELDER } from "./tankgeld.js";
@@ -116,14 +116,14 @@ export function patchAus(form) {
   const patch = {};
   const fehler = {};
   for (const [feld, regel] of Object.entries(ZAHL_FELDER)) {
-    const s = clean(f[feld]).replace(",", ".");
+    const s = clean(f[feld]);
     if (!s) {
       if (regel.leerErlaubt) { patch[feld] = null; continue; }
       fehler[feld] = "Pflichtfeld: eine Zahl eintragen.";
       continue;
     }
-    const n = Number(s);
-    if (!Number.isFinite(n)) { fehler[feld] = "Keine lesbare Zahl."; continue; }
+    const n = zahlAusDe(s);   // MOD-1111 (famille S196-3) : « 1.200 » valait 1,2 € sans un mot ; l'autorité de la maison lit 1200
+    if (n == null) { fehler[feld] = "Keine lesbare Zahl."; continue; }
     if (regel.ganz && !Number.isInteger(n)) { fehler[feld] = "Eine ganze Zahl eintragen."; continue; }
     if (n < regel.min) { fehler[feld] = `Mindestens ${String(regel.min).replace(".", ",")}.`; continue; }
     if (regel.max != null && n > regel.max) { fehler[feld] = `Höchstens ${regel.max}.`; continue; }

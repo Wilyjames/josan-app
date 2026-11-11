@@ -76,7 +76,7 @@ import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   hausKonflikte, hausKonfliktSatz,
   // 05.09.2026 · S54 — le RESTE du mois et l'échéance qui le tient : la
   // boîte d'encaissement de la carte ne fait plus d'arithmétique à elle.
-  restMieteFuerMonat, faelligkeitFuerMonat } from "../logic.js";
+  restMieteFuerMonat, faelligkeitFuerMonat } from "../logic.js"; import { zahlungVerteilen, einmal, zahlDe } from "../schirmRegeln.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
@@ -157,7 +157,7 @@ export function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id, ve
             try {
               const km = await kmBerechnen(werte.adresse, werte.baustelle);
               setzen({ ...werte, entfernungKm: km });
-              toast && toast(tt("Entfernung berechnet:") + " " + km + " km");
+              toast && toast(tt("Entfernung berechnet:") + " " + zahlDe(km) + " km");
             } catch (e) { toast && toast(e.message, "err"); }
           }}>🌍 {tt("km berechnen")}</button>
       </div>
@@ -250,7 +250,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   //  module, retenue hors du rendu, EFFACEE AU SUCCES SEULEMENT. Vide =
   //  aucun geste en vol.
   const [vorlaeufige, setVorlaeufige] = useState([]);   // R34 : séjours posés, pas encore relus
-  const zahlungRufRef = useRef(""); const belegRufRef = useRef("");   // 26.10 : un double clic sur « Einquartieren » ne pose plus deux séjours
+  const zahlungRufRef = useRef(""); const zahlungTeileRef = useRef({ ruf: "", teile: [] }); const aendernLaeuftRef = useRef({}); const belegRufRef = useRef("");   // 26.10 : un double clic sur « Einquartieren » ne pose plus deux séjours
 
   const anlegen = async () => {
     try {
@@ -346,7 +346,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   // n°176 — la correction. `aendern` valide, préserve occupations et
   // paiements, et journalise les champs touchés : on n'envoie que ce qui a
   // VRAIMENT changé, pour que le Verlauf dise « adresse » et non les douze.
-  const aenderungSpeichern = async () => {
+  const aenderungSpeichern = () => einmal(aendernLaeuftRef, "aendern", async () => {   // MOD-1111 : deux appuis avant la réponse écrivaient deux fois
     const u = unterkuenfte.find((x) => x.id === aendern.id);
     if (!u) { setAendern(null); return; }
     const alt = felderVon(u);
@@ -360,7 +360,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
       toast && toast(tt("Unterkunft geändert ✓") + " · " + Object.keys(patch).length + " " + tt("Feld(er)")
         + (vertrag && !vertraege.some((x) => x && x.id === vertrag.id) ? " · " + tt("Vertrag angelegt ✓") : ""));
     } catch (e) { toast && toast(e.message, "err"); }
-  };
+  });
   // ============================================================
   //  05.09.2026 · S54 — LA CARTE ENCAISSAIT DANS UN COMPTEUR QUE
   //  PERSONNE NE LIT.
@@ -382,8 +382,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
     try {
       const haus = unterkuenfte.find((x) => x.id === zahlung.unterkunftId);
       const faellig = faelligkeitFuerMonat(haus, zahlung.monat, zahlungen);
-      if (!zahlungRufRef.current) zahlungRufRef.current = neuerZahlungsRuf();
-      if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id,
+      if (!zahlungRufRef.current) zahlungRufRef.current = neuerZahlungsRuf(); const ruf = zahlungRufRef.current; if (zahlungTeileRef.current.ruf !== ruf) zahlungTeileRef.current = { ruf, teile: zahlungVerteilen(zahlungen, zahlung.unterkunftId, zahlung.monat, +zahlung.betrag) }; const teile = zahlungTeileRef.current.teile;   // MOD-1111
+      if (faellig && teile.some((t) => t.id !== faellig.id)) for (const t of teile) await unterkunftZahlungRepository.erfassen(t.id, { betrag: t.betrag, clientRequestId: ruf + ":" + t.id }, akteur); else if (faellig) await unterkunftZahlungRepository.erfassen(faellig.id,
         { betrag: +zahlung.betrag, clientRequestId: zahlungRufRef.current }, akteur);
       else await unterkunftRepository.zahlungErfassen(zahlung.unterkunftId,
         { monat: zahlung.monat, betrag: zahlung.betrag,
@@ -422,7 +422,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           const belegt = belegungAm(u, heute());
           // AUDIT G05 : meme source de verite que la carte du dessous.
           const quote = auslastungAm(u, heute(), zuordnungen);
-          const stand = zahlungsStand(u, monthKey(new Date()), zahlungen, vertraege);
+          const stand = zahlungsStand(u, monthKey(heute()), zahlungen, vertraege);   // MOD-1111 : le mois de BERLIN, comme `heute()` partout ailleurs
           const status = unterkunftStatus(u, zuordnungen, heute());
           const bilanz = kapazitaetsBilanz(u, zuordnungen, heute());
           // n°99 : la SEULE source de la façon de dire une occupation.
@@ -481,7 +481,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
               <div className="uk-fakten">
                 {u.adresse && <span>📍 {u.adresse}</span>}
                 {u.baustelle && <span>🏗 {u.baustelle}</span>}
-                {u.entfernungKm ? <span>🌍 {String(u.entfernungKm).replace(".", ",")} km</span> : null}
+                {u.entfernungKm ? <span>🌍 {zahlDe(u.entfernungKm)} km</span> : null}
                 {(zeitraum.von || zeitraum.bis) && <span>📄 {tt("Vertrag")} {zeitraum.von || "…"} → {zeitraum.bis || tt("offen")}</span>}
                 {u.plaetze > 0 ? <span>🛏 {bilanz.frei} {tt("Plätze frei")}</span> : null}
                 {u.kontakt && <span>☎ {u.kontakt}</span>}
@@ -666,7 +666,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     `zahlungsStand`), et le champ suit le MOIS qu'on choisit. */}
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.zahlung"
                   title={tt("Vorgeschlagen wird der Rest des Monats — nie die ganze Miete")}
-                  onClick={() => { const m = monthKey(new Date());
+                  onClick={() => { const m = monthKey(heute());
                     // Pas de `||` ici : R13 (02.09) a montré qu'il confond
                     // « rien à payer » (0) et « pas de valeur ». Un mois
                     // soldé propose 0 — le seul message vrai.
@@ -682,7 +682,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   onClick={async () => {
                     try { const km = await kmBerechnen(u.adresse, u.baustelle);
                       await unterkunftRepository.aendern(u.id, { entfernungKm: km }, akteur);
-                      toast && toast(tt("Entfernung berechnet:") + " " + km + " km"); }
+                      toast && toast(tt("Entfernung berechnet:") + " " + zahlDe(km) + " km"); }
                     catch (e) { toast && toast(e.message, "err"); }
                   }}>🌍 {tt("km berechnen")}</button>
                 {/* Konzept §5A : « Nicht verfügbar » / « Beendet » se DÉCIDENT. */}

@@ -68,3 +68,16 @@ describe("③ un cas toujours au plan, écarté faute d'adresse, n'a pas « disp
     expect(PRUEFUNG_AKTEUR).toBeTruthy();
   });
 });
+
+describe("④ les paramètres lisent un nombre comme la maison l'écrit", () => {
+  it("« 1.200 » vaut 1200, « 1.200,50 » vaut 1200,5 — plus 1,2 € sans un mot", async () => {
+    const { patchAus, formularAus } = await import("../parameterFormular.js");
+    const lese = (feld, text) => patchAus({ ...formularAus({}), [feld]: text });
+    expect(lese("tankHochAbEuro", "1.200").patch.tankHochAbEuro).toBe(1200);
+    expect(lese("tankHochAbEuro", "1.200,50").patch.tankHochAbEuro).toBe(1200.5);
+    expect(lese("tankHochAbEuro", "250,5").patch.tankHochAbEuro).toBe(250.5);
+    expect(lese("kmSatzEuro", "0,30").patch.kmSatzEuro).toBe(0.3);
+    expect(lese("kmSatzEuro", "0.30").patch.kmSatzEuro).toBe(0.3);
+    expect(lese("tankHochAbEuro", "ca. 300").fehler.tankHochAbEuro).toBe("Keine lesbare Zahl.");
+  });
+});

@@ -12,7 +12,7 @@
 //  Verlauf) — seulement quand la fiche le décrit : un montant ET un début.
 //  Sans début, rien n'est inventé : la fiche garde son repli.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, zahlAusDe } from "../../lib/format.js";
 import { unterkunftRepository, unterkunftVertragRepository } from "./repository.js";
 
 /** Une date de fiche en ISO : `2026-11-01`, ou `01.11.2026` tapé à la main. */
@@ -26,7 +26,7 @@ const isoTag = (x) => {
 /** Le contrat que la fiche décrit, ou `null`. */
 export function vertragAusFiche(form) {
   const f = form || {};
-  const betrag = +String(f.kostenMonat ?? "").replace(",", ".") || 0;
+  const betrag = zahlAusDe(f.kostenMonat) || 0;   // MOD-1111 : « 1.150,50 » valait 0 — donc aucun bail posé, sans un mot
   const von = isoTag(f.vertragsBeginn);
   if (!(betrag > 0) || !/^\d{4}-\d{2}-\d{2}$/.test(von) || (/^\d{4}-\d{2}-\d{2}$/.test(isoTag(f.vertragsEnde)) && isoTag(f.vertragsEnde) < von)) return null;   // P069-03 : une période inversée n'est pas un bail
   const bis = isoTag(f.vertragsEnde);
@@ -46,7 +46,8 @@ export async function vertragZurFiche(u, form, akteur, vertraege = null) {
   const liste = Array.isArray(vertraege) ? vertraege : await unterkunftVertragRepository.liste();
   const lebend = lebenderVertrag(u.id, liste);
   if (lebend) return lebend;
-  return unterkunftVertragRepository.anlegen({ ...v, unterkunftId: u.id, clientRequestId: `uk-anlage:${u.id}` }, akteur);
+  const tote = liste.filter((x) => x && x.unterkunftId === u.id).length;   // MOD-1111 : après un storno ou une fin, la fiche corrigée est un acte NEUF — clef neuve, sinon la porte rend le bail mort
+  return unterkunftVertragRepository.anlegen({ ...v, unterkunftId: u.id, clientRequestId: `uk-anlage:${u.id}` + (tote ? `:${tote}` : "") }, akteur);
 }
 
 /** Le contrat VIVANT (ni storniert ni beendet) de la maison, ou `null`. */

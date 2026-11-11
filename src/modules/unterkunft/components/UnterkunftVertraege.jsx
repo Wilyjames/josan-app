@@ -7,7 +7,7 @@
 //    règle 19), six statuts, acomptes cumulés, In Klärung décidé (§5D).
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
-import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { rufFuerInhalt } from "../schirmRegeln.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -52,8 +52,8 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
  *  ATTENTE, reposée à null quand l'acte a réussi — deux actes délibérés
  *  gardent donc deux clefs (clause ⑬ de `gs1-rejeu-garde`). */
   const neuRufRef = useRef(null);
-  const neuRuf = () => (neuRufRef.current = neuRufRef.current
-    || ("ukv-neu-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // MOD-1111 : la clef est liée au CONTENU (schirmRegeln.js#rufFuerInhalt) — corrigé après un échec, 700 € n'est plus avalé par 650 €.
+  const neuRuf = () => rufFuerInhalt(neuRufRef, "ukv-neu-", form);
   // Le retour (`beenden`) se frappe PAR CONTRAT : deux contrats clos sont deux
   // actes, le même contrat cliqué deux fois est un seul.
   const endeRufRef = useRef({});
@@ -119,7 +119,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   };
   const planErzeugen = async (v) => {
     try {
-      const plan = await unterkunftZahlungRepository.planErzeugen(v.id, monthKey(new Date()), akteur);
+      const plan = await unterkunftZahlungRepository.planErzeugen(v.id, monthKey(heute()), akteur);
       toast && toast(tt("Zahlungsplan erzeugt ✓") + ` (${plan.length} ${tt("Monate")})`);
       // LOT 524 : un mois clos est saute, pas tu. L'ecran nomme les mois
       // sans echeance et pourquoi.

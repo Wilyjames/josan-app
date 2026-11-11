@@ -150,7 +150,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       title: tt("Öffnen — die Unterkunft, ihre Belegung und ihre Zahlungen"),
       ...klickbar(() => oeffneHaus(hausId)) }
     : { className: "drow" });
-  const monat = monthKey(new Date());
+  const monat = monthKey(heute());   // MOD-1111 : le mois de BERLIN
   const tag = heute();
 
   // §8 — la capacité GLOBALE : Kapazität − untergebracht = frei.

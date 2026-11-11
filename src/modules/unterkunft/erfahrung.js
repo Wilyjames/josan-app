@@ -22,7 +22,7 @@
 //  touche à aucun seuil.
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js";
-import { naehe } from "../../lib/geo.js";
+import { naehe } from "../../lib/geo.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 import { rund2 } from "../kraftstoff/logic.js";
 import { missionTank } from "./tankgeld.js";
 
@@ -46,7 +46,7 @@ export function preisProNachtAus(e) {
  *  la règle PLZ de lib/geo.js ; « fern » ou inconnu : pas une proposition. */
 export function naeheZwischen(bsAlt, bsNeu, baustellenAdr = {}) {
   if (clean(bsAlt) && gleicherName(bsAlt, bsNeu)) return "gleiche_baustelle";
-  const a = clean((baustellenAdr || {})[bsAlt]), b = clean((baustellenAdr || {})[bsNeu]);
+  const a = clean(baustellenAdresse(baustellenAdr || {}, clean(bsAlt))), b = clean(baustellenAdresse(baustellenAdr || {}, clean(bsNeu)));   // MOD-1111 (n°399)
   if (!a || !b) return null;
   const n = naehe(a, b).stufe;
   return n === "nah" ? "gleicher_ort" : (n === "mittel" ? "region" : null);

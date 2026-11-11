@@ -56,7 +56,7 @@ export const ukLeerstandGlockenId = (drole, unterkunftId) => `${UK_LEERSTAND_PRA
 export function planEintraegeAb(weeks = [], mitarbeiter = [], ab = "") {
   const je = {};
   const startVon = (n) => {
-    const m = (mitarbeiter || []).find((x) => gleicherName(x.name, n));
+    const m = (mitarbeiter || []).find((x) => x && gleicherName(x.name, n));
     return (m && m.start) || "";
   };
   for (const w of weeks || [])
@@ -99,7 +99,7 @@ export function bedarfGlocken({ planEintraege = {}, baustellenAdr = () => "", zu
       sollIds.push(id);
       lot.push({ id, an: "dispo:" + drole, typ: UK_BEDARF_TYP, prioritaet: "warnung",
         titel: tt("Unterkunft-Bedarf offen"),
-        text: `${baustelle}: ${b.mitBedarf.length} ${tt("Personen mit Bedarf")}, `
+        text: `${baustelle}: ${b.mitBedarf.length} ${tt(b.mitBedarf.length === 1 ? "Person mit Bedarf" : "Personen mit Bedarf")}, `
           + `${b.gedeckt} ${tt("Plätze vorgesehen")} — ${b.fehlt} ${tt("ohne Unterkunft")}`,
         ziel: { view: "unterkunft" } });
     }
