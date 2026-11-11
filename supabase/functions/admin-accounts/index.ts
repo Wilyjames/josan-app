@@ -165,7 +165,7 @@ export function kontoSpurEintrag({ action, id, ts, userId, vorher, nachher, deta
 //  porte-t-elle master ? ») lisaient cet échec comme « non ». `aktiv` était
 //  lu par `!!aktiv` : le texte "false" ACTIVAIT le compte, un champ oublié le
 //  DÉSACTIVAIT. Le mot de passe temporaire n'avait ni type ni borne.
-export const FUNKTION_VERSION = "admin-accounts v15 (2026-11-11.2)";
+export const FUNKTION_VERSION = "admin-accounts v16 (2026-11-11.3, lot L)";
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const KONTO_ROLLEN: string[] = ["mitarbeiter", "disposition"];
 /** Rend null (tout va bien) ou { error, grund } pour un 400. */
