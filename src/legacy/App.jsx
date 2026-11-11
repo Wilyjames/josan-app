@@ -4331,7 +4331,7 @@ function Dispo(props){
   //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
   //  nommées dans « offen » de cette ronde.
   const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);   // W4 · 27.10.2026 : `lesen.thema.<t>` (role_permissions)
-  const sonstigeEntscheiden=useSonstigeAntraege().antraege;const openA=(sonstigeEntscheiden||[]).filter(x=>x&&!x.deletedAt&&antragOffen(x.status)&&kannBearbeiten(drole,x.typ)&&!vorStichtag(x.createdAt)).length+antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement · P055-F1 + P025-F4 (11.11) : + state:sonstige_antraege (Vorschuss/Tausch) que CE profil décide (kannBearbeiten) et qui attend un geste (antragOffen, n°69 : un genehmigt attend encore retenue/inscription). La part state:antraege garde le droit « voir » (tranché M1.chef-routeurs, bus …lo28 : la pastille du menu ne se réduit pas) ; « ne pas compter ce qu'on ne décide pas » = P015-F3/P057-2 (Lot C, openAEnt)
+  const sonstigeOffen=(useSonstigeAntraege().antraege||[]).filter(x=>x&&!x.deletedAt&&antragOffen(x.status)&&kannBearbeiten(drole,x.typ)&&!vorStichtag(x.createdAt)).length;const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)).length;   // 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement · P055-F1 + P025-F4 (11.11) : sonstigeOffen = Vorschuss/Tausch que CE profil décide et qui attend un geste (antragOffen, n°69) — ajouté à la pastille « Anträge » (altZaehler) ; openA reste inchangé (épingles r32, menue-pastillen ; droit « voir » tranché M1.chef-routeurs …lo28) ; la Lage (l.5683) suit avec le Lot C (openAEnt)
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))&&!vorStichtag(m.ts)).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
   // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les
@@ -4621,9 +4621,9 @@ function Dispo(props){
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
   // elle parle, et ceux-ci gardent les vues qu'aucune de ses quinze règles ne
   // vise (Anträge, Mitteilungen, Postfach, Stammdaten).
-  const altZaehler=useMemo(()=>({antr:openA,msgs:unread,showroom:unread,ln:lnOffen,unbest:ubBadge,   /* showroom : Team porte le non-lu de l'ex-Mitteilungen (Wilfrid 08.11 23:52Z) */
+  const altZaehler=useMemo(()=>({antr:openA+sonstigeOffen,msgs:unread,showroom:unread,ln:lnOffen,unbest:ubBadge,   /* showroom : Team porte le non-lu de l'ex-Mitteilungen (Wilfrid 08.11 23:52Z) */
     fuel:kfBadge,postfach:dokOffen,stamm:kundenOffen}),
-    [openA,unread,lnOffen,ubBadge,kfBadge,dokOffen,kundenOffen]);
+    [openA,sonstigeOffen,unread,lnOffen,ubBadge,kfBadge,dokOffen,kundenOffen]);
   /** Le compteur d'une entrée : `{zahl, quelle, vollstaendig}`. */
   const zaehler=(id)=>menueZaehler(id,fileZaehler,altZaehler);const menueGo=useRef(null);const menueGoStabil=useCallback((v,ziel)=>menueGo.current(v,ziel),[]);
   /** Le mot qui dit pourquoi une pastille est grise — vide quand tout va. */

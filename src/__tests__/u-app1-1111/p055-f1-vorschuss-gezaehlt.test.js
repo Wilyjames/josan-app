@@ -7,10 +7,12 @@
 // ne décide pas » sur la Lage = P015-F3/P057-2 (Lot C, openAEnt). TRANCHÉ (PROTOCOLE §5) : n°69 (antraege/logic.js, Wilfrid
 // « c'est une erreur ») — un Vorschuss genehmigt attend encore sa retenue, un Tausch genehmigt son inscription :
 // il compte (le contrat P055 disait antragWartetAufEntscheidung ; écart signalé à M1.c-antraege). Même ligne : P025-F4.
-// Ce banc EXÉCUTE la vraie ligne `const openA=` du Dispo d'App.jsx.
+// Ce banc EXÉCUTE la vraie ligne 4334 (sonstigeOffen + openA) et l'expression `antr:` de altZaehler (l.4624).
+// openA reste INCHANGÉ (épingles r32-abwesenheit-eine-wirkung et menue-pastillen-stichtag-0411) ; la Lage (l.5683,
+// épinglée par design-0311/lage-real) suit avec le Lot C (openAEnt), étape 2.
 import { describe, it, expect } from "vitest";
 import { zeile, ausfuehren } from "./_app.js";
-import * as antr from "../../modules/antraege/logic.js";
+import * as antr_ from "../../modules/antraege/logic.js";
 import { abwesenheitUnentschieden } from "../../modules/abwesenheit/logic.js";
 
 const ANTRAEGE = [   // monde inventé
@@ -25,19 +27,22 @@ const SONSTIGE = [
   { id: "v3", typ: "vorschuss", status: "beantragt", deletedAt: "2026-11-10" },
 ];
 
-function openA({ drole, antraege = ANTRAEGE, sonstige = SONSTIGE }) {
-  const quelle = zeile("const sonstigeEntscheiden=useSonstigeAntraege()");
+/** La pastille « Anträge » (altZaehler.antr) telle que la coque la calcule : la vraie ligne 4334 + l'expression de antr. */
+function pastille({ drole, antraege = ANTRAEGE, sonstige = SONSTIGE }) {
+  const quelle = zeile("const sonstigeOffen=(useSonstigeAntraege()");
+  const antr = /\(\{antr:([^,]+),/.exec(zeile("const altZaehler=useMemo(()=>({antr:"))[1];
   const namen = {
     antraege, drole, vorStichtag: () => false,
-    seesAntrag: (a) => antr.siehtAltAntrag(drole, a.typ),
+    seesAntrag: (a) => antr_.siehtAltAntrag(drole, a.typ),
     abwesenheitUnentschieden,
     useSonstigeAntraege: () => ({ antraege: sonstige, checkins: [], papierkorb: [], laedt: false }),
-    kannBearbeiten: antr.kannBearbeiten, antragOffen: antr.antragOffen,
+    kannBearbeiten: antr_.kannBearbeiten, antragOffen: antr_.antragOffen,
   };
-  return ausfuehren(`${quelle}\nreturn openA;`, namen);
+  return ausfuehren(`${quelle}\nreturn ${antr};`, namen);
 }
+const openA = pastille;
 
-describe("P055-F1 — openA compte aussi le Vorschuss que le profil décide", () => {
+describe("P055-F1 · P025-F4 — la pastille « Anträge » compte aussi le Vorschuss/Tausch que le profil décide", () => {
   it("Lohnbuchhaltung : ses deux Krank vues (inchangé) + les deux Vorschüsse qui attendent un geste", () => {
     expect(openA({ drole: "lohn" })).toBe(4);
   });
@@ -50,11 +55,17 @@ describe("P055-F1 — openA compte aussi le Vorschuss que le profil décide", ()
   it("Einsatzleitung : ses deux Krankmeldungen, pas le Vorschuss (elle ne le décide pas)", () => {
     expect(openA({ drole: "einsatzleiter" })).toBe(2);
   });
+  it("Einsatzleitung : un Tausch seul (P025-F4), beantragt ou genehmigt pas encore inscrit, compte ; umgesetzt non", () => {
+    const T = { id: "t1", typ: "tausch", status: "beantragt" };
+    expect(openA({ drole: "einsatzleiter", antraege: [], sonstige: [T] })).toBe(1);
+    expect(openA({ drole: "einsatzleiter", antraege: [], sonstige: [{ ...T, status: "genehmigt" }] })).toBe(1);
+    expect(openA({ drole: "einsatzleiter", antraege: [], sonstige: [{ ...T, status: "umgesetzt" }] })).toBe(0);
+  });
   it("GF : les deux Krank + les deux Vorschüsse ouverts", () => {
     expect(openA({ drole: "chefin" })).toBe(4);
   });
   it("garde (M1.chef-routeurs lo28) : sans sonstige, le compte est celui d'avant (droit « voir »)", () => {
     for (const drole of ["lohn", "einsatzleiter", "verwaltung", "teamleiter", "chefin"])
-      expect(openA({ drole, sonstige: [] })).toBe(ANTRAEGE.filter((a) => abwesenheitUnentschieden(a.status) && antr.siehtAltAntrag(drole, a.typ)).length);
+      expect(openA({ drole, sonstige: [] })).toBe(ANTRAEGE.filter((a) => abwesenheitUnentschieden(a.status) && antr_.siehtAltAntrag(drole, a.typ)).length);
   });
 });
