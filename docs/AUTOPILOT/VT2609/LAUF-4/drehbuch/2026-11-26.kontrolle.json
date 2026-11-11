@@ -31545,7 +31545,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:586"
+      "clefQuelle": "src/modules/unterkunft/repository.js:594"
      },
      {
       "was": "état final",
@@ -31582,7 +31582,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:586"
+      "clefQuelle": "src/modules/unterkunft/repository.js:594"
      },
      "endzustand": "les deux jours sont posés dans vt2609-uk-02 : la seconde, rejouée sur l'état frais, relit la liste des maisons avec la Belegung du premier et y ajoute la sienne"
     }

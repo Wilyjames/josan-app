@@ -27666,7 +27666,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:358"
+      "clefQuelle": "src/modules/unterkunft/repository.js:366"
      },
      {
       "was": "état final",
@@ -27703,7 +27703,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:358"
+      "clefQuelle": "src/modules/unterkunft/repository.js:366"
      },
      "endzustand": "les deux Belegungen sont dans la maison : la seconde, rejouée sur l'état frais, ajoute la sienne à la liste qui porte déjà celle de m05"
     }
@@ -28014,7 +28014,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:468"
+      "clefQuelle": "src/modules/unterkunft/repository.js:476"
      },
      {
       "was": "état final",
@@ -28051,7 +28051,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:468"
+      "clefQuelle": "src/modules/unterkunft/repository.js:476"
      },
      "endzustand": "la seconde écriture relit la Belegung fraîche (lit M10 déjà posé) et y ajoute la fin 2026-12-05 : les deux champs sont là, rien de perdu"
     }
@@ -28356,7 +28356,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:700"
+      "clefQuelle": "src/modules/unterkunft/repository.js:708"
      },
      {
       "was": "état final",
@@ -28393,7 +28393,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:700"
+      "clefQuelle": "src/modules/unterkunft/repository.js:708"
      },
      "endzustand": "la seconde relit la Belegung fraîche et écrase bis par 2026-11-27 : dernier écrit gagne, les deux lignes freigegeben restent au Verlauf avec leur vorher chaîné"
     }
@@ -28707,7 +28707,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:635"
+      "clefQuelle": "src/modules/unterkunft/repository.js:643"
      },
      {
       "was": "état final",
@@ -28744,7 +28744,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:635"
+      "clefQuelle": "src/modules/unterkunft/repository.js:643"
      },
      "endzustand": "les deux Zahlungen sont sur la fiche (350 € et 100 €) : la seconde, rejouée sur l'état frais, ajoute la sienne à la liste qui porte déjà la première"
     }
@@ -48027,7 +48027,7 @@
     "anker": [
      "unterkunft.haeuser.karte.aufenthalt-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:582 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:594 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
    },
    "nach": [
     "2026-11-28|unterkunft|passage|unterkunftRepository.belegen#kontrolle"
@@ -48185,7 +48185,7 @@
     "anker": [
      "unterkunft.haeuser.karte.aufenthalt-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:582 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:594 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
    },
    "nach": [
     "2026-11-28|unterkunft|ohne-grund|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
@@ -48269,7 +48269,7 @@
     "anker": [
      "unterkunft.haeuser.karte.aufenthalt-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:582 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:594 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
    },
    "nach": [
     "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
@@ -48369,7 +48369,7 @@
     "anker": [
      "unterkunft.haeuser.karte.aufenthalt-entfernen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:582 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftHaeuser.jsx:594 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aufenthaltRepository.aufenthaltEntfernen : ansicht « unterkunft », chemin « Unterkunft › Häuser › carte du logement › ligne du séjour à venir › ✕ Aufenthalt entfernen »"
    },
    "nach": [
     "2026-11-28|unterkunft|passage|aufenthaltRepository.aufenthaltEntfernen#kontrolle",
@@ -48739,7 +48739,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/unterkunft/repository.js:745"
+      "clefQuelle": "src/modules/unterkunft/repository.js:753"
      },
      {
       "was": "état final",
@@ -48776,7 +48776,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:745"
+      "clefQuelle": "src/modules/unterkunft/repository.js:753"
      },
      "endzustand": "la Belegung est rouverte une seule fois ; la seconde, rejouée sur l'état frais, la voit déjà ouverte et la rend sans rien écrire"
     }
@@ -49149,7 +49149,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: {key}",
       "quelle": "src/supabase.js:386",
-      "lacune": "la porte écrit 3 magasins (state:unterkunft, state:unterkunft_zuordnungen, state:unterkunft_zahlungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "lacune": "la porte écrit 3 magasins (state:unterkunft_zuordnungen, state:unterkunft, state:unterkunft_zahlungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      {
       "was": "état final",
@@ -49186,7 +49186,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: {key}",
-      "lacune": "la porte écrit 3 magasins (state:unterkunft, state:unterkunft_zuordnungen, state:unterkunft_zahlungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
+      "lacune": "la porte écrit 3 magasins (state:unterkunft_zuordnungen, state:unterkunft, state:unterkunft_zahlungen) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes"
      },
      "endzustand": "la maison est supprimée une seule fois ; la seconde, rejouée sur l'état frais, ne la trouve plus et rend false"
     }

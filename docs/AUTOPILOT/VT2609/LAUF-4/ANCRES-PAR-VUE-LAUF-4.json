@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T12:30:20.640Z",
+ "erzeugtAm": "2026-11-11T12:39:17.026Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3654,
+  "ancresDansLeCode": 3653,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
   "sansCandidate": 167,
   "lecturesConcernees": 509,
-  "lecturesTotales": 13867
+  "lecturesTotales": 13866
  },
  "parVue": {
   "*dispo": [
@@ -37214,11 +37214,6 @@
     "zeile": 72
    },
    {
-    "anker": "module.bleibt.",
-    "datei": "src/modules/rechte/ModuleJeProfil.jsx",
-    "zeile": 104
-   },
-   {
     "anker": "module.profil",
     "datei": "src/modules/rechte/ModuleJeProfil.jsx",
     "zeile": 67
@@ -40190,7 +40185,7 @@
    {
     "anker": "unterkunft-faelligkeit-loeschen",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 354
+    "zeile": 364
    },
    {
     "anker": "unterkunft-parameter-editor",
@@ -40235,27 +40230,27 @@
    {
     "anker": "unterkunft-regeln",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 436
+    "zeile": 446
    },
    {
     "anker": "unterkunft-vertrag-anlegen",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 415
+    "zeile": 425
    },
    {
     "anker": "unterkunft-vertrag-beenden",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 366
+    "zeile": 376
    },
    {
     "anker": "unterkunft-vertrag-wieder-oeffnen",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 375
+    "zeile": 385
    },
    {
     "anker": "unterkunft-zahlung-korrigieren",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 349
+    "zeile": 359
    },
    {
     "anker": "unterkunft-zuordnung-anlegen",
@@ -40330,12 +40325,12 @@
    {
     "anker": "unterkunft.haeuser",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 406
+    "zeile": 418
    },
    {
     "anker": "unterkunft.haeuser.aendern.speichern",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 750
+    "zeile": 762
    },
    {
     "anker": "unterkunft.haeuser.aendern.vertrag-gesperrt",
@@ -40345,82 +40340,82 @@
    {
     "anker": "unterkunft.haeuser.belegen.speichern",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 783
+    "zeile": 795
    },
    {
     "anker": "unterkunft.haeuser.fokus",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 416
+    "zeile": 428
    },
    {
     "anker": "unterkunft.haeuser.karte",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 438
+    "zeile": 450
    },
    {
     "anker": "unterkunft.haeuser.karte.aendern",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 653
+    "zeile": 665
    },
    {
     "anker": "unterkunft.haeuser.karte.aufenthalt-entfernen",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 582
+    "zeile": 594
    },
    {
     "anker": "unterkunft.haeuser.karte.belegung-vorlaeufig",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 574
+    "zeile": 586
    },
    {
     "anker": "unterkunft.haeuser.karte.einquartieren",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 657
+    "zeile": 669
    },
    {
     "anker": "unterkunft.haeuser.karte.km",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 680
+    "zeile": 692
    },
    {
     "anker": "unterkunft.haeuser.karte.loeschen",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 705
+    "zeile": 717
    },
    {
     "anker": "unterkunft.haeuser.karte.miete",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 470
+    "zeile": 482
    },
    {
     "anker": "unterkunft.haeuser.karte.status",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 695
+    "zeile": 707
    },
    {
     "anker": "unterkunft.haeuser.karte.zahlung",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 667
+    "zeile": 679
    },
    {
     "anker": "unterkunft.haeuser.leer",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 831
+    "zeile": 843
    },
    {
     "anker": "unterkunft.haeuser.neu",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 837
+    "zeile": 849
    },
    {
     "anker": "unterkunft.haeuser.neu.anlegen",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 843
+    "zeile": 855
    },
    {
     "anker": "unterkunft.haeuser.zahlung.speichern",
     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
-    "zeile": 821
+    "zeile": 833
    },
    {
     "anker": "unterkunft.neue-anfragen",
@@ -40600,7 +40595,7 @@
    {
     "anker": "unterkunft.vertrag.stornieren",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 367
+    "zeile": 377
    },
    {
     "anker": "unterkunft.woche",
@@ -40625,17 +40620,17 @@
    {
     "anker": "verwaltung-unterkunft-vertrag",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 282
+    "zeile": 292
    },
    {
     "anker": "verwaltung-unterkunft-vertrag-aus-hausdaten",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 261
+    "zeile": 271
    },
    {
     "anker": "verwaltung-unterkunft-vertrag-uebernehmen",
     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "zeile": 268
+    "zeile": 278
    }
   ],
   "urlaubverw": [
