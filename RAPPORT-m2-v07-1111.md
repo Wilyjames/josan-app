@@ -26,7 +26,7 @@ Aucun fichier de l'app touché. Détail par faute : `docs/PREUVES-1111/031.md` �
 - **P035-2** : banc unitaire vert sur a/u-styles-1111 ; la sonde ① reste à rejouer sur un build qui porte u-styles.
 - **P034-01** : le banc navigateur est vert sur u-app1 : les lignes « en plus » du rapport 034 sont couvertes par b40b304cdf.
 
-## Bancs joués (codes nus) — `TZ=Europe/Berlin npx vitest run <fichier>`, joués seuls, 04:00Z–04:40Z
+## Bancs joués (codes nus) — `TZ=Europe/Berlin npx vitest run <fichier>`, joués seuls, 03:58Z–04:10Z
 | banc | train 30 @2a8b95bc09 | branche du correctif |
 |---|---|---|
 | parcours-031-1111/plan-fusion-kasten-felder.test.js (F1) | **0** (5/5) | — |
