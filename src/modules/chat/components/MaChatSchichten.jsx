@@ -378,6 +378,8 @@ function MaChatSchichtenInhalt({ data, name, me, tt = (s) => s, nurLesen = false
 // ------------------------------------------------------------
 //  Un fil ouvert (groupe de Schicht ou privé)
 // ------------------------------------------------------------
+// V-04 (rev-chat, 11.11) : à 390 px, le sous-titre d'une Abteilung prenait 5 lignes ; 2 au plus, le texte entier en title.
+const KOPF_ZWEI_ZEILEN = { display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" };
 export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, onEinreichen = null, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
@@ -631,10 +633,10 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
        voyage à côté, en `data-id`. */
     <div className={"chatwrap" + (vollbild ? " chat-vollbild" : "")} data-anker={art === "abteilung" ? "mitarbeiter-chat-dispo" : "mitarbeiter-chat-schicht"} data-id={aktiv.konvId}>
       <div className="chat-fil-head">
-        <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück")}</button>
+        <button className="linkbtn cfh-zurueck" aria-label={tt("Zurück")} onClick={onZurueck}>‹ <span className="cfh-zurueck-t">{tt("Zurück")}</span></button>{/* V-04 (rev-chat) : le mot se masque sous 480 px (feuille de A), le nom reste */}
         <div className="cfh-titel">
-          <b>{titel}</b>
-          <span className="fns">{untertitel}</span>
+          <b title={titel}>{titel}</b>
+          <span className="fns" title={untertitel} style={KOPF_ZWEI_ZEILEN}>{untertitel}</span>
         </div>
         {/* §16 : appel direct du destinataire d'une conversation privée. */}
         {art === "direkt" && partner && (partner.tel || partner.mail) && (
