@@ -43,3 +43,22 @@ Wagon rendu à A (tête de ce commit). Suite : seconde revue — lenteur mesuré
 - Fautes reçues sur le bus, NON traitées, NON acquittées (boîte M1.c-flotte) : P099-01, P099-07 (repository.js:287 Mitfahrer sans nom ; FahrgemeinschaftBereich.jsx:384 « 1 Platz/Plätze frei ») ; audit-knopf-ohne-grund (1 bouton refuse sans motif, banc rouge sur la candidate) ; PR-dispo-c-01 MAJEUR (même véhicule dans deux Fahrten à la même heure) ; PR-dispo-c-02 MAJEUR (même conducteur, deux Fahrten) ; PR-dispo-c-03 MAJEUR (« Fahrt bearbeiten » écrase le champ de l'autre Disponent) ; PR-dispo-c-04 (double clic Speichern, deux lignes au Verlauf) ; P069-05 (heure de départ impossible dans « Neue Fahrt ») ; PR-verw-c-09 part repository.js:1670 (annoncer pruefeKollision à la porte nachPruefungSetzen, de A.l-storage) ; PR-verw-c-10 (véhicule validé sur liste périmée) ; P039-1, 2, 6, 7 (part fahrgemeinschaft).
 - Commit 0fad43a98e porte une ligne Co-Authored-By (règle §7) : laissé tel quel, aucun force-push.
 - **POINT D'ARRÊT** : wagon rendu à A (@0fad43a98e, VERDICT non reçu). Reprendre par les trois MAJEURS PR-dispo-c-01/02/03, puis le reste de la liste, puis collisions / serveur / lenteur et les 5 onglets aux 3 tailles.
+
+---
+# Reprise M2 → M1.c-flotte (11.11.2026, 13:20Z–14:00Z) — fautes de la boîte
+- Train @eadc4e6a19 fusionné (merge normal : cette branche n'a jamais été revertée au train).
+| faute | ce qui change | commit |
+|---|---|---|
+| PR-dispo-c-01/02 MAJEURS | `belegungsFehler` (logic.js) : même véhicule ou même conducteur, même jour, même heure (ou heure vide) → refus, dans `anlegen` (après la règle Bloc 25) et `aendern` (si véhicule/conducteur/jour/heure changent), sur la liste fraîche | rev-fahrgemeinschaft 10 |
+| PR-dispo-c-03 MAJEUR | « Fahrt bearbeiten » : photo d'ouverture `basis`, seuls les champs touchés partent avec `erwartet` ; la porte refuse KOLLISION_MELDUNG si l'autre a changé le même champ | 11 |
+| P069-05, P099-07, PR-dispo-c-04 | Abfahrt HH:MM ; « 1 Platz frei » ; Speichern et aussteigen sous `einmal` | 12 |
+| PR-verw-c-10 | `bestaetigen` juge la fiche véhicule RELUE (state:fuhrpark) | 13 |
+| PR-verw-c-09 | `fgNachPruefung` (fin de repository.js) annoncée à `nachPruefungSetzen` si la porte existe — à fondre APRÈS a/l-storage-1111 ; A vérifie que le module est chargé au démarrage | 14, 17 |
+| P039-1 (part FG), P039-7 | 8 questions non destructrices `gefahr: false` ; Fahrer sans permis marqué dans « + Neue Fahrt » | 15 |
+| PR-lohn-f-02 | refus de DROIT de la cascade annoncé (« Fahrgemeinschaft nicht angepasst ») ; aucun droit élargi | 16 |
+- Déjà corrigés au train, acquittés : P099-01 (werPruefen), audit-knopf-ohne-grund (title présent).
+- Invariants : FahrgemeinschaftBereich.jsx 630 lignes ; repository.js : aucune ligne du corps déplacée (ajouts en fin de ligne / fin de fichier).
+- kontrollen : aucune porte neuve ; gate-sweep ERZEUGEN 40/40, kontrollen.mjs sortie 0, fehlendeFakten [] ; artefacts remis (gate-sweep.json, drehbuch).
+- Build 0 (un avertissement IMPORT_IS_UNDEFINED pour nachPruefungSetzen tant que a/l-storage-1111 n'est pas au train).
+- Reste à la boîte : P039-6 (fuhrpark, hors ligne, « Speichern » sans retour) — non fait (fuhrpark gelé dans l'express).
+- **POINT D'ARRÊT** : WAGON à rendre à A (copie M2).
