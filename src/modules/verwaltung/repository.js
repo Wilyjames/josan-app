@@ -20,7 +20,7 @@
 //  mitarbeiter_planbar_setzen) ; l'ouverture d'un document médical passe
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js";   // H3 (06.11.2026) : migrations du montage, lecture sûre
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft, h3StatistikGeprueft, h3StatistikSicher } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js";   // H3 (06.11.2026) : migrations du montage, lecture sûre
 import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
 import { queryClient } from "../../data/queryClient.js";
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
@@ -2666,8 +2666,8 @@ const kv = {
             prioritaet: weg ? "hoch" : "wichtig", id,
             titel: weg ? tt("Dokument ABGELAUFEN") : tt("Dokument läuft ab"),
             text: weg
-              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm || "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
-              : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm || "?"}`,
+              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")} — ${tt("nicht mehr planbar")}`
+              : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"}`,   // r29c-04 (11.11.2026) : TT.MM.JJJJ comme chez le porteur (S22) ; l'id garde l'ISO, aucun palier ne resonne
             ziel: { view: "dokumente" } });
         }
       }
@@ -2944,7 +2944,7 @@ const kv = {
     if (!clean(grund)) throw new Error("Grund ist Pflicht");
     if (!altK) return { schon: true };
     await monatsWache(altK.datum);
-    const statistik = await sGet("state:statistik", null);
+    const statistik = await sGet("state:statistik", null); h3StatistikGeprueft();   // r29c-05 (11.11.2026) : une Statistik lue en ÉCHEC n'est pas « aucune Zuordnung » — refus avant toute écriture (verwaltung/sichereLesung.js)
     const hatZuordnung = !!(statistik && statistik.zuordnungen
       && Object.prototype.hasOwnProperty.call(statistik.zuordnungen, id));
     const zuordnungVorher = hatZuordnung ? statistik.zuordnungen[id] : null;
@@ -2973,7 +2973,7 @@ const kv = {
       const jetztStat = await sGet("state:statistik", null);
       const zuordnungen = { ...((jetztStat && jetztStat.zuordnungen) || {}) };
       delete zuordnungen[id];
-      await sSet("state:statistik", { ...(jetztStat || {}), zuordnungen });
+      if (h3StatistikSicher()) await sSet("state:statistik", { ...(jetztStat || {}), zuordnungen });   // r29c-05 : jamais un repli réécrit par-dessus le magasin du Statistiker
     }
     return { id };
   },
@@ -2992,7 +2992,7 @@ const kv = {
     const alt = korb.find((x) => x && x.id === id) || null;
     if (!alt) throw new Error("Kostenposition nicht im Papierkorb");
     if (S.kostenPositionen.some((x) => x.id === id)) throw new Error("Kostenposition ist bereits wiederhergestellt");
-    await monatsWache(alt.datum || alt.deletedAt);
+    await monatsWache(alt.datum || alt.deletedAt); if (alt.zuordnungVorher != null) { await sGet("state:statistik", null); h3StatistikGeprueft(); }   // r29c-05 (11.11.2026) : la Zuordnung revient avec la ligne — Statistik illisible = refus AVANT d'écrire le registre
     const { geloescht, deletedAt, geloeschtVon, geloeschtGrund, zuordnungVorher, ...rein } = alt;
     void geloescht; void geloeschtVon; void geloeschtGrund;
     const neu = { ...rein, wiederhergestelltVon: akteur || null,
@@ -3003,7 +3003,7 @@ const kv = {
     if (zuordnungVorher != null) {
       try {
         const statistik = await sGet("state:statistik", null);
-        await sSet("state:statistik", { ...(statistik || {}),
+        if (h3StatistikSicher()) await sSet("state:statistik", { ...(statistik || {}),
           zuordnungen: { ...((statistik && statistik.zuordnungen) || {}), [id]: zuordnungVorher } });
       } catch (err) { console.warn("[verwaltung] Zuordnung zurück", err); }
     }
