@@ -35,3 +35,10 @@
 @media (max-height:560px){
   .maapp .modal:has(.m-actions) .m-actions{position:static}
 }
+/* MA-G5 (suite) · dès 1200 px (iPad Pro 12,9" paysage, tablette Android paysage, bureau), la grille à deux colonnes de la palette
+   laissait la moitié droite vide sur une page dont la seconde colonne est VIDE (Material : 583 px utiles sur 1134, .mx-col de droite sans enfant). Une telle page
+   prend une colonne, bornée à 960 px et centrée ; les pages à deux blocs (Heute, Plan avec son détail, Profil…) ne changent pas. */
+@media (min-width:1200px){
+  .maapp .macontent .mx-page.mx-page:not(:has(> :nth-child(2):not(:empty))){grid-template-columns:minmax(0,1fr);max-width:960px;margin-inline:auto;width:100%;box-sizing:border-box}
+  .maapp .macontent .mx-page.mx-page:not(:has(> :nth-child(2):not(:empty))) > .mx-col:empty{display:none}
+}
