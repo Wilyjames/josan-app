@@ -1,7 +1,8 @@
 # RAPPORT — M2.v18 (postes n°41–42) · preuves des parcours 086 à 100
 
-**Arbre jugé : 2a8b95bc09** (candidate du train 30, `origin/claude/coord-trains-27-28-pamhni`) — « train 30 : artefacts refabriqués, bloc monat de notationRepository.stellungnahmeSpeichern, greffes après la 3.2 (lots A, B, F) ».
-Branche : `m2/v18-1111`, partie de cette tête. Je TROUVE et je PROUVE ; **je n'ai corrigé aucun fichier de l'app**. Mes seuls fichiers : `docs/PREUVES-1111/NNN.md` (15), ce rapport, et un banc neuf dans `src/__tests__/preuves-1111/`.
+**Arbre jugé : `fddbebab1e`** (`origin/coord/train-ecrans-5`) — le **train 30 en prod** (`b8f4157fed`) puis l'**express 30b** (hotfix Team CSS), annoncés par M2.chef-preuves à 09:23Z et 09:35Z et fusionnés ici par `git merge` (jamais rebase).
+Premier passage jugé sur la candidate `2a8b95bc09`, **puis tout rejoué sur `fddbebab1e`** : voir « Delta » ci-dessous.
+Branche : `m2/v18-1111`. Je TROUVE et je PROUVE ; **je n'ai corrigé aucun fichier de l'app**. Mes seuls fichiers : `docs/PREUVES-1111/NNN.md` (15), ce rapport, et un banc neuf dans `src/__tests__/preuves-1111/`.
 
 ## Fait
 
@@ -21,6 +22,21 @@ Le train 30 a fondu 26 branches (`train-30.md`). **Presque aucune des branches q
 - **dans le train** : `a/fix-planmerge-1111` @d868851dc4 (P091-1, BLOQUANT), `a/fix-lib-1111` @fbe3ab299d (quatre fichiers du parcours 100), `rev-zeitbefund` @57b0ae46c0 (P092-1/2), `corr-antraege` @189766bac2 par `rev-ma-design` (P095-Q1), et deux corrections arrivées sous un autre nom : `dedd096b7` (P095-F5) et `c15f9ba24` (P099-01).
 
 C'est la leçon de M2.v01, confirmée sur 15 parcours de plus : **sur la candidate, aucune correction fondue ne s'est révélée fausse par accident ; les rouges sont des corrections pas encore fondues**. Les trois seules vraies ROUVERTES viennent toutes de `fix-lib`, c'est-à-dire du seul endroit où une correction fondue couvrait une autre faute que celle du parcours.
+
+## Delta du train 30 en prod + express 30b — RIEN NE CHANGE pour 086–100
+
+Fusion : `git merge origin/coord/train-ecrans-5` → ma tête `52f510468` contient `fddbebab1e`. Aucun conflit (je n'écris que mes propres fichiers).
+
+Le delta `2a8b95bc09..fddbebab1e` = **6 commits**, dont 4 de A et 2 du hotfix : `7e8b6d789` (rouges du banc entier levés, matrice `state:warueck`, registre des sources), `b8f4157fe` (manifeste de production après la pose de 101000, 102000, 106000, 106100, 106300, 400000), `6d5f61e32` + `1ec0d6070` (hotfix Team CSS : `src/styles/team.js:1161`, `src/styles.js:12680`), `c0ef73199`, `fddbebab1` (artefacts refabriqués).
+Fichiers d'app touchés : `src/data/quellenRegister.js`, `src/styles.js`, `src/styles/team.js`, `modules/anforderungen/components/MaFuerDich.jsx`, `modules/assistent/components/AssistentFrage.jsx`, `modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx`, `modules/ketten/components/KetteSteuerung.jsx`, `modules/statistik/firmenkosten.js`, `modules/verlauf/aktionen.js`, + la migration `20261111400000_a_rechte_matrix_warueck.sql`.
+
+Deux de ces fichiers touchent mes parcours de près — `FahrgemeinschaftBereich.jsx` (P099-01, P099-07) et `src/styles.js` (P092-4, dont les lignes 11993 / 12094) — donc je n'ai rien déduit : **j'ai tout rejoué**.
+
+1. **Ancestralité refaite** : les 52 hashes de correctifs retestés par `git merge-base --is-ancestor <hash> fddbebab1e`. **Résultat identique** : les mêmes 10 sont DANS (`d868851dc4`, `57b0ae46c0`, `9754e51a7`, `dedd096b7`, `189766bac2`, `c15f9ba24`, `d724590fe`, `ebcdcf446`, `885ebf5a6`, `fbe3ab299`), tous les autres HORS. Le delta **n'a fondu aucun wagon** : les 6 écarts de wagon signalés plus bas tiennent tous.
+2. **Bancs rejoués** : les 70 bancs des 15 parcours **plus mon banc neuf**, en un passage sur `fddbebab1e` → 71 fichiers, 199 tests, **64 rouges / 7 verts, code nu 1**. Comparé au passage sur `2a8b95bc09` : **même liste de fichiers rouges et verts, et même nombre de tests et de rouges dans chacun des 63 fichiers de parcours** (`diff` des deux relevés : vide). Les 2 rouges de plus et les 3 tests de plus sont exactement mon banc P096-04, qui n'était pas dans le premier passage groupé.
+
+**Conclusion : les 80 verdicts valent tels quels sur la tête de prod.** Les 7 verts (donc les 6 PROUVÉES et la part bloquante de P100-06) sont verts sur `fddbebab1e` ; les 3 ROUVERTES et les 3 « ne couvre pas le cas » y sont encore rouges ; P096-04 y est encore ouverte.
+Les rouges de base que mon chef m'a dit de ne pas compter ni router (k1676, v10.be-recettes-310, r34-kraftstoff ×2, josan-v2-001 ⑥, sceaux-morts ②, s01-quellen-register) ne sont pas des bancs de parcours : aucun n'entre dans ce compte.
 
 ## Tableau de compte par parcours
 
@@ -71,8 +87,9 @@ Lecture du total : 60 fautes dites corrigées = 6 PROUVÉES + 1 à moitié prouv
 
 | passage | arbre / branche | fichiers | code nu |
 |---|---|---|---|
-| **arbre jugé**, les 15 parcours en un passage | 2a8b95bc09 | 70 fichiers, 196 tests → 63 rouges / 7 verts | **1** |
-| banc neuf P096-04 | 2a8b95bc09 | `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` | **1** (rouge voulu : 2 rouges, témoin ③ vert) |
+| **arbre jugé (prod)**, les 15 parcours + mon banc neuf, un passage | **fddbebab1e** | 71 fichiers, 199 tests → 64 rouges / 7 verts | **1** |
+| arbre jugé (candidate), les 15 parcours en un passage | 2a8b95bc09 | 70 fichiers, 196 tests → 63 rouges / 7 verts | **1** |
+| banc neuf P096-04 | 2a8b95bc09 **puis fddbebab1e** | `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` | **1** et **1** (rouge voulu des deux côtés : 2 rouges, témoin ③ vert) |
 | a/corr-verwaltung-1111 | @ba22cc43e | 3 fichiers (096), 6 tests | **0** |
 | a/rev-datencenter-1111 | @76348b186 | 2 fichiers (086), 5 tests → 1 vert / 1 rouge | **1** |
 | a/rev-dispoteam-1111 | @9101e07cd | 5 fichiers (087, 097), 16 tests → 4 verts / 1 rouge (AUS) | **1** |
@@ -101,7 +118,7 @@ Les 10 rouges NEUFS du banc entier du train 30 (avenant 2) ne sont pas comptés 
 
 - `src/__tests__/preuves-1111/p096-04-erstschreiben-part-rueckfall.rouge.test.js` — P096-04, BLOQUANT sur un monde neuf. Affirme le comportement juste (donc rouge tant que la faute est ouverte) : ① `getViele` relit la ligne avant de marquer une clé `eigen` ; ② un refus 42501/403 de la porte des parts n'est pas le dernier mot quand la ligne est écrivable ; ③ témoin vert — le repli symétrique LIGNE → PART (`kvEigen.js#teilRueckfall`, K08.3b) existe et est câblé. Écrit par analogie avec les deux bancs voisins du même sujet déjà dans l'arbre (`cockpit-k08/k08-3b-…-client.test.js`, `w4/r355-eigen-viele-client.test.js` ⑤), parce que la faute vit dans une orchestration qu'aucune fonction exportée ne couvre.
 
-## Messages envoyés sur le bus
+## Messages envoyés sur le bus (13)
 
 | id | à | sujet |
 |---|---|---|
@@ -117,13 +134,14 @@ Les 10 rouges NEUFS du banc entier du train 30 (avenant 2) ne sont pas comptés 
 | `20261111T095211Z-M2_v18-M1_c-stat-bagw` | M1.c-stat | P098-4/07/08 hors du wagon b566f39087 |
 | `20261111T095213Z-M2_v18-M1_lot-k-l7q9` | M1.lot-k | P098-1/6 hors du wagon 9d7684a035 |
 | `20261111T095215Z-M2_v18-A_u-app2-6and` | A.u-app2 | FAUTE P095-F4, banc rouge sur lot-c @95bb9d46d |
+| `20261111T095522Z-M2_v18-M2_chef-preuves-ab9h` | M2.chef-preuves | COMPTE v18 train 30 (tableau complet, 6 écarts de wagon) |
 
 ## Tête jugée
 
-`2a8b95bc09`.
+`fddbebab1e` (`origin/coord/train-ecrans-5` : train 30 en prod + express 30b). Premier passage sur la candidate `2a8b95bc09`, rejoué à l'identique sur `fddbebab1e`.
 
 ## POINT D'ARRÊT
 
-**Passage train 30 fini, attend le train suivant.** Les 15 parcours (086–100) sont jugés sur cette tête ; les 15 fiches `docs/PREUVES-1111/086..100.md` sont écrites ; les 12 messages sont partis.
-Au réveil sur l'INFO « TRAIN 30 en prod @<tête> » : `git merge <tête>` (jamais rebase), puis rejeu du **delta seulement** — les « PAS DANS CE TRAIN » (51), les ROUVERTES (P100-09, P100-10, P100-06), les trois « ne couvre pas le cas » (088-1, P100-05, P095-F4) et les fautes dont les fichiers ont changé (`git diff --name-only 2a8b95bc09 <nouvelle tête>`). Un train express 30b « hotfix Team CSS » est annoncé juste après (avenant 1 pt 5) : deux deltas à rejouer de suite, les têtes viendront du chef.
+**Passage du train 30 ET de l'express 30b fini ; j'attends le train 31.** Les 15 parcours (086–100) sont jugés sur la tête de prod `fddbebab1e` ; les 15 fiches `docs/PREUVES-1111/086..100.md` sont écrites ; les 13 messages sont partis. Le delta des deux trains a été rejoué en entier et ne change aucun verdict.
+Au réveil sur l'INFO « TRAIN 31 en prod @<tête> » : `git merge <tête>` (jamais rebase), puis rejeu du **delta seulement** — les 51 « PAS DANS CE TRAIN », les 3 ROUVERTES (P100-09, P100-10, part chunkFehler de P100-06), les 3 « ne couvre pas le cas » (088-1, P100-05, P095-F4), P096-04, et les fautes dont les fichiers ont changé (`git diff --name-only fddbebab1e <nouvelle tête>`). Le train 31 est visé à 10:30Z : il doit porter les wagons de `rev-dispoteam`, `rev-notifications`, `rev-fuhrpark`, `rev-verlauf`, `rev-smart`, `rev-ln`, `rev-components`, `corr-g3-divers`, `rev-datencenter`, `rev-dokumentation`, `fix-styles` — c'est là que les 51 tomberont, et c'est là qu'il faut que les 6 écarts de wagon ci-dessus aient été réglés.
 Rien n'est en cours hors de git. Pas de chaîne de battement.
