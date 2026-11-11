@@ -400,7 +400,7 @@ const datumFehlerWort=(f)=>f&&f.grund==="bis_vor_von"?tt("Bis-Datum liegt vor Vo
 // secondes d'écart la franchissaient tous les deux. La garde DÉFINITIVE vit
 // dans la porte : elle relit l'état des absences JUSTE AVANT d'écrire.
 // L'écran garde son avertissement (il prévient tôt) ; il ne décide plus seul.
-import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
+import { abwesenheitTor } from "../modules/abwesenheit/repository.js"; import { abwesenheitWirkung, feiertageFuerKonto, feiertageZeitraum, nachrichtEinfuegen } from "../modules/abwesenheit/wirkung.js"; import { UrlaubVorschauZeile } from "../modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx"; import { useUrlaubVorschau } from "../modules/abwesenheit/useUrlaubVorschau.js"; import { genehmigungDetails, stornoDetails, vorschauZeile, bezahltNichtVomKonto } from "../modules/abwesenheit/urlaubGenehmigung.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import NachfassMarke from "../modules/audit/components/NachfassMarke.jsx"; import { useNachfassRegarde } from "../modules/audit/nachfassRegarde.js"; const MaNkErklaerungen=faul(()=>import("../modules/audit/components/MaNkErklaerungen.jsx")); // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
@@ -13164,7 +13164,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
   // l'Einsatzleitung — il faut remplacer quelqu'un le matin même.
-  const darfEntscheiden=(t)=>((t!=="krank"&&t!=="urlaub")||darfSchreiben("abwesenheit",drole,schreibRechteAktuell()))&&(t==="krank"   /* audit 10.11 Urlaub M3 : Urlaub/Krank s'écrivent dans le domaine `abwesenheit` (roles.js, le Teamleiter l'a perdu le 24.10) — le bouton suit la porte : sans elle, pas de « Genehmigen » qui ne fait rien. Aucun droit ajouté. */
+  const darfEntscheiden=(t)=>((t==="tausch"||t==="vorschuss")||darfSchreiben("abwesenheit",drole,schreibRechteAktuell()))&&(t==="krank"   /* audit 10.11 Urlaub M3 : Urlaub/Krank s'écrivent dans le domaine `abwesenheit` (roles.js, le Teamleiter l'a perdu le 24.10) — le bouton suit la porte : sans elle, pas de « Genehmigen » qui ne fait rien. Aucun droit ajouté. */
     ?rechtOderStandard("sonder.antrag_krank",drole,["einsatzleiter","chefin","teamleiter","master"])
     :t==="urlaub"
       ?rechtOderStandard("sonder.antrag_urlaub",drole,["chefin","teamleiter","master","lohn","verwaltung"])
@@ -13311,7 +13311,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // de l'autre poste survit), et nomme la période si le conflit est né dans
     // l'intervalle. `setAntraege` reste l'unique écrivain — la porte le lui
     // passe (n°213, n°119 : on attend le verdict avant tout effet).
-    const tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});
+    let tor;try{tor=await abwesenheitTor.erfassen({neu,schreibe:setAntraege});}catch(e){toast(tt(fehlerKlartext(e)),"err");return;}   /* P015-F2 */
     if(tor.datumFehler){toast(datumFehlerWort(tor.datumFehler),"err");return;}
     if(tor.konflikt){
       toast(ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt)),"err");
@@ -13406,7 +13406,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // verdict pur (`ueberschneidungVerdikt`, décision 15) et écrit la liste
     // FRAÎCHE. Ce que l'écran ne pouvait pas savoir, elle le sait.
     if(a&&(a.typ==="urlaub"||a.typ==="krank")&&((status==="genehmigt")!==(a.status==="genehmigt"))){try{await abwesenheitMonatsWache({von:a.von,bis:a.bis||a.von,rolle:drole,grund});}catch(e){if(!clean(grund)){const g=await frage({titel:tt("Monat abgeschlossen — Korrektur mit Grund"),text:tt(e.message),eingabe:{label:tt("Grund der Korrektur (wirkt auf Lohn und Urlaubskonto)"),pflicht:true,mehrzeilig:true},okLabel:tt("Korrigieren")});if(g&&g.ok&&clean(g.text))return setStatus(id,status,clean(g.text));return;}toast(tt(e.message),"err");return;}}   // 27.10.2026 · R3.2 : accorder ou retirer une absence d'un mois clos est une Korrektur — avec motif, comme les Ist-Zeiten
-    const tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege});
+    let tor;try{tor=await abwesenheitTor.entscheiden({id,status,grund,schreibe:setAntraege});}catch(e){toast(tt(fehlerKlartext(e)),"err");return;}   /* P015-F1 : un refus de la porte se dit (il restait une erreur non rattrapée) */
     if(tor.rueckfrage){
       const frage=ueberschneidungZeitraum(tor.konflikt)+" — "+tt(ueberschneidungWort(tor.konflikt))
         +" · "+tt(RUECKFRAGE_UEBERSCHNEIDUNG);
@@ -13453,9 +13453,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // meme doctrine que lnNotify pour le LN refuse.
     if(status==="abgelehnt"&&a){const m=maByName(data&&data.stammdaten,a.name);
       if(m){const L=m.sprache||"de";
-        setMsgs(alt=>[...(alt||msgs||[]),{id:uid(),maId:m.id,name:a.name,from:"dispo",topic:"antrag",
+        const msgA={id:"abw:"+a.id+":abgelehnt:"+(((tor.antraege||[]).find(x=>x&&x.id===a.id)||{}).entschieden||""),maId:m.id,name:a.name,from:"dispo",topic:"antrag",   /* P095-F2 : clef dérivée — le même refus ne se pose qu une fois, et se repose sur la liste fraîche après une collision */
           text:`❌ ${ttFor(L,"Dein Antrag wurde abgelehnt")} · ${a.von?berlinDatum(a.von):""}${a.bis&&a.bis!==a.von?" → "+berlinDatum(a.bis):""}${grund?`: ${grund}`:""}`,
-          ts:new Date().toISOString(),rd:true,rm:false}]);}}
+          ts:new Date().toISOString(),rd:true,rm:false};Promise.resolve(setMsgs(alt=>nachrichtEinfuegen(alt||msgs||[],msgA))).then(ok=>ok===false?setMsgs(alt=>nachrichtEinfuegen(alt||[],msgA)):ok).catch(()=>{});}}
     // CORRECTION 25.07 : approuver un congé ne décomptait RIEN. Le compteur de
     // jours pris (Verwaltung → Urlaubskonto) restait figé jusqu'à ce que
     // quelqu'un le corrige à la main — et personne ne le corrigeait. Le solde
@@ -13501,7 +13501,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   return(<div data-anker="antr" className="rf-komm rf-komm-antr">
     {limited&&darfEntscheiden("krank")&&<div className="hint" style={{marginBottom:12}}>{tt("Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.")}</div>}
     {/* n°103 : la saisie BUREAU — quelqu'un appelle malade / empêché. */}
-    <Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
+    {darfSchreiben("abwesenheit",drole,schreibRechteAktuell())&&<Sec anker="verwaltung-abwesenheit-telefonisch" n="☎" t={tt("TELEFONISCH GEMELDET — ABSENZ ERFASSEN")}
       sub={tt("Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei Geschäftsführung, Verwaltung oder Lohnbuchhaltung — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert.")}>
       {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>☎ {tt("Abwesenheit erfassen")}</button>
       :<div className="tel-form">
@@ -13527,7 +13527,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
           <button className="btn-dark" onClick={telErfassen}>☎ {tt("Erfassen")}</button>
         </div>
       </div>}
-    </Sec>
+    </Sec>}
     {groups.map(([st,label])=>{const list=antraege.filter(a=>a.status===st&&sees(a));
       return(<Sec key={st} n={st==="eingereicht"?"!":"·"} t={`${label.toUpperCase()} (${list.length})`}>
         {list.length?list.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;const locked=a.fileId&&!seenAU.has(a.id);
