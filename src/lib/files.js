@@ -375,7 +375,7 @@ if(typeof window!=="undefined"&&typeof window.addEventListener==="function"){
 //  Démo / poste seul : rien ne change. Ajouté en fin de module : les lignes du haut sont citées par numéro.
 // ============================================================
 export const DATEI_OHNE_NETZ_TEXT = "Kein Netz — die Datei wird nicht gespeichert, bitte mit Netz erneut hochladen.";
-let warteLager = null;   // { get, set, del, keys } — idb-keyval, ou une doublure (bancs)
+let warteLager = null;   // { get, set, del, keys } — IndexedDB native (dateiWarteIdb.js), ou une doublure (bancs)
 /** Pour les bancs : une file en mémoire. `null` = retour à IndexedDB. */
 export function _dateiWarteschlangeSetzen(lager) { warteLager = lager; }
 function dateiOhneNetz() {
@@ -386,9 +386,9 @@ async function lager() {
   if (warteLager) return warteLager;
   if (typeof indexedDB === "undefined" || !indexedDB) return null;
   try {
-    const k = await import("idb-keyval");
-    const store = k.createStore("josan-dateien", "warten");
-    warteLager = { get: (id) => k.get(id, store), set: (id, v) => k.set(id, v, store), del: (id) => k.del(id, store), keys: () => k.keys(store) };
+    const { dateiWarteIdb } = await import("./dateiWarteIdb.js");   // porte native : idb-keyval n'est pas une dépendance déclarée
+    const native = dateiWarteIdb(); if (!native) return null;
+    warteLager = native;
     return warteLager;
   } catch { return null; }
 }
