@@ -87,6 +87,14 @@ import { HERKUNFT_SCHICHTEN } from "./herkunft.js";
 // Les sept jours ne se réécrivent pas ici : `DAYS` est leur seule table, et
 // les sept mots sont au dictionnaire dans les cinq langues.
 import { DAYS } from "./dates.js";
+// P030-3 · 11.11.2026 : une règle `nurRecht` ne va qu'aux profils qui portent
+// ce droit (la matrice existante, LUE seulement) — derrière le Schalter
+// read_from["entscheidungen:nur_recht"] = "an" (app_config) ; absent = AUS,
+// la file reste celle d'avant.
+import { rechtOderStandard } from "./rechteSpeicher.js";
+import { schalterAn } from "../data/backendFlag.js";
+export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
+const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
 const text = (v) => String(v == null ? "" : v).trim();
 /** Une date, et pas un nombre qui lui ressemble (01.10.2026, clause 311).
@@ -230,6 +238,9 @@ export const VORSCHAU_ZIEL_JE_PROFIL = Object.freeze({
  *  seul écran où il peut prendre le fait, et il n ordonne pas, il propose
  *  (clause 287). */
 export const QM_ZIEL = Object.freeze({ qm: "plan" });
+// P016-F1 (revue lib 11.11, TRANCHÉ par délégation — même choix que `nachweis_laeuft_ab`) : la Sperre d'un
+// planifié arrive aussi chez le Teamleiter et l'Einsatzleiter, sur `plan` (ils n'ont pas `dokumente`).
+export const SPERRE_ZIEL = Object.freeze({ ...QM_ZIEL, teamleiter: "plan", einsatzleiter: "plan" });
 export const QM_ZIEL_FILE = Object.freeze({ qm: "entscheidungen" });
 
 export const ENTSCHEIDUNG_REGELN = Object.freeze([
@@ -298,7 +309,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "ma_nicht_planbar", herkunft: "eskalationen",
     quellen: ["maNichtPlanbar"],
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
-    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
     ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
   },
@@ -495,6 +506,8 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     quellen: ["lohnAbrechnungUngesehen"],
     schwere: "orange", ic: "💶", impakt: "geld", schicht: "befund",
     ziel: "durchfuehrung", besitzer: "chefin",
+    // P030-3 : les trois regards de `gesehenFehler` (zeitbefund/logic.js) — même droit, même repli.
+    nurRecht: "sonder.korrektur_gesehen", nurFuer: ["chefin", "teamleiter", "master"],
     text: "Stunden vom Lohn-Manager abgerechnet — noch nicht angesehen",
     ursache: "Der Lohn-Manager ist von der Systemvorgabe abgewichen; Geschäftsführung, Teamleiter und Administrator haben die Abweichung noch nicht alle gesehen.",
   },
@@ -596,7 +609,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "pflicht_vor_einsatz", herkunft: "wortlaut-274",
     quellen: ["pflichtVorEinsatz"],
     schwere: "rot", ic: "🛡", impakt: "sicherheit", schicht: "plan",
-    ziel: "dokumente", zielJeProfil: QM_ZIEL, besitzer: "verwaltung",
+    ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Pflicht nicht gedeckt vor dem Einsatz",
     ursache: "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.",
   },
@@ -888,6 +901,32 @@ export const ENTSCHEIDUNG_ANKER = Object.freeze({
 });
 
 // ------------------------------------------------------------
+//  P032-3 · 11.11.2026 — L'ONGLET QUI PORTE LA TÂCHE (écran LN).
+//  L'écran LN a treize onglets ; l'ancre de `ln_fehlt` / `ln_abgelehnt`
+//  (`teamleiter-ln-anfordern`, ci-dessus) est au registre mais aucun élément
+//  ne la rend, et `ln_ruecklauf_zu_pruefen` n'en a pas : « Erledigen » depuis
+//  la bande de l'écran LN ne bougeait rien. Cette table dit, pour chaque
+//  règle dont la cible est `ln`, l'onglet où la tâche se traite — les noms
+//  sont ceux de `LN_BEREICHE[].segs` (modules/ln/lnBereiche.js), le banc les
+//  relit. Une règle absente vaut `null` : l'écran reste où il est.
+//  Rien n'est retiré : l'ancre et la vue restent celles d'avant.
+// ------------------------------------------------------------
+export const ENTSCHEIDUNG_REITER = Object.freeze({
+  ln_ruecklauf_zu_pruefen: "postfach",
+  ln_scan_ohne_zuordnung: "postfach",
+  ln_freigabe_ohne_empfaenger: "postfach",
+  ln_unterschrift_fehlt: "postfach",
+  ln_zuordnung_abweichung: "postfach",
+  ln_abgelehnt: "offen",
+  ln_fehlt: "zeitraum",
+});
+/** L'onglet de l'écran cible où la règle se traite, ou `null`. */
+export function reiterFuer(regel) {
+  const k = text(regel);
+  return Object.prototype.hasOwnProperty.call(ENTSCHEIDUNG_REITER, k) ? ENTSCHEIDUNG_REITER[k] : null;
+}
+
+// ------------------------------------------------------------
 //  LA LECTURE D'UN OBJET DE SOURCE.
 //
 //  Les huit listes existantes portent des formes différentes — des chaînes
@@ -1085,7 +1124,7 @@ export function entscheidungRang(e, jetzt) {
   // ③ LE RETARD sur la date limite.
   const frist = alsZeit(x.frist);
   if (now != null && frist != null && frist < now) {
-    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist) / TAG_MS) + 1);
+    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist + berlinVersatz(now) - berlinVersatz(frist)) / TAG_MS) + 1);   // N3 (mod-lib, 11.11) : des JOURS de Berlin, pas des tranches de 24 h — sinon ±1 jour une heure par jour après un changement d'heure
     rang += tage * RANG_VERZUG_JE_TAG;
   }
 
@@ -1310,7 +1349,14 @@ export function zielFuer(regel, profil) {
   return r.ziel;
 }
 
-export function entscheidungenFuer(profil, welt) {
+/** P030-3 — ce profil porte-t-il le droit que la règle exige ? Sans `nurRecht`,
+ *  ou Schalter AUS : oui, comme avant. */
+function regelDarf(r, p, ein) {
+  if (!ein || !r || !r.nurRecht) return true;
+  return rechtOderStandard(r.nurRecht, p, r.nurFuer);
+}
+
+export function entscheidungenFuer(profil, welt, nurRechtEin = nurRechtAn()) {
   const p = text(profil);
   const alle = entscheidungen(welt);
   if (!istProfil(p)) return [];
@@ -1320,7 +1366,7 @@ export function entscheidungenFuer(profil, welt) {
       const ziel = zielFuer(e.regel, p);
       return ziel === e.ziel ? e : { ...e, ziel };
     })
-    .filter((e) => erreichbar.has(e.ziel));
+    .filter((e) => erreichbar.has(e.ziel) && regelDarf(regelVon(e.regel), p, nurRechtEin));
 }
 
 /** R3.4 · 28.10.2026 (perf boot) — ce profil lit-il au moins UNE de ces
@@ -1328,12 +1374,12 @@ export function entscheidungenFuer(profil, welt) {
  *  (la même porte que `entscheidungenFuer`). Sert à ne pas tirer au
  *  démarrage une source que la file de ce profil jetterait (le catalogue des
  *  documents pour le Postfach LN : 8 Mo au boot-bank). */
-export function brauchtQuelle(profil, quellen) {
+export function brauchtQuelle(profil, quellen, nurRechtEin = nurRechtAn()) {
   const p = text(profil);
   if (!istProfil(p)) return false;
   const gesucht = new Set(Array.isArray(quellen) ? quellen : []);
   const erreichbar = new Set(ansichtenVon(p));
-  return ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && erreichbar.has(zielFuer(r.regel, p)));
+  return ENTSCHEIDUNG_REGELN.some((r) => r.quellen.some((q) => gesucht.has(q)) && erreichbar.has(zielFuer(r.regel, p)) && regelDarf(r, p, nurRechtEin));
 }
 
 // ------------------------------------------------------------

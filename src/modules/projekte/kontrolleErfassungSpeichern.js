@@ -42,7 +42,7 @@ export async function kontrolleErfassungSpeichern({ dokument, erfassung, ablage,
     for (const a of auftraege) {
       if (!darf("nichtkonformitaet_melden")) { bilanz.ohneRecht.push(a.erfassen.herkunftRef); continue; }
       const e = await nk.erfassen({ ...a.erfassen, von, drole, jetzt: am });
-      let id = null;
+      let id;
       if (e && e.refus && e.refus.code === "schon_erfasst") { id = e.refus.id; bilanz.schon.push(id); }
       else if (e && !e.refus && e.nichtkonformitaet) { id = e.nichtkonformitaet.id; bilanz.erfasst.push(id); }
       else { bilanz.refus.push(e && e.refus ? e.refus.code : "keine_antwort"); continue; }

@@ -20,8 +20,8 @@
 import { useMemo, useState } from "react"; import { frage } from "../../lib/frage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { istBaustelleArchiviert, mitBaustelleArchiviert, ohneBaustelleArchiviert } from "../../lib/baustellenArchiv.js";   // audit 10.11 LN m1
 import { tt } from "../../i18n.js";
 import { heuteIso } from "../../lib/dates.js";
-import { mitBaustellenAdresse, adresseZusammensetzen } from "../../lib/baustellen-adresse.js";
-import { adressZeilen, adressStand, darfBaustellenAdresseBearbeiten } from "./baustellenAdressen.js";
+import { mitBaustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { adressZeilen, adressStand, darfBaustellenAdresseBearbeiten, adresseGeaendert, mitKoordinaten } from "./baustellenAdressen.js";
 
 // r363.6 · K1-CSS-AUDIT-2 (Befund 7 des Koordinators) : neutrale Platzhalter. « Bahnhofstr. 1 /
 // 67655 / Kaiserslautern » in jeder leeren Zeile sah aus wie eine echte Adresse und täuschte.
@@ -44,7 +44,7 @@ function PruefZelle({ zeile, darf, schreiben }) {
       const r = await adressePruefen(f.text);
       setSt(r.status === "geprueft" ? "geprueft" : "unbekannt");
       if (r.status === "geprueft" && darf && typeof r.lat === "number" && typeof r.lon === "number")
-        await schreiben(zeile.name, { ...f, lat: r.lat, lon: r.lon, geprueft: heuteIso() });
+        await schreiben(zeile.name, { lat: r.lat, lon: r.lon, geprueft: heuteIso() }, f);   // audit 11.11 : nur wenn die gemessene Adresse noch die gespeicherte ist
     } catch { setSt("unbekannt"); }
   };
   const gemerkt = f.lat != null && f.lon != null;
@@ -61,15 +61,15 @@ function PruefZelle({ zeile, darf, schreiben }) {
 }
 
 export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, mutiereStammdaten = null, drole = "", toast = null }) {
-  const [zeigeArchiv, setZeigeArchiv] = useState(false); const alleZeilen = useMemo(() => adressZeilen({ weeks, stammdaten }), [weeks, stammdaten]); const archiviert = alleZeilen.filter((z) => istBaustelleArchiviert(stammdaten, z.name)); const zeilen = zeigeArchiv ? alleZeilen : alleZeilen.filter((z) => !istBaustelleArchiviert(stammdaten, z.name));   // audit 10.11 LN m1 : une Baustelle archivée se cache, se montre sur demande
+  const [zeigeArchiv, setZeigeArchiv] = useState(false); const [entwurf, setEntwurf] = useState({}); const ohneEntwurf = (name) => setEntwurf((e) => { if (!(name in e)) return e; const n = { ...e }; delete n[name]; return n; });   /* rev 11.11 : une saisie refusée reste à l'écran */ const alleZeilen = useMemo(() => adressZeilen({ weeks, stammdaten }), [weeks, stammdaten]); const archiviert = alleZeilen.filter((z) => istBaustelleArchiviert(stammdaten, z.name)); const zeilen = zeigeArchiv ? alleZeilen : alleZeilen.filter((z) => !istBaustelleArchiviert(stammdaten, z.name));   // audit 10.11 LN m1 : une Baustelle archivée se cache, se montre sur demande
   const stand = adressStand(zeilen);
   const darf = darfBaustellenAdresseBearbeiten(drole) && typeof mutiereStammdaten === "function"; const darfArchiv = (darfSchreiben("plan", drole, schreibRechteAktuell()) || darfSchreiben("verwaltung", drole, schreibRechteAktuell())) && typeof mutiereStammdaten === "function"; const archivUmschalten = async (name) => { const zurueck = istBaustelleArchiviert(stammdaten, name); if (!await frage({ titel: tt(zurueck ? "Baustelle zurückholen?" : "Baustelle archivieren?"), text: name, details: tt(zurueck ? "Die Baustelle erscheint wieder in den Auswahllisten der App." : "Die Baustelle verschwindet aus den Auswahllisten (Unterkunft, Fahrgemeinschaft, Verwaltung). Nichts wird gelöscht: Plan, Leistungsnachweise, Dateien und Adresse bleiben. Zurückholen geht jederzeit."), gefahr: false, okLabel: tt(zurueck ? "Zurückholen" : "Archivieren") })) return; try { await mutiereStammdaten((sd) => (zurueck ? ohneBaustelleArchiviert(sd, name) : mitBaustelleArchiviert(sd, name, { wer: drole }))); if (toast) toast(tt(zurueck ? "Baustelle zurückgeholt ✓" : "Baustelle archiviert ✓")); } catch (e) { if (toast) toast((e && e.message) || tt("Nicht gespeichert."), "warn"); } };
 
-  const schreiben = async (name, felder) => {
+  const schreiben = async (name, felder, gemessen = null) => {
     if (!darf) return;
     try {
-      await mutiereStammdaten((sd) => mitBaustellenAdresse(sd, name, felder));
-    } catch (e) {
+      await mutiereStammdaten((sd) => (gemessen ? mitKoordinaten(sd, name, gemessen, felder) : mitBaustellenAdresse(sd, name, felder))); if (!gemessen) ohneEntwurf(name);
+    } catch (e) { if (!gemessen) setEntwurf((x) => ({ ...x, [name]: felder }));   // rev 11.11 : le serveur refuse → l'écran revient au serveur, la saisie reste dans son champ (marquée « Nicht gespeichert. »), un nouveau départ du curseur réessaie
       if (toast) toast((e && e.message) || tt("Adresse nicht gespeichert."), "warn");
     }
   };
@@ -80,7 +80,7 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
     if (!tr || (ev.relatedTarget && tr.contains(ev.relatedTarget))) return;   // Tab vers le champ voisin : pas encore
     const neu = {};
     for (const { k } of FELDER) neu[k] = (tr.querySelector(`input[data-feld="${k}"]`) || {}).value || "";
-    if (adresseZusammensetzen(neu) === zeilen.find((z) => z.name === zeile.name).felder.text) return;
+    if (!adresseGeaendert(neu, zeile.felder)) { ohneEntwurf(zeile.name); return; }   // audit 11.11 : gegen die GEZEIGTEN Felder (alter Text wird beim Durchtabben nicht neu geschrieben)
     schreiben(zeile.name, neu);
   };
 
@@ -98,12 +98,12 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
         <thead><tr><th>{tt("Baustelle")}</th>{FELDER.map((f) => <th key={f.k}>{tt(f.label)}</th>)}<th>{tt("Prüfung")}</th><th className="r">{tt("Einsätze")}</th><th>{tt("Archiv")}</th></tr></thead>
         <tbody>{zeilen.map((z) => (
           <tr key={z.name} data-status={z.status}>
-            <td className="b">{z.name}</td>
+            <td className="b">{z.name}{entwurf[z.name] && <span className="wchip amber" data-anker="baustellen-adressen.nicht-gespeichert" style={{ marginLeft: 6 }}>⚠ {tt("Nicht gespeichert.")}</span>}</td>
             {FELDER.map((f) => (
-              <td key={f.k} data-lbl={tt(f.label)}><input className="inp cell" data-feld={f.k} aria-label={`${z.name} · ${tt(f.label)}`}
-                defaultValue={z.felder[f.k] || ""} placeholder={f.ph} disabled={!darf}
+              <td key={f.k} data-lbl={tt(f.label)}><input key={(entwurf[z.name] || z.felder)[f.k] || ""} className="inp cell" data-feld={f.k} aria-label={`${z.name} · ${tt(f.label)}`}
+                defaultValue={(entwurf[z.name] || z.felder)[f.k] || ""} placeholder={f.ph} disabled={!darf}
                 onBlur={beimVerlassen(z)} /></td>))}
-            <td data-lbl={tt("Prüfung")}><PruefZelle zeile={z} darf={darf} schreiben={schreiben} /></td>
+            <td data-lbl={tt("Prüfung")}><PruefZelle key={z.felder.text} zeile={z} darf={darf} schreiben={schreiben} /></td>
             <td className="r fns" data-lbl={tt("Einsätze")}>{z.einsaetze}</td><td data-lbl={tt("Archiv")}><button type="button" className="btn-ghost sm" data-testid="baustelle-archivieren" disabled={!darfArchiv} title={darfArchiv ? "" : tt("Archivieren dürfen nur Profile, die den Plan oder die Verwaltung schreiben.")} onClick={() => archivUmschalten(z.name)}>{istBaustelleArchiviert(stammdaten, z.name) ? `↩ ${tt("Zurückholen")}` : `🗄 ${tt("Archivieren")}`}</button></td>
           </tr>))}</tbody></table></div>
         : <div className="hint">{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</div>}
