@@ -34,3 +34,11 @@ Tout ce dossier (CHEFS-1111/) est la copie des relevés des sous-coordinateurs ;
 Pas de secret ni de jeton dans un commit ou un message ; pas d'identifiant de modèle dans un commit ; pas de nom de personne réel ni de donnée de paie dans le dépôt ; pas de PR, pas de stash, pas de force-push, on ne touche pas à main ; staging avant prod ; chaque migration en prod = une phrase explicite de Wilfrid ; aucun droit retiré, aucune donnée supprimée sans lui ; App.jsx 22520, styles.js 21440, roles.js 1901 lignes (on remplace, on n'insère pas) ; personne n'ouvre l'app du staging ni de la prod.
 
 URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtres ont reçu « commit WIP + push + arrêt ». a/fix-lib-3-1111 poussée @e787c03a98 (WIP, à relire). Train 30 inchangé @2a8b95bc09, banc entier NON fini.
+
+### a/fix-lib-3-1111 @e787c03a98 (arrêtée sur ordre, 01:23Z) — état exact
+- P030-3 corrigée (ce7d2cbc7f) derrière interrupteur AUS `read_from["entscheidungen:nur_recht"]="an"` : la fuite reste ouverte tant que l'interrupteur n'est pas posé (geste de Wilfrid).
+- P030-1 corrigée (7fd36dbfa1) dans globalSuche.js ; RESTE : src/legacy/App.jsx:4986 doit transmettre `nichtGemessen` (remplacement de ligne), sinon sans effet à l'écran.
+- P030-2 corrigée (e787c03a98).
+- P059-1 REFUSÉE : droit/paie (projection serveur de app:stammdaten, migration 20261028020400) ; corriger côté client rouvrirait la faille n°370. Remède = migration de droit ou voie sans code. Pour Wilfrid.
+- P044-1 NON touchée : kvEigen.js:168, `unveraendert:true` alors que la valeur diffère → ne plus rendre un succès (merk.vergessen + « Nicht gespeichert … »). Banc p044-eigen-unveraendert-ist-kein-erfolg.rouge.test.js.
+- NON VÉRIFIÉ : voisins de globalSuche.js après P030-1/2, 32 bancs entscheidungen (dont pglite). À rejouer avant fonte.
