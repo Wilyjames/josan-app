@@ -68,6 +68,17 @@ export function zentraleReiter(doc, sicht) {
   return null;
 }
 
+/** La ligne « Profil » du menu de l'avatar du Mitarbeiter, quand ce menu est
+ *  ouvert (MESURÉ le 11.11 : l'onglet `ma-tab-profil` n'existe plus au
+ *  téléphone, et sur grand écran il ouvre ce menu ; les chapitres « Profil »
+ *  ne démarraient pas, ou se jouaient par-dessus le menu ouvert). */
+export function profilZeile(doc) {
+  try {
+    const menu = doc.querySelector('[data-anker="ma-kopf-gesten"]');
+    return menu && typeof menu.querySelector === "function" ? menu.querySelector('[data-anker="ma-avatar"]') : null;
+  } catch { return null; }
+}
+
 /**
  *  UN battement de l'ouverture. `stand` est la mémoire de l'ouverture (un
  *  objet vide au départ, gardé d'un battement à l'autre). Rend :
@@ -80,9 +91,26 @@ export function zentraleReiter(doc, sicht) {
  */
 export function sichtOeffnen(doc, stand, { anker, sicht } = {}) {
   const s = txt(sicht);
+  const maProfil = s === "profil" && txt(anker).startsWith("ma-tab-");
   if (!stand.getippt) {
     let el;
     try { el = doc.querySelector('[data-anker="' + txt(anker).replace(/"/g, "") + '"]'); } catch { el = null; }
+    if (!el && maProfil) {
+      // Au téléphone, la barre du Mitarbeiter n'a pas d'onglet « Profil » :
+      // on ouvre le menu de l'avatar, puis sa ligne « Profil ».
+      const zeile = profilZeile(doc);
+      if (zeile) {
+        stand.getippt = true; stand.zeile = true; stand.seit = 0;
+        try { zeile.click(); } catch { /* le lecteur dira ce qui manque */ }
+        return "getippt";
+      }
+      let knopf;
+      try { knopf = doc.querySelector('[data-anker="ma-kopf-menu"]'); } catch { knopf = null; }
+      if (!knopf || stand.menu) return "fehlt";
+      stand.menu = true;
+      try { knopf.click(); } catch { /* rien */ }
+      return "getippt";
+    }
     if (!el) return "fehlt";
     stand.getippt = true; stand.seit = 0;
     try { el.click(); } catch { /* le lecteur dira ce qui manque */ }
@@ -91,6 +119,16 @@ export function sichtOeffnen(doc, stand, { anker, sicht } = {}) {
   stand.seit = (stand.seit || 0) + 1;
   const jetzt = gezeigteSicht(doc);
   if (jetzt === s) return "offen";
+  // Sur grand écran, « Profil » de la barre latérale ouvre le MENU de l'avatar,
+  // pas le Profil : sa ligne « Profil » se touche alors, une fois.
+  if (maProfil && !stand.zeile) {
+    const zeile = profilZeile(doc);
+    if (zeile) {
+      stand.zeile = true;
+      try { zeile.click(); } catch { /* le lecteur dira ce qui manque */ }
+      return "getippt";
+    }
+  }
   const reiter = zentraleReiter(doc, s);
   if (reiter && reiter.getAttribute("aria-current") === "page") return "offen";
   if (reiter && !stand.reiter) {
