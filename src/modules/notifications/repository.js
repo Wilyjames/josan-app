@@ -2304,7 +2304,11 @@ const faecherBasis = (n) => {
   const an = String((n && n.an) || ""), id = String((n && n.id) || "");   // parcours 097 (P097-4, tranché) : le profil peut aussi être AU MILIEU de l'id, ou l'id tiré au hasard par `sende`
   if (!an.startsWith("dispo:")) return null;
   const r = an.slice(6), suffix = ":" + r, mitte = ":" + r + ":";
-  if (id.endsWith(suffix)) return id.slice(0, -suffix.length); if (id.includes(mitte)) return id.replace(mitte, ":");
+  if (id.endsWith(suffix)) return id.slice(0, -suffix.length);
+  // zéro rouge 477 ⑦ : le profil « au milieu » ne compte que juste après le préfixe (`<préfixe>:<profil>:<objet>`,
+  // uk-leerstand / uk-bedarf) ; `aufgabe:<id>:<rôle>:status` est un id PROPRE au rôle porteur, pas une copie éventaillée.
+  const kopf = id.indexOf(":");
+  if (kopf > 0 && id.startsWith(mitte, kopf)) return id.slice(0, kopf) + id.slice(kopf + mitte.length - 1);
   return /^nx-\d+-[a-z0-9]+$/.test(id) ? "nx:" + String(n.created_at || "").slice(0, 16) : null;   // nx : seules les copies du MÊME envoi (même minute) se replient
 };
 
