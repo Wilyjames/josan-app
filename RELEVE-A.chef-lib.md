@@ -12,7 +12,7 @@ Niveau : S = sensible (Opus 5.5), M = moins sensible (Opus 5).
 | adresse | ancienne session | état | branche @ tête | travail restant | niveau |
 |---|---|---|---|---|---|
 | A.l-horsligne | session_016ocQJaut8FeQzvbV1VTj7j | ARCHIVÉE 08:37Z (rendu, file vide) | a/l-horsligne-1111 @513a0d6041 | non, sauf VERDICT / fautes routées | S |
-| A.l-supakv | session_016ocQJYniiYXE16FdmRWgH5 | SANS RÉPONSE à la sauvegarde | a/l-supakv-1111 @5c5396b35a | OUI (BLOQUANT 046-1) | S |
+| A.l-supakv | session_016ocQJYniiYXE16FdmRWgH5 | sauvegardée, arrêtée (réponse 08:40Z) | a/l-supakv-1111 @e3b30be93d | OUI (RENDU du BLOQUANT 046-1 à écrire) | S |
 | A.l-storage | session_016ocQJYAc4m3ibywtdaeUpy | a rendu à 08:35Z, n'a pas confirmé l'arrêt | a/l-storage-1111 @a6f2d68327 | OUI | S |
 | A.l-p083 | session_016ocQJcArKcNv1tWzUHszCE | ARCHIVÉE 03:56Z (poste fini) | a/l-p083-1111 @8a9a77bd6f | 1 faute arrivée après l'archivage | M |
 | A.l-p028 | session_016ocQJbvtgCbKX6WB3DKyda | ARCHIVÉE 03:59Z (poste fini) | a/l-p028-1111 @a44c494be4 | non | M |
@@ -29,7 +29,7 @@ Niveau : S = sensible (Opus 5.5), M = moins sensible (Opus 5).
 | A.l-revue-d | session_016ocQJZLgpkhzgo1m5Av4As | SANS RÉPONSE | a/l-revue-d-1111 @bbdd9381ce | OUI | S (écriture, session, montants) |
 | A.l-perf | session_016ocQJZ6ERRMcaC6b5b2yS8 | sauvegardée, arrêtée | a/l-perf-1111 @08b31ea956 | OUI | M (mesure) puis S dès qu'elle touche aux chunks |
 
-Les 4 « sans réponse » : leur tête sur origin est celle du tableau ; du travail non poussé est possible. Le chef neuf leur redemande la sauvegarde AVANT de les remplacer.
+Les 3 « sans réponse » (A.l-f12, A.l-revue-b, A.l-revue-d) : leur tête sur origin est celle du tableau ; du travail non poussé est possible. Le chef neuf leur redemande la sauvegarde AVANT de les remplacer.
 
 ## 2. Fichiers possédés (un fichier = une fenêtre ; publié dans annuaire/A.md, adopté par A)
 
@@ -77,12 +77,13 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - a/l-f19-1111 @a7c172cc3b : lot 2 non rendu (suite de dates.js, P072-2, dits verts) ; correction de kv.listWeeks/writeIndex en cours, banc rouge rangé en `src/data/__tests__/f23b-…wip.txt`.
 - a/l-revue-a-1111 @7d930022d9 : lot 1 dit vert (rev-lib part A, P098-5 entwurfWache.js, F22b), RENDU jamais écrit.
 - a/l-revue-c-1111 @3c6cf515f4 : lot 1 dit vert, build NON joué, RENDU jamais écrit.
-- a/l-supakv-1111, a/l-f12-1111, a/l-revue-d-1111, a/l-perf-1111 : aucun RENDU.
+- a/l-supakv-1111 @e3b30be93d : corrections du BLOQUANT 046-1 poussées, RENDU non écrit (série large à finir).
+- a/l-f12-1111, a/l-revue-d-1111, a/l-perf-1111 : aucun RENDU.
 
 ## 4. POINT D'ARRÊT par fenêtre et fautes reçues non traitées (ids du bus)
 
 - **A.l-horsligne** — fini. Rien en attente. Sa faute sur public/boot-wache.js (même bloquant par le bouton de l'écran de démarrage) est chez M1.c-divers2.
-- **A.l-supakv** — état inconnu (aucun message depuis le lancement). Poste : 046-1 BLOQUANT d'abord, puis P096-04, P044-1. Non traitées : 20261111T035617Z-M1_r16c-A_l-supakv-6k5d (P062-4, lectures app_state rejouées 3 fois hors ligne) ; 20261111T040246Z-A_q-f22b-A_l-supakv-cohj (eslint) ; 20261111T041551Z-M2_s-index-A_l-supakv-d1u0 (S-INDEX-13/20) ; 20261111T041941Z-M2_s-index-A_l-supakv-t0e2 (correction des durées).
+- **A.l-supakv** — dit : 046-1 = P096-04, P044-1 et 046-7 corrigés et poussés (17/17 bancs neufs verts, sonde écran P096 ④ verte, build 0, merge-tree propre) ; RENDU PAS envoyé : il manque le verdict de la série large (425 bancs) sur la tête, en cours à la relève ; 5 essais w4/r34-kraftstoff-* rouges à l'identique sur la base (porte _eintrag du lot B). Non traitées (elle ne cite que S-INDEX-13/20 ; les trois autres sont encore non acquittées sur le bus) : 20261111T035617Z-M1_r16c-A_l-supakv-6k5d (P062-4, lectures app_state rejouées 3 fois hors ligne) ; 20261111T040246Z-A_q-f22b-A_l-supakv-cohj (eslint) ; 20261111T041551Z-M2_s-index-A_l-supakv-d1u0 (S-INDEX-13/20) ; 20261111T041941Z-M2_s-index-A_l-supakv-t0e2 (correction des durées).
 - **A.l-storage** — wagon 1 à relire. Non traitées : 20261111T041629Z-M2_p-verw-c-A_l-storage-py25 (PR-verw-c-09) ; 20261111T041746Z-M2_p-off-c-A_l-storage-a6ff (PR-off-c-01) ; 20261111T042210Z-M2_p-off-l-A_l-storage-ko43 (PR-off-l-01) ; 20261111T083409Z-A_l-f12-A_l-storage-ty9d (S-INDEX-16 part storage).
 - **A.l-p083** — fini. Arrivées après l'archivage : 20261111T040145Z-A_l-revue-a-A_l-p083-h3u3 et 20261111T035637Z-M1_chef-routeurs-A_l-p083-3e7i (P028-1 part lib, auftragKatalog.js:163/174/206 — sans doute déjà couvert par P083-F1, à vérifier par banc) ; 20261111T041836Z-M2_v17-A_l-p083-ey0o (verdict de P083-F1 seulement au train qui fond lot C ET ce wagon).
 - **A.l-p028** — fini. Rien.
@@ -124,11 +125,11 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 
 - s01-quellen-register ① — CONFIRMÉ par A ; corrigé par a/l-f19-quellen-1111 @b3880f67b1.
 - josan-v2-001-app-state-rechte-serverseitig ⑥ (src/__tests__/sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js, matrice 121 ≠ 122) — dit par A.l-revue-b, signalé à A à 04:08Z, non vérifié.
-- k1676 « erneut_abgelehnt » — dit par A.l-revue-a. v10.be-recettes-310 — dit par A.l-revue-c. r34-kraftstoff (2) — dit par A.l-storage. Aucun des trois n'a été signalé à A avant cette relève.
+- k1676 « erneut_abgelehnt » — dit par A.l-revue-a. v10.be-recettes-310 — dit par A.l-revue-c. r34-kraftstoff (2 dits par A.l-storage, 5 dits par A.l-supakv : porte _eintrag du lot B). Aucun des trois n'a été signalé à A avant cette relève.
 
 ## 8. Ce que le chef neuf fait d'abord
 
-1. Redemander la sauvegarde aux 4 sans réponse et à A.l-storage ; relire leurs têtes.
+1. Redemander la sauvegarde aux 3 sans réponse et à A.l-storage ; relire leurs têtes.
 2. Relire et pousser vers A les 3 RENDU du §3 non relus (outil : tête, devant/derrière, merge-tree, fichiers ⊂ possédés).
 3. Ordre de réouverture proposé (3 fenêtres à la fois) : A.l-supakv (BLOQUANT 046-1), A.l-storage (3 fautes hors ligne en priorité haute), A.l-revue-a (BLOQUANT PR-ma-c-01 + RENDU du lot 1) ; puis A.l-woche (rouge à lever), A.l-p030 (build + RENDU), A.l-revue-c (build + RENDU + interrupteurs) ; puis f12, revue-d, f19, f47, revue-b, perf.
 4. Aucune chaîne de battement n'est ouverte chez l'ancien chef (la dernière a tiré à 04:10Z et n'a pas été reprogrammée).
