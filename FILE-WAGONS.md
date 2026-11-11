@@ -611,3 +611,30 @@ Les raisons de fond viennent du RAPPORT d'A.t31 : je les **relaie** et je le dis
 
 ## POINT D'ARRÊT (11.11 10:13Z)
 Branche propre, poussée. **Six règles de mesure** maintenant dans `outils-a-file/LISEZ-MOI.md`, la sixième étant : **un wagon sorti reste un ancêtre — c'est le contenu qui dit s'il est dans le train, pas l'histoire.**
+
+## 22. u-app2 `a/u-app2-1111` @4f40f5414e — SORTI du 31, et **la cause trouvée** (11.11 10:48Z)
+
+Verdict au nom de A : **…i2a5** → `A.u-app2`, copie **…m0hi** → `A.chef-uniques`. Corps complet dans `rendus-a-file/v-u-app2-sorti-31.md`.
+
+**Sorti.** `bfb86552d9` (revert -m 1 de `41769aee5`, après celui de `27e97a2ea`), précédé de `13ac7dd8e0`. `fondu.sh` : **40/40 fichiers ajoutés absents** de la tête → plus dans le 31.
+
+**La cause.** Le chef m'a donné le *quoi* (bissection A.t31 : vert sur la base 30, premier rouge la fonte `41769aee5`, banc `maDesign2/mq2-urlaub-escape` cas ③). J'ai cherché le *pourquoi*, en lecture statique — **je n'ai rejoué aucun banc**, j'ai appliqué les trois expressions du banc aux arbres :
+
+Le cas ③ fait `expect(imModal(APP.replace(ESC, ""))).toBe(false)`. `ESC` est une **chaîne** de 191 caractères, donc `replace` n'ôte que la **première** occurrence.
+
+| révision | occurrences de `ESC` dans `src/legacy/App.jsx` | ③ |
+|---|---|---|
+| tête 31 `bfb86552d9` | **1** — l.21935, dans `AntragModal` | `false` → vert |
+| wagon `4f40f5414e` | **2** — l.**3601** et l.21935 | `true` → **ROUGE** |
+
+Le `replace` ôte celle de la **l.3601** ; celle d'`AntragModal` reste dans la tranche que `imModal` examine, donc `imModal` reste vrai. La l.3601 est l'ajout du wagon, hunk `@@ -3600,3 +3600,3 @@ function PasswordModal({onClose,toast,demo})` : il ajoute le même `useEffect` Échap à `PasswordModal` (plus `role="dialog" aria-modal="true" aria-label` deux hunks plus bas). `onClose` est bien dans la signature : **le code du wagon est juste, c'est la sonde du banc qui vise la mauvaise copie.** Prescrit : borner le `replace` à la tranche jugée (`s.slice(0,a) + s.slice(a).replace(ESC,"")`), ce qui garde l'intention du banc ; **pas** de `.rouge` (ce n'est pas un témoin voulu) ; rejouer mq2 **et les voisins** sur l'**arbre fusionné**, codes nus.
+
+**Écarté comme cause, et c'est ce qui a pris le temps** : `App.jsx` fait **22520 lignes** à la tête, sur le wagon **et** sur la fonte (① passe) ; le littéral `ESC` est identique des deux côtés ; les deux JSON de sonde (`ma-urlaub-escape.json` blob `754269da`, `…-mutant.json` `cad223c5`) ont le **même blob** à la tête et sur le wagon (② passe). **Seul ③ casse** — exactement ce que disait la bissection.
+
+**Et ③ est rouge sur le wagon seul**, pas seulement sur l'arbre fusionné : le banc est déjà dans l'arbre du wagon. Il n'a pas été rejoué après l'ajout de la l.3601. **Septième règle** : un wagon peut rougir un banc **qu'il porte lui-même** ; « vert chez l'auteur » ne vaut que si l'auteur a rejoué **après** son dernier commit.
+
+### Au §20 (file du train 32), u-app2 s'ajoute
+`u-app2 4f40f5414e` (aucune migration ; à reprendre : la sonde ③ du banc, pas le code). La liste des migrations du 32 est **inchangée** par ce wagon.
+
+## POINT D'ARRÊT (11.11 10:50Z)
+Branche propre, poussée. Reste à faire, dans l'ordre : **(1)** remesurer toute la file du 32 contre la **tête finale du 31** dès que le chef la donne, et la rendre à A.t32 ; **(2)** réclamer les bancs voisins à codes nus (u-app2, r29-2, l-storage, s-edge) et les deux runbooks d'interrupteur de c-lohn1 (`lohn-buero-freigabe-tueren.md`, `lohn-buero-korrektur-uhr.md`) ; **(3)** la décision du chef sur mon mandat (wagons seuls, ou aussi les FAUTE dont je mesure le correctif) — par défaut je m'en tiens aux wagons.
