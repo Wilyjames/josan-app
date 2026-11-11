@@ -16,7 +16,7 @@
 //  un rollback d'équipe se propage donc sans action utilisateur.
 // ============================================================
 import { DEMO, schreibQuittungTeamSetzen } from "../lib/storage.js"; import { kollisionSpurSetzen } from "../lib/kollisionSpur.js";   // 29.10 Kollisions-Spur (ligne neutre : fichier cité par numéro de ligne)
-import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
+import { istSitzungTot, sitzungTotMelden } from "../lib/sitzung-tot.js"; import { sitzungsPoll, sitzungDa } from "./sitzungsPoll.js";   // 30.10 K1-ABGEMELDET-POLL (ligne neutre)
 import { spiegelStandSetzen } from "./quellenRegister.js"; import { cacheQuelle } from "./queryClient.js"; import { setRollenSchalter } from "../lib/roles.js"; setRollenSchalter(readFromKarte);   // 28.10 EXT-33 A04 : le cache suit la source ; 11.11 U-ROLES-D1 : roles.js reçoit le lecteur de la carte (stammdaten.schreiben_ohne_plan, AUS par défaut)
 
 let konfig = null;
@@ -174,7 +174,7 @@ export function schalterAn(domain) {
 /** System-Health : carte actuelle (lecture fraîche, pas le cache).
  *  app_config est lisible par tout compte connecté (policy select true). */
 export async function leseReadFrom() {
-  const supabase = await sb();
+  const supabase = await sb(); if (!(await sitzungDa(supabase.auth))) throw new Error("app_config: keine Sitzung");   // L-REFUS 11.11 : sans session, pas de requête (app_config sans GRANT anon → 42501)
   const { data, error } = await supabase.from("app_config")
     .select("value").eq("key", "read_from").maybeSingle();
   if (error) throw new Error("app_config: " + error.message);
