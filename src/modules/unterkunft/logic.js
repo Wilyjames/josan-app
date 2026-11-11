@@ -231,6 +231,36 @@ export function hausKonfliktSatz(konflikte = []) {
 /** La phrase de l'avertissement, une seule fois écrite : « B3 belegt
  *  2026-09-14–2026-09-18 · Max Mustermann ». Elle NOMME le lit, les nuits et
  *  la personne déjà là — un avertissement qui ne nomme rien ne sert à rien. */
+// ============================================================
+//  PR-dispo-c-09 (r28, 11.11.2026) — LA MAISON PLEINE SE DIT AU GESTE.
+//  `belegen` ne pesait que le lit NOMMÉ et les AUTRES maisons : trois
+//  séjours sur une maison d'une place passaient « Belegt ✓ ». Règle 15 :
+//  ALERTE, JAMAIS BLOCAGE — le séjour s'écrit, la phrase part avec lui.
+//  `platzBelegung` : le plus grand nombre de séjours DÉJÀ là une même nuit
+//  de la période du candidat (sans `bis` : 62 nuits, horizon de la phrase).
+// ============================================================
+export function platzBelegung(u, kandidat, { ausser = null } = {}) {
+  const von = tag(kandidat && kandidat.von);
+  if (!u || !von) return 0;
+  const bis = tag(kandidat.bis) || null;
+  const andere = ((u && u.belegungen) || []).filter((b) => b && b.id !== ausser && b.id !== (kandidat && kandidat.id)
+    && zeitraumUeberlappt(b.von, b.bis, von, bis || ""));
+  let max = 0;
+  const d = new Date(von + "T12:00:00Z");
+  for (let i = 0; i < 400; i++) {
+    const t = d.toISOString().slice(0, 10);
+    if (bis ? t > bis : i >= 62) break;
+    const n = andere.filter((b) => deckt(b, t)).length;
+    if (n > max) max = n;
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+  return max;
+}
+export function platzWarnungText(u, schonDa = 0) {
+  const p = +(u && u.plaetze) || 0;
+  return p > 0 && schonDa >= p ? `Haus voll: ${schonDa + 1}/${p} Plätze in diesem Zeitraum` : "";
+}
+
 export function bettWarnungText(bett, konflikte = []) {
   if (!konflikte.length) return "";
   return konflikte
