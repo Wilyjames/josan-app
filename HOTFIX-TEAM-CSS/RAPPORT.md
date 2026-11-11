@@ -225,16 +225,76 @@ droite ; la pastille d'état d'une ligne (« zugewiesen ») va donc au bord de c
 mais une liste n'est pas un fil : si tu préfères une borne plus courte pour les rubriques, c'est un seul nombre à
 changer dans la troisième déclaration du patch.
 
-## POINT D'ARRÊT (11.11, après la faute 5)
+---
+
+# REPRISE DU POSTE DE M1.t-dispoteam — une seule correction par point — 11.11.2026
+
+Ordre de M2 (10:10Z, de Wilfrid) : M1 transmet ses postes à M2 ; je prends aussi la suite du hotfix Team Dispo de
+M1.t-dispoteam (sa fenêtre est arrêtée). Point de départ : `origin/m1/t-dispoteam-hotfix-1111` @d620dbcf30, sa part JSX
+rendue à A pour le train 31 (@abaa8e0c9). Consigne : ne rien refaire de déjà rendu, garder UNE correction par point.
+
+**Méthode** : son arbre est monté dans un worktree à part (sous le scratchpad, local seulement) et mes bancs h1 à h6 y sont
+rejoués tels quels. Le dépôt de travail n'est pas sali par la comparaison.
+
+| point de Wilfrid | correction retenue, et à qui elle est | mes bancs sur l'arbre de M1 |
+|---|---|---|
+| **1** · bouton « übernehmen » collé au bord | **A.u-styles**, `src/styles/team.js:1161` (`.au-prow+.btn`, train 30b) | h1 : **4 verts** |
+| **2** · boutons ronds blanc sur blanc | **M1** : mon patch 2 appliqué tel quel (`:has(.content>.zentrale)`) **+** sa §55 qui donne à la barre le fond de la bande (#1a2436) | h2 : **4 verts** |
+| (ma faute **3**) cadre après Vollbild | **M1** : `KommVollbild.jsx` émet `resize` à chaque bascule → `useResthoehe` remesure | h3 : **2 verts** |
+| **3** · volet droit vide | **M1** : `data-ohne-faden` (KommTeam.jsx) + §55, au bureau ≥ 721×521 | h5 : Aufgaben et Anträge **verts**, **Meldungen rouge** |
+| **4** · « + Vollbild » collé au titre | **M1** : bord + fond + 12 px d'air (§55) | h4 (ancienne forme) : rouge ; **banc reformulé**, voir plus bas |
+
+**Mes patchs 2 et 3 sont absorbés** : M1 a appliqué le 2 tel quel et a répondu au 3 par un autre moyen que le mien
+(`resize` émis plutôt qu'un MutationObserver) — même effet, son banc et le mien le prouvent. Je ne les renvoie pas.
+
+## Point 4 — je garde la correction de M1, je retire la mienne
+
+Son §55 donne au geste un bord, un fond et 12 px d'air : le « collé » de l'ordre de Wilfrid est levé. La mienne (geste sur
+sa propre rangée) ferait la même chose autrement ; deux corrections pour un point, c'est une de trop, et la sienne est déjà
+au train. **Mon patch 4 est retiré.** Mon banc h4 est reformulé pour juger la règle telle que la maison y répond, et garder
+la porte : *un geste n'est pas collé au titre si, au choix, son bas est au-dessus du haut du titre (sa propre rangée — ce
+que la maison écrit déjà pour les colonnes étroites, commentaire de la l. 446), OU il reste sur la rangée du titre mais s'en
+détache d'au moins 12 px ET porte un bord ou un fond.* Avant correction les deux voies manquent : 8 px, ni bord ni fond
+(la l. 1362 les retire).
+
+**Observation qui reste, et que je ne transforme pas en rouge** : avec la réponse du §55, le titre démarre encore à
+**101–111 px** du bord de sa colonne au lieu de ~20 px — il ne s'aligne pas sur le texte qui le suit (mesuré à 1900 et 1440,
+plein écran et après « Zurück »). L'ordre disait « collé », et il ne l'est plus ; le désalignement part en RENDU à A comme
+reste, à prendre ou à laisser au train 31.
+
+## Point 3 — sa règle couvre trois onglets sur cinq : je complète, je ne double pas
+
+`OHNE_FADEN = ["aufg", "antr", "outbox", "outboxVerwalten"]` (KommTeam.jsx). Mon banc h5 le confirme vert sur Aufgaben et
+Anträge, et **rouge sur Meldungen**. Manquent, d'après `KommTeam.jsx:1186-1187` — le volet droit ne sait montrer que les fils
+de Chats, le fil du Postfach et le détail d'une Anfrage :
+- **Meldungen** (`bell`) : il n'ouvre rien dans le volet droit ;
+- **Postfach** (`post`) **tant qu'aucun fil n'y est ouvert** : il n'en ouvre un que quand on en choisit un, donc la liste
+  seule doit tenir le cadre jusque-là. Une liste figée ne suffit pas : la condition dépend de `postFaden`.
+
+Mon complément, au lieu d'un second correctif concurrent : ajouter `bell` à `OHNE_FADEN`, et poser l'attribut aussi quand
+`panel === "post" && !postFaden`. C'est du JSX → **A**. La borne de largeur de la liste (1240 px, le nombre que la maison
+emploie déjà l. 617 pour le fil large) reste une proposition CSS à part → **A.u-styles** : sans elle, à 1900 en plein écran
+la liste s'étale sur tout le cadre et la pastille d'état part au bord.
+
+## Routage refait
+Les fautes 2 à 6 étaient parties à M1.t-dispoteam avant l'ordre de 10:10Z ; son adresse est morte et son POINT D'ARRÊT note
+`xk2d` et `6jiz` « NON TRAITÉES ». Elles repartent à mon nom, en citant M1.t-dispoteam et les ids d'origine :
+CSS (`kommRahmen.css`) → **A.u-styles**, JSX (`KommTeam.jsx`) → **A**. Les deux contrastes (`.row .pv` 4,22:1 l. 496,
+`.km-kopfzahl` 3,56:1 l. 209) sont déjà repartis à A.u-styles (dlob), avec la réponse que la maison a déjà à sa l. 259.
+
+## POINT D'ARRÊT (11.11, après la reprise du poste de M1)
 - Point **1** de l'ordre : **fini** — porté par le train 30b de A.u-styles, prouvé par moi aux 4 tailles et dans les deux
   états, mon patch 1 retiré. RENDU envoyé à A et à A.u-styles.
 - Point **2** (boutons ronds blanc sur blanc) = ma faute 2, et la **faute 3** (hauteur du cadre après Vollbild) :
   patchs et bancs rouges prêts (@9bda37e9db), **envoyés à M1.t-dispoteam** le 11.11 à 09:31Z.
-- Point **4** (« + Vollbild » collé au titre) : **fini de mon côté** — patch, banc rouge (8 rouges + 2 verts témoins),
-  captures avant/après, RENDU à M1.t-dispoteam.
+- Point **4** (« + Vollbild » collé au titre) : **clos par la correction de M1** (§55 : bord + fond + 12 px) ; mon patch 4
+  est RETIRÉ, mon banc h4 reformulé garde la porte. Reste une observation : le titre ne s'aligne pas sur sa colonne.
 - Point **3** (volet droit vide et trop large sur un onglet sans fil) : **fini de mon côté** — patch, banc rouge
   (10 rouges + 4 verts témoins), captures avant/après, RENDU à M1.t-dispoteam.
-- **Reste** : le **tour des 7 onglets au téléphone** (390 et 360, les
+- Faute **6** (téléphone, cibles sous 44 px) : patch et banc écrits ; verdict du banc à rendre.
+- **Reste** : le complément du point 3 (Meldungen, Postfach sans fil), les **tailles tablette** (l'instrument les porte
+  depuis @a5dc1de31 : iPad mini / 10,2" / Air / Pro 11" / Pro 12,9" / Android, portrait et paysage, UA iPad et Mac+tactile,
+  rotation sans rechargement) et le **tour des 7 onglets au téléphone** (390 et 360, les
   56 captures de `captures/30b/` sont la matière), puis **PR-dispo-f-05** (aperçu des fils à 4,22:1, `kommRahmen.css:496`,
   signalée par M2.p-dispo-f le 11.11 à 09:11Z).
 - Après le déploiement du 30b (INFO « TRAIN 30b en prod » sur le bus) : tout rejouer sur la nouvelle tête de
