@@ -31,7 +31,7 @@ import ChatAnhang from "./ChatAnhang.jsx";
 import { useTabbarHoehe, fadenEndeZeigen } from "../useTabbarHoehe.js";   // 08.11.2026 · MJ-T2 : la saisie au-dessus de la barre fixe
 import MaFuerDich from "../../anforderungen/components/MaFuerDich.jsx";
 import { MaTeamHeld, TeamSuche } from "./MaTeamHeld.jsx";
-import { trifft } from "../teamHeld.js";   // ma-v22-k6 : héros + recherche
+import { trifft } from "../teamHeld.js"; import { erstesZeichen } from "../zeichen.js";   // ma-v22-k6 : héros + recherche
 import MaGesendet from "./MaGesendet.jsx";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import ReaktionenUnter from "./Reaktionen.jsx"; import { useReaktionen } from "../useReaktionen.js";   // 07.11.2026 · étape 4 : réactions (team_reaktionen)
@@ -49,7 +49,7 @@ import { activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import MaTodoKarten from "../maKanaele/MaTodoKarten.jsx";   // ma-v22-k5 k5-3 : cartes à faire en tête du fil (préavis B.k6)
 function Initialen({ name, size = 24 }) {
-  const ini = String(name || "?").trim().split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
+  const ini = String(name || "?").trim().split(/\s+/).map(erstesZeichen).slice(0, 2).join("").toUpperCase();
   return (
     /* 05.09.2026 — `--c-line` / `--c-ink` n'ont JAMAIS existé dans la feuille :
        la pastille tombait sur ses valeurs de secours, un gris froid (#E3E7EC)
@@ -457,9 +457,9 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
   const speichereKorrektur = async (nachrichtId) => {
     const t = String(entwurf || "").trim();
     if (!t) return;
-    const r = await konv.bearbeiten(nachrichtId, t, { nurLesen });
+    let r; try { r = await konv.bearbeiten(nachrichtId, t, { nurLesen }); } catch (e) { console.warn("[chat] bearbeiten", e); setUmfrageFehlerText(tt("Das hat nicht geklappt — bitte erneut versuchen.")); return; } // 11.11 : l'échec se dit, le brouillon reste
     if (r && r.verboten) { sageRefus(r.verboten); return; }
-    setBearbeite(null); setEntwurf(""); setHinweis(null);
+    setBearbeite(null); setEntwurf(""); setHinweis(null); setUmfrageFehlerText("");
   };
   // 04.09.2026 — RÈGLE (1) DE WILFRID (audit A1-29). Le 🗑 d'une bulle partait
   // sans un mot. Le geste est ATTÉNUÉ — le message reste visible, marqué
@@ -479,8 +479,8 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
       eingabe: { label: tt("Grund (Pflicht)"), pflicht: true },
     });
     if (!a || !a.ok) return;
-    const r = await konv.zuruecknehmen(nachrichtId, a.text, { nurLesen });
-    if (r && r.verboten) { sageRefus(r.verboten); return; }
+    const r = await konv.zuruecknehmen(nachrichtId, a.text, { nurLesen }).catch((e) => { console.warn("[chat] zuruecknehmen", e); setUmfrageFehlerText(tt("Das hat nicht geklappt — bitte erneut versuchen.")); return { fehler: true }; }); // 11.11 : l'échec se dit
+    if (r && (r.fehler || r.verboten)) { if (r.verboten) sageRefus(r.verboten); return; }
     // B.ma2 t-3 : une Sprachnachricht retirée vide aussi son son au serveur (la ligne reste, archivée).
     if (nachricht && nachricht.sprache && nachricht.sprache.id)
       spracheRepository.archivieren(nachricht.sprache.id).catch((e) => console.warn("[chat] sprache archivieren", e));
@@ -652,7 +652,7 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, on
             pour CE lecteur, et pour lui seul — le badge repart. */}
         {!nurLesen && michId && (
           <button className="linkbtn no-print" data-anker="ma-chat.lesung-zuruecknehmen" title={tt("Zurücknehmen")}
-            onClick={() => konv.alsUngelesen()}>↩ {tt("gelesen")}</button>
+            onClick={() => konv.alsUngelesen().catch((e) => { console.warn("[chat] alsUngelesen", e); setUmfrageFehlerText(tt("Das hat nicht geklappt — bitte erneut versuchen.")); })}>↩ {tt("gelesen")}</button>
         )}
       </div>
 
