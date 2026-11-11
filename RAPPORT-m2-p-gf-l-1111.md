@@ -38,3 +38,10 @@
 - `gf-l-03-app-state-updated-at-index.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
 - `gf-l-02-faul-300ms.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
 - `gf-l-04-stamm-rechte-matrix.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : [33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/lib/verlauf.js is dynamically imported by src/lib/storage.js, src/modules/diagnose/errorLog.js, src/modules/dokumentat ; 
+
+## Rejeu au TRAIN 31 en prod — sondes navigateur rejouées (TMPDIR court : le 1er passage cassait Chromium) (@e7cd763130) — par le chef M2.chef-profils, 12:08Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 4, verts : 0, bancs cassés : 0.
+- `gf-l-01-auditmappe-wochen-einzeln.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed (1)
+- `gf-l-03-app-state-updated-at-index.rouge.test.js` (vitest) : code 1, rouge ; Tests 1 failed | 1 passed (2)
+- `gf-l-02-faul-300ms.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {"ecran":"koord","rolle":"chefin","fichiers_arrives":["assets/TeamleiterBereich-No7aAu-e.js"],"horloge_gelee":{"gabarit":true,"noeuds":143},"apres_400ms_d_horloge":{"gabarit":false,"noeuds":152}}
+- `gf-l-04-stamm-rechte-matrix.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; {"admin":{"total":8478,"cases":1609,"je":{"stammdaten.schreibrechte":2975,"stammdaten.alle_rechte":2996,"stammdaten.module_je_profil":579},"rechte_katalog":2,"matrices":6550},"geschaeftsfuehrung":{"total":8464,"cases":16
