@@ -1,7 +1,7 @@
 # RAPPORT DE CAMPAGNE 1111 — fautes trouvées / corrigées / prouvées / restantes (poste n°50, M2.rapport)
 
-**Mise à jour : 11.11 16:32Z (UTC)** — version 10 (« à ajouter au rapport final », M2 16:30Z).
-**Prod : `coord/train-ecrans-5` @fe43e3832f = express 31n** (commit 16:24Z), après les express 31g à 31m, le train 32a (@3ec56f5625, 40 migrations), les express 31b à 31f et le train 31 (@40295b7045). « prod @fe43e3832f » : dit par M2 16:30Z [DIT] et tête de la branche vue dans git ; INFO de A non relue ; etat/A.md toujours au battement 09:43Z.
+**Mise à jour : 11.11 16:33Z (UTC)** — version 11 (corrections de M2 16:35Z : ma copie du bus était vieille ; registre relu en entier).
+**Prod : `coord/train-ecrans-5` @fe43e3832f = express 31n**, au-dessus de 31g à 31m, du train 32a (EN PROD ~14:12Z @c18767b15b + manifeste @3ec56f5625, index-ClS7Em-J.js, 3 URL — [REGISTRE] registre/jetons.md (coord/bus-1111 @5f4b5b8dd3), journal), des express 31b à 31f et du train 31. 31n en prod : [DIT M2] + tête de la branche ; etat/A.md toujours au battement 09:43Z.
 Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1.md 09:04Z, etat/M2.md 04:16Z, registre/jetons.md) · coord/uebergabe @57158a0f6 (groupe-1..7.md, REPRISE, SAUVEGARDE) · m2/chef-preuves-1111 @408018d990 (compte des parcours, point d'arrêt 04:16Z) · m2/v01-1111 @0a7254fa5c · RAPPORT de m2/s-paie @e75cc620c1, s-komm @32b85295b7, s-index @5ded590119, s-realtime @72cd72b635, s-edge @94bffee3b4, s-chantier @07360ea59f · RAPPORT des 21 branches m2/p-* (têtes au §4.4).
 
 ## 1. LE TABLEAU DES COMPTEURS
@@ -21,12 +21,13 @@ Sources de cette version : coord/bus-1111 @c95f85610f (etat/A.md 08:44Z, etat/M1
 | hors ligne / PWA | 6 | 1 | — | — | [INCONNU] | 5 | 0 |
 | autres modules | 178 | 86 | — | — | [INCONNU] | 81 | 0 |
 | profils M2 F/L/C (domaine pas encore trié) | 106 | [INCONNU] | 10 [DIT 13:36Z] | — | 10 [DIT] | [INCONNU] | 1 (PR-dispo-c-08) |
-| PREUVES parcours 001–100, COMPTE DU TRAIN 31 | 551 | 420 dites | 154 | 253 | **154 (train 31)** | 110 ouvertes + **3 ROUVERTES** + 17 non tranchables par banc | — |
-| **total (lignes de relevé + fautes M2)** | **742** | **299** (+ profils [INCONNU]) | **154** (100 parcours, train 31) + 10 profils [DIT 13:36Z] | **253** | **154** (train 31, unité : faute des parcours) + 10 profils [DIT] ; lignes de relevé : [INCONNU] | **317** (+ 3 ROUVERTES, + profils [INCONNU]) | **8** |
+| PREUVES parcours 001–100, COMPTE DE L'EXPRESS 31n | 551 | 420 dites | 215 | 193 | **215 (express 31n)** | 109 ouvertes + **3 ROUVERTES** + 17 non tranchables par banc | — |
+| **total (lignes de relevé + fautes M2)** | **742** | **299** (+ profils [INCONNU]) | **215** (100 parcours, express 31n) + 10 profils [DIT] | **193** | **215** (31n, unité : faute des parcours) + 10 profils [DIT] ; lignes de relevé : [INCONNU] | **317** (+ 3 ROUVERTES, + profils [INCONNU]) | **8** |
 
 Comment lire (une source par colonne) :
 - **Deux unités.** Lignes de domaine : (a) LIGNES des tableaux « Fautes » de groupe-1..7.md (522 lignes ; une ligne peut porter plusieurs fautes), plus (b) les fautes NEUVES de M2, une par numéro : S-PAIE (5), S-KOMM (29), S-INDEX (25), S-RT (9), S-EDGE (19), 4 du hotfix Team (CSS), 55 des profils. Lignes PREUVES : une FAUTE par ligne de docs/PARCOURS (compte des fenêtres v01–v17). Les deux unités ne s'additionnent pas l'une à l'autre : le total « trouvées » (668) ne compte PAS les 419 fautes des preuves, qui sont pour la plupart les mêmes que les lignes de relevé.
 - **corrigées (commit)** = titre de commit (relevés : la case « état » commence par CORRIGÉE / DÉJÀ CORRIGÉE / LIVRÉE ; M2 : « corrigée » ou « AUS » dans le tableau de fautes de la fenêtre, migration 42xxxx sur sa branche, PAS fondue). Paie : + S-PAIE-01 (migration 420000) + S-PAIE-04/05 (« déjà écrites » par le lot L, 111700/111300/111950/111960). Komm : + S-KOMM-02 à -16 (15, migrations 423000–423210, dont 6 derrière AUS). Index : S-INDEX-01, -03, -04 (425000/425100/425200). Temps réel : 3 (426000). Edge : S-EDGE-01 à -15 (dont 2 derrière AUS).
+- **prouvées** (v11) = **215 sur @fe43e3832f** (express 31n) : RAPPORT-m2-chef-preuves-1111.md § « EXPRESS 31m + 31n », m2/chef-preuves-1111 @9e4909b723 — 215 PROUVÉES (+1 : P059-6, paie, codes 0 et 0) / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 109 ouvertes / 16 décisions. P040-04 : pas de banc nommé, non jugée.
 - **prouvées** (v8) = **154 au train 31**, 100 parcours, tête jugée d39850566 (prod 40295b704 ; 31b/31c = CSS tablettes) : RAPPORT-m2-chef-preuves-1111.md § « COMPTE TRAIN 31 … 12:20Z, FINI », m2/chef-preuves-1111 @1b3bec4113. ROUVERTES 3 (P073-F4 → A.chef-qualite ; P100-10 ; part chunkFehler de P100-06 ; P100-09 LEVÉE). Pas dans ce train 253 · non tranchables par banc 17 · ouvertes 110 · décisions 16 (P030-3 = interrupteur AUS). Aucune régression. Le partiel de 12:10Z (6 rouvertes) était FAUX (même source). Profils : 6 PR-* prouvées corrigées au 31 [DIT M2 12:20Z, d'après chef-profils 12:18Z] : PR-gf-c-01, PR-gf-c-02, PR-gf-f-01 = PR-verw-f-01, PR-off-f-02, PR-ma-f-02, PR-ma-c-01 (BLOQUANTE, verte au 31). Toujours rouges : PR-dispo-c-08 (bloquante, au 32), PR-ma-f-01, PR-tl-f-01, gf-c 20 bancs, verw-c 10.
 - **prouvées** (v5) = **54 sur 100 parcours**, verdicts rejoués sur la tête de prod fddbebab1e sans changement (RAPPORT-m2-chef-preuves-1111.md, compte de 10:20Z, m2/chef-preuves-1111 @251a313b9b ; 086–100 : m2/v18-1111 @29477782b6). **ROUVERTES = 5** depuis 11:41Z (088-1 retirée : « faux rouge de mon côté, dist en cache », M2.v18 bus …-m1jg, confirmé par M2 11:40Z ; le compte du chef des preuves n'est pas refait) ; avant : 6 : la correction dite faite ne tient pas sur l'arbre fondu — elles comptent dans « restantes ». Avant v5 : **48 sur 85 parcours** (001–085 ; RELEVE-M2.chef-preuves.md et RAPPORT-m2-chef-preuves-1111.md, point d'arrêt 09:15Z, m2/chef-preuves-1111 @fb213a044 ; 001–005 = m2/v01-1111, 19).
 - **en prod** : la candidate 2a8b95bc09 est ancêtre de la tête prod b8f4157fed (git merge-base) → les **48 fautes prouvées sont en prod au train 30**. Pour les lignes de relevé et les fautes M2, ce qui est dans le train 30, par domaine : [INCONNU] (aucune source ne le compte). Aucune migration M2 (42xxxx) en prod. Les corrections propres de M2 (serveur) ont leurs bancs sur leurs branches, pas sur un arbre fondu : elles sont « corrigées », PAS « prouvées ».
@@ -63,7 +64,7 @@ Comment lire (une source par colonne) :
 | 31b express (EN PROD [DIT]) | 05b3aff10f (commit 11:45Z) | — | HOTFIX écrans/tablettes/iPad (a/hotfix-ecrans-ma-1111 @f35e295b81, a/hotfix-ecrans-bureau-1111) | 106200 déjà posée 11:35Z | — | — |
 | 31c express (EN PROD [DIT]) | e7cd763130 (commit 11:58Z) | — | HOTFIX écrans Mitarbeiter, RENDU 4 (a/hotfix-ecrans-ma-1111 @ab73f2b419) | — | — | — |
 | 31d express (sur la branche ; prod [INCONNU]) | eadc4e6a19 (commit 12:22Z) | — | a/fix31-1111 @4208ae1b58 (Papierkorb, namenUmhaengen, banc Tank) + hotfix Team Dispo 2d7f16bb16 (KommTeam.jsx, kommRahmen.css) | — | — | — |
-| 32a = TRAIN DES MIGRATIONS (EN PROD) | @3ec56f5625 (pose : commit c18767b15 14:03Z « migrations du train 32 (40 sur 46 ; sans 109000, 421500, 420400, 423210 ; 424000 et 424100 ce soir … » ; manifeste 14:11Z) | 14:03–14:11Z | voir §3 ter | **40 posées** ; restent hors prod (ausstehend, M2 14:22Z) : 030100, 109000, 420400, 421500, 423210, 424000, 424100 | ordre de Wilfrid 14:05Z « tous les interrupteurs activés » : bascule par A (§3 sexies) | — |
+| 32a = TRAIN DES MIGRATIONS (EN PROD ~14:12Z [REGISTRE]) | @c18767b15b + manifeste @3ec56f5625 (commit c18767b15 14:03Z « migrations du train 32 (40 sur 46 ; sans 109000, 421500, 420400, 423210 ; 424000 et 424100 ce soir … » ; manifeste 14:11Z) | 14:03–14:11Z | voir §3 ter | **40 posées, 40/40 inscrites et relues [REGISTRE]**, dont 109100, 301000, 302000, **305000**, 306000, 306100, 400100, 400300, 419120, 419500, 420000–420300, … ; restent hors prod (ausstehend, M2 14:22Z) : 030100, 109000, 420400, 421500, 423210, 424000, 424100 | ordre de Wilfrid 14:05Z « tous les interrupteurs activés » : bascule par A (§3 sexies) | — |
 | express 31g  | d9e9e62d4a | commit 14:28Z | HOTFIX-FLOTTE (m2/express-flotte-1111 @8c96cb0d3a : Fuhrpark F-BEDARF, K-PROGNOSE + Buchhaltung Kraftstoff, Unterkunft, Material récap, Treffpunkt der | — | — | — |
 | express 31g  | 90577fdbdc | commit 14:29Z | manifeste relu en production après 308000 et 400500 ; vergleich 0, m02 vert | — | — | — |
 | express 31h  | 5f5420910f | commit 14:56Z | HOTFIX barre de navigation par profil (a/hotfix-nav-1111 @6a33b609f2 : entrées 44-64 px selon la place, défilement au-delà, Admin/GF identiques ; sond | — | — | — |
@@ -135,7 +136,7 @@ Fenêtres [DIT M2 12:20Z] : M2.v18 FINIE et archivée ; c-antraege en pause ; lo
 | sujet | fait [DIT M2 16:30Z] | relu |
 |---|---|---|
 | Expresses 31g à 31n | prod @fe43e3832f | 9 commits « express 31g … 31n » sur coord/train-ecrans-5 entre @3ec56f5625 et @fe43e3832f (table des trains) |
-| Interrupteurs | 27 interrupteurs EIN en staging et en prod ; 0 régression sur 21 profils (ordre de Wilfrid 14:05Z) | aucune bascule inscrite au registre/jetons.md (toujours 12 lignes de poses, aucune ligne d'interrupteur) |
+| Interrupteurs | **27 EIN en staging puis en prod [REGISTRE]** : berliner_tag (~14:50Z, preuve server_heute() = jour de Berlin) · lot PRÊT, 9 (~15:30Z, preuve avant/après par interrupteur) · #4 glocke:dm_zurueckziehen (~15:40Z) · lot PRÊT-DROITS, 16 (~15:45Z) — 1 + 9 + 1 + 16 = 27 ; « 0 régression sur 21 profils » [DIT M2] | registre/jetons.md (coord/bus-1111 @5f4b5b8dd3), journal |
 | #52 | en attente de la preuve v14, geste d'A | — |
 | c-components | rendu @e12c3c0f4d | a/rev-components-1111 @e12c3c0f4d sur origin |
 | s-chantier-3 | @a3ce89e24d : FUITE 421970 fermée | m2/s-chantier-3-1111 @a3ce89e24d sur origin ; en prod : [INCONNU] |
@@ -148,7 +149,7 @@ Fenêtres [DIT M2 12:20Z] : M2.v18 FINIE et archivée ; c-antraege en pause ; lo
 | HOTFIX NAV | 14/30 rouges sur a/hotfix-nav-1111 @485e4eb234 | @485e4eb234 sur origin |
 | HOTFIX Leitstand Kraftstoff | M1.c-kraft, en cours | — |
 | M1 fini depuis la v9 | c-antraege, c-zeit, lot-j (…3x5q), s-chantier ; c-flotte : Fahrgemeinschaft rendu, 3 MAJEURS | non relu |
-**Contradiction** : le commit de manifeste du 32a (14:11Z) dit les 40 migrations posées en production ; registre/jetons.md « Poses en prod » n'a toujours que 12 lignes (7 du train 30, 5 du train 31). Le registre n'est pas à jour.
+(Levée 16:36Z, ma faute : j'avais compté seulement le tableau « Poses en prod » d'une copie vieille du bus ; le journal du registre inscrit bien le 32a, ses 40 migrations et les interrupteurs.)
 
 ## 3 quinquies. RELANCE 13:36Z (faits dits par M2 ; têtes relues par git ls-remote à 13:35Z)
 | sujet | fait [DIT M2 13:36Z] | relu |
@@ -867,6 +868,6 @@ Aucune ligne dans groupe-1..7.md.
 
 ## 6. POINT D'ARRÊT
 
-11.11 16:32Z — version 10 poussée : prod @fe43e3832f (express 31n) ; 27 interrupteurs EIN [DIT] ; s-chantier-3 (fuite 421970) ; c-components rendu ; #52 attend la preuve v14. Compteurs de fautes inchangés depuis la v8 (pas de nouveau compte des preuves après le train 31).
-**Le rapport n'est PAS « final » au sens de la consigne** : etat/A.md ne dit pas que tout est en prod (il est resté au battement 09:43Z) ; restent hors prod (M2 14:22Z) : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100, plus s-chantier-3 (fuite 421970). HOTFIX-FLOTTE : monté en express 31g (d9e9e62d4a, 14:28Z) ; manifeste relu en production après 308000 et 400500 (90577fdbdc, 14:29Z) ; 305000 : [INCONNU].
-Ce qui manque pour le final : un compte des preuves sur @fe43e3832f ; les bascules et les poses du 32a inscrites au registre ; l'INFO de A « tout en prod ». Pas de chaîne programmée : M2 réveille.
+11.11 16:33Z — version 11 poussée : registre relu en entier (32a et ses 40 migrations dont 305000, 27 interrupteurs EIN : [REGISTRE]) ; preuves sur l'express 31n : 215 prouvées / 3 rouvertes / 193 / 17 / 109 / 16.
+**PAS FINAL** tant que le train 32b n'est pas en prod (M2 16:35Z) et que etat/A.md ne dit pas que tout est en prod. Hors prod d'après M2 14:22Z : 030100 (règle), 109000, 420400, 421500, 423210, 424000, 424100 ; + s-chantier-3 (fuite 421970).
+Pas de chaîne programmée : M2 réveille.
