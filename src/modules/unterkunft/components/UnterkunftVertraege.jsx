@@ -263,7 +263,7 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
                 <b className="uk-name">🏠 {u.name || u.id}</b>
                 <span className="wchip amber">{tt("aus Hausdaten (kein Vertrag angelegt)")}</span>
               </div>
-              <div className="uk-fakten">{euro(x.betrag)} / {tt("Monat")} · {x.von}{x.bis ? " – " + x.bis : ""}{x.partner ? " · " + x.partner : ""}</div>
+              <div className="uk-fakten">{euro(x.betrag)} / {tt("Monat")} · {datumDe(x.von)}{x.bis ? " – " + datumDe(x.bis) : ""}{x.partner ? " · " + x.partner : ""}</div>
               {darfIchSchreiben && <div className="fakt">
                 <button className="btn" data-anker="verwaltung-unterkunft-vertrag-uebernehmen" onClick={() => uebernehmen(u)}>{tt("Als Vertrag übernehmen")}</button>
               </div>}

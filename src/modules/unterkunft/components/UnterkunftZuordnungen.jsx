@@ -18,7 +18,7 @@ import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { heuteIso as heute } from "../../../lib/dates.js";
 import { bedarfJeBaustelle, kapazitaetsBilanz,
-  zuordnungLage, zuordnungenJeUnterkunft, zuordnungBezeichnung } from "../logic.js";
+  zuordnungLage, zuordnungenJeUnterkunft, zuordnungBezeichnung, datumDe } from "../logic.js";
 // 04.09.2026, ronde ABC — la matrice d'écriture : rouvrir une Zuordnung
 // ramène une part de loyer sur un chantier. Le bouton s'efface pour qui n'a
 // pas le droit d'écrire dans le domaine `unterkunft` — il ne se grise pas.
@@ -244,7 +244,7 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                               sur la capacité — dit, au lieu d'être caché. */}
                           {lage(z) === "bevorstehend" && <span className="wchip blue" style={{ marginLeft: 6 }}>{tt("bevorstehend")}</span>}
                           {lage(z) === "abgelaufen" && <span className="wchip slate" style={{ marginLeft: 6 }}>{tt("abgelaufen")}</span>}</td>
-                        <td className="tnum" data-label={tt("von")}>{z.von}</td><td className="tnum" data-label={tt("bis")}>{z.bis || tt("offen")}</td>
+                        <td className="tnum" data-label={tt("von")}>{datumDe(z.von)}</td><td className="tnum" data-label={tt("bis")}>{z.bis ? datumDe(z.bis) : tt("offen")}</td>
                         {/* 04.09.2026, règle (3) · audit des champs : la
                             largeur nommée de la maison (`w-menge`, 6 ch)
                             remplace le 64 px réinventé ici. `.r` garde
@@ -304,8 +304,8 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                       <tr key={z.id} data-such-key={"zuordnung:" + z.id}>
                         <td className="b" data-label={tt("Unterkunft")}>🏠 {(haus && haus.name) || "—"}</td>
                         <td data-label={tt("Baustelle")}>{z.baustelle}</td>
-                        <td className="tnum" data-label={tt("von")}>{z.von}</td>
-                        <td className="tnum" data-label={tt("beendet zum")}>{z.bis || "—"}</td>
+                        <td className="tnum" data-label={tt("von")}>{datumDe(z.von)}</td>
+                        <td className="tnum" data-label={tt("beendet zum")}>{z.bis ? datumDe(z.bis) : "—"}</td>
                         <td className="r tnum" data-label={tt("geplant")}>{z.geplant}</td>
                         <td className="no-print uk-zplan-akt">
                           {darfIchSchreiben && (
