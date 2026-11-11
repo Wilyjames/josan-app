@@ -90,7 +90,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
   const doppelSig = doppel ? doppelSignal(doppel, { tt }) : null;
   const [korrektur, setKorrektur] = useState("");
   const [korrOffen, setKorrOffen] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false); const [geoeffnet, setGeoeffnet] = useState(() => new Set()); const belegDateien = a.beleg ? (a.beleg.dateien && a.beleg.dateien.length ? a.beleg.dateien : [a.beleg.dateiId].filter(Boolean)) : []; const dateiGeprueft = belegDateien.every((id) => geoeffnet.has(id));   // P063-F4 : comme l'Anfrage — on décide pièce ouverte (sans pièce : la puce « Kein Beleg-Foto » suffit)
 
   const pruefe = async (args, meldung) => {
     setBusy(true);
@@ -167,7 +167,7 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
           if (!dateien.length)
             return <span className="kf-chip orange">⚠ {tt("Kein Beleg-Foto — nur die Angabe des Mitarbeiters")}</span>;
           return dateien.map((id, i) => <DateiLink key={id} dateiId={id}
-            name={`${tt("Beleg")} ${i + 1}`} />);
+            name={`${tt("Beleg")} ${i + 1}`} onOpened={() => setGeoeffnet((g) => new Set([...g, id]))} />);
         })()}
       </div>
       {/* Bloc 16 : les champs lus par l'OCR, ticket par ticket — Vorschläge
@@ -194,15 +194,15 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen 
             </div>))}
         </div>}
       <div className="kf-lt-akt no-print">
-        <button className="bst-ok" data-anker="kraftstoff.beleg-uebernehmen" disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
+        {darf && !dateiGeprueft && <span className="hint" style={{ margin: 0 }}>{tt("Vor der Entscheidung den Beleg öffnen")}</span>}<button className="bst-ok" data-anker="kraftstoff.beleg-uebernehmen" disabled={busy || !darf || !dateiGeprueft} title={!darf ? tt("Keine Berechtigung") : ""} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
           ✓ {tt("Eingabe behalten")} ({euro(b.belegBetrag)})
         </button>
         {b.ocrBetrag != null &&
-          <button className="btn-ghost sm" data-anker="kraftstoff-tankbeleg-pruefen" data-wert="ocr" data-id={b.id} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
+          <button className="btn-ghost sm" data-anker="kraftstoff-tankbeleg-pruefen" data-wert="ocr" data-id={b.id} disabled={busy || !darf || !dateiGeprueft} title={!darf ? tt("Keine Berechtigung") : ""}
             onClick={() => pruefe({ ocrUebernommen: true }, tt("OCR übernommen"))}>
             🔍 {tt("OCR übernehmen")} ({euro(b.ocrBetrag)})
           </button>}
-        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} data-anker="kraftstoff-tankbeleg-pruefen" data-wert="korrigieren" data-id={b.id} disabled={busy || !darf} title={!darf ? tt("Keine Berechtigung") : ""}
+        <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} data-anker="kraftstoff-tankbeleg-pruefen" data-wert="korrigieren" data-id={b.id} disabled={busy || !darf || !dateiGeprueft} title={!darf ? tt("Keine Berechtigung") : ""}
           onClick={() => setKorrOffen((o) => !o)}>✎ {tt("Korrigieren")}</button>
         {korrOffen && <>
           <ZahlFeld className="inp kf-betrag" min="0" geld
