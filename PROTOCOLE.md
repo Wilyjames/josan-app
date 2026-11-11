@@ -1,6 +1,6 @@
 # PROTOCOLE 1111 — A + les comptes M1…Mn (josan-app)
 
-Ordre de Wilfrid, 11.11.2026 : « Même cette machine doit coder. Et coordonner. Et chaque machine a un sous-coordinateur. Et chaque coordinateur a ses fenêtres. » Le nombre de comptes est donné par Wilfrid ; chaque compte reçoit une adresse M1, M2, M3…
+Ordre de Wilfrid, 11.11.2026 : « Même cette machine doit coder. Et coordonner. Et chaque machine a un sous-coordinateur. Et chaque coordinateur a ses fenêtres. » Wilfrid, 11.11 : **3 comptes + A** → adresses `A`, `M1`, `M2`, `M3`. Communication **toutes les 5 minutes**. Modèle : **Fable 5.2 (`claude-fable-5-2`) partout**. Mission : **tout revoir et tout corriger en profondeur** — serveur, back-end, front-end, chaque écran, lenteurs, collisions, CSS (voir `PLAN-1111.md`).
 
 ## 1. Qui est qui
 
@@ -52,9 +52,9 @@ BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs annuaire --moi M1 --fichier annu-M1.m
 | VERDICT | A → Mn | fondu au train n / rejeté + raison précise |
 
 ## 4. Cadence
-- Seuls les coordinateurs (A, M1…Mn) relèvent le bus : `lire` puis `suivi`, au début de chaque tour et toutes les **10 minutes** par une chaîne `send_later` nommée « Bus <moi> 10 min » (un seul rappel en attente ; doublons supprimés).
+- Seuls les coordinateurs (A, M1…Mn) relèvent le bus : `lire` puis `suivi`, au début de chaque tour et toutes les **5 minutes** (ordre de Wilfrid) par une chaîne `send_later` (delay_minutes 5) nommée « Bus <moi> 5 min » (un seul rappel en attente ; doublons supprimés avec list_triggers / delete_trigger). Un passage sans message : rien d'écrit, rien à Wilfrid.
 - Le coordinateur fait le facteur pour ses fenêtres : s'il voit un message pour `Mn.<nom>`, il la réveille par UN `send_message` court (« bus : lis ta boîte »). Il ne réveille pas une fenêtre déjà au travail.
-- Une DEMANDE reçoit une réponse ou un `ack` avec note en moins de 20 min. Un URGENT au passage suivant.
+- Une DEMANDE reçoit une réponse ou un `ack` avec note en moins de 10 min. Un URGENT au passage suivant (5 min au plus).
 - Chaque coordinateur republie `etat/<moi>.md` à chaque changement (fenêtres, lots, branches, têtes, ce qu'il attend et de qui) et `annuaire/<moi>.md`.
 - On n'écrit que pour : RENDU, VERDICT, DEMANDE qu'on ne peut pas trancher, BLOQUE, URGENT, MISSION/TRANSFERT, changement de règle. Jamais « j'ai commencé », « merci », « bien reçu » : l'`ack` suffit.
 
@@ -66,7 +66,7 @@ BUS_DIR=$SCRATCH/bus node $SCRATCH/bus.mjs annuaire --moi M1 --fichier annu-M1.m
 - Pousser toutes les 20 min. Tenir `RAPPORT-<branche>.md` à la racine de sa branche, avec un **POINT D'ARRÊT** exact (fichier, étape suivante, bancs restants). Une fenêtre qui s'arrête doit pouvoir être reprise par une autre sans rien refaire.
 - Domaines sans recouvrement, donnés par A dans la MISSION. Fichiers sensibles (`src/legacy/App.jsx` 22520 lignes, `src/styles.js` 21440, `src/lib/roles.js` 1901) : jeton de A, une seule fenêtre à la fois ; on REMPLACE des lignes, on n'en insère jamais.
 - Une fenêtre qui a fini (RENDU fondu, plus d'étape suivante) est ARCHIVÉE par son coordinateur. Aucune fenêtre ne reste sans étape suivante.
-- Modèle selon la tâche : Opus pour droits, paie, migrations, arbitrages ; Sonnet pour UI, CSS, bancs courants ; Haiku pour relevés mécaniques.
+- **Modèle : Fable 5.2 pour TOUT** (ordre de Wilfrid, 11.11) : chaque `create_session` porte `model: "claude-fable-5-2"`. Les 4 coordinateurs tournent aussi sur Fable 5.2 (Wilfrid le choisit dans la fenêtre).
 
 ## 7. Règles permanentes (verbatim de Wilfrid)
 - Pas de secrets ni de jetons dans un commit ou un message. Pas d'identifiant de modèle dans un commit. Aucune suppression de données sans décision : on archive, on ne fait jamais de DELETE en prod. Pas de PR, pas de git stash, aucun force-push, on ne touche pas à main. Ne commente pas GitHub. Staging toujours avant prod. N'utilise pas --nur-produktion sans demande explicite. Aucun droit d'accès retiré sans décision de Wilfrid. Toute correction de paie passe par l'app, jamais par SQL.
