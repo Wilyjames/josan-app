@@ -172,7 +172,7 @@ export async function basisAbbild(NEU, { schluessel = Object.keys(werte()) } = {
   const W = werte();
   for (const k of schluessel) try {
     await db.query("insert into public.app_state (key, value, version) values ($1, $2, 5) on conflict (key) do update set value = excluded.value, version = 5", [k, J(W[k])]);
-  } catch (e) { throw new Error(k + " : " + String(e.message).slice(0, 300)); }
+  } catch (e) { throw new Error(k + " : " + String(e.message).slice(0, 300), { cause: e }); }
   const abbild = await db.dumpDataDir("none");
   await db.close();
   if (merk) fs.writeFileSync(merk, Buffer.from(await abbild.arrayBuffer()));
