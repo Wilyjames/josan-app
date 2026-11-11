@@ -1,0 +1,7 @@
+ ❯ |baenke| src/__tests__/lot-g-1111/nummer-ziehen-pglite.test.js (0 test)
+ ❯ |baenke| src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js (8 tests | 1 failed) 24ms
+ ❯ src/__tests__/lot-g-1111/nummer-ziehen-pglite.test.js:31:1
+ ❯ src/lib/__tests__/wache1-jede-tabelle-sagt-ihre-klasse.test.js:87:56
+ Test Files  2 failed | 8 passed (10)
+      Tests  1 failed | 80 passed (81)
+lot-g nummer-ziehen-pglite (avec le code client de a/lot-g-offline-nummern-1111) : 13/13

@@ -19,3 +19,6 @@ supabase/migrations/20261111430000_schicht_nach_versand_auch_vergangen.sql | rea
 # ===== HORS DE CETTE LISTE (branches vivantes, absentes du manifeste prod, NON relues par moi pour le 33) =====
 # 104000-104200 lot_d (a/rev-statistik) · 107000-107100 lot_g · 303000 rechte_setzen_rollenname · 307000 material_rueckgabe
 # 420900 s_lohn_freigabe (m2) · 421910/421920/421940/421960 s_chantier datei (m2) · 422000-422400 s_flotte (m2) · 426100 (SORT au 32b)
+# ===== CANDIDATES RELUES (§11.31) — décision d'A ; ordre des numéros si prises ; preuve PG16 : posées rc=0, rejeu identique sauf 422100 (refus voulu, rien changé) =====
+#   VERT : 107000 (version a/lot-g-offline-nummern-1111 !) → 107100 · 303000 · 307000 · 420900 · 422100 · 422300 · 422400 · 426100 (technique ; sortie au 32 par le chef)
+#   ROUGE : 104000-104200 (classes manquantes, à corriger DANS 104000) · 421910/421920/421940/421960 (rouvrent la fuite fermée par 421970 : JAMAIS) · 422000/422200 (refusent la pose)

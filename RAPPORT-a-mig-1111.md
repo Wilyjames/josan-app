@@ -754,6 +754,27 @@ Total : **35 à poser** (37 moins 420400 et 421500, qui restent en attente sur d
 - **Compte de la limite** : `docs/a-mig-preuve-430000/compte-limite-430000.sql`, un SELECT qui n'appelle que des fonctions STABLE ; joué sous default_transaction_read_only=on. Total et par semaine, avec un régime « sans_copie » (borne haute de la limite) ou « sous copie » (approché par le nom). Fixture KW46 : 1, le mardi, sans copie. Il marche aussi avant la pose de 430000.
 - Liste : `LISTE-POSE-33.txt`.
 
+## §11.31 (11.11 ~19:45Z) — relecture pour le 33 des 18 migrations vivantes absentes du manifeste prod (demande d'A)
+- **Base** : PG16 local, base k = prod 789 + POSE 1 du 32b + pose combinée 424100/424110 + 430000. Les 18 fichiers sont posés dans l'ordre des numéros. Après chaque pose : un relevé du catalogue (fonctions et grants, policies, tables et ACL, déclencheurs, role_permissions, app_config, lesematrix, classes) et un rejeu. Tout est dans `docs/a-mig-preuve-33/`.
+- **DELETE** : aucun à la pose. Les `delete` se trouvent seulement dans des corps de fonctions (303000 : corps existant ; 4219x0 : tables dérivées).
+- **Bancs** (arbre 32b + 424110 + 430000 + candidates, sans 109000/420400/421500) :
+  - 80/81 verts, plus lot-g 13/13 ;
+  - rouge : wache1, à cause de lot_d.
+
+| Migration | Verdict | Droit retiré ? | Interrupteur | Constat |
+|---|---|---|---|---|
+| 104000, 104100, 104200 lot_d | **ROUGE** | non (tables neuves réservées à service_role ; la porte est INVOKER ; à AUS elle rend exactement kv_zeilen_setzen) | feld_merge.<domaene> AUS | wache1 : `kv_feld_merge_regeln/_hinweise` sans classe. La ligne doit aller DANS 104000 (non posée). Bancs lot-d verts |
+| 107000 + 107100 lot_g | **VERT** | non (DEFINER, mais exige app_state_schreibbar de la clé) | nummern_server AUS | prendre la version de **a/lot-g-offline-nummern-1111** (e2161cf148, avec les 3 classes). **a/lot-c-sid-1111 porte une copie ANCIENNE sans classes** |
+| 303000 | **VERT** | non | aucun (seul le texte d'une erreur change) | diff du corps = le message seul |
+| 307000 | **VERT** | non à AUS | material_stueck_ganz AUS | diff = une garde ajoutée |
+| 420900 | **VERT** | non à AUS ; ne change aucun calcul de paie (refus seulement) | lohn:freigabe_monat_garde AUS | +1 déclencheur sur app_state, +1 sonde |
+| 421910, 421920, 421940, 421960 | **ROUGE, définitif** | **OUI : la fuite revient** | — | 421970 (posée) « remplace les 421910/421920/421940/421960 jamais posées ». Posées après elle, leur effet net est : `authenticated` récupère l'exécution de `app_state_datei_kommt_vor` et `_kommt_vor_wert` (l'oracle fermé au 32b) ; d'anciens corps reviennent pour `app_state_datei_gesundheit` / `_urteil` (les lignes de lot L 111900/111940 et la greffe 421980 se perdent), `app_state_ma_datei` et `app_state_ma_lese_datei`. **À retirer des branches** |
+| 422000, 422200 | **ROUGE** | — | — | refusent la pose (109100 posée) ; remplacées par 422400 |
+| 422100 | **VERT** (rejeu refusé sans rien changer) | non à AUS (spec rendue sans la clé) | kraftstoff_geld_einsatzleitung_maske AUS | banc s-flotte-03 vert |
+| 422300 | **VERT** | non | AUS (la fonction rend null) | diff = ajout seul ; banc 10 vert |
+| 422400 | **VERT** | réduit seulement à EIN | geld_sicht.material (lot J) AUS | greffe sur 109100 ; banc 08 vert. À EIN, le droit `material.miete_geld` vient de 109000, REFUSÉE : seuls les profils `schreiben.material` verraient |
+| 426100 | **VERT technique** | non (config.write = RLS app_config_schreiben, ou service_role) | — (rien ne l'appelle) | sortie du 32 par le chef : A décide |
+
 ## POINT D'ARRÊT (11.11 ~14:45Z) — A.mig : 32a en prod (3ec56f5625). 32b : bancs §11.12 (+ s1, d9, w4, h2), mig32-pret §11.14, lot L §11.15–11.16, rev-verlauf §11.17 VERT ; tête 32b fa40cbbe34 prouvée (§11.18), patch de bancs 32b refait (10 fichiers)
 - §11 : 80 fichiers de 19 têtes prouvés sur l'assemblage 32 @3c7ed2fda1 (aucune migration fondue encore). Verdicts 11.4 ; collisions de contenu 11.3 (4 à trancher : lot J/s-flotte, 111100/423210, 421910/lot L, 111000/421000) ; manifeste : annexe D (m02 vert avec elle).
 - Reste : relire l'assemblage toutes les ~15 min et rejouer la preuve sur ce qu'A.t32 fond réellement (blobs, ordre) ; suivre les corrections (104000 classe wache1, 421910, 111000, 423210, s-flotte).

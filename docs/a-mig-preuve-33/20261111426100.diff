@@ -1,0 +1,2 @@
+1156a1157
+> F public.read_from_schalter_setzen(p_aenderungen jsonb) src=ce8b7d0dacecf5b6b5b61d83d7d93710 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}

@@ -1,0 +1,11 @@
+1080a1081,1082
+> F public.nummer_ziehen(p_domaene text, p_bereich text, p_boden bigint, p_anfrage text) src=f36334f4e571310dc36efd6f1208d844 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+> F public.nummern_server_an() src=e91f9081d4a4371a75b5f2e16d33bdb6 def=true cfg=search_path=public, pg_temp acl={postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}
+2267a2270,2272
+> K nummern_domaenen referenz
+> K nummern_vergaben betrieb
+> K nummern_zaehler betrieb
+5168a5174,5176
+> T public.nummern_domaenen k=r rls=true acl={postgres=arwdDxt/postgres,service_role=arwdDxt/postgres}
+> T public.nummern_vergaben k=r rls=true acl={postgres=arwdDxt/postgres,service_role=arwdDxt/postgres}
+> T public.nummern_zaehler k=r rls=true acl={postgres=arwdDxt/postgres,service_role=arwdDxt/postgres}

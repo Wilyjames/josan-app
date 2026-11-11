@@ -1,0 +1,2 @@
+psql:/tmp/pg424/rev33/20261111422000_s_flotte_miete_betraege_nur_geldprofile.sql:53: ERROR:  s-flotte 422000 : app_state_lesematrix porte déjà state:material — relire avant de poser
+psql:/tmp/pg424/rev33/20261111422000_s_flotte_miete_betraege_nur_geldprofile.sql:53: ERROR:  s-flotte 422000 : app_state_lesematrix porte déjà state:material — relire avant de poser
