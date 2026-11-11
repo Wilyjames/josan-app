@@ -135,3 +135,9 @@ pas de fiche) ; (3) fonction pour le second rôle (cheffe, 66 écrans, 0 faute) 
 Reste pour le passage 2 : les deux cases « valide » que ma sonde ne sait pas remplir (`kosten` : choisir une personne ;
 `todosall` : titre + destinataire), et `gf-f-tableaux-hauteur.mjs` (Wortlaut l.187), jamais joué.
 Rien de poussé n'est réécrit. Aucun geste staging ni prod.
+
+## Rejeu au TRAIN 31 en prod (@d39850566f) — par le chef M2.chef-profils, 11:46Z
+`git merge origin/coord/train-ecrans-5` (jamais rebase), TZ=UTC, TMPDIR/BANK_TMP neuf par banc. Rouges : 1, verts : 0, bancs cassés : 2.
+- `gf-f-01-champs-16px.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANK KAPUTT browserType.launch: Target page, context or browser has been closed ; 
+- `gf-f-css.rouge.mjs` (navigateur, BANK_TMP neuf) : code 2, BANC CASSÉ (code 2) : BANK KAPUTT browserType.launch: Target page, context or browser has been closed ; 
+- `gf-f-rechte-seed.rouge.mjs` (navigateur, BANK_TMP neuf) : code 1, rouge ; 
