@@ -13,6 +13,17 @@ Base : origin/coord/train-ecrans-5 = 32p @a6d314d568. Banc local boot-bank (PGli
 | # | Geste | Verdict | Trace |
 |---|---|---|---|
 | 1 | Urlaubsantrag de bout en bout | **MARCHE** (défaut de compte : FAUX, voir BA06-B1) | Chemin joué : MA 390 › Stunden › « Urlaub beantragen » 07.12→09.12 › « Antrag gesendet ». Verwaltung 390 › « Anträge entscheiden » › Genehmigen › « Ja, genehmigen » › « Antrag genehmigt ». Le MA voit « ✅ Urlaub / Abwesenheit — genehmigt · 07.12.2026 – 09.12.2026 » (Team › Disposition). Einsatzleiter 1440 › Abwesenheiten › « ✓ Freigeben » › « Ja, freigeben ». La Dispo (Wochenplan KW 50) montre ⛔ « Urlaub genehmigt · 07.12.26 – 09.12.26 » sur ses cellules. Le refus marche aussi : Ablehnen + Grund, et le MA lit « ❌ Dein Antrag wurde abgelehnt … : <Grund> ». |
+| 2 | Krankmeldung avec AU (PDF) → Verwaltung → Lohn | **PARTIEL** | Chemin joué : MA 390 › Team › « Antrag stellen » › Krankmeldung 16.11→17.11, PDF joint › « Krankmeldung gesendet ». Verwaltung › Anträge : carte « Krankmeldung (AU) », « Auswirkungen: 2 Schicht(en) », 📎 AU. L'aperçu s'ouvre avec ⬇ Herunterladen / ↗ In neuem Tab (le Chromium du banc n'a pas de lecteur PDF, d'où « Vorschau … nicht anzeigen »). **Classement : MARCHE.** Le Datencenter range l'AU sous « 🩺 Krank- & Urlaubsnachweise », et la recherche « ln-ba06 » la retrouve (Wortlaut l.221). Einsatzleiter : Bestätigen reste grisé tant que l'AU n'est pas ouverte (« 📎 zuerst öffnen ») › « Ja, bestätigen ». Le MA lit « ✅ Krankmeldung (AU) — genehmigt ». **Lohn : PARTIEL**, voir BA06-B2. |
+
+### BA06-B2 · la Krank confirmée ne laisse aucune trace dans le Lohn-Monat (PARTIEL, propriétaire lohn)
+
+- **Constat :** Lohn › Lohn-Monat › Novembre 2026.
+  - La ligne de Dorian ne contient que la Schicht du 09.11 (10:57).
+  - Les 16 et 17.11, en Krank bestätigt, n'apparaissent nulle part : ni « Abw. bez. », ni ligne « Krank · nicht bezahlt ».
+  - Timon, sans contrat lui non plus, porte « Abw. bez. 140,00 € » pour son Urlaub.
+- **Lecture du code** (lohn/logic.js l.396–420) : `kategorienLohn` lit `ma.vertrag`, et la fiche de Dorian n'en a pas (app:stammdaten du banc : aucun champ vertrag). Donc `krankBezahlt` répond non, ce qui est juste selon le Wortlaut (64) si le contrat est inconnu.
+- **Faute :** le non-payé n'est pas affiché. La Lohnbuchhaltung ne voit pas que l'homme était krank ces jours-là, et un Urlaub sans contrat est payé alors qu'une Krank sans contrat disparaît.
+- **À trancher par le propriétaire de lohn :** afficher les catégories non payées (`A.katJe` les porte déjà), et vérifier la règle Urlaub hors Vollzeit (Wortlaut 153).
 
 ### BA06-B1 · la Freigabe compte une Schicht stornierte (FAUX, non bloquant)
 
