@@ -43,6 +43,14 @@
     "20261111424100": [
       "funktion:konto_vor_anfrage()",
       "koerper:konto_vor_anfrage()"
+    ],
+    "20261111428900": [
+      "funktion:app_state_stammdaten_loehne_entfernen_lohn_an()",
+      "funktion:app_state_stammdaten_loehne_weg(p_gk text, p_alt jsonb, p_neu jsonb)",
+      "koerper:app_state_feldprojektion_garde()",
+      "koerper:app_state_ma_r32_feld(p_key text, p_voll jsonb, p_aus jsonb)",
+      "koerper:app_state_stammdaten_loehne_entfernen_lohn_an()",
+      "koerper:app_state_stammdaten_loehne_weg(p_gk text, p_alt jsonb, p_neu jsonb)"
     ]
   }
 }
