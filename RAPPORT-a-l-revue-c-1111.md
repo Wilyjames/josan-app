@@ -54,6 +54,31 @@ Traités : P031-F2 (M2.v07 …-110v), P027-2 (…-4hkk, …-c5ry, …-l5yj). Auc
 - `v10.be-recettes-310` + src/lib/rechte → **0** (levé par le train 30).
 - eslint sur lohn.js et mes bancs → **0**.
 
+## Lot 2 (fautes routées) — 11.11 après-midi
+5. **R24-11** lohnsaetze.js:807 (garde de droit, pas un calcul de paie) : corrigé (a6be16e3f), banc
+   `r24-11-lohnsaetze-nur-leser-normform.test.js` (+ témoin : un taux vraiment changé reste refusé) rouge→vert.
+   **Au merge du train 31** : conflit — le train porte P079-02 (eac53f235) qui corrige la même faute ; sa version est
+   gardée (mon banc est vert avec elle). Rien de moi ne reste dans lohnsaetze.js.
+6. **R24-04** outboxIdb.js:191 (hors ligne) : la clé localStorage réécrite pendant l'attente de ② part en SAUVEGARDE
+   (jamais d'effacement, F2) si la base porte toutes ses entrées ; sinon elle reste. Banc `r24-04-…` rouge→vert ;
+   16 lecteurs « outbox » → 0.
+7. **R24-07** msgsErneuern.js:21 : comparaison au dernier ENVOI dispo de l'homme (Mitteilungen de même ts dont les
+   textes sont ceux du lot). Banc `r24-07-…` rouge→vert ; banc existant h-msgs-erinnerung-erneuern (7 cas, dont ④)
+   inchangé et vert — la proposition d'origine cassait ④ (même ts dans le banc), d'où la condition « textes du lot ».
+8. **PR-ma-l-05** rechte.js:60 : interrupteur **`rechte_ma_eigene`** (VITE_RECHTE_MA_EIGENE=an, AUS), fiche
+   docs/schalter/rechte-ma-eigene.md. AN : la session « Mitarbeiter » lit `role_permissions` filtré sur son rôle, une
+   requête. Aucun droit retiré ; derrière AUS parce que l'écran sait moins des AUTRES rôles (limites dans la fiche :
+   droits hors catalogue, kvGanzLesbar d'un compte à plusieurs rôles). Écrans du MA relus : aucun n'appelle
+   rollenMitRecht/rechteVorschau. Banc `pr-ma-l-05-…` (4 cas) rouge→vert ; 90 lecteurs de rechte → 0.
+9. **P100-08** profil-laden.js:143 : `abmeldungAnzeige({…, anderswoGewollt})` + `abmeldungAnderswoGewollt(wert)` (pure).
+   Part AuthGate.jsx (poser/lire l'horodatage) → FAUTE à A.chef-lib (bus …-r2pc).
+10. **V-25** demo/palette.demodata.js:40 : client « Auftraggeber A » + fiche de démo (même gabarit LN). Banc `v25-…`
+    rouge→vert ; 163 lecteurs « palette » → 0. Seed ma-design → M1.c-ma2 (pas à moi).
+11. **F22b** : ohneSitzungWache.js:40 `globalThis.Buffer` ; w3-fichen-lesen-nur-mit-recht.test.js:66-67 déclarations
+    mortes remplacées par un commentaire (aucune ligne ne bouge). Banc ESLint `f22b-eslint-teil-c.test.js` rouge→vert.
+
+Bancs lot 2 (avant train 31) : 767 fichiers, 9002 tests, **0** ; build **0** ; eslint fichiers touchés **0**.
+
 ## POINT D'ARRÊT
-Lot 1 rendu (RENDU à A.chef-lib). Suite : R24-11 lohnsaetze.js:807, R24-04 outboxIdb.js:191, R24-07 msgsErneuern.js:21,
-puis PR-ma-l-05, P100-08, V-25, F22b, revue en profondeur.
+Lots 1 et 2 faits (fautes routées toutes traitées). Train 31 fusionné (f4f3d5a95). Reste : revue en profondeur de la
+part C (étape 9) — non commencée.
