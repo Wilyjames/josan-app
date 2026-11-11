@@ -82,7 +82,22 @@ Note : le premier commit de la branche (30e85b31a8) porte encore une ligne « Cl
 Tous identiques à 390 : G1–G7c, G9, G10a/b MARCHE (G7c « 1/5 gelesen » avec le correctif), G10c PARTIEL (même cause).
 À 1440, le texte est deux fois dans le DOM (aperçu de la liste + fil, côte à côte), une seule fois en base. Aucune erreur console, aucune requête en échec.
 
+## 8. ÉLARGISSEMENT M1 (22:40Z) — antraege + bestaetigung, et la liste de M1
+| # | Faute | Verdict | Fait | Banc (rouge → vert) |
+|---|---|---|---|---|
+| 1 | A4 `antraege/logic.js` checkinWort : « pünktlich » pour un check-in « zu früh » (et « +600′ » pour un autre jour) | CORRIGÉE | « 75′ zu früh », « anderer Tag » | `antraege/__tests__/ba09-a4-a5.test.js` |
+| 1 | A5 `antraege/timeline.js` : Antrag « entfallen » montré en attente | CORRIGÉE | étape « Entfallen » aktuell, la suite entfällt | idem |
+| 2 | E1 Vorschuss : après reprise d'une coupe, la coupe corrigée refusée dans le même mois (« fällig erst im Lohn M+1 ») | CORRIGÉE derrière AUS | `abzugStornieren` : échéance = mois de la coupe reprise si `antraege:vorschuss_storno_gleicher_monat` = an (`antraege/schalter.js`, fiche `docs/schalter/antraege-vorschuss-storno-gleicher-monat.md`) | `antraege/__tests__/ba09-e1-storno-gleicher-monat.test.js` (AN et AUS) |
+| 3 | bestaetigung : retour WhatsApp d'un MA renommé → 0 Schicht | DÉJÀ CORRIGÉE (F30, migration 20261111310000 posée au train 31 ; bancs rev-bestaetigung-1111 9/9 verts) | rien refait. Reste ouvert, par décision : renommé PAR LA VERWALTUNG, `state:warueck` est refusé (`verweigert`) faute de part « bestaetigung » → question de droit (élargir), à M1/Wilfrid | — |
+| 4 | TRAIN-3 §5 `chat/repository.js:1308` abteilungPosteingang « sans droit » | PROUVÉ pour l'écriture (n442 ②bis) ; lecture par `abteilungIds` : aucun appel de production ; serveur : porte C15 E19 (20261031160500) livrée AUS, banc c15-e19 vert | banc garde « aucun écran ne passe abteilungIds » ; allumer e19 = décision A | `chat/__tests__/ba09-abteilung-posteingang-ohne-fremde-ids.test.js` (+ témoin) |
+| 5 | 477-7.2 `ln/hooks.js:261` branche morte de notifySakra | CORRIGÉE (ln sans branche vivante de ba-03) | branche de refus retirée ; le refus ne sonne que par managementRepository (`ln-abgelehnt:<key>`) | `ln/__tests__/ba09-477-7-2-notify-sakra-ohne-tote-zweig.test.js` |
+| 6 | F2 | livré AUS, renommé `komm:tl_ohne_dispo_faden` (un nom « chat: » se lisait comme une clé et déplaçait src/lib/echtzeitKarte.js) | rectificatif envoyé aux détenteurs | — |
+
+Trouvé en passant : `src/lib/__tests__/wortlaut-477-notifikationen.test.js` ⑦ rouge AUSSI en prod — il attend qu'un id « aufgabe:1:lohn:status » ne se replie pas,
+alors que P097-4 (tranché) replie le profil au milieu de l'id (`notifications/repository.js` faecherBasis). Banc dans src/lib → FAUTE à A.chef-lib.
+Bancs du lot : antraege+kraftstoff+lohn 558 fichiers / 5292 tests code 0 ; chat+mitteilungen+antraege+anschlaege+w2-datenschicht+v10.loi 183/1615 code 0 ; ln 140 fichiers (1 rouge = ⑦ ci-dessus, préexistant).
+Les rouges de la suite complète comparés à la prod (worktree) : heritage, wortlaut-477 ⑦, sceaux-morts, audit-knopf, sim5-t6u-16, liens = rouges aussi en prod ; w2-datenschicht et v10.loi étaient à moi (documents générés) → corrigés.
+
 ## POINT D'ARRÊT
-Gestes de communication joués à 390 px : 1 BLOQUÉ corrigé (G7c, wagon express), 1 défaut console corrigé (R1), F2 livré derrière AUS,
-2 PARTIEL routés (G7b, G10c). 820 / 1440 : mêmes résultats (section 7).
-Reste : collision de deux Dispo sur le même fil au même instant ; push téléphone verrouillé (hors banc).
+Liste de M1 1→6 faite (3 : déjà fait + question de droit ouverte). Reste : collision de deux Dispo sur le même fil ; push téléphone verrouillé (hors banc) ;
+question Verwaltung/state:warueck (droit) ; e19 et les deux interrupteurs AUS à basculer par A après preuve.
