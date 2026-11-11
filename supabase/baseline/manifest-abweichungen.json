@@ -129,6 +129,13 @@
       "funktion:material_uebergabe_beantworten(p_id text, p_neu jsonb, p_dazu jsonb, p_audit jsonb)",
       "koerper:material_uebergabe_beantworten(p_id text, p_neu jsonb, p_dazu jsonb, p_audit jsonb)"
     ],
+    "20261111428800": [
+      "funktion:app_state_stammdaten_adresse_nur_recht_an()",
+      "funktion:app_state_stammdaten_adresse_recht_offen()",
+      "koerper:app_state_feld_halt(p_gk text)",
+      "koerper:app_state_stammdaten_adresse_nur_recht_an()",
+      "koerper:app_state_stammdaten_adresse_recht_offen()"
+    ],
     "20261111430000": [
       "funktion:schicht_nach_versand_streng_an()",
       "koerper:schicht_antwort_richter(p_source_key text, p_mitarbeiter uuid, p_status zuweisung_status)",
