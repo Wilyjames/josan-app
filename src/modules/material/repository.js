@@ -46,7 +46,7 @@ import { berlinTag } from "../../lib/dates.js";
 // chose : une pièce qui porte de l'argent ne se corrige pas en silence.
 import { darfSchreiben } from "../../lib/roles.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
+import { inventarArtikelFehler, inventarZahlFehler, MATERIAL_STAMMDATEN, meinMaterial, mengeZahl, normName, normEinheit, offeneRueckgabeMenge, artikelStand, einheitFehler, rueckgabeFehler, uebergabeUnterwegsMenge, positionsTraeger, traegerAnteile, transferQuelle, einheitSaldo, stornoStand, entlasteteTraeger, matCodeVergebenFehler } from "./logic.js"; import { matQrKennung, matQrNeu, matArtikelCode, MAT_QR_KEIN_FREIER, matQrWunschFehler } from "./logic.js";   // K4-QR-NEU ; K1-MATERIAL-FIX-2 : code choisi
 // 30.09.2026 · F1 (update 12) — LE JUGE DE LA CONSOMMATION EST PUR, ET IL
 // EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. Deux juges divergent au premier
 // correctif : c'est la loi de la maison (`einheitFehler`, `rueckgabeFehler`,
@@ -1819,7 +1819,7 @@ const kv = {
     if (!artikel) throw new Error("Artikel nicht gefunden");
     const unit = einheitZahl(einheitNr);
     const m = unit ? 1 : zahl(menge);
-    if (!(m > 0)) throw new Error("Menge muss größer 0 sein");
+    if (!(m > 0)) throw new Error("Menge muss größer 0 sein"); if (normEinheit(artikel.einheit || "Stück") === "stück" && !Number.isInteger(m)) throw new Error("Stückzahl muss eine ganze Zahl sein");   // P004-01 : une pièce se rend entière (une longueur garde ses décimales)
     if (!clean(baustelle)) throw new Error("Baustelle wählen");
     if (!clean(maName)) throw new Error("Mitarbeiter fehlt");
     if (!fotoId) throw new Error("Foto der Rückgabe ist Pflicht");
