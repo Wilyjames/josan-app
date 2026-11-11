@@ -117,11 +117,11 @@ Chaque banc de lot monte DEUX mondes : VOR (sans les migrations 423xxx) où la f
 ## RENDU — wagon 1 (4230xx team · 4231xx cloche · 4232xx–4233xx chat)
 
 - Branche `m2/s-komm-1111` ; tête = le commit « RENDU wagon 1 » (hash dans le message bus).
-- Sur `origin/coord/train-ecrans-5` @7e8b6d789f : derrière 1, devant 12 ; `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` : **propre** (aucun conflit). Fichiers touchés, tous NEUFS : 12 migrations, 6 fiches `docs/schalter/`, `src/__tests__/m2-s-komm/*`, ce RAPPORT.
+- Sur `origin/coord/train-ecrans-5` @b8f4157fed (train 30 fusionné) : derrière 0, devant 12 ; `git merge-tree --write-tree origin/coord/train-ecrans-5 HEAD` : **propre** (aucun conflit). Fichiers touchés, tous NEUFS : 12 migrations, 6 fiches `docs/schalter/`, `src/__tests__/m2-s-komm/*`, ce RAPPORT.
 - Migrations : 20261111423000, 423010, 423020, 423021, 423030, 423100, 423110, 423120, 423130, 423200, 423210, 423300 (§5).
 - Interrupteurs : 6, tous AUS (§5).
 - Bancs : §6 — codes nus 0 · 1 (rouge voulu) · 1 (rouge voulu) · 1 (voisins : 5 rouges de la base + 2 adaptations de banc chez A ; 2 levés) · 0.
 - Demandes à A : (1) étendre `NACH_32` et `ohne` dans les deux bancs du §6 ; (2) avant de basculer `team:verwalter_wirksam` et `komm:konto_inaktiv_zu`, les comptages en lecture seule des fiches.
 
 ## POINT D'ARRÊT
-11.11 ~09:30Z — wagon 1 rendu (12 migrations, 6 interrupteurs AUS, 38 tests verts). Fautes routées : S-KOMM-20/22 → M1.t-chat, S-KOMM-21 → M1.t-notif ; S-KOMM-01 prise par M2.s-chantier. Suite : S-KOMM-30 (lectures paginées : RPC neuves additives `…_seite`), S-KOMM-32/33 (bornes d'envoi, réaction idempotente, derrière AUS), S-KOMM-36 (policy ensembliste de nachrichten, avec M2.s-droits).
+11.11 ~09:20Z — train 30 (@b8f4157fed) fusionné (merge), m2-s-komm 38 verts ; wagon 1 rendu (12 migrations, 6 interrupteurs AUS, 38 tests verts). Fautes routées : S-KOMM-20/22 → M1.t-chat, S-KOMM-21 → M1.t-notif ; S-KOMM-01 prise par M2.s-chantier. Suite : S-KOMM-30 (lectures paginées : RPC neuves additives `…_seite`), S-KOMM-32/33 (bornes d'envoi, réaction idempotente, derrière AUS), S-KOMM-36 (policy ensembliste de nachrichten, avec M2.s-droits).
