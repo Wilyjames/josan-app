@@ -48,5 +48,5 @@ et `tl-l-serveur.mjs --gonfle --etiquette t<n>` ; rejouer les deux bancs rouges 
 VERDICT « fondu au train n » → banc vert = prouvée, rouge = rouverte (même n°).
 
 ## POINT D'ARRÊT
-**Avant fait, en attente du prochain train** (avenant 3). Prochain pas : à l'INFO « TRAIN n en prod @<tête> », merge,
+**Avant fait, en attente du prochain train** (avenant 3). Tête du train 30 (`origin/coord/train-ecrans-5` @fddbebab1, express 30b) FUSIONNÉE dans ma branche (merge, sans rejeu : ordre du chef « arrête-toi » ; les chiffres « après » se prennent au prochain train). Prochain pas : à l'INFO « TRAIN n en prod @<tête> », merge,
 rejouer sonde + serveur + bancs rouges, chiffres « après » (S-INDEX-07 attendu : connexion ≈ 30 requêtes au lieu de 129).
