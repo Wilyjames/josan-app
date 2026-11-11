@@ -30,6 +30,11 @@ Aucune faute dans un fichier partagé (App.jsx, styles.js, roles.js, src/lib) : 
 Lancer : `TZ=UTC npx vitest run <fichier>` (build + monde PGlite + Chromium ; sans Chromium le banc se tait).
 Sondes : `scripts/profils-1111/tl-c-{lib,durchfuehrung,praesenz,koordination,aufgaben,team,abweichungen,offline}.mjs`.
 
+## Train 30 en prod (tête coord/train-ecrans-5 @fddbebab1e, fusionnée par merge)
+35 fichiers changés depuis 2a8b95bc09 ; aucun des fichiers des 4 fautes (durchfuehrung, zeitbefund, dispoteam/komm, koordination, abschluss).
+Bancs rejoués sur la tête fusionnée (build neuf) : tl-c-ist-feld-veraltet code 1 (2 rouges / 1 vert) · tl-c-praesenz-zeit code 1
+(2 / 2) · tl-c-team-folgetext code 1 (1 / 1) — identiques à la candidate : les 4 fautes restent ouvertes.
+
 ## Au prochain train
 `git merge` de la tête annoncée ; `git diff --name-only 2a8b95bc09 <tête>` sur durchfuehrung, zeitbefund, dispoteam/komm,
 koordination, abschluss ; rejouer les 3 bancs (vert = prouvée) et les sondes des écrans touchés.
