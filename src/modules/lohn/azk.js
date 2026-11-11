@@ -52,7 +52,7 @@ const monatVon = (m) => {
  *  chaque ligne nomme le sien, « baustelle » quand l'appelant se tait. */
 const bereichVon = (b) => (clean(b) === "buero" ? "buero" : "baustelle");
 const akteurVon = (akteur) => clean(akteur)
-  || clean((verlaufAkteur() || {}).person) || "Lohnbüro";
+  || clean((verlaufAkteur() || {}).name) || "Lohnbüro";
 /** Le compte-temps se tient au centième d'heure, comme `azkMonat` (n°230). */
 const h2 = (x) => Math.round((+x || 0) * 100) / 100;
 
