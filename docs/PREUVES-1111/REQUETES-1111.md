@@ -123,3 +123,18 @@ AVANT  Index Scan using papierkorb_entfernt_am_idx   Filter: papierkorb_darf_les
 APRÈS  Index Scan using papierkorb_entfernt_am_idx   Filter: ((InitPlan 1).col1 OR ((domaene = 'dokumente') AND (InitPlan 2).col1 AND (InitPlan 3).col1))
        0 appel de la fonction ; authorize() ≤ 3 par requête
 ```
+
+### S-INDEX-26 — lire une semaine du plan (migration 20261111425300)
+Trouvée le 11.11 à 10:15Z par la sonde d'écriture du plan (`src/__tests__/m2-s-index-sonde/plan-schreiben.sonde.js`).
+```
+plan_wochen_lesen(3 semaines)   — lecture groupée du DÉMARRAGE (planung.js wochenLesen, jusqu'à 60 semaines)
+AVANT  dans le lateral par Kasten : Hash Join (z.schicht_id = s2.id) → Seq Scan on schicht_zeilen, 1 fois PAR KASTEN
+       banc (schicht_zeilen 40 329 lignes) : 18 parcours, 725 922 lignes lues ; sonde (60 329) : 18 parcours, 1 085 922 lignes
+APRÈS  left join lateral (… offset 0) : Index Scan schicht_zeilen_schicht_id_zeilen_index_key par case — 0 parcours, 0 ligne lue en séquence
+plan_woche_lesen(1 semaine)     — et la réponse de CHAQUE plan_woche_schreiben
+AVANT  selon les estimations : sonde (30 000 schichten, 2 000 Kästen) Hash Join + Seq Scan, 2 parcours (120 658 lignes) par lecture ; banc : index (0)
+APRÈS  0 parcours dans les deux jeux
+papierkorb_plan_block_ablegen   — un Kasten retiré : même chose (sonde : 1 parcours de plus) → 0
+```
+Leçon (pour la relecture) : la seule réécriture en `lateral` ne suffisait pas — le planificateur aplatit la sous-requête en jointure et revient au Seq Scan selon ses estimations (vu au banc : 3 parcours APRÈS). `offset 0` empêche l'aplatissement ; le résultat ne change pas (parité octet pour octet).
+Hors de mon fichier, même motif : `scripts/k4/planfolger-veraltet-liste.mjs:68` (script de diagnostic en lecture, geste rare) — noté, pas routé.

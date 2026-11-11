@@ -1,4 +1,4 @@
-// SONDE WIP (hors suite : pas de « .test. » dans le nom). Pour la jouer : copier en *.sonde.test.js, npx vitest run, puis supprimer la copie.
+// SONDE (hors suite : pas de « .test. » dans le nom) — a servi à trouver S-INDEX-26. Pour la rejouer : copier en *.sonde.test.js, npx vitest run, supprimer la copie.
 import { it } from "vitest";
 import { packWeek } from "../../lib/woche.js";
 import { demoData } from "../../lib/demoData.js";

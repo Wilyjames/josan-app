@@ -38,6 +38,7 @@ Inventaire complet et plans avant / après : `docs/PREUVES-1111/REQUETES-1111.md
 | S-INDEX-22 | pagination | chat/repository.js:701 | signalée, → M1.t-chat | les plus anciens au lieu des derniers |
 | S-INDEX-23 | non bornée | ln/repository.js:265 | signalée, → M1.r26 | toute la table + jsonb |
 | S-INDEX-25 | RPC lente ? | `app_state_praefix_marken` / `archiv_marken_kandidaten` | **classée saine** : mon essai portait sur un préfixe sans marques (toutes candidates par construction) | — |
+| S-INDEX-26 | jointure sans index | `plan_wochen_lesen` (démarrage), `plan_woche_lesen` (+ réponse de chaque écriture), `papierkorb_plan_block_ablegen` | **corrigée, prouvée** (425300) | démarrage, 3 semaines : 18 parcours complets de schicht_zeilen (725 922 lignes) → 0 |
 | S-INDEX-24 | index redondants | 13 index préfixes d'un autre | trouvée, NON corrigée (attend `idx_scan` de la prod) | — |
 
 Restantes de mon côté : les ~60 RPC d'écriture (non mesurées) ; `app_state_lesbar` par ligne (constat R-1 : 0,41 ms la ligne en PGlite, pas de réécriture — règle de droit).
@@ -51,15 +52,17 @@ Restantes de mon côté : les ~60 RPC d'écriture (non mesurées) ; `app_state_l
 | 20261111425000 | `s_index_01_app_state_updated_at` | `app_state` | `create index if not exists app_state_updated_at_idx (updated_at)` | quelques milliers de lignes ; verrou d'écriture bref. `concurrently` au choix de A.mig. À savoir : les écritures d'app_state ne sont plus HOT |
 | 20261111425100 | `s_index_03_policies_fonction_une_fois` | 17 tables (liste dans le fichier) | `alter policy` × 22, catalogue seul | dans une transaction, rejouable |
 | 20261111425200 | `s_index_04_papierkorb_lesen_une_fois` | `papierkorb` | `alter policy` × 1, catalogue seul | dans une transaction, rejouable |
+| 20261111425300 | `s_index_26_plan_lesen_schicht_zeilen_index` | aucune table (fonctions `plan_woche_lesen`, `plan_wochen_lesen`, `papierkorb_plan_block_ablegen`) | `create or replace function` × 3, corps repris mot pour mot de la base, seule la jointure change (lateral + `offset 0`) ; `search_path` gardé à l'identique | dans une transaction |
 
 425010 : écrit puis retiré avant tout RENDU (S-INDEX-02) — numéro libre.
 Aucun droit donné ni retiré, aucun calcul changé, aucune donnée touchée : pas d'interrupteur.
 
-**À faire par A (fichier qui n'est pas à moi)** : `supabase/baseline/manifest-abweichungen.json`, section `ausstehend` — sinon `src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js` est ROUGE (24 écarts, vu) :
+**À faire par A (fichier qui n'est pas à moi)** : `supabase/baseline/manifest-abweichungen.json`, section `ausstehend` — sinon `src/__tests__/w2/m02-manifest-rekonstruktion-pglite.test.js` est ROUGE (27 écarts avec 425300, vu) :
 ```
 "20261111425000": ["index:app_state_updated_at_idx"],
 "20261111425100": ["policy:ansicht_rechte.c15_e22_14_nur_dispo","policy:anzeige_standard.c15_e22_14_nur_dispo","policy:app_config.audit_e4_app_config_weissliste","policy:dateien.dateien_select_eigenes_portrait","policy:datencenter_zurueckstellungen.dc_zurueck_aendern","policy:datencenter_zurueckstellungen.dc_zurueck_anlegen","policy:datencenter_zurueckstellungen.dc_zurueck_lesen","policy:divergenz_marken.audit_b_nur_dispo","policy:dokumente_wache_probe.dokumente_wache_probe_eigen","policy:interne_post.interne_post_select","policy:interne_post_empfaenger.interne_post_empfaenger_insert","policy:interne_post_empfaenger.interne_post_empfaenger_lesung","policy:interne_post_empfaenger.interne_post_empfaenger_select","policy:ln_ablehnungsgruende.audit_b_nur_dispo","policy:nachricht_lesungen.nachricht_lesungen_eigene","policy:notification_quittungen.notification_quittungen_eigene","policy:plan_spalten_rechte.c15_e22_14_nur_dispo","policy:profilbilder.c15_e22_14_nur_dispo","policy:profilbilder.profilbilder_schreiben","policy:schulungen.schulungen_eigene_select","policy:statistik_wirtschaftsregeln.c15_e22_14_nur_dispo","policy:verlauf_domaene_recht.c15_e22_14_nur_dispo"],
-"20261111425200": ["policy:papierkorb.papierkorb_lesen"]
+"20261111425200": ["policy:papierkorb.papierkorb_lesen"],
+"20261111425300": ["koerper:papierkorb_plan_block_ablegen(p_block uuid, p_quelle text)","koerper:plan_woche_lesen(p_tag text)","koerper:plan_wochen_lesen(p_tags text[])"]
 ```
 
 ## BANCS (codes nus)
@@ -126,3 +129,15 @@ Arrêté sur ordre du chef. Pour reprendre, dans l'ordre :
 2. Attendre : VERDICT de A sur le wagon 1 (rendu par le chef, bus 20261111T041803Z-M2_chef-serveur-A-b4om) ; réponse de A sur les tailles (DEMANDE 20261111T035320Z-M2_s-index-A-b8mv) → décider S-INDEX-24 (13 index redondants) ; inscription de mes 3 migrations sous `ausstehend` (m02-manifest rouge de mon fait d'ici là).
 3. S-INDEX-08 : attend A.l-f19 (variante de `wochenLesen` qui relance l'échec), puis une ligne chez A.u-app2.
 4. À chaque « TRAIN n en prod » : merge, puis `npx vitest run src/__tests__/m2-s-index`.
+
+## RENDU 2 (wagon) — 11.11 10:30Z
+
+- Reprise sur ordre de M2 (l'ordre d'arrêt venait d'un chef en doublon, archivé).
+- **S-INDEX-26 corrigée et prouvée** : migration 20261111425300 ; banc `src/__tests__/m2-s-index/s-index-26-plan-lesen-pglite.test.js` (5 tests) : AVANT la lecture groupée du démarrage fait 1 parcours complet de schicht_zeilen par Kasten (18 pour 3 semaines, 725 922 lignes) ; APRÈS 0 pour les trois fonctions ; PARITÉ octet pour octet des réponses (une semaine, groupée, maître et Mitarbeiter) et de la ligne de Papierkorb au retrait d'un Kasten ; attributs (definer, volatilité, search_path) identiques.
+- Sonde d'écriture du plan finie : avec 425300, écrire une semaine ne parcourt plus schicht_zeilen ; le reste de l'écriture passe par les index (aucune autre table parcourue en entier). Aucune autre faute.
+- Bancs : `npx vitest run src/__tests__/m2-s-index/` → 0 (4 fichiers, 21 tests) ; `node scripts/db-manifest.mjs vergleich` → 0 (27 écarts, tous les miens, lignes `ausstehend` ci-dessus) ; m02-manifest rouge de mon fait jusqu'à leur inscription.
+- Migrations du poste : 425000, 425100, 425200 (wagon 1), **425300** (wagon 2).
+
+## POINT D'ARRÊT (10:30Z)
+
+File vide : wagon 2 rendu, fautes routées. Reste en attente (rien à faire de mon côté avant) : VERDICT de A ; tailles réelles (S-INDEX-24) ; A.l-f19 pour S-INDEX-08 ; inscription `ausstehend`. À chaque « TRAIN n en prod » : merge puis `npx vitest run src/__tests__/m2-s-index/`.
