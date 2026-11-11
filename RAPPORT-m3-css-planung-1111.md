@@ -32,7 +32,9 @@ Faux positifs : aucun (chaque défaut vu à la photo).
 ## Bancs
 - `src/__tests__/css-planung-1111/planung-lesbar.test.js` (vite + Chromium, réseau bloqué hors 127.0.0.1) :
   ROUGE 4/4 (19 mesures sur 19) sur f2390e145f, VERT 4/4 sur la branche.
-- Contrôles : voir le RENDU (build, eslint, gate-sweep, kontrollen, diagnose, wortlaut-*, v10.loi, design.klassen-existieren, hotfix-*, einsatzsteuerung).
+- npm run build 0 ; eslint 0 ; kontrollen.mjs 0 ; gate-sweep (ERZEUGEN=1) 40/40, aucun fichier régénéré.
+- diagnose + wortlaut-* + v10.loi + design.klassen-existieren + hotfix-* + src/modules/einsatzsteuerung : 226 fichiers, 2166/2166 verts
+  (dont harmonie-m3-jeton-au-lieu-du-hex, mod-1111-geolauf-abbau, w2-plan-konflikte-und-praesenz-schirm).
 
 ## POINT D'ARRÊT
-Correctif + banc poussés. Reste : RENDU à M3.chef-css. Rien d'autre en cours.
+Correctif, banc, contrôles faits et poussés ; RENDU envoyé à M3.chef-css. Rien d'autre en cours.
