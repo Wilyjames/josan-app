@@ -178,3 +178,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 ## 14:30Z
 - Bus calme. Train @d9e9e62d4a (express 31g). revue-c tête finale 12bede8ec7 (RAPPORT seul), À ARCHIVER envoyé.
 - revue-b lot 11 @aaad8d5f11 ; revue-d démarre ; q-waechter relancée (inactive depuis 13:32Z).
+
+## 14:43Z
+- q-waechter g60o (15 bancs datés hors lib) routé à M1 + A (+ chef-train), cession à q-waechter proposée.
+- D-2 tranché : resserrer wocheErsetzenPlan.js:356 (alleWoerter), envoyé à revue-d.
+- revue-b lot 12 @823c265dfd ; revue-d @2f452a7d6a (candidate 6).
