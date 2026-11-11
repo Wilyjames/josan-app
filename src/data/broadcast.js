@@ -7,7 +7,7 @@
 //  En mode démo ou local (pas de window.storage) : no-op propre.
 // ============================================================
 import { DEMO } from "../lib/storage.js";
-import { queryClient } from "./queryClient.js";
+import { queryClient } from "./queryClient.js"; import { frischEreignis } from "../lib/frische.js";   // LOT FRAÎCHEUR 11.11
 // n°342 (balayage de famille) — même abonnement, même statut jeté.
 import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "../lib/kanalstatus.js";
 
@@ -35,6 +35,7 @@ export function subscribeBroadcast(topic, queryKeys, { debounceMs = DEBOUNCE_MS 
       config: { private: true, broadcast: { self: false } },
     });
     channel.on("broadcast", { event: "*" }, () => {
+      try { frischEreignis("rpc:"); } catch { /* LOT FRAÎCHEUR : un message temps réel → les portes Team gardées sont oubliées */ }
       clearTimeout(timers.get(topic));
       timers.set(
         topic,
