@@ -40,7 +40,7 @@ describe("KOMM-12 · lot ② · citations d'Alle et des groupes", () => {
     const k = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
     expect(k).toContain("zitatOk={!nurLesen && (cur === FIX.team || !!kollege || (cur === FIX.alle && alleZ.darfSchreiben) || !!gId)} zitatVon={cur === FIX.alle || gId ? teamZitatVon : zitatBauen}");
     expect(k).toContain("...(zitat && zitat.id ? { zitat: zitat.id } : {})");
-    expect(k).toContain("zitat && zitat.id ? zitat.id : null);");
+    expect(k).toMatch(/zitat && zitat\.id \? zitat\.id : null(\);|, gruppeDringendOk\()/);   // rev-chat : depuis rev-dispoteam 10 (0a7da4798d) la ligne continue par « Dringend » en groupe ; les deux formes, tant que dispoteam n'est pas fondu
     expect(k).toContain("blasen(zitateEinmischen(alleInfo.nachrichten, alleZit)");
     // le menu de la bulle offre « Antworten » selon la MÊME fonction (zitatBauen exige un fromId qu'Alle et les groupes n'ont pas)
     expect(k).toContain("onZitieren && m.roh && !m.zurueckgezogen && zitatVon(m.roh) && <button");
