@@ -130,7 +130,10 @@ describe("K4-F2-DATEIEN · ① Register, Tabelle, Rechte", () => {
   it("Lese-Policy = app_state_lesbar(quelle) ; direkter Select : fremde Rolle 0 Zeilen, berechtigte Rolle alle", async () => {
     for (const t of ["dateien_kv_bleibend", "dateien_kv_eintraege"]) {
       expect(await q("select cmd, qual from pg_policies where schemaname = 'public' and tablename = $1", [t]), t)
-        .toEqual([{ cmd: "SELECT", qual: "app_state_lesbar(quelle)" }]);
+        // M2.s-chantier 11.11 (S-CHANTIER-06, migration 20261111421100) : la policy est jugée une fois par
+        // requête (InitPlan), même visibilité. Réécrite comme le précédent sim5 ② (A : « réécrire le banc,
+        // aussi strict ») : le texte EXACT, complet ; rouge pour using (true), l'ancienne forme, toute autre.
+        .toEqual([{ cmd: "SELECT", qual: `(quelle = ANY (( SELECT kv_spiegel_lesbare_quellen('${t}'::regclass) AS kv_spiegel_lesbare_quellen)::text[]))` }]);
     }
     // ein Schlüssel, den der Mitarbeiter laut app_state_lesbar nicht lesen darf, master aber schon
     const lesbar = async (rolle, key) => (await als(rolle, () => q("select public.app_state_lesbar($1) r", [key])))[0].r;
