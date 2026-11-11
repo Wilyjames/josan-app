@@ -76,7 +76,7 @@ import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
   hausKonflikte, hausKonfliktSatz,
   // 05.09.2026 · S54 — le RESTE du mois et l'échéance qui le tient : la
   // boîte d'encaissement de la carte ne fait plus d'arithmétique à elle.
-  restMieteFuerMonat, faelligkeitFuerMonat } from "../logic.js"; import { zahlungTeileFuer, einmal, zahlDe } from "../schirmRegeln.js";
+  restMieteFuerMonat, faelligkeitFuerMonat, datumDe } from "../logic.js"; import { zahlungTeileFuer, einmal, zahlDe } from "../schirmRegeln.js";
 import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */ 
 const FORM_LEER = { name: "", typ: "", adresse: "", baustelle: "", entfernungKm: "", plaetze: "",
   kostenMonat: "", vertragsBeginn: "", vertragsEnde: "", kontakt: "", eigentuemer: "", notiz: "" };
@@ -482,7 +482,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                 {u.adresse && <span>📍 {u.adresse}</span>}
                 {u.baustelle && <span>🏗 {u.baustelle}</span>}
                 {u.entfernungKm ? <span>🌍 {zahlDe(u.entfernungKm)} km</span> : null}
-                {(zeitraum.von || zeitraum.bis) && <span>📄 {tt("Vertrag")} {zeitraum.von || "…"} → {zeitraum.bis || tt("offen")}</span>}
+                {(zeitraum.von || zeitraum.bis) && <span>📄 {tt("Vertrag")} {zeitraum.von ? datumDe(zeitraum.von) : "…"} → {zeitraum.bis ? datumDe(zeitraum.bis) : tt("offen")}</span>}
                 {u.plaetze > 0 ? <span>🛏 {bilanz.frei} {tt("Plätze frei")}</span> : null}
                 {u.kontakt && <span>☎ {u.kontakt}</span>}
                 {u.eigentuemer && <span>👤 {u.eigentuemer}</span>}
