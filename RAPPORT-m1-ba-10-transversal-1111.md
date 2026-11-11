@@ -66,5 +66,20 @@ Migrations : aucune.
 
 Les trois bancs rouges de M2 (`src/__tests__/audit-transverse-1111/T-09/T-10/T-11`) sont repris tels quels (contenu identique à `m2/audit-transverse-1111` @5dfc9a1499 : la fusion ne peut pas entrer en conflit) et sont verts sur cette branche.
 
+## 6. Gestes du terrain (RECENTRAGE-TERRAIN, ordre de Wilfrid 11.11 ~21:40Z)
+Joués en local (build complet, SW actif, banc PGlite), Mitarbeiter 390 px d'abord.
+
+| geste | verdict | étapes / preuve | cause, suite |
+|---|---|---|---|
+| Installer l'app (PWA) | MARCHE | Chromium `Page.getInstallabilityErrors` → `[]` ; manifeste sans erreur (standalone, icônes 192/512/maskable) ; SW enregistré | — |
+| Mise à jour pendant une saisie | MARCHE | MA tape « Bin 10 Minuten später da » dans le chat ; déploiement (le serveur passe au build suivant, `registration.update()`) ; 25 s après, texte intact, aucune navigation ; Entrée → une seule écriture `state:msgs` ; la nouvelle version (index-CnXEqZTr) s'applique à la réouverture suivante, démarrage normal | conforme à la décision du 06.09 / Wilfrid 14.10 (une mise à jour ne coupe pas quelqu'un qui travaille) |
+| Hors ligne → reconnexion, sans perte ni doublon | MARCHE (écritures) | hors ligne, toast « Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist », bandeau « 1 Änderung wartet » ; au retour du réseau `state:conf2`, `state:conf`, eventlog, Verlauf partent UNE fois chacun | faux « 1 Eingabe vom Server abgelehnt — Verlauf » après rechargement = FAUTE BA01-LIB-1 (M1.ba-01), non refaite |
+| Hors ligne : Tank, Material du MA | BLOQUÉ → **corrigé** | F-1 | WAGON EXPRESS `m1/ba-10-ma-vorrat-1111` @574113cc5b |
+| Confirmer son planning (« Ganze Woche bestätigen ») | BLOQUÉ → **corrigé** | en ligne ET hors ligne, l'écran restait « 2 Schichten warten auf deine Antwort » / « offen » jusqu'au rechargement (écritures pourtant parties) ; cause `src/modules/bestaetigung/hooks.js` wocheBestaetigen sans affichage optimiste | porté par M1.ba-10 sur décision de M1 (M1.c-antraege archivée) ; WAGON EXPRESS `m1/ba-10-bestaetigen-woche-1111` @bba7ade3f3, banc 2 × → 4 verts, bestaetigung + maDesign2 + ma 3314 tests 0 |
+| Recherche (Ctrl K, loupe) | PARTIEL | ouvre la Baustelle dans sa plus vieille semaine | F-2 routée à A |
+| Retour arrière | MARCHE | Retour navigateur et « ‹ » du fil au téléphone → adresse précédente, écran rempli | — |
+
+Suite complète `npx vitest run` : arrêtée par ma limite de 25 min sans résumé (bancs qui recompilent l'app) ; je m'appuie sur les jeux ciblés ci-dessus (tous les bancs qui lisent les fichiers modifiés).
+
 ## POINT D'ARRÊT
-F-1 livré et poussé ; F-2 routé à A. Prochain pas : (a) fusionner la prochaine tête « TRAIN n en prod » ; (b) passe « textes faux ou anglais » et « double envoi » sur les écrans de mes modules (non commencée) ; (c) verdict de A sur F-2.
+Deux WAGONS EXPRESS chez A (Tank/Material hors ligne ; Ganze Woche bestätigen). T-09/T-10/T-11 corrigés ici. F-2 routée à A (attente verdict). Prochain pas : fusionner chaque nouvelle tête du train ; rejouer « tour de tous les écrans » à chaque train ; passe « double envoi » sur les gestes d'écriture du Dispo (non commencée).
