@@ -348,7 +348,7 @@ function stundenDerRegeln(sd, typ, einsatz, datum) {
   const regeln = zuschlagRegelnAm(sd, datum).filter((r) => r.typ === typ);
   if (!regeln.length) return 0;
   const Z = (sd && sd.zuschlaege) || ZUSCHLAG_DEF;
-  const zu = zuschlaegeFuer({ zuschlaege: { ...Z, regeln } }, einsatz, datum, 1);
+  const zu = zuschlaegeFuer({ ...(sd || {}), zuschlaege: { ...Z, regeln } }, einsatz, datum, 1);   // audit-1111 L01 : le sd ENTIER (pauseZuschlagAb, lnAbgleichAb…) — sinon le LN diffère de la paie
   return (zu.list || []).reduce((m, x) => Math.max(m, Number(x.h) || 0), 0);
 }
 
