@@ -229,6 +229,28 @@ export function mappeVorbereiten({ mappe = null, dokumente = null, konto = null,
  *  EFFACÉE ici, à la première lecture (conception §5) : elle ne se montre
  *  jamais, même une fois.
  */
+// revue 11.11 (l-revue-d U1) — « LA FIN DE LA JOURNÉE » D'UNE SCHICHT DE NUIT N'EST PAS MINUIT. La copie préparée à
+// 21 h 30 pour une Schicht 22:00-06:00 était effacée à 00 h 00 : sur la voie, sans réseau, l'homme n'avait plus ses
+// documents ni son Leistungsnachweis à signer. `sakraMappe` garde déjà « la Schicht de nuit commencée hier qui n'est
+// pas encore finie » (sakra-mappe.js, schichtenHeute) : la copie suit la même règle, et rien de plus large — elle ne
+// survit que si elle est d'HIER, qu'elle porte une Schicht qui passe minuit (bis ≤ von), que cette Schicht n'était pas
+// déjà celle de la veille au moment de la préparation (préparée après son heure de fin), et que sa fin n'est pas passée.
+const minutenVon = (hm) => { const x = /^(\d{1,2})[:.](\d{2})$/.exec(txt(hm)); return x && +x[1] <= 24 && +x[2] <= 59 ? (+x[1]) * 60 + (+x[2]) : null; };
+function nachtschichtLaeuft(m, jetzt) {
+  const nun = jetzt instanceof Date ? jetzt : new Date(jetzt);
+  if (isNaN(nun)) return false;
+  const gestern = new Date(nun.getFullYear(), nun.getMonth(), nun.getDate() - 1);
+  if (txt(m.tag) !== isoDay(gestern)) return false;
+  const gelesen = new Date(m.gelesenAm || "");
+  if (isNaN(gelesen)) return false;
+  const gelesenMin = gelesen.getHours() * 60 + gelesen.getMinutes(), nunMin = nun.getHours() * 60 + nun.getMinutes();
+  return (Array.isArray(m.schichten) ? m.schichten : []).some((s) => {
+    const e = s && s.einsatz; if (!e) return false;
+    const v = minutenVon(e.von), b = minutenVon(e.bis);
+    return v != null && b != null && b <= v && b > 0 && gelesenMin >= b && nunMin < b;
+  });
+}
+
 export function mappeLesen({ konto = null, jetzt = new Date() } = {}) {
   const r = platteLesen(UNTERWEGS_MAPPE_KEY);
   if (!r.da) return { mappe: null, grund: "keine" };
@@ -240,7 +262,7 @@ export function mappeLesen({ konto = null, jetzt = new Date() } = {}) {
     platteLoeschen(UNTERWEGS_MAPPE_KEY);
     return { mappe: null, grund: "anderes_konto" };
   }
-  if (txt(m.tag) !== tagVon(jetzt)) {
+  if (txt(m.tag) !== tagVon(jetzt) && !nachtschichtLaeuft(m, jetzt)) {
     platteLoeschen(UNTERWEGS_MAPPE_KEY);
     return { mappe: null, grund: "anderer_tag" };
   }

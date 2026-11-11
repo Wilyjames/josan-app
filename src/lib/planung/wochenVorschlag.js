@@ -29,7 +29,7 @@
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js";
 import { ruheFuerAnfrage } from "../assistent/faktenraum.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
-import { dayDate, isoDay } from "../dates.js";
+import { dayDate, isoDay } from "../dates.js"; import { markenVon } from "../tagMarken.js";
 import { clean, splitUhrzeit, namensSchluessel } from "../format.js";
 import { maByName, netMinutes } from "../lohn.js";
 
@@ -45,7 +45,7 @@ export const ALTERNATIVEN = 3;
 export const tagAktiv = (b, d) => {
   const D = (b && b.days && b.days[d]) || {};
   if (clean(D.status) === STORNIERT) return false;
-  return !!(clean(D.uhrzeit) || clean(D.kunde) || clean(D.anr) || (b.titles && clean(b.titles[d])));
+  return !!(clean(D.uhrzeit) || clean(D.kunde) || clean(D.anr) || (b.titles && clean(b.titles[d])) || markenVon(D).geplant);   // revue 11.11 (l-revue-d W1) : la marque « geplant » (jour activé ou dupliqué sans ses infos) est une Schicht pour le Wochenplan — elle l'est aussi pour l'assistant
 };
 
 /**

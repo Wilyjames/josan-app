@@ -71,7 +71,7 @@ export const anmeldeFehlerText = (error) => {
   //  un mot de passe faux : elle frappe les 69 d'un coup, et l'accusation
   //  envoie chacun retaper ce qui n'a jamais été faux — pendant que la vraie
   //  panne n'est signalée par personne. Même famille que les n°57 et n°165.
-  if (st === 402 || /restricted|quota|exceed_egress|spend cap/i.test(wortlaut))
+  if (st === 402 || st >= 500 || /restricted|quota|exceed_egress|spend cap/i.test(wortlaut))   // revue 11.11 (l-revue-d S1) : un 5xx du service d'authentification (« Database error querying schema ») n'est pas un mot de passe faux non plus — même phrase, déjà traduite
     // 03.09.2026 — WILFRID TRANCHE (Q24) : la phrase qui frappe les 69 d'un coup
     // est celle qu'il faut le moins laisser en allemand — elle entre dans tt().
     return tt("Der Dienst ist vorübergehend gesperrt — das liegt NICHT an deinem Passwort. Erneutes Eingeben hilft nicht; bitte den Betreiber informieren.");
