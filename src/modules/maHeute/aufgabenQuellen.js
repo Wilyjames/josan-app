@@ -11,7 +11,7 @@ import { fgOffen, verfuegbarkeitOffen } from "./logic.js";
 import { useKraftstoff } from "../kraftstoff/hooks.js";
 import { tankUebersicht, anfrageTitel } from "../kraftstoff/tankHeld.js";
 import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
-import { isoDay } from "../../lib/dates.js";
+import { isoDay, berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { anforderungenRepository, fuerDichGruppiert } from "../anforderungen/anforderungen.js";
 import { fuerDichAnsicht } from "../anforderungen/fuerDichAnsicht.js";
@@ -26,7 +26,7 @@ const EINWEISUNG_ART = { einweisung_sas: "SAS", einweisung_flapo: "FLAPO" };
 
 /** « Di., 10.11. » : le jour court de la palette (jamais l'ISO). */
 export function tagKurz(iso) {
-  const d = new Date(`${String(iso || "").slice(0, 10)}T12:00:00`);
+  const roh = String(iso || ""); const d = new Date(`${(roh.length > 10 && berlinTag(roh)) || roh.slice(0, 10)}T12:00:00`);   // H2 : un instant se lit au jour de Berlin, pas d'UTC
   if (Number.isNaN(d.getTime())) return String(iso || "");
   return `${d.toLocaleDateString("de-DE", { weekday: "short" }).replace(/\.?$/, ".")}, ${d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }).replace(/\.?$/, ".")}`;
 }
@@ -98,7 +98,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     const vorne = basis.filter((z) => z && z.id === "unterschreiben");
     const hinten = basis.filter((z) => z && z.id !== "unterschreiben");
     const L = [...vorne]; let done = basisErledigt;
-    const vorBeginn = (s) => { const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
+    const vorBeginn = (s) => { if (s.vortag) return false; const m = /^(\d{1,2}):(\d{2})/.exec(s.von || ""); return m ? zeit.getHours() * 60 + zeit.getMinutes() < +m[1] * 60 + +m[2] : true; };
     const schicht = [], einweisungen = [];
     for (const ms of (mappe && Array.isArray(mappe.schichten) ? mappe.schichten : [])) {
       const e = ms && ms.einweisung && ms.einweisung.einweisung;
@@ -148,7 +148,7 @@ export function useHeuteAufgaben({ basis = [], basisErledigt = 0, basisGelesen =
     // comme FgVorschlaege qui préremplit abfahrtZeit par abfahrtEmpfohlen ; FIX-HEUTE A 18:02Z).
     if (fg.length) L.push({ id: "fg", g: 1, ic: "auto", ton: "gelb", verb: "Fahrgemeinschaft: Ich komme?", zahl: fg.length > 1 ? fg.length : null,
       sub: [tagKurz(fg[0].datum), fg[0].fahrer && fg[0].fahrer.name ? `${fg[0].fahrer.name} ${tt("fährt")}` : null, (fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen) ? `${tt("Abfahrt")} ${fg[0].abfahrtZeit || fg[0].abfahrtEmpfohlen}` : null].filter(Boolean).join(" · "),
-      due: "bis heute Abend", heute: true, tuer: onProfil ? () => onProfil("mitarbeiter-fahrgemeinschaft") : null });
+      ...(String(fg[0].datum || "").slice(0, 10) > berlinTagPlus(isoDay(zeit), 1) ? { due: `${tt("bis")} ${tagKurz(berlinTagPlus(String(fg[0].datum).slice(0, 10), -1))}`, heute: false } : { due: "bis heute Abend", heute: true }), tuer: onProfil ? () => onProfil("mitarbeiter-fahrgemeinschaft") : null });
     L.push(...hinten.filter((z) => (z.g ?? 1) === 0));
     const tank = tankUebersicht({ anfragen: kf.anfragen, jetzt: zeit });
     if (tank.fehlt.length) {

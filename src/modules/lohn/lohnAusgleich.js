@@ -41,7 +41,7 @@
 //  Magazin noch Netz ; die Spur im Verlauf schreibt MonatsAbschluss.jsx beim Wieder-Schließen.
 // ============================================================
 import { geldLinie } from "../../lib/lohn.js";
-import { namensSchluessel } from "../../lib/format.js";
+import { namensSchluessel } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";
 import { bereitsAusgezahltAus } from "../abschluss/logic.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -105,7 +105,7 @@ function vorMonatsende(monat, erstelltAm) {
   const m = /^(\d{4})-(\d{2})$/.exec(String(monat || ""));
   if (!m || !erstelltAm) return false;
   const naechster = Number(m[2]) === 12 ? `${+m[1] + 1}-01` : `${m[1]}-${String(+m[2] + 1).padStart(2, "0")}`;
-  return String(erstelltAm).slice(0, 7) < naechster;
+  return (berlinTag(erstelltAm) || String(erstelltAm)).slice(0, 7) < naechster;   // Z6 (c-lohn1, 11.11) : le jour de Berlin, pas d'UTC
 }
 
 /** DER AUSGLEICH. `monat` : der wieder geöffnete Monat M ; `abschluss` : sein Eintrag (state:monatsabschluss) ;

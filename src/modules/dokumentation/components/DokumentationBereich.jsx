@@ -42,7 +42,7 @@ import {
   LEER_TEXT,
 } from "../logic.js";
 import { dokumentationRepository, hatBuch } from "../repository.js";
-import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel, OHNE_NETZ_TEXT } from "../logic.js";
+import { ausgabeFreigegeben, vorschauSchluessel, AUSGABE_SPERRE_TEXT, berlinTagVon, letzteAnfrage, abschnittSchluessel, OHNE_NETZ_TEXT } from "../logic.js"; import { mitNetzWache } from "../netzWache.js";
 import { SCHWELLEN } from "../regeln.js";
 import { hatRecht } from "../../../lib/rechte.js";
 
@@ -111,7 +111,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     if (!gewaehlt) return; if (typeof navigator !== "undefined" && navigator.onLine === false) { zuruecksetzen(); sagen(OHNE_NETZ_TEXT, "warn"); return; }   // rev-dokumentation 14 (parcours 088-1) : hors ligne, aucune pièce — elle « belegt » ce qui n'a pas été lu
     setBusy("vorschau"); const meinLauf = lauf.vorschau.neu();
     try {
-      const r = await dokumentationRepository.zusammenstellen(gemeinsam());
+      const r = await mitNetzWache(() => dokumentationRepository.zusammenstellen(gemeinsam()));   // P038-3 (11.11) : le réseau tombe PENDANT la lecture → refus dit, boutons rendus (netzWache.js)
       // Wortlaut 191 : le document ENTIER (le même objet que le PDF) est montré,
       // et sa clé dit pour quel choix ; télécharger et envoyer s'ouvrent après.
       if (lauf.vorschau.gilt(meinLauf)) setVorschau({   // rev-dokumentation 3 : la réponse d'un choix quitté ne s'affiche plus
@@ -374,9 +374,9 @@ export default function DokumentationBereich({ drole = "", akteur = "",
               <b className="kf-item-t">📘 {tt(vorschau.abteilung)} · {vorschau.zeitraum}</b>
               <span className="grow" />
               <span className={"kf-chip " + (vorschau.stand === "endgueltig" ? "gruen" : "grau")}>{vorschau.stand === "endgueltig" ? tt("endgültig") : tt("vorläufig")}</span>
-              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.auffaelligkeiten ? "orange" : "grau")}>{vorschau.auffaelligkeiten} {tt("Auffälligkeiten")}</span>}
-              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.offen ? "blau" : "grau")}>{vorschau.offen} {tt("offene Posten")}</span>}
-              {vorschau.anlagen.length > 0 && <span className="kf-chip grau">{vorschau.anlagen.length} {tt("Belege")}</span>}
+              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.auffaelligkeiten ? "orange" : "grau")}>{tt("Auffälligkeiten")}: {vorschau.auffaelligkeiten}</span>}
+              {vorschau.hatBuch && <span className={"kf-chip " + (vorschau.offen ? "blau" : "grau")}>{tt("Offene Posten")}: {vorschau.offen}</span>}
+              {vorschau.anlagen.length > 0 && <span className="kf-chip grau">{tt("Belege")}: {vorschau.anlagen.length}</span>}
               {mitVerlauf && <span className={"kf-chip " + (vorschau.vorgaenge ? "blau" : "grau")}>
                 {vorschau.vorgaenge} {tt("Vorgänge im Verlauf")}</span>}
               {vorschau.ausArchiv > 0 && mitVerlauf &&

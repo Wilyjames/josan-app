@@ -25,6 +25,16 @@ beforeEach(() => {
   _resetDemo && _resetDemo();
 });
 
+// 11.11.2026 · P065-G1 — `antragBearbeiten` retire maintenant la cloche « Neuer …-Antrag » à la décision. Ces bancs
+// mesurent le BALAYAGE d'une cloche restée après un fait réglé : ils vérifient d'abord que la décision l'a retirée,
+// puis la reposent telle qu'un ancien poste (ou un retrait tombé) l'aurait laissée.
+async function glockeBleibtLiegen(a, who = { art: "dispo", drole: "verwaltung" }) {
+  expect((await notificationsRepository.list(who)).some((n) => n.id === "antrag:" + a.id), "la décision a retiré sa cloche").toBe(false);
+  await notificationsRepository.sende({ id: "antrag:" + a.id, an: "dispo:" + who.drole, typ: "antrag_neu", prioritaet: "wichtig",
+    titel: "Neuer Schichttausch-Antrag", text: a.name || "", ziel: { view: "antr" } });
+  expect((await notificationsRepository.list(who)).some((n) => n.id === "antrag:" + a.id), "la cloche restée est là").toBe(true);
+}
+
 describe("§11.1 · lire l'identifiant d'une cloche", () => {
   it("le préfixe dit la famille, le reste dit l'objet", () => {
     expect(zerlege("antrag:a1")).toEqual({ praefix: "antrag", refId: "a1" });
@@ -62,6 +72,7 @@ describe("§11.1 · ce que le balayage retire, et ce qu'il laisse", () => {
       id: a.id, mitarbeiterId: "m2", antwort: "ja" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", bearbeitetVon: "Verwaltung" });
+    await glockeBleibtLiegen(a);   // 11.11.2026 (P065-G1) : la décision retire désormais SA cloche — le balayage garde son sujet : une cloche restée (ancien poste, retrait tombé)
     const res = await aufraeumenAusfuehren(await notificationsRepository.list(WHO));
     expect(res.entfernt.map((x) => x.id)).toContain("antrag:" + a.id);
     expect((await notificationsRepository.list(WHO)).some((n) => n.id === "antrag:" + a.id)).toBe(false);
