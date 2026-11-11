@@ -229,3 +229,4 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - chef-train : revue-b 14-16 exclu du 32b → train 33 (avec régénération des 3 registres).
 - Ouverte : A.l-perf session_016ocQJYDfscJ7ppLX86k6am (opus-5), prompts-1111/p-perf.txt, périmètre réduit.
 - Actives : revue-b (lot 18 @fa1a4461ff), q-waechter, perf. File après perf : vide (f47-f94 attend rev-fuhrpark).
+- 17:43Z : q-waechter lot 2 bancs datés relu/relayé à A (chef-train l a). f19 3 → train 33. perf C1 poussé @402e01dfec. revue-b lot 18 @fa1a4461ff.
