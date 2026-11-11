@@ -1961,7 +1961,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     // elle, la réparation ne saurait pas distinguer ce que NOUS avons changé
     // de ce qui traînait déjà (module `lib/projektionen.js`).
     spiegelSchreiben("state:conf",n,{vorher:alt,anwenden:confAnwenden});};
-  const setWaState=(v)=>{const n=frischerWert(frisch,"waState",v);setWaStateS(n);spiegelSchreiben("state:wa",n);};
+  const frischRejouer=(key,feld,v,setS,fb)=>{const n=frischerWert(frisch,feld,v);setS(n);if(typeof v!=="function")return spiegelSchreiben(key,n);let gezeigt=n;const zeigen=(w)=>{if(w!==gezeigt&&frisch.current&&frisch.current[feld]===gezeigt){frisch.current[feld]=w;setS(w);gezeigt=w;}};return(async()=>{let wert=n;for(let i=0;i<3;i++){try{await sSet(key,wert);zeigen(wert);return true;}catch(e){if(!istKollision(e))break;try{schreibMarkeVergessen(key);wert=v((await sGet(key,fb))||fb);}catch{break;}}}const ok=await spiegelSchreiben(key,wert);if(ok)zeigen(wert);return ok;})();};const setWaState=(v)=>frischRejouer("state:wa","waState",v,setWaStateS,{});   // PR-dispo-c-07 · PR-dispo-c-14 (11.11) : une FONCTION est rejouée sur la clé relue après collision (3 essais, Wortlaut cl. 127 §14.3) ; le toast seulement au dernier refus ; une valeur garde l'ancien chemin
   const setMsgs=(v)=>{const n=frischerWert(frisch,"msgs",v);setMsgsS(n);if(typeof v!=="function")return spiegelSchreiben("state:msgs",n);let gezeigt=n;const zeigen=(w)=>{if(w!==gezeigt&&frisch.current&&frisch.current.msgs===gezeigt){frisch.current.msgs=w;setMsgsS(w);gezeigt=w;}};return(async()=>{let wert=n;for(let i=0;i<3;i++){try{await sSet("state:msgs",wert);zeigen(wert);return true;}catch(e){if(!istKollision(e))break;try{schreibMarkeVergessen("state:msgs");wert=v((await sGet("state:msgs",[]))||[]);}catch{break;}}}const ok=await spiegelSchreiben("state:msgs",wert);if(ok)zeigen(wert);return ok;})();};   // W1-f : le verdict remonte (Plan senden) · PR-dispo-c-07 (11.11) : une FONCTION est rejouée sur state:msgs relu après collision (3 essais, Wortlaut cl. 127 §14.3) ; le toast seulement au dernier refus
   const setLohn=(v)=>{const n=frischerWert(frisch,"lohn",v);setLohnS(n);spiegelSchreiben("state:lohn",n);};
   // n°278 : depuis que le Baustellen-Postfach lit les recettes saisies à la
@@ -13021,7 +13021,7 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
   const[kopiertHinweis,setKopiertHinweis]=useState(null); // { fuer, text }
-  const gesendet=()=>setWaState({...waState,[curKey]:new Date().toISOString()});
+  const gesendet=()=>setWaState(p=>({...(p||{}),[curKey]:new Date().toISOString()}));   // PR-dispo-c-14 (11.11) : une FONCTION — rejouée sur state:wa relu si un autre Disponent a marqué un autre Mitarbeiter au même instant
   const amTelefon=()=>typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
   // le chat du BON numéro, sans texte : ce qui part est collé (Strg+V)
   const chatOeffnen=()=>window.open(waLink(curTel,""),"_blank","noopener");
