@@ -133,3 +133,7 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 2. Relire et pousser vers A les 3 RENDU du §3 non relus (outil : tête, devant/derrière, merge-tree, fichiers ⊂ possédés).
 3. Ordre de réouverture proposé (3 fenêtres à la fois) : A.l-supakv (BLOQUANT 046-1), A.l-storage (3 fautes hors ligne en priorité haute), A.l-revue-a (BLOQUANT PR-ma-c-01 + RENDU du lot 1) ; puis A.l-woche (rouge à lever), A.l-p030 (build + RENDU), A.l-revue-c (build + RENDU + interrupteurs) ; puis f12, revue-d, f19, f47, revue-b, perf.
 4. Aucune chaîne de battement n'est ouverte chez l'ancien chef (la dernière a tiré à 04:10Z et n'a pas été reprogrammée).
+
+## 9. Arrivé après la relève (08:42Z)
+
+- **A.l-revue-d** a écrit un RENDU (bus 20261111T084141Z-A_l-revue-d-A_chef-lib-vmoc), NON relu, NON poussé vers A : a/l-revue-d-1111 @8d5c57f876, 14 commits sur la candidate ; dit : merge-tree propre, bancs 0, build 0, aucune migration. Lot 1 = part D de rev-lib (P001-5 dedans ; K7 derrière l'interrupteur AUS `vertrag_komma`, fiche docs/schalter/vertrag-komma.md). Lot 2 = revue : file « verlauf:offen » jamais rejouée (complète P084-05), Mappe de nuit hors ligne, 5xx à la connexion, planung, treffpunkt, F22b. À router par le chef : D-1 (schreibfile + planung.js → A.l-f19 + App.jsx → A.u-app2) et D-2 (clause 528). S-INDEX-19 refusée avec raison. Elle dit « je continue » : elle n'a pas encore lu l'ordre de sauvegarde.
