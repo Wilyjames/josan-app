@@ -63,6 +63,10 @@ export const funktionenGlockeId = (maId) => `funktionen-bestaetigt:${clean(maId)
 /** La ligne d'un homme dans la fiche, par IDENTIFIANT et jamais par nom :
  *  deux homonymes existent, et écrire sur le premier serait le défaut
  *  n°152 remis en place. */
+/** r29b, 11.11.2026 — `sSet` rend `false` quand le serveur refuse la fiche
+ *  (403, collision n°428) : la porte le dit, comme `mitarbeiterAnlegen`. */
+const ABGELEHNT = "Funktionen nicht gespeichert — der Server hat die Änderung abgelehnt. Bitte neu laden und erneut versuchen.";
+
 const zeileIndex = (liste, maId) =>
   (Array.isArray(liste) ? liste : []).findIndex((m) => m && clean(m.id) === clean(maId));
 
@@ -126,7 +130,7 @@ const _funktionenRepositoryRoh = {
 
     const mitarbeiter = liste.map((m, k) => (k === i ? { ...m, funktionen: neu } : m));
     const sdNeu = { ...(blob || {}), mitarbeiter };
-    await sSet(STAMMDATEN_KEY, sdNeu);
+    if ((await sSet(STAMMDATEN_KEY, sdNeu)) === false) throw new Error(ABGELEHNT);   // r29b : fiche refusée par le serveur → ni Zuordnung, ni Verlauf, ni cloche
 
     // LA ZUORDNUNG REMISE EN PHASE — cascade, même domaine, droit déjà jugé.
     // Sans elle, `funktionenVon` continuerait de rendre l'ancienne liste et
@@ -197,7 +201,7 @@ const _funktionenRepositoryRoh = {
 
     const mitarbeiter = liste.map((m, k) => (k === i ? { ...m, funktionen: neu } : m));
     const sdNeu = { ...(blob || {}), mitarbeiter };
-    await sSet(STAMMDATEN_KEY, sdNeu);
+    if ((await sSet(STAMMDATEN_KEY, sdNeu)) === false) throw new Error(ABGELEHNT);   // r29b : fiche refusée par le serveur → ni Zuordnung, ni Verlauf, ni cloche
 
     // BUGS-947 · S203-4 — même rapport sur le chemin de RETOUR : une
     // classification retirée que la Zuordnung n'a pas suivie laisse l'homme
