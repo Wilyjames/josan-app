@@ -26,34 +26,6 @@
       "koerper:verlauf_anhaengen(p_eintraege jsonb)",
       "koerper:verlauf_uebernahme_aus_kv(p_anwenden boolean)"
     ],
-    "20261110112000": [
-      "koerper:ma_voraussetzung_offen(p_ma uuid)"
-    ],
-    "20261110120000": [
-      "funktion:app_state_eigen_schreiben_zeile(p_key text, p_wert text, p_version bigint, p_basis text)",
-      "funktion:app_state_eigen_zeile_an(p_key text)",
-      "koerper:app_state_eigen_schreiben_zeile(p_key text, p_wert text, p_version bigint, p_basis text)",
-      "koerper:app_state_eigen_zeile_an(p_key text)"
-    ],
-    "20261110121000": [
-      "constraint:lohn_klaerung_nummern.lohn_klaerung_nummern_fall_id_check",
-      "constraint:lohn_klaerung_nummern.lohn_klaerung_nummern_lauf_check",
-      "constraint:lohn_klaerung_nummern.lohn_klaerung_nummern_monat_check",
-      "constraint:lohn_klaerung_nummern.lohn_klaerung_nummern_monat_lauf_key",
-      "constraint:lohn_klaerung_nummern.lohn_klaerung_nummern_pkey",
-      "funktion:lohn_klaerung_nummer_vergeben(p_fall_id text, p_monat text)",
-      "index:lohn_klaerung_nummern_monat_lauf_key",
-      "index:lohn_klaerung_nummern_pkey",
-      "koerper:lohn_klaerung_nummer_vergeben(p_fall_id text, p_monat text)",
-      "recht:lohn_klaerung_nummern anon",
-      "recht:lohn_klaerung_nummern authenticated",
-      "recht:lohn_klaerung_nummern service_role",
-      "spalte:lohn_klaerung_nummern.angelegt",
-      "spalte:lohn_klaerung_nummern.fall_id",
-      "spalte:lohn_klaerung_nummern.lauf",
-      "spalte:lohn_klaerung_nummern.monat",
-      "tabelle:lohn_klaerung_nummern"
-    ],
     "20261111304000": [
       "funktion:verlauf_details_maske(p_aktion text, p_payload jsonb, p_euro boolean)",
       "funktion:verlauf_korrigierte_aktion(p_aktion text, p_payload jsonb)",
