@@ -196,6 +196,11 @@ async function lauf(drole, geraet, browser) {
   // Démarrage : ce qui est chargé avant le premier écran (le « pour rien » se lit ici).
   aus.start = { statisch_n: statisch.length, statisch_kb_gz: Math.round(statisch.reduce((a, x) => a + x.b, 0) / 1024), statisch_kb_roh: Math.round(statisch.reduce((a, x) => a + x.roh, 0) / 1024),
     chunks: statisch.filter((x) => /\.js$/.test(x.k)).map((x) => `${x.k.replace(/^assets\//, "")}:${Math.round(x.roh / 1024)}`),
+    // avant « utilisable » (le démarrage vrai) / après (travail de fond : planFolger, préchargement au repos à 8 s)
+    vor_bedienbar_n: statisch.filter((x) => x.s <= ev.bedienbar).length, vor_bedienbar_kb_gz: Math.round(statisch.filter((x) => x.s <= ev.bedienbar).reduce((a, x) => a + x.b, 0) / 1024), vor_bedienbar_kb_roh: Math.round(statisch.filter((x) => x.s <= ev.bedienbar).reduce((a, x) => a + x.roh, 0) / 1024),
+chunks_vor_bedienbar: statisch.filter((x) => x.s <= ev.bedienbar && /\.js$/.test(x.k)).map((x) => `${x.k.replace(/^assets\//, "")}:${Math.round(x.roh / 1024)}`),
+    chunks_nach_bedienbar: statisch.filter((x) => x.s > ev.bedienbar && /\.js$/.test(x.k)).map((x) => `${x.k.replace(/^assets\//, "")}:${Math.round(x.roh / 1024)}@${x.s - ev.bedienbar}ms`),
+    req_vor_bedienbar_n: reqs.filter((x) => x.s <= ev.bedienbar).length, req_vor_bedienbar_kb_roh: Math.round(reqs.filter((x) => x.s <= ev.bedienbar).reduce((a, x) => a + x.roh, 0) / 1024),
     req_n: reqs.length, req_kb_roh: Math.round(reqs.reduce((a, x) => a + x.roh, 0) / 1024), req_kb_gz: Math.round(reqs.reduce((a, x) => a + x.b, 0) / 1024),
     req_top: [...reqs].sort((a, b) => b.roh - a.roh).slice(0, 8).map((x) => `${x.m} ${x.k} ${Math.round(x.roh / 1024)}KB`),
     commits: await page.evaluate(() => window.__commits), lt_n: (await page.evaluate(() => window.__lt)).length,
