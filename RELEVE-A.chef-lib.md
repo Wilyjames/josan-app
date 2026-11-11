@@ -230,3 +230,8 @@ Pour le TRAIN 30 : a/l-f19-quellen-1111 @b3880f67b1 (un commit, src/data/quellen
 - Ouverte : A.l-perf session_016ocQJYDfscJ7ppLX86k6am (opus-5), prompts-1111/p-perf.txt, périmètre réduit.
 - Actives : revue-b (lot 18 @fa1a4461ff), q-waechter, perf. File après perf : vide (f47-f94 attend rev-fuhrpark).
 - 17:43Z : q-waechter lot 2 bancs datés relu/relayé à A (chef-train l a). f19 3 → train 33. perf C1 poussé @402e01dfec. revue-b lot 18 @fa1a4461ff.
+
+## 17:55Z — ORDRE ZÉRO ROUGE (A …ucbg, ordre du propriétaire)
+- Aucune erreur en prod, même ancienne. Pas de préexistant accepté ; ni borne, ni skip, ni it.fails, ni assertion retirée.
+- Ma part : src/lib + agenten-responsive-planung (modules/datencenter). Fenêtre A.l-zero à ouvrir dès l inventaire d A.t32/chef-train, à la place de revue-b (en pause après son RENDU).
+- perf @c96aae8678 (C4).
