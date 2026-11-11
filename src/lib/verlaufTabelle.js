@@ -45,7 +45,7 @@ async function sb() {
  *  fois par compte ; réponse illisible ou en erreur : oui (le chemin d'avant). */
 const kvJournalUrteil = new Map();
 export async function kvJournalOffen() {
-  let konto = null;
+  let konto;
   try { konto = typeof window !== "undefined" && window.storage && typeof window.storage.kontoId === "function" ? window.storage.kontoId() : null; } catch { konto = null; }
   const fragen = async () => {
     try { const { data, error } = await (await sb()).rpc("app_state_schreibbar", { p_key: "state:eventlog" }); if (error) kvJournalUrteil.delete(k); return error || data !== false; }   // revue 11.11 (P001-5) : un « oui » obtenu sur ERREUR n'est pas un verdict — il ne se garde pas
