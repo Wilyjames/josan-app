@@ -29,6 +29,7 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 - (e) RPC sans verrou : `eventlog_kv_anfuegen` / `_tranche_anhaengen` verrouillent par `eventlog_kv_liste(…, true)` et dédoublonnent par `id` ; les `dispo_nachricht_*` passent par `_dispo_nachrichten_lesen` (`for update`) ; `kv_eintraege_setzen`, `app_state_eigen_schreiben`, `plan_woche_schreiben_zeile` verrouillent la ligne.
 - (c) Double envoi sur `app_state` : rattrapé par le CAS (2e envoi = 0 ligne) ou par la fusion de la part (`unveraendert`).
 - (f) `app_state_signal` : RLS de lecture `app_state_lesbar(key) OR app_state_hat_eigen(key)`, aucune valeur dans la ligne. `role_permissions` : lisible par tout compte connecté, comme par REST. Pas de fuite par le canal.
+- (c) Plan, todos, corbeille : l'idempotence tient par contrainte unique — `schichten` (source_key ; woche_id, block_index, wochentag), `zuweisungen` (schicht_id, mitarbeiter_id), `plan_wochen` (tag), `plan_bloecke`, `schicht_zeilen`, `todos` (kv_id, vorschlag_key), `papierkorb` (`papierkorb_einmal_idx`). Aucune RPC ouverte à `authenticated` n'insère dans ces tables en direct.
 
 ## Migrations (plage 20261111426000–426999)
 - `20261111426000_s_rt_app_state_stempel_server.sql` — rejouable, n'agit que si l'interrupteur est allumé. **Ajoute 1 déclencheur à `app_state` : 72 → 73.**
@@ -58,4 +59,5 @@ Méthode : base PGlite locale (742 migrations + seed), catalogue lu par requête
 ## POINT D'ARRÊT
 Wagon 1 rendu au chef par le bus (message 20261111T040912Z-…-r9dt), tête f90ddedbc3 puis ce commit (rapport seul).
 Fait depuis : tables en lignes et miroirs relus (S-RT-06, S-RT-07).
-Reste : RPC d'insertion hors domaines voisins (todos, koordination, papierkorb, plan : `zuweisungen` 12 déclencheurs, `schichten` 10) à rejouer en double appel ; réponses de A aux 3 comptages ; à chaque « TRAIN n en prod » : merge de la tête puis rejeu du banc. Pas fini.
+Plan, todos, corbeille relus : idempotents par contrainte unique.
+Reste : VERDICT du wagon 1 ; réponses de A aux 3 comptages ; à chaque « TRAIN n en prod » : merge de la tête puis rejeu du banc. Pas fini.
