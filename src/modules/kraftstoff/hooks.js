@@ -16,7 +16,7 @@ import { kraftstoffRepository } from "./repository.js";
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
-import { sGet } from "../../lib/storage.js";
+import { sGet, DEMO } from "../../lib/storage.js"; import { wochenPrognose, zuLoesendeOrte, kmSchluessel } from "./wochenPrognose.js"; import { tankbelegAnforderungSchliessen } from "./anforderungSchliessen.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
 // Clauses 416 et 419 : l estimation de la semaine lit la matrice des
@@ -65,7 +65,7 @@ export function useKraftstoff(me) {
       },
       belegEinreichen: async (args, opt) => {   // R3.4 : même contrat que `einreichen`
         const r = await kraftstoffRepository.belegEinreichen({ ...args, maId, geschrieben: mitRelesen(opt, refresh).geschrieben });
-        refresh();
+        refresh(); void tankbelegAnforderungSchliessen({ ergebnis: r, transaktionId: args && args.transaktionId });   // décision n° 15 : interrupteur AUS par défaut, best-effort, jamais attendu
         return r;
       },
       // 06.09.2026 · K029 — DÉCISION n°11, ② LA CLOCHE AU FUHRPARK. L'écran
@@ -411,14 +411,12 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       liste,
       offen: liste.filter((l) => l.status === "vorgeschlagen"),
       bestaetigen: async (args) => {
-        const r = await kraftstoffRepository.lohnabzugBestaetigen({ bearbeiter, ...args });
-        refresh();
-        return r;
+        // P053-4 : un refus (« bereits bearbeitet ») relit aussi la liste — sinon l'onglet périmé garde ses boutons.
+        try { return await kraftstoffRepository.lohnabzugBestaetigen({ bearbeiter, ...args }); } finally { refresh(); }
       },
       ablehnen: async (args) => {
-        const r = await kraftstoffRepository.lohnabzugAblehnen({ bearbeiter, ...args });
-        refresh();
-        return r;
+        // P053-4 : un refus (« bereits bearbeitet ») relit aussi la liste — sinon l'onglet périmé garde ses boutons.
+        try { return await kraftstoffRepository.lohnabzugAblehnen({ bearbeiter, ...args }); } finally { refresh(); }
       },
       // 04.09.2026 — LA PORTE DE RETOUR DE L'ARGENT RETENU (rang 1 de l'audit).
       // Le bouton vit dans l'écran de la Lohnbuchhaltung (module `lohn`) ; la
@@ -426,11 +424,106 @@ export function useLohnabzuege({ monat = null, bearbeiter, rolle = null } = {}) 
       // vivent ici, prêts à être appelés en une ligne.
       bestaetigt: liste.filter((l) => l.status === "bestaetigt"),
       stornieren: async (args) => {
-        const r = await kraftstoffRepository.lohnabzugStornieren({ bearbeiter, rolle, ...args });
-        refresh();
-        return r;
+        // P053-4 : un refus (« bereits bearbeitet ») relit aussi la liste — sinon l'onglet périmé garde ses boutons.
+        try { return await kraftstoffRepository.lohnabzugStornieren({ bearbeiter, rolle, ...args }); } finally { refresh(); }
       },
       refresh,
     };
   }, [q.data, q.isLoading, bearbeiter, rolle]);
+}
+
+// ============================================================
+//  HOTFIX-FLOTTE K-PROGNOSE (11.11.2026) — la Wochenprognose et le livre
+//  de la semaine. Les liens de carte des Treffpunkte se résolvent ICI
+//  (kartenlink → point → adresse), les distances hors matrice aussi
+//  (geo.distanceKm) ; la logique pure ne voit que des résultats. En démo,
+//  AUCUN appel externe (V-13) : les liens restent non résolus, le repli
+//  « basis / geschätzt » le dit. Un échec réseau ne bloque rien.
+// ============================================================
+export const WOCHEN_BUCH_QK = ["kraftstoff", "wochenBuch"];
+const KEIN_LINK = Object.freeze({});
+
+export function useWochenBuch({ enabled = true } = {}) {
+  return useQuery({ queryKey: WOCHEN_BUCH_QK, queryFn: () => kraftstoffRepository.wochenBuch(), enabled: !!enabled });
+}
+
+/** Chaque (semaine, bloc, jour) qui porte un trajet : son lieu par LA fonction
+ *  centrale `baustellenOrt` (src/lib/baustellenOrt.js). En démo, aucun chemin
+ *  réseau n'est passé : un Treffpunkt en texte se lit, un lien reste
+ *  « ohne_wege » et le repli (base, puis geschätzt) le dit. */
+async function orteAufloesen(ziele) {
+  const out = {};
+  if (!ziele.length) return out;
+  const { baustellenOrt } = await import("../../lib/baustellenOrt.js");
+  let deps = {};
+  if (!DEMO) {
+    const [geo, kl] = await Promise.all([import("../../lib/geo.js"), import("../../lib/kartenlink.js")]);
+    deps = { adresseAusPunkt: geo.adresseAusPunkt, kurzLinkPunkt: kl.kurzLinkPunkt };
+  }
+  for (const z of ziele) {
+    try { out[z.schluessel] = await baustellenOrt(z.block, z.tag, deps); } catch { /* repli local */ }
+  }
+  return out;
+}
+
+async function distanzenErgaenzen(paare) {
+  const out = {};
+  if (DEMO || !paare.length) return out;
+  const geo = await import("../../lib/geo.js");
+  for (const [von, nach] of paare) {
+    try { const km = await geo.distanceKm(von, nach); if (+km > 0) out[kmSchluessel(von, nach)] = +km; } catch { /* nicht berechnet */ }
+  }
+  return out;
+}
+
+function prognosenRechnen(b, zusatzKm) {
+  const out = {};
+  for (const week of b.liste) out[week.tag] = wochenPrognose({ week, mitarbeiter: b.mitarbeiter, unterkuenfte: b.unterkuenfte,
+    matrix: b.matrix || {}, zusatzKm, fahrzeuge: b.fahrzeuge, preisEurL: b.preisEurL, wegToleranzProzent: b.wegToleranzProzent, orte: b.orte });
+  return out;
+}
+
+/** Les prévisions de PLUSIEURS semaines du plan (Treffpunkt résolu) — une
+ *  seule lecture des sources, une seule résolution des liens. Rend
+ *  `{ prognosen: { [weekTag]: prognose } | null, laedt, regeln, fehler }`. */
+export function useWochenPrognosen({ weeks = [], mitarbeiter = [], preisEurL = null, enabled = true } = {}) {
+  const liste = useMemo(() => (weeks || []).filter(Boolean), [weeks]);
+  const an = !!enabled && liste.length > 0;
+  const fz = useFahrzeuge();
+  const distQ = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen(), enabled: an });
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: an });
+  const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln(), enabled: !!enabled });
+  const ziele = useMemo(() => liste.flatMap((w) => zuLoesendeOrte(w)), [liste]);
+  const zielSig = useMemo(() => ziele.map((z) => z.sig).sort(), [ziele]);
+  const linkQ = useQuery({ queryKey: ["kraftstoff", "baustellenOrte", zielSig], queryFn: () => orteAufloesen(ziele),
+    enabled: an, staleTime: 6 * 3600 * 1000, retry: false });
+  const ukFertig = ukQ.isSuccess || ukQ.isError;
+  const basisBereit = an && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && (linkQ.isSuccess || linkQ.isError);
+  const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
+  const orte = linkQ.data || null;
+  const wegToleranzProzent = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
+  const basis = useMemo(() => ({ liste, mitarbeiter, unterkuenfte, matrix: distQ.data, fahrzeuge: fz.fahrzeuge, preisEurL, wegToleranzProzent, orte }),
+  [liste, mitarbeiter, unterkuenfte, distQ.data, fz.fahrzeuge, preisEurL, wegToleranzProzent, orte]);
+  const fehlendePaare = useMemo(() => {
+    if (!basisBereit) return [];
+    const s = new Map();
+    for (const p of Object.values(prognosenRechnen(basis, KEIN_LINK)))
+      for (const f of p.fahrten) if ((f.geschaetzt || f.km == null) && f.ort.quelle !== "geschätzt" && clean(f.von) && clean(f.nach)) s.set(kmSchluessel(f.von, f.nach), [f.von, f.nach]);
+    return [...s.entries()].sort((x, y) => x[0].localeCompare(y[0])).map((e) => e[1]);
+  }, [basisBereit, basis]);
+  const kmQ = useQuery({ queryKey: ["kraftstoff", "prognoseKm", fehlendePaare], queryFn: () => distanzenErgaenzen(fehlendePaare),
+    enabled: basisBereit && fehlendePaare.length > 0, staleTime: 6 * 3600 * 1000, retry: false });
+  const kmFertig = !fehlendePaare.length || kmQ.isSuccess || kmQ.isError;
+  const prognosen = useMemo(() => (basisBereit && kmFertig ? prognosenRechnen(basis, kmQ.data || KEIN_LINK) : null),
+    [basisBereit, kmFertig, basis, kmQ.data]);
+  return { prognosen, laedt: an && !prognosen, regeln: regelnQ.data || null,
+    fehler: distQ.isError || regelnQ.isError || fz.fehler };
+}
+
+/** La prévision d'une semaine du plan, Treffpunkt résolu. */
+export function useWochenPrognose({ week = null, mitarbeiter = [], preisEurL = null, enabled = true } = {}) {
+  const weeks = useMemo(() => (week ? [week] : []), [week]);
+  const r = useWochenPrognosen({ weeks, mitarbeiter, preisEurL, enabled });
+  return { prognose: week && r.prognosen ? r.prognosen[week.tag] || null : null, laedt: r.laedt,
+    regeln: r.regeln, fehler: r.fehler };
 }
