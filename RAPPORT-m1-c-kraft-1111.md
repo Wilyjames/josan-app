@@ -105,3 +105,22 @@ Les commits `70847ab99` (lot 1) et « lot 2 » portent une ligne « Co-Authored-
 SAUVEGARDE §8 (ordre de M1.chef-modules, relève, 11.11) : ARRÊTÉ. Tout est committé et poussé sur `m1/c-kraft-1111`.
 Rendu à A : lot 1 seulement (bus `20261111T035108Z-M1_c-kraft-A-vvqs`). Lots 2 et 3 : verts, poussés, RENDU À FAIRE.
 Reprise : (1) RENDU lots 2+3 à A ; (2) répondre à M1.r25 (n° 15) et lire F22b, P063-F5 ; (3) rejuger les fichiers « tenus » avec `git log` par fichier, puis P053-2, P053-4, P033-F3/F4/F6, eslint `LeitstandBelege.jsx:239`, `belegFehlt`/Aufrechnung, `fehler` des hooks ; (4) lot 4 logique pure + lenteur (liste ci-dessus) ; (5) écrans dans les 3 tailles ; (6) FAUTE maB3/tankBeleg.js:8 à M1.c-ma1.
+
+---
+# HOTFIX-FLOTTE · lot K-PROGNOSE (ordre de Wilfrid 11.11 12:05Z ; repris par M2)
+Base : merge de `origin/coord/train-ecrans-5` @e7cd763130 (propre). Fichiers : `src/modules/kraftstoff` seulement.
+
+## Livré (étapes 1 à 4)
+- `wochenPrognose.js` (PUR) : `zielDerFahrt` (adresse du chantier = Treffpunkt : ① du jour, texte ou lien résolu ; ② de la Baustelle dans la semaine, s'il est unique ; ③ adresse de base `basis` ; ④ `geschätzt`) — forme de sortie de `baustellenOrt` (A.chef-lib), bascule dès qu'elle est posée ; `prognoseFahrten` (sur `planFahrten`, une Schicht « Auto » = un aller-retour, plan SEUL) ; `wochenPrognose` (sur `fahrtSchaetzen`, km/l/€ par MA, par Baustelle, par jour ; distance hors matrice par `zusatzKm` ; repli = médiane de la semaine, marqué `geschaetzt`) ; `ausgabeTyp` / `ausgabenDerWoche` (plan · punktuell · nicht_zugeordnet, on ne devine pas ; le classement du Tank-Manager gagne) ; `wochenSollIst` (tolérance = seuil `verbrauchRegeln.schwelleProzent`, défaut 20 % ; écart € et % sur la ligne plan seule ; statut im_rahmen / offen / erklärt / ohne_prognose) ; portes `begruendungFehler`, `klasseFehler` ; `wochenRahmen`.
+- `repository.js` : `wochenBuch()` (lecture), `wochenBegruendungSpeichern` (texte, auteur = profil `wer` + id, rôle, horodatage, Verlauf), `ausgabeKlassieren` — magasin `state:fuelreq` (app_state, chemin du module), file sérialisée, porte `entscheidungsRechtFehler` (kraftstoff), Verlauf `logEreignis`. AUCUNE table, aucun SQL.
+- `hooks.js` : `useWochenPrognose` (résout les liens Treffpunkt par `treffpunktZielAufloesen` + kartenlink + `adresseAusPunkt`, distances manquantes par `geo.distanceKm` ; en DÉMO aucun appel externe, cf. V-13) ; `useWochenBuch`.
+- `components/Wochenprognose.jsx` : monté en tête de l'onglet « Verbrauch » (aucun onglet ajouté ni renommé) — semaine suivante par Baustelle (Ziel + marque Treffpunkt / Baustellenadresse / geschätzt) et par MA ; semaines passées : Soll + Toleranz, Ist laut Plan / punktuell / nicht zugeordnet, écart, statut, Begründung, « Zuordnen » des dépenses non typées.
+
+## Bancs (code nu)
+`TZ=Europe/Berlin npx vitest run src/modules/kraftstoff/__tests__/hotfix-flotte-k-prognose.test.js src/modules/kraftstoff/__tests__/hotfix-flotte-k-prognose-magasin.test.js src/modules/kraftstoff/__tests__/hotfix-flotte-k-prognose-ecran.test.jsx` → 0 (15 + 4 + 2). Rouge avant : modules absents (fonctions neuves). `npx vitest run src/modules/kraftstoff` → 0 (137 fichiers, 1376 tests). `nur-deutsch-keine-maschinenuebersetzung` → 0. eslint des fichiers touchés → 0.
+
+## Reste (ordre de M2 12:13Z)
+Buchhaltung Kraftstoff (LeitstandBericht.jsx / VerbrauchWoche.jsx étendus) : par semaine/mois/MA/Baustelle/véhicule/type, analyse (tendances, top, €/km et l/100 km par véhicule, anomalies), export CSV.
+
+## POINT D'ARRÊT HOTFIX
+Étapes 1–4 poussées. Prochaine : Buchhaltung.
