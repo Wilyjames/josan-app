@@ -21,6 +21,7 @@ Base : 2a8b95bc09 (candidate train 30, 742 migrations). Tout prouvé en LOCAL (p
 | S-FLOTTE-07 | kraftstoff | `state:fuelwk` (chiffres Kraftstoff par semaine) lu entier par l'Einsatzleitung (lesematrix kraftstoff.select\|kosten.select\|schreiben.kraftstoff) | essai pglite | hors P023-D1 (pas cité) ; noté, non touché |
 | S-FLOTTE-08 | material / Kaution | état de la Kaution (`miete[].kautionErstattet`, journal `miete_kaution_*`, code M1 m1/c-material-1111) envoyé aux profils sans euro ; décision : état + montant aux seuls mieteGeldSicht | banc s-flotte-08 ① | **corrigée derrière AUS** (même interrupteur que 01) : 20261111422200, bancs ②–④ verts. Reste chez M1 (FAUTE S-FLOTTE-08b → M1.c-material) : pas `kaution_*` dans `miete[].verlauf`, ligne `nebenkosten` `art: "kaution"` |
 | S-FLOTTE-09 | fuhrpark / kraftstoff | tables miroir écrivables en REST (mesuré par M2.s-droits) : `fahrzeuge` (master, fuhrpark : lire/insérer/modifier/supprimer), `kraftstoff_wochen` (master, chefin, statistiker, kraftstoff, verwaltung) ; une écriture directe fait diverger le miroir du blob | bus …-z4dc | décrite, non fermée : l'app ELLE-MÊME écrit `fahrzeuge` en REST en mode « tables » (fuhrpark/repository.js:1609 upsert, 1628 app_config) ; fermer retirerait un droit utilisé → à trancher avec la bascule « tables », pas avant |
+| S-FLOTTE-10 | kraftstoff (PR-off-c-02) | une Anfrage d'un téléphone à l'horloge fausse garde l'heure du téléphone (`createdAt`) ; rangement semaine/mois et « Neueste zuerst » faux ; le serveur ne datait rien | banc s-flotte-10 ① | **corrigée derrière AUS** : 20261111422300 (interrupteur `read_from["kraftstoff:server_eingang"]`), bancs ②–⑤ verts ; pas de déclencheur neuf (appel en tête de trg_11, avant le garde trg_15 : sinon la copie périmée du téléphone serait refusée — mesuré) ; aucune écriture refusée. Écran : FAUTE S-FLOTTE-10b → M1.c-kraft |
 
 ## Idempotence (relue, sans faute)
 kraftstoff_anfrage_einreichen, tankbeleg_einreichen, tankbeleg_pruefen, tankbeleg_baustelle_zuordnen (log_event + request_id) ; material_rueckgabe_einreichen (id déjà là → `schon`) ; ma_fg_antworten (upsert par profil + Schicht). Double envoi = sans effet.
@@ -33,22 +34,37 @@ kraftstoff_anfrage_einreichen, tankbeleg_einreichen, tankbeleg_pruefen, tankbele
 - 20261111422000_s_flotte_miete_betraege_nur_geldprofile.sql (AUS)
 - 20261111422100_s_flotte_kraftstoff_geld_einsatzleitung_maske.sql (AUS) — redéfinit `app_state_eigen_spec_von` (corps de 20261029180600 + une clé) ; aucune autre branche ne la redéfinit (vérifié sur a/lot-*, m1/lot-*)
 - 20261111422200_s_flotte_miete_kaution_stand_nur_geldprofile.sql (AUS, exige 422000)
+- 20261111422300_s_flotte_kraftstoff_anfrage_server_zeit.sql (AUS) — redéfinit `tankbeleg_doppel_pruefen` (corps de 20261027120000 + un appel en tête), crée `kraftstoff_anfrage_server_zeit` ; rejouable
 
 ## Bancs
 - src/__tests__/m2-s-flotte/s-flotte-01-miete-betraege-pglite.test.js — 6/6
 - src/__tests__/m2-s-flotte/s-flotte-03-einsatzleitung-kraftstoff-geld-pglite.test.js — 5/5
 - src/__tests__/m2-s-flotte/s-flotte-08-miete-kaution-stand-pglite.test.js — 4/4
+- src/__tests__/m2-s-flotte/s-flotte-10-anfrage-server-zeit-pglite.test.js — 5/5
 - les trois ensemble après fusion du train 30 : 15/15, code nu 0
 
 ## Interrupteurs
 - `app_state_lesematrix['state:material'].scharf` (AUS) — docs/schalter/material-miete-betraege.md (S-FLOTTE-01 et 08)
 - `app_config.read_from["kraftstoff:geld_einsatzleitung_maske"]` (AUS) — docs/schalter/kraftstoff-geld-einsatzleitung-maske.md
+- `app_config.read_from["kraftstoff:server_eingang"]` (AUS) — docs/schalter/kraftstoff-server-eingang.md
 
 ## Messages envoyés (bus)
 - DEMANDE à A : comptages prod (20261111T041154Z-M2_s-flotte-A-ge9h) — sans réponse
 - INFO à M2.s-droits : numéro 422100 (…-uvwt) ; réponse P023-D1 / fuelwk / tankbelegzuordnung / miroirs (…-ya6z)
 - INFO à M2.s-realtime : 422000 gardée non rejouable, sans risque en pose (…-0dn7)
 - FAUTE S-FLOTTE-03b → A.u-app2 (…-lu32) ; S-FLOTTE-03c → M1.c-flotte (…-v6dh) ; S-FLOTTE-08b → M1.c-material (…-c9za)
+
+## RENDU (wagon 2) — remplace le wagon 1 (il le contient)
+- Branche `m2/s-flotte-1111` @79a7b978e9 (et ce commit de rapport) ; train 30 (@fddbebab1e) fusionné par merge ; `git merge-tree --write-tree` sur origin/coord/train-ecrans-5 : propre.
+- Migrations, ordre de pose : 20261111422000, 422100, 422200, 422300 — toutes AUS. Aucun déclencheur ajouté.
+- Bancs : `src/__tests__/m2-s-flotte/` 4 fichiers, 20/20 ; avec les bancs du Tankbeleg en double, werkstatt-termin, sha256, c15-38-10, s2-rechte, hygiene-base/c-eventlog : 10 fichiers, 75/75, code nu 0 ; plus les 13 voisins du wagon 1 (verts).
+- Rouge ATTENDU, hors de mes fichiers : `w2/m02-manifest-rekonstruktion-pglite.test.js` — lignes « ausstehend » à ajouter par A dans `supabase/baseline/manifest-abweichungen.json` :
+  ```json
+  "20261111422100": ["funktion:kraftstoff_geld_einsatzleitung_maske_an()", "koerper:app_state_eigen_spec_von(p_gk text)", "koerper:kraftstoff_geld_einsatzleitung_maske_an()"],
+  "20261111422300": ["funktion:kraftstoff_anfrage_server_zeit(p_key text, p_wert text)", "koerper:kraftstoff_anfrage_server_zeit(p_key text, p_wert text)", "koerper:tankbeleg_doppel_pruefen()"]
+  ```
+- Interrupteurs : lesematrix state:material.scharf ; read_from kraftstoff:geld_einsatzleitung_maske ; read_from kraftstoff:server_eingang.
+- 422000 (poussée) reste non rejouable : je ne la réécris pas (consigne du chef) ; sans risque en pose (transaction unique, schema_migrations). 422300 (jamais poussée avant) est écrite rejouable.
 
 ## RENDU (wagon 1)
 - Branche : `m2/s-flotte-1111` — tête : le commit qui porte ce RENDU (`git log -1 origin/m2/s-flotte-1111`).
@@ -69,6 +85,6 @@ kraftstoff_anfrage_einreichen, tankbeleg_einreichen, tankbeleg_pruefen, tankbele
 - Interrupteurs : `app_state_lesematrix['state:material'].scharf` ; `app_config.read_from["kraftstoff:geld_einsatzleitung_maske"]`. Bascule AN de P023-D1 seulement APRÈS les écrans (FAUTES 03b, 03c).
 
 ## POINT D'ARRÊT
-- Wagon 1 rendu : S-FLOTTE-01, 03, 08 corrigées AUS ; 02, 05, 06, 07 décrites ; 04 retirée. Fautes envoyées aux propriétaires (03b, 03c, 08b).
-- Attendu : réponse de A aux comptages prod (S-FLOTTE-05) ; ligne « ausstehend » de 422100 (A).
+- Wagon 2 rendu : S-FLOTTE-01, 03, 08, 10 corrigées AUS ; 02, 05, 06, 07, 09 décrites ; 04 retirée. Fautes envoyées aux propriétaires (03b, 03c, 08b, 10b).
+- Attendu : réponse de A aux comptages prod (S-FLOTTE-05) ; lignes « ausstehend » de 422100 et 422300 (A).
 - Suite possible : S-FLOTTE-07 (state:fuelwk) si M1 l'inclut dans P023-D1 ; S-FLOTTE-02 si une décision tombe.
