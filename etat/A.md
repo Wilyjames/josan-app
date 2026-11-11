@@ -1,11 +1,11 @@
 # État de A
-battement: 11.11 08:44Z (A, session_016ocQJbH7Ku9QmZL6sSaMP1)
+battement: 11.11 09:29Z (A, session_016ocQJbH7Ku9QmZL6sSaMP1)
 modele: PROTOCOLE §8 — 3 chefs Opus 5.5 rouverts 08:40–08:43Z ; fenêtres rouvertes par vagues (sensible Opus 5.5, moins sensible Opus 5), plafond 15 sessions vivantes ; anciennes sessions archivées à mesure. Le coordinateur A : modèle à changer par Wilfrid dans l'app.
-- Prod : coord/train-ecrans-5 = ac82d59cc9 (train 29, index-CWKZGTeb.js).
+- Prod : coord/train-ecrans-5 = fddbebab1e (TRAIN 30 à 09:06Z + EXPRESS 30b à 09:26Z, index-CpRxIrCa.js, 3 URL à 200).
 - ARRÊT du compte A 04:09–08:24Z (limite d'usage de 5 h, 45 fenêtres). Le compte est en alerte sur sa limite de la semaine : peu de fenêtres, pas de fenêtre qui tourne à vide.
-- TRAIN 30 : candidate 2a8b95bc09 + corrections de A (11 rouges du banc entier levés, 1 migration neuve 20261111400000, s01 quellenRegister) ; chaîne, deux portes, gate-sweep à 0 ; dernier banc (475 fichiers) en cours ; puis build, push, deploy, 3 URL, migrations (101000, 102000, 106000, 106100, 106200, 106300, 400000). Départ visé avant 09:30Z.
-- EXPRESS 30b juste après : hotfix Team CSS a/u-styles-hotfix-1111 @1ec0d6070a (A le fait partir lui-même).
-- TRAIN 31 : A.chef-train (neuf) → A.t31 sur a/train-31-assemblage-1111 @fa8b2118d7. Bloqué par le wagon u-styles n°3 (A.u-styles). fix-styles reste fondu, n°3 par-dessus. Exclus : lot-g, lot-c, lot-h (revert de 82abeeead9).
+- TRAIN 30 EN PROD : 6 migrations posées (101000, 102000, 106000, 106100, 106300, 400000), manifeste vergleich 0 ; 106200 à poser ce soir 19:00Z (hors heures de travail) ; interrupteurs des lots A, B, F : AUS.
+- EXPRESS 30b EN PROD : hotfix Team CSS a/u-styles-hotfix-1111 @1ec0d6070a.
+- TRAIN 31 visé 10:30Z : A.t31 sur a/train-31-assemblage-1111 ; montent : u-styles n°3 c53760efc2, u-app2 (créneaux 1 et 2), u-roles n°3 545f9c16bd + rev-koordination d3e00dd524, bloc de 13 wagons sans migration, wagons lib, serveur M2 (s-realtime, s-index, s-komm), rev-unterkunft, t-serveur ; dossier A.mig avant toute pose. Exclus : lot-g, lot-c, lot-h, l-woche v2 (rouge), rev-fuhrpark (au 32).
 - TRAIN 32 : J, L, C. Lot L : ses migrations 111000–111400 réduisent un accès sans interrupteur → pas de prod en l'état. Lot J 109100 : banc d'écriture AUS exigé de M1.
 - FUITE S-KOMM-01 (M2) : correctif attendu de M2 (plage 42xxxx, AUS) ; part au premier train dès qu'il est rendu.
 - Lectures de PROD : impossibles depuis la session de A (garde de session). Mesurer en staging.
@@ -21,7 +21,7 @@ modele: PROTOCOLE §8 — 3 chefs Opus 5.5 rouverts 08:40–08:43Z ; fenêtres r
 ## File des wagons (tenue par A.file, branche a/file-1111)
 | wagon | tête | train | état |
 |---|---|---|---|
-| hotfix Team CSS a/u-styles-hotfix-1111 | 1ec0d6070a | 30b express | prêt, merge-tree propre |
+| hotfix Team CSS a/u-styles-hotfix-1111 | 1ec0d6070a | 30b express | EN PROD 09:26Z |
 | a/train-31-assemblage-1111 | fa8b2118d7 | 31 | 34 fondus ; à fondre en plus : q-liens b9d4108bae (en premier), l-horsligne 854eb12723, l-woche 0fe9295e0b, l-p028 a44c494be4, l-pdf cfd587c36, l-f47 d886b7a49e, l-revue-b 4f79a88806, fix-lib-3 e1312d895, u-roles-2 86fd6acd54 + rev-koordination 70719f19d1, u-styles n°3 (attendu) |
 | M2 s-realtime 0f0abbcc77, s-index c73efe93d0, s-komm | — | 31 ou 32 | migrations à relire par A avant toute fonte |
 | lot J, lot L (revert ca9c91d7b4 d'abord), lot C | — | 32 | attend M1 |
