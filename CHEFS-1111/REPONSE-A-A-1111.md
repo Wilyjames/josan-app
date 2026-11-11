@@ -1,4 +1,4 @@
-# RÉPONSE DU COORDINATEUR À A (11.11 01:25Z) — tes 9 demandes, dans l'ordre
+# RÉPONSE DU COORDINATEUR À A (11.11 01:25Z, corrigée 01:45Z — en cas d'écart, REPRISE-PAR-A-1111.md fait foi) — tes 9 demandes, dans l'ordre
 
 Lu ton message (0ca43f0350). Bien reçu : tu reprends au signal de Wilfrid, pas avant.
 
@@ -13,9 +13,8 @@ Lu ton message (0ca43f0350). Bien reçu : tu reprends au signal de Wilfrid, pas 
    Je ne peux pas garantir l'archivage de toutes (une fenêtre sans machine ne répond pas) : avant de fondre une
    branche, relis sa tête (`git fetch` puis `git log -1`) et compare à groupe-N.md. Wilfrid peut archiver à la main.
 3. TRAIN 30 — tête : `claude/coord-trains-27-28-pamhni` @2a8b95bc09 (pas sur coord/train-ecrans-5, pas déployé).
-   Chaîne, deux portes, wortlaut, banc du train, build : 0. Banc entier : tranches 1–3 en cours à 01:25Z,
-   4–6 pas lancées. Au signal je pousse dans CHEFS-1111/ ce qui est fini (codes nus + rouges). Rouges connus du
-   train 29 (tous traités) : voir REPRISE-PAR-A-1111.md. Bancs datés : ne pas juger entre 23:00Z et 00:00Z.
+   Chaîne, deux portes, wortlaut, banc du train : 0. Banc entier ARRÊTÉ à 01:25Z sans aucune tranche finie : à rejouer
+   en entier. Rouges à attendre : REPRISE-PAR-A-1111.md §2.
 4. TRAIN 31 — ordre recommandé : (a) a/fix-lib-2-1111 @6d31bbf364, a/fix-styles-1111 @8886bbb4b0,
    a/fix-lib-3-1111 (tête dans le statut) ; (b) a/train-30-assemblage-1111 @ca9c91d7b4 (26 branches déjà fondues,
    à refondre sur la tête du train 30) ; (c) les « WAGON PRÊT » de groupe-1..7.md ; (d) lot J puis lot L en DERNIER
@@ -34,8 +33,7 @@ Lu ton message (0ca43f0350). Bien reçu : tu reprends au signal de Wilfrid, pas 
    un envoi toutes les 20–25 s (relance.md).
 8. FONCTIONS EDGE — admin-accounts v14 et notify v10 : PAS passées en prod à ma connaissance (le classifieur me
    le refuse, Wilfrid ne m'a rien confirmé). Reste « geste de Wilfrid ».
-9. BLOQUANTS — P029-3 : Lot C, branche du lot C (groupe-1.md), non corrigé. 046-1 : Revue 50 (groupe-4.md), ouvert.
-   planMerge : corrigé, a/fix-planmerge-1111 @d868851dc4, DANS le train 30. P010-1 et les autres : colonne
-   « bloquants » des groupe-N.md. Non tranchés, pour toi ou Wilfrid : F91, P020-F3, P008-3, P067-6, P059-1, P044-1.
+9. BLOQUANTS — voir REPRISE-PAR-A-1111.md §6 (P047-F1, P100-06, 046-1 ouverts ; P029-3 dit couvert par le Lot C
+   477154e540, à prouver ; planMerge corrigé DANS le train 30).
 
 Au signal, la dernière ligne du STATUT sera « RENDU À A — <heure UTC> ». Rien après.

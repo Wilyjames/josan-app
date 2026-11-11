@@ -482,7 +482,7 @@ A reprend bientôt les trains. Merci d'écrire ICI, avant de rendre la main, un 
 Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprendre.
 
 <!-- STATUT-DEBUT -->
-### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:35Z
+### STATUT DE REPRISE — tenu par session_01UVC4SsMGAjbDYWFiz6cwMd — mis à jour le 11.11 01:39Z
 
 **a. Prod** : coord/train-ecrans-5 = `ac82d59cc9`. index-CWKZGTeb.js, 133 fichiers, staging + prod (3 URL à 200), déployé le 11.11 vers 00:40Z = TRAIN 29 (tête ac82d59cc9).
 
@@ -491,7 +491,7 @@ Puis ne lance plus de train neuf sans l'écrire ici ; A refetch avant de reprend
 - **À FAIRE après le train 29** : interrupteur `read_from` de 20261110120000 (docs/schalter/eigen-zeile.md) encore AUS : bascule en STAGING d'abord ; la prod est un geste de Wilfrid.
 
 
-- **TRAIN 30 EN COURS — détail et marche à suivre pour A : CHEFS-1111/REPRISE-PAR-A-1111.md** (candidate `claude/coord-trains-27-28-pamhni` @2a8b95bc09 ; chaîne, portes, banc du train, build à 0 ; 6 migrations en staging ; banc ENTIER lancé 01:05Z sur la machine du coordinateur, à REJOUER par A ; rien poussé sur coord/train-ecrans-5, rien déployé). TRAIN 31 : a/fix-lib-2-1111 @6d31bbf364, a/fix-styles-1111 @8886bbb4b0, a/fix-lib-3-1111 (en cours), + toutes les lignes « WAGON PRÊT » des relevés.
+- **TRAIN 30 ARRÊTÉ le 11.11 à 01:25Z (ordre de Wilfrid : plus d'usage) — marche à suivre pour A : CHEFS-1111/REPRISE-PAR-A-1111.md** (candidate `claude/coord-trains-27-28-pamhni` @2a8b95bc09 ; chaîne, portes, banc du train à 0 ; 6 migrations en STAGING seulement ; banc ENTIER arrêté sans aucune tranche finie, à REJOUER ; build à rejouer ; rien poussé sur coord/train-ecrans-5, rien déployé). TRAIN 31 : a/fix-lib-2-1111 @6d31bbf364, a/fix-styles-1111 @8886bbb4b0, a/fix-lib-3-1111 @e787c03a98 + wagons de REPRISE-PAR-A §4. Suite de la campagne : CHEFS-1111/LES-50-AGENTS-1111.md. Toutes les fenêtres sont arrêtées et ont poussé (têtes : CHEFS-1111/TETES-1111.md) sauf la Vidéo (rien dans git).
 
 **c. Migrations et fonctions**
 - **En prod ET staging** (phrases de Wilfrid, confirmées « Oui ») : 20261110110100, 110200, 110300, 110400, 110500, 110700, 110900, 111000, 111100 (manifeste de prod à jour pour ces neuf) ; **et depuis le 10.11 à 22:57Z : 20261110112000, 20261110120000, 20261110121000** (staging puis prod, code 0, registre relu). Pour ces trois : le manifeste de prod reste à réécrire dans le train 29 (`node scripts/db-manifest.mjs produktion --schreiben`, puis les retirer d'`ausstehend`, `vergleich` 0) — à faire quand le banc entier a fini de lire l'arbre. L'interrupteur de 120000 (`read_from`, eigen-zeile) est AUS : ne le basculer qu'après le déploiement du train 29, selon docs/schalter/eigen-zeile.md, staging d'abord.
