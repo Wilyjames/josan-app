@@ -1,12 +1,12 @@
-# Groupe 3 (Audit/Revue 18–34) — passage 34, 11.11.2026 00:44:48Z
-État vivant (auto) : TOURNENT → C:RUNN · J:RUNN · R22:RUNN · R25:RUNN · x12:RUNN · x50:RUNN | PENDING → — | changements de ce passage → R25 RUNNING WORKING 00:42 | review pushed d3b2507; audit 4c4; R30 IDLE COMPLETED 00:42 |  |  (avant: IDLE WORKING)
-Compte (00:28Z) : 15 revues en WAGON PRÊT (18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 31, 32, 33, 34 ; suites demandées à 21, 24, 29, 33) · 2 à l'ouvrage (22, 30) · audits : 16 ARCHIVÉS, 1 rouvert sans machine (30 : restes donnés à sa revue)
+# Groupe 3 (Audit/Revue 18–34) — passage 36, 11.11.2026 00:50:25Z
+État vivant (auto) : TOURNENT → C:RUNN · J:RUNN · R22:RUNN · x12:RUNN · x50:RUNN | PENDING → — | changements de ce passage → R25 IDLE COMPLETED 00:48 |  |  (avant: RUNNING WORKING)
+Compte (00:46Z) : 16 revues en WAGON PRÊT (toutes sauf 22) · 1 à l'ouvrage (22 ln) · suites en cours : 21 (l. 14, en attente de machine), 30 (D1/D2), 33 bis (audit 402eab2dc4, W1, W2) · audits : 17/17 ARCHIVÉS
 Rouges ouverts : 2, aucun dû à une branche du groupe — F92 (w2-datenschicht.test.js:192 : artefact echtzeitKarte.js périmé, déjà rouge sur la base candidate ; POUR LE COORDINATEUR, chaîne du train) · F75 (banc sante-prod rouge seulement entre 00h et 01h Berlin, lot H ; décision n° 32)
 WAGON PRÊT : a/rev-gemeinsam-1111 @b0fc6f763b — migrations : aucune
 WAGON PRÊT : a/rev-ketten-1111 @f618cbe99f — migrations : aucune
 WAGON PRÊT : a/rev-koordination-1111 @15484df735 — migrations : aucune
 WAGON PRÊT : a/rev-ma-design-1111 @ee97bdcdd5 — migrations : aucune (contient a/corr-antraege-1111 @189766bac2 ; plus aucune faute en attente)
-WAGON PRÊT : a/rev-ma-einreichen-1111 @d3b25073a1 — migrations : aucune (garder son banc p005-05, pas le .rouge de a/parcours-005-1111)
+WAGON PRÊT : a/rev-ma-einreichen-1111 @3f130d7a51 — migrations : aucune (garder son banc p005-05, pas le .rouge de a/parcours-005-1111)
 WAGON PRÊT : a/rev-suche-1111 @8430358de2 — migrations : aucune
 WAGON PRÊT : a/rev-fuhrpark-1111 @fa3f38648e — migrations : 20261111318000 (droit sonder.fuehrerschein_pflegen → Geschäftsführung, décision n° 30 ; écrite, posée nulle part)
 WAGON PRÊT : a/rev-maheute-1111 @3de0eeec8b — migrations : aucune (contient a/corr-antraege-1111 @189766bac2)
@@ -16,9 +16,10 @@ WAGON PRÊT : a/rev-mitteilungen-1111 @42b90a0 — migrations : aucune
 WAGON PRÊT : a/rev-navigation-1111 @61440b1996 — migrations : aucune
 WAGON PRÊT : a/rev-notation-1111 @731f5f9881 — migrations : aucune (la relecture de l'audit 402eab2dc4 viendra en plus)
 WAGON PRÊT : a/rev-notifications-1111 @7c72f48c2e — migrations : aucune
+WAGON PRÊT : a/rev-mateam-1111 @efe89684c8 — migrations : aucune (contient a/corr-antraege-1111 @189766bac2 ; une suite D1/D2 viendra en plus)
 WAGON PRÊT : a/rev-ma-profil-1111 @c511ee53f5 — migrations : aucune — ATTENTION : src/__tests__/w2-datenschicht.test.js:192 y est rouge, mais il l'est DÉJÀ sur la base claude/coord-trains-27-28-pamhni (racine `nachweis` absente de src/lib/echtzeitKarte.js) : artefact à refabriquer par la chaîne du train (`node scripts/echtzeit-karte.mjs`), interdit aux fenêtres.
 Aussi disponible, déjà fondu et bâti : a/wagon-3-1-1111 @07ea4e2f85 = mitteilungen + notation + notifications + ma-design 9a21c17489 + navigation + ma-profil da9581ad90 (base 78a8e01ea3 ; build 0 ; seul rouge = F92). À savoir : depuis 431b502ce5 (gemeinsam) les bancs navigateur de gemeinsam échouent sur une machine sans Chromium.
-EN ATTENTE DE MACHINE (message en file, réveil refusé « rate_limited » ; je relance UNE fenêtre par passage) : Revue 21 (koordination l. 14 sous AUS ; relancée 00:37Z) · hors groupe : Revue 44 todo (F90, F93). Revue 24 réveillée et finie 00:36Z. Revue 33 bis : créée 00:30Z.
+EN ATTENTE DE MACHINE — BLOCAGE non levé en 3 essais : Revue 21 (00:21Z, 00:37Z, 00:47Z ; reste : koordination l. 14 sous AUS ; son wagon @15484df735 n'en dépend pas) · Revue 30 (message D1/D2 de 00:46Z pas encore pris ; son wagon @efe89684c8 n'en dépend pas) · hors groupe : Revue 44 todo (F90, F93), Lot B. Cause : « Sandbox allocation failed : rate_limited » au réveil des fenêtres au repos.
 Lot C : mission donnée par le coordinateur (AV9) — mes 10 points App.jsx (F36-F44, F70) y sont routés, à suivre.
 
 | titre | session (01UVC4…) | branche | tête | état | résumé | prochaine étape donnée |
@@ -35,7 +36,7 @@ Lot C : mission donnée par le coordinateur (AV9) — mes 10 points App.jsx (F36
 | Audit 27 maB3 | SrEBztXGXNXioXHtB4 | a/mod-mab3-1111 | 0bbc800633 | ARCHIVÉE 00:23Z | jugé et fusionné par la revue 27 | — |
 | Audit 28 maHeute | Ss58Zc6LmbBnwWowCP | a/mod-maheute-1111 | 9bd3658eb8 | ARCHIVÉE 00:27Z | jugé et fusionné par la revue 28 ; restes D1-D4 corrigés par elle | — |
 | Audit 29 maTabbar | SrY6WeE3ngrjW7z7Ps | a/mod-matabbar-1111 | 227aa79 | ARCHIVÉE 00:23Z | jugé et fusionné par la revue 29 ; T3 passé à la revue | — |
-| Audit 30 maTeam | StsyQaHJHukL8Vk5Gi | a/mod-mateam-1111 | 1c82a91eab | ROUVERT | 8 corrigées | AV2 : corriger N1, N2 |
+| Audit 30 maTeam | StsyQaHJHukL8Vk5Gi | a/mod-mateam-1111 | 1c82a91eab | ARCHIVÉE 00:46Z | jugé et fusionné par la revue 30 ; restes N1, N2 traités par elle | — |
 | Audit 31 mitteilungen | StefT6hhDQjFc6QuWQ | a/mod-mitteilungen-1111 | 4be2808 | ARCHIVÉE ~23:15Z (agent relance) | M1, M2 corrigées | restes passés à la revue du domaine |
 | Audit 32 navigation | SqqHqkDRsNeBFAa4Xt | a/mod-navigation-1111 | 4b2283d362 | ARCHIVÉE 23:50Z | jugé et fusionné par la revue 32 | — |
 | Audit 33 notation | SuDtiLrmPoiyR5GP9P | a/mod-notation-1111 | 402eab2dc4 | ARCHIVÉE ~00:00Z (agent relance ; restes → revue du domaine) | a fusionné la revue 731f5f9881 + n° 7, 8 TRANCHÉS/CORRIGÉS ; W1, W2 POUR WILFRID ; H1, H2 hors périmètre | attend que la Revue 33 juge 402eab2dc4 ; puis archive |
@@ -43,12 +44,13 @@ Lot C : mission donnée par le coordinateur (AV9) — mes 10 points App.jsx (F36
 | Revue 26 suche | SqtECVuEM6bJRj9H3w | a/rev-suche-1111 | 8430358de2 | FINI (rapport final), sans rouge | audit 910f6cfeaa jugé ; R1 (= K1), R2, R3, R5 (= K2, f9be0a9544) ; P082-3 → revue lib (décision n° 20, AUS) | WAGON PRÊT |
 | Revue 19 gemeinsam | StXnUJjMezZrSgBGPY | a/rev-gemeinsam-1111 | b0fc6f763b | FINI 00:13Z (rapport final), sans rouge | audit 70a81e41bc : 18 commits BONS ; R1-R4, R6, R7, R8 ; (f)2 TRANCHÉ 431b502ce5 (sans Chromium ses bancs navigateur échouent au lieu de passer à vide) ; 560 tests verts ; aucune faute connue dans le périmètre | PRÊTE → wagon 3.2 |
 | Revue 20 ketten | Sr29wPh4PhUuCBqv4V | a/rev-ketten-1111 | f618cbe99f | FINI 00:11Z, sans rouge | audit 7fa6d8d3b5 : 4 commits BONS (60ea2d7 corrigé par 3f00f29) ; D-3, R-1, R-2, R-3 corrigées ; D-1, D-2 TRANCHÉS ; 581 tests verts ; aucune migration | PRÊTE → wagon 3.2 |
-| Revue 25 ma-einreichen | SrfzGW4A63Cw5RJqkt | a/rev-ma-einreichen-1111 | d3b25073a1 | FINI 00:10Z, sans rouge | audit 4c44ee6693 : 3 commits BONS ; R1 (montant Vorschuss) 85a3005fbc ; P005-05 corrigée (banc dcb7d21353) ; H1, H2 dans MaC2Antrag.jsx (chemin d écriture, exclu de son périmètre) | PRÊTE → wagon 3.2 ; à la fusion garder son banc p005-05, pas le .rouge de a/parcours-005-1111 |
+| Revue 25 ma-einreichen | SrfzGW4A63Cw5RJqkt | a/rev-ma-einreichen-1111 | 3f130d7a51 | FINI 00:48Z (2ᵉ rapport), sans rouge | audit 4c44ee6693 : 3 BONS ; R1 85a3005fbc ; P005-05 ; puis (fichier confié par le coordinateur) H1 3c0d3e2, H2 TRANCHÉ (« Thema (optional) », étoile retirée), H4 (bouton libéré après échec d envoi) | WAGON PRÊT ; à la fusion garder son banc p005-05, pas le .rouge de a/parcours-005-1111 |
 | Revue 21 koordination | SqZJuesxeP936uLSyg | a/rev-koordination-1111 | 15484df735 | FINI 00:13Z, sans rouge | audit 2b7656f25a : 16 BONS, n° 11 corrigé 8d4eb1981c ; 066-F3, H1-H3 (audit todo), R3, R4, R5 ; 3469 tests verts ; X1-X3 hors périmètre routées | PRÊTE → wagon 3.2 |
 | Revue 27 maB3 | SuJmepAJA3ZzRFmT2a | a/rev-mab3-1111 | 52a1350849 | FINI 00:24Z (rapport final), sans rouge | audit 0bbc800633 : 13 BONS, 2 corrigés ; R1-R7 ; n° 12 TRANCHÉ et codé (confirmation « Wirklich 0 € ? ») ; plus aucune faute ni décision | WAGON PRÊT ; archivage quand son train est déployé |
 | Revue 29 maTabbar | SuQBLtQAYcNrTotAvR | a/rev-matabbar-1111 | ff2c71a4fe | FINI 00:21Z (rapport final), sans rouge | audit 227aa79079 : 1 BON, 1 corrigé ; R1 f76eb4d912 ; T3 CORRIGÉE ff2c71a4fe (tablette tactile : le menu de gauche reste) ; aucune faute connue | WAGON PRÊT ; archivage quand son train est déployé |
 | Revue 18 fuhrpark | StovpjaCKzo1BYjFtY | a/rev-fuhrpark-1111 | fa3f38648e | FINI 00:23Z, sans rouge | audit 8e3995ccb3 : tous BONS ; n° 10, pts 2, 7 tranchés ; P069-02 (décision n° 30) : migration 20261111318000 ÉCRITE (droit fuehrerschein_pflegen → GF), posée nulle part ; 3389 tests verts ; H1-H3 hors périmètre routées | WAGON PRÊT (avec migration) |
 | Revue 28 maHeute | SrfTHDHEg94VKjheVv | a/rev-maheute-1111 | 3de0eeec8b | FINI 00:21Z, sans rouge | audit 9bd3658eb8 : 5 BONS ; restes D1-D4 corrigés ; F83, F84 corrigées (db617bcdb3, bb07af0205) ; contient a/corr-antraege-1111 @189766bac2 ; X1, X2 hors périmètre routées | WAGON PRÊT |
+| Revue 30 maTeam | StXpSrysHEK8yQfyWz | a/rev-mateam-1111 | efe89684c8 | RENVOYÉE 00:46Z (rapports 00:40-00:42Z, sans rouge) | audit 1c82a91eab fusionné ; X3 (F87) CORRIGÉE c171c74333 (contient a/corr-antraege-1111 @189766bac2) ; N1 f17eecf078 ; N2 en partie (a5c7162c37 ; TeamVollbild.jsx:41 refusée motivée) ; F16 du groupe 1 efe89684c8 ; build 0 | trancher D1 (AUS ou inchangé), D2 → rapport final → wagon |
 | Revues 18, 20, 21, 22, 25, 27 (au travail) ; 28 (allouée) ; 29, 30 (PENDING) | ids en bas | a/rev-<nom>-1111 | — | à l'ouvrage depuis 23:52Z–00:06Z | — | démarrage envoyé 23:17-23:19Z ; consignes : fusionner l'audit, AV2, décisions à trancher (AV8) ; R18/R20/R22/R23 héritent des restes de leur audit archivé ; R25 reçoit F61 |
 | Revue 23 ma-profil | Sr3LdhWmrPzLBGWwpJ | a/rev-ma-profil-1111 | c511ee53f5 | FINI 00:26Z (rapport final) | audit 4a3a76adb5 jugé ; parcours 006, 009, 010 corrigés ; D1, D2, D3, A6 tranchés ; D2 actif seulement quand App.jsx:20045 passe `mutiereStammdaten` (Lot C) ; 177 tests verts ; w2-datenschicht:192 rouge MAIS déjà rouge sur la base candidate (racine nachweis), pas dû à la branche | WAGON PRÊT (rouge d artefact à lever par la chaîne) |
 | Revue 24 ma-design | SqjHgZN6gyYdty7igb | a/rev-ma-design-1111 | ee97bdcdd5 | FINI 00:19Z (4ᵉ rapport), sans rouge | audit 92dcf1a742 jugé ; R1-R6 ; parcours 001, 002, 008 ; F88 CORRIGÉE 126fe712c7 ; F87 (MaHeute.jsx:99) CORRIGÉE ee97bdcdd5 ; contient a/corr-antraege-1111 @189766bac2 (fusion f4525175db) ; 1803 tests verts | WAGON PRÊT ; archivage quand son train est déployé |
@@ -76,7 +78,7 @@ Ids revues : 18 StovpjaCKzo1BYjFtY · 19 StXnUJjMezZrSgBGPY · 20 Sr29wPh4PhUuCB
 | F19-F24 | A27 n° 9, 10, 11, 13, 14, eslint | maB3 | Audit 27 | CORRIGÉES (aa42a7ea91, 9a5d5db07e, … tête 731860398d) — à juger par la Revue 27 |
 | F25-F27 | A28 D2 (= A29 H1), D3, D4 | maHeute TabBadges, KopfZeile, SchichtFahrgemeinschaft | Revue 28 | CORRIGÉES f829458f78 (D2, D3), f3f5fcc0c3 (D4) |
 | F28 | A29 T3 | maTabbar/maquette-tabbar.css:38-40 | Revue 29 | CORRIGÉE ff2c71a4fe |
-| F29-F30 | A30 N1, N2 | maTeamB1 | Revue 30 | ENVOYÉE 00:19Z |
+| F29-F30 | A30 N1, N2 | maTeamB1 | Revue 30 | N1 CORRIGÉE f17eecf078 ; N2 CORRIGÉE a5c7162c37 (chatsZeilen) + REFUSÉE motivée (TeamVollbild.jsx:41, règle de dev sans effet utilisateur) |
 | F31 | A32 D1 | navigation/Tastenblatt.jsx focus | Revue 32 | CORRIGÉE f6771b238d |
 | F32-F34 | A34 D2, R34 (repository.js:776), relecture ereignisse.js | notifications | Audit 34 | CORRIGÉES, jugées BONNES par la Revue 34 (7c72f48c2e) |
 | F35 | A28 X2 | ma-design/MaHeute.jsx:466 | Revue 24 | CORRIGÉE 7399440155 |
@@ -90,7 +92,7 @@ Ids revues : 18 StovpjaCKzo1BYjFtY · 19 StXnUJjMezZrSgBGPY · 20 Sr29wPh4PhUuCB
 | F53 | A24 H4 | champ « Suchen » Team 278×40 | Revue 08 chat | ENVOYÉE |
 | F54-F56 | A26 H1-H3 | src/components/MaSearch.jsx | Revue 49 components | H1 CORRIGÉE 03f867b0ca · H2 CORRIGÉE ea93a4bc22 · H3 REFUSÉE (gleicherName ≡ clean().toLowerCase(), format.js:104-105 : motif valable) — tête a/rev-components-1111 @2052d16012 |
 | F57-F61 | A31 H2-H5 ; A25 H1 | mitteilungen/warteschlange.js ; ma-c2-verdrahtung.js:25 | Lot J → F57-F60 CORRIGÉES b30517a162 (a/lot-j-geld-sicht-1111) ; F61 REFUSÉE par J (pas son fichier) → Revue 25 | F61 CORRIGÉE 85a3005fbc |
-| F62 | A25 H4 | MaC2Antrag.jsx:46-55 | Lot B (SrbiZBWJkGtMusergV) | ENVOYÉE |
+| F62 | A25 H4 | MaC2Antrag.jsx:46-55 | Revue 25 (demande au Lot B annulée) | CORRIGÉE (rev 6, tête 3f130d7a51) |
 | F63-F69 | A27 n° 15, 16 ; A20 H-6 ; A22 D4 ; A24 H2, H3 ; A26 H4 | material/logic.js:2832 ; kraftstoff/tankHeld.js ; i18n.js ; styles/ma-app.js ; verwaltung/PersonalSuche.jsx:19 | Correctifs G3 (SuZrWi49Xav6vu83g5) | ENVOYÉE |
 | F70 | R32 H3 | App.jsx:2410 toast dans l'updater de setData | Lot C | ENVOYÉE |
 | F71 | A28 X3 | antraege/logic.js:925 check-in après minuit | Correctifs antraege (Sr1LKzdJjm99ux8FUL) | CORRIGÉE 7a7de5daf2 |
@@ -105,8 +107,8 @@ Ids revues : 18 StovpjaCKzo1BYjFtY · 19 StXnUJjMezZrSgBGPY · 20 Sr29wPh4PhUuCB
 | F81 | R20 (c) | src/lib/ketten/repository.js `vorbereiten` écrit sur une chaîne interrompue → refus `schon_abgebrochen` | Revue 50 lib | ENVOYÉE 00:15Z |
 | F82 | R20 (c) | src/legacy/App.jsx:12230 hôte Wochenplan sans `maIdVon` | Lot C | ENVOYÉE 00:15Z |
 | F83-F84 | Correctifs antraege (restes F15, X3) | maHeute/checkin.js:17 ; maHeute/components/HeuteHeld.jsx:26 | Revue 28 | CORRIGÉES db617bcdb3, bb07af0205 |
-| F85-F86 | R25 H1, H2 | ma-einreichen/MaC2Antrag.jsx:191 (message « Bitte Betrag angeben » pour un montant illisible), :192 (« Thema » étoilé mais non exigé) — lignes exactes dans docs/REVUE-1111/ma-einreichen.md de a/rev-ma-einreichen-1111 | Lot B (déjà destinataire de F62, même fichier) | ENVOYÉE 00:19Z |
-| F87 | Correctifs antraege (reste X3) | ma-design/MaHeute.jsx:99 ; maTeamB1/useTeamMaChats.js:85 ; chat/components/MaTeamHeld.jsx:76 ; chat/teamHeld.js:6 (horaire non passé à `checkinTagFehler`) | Revue 24 (MaHeute.jsx:99) CORRIGÉE ee97bdcdd5 ; Revue 30 (maTeamB1) ENVOYÉE 00:19Z ; chat : hors groupe (au chef du domaine chat) | PARTIELLE |
+| F85-F86 | R25 H1, H2 | ma-einreichen/MaC2Antrag.jsx:191 (message « Bitte Betrag angeben » pour un montant illisible), :192 (« Thema » étoilé mais non exigé) — lignes exactes dans docs/REVUE-1111/ma-einreichen.md de a/rev-ma-einreichen-1111 | Revue 25 (fichier confié par le coordinateur ; demande au Lot B ANNULÉE 00:51Z) | CORRIGÉES 3c0d3e2 (H1), rev 5 (H2 tranché) |
+| F87 | Correctifs antraege (reste X3) | ma-design/MaHeute.jsx:99 ; maTeamB1/useTeamMaChats.js:85 ; chat/components/MaTeamHeld.jsx:76 ; chat/teamHeld.js:6 (horaire non passé à `checkinTagFehler`) | Revue 24 (MaHeute.jsx:99) CORRIGÉE ee97bdcdd5 ; Revue 30 (maTeamB1) CORRIGÉE c171c74333 ; chat : hors groupe (au chef du domaine chat) | PARTIELLE |
 | F88 | audit tutorial (relais coordinateur 00:19Z) | ma-design/MaKopfTor.jsx:57 « Diese Seite erklären » ne referme pas le menu de l'avatar → `onClick={zu}` | Revue 24 | CORRIGÉE 126fe712c7 |
 | F89 | R21 X1 | src/legacy/App.jsx:6078 (`weeks`, `qualis` non passés au TeamleiterBereich) | Lot C | ENVOYÉE 00:19Z |
 | F90 | R21 X2 | todo/teamAufgabe.js:80 `gesetztVon` = nom au lieu du profil | Revue 44 todo | ENVOYÉE 00:19Z |

@@ -1,5 +1,24 @@
 # RELANCEUR UNIQUE — relevé (en tête, le plus récent)
 
+## 00:50Z — 2e relanceur (3e tour)
+Compte : démarrées 34 (Parcours ; + lots D, M et Vidéo) / encore PENDING 7 / refusées 3
+- Lots : B FINI ; G RUNNING ; D et M DÉMARRÉS (00:15Z) ; VIDÉO DÉMARRÉE (2e envoi 00:40:50Z).
+- Parcours démarrés depuis 00:15Z (34) : 098,075,068,065,064,060,059,058,057,056,055,054,053,049,048,047,044,043,042,041,039,036,035,034,033,032,030,029,028,026,025,024,023,021.
+- Encore PENDING (7) : refusés 052, 051, 045 ; renvoyés non vérifiés 040, 038, 037, 022.
+
+---
+
+
+## 00:46Z — 2e relanceur (3e tour)
+Compte : démarrées 30 (Parcours ; + lots D, M et Vidéo) / encore PENDING 11 / refusées 11
+- Lots : B FINI ; G RUNNING ; D et M DÉMARRÉS (00:15Z).
+- VIDÉO : 2e envoi 00:40:50Z ACCEPTÉ (env log vide à 00:42:50Z) -> démarrée, plus de renvoi.
+- Parcours démarrés depuis 00:15Z : 098,075,068,065,064,060,059,058,057,056,055,054,053,049,044,043,042,039,036,035,034,033,032,030,029,028,026,025,024,021.
+- Encore PENDING (11) : 052, 051, 048, 047, 045, 041, 040, 038, 037, 023, 022 (tous renvoyés au moins 2 fois ; phase de refus depuis 00:41Z).
+
+---
+
+
 ## 00:41Z — 2e relanceur (2e tour en cours)
 Compte : démarrées 29 (Parcours ; + lots D et M) / encore PENDING 12 / refusées 9
 - Lots : B FINI ; G RUNNING ; D et M relancés et DÉMARRÉS (00:15Z).
