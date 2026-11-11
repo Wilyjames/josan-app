@@ -216,5 +216,8 @@ Non-régression des fautes qui touchent kraftstoff/logic.js, rejouées sur 391e5
 |---|---|---|---|---|---|---|
 | total | **210** | **3** | **197** | 17 | 110 | 16 |
 
+## EXPRESS 31i (prod @50b269f5a, HOTFIX Leitstand Kraftstoff) — 15:55Z
+Seuls fichiers de l'app : src/modules/kraftstoff/*. Non-régression : les 20 fautes Kraftstoff PROUVÉES ayant un banc, rejouées sur 50b269f5a (TMPDIR/BANK_TMP=/tmp/bi neuf), restent vertes (code 0). P073-F4 reste ROUVERTE (rouge). Compte inchangé : 210 / 3 / 197 / 17 / 110 / 16.
+
 ## POINT D'ARRÊT
-11.11 15:10Z — compte de l'EXPRESS 31h FINI (15:20Z) : 210 PROUVÉES / 3 ROUVERTES / 197 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
+11.11 15:10Z — compte de l'EXPRESS 31i FINI (15:55Z) : 210 PROUVÉES / 3 ROUVERTES / 197 pas dans ce train / 17 non tranchables / 110 ouvertes / 16 décisions. Seul vivant : le chef. Prochain pas : train ou express suivant → même méthode (DELTA-32.md, DELTA-31g.md) ; un BANK_TMP neuf PAR TÊTE ; ne jamais recopier un code vert joué sur la branche du correctif comme verdict de prod.
