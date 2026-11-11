@@ -1,0 +1,117 @@
+// ============================================================
+//  AUDIT-1111 · AD-4 (M2, décision du propriétaire 11.11) — LE CONGÉ AU
+//  PRORATA DE L'EINTRITT ET DE L'AUSTRITT (§5 BUrlG).
+//
+//  Constat (docs/AUDIT-1111/verwaltung.md §3) : le prorata était absent
+//  partout. Un homme entré le 15.03 recevait tout le droit de l'année ; un
+//  homme sorti le 30.06 aussi. `ficheLuecken.js` le nommait (« Eintritt
+//  (Urlaub au prorata, Lohn) ») sans que rien ne le calcule.
+//
+//  Décision : calcul AUTOMATIQUE, 1/12 du droit annuel par mois COMPLET de
+//  contrat dans l'année, derrière un interrupteur client AUS par défaut :
+//  `app_config.read_from["verwaltung:ad4_urlaub_anteilig"] = "ein"`.
+//  AUS (absent, toute autre valeur, carte illisible) : rien ne change, au
+//  jour près — la fonction rend `urlaubsAnspruchStandard(ma)` tel quel.
+//
+//  EIN, pour l'année affichée (celle de `now`) :
+//   · année d'Eintritt : droit × (mois complets de l'Eintritt au 31.12) / 12 ;
+//   · année d'Austritt : droit × (mois complets du 01.01 à l'Austritt) / 12 ;
+//   · les deux la même année : les mois complets entre les deux ;
+//   · toute autre année : le droit entier, inchangé.
+//  Un mois est COMPLET quand son 1er ET son dernier jour sont sous contrat
+//  (Eintritt 15.03 → avril à décembre = 9 ; Eintritt 01.03 → mars compte ;
+//  Austritt 30.06 → janvier à juin = 6 ; Austritt 15.06 → 5).
+//
+//  ARRONDI — §5 Abs. 2 BUrlG : « Bruchteile von Urlaubstagen, die mindestens
+//  einen halben Tag ergeben, sind auf volle Urlaubstage aufzurunden. »
+//  Une fraction d'AU MOINS un demi-jour s'arrondit au jour entier SUPÉRIEUR
+//  (12,5 → 13 ; 18,75 → 19). En dessous d'un demi-jour, la fraction RESTE
+//  telle quelle (4,33 reste 4,33) : la loi n'arrondit pas vers le bas. Elle
+//  est seulement notée à deux décimales, pour l'écran.
+//
+//  CE QUE LE PRORATA NE FAIT PAS :
+//   · il ne retire aucun jour déjà pris : `genommen` n'est pas lu ici. Seuls
+//     le droit affiché et, par lui, le solde changent ;
+//   · il ne touche que le droit DÉRIVÉ (Stammdaten « Urlaub/J. », sinon le
+//     contrat). Un Anspruch saisi à la main dans l'Urlaubskonto garde le
+//     dernier mot (n°64, W1-e) : il peut déjà être un prorata fait à la main,
+//     on ne le réduit pas une seconde fois ;
+//   · il n'écrit rien : lecture pure, rien au magasin.
+//
+//  Fiche : docs/schalter/verwaltung-ad4-urlaub-anteilig.md.
+//  Fichier NEUF : logic.js, repository.js et VerwaltungBereich.jsx sont cités
+//  par numéro de ligne ; les appels changent sur leur ligne, sans en ajouter.
+// ============================================================
+import { readFromKarte } from "../../data/backendFlag.js";
+import { urlaubsAnspruchStandard } from "../../lib/vertrag.js";
+
+export const AD4_SCHALTER = "verwaltung:ad4_urlaub_anteilig";
+
+const ISO = /^(\d{4})-(\d{2})-(\d{2})/;
+
+/** L'interrupteur. Une carte illisible = AUS. */
+export function ad4UrlaubAnteiligAn() {
+  try { return readFromKarte()[AD4_SCHALTER] === "ein"; } catch { return false; }
+}
+
+/** "AAAA-MM-JJ…" → { j, m, t } ou null (date illisible). */
+function tagLesen(v) {
+  const r = ISO.exec(String(v || "").trim());
+  if (!r) return null;
+  const j = +r[1], m = +r[2], t = +r[3];
+  if (m < 1 || m > 12 || t < 1 || t > 31) return null;
+  return { j, m, t };
+}
+
+const letzterTag = (j, m) => new Date(Date.UTC(j, m, 0)).getUTCDate();
+
+/** Le nombre de mois COMPLETS de contrat dans l'année `jahr`, ou `null` quand
+ *  ni l'Eintritt ni l'Austritt ne tombent dans cette année (pas de prorata). */
+export function volleMonate(eintritt, austritt, jahr) {
+  const ein = tagLesen(eintritt), aus = tagLesen(austritt);
+  const einHier = !!ein && ein.j === jahr, ausHier = !!aus && aus.j === jahr;
+  if (!einHier && !ausHier) return null;
+  let n = 0;
+  for (let m = 1; m <= 12; m++) {
+    // le 1er du mois est-il sous contrat ?
+    const ersterDrin = !einHier || ein.m < m || (ein.m === m && ein.t === 1);
+    // le dernier jour du mois est-il sous contrat ?
+    const letzterDrin = !ausHier || aus.m > m || (aus.m === m && aus.t >= letzterTag(jahr, m));
+    if (ersterDrin && letzterDrin) n++;
+  }
+  return n;
+}
+
+/** §5 Abs. 2 BUrlG : une fraction d'au moins un demi-jour → jour entier
+ *  supérieur ; en dessous, la fraction reste (notée à deux décimales). */
+export function anteilRunden(x) {
+  const genau = Math.round(x * 1e9) / 1e9;         // bruit des flottants
+  const ganz = Math.floor(genau);
+  const rest = genau - ganz;
+  if (rest >= 0.5) return ganz + 1;
+  return Math.round(genau * 100) / 100;
+}
+
+/** Le droit annuel au prorata pour l'année de `now`. Rend `standard` inchangé
+ *  quand il est `null`, quand l'année n'est ni celle de l'Eintritt ni celle de
+ *  l'Austritt, ou quand le contrat couvre les 12 mois. */
+export function anspruchAnteilig(standard, ma, jahr) {
+  if (standard == null) return standard;
+  const n = volleMonate(ma && ma.eintritt, ma && ma.austritt, jahr);
+  if (n == null || n >= 12) return standard;
+  return anteilRunden((+standard * n) / 12);
+}
+
+const jahrVon = (now) => {
+  const d = now instanceof Date ? now : new Date(now == null ? Date.now() : now);
+  return isNaN(d) ? new Date().getFullYear() : d.getFullYear();
+};
+
+/** CE QUE LES ÉCRANS APPELLENT à la place de `urlaubsAnspruchStandard(ma)`.
+ *  AUS : exactement `urlaubsAnspruchStandard(ma)`. EIN : son prorata pour
+ *  l'année de `now`. */
+export function urlaubsAnspruchStandardAnteilig(ma, now = new Date()) {
+  const std = urlaubsAnspruchStandard(ma);
+  if (!ad4UrlaubAnteiligAn()) return std;
+  return anspruchAnteilig(std, ma, jahrVon(now));
+}

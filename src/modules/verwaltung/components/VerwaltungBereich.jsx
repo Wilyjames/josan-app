@@ -39,7 +39,7 @@ import { klickbar } from "../../koordination/logic.js"; import { uebertragJahrVo
 // d une phrase recopiee ici : `dossierText` et `erneuerungText` sont des cles de
 // dictionnaire, `aktionLabel` compose la phrase et son compte.
 import { ablaufVorschau, dossierText, erneuerungText, aktionLabel, ABLAUF_STAND, UNBEKANNT_GRUND_TEXT } from "../../../lib/vorschauAblauf.js";
-import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
+import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js"; import { urlaubsAnspruchStandardAnteilig } from "../urlaubAnteilig.js";   // AD-4 (11.11) : prorata Eintritt/Austritt, interrupteur AUS par défaut
 // 01.10.2026 · S1 (Wortlaut 274, concept « entreprise vivante » v1 §5) — LA
 // LECTURE DE COUVERTURE DES OBLIGATIONS. Elle entre ICI et nulle part ailleurs :
 // la mission interdit un écran neuf, et c'est le dossier du Mitarbeiter qui
@@ -1951,7 +1951,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
             const m = mitarbeiter.find((x) => x.id === dossierMa);
             if (!m) return <div className="hint">{tt("Bitte einen Mitarbeiter wählen.")}</div>;
             const k = vw.urlaubKonto[m.id] || {};
-            const std = urlaubsAnspruchStandard(m);          // n°64 : Vollzeit 24 · Teilzeit 12
+            const std = urlaubsAnspruchStandardAnteilig(m, now);          // n°64 : Vollzeit 24 · Teilzeit 12 · AD-4 : au prorata sous `verwaltung:ad4_urlaub_anteilig`
             const anz = urlaubAnspruchAnzeige(k, std);
             const belegt = belegtParMa[m.id] || {};          // n°235
             const gen = urlaubGenommenEffektiv(k, belegt);
@@ -2074,7 +2074,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                 // contrat ne dérive AUCUN droit, le reste tombait en négatif.
                 // Les deux cellules lisent désormais les helpers d'affichage,
                 // ceux que la fiche individuelle utilise 70 lignes plus haut.
-                const std = urlaubsAnspruchStandard(m);
+                const std = urlaubsAnspruchStandardAnteilig(m, now);   // AD-4 : au prorata sous `verwaltung:ad4_urlaub_anteilig` (AUS : inchangé)
                 const anspr = urlaubAnspruchAnzeige(k, std);
                 // n°235 : le solde se calcule sur ce qui a été RÉELLEMENT pris.
                 const belegt = belegtParMa[m.id] || {};

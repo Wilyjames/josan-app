@@ -23,7 +23,7 @@ import { monatsBereich, wochenRaster, wocheFuer } from "./monate.js"; import { g
 import { sGet } from "../../../lib/storage.js";
 import { maByName, PAUSENREGEL } from "../../../lib/lohn.js";
 import { funktionKurz } from "../../../lib/funktionen.js";
-import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
+import { urlaubsAnspruchStandardAnteilig } from "../../verwaltung/urlaubAnteilig.js";   // AD-4 (11.11)
 import { spiegelFuer } from "../../zeitbefund/spiegel.js";
 import { istGeprueft } from "../../zeitbefund/maRecht.js";
 import { maStundenTeilen, wocheImZeitraum, istGeleistet } from "../../zeitbefund/maStundenZeitraum.js";
@@ -197,7 +197,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const kontoRoh = (vwMa.urlaubKonto || {})[ma && ma.id] || {};
   const now = new Date(jetztMin * 60000);
   const anzJ = urlaubKontoAnzeige(kontoRoh, now); const konto = anzJ.konto;
-  const std = urlaubsAnspruchStandard(ma || {});
+  const std = urlaubsAnspruchStandardAnteilig(ma || {}, now);   // AD-4 : au prorata sous `verwaltung:ad4_urlaub_anteilig` (AUS : inchangé)
   const anz = urlaubAnspruchAnzeige(konto, std);
   const yr = anzJ.uebernommen ? now.getFullYear() : (kontoRoh.jahr || now.getFullYear());
   const total = anz.wert == null ? 0 : anz.wert;
