@@ -153,7 +153,7 @@ export function datevBetrag(x) {
 
 /** Échappe un champ CSV (guillemets DATEV : double les " et entoure si besoin). */
 export function csvFeld(v, { immerQuote = false } = {}) {
-  const s = v == null ? "" : String(v);
+  const roh = v == null ? "" : String(v), s = /^[=+\-@\t\r]/.test(roh) && !/^[+-]?\d[\d.]*(?:,\d+)?$/.test(roh) ? "'" + roh : roh;   // revue 11.11 (abwesenheit H1) : « =HYPERLINK(…) » n'est pas exécuté par Excel ; un montant « -12,50 » reste un nombre
   const muss = immerQuote || /[";\n\r]/.test(s);
   const e = s.replace(/"/g, '""');
   return muss ? `"${e}"` : e;
