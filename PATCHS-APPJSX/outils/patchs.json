@@ -1,0 +1,56 @@
+[
+ {
+  "faute": "P100-13",
+  "ligne": 3601,
+  "avant": "  const[busy,setBusy]=useState(false);const[err,setErr]=useState(\"\");",
+  "apres": "  const[busy,setBusy]=useState(false);const[err,setErr]=useState(\"\");useEffect(()=>{const esc=(e)=>{if(e.key===\"Escape\"||e.key===\"Esc\")onClose&&onClose();};window.addEventListener(\"keydown\",esc);return()=>window.removeEventListener(\"keydown\",esc);},[onClose]);   /* P100-13 : « Passwort ändern » se ferme à Échap (même geste que la feuille Antrag) */"
+ },
+ {
+  "faute": "P100-13",
+  "ligne": 3608,
+  "avant": "    <div className=\"modal\">",
+  "apres": "    <div className=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-label={tt(\"Passwort ändern\")}>"
+ },
+ {
+  "faute": "P100-12",
+  "ligne": 4804,
+  "avant": "  const ortErsetzenNaechst=useRef(false);",
+  "apres": "  const ortErsetzenNaechst=useRef(false);const ortObjektFolgt=useRef(null);   /* P100-12 : la vue dont la Personalakte s ouvre au rendu suivant (une seule entrée d historique) */"
+ },
+ {
+  "faute": "P100-12",
+  "ligne": 4958,
+  "avant": "    const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current;ortErsetzenNaechst.current=false;",
+  "apres": "    const folgt=ortObjektFolgt.current,folgtHier=!!folgt&&(ortPfad+\"/\").startsWith(\"/\"+folgt+\"/\"),folgtDa=folgtHier&&ortPfad.includes(\"/person-\");if(folgt&&(!folgtHier||folgtDa))ortObjektFolgt.current=null;const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current||folgtDa;ortErsetzenNaechst.current=false;   /* P100-12 : l adresse de la personne REMPLACE celle de l écran qu on vient d ouvrir pour elle */"
+ },
+ {
+  "faute": "P100-12",
+  "ligne": 5619,
+  "avant": "          if(z&&z.personId&&v===\"bestaetigungen\")setPersonZiel({id:z.personId,t:Date.now()});}}/>}",
+  "apres": "          if(z&&z.personId&&v===\"bestaetigungen\"){setPersonZiel({id:z.personId,t:Date.now()});if(view!==v)ortObjektFolgt.current=v;   /* P100-12 */}}}/>}"
+ },
+ {
+  "faute": "VIDEO-28",
+  "ligne": 20775,
+  "avant": "    const a=await frage({titel:tt(\"Benachrichtigungen aktivieren\"),",
+  "apres": "    const a=await frage({titel:tt(\"Benachrichtigungen aktivieren\"),gefahr:false,   /* Vidéo n°28 : allumer les avis n est pas une suppression — « ? » et bouton primaire */"
+ },
+ {
+  "faute": "P049-F2",
+  "ligne": 18973,
+  "avant": "      <label className=\"lbl\">{tt(\"Ziel-Stunden/Woche (Auslastung)\")}<StammTextFeld className=\"inp\" type=\"number\" inputMode=\"decimal\" wert={sd.zielStunden||40} normalisieren={zielStundenNormal(sd.zielStunden)}",
+  "apres": "      <label className=\"lbl\">{tt(\"Ziel-Stunden/Woche (Auslastung)\")}<StammTextFeld className=\"inp\" type=\"text\" inputMode=\"decimal\" wert={sd.zielStunden||40} normalisieren={zielStundenNormal(sd.zielStunden)}"
+ },
+ {
+  "faute": "P036-F1",
+  "ligne": 10992,
+  "avant": "                            <span className={\"wchip \"+chip[sek.ebene]}>{tt(pt.text)}{pt.zahl?` (${pt.zahl})`:\"\"}</span>",
+  "apres": "                            <span className={\"wchip \"+chip[sek.ebene]}>{pt.grund?sperrText([pt.grund],tt,dateLabel):<>{tt(pt.text)}</>}{pt.zahl?` (${pt.zahl})`:\"\"}</span>"
+ },
+ {
+  "faute": "P028-1-RESTE",
+  "ligne": 11217,
+  "avant": "      tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{if(oeffneZiel)oeffneZiel(z);}}}/></DispoFalte>",
+  "apres": "      tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>oeffneZiel?oeffneZiel(z):false}}/></DispoFalte>"
+ }
+]

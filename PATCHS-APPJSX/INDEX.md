@@ -10,6 +10,25 @@ App.jsx n'est PAS touché sur cette branche. Bancs : `src/__tests__/u-prep2-1111
 | P100-12 | 4804, 4958, 5619 | prêt | p100-12-suche-person-ein-verlaufseintrag.rouge.test.js — 1 / 1 / 0 / 0 |
 | P100-13 | 3601, 3608 | prêt | p100-13-passwort-fenster-escape.rouge.test.js — 1 / 1 / 0 / 0 |
 | VIDEO-28 | 20775 | prêt | video-28-push-frage-nicht-gefahr.rouge.test.js — 1 / 1 / 0 / 0 |
+| P049-F2 (026–050, zone Lot C) | 18973 | prêt | p049-f2-ziel-stunden-komma.rouge.test.js — 1 / 1 / 0 / 0 |
+| P036-F1, part App (zone Lot C ; l'autre moitié est einsatzsteuerung/logic.js:894, 1228) | 10992 | prêt | p036-f1-nicht-moeglich-sagt-motiv.rouge.test.js — 1 / 1 / 0 / 0 |
+| P028-1-RESTE (3e porte gehZu, reste d'une faute dite corrigée par 07ed8e405a) | 11217 | prêt | p028-1-frage-an-josan-tuer-antwortet.rouge.test.js — 1 / 1 / 0 / 0 |
+
+Lot 2 : lignes relevées sur a/u-app1-1111 **0d6154d05** (texte identique au train) ; NON re-vérifiées contre une tête plus récente du porteur.
+Outils : `PATCHS-APPJSX/outils/patchs.json` (les 9 remplacements, AVANT/APRÈS exacts) et `appliquer.py <source> <copie> patchs.json [faute…]` (fabrique une copie corrigée hors dépôt ; refuse si l'AVANT ne se trouve pas une fois).
+
+## Reçues, NON traitées (à la relève)
+
+| faute | lignes | consigne du chef |
+|---|---|---|
+| P074, part App (MatTeamMsg, Tages-Nachricht Material par le QM) | 15361 | garde `kannMaterial` DERRIÈRE interrupteur AUS (`read_from["<nom>"]="ein"`), fiche docs/schalter/<nom>.md dans le patch ; import `readFromKarte` : zone Lot C (l.36) ou alias `kastenKarte` d'A.u-app2 (l.601) s'il est posé. PRIORITAIRE. Annule mon classement « décision, pas une faute » plus bas. |
+| P059-6 (Stundenlöhne, « ⏳ wird gesendet ») | 14141 (+ 619, 14185, 14195) | texte : bus `voir --id 20261111T035347Z-M1_lot-k-A-y3ja` ; part hors App.jsx sur origin/a/lot-k-paie-reste-1111 ; zone Lot C ; prouver qu'aucun calcul de paie ne change |
+| Vidéo hors App.jsx | — | INFO à M1.r17b pour savoir quels propriétaires ont reçu ; sinon RENDU « FAUTE » à chacun ; CSS à A.u-styles-prep. Non fait. |
+
+## Relecture 026–050 (étape 2) — état
+
+Vérifié : les 74 bancs `lot-c-app-1111` rejoués sur a/u-app1-1111 0d6154d05 → code 0 (252 tests). Les bancs rouges des parcours 026–050 rejoués sur la même tête : 72 fichiers rouges sur 84, presque tous sur des modules, la lib ou faute de build navigateur ; `konto-speichern…` et `lupe-findet-papierkorb…` (050) ne sont rouges que parce que leur harnais ignore `normTel` / `menueZentrale` (la correction du Lot C est là).
+Restent à instruire dans 026–050 : P032-3 (5726/6140 — dépend d'un export neuf du module ln, `LN_REGEL_REITER`), P032-4 (appels `computeWeek` / `lnTagGedeckt`, dépend de lib/woche.js), P047-F5 (= P025-F4, 4334), P031-F5 (18001, à relire), P034-02 et P042-1/2 (causes hors App.jsx, à confirmer), P028-3 (lib/fehlerKlartext.js : pas App.jsx).
 
 ## En cours / à instruire
 

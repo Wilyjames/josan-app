@@ -1,12 +1,14 @@
 # VIDEO-28 — Plan → Push : la boîte « Benachrichtigungen aktivieren » a la corbeille et le bouton rouges
 
+**= train** — texte AVANT identique sur 2a8b95bc09 (train) et sur a/u-app1-1111 0d6154d05.
+
 - Parcours : Vidéo MA (captures 390×844, monde palette)
 - Rapport : `origin/a/video-ma-1111:video-ma/Defauts-vus-dans-l-app.md`, n°28
 - État : **prêt** (préparé par A.u-prep2 ; App.jsx non touché sur cette branche)
 
 ## Lignes
 
-| ligne sur `origin/claude/coord-trains-27-28-pamhni` (2a8b95bc09) | ligne sur `origin/a/u-app1-1111` (7db2904223) | le Lot C a touché cette ligne ? |
+| ligne sur `origin/claude/coord-trains-27-28-pamhni` (2a8b95bc09) | ligne sur `origin/a/u-app1-1111` (0d6154d05) | le Lot C a touché cette ligne ? |
 |---|---|---|
 | 20775 | 20775 | non (texte identique sur les deux branches) |
 
@@ -45,7 +47,7 @@ Banc existant `src/lib/__tests__/wortlaut-477-notifikationen.test.js:288` éping
 | passage | commande | code de sortie |
 |---|---|---|
 | ROUGE — App.jsx du dépôt (2a8b95bc09) | `npx vitest run src/__tests__/u-prep2-1111/video-28-push-frage-nicht-gefahr.rouge.test.js` | 1 |
-| ROUGE — App.jsx d'`a/u-app1-1111` (7db2904223) | `UPREP2_APP=<copie app1> npx vitest run …` | 1 |
+| ROUGE — App.jsx d'`a/u-app1-1111` (0d6154d05) | `UPREP2_APP=<copie app1> npx vitest run …` | 1 |
 | VERT — copie corrigée de la base, hors dépôt | `UPREP2_APP=<scratch>/App.base.corrige.jsx npx vitest run …` | 0 |
 | VERT — copie corrigée d'app1, hors dépôt | `UPREP2_APP=<scratch>/App.app1.corrige.jsx npx vitest run …` | 0 |
 

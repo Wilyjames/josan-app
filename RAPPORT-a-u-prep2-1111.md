@@ -26,5 +26,10 @@ Non joué : la passe complète des bancs du dépôt sur une App.jsx corrigée (e
 - VIDEO-28 : `gefahr:false`, par analogie avec P095-F3 (Lot C) et la clause 460.
 - P081-D1 écartée : ouvrirait un droit que le serveur ne donne pas.
 
-## POINT D'ARRÊT
-fini pour 051–100 + Vidéo : plus aucune faute App.jsx non préparée (lot 1 = 3 patchs, tête be6bd4552). VIDEO-8 instruit : la cause est dans maTeamB1 (TeamMaB1.jsx:147), pas dans App.jsx. Les autres défauts Vidéo sont dans des modules ou du CSS (INDEX). Je reste à l'écoute des fautes distribuées par le chef ; à chaque « TRAIN n en prod » : merge + re-vérification des lignes des patchs non appliqués.
+## Étape 2 (ordre du chef) — relecture 026–050, lot 2
+- Trois patchs de plus, prêts : `P049-F2.md` (l.18973), `P036-F1.md` (l.10992, moitié App.jsx), `P028-1-RESTE.md` (l.11217). Bancs : 1 / 1 / 0 / 0 chacun (rouge train, rouge app1 0d6154d05, vert copies corrigées). Les six bancs ensemble : 1, 1, 0, 0 (19 tests).
+- Vérification des « CORRIGÉES » : bancs du Lot C rejoués sur la tête du porteur → 0.
+- Commits : plus de ligne Co-Authored-By depuis l'ordre du chef (les deux premiers commits la portent, non réécrits).
+
+## POINT D'ARRÊT (relève)
+Lots 1 et 2 poussés (6 patchs prêts ; lot 2 PAS encore rendu sur le bus). NON traitées : P074 part App (prioritaire, interrupteur AUS), P059-6, l'INFO à M1.r17b pour les défauts Vidéo hors App.jsx, et la fin de 026–050 (liste dans INDEX.md). Les lignes du lot 2 sont relevées sur a/u-app1-1111 0d6154d05 : à re-vérifier contre la tête actuelle du porteur. Hors dépôt (scratchpad, perdu à la relève) : copie de travail du porteur et copies corrigées — se refont avec `PATCHS-APPJSX/outils/`.
