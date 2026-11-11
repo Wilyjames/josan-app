@@ -32,9 +32,9 @@ export function treffpunktTeile(tp) {
   const m = roh.match(URL_RE);
   if (!m) return { text: roh, url: null, host: "" };
   // Une parenthèse ou une ponctuation finale appartient à la phrase, pas au lien.
-  let url = m[0].replace(/[),.;]+$/, "");
+  let url = m[0].replace(/[),.;!]+$/, "");
   const text = (roh.slice(0, m.index) + roh.slice(m.index + m[0].length))
-    .replace(/\s{2,}/g, " ").replace(/^[\s,;·-]+|[\s,;·-]+$/g, "").trim();
+    .replace(/\s{2,}/g, " ").replace(/^[\s,;·-]+|[\s,;·(-]+$/g, "").trim();   // audit 11.11 (mod-lib T10) : « Tor (https://…). » ne laisse pas une parenthèse orpheline
   // Pas d'initialisation morte : le catch sort, donc `host` est
   // toujours affecté quand on le lit.
   let host;

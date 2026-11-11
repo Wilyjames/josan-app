@@ -151,7 +151,7 @@ export function sucheAlles(q, quellen = {}) {
   }
 
   // Mitarbeiter — nom, téléphone, e-mail, fonction, adresse de départ
-  for (const m of (sd.mitarbeiter || [])) {
+  for (const m of (sd.mitarbeiter || []).filter(Boolean)) {
     const hay = norm([m.name, m.tel, m.email, m.funktion, m.start].filter(Boolean).join(" "));
     if (hay.includes(query))
       // N3 : la personne s'ouvre sur sa Personalakte quand le profil l'a ;
@@ -206,7 +206,7 @@ export function sucheAlles(q, quellen = {}) {
   for (const k of (sd.kunden || [])) if (norm(k).includes(query))
     add(tt("Kunde"), "🏢", k, tt("Kunden-Stammdaten"), ersteErlaubte(allow, "stamm", "plan"));
   // Anträge
-  for (const a of (antraege || [])) {
+  for (const a of (antraege || []).filter(Boolean)) {
     const hay = norm([a.name, a.typ, a.detail, a.grund].filter(Boolean).join(" "));
     if (hay.includes(query))
       add(tt("Antrag"), "📩", `${a.name || ""} — ${a.typ || ""}`, a.detail || a.grund || "",
@@ -292,9 +292,9 @@ export function sucheAlles(q, quellen = {}) {
   //    ciblage plus fin n'existe aujourd'hui (le promettre serait un saut qui
   //    n'a pas lieu, n°300).
   const gesehenZusatz = new Set();
-  weeks.forEach((w) => (w.blocks || []).forEach((b, bi) => {
-    const titel = (b.titles || []).find(Boolean) || "";
-    (b.days || []).forEach((tag) => {
+  weeks.forEach((w) => ((w && w.blocks) || []).forEach((b, bi) => {   // audit 11.11 (mod-lib T12) : un trou dans l'état (semaine ou Kasten null) ne blanchit pas la recherche
+    const titel = ((b && b.titles) || []).find(Boolean) || "";
+    ((b && b.days) || []).forEach((tag) => {
       const z = tag ? zusatzNormalisieren(tag.z) : null;
       if (!z) return;
       const ort = [titel, b.addr].filter(Boolean).join(" · ");

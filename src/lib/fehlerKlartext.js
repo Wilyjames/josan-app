@@ -119,7 +119,7 @@ const REGELN = [
 ];
 
 // Französisch (RAISE-Texte) und Englisch, die keine Regel nennt.
-const FRANZOESISCH = /\b(refus[ée]e?s?|pas de session|interdit|introuvable|impossible|lecture|écriture|sauvegarde|clé|déjà|n'existe pas|non autoris[ée]|manquant)\b/i;
+const FRANZOESISCH = /(?:^|[^\p{L}\p{N}_])(refus[ée]e?s?|pas de session|interdit|introuvable|impossible|lecture|écriture|sauvegarde|clé|déjà|n'existe pas|non autoris[ée]|manquant)(?![\p{L}\p{N}_])/iu;   // audit 11.11 (mod-lib T5) : `\b` ne voit pas une lettre accentuée — « clé non admise », « écriture refusé » sortaient en français
 const ENGLISCH_WORT = /\b(the|is|not|failed|error|invalid|unable|cannot|could|denied|unexpected|must|should|does|was|found|missing|required|exception|undefined)\b/gi;
 const DEUTSCH = /[äöüßÄÖÜ]|\b(der|die|das|nicht|bitte|wurde|keine?|ist|und|fehlgeschlagen|Fehler)\b/;
 

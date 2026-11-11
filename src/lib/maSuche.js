@@ -32,5 +32,5 @@ export function maPasst(m, suche) {
   const tel = String(m.tel || "").replace(/\D+/g, "");
   const felder = [m.name, m.email, m.start].flatMap(woerter);
   return gesucht.every((g) => felder.some((f) => f.startsWith(g))
-    || (/^\+?\d+$/.test(g) && tel.includes(g.replace(/\D+/g, ""))));
+    || (/^\+?\d+$/.test(g) && (tel.includes(g.replace(/\D+/g, "")) || (/^0[1-9]/.test(g) && tel.includes(g.slice(1))))));   // audit 11.11 (mod-lib T6) : « 0171 » trouve le numéro rangé « 49171… »
 }

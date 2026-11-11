@@ -868,7 +868,7 @@ function sollMenge(v) {
   let t = txt(v);
   if (!t) return null;
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
-  else if (/^-?\d{1,3}(?:\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  else if (/^-?[1-9]\d{0,2}(?:\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");   // audit 11.11 (mod-lib N1) : « 0.125 » reste un huitième (un groupe de milliers ne commence pas par 0 — règle de deZahl)
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
 }

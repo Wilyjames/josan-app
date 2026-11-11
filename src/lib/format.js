@@ -155,7 +155,7 @@ export const isX=(x)=>["x","X","1","ja","JA","Ja","✓"].includes(clean(x));
 // Même arrondi `toFixed`, même signe, même « 0,00 € » pour l'illisible ; seuls les entiers se
 // groupent par trois. UNE fabrique : `euroTausend` (lot Lohn, AUD-D16-G5-004) devient son alias.
 // Jamais pour un CSV/DATEV : ceux-là écrivent `toFixed(2)` nu (lib/export/datev.js, lohn/logic.js).
-export const euro=(n)=>`${Number(n||0).toFixed(2).replace(".",",").replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."))} €`;
+export const euro=(n)=>`${rund2(n).toFixed(2).replace(".",",").replace(/^(-?)(\d+)/,(m,sg,d)=>sg+d.replace(/\B(?=(\d{3})+(?!\d))/g,"."))} €`;
 // 04.11.2026 · AUD-D16-G5-004 — « 2.556,80 € » à la KPI, « 2556,80 € » à la ligne Summe : le lot Lohn
 // avait posé `euroTausend` à côté d'`euro`. Depuis AUD-D17-301, `euro` groupe lui-même : ALIAS gardé
 // pour les écrans Lohn qui l'importent, une seule fabrique.
@@ -232,15 +232,15 @@ export const prozent=(n)=>{
 // (dokumentation/logic.js dateiTeil, lib/export/brand.js, verlauf/csv.js).
 const DATEI_UMLAUT={ä:"ae",ö:"oe",ü:"ue",Ä:"Ae",Ö:"Oe",Ü:"Ue",ß:"ss"};
 export const dateiSicher=(s)=>String(s==null?"":s).replace(/[äöüÄÖÜß]/g,(c)=>DATEI_UMLAUT[c]).replace(/[^\w.-]+/g,"-");
-export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(".",",")} h`;
+export const stunden=(h)=>`${Number(h||0).toFixed(1).replace(/^-(0\.0)$/,"$1").replace(".",",")} h`;   // audit 11.11 (mod-lib K2) : jamais « -0,0 h »
 export const parseHM=(s)=>{const m=/^(\d{1,2})[:.](\d{2})/.exec(clean(s));return m?(+m[1])*60+(+m[2]):null;};
-export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":").padStart(5,"0"),m[2].replace(".",":").padStart(5,"0")]:[null,null];}   // revue 11.11 (durchfuehrung H2) : « 7:00-15:00 » rend « 07:00 » (champ type=time, comparaisons de texte)
+export function splitUhrzeit(u){const m=/^(\d{1,2}[:.]\d{2})\s*[-–]\s*(\d{1,2}[:.]\d{2})/.exec(clean(u));return m?[m[1].replace(".",":").padStart(5,"0"),m[2].replace(".",":").padStart(5,"0")]:[null,null];}export const uhrzeitGueltig=(u)=>{const t=splitUhrzeit(u).map((x)=>{const m=x&&/^(\d{1,2}):(\d{2})$/.exec(x);return m&&+m[2]<=59&&(+m[1])*60+(+m[2])<=1440?(+m[1])*60+(+m[2]):null;});return t[0]!=null&&t[1]!=null&&t[0]!==t[1]&&!(t[0]===1440&&t[1]===0);};   // audit 11.11 (mod-lib P091-4) : UNE question « cette Uhrzeit est-elle une vraie plage ? » — heures ≤ 24:00, minutes ≤ 59, durée non nulle (ce que la paie compte)   // revue 11.11 (durchfuehrung H2) : « 7:00-15:00 » rend « 07:00 »
 // S065-4 / S064-6 — `fmtH(-30)` rendait « -1:-30 » : `Math.floor` descend sur
 // un negatif et `%` garde le signe du dividende. Le signe se lit AVANT le
 // calcul et se pose une fois, comme `fmtCountdown` le fait depuis le 02.09.
 export const fmtH=(min)=>{const n=min||0,s=n<0?"-":"",a=Math.abs(n);
   return `${s}${Math.floor(a/60)}:${String(a%60).padStart(2,"0")}`;};
-export const initials=(n)=>Array.from(clean(n).split(" ").filter(Boolean).map(w=>Array.from(w)[0]).join("")).slice(0,2).join("").toUpperCase();   // revue 11.11 : par caractère, pas par unité UTF-16 — « 😀 Max » ne rend plus une moitié d'emoji
+export const initials=(n)=>clean(n).split(" ").filter(Boolean).map(w=>[...w][0]).slice(0,2).join("").toUpperCase();   // audit 11.11 (mod-lib K1) : un émoji en tête de mot reste entier (jamais une demi-paire « � »)
 export function normTel(t){let s=String(t||"").replace(/[^0-9]/g,"");if(!s)return"";
   if(s.startsWith("00"))s=s.slice(2);else if(s.startsWith("0"))s="49"+s.slice(1);
   // S064-7 — LE ZERO INTERURBAIN SURVIVAIT A L'INDICATIF. La forme que les
@@ -388,9 +388,9 @@ export function zahlAusDe(roh) {
   if (typeof roh === "number") return Number.isFinite(roh) ? roh : null;
   let t = String(roh).replace(/[\s\u00a0\u20ac]/g, "").replace(/[\u2212\u2013\u2014]/g, "-");
   if (!t) return null;
-  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  if (t.includes(",") && t.includes(".") && !/^-?\d{1,3}(\.\d{3})+,\d+$/.test(t)) return null; if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");   // audit 11.11 (mod-lib G3) : « 1,234.56 » (anglais) et « 1.2.3,4 » ne sont pas des nombres allemands → null, jamais deviné
   // Que des points, et tous en groupes de trois : des milliers (« 1.150 »).
-  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");   // audit 11.11 (mod-lib G4) : « 0.500 » reste un demi (un groupe de milliers ne commence pas par 0 — règle de deZahl)
   if (!/^-?\d*\.?\d+$/.test(t)) return null;
   const n = Number(t);
   return Number.isFinite(n) ? n : null;

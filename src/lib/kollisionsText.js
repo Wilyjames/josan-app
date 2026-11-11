@@ -235,7 +235,7 @@ export function serverWertKurz(wert) {
   const s = typeof wert === "string" ? wert : (() => { try { return JSON.stringify(wert); } catch { return String(wert); } })();
   const t = s.replace(/\s+/g, " ").trim();
   if (!t) return "";
-  return t.length > KURZ ? `${t.slice(0, KURZ)}…` : t;
+  return t.length > KURZ ? `${t.slice(0, KURZ).replace(/[\uD800-\uDBFF]$/, "")}…` : t;   // audit 11.11 (mod-lib T8) : jamais une demi-paire (émoji coupé → « � »)
 }
 
 /** La phrase qui NOMME l'état du serveur. Vide quand on ne sait rien — un

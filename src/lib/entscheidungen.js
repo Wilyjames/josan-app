@@ -1085,7 +1085,7 @@ export function entscheidungRang(e, jetzt) {
   // ③ LE RETARD sur la date limite.
   const frist = alsZeit(x.frist);
   if (now != null && frist != null && frist < now) {
-    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist) / TAG_MS) + 1);
+    const tage = Math.min(RANG_VERZUG_MAX_TAGE, Math.floor((now - frist + berlinVersatz(now) - berlinVersatz(frist)) / TAG_MS) + 1);   // audit 11.11 (mod-lib N3) : des JOURS de Berlin, pas des tranches de 24 h — sinon ±1 jour une heure par jour après un changement d'heure
     rang += tage * RANG_VERZUG_JE_TAG;
   }
 
