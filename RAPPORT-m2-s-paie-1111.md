@@ -1,0 +1,56 @@
+# RAPPORT M2.s-paie — serveur de la paie et du temps (11.11.2026)
+
+Branche `m2/s-paie-1111`, née de `origin/claude/coord-trains-27-28-pamhni` @2a8b95bc09.
+Domaines : lohn, zeitbefund, abwesenheit, antraege, bestaetigung. Tout est prouvé en local (vitest + pglite). Aucune lecture du staging ni de la prod.
+
+## 1. Inventaire (base reconstruite, 742 migrations + droits de production)
+- 398 tables, 6 vues, 570 policies, 1196 index, 1359 fonctions.
+- Mes domaines : 58 tables, ~230 fonctions, 2 vues (`urlaub_stand` security_invoker, rien à dire).
+- Ce que l'app appelle VRAIMENT dans mes 5 modules : 7 RPC (`meine_lohnabrechnungen`, `lohn_klaerung_nummer_vergeben`, `ma_status_melden`, `ma_status_lesen`, `woche_bestaetigen`, `schicht_bestaetigen/ablehnen/pendeln`, `eigene_mitarbeiter_id`), 4 lectures de table (`schichten`, `zuweisungen`, `ma_checkin_status`, `app_config`), 1 insertion (`planungs_faelle`). Tout le reste passe par `app_state` (36 clés de paie/temps).
+
+## 2. Fautes (une ligne par faute)
+| n° | Objet | Faute | État | Preuve |
+|---|---|---|---|---|
+| S-PAIE-01 | `app_state_ist_pruefung_garde` (trg_15z, `state:ist`) | LENTEUR : la garde visite toutes les cases à chaque écriture, et pour chaque case changée d'une session Dispo redéroule tout l'ancien document (changées × toutes) | **CORRIGÉE** — migration 20261111420000 (greffe, même jugement) | banc `s-paie-01-ist-garde-pglite.test.js` : rouge sans (code 1), vert avec (code 0) |
+| S-PAIE-02 | policy `app_state_einfuegen` (INSERT) | Un profil qui ÉCRIT une clé sans la LIRE peut la CRÉER quand elle n'existe pas encore. Mesuré : le Teamleiter (schreiben.lohn, sans lohn.select) insère `state:azkkorrektur`, `state:azkeinstellungen`, `state:monatsabschluss` ; l'UPDATE, lui, rend 0 ligne | TROUVÉE, pas corrigée par moi : policy générale d'`app_state` → M2.s-droits (via le chef). Fermer = réduire un droit → interrupteur AUS | mesure §4 |
+| S-PAIE-03 | `app_state_listen_wache` (trg_19) et `app_state_feldprojektion_garde` (trg_17) sur `state:antraege` | LENTEUR : 43 ms + 31 ms sur 97 ms pour UNE demande changée parmi 6 000 (≈ 1 Mo) | TROUVÉE, pas à moi : machinerie générale d'`app_state` → M2.s-index (via le chef) | mesure §4 |
+| S-PAIE-04 | `state:zeitbefunde`, `state:monatsabschluss` lus en entier par un Mitarbeiter via `app_state_eigen_lesen` | FUITE retrouvée par mon balayage | DÉJÀ ÉCRITE : lot L, 20261111111700 et 111300 (branche a/lot-l-sicherheit-1111). Rien refait | — |
+| S-PAIE-05 | `state:ist`, `conf`, `conf2`, `durchfuehrung`, `anwesen` écrits par Kraftstoff / Fuhrpark / Material / LN | droit d'écriture trop large | DÉJÀ ÉCRITE : lot L, 20261111111950 / 111960 (décision 18). Rien refait | — |
+
+Pas une faute (vérifié, laissé) :
+- `state:zeitbefunde` et le statut de `state:monatsabschluss` lus par tous les profils Dispo : c'est la décision W4 du 27.10 (« heures et sources pour tous »), et par analogie avec les décisions 13 et 19 (« on ne cache rien »).
+- Les policies `*_kein_loeschen` sont RESTRICTIVE : aucun DELETE sur les clôtures (`monatsabschluesse`, `wochen_abschluesse`, `buero_monatsabschluss`, leurs journaux).
+- Aucune fonction de mes domaines n'est exécutable par `anon` ; toutes les SECURITY DEFINER ont un `search_path` fixé.
+- Idempotence : `woche_bestaetigen` et `schicht_*` passent par `log_event` + `event_idempotenz` (rejeu = `bereits_verarbeitet`) ; `lohn_klaerung_nummer_vergeben` rend le même numéro pour le même cas (verrou consultatif par mois) ; `ma_status_melden` est un upsert qui ne réécrit jamais une heure déjà posée.
+- Index des filtres envoyés par l'app : `schichten.source_key` (unique), `zuweisungen (schicht_id, mitarbeiter_id)` (unique), `ma_checkin_status (profile_id, zuweisung_ref)` (clé), `ma_checkin_status.updated_at` (tri de `ma_status_lesen`) : tous présents.
+
+## 3. Chiffres avant / après (PGlite : la FORME du travail, pas les ms du staging)
+S-PAIE-01 — écriture de `state:ist` (20 000 cases ≈ 800 Ko), session Dispo, par la vraie porte (UPDATE REST, tous les déclencheurs) :
+| cas | avant | après |
+|---|---|---|
+| 1 case changée | 250 ms | 104 ms |
+| 30 cases changées | 3 434 ms | 119 ms |
+| 30 cases neuves | 3 358 ms | 117 ms |
+Même jugement : 400 écritures tirées au hasard (graine fixe ; Mitarbeiter, Dispo avec et sans `sonder.zeit_abrechnen` ; les 5 refus de la garde, Meldung gardée 22 fois, 39 déplacements purs) → même code, même message, même valeur écrite dans les deux mondes ; plus 60 écritures par la vraie porte.
+
+## 4. Mesures brutes (base à volume : 300 Mitarbeiter, clés de 0,1 à 1 Mo)
+- Matrice 16 rôles × 36 clés (lesbar / schreibbar / part) : faite ; les seuls écarts sont S-PAIE-02, -04, -05.
+- INSERT d'une clé ABSENTE, par rôle (droits de production) : `state:azkkorrektur`, `state:azkeinstellungen`, `state:monatsabschluss` → OK pour administrator, geschaeftsfuehrung, lohn ET teamleiter ; 42501 pour les autres. UPDATE des mêmes clés par le Teamleiter : 0 ligne.
+- Écriture REST d'une case, tous déclencheurs (ms PGlite) : antraege 97 · zeitbefunde 26 · lohn 24 · lohnklaerung 9 · sonstige_antraege 15 · conf2 39 · ist 183 (avant S-PAIE-01) · monatsabschluss 14.
+- Lectures : `app_state_eigen_lesen` Mitarbeiter — antraege 67, conf2 67, ist 30 ; `meine_lohnabrechnungen` 2 ; `lohnmonat_geschlossen` 7 ; `lohn_klaerung_nummer_vergeben` 6.
+
+## 5. Migrations (plage 20261111420000–420999)
+| numéro | sujet | interrupteur |
+|---|---|---|
+| 20261111420000 | S-PAIE-01 : la garde de `state:ist` ne parcourt que les cases changées (greffe) | aucun : rien n'est réduit, aucun calcul changé (prouvé par le banc) |
+Posée nulle part. C'est A.mig qui pose.
+
+## 6. Bancs
+| banc | commande | code |
+|---|---|---|
+| `src/__tests__/m2-s-paie/s-paie-01-ist-garde-pglite.test.js` (3 tests) | `npx vitest run src/__tests__/m2-s-paie` | 0 |
+| le même, sans la migration | `S_PAIE_ROT=1 npx vitest run src/__tests__/m2-s-paie` | 1 (③ tombe : voulu) |
+| voisins : `audit-g2`, `ext20`, `srv-app-state-declencheurs`, `hygiene-base`, `w4/migrationen-versionen-eindeutig`, `w4/w4-reihenfolge-31-32-pglite` (14 fichiers, 149 tests) | `npx vitest run <ces chemins>` | 0 |
+
+## POINT D'ARRÊT
+S-PAIE-01 livrée (wagon 1). Suite : RPC de confirmation (`woche_bestaetigen` : filtre de semaine non indexable), `meine_lohnabrechnungen` (relit tout `state:lohn`), miroirs `kvs_*` de la paie, tables `lohn_*`/`urlaub_*`/`sonstige_antraege` (FK sans index), gardes `app_state_antraege_ma_garde` / `vorschuss_garde` / `lohnklaerung_nur_die_antwort` à volume.
