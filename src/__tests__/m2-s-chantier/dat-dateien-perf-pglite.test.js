@@ -50,7 +50,7 @@ const bloecke = (n) => roh(`
    ('state:personalakte', (select jsonb_build_object('dokumente', jsonb_object_agg('pd' || g, jsonb_build_object('dateiId', 'pf' || g, 'notiz', repeat('w', 150))))::text from generate_series(1, ${n}) g))`);
 
 beforeAll(async () => {
-  db = await basisAufbauen();
+  db = await basisAufbauen({ ohne: ["20261111421400_s_chantier_fk_indizes_dateien.sql"] })   // monde d'AVANT S-CHANTIER-07 (le vert d'après : fk-indizes-dateien-perf-pglite);
   // 400 pièces déposées par le Mitarbeiter du banc (anna-a) : il les lit toutes
   await roh(`
     insert into public.app_state (key, value) select 'file:p' || g, '{"name":"n' || g || '","type":"text/plain","data":"data:text/plain;base64,QUJD"}' from generate_series(1, 400) g;
@@ -144,7 +144,7 @@ describe("dat-07 · clés étrangères sans index sur les tables du domaine", ()
     } finally { await db.exec("rollback"); }
   }, 300000);
 
-  it.fails("S-CHANTIER dat-07 : chaque clé étrangère des tables du domaine vers dateien / baustellen a son index", async () => {
+  it.fails("S-CHANTIER-07 (dat-07), monde SANS 421400 : chaque clé étrangère des tables du domaine vers dateien / baustellen a son index", async () => {
     expect(await ohneIndex()).toEqual([]);
   });
 });
