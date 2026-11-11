@@ -44,8 +44,23 @@ Die Zähler bleiben stehen (nichts wird gelöscht); beim Wiedereinschalten holt 
 
 - **Offline angelegte Fälle**: ohne Netz gibt es keine Server-Nummer; die lokale Nummer kann beim Nachsenden doppelt sein. Abhilfe wäre eine vorläufige Nummer, die beim Nachsenden ersetzt wird — eigene Entscheidung (sichtbare Nummer ändert sich).
 - **Rechnungsnummer einer manuell erfassten Rechnung** (`state:finanzen.rechnungen`, `App.jsx` `BstManuell`): die Nummer wird von der Person getippt (Nummer der echten Rechnung), nicht gezählt — ein Zähler passt nicht. Eine doppelte Erfassung derselben Rechnung ist eine Dubletten-Frage, siehe `src/lib/rechnungDoppelt.js`.
-- `state:dokumentationen.zaehler`, Akten-Nummern (`naechsteAkteNummer`), Mängel-Nummern `M<n>` je Kontrolle: weiter lokal, durch Wächter-Zeile bzw. CAS geschützt. Anmelden = eine Zeile in `nummern_domaenen` (neue Migration) + Aufruf von `nummerZiehen`.
+- **Mängel-Nummern `M<n>` in der Kontrolle-Erfassung** (`KontrolleErfassung.jsx`): bewusst **nicht** angeschlossen. `M1`, `M2` … sind Zeilenkennungen innerhalb EINES Bogens, im Entwurf am Schirm vergeben (ein Klick auf „+ Mangel“), keine Nummer über Geräte hinweg. Ein Server-Zug je Klick würde Nummern für verworfene Zeilen verbrauchen und den Knopf vom Netz abhängig machen; zwei Geräte am selben Bogen kollidieren ohnehin am Bogen selbst.
+
+## Nachtrag 11.11.2026 — AKTE und DOK angeschlossen (Migration `20261111107100`)
+
+| Domäne | Nummer | Bereich | Recht (Schlüssel) | Client |
+|---|---|---|---|---|
+| `akte` | `AKTE-2026-0007` | Jahr | `state:akten` | `src/lib/akteNummer.js` (in `aktenRepository.konsolidieren`) |
+| `dokumentation` | `DOK-2026-EL-0007` | Jahr-Abteilung | `state:dokumentationen` | `src/modules/dokumentation/archivNummer.js` (in `archivieren`) |
+
+Der Zähler im Carnet (`state:dokumentationen.zaehler`) wird weiter geschrieben und folgt der vergebenen Nummer; er geht nie unter eine vergebene Nummer zurück. Mit Server-Nummer ist ein inzwischen bewegter Zähler kein Konflikt mehr — außer die Nummer steht schon im Carnet (alter Client dazwischen): dann Kollision wie heute, der nächste Versuch zieht die nächste Nummer. Eine neue **Version** einer vorhandenen Linie zieht nichts (sie behält ihre Nummer).
+
+Migration `20261111107100`: zwei Zeilen in `nummern_domaenen` (`on conflict do nothing`), sonst nichts. Kein Risiko für Bestehendes, keine Sperre außer dem Einfügen, setzt `20261111107000` voraus. Derselbe Schalter `nummern_server`.
+
+## Entschieden (Delegation des Inhabers vom 10.11.2026)
+
+**Offline bleibt die lokale Nummer.** Ohne Netz gibt es keine Server-Nummer; der Fall entsteht mit der lokal gerechneten Nummer wie heute. Verworfene Alternative: eine vorläufige Nummer, die beim Nachsenden ersetzt wird — die sichtbare Nummer eines Falls würde sich ändern, nachdem sie vielleicht schon genannt, gedruckt oder verschickt wurde. Eine sichtbare Nummer, die sich ändert, bleibt Entscheidung des Inhabers.
 
 ## Bänke
 
-`src/__tests__/lot-g-1111/nummer-ziehen-pglite.test.js` (echtes Postgres, alle Migrationen, echter Client daran), `server-nummer.test.js` (Client und die drei Anschlüsse).
+`src/__tests__/lot-g-1111/nummer-ziehen-pglite.test.js` (echtes Postgres, alle Migrationen, echter Client daran), `server-nummer.test.js` (Client und die drei Anschlüsse), `server-nummer-akte-dok.test.js` (AKTE und DOK).
