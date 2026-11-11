@@ -18,7 +18,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur, verlaufListeGezielt } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
+import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js"; import { gehaltMaskieren, lohnsatzMaskeAn } from "../lohnMaske.js"; import { archivStandNur, verlaufAkteur, verlaufListeGezielt } from "../../../lib/verlauf.js";   // OPT-02 : le COMPTE de l'archive sans lire l'archive — en SECOND import, pour laisser mot pour mot la citation de n192-die-woche-nannte-ihre-tage-nicht.test.js
 import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
 // 05.09.2026 · S69 — les bornes de calendrier d'une période nommée.
 import { verlaufSpanne, isoWochenWert, mitKorrekturenDerSpanne } from "../zeitraum.js";
@@ -43,17 +43,17 @@ import { verlaufRepository } from "../repository.js";
 // 05.09.2026 (KONF2) · S18 — le fichier CSV : l'en-tête, l'ORDRE DU TEMPS et
 // la colonne « Richtigstellung ». Sorti de l'écran pour qu'un banc puisse
 // enfin le RECOMPTER, et non le lire dans le code source.
-import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk } from "../csv.js"; import { csvMitBom } from "../../../lib/export/brand.js"; import { heuteZahl, bereichsWahl, ohneDoppelte, zeilenSchluessel } from "../sicht.js";
+import { verlaufCsvText, verlaufCsvDateiname, teilweiseVermerk, verlaufCsvDatei } from "../csv.js"; import { heuteZahl, bereichsWahl, ohneDoppelte, zeilenSchluessel, msBisBerlinMitternacht } from "../sicht.js";
 // 06.09.2026 · DÉCISION 42 — le grand chiffre de la tuile, et le drapeau de
 // la fenêtre pleine : « 500+ », jamais un nombre figé qui se lit comme un total.
-import { eintraegeAnzeige, fensterVoll } from "../zaehler.js";
+import { eintraegeZahl, nullVermerk, fensterVoll } from "../zaehler.js";
 // 03.09.2026 · K-1676 — le nom lisible d'une action (table + familles).
 import { aktionLabel as aktionText } from "../aktionen.js";
 // 06.09.2026 — QUI : le NOM devant, l'adresse dessous et en petit (ordre de
 // Wilfrid, 03 h 40). Hors de l'écran, comme `csv.js` : une règle enfermée
 // dans un composant qui ne montre ses lignes qu'après deux effets
 // asynchrones n'a pour preuve possible que « code lu ».
-import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon } from "../bereiche.js";
+import { werName, werMail } from "../wer.js"; import { bereichName, bereichIcon, bereichsAuswahl, bereichFiltern } from "../bereiche.js";
 
 // Le nom lisible d'un domaine — un code inconnu se lit quand même
 // (« Kaskade journal »), aucun domaine ne « disparaît » faute d'étiquette.
@@ -254,7 +254,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // L'instant de référence est ANCRÉ à l'ouverture de l'écran : la tuile
   // « heute » et les valeurs par défaut des champs de période ne glissent
   // donc pas d'un rendu à l'autre (et le rendu reste pur — react-hooks/purity).
-  const [jetzt, setJetzt] = useState(() => 0);  const [liest, setLiest] = useState(false);   // mod-verlauf 11.11 : une relecture en route se DIT — sinon l'ancienne période, filtrée par la nouvelle, affichait « Keine Einträge » le temps de l'aller-retour
+  const [jetzt, setJetzt] = useState(() => 0);  const [liest, setLiest] = useState(false);  useEffect(() => { const ms = msBisBerlinMitternacht(jetzt); if (ms == null) return undefined; const t = setTimeout(() => setJetzt(Date.now()), ms); return () => clearTimeout(t); }, [jetzt]);   // P020-F12 : minuit (Berlin) passe écran ouvert → « heute » repart du nouveau jour   // mod-verlauf 11.11 : une relecture en route se DIT — sinon l'ancienne période, filtrée par la nouvelle, affichait « Keine Einträge » le temps de l'aller-retour
   // 06.09.2026 · DÉCISION 42 — la fenêtre vive est-elle PLEINE ? Le drapeau
   // se prend sur la liste BRUTE, avant le filtre de domaine : une part d'une
   // fenêtre pleine reste un plancher (`zaehler.js`).
@@ -290,9 +290,9 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // §12.3 — une entrée corrigée reste lisible telle qu'elle a été écrite,
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.
   // 27.10.2026 — Inhaber-QCM : le Fixgehalt d'une personne se tait hors master / chefin / lohn (lohnMaske.js).
-  const drole = (verlaufAkteur() || {}).drole || "";
-  const quelle = useMemo(() => mitKorrekturenDerSpanne(ohneDoppelte(mitArchiv ? [...alle, ...archiv] : alle), spaeteKorr).map((e) => gehaltMaskieren(e, drole)),   // rev-verlauf V4 : une période bornée (OPT-01) ne lit pas la correction écrite le mois suivant — la ligne d'origine perdait « später korrigiert » et offrait encore « richtigstellen »
-    [alle, archiv, mitArchiv, drole, spaeteKorr]);
+  const drole = (verlaufAkteur() || {}).drole || "";  const lsm = lohnsatzMaskeAn();
+  const quelle = useMemo(() => mitKorrekturenDerSpanne(ohneDoppelte(mitArchiv ? [...alle, ...archiv] : alle), spaeteKorr).map((e) => gehaltMaskieren(e, drole, lsm)),   // rev-verlauf V4 : une période bornée (OPT-01) ne lit pas la correction écrite le mois suivant — la ligne d'origine perdait « später korrigiert » et offrait encore « richtigstellen »
+    [alle, archiv, mitArchiv, drole, spaeteKorr, lsm]);   // n° 26 : l'interrupteur relu (5 min) refait le masque
 
   // §12.3 — la correction. Elle n'efface RIEN : elle ajoute une entrée qui
   // pointe l'ancienne et fige ce qu'elle disait. Réservée à ceux qui
@@ -343,7 +343,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
 
   // Les domaines viennent des DONNÉES — un nouveau module apparaît tout seul.
   const domaenen = useMemo(
-    () => [...new Set(quelle.map((e) => e.domaene).filter(Boolean))].sort(),
+    () => bereichsAuswahl(quelle.map((e) => e.domaene)),   // P100-05 : un Bereich = une entrée (plan et planung ensemble)
     [quelle]);
 
   // §12.3 — UNE SEULE RECHERCHE, celle de konsequenzen.js. L'écran tenait la
@@ -353,8 +353,8 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
     // S69 — deux bornes de CALENDRIER, jamais une fenêtre glissante.
     const { von = "", bis = "" } = verlaufSpanne(fPeriode,
       { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr });
-    return verlaufSuchen(quelle, { bereich: fDomaene, akteur: fAkteur.trim(),
-      von, bis, text: q.trim() });
+    return bereichFiltern(verlaufSuchen(quelle, { bereich: "", akteur: fAkteur.trim(),
+      von, bis, text: q.trim() }), fDomaene);   // P100-05 : le Bereich filtre par code canonique (plan et planung ensemble)
   }, [quelle, fDomaene, fAkteur, fPeriode, fTag, fWoche, fMonat, fJahr, q]);
 
   const heute = useMemo(() => {
@@ -391,14 +391,14 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   // et dans son NOM, et sans filtre il ne bouge pas d'un octet.
   const csvExport = () => {
     const vmk = teilweiseVermerk(gefiltert.length, quelle.length, tt);
-    downloadText(verlaufCsvDateiname(heuteIso(), gefiltert.length, quelle.length),
-      csvMitBom("Verlauf.csv", verlaufCsvText(gefiltert, (e) => [
+    const datei = verlaufCsvDatei(verlaufCsvDateiname(heuteIso(), gefiltert.length, quelle.length),
+      verlaufCsvText(gefiltert, (e) => [
         berlinZeit(e.ts), dLabel(e.domaene), aktionLabel(e.aktion),
-        personText(e.akteur), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",
+        [werName(personText(e.akteur)), werMail(personText(e.akteur))].filter(Boolean).join(" · "), e.rolle ? tt(DROLE_LABEL[e.rolle] || e.rolle) : "",   // 050-F6 : le NOM comme à l'écran (wer.js), l'adresse seule suit en second
         personText(e.vorher), personText(e.nachher), personText(e.grund),
         // n°136 : la colonne « Bezug » de l'export sortait l'UUID nu, comme l'écran.
         bezugText(e),
-      ], quelle.length)), "text/csv;charset=utf-8");   // mod-verlauf 11.11 : Excel ne lit l'UTF-8 qu'avec BOM (règle R34, brand.js#csvMitBom) — sans lui « Einträge » sortait « EintrÃ¤ge »
+      ], quelle.length)); downloadText(datei.name, datei.inhalt, datei.typ);   // P100-03 : csv.js#verlaufCsvDatei (BOM + text/csv) · mod-verlauf 11.11 : Excel ne lit l'UTF-8 qu'avec BOM (règle R34, brand.js#csvMitBom) — sans lui « Einträge » sortait « EintrÃ¤ge »
     // L'homme qui vient de cliquer l'apprend AVANT d'envoyer le fichier —
     // dans SA langue, elle (le fichier, lui, est une pièce d'archive).
     toast && toast("✓ " + tt("Verlauf exportiert") + (vmk ? " · " + vmk : ""));
@@ -423,7 +423,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
             {/* DÉCISION 42 — « 500+ » quand la fenêtre vive est pleine : le
                 nombre affiché est alors un plancher, pas un total. La valeur
                 exacte se lit à côté (« im Archiv ») et sous « mit Archiv ». */}
-            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{eintraegeAnzeige(alle.length, voll)}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
+            <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{eintraegeZahl(alle.length, voll)}</div></div><div className="kl">{tt("Einträge (aktuell)")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{heute == null ? "—" : heute}</div></div><div className="kl">{tt("heute")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{domaenen.length}</div></div><div className="kl">{tt("Bereiche")}</div></div>
             <div className="kpi"><div className="ka" /><div className="kpi-row"><div className="kv">{archivStand == null ? tt("unbekannt") : archivStand}</div></div><div className="kl">{tt("im Archiv")}</div></div>{/* OPT-02 : le COMPTE vient du compteur, et un compte inconnu SE DIT inconnu — jamais 0 sur une archive de sept mille entrées */}
@@ -498,7 +498,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 qu'un plancher — sans filtre, la tuile dirait « 500+ » et cette
                 ligne « 500 » sur le même écran. Archive dépliée, le compte est
                 entier : le « + » tombe de lui-même. */}
-            <b>{eintraegeAnzeige(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}</span> : null}
+            <b>{eintraegeZahl(gefiltert.length, voll && !mitArchiv)}</b> {tt("Einträge")}{nullVermerk(gefiltert.length, voll && !mitArchiv) ? ` · ${tt(nullVermerk(gefiltert.length, voll && !mitArchiv))}` : ""}{unvollstaendig ? <span className="vlf-luecke" role="status"> · ⚠ {tt("unvollständig gelesen — der Speicher hat nicht alles geliefert")}</span> : null}
             {gefiltert.length > limit
               ? <span>· {tt("angezeigt")}: <b>{limit}</b></span> : null}
           </div>
