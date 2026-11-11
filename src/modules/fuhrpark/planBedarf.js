@@ -22,10 +22,12 @@
 import { clean, gleicherName } from "../../lib/format.js";
 import { allEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay, isoWeek, revDate } from "../../lib/dates.js";
-import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungssperre, fuehrerscheinSperreFuerZeitraum } from "./logic.js";
+import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungssperre, fuehrerscheinSperreFuerZeitraum, tuevInfo, fuehrerscheinStatus, fahrtenJeFahrzeug } from "./logic.js";
 import { fahrzeugEmpfehlung } from "./effizienz.js";
 import { sitzplaetze } from "../fahrgemeinschaft/logic.js";
 import { schalterAn } from "../../data/backendFlag.js";
+import { treffpunktZiel, treffpunktOrt } from "../kraftstoff/treffpunkt.js";
+import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 
 /** Les motifs d'un besoin ouvert, dans l'ordre où le Fuhrpark-Manager les traite. */
 export const BEDARF_MOTIVE = Object.freeze({
@@ -79,6 +81,7 @@ export function autoZeilen(data, montage = []) {
   return alle.filter((e) => e.auto).map((e) => {
     const g = gruppe.get(`${e.datum}|${clean(e.baustelle).toLowerCase()}`) || { personen: 1, autos: 1 };
     return { maId: clean(e.maId), name: clean(e.name), baustelle: clean(e.baustelle), datum: e.datum, montag: e.montag,
+      ort: baustellenOrt({ tp: e.tp, baustelle: e.baustelle, buch: (data.stammdaten && data.stammdaten.baustellenAdr) || null }),
       personen: g.personen, autos: Math.max(1, g.autos), plaetzeNoetig: Math.ceil(g.personen / Math.max(1, g.autos)) };
   });
 }
@@ -131,7 +134,7 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
     const maId = (ma && ma.id) || z.maId || "";
     const k = `${z.montag}|${maId || z.name.toLowerCase()}`;
     const b = proMa.get(k) || { montag: z.montag, maId, name: (ma && ma.name) || z.name, bekannt: !!ma, tage: [] };
-    b.tage.push({ datum: z.datum, baustelle: z.baustelle, plaetzeNoetig: z.plaetzeNoetig, personen: z.personen });
+    b.tage.push({ datum: z.datum, baustelle: z.baustelle, ort: z.ort, plaetzeNoetig: z.plaetzeNoetig, personen: z.personen });
     proMa.set(k, b);
   }
   const out = [];
@@ -158,6 +161,7 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
     const eintrag = {
       montag: b.montag, kw: isoWeek(new Date(`${b.montag}T12:00:00`)), maId: b.maId, name: b.name,
       baustellen: [...new Set(b.tage.map((t) => t.baustelle).filter(Boolean))], tage: b.tage, von, bis, plaetzeNoetig,
+      orte: [...new Map(b.tage.filter((t) => t.baustelle).map((t) => [t.baustelle, { baustelle: t.baustelle, ...t.ort }])).values()],
       fahrzeugId: fz ? fz.id : null, kennzeichen: fz ? clean(fz.kennzeichen) : "",
       status: reihe.length ? "offen" : "gedeckt", motive: reihe,
     };
@@ -208,4 +212,65 @@ export function bedarfGlocken(bedarf = [], datumFmt = (d) => d) {
     }
   }
   return { lot, soll };
+}
+
+/** L'ADRESSE DU CHANTIER = le TREFFPUNKT (complément de Wilfrid, 11.11) ; la source est toujours dite.
+ *  ① un Treffpunkt qui est une adresse (texte) → `treffpunkt` ;
+ *  ② un Treffpunkt lien de carte / coordonnée → `treffpunkt_link` (adresse à résoudre : `url`, `punkt`) ;
+ *  ③ sinon l'adresse enregistrée du chantier (stammdaten.baustellenAdr) → `basis` ;
+ *  ④ sinon rien → `geschaetzt` (aucune adresse : tout calcul de distance est une estimation).
+ *  Lecture seule de kraftstoff/treffpunkt.js (en attendant lib/baustellenOrt.js d'A). */
+export const ORT_QUELLE_TEXT = Object.freeze({ treffpunkt: "Treffpunkt", treffpunkt_link: "Treffpunkt (Kartenlink)", basis: "Baustellenadresse", geschaetzt: "geschätzt" });
+export function baustellenOrt({ tp = "", baustelle = "", buch = null } = {}) {
+  const ziel = treffpunktZiel(tp);
+  if (ziel) return { adresse: ziel, quelle: "treffpunkt", url: null, punkt: null };
+  const ort = treffpunktOrt(tp);
+  if (ort) return { adresse: null, quelle: "treffpunkt_link", url: ort.url || null, punkt: ort.punkt || null, tp: clean(tp) };
+  const basis = baustellenAdresse(buch, baustelle);
+  if (basis) return { adresse: basis, quelle: "basis", url: null, punkt: null };
+  return { adresse: null, quelle: "geschaetzt", url: null, punkt: null };
+}
+
+const inWoche = (tag, montag) => !!tag && tag >= montag && tag <= plusTage(montag, 6);
+
+/** RÉCAPITULATIF DE LA SEMAINE Fuhrpark (complément 2 de Wilfrid, 11.11) : besoins couverts / ouverts,
+ *  véhicules utilisés avec km et coûts (Kraftstoff-Anfragen genehmigt + Kfz-Kosten datées de la semaine),
+ *  échéances TÜV (≤ 30 jours après la fin de semaine ou dépassé) et permis des MA du besoin, véhicules libres.
+ *  Pur ; `anfragen` = Kraftstoff-Anfragen (Leitstand), `kfzKosten` = fp.kfzKosten. */
+export function wochenRueckblick({ montag, bedarf = [], data = null, fahrzeuge = [], zuordnungen = [], mitarbeiter = [], fuehrerscheine = {}, anfragen = [], kfzKosten = [] } = {}) {
+  const sonntag = plusTage(montag, 6);
+  const w = bedarf.filter((b) => b.montag === montag);
+  const einsaetze = data && Array.isArray(data.weeks) ? allEinsaetze(data).filter((e) => e.auto).map((e) => {
+    const d = dayDate(e.monday, e.tag); return { id: e.id, name: e.name, auto: true, baustelle: e.baustelle, uhrzeit: e.uhrzeit, datumIso: d ? isoDay(d) : null };
+  }).filter((e) => inWoche(e.datumIso, montag)) : [];
+  const proFz = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen, zuordnungen, periode: "woche", ankerIso: `${montag}T12:00:00` });
+  const kostenFz = new Map();
+  for (const k of kfzKosten || []) {
+    const t = clean(k && k.datum).slice(0, 10);
+    if (k && k.fahrzeugId && inWoche(t, montag)) kostenFz.set(k.fahrzeugId, (kostenFz.get(k.fahrzeugId) || 0) + (+k.betrag || 0));
+  }
+  const fahrzeugeGenutzt = proFz.filter((x) => x.summe.anzahl > 0 || kostenFz.has(x.fahrzeug.id)).map((x) => ({
+    fahrzeugId: x.fahrzeug.id, kennzeichen: clean(x.fahrzeug.kennzeichen), fahrten: x.summe.anzahl, km: Math.round(x.summe.km * 10) / 10,
+    kraftstoff: x.summe.betrag || 0, kfzKosten: kostenFz.get(x.fahrzeug.id) || 0 }));
+  const ende = new Date(`${sonntag}T12:00:00`), grenze = new Date(`${plusTage(sonntag, 30)}T12:00:00`);
+  const tuevFaellig = (fahrzeuge || []).filter((f) => f && f.status !== "stillgelegt" && f.tuevBis).map((f) => ({ f, t: tuevInfo(f.tuevBis, ende) }))
+    .filter(({ f, t }) => t && (t.stufe === "abgelaufen" || clean(f.tuevBis).slice(0, 10) <= isoDay(grenze)))
+    .map(({ f, t }) => ({ fahrzeugId: f.id, kennzeichen: clean(f.kennzeichen), tuevBis: clean(f.tuevBis).slice(0, 10), abgelaufen: t.stufe === "abgelaufen" }));
+  const fsFaellig = [];
+  for (const b of w) {
+    if (!b.maId) continue;
+    const st = fuehrerscheinStatus((fuehrerscheine || {})[b.maId] || null, ende);
+    if (st.status !== "gueltig") fsFaellig.push({ maId: b.maId, name: b.name, status: st.status, label: st.label });
+  }
+  const frei = (fahrzeuge || []).filter((f) => f && f.status !== "werkstatt" && f.status !== "stillgelegt"
+    && !fahrzeugNutzungssperre(f, ende) && fahrzeugFrei({ fahrzeug: f, zuordnungen, von: montag, bis: sonntag, maId: "" }))
+    .map((f) => ({ fahrzeugId: f.id, kennzeichen: clean(f.kennzeichen), sitze: sitzplaetze(f) }));
+  return {
+    montag, kw: isoWeek(new Date(`${montag}T12:00:00`)),
+    bedarf: { gesamt: w.length, gedeckt: w.filter((b) => b.status === "gedeckt").length, offen: w.filter((b) => b.status === "offen").length },
+    fahrzeugeGenutzt,
+    km: Math.round(fahrzeugeGenutzt.reduce((s, x) => s + x.km, 0) * 10) / 10,
+    kosten: { kraftstoff: fahrzeugeGenutzt.reduce((s, x) => s + x.kraftstoff, 0), kfz: fahrzeugeGenutzt.reduce((s, x) => s + x.kfzKosten, 0) },
+    tuevFaellig, fsFaellig, frei,
+  };
 }
