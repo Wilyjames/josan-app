@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-11-11T18:01:29.584Z",
+ "erzeugtAm": "2026-11-11T18:28:29.614Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 3723,
+  "ancresDansLeCode": 3724,
   "vues": 77,
   "ancresIntrouvables": 216,
   "avecCandidate": 49,
@@ -24476,77 +24476,82 @@
    {
     "anker": "lohn-pa-konstat-offen",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 181
+    "zeile": 184
    },
    {
     "anker": "lohn-pa-stunden",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 152
+    "zeile": 153
    },
    {
     "anker": "lohn-pa-unbestaetigt",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 181
+    "zeile": 184
+   },
+   {
+    "anker": "lohn-pa-vormonat",
+    "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
+    "zeile": 176
    },
    {
     "anker": "lohn-pruef-beifahrer",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 132
+    "zeile": 133
    },
    {
     "anker": "lohn-pruef-beifahrer-frei",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 136
+    "zeile": 137
    },
    {
     "anker": "lohn-pruef-beifahrer-geschlossen",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 134
+    "zeile": 135
    },
    {
     "anker": "lohn-pruef-beifahrer-offen",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 137
+    "zeile": 138
    },
    {
     "anker": "lohn-pruef-gedaechtnis",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 314
+    "zeile": 317
    },
    {
     "anker": "lohn-pruef-gedaechtnis-stumm",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 317
+    "zeile": 320
    },
    {
     "anker": "lohn-pruef-gruppierung",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 184
+    "zeile": 187
    },
    {
     "anker": "lohn-pruef-nach-",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 187
+    "zeile": 190
    },
    {
     "anker": "lohn-pruef-ursache",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 201
+    "zeile": 204
    },
    {
     "anker": "lohn-pruef-ursachen",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 192
+    "zeile": 195
    },
    {
     "anker": "lohn-pruef-wiederholt",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 321
+    "zeile": 324
    },
    {
     "anker": "lohn-pruefassistent",
     "datei": "src/modules/lohn/components/PruefassistentPanel.jsx",
-    "zeile": 118
+    "zeile": 119
    },
    {
     "anker": "lohn-rechnungsausgang",
@@ -43871,7 +43876,7 @@
      "2026-11-26|lohn|funktion|lohn-export-csv#v3",
      "2026-11-26|lohn|funktion|lohn-export-datev#v3"
     ],
-    "ancresDeLaVue": 135,
+    "ancresDeLaVue": 136,
     "candidates": [
      {
       "anker": "chefin-lohn-abzuege",
@@ -44118,7 +44123,7 @@
      "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
      "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3"
     ],
-    "ancresDeLaVue": 135,
+    "ancresDeLaVue": 136,
     "candidates": [
      {
       "anker": "lohn.buero-personal.satz-ab",
@@ -45377,7 +45382,7 @@
      "2026-11-27|gf|vorschuss-entscheiden|M04#v3",
      "2026-11-27|gf|vorschuss-entscheiden|M07#v3"
     ],
-    "ancresDeLaVue": 135,
+    "ancresDeLaVue": 136,
     "candidates": [
      {
       "anker": "lohn-abzuege.vorschuss.",
@@ -45437,7 +45442,7 @@
      "2026-11-26|lohn|ohne-grund|bueroRepository.loeschen#kontrolle",
      "2026-11-26|lohn|passage|bueroRepository.loeschen#kontrolle"
     ],
-    "ancresDeLaVue": 135,
+    "ancresDeLaVue": 136,
     "candidates": [
      {
       "anker": "lohn-buero-abschluss",
@@ -46595,7 +46600,7 @@
      "2026-12-11|lohn|vorschuss-lesen|M09#woche3",
      "2026-12-15|mitarbeiter|vorschuss-lesen|M09#woche3"
     ],
-    "ancresDeLaVue": 135,
+    "ancresDeLaVue": 136,
     "candidates": [
      {
       "anker": "bk-summe",
