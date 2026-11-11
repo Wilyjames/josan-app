@@ -39,10 +39,10 @@ const STIL = `.lka{display:flex;flex-direction:column;gap:var(--sp-2);margin:var
 
 /** Der Satz zum Ergebnis — `lohnkostenAblegen` rendert, was geschah ; das
  *  Schirm sagt es, statt es zu glauben (R3.3 Etappe 2). */
-function ablageSatz(stand, fehler) {
+export function ablageSatz(stand, fehler) {
   if (fehler) return { art: "fehler", text: tt("Nicht abgelegt") + " — " + fehler };
   if (!stand) return null;
-  if (stand.geschrieben) return { art: "ok", text: tt("Lohnkosten-Aggregat für die Statistik abgelegt") };
+  if (stand.geschrieben || stand.bereitsAbgelegt) return { art: "ok", text: tt("Lohnkosten-Aggregat für die Statistik abgelegt") };   // P058-2
   return { art: "info", text: tt("Nichts abzulegen") + (stand.grund ? " — " + tt(stand.grund) : "") };
 }
 
