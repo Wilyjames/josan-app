@@ -1,5 +1,5 @@
 # M2.chef-profils (= chef-profils-a + chef-profils-b, depuis 10:08Z, ordre de M2) — session_01CJuqppcBBg9dJAfBZ2nF4p
-VIVANTE : M2.p-gf-f puis M2.p-verw-f → session_01CJuqpkuJDVARRMdnpqTZ2k (Opus 5)
+VIVANTE : M2.p-gf-f puis M2.p-verw-f → session_01CJuqpkuJDVARRMdnpqTZ2k (Opus 5) — ARCHIVÉE 10:41Z (passage 1 fini ; gf-f @28befffbf8, verw-f @b017485929) ; désormais rejouées par le chef
 Toutes les autres adresses : archivées, rejouées PAR LE CHEF à chaque train : scratchpad/rejeu.sh <nom> "TRAIN n"
 profils-b : gf-f gf-l gf-c verw-f verw-l verw-c off-f off-l off-c
 profils-a : ma-f ma-l ma-c tl-f tl-l tl-c dispo-f dispo-l dispo-c lohn-f lohn-l lohn-c (relève : origin/m2/chef-profils-a-1111:RELEVE)
