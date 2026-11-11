@@ -265,3 +265,11 @@ Correctif d847ef1143 (a/u-app1c-1111, App.jsx:4716), entré à l'express 31m. Ba
 - Delta depuis c074bf6fbd : 3 commits (HOTFIX-KRAFT-CSS). Fichiers de l'app : `src/modules/kraftstoff/components/KraftstoffMaEingang.jsx` et `src/modules/kraftstoff/ma-eingang.css` ; plus `design.klassen-existieren`, bancs et docs du hotfix. Aucune faute des 100 parcours nommée.
 - Non-régression : 24 bancs qui lisent `src/modules/kraftstoff` (+ design.klassen-existieren), rejoués sur la tête (TMPDIR/BANK_TMP=/tmp/bq neuf) : 23 verts, 1 rouge = p073-4-qm-beleg-erinnern-inert.rouge (P073-F4, déjà ROUVERTE, même échec « QM : le bouton est inerte »).
 - Aucune ROUVERTE neuve. Compte inchangé : 216 PROUVÉES / 3 ROUVERTES / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions.
+
+## Zéro rouge — P073-F4 (prod ce9a01c266) — 18:41Z
+
+- RENDU de M1.zero-rouge-mod (bus 20261111T182908Z-…-7nrt) : banc `src/__tests__/preuves-1111/p073-4-qm-beleg-erinnern-inert.test.jsx` sur m1/zero-p073-f4-1111 @90a23f7eef (= ce9a01c266 + ce seul fichier de banc, aucun code produit).
+- Vérifié ici : ed856919e9 et 105160ba19 SONT ancêtres de ce9a01c266 (correction de ma ligne à M2 de 18:22Z, qui les disait hors). Le rouge venait du contrat du banc d'origine (bouton « grisé »), pas du code : décision M2 18:28Z, issue (a), sans droit le bouton est ABSENT (« kein sichtbarer Menüpunkt ohne Recht »).
+- Rejoué @90a23f7eef (BANK_TMP neuf) : p073-4 nouveau banc 2/2 vert (dont témoin Kraftstoff-Manager actif) ; corr-g3 p013-f2 3/3 ; corr-g3 p073-4 2/2.
+- **P073-F4 : ROUVERTE → PROUVÉE** (code de prod, contrat décidé). Le banc entre en prod au prochain train.
+- Compte : **217 PROUVÉES / 2 ROUVERTES** (P100-10, part chunkFehler de P100-06) / 193 pas dans ce train / 17 non tranchables / 108 ouvertes / 16 décisions.
