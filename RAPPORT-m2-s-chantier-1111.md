@@ -210,10 +210,10 @@ POINT D'ARRÊT : wagon 3 prêt. Je continue avec uk-08 (garde serveur du mois cl
   - 421900 (S-CHANTIER-19 = PR-lohn-l-03 partie 1, sans interrupteur) ;
   - plage komm : 423400 (S-KOMM-36), 423410 (S-KOMM-30), 423420 (S-KOMM-32 AUS, S-KOMM-33).
 - Rouges à la tête, aucun n'est dans mes fichiers :
-  - hygiene-base/c-eventlog ⑤ : 73 déclencheurs au lieu de 72 (421600). DEMANDE au chef (bus 095634Z) ;
+  - hygiene-base/c-eventlog ⑤ : 73 déclencheurs au lieu de 72. Réponse du chef : je ne touche pas ce banc. **421600 ajoute 1 déclencheur sur app_state : trg_17_unterkunft_monat_garde, BEFORE INSERT OR UPDATE, FOR EACH ROW, actif pour les clés state:unterkunft_zahlungen et state:unterkunft_entscheidungen (et demo:), contrôle seulement avec l'interrupteur unterkunft:monat_garde = an.** L'assembleur met le compte à jour au fondu ;
   - ext-domaenen/f2-dateien ① : texte de policy exigé, changé par 421100. DEMANDE au chef (bus 104047Z) ;
   - w2/m02 manifeste : écarts « ausstehend » pour A (liste dans le RENDU 4).
-- Le RENDU 4 attend les deux réponses du chef.
+- Le RENDU 4 attend la réponse du chef sur f2-dateien.
 - Suite :
   - glocke_meldungen_seite, quand 423000–423300 de s-komm seront dans le train ;
   - FAUTES client S-KOMM-30/33 envoyées par le bus ;
