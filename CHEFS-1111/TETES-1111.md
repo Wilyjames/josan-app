@@ -1,10 +1,13 @@
-# TÊTES DE TOUTES LES BRANCHES a/* — relevé git du 11.11 01:27Z
+# TÊTES DE TOUTES LES BRANCHES a/* — relevé git du 11.11 01:28Z
 branche | tête | heure UTC du commit | RAPPORT racine | sujet
 ---|---|---|---|---
+a/rev-statistik-1111 | 29f481f1db | 11.11 01:28 | oui | WIP rev-statistik : tout est fait (revue, corrections, P058-2, P098) / rien ne reste dans 
+a/parcours-040-1111 | 4bd0d51302 | 11.11 01:27 | oui | parcours 040 WIP : rapport de passation (fait : 6 fautes et leurs bancs ; reste : minuit, 
+a/video-ma-1111 | b98fbfd602 | 11.11 01:27 | non | Vidéo MA : scripts de capture et de montage, légendes, défauts vus
+a/parcours-060-1111 | 79cb371d9a | 11.11 01:27 | oui | parcours 060 2 : RAPPORT FINAL — fait : 6 fautes documentées ; reste : bancs rouges F1/
+a/rev-datencenter-1111 | a34ed32b80 | 11.11 01:27 | oui | WIP rev-datencenter : rapport — fait : audit fusionné et revu, R1-R6, 066, 086, 056-2, 
 a/parcours-038-1111 | 847d81d90c | 11.11 01:27 | non | parcours 038 WIP : fait P038-1..5 (2 bancs rouges) / reste sondes navigateur, compte sans 
-a/parcours-040-1111 | 3fb61f5493 | 11.11 01:26 | non | parcours 040 WIP : six fautes Disposition (favoris d'un autre profil, loupe des factures s
 a/parcours-037-1111 | 0478baea0c | 11.11 01:26 | oui | WIP parcours 037 : fait 6 fautes + 2 bancs / reste sonde ②, banc F6, gestes non joués
-a/parcours-060-1111 | 84a73ef816 | 11.11 01:26 | non | parcours 060 1 : WIP — fait : 6 fautes (session effacée hors ligne, message « nouvelle
 a/parcours-051-1111 | 5b67d14e0a | 11.11 01:26 | oui | parcours 051 WIP : rapport à la racine (fait : 6 fautes + bancs ; reste : minuit/fin de m
 a/parcours-090-1111 | e0a944f530 | 11.11 01:26 | oui | parcours 090 WIP : fait — P090-01 (loupe, Anträge visibles au Lagerist) banc rouge et c
 a/mod-tutorial-1111 | 3b070b9da2 | 11.11 01:26 | oui | mod-tutorial 20 : WIP — rapport de passation à la racine (fait : hôte, lecteur, 7 prof
@@ -15,7 +18,6 @@ a/parcours-047-1111 | 196f59b0f5 | 11.11 01:25 | oui | WIP fait : parcours 047 c
 a/parcours-045-1111 | 3ee29f931b | 11.11 01:24 | oui | WIP parcours 045 : fait — parcours Verwaltung joué, P045-1 (banc rouge) + P045-2, rappo
 a/rev-verlauf-1111 | b6022734b5 | 11.11 01:24 | oui | WIP rev-verlauf : rapport racine complété (bancs, migrations 304000–304300 non posées
 a/parcours-039-1111 | 90662ab051 | 11.11 01:24 | oui | parcours 039 RAPPORT FINAL : 7 fautes
-a/rev-datencenter-1111 | 3439eab82e | 11.11 01:24 | non | P020-F13 / P030-4 (suite) : le message du Papierkorb vide garde la forme que le banc S103-
 a/lot-j-geld-sicht-1111 | 9287a29b8c | 11.11 01:23 | oui | Lot J 11 : WIP — arrêt sur ordre ; fait : F1–F4 derrière interrupteurs AUS, droits s
 a/rev-components-1111 | 7ac855778d | 11.11 01:23 | oui | rev-components 25 : rapport de passation à la racine (fini, reste, bancs, décisions, hor
 a/parcours-021-1111 | 9dbd1a85ac | 11.11 01:23 | non | parcours 021 RAPPORT FINAL : 5 fautes
@@ -44,7 +46,6 @@ a/rev-dispoteam-1111 | a8927acd0e | 11.11 01:21 | oui | rev-dispoteam 17 : rappo
 a/parcours-052-1111 | 2023b3b718 | 11.11 01:21 | oui | RAPPORT FINAL
 a/parcours-043-1111 | 7955ab2088 | 11.11 01:21 | non | RAPPORT FINAL
 a/parcours-048-1111 | 1bb38a7339 | 11.11 01:20 | non | RAPPORT FINAL — parcours 048 : où je m'arrête et prochaine étape en tête du rapport
-a/rev-statistik-1111 | 4616bdcf97 | 11.11 01:20 | non | P058-2 (suite) : eslint 0 erreur — l'export de ablageSatz (lu par son banc) porte son mo
 a/rev-dokumentation-1111 | 0582a5b07d | 11.11 01:20 | non | rev-dokumentation 15 (P028-2) : l'aperçu dit « Auffälligkeiten: 1 », « Offene Posten:
 a/fix-lib-3-1111 | e787c03a98 | 11.11 01:19 | non | P030-2 : la loupe écrit un Antrag avec le libellé de son type et ses dates à l'allemand
 a/rev-ln-1111 | 26d9fa1e88 | 11.11 01:18 | non | rev-ln WIP : passation — état d'arrêt en tête du rapport ; parcours 032 (P032-1 à -5

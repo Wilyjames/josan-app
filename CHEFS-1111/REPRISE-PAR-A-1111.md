@@ -100,3 +100,13 @@ URGENCE 01:24Z (ordre de Wilfrid : usage du compte fini) — toutes les fenêtre
 - Rapport final poussé : 039, 043, 048, 052. WIP avec rapport : 041, 045, 047, 051. WIP partiel : 037, 038, 060 (rapport WIP, bancs rouges non écrits), 068 (pas de rapport). 040 : aucune branche vue.
 - NON ROUTÉES : toutes les fautes de 039, 041, 043, 045, 047, 048, 051, 052 (~36). Lues : P043-1 MAJEUR App.jsx:11099/11104/11111 → Lot C ; P043-2 gemeinsam/zentralen.js:46 → Revue 19 ; P048-1 MAJEUR App.jsx:12532 → Lot C ; P048-2 MAJEUR dokumentation/buecher/verwaltung.js:153/171/174 → Revue 13 ; P048-3 src/lib/export/pdf.js:86-99. P047-F1 BLOQUANT (KommTeam.jsx:933/444).
 - 108 fautes ouvertes comptées + ces ~36.
+
+### GROUPE 4 — final 01:28Z, détail dans groupe-4.md
+- WAGON PRÊT à têtes VERTES CONFIRMÉES (fondre CES têtes, pas plus récent sans rejouer) : components c1b1312db7 · verlauf 2af3435417 · statistik b566f39087 · pflichten fb82635cf3 · rechte ca7709ef22 · stammdaten 43246066d8 · zeitbefund f18b5f769e · smart 8d2b17a694 · papierkorb a53999bf60 · pwa c5ca6e3ad1 · projekte 03801bf5ff · phasec 166c5a9c10 · tutorial 32f2524cc0 · todo 25e755ef63.
+- PAS DE WAGON : rev-unterkunft, rev-lib @1af4f418fd (jamais déclarée verte), corr-verwaltung (lire son RAPPORT), mod-tutorial (inachevé). Revue 35 papierkorb : 2 rouges vus à 01:14, lire son RAPPORT.
+- Sans RAPPORT : rev-statistik @4616bdcf97, corr-lib-sous-dossiers @29f49f8d48.
+- Migrations écrites, AUCUNE posée : 302000 (papierkorb), 303000 (rechte, prête), 304000–304300 (verlauf, tête WIP), 305000 (unterkunft).
+- Sans propriétaire : supabase/seed.sql:158-163 (P019-F7) + banc w4/w4-rechte-einheit-pglite.test.js:153-161.
+- Interrupteurs AUS : pflichten:medizin_unbewertet, pflichten:umfang0_ohne_plakette, verlauf:lohnsatz_maske, cloche Befund statistik.
+
+## ÉTAT À 01:29Z : les 7 chefs ont rendu leur relevé final et sont arrêtés. Toutes les fenêtres actives ont reçu l'ordre d'arrêt ; toutes ont poussé sauf Parcours 068 (tête 7f5ecdb4ed de 01:02Z, pas de réponse) et Vidéo (rien poussé, attend Wilfrid). Plus aucun banc, agent ni tâche programmée ne tourne chez le coordinateur.
