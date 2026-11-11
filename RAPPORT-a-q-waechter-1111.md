@@ -78,6 +78,17 @@ Méthode : la suite ENTIÈRE (`src/__tests__ src/lib src/components src/modules`
 - À savoir pour l'instant « 29.02.2028 » : tout banc qui bâtit le schéma t23 après le 30.06.2027 et joue `waechter_uhr_ticken` / les partitions de `event_log` rougit par F-S5 (pas par le 29.02) : le trier à part.
 - Lot H (non fondu) a déjà tenu l'horloge de `einsatzsteuerung/hotfix-0611-rpc-woche` et `-rpc-relecture` : ne pas les recorriger.
 
+## WAGON 2 — instant 1 (2026-11-11T23:30Z, 00:30 Berlin, TZ Europe/Berlin) : FAIT
+
+- Suite entière, 6 tranches (arbre : train 30 puis 31 fondu en cours de route) : codes 0,1,1,1,1,1 · 59 719 tests · 59 690 verts · 15 rouges · 9 fichiers.
+- Rejoués SEULS à l'instant : code 1, 11 rouges, 6 fichiers ; SEULS à l'heure réelle : code 1, 6 rouges, 4 fichiers.
+- Verdict par fichier :
+  - `sante-prod/s1-waechter-uhr-ticken-t23-pglite` : DATÉ, connu (dokumente_ablauf_pruefen, 301000 du lot H).
+  - `lauf4/leser-anker-dossier` : rouge à l'instant, vert réel, MAIS faux rouge de l'OUTIL : le banc lance l'outil en processus enfant (`spawnSync`), qui tourne à l'heure réelle ; il compare son `erzeugtAm` au `Date.now()` déplacé. Pas une faute du banc ni du code. Limite de l'horloge déplacée notée (tout banc à processus enfant).
+  - `audit-knopf-ohne-grund`, `audit-schirm-rendu`, `w2-datenschicht`, `bugs947/l15/josan-v2-001…` : rouges aussi à l'heure réelle sur l'arbre du train 31 → pas datés ; VERTS sur le train 31d (eadc4e6a1, express 31d) et sur ma branche après merge (code 0, 387 avec sante-prod + m02).
+  - `koordination/mod-koordination-1111-10-anhang-glocke-ohne-qm`, `bugs947/l14/JOSAN-V2-F10`, `smart/smart-j-erfahrung-lage-band` : rouges dans la suite pleine seulement, verts seuls à l'instant ET réels → charge / arbre changé pendant la tranche, pas datés.
+- Bilan instant 1 : 0 banc daté nouveau.
+
 ## POINT D'ARRÊT
 
-11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Wagon 2 en cours : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
+11.11 (reprise après changement de modèle) : train 30 fondu (merge 86606cb1c). F-S4 FAIT : 400100 + fiche + banc vert, RENDU à A.chef-lib. Train 31d fondu. Wagon 2 : instant 1 FAIT (voir plus haut) ; instants 2–5 lancés (stsylvestre, dimanche, bissextile, minuit-ete). Historique : instant 1 rejoué ENTIER (6 tranches : le merge du train 30 a ajouté des fichiers, le découpage des tranches a bougé, l'ancienne tranche 1 ne vaut plus comme tranche), lancé 11:12Z. Suite (`SCRATCH=… bash src/__tests__/sante-prod/horloge/outils/plein.sh i1 2026-11-11T23:30:00Z`), puis instants 2–5, tranche par tranche ; chaque rouge rejoué seul (instant puis `reel`).
