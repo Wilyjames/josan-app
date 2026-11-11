@@ -706,7 +706,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // 04.11.2026 · AUD-D16-G5-001 — staging : octobre « geschlossen am 08.10.2026 (erzwungen) », photo 9.897,60 €, tableau 35.203,92 € ; l'écart ne se disait que sous le tableau. Règle tenue (UEBERGABE §7 (1) : après un Nachtrag, le chiffre nouveau ET « ⚠ Der Monat hat sich seit dem Abschluss verändert ») : le tableau reste vivant (décision 40, le Nachtrag s'y voit), la PHOTO est nommée comme référence au-dessus, et un export de ce mois demande d'abord (le fichier porte déjà photo et écart, VERMERK_SPALTEN).
   const abwZu = (abschlussSatz && abschlussSatz.status === "geschlossen" && abschlussSatz.schnappschuss) ? abweichungZumSchnappschuss(abschlussSatz.schnappschuss, resA) : null;
   const abwZuSichtbar = !!(abwZu && ((abwZu.damals != null && Math.abs(abwZu.differenz) >= 1) || (abwZu.auszahlungDifferenz != null && Math.abs(abwZu.auszahlungDifferenz) >= 1)));
-  const abweichungFreigeben = async () => !abwZuSichtbar || !!(await frage({ titel: tt("Der Monat hat sich seit dem Abschluss verändert"), text: `${tt("Abschluss-Stand")}: ${euro(abwZu.damals)} · ${tt("aktuell")}: ${euro(abwZu.jetzt)} (${abwZu.differenz > 0 ? "+" : ""}${euro(abwZu.differenz)})`, details: tt("Die Datei zeigt den aktuellen Stand; Abschluss-Brutto und Abweichung stehen in den letzten Spalten."), okLabel: tt("Datei jetzt erstellen") }));
+  const abweichungFreigeben = async () => !abwZuSichtbar || !!(await frage({ titel: tt("Der Monat hat sich seit dem Abschluss verändert"), text: `${tt("Abschluss-Stand")}: ${euro(abwZu.damals)} · ${tt("aktuell")}: ${euro(abwZu.jetzt)} (${abwZu.differenz > 0 ? "+" : ""}${euro(abwZu.differenz)})`, details: tt("Die Datei zeigt den aktuellen Stand; Abschluss-Brutto und Abweichung stehen in den letzten Spalten."), okLabel: tt("Datei jetzt erstellen"), gefahr: false }));
 
   // ============================================================
   //  07.10.2026 · SMART v2, LOT J (§7.5.6) — LA VORSCHAU DU MOIS VERS LA FILE.
@@ -891,7 +891,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         titel: tt("DATEV-Export"),
         text: tt("Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl."),
         details: `${auswahl.ohneFreigabe.length} / ${resA.rows.length} — ${auswahl.ohneFreigabe.join(", ")}`,
-        okLabel: tt("Datei jetzt erstellen"),
+        okLabel: tt("Datei jetzt erstellen"), gefahr: false,
       });
       if (!ja) return;
     }
