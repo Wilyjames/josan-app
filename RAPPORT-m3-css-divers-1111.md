@@ -22,6 +22,15 @@ Correction des messages de commit : 20aa980a6a (durchfuehrung) et 4dfbbc362b (ve
 Chaque feuille est importée par un composant du module qui n'est pris par aucun poste vivant (DispoTeamLeiste, VerlaufView, LnBereiche, PraesenzKontrolle, BestaetigungenTab, SystemLupe). DiagnoseView.jsx est pris par M1.ba-08 : la feuille de la diagnose passe donc par SystemLupe.jsx, importé de façon statique par DiagnoseView. Aucun `:has()`, aucune classe neuve.
 Sonde après : ces 9 signatures tombent à 0, et la sonde ne voit **aucun défaut neuf** sur les 11 écrans.
 
+## 1 bis. Sous-wagon 2 (G3), feuilles de module
+
+| Défaut | Correctif | Avant | Après |
+|---|---|---|---|
+| entscheidungen `.ef-info` « ⓘ » (sombre) | `koordination/components/entscheidungsfeldLesbar.css` (`--tx-muted`) | 3,05:1 | 6,99:1 |
+| assistent `.kat-marke-frage/-auftrag` (ligne planifiée, clair) ; `.kat-hinweis`, `.kat-traeger`, `.kat-marke` (ligne verrouillée, sombre, Verwaltung) | `smart/components/katalogLesbar.css` (plus de voile sur les marques planifiées ; voile de la ligne verrouillée .72 → .9, pointillé gardé) | pire 2,58 clair / 3,98 sombre | 4,51 clair / 5,41 sombre |
+
+Constats G3 : `lohnmonat .st-nav button` (sombre 4,4) est dans `statistik/components/StatistikBereich.jsx`, pris par M2.hotfix-marge, M2.train33-candidat-2, a/lot-g-p002-5 et m3/has-invalidation : je n'y touche pas. La règle est dans styles.js:3381 (`[data-theme=dark] .stk .st-nav button{background:#151B24;…}`, le gris #6B6B6B mesuré vient d'une règle plus tardive). `ln .ln-card-h .wchip` « Quelle: Sakra » (clair 4,4) est en ligne dans `LnManagementView.jsx:108` (`lesbarAufHell(C.primDeep)` sur `C.primPale`), pris par m2/hotfix-ln-zeitraum (non fondu) : correction proposée, `color: lesbarAufHell(C.ink)` ou un or plus profond.
+
 ## 2. FAUTE css-divers (fichiers du compte A)
 Patch : `m3-css-divers/FAUTE-css-divers.patch` (remplacements seuls, `git apply --check` OK sur f2390e145f ; wc -l inchangé).
 Banc : `src/__tests__/css-divers-1111/faute-css-divers-browser.test.js.rouge`. Il est ROUGE 6/6 sur la prod et VERT 6/6 avec le patch posé (mesuré en local, puis fichiers de A remis).
@@ -46,12 +55,17 @@ Lot :has de M3 : aucun de ces fichiers n'est dans le lot (`styles.js:4877/5324/6
 - Vu en passant (hors wagon) : verlauf 320, la puce « Automatische Prüfung · System » déborde de sa carte (photo).
 
 ## 4. Bancs
-- `src/__tests__/css-divers-1111/css-divers-browser.test.js` : 12 cas (Chromium + vite, ?dev=dispo&welt=komm, aucune requête hors 127.0.0.1). ROUGE 10/12 sur la prod (le verlauf sombre est déjà bon et le KpiKachel sombre aussi : ils restent comme gardes), VERT 12/12.
+- `src/__tests__/css-divers-1111/css-divers-browser.test.js` : 15 cas (Chromium + vite, ?dev=dispo&welt=komm, aucune requête hors 127.0.0.1). ROUGE 10/12 sur la prod (le verlauf sombre est déjà bon et le KpiKachel sombre aussi : ils restent comme gardes), VERT 12/12.
 - `…/faute-css-divers-browser.test.js.rouge` : 6 cas, rouge 6/6 sur la prod, vert 6/6 patch posé.
 - Contrôles : voir §5.
 
-## 5. Contrôles
-(voir RENDU : build, eslint, gate-sweep, kontrollen, diagnose, wortlaut/design/v10, hotfix-*, suites des modules)
+## 5. Contrôles (sur f2390e145f + sous-wagon 1)
+- npm run build : 0 ; eslint des fichiers touchés : 0 erreur (3 avertissements déjà en prod dans VerlaufView).
+- node scripts/v10/lauf4/kontrollen.mjs : 0.
+- gate-sweep (ERZEUGEN=1) : 40/40. Les fichiers drehbuch réécrits ont été remis, pas committés.
+- src/modules/diagnose : 171/171 ; wortlaut-*, design.*, v10 : 1420/1420 ; src/__tests__/hotfix* : 323/323.
+- Suites dispoteam, verlauf, ln, durchfuehrung, verwaltung et src/components : 4258 verts, 1 rouge DÉJÀ EN PROD : `verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js` ⑨ attend App.jsx = 22521 lignes, alors que la prod en a 22520. Je n'ai pas touché App.jsx.
+- Après la fusion de la prod a6d314d568 : le banc css-divers est vert 15/15, et `git apply --check` du patch FAUTE est OK.
 
 ## POINT D'ARRÊT
-Sous-wagon 1 (G2) livré : 8 commits, tête poussée. La suite, c'est le sous-wagon 2 (G3 : ef-info, ln wchip, st-nav lohnmonat, kat-marke smart). J'attends le verdict du chef sur le RENDU 1.
+Sous-wagons 1 (G2) et 2 (G3, la part qui se fait en module) livrés, prod a6d314d568 fusionnée, tête poussée, RENDU envoyé au chef. Rien en cours. Ce qui reste n'est pas pour moi : la FAUTE (A) et les constats (postes porteurs).
