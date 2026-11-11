@@ -165,7 +165,7 @@ import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleE
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
 //  Les portes ne faiblissent pas : elles refusent exactement ce qu'elles
 //  refusaient, seulement plus tard et une fois.
-import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf from "../modules/stammdaten/StammKopf.jsx";import { STAMM_ORDNUNG, sprungId, zielStundenNormal } from "../modules/stammdaten/stammSchirm.js";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */ import KontoUmhaengen from "../modules/stammdaten/KontoUmhaengen.jsx";   /* D9 (04.11.2026, décision n°9) : « Konto umhängen » */
+import GeduldigesFeld from "../components/GeduldigesFeld.jsx";import StammKopf from "../modules/stammdaten/StammKopf.jsx";import { STAMM_ORDNUNG, sprungId, zielStundenNormal, darfPersonalakte } from "../modules/stammdaten/stammSchirm.js";   /* 30.10.2026 · Audit 19-M2/K1/K2/K4 */ import KontoUmhaengen from "../modules/stammdaten/KontoUmhaengen.jsx";   /* D9 (04.11.2026, décision n°9) : « Konto umhängen » */
 import { zahlUrteil, zahlWert } from "../lib/eingabeUrteil.js"; import { treffpunktDarf } from "../lib/treffpunktRecht.js";   // HOTFIX-FLOTTE 11.11 : Treffpunkt nur Unterkunft + Kraftstoff (+ master/chefin), Schalter AUS (ligne remplacée)
 import { planungsstil, stilText } from "../lib/planungsstil.js";
 import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, abgelehnteFuer }
@@ -4331,7 +4331,7 @@ function Dispo(props){
   //  pire que le trou. La ligne à poser et les deux ancres à déplacer sont
   //  nommées dans « offen » de cette ronde.
   const topics=ROLE_TOPICS[drole]?themenVon(drole):Object.keys(TOPICS);   // W4 · 27.10.2026 : `lesen.thema.<t>` (role_permissions)
-  const sonstigeOffen=(useSonstigeAntraege().antraege||[]).filter(x=>x&&!x.deletedAt&&antragOffen(x.status)&&kannBearbeiten(drole,x.typ)&&!vorStichtag(x.createdAt)).length;const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)).length;const openAEnt=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)&&antragEntscheidetWirklich(drole,a.typ)).length;   // P015-F3 : openAEnt = ce que CE profil peut vraiment décider (antragEntscheidetWirklich, la règle du bouton) · 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement · P055-F1 + P025-F4 (11.11) : sonstigeOffen = Vorschuss/Tausch que CE profil décide et qui attend un geste (antragOffen, n°69) — ajouté à la pastille « Anträge » (altZaehler) ; openA reste inchangé (épingles r32, menue-pastillen ; droit « voir » tranché M1.chef-routeurs …lo28) ; la Lage (l.5683) suit avec le Lot C (openAEnt)
+  const sonstigeOffen=(useSonstigeAntraege().antraege||[]).filter(x=>x&&!x.deletedAt&&antragOffen(x.status)&&kannBearbeiten(drole,x.typ)&&!vorStichtag(x.createdAt)).length;const openA=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)).length+sonstigeOffen;const openAEnt=antraege.filter(a=>abwesenheitUnentschieden(a.status)&&!a.deletedAt&&seesAntrag(a)&&!vorStichtag(a.createdAt)&&antragEntscheidetWirklich(drole,a.typ)).length+sonstigeOffen;   // P015-F3 : openAEnt = ce que CE profil peut vraiment décider (antragEntscheidetWirklich, la règle du bouton) · 27.10.2026 (R3.2, F11) : une Rückfrage attend encore une décision — même liste que la garde du chevauchement · P055-F1 + P025-F4 (11.11) : sonstigeOffen = Vorschuss/Tausch que CE profil décide et qui attend un geste (antragOffen, n°69) — 025-F4 rouvert (u-app3) : sonstigeOffen entre DANS openA et openAEnt (pastille, Beifahrer, Lage : un seul compte) ; le droit « voir » des Anträge reste celui tranché par M1.chef-routeurs …lo28 (seesAntrag) ; la Lage (l.5683) suit avec le Lot C (openAEnt)
   const unread=msgs.filter(m=>m.from==="ma"&&!m.rd&&topics.includes(msgTopic(m))&&!vorStichtag(m.ts)).length;
   // Audit 23.07 : le badge doit décompter (a) le haken LN du plan, (b) une
   // acceptation par BOX (Leistungszeitraum, clé `${tag}|${bi}|box`), (c) les
@@ -4621,9 +4621,9 @@ function Dispo(props){
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
   // elle parle, et ceux-ci gardent les vues qu'aucune de ses quinze règles ne
   // vise (Anträge, Mitteilungen, Postfach, Stammdaten).
-  const altZaehler=useMemo(()=>({antr:openA+sonstigeOffen,msgs:unread,showroom:unread,ln:lnOffen,unbest:ubBadge,   /* showroom : Team porte le non-lu de l'ex-Mitteilungen (Wilfrid 08.11 23:52Z) */
+  const altZaehler=useMemo(()=>({antr:openA,msgs:unread,showroom:unread,ln:lnOffen,unbest:ubBadge,   /* showroom : Team porte le non-lu de l'ex-Mitteilungen (Wilfrid 08.11 23:52Z) */
     fuel:kfBadge,postfach:dokOffen,stamm:kundenOffen}),
-    [openA,sonstigeOffen,unread,lnOffen,ubBadge,kfBadge,dokOffen,kundenOffen]);
+    [openA,unread,lnOffen,ubBadge,kfBadge,dokOffen,kundenOffen]);
   /** Le compteur d'une entrée : `{zahl, quelle, vollstaendig}`. */
   const zaehler=(id)=>menueZaehler(id,fileZaehler,altZaehler);const menueGo=useRef(null);const menueGoStabil=useCallback((v,ziel)=>menueGo.current(v,ziel),[]);
   /** Le mot qui dit pourquoi une pastille est grise — vide quand tout va. */
@@ -18401,7 +18401,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   //  sans être passé par `schreibRechteFehler` — décocher la dernière rôle d'un
   //  domaine est refusé et DIT, au lieu de retomber en silence sur le standard.
   // ------------------------------------------------------------
-  const schreibRechte=(sd&&sd.schreibrechte)||null; const stammDarf=stammGruppeDarf("stamm",drole,schreibRechte),maDarf=stammGruppeDarf("mitarbeiter",drole,schreibRechte),emailDarf=stammGruppeDarf("email",drole,schreibRechte),funktionenDarf=stammGruppeDarf("funktionen",drole,schreibRechte);   /* K3-FIX-BEISEITE 29.10 : das Écran bietet je Feldgruppe nur an, was der Server hält (roles.js stammGruppeDarf) — sonst 42501, Warteschlange, Papierkorb */ const importDarf=darfSchreiben("plan",drole,schreibRechte)||darfSchreiben("verwaltung",drole,schreibRechte)||darfSchreiben("stammdaten_import",drole,schreibRechte);   // r35 Q4 + Inhaber 28.10 : le lecteur (QM) ne reçoit pas un import qui ne peut qu échouer ; le Teamleiter le garde (schreiben.stammdaten_import)
+  const schreibRechte=(sd&&sd.schreibrechte)||null; const stammDarf=stammGruppeDarf("stamm",drole,schreibRechte),maDarf=stammGruppeDarf("mitarbeiter",drole,schreibRechte),emailDarf=stammGruppeDarf("email",drole,schreibRechte),funktionenDarf=stammGruppeDarf("funktionen",drole,schreibRechte),personalaktenDarf=darfPersonalakte(drole);   /* 019-F1/F2 : renommer et retirer un Mitarbeiter = gestes « Personalakte », jugés comme le serveur (stammSchirm.darfPersonalakte, porte verwaltung) */   /* K3-FIX-BEISEITE 29.10 : das Écran bietet je Feldgruppe nur an, was der Server hält (roles.js stammGruppeDarf) — sonst 42501, Warteschlange, Papierkorb */ const importDarf=darfSchreiben("plan",drole,schreibRechte)||darfSchreiben("verwaltung",drole,schreibRechte)||darfSchreiben("stammdaten_import",drole,schreibRechte);   // r35 Q4 + Inhaber 28.10 : le lecteur (QM) ne reçoit pas un import qui ne peut qu échouer ; le Teamleiter le garde (schreiben.stammdaten_import)
   // 05.09.2026 · S19 — LA LIGNE DE VERLAUF NE DISAIT QUE LA CLE TECHNIQUE.
   // `ref:bereich` (la chaine « lohn_abzuege ») : `bezugText` ne deplie
   // `details` que lorsque `ref` porte un IDENTIFIANT NU (n°136), donc le
@@ -18513,7 +18513,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   const mitarbeiterSchreiben=(mutation)=>mutiereStammdaten
     ?mutiereStammdaten(mutation)
     :Promise.resolve(setStammdaten(mutation(sd)));
-  const upd=async(id,f,v)=>{if(!(f==="email"?emailDarf:maDarf))return;const aktuell=sd.mitarbeiter.find(x=>x&&x.id===id);
+  const upd=async(id,f,v)=>{if(!(f==="email"?emailDarf:f==="name"?personalaktenDarf:maDarf))return;const aktuell=sd.mitarbeiter.find(x=>x&&x.id===id);
     if(!aktuell)return;
     const alt=aktuell[f];const wert=f==="tel"?normTel(v):v;
     if((alt??"")===(wert??""))return;
@@ -18575,7 +18575,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // horaire, que plus aucun écran ne montrerait) et LAISSE les faits — plan,
   // Verlauf, Nachweise, paie déjà produite. La boîte le dit maintenant, au
   // lieu de ne parler que des Stammdaten.
-  const del=async(i)=>{const m=sd.mitarbeiter[i];
+  const del=async(i)=>{if(!personalaktenDarf)return;const m=sd.mitarbeiter[i];   /* 019-F2 */
     // ============================================================
     //  05.09.2026 · S33 — LA BRANCHE WOCHENPLAN DE LA CASCADE DE L'AUSTRITT.
     //
@@ -19324,7 +19324,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
         <tbody>{sd.mitarbeiter.map((m,i)=>!maPasst(m,maSuche)?null:([<tr key={m.id||i} data-ma={m.name||""} data-ma-id={m.id||""}>
-          <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} disabled={!maDarf} onSpeichern={v=>upd(m.id,"name",v)}/></td>
+          <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} disabled={!personalaktenDarf} onSpeichern={v=>upd(m.id,"name",v)}/></td>
           <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" disabled={!maDarf} wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
           <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" disabled={!maDarf} inputMode="tel" autoComplete="tel" wert={m.tel||""}
             anzeigen={formatTel} normalisieren={normTel} placeholder="+49 …" onSpeichern={v=>upd(m.id,"tel",v)}/></td>
@@ -19366,7 +19366,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             aria-expanded={verbundenFuerMa===m.id}
             title={tt("Alles, was mit dieser Person verbunden ist")}
             onClick={()=>setVerbundenFuerMa((x)=>x===m.id?"":m.id)}>🔗</button></td>
-          <td data-anker="verwaltung-stamm-mitarbeiter-entfernen"><button className="edp-del" onClick={()=>del(i)} disabled={!maDarf} title={!maDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""}>{tt("×")}</button></td></tr>,
+          <td data-anker="verwaltung-stamm-mitarbeiter-entfernen"><button className="edp-del" onClick={()=>del(i)} disabled={!personalaktenDarf} title={!personalaktenDarf?tt("Mitarbeiter-Stammdaten pflegt hier nur, wer das Recht dazu hat (mitarbeiter.write / Schreibrecht Planung, Verwaltung oder Import)."):""}>{tt("×")}</button></td></tr>,
           verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
             <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
               <VerbundenPanel ergebnis={verbundenFuer({art:"person",name:clean(m.name)},verbundenWelt,{profil:drole})}/>
@@ -21750,7 +21750,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
           onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.start||"")){rueckmeldung(updMe({start:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Startpunkt aktualisiert — Stammdaten angepasst ✓"));else{try{e.target.value=me.start||"";}catch{/* démonté */}}}).catch(()=>{});}}}/></label>
       <label className="lbl">{tt("Telefon")}
         <input className="inp" inputMode="tel" defaultValue={formatTel(me.tel)} placeholder={tt("+49 …")} {...nurLesenFeld}
-          onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.tel||"")){rueckmeldung(updMe({tel:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Telefon aktualisiert — Stammdaten angepasst ✓"));else{try{e.target.value=formatTel(me.tel);}catch{/* démonté */}}}).catch(()=>{});}}}/></label></Sec>
+          onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(String(e.target.value||"").trim()!==""&&(v.length<6||v.length>15)){try{e.target.value=formatTel(me.tel);}catch{/* démonté */}return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"),"warn");}/* P010-3 : « abc » n efface plus le numéro — même juge que ProfilMaquette (6 à 15 chiffres) ; vider reste possible */if(v!==(me.tel||"")){rueckmeldung(updMe({tel:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Telefon aktualisiert — Stammdaten angepasst ✓"));else{try{e.target.value=formatTel(me.tel);}catch{/* démonté */}}}).catch(()=>{});}}}/></label></Sec>
     <Sec n="🎓" t="MEINE NACHWEISE (SEHTEST, TAUGLICHKEIT …)"
       sub="Mit Ablaufdatum hinterlegen — die Disposition wird 30 Tage vor Ablauf automatisch gewarnt.">
       {meineQ===null?<Empty>{tt(QUALIS_UNGELESEN_TEXT)}</Empty>:meineQ.length?meineQ.map(q=>{const dl=q.ablauf?berlinTageDiff(today0(),q.ablauf):null;
@@ -21831,7 +21831,7 @@ export function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf
       <label className="lbl">{tt("Notfallkontakt — Name")}
         <input className="inp" defaultValue={me.notfallName||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=clean(e.target.value);if(v!==(me.notfallName||"")){rueckmeldung(updMe({notfallName:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallName||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("z. B. Ehepartner, Eltern …")}/></label>
       <label className="lbl">{tt("Notfallkontakt — Telefon")}
-        <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(v!==(me.notfallTel||"")){rueckmeldung(updMe({notfallTel:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallTel||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("+49 …")}/></label>
+        <input className="inp" inputMode="tel" defaultValue={me.notfallTel||""} {...nurLesenFeld} onBlur={e=>{if(nurLesen)return;const v=normTel(e.target.value);if(String(e.target.value||"").trim()!==""&&(v.length<6||v.length>15)){try{e.target.value=me.notfallTel||"";}catch{/* démonté */}return toast(tt("Telefonnummer ungültig — bitte nur Ziffern, z. B. 0171 1234567"),"warn");}/* P010-3 */if(v!==(me.notfallTel||"")){rueckmeldung(updMe({notfallTel:v}),"app:stammdaten").then(r=>{if(r.ok)toast(r.wartet?tt(WARTET_TEXT):tt("Notfallkontakt gespeichert"));else{try{e.target.value=me.notfallTel||"";}catch{/* démonté */}}}).catch(()=>{});}}} placeholder={tt("+49 …")}/></label>
       <div className="hint">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div></Sec>
     <Sec n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN"
       sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.">
