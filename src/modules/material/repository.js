@@ -1877,7 +1877,7 @@ const kv = {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = S.rueckgaben.find((r) => r.id === id);
     if (!alt) throw new Error("Rückgabe nicht gefunden");
-    if (alt.status !== "pruefung") return alt; // idempotent
+    if (alt.status !== "pruefung") { if (alt.status === status) return alt; throw new Error(alt.status === "akzeptiert" ? "Rückgabe wurde bereits freigegeben — Entscheidung unter „Zuletzt entschieden“ ändern" : "Rückgabe wurde bereits abgelehnt — Entscheidung unter „Zuletzt entschieden“ ändern"); } // idempotent pour le MÊME geste ; P084-03 : la décision contraire d'un onglet périmé se refuse, elle ne se tait plus
     // BUGS-947 · S177-1 — LE MOIS CLOS. Freigeber une Rueckgabe ECRIT un
     // mouvement de stock, donc de la valeur : c'est exactement ce que les
     // quatre portes de l'ARGENT refusent dans un mois deja paye. Le mois est
@@ -3286,7 +3286,7 @@ const _mieteTor = seriellesRepository(MATERIAL_KEY, {
     if (!clean(grund)) throw new Error(MIETE_FEHLER.grund);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const alt = mieteFinden(S, id);
-    if (istArchiviert(alt)) return alt;   // le double clic rend l'existant
+    if (istArchiviert(alt)) return alt; if (art === "storniert" && mieteTag(alt.rueckgabeIst)) throw new Error(MIETE_FEHLER.schonZurueck);   // le double clic rend l'existant ; P084-02 : « storniert » seulement pour une location encore ouverte
     // C1 : l'archive sort la location de la Buchhaltung de chaque mois qu'elle couvre.
     await mieteMonateOffen(alt, null, mieteHeute(), art === "storniert" ? "Mietvorgang stornieren" : "Mietvorgang archivieren");
     const ts = new Date().toISOString();
