@@ -72,5 +72,14 @@ Avec session : une lecture en plus de `getSession()` (mémoire, pas de réseau),
 ## Migrations
 Aucune.
 
+## Fusion
+La prod du train 32c (@145305cc56) est fusionnée par merge.
+- Conflit dans src/lib/rechte.js, résolu en gardant les deux intentions : le filtre `rollen` de PR-ma-l-05 (interrupteur `rechte_ma_eigene`) et la garde de session dans `lesen`.
+- Après la fusion, les lectures de rechte.js sont aux lignes 68 (role_permissions) et 71 (rechte_katalog). Le décalage vient de 32c.
+
+Séries ciblées après la fusion : l-refus, plus les bancs de rechte.js, planung, backendFlag et démo. Résultat : 138 fichiers, 1983 tests verts, 3 « expected fail », 0 rouge.
+
+Série large : arrêtée par la limite de 60 min, sans chiffre final. Rouges vus en route, tous aussi rouges sur ce9a01c266 sans ce changement : n339 ⑮bis, sceaux-morts ②, heritage ⑤, quelle-fehlt-lesematrix ④, mod-todo-1111, lauf4/kontrollen ⑦.
+
 ## POINT D'ARRÊT
-Lot 1 vert, RENDU à A.chef-lib. Reste : la suite des FAUTES (propriétaires des modules).
+Lot 1 vert, fusionné avec 32c, RENDU envoyé. Reste : la série large (RENDU suivant) et la suite des FAUTES 0rim et eaar.
